@@ -1,49 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884736;
-	b=xc1XXqQHU0C7BKhCiV7L7XYwblDaj8Go4QUhGdhtOtHr4rj+ydGwtSAK/alR1SG110gD
-	 30YiboUz+qG74pR8ycEirtTLW9mQduDxU+hnHEnxz80POdUwnpx1yMMXGAoXBd8bbNzd3
-	 ZwJ4DfawuajiRGKdhmoUjHnV4DbLv8ri+G2jlWMLPr0qn49T8XRpKlFhf56pbQHmAYOM+
-	 iOrpN/Mjh4PWFAzyxtb9ww5fs5oPWF0Jnmno899qDnXYHw2fBoMpzMYUBBBbi56/UHnVo
-	 lrW0/bqZMsG4sV5UoHMT0lXF8L9TSGz/a7jpdvYEQUWE8Ht+zKDfKhRoAh7/6lwYuyg==
+	t=1795887044;
+	b=YWKvQ/yhKugBSU6JKmWXhayoLu6+rfuxFckFKWnLVX5l92E7vm3K12CrHoj0DNVLuPkU
+	 O7rMS2QX/uItfzhcjI4svS8gFEPHv3k1D+dT0xiD2tSfrr8I6JEhIlv4V5xiYy1n/CKUe
+	 YF/Yt2EabuB7dNz0/897H+kIAcQLsYB1oW4cwnGieNttIlLsqlPlJZl2AeSev+EHZwq/j
+	 LDO1rp6vpSu8AgPSiFhcNjouijR7Mjkmb9SGFq38qOYzRLaYFjlJk5g3idxo6VfYk9SGm
+	 h7sVyIWoL/vF66DDai8WFmIH3InSK8giAfuJzhBZhAT+WTS1RpQ8s+GdCc8rBrGnzHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884736;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=v2uit/kKLQEF6WpXD9qavwurhXxTwzb4SoHUnkTxWBU=;
-	b=yAtNgx0C02/sJhNpOsbXtz8Plq6rFGPs3+2ozg0KENXXd9Z2tgxyv9aghKOwp3U+CnHi
-	 X076EUcLvXoXfTtHys3Gtv2BsTzmOyBpr91lgbpXpuWkpw5Dk9gXpgmWzIa72r3UVxIiD
-	 qJJ0kD6kwyS6OfD3pSxNB8IowKczUdhaPKxmQD/fvCVBUqH39rLsDtvdXNs5q7dBGESXS
-	 uG2uw+iKowgR4aPXMt1eex7D+RKQyFQvP/S41F0nnfMUiKf9N8o+p5pl5WKrUUkyrUdFo
-	 /SGwZ7PKuULWL8rmLg+XJaLWoRg/kAXQqyuTRw/mVThV4RpH2xvt8aN31oPGNP9IdbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795887044;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=IFnB6CDvFZiq3onzUpoPrpFUC6m1eqZBJ4AIlKa5sXM=;
+	b=wvEvKsMAXJeRq2bEND6Jlr66PUaYjVVmnspj4ZPK6QvCzkavtwSy9LvRHHqYXcKI3zwM
+	 chAiraT83GJ5e+zYfJbmD6LMBPzuP4vw2hg9RDB0jEVo21rY0/592mUv1Htab5q0hOv5i
+	 cuyfpuUqlPVIIib3heQWqpavBSiCdTQ3CqKgmxRZklNRwD0e4qjmTvHKQSBIjEfZCGE/E
+	 Ushxzgo21m6YHvRrSALSTgyhRR7bs5Ikh9tYBW0hPStA6GQ+uidMoow/aDJ5VoLRUuVrM
+	 j0KrJbASzrHIDwnaa7qtVPvV4iyeg1n+ZViqT72/OVEdKoMGsZryQ5LmvosZH6yrC7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JXMOXZAZ;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E4B2606A33A;
-	Sat, 28 Nov 2026 16:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E4B2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s1JA2nuo;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04721606A324
+	for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 17:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04721606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JXMOXZAZ
-Received: from [192.168.1.10] (unknown [52.172.102.187])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 32A5720B7166;
-	Sat, 28 Nov 2026 08:51:57 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 32A5720B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1795884723;
-	bh=v2uit/kKLQEF6WpXD9qavwurhXxTwzb4SoHUnkTxWBU=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=JXMOXZAZGYRH7aNN3h/atbh1M4IvVYXeJcg8tiBa+MAJDqRBxLzOfeUclEBmjzHs7
-	 2MIKtxZZGajBK58V0fJHiHx/bEGTQ+I6H5k3t2n42EkFUL1D6B7xMHUyyzY08OR27o
-	 yqTck2se/jNcl9pr5PDBwnPkb2ymY1cII+MtoVeg=
-Message-ID: <b8ac7469-4edb-4ddc-8e63-754961022c16@linux.microsoft.com>
-Date: Sat, 28 Nov 2026 22:22:02 +0530
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s1JA2nuo
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id XIyDxj8PHOOJnXMG2xpoI8; Sat, 28 Nov 2026 17:30:43 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id XMG2x86HOdRrRXMG2xOBTH; Sat, 28 Nov 2026 17:30:42 +0000
+X-Authority-Analysis: v=2.4 cv=LOhmQIW9 c=1 sm=1 tr=0 ts=6b0b0fc2
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10
+ a=WoPjCpCImSOVVK_ux44A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=IFnB6CDvFZiq3onzUpoPrpFUC6m1eqZBJ4AIlKa5sXM=; b=s1JA2nuo+uv99ocoP+8wse7oPO
+	h5wK6VChdJJDJmAh21mX8mHNH3MpsizXvhJOP1PGF/sWUjNW/m/Qro0l1ZEHd6gSRwelB7KDiDuuP
+	20vVHko47ZfBEvgKFw8tT1F2HS4V9HtQzOmgJPb2Hd2idqQYQEUEqSt+ysR8KVKdRqe9qiRm5GQrI
+	EKMVM+YWYyUdjfGSytL+zKaHjKCLmHMAFmFMHhgG9Vsa+NfS8gciED+bDfI3OnHsXS6IH1fMaKJMA
+	IwgBKAEu5Uw36BKROf0h/0rmz5vGHUi4OFqVFvopTrpq+LXwZ+eLs1tc6WfvBs2zjRLWB+lIlYDUP
+	RnMAMD9Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58730 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xXMG1-000000002pe-3ByJ;
+	Sat, 28 Nov 2026 23:00:41 +0530
+Date: Sat, 28 Nov 2026 09:30:40 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Tomasz Bojanowski <tomasz@bojanowski.me>
+Cc: linux-hwmon@vger.kernel.org,
+	Hamza Mahfooz <someguy@effective-light.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] hwmon: (nct6683) Make pwmN_auto_channels_temp of
+ NCT6687D-R writable
+Message-ID: <68a7dde4-5a62-47b5-9203-b892bb4a23bf@roeck-us.net>
+References: <20261117071645.587863-1-tomasz@bojanowski.me>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,122 +86,69 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: sdei: add sdei_nmi.disabled= to keep the GIC
- NMI path reachable
-To: Jinjie Ruan <ruanjinjie@huawei.com>, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, james.morse@arm.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- bp@alien8.de, jlayton@kernel.org, catalin.marinas@arm.com,
- sean@starlabs.systems, suzuki.poulose@arm.com, will@kernel.org,
- tzungbi@kernel.org, kas@kernel.org, wenst@chromium.org,
- steven.price@arm.com, tzimmermann@suse.de, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- vladimir.murzin@arm.com
-References: <20261125080812.1225194-1-ruanjinjie@huawei.com>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261125080812.1225194-1-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117071645.587863-1-tomasz@bojanowski.me>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xXMG1-000000002pe-3ByJ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58730
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGziF9jSAGlD0G98mvI/RYvUhVo/lKlZAisJm59ii2h5n6YA0mRBw1k6NTv+/ff75WsIcQWH845sPh8XqXr2sozOlw8KscKkqXc6Qz7pOcNpNHO58SjK
+ gY2wcuZR2YsCngLvcuBJuqJe8XdmbuF2JdgQzgO+5hUwGq6pPhCCFZexyuqEpNYCeNs+B5rqIk/liae8JkkxjP43BrCncFQy/4f/QG6LV51KBhtCMItEaYXQ
 
-
-
-On 25-11-2026 13:38, Jinjie Ruan wrote:
-> While the SDEI cross-CPU NMI provider is active it claims every
-> cross-CPU backtrace, so on a platform whose firmware exposes SDEI
-> event 0 the irqchip NMI path can never be used.  There is no way to
-> opt out.
+On Tue, Nov 17, 2026 at 08:16:45AM +0100, Tomasz Bojanowski wrote:
+> Allow selecting the temperature used by a fan curve on MSI boards with
+> an NCT6687D-R (customer ID 0x20d), in manual and in automatic mode.
 > 
-> Add a boot parameter "sdei_nmi.disabled".
+> On an MSI MAG B850M MORTAR WIFI, the BIOS setup offers four temperature
+> sources for the fans: CPU Core, System, MOS and Chipset A. Reading the EC
+> before and after selecting them shows that each sets a single bit in the
+> lowest byte of the fan's source register, the bit of the monitoring
+> channel of temp1, temp2, temp3 and temp4 respectively, and that nothing
+> else in the fan curve registers changes. The other bytes were never seen
+> in use, and how the EC would combine several bits is not known, so only
+> a single temperature reported by the driver on the first eight monitoring
+> channels can be selected; other values return -EINVAL. The range can be
+> extended if a board needs it.
 > 
-> With sdei_nmi.disabled=1, the SDEI NMI will not be registered, so
-> sdei_nmi_available stays false and the hooks decline on their own, which
-> lets arch_trigger_cpumask_backtrace() fall through to its IPI path.
+> The attribute is writable if, when the driver is loaded, the curve uses
+> one such temperature. Before each write the driver checks that this is
+> still the case and returns -EBUSY otherwise, so that it does not overwrite
+> a source which could not be selected again.
 > 
-> Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
-> v2:
-> - Alphabetical order.
-> - Simplify the code by return before registering event 0.
-> ---
->   Documentation/admin-guide/kernel-parameters.txt |  8 ++++++++
->   drivers/firmware/Kconfig                        |  4 ++++
->   drivers/firmware/arm_sdei_nmi.c                 | 17 +++++++++++++++++
->   3 files changed, 29 insertions(+)
+> The source is written in a configuration phase and read back, as the
+> curve points are. If that fails while the EC responds, the previous
+> source is written again. Sources selected through sysfs are restored on
+> resume, after the curves and before manual mode.
 > 
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index 176648941aec..4f07c771b46b 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -6934,6 +6934,14 @@ Kernel parameters
->   			non-zero "wait" parameter.  See weight_single
->   			and weight_many.
->   
-> +	sdei_nmi.disabled= [ARM64,EARLY]
-> +			Disable SDEI-based cross-CPU NMI and leave the GIC NMI
-> +			path in place. Requires the kernel to be built with
-> +			CONFIG_ARM_SDEI_NMI.
-> +			Format: { "0" | "1" }
-> +			0 -- enable (default).
-> +			1 -- disable.
-> +
->   	sdw_mclk_divider=[SDW]
->   			Specify the MCLK divider for Intel SoundWire buses in
->   			case the BIOS does not provide the clock rate properly.
-> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-> index 43e2e2a64594..4c8b917867dd 100644
-> --- a/drivers/firmware/Kconfig
-> +++ b/drivers/firmware/Kconfig
-> @@ -58,6 +58,10 @@ config ARM_SDEI_NMI
->   	  regardless of the target's PSTATE.DAIF -- forced delivery into a
->   	  CPU wedged with interrupts locally masked.
->   
-> +	  This provider takes over every cross-CPU backtrace; set the
-> +	  kernel parameter "sdei_nmi.disabled" to 1 to use the irqchip
-> +	  NMI path instead.
-> +
->   	  If unsure, say N.
->   
->   config EDD
-> diff --git a/drivers/firmware/arm_sdei_nmi.c b/drivers/firmware/arm_sdei_nmi.c
-> index 038eb79e28ac..0e146e603354 100644
-> --- a/drivers/firmware/arm_sdei_nmi.c
-> +++ b/drivers/firmware/arm_sdei_nmi.c
-> @@ -62,6 +62,18 @@
->   
->   static bool sdei_nmi_available;
->   
-> +/*
-> + * Mirrors irqchip.gicv3_pseudo_nmi=: the architected NMI path
-> + * is preferred when asked for, and SDEI stays out of the way.
-> + */
-> +static bool sdei_nmi_disabled __initdata;
-> +
-> +static int __init sdei_nmi_disable_setup(char *str)
-> +{
-> +	return kstrtobool(str, &sdei_nmi_disabled);
-> +}
-> +early_param("sdei_nmi.disabled", sdei_nmi_disable_setup);
-> +
->   #define SDEI_NMI_EVENT			0
->   
->   /*
-> @@ -222,6 +234,11 @@ static int __init sdei_nmi_init(void)
->   	if (!sdei_is_present())
->   		return 0;
->   
-> +	if (sdei_nmi_disabled) {
-> +		pr_info("SDEI cross-CPU NMI disabled by sdei_nmi.disabled.\n");
-> +		return 0;
-> +	}
-> +
->   	err = sdei_event_register(SDEI_NMI_EVENT, sdei_nmi_handler, NULL);
->   	if (err) {
->   		pr_err("sdei_event_register(%u) failed: %d\n",
+> Tested on an MSI MAG B850M MORTAR WIFI (MS-7E61) with pwm16 and a test
+> curve rising by 10 per degree Celsius around the measured temperatures.
+> After selecting temp2, temp3 and temp4 in turn in automatic mode, the
+> duty cycle followed the curve for the newly selected temperature. Invalid
+> values returned -EINVAL and left the source unchanged. A source selected
+> in manual mode took effect after switching back to automatic mode. After
+> suspend to RAM, the source and the curve were the same as before, and
+> manual mode was still restored. With the driver unloaded during suspend,
+> the BIOS restored its own curve but the EC kept the selected source, so
+> restoring the source on resume could not be tested on this board.
+> 
+> Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
 
-Looks good to me.
+Applied.
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>.
+Thanks,
+Guenter
