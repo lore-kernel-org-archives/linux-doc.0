@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909719;
-	b=0JwkWEg8Roc+EK27sDXbiaJor5WKvDwpocUtgh/+xKJSZUNvzlf4i6Er6Siu+uTu9cAs
-	 29u7jt/Xsye61ODzHt9a1Sf0I/tFB6pQiusATiHL+8DHOxvZITSG/xVeEkxCcTfYsK+ZL
-	 dA+m5Rh1WHtUXZzaEbD75J4Pzn0hm6PX1QUapdaHN1Df1THJOJBQ0FvCrzIdrv9zEeSqp
-	 XHIRLjH7RPpcMGRFksPri6zcso9FbirkZorFKMj8id5e0TAFUvcqIeJwFcPi/MoDdrdYp
-	 K3muxbICIVzoEVO6RkMJzEZ7q6B6g1Haoia7MaJdBvdIag34qGhnYdLto0MjWHOhCDg==
+	t=1795910222;
+	b=qlDNdu3g+dwh3DkFdrfuQBx8/dIBut4L5Qdcg6eil8wk63vImu4veHVlBJJrBzJN+xHI
+	 Y1FO33RUS22JjYnmalJGTXkrQfcSPhBMvyMROcO88Vkk//1GghrWNkGKIlS9Wupahyy5E
+	 azrLefPVvC9aLsvUxg9H30TwEdHUU91jASGfhcVX+jfb3/fV2MSBrG9ssq8us4GAG8Wkr
+	 RcXOLlXWZLp89cw/lQPjSMoTRzcLDK1VeJxoYMG+Mgvu0lAqNQggf8JnBPx0ASXwCwZjO
+	 D4zBKfGMVlzA7AVNG8oGI5BSTjET6noBxVJppxQ8Ty5GwNhlWyshBgFHQB6mzmsUvGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909719;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1OwvkB31rmXEiOonGzAemtunluKbXJCAqa0g+tqqeGw=;
-	b=2Ip+s6C38xi4XS+3VDyBJB7bKr3tbG65UQOU6r43TEnuF1TY+liTq79mcP/v/0dR6jwj
-	 IJkyuBxKwd4r22pz+Bh2Ta6xds39DxHELn3HAXB9EoEuoEvI1aN/SK1pYCWpSewTDKRZf
-	 +N72R/8a6dGKHNHC2DRg+C3wNp8uLDacOPP2zfJuanWv2SuwpDvSeSpQ0EWzPDDKt30+/
-	 5PWm8yr4Zs1bzdbhgQTTc9S6vxEZFn60ax415sgsWbOFj3JFf2cfgdx+W0+SNfLO733W9
-	 Y3uDSnoZFbvGjY40Qpygg7782t52iDmWcv/mZ1oHPICISvsGAcVZVJXQbVM9p+uMuVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
+	b=e5C6dK+/y/s+lIlQn8itIV1k75fklDTN+/NoI0TvAsgh+AAJV4PHYeuvJGYQE8Uwy6tS
+	 Lj9XFmtdkXRQMBAcsGUZIVhj/pGcgH1+6ux4IXp/if7k2b8xZalWv59obi8knB5z6gWbe
+	 QeUhsqIz+vr3Yso2r10ePNeH+JrGoAuVDOh9QoSoSsn3iKV6nXjtY+zCKiW2hFQ1Hdefk
+	 noYajbi3lqhGvgATmfr0FJh3vme8kTX9DItdiqv6jJL2J7EYlgyWtH3oXG+dZN1vCzpXR
+	 mnpDSMc191Oyxe2tnr60pIN2RJ/E5wbth+/AcAwILyl8MzKNOd33jyvgiL2OSkzxZlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MlaVxWA+;
-	arc=none smtp.remote-ip=91.218.175.87
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D38A8606A31C
-	for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 23:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D38A8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2FF606A31C;
+	Sat, 28 Nov 2026 23:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MlaVxWA+
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IsABO9cB7CDmakkbD603MbYEGYzPHHPVfoGJ0vnuc4c=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795909716; v=1; x=1796514516;
- b=MlaVxWA+SAIbsCkLG6jKcAWcCTrsABNFGYfaFfNR9Y/bMtGJ21o2wSL2c94iwwId4lwXU2O7
- KD19TKPr0VTCxr5B9dtruS8ngazmlTR18SzGtP3Lz5LCPz32v/wjAoiEoRrNemk8CN5+fV1co0b
- vgyMzal4jhR9w0nkUlMI1KVc=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13bd1fac657e62f4;
-	Sat, 28 Nov 2026 23:48:36 +0000
-X-Mizu-Trace-ID: 13bd1fac657e62f4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <294cde31-ffc6-4845-8746-5f5418d8b696@linux.dev>
-Date: Sun, 29 Nov 2026 07:48:29 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz9kjnCo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F791F000C1;
+	Sat, 28 Nov 2026 23:56:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795910221;
+	bh=8aaeBQp0/hPjhQAy/1Hp7rBN4MN9WESHeXU1oFId7cI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Mz9kjnCoefGR1QRA8bojRFQcXlx+2dU+u9slbcRzH6E1Hf9CyXSyhXePNmBQBAltn
+	 Z+sjPCMb1hR2vnR8l7w8PzS/2WyM042r7Udc+vABqmzqWBIL2oqXiAHQ5GoOiXm0LK
+	 NCcrlMxWwLhlmzkrV5aWWTJDNy/53m1Ed9pIebjkbTGvpGs/JPcBVk9EE3XL9IYDYS
+	 sFs5A4FfVqejbojgkYtN14a7KivQCldChMygqRI4l+kkPQxBw++gHToMEGK/OKsqQe
+	 cl17fy/5kcX32TcYYVX1301Ixwf6mWWue9LLyuyTO4EGgreXyA4NV5IZoNOFNazje/
+	 9HdoPaD05hGoA==
+Subject: Re: [PATCH net-next v3 05/12] net: add METADATA_PSP dst to carry a
+ psp association on an skb
+From: netdev-bot+sashiko@kernel.org
+To: toddfreed@meta.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+ bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, donald.hunter@gmail.com, dtatulea@nvidia.com,
+ edumazet@kernel.org, kuba@kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ leon@kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, pabeni@redhat.com, pctammela@mojatatu.com,
+ saeedm@nvidia.com, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
+ willemdebruijn.kernel@gmail.com, kuniyu@google.com, bpf@vger.kernel.org,
+ ast@fiberby.net, qingfang.deng@linux.dev, toke@redhat.com, shuah@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
+ hangbin.liu@linux.dev
+Date: Sat, 28 Nov 2026 23:56:59 +0000
+Message-ID: <179591021919.3135.12606485020589214608@kernel.org>
+In-Reply-To: <20261124221758.3230929-6-toddfreed@meta.com>
+References: <20261124221758.3230929-6-toddfreed@meta.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,30 +73,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 26/27] Docs/admin-guide/mm/damon/usage: update for
- user_report report support
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <skhan@linuxfoundation.org>, damon@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-mm@kvack.org,
- Aveline Noir <jm5905938@gmail.com>
-References: <20261124153636.91854-1-sj@kernel.org>
- <20261124153636.91854-27-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261124153636.91854-27-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 2026/11/24 23:36, SJ Park wrote:
-> Update DAMON usage document for the newly added user_report type data
-> attribute report support.
-> 
-> Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-> Signed-off-by: SJ Park <sj@kernel.org>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
+Low priority / nit picks for your consideration:
 
-Thanks,
-Enze
+- [Low] Concern: in this commit nothing sets skb->decrypted on socket-
+  less METADATA_PSP packets, and the psp_md_alloc() kerneldoc does not…
+
+--
+
+net: add METADATA_PSP dst to carry a psp association on an skb
+
+This commit adds a METADATA_PSP metadata_dst type that holds a reference
+on a PSP association, so that an association can be attached to an skb
+without a socket. psp_skb_get_assoc_rcu() now checks for it first.
+__dev_queue_xmit() and sk_validate_xmit_skb() drop such packets if they
+are on the wrong device or too big for the MTU.
+
+> diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+> index 8f669304a9969..7c5291d5e9712 100644
+> --- a/net/psp/psp_main.c
+> +++ b/net/psp/psp_main.c
+> @@ -217,6 +217,37 @@ unsigned int psp_key_size(u32 version)
+
+[ ... ]
+
+> +/**
+> + * psp_md_alloc() - allocate a METADATA_PSP dst for an association
+> + * @pas: association, the dst takes over the caller's reference on success
+> + *
+> + * Context: process context, may sleep.
+> + * Return: the dst, or NULL on failure.
+> + */
+> +struct metadata_dst *psp_md_alloc(struct psp_assoc *pas)
+
+[Severity: Low]
+Should this kerneldoc say that whoever attaches the dst must also set
+skb->decrypted?
+
+In this commit nothing sets skb->decrypted on socket-less METADATA_PSP
+packets. psp_skb_get_assoc_rcu() also returns the md association without
+checking skb->decrypted.
+
+Suppose the METADATA_PSP dst is lost after it is attached, for example
+because a later action replaces the dst. sk_validate_xmit_skb() would then
+skip the skb_psp_md() branch. It would also skip the fail-closed branch,
+because that branch only runs when skb->decrypted is set:
+
+    } else if (unlikely(skb_is_decrypted(skb))) {
+        pr_warn_ratelimited("unencrypted skb with no associated socket - dropping\n");
+
+In that case the packet would go out in clear text.
+
+As far as I can tell, this is handled later in the series. In
+"net/sched: add act_psp for psp transport mode", the encap path of
+tcf_psp_act() does:
+
+    skb_dst_set(skb, dst_clone(&params->md->dst));
+    ...
+    skb->decrypted = 1;
+
+That is currently the only caller of psp_md_alloc(). INET_PSP selects
+SKB_DECRYPTED and SOCK_VALIDATE_XMIT, so the drop path is always built in.
+
+Given that, there is no runtime effect. Could the psp_md_alloc() kerneldoc
+state the skb->decrypted rule, so that future callers keep this
+fail-closed behaviour?
+
+> +{
+> +	struct metadata_dst *md;
+> +
+> +	if (!static_branch_inc(&psp_md_needed.key))
+> +		return NULL;
+> +	md = metadata_dst_alloc(0, METADATA_PSP, GFP_KERNEL);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124221758.3230929-1-toddfreed%40meta.com
