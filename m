@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910373;
-	b=PYrZGWenHH9qFayd43rYGzgn78FYkY9e56eCWEuQ8UYo3XAXDx+PpPESxEWN8KO0wZcu
-	 tkuEU79h0GPrmBmnxDjHW4nN17KAphOa8sJZx5uvmr8rPBowuhZ3ifKRDIRp4RF9471O8
-	 wjz9yYGtrI1u7+qB9vub+7EkI8gxdIucZZPz8UlNxmlkEzkWsgWs1iRIvZN+buqdDIZ3p
-	 GtgoJuywiey0iGVYwhcsAhSEKy2FztTPeJwkkQjs1enWeKgVXhIEWsddjQ66xijbDRqW7
-	 NQbglP2tjWdmRslRczBWGbFF8dqWD/BeXpAyTgKJdWimmcwN09m/E5AqBQ5lKyUBRJg==
+	t=1795910386;
+	b=BKh9C8ZwkEKBjajEi6+MG3ekG7oZqbDcgpEqaKWSPK0XbYCEQSP4bswHxZAAeQdxq2br
+	 oMNF12y4g4Q8XRBxyCvxLRSxeg39OHLqLZuYkLtWgoSIEccol1uZFnkyaKWiOs2E23Ypd
+	 a4aSS+82AWnvaFLGzEueCwnC9NXwaxeqeUAAh3sjcWK7w6YzXVDW2HZROylYO9GihgF1q
+	 xpSAs3lrLZ6KjUiAN010tp3uXQJUiHQauA8Lo4eDnrkgsf5Cq+tf+MB5YOetVNByJUT4+
+	 AxlBDOzmuztW0Ac7KVy+yOQuiS3J8Y1DNKCooZAWYtP+ny06L78o4sAQrJ3uCkDUEMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910386;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4XebnWOjKUyrPC8sl57b/1+sm523Qj8JR0Rek0zFSMw=;
-	b=XKyLEJKhYqs6z140NnHsTIZQoPpJD+w7p5HJ6zBr8Asv4qXRDNb9VJ3RRlJrZ3iRBW6R
-	 au/AD32iJtyYdCRdg0c9yFU9cpG3Xr8ogJVaPQdXuggVF8Jjp9AU80IWMsAEkOjo5P82I
-	 JC38Zq6X54YJvlfD0yh4V78Y+mqsXqVS/tehfoBgKaqkYKCwSval2bHMBURvMeB7WM+2l
-	 /Kl7wYKDp7QQMXbTX2HmGPBlWJLvIWPtmz+F02u92SPjM8Y4URdpgyRqOKY9D8STBjk6T
-	 0EnJOyzfkBfaCrVMSb7RS0YPpBAzPyl6zaGfB79ugjv0vBhMNfaWS4FGr/+aLqtKzyw==
+	bh=Jfv3MMg/O7UN8A+W1NHYimNXqqAkPIDpKwh6yDT3Yps=;
+	b=MnMzALV0bqgGQLg72Ru2bzTBMQoFd/pBkdpY3/ZU+HxrdaRRMuvh2H9gn22LRbNbM6p8
+	 oR1UBVXHMi2m/UFkika8llAzyFG5enoQlNRCa4QY4XqbJsZIZeuOWcspcCe7svsZesxRs
+	 FdSLuLByjJ4OE2zDsKX2B2vuAvW2RM7D83W+XBFtLOne8MUY08GdhBCUWpMmqaA2RiDbc
+	 7vNZk3nlZQ2TO1SNDngtcUHY1LyoiwKdVHvQblZKLmIHTvqWb/e34JtbQd0A8sLvVg8Pb
+	 wtw72yUUS3iqv/p21NY7F3d1dqbEK9MAMW1nmqrzqJ0z3RV4sU24PHZR18GImoArIKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7lCSymv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmKlIVDj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 528EC606A32D;
-	Sat, 28 Nov 2026 23:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6778606A6B0;
+	Sat, 28 Nov 2026 23:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7lCSymv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 75DFA1F0089A;
-	Sat, 28 Nov 2026 23:59:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmKlIVDj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5D9F41F00A17;
+	Sat, 28 Nov 2026 23:59:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910372;
-	bh=4XebnWOjKUyrPC8sl57b/1+sm523Qj8JR0Rek0zFSMw=;
+	s=k20260515; t=1795910385;
+	bh=Jfv3MMg/O7UN8A+W1NHYimNXqqAkPIDpKwh6yDT3Yps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U7lCSymvfWNHALKEqu3wQN56PRehHCxaJEQTxH69OTw1woCcmlpHX6W1x67Fljin3
-	 +CUPvKxYXb7bkoKj/u1Lzo1ryUaoU0k3iZadE4lbYYERDI1N8l3ZksYYfp/i5+VrAP
-	 zqFlPW60Ns+G3NhLrmmEvicB4hYMbIwwSzDjCij7IgyBj7cFxG7pC6JvA7ystplp6K
-	 K6ozU7jKUvjAFaMXtMrGa1F6BB8Bk4I74UFgnW8FnuIFkIQ8C1IFAusN5KuQ5MlK3Y
-	 BRd5JSDmI4xFAQTDh+sGcirechjywxlhbW0Sjc26oGblOAdweZKVwUXKza8fz+UFGl
-	 1EemE4WlLZthw==
+	b=UmKlIVDjf5e3TnRuLyOjEkbtY07KXJAuvSGy3cdmxifiLbqUfI0SElxmg7R42ZwuM
+	 vfZhzfyRHWQQeZhqqnJskYFo+rbhkyOfjods1+yk5N9PSfgtOPSy61xO2Oc/0UY0cn
+	 96RIifKUptrVGNgmlJKr72D9UwIltT2DTudEPkV1frSK+y3ABWogn8GF/WwnlJrz03
+	 Jk0bnn0b0kbg7wBtIqZ9xUAUk9C7d8SGE2JW8CUEnwfIK4SPNlxfTa4Jju6mPIb9Za
+	 oUS1OSithn/uf2a6FRBHOdQTRhwXDAcpcSng76FfTZl+82C4OwKlYwzEqVcJ36R5GN
+	 B6L6h3dFuWZhA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 18/29] signal: Support userland fds in pidfd_send_signal()
-Date: Sun, 29 Nov 2026 01:57:57 +0200
-Message-ID: <20261128235808.2369970-19-jarkko@kernel.org>
+Subject: [RFC PATCH v8 21/29] proc: Implement ->set_userland() fs_context operation
+Date: Sun, 29 Nov 2026 01:58:00 +0200
+Message-ID: <20261128235808.2369970-22-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,150 +99,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Signaling every process inside a userland from userspace via /proc is
-racy against concurrent fork() calls.
+proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
+and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
+namespace delegated by FSCONFIG_SET_USERLAND and leaving the context
+attached to the caller's PID namespace.
 
-Teach pidfd_send_signal() to dispatch userland file descriptors to
-userland_send_signal() when info is NULL and flags is 0. Require an
-ancestor active PID namespace, walk the userland's PID namespace IDR
-under tasklist_lock, and deliver a validated signal once to each thread
-group including in-flight forks by member processes, aggregating
-per-process delivery results.
+Wire up proc_set_userland() to verify that the target userland's PID
+namespace is a descendant of the caller's active PID namespace and
+rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
+FS_USERLAND_MOUNT.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/userland.h | 10 +++++++
- kernel/signal.c          |  4 +++
- kernel/userland.c        | 59 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 73 insertions(+)
+ fs/proc/root.c | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/userland.h b/include/linux/userland.h
-index 8605b6cbb68a..90c55490c579 100644
---- a/include/linux/userland.h
-+++ b/include/linux/userland.h
-@@ -20,6 +20,7 @@ struct nsproxy;
- struct pid;
- struct pid_namespace;
- struct rusage;
-+struct siginfo;
- struct task_struct;
- struct user_namespace;
- struct waitid_info;
-@@ -79,6 +80,8 @@ void userland_copy(struct pid *pid, struct userland *userland);
- void userland_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
- long userland_waitid(int upid, struct waitid_info *infop, int options,
- 		     struct rusage *ru);
-+int userland_send_signal(struct file *file, int sig,
-+			 struct siginfo __user *info, unsigned int flags);
- #else
- static inline void userland_put(struct userland *c)
- {
-@@ -103,6 +106,13 @@ static inline long userland_waitid(int upid, struct waitid_info *infop,
- {
- 	return -EINVAL;
- }
-+
-+static inline int userland_send_signal(struct file *file, int sig,
-+				       struct siginfo __user *info,
-+				       unsigned int flags)
-+{
-+	return -EBADF;
-+}
- #endif /* CONFIG_USERLAND */
- 
- #endif /* _LINUX_USERLAND_H */
-diff --git a/kernel/signal.c b/kernel/signal.c
-index dd770e68faee..5b11e67dc98a 100644
---- a/kernel/signal.c
-+++ b/kernel/signal.c
-@@ -37,6 +37,7 @@
- #include <linux/capability.h>
- #include <linux/freezer.h>
- #include <linux/pid_namespace.h>
+diff --git a/fs/proc/root.c b/fs/proc/root.c
+index 7fbbe92bf73a..e61b1a559172 100644
+--- a/fs/proc/root.c
++++ b/fs/proc/root.c
+@@ -15,6 +15,8 @@
+ #include <linux/sched/stat.h>
+ #include <linux/module.h>
+ #include <linux/bitops.h>
++#include <linux/nsproxy.h>
 +#include <linux/userland.h>
- #include <linux/nsproxy.h>
  #include <linux/user_namespace.h>
- #include <linux/uprobes.h>
-@@ -4181,6 +4182,9 @@ SYSCALL_DEFINE4(pidfd_send_signal, int, pidfd, int, sig,
- 		if (fd_empty(f))
- 			return -EBADF;
- 
-+		if (userland_is_file(fd_file(f)))
-+			return userland_send_signal(fd_file(f), sig, info, flags);
-+
- 		/* Is this a pidfd? */
- 		pid = pidfd_to_pid(fd_file(f));
- 		if (IS_ERR(pid))
-diff --git a/kernel/userland.c b/kernel/userland.c
-index 3eaf45dca9e5..c82301b69f9b 100644
---- a/kernel/userland.c
-+++ b/kernel/userland.c
-@@ -296,6 +296,65 @@ long userland_waitid(int upid, struct waitid_info *infop, int options,
- 	return ret;
+ #include <linux/fs_context.h>
+ #include <linux/mount.h>
+@@ -206,6 +208,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 			errorfc(fc, "cannot reconfigure pidns for existing procfs");
+ 			return -EBUSY;
+ 		}
++		if (fc->userland_bound) {
++			errorfc(fc, "cannot override pidns on userland-bound procfs");
++			return -EBUSY;
++		}
+ 		err = proc_parse_pidns_param(fc, param, &result);
+ 		if (err)
+ 			return err;
+@@ -323,6 +329,21 @@ static int proc_get_tree(struct fs_context *fc)
+ 	return get_tree_nodev(fc, proc_fill_super);
  }
  
-+/**
-+ * DOC: pidfd_send_signal
-+ *
-+ * ``pidfd_send_signal(userland_fd, sig, NULL, 0)`` delivers ``sig`` (or ``0`` for
-+ * a permission and existence probe) once to each member thread group in a
-+ * running userland. ``info`` must be ``NULL``, ``flags`` must be ``0``, and the
-+ * caller must run in an ancestor active PID namespace.
-+ */
-+int userland_send_signal(struct file *file, int sig,
-+			 struct siginfo __user *info, unsigned int flags)
++static int proc_set_userland(struct fs_context *fc, struct userland *userland)
 +{
-+	struct userland *userland = file->private_data;
-+	struct pid_namespace *pid_ns = userland->ns->pid_ns_for_children;
-+	bool any_success = false;
-+	bool any_other = false;
-+	bool any_perm = false;
-+	int other_err = 0;
-+	struct pid *pid;
-+	int nr;
++	struct proc_fs_context *ctx = fc->fs_private;
++	struct pid_namespace *target = userland->ns->pid_ns_for_children;
 +
-+	if (info || flags || sig < 0 || !valid_signal(sig))
-+		return -EINVAL;
-+	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
-+		return -EXDEV;
-+	if (READ_ONCE(userland->state) != USERLAND_RUNNING)
-+		return -ESRCH;
++	if (!pidns_is_ancestor(target, task_active_pid_ns(current)))
++		return invalfc(fc, "cannot set pidns to non-descendant pidns");
 +
-+	scoped_guard(rcu) {
-+		read_lock(&tasklist_lock);
-+		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-+			struct task_struct *task = pid_task(pid, PIDTYPE_TGID);
-+			int err;
-+
-+			if (!task)
-+				continue;
-+
-+			err = group_send_sig_info(sig, SEND_SIG_NOINFO, task,
-+						  PIDTYPE_MAX);
-+			if (!err) {
-+				any_success = true;
-+			} else if (err == -EPERM) {
-+				any_perm = true;
-+			} else if (err != -ESRCH && !any_other) {
-+				any_other = true;
-+				other_err = err;
-+			}
-+		}
-+		read_unlock(&tasklist_lock);
-+	}
-+
-+	if (any_success)
-+		return 0;
-+	if (any_other)
-+		return other_err;
-+	if (any_perm)
-+		return -EPERM;
-+	return -ESRCH;
++	put_pid_ns(ctx->pid_ns);
++	ctx->pid_ns = get_pid_ns(target);
++	put_user_ns(fc->user_ns);
++	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++	return 0;
 +}
 +
- static long userland_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ static void proc_fs_context_free(struct fs_context *fc)
  {
- 	struct userland *userland = file->private_data;
+ 	struct proc_fs_context *ctx = fc->fs_private;
+@@ -334,6 +355,7 @@ static void proc_fs_context_free(struct fs_context *fc)
+ static const struct fs_context_operations proc_fs_context_ops = {
+ 	.free		= proc_fs_context_free,
+ 	.parse_param	= proc_parse_param,
++	.set_userland	= proc_set_userland,
+ 	.get_tree	= proc_get_tree,
+ 	.reconfigure	= proc_reconfigure,
+ };
+@@ -371,7 +393,9 @@ static struct file_system_type proc_fs_type = {
+ 	.init_fs_context	= proc_init_fs_context,
+ 	.parameters		= proc_fs_parameters,
+ 	.kill_sb		= proc_kill_sb,
+-	.fs_flags		= FS_USERNS_MOUNT | FS_USERNS_MOUNT_RESTRICTED | FS_DISALLOW_NOTIFY_PERM,
++	.fs_flags		= FS_USERNS_MOUNT | FS_USERLAND_MOUNT |
++				  FS_USERNS_MOUNT_RESTRICTED |
++				  FS_DISALLOW_NOTIFY_PERM,
+ };
+ 
+ void __init proc_root_init(void)
 -- 
 2.47.3
 
