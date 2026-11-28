@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903050;
-	b=qaMNBWo34X2AiJRisgHs3PX8V2B5A0VuH2l2suVbRgc4ZRQRMhOIPWC1LoV1rbHBB3tO
-	 nufCy5IiBN0o5h6YDSurxyQ5qkRjfNbEtR0RjYMZKV8faLjJ0gulr+GKUuo3HvW4srBZh
-	 2h4n7QSKhJQ3oMCpt5z5wakFCapBjDpDLYOaycxKpjBSWgiiB7G0TCzvG/6QZZTTvG8rC
-	 +dV2Sg9dzkD7m2XNJSgRwqIEyktuiarnKFQAONZWLjntYhpOykVqz6NNUDSCmWSMCymnf
-	 4savrzAXfZuW/7nIW888d7++1I+av0KBxjd+FNUOab93x8WUIOXMDEN54LgZq9XDhWQ==
+	t=1795903057;
+	b=naAO0d42Mlf//BP8ILEKHVlKBY6e1Tb+osX9axWFnC38/1TlbVV3V7zexozS6R6aXwcB
+	 xRnFTdUZebgesVl4wJCMh5qd74Hd1/LdwiNQu6x/QYfLnHW5VKYgxGbiEYSPhsIVZiD+r
+	 YP/3xWF2740BEth00PvKHER9bLM4rV5AaIcLQwGANniuq7gSujYAA3XUTeykmzQvfgie+
+	 ZHPaMG5053CMVCAGUhIVSVju6aVV6HFEmFxg1PuhkzgmFex7eeElrSC1yZAETp6AY6lPw
+	 jD9Vf5UUTIyiC9zzTOBErGvTAs1Yl/ejnyOGcz/vPqhIhERJVrqB8OHVv/uJzT+SR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=S57fRmiks6sFgNdNLrnjofv2zuSPueoeDrPBL6H6Rc0=;
-	b=Xh3oK5YUxn+0L/y/eccfowUL0uYNvJsoIYxLeQ3aHu8qcN5nJhv0Lgo1TJYGcjAQA6OM
-	 1ntDgxqeFXHns/Vp9MFQD33lS5NF0vXN1/42/6z+Yx9yaSlgWrcGk4Ri0nDxT/ryaJRbT
-	 Zc1sVS1+172UtVehlI5GG75dhk+xCyJyWttx2ZDNXb3NV4TGi0aC2qpErHxk1wqbaP80j
-	 SSg1dOd/sXEe8tgUBZeFRkRq9OCQMPofw66sC4HkzzGemmhGBES3jB3SWkRg/XmZhIFOg
-	 tEOvwtR97k82cG+g99gJkGQLzh1kzzUzZmk13M6KoLMPHksibjnB4S9p81s9X8731Lg==
+	bh=/vTrtd+HVvrczc1TTQ69xtzTxdZwSLfnMUSvU2qaPDs=;
+	b=oF/9Ceu8wExFIJWHStPQ4z9dn5btuBwA/CKlURElL8FYCW1C7Ut4Inp2HzPn1j+Fg6yb
+	 qp+BRCA0a8hDIOjcTk4nNFitVhT4G3USvAzgjC3isGOISDrnV0sjK/BiNWaeEhWZZYeLY
+	 LXeReYZu1e4smrfW1ByFxBHJDeAdVi0KuDmzzC7HWP/pSc6+DsEBkAznzUqVNfyYTI/ou
+	 YzdTIERHGNPWjY2vVvKpb7tdS7Lb6V0lqcyb1e4r5nHQNQDgo1IABN27oIGQ0vPY4ywRX
+	 tTKYQLJNpqBrKTlix1VC26FRvDCj2dL1e07yO1GxH3BMZ0RoOqWYMHElS6CQ7LSbYTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dykh9Ojd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaTdlJwt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 34E04606A324;
-	Sat, 28 Nov 2026 21:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8F18C606A31C;
+	Sat, 28 Nov 2026 21:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dykh9Ojd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1459F1F0089A;
-	Sat, 28 Nov 2026 21:57:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaTdlJwt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B8EC61F00899;
+	Sat, 28 Nov 2026 21:57:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903049;
-	bh=S57fRmiks6sFgNdNLrnjofv2zuSPueoeDrPBL6H6Rc0=;
+	s=k20260515; t=1795903057;
+	bh=/vTrtd+HVvrczc1TTQ69xtzTxdZwSLfnMUSvU2qaPDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dykh9OjdQHlZufOEbgl+nbXD0H3YM0ZP4l954+PIdVwJrYrT3TFGQP3/gEFuz5Qfp
-	 DIIbtxduJm8HWEGPyyZfnTrL4eSx/7fvKezZSzwFf2c5vmaD5I0828C1qZn+Ai7KdT
-	 34guU2LH/WOgcdnqjmcj05emhRYscEwKhkRTTUJSr6j4ipDhknciW0yXY3/ECAJekG
-	 RuW7vlp2ucuYNanakoDAdZkl62r0mUsKYsP+cstjO/iZJ2t6YFt5eevQIOihBU9yKV
-	 LbGt1qNGYcRlgqadlc9w9L2M+d8Bl5i9zVTCA/6cDNqNP7GMpDh0W8xW8UWfQHjNMB
-	 4pDpnBM4+a2BA==
+	b=gaTdlJwtGvaz1RNRBbKkQhL7T2RWIp/pyJLXu4lnVKWKsW9P5OA5iha43z+dP4XUf
+	 UNzJeho4m3Rn1uC/0DArU5Q3u4H3kYjI0SY+6j3HOVAi8IN231CX0rU4iQQjTAoxAF
+	 EAhELKYWe87c1MJnOOALISSRVtg6/mQHwSMNjp85uSbP5jiGMQRTIPoFK8n4JVXIY4
+	 RN8G9K3JUbjM9Pge4yWye7X+LKOI7Izsq0iTlLlXjYQx3uuWweF2x4ntiS/Qn0IpoN
+	 KmmGGrvtlH//LCGct9yR3XuDAr36ZXW37BK0zxGhhqllYkA+sJHttVDzlcmVErCwhu
+	 yX+b1QKAAyvWQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 14/18] KEYS: trusted: Add private backend data to trusted_key_payload
-Date: Sat, 28 Nov 2026 23:56:16 +0200
-Message-ID: <20261128215621.2253928-15-jarkko@kernel.org>
+Subject: [PATCH v6 16/18] KEYS: trusted: Add asymmetric key operations
+Date: Sat, 28 Nov 2026 23:56:18 +0200
+Message-ID: <20261128215621.2253928-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,113 +94,291 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a backend-private pointer to struct trusted_key_payload and free it
-sensitively via trusted_payload_free() on teardown and error paths. This
-prepares for asymmetric TPM2 keys, which retain backend key metadata
-across runtime pkey operations instead of unsealing a raw key at load
-time.
+Allow trust source backends to expose hardware-protected asymmetric keys
+through KEYCTL_PKEY_* without exposing private key material in plaintext
+or requiring direct userspace access to the underlying hardware device.
+
+Add optional asymmetric key callbacks (asym_query, asym_eds_op, and
+asym_verify_signature) to struct trusted_key_ops and wire them to
+key_type_trusted in trusted_core via static calls when a backend
+provides them, reusing trusted-key backend selection, authorization
+options, and wrapped blob handling.
+
+Gate the support with CONFIG_TRUSTED_KEYS_ASYMMETRIC, exposed when a
+backend selects HAVE_TRUSTED_KEYS_ASYMMETRIC.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/keys/trusted-type.h               | 14 ++++++++++++++
- security/keys/trusted-keys/trusted_core.c | 18 +++++++++++++-----
- 2 files changed, 27 insertions(+), 5 deletions(-)
+ include/keys/trusted-type.h               |  49 ++++++---
+ security/keys/trusted-keys/Kconfig        |  14 +++
+ security/keys/trusted-keys/trusted_core.c | 121 ++++++++++++++++++++++
+ 3 files changed, 170 insertions(+), 14 deletions(-)
 
 diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
-index 3db61b57cf73..6b31b66c0d35 100644
+index 6b31b66c0d35..93e00b6947f0 100644
 --- a/include/keys/trusted-type.h
 +++ b/include/keys/trusted-type.h
-@@ -27,12 +27,26 @@
+@@ -27,6 +27,9 @@
  #define MAX_PCRINFO_SIZE		64
  #define MAX_DIGEST_SIZE			64
  
-+/**
-+ * struct trusted_key_payload - In-kernel representation of a trusted key
-+ * @rcu:	RCU head for deferred payload reclamation on key update.
-+ * @key_len:	Byte length of the unsealed symmetric @key, or %0 when the
-+ *		payload represents a hardware-bound asymmetric key.
-+ * @blob_len:	Byte length of the trust-source-wrapped @blob.
-+ * @migratable:	Non-zero if the key may be resealed with %KEYCTL_UPDATE.
-+ * @old_format:	Non-zero if @blob uses the legacy non-ASN.1 TPM 2.0 format.
-+ * @private:	Optional backend-owned runtime context freed sensitively with
-+ *		the payload.
-+ * @key:	Unsealed symmetric key material for in-kernel consumers.
-+ * @blob:	Wrapped key blob exported in ASCII hex by %KEYCTL_READ.
-+ */
- struct trusted_key_payload {
- 	struct rcu_head rcu;
- 	unsigned int key_len;
- 	unsigned int blob_len;
- 	unsigned char migratable;
- 	unsigned char old_format;
-+	void *private;
- 	unsigned char key[MAX_KEY_SIZE + 1];
- 	unsigned char blob[MAX_BLOB_SIZE];
++struct kernel_pkey_params;
++struct kernel_pkey_query;
++
+ /**
+  * struct trusted_key_payload - In-kernel representation of a trusted key
+  * @rcu:	RCU head for deferred payload reclamation on key update.
+@@ -56,26 +59,44 @@ struct trusted_key_options {
+ 	void *private;
  };
+ 
++/**
++ * struct trusted_key_ops - Trust source backend operations
++ * @migratable:			Default migratability flag for newly sealed
++ *				symmetric keys (%1 if resealing is supported).
++ * @init:			Initialize the trust source backend.
++ * @seal:			Seal @p->key into @p->blob for ``"new"`` and
++ *				``"update"`` commands.
++ * @unseal:			Unseal a symmetric @p->blob into @p->key, or
++ *				validate and populate @p->private for an
++ *				asymmetric key blob (``p->key_len == 0``).
++ * @get_random:			Optional callback to draw @key_len random bytes
++ *				from the trust source RNG.
++ * @asym_query:			Optional callback to query asymmetric key size,
++ *				buffer bounds, and supported operations.
++ * @asym_eds_op:		Optional callback to encrypt, decrypt, or sign
++ *				with an asymmetric trusted key.
++ * @asym_verify_signature:	Optional callback to verify a signature with an
++ *				asymmetric trusted key.
++ * @exit:			Tear down the trust source backend.
++ *
++ * A backend that supports asymmetric keys provides @asym_query, @asym_eds_op,
++ * and @asym_verify_signature, and selects %CONFIG_HAVE_TRUSTED_KEYS_ASYMMETRIC.
++ */
+ struct trusted_key_ops {
+-	/*
+-	 * flag to indicate if trusted key implementation supports migration
+-	 * or not.
+-	 */
+ 	unsigned char migratable;
+-
+-	/* Initialize key interface. */
+ 	int (*init)(void);
+-
+-	/* Seal a key. */
+ 	int (*seal)(struct trusted_key_payload *p, char *datablob);
+-
+-	/* Unseal a key. */
+ 	int (*unseal)(struct trusted_key_payload *p, char *datablob);
+-
+-	/* Optional: Get a randomized key. */
+ 	int (*get_random)(unsigned char *key, size_t key_len);
+-
+-	/* Exit key interface. */
++	int (*asym_query)(const struct trusted_key_payload *p,
++			  const struct kernel_pkey_params *params,
++			  struct kernel_pkey_query *info);
++	int (*asym_eds_op)(const struct trusted_key_payload *p,
++			   struct kernel_pkey_params *params,
++			   const void *in, void *out);
++	int (*asym_verify_signature)(const struct trusted_key_payload *p,
++				     struct kernel_pkey_params *params,
++				     const void *in, const void *in2);
+ 	void (*exit)(void);
+ };
+ 
+diff --git a/security/keys/trusted-keys/Kconfig b/security/keys/trusted-keys/Kconfig
+index e5a4a53aeab2..30b49460c3d9 100644
+--- a/security/keys/trusted-keys/Kconfig
++++ b/security/keys/trusted-keys/Kconfig
+@@ -4,6 +4,20 @@ config HAVE_TRUSTED_KEYS
+ config HAVE_TRUSTED_KEYS_DEBUG
+ 	bool
+ 
++config HAVE_TRUSTED_KEYS_ASYMMETRIC
++	bool
++
++config TRUSTED_KEYS_ASYMMETRIC
++	bool "Asymmetric trusted keys"
++	depends on HAVE_TRUSTED_KEYS_ASYMMETRIC
++	default y
++	select KEYCTL_PKEY
++	help
++	  Allow trusted key backends that support asymmetric keys to load
++	  public/private key blobs and expose them through the keyctl
++	  public-key operations (query, encrypt, decrypt, sign, and verify)
++	  without changing support for sealed symmetric keys.
++
+ config TRUSTED_KEYS_DEBUG
+ 	bool "Debug trusted keys"
+ 	depends on HAVE_TRUSTED_KEYS_DEBUG
 diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
-index 665b2c37734b..1db6497ba297 100644
+index 1db6497ba297..6f96a1ab2de0 100644
 --- a/security/keys/trusted-keys/trusted_core.c
 +++ b/security/keys/trusted-keys/trusted_core.c
-@@ -149,6 +149,14 @@ static struct trusted_key_payload *trusted_payload_alloc(struct key *key)
- 	return p;
+@@ -6,6 +6,44 @@
+  * See Documentation/security/keys/trusted-encrypted.rst
+  */
+ 
++/**
++ * DOC: Asymmetric Trusted Keys
++ *
++ * When ``CONFIG_TRUSTED_KEYS_ASYMMETRIC`` is enabled, a trust source backend
++ * that selects ``CONFIG_HAVE_TRUSTED_KEYS_ASYMMETRIC`` can load hardware-bound
++ * asymmetric key blobs through the ``trusted`` key type and expose public-key
++ * operations via ``KEYCTL_PKEY_QUERY``, ``KEYCTL_PKEY_ENCRYPT``,
++ * ``KEYCTL_PKEY_DECRYPT``, ``KEYCTL_PKEY_SIGN``, and ``KEYCTL_PKEY_VERIFY``.
++ *
++ * Keeping the private portion sealed to a hardware root of trust prevents
++ * private key material from residing in plaintext on disk or in kernel memory.
++ * A privileged provisioning agent can load the wrapped key blob once into a
++ * kernel keyring and grant unprivileged or sandboxed consumers (such as
++ * network authentication daemons like ``iwd``, TLS endpoints, or UEFI Secure
++ * Boot Machine Owner Key signing tools) controlled cryptographic use of the
++ * key without exposing the underlying hardware device node (for example
++ * ``/dev/tpm0`` or ``/dev/tpmrm0``) or requiring a userspace PKCS#11 daemon.
++ *
++ * Wiring public-key callbacks onto ``key_type_trusted`` rather than adding a
++ * separate ``key_type_asymmetric`` subtype reuses ``trusted`` trust-source
++ * selection (``trusted.source=``), backend lifecycle, authorization and policy
++ * option parsing, and wrapped blob serialization. Factoring public-key
++ * ``keyctl`` dispatch behind ``CONFIG_KEYCTL_PKEY`` also lets systems enable
++ * hardware-backed asymmetric ``trusted`` keys without enabling software
++ * asymmetric private-key operations (``CONFIG_ASYMMETRIC_KEY_PKEY``).
++ *
++ * Asymmetric ``trusted`` keys are instantiated via
++ * ``"load <hex_blob> [options]"`` with ``key_len == 0``, ``migratable == 0``,
++ * the wrapped blob in ``payload->blob``, and parsed backend metadata in
++ * ``payload->private``. In-kernel symmetric consumers (``dm-crypt``,
++ * ``encrypted-keys``, ``af_alg``, and ``KEYCTL_UPDATE`` resealing) reject
++ * payloads with ``key_len == 0``. Exporting the wrapped blob via
++ * ``KEYCTL_READ`` requires ``read`` permission on the key, whereas
++ * ``KEYCTL_PKEY_*`` operations require only ``search`` permission
++ * (``KEY_NEED_SEARCH``), allowing a consumer to sign or decrypt without being
++ * able to read out the wrapped key blob.
++ */
++
+ #include <keys/user-type.h>
+ #include <keys/trusted-type.h>
+ #include <keys/trusted_tee.h>
+@@ -18,6 +56,7 @@
+ #include <linux/hex.h>
+ #include <linux/init.h>
+ #include <linux/key-type.h>
++#include <linux/keyctl.h>
+ #include <linux/module.h>
+ #include <linux/parser.h>
+ #include <linux/random.h>
+@@ -64,6 +103,14 @@ DEFINE_STATIC_CALL_NULL(trusted_key_unseal,
+ 			*trusted_key_sources[0].ops->unseal);
+ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
+ 			*trusted_key_sources[0].ops->get_random);
++#ifdef CONFIG_TRUSTED_KEYS_ASYMMETRIC
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_query,
++			*trusted_key_sources[0].ops->asym_query);
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_eds_op,
++			*trusted_key_sources[0].ops->asym_eds_op);
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_verify_signature,
++			*trusted_key_sources[0].ops->asym_verify_signature);
++#endif
+ static void (*trusted_key_exit)(void);
+ static unsigned char migratable __ro_after_init;
+ 
+@@ -333,6 +380,78 @@ static void trusted_destroy(struct key *key)
+ 	trusted_payload_free(key->payload.data[0]);
  }
  
-+static void trusted_payload_free(struct trusted_key_payload *p)
++#ifdef CONFIG_TRUSTED_KEYS_ASYMMETRIC
++static int trusted_asym_query(const struct kernel_pkey_params *params,
++			      struct kernel_pkey_query *info)
 +{
-+	if (!p)
-+		return;
-+	kfree_sensitive(p->private);
-+	kfree_sensitive(p);
++	const struct trusted_key_payload *p;
++
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
++
++	return static_call(trusted_key_asym_query)(p, params, info);
 +}
 +
- /*
-  * trusted_instantiate - create a new trusted key
-  *
-@@ -223,7 +231,7 @@ static int trusted_instantiate(struct key *key,
- 	if (!ret)
- 		rcu_assign_keypointer(key, payload);
- 	else
--		kfree_sensitive(payload);
-+		trusted_payload_free(payload);
- 	return ret;
- }
- 
-@@ -232,7 +240,7 @@ static void trusted_rcu_free(struct rcu_head *rcu)
- 	struct trusted_key_payload *p;
- 
- 	p = container_of(rcu, struct trusted_key_payload, rcu);
--	kfree_sensitive(p);
-+	trusted_payload_free(p);
- }
- 
- /*
-@@ -269,7 +277,7 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
- 	ret = datablob_parse(&datablob, new_p);
- 	if (ret != Opt_update) {
- 		ret = -EINVAL;
--		kfree_sensitive(new_p);
-+		trusted_payload_free(new_p);
- 		goto out;
- 	}
- 
-@@ -283,7 +291,7 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
- 	ret = static_call(trusted_key_seal)(new_p, datablob);
- 	if (ret < 0) {
- 		pr_info("key_seal failed (%d)\n", ret);
--		kfree_sensitive(new_p);
-+		trusted_payload_free(new_p);
- 		goto out;
- 	}
- 
-@@ -322,7 +330,7 @@ static long trusted_read(const struct key *key, char *buffer,
-  */
- static void trusted_destroy(struct key *key)
- {
--	kfree_sensitive(key->payload.data[0]);
-+	trusted_payload_free(key->payload.data[0]);
- }
- 
++static int trusted_asym_eds_op(struct kernel_pkey_params *params,
++			       const void *in, void *out)
++{
++	const struct trusted_key_payload *p;
++
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
++
++	return static_call(trusted_key_asym_eds_op)(p, params, in, out);
++}
++
++static int trusted_asym_verify_signature(struct kernel_pkey_params *params,
++					 const void *in, const void *in2)
++{
++	const struct trusted_key_payload *p;
++
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
++
++	return static_call(trusted_key_asym_verify_signature)(p, params,
++							      in, in2);
++}
++
++static void trusted_asym_init(const struct trusted_key_ops *ops)
++{
++	if (!ops->asym_query || !ops->asym_eds_op ||
++	    !ops->asym_verify_signature)
++		return;
++
++	static_call_update(trusted_key_asym_query, ops->asym_query);
++	static_call_update(trusted_key_asym_eds_op, ops->asym_eds_op);
++	static_call_update(trusted_key_asym_verify_signature,
++			   ops->asym_verify_signature);
++	key_type_trusted.asym_query = trusted_asym_query;
++	key_type_trusted.asym_eds_op = trusted_asym_eds_op;
++	key_type_trusted.asym_verify_signature = trusted_asym_verify_signature;
++}
++
++static void trusted_asym_reset(void)
++{
++	static_call_update(trusted_key_asym_query, NULL);
++	static_call_update(trusted_key_asym_eds_op, NULL);
++	static_call_update(trusted_key_asym_verify_signature, NULL);
++	key_type_trusted.asym_query = NULL;
++	key_type_trusted.asym_eds_op = NULL;
++	key_type_trusted.asym_verify_signature = NULL;
++}
++#else
++static inline void trusted_asym_init(const struct trusted_key_ops *ops)
++{
++}
++
++static inline void trusted_asym_reset(void)
++{
++}
++#endif
++
  struct key_type key_type_trusted = {
+ 	.name = "trusted",
+ 	.instantiate = trusted_instantiate,
+@@ -384,6 +503,7 @@ static int __init init_trusted(void)
+ 		static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
+ 		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+ 		static_call_update(trusted_key_get_random, get_random);
++		trusted_asym_init(trusted_key_sources[i].ops);
+ 		migratable = trusted_key_sources[i].ops->migratable;
+ 
+ 		ret = trusted_key_sources[i].ops->init();
+@@ -393,6 +513,7 @@ static int __init init_trusted(void)
+ 			static_call_update(trusted_key_seal, NULL);
+ 			static_call_update(trusted_key_unseal, NULL);
+ 			static_call_update(trusted_key_get_random, NULL);
++			trusted_asym_reset();
+ 			migratable = 0;
+ 		}
+ 
 -- 
 2.47.3
 
