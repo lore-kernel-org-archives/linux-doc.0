@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903038;
-	b=5JWzWRv+piwBT8n3YzH0MXLrDPJqt9Z6FUNrP6JQIyD+XYKY75bN4OxnjRu7I0GPe75M
-	 mz9FAHVp/s5/FBt7+Y1ViLAuk+KBIzKWxNtqDpYxqgS4S0mynQ3MYXGRB6ZtCT7xcLh5J
-	 2WAmUKlPlqZRdt5ytQGcPEjuC42RPsbGzTeTpgzJzLW1cJdiqO7ngpHV0wsG4J5PIMsG6
-	 8Jf6dDfrWXBQ3Ac40F/eFAep8QPLLfdDTqw64/u619qkgBzN+xTiyMeBRjNRqGC3ddwsS
-	 5UbKvhKJD+5CTz6JOc06vcjjkHF5hZ1CS9DJcwmnkNTAV84nV+jpwbOvxcIbX75Aq8A==
+	t=1795903046;
+	b=he345BqTyNAWdNr+OOyzSx7YeYsd7uh8jq3ETFqvkr6VPMx0dpdPBcCBXkvZQ9Bhycui
+	 tsl7Y4ZajCGeA7GzPXIkhqXNpFsVxNrcF4tnd2Hhq4ZNPmG5sDw3PZw2EVg1nFv2QRH5a
+	 jFWVi5pv77FPMLCOf/bctqYP9IvYiK3GLLqlPxKa5OEAyRN2c0ZpNRSlAmZhFfyu/jqo5
+	 xP2GSgHJDZIfv1sP2ZbBdoxBJmWaZvbe6p/GseHjwG8aq8Z5pX1TKsujOjbG/u736IrAa
+	 cYIQOkH0sAhEpaRraoI66ZvehwQf4/Hx2J271O5JTN0cG4UpEd6sRNIinD8sdL8rVUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0d0DEk34CUODqg+wQgZvSkBV0nACppB0+eLqrfQu3Vk=;
-	b=tU8X7J7zO+IwuXdKtg/athl2diXSfOmSi7Ddl4UuYJAE2WMI0sYYj8r2xd5rlGp2E5jy
-	 aks1hfOxXkQFH3u9G/3v6p/rW1WH5dyJl+aiTX2XaTYAaYcpcxq2sjZJokVeOPWPBmqmb
-	 A9RmOeLfLv2m+Q+z+hzC/GHURP0lXwHYhd43swS2XTjK4NlcvjEUMCupvIP+zHSzTGxB0
-	 uz0UfXrj7eX1FH/F3myNbRlYSrtlN3SlO9BX1BcbeCGZ3p/x6h8apBNN51uUkMPqUZzXa
-	 GHh+w3U4LQE30ZtvikZij8CCdKUVgwk+KHFCmyivmn4EcuIy1zFYmzTh2gXHG97aQXw==
+	bh=hA+f6mNsTc9W51csUC2q9wjtv1U7ByYW5lCg1cGqWvg=;
+	b=sqhQwQ3h5ZidH1M0ImDa/5aa5pgaF/ni2Ju2y2L5RLqlP/6j5t3Ckx90SFHmGCsqdLx9
+	 SlI+Ltaz6GVh+if0dA/aebDP6etAnl0KsO5eVeTbPMpSry4EXUSZFGW23ti2mXprnwAfn
+	 wfLIOsadzJx093CQnzbAE7om8v2NVwKhCr4GWuGKhD9thkKnMb/WYFNocKugz+AZ9F92C
+	 4RSAr8rU5ZKCautPu6VogBmWulNOuijQ8kfWneh+Tr/IdrxhandldLUngKBs5MG/DkUwK
+	 R6vPr5lqY2V4kSRHBcJM8le4qFHskJivOVqtjNmIO1uhzlKDY99DvEp9AG+eHLrfkwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIoXVbBo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm3BXmTw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B03DA606A327;
-	Sat, 28 Nov 2026 21:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0FF67606A321;
+	Sat, 28 Nov 2026 21:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIoXVbBo
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8EE5E1F00899;
-	Sat, 28 Nov 2026 21:57:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm3BXmTw
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3ED411F00897;
+	Sat, 28 Nov 2026 21:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903038;
-	bh=0d0DEk34CUODqg+wQgZvSkBV0nACppB0+eLqrfQu3Vk=;
+	s=k20260515; t=1795903045;
+	bh=hA+f6mNsTc9W51csUC2q9wjtv1U7ByYW5lCg1cGqWvg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OIoXVbBo9JC1apRWSdaSUXtXJhQmmRNst+P85fgoK1XZGUcyeFVazr4d0t287iWQD
-	 6zLhi0KyWwGiud4Q3+hmkV5/V71inEkFbMqmgzX7ZwpktLdHl57TLgLRic5Zx2FVvD
-	 xzPUD5UFrExc113QFKRQg4NxS07V4lDK0nELbMjqvcTWleSJzjfQMkhLPqrNl6OXJU
-	 kzs7EGsGJLVDTmH2/AUYkRurOI+1kvoylBwhNXnWRVm/ly92F1I1MT4rcVq0BS8b+F
-	 +gizQT64YfWKbfWY5xFDV+9Dc03nN1bImR+/DXOSwow6lvVUgl+Qc57PsqeQs17ajz
-	 pHSEnWsEyjGbQ==
+	b=Dm3BXmTwMBq0jRkWwhHGWiJZwuMVAPtnvXCyGd4Glmc3vI/N9vKPBHZ+WJM0CCPwX
+	 WNGQN0SzsgsnE8m8eLJKVlKrCBhcMjxkL+HJcnJ96K2zr9KOmQRQx+w/2Ogn7SVmyh
+	 WVLgKxWg/dEpqWBBBFIHsHIbWBad/IOAYXfKqrNt37eUDfIhgVCNRzKg5XN8r5GxLd
+	 fSMy9Jk946YohZsUi3UR7pKgWgfOvJzUsAOrE2Ua2YPw/w1ON2Up8qMplSbBCNdfEw
+	 bTzsqOyDiY6UDpC5HU8EICgmMaZe+yGcd3L5rXv0pxRKouEh9wX3KzvO/+5KjANuPP
+	 SgJsgSUxVK40A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 11/18] tpm: Add persistent hierarchies to tpm2_create_primary()
-Date: Sat, 28 Nov 2026 23:56:13 +0200
-Message-ID: <20261128215621.2253928-12-jarkko@kernel.org>
+Subject: [PATCH v6 13/18] KEYS: trusted: Reject zero-length keys in symmetric consumers
+Date: Sat, 28 Nov 2026 23:56:15 +0200
+Message-ID: <20261128215621.2253928-14-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,348 +94,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TPMKey files can specify a 0x40 MSO permanent handle as parent, requiring
-TPM2_CreatePrimary with the TCG H-2 NIST P-256 template [1].
-
-Populate chip->null_ec_key_{x,y} in tpm2_parse_create_primary() only for
-TPM2_RH_NULL.
-
-Verify the returned key name against the locally computed TPMT_PUBLIC
-digest, and flush the transient handle on validation failure.
-
-[1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-3.1.8
+Asymmetric trusted keys will not carry a raw symmetric key payload
+(key_len == 0). Reject zero-length trusted keys in encrypted-keys,
+af_alg, dm-crypt, and trusted_update() resealing.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm2-sessions.c | 189 ++++++++++++++++---------------
- 1 file changed, 97 insertions(+), 92 deletions(-)
+ crypto/af_alg.c                                  | 2 ++
+ drivers/md/dm-crypt.c                            | 2 +-
+ security/keys/encrypted-keys/masterkey_trusted.c | 5 +++++
+ security/keys/trusted-keys/trusted_core.c        | 2 +-
+ 4 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 4577df7033a2..871343fbe6c4 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1123,10 +1123,11 @@ int tpm2_sessions_init(struct tpm_chip *chip)
- 	return rc;
- }
- #endif /* CONFIG_TCG_TPM2_HMAC */
-+
- /*
-- * A mask containing the object attributes for the kernel held null primary key
-- * used in HMAC encryption. For more information on specific attributes look up
-- * to "8.3 TPMA_OBJECT (Object Attributes)".
-+ * A mask containing the object attributes for the TCG mandated H-2 ECC P-256
-+ * primary storage key template. For more information on specific attributes
-+ * look up "8.3 TPMA_OBJECT (Object Attributes)".
-  */
- #define TPM2_OA_NULL_KEY ( \
- 	TPM2_OA_NO_DA | \
-@@ -1156,21 +1157,23 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- {
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
--	u16 len = TPM_HEADER_SIZE;
-+	u8 resp_name[TPM2_NULL_NAME_SIZE];
- 	u32 total_len = be32_to_cpu(head->length);
- 	u32 val32, param_len, keyhandle;
--	u16 val;
-+#ifdef CONFIG_TCG_TPM2_HMAC
-+	const u8 *ec_x, *ec_y;
-+#endif
-+	int rc = -EIO;
-+	u16 val, len;
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index ab84c4488a15..133cb88e3c12 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -323,6 +323,8 @@ static const u8 *key_data_ptr_trusted(const struct key *key,
+ 	if (IS_ERR_OR_NULL(tkp))
+ 		return ERR_PTR(-EKEYREVOKED);
  
- 	if (!tpm_buf_read_u32(buf, &offset_r, &keyhandle))
- 		return -EIO;
++	if (!tkp->key_len)
++		return ERR_PTR(-EINVAL);
+ 	*datalen = tkp->key_len;
  
--	if (handle)
--		*handle = keyhandle;
--	else
--		tpm2_flush_context(chip, keyhandle);
--
- 	if (!tpm_buf_read_u32(buf, &offset_r, &param_len))
--		return -EIO;
-+		goto err;
-+	if (total_len < TPM_HEADER_SIZE + 8 ||
-+	    param_len > total_len - TPM_HEADER_SIZE - 8)
-+		goto err_inval;
+ 	return tkp->key;
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index 02038a9cd21d..1e034c747d39 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -2492,7 +2492,7 @@ static int set_key_trusted(struct crypt_config *cc, struct key *key)
+ 	if (!tkp)
+ 		return -EKEYREVOKED;
  
- 	/*
- 	 * param_len doesn't include the header, but all the other
-@@ -1179,183 +1182,185 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	 */
- 	param_len += TPM_HEADER_SIZE;
+-	if (cc->key_size != tkp->key_len)
++	if (!tkp->key_len || cc->key_size != tkp->key_len)
+ 		return -EINVAL;
  
--	if (param_len + 8 > total_len)
--		return -EINVAL;
--
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_t = offset_r;
--	if (name) {
--		/*
--		 * now we have the public area, compute the name of
--		 * the object
--		 */
--		put_unaligned_be16(TPM_ALG_SHA256, name);
--		sha256(&buf->data[offset_r], len, name + 2);
--	}
-+	offset_r += len;
-+	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
-+		goto err_inval;
-+
-+	/*
-+	 * Now we have the public area, compute the name of the object.
-+	 */
-+	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
-+	sha256(&buf->data[offset_t], len, resp_name + 2);
+ 	memcpy(cc->key, tkp->key, cc->key_size);
+diff --git a/security/keys/encrypted-keys/masterkey_trusted.c b/security/keys/encrypted-keys/masterkey_trusted.c
+index e6d22ce77e98..8c6e6bdd8ef7 100644
+--- a/security/keys/encrypted-keys/masterkey_trusted.c
++++ b/security/keys/encrypted-keys/masterkey_trusted.c
+@@ -36,6 +36,11 @@ struct key *request_trusted_key(const char *trusted_desc,
  
- 	/* validate the public key */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
-+		goto err;
- 
- 	/* key type (must be what we asked for) */
- 	if (val != TPM_ALG_ECC)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
-+		goto err;
- 
- 	/* name algorithm */
- 	if (val != TPM_ALG_SHA256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
--		return -EIO;
-+		goto err;
- 
- 	/* object properties */
- 	if (val32 != TPM2_OA_NULL_KEY)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* auth policy (empty) */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != 0)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key parameters */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM_ALG_AES)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key length */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != AES_KEY_BITS)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric encryption scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM_ALG_CFB)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* signing scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* ECC Curve */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM2_ECC_NIST_P256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* KDF Scheme */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* extract public key (x and y points) */
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
--	if (val != EC_PT_SZ)
--		return -EINVAL;
-+		goto err;
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
- #ifdef CONFIG_TCG_TPM2_HMAC
--	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
-+	ec_x = &buf->data[offset_t];
- #endif
- 	offset_t += val;
- 
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
--		return -EIO;
--
--	if (val != EC_PT_SZ)
--		return -EINVAL;
-+		goto err;
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
- #ifdef CONFIG_TCG_TPM2_HMAC
--	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
-+	ec_y = &buf->data[offset_t];
- #endif
- 	offset_t += val;
- 
--	/* original length of the whole TPM2B */
--	offset_r += len;
--
- 	/* should have exactly consumed the TPM2B public structure */
- 	if (offset_t != offset_r)
--		return -EINVAL;
--	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation data (skip) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation digest (must be sha256) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* TPMT_TK_CREATION follows */
- 	/* tag, must be TPM_ST_CREATION (0x8021) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &val))
--		return -EIO;
--
-+		goto err;
- 	if (val != TPM2_ST_CREATION || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* hierarchy */
- 	if (!tpm_buf_read_u32(buf, &offset_r, &val32))
--		return -EIO;
--
-+		goto err;
- 	if (val32 != hierarchy || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* the ticket digest HMAC (might not be sha256) */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
--
-+		goto err;
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/*
- 	 * finally we have the name, which is a sha256 digest plus a 2
- 	 * byte algorithm type
- 	 */
- 	if (!tpm_buf_read_u16(buf, &offset_r, &len))
--		return -EIO;
-+		goto err;
-+	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
-+		goto err_inval;
-+	if (offset_r + len > tpm_buf_length(buf))
-+		goto err;
- 
--	if (offset_r + len != param_len + 8)
--		return -EINVAL;
--	if (len != SHA256_DIGEST_SIZE + 2)
--		return -EINVAL;
-+	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
-+		dev_err(&chip->dev, "primary key name comparison failed\n");
-+		goto err_inval;
+ 	down_read(&tkey->sem);
+ 	tpayload = tkey->payload.data[0];
++	if (!tpayload->key_len) {
++		up_read(&tkey->sem);
++		key_put(tkey);
++		return ERR_PTR(-EINVAL);
 +	}
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
--	if (memcmp(chip->null_key_name, &buf->data[offset_r],
--		   SHA256_DIGEST_SIZE + 2) != 0) {
--		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
--		return -EINVAL;
-+	if (hierarchy == TPM2_RH_NULL) {
-+		if (name == chip->null_key_name) {
-+			memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
-+			memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
-+		} else if (memcmp(chip->null_key_name, resp_name,
-+				  sizeof(resp_name)) != 0) {
-+			dev_err(&chip->dev,
-+				"NULL Seed name comparison failed\n");
-+			goto err_inval;
-+		}
- 	}
- #endif
- 
-+	if (name)
-+		memcpy(name, resp_name, sizeof(resp_name));
-+
-+	if (handle)
-+		*handle = keyhandle;
-+	else
-+		tpm2_flush_context(chip, keyhandle);
-+
- 	return 0;
-+
-+err_inval:
-+	rc = -EINVAL;
-+err:
-+	tpm2_flush_context(chip, keyhandle);
-+	return rc;
- }
- 
- /**
-@@ -1467,7 +1472,7 @@ int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handle,
- 	tpm_buf_append_u32(buf, 0);
- 
- 	rc = tpm_transmit_cmd(chip, buf, 0,
--			      "attempting to create NULL primary");
-+			      "attempting to create primary key");
- 
- 	if (rc == TPM2_RC_SUCCESS)
- 		rc = tpm2_parse_create_primary(chip, buf, handle, hierarchy,
+ 	*master_key = tpayload->key;
+ 	*master_keylen = tpayload->key_len;
+ error:
+diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
+index 27756fc906b9..665b2c37734b 100644
+--- a/security/keys/trusted-keys/trusted_core.c
++++ b/security/keys/trusted-keys/trusted_core.c
+@@ -249,7 +249,7 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
+ 	if (key_is_negative(key))
+ 		return -ENOKEY;
+ 	p = key->payload.data[0];
+-	if (!p->migratable)
++	if (!p->migratable || !p->key_len)
+ 		return -EPERM;
+ 	if (datalen == 0 || datalen > 32767 || !prep->data)
+ 		return -EINVAL;
 -- 
 2.47.3
 
