@@ -1,57 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894305;
-	b=wGyzI8aMEV6H/LXAvJ+QchvhgsIgsvik0tRmtKIaxIWHy/1jbrF+KB6Q5qFiKxCR8RNP
-	 Uir7KV93KKOfHNzmLKhQ70sfusC1TG/m0o79DmcsuXyiZ5ExYtg1sfCq/7ipShg9MXYqK
-	 zF65aHblXinohaYNn/k/vrU1ilqyqqN7f4JJDtut77Jr0IMBPjTciVFhOYc1IWjrGCsYo
-	 iOlglUOjxGw6P6YBwbTp89HqVG4W8o8y/+jmu2BW2Da5aUlEGFCTtvhDblAvBzjemqmDc
-	 lzxLTzg9NHqH8BfFn0GMZUgxLqyuuIeeT37Xwgm4LXtxVZCgh0A07zCxtQyyBgIyjgA==
+	t=1795894837;
+	b=XgF9uUxoEkNiki3mq1qV+m9h4qHpa2GUXoHQNAZU2Dx/aOAsXVePlDwXdMBxYtJG6Gqb
+	 GuGpVAdXbG3CI8l/v8DQ5mkaNduQDIu8v1H9+HiDEOa60doZzuoznCpEMsacoxes2clIe
+	 8RiNsbd/hmA6DfI3jj8+lT0Ql//J3ZoRwpVzlZZ0fGkt38OQUDYkhSZzPZnb+3K9emuAE
+	 bGELPIgqrlSSvRDxDy8eyuMsb1TfOt+B+SUz25DoGJTmWZo8qP6qZRiaQioTGkvSmkq3b
+	 eeXVZz06CjALTjLJDF5sNzXDXFY59SlVqQCF8NMFD/YxXhMx4uSZlPSuQvHJpmI1ziA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894305;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MngNdPscypaonO0l5Gor4LyBlEGi6gvrZHW3fLl/axs=;
-	b=lyu4qmX5bP3wClR7i0sQYPHCYDWQTNxcKRPPqsMOjCNV+nJuTglA+o/P2dZxlXrCLZP1
-	 YNuA650REdrPL8nHVZtllFHaXYALtaRceitB5p2Gq6eaEikQ28qjh2+1G3kk4hL1Y4zGW
-	 oiQP+BEe9/tGiI8hxBzzYIdcg+3UkAe+PlMB6foTJfumQJzbLOsuq33atmzs+Ljw4LLaZ
-	 O9uVXE8l99irNnn3O+IS/jZCSOlLc1ZlLgECCPPJj2h3dQpYiDX2AeUHxDIWCSezVTf9l
-	 rPLfT//6hpX9qk3bbR5ghi2WXJaV611lTqD/YJ2xHVzMAZQ71mYl8/Nh1hEa0d4I4xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AHnTPMtbz+vHuSoHDyt2UgwGrX8MeB4+2PRxiDzGstE=;
+	b=4FZ9u0cg01dKPLk3jvEO/Db6Og0GK0Lctk2qZVfTSEDSW7JAPb1atWSp/PtanVQbKrgI
+	 Pui134bQk+P2/0P6ZuE4HyH7pci6adUKf5NMHWcN75OR9y78Zr4v1t1XRS0LcE0RmJIij
+	 fH0NHMrGiHug5xbV2pJ+dJGyZQcgmOobtIMQVw6t8MCDzSPWYsXFNipsKguy12ATo6hcf
+	 2UaqW1KViFAw7t+zJYEOE4d+Kp8N4IcYzSpNnGEasw3pP0X+Wzug/smRRDDIaGCMSbHQk
+	 KZSn4dBNnBaRnfTA/+VGjq8Ypubkf1vSWyx660bUnvZQ2NG7DOHpMQZhG7bhjUilGOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.53
-Received: from lgeamrelo13.lge.com (lgeamrelo13.lge.com [156.147.23.53])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=cs.cmu.edu;
+	spf=pass smtp.mailfrom=andrew.cmu.edu;
+	dkim=pass header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=KlZJx0UR;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53873606A687
-	for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 19:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53873606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
-	by 156.147.23.53 with ESMTP; 29 Nov 2026 04:31:35 +0900
-X-Original-SENDERIP: 156.147.1.126
-X-Original-MAILFROM: trieu2.huynh@lge.com
-Received: from unknown (HELO trieu2-huynh-trieuhpn-ubuntu24.bee-live.svc.cluster.local) (10.159.39.62)
-	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:35 +0900
-X-Original-SENDERIP: 10.159.39.62
-X-Original-MAILFROM: trieu2.huynh@lge.com
-From: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-Subject: [RFC PATCH 4/6] PM: hibernate: write compress-on-copy records directly
-Date: Sun, 29 Nov 2026 04:31:25 +0900
-Message-ID: <20261128193127.16638-5-trieu2.huynh@lge.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261128193127.16638-1-trieu2.huynh@lge.com>
-References: <20261128193127.16638-1-trieu2.huynh@lge.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DFE606A324
+	for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 19:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89DFE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.cmu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=KlZJx0UR
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-53664b4860bso99721421cf.1
+        for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 11:40:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cs.cmu.edu; s=google-2021; t=1795894834; x=1796499634; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AHnTPMtbz+vHuSoHDyt2UgwGrX8MeB4+2PRxiDzGstE=;
+        b=KlZJx0UR7UGzsSH/+ATOcP/6I5FS+rIrMLoDva3ynKfPnJUvEOJFyJ1/UdISA12tTu
+         8dVNpprMqPoGRT39tjfsgzQ7yWL6swgQ4NsF6YRNEi/lSo6coPxetRZhysasbZFFeu+V
+         UntrAr7rG4hB+amvLjV987Ek3RveDGQTW5ZC0WQNL5tsm4VYQ4ZKInqJijyXDD4ml7Z/
+         kDnBGsB6lHV0ijt7uXOBuMVJSX+bqAXa11tGGQdXjzDTr09nfZ5URPwSWez4rYgxtA02
+         Clh1eLIAYIaAzujwbL+gj9oIcEbRDPrTtEnzb88cVbmL4erbM+wOafmxdtmBY4n4BSRK
+         gMsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795894834; x=1796499634;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AHnTPMtbz+vHuSoHDyt2UgwGrX8MeB4+2PRxiDzGstE=;
+        b=Ia5AGYvTrFMg2mqPi7AFjHSLqxqe12pzyO44KeNKIjU+XTEQiFfGmljEu4OPK3M4RN
+         HiRU4mZy6GrRXLUjY2sH3zI/sYD80/3/6TMtklIB4PgG9h7Ljrali7YQ7ZXEkBoAYzQe
+         qVN+g+S7gsHOQreXUDp6KxHtzAvLIojyGI4iqDD4kjLPTlOAI9Hwfm7ORn6lITei0pNl
+         Sx2tTk1UMCG7r2+U1RSSIJMjGJzN7rUST21WhazIiJxTN9EeEzn9Ct+PoQBg+OHrbyHC
+         WYZRuta9hcVj5ZzNOWKwSLhHW9ldx9Ws1MXCmVQeIe2IUOd8gK5O1ssVHQea9p3zQtcd
+         zqyg==
+X-Forwarded-Encrypted: i=1; AL+hErFH56eerq5hB/8LnMwaDtgboSu6Pwnpp90T0HnipXnl+MmS6sAnzJIW2M7eBE8hcucbgF51kMETQvg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZNLPcOeaR9HXQmvauXJ2FzFFuIJQm3SQqWVBiIjlSwDjT294U
+	9jiftYqSiRWxM6iXNbvbnHez/5+irHR6ZgsHe2ARTF9wKHYGh7ye9d2EDxfhfyO69w==
+X-Gm-Gg: AZFdTZemvsP/9zKgMRadhW1Cl6czmoZ00pI2qEsZ7yQjl0ZhSXjD1aypoK+OKWswnZM
+	XDyGTbS40Z8iGBXkMm6vSMycnpDp1/81vmvsTOHXyZHPpux5qGvt/Zgal6RWjC/Eg/FOkTGEdwo
+	GdFEqxmX3We95vCd93A/TQirRkzvIUaPeMEiEQUwlZveuwOuWVIjtOWCAw63hHy+M0e6Dmn8T4m
+	y8B67i/XxtR0+3OYhtAvj6Bs5jjDAfMQSFDs/V3i81NJt9uFW3a1hW1mgMcmJoEvUO5ktaZedCW
+	t0z8mMC82OHgmPYcxNfiB43eQPQckSzi3KMCVNeRtvqXI/I7R6UbfX1RXXTnVwHQ2ChUcyIfh6B
+	Dvvw7gNharbdTY7ksMh5EK+NeDkR/zEDlrRRWtc3kQJ00wV7RAYaMWnVEPXsmOfWVqDGc9FOFBS
+	fN4se3XO+MCg7E730B+5/t/s152Eg77ExEVWwFYrO16ohW8EE2N8ZzYY0mjdt5fzVho2avW2lyK
+	7WluZOfYPhEqrryxlbO6SeBSDSWpcwaqNqv6PHmxCgqnq6kk9NaSv+G3lAzk677UfESkYlbU+S4
+	en/b7pu3lnYOUDGrGnApErY3SZYNcodVZzY0dcqd+uwaSiFD4YeGUeYqQUdbF33MmLSKp+I=
+X-Received: by 2002:a05:622a:1b94:b0:55c:4382:7c4e with SMTP id d75a77b69052e-55d76a2685emr533288931cf.16.1795894834381;
+        Sat, 28 Nov 2026 11:40:34 -0800 (PST)
+Received: from cs.cmu.edu (tempest.elijah.cs.cmu.edu. [128.2.210.10])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889ea4csm239456721cf.26.2026.11.28.11.40.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 11:40:33 -0800 (PST)
+Date: Sat, 28 Nov 2026 14:40:20 -0500
+From: Jan Harkes <jaharkes@cs.cmu.edu>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rheinsberg <david@readahead.eu>,
+	Hugh Dickins <hughd@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>,
+	Alex Shi <alexs@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Rientjes <rientjes@google.com>,
+	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Stephen Rothwell <sfr@canb.auug.org.au>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>, linux-mm@kvack.org,
+	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
+ container's mapping
+Message-ID: <20261128194020.lc5sblsbe6pvv5mm@cs.cmu.edu>
+Mail-Followup-To: Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rheinsberg <david@readahead.eu>,
+	Hugh Dickins <hughd@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>,
+	Alex Shi <alexs@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Rientjes <rientjes@google.com>,
+	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Stephen Rothwell <sfr@canb.auug.org.au>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>, linux-mm@kvack.org,
+	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+ <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
+ <20261128010821.irhzl7qcqahz6onx@cs.cmu.edu>
+ <20261127222308.a372076fef9e470ea264cbb5@linux-foundation.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,372 +142,48 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127222308.a372076fef9e470ea264cbb5@linux-foundation.org>
 
-The compress-on-copy pool already holds compressed data records.  The stock
-compressed writer, however, reads the decompressed stream from
-snapshot_read_next() and compresses it again.  That second pass wastes CPU
-in swap-out and does not use the pool layout.
+On Fri, Nov 27, 2026 at 10:23:08PM -0800, Andrew Morton wrote:
+> On Fri, 27 Nov 2026 20:10:13 -0500 Jan Harkes <jaharkes@cs.cmu.edu> wrote:
+> > > Yeah, I hit this while getting
+> > > tools/testing/selftests/mm/memory-failure.c to work on all Linux
+> > > filesystems.
+> > 
+> > Did you test this without the actual Coda userspace? What was the
+> > cache consistency model your userspace was using?
+> 
+> Couldn't figure out how to get Venus working (I wouldn't know what a
+> coda is if it bit me on the foot!) so a mockup thing over tmpfs was
+> used in place.
+> 
+> <tries harder>
+> 
+> OK, reran with real Venus and a writable file on the server.  The below
+> repro makes a writable shared mapping, then opens and maps it again
+> while the first mapping is live.  All 300 first mappings succeeded and
+> 299 of the 300 second mappings failed with EPERM.  This uses one Coda
+> file and doesn't depend on Venus changing containers between opens.
+> 
+> That one-line-removal fixes this up.
 
-Write the pool records directly in the existing compressed image format
-using a single direct-map bounce page so swap_write_page() never receives a
-vmalloc staging address in its synchronous I/O fallback path.  The header
-and metadata pages still go through snapshot_read_next(); the metadata
-chunks are compressed while writing.  The data records are then emitted
-from the pool as a size_t compressed length followed by the compressed
-bytes and page padding.  The writer sets reqd_free_pages(), reports the
-total compressed payload bytes in kbytes to match the stock compressed
-writer, and reuses swap_write_page(), hib_bio_batch and CMP_*/UNC_*.
+Thank you so much for running that test. Rereading what I wrote, I'm
+sorry for my tone and truly appreciate the effort you put in reproducing
+the bug.
 
-The CRC still covers the uncompressed metadata and data stream, as required
-by the on-disk format.  It is updated from the metadata pages and from each
-record as it is decompressed for validation.  This keeps the resume path
-and the image header unchanged.
+Now I am really confused as to what the use of file->f_mapping actually
+is. I thought I understood how this mmap stuff worked, but clearly I do not.
 
-hibernate=nocompress continues to use the stock raw writer and decompresses
-the pool through snapshot_read_next().
+> I also hit a lockdep splat along the way.  That's also appended along
+> with a slop-coded "fix" which I haven't even looked at, sorry.  But it
+> did make the splat go away.
 
-Signed-off-by: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
----
- Documentation/power/swsusp.rst |   6 +-
- kernel/power/power.h           |  29 +++++++
- kernel/power/snapshot.c        |  42 +++++++--
- kernel/power/swap.c            | 152 ++++++++++++++++++++++++++++++++-
- 4 files changed, 216 insertions(+), 13 deletions(-)
+Sweet, it may be slop coded but it looks good. It fixes both the lockdep
+my moving the upcall copy_to_user outside of the locked region, but it
+also corrects an obvious bug in the error handling when copy_to_user fails.
 
-diff --git a/Documentation/power/swsusp.rst b/Documentation/power/swsusp.rst
-index b6fcf0448f68..0ab7bc6173de 100644
---- a/Documentation/power/swsusp.rst
-+++ b/Documentation/power/swsusp.rst
-@@ -79,8 +79,10 @@ that holds 32-page chunks compressed with the hibernation codec.  The pool is
- taken from the copy pages already marked in ``copy_bm``; no pointer array and
- no separate pool allocator are used.  ``copy_data_pages()`` compresses each
- chunk while creating the image and ``snapshot_read_next()`` decompresses it
--for the writer.  The on-disk image, the resume path and the CRC layout are
--unchanged.
-+for the writer.  For compressed images the pool records are written directly
-+in the existing length-prefixed format; only the metadata pages are
-+compressed while writing.  The on-disk image, the resume path and the CRC
-+layout are unchanged.
- 
- Enable it with ``hibernate=compress_on_copy``.  With ``on``, the stock
- copy-page allocation is tried first.  If it completes, the stock image is
-diff --git a/kernel/power/power.h b/kernel/power/power.h
-index a361a8eaa9af..436e097b8675 100644
---- a/kernel/power/power.h
-+++ b/kernel/power/power.h
-@@ -181,6 +181,7 @@ struct snapshot_handle {
- extern unsigned int snapshot_additional_pages(struct zone *zone);
- extern unsigned long snapshot_get_image_size(void);
- extern int snapshot_read_next(struct snapshot_handle *handle);
-+unsigned int snapshot_nr_meta_pages(void);
- 
- /* kernel/power/snapshot.c: compress-on-copy pool */
- #ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
-@@ -188,6 +189,13 @@ bool snapshot_cocopy_enabled(void);
- int snapshot_cocopy_set_enabled(bool enable);
- bool snapshot_cocopy_active(void);
- void snapshot_cocopy_finish(int error);
-+void snapshot_cocopy_read_start(void);
-+int snapshot_cocopy_next_record(const void **record, u32 *len);
-+void *snapshot_cocopy_unc(void);
-+int snapshot_cocopy_compress(const void *src, unsigned int len,
-+			     const void **record, u32 *dst_len);
-+int snapshot_cocopy_decompress(const void *src, unsigned int len, void *dst,
-+			       unsigned int *dst_len);
- void snapshot_cocopy_release(void);
- #else
- static inline bool snapshot_cocopy_enabled(void) { return false; }
-@@ -199,6 +207,27 @@ static inline int snapshot_cocopy_set_enabled(bool enable)
- 
- static inline bool snapshot_cocopy_active(void) { return false; }
- static inline void snapshot_cocopy_finish(int error) {}
-+static inline void snapshot_cocopy_read_start(void) {}
-+
-+static inline int snapshot_cocopy_next_record(const void **record, u32 *len)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline void *snapshot_cocopy_unc(void) { return NULL; }
-+
-+static inline int snapshot_cocopy_compress(const void *src, unsigned int len,
-+					   const void **record, u32 *dst_len)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int snapshot_cocopy_decompress(const void *src, unsigned int len,
-+					     void *dst, unsigned int *dst_len)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
- static inline void snapshot_cocopy_release(void) {}
- #endif
- extern int snapshot_write_next(struct snapshot_handle *handle);
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index 92ba3706366d..45be309065f9 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -1664,6 +1664,11 @@ bool snapshot_cocopy_active(void)
- 	return READ_ONCE(cocopy.active);
- }
- 
-+void *snapshot_cocopy_unc(void)
-+{
-+	return cocopy.unc;
-+}
-+
- static int cocopy_init_codec(void)
- {
- 	const char *name = hib_comp_algo[0] ? hib_comp_algo :
-@@ -1706,8 +1711,23 @@ static int cocopy_compress(const void *src, unsigned int len, u32 *dst_len)
- 	return 0;
- }
- 
--static int cocopy_decompress(const void *src, unsigned int len, void *dst,
--			     unsigned int *dst_len)
-+/* *record points into cocopy.cmp until the next compress or record read. */
-+int snapshot_cocopy_compress(const void *src, unsigned int len,
-+			     const void **record, u32 *dst_len)
-+{
-+	int ret;
-+
-+	ret = cocopy_compress(src, len, dst_len);
-+	if (ret)
-+		return ret;
-+
-+	*(size_t *)cocopy.cmp = *dst_len;
-+	*record = cocopy.cmp;
-+	return 0;
-+}
-+
-+int snapshot_cocopy_decompress(const void *src, unsigned int len, void *dst,
-+			       unsigned int *dst_len)
- {
- 	if (cocopy.codec == COCOPY_LZO) {
- 		size_t out = UNC_SIZE;
-@@ -2004,7 +2024,7 @@ static void cocopy_read_reset(void)
- 	cocopy.read_started = false;
- }
- 
--static void cocopy_read_start(void)
-+void snapshot_cocopy_read_start(void)
- {
- 	memory_bm_position_reset(&copy_bm);
- 	cocopy.read_pfn = memory_bm_next_pfn(&copy_bm);
-@@ -2015,7 +2035,8 @@ static void cocopy_read_start(void)
- 	cocopy.read_started = true;
- }
- 
--static int cocopy_next_record(const void **record, u32 *len)
-+/* *record points into cocopy.cmp until the next compress or record read. */
-+int snapshot_cocopy_next_record(const void **record, u32 *len)
- {
- 	size_t record_len;
- 	u32 cmp_len;
-@@ -2050,14 +2071,14 @@ static int cocopy_read_next_page(void *dst)
- 	int error;
- 
- 	if (!cocopy.read_started)
--		cocopy_read_start();
-+		snapshot_cocopy_read_start();
- 
- 	if (cocopy.read_chunk_pos >= cocopy.read_chunk_pages) {
--		error = cocopy_next_record(&record, &len);
-+		error = snapshot_cocopy_next_record(&record, &len);
- 		if (error)
- 			return error;
--		error = cocopy_decompress(record + CMP_HEADER, len,
--					  cocopy.unc, &unc_len);
-+		error = snapshot_cocopy_decompress(record + CMP_HEADER, len,
-+						   cocopy.unc, &unc_len);
- 		if (error)
- 			return error;
- 		if (!unc_len || unc_len > UNC_SIZE ||
-@@ -2848,6 +2869,11 @@ unsigned long snapshot_get_image_size(void)
- 	return nr_copy_pages + nr_meta_pages + 1;
- }
- 
-+unsigned int snapshot_nr_meta_pages(void)
-+{
-+	return nr_meta_pages;
-+}
-+
- static int init_header(struct swsusp_info *info)
- {
- 	memset(info, 0, sizeof(struct swsusp_info));
-diff --git a/kernel/power/swap.c b/kernel/power/swap.c
-index 09eb3843dffe..9a1c60e7f7da 100644
---- a/kernel/power/swap.c
-+++ b/kernel/power/swap.c
-@@ -951,6 +951,148 @@ static int save_compressed_image(struct swap_map_handle *handle,
- 	return ret;
- }
- 
-+/*
-+ * Write a compress-on-copy image.  The metadata pages are compressed here;
-+ * the data records were compressed in copy_data_pages() and are written from
-+ * the pool without another compression pass.  The CRC still covers the
-+ * uncompressed metadata and data stream, so it is computed while the records
-+ * are decompressed for validation.
-+ */
-+#ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
-+static int save_cocopy_image(struct swap_map_handle *handle,
-+			     struct snapshot_handle *snapshot,
-+			     unsigned int nr_to_write)
-+{
-+	unsigned int meta_pages = snapshot_nr_meta_pages();
-+	unsigned int done = 0, data_pages = 0, nr_pages = 0;
-+	unsigned int i, expected, m = max(1U, nr_to_write / 10);
-+	char *unc = snapshot_cocopy_unc();
-+	struct hib_bio_batch hb;
-+	u64 compressed_bytes = 0;
-+	unsigned char *page;
-+	const void *record;
-+	ktime_t start, stop;
-+	u32 len, crc = 0;
-+	int ret = 0, err2;
-+
-+	if (WARN_ON_ONCE(nr_to_write < meta_pages))
-+		return -EINVAL;
-+	expected = nr_to_write - meta_pages;
-+
-+	page = (void *)__get_free_page(GFP_NOIO | __GFP_HIGH);
-+	if (!page) {
-+		pr_err("Failed to allocate bounce page\n");
-+		return -ENOMEM;
-+	}
-+
-+	hib_init_batch(&hb);
-+	handle->crc32 = 0;
-+	handle->reqd_free_pages = reqd_free_pages();
-+	pr_info("Saving compress-on-copy image data (%u pages)...\n",
-+		nr_to_write);
-+	start = ktime_get();
-+
-+	while (done < meta_pages) {
-+		unsigned int n = min_t(unsigned int, UNC_PAGES,
-+				       meta_pages - done);
-+
-+		for (i = 0; i < n; i++) {
-+			ret = snapshot_read_next(snapshot);
-+			if (ret <= 0) {
-+				if (!ret)
-+					ret = -ENODATA;
-+				goto out_finish;
-+			}
-+			memcpy(unc + i * PAGE_SIZE, data_of(*snapshot),
-+			       PAGE_SIZE);
-+			crc = crc32_le(crc, data_of(*snapshot), PAGE_SIZE);
-+			if (!(nr_pages % m))
-+				pr_info("Image saving progress: %3d%%\n",
-+					nr_pages / m * 10);
-+			nr_pages++;
-+		}
-+
-+		ret = snapshot_cocopy_compress(unc, n * PAGE_SIZE,
-+					       &record, &len);
-+		if (ret) {
-+			pr_err("Compress-on-copy: metadata compression failed\n");
-+			goto out_finish;
-+		}
-+		compressed_bytes += len;
-+		ret = write_compressed_record(handle, page, record, len, &hb);
-+		if (ret)
-+			goto out_finish;
-+		done += n;
-+	}
-+
-+	/* Read compressed data records directly from the pool. */
-+	snapshot_cocopy_read_start();
-+	while ((ret = snapshot_cocopy_next_record(&record, &len)) == 0) {
-+		unsigned int unc_len, chunk_pages;
-+
-+		ret = snapshot_cocopy_decompress(record + CMP_HEADER, len,
-+						 unc, &unc_len);
-+		if (ret || !unc_len || (unc_len & (PAGE_SIZE - 1))) {
-+			ret = -EINVAL;
-+			goto out_finish;
-+		}
-+		chunk_pages = unc_len / PAGE_SIZE;
-+		if (data_pages + chunk_pages > expected) {
-+			ret = -EINVAL;
-+			goto out_finish;
-+		}
-+
-+		compressed_bytes += len;
-+		ret = write_compressed_record(handle, page, record, len, &hb);
-+		if (ret)
-+			goto out_finish;
-+
-+		for (i = 0; i < chunk_pages; i++) {
-+			if (!(nr_pages % m))
-+				pr_info("Image saving progress: %3d%%\n",
-+					nr_pages / m * 10);
-+			nr_pages++;
-+		}
-+
-+		crc = crc32_le(crc, unc, unc_len);
-+		data_pages += chunk_pages;
-+	}
-+	if (ret != -ENODATA)
-+		goto out_finish;
-+	if (data_pages != expected) {
-+		ret = -ENODATA;
-+		goto out_finish;
-+	}
-+
-+	handle->crc32 = crc;
-+	ret = 0;
-+
-+out_finish:
-+	err2 = hib_wait_io(&hb);
-+	hib_finish_batch(&hb);
-+	free_page((unsigned long)page);
-+	stop = ktime_get();
-+	if (!ret)
-+		ret = err2;
-+	if (!ret) {
-+		swsusp_show_speed(start, stop, nr_to_write, "Wrote");
-+		pr_info("Image size after compression: %llu kbytes\n",
-+			compressed_bytes >> 10);
-+		pr_info("Image saving done\n");
-+	} else {
-+		pr_err("Image saving failed: %d\n", ret);
-+	}
-+	return ret;
-+}
-+#else /* !CONFIG_HIBERNATION_COMPRESS_ON_COPY */
-+static inline int save_cocopy_image(struct swap_map_handle *handle,
-+				    struct snapshot_handle *snapshot,
-+				    unsigned int nr_to_write)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif /* !CONFIG_HIBERNATION_COMPRESS_ON_COPY */
-+
- static int enough_swap(unsigned int nr_pages)
- {
- 	unsigned int free_swap = count_swap_pages(root_swap, 1);
-@@ -1005,9 +1147,13 @@ int swsusp_write(unsigned int flags)
- 	header = (struct swsusp_info *)data_of(snapshot);
- 	error = swap_write_page(&handle, header, NULL);
- 	if (!error) {
--		error = (flags & SF_NOCOMPRESS_MODE) ?
--			save_image(&handle, &snapshot, pages - 1) :
--			save_compressed_image(&handle, &snapshot, pages - 1);
-+		if (flags & SF_NOCOMPRESS_MODE)
-+			error = save_image(&handle, &snapshot, pages - 1);
-+		else if (snapshot_cocopy_active())
-+			error = save_cocopy_image(&handle, &snapshot, pages - 1);
-+		else
-+			error = save_compressed_image(&handle, &snapshot,
-+						      pages - 1);
- 	}
- out_finish:
- 	error = swap_writer_finish(&handle, flags, error);
--- 
-2.43.0
+Thank you,
 
+Jan
