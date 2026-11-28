@@ -1,143 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878428;
-	b=ABE/6tceJudtjbmicexXtu0QuigFNrQNTNN/YSoKcrD36zmGujmsRi8z0x8yV7I0a7Mm
-	 B3HoMB79w+31ZKQ7KDfsbXlITeMpRGR6XXdM+Tz3Cl4RIJYZg9U9HD8O0iGjHSFJhaL6y
-	 zvtoO/cMF03U+h78ixIj9XLZqWi1OulYyP3Xvzl0e+11ZOmClPPGCj2ZM5cgUHUfULO0n
-	 zYr8I/tLmpCoQc9DvqXrX1m5Pw1LcCF7yKuzmFdlBi7AnW1EUWJr1R1lyi3rkT5XSehAR
-	 tLpjPljyXfqL5WJfRclB8G9FiV6tdPMNDIPLI/pxQyo50A4MisO4XBBP8dM7S3R1kRA==
+	t=1795884736;
+	b=xc1XXqQHU0C7BKhCiV7L7XYwblDaj8Go4QUhGdhtOtHr4rj+ydGwtSAK/alR1SG110gD
+	 30YiboUz+qG74pR8ycEirtTLW9mQduDxU+hnHEnxz80POdUwnpx1yMMXGAoXBd8bbNzd3
+	 ZwJ4DfawuajiRGKdhmoUjHnV4DbLv8ri+G2jlWMLPr0qn49T8XRpKlFhf56pbQHmAYOM+
+	 iOrpN/Mjh4PWFAzyxtb9ww5fs5oPWF0Jnmno899qDnXYHw2fBoMpzMYUBBBbi56/UHnVo
+	 lrW0/bqZMsG4sV5UoHMT0lXF8L9TSGz/a7jpdvYEQUWE8Ht+zKDfKhRoAh7/6lwYuyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-	b=LHPinh2RfgYGuZZIB5tu1C1aM66RQoJ+VX7EdTl3bbCmsrorH79b0MKkyNYsZ8ZY1Aj9
-	 ie7Y5RtBhP392MAnHinNFkDqWU3A1ZlG6p2JUWZEXNnOnsAb50iEJOCrJJiV/tuZfO2GB
-	 +Ym3ukCgKDNhka2jIyfG2NoLOZYsL3kBWg6czuiscoDcfxi7gwsyC93zZNFT9Q7c0pBUk
-	 HmK5FJoWxzXWUNz5ex9kE5U03xEAuYop7eWcrdL7tJlYMlKZmAGewVR7o3f3PDnd1Obsy
-	 zmyrW2y6A/RQDaEHaGWy61ID82KXlwuao/f92xMar7cSBSaM+W5PNsX1jQIocfEr6xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884736;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=v2uit/kKLQEF6WpXD9qavwurhXxTwzb4SoHUnkTxWBU=;
+	b=yAtNgx0C02/sJhNpOsbXtz8Plq6rFGPs3+2ozg0KENXXd9Z2tgxyv9aghKOwp3U+CnHi
+	 X076EUcLvXoXfTtHys3Gtv2BsTzmOyBpr91lgbpXpuWkpw5Dk9gXpgmWzIa72r3UVxIiD
+	 qJJ0kD6kwyS6OfD3pSxNB8IowKczUdhaPKxmQD/fvCVBUqH39rLsDtvdXNs5q7dBGESXS
+	 uG2uw+iKowgR4aPXMt1eex7D+RKQyFQvP/S41F0nnfMUiKf9N8o+p5pl5WKrUUkyrUdFo
+	 /SGwZ7PKuULWL8rmLg+XJaLWoRg/kAXQqyuTRw/mVThV4RpH2xvt8aN31oPGNP9IdbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DA4606A31F
-	for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 15:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0DA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JXMOXZAZ;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E4B2606A33A;
+	Sat, 28 Nov 2026 16:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E4B2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c51d016c75dso291116666b.1
-        for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 07:07:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795878426; x=1796483226; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=aDiuxX8W2+gteVCIUPG/FgvvNkM7Mmoj0rNnHSgJohxEqQJzvIbLfTx0PT3mHW/Y25
-         TGN/ChZmozRhlPn+B7zhaDuFTbXHvKf42CD6eJwr6loO/mR7PdYlwhxM993dIbsHCZBq
-         kdwmOqCAmLxRKMLOsaMEio51Dne5WhDXBU4hIKxLXALE0iajF2wAnqTIKZRppecVMIZA
-         hk3hpnONDCMiDFfVrV5ikOyIAdz7LZ9HerEyq2PLh2/814ahKeRlAns1VJKX8cJVZtoJ
-         pv1RtKe0VPbq46RR18/HFS16DxTZrxjXRXxKz9cqwX2Se56qKRqwk8Bj4kPX14r8cDt1
-         LWOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795878426; x=1796483226;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=nLsV7PluKFOOwDe00yPs8tfNmMdiAdj+P1y4Xzuj4+uj40uz/0yr2/2nPFa6HyDVNL
-         W2brKKPAyQp7rEHK0NQKGTFHIuGEukJnSqBD8llmexjgJgVc3eUKKOgHI7V3xme2vnVZ
-         wNoe17m1hPZhzaDsoXomkjAi8Gpr7As2NZJ98g67IJuy0PlVVexl1d8PNSDHWzDwguTv
-         P8BtoAlNjekU6jwppjzWFfMqFmY+nxHwiTib9TP1NC3kfaSdFqp95LyXo/0NdAmlXzo7
-         VIcuT7AWuvXAWnmJ3AxtWPyUBkzSae6W2AmN6LTsKThqKp/NqEMSNpQ+mjfj0TPSjWE4
-         Fd9w==
-X-Forwarded-Encrypted: i=1; AL+hErE/lRMsQqRmb8+CzxF8Z7RrhEVQOQYo15efGF6EvIC6K3k+SaVIaDKxRqyw60VuWnKTevMdgg7bNjM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+iE03myJGHgdv6LlMLfagz0h+/ymRq4JD2+JE5zPJGM0jQ9k1b
-	Mek2tEUQLqkgVGtciqmILY/mdLZNnu2ZDye3kTWof3WAPF2waqS5MdGIQTbOITXk7A==
-X-Gm-Gg: AZFdTZftD2qxFWfgklRn+wLtgG9up4vEdjno0lQ3LEH3CJICbUooxdpjyVSwvS4O8+p
-	tjDus8njsAqQ0HDH9pFcbSmbLQjZduSzf572O8HjcXy+xCDdHkNS6552C2cWYGCzOIviRD01BMd
-	quAeHK45eRTUZded03ZphVmAvPHbPx84M051ztcDA3Liy+02Fk3OeAmges137Sex4+sZWIbqOxK
-	0JZESccjXFMpELpsrzUA3NhBdf7wcWmActpQMt+QM/H6ZoqFL2uQ3FgVoMiYQ3NqEZU9MB9it+N
-	GICpMcu/gEvHISjeQ+8iigoJ39x+4MGhgxYShn4l1552iPMl9HCiqkUrcZorHvWJKCTkNTbsI3j
-	Tkh1Vj90248kbEw+JgUlND7GcaHsW0XgmHuS3LMA+yKUs/l1mnRZh6R6KqeLzuESju5JZ+xUmlG
-	bjTaW/eF2YUpfK6rM+JOcchB0x97W4n7JwQg/UO9tP3IbkIq6/2l9jULyHj6MXkECoDexEeCAKa
-	sTZZvQ3XuKos8+oKIuDuKJlNAeaISTOatum9l7jbcf8fs2lXpTeIqpHj8Vng1BUANb/xsvWowMX
-	S+2ruUq467wwLN4Qf2c2sxycseGxt3B38CKXWkyrjrl7wqqN7m9hspMgJNC5UO1ocYjrWcoPffb
-	9v7l5cTFSbFjuhjW6DMY1vzr2yIRtCWQn7QWx87zMPfVmoQehjdTKxUzJq29w4lap8prgdcGGiu
-	07FpZ2t1L40xTsOdmn7ZAg4rvc2munBRwclss0F91AAtcRiGMT/kOmYnbjZteep89+q1OnMFLEZ
-	/Z/B3qn5P0gjcbnHDTmFLuLGhQaTuXU11x5ADetqLDX3DMkoncNCF69NbVm1rYhpHT0kwwCV321
-	1qCWSJ+dYnTooA==
-X-Received: by 2002:a17:906:f8d2:b0:c50:bf14:8eb1 with SMTP id a640c23a62f3a-c513a84d84emr1751678766b.14.1795878426093;
-        Sat, 28 Nov 2026 07:07:06 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm965372266b.37.2026.11.28.07.07.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:07:05 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	willemb@google.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	richardbgobert@gmail.com,
-	ecree.xilinx@gmail.com,
-	andy.moreton@amd.com,
-	alex.austin@amd.com,
-	linux-net-drivers@amd.com,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	izaiahsun@gmail.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 2/2] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-Date: Sat, 28 Nov 2026 16:07:08 +0100
-Message-ID: <20261128150708.2702219-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
-References: <cover.1795284858.git.julius@bairaktaris.de> <2f75527eb49d7d4ffec32a61fd7dd080673dc57f.1795284858.git.julius@bairaktaris.de> <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=JXMOXZAZ
+Received: from [192.168.1.10] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 32A5720B7166;
+	Sat, 28 Nov 2026 08:51:57 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 32A5720B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1795884723;
+	bh=v2uit/kKLQEF6WpXD9qavwurhXxTwzb4SoHUnkTxWBU=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=JXMOXZAZGYRH7aNN3h/atbh1M4IvVYXeJcg8tiBa+MAJDqRBxLzOfeUclEBmjzHs7
+	 2MIKtxZZGajBK58V0fJHiHx/bEGTQ+I6H5k3t2n42EkFUL1D6B7xMHUyyzY08OR27o
+	 yqTck2se/jNcl9pr5PDBwnPkb2ymY1cII+MtoVeg=
+Message-ID: <b8ac7469-4edb-4ddc-8e63-754961022c16@linux.microsoft.com>
+Date: Sat, 28 Nov 2026 22:22:02 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -147,21 +53,122 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: sdei: add sdei_nmi.disabled= to keep the GIC
+ NMI path reachable
+To: Jinjie Ruan <ruanjinjie@huawei.com>, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, james.morse@arm.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ bp@alien8.de, jlayton@kernel.org, catalin.marinas@arm.com,
+ sean@starlabs.systems, suzuki.poulose@arm.com, will@kernel.org,
+ tzungbi@kernel.org, kas@kernel.org, wenst@chromium.org,
+ steven.price@arm.com, tzimmermann@suse.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ vladimir.murzin@arm.com
+References: <20261125080812.1225194-1-ruanjinjie@huawei.com>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261125080812.1225194-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 11/26/26 10:51, Paolo Abeni wrote:
-> This test is very unstable:
-> https://netdev.bots.linux.dev/flakes.html?tn-needle=tcp-fixed
 
-Every failing run reports missing segments; no ID check failed. The
-receiver read a plain AF_PACKET socket with the default receive buffer,
-and packet_rcv() dropped the frames that no longer fit when a burst
-arrived while the receiver was not scheduled. v4 reads a PACKET_RX_RING
-with room for all frames of a case and fails the case if the socket
-drops a frame:
-https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
 
-pw-bot: cr
+On 25-11-2026 13:38, Jinjie Ruan wrote:
+> While the SDEI cross-CPU NMI provider is active it claims every
+> cross-CPU backtrace, so on a platform whose firmware exposes SDEI
+> event 0 the irqchip NMI path can never be used.  There is no way to
+> opt out.
+> 
+> Add a boot parameter "sdei_nmi.disabled".
+> 
+> With sdei_nmi.disabled=1, the SDEI NMI will not be registered, so
+> sdei_nmi_available stays false and the hooks decline on their own, which
+> lets arch_trigger_cpumask_backtrace() fall through to its IPI path.
+> 
+> Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+> v2:
+> - Alphabetical order.
+> - Simplify the code by return before registering event 0.
+> ---
+>   Documentation/admin-guide/kernel-parameters.txt |  8 ++++++++
+>   drivers/firmware/Kconfig                        |  4 ++++
+>   drivers/firmware/arm_sdei_nmi.c                 | 17 +++++++++++++++++
+>   3 files changed, 29 insertions(+)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index 176648941aec..4f07c771b46b 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -6934,6 +6934,14 @@ Kernel parameters
+>   			non-zero "wait" parameter.  See weight_single
+>   			and weight_many.
+>   
+> +	sdei_nmi.disabled= [ARM64,EARLY]
+> +			Disable SDEI-based cross-CPU NMI and leave the GIC NMI
+> +			path in place. Requires the kernel to be built with
+> +			CONFIG_ARM_SDEI_NMI.
+> +			Format: { "0" | "1" }
+> +			0 -- enable (default).
+> +			1 -- disable.
+> +
+>   	sdw_mclk_divider=[SDW]
+>   			Specify the MCLK divider for Intel SoundWire buses in
+>   			case the BIOS does not provide the clock rate properly.
+> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+> index 43e2e2a64594..4c8b917867dd 100644
+> --- a/drivers/firmware/Kconfig
+> +++ b/drivers/firmware/Kconfig
+> @@ -58,6 +58,10 @@ config ARM_SDEI_NMI
+>   	  regardless of the target's PSTATE.DAIF -- forced delivery into a
+>   	  CPU wedged with interrupts locally masked.
+>   
+> +	  This provider takes over every cross-CPU backtrace; set the
+> +	  kernel parameter "sdei_nmi.disabled" to 1 to use the irqchip
+> +	  NMI path instead.
+> +
+>   	  If unsure, say N.
+>   
+>   config EDD
+> diff --git a/drivers/firmware/arm_sdei_nmi.c b/drivers/firmware/arm_sdei_nmi.c
+> index 038eb79e28ac..0e146e603354 100644
+> --- a/drivers/firmware/arm_sdei_nmi.c
+> +++ b/drivers/firmware/arm_sdei_nmi.c
+> @@ -62,6 +62,18 @@
+>   
+>   static bool sdei_nmi_available;
+>   
+> +/*
+> + * Mirrors irqchip.gicv3_pseudo_nmi=: the architected NMI path
+> + * is preferred when asked for, and SDEI stays out of the way.
+> + */
+> +static bool sdei_nmi_disabled __initdata;
+> +
+> +static int __init sdei_nmi_disable_setup(char *str)
+> +{
+> +	return kstrtobool(str, &sdei_nmi_disabled);
+> +}
+> +early_param("sdei_nmi.disabled", sdei_nmi_disable_setup);
+> +
+>   #define SDEI_NMI_EVENT			0
+>   
+>   /*
+> @@ -222,6 +234,11 @@ static int __init sdei_nmi_init(void)
+>   	if (!sdei_is_present())
+>   		return 0;
+>   
+> +	if (sdei_nmi_disabled) {
+> +		pr_info("SDEI cross-CPU NMI disabled by sdei_nmi.disabled.\n");
+> +		return 0;
+> +	}
+> +
+>   	err = sdei_event_register(SDEI_NMI_EVENT, sdei_nmi_handler, NULL);
+>   	if (err) {
+>   		pr_err("sdei_event_register(%u) failed: %d\n",
 
-Julius
+Looks good to me.
+
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>.
