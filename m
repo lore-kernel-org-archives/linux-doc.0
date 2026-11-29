@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928179;
-	b=GnlrcK8B4uFm2oJqk2J112c4RRAG2GPYr/NrZTt4BqUyKgfv8dQWCWzLQ7SEIX0E3Ch+
-	 9iB/flC1RcNNVzTibS7rvJfs0kInyyPPNNIGwGNJK1f8UIMQo5Zd9TiHIgEMjbwzYm56+
-	 sYiXV1Tq30WX9h4xXczJEUH0SNX33rLR5t8mqLY/wnMQuufQZ3KvkvIbXGsqf2K3WVZqG
-	 SanZyV1T1uMGKZCgC/hkN/vgGgsM0Cb3IW9ihT5b3D3/r7udf295uezkxclT7MX284HaZ
-	 Jdws2G4/RA+tOc18RzFYo3tOZ7RrH88lNwmQjA3zcOtzrKqD2QSgcWHuSiNPgB+eeDQ==
+	t=1795929114;
+	b=gu4tMUnlhtHcx9mGbscu3vdsjWXt61enhq41wThR22C67V7SUvHxk+immdCrlx+7Bm/A
+	 pOwlK2OBlda9ndSFCleWTs5JO2KVmhmsP4dPxdUbMYpmeJA9AhnsKiH5dnn4x2CPCOXbX
+	 NCxVxhR24KFRbLfZXVvqXEu5P8y/mQK8sKf+p4/wif3cvHuMXeAq7/UAj6j6SWpmJ/nWC
+	 V86h37Qrw86+oWbcVcHZ+WIYEqmXKUIftTjoq4YFdZfEJ5A1ZsU+F8YD6wxdvbX/JFPrU
+	 xObxf2rO3GbtKjqQ4z20ux1yaPja9ULBsG4BwvVmMtjFPwVrcQTKmR4fxOiKpbexPeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928179;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=;
-	b=GYS2nTUGc7Aa/vF2K5c5MsK+DpyWgJVwjLdo1dlL+tSpLq5YzviO+E2+8P3wtHhxtBRQ
-	 25+lDo2coJOVE4kHsk5pEwZ3l7Rjbr1oxxTBJNXxofV3Ci5wpvQkH+0VsK8pI0M40bJee
-	 ESycuCRfjXl8a5WJJAqwoUCXXdnufzkpRMqleibMBCp5K4J96bniBLAIzSy7USYnhvPQq
-	 a96H0N1VFu1mY8xiQQJiXSy/Mye4ahi5GbM+4+MRfgINDJCejwhl+QQFFcnqSIk+FqsPu
-	 E1849sYO/1cZQxy2ZmBbEPAdDmc247n4WQxEszCeBGGzO9OJJ1Ok+i3ndqDFsVMK7tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
+	b=iU2aeJhBFXkzBysLHotl/n4yPvDchT4PiQ0lV1FIEIqEmvcJXdBMKjA2NUwIoZsXQuSm
+	 +01bJgPPpXhVh52zlQSAqeMRt3KhSv/B2HDS1Ah+6B90aCpdok3IbBWMKcBrD3MWO+lW2
+	 UdhZbOUha/NSEsRsYCsOmUNRVVW7yqKBROSR/+WwSdR9e55kas+IzaPtV4YVfMol89tuI
+	 V7jOYmxkdD9eACbXFubOmnAizDlEIs1BuUZ2wnyz/oiGawuKPO0WWjP7JIKepdjwba0Qs
+	 ML0mRimzRWlBCMqiyJUUmrloE8pcqy8VbQw7KmQUPG4bdzq1VmJRFgJPGCINx3eG2aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=3TZDBAmf;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ohTbyX6d;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A65B3606A32E
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 04:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A65B3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5BB606A323
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 05:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5BB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=3TZDBAmf;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ohTbyX6d
-DKIM-Signature: a=rsa-sha256; b=3TZDBAmf73CTn+HOkBvh3NS+icTns08VSYyHdG97FJb7YZWkqboraRJpjDcTRfncSjLh+gqsUUE/v4suIHEV0604sts7r6oRwxkTj5QyS0ZX/NatM2CFc1wPPCdGWyAJ3i2NoQoSC/1GgC7QCn5Ttp2MOUk/CZmKmg90ySghGEw9dkLGm4m097QqiJ5tjti60WjkYQYBqJBXq7ekeu8MCIy2DDaowgBf2DbvbLKHJ08DyNP8B0qWWL//qLWtPesbE7haXerL/NkcE64HE9pKEvMTR5VGfcnFKyOEQJ4ulTTpOOwzHJ79P/oipOaX/Bai0Tb8l5mBerpt5Sh5UjswRw==; s=purelymail3; d=atomlin.com; v=1; bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=ohTbyX6dMZKqak1TeUCU+jMCzqc3YqjOhyXPJ/ewOV9rO+SBLHhpCrpuh9YkvhD+3uCzNztUaAn0uDrZr21g4DUbyviweLd0ifidYWbUrcrx4baZWtNwhfqMSTWPAGXFFFmQOZT3hy0wGkVIHX+7n+7yImqsiF+AmJtztFdEJtEgd2Hiyggj7k3ugRkXmY1rvfuczoZf9rQ0n3dIS08cB36bct59+hkjaSUKWaP2sKa2xuuQhgyM7khL33dV5T335OMR0ZyLPlBxjg8c5tq6aFCa72STp1YQc/R/lpSpPlLUzfZUkPUCLAYSirDlw0pvconz70EQzE75VhFES7vssA==; s=purelymail3; d=purelymail.com; v=1; bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -284714038;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 04:54:38 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 01/10] scsi: aacraid: use block layer helpers to calculate num of queues
-Date: Sat, 28 Nov 2026 23:54:25 -0500
-Message-ID: <20261129045436.255364-2-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso3563223a12.2
+        for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 21:11:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795929112; x=1796533912; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
+        b=pquOkONKkIyaLTb1sbFgzSXqJMBFQ+RUsVsbwlK8iK5RGYNbaoGjwcl8GQuI0okWWm
+         1GXgOHBF2vjjpZag14jUJdXl8STGu7sboAVpGJ9nvOoOBYSktKl+UDWfRG7iSTr4SFvN
+         44HzhaY5vTnN8BiKyV63YVVHNj733jLNC6pFO5vxN8l/Pv3FDoY+GtsvJsSMPrOI4c/a
+         kIJnZLCmCFIhNTmcjKKPbeJLyF8EgoL0r27GF+F4XkhaZLl/qrorP0MMHn2YYKDNj9tu
+         NVErFkR9XmFbwTpwNDYyvnOohXCKwHyGAr1vFLaWqE/2pEZHFq5IiO7PSvbR8O5VmOfz
+         K4LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795929112; x=1796533912;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
+        b=1zSDZCd/CujtBf2+JcUHIBMiLoB6OidUt5ysO2WrnACnjw+FEk462qJS1X4s9FFry6
+         QQO3pVzTRfl9yFOitpkqX1GBOkLmrWbxacntpQvvoU49fTkCFliozi5oeU1SABZ36CCh
+         gmm/Ze3ee0XFqZbvQGSYx4YZ9+55xdRqdnG+P9nAAsP1ZyMsmF4Aymlt4LU+eU+PEQrw
+         SbZrigYNkMvxRpSHvfBU5PySstkme6Elp2KDIp2gyBnuCcaq4gxtOtntYRTC9p2rxhGi
+         oDhOTb2YN+niGRkDL2DDQ3oKndX1bmC+GqM59x/alL0I7D7iANNckH5F/R+yigPB9sUE
+         dALw==
+X-Forwarded-Encrypted: i=1; AL+hErFs6MgSXoIRDoPoAouBumRr5/RBGwj10NJplR5ynWgdUuQLLeAbGzEu1ikqhMKLaGBs8sMexOB7HGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NG3YH7MqGbkh1PXuD0hBlp/0i4jj9ka15FNOgVZgoVcf+L/Qk
+	esOIQFu7V5ZOqptQibTbSciBinaJ9dobFg+5mbxtBxmxOYmU6KucHesP
+X-Gm-Gg: AZFdTZdMbtIoPiBAWZBfJoEkvjCKMXjEYX5OEj7j1mK5RomMzJhkb2DtfQbgBjnimwT
+	J2SEHaO73LAedg0gLzDQFmBBbBXt7RFRBPV1btuN9fCFAG5O3FblGLgyjAbqj4kNnJ46UHXjXON
+	FRs7IEcpEyOCNmVGKP+kUq8UV0JH57ylMJFhXt723nvnOvv5zRAlE3hsdoZhIxHqUDkU3/ld9fs
+	0Wl9fHEQNGUmH2BprkbZxILs16D2VKcW8lkiN6wtKsIIu8QX9kSAH4CoEnSwxPJBOXzP6SC6Rtb
+	8xV+qMTr+5LlkuKBKV5F2dTTM5Hut8O2hba7kyFixfR+K/6pIqCrBp0na6yU1+eyffxiUPuXco4
+	4HCNO799dKkOAFoe9D+mA1O+K+YT2SZqRxN2HV4AG07pMgqqZGJziNoMt0C4s4z2Niyu53xA9HU
+	0MfYhN+j6Lu9HPczEC4X64Tfl9nrkQapcYUVspkZKcN/npxJSNKhj+wwT7IBWWRjaPN3stYtE7g
+	RYGcZQn0vfOE6sTvCgAydWOpuAYIIHw9zW/G7Sl5oxW7A8uOnb91AuoNGZ4FNMQgr8ZwprDZIId
+	tO79ft/vrniVGHZcFatrMvoEdVAEPTo+inR+6JUyF5hYARcIux2ajYt7qfIO5AUzoawSQW++TKX
+	scAfvkw==
+X-Received: by 2002:a17:90b:5407:b0:3b3:cb22:72d0 with SMTP id 98e67ed59e1d1-3b41c8fe453mr31375337a91.29.1795929112439;
+        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
+Received: from [21.0.7.175] ([47.57.232.232])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm48993705a91.12.2026.11.28.21.11.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
+From: Vaskar Kafle <vaskkaphle@gmail.com>
+To: Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Guenter Roeck <linux@roeck-us.net>,
+ fuse-devel@lists.linux.dev, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] docs: fix spelling mistakes
+Date: Sun, 29 Nov 2026 05:11:48 -0000
+Message-ID: <179592910887.2222.8084251064997207106@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,47 +97,50 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
 
-From: Daniel Wagner <wagi@kernel.org>
+Fix three spelling mistakes found while reading the documentation:
+two in Documentation/filesystems/fuse/fuse-caches.rst and one in
+Documentation/hwmon/dell-smm-hwmon.rst.
 
-The calculation of the upper limit for queues does not depend solely on
-the number of online CPUs; for example, the isolcpus kernel
-command-line option must also be considered.
-
-To account for this, the block layer provides a helper function to
-retrieve the maximum number of queues. Use it to set an appropriate
-upper queue number limit.
-
-This patch brings aacraid in line with the API migration initiated for
-other SCSI drivers in commit 94970cfb5f10 ("scsi: use block layer
-helpers to calculate num of queues").
-
-Signed-off-by: Daniel Wagner <wagi@kernel.org>
-Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
-Reviewed-by: Hannes Reinecke <hare@suse.de>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
 ---
- drivers/scsi/aacraid/comminit.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
+ Documentation/hwmon/dell-smm-hwmon.rst         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/aacraid/comminit.c b/drivers/scsi/aacraid/commini=
-t.c
-index 9bd3f5b868bc..ec165b57182d 100644
---- a/drivers/scsi/aacraid/comminit.c
-+++ b/drivers/scsi/aacraid/comminit.c
-@@ -469,8 +469,7 @@ void aac_define_int_mode(struct aac_dev *dev)
- =09}
+diff --git a/Documentation/filesystems/fuse/fuse-caches.rst b/Documentation/f=
+ilesystems/fuse/fuse-caches.rst
+index 0778dd3d..de1a452f 100644
+--- a/Documentation/filesystems/fuse/fuse-caches.rst
++++ b/Documentation/filesystems/fuse/fuse-caches.rst
+@@ -156,8 +156,8 @@ in several occasions:
 =20
- =09/* Don't bother allocating more MSI-X vectors than cpus */
--=09msi_count =3D min(dev->max_msix,
--=09=09(unsigned int)num_online_cpus());
-+=09msi_count =3D blk_mq_num_online_queues(dev->max_msix);
+ - When a new file system object is created (e.g. ``FUSE_CREATE``,
+   ``FUSE_MKDIR``, etc).
+-- When a lookup is sucessfully performed.
+-- When a dentry is sucessfully revalidated (``->d_revalidate()``).
++- When a lookup is successfully performed.
++- When a dentry is successfully revalidated (``->d_revalidate()``).
 =20
- =09dev->max_msix =3D msi_count;
+ A dentry expiry time can be set to 0, indicating that it is stale. This means
+ that a ``FUSE_LOOKUP`` will be sent to user-space then next time it needs to=
+ be
+diff --git a/Documentation/hwmon/dell-smm-hwmon.rst b/Documentation/hwmon/del=
+l-smm-hwmon.rst
+index 3e4e2d91..243ecd2d 100644
+--- a/Documentation/hwmon/dell-smm-hwmon.rst
++++ b/Documentation/hwmon/dell-smm-hwmon.rst
+@@ -180,7 +180,7 @@ models/BIOSes.
+ For performance reasons the ``/proc/i8k`` doesn't report by default
+ the AC status since this SMM call takes a long time to execute and is
+ not really needed.  If you want to see the ac status in ``/proc/i8k``
+-you must explictitly enable this option by passing the
++you must explicitly enable this option by passing the
+ ``power_status=3D1`` parameter to insmod. If AC status is not
+ available -1 is printed instead.
 =20
 --=20
-2.55.0
+2.47.3
 
