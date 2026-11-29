@@ -1,67 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988758;
-	b=mPfzoh/bCl6QIeC10+1DcEA7LGqxmrBPh5830D7i06AzyKjZrVrCga8xqQfX7hEtpTpP
-	 2uu5s2kUL2rmG9r2M6P/phVmTDawkzJI5xSHNJkyztYd1LjwwRXq4TIPqwqSYWYdi67hV
-	 RPvY6Xjpcg7/8L+lV+q4ZCEgtyUkiev6GACFFa/fojI+MieUw2YyVkoqDgMIG9ku5+pAC
-	 TBUnZ8lmrDjEtsovpQ8pnkDk0NCr22jrfduu5174pT1Gw2RJgphZ9FlD+zharj8KJc4LR
-	 4dsjf3+bbcr9AxKlIczYv4g+RgJTksoV0GmGrOkZC3W8c+KV6O4mNB/mi7LzMfO4Qtg==
+	t=1795989321;
+	b=tYRD6OHM8ofnv1gmrvTTr7XQzXr88W01YULZNPoNYiYGaXPeG4GYKl1xOjdHO/zANhPr
+	 hVQNIc/LCVzw2E1s2Rp23UI/r9Vrf7rEWS9jHxifEe8LBzWP88xz4T3T2Vm61ci5Hf6fD
+	 X8I3EuzKuLN5q/fQwCMcF8jh8bGj6KZQIRSEFMygb7pixfYhQ/NKlygb079u21eCw2y4m
+	 R09R6kuC4WSwKJSFVLqs5lqoAFRQyj6j4uTGoCptTsH/hqQKD7Fe44DBMv75n5X4xsudw
+	 OUghDVB6M2q8kiEnlgk1ruYkqtRpdy+B/eBeHGBtz2Z1Zfz0ayLcFhllQwhlJm+MVnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988758;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
-	b=WsO5rqs8tGnIC/Oyo4qImKNagxWYihe3po0mmth6brcEdoYmKT0MoUE4UQ6lAFS2hMq8
-	 u6KlkpN1wdb8dVCkxBrEa4E/eSrae+y23qDVFMNRYyvvSL5hiRk2wACs1fyC3y80ZwiAu
-	 wQdwPuqdZiRpi6YG0Asl23ndKZIL1dsIx6awcinGjqe1nBYP/MK9XZkyEhZ/6AgRw4/vX
-	 YMjbw0rRd3lDIIXwKCR0EQyDXWtLUgZRsmfqwjQqiMpmWbtBiyD+NHLC4XScqwI9+SXQx
-	 xUnKyJwb4KlBSSZv9xDdFK0D46iNRTZ65myc/EWG4i0YoT5yldS4NVnuS7Ds8+gQ4Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
+	b=D7sx26jutn2meei1nCJnreq5E2zeDILpLnxyIoUkhS2Vdt8rjynd0vgP6L+pAHtTg+bD
+	 2xKEXud8zg24c746DVQumiI8ia5PJUsHdF1fM/GK8ydA7kJxV5Sf+sSXNuoiNpA9Yf3Bq
+	 4p/MUlUPEMcXmRxq/pwuwNkZTtL4KH46W2HzAVuk2Yee/VhdVQ5DHvk0mJ4aHH0RzwKPB
+	 UiIADgsbQNDG/vicdbqZauqNiIu2++0HjaAnycd+Dss3ZpHMss4eGZNdzN4kzctC0jfR9
+	 1X71DgGwn5Y0EBfVf6neZ/Dl92TpSSqU+o6DqdYMuF1yzTh4onJojkk4gvGvQz1vggw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D11F606A31C;
-	Sun, 29 Nov 2026 21:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D430606A32C
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 21:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D430606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E461F00923;
-	Sun, 29 Nov 2026 21:45:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988757;
-	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ovEPlVPRUlXuxxoSNPyQLRKZ4TqStAmqGFJpIOlZSVH23Q1BMCOOuC2Qtrw4v/OQP
-	 Orj8RuSh4OBeUPnVC1BslEK70gIH05WMaUDhTOP+eU1tHYVu7vk2CEdg/qkie4Y8Fi
-	 kBMbRI4lA4UVYikiiBaL2pluzvrSmz6VwigkKelDLHGxMqNHISYAF9l7Le2VqmHk3Z
-	 upsjEK4C67zarMwWtA6C5TDKih4JN8cBv2eISdzOSfcn+ldWXh+y9veEIgoT39ch+8
-	 ObZw6i4oyoPlV1LpSRJK50gPvJ7asASitknHr/uf4H+kJ5erF1Nm//42wUYYMLQype
-	 uoiiIvqtpDEew==
-Date: Sun, 29 Nov 2026 22:45:54 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Aaron Tomlin <atomlin@atomlin.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
-	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
-	eperezma@redhat.com, tom.leiming@gmail.com,
-	ionut.nechita@windriver.com, corbet@lwn.net,
-	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
-	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
-	nick.lange@gmail.com, marco.crivellari@suse.com,
-	rishil1999@outlook.com, linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
- isolcpus= boot parameter parser
-Message-ID: <awydEtc72pVlMgip@pavilion.home>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-5-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-49412eb1474so6477093f8f.3
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 13:55:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795989319; x=1796594119; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
+        b=WpWVcoY9o8B2czkCOM0sh6j3I09TTwvuAE5Zytz6HO8JhPW1vSXcU/rCtp+r6rpJ1t
+         8WlK+ctD3fpnNpKm0U5fnvRCNf2rz7e+fDLyuehTKJV2NLlF+CjN8KsnJxRYgZEIOxme
+         r2yih42BtlJrSuty3lykvk6V47ZyYIRV5LtK+qpsucxk/hM+0bOtvF6iJ98tt2GuzZuB
+         3ZHzNUJduTEYgV/yeSNXLvLxel/VN0dne/3rMMhUH85IFq23Zq4VLlbeUX0rHMapgils
+         vsRHRymy0ut5lFfVHdU0/3nxwFJme9HL+P9FEr3UcjYfnOd9QY8hILAAza+iHJB2GqUb
+         04cQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795989319; x=1796594119;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
+        b=lbRNvmT9Vx0p/Z3dghzOc1tdkl1ggzJ98SQaCYWnjp49Yyhtth2/xihWU8tyJ+Ri/n
+         X1o1r3DpIj/ltV8/V1p6Bo23Gvcy/qE35d5pPEZFE47Aco6LLUn1krmx/V1eVJgCH6K4
+         0BSZ/+8UJ9+NikiVEjKKYOjMoSkz8gzu+MNTu0BajdID/O+2qF7VEevU/gS6sVd9i4qV
+         pV6d3AKGi1aYfxLxxqMbtjAu+r7ZqvaCeUazZNFOOMHnYEGHigfEeN+U8tc3bt/nKufs
+         36BxIS5Tbh63V6Q4BrmaSqSyoGU+S7QisGfa5J4OdkH5eyszmz61Li07LrCMxmQw5jWD
+         z3ow==
+X-Forwarded-Encrypted: i=1; AL+hErGa6W17zgR0OScBUA0GH2QYNXPkeqGj43kdqp3W/kveAIX0ekeozarVynf/lV3i4SnUTGav665cZSY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fRmnvxdcllFETZ6cmI+L/crtrFI7ODOWjzSFzVi06L1DFdQqd
+	OECL6sp5giDDT9SS85PtH13gkT6OQJ5mz/cE85UVY7W7Y8JZZpfw9qMW
+X-Gm-Gg: AZFdTZf0pk9mDSpozo3XoSrVqK1ED9Wp5hNy3+v6hzSuwrZ8e/5RuVvZe1zaFZkKvGB
+	WBN8nvBV6jRr9Ar/ulUgpWUlSyZCotwUbHs284CCw/0stdfptNnPJ7pBgkdTylUj80h/B9HgiSw
+	l2+oYZ1imCjgkLLHGmeB4my/tYso9Sq8tRQcJR9y/37+aK3ENEey/cYRp1+E4bSvcppGw9CHJmF
+	FZO75BXGwl6jBYHVszPcbkt51lFgj1wFD942pEzIKGyZfvNBXyLqaarnVLGhme/mjKU82hDcSbG
+	7LDMYmi9gjjhoLwp1HpvLsCdBSazDaF6UAQ15gIk4VHn+iakdk3Nnms576ftoy60mdUnRmVcaIb
+	+PQLvC5POw7SDonRYdEI9FPiJWqm0EXQ5Iw19KoT95z4LpwDcpG1Jsr+jyBexBhwYvTRMDS/eMK
+	xje58DsznNJwBwtJ8RpjWN3wciB2Bqon/aFi3eXq+/fnrCgJdN2AsS/7tS9H37Xr0ZWBTJYSdWV
+	f42XqM6GPDejPxcAaqJgYtu9FC8BhAXzRfTyc0IVEvVVM80yUx600XkQn7MtoavTZBEVEJRfbCT
+	xtDNqKGOeOfgwxTV/0fgvceSzA==
+X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr64462412f8f.40.1795989319461;
+        Sun, 29 Nov 2026 13:55:19 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d55sm60188730f8f.5.2026.11.29.13.55.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 13:55:18 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,50 +86,167 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Sun, 29 Nov 2026 22:55:17 +0100
+Message-Id: <DN812U4PSXRJ.3CIKRGTNDHO15@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
+ FS_COMPR_FL/FS_ENCRYPT_FL
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-4-koray.fra@gmail.com>
+ <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
+ <DN7WI1DL7U19.G3OYMUYQGEL0@gmail.com>
+ <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
+In-Reply-To: <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
 
-Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a écrit :
-> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
-> contains an out-of-bounds memory read bug when handling unterminated
-> flags.
-> 
-> When parsing the boot parameter string, the logic expects flags to be
-> comma-separated. If a user passes an unrecognised or legitimate flag
-> at the very end of the string without a trailing comma (e.g.,
-> "isolcpus=unknown"), the strict strncmp() checks will fail.
-> 
-> The execution then falls through to a fallback for loop designed to
-> skip the unknown sub-parameter. This inner loop consumes characters until
-> it encounters either a comma or the NULL terminator ('\0'). When the loop
-> terminates due to hitting the end of the string, the str pointer rests
-> exactly on the NULL terminator.
-> 
-> However, immediately following this inner loop, the code unconditionally
-> executes str++. This advances the pointer past the end of the string
-> and into uninitialised memory. The outer while (isalpha(*str)) loop
-> subsequently evaluates this out-of-bounds memory. If the adjacent byte
-> happens to be alphabetical, the parser will continue reading garbage
-> data, potentially leading to undefined behavior or boot anomalies.
-> 
-> Fix this by adding a bounds check immediately before the pointer
-> increment. This ensures the parsing loop cleanly terminates when
-> reaching the end of the boot parameter string.
-> 
-> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
-> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+--55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+On Sun Nov 29, 2026 at 10:30 PM CET, Amir Goldstein wrote:
+> On Sun, Nov 29, 2026 at 7:20=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
+wrote:
+>>
+>> On Sun Nov 29, 2026 at 11:11 AM CET, Amir Goldstein wrote:
+>> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.co=
+m> wrote:
+>> >>
+>> >
+>> > "vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
+>> >
+>> > This is not the best description of this change.
+>> >
+>> > A better description would be
+>> >
+>> > "vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
+>> >
+>> > Which is exactly the behavior change that I asked you to spell out.
+>> > You spelled it out in the cover letter, but not here.
+>>
+>> Hmm ok yeah now I understand what you mean.
+>> I should make the commit more about "let userspace know we have these
+>> too" instead of just a "add missing flags".
+>>
+>> > The commit message should also mention FS_IOC_FSGETXATTR
+>> > but for brevity the subject above is enough.
+>>
+>> what about this?
+>>
+>> "vfs: fileattr: advertise COMPR/ENCRYPT xflags on get"
+>>
+>> and the masks patch could become:
+>>
+>> "vfs: fileattr: add xflags masks to internal and user API"
+>>
+>
+> I see no reason to go there
+>
+> "fs: advertise COMPR/ENCRYPT xflags in file_getattr()"
+>
+> is better because it names the actual syscall name.
 
-But this should be sent seperately as a fix.
+Hmm ok.
 
-Thanks.
+> fs: is more standard practice than vfs: in this code base.
 
--- 
-Frederic Weisbecker
-SUSE Labs
+Ah, I did see a bunch of commits had only fs: but didn't think it was
+most of them, will change it.
+
+> fs: add xflags masks to fileattr API
+>
+> is just fine as a subject IMO.
+>
+>> > The commit message should also mention FS_IOC_FSGETXATTR
+>> (And I'll add this to the description)
+>>
+>> >> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
+>> >> _masks API upgrade for fs/ntfs ([1] and newer versions).
+>> >>
+>> >> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
+>> >> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-writ=
+e
+>> >> for some filesystems and read-only for others, to avoid breaking
+>> >> existing filesystems.
+>> >
+>> > This sentence is very hard to understand, because it is missing some
+>> > important information.
+>> > The CASEFOLD flag (and now COMPR) is only read-write via the legacy
+>> > SETFLAGS ioctl and read-only via the xflag apis.
+>> > Also in your documentation patch, you list them as RO/RW which does no=
+t
+>> > fully convey this meaning.
+>> > Don't forget why you started this patch set - BTIME is also going to b=
+e RO
+>> > on some fs and RW on others, but in a very different category than tho=
+se two.
+>> >
+>> >>
+>> >> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
+>> >> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
+>> >> all filesystems.
+>> >
+>> > ... in all the uapi flavors.
+>>
+>> Hmm, yes, but I should mention both "uapi flavors" and "filesystems",
+>> since casefold can be toggled only with SETFLAGS, but not on all
+>> filesystems, while saying that ENCRYPT is read-only for all uapi
+>> flavours doesn't mean that no filesystems supports setting it (well, in
+>> this case that's true, but in general there could be a filesystem that
+>> decides to expose a FS-specific ioctl to enable/disable
+>> FS_XFLAG_ENCRYPT and that reports FS_XFLAG_ENCRYPT in fileattr_get).
+>>
+>> Anyway, I'll change the message to be more easily readable and mention
+>> these cases.
+>>
+>
+> Just try to keep it minimal but also accurate.
+>
+> The fact that ENCRYPT is settable via another API is very much
+> non interesting for this context, so just need to find a phrasing that
+> is not incorrect but also conveys the rules about when it is ok to
+> put a flag in the common mask.
+
+Yes, what I'll say there will probably also depend on the new comments
+for the constants in fileattr.h.
+
+Thanks,
+koraynilay
+
+> Thanks,
+> Amir.
+
+--55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawyfRQAKCRDmj22qf5IG
+XH5iAP46YExFZZcFyPb92rBl6Y72Y7Y14QPf3eqau18EqGwKdwD+IwLX24o/3OA+
+9x1El7f5H4f/LPi7X5Yi9aQxKb7deA8=
+=NChg
+-----END PGP SIGNATURE-----
+
+--55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c--
