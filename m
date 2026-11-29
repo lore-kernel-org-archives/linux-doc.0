@@ -1,93 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937259;
-	b=MYoCn7sZEZUY3J6sZjWbGCSF9Wum6iPhkaUMoRb/gz5U5jhHrY4andTr1W14J+gtidxo
-	 gvhTHOuQwo36FdvutpddrE3XUAZ8/jzviwFVlsYBDoeuDWbjRIBUfjNLfKLDq4cUNK3l0
-	 Rvsd6Mlu8sCdGCPqP3ECrDw3QOWJ2+ro3c0SbfaCHCAZy1ghdxmdCfpmzDdj+71+862Gp
-	 KLcwIt6dIICbU59EUYFhjv667Ptn1vA5MDL15DZ6p/6G8dEURcTc5YnWk1MtHSD6HWlJD
-	 BbHYOYaR194IquqTJCtrSVcHf1my+2WANvg/ihSFRf0pbEOOuPg8yPazW51t5KQOwvQ==
+	t=1795937964;
+	b=qpIy+KzUpMBgc0WNvfQMAxnSn3q3tI4+DIq85PwbDAtcCmkNgBF7dtDWJpuG/3m5YdOT
+	 gb9QmxoiXZ6u1fHBTf2PyVhSytMsMmtVU7TWiT5lvv3DL+Rd1A5g6w+UM3s54y7fhEvQJ
+	 a0mwyd+QBDaFs6UbeuyLQGOv2JOq4z4CCWc4sSkynLZ1F67bLJePBG7w5D4eCx6uoWQj8
+	 2FeqULtW4DQvOQ6FoXUyY/ZpxgsyBVOSel/3Wrc8+uyln6j4w6nKyqUemqCjMzrl7bMeL
+	 GHmP4cCpny9FJWH6echOqKNIUYZCnHffKQxpf+kxFa/fZqQYoKjo4EznpifzMAPdwjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937259;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MIME-Autoconverted;
-	bh=R23oJmxfxen6IYpZzkX6Q1qUTmVlD/xKEUDF6lUMjwA=;
-	b=yXhnspNXlQrswpudpSZt76a0KBIR6ndkQz8XmGf/AhsxmRTAarjN50C8f41T7d7CsVR1
-	 UjLsmnpK4fLVDczyRQkSSzoWUwTzD7XKXxnvcSyx4eyufEn1vJbjmkkD2yPlsWIPoD9G5
-	 aJM0H+tCNzGHRRmXeGeROifXAj1mVEqicApt/jrOm+Hv8iP4GEzeRfhGxy8cYrbF+YFvU
-	 PvgES/zVpPnzBph0SPRHlY0W405vzqd2Q72hX/lbLBlHtHoqeZYQDx9hjEub3ZPkXE311
-	 0FbnLWMXcQPn5o9ObQsgQYJRwwSTwvWpxF5peEnt+DlIcpy16tTV3Fb7/st3iNIy5Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937964;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=eUbsxHDyQdh8xTg/d9500aJTpsb+XFpv903p8R6mt/U=;
+	b=GLZKL7MOJvl2LK7fG1eIwlFNWUl8fKmluwNNl8hj/G0w77iaVKSaQOqzmbFA+0XhYtS6
+	 4+G0WZnPdJ2tacIIPi01AlmVjYL3XfmqA9uEyR/thqGb3UGPJp3tircF1nYwJCeuf2X+/
+	 eZ5RYVkbZ6UoGvV9JSf6FWkoLkiTmOD2lBkbqB2gB879nF6LWDirzZ7gTEdPIgvtQCo+g
+	 R8Bo4T/yr0ZDksVFsHKaYcZzmZN62SnLzNsV/oMDCUHKpCATYZST96FIvwDZDjXyUXdX+
+	 juAau/WSxWG+MGltjhhYra02DFDSt6JTPVa2Wf0vIQdQqSXuaZNZ/cp6BhFtIhldiOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fuzopOhA;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=YMF9SM2+;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brjAjyGs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E17B606A330
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 07:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E17B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5A7606A31C;
+	Sun, 29 Nov 2026 07:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fuzopOhA;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=YMF9SM2+
-DKIM-Signature: a=rsa-sha256; b=fuzopOhATv8uD9pC5jh/t+rt4yuqV+rn9IgoOpTZegh9b5PZsp78hOG5s0QFp4RA1f0hrXZxV3g1hMJ0DkMMWm7EMQRz1YI93Mpli0uwYQ/kmIZG8GZI2QoQK1+XoMk5E81ucu20uQLTUf46FxQV0i/bskIgxVJvKP7rd0UyI4IhbceKNakckWIRMP2Mu9KxyAURj19TIiOAtH+zLAsApY0nQJIc5k/cxPRsS2b2d7bCa+7S53SPTaST5VY/NxMHSNpMH1EmlJeZoJ+NWSssABvdAQFt697g9d/bG23+28ERt7kKZSmbmMOnKbOy/V2dSdH08GIgM96ABOb/iI1MMA==; s=purelymail3; d=atomlin.com; v=1; bh=uG9a5qfPHo1ClDXLqFXpx8MT04kEjP0h5EqLCIYac5k=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=YMF9SM2+NLmWoN4tUe86WqCwzvrJKTynX6DKXc7raHCdQ9NT+2lV1D/6kwJc8v6hiRPnWkHiwm5oZ3L0Lv5eTwmP84DPNoppYzwj1+qGUvzJa5xYKCiorNofBlfvDezXsZxCqkzbTi4sfkgxbuHQ5xyD9kiOhC/lmzmxamuM98K4gHXuDrdKAdL/pVw8nIENXGWghx8KDXy1Pj6kGURwYjlH1DSUKHq/Ipkks9UB3xBiHfK8rJ5GnHRz2T2APd60ByGpI6kVoVjdXmrxHbH/Vlo3GeKRT4sSE8vBjTsmAHnI0R+4voPIO/zF5RysVhAg1rxqto8lRCKxzIEUDn+FKg==; s=purelymail3; d=purelymail.com; v=1; bh=uG9a5qfPHo1ClDXLqFXpx8MT04kEjP0h5EqLCIYac5k=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1520508824;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 07:26:15 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 09/10] docs: update isolcpus=managed_irq documentation
-Date: Sun, 29 Nov 2026 02:26:09 -0500
-Message-ID: <20261129072612.257915-4-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brjAjyGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EA01F000C1;
+	Sun, 29 Nov 2026 07:39:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937964;
+	bh=eUbsxHDyQdh8xTg/d9500aJTpsb+XFpv903p8R6mt/U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=brjAjyGsKGLEFD6YwGjZlLmOwrGTT5RoMT3TNxl5l990REcG+kmR8rt0hSqUK0H+z
+	 PsN+0jQzbYAx/9qp8TazWaKvC46E9UfMj0WBZ4zFKxN/UEsbZ7fQp7WQdijiGQPrSG
+	 O2jn4QShksjV1cjaRdeXHb2lTeCbiq3tdYj1eyMeXlVPMVJIQZqFXBfd1fs3JydQdd
+	 Dt2K1wVQswrFVW0QAE/G2JjtBdD+7guYAkrhWwb5w9rOdv9rqCV/Ja/BuJtwU73hEC
+	 XrWifHqP3YFL6114UjRJK4PtKpTV8+x5D3A2RWke3uW8fKpaUuQ3e1t56NT6JIVDPZ
+	 wKS9rVKj4Ye4A==
+Subject: Re: [PATCH net-next v13 1/6] net: wwan: t9xx: Add PCIe core
+From: netdev-bot+sashiko@kernel.org
+To: jackbb_wu@compal.com
+Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
+ johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
+ shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
+ edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Date: Sun, 29 Nov 2026 07:39:22 +0000
+Message-ID: <179593796217.3146.12932735833019291995@kernel.org>
+In-Reply-To: <20261125-t9xx_driver_v1-v13-1-92d9be5fb51e@compal.com>
+References: <20261125-t9xx_driver_v1-v13-1-92d9be5fb51e@compal.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,240 +68,346 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-From: Daniel Wagner <wagi@kernel.org>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issue(s) to consider.
 
-The managed_irq flag now strictly restricts multiqueue hardware queue
-allocation and managed interrupt affinity to housekeeping CPUs rather than
-relying on best-effort post-allocation steering. Update its description
-across the kernel command-line parameters, core housekeeping guide,
-managed interrupt guide, and CPU isolation documentation accordingly.
+Critical: 0 · High: 0 · Medium: 2 · Low: 5
 
-Signed-off-by: Daniel Wagner <wagi@kernel.org>
-Reviewed-by: Hannes Reinecke <hare@suse.de>
-Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
----
- Documentation/admin-guide/cpu-isolation.rst   |  3 +-
- .../admin-guide/kernel-parameters.txt         | 54 +++++++++++--------
- Documentation/core-api/housekeeping.rst       |  5 +-
- Documentation/core-api/irq/managed_irq.rst    | 52 +++++++++---------
- 4 files changed, 62 insertions(+), 52 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/ad=
-min-guide/cpu-isolation.rst
-index b9f13a928673..76762f5f7678 100644
---- a/Documentation/admin-guide/cpu-isolation.rst
-+++ b/Documentation/admin-guide/cpu-isolation.rst
-@@ -131,7 +131,8 @@ Interfaces
- - The "irqaffinity=3D" kernel boot parameter for a default setting.
-=20
- - The "managed_irq" flag in the "isolcpus=3D" kernel boot parameter
--  tries a best effort affinity override for managed IRQs.
-+  restricts multiqueue hardware queue allocation and managed IRQ
-+  affinity to housekeeping CPUs.
-=20
- Full Dynticks (aka nohz_full)
- -----------------------------
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentatio=
-n/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..c5bf9db3d8aa 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2815,28 +2815,38 @@ Kernel parameters
- =09=09=09  "number of CPUs in system - 1".
-=20
- =09=09=09managed_irq
--
--=09=09=09  Isolate from being targeted by managed interrupts
--=09=09=09  which have an interrupt mask containing isolated
--=09=09=09  CPUs. The affinity of managed interrupts is
--=09=09=09  handled by the kernel and cannot be changed via
--=09=09=09  the /proc/irq/* interfaces.
--
--=09=09=09  This isolation is best effort and only effective
--=09=09=09  if the automatically assigned interrupt mask of a
--=09=09=09  device queue contains isolated and housekeeping
--=09=09=09  CPUs. If housekeeping CPUs are online then such
--=09=09=09  interrupts are directed to the housekeeping CPU
--=09=09=09  so that IO submitted on the housekeeping CPU
--=09=09=09  cannot disturb the isolated CPU.
--
--=09=09=09  If a queue's affinity mask contains only isolated
--=09=09=09  CPUs then this parameter has no effect on the
--=09=09=09  interrupt routing decision, though interrupts are
--=09=09=09  only delivered when tasks running on those
--=09=09=09  isolated CPUs submit IO. IO submitted on
--=09=09=09  housekeeping CPUs has no influence on those
--=09=09=09  queues.
-+=09=09=09  Strictly restrict multiqueue hardware queue
-+=09=09=09  allocation and managed interrupt affinity to
-+=09=09=09  housekeeping CPUs. The affinity of managed
-+=09=09=09  interrupts is handled by the kernel and cannot
-+=09=09=09  be changed via the /proc/irq/* interfaces.
-+=09=09=09  Managed interrupts and multiqueue block device
-+=09=09=09  queues are never created for or mapped to
-+=09=09=09  isolated CPUs.
-+
-+=09=09=09  In the block layer (blk-mq), device queue allocation
-+=09=09=09  and CPU-to-queue mappings are restricted to
-+=09=09=09  housekeeping CPUs. For devices using managed
-+=09=09=09  interrupts, hardware completion interrupts are routed
-+=09=09=09  exclusively to housekeeping cores, shielding isolated
-+=09=09=09  CPUs from I/O interruptions even if they initiated the
-+=09=09=09  request.
-+
-+=09=09=09  Note: Using managed_irq restricts the number of
-+=09=09=09  allocated hardware queues to match the number of
-+=09=09=09  housekeeping CPUs for single-set drivers. This
-+=09=09=09  prevents MSI-X vector exhaustion and forces isolated
-+=09=09=09  CPUs to share submission queues.
-+
-+=09=09=09  Note: Offlining housekeeping CPUs which serve
-+=09=09=09  isolated CPUs will fail. The isolated CPUs must
-+=09=09=09  be offlined before offlining the housekeeping
-+=09=09=09  CPUs.
-+
-+=09=09=09  Note: When I/O is submitted by an application on
-+=09=09=09  an isolated CPU, the hardware completion
-+=09=09=09  interrupt is handled entirely by a housekeeping
-+=09=09=09  CPU.
-=20
- =09=09=09The format of <cpu-list> is described above.
-=20
-diff --git a/Documentation/core-api/housekeeping.rst b/Documentation/core-a=
-pi/housekeeping.rst
-index 71ba5d86f249..b148d8d38d52 100644
---- a/Documentation/core-api/housekeeping.rst
-+++ b/Documentation/core-api/housekeeping.rst
-@@ -36,8 +36,9 @@ by the ``enum hk_type type``:
- =09parameters. This includes remote scheduler tick, vmstat and lockup
- =09watchdog.
-=20
--3.=09HK_TYPE_MANAGED_IRQ matches the IRQ handlers moved away by managed
--=09IRQ isolation performed through ``isolcpus=3Dmanaged_irq``.
-+3.=09HK_TYPE_MANAGED_IRQ matches the multiqueue block devices and
-+=09managed IRQs strictly restricted to housekeeping CPUs through
-+=09``isolcpus=3Dmanaged_irq``.
-=20
- 4.=09HK_TYPE_DOMAIN_BOOT matches the work moved away by scheduler domain
- =09isolation performed through ``isolcpus=3Ddomain`` only. It is similar
-diff --git a/Documentation/core-api/irq/managed_irq.rst b/Documentation/cor=
-e-api/irq/managed_irq.rst
-index 05e295f3c289..850f4a7f9762 100644
---- a/Documentation/core-api/irq/managed_irq.rst
-+++ b/Documentation/core-api/irq/managed_irq.rst
-@@ -51,20 +51,20 @@ Isolated CPUs
-=20
- The affinity of managed interrupts is handled entirely in the kernel and c=
-annot
- be modified from user space through the /proc interfaces. The managed_irq
--sub=E2=80=91parameter of the isolcpus boot option specifies a CPU mask tha=
-t managed
--interrupts should attempt to avoid. This isolation is best=E2=80=91effort =
-and only
--applies if the automatically assigned interrupt mask also contains online =
-CPUs
--outside the avoided mask. If the requested mask contains only isolated CPU=
-s,
--the setting has no effect.
-+sub-parameter of the isolcpus boot option restricts multiqueue block devic=
-e
-+queue allocation and managed interrupt affinity strictly to housekeeping C=
-PUs
-+(the CPUs outside the specified isolated mask).
-=20
--CPUs listed in the avoided mask remain part of the interrupt=E2=80=99s aff=
-inity mask.
--This means that if all non=E2=80=91isolated CPUs go offline while isolated=
- CPUs remain
--online, the interrupt will be assigned to one of the isolated CPUs.
-+Isolated CPUs are excluded when computing the managed interrupt affinity m=
-asks
-+and vector limits. In the block layer (blk-mq), isolated CPUs share hardwa=
-re
-+queues owned by housekeeping CPUs so that completion interrupts never targ=
-et
-+isolated cores, and offlining the last housekeeping CPU serving an active
-+isolated CPU is rejected.
-=20
- The following examples assume a system with 8 CPUs.
-=20
- - A QEMU instance is booted with "-device virtio-scsi-pci".
--  The MSI=E2=80=91X device exposes 11 interrupts: 3 "management" interrupt=
-s and 8
-+  The MSI-X device exposes 11 interrupts: 3 "management" interrupts and 8
-   "queue" interrupts. The driver requests the 8 queue interrupts, each of =
-which
-   is affine to exactly one CPU. If that CPU goes offline, the interrupt is=
- shut
-   down.
-@@ -84,33 +84,31 @@ The following examples assume a system with 8 CPUs.
-   (/sys/kernel/debug/irq/irqs/48). The dstate field will include
-   IRQD_IRQ_DISABLED, IRQD_IRQ_MASKED and IRQD_MANAGED_SHUTDOWN.
-=20
-+- If the same "-device virtio-scsi-pci" instance is booted with
-+  "isolcpus=3Dmanaged_irq,2-7", queue and vector allocation is restricted =
-to the
-+  two housekeeping CPUs (0 and 1). Only 2 queue interrupts are allocated,
-+  affine strictly to CPU0 and CPU1, while isolated CPUs 2-7 share those tw=
-o
-+  submission queues.
-+
- - A QEMU instance is booted with "-device virtio-scsi-pci,num_queues=3D2"
-   and the kernel command line includes:
-   "irqaffinity=3D0,1 isolcpus=3Ddomain,2-7 isolcpus=3Dmanaged_irq,1-3,5-7"=
-.
--  The MSI=E2=80=91X device exposes 5 interrupts: 3 management interrupts a=
-nd 2 queue
-+  The MSI-X device exposes 5 interrupts: 3 management interrupts and 2 que=
-ue
-   interrupts. The management interrupts follow the irqaffinity=3D setting.=
- The
--  queue interrupts are spread across available CPUs::
-+  queue interrupts are spread strictly across the housekeeping CPUs (0 and=
- 4)::
-=20
-     /proc/irq/47/effective_affinity_list:0
--    /proc/irq/47/smp_affinity_list:0-3
-+    /proc/irq/47/smp_affinity_list:0
-     /proc/irq/48/effective_affinity_list:4
--    /proc/irq/48/smp_affinity_list:4-7
--
--  The two queue interrupts are evenly distributed. Interrupt 48 is placed =
-on CPU4
--  because the managed_irq mask avoids CPUs 5=E2=80=937 when possible.
-+    /proc/irq/48/smp_affinity_list:4
-=20
-   Replacing the managed_irq argument with "isolcpus=3Dmanaged_irq,1-3,4-5,=
-7"
--  results in::
-+  leaves CPUs 0 and 6 as housekeeping CPUs, resulting in::
-=20
-     /proc/irq/48/effective_affinity_list:6
--    /proc/irq/48/smp_affinity_list:4-7
--
--  Interrupt 48 is now served on CPU6 because the system avoids CPUs 4, 5 a=
-nd
--  7. If CPU6 is taken offline, the interrupt migrates to one of the "isola=
-ted"
--  CPUs::
--
--    /proc/irq/48/effective_affinity_list:7
--    /proc/irq/48/smp_affinity_list:4-7
-+    /proc/irq/48/smp_affinity_list:6
-=20
--  The interrupt is shut down once all CPUs listed in its smp_affinity mask=
- are
--  offline.
-+  While any isolated CPU mapped to CPU6's block hardware queue remains onl=
-ine,
-+  attempting to take CPU6 offline fails with -EINVAL. Once those dependent
-+  isolated CPUs are taken offline first, taking CPU6 offline shuts the
-+  interrupt down rather than migrating it onto an isolated CPU.
---=20
-2.55.0
+- [Medium] mtk_pci_drv sets no .driver.pm, so the PCI core uses its
+  default handling for suspend/resume: it saves and restores config…
+- [Medium] mtk_pci_remove() never confirms that the modem actually went
+  through reset before it calls pci_restore_state() (line 1001).
+- [Low] On kexec, mtk_pci_shutdown()
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1008) calls mtk_pci_remove()…
+- [Low] The kernel-doc of mtk_pci_pldr() says that -EIO means "MRST._RST
+  failed.
+- [Low] mtk_pci_remove() calls mtk_pci_pldr() (line 963) without first
+  checking whether the device has already been marked disconnected.
+- [Low] mtk_pci_error_detected() (line 1014) only logs and returns
+  PCI_ERS_RESULT_DISCONNECT, with the comment 'disconnect the device'.
+- [Low] mtk_pci_request_irq() (line 822) allocates 32 MSI-X vectors but
+  deliberately never writes the MAC's MSI-X configuration register.
 
+--
+
+net: wwan: t9xx: Add PCIe core
+
+This adds the PCIe core of the MediaTek T9xx 5G WWAN modem driver:
+probe/remove, MSI-X setup, ATR programming, the MHCCIF event channels,
+and the modem reset done on removal and on kexec shutdown. It also adds
+the Kconfig, Makefile and MAINTAINERS entries.
+
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> new file mode 100644
+> index 0000000000000..72b8e7043bd17
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> @@ -0,0 +1,1041 @@
+
+[ ... ]
+
+> +/**
+> + * mtk_pci_pldr() - Reset the modem via its ACPI MRST._RST method
+> + * @mdev: MTK MD device
+> + *
+> + * Return:
+> + * * 0       - Success, device was reset.
+> + * * -ENODEV - No ACPI, no handle or no MRST._RST method.  Device
+> + *             untouched.
+> + * * -EIO    - MRST._RST failed.  Device untouched, still running;
+> + *             a different reset may be attempted.
+> + */
+> +static int mtk_pci_pldr(struct mtk_md_dev *mdev)
+> +{
+
+[ ... ]
+
+> +	acpi_ret = acpi_evaluate_object(handle, "MRST._RST", NULL, NULL);
+> +	if (ACPI_FAILURE(acpi_ret)) {
+> +		dev_err(mdev->dev, "Failed to execute MRST._RST method: %s\n",
+> +			acpi_format_exception(acpi_ret));
+> +		return -EIO;
+> +	}
+
+[Severity: Low]
+Can mtk_pci_pldr() actually promise "Device untouched, still running" on
+-EIO? The only check is ACPI_FAILURE() on the acpi_evaluate_object()
+status. A failure status doesn't say whether the AML had already toggled
+a reset GPIO or power rail before it failed.
+
+mtk_pci_remove() relies on this promise. On -EIO with
+pci_device_is_present() still true, it rings the DEV_EVT_H2D_DEVICE_RESET
+doorbell through BAR2/3 and then sleeps 2 seconds. A device that is part
+way through a reset can still answer the Vendor ID config read.
+
+Should the kernel-doc be relaxed, or should the MHCCIF fallback be
+skipped on -EIO?
+
+[ ... ]
+
+> +static int mtk_pci_request_irq(struct mtk_md_dev *mdev)
+> +{
+> +	struct pci_dev *pdev = to_pci_dev(mdev->dev);
+> +	int ret;
+> +
+> +	/* 32 vectors map 1:1 at the MAC's power-on default and the driver
+> +	 * never merges them, so the MSI-X config register is left alone.
+> +	 */
+> +	ret = pci_alloc_irq_vectors(pdev, MTK_IRQ_CNT_MAX,
+> +				    MTK_IRQ_CNT_MAX, PCI_IRQ_MSIX);
+
+[Severity: Low]
+Is it safe to rely on the power-on default here? mtk_pci_irq_msix()
+limits each vector to its own bit:
+
+	irq_state &= irq_desc->msix_bits; /* scope to this vector */
+	if (unlikely(!irq_state))
+		return IRQ_NONE;
+
+So delivery depends on ISTATUS bit N being routed to vector N.
+
+Probe doesn't reset the modem. The commit message says the device can
+arrive un-reset, for example in a kdump capture kernel or after a failed
+removal reset. If something earlier changed the MAC MSI-X mapping (for
+example a vendor driver in the kexec'ing kernel that merged vectors), the
+MHCCIF event (bit 28) could arrive on a vector whose msix_bits doesn't
+include bit 28.
+
+In that case the handler returns IRQ_NONE without masking or dispatching
+the event. The boot handshake would never complete, and genirq may
+eventually disable the vector.
+
+The t7xx driver treats this register as host-owned. It programs it with
+t7xx_pcie_set_mac_msix_cfg() at probe and again in
+t7xx_pcie_interrupt_reinit(). Would programming it explicitly here be
+more robust?
+
+[ ... ]
+
+> +static void mtk_pci_remove(struct pci_dev *pdev)
+> +{
+
+[ ... ]
+
+> +	/* Reset last: the endpoint comes back at power-on defaults, so no MMIO
+> +	 * and no MSI-X teardown may follow it.
+> +	 */
+> +	ret = mtk_pci_pldr(mdev);
+> +	if (!ret) {
+> +		/* MRST._RST may return before the link has retrained, and a
+> +		 * config write the device does not take is simply lost.
+> +		 */
+> +		for (i = 0; i < MTK_PLDR_READY_POLLS && !mtk_pci_link_check(mdev); i++)
+> +			msleep(MTK_PLDR_READY_POLL_MS);
+> +		if (!mtk_pci_link_check(mdev))
+> +			dev_warn(dev, "device not back %d ms after reset, its config space may not be restored\n",
+> +				 MTK_PLDR_READY_POLLS * MTK_PLDR_READY_POLL_MS);
+
+[Severity: Low]
+What happens here on a surprise removal? With presence == false,
+pciehp_unconfigure_device() calls pci_dev_set_disconnected() before the
+driver is unbound. After that, pci_device_is_present() always returns
+false:
+
+drivers/pci/pci.c:pci_device_is_present() {
+	...
+	if (pci_dev_is_disconnected(pdev))
+		return false;
+	...
+}
+
+If MRST._RST succeeds in that case, this loop always runs all 50 x 20 ms
+iterations and always prints the "device not back" warning. Then
+pci_restore_state() runs on a disconnected device. The platform reset is
+also issued for a slot that pciehp has already declared gone.
+
+Should mtk_pci_remove() check pci_dev_is_disconnected() before it
+attempts the reset?
+
+> +	} else if (!mtk_pci_link_check(mdev)) {
+> +		dev_warn(dev, "PLDR failed (%d) and link is down, modem not reset\n", ret);
+> +	} else {
+> +		if (ret == -ENODEV)
+> +			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
+> +		else
+> +			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
+> +		if (mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET)) {
+> +			dev_err(dev, "MHCCIF reset failed\n");
+> +		} else {
+> +			/* Unlike MRST._RST the doorbell returns before the device
+> +			 * has reset, and whether the link drops is up to the
+> +			 * firmware: wait a fixed time, then for a link that is
+> +			 * still down to come back, before the restore below.
+> +			 */
+> +			msleep(MTK_MHCCIF_RESET_DELAY_MS);
+> +			for (i = 0; i < MTK_PLDR_READY_POLLS && !mtk_pci_link_check(mdev); i++)
+> +				msleep(MTK_PLDR_READY_POLL_MS);
+> +			if (!mtk_pci_link_check(mdev))
+> +				dev_warn(dev, "device not back %d ms after MHCCIF reset, its config space may not be restored\n",
+> +					 MTK_MHCCIF_RESET_DELAY_MS +
+> +					 MTK_PLDR_READY_POLLS * MTK_PLDR_READY_POLL_MS);
+> +		}
+> +	}
+> +
+> +	/* The reset returned the endpoint to its power-on defaults: put back
+> +	 * the saved config space for the next driver that binds.
+> +	 */
+> +	pci_restore_state(pdev);
+> +}
+
+[Severity: Medium]
+Does a link that is up after the fixed delay show that the reset has
+actually happened? mtk_pci_send_ext_evt() posts the doorbell writes and
+returns 0 straight away:
+
+	mtk_pci_write32(mdev, rc_base + MHCCIF_RC2EP_SW_BSY, hw_bits);
+	mtk_pci_write32(mdev, rc_base + MHCCIF_RC2EP_SW_TCHNUM, ffs(hw_bits) - 1);
+	return 0;
+
+mtk_pci_link_check() is only a Vendor ID config read. It can't tell "not
+reset yet, link still up" apart from "reset and back".
+
+Suppose the firmware carries out the reset after the 2 second window.
+Then pci_restore_state() writes to the device before the reset, and the
+late reset wipes it, with no warning. The BARs and PCI_COMMAND would be
+left at power-on defaults. The next probe's pcim_enable_device() doesn't
+reprogram the BAR registers, so pcim_iomap_region() would map addresses
+the device no longer decodes.
+
+The MRST._RST path seems to have the same gap if _RST returns before the
+link has dropped, since the first presence check then passes at once.
+The comment above that loop says _RST "may return before the link has
+retrained", which suggests it can be asynchronous.
+
+Is there a positive sign of reset completion that could be waited for
+before the restore? For example, a device state register returning to
+its reset value, or the link going down first.
+
+> +/* A kexec reboot neither resets nor powers down the slot, and the boot
+> + * notification the next kernel waits for is one-shot, so reset the modem
+> + * on the way down the same way remove() does.
+> + */
+> +static void mtk_pci_shutdown(struct pci_dev *pdev)
+> +{
+> +	if (kexec_is_in_progress())
+> +		mtk_pci_remove(pdev);
+> +}
+
+[Severity: Low]
+Can mtk_pci_remove() end up running twice on a kexec reboot? The driver
+core doesn't know that shutdown already ran remove, so the driver stays
+bound.
+
+Below a hotplug-capable port the reset drops the link. As the commit
+message says, pciehp then removes the modem:
+
+device_shutdown()
+  mtk_pci_shutdown()
+    mtk_pci_remove()
+      mtk_pci_pldr()           <- link drops
+
+pciehp IRQ thread
+  pciehp_disable_slot()
+    pciehp_unconfigure_device()
+      pci_stop_and_remove_bus_device()
+        mtk_pci_remove()       <- second time
+
+On the second run, mtk_mhccif_exit()->mtk_pci_unregister_irq() finds the
+MHCCIF callback already NULL and logs "irq_id=%d has not been
+registered". The IRQ masks are written over MMIO again. MRST._RST is
+evaluated again, or the doorbell is rung again with another 2 second
+sleep. The readiness poll also runs again, and it can never succeed if
+pciehp has marked the device disconnected.
+
+Later in the series, mtk_pci_dev_exit() gets a comment saying "remove()
+can follow a kexec shutdown that already ran this". That guard only
+covers the FSM and transport teardown. It doesn't cover the IRQ and
+MHCCIF teardown or the reset here.
+
+Could mtk_pci_remove() record that its teardown has already run and
+skip it the second time?
+
+> +static pci_ers_result_t mtk_pci_error_detected(struct pci_dev *pdev,
+> +					       pci_channel_state_t state)
+> +{
+> +	struct mtk_md_dev *mdev = pci_get_drvdata(pdev);
+> +
+> +	dev_err(mdev->dev, "AER detected: pci_channel_state_t=%u\n", state);
+> +
+> +	/* AER recovery not supported, disconnect the device */
+> +	return PCI_ERS_RESULT_DISCONNECT;
+> +}
+
+[Severity: Low]
+Does returning PCI_ERS_RESULT_DISCONNECT actually disconnect the device?
+For frozen channels, pcie_do_recovery() resets the link whatever the
+driver returns:
+
+drivers/pci/pcie/err.c:pcie_do_recovery() {
+	...
+	if (status == PCI_ERS_RESULT_NEED_RESET ||
+	    state == pci_channel_io_frozen) {
+		if (reset_subordinates(bridge) != PCI_ERS_RESULT_RECOVERED) {
+	...
+}
+
+When recovery fails, the core only calls report_perm_failure_detected(),
+and the driver stays bound.
+
+After the secondary bus reset or DPC, the ATR tables, IMASK and MHCCIF
+EAP masks are back at their defaults. Nothing here quiesces the device
+(masking IMASK, cancelling mhccif_work, pci_clear_master()), and nothing
+reprograms those registers.
+
+A later mtk_pci_remove() then rings the DEV_EVT_H2D_DEVICE_RESET
+doorbell through an unprogrammed BAR2/3 window and still waits 2
+seconds.
+
+Should mtk_pci_error_detected() at least quiesce the device? The
+"disconnect the device" comment could also be reworded, since the core
+doesn't disconnect it.
+
+> +static const struct pci_error_handlers mtk_pci_err_handler = {
+> +	.error_detected = mtk_pci_error_detected,
+> +};
+> +
+> +static struct pci_driver mtk_pci_drv = {
+> +	.name = KBUILD_MODNAME,
+> +	.id_table = t9xx_pci_table,
+> +	.probe = mtk_pci_probe,
+> +	.remove = mtk_pci_remove,
+> +	.shutdown = mtk_pci_shutdown,
+> +	.err_handler = &mtk_pci_err_handler
+> +};
+
+[Severity: Medium]
+There's no .driver.pm in mtk_pci_drv, so across system suspend the PCI
+core only saves and restores config space. The commit message says
+"system suspend is not supported". However, nothing refuses or detects a
+suspend/resume cycle, and MODULE_DEVICE_TABLE autoloads the driver on
+laptops that have this modem.
+
+If the slot loses power in S3 or D3cold, the state programmed at probe
+returns to reset defaults, and config space restore doesn't bring it
+back. That state is:
+
+  - the ATR tables from mtk_pci_atr_init()
+  - the MAC IMASK state
+  - the MHCCIF EP2RC mask written through the BAR2/3 window
+
+mtk_mhccif_isr_work() and the DEV_EVT_H2D_DEVICE_RESET doorbell in
+mtk_pci_remove() would then go through an unprogrammed ATR window, and
+the modem would fail silently after resume.
+
+Could the driver either reprogram this state on resume, or fail the
+suspend while the modem is bound?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-t9xx_driver_v1-v13-0-92d9be5fb51e%40compal.com
