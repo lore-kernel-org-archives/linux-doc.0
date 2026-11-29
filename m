@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986353;
-	b=sMIv1I4M2Nmtea25GzwDbn3w5I9YLhFmIIGo8pozY1m5q+APkFvRuY0CH1P5GkGqrUnW
-	 GiAnjsb7Y1PPN7txtcc4hY4lMe8G1vf/+9/Aoe6cW2Bx68JY3ksX1D5S6ZXB6n88eGQqY
-	 gQ91MoLOSgKf4CbL3NYOI/7w5lCSGEgFIHWWSD/4C0kF9xRFdQzHzWho8h9/gIB9wre82
-	 9R8I/AMTkIMV1Xcv2E0hOkZJMXI7CGS9oagEhj+rxhbXNxXrc2Q+lHf9Af78IIKy1vl/g
-	 PQa0+6ApxNHOi8/l11sgxbc/T5FJQKPMzUXX/up/pHjfeX4WtA2K2JcQ7sqa9EOR3/w==
+	t=1795986816;
+	b=xIObkAlk2IxYg07iEsa5NoMaELQbfI0HL2bl9tO7FvHeLoCGuko9D+DXeoDreWP3yofB
+	 w0nX+4+cPpkPvRansVtREh2e2NO9rhVorrXvPBL7cn9aUq9h2IorG9NVfK0KVV5O3ScKS
+	 Cxfk65YX4sVHDyyXyFntbz+qSkFJGMSCUEvxum7WD6vZuGd0xGGUqebrCHb26ccS311Wv
+	 R4ucgP671vAzsJbKFp81xohhKVQSVmi0N8VRXKDH9BGXQXtf6zjLUi9EdNF0BsAYWWaia
+	 ngOceUib1jGokZXtQl8GBm8K0py2/rfoIBoTLJeeqeyBay44yfOVIrmQMNXPRP6UfdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986353;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zrTvKCW3cYxQZq9g3kgf8QjaOKjbaLJA8UYrhrmPDAs=;
-	b=GjTjvv+lRyIqx1S6wovnq92Cetiq1tmSvIvbVx49Nc25Jn0iT/idz6PT+PLm+RBidm0F
-	 qjTlBVi4qO2cAanBNCgq52F/51dCYq4HZpuOkStGN/J2P1PnF0tFVcS0OgovFHS+kHiuk
-	 ofEXOAnmrb5rAh82Nv3/N1Da0hrzQt+Vr6AV18JUctlgzvMyoa5Oe/sCGbBKpthIx0rqO
-	 6+AngpPxHG1Nc/o8wUmiMbyjAcI/yQyJMOP8A07TS7jNeRo9weWtf0KyezDadyg4qtf1P
-	 QJPafAnfa5ZIrwDkHZiafPTi/nkG9IcPxROn4t+wRkbd8JJj9bLhdIJe891vzxVk7eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986816;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
+	b=ad3nq3L/tQpO+d5uXhf2E/V2HDfRQ1LHxV/4i4VFnGT2VucQBxfEX7ggxbOjMxHeCbWJ
+	 qzK1CHy3Tm9jFF2WMF8C7vpJ7S0Sk3r/cotsWS16OJJvLlJLiQskHwIpjIZ50/y2r/r1G
+	 L9H4RlywYeiLca9XNfbr84IZCm8W6SUGdXHtpzHs8mZTLQg5PBVReqs4jUig3d8WCNmPv
+	 lMp5riw3TL8LH2K6MaC95my5lmJgISuFfo1xk7WNJPVc/cQpkwZNy/kSsxw3eVh27Y9Iy
+	 SLribHKP+CBhbkVSM0/FNUz7LTDC2jE+nl0Dubozb2DHYCaNFqagAfB8Eb8kUDuxVJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MG7rK8Ci;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D980606A31C
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 21:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D980606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4CC606A31C;
+	Sun, 29 Nov 2026 21:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MG7rK8Ci
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-48e94879f02so3031853fac.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 13:05:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795986352; x=1796591152; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zrTvKCW3cYxQZq9g3kgf8QjaOKjbaLJA8UYrhrmPDAs=;
-        b=MG7rK8Cixrz72jeGMuXGBK80DDs9S/UEd4MDIS/Z4xYp+FPy2/mrd+9SE1AkNep6iX
-         W4Ncy83JRcfn6vFzFqZ1gs8ZAhGV21XPfoWvrAc6zvwavY+QObNLjqzm7BCt1SjcMD6x
-         QY5Dv53OEsDd2CxsLWCWOXmjD9ZLxtNWQ4jEq+Krsbqm148U33aYbXFLvMnF593FVHFL
-         vqqxP+mbe8+n7hY+Q/bFN0zRrcBaEh4s4LpFlGhxbZ1MKuSjfW6iuvycZKnYLEcqPn0A
-         54G0i4ufbrkVhpTWJKRgzTIPX9HBr2zGx7ubfBknQQgq3nJrR8EtUAEMk77o/hPcaACw
-         vDWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795986352; x=1796591152;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zrTvKCW3cYxQZq9g3kgf8QjaOKjbaLJA8UYrhrmPDAs=;
-        b=lzNdtImgOjOqHQO4xB4ubAA1g8u2a2TazQEhYfUVT7gaDeWTVG8JC0RKd8CyTjKLqJ
-         Ka9I+wnD01ASwKAdEaoLM7YTh1qBedqUz19agpMoKBlBCQVi3JDTsDUubdEB2SxbfJ8m
-         eMrgXFHuJqA+z5+yr2DF4KqAneggV4cbNrki6RfYwZ9srb9cYewaf71KIhAh83jUKr65
-         aq/lqgFZX3oJ6TOr8Kq4hheVouWOU2qfPryWEL20UW1WekiuQK6YOXhH2Yavw8JPnigw
-         uwZ/A+OH4j4Wdv/c9M5gwqTyQH39YUg0ASiJfBPIpdt6/bYS7o6edCzAmlhdm4tmzyTu
-         SfeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWSm235GDn4CKoG5SzMoXLDnScep7jF6iDKIt5Biebl1FE2bdgsxXdvN5XvAUNrq+L9Z7onJbkPY4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Iy+1dovzzyceq5PSFupR/TCgMTxvqSSy6nFJniNJDh1zrYPGO
-	/OtzI2EjAjxc9uIMMXeDLnUjZcKkFADfjzhtCWnzLT7NwiTYT39GRDF+
-X-Gm-Gg: AZFdTZfanULabs3rYAfB7D6cgK/vAyyPIIBh51IiQEkxa81nUyTexDF8uTl9WFXIsB5
-	f09o0x+K/38+gtGo6Q6uWlgnip924wIM3KhuC1iQ/sUcUtZLKOixJjSJTGNMy0PDt73qxmOqZVd
-	gMPLBk1R16nk/loAYZV2eX8b43kZ79ky6EpN66rGlzdHokI1su9TcMV4TB+y3C940UK54dlaRH+
-	am+psE0sopuaRvkRvTm8S5VzQi81GRKkiCJKhZxbxX3+NnxgH8RVSAUxoHLC52F/8L5E/J0/o8R
-	b3DbZ3EUNdcJ6bKzVEVUfS4mhJADaavJc4pkGpzGnX1LUThox/rBlbx6uwGGr5W+V3OnbScPNqr
-	8cI52KbNoMsS9uFmwWWILEmo38wPAWUkk71WRGEXCIpWg+AFXCEWtONRiJvUQuB/1zR7TCJ5gu8
-	2mYSL7/aQoopq9pepcwf0T+WI7E+rhxRYiUfSlM4JKp41z01MNI4mUaYIY50virqhsjXEks2FU9
-	892jswDWp2KpjBGxYxu4d6HCMBBN50Ztsor5ljTi1l/SomTT3Wl52onDlwoIrSXSPFZxRyD1IsH
-	wZ/AJyAQrDs8acRm2W/HoWwSUqIaO+xEoX3fVbOC2zqnnma2nKiUF+FJssUV1qZSyvSClbZLq15
-	lbNyQm8s+khCnBcm5ncnminJ+Bd8b8Cg=
-X-Received: by 2002:a05:6870:b155:b0:4bf:1877:9efc with SMTP id 586e51a60fabf-4bf1877c3b8mr26583952fac.41.1795986351803;
-        Sun, 29 Nov 2026 13:05:51 -0800 (PST)
-Received: from localhost.localdomain ([72.12.197.23])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm25988993fac.8.2026.11.29.13.05.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 13:05:51 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: louis.chauvet@bootlin.com
-Cc: dri-devel@lists.freedesktop.org,
-	oaroraetimis@gmail.com,
-	hamohammed.sa@gmail.com,
-	simona@ffwll.ch,
-	melissa.srw@gmail.com,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tipreaditya@gmail.com
-Subject: [PATCH v2] drm/vkms: Keep composition enabled for concurrent users
-Date: Sun, 29 Nov 2026 16:05:42 -0500
-Message-ID: <20261129210542.53757-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631C61F00896;
+	Sun, 29 Nov 2026 21:13:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795986816;
+	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kVG4Xz9dbCoe9HGkI91yaELgKGWQgZKCuU5ufrkMnOU7Zw2JI5w+0KK9rJlYS1mTk
+	 IjRkU3RuARN1BgC1+IlJVaJZGiMchaQmc5YSxjDHeRnFs+24oi+5NUAvixS3Yw+fHD
+	 ts+DqQvHunzcDxuUGv/8Tb1V6JTkA0UYsPMgsfLgfX4P+0qK//nPD2KkkTBwXqVfvd
+	 Udk+87TsUOi9vT+2sG5cSgWzXatD3kbxW6Ywoyjz2gBoo40dZThfWdYdvQVqAyxGnT
+	 T/u20Z4Drs9rB1p6YJ9WG4t8pC+uJo4V1l39+Ol6KzM7v7MFUvT+Uk3BKoHOh5ZVzy
+	 uMuTRbSibPtuw==
+Date: Sun, 29 Nov 2026 23:13:28 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/7] kho: Report how much handover memory is preserved
+ and restored
+Message-ID: <awyVeNqmeRoxnnb8@kernel.org>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,243 +65,141 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
 
-CRC capture and writeback share composer_enabled. Cleaning up a writeback
-clears this flag even when CRC capture is still active. The composer then
-stops producing CRC samples while the CRC data file remains open. Cleanup
-of a prepared but uncommitted writeback can also disable composition for
-another user.
+On Sat, Nov 28, 2026 at 10:27:40AM -0800, Chris Down wrote:
+> Most memory the previous kernel preserved stays reserved until its user
+> restores it through KHO, either to use it again or to free it. If
+> nothing does, it stays reserved for as long as the kernel runs. On a
+> hypervisor host that can be gigabytes, but amusingly nothing really
+> shows it reliably. The host simply has less memory than it should, which
+> is not exactly obvious.
+> 
+> All preserved memory is reserved in kho_preserved_memory_reserve(), and
+> everything restored through KHO goes through kho_restore_page(), so KHO
+> can count both easily. Let's add preserved_size and restored_size, in
+> bytes, to /sys/kernel/kho/incoming/.
+> 
+> For example, after a live update preserving a 64 MiB memfd:
+> 
+>                      preserved_size  restored_size
+>     before retrieval       67403776           8192
+>     after finish           67403776       67395584
+> 
+> The 8 KiB left are the incoming KHO FDT and LUO's FLB header.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/ABI/testing/sysfs-kernel-kho  | 10 ++++++++++
+>  Documentation/admin-guide/mm/kho.rst        |  3 +++
+>  kernel/liveupdate/kexec_handover.c          | 15 +++++++++++++++
+>  kernel/liveupdate/kexec_handover_internal.h |  2 ++
+>  kernel/liveupdate/kho_sysfs.c               | 16 ++++++++++++++++
+>  5 files changed, 46 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+> index 21488e35d1f3..a8251d663ce6 100644
+> --- a/Documentation/ABI/testing/sysfs-kernel-kho
+> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
+> @@ -9,3 +9,13 @@ Description:	read only
+>  		           the walk of its preserved memory map.
+>  		"failed"   The kernel rejected the handover.
+>  Users:		system monitoring
+> +
+> +What:		/sys/kernel/kho/incoming/preserved_size
+> +What:		/sys/kernel/kho/incoming/restored_size
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Bytes preserved by the previous kernel and bytes restored
+> +		through KHO, respectively. Both are 0 unless the incoming
+> +		state is "revived".
+> +Users:		system monitoring
+> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+> index 8810813a5d0a..a12c1398eff2 100644
+> --- a/Documentation/admin-guide/mm/kho.rst
+> +++ b/Documentation/admin-guide/mm/kho.rst
+> @@ -87,6 +87,9 @@ sysfs Interfaces
+>  ``/sys/kernel/kho/incoming/state``
+>      Status of the incoming KHO handover.
+>  
+> +``/sys/kernel/kho/incoming/preserved_size`` and ``restored_size``
+> +    Bytes preserved by the previous kernel and bytes restored through KHO.
+> +
+>  See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
+>  
+>  debugfs Interfaces
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+> index aff96aa401f8..5d9b724ab754 100644
+> --- a/kernel/liveupdate/kexec_handover.c
+> +++ b/kernel/liveupdate/kexec_handover.c
+> @@ -103,6 +103,8 @@ struct kho_in {
+>  	char previous_release[__NEW_UTS_LEN + 1];
+>  	u32 kexec_count;
+>  	enum kho_incoming_state state;
+> +	unsigned long preserved_pages;
+> +	atomic_long_t restored_pages;
+>  	struct kho_debugfs dbg;
+>  	struct kho_radix_tree radix_tree;
+>  };
+> @@ -545,6 +547,7 @@ static struct page *kho_restore_page(phys_addr_t phys, bool is_folio,
+>  		kho_init_pages(page, nr_pages);
+>  
+>  	adjust_managed_page_count(page, nr_pages);
+> +	atomic_long_add(nr_pages, &kho_in.restored_pages);
+>  	return page;
+>  }
+>  
+> @@ -636,6 +639,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
+>  	info.magic = KHO_PAGE_MAGIC;
+>  	info.order = order;
+>  	page->private = info.page_private;
+> +	kho_in.preserved_pages += 1UL << order;
+>  
+>  	return 0;
+>  }
+> @@ -1746,6 +1750,7 @@ err:
+>  	kho_in.fdt_phys = 0;
+>  	kho_in.radix_tree.root = NULL;
+>  	kho_in.state = KHO_INCOMING_FAILED;
+> +	kho_in.preserved_pages = 0;
 
-Replace the shared boolean with a user count protected by the output lock.
-Hold one vblank reference for the combined lifetime of all composer users,
-refunding redundant references when concurrent first users race. Track
-whether each writeback job acquired a composer reference so its cleanup
-only releases a reference it owns. Read the user count under the output
-lock in the vblank callback and remove the resolved documentation TODO.
+I'm not sure we need to reset that if kho_mem_retrieve() fails. The memory
+is still preserved by the previous kernel.
 
-The atomic helpers enable the CRTC before issuing writeback, so warn if
-acquiring the writeback reference unexpectedly fails. Opening the CRC
-data file can race with a CRTC disable, so return any error from
-acquiring its composer reference.
+>  }
+>  
+>  static __init int kho_out_fdt_setup(void)
+> @@ -1777,6 +1782,16 @@ enum kho_incoming_state kho_in_state(void)
+>  	return kho_in.state;
+>  }
+>  
+> +u64 kho_in_preserved_size(void)
+> +{
+> +	return (u64)kho_in.preserved_pages << PAGE_SHIFT;
 
-The IGT kms_writeback@writeback-preserves-crc regression times out reading
-CRCs on unmodified mainline and passes with this change on ARM64 QEMU
-with one and two CPUs. Four existing writeback subtests pass on both
-kernels. IGT skips the two XRGB2101010 subtests because the format is
-unsupported.
+Any reason to declare .reserved_pages as unsigned long and cast here?
+And since KHO depends on CONFIG_64BIT, why do we need to return u64
+here?
 
-Fixes: dbd9d80c1b2e ("drm/vkms: Add support for writeback")
-Signed-off-by: Aditya Tipre <tipreaditya@gmail.com>
----
-Changes in v2:
-- Remove the manual fence-error and job-cleanup branch from the writeback
-  commit hook. DRM enables the CRTC and makes vblank available before
-  dispatching writeback. Record a successful get for job cleanup and warn
-  if this invariant fails. Keep CRC-open error propagation (Oarora Etimis).
-- Retest the IGT v4 standalone regression and writeback suite with one and
-  two CPUs on ARM64 QEMU/HVF, with lockdep and atomic-sleep checks enabled.
-  Baseline and v2 use mainline ca20d5a011d3 and the same configuration.
-  The focused VKMS W=1 build is clean.
+I don't mind either, but let's remove the casting :)
 
-Original submission:
-https://lore.kernel.org/r/20261025194727.89093-1-tipreaditya@gmail.com/
-Review:
-https://lore.kernel.org/r/9cd4ada9-00e1-4032-84a4-7ccd12b54f35@gmail.com/
-IGT regression:
-https://lore.kernel.org/r/20261129180700.89278-1-tipreaditya@gmail.com/
+> +}
+> +
+> +u64 kho_in_restored_size(void)
+> +{
+> +	return (u64)atomic_long_read(&kho_in.restored_pages) << PAGE_SHIFT;
 
- Documentation/gpu/vkms.rst            |  5 ---
- drivers/gpu/drm/vkms/vkms_composer.c  | 47 ++++++++++++++++++++++-----
- drivers/gpu/drm/vkms/vkms_crtc.c      |  5 +--
- drivers/gpu/drm/vkms/vkms_drv.h       |  9 ++---
- drivers/gpu/drm/vkms/vkms_writeback.c |  9 +++--
- 5 files changed, 52 insertions(+), 23 deletions(-)
+I'd add a local variable to make this clearer.
 
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index 1e79e62a6bc4c478299e38325688cdacba1850ba..fe7dc8def44a95071c033e66f9790946738c56da 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -246,11 +246,6 @@ module through configfs. Use/Test-cases:
- Writeback support
- -----------------
- 
--- The writeback and CRC capture operations share the use of composer_enabled
--  boolean to ensure vblanks. Probably, when these operations work together,
--  composer_enabled needs to refcounting the composer state to proper work.
--  [Good to get started]
--
- - Add support for cloned writeback outputs and related test cases using a
-   cloned output in the IGT kms_writeback.
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 0fc915a954badb04792b0ce180ec95a5242a71e9..5860e86e66b69dcddc54a870a7f84ead9dfce418 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -711,19 +711,44 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *src_name,
- 	return 0;
- }
- 
--void vkms_set_composer(struct vkms_output *out, bool enabled)
-+int vkms_composer_get(struct vkms_output *out)
- {
--	bool old_enabled;
-+	bool already_enabled;
-+	int ret;
- 
--	if (enabled)
--		drm_crtc_vblank_get(&out->crtc);
-+	spin_lock_irq(&out->lock);
-+	if (out->composer_users) {
-+		out->composer_users++;
-+		spin_unlock_irq(&out->lock);
-+		return 0;
-+	}
-+	spin_unlock_irq(&out->lock);
-+
-+	ret = drm_crtc_vblank_get(&out->crtc);
-+	if (ret)
-+		return ret;
- 
- 	spin_lock_irq(&out->lock);
--	old_enabled = out->composer_enabled;
--	out->composer_enabled = enabled;
-+	already_enabled = out->composer_users != 0;
-+	out->composer_users++;
- 	spin_unlock_irq(&out->lock);
- 
--	if (old_enabled)
-+	/* Another user may have enabled composition while we got vblank. */
-+	if (already_enabled)
-+		drm_crtc_vblank_put(&out->crtc);
-+
-+	return 0;
-+}
-+
-+void vkms_composer_put(struct vkms_output *out)
-+{
-+	bool last_user;
-+
-+	spin_lock_irq(&out->lock);
-+	last_user = --out->composer_users == 0;
-+	spin_unlock_irq(&out->lock);
-+
-+	if (last_user)
- 		drm_crtc_vblank_put(&out->crtc);
- }
- 
-@@ -734,8 +759,12 @@ int vkms_set_crc_source(struct drm_crtc *crtc, const char *src_name)
- 	int ret = 0;
- 
- 	ret = vkms_crc_parse_source(src_name, &enabled);
-+	if (ret)
-+		return ret;
- 
--	vkms_set_composer(out, enabled);
-+	if (enabled)
-+		return vkms_composer_get(out);
- 
--	return ret;
-+	vkms_composer_put(out);
-+	return 0;
- }
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index fe17f49305a9e30ba1229fefb1d3d26ebea95d2d..69ec6b14a864382566a15a47c6b7037b30e21f12 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -17,7 +17,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- {
- 	struct vkms_output *output = drm_crtc_to_vkms_output(crtc);
- 	struct vkms_crtc_state *state;
--	bool ret, fence_cookie;
-+	bool ret, fence_cookie, composer_enabled;
- 
- 	fence_cookie = dma_fence_begin_signalling();
- 
-@@ -27,9 +27,10 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- 		DRM_ERROR("vkms failure on handling vblank");
- 
- 	state = output->composer_state;
-+	composer_enabled = output->composer_users != 0;
- 	spin_unlock(&output->lock);
- 
--	if (state && output->composer_enabled) {
-+	if (state && composer_enabled) {
- 		u64 frame = drm_crtc_accurate_vblank_count(crtc);
- 
- 		/* update frame_start only if a queued vkms_composer_worker()
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 381483aa4fb05c240b2a2fc5f328241ed23f6648..4919d8036668256e38423a081a651702304904a8 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -89,6 +89,7 @@ struct vkms_writeback_job {
- 	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
- 	struct vkms_frame_info wb_frame_info;
- 	pixel_write_t pixel_write;
-+	bool composer_ref;
- };
- 
- /**
-@@ -210,8 +211,7 @@ struct vkms_crtc_state {
-  *	       vblank timestamps
-  * @composer_workq: Ordered workqueue for @composer_state.composer_work.
-  * @lock: Lock used to protect concurrent access to the composer
-- * @composer_enabled: Protected by @lock, true when the VKMS composer is active (crc needed or
-- *		      writeback)
-+ * @composer_users: Protected by @lock, number of CRC capture and writeback users
-  * @composer_state: Protected by @lock, current state of this VKMS output
-  * @composer_lock: Lock used internally to protect @composer_state members
-  */
-@@ -222,7 +222,7 @@ struct vkms_output {
- 	struct workqueue_struct *composer_workq;
- 	spinlock_t lock;
- 
--	bool composer_enabled;
-+	unsigned int composer_users;
- 	struct vkms_crtc_state *composer_state;
- 
- 	spinlock_t composer_lock;
-@@ -317,7 +317,8 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *source_name,
- 
- /* Composer Support */
- void vkms_composer_worker(struct work_struct *work);
--void vkms_set_composer(struct vkms_output *out, bool enabled);
-+int vkms_composer_get(struct vkms_output *out);
-+void vkms_composer_put(struct vkms_output *out);
- void vkms_writeback_row(struct vkms_writeback_job *wb, const struct line_buffer *src_buffer, int y);
- 
- /* Writeback */
-diff --git a/drivers/gpu/drm/vkms/vkms_writeback.c b/drivers/gpu/drm/vkms/vkms_writeback.c
-index ecf29a2c0c8e0b3348df43296c1453307f308b11..ea02675be635823dd29a86727097d1b89c1e9d80 100644
---- a/drivers/gpu/drm/vkms/vkms_writeback.c
-+++ b/drivers/gpu/drm/vkms/vkms_writeback.c
-@@ -118,7 +118,9 @@ static void vkms_wb_cleanup_job(struct drm_writeback_connector *connector,
- 
- 	drm_framebuffer_put(vkmsjob->wb_frame_info.fb);
- 
--	vkms_set_composer(vkms_output, false);
-+	/* Prepared jobs can be cleaned up without ever being committed. */
-+	if (vkmsjob->composer_ref)
-+		vkms_composer_put(vkms_output);
- 	kfree(vkmsjob);
- }
- 
-@@ -141,9 +143,10 @@ static void vkms_wb_atomic_commit(struct drm_connector *conn,
- 	if (!conn_state)
- 		return;
- 
--	vkms_set_composer(output, true);
--
- 	active_wb = conn_state->writeback_job->priv;
-+	/* The commit helper enables the CRTC before issuing writeback. */
-+	active_wb->composer_ref = !vkms_composer_get(output);
-+	drm_WARN_ON_ONCE(conn->dev, !active_wb->composer_ref);
- 	wb_frame_info = &active_wb->wb_frame_info;
- 
- 	spin_lock_irq(&output->composer_lock);
-
-base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
+> +}
+> +
+>  static void __init kho_in_kexec_metadata(void)
+>  {
+>  	struct kho_kexec_metadata *metadata;
 
 -- 
-2.50.1 (Apple Git-155)
-
+Sincerely yours,
+Mike.
