@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795952244;
-	b=oye0kkxZcEA40x2/LCU9adNQUh4L24/ywj4Y9IaRaPj1qMbn8WlFnq/5AWqgfzsbwj+2
-	 zhj71/Gcto5/OS5k05BEkSmupM/AoUd0OtOSKgpI1NTUgfEO0mJGe7xI4CXDwKYgmBlRY
-	 UcQaZZE4A2JFbCvA4lXIEM080nl+D0C/ixNZK0+hqu00WDG9hUx+QOxhvhUb40GcrqqKx
-	 baptV+CMXyQmh3Vf5AdWOBhGB78SLpGagDQqfdFBdC8yz6NPTAjIpyLHPp4Am5rmRmMi6
-	 EeG1kAw39yo8JKwV9Llmc4EQCXXsGRWLwe26Ku7nwXIBzY75/Y1oBd2u3CdaVp/Azdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=uZge0LgjhDnyYuoZ4/e/Xpq3qoMD91+QKnfQ+evg1CmDzOILcT6XxTdc+2LxESZk/7ne
+	 IE3CNjQ1ANSUbHAE8M8j4PEzvtBF3i/RdqGw5a4D0DtteCzJGs8SWG8YVtb34me59fI8n
+	 SmZS7+GXgulPZTUt/JRHzrUYtX4eAXIsHJrPIkXBsbgZz6giR78HGDEX3v2fv1LSXO3Ui
+	 3IvzQriywTXwWgvvUHjKyWvXkeaEzQD4bRsv7thuOh0lgU35g3DSUdtsPD7XZpadjFrcB
+	 mStw66szloX5hlnZGGzwkiwbwAUwhHY9KXoUVwDe3Ia65lTZPcOvsDNW4vCaVehM19A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795952244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-	b=FZTsIvG2TaTe1yu/Ng+umfL+rkr7yw8Yt4ZAfhzBeAstiJPf4gd6KHIGqwJXzzVx1cKg
-	 kU4osXCu6kg6HBmvE09FgR44SO1gzctx7r4/4pyko0lCtptucdZamsOLK9Nn2QBrgjoKr
-	 UixEswrA5ulmcGeTD6wIkeD9E2ne11zZciJAQBWgm3S+iUwf8jCvVOm3SgpgUARTyqcK5
-	 I77MWFTjy0cRqEhCUgvNHIug0W4qphHEjcgVLaWYdAR3LqdAvjQ9BaV1UiE2vtIuWXTOQ
-	 TtKdLVDKxzMxoJrGKnTPUrmz/e5jbswpsIlR8nFBJXYAX5xx1PPoEvXU4Y0Q1H9iy7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cYb556zJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=SXSL2hf6t+jtugQENq7Sm6QJp9Qefyf9tRfC//+OcWs=;
+	b=bkCY+bCO/J75sgAQk1GyG5FiAKR6HSomLiRPcy83tnfNlATHdJCGunQPforrdfVcoWgb
+	 mmgVHm7S80Aei35p4j3BO4srEoTghxhzpSJUKyR3ZJ2uf194uDPcP4noXF8COJqe9B7U+
+	 2jACpFD7clx39jVfu1Eu2PI+v2AOUZaT/PuAHuiM97TjVozQjM+zjMVV5zuhJBSPGJFIz
+	 oxX+IihJxA7ykrrAcjpdHE8/21sOx/UrAU6bB8o2XE6gHc2+ewUmgcBTQh4CakPAUEx42
+	 I+hc6ZLvCDZ4OOVqHMKeVuG0W0mnqqr4OLeskLlg91yb98bj48U8boqDqzPtGigis1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YJpBaI1l;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FB0606A6B2
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09FB0606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FB3606A6B1
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FB3606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cYb556zJ
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso12591905eec.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795952233; cv=none;
-        d=google.com; s=arc-20260327;
-        b=snBwSD/hdqTQ//QgO/qnCqmULPz7OTez/Hl91PujorI6QwtKWtB0oghHeHL7YGQ//b
-         Kl90NHSGfzydrXhogNMsJ/zYRPl4gLe2KHysfiQ3wahfWtT7hoimyi2LnIlxNOaeeNrx
-         AHtqDnpnNPPH4CzdrQXL3ipDPxcrvhS3MpNpbF104IE3L7pr2kGLFzEblmMyUMfPv0UE
-         ZS1E8nWKJ0RojqlhbzWyNFvLi7DdfC+piMf9Q8xbIYQpELAVvjvGao8Yd+mJQIgYZtoD
-         3ia5D0mn7pemvbZTcjJsocCArmxdzqtISGW0RNiWviMBQzVb7k+LoyWVYU9rIs/k5Uzf
-         JPqw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        fh=KYO+gYfFa87ikug2vnvq3c/qt14RDK3jRRNtBTVpq2g=;
-        b=TwyuYWHkjvaeWdTmFSfDrtqV7jgtSwekke5wn/uPkTMGmVqLyShOqP4dnCrNtOIlGc
-         8Tnhk10TSSclUfqx1sj2/IFsUJwN5oVeD2SAQIlEkO3inocidkAnBhaV14z6hsH65/Ww
-         2BVGRL36VzeZn8GONCFW3/FbmpGcnJJ1wJtPzD72oAEKiWSHPtgP9tRXaRh6T542fmbT
-         DTyqf9AoGE/9fwRijCEKMLl5xog8MFRLsl0dVv5wdxRVE7kYGDkaQnxOZfh+h/piHfb+
-         QeDRXT3X2sKs0OdYZVDrDwUWMw5vX4Nv3SD1cA6uYzIYIJ5uXSGdIQ5wUPoyfwFVxrgp
-         MvTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YJpBaI1l
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso90861635e9.3
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795952233; x=1796557033; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        b=cYb556zJjETIrylqgmXKD3LMmW41fKpde4VhTr6oENpqMF99J8ybeZ6/SWN1ZOnEkx
-         9Uhik48/mA8yRViQRj62kQZj9VJJQNyBDt49sMmjLMK+VbdOmfiUA+R6TnRyYw+iGd65
-         dfbVHEq33JIQ6r1PZdkRxUQh5RtCM+sZplW3qR51bMXgx/YXkQtoHZ5mMra2j8zvuTiH
-         6HxCioMk0JZkdBovdLcMZXJCaHnyRoyEnojYpSTzYLg3oaVabT+a08WEuXn9its5rman
-         x+E55HKkktQK2gDqBsqee4HBr/YDsSbcqiC0+yXGN4hvT1RIJH1DZu7pTNsUi/HzlIHE
-         EMPg==
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952238; x=1796557038; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SXSL2hf6t+jtugQENq7Sm6QJp9Qefyf9tRfC//+OcWs=;
+        b=YJpBaI1lwH2BjCQamM45gaT1Pk3UH9Zaomx0D/E6oKuGYIVMXHdW/bhjx3C6YiszRg
+         BFD5tGeTgP2+z1DXSwgTVW+Ia4iQIbxY4EKqP3OLgnyWcu0ZiFpZB/IjL+Tz324DCut2
+         6xN/h0AfjM2r9FC8y+SA2eNG7JIJ84Q9VUP+afakE8bRFXnSrmkoO9FF4WspL8YLZSM1
+         97tJmSDBgNd9XENwSVJXbKMq2fAnTbVvdL+wgPOakGdlikQZU5SiWngPr4sl5dzAeosI
+         WbAo5MXQWQomVvKiB1ftrN4Fz5kmRMlma5bhRVFBdt4AbXY9zVwDm1ogGyOPF3UOY1Aj
+         0VdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952233; x=1796557033;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J5PanPbSwml9MMF6NRwaTislW9tsu1FPyr2dCdydr/o=;
-        b=lOHozMCHShIs9ACpy2Y0hzMvJCFAvkrsfFgnabsrt91yHLdvwRAlbF245ZikfWqZgZ
-         02qcLGY98SuZhsV+ucgjmUlIqamK1+zQoDaI91CLTS+djzTEOtJdtME0colCE4UkBv6L
-         TP7PeJz3WNPvxUmBh0KPWelOSafk/CDqe5pitwW2JOY+BHYnVeuu3Mo4YrPcSCtMScrt
-         v56imrs03L9K6cTq37i/mKT7oAyjd81+1MKq52hXvKX2ZNIXNCutcJp+9iKpYu2JaKZ/
-         wlmh441wyQuplInzJ/AVQuRHatijhQRu7SokB+maCEXTOrMMpYuYy27ri0i6lI9H/r/K
-         DMkA==
-X-Forwarded-Encrypted: i=1; AL+hErGHcaGagZNg9ZeevJPv0Re9SosZft3k/xPwQVzddsbaFX7lf/hmVEokQl9a83udjdbsnVHmeLFUz18=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NBLFRNHH2RAe3bxvqgShn35Y88NCOkOh9gpqvB1aWXKQsbTLB
-	x0S8KhQQkR4VgU4m6+fh9nmE3Y6z11XSJZpCt8fbq2qxedUjmbeHuDSG7Bhqf9PGE5KFnuPD9Fe
-	v9oa73MIZabAaNXcxDhzLLh71H9AarB+N9GDLJMhv
-X-Gm-Gg: AZFdTZdXv/DztbDSx6YC51qJ3zfom8VxvvT6NtmudWpgjLQgbUrf2MrtjywZX4uj/0N
-	IteTFgODx3UfQLidUVi0xFMG89IOk2S3HfCZmFynbwVCIXW83SuGKg/Gw5QyDwTcB7D5jPIW4/7
-	HVlFNmdvyJnWvhHYEx0m7h0JGX5eCtJhUdJISnPParD120lVF7iONCd+1CCryXpiU68jw7XsV9K
-	yTF62vshQ1iZKnYRm1tdwTgBDUDWHMslzfJ0nrgC0Dzk6GCAbqQsmn+CkyIs+N8MP+hXjdQlbLK
-	Y5KagO9NiIRtQ7QkikJE6L+Lg3c70Oa1qbZMwO1fa2P8/jnHmHIQ/3toEyWEjwtE6XrXNFg05Yw
-	oi9Tlk6s2uxTmSX6mqKO9jYin1peHLlqbifQJBsa/UC4ghrPhayxUJnoBAEBEIR/GgFnWO+AlmR
-	IXIkPm4GndN0mp
-X-Received: by 2002:a05:7022:1585:b0:147:8a40:cdf3 with SMTP id
- a92af1059eb24-1b5568f00a6mr28283405c88.24.1795952232343; Sun, 29 Nov 2026
- 03:37:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795952238; x=1796557038;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SXSL2hf6t+jtugQENq7Sm6QJp9Qefyf9tRfC//+OcWs=;
+        b=qNIatcavagq7Y+H1YSF6g/I214pqF2uY8e0o5w31LVhC1zhCjFqH+XlOcxbEw6cXFZ
+         vZRQ5b1n/6V6lCcxdWSEIZ1TGNAJvxN64Q5DHKCIOFeGh21hLcUkDqtEwaPMFSyJd1ub
+         vIZQiNZy1tfCeVkhPnaaeIQm/HoSOk1UsJL7NFuA5LRnyiVU+/OEq8KJrEzDpJkQCJxK
+         L2SK7olssKQRVnEhHnYSnt8Zzbgl4QXooVv1QW3rs3XSmL+o1xH8Je1VPOKywtfSY4+I
+         2RfggDk1NNc3u5ORR42nt6W1saCO98PNsmN+zpsbe/p/TRK19R5OGVS6rySNPZHwEJpN
+         xnDg==
+X-Forwarded-Encrypted: i=1; AL+hErEC8saqKZqLIqOpgyt4iSY2VcYGaLjQkMWHkAidhtFYjH9RgtfNGFPThzE5QfZBbE5ggUyBG6FfmN4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DkPhFVNShxKNksZQIovy9cgIDAjKfkO2teMZyS16VfwqiNOll
+	GiRrQtZk0107cNI5U4EiHmaP/Y28uOd9MaLXzgUPLpU5dmqe68rLApILU461I5BUR9g=
+X-Gm-Gg: AZFdTZfU6dTq9dnX8CxIHm7PlLc4P6+SvO11/p60xnQFbujcyIy6mzliiKsfSRMiF7l
+	nEuAN1Gr/aFwoRmZe9zdqVBj2+7ywxPqUuD2RKsw970qL7CvHZo9J7F9JbZc+HKfzH2UEwL1QI4
+	H0JUtfk74dVIFs3ApOkZ3YvrwWus1bop3jZgXsSwb4QfyDi5s8m98cZSnDJRHJSPHGck8t0lD8H
+	4NVCkA8akrLp9th19JDi3D6oWn866kB7N7QsbZUFQPQIZNp90hoiWNJTtfV6eC9iUEwaQFc7dCy
+	NYsMxROMIkKmx1NAozYC66VRw+p2LEr75mvdqH+TzMkYSc6Iq5QoBgFMc23NvtlEwYAdOpYGv5d
+	0HEw4y/vS03B1xID8/866a1GWDCFE/a1K7UiuKQb3KtGXIpjXCtq0NU6swGDaZq6y31SBqF93VG
+	v4WasW7X5YzdRiIafpYzu8a89bsRTFy8uUjOQ96XyXG1wGx6awxfEIdVKRqsDdACR1NvKyypj0d
+	K8UoyeSNBB3gsQuWSYwcdbglJ8KXPvDUyO4kklB8V1t7q0vUbZHeZnPKQk4siLFT4hT00bqhx11
+	4h6TRQhkXEXr4KtdkkXXZSnR4ujaJAleoCvxtGK4DNwGAB5nWknXoOFsIWPWbrrZQe1evbXbdhk
+	yN8YoQaimwfanFTp6s97EmpZmWVTwlSZs2LKlUw4pbmarmNeTNw==
+X-Received: by 2002:a05:600c:1d09:b0:4bb:6fd3:5ac0 with SMTP id 5b1f17b1804b1-4bb88816c7emr659665655e9.28.1795952237870;
+        Sun, 29 Nov 2026 03:37:17 -0800 (PST)
+Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 03:37:17 -0800 (PST)
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:40 +0100
+Subject: [PATCH v4 07/14] accel/thames: Add support for submitting DMA
+ operations
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,100 +93,789 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
-In-Reply-To: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
-From: Marco Elver <elver@google.com>
-Date: Sun, 29 Nov 2026 12:36:35 +0100
-X-Gm-Features: Aa3M54p6rfvlAuAiUWARiIsKY4BIW4DatFiNMB1dQvd68AQici1fyEHewWHbKes
-Message-ID: <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
-Subject: Re: [PATCH v2] kfence: don't allow static keys mode on x86
-To: Chris Down <chris@chrisdown.name>
-Cc: Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, kernel-team@meta.com, 
-	"the arch/x86 maintainers" <x86@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-thames-v4-7-003b1e3365bf@tomeuvizoso.net>
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+ Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
+ Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, 
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+ linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Sat, 28 Nov 2026 at 19:22, Chris Down <chris@chrisdown.name> wrote:
->
-> KFENCE can gate allocations by toggling a static key for each sample, or
-> by leaving the key enabled and checking an allocation gate. Static keys
-> mode saves a load and compare per allocation, but sends IPIs to all CPUs
-> each time it toggles the key, which is twice per sample interval.
->
-> On x86 the saving is too small to be worth that. In an 8 CPU x86 VM, a
-> kmem_cache_alloc()/kmem_cache_free() pair takes 8.0ns in static keys
-> mode, which is the same as with KFENCE off. With the dynamic branch it
-> takes 8.4ns. A kmalloc()/kfree() pair takes 13.3ns in all three.
->
-> So static keys mode saves about half a nanosecond per allocation at
-> best. At a million allocations a second on a CPU, that accounts for
-> 0.05% of it. Toggling the key, on the other hand, takes milliseconds on
-> machines with hundreds of CPUs and can hurt tail latencies, which is why
-> commit 4f612ed3f748 ("kfence: default to dynamic branch instead of
-> static keys mode") made the dynamic branch the default.
->
-> Given this, let's stop offering CONFIG_KFENCE_STATIC_KEYS on x86. x86
-> configs that have it set will get the dynamic branch from now on. Other
-> architectures keep the option for now, because we don't have numbers for
-> them yet.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+The C7x has a DMA engine (DRU, Data Routing Unit) that can be used to
+asynchronously copy data around, while compute happens.
 
-Can you remind me what concrete problem you encountered that prompted all this?
+The DRU does not go through the MMU, so its records hold physical
+addresses. To preserve isolation among clients, a record names the
+Context's own DSP addresses; the kernel bounds each side of the
+transfer, checks it against the Context's mappings, translates the two
+addresses to physical once and keeps the translated records in memory no
+Context reaches. A type 8 record walks both sides with the source's four
+counts, so the destination is bounded by those counts and its own
+strides, and a record whose reserved words are not zero is refused. The
+next commit's job creation IOCTL is where the records enter.
 
-> ---
-> v1 at https://lore.kernel.org/r/auA7FdubFEDVPB7v@chrisdown.name
->
-> v2: Drop the boot parameter and stop offering CONFIG_KFENCE_STATIC_KEYS
->     on x86 instead (Marco)
->
->  Documentation/dev-tools/kfence.rst | 3 ++-
->  lib/Kconfig.kfence                 | 1 +
->  2 files changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/Documentation/dev-tools/kfence.rst b/Documentation/dev-tools/kfence.rst
-> index b03d1201ddae..88acca8a00e6 100644
-> --- a/Documentation/dev-tools/kfence.rst
-> +++ b/Documentation/dev-tools/kfence.rst
-> @@ -264,7 +264,8 @@ through the main allocator's fast-path by relying on static branches via the
->  static keys infrastructure. The static branch is toggled to redirect the
->  allocation to KFENCE. Depending on sample interval, target workloads, and
->  system architecture, this may perform better than the simple dynamic branch.
-> -Careful benchmarking is recommended.
-> +Careful benchmarking is recommended. This option is not available on x86, where
-> +it saves too little to be worth the IPIs that toggling the static branch sends.
->
->  KFENCE objects each reside on a dedicated page, at either the left or right
->  page boundaries selected at random. The pages to the left and right of the
-> diff --git a/lib/Kconfig.kfence b/lib/Kconfig.kfence
-> index 6fbbebec683a..0b11010934b6 100644
-> --- a/lib/Kconfig.kfence
-> +++ b/lib/Kconfig.kfence
-> @@ -60,6 +60,7 @@ config KFENCE_DEFERRABLE
->  config KFENCE_STATIC_KEYS
->         bool "Use static keys to set up allocations" if EXPERT
->         depends on JUMP_LABEL
-> +       depends on !X86 # Saves too little to be worth the IPI broadcasts
+The kernel driver also verifies that a malicious or defective client
+cannot read or write memory other than its own.
 
-One thing of note: this option is already "if EXPERT", which implies
-DEBUG_KERNEL, so who are we trying to save from making a stupid
-choice? If an "expert" sysadmin decides this is what they want, why
-stop them?
-For production kernels, the general notion of selecting EXPERT or
-DEBUG_KERNEL has always been a little odd, so that begs the question:
-why not leave it just EXPERT-selectable?
-What are we gaining by restricting X86 if it's already constrained with !EXPERT?
+A Job's translated records form a table in a pool inside the IPC memory,
+where no Context reaches them, carved by a bitmap in 128-byte lines. A
+Job carries up to 512 transfers, and no group may hold more transfers on
+one channel than the DRU's queue depth, which the firmware reports. An
+L2 side is kept as an offset into its aperture and rebased for the core
+that runs the Job when the table is written, since the DRU walks
+physical addresses and each core's L2 has its own. At attach the driver
+checks that the pool holds a 512-transfer table and that the firmware's
+DRU capabilities include type 8, and rewrites the tables of the Jobs it
+keeps whenever it attaches to a core.
 
-As I mentioned in the other thread, I favor ensuring this is not
-selectable on X86, but maybe it's already sufficiently constrained?
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-The main problem is that x86 systems that are used for testing are now
-artificially constrained from covering these codepaths, to the
-detriment of other architectures where this option is still valid.
+---
 
-Having pondered this a bit longer, I'm quite split on what to do. One
-option is to leave as-is, but does knowing it's constrained by EXPERT
-cover the case you were worried about?
+v4:
+- Bound a type 8 record's destination by the source's counts and its own
+  strides, and refuse a record whose reserved words are not zero.
+- Size the transfer table pool's bitmap for any core at probe, and keep
+  it as long as the DRM device.
+- Write a new transfer table to every core under the pool's lock, before
+  it is listed.
+- The capability query names the accepted transfer types; the channel
+  count and queue depth are keyed on the hardware ID.
+- The uAPI comments state each errno.
+---
+ drivers/accel/thames/Makefile           |   3 +-
+ drivers/accel/thames/thames_core.c      |  19 ++
+ drivers/accel/thames/thames_device.h    |   9 +
+ drivers/accel/thames/thames_drv.c       |  24 ++
+ drivers/accel/thames/thames_transfers.c | 401 ++++++++++++++++++++++++++++++++
+ drivers/accel/thames/thames_transfers.h |  52 +++++
+ include/uapi/drm/thames_accel.h         |  63 +++++
+ 7 files changed, 570 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/accel/thames/Makefile b/drivers/accel/thames/Makefile
+index bb81fcd58927..143a829f24cf 100644
+--- a/drivers/accel/thames/Makefile
++++ b/drivers/accel/thames/Makefile
+@@ -5,4 +5,5 @@ obj-$(CONFIG_DRM_ACCEL_THAMES) := thames.o
+ thames-y := \
+ 	thames_core.o \
+ 	thames_drv.o \
+-	thames_gem.o
++	thames_gem.o \
++	thames_transfers.o
+diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/thames_core.c
+index d1140a374bd6..63eabbfaf496 100644
+--- a/drivers/accel/thames/thames_core.c
++++ b/drivers/accel/thames/thames_core.c
+@@ -23,6 +23,7 @@
+ #include "thames_core.h"
+ #include "thames_device.h"
+ #include "thames_gem.h"
++#include "thames_transfers.h"
+ 
+ #define THAMES_RESTART_TIMEOUT_MS	5000
+ 
+@@ -122,6 +123,22 @@ static int thames_core_read_caps(struct thames_core *core, struct thames_handsha
+ 		return -EINVAL;
+ 	}
+ 
++	if (THAMES_TRANSFER_TABLE_SIZE(THAMES_JOB_MAX_TRANSFERS, THAMES_JOB_MAX_TRANSFERS) >
++	    caps->transfer_table_pool_size) {
++		dev_err(core->dev,
++			"Firmware transfer table pool of 0x%x bytes is smaller than a %u-transfer table\n",
++			caps->transfer_table_pool_size, THAMES_JOB_MAX_TRANSFERS);
++		return -EINVAL;
++	}
++
++	if (caps->dru_capabilities &&
++	    (caps->dru_capabilities & THAMES_TRANSFER_TYPES) != THAMES_TRANSFER_TYPES) {
++		dev_err(core->dev,
++			"Firmware DRU capabilities 0x%llx lack the transfer types 0x%lx the driver accepts\n",
++			caps->dru_capabilities, THAMES_TRANSFER_TYPES);
++		return -EINVAL;
++	}
++
+ 	dru_kernel_offset = (u64)dru_kernel_channel_first * caps->dru_channel_stride;
+ 	dru_kernel_size = (u64)caps->dru_channel_count * caps->dru_channel_stride;
+ 	if (caps->dru_channel_count > THAMES_MAX_DRU_CHANNELS ||
+@@ -420,6 +437,7 @@ static int thames_core_attach(struct thames_core *core)
+ 
+ 	core->ring_tail = head;
+ 	thames_context_rewrite_entries(core);
++	thames_transfers_rewrite(core);
+ 
+ 	core->suspended = false;
+ 
+@@ -651,6 +669,7 @@ int thames_core_resume(struct thames_core *core)
+ 	core->ring_tail = head;
+ 
+ 	thames_context_rewrite_entries(core);
++	thames_transfers_rewrite(core);
+ 	goto restart;
+ 
+ offline:
+diff --git a/drivers/accel/thames/thames_device.h b/drivers/accel/thames/thames_device.h
+index c91b6aff153d..6cb776e9499d 100644
+--- a/drivers/accel/thames/thames_device.h
++++ b/drivers/accel/thames/thames_device.h
+@@ -64,6 +64,15 @@ struct thames_device {
+ 	u32 asid_next;
+ 	struct mutex asid_lock;
+ 
++	/*
++	 * One map for every core: a transfer table sits at the same offset in
++	 * each core's pool.
++	 */
++	unsigned long *transfer_table_pool_map;
++	/* Protects the map and transfer_tables. */
++	struct mutex transfer_table_pool_lock;
++	struct list_head transfer_tables;
++
+ 	struct list_head contexts;
+ 	struct mutex contexts_lock;
+ 
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+index bc6532473c21..429f70b52adb 100644
+--- a/drivers/accel/thames/thames_drv.c
++++ b/drivers/accel/thames/thames_drv.c
+@@ -23,6 +23,7 @@
+ #include "thames_core.h"
+ #include "thames_drv.h"
+ #include "thames_gem.h"
++#include "thames_transfers.h"
+ 
+ static struct platform_device *drm_dev;
+ static struct thames_device *tdev;
+@@ -159,6 +160,8 @@ static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query
+ 	const struct thames_caps *reported = &tdev->caps;
+ 	struct drm_thames_caps caps = {
+ 		.hardware_id = reported->hardware_id,
++		.max_transfers = THAMES_JOB_MAX_TRANSFERS,
++		.transfer_types = THAMES_TRANSFER_TYPES,
+ 		.dsp_va_range.dsp_va = THAMES_BIND_VA_START,
+ 		.dsp_va_range.size = THAMES_BIND_VA_END - THAMES_BIND_VA_START,
+ 		.user_region.dsp_va = THAMES_USER_REGION_BASE,
+@@ -275,6 +278,10 @@ static struct thames_device *thames_device_init(struct platform_device *pdev,
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
++	err = drmm_mutex_init(&tdev->ddev, &tdev->transfer_table_pool_lock);
++	if (err)
++		return ERR_PTR(err);
++
+ 	err = drmm_mutex_init(&tdev->ddev, &tdev->asid_lock);
+ 	if (err)
+ 		return ERR_PTR(err);
+@@ -287,6 +294,7 @@ static struct thames_device *thames_device_init(struct platform_device *pdev,
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
++	INIT_LIST_HEAD(&tdev->transfer_tables);
+ 	INIT_LIST_HEAD(&tdev->contexts);
+ 
+ 	tdev->asid_next = 1;
+@@ -308,6 +316,8 @@ static void thames_device_fini(struct thames_device *tdev)
+ 
+ static int thames_platform_probe(struct platform_device *pdev)
+ {
++	size_t pool_offset = offsetof(struct thames_ipc, transfer_table_pool);
++	size_t pool_size = 0;
+ 	struct device_node *np;
+ 	unsigned int core = 0;
+ 	int err;
+@@ -346,6 +356,7 @@ static int thames_platform_probe(struct platform_device *pdev)
+ 		}
+ 
+ 		tdev->num_cores++;
++		pool_size = max(pool_size, tdev->cores[core].ipc_size - pool_offset);
+ 		thames_core_add_subdev(&tdev->cores[core]);
+ 		core++;
+ 	}
+@@ -356,6 +367,19 @@ static int thames_platform_probe(struct platform_device *pdev)
+ 		goto err_fini_dev;
+ 	}
+ 
++	/*
++	 * A core may attach only after the probe, so the map is sized from the
++	 * largest IPC memory, which holds any pool thames_core_read_caps()
++	 * accepts.
++	 */
++	tdev->transfer_table_pool_map =
++		drmm_kcalloc(&tdev->ddev, BITS_TO_LONGS(pool_size / THAMES_ABI_LINE_SIZE),
++			     sizeof(unsigned long), GFP_KERNEL);
++	if (!tdev->transfer_table_pool_map) {
++		err = -ENOMEM;
++		goto err_fini_cores;
++	}
++
+ 	err = drm_dev_register(&tdev->ddev, 0);
+ 	if (err)
+ 		goto err_fini_cores;
+diff --git a/drivers/accel/thames/thames_transfers.c b/drivers/accel/thames/thames_transfers.c
+new file mode 100644
+index 000000000000..113f0b73875c
+--- /dev/null
++++ b/drivers/accel/thames/thames_transfers.c
+@@ -0,0 +1,401 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#include <linux/bitfield.h>
++#include <linux/bitmap.h>
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/slab.h>
++#include <linux/uaccess.h>
++
++#include <drm/drm_file.h>
++#include <drm/drm_gem.h>
++
++#include "thames_core.h"
++#include "thames_device.h"
++#include "thames_drv.h"
++#include "thames_gem.h"
++#include "thames_transfers.h"
++
++/* SPRUIL1D 10.4.3.3. */
++#define TR_FLAGS		0
++#define TR_ICNT01		1
++#define TR_ADDR_LO		2
++#define TR_ADDR_HI		3
++#define TR_DIM1			4
++#define TR_ICNT23		5
++#define TR_DIM2			6
++#define TR_DIM3			7
++#define TR_FMTFLAGS		8
++#define TR_DDIM1		9
++#define TR_DADDR_LO		10
++#define TR_DADDR_HI		11
++#define TR_DDIM2		12
++#define TR_DDIM3		13
++#define TR_DICNT01		14
++#define TR_DICNT23		15
++
++#define TR_FLAGS_TYPE		GENMASK(3, 0)
++#define TR_FLAGS_STATIC		BIT(4)
++#define TR_FLAGS_TRIGGER0	GENMASK(9, 8)
++#define TR_FLAGS_TRIGGER1	GENMASK(13, 12)
++#define TR_FLAGS_TRIGGER1_TYPE	GENMASK(15, 14)
++#define TR_FLAGS_CFG		GENMASK(31, 24)
++#define TR_FLAGS_SUPR_EVT	BIT(26)
++
++#define TR_TRIGGER_NONE		0
++#define TR_TRIGGER_GLOBAL0	1
++
++#define THAMES_TRANSFER_VA_LIMIT	BIT_ULL(48)
++
++/*
++ * Only global trigger 0 of the record's own channel: any other trigger lets a
++ * record wait on another channel's event; indirect addressing would fetch
++ * addresses never checked.
++ */
++static bool thames_transfer_flags_ok(u32 flags)
++{
++	if (!(THAMES_TRANSFER_TYPES & BIT(FIELD_GET(TR_FLAGS_TYPE, flags))))
++		return false;
++
++	if (flags & TR_FLAGS_STATIC)
++		return false;
++
++	if (FIELD_GET(TR_FLAGS_TRIGGER0, flags) != TR_TRIGGER_NONE &&
++	    FIELD_GET(TR_FLAGS_TRIGGER0, flags) != TR_TRIGGER_GLOBAL0)
++		return false;
++
++	if (flags & (TR_FLAGS_TRIGGER1 | TR_FLAGS_TRIGGER1_TYPE))
++		return false;
++
++	return !(flags & TR_FLAGS_CFG & ~TR_FLAGS_SUPR_EVT);
++}
++
++/* SPRUIL1D 10.4.3.3; the footprint includes the strides' gaps. */
++static int thames_transfer_span(u64 base, const u32 icnt[4], const s32 dim[4],
++				u64 *start, u64 *end)
++{
++	s64 lo = 0, hi = icnt[0];
++	int i;
++
++	for (i = 0; i < 4; i++)
++		if (!icnt[i])
++			return -EINVAL;
++
++	for (i = 1; i < 4; i++) {
++		s64 reach = (s64)(icnt[i] - 1) * dim[i];
++
++		if (reach < 0)
++			lo += reach;
++		else
++			hi += reach;
++	}
++
++	if (base >= THAMES_TRANSFER_VA_LIMIT || (s64)base + lo < 0)
++		return -EFAULT;
++
++	*start = base + lo;
++	*end = base + hi;
++	return 0;
++}
++
++static void thames_transfer_hold_bo(struct thames_transfer_table *table,
++				    struct thames_gem_object *bo)
++{
++	struct drm_gem_object *obj = &bo->base.base;
++	u32 i;
++
++	for (i = 0; i < table->bo_count; i++) {
++		if (table->bos[i] == obj) {
++			drm_gem_object_put(obj);
++			return;
++		}
++	}
++
++	table->bos[table->bo_count++] = obj;
++}
++
++/*
++ * An L2 side is kept as an offset into its aperture and rebased per core when
++ * the transfer table is written: the DRU walks physical addresses.
++ */
++static int thames_transfer_side(struct thames_file_priv *file_priv, u64 start, u64 end, bool dest,
++				struct thames_transfer_table *table, u8 *side, u64 *addr)
++{
++	static const enum thames_window l2[] = { THAMES_WINDOW_L2SRAM, THAMES_WINDOW_L2AUX };
++	struct thames_device *tdev = file_priv->tdev;
++	struct thames_gem_object *bo;
++	unsigned int w;
++	u64 offset;
++
++	for (w = 0; w < ARRAY_SIZE(l2); w++) {
++		u64 va = thames_window_va(tdev, l2[w]);
++
++		if (start >= va && end <= va + tdev->caps.window_sizes[l2[w]]) {
++			*side = l2[w];
++			*addr = start - va;
++			return 0;
++		}
++	}
++
++	bo = thames_context_find_bo(file_priv, start, end, &offset);
++	if (!bo)
++		return -EFAULT;
++
++	thames_transfer_hold_bo(table, bo);
++
++	if (dest && (bo->flags & (DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE)))
++		return -EFAULT;
++
++	/*
++	 * The DRU walks physical addresses, so a transfer reaches only a
++	 * contiguous buffer, whose DMA address is its physical address as the
++	 * device has no IOMMU.
++	 */
++	if (!(bo->flags & DRM_THAMES_BO_CONTIGUOUS))
++		return -EFAULT;
++
++	*side = THAMES_TRANSFER_SIDE_DDR;
++	*addr = bo->base.dma_addr + offset;
++	return 0;
++}
++
++static int thames_transfer_translate(struct thames_file_priv *file_priv,
++				     const struct drm_thames_transfer *t,
++				     struct thames_transfer_table *table,
++				     struct thames_transfer *out)
++{
++	const u32 *w = t->words;
++	u32 icnt[4];
++	s32 dim[4] = { 0 }, ddim[4] = { 0 };
++	u64 src, dst, start, end, addr;
++	int ret;
++
++	/* Words 14 and 15 are reserved in a type 8 record. */
++	if (!thames_transfer_flags_ok(w[TR_FLAGS]) || w[TR_FMTFLAGS] || w[TR_DICNT01] ||
++	    w[TR_DICNT23])
++		return -EINVAL;
++
++	icnt[0] = w[TR_ICNT01] & 0xffff;
++	icnt[1] = w[TR_ICNT01] >> 16;
++	icnt[2] = w[TR_ICNT23] & 0xffff;
++	icnt[3] = w[TR_ICNT23] >> 16;
++	dim[1] = w[TR_DIM1];
++	dim[2] = w[TR_DIM2];
++	dim[3] = w[TR_DIM3];
++	src = (u64)w[TR_ADDR_HI] << 32 | w[TR_ADDR_LO];
++
++	ddim[1] = w[TR_DDIM1];
++	ddim[2] = w[TR_DDIM2];
++	ddim[3] = w[TR_DDIM3];
++	dst = (u64)w[TR_DADDR_HI] << 32 | w[TR_DADDR_LO];
++
++	memcpy(out->record.words, w, sizeof(out->record.words));
++	out->channel = t->channel;
++
++	ret = thames_transfer_span(src, icnt, dim, &start, &end);
++	if (ret)
++		return ret;
++	ret = thames_transfer_side(file_priv, start, end, false, table, &out->side[0], &addr);
++	if (ret)
++		return ret;
++	addr += src - start;
++	out->record.words[TR_ADDR_LO] = lower_32_bits(addr);
++	out->record.words[TR_ADDR_HI] = upper_32_bits(addr);
++
++	ret = thames_transfer_span(dst, icnt, ddim, &start, &end);
++	if (ret)
++		return ret;
++	ret = thames_transfer_side(file_priv, start, end, true, table, &out->side[1], &addr);
++	if (ret)
++		return ret;
++	addr += dst - start;
++	out->record.words[TR_DADDR_LO] = lower_32_bits(addr);
++	out->record.words[TR_DADDR_HI] = upper_32_bits(addr);
++
++	return 0;
++}
++
++void thames_transfers_free(struct thames_device *tdev, struct thames_transfer_table *table)
++{
++	u32 i;
++
++	for (i = 0; i < table->bo_count; i++)
++		drm_gem_object_put(table->bos[i]);
++	kvfree(table->bos);
++	table->bos = NULL;
++	table->bo_count = 0;
++
++	if (!table->size)
++		return;
++
++	scoped_guard(mutex, &tdev->transfer_table_pool_lock) {
++		bitmap_clear(tdev->transfer_table_pool_map, table->offset / THAMES_ABI_LINE_SIZE,
++			     table->size / THAMES_ABI_LINE_SIZE);
++		list_del(&table->node);
++	}
++
++	kvfree(table->records);
++	kvfree(table->group_counts);
++	table->records = NULL;
++	table->group_counts = NULL;
++	table->size = 0;
++}
++
++/*
++ * Written before the Job's handle reaches userspace and never changed while the
++ * Job lives.
++ */
++static void thames_transfers_write_table(struct thames_core *core,
++					 const struct thames_transfer_table *table)
++{
++	static const unsigned int addr_word[2] = { TR_ADDR_LO, TR_DADDR_LO };
++	const struct thames_transfer *records = table->records;
++	const u16 *group_counts = table->group_counts;
++	void *base = core->ipc->transfer_table_pool + table->offset;
++	struct thames_dru_record *out = base;
++	u8 *channels = base + THAMES_TRANSFER_TABLE_CHANNELS_OFFSET(table->count);
++	u32 i, s;
++
++	for (i = 0; i < table->count; i++) {
++		struct thames_dru_record record = records[i].record;
++
++		for (s = 0; s < 2; s++) {
++			u32 *lo = &record.words[addr_word[s]];
++			u64 addr;
++
++			if (records[i].side[s] == THAMES_TRANSFER_SIDE_DDR)
++				continue;
++
++			addr = ((u64)lo[1] << 32 | lo[0]) +
++			       thames_core_window(core, records[i].side[s])->start;
++			lo[0] = lower_32_bits(addr);
++			lo[1] = upper_32_bits(addr);
++		}
++
++		memcpy(&out[i], &record, sizeof(record));
++		channels[i] = records[i].channel;
++	}
++
++	memcpy(base + THAMES_TRANSFER_TABLE_GROUPS_OFFSET(table->count), group_counts,
++	       table->group_count * sizeof(u16));
++}
++
++/* Same offsets, so the Ring entries of the Jobs still queued stay valid. */
++void thames_transfers_rewrite(struct thames_core *core)
++{
++	struct thames_device *tdev = core->tdev;
++	struct thames_transfer_table *table;
++
++	guard(mutex)(&tdev->transfer_table_pool_lock);
++
++	list_for_each_entry(table, &tdev->transfer_tables, node)
++		thames_transfers_write_table(core, table);
++}
++
++static int thames_transfers_alloc_table(struct thames_device *tdev,
++					struct thames_transfer_table *table)
++{
++	const unsigned long lines = tdev->caps.transfer_table_pool_size / THAMES_ABI_LINE_SIZE;
++	unsigned long start, nr = table->size / THAMES_ABI_LINE_SIZE;
++	u32 i;
++
++	guard(mutex)(&tdev->transfer_table_pool_lock);
++
++	start = bitmap_find_next_zero_area(tdev->transfer_table_pool_map, lines, 0, nr, 0);
++	if (start + nr > lines)
++		return -ENOSPC;
++
++	bitmap_set(tdev->transfer_table_pool_map, start, nr);
++	table->offset = start * THAMES_ABI_LINE_SIZE;
++
++	for (i = 0; i < tdev->num_cores; i++)
++		thames_transfers_write_table(&tdev->cores[i], table);
++
++	list_add_tail(&table->node, &tdev->transfer_tables);
++	return 0;
++}
++
++int thames_transfers_build(struct drm_file *file, const struct drm_thames_obj_array *transfers,
++			   struct thames_transfer_table *table)
++{
++	struct thames_file_priv *file_priv = file->driver_priv;
++	struct thames_device *tdev = file_priv->tdev;
++	const struct thames_caps *caps = &tdev->caps;
++	u16 per_channel[THAMES_MAX_DRU_CHANNELS] = { 0 };
++	u16 *group_counts = NULL;
++	u16 *group = NULL;
++	struct drm_thames_transfer *in;
++	struct thames_transfer *out;
++	u32 i;
++	int ret;
++
++	memset(table, 0, sizeof(*table));
++
++	if (!transfers->count)
++		return 0;
++
++	if (transfers->count > THAMES_JOB_MAX_TRANSFERS)
++		return -EINVAL;
++
++	in = thames_get_uobj_array(transfers, offsetofend(struct drm_thames_transfer, words),
++				   sizeof(*in));
++	if (IS_ERR(in))
++		return PTR_ERR(in);
++
++	out = kvcalloc(transfers->count, sizeof(*out), GFP_KERNEL);
++	group_counts = kvcalloc(transfers->count, sizeof(u16), GFP_KERNEL);
++	table->bos = kvcalloc(2 * transfers->count, sizeof(*table->bos), GFP_KERNEL);
++	if (!out || !group_counts || !table->bos) {
++		ret = -ENOMEM;
++		goto err_free;
++	}
++
++	for (i = 0; i < transfers->count; i++) {
++		if (in[i].flags & DRM_THAMES_TRANSFER_GROUP) {
++			if (!group) {
++				ret = -EINVAL;
++				goto err_free;
++			}
++			memset(per_channel, 0, sizeof(per_channel));
++			group = NULL;
++		}
++
++		if ((in[i].flags & ~DRM_THAMES_TRANSFER_GROUP) ||
++		    in[i].channel >= caps->dru_channel_count ||
++		    ++per_channel[in[i].channel] > caps->dru_queue_depth) {
++			ret = -EINVAL;
++			goto err_free;
++		}
++
++		ret = thames_transfer_translate(file_priv, &in[i], table, &out[i]);
++		if (ret)
++			goto err_free;
++
++		if (!group)
++			group = &group_counts[table->group_count++];
++		(*group)++;
++	}
++
++	table->count = transfers->count;
++	table->size = THAMES_TRANSFER_TABLE_SIZE(table->count, table->group_count);
++	table->records = out;
++	table->group_counts = group_counts;
++
++	ret = thames_transfers_alloc_table(tdev, table);
++	if (ret) {
++		table->size = 0;
++		goto err_free;
++	}
++
++	kvfree(in);
++	return 0;
++
++err_free:
++	thames_transfers_free(tdev, table);
++	memset(table, 0, sizeof(*table));
++	kvfree(group_counts);
++	kvfree(out);
++	kvfree(in);
++	return ret;
++}
+diff --git a/drivers/accel/thames/thames_transfers.h b/drivers/accel/thames/thames_transfers.h
+new file mode 100644
+index 000000000000..739e833f01a6
+--- /dev/null
++++ b/drivers/accel/thames/thames_transfers.h
+@@ -0,0 +1,52 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++
++#ifndef __THAMES_TRANSFERS_H__
++#define __THAMES_TRANSFERS_H__
++
++#include <linux/bits.h>
++
++#include <drm/drm_gem.h>
++#include <drm/thames_accel.h>
++
++#include "thames_abi.h"
++
++struct drm_file;
++struct thames_core;
++struct thames_device;
++
++#define THAMES_TRANSFER_SIDE_DDR	0xff
++
++/*
++ * Type 8, the 4D block move (SPRUIL1D 10.4.3.3), the one type whose footprint
++ * thames_transfers_build() bounds.
++ */
++#define THAMES_TRANSFER_TYPES		BIT(8)
++#define THAMES_JOB_MAX_TRANSFERS	512
++
++struct thames_transfer {
++	u8 channel;
++	u8 side[2];
++	struct thames_dru_record record;
++};
++
++struct thames_transfer_table {
++	u32 offset;
++	u32 size;
++	u32 count;
++	u32 group_count;
++	struct drm_gem_object **bos;
++	u32 bo_count;
++	struct thames_transfer *records;
++	u16 *group_counts;
++	struct list_head node;
++};
++
++int thames_transfers_build(struct drm_file *file, const struct drm_thames_obj_array *transfers,
++			   struct thames_transfer_table *table);
++
++void thames_transfers_free(struct thames_device *tdev, struct thames_transfer_table *table);
++
++void thames_transfers_rewrite(struct thames_core *core);
++
++#endif
+diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
+index c8b9779749fd..86b77dee80bc 100644
+--- a/include/uapi/drm/thames_accel.h
++++ b/include/uapi/drm/thames_accel.h
+@@ -322,6 +322,69 @@ struct drm_thames_dev_query {
+ 	__u64 pointer;
+ };
+ 
++/*
++ * Starts a new transfer group.  The transfers are cut into groups, in array
++ * order: the first group starts at the first transfer, each later group at a
++ * transfer carrying this flag, and a Job without the flag is one group.  The
++ * firmware submits the first group before it enters the Kernel, and each
++ * later group, whole, when the Kernel asks for it with system call 2.  The
++ * flag on the first transfer, or a group holding more transfers on one
++ * channel than the channel queue depth of &drm_thames_caps.hardware_id, is
++ * refused with -EINVAL.
++ */
++#define DRM_THAMES_TRANSFER_GROUP	(1 << 0)
++
++/**
++ * struct drm_thames_transfer - One DRU transfer of a Job
++ *
++ * @words is a K3 DMA transfer record as the DRU takes it (SPRUIL1D 10.4.3.3,
++ * Table 10-63 for type 15), with its source and destination address fields
++ * holding a dsp_va of the Context.  &drm_thames_caps.transfer_types names
++ * the record types the kernel accepts; type 8, the 4D block move, is the
++ * only one.  A type 8 record walks both sides with the same counts, each
++ * with its own strides; words 14 and 15 are reserved in it and must be
++ * zero.
++ *
++ * The kernel computes the byte footprint of each side from the counts and
++ * strides, and refuses with -EINVAL any type, flag or mode whose footprint
++ * it cannot bound: a trigger other than global trigger 0, a nonzero format
++ * word, a zero count, and the indirect-address flags, which would let a
++ * record fetch addresses the kernel never checked.  A Kernel raises global
++ * trigger 0 and polls its channels through the DRU's real-time page, which
++ * every Context maps user read-write at the address the hardware fixes and
++ * which reaches the channels of the core the Job runs on.  The record's own
++ * flags say which loop level the trigger advances; a record with no
++ * trigger runs to completion once submitted.
++ *
++ * A side addresses either a span of one buffer bound in the Context, or a
++ * span of the L2 main or auxiliary aperture at the addresses the hardware
++ * fixes, which reaches the L2 of the core the Job runs on.  The buffer must
++ * have been created DRM_THAMES_BO_CONTIGUOUS, as the DRU walks physical
++ * addresses linearly and only such a buffer is one physical run, and a
++ * destination buffer must not have been created DRM_THAMES_BO_READ_ONLY or
++ * DRM_THAMES_BO_EXECUTABLE.  A side that breaks either rule, or that is
++ * not wholly inside one buffer or aperture, is refused with -EFAULT.
++ *
++ * The kernel translates both addresses once, at Job creation.  The firmware
++ * submits the groups as DRM_THAMES_TRANSFER_GROUP describes, and waits for
++ * the channels to drain after the Kernel returns, before the Job's fence
++ * signals.  The Job holds a reference on each buffer a transfer resolves
++ * to until the Job is destroyed and its last submission has completed.
++ */
++struct drm_thames_transfer {
++	/**
++	 * @channel: The DRU channel this transfer queues on, below the DRU
++	 * channel count of &drm_thames_caps.hardware_id.
++	 */
++	__u32 channel;
++
++	/** @flags: DRM_THAMES_TRANSFER_* bits; others MBZ. */
++	__u32 flags;
++
++	/** @words: The transfer record, sixteen 32-bit words, flags first. */
++	__u32 words[16];
++};
++
+ /**
+  * DRM_IOCTL_THAMES() - Build a thames IOCTL number
+  * @__access: Access type. Must be R, W or RW.
+
+-- 
+2.54.0
+
