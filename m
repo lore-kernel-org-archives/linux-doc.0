@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952246;
-	b=ZvSSqoRVwGBqYFgGhkyHJDEhC8ZdVuxMmbiT1A6nacYZUy+WFaMb4XPe3N+orqJaQb7X
-	 12qCUwhgBtkd23YQpacwGdBlevBAYJeuXB0F2KEalDguSfXXE8zXhL0jweH8BgvI9Imoo
-	 I8r/nht+QjgxPh0IMwNf2x0k0Bn6F9q41CP8RvIharJSXP7ybv8/zXCxVRDtrS3MEcY6d
-	 TqnD/EqJuCmx78OXSxGaYsUFHfhDLR2M+slTY0KRr97KcWrH+oO8rchp5q457yxRxQbsv
-	 iERS++MYktlcSeVLdjfj3qAzeZARpP7Ng9RPLyxdH55FQWBqggjvIHa2BZ3eSyVL3Jg==
+	t=1795952249;
+	b=fm1U08EJgTKg2VDjnMZoeUFurE8AoiQSoFoK9WXkn1hbHeyIQ6S8TIuEA6Gnpi0phm3F
+	 IB2p7E/Lr0i2C6LqSlzzSeCI50hg1J2KMpExQIAfwfaRGfeCjTzGJuLCmGBEAg2eEmFEp
+	 5QSjAzgZ0yoxR/SqHo8323AgRWfditUHUh87JNt023biOnnPxjLiOZ+ArnDBm/e8y3Fae
+	 9GZN7g0AMxFL3685mmOFs/NuvQzaU9gHzkOgjlWgqyMj9LvsEttwiccpyP46SH5zIH9oo
+	 K9s3gwNhaSnxwvqMpubqj4+JzDNsWEu1rwV6ZiC6ckyvEM8JEojFbtZf/aa6pq1qoyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
-	b=HxuONzRXlmMkRRnbedMm5kjiT3i8geGOeJM6Nsn2JdkRSR0OyCNw9U0cJwy9q2B5rVP0
-	 R3s1GLrSy0rl7RTE/DgEV8BIdyVmUF6mY1vEmHR6kzNtNz1U+sMxgONdGlzzWPbTYyOIA
-	 qktEUXkEZ0uu8CutFHlr0ieTMS22CVgAcTB1R0YdOIhrBo2eyrjwQpQisjF1DCAGP7QyU
-	 ygpsgCMyJwnvplAMNWUNkTybH9cuEvM6+GbAS9mJzlcULghr6nZs6+XAHiMbCuzV5Cpc+
-	 QK9NaTRYq1UY5DgeCHKpZ3f3YEI67UWhXEiVY+PHc8m2cTI28Ml6dkWXY/NpjRxm1Sw==
+	bh=nWEBzqLR6/u2FXOvsSWyJkALxKZiU3xr4njFYXMi16M=;
+	b=uQzbe+p0puSdyg71o5/lByc28T5ouH76utPbRKDbo47S9mxWQwIsoqLeI1GoW2AvHOw0
+	 oTnCJS+oU5UE+km9tgFNH60fN5CEA+trsil4T28vL+sny311E/IXbuRkHlSn4qSNQXWUI
+	 CMT5w5QLPZjUEP5il81slUNv79w15Ll4A5e+wZhrdxM27RIg3QTdv9VmcB1/kfxGEdmiT
+	 cMlNfM14YGnpM7mR3kZxsq54oJSo8tz2H0w2MX48WYDYdMar1FN8emYO/UKS4EAtlrxx5
+	 vpc7jM8fRgc7PNuD4w2Bv9D9mmp/08tCngkPSy7491J+zWsFNwe2sr/P+BWswJJC7DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TfZlZgPJ;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=suTRlbhx;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8E460A2601
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F8E460A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F223B60A2614
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F223B60A2614
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TfZlZgPJ
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so7965371f8f.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=suTRlbhx
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492f0a1b685so6861311f8f.0
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952235; x=1796557035; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952243; x=1796557043; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
-        b=TfZlZgPJ3GSfffW33brQxU75cU0izOPB71SYmC7BQUIG47ihS49Fmui9XIm44fICBV
-         +G4P6VrIW1hkkN67d7zyyuMSNhtv2e5TRn7tzSF9kZ58xE9ohcj9kntP8YI5BNF2CEWS
-         H7dXHyCxcPS9JOJ/6KBcp5jPdjDusytRdqHmv49QMVLROaRQu4Ci1rqGD4jZuz6ocHe3
-         TQeZU0HAzZ75U2T+y2zl1iiR30+YFgD6mlHo+cWrYaibH9rsCnI4cqkJ/sqs1M6BMRLS
-         WW9AMRCPxUIWrm5YYNNcXScwSGCKQc8UcHzlRHJ+TdwGXvrUxVlHa0MjEAD7z/UHaNrT
-         JNmg==
+        bh=nWEBzqLR6/u2FXOvsSWyJkALxKZiU3xr4njFYXMi16M=;
+        b=suTRlbhxM8cIv1NcxMLfdhi3huNQLKwuHwu8Uf7zGfXu2Y9+g08QthUsiMFC5P0DdV
+         MoBOvNC9sLbzAPJooNwFn5sZDoG//n5glpV+3Vv8J36WiaXy4uyGUbQlHWxOGDblxs6U
+         dX6a1BhWX4UAYWmlqM3dUNd7V/TLDRGg+e4n9hf5ENySifds/RTL/gQTnVQYXBE/B656
+         gGlOCsoSzWdGheOVqaCyN1RQgvkGLWnMky20yNvsOCw5DxQuD6n9m/BxbNMVo6qF2oC8
+         h4wtg/om0v2c1LKhc3t8qteraalrt90HBWKfSAVClhqieM0382HCxe9SED+Yw13PwtOw
+         izMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952235; x=1796557035;
+        d=1e100.net; s=20260707; t=1795952243; x=1796557043;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
-        b=Qmg3FMZVCK4fPGxQAosSIiJWObvVcAVu6v+tuZFThf8vfNLbhUDUbY6ndphc9wfCAW
-         J4D1iJ2/9HySGnRVlqKVLT8IbL8eHrJeyjxronyscLb5IK8r6eeMQQS1JEIWU02fEl7l
-         6f14rcsDfSzXq7jHhBSh0pOiOSb6SC829icCck9glScxUc49TaxAokuyRkkoeXyKIf6k
-         XhAvOVHO2CoDTeML4Tc5pBjPycrz4QfjBZgq/vpoxWciNaONDDM9XJo40A3lk4nH43qq
-         YX1KajeuCqCVu517GhGLcDdaBKqhRG4O+jfSC0tW8CnQr17g4pkfxaB4qWt5XNc7a3Jf
-         piNg==
-X-Forwarded-Encrypted: i=1; AL+hErHsSYcrNR8N3Vhk5Mi1GWnEoZ77sTdIS66teihwkY1Ho7sjxg3EUhWXnAfyCmJH2y4jElyTXxh8Y7o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ito4mB4mQFhREsIUTaAuZ0XwBHfy0ecYuapuwnX4OinxwXSjB
-	+1lycKucjk1HL8ETWF3Nj9y6qQxE8LR+MeLNkidTZrzbqVqsP0S0CG1RacOYI5o709A=
-X-Gm-Gg: AZFdTZdkjbQn4r2Mmb1LUhtxWyL/XjTX3A6eYnEskJksWGu2Z8fOPrpMRaNatVLytqe
-	kcBx+9Cg6o7MBKqfTSANnOAEh/9SD8027iYRiEo3eZWjXGKnnNwfThKHPWB6atzSbN+eqvUCmFI
-	VlnGOFjOC8Cxr2mrktZPsZzUJAELbdzdH/LvWV5aM+uZU9y/loVttb/1e8YWjBIbZIbLBaO5Urb
-	UTqH2IRvgnYghJOjVaKhT2uf3eyjSBNXNyls6xU+YZCWLRTmP9xTLB4U9OqgXVCMQd2z+xDq57A
-	+4cjc8E4/1CZuPe0bxgjqFovHgbRwoFWmdEYBZgGBhmL4L4phBDLeWX0r6CKa0Bxnljsssy60SJ
-	y8EVLFQb82lvShICEh4PQAh1NFsbGBtCpaElJHw/7CU3qEZTCDA9nDQLq/C6hJB06NuA0b0nZQE
-	wizX/T25yD1gu95fz0jPxAiOZimb4e7V+oLF/3QtckTOmJHOmDfovVrVEmwZwgXWFeb8YblvfqS
-	Rl57XMW5PaopWXl4tGTgvMKxY5pizm34thUeXFeQTycgafXvtqZ0dlx+uhpwlHd+aqjsB7B/5oJ
-	pZiTewljkiBeLhnTQsEThcskU69uIqx0vjB0dVMxtGB5JeDskzHPddNZUF9zwlprgE7+3C5yriK
-	73gSZ4HdYsYt1e+wkX2IjlE5APVBllT48YqH4TnaOaLe/Fmq6lA==
-X-Received: by 2002:a05:6000:2903:b0:49d:7e8c:e8a2 with SMTP id ffacd0b85a97d-4abb244870cmr66219651f8f.33.1795952235263;
-        Sun, 29 Nov 2026 03:37:15 -0800 (PST)
+        bh=nWEBzqLR6/u2FXOvsSWyJkALxKZiU3xr4njFYXMi16M=;
+        b=aeikD0o7HC4KR/ZXTWg6qulzE2Xf4d0fTWA3LFZlTO1YvX6cuT8b+t2mTzlUVDuzva
+         yfyy3Yto72xXsmc391Q/lD8fyCF3sCEbAgKna5srPv/baDerj8HfOSKSvMow94IgAmhx
+         NF87swVdCIHL0E6FLK14um44GjnTXvWclkqczdgO1fR8axaTkkYKYJiKB1YrzLIl8ncJ
+         419nMtkcc9jnnVGmRGU77eyiLMKARAXKBLU9CyrmAThECa0NKPg3m1So0JfcRyooV0sc
+         V8QOIHyH23u4COgsby6TNCmxUyGyfEKw7Bu9l6mS5WnZBKyx4OMl4BeQT0gtj29CxJ3U
+         4VBA==
+X-Forwarded-Encrypted: i=1; AL+hErFkUMGVu71aTixx+EY3XDB4n2wlOg1CpvwMkQnYDlQ/JIAgN+oTH4Vy7A1Uy48sqwRBATkGwF3WliM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ceqLfOOFoSsEaAPhFOCLmYu6A9i7IAPUv0xd4eTzFqA5JyHi6
+	VkP4AcgPHtmqT4o3oqgvz8ciOhVQIZNCBgf4Y1nIPWML45QWQSwPdmiC3XeTM9M2r1Y=
+X-Gm-Gg: AZFdTZcPBR7BtghUZd49WnoAxHtQwIx5xhTMgq189ClRnzd4sVHrmrjASYu5IEfUTSd
+	i9HZRknBE4pDBWTG40UUG1x/9dswXQeciruEc5efXZxsG898A0XQrKui6dyWA2igE26OdXFI9+p
+	RfFLhjDlOV5G1cOatwRj6PLQlbpbB/LdpGo4BD98Ll+fwhv4XoEOiEm429EeZkQJFjrwfdCBo4g
+	PuuwIWzivdgrB05qnv58zCBbG9ZkQvF6HfWNOJw40Eut389u9v73ghwHo9QRv2XlffHYJyxVI/H
+	r4hO/uShlm9B1DceeXyzmT5+TGKh5BEzWjcER7ptEzwZy/eFh6SDY8Kja5Mjy3WUz73QId1XJXw
+	PuMdxOVApryhviYeJJbJ+vfdR/ePvzr5Ca0Z+74yg/knjU/+HOP4FxfE2Lc/cm1IB4UjLLdtLXM
+	W6RlbBrMiu0Mef7Y9dC1iY4g3eWnj/U0Nd/FFksn6+NWJTXX/me/42FMqhw32/QGVocSkoJd1lw
+	SyHLXIQSWc9OY0xXovAiILL6Isb0Mf3UsPWJGvkkOuOQA9sTt79hDY90eKWCv9HURWtQoARaQjr
+	xsTVg/CVfOxIz6posZ9fcGDB4y+Fpk1gv8Ugau3iROqvSkQfjImDvIW0JP1roEMZepESU8iYyQN
+	aMHEzZzzHZtNutEbQlxS2neCNJe+oidKn9GMNXnLi5GJkenn8VQ==
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr58542647f8f.29.1795952243106;
+        Sun, 29 Nov 2026 03:37:23 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:14 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:22 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:39 +0100
-Subject: [PATCH v4 06/14] accel/thames: Add IOCTLs for BO creation and
- mapping
+Date: Sun, 29 Nov 2026 12:35:42 +0100
+Subject: [PATCH v4 09/14] accel/thames: Recover from faults and timeouts
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,8 +93,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261129-thames-v4-6-003b1e3365bf@tomeuvizoso.net>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-thames-v4-9-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -126,1086 +125,1056 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Creation returns a handle and maps nothing. The client maps a buffer
-with DRM_IOCTL_THAMES_BO_BIND at a DSP address of its choice, as a
-Vulkan driver would; the kernel enters the mapping in the page table
-of every core, because we cannot know upfront which core will run a
-given job.
+A Kernel that faults, or runs past the 500 ms device timeout the kernel
+writes in every Ring entry, ends in its own fault record, which the
+firmware fills and userspace reads through the existing query IOCTL; the
+Context continues.
 
-We use the SHMEM helpers for non-contiguous memory. Contiguous memory
-comes from the GEM DMA helper, as coherent memory the CPU maps
-write-combined. Client buffers are mapped in 4 KiB pages only.
+The host's timeout, 2000 ms, is longer than the device's: a Job still on
+the Ring when it fires is on a core that stalled. The kernel stops and
+starts the core through remoteproc, reads the handshake again and, as
+the firmware empties the Ring at boot, pushes the Ring's other Jobs
+again on their same fences, so a Kernel may run twice; the uAPI says so.
+When someone else stops a core through remoteproc, the Jobs on its Ring
+fail with -ENODEV. Their memory is not freed until the core attaches
+again, since the system firmware may refuse the stop and leave the core
+running them.
 
-Contiguous memory is needed for buffers that are going to be read from
-or written into by the DRU, as it doesn't resolve addresses via the MMU.
-
-Binding at an address the client chooses lets a program be compiled,
-with its addresses fixed, on a machine without the hardware, and is what
-a Vulkan driver needs.
-
-A buffer is bound anywhere from 4 GiB up to the user region at 1 TiB; a
-buffer shared through a dma-buf may be bound in several Contexts, so
-the bindings are kept under one device-wide lock. The IOCTLs take their
-arrays as versioned objects whose stride is the size userspace was
-built against, so a structure can grow under a minor bump.
-
-A binding holds a reference on its buffer, and closing a file's last
-handle to a buffer unbinds it in that file's Context. A core's TLB may
-still translate an unbound range until the firmware's next invalidate,
-so a buffer unbound while a Job of its Context may run keeps its pages
-until the Context has no Job left; the submission of Jobs, added later
-in the series, counts them.
+A Context with 3 faults among its last 10 Jobs is banned: its Jobs not
+yet run are cancelled with -ECANCELED and its later submits refused.
+The thresholds let a client survive a stray fault and stop one that
+faults repeatedly, each fault costing the core a fault path and, on a
+timeout, a reset.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
 v4:
-- Contiguous buffers come from the GEM DMA helper, coherent and
-  write-combined.
-- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
-  pages only (Christian König).
-- Log the size of a contiguous allocation that fails.
-- A binding holds a reference on its buffer; closing a file's last
-  handle unbinds it, and an unbound buffer is kept until its Context's
-  Jobs end.
-- Read the new buffer's size before its handle is published.
-- Take the bindings lock uninterruptibly, so a signal cannot cut a bind
-  call short and have it retried with a shortened array.
-- Depend on MMU.
-- The uAPI comments state each errno.
-
-v3:
-- Added read-only, executable and contiguous flags.
-- Added BO_BIND IOCTL.
-- Copy the IOCTLs' arrays with vmemdup_array_user(), through one helper
-  for versioned arrays (Tvrtko Ursulin).
-
-v2:
-- Add thames_accel.h UAPI header (Robert Nelson).
+- Do not move the Ring's head before a reset; the firmware empties the
+  Ring at boot.
+- The remoteproc subdevice and the offline state move to the driver
+  patch, the scheduler's readiness to the job patch.
+- The timeout message gives the Kernel's own run time.
+- The uAPI comments state each errno, and that a failed reset takes the
+  core offline.
 ---
- drivers/accel/thames/Kconfig         |   3 +
- drivers/accel/thames/thames_device.h |   7 +
- drivers/accel/thames/thames_drv.c    |  47 ++++
- drivers/accel/thames/thames_drv.h    |  18 ++
- drivers/accel/thames/thames_gem.c    | 469 +++++++++++++++++++++++++++++++++++
- drivers/accel/thames/thames_gem.h    |  25 ++
- include/uapi/drm/thames_accel.h      | 190 +++++++++++++-
- 7 files changed, 758 insertions(+), 1 deletion(-)
+ drivers/accel/thames/thames_core.c   |  69 +++++-
+ drivers/accel/thames/thames_core.h   |   9 +
+ drivers/accel/thames/thames_device.h |   2 +
+ drivers/accel/thames/thames_drv.c    |  33 +++
+ drivers/accel/thames/thames_drv.h    |   6 +
+ drivers/accel/thames/thames_job.c    | 456 ++++++++++++++++++++++++++++++++++-
+ drivers/accel/thames/thames_job.h    |   8 +
+ include/uapi/drm/thames_accel.h      |  99 +++++++-
+ 8 files changed, 677 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/accel/thames/Kconfig b/drivers/accel/thames/Kconfig
-index e96a81fdd86f..f62373dc416a 100644
---- a/drivers/accel/thames/Kconfig
-+++ b/drivers/accel/thames/Kconfig
-@@ -5,11 +5,14 @@ config DRM_ACCEL_THAMES
- 	depends on DRM_ACCEL
- 	depends on ARM64 || COMPILE_TEST
- 	depends on !GENERIC_ATOMIC64	# for IOMMU_IO_PGTABLE_LPAE
-+	depends on MMU
- 	depends on IOMMU_SUPPORT
- 	depends on PAGE_SIZE_4KB || COMPILE_TEST
- 	depends on TI_K3_DSP_REMOTEPROC
- 	depends on REMOTEPROC
- 	depends on MAILBOX
-+	select DRM_GEM_DMA_HELPER
-+	select DRM_GEM_SHMEM_HELPER
- 	select IOMMU_IO_PGTABLE_LPAE
- 	help
- 	  Choose this option if you have a Texas Instruments J722S and want to
-diff --git a/drivers/accel/thames/thames_device.h b/drivers/accel/thames/thames_device.h
-index 347654e78e98..c91b6aff153d 100644
---- a/drivers/accel/thames/thames_device.h
-+++ b/drivers/accel/thames/thames_device.h
-@@ -67,6 +67,13 @@ struct thames_device {
- 	struct list_head contexts;
- 	struct mutex contexts_lock;
+diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/thames_core.c
+index 73350784979e..512de3d880d0 100644
+--- a/drivers/accel/thames/thames_core.c
++++ b/drivers/accel/thames/thames_core.c
+@@ -28,6 +28,8 @@
  
-+	/*
-+	 * Protects every buffer's and every Context's list of bindings.  One
-+	 * lock for the device, as a buffer shared through a dma-buf is bound in
-+	 * several files' Contexts.
-+	 */
-+	struct mutex bindings_lock;
+ #define THAMES_RESTART_TIMEOUT_MS	5000
+ 
++#define THAMES_IDLE_TIMEOUT_MS		2000
 +
- };
+ /*
+  * The IPC memory is the core's first memory-region, which remoteproc allocates
+  * from only for virtio rings and carveouts this firmware does not have.
+@@ -422,6 +424,7 @@ static bool thames_core_rproc_is_ours(struct thames_core *core)
+ static void thames_core_subdev_stop(struct rproc_subdev *subdev, bool crashed)
+ {
+ 	struct thames_core *core = container_of(subdev, struct thames_core, subdev);
++	bool idle;
  
- #define to_thames_device(drm_dev) \
-diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
-index 6add8308fd5c..bc6532473c21 100644
---- a/drivers/accel/thames/thames_drv.c
-+++ b/drivers/accel/thames/thames_drv.c
-@@ -102,6 +102,41 @@ static void thames_postclose(struct drm_device *dev, struct drm_file *file)
- 	thames_file_priv_put(thames_priv);
+ 	if (thames_core_rproc_is_ours(core))
+ 		return;
+@@ -430,6 +433,19 @@ static void thames_core_subdev_stop(struct rproc_subdev *subdev, bool crashed)
+ 		dev_warn(core->dev, THAMES_CORE_FMT
+ 			 " is stopped through remoteproc; it is offline until remoteproc starts it again\n",
+ 			 THAMES_CORE_ARG(core));
++
++	/* Its fence lock may be held by a thread that never returns. */
++	if (core->completion_stuck)
++		return;
++
++	if (!crashed &&
++	    read_poll_timeout(thames_core_idles, idle, idle, USEC_PER_MSEC,
++			      THAMES_IDLE_TIMEOUT_MS * USEC_PER_MSEC, false, core))
++		dev_crit(core->dev, THAMES_CORE_FMT " is not known to idle; remoteproc stops it all the same\n",
++			 THAMES_CORE_ARG(core));
++
++	thames_job_complete(core);
++	thames_job_fail_submitted(core);
  }
  
-+void *thames_get_uobj_array(const struct drm_thames_obj_array *in, u32 min_stride, u32 obj_size)
-+{
-+	void __user *in_ptr = u64_to_user_ptr(in->array);
-+	void *out, *out_ptr;
-+	int ret;
-+	u32 i;
-+
-+	if (!in->count)
-+		return NULL;
-+
-+	if (in->stride < min_stride)
-+		return ERR_PTR(-EINVAL);
-+
-+	if (in->stride == obj_size)
-+		return vmemdup_array_user(in_ptr, in->count, obj_size);
-+
-+	out = kvmalloc_array(in->count, obj_size, GFP_KERNEL);
-+	if (!out)
-+		return ERR_PTR(-ENOMEM);
-+
-+	out_ptr = out;
-+	for (i = 0; i < in->count; i++) {
-+		ret = copy_struct_from_user(out_ptr, obj_size, in_ptr, in->stride);
-+		if (ret) {
-+			kvfree(out);
-+			return ERR_PTR(ret);
-+		}
-+
-+		out_ptr += obj_size;
-+		in_ptr += in->stride;
+ /* Under the core's rproc lock. */
+@@ -462,8 +478,10 @@ static int thames_core_attach(struct thames_core *core)
+ 	core->ring_tail = head;
+ 	thames_context_rewrite_entries(core);
+ 	thames_transfers_rewrite(core);
++	thames_job_release_held(core);
+ 
+ 	core->suspended = false;
++	core->unfinished_seqno = 0;
+ 
+ 	if (!tdev->has_caps) {
+ 		tdev->caps = caps;
+@@ -484,6 +502,13 @@ static int thames_core_subdev_start(struct rproc_subdev *subdev)
+ 	if (thames_core_rproc_is_ours(core))
+ 		return 0;
+ 
++	if (core->completion_stuck) {
++		dev_crit(core->dev, THAMES_CORE_FMT
++			 " stays offline: a completion of its never finished, a reboot is needed to use it again\n",
++			 THAMES_CORE_ARG(core));
++		return 0;
 +	}
 +
-+	return out;
-+}
-+
- #define THAMES_DRIVER_MAJOR 1
- #define THAMES_DRIVER_MINOR 0
+ 	err = thames_core_attach(core);
+ 	if (err) {
+ 		dev_crit(core->dev, THAMES_CORE_FMT
+@@ -615,6 +640,7 @@ void thames_core_fini(struct thames_core *core)
+ 	scoped_guard(mutex, &core->rproc->lock)
+ 		rproc_remove_subdev(core->rproc, &core->subdev);
  
-@@ -124,6 +159,8 @@ static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query
- 	const struct thames_caps *reported = &tdev->caps;
- 	struct drm_thames_caps caps = {
- 		.hardware_id = reported->hardware_id,
-+		.dsp_va_range.dsp_va = THAMES_BIND_VA_START,
-+		.dsp_va_range.size = THAMES_BIND_VA_END - THAMES_BIND_VA_START,
- 		.user_region.dsp_va = THAMES_USER_REGION_BASE,
- 		.user_region.size = THAMES_USER_REGION_SIZE,
- 	};
-@@ -166,11 +203,17 @@ static int thames_ioctl_##func##_entered(struct drm_device *dev, void *data,	\
- 	return ret;								\
++	thames_job_drain(core);
+ 	if (core->mbox_chan)
+ 		thames_core_free_doorbell(core);
+ 	thames_job_fini(core);
+@@ -649,11 +675,50 @@ bool thames_core_idles(struct thames_core *core)
+ 	return READ_ONCE(record->kind) == DRM_THAMES_FAULT_FIRMWARE;
  }
  
-+THAMES_IOCTL_ENTERED(bo_create)
-+THAMES_IOCTL_ENTERED(bo_mmap_offset)
- THAMES_IOCTL_ENTERED(dev_query)
-+THAMES_IOCTL_ENTERED(bo_bind)
- 
- static const struct drm_ioctl_desc thames_drm_driver_ioctls[] = {
- #define THAMES_IOCTL(n, func) DRM_IOCTL_DEF_DRV(THAMES_##n, thames_ioctl_##func, 0)
-+	THAMES_IOCTL(BO_CREATE, bo_create_entered),
-+	THAMES_IOCTL(BO_MMAP_OFFSET, bo_mmap_offset_entered),
- 	THAMES_IOCTL(DEV_QUERY, dev_query_entered),
-+	THAMES_IOCTL(BO_BIND, bo_bind_entered),
- };
- 
- DEFINE_DRM_ACCEL_FOPS(thames_accel_driver_fops);
-@@ -240,6 +283,10 @@ static struct thames_device *thames_device_init(struct platform_device *pdev,
- 	if (err)
- 		return ERR_PTR(err);
- 
-+	err = drmm_mutex_init(&tdev->ddev, &tdev->bindings_lock);
-+	if (err)
-+		return ERR_PTR(err);
-+
- 	INIT_LIST_HEAD(&tdev->contexts);
- 
- 	tdev->asid_next = 1;
-diff --git a/drivers/accel/thames/thames_drv.h b/drivers/accel/thames/thames_drv.h
-index 63980d1acefe..902863b07b3b 100644
---- a/drivers/accel/thames/thames_drv.h
-+++ b/drivers/accel/thames/thames_drv.h
-@@ -15,6 +15,7 @@
- #include "thames_device.h"
- 
- struct drm_gem_dma_object;
-+struct drm_thames_obj_array;
- 
- struct thames_file_priv {
- 	struct thames_device *tdev;
-@@ -39,6 +40,21 @@ struct thames_file_priv {
- 	struct drm_mm_node user_region;
- 	struct drm_mm_node window_nodes[THAMES_NUM_WINDOWS];
- 
-+	struct list_head bindings;
-+
-+	/*
-+	 * A core's TLB may still translate a removed binding while a Job of
-+	 * this Context runs, so such a binding moves to @retired and keeps
-+	 * its buffer until @job_count drops to zero.
-+	 *
-+	 * @job_count covers each submitted Job until it is cleaned up, not
-+	 * until its done fence signals: a core that timed out may still be
-+	 * running the Kernel when the fence signals.
-+	 */
-+	spinlock_t retire_lock;		/* Protects job_count and retired. */
-+	unsigned int job_count;
-+	struct list_head retired;
-+
- 	u32 context_id;
- 
- 	u64 context_serial;
-@@ -49,4 +65,6 @@ struct thames_file_priv {
- 
- void thames_file_priv_put(struct thames_file_priv *priv);
- 
-+void *thames_get_uobj_array(const struct drm_thames_obj_array *in, u32 min_stride, u32 obj_size);
-+
- #endif
-diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/thames_gem.c
-index e1f36a0daf3b..fd1ee8429e0c 100644
---- a/drivers/accel/thames/thames_gem.c
-+++ b/drivers/accel/thames/thames_gem.c
-@@ -13,7 +13,9 @@
- 
- #include <drm/drm_device.h>
- #include <drm/drm_drv.h>
-+#include <drm/drm_file.h>
- #include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_gem_shmem_helper.h>
- #include <drm/drm_print.h>
- #include <drm/drm_timeout.h>
- #include <drm/thames_accel.h>
-@@ -23,6 +25,27 @@
- #include "thames_drv.h"
- #include "thames_gem.h"
- 
-+/* References the buffer, not the Context, whose destruction removes it. */
-+struct thames_binding {
-+	struct thames_gem_object *bo;
-+	struct thames_file_priv *priv;
-+	struct drm_mm_node mm;
-+	struct list_head bo_link;
-+	struct list_head context_link;
-+};
-+
-+static int thames_bo_flags_to_prot(u32 flags)
++/* Runs on reset_wq, the ordered queue the timeout handler runs on. */
++int thames_core_reset(struct thames_core *core)
 +{
-+	int prot = IOMMU_READ | IOMMU_CACHE;
++	struct thames_caps caps = {};
++	struct rproc *rproc = core->rproc;
++	bool idle;
++	int err;
 +
-+	if (!(flags & DRM_THAMES_BO_EXECUTABLE))
-+		prot |= IOMMU_NOEXEC;
-+	if (!(flags & (DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE)))
-+		prot |= IOMMU_WRITE;
++	err = read_poll_timeout(thames_core_idles, idle, idle, USEC_PER_MSEC,
++				THAMES_IDLE_TIMEOUT_MS * USEC_PER_MSEC, false, core);
++	if (err) {
++		dev_crit(core->dev, THAMES_CORE_FMT " is not known to idle; not stopping it\n",
++			 THAMES_CORE_ARG(core));
++		return -EBUSY;
++	}
 +
-+	return prot;
++	dev_warn(core->dev, "Resetting " THAMES_CORE_FMT "\n", THAMES_CORE_ARG(core));
++
++	err = thames_core_rproc_shutdown(core);
++	if (!err && rproc->state != RPROC_OFFLINE) {
++		dev_err(core->dev, THAMES_CORE_FMT " is kept running by another power count; not resetting it\n",
++			THAMES_CORE_ARG(core));
++		thames_core_rproc_boot(core);
++		return -EBUSY;
++	}
++	if (err)
++		return err;
++
++	err = thames_core_rproc_boot(core);
++	if (err)
++		return err;
++
++	err = thames_core_wait_handshake(core);
++	if (err)
++		return err;
++
++	return thames_core_read_handshake(core, &caps);
 +}
 +
- static size_t thames_pgsize(u64 addr, size_t size, size_t pgsize_max, size_t *count)
+ /*
+  * rproc_shutdown() stops the core only when it drops the last power count.  The
+  * core holds one: the count remoteproc took to boot or attach it, or the one
+- * the driver's own rproc_boot() took back after a resume.  A count anyone else
+- * holds keeps the core running, and the suspend is refused.
++ * the driver's own rproc_boot() took back after a reset or a resume.  A count
++ * anyone else holds keeps the core running, and the suspend is refused.
+  */
+ int thames_core_suspend(struct thames_core *core)
  {
- 	size_t blk_offset = -addr % SZ_2M;
-@@ -102,6 +125,71 @@ static int thames_context_map(struct thames_file_priv *priv, u64 dsp_va, int pro
+diff --git a/drivers/accel/thames/thames_core.h b/drivers/accel/thames/thames_core.h
+index 29a34dc124a7..df39365576c9 100644
+--- a/drivers/accel/thames/thames_core.h
++++ b/drivers/accel/thames/thames_core.h
+@@ -60,6 +60,14 @@ struct thames_core {
+ 	struct rproc_subdev subdev;
+ 	struct task_struct *rproc_caller;
+ 
++	/*
++	 * @completion_stuck: two timeouts found the Job of seqno
++	 * @unfinished_seqno taken off @submitted by thames_job_complete() but
++	 * with its finished fence not signalled.
++	 */
++	u64 unfinished_seqno;
++	bool completion_stuck;
++
+ 	struct drm_gpu_scheduler sched;
+ 	u64 fence_context;
+ 	u64 emit_seqno;
+@@ -104,6 +112,7 @@ void thames_core_set_online(struct thames_core *core);
+ int thames_core_init(struct thames_core *core);
+ void thames_core_add_subdev(struct thames_core *core);
+ void thames_core_fini(struct thames_core *core);
++int thames_core_reset(struct thames_core *core);
+ bool thames_core_idles(struct thames_core *core);
+ int thames_core_suspend(struct thames_core *core);
+ int thames_core_resume(struct thames_core *core);
+diff --git a/drivers/accel/thames/thames_device.h b/drivers/accel/thames/thames_device.h
+index 3e2ee3dbbbea..da618dfea579 100644
+--- a/drivers/accel/thames/thames_device.h
++++ b/drivers/accel/thames/thames_device.h
+@@ -59,6 +59,8 @@ struct thames_device {
+ 
+ 	struct ida ctx_ida;
+ 
++	struct workqueue_struct *reset_wq;
++
+ 	/*
+ 	 * The firmware keeps the last Context serial and mapping generation it
+ 	 * saw across a reload of this driver, so both count from the boot clock
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+index 1ae667d6501b..a51938ed492d 100644
+--- a/drivers/accel/thames/thames_drv.c
++++ b/drivers/accel/thames/thames_drv.c
+@@ -58,6 +58,7 @@ static int thames_open(struct drm_device *dev, struct drm_file *file)
+ 	thames_priv->tdev = tdev;
+ 	kref_init(&thames_priv->refcount);
+ 	mutex_init(&thames_priv->mm_lock);
++	spin_lock_init(&thames_priv->fault_lock);
+ 
+ 	file->driver_priv = thames_priv;
+ 
+@@ -172,6 +173,25 @@ static int thames_query_copy_out(struct drm_thames_dev_query *args, const void *
  	return 0;
  }
  
-+static void thames_context_unmap(struct thames_file_priv *priv, u64 dsp_va, u64 size)
++static int thames_query_job_fault(struct thames_file_priv *file_priv,
++				  struct drm_thames_dev_query *args)
 +{
-+	unsigned int c;
-+
-+	for (c = 0; c < priv->tdev->num_cores; c++)
-+		thames_pgtable_unmap(priv->pgtbl_ops[c], dsp_va, size, SZ_4K);
-+}
-+
-+struct thames_gem_object *thames_context_find_bo(struct thames_file_priv *priv, u64 start,
-+						 u64 end, u64 *offset)
-+{
-+	struct thames_binding *binding;
-+	struct thames_gem_object *bo;
-+	struct drm_mm_node *node;
-+	unsigned int i;
-+
-+	guard(mutex)(&priv->mm_lock);
-+
-+	node = __drm_mm_interval_first(&priv->mm, start, start);
-+	if (node == &priv->mm.head_node || node == &priv->first_page ||
-+	    node == &priv->user_region)
-+		return NULL;
-+
-+	for (i = 0; i < THAMES_NUM_WINDOWS; i++) {
-+		if (node == &priv->window_nodes[i])
-+			return NULL;
-+	}
-+
-+	binding = container_of(node, struct thames_binding, mm);
-+	bo = binding->bo;
-+	if (end > node->start + bo->base.base.size)
-+		return NULL;
-+
-+	drm_gem_object_get(&bo->base.base);
-+
-+	*offset = start - node->start;
-+
-+	return bo;
-+}
-+
-+static struct thames_binding *thames_bo_find_binding(struct thames_gem_object *bo,
-+						     struct thames_file_priv *priv)
-+{
-+	struct thames_binding *binding;
-+
-+	lockdep_assert_held(&priv->tdev->bindings_lock);
-+
-+	list_for_each_entry(binding, &bo->bindings, bo_link) {
-+		if (binding->priv == priv)
-+			return binding;
-+	}
-+
-+	return NULL;
-+}
-+
-+u64 thames_bo_dsp_va(struct thames_gem_object *bo, struct thames_file_priv *priv)
-+{
-+	struct thames_binding *binding;
-+
-+	guard(mutex)(&priv->tdev->bindings_lock);
-+	binding = thames_bo_find_binding(bo, priv);
-+
-+	return binding ? binding->mm.start : 0;
-+}
-+
- /* Cyclic, so a freed ASID is not handed out again at once. */
- static int thames_asid_alloc(struct thames_device *tdev)
- {
-@@ -224,6 +312,7 @@ static int thames_context_map_core_regions(struct thames_file_priv *priv)
- }
- 
- static const struct drm_gem_object_funcs thames_gem_funcs;
-+static const struct drm_gem_object_funcs thames_gem_shmem_funcs;
- 
- struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t size)
- {
-@@ -233,11 +322,44 @@ struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t
- 	if (!bo)
- 		return ERR_PTR(-ENOMEM);
- 
-+	INIT_LIST_HEAD(&bo->bindings);
- 	bo->base.base.funcs = &thames_gem_funcs;
- 
- 	return &bo->base.base;
- }
- 
-+/*
-+ * The DSP reaches these pages only through the page tables, never by a DRU
-+ * transfer.
-+ */
-+static struct thames_gem_object *thames_gem_create_shmem(struct drm_device *ddev, size_t size)
-+{
-+	struct thames_gem_object *bo;
-+	struct sg_table *sgt;
++	struct drm_thames_job_fault fault = {};
 +	int ret;
 +
-+	bo = kzalloc_obj(*bo, GFP_KERNEL);
-+	if (!bo)
++	if (args->size < offsetofend(struct drm_thames_job_fault, job))
++		return -EINVAL;
++
++	if (get_user(fault.job, (u32 __user *)u64_to_user_ptr(args->pointer)))
++		return -EFAULT;
++
++	ret = thames_job_query_fault(file_priv, &fault);
++	if (ret)
++		return ret;
++
++	return thames_query_copy_out(args, &fault, sizeof(fault));
++}
++
+ static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query *args)
+ {
+ 	struct thames_device *tdev = to_thames_device(dev);
+@@ -191,6 +211,7 @@ static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query
+ 
+ static int thames_ioctl_dev_query(struct drm_device *dev, void *data, struct drm_file *file)
+ {
++	struct thames_file_priv *file_priv = file->driver_priv;
+ 	struct drm_thames_dev_query *args = data;
+ 
+ 	switch (args->type) {
+@@ -200,6 +221,12 @@ static int thames_ioctl_dev_query(struct drm_device *dev, void *data, struct drm
+ 			return 0;
+ 		}
+ 		return thames_query_caps(dev, args);
++	case DRM_THAMES_DEV_QUERY_JOB_FAULT:
++		if (!args->pointer) {
++			args->size = sizeof(struct drm_thames_job_fault);
++			return 0;
++		}
++		return thames_query_job_fault(file_priv, args);
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -339,12 +366,18 @@ static struct thames_device *thames_device_init(struct platform_device *pdev,
+ 	atomic64_set(&tdev->last_context_serial, seed);
+ 	atomic64_set(&tdev->mapping_generation, seed);
+ 
++	tdev->reset_wq = alloc_ordered_workqueue("thames-reset", 0);
++	if (!tdev->reset_wq)
 +		return ERR_PTR(-ENOMEM);
 +
-+	INIT_LIST_HEAD(&bo->bindings);
-+	bo->shmem.base.funcs = &thames_gem_shmem_funcs;
-+
-+	ret = drm_gem_shmem_init(ddev, &bo->shmem, PAGE_ALIGN(size));
-+	if (ret) {
-+		kfree(bo);
-+		return ERR_PTR(ret);
-+	}
-+
-+	sgt = drm_gem_shmem_get_pages_sgt(&bo->shmem);
-+	if (IS_ERR(sgt)) {
-+		drm_gem_object_put(&bo->shmem.base);
-+		return ERR_CAST(sgt);
-+	}
-+
-+	return bo;
-+}
-+
- static struct drm_gem_dma_object *thames_context_alloc_user_pages(struct thames_file_priv *priv,
- 								  u64 dsp_va, size_t size)
+ 	return tdev;
+ }
+ 
+ static void thames_device_fini(struct thames_device *tdev)
  {
-@@ -426,6 +548,9 @@ int thames_context_create(struct thames_file_priv *priv)
+ 	WARN_ON(tdev->num_cores > 0);
++
++	destroy_workqueue(tdev->reset_wq);
+ }
  
- 	priv->context_id = ret;
- 	priv->context_serial = atomic64_inc_return(&tdev->last_context_serial);
-+	INIT_LIST_HEAD(&priv->bindings);
-+	INIT_LIST_HEAD(&priv->retired);
-+	spin_lock_init(&priv->retire_lock);
+ static int thames_platform_probe(struct platform_device *pdev)
+diff --git a/drivers/accel/thames/thames_drv.h b/drivers/accel/thames/thames_drv.h
+index bc3cb7dcd11a..73328ee0cf1e 100644
+--- a/drivers/accel/thames/thames_drv.h
++++ b/drivers/accel/thames/thames_drv.h
+@@ -68,6 +68,12 @@ struct thames_file_priv {
  
- 	ret = thames_context_va_init(priv);
- 	if (ret)
-@@ -467,14 +592,76 @@ int thames_context_create(struct thames_file_priv *priv)
- 	return ret;
+ 	struct drm_gem_dma_object *user_stack;
+ 	struct drm_gem_dma_object *save_area;
++
++	/* Protects fault_history and the setting of banned. */
++	spinlock_t fault_lock;
++	/* Bit 0 is the newest completed Job, set when it faulted. */
++	u16 fault_history;
++	bool banned;
+ };
+ 
+ void thames_file_priv_put(struct thames_file_priv *priv);
+diff --git a/drivers/accel/thames/thames_job.c b/drivers/accel/thames/thames_job.c
+index ee0a883065f9..33c9063782ac 100644
+--- a/drivers/accel/thames/thames_job.c
++++ b/drivers/accel/thames/thames_job.c
+@@ -9,7 +9,9 @@
+ #include <linux/dma-fence-chain.h>
+ #include <linux/iopoll.h>
+ #include <linux/mailbox_client.h>
++#include <linux/math64.h>
+ #include <linux/platform_device.h>
++#include <linux/time64.h>
+ #include <linux/xarray.h>
+ 
+ #include <drm/drm_drv.h>
+@@ -45,6 +47,8 @@ static void thames_job_put(struct thames_job *job);
+  * it fires is on a stalled core.
+  */
+ #define THAMES_DEVICE_TIMEOUT_MS 500
++#define THAMES_HOST_TIMEOUT_MS 2000
++static_assert(THAMES_HOST_TIMEOUT_MS > THAMES_DEVICE_TIMEOUT_MS);
+ 
+ struct thames_submit_bos {
+ 	struct kref refcount;
+@@ -72,6 +76,24 @@ static void thames_submit_bos_put(struct thames_submit_bos *bos)
+ 		kref_put(&bos->refcount, thames_submit_bos_free);
+ }
+ 
++#define THAMES_BAN_FAULTS 3
++#define THAMES_BAN_SPAN 10
++static_assert(THAMES_BAN_SPAN <= 16);
++
++static_assert(THAMES_FAULT_KIND_KERNEL == DRM_THAMES_FAULT_KERNEL);
++static_assert(THAMES_FAULT_KIND_FIRMWARE == DRM_THAMES_FAULT_FIRMWARE);
++static_assert(THAMES_FAULT_KIND_TIMEOUT == DRM_THAMES_FAULT_TIMEOUT);
++static_assert(THAMES_FAULT_REG_IERR == DRM_THAMES_REG_IERR);
++static_assert(THAMES_FAULT_REG_IEAR == DRM_THAMES_REG_IEAR);
++static_assert(THAMES_FAULT_REG_IESR == DRM_THAMES_REG_IESR);
++static_assert(THAMES_FAULT_REG_NRP == DRM_THAMES_REG_NRP);
++static_assert(THAMES_FAULT_REG_NTSR == DRM_THAMES_REG_NTSR);
++static_assert(THAMES_FAULT_REG_SE0_FAR == DRM_THAMES_REG_SE0_FAR);
++static_assert(THAMES_FAULT_REG_SE0_FSR == DRM_THAMES_REG_SE0_FSR);
++static_assert(THAMES_FAULT_REG_SE1_FAR == DRM_THAMES_REG_SE1_FAR);
++static_assert(THAMES_FAULT_REG_SE1_FSR == DRM_THAMES_REG_SE1_FSR);
++static_assert(THAMES_FAULT_REGISTERS == DRM_THAMES_FAULT_REGISTERS);
++
+ static const char *thames_fence_get_driver_name(struct dma_fence *fence)
+ {
+ 	return "thames";
+@@ -147,11 +169,96 @@ static int thames_job_hw_submit(struct thames_core *core, struct thames_sched_jo
+ 	return 0;
  }
  
 +/*
-+ * Unmaps the binding and moves it to the Context's retired list while the
-+ * Context has a Job, or else to @put, whose buffer references the caller drops
-+ * after releasing bindings_lock.
++ * Copied once: the record is the Job's only if its seqno matches, since a later
++ * Job's slot keeps an earlier record.
 + */
-+static void thames_binding_remove(struct thames_binding *binding, struct list_head *put)
++static bool thames_job_read_fault(struct thames_core *core, struct thames_sched_job *job,
++				  struct thames_fault_record *record)
 +{
-+	struct thames_file_priv *priv = binding->priv;
++	memcpy(record, &core->ipc->fault_records[job->ring_index], sizeof(*record));
 +
-+	lockdep_assert_held(&priv->tdev->bindings_lock);
-+
-+	thames_context_unmap(priv, binding->mm.start, binding->mm.size);
-+	thames_context_bump_generation(priv);
-+
-+	scoped_guard(mutex, &priv->mm_lock)
-+		drm_mm_remove_node(&binding->mm);
-+
-+	list_del(&binding->bo_link);
-+
-+	/*
-+	 * After the new generation, so the firmware invalidates the TLB before
-+	 * any Job counted from here on.
-+	 */
-+	scoped_guard(spinlock, &priv->retire_lock)
-+		list_move_tail(&binding->context_link, priv->job_count ? &priv->retired : put);
-+}
-+
-+static void thames_bindings_put(struct list_head *put)
-+{
-+	struct thames_binding *binding, *tmp;
-+
-+	list_for_each_entry_safe(binding, tmp, put, context_link) {
-+		drm_gem_object_put(&binding->bo->base.base);
-+		kfree(binding);
-+	}
-+}
-+
-+void thames_context_add_job(struct thames_file_priv *priv)
-+{
-+	guard(spinlock)(&priv->retire_lock);
-+	priv->job_count++;
-+}
-+
-+void thames_context_remove_job(struct thames_file_priv *priv)
-+{
-+	LIST_HEAD(put);
-+
-+	scoped_guard(spinlock, &priv->retire_lock) {
-+		if (!--priv->job_count)
-+			list_splice_init(&priv->retired, &put);
-+	}
-+
-+	thames_bindings_put(&put);
-+}
-+
- void thames_context_destroy(struct thames_file_priv *priv)
- {
- 	struct thames_device *tdev = priv->tdev;
-+	struct thames_binding *binding, *tmp;
-+	LIST_HEAD(put);
- 
- 	/*
- 	 * Each submitted Job holds a reference on the Context until the Job is
- 	 * cleaned up, so no Job can run on the mappings removed here.
- 	 */
-+	scoped_guard(mutex, &tdev->bindings_lock) {
-+		list_for_each_entry_safe(binding, tmp, &priv->bindings, context_link)
-+			thames_binding_remove(binding, &put);
-+	}
-+
- 	scoped_guard(mutex, &tdev->contexts_lock)
- 		list_del(&priv->context_node);
- 
-@@ -482,6 +669,7 @@ void thames_context_destroy(struct thames_file_priv *priv)
- 
- 	thames_context_pgtable_fini(priv);
- 	thames_context_free_user_pages(priv);
-+	thames_bindings_put(&put);
- 	ida_free(&tdev->asid_ida, priv->asid);
- 	ida_free(&tdev->ctx_ida, priv->context_id);
- 
-@@ -489,13 +677,166 @@ void thames_context_destroy(struct thames_file_priv *priv)
- 		priv->context_id, priv->asid);
- }
- 
-+static int thames_context_map_sgt(struct thames_file_priv *priv, u64 dsp_va, int prot,
-+				  struct sg_table *sgt)
-+{
-+	struct scatterlist *sg;
-+	u64 offset = 0;
-+	unsigned int i;
-+	int ret;
-+
-+	for_each_sgtable_dma_sg(sgt, sg, i) {
-+		ret = thames_context_map(priv, dsp_va + offset, prot, sg_dma_address(sg),
-+					 sg_dma_len(sg));
-+		if (ret) {
-+			thames_context_unmap(priv, dsp_va, offset);
-+			return ret;
-+		}
-+
-+		offset += sg_dma_len(sg);
-+	}
-+
-+	return 0;
-+}
-+
-+static int thames_bo_bind(struct thames_file_priv *priv, struct thames_gem_object *bo,
-+			  u64 dsp_va)
-+{
-+	size_t size = bo->base.base.size;
-+	int prot = thames_bo_flags_to_prot(bo->flags);
-+	struct thames_binding *binding;
-+	int ret;
-+
-+	if (!IS_ALIGNED(dsp_va, PAGE_SIZE))
-+		return -EINVAL;
-+
-+	if (dsp_va < THAMES_BIND_VA_START || dsp_va > THAMES_BIND_VA_END ||
-+	    size > THAMES_BIND_VA_END - dsp_va)
-+		return -EINVAL;
-+
-+	binding = kzalloc_obj(*binding);
-+	if (!binding)
-+		return -ENOMEM;
-+
-+	binding->bo = bo;
-+	binding->priv = priv;
-+	binding->mm.start = dsp_va;
-+	binding->mm.size = size;
-+
-+	mutex_lock(&priv->tdev->bindings_lock);
-+
-+	if (thames_bo_find_binding(bo, priv)) {
-+		ret = -EBUSY;
-+		goto err_unlock;
-+	}
-+
-+	scoped_guard(mutex, &priv->mm_lock)
-+		ret = drm_mm_reserve_node(&priv->mm, &binding->mm);
-+	if (ret)
-+		goto err_unlock;
-+
-+	if (bo->flags & DRM_THAMES_BO_CONTIGUOUS)
-+		ret = thames_context_map(priv, dsp_va, prot, bo->base.dma_addr, size);
-+	else
-+		ret = thames_context_map_sgt(priv, dsp_va, prot, bo->shmem.sgt);
-+	if (ret) {
-+		scoped_guard(mutex, &priv->mm_lock)
-+			drm_mm_remove_node(&binding->mm);
-+		goto err_unlock;
-+	}
-+
-+	drm_gem_object_get(&bo->base.base);
-+	list_add_tail(&binding->bo_link, &bo->bindings);
-+	list_add_tail(&binding->context_link, &priv->bindings);
-+	mutex_unlock(&priv->tdev->bindings_lock);
-+
-+	return 0;
-+
-+err_unlock:
-+	mutex_unlock(&priv->tdev->bindings_lock);
-+	kfree(binding);
-+	return ret;
-+}
-+
-+static int thames_bo_unbind(struct thames_file_priv *priv, struct thames_gem_object *bo)
-+{
-+	struct thames_binding *binding;
-+	LIST_HEAD(put);
-+	int ret = 0;
-+
-+	mutex_lock(&priv->tdev->bindings_lock);
-+
-+	binding = thames_bo_find_binding(bo, priv);
-+	if (binding)
-+		thames_binding_remove(binding, &put);
-+	else
-+		ret = -EINVAL;
-+
-+	mutex_unlock(&priv->tdev->bindings_lock);
-+
-+	thames_bindings_put(&put);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Whether @file holds another handle to @obj, so that closing one handle of
-+ * several keeps the binding.  A handle being deleted is already out of the
-+ * file's table when this runs; at file close every handle is still in it, so a
-+ * buffer with more than one handle, in any file, keeps its binding until the
-+ * Context is destroyed.
-+ */
-+static bool thames_file_has_other_handle(struct drm_file *file, struct drm_gem_object *obj)
-+{
-+	struct drm_gem_object *iter;
-+	int id;
-+
-+	if (READ_ONCE(obj->handle_count) == 1)
++	if (record->seqno != job->seqno)
 +		return false;
 +
-+	guard(spinlock)(&file->table_lock);
-+	idr_for_each_entry(&file->object_idr, iter, id) {
-+		if (iter == obj)
-+			return true;
++	if (record->kind < DRM_THAMES_FAULT_KERNEL || record->kind > DRM_THAMES_FAULT_TIMEOUT) {
++		dev_warn_ratelimited(core->dev,
++				     "Job seqno %llu: fault record of unknown kind %u refused\n",
++				     job->seqno, record->kind);
++		return false;
 +	}
 +
-+	return false;
++	return true;
 +}
 +
-+static void thames_gem_close(struct drm_gem_object *obj, struct drm_file *file)
++/*
++ * The firmware faulted with its Ring empty: it writes the record at its head's
++ * slot under that slot's stale seqno and takes no doorbell after.
++ */
++static bool thames_job_read_empty_ring_fault(struct thames_core *core, struct thames_sched_job *job,
++					     struct thames_fault_record *record)
 +{
-+	struct thames_file_priv *priv = file->driver_priv;
-+	struct thames_binding *binding;
-+	LIST_HEAD(put);
++	u32 head = READ_ONCE(core->ipc->ring.head);
 +
-+	if (thames_file_has_other_handle(file, obj))
-+		return;
++	if (head % THAMES_RING_DEPTH != job->ring_index)
++		return false;
 +
-+	scoped_guard(mutex, &priv->tdev->bindings_lock) {
-+		binding = thames_bo_find_binding(to_thames_bo(obj), priv);
-+		if (binding)
-+			thames_binding_remove(binding, &put);
-+	}
++	/* Read the fault record after the head that says it is there. */
++	rmb();
++	memcpy(record, &core->ipc->fault_records[job->ring_index], sizeof(*record));
 +
-+	thames_bindings_put(&put);
++	return record->kind == DRM_THAMES_FAULT_FIRMWARE;
 +}
 +
- static void thames_gem_bo_free(struct drm_gem_object *obj)
++static void thames_job_set_fault(struct thames_sched_job *sched_job,
++				 const struct thames_fault_record *record)
++{
++	struct thames_job *job = sched_job->job;
++
++	guard(mutex)(&job->lock);
++
++	job->fault_kind = record->kind;
++	memcpy(job->fault_registers, record->registers, sizeof(job->fault_registers));
++	job->fault_valid = true;
++}
++
++static void thames_context_count_job(struct thames_core *core, struct thames_sched_job *job,
++				     bool faulted)
++{
++	struct thames_file_priv *priv = job->file_priv;
++	bool ban = false;
++	u16 history;
++
++	scoped_guard(spinlock, &priv->fault_lock) {
++		history = (priv->fault_history << 1) | faulted;
++		history &= GENMASK(THAMES_BAN_SPAN - 1, 0);
++		priv->fault_history = history;
++
++		if (!priv->banned && hweight16(history) >= THAMES_BAN_FAULTS) {
++			WRITE_ONCE(priv->banned, true);
++			ban = true;
++		}
++	}
++
++	if (ban)
++		dev_warn(core->dev,
++			 "Context %u banned: %u of its last %u Jobs faulted (Job seqno %llu)\n",
++			 priv->context_id, hweight16(history), THAMES_BAN_SPAN, job->seqno);
++}
++
++static bool thames_context_banned(struct thames_file_priv *priv)
++{
++	return READ_ONCE(priv->banned);
++}
++
+ void thames_job_complete(struct thames_core *core)
  {
- 	drm_gem_dma_free(to_drm_gem_dma_obj(obj));
+ 	struct thames_sched_job *job, *tmp;
++	struct thames_fault_record record;
+ 	LIST_HEAD(done);
++	u32 hz = core->tdev->caps.timestamp_hz;
+ 	u64 completed, signalled;
++	bool faulted, firmware_fault = false;
+ 
+ 	completed = READ_ONCE(core->ipc->fence.seqno);
+ 	/* Read the entries after the Fence that covers them. */
+@@ -174,8 +281,32 @@ void thames_job_complete(struct thames_core *core)
+ 		job->stamps[4] = fw->kernel_entry_stamp;
+ 		job->stamps[5] = fw->kernel_exit_stamp;
+ 
+-		if (fw->fence_value == THAMES_FENCE_ERROR)
++		faulted = false;
++		if (fw->fence_value == THAMES_FENCE_ERROR) {
++			if (thames_job_read_fault(core, job, &record)) {
++				thames_job_set_fault(job, &record);
++				faulted = record.kind == DRM_THAMES_FAULT_KERNEL ||
++					  record.kind == DRM_THAMES_FAULT_TIMEOUT;
++			}
++			if (faulted && record.kind == DRM_THAMES_FAULT_TIMEOUT)
++				dev_warn_ratelimited(core->dev,
++						     "Job seqno %llu of Context %u: its Kernel ran past the device's timeout (entry to exit %llu us)\n",
++						     job->seqno, job->file_priv->context_id,
++						     mul_u64_u32_div(job->stamps[5] -
++								     job->stamps[4],
++								     USEC_PER_SEC, hz));
++			else if (faulted)
++				dev_warn_ratelimited(core->dev,
++						     "Job seqno %llu of Context %u: its Kernel faulted\n",
++						     job->seqno, job->file_priv->context_id);
++			else
++				dev_warn_ratelimited(core->dev,
++						     "Job seqno %llu: firmware could not honour the entry\n",
++						     job->seqno);
+ 			dma_fence_set_error(job->done_fence, -EIO);
++		}
++
++		thames_context_count_job(core, job, faulted);
+ 
+ 		list_del_init(&job->node);
+ 		signalled = arch_timer_read_counter();
+@@ -183,6 +314,19 @@ void thames_job_complete(struct thames_core *core)
+ 		trace_thames_job_done(core, job, signalled);
+ 		thames_sched_job_put(job);
+ 	}
++
++	/*
++	 * The firmware's own fault moves neither the Fence nor the head: it
++	 * rings the doorbell and parks in IDLE.
++	 */
++	scoped_guard(mutex, &core->job_lock) {
++		job = list_first_entry_or_null(&core->submitted, struct thames_sched_job, node);
++		if (job && !thames_core_is_dead(core) && thames_job_read_fault(core, job, &record))
++			firmware_fault = record.kind == DRM_THAMES_FAULT_FIRMWARE;
++	}
++
++	if (firmware_fault)
++		drm_sched_fault(&core->sched);
  }
  
-+static void thames_gem_shmem_bo_free(struct drm_gem_object *obj)
-+{
-+	struct thames_gem_object *bo = to_thames_bo(obj);
-+
-+	drm_gem_free_mmap_offset(obj);
-+	drm_gem_shmem_free(&bo->shmem);
-+}
-+
- static const struct drm_gem_object_funcs thames_gem_funcs = {
- 	.free = thames_gem_bo_free,
-+	.close = thames_gem_close,
- 	.print_info = drm_gem_dma_object_print_info,
- 	.get_sg_table = drm_gem_dma_object_get_sg_table,
- 	.vmap = drm_gem_dma_object_vmap,
-@@ -503,3 +844,131 @@ static const struct drm_gem_object_funcs thames_gem_funcs = {
- 	.vm_ops = &drm_gem_dma_vm_ops,
- };
- 
-+static const struct drm_gem_object_funcs thames_gem_shmem_funcs = {
-+	.free = thames_gem_shmem_bo_free,
-+	.close = thames_gem_close,
-+	.print_info = drm_gem_shmem_object_print_info,
-+	.pin = drm_gem_shmem_object_pin,
-+	.unpin = drm_gem_shmem_object_unpin,
-+	.get_sg_table = drm_gem_shmem_object_get_sg_table,
-+	.vmap = drm_gem_shmem_object_vmap,
-+	.vunmap = drm_gem_shmem_object_vunmap,
-+	.mmap = drm_gem_shmem_object_mmap,
-+	.vm_ops = &drm_gem_shmem_vm_ops,
-+};
-+
-+int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file)
-+{
-+	struct drm_thames_bo_create *args = data;
-+	struct thames_gem_object *bo;
-+	struct drm_gem_dma_object *mem;
-+	int ret;
-+
-+	if (args->handle)
-+		return -EINVAL;
-+
-+	if (!args->size)
-+		return -EINVAL;
-+
-+	if (args->flags & ~(DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE |
-+			    DRM_THAMES_BO_CONTIGUOUS))
-+		return -EINVAL;
-+
-+	if (args->flags & DRM_THAMES_BO_CONTIGUOUS) {
-+		mem = drm_gem_dma_create(ddev, args->size);
-+		if (IS_ERR(mem)) {
-+			dev_err_ratelimited(ddev->dev,
-+					    "Failed to allocate a contiguous buffer of %llu bytes, the CMA pool may be too small (see the cma= kernel parameter)\n",
-+					    args->size);
-+			return PTR_ERR(mem);
-+		}
-+		bo = to_thames_bo(&mem->base);
-+	} else {
-+		bo = thames_gem_create_shmem(ddev, args->size);
-+		if (IS_ERR(bo))
-+			return PTR_ERR(bo);
-+	}
-+
-+	bo->flags = args->flags;
-+	/* Once it has a handle, another thread of the client can free it. */
-+	args->size = bo->base.base.size;
-+
-+	ret = drm_gem_handle_create(file, &bo->base.base, &args->handle);
-+	drm_gem_object_put(&bo->base.base);
-+	if (ret)
-+		dev_err(ddev->dev, "Failed to create gem handle: %d", ret);
-+
-+	return ret;
-+}
-+
-+static int thames_bind_exec_op(struct drm_file *file, const struct drm_thames_bind_op *op)
-+{
-+	struct thames_file_priv *priv = file->driver_priv;
-+	struct drm_gem_object *obj;
-+	int ret;
-+
-+	if (op->flags & ~DRM_THAMES_BIND_OP_UNBIND)
-+		return -EINVAL;
-+
-+	if ((op->flags & DRM_THAMES_BIND_OP_UNBIND) && op->dsp_va)
-+		return -EINVAL;
-+
-+	obj = drm_gem_object_lookup(file, op->handle);
-+	if (!obj)
-+		return -ENOENT;
-+
-+	if (op->flags & DRM_THAMES_BIND_OP_UNBIND)
-+		ret = thames_bo_unbind(priv, to_thames_bo(obj));
-+	else
-+		ret = thames_bo_bind(priv, to_thames_bo(obj), op->dsp_va);
-+
-+	drm_gem_object_put(obj);
-+
-+	return ret;
-+}
-+
-+int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file)
-+{
-+	struct drm_thames_bo_bind *args = data;
-+	struct drm_thames_bind_op *ops;
-+	int ret = 0;
-+	u32 i;
-+
-+	if (args->flags || args->pad)
-+		return -EINVAL;
-+
-+	ops = thames_get_uobj_array(&args->ops, sizeof(*ops), sizeof(*ops));
-+	if (IS_ERR(ops))
-+		return PTR_ERR(ops);
-+
-+	for (i = 0; i < args->ops.count; i++) {
-+		ret = thames_bind_exec_op(file, &ops[i]);
-+		if (ret) {
-+			args->ops.count = i;
-+			break;
-+		}
-+	}
-+
-+	kvfree(ops);
-+
-+	return ret;
-+}
-+
-+int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file)
-+{
-+	struct drm_thames_bo_mmap_offset *args = data;
-+	struct drm_gem_object *obj;
-+
-+	if (args->pad)
-+		return -EINVAL;
-+
-+	obj = drm_gem_object_lookup(file, args->handle);
-+	if (!obj)
-+		return -ENOENT;
-+
-+	args->offset = drm_vma_node_offset_addr(&obj->vma_node);
-+	drm_gem_object_put(obj);
-+
-+	return 0;
-+}
-+
-diff --git a/drivers/accel/thames/thames_gem.h b/drivers/accel/thames/thames_gem.h
-index dc4f6fd0d8af..eb58193644e5 100644
---- a/drivers/accel/thames/thames_gem.h
-+++ b/drivers/accel/thames/thames_gem.h
-@@ -12,6 +12,13 @@
- 
- #include "thames_abi.h"
- 
-+/*
-+ * Bindings start above the windows, which sit below 4 GiB because Kernels load
-+ * their addresses with 32-bit moves.
-+ */
-+#define THAMES_BIND_VA_START	SZ_4G
-+#define THAMES_BIND_VA_END	THAMES_USER_REGION_BASE
-+
- struct thames_core;
- struct thames_device;
- struct thames_file_priv;
-@@ -25,11 +32,21 @@ struct thames_gem_object {
- 		struct drm_gem_dma_object base;
- 		struct drm_gem_shmem_object shmem;
- 	};
-+
-+	struct list_head bindings;
-+
-+	u32 flags;
- };
- 
- 
- struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t size);
- 
-+int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file);
-+
-+int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file);
-+
-+int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file);
-+
- int thames_context_create(struct thames_file_priv *priv);
- 
- void thames_context_destroy(struct thames_file_priv *priv);
-@@ -37,6 +54,14 @@ void thames_context_rewrite_entries(struct thames_core *core);
- 
- void thames_context_va_fini(struct thames_file_priv *priv);
- 
-+void thames_context_add_job(struct thames_file_priv *priv);
-+void thames_context_remove_job(struct thames_file_priv *priv);
-+
-+struct thames_gem_object *thames_context_find_bo(struct thames_file_priv *priv, u64 start,
-+						 u64 end, u64 *offset);
-+
-+u64 thames_bo_dsp_va(struct thames_gem_object *bo, struct thames_file_priv *priv);
-+
- static inline struct thames_gem_object *to_thames_bo(struct drm_gem_object *obj)
+ static int thames_acquire_object_fences(struct drm_gem_object **bos, int bo_count,
+@@ -215,6 +359,12 @@ static void thames_attach_object_fences(struct drm_gem_object **bos, int bo_coun
+ /* Nothing here fails, so a submit call pushes every Job or none. */
+ static void thames_job_push(struct thames_sched_job *sched_job)
  {
- 	return container_of(obj, struct thames_gem_object, base.base);
++	struct thames_job *job = sched_job->job;
++
++	/* Before the push, so the submission's own record cannot be lost. */
++	scoped_guard(mutex, &job->lock)
++		job->fault_valid = false;
++
+ 	scoped_guard(mutex, &sched_job->tdev->sched_lock) {
+ 		drm_sched_job_arm(&sched_job->base);
+ 
+@@ -272,6 +422,12 @@ static struct dma_fence *thames_job_run(struct drm_sched_job *sched_job)
+ 	if (unlikely(job->base.s_fence->finished.error))
+ 		return NULL;
+ 
++	if (thames_core_is_dead(core))
++		return ERR_PTR(-ENODEV);
++
++	if (thames_context_banned(job->file_priv))
++		return ERR_PTR(-ECANCELED);
++
+ 	/* The done fence keeps the seqno of the Job's first run. */
+ 	job->seqno = ++core->emit_seqno;
+ 	if (!dma_fence_was_initialized(job->done_fence))
+@@ -287,6 +443,224 @@ static struct dma_fence *thames_job_run(struct drm_sched_job *sched_job)
+ 	return dma_fence_get(job->done_fence);
+ }
+ 
++void thames_job_release_held(struct thames_core *core)
++{
++	struct thames_sched_job *job, *tmp;
++	LIST_HEAD(held);
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_init(&core->held, &held);
++
++	list_for_each_entry_safe(job, tmp, &held, node) {
++		list_del_init(&job->node);
++		thames_sched_job_put(job);
++	}
++}
++
++/*
++ * Held, not freed: the system firmware may refuse the stop and the core run on.
++ */
++void thames_job_fail_submitted(struct thames_core *core)
++{
++	struct thames_sched_job *job;
++	LIST_HEAD(lost);
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_init(&core->submitted, &lost);
++
++	list_for_each_entry(job, &lost, node)
++		thames_job_fail_done_fence(job, -ENODEV);
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_tail_init(&lost, &core->held);
++}
++
++static void thames_job_recover(struct thames_core *core, struct drm_sched_job *sched_job,
++			       struct thames_sched_job *bad,
++			       const struct thames_fault_record *record)
++{
++	struct drm_gpu_scheduler *sched = &core->sched;
++	struct thames_sched_job *job;
++	struct drm_sched_job *s_job;
++	unsigned int resubmitted = 0;
++	LIST_HEAD(lost);
++	int err;
++
++	drm_sched_wqueue_stop(sched);
++
++	/* Failed before drm_sched_stop(), so the stop finds it complete. */
++	if (bad) {
++		scoped_guard(mutex, &core->job_lock)
++			list_del_init(&bad->node);
++
++		dev_warn(core->dev, "Job seqno %llu of Context %u: the firmware faulted\n",
++			 bad->seqno, bad->file_priv->context_id);
++		thames_job_set_fault(bad, record);
++		thames_context_count_job(core, bad, true);
++		dma_fence_set_error(bad->done_fence, -EIO);
++		dma_fence_signal(bad->done_fence);
++		thames_sched_job_put(bad);
++	} else {
++		dev_warn(core->dev, THAMES_CORE_FMT
++			 ": the firmware faulted with its Ring empty (IERR 0x%llx, NRP 0x%llx)\n",
++			 THAMES_CORE_ARG(core), record->registers[THAMES_FAULT_REG_IERR],
++			 record->registers[THAMES_FAULT_REG_NRP]);
++	}
++
++	drm_sched_stop(sched, sched_job);
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_init(&core->submitted, &lost);
++
++	/*
++	 * The Jobs on lost stay allocated until the reset has stopped the core,
++	 * which may still be running one of their Kernels.
++	 */
++	err = thames_core_reset(core);
++	if (err) {
++		thames_core_test_and_set_offline(core);
++		dev_crit(core->dev, THAMES_CORE_FMT
++			 " could not be reset (%d); it is offline until it is stopped and started again through remoteproc\n",
++			 THAMES_CORE_ARG(core), err);
++
++		list_for_each_entry(job, &lost, node)
++			thames_job_fail_done_fence(job, -ENODEV);
++
++		scoped_guard(mutex, &core->job_lock)
++			list_splice_tail_init(&lost, &core->held);
++
++		drm_sched_start(sched, -ENODEV);
++		return;
++	}
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_tail_init(&lost, &core->held);
++
++	thames_job_release_held(core);
++
++	drm_sched_for_each_pending_job(s_job, sched, NULL) {
++		struct dma_fence *fence = thames_job_run(s_job);
++
++		if (IS_ERR_OR_NULL(fence)) {
++			thames_job_fail_done_fence(to_thames_sched_job(s_job),
++						   fence ? PTR_ERR(fence) : -ECANCELED);
++			continue;
++		}
++
++		s_job->s_fence->parent = fence;
++		resubmitted++;
++	}
++
++	dev_info(core->dev, THAMES_CORE_FMT " restarted, %u Jobs resubmitted\n",
++		 THAMES_CORE_ARG(core), resubmitted);
++
++	drm_sched_start(sched, 0);
++}
++
++/*
++ * Only job_lock: the core's fence lock may be held by a completion thread that
++ * died.
++ */
++static bool thames_job_in_completion(struct thames_core *core, struct thames_sched_job *job)
++{
++	struct thames_sched_job *pending;
++
++	if (dma_fence_is_signaled(&job->base.s_fence->finished))
++		return false;
++
++	guard(mutex)(&core->job_lock);
++	list_for_each_entry(pending, &core->submitted, node) {
++		if (pending == job)
++			return false;
++	}
++
++	return true;
++}
++
++static enum drm_gpu_sched_stat thames_job_timedout(struct drm_sched_job *sched_job)
++{
++	struct thames_sched_job *job = to_thames_sched_job(sched_job);
++	struct thames_sched_job *pending, *oldest = NULL;
++	struct thames_core *core = container_of(sched_job->sched, struct thames_core, sched);
++	struct thames_fault_record record;
++	LIST_HEAD(dead_jobs);
++	bool found = false;
++
++	if (core->completion_stuck)
++		return DRM_GPU_SCHED_STAT_ENODEV;
++
++	if (thames_job_in_completion(core, job)) {
++		if (core->unfinished_seqno != job->seqno) {
++			core->unfinished_seqno = job->seqno;
++			return DRM_GPU_SCHED_STAT_NO_HANG;
++		}
++
++		core->completion_stuck = true;
++		thames_core_test_and_set_offline(core);
++		dev_crit(core->dev, "Job seqno %llu on " THAMES_CORE_FMT
++			 ": its completion never finished; taking the core offline, a reboot is needed to use it again\n",
++			 job->seqno, THAMES_CORE_ARG(core));
++		return DRM_GPU_SCHED_STAT_ENODEV;
++	}
++
++	thames_job_complete(core);
++
++	scoped_guard(mutex, &core->job_lock) {
++		oldest = list_first_entry_or_null(&core->submitted, struct thames_sched_job, node);
++		list_for_each_entry(pending, &core->submitted, node) {
++			if (pending == job) {
++				found = true;
++				break;
++			}
++		}
++	}
++
++	if (!found)
++		return DRM_GPU_SCHED_STAT_NO_HANG;
++
++	if (!thames_core_is_dead(core) && thames_job_read_fault(core, oldest, &record) &&
++	    record.kind == DRM_THAMES_FAULT_FIRMWARE) {
++		thames_job_recover(core, sched_job, oldest, &record);
++		return DRM_GPU_SCHED_STAT_RESET;
++	}
++
++	if (!thames_core_is_dead(core) && thames_job_read_empty_ring_fault(core, oldest, &record)) {
++		thames_job_recover(core, sched_job, NULL, &record);
++		return DRM_GPU_SCHED_STAT_RESET;
++	}
++
++	/*
++	 * Without a firmware fault the core may still be running the Kernel: it
++	 * is taken offline, never stopped.
++	 */
++	if (thames_core_test_and_set_offline(core))
++		dev_crit(core->dev, "Job seqno %llu timed out on " THAMES_CORE_FMT
++			 "; taking the core offline until it is stopped and started again through remoteproc\n",
++			 job->seqno, THAMES_CORE_ARG(core));
++
++	drm_sched_stop(&core->sched, sched_job);
++
++	/*
++	 * The core may still be running these Jobs' Kernels: core->held keeps
++	 * the reference thames_job_hw_submit() took on each, and with it the
++	 * Job's Context and buffers.
++	 */
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_init(&core->submitted, &dead_jobs);
++
++	list_for_each_entry(pending, &dead_jobs, node) {
++		dma_fence_set_error(pending->done_fence, -ENODEV);
++		dma_fence_signal(pending->done_fence);
++	}
++
++	scoped_guard(mutex, &core->job_lock)
++		list_splice_tail_init(&dead_jobs, &core->held);
++
++	drm_sched_start(&core->sched, -ENODEV);
++
++	return DRM_GPU_SCHED_STAT_RESET;
++}
++
+ /*
+  * A Job whose done fence was initialised and has not signalled is on a core's
+  * Ring, and its Kernel may still run, so the Job moves to core->held instead of
+@@ -308,6 +682,7 @@ static void thames_job_cancel(struct drm_sched_job *sched_job)
+ 
+ static const struct drm_sched_backend_ops thames_sched_ops = {
+ 	.run_job = thames_job_run,
++	.timedout_job = thames_job_timedout,
+ 	.free_job = thames_sched_job_free,
+ 	.cancel_job = thames_job_cancel,
+ };
+@@ -319,7 +694,8 @@ int thames_job_init(struct thames_core *core)
+ 		.ops = &thames_sched_ops,
+ 		.num_rqs = 1,
+ 		.credit_limit = THAMES_RING_DEPTH,
+-		.timeout = MAX_SCHEDULE_TIMEOUT,
++		.timeout = msecs_to_jiffies(THAMES_HOST_TIMEOUT_MS),
++		.timeout_wq = core->tdev->reset_wq,
+ 		.name = dev_name(core->dev),
+ 		.dev = core->dev,
+ 	};
+@@ -329,6 +705,9 @@ int thames_job_init(struct thames_core *core)
+ 
+ 	spin_lock_init(&core->fence_lock);
+ 	mutex_init(&core->job_lock);
++	atomic_set(&core->dead, 0);
++	core->unfinished_seqno = 0;
++	core->completion_stuck = false;
+ 
+ 	INIT_LIST_HEAD(&core->submitted);
+ 	INIT_LIST_HEAD(&core->held);
+@@ -418,6 +797,9 @@ int thames_job_suspend(struct thames_core *core)
+ 	cancel_delayed_work_sync(&sched->work_tdr);
+ 	drm_sched_wqueue_stop(sched);
+ 
++	if (thames_core_is_dead(core))
++		return 0;
++
+ 	scoped_guard(mutex, &core->job_lock)
+ 		pending = list_count_nodes(&core->submitted);
+ 	wait_ms = max_t(unsigned int, pending, 1) * THAMES_SUSPEND_TIMEOUT_MS;
+@@ -450,6 +832,40 @@ void thames_job_resume(struct thames_core *core)
+ 	drm_sched_wqueue_start(&core->sched);
+ }
+ 
++static bool thames_job_ring_drained(struct thames_core *core)
++{
++	thames_job_complete(core);
++
++	guard(mutex)(&core->job_lock);
++	return list_empty(&core->submitted);
++}
++
++void thames_job_drain(struct thames_core *core)
++{
++	struct drm_gpu_scheduler *sched = &core->sched;
++	size_t pending;
++	bool drained;
++
++	drm_sched_wqueue_stop(sched);
++	cancel_delayed_work_sync(&sched->work_tdr);
++	drm_sched_wqueue_stop(sched);
++
++	if (thames_core_is_dead(core))
++		return;
++
++	scoped_guard(mutex, &core->job_lock)
++		pending = list_count_nodes(&core->submitted);
++
++	if (!pending)
++		return;
++
++	read_poll_timeout(thames_job_ring_drained, drained, drained, USEC_PER_MSEC,
++			  pending * THAMES_SUSPEND_TIMEOUT_MS * USEC_PER_MSEC, false, core);
++
++	cancel_delayed_work_sync(&sched->work_tdr);
++	drm_sched_wqueue_stop(sched);
++}
++
+ int thames_job_open(struct thames_file_priv *thames_priv)
+ {
+ 	struct thames_device *tdev = thames_priv->tdev;
+@@ -768,6 +1184,7 @@ static void thames_submit_syncs_signal(struct thames_submit_syncs *syncs, struct
+ int thames_ioctl_job_submit(struct drm_device *dev, void *data, struct drm_file *file)
+ {
+ 	struct drm_thames_job_submit *args = data;
++	struct thames_file_priv *file_priv = file->driver_priv;
+ 	struct thames_submit_syncs syncs = {};
+ 	struct thames_submit_bos *bos = NULL;
+ 	struct ww_acquire_ctx acquire_ctx;
+@@ -789,6 +1206,13 @@ int thames_ioctl_job_submit(struct drm_device *dev, void *data, struct drm_file
+ 	if (IS_ERR(handles))
+ 		return PTR_ERR(handles);
+ 
++	if (thames_context_banned(file_priv)) {
++		dev_warn_ratelimited(dev->dev, "Context %u is banned; submission refused\n",
++				     file_priv->context_id);
++		ret = -ECANCELED;
++		goto out_free;
++	}
++
+ 	ret = thames_submit_syncs_get(file, &args->syncs, &syncs);
+ 	if (ret)
+ 		goto out_syncs;
+@@ -856,6 +1280,7 @@ int thames_ioctl_job_submit(struct drm_device *dev, void *data, struct drm_file
+ 	thames_submit_bos_put(bos);
+ out_syncs:
+ 	thames_submit_syncs_free(&syncs);
++out_free:
+ 	kvfree(handles);
+ 	return ret;
+ }
+@@ -879,3 +1304,30 @@ int thames_ioctl_job_destroy(struct drm_device *dev, void *data, struct drm_file
+ 	return 0;
+ }
+ 
++int thames_job_query_fault(struct thames_file_priv *file_priv, struct drm_thames_job_fault *fault)
++{
++	struct thames_job *job;
++	int ret = 0;
++
++	xa_lock(&file_priv->jobs);
++	job = xa_load(&file_priv->jobs, fault->job);
++	if (job)
++		kref_get(&job->refcount);
++	xa_unlock(&file_priv->jobs);
++
++	if (!job)
++		return -ENOENT;
++
++	scoped_guard(mutex, &job->lock) {
++		if (job->fault_valid) {
++			fault->kind = job->fault_kind;
++			memcpy(fault->registers, job->fault_registers, sizeof(fault->registers));
++		} else {
++			ret = -ENOENT;
++		}
++	}
++
++	thames_job_put(job);
++
++	return ret;
++}
+diff --git a/drivers/accel/thames/thames_job.h b/drivers/accel/thames/thames_job.h
+index ff8f785ad999..d5cf39051ba9 100644
+--- a/drivers/accel/thames/thames_job.h
++++ b/drivers/accel/thames/thames_job.h
+@@ -60,17 +60,25 @@ struct thames_job {
+ 
+ 	/* Protects fault_valid, fault_kind and fault_registers. */
+ 	struct mutex lock;
++
++	bool fault_valid;
++	u32 fault_kind;
++	u64 fault_registers[DRM_THAMES_FAULT_REGISTERS];
+ };
+ 
+ int thames_ioctl_job_create(struct drm_device *dev, void *data, struct drm_file *file);
+ int thames_ioctl_job_submit(struct drm_device *dev, void *data, struct drm_file *file);
+ int thames_ioctl_job_destroy(struct drm_device *dev, void *data, struct drm_file *file);
++int thames_job_query_fault(struct thames_file_priv *file_priv, struct drm_thames_job_fault *fault);
+ 
+ void thames_job_complete(struct thames_core *core);
++void thames_job_fail_submitted(struct thames_core *core);
++void thames_job_release_held(struct thames_core *core);
+ 
+ int thames_job_init(struct thames_core *core);
+ int thames_job_suspend(struct thames_core *core);
+ void thames_job_resume(struct thames_core *core);
++void thames_job_drain(struct thames_core *core);
+ void thames_job_fini(struct thames_core *core);
+ int thames_job_open(struct thames_file_priv *thames_priv);
+ void thames_job_close(struct thames_file_priv *thames_priv);
 diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
-index a8e24ce0bb87..c8b9779749fd 100644
+index 1a34955a5509..2c2d997415cd 100644
 --- a/include/uapi/drm/thames_accel.h
 +++ b/include/uapi/drm/thames_accel.h
-@@ -45,15 +45,117 @@ extern "C" {
-  * definitions instead.
-  */
- enum drm_thames_ioctl_id {
-+	/** @DRM_THAMES_BO_CREATE: Create a buffer object. */
-+	DRM_THAMES_BO_CREATE,
-+
-+	/**
-+	 * @DRM_THAMES_BO_MMAP_OFFSET: Get the file offset to pass to
-+	 * mmap to map a GEM object.
-+	 */
-+	DRM_THAMES_BO_MMAP_OFFSET,
-+
- 	/** @DRM_THAMES_DEV_QUERY: Query the device's capabilities. */
- 	DRM_THAMES_DEV_QUERY,
+@@ -258,6 +258,11 @@ enum drm_thames_dev_query_type {
+ 	/** @DRM_THAMES_DEV_QUERY_CAPS: The capability query, &drm_thames_caps. */
+ 	DRM_THAMES_DEV_QUERY_CAPS = 0,
  
 +	/**
-+	 * @DRM_THAMES_BO_BIND: Bind buffers into the file's Context at the
-+	 * addresses the client chooses, or unbind them.
++	 * @DRM_THAMES_DEV_QUERY_JOB_FAULT: The fault record of a failed Job,
++	 * &drm_thames_job_fault.
 +	 */
-+	DRM_THAMES_BO_BIND,
++	DRM_THAMES_DEV_QUERY_JOB_FAULT,
  };
  
  /**
-  * DOC: IOCTL arguments
-  */
+@@ -339,7 +344,12 @@ enum drm_thames_fault_kind {
  
-+/**
-+ * enum drm_thames_bo_flags - Buffer object flags, passed at creation time.
-+ *
-+ * A buffer with neither permission flag is user read-write and execute-never;
-+ * DRM_THAMES_BO_CONTIGUOUS chooses the backing, not the permissions.
-+ */
-+enum drm_thames_bo_flags {
-+	/**
-+	 * @DRM_THAMES_BO_READ_ONLY: Mapped user read-only in the Context.  For
-+	 * the params, the coefficients and the constants, so that a Kernel
-+	 * cannot alter the inputs of a Job's next run.
-+	 */
-+	DRM_THAMES_BO_READ_ONLY = 1 << 0,
-+
-+	/**
-+	 * @DRM_THAMES_BO_EXECUTABLE: Mapped user read-execute and not
-+	 * writable.  Required of a Job's program.
-+	 */
-+	DRM_THAMES_BO_EXECUTABLE = 1 << 1,
-+
-+	/**
-+	 * @DRM_THAMES_BO_CONTIGUOUS: Backed by one physically contiguous
-+	 * allocation, so that a transfer of a Job can name it.  For the buffers
-+	 * a DRU transfer reads or writes; any other buffer is backed page by
-+	 * page.  Its CPU mapping is write-combined, so reads through it are
-+	 * slow.
-+	 */
-+	DRM_THAMES_BO_CONTIGUOUS = 1 << 2,
-+};
-+
-+/**
-+ * struct drm_thames_bo_create - Arguments passed to DRM_IOCTL_THAMES_BO_CREATE.
-+ *
-+ * Returns a handle and no address; the buffer is bound in no Context until
-+ * DRM_IOCTL_THAMES_BO_BIND.
-+ */
-+struct drm_thames_bo_create {
-+	/**
-+	 * @size: Requested size for the object
-+	 *
-+	 * The (page-aligned) allocated size for the object will be returned.
-+	 */
-+	__u64 size;
-+
-+	/**
-+	 * @handle: MBZ on input; returns the object's handle, which is nonzero.
-+	 */
-+	__u32 handle;
-+
-+	/** @flags: Combination of &enum drm_thames_bo_flags. */
-+	__u32 flags;
-+};
-+
-+/**
-+ * struct drm_thames_bo_mmap_offset - Arguments passed to DRM_IOCTL_THAMES_BO_MMAP_OFFSET.
-+ */
-+struct drm_thames_bo_mmap_offset {
-+	/** @handle: Handle of the object we want an mmap offset for. */
-+	__u32 handle;
-+
-+	/** @pad: MBZ. */
-+	__u32 pad;
-+
-+	/** @offset: The fake offset to use for subsequent mmap calls. */
-+	__u64 offset;
-+};
-+
-+/**
-+ * struct drm_thames_obj_array - An array of versioned objects passed by pointer.
-+ *
-+ * The stride is the size of the object userspace was built against, so a
-+ * structure can grow at its end under a minor bump.  A stride smaller than
-+ * the kernel's size has the rest read as zero, down to the size the
-+ * structure had when it entered the uAPI; a smaller stride is refused with
-+ * -EINVAL.  A larger stride is accepted only if the bytes the kernel does
-+ * not know are zero, and refused with -E2BIG otherwise.
-+ */
-+struct drm_thames_obj_array {
-+	/** @stride: Size of one element in bytes. */
-+	__u32 stride;
-+
-+	/** @count: Number of elements. */
-+	__u32 count;
-+
-+	/** @array: User pointer to the first element. */
-+	__u64 array;
-+};
-+
- /**
-  * struct drm_thames_range - A range of the Context's address space.
-  */
-@@ -65,6 +167,79 @@ struct drm_thames_range {
- 	__u64 size;
- };
- 
-+/**
-+ * DOC: Bind operation flags
-+ *
-+ * - %DRM_THAMES_BIND_OP_UNBIND: Unbind the buffer from the Context instead
-+ *   of binding it; &drm_thames_bind_op.dsp_va must be 0.
-+ */
-+#define DRM_THAMES_BIND_OP_UNBIND	(1 << 0)
-+
-+/**
-+ * struct drm_thames_bind_op - One operation of DRM_IOCTL_THAMES_BO_BIND
-+ *
-+ * A bind maps the whole buffer at @dsp_va in every page table of the file's
-+ * Context, with the permissions of its creation flags; an unbind removes the
-+ * mapping.  A buffer is bound at most once in a Context, at one address, over
-+ * no range another buffer is bound in.  A buffer shared through a dma-buf may
-+ * be bound in each importing file's Context, each at its own address.
-+ *
-+ * Unbinding a buffer a submitted Job still reaches through the MMU is the
-+ * client's error: the mapping goes at once, and until the Job ends it may
-+ * fault in the client's own Context as on any other fault, or still reach the
-+ * buffer's pages, which the kernel driver keeps until no Job of the Context
-+ * can run.  A Job's transfers keep the buffers they reach, whether bound or
-+ * not, until the Job is destroyed.  Closing the file's last handle to a bound
-+ * buffer unbinds it.
-+ *
-+ * A bind fails with -EINVAL for a @dsp_va not page-aligned or a buffer not
-+ * wholly inside &drm_thames_caps.dsp_va_range, -EBUSY for a buffer already
-+ * bound in the Context and -ENOSPC for a range another buffer is bound in;
-+ * an unbind of a buffer not bound fails with -EINVAL, and a handle that
-+ * names no buffer with -ENOENT.
-+ */
-+struct drm_thames_bind_op {
-+	/** @handle: The buffer. */
-+	__u32 handle;
-+
-+	/**
-+	 * @flags: 0 to bind the buffer at @dsp_va,
-+	 * %DRM_THAMES_BIND_OP_UNBIND to unbind it.
-+	 */
-+	__u32 flags;
-+
-+	/**
-+	 * @dsp_va: Where the buffer is bound in the DSP's address space,
-+	 * page-aligned, the buffer wholly inside
-+	 * &drm_thames_caps.dsp_va_range; 0 for an unbind.
-+	 *
-+	 * The address the core's MMU translates through the Context's page
-+	 * table, the same on every core.  It is the number userspace embeds
-+	 * in params and Kernel code.  It is neither the bus address the page
-+	 * table entries hold nor the CPU address mmap returns.
-+	 */
-+	__u64 dsp_va;
-+};
-+
-+/**
-+ * struct drm_thames_bo_bind - Arguments passed to DRM_IOCTL_THAMES_BO_BIND
-+ *
-+ * The operations are applied in order and each is done when the call
-+ * returns.  The call stops at the first operation that fails and returns its
-+ * error; the operations before it hold, and @ops.count is set to their
-+ * number.
-+ */
-+struct drm_thames_bo_bind {
-+	/** @flags: MBZ. */
-+	__u32 flags;
-+
-+	/** @pad: MBZ. */
-+	__u32 pad;
-+
-+	/** @ops: Array of &struct drm_thames_bind_op, applied in order. */
-+	struct drm_thames_obj_array ops;
-+};
-+
- /**
-  * enum drm_thames_dev_query_type - Query type
-  *
-@@ -113,9 +288,16 @@ struct drm_thames_caps {
- 	/** @pad: Zero. */
- 	__u32 pad;
- 
-+	/**
-+	 * @dsp_va_range: The span of the Context's address space the client
-+	 * binds its buffers in with DRM_IOCTL_THAMES_BO_BIND.  @user_region is
-+	 * above it.
-+	 */
-+	struct drm_thames_range dsp_va_range;
-+
  	/**
- 	 * @user_region: Where the kernel driver maps the Context's user stack
--	 * and save area.
-+	 * and save area, outside @dsp_va_range.
+ 	 * @DRM_THAMES_FAULT_FIRMWARE: The firmware took an exception in
+-	 * supervisor mode while running this Job.  The core was reset.
++	 * supervisor mode while running this Job.  The kernel driver resets the
++	 * core and runs the other Jobs that were on its Ring again, on the same
++	 * fences.  Such a Job may have started before the reset, so its Kernel
++	 * may run twice, the second time from its start: a Kernel that reads
++	 * what it wrote in place must not rely on a single run.  When the reset
++	 * fails, the core goes offline and those Jobs fail with -ENODEV.
  	 */
- 	struct drm_thames_range user_region;
- };
-@@ -156,8 +338,14 @@ struct drm_thames_dev_query {
- 			   struct drm_thames_ ## __type)
+ 	DRM_THAMES_FAULT_FIRMWARE,
  
- enum {
-+	DRM_IOCTL_THAMES_BO_CREATE =
-+		DRM_IOCTL_THAMES(WR, BO_CREATE, bo_create),
-+	DRM_IOCTL_THAMES_BO_MMAP_OFFSET =
-+		DRM_IOCTL_THAMES(WR, BO_MMAP_OFFSET, bo_mmap_offset),
- 	DRM_IOCTL_THAMES_DEV_QUERY =
- 		DRM_IOCTL_THAMES(WR, DEV_QUERY, dev_query),
-+	DRM_IOCTL_THAMES_BO_BIND =
-+		DRM_IOCTL_THAMES(WR, BO_BIND, bo_bind),
+@@ -353,6 +363,93 @@ enum drm_thames_fault_kind {
+ 	DRM_THAMES_FAULT_TIMEOUT,
  };
  
- #if defined(__cplusplus)
++/**
++ * enum drm_thames_fault_register - Index into &drm_thames_job_fault.registers
++ *
++ * The control registers the fault handler saves, by the names SPRUIP0 gives
++ * them.  A register another core generation reports is appended here and at the
++ * end of &drm_thames_job_fault.registers, which the query's size convention
++ * lets grow; a register the firmware did not save reads 0.
++ */
++enum drm_thames_fault_register {
++	/** @DRM_THAMES_REG_IERR: Internal exception report register. */
++	DRM_THAMES_REG_IERR = 0,
++
++	/** @DRM_THAMES_REG_IEAR: Internal exception address register. */
++	DRM_THAMES_REG_IEAR,
++
++	/** @DRM_THAMES_REG_IESR: Internal exception status register. */
++	DRM_THAMES_REG_IESR,
++
++	/** @DRM_THAMES_REG_NRP: The return pointer saved at the exception, the faulting PC. */
++	DRM_THAMES_REG_NRP,
++
++	/** @DRM_THAMES_REG_NTSR: The task state register saved at the exception. */
++	DRM_THAMES_REG_NTSR,
++
++	/**
++	 * @DRM_THAMES_REG_SE0_FAR: Streaming engine 0's fault address register:
++	 * the virtual address of the earliest fault on stream 0, 128-byte
++	 * aligned; 0 when no stream has faulted since one last closed, or the
++	 * engine could not capture the address.
++	 */
++	DRM_THAMES_REG_SE0_FAR,
++
++	/**
++	 * @DRM_THAMES_REG_SE0_FSR: Streaming engine 0's fault status register:
++	 * bit 12 ERROR and a 12-bit syndrome below it, SPRUIP0 figures 3-139 to
++	 * 3-144.
++	 */
++	DRM_THAMES_REG_SE0_FSR,
++
++	/**
++	 * @DRM_THAMES_REG_SE1_FAR: Streaming engine 1's fault address register:
++	 * the virtual address of the earliest fault on stream 1, 128-byte
++	 * aligned; 0 when no stream has faulted since one last closed, or the
++	 * engine could not capture the address.
++	 */
++	DRM_THAMES_REG_SE1_FAR,
++
++	/**
++	 * @DRM_THAMES_REG_SE1_FSR: Streaming engine 1's fault status register:
++	 * bit 12 ERROR and a 12-bit syndrome below it, SPRUIP0 figures 3-139 to
++	 * 3-144.
++	 */
++	DRM_THAMES_REG_SE1_FSR,
++};
++
++#define DRM_THAMES_FAULT_REGISTERS	9
++
++/**
++ * struct drm_thames_job_fault - Argument of DRM_THAMES_DEV_QUERY_JOB_FAULT
++ *
++ * The fault the device reported for the Job's last failed submission, with
++ * the saved registers raw, for userspace to decode.  Every kind counts
++ * towards the Context's ban.  The record is cleared whenever the Job is
++ * submitted, a refused submit call not counting, and set when a submission
++ * of it fails with a fault.  The query returns -ENOENT while the record is
++ * clear or when @job names no Job, and -EINVAL when
++ * &drm_thames_dev_query.size does not cover @job.  A client that submits a
++ * Job again before its last submission completed may read the earlier
++ * one's record.
++ */
++struct drm_thames_job_fault {
++	/** @job: Handle of the Job, input. */
++	__u32 job;
++
++	/** @kind: One of &enum drm_thames_fault_kind. */
++	__u32 kind;
++
++	/**
++	 * @registers: The saved control registers, indexed by
++	 * &enum drm_thames_fault_register.  For a timeout only NRP, NTSR and the
++	 * four stream registers, the Kernel's PC and TSR and the streams' state
++	 * when the timer interrupted it; every register is 0 when the timeout
++	 * is transfers that did not drain after the Kernel returned.
++	 */
++	__u64 registers[DRM_THAMES_FAULT_REGISTERS];
++};
++
+ /**
+  * struct drm_thames_dev_query - Arguments passed to DRM_IOCTL_THAMES_DEV_QUERY
+  */
 
 -- 
 2.54.0
