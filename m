@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952223;
-	b=RsESzaHXOxa4OtjKFmcyMPmBPgMFBjOzCBhvUjPYX1fGrtLkaZHkp9a8ckH7bzt0FNNi
-	 /0+kqf9RcLrsVGe/SQ+lc+gsROUMwrRGTbsr0Iuwt+4hj+QSoGlUCGSap6TbNmTcWmpUJ
-	 pLQdHTurGil+5BfIt+4BbmybdI8Mb2sAzRqIwQyCMR3aeR2xr1vC6pxCd84+s/fGjSqiX
-	 B0O1PtJNUhOhoJ2o1EUF2F44FzZll3psiWYnfX4MlZj0aBUxqCXGyvucJHEfe4xnPVtXd
-	 8Rahwtr3SqkLJvYGHtWTcWLJr00h9OgBOwkomzT5LSNNUPrBPO+YiQCkgR/enG3eTyA==
+	t=1795952227;
+	b=SUd7nMBQfpnfuggpMcSM81I5R3xTYLdgx7rhWhIer1umdWsQFUaxO9CEsPjpqKEfDHxt
+	 Tn7Xe/T0USdyR7xV0KvjoIKJv22uVsFpxuRzaEjOH0wjOzgWYQmEQVH/859aBDj7R5QEW
+	 WkQgFIpZ5OWZ8FyvF00MSjUjignxahEM5G7fmfq5zWCRH+iL+u8h4SaJ6CMLsZWXqlRzI
+	 OZlhk/H+QDQ3osk7RgmrJ/JFAK6Gz8vUatW7BZBZG8qJUBrkrp/ubzrzAstqiPiM+zWVA
+	 BCjSk6bLqoeFvJKnnYHw7rTC8JL60snH1fxfel0CA9vJJddF1hTSC7dC9zHwWAChjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=aF+Pv47A/OetdNAJbT7KzFEfJ0Kw1hFbNrAGaO2kH3o=;
-	b=UMpP88DlV4/6qN5XE5QwBThIr9UG1ndGlsrHlIruWVzFf0i3Lb21O03FONtMhnck8gUA
-	 RkPHlKwq723gW6UqnZe0uTRuwcdt+iP50LNhEqfjUnI5x/XXjjD04Eq3g8356yzSIhJ5h
-	 hgbDsUxSie6KZ1bcxtlC6Qm7wBiUGivY5rCfcJTzYP2EwgQ4azgg20bHDgpXfP3BHeCEa
-	 819JnZoRCP3GKLNue/hFvNuwpy8tKAO1f3cdaeXqHaIo45204dye1gt9D8Ty53IyTx40B
-	 jBG23fGpQhgvwc4PIY/nugAafP2UsCYUrguIf+UHg05cQ3IgLxCjfT+4vR8X79c3MJg==
+	bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
+	b=5FCM7Zaw6Xc9SZ9OoMFDhHHHI2PJydHOomupIT+3q2ag8QXlSBWHPFs9kVxW6JKIGZWJ
+	 sLjlAACuljqPpMH15FxqoYBCbqwUuEG0uWHL2cVNzoDWemMywI0cBSgs4PfqFVq03HYty
+	 VK/RhbxvR4nSfz0WH3RzosNNVKkPn3h7AicfRf8RiCFfO7kyfzEEsSt4dy0SKnHfldV52
+	 I2LjVuP2VSpKgmoZxZ8dedpy6GQEjN4kfsfqP0Qzds9xsTa5NsF0g3j+IEuGMbmdiqjis
+	 kYfZpCXcxClVb87V2yjheTRvw33DDRc2UqdjQ1G8ccMJKauN1RRU3EpZF51dSqTL2WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tBqXujLN;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BEE606A32D
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16BEE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651CE606A6BB
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 11:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 651CE606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tBqXujLN
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39018655e9.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5611054f8f.3
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 03:37:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952221; x=1796557021; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952225; x=1796557025; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aF+Pv47A/OetdNAJbT7KzFEfJ0Kw1hFbNrAGaO2kH3o=;
-        b=tBqXujLN5IgsnoMGvTEcZWystbD2AF3bL8wlBlyWukEqHlRhPZ7mkocsgSbkAzd7VD
-         BUfojY//sFqWT0TfKXWKSFFC9+DHWVLW+LeYPuNWCE6hD7UscdB/0r0pD5kAkXWxI9A2
-         1Y5EwS96ST9fIyai5TAhPyiVlkqG5k71dGTxHIrFe9HYirGPww+V4PUaBflf0oDngdaE
-         OThajX+JYiVXbNEz8eIJnAS5h5bcl25i1WiXePnO6GdIu1a1diLQEVgHM7KokgXsE54o
-         6KH9wYyUuh1ugxlEbko3fJCKr5cQlP4V8L27b3R/Uy06Y22lqhiVTYwKghilZQ7v3CGD
-         bw0g==
+        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
+        b=oQWwVT9u/vd2Jt0yu4xUxUEdFZw5wL8QBg/G2yxHCayWuY2QnSgq8j75VYfGwNM950
+         zN8BoQLPIRjcLIpdSCLzfANWoiQI+0MWnqjsmRRdiXIUEGAfrzctAEJ9qDIC0s4pC7Tz
+         ZiVjMY5nYi0r2ZRCDlMMe9S7WhHWfQ8RnAxiFPOB8gVUPoODIaeRA1J8S2VqAD7Hmmyd
+         Bm+hmfCiTLbEUUcvnywLDJwbz4FIWQmE33oKQDIl0N8sbgsA7+mfD5utWV1HfI8LlXUV
+         xlzRieZMsaTh+VFWxECpCfr0IRUY64qIw18aZ1GjxT3CZ2/axJwTWrS6SKO3uD3wT16c
+         cgDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952221; x=1796557021;
+        d=1e100.net; s=20260707; t=1795952225; x=1796557025;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aF+Pv47A/OetdNAJbT7KzFEfJ0Kw1hFbNrAGaO2kH3o=;
-        b=qWpBuDvAZkG+ykxHVAJDtzTH197TlWSE4EbGNiGTJ5dykAkuq+zgIjNJ1J50eFXeL8
-         3L7kD8TgU1xgB1Y2hEZrkkb8HBUuF1NfZFV8z/UeYatuzfaeYAnL90XhuLCKoDrYExlV
-         l1AY6d+aGehNcvgATncemcmvFGx5f3oJtKcKXxxxg8oMf84X+RKuOkK1uomkoykyM3gF
-         RKizs62IDQ0xXmB1Bcq0pCR5k46EH9uXBDJibRXX+0oaoHxTBmdJUIbdkVWcRETMto9i
-         ySr8976Ihe1X+cOGQJlWyluiVC2wKo0sPpm6E2LWXqisAhmi2YaEBT5zLvWSheosQLui
-         vttA==
-X-Forwarded-Encrypted: i=1; AL+hErHAbhGqZPE6JpS9IF7AKeg64lDjM+n9mfzi7+rhFpXNMn3UePyirzd60v52jv0QollYXwWXFZviw0Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z924ZP7K4p7Q9KTBzgclst9SvqIpP2K4UhfKhXNzrKnY71X8pv5
-	D485dmHzuySXgju1MBUMLnYX8ubZPHopxdvLLK/KRgx4K6lNZXmUnTdKKFPYsgWlcWQ=
-X-Gm-Gg: AZFdTZdPurolbaIXD7E8vSh+a6TmGbqOWnk7vmnYM04VUEeniqhznbTqto803I0D/Jk
-	Gj+5ayLajMvjrnlu9IaMrKKtVCwmVLTBHkWqsVBoxU3T/SYfXswGJ5VSokaXopw3f5cCHgFTHy6
-	gBLL4oFb02PmOP+jT0BhgEIVoCpcEHzM52EbzvrBcHvLmOqszmsw7S1BvDOQAS09onx4ThhkVeq
-	zvl2m3xThtKXyaoI1QMknfPZt+k2/mHWLNyVV6uz06L+LD892RcgP5DYbXpOTl5NgODOnu/fWwb
-	lEpX+L1ip5p+woMGdH1ijWBCo31UsQHg9x0BV4dwLDvRVZ1odkMrB14uJtft7p8zTQFcuHMdoGI
-	+2To/iXewyYnKUeee1A6nkE66qaNWWe6sD3jWgf0Jgun/i/BuHUA2Evd80cqj/E+7ffpPN6knaH
-	7/ErvauORNZxsmcv0PkJa7QSTjjH5LGRNEMB6djhpKk9ojoTTGnt6ctLYhOZHvUiM2mUdsxp/u7
-	lovD+DnF+TgM2KxWTwrq6PxnqIZepKHCznr5cyiSwCwerTCEWgerrVjVDxgN7+QEwLrkV5jo3oV
-	TNsUBlEsbav04HrdCVeC2wztdUbcrfVH7F6ufLNxB42tKV7d5yOSf82lAtR3/INCPiZEvpbBaEa
-	zAJrcsWTPldIVqBlUdAXsBsZa7EM9k+RQVN58hdCVMUYK2wX7XA==
-X-Received: by 2002:a05:600c:6744:b0:4bb:afae:150d with SMTP id 5b1f17b1804b1-4bbafae24acmr202647815e9.33.1795952221531;
-        Sun, 29 Nov 2026 03:37:01 -0800 (PST)
+        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
+        b=uMbuMf7NyQZ2MUw84KWWZW4zDk/Qg41UIu5IqjTfrxxVYVRI37jkKZ1p+/twN8Q/X4
+         MFIPX/JB0xELGPfECqT1sPL7yZiVFW/CpjfNCXsKrW+TqY3yeP+tdkH8Xn88bt1mo58B
+         aQzotaM76zZnrjUQ5Aq0kbAUItT5IDm2d6QZEy4ZqTCvA7Yl6oXOxkIPhoB/9HqQXBa0
+         vVKj9kRbMgHePCi26yDC5HdX5rGdGigXGaqGowGAqcjg+yfDWvjrQ+I6cW/8BbNt0O+y
+         RkI4UtjHtaR74ZWvjiXFGT0nG8o2ymqXpdXm9kOoycRseFSdoPs2jAofZEu80aRUAgZD
+         YN9w==
+X-Forwarded-Encrypted: i=1; AL+hErHgUcwPgBa3RDgieyflANcOzNZAHxcaj/97THA51tgl+ELtAIU7QdFT8sgfyOmpC7gmjh3vZpuOeZE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aDJLpEoItigVLldgVT8kD/xVObuRSYLVUfTUkjouXkoe5aBn3
+	N2MDEuHdTXoedR9dprmm9ClR0c16dVyWF7RC8kIlX4YYM2WYxGIK9FhCk36RVhaUILE=
+X-Gm-Gg: AZFdTZfTBMPuXgLGnKNT+YUEetTcfIg0VdMll21nPrGbRFbiE8oXmEpFG0ZJ+a4nYl2
+	Okac+XRqBdkcU+O9NRT5eFNx4nPLh9+YIFOGgmbnaXdwkodx3RnN6kM5HEUoGxTrxrB5XS4+lie
+	uiz/HsSxDbW+dwsiEmWg1I0s4BO1Sfd1OvZgUCzR2ol3BzcMh0X6RmyNlnNMmBSxrvU3KhzyDwK
+	W6a1SHCPgIGBCmPnA7uQSDZ0poLfK87TLujXA1hTq5EmH7IL1egQKfqywfQgvTuu8NOGJA3sdLM
+	IYuIXvi2ot05MltfVMx7dPdb/a6fzstP2t+yX4vU+BGzzj97H27Ax1w3mFiP3k0ELDxrwSVhUU7
+	FgefqI4o3VgnntYIJe2mKyWTy2NA+eWhKERDo/727uAwaNHeIMg4XYqagreKh9yY5yUtooA8f5R
+	nbvdc00dv31thyee3JXoy+2ojevh/VlJ2SGdOF7XRIJWNj2sMWHaUwyqXsaKTy7F/wGJVTpm0dT
+	+Z1CNmjys730uQxKeJ4Pkmv/MOw4A/1Vu9v25AizDuJuNoPytYepeV8zGjp7C59TyXuwjIPB8Hc
+	uE3VfwkwfjykVjoJMc2Y8sY/FhK4ngjcJP1qHZoggJM5nJUuFbL5we1zl0nEcFERWKy+r+JSKhV
+	Pj5DxNVsRqsT11vs5jrc5Gr9FWX8m1WyMvg3j2fbGXEaxq/QgcJGdZNQN46evE/b4KJA4w9Q=
+X-Received: by 2002:a05:6000:454f:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4abb225e981mr40476629f8f.25.1795952224709;
+        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:01 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:35 +0100
-Subject: [PATCH v4 02/14] dt-bindings: remoteproc: k3-dsp: Allow a second
- sub-mailbox
+Date: Sun, 29 Nov 2026 12:35:36 +0100
+Subject: [PATCH v4 03/14] accel/thames: Add header with IPC definitions
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-2-003b1e3365bf@tomeuvizoso.net>
+Message-Id: <20261129-thames-v4-3-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -126,49 +125,286 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Allow specifying a second sub-mailbox that could be used by the firmware
-in addition to the first one, which is taken by remoteproc.
+This header defines constants and structs used by both the kernel driver
+and the firmware for communication.
 
-This is required by firmware that doesn't use rpmsg for their
-communication with the Linux kernel.
+It is versioned following Sound Open Firmware's conventions with some
+measures to avoid having to increase the major (incompatible) version.
+
+An identical copy is in the firmware's code.
+
+Every structure is laid out on 128-byte lines, the coherence line of
+the C7x, with the words the host writes and the words the firmware
+writes on different lines. The Ring has 64 entries and a fault record
+per entry; the Context table has 64 entries, the ASID width the
+firmware reports permitting. The Kernels' stack and save area sit at a
+fixed address in every Context, above 1 TiB, so the firmware's user-mode
+entry needs no per-Context setup. The host writes a random challenge
+into the Ring and the firmware echoes it in the handshake, which tells
+this boot's handshake from one an earlier firmware left in the memory.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
 v4:
-- List the two sub-mailboxes as items with a description each,
-  minItems 1 (Krzysztof Kozlowski).
+- Drop the L2 size from the handshake.
+- Describe the transfer table's layout and the Ring's stamps in full.
 
 v3:
-- Initial version
+- Initial version.
 ---
- .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml      | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/accel/thames/thames_abi.h | 242 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 242 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-index 278b88b7f906..61aa27a6bdb8 100644
---- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-+++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-@@ -51,10 +51,14 @@ properties:
- 
-   mboxes:
-     description: |
--      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
--      communication with the remote processor. This property should match
--      with the sub-mailbox node used in the firmware image.
--    maxItems: 1
-+      OMAP Mailbox specifiers denoting the sub-mailboxes to be used for
-+      communication with the remote processor. These should match the
-+      sub-mailbox nodes used in the firmware image.
-+    minItems: 1
-+    items:
-+      - description: sub-mailbox used by the remoteproc core
-+      - description: sub-mailbox used by firmware that communicates with the
-+          host by other means than RPMsg
- 
-   memory-region:
-     minItems: 2
+diff --git a/drivers/accel/thames/thames_abi.h b/drivers/accel/thames/thames_abi.h
+new file mode 100644
+index 000000000000..18eccf53b7d1
+--- /dev/null
++++ b/drivers/accel/thames/thames_abi.h
+@@ -0,0 +1,242 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++/* Copyright (C) 2026 Texas Instruments Incorporated - https://www.ti.com/ */
++#ifndef __THAMES_ABI_H__
++#define __THAMES_ABI_H__
++
++/* Shared with the firmware, whose copy is byte-equal. */
++#ifdef __KERNEL__
++#include <linux/types.h>
++#include <linux/stddef.h>
++#include <linux/build_bug.h>
++#else
++#include <stdint.h>
++#include <stddef.h>
++typedef uint8_t __u8;
++typedef uint16_t __u16;
++typedef uint32_t __u32;
++typedef uint64_t __u64;
++#endif
++
++#ifndef THAMES_ABI_ASSERT
++#ifdef __KERNEL__
++#define THAMES_ABI_ASSERT(expr, msg) static_assert(expr, msg)
++#else
++#define THAMES_ABI_ASSERT(expr, msg) _Static_assert(expr, msg)
++#endif
++#endif
++
++/*
++ * The kernel driver refuses a firmware whose major differs; a newer minor on
++ * either side is accepted.  A field appended under a minor reads zero from an
++ * older firmware, which means "not reported".
++ */
++#define THAMES_ABI_MAJOR	1
++#define THAMES_ABI_MINOR	0
++#define THAMES_ABI_PATCH	0
++
++#define THAMES_ABI_VERSION \
++	((THAMES_ABI_MAJOR << 24) | (THAMES_ABI_MINOR << 12) | THAMES_ABI_PATCH)
++
++#define THAMES_ABI_VERSION_MAJOR(version)	(((version) >> 24) & 0xff)
++#define THAMES_ABI_VERSION_MINOR(version)	(((version) >> 12) & 0xfff)
++#define THAMES_ABI_VERSION_PATCH(version)	((version) & 0xfff)
++
++/*
++ * No coherence line holds both a field the kernel driver writes and one the
++ * firmware writes.
++ */
++#define THAMES_ABI_LINE_SIZE	128
++
++#define THAMES_RING_DEPTH	64
++#define THAMES_MAX_CONTEXTS	64
++
++#define THAMES_USER_REGION_BASE		0x10000000000ull
++#define THAMES_USER_REGION_SIZE		0x200000ull
++/*
++ * The save area sits on an 8 KiB boundary: TCSP keeps a nesting count in bits
++ * 16:13 and reserves bits 12:0 (SPRUIP0 3.7.49.2, Table 3-76).
++ */
++#define THAMES_USER_SAVE_AREA_BASE	(THAMES_USER_REGION_BASE + 0x2000ull)
++#define THAMES_USER_SAVE_AREA_SIZE	0x2000ull
++#define THAMES_USER_STACK_BASE		(THAMES_USER_REGION_BASE + 0x5000ull)
++#define THAMES_USER_STACK_SIZE		0x1000ull
++
++/*
++ * The uAPI's fault kinds, register indexes and hardware IDs, for the firmware,
++ * which cannot include the uAPI header.
++ */
++#define THAMES_FAULT_KIND_KERNEL	1u
++#define THAMES_FAULT_KIND_FIRMWARE	2u
++#define THAMES_FAULT_KIND_TIMEOUT	3u
++
++#define THAMES_FAULT_REG_IERR		0
++#define THAMES_FAULT_REG_IEAR		1
++#define THAMES_FAULT_REG_IESR		2
++#define THAMES_FAULT_REG_NRP		3
++#define THAMES_FAULT_REG_NTSR		4
++#define THAMES_FAULT_REG_SE0_FAR	5
++#define THAMES_FAULT_REG_SE0_FSR	6
++#define THAMES_FAULT_REG_SE1_FAR	7
++#define THAMES_FAULT_REG_SE1_FSR	8
++#define THAMES_FAULT_REGISTERS		9
++
++#define THAMES_HW_J722S_C7524		1u
++
++/*
++ * Written by the firmware at boot.  Its loop then copies the Ring's challenge
++ * into challenge_echo, which tells this boot's handshake from one an earlier
++ * firmware left in the IPC memory.
++ *
++ * @ipc_address: the address the firmware was linked for.
++ * @dru_kernel_channel_first: the first of the dru_channel_count channels a
++ *	Job's transfers name, all on one page of the DRU's real-time registers;
++ *	the firmware's own channels are on another.
++ */
++struct thames_handshake {
++	__u32 abi_version;
++	__u32 pad0;
++	__u64 ipc_address;
++	__u32 dru_channel_count;
++	__u32 dru_queue_depth;
++	__u32 asid_bits;
++	__u32 hardware_id;
++	__u32 dru_channel_stride;
++	__u32 dru_kernel_channel_first;
++	__u32 timestamp_hz;
++	__u32 pad1;
++	__u64 challenge_echo;
++	__u64 dru_capabilities;
++	__u32 transfer_table_pool_size;
++	__u8 reserved[2 * THAMES_ABI_LINE_SIZE - 68];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_handshake) == 2 * THAMES_ABI_LINE_SIZE,
++		  "handshake must be two coherence lines");
++
++/*
++ * The firmware invalidates the core's TLB before a Job whose entry's
++ * mapping_generation differs from the one it last honoured.  The page tables
++ * take io-pgtable-arm's attribute indexes for ARM_64_LPAE_S1: 0 non-cacheable,
++ * 1 cacheable, 2 device.
++ */
++struct thames_context_entry {
++	__u64 page_table_base;
++	__u64 mapping_generation;
++	__u32 asid;
++	__u8 reserved[THAMES_ABI_LINE_SIZE - 20];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_context_entry) == THAMES_ABI_LINE_SIZE,
++		  "context entry must be one coherence line");
++
++/*
++ * SPRUIL1D 10.4.3.3; physical addresses: the DRU does not translate through
++ * the core's MMU.
++ */
++struct thames_dru_record {
++	__u32 words[16];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_dru_record) == 64, "a DRU record is 64 bytes");
++
++/*
++ * A transfer table holds transfer_count DRU records, then one byte per transfer
++ * naming its channel, padded to 8 bytes, then one __u16 per group giving the
++ * number of transfers in it, the groups in table order.  A table takes whole
++ * coherence lines.
++ */
++#define THAMES_TRANSFER_TABLE_CHANNELS_OFFSET(transfer_count)	((transfer_count) * 64u)
++#define THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) \
++	((transfer_count) * 64u + (((transfer_count) + 7u) & ~7u))
++#define THAMES_TRANSFER_TABLE_SIZE(transfer_count, group_count) \
++	((THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) + (group_count) * 2u + \
++	  THAMES_ABI_LINE_SIZE - 1u) & ~(THAMES_ABI_LINE_SIZE - 1u))
++
++/*
++ * @context_serial: a change makes the firmware clear what the last Context left
++ *	in the core.
++ * @timeout_ms: 0 is no device timeout.
++ */
++struct thames_ring_host {
++	__u32 context_id;
++	__u32 transfer_count;
++	__u64 seqno;
++	__u64 program_dsp_va;
++	__u64 params_dsp_va;
++	__u64 context_serial;
++	__u32 transfer_table_offset;
++	__u32 transfer_group_count;
++	__u32 timeout_ms;
++	__u8 reserved[THAMES_ABI_LINE_SIZE - 52];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_ring_host) == THAMES_ABI_LINE_SIZE,
++		  "ring host half must be one coherence line");
++
++/*
++ * Stamps in ticks of the handshake's timestamp_hz.  kernel_entry_stamp and
++ * kernel_exit_stamp are zero when no Kernel ran, and kernel_exit_stamp is set
++ * also when the Kernel faulted or timed out.  For an entry the firmware
++ * refuses, run_start_stamp and run_end_stamp equal doorbell_seen_stamp.
++ */
++struct thames_ring_fw {
++	__u64 doorbell_seen_stamp;
++	__u64 run_start_stamp;
++	__u64 run_end_stamp;
++	__u64 fence_value;
++	__u64 kernel_entry_stamp;
++	__u64 kernel_exit_stamp;
++	__u8 reserved[THAMES_ABI_LINE_SIZE - 48];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_ring_fw) == THAMES_ABI_LINE_SIZE,
++		  "ring firmware half must be one coherence line");
++
++struct thames_ring_entry {
++	struct thames_ring_host host;
++	struct thames_ring_fw fw;
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_ring_entry) ==
++		  sizeof(struct thames_ring_host) + THAMES_ABI_LINE_SIZE, "");
++
++struct thames_ring {
++	__u32 tail;
++	__u32 pad;
++	__u64 challenge;
++	__u8 tail_pad[THAMES_ABI_LINE_SIZE - 16];
++	__u32 head;
++	__u8 head_pad[THAMES_ABI_LINE_SIZE - sizeof(__u32)];
++	struct thames_ring_entry entries[THAMES_RING_DEPTH];
++};
++
++struct thames_fence {
++	__u64 seqno;
++	__u8 reserved[THAMES_ABI_LINE_SIZE - 8];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_fence) == THAMES_ABI_LINE_SIZE,
++		  "fence must be one coherence line");
++
++/* The fence_value of a failed or refused Job; the Fence still advances past it. */
++#define THAMES_FENCE_ERROR	(~(__u64)0)
++
++/* @seqno tells a record from one an earlier Job left in the same Ring slot. */
++struct thames_fault_record {
++	__u32 kind;
++	__u32 pad;
++	__u64 seqno;
++	__u64 registers[THAMES_FAULT_REGISTERS];
++	__u8 reserved[THAMES_ABI_LINE_SIZE - 88];
++};
++THAMES_ABI_ASSERT(sizeof(struct thames_fault_record) == THAMES_ABI_LINE_SIZE,
++		  "fault record must be one coherence line");
++
++/*
++ * The handshake's transfer_table_pool_size bytes follow the fixed part.  The
++ * IPC memory is mapped in no Context, so a Kernel cannot change a transfer
++ * record after the kernel driver checked it.
++ */
++struct thames_ipc {
++	struct thames_handshake handshake;
++	struct thames_context_entry context_table[THAMES_MAX_CONTEXTS];
++	struct thames_ring ring;
++	struct thames_fence fence;
++	struct thames_fault_record fault_records[THAMES_RING_DEPTH];
++	__u8 transfer_table_pool[];
++};
++
++#endif /* __THAMES_ABI_H__ */
 
 -- 
 2.54.0
