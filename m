@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977325;
-	b=0FwqWPnaIM6SzLLxRCJavxox1qEznAn0+2cbfOwyQ37W0Q/mUbXxOX31EuT1R0nbFUrZ
-	 fWZ1DcUGsZ7dx9KDPDOPoLL2Rh/d9sEQsAePOtnwFMzANbL5rOeQcCEp9+5DqAgX6b4pS
-	 7SuImjO20sJ/5eDu4V+QXpJHL/cT8GT0KBF8UIK88x/yUtL+21G4zkxM7KiRxUq+geAvZ
-	 bw0vj0KPMm7cz17bd8EQs2aR4qxkQvdgAa2ha19dVx/ZDlbsbYUb9SCYgYd0pDHKNq9EG
-	 F6CCeSgqAUYaybOHYRXWdejPcnWa+MQGqTmPpV1h505ZxJoXpHXArB+bnPs5+nGK0Mw==
+	t=1795977717;
+	b=JV6wdSBPSreDV+wqkfbA6o3Ar85YhZKpw269VU93dxsRxH+BkvkCvQd5Iglh1e4Ov+pR
+	 mXum38AMsUSX/si9EVwnQPYky5cYsCzpw4v0nSuArYiwNCpCNzSwPd9ZaQIfx8wPyojZO
+	 pTjKbncSuD58Mi3EErWwkFchv41CKH2gKbOGdSlhWtQImtDzdxTll+L0D6EsnRRLUxuGE
+	 ud0D9moVSbcGvO1tl8q0aqUb3H2zkNNnCSDlrEC1cxs1hx8h3ttfh9mEGI9UhjoAQBkHC
+	 4JNHSW1jEDWj2ncgWqe+1HYVDeD26vm7fAR1GnpLmAPBudDgd/7yOJ7F/tIafvRhq7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977325;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dpjNhBbOeeMIRA0yJlCg88Aml+TpmebJNWqt85PYkgM=;
-	b=BGRBFLx4bJf54YUK0m/a2dEUNb4kDjLDHNHbSVAWP1AzjXeVDN4skHCrdh8UKpQVcUcx
-	 FJxvEaw/tOHUswvJIGjszWk2vwNJZw7oi7TbJrY+3gAz7mmiZsBx6QCJmPvf4aOehwlOs
-	 zse/9VJ/JoY4cN0CNvjBL4+PpFvhVlocw07DfsWV64F9SWdvV0rjfuiLgNos3vZZgxjgV
-	 fnn8JU4ThbMSYNolF/W+vAwQM+eHUagy4hnMTpts83s0VBtFhlCmJHR8Ktlv/qSQohOCX
-	 3/MLeC1b/mVBN4n1P6Hg4jqaxgZcn1fQt/P5jnu5Gn2oEKYcFjAVoxPTqiWa3Yw/WhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977717;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+	b=3HICAXXVCOP6sm4BXp1IRnoR0nCwB7lyCa1n8m8vqxev7XGKZF0X4f0VOTMiw//IiEg5
+	 5A2xuhckF+7x7HoDkLbpSgtKDxjH+JfDMWatV2ah7lQPWVRN5W4w9Ce2CrDm0974B85gd
+	 dNw632oy4LuewC/YNgopfIc6S0V1mifmFUVYaDbscBSS3HpFSlIXtMmquGcgWeA0a7CbO
+	 MZh6YKQbMsC966S3IzNB3OMWvrFK9pm5WcCsq2ncLFk5rnkGUyoVs6BjiQPwYKUaHHj8v
+	 Zw9SSzVIMtDD9RlW3uqepbxJy3daop+DAOWtp04VsHEYgmsv1tdVfo8cMz/dt4Y0Yvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=KYXkqlkp;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxHRvtWQ;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA57E606A323;
-	Sun, 29 Nov 2026 18:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA57E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04485606A6A0
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:41:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04485606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=KYXkqlkp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxHRvtWQ
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862b76e3c8cso4256828a34.1
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 10:41:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977324; x=1827513324;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=dpjNhBbOeeMIRA0yJlCg88Aml+TpmebJNWqt85PYkgM=;
-  b=KYXkqlkp7TRgOZgbxyJhR3eGoewpXf8HDLQI9jgNIYv3tA4sd8IbLJI6
-   lzeqqCrxxjeR6ob2Q9jCwmcBio40E6O5XdWGmnbw+CUOoPENThUnclLzc
-   O1tqDFYgP7XaOYwrCEJ6NbEtVPIoYeqJEwbl/qn7Gkt8Hw7Lo/gKrTvy5
-   ADdzOp3ylP7/Gb9OGJg5aUDmU7NQ3h6hefgcNjM6ms4bspflRazoocMCp
-   X1C/Kp0SkM1rPwL4A4Q3d7ZQD63RD4CD7AkVA8n41LQHtAQWu3MPSGMj0
-   m6icqV5MaWtr8VWzmf5QhKUPyAralM9AihdXErDTxqH3JV9tvkP9nWRxc
-   w==;
-X-CSE-ConnectionGUID: m8ZhxS0IREK2NkUqrT4GIA==
-X-CSE-MsgGUID: NZ1+B8klRxWTADYEVux+pQ==
-X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="34940370"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:35:24 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:21481]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
- id 37d03722-cac0-4b5a-baa1-861995f49e2b; Sun, 29 Nov 2026 18:35:24 +0000 (UTC)
-X-Farcaster-Flow-ID: 37d03722-cac0-4b5a-baa1-861995f49e2b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:35:23 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:35:20 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 23/23] nitro_enclaves: Time the wait for the device to turn off by the clock
-Date: Sun, 29 Nov 2026 18:21:52 +0000
-Message-ID: <33be2afe4194ec3006c927fe46e4eaac7348a07e.1795965039.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1794820000.git.graf@amazon.com>
-References: <cover.1794820000.git.graf@amazon.com>
+        d=gmail.com; s=20260707; t=1795977707; x=1796582507; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+        b=wxHRvtWQHS1S8VJvsk0v3nd8Eb6WSTRrXDVrYxczYvsMmSQvo4+dIilP1s0E+weHHN
+         C0U1aCFAgVxtNWpNvbyrBVvU0ndQ2/H1Zm7PG9NesAa0GUB7v62Ypu964XEeFXH2NP7k
+         ffeEtGkOv8OwiSjWml/UbAkjQ1mOI6u/jJBhPEwflyZdfZJGXxgCx8pWWuYqj0jbIT3w
+         G4gwOhwRWfZJqKe31VKMODMb1LwhLwzHwaV6ncXdsBaaVmajlrQ8uIM+5603BdqyqKRG
+         WFDhM+bH/S5MPaushw20iwapX5Exq00Y8iaXv55dHSPsM87/7jJWSNIDmufG/C+03K0f
+         MCeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795977707; x=1796582507;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+        b=XdMmJoWnfyzGedOlUqu/VFZzwwS3B3l2oFSAYcqvWs6sDi2lQDwXV+C5jl73Y/Xgmk
+         2ek8ADvZ0n7CXqzNB/MkKnFJMlfH/Z9Dx5BUDpOWhRBTasPSUr3ZcqL8NhsMclfnkSLL
+         BeWssfLxFrGYkFszkbkOSaFth/n8pG0+gadZ511/WswvMFm8Ogmad9W3RGQUQCX0Y66q
+         vB2QyV+Vyxt43uGzELYRXFbeeOsz2nF9IsmB0sV2ZrVA+UqLEtdnoYP1YV0BtH+zdvdl
+         QciVdoSPymL5UHvlxdpKjbqrijMeJ9xf3ilwHVNa3VycmTyR3XueVHCZv9VunA7e4+Lb
+         NBpg==
+X-Forwarded-Encrypted: i=1; AL+hErGoEUhdxJYiz56/M5ATJrhgBYUMXCdT1ySzKM4394+2bb6ZoEcoDEJmgQeRAx/RkPxblnEPhki+AQU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/B+im59bOMz3KEnLao1eOyrVqBwF10K1u+IaqlkJZbC8lJWWTd
+	zVp/52xeeIiNQhlGOyMgzWi4JRLv3bHU+ElwP4Hd5AY+0mdUG/Ygxwj3
+X-Gm-Gg: AZFdTZe8nxjYJ7zhDG+C83AibcoHX9/e0q62yuZyjNFfMti4jK/XVr9P/kyz2It2VaI
+	011jQK8jBqC9u8DTMFw6jOtv7GFrnq2rJtEa6ofF/+jS46fjWUkMB7gnuXUpeS/AWLo3DmSEG0P
+	gQaWkRy9JwaU90NeOJFOZm78CkJ7Nwqgzylf4pBfRnSsXcoii8BwuSlulKf6Ep+AVWDDCHIjd7E
+	+/oOkjYQDBdgE+o6E02mWyPEBSKPsPvJP3fbBk4/U1FGmljyeAiOWHit+kY0o3zGk280klbyCk7
+	G/D8RDnr03HHyOBNa38q+EPqAmEv3uPfB8hu/lDrGBmkZyLh+kpXRhwItnZVihwqiKkjtoyhoYT
+	+ut9c60Ctm11LtNIM2XAwRQMzgNrQl6UsdL8tdgiXTLBddS/RIODaAyG6PXUbkL574N4xpldehW
+	kKtb1xYTsOIQQY90xw2PQWc/qRuEeEKXuhgJOl6wAVxspPTdOeUOA2TKS9wxHc0ar5fwB7oC3+O
+	IlrfjRC0dApPgxmcXHZO6afRKCWXFjOOgFnCibmFjIw/6guKUpSBkowKcN1aPA1g7VMo5fwLOWH
+	lG4uP0FARuhTko2YWiJVZzb+N3x2LVn3c2VLUkcLR3G3CbbrcMV6tVDgks2ACAbSCv6Tw4/icja
+	VRdUE2PH6Spw=
+X-Received: by 2002:a05:6808:6d92:b0:574:93c0:5aea with SMTP id 5614622812f47-57a0c6c050dmr28385344b6e.63.1795977706843;
+        Sun, 29 Nov 2026 10:41:46 -0800 (PST)
+Received: from localhost.localdomain ([72.12.197.23])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35e5ab03sm22929710b6e.16.2026.11.29.10.41.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 10:41:46 -0800 (PST)
+From: Aditya Tipre <tipreaditya@gmail.com>
+To: louis.chauvet@bootlin.com
+Cc: dri-devel@lists.freedesktop.org,
+	hamohammed.sa@gmail.com,
+	simona@ffwll.ch,
+	melissa.srw@gmail.com,
+	oaroraetimis@gmail.com,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tipreaditya@gmail.com
+Subject: [PATCH RESEND] drm/vkms: Keep composition enabled for concurrent users
+Date: Sun, 29 Nov 2026 13:41:41 -0500
+Message-ID: <20261129184141.14809-1-tipreaditya@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261025194727.89093-1-tipreaditya@gmail.com>
+References: <20261025194727.89093-1-tipreaditya@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,77 +106,272 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Unbind, shutdown and the next probe give the nitro_enclaves device
-NE_DEFAULT_TIMEOUT_MSECS, 120 s, to turn off. The device turns off only
-once it has stopped every enclave and scrubbed its memory, which can
-take as long as a single ENCLAVE_STOP. ne_pci_dev_disable() also counts
-the wait in 10 ms steps of msleep_interruptible(). At HZ=100 each step
-sleeps two jiffies, so the wait takes 240 s, and with a signal pending
-it does not sleep at all.
+From: atipre <tipreaditya@gmail.com>
 
-Allow the device NE_FREE_TIMEOUT_MSECS, 10 minutes, as for ENCLAVE_STOP,
-and poll the register with readx_poll_timeout(), which keeps a ktime
-deadline.
+CRC capture and writeback share composer_enabled. Cleaning up a writeback
+clears this flag even when CRC capture is still active. The composer then
+stops producing CRC samples while the CRC data file remains open. Cleanup
+of a prepared but uncommitted writeback can also disable composition for
+another user.
 
-Kiro, an AI coding assistant, found this while timing an unbind on
-hardware.
+Replace the shared boolean with a user count protected by the output lock.
+Hold one vblank reference for the combined lifetime of all composer users,
+refunding redundant references when concurrent first users race. Track
+whether each writeback job acquired a composer reference so its cleanup
+only releases a reference it owns. Propagate CRC acquisition errors and
+signal a failed writeback's own fence before cleaning up the unqueued job.
+Read the user count under the output lock in the vblank callback and remove
+the resolved documentation TODO.
 
-Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
-Signed-off-by: Alexander Graf <graf@amazon.com>
+A local IGT kms_writeback@writeback-preserves-crc regression times out
+reading CRCs on the unmodified kernel and passes with this change on ARM64
+QEMU with one and two CPUs. All four existing applicable writeback subtests
+also pass; two unsupported XRGB2101010 subtests skip on both kernels.
+
+Fixes: dbd9d80c1b2e ("drm/vkms: Add support for writeback")
+Signed-off-by: atipre <tipreaditya@gmail.com>
 ---
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+Resending the October 25 submission; no changes to the code or commit
+message.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index cd8e934e968c3..edc72d4f623e5 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -9,6 +9,7 @@
+Retested on November 29 against mainline
+ca20d5a011d35fc25e328fe31ac47f7aae557c5a (7.4-rc4), using the
+posted IGT v4 series based on c9e2cc3119d9. Fresh baseline and patched
+ARM64 kernels used the same configuration, with lockdep and atomic-sleep
+checks enabled. With one and two CPUs in QEMU/HVF:
+- The standalone regression times out reading CRCs on baseline and passes
+  with the fix.
+- The full writeback suite reproduces the same distinction; all four
+  existing applicable subtests pass on both kernels. The two unsupported
+  XRGB2101010 subtests skip on both.
+- No kernel WARN, Oops, panic, or hung-task diagnostics were detected.
+
+Both normal kernel builds and a focused W=1 VKMS build pass without
+compiler warnings. An initial full-tree W=1 attempt stopped on existing
+ARM64 syscall-table override-init diagnostics before applying the patch.
+
+Original submission:
+https://lore.kernel.org/dri-devel/20261025194727.89093-1-tipreaditya@gmail.com/
+
+The accompanying IGT regression is now available as v4:
+https://lore.kernel.org/dri-devel/20261129180700.89278-1-tipreaditya@gmail.com/
+
+There is also an overlapping composer-user series:
+https://lore.kernel.org/dri-devel/20261119-composer-v4-0-5973fc9296ee@gmail.com/
+Please advise which implementation should move forward and how best to
+coordinate.
+
+ Documentation/gpu/vkms.rst            |  5 ---
+ drivers/gpu/drm/vkms/vkms_composer.c  | 47 ++++++++++++++++++++++-----
+ drivers/gpu/drm/vkms/vkms_crtc.c      |  5 +--
+ drivers/gpu/drm/vkms/vkms_drv.h       |  9 ++---
+ drivers/gpu/drm/vkms/vkms_writeback.c | 21 ++++++++++--
+ 5 files changed, 64 insertions(+), 23 deletions(-)
+
+diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
+index 1e79e62a6bc4..fe7dc8def44a 100644
+--- a/Documentation/gpu/vkms.rst
++++ b/Documentation/gpu/vkms.rst
+@@ -246,11 +246,6 @@ module through configfs. Use/Test-cases:
+ Writeback support
+ -----------------
  
- #include <linux/delay.h>
- #include <linux/device.h>
-+#include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -550,8 +551,7 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- {
- 	u8 dev_disable_reply = 0;
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
--	const unsigned int sleep_time = 10; /* 10 ms */
--	unsigned int sleep_time_count = 0;
-+	int rc;
- 
- 	iowrite8(NE_ENABLE_OFF, ne_pci_dev->iomem_base + NE_ENABLE);
- 
-@@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- 	 * state is not immediately set to disabled and going through a
- 	 * transitory state of disabling.
- 	 */
--	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
--		dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--		if (dev_disable_reply == NE_ENABLE_OFF)
--			return;
+-- The writeback and CRC capture operations share the use of composer_enabled
+-  boolean to ensure vblanks. Probably, when these operations work together,
+-  composer_enabled needs to refcounting the composer state to proper work.
+-  [Good to get started]
 -
--		msleep_interruptible(sleep_time);
--		sleep_time_count += sleep_time;
--	}
--
--	dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--	if (dev_disable_reply != NE_ENABLE_OFF)
-+	rc = readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
-+				dev_disable_reply,
-+				dev_disable_reply == NE_ENABLE_OFF,
-+				10 * USEC_PER_MSEC,
-+				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
-+	if (rc < 0)
- 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
+ - Add support for cloned writeback outputs and related test cases using a
+   cloned output in the IGT kms_writeback.
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
+index 0fc915a954ba..5860e86e66b6 100644
+--- a/drivers/gpu/drm/vkms/vkms_composer.c
++++ b/drivers/gpu/drm/vkms/vkms_composer.c
+@@ -711,19 +711,44 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *src_name,
+ 	return 0;
  }
  
+-void vkms_set_composer(struct vkms_output *out, bool enabled)
++int vkms_composer_get(struct vkms_output *out)
+ {
+-	bool old_enabled;
++	bool already_enabled;
++	int ret;
+ 
+-	if (enabled)
+-		drm_crtc_vblank_get(&out->crtc);
++	spin_lock_irq(&out->lock);
++	if (out->composer_users) {
++		out->composer_users++;
++		spin_unlock_irq(&out->lock);
++		return 0;
++	}
++	spin_unlock_irq(&out->lock);
++
++	ret = drm_crtc_vblank_get(&out->crtc);
++	if (ret)
++		return ret;
+ 
+ 	spin_lock_irq(&out->lock);
+-	old_enabled = out->composer_enabled;
+-	out->composer_enabled = enabled;
++	already_enabled = out->composer_users != 0;
++	out->composer_users++;
+ 	spin_unlock_irq(&out->lock);
+ 
+-	if (old_enabled)
++	/* Another user may have enabled composition while we got vblank. */
++	if (already_enabled)
++		drm_crtc_vblank_put(&out->crtc);
++
++	return 0;
++}
++
++void vkms_composer_put(struct vkms_output *out)
++{
++	bool last_user;
++
++	spin_lock_irq(&out->lock);
++	last_user = --out->composer_users == 0;
++	spin_unlock_irq(&out->lock);
++
++	if (last_user)
+ 		drm_crtc_vblank_put(&out->crtc);
+ }
+ 
+@@ -734,8 +759,12 @@ int vkms_set_crc_source(struct drm_crtc *crtc, const char *src_name)
+ 	int ret = 0;
+ 
+ 	ret = vkms_crc_parse_source(src_name, &enabled);
++	if (ret)
++		return ret;
+ 
+-	vkms_set_composer(out, enabled);
++	if (enabled)
++		return vkms_composer_get(out);
+ 
+-	return ret;
++	vkms_composer_put(out);
++	return 0;
+ }
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index fe17f49305a9..69ec6b14a864 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -17,7 +17,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
+ {
+ 	struct vkms_output *output = drm_crtc_to_vkms_output(crtc);
+ 	struct vkms_crtc_state *state;
+-	bool ret, fence_cookie;
++	bool ret, fence_cookie, composer_enabled;
+ 
+ 	fence_cookie = dma_fence_begin_signalling();
+ 
+@@ -27,9 +27,10 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
+ 		DRM_ERROR("vkms failure on handling vblank");
+ 
+ 	state = output->composer_state;
++	composer_enabled = output->composer_users != 0;
+ 	spin_unlock(&output->lock);
+ 
+-	if (state && output->composer_enabled) {
++	if (state && composer_enabled) {
+ 		u64 frame = drm_crtc_accurate_vblank_count(crtc);
+ 
+ 		/* update frame_start only if a queued vkms_composer_worker()
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
+index 381483aa4fb0..4919d8036668 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.h
++++ b/drivers/gpu/drm/vkms/vkms_drv.h
+@@ -89,6 +89,7 @@ struct vkms_writeback_job {
+ 	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
+ 	struct vkms_frame_info wb_frame_info;
+ 	pixel_write_t pixel_write;
++	bool composer_ref;
+ };
+ 
+ /**
+@@ -210,8 +211,7 @@ struct vkms_crtc_state {
+  *	       vblank timestamps
+  * @composer_workq: Ordered workqueue for @composer_state.composer_work.
+  * @lock: Lock used to protect concurrent access to the composer
+- * @composer_enabled: Protected by @lock, true when the VKMS composer is active (crc needed or
+- *		      writeback)
++ * @composer_users: Protected by @lock, number of CRC capture and writeback users
+  * @composer_state: Protected by @lock, current state of this VKMS output
+  * @composer_lock: Lock used internally to protect @composer_state members
+  */
+@@ -222,7 +222,7 @@ struct vkms_output {
+ 	struct workqueue_struct *composer_workq;
+ 	spinlock_t lock;
+ 
+-	bool composer_enabled;
++	unsigned int composer_users;
+ 	struct vkms_crtc_state *composer_state;
+ 
+ 	spinlock_t composer_lock;
+@@ -317,7 +317,8 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *source_name,
+ 
+ /* Composer Support */
+ void vkms_composer_worker(struct work_struct *work);
+-void vkms_set_composer(struct vkms_output *out, bool enabled);
++int vkms_composer_get(struct vkms_output *out);
++void vkms_composer_put(struct vkms_output *out);
+ void vkms_writeback_row(struct vkms_writeback_job *wb, const struct line_buffer *src_buffer, int y);
+ 
+ /* Writeback */
+diff --git a/drivers/gpu/drm/vkms/vkms_writeback.c b/drivers/gpu/drm/vkms/vkms_writeback.c
+index ecf29a2c0c8e..584a71862aaf 100644
+--- a/drivers/gpu/drm/vkms/vkms_writeback.c
++++ b/drivers/gpu/drm/vkms/vkms_writeback.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ 
++#include <linux/dma-fence.h>
+ #include <linux/iosys-map.h>
+ 
+ #include <drm/drm_atomic.h>
+@@ -118,7 +119,9 @@ static void vkms_wb_cleanup_job(struct drm_writeback_connector *connector,
+ 
+ 	drm_framebuffer_put(vkmsjob->wb_frame_info.fb);
+ 
+-	vkms_set_composer(vkms_output, false);
++	/* Prepared jobs can be cleaned up without ever being committed. */
++	if (vkmsjob->composer_ref)
++		vkms_composer_put(vkms_output);
+ 	kfree(vkmsjob);
+ }
+ 
+@@ -137,13 +140,25 @@ static void vkms_wb_atomic_commit(struct drm_connector *conn,
+ 	struct vkms_writeback_job *active_wb;
+ 	struct vkms_frame_info *wb_frame_info;
+ 	u32 wb_format = fb->format->format;
++	int ret;
+ 
+ 	if (!conn_state)
+ 		return;
+ 
+-	vkms_set_composer(output, true);
+-
+ 	active_wb = conn_state->writeback_job->priv;
++	ret = vkms_composer_get(output);
++	if (ret) {
++		struct drm_writeback_job *job = conn_state->writeback_job;
++
++		conn_state->writeback_job = NULL;
++		if (job->out_fence) {
++			dma_fence_set_error(job->out_fence, ret);
++			dma_fence_signal(job->out_fence);
++		}
++		drm_writeback_cleanup_job(job);
++		return;
++	}
++	active_wb->composer_ref = true;
+ 	wb_frame_info = &active_wb->wb_frame_info;
+ 
+ 	spin_lock_irq(&output->composer_lock);
 -- 
-2.47.1
+2.50.1 (Apple Git-155)
 
