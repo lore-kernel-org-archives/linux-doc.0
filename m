@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940445;
-	b=dHtWd9FiIKG97qMnlMosLCjJk5tf2QgKCnoXDaJGNkCYi5yZmnSTwlDQcto+Carua1hq
-	 SIvIQuyBh+6oYS7nvZJRHd3/SX+DErpSB4TTJxPJcN3sq6R0oIjTwEVy7rUZpCeAQD0CI
-	 NukqSffFiEm22OPPUN+PwNhcFODEBpcd5Mnu55z3xRXA+19H61fNaIhDKXtJBgkVAmxjT
-	 RmxNZV49DIHX5xlmyyFxQaXlrv4wPpwOUctbmAj8UciaLKsOI4+3e/xa/hnaMITQmOIKc
-	 0JPmUT1KlAXs8tWELO/l0Gu3tbA+ZW7pMbwTI5/8aDGF+frdCk/VBio7cFVvcmld7Jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940445;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=cHojPb8UUJUC4ajGmMqtqKB5iVuWqvS6DCfGjbztIds=;
-	b=ZCxGjCFtBT46Nk3hv6D4V5tZp4FEF/3PqbPlz7lpeu497hPWQK+sicwUbQVBQ34yNHts
-	 aEd62F8x7MFNEcaI7ANaVsy4cVk/e/l5ncJQapTz6C4ehyvs9vUy7lym8zRchvf2BWCpN
-	 IHuM/UWB46+1mfUyHfKhNjBn90o5WBcgEPLjzrlzSq7AwKeJZvo3T8UB2NzPh4gUJyxFV
-	 Leg3B5pQ8yljxsFoUoFqsgeoxGaO2HR09ZZ7L0ghNXMghR27aR4bmSGyXbQIgcCjMvW3Z
-	 63c0xpqr3dQliNJbk/XG6dPit/hPwswbFUTvuxSEY6H0XIaVv1iXzfgWWNqjgBeSlSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VAkh+Sz6;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795942164;
+	b=A1VYTpjthoumtZlQvpDGT7/FjfUezEZBNcLUWjSejeeVWusZ2LbAMo5pQ8rdKA/swlwB
+	 RBMEhuPq61olyvqp4RGeVu3R/YgvQLyxXccV5wOV+1OW+PMFPJfes/ou21zGthQAWTr+3
+	 HUJlG4zlo5SS3J9imQQ5wUtvg3n8BClZLynTpCZVBRI3EBCpqDX3hP7N4Er1K5S2YokxF
+	 Ly0Mqc1GyFBEKt+6dV0jIM3+AnPT/3AML7m5VG9sEpeQ84UwzRsQBJQXAOaStd2KcfNpd
+	 YZEPO8OeUoS54jF7XmutyXeKWHZvD/H9egqwvUldwT8G8a8YdRMwFB50DfOJNfQx/5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+	b=L/f2y/xqSC333ML1gUz9PVhkbynHNUM3Op5oe1SqXrr3oFhgK4d2gEqCprVPgXC2KcK2
+	 hR/VmiC2U2KPAnQUGrh2UFUudmICw8SrZzCWkKezgyo/3rIdMjog/IO+ucL+6p8TxTuli
+	 rua+sc8cuO4hD+MaHnLM6sdlk4haso6E/PYy0F2slilAkmSzIsMV4CfscH7/a1QG3G/Ty
+	 dId1XrYnFwdGBi07F+pUvGEZLMkEsdiREbhH1jULldou/s4lVdbmt2TZCSbt8oXA5KuIM
+	 cmPI0KqJRFaHNblqgTh8aPxRLsSYf51CHzQJ+BmKBMP1UB7znJIFxX1s6nuigX3I+2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Lyd/Cpwh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CA3606A31C
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 08:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CA3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F64606A32A
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F64606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VAkh+Sz6
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so6178426a91.3
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 00:20:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795940444; x=1796545244;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:dkim-signature
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cHojPb8UUJUC4ajGmMqtqKB5iVuWqvS6DCfGjbztIds=;
-        b=OvyHe/ne5mpZJYUklvmdcIyWP2vUtupv28eoBV2WI7f2xeTfKXyPG8L9cokhx45O9f
-         XI3h+EsgB5MKoakEzP40gHyaCwNEUND2QuIhgekkh7/JgFVywxabsgCdric8JfBJTvBW
-         xduWOIn2jpKCyMyVDbCl09iIdWabrz2rJBLhJ6/gLzdP1bpS1XjDnOlSPgdT8NDbYtgs
-         pOeJRk0UnFe42NrdUE7pbbhdm6kmYap4k6i6MOF8nn7S6yLpSIzEZ4ZO422x+dzN0JQH
-         yM/pDZ3zQax9HjXgtTkgF1MQDm91xBkhZ895UP9YIlCvS7UTfe6rsZeNramqEu/vlT91
-         E95A==
-X-Forwarded-Encrypted: i=1; AL+hErGkEQogJmYi+cYpz8jMbT1138FFUAr6PRrK1E8B6CxfTnXNnWtol/1p0tDLMJkVNshNZvV7qWpUyNE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q4VRR7J/3nv6UIDBhUmE2jRxYKiMpNZbW/4V+TJUKyhijFglC
-	FW9audpHZuG1JbkkPjf5aYjnq/ooSd/9Un/0SkAc5LDAlqG/Wx4WTifKbufg+3Pja0W0x2j6CIp
-	k5OP9fEBtV3BoBhT+ThO6Dl5ykYKqBfuVjOf8ObexBpv4neXJwXH2fORKgvq0KB5MG6v7HCgIB9
-	LJBB17Y8z/oksGG8rTn0ldfIqoqg6hg9olAAqtEcO+EplcRyf+QNV1RAff5NZEjdhDhbMLerqII
-	ZlGpjf2ybNO816pwg==
-X-Gm-Gg: AZFdTZdzE/RnS1Z639rhH3QTgL8pcHTrjdAfr7gKArbajc3RlPN/Xb1b8pG7u6jFFEe
-	ovgyWLYE2razuXgZZMBXQOTNLZSLBcHKrrCYk/egeCzo9TWJnKpYUKbZSDV4HCiEfs85fqW14nW
-	XwcoqNXYESnbo1AZsM+fxYG4P1D8c0Od7HEb24cp9uXdudpYg8Up1Nc83lAUVqCI0ZkBNdP1qmn
-	HBmoKV7YQ3Fkxg3mGZXzla77nlyOXEdr5qFrsDoHx/aSw197r7UIyZP/BzOuOoClKjs8rMDRKzE
-	NHnHRQuX+sToZAIW4Dzvv8jS8puPrR1ePpXPk/PUgD7oleirrIu+ChLERtmc3uz2h9xMrOT95/K
-	ToeccamRWrwzt/K5fNasVv5U4Dk4S8O0LxsOUExKNxUeEErOOhBEubx8RPfPiroCr2Og9qq3GHH
-	hT1HZqt1TJd4+IKQG3PWXgej9sKZGr8uUO9ItNJDSB
-X-Received: by 2002:a17:90b:2f8c:b0:3b0:b556:ba9b with SMTP id 98e67ed59e1d1-3b41c9b227fmr27782774a91.23.1795940443603;
-        Sun, 29 Nov 2026 00:20:43 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ac86baasm19186241a91.1.2026.11.29.00.20.43
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 00:20:43 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b930598cf0so17740293b3a.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 00:20:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Lyd/Cpwh
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9496577d4c4so1082519485a.1
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jkHUIwXyoKaSobAY87JoBamPM/5aAVcfU+sBggQRTAgFxwzFE3/9I6VFHGKY3K9ZmB
+         6LbJI2Df9lccPpiUmBec7VzHpdJ54MtLzWrArseAHb5hxfER+ziv00rRcYfJQL/ODj6s
+         vmUxLtFW+kgXJovquMsPVNvDOThTxLe/CbJ1f10ZA3UDhfXOMZULGujybaEe6BfZE4Fw
+         r2+WVw3RkoUnTQ9IV34c8H03Hjw0ra39o8cJYxn6vnzHt5vODecWTeAkAYVhIb5sOb8F
+         VCvSNi5n+rK71v5+2boSXOcP6vUz6gYdnrN5LkphG/qTwXO8O7kZNV5eu7JMpQ4Mdpuq
+         TbiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        fh=VcUvuGeKsweP/cHRHqUGuxrH+D6tLwBXffctjHXzcy8=;
+        b=h8CXfCl/HD9MhxykGLdhnYUEUCHB+v47TqTtk42sbnMinz3xE0tYkyhm9vpbuqGw7n
+         F0tYFSfejdbboqHStRIcb572F9YYlZoNUbgaP6/75tH1cZL7HAHHXhzGrdPlWuaAxsJ/
+         Pb1W0HRnrKPz2Rx+NsMjwBsT0rUg8tZcxq887MTn1b5QaQufUTImsYXu1ItVd0OtSX5E
+         BOu4qRQ/kG9xmfI91CIf/hzqtWZNFehwzLPzAiG6j9GLap7exqcgoUkIFVtP5pzfAbg0
+         jPAxmriym8j8NeDfzUURIyPF+BeYNQ6XmxEe62uQYQWjvOhhuQn17xEB/biT7iINEBjz
+         JCQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1795940442; x=1796545242; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cHojPb8UUJUC4ajGmMqtqKB5iVuWqvS6DCfGjbztIds=;
-        b=VAkh+Sz6a0WuiTUDMGdQ7EL/KJXhN56BIRwzlhKDCByWaVR2twIP9BSDpltqJKSgP8
-         fi0PoiIhD7F4oTbmjXsKwtfgS+quDEgBeL1CXkfeW7loJwfpPQJMGr0TcHjzcCej6zBE
-         mGkV2IFq5Wo/yI8V0iD37ZxBAGouhnBodcans=
-X-Forwarded-Encrypted: i=1; AL+hErGrASE4Wj/eaVeMxXjCHd+DDLyYB+WSuaJ2CrVCE8/Y/2GsNeJblj/Qrk0DLkNu37pZPwBQi0Kc66I=@vger.kernel.org
-X-Received: by 2002:a05:6a00:2d06:b0:878:34d7:697c with SMTP id d2e1a72fcca58-8c87c8602cemr28577356b3a.42.1795940441922;
-        Sun, 29 Nov 2026 00:20:41 -0800 (PST)
-X-Received: by 2002:a05:6a00:2d06:b0:878:34d7:697c with SMTP id
- d2e1a72fcca58-8c87c8602cemr28577340b3a.42.1795940441499; Sun, 29 Nov 2026
- 00:20:41 -0800 (PST)
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=Lyd/CpwhziaZqroXW4mHNbNKcri2pR3UEOLTUdH/hTeWW9m90ATVAiYVX+K2s7ziTb
+         Dik+Y/M4yWBhHXZquvGyN9S8iuukn6SR8au+PSspd09Neqvys4Y5ixgpDSIrfGibwFpv
+         xWCTToPGKjFJBVq1fg9A4O37Bz338U1txqqBjaXT/auzra2VcbeEV5EH3dYlAENCQRpu
+         O2d3l9gwj864TOZUiJTnD6rUdTLjQbfr/mkOqrxpPJgKWgKELiwCr04pic9r+b19HXbT
+         vP/DKwcRm1q+4a/bjIUhOMy9ZD+lCllu+pXRGrEAzMS94EJsIWwWsT7OWKS/6s570FTy
+         wKug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=kcMHTdtqPxKcDsWbwcw9y4Qu4/5CTxNDjseTzabglM8EuovtkqtuBwA/1f7uCh6YtO
+         oFBZRlLli5bv0BQJd/0ZYwLhSm0Q6nwXmyituqgE+RisDol3IvDPxUwTIkRkgtREA7Cs
+         Me+JdLuNuaXNogrJiQEz20I4+xzposDli2Pj1kyThOeTpamTevhvVhrdX91tDUECiVtd
+         +a9GTJhTi4CFSWD+I5xIQyC0t+W7a9emqttXbSZOSLm3Uw1RN5qpKkvB5w3rZ0pb/owf
+         i8en+6yST21cd7eUJroEToFH7gGEOYJ7+YzbuGBQ8at/i1OuCA4/I0kgpl5iA3jN/U13
+         WUKA==
+X-Forwarded-Encrypted: i=1; AL+hErG25syhdCcWjk29JmAYACwAUobRcU/ndaZ5H8YZww89eDxz4afd8WL5n5GftecIVxRbMTzVH2IcVh8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B9lXDUnPIPnA8mKfjte9RprFhXGrHr/E7L6XJ+I7RHFzZNLpd
+	ISwTOSU9MX5rni9K3xkgbvokO7/Uz4PohwN//CMj92odqC7o9PtUvqgxCnfFzYi2ovTaploxFrC
+	1341LSHNrA3oGcb5nQGDbJIqglm8SAHaZJmvBZjL0Nw==
+X-Gm-Gg: AZFdTZdnhFmLpvqkpmsl0VzEGpbym/6B6JGLO5NncXbV4eINifEU/b0OyVkZk8mpj4y
+	yOOlR0pqrlbROwCA+qLum/OAdizN8EeJ5/CeaQ4PXhJNmwG76+6EEcu2W1JnxH/g3SLeQGeEes0
+	UU1iwC6tfgZ3NpsUOqh22D7rtif/TsG5u52nUzjGy+xad2V2sgWaoJ+Ziz8UcYlGeU5eIMs4BFC
+	/U6FOl16kJaQeQvCJj80lwM+t+BcJfrGIAkm4+rFYozsIZtbn1fMgIm4J8g+kfB/rcY4fqhtlPX
+	FU6mxXWA8srp9B8ph/B6o9u8FVU42SLxGlY1+ZPfdtqQBbLTYKa0dF9RjYX+z6BzxfK/acZNO1P
+	o7VOYJW1C86lMeU8Bzx7YN/wYesJb0da4dMGcFXvVXBJGI87z7itfkjBn58MEr4/xFSQorHGtPD
+	aEuppSiyL5fua4zM52HNs=
+X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
+ af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
+ 00:49:21 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -99,56 +105,96 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261116074849.475815-1-stefan.chulski@broadcom.com>
- <CAKYAXd9KT=1vLYsnRKxmiM6pLJQNACXuodD8wNQzb8S5apiuRQ@mail.gmail.com>
- <CA+Fu+LPL7xqpV_vjjjehedOFtuuBqgZHZTSqJ+FgweUpYo2uBw@mail.gmail.com>
- <CAKYAXd--x9UajLQwzRUwxRZ7PFW5T02xyHdSAnThAo326p_kxw@mail.gmail.com>
- <CA+Fu+LPnXMd9rMtywkZL77XzLq8n+8AiBW2T8Cau10YnVbofiQ@mail.gmail.com>
- <CAKYAXd-xM=gmpjz7g0+n+ZBA4Vb0Sz2i7B89Cs7XdHUY7U6WdA@mail.gmail.com>
- <1840b905-479a-46e3-97a9-b2f40cd50c29@kylinos.cn> <CA+Fu+LNry=dgUdEpULq6vZhnLRdVX39syn4E0Qafia36dHTn8w@mail.gmail.com>
-In-Reply-To: <CA+Fu+LNry=dgUdEpULq6vZhnLRdVX39syn4E0Qafia36dHTn8w@mail.gmail.com>
-From: Stefan Chulski <stefan.chulski@broadcom.com>
-Date: Sun, 29 Nov 2026 10:20:29 +0200
-X-Gm-Features: Aa3M54qXMnqx8hJ9rNw-Gdd7yCZuMXyMqbvFHhBvYar6VTC1CitLzXKF1Vnz8qU
-Message-ID: <CA+Fu+LO0zw-pnZuBUeYg1eKsNqMVzG+e+HkPdVtFr-11QgTnsA@mail.gmail.com>
-Subject: Re: [PATCH RFC v1] ksmbd: add use_unbound_wq module parameter for the
- ksmbd-io workqueue
-To: Huiwen He <hehuiwen@kylinos.cn>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ilya Lifshits <ilya.lifshits@broadcom.com>, 
-	Gil Benamar <gil.benamar@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	bcm-kernel-feedback-list@broadcom.com
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
+In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 09:49:10 +0100
+X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
+Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
+Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
+	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, Nov 17, 2026 at 4:57=E2=80=AFPM Stefan Chulski
-<stefan.chulski@broadcom.com> wrote:
+On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
 >
-> On Tue, Nov 17, 2026 at 4:40=E2=80=AFPM Huiwen He <hehuiwen@kylinos.cn> w=
-rote:
+> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
+> > Allow specifying a second sub-mailbox that could be used by the firmwar=
+e
+> > in addition to the first one, which is taken by remoteproc.
 > >
-> > Hi Namjae, Stefan,
+> > This is required by firmware that doesn't use rpmsg for their
+> > communication with the Linux kernel.
 > >
-> > Simply routing WRITE requests to an unbound workqueue is not sufficient=
-,
-> > as I've observed performance regressions across a number of workloads.
-> > I've since developed a more complete approach and will post it soon.
-> >
-> > Thanks,
-> > Huiwen
+> > Assisted-by: LLM
 >
-> Sounds good, please cc me on the new patchset when you post it.
-> I originally tried to keep my changes as simple as possible, but I
-> look forward to seeing your approach.
+> Drop
 >
-> Regards,
-> Stefan
+> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+>
+> DCO mismatch.
+>
+> >
+> > ---
+> >
+> > v3:
+> > - Initial version
+> > ---
+> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
+++++----
+> >  1 file changed, 6 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
+oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > index 278b88b7f906..d6319c8e96f8 100644
+> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > @@ -51,10 +51,12 @@ properties:
+> >
+> >    mboxes:
+> >      description: |
+> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
+> > -      communication with the remote processor. This property should ma=
+tch
+> > -      with the sub-mailbox node used in the firmware image.
+> > -    maxItems: 1
+> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
+> > +      communication with the remote processor. The first is the one th=
+e
+> > +      remoteproc core uses and should match the sub-mailbox node used =
+in the
+> > +      firmware image. The second is optional.
+>
+> Instead list the items with description and minItems: 1. Don't repeat
+> constraints in free form text.
 
-Hi Huiwen,
+All feedback taken in v4, thanks.
 
-Any update on this?
+Tomeu
 
-Regards, Stefan.
+> > +    minItems: 1
+>
+> Best regards,
+> Krzysztof
+>
