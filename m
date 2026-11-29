@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795934094;
-	b=nkiiHwNL7EJK9eDEs48/R8+0JLHZY9abegFDB94ZzFu4r38H6DL0yW4icH7fp+v4heMw
-	 mX1TtcEHgbCEc1EN2CoEd55mNVTHyka7D8vomSHLWPogNZTm9fO2fmm5k3FzB52VXGH+Q
-	 NmANljab98XlxqSnHjmJJsLEY2xi6oJMZcgnHMvylqKE7QvQEZSA9fHslSfmwVgoGX58e
-	 CMi1hDIFij5a083A4uN6u+sRAXZNp+XH8t9IMlCGx3Dk8zFjqin/+vHk7atFO6ToSh/n/
-	 8J/Txgu0U2aW1DMF0hAO/nlFBfqaKnE0qgluBIhMojef+ZIYyY9w2m5kVRp7OdG9IBg==
+	t=1795936858;
+	b=JhGtjiqcnygMGAMru1s3FJxtRRFU04+nBWw4t1DKaQIif2gGZQ5yxK2E2ssQw5CjvXM3
+	 rZAyM/qFcuoJwgCD7rRsa8R1Hyocfhq26PHKcraJEO0//g/etnbcIHhIw//r0wnsoM+Nk
+	 VTKiihqEi3AvN3JHUl+AHDJ+814LdDQcW9+fn/XiL8ubyXgpzv5Pj9rPTdYsGRrwbR1Td
+	 tlZSPbu8N/ii9xna2MA51kBvH3CMHpkETKUDY0inqVMO7iCkn8mfsJ8Kpl+Z2aBEIie2K
+	 F2I9VHB7Ne7TWIzXgZVZ8wHQrxpMa46v7Mr3G4u1AwFua+g3z/iqQ5v+iLseqVR3cMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795934094;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=sQrvBp1pj7XZEMHMGToyEqh7GzqKRVIOAkHthV1CsdE=;
-	b=FayGpH2yvcU+Q7ItzasUnWmBboKyq/TKq5EGbt//+c7RgFhunHj2jCleaJWjvRm41Teq
-	 lQ/m34geAPgrz4RZWGPQo9P7YkQnOuxljNdHQHUT40L827X3BbOldAUIh5SIpZjqC+3Q+
-	 1xGzSwa+OgmurQCamSI517i9bfQruW2zkk7iucUOzEdbqknlxmYCHHlGy1tjgCo9XLL4K
-	 jlmD0i8VCo7+LfnIS9bxIaGp8xEDfi6+B5JEswdsjYqKzdWlguzJKTwKNsyV/NTlEpeDx
-	 mHV8HdUjw/3wLFmjKwiaPAbhSFLsVBLrUV8XAg1ULi9o6u/axXBHCYjpmurwzAvK/AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936858;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mBQh+e1bwU0w0SpOEQ92eksAZ4nIhfqFIEMqWO2haU8=;
+	b=S+XHXFC8c+Lw7CXfc78ZyJ+iGwM6KlxBCl/NFCYhWPFdxdM+cHWoD0nhHhogVDO8LxXe
+	 bevQodCpRguHKYao0TP3Rs0scYJBF1hrc5CzfCmW3ipaphKRlpd8Z2Jo39Bw8AYKUnwLZ
+	 J8Ae6TNTvEtGCYu1lu/Q7R6XT56TiglNDjqwAWGJDCGEQ54syeUo4ovyogO8Yv8J5UmOq
+	 Wj5PD0R8hOpRfTD5SW+hbY/982eF1zSoWVXbRZjGmx2E7bn1WXWuAivU7GrR909UTYTDb
+	 fV+MTwa9FdtdgH+bdBARAh9YweEaHUAs7x7CNw4pau17vJQ7ysZFZDt5vE5srFbXIKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ebsnVg+i;
-	arc=none smtp.remote-ip=220.197.31.8
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="tC7axsF/";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B75D606A31C
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 06:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B75D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31523606A31C;
+	Sun, 29 Nov 2026 07:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31523606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ebsnVg+i
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=sQrvBp1pj7XZEMHMGToyEqh7GzqKRVIOAkHthV1CsdE=;
-	b=ebsnVg+icEfv8bBceLt40gSj+xkUtGfsZDLpCh9BiXaC3ctLFJwEAnSSJENiFm
-	1b+c6HIDGxLaX+YtCVXSDNWUTS5D8YVtO5A2lC13Wg1seFM0P3rD0be1hLCIF6IK
-	1zsGfW61hkCGMe2lps2FrMVJfzQTuYmYfeWQADh7yLFII=
-Received: from peter-desktop.. (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PikvCgDnN+1rxwtrvb94EQ--.37949S2;
-	Sun, 29 Nov 2026 14:34:20 +0800 (CST)
-From: YikunWei <YikunWei@126.com>
-To: wy@wyuan.org
-Cc: alexs@kernel.org,
-	si.yanteng@linux.dev,
-	dzm91@hust.edu.cn,
-	linux-doc@vger.kernel.org,
-	Yikun Wei <YikunWei@126.com>
-Subject: Re: [PATCH v2 0/4] docs/zh_CN: Add four process translations
-Date: Sun, 29 Nov 2026 14:34:15 +0800
-Message-ID: <20261129063417.19170-1-YikunWei@126.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <avxh6NCMrsJI3f_x@wyuan.org>
-References: <20261117115527.27937-1-YikunWei@126.com> <avxh6NCMrsJI3f_x@wyuan.org>
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tC7axsF/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=mBQh+e1bwU0w0SpOEQ92eksAZ4nIhfqFIEMqWO2haU8=; b=tC7axsF/9SK/Ie1yj4gRx90MP6
+	Y1xHSeJ0YZM5JW8cCuLw5DyA+3Sp7+sEtasGkgaNumRP9HpDjwOozL/vUUppquUMzpHM/iU1emDnr
+	FTzqAWztdzzYlnonAtUpeRQeg3fnG323C2inBnGCDQAdtVHSOPnIzbYsQUwW/KXl5XqwhTbIdHJc1
+	jZqsm0wUFqFHDxWqoUPQXY5tHj2P+oxVfQSKonuitT94tW0kTpnRIs+bQX7dR6RS6jqFaAGmBps3g
+	SsuWAfxHbc/cXIiC6dx65fHsLWghCMEz6uABKiUuxl1cTAgn1NcKQMv5ZaHA4OiQJ9c7vP4GnhcjI
+	PpWDrY1A==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXZDO-00000001eKu-2KI5;
+	Sun, 29 Nov 2026 07:20:50 +0000
+Message-ID: <9c23d5cc-b306-4233-b03a-839daab3b1ae@infradead.org>
+Date: Sat, 28 Nov 2026 23:20:49 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,69 +58,93 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cachefiles: drop the remaining histogram documentation
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, netfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261129014113.57320-1-ndokutovich@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261129014113.57320-1-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PikvCgDnN+1rxwtrvb94EQ--.37949S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1xKr1UJryfZw4fCFy3urg_yoW5JFyDpF
-	WYgF4jkw1kCFn2ga4xZa1xG34kZrs5Ja9xtF15KF1DA3W5Gw1DtrWUKrn0qa4xCFnag34U
-	tFs0934kZF4qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRCD7sUUUUU=
-X-CM-SenderInfo: p1ln30xzhlqiyswou0bp/xtbBqQyqrGsLx2xW3QAA3j
+Content-Transfer-Encoding: 7bit
 
-From: Yikun Wei <YikunWei@126.com>
 
-Hi Weijie,
 
-Thanks for the review and for the follow-up. You are right that an updated
-series alone is not much of a reply, so let me give my take on each of your
-comments before we go further.
+On 11/28/26 5:41 PM, Nikolai Dokutovich wrote:
+> CONFIG_CACHEFILES_HISTOGRAM and /proc/fs/cachefiles/histogram were
+> removed together with the histogram code, but the document still
+> describes both in a "Statistical Information" section and lists that
+> section in its contents.
+> 
+> Fixes: 6ae9bd8bb037 ("fscache, cachefiles: Remove the histogram stuff")
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-Sphinx warnings (backporting.rst:227/246/415, deprecated.rst:103/172/182/336)
-- I agree with all of them. These are objective warnings, not a matter of
-  taste. The mistake was mine: I sized the underlines by character count,
-  while docutils measures display width and counts each CJK character as
-  two columns. In v3 all seven underlines are matched to the title's
-  display width, and I re-scanned the four files to confirm no heading is
-  short.
+LGTM. Thanks.
 
-Overlong document-title underline
-- I agree it looks untidy. RST permits a longer underline and, as you
-  noticed, Sphinx does not warn about it, so it is cosmetic only. I align
-  the document titles in v3 anyway; carrying over the English title's
-  length buys nothing.
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
 
-"backporting"
-- I agree with "向后移植". I checked the references you linked and it is
-  indeed the more established rendering, and it reads better than my
-  "回填". v3 uses "向后移植" throughout (the first occurrence still carries
-  the "（backporting）" gloss).
+> ---
+>  .../filesystems/caching/cachefiles.rst        | 36 -------------------
+>  1 file changed, 36 deletions(-)
+> 
+> diff --git a/Documentation/filesystems/caching/cachefiles.rst b/Documentation/filesystems/caching/cachefiles.rst
+> index adfb7d079027..8c3c84350a16 100644
+> --- a/Documentation/filesystems/caching/cachefiles.rst
+> +++ b/Documentation/filesystems/caching/cachefiles.rst
+> @@ -24,8 +24,6 @@ Cache on Already Mounted Filesystem
+>  
+>   (*) A note on security.
+>  
+> - (*) Statistical information.
+> -
+>   (*) Debugging.
+>  
+>  
+> @@ -423,40 +421,6 @@ for CacheFiles to run in a context of a specific security label, or to create
+>  files and directories with another security label.
+>  
+>  
+> -Statistical Information
+> -=======================
+> -
+> -If FS-Cache is compiled with the following option enabled::
+> -
+> -	CONFIG_CACHEFILES_HISTOGRAM=y
+> -
+> -then it will gather certain statistics and display them through a proc file.
+> -
+> - /proc/fs/cachefiles/histogram
+> -
+> -     ::
+> -
+> -	cat /proc/fs/cachefiles/histogram
+> -	JIFS  SECS  LOOKUPS   MKDIRS    CREATES
+> -	===== ===== ========= ========= =========
+> -
+> -     This shows the breakdown of the number of times each amount of time
+> -     between 0 jiffies and HZ-1 jiffies a variety of tasks took to run.  The
+> -     columns are as follows:
+> -
+> -	=======		=======================================================
+> -	COLUMN		TIME MEASUREMENT
+> -	=======		=======================================================
+> -	LOOKUPS		Length of time to perform a lookup on the backing fs
+> -	MKDIRS		Length of time to perform a mkdir on the backing fs
+> -	CREATES		Length of time to perform a create on the backing fs
+> -	=======		=======================================================
+> -
+> -     Each row shows the number of events that took a particular range of times.
+> -     Each step is 1 jiffy in size.  The JIFS column indicates the particular
+> -     jiffy range covered, and the SECS field the equivalent number of seconds.
+> -
+> -
+>  Debugging
+>  =========
+>  
 
-"changelog"
-- Agreed: "变更日志" is both more accurate and more natural here than
-  "改变日志". Replaced in all occurrences.
-
-"incidental patches"
-- This one needed some thought, thanks for pushing on it. I also considered
-  "无关补丁" and "附带补丁": "无关" overstates it (the patch does touch the
-  same code), and "附带" loses the point that it can be skipped. "非必要补丁"
-  matches the definition given in that section best -- same code, no
-  semantic change, hence not a prerequisite for the backport -- and it
-  pairs neatly with "前置补丁" for "prerequisite patches". I have adopted it
-  in both the heading and the paragraph. If someone on the thread prefers a
-  rendering closer to the original, I am happy to change it.
-
-"这些邮件" line break
-- Agreed, it reads better on its own line. Trivial fix, included in v3.
-
-So yes, I agree with all of your points, with the two translation choices
-made on their merits rather than simply to close the review. I have v3
-prepared locally but will hold it for now, as you suggested. I would
-appreciate a look from Alex, Yanteng, Dongliang and anyone else on the list,
-particularly on "向后移植" and "非必要补丁", which are the subjective ones.
-Once there is agreement or no objection, I will send v3.
-
-Thanks again for the careful read.
-
-Best regards,
-Yikun Wei
-
+-- 
+~Randy
