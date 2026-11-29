@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973765;
-	b=0RxitfHe3Y/jTig+CLtFtzEjXdbsR+px7Jsx6EERloPaBBb8Xy1VGP9Sp7B3XPJUTKMf
-	 RwTakgE2Sjwx5maR331XkZ5iEd/40ujvJfuL7m9InVZEj7blybVA6sck82MzZOsp10LY3
-	 SYwfLrWZFPqiwMTCxZIHDq0PmHUf0iZhtkmHD5FrqJ+dCxAnZxIZ9ufUemDRnmqSCWwpI
-	 CMMYrSH+6YW7fu/P/1RiXFo3gal19OyXIXoL2WPGsR/qouDUGdz61tmdLNoEeYIE3XIRC
-	 mTqdDCi6BMTXdq8J2aFRf13rPYa9/6OWalusy8t5kSkhlIFFMCSuSHwWlTBGtd1+RfA==
+	t=1795974015;
+	b=W9VDB5Iw2TyKtMo7rpH6mZYsKkVV2Tpwkqsbprv8SLMIHspX3wCbVKZo465luALYDuKP
+	 JqhMGhmEMqknDqkwDppGV9ofOjecpsxtwWKwad4lcXDVPPlqrN5Llos6DtwrW9JW3MrdC
+	 ymJHslaipu5DL4A6NQcnmJBk7JwIY7UL5K/v2ggCBlvCt0rcJvORKoiZpLde9yqToQgNz
+	 SJ6AHrYIhcZJrzvS9xMER14jGv/rqmqQq4Cqc0D/lgAUOwISa1C4O/uDuo+JF9BYovvV3
+	 +Wal7o2gfEiClbKsS8C2qbD0PTTNBJAn32Ls8a9ZqZbyRSKtEfBoZTTpD861n8kWHYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973765;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=fg7lB+kFuimUily3NYmfKd8bm2aLhHWRvvYDFE4zoXg=;
-	b=n+oTOAtVlHP3LKpb89bTlyxfFJJ0DN22/MdLjyM+pZGllxESsxuDCNUEOxJ0R0NgACiK
-	 P/bwns8lm6Q3kOytclt2jNzYN47Ozxr6U5VE/xV62v4ZnGVfOkToHXTpNfWmqUabPLcTA
-	 tImlMM/jk7xv/5M8blKti70NAYinbpRvlAGFfqvjLNo1st5+WulHMoOQSjyzfuYltqNmm
-	 oCaEt84CURY7W9BavFi3EdtijvGkACZpibH6k0RrXM6Ds5Vbmtyjqqw1YRAbspPEUQ4xQ
-	 4ayDOsLtaYZFLWr/rKFbRNs/if2HcciYUiK73b65zMSV1FgSON9SHhC91NLyahP505g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974015;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mAii+6nfQ+SGLgAR7UPWZTWITB4tlxzHqr0mvPecvYQ=;
+	b=jyjm6SP7aukR3UsfSSV1vl4Q2yzZ0kIQiRPNfvG1V3cZMmjmYiUdnyb9kXjk5JglDsmF
+	 n9KH0xnLikjfarOlI2+JY6mkw7g1VNA1+qZ5y2L7ar/DflJ660tD7s3ujo7QmHz5g0tDP
+	 kHNbTw6CohFXxxaAHZYdt8/aH+Mu56fXusrukJWrdhca2kth7leA+4yqY4gBFGhWubifs
+	 WOUou0q4JsjD3V6bsOxun/2G8XMlfb7kUoKA/pk/diy6+nnlY562avPYaQ+WchfFK0sa/
+	 qtU6b61yDPbAuMl78dSqnvpEZEs+vmfyK5TxU1z4uQlbHXNocAC6xF5GCgTPbHFUIMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sHCAD91W;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqTe9RXL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98997606A31C;
-	Sun, 29 Nov 2026 17:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98997606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8017606A697;
+	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sHCAD91W
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net C0913410B2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1795973763; bh=fg7lB+kFuimUily3NYmfKd8bm2aLhHWRvvYDFE4zoXg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=sHCAD91WCcE2ei4f6VWcG4Zsh/JlRux+2+SmU5RA2AKumyZ6cDwlUM4u3WRl7QLI1
-	 m32bu3VONhTyFJug2Hv0F4hIj2Y+51p/rcZO1DjuHX3yQ17ZNZygiukPxlk5SRpGbE
-	 c+a1hYgBnAxBg3p06VxzGqfaiaR3Vs59nEAzLZ0V1zJo/flsDzJ5JZROlX5AUESMFA
-	 ij6UnRDEDzFJ2XwkruY4pRTwvzP4PosMVIfOe/JJp5wu1IfO6TElgIbJJNiUUVU3VD
-	 6zayfder28mnCazG1P+nFPAlq7Q6D1Tf/eX9qyoBlMIpApZHk8+lCBGyu9iW0jrWwp
-	 oXcPx/ThCnvsA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id C0913410B2;
-	Sun, 29 Nov 2026 17:36:03 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Linus Torvalds <torvalds@linuxfoundation.org>
-Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Willy Tarreau
- <w@1wt.eu>
-Subject: [GIT PULL] security-bugs.rst updates
-Date: Sun, 29 Nov 2026 10:36:02 -0700
-Message-ID: <878q2bk0al.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqTe9RXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7941D1F00930;
+	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795974015;
+	bh=mAii+6nfQ+SGLgAR7UPWZTWITB4tlxzHqr0mvPecvYQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=AqTe9RXLMg/FdArxjIXRm0Ssb64s0uHiECl00fXzMFd8/TWTSqpYbkMzlLrh7HANG
+	 //3JYPXyqMAfdNIgERwUEtzJ8/sxhkuflkJ7xKg1ZeRd6Dpfg3nLzhkGG1NyP+cbWs
+	 MVLdMnNjhJ/0h1GCRJ4/VPaB8ZNwShSHSosFqWRkyd4h5PZocAFlzYv/WwHCHPdGK2
+	 sT8GEmVbg0spK0BsdTFBYlUom4UN+mVyJGsKM4qTVQRKwj8hAWwz2ZgyryVqXtrjtR
+	 9miWiJqtOedfGTqKcqZPb8qHIgvJHg6KEi4SEV2a7BJ5/5xaYw7the+zgWJqgwm/xW
+	 9G2+172i9396Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71833392B1FE;
+	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,67 +53,48 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/2] tcp: document and test MTU probing black
+ hole fallback
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179597401393.2373400.13434915711260044374.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 17:40:13 +0000
+References: <20261123-tcp-mtu-probing-doc-v1-v3-0-c288c2df9666@gmail.com>
+In-Reply-To: <20261123-tcp-mtu-probing-doc-v1-v3-0-c288c2df9666@gmail.com>
+To: Yongjian Wang <echoowall@gmail.com>
+Cc: corbet@lwn.net, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, shuah@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, skhan@linuxfoundation.org, horms@kernel.org
 
-Willy asked if these changes could find their way into 7.4, since they
-are expected (or hoped at least) to reduce the load on the security
-folks.
+Hello:
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On Mon, 23 Nov 2026 19:04:08 +0800 you wrote:
+> ip-sysctl.rst does not say when TCP detects a black hole with
+> tcp_mtu_probing=1 or how the MSS drops afterwards. Patch 1 documents
+> both. Patch 2 adds a packetdrill test for the part that had no
+> coverage: each further retransmission timeout halves the MSS, down to
+> tcp_mtu_probe_floor.
+> 
+> On x86_64 KVM, the new test passed in IPv4, IPv6 and IPv4-mapped IPv6.
+> Variants expecting no floor or no halving failed in all three modes.
+> 
+> [...]
 
-are available in the Git repository at:
+Here is the summary with links:
+  - [net-next,v3,1/2] tcp: document black hole detection for tcp_mtu_probing
+    https://git.kernel.org/netdev/net-next/c/5b3285a6df3d
+  - [net-next,v3,2/2] selftests/net: packetdrill: test tcp_mtu_probe_floor
+    https://git.kernel.org/netdev/net-next/c/6abfb1071714
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux.git tags/docs-secbugs-7.4
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-for you to fetch changes up to 9fb6d9a19e51b413ef88f257e09f331febd0ee75:
 
-  docs: netdev: drop references to the securit list in the doc (2026-11-27 10:34:37 -0700)
-
-----------------------------------------------------------------
-A set of updates to security-bugs.rst from Willy Tarreau, who says:
-
-  Here comes the v2 of a new batch of updates for the security bugs doc,
-  essentially to make it more readable and to address some of its apparent
-  contradictions for those not reading it entirely. Some additions were
-  made to explain how to send a patch and a reproducer separately, and to
-  ask that first-time reporters send a single report at once first.
-
-  The first patch looks big, it only reorders paragraphs to fix the current
-  mess resulting from minimal and incremental updates we've done over the
-  last 6 months in reactions to some repeated mistakes found in
-  reports. This accumulation has resulted in certain topics being discussed
-  in a somewhat inconsistent way at different places in the document.
-
-  Aside this big patch (which only reorders, doesn't change a word, which
-  can be verified with "git show --color-moved", there are 13 small patches
-  each touching a single paragraph.
-
-  Interestingly, I discovered that the list's address was still present in
-  historic areas of the netdev doc and in submitting-patches, which could
-  be an explanation for the non-negligible amount of reports we receive
-  showing proofs that the doc was never read, so I've fixed that as well.
-
-----------------------------------------------------------------
-Willy Tarreau (14):
-      docs: security-bugs: reorganize the document without changing its contents
-      docs: security-bugs: clarify when to Cc the security team
-      docs: security-bugs: never publish reproducers of bugs with a security impact
-      docs: threat-model: clarify the case of automatically mounted file systems
-      docs: security-bugs: explain how to send a fix that can be applied
-      docs: security-bugs: do not send archives or binary attachments
-      docs: security-bugs: first-time reporters must send a single report first
-      docs: security-bugs: explain what to do when a report gets no response
-      docs: security-bugs: reports left unanswered for 7 days will be dropped
-      docs: security-bugs: add a section for maintainers receiving reports
-      docs: security-bugs: explain why directly sent reports add extra work
-      docs: security-bugs: explain why AI-found bugs are handled publicly
-      docs: submitting-patches: defer to security-bugs.rst for security fixes
-      docs: netdev: drop references to the securit list in the doc
-
- Documentation/process/maintainer-netdev.rst  |  12 -
- Documentation/process/security-bugs.rst      | 409 ++++++++++++++++++---------
- Documentation/process/submitting-patches.rst |  10 +-
- Documentation/process/threat-model.rst       |  23 +-
- 4 files changed, 300 insertions(+), 154 deletions(-)
