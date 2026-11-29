@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795932301;
-	b=QoQmU5kJrrI4y3/5sSLt44BVnRspEEJs/I9L8sLbw9NW10j96q0wFForkve8Z8O88Old
-	 egX3gcQja79PJJjJMui8wHkX3R7RlyvxEjAbinJLNc6lfU/2iXoYx3VMxhXRyiTACWYRq
-	 kNcmsm125j/jYI6MUC61N7cAnuRysjZkbsZ9btM022trDWKCNV0smW7B2+hq9am53/dSx
-	 S4VFCWh3TNtuuvP6/Agbqi4SlYC9qZ89lYYo/oVHQQkVtyxRLEOJFMJD2e1blrbsy/1V7
-	 M3r+eWJCH2evMA8n06yFGRX5w6buvq0uoUUidDl9GJ0RZOxlX2KeEBJt0nqGHdZXZdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795932301;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	b=cMkbcsEjvQNsO8gp8bgm+yOIrBBEY1syHnHxmn/PyW2kaKZAUS858igQA45GjFi1SRsc
-	 PwVpHoNTy1Z3a0+oID+TcLqc0cGkth0LrYolV9AmB9UPYpEjIJ27JVPPnxNg+LSU9YcWG
-	 PCwh9rGYzVpGP5R+ORF7pR3h5iOXcMZq3WAzkpchndBS4CtYv1ga/i0Jr5YqIue1ehslY
-	 KKr4hmWcJ4d4loiSMLK4870aNNyR9bpF9oDP6jrTuGsUgZ10LPoXK7ZFVByczTLhakdKG
-	 u0T7X0mlP9T/9zG3R9+cp4014d3y3PJFioBvJJYlEWTOC4mblkDLE2TcGt6kemJbriw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ1p7y4l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851FF606A31C;
-	Sun, 29 Nov 2026 06:05:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ1p7y4l
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795932301;
-	b=bnm31xAnqzAV7OdbbOVV11B64//8nX3nhDPyWRHJAvf5vyiMK3asjpoyyiYfAbVojp/a
-	 Q2ZftIXqVKZG6PwR9az4iCHT9MzbgcirNy+mgXRrVqCOoiPeoAznOu6tVrR3I8eCLF3aL
-	 /DIbWQvIOmTtNHEtcqPxReTlkUpI0in6v6cWE750aAO/QN9ZwtuyePe9OJF2mkwYLhHX4
-	 dnnwPp6AlmBdqlEtYI62jnaubnn6+NhUiqTU/9f/hDnxwer04IcL5+o5z8EXZgNWHHT7G
-	 POzD+XtJU8BX2+3AL53PjRDKMtA9ve7N2Z4oWj1OqFGvdOaabO8h8gahulHhJZOR4BA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795932301;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	b=jNgKQjPeKFLIxS1X3CTVEURAqYi68Y0BiP7Bg7gfsWLDjjTDOvB15KvZmqEMyw6X9iUz
-	 6yCjtOnS2Ff2we1hiO+Ce7AviWEyuOwjZP3czzGS0CR8e+9EICB4sbomqpv6vzJHniugu
-	 2H62wtM07uC2GzhHnadEpboWTprzpugWL3+3cn51OMB5jwvB3JsQEhz0g4OXHr+9UJTKv
-	 NhCciVXn00gGU9m6alZQz1vhlP+uL9ncIMjg0QmZOGPm9daGD6/N9ERc5MKUa76XWJrNN
-	 7CICGdCEfeo4NuBNswq2L2UyxNy+oH7UsUqqXFCGoBYDnd6jreCsqAKJVaBumJSv2hg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795934094;
+	b=nkiiHwNL7EJK9eDEs48/R8+0JLHZY9abegFDB94ZzFu4r38H6DL0yW4icH7fp+v4heMw
+	 mX1TtcEHgbCEc1EN2CoEd55mNVTHyka7D8vomSHLWPogNZTm9fO2fmm5k3FzB52VXGH+Q
+	 NmANljab98XlxqSnHjmJJsLEY2xi6oJMZcgnHMvylqKE7QvQEZSA9fHslSfmwVgoGX58e
+	 CMi1hDIFij5a083A4uN6u+sRAXZNp+XH8t9IMlCGx3Dk8zFjqin/+vHk7atFO6ToSh/n/
+	 8J/Txgu0U2aW1DMF0hAO/nlFBfqaKnE0qgluBIhMojef+ZIYyY9w2m5kVRp7OdG9IBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934094;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=sQrvBp1pj7XZEMHMGToyEqh7GzqKRVIOAkHthV1CsdE=;
+	b=FayGpH2yvcU+Q7ItzasUnWmBboKyq/TKq5EGbt//+c7RgFhunHj2jCleaJWjvRm41Teq
+	 lQ/m34geAPgrz4RZWGPQo9P7YkQnOuxljNdHQHUT40L827X3BbOldAUIh5SIpZjqC+3Q+
+	 1xGzSwa+OgmurQCamSI517i9bfQruW2zkk7iucUOzEdbqknlxmYCHHlGy1tjgCo9XLL4K
+	 jlmD0i8VCo7+LfnIS9bxIaGp8xEDfi6+B5JEswdsjYqKzdWlguzJKTwKNsyV/NTlEpeDx
+	 mHV8HdUjw/3wLFmjKwiaPAbhSFLsVBLrUV8XAg1ULi9o6u/axXBHCYjpmurwzAvK/AQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ebsnVg+i;
+	arc=none smtp.remote-ip=220.197.31.8
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 95A1C1F000C1;
-	Sun, 29 Nov 2026 06:04:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795932301;
-	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fJ1p7y4lsbvNbJjwQzU1UqNzx/Q2VppZ1T0c92kgkbMkOMVmWyv7kxvykf+WVgMu+
-	 fbnr5a1UiC60kBO4rkIcNTC1KLqItuGSa1qaRdPTfO8zimZpsz12BULD3Beh9muOxb
-	 CcitwLKlyziFzAV4HxZcsJx9/07VhAU9i3mwHvigcGHnJ3cnIpJfCQdSr0CQ92CwxD
-	 rL0BQFLPO7Ha3jLTb5UPdzWpjJX79MWQ49UNH0aFFg7XS46PgaZlk4xUpzoOHb2EOp
-	 r6qua3aIbQ/de2hujq/lW8LgJrTJgV8q0euUpCQ5ZDcYJR8Yk48pwIx8Ojul1wmkzF
-	 1fYvTssraqJzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5D3B4E35A;
-	Sun, 29 Nov 2026 06:04:56 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 10:04:53 +0400
-Subject: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on counter
- overflow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B75D606A31C
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 06:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B75D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=ebsnVg+i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=sQrvBp1pj7XZEMHMGToyEqh7GzqKRVIOAkHthV1CsdE=;
+	b=ebsnVg+icEfv8bBceLt40gSj+xkUtGfsZDLpCh9BiXaC3ctLFJwEAnSSJENiFm
+	1b+c6HIDGxLaX+YtCVXSDNWUTS5D8YVtO5A2lC13Wg1seFM0P3rD0be1hLCIF6IK
+	1zsGfW61hkCGMe2lps2FrMVJfzQTuYmYfeWQADh7yLFII=
+Received: from peter-desktop.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PikvCgDnN+1rxwtrvb94EQ--.37949S2;
+	Sun, 29 Nov 2026 14:34:20 +0800 (CST)
+From: YikunWei <YikunWei@126.com>
+To: wy@wyuan.org
+Cc: alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	linux-doc@vger.kernel.org,
+	Yikun Wei <YikunWei@126.com>
+Subject: Re: [PATCH v2 0/4] docs/zh_CN: Add four process translations
+Date: Sun, 29 Nov 2026 14:34:15 +0800
+Message-ID: <20261129063417.19170-1-YikunWei@126.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <avxh6NCMrsJI3f_x@wyuan.org>
+References: <20261117115527.27937-1-YikunWei@126.com> <avxh6NCMrsJI3f_x@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,131 +65,69 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbUmnaRBceQ/DokwHGaNgWiAq6
- d0F3Lp8yfvvLxA5CEc4ZQsEniXK0K9gDhlQ5/orK/Erg9GmQDRWxbtrlB9IYVlZctp6rQtY9Wf
- gVl576lL/OE7NjWnc9pvRSRyH8N6/Zty8P9kZFaqqRetbYnuk8vxoPpOT3FHuGOqU0hc+4AULt
- QAAAA==
-X-Change-ID: 20261124-slab-doc-1894ca04d006
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>
-Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- linux-mm@kvack.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795932295; l=4445;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=XIKvcz34odH/K3g1Cn7Nbr7etS5HIBTl+aGX9+bQk50=;
- b=XauT25nQ41EyElYKSwBA+IP2VCWXx2wfz9oe5u2uK1sJmoOxAAdW3gMC1pJsjnqaTRP1UkZKz
- cKNJ2Xp1JlvAic/BRieacY7uq4kAS8BkP7vCTjkdpqd7AuZJ63RExVJ
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PikvCgDnN+1rxwtrvb94EQ--.37949S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1xKr1UJryfZw4fCFy3urg_yoW5JFyDpF
+	WYgF4jkw1kCFn2ga4xZa1xG34kZrs5Ja9xtF15KF1DA3W5Gw1DtrWUKrn0qa4xCFnag34U
+	tFs0934kZF4qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRCD7sUUUUU=
+X-CM-SenderInfo: p1ln30xzhlqiyswou0bp/xtbBqQyqrGsLx2xW3QAA3j
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+From: Yikun Wei <YikunWei@126.com>
 
-Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
-in flex allocations") removed the counter overflow check from
-__alloc_flex(), but the kernel-doc and deprecated.rst still say that the
-allocation fails if COUNT does not fit in the __counted_by() counter.
+Hi Weijie,
 
-Update them to match the code. While at it, fix the Returns: line of
-overflows_flex_counter_type(), where true and false are swapped.
+Thanks for the review and for the follow-up. You are right that an updated
+series alone is not much of a reply, so let me give my take on each of your
+comments before we go further.
 
-Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling in flex allocations")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
-Changes in v2:
-- Shorten the changelog and the comments (Harry Yoo)
-- Rebase on slab/for-next
-- Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c8@mbzuai.ac.ae
----
- Documentation/process/deprecated.rst |  7 +++----
- include/linux/overflow.h             |  5 +++--
- include/linux/slab.h                 | 10 ++++------
- 3 files changed, 10 insertions(+), 12 deletions(-)
+Sphinx warnings (backporting.rst:227/246/415, deprecated.rst:103/172/182/336)
+- I agree with all of them. These are objective warnings, not a matter of
+  taste. The mistake was mine: I sized the underlines by character count,
+  while docutils measures display width and counts each CJK character as
+  two columns. In v3 all seven underlines are matched to the title's
+  display width, and I re-scanned the four files to confirm no heading is
+  short.
 
-diff --git a/Documentation/process/deprecated.rst b/Documentation/process/deprecated.rst
-index 22a5e62c92ea..ea392cf36fb8 100644
---- a/Documentation/process/deprecated.rst
-+++ b/Documentation/process/deprecated.rst
-@@ -405,7 +405,6 @@ become, respectively::
- 	__auto_type ptr = kmalloc_obj(struct foo [, gfp] );
- 
- The argument gfp is optional, the default value is GFP_KERNEL.
--If `ptr->flex_member` is annotated with __counted_by(), the allocation
--will automatically fail if `count` is larger than the maximum
--representable value that can be stored in the counter member associated
--with `flex_member`.
-+If `ptr->flex_member` is annotated with __counted_by(), the caller must
-+make sure that `count` fits in the counter member associated with
-+`flex_member`.
-diff --git a/include/linux/overflow.h b/include/linux/overflow.h
-index d0f04436343e..2eb5490c2f2c 100644
---- a/include/linux/overflow.h
-+++ b/include/linux/overflow.h
-@@ -566,8 +566,9 @@ static __always_inline size_t __must_check size_sub(size_t minuend, size_t subtr
-  * @FAM: Member name of the FAM within @TYPE.
-  * @COUNT: Value to check against the __counted_by annotated @FAM's counter.
-  *
-- * Returns: true if @COUNT can be represented in the @FAM's counter. When
-- * @FAM is not annotated with __counted_by(), always returns true.
-+ * Returns: true if @COUNT cannot be represented in the @FAM's counter.
-+ * When @FAM is not annotated with __counted_by(), @COUNT is checked
-+ * against size_t.
-  */
- #define overflows_flex_counter_type(TYPE, FAM, COUNT)		\
- 	(overflows_type(COUNT, typeof_flex_counter(((TYPE *)NULL)->FAM)))
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index ad645967a3ee..5d67144c5a81 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -1092,9 +1092,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @COUNT: how many @FAM elements to allocate space for.
-  *
-  * Returns: Newly allocated pointer to @TYPE with @COUNT-many trailing
-- * @FAM elements, or NULL on failure or if @COUNT cannot be represented
-- * by the member of @TYPE that counts the @FAM elements (annotated via
-- * __counted_by()).
-+ * @FAM elements, or NULL on failure. @COUNT is not checked against the
-+ * type of the __counted_by() counter of @FAM.
-  */
- #define __alloc_flex(KMALLOC, GFP, TYPE, FAM, COUNT)			\
- ({									\
-@@ -1137,9 +1136,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @...: optional GFP flags for the allocation (GFP_KERNEL when not specified).
-  *
-  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, NULL on
-- * failure. If @FAM has been annotated with __counted_by(), the allocation
-- * will immediately fail if @COUNT is larger than what the type of the
-- * struct's counter variable can represent.
-+ * failure. If @FAM has been annotated with __counted_by(), the caller
-+ * must make sure that @COUNT fits in the struct's counter variable.
-  */
- #define kmalloc_flex(VAR_OR_TYPE, FAM, COUNT, ...) \
- 	__alloc_flex(kmalloc, default_gfp(__VA_ARGS__), typeof(VAR_OR_TYPE), FAM, COUNT)
+Overlong document-title underline
+- I agree it looks untidy. RST permits a longer underline and, as you
+  noticed, Sphinx does not warn about it, so it is cosmetic only. I align
+  the document titles in v3 anyway; carrying over the English title's
+  length buys nothing.
 
----
-base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
-change-id: 20261124-slab-doc-1894ca04d006
+"backporting"
+- I agree with "向后移植". I checked the references you linked and it is
+  indeed the more established rendering, and it reads better than my
+  "回填". v3 uses "向后移植" throughout (the first occurrence still carries
+  the "（backporting）" gloss).
+
+"changelog"
+- Agreed: "变更日志" is both more accurate and more natural here than
+  "改变日志". Replaced in all occurrences.
+
+"incidental patches"
+- This one needed some thought, thanks for pushing on it. I also considered
+  "无关补丁" and "附带补丁": "无关" overstates it (the patch does touch the
+  same code), and "附带" loses the point that it can be skipped. "非必要补丁"
+  matches the definition given in that section best -- same code, no
+  semantic change, hence not a prerequisite for the backport -- and it
+  pairs neatly with "前置补丁" for "prerequisite patches". I have adopted it
+  in both the heading and the paragraph. If someone on the thread prefers a
+  rendering closer to the original, I am happy to change it.
+
+"这些邮件" line break
+- Agreed, it reads better on its own line. Trivial fix, included in v3.
+
+So yes, I agree with all of your points, with the two translation choices
+made on their merits rather than simply to close the review. I have v3
+prepared locally but will hold it for now, as you suggested. I would
+appreciate a look from Alex, Yanteng, Dongliang and anyone else on the list,
+particularly on "向后移植" and "非必要补丁", which are the subjective ones.
+Once there is agreement or no objection, I will send v3.
+
+Thanks again for the careful read.
 
 Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
+Yikun Wei
 
