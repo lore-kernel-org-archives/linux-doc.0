@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929114;
-	b=gu4tMUnlhtHcx9mGbscu3vdsjWXt61enhq41wThR22C67V7SUvHxk+immdCrlx+7Bm/A
-	 pOwlK2OBlda9ndSFCleWTs5JO2KVmhmsP4dPxdUbMYpmeJA9AhnsKiH5dnn4x2CPCOXbX
-	 NCxVxhR24KFRbLfZXVvqXEu5P8y/mQK8sKf+p4/wif3cvHuMXeAq7/UAj6j6SWpmJ/nWC
-	 V86h37Qrw86+oWbcVcHZ+WIYEqmXKUIftTjoq4YFdZfEJ5A1ZsU+F8YD6wxdvbX/JFPrU
-	 xObxf2rO3GbtKjqQ4z20ux1yaPja9ULBsG4BwvVmMtjFPwVrcQTKmR4fxOiKpbexPeQ==
+	t=1795929671;
+	b=v4i06KV1PjQYxxBFt3OjsNzNt0eMDGn7wg4+8ELxTBimgjvnX2951WcdLCPw9wHsnTZx
+	 o7MAOeWlJwKl7GsQZoDB7pJUMwjDDn1ZYBvgawNToZpeD2P1KbdiyKS1VuDLsIO8CzDzL
+	 nAgFgLSx3E85ltO29T46RFLUKO4TR/ZxmYf+grA/+qEy/q05AZgLn/j0ffc+RIQO+2X+f
+	 Vor9l9knDgVP4zyb6fB5FnWwiyGRRvpuNl0wS9BErNxGwCjZ0W/VDTMGGyl6W+wElTqyD
+	 VE0hzbSBv4cBeEf325fmdbiz73ERqPht638/ULFCjSWhXfIMt35RhRk+rVsLL4ekD4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-	b=iU2aeJhBFXkzBysLHotl/n4yPvDchT4PiQ0lV1FIEIqEmvcJXdBMKjA2NUwIoZsXQuSm
-	 +01bJgPPpXhVh52zlQSAqeMRt3KhSv/B2HDS1Ah+6B90aCpdok3IbBWMKcBrD3MWO+lW2
-	 UdhZbOUha/NSEsRsYCsOmUNRVVW7yqKBROSR/+WwSdR9e55kas+IzaPtV4YVfMol89tuI
-	 V7jOYmxkdD9eACbXFubOmnAizDlEIs1BuUZ2wnyz/oiGawuKPO0WWjP7JIKepdjwba0Qs
-	 ML0mRimzRWlBCMqiyJUUmrloE8pcqy8VbQw7KmQUPG4bdzq1VmJRFgJPGCINx3eG2aw==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+	b=1QLG4nkkUM5pJV6xqnIdt0Qy01+8UI9ENuQpJnrf5MiAFzASleWP8qhc2FRfDQjIqYBt
+	 gjlZemkX8qVJPF7ZkWT6+6eldfyux7Mm5xzug8jCySVWCTMQxM0gW311Nf6JW8IxjHvAx
+	 O3cKMIOVPJIuuNdS0pQEfhNpZKykIIe3VW6mxge8iUW9TrgRXvBV9TZyvVOnnN92ooQ+/
+	 qMUskUlgOOMKpsPf+iT2ozRSC90uHXmBim0Q36vPrKmcF1ysoTvu6XfxLI+wh+hc2QNef
+	 QhIlkYfaD9UYg6EdF2gmUn0RZHD1/XBKCVrLlaQ56+H4lhtBa8Q0JPXDtyRJX4AA00A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5BB606A323
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 05:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5BB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40213606A31C
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 05:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40213606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso3563223a12.2
-        for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 21:11:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67db763cec7so9386353d50.1
+        for <linux-doc@vger.kernel.org>; Sat, 28 Nov 2026 21:21:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795929112; x=1796533912; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-        b=pquOkONKkIyaLTb1sbFgzSXqJMBFQ+RUsVsbwlK8iK5RGYNbaoGjwcl8GQuI0okWWm
-         1GXgOHBF2vjjpZag14jUJdXl8STGu7sboAVpGJ9nvOoOBYSktKl+UDWfRG7iSTr4SFvN
-         44HzhaY5vTnN8BiKyV63YVVHNj733jLNC6pFO5vxN8l/Pv3FDoY+GtsvJsSMPrOI4c/a
-         kIJnZLCmCFIhNTmcjKKPbeJLyF8EgoL0r27GF+F4XkhaZLl/qrorP0MMHn2YYKDNj9tu
-         NVErFkR9XmFbwTpwNDYyvnOohXCKwHyGAr1vFLaWqE/2pEZHFq5IiO7PSvbR8O5VmOfz
-         K4LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929112; x=1796533912;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1795929670; x=1796534470; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-        b=1zSDZCd/CujtBf2+JcUHIBMiLoB6OidUt5ysO2WrnACnjw+FEk462qJS1X4s9FFry6
-         QQO3pVzTRfl9yFOitpkqX1GBOkLmrWbxacntpQvvoU49fTkCFliozi5oeU1SABZ36CCh
-         gmm/Ze3ee0XFqZbvQGSYx4YZ9+55xdRqdnG+P9nAAsP1ZyMsmF4Aymlt4LU+eU+PEQrw
-         SbZrigYNkMvxRpSHvfBU5PySstkme6Elp2KDIp2gyBnuCcaq4gxtOtntYRTC9p2rxhGi
-         oDhOTb2YN+niGRkDL2DDQ3oKndX1bmC+GqM59x/alL0I7D7iANNckH5F/R+yigPB9sUE
-         dALw==
-X-Forwarded-Encrypted: i=1; AL+hErFs6MgSXoIRDoPoAouBumRr5/RBGwj10NJplR5ynWgdUuQLLeAbGzEu1ikqhMKLaGBs8sMexOB7HGw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NG3YH7MqGbkh1PXuD0hBlp/0i4jj9ka15FNOgVZgoVcf+L/Qk
-	esOIQFu7V5ZOqptQibTbSciBinaJ9dobFg+5mbxtBxmxOYmU6KucHesP
-X-Gm-Gg: AZFdTZdMbtIoPiBAWZBfJoEkvjCKMXjEYX5OEj7j1mK5RomMzJhkb2DtfQbgBjnimwT
-	J2SEHaO73LAedg0gLzDQFmBBbBXt7RFRBPV1btuN9fCFAG5O3FblGLgyjAbqj4kNnJ46UHXjXON
-	FRs7IEcpEyOCNmVGKP+kUq8UV0JH57ylMJFhXt723nvnOvv5zRAlE3hsdoZhIxHqUDkU3/ld9fs
-	0Wl9fHEQNGUmH2BprkbZxILs16D2VKcW8lkiN6wtKsIIu8QX9kSAH4CoEnSwxPJBOXzP6SC6Rtb
-	8xV+qMTr+5LlkuKBKV5F2dTTM5Hut8O2hba7kyFixfR+K/6pIqCrBp0na6yU1+eyffxiUPuXco4
-	4HCNO799dKkOAFoe9D+mA1O+K+YT2SZqRxN2HV4AG07pMgqqZGJziNoMt0C4s4z2Niyu53xA9HU
-	0MfYhN+j6Lu9HPczEC4X64Tfl9nrkQapcYUVspkZKcN/npxJSNKhj+wwT7IBWWRjaPN3stYtE7g
-	RYGcZQn0vfOE6sTvCgAydWOpuAYIIHw9zW/G7Sl5oxW7A8uOnb91AuoNGZ4FNMQgr8ZwprDZIId
-	tO79ft/vrniVGHZcFatrMvoEdVAEPTo+inR+6JUyF5hYARcIux2ajYt7qfIO5AUzoawSQW++TKX
-	scAfvkw==
-X-Received: by 2002:a17:90b:5407:b0:3b3:cb22:72d0 with SMTP id 98e67ed59e1d1-3b41c8fe453mr31375337a91.29.1795929112439;
-        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
-Received: from [21.0.7.175] ([47.57.232.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm48993705a91.12.2026.11.28.21.11.50
+        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+        b=sKSEpmuoSFsWKDtGmE/XcZCkv5yxPVs2BlVr8sYHY6CQHB4NQTId9Fnza0zbwAom5z
+         8exhETtUsY8rzRvxANJIDaNVs/qVQEv/s9WbFjveIWWXh/qfacGlImoKCcS+q9jahZnv
+         4Z/gTB+VZvmeCzlGl0d5dYS6PL5r7MvYn+zaU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795929670; x=1796534470;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+        b=gb4uWmp4Fvw28HKZBmfEx2rJ+Xymn/yS8KY798812Ej83J5MnZzgsN3yn/dAIocgXJ
+         FMH9R0PD0VAmgS+SLAONnrfmYdPw0hfFI6nVD6szyIJZb2ehiV+YJ63wyENHefjVF6wP
+         a4XZSaF1VFrwv3yrmsQxL/m0HGWyNCHW7RoG8tg6Km0dBllsOsmr+DyQRaQFct/xQboL
+         MW+8AtNx0QYxuV4t9Wm5rjqH+rmc3NYEoWEaLt/RlgJFmoDaM+AmhlI3dItNX753BF9N
+         /Jev+/draws3Lyk4Mkgu+lE23iNj69m/qHTcOMl5O+OCZZPymfbCpoY2XNa5cpAEWedG
+         TInA==
+X-Forwarded-Encrypted: i=1; AL+hErFyy9LSUiGIb+Zk0UybzX3f5VA+LC0ONUZnKPHOfJWqFsa+DrlXLO87kIr/0p8JG4S5QHNz1rWM+gA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iBltr7PGdKy3ozRF3mkAHg+62KX7mVogaHzRDa3qKvjcD/5F+
+	73sScwlcbVBoneFgeoPKugWcbIQDiYnsCfesQ8N/iEFCw4xQhaOA4QOlbRl5SFzfgaI=
+X-Gm-Gg: AZFdTZeBv8P0eTOxE+FLzREPHcnRI+l0bO8YPFKWFg4D5MBACSV6WQ9q6jSW5pSPC5k
+	q8YIX9TtUDVBIxiM8CXqyMExOdtjpsqDOhklBQrCN77uvn2IXiA//jXIwaViNiGUu664WArRmu6
+	VXmf1U/8bfxal7tcWgOxwdRDGW1CmDGflsQf62LPJ+zUrgObvJr4KpmCmg2M/0kZw64JZbvEwPC
+	Z8W/GG6PAYU8siCEp1iMZFkbkfHXv8qwk34tMfwP6338PzCP8+JD6cJ1nKt2CenDFQBND7qiJMj
+	xIAYCPtOdpgfylPHgl8ccBNV/2EpfJf89k2HSgbWgNeNhYvD3oVD8ifnxPW4MgSPaDjFI5VCs52
+	rDoLzGbU6bQhzM+mFqku/QTrihXfIDld8wcEv2FcSKZPVLyIclgwUbgUs+egIfxcpXkIqCIeOOl
+	Ht7ItncBnohnYnOX7o07r9PBQQ92vK05uZUlyl9rZhcXIGPiQ3+4lmlm4KJ/q+UNzkBxlcqJdh8
+	f4TxNPZL1s71CugEYshHsJ+JPgAwNFY+0+j8zvsjvsP62+90uMiqB0/XHsqBZ7pzxKK2ez7zbK8
+	oDfa6T+92vlFm5BsQUZ40igOECOm3clLeBaRQINft2f8+XsXsJJjSWIxzANItW4NlFd9jVQIID8
+	9rzfZKLq+DILyiEiggyA+l1nWRf6TLob4VU0kZcFKXEURzi/XrrzUD27jcJAieWSRXvT6BUFBi2
+	7Cpa+bieLwdjkdF71svgM77qJxEabw41cNjXMN+hNizSgndqhA0K4kfcDF083euvX8m9gyfKp03
+	snpK5MA63MA/uU1s+eQjrg=
+X-Received: by 2002:a05:690e:4503:10b0:67d:a0e0:1c8 with SMTP id 956f58d0204a3-67df4425b61mr7314888d50.40.1795929670176;
+        Sat, 28 Nov 2026 21:21:10 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33a1cddsm13609703d50.18.2026.11.28.21.21.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
-From: Vaskar Kafle <vaskkaphle@gmail.com>
-To: Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Guenter Roeck <linux@roeck-us.net>,
- fuse-devel@lists.linux.dev, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] docs: fix spelling mistakes
-Date: Sun, 29 Nov 2026 05:11:48 -0000
-Message-ID: <179592910887.2222.8084251064997207106@gmail.com>
+        Sat, 28 Nov 2026 21:21:09 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:21:06 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Marco Elver <elver@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
+	GONG Ruiqi <gongruiqi@huaweicloud.com>, Jonathan Corbet <corbet@lwn.net>,
+	linux-mm@kvack.org, linux-hardening@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
+	at boot
+In-Reply-To: <CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+References: <cover.1794506262.git.chris@chrisdown.name>
+	<CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+Message-ID: <awu2Qux1XD5TsFp_@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,50 +104,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Fix three spelling mistakes found while reading the documentation:
-two in Documentation/filesystems/fuse/fuse-caches.rst and one in
-Documentation/hwmon/dell-smm-hwmon.rst.
+Hi Marco,
 
-Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
----
- Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
- Documentation/hwmon/dell-smm-hwmon.rst         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Marco Elver writes:
+>One thing that users may want is an "all off" option, similar to
+>mitigations=off, should they wish to get max performance back with a
+>single option. So you could consider slab_hardening=off. But at that
+>point it may be more consistent to drop slab_buckets= and
+>kmalloc_partition= in favor of arguments to slab_hardening=, such as
+>slab_hardening=nobuckets,partition. This would mirror mitigations=,
+>and should cater to the usecase of slab_hardening=off to get max
+>performance with a single option.
 
-diff --git a/Documentation/filesystems/fuse/fuse-caches.rst b/Documentation/f=
-ilesystems/fuse/fuse-caches.rst
-index 0778dd3d..de1a452f 100644
---- a/Documentation/filesystems/fuse/fuse-caches.rst
-+++ b/Documentation/filesystems/fuse/fuse-caches.rst
-@@ -156,8 +156,8 @@ in several occasions:
-=20
- - When a new file system object is created (e.g. ``FUSE_CREATE``,
-   ``FUSE_MKDIR``, etc).
--- When a lookup is sucessfully performed.
--- When a dentry is sucessfully revalidated (``->d_revalidate()``).
-+- When a lookup is successfully performed.
-+- When a dentry is successfully revalidated (``->d_revalidate()``).
-=20
- A dentry expiry time can be set to 0, indicating that it is stale. This means
- that a ``FUSE_LOOKUP`` will be sent to user-space then next time it needs to=
- be
-diff --git a/Documentation/hwmon/dell-smm-hwmon.rst b/Documentation/hwmon/del=
-l-smm-hwmon.rst
-index 3e4e2d91..243ecd2d 100644
---- a/Documentation/hwmon/dell-smm-hwmon.rst
-+++ b/Documentation/hwmon/dell-smm-hwmon.rst
-@@ -180,7 +180,7 @@ models/BIOSes.
- For performance reasons the ``/proc/i8k`` doesn't report by default
- the AC status since this SMM call takes a long time to execute and is
- not really needed.  If you want to see the ac status in ``/proc/i8k``
--you must explictitly enable this option by passing the
-+you must explicitly enable this option by passing the
- ``power_status=3D1`` parameter to insmod. If AC status is not
- available -1 is printed instead.
-=20
---=20
-2.47.3
+That makes sense. In that case, in v4, I will have slab_buckets= and
+kmalloc_partition= go away, and slab_hardening= will take "on", "off", and
+[no]buckets and [no]partition as a comma separated list.
 
+>But I would not add options such as 'light', 'full'.
+
+Agreed.
+
+Thanks!
+
+Chris
