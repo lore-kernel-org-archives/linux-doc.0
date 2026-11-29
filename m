@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983732;
-	b=RbHg4cs94KvypncmSMr78/KIDqfJFPSVb89+qm+/jmHYf4Hnf/lIcgPy3PmpKBHLoHQn
-	 9zmbtv3DNnOe85s2YjDxoYgGpXLmbCciFMjwExSskuRsdvw4yP8Cug/RXaieWXTQAsL8q
-	 NwZgMd1oNhHw1dtZL9AVeXXnRZ6RIZv+wxV6a3WUa7R1VcXxqoksrEQmc8d7KcnOm3PbB
-	 XsV1XcHWOxEEOZUS9gUJXsCrQ2Pf6vQT1v/rfLXVJ8XZF6L9rtUphL78Bjhbf6amO7TMy
-	 HYBXUW3HVL5AyV1UajEoqbeIcnhZNXFGBtSdYOBpn51GZhMKQWBYvyAXB7Jlx4xmB+g==
+	t=1795985483;
+	b=NBq7VAQ5eyPMhHn+LME6UpmVCvMt8K9w/wahEsQ4jJy2KmPenkTamCPhU2IJrAF2M7mi
+	 BkRYlGIHc+PMpEqN9vwKvCfOkMEPczEjXqtdos+Pv4GB0sBNddE74OVq5kgRnwuLKuYD6
+	 Cptms8SOdnI9VbeyNYkLtRXu6haL5w5+/16HHKclOJSdx2UDu5Vu+gERnUyr7DdoGi9dl
+	 LXPDmaTIpsvkp1U4w9ho4aw2UuaTeKszH5dZ2GD0TcOR98CRSfP4Jb1ISHaPxOsPTqD4C
+	 hwtP7FcoghjWPzVg28L16CZH3YoTnF8CDknsjr28A6zzRcHWOFz/gymxavAQQNvu99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-	b=gsLSGJGHRBXVNV0ATBNYMjfgkRhLk/biw6ReKoIhUY/xohLoy9ZGGGAZx9LzgVwYx4c/
-	 E8i2g9SmZpex6S/AqWzOlVQrXInONySzktibheJ+M3FRZazZ4C6wUNffGEnyQH7kSwDdl
-	 gnbHO59VnmYM0mvB3K2VC2uP/RQmM8SyzuDrtBa7Zh9nUPZSl0+PGe/Wgq3QCVYTZSnuQ
-	 e6nNs48y7qYbP1VVl2+r4p0fNh6vtcajXZ6mLvAuDYmk+QdPjl0MVojpMAHZFrc5iNAIV
-	 6AgLaIJmIqoAf+A3EpcB4qmyeisBAmma5UJGhE2UayonjDv9vGXLN/8FmxZ2Z+Oe8bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795985483;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=W1oAZYpcuvd2hqF3ITleKvXYYcCSoV+UvUcmzK2j1Ks=;
+	b=LGTn4nCDTHhkVzTQB5ZjAUJPoENfFHrTiKzPV2OoJiI2JrmxCrfVcnKt3h6zwEodfoko
+	 fxlcSQIzAMhbSFBzRYLyCO/EFNKV9DzyqoyabFGOdbQK318mDfO5vh3ywlnmOsRpiYAxN
+	 TP7ZflOVNrVf9ac6q/+Lsm3W9DiknDCJIvMfHmGgzGF28nFqQOjpZTXsg6khABR+QFtGU
+	 cD9Nu80ViQy8oFSJmX4iw4+8ZNuSGBReRLEtIywF4B0cdGSoF5B1YbBr1VB47KfulQXPc
+	 aASCc4PTCnUzoUpkMDAAQ2Yx4niLVc27T3QkENJeR+PcM6WU9KYY82qP2l45ho1Jrrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="i/D836YK";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ7KXm1v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DAB606A68E
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 20:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DAB606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F46D606A31C;
+	Sun, 29 Nov 2026 20:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i/D836YK
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-384c78aa0dbso12146997eec.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 12:22:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795983731; x=1796588531; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-        b=i/D836YK+My36AwWuVO4T4YKPVufCE2zxFWputrursTLeWLiu70ldIQAIn1+w/5MYX
-         b75d7+Y6JsSuFLyec+Ulkr8wHWrMlnSDZhnv4hPFu+sx4BLZB1a4zCc0FCXPbMNU9/bP
-         yduqy9pLeIQhzRoZPy3yRSo/Epy2/Oe8xtDewwD0wjatfhypnHFtk77kNqzwB36/XXLo
-         t5ZzjXtwjaMIz7gXK/Sa004xbALBtkTiD1e2BGmUR5ZeSFd6WK7qr9vOvOl820SsPxJe
-         tkebsyScrmnn4FlC5j3CKEY/P7o9isgsP8QMNL16Lpcyc73E+/QEKR/PueB5SOItievl
-         yjlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795983731; x=1796588531;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+I087uAHFfr3vIi2QzJD6zDcj5fneQUT1cINxigykdY=;
-        b=TGxFj4lqdnIYB44AkWJgy34SXwuI1+xUXlYl1uTCr7ZUSWddDouaENjw3PPCQMzjOs
-         wFrtpg04nAYeO5B3fQRtgTJSwoz9I2Z8+sTYMuZ3wZ/Jo2Q76p0iO9Hwsp5QIFtWBkBe
-         R1tQAebD3NJzbne88aIqcE21xTPu39vq/fnhS20D89C/2f3DmOGCnhYhIaHKV8CWKv4g
-         ls1xybo/Rep80QN4t9qGu2U+7p56Vz/IXNFZ67H99ZS1b/DNAFMb5YdhXK/l9xBqTiFN
-         l9uMpucPptBuLC6zd1V19CSmXnUct0JRhjoQ6P3mHZoTT5L683K/GjrRCyOOpUiD2P30
-         X6ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0ZfUd7GSdoZwYyUWru6FZNzGR6Sx94kehVuL9C5VVg/AsCF+4xyOUp6KbvAXQb3liM0kiQI6wKzU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bGfR2PPioF5QHndf1h1tCg8uLPAyPHO0SgJe9aQi9ROpgFQI8
-	1Q33WvNQKx0mtfZWarqVepWiLUBdX2mE6LE+OcewxEd4fvqRxZcU6nb3wG8m10DIBRCKXgYLPYV
-	D1vKGtQ==
-X-Received: from dybgk2.prod.google.com ([2002:a05:7301:182:b0:385:e49a:dd09])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6486:b0:378:1191:43ca
- with SMTP id 5a478bee46e88-3863f1355b2mr25913017eec.18.1795983731013; Sun, 29
- Nov 2026 12:22:11 -0800 (PST)
-Date: Sun, 29 Nov 2026 12:22:03 -0800
-In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZ7KXm1v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B805D1F00896;
+	Sun, 29 Nov 2026 20:51:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795985482;
+	bh=W1oAZYpcuvd2hqF3ITleKvXYYcCSoV+UvUcmzK2j1Ks=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=MZ7KXm1vFSAr9c+N0Pysp4BDy8w8OrvzEkTZxreUY6m2MyiaRJdXorTaYcCo9TTFM
+	 TRjItIqUWvt5pnFAoLf+uqT01ro2ak57vtCt6ul04KYFzq61+Dc1iwkKFewFZHcxgi
+	 HyCfEaC8jKC3df2tkk4opRTKDq82TKudwUCoQvXxMOY/geN6SQHINYyGB8nJItbU98
+	 04/RAx0E9r7jn0GH9JptOrTAVTM5Svy1KyRf7az/fywFrqovVnCR2xPGStHhisT7U2
+	 eD/ogPtqjUZvgUqEq44KdzRfKibEXPjHmSFG8BWFZSFDaBN0mfNHT1GJxdeIkh4pYY
+	 /HGMovSZlsUEQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9BC392E9E6;
+	Sun, 29 Nov 2026 20:51:22 +0000 (UTC)
+Subject: Re: [GIT PULL] security-bugs.rst updates
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <878q2bk0al.fsf@trenco.lwn.net>
+References: <878q2bk0al.fsf@trenco.lwn.net>
+X-PR-Tracked-List-Id: <linux-doc.vger.kernel.org>
+X-PR-Tracked-Message-Id: <878q2bk0al.fsf@trenco.lwn.net>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux.git tags/docs-secbugs-7.4
+X-PR-Tracked-Commit-Id: 9fb6d9a19e51b413ef88f257e09f331febd0ee75
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: a30be8b2de97d6430a91246d7d72e36a3696c2fd
+Message-Id: <179598548130.2430692.3013280447745341320.pr-tracker-bot@kernel.org>
+Date: Sun, 29 Nov 2026 20:51:21 +0000
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Linus Torvalds <torvalds@linuxfoundation.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Willy Tarreau <w@1wt.eu>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,254 +67,16 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129202203.1183277-1-surenb@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129202203.1183277-3-surenb@google.com>
-Subject: [RFC PATCH 2/2] mm: split VM_FAULT_RETRY_LOCK_MM out of VM_FAULT_RETRY
-From: Suren Baghdasaryan <surenb@google.com>
-To: akpm@linux-foundation.org
-Cc: david@kernel.org, willy@infradead.org, ljs@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, rppt@kernel.org, jannh@google.com, ziy@nvidia.com, 
-	baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com, 
-	dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev, 
-	usama.arif@linux.dev, kas@kernel.org, muchun.song@linux.dev, 
-	osalvador@suse.de, dave.hansen@linux.intel.com, luto@kernel.org, 
-	peterz@infradead.org, linux@armlinux.org.uk, catalin.marinas@arm.com, 
-	will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org, 
-	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	agordeev@linux.ibm.com, gerald.schaefer@linux.ibm.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Suren Baghdasaryan <surenb@google.com>
-Content-Type: text/plain; charset="UTF-8"
 
-VM_FAULT_RETRY is returned for two different reasons.  It tells the
-caller that the fault handler had to drop its lock, usually to wait for
-something, so the fault has to be handled again.  With per-VMA locks it
-is also returned when the fault can not be handled under the per-VMA
-lock at all and has to be handled under mmap_lock.  The caller can not
-tell these two cases apart.
+The pull request you sent on Sun, 29 Nov 2026 10:36:02 -0700:
 
-Introduce VM_FAULT_RETRY_LOCK_MM for the second case and return it where
-the fault handler falls back from the per-VMA lock to mmap_lock. Those
-cases are:
-- vmf_can_call_fault(), when the VMA has ->fault but no ->map_pages;
-- __vmf_anon_prepare(), when the VMA has no anon_vma yet and mmap_lock
-  can not be taken without blocking;
-- do_swap_page() and do_huge_pmd_device_private(), because
-  migrate_to_ram() is not ready to operate under the per-VMA lock.
+> git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux.git tags/docs-secbugs-7.4
 
-VM_FAULT_RETRY keeps being returned in all the other cases.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/a30be8b2de97d6430a91246d7d72e36a3696c2fd
 
-vmf_anon_prepare() and hugetlb release the per-VMA lock based on the
-result of __vmf_anon_prepare(), so make them check the new code.
+Thank you!
 
-should_retry_mm_fault() accepts both codes, so page fault handlers keep
-retrying under mmap_lock in both cases.  VM_FAULT_RETRY_LOCK_MM is never
-returned for a fault that is handled under mmap_lock, so the checks done
-after such a fault are left unchanged.
-
-No functional change intended.
-
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
----
- Documentation/filesystems/porting.rst |  4 ++--
- include/linux/mm_types.h              | 13 +++++++++++--
- mm/huge_memory.c                      |  2 +-
- mm/hugetlb.c                          |  9 +++++----
- mm/internal.h                         |  2 +-
- mm/memory.c                           | 18 ++++++++++--------
- 6 files changed, 30 insertions(+), 18 deletions(-)
-
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index e41466904501..94db82f2195f 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -944,8 +944,8 @@ Calling convention for ->huge_fault has changed.  It now takes a page
- order instead of an enum page_entry_size, and it may be called without the
- mmap_lock held.  All in-tree users have been audited and do not seem to
- depend on the mmap_lock being held, but out of tree users should verify
--for themselves.  If they do need it, they can return VM_FAULT_RETRY to
--be called with the mmap_lock held.
-+for themselves.  If they do need it, they can drop the per-VMA lock and
-+return VM_FAULT_RETRY_LOCK_MM to be called with the mmap_lock held.
- 
- ---
- 
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 7a80c904eab9..b46a9dbfe2c8 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1711,6 +1711,8 @@ typedef __bitwise unsigned int vm_fault_t;
-  *				fsync() to complete (for synchronous page faults
-  *				in DAX)
-  * @VM_FAULT_COMPLETED:		->fault completed, meanwhile mmap lock released
-+ * @VM_FAULT_RETRY_LOCK_MM:	fault can not be handled under per-VMA lock,
-+ *				must retry under mmap_lock
-  * @VM_FAULT_HINDEX_MASK:	mask HINDEX value
-  *
-  */
-@@ -1728,6 +1730,7 @@ enum vm_fault_reason {
- 	VM_FAULT_DONE_COW       = (__force vm_fault_t)0x001000,
- 	VM_FAULT_NEEDDSYNC      = (__force vm_fault_t)0x002000,
- 	VM_FAULT_COMPLETED      = (__force vm_fault_t)0x004000,
-+	VM_FAULT_RETRY_LOCK_MM  = (__force vm_fault_t)0x008000,
- 	VM_FAULT_HINDEX_MASK    = (__force vm_fault_t)0x0f0000,
- };
- 
-@@ -1743,12 +1746,17 @@ enum vm_fault_reason {
-  * should_retry_mm_fault - Check whether a page fault has to be retried.
-  * @fault: The fault result returned by handle_mm_fault().
-  *
-+ * A fault handled under the per-VMA lock can fail with either
-+ * VM_FAULT_RETRY_LOCK_MM, when it has to be handled under mmap_lock, or with
-+ * VM_FAULT_RETRY for all the other reasons to retry.  A fault handled under
-+ * mmap_lock can only fail with the latter.
-+ *
-  * Return: true if the fault was not handled and the caller has to retry it,
-  * false otherwise.
-  */
- static inline bool should_retry_mm_fault(vm_fault_t fault)
- {
--	return !!(fault & VM_FAULT_RETRY);
-+	return !!(fault & (VM_FAULT_RETRY | VM_FAULT_RETRY_LOCK_MM));
- }
- 
- #define VM_FAULT_RESULT_TRACE						\
-@@ -1764,7 +1772,8 @@ static inline bool should_retry_mm_fault(vm_fault_t fault)
- 	{ (__force u32)VM_FAULT_FALLBACK,            "FALLBACK" },	\
- 	{ (__force u32)VM_FAULT_DONE_COW,            "DONE_COW" },	\
- 	{ (__force u32)VM_FAULT_NEEDDSYNC,           "NEEDDSYNC" },	\
--	{ (__force u32)VM_FAULT_COMPLETED,           "COMPLETED" }
-+	{ (__force u32)VM_FAULT_COMPLETED,           "COMPLETED" },	\
-+	{ (__force u32)VM_FAULT_RETRY_LOCK_MM,       "RETRY_LOCK_MM" }
- 
- struct vm_special_mapping {
- 	const char *name;	/* The name, e.g. "[vdso]". */
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 4fc888ddfb69..23a5dfe05824 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1479,7 +1479,7 @@ vm_fault_t do_huge_pmd_device_private(struct vm_fault *vmf)
- 
- 	if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
- 		vma_end_read(vma);
--		return VM_FAULT_RETRY;
-+		return VM_FAULT_RETRY_LOCK_MM;
- 	}
- 
- 	ptl = pmd_lock(vma->vm_mm, vmf->pmd);
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 4386425b5ce5..4f3eea0b1e67 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6130,9 +6130,9 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
- 
- 	/*
- 	 * We must check to release the per-VMA lock. __vmf_anon_prepare() is
--	 * the only way ret can be set to VM_FAULT_RETRY.
-+	 * the only way ret can be set to VM_FAULT_RETRY_LOCK_MM.
- 	 */
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vma);
- 
- 	mutex_unlock(&hugetlb_fault_mutex_table[hash]);
-@@ -6391,9 +6391,10 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- 
- 	/*
- 	 * We must check to release the per-VMA lock. __vmf_anon_prepare() in
--	 * hugetlb_wp() is the only way ret can be set to VM_FAULT_RETRY.
-+	 * hugetlb_wp() is the only way ret can be set to
-+	 * VM_FAULT_RETRY_LOCK_MM.
- 	 */
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vma);
- 
- 	mutex_unlock(&hugetlb_fault_mutex_table[hash]);
-diff --git a/mm/internal.h b/mm/internal.h
-index f865d7b0c94b..a65192d8358d 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -574,7 +574,7 @@ static inline vm_fault_t vmf_anon_prepare(struct vm_fault *vmf)
- {
- 	vm_fault_t ret = __vmf_anon_prepare(vmf);
- 
--	if (unlikely(ret & VM_FAULT_RETRY))
-+	if (unlikely(ret & VM_FAULT_RETRY_LOCK_MM))
- 		vma_end_read(vmf->vma);
- 	return ret;
- }
-diff --git a/mm/memory.c b/mm/memory.c
-index e0f1aeed713c..682d1167eb49 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4021,7 +4021,7 @@ static inline vm_fault_t vmf_can_call_fault(const struct vm_fault *vmf)
- 	if (vma->vm_ops->map_pages || !(vmf->flags & FAULT_FLAG_VMA_LOCK))
- 		return 0;
- 	vma_end_read(vma);
--	return VM_FAULT_RETRY;
-+	return VM_FAULT_RETRY_LOCK_MM;
- }
- 
- /**
-@@ -4037,7 +4037,8 @@ static inline vm_fault_t vmf_can_call_fault(const struct vm_fault *vmf)
-  * do with only the per-VMA lock held for this VMA.
-  *
-  * Return: 0 if fault handling can proceed.  Any other value should be
-- * returned to the caller.
-+ * returned to the caller.  VM_FAULT_RETRY_LOCK_MM is returned with the
-+ * per-VMA lock still held if the fault has to be retried under mmap_lock.
-  */
- vm_fault_t __vmf_anon_prepare(struct vm_fault *vmf)
- {
-@@ -4048,7 +4049,7 @@ vm_fault_t __vmf_anon_prepare(struct vm_fault *vmf)
- 		return 0;
- 	if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
- 		if (!mmap_read_trylock(vma->vm_mm))
--			return VM_FAULT_RETRY;
-+			return VM_FAULT_RETRY_LOCK_MM;
- 	}
- 	if (__anon_vma_prepare(vma))
- 		ret = VM_FAULT_OOM;
-@@ -5046,7 +5047,7 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 				 * under VMA lock.
- 				 */
- 				vma_end_read(vma);
--				ret = VM_FAULT_RETRY;
-+				ret = VM_FAULT_RETRY_LOCK_MM;
- 				goto out;
- 			}
- 
-@@ -6744,9 +6745,9 @@ static vm_fault_t handle_pte_fault(struct vm_fault *vmf)
- 
- /*
-  * On entry, we hold either the VMA lock or the mmap_lock
-- * (see FAULT_FLAG_VMA_LOCK).  If VM_FAULT_RETRY is set in
-- * the result, the lock is not held on exit.  See filemap_fault()
-- * and __folio_lock_or_retry().
-+ * (see FAULT_FLAG_VMA_LOCK).  If VM_FAULT_RETRY or
-+ * VM_FAULT_RETRY_LOCK_MM is set in the result, the lock is not held
-+ * on exit.  See filemap_fault() and __folio_lock_or_retry().
-  */
- static vm_fault_t __handle_mm_fault(struct vm_area_struct *vma,
- 		unsigned long address, unsigned int flags)
-@@ -6966,7 +6967,8 @@ static vm_fault_t sanitize_fault_flags(struct vm_area_struct *vma,
- 	}
- 	/*
- 	 * Per-VMA locks can't be used with FAULT_FLAG_RETRY_NOWAIT because of
--	 * the assumption that lock is dropped on VM_FAULT_RETRY.
-+	 * the assumption that lock is dropped on VM_FAULT_RETRY and
-+	 * VM_FAULT_RETRY_LOCK_MM.
- 	 */
- 	if (WARN_ON_ONCE((*flags &
- 			(FAULT_FLAG_VMA_LOCK | FAULT_FLAG_RETRY_NOWAIT)) ==
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
