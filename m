@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988479;
-	b=XRly5c0Ov1iNS59CIvR5Bmu0VZPwDDvuOK5KWaXyOuqvb0BIKUf1wySI80Qj+ACW/OXG
-	 9wTTXukCADDxMPvPbI7qO3zUZGAfSZGvkvykOB9qZwcgLYxMmyFE5vymgwSv7wLRDmy+w
-	 zFTEzpieXtcUD7pJpcEiYUxLmR3dxzYJVhINmIhDcI8f1XUxQtCqAZR5DSEVuuWl5EEqz
-	 BMbZ/4IIZ84i+2NbgAq/99kMlDAZHdVJyfJnCDXo5qZFYShjuO8K3qWzwd2yvGYMd8W+o
-	 B+MPUlHXtImCi/btJFew3xXxmf9HDDOVOHVZvAyDADPwNMsFN49p5AC+EVcg1KBgeXQ==
+	t=1795988487;
+	b=JVpk1pgK7kIDaoeriukP8IefbdkdClEOLOiKAB7b7br2ENfRmGmOYdznb7QX3xhz1rDf
+	 +8OXl8jC3AcMxuWalc1lmsfZfir24yIRXZ+c1gvOSaAuAgp5gi5RRamAV1s7X06ysa+1k
+	 AAGtjdkZeDLixcBYrIO9cOfy26Wd/7j+jQjC9x4kYEITkPFa3bZO1D++O97tRQgUDGx34
+	 Ci+dCyJZ4MRAseyjA5div2m6CZ+5NFsm7+qUaMmiVeMEQvFeiKvhD6ighgUbgmdrI/8/H
+	 prtnKYzJjdV/N1toHsogpU/v9MJrBUU2yOn+R5mS8g+TpMtzm0vPJgpF3R1k3trsYQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vY1ybWNep9dp4QumEI887mKVEQeFVbvSecu1f8BIAzI=;
-	b=Z4U/aJJybtuuiovpOiFxjKv7SacG0q4fwo6a5clhHyynCljFnLZexjm8Q5yYaOZiiqWq
-	 vb12mwq96rWy1VMjAWFHJhihTR2UyxBFKVSqAr8ufdtkQrQ2CLQwgHOBLBZZF4ygEKHsf
-	 /2IGMlx9nys8mGaHv3CDBEJ8Ch2JtxkBqOMvCRe90SKSqitFajBA+yP0wZwYUWo7oK9F6
-	 E6usZJk4K3PMvaP7HDSOTP2vyc+4+eVyyT0Ctx+k7xalrLoj2lmy4MCDJ+XfqVnaCDgHp
-	 /3tIqe2e0HyAhPD7IbyXiBz+FKLMmP1XNrHG770e9GzbY53z+BTPP1zco+jIWcHB4PA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Vs5jWDjbRRRyQiZ/s3VFUtDGBzkYtf4RgVtWzzc0W0M=;
+	b=QANVbRIGFeVUloWIaQvlDpUDiDsO1EulnmeRRakt0NFkAy4a9AZfzTgTV6YE6J/Ho01v
+	 GWoDmCl438wBqMVugUP571zcrLyM4vjGy3NbJy8YWgpG7PDV0F1cUFGbsNxJhIjc40blG
+	 IG2x0b171/nTJyI+n1zmxFqM+gywFwTgmD8n6mWLhaKpG3C0uEiStXzFm9lH+GSdUTD8o
+	 rNQIZ9LpvdviQQedTnNaOD4biuHhDlL+v6xO2kR6FqrHfkW7NlZNv7aaYSUxYQaLOgqYP
+	 dhTwmtIYcy32DGpeQsXDVOBjBQzwnmkmlWl+i7fGt1wJ+WvhdI7tOduqVj34w06q/Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8+8OQQk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCSrh6Je;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C6EB7606A31C;
-	Sun, 29 Nov 2026 21:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B52C2606A329;
+	Sun, 29 Nov 2026 21:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8+8OQQk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1D0181F00896;
-	Sun, 29 Nov 2026 21:41:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCSrh6Je
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A7CDF1F000C1;
+	Sun, 29 Nov 2026 21:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988479;
-	bh=vY1ybWNep9dp4QumEI887mKVEQeFVbvSecu1f8BIAzI=;
-	h=From:To:Cc:Subject:Date;
-	b=Q8+8OQQkKWBvc8+ZMu6zNp9ldV+Goss2DfS4/T5JyExY/EOZDdlU12fnl+JgI0xU3
-	 aFr5H52CXw2RSZ6Twk+r3XH4aXV03xgj/CCCKxkD7fo4HABEme/VcAgbEi+GRY4QZG
-	 jZvh9z0X4xbnYrpZk08bhapxfdxE6Bd/Lw1f+I1/YuIYQkvWzciuxcWOVMgTadO24e
-	 CQXEwgyIGKBNqs7jeJBcjogN4goOkSVI+S6Tl9JllqohkYPvUqbDNYdbWpBeBKD0Al
-	 FyfzWqTzJbZF23SfUM/CmFDyqLpR4QmO2qrca3y1O2NPWxKGsHwcapGvbxACcD333T
-	 a/Gnxc8/RfKRQ==
+	s=k20260515; t=1795988487;
+	bh=Vs5jWDjbRRRyQiZ/s3VFUtDGBzkYtf4RgVtWzzc0W0M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HCSrh6JePLONwCWacXvIxSsHDfocuQVUu8zTog7OD+R4WqliFukz14oQ8CficYR98
+	 Yr4jzEoyPN/tNNNSXHJAzKxlMJQeM3ejyaVf7JTLS6uOW9kNS7ox1dIleyeSLmp2IF
+	 pWP+ZBF77F28ATwEWmnQffcKdvla8YASjuGe8faaWhlXONyqUUpkc35i9dV8LGDGKH
+	 56UmdMM59vkdujBXS6/GKuTE2pdI9dSn5UMoor5qkIqzWZiM4m/uU5y5k3NOhfC8rV
+	 AcdTNlsg+Ntz1N6TYucmIHgQ2gat0dsOs+q1Flf22QF5MIulUJnU9VUMYcoSdEfR2i
+	 yqBiHz7k/Zz3A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -52,11 +52,14 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH 0/2] KEYS: Fix credential handling in lookup_user_key()
-Date: Sun, 29 Nov 2026 23:41:12 +0200
-Message-ID: <20261129214115.3043489-1-jarkko@kernel.org>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] KEYS: Reject keyring creation with overridden credentials
+Date: Sun, 29 Nov 2026 23:41:14 +0200
+Message-ID: <20261129214115.3043489-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129214115.3043489-1-jarkko@kernel.org>
+References: <20261129214115.3043489-1-jarkko@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,47 +71,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The commit messages looked a bit too stub so I refined them just a bit
-and piggybacked these changes for a sanity check round:
+Creating a thread, process, or session keyring in lookup_user_key()
+installs new task credentials via commit_creds(), which triggers a
+BUG_ON() when the task runs with overridden credentials.
 
-1. Return the user session keyring directly on non-creating
-   KEY_SPEC_SESSION_KEYRING lookups instead of mutating task credentials.
-2. Reject KEY_LOOKUP_CREATE with -EPERM when subjective credentials are
-   overridden, avoiding the BUG_ON() in commit_creds().
+Reject KEY_LOOKUP_CREATE with -EPERM when credentials are overridden.
 
-Hope this helps with the clarity. They are pushed to my -next mirror
-branch but I can still either drop or add more tags. If nothing comes
-up, I'll just move forward with the PR.
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: 3b11a1decef0 ("CRED: Differentiate objective and effective subjective credentials on a task")
+Suggested-by: Jann Horn <jannh@google.com>
+Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261127121433.2400766-2-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ Documentation/security/keys/core.rst | 3 ++-
+ security/keys/process_keys.c         | 6 +++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Link: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
-
-Cc: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>
-Cc: Guicai Ma <maguicai@kylinos.cn>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-
-Jarkko Sakkinen (2):
-  KEYS: Return user session keyring on lookup
-  KEYS: Reject keyring creation with overridden credentials
-
- Documentation/security/keys/core.rst |  7 ++--
- security/keys/keyctl.c               |  5 ++-
- security/keys/process_keys.c         | 50 +++++++++-------------------
- 3 files changed, 22 insertions(+), 40 deletions(-)
-
-
-base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
---
+diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+index e3a215e55f81..a60b2f725a0b 100644
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -168,7 +168,8 @@ The key service provides a number of features besides keys:
+      If a process attempts to access its session keyring when it doesn't have
+      one, the default user session keyring for its current UID is returned
+      without being installed into its credentials.  If creation is requested,
+-     an anonymous session keyring is installed.
++     an anonymous session keyring is installed, failing with -EPERM if
++     credentials are overridden.
+ 
+   *  Each user has two quotas against which the keys they own are tracked. One
+      limits the total number of keys and keyrings, the other limits the total
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index cdf03b8124d0..c878a5f8d47c 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -633,7 +633,8 @@ void key_register_fs_verity_keyring(struct key *keyring)
+  * to a key or the best found key was a negative key; -EKEYREVOKED or
+  * -EKEYEXPIRED if the best found key was revoked or expired; -EACCES if the
+  * found key doesn't grant the requested permit or the LSM denied access to it;
+- * or -ENOMEM if a special keyring couldn't be created.
++ * -ENOMEM if a special keyring couldn't be created; or -EPERM if KEY_LOOKUP_CREATE
++ * is requested while credentials are overridden.
+  *
+  * In the case of a successful return, the possession attribute is set on the
+  * returned key reference.
+@@ -652,6 +653,9 @@ key_ref_t lookup_user_key(key_serial_t id, unsigned long lflags,
+ 	key_ref_t key_ref, skey_ref;
+ 	int ret;
+ 
++	if ((lflags & KEY_LOOKUP_CREATE) && current_cred() != current_real_cred())
++		return ERR_PTR(-EPERM);
++
+ try_again:
+ 	ctx.cred = get_current_cred();
+ 	key_ref = ERR_PTR(-ENOKEY);
+-- 
 2.47.3
 
