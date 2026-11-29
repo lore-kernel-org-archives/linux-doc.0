@@ -1,83 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976414;
-	b=E/ZqIuDTvU+sXg3D+Vjh9RYXVi6HeOZSaZiaZvITk9IQSkvjbDbv8ZdFcuI2QHVvWw0B
-	 lO8gw2iF0AomDl+njZfJ3D4uxTqzw9KV10Q8zMxDIuJAKru7d7dWhIe2VfnaArtFBuJK3
-	 8IkhkZK2/cnAJl0tiEcnuNQ4fi3CZYS1RbGRJdRm1gZUj7FSE/jO67GfsS8weRMzIQ+li
-	 ggSPoMYk0yaV6qTUJspczOzN+CPcQt5QjQlI305OA1m+ssqrVDzTFIGLgNd+Cw57Bbsx/
-	 t62jeEOaSDNfLZE3H77QFVy38o/SUjSmbYHwAIWDstOqi95OCdLcAGnPe8vDOWSdc/Q==
+	t=1795976525;
+	b=RLbYZQ6V34oxvAxGZ1/+CtyDrC+LlQWKgQ6jbMbP4ZGxFt2dppG74Lx9i9FKnzx8h7xE
+	 o4bqxzMP5c4pg2LBvdhzaA5bd3KoRMARdwOGT+VsPuduXsKUwap41WQTniSywyNy7LauP
+	 abNNbm4/ZBalkD/QbqAMOec+8cHcAglHVeYCDegPHiDkd9a4ZreseuDFdMLnzFToXFpi2
+	 ONmomhhWygbE1n0xLZzdAIzpq5Y3BKBtzA7nxzIyrte7oXV4rTKIN+R4mja1e+LP/5dU4
+	 sAPnvnKAVRvPNLWk611ME0SlLs9Ce2xhqa/SDZBbA78wPARoeYGkfZm+t8Zh5rdSVNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
-	 References:In-Reply-To;
-	bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-	b=GRzOQZMyHZRI6I/oOBQngZju8UfI73yL43VDiuj6BaQeeRxTsdHufQRqT8w4pIeNmMQf
-	 PmnhCVF569/8sg+qx/WpEMbFvZSlNgPI7etL+3FrE7suDQuDXmQGuUlCKTuin285S9GBi
-	 KvRod/3VKs6A5pVUoO2gAJLEWicmybOIyQxUx5Wgmi+3PLhwHU2lgfeHinO56Rdaxz+uV
-	 iVOKbAJa/AwLidZSv/vg1oP1LuHz0SZ/LpT4CWHnFuuocWDBOFtlxWupGJs0nPb+MiWtD
-	 ShqmZqJ8j+kXdry1Q5tTUEP1QzuIkFxAucZ5gF4InmuXI8/XVh6ZVgm+qz5tvX8QjCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976525;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+	b=U+lydGVElaQ9fffJp0ZFDL/KGQ2ZDzrJOF+oIYSM2kb4M6AIoVYJKViQTpBFZGm0a2T1
+	 rp9MA2SgkQJDHZSLYqP8V9f57adoOJ8v/3y7GnFrAwRnGheUYzou7+xghNXwW/MbJTDcl
+	 n1mM8wmJwA29LaeEOcgmlo4eQJHZqduGKxRoIumgBNRCMe/d39EPU5L4VN7bwOF9HSqsP
+	 PNHhA9fb6HyXdmRCBpzYdhlGZyVP/aasEBJDUSQnZAnxGY3y/cwbIGCaDcLTHwdugQQah
+	 yezBSJB7mHeD/oTcleR46utRskY9nK+5aL6SV+HUt7cHPgbJrVP95oUaQ6vMHJh4IFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrNJ5hqj;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3968606A31C
-	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3968606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE2D606A31C;
+	Sun, 29 Nov 2026 18:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE2D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrNJ5hqj
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso74188855e9.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 10:20:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795976412; x=1796581212; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-        b=ZrNJ5hqjMuehnHAEJZagCTCbODXJ3psRNqRrKDEJj02FgxUopOaK/ynh6lTCbuQ1hY
-         DzyImEbxVKIP7sMVVhmO9MGLdi+tVEtgvn8dXduhcgNUkLGX9jCHVDwGLSQKqVD+LlOL
-         7cEJKC0JTfcW1Pic7TsGOUinEnY4EygWBSIsdh+cnoIAti2NgMd4ODA27Oo8ce1B1ODE
-         9gL33lvTgNDD0oS0Z7YTXoI00tc9pLx9E6Mv13VpmMWLu5dhzvHXyRU0tJc7Ry8VGR31
-         gIQi6Fa1uD037OhkZAWEph2aN8CSw9ix6xQqsNTRPH1gecBjWLwWE27k+Fe0X4Bb4zpb
-         71sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795976412; x=1796581212;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ow0gh1mmdygv9Aa1zDYMwfVwIzWsW3h0z63AOxRo408=;
-        b=HkvYV1Tv0LYgqdG4W0IQIgLs3vjym1PxbM0HjkpGVCdsbW5UPcLruu2nfXvoKa75T1
-         w3imjhiQ6Ks9s2qsJuthhbkGFm3umKV2FNHFWTv1O9IlIcZwNWugTda6xdZdNdx12lBb
-         STYVi90eQBZZRW0vrDK1hkpMhV7bo9v8hdbp5k2C015ivNZBr/WxzGtzXx67lLLxERXp
-         Uu7JY9VOdtiVxcMggN2Olyl+7PuZt2HKZdanzM+lamZevdaeAnrILlcvdQt2Bmgnsb5q
-         8RPBfC1tN44MhtTrs+r7iuDzxbVFUZgmcVJzDFOm7rnS+GApqqaWLdyfKOCfVJexc2Oi
-         fUjg==
-X-Forwarded-Encrypted: i=1; AL+hErEvTL0TJZwxT12Iymq/sbvR5ZsRfKWd8TtZdlajAFfyYIuQXPJqf52+maPF1oN/wXM9/hWdkWHYFLA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zJg9XaegrLMxJTawn1l/lixbSP1d2917PXHSTQfNYx5DoFeuO
-	U8jEl8OjiIWn6q60+LSGc3jz1kv6Jaxa7e6ZAjf219FSaY/pHGwPb8Zo
-X-Gm-Gg: AZFdTZfR61J3GWSZPrwaI2j6MlzmgC9p3mJQQ+69bGbhIeuDSyOnhXmHTrpWKsNQNoN
-	4HbvtxBAxmKcVqLZMZnfjVzZXIzM5ser7w/IoZAI99EVKP3kPDyI0qppLLTmfuAFqDuXjMKx3rX
-	V3ifQoAqlH2+fqVjm78jMiSTUR1EU7UtOrT/VkFE0N44HHhH+hlPPSgQ01YAjUENa5juRAY0ERF
-	fNnmtcUkmD6JimYd/faM9wvsosQVAc+fS0Ks7MdgaEMX0AKfEcj+wWD/PZiqv26VqvU4yjUkn3R
-	xyK0SHlsm3CEVOySHB5yerYchSYNQbaSTLsvVzPBGrre1mFtbmXqdXhJs1olFxcyzRu2xUAJvNq
-	uOdSB7grseZd9eRzgXNp8KmZSWR06L3/kiuJ6vjFQK/JuNqJJyhG1eaBB3s0xfYWIM1B6HXM2IS
-	i75aKvVwBTGnFxDYRcKrRCILtdeUxmPXjqZcfgllHdxbz2OBaQTvg0JIou56Zb80VVehLWsFMIK
-	rtJiE66ifVm4fAHK7CJOyLKmBmc3ojDNZ8HxnigvVkxPr+aXm2IY0ZdCaM8najAm6y01huu2pyU
-	em1MYVc1fB+I8HQwpTj5HMPQdA==
-X-Received: by 2002:a05:600c:154e:b0:4a3:59ee:86b with SMTP id 5b1f17b1804b1-4bb887c3b63mr646170455e9.4.1795976411684;
-        Sun, 29 Nov 2026 10:20:11 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm885774235e9.5.2026.11.29.10.20.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 10:20:10 -0800 (PST)
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795976521; x=1827512521;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+  b=P3mJDqp+d+ChX/NWBleHAd/zc46WugeZ1LRRTVtjUAs0giMV3b6sLmGJ
+   MJDeDd0PllXd5W8pRzkH7PDMhvcuonHtJK6fSBqbPCoJgwnySzqm7jhzA
+   GafzZi3XvY/abWGQKao/90TdunRSwlLrfHWUILaC7++XBq2wC/q8AHCEm
+   x73vHl6GqGxoh4arZ34F4zH23wDZ0skUrWEjteDn26T037NR386qKBFUQ
+   JZZdy+QEVEWF66uLD7AxFUAL7EbTl+trbZK3dxhRTxe7GLahz6OAbcUze
+   c4QiKfTzmh0WLkKoy3KT9kmn5NV1xWG+EXYa6OKyRsv+EcOf9EMWE0pxd
+   A==;
+X-CSE-ConnectionGUID: v7qtM1bxQUu1TzCCpnj8Ug==
+X-CSE-MsgGUID: eUS3GPehRMWZshH/2I9CQA==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="34939675"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:21:58 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:26171]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.6.41:2525] with esmtp (Farcaster)
+ id cb552a80-6dde-4001-9113-7868ab2b96f4; Sun, 29 Nov 2026 18:21:58 +0000 (UTC)
+X-Farcaster-Flow-ID: cb552a80-6dde-4001-9113-7868ab2b96f4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:58 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:54 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sun, 29 Nov 2026 18:21:29 +0000
+Message-ID: <cover.1794820000.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,229 +91,76 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 19:20:02 +0100
-Message-Id: <DN7WI1DL7U19.G3OYMUYQGEL0@gmail.com>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
-In-Reply-To: <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-On Sun Nov 29, 2026 at 11:11 AM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->
-> "vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
->
-> This is not the best description of this change.
->
-> A better description would be
->
-> "vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->
-> Which is exactly the behavior change that I asked you to spell out.
-> You spelled it out in the cover letter, but not here.
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-Hmm ok yeah now I understand what you mean.
-I should make the commit more about "let userspace know we have these
-too" instead of just a "add missing flags".
+Alex
 
-> The commit message should also mention FS_IOC_FSGETXATTR
-> but for brevity the subject above is enough.
+Changes in v2:
 
-what about this?
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
 
-"vfs: fileattr: advertise COMPR/ENCRYPT xflags on get"
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
 
-and the masks patch could become:
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
 
-"vfs: fileattr: add xflags masks to internal and user API"
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 804 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 236 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |   4 +
+ 5 files changed, 814 insertions(+), 256 deletions(-)
 
-> The commit message should also mention FS_IOC_FSGETXATTR
-(And I'll add this to the description)
 
->> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> _masks API upgrade for fs/ntfs ([1] and newer versions).
->>
->> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
->> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-write
->> for some filesystems and read-only for others, to avoid breaking
->> existing filesystems.
->
-> This sentence is very hard to understand, because it is missing some
-> important information.
-> The CASEFOLD flag (and now COMPR) is only read-write via the legacy
-> SETFLAGS ioctl and read-only via the xflag apis.
-> Also in your documentation patch, you list them as RO/RW which does not
-> fully convey this meaning.
-> Don't forget why you started this patch set - BTIME is also going to be R=
-O
-> on some fs and RW on others, but in a very different category than those =
-two.
->
->>
->> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
->> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
->> all filesystems.
->
-> ... in all the uapi flavors.
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+-- 
+2.47.1
 
-Hmm, yes, but I should mention both "uapi flavors" and "filesystems",
-since casefold can be toggled only with SETFLAGS, but not on all
-filesystems, while saying that ENCRYPT is read-only for all uapi
-flavours doesn't mean that no filesystems supports setting it (well, in
-this case that's true, but in general there could be a filesystem that
-decides to expose a FS-specific ioctl to enable/disable
-FS_XFLAG_ENCRYPT and that reports FS_XFLAG_ENCRYPT in fileattr_get).
-
-Anyway, I'll change the message to be more easily readable and mention
-these cases.
-
->>
->> Also update vfs fileattr_fill_* helpers to convert these two flags as
->> well.
->
-> That's backwards. It's not the "Also" it's the main dish, as my comment
-> about the patch subject implies.
-> There is no "Also" in this patch - it does one thing.
-Fair, will change that.
-
->>
->> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.co=
-m/ [1]
->> Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.11
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c           | 8 ++++++++
->>  include/linux/fileattr.h | 7 ++++---
->>  include/uapi/linux/fs.h  | 2 ++
->>  3 files changed, 14 insertions(+), 3 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 5d3834f4405b..314d779e41d6 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 =
-xflags)
->>                 fa->flags |=3D FS_VERITY_FL;
->>         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
->>                 fa->flags |=3D FS_CASEFOLD_FL;
->> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
->> +               fa->flags |=3D FS_COMPR_FL;
->> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
->> +               fa->flags |=3D FS_ENCRYPT_FL;
->>  }
->>  EXPORT_SYMBOL(fileattr_fill_xflags);
->>
->> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
-lags)
->>                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
->>         if (fa->flags & FS_CASEFOLD_FL)
->>                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
->> +       if (fa->flags & FS_COMPR_FL)
->> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
->> +       if (fa->flags & FS_ENCRYPT_FL)
->> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
->>  }
->>  EXPORT_SYMBOL(fileattr_fill_flags);
->>
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index fb158269b4ea..9a8de4190133 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -12,17 +12,18 @@
->>  #define FS_COMMON_FL \
->>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->>          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
->> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
->> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
->>
->>  #define FS_XFLAG_COMMON \
->>         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->>          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
->> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
->> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
->>
->>  /* Read-only inode flags */
->>  #define FS_XFLAG_RDONLY_MASK \
->>         (FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
->> -        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
->> +        FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING | FS_XFLAG_ENCRY=
-PT | \
->> +        FS_XFLAG_COMPR)
->>
->
-> The addition of FS_XFLAG_CASEFOLD in FS_XFLAG_RDONLY_MASK and not
-> in FS_XFLAG_COMMON left the code in a very fragile undocumented state whi=
-ch
-> took me personally a lot of time to figure out.
->
-> Let's please document the meaning of these macros better.
-> I propose something like:
->
-> /*
->  * FS_COMMON_FL/FS_XFLAG_COMMON are preserved through RMW
->  * cycle via either uapi flavor.
->  * They may NOT include flags which are read-write via one api flavor and
->  * read-only in another (e.g. CASEFOLD, COMPR).
->  */
-> #define FS_XFLAG_COMMON \
-> ...
->
-> /*
->  * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
->  * The respective flags may be read-write via the FS_IOC_SETFLAGS ioctl.
-> */
-> #define FS_XFLAG_RDONLY_MASK \
-
-Yes I agree, I'll add these to v4.
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawxs0gAKCRDmj22qf5IG
-XE1dAP9HI0MZWGxSqaDITJoPjScqEK8WFXh1aLfDEqxdIdw5nAD/eYQvju2L0qJy
-7AOHwpAAlgClZZAtiXgEz6WmiPLzhQI=
-=NtbT
------END PGP SIGNATURE-----
-
---7b0bd7f55c600d83f6b8122fba54f09b1885be508bfe8189a1af477ef183--
