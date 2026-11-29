@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795939535;
-	b=nTzHgBZOEZ4gnc8ZMeEvtxpjZ/TdmnqODNDEvZFoCvMVkxc6FrYptwUgltc/W2sA2SGz
-	 nYrcxWYFUR7Ho/b/SmlWu35a9/P/kLBf63dbp2a5UtpP5gHRC/5b7wIjb0kymOK1bXX5C
-	 PFJo7wm366Grtu04G3aVL4h8TQxekgjbW1JcatUvHeWcsCX6p3Hg2zRZJPjX+p9ByLJXO
-	 iikEn9JykQJ/m7Ic6ht8Npzy2AnQPLin4bUQ2o3TiKbbbrgVnijVCPSx/rAMstXhDVjfN
-	 +Ce6V8/b4Ara1ACpL9qAz0nbBdmbCXsbXE774+42rVEteg84EXMMV3CXOv9wHsfmGFQ==
+	t=1795940312;
+	b=vEM1cVsUAGAAZ544sUOdGC0s/9iDJ6DUpPx4Hqojdi60Dutulqun7O3xrq9OLxVUBr1E
+	 unFpcKZ7CT1BXBww381v+jNj6haL/ylfUAzIleECOnxPislBibnB5NB9TvjQUZcqFMwHE
+	 PusE59J2+ZMobXSYDerHjEZpZsTaT6eZh/KXsYXVNX1wZI9YbaF40g5UhM3wUuhQt0ZGa
+	 KKIdnjKyyYPFwSrf4qBaSq64FrM/k3gjnYGoR9zPoqeAq8AeEk1olDqyyiqSlgXoTE6V/
+	 F3eTk2zSe/Kjk2mK4hJu3WE97Lw9DOYPhTmhKBZq3ALivHx8PlHdxrs1kb1b0NJS6bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939535;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
-	b=OME1Lx8akVGh8LGxary2Eh4wDkFQjPRjt0Njjc2gd5+S5GnvfXwfz0nMiLjRkC1svb0U
-	 AXqfNrx3tcVqqyJDT5wlYGIs6l8BuKXRU5xpn3O+FFjiLZTrmmJxGdU6fSYZiBXiMFh/t
-	 Gg3IY1savy3hEhmBk/ugVeUp7fe0QkXQU5GGWSFn45Z8F4Ydzq0Kwt1XHxKZkOXENyCwI
-	 +iHimiVBTgvctE3f5O1vu+jEqwfesAsyqBn/XZjQwm7jPmKdg9UAKcHcAKsvFxfdz2sSN
-	 QPo6miDUDFoGRlzZUyvSCG7Ak+gKaIN3kPv9UONLVRHQRa8nHLk93ZQxsFEQLNgCxzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940312;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/nFtrIR9X3crNLq1mWwJFg2fl3f3/wID56L+j64yLFQ=;
+	b=MLjTC8mpM6/p3tbtex9/1yBfgKlq0GLwCT/HhWGvzS+nh8id8/t9ZtGogtUx3c5X963Y
+	 xpwtW+3WZjf18WORhxJOkh0NTUugSPPTw6a7ZTuU2FVBe+2/vt3cRaOvVzJRvY4qHr67a
+	 IwuDBsNulCdi8krmoHYn5yNhl4jjVVhLphPreAcSBseWo0apFtBg+RtrPlZDE7TX6AK1O
+	 gpZVUUbFvN6k5L3E+lrw/Y3MmiHCUTp8xhjlfHZOv3JsTDU1L5Xgl632PXQ4ymc8DHdAJ
+	 KiIIWEl+tVyN3G1BrJN9lzYA67DWVRNW1CmRS8P7eED/F6JME5Jg4v30uQdl90LXBmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="p/PdbzNF";
+	arc=none smtp.remote-ip=95.215.58.217
+Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6F2606A31C;
-	Sun, 29 Nov 2026 08:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5AF606A325
+	for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 08:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C5AF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B361F000C1;
-	Sun, 29 Nov 2026 08:05:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795939535;
-	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cq6v1mnVqDaQ23/tkOJjSQ7+Tg1DJqRt68i0t3bpSDSTakrd6BaGhvEESn6+2bnP4
-	 ZsNuSFP/Q6oIsw4tNUuTvnND9ppa6PoRnGYSWqPO6m8Jky2i7O2wiokYHTnOejDnVr
-	 VSDBreiqQbwRZddQUqllVV5zAbmTKvCu/5sPXBgX1EV5WJAwX3xpDyYgtohJQ6wWr1
-	 nONMOqibDtHgy4OI7thfPL1eW6Vjrsd8x16rXHGe7NhISa40S0sdrFRc95OToOpkPY
-	 KJhDjez1NWWKs//PwzUWdfdeYkk/EuJIROvNDKwJHXLnGbp+DVZaue+I3qSBMpHwAa
-	 N36yQB+/DD/hg==
-Message-ID: <df266692-7078-4313-8d03-6d0863077147@kernel.org>
-Date: Sun, 29 Nov 2026 09:05:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=p/PdbzNF
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bIkXgIAvn7FIKbroYVjYSxSrW1jMkjSeoc3oLPBM5yo=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795940309; v=1; x=1796545109;
+ b=p/PdbzNFrEEa7+80QZbgciEwHSQ0rhljt0uHktFgRtbdNTMFRDwHwsHdbFZ7v4Lj3caH4mTb
+ Jiylxm4rTlLH9ag0l1gKrvRBCKq9ZR9tDukvC+0pXiCMjCQbUvgeOCUoH3JALSnJmWwrF77z/TA
+ aYWegm4La4tUmH/K7X2XrFOAzl53y8vp5zQH/6BVcf2kUczfWV4+G+0JFJ9K1YtsFOvpPW4YygP
+ AeAIzZgPyngtttSfElWAyymi2q9myH+PbYRMcBW5xaBMlRJGK16+3ARn57TV+fPHlmTvxtQnRYd
+ Ykb3kNThSX58AJ1N1Ps7SJFbCEIpYAHIcJs+TabHtbj3w==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 31b759bbeb5ad77b;
+	Sun, 29 Nov 2026 08:18:28 +0000
+X-Mizu-Trace-ID: 31b759bbeb5ad77b
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 29 Nov 2026 16:18:23 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Daniel Pereira <danielmaraboo@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Alex Shi <alexs@kernel.org>,
+	Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Federico Vaga <federico.vaga@vaga.pv.it>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] docs: doc-guide: add a guide for translators
+Message-ID: <awvfz5mt248Tu8x-@wyuan.org>
+References: <20261119041009.63651-1-danielmaraboo@gmail.com>
+ <20261119041009.63651-2-danielmaraboo@gmail.com>
+ <awrmgxPwwPICvTVG@wyuan.org>
+ <87pkvok34q.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,97 +76,50 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs and
- a cover letter
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Sasha Levin <sashal@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
- Linus Torvalds <torvalds@linux-foundation.org>, Willy Tarreau <w@1wt.eu>,
- Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>,
- Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>,
- Andrew Lunn <andrew@lunn.ch>, Jonathan Cameron <jic23@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
- Security Officers <security@kernel.org>, workflows@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local> <awjopqoCJqwChwnF@laps>
- <awlCy3vDs0fKx1ku@gremlin>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <awlCy3vDs0fKx1ku@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87pkvok34q.fsf@trenco.lwn.net>
 
-On 27/11/2026 10:18, Lorenzo Stoakes (ARM) wrote:
-> +cc Laurent who is probably interested in this and AI policy stuff in general.
+On Sat, Nov 28, 2026 at 03:22:29PM -0700, Jonathan Corbet wrote:
+> Weijie Yuan <wy@wyuan.org> writes:
 > 
-> On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
->> 2. I'd argue that LLMs these days have the capability to write better
->> changelogs and most of our human authors. We just need to be better about
->> laying out our expectations of them.
+> > So sorry for bringing up this matter just now, here's what's recently
+> > re-discussed in zh_CN:
+> >
+> > Some contributors are adding unused (not referred) labels when sending
+> > translations. Basically, in most(?) cases, they see this label in the
+> > original English text, so they add it accordingly (and with "sp_").
+> >
+> > So far, sorry that I haven't systematically investigated the situation
+> > where these labels are cited. But I have come across some examples where
+> > the labels in the original English text were not used at all. So the
+> > labels in the newly added translation will definitely not be used. Or
+> > there is another situation where the labels used in the original English
+> > text come from articles that do not yet exist in this translation, or
+> > vice versa.
+> >
+> > For consistency, on the Simplified Chinese side, we have roughly decided
+> > to follow the first principle, that is, do not add labels that have not
+> > been used; if it needs to be used in the future, then add it in the
+> > subsequent patches. However, it should be pointed out that this might
+> > require more work from contributors and reviewers, because sphinx does
+> > not warn labels that are not in use; therefore I mainly grep them every
+> > time.
 > 
-> Strongly disagree with this, it doesn't match what I see in practice at all.
-> 
-> I'd say that >50% of my review work is of AI-generated patches now, and the
-> commit messages and comments are consistently appalling + seriously painful to
-> deal with.
-> 
-> It feels like something they are fundamentally bad at.
+> Seems reasonable.  Even better, though: if there are unused labels in
+> the English docs, send patches to remove them.
 
-Yep, the commit msgs only look good on the first glimpse, pretend to be
-good, long text, some code snippets, explanations referring to code
-logic, but when you read them and actually try to understand what
-message is saying, then they just suck.
+Yes indeed, I forgot to mention that I'll proceed to see how to insert
+the content here into our current docs soon. I was a bit off last night,
+so also, what I wrote above ended up being a little awkward and
+incoherent, ouch.
 
-Best regards,
-Krzysztof
+Anyway, I don't feel strongly about whether my comments above need to be
+addressed in this series, so the series could still go in for 7.5? We,
+or I can later send follow-up patches for discussion later, since this
+affects the English docs as well, not only translations.
+
+P.S. I saw that you were in the hospital. Hope you're feeling better
+now! :-)
+
+Thanks!
