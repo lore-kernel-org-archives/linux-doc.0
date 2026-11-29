@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948730;
-	b=HoPD+3wcdnpqu2e0GfGvhrkV2OwUPfrXYkYes1qXV96ZMgQmNcsq7DhjDrwOIQKX2zeX
-	 n+TE7iBZrKEV2JrtnGT8EeDSj6+v2X8tEk+m/BM6yEBa7qqPY5rYv6FeuoYTz/KKss0Q2
-	 rq4GMoVi4jdgMvVmbn0PdzAYenq8BeTAzRLU0tAvB1E+SdZy7iPd7Cwy2gwrb058o4fMN
-	 iA1K5slVk6l2r2Gt3YeSH5+W46Fmg75/2uas7fvSLiseLsW1CpQQTJQcMjZiRxPnedC1M
-	 efcCmuvZYKWDVio7eYSmmAtyI4Y3vEtg6162OLR5eLhiAI+EhwmXTfprblGPODdVwpw==
+	t=1795948732;
+	b=Xc3rtDOxA1tIeTaxWq0Y5jJXyeAHiZ1G4r+J1gHgCfrJq8sEy4K6oNCk2f81zHnzMsy5
+	 DSzErznnA4ZzKznU679sFN18YGpx15xKP7hVG9UV6gJ9Oeq2B71QkAjru35RD7uFDuXYq
+	 XOP0MzAST4G1MTDTU3UjbyChAZysxqpMieXOSMUFDIMZvZ0zHaJiwLtEPmvHEzqw2hv4A
+	 PuYo5jwcjDV9DfAyC/3EgzbaGOKlbPPzhk6xKpfxoEO9ixEXcYyACFz9R3AC1jmzaR/Mm
+	 1OrfM2/ivgSyKA0FibjqWIIpIgEs9aRR4grk8l1Ye4Sny0aY5Gb6KOqLGu0k5T3Fmcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948732;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+alg7J8tkmU/SKW39P3kGrvSyPXZIjXtq5gHs3DfEFk=;
-	b=fardnRf+CLae8slNsLXBJDteule4TqQlnM1N+F30B6LGIfjfN6ae2LwplHmkihCg5bk4
-	 cz3y7vJlBl+UFClDOqruQyotTa55EuL1xYE7ILWsjwGnRZ/JeGUg05iZcF3dl+cITL7F6
-	 dDoUrw07d7TNFE4JaRzD4PYc8L88CaS2fZZKRS6Bz4ztT2xoUK2Fx1sP9G476r+0oiu9G
-	 djcJ8Dfl/lCLHSZtk1KL7k2/D7//rAluFR94FlI1gsFJwz4oy6iaEp76xyWdlbNGPU/FH
-	 mnB98x8vxilow4hvOCIfJ4LmB6SfsSYctPACFNR0K409dL3MpD9a5eWpSYyB034quqQ==
+	bh=yOPRQVvDx9kk+1saXXX2yVpzulTc99MbscCaAsBmLRE=;
+	b=HW61aAwTpDszvvjuBBZOCxjIRKyjSPFn83FWyXpyI7Oofsx8P72tOys2vjXXOVZeTFFv
+	 A/XMriGxN5q8Ar40+09VO72ycD4nPUS2kHYQ1iCELTLmeIvZO5VoZdX+Ji8k0iihzvDTT
+	 IKAVT9wTc5QNI6FXwE7EDCLKTzBCh/FlEeNdGo5dHFm8oxq4tKGcLolIAAWhU7kHwa0nA
+	 ui8Y3bmek8vnkSgMDpCym/pBovrofMPV7dBDwqMcHkA4L+rvYfZi7xI8ySFJtSwcg4bsr
+	 nvEfV07v1jLimZX8nG74xv2nUQufY/wIYJL7jZf4AoDK08wYf8qz60lXwK+E7hDnJUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFwxOV9A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN01PeAa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5072606A31C;
-	Sun, 29 Nov 2026 10:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC7606A32D;
+	Sun, 29 Nov 2026 10:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFwxOV9A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DDE1F008A0;
-	Sun, 29 Nov 2026 10:38:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN01PeAa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136AC1F0089F;
+	Sun, 29 Nov 2026 10:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948730;
-	bh=+alg7J8tkmU/SKW39P3kGrvSyPXZIjXtq5gHs3DfEFk=;
+	s=k20260515; t=1795948732;
+	bh=yOPRQVvDx9kk+1saXXX2yVpzulTc99MbscCaAsBmLRE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IFwxOV9AfZ25PX4v9Lcqtqw0rroe2tBXq7rqwxSa2ic/oxrN4e5sHUS7QdWzIQUWB
-	 rnsLriEFFU1975Al51upuyX4OSFsm+Ubhzm7iZtTAFj1B+HXOYeITN7DX59gnKeC1E
-	 96rYf5DXwvrcsEKHeHAktFKdkhfXK3hvNEguU5NWh+dTjchlcJz53m6o3a6VL2fmDz
-	 HDRvzFQBs6pDOFtQiH5zxw/Fgu/QE4RBMDU34dvGDsXcD0ogQTuxTiZcy9UeSPZ1AL
-	 +kfLA9IM3eZ8mRuuRjGh8NV3t4Kgdb7z/PoEju+CGWNw4Q9P+04J3RTkyG6k2y+gTp
-	 No11NizAHeONA==
-Subject: Re: [PATCH net-next v5 04/14] selftests: dpll: add pin enumeration
- and property tests
+	b=XN01PeAac95QAjRf/ZZQMcecpPLC0ZVgdzzK+lZ9CFHzn/2E+0EOkLjfVm671nNoO
+	 pcEVbY0xaXk2V4Smnjatw1R6fT7th86wqtYO73XzqHf+FdRhqFXU8wJA+jeuaB6iWq
+	 TqPbkXyMc+BeRWfJdmNpuB1fknQxiPPYfhuoZW73yFmspYbvK6By5cK7Bl2IGf3Z0p
+	 CdfvC5kP+vqkFkbp8Of3yqSso85Q20y4KcN1wg4Mf2yurD9HtkpbaaTMB1Wl/n/xwx
+	 lJiZXOq3USbxVZZoQceNpjcEHAdJV4Nj+MYdnu1VDd8qfXxY9dunVgKyNF+T88UGyt
+	 CP2Nkvqde4oTw==
+Subject: Re: [PATCH net-next v5 06/14] selftests: dpll: add pin state tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -50,11 +49,11 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:48 +0000
-Message-ID: <179594872895.3146.18409224075949687634@kernel.org>
-In-Reply-To: <20261125090522.3777494-5-poros@redhat.com>
-References: <20261125090522.3777494-5-poros@redhat.com>
-X-sashiko-severity: Low
+Date: Sun, 29 Nov 2026 10:38:50 +0000
+Message-ID: <179594873061.3146.3568965349074234043@kernel.org>
+In-Reply-To: <20261125090522.3777494-7-poros@redhat.com>
+References: <20261125090522.3777494-7-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -67,122 +66,181 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] This patch adds dpll_pin_get_frequency() at dpll_lib.sh line 388,
-  but nothing in the tree calls it at this commit.
-- [Low] The comment on dpll_log_test_skip_or_fail() says the layout and
-  capabilities of the device the script created are known, so a missing…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On ice E810-T, test_pin_state_transitions can leave SMA2
+  changed and still report PASS when it picks U.FL2 as PIN_TUNE_ID.
+- [Low] pin_is_spare() in
+  tools/testing/selftests/drivers/dpll/dpll_features.sh reads the two…
 
 --
 
-selftests: dpll: add pin enumeration and property tests
+selftests: dpll: add pin state tests
 
-This commit adds pin queries to the dpll selftest library and pin helpers
-for dpllsim. The standard dpllsim device now gets a GNSS input, an
-external input and an external output. dpll_basic.sh gains pin
-enumeration, property and state tests, which use a new
-dpll_log_test_skip_or_fail() helper that fails on a device the test
-created and skips on a device the user provided.
+This adds dpll_features.sh. The script picks a spare input pin on a
+dpllsim device or on a device the user names, moves it between
+disconnected and selectable in automatic mode, reads each state back and
+restores the original state. The library gains a pin state setter, a
+device mode getter and a pin set keyword check, and the stress script
+gains a test that floods one pin with state changes.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> index 467527a4343af..19e652a8e8da4 100644
-> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> new file mode 100755
+> index 0000000000000..61ebfd9e71892
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> @@ -0,0 +1,477 @@
 
 [ ... ]
 
-> @@ -162,15 +166,39 @@ __dpll_lib_dump_failed()
->  	exit "$ksft_fail"
->  }
->  
-> +# Name of the dpllsim device a script created as the device under test,
-> +# set by the script next to DPLL_DEV_ID. Empty when the user provided
-> +# the device.
-> +DPLL_CREATED_DEVICE=""
-> +
-> +# The layout and the capabilities of the device a script created are
-> +# known, so a missing pin, attribute or capability on it can only mean a
-> +# failed query or broken tooling. Report such a condition as a failure
-> +# on the created device and as a skip on a device the user provided,
-> +# where it is a property of the hardware.
-> +# $1: test name, $2: reason
-> +dpll_log_test_skip_or_fail()
-> +{
-> +	local name=$1
-> +	local reason=$2
-> +
-> +	if [ -n "$DPLL_CREATED_DEVICE" ]; then
-> +		check_err 1 "$reason on the device created by the test"
-> +		log_test "$name"
+> +	for state in disconnected selectable; do
+> +		changed=$TUNE_CHANGED
+> +		[ "$state" = "$before" ] || TUNE_CHANGED=1
+> +		if ! dpll_pin_set_state "$DPLL_DEV_ID" "$PIN_TUNE_ID" \
+> +					"$state"; then
+
+[ ... ]
+
+> +	done
+
+[ ... ]
+
+> +	if ! dpll_pin_set_state "$DPLL_DEV_ID" "$PIN_TUNE_ID" "$before"; then
+> +		reason=${DPLL_LAST_ERR%%$'\n'*}
+> +		reason=${reason:+, $reason}
+> +		if [ "$RET" -eq 0 ]; then
+> +			dpll_log_test_skip_or_fail \
+> +			    "DPLL pin state transitions" \
+> +			    "cannot set pin state to $before$reason"
+> +			return
+> +		fi
+> +		check_err 1 "cannot restore pin state$reason"
 > +	else
-> +		log_test_skip "$name" "$reason"
+> +		TUNE_CHANGED=0
 > +	fi
+> +	# The automatic selection may pick a pin that is selectable again,
+> +	# like it may in the loop above.
+> +	after=$(dpll_pin_get_state "$DPLL_DEV_ID" "$PIN_TUNE_ID")
+> +	if [ -z "$after" ]; then
+> +		check_err 1 "cannot read the restored pin state back"
+> +	elif [ "$after" != "$before" ] &&
+> +	     [ "$may_pick/$before/$after" != 1/selectable/connected ]; then
+> +		check_err 1 "pin state not restored, got '$after'"
+> +	fi
+> +
+> +	log_test "DPLL pin state transitions"
 > +}
 
-[Severity: Low]
+[Severity: Medium]
+On ice E810-T, can test_pin_state_transitions() leave SMA2 changed and
+still log a pass when U.FL2 is picked as PIN_TUNE_ID?
 
-This isn't a bug, but does this comment promise more than the pin tests
-in dpll_basic.sh check on the created device?
+On a device the user provides, U.FL2 passes pin_is_spare(). It is of type
+ext, disconnected by default and has state-can-change. It also passes
+pin_ranks_below_refs() whenever SMA2 ranks below the reference, because
+U.FL2 reports the priority of the CGU input it shares with SMA2:
 
-On the created device, the tests only fail through this helper when the
-pin list is empty or when no input pin is found:
-
-dpll_basic.sh:test_pin_enumeration() {
+drivers/net/ethernet/intel/ice/ice_dpll.c:ice_dpll_sw_input_prio_get() {
     ...
-	if [ "${#pin_ids[@]}" -eq 0 ]; then
-		dpll_log_test_skip_or_fail "DPLL pin enumeration" \
-		    "no pins found"
-    ...
-}
-
-The pins they find are never compared with the layout from
-dpllsim_add_standard_pins() (gnss0, ext0, out0), and the type and
-direction values are never checked. check_pin_properties() also treats
-frequency as optional, even on dpllsim:
-
-dpll_basic.sh:check_pin_properties() {
-    ...
-	for field in '.id' '.type'; do
+	*prio = d->input_prio[p->input->idx];
     ...
 }
 
-The commit message does limit the claim to "an empty pin list or a
-missing input pin". Later patches in the series also use this helper for
-capability checks, and dpll_features.sh adds explicit frequency, prio,
-state and phase-adjust tests.
+In the loop, disconnected does nothing because DIR_EN is clear. Selectable
+then does this:
 
-Could the comment be narrowed to what the callers actually check? Or
-could dpll_basic.sh compare the pins of the created device against the
-standard 3-pin layout?
+drivers/net/ethernet/intel/ice/ice_dpll.c:ice_dpll_ufl_pin_state_set() {
+    ...
+	case ICE_DPLL_PIN_SW_2_IDX:
+		if (state == DPLL_PIN_STATE_SELECTABLE) {
+			data |= ICE_SMA2_DIR_EN;
+			data &= ~ICE_SMA2_UFL2_RX_DIS;
+			enable = true;
+    ...
+}
+
+ice_dpll_init_info_sw_pins() sets ICE_SMA2_TX_EN by default. With DIR_EN
+also set, the value matches ICE_SMA2_INACTIVE_MASK, so
+ice_dpll_sw_pins_update() reports SMA2 as inactive. If TX_EN was clear,
+SMA2 is reported as an output instead.
+
+The restore to disconnected only does this:
+
+			data |= ICE_SMA2_UFL2_RX_DIS;
+			enable = false;
+    ...
+		ret = ice_dpll_pin_disable(hw, target, type, extack);
+
+ICE_SMA2_DIR_EN is never cleared, and the CGU input shared with SMA2 is
+disabled.
+
+The U.FL2 readback above shows disconnected. The test therefore clears
+TUNE_CHANGED, the deferred restore does nothing and the test passes. SMA2
+started as an active input and ends up inactive or as an output, with its
+CGU input disabled. A backup reference on SMA2 then drops out of
+automatic selection without anything reporting it.
+
+The header does say that reconfiguring U.FL2 changes the other pin too.
+It also says the tests restore the pin and "leave alone what could change
+the input a device uses". Is there a way for the test to detect or avoid
+this case? The script is unchanged in this respect at the end of the
+series.
 
 [ ... ]
 
-> @@ -253,12 +281,127 @@ dpll_device_wait_gone_by_clock_id()
-
-[ ... ]
-
-> +dpll_pin_get_frequency()
+> +pin_is_spare()
 > +{
-> +	__dpll_pin_field "$1" '.frequency'
-> +}
+> +	local devs pins
+> +
+> +	devs=$(dpll device show -j 2>/dev/null) || return 2
+> +	pins=$(dpll pin show -j 2>/dev/null) || return 2
 
 [Severity: Low]
+Would it be safer to dump the pins before the devices here?
 
-This isn't a bug, but nothing calls dpll_pin_get_frequency() at this
-commit. check_pin_properties() in dpll_basic.sh only checks .id and
-.type, and the commit message doesn't say the helper is groundwork for a
-later patch.
+$held is built from the lock-status in the device dump, and $shown from
+the pin dump, which is taken afterwards. A parent device can go from
+unlocked to locked between the two calls while its new reference shows
+only through operstate. The comment above says this is the case for
+zl3073x with iproute2 up to 7.1.
 
-The later patch "selftests: dpll: add pin frequency test" seems to be
-the first to use it, from dpll_features.sh. Could the helper move into
-that patch, or could the changelog say it is used later in the series?
+In that case the stale unlocked status keeps the device out of $held. The
+new reference, still reported selectable, is not in $shown. It then
+passes as spare in pick_tune_pin() and in the recheck in pin_tune_spare(),
+and test_pin_state_transitions() can set it disconnected.
+
+With the pin dump first, the same transition puts the device in $held but
+not in $shown, and every pin on it is rejected. The order is the same at
+the end of the series, in "selftests: dpll: add reference leak tests".
+
+> +	jq -e -s --argjson dev "$1" --argjson id "$2" '
+> +		(.[0].device? // [.[0]]) as $devs |
+> +		(.[1].pin? // [.[1]]) as $pins |
+> +		[$pins[] | .["parent-device"][]? |
+> +		 select(.direction == "input" and
+> +			(.state == "connected" or .operstate == "active")) |
+> +		 .["parent-id"]] as $shown |
+> +		[$devs[] | select(.["lock-status"] != "unlocked") | .id]
+> +		as $held |
 
 [ ... ]
+
+> +		all($on[]; .state != "connected" and
+> +			   .operstate != "active" and
+> +			   (.["parent-id"] as $p |
+> +			    ($shown | index($p)) != null or
+> +			    ($held | index($p)) == null))' \
+> +		<<< "$devs"$'\n'"$pins" &> /dev/null || return 1
+> +}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125090522.3777494-1-poros%40redhat.com
