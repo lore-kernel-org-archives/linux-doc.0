@@ -1,76 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078197;
-	b=2UzuS+T1uBXL787GH1cB8SzduOaGQ/mZLUxqQPYo1KOYidI7QiossSOAQkNJuX5248C0
-	 mxjDmjrJ4EvuWLYqU62i5St4b33Yzs6ZtFhyT4qd7WEBfyg1WeCOtsSXFzhXARhWG/fzR
-	 y81VffNJuT4wVh7Cj7SmqdvrOy2j/r1pJ3QZ4L44m0t2SH0sszQEkXkSOAmKDUswDYAN/
-	 vOrnnylGu7Zhrrx/HL1B+Dlh1QrlqolyafQO8+qEOQA02Qlff9zRvkNqoEItHUjB3yCAt
-	 0umcrspFUGZnj7QpSLZKJqL9WGoR/DY1OGtK8UbevWeeFMPdxuJsCvKM6wx07Bc54cw==
+	t=1796078432;
+	b=bEQjdeplFtHTFnR+dmBpzlHXKzarY36y3W2cfChHat/G6m9DdGioBvVCxNtreKEKdXa2
+	 sBinQyoPy9dsRznXjCqzV2SxweItXWxkCOsLAZBW+2bd+dADfWhIy54qzObeH9Uvn6nwQ
+	 wr4uweGd082plqYeY2GHOq2iPPLEnW5FLQLnfhHRF2uk0AxVeQMuMxc4LlAlDAN/qw/FJ
+	 /seCaDjk8sYom5eAEqPAPixyAC7QRE4HxIUKqmJzXvfeyaWKjP0zk1OGVAg3iX7WVgNbc
+	 eOSWiGcx+UK6zUTrH5BIGwW0xNDBMxCiBX70sB1H2iYqTivSjaGrJbvDsf7+K0c8guw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078197;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=lL8IfrIhpwcO7c98VV2QgtQ8riKYkbiwvAJZA1TT+Uw=;
-	b=MW1+HjGgiVA5jNL1tF6PGM+9XglRxlNghxf/aQKNrdCGyBpKvDHubb33aF7x7zPOtCtA
-	 ylWueqxw+sRXf1OvnYY4IkiXnxVlkVUCiTVyVFphtGjQQ18FNmbkqF/EJQrLiGYqKhUOc
-	 UR8bwxlGWGWdIQr4plaUF5X4dZ/faMIhcjV77llQROh8YAOVz5xFDoKeAQmu3mEQSksjF
-	 Hn1QzmHf2MEiQTZGX/cqq6u/sx+S3Y9R4KM4EcBqUiKGULAlJBr4sM+Fl4W8yjetF7Ei9
-	 lX/7RJsgU+0TAbuZYb64wsYOYSg9vg2U7yToY6CseYsbUHoRKMPvbxM67AZAfnzOqOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078432;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
+	b=0FhOtn0GASY2bcehRoEakVU/Tev4tnAKLXS0qblk6Wa6kPHzL1UW+Hfsa3cBp3NGIrzW
+	 k9Yz659gVH0H2TFv85U1R9cqMrp9AYvu27u4kldrbwUFfagpSvCPYsVM+PxvcZBI+8N2L
+	 xFoPUi5uEM4LiXpwuimOpst4d6l8W0eJfC6bJXkewdx1yNQb1geoyVHBtytuMrOqb8BmG
+	 9QS9nUiYtikBBSZzTeBOYYHdqmcTC9B1QZWQKgNxSqDhkN4FMim1d1qf6Xt9LyAmx2YvG
+	 iH9KARxUSv1gKaYhYsMV80Gmr5K1SktShWFKK5D6nTPqnLM4eR+okiRbeANI/Tn9Y0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkgsUNjD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BQsv+j3S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TVJaoZTZ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36945606A31A;
-	Mon, 30 Nov 2026 22:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C1E606A320
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C1E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkgsUNjD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8E71F00923;
-	Mon, 30 Nov 2026 22:36:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796078196;
-	bh=lL8IfrIhpwcO7c98VV2QgtQ8riKYkbiwvAJZA1TT+Uw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OkgsUNjDstwZd8jWAFgHQJr2OGTa205zLX5/RtOfO2sg5v6w/VF3slu5knU3o0Iev
-	 vE1QGkzhzfdsbSrbR1v7WI717wUTyj8N1B5h7/TgwfNjpkGAqzJTmptkHjYKABuUJw
-	 DmmjmsWD7HSuGeUqxMX2EHxmViAAFaq05kYKhvVPruSdj2ZY3wrwn61W9MYMitpLt7
-	 2Sgs90K8oHCv97XicZOpRC6TARM9RSfChf01QArufHcClxPADbxfZ+cVAq8zfC4k30
-	 Ub97Mr46h8Xajk5kt0I2VOqfx7Ute7m6ClK3y8BYuE+qNQ+vqBvbhLpxM9Q5ofiOPa
-	 c8btfb29Nl2JA==
-Received: by pali.im (Postfix)
-	id D4382787; Mon, 30 Nov 2026 23:36:32 +0100 (CET)
-Date: Mon, 30 Nov 2026 23:36:32 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Brian Mak <bmak@nvidia.com>
-Cc: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Kurt Borja <kuurtb@gmail.com>,
-	Stuart Hayes <stuart.w.hayes@gmail.com>,
-	Matthew Garrett <mjg59@srcf.ucam.org>,
-	Lyndon Sanche <lsanche@lyndeno.ca>,
-	Prasanth Ksr <prasanth.ksr@dell.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
-	"Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 6/8] platform: dell: smbios: Add quirk for non-functional
- calling interface
-Message-ID: <20261130223632.orc27jpfcdr634wa@pali>
-References: <20261121000556.173028-1-bmak@nvidia.com>
- <20261121000556.173028-7-bmak@nvidia.com>
- <f3dc7e25-9c22-4b1d-9555-e83db82d05a1@gmx.de>
- <792a7fdd-b2a0-4a2d-88b3-7aecf1af3d7c@nvidia.com>
- <12ff3c7e-0425-42ea-9994-69f9d56a4591@gmx.de>
- <a851c757-3110-4ecc-b920-a98736b190b5@gmx.de>
- <f95b8efb-1719-4b39-9c23-5313903d1d4e@nvidia.com>
- <a6458b0a-125b-4df7-b41e-a4975fe8905c@gmx.de>
- <168b136e-76aa-4fec-853c-2acdca0308d5@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BQsv+j3S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TVJaoZTZ
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQESc2820238
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUCo
+	njf2lTII=; b=BQsv+j3ScmKvX6cTpjfREU+l3o98SDgirY+n8N+lfM9LxJ4eM5v
+	OWEGWtyAX89WCCS/VeczXAsYnZS4Uq9Nk0C7ljGKJM1sHbYefQVB1eV9ZCsXMLJT
+	9BM8ZZpkcezUrXstyR4tsI2rUGdPy0opDanpeFXUbFN6y4ShAr9FKGMBwb+z41LC
+	YyKS8IWyodsLZjzkbEOJnsFghtUzeQ6qt5JZxNpz5zgqF2PdRJRFGyhH8Pp9vzKv
+	YUu3DNSEOADIv9RENFOBxqJwfz62elGJrtEayJn9q1Ga3aV2sVWJCr3DSFbTNDrO
+	uuWaB5CaXICsU72vA3XaUVYped1BFy5WlAg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972dtxj3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:30 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94967c6d4f4so1245706485a.2
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796078430; x=1796683230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
+        b=TVJaoZTZcPZ1phNqEVOM4hG7w98ndEQHvVQzmXhJsE1EXEBtOYor5fKDqdYySk/mby
+         dotauxe9cil9Q16JeIEWrsi4A1l4OfEr7WDo261QnXGc3eKNq7kYkaN1vstxjhKBTGfm
+         ko7NEj/kmFYIzthHD9XCQwAq46tx7X1YpM6oFiYkrPjEc0PZjZI+9aHPj2Sn951Rtnn2
+         CAydw/llKwl9H6fsE9KAVutYBUUpQZI3yYAEKJC4uUC0BXQlj07bAa8pSyeNIcj70Aqr
+         ssm5MXnkRVJUBNj904gesBSvXWaj5/0OA4IgdKNbRtqnHNXboGgcXtsjdNUz15/5fckS
+         J19g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078430; x=1796683230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IV5KP2kFg37VY9giXGuFf/rCi7TXj7HTUConjf2lTII=;
+        b=XUJYUUmwbk23DXTKsJrmBXiBkViEA8Odle1GfYbbvKfAi284g0GyeyVNdJ2/zlX8SA
+         eUQuoPm47i6OvuoMhz3jVTPKUuZ0bgXZ0ZmXTO/AOxPxdXFJpZPaaRxqvVCtc6H5cyAP
+         oSA1c+0iK50zBWFGTzEKEz9S7kZaFcc8EAk5YmgypwPsH9wcUyF7WUgg+CSa4YufGQJd
+         k1v1Dzm2MzCXzLibVXcnqATg+bwf9L/s2tSocpfpuhru+N4hQw4cxXDmI9dTarqXroWS
+         PFzDMYkb9IngywknJsU82T6QVHT0D/3j7ieJizeRUpz6VbAOVJNVzuK9zGcyYSK/SThb
+         Xmbg==
+X-Forwarded-Encrypted: i=1; AL+hErHGhz+HFyxP1G0+AbD10PB07EM3KrW5PXEvqzurU6xgzg7Aw+sxO0Orc1vLwAF+dkRSKfRRG/T5RDg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EO7jU/iqo/LXTvl0JMAY3j1CwDjx5RFnSj8Bj8ZNryzAjKPzj
+	EejIFp/z8p7fPG6BHKnaHavHU50jd5m22DdQyfAUyl1UVWy7n7FFDr0FFx8djOKLjyjd/Uc5ozf
+	KuxKlQpSnWQowSWd5vFg9Nh12Mq1gpyennsIhoZKFZDmXBNGANinSQjpXZmb5Rdc=
+X-Gm-Gg: AZFdTZcbtCcv9BqUjPzUW8+4qz7ddCEGf+N2CbUkOH6t0aswSlJnulVbALVTv4ncFjL
+	/Ji6wGhZR+RHHfn/SOWjYY5sNf0aJZH0bdu6jjieLTXteWayxHLxWDLrZa+O2ww9BoxayAevk0z
+	GWqKihBfcNva+eM7C8qQeiDswhLKLsRn3yxDHja24erdKhBTZHPi+WTccZCbiFWvBINJ1pWBIk+
+	MOt1QfABHgpMAL8+FtTnN01JFaoh/11rADtKWh7N+Y+4lB1t2R4ZOkCq4FoxolrCWPBhGUzBD8A
+	ZJyO8HMnXsF1DhTqfpwXX69EjxzF2Nt7RIGMYAn9zPZiSMF1pd9OFcGNxS4q9rj8KbG5GU4J2LH
+	OpyIS9BIwp5xDQGNTZzW1z4DuzcTn2lo1TQi9HfeBE4qTdgEp9OHQB9tcykSZ8J+v
+X-Received: by 2002:a05:620a:2610:b0:947:920d:3408 with SMTP id af79cd13be357-949bab188famr6789294385a.46.1796078429432;
+        Mon, 30 Nov 2026 14:40:29 -0800 (PST)
+X-Received: by 2002:a05:620a:2610:b0:947:920d:3408 with SMTP id af79cd13be357-949bab188famr6789289185a.46.1796078428793;
+        Mon, 30 Nov 2026 14:40:28 -0800 (PST)
+Received: from debian ([5.133.47.210])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm66697503f8f.1.2026.11.30.14.40.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:40:28 -0800 (PST)
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+To: Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/2] soundwire: multi-direction stream API
+Date: Mon, 30 Nov 2026 22:40:16 +0000
+Message-ID: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,105 +123,122 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <168b136e-76aa-4fec-853c-2acdca0308d5@nvidia.com>
-User-Agent: NeoMutt/20180716
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: xM1nEt6nlmEISNkGgU9pFtMMqkyJK-7N
+X-Proofpoint-GUID: xM1nEt6nlmEISNkGgU9pFtMMqkyJK-7N
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX0f53IYi//FXP
+ /AMl31zeH2gXKU0RFOJOcVhtc04Pmu0ykAAPHeU2irJPkajQKq4Qxu/+r4OFHaF0+DMTA4cWgNl
+ reVuK3IQC199Sf8T9uIYCdNpFT9S8iljHG7yWakxlreWLivHWnbH6Sj8//lXqFYEOr061Wb31Yy
+ OklUEXlvpsn7In8hoMD+WmzpUAeaMK4U7XNKNJ86AO2TxWVKCqtiZ0HLZ71HjNnyscUN3+JuTZH
+ N+OCeYHPjSq41f/NaKqsCeG5jkfXWv2qhbNmEXbdF/T7ZVjB3jvv5vSP51DsY1ydsjCESvAxaae
+ zKPWvHbZfak2E1dQYYyLD1SwIx6e/+A8WUeqXKjehKjLffGYYLeB1rWRsp5IqabAVo/kSH/SwuI
+ o/TMqHnYmwHogfa7+pfVkYsqKbOxpCNu3S2v1/pifphMNavpkrjUNPTI2FlRdYfrnZfAGh85CqC
+ AGWCdY3kwr/76nsq/ew==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX/zHU2O13rBOS
+ pHqpBSev9mIV7+A3cMTrJGqpTzKN+Ar6j0zaNVqnYHSgZM+LJg4qC1vvK28Q6vm9DpDXU/4Lepv
+ LzkS9FgaLz+Q7L26kzKC87LY+vAyT3Q=
+X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0dfb5e cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=tSXitxaNE1rt3D8SdI0A:9
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300091
 
-On Wednesday 25 November 2026 20:14:55 Brian Mak wrote:
-> On 11/24/26 12:59, Armin Wolf wrote:
-> > Am 24.11.26 um 18:42 schrieb Brian Mak:
-> > 
-> >> On 11/24/26 06:57, Armin Wolf wrote:
-> >>> Am 24.11.26 um 15:29 schrieb Armin Wolf:
-> >>>> Am 24.11.26 um 00:43 schrieb Brian Mak:
-> >>>>> On 11/21/26 05:49, Armin Wolf wrote:
-> >>>>>> Am 21.11.26 um 01:05 schrieb Brian Mak:
-> >>>>>> Alternatively, maybe the wrong backend get selected. Currently the
-> >>>>>> dell-
-> >>>>>> smbios-smm
-> >>>>>> backend will try to read a specific token in test_wsmt_enabled() to
-> >>>>>> determine if
-> >>>>>> the WSMT ACPI table is active. This might not work on arm64
-> >>>>>> machines, so
-> >>>>>> maybe parsing
-> >>>>>> the real WSMT ACPI table would fix this problem?
-> >>>>> dell-smbios-smm is not available outside of x86, as it depends on
-> >>>>> DCDBAS, which depends on X86. It would only be using the WMI backend.
-> >>>>>
-> >>>>> Thanks,
-> >>>>> Brian
-> >>>> If i understand the ACPI code correctly, then it seems that the WMI
-> >>>> interface interacts with a OperationRegion handled by the ARML0002
-> >>>> device, associated with the ARM FFA interface.
-> >>>>
-> >>>> AFAIK the linux kernel currently does not support this device, maybe
-> >>>> this is the reason why all SMBIOS calls fail.
-> >>> After doing some more research it seems that the associated WMI method
-> >>> tries to call a ARM FFA service using a FFixedHardware opregion.
-> >>> Theoretically Linux already supports this, did you enable 
-> >>> CONFIG_ACPI_FFH?
-> >> Hi Armin,
-> >>
-> >> We use FFH offset 2 for this, which is not supported by CONFIG_ACPI_FFH
-> >> (only supports offsets 0 and 1), but is supported by the nvidia-ffa-ec
-> >> driver we currently carry out-of-tree:
-> >>
-> >> https://github.com/NVIDIA/NV-Kernels/blob/Ubuntu-nvidia- 
-> >> bos-7.0.0-2022.23/drivers/platform/arm64/nvidia-ffa-ec.c
-> >>
-> >> https://github.com/NVIDIA/NV-Kernels/ 
-> >> commit/699ec3dcc62ce09f071625307079dc7d68d8767e
-> >>
-> >> Thanks,
-> >> Brian
-> > 
-> > I see, interesting.
-> > 
-> > i took a closer look at the ASL code inside the WMBA ACPI control method 
-> > (responsible for handling
-> > SMBIOS calls), and i noticed that the ACPI method will return the output 
-> > buffer unmodified if the
-> > FFA call fails.
-> > 
-> > Currently dell_fill_request() will initialize all output data with zero 
-> > before performing a SMBIOS
-> > call, so a failed call will look like a successful one because output[0] 
-> > will still read zero
-> > (aka "success"). Maybe a solution would be to initialize the output data 
-> > with 0xFFFFFFFF so
-> > dell_smbios_error() will detect it as an error.
-> > 
-> > I also noticed that the WMI method will return not enough data, so i 
-> > think all WMI SMBIOS calls
-> > will fail starting with kernel 7.2 because then the WMI core will employ 
-> > stricter size checks
-> > for the output data. Can you check if this is indeed the case?
-> 
-> I can check on these next week, after the holidays.
+During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
+that we should add support to multi-direction in sdw_stream.
 
-Could you look at this? Because if we resolve this issue then we do not
-need to introduce blacklist of "broken" machines and maybe also we would
-not need to to introduce dell_smbios_calls_functional() function and
-all that simplifies the driver code.
+This patchset is to start that discussion on how these apis should look
+like.
 
-> Thanks,
-> Brian
-> 
-> > Thanks,
-> > Armin Wolf
-> > 
-> >>> Thanks,
-> >>> Armin Wolf
-> >>>
-> >>>> I also noticed that the device supports the WMI interface used by the
-> >>>> dell-smm-hwmon driver. If you want i can try to enable this driver on
-> >>>> arm64 too, but IMHO it should be considered optional at best.
-> >>>>
-> >>>> Thanks,
-> >>>> Armin Wolf
-> >>>>
-> >>>>>> Thanks,
-> >>>>>> Armin Wolf
-> >>>>
-> 
+Some SoundWire codec-codec links drive more than one direction on the
+same BE and the two directions are coupled on the bus: they share a
+bring-up sequence and want to fail or succeed together. The first
+in-tree case is WSA playback plus V/I-sense feedback on the same BE
+(DSP speaker protection and thermal/excursion feedback).
+
+Today callers like sound/soc/qcom/sdw.c hand-roll that: call
+sdw_prepare_stream() / sdw_enable_stream() per direction, open-code
+rollback when the second direction fails. The branching lives in
+every driver that wants a multi-direction codec-codec link.
+
+-- DO NOT APPLY THIS PATCH ---
+
+This RFC proposes a small first-class object for the concept, so the
+coupling is expressed in the type rather than left to caller
+discipline:
+
+  struct sdw_multi_direction_stream;
+
+  void sdw_multi_direction_stream_init   (struct sdw_multi_direction_stream *md,
+                                          const char *name);
+  struct sdw_multi_direction_stream *
+       sdw_multi_direction_stream_alloc  (const char *name);
+  void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
+  int  sdw_multi_direction_stream_add    (struct sdw_multi_direction_stream *md,
+                                          struct sdw_stream_runtime *stream);
+
+  int sdw_prepare_multi_direction_stream  (struct sdw_multi_direction_stream *md);
+  int sdw_enable_multi_direction_stream   (struct sdw_multi_direction_stream *md);
+  int sdw_disable_multi_direction_stream  (struct sdw_multi_direction_stream *md);
+  int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
+
+A group with one constituent behaves exactly like calling the matching
+sdw_prepare_stream() / ... directly, so callers can use this
+unconditionally instead of branching on dai_link->multi_direction_codecs.
+
+prepare/enable do all-or-nothing rollback: on failure at step N the
+earlier streams are torn down in reverse order. disable/deprepare are
+best-effort (first error returned, all entries walked) so the bus
+always ends up quiesced.
+
+sdw_multi_direction_stream_init() exists for callers that want to
+embed the handle in their own state (dai_link drvdata) and avoid any
+allocation on the PCM hot path; _alloc() is kept for callers that
+prefer a heap handle. Both expose the same lifecycle entry points.
+
+Patch 2 illustrates the shape at the call site by converting
+sound/soc/qcom/sdw.c. qcom_snd_sdw_prepare() and _hw_free() lose their
+hand-rolled rollback and funnel single-direction and multi-direction
+links through the same code. Patch 2 depends on the WSA
+speaker-protection series for the multi_direction_codecs dai_link
+flag; it is included here to validate the API shape and is not
+intended to land through the SoundWire tree.
+
+Open questions
+--------------
+
+1. Future: coalescing the bank switch.
+2. SDW_MULTI_DIRECTION_STREAM_MAX is set to 4 - comfortably covers
+   WSA+VI (2) and leaves headroom for future TX+RX+companion-amp
+   topologies. Let me know if a different ceiling or a growable
+   backing array is preferred.
+3. Bank switching.
+
+Build-tested and exercised on Qualcomm X1E (Glymur CRD) and Lenovo
+ThinkPad T14s Gen 7 with the WSA speaker-protection series, which
+is the first in-tree user of a multi-direction codec-codec link.
+
+
+Srinivas Kandagatla (2):
+  soundwire: stream: add multi-direction stream lifecycle API
+  ASoC: qcom: sdw: use multi-direction stream lifecycle for
+    prepare/hw_free
+
+ Documentation/driver-api/soundwire/stream.rst |  50 +++++
+ drivers/soundwire/stream.c                    | 202 ++++++++++++++++++
+ include/linux/soundwire/sdw.h                 |  39 ++++
+ sound/soc/qcom/sdw.c                          | 113 +++++-----
+ 4 files changed, 353 insertions(+), 51 deletions(-)
+
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+-- 
+2.53.0
+
