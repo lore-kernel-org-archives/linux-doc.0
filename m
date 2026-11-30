@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049523;
-	b=MRMhfCNAMHZJ53v4HsvjJN7K1PMIu8W52DIZIsyUF95b1GiWH52me5Z1nz5shoKpIbJg
-	 gx5jNHB9DfrVA0CC/lMcTSci3ZHtVANQTlPDoWIBT7BcaE3VVMYBGiyh5bc990lPj8TL/
-	 iBRbYNCstlxJu6xHGVp8REAIeGW4zxWJvyopEbVh53whrbp7RxU3LV40HcLwoFTd7FKD1
-	 pOzr5nrJAeV7feIngTJetn9y4DccUOJx0yczxXnAM+HUs2woY6JY51mulYl22mzsCQTH5
-	 WLCfGClS3iJtZPR5HwqrMUfVv3pDHE2aTUCRNZ8RKSIDwx/Ghb7auf+QDoKQvBIrJLA==
+	t=1796049623;
+	b=LmuJdYpXGDBxrjth57PzyfXNOc2QXUp82deyYXdQx+hbKRoNGDWyzJCnLHc72vKaLT16
+	 B2WPiwXz1OcarUmiVmTwrKD8JCRpwB2KaPzRWFRGRjg9sZxezuUWP0GxEsgklLEfGBUun
+	 6C2Hq6eQeDVVX79ZoVaOUbI+7S4XMrQH+v51tmnxgA1X+kZxPal5xo82oSGQ1nxfzuJqz
+	 GKqVStx/Q4HGI/01YzrWn7lc48gfFweRlU4jjVRbks7VsH/FyZz7O15EpZ/vvxRwkB6cJ
+	 Sbdb7tm0nNIcDXx8xsYHs+l/TjC+dOnK1HQrHW2RKUP0fIUMTGl7pGq6XYMOqw0PRfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049523;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x/ErWuDjSStaW71zjYT0IIHT74V6DDruSiWp9nmWVQc=;
-	b=B7eKz1UWEL6KcHC+cPJnj6DE840ZVQlmnbw/vF4NvLSnF47BCWHih/pNmpuZVOek8K2L
-	 bmzHSsPr9TcUCCZ6cdOPyBO1ZZR1sZhsaNJbHa+ut07uzKnhHP5/TfF8756SM2jEX/gyj
-	 sfcG2A9nWqSx6iEiHGeDGfbs4iy/TZIcbfIBZsRtQCqdVQRY6jflpIv6VhYsgy8x7gYj1
-	 WZBTRcpelpVolwrs9FTbXTGOi0LnD9/VcnKl9CY7R9Gbm/7gFaN98tAVJCO59HKkRPifd
-	 3PEyNymGg3bjaDmcHoG7xzB566JGYjvhdesQoTFz4gxhxokD3PioIoUCDEbB7BPVmdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049623;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ikkeNYz3C+9mCbgvvS7OBKEYx9psbfP4mvPHYNwO2es=;
+	b=VgTNukK9etawgP9WrybGs4DUIQ4/qmvHjQqO/aQNblVRl0s3x36zTDO+o9OiEyOgnO7U
+	 XqF2hYQtjnZ+MRpTf2MNfmVsoo46IVnIhF3yKTSbTyZZXS26wTAIWjommPZuAe+rBd/or
+	 zna/OQqtLMjbmfamAqCpCuoVJsCdvK3KZEQN0UauYZ6mr4Fg6HNx4OYRj4Ejk3FomsACh
+	 WBH7yIZiwY5D7SPCNgGFVBB6mSeISUHv6JL7HIsSY0O8J4lNoACwxWlN8K7bkJs7eB3YG
+	 peLy1ZbeRpUU1qtTCvhJDbC6c8yzuvICVfAkM0bwQ6WkVFvCfFlpxknVDM74gPUZzZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAkJT9HL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ow0w5InP;
+	arc=none smtp.remote-ip=95.215.58.161
+Received: from mta1.migadu.com (out-161.mta1.migadu.com [95.215.58.161])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528BA606A683;
-	Mon, 30 Nov 2026 14:38:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7A6606A33C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7A6606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAkJT9HL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726821F0092C;
-	Mon, 30 Nov 2026 14:38:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049522;
-	bh=x/ErWuDjSStaW71zjYT0IIHT74V6DDruSiWp9nmWVQc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DAkJT9HLcjbquWgWFwidGR+TyACHWMJhitFpz2t49pWsmG1L51AV42DNgiX4hxX4D
-	 b0drMb8IGmGCogOKMf9QCr2mq8wVyWq4cUnVXojacVNGtpxMV4lxXpKQjZqWe3cFJY
-	 B+japwxqY6QQn9CjtElikSCY8P5a0LbyD17DASLBOMfy9OILQv2GhEE03pCC+ynkB3
-	 jp8hfxzBnMHbh55+SRqOE5BB9cKflbvOhMtZlm+12OiTtkMxnuBSYlL/UC2V0haQUu
-	 a8LDyjrbgBJfM5D/HvVDhwr3+NHisfmwYvEQnUabmjagBprGErWwLW4FrY65fmBQ76
-	 PPuC/CT8I+ejg==
-Date: Mon, 30 Nov 2026 09:38:39 -0500
-From: Sasha Levin <sashal@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>,
-	Borislav Petkov <bp@alien8.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ow0w5InP
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GiDLDqiuVc6u2VD5l9IPcYoSO+opSg1hIApysAkpiSI=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049619; v=1; x=1796654419;
+ b=Ow0w5InPGBIxVVDJFoEaHPJwYSBnKdYOSUg9rKWQ07BN9rowZ5SSHn+fNgFEb0oRkR29/3Yt
+ FKrsdLg7bQB7/wVcXGV+3p8wx8jZDbn+WBZEja5eZKN6xFc6Q6JpDb7Il2j2UrccRmz8DrL4bym
+ eNVVkV6IOr9IB3fGHH/ZptRYpycWGF8f3gOCfj1c0fEL0hnYiB/8fp814QemAEHs7xbDrqfHozb
+ W1yepD3SPl/7/kNvbtLyvRKPQG71XAaqUg6FaQlQ8GXEFqyOSQcl3Q9deMn0F62Hnv9l/aMPYWc
+ Yf6HFQOOaz+r7dpg3sdjtSGlIc2AoocMoiys/6XtMB/JA==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5c742610d8159681;
+	Mon, 30 Nov 2026 14:40:17 +0000
+X-Mizu-Trace-ID: 5c742610d8159681
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 22:40:09 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2Kb9LzRwYzTn4N@laps>
-References: <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
- <awlR9pQUjodcLjZK@gremlin>
- <20261127133756.455469-1-sashal@kernel.org>
- <awmJ2c87NSDjtSwp@gremlin>
- <20261127143124.1039470-1-sashal@kernel.org>
- <awmU4L01OH9kWEVv@gremlin>
- <20261127153902.1320179-1-sashal@kernel.org>
- <awmrvCPm6ZI7Yd7_@gremlin>
- <20261127165951.1741013-1-sashal@kernel.org>
- <aw1q05t0GOw_v9kt@gremlin>
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/2] docs/zh_CN: cleanup headers
+Message-ID: <aw2KyTPrbWeCR02Q@wyuan.org>
+References: <20261130092246.922704000@wyuan.org>
+ <8de8ce4c-9bad-4730-bfd8-da8982958be3@hust.edu.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,86 +70,56 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <aw1q05t0GOw_v9kt@gremlin>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <8de8ce4c-9bad-4730-bfd8-da8982958be3@hust.edu.cn>
 
-On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
->(Sigh, I guess I got dragged back into this... maybe I'll regret it :)
->
->On Fri, Nov 27, 2026 at 11:59:51AM -0500, Sasha Levin wrote:
->> On Fri, Nov 27, 2026 at 04:46:58PM +0000, Lorenzo Stoakes (ARM) wrote:
->> >I haven't a clue why anybody would say they were too short, I have never seen a
->> >slopped patch where that was the case?
->> >
->> >Why would adding more text address faking? That seems orthogonal really?
->>
->> Leon gave an example in the thread on the user-visible impact patch [1]. The
->> patch came with a trimmed, three line KASAN report, and only the full log
->> showed that the crash came from an out-of-tree module written to provoke it.
->>
->> >Am we in the community permitted to debate the defaults? Or are they already
->> >decided upon?
->>
->> Of course, nothing is decided. I'm sorry if it came across as "shut up", I'm
->> honestly not trying to avoid the debate here, I'm just trying to find a middle
->> ground.
->
->There's no 'middle ground', the commit message literally cites numerous
->maintainers complaining about over-long AI-generated crap, then you defend
->_generating more AI crap text_ by, AFAICT, mis-citing Leon as the one
->counter-example.
+On Mon, Nov 30, 2026 at 10:26:46PM +0800, Dongliang Mu wrote:
+> 
+> On 11/30/26 6:01 PM, Weijie Yuan wrote:
+> > As discussed in [*], the Translator field (and related ones) is
+> > repetitive, redundant and difficult to maintain.
+> > 
+> > Let's remove them to make our source clean.
+> > 
+> > [*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
+> > 
+> >   [1/2] docs/zh_CN: remove translator-related headers
+> >   [2/2] docs/zh_CN: remove Translator field in header template
+> 
+> One minor issue during b4 review:
+> 
+>   ✗ BADSIG: DKIM/wyuan.org
 
-Did you see the actual patch I've sent? 95% of it is an attempt to make the
-commit message shorter, more concise, and only include useful details. The
-other 5% is the escape hatch for Leon's usecase, which we could easily remove
-in the future.
+Yes. After I sent these out, I immediately tested it with b4 to ensure
+that it could be applied cleanly. And I noticed this.
 
-I think that some of the points you made further down in your reply argue a
-similar point, that this series makes commit messages longer somehow, but this
-really isn't the case: the goal here is to make the actual commit messages
-shorter and better.
+The output I received at that time was that there was one "good
+signature" and one "bad". But they sent it out just one or two minutes
+apart. I was still wondering why that was. Anyway, I suspect that this
+problem has been present in my email service for a long time.
 
->And when I push back on that, you respond with 'subsystems can specify what they
->want'. I'm not sure how else to view that?
+...
 
-It wasn't because of some secret decision, it's because we already have
-per-subsystem rules around commit messages that are incompatible with
-eachother, so there's no way to write a subsystem-agnostic LLM guide that makes
-all subsystems happy. 
+Hmph, just now I tried again:
 
->Re a concrete suggestion, pretty sure I said, but my suggestion is to amend this
->series to not tell the AI to generate _more crap_.
+$ b4 shazam https://lore.kernel.org/linux-doc/20261130092246.922704000@wyuan.org/
+Looking up 20261130092246.922704000@wyuan.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 7 messages in the thread
+Checking attestation on all messages, may take a moment...
+---
+  ✓ [PATCH v4 1/2] docs/zh_CN: remove translator-related headers
+    + Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
+  ✓ [PATCH v4 2/2] docs/zh_CN: remove Translator field in header template
+  ---
+  ✓ Signed: DKIM/wyuan.org
+---
+Total patches: 2
+---
+Applying: docs/zh_CN: remove translator-related headers
+Applying: docs/zh_CN: remove Translator field in header template
 
-We don't have to include the cover letter part, but as you (and others) noted
-earlier, just asking it to be more concise would not lead to better results.
-
-I suppose that I really want to keep the stuff that would go into the cover
-letter is because I feel we need to experiment here and see how different LLMs
-respond to our prompting, and we might need to adjust certain details based on
-what we see. Without all the data in the cover letter we won't have the
-information we need to make a good decision going forward.
-
->Also don't tell it to add a cover letter to single patches, violating the
->conventions of probably most of the kernel but certainly mm where out of the
->~1000 odd recent single patches sent maybe ~20 had a cover letter, and were
->likely corrected on that?
-
-So I don't like this either, but I don't have a better solution. We can skip it
-altogether, but I'm not sure it'll make things "better" longer term.
-
->> I figured that for you it'd be "cheap" to automatically drop the cover letters,
->> and you'd get better commit messages.
->
->You're adding more work by doing that, also where we want cover letters for >1
->patch, you're now making the _key_ means of getting a gist of the series
->actively worse.
->
->So again, please, don't do that.
-
-Cool, if there's a strong objection to the cover letter approach, let's figure
-out some other way to make it better.
-
--- 
-Thanks,
-Sasha
+Interesting.
