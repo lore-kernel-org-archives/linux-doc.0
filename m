@@ -1,58 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019324;
-	b=0N6wt52PDXGCq8vmXx1TS6kjXQ6Kxgvf7fbr5XBK4+gERs8v2qgxQ8WM+JDa+B8GbywK
-	 emFbPlyQrG0hhPP2RihuzAsPheIRYk+HFliI4ao5AQ2ehk5f7IyFOE/FI56PXodlirZiX
-	 ASEnVbR4m3xQPeXYCh0b3lt4psdjcKEAQZWFhfCaBnmokGz5v/DiXVAFV9++SHg0nw+F0
-	 C9VQjiBLxdnQzffJ8prZIjxIs/2231PL86ywgtE+8oIy8w8dpndJCAQcvZDmI/GZYnPAB
-	 edAm0aoF9FhBeX+dNq5UkNkwPXrxkywPc05T5+x0wz0rrGyn5sfBv5bH0+GTXNAIH/Q==
+	t=1796020589;
+	b=kS3AsX3NsJolxWXK7WMTBhEuESQK5XINEf2MsIvADLFQLjKd73apO89knIFYO+nLRSNL
+	 GVtnDyFp9xaQ+O5WT9QtyUK7iOcj45h4vlG5jW/YhdWQfAJa6kUSdEXJUkQaggb4wJpBC
+	 SGcR5Pae5N3xf6fT/LL2mf6NkSoAi/72HsBH3PVueQ5bW6TjrwAUumBAvR+dOy0N1q01Z
+	 QREVa69qiOPgeI3ebPOlPONupHfbh/l5rAS1WCX2AyRfAQjJQ6iSu4AbWl1GIOSoiWKg3
+	 Py8GkAhgTE3/FW7joqC3TvQ6ivF/fkED8EXwfljm2b2gj8okCWEmBfovmZHHauF1XBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019324;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=tdJKaI9pwid6nyyvYiej1vWksE3uox8ZOi/DcQWXfb4=;
-	b=YzTyYcl7ffWp/B4mKFsZ/uu+0P/wuQ8SMmrwPp8Fg9AFPZLHDUBqtu3rIPpn3qE3p6Cl
-	 LUC5ppq9MPtSkjV+7ws+wiNRzQIjSv6f/XV1XgcMzdbeD0A0i8315qR4z9Hc/3Y5VMETE
-	 l2e8ssYif4VQsKYAy5XY9q5M+Abtc76RQsZ3bWsaBwBf4tm7GmBRANb6ClU2iuHh8yNI6
-	 ggY8ELycvA7v5Psm3jgJ/BliCMBdEqYXm7Q0cMl5p0wVLNGzgYZHSfhOHYY/dk2y0I6Eh
-	 U+Pmp8bO2oDOqGybo0oxfUa1GKXqPcbD6folucOl/qqJAUOiaFCZ5GIBofMc/FMDUiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+	b=lo4tMdq64nrNyYItJfxJzOOdr+0kwBFTKCE6VccIXjrlAau8No2dvhIPzupwJOcVWyFU
+	 GfreGFqRrJiD4l7a4ltOYcuUluo/7A/gGPEd/CHSgPCTbI93lkbvoc6fP1qERJ/h5DQiG
+	 aQ8XcqHXGsYEFOWzA8JaGhuyG6r3t+iarrnwuWDQSbHIjZH1nOIVH2OOuh+IDMjkyPLK9
+	 8Hoz/U6to+RaR3aPjnp5r5nhs/e20yNUKbhFZiac61PaeRmA7bpM8uDgXij4aCQ4GqOba
+	 rBU1Yk9jp6ihBAyrAQHce3iHceIx8mOYQDvVwdzNUvBHvjVPZMDVfi0BZ1U67IG3lDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=NyyW+XVf;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIIOwaJw;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AE0606A329;
-	Mon, 30 Nov 2026 06:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AE0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E64606A31C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 06:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E64606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=NyyW+XVf
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=tdJKaI9pwid6nyyvYiej1vWksE3uox8ZOi/DcQWXfb4=;
-	b=NyyW+XVfCL96yMfomk3tzQ9CRF10Fka6q4Z/lYNe00IScOsFT/mCJ6WzGAXqQEdTqXGVWuQW8
-	fR9E7VwnSOtXyVHCUyryxZhhSYrvaRGQz9oMn51yigRjr48l8BH13LW6SyR1WltEy2PQP91GZR4
-	gPoX1V+fJV4cgCopyrqxdHI=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdDHb4R56zcZxm;
-	Mon, 30 Nov 2026 14:14:03 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0FDEF40579;
-	Mon, 30 Nov 2026 14:15:18 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 14:15:17 +0800
-Message-ID: <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
-Date: Mon, 30 Nov 2026 14:15:16 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIIOwaJw
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f05b465cd1so14405375ad.3
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796020588; x=1796625388; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=xIIOwaJwN5e3HzOjdqCd71Q+04SMUMBNgguLenqJNwbH0Jp7LnkJseLUuQvso+pVgU
+         SsEFH+HFumdQ7yq3z2zWzLUutx4DSK49n9FC68IEJ0Twr5NqDBBlabiTwg5kEfi/EqxS
+         cosyjHtZLp25OHBczMeBGn9//xLEnnR6dGZCmekJZ0uuA9hQhLR1wxoh87kUcdpo/ReI
+         18L6nrUKN8UGQsck28auFP8DxvL63ggmiOpavN7fnhoHDy35TfrReUkMybH26psNqBUZ
+         n0W2gH3DXFEmJFHkHbX+AXYXIACnn/dL62hDoT3V+RrYfppcaEm8UDR2I31MiqLVl2Uz
+         BKzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796020588; x=1796625388;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=afZV6ADKcSa0OnYDAEudHqQ6w//8d0GiZoLGo5/lN7J/nSfC7zcv+W9ZQKtQQwOy6X
+         xFRrIc9cgBN8aIHJ139F2s/rGNEk4GX4lPjbMu7ZTbf/7fUHmUpV+Avg2NGhyqn2DvD2
+         ImPKsq5cmYoGBhDKNQtwhFiiFRG2OAGl2XUmnZx+9p4YwI9j9XmASgRJrswNHxhoirMP
+         QekV4ai6gYaTF6xe65FWywe1T/s3+/miOeXYlSlnohKkiLfA6t6SH5NwnRVVPdSaU5Ko
+         7y1Bes4Szw0uzO6od+8V3LgrliMdRwI8oIHnrfk5NlGDELPB5xlgkb/prvMWDYFp1tUB
+         qhwA==
+X-Gm-Message-State: APuU4Z/Cfqn48YcEPXkgLi3dmphF7JAmh369oNi4CkiLozoZSIm3UFKj
+	tZ3pvtv93DKMZgwQ0Udl8ndMoElajyeXZvodUAdPYZzTKPhNiCma6V1r
+X-Gm-Gg: AZFdTZd+g5LdUMfnb2/dxWSUuMePjsR+wLG9WLA6ONWChCMf+0+4+MW+ykDtyPnLFJo
+	Cny2eMiLDTN2YOH6rs+8/i0rV6+Yg+NQTQDMrdU3SgEy0WioIrcxqUFHqFguEKzJOvKkmi3YvMo
+	nbKqLqjzbRoJX8PPoERWtnbeW1TBdgI4/IZucs/G9g2x4M5igO1YbeBc5QdptWcNzF10dGKu+sh
+	/83ahkUKJKFxq6sa/O2zoOR0mhENCVLGKc2vw5jYdnZnt1tv11nCoaY/zKyoMOPVSnS0zQTxLjD
+	GJldT5IHhpOy54pj0lUFWnKyLOT7lOMBkTl9wikGj5igmXLGO68lDsKDIHc2wn+7Ngb5p4bktj1
+	2Soyqus8aVXaCFajpdoX1IT1bxKZR/H+Etx/UV/tNwu91kITrG7JwZ4zU5RFIMHgk4djOVaMoJq
+	2y2K0kzwxuCvQbqtQMyYEI1YALOQzUnLvUei7IPzWPlRpgMMCrYymoQnh1AQ6GN4PRy7XV9UXij
+	sUD4+ajoewcRIHU3fBV+iJHRm8JORj6hfS3v1Exu1QEKx3X5zYhmfc6Vyjiulm44WC04YgbQDlA
+	Olwvn/jiSphOGsKyf3bWPIgzI6s=
+X-Received: by 2002:a17:903:b0e:b0:2ef:f9a6:1e5f with SMTP id d9443c01a7336-2f03f144747mr304774725ad.27.1796020588198;
+        Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215e2sm160816995ad.63.2026.11.29.22.36.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:36:27 -0800 (PST)
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aksh Garg <a-garg7@ti.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Rhys Tumelty <rhys@tumelty.co.uk>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Manikandan K Pillai <mpillai@cadence.com>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
+	Hans Zhang <18255117159@163.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	Yixun Lan <dlan@gentoo.org>,
+	Longbin Li <looong.bin@gmail.com>
+Subject: [PATCH v6 0/8] phy: core: Add phy bulk helpers support
+Date: Mon, 30 Nov 2026 14:35:59 +0800
+Message-ID: <20261130063607.294823-1-inochiama@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,118 +124,134 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
- control IDs
-To: Yunhui Cui <cuiyunhui@bytedance.com>, <tony.luck@intel.com>,
-	<reinette.chatre@intel.com>, <ben.horgan@arm.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <babu.moger@amd.com>, <fustini@kernel.org>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <fenghuay@nvidia.com>,
-	<shuah@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kselftest@vger.kernel.org>, <kunit-dev@googlegroups.com>,
-	<linux-doc@vger.kernel.org>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
+As discussed in [1], some drivers may do not care the difference between
+phys. Instead, they only need to treat them as a group and operate them
+together. This means a bulk operation is needed.
 
+Add some bulk helper functions for phy core by referencing the design of
+clock/reset subsystem. This can relieve the driver owners' life who needs
+to handle many phys, as well as each phy error reporting.
 
-在 2026/11/30 10:29, Yunhui Cui 写道:
-> Some resource controllers can accept a wider request-ID namespace than
-> the number of configuration entries they provide. Arm MPAM PARTID
-> narrowing is one example: requests carry a PARTID, while an MSC maps it
-> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+The example consumer driver is at [2], with the following function used:
+- phy_bulk_init
+- phy_bulk_exit
+- phy_bulk_power_on
+- phy_bulk_power_off
+- devm_of_phy_bulk_get_all
+The devm_phy_bulk_get_all() is also added as a simple wrapper of
+devm_of_phy_bulk_get_all().
 
-We have been working on narrow partid  for a long time. Could you please
-drop the patches related to MPAM narrow partid?
+This patch set also includes another two porting for cadence PCIe driver,
+and the the IMX SATA driver, as I have the document of these two device
+so I can verify the PHY timing requirement. However, since I have no real
+board, the driver is not well tested. Only the Specemit K3 PCIe driver
+[2] is tested with this patch set.
 
-Link:
-https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+Note:
+1. The patch still uses -EOPNOTSUPP for dummy blob. Instead, I send
+   a new patch [3] for fixing the left function.
+2. libahci_platform.c is not ported, as its getter require additional
+   check on the DT so it can no be handled by a simple bulk get.
 
+[1] https://lore.kernel.org/linux-pci/ak9KzNFF26B0Kttz@ashevche-desk.local/
+[2] https://lore.kernel.org/linux-pci/20261125041523.242588-1-inochiama@gmail.com/
+[3] https://lore.kernel.org/linux-phy/20260929084739.467082-1-inochiama@gmail.com/
 
-> expected to need a similar mapping from request RCIDs to controller-local
-> entries. Resctrl currently uses one ID both to identify a control group
-> and to select its hardware entry, so the smallest table limits the number
-> of groups exposed to user space.
-> 
-> The framework uses a logical control ID in generic resctrl while each
-> architecture selects a hardware entry according to its own model:
-> 
->                          generic resctrl
->                         logical control ID
->                                 |
->              +------------------+------------------+
->              |                  |                  |
->             x86             arm64 MPAM       RISC-V CBQRI
->         direct index        MSC mapping     mapping (proposed)
->              |                  |                  |
->        hardware entry     internal PARTID    controller entry
-> 
-> Without controller-local request-ID mapping, the same request ID directly
-> indexes every controller. If g1 configures only A and g2 only B, g1
-> cannot select its private entry in A and B's root entry while g2 makes
-> the opposite selection. Each group therefore consumes an entry in both
-> controllers. Controller-local mapping makes these selections independent,
-> so A needs entries only for the root group and g1 while B needs only the
-> root group and g2.
-> 
-> This series gives control groups logical IDs. A new group initially
-> selects the root policy and consumes no private entry on a narrowing
-> controller. Its first explicit policy write allocates and programs an
-> entry only on the affected controllers, then publishes the
-> request-to-internal ID mapping. Controllers that have not been configured
-> continue to follow the root policy. A same-value write still creates a
-> private policy, so a later root update does not change it.
-> 
-> Entry reservation is completed before a multi-controller policy update
-> and mapping changes are published only after the entries are programmed.
-> Group removal maps requests back to the root entry before an internal
-> entry or logical ID can be reused. CDP keeps separate data and code root
-> entries so the default policies remain distinct.
-> 
-> Identity-mapped architectures retain their current behavior, and I/O
-> allocation continues to address a hardware entry directly. The generic
-> framework supports both direct-index and mapped controllers. The RISC-V
-> backend itself is outside this series.
-> 
-> Base: next-20261127
-> 
-> Yunhui Cui (13):
->   resctrl: Introduce interfaces for logical control IDs
->   resctrl: Add prepare, commit and abort hooks for control updates
->   resctrl: Add a release hook before logical control ID reuse
->   arm_mpam: Record PARTID narrowing capacity per MSC
->   arm_mpam: Select PARTID narrowing per component
->   arm_mpam: Add an internal PARTID allocator
->   arm_mpam: Add request-to-internal PARTID mapping
->   arm_mpam: Apply PARTID narrowing to resctrl control groups
->   arm_mpam: Separate request and internal PARTID limits
->   arm_mpam: Map CDP data and code defaults separately
->   arm_mpam: Add kunit tests for PARTID narrowing
->   selftests/resctrl: Add a test for control ID allocation and reuse
->   docs/resctrl: Document logical control IDs and hardware entries
-> 
->  Documentation/filesystems/resctrl.rst         |  88 ++
->  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->  drivers/resctrl/mpam_internal.h               |  25 +-
->  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->  fs/resctrl/ctrlmondata.c                      |  28 +-
->  fs/resctrl/rdtgroup.c                         |  18 +-
->  include/linux/resctrl.h                       |  17 +-
->  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->  13 files changed, 2470 insertions(+), 62 deletions(-)
->  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
-> 
+Changed from v5:
+- https://lore.kernel.org/linux-phy/20261125043639.249525-1-inochiama@gmail.com/
+1. Apply Vladimir's tag to patch 6,7,8
+2. Add test state in the cover letter
+patch 4:
+1. Move affected function to patch 5 to fix compile warning.
+patch 6:
+1. Fix wrong spell.
+patch 7:
+1. Fix spell error at title
+patch 8:
+1. Remove unneed error information in imx8_sata_probe().
+2. Add comment for why this change is possible.
+
+Changed from v4:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+1. rebased to v7.4-rc1
+2. Apply Andy's tag to patch 1, 2.
+patch 3:
+1. Add this patch as Andy's request for simpler bulk api handling.
+patch 4:
+1. Add reversed recovery operation in phy bulk operator APIs like the
+   reset subsystem.
+2. Use int instead unsigned int to simplifiy the error check.
+3. Fix wrong error handling in phy_bulk_get()
+4. Fix document of the existed bulk API.
+patch 5:
+1. Remove unnecessary num_phys and device node check in the bulk getter
+   API. Now it expects user will give a valid input.
+2. Add devm_phy_bulk_get() and related helper function
+3. Add devm_phy_bulk_put_all() for future porting
+4. Make all dummy handler follows the same semantics in other subsystem.
+patch 6:
+1. Add missing doc of the all function
+patch 7,8:
+1. Add these two patches as an example for phy bulk API.
+
+Changed from v3:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+patch 5:
+1. Fix spell error in the document.
+
+Changed from v2:
+- https://lore.kernel.org/linux-phy/20260904083709.425893-1-inochiama@gmail.com/
+patch 1:
+1. Add Andy's tag
+2. Update comment for phy_add_device_link
+patch 2:
+1. Add Andy's tag
+2. Update comment for changed function
+patch 3:
+1. Remove all unused function and make the dependency as static things.
+2. Update comments for struct phy_bulk_data and left functions
+patch 4:
+1. Remove all unused function and make the dependency as static things.
+patch 5:
+1. Add phy document for these newly added apis.
+
+Changed from v1:
+- https://lore.kernel.org/linux-phy/20260831025319.94886-1-inochiama@gmail.com/
+patch 1:
+1. Update document.
+patch 2:
+1. Fix document format.
+2. Fix several document description.
+patch 3:
+1. Split into two patches: one for non devm helpers, one for devm helpers.
+2. All the bulk helper now use unsigned int for counts.
+3. Fix multiple the while loop statement.
+4. Rename of_phy_get_parent_count() to of_phy_get_count().
+5. Fix some 80 line function problems.
+6. Use PTR_ERR_OR_ZERO() to simplify the error handle.
+7. Fix zero value in the document
+8. Use two separate release function for devm helpers.
+
+Inochi Amaoto (8):
+  phy: core: Add common helper to add phy phandle device link
+  phy: core: Add common helper for get phy phandle by index
+  phy: core: Make phy_put() ignore NULL and error pointers
+  phy: core: Add phy bulk data helper functions
+  phy: core: Add managed phy bulk data helper functions
+  doc: phy: Document some bulk helper functions
+  PCI: cadence: Use phy bulk data api to simplify the logic
+  ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
+
+ Documentation/driver-api/phy/phy.rst          |  40 ++
+ drivers/ata/ahci_imx.c                        |  54 +-
+ drivers/pci/controller/cadence/pcie-cadence.c |  62 +-
+ drivers/pci/controller/cadence/pcie-cadence.h |   2 +-
+ drivers/phy/phy-core.c                        | 546 ++++++++++++++++--
+ include/linux/phy/phy.h                       |  69 +++
+ 6 files changed, 644 insertions(+), 129 deletions(-)
+
+--
+2.56.1
 
