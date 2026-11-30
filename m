@@ -1,67 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075120;
-	b=Yr4Lh+gmJvpx1dkwCgQssUIuJli3tx9TygHJrKwrmzyvlz4B80zODcanoSBuvV5kB7ko
-	 uLIgMel9KWYij4Qm8NN+u+IytuxSuY2LJaik0ldCBYy6qiHxJHPzfxWHcb8QGg6zLiLhI
-	 12eop4RBhWG1TkEV17oRQo8H559U0vvMJ6SqWl1BvJZZ5yVuZuqKM1Dhy7mC9r65xl59Z
-	 f+fDnKAKiYhpFWj96CldoWiLeGNoi8G96a6LVJB58Em1NDvLGsYY0qeu01xPvGVFb2Ow0
-	 LVwLAwJsrLvK9xCyVNKW1w34406aTUO44QlsDriPelX8Gu/3+aD2aaJ+oygPnbEkEmA==
+	t=1796075164;
+	b=qlGVEbr21UngKprie3y+4Cq1DWbxRLHIuVPkU8z4WJDAlFL111yol/t4cc/yW5r6Gywi
+	 VfpZIqY+h796tZDQJP452hObbW/OcyMidJ/E+8vltZ/Rq7LtvCbdeUHqcpWvAbGOaCG2c
+	 jNY8N/wygF7G0O8EOUWF1HmSbdc9iVf4UZgcJK8OG/Oha63ITQzVxHIAFrzjss674/aui
+	 wre33Gi4Fe5c4mPIELctq0h0XzlaYin6l5elWziN27q5C5D4RTHRmex9GK9rJNdPPIGKB
+	 K1+Q7WKhrmqLR9A17H75f6X4YysQXc505ip5PGmerJWjzCpKIpuzygi8k2qotsk+G5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075120;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4QZQbe44beLs8T9I51fCTfP4bzRRFwJpe34cVILgqE8=;
-	b=ogjJfLjZwJQwCC/pAUwj7tWDol/UAyoidYY5DkynMjSRoCzoPnlJs5IowK/Nny0JlZYW
-	 vcdnRNJBrEPCLTrikcC8vDWkDPvlz8QPUlqF1kTaNLjfxONam799O7LuE6H1RXCh5wd6P
-	 eCFBud/CW8ef+S1T5bkjtqymr2iNPlpZTfdZ5NDYKc/G1JX5llw2MLZgVmoo2WQVRZCfz
-	 0HlQ1SR0CDYbIeScmPp+6Jm8xHsR43wPNCQ52nc9mut+iOqkQpCM3sSEBdMGrSxEwK5Sc
-	 SBAJlOzA8L41G+sRwWywdBE/5qGj7Y3RRt4Xa+YxsARX1wlpLG95DNmmiEEjilivBJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075164;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
+	b=KCem7WR3TDkxpvj3FiHZbbD15/b1ezICYniMOpX1z2od4RT4+iIdrYIEGKxZzPaQ1ni8
+	 tbOq1NyOanCxVOeaIVbtHHAawmHX56OIWB17Gt5msrLo6P3XrXrzPo/eeMxjZDZShG9Pg
+	 BGJvjeVSL7rNKYXx0XDgT5iBDmZK/Fu1ssC01/9gm6c66pOeJzVdsvIzzE9xycf8HK0c0
+	 SICi7U25A2hl80IpSRSNT/G4tI3pOtReMTo4KHGQnnksFYkoJ+KuYVVDKv60sz5pH7fTw
+	 r0/qtaWPu2tVV5b7SQJ+eTjO9/Zba2LpGMhlxWbNtDYQEib384Hbk8M77DsE4UcGpRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aGSzUW4v;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5957606A320;
-	Mon, 30 Nov 2026 21:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5957606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33879606A32A
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 21:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aGSzUW4v
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=4QZQbe44beLs8T9I51fCTfP4bzRRFwJpe34cVILgqE8=; b=aGSzUW4vLxAlNBhKvUFjmE3FxK
-	wDA84l19clnawNmwnyzDZutdqS9debiuAtbPnXFoIBfUp66I56g6ekw9Xq1qZI8A/2nhg5MIhYt5h
-	DjBE3AomDqBFRgit6krsfXZQBQqdcuyWhLnvNNf2FyhP0G+A1cfvcximMJhDmVODhW1ddqmkedwB8
-	ybsO/Xeplbr028kWtk4QtEcCH4M8UyGgn3zNA8sJemAxdDfuPHyonKDmDFYQOqBp3qg3IqLF73nSL
-	lRD/3lEUAeapmSb3fH61mCj62+6cS8Mm1uFHIN2bbFR3mMu6Ys4CKZFlkNU+8wkrXccZucq1S1ASs
-	8r5kPruw==;
-Received: from [50.53.43.113] (helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY9BX-00000005uLS-0IcA;
-	Mon, 30 Nov 2026 21:45:19 +0000
-From: Randy Dunlap <rdunlap@infradead.org>
-To: linux-fsdevel@vger.kernel.org,
-	patches@lists.linux.dev
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	linux-block@vger.kernel.org,
-	netfs@lists.linux.dev,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH] iov_iter: fix bvecq documentation warnings
-Date: Mon, 30 Nov 2026 13:45:18 -0800
-Message-ID: <20261130214518.505775-1-rdunlap@infradead.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4821F008A0
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796075163;
+	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hP7GjmRwxcJ89BgV9XfAKbnVqOOA6b6vP0VENWhrLUkMn6eOsP+LuNgAOf33XAlSD
+	 joVbdKTAnhGTC8cMu29J0rhwQGUWY5JBAn4/LYrt7dOXgK8+A3dsaB2FYbgbw3Bbv+
+	 w/zphtFv6sEaLYiWhYAopFd5y8ma1D7KlkPFyWBBQ2UBwH5GfCDH+pAJmN+OkZUzYj
+	 TYaEMxRlyBnOg/0KNgrdq8E0XPDshmEOpm8cOsai60HJSSMnPJOdvOrAjAYsXMmKnf
+	 QsDjoQIZmYHSiK9AY65OsPZCAsA9I8X8KUUCp9ZpBlPgtnSXf+rA0DwY/MP56bQxeL
+	 rqMko4Rb5Y0DQ==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso107465701fa.3
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 13:46:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFcIGk4stzPch6xuDftVMd9Gc3t26jFhaAcZv/94I0WzDzq7VHE9HXJgKdDOXVYzsD/MBPTHGVC+K4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3LEN3HhxqQCTQrXOPFvq1645rC12u9JWdcDs0OC05qCo3e5q6
+	8I7XxP9DCuAO+4HjZ6Nb+y3x597xfuyjaDnr8tNmv7G5F6Fr8qsqdoab7Oiaaey/TwmKdRg4LbQ
+	dak9pNA/mTN5XrVqbZ0UfLkCIKHe+4ac=
+X-Received: by 2002:a05:6512:31d3:b0:5c3:3e18:a7c2 with SMTP id
+ 2adb3069b0e04-5c33e18ada6mr3674903e87.37.1796075162540; Mon, 30 Nov 2026
+ 13:46:02 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,73 +59,68 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com> <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
+In-Reply-To: <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 22:45:47 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o_4SzMuiBCn1VJh3lIa0PKaz0unaLNTLM4Y4JrpF99D0ZgFe0OVL6dTqw
+Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 06/13] clocksource/drivers/timer-at550: add SiRF
+ AT550 counter and match timer
+To: yogo.0917.sabu@gmail.com
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Drew Fustini <fustini@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-doc@vger.kernel.org, soc@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Use "@flags" to refer to the flags parameters. Avoid "*flags" since that
-causes warnings.
+Hi Yuugo,
 
-Clarify the Return: results for success or failure.
+thanks for your patch!
 
-Fixes these warnings:
-Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:65: WARNING: Inline emphasis start-string without end-string. [docutils]
-Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:138: WARNING: Inline emphasis start-string without end-string. [docutils]
-Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:143: WARNING: Inline emphasis start-string without end-string. [docutils]
-Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:195: WARNING: Inline emphasis start-string without end-string. [docutils]
+On Sat, Nov 21, 2026 at 1:43=E2=80=AFPM Yuugo Yoneda via B4 Relay
+<devnull+yogo.0917.sabu.gmail.com@kernel.org> wrote:
 
-Fixes: ca90a27f2d94 ("iov_iter: Add an API document for the bvecq structure")
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
----
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: linux-block@vger.kernel.org
-Cc: netfs@lists.linux.dev
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: linux-doc@vger.kernel.org
+> +static int at550_next_event(unsigned long delta,
+> +                           struct clock_event_device *event)
+> +{
+> +       u32 target;
+> +
+> +       writel(0, at550_timer + AT550_ENABLE);
+> +       target =3D readl(at550_timer) + delta;
+> +       writel(target, at550_timer + AT550_MATCH0);
+> +       writel(1, at550_timer + AT550_STATUS);
+> +       writel(1, at550_timer + AT550_ENABLE);
+> +       if ((s32)(target - readl(at550_timer)) <=3D 0) {
 
- fs/netfs/bvecq.c |   18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+When would this happen? If this ever happens then
+minimum time should be bumped.
 
---- linux-next-20261130.orig/fs/netfs/bvecq.c
-+++ linux-next-20261130/fs/netfs/bvecq.c
-@@ -62,8 +62,8 @@ EXPORT_SYMBOL(bvecq_dump);
-  * objects in the pool than processes trying to allocate from it - guaranteeing
-  * that at least some progress can be made.
-  *
-- * Return: The node pointer or NULL on allocation failure.  BVECQ_HIT_OOM is
-- * set in *flags if an allocation failure occurs.
-+ * Return: The node pointer on success or NULL on allocation failure.
-+ * BVECQ_HIT_OOM is set in @flags if an allocation failure occurs.
-  */
- struct bvecq *bvecq_alloc_one(size_t nr_slots, gfp_t gfp, unsigned int *flags)
- {
-@@ -138,10 +138,10 @@ EXPORT_SYMBOL(bvecq_alloc_one);
-  *
-  * Allocate a chain of bvecq nodes providing at least the requested cumulative
-  * number of slots.  Each node is a maximum of 4KiB in size.  If
-- * %BVECQ_SHORT_OKAY is set in *%flags, then the chain may be shortened on OOM.
-+ * %BVECQ_SHORT_OKAY is set in @flags, then the chain may be shortened on OOM.
-  *
-- * Return: The first node pointer or NULL on allocation failure.  BVECQ_HIT_OOM
-- * is set in *flags if an allocation failure occurs.
-+ * Return: The first node pointer on success or NULL on allocation failure.
-+ * BVECQ_HIT_OOM is set in @flags if an allocation failure occurs.
-  */
- struct bvecq *bvecq_alloc_chain(size_t nr_slots, gfp_t gfp, unsigned int *flags)
- {
-@@ -192,10 +192,10 @@ EXPORT_SYMBOL(bvecq_alloc_chain);
-  * larger than PAGE_SIZE and thus occupy fewer slots.  The pages have their
-  * refcounts set to 1 and can be passed to MSG_SPLICE_PAGES.
-  *
-- * Return: The first node pointer or NULL on allocation failure.  BVECQ_HIT_OOM
-- * is set in *flags if a bvecq chain allocation failure occurs (though if
-- * %BVECQ_SHORT_OKAY is set, the func may return early but will have at least
-- * one bvecq in the allocation).
-+ * Return: The first node pointer on success or NULL on allocation failure.
-+ * BVECQ_HIT_OOM is set in @flags if a bvecq chain allocation failure occurs
-+ * (though if %BVECQ_SHORT_OKAY is set, the function may return early but
-+ * will have at least one bvecq in the allocation).
-  */
- struct bvecq *bvecq_alloc_buffer2(size_t size, unsigned int pre_slots, gfp_t gfp,
- 				  unsigned int *flags)
+I think this is overzealous. Do other drivers do this?
+
+> +static irqreturn_t at550_timer_interrupt(int irq, void *data)
+> +{
+> +       struct clock_event_device *event =3D data;
+> +
+> +       if (!(readl(at550_timer + AT550_STATUS) & 1))
+
+Define bits in the header such as:
+
+#include <linus/bits.h>
+
+#define AT550_STATUS_IRQ_RAISED BIT(0)
+
+if (!(readl(at550_timer + AT550_STATUS) & IRQ_RAISED))
+...
+
+Yours,
+Linus Walleij
