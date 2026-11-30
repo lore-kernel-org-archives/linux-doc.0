@@ -1,77 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133528;
-	b=o3TeMK2M/27bpe/l5o4lKwfS6fLfP7o/1v+/LYMJgxEBDU1NaEB3Bkh4UvyS3AQVr2cW
-	 zNpMwZUqZjJyRI2/GtOJBqNq+wk+jRk2UCogDRCwP1wnLosd8XYPxzwb8FQoQ6dA3SRV1
-	 N5P79duWz1kdl5/Sre6IFRgVSg/HyHFIWL9FgBvyzxcIwaslK0pLv1oyfi7FYHxfDXkME
-	 M8JdqHVwsVXrZLZihRN5p+zEs/IR4peYwEO7zI/dlmuevohvqRiJk3w4BMnx6J1yMq7a3
-	 wS4pSrceAQ4YZTYp6QLBQo7uk7cbQ4tKMX5e9MiG1LCruZ7CH+9f+sa6YvxBGtf5jgg==
+	t=1796134308;
+	b=IW3bsyfWU+geCrvawFf5IkKszhhes3uycTLAkdh1rXvf65FOIy+A6d2OsPiO5EELKHci
+	 Y/IfsCDPtGZHfF42C70txhCrn1huZjDOdwVOzBI0hcIjKoq99/IG4mJhlahQVLTPVlANS
+	 ydyfreCyqWzrZVZ3G7esEVnUwZAlnvnVHeSMZzN9r/QxOGGsumviqwZmxHtpuLy+4MsY2
+	 rR0vozt+LbnckqBlQsTd9PrRxTyG+qLuuYfYyiC3Hj4Fi5vGNZtzUPVS5st10+VR+odpi
+	 hkyIx/iUbRmsL8WLKhkfjywi6/aLMFkYbflTL8bIucSHu77SEdHUSM9HpqSexZh5D1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133528;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=m8d78PgjbVoTYz1LKzZFJa6k92jbOSCbW34MhRm54GA=;
-	b=cnZDFPppDYUV2g/uchw5zPOFdJ3UFI5Fw5f0I5Q22GfjzjJjZFYuWfcWi+xXeXh3iBHd
-	 hE7peftaaR8zHcBCZfOijYigN6QRA2yTOsGGQfpsd6fsjic8fjniR4uvz4Fq7ESNEltVc
-	 C+M+plHeWQR8piQc7/bjSSpc0xT/PALMj1OGPvsvjHJCRmNE5ML34+D5DC/q6NbfOdYST
-	 wL1YuYV3nHEubo5MO310Mo4mKW4pgdWARS6O6GO+qLxG4cXybjhWXLQr8qI89HhZ6DYai
-	 pRaq7FjVdHMilmej65qGdMr3U/iU3IeNudDyeKbQini3+a4SWjdd+ZIB4Bl7l1bA49Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134308;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=45rOwuDZTaDrHiuPYGTY9HEE8vM3p/bO2puGCCD3pQ0=;
+	b=fSemMTAc4p2vo1ZH19RARL0DpUbb3oJmJN9HCPibCrRSx+lnxjWMcxOKE6a46PYDibPU
+	 PlTmmtRW90q0LEuSl4e79IW5vi9pf5nltJUHL/Zo0tbMnOuLSGNV2p7dn/HsTqidmWH6N
+	 lKX/bxMBnX2nKotHA9+Xbjj6AAs9+Kv8RqlEVmBHuosVi6Qg2yJxXoBr5649ler0l53ve
+	 qsEtP7ZTHqyo+IobLrnNlyD6LhJSVYw+liCYd2g6WFtFBDrE4IcDhFD8+uTEHsJ8i4evW
+	 +tEHBLcNZwftMkSNf+Dkk0Z2iAQRBuxqgXM1HCIPnDpvX3Tgkn169HRKOyrbCBnrLSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=itdwLZMU;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJrrwcJf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E30F606A31A
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 13:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E30F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0033606A322;
+	Tue,  1 Dec 2026 14:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=itdwLZMU
-DKIM2-Signature:  i=1; m=1; t=1796133525;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:eoKa+bfenEJf2KZPLLB+VihKRRNF
-   MCeoNEgWmq/53BbybLPv9Xuehghxw3NI9p3dBHNaYxnMlZ3tYjF5RgOp7vBkIE3krND/3Q6qEXw
-   bnTcf4q+186/APFXzdGZ8twDUwwzNhy9PBAXlLrazi+2Cg2g4vQjlXuxQEprm4GktlxkKeK4AHp
-   Cu+u31y12FX4zE/QCK2S6AjJADV1TXZLE9G5VN2T1+iT23RawcAsasGBWGg1PwgGmVkd6OS6iuM
-   UNML7638r2TvyPfK+ftxOQOvO12yHPrJYpZqkzbTUGU39LA2ul6+V479MqhgeGmnNBA8hibcS/Q
-   zCDjZ7xnUbXgfQ==;
-Message-Instance:  m=1;
- h=sha256:
-   XD9Nkxsr7t8hOcwGkZ2dv4u7zCpf5eIKLYGaXk/Zzjs=:
-   ifqyzBFQPiUU/Q3Dr2EoIz/sFdG8WE4tMEFklr+JGU4=,
-  sha512:
-   d2Eqa+PEMEFvmLTA25yKqioXZKc/Apt9LJNFC88dh7uUCNNQCJ+r+/FmYPbTlmb2ds8isKPOn3mVL9w/MFaGgg==:
-   Wp8njLcPXfanSn32wZpgcFNdvXrL0qoCXsldyqF2giE8trZBeWk5SUC8g38AqKtrYNITwXtHhyASsCpRn/nLJg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1796133499; x=1796738299; i=wahrenst@gmx.net;
-	bh=m8d78PgjbVoTYz1LKzZFJa6k92jbOSCbW34MhRm54GA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=itdwLZMUNybW0oZwpc2lBNWGypO1rCqd6WawRXNtJ7KEFWsULxjOfTK+SyrTq5mA
-	 egiUmhoEdwCKh0yD3fIlE9oXYxYdNAVx7S/1gdFzSZg4GvDYkAfuNI6svRgc08QKE
-	 IZjsmCkfwbOKQeG9hXSEUl1pQ4+JeSsIwZ4A5iylqJ35c1unqvkfbQpU5vQeeuZcj
-	 thQT2xHNkSwrwMcaDJ33bkFT4BVTXKCxURUNqN37vLRHCS/5pdOnRlcJV/u0GxZHy
-	 OOrFcjBiN53x1crNOEEKDtmIrBo/7BAbKi3bvKmegDkQV3aHtejqVSUE1OqQG9EpK
-	 tg3oZrNL/MK4BLtWRA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MDQiS-1xfZtv3Gb8-008U4n; Tue, 01
- Dec 2026 14:58:18 +0100
-Message-ID: <bc2c3744-237c-4107-87e9-0f6c4fbd85fa@gmx.net>
-Date: Tue, 1 Dec 2026 14:58:04 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJrrwcJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EDFF1F00897;
+	Tue,  1 Dec 2026 14:11:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796134308;
+	bh=45rOwuDZTaDrHiuPYGTY9HEE8vM3p/bO2puGCCD3pQ0=;
+	h=From:To:Cc:Subject:Date;
+	b=PJrrwcJf33OXuQwymvIuVOm8m12ETJ7FDNFX/V0PYH8p428g17Nv2qsbPryDp4x0P
+	 OLlfDuaFGWnFOIqUISv8YHC+/NlXR2quAejNU2A+Ng1xjTZcKM+rCxMAUbTHwROIsR
+	 vsWrI7pLwCWgRfOTQ0J401tu3gnWTsZPQOpveI1Sw1f/7F5C9lVyycwWVZ/2CrsDnI
+	 2P/7yqQ+5zlpNTcFHSx8dcbWZLFbkPDTXTxw6r4DmhL6RuXTJwWj76zaP2vqMPFUis
+	 JvErJKB3kjLv+TdnHoCB6X+CXr0G+MqdZ8cHASv9BdtVMd4n16pvPV9kx6aUVgdPMg
+	 Magkd+ilNCfGQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>
+Cc: Jinchao Wang <wangjinchao600@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Thomas Gleixner <tglx@linutronix.de>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, x86@kernel.org
+Subject: [PATCH v21 00/11] tracing: wprobe: x86: Add wprobe for watchpoint
+Date: Mon, 30 Nov 2026 02:02:52 +0000
+Message-ID: <20261130020252.32126-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -81,156 +55,245 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/3] hwmon: add Raspberry Pi PMIC driver
-To: Sander Speetjens <sander.speetjens@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
-References: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
- <20261201-hwmon-da9091-v6-3-3e08054ea066@gmail.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261201-hwmon-da9091-v6-3-3e08054ea066@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:dH/yr3Bzd8VLN3nR8D5hEavwaqIADv+Q3U+MoFGyFLZdgXxgmmD
- lmXD+JwqCURBah/LSIFqofzNnpa589JpUsSHilepvNTivHxWAsxBzO3+J4yM8FbzvRhgtBK
- EM84JXtpLdJEJMsKHYTMcMJUclf7j+UPV8wiutn77LWSPwFZAj41Iohz3oXTkiEHPZu+N5r
- UcL/MyrVjkUulcGuvDARA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:VzMi/n+R6r4=;CiXVlVOf4D72rota/yAg91Utuqv
- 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
- fJ2ikcsVUNij9MnRX58rU=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Am 01.12.26 um 14:49 schrieb Sander Speetjens:
-> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
-> The PMIC exposes voltages, currents and temperatures exclusively
-> through the VideoCore firmware mailbox interface (property
-> 0x0003009f).
->
-> Requires a sufficiently recent Raspberry Pi firmware that
-> implements the structured PMIC ADC property.
->
-> The driver:
-> - is instantiated at runtime by the raspberrypi-firmware driver
->    (same pattern as the Pi 5 RTC driver)
-> - reads all channels in a single batch mailbox call
-> - uses a short refresh-on-read cache
-> - exposes the sensors via the standard hwmon sysfs interface
->
-> Acked-by: Guenter Roeck <linux@roeck-us.net>
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Hi,
+
+Here is the 21st version of the series for adding new wprobe (watch
+probe) which provides memory access tracing events. Moreover, this can
+be used via event triggers, so it can trace memory access on dynamically
+allocated objects too.
+The previous version (v20) is here:
+
+  https://lore.kernel.org/all/179480675130.38065.3086970856119381693.stgit@devnote2/
+
+In this version (v21), the series addresses all Sashiko AI review
+findings from v20 along with a few additional edge cases:
+- Check hardware DR7 against per-CPU cpu_dr7 enable bits in
+  arch_modify_local_hw_breakpoint_addr() and return -EBUSY when host
+  breakpoints are temporarily disabled or switched.
+- Fix trace_wprobe_match_command_head() locking and module-unload
+  matching, trace_ctx underflow, stale-hit filtering, TASK_SIZE_MAX
+  validation, eprobe exclusion, and $addr:symstr support.
+- Fix wprobe trigger lifecycle, teardown synchronization, concurrency,
+  orig_addr preservation, reentrancy, and error_log command truncation.
+
+Note on enable_event/disable_event triggers:
+While fixing the trigger teardown race for wprobe, we also noticed that
+the existing enable_event/disable_event triggers can hit a similar rare
+-EBUSY race when targeting a dynamic event, because
+event_enable_trigger_free() defers trace_event_put_ref() to
+trigger_kthread via trigger_data_free(). If userspace removes an
+enable_event/disable_event trigger on a dynamic event and immediately
+removes the event via dynamic_events before trigger_kthread runs,
+trace_event_dyn_busy() can transiently return -EBUSY. (Unlike wprobe,
+enable_event/disable_event does not have the clear_event_triggers() UAF
+since event_enable_trigger() only modifies file->flags, which stays
+alive until after tracepoint_synchronize_unregister().) For wprobe
+triggers, we avoid both issues without adding per-trigger sync overhead
+by holding a single event ref across tw->trigger_ref, batch-freeing
+intermediate trigger removals via trigger_data_free(), and running
+tracepoint_synchronize_unregister() once on the final trigger removal
+before tearing down tw->bp_event and releasing the event ref
+synchronously.
+
+Detailed changes are here.
+
+Changes in v21:
+[01/11]
+ - Check hardware DR7 against cpu_dr7 enable bits and return -EBUSY
+   when host breakpoints are temporarily disabled or switched.
+[04/11]
+ - Skip trace_probe_log_err() and kallsyms_lookup_name() in
+   trace_wprobe_match_command_head() via __parse_address_spec().
+ - Check READ_ONCE(tw->addr) != addr and acquire guard(preempt_notrace)()
+   in wprobe_perf_handler() before calling wprobe_trace_handler().
+ - Check TASK_SIZE_MAX instead of TASK_SIZE in
+   trace_wprobe_is_valid_addr().
+ - Exclude TRACE_EVENT_FL_WPROBE in trace_eprobe.c:find_and_get_event().
+ - Allow FETCH_OP_BADDR ($addr) with symstr in finalize_fetch_insn().
+ - Fix synopsis brackets and default length example in wprobetrace.rst.
+[07/11]
+ - Fix test filename typo in commit message (wprobes_syntax_errors.tc).
+[08/11]
+ - Reset tw->work_pending to 0 after cancel_work_sync() in
+   __unregister_trace_wprobe().
+ - Track per-wprobe trigger_ref/trigger_file with one event ref;
+   batch-free intermediate removals and sync once on final removal.
+ - Clear tw->bp_event under tw->lock before
+   unregister_wide_hw_breakpoint().
+ - Allow clear_wprobe-first and multi-event triggers in one instance;
+   reject manually enabled or cross-instance wprobes with -EBUSY.
+ - Keep immutable tw->orig_addr for show/match and restore tw->addr on
+   wprobe unregistration.
+ - Add per-CPU wprobe_trigger_busy reentrancy guard and move
+   irq_work_queue() outside tw->lock.
+ - Snapshot orig_cmd before tokenization, fix empty-param error offset
+   to strlen(glob), update wprobetrace.rst sample, and drop unused fields.
+[09/11]
+ - Match count=[01] after registering set_wprobe:watch:timer+16:1 in
+   trigger-wprobe.tc before the post-sleep count=0 check.
+ - Use u16_arg and rw@-1:4 in trigger-wprobe-syntax-errors.tc for
+   32-bit x86 compatibility.
+ - Use clear_dynamic_events in cleanup_wprobe_triggers() in
+   trigger-wprobe.tc and trigger-wprobe-hotplug.tc.
+ - Add regression checks for clear_wprobe-first, -1 spec preservation,
+   clear_wprobe WPROBE_BUSY, and untruncated error_log output.
+[10/11]
+ - Use clear_dynamic_events in cleanup_wprobe_triggers() in
+   trigger-wprobe-btf-typecast.tc.
+[11/11]
+ - Pass orig_cmd and base_offset into wprobe_trigger_field_parse() and
+   wprobe_trigger_typecast_parse() for untruncated error logging.
+ - Use clear_dynamic_events in cleanup_wprobe_triggers() in
+   trigger-wprobe-btf-offset.tc.
+
+Public branch
+-------------
+I will push this branch as topic/wprobe-v2 to my tree so that it
+can be easily tested.
+
+https://git.kernel.org/pub/scm/linux/kernel/git/mhiramat/linux.git/log/?h=topic/wprobe-v2
+
+This is based on linux-trace tree's linux-trace/probes/core.
+
+Usage
+-----
+
+The basic usage of this wprobe is similar to other probes;
+
+  w[:[GRP/][EVENT]] [r|w|rw]@<ADDRESS|SYMBOL[+|-OFFS]>[:LEN] [FETCHARGS]
+
+This defines a new wprobe event. For example, to trace jiffies update,
+you can do;
+
+ echo 'w:my_jiffies w@jiffies:8 value=+0($addr)' >> dynamic_events
+ echo 1 > events/wprobes/my_jiffies/enable
+
+Moreover, this can be combined with event trigger to trace the memory
+access on slab objects. The trigger syntax is;
+
+  set_wprobe:WPROBE_EVENT:FIELD[+|-OFFSET][:COUNT] [if FILTER]
+  clear_wprobe:WPROBE_EVENT[:FIELD[+|-OFFSET][:COUNT]] [if FILTER]
+
+set_wprobe sets WPROBE_EVENT's watch address on FIELD[+|-OFFSET].
+clear_wprobe clears WPROBE_EVENT's watch address if it is set to
+FIELD[+|-OFFSET]. If FIELD is omitted, forcibly clear the watch address
+when trigger event is hit.
+
+For example, trace the first 8 bytes of the dentry data structure passed
+to do_truncate() until it is deleted by dentry_kill().
+(Note: all tracefs setup uses '>>' so that it does not kick do_truncate())
+
+  # echo 'w:watch rw@-1:8 address=$addr value=+0($addr)' >> dynamic_events
+
+  # echo 'f:truncate do_truncate dentry=$arg2' >> dynamic_events
+  # echo 'set_wprobe:watch:dentry' >> events/fprobes/truncate/trigger
+
+  # echo 'f:dentry_kill dentry_kill dentry=$arg1' >> dynamic_events
+  # echo 'clear_wprobe:watch:dentry' >> events/fprobes/dentry_kill/trigger
+
+  # echo 1 >> events/fprobes/truncate/enable
+  # echo 1 >> events/fprobes/dentry_kill/enable
+
+  # echo aaa > /tmp/hoge
+  # echo bbb > /tmp/hoge
+  # echo ccc > /tmp/hoge
+  # rm /tmp/hoge
+
+Then, the trace data will show;
+
+ # tracer: nop
+ #
+ # entries-in-buffer/entries-written: 20/20   #P:4
+ #
+ #                                _-----=> irqs-off/BH-disabled
+ #                               / _----=> need-resched
+ #                              | / _---=> hardirq/softirq
+ #                              || / _--=> preempt-depth
+ #                              ||| / _-=> migrate-disable
+ #                              |||| /     delay
+ #           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+ #              | |         |   |||||     |         |
+    run_target.sh-90      [002] ...1.    47.475343: truncate: (do_truncate+0x4/0xf0) dentry=0xffff88800500ef20
+    run_target.sh-90      [002] d.Z..    47.475539: watch: (lookup_fast+0x48/0x110) address=0xffff88800500ef20 value=0x8200080
+    run_target.sh-90      [002] d.Z..    47.475545: watch: (path_openat+0x118/0xaa0) address=0xffff88800500ef20 value=0x8200080
+    run_target.sh-90      [002] d.Z..    47.475549: watch: (path_openat+0x137/0xaa0) address=0xffff88800500ef20 value=0x8200080
+    run_target.sh-90      [002] d.Z..    47.475554: watch: (path_openat+0x1ce/0xaa0) address=0xffff88800500ef20 value=0x8200080
+    run_target.sh-90      [002] d.Z..    47.475558: watch: (path_openat+0x94c/0xaa0) address=0xffff88800500ef20 value=0x8200080
+    run_target.sh-90      [002] ...1.    47.475562: truncate: (do_truncate+0x4/0xf0) dentry=0xffff88800500ef20
+               rm-869     [003] d.Z..    47.475962: watch: (lookup_fast+0x48/0x110) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475966: watch: (path_lookupat+0x11d/0x2a0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475975: watch: (lookup_fast+0x48/0x110) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475979: watch: (path_lookupat+0x11d/0x2a0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475989: watch: (lookup_dcache+0x2f/0x80) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475992: watch: (lookup_one_qstr_excl+0x3b/0xf0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.475996: watch: (may_delete_dentry+0x27/0x1e0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.476000: watch: (may_delete_dentry+0x124/0x1e0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z..    47.476012: watch: (vfs_unlink+0x81/0x3b0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z1.    47.476050: watch: (d_make_discardable+0x21/0xc0) address=0xffff88800500ef20 value=0x8200080
+               rm-869     [003] d.Z1.    47.476054: watch: (d_make_discardable+0x3a/0xc0) address=0xffff88800500ef20 value=0x200080
+               rm-869     [003] ...2.    47.476056: dentry_kill: (dentry_kill+0x0/0x410) dentry=0xffff88800500ef20
+               rm-869     [003] .l.2.    47.476102: dentry_kill: (dentry_kill+0x0/0x410) dentry=0xffff88800500ef20
+
+Thank you,
+
+Jinchao Wang (1):
+  x86/hw_breakpoints: Add arch_modify_local_hw_breakpoint_addr() API
+
+Masami Hiramatsu (Google) (10):
+  HWBP: Add modify_local_hw_breakpoint_addr() API
+  perf/hw_breakpoint: Add register_wide_hw_breakpoint_cpuslocked() API
+  tracing/wprobe: Add wprobe (watchpoint probe) trace event support
+  x86: hw_breakpoint: Add a kconfig to clarify when a breakpoint fires
+  selftests: tracing: Add a basic testcase for wprobe
+  selftests: tracing: Add syntax testcase for wprobe
+  tracing/wprobe: Add set_wprobe and clear_wprobe event triggers
+  selftests: tracing: Add wprobe trigger testcases
+  tracing/wprobe: Support BTF typecast in fetchargs
+  tracing/wprobe: Support BTF struct offset resolution in set_wprobe
+    trigger
+
+ Documentation/trace/index.rst                 |    1 +
+ Documentation/trace/wprobetrace.rst           |  194 ++
+ arch/Kconfig                                  |   18 +
+ arch/x86/Kconfig                              |    2 +
+ arch/x86/include/asm/hw_breakpoint.h          |    2 +
+ arch/x86/kernel/hw_breakpoint.c               |   68 +
+ include/linux/hw_breakpoint.h                 |   15 +
+ include/linux/trace_events.h                  |    3 +
+ kernel/events/hw_breakpoint.c                 |   86 +-
+ kernel/trace/Kconfig                          |   24 +
+ kernel/trace/Makefile                         |    1 +
+ kernel/trace/trace.c                          |    9 +-
+ kernel/trace/trace.h                          |    6 +
+ kernel/trace/trace_eprobe.c                   |    3 +-
+ kernel/trace/trace_events_trigger.c           |    2 +-
+ kernel/trace/trace_probe.c                    |   38 +-
+ kernel/trace/trace_probe.h                    |   22 +-
+ kernel/trace/trace_wprobe.c                   | 1882 +++++++++++++++++
+ tools/testing/selftests/ftrace/config         |    3 +
+ .../test.d/dynevent/add_remove_wprobe.tc      |   81 +
+ .../test.d/dynevent/wprobes_syntax_errors.tc  |   28 +
+ .../trigger/trigger-wprobe-btf-offset.tc      |   94 +
+ .../trigger/trigger-wprobe-btf-typecast.tc    |   85 +
+ .../test.d/trigger/trigger-wprobe-hotplug.tc  |  150 ++
+ .../trigger/trigger-wprobe-syntax-errors.tc   |   42 +
+ .../ftrace/test.d/trigger/trigger-wprobe.tc   |  157 ++
+ 26 files changed, 3001 insertions(+), 15 deletions(-)
+ create mode 100644 Documentation/trace/wprobetrace.rst
+ create mode 100644 kernel/trace/trace_wprobe.c
+ create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/add_remove_wprobe.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/wprobes_syntax_errors.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/trigger/trigger-wprobe-btf-offset.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/trigger/trigger-wprobe-btf-typecast.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/trigger/trigger-wprobe-hotplug.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/trigger/trigger-wprobe-syntax-errors.tc
+ create mode 100644 tools/testing/selftests/ftrace/test.d/trigger/trigger-wprobe.tc
+
+
+base-commit: 5239fd583f19bd54d0ee3776547904b7d4211964
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
