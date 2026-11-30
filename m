@@ -1,87 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024416;
-	b=OFDBRd2mboGlsjnYxzfQSkYUqGBFwezEVedu11OVSq+sbkp0+kylyGrsPrtCiiWjoEX5
-	 r4dGd7q0lXPMlfLT9+vmwS/7YmM9qAFRvdjeqVVkK8Y6HHmaX5XhsxPyRR6vSwJrtBylY
-	 c49Om90qaOjb+2Ax1it8VP6p9hxLzgVXSaj5CNGeZ5R8hO/hTCKHDGSTQAEfxBc+E6hEN
-	 wS2QKln1d278gefsQRruuuzSBsObhtyeqWVguRwyPCh0teJ7hcjzq7uBlV9RnXkAzebIt
-	 FeKUjfWRD9B5gaTcIH7il0c0kwctS5dG9CZ+F/QOBQCQ4w3gqIk1P7unHJk0qhYN/pQ==
+	t=1796024590;
+	b=ykxvEm3WvBcf8Z7Mwma9HuEuCR0vUizfpcVMm98DF5SdbvoSw7jdpn8bcCp4BZyAZN4d
+	 GdF5UcoaGNNU+sy+vIjdJ7xj4FmNw6d+vqJEILSRzB8e0qfpNfWwQE5u/mMlgVwocOPyH
+	 ZcAHoJ3Cap007u9wLVdKGQ2gz/r4VBEiZwrzxrrDaAkt/D+ifoN1bIXZt+fPB6x9DgrK6
+	 hz/wjYY40OWWKmFRorb/h2uhgXowIJDJUpKSpjB6bvrYm2UWfJ/zGC8u35s5Q8G/OJAGN
+	 QE9ieDnsbY+EH42uGQrzJCRyTY94wdcljMy/EPGQmd+HolKkIwvu5LCqMicygW9nd2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=vPmLiIsjDHy5VLZcbudFLtSD6hdSZDkTHS32i2kKVa0=;
-	b=fdfj7agy1uKKBqEYhx6O4g++s6AN8ZOfehfKzKHP0vJ0ZS0vN/9ucGg2JgoW4MCZgRch
-	 ijIQ09QT7VkV4G7Xj2ofzafplu5rfNBlIwQgGMnxTAQfduyecirafnOidiLLkKPgCb88w
-	 Egm6KaD/heozpiD9vUIYiTtStAqXZsWParQWwnr5Fp9oCy4EES0EPBtJTY/HYG3NyQFnz
-	 c5nTWukVk6RexlTERCk0gOcoYtYCIJHYpl+f2ECMgbZirOevYW7+A70W4OaA3TeaHuB4O
-	 9WeUrUoMYSXsZEhe04lR36fHyeYGF6/bK/fp9u8WDI5kHE7EtubOBHMov+876YS9gfA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+	b=wr7JX5rMWf60L5bNwVpPt3dy64cm8tj8ED+mmCEADI8CsJFKWCXlBR44xsTF+aaWgaCy
+	 Vo+a66WXCudvjyRSBoCCwD2rPqiTw1F340oSKXCBvhiWYr7T9BrJn9HgGde2FHwFC/qiT
+	 Fu8hFGnbhQaniIRfOgFQQZNSPiVjIFVGMMOYbUhlX6mDHM/ghMPV75+tq7J/WiayIabdw
+	 RRndiZsun00JgbQbicqCL1+/CGJHe8eAc1RWLrpr6q5mYZR+gyaACL3FfL3NH7j5gjnMY
+	 HiLrUlpwefilTp3dKRfzpVfh/7+d3gY4uWp7AnjGT5dzS2H9RDl0WGXo8ibM5hFzjzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrHq4rgP;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C27606A325
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 07:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C27606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE51606A320
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 07:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE51606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrHq4rgP
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so7358724b3a.2
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 23:40:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so3730366b3a.1
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 23:43:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796024416; x=1796629216; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vPmLiIsjDHy5VLZcbudFLtSD6hdSZDkTHS32i2kKVa0=;
-        b=PrHq4rgPQwUCJAlubygMqanMEyBbRIkbDA5hRzXS7W8O19st8Cj/wJnMAY0XUnj6Kq
-         6dgeBRLQ0pamDyh8H05Ufm6tqh55D/rumXoXi75ml+UIfH58B+PsZG2LF59eaI+/E1Ph
-         yXXnyZWaM3OKdPLlmwMQpnOdKdkDI5e0B6XaLCDYx33K/75bud012n5apGY5E/Ei+HlQ
-         Mcf2YaoJR7dxlPajmxb4arUmOXg6hFHAMz4apFDk3gzgj+fuXikMQ/Q3z8UEVxELL2KO
-         fZt5qgdHDslKenReCGIYCdDkA+YM9XYr7dTwm7MRT3DFmEobi24Aw6b3nfk+BhxqguTE
-         bSAA==
+        d=gmail.com; s=20260707; t=1796024588; x=1796629388; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=nm2w9swGsBFBZOHfgy0uBYq6VOajI8Z7cX8qa5LbsPoQNVRHCUAOrKcvZ3+q8vOTy1
+         iRv4CQysxq9JU/wxMMZg18ZxFK6zAA15NCZPEqp/JSdHe2CZ5+fvyUKQw4LUceNWgnXL
+         3vVVhpkMK3xCIxS00DY6qoI/6Kwy26RPWQ6JDYFydEk0widKCrHg5+xkxbXMNJbvmDrP
+         52WpXu8GcFYisGOwwg/s86scCNiqfYuYGh7yDAPKFqUF2VYpC7gvssLeQvxGApGOuHK5
+         SOsE1LKzaWGHcrIaUbG9lYdSyATEwRceW7xU+Yhh4fcwte3X6v5MWcAJlRlMZ/g3eviB
+         6fzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796024416; x=1796629216;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796024588; x=1796629388;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vPmLiIsjDHy5VLZcbudFLtSD6hdSZDkTHS32i2kKVa0=;
-        b=Xx8d624MtABeo1G0GF7tQ7gIUgm+25r0mcKnYac/8Iilzmit4BH31Amt34JxZ8CvMX
-         qWDbYozwOv+QeJnFkmBmiB2sG9F0Blm1LPpdjGD79RqJnnm9Ot13yFNRJLDmcK5k1KFi
-         Zy6gu582aMs4yYzfRW6cuDbea8dDxc8g9MdQmifen0Q/Gz+TVzBBeSFo743EDtTChC42
-         C3HmZkk/mLl1u5Bsu7Owlgy2sRA51crZpid4m/Q48svvDgVcHMod5UpdQ4jAcJIEZSna
-         nvimu4nTexAIEUJFEYai6ViiTST4iadjVtK+PWlyNSbl5k/C6DL7tVeWSTufJbatEP16
-         K9Vw==
-X-Forwarded-Encrypted: i=1; AL+hErEVNVGvkoZOGIBfprJ0VrDsE9PIzRqdpR1UtkIflnlEqbEnFc/BrkurYhRRUgMbT2ElIswiDb0HQJQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8Z5zgaH3VLIj8r4VjZkzKQzb+ML2LvUjjBubQGV0UlZWw3eoh
-	ydTkDCaqL+nCFFk5G7JITbnEtbjWEEZW67pPCiPb0elCsT1A2gJtduhB
-X-Gm-Gg: AZFdTZdy1YryNRdGClB5nS5FJMHzAZ/DNjvlv11wZZNlEzlxf51jM8cVprLXCyIPZ7x
-	xkB6hLCiLjIEA0VXjr5Ohf9Jbqp9x2l9IJ7LO6MJt7oJHMYvmZnH6rv8LmqKePLo802uJowCTwe
-	fh6IxqR6gm69ON0cbuS4hRzr23FoGdCu6sqwEL5uZMFIrHjR4+53xq33KHNK8RYpvlISobGVxGB
-	M3FmTxRrdNuzaRT6/n1lNUSzNOqYNkeTNfDuK0muICuADCmQmGXhyX7XTiETWkD6Vz6NfwcB7H7
-	fE0dxCQuh8wIw/EOfETjIXBzhliHInWTf+R+01/HJSiIFahVtwyZT9bwjnHfZt/nt+/ikZ6cLTi
-	blZiwV73mZ3TUeXOArcMj0XlaVr5Q8MITsDresLoprjX2ftLuD+L3HNBMYQA+AeVUAgKv/+ElNu
-	PIbSPYgsjkuoucjZVVnZRauIJoAq2jqrO0V/3S9ZJ8ZTF7sPC1yBhNRFuAbab3q+C2pYzDD8Qac
-	Sd1vo636zx3+7N7Z383E3xWWB1kNonoB3L0XbGFHwqBKf8qDi3SQNvIqfds1B8yt0BCtHvEyEB3
-	0elcECI6J3XdHsY3ebJqZ/mbz2hEo1muxXQNkcDfo13BBSqdDgDC2Hp4K8wbSBLmXdbzx2c4m/2
-	f1N+4jxq3jw==
-X-Received: by 2002:a05:6a00:138f:b0:8b3:ce6d:8481 with SMTP id d2e1a72fcca58-8c87b4eea9cmr35002018b3a.16.1796024415621;
-        Sun, 29 Nov 2026 23:40:15 -0800 (PST)
-Received: from ?IPV6:2607:f598:b3da:290:d166:e547:104c:84c3? ([2607:f598:b3da:290:d166:e547:104c:84c3])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e485f5sm17398334b3a.22.2026.11.29.23.40.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 23:40:15 -0800 (PST)
-Message-ID: <eb0668d7-7332-4280-92e7-eceb3ed89a01@gmail.com>
-Date: Sun, 29 Nov 2026 23:40:11 -0800
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=KXhN+iqgabdHlyaINKN+RArUh6LMgptCvcDhNWcEyrTvbL3dV40hefIAqaDRqZjq0I
+         n0I2cOCP89V0j5bHmLVF135AWtjuiK2mDflF/ILhCdrL0jg1JQvYuSnpmR/2zCdUyi6O
+         Jb4QUsmARZs/cJ49evM0YEgljMCcQspSMV4J+GAyFYbt2jheh61KMw8C57YjXxJ3qKdl
+         M01nnzDW1mtqcT6NQdbJA068B9C9n+hrvtc/+o6VnRLXqsuA0cdAZaaTcyqyAmrho7B1
+         ySWtCAt42Igpry6XzGIoG2P2GQMk9J1zYicuXi+vK+R8jezS9ULICvvZg8PEfcmmsOoU
+         Cyog==
+X-Gm-Message-State: APuU4Z8TvcousstM8b0juuQtupgMYDasRrD1QKk4DaHabkiHCHWMdE9a
+	+5s/ygAlHnRDla8DKFCNgfRNgOazVqsM3uD+X3Fo0Ei83hDsxZc/Zc2P
+X-Gm-Gg: AZFdTZdcVTxlDjwekXCsnv+95bV8kg/OA0hnjjNF4L7OU0Ej8nkfDalEXGGEbnINnYp
+	vu3TPdK+u0Mmx7ugHqDWCCksM6BgV5pCD1f+ngt4yBySHmEs9+nCHiS+B3kn809JnLXT2AnHto3
+	z3leh7bCaNMv5qcKXm4i4X6hecn/0VOaQ4HO6MbbJAcv4YFx+BS/sNrTxIj+8Nm7rqifclKGEY1
+	VFmJ/as3dDKjwSRuJcdXDhPPxZeXdtxQx56BhrN2Jm9s5Hd0NvkRXUEhZmHFkYsCIlFMiTxuQAa
+	T9/A6E5FZVJeoH16oCLR3WenPhB3M4pj8YjVBCUnQiA21F2+bY+hD5KkPhGLi3qhstc0xIryC/3
+	rTif+wSH5wtUKkEfRudZED11M7wPf2Vz/X3Kkoq6Y4EdUnNiJjb+Va1SRSOSpVccv7B+gvA2nuT
+	z97ReU0YL0feyGHVMQHzzO21bR3KDC1xHCjysiyA4G4HHobUUh94FcOMogbd5qTHaD+X3MYuDIj
+	SFKEAIyiVljzwo1bzQ37ZVVWECW424Een38bvjr6sv7b2D6XAIgDwFeSRsuulxd2C7qHIQd69we
+	acKBI6Bw6pJmfsvxru139WhORss=
+X-Received: by 2002:a05:6a00:80c:b0:8c2:5120:4218 with SMTP id d2e1a72fcca58-8c8792b5de6mr30090106b3a.7.1796024588508;
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17135473b3a.15.2026.11.29.23.43.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:42:54 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>, 
+	Inochi Amaoto <inochiama@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Niklas Cassel <cassel@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Aksh Garg <a-garg7@ti.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Vladimir Oltean <olteanv@gmail.com>, 
+	Rhys Tumelty <rhys@tumelty.co.uk>, Qiang Yu <qiang.yu@oss.qualcomm.com>, 
+	Manikandan K Pillai <mpillai@cadence.com>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>, 
+	Hans Zhang <18255117159@163.com>, Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-ide@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, Yixun Lan <dlan@gentoo.org>, 
+	Longbin Li <looong.bin@gmail.com>
+Subject: Re: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration
+ PHYs
+Message-ID: <aw0oMxRItHlSB_Da@inochi.infowork>
+References: <20261130063607.294823-1-inochiama@gmail.com>
+ <20261130063607.294823-9-inochiama@gmail.com>
+ <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -91,286 +112,162 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Bozhen Peng <bozhenpeng93@gmail.com>
-Subject: [PATCH v3] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO HPT
-To: Mingyou Chen <qby140326@gmail.com>,
- Ilya Gladyshev <ilya.gladyshev@linux.dev>
-Cc: Hans de Goede <hansg@kernel.org>,
- Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, Armin Wolf <W_Armin@gmx.de>,
- Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>,
- platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 
-My WUJIE15 PRO HPT uses performance (0), balanced (1) and low-power (2),
-which differ from the default mapping.
+On Mon, Nov 30, 2026 at 04:14:10PM +0900, Damien Le Moal wrote:
+> On 11/30/26 15:36, Inochi Amaoto wrote:
+> > Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
+> > for shared impedance calibration. Store these calibration PHYs in
+> > a bulk array and acquire them by name with devm_phy_bulk_get().
+> > Then process it in the lane id order in the imx8_sata_enable().
+> > 
+> > The document of this controller shows that the PHY will enter
+> > calibration mode only after it is deasserted. And this deassert
+> > is performed in the PHYs' power_on() callback. As the init()
+> > callback only enabled the clocks of the calibration PHY. It
+> > should be safe to use bulk api to init all the calibration PHYs
+> 
+> "should be safe" ? Did you actually test this or are you assuming it is ok and
+> works?
+> 
 
-USB-C is its only external power input. I use the ACPI adapter's _PSR to
-check power because the USB-C supply's cached ONLINE value can be stale
-after unplugging during suspend. Failed or invalid queries return an error.
+I checked the document and assumed it is OK as the document has no
+words on the requirement that the calibration PHYs should be init fully
+one by one.
 
-HPT reports two fans, in Fan 2/Fan 1 order, and no CPU temperature. I hide
-the unsupported GPU mode, keyboard RGB mode and fan-boost controls, while
-keeping keyboard backlight brightness available.
+In fact, I already said it is untested as I do not have a borad in
+the cover letter.
 
-Link: https://lkml.iu.edu/hypermail/linux/kernel/2611.2/17183.html
-Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
----
-Thanks everyone for your work, and Mingyou for the reminder! I've ported
-the WUJIE15 PRO HPT support to the new quirks framework.
+Regards,
+Inochi
 
-Changes in v3:
-- Use the existing quirks table on the post-merge pdx86/for-next base,
-  as Mingyou suggested.
-- Drop the redmi-wmi change now that the drivers have been merged.
-- Drop the model-specific documentation section.
-
-I built the x86-64 kernel and modules and booted the matching 7.4.0-rc2
-kernel on my WUJIE15 PRO HPT. I checked that the Bitland profile choices
-are low-power, balanced and performance.
-
-I tested s2idle resume. It kept performance with the charger connected
-and restored balanced after I unplugged the charger during sleep.
-
- drivers/platform/x86/bitland-mifs-wmi.c | 134 +++++++++++++++++++++++++++++---
- 1 file changed, 124 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-index 7bad8942249d43bd378d7adf8da26261fd684df7..88b35afe02a3ce65d53433387e23b848e4e64d29 100644
---- a/drivers/platform/x86/bitland-mifs-wmi.c
-+++ b/drivers/platform/x86/bitland-mifs-wmi.c
-@@ -94,10 +94,24 @@ struct bitland_profile_entry {
- 	bool battery;	/* Set in place of the AC entry while on battery */
- };
- 
-+struct bitland_hwmon_config {
-+	const struct hwmon_chip_info *chip_info;
-+	const char * const *fan_labels;
-+	size_t num_fans;
-+};
-+
-+static const struct bitland_hwmon_config default_hwmon_config;
-+static const struct bitland_hwmon_config hpt_hwmon_config;
-+
-+static int bitland_hpt_check_performance_capability(void);
-+
- struct bitland_mifs_quirks {
- 	const struct bitland_profile_entry *profile_entries;
- 	size_t num_profile_entries;
-+	int (*check_performance_capability)(void);
-+	const struct bitland_hwmon_config *hwmon;
- 
-+	bool disable_extra_controls;
- 	bool return_code_at_end;
- 	bool skip_ac_type_check;
- };
-@@ -140,6 +154,20 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
- 	.skip_ac_type_check = true,
- };
- 
-+static const struct bitland_profile_entry hpt_profile_entries[] = {
-+	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
-+	{ PLATFORM_PROFILE_BALANCED,    0x01 },
-+	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
-+};
-+
-+static const struct bitland_mifs_quirks hpt_quirks = {
-+	.profile_entries = hpt_profile_entries,
-+	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
-+	.check_performance_capability = bitland_hpt_check_performance_capability,
-+	.hwmon = &hpt_hwmon_config,
-+	.disable_extra_controls = true,
-+};
-+
- static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 	{
- 		.matches = {
-@@ -155,6 +183,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
- 		},
- 		.driver_data = (void *)&tm2424_quirks,
- 	},
-+	{
-+		.matches = {
-+			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
-+		},
-+		.driver_data = (void *)&hpt_quirks,
-+	},
- 	{}
- };
- 
-@@ -344,6 +380,25 @@ static int laptop_profile_get(struct device *dev,
- 	return -EINVAL;
- }
- 
-+static int bitland_hpt_check_performance_capability(void)
-+{
-+	struct acpi_device *adapter;
-+	unsigned long long online;
-+	acpi_status status;
-+
-+	adapter = acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
-+	if (!adapter)
-+		return -ENODEV;
-+
-+	/* USB-C ONLINE may be stale on resume; _PSR reads current EC state. */
-+	status = acpi_evaluate_integer(adapter->handle, "_PSR", NULL, &online);
-+	acpi_dev_put(adapter);
-+	if (ACPI_FAILURE(status) || online > 1)
-+		return -EIO;
-+
-+	return online ? 0 : -EOPNOTSUPP;
-+}
-+
- static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
- {
- 	struct bitland_mifs_input input = {
-@@ -353,6 +408,9 @@ static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
- 	struct bitland_mifs_output_head_rc output;
- 	int ret;
- 
-+	if (data->quirks->check_performance_capability)
-+		return data->quirks->check_performance_capability();
-+
- 	if (data->quirks->skip_ac_type_check)
- 		return power_supply_is_system_supplied() > 0 ? 0 : -EOPNOTSUPP;
- 
-@@ -552,12 +610,21 @@ static const struct platform_profile_ops laptop_profile_ops = {
- 	.profile_set = laptop_profile_set,
- };
- 
--static const char *const fan_labels[] = {
-+static const char * const default_fan_labels[] = {
- 	"CPU", /* 0 */
- 	"GPU", /* 1 */
- 	"SYS", /* 2 */
- };
- 
-+/* The HPT firmware returns Fan 2 before Fan 1. */
-+static const char * const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
-+
-+static const struct bitland_hwmon_config *
-+bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
-+{
-+	return data->quirks->hwmon ?: &default_hwmon_config;
-+}
-+
- static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			     u32 attr, int channel, long *val)
- {
-@@ -603,13 +670,15 @@ static int laptop_hwmon_read_string(struct device *dev,
- 				    enum hwmon_sensor_types type, u32 attr,
- 				    int channel, const char **str)
- {
--	if (type == hwmon_fan && attr == hwmon_fan_label) {
--		if (channel >= 0 && channel < ARRAY_SIZE(fan_labels)) {
--			*str = fan_labels[channel];
--			return 0;
--		}
--	}
--	return -EINVAL;
-+	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
-+	const struct bitland_hwmon_config *config = bitland_hwmon_config(data);
-+
-+	if (type != hwmon_fan || attr != hwmon_fan_label ||
-+	    channel < 0 || channel >= config->num_fans)
-+		return -EINVAL;
-+
-+	*str = config->fan_labels[channel];
-+	return 0;
- }
- 
- static const struct hwmon_channel_info *laptop_hwmon_info[] = {
-@@ -620,6 +689,12 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
- 	NULL
- };
- 
-+static const struct hwmon_channel_info *hpt_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL),
-+	NULL
-+};
-+
- static const struct hwmon_ops laptop_hwmon_ops = {
- 	.visible = 0444,
- 	.read = laptop_hwmon_read,
-@@ -631,6 +706,23 @@ static const struct hwmon_chip_info laptop_chip_info = {
- 	.info = laptop_hwmon_info,
- };
- 
-+static const struct hwmon_chip_info hpt_chip_info = {
-+	.ops = &laptop_hwmon_ops,
-+	.info = hpt_hwmon_info,
-+};
-+
-+static const struct bitland_hwmon_config default_hwmon_config = {
-+	.chip_info = &laptop_chip_info,
-+	.fan_labels = default_fan_labels,
-+	.num_fans = ARRAY_SIZE(default_fan_labels),
-+};
-+
-+static const struct bitland_hwmon_config hpt_hwmon_config = {
-+	.chip_info = &hpt_chip_info,
-+	.fan_labels = hpt_fan_labels,
-+	.num_fans = ARRAY_SIZE(hpt_fan_labels),
-+};
-+
- static int laptop_kbd_led_set(struct led_classdev *led_cdev,
- 			      enum led_brightness value)
- {
-@@ -809,7 +901,27 @@ static const struct attribute *const laptop_attrs[] = {
- 	&dev_attr_fan_boost.attr,
- 	NULL,
- };
--ATTRIBUTE_GROUPS(laptop);
-+
-+static umode_t laptop_attr_is_visible(struct kobject *kobj,
-+				      const struct attribute *attr, int n)
-+{
-+	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
-+
-+	if (data->quirks->disable_extra_controls)
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static const struct attribute_group laptop_group = {
-+	.attrs_const = laptop_attrs,
-+	.is_visible_const = laptop_attr_is_visible,
-+};
-+
-+static const struct attribute_group *laptop_groups[] = {
-+	&laptop_group,
-+	NULL
-+};
- 
- static const struct key_entry bitland_mifs_wmi_keymap[] = {
- 	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
-@@ -900,6 +1012,7 @@ static int bitland_notifier_callback(struct notifier_block *nb,
- 
- static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- {
-+	const struct bitland_hwmon_config *hwmon;
- 	struct bitland_mifs_wmi_data *drv_data;
- 	enum bitland_wmi_device_type dev_type =
- 		(enum bitland_wmi_device_type)(unsigned long)context;
-@@ -971,10 +1084,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
- 	}
- 
- 	/* Register hwmon */
-+	hwmon = bitland_hwmon_config(drv_data);
- 	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
- 								   "bitland_mifs",
- 								   drv_data,
--								   &laptop_chip_info,
-+								   hwmon->chip_info,
- 								   NULL);
- 	if (IS_ERR(drv_data->hwmon_dev))
- 		return PTR_ERR(drv_data->hwmon_dev);
-
-base-commit: 9c82959c37bf69c2ace8a0f975cf2129ec1fd982
+> If you actually tested this, then please reword.
+> 
+> Other that this, this looks good to me.
+> 
+> > before powering on them, as the bulk api can preserve the power
+> > on order.
+> > 
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
+> > ---
+> >  drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
+> >  1 file changed, 17 insertions(+), 37 deletions(-)
+> > 
+> > diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
+> > index 6aaa18e29abc..3f7856eb4f08 100644
+> > --- a/drivers/ata/ahci_imx.c
+> > +++ b/drivers/ata/ahci_imx.c
+> > @@ -25,6 +25,8 @@
+> >  
+> >  #define DRV_NAME "ahci-imx"
+> >  
+> > +#define NUM_CALIPHY		2
+> > +
+> >  enum {
+> >  	/* Timer 1-ms Register */
+> >  	IMX_TIMER1MS				= 0x00e0,
+> > @@ -66,8 +68,7 @@ struct imx_ahci_priv {
+> >  	struct clk *ahb_clk;
+> >  	struct regmap *gpr;
+> >  	struct phy *sata_phy;
+> > -	struct phy *cali_phy0;
+> > -	struct phy *cali_phy1;
+> > +	struct phy_bulk_data cali_phys[NUM_CALIPHY];
+> >  	bool no_device;
+> >  	bool first_time;
+> >  	u32 phy_params;
+> > @@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	 * Initialize the first two lane PHYs here, although only the
+> >  	 * third lane PHY is used by SATA.
+> >  	 */
+> > -	ret = phy_init(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY init failed\n");
+> >  		return ret;
+> >  	}
+> > -	ret = phy_power_on(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY power on failed\n");
+> > -		goto err_cali_phy0_exit;
+> > -	}
+> > -	ret = phy_init(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 init failed\n");
+> > -		goto err_cali_phy0_off;
+> > -	}
+> > -	ret = phy_power_on(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 power on failed\n");
+> > -		goto err_cali_phy1_exit;
+> > +		goto err_cali_phy_exit;
+> >  	}
+> >  	ret = phy_init(imxpriv->sata_phy);
+> >  	if (ret) {
+> >  		dev_err(dev, "sata PHY init failed\n");
+> > -		goto err_cali_phy1_off;
+> > +		goto err_cali_phy_off;
+> >  	}
+> >  	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
+> >  	if (ret) {
+> > @@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	}
+> >  
+> >  	/* The cali_phy# can be turned off after SATA PHY is initialized. */
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	/* RxWaterMark setting */
+> >  	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
+> > @@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  
+> >  err_sata_phy_exit:
+> >  	phy_exit(imxpriv->sata_phy);
+> > -err_cali_phy1_off:
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -err_cali_phy1_exit:
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -err_cali_phy0_off:
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -err_cali_phy0_exit:
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +err_cali_phy_off:
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +err_cali_phy_exit:
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	return ret;
+> >  }
+> > @@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
+> >  		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
+> >  				     "Failed to get sata_phy\n");
+> >  
+> > -	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
+> > -	if (IS_ERR(imxpriv->cali_phy0))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
+> > -				     "Failed to get cali_phy0\n");
+> > -	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
+> > -	if (IS_ERR(imxpriv->cali_phy1))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
+> > -				     "Failed to get cali_phy1\n");
+> > -	return 0;
+> > +	imxpriv->cali_phys[0].id = "cali-phy0";
+> > +	imxpriv->cali_phys[1].id = "cali-phy1";
+> > +
+> > +	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
+> >  }
+> >  
+> >  static int imx_ahci_probe(struct platform_device *pdev)
+> 
+> 
+> -- 
+> Damien Le Moal
+> Western Digital Research
