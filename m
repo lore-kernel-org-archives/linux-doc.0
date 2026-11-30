@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031479;
-	b=pI4upicf5N0BweIhzyoLI3w8VoNRWNio2nFDaZfqkGUSEcn3LSqbGGWbILCUgZDtDaBz
-	 kTNV0jHKO262pUyF+6qHzpDyNc/OZpdAUouB1x63ZXETduqKTZFkH8/+/vgrWUgrezgA9
-	 n3BIq/Ngr6yjYufF7zWXzr5H4L6J7zk1LITW7bl2tYynenBiUiSTpS8zb7Ff9ilVT6//X
-	 /JyLo3juOgGKs1OBi4iIDzg4FRYdzCzMja5CI+AGEf0vUZcrps4Whky330qZV/0gUMJyU
-	 w3t1tIFkVQWq/ofY5sh5W6L1uGwvhTR1M6crMTOJSsTEnXvAgTt9hBlfns/lJ/cF5xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031479;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
-	b=3FPIhrNhzI9TAhSHsoNPS0ZUkpoes844TwGz6CMHa1PO+X1gUtpQD3pjQdqTgvvcOuev
-	 cBptJTmZ5Gj6BRmLcEXz+E8PXVM1Eyw/X/wnCtfAsi/X3PDhKYbXDPv6WJpdlCAKHeUhw
-	 EAcx0CILIJVoz6jN2SfFl2aHw7+s6BBEXU1jSzpTVcpR1M/Hlj7vh26pmY9gzXbHT8VJ+
-	 A7VpElNif+Hk3l05ZzaCuPeD7aZd8zuPAKzMkHQ7/OcGOMJkcxTkRHhyZ7eg8N3z10aS0
-	 8tY3gNigib1jaHaHFXbR+lUzAb6B3Rpc+mcDl/FvrKjlz6+pl/Nh4CwVQUlcWXwUFSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jM/cm+jb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796032429;
+	b=xnFhQmfq4ecXS6VxwvdxVaPfcyRv3OFZ0Z1/LRh1jw5wfB9YRENaoZNtDa8Vex90XWHw
+	 /ZMRoGT5U4LFgFvuxWQJW7jWMH/aExUey6BsjI4cQQJc7lG3YoeHQcD8GsCl6ON4Cq2Cz
+	 oX0BC69kq2bleCZdsIyWgH/ML7ZwTA3HSyUy+DHWYlld/sz1XO6ulNoauIPYNngYli5LT
+	 1GDJH3OY8xTkaLDHDRaqYzI6QBEzIb5XAFC0GAGA6Low3yN6Wx8vuZ0AKPZ60JxTxfZyp
+	 e+35txNlPvsWbHreTZiTGkA9RR4uIhtzqSxHDPcZj3IvwwbAtjvnlFp5LI3+JNopfiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032429;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zhy2s1hZB4khpbjk5+3JycXup7bjh6TitnsdfBaGKJE=;
+	b=nkU0Mvuk6G2BiAlw2N2EYepjIlpjGCCunYZDXFkRTabLjBs10WrbcMeQPK1svRDH3p8W
+	 KKByFVdLDLMa/uJdhs6XxwqYUV9Pc1nrRdCEeQPut76ktj2l9Ctl5u+N5uujGvsVwDWiL
+	 +02DOov7utEW1bG1akm8dfFwzr4fs6KhG4iwu0GixuIjsM4GFoPWzoo+7XrQ2A7lsU9OS
+	 +n9Hgm4/fWNFD/mhpIOxDrGpwJd6xWw8Xhcp5y6WBM1EVEap/9QS/uO7zKtcYp9Osu0/V
+	 Rdhxqn+lQyR+jqxn/jNjFVKKOyfwmcGCj1qLQkBuORWE2wRBsQBG9PYzNlIEE3L5FVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CNGYYh5r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67D8606A31C;
-	Mon, 30 Nov 2026 09:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A84B606A32A
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:53:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A84B606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM/cm+jb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2D1F00897;
-	Mon, 30 Nov 2026 09:37:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031478;
-	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jM/cm+jb3wB14gEe0PR8mv1/7lwYYZWZZ54sDP4vEYm9GgbNlfQr4HZovULsPM8Tj
-	 FAjizJ+bgdjm/xFbYC/jS9E19N1uK5vtbrRyqivMVd09IXS0zS418M33UdJmo+OqMm
-	 WNxJS2uKrM/+3bFiDGKAl0CicrprrqVn7kUzIAMXi4cLImBkGHHZmfdMRWrAarUu4i
-	 KuJAEzaPaWNjyWjbNGHrHCf6pky537J330ZJ145s969bEMDr/DMXFrXSeKq+tx/du2
-	 0JhtSK4H47+jrZp08rNmtePp4MaolL1GxuCUs7uA7QrGm798l1Fqsod5gcjE2DGfpC
-	 oQ8ehBjm4JDHw==
-Date: Mon, 30 Nov 2026 10:37:55 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Aaron Tomlin <atomlin@atomlin.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
-	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
-	eperezma@redhat.com, tom.leiming@gmail.com,
-	ionut.nechita@windriver.com, corbet@lwn.net,
-	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
-	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
-	nick.lange@gmail.com, marco.crivellari@suse.com,
-	rishil1999@outlook.com, linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <aw1D87cdKwLJ3TMR@localhost.localdomain>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <awykFNkhWy57QU3Y@pavilion.home>
- <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=CNGYYh5r
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4d21051042so681309266b.0
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 01:53:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796032427; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lZJwD74V2/A9n+3pvuXPzYpObS5TVK9nhBhxJuf+rUTeMGcBZKFtnpyDa742/L0gki
+         EYw1MZjA8dqUihQzOPvliZ/nhPXvPI3t4uQYNdCYOHj0+9WtjwIHJ0tkIPmJu/wEn9n4
+         ijCdydNQJiGyLlWy+TSr2K8EWS0GJO4E5y9bfv56SNAhz3TvvrfMg8bSYXoy+AiMecxa
+         8gDvvOgB2eSa+GDBLI4MvfSXCo+aYV3jggHuixuLA+KMdSgifhFBDwHGCaI3otzcB/+V
+         naGIqky7a6MBYGQ3ny8Y0iL6xvfXWesq77Vnhq99+8XrdFnSILLJGfCzRpmq7SlGIYeb
+         Y9tA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zhy2s1hZB4khpbjk5+3JycXup7bjh6TitnsdfBaGKJE=;
+        fh=VHH+08snYcwFln1zK8RRJr53nC3d0WoWc3laqRr2x64=;
+        b=PmvKorN6w7fVPoCo9sH7WTdFZuLDWhDfVaxBTh5NonSgMDrsOjoCADMlj4VDW3fe/X
+         0/RSU0zMT1YEOTGCiTAZLxxLQclSqr1nXFBDUxYF7e8ydygqLbKFt0dhDrLCAuV6vvas
+         IdUYufstzeJDiyesaNuKgZej4si5CA5WS6hEgYptHRtkqdeC7RpNqmUqLJSvQqh+o5sL
+         U1EBGCUsd88vkLngcoYBcyDTJOaQD/zsk9ybijEhfi+jz4X+3VEh8cdd5PznyiQD5RUh
+         j+JWPCK8WUq/8nkfCMFmcF8+5jm+aiEISIUIUKMUd37co7avx0wIlt6dHoDha74iTQaq
+         93Rw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796032427; x=1796637227; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zhy2s1hZB4khpbjk5+3JycXup7bjh6TitnsdfBaGKJE=;
+        b=CNGYYh5rd5bK50exzlEvYEVOdkxz2T8Isfws4Sj+YeqzrwQMMy3nEJtZA5hcgy9kVG
+         0QmMNRldDozQ4TlOaSFvpl7Cd+t8Ss3b5+aMGObYM701tojuTRcyr6eUEGWcd0yiH4fz
+         3RWrHgD6+d8lH3MrfVheo0E5HtGzZpzAp1LF1TLFNMFINzxbcwLCFgz1XePxOdR/uV1a
+         ZTeOXJdxkQzCCXV42ldaPmf8SeKpgedP60mLvMr7dOZ1xvPKta6Dxe+AZdK28E8KSfpl
+         x7Ipn0DUkTJgeCh6LWl921kR9OncZOUIYc3RrN0/VlsXVWMb9vSPVxgLreqZKi7j0tF1
+         eI6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032427; x=1796637227;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zhy2s1hZB4khpbjk5+3JycXup7bjh6TitnsdfBaGKJE=;
+        b=exkA5uFI0HJq46C8a31/TnRcEc2wUhFICRnxTrEI3trkIZqcOEUR7AWX9spddNU8mk
+         IVM1dZUhv2d71/+tg8eV3iENHGe6r0q+G9iX9L0EoP2j+advDNBnsfv8XXj35ya9JTMr
+         ZgYQfYer0lChB8W4GSAIZOvTZfK81FofsA6mcGMDmvKJKRhyrB/LVKBOCxtblpuXWSBb
+         ahDYZsMwA1WJGDGaV9eW2MdbKuKJxB1RWo0W4FBJazRQ05sRj4Mv8iaEYDOOzaQLOeO5
+         Kib+QU5PqnzZ6Zw7/Wz3as6rwFMUvUAruV3MNPsBm1DNynxSBd0HW0RfnE8FFLHU6iyI
+         dNSA==
+X-Forwarded-Encrypted: i=1; AL+hErHHY2e3vmBhn0mSKwfE7EsBA5jUJhdudN7lgi5NKW4ufuwQU3tQou109Q4h6eIzb1aJ3w93pzw979Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dDCR5pBo26VyuNoArmz5Am58pzsdWkdNLEiLM5wQ5+b4ijuZJ
+	T3296W7eUY25z2vaPWgL8TWL7YdhlLRnzuPHIqbskvYIiKvII0e2ilnvqofoJgc+aZQSkZEUKcX
+	taQg8Z7LlFraJDZl0yENz2im0UdV+aA2JST130SpzOg==
+X-Gm-Gg: AZFdTZepCCsWPLGHITG7pl+V4auxhE3tIbmW3AfzT5D5RR50LiuYZh9OSWtBa1On962
+	Ogt/NPHNEbRr1rzwEJl5tZU3FOYuOSeRDZf57lSkCIN6VJ0v4u1DBH5T2c2MU08J0EEAeJCDk0V
+	AHMoI4PByJesrmXx+ekBYLLhanw6ljFBbBhjksmKY+hM3DSJjJpDtKPWRl2/eBNIud2OI/MhOcw
+	AGTbCoPBTzHwYxnvLmW6A1g9CxXfsl3F5Y+tlL0B9u/alRqyBbovFsN6l9/HAHzN+bnQcUZN1jK
+	MXQQfbAepBRkb+2IaQBUl1LCJOJbxAzLG0Kkl5y9VSOZWfgaj3mLUqNQm4ghnB9itHwB1/Ziylf
+	T+km6+WEByBcPwkc9pXR6eTqUyCO6Pfe0g6JTGgzpRBDTYZsuCAp3ki3lN8B00jnWJcpltA==
+X-Received: by 2002:a17:906:1e04:b0:c3f:d912:ff8e with SMTP id
+ a640c23a62f3a-c513a5ec26dmr2163611966b.16.1796032427501; Mon, 30 Nov 2026
+ 01:53:47 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,107 +104,58 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+From: Marco Crivellari <marco.crivellari@suse.com>
+Date: Mon, 30 Nov 2026 10:53:36 +0100
+X-Gm-Features: Aa3M54oxoSRSCoMtWARlKYd39bLZY6M0UI6zPc9veNsaDKmBCmhgGyaZadioQjs
+Message-ID: <CAAofZF4mDp=3_AVNktzaKQhqk67Vy5FO6U8QhisPzZ9eSM+tXw@mail.gmail.com>
+Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, 
+	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com, 
+	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, eperezma@redhat.com, 
+	tom.leiming@gmail.com, ionut.nechita@windriver.com, corbet@lwn.net, 
+	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org, 
+	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, 
+	chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com, 
+	rishil1999@outlook.com, linux-doc@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Le Sun, Nov 29, 2026 at 09:52:16PM -0500, Aaron Tomlin a écrit :
-> On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
-> > Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a écrit :
-> > > Hi Thomas, Jens, Sebastian, Frederic,
-> > > 
-> > > This is version 17 of the series enabling multiqueue devices and managed
-> > > interrupts to adhere to CPU isolation constraints. The series has been
-> > > rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> > > 
-> > > Background and Problem
-> > > ======================
-> > > 
-> > > Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> > > allocate one hardware queue and interrupt vector per possible CPU. When
-> > > CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
-> > > irq_create_affinity_masks() still distributes vectors across all possible
-> > > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
-> > > However, that filtering only works when a vector's affinity mask contains
-> > > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> > > isolated CPUs receive dedicated vectors whose masks contain no housekeeping
-> > > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
-> > > completion interrupts for I/O submitted on isolated CPUs targeted directly
-> > > at those isolated cores.
-> > > 
-> > > Proposed solution and architecture
-> > > ==================================
-> > > 
-> > > Rather than introducing a separate "isolcpus=" sub-parameter as explored in
-> > > earlier iterations, this series fixes "isolcpus=managed_irq"
-> > > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
-> > > generic IRQ affinity allocator, block layer, and virtio-fs:
-> > > 
-> > >         1.  Bounded topological CPU grouping
-> > > 
-> > >             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
-> > >             counterpart to group_cpus_evenly() that confines NUMA and CPU
-> > >             locality grouping strictly to a caller-supplied cpumask while
-> > >             preserving two-stage (present-first, non-present second)
-> > >             spreading for CPU hotplug safety.
-> > > 
-> > >         2.  Managed and reserved IRQ affinity confinement
-> > > 
-> > >             The genirq/affinity subsystem queries
-> > >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
-> > >             it to group_mask_cpus_evenly(), restricting managed interrupt
-> > >             vector calculation and distribution exclusively to housekeeping
-> > >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
-> > >             configuration queues) are also confined to housekeeping CPUs by
-> > >             default via irq_set_reserved_mask(), while remaining unmanaged
-> > >             so user space can adjust their affinity after probe.
-> > > 
-> > >         3.  Block layer and virtio-fs queue mapping
-> > > 
-> > >             Both blk-mq and virtio-fs bound their queue counts to the
-> > >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
-> > >             CPUs to hardware/request queues first. Any remaining possible
-> > >             CPUs (including isolated CPUs) are then distributed evenly
-> > >             across the active housekeeping-backed queues, allowing tasks on
-> > >             isolated CPUs to submit I/O while completion interrupts fire
-> > >             exclusively on housekeeping cores.
-> > > 
-> > >         4.  CPU hotplug protection
-> > > 
-> > >             To prevent I/O stalls, the block layer rejects hotplug requests
-> > >             that attempt to offline the last online housekeeping CPU
-> > >             serving a hardware context (hctx) while any isolated CPU mapped
-> > >             to that hctx remains online (with system suspend and
-> > >             hibernation exempted via cpuhp_tasks_frozen).
-> > > 
-> > > Please let me know your thoughts.
-> > 
-> > I don't get all the details but I like the idea. Also I like that
-> > this is enhancing managed_irq instead of introducing yet another flag.
-> > 
-> > Acked-by: Frederic Weisbecker <frederic@kernel.org>
-> > 
-> > Thanks!
-> 
-> Hi Frederic,
-> 
-> Thank you.
-> 
-> Please note that the next iteration will include a few localised
-> corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
-> caught by Sashiko AI review, with no changes to the overall
-> isolcpus=managed_irq design.
+Hi Aaron,
 
-Ok, feel free to keep my ack then.
+On Sun, Nov 29, 2026 at 5:56=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com> =
+wrote:
+>
+> Aaron Tomlin (3):
+>   sched/isolation: Prevent out-of-bounds read in isolcpus=3D boot
+>     parameter parser
+>   virtio-fs: honour isolcpus=3Dmanaged_irq in queue mapping
+>   genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
+>
+> Daniel Wagner (6):
+>   scsi: aacraid: use block layer helpers to calculate num of queues
+>   lib/group_cpus: remove dead !SMP code
+>   lib/group_cpus: Add group_mask_cpus_evenly()
+>   blk-mq: use hk cpus only when isolcpus=3Dmanaged_irq is enabled
+>   blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
+>   docs: update isolcpus=3Dmanaged_irq documentation
+>
+> Ionut Nechita (1):
+>   genirq/affinity: Confine pre and post vectors to housekeeping CPUs
 
-Thanks, and sorry to react so late on that patchset...
+Feel free to add my Ack in your next version:
 
-> 
-> Kind regards,
-> -- 
-> Aaron Tomlin
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
 
--- 
-Frederic Weisbecker
+Thanks!
+--=20
+
+Marco Crivellari
+
 SUSE Labs
