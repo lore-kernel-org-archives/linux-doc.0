@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062004;
-	b=iNc4dXf6/K7hWkiS30BZIcZBRDSKy7wf5/0tdJTv0fbVdxJK9I4cUJel7k+tRhpuemgu
-	 vgg4Ms5NuQW1M6cQySUpXw3H/br4ERcOiL+tW542mclwZj3v4FHoJ2ybkw5W7629Wc/qg
-	 q1V2pKUUiKID+y5esnt0qY3Q3fdByDnc4LUBlzgAdVwEe7kbjkNag4a+Of7zNCqqjq53l
-	 9SGIHi9YIGiDYAKHYa1NYKHJzunHT1AcKRIhPm8KaDCnE82AwAZQ6KJ/uhtlNdj7ELpvg
-	 VCFff0Er5vK1OHuJz4Vk4h4gd/KDH0rAzdMkigY0G0uS9OrwdSu6x/yAdivcoazDoqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
-	b=CFBi0AYvPtVR4RCaU92/fi3oGQDJPDoohLIESCHL5P+/IG0KtevzmMgvBLXKWWRrgkLV
-	 SagFW6ApEE9R7DTQ1YwCHPYKYxM9iPdyksmbTt4eJqcIW0QJEP0koPD/G1gyx0FMByvtr
-	 nrim57FD7365p9euamt1riNH0LSX0OlLPclerIzbmou4K/wl7KnJVnm3/pky8yugHy4+0
-	 fPJD1+GsY/96MtZZKG8tnQ1Wnv+YLgJSei4+U6tI5dWTGOskQgTMp7sL4nMnBvmhnFKv4
-	 uGtYEM3XXR1wHkVCY6UiAzMKsKKvLRsjmjPIm/ZVwBjIUuNWggfRxI6sEE0/O/FDOKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796062040;
+	b=biXl/auimkO5xCcyidkuNPcBkbm1EjRH04FA2qMyDQySpWYCH9QrynzXT5V58I43tfL1
+	 pipE7WyUgF2YzFrdZO45tNDZPO6gzBw5NR+ZSMv2yg6wFv5Ht2EfR8g8EWzz+pKYWSlJq
+	 BfMt6vca8139moPorqH/7lW6VgiXibbr0F1XMoEcoNWlYisaG4h/oxjnJtxGOEcAfrjAJ
+	 6c/XrXfzmltg13kYi7BwvdHjCu5i9XlQ1AmpRqrHozeD5AyOOdqKMvWNUUwC5QG/NAhsl
+	 FxTchuHeY3UgVR4hOqd3QYPvvJrZQKg7sIox9sxWSViUzeHW4WrIf3gGAYhC0a78ZfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062040;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SRS-Rewrite;
+	bh=RIqGONBewjMmxacnNUZl85TVWnWT4khOufI+segWIns=;
+	b=Tgmgd+gzZ4VDeiIhSBnnVfuOIUu/3ySsoKXf0L7mWN4mT4A7Ld1FkGomcJpyerH0thlv
+	 0hKmsHkQ6URJopm0HqbRI6tPyg4TtecZ8uTgdZMAsDq8CdEE0yoMJcAXSjKhRGLGhPO4S
+	 tAVRS1RUXadN1KA1UTB52VgC3uCvWJVm/6xUmhn6+o4XOvZXvxOIYXK1QrQTrX+sLooWI
+	 trtG7lLxJxhBTd3LxIHfrsNLDyvZiWab1wyXHhEn2MoPxs3u9TS3zRQZvRooh20CiMr9r
+	 I1vVLMjknFX0QXkgxiXreyDtltSNw4HdtE+BXT8Oi0d48/iX87gR51kUhj4lnoVP1Ew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hJKrs68V;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8F6606A31C
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 18:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8F6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165AD606A31C;
+	Mon, 30 Nov 2026 18:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165AD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9495c633eb5so606213585a.1
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 10:06:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796062002; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S2Z6H8sJiE8ehEqiYAG1iRmDBRbhNLJIqUC3YkJaFQXVkNNTUYX21LBVzKcMJV+Dh3
-         n61wPu71IanD0HbYwOmVGMuYqHzgzVgfGBggRzKvuzo4Wap2KNl25H52PKol6Q2w+Wxk
-         jGQWpkZ+zTOI64GmjrPdxFtMn3LitS65BgYRF6cRxmSWamHjl3u8ylmZmIfuES+lZrnH
-         TgwM0NwXzmTf+kERhpfkIluQ7tzs8DC/XSVOCeK9JZrtv6KVS8x6ue2vq/oV2VlipUdX
-         HJ7oS7xjBwQYmMq4stfGtwd7dR5uHHxvki5621NaRygHa6CQ9EM3X4ZtbryHwaaZrbKg
-         zrqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
-        fh=9BlK+dJctrlyS8ljJMJYP9G2fQs+8cTnCVVAfs6Y4QU=;
-        b=C2vo8O4wI1B1tIyDbRw5G5meEkLac8opRmN4M2g/IssbN92FYcN7Tkbm1MyN4TuWlh
-         j798TxuEw2mZZW08YHGYzhsWMddZBcYzFv3TOUBIljYdwf6aBn6NFx7d3BX/4pWqOgdi
-         DfYkd49LnKAw94E53bFig2gSel/wpZJpPmVcIk8xRGBuMAaeEE7BFyIJ/SzWJE5g74YL
-         dfUpwnSDV6Ph1gFHiRj0k7X1l3ALShQqShqB8WSXMJYMfArxe0U4AVf/dz0wgny6Ot6n
-         9wNLe3PWHmGxMUWs46k9RonNN0mfPOv6MxcQf2R+IPZFhbJqp+VXrEruSi2qFfoLnjio
-         /tjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso.net; s=google; t=1796062002; x=1796666802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
-        b=lBWbXU+5YwVI7cbn1pmaPwxBdXZ0H5dDTqIRc0STAYP18Pqy941d7hVjJz3gwSkm9U
-         K1bz4B/uUFjcj5Jf0wvW3ZfyZv5fardJxvw15iirIyCkP0TgqxGIVzmJNM0GI6HiWzvf
-         52pzx6hO9YbbZL8c1OG+YwBhk0DwPbjYNV84+6TwTH3+/Ygl6mLTKabABatWDugdGyyU
-         9Re9XYVHes4qmfm9DAwDQni4CZBlmAWhVSCy6vicVgIO+GgVsKn7X3G6Rvv/BcfAb7QF
-         DB1L2eEQZ7FynuqVoqOZCicriszd6519TqskLl07w+eP7NABBkBX9mVBBM6sLVt8MZ9g
-         VMfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062002; x=1796666802;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
-        b=D6l6kw+jkNrdt+mTbg4+CG93hBM/raD19NNl0nTOxvJH9HKo5oDDv4Zx9tOp+R9qQx
-         nEKKcz5FmGLvs3Gs5v4ZK4/Wzn9zlz1n2Qwm6M40mc9GvOS1g1kB/7KmpMdy0uEH8Ucp
-         GnwDbtGwTKe8r5SOa6HFLpXKALUGze8fedSxmF88d8gbqk7u8X4wypG5XVDU/4Uz74A+
-         EA8OJoOU7Rn2oGUjEfpEzWjh9tQ6lpDuFnVkrtpRwleDTpo/YcaeaTOxyU7rPx/bwXG+
-         WZeWh5nRQ1Z9gHgFgMwsWyJ4NTRv/76pomXhtP7mRnJ9Lbd+l8vXBiYwYNHXbefu5BPu
-         0LLw==
-X-Forwarded-Encrypted: i=1; AL+hErHoRprP99cOFYgp8F3QpyTBfkMOin2CKkMaCxUiPZ4Ygf1hon5dcmNiyC5oVySU0sZtLLU9Snz8UhA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z32iWumpdoPFP17kUuy+u9bYerWPpHPsayJY8ze4yQrx3p8r2
-	yh0VIGVB6tflhpmD57OHroFaTv+zVmJsaQw/Rt0AWA69O5gU5pY9Zz2hsIsFuC4CN+zdoCdGBSX
-	m+Q7NUgukqwykq14GSXqP5bUlbQdmaryWS9vJABCXuA==
-X-Gm-Gg: AZFdTZf1VY0PuSEuGPx6EhJ7nJyXmduAPg7J7RgkhmpCbaqCdICNFVbpFxPeGfusaOk
-	V6Xutc3Brhq2EZe4yFtiUnLtzewU4FFmKd5kVjUCqPH27emSHQoKpfOPhh1i/6mp0rEqNf0zhiu
-	9qr9wyCbZDl8Ks57oy8EygQyTWEnOTEyo7jqKfmwo624Bed2l5w0yjysWPtWVeLXlo9ZARVNvva
-	fZCo2ic/FF+wGF8YXGwPN6Yo7AL5hPsFQOjRvgh+VQAMmsDatnmbKQoHHRUbyhq7EgaTJEUilWE
-	JQZFiPrKKWdsv58KoFJ3zckxBIVL9G12WKdmTED8M4P91T1gjLTshL79d8mRVHefIIGFyOSqr92
-	NAv4bYSC6ts7dAx6kfq0Hu4j020Wt3s+/pW6ToVx1E/b1WG19fd3PdXb5owkQF+3KM7nM//t54p
-	pwJsXIwya91c3X6W7kwwMpoQ==
-X-Received: by 2002:a05:620a:a012:b0:949:e60b:e0ea with SMTP id
- af79cd13be357-949e60be137mr3875570885a.16.1796062002115; Mon, 30 Nov 2026
- 10:06:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hJKrs68V
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=RIqGONBewjMmxacnNUZl85TVWnWT4khOufI+segWIns=; b=hJKrs68VldCEscLCEMKpsOXUiR
+	yzwM3S+ijxn20H4aa7mNE4VGLPyb66AoLlJrJkdfgRMNFbWe1Ydvn2+Pdl/xhhNfEZ68hK1ycGLqg
+	VsxO0g14HLyg0nXPECUbqX1k7qGJD1V9aJN4KVxKUMbS23SPTYK5g40S6fUzDiLN6x+Rg38IbB+OS
+	aADRUwvRzvoA3xugjBvIiTgKXW0lVtu9Pa7612nbrQzAOWki8Qx9hMGh37ChWEQbJvuZ6UBVmmkkW
+	bRvnM3OSmYa/cfE5SoYD7wv0tsg2wK/x8JR5e7O8ptLi8cWyqj4sJml8Y5nLzdADbS2cHsXYKDnYT
+	O+NFZ1gg==;
+Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY5mT-0000000GMPi-1H2y;
+	Mon, 30 Nov 2026 18:07:13 +0000
+Message-ID: <64287f89f88e885448bfbcab9e93fc2a9c424ee6.camel@infradead.org>
+Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
+ register intercept
+From: David Woodhouse <dwmw2@infradead.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>,  Joerg Roedel <joro@8bytes.org>, Tom
+ Lendacky <thomas.lendacky@amd.com>, James Bottomley	
+ <James.Bottomley@hansenpartnership.com>, Thara Gopinath	
+ <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
+ Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
+ Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
+ Sriram Nambakam	 <snambakam@linux.microsoft.com>, Doug Covelli
+ <doug.covelli@broadcom.com>,  Jim Mattson <jmattson@google.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,  Borislav
+ Petkov	 <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H . Peter Anvin"	 <hpa@zytor.com>, Jonathan Corbet
+ <corbet@lwn.net>, Randy Dunlap	 <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Paul Durrant	 <paul@xen.org>, Xin Li
+ <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
+ =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
+ <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
+Date: Mon, 30 Nov 2026 18:07:11 +0000
+In-Reply-To: <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
+References: <20261127152730.99319-1-dwmw2@infradead.org>
+	 <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-oxeEmcuZYqtR2bxci6ox"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,118 +88,144 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
- <20261106091121.3958523-1-tomeu@tomeuvizoso.net> <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
-In-Reply-To: <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Mon, 30 Nov 2026 19:06:30 +0100
-X-Gm-Features: Aa3M54p_ldsE3kQ2GLnW5mVGwpYoX5ScTGRfSB3iXSALF0lxrxcEKkHoWMpbFmk
-Message-ID: <CAPsqS2SbdJS7KZ8RNrJMASdHGpbe-=8M6imGjJLoofKszvjeaw@mail.gmail.com>
-Subject: Re: [PATCH v4 00/25] accel/qda: Qualcomm DSP Accelerator driver
-To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com, andersson@kernel.org, 
-	krzk@kernel.org, rob.clark@oss.qualcomm.com, jgg@ziepe.ca, 
-	lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com, sandheep@qti.qualcomm.com, 
-	Bharath Kumar <bkumar@qti.qualcomm.com>, Chenna Kesava Raju <chennak@qti.qualcomm.com>, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	Bharath Kumar <quic_bkumar@quicinc.com>, Chenna Kesava Raju <quic_chennak@quicinc.com>, 
-	Ekansh Gupta <ekangupt@qti.qualcomm.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+
+
+--=-oxeEmcuZYqtR2bxci6ox
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Ekansh,
+On Mon, 2026-11-30 at 12:19 -0500, Zack Rusin wrote:
+>=20
+> My unposted v4 drops the exception fields and any non-zero ret leaves
+> the instruction alone.=C2=A0 I think with your numbering, that would give=
+ 1
+> and 2 a different meaning for VMware.
+>=20
+> Could VMware take just 0 (complete if the linear RIP still matches)
+> and 3 (resume as userspace left it)?=C2=A0 KVM_RUN could fail with -EINVA=
+L
+> for anything else, leaving 1 and 2 available for #GP(0) and #UD.
 
-On Mon, Nov 30, 2026 at 10:17=E2=80=AFAM Ekansh Gupta
-<ekansh.gupta@oss.qualcomm.com> wrote:
->
-> On 06-11-2026 14:41, Tomeu Vizoso wrote:
-> > On Mon, Nov 02, 2026 at 03:51 AM, Ekansh Gupta <ekansh.gupta@oss.qualco=
-mm.com> wrote:
-> >> User space
-> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >>
-> >> - FastRPC library: https://github.com/qualcomm/fastrpc
-> >>   (accel support: https://github.com/qualcomm/fastrpc/tree/accel/stagi=
-ng)
-> >> - QAIC compiler:   https://github.com/qualcomm/QAIC
-> >
-> > Hi Ekansh,
-> >
-> > I'm still confused on how userspace gets to execute its compute kernels
-> > with this uAPI. Let's say I have a compiler and have compiled a functio=
-n
-> > that reads some values from a buffer and writes to another buffer. Coul=
-d
-> > you explain to me how should I use the uAPI so this kernel executes and
-> > I get the expected results in the buffers?
-> >
-> > Regards,
-> >
-> > Tomeu
->
-> The driver doesn't take machine code directly. It carries FastRPC calls
-> to a Hexagon process on the DSP.
->
-> 1. Open the accel node (find the right one with the DSP-name query).
-> 2. Create a DSP process with
-> 3. THe signed or unsigned Hexagon shared object/ELF is loaded(a "skel"
-> containing your function).
+Any reason *not* to allow #GP(0) and #UD? I'd have been OK with not
+supporting those at all, and only having COMPLETE/RESUME. But the MSR
+handling already has the #GP(0) option. Now I'm just trying to be a
+little more consistent.
 
-Thanks. It looks like 2 got cut off, and I would need some help to
-understand 3: who loads the shared object, and through which ioctl?
+--=-oxeEmcuZYqtR2bxci6ox
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
 
-Do you think you could write something like the below for QDA, with
-every ioctl a client issues? That would help me understand how the
-pieces fit together.
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+e9GdvR5QhPDvcmgkknEm2QkAAAAAAAA=
 
----- ioctl usage in Thames (proposed driver for TI's C7x DSP)  ---
-code   =3D BO_CREATE(EXECUTABLE);
-params =3D BO_CREATE();
-in     =3D BO_CREATE();
-out    =3D BO_CREATE();
 
-BO_BIND(code,   VA_CODE);        /* addresses the client chooses */
-BO_BIND(params, VA_PARAMS);
-BO_BIND(in,     VA_IN);
-BO_BIND(out,    VA_OUT);
-
-mmap and write: machine code      -> code
-                { VA_IN, VA_OUT } -> params
-                values            -> in
-
-job =3D JOB_CREATE(code, params);
-
-/* the DSP calls VA_CODE(VA_PARAMS); returns without waiting */
-JOB_SUBMIT(job, reads =3D in, writes =3D out);
-
-BO_PREP(out);                    /* waits for the job's fence */
-read results from out
----- end of pseudocode ---
-
-> 4. Allocate input/output buffers with GEM_CREATE (mmap them via
-> GEM_MMAP_OFFSET) or import DMA-BUFs with PRIME.
-> 5. Run the function with REMOTE_INVOKE: the remote handle of the loaded
-> module, sc encoding the method and argument counts, and one (GEM handle,
-> offset, length) entry per buffer argument. The DSP reads and writes the
-> buffers in place, and the call returns when the DSP replies.
->
-> So your compiled function runs on the DSP via the module-loading flow
-> and the QAIC-generated stubs.
->
-> Srini is working on opening up a minimal example that can be built with
-> complete open-source tools.
-
-Sounds interesting as well, thanks.
-
-Regards,
-
-Tomeu
+--=-oxeEmcuZYqtR2bxci6ox--
