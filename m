@@ -1,86 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050772;
-	b=LJnGCL0ogL9F7bZowyUwPAzMGAL1cgjg8XmqH5JOK0EZaBdzoWGGgIOHEeHLslJ8ZBeh
-	 jwSX0kR08jM1ip2QQ9MleGx9Eo0x4djeyn9oo5ZmNsOw+yV4jHKtlklHqtST2LZy35Mkn
-	 wGmGK9ZQm0p2UY5kUwTpUFf5+owrxIFt7i3G9uXOBCrpnjcqk+RysRnMwjYI7TGWzhqmx
-	 JZM9gErToKeJnJW3jGaJ3lHQ+iweEkkRe2v9/ZG0+ObsRM9emFkCxx6xf0OrZELZ3kK8F
-	 bXKtstSjvIsNK5q7Pgxv7ZnvLSUD+KqtGMHFd2xIeUw7PmBQFBoN+K2rbFcdgtNlVaw==
+	t=1796050900;
+	b=ahSBARyDsmaskIBc2VfV99vbrNWio0SxkV/EbCS3LL23XtbJL5R+CYKg0NJrHJiKZzUj
+	 wMyudxmUyU1gB/vwRTu3/q7zhVpYoTsYspP3NN/BstoAQ4Q47q0EUFjlHKckzJfngFDAd
+	 9zZkdJNlfmvdxHGsbGA73HTfb/jB1ODCJ1Fu4cPB1DDnTiEKf/GOYR+kr8svlLuCugPNX
+	 nVHKmCWBeVRwmWF+H9CejzBSS/gYQfCHOsVmSb91z+5DpyKVkxE7YpKHzDXd5BdBBJNlK
+	 Jzo2OYw/JqdP3B8p5+IvKWodXUdUadFmEa7hOdBRnhGrDRhjkX55yURYQKypUZWg/3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050900;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=B4LsK94S4/WbDkPu6QnUQu4n8APo5UUSJ1M1fetnzzk=;
-	b=nPVAGJhPK3VikwtoGE6vf3itN0Sd0gUWsWiU20et5ubrCiB9V2TecpEVK70ntgCX+ObP
-	 PBghszrV6deRGUbntFS1S9M5ITPcfXLtD67q16trfDoqN702NMQlaluCQhVCGaFoxY1B0
-	 NuX7V+eATVZ/EFHVs4wbD7dV2TBvydfnK1sRTQ7AVPUXxhRMHCz8a2oeEhOjpScFuhDvs
-	 l7+80zQi0Yq2qVeExFz8k3Ws3ufjmJrHKPKyC6jGInqElNafIT5Nu5dObdeHik7bFguqK
-	 YWyMvjlBfxGYD2U+iUrOkpaj39Su5brhu5TY1TzF+UlGQ8bZ2RSf8VPpVagB4lxoqbg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=m/83qnj3FdKLLOkd0fJ+McIEgtLvuHeGV0uXLQueG1g=;
+	b=vSYBGRyeLMBSwQ9gL4p0Ao0Egnkod+v+y/FjEe7a2790gk6obja293DavXg8fBh6dRz6
+	 RnO0YaLuV30k1mFxLerlmNDTSqRu/jg63SedJPCZ9pfGdZ3IpgQFeeOUiXY3D3u9/bRCg
+	 AFfC+awVr9YTepHhMmrw9++nhpBwIPqG6mYXx3FgDyX+0+GaYpCiu44r8GKnuBI/Z/lrc
+	 6ZE5VJo6k4Dj3MTLIDpzs2Du2BX3a8cmzxensjQh7b7JZOJf63dbvZj+BqYnX723FzmYn
+	 IOVk8z9eJTNHDgxk1pQwE9KczNYfYPdA4x/C/Q6EqvLWloEryiLTSx1QU+FeEAK0SNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvfGXnAJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRMENTw0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3B035606A31C;
-	Mon, 30 Nov 2026 14:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A32A;
+	Mon, 30 Nov 2026 15:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvfGXnAJ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3D0521F000C1;
-	Mon, 30 Nov 2026 14:59:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRMENTw0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C964D1F000C1;
+	Mon, 30 Nov 2026 15:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050771;
-	bh=B4LsK94S4/WbDkPu6QnUQu4n8APo5UUSJ1M1fetnzzk=;
+	s=k20260515; t=1796050900;
+	bh=m/83qnj3FdKLLOkd0fJ+McIEgtLvuHeGV0uXLQueG1g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EvfGXnAJjosIyRKS89YFPV0pba7Ybe6peGvELZCp1iKKtRI9sIU/Sfwp/SaZDj9GY
-	 S0Z9z1PChrZCgRp0gijVP1j0xoIYFd+RkNTjk5ApZW2Gl/MuWPsdHgVUcp8qVI8bEJ
-	 LoHWJ0PGnjJHhps4NGqRAEcEyMQ+9KpLxLZzwlSAQaaEiPLkQ5bST6gu80mHfLN/bf
-	 YAYLotGUbGfD4ZsF0KC2E1MdF6PUewWQNB8wksklJgnqG+pDxYi/sHdPk9ZGBja8fa
-	 AM4oWNpL4ij6ujVB/uLDGyqcfKhjElJaFOv2rcrIJbdwTEhdXRINXMYh2G1RzOfJ07
-	 X9h0Px58LX3OQ==
-Date: Mon, 30 Nov 2026 16:59:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	b=gRMENTw0WDgD/klnEnmW9vsFMLv4I0ZHjBo37XxLbahX5xu1Yic1DoIKhjaEMg7a0
+	 p1poGcdCbwCENsLtVqJEhnWvaLP6UXwk71XSnjRBp72TYHhk2yEZkwbQ5O8GIioTfZ
+	 HuMCiGx6E+TNAZ+DbjiU+hn0o0JQZIIXtRpcNN/Es3jwRZrO9huYq5pKDohcI2y0di
+	 KRmhUmnJO60lQoz6hSLx44DqyDn0SmRJU0aWSlINVE7OHdelJuSKFF12giSQfvZKB3
+	 vGQ3dpyjsMLho92Nk3CFEUrYxnJtKKAxd05r77TE1bk+X1m6XXaHSsbmMoMTPRGQdf
+	 TluUypYsQpigw==
+Date: Mon, 30 Nov 2026 15:01:33 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Willy Tarreau <w@1wt.eu>, Leon Romanovsky <leon@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Borislav Petkov <bp@alien8.de>, Marc Zyngier <maz@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
- GC on key release
-Message-ID: <aw2PUKkUXIOc8EsR@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <20261129170543.2915157-12-jarkko@kernel.org>
- <aw1Ma5ClhwzpuGep@solitude>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <407ae03d-a0eb-427c-97d4-35889c3b79fe@sirena.org.uk>
+References: <20261126171926.2766137-1-sashal@kernel.org>
+ <20261126171926.2766137-2-sashal@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,14 +73,79 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lPa/q5snEEi8AxtO"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw1Ma5ClhwzpuGep@solitude>
+In-Reply-To: <20261126171926.2766137-2-sashal@kernel.org>
+X-Cookie: The Moral Majority is neither.
 
-On Mon, Nov 30, 2026 at 11:14:16AM +0100, Marek Behún wrote:
-> Acked-by: Marek Behún <kabel@kernel.org>
 
-Thanks! I promise not to rush with this.
+--lPa/q5snEEi8AxtO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Br, Jarkko
+On Thu, Nov 26, 2026 at 12:19:24PM -0500, Sasha Levin wrote:
+> Commit messages written by AI coding assistants are too long.
+> Maintainers keep asking for them to be cut down [1][2][3][4]: they read
+> like a copy of the assistant's analysis and bury what a reader needs.
+
+> +Cover letter
+> +============
+> +
+> +Every patch or series prepared with an AI assistant **MUST** come with a cover
+> +letter, the "[PATCH 0/N]" mail that the patches are sent as replies to. This
+> +includes a single patch; tool use that
+> +Documentation/process/generated-content.rst puts out of scope does not count.
+> +The cover letter holds the evidence that reviewers need to check the work. It
+> +is posted with the patches and stays in the list archive.
+
+Just echoing something Lorenzo said, please don't add this - if it's
+just a single patch anything that needs to be said should be either in
+the actual commit log or for administrative stuff that shouldn't make it
+in there after the ---.
+
+> +The cover letter **MUST** contain the following items, in this order. Do not
+> +drop an item: if there is nothing to say, write that. For a series, say which
+> +patch each item is about.
+> +
+> +1. The commit ID the work was done on, the architecture and configuration, and
+> +   everything that was added to that tree to trigger or observe the problem:
+> +   other patches, out-of-tree modules, fault injection, debugging code.
+
+This can go at the bottom of the mail like b4 does.
+
+> +2. How the problem was found: a report (give the link), a test, a tool, or
+> +   reading the code. Name the tools that were used, as
+> +   Documentation/process/generated-content.rst asks.
+> +3. Whether the problem was seen to happen: on the unmodified tree, only with
+> +   the additions from item 1, or never (found by analysis only).
+> +4. The reproducer, or the exact steps that trigger the problem. See below for a
+> +   bug that is or may be a vulnerability.
+> +5. How the change was tested: the commands, and the results without and with
+> +   the change. Leave out the output of successful builds.
+> +6. The complete output that shows the problem. For a runtime failure this is
+> +   the kernel log from boot up to and including the failure; for a build
+> +   failure, a failing test or a tool report it is all the output of that
+> +   command.
+
+I don't desparately want people sending me the full output of an
+allmodconfig even if there is an error message somewhere in there, like
+people have been saying this is going way too far to the other extreme
+and will just annoy everyone.
+
+--lPa/q5snEEi8AxtO
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNj8wACgkQJNaLcl1U
+h9BcpQf/c4PY+VzUA6v2c+DrDfm/VSkSCP6eLN+3rSROs97V6spZNsqiz8uMzdNY
+aso88tOcfk5C1DSayJE6Ku2LH+SHV3OB+8npUILZvtrnNRzQO2Qtf0SG+vaVvsj+
+RVTOaFnFGYTwFDjQrj0OxBgjtxbnfYPQxGbsHHZIdfSKmMNLGpj/DKxNjXi3sNC8
+BZiBldSlXf5dTsSXlpLpmudydcEFEtThv/kbM9VgW+D4nPNnuPUcEr3NJ8AkEGg3
+/lb8e1YW9Zhrb8ydLtMZHVf5Y4qXitdp7Gs8NGGONk0dIsEJizy8pPgheEHCqJNW
+7k5E6FLW8q44y6BvLwWisjkC7aPDZA==
+=EL4G
+-----END PGP SIGNATURE-----
+
+--lPa/q5snEEi8AxtO--
