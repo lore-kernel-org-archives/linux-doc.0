@@ -1,122 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078436;
-	b=aNF9oZo6iJssQ+wkFEFhntaJ53R1dQfQL8nIXnjfp/LtbnU2Y29GBiUil7DVFgk4lssu
-	 pUjubgowVhaicrWp79HwpmKfIdbEimQBgxZI5ZNMce1pF/qCx+42c4s3u0aFCmkMXqtzs
-	 nk+TwhN9EMh/HEV7nQ5YGpqholnZ5RB5vA4Ly2WTkE1Lh7qjFjE+RenJQvfEP5p/6ddRq
-	 sSi2Ow9DeW1StZlLKKRTI5RZD4nckE9iN8mUFy6WnAPk19oE9sv96+MJUtWiHSRIDZeP8
-	 xiRo+wCah35IqHGT+REs1C12foo3VRRkUAXmUUnoDYxcP7EQEnrIrypRJJHcn81k+yA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078436;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ef623tSo4X6H0rnDBcJVrJp/9tWX2ptSRHwmcDp7nZ0=;
-	b=hzd2iGV1JCoyjzCYQzEHzNWNiMrBSFeDGrcQaYOAFRqhgZNYpsm3/LDwrhLD+gg10aQ9
-	 mJnsiBfvaQn0X1T8wQ0biS2CNAg3gixXsx2PqGnE/gElq1dctuQEazUH+U8SqiGpUkd5H
-	 7nFu3lF1z65aHanW7q56W5SRHA1mJ5/lAmUbmE7cCzRICHNgTn37ki1JyhjFL3uvQWh5s
-	 mUR8v17YVaYGDo08z1d3oJzfdzm6r9jd/outbN3HjQjGHMrhKNUh70wzBVxuNll9Pjnos
-	 rOLtMrggHjIP6pQGAiCvtW+WZNaant4ACVLM28WW5IBP3G2X54m1/3RXD/EgJIeVXJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ny30Y8Im;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XXgv2bS8;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796078618;
+	b=3ftUE+lOTZ4ltPGiUPYl6g20CEsBitef5pVRwljfkgkOgo78OZWnZ9r7+rXMrWrFo5aM
+	 14IQBdPE0lmNDBE83IO86chSR0/xCymvzV2jqhieVSJvlH50e62nvqwJ8gygLE1vIQX71
+	 yUJ8ymuu6FgVofW356sJsqwWSM2iv56bce0Y0TEtIm6k2OoShOZJBabwqi+k0e0RtoCiO
+	 vEJ7K0jiJCICFPxnepRCGc7WvQCitUGjBPk0Z3+1TGk2fTQm2pNS02Z8MggPZpfR+O3yP
+	 Lz9DjkZc3DXr97YoShqPic2Jj17eZKn8sRgKa/2meBfqB23KXLF35bK2a6GMsGE0qiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=p3XAGXkDFe/aYlis6b3vZBGhudTHE0ksHWcO9+Nb9HM=;
+	b=NbMBxq5tZfuPCOjw+X6mjo/cjJLznODtbqPtHbLgnnORiB+cvjI165UvwXy+xZ4mL/hq
+	 cfZMhk8ZzkxDcfHA5NURPOvQ2ctN07KgGXJFbyiOngHlK4iXa0vQRP1Ud8zylAYlds4MV
+	 iiR/yEE+L6Zm4aENEf9wcnF2NHNsWImxAcg/z8e6Zz6CtdIlp1t3KUJu3FwayL2Z8j6J/
+	 5KfeB3R19D0wVcWc6xftGylkb4VTTAGwHKXmicmvZ2PVhJPIwHSkvt6XxoKVltQilv5ZN
+	 sW5ic+/39YzsUsg4KswOykreZgKpyaqSa9AzTrHDqEqpdbo478gcbCNmqRnuxRaHhfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N/1+wom1";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66C3606A327
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66C3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB402606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB402606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ny30Y8Im;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XXgv2bS8
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKwVEO3812116
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ef623tSo4X6
-	H0rnDBcJVrJp/9tWX2ptSRHwmcDp7nZ0=; b=Ny30Y8ImajJnmCMied8asSoEok+
-	zSOsw8uyg04c9Jf4HMr7pLq3u4H9ycx2VMjWD/qRMNJw7Tthzk0u88x7J35QWRnn
-	wIBaMmC/wzwS6zLmetg5egeJ3pdoASQ4DUD8N9A41UuFF5WUQogy097IBJLLR2dV
-	MBumbFYt9ifPN+a2IwZftIwO9LJbrSdfNdsA6NAYv3ZGdTF7eHkqZOc2dGweceyt
-	6D5ia3URrvXEvUTLQWRW52SR+2xMV41wOpfg/h+bpzWGVgUhB1ilLScvAsmD3Nk0
-	tBSbABW14YHyMOUZTm4QXEZbPrWLo9dAcrMe1DL9OK3bRy652fYzOSXfPMw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbgakp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:40:34 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9493e89d4f9so1449331585a.2
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:40:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/1+wom1
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55d2b4a99d4so106646571cf.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:43:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796078616; cv=none;
+        d=google.com; s=arc-20260327;
+        b=METJaL9Pgq3sOJbMw4yNSsJUmEgxFCtobjWEDa89gA8Z9DPDn6S2Oi6K5EM8qtr29b
+         bMDyNAtMi0YkV/B7CgYJ9s/W08AG2JujVRkEK5ep7ZpEgsEg73MpoRupODi0DOS8Wrz7
+         EAc8uRlVzWFq61xTD3LLmCnHeVvhHMPsTtdkEQCoYdywsBxaQu2VAUlRp9CVw14VzxFy
+         djadCC6VeJmv69riupgwUujp76xtlChITuA5ulm0klu3BCGBQLVDEtDqhmUIEWW6WM45
+         PTzUkOPLxCKtbucbrqEkVyyLRauVXJpIF3lDBV8fqaYogrN0zgbrgbNYqYVwEqS4qMm3
+         FRfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=p3XAGXkDFe/aYlis6b3vZBGhudTHE0ksHWcO9+Nb9HM=;
+        fh=MrEuju4FK4iljCFH2UsbVJfCW/CGquxOlTBW2d+x2J4=;
+        b=H0eZrVkV8lVPi1qTH6bkcPATQFSSD10i0N76cno9XIqEQ/dyOF4VNaudAAz/Y5z6WF
+         9fldR401NqOaukqV3MHG/0Wv/TrjbP6O0HFRkivt4aWCfMUjgwT6T60EkOJykUu8DOeq
+         RIIrQHGLALaP/Tcnbhb28q+zVLAASW67dg155HU4ZBKkbpC6/92dNQQm9PNJk3Qc1Xvo
+         nhpXSpGhbqFVxIcCquNiACjx820jj64vuI+60A/ePXq+g1HblupU5EwX26/Tta5kIHx9
+         72AMZ9CIiTQbLktRr1n7Rl0kofiCekbAEcOMb3RHh/wxNEXaVBCUHuap2HVvNwpkJJ6t
+         o2Bg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796078434; x=1796683234; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ef623tSo4X6H0rnDBcJVrJp/9tWX2ptSRHwmcDp7nZ0=;
-        b=XXgv2bS8mevxCJ2MdCneZ2W9TeoXP97oFO320qy//BduodXTkyzaDU/xZK6DsE/ayU
-         6oJq06qm4qXNGJ1N+7vm8OOb2ujc2PDQnGBUMVr0uNVEs2thZSrDkjdAE/n8fuSMtE5g
-         Ili1DdZEjPGfDXRY08kxjExjKhTLU3N1RvS/NSjXGCvSwnNNmLRw2RmleG/lJT2olteE
-         NrMCy1bMm9nkG4wr+BDiQfFopEGoeIndSWqtoWlzmMfzzHhhcs5xMD+5Wy062YKJp3uG
-         NuMmwgjLJ4937Dt41q0iSQsjTgl6+SWYNaw1SsDevIPDFZMzfqA2Uzu9jMTy3JHZFZ2u
-         o4DQ==
+        d=gmail.com; s=20260707; t=1796078616; x=1796683416; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p3XAGXkDFe/aYlis6b3vZBGhudTHE0ksHWcO9+Nb9HM=;
+        b=N/1+wom1qzsHTkGpB3PgQctVygE19FLPLiVt0BgnfKSx2+GaAVU2WwVMGxVETj7aRV
+         ovY4vsuqREpdk2ztggMpuiIBzXW/dGpyCOvDSJ9OclhNqsDabkcMDyB4HTw61jO9yD/f
+         q+avK5sEPPqOkrPffr4x5WX/uXLJQHr7yrWVl44I1YBo8zNzcT6bGONcjHKEBjyrqoYq
+         M5XLxBLnwjErODd3o7N5twHwB79t3kuM7AjPGdIzB6iq/0FqZo/Q61x24A0CPldB9KIu
+         a77q2EsG0vP9X4fhQXzggt3S9ciGhOqSVQQNb/uskrXXjKd2rRojkwuUNjtFMfpvbi+f
+         OYbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078434; x=1796683234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ef623tSo4X6H0rnDBcJVrJp/9tWX2ptSRHwmcDp7nZ0=;
-        b=MOeYQ5DFPL4uR37eSU/i/zbd5MLAjwrvKpDBmHRKtbF1BVdr6NV/k22NxAz4Wqpc/b
-         loshGYwo/5Ddil0uTtCzb7wxZELnM0OwTpoWHs4ShlwvFMU+IiYRMdSGT5d5MQarynNI
-         B8t6VHVqKBODUTjB+suiH3ZtnCAHFsiMSUeYggfUwvA4kysANYWVb7yUC0tHPD51Kie/
-         d0y6+gIiDvZ7o8I3DmkjI1Fg3mfMbciaz2MpYv1YIyc+Vb6/Ei2z9ku/q3B9QVGQICVU
-         WT0+oXo04bMogRDiTO+1rUeQSHQH8tLoA2lGT8XeMGMEFeh2YSXr7PQ4eLiP3WsJxz2q
-         MqCg==
-X-Forwarded-Encrypted: i=1; AL+hErEoi6fpAc5lRO2J5tMlsQvQMdTHPKbHBMHRrzQ5MzOgzR4en+Qi4oGUOxQNgrU0nRAvuR/ysp+yVQE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JOcneqpe02tSW58Y19elUWjdcTIu9nQPMG3xxCVlwPzkg3VxW
-	pM4Bxra/t8xFrZk3Wrm/nLbfATpPEBtSWSmoUMgI0H9ZRZ4FeMi+OXS3MCSZW20HxUiopAEpHKd
-	/XYN1m4YKoZ3+Rv0hVttaHGzCaV+zEkKKgEUPl+rA1YeuZ+XAiFDGBxUh7hsq7EA=
-X-Gm-Gg: AZFdTZfUYssoQKb1VOyoMD5r+nPc1H4VbfCElcZOs04BtGppjNOvNsqu67j+vaJsrVJ
-	SSt7esbRvDimF/moZfHx/+LDbsWFpyQwGn0zsq9cmE5VpF17oR2p/8cHdwpPBRDxQz1xV9Ioc37
-	3YuFR5mL7ne/i2fo24bSUXE2MzAylql4HJT4bRvIiUyETCTmzto7HsvPCjTYKQI4uuo8I08uOm0
-	mtJUAyO1WFShTkR/PIjgA5kFTJvjKcgZYv0Uy4QP+pHETowH537XsxkyC74sAr4VsgdX65zl2gv
-	o5oW+xMYHv67pX9Bi8LuMwyU2iCFT0TYNX/UfgNOEE/dTQi8Mppt3/dzXfNx5y+2+X4DY+tSa7j
-	9Rod3oWZOh3/6AGQm4esosDZJMaYE4u8V5W4MYwPclFQpy+1H0uGLJJeJEINHyMCC
-X-Received: by 2002:a05:620a:2844:b0:943:b019:f011 with SMTP id af79cd13be357-949ba9b3e47mr6860204285a.28.1796078433925;
-        Mon, 30 Nov 2026 14:40:33 -0800 (PST)
-X-Received: by 2002:a05:620a:2844:b0:943:b019:f011 with SMTP id af79cd13be357-949ba9b3e47mr6860199985a.28.1796078433420;
-        Mon, 30 Nov 2026 14:40:33 -0800 (PST)
-Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm66697503f8f.1.2026.11.30.14.40.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:40:32 -0800 (PST)
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/2] ASoC: qcom: sdw: use multi-direction stream lifecycle for prepare/hw_free
-Date: Mon, 30 Nov 2026 22:40:18 +0000
-Message-ID: <20261130224018.20359-3-srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1796078616; x=1796683416;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=p3XAGXkDFe/aYlis6b3vZBGhudTHE0ksHWcO9+Nb9HM=;
+        b=K3WAV0pazFCinN88dVHJxFdJ8FOKXJ45N13fuz3MaZU1tZ1ykPtSOdya2YjYd3v3IQ
+         XSpnxoL6Ex+e895yt9C7Bbb/ngjCp/dfqsVmaBOZKS5+Q8XKhF9SeQqxJHErTEVZJcqK
+         CgTTyriQcZMuf9xF3OUhm8qP/9RcWMx/sj0AVi67RIyOqslzDHu3GEWJPhf/3Rmhs7Pq
+         M5FrF6YZFMDoafVRHyInuHpLlUmQXxHabItVUeV7RlVbjQzByZzz211BT+MiwlV0VHoa
+         hEfbK8is+nZ6KG684muGpbPjaESzL6wxQ+LnemR+mrMpwQv0IUvwpKf3wU/HV6x+snHO
+         JsIw==
+X-Gm-Message-State: APuU4Z9uq9S8Sc7/YrzlDBEAfycU/44uaguFQx8N40382/WO686dikbC
+	p1ykwKpcj1wSDnJuFfH1uMrxq94VF2XxDI82ZLApMgKaxAlsvuMUlX+His5rcODfye0iLEbmAAE
+	g3C1zD39hgLCqfteXReIaUgv51R9XeHE=
+X-Gm-Gg: AZFdTZc+CtB86Mo3wi4R/8yQ26c73TXBWyWZztpEzhWemJNNY8Mn9Ma/BqTKRIybuKL
+	iCNkWVqNMLRgG1Uxk3sSsdB7X29rD14yenEu5Kn/3IjbaIO1AEbi82WqYy1foBtG4T3G88YHROa
+	vZQ7TDGetU5HRSh3VmvO0SYelCD102WHq+dOxOghCbOzlTsRPsic29i2u+uCjXiDP4eaP5r8i2q
+	0HcIZPFlttoD6GEXigq5Fs09V55Lr5XaD36i3WTViJFZigT6d+o8oyCC1cyVnNotdUhkUnxmiG/
+	0oeVEVsR1xZvXbAqRBqbkZv/LNcMBz/InWC1B6OAt++LPqhiY7g4OilvX+EiH5xYO6n8Q4uNiFI
+	7ZRVfkU6Np8In7hHIdlZEGYjPmqxNO/WgTDkcfQJ2/U2uoZgEfaizrxGq2OAKOCWcabAmHFwWB/
+	6APTqOFZnRkJ9tJPEkxJc5GNca9CldM05IzR2CCk8SUY3UYQOllc850HcPE5RU+16f6P5abbj9e
+	OQeDjlqdUtQkVotN6JimJeNiKvwfg5VoY05qp8o8WrRCncXwWmWHw==
+X-Received: by 2002:a05:622a:5a17:b0:537:a19d:40e0 with SMTP id
+ d75a77b69052e-55d76a50bd5mr585276821cf.35.1796078616600; Mon, 30 Nov 2026
+ 14:43:36 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -126,206 +104,26 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0dfb62 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=_esJVPoJreZ_Vt4M-eoA:9 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX256oYgW91B6P
- 7lnezBZaJJNpwPKB3ei9LzLyzyMb/WqSVpPaFKv4OOiGDPxnGPYYbuDABlTNamTS18dBYHEhWtO
- d2daWtps7yIThaD1E61K1YdPk4b0xZU=
-X-Proofpoint-GUID: 9eFvv8U3KOC8yJvipM1KG96Ws-6_C20s
-X-Proofpoint-ORIG-GUID: 9eFvv8U3KOC8yJvipM1KG96Ws-6_C20s
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX2Ve77KIe+5P9
- pJBwCwmiueXihXfzG70DWKqa3dRG6AOsjsXQjghV8CUH+ouV/evOZD48KSX2uzK82w5nmWw4AXP
- 3izs9eXnT+4TcvUpVekthfg6sgw0zmC8fRrZ84gXqyatTH24fPnuEtoj4L77kBNb0hNFos2ttDS
- oO76g00Gps+NtzFQZkjjyvKQPb8Yh6LW14Tb+Dx9q19NG5IOJ0CQqx5AfHqdtnyhgy1W99kRMbl
- fI0bSZ8yg308CLyQnP0QA6Lya2v/2r6HcvKufFUpY23MqAab1V7THFGpdDNf0inSLFUC8YhLHoJ
- 9KpjNKFOUANimyb0VOmybBx+CNSAjuYgDslzA0sSsbhhr91FUP15hWM5E/q1WjnwK0VORltVK7T
- kRzBWRtoXjLJvrmnam+18PcQMSYAdRa4t1h5CO2jpLyFm8DK0v+sBQ/zNwVga0UReCrydQ1jcvO
- 3YakyiEyJdjd9Qhi01A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300091
+References: <20261116115605.174735-1-danielmaraboo@gmail.com> <87cxrsykc7.fsf@trenco.lwn.net>
+In-Reply-To: <87cxrsykc7.fsf@trenco.lwn.net>
+From: Daniel Pereira <danielmaraboo@gmail.com>
+Date: Mon, 30 Nov 2026 19:43:25 -0300
+X-Gm-Features: Aa3M54q1_TMTJUYwO7xKXNEWOV_Odc5Z7sSvMrOV_voWXF9TtPSzzgY5trexl14
+Message-ID: <CAMAsx6dUw1AEzFQHLp3yN-Z9dwBUBJrTihxNJrycZ3_t45e0VA@mail.gmail.com>
+Subject: Re: [PATCH v1 0/3] docs: translations: pt_BR: wording fixes and plain
+ process index
+To: corbet@lwn.net
+Cc: linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Replace the open-coded per-direction handling with the multi-direction
-stream lifecycle API. Single-direction and multi_direction_codecs
-dai_links go through the same path, and the hand-rolled rollback is
-gone.
+Jonathan Corbet <corbet@lwn.net> writes:
 
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
----
- sound/soc/qcom/sdw.c | 113 ++++++++++++++++++++++++-------------------
- 1 file changed, 62 insertions(+), 51 deletions(-)
+> I can't get this set to apply; what was it generated against?
 
-diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
-index 82f1c47a788c..1ddb6c3fbc0a 100644
---- a/sound/soc/qcom/sdw.c
-+++ b/sound/soc/qcom/sdw.c
-@@ -203,26 +203,50 @@ int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
- }
- EXPORT_SYMBOL_GPL(qcom_snd_sdw_startup);
- 
--/* Prepare+enable the SDW stream for one direction. */
--static int qcom_snd_sdw_prepare_dir(struct snd_soc_pcm_runtime *rtd, int dir)
-+/*
-+ * Build a multi-stream covering every direction runtime that this
-+ * dai_link uses.  For a conventional single-direction link the multi-stream
-+ * holds one stream; for a multi_direction_codecs link it holds both
-+ * directions.  The lifecycle (prepare/enable/disable/deprepare) is
-+ * driven through the multi-stream API in all cases.
-+ */
-+static struct sdw_multi_direction_stream *
-+qcom_snd_sdw_build_multi_direction_stream(struct snd_soc_pcm_runtime *rtd, int dir)
- {
--	struct sdw_stream_runtime *sruntime;
-+	struct sdw_stream_runtime *sr;
-+	struct sdw_multi_direction_stream *md;
- 	int ret;
- 
--	sruntime = sdw_find_dir_stream(rtd, dir);
--	if (!sruntime)
--		return 0;
-+	md = sdw_multi_direction_stream_alloc(rtd->dai_link->name);
-+	if (!md)
-+		return ERR_PTR(-ENOMEM);
- 
--	ret = sdw_prepare_stream(sruntime);
--	if (ret)
--		return ret;
-+	sr = sdw_find_dir_stream(rtd, dir);
-+	if (sr) {
-+		ret = sdw_multi_direction_stream_add(md, sr);
-+		if (ret)
-+			goto err;
-+	}
- 
--	ret = sdw_enable_stream(sruntime);
--	if (ret) {
--		sdw_deprepare_stream(sruntime);
--		return ret;
-+	if (rtd->dai_link->multi_direction_codecs) {
-+		sr = sdw_find_dir_stream(rtd, dir ^ 1);
-+		/* Skip if no slave registered at hw_params (e.g. VI off) */
-+		if (sr && sr->state != SDW_STREAM_ALLOCATED) {
-+			ret = sdw_multi_direction_stream_add(md, sr);
-+			if (ret)
-+				goto err;
-+		}
- 	}
--	return 0;
-+
-+	if (!md->num_streams) {
-+		sdw_multi_direction_stream_release(md);
-+		return NULL;
-+	}
-+
-+	return md;
-+err:
-+	sdw_multi_direction_stream_release(md);
-+	return ERR_PTR(ret);
- }
- 
- int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
-@@ -230,6 +254,7 @@ int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct sdw_multi_direction_stream *md;
- 	int ret;
- 
- 	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
-@@ -245,32 +270,24 @@ int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
- 	 * accumulated resulting in Click/Pop Noise
- 	 * PA enable/mute are handled as part of codec DAPM and digital mute.
- 	 */
--	ret = qcom_snd_sdw_prepare_dir(rtd, substream->stream);
--	if (ret)
--		return ret;
--
--	if (rtd->dai_link->multi_direction_codecs) {
--		struct sdw_stream_runtime *sr_opp =
--			sdw_find_dir_stream(rtd, substream->stream ^ 1);
-+	md = qcom_snd_sdw_build_multi_direction_stream(rtd, substream->stream);
-+	if (IS_ERR(md))
-+		return PTR_ERR(md);
-+	if (!md)
-+		return 0;
- 
--		/* Skip if no slave registered at hw_params (e.g. VI off) */
--		if (sr_opp && sr_opp->state != SDW_STREAM_ALLOCATED) {
--			ret = qcom_snd_sdw_prepare_dir(rtd,
--						       substream->stream ^ 1);
--			if (ret) {
--				struct sdw_stream_runtime *sr =
--					sdw_find_dir_stream(rtd, substream->stream);
--				if (sr) {
--					sdw_disable_stream(sr);
--					sdw_deprepare_stream(sr);
--				}
--				return ret;
--			}
--		}
--	}
-+	ret = sdw_prepare_multi_direction_stream(md);
-+	if (ret)
-+		goto out;
- 
--	*stream_prepared = true;
--	return 0;
-+	ret = sdw_enable_multi_direction_stream(md);
-+	if (ret)
-+		sdw_deprepare_multi_direction_stream(md);
-+	else
-+		*stream_prepared = true;
-+out:
-+	sdw_multi_direction_stream_release(md);
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(qcom_snd_sdw_prepare);
- 
-@@ -310,7 +327,7 @@ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *substream, bool *stream_prepa
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
--	struct sdw_stream_runtime *sr;
-+	struct sdw_multi_direction_stream *md;
- 
- 	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
- 		return 0;
-@@ -318,19 +335,13 @@ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *substream, bool *stream_prepa
- 	if (!*stream_prepared)
- 		return 0;
- 
--	sr = sdw_find_dir_stream(rtd, substream->stream);
--	if (sr) {
--		sdw_disable_stream(sr);
--		sdw_deprepare_stream(sr);
--	}
-+	md = qcom_snd_sdw_build_multi_direction_stream(rtd, substream->stream);
-+	if (IS_ERR_OR_NULL(md))
-+		return 0;
- 
--	if (rtd->dai_link->multi_direction_codecs) {
--		sr = sdw_find_dir_stream(rtd, substream->stream ^ 1);
--		if (sr && sr->state != SDW_STREAM_ALLOCATED) {
--			sdw_disable_stream(sr);
--			sdw_deprepare_stream(sr);
--		}
--	}
-+	sdw_disable_multi_direction_stream(md);
-+	sdw_deprepare_multi_direction_stream(md);
-+	sdw_multi_direction_stream_release(md);
- 
- 	*stream_prepared = false;
- 	return 0;
--- 
-2.53.0
+Sorry about that, it was generated against docs-next at 2138148bf
+("docs/zh_CN: PCI: Update the pci_device_id header reference"), which
+has moved on since. I'll send a v2 rebased onto the current docs-next,
+with the base-commit included this time.
 
+Thanks,
+Daniel
