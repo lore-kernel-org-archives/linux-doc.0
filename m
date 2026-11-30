@@ -1,65 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796036695;
-	b=nOnWwErFlxhhE6BPNQTNElSxCzK7EH507NQ4laQzYzRHC2kd/VIn8hHqmYs0PEt4hNSE
-	 mTkzdoVVaJaCSTK+MwuFI8rWYKlkN9f/hkHYnxmZJSa2mDFgx2bQTfGLzlgvl0mQm2BiD
-	 ZQeJO3CUpCq++wCcehmO09dGD3VhIwVpi5Cz3EYY6BOt+agzWcKsbu1WwIsrxt4o5mSrU
-	 L/ryXwKdv37LOSKJp+7/DduqPGxZ0hvh0ogYRIcPQbBGNUl6U1vegwmpJDwmRydGxfi96
-	 lHEskkK2lafPfbJ1MduEF8/xuPL3/BtwrS1pe+Pc5IXIZlTrEgx0eKbCPs6btwpAvyA==
+	b=M2qBt1WtIsqq8asSbYGnEEsSURc44U3tfvwiOklMh0dMjG7WsTlBDAu/xigjNmx3qZQf
+	 9rfp3mEXAjP8FSLq6jnFfbwRR7ehLhU0TD20Ny04DorKRr0bB5vyvj7xMPXTUE6I50hB3
+	 WlCaotikRrMnSWpfkdaKGCg7De7h8jJlN2pdB6Zxys3+qHuDQmfmPBdOt2rsh+ZzMmPma
+	 UrvUpUcKokKfH1KHBWsFLHK1fzLWJueXvuL+WE9NoxGnnDCLfNRBduE27yevPkBZYjFjQ
+	 1kViPH6+wT7++9l8I4AY2RPuyVgPIKkhOZdsegtOxPZ+3BkT7wv2z4YgvYy8MXhkP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
-	b=43MMYLgRTwC9dN65mRzCeg7ZpNDAf0PVBGIJcxfVjQgJ3oWwNvNG+UGD79YJeKjxJFJZ
-	 R7SKyZklsGqCiozXY3t0Kd5c4AmixGljoJt/m1JsWpki2aY8s2Wv1qqELXiv8ZkwJ0jy6
-	 oFYFS4CvdpUNux4QWWVdnm0auBAhrC3OsriRnWPma6OXPj3LPN0vH5/90+miYydettaL1
-	 bZPSqtq9n0iXKqiIeoA4fjBxScBnfYlz8LDmQEJeQ1atr2VXelH5SBy53PmlzFLhdtJbg
-	 PkpBpAhJjjvWZk4ZQAZjXKQx1s/KJbOeGukxN06wMLUQc7pWtNdFikkKPEZRAACBr5w==
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
+	b=Od/MAlw0wees01GdL65jVEZuYUIJJz+8Bvg+vBYkBA46p0bE2wvaQiYrKageHaT6WIiK
+	 fBdQOKhSeQt/hs4WHe6Z0N37Yz6/vztiSheJOZEHC3vY35j39sWaTbZ+6FVpkpVmZeC0/
+	 VNxFYoGpTP8MJ5c7m0LPL+vYjE+cJM5LmMw3V8QgPEYHgX5r24nJEm6/t3+E2+ZyCYUVl
+	 Vg4uBLRi2I8gbSeB5UDwR1WzP0tqc2DRCWqVzrUzwSqphgw/QgtWLjYfL6ZaRxBe0LZpe
+	 mp2X/kmc+8zzOqePihbzvKIKw32wl+9NItSJbEUv1SplEJt+5e3fIwpzCiqLeKkA8YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6652606A31C;
 	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF21F00897;
-	Mon, 30 Nov 2026 11:04:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25D31F00896;
+	Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036694;
-	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DyvBeYKIOfHbXuv3V/PdGCfLsijZowvfWJ91OBX+pCAGUkFJFYGaP/L50mBJrlMLY
-	 r9Omfohf8+nT7ix5iq5L1mxIF2F1s/BV3y7iATSNABtHeH+I/Qf7kw9GFDvHNzlsF7
-	 Eqbb7xs6FvMFzooz3/Fs4L11WtN8urSDKHEOReIJk9FDCZTLH8WJbJmn6VoYM5aT83
-	 XQSfZ1dZmE43Y2EWlG0LIhvUm5XHLHLotYDqznLRGnf20+fGUtN1GigFrfXT61eQ9H
-	 4Fnbg/zmMx2weW/f20hSwo5sN4IwCJ25AxzE3g2AqweZl0T6E2ug2Gvxn+FDZ8FAEQ
-	 UQdeg8We+JTnw==
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, daleyo@gmail.com, 
- Jarrett Schultz <jaschultz@microsoft.com>, 
- Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-In-Reply-To: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-Id: <179603667800.328104.9375209355503748002.b4-ty@b4>
-Date: Mon, 30 Nov 2026 12:04:38 +0100
+	s=k20260515; t=1796036695;
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KsAxvsL9DlUO8LZDRcmwxaYv3OuhyKgcOI9mTsULQyflBnN8jnchyUsjRE6h5jpbJ
+	 AnxoKW45/bGbwxof/EqKi2yaOLSyC38nubbOGvITVZ8OATWaXCCO2dLSUtg2RGr3Nh
+	 csFee31sz4IuFHe+i+BIiJa0smarNV7AcLIvRL0e7BWxJwV5PDDsqJAAkLFoW9DNC9
+	 uni3mQTAxPq0BnAK6gfESCXWWXpDdk9t8YOW5b332VLuOiIxz5S4/jNWF9a+I4Q+iL
+	 Sw4B0PdkxasSoshmZrLKpBTLwU5Mnu3x2BgPFLdqrbkVTFS5iHn374SqExPfKpfuzI
+	 jGjYzYb1lcKVQ==
+Message-ID: <957202f6-f0f1-4855-8a7f-7e554abacccc@kernel.org>
+Date: Mon, 30 Nov 2026 12:04:35 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,54 +51,143 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036690; l=1863;
- i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=Y5vXtWqm2V6y7EBoRXlwujyhyiFJw+gJam6grhL7h00=;
- b=L0jRqtSZUHSGBNPGJG76VYrKPAiofgmxBYL+0Y7IyxvKXLbXWXaE6Ebao+24wA0QzRL9e9wCp
- DErB8sBr/bWAjGeNn6rMtsJMp2fig0yCbISR7hxWMkE4w9f0gKABBr6
-X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
- pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> Add spi-hid transport driver
+On 11/30/26 03:52, Andrew Morton wrote:
+> On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
 > 
-> This series picks up the spi-hid driver work originally started by
-> Microsoft. The patch breakdown has been modified and the implementation
-> has been refactored to address upstream feedback and testing issues. We
-> are submitting this as a new series while keeping the original sign-off
-> chain to reflect the history.
+>> Hi,
+>>
+>> some more hugetlb fixes,
 > 
-> [...]
+> What's a "fix"?
 
-Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+Fixes only come in bulk nowadays ;)
 
-[01/11] Documentation: Correction in HID output_report callback description.
-        https://git.kernel.org/hid/hid/c/13e66e46f131
-[02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
-        https://git.kernel.org/hid/hid/c/5650fa1193f2
-[03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
-        https://git.kernel.org/hid/hid/c/228adae75caa
-[04/11] HID: spi-hid: add spi-hid driver HID layer
-        https://git.kernel.org/hid/hid/c/198270c33dc0
-[05/11] HID: spi-hid: add HID SPI protocol implementation
-        https://git.kernel.org/hid/hid/c/bfa737d083ac
-[06/11] HID: spi-hid: add spi_hid traces
-        https://git.kernel.org/hid/hid/c/10e0ca21496a
-[07/11] HID: spi-hid: add ACPI support for HID over SPI
-        https://git.kernel.org/hid/hid/c/53a73eb282b9
-[08/11] dt-bindings: input: Document hid-over-spi DT schema
-        https://git.kernel.org/hid/hid/c/373cb0928cbe
-[09/11] HID: spi-hid: add device tree support for HID over SPI
-        https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-[10/11] HID: spi-hid: add power management implementation
-        https://git.kernel.org/hid/hid/c/547efcd26b57
-[11/11] HID: spi-hid: add panel follower support
-        https://git.kernel.org/hid/hid/c/b0515d0016cb
+> 
+>> this time not as horrible and confusing stuff as
+>> last time:
+>>
+>>  - Patch #1: a hotfix for v7.4
+>>  - Patch #2 - #18: a bunch of non-urgent fixes
+>>  - Patch #19 - #20: two related improvements
+>>  - Patch #21: an RFC for a hugetlb cgroup fix
+> 
+> I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
+> next-merge-window thing.
 
-Cheers,
+Ack, that's what I had in mind.
+
+> 
+>> I think patch #21 is the right thing to do, but I am not really a cgroup
+>> expert.
+> 
+> I added a note-to-self to ping cgroup peeps.
+
+Pinged off-list just now as well.
+
+We should drop the RFC label in the unlikely scenario that this doesn't need a
+resend.
+
+> 
+>> Patch #19 deserves a closer look from our VMA locking experts :)
+> 
+> you know who you are.  Added a note for this also.
+
+Also pinged some off-list.
+
+Thanks!
+
 -- 
-Benjamin Tissoires <bentiss@kernel.org>
+Cheers,
 
+David
