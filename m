@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030490;
-	b=vGXHC5C0C+OWuAcHHMb4oo/tr/LNFdvUM3bwEFio60P6vwQW/BoHR7gCU8INpTghHp8I
-	 0wS6AiSfes88/TPUGsCjGg2q+e82hjqRDwTr8FtOcWyRLI+XVWj9U7a/166Gia1qfeh7b
-	 sA5j3JuZSYFXJSd/Sg/hNPJK+tmmNCQ7eXNYD9LSKUvAXe/A65jGHdOiZeXVHnOUsd4i9
-	 /Z29kpdF6oBQM+g4SYbuYz4l15DlM8ZQGtMeCbOWLz/Asp3xOiMNO3Y4m6RElIpf+90l9
-	 y25j0rTHdKeMsK1BjclfrJNxXn7I1SLJW6m9nwvMPPVErZWxtG8+j8If4/L9M6CdGqQ==
+	t=1796030598;
+	b=w3y1jFvcRgSvKoVLswc0qgMBjtWzB0HQ5vTow/fv+riAg3VQssNOZkT1unHdLLfI28t/
+	 mGqyIqhmwIHQDGgre3OkKHLkTJAfC5Dpax8UGJWNVFGh8rLXakieNRKdtShGQOt+uQj7W
+	 v9ZJTTw548ghTDNOfd5kMHpg+jiggTTzRc7i2VNi4CThGG/MnMXpGbzCAAeLwakl6W+Ep
+	 iJtygUnjrgr7XzF9pK217gas+RwzhGcdLDsfx5kL88WkyuGAuv3lTV/XkI80Zw2BSL3iJ
+	 zctvDBdmHAhWUP3v4qnNP/qpgu8UFtDH8a4menqpwhf1rk3XSXsB/5sXwNsA9IWWMrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030598;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PIL2BT/MQ2zhbdWocdZ8/fa4YasptX4VTZVlOio8juA=;
-	b=r59ZqrQl8etPx5iiDHImNACH1JHu+E9nGMAD1bSET24kZ5kUbTNUtvuHmYXEgub2rAWE
-	 1OaJXyDakoQDQ1+BtRQ+J1XtNoRrSgWm6SHau6/V3NVBL4mV6Qa0Vvj6YJuLB82dWHA+Z
-	 7GNN3vsth7e7Bjm9hxmtxj59vpZ3HBF7giJ2U6jav+N145w6bR+bTLQD3RvYtxee2N8UT
-	 et9VHSJzf7BSpamrHD752mAPn96mt4d0a4H2t1bm2Q9nK2bNHArcF2Mkk04BYUW+ApFyn
-	 ReoSAO5Za4dGFnDIfgv/VKP6XIHjBvl4g6h8S7N94QCvOOH4WROg5w/5OC0lybBaJ8w==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
+	b=doqbmv2M01zhnLZPYol5y3YDnqgxp0uKolA91/LYHkZ7FeQEssnAaUgKnHDXMHDmvlEy
+	 GVTrcPMCPwFPAhPxyKVUDBd32Hw+bj6OPQi/4upt+nuBhxAwAxSO1mHH8kORyr3rZoqTp
+	 3X49c75engKHZZa1gqu0jD/EbnU1AUERYMwQg2Nfk1CbXWpZ295kC7VhHwIbzK9RqzbyX
+	 GoC0996a0ZEYrD7oPXrPy8lz6Ccd55Bkm7dOMH2jNTAJQWqvnCaqlDX6lP+0qXu6LydhU
+	 9t/gc8PLc2sVwWMm55KaLVkmX8ImaaCsutoHGVNFj8I1Qa9OHHCZ/twfIGhEwrRV7lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NKNGQ5S5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VGwjcB1r;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FOVLo9Mn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K69lcbuh;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66622606A325
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66622606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A0D606A320
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A0D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NKNGQ5S5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VGwjcB1r
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GimH787225
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:21:28 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FOVLo9Mn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K69lcbuh
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU7DeAA265122
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:23:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PIL2BT/MQ2zhbdWocdZ8/fa4YasptX4VTZVlOio8juA=; b=NKNGQ5S5egnSb1aa
-	EifKBOqOHb1Oegv24ZVIqp3Xuc1WD+RUWIaY3gycZNT+gB2Q1kjddV+hZyoB/5GX
-	cXC005LoiF/SyVi8xq4+5siD81RF9l6nyqkQR/nLwxgaXIk48LytlnOUVAa7xJb7
-	cl/MOoqc13UEigQ5j61S6iTQfWKbbQPvZYGq+ocFycE4GcybZYUMTWNPFWnqT6LI
-	B0r0jnz+6X9QD9AA0q8TAEacnFvJyfhgvd372AraSDz0hYYWIaxWiNdmGTfyYTlZ
-	IUFY/sKceW6l1p4GzPOgliCAbVeWkVDHCBG3yc0kgWfueZT7wb3/uqMuvTemRpFl
-	dmwG7Q==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89dftd-1
+	+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=; b=FOVLo9MnedHluDf1
+	UCEb4ykBGYPzufR9OCHZE7PXh59/wkxFGELa9OEA271rQTSylwvorR20qCzEqAoU
+	Q8ku6SH6TEpIbPzmRNIS5Esk7fY21/Aoi4OnoPNeZ5dv+RIGbKbvbPuIybXFnCBP
+	zYZctDoFSwRw6TsEc6VB+xNT+pXXT40WwpPDySSHWBrhuDQZTlfw29DHwSB7Ll4/
+	3kdj57olLX7JRB0w8t3IKoRnIRIvqnaMjHVERsrV+fOqJTWseGpWqGqXue3HetKI
+	3evM87iGB6A37+0ZoC+n/vtrhTRtLiFDPGp1EzUCJfzmpqEh5ZHbyOYqoO8vf2Qy
+	+Ej3lQ==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrgh0v-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:21:28 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b97460a133so7875600b3a.3
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 01:21:28 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 09:23:16 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04561ee04so58992205ad.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 01:23:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796030488; x=1796635288; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796030596; x=1796635396; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PIL2BT/MQ2zhbdWocdZ8/fa4YasptX4VTZVlOio8juA=;
-        b=VGwjcB1ru0pDzmXokzmdHybqN0lVteg+JvQAsFNiw7fV4ruiFopSYKHh2EC84ZJKST
-         9KZZm+i6JXsh/wayCaLT4UHIomYR6EAR/OjGGH4xU+vhEXMTO8mdPccV/VU3Mz7I5kZj
-         Dd8AhLgLk2nXVhld5aae0/Cz7e6GaX8LmP6ahI/Oi6OOpiSzKVXnOwtMmPyyUeKF7gFK
-         89m6vyHYgmoox/PqQg04IJfv0f2H+cmZiDZHMvtcbpYavqlTnOE/aN9aE56yVCDTUqjp
-         Ci7SJ+z2lXS6x7/j7CDa/QdWSgaVlW61aIC+QN8Y+d6yVbCNZeSMadJF6udxe/HV2tw3
-         4JPQ==
+        bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
+        b=K69lcbuhUhyN9WeBcVv228R7O+44h2NZ46+lapF+tNEP0HJAKmz3Oi/rr/Y25NjeKU
+         EvoIE2LAPFSzyTNL4wW+TAjnW+jT/tgu/H9uuLw5SeXF1kQfEFP0JTSm+K6L0vF8ZyWB
+         2lWpCK+Lo20izLCm+o9WO/rFS6+/5KeT1qaGEvPAFI627PGURIJoL4Ji/WjTfSRPYyrm
+         zRVTqbM7VbqpMsGMP82sWBoJcPSaiVy0lpPJcMHgm6qASKz3SYBis+yDlbuT6KTlRSNe
+         HSl/kVKhno3oEsDFAEXvDMrxSXMiTD4QmV6wyPJysNnUpJKo9tgTMPNyQR4JhzaTIrX6
+         JSaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030488; x=1796635288;
+        d=1e100.net; s=20260707; t=1796030596; x=1796635396;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PIL2BT/MQ2zhbdWocdZ8/fa4YasptX4VTZVlOio8juA=;
-        b=zrURzyJag2nzJXmI64mkpS64sp5sxRjKciLtlEzpxvijBjJJECWnm51CyRMsZykBL8
-         Cjte8MVY4xhzJZSWpySHIXgw4MNViBmCnTmCZrNNbxLYOv9eoHbhScg6Wl9z9l+xrZMD
-         Thy9pJthdRQgAiUm05ebyx0RabRIn3gyI5zwPy1YtZR9qIoehq22SLhBeHurKcniupJL
-         JLt0tNYMqE4apT9KZvHXiYnvxmu+kXmySLZWrKgXYhk4qPto8HlnlHhdRoVKaScLud7e
-         +ytcYhMKtTnU9LLZ4VZ/CyN/M5RTlb4utivToXyG/bvlb3i18INWaP5NsCvWIaLdqoRD
-         ai9g==
-X-Forwarded-Encrypted: i=1; AL+hErHa2SdAWVasYWU3pPXeh5b/M6zRMxv0mbitaldysIVKi7lZhgwWewgaMq5i8orvlgeFeAGL53cktyA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IvbPGXy8/2jvWUMvPH3FurH4/xV5eNmhsvQIsF4feonnsJKXw
-	8ZfBYwySlXK6olWAtaDj8FIDJtLQiSm4OJ5ZXZ+yKKMdFzf7sgoHJurjfLUQisAKZJrSH6i4YI/
-	iqqzL7arUfh4/LtvbQbKRnnAE8j/JVJViu37neFU/b4rw/WW/dZWURDJY7CY+BK0=
-X-Gm-Gg: AZFdTZc464iVIogbibVScGU+xvpYvL9htYG7JbO2tuBps6xMdVSNMmi6IxFdQ5FFQ6U
-	LQ/fzQiPWc1W04e8D4Z8F9btBWpelMfMvM/cazEbfmQGs9apR2UtLWQtGw7V4WLzxtKHAlM+ZMW
-	R6WHhV84mstIrYQ+1Ri9hliJt8z1mzmhkc/ieV86ibm3oa+htumlVTsnXxKICi852qNCFjMwUNE
-	wXYdYtDuZpBpdlbBDiYzgwVB1rrb0Y/Ol9T8p/IRyjnBufSiQExdMLNhkss3oLDnNx6uqDx7HLi
-	GQFmv+Ff1iLwL8xzcpdHGG0bpMCmZiJDUnq9uxSRsAGbRuG7gubRR1OQrt8u68XnJtbKW5EtMcd
-	kOTdObDTFPHEnndzuUk8wlMtbvqAF7Ry1IxRCKojAlJVfG6UIDfa0H0ex7pFaaOWAsibF+yFe/q
-	GBQw==
-X-Received: by 2002:a05:6a00:14d6:b0:89e:71df:d6d5 with SMTP id d2e1a72fcca58-8c87bcbdc8emr30676738b3a.10.1796030487609;
-        Mon, 30 Nov 2026 01:21:27 -0800 (PST)
-X-Received: by 2002:a05:6a00:14d6:b0:89e:71df:d6d5 with SMTP id d2e1a72fcca58-8c87bcbdc8emr30676705b3a.10.1796030487061;
-        Mon, 30 Nov 2026 01:21:27 -0800 (PST)
+        bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
+        b=Z/soTBBw7Afc9nit+ozml4JHhk9YqNMnW93dhxopXtCcPBS7vt22/+8qHxV7uM2KGR
+         JO6kZPSrt0646t49e8sfPyjhnD5azxYB/HeuoO1eP0CcGZB5nVVW1GhWhn0l1uNIUDik
+         9MnWjiYDLxfZVfri0VVbxwaCaIMQqF6IjRBIO59iBrQssjsLgoUFWw9wlTCO7CjGfy3r
+         uiopPGNzbeGJyLrAzbXGKGJLAf2iPh0H1Mr6AzixHDq2uzrQlXPZfLlx6g3IiRQLNqQM
+         oRkaeeSyYDIUk9cAFtX/4USxTG1P8Qu/hJpPoMwKnpo8CjywNcPkF3zSbJFxiYe+NNRp
+         xVYA==
+X-Forwarded-Encrypted: i=1; AL+hErF00rc/K0jeLULFuCZL2DQm+nDVSMVN9M1AsYpv5T4tWCP61BW0d/7rB48igGznwr0fGYOrWXSa/0g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2QMsKEUclIEqw7DsznU9hnEPh9oDUvw8Oko/jhCZEumP/aRlS
+	Dhyjpt8nBGHYFxoG3QDMZ5Kxm1wBzlJSvDlkK6kbjAq223blWac5A8oKyNn9rH/14RlBGzRKP4x
+	U/1FklOKhtob0ibaxE9aOqf4n6odjGDFHLmiX6e3KcsXT1EygS4poCSKRPFg0f4I=
+X-Gm-Gg: AZFdTZdVHGYsaSYkrlSFFESt3dqD8qc5tc6b12HzN9v0BGI3/4vSiCs4us7s/Qnn5Co
+	UIqUalFPJzQgyRC2TTmtJjjhK2R0puH3IIq2S6ubzNWAFlDvXkq507JZKUckwpX+ng+3bYKYWCX
+	2zLdDA3VTnmF797pMv9vPVozFexESjyoHgTdOdk6l6VK+6PnRAIQHgOPtxSoASP33h9MKTQYAmV
+	98cwiumV1NbatXeDB9GRneS8IIUaW8hzdNwSxBci5IEepTVIFL4cSY0dP3SCIOh3bgQKZtZK+Jm
+	nL43k7eLGq/APqiBmpZzQZrNy+t8AGe7IeBK2YNAexHlEXY92c7eEmA98ovA+PezB6eb6TlgWVl
+	nfuTbscXgq2kn9VczYDH/niZDwjZ+FY5VZDQjUxjgmHRZBBweYVGefiUnH5o6C31iGr/tHdi5Yl
+	fTKg==
+X-Received: by 2002:a17:902:ecca:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f04e5e0119mr289033315ad.55.1796030595501;
+        Mon, 30 Nov 2026 01:23:15 -0800 (PST)
+X-Received: by 2002:a17:902:ecca:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f04e5e0119mr289032735ad.55.1796030594795;
+        Mon, 30 Nov 2026 01:23:14 -0800 (PST)
 Received: from [10.219.56.59] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c228sm17192195b3a.10.2026.11.30.01.21.17
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm5091755ad.36.2026.11.30.01.23.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 01:21:26 -0800 (PST)
-Message-ID: <99ca06cc-7f3c-4791-91c7-3ac6105864e4@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:51:16 +0530
+        Mon, 30 Nov 2026 01:23:14 -0800 (PST)
+Message-ID: <3dd8cd8f-47de-4fcc-a1a6-fdb6f6c8df7a@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:53:03 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,8 +117,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 13/25] accel/qda: Add the invocation ioctl and teardown
- on unplug
+Subject: Re: [PATCH v4 06/25] accel/qda: Add buffer allocation for the DSP
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
         Shuah Khan <skhan@linuxfoundation.org>,
         Randy Dunlap
@@ -144,298 +143,738 @@ Cc: lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
         Chenna Kesava Raju <quic_chennak@quicinc.com>,
         Ekansh Gupta <ekangupt@qti.qualcomm.com>
 References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
- <20261102-v4-v4-13-88f2f24a5f0b@qti.qualcomm.com>
+ <20261102-v4-v4-6-88f2f24a5f0b@qti.qualcomm.com>
 Content-Language: en-US
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-In-Reply-To: <20261102-v4-v4-13-88f2f24a5f0b@qti.qualcomm.com>
+In-Reply-To: <20261102-v4-v4-6-88f2f24a5f0b@qti.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: FWj66OajdYdVtTpJpVqVCKzZrFsHyEdl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX0E9vC4flOqzS
- uq/nkh+2McvUaMgZ4mShB45axXOaaIUM1BA0nRp8CJ9yUfP6k0BwoLBStIKGmUDqnRnAf3hRi2T
- dTFdlMQHDJ8FEXyeoL0ymBqKUEkByUM=
-X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d4018 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfXysTGa5+eU5Ig
+ 6klFR49N5csjkh1xvX5Yy0i8jWh8Bicrgt4HJ5P/K/n59X6L8SB7C5SXCG8BmTvUEfXtK9zIs3u
+ //FSCeXFpwQTNrb4l8j2Z7x+5k2+jeY1nCaGFea5GoN8/HKttX+EPhOGHJUzXK6XR1/NY6sWT9e
+ vPYyIpsvyU3Jhi48SZSl2M4EIjwcgdViuwNbZWvL/yWJulQDdurJHWtO03C7NZXQoYMQBdrVTsK
+ EvRR1+2Uo3TfdlWlEye3ACPKJ8+LDylqwOeJOSlNtOB6fI7i0hDT+bktXyilxtJkT8yTfC9+NBg
+ uOGUyfHjRArWmpJscjLhEzSMyAvfVvnq3JL3NLv3wPfM3/+aGCPJsOJgPrLyLNTAAZ+YLMVSLsC
+ 99YMJfBotLpw9T6D3UC8pFb+PBaooGWJ102iP1JYY7M49CKnLqBmIgP3XKbaNJslOe2dACMDMUj
+ bnmGnD6TtMrYqi3YyEQ==
+X-Proofpoint-ORIG-GUID: CJ9cyVwUVoKmSsAo_bkTgRDlg0bKSI4w
+X-Proofpoint-GUID: CJ9cyVwUVoKmSsAo_bkTgRDlg0bKSI4w
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d4084 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=ilmPHFpW7W4Gngwq7DcA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX78oEqksbPuD+
- WAPSKFPcuo82QanvEqE2glhDvLSPmmuZWzpJLnZzdNx4P7o8SnQLgAeRzw1PtXAHDQ9AhmRA4Yt
- O+Q5zpr+7gS060sAiffqLmVAQIriSIqAf93BETw2CCB7SwPqXKs9llSMUS+ggcfb2x3+1qlLXpU
- 1iSB8k5e3R1QgiHfyziC1UsAoVkiQcPa72c7cwJjAaiGeRS0TWQFAeVOxtIlVuKenvBECHb9D9w
- KltPPTrwfH3Ypmhf1DT390qysPpiESDLMYJNKK7cCEtjxXCpax1M4hZD4jMDqQYJNEZZtDhN48X
- Hc343nPYdyG9tmh7hujJZuXX5if12sRvectP0irvasXy+Z4e+VfED8Nmrw9vTMk/3dhMeGr8DmP
- 4fUr258YSUBDBfYLlJFdy0uaJZeqbdwE8Vmo2JIVuXdOlpU5hOvaB6XM8kxEKk2s3bK2JTrpZ89
- yZAjqV7gI8GbQvJ8KnQ==
-X-Proofpoint-GUID: FWj66OajdYdVtTpJpVqVCKzZrFsHyEdl
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=BpaaVolPKobEZ3kbk74A:9 a=GUof7lxTmRZPXoVE:21
+ a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX5y1zwt7pkzxJ
+ CRP28Wqp1HSr/LVVYg2bMZVCPBq4VIaQfGFKctYK97DMRCfjxgFVCB20YbR9wsY5jsEo1B7gR/u
+ Tp5K+R5jWYydtCQy4ffRStFe1gR5FDk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2611300037
 
 On 02-11-2026 03:51, Ekansh Gupta wrote:
-> Tie the invocation pieces together behind an ioctl: allocate an
-> invocation, take its arguments from user space, build the payload, send
-> it to the DSP, wait, and act on the answer.
+> Offloading work to the DSP means handing it buffers, and the DSP can
+> only reach memory mapped into one of its context banks. Allocate those
+> buffers as GEM objects so that user space gets the usual handle-based
+> lifetime and the usual mmap path, and so that buffers can later be
+> shared with other drivers through PRIME.
 > 
-> The wait is interruptible, so a DSP that never answers does not leave
-> the caller unkillable. An interrupted caller drops its own reference and
-> returns, but the invocation lives on, because the DSP still owns the
-> payload buffer and may write into it. It is freed once the DSP answers
-> or the transport goes away.
+> Buffers are allocated with dma_alloc_coherent() from the context bank
+> the session owns, which is assigned on the session's first allocation.
+> Coherent memory avoids explicit cache maintenance on every invocation,
+> at the cost of uncached CPU access.
 > 
-> When the remote processor goes away, invocations may be waiting for
-> answers that will never come. Those waiters are failed with -EPIPE
-> and woken so they can release the buffers they hold. The flush runs
-> after the device is unplugged, so the response handler is drained and
-> the flush is the only thing completing invocations.
+> The DSP does not take a context bank identifier alongside an address.
+> It derives the context bank from the upper bits of the address itself,
+> so the stream ID of the bank is folded into every address handed to it,
+> at a bit position that differs between SoCs. The DMA API must never see
+> those bits, so they are stripped again before each free and mmap. This
+> is also why the context bank devices are given a DMA mask covering only
+> the lower bits: the allocator must not hand back an address that would
+> overlap the stream ID field.
 > 
-> The flush drops the reference the send path took for the response. An
-> invocation that has not been sent yet, or whose response has already
-> been handled, does not hold that reference, so the flush can drop one
-> that is not its own. Both windows are narrow but open exactly when the
-> DSP crashes.
+> Add DRM_IOCTL_QDA_GEM_CREATE to allocate a buffer and
+> DRM_IOCTL_QDA_GEM_MMAP_OFFSET to find the offset to mmap() it at.
+> Nothing passes these buffers to the DSP yet; that comes with the
+> invocation path.
 > 
 > Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 > ---
->  drivers/accel/qda/qda_drv.c     |  1 +
->  drivers/accel/qda/qda_fastrpc.c | 67 +++++++++++++++++++++++++++++++++++++++++
->  drivers/accel/qda/qda_fastrpc.h |  2 ++
->  drivers/accel/qda/qda_ioctl.c   | 36 ++++++++++++++++++++++
->  drivers/accel/qda/qda_ioctl.h   |  1 +
->  drivers/accel/qda/qda_rpmsg.c   |  1 +
->  include/uapi/drm/qda_accel.h    |  3 ++
->  7 files changed, 111 insertions(+)
+>  drivers/accel/qda/Makefile             |   2 +
+>  drivers/accel/qda/qda_cb.c             |  14 ++++-
+>  drivers/accel/qda/qda_drv.c            |   4 +-
+>  drivers/accel/qda/qda_gem.c            | 108 +++++++++++++++++++++++++++++++++
+>  drivers/accel/qda/qda_gem.h            |  44 ++++++++++++++
+>  drivers/accel/qda/qda_ioctl.c          |  45 ++++++++++++++
+>  drivers/accel/qda/qda_ioctl.h          |   2 +
+>  drivers/accel/qda/qda_memory_dma.c     |  72 ++++++++++++++++++++++
+>  drivers/accel/qda/qda_memory_dma.h     |  20 ++++++
+>  drivers/accel/qda/qda_memory_manager.c |  37 +++++++++++
+>  drivers/accel/qda/qda_memory_manager.h |   8 +++
+>  drivers/accel/qda/qda_soc.c            |   2 +
+>  drivers/accel/qda/qda_soc.h            |  28 +++++++++
+>  include/uapi/drm/qda_accel.h           |  38 +++++++++++-
+>  14 files changed, 420 insertions(+), 4 deletions(-)
 > 
+> diff --git a/drivers/accel/qda/Makefile b/drivers/accel/qda/Makefile
+> index 402e7dbebbf0..2d3bcc3050eb 100644
+> --- a/drivers/accel/qda/Makefile
+> +++ b/drivers/accel/qda/Makefile
+> @@ -8,7 +8,9 @@ obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
+>  qda-y := \
+>  	qda_cb.o \
+>  	qda_drv.o \
+> +	qda_gem.o \
+>  	qda_ioctl.o \
+> +	qda_memory_dma.o \
+>  	qda_memory_manager.o \
+>  	qda_rpmsg.o \
+>  	qda_soc.o
+> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
+> index 6f1cff1133f9..033d1502282a 100644
+> --- a/drivers/accel/qda/qda_cb.c
+> +++ b/drivers/accel/qda/qda_cb.c
+> @@ -10,7 +10,7 @@
+>  #include "qda_memory_manager.h"
+>  #include "qda_soc.h"
+>  
+> -static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev)
+> +static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev, u32 sid)
+>  {
+>  	struct qda_iommu_device *iommu_dev;
+>  	int ret;
+> @@ -21,6 +21,7 @@ static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev)
+>  
+>  	iommu_dev->dev = cb_dev;
+>  	iommu_dev->qdev = qdev;
+> +	iommu_dev->sid = sid;
+>  
+>  	ret = qda_memory_manager_register_device(qdev->iommu_mgr, iommu_dev);
+>  	if (ret) {
+> @@ -50,8 +51,17 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
+>  	struct qda_cb_dev *entry;
+>  	struct platform_device *pdev;
+>  	u32 dma_bits;
+> +	u32 sid = 0;
+>  	int ret;
+>  
+> +	/*
+> +	 * The stream ID identifies the context bank to the DSP. A node without
+> +	 * one is accepted so that buffers can still be allocated from it, but
+> +	 * the DSP will then see every such bank as stream ID 0.
+> +	 */
+> +	if (of_property_read_u32(cb_node, "reg", &sid))
+> +		drm_info(&qdev->drm_dev, "No stream ID in %pOFn, using 0\n", cb_node);
+> +
+>  	pdev = of_platform_device_create(cb_node, NULL, qdev->dev);
+>  	if (!pdev) {
+>  		drm_err(&qdev->drm_dev, "Failed to create CB device for %pOFn\n", cb_node);
+> @@ -66,7 +76,7 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
+>  		goto err_destroy;
+>  	}
+>  
+> -	ret = qda_cb_setup_device(qdev, &pdev->dev);
+> +	ret = qda_cb_setup_device(qdev, &pdev->dev, sid);
+>  	if (ret)
+>  		goto err_destroy;
+>  
 > diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-> index 99bd37fca438..7d44342d3f67 100644
+> index e722135238f3..37019ff38ecb 100644
 > --- a/drivers/accel/qda/qda_drv.c
 > +++ b/drivers/accel/qda/qda_drv.c
-> @@ -110,6 +110,7 @@ static const struct drm_ioctl_desc qda_ioctls[] = {
+> @@ -58,10 +58,12 @@ DEFINE_DRM_ACCEL_FOPS(qda_accel_fops);
+>  
+>  static const struct drm_ioctl_desc qda_ioctls[] = {
 >  	DRM_IOCTL_DEF_DRV(QDA_QUERY, qda_ioctl_query, 0),
->  	DRM_IOCTL_DEF_DRV(QDA_GEM_CREATE, qda_ioctl_gem_create, 0),
->  	DRM_IOCTL_DEF_DRV(QDA_GEM_MMAP_OFFSET, qda_ioctl_gem_mmap_offset, 0),
-> +	DRM_IOCTL_DEF_DRV(QDA_REMOTE_INVOKE, qda_ioctl_invoke, 0),
+> +	DRM_IOCTL_DEF_DRV(QDA_GEM_CREATE, qda_ioctl_gem_create, 0),
+> +	DRM_IOCTL_DEF_DRV(QDA_GEM_MMAP_OFFSET, qda_ioctl_gem_mmap_offset, 0),
 >  };
 >  
 >  static const struct drm_driver qda_drm_driver = {
-> diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
-> index 2971f2f9461f..3a1959e2c53e 100644
-> --- a/drivers/accel/qda/qda_fastrpc.c
-> +++ b/drivers/accel/qda/qda_fastrpc.c
-> @@ -10,6 +10,7 @@
->  #include "qda_drv.h"
->  #include "qda_fastrpc.h"
->  #include "qda_gem.h"
-> +#include "qda_rpmsg.h"
->  
->  /*
->   * The caller owns the returned reference and must drop it with
-> @@ -484,6 +485,72 @@ int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *
->  	return 0;
->  }
->  
-> +/**
-> + * qda_fastrpc_flush_pending() - Fail every invocation still in flight
-> + * @qdev: Device whose invocations should be failed
-> + *
-> + * The DSP has gone away and will never answer, so stand in for the response
-> + * handler: wake each waiter with an error and drop the reference the send
-> + * path took for that handler. Each waiter then tears its invocation down,
-> + * releasing the buffers it holds.
-> + *
-> + * Must run after drm_dev_unplug() has drained the response handler, so this
-> + * is the only path completing an invocation.
-> + */
-> +void qda_fastrpc_flush_pending(struct qda_dev *qdev)
-> +{
-> +	struct qda_fastrpc_invoke_ctx *ctx;
-> +	unsigned long idx;
+> -	.driver_features = DRIVER_COMPUTE_ACCEL,
+> +	.driver_features = DRIVER_GEM | DRIVER_COMPUTE_ACCEL,
+>  	.fops = &qda_accel_fops,
+>  	.open = qda_open,
+>  	.postclose = qda_postclose,
+> diff --git a/drivers/accel/qda/qda_gem.c b/drivers/accel/qda/qda_gem.c
+> new file mode 100644
+> index 000000000000..864bac914e48
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_gem.c
+> @@ -0,0 +1,108 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> +#include <linux/dma-mapping.h>
+> +#include <linux/slab.h>
+> +#include <drm/drm_gem.h>
+> +#include "qda_drv.h"
+> +#include "qda_gem.h"
+> +#include "qda_memory_dma.h"
+> +#include "qda_memory_manager.h"
 > +
-> +	xa_for_each(&qdev->ctx_xa, idx, ctx) {
-> +		ctx->retval = -EPIPE;
-> +		complete(&ctx->work);
-> +		kref_put(&ctx->refcount, qda_fastrpc_context_free);
-> +	}
+> +static void qda_gem_free_object(struct drm_gem_object *gem_obj)
+> +{
+> +	struct qda_gem_obj *qda_gem_obj = to_qda_gem_obj(gem_obj);
+> +
+> +	if (qda_gem_obj->virt)
+> +		qda_memory_manager_free(qda_gem_obj);
+> +
+> +	drm_gem_object_release(gem_obj);
+> +	kfree(qda_gem_obj);
 > +}
-Our internal security review flagged a lifetime problem with
-qda_fastrpc_flush_pending().
-
-qda_fastrpc_context_alloc() inserts the ctx into ctx_xa with refcount 1,
-owned by the caller, before any message is sent. The extra reference for
-the response handler is only taken later in qda_rpmsg_send_msg().
-qda_fastrpc_flush_pending() walks ctx_xa and does an unconditional
-kref_put() on every entry. If it runs while an invocation is still being
-prepared, after a failed send, or after qda_rpmsg_cb() has queued
-put_work, it drops a reference nobody took for it. That frees a ctx
-still in use by the ioctl (UAF) and underflows or double-puts later.
-
-xa_for_each() here, and xa_load() in qda_rpmsg_cb(), also use the ctx
-without a reference or lock, so a concurrent free is not excluded.
-
-The trigger is any rpmsg removal (DSP crash, SSR, remoteproc stop or
-unbind) racing an in-flight ioctl.
-
-I plan to fix this in v5.
-
 > +
-> +/**
-> + * qda_fastrpc_invoke_common() - Shared tail of a FastRPC invocation
-> + * @qdev: Device to invoke on
-> + * @ctx: Invocation whose arguments are already prepared
-> + *
-> + * Packs the invocation into a message, sends it, waits for the DSP, and acts
-> + * on the answer. Common to the accel UAPI and the legacy shim, once each has
-> + * prepared ctx->args and ctx->gem_objs by its own means.
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_invoke_ctx *ctx)
+> +static int qda_gem_mmap_obj(struct drm_gem_object *gem_obj, struct vm_area_struct *vma)
 > +{
-> +	struct qda_msg msg = {};
-> +	int err;
+> +	struct qda_gem_obj *qda_gem_obj = to_qda_gem_obj(gem_obj);
+> +	int ret;
 > +
-> +	err = qda_fastrpc_invoke_pack(ctx, &msg);
-> +	if (err)
-> +		return err;
+> +	/* The fake offset only identifies the object, it does not index into it */
+> +	vma->vm_pgoff = 0;
 > +
-> +	err = qda_rpmsg_send_msg(qdev, &msg);
-> +	if (err)
-> +		return err;
+> +	ret = qda_dma_mmap(qda_gem_obj, vma);
+> +	if (ret)
+> +		return ret;
 > +
-> +	err = qda_rpmsg_wait_for_rsp(ctx);
-> +	if (err)
-> +		return err;
-> +
-> +	/* Ensure the results written by the DSP are visible before reading */
-> +	dma_rmb();
-> +
-> +	err = ctx->retval;
-> +	if (err) {
-> +		drm_dbg_driver(&qdev->drm_dev, "DSP returned status %d\n", ctx->retval);
-> +		return err;
-> +	}
-> +
-> +	qda_fastrpc_cleanup_handlelist(ctx);
+> +	vm_flags_set(vma, VM_DONTEXPAND | VM_DONTDUMP);
 > +
 > +	return 0;
 > +}
 > +
->  /*
->   * INVOKE_DYNAMIC: the argument descriptors are supplied by user space, which
->   * is also responsible for having imported every buffer to a GEM handle.
-> diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
-> index 8440efc21b77..61f80c64e6d2 100644
-> --- a/drivers/accel/qda/qda_fastrpc.h
-> +++ b/drivers/accel/qda/qda_fastrpc.h
-> @@ -205,5 +205,7 @@ void qda_session_msg_buf_pool_destroy(struct qda_session *session);
->  int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
->  			     struct qda_session *session, void *argp);
->  int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *msg);
-> +int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_invoke_ctx *ctx);
-> +void qda_fastrpc_flush_pending(struct qda_dev *qdev);
->  
->  #endif /* __QDA_FASTRPC_H__ */
-> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-> index b11743ab791e..e9f4151e344a 100644
-> --- a/drivers/accel/qda/qda_ioctl.c
-> +++ b/drivers/accel/qda/qda_ioctl.c
-> @@ -6,6 +6,7 @@
->  #include <drm/drm_gem.h>
->  #include <drm/qda_accel.h>
->  #include "qda_drv.h"
-> +#include "qda_fastrpc.h"
->  #include "qda_gem.h"
->  #include "qda_ioctl.h"
->  
-> @@ -73,3 +74,38 @@ int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_fil
->  
->  	return drm_gem_dumb_map_offset(file_priv, dev, args->handle, &args->offset);
->  }
+> +static const struct drm_gem_object_funcs qda_gem_object_funcs = {
+> +	.free = qda_gem_free_object,
+> +	.mmap = qda_gem_mmap_obj,
+> +};
 > +
-> +static int qda_fastrpc_invoke(void *data, struct qda_session *session)
+> +/**
+> + * qda_gem_create_object() - Allocate a buffer the DSP can access
+> + * @drm_dev: DRM device
+> + * @iommu_mgr: Memory manager to allocate from
+> + * @size: Requested size in bytes
+> + * @session: Session the buffer belongs to
+> + *
+> + * Return: The new GEM object on success, ERR_PTR on failure
+> + */
+> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
+> +					     struct qda_memory_manager *iommu_mgr,
+> +					     size_t size, struct qda_session *session)
 > +{
-> +	struct qda_dev *qdev = session->qda_dev;
-> +	struct qda_fastrpc_invoke_ctx *ctx;
-> +	int err;
+> +	struct qda_gem_obj *qda_gem_obj;
+> +	size_t aligned_size;
+> +	int ret;
 > +
-> +	ctx = qda_fastrpc_context_alloc(qdev);
-> +	if (IS_ERR(ctx))
-> +		return PTR_ERR(ctx);
+> +	aligned_size = PAGE_ALIGN(size);
+> +	if (!aligned_size)
+> +		return ERR_PTR(-EINVAL);
 > +
-> +	err = qda_fastrpc_prepare_args(ctx, session, data);
-> +	if (err)
-> +		goto out_put;
+> +	qda_gem_obj = kzalloc_obj(*qda_gem_obj);
+> +	if (!qda_gem_obj)
+> +		return ERR_PTR(-ENOMEM);
 > +
-> +	err = qda_fastrpc_invoke_common(qdev, ctx);
+> +	ret = drm_gem_object_init(drm_dev, &qda_gem_obj->base, aligned_size);
+> +	if (ret) {
+> +		kfree(qda_gem_obj);
+> +		return ERR_PTR(ret);
+> +	}
 > +
-> +out_put:
-> +	kref_put(&ctx->refcount, qda_fastrpc_context_free);
+> +	qda_gem_obj->base.funcs = &qda_gem_object_funcs;
+> +	qda_gem_obj->size = aligned_size;
 > +
-> +	return err;
+> +	ret = qda_memory_manager_alloc(iommu_mgr, qda_gem_obj, session);
+> +	if (ret) {
+> +		drm_gem_object_release(&qda_gem_obj->base);
+> +		kfree(qda_gem_obj);
+> +		return ERR_PTR(ret);
+> +	}
+> +
+> +	return &qda_gem_obj->base;
 > +}
 > +
 > +/**
-> + * qda_ioctl_invoke() - Run a method on the DSP
+> + * qda_gem_create_handle() - Give user space a handle to a GEM object
+> + * @file_priv: DRM file to install the handle in
+> + * @gem_obj: Object to install
+> + * @handle: Returned handle
+> + *
+> + * Consumes the caller's reference on @gem_obj: the handle holds one of its
+> + * own, so on success the object stays alive until user space closes it, and
+> + * on failure it is destroyed here.
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_gem_create_handle(struct drm_file *file_priv, struct drm_gem_object *gem_obj, u32 *handle)
+> +{
+> +	int ret;
+> +
+> +	ret = drm_gem_handle_create(file_priv, gem_obj, handle);
+> +	drm_gem_object_put(gem_obj);
+> +
+> +	return ret;
+> +}
+> diff --git a/drivers/accel/qda/qda_gem.h b/drivers/accel/qda/qda_gem.h
+> new file mode 100644
+> index 000000000000..af3b9dfc7509
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_gem.h
+> @@ -0,0 +1,44 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +#ifndef __QDA_GEM_H__
+> +#define __QDA_GEM_H__
+> +
+> +#include <linux/dma-mapping.h>
+> +#include <drm/drm_device.h>
+> +#include <drm/drm_file.h>
+> +#include <drm/drm_gem.h>
+> +
+> +struct qda_iommu_device;
+> +struct qda_memory_manager;
+> +struct qda_session;
+> +
+> +/**
+> + * struct qda_gem_obj - A buffer the DSP can access
+> + */
+> +struct qda_gem_obj {
+> +	/** @base: DRM GEM object base; must be first member */
+> +	struct drm_gem_object base;
+> +	/** @iommu_dev: Context bank this buffer is mapped into */
+> +	struct qda_iommu_device *iommu_dev;
+> +	/** @virt: Kernel virtual address of the buffer */
+> +	void *virt;
+> +	/** @dma_addr: Address of the buffer as the DSP sees it */
+> +	dma_addr_t dma_addr;
+> +	/** @size: Size of the buffer in bytes */
+> +	size_t size;
+> +};
+> +
+> +/**
+> + * to_qda_gem_obj - Cast a drm_gem_object pointer to qda_gem_obj
+> + * @gem_obj: Pointer to the embedded drm_gem_object
+> + */
+> +#define to_qda_gem_obj(gem_obj) container_of(gem_obj, struct qda_gem_obj, base)
+> +
+> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
+> +					     struct qda_memory_manager *iommu_mgr,
+> +					     size_t size, struct qda_session *session);
+> +int qda_gem_create_handle(struct drm_file *file_priv, struct drm_gem_object *gem_obj, u32 *handle);
+> +
+> +#endif /* __QDA_GEM_H__ */
+> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
+> index 380c2526d9d2..b11743ab791e 100644
+> --- a/drivers/accel/qda/qda_ioctl.c
+> +++ b/drivers/accel/qda/qda_ioctl.c
+> @@ -3,8 +3,10 @@
+>  #include <linux/string.h>
+>  #include <drm/drm_device.h>
+>  #include <drm/drm_file.h>
+> +#include <drm/drm_gem.h>
+>  #include <drm/qda_accel.h>
+>  #include "qda_drv.h"
+> +#include "qda_gem.h"
+>  #include "qda_ioctl.h"
+>  
+>  /**
+> @@ -28,3 +30,46 @@ int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_pr
+>  		return -EINVAL;
+>  	}
+>  }
+> +
+> +/**
+> + * qda_ioctl_gem_create() - Allocate a buffer the DSP can access
 > + * @dev: DRM device structure
-> + * @data: User-space data (struct drm_qda_invoke_args)
+> + * @data: User-space data (struct drm_qda_gem_create)
 > + * @file_priv: DRM file private data
 > + *
 > + * Return: 0 on success, negative error code on failure
 > + */
-> +int qda_ioctl_invoke(struct drm_device *dev, void *data, struct drm_file *file_priv)
+> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv)
 > +{
-> +	return qda_fastrpc_invoke(data, file_priv->driver_priv);
+> +	struct qda_dev *qdev = qda_dev_from_drm(dev);
+> +	struct drm_qda_gem_create *args = data;
+> +	struct drm_gem_object *gem_obj;
+> +
+> +	if (args->pad)
+> +		return -EINVAL;
+> +
+> +	gem_obj = qda_gem_create_object(dev, qdev->iommu_mgr, args->size,
+> +					file_priv->driver_priv);
+> +	if (IS_ERR(gem_obj))
+> +		return PTR_ERR(gem_obj);
+> +
+> +	return qda_gem_create_handle(file_priv, gem_obj, &args->handle);
+> +}
+> +
+> +/**
+> + * qda_ioctl_gem_mmap_offset() - Get the mmap offset of a buffer
+> + * @dev: DRM device structure
+> + * @data: User-space data (struct drm_qda_gem_mmap_offset)
+> + * @file_priv: DRM file private data
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv)
+> +{
+> +	struct drm_qda_gem_mmap_offset *args = data;
+> +
+> +	if (args->pad)
+> +		return -EINVAL;
+> +
+> +	return drm_gem_dumb_map_offset(file_priv, dev, args->handle, &args->offset);
 > +}
 > diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
-> index d1cbbfb6d965..3bb9cfd98370 100644
+> index b8fd536a111f..d1cbbfb6d965 100644
 > --- a/drivers/accel/qda/qda_ioctl.h
 > +++ b/drivers/accel/qda/qda_ioctl.h
-> @@ -11,5 +11,6 @@
+> @@ -9,5 +9,7 @@
+>  #include "qda_drv.h"
+>  
 >  int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_priv);
->  int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv);
->  int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv);
-> +int qda_ioctl_invoke(struct drm_device *dev, void *data, struct drm_file *file_priv);
+> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv);
+> +int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv);
 >  
 >  #endif /* __QDA_IOCTL_H__ */
-> diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-> index 43b56ab3f012..7e58df3eb2e1 100644
-> --- a/drivers/accel/qda/qda_rpmsg.c
-> +++ b/drivers/accel/qda/qda_rpmsg.c
-> @@ -160,6 +160,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
->  	 */
->  	drm_dev_unplug(&qdev->drm_dev);
->  	qdev->rpdev = NULL;
-> +	qda_fastrpc_flush_pending(qdev);
->  	qda_cb_unpopulate(qdev);
->  	qda_deinit_device(qdev);
+> diff --git a/drivers/accel/qda/qda_memory_dma.c b/drivers/accel/qda/qda_memory_dma.c
+> new file mode 100644
+> index 000000000000..0f4715a55b9d
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_memory_dma.c
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> +#include <linux/dma-mapping.h>
+> +#include "qda_drv.h"
+> +#include "qda_gem.h"
+> +#include "qda_memory_dma.h"
+> +#include "qda_memory_manager.h"
+> +#include "qda_soc.h"
+> +
+> +/*
+> + * The DSP identifies the context bank a buffer belongs to from the upper bits
+> + * of its address, so the stream ID is folded into every address handed to it.
+> + * The DMA API only ever sees the plain address, which is why the context bank
+> + * devices are created with a mask that covers just those lower bits.
+> + */
+> +static dma_addr_t qda_gem_dma_addr(struct qda_gem_obj *gem_obj)
+> +{
+> +	return qda_soc_dma_addr(gem_obj->iommu_dev->qdev->soc_data, gem_obj->dma_addr);
+> +}
+> +
+> +/**
+> + * qda_dma_alloc() - Allocate a buffer from a context bank
+> + * @iommu_dev: Context bank to allocate from
+> + * @gem_obj: GEM object to back with the allocation
+> + * @size: Size to allocate in bytes
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
+> +		  struct qda_gem_obj *gem_obj, size_t size)
+> +{
+> +	dma_addr_t dma_addr;
+> +	void *virt;
+> +
+> +	virt = dma_alloc_coherent(iommu_dev->dev, size, &dma_addr, GFP_KERNEL);
+> +	if (!virt)
+> +		return -ENOMEM;
+> +
+> +	gem_obj->virt = virt;
+> +	gem_obj->dma_addr = dma_addr +
+> +			    qda_soc_sid_offset(iommu_dev->qdev->soc_data, iommu_dev->sid);
+> +	gem_obj->iommu_dev = iommu_dev;
+> +
+> +	return 0;
+> +}
+
+Our security review flagged that gem_obj->iommu_dev, which
+qda_dma_alloc() stores here, has no lifetime link to either the
+qda_iommu_device or its dev.
+
+1. iommu_dev->dev is the platform device created in patch 3. On rpmsg
+removal, qda_cb_unpopulate() calls of_platform_device_destroy() and
+frees it, while iommu_dev stays alive for any open session. A later
+close of the file runs qda_session_release() and drm_gem_object_put() on
+the pooled buffers, then qda_dma_free(). That passes the freed
+iommu_dev->dev to dma_free_coherent().
+2. If the session is released first, qda_memory_manager_release_device()
+drops the last reference and frees iommu_dev, but a GEM object (for
+example one exported as a DMA-BUF whose fd outlives the file) still
+holds a dangling gem_obj->iommu_dev. Closing that fd then dereferences
+freed memory in qda_dma_free(). The same problem applies to
+qda_dma_mmap() and qda_dma_get_sgtable().
+
+> +
+> +/**
+> + * qda_dma_free() - Release a buffer back to its context bank
+> + * @gem_obj: GEM object to free
+> + */
+> +void qda_dma_free(struct qda_gem_obj *gem_obj)
+> +{
+> +	dma_free_coherent(gem_obj->iommu_dev->dev, gem_obj->size,
+> +			  gem_obj->virt, qda_gem_dma_addr(gem_obj));
+> +
+> +	gem_obj->virt = NULL;
+> +	gem_obj->dma_addr = 0;
+> +	gem_obj->iommu_dev = NULL;
+> +}
+> +
+> +/**
+> + * qda_dma_mmap() - Map a buffer into user space
+> + * @gem_obj: GEM object to map
+> + * @vma: Virtual memory area to map into
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_dma_mmap(struct qda_gem_obj *gem_obj, struct vm_area_struct *vma)
+> +{
+> +	return dma_mmap_coherent(gem_obj->iommu_dev->dev, vma, gem_obj->virt,
+> +				 qda_gem_dma_addr(gem_obj), gem_obj->size);
+> +}
+> diff --git a/drivers/accel/qda/qda_memory_dma.h b/drivers/accel/qda/qda_memory_dma.h
+> new file mode 100644
+> index 000000000000..f4d76b806df6
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_memory_dma.h
+> @@ -0,0 +1,20 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#ifndef __QDA_MEMORY_DMA_H__
+> +#define __QDA_MEMORY_DMA_H__
+> +
+> +#include <linux/mm_types.h>
+> +#include <linux/types.h>
+> +
+> +struct qda_gem_obj;
+> +struct qda_iommu_device;
+> +
+> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
+> +		  struct qda_gem_obj *gem_obj, size_t size);
+> +void qda_dma_free(struct qda_gem_obj *gem_obj);
+> +int qda_dma_mmap(struct qda_gem_obj *gem_obj, struct vm_area_struct *vma);
+> +
+> +#endif /* __QDA_MEMORY_DMA_H__ */
+> diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/qda_memory_manager.c
+> index 87e8d3485e81..ccab85c17203 100644
+> --- a/drivers/accel/qda/qda_memory_manager.c
+> +++ b/drivers/accel/qda/qda_memory_manager.c
+> @@ -5,6 +5,8 @@
+>  #include <linux/spinlock.h>
+>  #include <drm/drm_print.h>
+>  #include "qda_drv.h"
+> +#include "qda_gem.h"
+> +#include "qda_memory_dma.h"
+>  #include "qda_memory_manager.h"
+>  
+>  static void iommu_device_free(struct kref *ref)
+> @@ -86,6 +88,41 @@ void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev)
+>  	kref_put(&iommu_dev->ref, iommu_device_free);
 >  }
+>  
+> +/**
+> + * qda_memory_manager_alloc() - Allocate a buffer for a session
+> + * @mem_mgr: Memory manager of the device
+> + * @gem_obj: GEM object to back with the allocation
+> + * @session: Session the buffer belongs to
+> + *
+> + * Allocates from the context bank the session owns, assigning it one on its
+> + * first allocation.
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_memory_manager_alloc(struct qda_memory_manager *mem_mgr, struct qda_gem_obj *gem_obj,
+> +			     struct qda_session *session)
+> +{
+> +	int ret;
+> +
+> +	ret = qda_memory_manager_assign_device(mem_mgr, session);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return qda_dma_alloc(session->assigned_iommu_dev, gem_obj, gem_obj->size);
+> +}
+> +
+> +/**
+> + * qda_memory_manager_free() - Release a buffer
+> + * @gem_obj: GEM object to free
+> + *
+> + * The buffer remembers the context bank it was allocated from, so no
+> + * memory manager is needed here.
+> + */
+> +void qda_memory_manager_free(struct qda_gem_obj *gem_obj)
+> +{
+> +	qda_dma_free(gem_obj);
+> +}
+> +
+>  /**
+>   * qda_memory_manager_register_device() - Add a context bank to the registry
+>   * @mem_mgr: Memory manager of the device
+> diff --git a/drivers/accel/qda/qda_memory_manager.h b/drivers/accel/qda/qda_memory_manager.h
+> index 13354158674b..d2ca6682d58b 100644
+> --- a/drivers/accel/qda/qda_memory_manager.h
+> +++ b/drivers/accel/qda/qda_memory_manager.h
+> @@ -13,6 +13,7 @@
+>  #include <linux/types.h>
+>  
+>  struct qda_dev;
+> +struct qda_gem_obj;
+>  struct qda_session;
+>  
+>  /**
+> @@ -31,6 +32,8 @@ struct qda_iommu_device {
+>  	struct device *dev;
+>  	/** @qdev: Back-pointer to the parent QDA device */
+>  	struct qda_dev *qdev;
+> +	/** @sid: Stream ID the DSP identifies this context bank by */
+> +	u32 sid;
+>  	/** @assigned_session: Session owning this device, or NULL if free */
+>  	struct qda_session *assigned_session;
+>  	/** @ref: Reference count controlling when the object is freed */
+> @@ -66,4 +69,9 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
+>  				     struct qda_session *session);
+>  void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev);
+>  
+> +int qda_memory_manager_alloc(struct qda_memory_manager *mem_mgr,
+> +			     struct qda_gem_obj *gem_obj,
+> +			     struct qda_session *session);
+> +void qda_memory_manager_free(struct qda_gem_obj *gem_obj);
+> +
+>  #endif /* __QDA_MEMORY_MANAGER_H__ */
+> diff --git a/drivers/accel/qda/qda_soc.c b/drivers/accel/qda/qda_soc.c
+> index 323b620b8adb..fb316b74103d 100644
+> --- a/drivers/accel/qda/qda_soc.c
+> +++ b/drivers/accel/qda/qda_soc.c
+> @@ -5,11 +5,13 @@
+>  #include "qda_soc.h"
+>  
+>  const struct qda_soc_data kaanapali_soc_data = {
+> +	.sid_pos = 56,
+>  	.dma_addr_bits_cdsp = 34,
+>  	.dma_addr_bits_default = 32,
+>  };
+>  
+>  const struct qda_soc_data default_soc_data = {
+> +	.sid_pos = 32,
+>  	.dma_addr_bits_cdsp = 32,
+>  	.dma_addr_bits_default = 32,
+>  };
+> diff --git a/drivers/accel/qda/qda_soc.h b/drivers/accel/qda/qda_soc.h
+> index b052964f11ae..fb5b786d0928 100644
+> --- a/drivers/accel/qda/qda_soc.h
+> +++ b/drivers/accel/qda/qda_soc.h
+> @@ -6,6 +6,8 @@
+>  #ifndef __QDA_SOC_H__
+>  #define __QDA_SOC_H__
+>  
+> +#include <linux/bits.h>
+> +#include <linux/dma-mapping.h>
+>  #include <linux/types.h>
+>  
+>  struct qda_dev;
+> @@ -16,6 +18,8 @@ struct qda_dev;
+>   * Selected by OF match on the fastrpc node; see qda_rpmsg.c.
+>   */
+>  struct qda_soc_data {
+> +	/** @sid_pos: Bit position of the stream ID in DSP-visible addresses */
+> +	u32 sid_pos;
+>  	/** @dma_addr_bits_cdsp: DMA address width of CDSP context banks */
+>  	u32 dma_addr_bits_cdsp;
+>  	/** @dma_addr_bits_default: DMA address width of all other context banks */
+> @@ -27,4 +31,28 @@ extern const struct qda_soc_data default_soc_data;
+>  
+>  u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev);
+>  
+> +/**
+> + * qda_soc_sid_offset() - Stream ID bits to fold into a DSP-visible address
+> + * @soc_data: SoC parameters of the device
+> + * @sid: Stream ID of the context bank
+> + *
+> + * Return: @sid shifted to its SoC-specific position
+> + */
+> +static inline u64 qda_soc_sid_offset(const struct qda_soc_data *soc_data, u32 sid)
+> +{
+> +	return (u64)sid << soc_data->sid_pos;
+> +}
+> +
+> +/**
+> + * qda_soc_dma_addr() - Recover the DMA API address from a DSP-visible address
+> + * @soc_data: SoC parameters of the device
+> + * @iova: Address with the stream ID folded in
+> + *
+> + * Return: @iova with the stream ID bits cleared
+> + */
+> +static inline dma_addr_t qda_soc_dma_addr(const struct qda_soc_data *soc_data, u64 iova)
+> +{
+> +	return iova & GENMASK_ULL(soc_data->sid_pos - 1, 0);
+> +}
+> +
+>  #endif /* __QDA_SOC_H__ */
 > diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-> index 6d81f0ef47b6..c21bc5b2446c 100644
+> index b9dc4787bd42..8e64480cdd82 100644
 > --- a/include/uapi/drm/qda_accel.h
 > +++ b/include/uapi/drm/qda_accel.h
-> @@ -15,6 +15,7 @@ extern "C" {
->  #define DRM_QDA_QUERY			0x00
->  #define DRM_QDA_GEM_CREATE		0x01
->  #define DRM_QDA_GEM_MMAP_OFFSET		0x02
-> +#define DRM_QDA_REMOTE_INVOKE		0x03
+> @@ -12,10 +12,16 @@
+>  extern "C" {
+>  #endif
+>  
+> -#define DRM_QDA_QUERY		0x00
+> +#define DRM_QDA_QUERY			0x00
+> +#define DRM_QDA_GEM_CREATE		0x01
+> +#define DRM_QDA_GEM_MMAP_OFFSET		0x02
 >  
 >  #define DRM_IOCTL_QDA_QUERY		DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_QUERY, \
 >  					 struct drm_qda_query)
-> @@ -22,6 +23,8 @@ extern "C" {
->  					 struct drm_qda_gem_create)
->  #define DRM_IOCTL_QDA_GEM_MMAP_OFFSET	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_MMAP_OFFSET, \
->  					 struct drm_qda_gem_mmap_offset)
-> +#define DRM_IOCTL_QDA_REMOTE_INVOKE	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_REMOTE_INVOKE, \
-> +					 struct drm_qda_invoke_args)
+> +#define DRM_IOCTL_QDA_GEM_CREATE	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_CREATE, \
+> +					 struct drm_qda_gem_create)
+> +#define DRM_IOCTL_QDA_GEM_MMAP_OFFSET	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_MMAP_OFFSET, \
+> +					 struct drm_qda_gem_mmap_offset)
 >  
 >  /* Query type definitions for drm_qda_query */
 >  #define QDA_QUERY_DSP_NAME		1
+> @@ -34,6 +40,36 @@ struct drm_qda_query {
+>  	__u8 dsp_name[16];
+>  };
+>  
+> +/**
+> + * struct drm_qda_gem_create - Buffer allocation parameters
+> + * @size: Size of the buffer to allocate in bytes (input)
+> + * @handle: Handle of the new buffer (output)
+> + * @pad: Must be zero
+> + *
+> + * Allocates a buffer the DSP can access and returns a handle to it. The
+> + * handle identifies the buffer in later ioctls, and the buffer is released
+> + * when the last handle to it is closed.
+> + */
+> +struct drm_qda_gem_create {
+> +	__u64 size;
+> +	__u32 handle;
+> +	__u32 pad;
+> +};
+> +
+> +/**
+> + * struct drm_qda_gem_mmap_offset - Buffer mmap offset query
+> + * @offset: Offset to pass to mmap() (output)
+> + * @handle: Handle of the buffer (input)
+> + * @pad: Must be zero
+> + *
+> + * Returns the offset at which a buffer can be mmap()ed on the accel node.
+> + */
+> +struct drm_qda_gem_mmap_offset {
+> +	__u64 offset;
+> +	__u32 handle;
+> +	__u32 pad;
+> +};
+> +
+>  #if defined(__cplusplus)
+>  }
+>  #endif
 > 
 
