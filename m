@@ -1,73 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033667;
-	b=r0BZclZim4l/jQGd3aTdve5RnxkOh++s1JUtNTLr+6E13wWifsikygxbV913BXzst8tY
-	 oE62qVHA9OVOiPHbhtG7GWjqA4jBk2onyMdgh2lqERXzRMGJJQ10NMnQf3x9Ra4Rn2uwA
-	 kdLiyQVILHCE+Dl32tJU1om5wO+aiDE0rHvh6aD79yZetF/s36X9VHPZvOmSE9oy05AIC
-	 X8OKZIL23KntxCEY2PpHyFCQpVfXktRiXo7VTE6gvu8LwZnNUtMg877CagP0RvPK0T/ze
-	 ejfB/zkleBiFq1nVj28UYk27maCP/YgPffdH1PxuDtx5jZcbOZe70TvjmaqG6GFWHng==
+	t=1796034743;
+	b=U4d0hkDQOVdgSB3HLWgeuit1daCj/p4GHZbBHCHB4/eiujdnml6T4G8sTT858de1o/CR
+	 PFIaPSBRjCMzHR3ETG49clBEpwIQmUDQ8n7vnStIBNZ0cw4/ANwtwUSwkXbwrrV3FjmHq
+	 OFeJkh0lMdJ4h4tEXSwL5uKgL9qtdaxBS7frrtor2MfuzdppFD9IPgOKiIgTDCv4GTFfY
+	 LVEpzbmt/BGjyNqVPqg8FTipQSKu1YCWP8c+FY55WHslcQ5A7QBS2C2v3UOnWcSpeiNUf
+	 WgOcWyV15+zh4wJvIqDVPKAZFQo/5cWq5tMc5KafaOk9aGoEOz+iK9SixsWf24M9uIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033667;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
-	b=g0UMhgUi9ZBLsJ12XiiOetPZ7vqMZGCHlR11NogKckSbUhLxUz8Xmeoq0LVS6+6Ppm9T
-	 L4Lc6DHslaOwBAEmYKySVRX+r0eNYwQqcNhx7GvZD1dKfYOaTGdRtYnVX6e+3pnRW5o3C
-	 Nq0ZGdGz+Uzda4VR9rNawp24r3PRvxfk+bIKqQBu1dYzc4GcJ9EugfxfH0Px4Wp+6+CYf
-	 5FiDTPOF8qFslbpeHW3UvdOU7k64wEOAjJZ6FD7vy7qKrajLrQbnMygDQMxfxmD80bo7x
-	 TlA3o0wEMpb/5Vdn4tFiQaXSAaDj+11N6P1tyd1STwwKxiQRpo0rKqP0orqXgejlUag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034743;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=Db0m+EJqI8KdExKdGFVVNTX7OcgHi2rGj4q2VO0kAvU=;
+	b=kcV6wI2okTc2BZ0lT+zifNj6A9a4h6Yxju7G1e8PvBpKq/LNMHKRH1UCfzO9+576K3fF
+	 9H4AygscrqGWF5FgCEnzcva8HlsXx3mz6onkfk7U+DmIQgpkjm1R+/9cKaAIetH0wfstf
+	 XYY0pS6/V7k+8Ef0s79IWVq+QbAHhH8yha43aeias4T+kLygi3nzgQJhwdhCZoUCfBJML
+	 E3gXUJ3ZiHBl0Et27N6Ihy+iU00iGK/Tnz2VBUtYxtXoJREc03h6wMRXOcDG8RAUaGCU0
+	 pLIbjWsufVHowAlV8VYUUstPDsQpRbTvoq/nf6vKdbfIgRZj0VLr6gviMmmQEVobcOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=EB0fbiLk;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1154606A327;
-	Mon, 30 Nov 2026 10:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9415C606A31C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 10:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9415C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191B61F00896;
-	Mon, 30 Nov 2026 10:14:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796033667;
-	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jLGO2vQZEcU6q1K9v0ULLSg6eRkfMkzaDDph+//Yiz8qdPrBA08Ryyp/MF5F0z+T0
-	 2Dk80OQk3RFFSBhmGkt6T8eCXjw6bLu7J3ffDeJric7rq7/Y211g0OcH7GmhHVVZTc
-	 dXRJJ+ieHdTOvrUhyuEbDAbdYitJmNe2r10imyj6wPokdEXHwExL1DyNo0Pq7TIMH4
-	 I8URcZaySlkBAiFgwEFk3Tw4+5+thUu7ACPFkBfZVtvGXtFasHXsSivLlPLcbdXgwa
-	 6iXSgXqsn9n9Ylb318JpVpaPygrQsBviF8v55r1KaoUQuJJcgdnLF2kkTNs2plLWmA
-	 MlNa+oAvzjW+w==
-Date: Mon, 30 Nov 2026 11:14:16 +0100
-From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org, 
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, samba-technical@lists.samba.org, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Anna Schumaker <anna@kernel.org>, 
-	Bharath SM <bharathsm@microsoft.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
-	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Heiko Carstens <hca@linux.ibm.com>, 
-	Jakub Kicinski <kuba@kernel.org>, James Bottomley <James.Bottomley@HansenPartnership.com>, 
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Marc Dionne <marc.dionne@auristor.com>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
-	Mimi Zohar <zohar@linux.ibm.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>, 
-	Paulo Alcantara <pc@manguebit.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Shyam Prasad N <sprasad@microsoft.com>, 
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>, 
-	Trond Myklebust <trondmy@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
- GC on key release
-Message-ID: <aw1Ma5ClhwzpuGep@solitude>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <20261129170543.2915157-12-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=EB0fbiLk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=Db0m+EJqI8KdExKdGFVVNTX7OcgHi2rGj4q2VO0kAvU=;
+	b=EB0fbiLkxfbVo2xXzqxhqOBIB/iGnqNM1+o90Bp06gcY3EEzADC9btvz0Yegad
+	g4hIMaFj2scjiBjvEq7UDprmGH5gQJ/OxpziMkvRob8eNTo7sJmNhTNRR01YpJTu
+	zEpiW76mynORg7tZ3cbAGcdyHxBzUK7ECpqyjLtnmWHEw=
+Received: from peter-desktop.. (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDX32yVUA1rfwe_Ew--.29068S3;
+	Mon, 30 Nov 2026 18:31:50 +0800 (CST)
+From: YikunWei <YikunWei@126.com>
+To: alexs@kernel.org
+Cc: si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	wy@wyuan.org,
+	linux-doc@vger.kernel.org,
+	Yikun Wei <YikunWei@126.com>
+Subject: [PATCH v3 1/4] docs/zh_CN: Add contribution maturity model translation
+Date: Mon, 30 Nov 2026 18:31:45 +0800
+Message-ID: <20261130103148.3774-2-YikunWei@126.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130103148.3774-1-YikunWei@126.com>
+References: <20261130103148.3774-1-YikunWei@126.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,9 +65,138 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129170543.2915157-12-jarkko@kernel.org>
+X-CM-TRANSID:_____wDX32yVUA1rfwe_Ew--.29068S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCFW3KF1xuF4DCw43Zw4fZrb_yoWrKrW3pF
+	Wq9FySga10qryrKrWxGFyxWF1fXa4rAF4kZFyxX3WaqF93Jrn7JrW3KF98K3s7WF4rAay8
+	XF4rGrZ8GrWxZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbYFAUUUUU=
+X-CM-SenderInfo: p1ln30xzhlqiyswou0bp/xtbBqBdXWWsNUJcumgAA3k
 
-Acked-by: Marek Beh�n <kabel@kernel.org>
+From: Yikun Wei <YikunWei@126.com>
+
+Translate .../process/contribution-maturity-model.rst into Chinese.
+
+Update the translation through commit 10a29eb658b3
+("Documentation/process: Add Linux Kernel Contribution Maturity Model")
+
+Signed-off-by: Yikun Wei <YikunWei@126.com>
+---
+ .../process/contribution-maturity-model.rst   | 83 +++++++++++++++++++
+ .../translations/zh_CN/process/index.rst      |  2 +-
+ 2 files changed, 84 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/translations/zh_CN/process/contribution-maturity-model.rst
+
+diff --git a/Documentation/translations/zh_CN/process/contribution-maturity-model.rst b/Documentation/translations/zh_CN/process/contribution-maturity-model.rst
+new file mode 100644
+index 000000000000..3bc410386006
+--- /dev/null
++++ b/Documentation/translations/zh_CN/process/contribution-maturity-model.rst
+@@ -0,0 +1,83 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. include:: ../disclaimer-zh_CN.rst
++
++:Original: Documentation/process/contribution-maturity-model.rst
++
++:翻译:
++
++ Yikun Wei <YikunWei@126.com>
++
++Linux 内核贡献成熟度模型
++========================
++
++背景
++====
++
++作为 2021 年 Linux 内核维护者峰会的一部分，与会者围绕内核维护者招募以及维护者
++接棒这一难题展开了 `讨论 <https://lwn.net/Articles/870581/>`_。讨论形成的一项
++共识是：作为 Linux 内核社区一员的各家公司，应当允许工程师把担任维护者纳入本职
++工作，使其得以成长为受人尊重的领导者，并最终成为内核维护者。为了维系一条稳固的
++人才梯队，应当允许并鼓励开发者承担上游贡献，例如审阅他人的补丁、重构内核基础设施
++以及编写文档。
++
++为此，Linux 基金会技术顾问委员会（TAB）提出了本《Linux 内核贡献成熟度模型》。
++这些针对上游社区参与的共同期望，旨在提升个体开发者的影响力、加强组织间的协作，
++并改善 Linux 内核生态的整体健康度。
++
++TAB 敦促各组织持续评估自身的开源成熟度模型，并承诺做出改进以与该模型对齐。为使
++评估真正见效，评估应吸纳来自组织各层面的反馈，包括管理层以及各个资历层级的开发者。
++本着开源的精神，我们鼓励各组织公开其评估结果以及改善上游社区参与度的计划。
++
++第 0 级
++=======
++
++* 不允许软件工程师向 Linux 内核贡献补丁。
++
++第 1 级
++=======
++
++* 允许软件工程师向 Linux 内核贡献补丁，无论是作为本职工作的一部分，还是利用
++  个人时间。
++
++第 2 级
++=======
++
++* 期望软件工程师将向上游 Linux 内核贡献作为本职工作的一部分。
++* 支持软件工程师将参加 Linux 相关的会议纳入工作范畴。
++* 在晋升与绩效评估中，将考量软件工程师的上游代码贡献。
++
++第 3 级
++=======
++
++* 期望软件工程师将审阅补丁（包括由其他公司工程师撰写的补丁）作为本职工作的
++  一部分。
++* 向 Linux 相关会议或学术会议（例如由 Linux 基金会、Usenix、ACM 等组织的会议）
++  提交演讲或论文，被视为工程师工作的一部分。
++* 在晋升与绩效评估中，将考量软件工程师的社区贡献。
++* 组织应定期汇报其开源贡献的度量指标，并对这些指标长期跟踪。这些指标可以仅限
++  组织内部发布，也可由组织自行决定部分或全部对外公开。强烈建议纳入的度量指标
++  包括：
++
++  * 团队或组织的上游内核贡献数量（例如，向某位经理、总监或副总裁汇报的所有人员）。
++  * 组织内做出过上游贡献的内核开发者，占组织内核开发者总数的比例。
++  * 组织服务器和/或产品中所用内核，与内部内核所基于的上游内核发布日期之间的
++    时间间隔。
++  * 内部内核中存在的树外（out-of-tree）提交数量。
++
++第 4 级
++=======
++
++* 鼓励软件工程师将一部分工作时间投入到“上游工作”中。此处“上游工作”指：审阅补丁、
++  担任程序委员会委员、改进核心项目基础设施（如编写或维护测试）、削减上游技术债务、
++  编写文档等。
++* 支持软件工程师协助组织 Linux 相关的会议。
++* 组织将在正式的绩效评估中，考量社区成员的反馈。
++
++第 5 级
++=======
++
++* 将上游内核开发视为一个正式的工作岗位，工程师至少要将三分之一的时间用于上游
++  工作。
++* 组织将主动征求社区成员的反馈，并将其作为正式绩效评估的一项考量因素。
++* 组织将在内部定期汇报：上游工作与直接追求业务目标的工作之间的时间比例。
+diff --git a/Documentation/translations/zh_CN/process/index.rst b/Documentation/translations/zh_CN/process/index.rst
+index 3a36ca7d9333..4fbc2c4eb605 100644
+--- a/Documentation/translations/zh_CN/process/index.rst
++++ b/Documentation/translations/zh_CN/process/index.rst
+@@ -66,6 +66,7 @@ TODOLIST:
+    stable-kernel-rules
+    submit-checklist
+    researcher-guidelines
++   contribution-maturity-model
+ 
+ TODOLIST:
+ 
+@@ -73,7 +74,6 @@ TODOLIST:
+ * kernel-docs
+ * deprecated
+ * maintainers
+-* contribution-maturity-model
+ 
+ 
+ 这些是一些总体性技术指南，由于不大好分类而放在这里：
+-- 
+2.43.0
+
