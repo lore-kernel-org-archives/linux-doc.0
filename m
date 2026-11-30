@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048435;
-	b=raP4GNPKcCgGxIai4vsAdzJs34axzcK/fK/l9Q9TeOVOvc5W110U/SGPjDO36fVZ5Xvv
-	 YWIA3zhbRkQzvPpn9nQyu/cAuaF76xT1Pw3iHw6sjTtMJEsb/EQfXrWWe798onq2NkChl
-	 Ky0iS3pLy81r5+mjlKjBQWcpgR0rxIzCX8guKj1x5gSo5ndlNjbFfgDkEgNX8ZerLDgCo
-	 hu8dS22y2Giz7xnbFkVjiseIsGJm0F98GsLHcdXJj+MdLjtg8B0Clm19xUppQNfOpFHRj
-	 fsaywNU5EgRKk5N2GWTJoCK1klxzbZv9PbIn/yKxdBieJ2mNQpZP9yFGh8VGb3vz9wQ==
+	t=1796048681;
+	b=mG7yGoPjBVG+pAenALlJU/hoPECpUmPdKdI4jfzjbt2UWNM3yfdPRiEXZPr6jOagyaHM
+	 65V1Diyhh+5VVUt78o1odPQzTG0PE6HkX6EgOovbfqFEiJW/L2o1n+uMAxDbMo2mgbSWl
+	 BMu18u80lxJtp4rc8kyD4QySOhB3fCZhcZgBXIx223sM64d+bHbv8UQ2wfePXR+WNl0zV
+	 Wqm3vv6L1FJeWgP+QhO2o0cfHY/nYh5CwvMRnK8JFf5jZfJJr9YMoiBCHX8JobqmXS2jC
+	 dGK5ao+fRW36dFWkXhbJSPkP5A/r2BHUqgts3uFyWZ/A+cpsTJNWqemEkGx4MNEZbZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048435;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
-	b=4lLZBpv7yyy4Qj9ygDvIwVQ1aw9OqhRt+VHBA+vkJMi3jttjY90o5W7+B2mWXoAsqB4Y
-	 Ra06x1YwJvALIEHnNREljXbr0gvq3sxjJ2HSM7bILzn0RSnEZ3vEHEF8cNN5IgG5HAN6u
-	 49UDKuvju3UZaaUAXy5hYNUgEsszUYaavp/4J0pB6FWTshntPeguOHR3lyy7IsiTOxU5b
-	 T9zTx86IyKMa+V/9oYZDqBdTR/XJlojICOFsIYJYCGpGI9Odl8HdAR3PdnzQzX6/VQHla
-	 7Nr35tgLVWcSY3MpI3aeX/kQXJ+5tcNLMhu9zjkCq+K5m0MvweEguag52NNQXG5fSjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
+	b=gsIxJ9NTU8zm1evpoIwfxtSSgXtXLphF7lAxJFCJNH4GiL2BR3CRJAIS7mdpk7bt7dI0
+	 BPwHLwVkQrXZxKyMlVjNnXkamrxOLmONq8eeDY1fHXAum4F3TowrUf6uGlptNmIPHG0TI
+	 nsbwOV8K+dZ8TqTCVR3P2iVmrVPYDKfRYSfqSd+t9Ax9fOzOUCYiAvOTItV+6KOqhth40
+	 5tZ8mWI2SYrxzL/wNLkrRQ3PMgqH+JmWG56TD2U/x/d4fw2kxP156xMLfEqlUqZFQi4TE
+	 Z+lQ8DEWEWSdw/XeXiP+mnz9tUgo0bnxegrIAz6NhVVMrN/Bk3+SrcXaen8sZ7xAPzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C396Rhr2;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4997606A320;
-	Mon, 30 Nov 2026 14:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDC0606A32D
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FDC0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88821F0092A;
-	Mon, 30 Nov 2026 14:20:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048434;
-	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UvczYcgAwuMhr2jCVfAUgdaXaeCl3I9QWl2ovKokNd4YWrsJO9HeXpeMPY+ZepJNm
-	 zj8ZsdHQx2uZm8/KrqXAlgVPlNG+4oGhyWZ8Gz32Mv0CULnl9P/p3olh7AOChuNIyl
-	 0Tr4Z2Glf3SGzysmT3GrN+K9AUSrUN8bvdOngkFxk5OvO7OeZ9fuYwN6xqy2OupkFE
-	 fdVaA0nYzUztoxSkzqTZmWGJ5LigOrUYVyaVCElTf2HCW4sYzbTda1+C0P35fhdLau
-	 8rjPyCB14f4l8fBM6p73aKGR8HzwzgaJ4+pRArRIfswenH5uKFuIhntnOjq4WJ1DMW
-	 qTlUdnhds3APQ==
-Date: Mon, 30 Nov 2026 14:20:23 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
-	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw2EjGyP_g-VGVGf@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
- <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C396Rhr2
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a42b34e930so9344057f8f.2
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 06:24:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796048679; x=1796653479; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
+        b=C396Rhr2BkQe6RVrTkQSVPz0dT9o1YKJMDZctOJizvNwS/WoL/HYImnGzWiUfAzIxM
+         SK6mn4hXJHtmgKJISzEHAy3zZrUi1kxRSM7TdCLLD52OVFs/syA+nMJtH1a3CkSAsbgw
+         srkj9qut0JZ+XuMX+c1mWJciHnw+OdjUYp3jW94He1eDvXvHKPkubeneUqsGch+t8ZS/
+         1Oj4lD4+fSyCgdw8AAW0dapAHhJXLgbszbG7alQKXR8D0ibpW2OASCb/j5d3i0AY2hF8
+         dwNKzOx7BTE/bAnpjoQwHaiVbF1f5yDCi8G9r1UDEx4qPHJ6NcLbft6b3ijWocB2NEhn
+         w6Nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048679; x=1796653479;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
+        b=Wd2yZ9pd+7g1iHERxb1o3Jyw6LgzzbLhGARVeSZeV0YaYQeHOEGBtnAXvMKpUxZ2YK
+         vpCmep5RvPfO5xObWYuGFz1RiE825Mxdn1HrMBosRJQX/1CCadLkYwGR1G+2WB9hDG9k
+         0sIFdWkmW0LuUZ46AgHqu9fYTQPA+tEFSefFLwLFacyq/c3tki1EH748sHI1tGGEZ110
+         /pRGvBp48pR2yinzVNpuaA03MR9SYWnmNvxi4TgX4ai1DRoTKOHaoLLt/4zYGp8A553P
+         g/xMGwAShJ3surHaKXnkg/yZ9snRlO2E1/PsE7mjRRXkzGrVfNNDzSwOOBC29DHiQUPY
+         jX1g==
+X-Forwarded-Encrypted: i=1; AL+hErGwPvI+vZdfSGxGvPQ2X8VHM+AbtjXu73tSGDZeZf83CPpS+zl4caiMylXPm4cAtLrQx2EMWFWT7ZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6PkY520ap7dn01nKxrUwpvgSGEHKXEITZ4Y+Ng9StKT23krA4
+	l+2tpRuOj/WlA4TG56lPg4pSF5Pf0rsS3OVWRKrfpcJn0JD9ZyJ6p0Hl
+X-Gm-Gg: AZFdTZeexiqS2LsSFjpL6QEHzoG/8VOiFZ/tdmPanuE4ezgdTBc0sHJAYFNeIKVuvYe
+	xF/tdRm5GcZ9Ccuf8xsSkXaLaLMv6mgL9cS+h1g0HhhFOEyNqF7GnI/Ga25+GFT81InAnBMsN9H
+	gJFlsXVtYd86U/fFGOM8UkcyGH15jVZKeP5nD3rD8mw2zG8uDeNsgVmCH9+JuX+JTEIWgitMykM
+	/u5lEjFAq0+HdIuTRpV9q61vdEz8IVAjff1dQ6Jn3mdxoFWdBVZhkVo1v2N0XGqtSdNDuaQKAYa
+	ZZ5WQaqtuTps2BPtl4W1S790pYW6Etz2H0OMuGNfFUQSQYpKyUv/cOkXLjzDes8QoT5CEcB0dIc
+	lqbrvIVdSeE+fY62ZLgraF9koNS8kzCPUSeuDhB2oPHNCY7qxfb70c8V6nS0kZ4WH0aNa3LY3MX
+	Nj4Zr072NKH/llSW+AlQ6ptHq2CYOaeWEkxm1eGUe36jvO8d9F5b3DZSgWoFnRtiNeKjJMD05DI
+	REfPUbwk9WyInlWwy5BtFZGRN88Yqj+6uuKnBA2gn46MAq6E6DeBfmRciyuIVCiSsZKqY1j3U0p
+	O004c5C58w69LcCT5NC+a28UN3fI4/RinOLcsYtGiA==
+X-Received: by 2002:a05:6000:4704:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4abb5eabd6bmr66754209f8f.56.1796048679259;
+        Mon, 30 Nov 2026 06:24:39 -0800 (PST)
+Received: from localhost.localdomain ([104.28.180.169])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm62407055f8f.56.2026.11.30.06.24.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:24:38 -0800 (PST)
+From: Eli Gavril <eli.gavril@gmail.com>
+To: Dipen Patel <dipenp@nvidia.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Kent Gibson <warthog618@gmail.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	timestamp@lists.linux.dev,
+	linux-gpio@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org
+Subject: [PATCH 0/3] hte, gpio: HTE timestamps in CLOCK_REALTIME on NVIDIA Tegra
+Date: Mon, 30 Nov 2026 16:24:32 +0200
+Message-ID: <20261130142435.1292201-1-eli.gavril@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,117 +105,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 12:44:28PM -0800, Andrew Morton wrote:
-> On Fri, 27 Nov 2026 19:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > Coda file systems stack differently from other stacked file systems.
-> >
-> > On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
-> > the Coda file's f_mapping for the mapping of the container file. This
-> > causes two problems.
-> >
-> > Firstly, the container file may not remain pinned, at which point this may
-> > result in a dangling reference in coda_file->f_mapping, and so a
-> > use-after-free in mmap() or lseek().
-> >
-> > This can happen when you open the same inode across two files, mmap()'ing
-> > in one, which assigns the i_mapping, and open()'ing another, which assigns
-> > that i_mapping to the file's f_mapping, if the cache manager gave the two
-> > files different containers. Each file pins only its own container.
->
-> Yeah, I hit this while getting
-> tools/testing/selftests/mm/memory-failure.c to work on all Linux
-> filesystems.
->
-> > --- a/fs/coda/file.c
-> > +++ b/fs/coda/file.c
-> > @@ -182,7 +182,6 @@ coda_file_mmap(struct file *coda_file, struct vm_area_struct *vma)
-> >
-> >  	cii = ITOC(coda_inode);
-> >  	spin_lock(&cii->c_lock);
-> > -	coda_file->f_mapping = host_file->f_mapping;
-> >  	if (coda_inode->i_mapping == &coda_inode->i_data)
-> >  		coda_inode->i_mapping = host_inode->i_mapping;
-> >
->
-> I had this change.
->
-> > @@ -248,6 +247,19 @@ int coda_open(struct inode *coda_inode, struct file *coda_file)
-> >
-> >  	host_file->f_flags |= coda_file->f_flags & (O_APPEND | O_SYNC);
-> >
-> > +	/*
-> > +	 * On mmap coda_inode->i_mapping is updated to point at the mapping of
-> > +	 * the mmap()'d file's container, and do_dentry_open() propagates that
-> > +	 * to coda_file->f_mapping.
-> > +	 *
-> > +	 * However coda_file's container may differ, in which case the lifetime
-> > +	 * of that mapping may not match that of coda_file.
-> > +	 *
-> > +	 * To avoid a dangling pointer, reassign the mapping to the canonical
-> > +	 * one.
-> > +	 */
-> > +	coda_file->f_mapping = &coda_inode->i_data;
-> > +
-> >  	cfi->cfi_magic = CODA_MAGIC;
-> >  	cfi->cfi_mapcount = 0;
-> >  	cfi->cfi_container = host_file;
->
-> But not this one.
->
-> Is it truly needed, or is it a future-safe defensive thing?
+HTE supports the NVIDIA Tegra Generic Timestamping Engine (GTE), but
+only in the GTE's own counter time, not in CLOCK_REALTIME, so it cannot
+be used as is to timestamp a GNSS PPS. NVIDIA instead uses its
+out-of-tree nvpps driver [1], which reads the GTE through HTE but
+reports through its own character device rather than the GPIO API. This
+series adds CLOCK_REALTIME timestamps to HTE and the GPIO API.
 
-It's absolutely needed, yes. mmap does:
+Patch 1 adds a CLOCK_REALTIME-correlated time to struct hte_ts_data,
+patch 2 fills it in the Tegra194 GTE driver, and patch 3 returns it when
+user space requests HTE and REALTIME together, which is rejected today.
+If a separate flag is preferred over combining the two, I can change it.
 
-  	if (coda_inode->i_mapping == &coda_inode->i_data)
-  		coda_inode->i_mapping = host_inode->i_mapping;
+Tested on a Jetson Orin NX with a 1 Hz PPS for one hour, on 6.18 with
+this series and eba302268a01 ("timekeeping: Provide
+ktime_get_snapshot_id()"): no pulse was missed, and consecutive
+intervals differed by at most one 32 ns GTE tick in 91% of cases and by
+at most 96 ns overall. HTE alone, REALTIME alone and no clock flag
+behave as before, both there and with gpio-sim in QEMU.
 
-And do_dentry_open() does:
+The series was developed with an LLM coding assistant (Claude Code,
+model Claude Opus 5.5), which drafted the code and messages; I reviewed
+and tested all of it.
 
-	f->f_mapping = inode->i_mapping;
+[1] https://gitlab.com/nvidia/nv-tegra/linux-nv-oot/-/tree/jetson_39.2.2_GA/drivers/nvpps
 
-So removing the coda_file->f_mapping assignment there doesn't save you. It only
-addresses things at the point of mmap not open().
+Eli Gavril (3):
+  hte: add CLOCK_REALTIME-correlated timestamp to hte_ts_data
+  hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
+  gpiolib: cdev: report HTE timestamps in the CLOCK_REALTIME domain
 
-So you can still end up with a dangling pointer.
+ .../gpio/gpio-v2-get-line-ioctl.rst           |  3 ++-
+ drivers/gpio/gpiolib-cdev.c                   | 21 ++++++++-----------
+ drivers/hte/hte-tegra194.c                    | 12 ++++++++++-
+ include/linux/hte.h                           |  3 +++
+ include/uapi/linux/gpio.h                     |  4 +++-
+ 5 files changed, 28 insertions(+), 15 deletions(-)
 
-The fundamental issue here is that state with 1 lifetime (container
-mapping) is being tied to an inode with a separate lifetime.
 
-And there's nothing holding a reference or expressing the dependency, meaning
-you get a dangling pointer if the container manager does something insane.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
 
-(BTW I actually merged 2 AI patches into one for this fix, the original
-solutions were kinda horrible, this makes it into one cohesive change).
-
->
-> If the latter, Tested-by-me:.  If the former, Mostly-tested-by:me.
-> Either way, Acked-by:me.
-
-Thanks!
-
-To make David's life easier (I assume he's taking?):
-
-Acked-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-
->
->
-> It's always seemed a big wart that file->f_mapping even exists.  We
-> should get that via file->f_inode->i_mapping!  But you-know-what tells
-> me that "/dev/mem sets the opened file's f_mapping to the shared
-> I/O-memory mapping; /proc/bus/pci does the same.  Their f_inode still
-> identifies the device or proc entry" so sigh.
->
-
-Yeah anything that is changing state like that like this is very sketchy. And we
-definitely shouldn't have allowed it.
-
-Or an mmap hook with a pointer to key kernel state...
-
---
-Cheers, Lorenzo
