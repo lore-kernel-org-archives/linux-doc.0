@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013126;
-	b=hg0/6hBC7NXPTpVfas14TfqRslvWmxbmob9A7s650TnSYmBltqw2kbm7BWJEtfyzXwZZ
-	 a+fVL3SdpcWVPaoSxzK3RK5q8pV25ttwYwUTcx8knwlIUhUPCXIDxNKqoVyI3uFtHCBpk
-	 cLRJfI37wXbnmoCzkKhNvAsiDGrhkFPMmz3ougzqRz2QMvdDyfT3Mke89IXRXsh2sW/lr
-	 UQ4KaVr2g0k03bylxYky1z0D0/KnYuQ1o9LCjZmYquli+88fVOZcxQYkSM374HMn/YAJs
-	 etEpEKVjHGFwWJR0gHi7SP51bh2WIPQC12EV6NPeGf0ibkYF3GDLTh6OtYlk2qUF4VA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013126;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=cRK399AnUjErbtjyPNe7MR8V5llGRltkJkCr6xkPaNM=;
-	b=PX5B+6Ip4XfDY6QNYYg2cLwHN76qDxvAe0/5vq6QzvxH12kneztBmkOFRcSniLLey3M+
-	 SNDeqZVRbYzSSa7KAswyJzAWBqMLB7NCYh2d9E4E1i1NhLbLQXV80fuJI2gdNqz10GV6e
-	 zWg6Jyq6qhh9mtEyA3zJ2fse8nOjIkufds9Hq/iMD9Or/aHL7Ua0KNMNv9ZfZl80C9pRt
-	 tNERJ2Exnufm11BySN/Ndj8Z6wtL70A/E/Jhd/TVgLxVRr5ydbjOT3qY5qe4nWaMSJOEB
-	 HL0QbPY85K4cjiLqXCRPz+mPEYbYqmX86DDyZMljzVgPBRuULJBEaDTNFDYmF587R8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Rr92QJWA;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796014654;
+	b=eR5lW6RUtNHaZnAbc2rJV0L0nde1YCNaw3y9Db0CabpEgVIZAgmuZMcYWK7bGvjjpmMK
+	 AME19pz7u1bzZuHvaa2ryVgc6VUMX3+mx3bbi2ljvOzsrxUSJv5saBQDtwlI7untQWEpt
+	 R3tBcct1ttuas4OFnlgjU55QaAGuYBNgEgfBQ490FrrCFr9QkwBSFMCq27bavRBeTygwi
+	 DE5tK/2K+wSgD7D0P43eMMA0RstLVIOhf2ChVafUhFsOyVsy/LbRnVwW+L8Jzuc0G2LSx
+	 kGDzHgN5hAwFfMd5RP+TYgA5APsRrixd/ARo0HEbt49OFOlg4cxYVvu5lsraG4jDBnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
+	b=agoiW2nGuSgHoW3Um3cXaqm9OREjJ5g4vSl04CL8Gj9lhobBrdIlB41HC8jM4cIxkz05
+	 WgXRGawFeDc7sHodR4/2NLx/5m3Q4R4WG8fjVcE6aOL2t/nU/R7ZanddMmJ/wt4TADkCZ
+	 +U3zwRlVPZeeRwk00kTfsitTuiDW1Nc++v71KSG/uQkQGu2jSTspYuDgVk0nHzMbQwVMq
+	 sWpPtKmGlvXSA3LF4MHkI19i8FB/mAcPhpRK0SD7Ftf33WxSOlaHealrsqaaa2oJ4r7Bp
+	 yTXc77Nm/2tQo+vei/onRXk8fgCpenvr5T64Oj0D7dDujbaz+hR574h+TSvi8YqLKLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=gHozJM9X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2156606A31C
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2156606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4719A606A329
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4719A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Rr92QJWA
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id XlRExMxxJV16IXt3dxh1YK; Mon, 30 Nov 2026 04:32:05 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id Xt3cxZX8DuJrPXt3cxGwGD; Mon, 30 Nov 2026 04:32:05 +0000
-X-Authority-Analysis: v=2.4 cv=WLZ/XmsR c=1 sm=1 tr=0 ts=6b0cfc45
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=l0hiEBf7AAAA:8
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=iQ7CCqst5iZPApxGOY8A:9 a=QEXdDO2ut3YA:10
- a=ynCB8LqupOr-u-Kv-6Up:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=cRK399AnUjErbtjyPNe7MR8V5llGRltkJkCr6xkPaNM=; b=Rr92QJWAjV3k
-	cJmk39xlVfyTLy6k3NWluHg6eh1PpLGbVd1Y+ejIhK4cIoLoNqDvrt+dUue4JdleBS+0eYgaizytz
-	v3o9rNon6LlfftbMatrBupfMVFE55O+OOofYMMGuKn0isA34lLM3GmjsWgYXJ5iRVf++bYBLYo/hb
-	wJ5p35h3KzmZ8DMJ0jZtTtbdXK0bjmO+IUearDVyREFrYBP+UU7Kqxp0WEcbVcZexmp/GeIM6yxJr
-	rXaAvGQh52QjIkuLxS10C4rB311yo2hd2+fjQ+Csp+mGq3pnL/iJl9IM59sEI/wK5820xgB8ix2B/
-	CfsOYOzgDhVS275dp6ADCA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60116)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXt3Z-00000001dxh-1Xhw;
-	Mon, 30 Nov 2026 10:02:01 +0530
-Message-ID: <5f8a702d-34f5-4a92-aa1e-52d1be970ace@roeck-us.net>
-Date: Sun, 29 Nov 2026 20:31:58 -0800
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=gHozJM9X
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso4283404f8f.1
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 20:57:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796014652; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PW+oAco5QtjPBsAWleg/5ost7qEhHu9ncmb/vu76VshDsta89AQLWf+cTr5sXTb85S
+         F9+EPkTMhJD/2f6ph1Hm3H19D6PtkoUAdM4TMRpqQ1djvq6XfkMjFO92oCqAFVXqd7lP
+         HvCiBv8urTWeyS7FB0ZskRJ5mrYcD89G1JzjiLRzvUX2kwdYQa70GSY+2IbarIhTtvfJ
+         EWqqDNDwLO6kVb/w3fms6n2MWE4n87LzrvlM9JYWXT8gsy9EFLBfSwiNrBf3FYiFcN4j
+         z7PvMC16bZy4zToXKdcth/tzQ34+qsVlPRK50KQQTDbf+RQsZ0Ls2zcAZlMN2yaK7BJL
+         624g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
+        fh=ehy7qXX6AeZr0SRrnZZGn9JnFio5wX/oTWAvDcSYqFM=;
+        b=FTFFdo7SdzFkt3yT6jWAD7hr0RLS7pQN+5jBZXelZ2yVhQ3F3EOdvYoJn/U1pr6EjU
+         Y/6j2NYeCrd6wQSFpiXlvpOYK+KeTE+q5om0XAcJxujCUSaEy/FknpMHa2a7deYRL0DE
+         1K2wSHDIPlHkd5ncw+P/maYcTEx281Gv9zsH99RFVPU6fhFnxj+TPNO/0u9ibX2b/EDC
+         xqTiWH+/B7iwklmKeoCT5Wsv5Ei/GTkRrRlxpebGOf8qL7QeqmP7dycq53jty8kwQE4A
+         111XX+gGwX+j9UiDe7M5wwoIBnxpXEN32VS4yiiZ6lLMjPP75HcRK+4h2MDif/mhbV1g
+         iKUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796014652; x=1796619452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
+        b=gHozJM9XvTF4W+B5uFhT2KvXfTRK7oFClIH8ubUSypsYXM6l7EErd2pIo5boNGNX3N
+         mthHOWXYybyJyhn7PoVFhw2uv69YOtesC219I1ZdGyajUNjXjlDABInxoneXncFIy09e
+         +9jzyoYK9Bw1XNVFItmq0mY3xJT6+ewYPjdVe7kJSnL0BckRYTp09Am44YhhlRcL1U4g
+         +iJMb82rCK0kYjHj9rNPdare8E3vcBHI0115PSYd9DZBODPtXRK5d1I1LOkuhrLGIrKK
+         Tm17oq7mRnu8ehJUNIpaHVzEM6lwaJO7ZzPl13sKi4iFmLHbwsh3dNBqurfHX02EU6ru
+         jnlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014652; x=1796619452;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
+        b=BToPfjft6bQV2PAXI8PQoMD+P0IbjrSEXZPqF90N/TKScDAj9RqB6Nz4G9rqJ/4go2
+         vNDpD2keCXpm/G4nGONzffKnwc08runPLjp/WD0jqS+wnpREDRur3I/dJ4j69W4ckqY4
+         +gPxGSDHEoZKl4cjISPEEPfUHMqnX7DnIgXV4TzNS4Ta2dlaORrT3W2UEJTQ0yh3K7dZ
+         70WARDa1RNLy9cYf8r6dXTU52rSfbjyq1E82ErRYbtLcMvOEqa9/o1O43L6F/yLJHvUQ
+         0gG6WMSV206WlAVEYWtLqPaxr/01ctWG5ys5OzOpP4yRH9Bhu86HLX7/jvUyFGDFMOdm
+         jvTA==
+X-Forwarded-Encrypted: i=1; AL+hErHV7qF/gPjD0rp3UUgERRjDgV6/zGGlc7H9S4MOCrXp/8FwtOO41MgHqgL4uuVKpf7mWQkn9vbYwCY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99vm6SJbYgn5AgsJXMut9F874OLQEZrhIs31jh07ylN8ss/U+U
+	ah6W06Tot9fFSWAdaCYaH0Ro+wP+AVJfKOWpaCnb2kSMukUw50KIxajBKQOJoW7gJ2j5TNpKwEX
+	syHWXWHaN5CI1242jNss+GahCaa5LhuNAMjYXx42v3A==
+X-Gm-Gg: AZFdTZeOpQxLYeDHi4jab3e29rkkaNExvtahLndndMhhAeDeQFqs5bfcFSb/fbkKZtn
+	/KcvyocR12NmL6++1yr8vy8oR8GwF6xv4NK+qmZjHK0up75uDtpMMa7ZuKQGXykOMo+RdssAFN7
+	JpEpgFuluIJeRoJs54Tynk16m0iis5Pb6ZcsvX/Mgi8en3n3Mz+7af0vvSTI7EhCsJc7bO5zEI6
+	mDmWTdiAfja1/fzCKjw/AHEIe9IjpMBABI3WmqfzNb0v6unpj5hcUzz7p6mRQw56RCYxWFun1Fa
+	BTdkvxlzUdFFA/8ks9zOYxgLMxdNussZ+ZOLVLxEsNMx3qPVlPwBNAsqfcjcyhp6zGeOt+sT1qJ
+	VEe3uqtDboceGxGtMC7+VOmsRMZXCk/WfTAS8TyGE87o1R/gbtnNMCNcLyYtJSYPOSoySNAF/Yk
+	no85V7XoheYL1JkGjmcMiWWvq1bcDxB8ZzNoewQYDBs0m5mFm2k0/BoOu+
+X-Received: by 2002:a05:6000:2383:b0:492:aff5:da4d with SMTP id
+ ffacd0b85a97d-4aa545e244fmr86326747f8f.7.1796014652567; Sun, 29 Nov 2026
+ 20:57:32 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,405 +105,198 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek
- RTQ2886B
-To: cy_huang@richtek.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
- Sanman Pradhan <psanman@juniper.net>,
- Ashish Yadav <ashish.yadav@infineon.com>,
- Matti Vaittinen <mazziesaccount@gmail.com>, Colin Huang
- <u8813345@gmail.com>, Vincent Jardin <vjardin@free.fr>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>,
- Ziming Zhu <ziming.zhu@silergycorp.com>,
- Carlos Jones Jr <carlosjr.jones@analog.com>,
- Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
- Brian Chiang <chiang.brian@inventec.com>, oliver_tai@richtek.com,
- lucas_tsai@richtek.com, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1796005535.git.cy_huang@richtek.com>
- <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXt3Z-00000001dxh-1Xhw
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60116
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEpOzgfILQ0J+oORfkPxQYTtRv+Pd8vEBivm24Nv2hFa5HfqPwrYd+9+mkHJwvjg6Xiq11hjA0/pjaH20Lg8ztNMeDex158dZt3Bqjyxgx8GdF46IAEm
- E6elTzxpjgNYx2VwX4KYWlIIqv31aJb0e47B4Yv70qwguwudjak0yvXFGcyGHs+V9wrRhQ69jYavYDPsm4yLYVvN96DmO1Nq0Lry4YOmlKElnuilkNwtgLv7
+References: <20261126013724.2533363-1-tanchi25@mails.ucas.ac.cn>
+In-Reply-To: <20261126013724.2533363-1-tanchi25@mails.ucas.ac.cn>
+From: Anup Patel <anup@brainfault.org>
+Date: Mon, 30 Nov 2026 10:27:21 +0530
+X-Gm-Features: Aa3M54oIrBjCoEOJ-cFo7n5d8rciUVe-wcl8LjcBX5Byr3CKBw90d_8bUGeIIyo
+Message-ID: <CAAhSdy2L+ZSV8n77J7-XNbKSFbqbqbuh8f-cT=DWEe-K6P-21g@mail.gmail.com>
+Subject: Re: [PATCH v2] RISC-V: KVM: Account G-stage page table memory
+To: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org, 
+	mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/29/26 19:01, cy_huang@richtek.com wrote:
-> From: ChiYuan Huang <cy_huang@richtek.com>
-> 
-> Add a PMBus driver for the Richtek RTQ2886B single-output
-> synchronous buck regulator.
-> 
-> The RTQ2880B and RTQ2882B are register-compatible derivatives of
-> the RTQ2886B and are supported by the same driver.
-> 
-> Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+On Thu, Nov 26, 2026 at 7:07=E2=80=AFAM Tan Chi <tanchi25@mails.ucas.ac.cn>=
+ wrote:
+>
+> RISC-V KVM currently does not account G-stage page table memory
+> in NR_SECONDARY_PAGETABLE.
+>
+> Use kvm_account_pgtable_pages() to account for the allocation and
+> freeing of the root and lower-level page tables, including those
+> allocated when splitting huge page mappings.
+>
+> This makes G-stage page table memory usage visible through
+> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
+> memory.stat interface.
+>
+> Update the documentation accordingly.
+>
+> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
+> The observed G-stage page table memory usage was:
+>
+>   100 empty VMs:                         1600 KiB
+>   8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
+>   256 MiB mapped with 2 MiB pages:          36 KiB
+>   After enabling dirty logging:           548 KiB
+>
+> The accounting in /proc/meminfo, /proc/vmstat and cgroup
+> memory.stat matched the expected values and returned to zero
+> after destroying the VMs.
+>
+> This reimplements the work originally proposed by Yosry Ahmed
+> in 2022, adapted to the current G-stage MMU code.
+>
+> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@googl=
+e.com
+>
+> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+
+Please rebase this on latest riscv_kvm_queue and send v3
+
+Regards,
+Anup
+
 > ---
->   Documentation/hwmon/index.rst    |   1 +
->   Documentation/hwmon/rtq2886b.rst |  54 ++++++++++++++
->   MAINTAINERS                      |   8 +++
->   drivers/hwmon/pmbus/Kconfig      |  19 +++++
->   drivers/hwmon/pmbus/Makefile     |   1 +
->   drivers/hwmon/pmbus/rtq2886b.c   | 117 +++++++++++++++++++++++++++++++
->   6 files changed, 200 insertions(+)
->   create mode 100644 Documentation/hwmon/rtq2886b.rst
->   create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
-> 
-> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-> index 199ca79621e9..ca8f30a48695 100644
-> --- a/Documentation/hwmon/index.rst
-> +++ b/Documentation/hwmon/index.rst
-> @@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
->      q54sj108a2
->      qnap-mcu-hwmon
->      raspberrypi-hwmon
-> +   rtq2886b
->      sbrmi
->      sbtsi_temp
->      sch5627
-> diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
-> new file mode 100644
-> index 000000000000..91e65e346376
-> --- /dev/null
-> +++ b/Documentation/hwmon/rtq2886b.rst
-> @@ -0,0 +1,54 @@
-> +.. SPDX-License-Identifier: GPL-2.0-only
-> +
-> +====================================
-> +Kernel driver rtq2886b
-> +====================================
-> +
-> +Supported chips:
-> +  * Richtek RTQ2886B
-> +  * Richtek RTQ2882B
-> +  * Richtek RTQ2880B
-> +
-
-Are there only "B" variants ? No RTQ2886A or chips without trailing letter ?
-
-> +    Prefix: 'rtq2886b'
-> +
-> +    Addresses scanned: -
-> +
-> +Author: ChiYuan Huang <cy_huang@richtek.com>
-> +
-> +Description
-> +-----------
-> +
-> +The RTQ2886B is a single-output synchronous buck regulator with a PMBus
-> +interface. It exposes voltage, current, power, and temperature telemetry through
-> +the standard PMBus hwmon interface.
-> +
-> +The primary difference among the devices in this series is their maximum load
-> +current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
-> +currents of 20 A, 16 A, and 8 A, respectively.
-> +
-> +Sysfs entries
-> +-------------
-> +
-> +======================= =======================================================
-> +curr1_crit		Critical output current limit
-> +curr1_crit_alarm	Output current critical alarm
-> +curr1_input		Measured output current
-> +curr1_label		"iout1"
-> +
-> +in1_alarm		Input voltage alarm
-> +in1_input		Measured input voltage
-> +in1_label		"vin"
-> +
-> +in2_alarm		Output voltage alarm
-> +in2_input		Measured output voltage
-> +in2_label		"vout1"
-> +in2_rated_max           Maximum rated output voltage
-> +in2_rated_min           Minimum rated output voltage
-> +
-> +power1_input		Measured output power
-> +power1_label		"pout1"
-> +
-> +temp1_alarm             Temperature alarm
-> +temp1_input		Measured chip temperature
-> +======================= =======================================================
-> +
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 84cb98ef4c49..0bc9ee8c2b9d 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
->   F:	lib/rhashtable.c
->   F:	lib/test_rhashtable.c
->   
-> +RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
-> +M:	ChiYuan Huang <cy_huang@richtek.com>
-> +L:	linux-hwmon@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-> +F:	Documentation/hwmon/rtq2886b.rst
-> +F:	drivers/hwmon/pmbus/rtq2886b.c
-> +
->   RICOH R5C592 MEMORYSTICK DRIVER
->   M:	Maxim Levitsky <maximlevitsky@gmail.com>
->   S:	Maintained
-> diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-> index fd6641316454..876e389a7ec9 100644
-> --- a/drivers/hwmon/pmbus/Kconfig
-> +++ b/drivers/hwmon/pmbus/Kconfig
-> @@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
->   	  This driver can also be built as a module. If so, the module will
->   	  be called q54sj108a2.
->   
-> +config SENSORS_RTQ2886B
-> +	tristate "Richtek RTQ2886B"
-> +	help
-> +	  If you say yes here, you get hardware monitoring support for the
-> +	  Richtek RTQ2886B and compatible PMBus regulators.
-> +
-> +	  This driver can also be built as a module. If so, the module will
-> +	  be called rtq2886b.
-> +
-> +config SENSORS_RTQ2886B_REGULATOR
-> +	bool "Regulator support for Richtek RTQ2886B and compatible devices"
-> +	depends on SENSORS_RTQ2886B && REGULATOR
-> +	help
-> +	  If you say yes here, the driver registers a regulator device for
-> +	  the Richtek RTQ2886B through the PMBus regulator framework.
-> +
-> +	  This allows the regulator output to be controlled through the
-> +	  regulator subsystem.
-> +
->   config SENSORS_STEF48H28
->   	tristate "ST STEF48H28"
->   	help
-> diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
-> index b67ec382328e..88fbde32f212 100644
-> --- a/drivers/hwmon/pmbus/Makefile
-> +++ b/drivers/hwmon/pmbus/Makefile
-> @@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
->   obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
->   obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
->   obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
-> +obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
->   obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
->   obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
->   obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
-> diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
-> new file mode 100644
-> index 000000000000..f197cbac4d97
-> --- /dev/null
-> +++ b/drivers/hwmon/pmbus/rtq2886b.c
-> @@ -0,0 +1,117 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Hardware monitoring driver for Richtek RTQ2886B
-> + *
-> + * Copyright (C) 2026 Richtek Technology Corp.
-> + */
-> +
-> +#include <linux/errno.h>
-> +#include <linux/i2c.h>
-> +#include <linux/kernel.h>
-> +#include <linux/module.h>
-> +#include "pmbus.h"
-> +
-> +#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
-> +#define RTQ2886B_ONOFF_DEFAULT	0x1E
-> +#define RTQ2886B_N_VOLTS	65535
-> +#define RTQ2886B_STEP_UV	(1000000 / 1024)
-> +#define RICHTEK_MFR_ID		"RT"
-> +#define RICHTEK_MFR_ID_LEN	(sizeof(RICHTEK_MFR_ID) - 1)
-> +
-> +#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-> +static const struct regulator_desc rtq2886b_reg_desc[] = {
-> +	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
-> +};
-> +#endif
-> +
-> +static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
-> +{
-> +	switch (reg) {
-> +	case PMBUS_MFR_VOUT_MIN:
-> +		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
-> +	case PMBUS_MFR_VOUT_MAX:
-> +		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
-> +	default:
-> +		return -ENODATA;
-> +	}
-> +}
-> +
-> +static int rtq2886b_identify(struct i2c_client *i2c, struct pmbus_driver_info *info)
-> +{
-> +	/*
-> +	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
-> +	 * hardware control. Configure it for PMBus-controlled operation
-> +	 * to allow regulator output enable/disable management.
-> +	 */
-> +	return pmbus_write_byte_data(i2c, 0, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
-
-As the function name suggests, the identify function is supposed
-to _identify_ a chip, not to configure it.
-
-Please move this code into the probe function, or alternatively
-rename the function to rtq2886b_configure() or similar and call
-it from the probe function.
-
-> +}
-> +
-> +static const struct pmbus_driver_info rtq2886b_info = {
-> +	.pages = 1,
-> +	.format[PSC_VOLTAGE_IN] = linear,
-> +	.format[PSC_VOLTAGE_OUT] = linear,
-> +	.format[PSC_CURRENT_OUT] = linear,
-> +	.format[PSC_POWER] = linear,
-> +	.format[PSC_TEMPERATURE] = linear,
-> +	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
-> +		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
-> +		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
-> +	.read_word_data = rtq2886b_read_word_data,
-> +	.identify = rtq2886b_identify,
-> +#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-> +	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
-> +	.reg_desc = rtq2886b_reg_desc,
-> +#endif
-> +	.have_pmbus_revision = true,
-> +	.pmbus_revision = PMBUS_REV_14,
-> +};
-> +
-> +static int rtq2886b_probe(struct i2c_client *i2c)
-> +{
-> +	u8 buf[I2C_SMBUS_BLOCK_MAX + 1] = {};
-> +	struct device *dev = &i2c->dev;
-> +	struct pmbus_driver_info *info;
-> +	int ret;
-> +
-> +	ret = pmbus_read_smbus_i2c_block_data(i2c, PMBUS_MFR_ID, buf);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to read MFR_ID\n");
-> +
-> +	buf[ret] = '\0';
-> +
-> +	if (ret != RICHTEK_MFR_ID_LEN || strncmp(buf, RICHTEK_MFR_ID, RICHTEK_MFR_ID_LEN))
-> +		return dev_err_probe(dev, -ENODEV, "Expected MFR_ID 'RT', got %s\n", buf);
-
-'%*pE' or similar instead of '%s' might be safer here since it is not known if the
-manufacturer ID is printable, and it would avoid the need to add the '\0' string
-terminator.
-
-Either case, just checking the manufacturer ID is an exceptionally weak validation.
-If there is no means to check the device ID, you might as well drop it.
-
-> +
-> +	info = devm_kmemdup(dev, &rtq2886b_info, sizeof(*info), GFP_KERNEL);
-> +	if (!info)
-> +		return -ENOMEM;
-
-rtq2886b_info is not modified, so I don't immediately see why it would be necessary
-to copy rtq2886b_info.
-
-> +
-> +	return pmbus_do_probe(i2c, info);
-> +}
-> +
-> +static const struct i2c_device_id rtq2886b_id[] = {
-> +	{ "rtq2886b" },
-
-	.name = "rtq2886b"
-
-as suggested by Sashiko, please.
-
-Thanks,
-Guenter
-
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
-> +
-> +static const struct of_device_id rtq2886b_of_match[] = {
-> +	{ .compatible = "richtek,rtq2886b" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
-> +
-> +static struct i2c_driver rtq2886b_driver = {
-> +	.driver = {
-> +		.name = "rtq2886b",
-> +		.of_match_table = rtq2886b_of_match,
-> +	},
-> +	.probe = rtq2886b_probe,
-> +	.id_table = rtq2886b_id,
-> +};
-> +module_i2c_driver(rtq2886b_driver);
-> +
-> +MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
-> +MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
-> +MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("PMBUS");
-
+> Changes in v2:
+> - Use the allocation order to calculate the number of root page
+>   table pages, fixing a Clang warning reported by the kernel test
+>   robot.
+>   https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel=
+.com/
+>
+>  Documentation/admin-guide/cgroup-v2.rst |  4 ++--
+>  Documentation/filesystems/proc.rst      |  2 +-
+>  arch/riscv/kvm/gstage.c                 |  6 +++++-
+>  arch/riscv/kvm/mmu.c                    | 12 ++++++++----
+>  4 files changed, 16 insertions(+), 8 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
+n-guide/cgroup-v2.rst
+> index 9e3c67b02ae2..c79d6432ecc3 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
+>
+>           sec_pagetables
+>                 Amount of memory allocated for secondary page tables,
+> -               this currently includes KVM mmu allocations on x86
+> -               and arm64 and IOMMU page tables.
+> +               this currently includes KVM mmu allocations on x86,
+> +               arm64 and riscv and IOMMU page tables.
+>
+>           percpu (npn)
+>                 Amount of memory used for storing per-cpu kernel
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesyste=
+ms/proc.rst
+> index fa7a468e8edf..cd1a74da287c 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1208,7 +1208,7 @@ PageTables
+>                Memory consumed by userspace page tables
+>  SecPageTables
+>                Memory consumed by secondary page tables, this currently i=
+ncludes
+> -              KVM mmu and IOMMU allocations on x86 and arm64.
+> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
+>  NFS_Unstable
+>                Always zero. Previously counted pages which had been writt=
+en to
+>                the server, but has not been committed to stable storage.
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index 0aace3215d3e..f8841136d852 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -162,6 +162,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstag=
+e,
+>                                 return -ENOMEM;
+>                         set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                               __pgprot(_PAGE_TABLE)));
+> +                       kvm_account_pgtable_pages(next_ptep, 1);
+>                 } else {
+>                         if (gstage_pte_leaf(ptep))
+>                                 return -EEXIST;
+> @@ -357,6 +358,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *g=
+stage,
+>
+>                 set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                 __pgprot(_PAGE_TABLE)));
+> +               kvm_account_pgtable_pages(next_ptep, 1);
+>
+>                 if (flush)
+>                         gstage_tlb_flush(gstage, current_level, addr);
+> @@ -399,8 +401,10 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gsta=
+ge, gpa_t addr,
+>                 for (i =3D 0; i < PTRS_PER_PTE; i++)
+>                         flush |=3D kvm_riscv_gstage_op_pte(gstage, addr +=
+ i * next_page_size,
+>                                                          &next_ptep[i], n=
+ext_ptep_level, op);
+> -               if (op =3D=3D GSTAGE_OP_CLEAR)
+> +               if (op =3D=3D GSTAGE_OP_CLEAR) {
+> +                       kvm_account_pgtable_pages(next_ptep, -1);
+>                         put_page(virt_to_page(next_ptep));
+> +               }
+>         } else {
+>                 old_pte =3D *ptep;
+>                 if (op =3D=3D GSTAGE_OP_CLEAR)
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index 6861c0e2728d..ab8d8c94a866 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -805,17 +805,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu=
+ *vcpu,
+>  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>  {
+>         struct page *pgd_page;
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+>         if (kvm->arch.pgd !=3D NULL) {
+>                 kvm_err("kvm_arch already initialized?\n");
+>                 return -EINVAL;
+>         }
+>
+> -       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+> -                              get_order(kvm_riscv_gstage_pgd_size));
+> +       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+>         if (!pgd_page)
+>                 return -ENOMEM;
+>         kvm->arch.pgd =3D page_to_virt(pgd_page);
+> +       kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+>         kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
+>         kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
+>         kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
+> @@ -828,6 +829,7 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>         struct kvm_gstage gstage;
+>         void *pgd =3D NULL;
+>         bool flush =3D false;
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+>         write_lock(&kvm->mmu_lock);
+>         if (kvm->arch.pgd) {
+> @@ -843,8 +845,10 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>         if (flush)
+>                 kvm_flush_remote_tlbs(kvm);
+>
+> -       if (pgd)
+> -               free_pages((unsigned long)pgd, get_order(kvm_riscv_gstage=
+_pgd_size));
+> +       if (pgd) {
+> +               kvm_account_pgtable_pages(pgd, -(1 << order));
+> +               free_pages((unsigned long)pgd, order);
+> +       }
+>  }
+>
+>  void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
+>
+> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+> --
+> 2.53.0
+>
