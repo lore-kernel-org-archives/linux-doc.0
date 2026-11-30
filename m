@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796061751;
-	b=gpdo5dHESFZ+aLAWgLdanLfW8IuY0VPmXutJgTHJaanPOTV3lpHZWHOneRs8z83Ur/a9
-	 eZzSj0T9T0H+1Nb21XE7aEkPRvwRmc34B4PzICU6jvSexfWfEKdlxkJsRTFS+UMTxt4bK
-	 itep+tA7VzQRTuZIrlXSJqnfl0XWZ5tDBZw6Ifkfrohd05ZuEsEu3L3yI7T/dCeryssxS
-	 N2tzP6346ibAFqldCwH8p00rZift0fFG9X9RF/ji1upBLwVXViJ+GUUOVvjP9Ai0vcEfP
-	 PTUECK8K88TgBfTAYSuAA8eRSjlaizGFLKk4j/XzYFHfrrFoUS3/7b20DOBm15jFvFQ==
+	t=1796062004;
+	b=iNc4dXf6/K7hWkiS30BZIcZBRDSKy7wf5/0tdJTv0fbVdxJK9I4cUJel7k+tRhpuemgu
+	 vgg4Ms5NuQW1M6cQySUpXw3H/br4ERcOiL+tW542mclwZj3v4FHoJ2ybkw5W7629Wc/qg
+	 q1V2pKUUiKID+y5esnt0qY3Q3fdByDnc4LUBlzgAdVwEe7kbjkNag4a+Of7zNCqqjq53l
+	 9SGIHi9YIGiDYAKHYa1NYKHJzunHT1AcKRIhPm8KaDCnE82AwAZQ6KJ/uhtlNdj7ELpvg
+	 VCFff0Er5vK1OHuJz4Vk4h4gd/KDH0rAzdMkigY0G0uS9OrwdSu6x/yAdivcoazDoqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-	b=v2C2do9hw+QkQ1ClqDJMqb2h3aaegtyezFsJqabgnzeHOymX3p8oZb1ap/CYXNLJDeXT
-	 tPggj3aYJl2KunlcI0r2a2MF8c1T1G7oFYJsCKmfPfZ2WIsn/Vbfy8+R9zwK30hoXmXKW
-	 Z4132qmxnKkVzLGSjTZDw62WNDPVtIs+G74WpioiwJr/mVIZfhBnBOLQI8SG426R2SiIY
-	 BdvRAvYreGBdvwuaWOfWizLOAU+EfwOJPz1lzDPdLxczQIyqsZiPtM9lhHD+XsfpKbTB1
-	 tvoOrYInkDJBCsGVIeLQNfxp40c+LB+MyE16gJ0jKrkIuJlsMRE9CC/YEsyq35H+XAw==
+	bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+	b=CFBi0AYvPtVR4RCaU92/fi3oGQDJPDoohLIESCHL5P+/IG0KtevzmMgvBLXKWWRrgkLV
+	 SagFW6ApEE9R7DTQ1YwCHPYKYxM9iPdyksmbTt4eJqcIW0QJEP0koPD/G1gyx0FMByvtr
+	 nrim57FD7365p9euamt1riNH0LSX0OlLPclerIzbmou4K/wl7KnJVnm3/pky8yugHy4+0
+	 fPJD1+GsY/96MtZZKG8tnQ1Wnv+YLgJSei4+U6tI5dWTGOskQgTMp7sL4nMnBvmhnFKv4
+	 uGtYEM3XXR1wHkVCY6UiAzMKsKKvLRsjmjPIm/ZVwBjIUuNWggfRxI6sEE0/O/FDOKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZI+RJJR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD863606A32E
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 18:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD863606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8F6606A31C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 18:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8F6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZI+RJJR
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c51c294cef6so455461166b.3
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 10:02:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796061749; cv=none;
+	dkim=pass (2048-bit key) header.d=tomeuvizoso.net header.i=@tomeuvizoso.net header.a=rsa-sha256 header.s=google header.b=lBWbXU+5
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9495c633eb5so606213585a.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 10:06:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796062002; cv=none;
         d=google.com; s=arc-20260327;
-        b=G/tEjDGSr2Z4Pd/d3xtniG2wQQN52xIuQ8u9ApwlognzVMQ/iAGpxc4OFI5HWzKu+L
-         ZN6i8U5PaNA2hQ+g1zQhtSqe//SQFi7waCgTq4xvVZAO2FcLPztyg4e0sb55UJ/u019n
-         DcYK2ruHcPnb2K5i67ql7uXstzcA6tsS2YfjJTwv8btHXcDwgSyKhsG6swcrI9hhnTS8
-         rgcLfHUVRsnTz70KQJrcTOH5Hr9ZjyGg2v5OmWDMk3fbgB2HrMd03FM2XSgMVWfQDboE
-         M89d4DsMGHROYqUD6IISYkz5E5fyDSqhFII4ITGAMYp0WLmHIulukz9DQHq8+G3GpYaZ
-         gWsA==
+        b=S2Z6H8sJiE8ehEqiYAG1iRmDBRbhNLJIqUC3YkJaFQXVkNNTUYX21LBVzKcMJV+Dh3
+         n61wPu71IanD0HbYwOmVGMuYqHzgzVgfGBggRzKvuzo4Wap2KNl25H52PKol6Q2w+Wxk
+         jGQWpkZ+zTOI64GmjrPdxFtMn3LitS65BgYRF6cRxmSWamHjl3u8ylmZmIfuES+lZrnH
+         TgwM0NwXzmTf+kERhpfkIluQ7tzs8DC/XSVOCeK9JZrtv6KVS8x6ue2vq/oV2VlipUdX
+         HJ7oS7xjBwQYmMq4stfGtwd7dR5uHHxvki5621NaRygHa6CQ9EM3X4ZtbryHwaaZrbKg
+         zrqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        fh=tLDguf515t2MfBEgEk974S5c6ikQWzGDI0RpTQRiVmU=;
-        b=LW7RhuUBsYNpVVkiea0zLA1EsX4pzf/M8NDO+VVrU2yqr5k2QprjdNJiKnTBHrDOeJ
-         JKROUJvosWKY9havmIAoyoVvNdLCTExZvMHz2Z9yr37oLJUbB4G+fmeSCARQPUTf8lUd
-         d8zeW1SM9lvuiDc811uHqpvW6dRhOQoOgLbJd7jrLzkVOiSocTlWtHIDq7LtFZi/Vk3/
-         yTFB0WENK0bGtsi8amoQIWQxrHVkmJRwdu3+WLtRFW34nFclQzD9iHhx81X3mS4swbIl
-         F3PfKHFVjhy3H7pmACrsDl8r+dtOFivkm6SRaR+t63hgdrniiz7IJYqtWmW0z5BmW+OK
-         tMkA==;
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        fh=9BlK+dJctrlyS8ljJMJYP9G2fQs+8cTnCVVAfs6Y4QU=;
+        b=C2vo8O4wI1B1tIyDbRw5G5meEkLac8opRmN4M2g/IssbN92FYcN7Tkbm1MyN4TuWlh
+         j798TxuEw2mZZW08YHGYzhsWMddZBcYzFv3TOUBIljYdwf6aBn6NFx7d3BX/4pWqOgdi
+         DfYkd49LnKAw94E53bFig2gSel/wpZJpPmVcIk8xRGBuMAaeEE7BFyIJ/SzWJE5g74YL
+         dfUpwnSDV6Ph1gFHiRj0k7X1l3ALShQqShqB8WSXMJYMfArxe0U4AVf/dz0wgny6Ot6n
+         9wNLe3PWHmGxMUWs46k9RonNN0mfPOv6MxcQf2R+IPZFhbJqp+VXrEruSi2qFfoLnjio
+         /tjw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061749; x=1796666549; darn=vger.kernel.org;
+        d=tomeuvizoso.net; s=google; t=1796062002; x=1796666802; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        b=qZI+RJJRFETIwjAQimUKZd//d5VwPwuv48A/ftWYvMGGkZLaPIExL4eA20C7KCaVij
-         +5xebmMLG2NxPD0NX9kjEpUf2Um3gATzut34dkLaLJA5tCJL7KUfjSw4HSw1Y5gem4km
-         hZ1hjnbt4p47GcYB/7jZVtwM3PdBQIY2pFkwYYBSdCyDTihNmav8v0zxPKjagPw3n+nn
-         74++y+pcF3E0GwXoluEuu8o2cUEc2fJx9GgPTdFFnBMSDYtt0VgaheoLGiUZwOuhjTpZ
-         K8gEVh0/8EqR0cwyvVhsK3JzCBzFdXw9SxlAy+s9WPtcMEcEF/X/w4nC8aEHa/igtUkr
-         WKxQ==
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        b=lBWbXU+5YwVI7cbn1pmaPwxBdXZ0H5dDTqIRc0STAYP18Pqy941d7hVjJz3gwSkm9U
+         K1bz4B/uUFjcj5Jf0wvW3ZfyZv5fardJxvw15iirIyCkP0TgqxGIVzmJNM0GI6HiWzvf
+         52pzx6hO9YbbZL8c1OG+YwBhk0DwPbjYNV84+6TwTH3+/Ygl6mLTKabABatWDugdGyyU
+         9Re9XYVHes4qmfm9DAwDQni4CZBlmAWhVSCy6vicVgIO+GgVsKn7X3G6Rvv/BcfAb7QF
+         DB1L2eEQZ7FynuqVoqOZCicriszd6519TqskLl07w+eP7NABBkBX9mVBBM6sLVt8MZ9g
+         VMfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061749; x=1796666549;
+        d=1e100.net; s=20260707; t=1796062002; x=1796666802;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        b=ecQSUku2v4stMOCSl915eNi/VNjCeZcN5uCKF31sFvKabo6sxgPxehaRuMFmVVDZbJ
-         n/xNrtAAm7zR0/7ckrmyDoZYC64pv4T9Wnxavvi2gJWhSC9wfuM8Ye6/cq85RNSyCLHR
-         VCDPO4EnJ4CEL+gEhFKaMOmvIPb7E/SRIeZZ+EESeP+gtyqqgnJwy7WlWnLgzUz6Q03B
-         NnLqk09sm4xIfNmUgRaKozuUhO7QLUxdUEbLutWO85zU78jOT1VWX+6an35GAQNwVJ6n
-         P5aMeS6P+KpPwydiJBqNAv8NSR1cRVhBxM38OVk6K13u28vQZ7nolW7b+zXcAMl1++oU
-         pk2w==
-X-Forwarded-Encrypted: i=1; AL+hErGAZ3+ayK9+9rYLUbvyHpVb6jo8HVq2R6rZGZn/xnXTihY8294Y4WVB7DRl4iA3mhh2p84nz209UJI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hsQ4sef4Gp5FUB2x6nQ84MhJ1aIhlrqn8xYIRVBrfOlhl0iBE
-	SpCQqttcKQu01HdxYIt4nxypJSV3tPBeyZ6Bk3M1OwpwZzO6JaDVQe5qQzTeFNn2huqEwqUmb+c
-	988bT5cVxPxiz3eLUfYw+heI22FmuxVc=
-X-Gm-Gg: AZFdTZeg0PV+w9NGQ2c2YCHBMTyf8Hb7RqKQOvXrlj1rtEiF5vDNStaYVrsrZnWfbUb
-	znOjgYzNM88K6OTrWNgYlD9XTehBf0r0wuewv4f2wSzNCBb2PiNHfjEuioJcTXZpWGzyeTP9RTF
-	h9i4vrRDSzYncaOezVuRG+kIdKbFtQrqgVLLdIo02KNfiuzdrjFc4Gbjt36aM8LJpHZFPcdE7Gr
-	edkgXxaEHfTEMIIu2MfXrBf3taNYBJkilZnyZa2Gsnd8uH7lpFs3fvJ4EKBR3dsGzE99T/vqiSW
-	TOlIBPDPi2O2VbzjZICFAKKiv/FCQr6gSgM3aBO/SEzZP2V04CNnagj7aKqL5GcsUf0cdDNuowX
-	EglN8dDuoIhpcL54CsgbtN0Vdd19bQ7xbITX4xxz2FAkBuGN7OzhwVwME5pzneXUVDCYoMg==
-X-Received: by 2002:a17:906:1553:b0:c50:576f:b39e with SMTP id
- a640c23a62f3a-c513ab0cf13mr1915326066b.26.1796061748703; Mon, 30 Nov 2026
- 10:02:28 -0800 (PST)
+        bh=NyCZJWG6ERdfR3RphoNHFD2+hwbCRDRSK/QS1R3iHz4=;
+        b=D6l6kw+jkNrdt+mTbg4+CG93hBM/raD19NNl0nTOxvJH9HKo5oDDv4Zx9tOp+R9qQx
+         nEKKcz5FmGLvs3Gs5v4ZK4/Wzn9zlz1n2Qwm6M40mc9GvOS1g1kB/7KmpMdy0uEH8Ucp
+         GnwDbtGwTKe8r5SOa6HFLpXKALUGze8fedSxmF88d8gbqk7u8X4wypG5XVDU/4Uz74A+
+         EA8OJoOU7Rn2oGUjEfpEzWjh9tQ6lpDuFnVkrtpRwleDTpo/YcaeaTOxyU7rPx/bwXG+
+         WZeWh5nRQ1Z9gHgFgMwsWyJ4NTRv/76pomXhtP7mRnJ9Lbd+l8vXBiYwYNHXbefu5BPu
+         0LLw==
+X-Forwarded-Encrypted: i=1; AL+hErHoRprP99cOFYgp8F3QpyTBfkMOin2CKkMaCxUiPZ4Ygf1hon5dcmNiyC5oVySU0sZtLLU9Snz8UhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9z32iWumpdoPFP17kUuy+u9bYerWPpHPsayJY8ze4yQrx3p8r2
+	yh0VIGVB6tflhpmD57OHroFaTv+zVmJsaQw/Rt0AWA69O5gU5pY9Zz2hsIsFuC4CN+zdoCdGBSX
+	m+Q7NUgukqwykq14GSXqP5bUlbQdmaryWS9vJABCXuA==
+X-Gm-Gg: AZFdTZf1VY0PuSEuGPx6EhJ7nJyXmduAPg7J7RgkhmpCbaqCdICNFVbpFxPeGfusaOk
+	V6Xutc3Brhq2EZe4yFtiUnLtzewU4FFmKd5kVjUCqPH27emSHQoKpfOPhh1i/6mp0rEqNf0zhiu
+	9qr9wyCbZDl8Ks57oy8EygQyTWEnOTEyo7jqKfmwo624Bed2l5w0yjysWPtWVeLXlo9ZARVNvva
+	fZCo2ic/FF+wGF8YXGwPN6Yo7AL5hPsFQOjRvgh+VQAMmsDatnmbKQoHHRUbyhq7EgaTJEUilWE
+	JQZFiPrKKWdsv58KoFJ3zckxBIVL9G12WKdmTED8M4P91T1gjLTshL79d8mRVHefIIGFyOSqr92
+	NAv4bYSC6ts7dAx6kfq0Hu4j020Wt3s+/pW6ToVx1E/b1WG19fd3PdXb5owkQF+3KM7nM//t54p
+	pwJsXIwya91c3X6W7kwwMpoQ==
+X-Received: by 2002:a05:620a:a012:b0:949:e60b:e0ea with SMTP id
+ af79cd13be357-949e60be137mr3875570885a.16.1796062002115; Mon, 30 Nov 2026
+ 10:06:42 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,197 +105,118 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
- <20261124-mglru-fg-v6-17-8ffea39934a6@tencent.com> <CAGsJ_4zuAmNt9xYJdU1dmc06PRsCnDc8H+hV=5vU6oRAyWsSCA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zuAmNt9xYJdU1dmc06PRsCnDc8H+hV=5vU6oRAyWsSCA@mail.gmail.com>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Tue, 1 Dec 2026 02:01:50 +0800
-X-Gm-Features: Aa3M54r9FNifyaYwFQGYPGZ2Kiva6GpJVv19L4IQB_JBLceAkSEBg8OPIgQSdG0
-Message-ID: <CAMgjq7BL8b6acm_y-0gK5pn+v2g-UQ8s1t-7NTd6ho0iGkJnLQ@mail.gmail.com>
-Subject: Re: [PATCH v6 17/18] mm/mglru: folio LRU refs based active/inactive
- number accounting
-To: Barry Song <baohua@kernel.org>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
-	damon@lists.linux.dev, linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>, 
-	Ridong Chen <ridong.chen@linux.dev>
+References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
+ <20261106091121.3958523-1-tomeu@tomeuvizoso.net> <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
+In-Reply-To: <50b71f96-a8a8-4d49-935f-2ca66205878a@oss.qualcomm.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Mon, 30 Nov 2026 19:06:30 +0100
+X-Gm-Features: Aa3M54p_ldsE3kQ2GLnW5mVGwpYoX5ScTGRfSB3iXSALF0lxrxcEKkHoWMpbFmk
+Message-ID: <CAPsqS2SbdJS7KZ8RNrJMASdHGpbe-=8M6imGjJLoofKszvjeaw@mail.gmail.com>
+Subject: Re: [PATCH v4 00/25] accel/qda: Qualcomm DSP Accelerator driver
+To: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com, andersson@kernel.org, 
+	krzk@kernel.org, rob.clark@oss.qualcomm.com, jgg@ziepe.ca, 
+	lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com, sandheep@qti.qualcomm.com, 
+	Bharath Kumar <bkumar@qti.qualcomm.com>, Chenna Kesava Raju <chennak@qti.qualcomm.com>, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	Bharath Kumar <quic_bkumar@quicinc.com>, Chenna Kesava Raju <quic_chennak@quicinc.com>, 
+	Ekansh Gupta <ekangupt@qti.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 6:03=E2=80=AFPM Barry Song <baohua@kernel.org> wrot=
-e:
->
-> On Tue, Nov 24, 2026 at 2:53=E2=80=AFAM Kairui Song via B4 Relay
-> <devnull+kasong.tencent.com@kernel.org> wrote:
-> >
-> > From: Kairui Song <kasong@tencent.com>
-> >
-> > Currently the active/inactive LRU sizes exported through /proc/vmstat
-> > and memory.stat are derived from the generation window: folios in the
-> > two newest generations are accounted as active, the rest as inactive.
-> > This causes several problems:
-> >
-> > - Unmapped file folios can stay in older gens despite repeated use,
-> >   so active files can be under-reported, unlike classical LRU.
-> >
-> > - The reading is jumpy: on aging, the second-newest gen, previously
-> >   active, becomes inactive all at once, causing a huge drop of active
-> >   folios without any change in use.
-> >
-> > - The reading is reversed on swapless machines. When swapping is
-> >   disabled or unavailable, MGLRU ages anon by moving the gens directly
-> >   without walking or touching any folio, to reduce the overhead. So
-> >   inactive anon folios can suddenly count as active, or vice versa,
-> >   despite no change in their hotness.
-> >
-> > With frequency guided promotion, hotness is already tracked per folio b=
-y
-> > its referenced count, so we can do folio level accounting instead: a
-> > folio is active once its refs reach LRU_REFS_ACTIVATED (currently
-> > LRU_REFS_PROTECTED).
-> >
-> > On reaching this threshold, folios are accounted to the active part.
-> > On forced per-folio aging or PID protection, refs are capped at
-> > LRU_REFS_WORKINGSET, dropping active folios to the inactive part.
-> > Note that on swapless machines anon refs are not reset by aging (the
-> > shortcut skips the per-folio walk), but the counts no longer oscillate
-> > as the generation indices wrap.
-> >
-> > The accounting is now per folio and lruvec independent, so no size
-> > adjustment is needed when reparenting a dying memcg: the hierarchical
-> > stats keep the counts in the parent automatically.
->
-> I'm still struggling to understand whether the local LRU accounting
-> is correct here. But if there is a bug, it wasn't introduced by
-> this patch.
->
-> [...]
->
-> > @@ -4743,7 +4823,6 @@ static void __lru_gen_reparent_memcg(struct lruve=
-c *child_lruvec, struct lruvec
-> >                                      int zone, int type)
-> >  {
-> >         struct lru_gen_folio *child_lrugen, *parent_lrugen;
-> > -       enum lru_list lru =3D type * LRU_INACTIVE_FILE;
-> >         int gen;
-> >
-> >         child_lrugen =3D &child_lruvec->lrugen;
-> > @@ -4756,8 +4835,6 @@ static void __lru_gen_reparent_memcg(struct lruve=
-c *child_lruvec, struct lruvec
-> >          */
-> >         for (gen =3D 0; gen < MAX_NR_GENS; gen++) {
-> >                 long nr_pages =3D atomic_long_read(&child_lrugen->nr_pa=
-ges[gen][type][zone]);
-> > -               int child_lru_active =3D lru_gen_is_active(child_lruvec=
-, gen) ? LRU_ACTIVE : 0;
-> > -               int parent_lru_active =3D lru_gen_is_active(parent_lruv=
-ec, gen) ? LRU_ACTIVE : 0;
-> >
-> >                 /* Assuming that child pages are colder than parent pag=
-es */
-> >                 list_splice_tail_init(&child_lrugen->folios[gen][type][=
-zone],
-> > @@ -4765,11 +4842,6 @@ static void __lru_gen_reparent_memcg(struct lruv=
-ec *child_lruvec, struct lruvec
-> >
-> >                 atomic_long_set(&child_lrugen->nr_pages[gen][type][zone=
-], 0);
-> >                 atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen]=
-[type][zone]);
-> > -
-> > -               if (lru_gen_is_active(child_lruvec, gen) !=3D lru_gen_i=
-s_active(parent_lruvec, gen)) {
-> > -                       __update_lru_size(child_lruvec, lru + child_lru=
-_active, zone, -nr_pages);
-> > -                       __update_lru_size(parent_lruvec, lru + parent_l=
-ru_active, zone, nr_pages);
-> > -               }
-> >         }
-> >  }
-> >
->
-> The old code also skips updating the local stats when
-> lru_gen_is_active(child_lruvec, gen) =3D=3D
-> lru_gen_is_active(parent_lruvec, gen), as we skip
-> __update_lru_size() in that case.
->
-> But we do have some code in mm/workingset.c that relies on the
-> local stats:
->
->         if (sc->memcg && shadow_nodes.memcg_aware) {
->                 struct lruvec *lruvec;
->                 int i;
->
->                 mem_cgroup_flush_stats_ratelimited(sc->memcg);
->                 lruvec =3D mem_cgroup_lruvec(sc->memcg, NODE_DATA(sc->nid=
-));
->                 for (pages =3D 0, i =3D 0; i < NR_LRU_LISTS; i++)
->                         pages +=3D lruvec_page_state_local(lruvec,
->                                                          NR_LRU_BASE + i)=
-;
->                 pages +=3D lruvec_page_state_local(
->                         lruvec, NR_SLAB_RECLAIMABLE_B) >> PAGE_SHIFT;
->                 pages +=3D lruvec_page_state_local(
->                         lruvec, NR_SLAB_UNRECLAIMABLE_B) >> PAGE_SHIFT;
->         }
->
-> So unless the local stats are transferred elsewhere during memcg
-> reparenting, this seems to be a pre-existing bug.
->
-> It would be relatively straightforward to fix in the old code.
-> With the new code, would we need to account for active/inactive
-> pages on a folio-by-folio basis during reparenting, or is there
-> still a way to transfer the stats in bulk?
+Hi Ekansh,
 
-Hi Barry,
+On Mon, Nov 30, 2026 at 10:17=E2=80=AFAM Ekansh Gupta
+<ekansh.gupta@oss.qualcomm.com> wrote:
+>
+> On 06-11-2026 14:41, Tomeu Vizoso wrote:
+> > On Mon, Nov 02, 2026 at 03:51 AM, Ekansh Gupta <ekansh.gupta@oss.qualco=
+mm.com> wrote:
+> >> User space
+> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >>
+> >> - FastRPC library: https://github.com/qualcomm/fastrpc
+> >>   (accel support: https://github.com/qualcomm/fastrpc/tree/accel/stagi=
+ng)
+> >> - QAIC compiler:   https://github.com/qualcomm/QAIC
+> >
+> > Hi Ekansh,
+> >
+> > I'm still confused on how userspace gets to execute its compute kernels
+> > with this uAPI. Let's say I have a compiler and have compiled a functio=
+n
+> > that reads some values from a buffer and writes to another buffer. Coul=
+d
+> > you explain to me how should I use the uAPI so this kernel executes and
+> > I get the expected results in the buffers?
+> >
+> > Regards,
+> >
+> > Tomeu
+>
+> The driver doesn't take machine code directly. It carries FastRPC calls
+> to a Hexagon process on the DSP.
+>
+> 1. Open the accel node (find the right one with the DSP-name query).
+> 2. Create a DSP process with
+> 3. THe signed or unsigned Hexagon shared object/ELF is loaded(a "skel"
+> containing your function).
 
-The local stats do move in bulk, and they're moved after the lists:
-memcg_reparent_objcgs() does the per-node lru_gen_reparent_memcg(),
-then reparent_state_local(). reparent_v2_lruvec_state_local(), which
-reparents NR_LRU_BASE + i for every LRU list (plus the two slab items)
-via reparent_memcg_lruvec_state_local(); v1 does the same through
-reparent_memcg1_lruvec_state_local(). I also added a fix for that in
-this series, and the comment above that function addresses exactly
-your case, without it "the ancestor would only receive the negative
-deltas ... and its local stats would permanently underflow".
+Thanks. It looks like 2 got cut off, and I would need some help to
+understand 3: who loads the shared object, and through which ioctl?
 
-The reparenting race might look ugly before this series, but there
-will no longer be any race after this commit as the generation number
-is no longer bound to active/inactive counting.
+Do you think you could write something like the below for QDA, with
+every ioctl a client issues? That would help me understand how the
+pieces fit together.
 
-The old conditional __update_lru_size() pair wasn't moving totals, it
-only re-bucketed pages whose active/inactive meaning differed between
-the child's and the parent's gen windows. With refs-based accounting
-the bucket is a property of the folio, not of the lruvec, so it no
-longer changes when the folio moves to the parent, the child's local
-counter already holds the right bucket and bulk transfer is enough.
-Nothing needs to be worried or walked per folio.
+---- ioctl usage in Thames (proposed driver for TI's C7x DSP)  ---
+code   =3D BO_CREATE(EXECUTABLE);
+params =3D BO_CREATE();
+in     =3D BO_CREATE();
+out    =3D BO_CREATE();
 
-And here for the lockless updater: it resolves the live ancestor under
-RCU, so its -inactive/+active pair lands on the parent while the
-child's counter still holds the folio, and the later bulk transfer
-cancels it exactly. That's what patch 3's raw signed read keeps
-honest.
+BO_BIND(code,   VA_CODE);        /* addresses the client chooses */
+BO_BIND(params, VA_PARAMS);
+BO_BIND(in,     VA_IN);
+BO_BIND(out,    VA_OUT);
 
-I'll send a v7 shortly and add some comment or commit message on these
-too. Thanks for the review!
+mmap and write: machine code      -> code
+                { VA_IN, VA_OUT } -> params
+                values            -> in
+
+job =3D JOB_CREATE(code, params);
+
+/* the DSP calls VA_CODE(VA_PARAMS); returns without waiting */
+JOB_SUBMIT(job, reads =3D in, writes =3D out);
+
+BO_PREP(out);                    /* waits for the job's fence */
+read results from out
+---- end of pseudocode ---
+
+> 4. Allocate input/output buffers with GEM_CREATE (mmap them via
+> GEM_MMAP_OFFSET) or import DMA-BUFs with PRIME.
+> 5. Run the function with REMOTE_INVOKE: the remote handle of the loaded
+> module, sc encoding the method and argument counts, and one (GEM handle,
+> offset, length) entry per buffer argument. The DSP reads and writes the
+> buffers in place, and the call returns when the DSP replies.
+>
+> So your compiled function runs on the DSP via the module-loading flow
+> and the QAIC-generated stubs.
+>
+> Srini is working on opening up a minimal example that can be built with
+> complete open-source tools.
+
+Sounds interesting as well, thanks.
+
+Regards,
+
+Tomeu
