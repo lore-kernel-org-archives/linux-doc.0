@@ -1,124 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020619;
-	b=Iq0W/JGfkZPLOKa8hAX3OTMDEUgRvtXOrEBkh+p4+FhyooLCXlJ65XsAttJsmi4alpX0
-	 XEc+fK9NPYm7O35m6u+2dmcryXkLecSHBEsTMmzVAtwccnIfxbh6IHqD06Lelmvlrd3qo
-	 etnSOGDoNh1hRXabxF2vnr1Gf6TMym8GB0HswtlXn+fcv2hOV+fLTZW4+Hbl1CuBHVa8v
-	 8VK34rdMVvZKeycP/PtSGv2TUzNeOtmmksFJ9jxg/Z8Pd2XdU8AtPgU5PGhxEca0BAGfe
-	 UVmsGUqc8LdN1v0ch26rUxhx4On/q0zjD/3UwXsRpZOTCwhbuZJx35eHJDStSx9LBTw==
+	t=1796021383;
+	b=4i2MHfxxLnoYB3nhMc8Wkf2jXmZSgaa0HUsrSxiD0hbtY9ocLyBq9ZEgq/8YzlVpzyBY
+	 xYi/8+D6Af7tEy0sF/LNXo4kGvBDYSEsWpZ2MWMgaR24dqmhtFhfdTLPMnXIv4a2+t+F5
+	 BP46YbiV/CAI6pNOgB1BbtVAhVSS6cCC2saceeMaroAMAcVKkIgneGJ20EVwpN9hjOXqP
+	 Nv3TNfOAYkHRzgUqYqvR6IB2xosEDnP/stgpQInClD9hRjCBzLyM2wUKuhqR5ceFShFry
+	 My9MafaGMSmjjKKUjq6SXwlqawAlYjLNTNDlWYDjPZAcNKp8si9w3/LX9tF4wN9nkYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020619;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
-	b=ZIzIyZlj+68kmGSbdqsLyQq/tgseJM+9nfJeE1qDy4215Dj8sNQUnkkn3n0moLSjGbJy
-	 dYIu0DqQHEDEjOa4067jc8k5stZfut+KZlJxxwZiIF/X35mZweTrem1Av48JT2zAhCy+N
-	 EblknELesX/uOK4wvnszKdLy7rVyJj3ZHP5ccqK3wAzsWOIRYf3l/lEXE2xz0uqsT0R6L
-	 QY2YyQo5mSmyZ2kXfLMDxoRydSmg59/0ZQNPjmTWoIY44/I6pm/LGP0hYeT7F7Rn076j2
-	 ISKIc8S0JIdv12RsnPrh5i62WrimwExr8rxrcKEs7vp3cwd49KWfglXzJ2C/Qfgq+Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
+	b=epLRIHxfb16tvvcfipPvQjBH2D/2ZgnYsz7AKg0hnGHAwx9QnHaX3YJ6+aJ1F9lDrHm8
+	 HFYQcNoCWzfRvL486PRe88jLDdQ+A1XXo7UN+APvGcDVrbMyRh4kaKsXSshbcAQbNzE5T
+	 g7YN/k5nVthI2h35rvOO0OopXQVSPOOpwqtrUYiZ4dOC/f3piyeVw1zfbH3XaZ8A21GiL
+	 N/RSE9iPlxmbMPoHhST96s2fRrGV8ZXUoVs4kT+lCNWjCxTOl+Akx6+UZWf9mi6ouxFBU
+	 mlu/WgYjzmgEpC38Bae09P3lpOgj8RMs0uMi6dSqlnb2tLVZ8vxjUrwQDs2MCsbzPZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsweYfxV;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C953A606A33F
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 06:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C953A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BB1CD606A31C;
+	Mon, 30 Nov 2026 06:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsweYfxV
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1447325a91.2
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 22:36:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020618; x=1796625418; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
-        b=DsweYfxVaFhTBlT1DHTpWPt+GXWdRKjga71NzS2MFeLdxHPvxZNnL99HiqcLLLVgNp
-         MgPHkFTM2eNZHxbYw+/bYWjTVhYtB/YYtAmRd3LWuTL0mWqdsNdARCdvjVvppJCQzLUq
-         dmiUYu/BLhEpuOa+XVl0vRMi6nwbPlTeOkPxAeY/tBMXG2OdOtxDlO2MLtU+6PkpqhcY
-         OBA7pbDjcWxNs5jO0mGyXPrlW4+CxSGRufX6r49KYYRQx4ZGsc22hhmvGl2CCrqe4lFa
-         91Gs/YcSO5A6htjCfS9nYJEzAxueV1VGuxXI09lYap2MonJ2L979k2ZcVNtrunRRVwAN
-         yqIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020618; x=1796625418;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
-        b=P5TMh3UFUchN38qmLsIeXVkvsdYs35gSOoTFBMk+/Is6d0rEQGWEoYzXAeXbQIhrIe
-         kG+Rf77pfe0qY/huyZp5SzG+AS9Xqy1oKrJWxSeu0a4Prw8hcNstfBuO6ele23FRbvVV
-         qVKG/98fin78byOVsbD6cd6yOkf+oCUKxKXkoKO4wiXxAoTGqB+Y0ravitsaM00p+JlB
-         ZEEHSYEfkNf4T0+I234ryY2rh5aKYDinH4527sT8UEvO3Yx04pXFzqWUuCwwfzixNE22
-         HgS6SeNxUUMKFgKx/zXBxkX+sFuxhqeguNOXeWzRtLe/G1+X9MG5SVKkrn89ji19zZWE
-         vFWw==
-X-Gm-Message-State: APuU4Z8+TtMARuFh+Eq9m2jTr/qliowZYSyE2ulKxRmckdYE8Be2hotD
-	tBvvrhuJFBizizMXtp5Y6PEhgPuz5jZx2hnvt2i534Y3mZE89PVxIy57
-X-Gm-Gg: AZFdTZdQnhV2VXIMmUt7NXUGNWhvuM6VmgPJXVfu1BHMSuawRCZNHNJF+lxc+kakV3r
-	3x2P4sICf5CEApOSInpGzOA9486oNQrFpfFQ2F7Pb0S5cV1oE0ej+YoK9t1uG9Nuc995fMGch3i
-	O7b9SYM4cHC1FD3T/Y1cck4vfrcxrPj+kruqKUFAEj/dbtW/o31ipH+ZjZe/H9RtM3KbR+hBvPy
-	L9Vzt0Ng8iLmbUPL2qH5/hx3VgESKcAXPKxRzJJCVBcjeXB8gVbWe89ONjZhYFXvfs9lTMohXr+
-	0Shzs+W2Fdzm60ZhmhXCqMNWcUWkJNu4quiaqIYz42xJndIqDc5771pSdFlbYqGelR/5CdjebaK
-	ZUs1qtP+UOYuUHJaTnlRXFQp3qQGgwDVfUYsnL+d4BasoK121b2q3wOzptZvoXYEb/n5oJHei9T
-	LQcpKxAovDm4bqbB1L2xt2hELXLIGeQJYxYmKKROr7Jxxtj0drlnQXql/3Ic+nJMfvtr6c7EoY9
-	G0YQEmJYa+GF/VVHOHgH3mSRcLOP3YQJtYq76dA8RWCQH2G0zmSkE3Mv+yfO7yqmwZ3KwHmNO3F
-	Vb2cSfaDbmQK9hz856P7lf57jX0=
-X-Received: by 2002:a17:90b:5109:b0:39e:6a7e:ee18 with SMTP id 98e67ed59e1d1-3b41c9157acmr31814233a91.36.1796020618200;
-        Sun, 29 Nov 2026 22:36:58 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm50581729a91.9.2026.11.29.22.36.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:57 -0800 (PST)
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8QbQvXg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F53B1F00897;
+	Mon, 30 Nov 2026 06:49:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796021381;
+	bh=me6cUwZMahzLVUZtAVBh+ekQk73FxSCx517SFoyRBAw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C8QbQvXggG+3nAhSgt9Bx3SGoY9HbAbrccaURiZ3zj6rrLUUhBl7T4X7z7/sjgnpq
+	 Ql6u7F7To46IH3U7rsyC9jH2cLFcoVvbMSnEnYdoKj1x3fXaPIpGSMxQR9RcF3G3Om
+	 ruyw3bjo6ZReA/h1pKFdUW7lfaPkBp28oQorEsp8rnV2TFGwEZmf2NKnVkl2r2yhIC
+	 k8Ttf3hmaXm1YCs5u/jYFA3Pg32bJuZUEwigowP4Z+0Vesz0oLW1f5JZRTyoaWXXHD
+	 15YLig/yCPTzIs0rIwEXWrN/k/4fITQUnVAgPmYEIOhsLp9NhimFx8y9Fe/bHwuBm2
+	 3Sm9qkGVi18qw==
+Date: Mon, 30 Nov 2026 08:49:38 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
 	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Aksh Garg <a-garg7@ti.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Rhys Tumelty <rhys@tumelty.co.uk>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Manikandan K Pillai <mpillai@cadence.com>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
-	Hans Zhang <18255117159@163.com>,
-	Yao Zi <me@ziyao.cc>
-Cc: linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-ide@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	Yixun Lan <dlan@gentoo.org>,
-	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
-Date: Mon, 30 Nov 2026 14:36:07 +0800
-Message-ID: <20261130063607.294823-9-inochiama@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
-References: <20261130063607.294823-1-inochiama@gmail.com>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw0cgk4LT71qxZj1@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -128,137 +88,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awzh6QL5y30wmTHr@kernel.org>
 
-Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
-for shared impedance calibration. Store these calibration PHYs in
-a bulk array and acquire them by name with devm_phy_bulk_get().
-Then process it in the lane id order in the imx8_sata_enable().
+On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > Verify the userland_open() control object, namespace sharing,
+> > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > 
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > 
+> > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > 
+> > 	$ make
+> > 	  make help                 Show this help
+> > 	  make list                 List available defconfigs
+> > 	  make download             Prime the download cache
+> > 	  make sdk                  Build and cache SDK toolchains
+> > 	  make configure            Force <BOARD> configuration
+> > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > 	  make ssh                  Open an SSH session to <BOARD>
+> > 	  make burn                 Write existing image to DEVICE (does not build)
+> > 	  make clean                Remove build artifacts
+> > 	  make clean-sdk            Remove cached SDK toolchains
+> > 	  make lint                 Run linters
+> > 
+> > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > environment because I needed something like that for testing lockdown
+> > hibernate patches.
+> > 
+> > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > BOARD=tpmdd_amd64" running the kselftest:
+> > 
+> > 	TAP version 13
+> > 	1..1
+> > 	kselftest: Running tests in userland
+> > 	# timeout set to 45
+> > 	# selftests: userland: test_smoke.sh
+> > 	# TAP version 13
+> > 	# 1..17
+> > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > 	# ok 5 UserlandUapiTest.test_create_flags
+> > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > 	ok 1 selftests: userland: test_smoke.sh
+> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > 
+> > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > 
+> > Generally I plan to make it model based stochastic test with seed
+> > printed at start so that failures can be replayed.
+> > 
+> > I've used model based testing lately very successfully in my Landstrip
+> > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > format): https://github.com/landstrip/landstrip
+> > 
+> > It feels like right way to go so that the syscall interface can be
+> > actually stressed.
+> 
+> It's also "crypto-ready" architecture. I.e. given that entities are
+> inspired by confidential computing workloads, there's a clean staging
+> phase, and that provides integration points for having cryptograhic
+> measurement, if that is ever wanted. Obviously, that would be still
+> non-trivial problem but architecture is doing best effort on helping
+> to resolve it.
 
-The document of this controller shows that the PHY will enter
-calibration mode only after it is deasserted. And this deassert
-is performed in the PHYs' power_on() callback. As the init()
-callback only enabled the clocks of the calibration PHY. It
-should be safe to use bulk api to init all the calibration PHYs
-before powering on them, as the bulk api can preserve the power
-on order.
+This could be useful actually in lockdown-hibernate. It could have
+more zeroing host OS state mode as long as boostrap can decrypt
+the container after powering up back from S4.
 
-Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
----
- drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
- 1 file changed, 17 insertions(+), 37 deletions(-)
+Unconsidered idea, and partly off-topic but had to write this down
+as lockdown-hibernate is active review process.
 
-diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
-index 6aaa18e29abc..3f7856eb4f08 100644
---- a/drivers/ata/ahci_imx.c
-+++ b/drivers/ata/ahci_imx.c
-@@ -25,6 +25,8 @@
- 
- #define DRV_NAME "ahci-imx"
- 
-+#define NUM_CALIPHY		2
-+
- enum {
- 	/* Timer 1-ms Register */
- 	IMX_TIMER1MS				= 0x00e0,
-@@ -66,8 +68,7 @@ struct imx_ahci_priv {
- 	struct clk *ahb_clk;
- 	struct regmap *gpr;
- 	struct phy *sata_phy;
--	struct phy *cali_phy0;
--	struct phy *cali_phy1;
-+	struct phy_bulk_data cali_phys[NUM_CALIPHY];
- 	bool no_device;
- 	bool first_time;
- 	u32 phy_params;
-@@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
- 	 * Initialize the first two lane PHYs here, although only the
- 	 * third lane PHY is used by SATA.
- 	 */
--	ret = phy_init(imxpriv->cali_phy0);
-+	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
- 	if (ret) {
- 		dev_err(dev, "cali PHY init failed\n");
- 		return ret;
- 	}
--	ret = phy_power_on(imxpriv->cali_phy0);
-+	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
- 	if (ret) {
- 		dev_err(dev, "cali PHY power on failed\n");
--		goto err_cali_phy0_exit;
--	}
--	ret = phy_init(imxpriv->cali_phy1);
--	if (ret) {
--		dev_err(dev, "cali PHY1 init failed\n");
--		goto err_cali_phy0_off;
--	}
--	ret = phy_power_on(imxpriv->cali_phy1);
--	if (ret) {
--		dev_err(dev, "cali PHY1 power on failed\n");
--		goto err_cali_phy1_exit;
-+		goto err_cali_phy_exit;
- 	}
- 	ret = phy_init(imxpriv->sata_phy);
- 	if (ret) {
- 		dev_err(dev, "sata PHY init failed\n");
--		goto err_cali_phy1_off;
-+		goto err_cali_phy_off;
- 	}
- 	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
- 	if (ret) {
-@@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
- 	}
- 
- 	/* The cali_phy# can be turned off after SATA PHY is initialized. */
--	phy_power_off(imxpriv->cali_phy1);
--	phy_exit(imxpriv->cali_phy1);
--	phy_power_off(imxpriv->cali_phy0);
--	phy_exit(imxpriv->cali_phy0);
-+	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
-+	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
- 
- 	/* RxWaterMark setting */
- 	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
-@@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
- 
- err_sata_phy_exit:
- 	phy_exit(imxpriv->sata_phy);
--err_cali_phy1_off:
--	phy_power_off(imxpriv->cali_phy1);
--err_cali_phy1_exit:
--	phy_exit(imxpriv->cali_phy1);
--err_cali_phy0_off:
--	phy_power_off(imxpriv->cali_phy0);
--err_cali_phy0_exit:
--	phy_exit(imxpriv->cali_phy0);
-+err_cali_phy_off:
-+	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
-+err_cali_phy_exit:
-+	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
- 
- 	return ret;
- }
-@@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
- 		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
- 				     "Failed to get sata_phy\n");
- 
--	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
--	if (IS_ERR(imxpriv->cali_phy0))
--		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
--				     "Failed to get cali_phy0\n");
--	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
--	if (IS_ERR(imxpriv->cali_phy1))
--		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
--				     "Failed to get cali_phy1\n");
--	return 0;
-+	imxpriv->cali_phys[0].id = "cali-phy0";
-+	imxpriv->cali_phys[1].id = "cali-phy1";
-+
-+	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
- }
- 
- static int imx_ahci_probe(struct platform_device *pdev)
--- 
-2.56.1
+I.e., possibly in addition to PCR 5 trampoline, it should have
+"container mode".
 
+Br, Jarkko
