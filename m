@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796015586;
-	b=scE4+uyTWGSS7yd21knXQwQak8iAUb0zVVJOYXj8KaviJcca+YOzhVS5+JUtN8du47+a
-	 cwh+t6oXlaQpXOXNyHiAqlPRpDmXK2rWEJk3EgUtBTuexL8KhFJlh86GeTqhVO4lOaQy1
-	 kkVqwDr42BSST9p6Zc1Hps/w/gXD9D9xW2kDWSx/TdUEtkMki7rpuLWml96Y0SYX18GVS
-	 pbf5Hfu/GE966nhl6hxdkGngEVT/WDa64u2EIlB9UCpRze463e0sj8BpqHsLArUMJaRzM
-	 vVDGw+oDwR7gTm1Ks6rdnJHUIIEjvzVma4lQlX/ZqOB221odmhx6NVQz2f+mOcFiQCw==
+	t=1796019324;
+	b=0N6wt52PDXGCq8vmXx1TS6kjXQ6Kxgvf7fbr5XBK4+gERs8v2qgxQ8WM+JDa+B8GbywK
+	 emFbPlyQrG0hhPP2RihuzAsPheIRYk+HFliI4ao5AQ2ehk5f7IyFOE/FI56PXodlirZiX
+	 ASEnVbR4m3xQPeXYCh0b3lt4psdjcKEAQZWFhfCaBnmokGz5v/DiXVAFV9++SHg0nw+F0
+	 C9VQjiBLxdnQzffJ8prZIjxIs/2231PL86ywgtE+8oIy8w8dpndJCAQcvZDmI/GZYnPAB
+	 edAm0aoF9FhBeX+dNq5UkNkwPXrxkywPc05T5+x0wz0rrGyn5sfBv5bH0+GTXNAIH/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796015586;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZqdZwOhSWgDw1BfHYbl15zZCsZNCrEhq6yGVJLi+dqE=;
-	b=AtTONsBzsDLp6L6rCYvjTkzuKoPs6ddZNpVZ2tnX6PP6Xd67dWHA9N4fgQF61ktnJAAt
-	 aijQGh5AkGZfiFHWnAZ48QdWR8WzZmJ3uOURUbwZFhwO5RYb9iRn5ekpXgCD5mX5cqEpo
-	 Q9HVESwyPf1FvrfF/pxH7+XNyq4vmCJMIdz1P2agamjGsF5gdJcjxmHussxYHdf6jajNT
-	 whGP/Alxbxhpu5qbTiNQes3gBMFdmcwPVTU/q02GsAHdFpx7Ani5z9X3d5VLfoUyFbkw2
-	 WSS922X/CmOwzaKRxlQA3b3TCrbaDl628taZW0ZXPsavD39V6qCKaish4G1geM80WWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019324;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=tdJKaI9pwid6nyyvYiej1vWksE3uox8ZOi/DcQWXfb4=;
+	b=YzTyYcl7ffWp/B4mKFsZ/uu+0P/wuQ8SMmrwPp8Fg9AFPZLHDUBqtu3rIPpn3qE3p6Cl
+	 LUC5ppq9MPtSkjV+7ws+wiNRzQIjSv6f/XV1XgcMzdbeD0A0i8315qR4z9Hc/3Y5VMETE
+	 l2e8ssYif4VQsKYAy5XY9q5M+Abtc76RQsZ3bWsaBwBf4tm7GmBRANb6ClU2iuHh8yNI6
+	 ggY8ELycvA7v5Psm3jgJ/BliCMBdEqYXm7Q0cMl5p0wVLNGzgYZHSfhOHYY/dk2y0I6Eh
+	 U+Pmp8bO2oDOqGybo0oxfUa1GKXqPcbD6folucOl/qqJAUOiaFCZ5GIBofMc/FMDUiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gwj4fwSv;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=NyyW+XVf;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F409C606A31C;
-	Mon, 30 Nov 2026 05:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F409C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AE0606A329;
+	Mon, 30 Nov 2026 06:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AE0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gwj4fwSv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=ZqdZwOhSWgDw1BfHYbl15zZCsZNCrEhq6yGVJLi+dqE=; b=gwj4fwSvmFLo6u7HHswvrCPJva
-	Jfjk/xn3dsSAEn8nAEaUjMjqmY4QSLmaZe08E+1WAOAZ/yBvyVR77pDWZWUyAprNSjvXb2/wzc+Ph
-	uOI6pERbGisbbh2J5koW/9YQa4gX/7qEFQjY5RCSGrRqS5j89tXCZVwWDgRN/VHFdoi5cV6iy2r2V
-	xGLJ2aFMNvm2dYWFwxTARoPAy1f2jHWWTO7W4XTiw4QsK4UT/80OGhqyI6J8VPMBTcZPQFx0hUWY+
-	ghcViIr2HH0VrIojjyJUSGRwsPtktXofGaY4zFAAUufjy707EFhGV7yUrpDwVfcL3xBqsnplRafhA
-	3tBMZYSA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXthH-00000003Fqz-1dMX;
-	Mon, 30 Nov 2026 05:13:04 +0000
-Message-ID: <c3ca578f-042d-4343-a87d-2e0456c65c86@infradead.org>
-Date: Sun, 29 Nov 2026 21:13:02 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=NyyW+XVf
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=tdJKaI9pwid6nyyvYiej1vWksE3uox8ZOi/DcQWXfb4=;
+	b=NyyW+XVfCL96yMfomk3tzQ9CRF10Fka6q4Z/lYNe00IScOsFT/mCJ6WzGAXqQEdTqXGVWuQW8
+	fR9E7VwnSOtXyVHCUyryxZhhSYrvaRGQz9oMn51yigRjr48l8BH13LW6SyR1WltEy2PQP91GZR4
+	gPoX1V+fJV4cgCopyrqxdHI=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdDHb4R56zcZxm;
+	Mon, 30 Nov 2026 14:14:03 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0FDEF40579;
+	Mon, 30 Nov 2026 14:15:18 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 14:15:17 +0800
+Message-ID: <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
+Date: Mon, 30 Nov 2026 14:15:16 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,131 +63,117 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing
- regression
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, mchehab@kernel.org,
- aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
- tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com
-References: <20261129114700.12614-1-emmaonana18@gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261129114700.12614-1-emmaonana18@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
+ control IDs
+To: Yunhui Cui <cuiyunhui@bytedance.com>, <tony.luck@intel.com>,
+	<reinette.chatre@intel.com>, <ben.horgan@arm.com>, <Dave.Martin@arm.com>,
+	<james.morse@arm.com>, <babu.moger@amd.com>, <fustini@kernel.org>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <fenghuay@nvidia.com>,
+	<shuah@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kselftest@vger.kernel.org>, <kunit-dev@googlegroups.com>,
+	<linux-doc@vger.kernel.org>
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
 
 
-On 11/29/26 3:46 AM, Omokefe Emmanuel Onanaroghene wrote:
-> kernel-doc reports struct_group_tagged() members as excess because
-> the macro transformation rewrites it to an anonymous struct and drops their
-> member names.
+在 2026/11/30 10:29, Yunhui Cui 写道:
+> Some resource controllers can accept a wider request-ID namespace than
+> the number of configuration entries they provide. Arm MPAM PARTID
+> narrowing is one example: requests carry a PARTID, while an MSC maps it
+> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+
+We have been working on narrow partid  for a long time. Could you please
+drop the patches related to MPAM narrow partid?
+
+Link:
+https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+
+
+> expected to need a similar mapping from request RCIDs to controller-local
+> entries. Resctrl currently uses one ID both to identify a control group
+> and to select its hardware entry, so the smallest table limits the number
+> of groups exposed to user space.
 > 
-> Keep the tag and member name when transforming struct_group_tagged(). The
-> nested members are then recorded as names such as fast.order; accept the
-> existing unqualified @order documentation tag during validation.
+> The framework uses a logical control ID in generic resctrl while each
+> architecture selects a hardware entry according to its own model:
 > 
-> Add a regression test based on struct page_pool_params.
+>                          generic resctrl
+>                         logical control ID
+>                                 |
+>              +------------------+------------------+
+>              |                  |                  |
+>             x86             arm64 MPAM       RISC-V CBQRI
+>         direct index        MSC mapping     mapping (proposed)
+>              |                  |                  |
+>        hardware entry     internal PARTID    controller entry
 > 
-> Reported-by: Randy Dunlap <rdunlap@infradead.org>
-> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-> Assisted-by: LLM
-> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+> Without controller-local request-ID mapping, the same request ID directly
+> indexes every controller. If g1 configures only A and g2 only B, g1
+> cannot select its private entry in A and B's root entry while g2 makes
+> the opposite selection. Each group therefore consumes an entry in both
+> controllers. Controller-local mapping makes these selections independent,
+> so A needs entries only for the root group and g1 while B needs only the
+> root group and g2.
+> 
+> This series gives control groups logical IDs. A new group initially
+> selects the root policy and consumes no private entry on a narrowing
+> controller. Its first explicit policy write allocates and programs an
+> entry only on the affected controllers, then publishes the
+> request-to-internal ID mapping. Controllers that have not been configured
+> continue to follow the root policy. A same-value write still creates a
+> private policy, so a later root update does not change it.
+> 
+> Entry reservation is completed before a multi-controller policy update
+> and mapping changes are published only after the entries are programmed.
+> Group removal maps requests back to the root entry before an internal
+> entry or logical ID can be reused. CDP keeps separate data and code root
+> entries so the default policies remain distinct.
+> 
+> Identity-mapped architectures retain their current behavior, and I/O
+> allocation continues to address a hardware entry directly. The generic
+> framework supports both direct-index and mapped controllers. The RISC-V
+> backend itself is outside this series.
+> 
+> Base: next-20261127
+> 
+> Yunhui Cui (13):
+>   resctrl: Introduce interfaces for logical control IDs
+>   resctrl: Add prepare, commit and abort hooks for control updates
+>   resctrl: Add a release hook before logical control ID reuse
+>   arm_mpam: Record PARTID narrowing capacity per MSC
+>   arm_mpam: Select PARTID narrowing per component
+>   arm_mpam: Add an internal PARTID allocator
+>   arm_mpam: Add request-to-internal PARTID mapping
+>   arm_mpam: Apply PARTID narrowing to resctrl control groups
+>   arm_mpam: Separate request and internal PARTID limits
+>   arm_mpam: Map CDP data and code defaults separately
+>   arm_mpam: Add kunit tests for PARTID narrowing
+>   selftests/resctrl: Add a test for control ID allocation and reuse
+>   docs/resctrl: Document logical control IDs and hardware entries
+> 
+>  Documentation/filesystems/resctrl.rst         |  88 ++
+>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
+>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
+>  drivers/resctrl/mpam_internal.h               |  25 +-
+>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
+>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
+>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
+>  fs/resctrl/ctrlmondata.c                      |  28 +-
+>  fs/resctrl/rdtgroup.c                         |  18 +-
+>  include/linux/resctrl.h                       |  17 +-
+>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
+>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
+>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+>  13 files changed, 2470 insertions(+), 62 deletions(-)
+>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
+> 
 
-WorksForMe. Thanks.
-
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-
-> 
-> ---
->  tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
->  tools/lib/python/kdoc/xforms_lists.py |  2 +-
->  tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
->  3 files changed, 41 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
-> index 80d4245acd172..54b4b7bb32de4 100644
-> --- a/tools/lib/python/kdoc/kdoc_parser.py
-> +++ b/tools/lib/python/kdoc/kdoc_parser.py
-> @@ -635,7 +635,9 @@ class KernelDoc:
->                  continue
->              if param_name.startswith("{unnamed_"):
->                  continue
-> -            if param_name in self.entry.parameterlist:
-> +            if param_name in self.entry.parameterlist or \
-> +               any(actual.endswith('.' + param_name)
-> +                   for actual in self.entry.parameterlist):
->                  continue
->  
->              hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
-> diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
-> index db23fb650ea85..a4c5b111d191f 100644
-> --- a/tools/lib/python/kdoc/xforms_lists.py
-> +++ b/tools/lib/python/kdoc/xforms_lists.py
-> @@ -62,7 +62,7 @@ class CTransforms:
->          #
->          (CMatch("struct_group"), r"struct { \2+ };"),
->          (CMatch("struct_group_attr"), r"struct { \3+ };"),
-> -        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
-> +        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
->          (CMatch("__struct_group"), r"struct { \4+ };"),
->          (CMatch("context_lock_struct"), r"struct \1"),
->      ]
-> diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-> index 4baa78ca02b3f..d31967262d639 100755
-> --- a/tools/unittests/test_kdoc_parser.py
-> +++ b/tools/unittests/test_kdoc_parser.py
-> @@ -444,6 +444,43 @@ class TestContextLockStruct(GenerateKdocItem):
->          self.assertEqual(entries[0].name, "debugfs_cancellation")
->          self.assertEqual(entries[0].warnings, [])
->  
-> +
-> +class TestStructGroupTagged(GenerateKdocItem):
-> +    def test_nested_struct_group_tagged_members(self):
-> +        source = """
-> +            /**
-> +             * struct page_pool_params - page pool parameters
-> +             * @fast: Fast path parameters.
-> +             * @order: Order of pages.
-> +             * @pool_size: Number of pages.
-> +             * @slow: Slow path parameters.
-> +             * @netdev: Net device pointer.
-> +             * @queue_idx: Queue index.
-> +             * @flags: Flags.
-> +             */
-> +            struct page_pool_params {
-> +                struct_group_tagged(page_pool_params_fast, fast,
-> +                                    unsigned int order;
-> +                                    unsigned int pool_size;
-> +                );
-> +                struct_group_tagged(page_pool_params_slow, slow,
-> +                                    struct net_device *netdev;
-> +                                    unsigned int queue_idx;
-> +                                    unsigned int flags;
-> +                );
-> +            };
-> +        """
-> +
-> +        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
-> +        patcher = patch('builtins.open', new_callable=mock_open,
-> +                        read_data=dedent(source))
-> +        with patcher:
-> +            _, entries = kernel_doc.parse_kdoc()
-> +
-> +        self.assertEqual(len(entries), 1)
-> +        self.assertEqual(entries[0].warnings, [])
-> +
-> +
->  #
->  # Class and logic to create dynamic tests from YAML
->  #
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-
--- 
-~Randy
