@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005886;
-	b=ROoQWKr/FqAMNLk9gLb1IOfax78pCfIOvbx13dFpIOdvuf+IzO802OsLGHTf+BKxYwyQ
-	 n931Ih/ZdXtT3leEWET+C2kVRUL0zybjjQY+X3g/wl+utilK6g+SqHXHO3Uu3S4gJvl2/
-	 KHP6EofUsO9aVllyFoNP1vPtjPCY0hzQHVSuAh+gN054py9Jw9YR67f7SmrweMrijJnwI
-	 XcrxC5IxBx9eD3JprSAO0lr/EGXLeldS1GoHtOH7MnUuqWMZGSyxssNytSQoQfvpCDtK9
-	 HdXOc2bIGxhCg03JKvUtBe1nMIUJjDpzRzO4ZQCr55ja0i5QHLb3KxMQ89rie8knoxg==
+	t=1796005895;
+	b=lFprInwIizrtbPZ5WhBmGruEY0PwTR40UnvbZv17OP9CFnjcgb9kAYfZedWdCScK+YHp
+	 YxT4uB7iIAJ/9ZNwgL2Zpjx3JKNc/wqtyFy0746V+8EAjPaR+r7urL2KI9UNVG++85FHb
+	 AptOAco+ityrghIapFbosgBdUbcaf/UPyySHqm/+VaRaJfeo7S9hgUCasMF6cQlYT6gqG
+	 lRXCPvUXvHwsDeG/e9ntjOJjBuXhG63vlLw+9LgQYto5Yot7x1QNn2QawP1JeBaCRyJT/
+	 oeqQmlCzX6gZuuZP4ZQ3z8CDxxwZRSdW+t7y5quWDPJ3dw4XiYvOnEz+jn3Wd503iog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005895;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=;
-	b=fWf2DzxaJ+F7DIckU6iSaljZaK27hdEL1M7fqbst7UkJZ2gr3dy+TOZ/SGlOIpvR6aDA
-	 b7O5sPLzeTUrZ4NmGY2Olu9BsRrtjPgSL0lRaK/Odw1qDiAEH9Fp3Va5qoUovaRe6MdCh
-	 mQ8h5Q9EXPpnwl+WWgNmFvGrvuWvWc4Nj2JZAGUjO7RXiux9Wb/RtBE/HBQ2TJ3BlgE3X
-	 RW3KZJNgFYiRB74zGzy90J+loH27KKWmTl/CPCbFyJ5iuXxiLJiZBM3D1PRQUk7IJXmS/
-	 UQDRu/BQhKOGRF04FOQdHNXC2R9V5c/j5bKmLY8ai5Ap+72zqoHGqlAiyg45CJmsS7A==
+	bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=;
+	b=pkFwBdrWu41oTs5MSjzNTSrgPyqbMWggW3U/Y6z/hvS6VRG0HPMX+G/DsRg/APZ2RJP6
+	 6cG1IZtVhVwiy3CTjPeEQCI7rRYD0tHR/9Amee8GYLj/e5nhL0ctycf8QyCRGPqRkswnh
+	 ShlOFiFfpmpjYBnpNpXJuASZPY5c6XaTlFcwDHy+OTO1xyCCXmb0PCcw5Yvs/Cl7qu2BN
+	 g4RTDT6BJIXbQYpJlTL+uHbSq4EPvtaC+XLLo6NpsmKqFTQXchmRUfw415CqxcxOjERv+
+	 nkTJ1K3LueHMlAphB2eGIvFzvXRHMB32tZsQptgXJpJA1eWqwvYHEvSUGNyENNKB9MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VdJg36Ql;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kdEkLj6k;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C42606A325
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C42606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84664606A325
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84664606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VdJg36Ql
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cded697ba49so911167a12.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:31:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kdEkLj6k
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso4018448a12.2
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:31:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005886; x=1796610686; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796005895; x=1796610695; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=;
-        b=VdJg36QlMNXVS6CanSGwdiXIavc1gTv/sKUEPIqpWNulvL4EYwO8pqkLyI5Y9k34ca
-         6qBoovbjTpxo/EJ2Lbri3gAiFjIl6LYY+oCRbD/C7h+rEYmW0i3hQP3iDmQKpHcpkbfD
-         qpKBg3s36GSmJOXcKlLo1rewHQOnNVDAkbx/5Xxcoh74hf1cEZ8pUykLfVtxwyFj2eGZ
-         iLvtpEN6Ic+7+E6q6gjQVgGjAdNc9yzp64K8DZIcutEl6E0da42wEW3RfslEQU3gwVM2
-         7aOPU8k2rRmzEBsPOGFWZA/YUtmT3u/IrKDNqgWGHasldb8LeVIFK5nEeYzrgVnHlpOp
-         IWtg==
+        bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=;
+        b=kdEkLj6ksDuDRrKoikMHkgIvbwhcrDR0d2lZwTgR5qSs8zYWHlDHJfv+a2uyo80ugA
+         XVE5fOdW5yOw8BZhb6JUyTxIOvWCtMSxnsnbRfJo5FfgNqoXXqQ0j2CiN3+Z14Cr+vpL
+         w1v3Yr3IT5q1JoiC5e8RwKDIZJuGtPb1UHNx1pcLN5iX+N/5Wt2C6pcm9AccVxTeDJDT
+         mG+A+5mItbFSFm2rqqIxG36Y0SxKtw+8uI0MPNzdMEcYDhfPfwn8wYVb9quMmA6BY3XD
+         asZpcz95tZ8/QnJlbXe+oNT2LB7qQzRuqBPMEAOuNurTWgVhnX14q6zK2ZXxx+RW0C6X
+         l/xA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005886; x=1796610686;
+        d=1e100.net; s=20260707; t=1796005895; x=1796610695;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=;
-        b=rjuqE7ovb4piUgJrFln1sfYSbgr7VYKgjSz2le2kAf2DGwtnodJwqRI7bAALXVxpNV
-         Zy76qufOlPD7F8VdM3gf3QhqTXLaRwT8k2hhopjyGaA8hlbryy1egYsnqOlc5wLRba3m
-         sF8tkaTj6g5OEIOon/mwnO16zty32pCuixFMdjMt1tfQxAkEpibUV0BJNifwAdhzPRFf
-         eQ4dNuDUYAOj1+zy9JbrxWtmerv5uBT1DYpSw7UR+tDs6K7Pnfi19taA4ImirOLxgRBP
-         czBwbAE0ThqA3C6dzP0RDZiy4YgqFki39nVnzfUtdjlNI6Bfw7I/nMCMmh2Z/Y7HauK3
-         Ncjg==
-X-Forwarded-Encrypted: i=1; AL+hErH1Eie91AaUUCwwVIsqwlyjCSEI8gr8jg5UMwQ/PExRuSd7k3beUOvO3PEaqLeK5/oGjN+bRy/n9Vg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/B1z/MJuqXedRVMhtqCIPx/GIdC/mKK59HBKi5quLOamz16SLb
-	2O86XGZZ1QcPzQr/AhmLjZ3ELySnBLQad5MfHGZwkUTXw+2al89YV6UYbg43YoCeICY=
-X-Gm-Gg: AZFdTZd09ZS54n4RcGpiIuzjRoRohjL+UgI6YIe7HOWVT28E3PjJSdfyiDyXSH+iaoj
-	Ckkdb+n7ivLBpAQjTcM2Xi1WJWnC9wPZJXPKrfkIiuOw5gWeUzNikL7XFCwAbxQ5zDRdgnOox/p
-	e+tWdMoFF31ExieogYlQDAGKPvUDtRdvjsqyikog9VFqgtTDxj8XCtj/px+p9WIVLOBlXSFR6vX
-	ZtYhR+RT/n2Jzh9pWPqsJSW6tI5fLmmewOG9EhnN7uGNlIhxlDHwyErNDbQkBTWEP/HYHCtmxVq
-	O0o+L1/2Vgj65EleCCGGsBXBijXz9A8kNxHXw2sbXbR9xYp0d1Gp3RpqHF5BLHGhcCIE9FbliHt
-	dErY1sucQVk08LD+mm/e5ByYNRRDF52RgHwe8FV2c2HmYCyLUWtc9cwKn6jC52TkPpb0gA4zqia
-	i62XHcC1zSWWbcbCRJPcVqmrCKUJaiF0Ru9G92LK/NSr0klCLWVALrlscStTT85JUKL6nuFKHEG
-	FsVmQ9G9KUfp390Q4jarKuriU/dime3zTazhr9UV2+A69c3h09WklnlH5HtRKDZjIIKPmw7u/lI
-	GByXDobivow7dMY3AvbAYcgiNHw3HemQEb4210NDPb8fghfLMmanLjYhjWojWtLBI9vuGzZ+dPN
-	jKM5Ifu0g+3wSVQ==
-X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31686562a91.32.1796005885831;
-        Sun, 29 Nov 2026 18:31:25 -0800 (PST)
+        bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=;
+        b=kqzT+HsJsMtK6jYPqNhM64Cf1jpL6Kx4s2ws4UbCRMrfECZpfYIboW6e5QmC9ANw95
+         9h+MgH3d4Wzat28gpqQqnuv/lVm+9dWUAuiFrdWt9/X9vsqCa+AAFJRdy6VVgqfW9swk
+         5xj5JXOdbiEZLcO9nowKcB2Vh/OTaKzCKB2lg7Gj2wbj35hN35gNE7tIONKrpRdvELvx
+         /k7MMqx0ZR5bBG/7eAeC0nHsukw2i9/4ux/FCNb4uwPaAXfDQcDvmIteHqIH8mDO6D+N
+         pWwlCuAjD4j9jW3rjWGm0YnSxpjkY7j7cZ9RtnsAUI1mFPVjcRzP3unIEWMvrX4jefxW
+         ULaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFySGMO+YlNU9/9CmPra7zHTLCa3zt/k/9leNzGX3/J4XIGgq4AmZuxABug5VPjEtuj2WvuP2YWewU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4LfwH6u4zI5gQ3qOHz1XUYEmoS+5Wxss//1viWRej+Tgbrrtx
+	jw1mFqiv/kC8q5q5S7QxvN2SL+EgHi1f4lR5MHvn5abF4ijdoST06rtavOGdnMRtFiI=
+X-Gm-Gg: AZFdTZctxfzlDJma+Yz/yqHG2xbFJ7K7jBNwIXxJCB9xKc5LrGsdX2ahsPhH13Xgo4E
+	KLO8r2kuIUgmAud/uPR7KjLG5l5Y5eltVhXMFTccg7TReSPHfxejo6qiY4g+aZSYkajssC69NyK
+	R+GUY5LgnsexqzNrFMOcp2zA/li9Y/JYiH8rWRyNBagyg+WXx48/9YCLx0euNmt5sL/JJSOAHqE
+	xFvSEd06vfirBW8AMUhVua9MChzGx8jOYhFp4UsRzB3yI2h41VxMQHWieS4eCAZTBD0wokstbu5
+	df5mQtHyCCx3bmN56K5zn7xqA1zsOAFrBUBfDurpnLI4GRdhR11TeDx6Trj6cRJGU6xuWBqLxyb
+	vH61H41AYUhZveREJqod9zHjuwU11IdFzUCaZvBsl79Y87Oja2lVwCxe0O/qEJ+arcNS6t4/8yC
+	QofTCDvVJynIGoWB54sO/Fj90nVZyqO8CMcU6jEYEagz8jfsPJ6Bcic2ujFnd6DWpNGw67B8sbU
+	5m3wrXskWtG8WniK7kycVqTDEDKEXbB3X3xM2bKyK46+xjPEtlMmdPtZfOvijG8KG97rY6c4R/1
+	QZ0gndzdoUUJV6HFg0EuCHbC4VTyxcyBR6D/V5LoAQQ2v+Q5tnNqYNdH+QbE0lue2gmd
+X-Received: by 2002:a17:90b:4a48:b0:3ad:eb15:aed9 with SMTP id 98e67ed59e1d1-3b41c7ac064mr28814197a91.9.1796005894637;
+        Sun, 29 Nov 2026 18:31:34 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.26
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:25 -0800 (PST)
+        Sun, 29 Nov 2026 18:31:33 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -105,9 +104,9 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 09/13] arm_mpam: Separate request and internal PARTID limits
-Date: Mon, 30 Nov 2026 10:29:25 +0800
-Message-Id: <20261130022929.71748-10-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 10/13] arm_mpam: Map CDP data and code defaults separately
+Date: Mon, 30 Nov 2026 10:29:26 +0800
+Message-Id: <20261130022929.71748-11-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
@@ -122,113 +121,305 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PARTID narrowing allows an MSC to accept more request PARTIDs than it
-has internal configuration entries. Treat the request and internal
-PARTID limits separately: use the full request PARTID range for
-components using narrowing, while direct-index components remain limited
-by their internal entry count because the request PARTID directly
-selects the configuration entry.
+PARTID mapping initially sends all unconfigured request PARTIDs to a
+single root entry, but CDP requires separate default policies for data
+and code. Allocate a code-root entry and map unconfigured even and odd
+request PARTIDs to the data and code roots. Before disabling CDP or
+rolling back a failed enable, restore all default mappings to the data
+root before releasing the code-root entry; retain it if restoration
+fails because hardware may still select it.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c | 46 ++++++++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 10 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 179 +++++++++++++++++++++++++++++---
+ drivers/resctrl/mpam_internal.h |   1 +
+ drivers/resctrl/mpam_resctrl.c  |  16 +--
+ 3 files changed, 175 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index d0b8f4c3f0c2c..4925b61be162c 100644
+index 4925b61be162c..f67bcda8209c9 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -1149,8 +1149,6 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
- 					  nrwidr) + 1;
- 		}
- 		mpam_set_feature(mpam_feat_partid_nrw, props);
--		msc->partid_max = min_t(u32, msc->partid_max,
--					msc->nr_intpartids - 1);
- 	}
+@@ -155,9 +155,15 @@ static bool partid_max_init, partid_max_published;
+ static DEFINE_SPINLOCK(partid_max_lock);
+ static DEFINE_MUTEX(partid_map_lock);
+ static bool partid_narrowing_enabled;
++static unsigned int default_partid_count = 1;
+ static bool partid_mapping_failed;
+ static void mpam_fail_partid_mapping(void);
  
- 	return 0;
-@@ -2952,6 +2950,24 @@ static bool mpam_component_all_mscs_narrow(struct mpam_component *comp)
- 	return found;
- }
- 
-+static u16 mpam_component_safe_partid_max(struct mpam_component *comp,
-+					  u16 partid_max)
++static u16 mpam_default_partid(u16 partid, bool cdp)
 +{
-+	struct mpam_vmsc *vmsc;
-+
-+	if (comp->uses_partid_narrowing)
-+		return partid_max;
-+
-+	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
-+		struct mpam_msc *msc = vmsc->msc;
-+
-+		if (msc->nr_intpartids)
-+			partid_max = min_t(u32, partid_max, msc->nr_intpartids - 1);
-+	}
-+
-+	return partid_max;
++	return cdp ? partid & 1 : 0;
 +}
 +
- bool mpam_component_uses_partid_narrowing(struct mpam_component *comp)
- {
- 	return comp->uses_partid_narrowing;
-@@ -3300,9 +3316,12 @@ static void mpam_enable_set_partid_narrowing(struct list_head *classes)
- {
- 	struct mpam_component *comp;
- 	struct mpam_class *class;
-+	u16 partid_max;
- 	bool changed;
+ /*
+  * mpam is enabled once all devices have been probed from CPU online callbacks,
+  * scheduled via this work_struct. If access to an MSC depends on a CPU that
+@@ -2280,10 +2286,12 @@ static void mpam_reprogram_msc(struct mpam_msc *msc)
  
- 	lockdep_assert_held(&mpam_list_lock);
-+	guard(spinlock)(&partid_max_lock);
-+	partid_max = mpam_partid_max;
- 	partid_narrowing_enabled = false;
+ 	if (msc->partid_to_intpartid) {
+ 		for (u32 partid = 0; partid <= mpam_partid_max; partid++) {
++			bool cdp = READ_ONCE(default_partid_count) == 2;
++			u16 root = mpam_default_partid(partid, cdp);
+ 			struct mpam_partid_map_arg map_arg = {
+ 				.msc = msc,
+ 				.partid = partid,
+-				.intpartid = msc->partid_to_intpartid[0],
++				.intpartid = msc->partid_to_intpartid[root],
+ 			};
  
- 	list_for_each_entry(class, classes, classes_list) {
-@@ -3334,6 +3353,16 @@ static void mpam_enable_set_partid_narrowing(struct list_head *classes)
- 		list_for_each_entry(comp, &class->components, class_list)
- 			partid_narrowing_enabled |= comp->uses_partid_narrowing;
- 	}
-+
-+	list_for_each_entry(class, classes, classes_list) {
-+		if (class->type == MPAM_CLASS_UNKNOWN)
-+			continue;
-+		list_for_each_entry(comp, &class->components, class_list)
-+			partid_max = mpam_component_safe_partid_max(comp,
-+								    partid_max);
-+	}
-+
-+	mpam_partid_max = partid_max;
+ 			if (test_bit(partid, msc->partid_has_entry))
+@@ -2978,18 +2986,6 @@ bool mpam_has_partid_narrowing(void)
+ 	return partid_narrowing_enabled;
  }
  
- static int mpam_init_msc_partid_mappings(struct mpam_msc *msc)
-@@ -3783,14 +3812,6 @@ static void mpam_enable_once(void)
- {
- 	int err;
- 
--	/*
--	 * Once the cpuhp callbacks have been changed, mpam_partid_max can no
--	 * longer change.
--	 */
--	spin_lock(&partid_max_lock);
--	partid_max_published = true;
--	spin_unlock(&partid_max_lock);
+-bool mpam_partid_mapping_failed(void)
+-{
+-	return READ_ONCE(partid_mapping_failed);
+-}
 -
- 	/*
- 	 * If all the MSC have been probed, enabling the IRQs happens next.
- 	 * That involves cross-calling to a CPU that can reach the MSC, and
-@@ -3802,6 +3823,11 @@ static void mpam_enable_once(void)
- 		mpam_enable_merge_features(&mpam_classes);
- 		mpam_enable_set_partid_narrowing(&mpam_classes);
+-static void mpam_fail_partid_mapping(void)
+-{
+-	WRITE_ONCE(partid_mapping_failed, true);
+-	mpam_disable_reason = "Failed to restore MPAM controller state.";
+-	schedule_work(&mpam_broken_work);
+-}
+-
+ static bool __mpam_component_has_partid_entries(struct mpam_component *comp,
+ 						u16 logical_partid)
+ {
+@@ -3293,6 +3289,159 @@ int mpam_release_partid(struct mpam_component *comp, u16 logical_partid,
+ 	return __mpam_unmap_partid(comp, logical_partid, root_partid, false);
+ }
  
-+		/* All request and internal PARTID limits are now known. */
-+		spin_lock(&partid_max_lock);
-+		partid_max_published = true;
-+		spin_unlock(&partid_max_lock);
++bool mpam_partid_mapping_failed(void)
++{
++	return READ_ONCE(partid_mapping_failed);
++}
 +
- 		err = mpam_register_irqs();
- 		if (err) {
- 			pr_warn("Failed to register irqs: %d\n", err);
++static int mpam_update_default_msc_mappings(struct mpam_msc *msc)
++{
++	u32 partid;
++
++	if (!msc->partid_to_intpartid)
++		return 0;
++
++	for (partid = 0; partid <= mpam_partid_max; partid++) {
++		bool cdp = READ_ONCE(default_partid_count) == 2;
++		u16 root = mpam_default_partid(partid, cdp);
++		u16 intpartid;
++		int ret;
++
++		if (partid >= default_partid_count &&
++		    test_bit(partid, msc->partid_has_entry))
++			continue;
++		intpartid = msc->partid_to_intpartid[root];
++		ret = mpam_set_msc_partid_map(msc, partid, intpartid);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
++static int mpam_update_default_partid_mappings(void)
++{
++	struct mpam_msc *msc;
++
++	guard(srcu)(&mpam_srcu);
++	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
++				 srcu_read_lock_held(&mpam_srcu)) {
++		int ret = mpam_update_default_msc_mappings(msc);
++
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
++static int mpam_remove_code_root(bool pending_only)
++{
++	struct mpam_class *class;
++	struct mpam_component *comp;
++	int error = 0;
++
++	list_for_each_entry(class, &mpam_classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
++			int ret;
++
++			if (!comp->uses_partid_narrowing)
++				continue;
++			if (pending_only)
++				ret = mpam_abort_partid(comp, 1, 0);
++			else
++				ret = mpam_release_partid(comp, 1, 0);
++			if (ret && !error)
++				error = ret;
++		}
++	}
++	return error;
++}
++
++static void mpam_fail_partid_mapping(void)
++{
++	WRITE_ONCE(partid_mapping_failed, true);
++	mpam_disable_reason = "Failed to restore MPAM controller state.";
++	schedule_work(&mpam_broken_work);
++}
++
++/*
++ * CDP has separate data and code defaults. Reserve the code root before
++ * publishing the odd-PARTID default mappings. Callers have moved all tasks
++ * and CPUs back to the data root before removing the code root.
++ */
++int mpam_set_cdp_mapping(bool enable)
++{
++	struct mpam_class *class;
++	struct mpam_component *comp;
++	unsigned int count = enable ? 2 : 1;
++	u16 code_partid = 1;
++	int ret, rollback_ret;
++
++	lockdep_assert_cpus_held();
++	if (mpam_partid_mapping_failed())
++		return -EIO;
++	if (!partid_narrowing_enabled || count == default_partid_count)
++		return 0;
++
++	if (!enable) {
++		WRITE_ONCE(default_partid_count, 1);
++		ret = mpam_update_default_partid_mappings();
++		if (!ret)
++			ret = mpam_remove_code_root(false);
++		if (ret)
++			mpam_fail_partid_mapping();
++		return ret;
++	}
++
++	list_for_each_entry(class, &mpam_classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
++			if (!comp->uses_partid_narrowing)
++				continue;
++			if (mpam_component_has_partid_entries(comp, 1))
++				return -EBUSY;
++		}
++	}
++	list_for_each_entry(class, &mpam_classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
++			if (!comp->uses_partid_narrowing)
++				continue;
++			ret = mpam_prepare_partid_entries(comp, &code_partid, 1);
++			if (ret)
++				goto abort;
++			ret = mpam_configure_pending_partid(comp, 1, 0);
++			if (ret)
++				goto abort;
++		}
++	}
++	list_for_each_entry(class, &mpam_classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
++			if (!comp->uses_partid_narrowing)
++				continue;
++			ret = mpam_commit_partid(comp, 1);
++			if (ret)
++				goto abort;
++		}
++	}
++
++	WRITE_ONCE(default_partid_count, 2);
++	ret = mpam_update_default_partid_mappings();
++	if (ret)
++		goto abort;
++	list_for_each_entry(class, &mpam_classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list)
++			mpam_finish_partid(comp, 1);
++	}
++	return 0;
++
++abort:
++	WRITE_ONCE(default_partid_count, 1);
++	rollback_ret = mpam_update_default_partid_mappings();
++	if (!rollback_ret)
++		rollback_ret = mpam_remove_code_root(true);
++	if (rollback_ret)
++		mpam_fail_partid_mapping();
++	return ret;
++}
++
+ static bool mpam_component_shares_direct_msc(struct mpam_component *comp)
+ {
+ 	struct mpam_vmsc *vmsc;
+@@ -3378,7 +3527,9 @@ static int mpam_init_msc_partid_mappings(struct mpam_msc *msc)
+ 		return ret;
+ 
+ 	for (partid = 0; partid <= mpam_partid_max; partid++) {
+-		u16 intpartid = msc->partid_to_intpartid[0];
++		bool cdp = READ_ONCE(default_partid_count) == 2;
++		u16 root = mpam_default_partid(partid, cdp);
++		u16 intpartid = msc->partid_to_intpartid[root];
+ 
+ 		ret = mpam_set_msc_partid_map(msc, partid, intpartid);
+ 		if (ret)
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index d0c501ab94aae..8c5a5e5f9312b 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -523,6 +523,7 @@ int mpam_apply_config(struct mpam_component *comp, u16 logical_partid,
+ 		      struct mpam_config *cfg);
+ bool mpam_component_uses_partid_narrowing(struct mpam_component *comp);
+ bool mpam_has_partid_narrowing(void);
++int mpam_set_cdp_mapping(bool enable);
+ bool mpam_partid_mapping_failed(void);
+ bool mpam_component_has_partid_entries(struct mpam_component *comp,
+ 				       u16 logical_partid);
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 528159a48da4b..c470594807953 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -196,7 +196,7 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 	u32 partid_i = RESCTRL_RESERVED_CLOSID, partid_d = RESCTRL_RESERVED_CLOSID;
+ 	struct mpam_resctrl_res *res = &mpam_resctrl_controls[RDT_RESOURCE_L3];
+ 	struct rdt_resource *l3 = &res->resctrl_res;
+-	int cpu;
++	int cpu, ret;
+ 
+ 	if (!IS_ENABLED(CONFIG_EXPERT) && enable) {
+ 		/*
+@@ -206,8 +206,13 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 		pr_warn("CDP not supported\n");
+ 		return -EOPNOTSUPP;
+ 	}
+-	if (enable && mpam_has_partid_narrowing())
+-		return -EOPNOTSUPP;
++	if (enable) {
++		if (mpam_partid_max < 1)
++			return -EINVAL;
++		ret = mpam_set_cdp_mapping(true);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (enable)
+ 		pr_warn("CDP is an expert feature and may cause MPAM to malfunction.\n");
+@@ -241,9 +246,6 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 		mpam_resctrl_controls[RDT_RESOURCE_MBA].resctrl_res.alloc_capable = true;
+ 
+ 	if (enable) {
+-		if (mpam_partid_max < 1)
+-			return -EINVAL;
+-
+ 		partid_d = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_DATA);
+ 		partid_i = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_CODE);
+ 	}
+@@ -258,7 +260,7 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
+ 		mpam_set_cpu_defaults(cpu, partid_d, partid_i, 0, 0);
+ 	on_each_cpu(resctrl_arch_sync_cpu_closid_rmid, NULL, 1);
+ 
+-	return 0;
++	return enable ? 0 : mpam_set_cdp_mapping(false);
+ }
+ 
+ static bool mpam_resctrl_hide_cdp(enum resctrl_res_level rid)
 -- 
 2.39.2 (Apple Git-143)
 
