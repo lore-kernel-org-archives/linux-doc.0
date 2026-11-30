@@ -1,106 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052513;
-	b=WYtqKwEGYKhIQuSRUdZLX2bGIaoxEg0yNTFKVkAockhiyMUU6zSQZ6CrO35ZQ5AlIVyy
-	 HtA2PRW3c2S4/S+Tiln/HiI8I4e0BqVvTRrZdQ3ut3SIytT4xtb6LVf/Mf17j0pMJ0nzW
-	 UBSyvGleTPLikK5NEsV7ZtGm5fL79dk3btJThh/MjRIRSnZbfegjdFc8VHTkXWk3EDuy/
-	 zeacY0Y7Yn3q96oo05+XxFBf2/2g1sTJV4AuwxIreSRCGEfP48qj4bTlQZe3I+ndMUOR+
-	 mJyILTqiTgH/k2+PvdfzzXR0mvYaVyyWcvt78BCZgFSBLEuwfR4Mrojykdd+MiqLDJw==
+	t=1796052646;
+	b=yPKbicTdWWQUGu+0lK8HBS8eb7T5GgRKhdK02mUdFFt40BlwCSfbOivw99MqscTfeEOT
+	 8mcuG0B7SLzjGaQYbQq6krYiBvrJmqRG8A63KbXGNwa89ykw1Wlj3o4eiXqrE414Fzrqs
+	 OF5BD8cvQhcwW7wp3/yfc273zRJK9KXVURDk1Lf8EBlug3L9O9TGkojWs46J54IuLm49c
+	 53H9UhBubAi9QmqUDdPVvW4A4ALCik5XbvSw2gr7iiKl+meJYwuwgTZP29w2xxrBQVYRH
+	 X0L7f84nkEpQNbWVLPaiJ6RkHpxHWF6cCYkqsmdXlM5riYUo2g1MAzZykBOa9rKalgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-	b=pmMG/Kdz4l+oGo5FL7ba1sPLkGDcwQWUzA58weCs6T15PKqqGl8/SBZU074GYddj++CD
-	 HsYUbcDiQDo8xGu9V/dH6kKn/Lk6ldzl/jfvV0XCJMUkg7mRSYeH+uMTNUEnQ1yd+ECzN
-	 f6PvWgC00+ZLwN+xBZtfx9/dcBM2AhQw7WSuNmMUqjt4wG1Hu61p9Z6CBDy1Fh+9cv150
-	 ugD7Rfh3lkKE8FL5DFDcLEZJ03JlUvRIbfs2baEVKQ2ntfejD1OhX+JQ4Pb/i4HI7+M/T
-	 LrOwyAqvmw6tmS3SfSNHZdHDnjcQ8v/KrIw2ADB2QtJ1dV2kwzX1UOGcvCyFY/BWT5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052646;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0y5Dz7D/+hSJ8HI+FAhMIwWR6cPi04EYMZnmMtLuN9I=;
+	b=VF6DeWsAR7TTXnHRtLUVGTuUwskHujWG+np7HXZK6gd5XMFJaUR3BBV2GxBn+7QlNiXp
+	 wT3vBhwRBvzvp/1LviVnUxG98R3P8e5aaTFlOthV0LvrEok5+GlcO9FzSLq6k4mQFsL0d
+	 PhjGIjLnnFR3t8Oy9lBFow4ItQta5vPSGdTmY2Um8/IY+oUNK1MQ8DDb84Zi1qERNMOfi
+	 frit7j9sVgAemsZlo/F6NtV2cGzFpYYRWlbGfDHAHbihxXqorqsS5qbbWghgg94o3Pzxh
+	 MBEoaqUCGyoYJiAyphgL9+Z+AqkBW4OuqI0tsdJoX4rF6d9SAxfXLprb/VXeVFeGgdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dljTcl6N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585BD606A329
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 15:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585BD606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6457F606A31C;
+	Mon, 30 Nov 2026 15:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0afdb97abso446905ad.1
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 07:28:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052513; x=1796657313; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-        b=JH5oQ6dCX7cxRLoOuo3fa3mCUGXjB/ztNYi5E5h5Gjb1LjyRQdNiBzFUUKVHkjVPeY
-         gaKMir1g50GfMTYvic1RaahY2w2+saGXVeuHsoOBqf9ZqFPYdDxSMG0EAIXMyL41zxGY
-         BFp4oQ4mvnwDAi96zH+vKviC2+EMaHKra4xH1awpwPH2yvGLZ/TxfMJWJ2j+p4RABw/b
-         Wn5Po8YLs3g5dk42laJZK7lGY48T/gbavni6Yrv78cnIOAuT61FNpTY0Y5cuMzhuhcZ3
-         NodnTwBjKddI7CX+MwpUGR0Y4WxFjVQgrj4Wg5G8DTPFSrpCtiZQqTNN8oaO5MYO+gx6
-         DXmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052513; x=1796657313;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-        b=urdXXOm/JSe2aXpHHp/vHKOdON262j/93ZZy7QxmA+UGp1ks41Be5GTqqj/YufHDct
-         NcugKO6ayPQmx0oM3SV43zShKzKLYNoQwgM4N9VSiJ2ufty5o0amd/KSWrXkST3qTCXB
-         Eu6JCDN+U5W3Q9czuCJJKjd7hPSZtXxvPYvPyhWUDCszEHmWL8CDvYE4dF9fJgbT7MPx
-         FqWTLpW6X6JbcI/nMHt/wzHDLV6zoX1fud7b1L0GJm8+IFunIdazJz5vMVv5h3inNi2e
-         w5xQWJDO8uQRCXjG2tGV5MeJI4VQN5dr5l60PG+8bfzGIv1/gvwuN1GrqVZ9jeFzD+PJ
-         3SGQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+z0Lh7eDCxMq3i6z2UqGykf2YStCHU1GqCAs2dLNR4TMGAALSdnPvNyGnXyr54R6l3WP9v2CoM7w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ejitNEKCvGGh0sFXRJqGozCMg39NLhSa92/ME94Lg3LEDUWVe
-	M0Ku3Q92zEUC4nPbO7Hzvq0Pp0bzgRyOK9FAQ+okUUCVYwiWyPme6iwbDlIXxF5ZRQ==
-X-Gm-Gg: AZFdTZdc6AQXEBOwbE2vkNAkIoVFXxPYIgNbqDi4ziF1qSMJVc0Vbp7WhLWcOUYETBv
-	ae+EsG0lGIT53AR0nkOk2olhFmcEudPwjAsqDu8wrcKEMlyTLITA8IYM3KcK8zyUdoNxBFl/UeJ
-	nFIk4D/Fnh/Tq3CcCrUEoBpuBp+AqUtdP9B1zJ7tGDBbMKAGAh7w04VnGeHA9kMqel03+CGDwXd
-	SKeXBu/QEoz2dSu8ZrBFWe9eJsXPMnuTtMNUug2oPeNd4haK9bak3ZDsuKVhZO2aqdzraJNsPFp
-	c0Ix7i8NCoxRmy5rj76R4CH/jEpuCGcS9P8vmu2+SzDmKPso+mK/a1G8sXG3TOf4WXNS6WVBgeS
-	2Yv+ifDDwUWo3yN/KPqj8BpuqAq5plHfkdvk/ZpSuJmK0n8n0EDjqAVAPqQw9cf3A/v0GwppoZi
-	ta3Sb+5HhtYGEwEQrMuYy/Drt/2IKbKb/Z7OooqH7kYgYzPNiqH36aqqDbsLnP6uyKvwjdcgyGc
-	+u1hBknk75YnCWSK1ahZ/1eaVKgVhTygMwmFRBnLpQffSQhTwzuYpRN3xz39UU/p4FE/BM7Gl1s
-	c6m0yJuWmbc087fspM1JUzTZu81GUc/R1526GJgGGnhhWVgGxxq9AahzrwP+G7jGa20=
-X-Received: by 2002:a17:902:cf42:b0:2eb:19f0:6e2a with SMTP id d9443c01a7336-2f066571064mr29044095ad.8.1796052512113;
-        Mon, 30 Nov 2026 07:28:32 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm167915035ad.64.2026.11.30.07.28.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:28:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:28:22 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Daniel Mentz <danielmentz@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>, iommu@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, Logan Odell <loganodell@google.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 7/7] vfio/selftests: Add observability test for IO
- page table usage
-Message-ID: <aw2WFpzpwJFF0r_m@google.com>
-References: <20261001224531.765278-1-praan@google.com>
- <20261001224531.765278-8-praan@google.com>
- <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dljTcl6N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D701F000C1;
+	Mon, 30 Nov 2026 15:30:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052645;
+	bh=0y5Dz7D/+hSJ8HI+FAhMIwWR6cPi04EYMZnmMtLuN9I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dljTcl6NJHS1lbukbTfh7CKvpXd89qbaCntfYyCSY8OgdxNsftlSa4Ug4UZzuQkrX
+	 D6opddBhXwG8UYaBaE5JmH+qwc+m9Up6eFDMqBI7TAz0bzFg/qJUwxlmyWFRX7hAWA
+	 auWl2rNTN9wIFgJ3tnsql/YkBymX8LzC05MeqFydApwHmqq8kZX9Y+T5MdsqKR2loY
+	 +65fPx5z08uaIgO68nr9N0ilNszO7lc53htxM40iS9hODJEfDNKDc8tK9cX+5ouehT
+	 rIR+ZGI5f7SHw42gj4gXoobfXEa4QWAlCOEVEAxAUKZgX6c3joyPWg+eSujVYgoLbH
+	 GNr9PTCKGOXQw==
+Date: Mon, 30 Nov 2026 15:30:36 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, 
+	Borislav Petkov <bp@alien8.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>, 
+	Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <aw2LdA9hmx5lDvXc@gremlin>
+References: <awlR9pQUjodcLjZK@gremlin>
+ <20261127133756.455469-1-sashal@kernel.org>
+ <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin>
+ <20261127165951.1741013-1-sashal@kernel.org>
+ <aw1q05t0GOw_v9kt@gremlin>
+ <aw2Kb9LzRwYzTn4N@laps>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -112,37 +77,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
+In-Reply-To: <aw2Kb9LzRwYzTn4N@laps>
 
-On Wed, Nov 25, 2026 at 04:33:32PM -0800, David Matlack wrote:
-> On Thu Oct 1, 2026 at 3:45 PM PDT, Pranjal Shrivastava wrote:
-> > Add a new selftest, vfio_nr_pages_test, to validate the iommu-nr-pages
-> > fdinfo metric across all IOMMU backends (Type 1 and IOMMUFD native/compat).
-> 
-> What's the status of this series? Should we expect another version
-> (e.g. after the discussion on the shrinker RFC and at LPC)?
-> 
-> nit: Please use "vfio: selftests:" as the shortlog prefix for VFIO
-> selftests (see Documentation/driver-api/vfio-selftests.rst).
-> 
+On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
+> Did you see the actual patch I've sent? 95% of it is an attempt to make the
+> commit message shorter, more concise, and only include useful details. The
+> other 5% is the escape hatch for Leon's usecase, which we could easily remove
+> in the future.
 
-Yes. Following the discussion at LPC, Jason would prefer to expose this
-only through iommufd rather than VFIO type1, so I'm reworking the series
-along those lines and plan to post it soon. That drops the type1 fdinfo
-patch and this VFIO selftest.
+Yup I did, here's the 95% of it about the conciseness (AFAICT):
 
-> I gave this a try in QEMU with an emulated Intel IOMMU (which uses
-> generic_pt, so it reports iommu-nr-pages), on top of this series. It
-> fails in every mode except iommufd, which skips. Details below.
-> 
-> [...]
-> 
+"
++The commit message **MUST** be to the point. "Patch formatting and changelogs"
++in Documentation/process/5.Posting.rst asks for a changelog that conveys what
++its readers need "in the most direct and concise way possible", and "Describe
++your changes" in Documentation/process/submitting-patches.rst says what that
++is. Keep the message as short as its content allows. Leave out markdown,
++labels such as "Root cause:", a restatement of the subject, lists of what was
++checked and the story of the investigation. Quote only the few lines of a log
++that identify the problem, see "Backtraces in commit messages" in
++Documentation/process/submitting-patches.rst.
+"
 
-Thanks a lot for testing this, and you're right about both the fd
-selection and the PROT_NONE mapping. Your point about the final
-assertion carries over though: I'll make the iommufd selftest check that
-the count goes back down after a full-table unmap, rather than asserting
-that it stays up.
+The remaining 5% is:
 
-Thanks,
-Praan
+"
++Every patch or series prepared with an AI assistant **MUST** come with a cover
++letter, the "[PATCH 0/N]" mail that the patches are sent as replies to. This
++includes a single patch; tool use that
++Documentation/process/generated-content.rst puts out of scope does not count.
++The cover letter holds the evidence that reviewers need to check the work. It
++is posted with the patches and stays in the list archive.
++
++The cover letter **MUST** contain the following items, in this order. Do not
++drop an item: if there is nothing to say, write that. For a series, say which
++patch each item is about.
++
++1. The commit ID the work was done on, the architecture and configuration, and
++   everything that was added to that tree to trigger or observe the problem:
++   other patches, out-of-tree modules, fault injection, debugging code.
++2. How the problem was found: a report (give the link), a test, a tool, or
++   reading the code. Name the tools that were used, as
++   Documentation/process/generated-content.rst asks.
++3. Whether the problem was seen to happen: on the unmodified tree, only with
++   the additions from item 1, or never (found by analysis only).
++4. The reproducer, or the exact steps that trigger the problem. See below for a
++   bug that is or may be a vulnerability.
++5. How the change was tested: the commands, and the results without and with
++   the change. Leave out the output of successful builds.
++6. The complete output that shows the problem. For a runtime failure this is
++   the kernel log from boot up to and including the failure; for a build
++   failure, a failing test or a tool report it is all the output of that
++   command.
++7. What could not be done: not built, not booted, not tested, no reproducer.
+
+< a bunch more lines >
+
++A patch without its cover letter is not finished and must not be reported as
++done. Maintainers can expect the cover letter, and may ignore patches prepared
++with an AI assistant that arrive without one.
+"
+
+I'd hasten to argue this change is about:
+
+1. redefining what a cover letter is
+
+2. changing policy on single patch cover letters for everybody, unilaterally
+   (for AI stuff at least)
+
+3. getting the LLM to generate a bunch more text, but shoving it in the
+   cover letter
+
+4. trying to fix a correctness issue, not a succinctness one
+
+5. oh and be concise in commit messages
+
+Please reduce it to 5 only, thanks.
+
+>
+> I think that some of the points you made further down in your reply argue a
+> similar point, that this series makes commit messages longer somehow, but this
+> really isn't the case: the goal here is to make the actual commit messages
+> shorter and better.
+
+I didn't say anything of the kind...
+
+> It wasn't because of some secret decision, it's because we already have
+
+Secret decision? What?
+
+> per-subsystem rules around commit messages that are incompatible with
+> eachother, so there's no way to write a subsystem-agnostic LLM guide that makes
+> all subsystems happy.
+
+I'm not sure what this is responding to even?
+
+> We don't have to include the cover letter part, but as you (and others) noted
+> earlier, just asking it to be more concise would not lead to better results.
+
+I didn't say that?
+
+>
+> I suppose that I really want to keep the stuff that would go into the cover
+> letter is because I feel we need to experiment here and see how different LLMs
+> respond to our prompting, and we might need to adjust certain details based on
+> what we see. Without all the data in the cover letter we won't have the
+> information we need to make a good decision going forward.
+
+This is new... :) I'd rather we didn't experiment in generating more LLM
+output thanks.
+
+>
+> > Also don't tell it to add a cover letter to single patches, violating the
+> > conventions of probably most of the kernel but certainly mm where out of the
+> > ~1000 odd recent single patches sent maybe ~20 had a cover letter, and were
+> > likely corrected on that?
+>
+> So I don't like this either, but I don't have a better solution. We can skip it
+> altogether, but I'm not sure it'll make things "better" longer term.
+
+I'm still very confused as to why? The better solution is to just tell the
+LLM to generate less text?
+
+> Cool, if there's a strong objection to the cover letter approach, let's figure
+> out some other way to make it better.
+
+"If there's a strong objection" :) and you wonder why I feel like I'm not
+being heard.
+
+I'm not so sure reengaging here was the right decision...!
+
+Anyway, to keep it short and sweet - change this patch into:
+
++The commit message **MUST** be to the point. "Patch formatting and changelogs"
++in Documentation/process/5.Posting.rst asks for a changelog that conveys what
++its readers need "in the most direct and concise way possible", and "Describe
++your changes" in Documentation/process/submitting-patches.rst says what that
++is. Keep the message as short as its content allows. Leave out markdown,
++labels such as "Root cause:", a restatement of the subject, lists of what was
++checked and the story of the investigation. Quote only the few lines of a log
++that identify the problem, see "Backtraces in commit messages" in
++Documentation/process/submitting-patches.rst.
+
+Only and I'll happily give a tag. I suspect others here may feel the same
+way.
+
+--
+Cheers, Lorenzo
