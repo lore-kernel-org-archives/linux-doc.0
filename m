@@ -1,83 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006382;
-	b=sCIP4A4nKSRSAa0FiWzIHw2U9goxcnI0i7uyG8pQ7fzLc2gJS+By2LOzXYwMyJ5kHcGN
-	 0BPicFuU3DCuRVzzV2Ln6kk9sGBZnAQM7+ybUynDyYeEav0bLDsBsOomuAphzKtJmLmYt
-	 xDmZU9E4mchBfQVJYH1Xu4A0KZkPa7HnDTytH6QhMkj6D7M+xKasproyqmE5ebPrbkJwZ
-	 4ZxD8Zg2F6cvg2oPe3QuDAHx+jxA1XV60TQTC18/mphGSMBOsapOAS84i9YbzYq3nH4I6
-	 ZfXR513EIuclkShyWQgGclODWmJo+QpQINkjVU+T6mLQe9bEZ91SFj0THvqLNbFPWUw==
+	t=1796006646;
+	b=uC0dNhXRcscrX1dXNaMUv9DiPTFPqyEvvf4NDTGTDwMahXr9ac+aa9W805uDi1/k4k6U
+	 wQ0zpnmx3Vp1li0SlaHc6ACivV/hZIjRS3Ltbbh6M6SyiUri4Q55vbWx65P0cXg+w7//4
+	 id14APH6kFqNirUyIeAXFS8l2TXodf/pBOdHKxShor1CcpomUSBMwfVbT2/Eg1YvjTd+q
+	 LayzHufrftj/yg9tJ69O1noCx1MaGkUPujff+lu+aCVj6yqwegtn5dMXJo0gu3UTNzN1A
+	 ItKEgK3NIGZ/H+p0eznFZIwpsJTNwh0YWpEYRFk6MK1MLPodVKwRy2lnh9m3e6olSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006382;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
-	b=EJ1fGjbi8wc82gXAve3vluxt26cSAain2uuxrdEOQNKzkSOiGav+QNrGkM/CunppUeDA
-	 AGTi2AyaF+ejcuVoPbK79XtcBLgmLqkqsD5NnpoZQtvToGlipKzJy3h5UQbLyxReWW8z4
-	 hGgq/tj1eU9wafbssXK5pdmo8vIlHp3qtPj9y34JL6vDvWHA7e1Le04O9NPtxGw/rTLLx
-	 Im+a83M9pTCtStdQA4zIFo6EG5yxdvJS4acbizXKY53ZCG2mF4gyylkkXhzY44/EgVait
-	 r0GfyjtJ3eHTeomg+QWYMwsbsmIO/pFlEgKTEEMamSr3wqeq9rkAmnEoLAAUsA3q2HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006646;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LOx+0vgwEFCvIuP5/yYIajcSteif7NaqxHTKOo/nTuQ=;
+	b=XO4TOAnt+Fp7z+T8IVxEAws4RRLOY2617K+oChpcfLKgisgA7qXfpVQJAVn/rVDUf7hq
+	 O1ZGMmVWkpijo0ArA4sXfjq9jrV6sofEs82gJqXkQBWhqZUQUyTmyot8AdShDyb7EFtwV
+	 jsQAPjeIC6mriLOIMdccWUBMQmssdUXhmvI/ste5pL4pmk/eoodmZhAOJOD188+hc/fP+
+	 j92sAqVikuvjw9IzYau97PzncmUF72Zr8Oy7hFCGXm0wvGiKxHgecxoQpEuYhfgIECXJv
+	 0Pqd1i9kJauvFfadMGjEXhyLkff5S3TQOEv3heagjlaRJosJ4eGS64PKoXf4h0f1yeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyK73D5a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=EaeROHUa;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7E916606A325;
-	Mon, 30 Nov 2026 02:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932D9606A31C;
+	Mon, 30 Nov 2026 02:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932D9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyK73D5a
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 07A861F0089C;
-	Mon, 30 Nov 2026 02:39:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796006381;
-	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nyK73D5aNTpmrlynW9orxAOIlj9xXVYGy8XEKrp4KO3I0t4WTEYpI9xtIaZdzeSih
-	 5ZxIgsxM/CwfwjYNMo0U+HOcPG4P0+PQuOeYqNED61XGCM2mXoKbcySFDB6gyd8SSA
-	 vUM1R+DgJqkUBe0hgKkw2f/0az8NJSAiEo/5DCYxPY5/5Hd3mrx+Dj8lwC95O3PfFL
-	 sF9HjgkzyMXOVMVmQ3NBaIcgSvwFG+aFqtzlpocY6DXuVUqKZ9X1C5ghnVgE7AUwtd
-	 VRTM4ud8ZIZHy3Pv5vtgGwsAE/Aw1x0HLS5/ylgpgYqIbpredR7qD5V+JrDhuIy1Ur
-	 DdHQWpjWMIsww==
-Date: Mon, 30 Nov 2026 04:39:37 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=EaeROHUa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=LOx+0vgwEFCvIuP5/yYIajcSteif7NaqxHTKOo/nTuQ=; 
+	b=EaeROHUa/kLb1hV0rZQFLrOxUGlXKSftz3EQz0VTM23RA5KITcGnEVslcSaBgBl9hghzrJhbAYD
+	JEqt9pERPExybBqVZi6q+MAcyLvcDuKI/U+jtbQV+1t9WiabxkPTOshkp5egZ2g+nrhDjI8ttKGgI
+	Tf7gENJ+i1OR+dR94eiO7FibP5X/1SnKsf8IG0WEpVSK60tQBx/Si7HWWMvFFebwPACAjzANzw8Lc
+	q2mEdjezD5iApvzyeOZTJWlB8xh3FSlN0tJ3lQkjjJS9d2S7cWh8prNfZRh3OMBiVb4czFSQT8j81
+	Vj9v7U/juY512TzcQS1oY3gqBeJB7cY5xLvQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xXrMl-00000003Lvk-2fIR;
+	Mon, 30 Nov 2026 10:43:44 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 30 Nov 2026 10:43:43 +0800
+Date: Mon, 30 Nov 2026 10:43:43 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: "Ousherovitch, Alex" <aousherovitch@rambus.com>
+Cc: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
+	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>,
+	"Nguyen, Thi" <thin@rambus.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <awzh6QL5y30wmTHr@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH v9 4/5] crypto: cmh - add AES skcipher/aead/cmac
+Message-ID: <awzi30gxE5kL2fB1@gondor.apana.org.au>
+References: <20261118-cmh-b4-a-v9-v9-0-70385613fd50@rambus.com>
+ <20261118-cmh-b4-a-v9-v9-4-70385613fd50@rambus.com>
+ <awkHPjWDibjxrb7F@gondor.apana.org.au>
+ <CO6PR04MB8347789202CBBBA316F00661D7412@CO6PR04MB8347.namprd04.prod.outlook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,96 +81,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awzSm7-0rV-fR9bx@kernel.org>
+In-Reply-To: <CO6PR04MB8347789202CBBBA316F00661D7412@CO6PR04MB8347.namprd04.prod.outlook.com>
 
-On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > Verify the userland_open() control object, namespace sharing,
-> > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > and userns_set_idmap() uAPI and security invariants across privileged,
-> > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Fri, Nov 27, 2026 at 09:45:22PM +0000, Ousherovitch, Alex wrote:
 > 
-> 
-> At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> 
-> 	$ make
-> 	  make help                 Show this help
-> 	  make list                 List available defconfigs
-> 	  make download             Prime the download cache
-> 	  make sdk                  Build and cache SDK toolchains
-> 	  make configure            Force <BOARD> configuration
-> 	  make savedefconfig        Save minimal <BOARD> defconfig
-> 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> 	  make ssh                  Open an SSH session to <BOARD>
-> 	  make burn                 Write existing image to DEVICE (does not build)
-> 	  make clean                Remove build artifacts
-> 	  make clean-sdk            Remove cached SDK toolchains
-> 	  make lint                 Run linters
-> 
-> "userland" target builds a a hybrid ISO containing a bootc/composefs
-> based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> environment because I needed something like that for testing lockdown
-> hibernate patches.
-> 
-> Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> BOARD=tpmdd_amd64" running the kselftest:
-> 
-> 	TAP version 13
-> 	1..1
-> 	kselftest: Running tests in userland
-> 	# timeout set to 45
-> 	# selftests: userland: test_smoke.sh
-> 	# TAP version 13
-> 	# 1..17
-> 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> 	# ok 5 UserlandUapiTest.test_create_flags
-> 	# ok 6 UserlandUapiTest.test_get_nsfd
-> 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> 	# ok 13 UserlandUapiTest.test_share_nsfd
-> 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> 	ok 1 selftests: userland: test_smoke.sh
-> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> 
-> Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> 
-> Generally I plan to make it model based stochastic test with seed
-> printed at start so that failures can be replayed.
-> 
-> I've used model based testing lately very successfully in my Landstrip
-> stateless parametric agent sandbox (compatible with Anthtropic's policy
-> format): https://github.com/landstrip/landstrip
-> 
-> It feels like right way to go so that the syscall interface can be
-> actually stressed.
+> Will do in v10.  cmac(aes) is NO_FALLBACK and allocates its own
+> fallback, so it will use HASH_REQUEST_ON_STACK on that tfm, as will
+> cmac(sm4) and xcbc(sm4) in a later series; the hashes and HMAC there
+> will use HASH_FBREQ_ON_STACK.
 
-It's also "crypto-ready" architecture. I.e. given that entities are
-inspired by confidential computing workloads, there's a clean staging
-phase, and that provides integration points for having cryptograhic
-measurement, if that is ever wanted. Obviously, that would be still
-non-trivial problem but architecture is doing best effort on helping
-to resolve it.
+Can you please drop the no-fallback algorithms for now.  Let's
+get the basic stuff working first and then figure out what to do
+with these ones later.
 
-Br, Jarkko
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
