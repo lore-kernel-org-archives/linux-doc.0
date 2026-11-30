@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055857;
-	b=fBcPneOKIG1Ob3Wj3bXKXkX1ovvheTZdlfcbf7EO6umAiogEp2dOjyJJva60dobkA6db
-	 CePyISAhTQRjle2awjYgv6r0WfL2kYuxva2NpuMPtChnc4ru7uKl0RwBfyZjcP6KLVs4A
-	 d3o0/k/fT5PWNTInEROOIs2TBZXpy1nH0i1HfDZb5J+Kg3trMByNyunhkwNnm6crSTlz6
-	 8pelQDdlz2tVg3diO3X3cpb7qKZB3pqifl52E48cJHMV+8mMj7qarU9Ilk8q/Jgc5Ee4Z
-	 FVxb8syCxGyMy3VnwlKbX/ytx12E9wCKXXNfuzgHZ1nzB2nQCp1wnnTU9216QyoH1eg==
+	t=1796056244;
+	b=p6CEjPMjue603MSKHYUp9fHodxKAbkqPZkf4h2CJ1YoRtDHchNO8xkH757MMP7OX3mxB
+	 TPtHrxhfV9dBlavGzXA7sc/RER+NWaQBjk7zJIzlQ9NgVga/ygBU4Qtfek36bLvr61lyr
+	 HqV+7v1xt6XjZFQCFGa2IzBmSqmaj7TZFmAPhotHZCidmS73GHusuGnTGpae4heJxedc8
+	 YCOmbtIww4OWSGX4wg+wopEH9kVr4brC8xYbaAQsmqLfGvG2WQiTc25qAj4ofTuPeS/TD
+	 A69Pf9Ry/HlaCV50mDlwQIuimLCahyoH9ZGctdQqSgU3ETSbovWHJW84hFVxee6iXDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055857;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1XpKqV67+Yai5X7qk63tM5Y9zvqzqfvfCb7flRCP7jQ=;
-	b=CwKKgz31Ka9KyHlcAIZJ+8PAr0vQZ3PNDLIvDVo+iK2Z1P+FORLzjYTPuvubl0rozHLH
-	 jV+ZDxBujhuHvKCiX01W2AHTQoTpt5EUnSV0cdL61I618oGV3PZgkA1FWD3gUPXiWnsZ0
-	 SZxWkRBGp2aHeLVSkg9csMTegtrnFr6FzEaxA6ONq+AhI+vwiNvNWCc60mDeao4EfsjHv
-	 srXJAJ6dMWwlrmuYdWW6zNCKJG2kwJBa07qfg6u4dtn+n1jLF9eV83mFcbYftmQU51AYO
-	 kQrV53tMIIrcVoa5q5uMMZiGs0cBMe13/QCI90tueccoNXTpljPckdkPSfnPLAZHlXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056244;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=7ypcbxRhDHo5bgIXPuP2J9OL8D3RwOakTc3xzzNU5K0=;
+	b=pmOHH7Ix3+G2CPH4YCBKs+efwAw+LyuHNOZR7M7ksAHbW+KdDOW2bzKs6MO4uA/KosQz
+	 R5UHCSL6MQBusZVe4kkAsx8KKq9bjVc4IB84ECKl17md9pdcFNjZkeZ/ujuV56GtCk39u
+	 3wgQa+sltVfJs/HcMe6XLKbNg8t1gv2t5vr/i2ssvt+ssZSyBOjkHziQK7RngSW5N81or
+	 yD+QVBFzegihgon+EJccCLAta01o35BoLFOh5z/19ReMoMqjaZb4s0ZeBQtrMqRQCBCei
+	 wDhprIFgWStZkpaMHpCyh/scvbojjDCXEAkVCLPTx5bjw+x537lMPMc61mz/TRtg1rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X76Uo0A3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V4mDoVvb;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6683606A327;
-	Mon, 30 Nov 2026 16:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD998606A31C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 16:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD998606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X76Uo0A3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 54EC01F0089A;
-	Mon, 30 Nov 2026 16:24:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055856;
-	bh=1XpKqV67+Yai5X7qk63tM5Y9zvqzqfvfCb7flRCP7jQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X76Uo0A3XD/Vs1U8x1+ppTyj87ggB6x9c2U12ueTpmmLMIggB/DP35BztL3YjNyET
-	 Rm4auE9jw6tvR1MCE9PVRaPrr24DxwASryDqX9j31qxG76f/UnHKvzBe+y/TphHMRy
-	 DRwX5W0TCzpnuH5ykHweQD5DFPpIGgOTjaVYPVLeU4Rs/z80RNWY3Hha22AeUmT8hB
-	 Y3vInQSEcnEqa8cF9dcNlprJRw2xBnXCXGQ+Qrfo2alzGE0uSz2ph3au7e9YkDpkIF
-	 mGJsekazvBAKoebcmC6FF2Q3xf1fxrzXcCKOEgsNG249o9cuAJocI3W7RyO3Jko9h+
-	 HEnb4OsJCYI4g==
-Date: Mon, 30 Nov 2026 18:24:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw2jLM2pRHCP3q8D@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
- <aw1Ltw6fvcuDX2sq@kernel.org>
- <aw1omhddq3c-_gtM@kernel.org>
- <aw2E2au2CkEBb3HY@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=V4mDoVvb
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso98728415e9.0
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 08:30:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796056242; x=1796661042; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7ypcbxRhDHo5bgIXPuP2J9OL8D3RwOakTc3xzzNU5K0=;
+        b=V4mDoVvbrM44u+glqhbC4mk38CNatHzYW8vnBm4UsFaCw+s8/SnFYQr4I87iZ4N+ZC
+         jHmejVuzBHlljih7Rk/uLr/PplYhSlsivzDuV3C5O9crTMY7MptVNPAcCxZE/APuv7Lp
+         YXXH4EQJ7/uqSEcZiTX1nUtSZYQH6Z0OBK+WHSIRAPvJWw1pJTAYsYLAy47msXadIp9c
+         pCJjLFa/kCbbi3KNOHrtKTPogsrl4+qljVQX7tkCKNq0MNxa4L4VwkSdJdAQzB/8XoSE
+         K4MDrLcTLQG1KVrmVahFJnHnvfhZu+gVSK5q+Rlj9BF0qmpV9lolJgcWUfzPAIGopOas
+         tqdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056242; x=1796661042;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7ypcbxRhDHo5bgIXPuP2J9OL8D3RwOakTc3xzzNU5K0=;
+        b=jPsR0+NOhXJd0bT9XI6amjk2mhwVHMjGG9ArZdjnRZe0XLLAPjq0EZMKqtr77WJznr
+         aKJIc6XlG8l2+EwyqkZdM6Ei/5l3cBw+lMsN/M33wqdEFFOrQ3n4uVR+LLbayt+Ga2Bf
+         HiyhEmI0ucL0DC0rUkN90A1ixrYVzWQLnq+rfHbpRZm3rgCO+W70XL0pdleJOYsh1rrr
+         tpB7flpXi2XWYCMwv+89YUoSjqcXYcbYpB8W+LLrIn78pPAuZRDetXodn6ebf1BWgeoD
+         g4B4fQCSKTTsCcVglKONXxCUY7X7y5PA+y90tWsyTuYiob2gK2cSQIkogf4qfiYjQEmh
+         30KQ==
+X-Forwarded-Encrypted: i=1; AL+hErGugkEZbipYwTQQcgkHeOVisP84Synj3ZVQjuu4rZF5WhW2qwzvVL4+7PjV/yz10JIj8Pkc5xKVCjs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dcLL41IX2mNFCJJCwKjjFaXWeJ2TRQxqMoZUjYlAxmtyEW+jr
+	SGhm767FzqQKWUgRLsSz1Svx/kF9vIOozUhq2FdasisuWwTgS80t1coS62dJQLB6SoU=
+X-Gm-Gg: AZFdTZeZ7P3hGzUXmBt8Y38YyMIc2qHVgYVdalg/kRKJyQlx4sSkR8tOd55s8eBaXPb
+	LSzYCeraQfIv5FZW626E+kNcU2thKeq2zv0AGBC3mz91RmfzQ0kFqJ8IUtyPyhgOGd+6Qpj1kmh
+	lGCYlnCpBcy2RB54HyJL1ryfJK4rnggoXuF4muwpb1TICZ8wZm4ePqzJTtdWmpIwlER9avD2Fta
+	96vsYOlUt4eE4ceIiggbblRQB7ONRl4u9aH4JuJJFXcarI33jUV/VJ2biQA7oyau/Qpw2NY5dVb
+	jh8KvmFWoil7w5kQXo0gt+Y6BCg1bPbg3e26ud4EBc6F7CeTxdm7MNbRXHU6QFJjTbJSgHKgi3k
+	9nPerZ6LknMvs6e01awfoe5diVC+vbhTylk0kYNkSndMb+tGj6GeVz7yJaigt1ohxtVpIvLBvOV
+	FIEi7kWALx1peq3/tExa4npIST+0DAyTslsLy42HZy+pLp9C9WcYYHJod7MQp+X3svKfwfE3Cgr
+	fsqU7D5zbera5v9fBtrIYnWHsLY5G0jDp4ntWbPFC2A6FUfcP13iKBnDDiVm6MTgCZ8C7WKQCp7
+	pSU0Yh4sJpf6nJBhefkrJ2y53v7KHQf4OqesGO65LAJSWDT45R4vK9LTZSt5d+neBdJmebD1
+X-Received: by 2002:a05:600c:8884:b0:4bb:c9f8:adc with SMTP id 5b1f17b1804b1-4bbc9f80be9mr30242585e9.1.1796056241722;
+        Mon, 30 Nov 2026 08:30:41 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm900147645e9.15.2026.11.30.08.30.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:30:41 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: [PATCH v8 0/5] iio: adc: add support for the MAX34417 Four-Channel
+ High Dynamic Range Power Accumulator
+Date: Mon, 30 Nov 2026 17:30:34 +0100
+Message-Id: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,425 +93,242 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2E2au2CkEBb3HY@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAKqkDWsC/43R3UrEMBAF4FdZcm0k/033yvcQL9JkshtxmyWpp
+ bL03U1W0EqFeHlg+GYOc0MZUoCMjocbSjCHHOJYgn44IHs24wlwcCUjRpgiPeN4itdgcb7oRRI
+ cQsQXs3AhaIeNs5iRHrQmknM/oGJcE/iw3P3nl6+c34dXsFNF68Q55Cmmj/sBM61z/901U0ywo
+ E4Mhg7eCvr0FkaT4mNMJ1SXzWzLiRbHCtcbUmahY17aHce/OUpo8zpeOMcVEQaEYazfcWLDMd3
+ iROVKVeM5QE/4jpM/XPFanCwc8d5IkJ65P8qqLSdbnCqc4oMAzbpe8f113YZrf7arZbXXHTgri
+ Va/uHVdPwGn6TUptwIAAA==
+X-Change-ID: 20260923-topic-sm8x50-iio-max34417-adc-209e880533fb
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-iio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com, 
+ linux-doc@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>, 
+ Marius Cristea <marius.cristea@microchip.com>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8856;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=GevTAsf2sY8oKreoiG82WUIdfGP3WhMiAh/seeq8X9g=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrDaStl3fs3w+GRphAJ6YVIVo6sea3u+Mcx//7h2Sj
+ So7v40CJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw2krQAKCRB33NvayMhJ0VhtD/
+ 9YozzJYas7JzbfMdLaeUKhifCoaeZbGY052Z7JzIetJ8Wx5VTJ2M4IesITyv9TJn+/9lEr8ac4BRnt
+ kEVsDQ3KZ9ZcTo1EmfmNbhKaYnWfYOZGDJxO3gzw4Iv3ElNep600C0j/weCVce7L7vKU7ZSuovMvT0
+ I6y90wVIl8HOXlaIaUxwmwyYUO8wZ+bI9zeDStAvppoBr8yV4kd5bRMnTtvjr2MbOicPupYZVyUhXl
+ ywvIp0WctPagHXMuGI9Bu3JR8j/HJbvyKPyJIc29s9Ojz72St4DrXmUQpRWa4hz9L4YRtVhLu1RJeU
+ i+vj4rtKpHgQ7Fx2iYqtj8X1xomlcXED73fQwQLRN9Y3vawrLXqSVrtSbrm0NbMrV9vVqfnkezCBfW
+ dWdDiuysTri8iKk10L1PaDt9an7QXjLL03Ty9P8l/dp65/SZUh7uxTNdc+yiNAaZgpYZXzu+U3YDdp
+ rOtzylxn5+sf+UlCLM92MzWHVQ9BGUdzLLy58U6Bzi4j1LF8+Ezik8F63RnuXmgeQbMeKwZ0Pdl/oT
+ O+m66segz/KcyEeiYhU6DCc6NWS7qDQP7SJd7Y5M6uZWFsy9+E1+h8f5qII6/GErGtj2Bd25knM4U5
+ aXTHOiF9tw/bzAxxIsgDfiWI44dJ+Jg31+8alNueqIvmjljX5yljVVHzAGjA==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-On Mon, Nov 30, 2026 at 04:14:54PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 02:14:23PM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > > > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > > > > 
-> > > > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > > > > 
-> > > > > > > 
-> > > > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > > > > 
-> > > > > > > 	$ make
-> > > > > > > 	  make help                 Show this help
-> > > > > > > 	  make list                 List available defconfigs
-> > > > > > > 	  make download             Prime the download cache
-> > > > > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > > > > 	  make configure            Force <BOARD> configuration
-> > > > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > > > > 	  make clean                Remove build artifacts
-> > > > > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > > > > 	  make lint                 Run linters
-> > > > > > > 
-> > > > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > > > > environment because I needed something like that for testing lockdown
-> > > > > > > hibernate patches.
-> > > > > > > 
-> > > > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > > > > 
-> > > > > > > 	TAP version 13
-> > > > > > > 	1..1
-> > > > > > > 	kselftest: Running tests in userland
-> > > > > > > 	# timeout set to 45
-> > > > > > > 	# selftests: userland: test_smoke.sh
-> > > > > > > 	# TAP version 13
-> > > > > > > 	# 1..17
-> > > > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > > > > 
-> > > > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > > > > 
-> > > > > > > Generally I plan to make it model based stochastic test with seed
-> > > > > > > printed at start so that failures can be replayed.
-> > > > > > > 
-> > > > > > > I've used model based testing lately very successfully in my Landstrip
-> > > > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > > > > format): https://github.com/landstrip/landstrip
-> > > > > > > 
-> > > > > > > It feels like right way to go so that the syscall interface can be
-> > > > > > > actually stressed.
-> > > > > > 
-> > > > > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > > > > inspired by confidential computing workloads, there's a clean staging
-> > > > > > phase, and that provides integration points for having cryptograhic
-> > > > > > measurement, if that is ever wanted. Obviously, that would be still
-> > > > > > non-trivial problem but architecture is doing best effort on helping
-> > > > > > to resolve it.
-> > > > > 
-> > > > > This could be useful actually in lockdown-hibernate. It could have
-> > > > > more zeroing host OS state mode as long as boostrap can decrypt
-> > > > > the container after powering up back from S4.
-> > > > > 
-> > > > > Unconsidered idea, and partly off-topic but had to write this down
-> > > > > as lockdown-hibernate is active review process.
-> > > > > 
-> > > > > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > > > > "container mode".
-> > > > 
-> > > > In container-S4-wakeup the same trampoline would be used but I'm
-> > > > thinking could you only sign a critical portion of the RAM and
-> > > > forget rest and wake up rest of the state from a container.
-> > > > 
-> > > > Might be a bad idea but highlights how important it would be for a
-> > > > container abstraction to be relatively opaque object so that other
-> > > > things like authentication and power management have also room for
-> > > > consideration.
-> > > > 
-> > > > I think where the design is going wrong all the time is to consider this
-> > > > as Linux namespaces feature while container is actually more like "soft
-> > > > arch" and the feature that I've been doing can be imagined as "soft
-> > > > kexec".
-> > > 
-> > > I have now rudimentary model-based test. Initially it just generates a
-> > > test case per category but before I push this I'll make it generate a
-> > > bunch of test cases per category; each randomized per run.
-> > > 
-> > > I also pixel-perfected Cells-emulator quite a lot and it is much more
-> > > comparable than the one in this patch set. These obviously exercise
-> > > also kselftest/cells/userland stack. The test is now in fact in good
-> > > shape enough that it would be easy to to make it even cross patch
-> > > set compatible.
-> > > 
-> > > Example output:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	# timeout set to 120
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..6
-> > > 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-> > > 	# ok 1 reproduce 
-> > > 	# ok 2 lifecycle 
-> > > 	# ok 3 idmap 
-> > > 	# ok 4 mounts 
-> > > 	# ok 5 cells 
-> > > 	# # landlock: Landlock not enabled
-> > > 	# ok 6 landlock # SKIP
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > 
-> > Perhaps this should be named as userns_* something i.e. from
-> > userland_open to userns_something() (userns_container()?). It's userns
-> > subsystem "enough" feature so that I don't think it really even needs a
-> > subsystem. Subsystem partitioning has not been considered much yet.
-> > 
-> > I just had a well-though solution for the long-running problem,
-> > and wanted to address that. MAINTAINERS exists in the patch set
-> > only because the current partitioning enforces to do so.
-> > 
-> > I wanted to address that because I'm not seeking for "influential power"
-> > willingly or eagerly.
-> > 
-> > I look at different things in Linux, and namespaces is more alien world
-> > to me. Sometimes it helps to look at alien topics because it enforced me
-> > to play flipper with the sequencing to see what happens, what works and
-> > what does not.
-> > 
-> > Informal reasoning is a great thing, isn't it? :-)
-> > 
-> > And I absolutely had to do all the wiring and Python-Cells because it
-> > would be ultimately stupid (or trolling) to put out something like this
-> > if you are not bullet proof on what you're saying about your work. Or
-> > alternatively, be wrong but from honest grounds.
-> > 
-> > I extended tests to 16 per category (and will enable landlock):
-> > 
-> > 	TAP version 13
-> > 	1..1
-> > 	# timeout set to 120
-> > 	# selftests: userland: test_smoke.sh
-> > 	# TAP version 13
-> > 	# 1..192
-> > 	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
-> > 	# ok 1 reproduce.00 
-> > 	# ok 2 reproduce.01 
-> > 	# ok 3 reproduce.02 
-> > 	# ok 4 reproduce.03 
-> > 	# ok 5 reproduce.04 
-> > 	# ok 6 reproduce.05 
-> > 	# ok 7 reproduce.06 
-> > 	# ok 8 reproduce.07 
-> > 	# ok 9 reproduce.08 
-> > 	# ok 10 reproduce.09 
-> > 	# ok 11 reproduce.10 
-> > 	# ok 12 reproduce.11 
-> > 	# ok 13 reproduce.12 
-> > 	# ok 14 reproduce.13 
-> > 	# ok 15 reproduce.14 
-> > 	# ok 16 reproduce.15 
-> > 	# ok 17 reproduce.16 
-> > 	# ok 18 reproduce.17 
-> > 	# ok 19 reproduce.18 
-> > 	# ok 20 reproduce.19 
-> > 	# ok 21 reproduce.20 
-> > 	# ok 22 reproduce.21 
-> > 	# ok 23 reproduce.22 
-> > 	# ok 24 reproduce.23 
-> > 	# ok 25 reproduce.24 
-> > 	# ok 26 reproduce.25 
-> > 	# ok 27 reproduce.26 
-> > 	# ok 28 reproduce.27 
-> > 	# ok 29 reproduce.28 
-> > 	# ok 30 reproduce.29 
-> > 	# ok 31 reproduce.30 
-> > 	# ok 32 reproduce.31 
-> > 	# ok 33 lifecycle.00 
-> > 	# ok 34 lifecycle.01 
-> > 	# ok 35 lifecycle.02 
-> > 	# ok 36 lifecycle.03 
-> > 	# ok 37 lifecycle.04 
-> > 	# ok 38 lifecycle.05 
-> > 	# ok 39 lifecycle.06 
-> > 	# ok 40 lifecycle.07 
-> > 	# ok 41 lifecycle.08 
-> > 	# ok 42 lifecycle.09 
-> > 	# ok 43 lifecycle.10 
-> > 	# ok 44 lifecycle.11 
-> > 	# ok 45 lifecycle.12 
-> > 	# ok 46 lifecycle.13 
-> > 	# ok 47 lifecycle.14 
-> > 	# ok 48 lifecycle.15 
-> > 	# ok 49 lifecycle.16 
-> > 	# ok 50 lifecycle.17 
-> > 	# ok 51 lifecycle.18 
-> > 	# ok 52 lifecycle.19 
-> > 	# ok 53 lifecycle.20 
-> > 	# ok 54 lifecycle.21 
-> > 	# ok 55 lifecycle.22 
-> > 	# ok 56 lifecycle.23 
-> > 	# ok 57 lifecycle.24 
-> > 	# ok 58 lifecycle.25 
-> > 	# ok 59 lifecycle.26 
-> > 	# ok 60 lifecycle.27 
-> > 	# ok 61 lifecycle.28 
-> > 	# ok 62 lifecycle.29 
-> > 	# ok 63 lifecycle.30 
-> > 	# ok 64 lifecycle.31 
-> > 	# ok 65 idmap.00 
-> > 	# ok 66 idmap.01 
-> > 	# ok 67 idmap.02 
-> > 	# ok 68 idmap.03 
-> > 	# ok 69 idmap.04 
-> > 	# ok 70 idmap.05 
-> > 	# ok 71 idmap.06 
-> > 	# ok 72 idmap.07 
-> > 	# ok 73 idmap.08 
-> > 	# ok 74 idmap.09 
-> > 	# ok 75 idmap.10 
-> > 	# ok 76 idmap.11 
-> > 	# ok 77 idmap.12 
-> > 	# ok 78 idmap.13 
-> > 	# ok 79 idmap.14 
-> > 	# ok 80 idmap.15 
-> > 	# ok 81 idmap.16 
-> > 	# ok 82 idmap.17 
-> > 	# ok 83 idmap.18 
-> > 	# ok 84 idmap.19 
-> > 	# ok 85 idmap.20 
-> > 	# ok 86 idmap.21 
-> > 	# ok 87 idmap.22 
-> > 	# ok 88 idmap.23 
-> > 	# ok 89 idmap.24 
-> > 	# ok 90 idmap.25 
-> > 	# ok 91 idmap.26 
-> > 	# ok 92 idmap.27 
-> > 	# ok 93 idmap.28 
-> > 	# ok 94 idmap.29 
-> > 	# ok 95 idmap.30 
-> > 	# ok 96 idmap.31 
-> > 	# ok 97 mounts.00 
-> > 	# ok 98 mounts.01 
-> > 	# ok 99 mounts.02 
-> > 	# ok 100 mounts.03 
-> > 	# ok 101 mounts.04 
-> > 	# ok 102 mounts.05 
-> > 	# ok 103 mounts.06 
-> > 	# ok 104 mounts.07 
-> > 	# ok 105 mounts.08 
-> > 	# ok 106 mounts.09 
-> > 	# ok 107 mounts.10 
-> > 	# ok 108 mounts.11 
-> > 	# ok 109 mounts.12 
-> > 	# ok 110 mounts.13 
-> > 	# ok 111 mounts.14 
-> > 	# ok 112 mounts.15 
-> > 	# ok 113 mounts.16 
-> > 	# ok 114 mounts.17 
-> > 	# ok 115 mounts.18 
-> > 	# ok 116 mounts.19 
-> > 	# ok 117 mounts.20 
-> > 	# ok 118 mounts.21 
-> > 	# ok 119 mounts.22 
-> > 	# ok 120 mounts.23 
-> > 	# ok 121 mounts.24 
-> > 	# ok 122 mounts.25 
-> > 	# ok 123 mounts.26 
-> > 	# ok 124 mounts.27 
-> > 	# ok 125 mounts.28 
-> > 	# ok 126 mounts.29 
-> > 	# ok 127 mounts.30 
-> > 	# ok 128 mounts.31 
-> > 	# ok 129 cells.00 
-> > 	# ok 130 cells.01 
-> > 	# ok 131 cells.02 
-> > 	# ok 132 cells.03 
-> > 	# ok 133 cells.04 
-> > 	# ok 134 cells.05 
-> > 	# ok 135 cells.06 
-> > 	# ok 136 cells.07 
-> > 	# ok 137 cells.08 
-> > 	# ok 138 cells.09 
-> > 	# ok 139 cells.10 
-> > 	# ok 140 cells.11 
-> > 	# ok 141 cells.12 
-> > 	# ok 142 cells.13 
-> > 	# ok 143 cells.14 
-> > 	# ok 144 cells.15 
-> > 	# ok 145 cells.16 
-> > 	# ok 146 cells.17 
-> > 	# ok 147 cells.18 
-> > 	# ok 148 cells.19 
-> > 	# ok 149 cells.20 
-> > 	# ok 150 cells.21 
-> > 	# ok 151 cells.22 
-> > 	# ok 152 cells.23 
-> > 	# ok 153 cells.24 
-> > 	# ok 154 cells.25 
-> > 	# ok 155 cells.26 
-> > 	# ok 156 cells.27 
-> > 	# ok 157 cells.28 
-> > 	# ok 158 cells.29 
-> > 	# ok 159 cells.30 
-> > 	# ok 160 cells.31 
-> > 	# # landlock: Landlock not enabled
-> > 	# ok 161 landlock.00 # SKIP
-> > 	# ok 162 landlock.01 # SKIP
-> > 	# ok 163 landlock.02 # SKIP
-> > 	# ok 164 landlock.03 # SKIP
-> > 	# ok 165 landlock.04 # SKIP
-> > 	# ok 166 landlock.05 # SKIP
-> > 	# ok 167 landlock.06 # SKIP
-> > 	# ok 168 landlock.07 # SKIP
-> > 	# ok 169 landlock.08 # SKIP
-> > 	# ok 170 landlock.09 # SKIP
-> > 	# ok 171 landlock.10 # SKIP
-> > 	# ok 172 landlock.11 # SKIP
-> > 	# ok 173 landlock.12 # SKIP
-> > 	# ok 174 landlock.13 # SKIP
-> > 	# ok 175 landlock.14 # SKIP
-> > 	# ok 176 landlock.15 # SKIP
-> > 	# ok 177 landlock.16 # SKIP
-> > 	# ok 178 landlock.17 # SKIP
-> > 	# ok 179 landlock.18 # SKIP
-> > 	# ok 180 landlock.19 # SKIP
-> > 	# ok 181 landlock.20 # SKIP
-> > 	# ok 182 landlock.21 # SKIP
-> > 	# ok 183 landlock.22 # SKIP
-> > 	# ok 184 landlock.23 # SKIP
-> > 	# ok 185 landlock.24 # SKIP
-> > 	# ok 186 landlock.25 # SKIP
-> > 	# ok 187 landlock.26 # SKIP
-> > 	# ok 188 landlock.27 # SKIP
-> > 	# ok 189 landlock.28 # SKIP
-> > 	# ok 190 landlock.29 # SKIP
-> > 	# ok 191 landlock.30 # SKIP
-> > 	# ok 192 landlock.31 # SKIP
-> > 	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > 	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
-> > 	ok 1 selftests: userland: test_smoke.sh
-> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > 
-> > Not yet pushed. I think it could generate a test name just for the
-> > output based on the sequence.
-> > 
-> > Just wanted to address maintainer part. Nope. Not that interested.
-> 
-> Now kselftest run also generates also names of the tests on fly and
-> output is more useful.
-> 
-> This also led into finding a whole shebang of bugs that I'm fixing ATM.
-> MDT fuzzing seems to be a winner for this type of feature. And since the
-> runs are shuffled, they can from time to time squeeze out a bug or two.
-> 
-> There's USERLAND_SEED for replay.
-> 
-> This is still local (I'll address the bugs before pushing).
-> 
-> For what it is worth, I would think that userns is the most logical
-> location for this, as it is the frame structure.
-> 
-> For example, userns_set_idmap() and userns_container() would sound like
-> common sense names, and does not prevent naming the constants with just
-> "CONTAINER"-prefix. I.e., then "CLONE_INTO_USERLAND" would be
-> substituted with "CLONE_INTO_CONTAINER".
-> 
-> Not clever but naming gets the message delivered (what it is).
+The MAX34417 is a specialized current and voltage monitor used to
+determine power consumption of portable systems. The driver supports
+getting the channels voltage, average power and accumulated average
+power and energy over an I2C/SMBUS serial interface.
 
-I'll start to call these as nsgroups and rename syscall as nsgroup().
+The MAX34417 datasheet only specified on how to calculate the
+accumulated average power, but with the Sample Per Second rate
+we can easily get accumulated Energy in Joules.
 
-This makes the API more ergonomic, and NSGroup is a lot more descriptive
-name than userland, which means not much anything.
+By default the IIO driver only supports single-shot Voltage
+and Power sensing, but the accumulation can be enabled by
+enabling the Energy IIO channel which then enables the
+Continuous Accumulation Mode.
 
-Running the kselftest a few rounds helped to refurbish the code by a
-factor at least, and the new model-based kselftest and Cells shim give a
-much demonstration how this all works.
+The counter is common to all channels, so when reading a single
+channel we will copy all accumulators to registers, so in order
+to permit reading individual channels we must accumulate the
+other channels in the driver when Continuous Accumulation Mode
+is enabled.
 
-Br, Jarkko
+The get_unaligned_be56() helper is added since we effectly
+get an unaligned 56bit value from the HW.
+
+While Analog Devices originally provided an HWMON driver for this
+IC, using IIO makes much more sense because it provides
+much more flexibility to support getting the power values
+and will make it easier to support trigger to dump all
+channels in a single shot and then support the Bulk Update
+feature to update all MAX34417 on the same bus via the
+trigger mechanism.
+
+The v3 implementation has been completely revised since
+v1/v2 to better match the capabilities of the MAX34417.
+
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+---
+Changes in v8:
+- Add MICROOHM_PER_MILLIOHM in units.h, new patch
+- Add missing delay.h include
+- Define MIN/MAX/DEFAULT_RSENSE with MICROOHM_PER_MILLIOHM
+- Move overflow after cam_mode to optimice struct storage size
+- Ignore overflow in read_voltage() 
+- Also reset MAX34417_CONTROL_OVF when switching out of CAM mode
+- Reset the accumulaters after the CAM mode disable i2c commands
+- Add ABI documentation
+- Link to v7: https://patch.msgid.link/20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086@linaro.org
+
+Changes in v7:
+- Added _UOHM suffix to RSENSE defines and drop comment
+- Rewrapped all comments to all go up to 85 chars
+- Separated the delta_us declaration and allocation
+- Now returns IIO_VAL_DECIMAL64_FEMTO for ENERGY scale to avoid loss of precision now we return Joules
+- Added local propname in probe to simplify code parsing DT
+- Dropped single-shot accumulation, now we accumulate in sw until energy channel is disabled
+- Overflow and acc_count is for all channels, and an overflow on any variable will error until disabled
+- Added TODOs to explain how to make capture longer and properly handle HW overflow
+- Link to v6: https://patch.msgid.link/20261105-topic-sm8x50-iio-max34417-adc-v6-0-63b4e8279633@linaro.org
+
+Changes in v6:
+- Fixed sashiko comments
+  - Fixed the binding example indentation
+  - Added a timestamp to make sure we don't call UPDATE in less than 1ms
+  - Switched ENERGY to return Joules instead of mJ, simplifying the scale formlula and use IIO_VAL_FRACTIONAL_LOG2
+- Dropped using SMM and using the default mode, simplifies the process for same result
+- Added software overflow check
+- Switch to s64/s32 everywhere to make sure we don't mess the sign since we return signed int values
+- Added readable_noinc_reg to mark the data regs as noinc
+- Added explicit comments on the OVF check, UPDATE sequencing and byte0 content
+- Dropped the channel type in the channel label
+- Moved the DT channel probe into a separate function
+- Link to v5: https://patch.msgid.link/20261102-topic-sm8x50-iio-max34417-adc-v5-0-0ffa5e5f2d5c@linaro.org
+
+Changes in v5:
+- Collected review tags
+- Fixed patch 2 commit message
+- Added sysfs.h include
+- Finished all struct max34417_data with .
+- Added explicit MAX34417_CONTROL_REG: to is_volatile callback
+- Added local *map to all functions, shortening regmap calls
+- Explicited the 1ms UPDATE delay for manual mode
+- Simplified max34417_check_ovf logic
+- Simplified acc_count == 0 logic
+- Used iio_val_s64_decompose
+- Used regmap_update_bits to compine regmap clear and set
+- Added switch instead of if/else for IIO_CHAN_INFO_SCALE
+- Changed max34417_calc_input_correction comment and return type
+- Switch to rsense_uOhm
+- Return -ECHRNG for invalide channel count
+- Link to v4: https://patch.msgid.link/20261028-topic-sm8x50-iio-max34417-adc-v4-0-d4baaf3ee903@linaro.org
+
+Changes in v4:
+- Fix bindings with Conor review on v2
+ - Rename to Analog Devices and "adi" prefix
+ - Move reg before #*-cells
+ - Remove "label: true"
+ - Make supplies required
+ - Update DT example
+- Rebase on linux-next
+- Fix RSENSE defines
+- Drop dev from max34417_data struct
+- Move acc_count to u64
+- Add regmap writeable/readable/volatile callbacks
+- Use regmap_set/clear_bits() when needed
+- Fix MAX34417_CHANNEL layout
+- Drop useless comments
+- Move i in the "for (int i...") and use i++ instead of ++i
+- Move mutex guard into iio callbacks
+- Use lower_32_bits/upper_32_bits instead of FIELD_GET()
+- Use div_u64() when returning the Power scale to make sure it runs on 32bit systems
+- Reorganize the get_label() callback
+- Use devm_mutex_init
+- Drop fwnode_property_present(node, "reg") before getting reg
+- Rename rsense variable to rsense_microOhm
+- Drop !rsense test
+- Register iio device after device init
+- Add comment about supporting MAX34407
+- Link to v3: https://patch.msgid.link/20261013-topic-sm8x50-iio-max34417-adc-v3-0-d3604ae4a229@linaro.org
+
+Changes in v3:
+- Implement Continuous Accumulate Mode and default to single-shot mode
+- Fix includes
+- Better define Rsense and default rsensd in driver & bindings
+- Define all read length and offsets
+- Define the SPS bits
+- Fix comments first letters
+- Fix max register
+- Add ENERGY channel with shared enable for Continuous Accumulate Mode
+- By default reset the MAX34417 counters for each readout to do a single-shot measure
+- Handle zero counter
+- Add get_unaligned_be56
+- Use get_unaligned_* macros
+- Better handle the DT properties and report errors
+- Reset the MAX34417 at the end of probe
+- Link to v2: https://patch.msgid.link/20260924-topic-sm8x50-iio-max34417-adc-v2-0-9a0609e72f5c@linaro.org
+
+Changes in v2:
+- switch to shunt-resistor-micro-ohms no more required
+- removed gpio.h from example
+- Fixed max34417->MAX34417 in Kconfig and comments
+- Added missing includes and remove unneeded
+- Fixed typos in comments
+- Switched to fsleep()
+- Better aligned max34417_read_power declararation
+- Handled 0 acc_count
+- Switched to GENMASK_ULL() for 32bits systems
+- Added missing empty lines
+- Moved the input correction into a helper
+- Set default input correction for all channels
+- Switched to dev_err_probe() to return from probe
+- Switched to device_for_each_child_node_scoped()
+- Handled invalid shunt-resistor-micro-ohms value
+- Link to v1: https://patch.msgid.link/20260923-topic-sm8x50-iio-max34417-adc-v1-0-41d4ba1bfc41@linaro.org
+
+To: Jonathan Cameron <jic23@kernel.org>
+To: David Lechner <dlechner@baylibre.com>
+To: Nuno Sá <nuno.sa@analog.com>
+To: Andy Shevchenko <andy@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Michael Hennerich <Michael.Hennerich@analog.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-iio@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux@analog.com
+Cc: linux-doc@vger.kernel.org
+
+---
+Marius Cristea (1):
+      unaligned: introduce be56 unaligned accessors
+
+Neil Armstrong (4):
+      dt-bindings: iio: add: document the MAX34417 Four-Channel High Dynamic Range Power Accumulator
+      units: Add MICROOHM_PER_MILLIOHM
+      iio: adc: add driver for the MAX34417 Four-Channel High Dynamic Range Power Accumulator
+      docs: iio: add documentation for MAX34417 driver
+
+ .../devicetree/bindings/iio/adc/adi,max34417.yaml  | 103 +++
+ Documentation/iio/index.rst                        |   1 +
+ Documentation/iio/max34417.rst                     | 131 ++++
+ drivers/iio/adc/Kconfig                            |  11 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/max34417.c                         | 848 +++++++++++++++++++++
+ include/linux/unaligned.h                          |  27 +
+ include/linux/units.h                              |   2 +
+ 8 files changed, 1124 insertions(+)
+---
+base-commit: 3aa473a0286ba2d9d3d8f1b45af8ca7289d6b26c
+change-id: 20260923-topic-sm8x50-iio-max34417-adc-209e880533fb
+
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
+
