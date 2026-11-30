@@ -1,71 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052646;
-	b=yPKbicTdWWQUGu+0lK8HBS8eb7T5GgRKhdK02mUdFFt40BlwCSfbOivw99MqscTfeEOT
-	 8mcuG0B7SLzjGaQYbQq6krYiBvrJmqRG8A63KbXGNwa89ykw1Wlj3o4eiXqrE414Fzrqs
-	 OF5BD8cvQhcwW7wp3/yfc273zRJK9KXVURDk1Lf8EBlug3L9O9TGkojWs46J54IuLm49c
-	 53H9UhBubAi9QmqUDdPVvW4A4ALCik5XbvSw2gr7iiKl+meJYwuwgTZP29w2xxrBQVYRH
-	 X0L7f84nkEpQNbWVLPaiJ6RkHpxHWF6cCYkqsmdXlM5riYUo2g1MAzZykBOa9rKalgQ==
+	t=1796052712;
+	b=sMktpAWSx/ZMpV2K4r/JZU1BhNA/f9JfwPGklQap1ftt39Q+n3UAR4HWFS3VSE6fole2
+	 92QWv+j4bOJErUMmXu7cUPRL8uCFWeMpYspwu9v4j9qtDOcTM37otL/4QWvskpqKwh6rC
+	 rvVi2YDvO+iCCk5tVl1DwulMtGAGDk0XssbkKvuoBmFpOTUNRJ9Cv7HxV62B+z5pISeb1
+	 zRvPbbK6t5mYfA9PlRcVbg9osnvYRH3q47+K0aBrmKTq7l9hA+HAH5xu/bHJXIr8lTt/1
+	 TbDsty0HVu1Ukd08UEukIDqe7U3EM/4YxhFUcoKKtJ85Cpo26M9QqgbYAQJX058Bphg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052646;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0y5Dz7D/+hSJ8HI+FAhMIwWR6cPi04EYMZnmMtLuN9I=;
-	b=VF6DeWsAR7TTXnHRtLUVGTuUwskHujWG+np7HXZK6gd5XMFJaUR3BBV2GxBn+7QlNiXp
-	 wT3vBhwRBvzvp/1LviVnUxG98R3P8e5aaTFlOthV0LvrEok5+GlcO9FzSLq6k4mQFsL0d
-	 PhjGIjLnnFR3t8Oy9lBFow4ItQta5vPSGdTmY2Um8/IY+oUNK1MQ8DDb84Zi1qERNMOfi
-	 frit7j9sVgAemsZlo/F6NtV2cGzFpYYRWlbGfDHAHbihxXqorqsS5qbbWghgg94o3Pzxh
-	 MBEoaqUCGyoYJiAyphgL9+Z+AqkBW4OuqI0tsdJoX4rF6d9SAxfXLprb/VXeVFeGgdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052712;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
+	b=tjcfn7Yx488isjxM1jzsrnfpAIGlrWcrYY4O/DWe+g4TMaEHIRe/2EuER+TSUmhTX6rM
+	 Zv2JMkPAUtrd1WBnEdUsbjwvs42bPZkZoNKUebI0W61s1v7FxpilPHlhIWvef/iiptMEH
+	 AOdJ8PE/mNaxR3p9k3xL3uyoiXZda/BNAmQMMl7xOuGUgaXXkyu6pO8rjirJRY3X7ukpZ
+	 zEpVUVQ9184CzqBcx64GrLR2YGHotGph73OHfpgtW0vBQSl8FaIUvi2SRjKsACZj7hIA8
+	 IW1yOHWTNR0ruthi/Mzk9Se6FrXQsPPSnkopw2Biyd08REhQ30VwaKF85YKHiGpqRUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dljTcl6N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m7By6KC3;
+	arc=none smtp.remote-ip=74.125.224.71
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6457F606A31C;
-	Mon, 30 Nov 2026 15:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2B3606A685
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 15:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2B3606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dljTcl6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D701F000C1;
-	Mon, 30 Nov 2026 15:30:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052645;
-	bh=0y5Dz7D/+hSJ8HI+FAhMIwWR6cPi04EYMZnmMtLuN9I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dljTcl6NJHS1lbukbTfh7CKvpXd89qbaCntfYyCSY8OgdxNsftlSa4Ug4UZzuQkrX
-	 D6opddBhXwG8UYaBaE5JmH+qwc+m9Up6eFDMqBI7TAz0bzFg/qJUwxlmyWFRX7hAWA
-	 auWl2rNTN9wIFgJ3tnsql/YkBymX8LzC05MeqFydApwHmqq8kZX9Y+T5MdsqKR2loY
-	 +65fPx5z08uaIgO68nr9N0ilNszO7lc53htxM40iS9hODJEfDNKDc8tK9cX+5ouehT
-	 rIR+ZGI5f7SHw42gj4gXoobfXEa4QWAlCOEVEAxAUKZgX6c3joyPWg+eSujVYgoLbH
-	 GNr9PTCKGOXQw==
-Date: Mon, 30 Nov 2026 15:30:36 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, 
-	Borislav Petkov <bp@alien8.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>, 
-	Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2LdA9hmx5lDvXc@gremlin>
-References: <awlR9pQUjodcLjZK@gremlin>
- <20261127133756.455469-1-sashal@kernel.org>
- <awmJ2c87NSDjtSwp@gremlin>
- <20261127143124.1039470-1-sashal@kernel.org>
- <awmU4L01OH9kWEVv@gremlin>
- <20261127153902.1320179-1-sashal@kernel.org>
- <awmrvCPm6ZI7Yd7_@gremlin>
- <20261127165951.1741013-1-sashal@kernel.org>
- <aw1q05t0GOw_v9kt@gremlin>
- <aw2Kb9LzRwYzTn4N@laps>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m7By6KC3
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67dcb5f084cso18484462d50.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 07:31:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796052711; x=1796657511; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
+        b=m7By6KC3NGBD/OBuGA0NWDsc4rPOu3VL436ucbt4GUm93nruSZ4lq574j81nxTpEJz
+         QEU2y0gHhoaf/N7DvS0Z9ZhzKjxYTcMdDIwyO6PC0U2P8V2a2kHgbfp70cGA2szWdzde
+         12JiqoAP3kXihxI/PyRTtJEl0dN/Uy/OqBJ7gTLI95u+c+63cCLlXajYCDTcH7YDOgyt
+         cLHNXxKD/iEsgDFKXtwSwG59EpZGTHTeemJ+KkM8v5IVPxc4noQ162mrHe1qN8DnzvP6
+         w6yrge3ob0gPEUise9gZFHnX8NFfsiqAhigG6uC9U2z1dDQzl7g75tI3HFWsL79D8JAv
+         KeIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052711; x=1796657511;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
+        b=TwcBEzZ2LxJVFLM8eV66vItguL6/WXJqQrAjDzN3BQOQ/7S7oA0HG9apDaXbdzxftW
+         bmCPN/RaTEFeQcikVDEOVHKzXqkplY/UdHqoZ2CuIEz1JVvlqhshfND3+LHX9M5PBA91
+         Avd+XcipIRtxfurotA4Mu57mQBi/N83bVLvG0ldjIn05vUwSNli75rc4j+ChCJGTdVy+
+         BrBjHs+GuarDdG/J+wbbG5Ex2svWaW7S6FMfs1D8w/EkfuqQH4ur3iM1M5HABz9ywHbh
+         d5ZC2Kn5N80Qkj0Y8OBR2rhWweamwbkdcKdpFj5Tq8UuDH6tH2mkvAVkvDrFIFqxMxw5
+         oRTw==
+X-Forwarded-Encrypted: i=1; AL+hErGstZ2O4ZKVvJTlQYFwyloNcSrJM6/IeqE3mF8DD9VJkVf1bdKF9ObwS5c9aNYffObut2Y17g613wA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vGd7lQbryikLx7o+lrEwzbcvA3zN/PPGSxs8IeRJsBHgxR2lU
+	5daQgJHSHZBbPUIvNE8vgHEdr/7l1jP0WgKu3tMcD0o/C52YbbXVe+3U8NDnM0ua+QB2GCeyoSt
+	1KW/h8OOjgA==
+X-Received: from qvbpx16.prod.google.com ([2002:a05:6214:510:b0:91e:b452:ac2f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690e:4093:b0:67e:9b9c:e8dc
+ with SMTP id 956f58d0204a3-67e9b9cf102mr891026d50.87.1796052710377; Mon, 30
+ Nov 2026 07:31:50 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:31:49 -0500
+In-Reply-To: <20261125055416.1987174-1-starchang@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,153 +77,96 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2Kb9LzRwYzTn4N@laps>
+Mime-Version: 1.0
+References: <20261123144535.155300-1-starchang@google.com> <179553165359.3135.5730863120205025514@kernel.org>
+ <20261125055416.1987174-1-starchang@google.com>
+Message-ID: <willemb.22688a3beb69d@google.com>
+Subject: Re: [PATCH net v7] arp: Do not update neighbours from ARP in L2
+ multicast/broadcast frames
+From: willemb@google.com
+To: Star Chang <starchang@google.com>, netdev-bot+sashiko@kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Julian Anastasov <ja@ssi.bg>, Johannes Berg <johannes@sipsolutions.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, wangroger@google.com, starchang@google.com
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
-> Did you see the actual patch I've sent? 95% of it is an attempt to make the
-> commit message shorter, more concise, and only include useful details. The
-> other 5% is the escape hatch for Leon's usecase, which we could easily remove
-> in the future.
+Star Chang wrote:
+> Thanks for the review.
 
-Yup I did, here's the 95% of it about the conciseness (AFAICT):
+> > [Medium] Should these packets be consumed instead of dropped?
 
-"
-+The commit message **MUST** be to the point. "Patch formatting and changelogs"
-+in Documentation/process/5.Posting.rst asks for a changelog that conveys what
-+its readers need "in the most direct and concise way possible", and "Describe
-+your changes" in Documentation/process/submitting-patches.rst says what that
-+is. Keep the message as short as its content allows. Leave out markdown,
-+labels such as "Root cause:", a restatement of the subject, lists of what was
-+checked and the story of the investigation. Quote only the few lines of a log
-+that identify the problem, see "Backtraces in commit messages" in
-+Documentation/process/submitting-patches.rst.
-"
+> I chose to drop them because, with the knob set, ARP in L2 BMC frames
+> is rejected for neighbour learning, similar to how the IP paths drop
+> unicast packets in L2 BMC frames. But you have a point that ordinary
+> broadcast requests for other hosts would then show up as drops. I'm
+> fine with switching to consume_skb() or a specific drop reason if the
+> maintainers prefer.
 
-The remaining 5% is:
+> > [Medium] ... changes the semantics of an existing IP-only knob
 
-"
-+Every patch or series prepared with an AI assistant **MUST** come with a cover
-+letter, the "[PATCH 0/N]" mail that the patches are sent as replies to. This
-+includes a single patch; tool use that
-+Documentation/process/generated-content.rst puts out of scope does not count.
-+The cover letter holds the evidence that reviewers need to check the work. It
-+is posted with the patches and stays in the list archive.
-+
-+The cover letter **MUST** contain the following items, in this order. Do not
-+drop an item: if there is nothing to say, write that. For a series, say which
-+patch each item is about.
-+
-+1. The commit ID the work was done on, the architecture and configuration, and
-+   everything that was added to that tree to trigger or observe the problem:
-+   other patches, out-of-tree modules, fault injection, debugging code.
-+2. How the problem was found: a report (give the link), a test, a tool, or
-+   reading the code. Name the tools that were used, as
-+   Documentation/process/generated-content.rst asks.
-+3. Whether the problem was seen to happen: on the unmodified tree, only with
-+   the additions from item 1, or never (found by analysis only).
-+4. The reproducer, or the exact steps that trigger the problem. See below for a
-+   bug that is or may be a vulnerability.
-+5. How the change was tested: the commands, and the results without and with
-+   the change. Leave out the output of successful builds.
-+6. The complete output that shows the problem. For a runtime failure this is
-+   the kernel log from boot up to and including the failure; for a build
-+   failure, a failing test or a tool report it is all the output of that
-+   command.
-+7. What could not be done: not built, not booted, not tested, no reproducer.
+> This is intended. With the knob set, ARP in L2 BMC frames is not trusted
+> for neighbour learning: a forged GARP or broadcast reply/request with
+> sip = gateway is exactly the attack. Ignoring announcements and arp_accept
+> for such frames follows from that, and the knob is opt-in
+> (drop_gratuitous_arp already drops GARP entirely).
 
-< a bunch more lines >
+> The same applies to IPv4 link-local peers that broadcast their replies
+> (RFC 3927): exempting them would let an attacker forge those entries
+> again, so I'd rather keep it strict and document it, if wanted.
 
-+A patch without its cover letter is not finished and must not be reported as
-+done. Maintainers can expect the cover letter, and may ignore patches prepared
-+with an AI assistant that arrive without one.
-"
+The following two likely are rewordings of the same issues raised by  
+Sashiko.
 
-I'd hasten to argue this change is about:
+     Reusing drop_unicast_in_l2_multicast to block all L2 BMC ARP learning  
+changes
+     the semantics of an existing IP-only (RFC 1122 3.3.6) knob that was  
+introduced
+     separately from drop_gratuitous_arp (commit 97daf3314550). Existing  
+users with
+     drop_unicast_in_l2_multicast=1 and drop_gratuitous_arp=0 will now  
+silently lose:
+       - IPv4 link-local (169.254/16) connectivity against RFC 3927 section  
+2.5
+         peers, which broadcast ARP replies (INCOMPLETE entries will never  
+resolve),
+       - GARP failover updates (VRRP/keepalived/bonding/arp_notify), and
+       - arp_accept for L2 BMC frames.
 
-1. redefining what a cover letter is
-
-2. changing policy on single patch cover letters for everybody, unilaterally
-   (for AI stuff at least)
-
-3. getting the LLM to generate a bunch more text, but shoving it in the
-   cover letter
-
-4. trying to fix a correctness issue, not a succinctness one
-
-5. oh and be concise in commit messages
-
-Please reduce it to 5 only, thanks.
-
->
-> I think that some of the points you made further down in your reply argue a
-> similar point, that this series makes commit messages longer somehow, but this
-> really isn't the case: the goal here is to make the actual commit messages
-> shorter and better.
-
-I didn't say anything of the kind...
-
-> It wasn't because of some secret decision, it's because we already have
-
-Secret decision? What?
-
-> per-subsystem rules around commit messages that are incompatible with
-> eachother, so there's no way to write a subsystem-agnostic LLM guide that makes
-> all subsystems happy.
-
-I'm not sure what this is responding to even?
-
-> We don't have to include the cover letter part, but as you (and others) noted
-> earlier, just asking it to be more concise would not lead to better results.
-
-I didn't say that?
-
->
-> I suppose that I really want to keep the stuff that would go into the cover
-> letter is because I feel we need to experiment here and see how different LLMs
-> respond to our prompting, and we might need to adjust certain details based on
-> what we see. Without all the data in the cover letter we won't have the
-> information we need to make a good decision going forward.
-
-This is new... :) I'd rather we didn't experiment in generating more LLM
-output thanks.
-
->
-> > Also don't tell it to add a cover letter to single patches, violating the
-> > conventions of probably most of the kernel but certainly mm where out of the
-> > ~1000 odd recent single patches sent maybe ~20 had a cover letter, and were
-> > likely corrected on that?
->
-> So I don't like this either, but I don't have a better solution. We can skip it
-> altogether, but I'm not sure it'll make things "better" longer term.
-
-I'm still very confused as to why? The better solution is to just tell the
-LLM to generate less text?
-
-> Cool, if there's a strong objection to the cover letter approach, let's figure
-> out some other way to make it better.
-
-"If there's a strong objection" :) and you wonder why I feel like I'm not
-being heard.
-
-I'm not so sure reengaging here was the right decision...!
-
-Anyway, to keep it short and sweet - change this patch into:
-
-+The commit message **MUST** be to the point. "Patch formatting and changelogs"
-+in Documentation/process/5.Posting.rst asks for a changelog that conveys what
-+its readers need "in the most direct and concise way possible", and "Describe
-+your changes" in Documentation/process/submitting-patches.rst says what that
-+is. Keep the message as short as its content allows. Leave out markdown,
-+labels such as "Root cause:", a restatement of the subject, lists of what was
-+checked and the story of the investigation. Quote only the few lines of a log
-+that identify the problem, see "Backtraces in commit messages" in
-+Documentation/process/submitting-patches.rst.
-
-Only and I'll happily give a tag. I suspect others here may feel the same
-way.
+Is it in any way possible to address the underlying bug, without such a
+behavioral change?
 
 --
-Cheers, Lorenzo
+
+     >  out_free_skb:
+     >      kfree_skb(skb);
+     >      return NET_RX_DROP;
+
+     [severity: medium, confidence: high]
+     Every ordinary broadcast ARP request for another host on the LAN falls  
+through
+     here. Before this patch those frames exited via out_consume_skb  
+(consume_skb()
+     and NET_RX_SUCCESS); now they hit kfree_skb() with  
+SKB_DROP_REASON_NOT_SPECIFIED
+     and return NET_RX_DROP through NF_HOOK() -> arp_rcv() ->  
+netif_receive_skb(),
+     triggering constant dropwatch/drop_monitor noise and inflating  
+rx_dropped in
+     drivers that check NET_RX_DROP (compare arp_rcv()'s explicit consumeskb  
+comment
+     just below).
+
+     Jumping to out_consume_skb here (and removing out_drop_dst) avoids  
+spurious
+     drops on background broadcast ARP requests while still releasing  
+reply_dst. (If
+     drop visibility is specifically desired for broadcast ARP replies, only  
+drop
+     ARPOP_REPLY with an explicit drop reason and consume ARPOP_REQUEST.)
+
+Is that last suggestion a way to avoid too many false positive drop counter
+increases? Else, consume_skb is probably preferable overall.
