@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796065202;
-	b=FCQNpi7bPDBeMAPHHm87v0Opb1u+VtKVUoQRaStKssSsEiTrVhgIt1OwlZDSb05G0UsK
-	 QUMJUvftukKI89zmwJC9JW3Tntxdez7wthlw3W+S1lZvZT0Te87u1UcNtCtlu0T0A2l7F
-	 nGbjIHVMTaKaqLs+miw8KghnQPD2ym5kba8DyLIASz5UzHDx4VdShxV22W7RLzJt1Vzvc
-	 otfokwUk86+RXXn7qbBfRFF3PYlow/W4lKOeV821D1Ncj6A2RMn7zJhfLaImLcN90GTon
-	 soE+nPbsAZjepGxf6urmlMOZtmyzUe8Br73VHCbfwmJVWcyJHwdFNGl/sfG8JZwi1UQ==
+	t=1796067097;
+	b=rvTgfjimPFgmrvhn7Pc7I005va7vZ58ApaZje4RPVKWzspSlGZ1JilwPb6cFTTKCpw7D
+	 iO2nFfXYTCtUj2Itlt9KiinjWMM7uRxJdT9JPSP8xDAJCBea4jXiQABg9dBO4kqU6k00X
+	 02KyzCDTkwPmRp40YTUPskeRG3C2g0cFnR7so7JR/DBotHuvKzFARFsgdK68+eS5tATbS
+	 9HeIHdScB5YruPMl0hdtBUSmLPmoNOzw8HDpTvWqkXabb9EdaxdJqM1Bjniva4H25Ft34
+	 QzxIZfxLw9BNq6G9kvGIx6W0UjgwmSfKZ00+JpPsSCh1TNu0B42ZLreZ1p6c0aK2ccA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ovnhcvtSDL08acaqYFlRmx5Kd6ywXY5p1ymigWYZhRs=;
-	b=H6qjk4gfQqWqfBphELxBXXTpEG2dn7Js1DNceHZDA7L7j5abJaQMTEEo5WVr2iqEkjaF
-	 KEdiVQ4g7iJqP1jy8dRFzRjOaDj9/ZT9OTugfmZZybJIY2XQVB32BIqdUkSiZTk8wVvNY
-	 ULVcr4q5xNjYDzDI/+/gThPGbj6g0tpG4eIcyWV9BaleP1Gckj8M5NyCFbOVahc9GEmJt
-	 WUzCnZDomGmdkG2dtYMbwzDDqF8+V3gWoFD5wmF+fgYDwM8QjRmepzrsTGcGBnpJADCJu
-	 UYBpVr7auqa2lVHiYwiGy/xHXFchMVS6Mp10iRxzihRvFbsQov8mVzBjuIUZuC6R0LA==
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+	b=3+66u153Li8GZUnU0k9MUfeCR+cMaA3LVEMpXuPDhiJwqJJn+fT1VKWpreA+IdrEAitk
+	 YFOfcHnwSnJSmDycfB0YxaiLZOtbkzH1SeTv69FlaMDeJP/V7DHjzOLlJD0qcOFUb/1aN
+	 zsvKtFfdWeBeRLaj8LT9M215eQdAQmWT4gPtsC23RyXuU9xugIoAsDSVViNQ+1Uq2/6zE
+	 9vEooQppMuPtWKMg8u79AXr0/IeBrcTOxTvTOWlR4jeCRD0MwZIi4RwJR3QGzjvAtELCj
+	 13CDrD+2WOXHy1fDcmzWP3+bgzX6qEpMRO1ieQ8MZbVUVedlhkYVI3fdNjng0LeKajA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=amacapital.net;
 	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Bje+soTQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8A4606A333
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 19:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A8A4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745BB606A327
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 19:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745BB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Bje+soTQ
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae25c846edso73824241fa.2
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 11:00:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796065200; cv=none;
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da3d03263so11004870d50.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 11:31:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796067096; cv=none;
         d=google.com; s=arc-20260327;
-        b=Z93iQcwfjwoCayyKEBgYBRw5hHomFANvp770RvPLQNdDoeXvp8wOomxlObd1v87cmz
-         V81RBTIRNRh+gufjIXQsdlcPs3f9XknJ3/7ZlERuwqdmmHd0meukeveq1VLNGbf3eo4v
-         U0CJJGGKhV9AV5fPqbrVMe1RdsxzE/cFikHhdSPPmIHp3k2RvN1u1e2bmVVAE6jvIrpr
-         alCflfZD4eWGNkPwBNYZKVTwPers8zolv0ItPCOnlrikJQcciqNDzIbxY8qTQpaqFuJT
-         D+dJIqvVh300MTQfnPbIpwD2zl7VYyr4yOzOaDjlENQg1JmMkWd+/Zu1zC9v+GpFDWzN
-         GRnA==
+        b=TyhyAMyI9vUGDBX7Ty8o+L/kO45LDIcXvwKI/wYDqB/IWhjvwxEA3zg9JavPvd5tup
+         WSbNLODj2TmPNkbvCWE5olQa623Xn1DNGT3GbmAURMWR0iDSzZyKAhHBrMBelX2qi1I1
+         ZXOrEoIFRaomC9BnDwQX+TirFs5ySHvzcCAKIuc8OJqpljuTBsShvDTGPyNA0VCfniq5
+         Pck0TUz4adKlR1LuknmU/DW/WqKuJ5xUChoYdBfnQjbOVdNVQHKDjdd6tvHwcNgnOm1S
+         YVpi3Bj/reGTD4asHnWS1ZIoC3pPUBF8oXIV9Y9DK38LO2JLkgwqipOLqyE6OUvp4i81
+         7azA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ovnhcvtSDL08acaqYFlRmx5Kd6ywXY5p1ymigWYZhRs=;
-        fh=nHvWatHJQk96rKVIgcPA/0DAWWW2eK0xbqDyeKSBmXY=;
-        b=fmAKoil3EpvHtbJC0ifnI8j0xbPW6RAql+URJ2Qs8UWCdScdyqgNNNK6lGxFjdmbmF
-         jp8NCmlnNuMDlnE50vJHo9jmiN4VFKFAVRcsbh68tve7uP+MglbR+tHVETT6kyNKxsPC
-         NQcIJ3mOPFXAqiHoZYY6zs7XSrWhIkzRQ6L9BOayyx1DorWbRnFkQtP+z5AxZ9egqxwT
-         947taqXRH9ljXf8hFXK4kZUFTU9DTwJ1ModB/DnP9N/3ZwOw/3ciaHRjj/z8oW71/p07
-         gmd3XF7IMYdW54ZaWLGTqcACm/A2TDZQp5zTO1JAI4wVHFTkUD2mUTknnnXgdzvXMqHZ
-         iwPg==;
+         :mime-version:dkim-signature;
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        fh=sVCbYPiwsw0LKSpIXVQFvTzjlkC2DQ6KnOhCeBlJ6DE=;
+        b=qZSOqJSXotTg5WrNjCZQnUNCd9idIokyyQEd0Zn7jkydl3BLn8+Movfp5+88F3W9aT
+         LREojSzdb0dfvbh87LFmScDhqaw3W6RyEL9WpnUdITbuoTpaSNgqZXzXv95hKKkBkYuv
+         lFGJyqb+QvY44l48ikkmBHn0Swf1qGsNR2SK0sYOpe4YmTPd9zZD5A96hnoWq+wUfvUK
+         HoN9oHtP3R7wmTNIdlKN05pqjQOb0d7nMcsUzMyGM6cV17Vo2qOwOQCXhFcR+7yETgzU
+         imqWp8PcUVjgR++w5X77OAtoCu7fLB+Gw61bEoLbX1htVyhBpTqxw45j1E0HbyA7q+qR
+         6VAw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796065200; x=1796670000; darn=vger.kernel.org;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796067096; x=1796671896; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ovnhcvtSDL08acaqYFlRmx5Kd6ywXY5p1ymigWYZhRs=;
-        b=Bje+soTQMePnj9u2UBgEDCOMV8On8oeM/tsP4OqG8CL6Iue1K/eM9AkbXspN+lQJZ3
-         QW9nAxsO57Pk/Pndj985fkyg6u9YusEvfAfIIYe6YmJE7YAfBONQF4RMfvob98E4sGEt
-         thRGmIRQhVqNpQFpUk76Rh+nqiYB/0jNlTyZGPcmSW/bg7isMsRqBmNhnl4S8v5LFeDG
-         7eiCf1irzm1L7P103YrZdiWQeFzShoX9sFnfhrL4J0JMu0SzjcUAKuVsUZAoYNVlUKin
-         QX3eHwsBn3kA9N1KD2Mx2qfbAobl1dsefmiMUhyqrIxm8J0YTZmg78AGE6BnhEA03Grq
-         N/SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796065200; x=1796670000;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ovnhcvtSDL08acaqYFlRmx5Kd6ywXY5p1ymigWYZhRs=;
-        b=q0erUi/xZfIzYl5a2iaNdU3gwIOnbKskHZPxl7Ul02peicCBvMYyOcIb3rLxdetvP3
-         73PmBQFDEkFbl3lLTR3GWwdUCwkBzjO8bxz5zpibzB29L2KOm8Dz1LDy75+onrDaaktW
-         MkoEmWb/mN+gZVkjyxYtFYQo9datzovJXVkjxTl5IzNkxlDzKVow5eb7PGhhIkWValhA
-         Mk6gGBlhkSXhswBrM60SurzC0NMesY+IKA7DB2yPDYQiQntoAaeOAIdLxYBKBoeE05ni
-         gxC2JGm7khuPRlfjCND+kbQmG1q1E8D3e6Uq5bRw9mLOlk1phuRRJCUcjLwt89OQaV7J
-         dQ+w==
-X-Forwarded-Encrypted: i=1; AL+hErHw+hMVGEAxwli+CgExDkbZ7s+n82uXmv2DzcWcNFd0fUCERdf3btjw9dnUGFhWLlHKUyIUdBtHxHU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8X3BDZpsHok/FzQGu+L04UAv24lwgoPQ02JWIiaAaUhQEb0i5J
-	B1n4od1pq9KsSzZvfykDAKVCFjibeBJQZiTjKbFhTvaeF5pgjx5pyhbTLlfw3Iht+A6XvwP7qm9
-	i55+oDmDmRDUTkHWv5o7Ls2K5j8v+iPy37hElh0W8
-X-Gm-Gg: AZFdTZcsOVIQSLBwf564vd3umcsw/9XGU5t+s5wfGYAJ0Pk/uTu9fmQ5/PYzocB9Ewe
-	YQ0/cYNDpxsJ71DuAAYFyX0WQTV1q2QmPbNT/vCUxVfDQRNNGXcBU3bhHnj+2sdosYBOlHXeqMt
-	87DoVs+q2ontuc6TC1yPcOLba7OpjZWWqGpvbLf71rbR2gbcJ2FzFgjVOMcLJHLwdljiQdzVdpO
-	2QErit7B/O4rw3IS6wFtji6UNinxIUHQP0UcMCJlmwqeXFPpd+zxfrPReKopA/PkIgXVN47HdsD
-	XTFdOfGnwE6SaItHeIYyPPMCvZ27WULTO5nv7ChUxgE6GCZKrGN0XzYzW1PA/ChAIx7mFvSqTdf
-	O5QsepaBxs76QSIPRbqiXJ4Th/3MCilpckFVc
-X-Received: by 2002:a05:6512:3f0c:b0:5bf:b22d:bf30 with SMTP id
- 2adb3069b0e04-5c1bc8466b1mr12059552e87.11.1796065199611; Mon, 30 Nov 2026
- 10:59:59 -0800 (PST)
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        b=PEuEelGyXhdRAar8PDfzmPiPpttUiLyIHdESDupTaUaL5FSCegYgYm2BXuecJnMctm
+         19aIV3rP4VzftmgFgClKDsH4WZUzlmNdQgdj4xR8ehwuNNAhdIoEBES162etW3e8+N8f
+         X75z/JYcBT6QlRW+LcSjPkKatHc+u8TYj7dqjZ9A/1llGxLN/9jzDbxb2ttnvIpDQxc3
+         DyAnJKlxFjB4tk+NtX+j8ayDn+nSSjLA1SDTRfcUA0Pqz8NdjKrvBxKeCtsp4S0YXcKF
+         D4q3rkRrj8mLH2ph3PSjS++d0ANH8jzgBRxF5+Tj5uNGlMZUiXOBHxHxRI7yR9MfunPG
+         KRMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796067096; x=1796671896;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        b=ba/iPW2vMKcRB/Ak+A3bQYzabS6eDMOXgmtjjfeQ6zTAaYNmcXE6A5XsUrHJ5hMB5U
+         nB3kl6NdKn6CekTSg/uvFyGhxHHfHDBflbBZyRDbl51NA78nTklqmQvd9xv8teDDAPfE
+         TvnYaWfMpQucrC3Yaeoohfj2+jDw8JxSkXYlqj6CWkL0XALN59mCy7RlCIQPvk+A6G6z
+         DDKBSg8lrOIMuwVd/wvg1Gm4oJOPY3JWLTy6WgMoLTXS65dImu1rMNBtsE2oXOfQs1ij
+         Usc2rU+4VwxcGeW6r/8GlbqdSKZT9nXzrkFO8CAV5dAcl13VIBhSFXdSEMwfh14D+ygU
+         Sq4g==
+X-Forwarded-Encrypted: i=1; AL+hErGkwr5jKjDIJEqKESsMNNHBi9NgCPU7EO8Ma3mbgw/5nX8aQodg9UqJxWJrLmC3pNl0x0RZd7YsJRU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Bt30oF+fkbqT2Y7C43mDKHtY5zd5fOeqBCl2ZctHOzRdLeAtO
+	jkgEEf/r9F7vyVWwLqEk8LJir6tGudPgsFbwiebTS6DLwjHhjR0YDLPAUZ3YgxFizAmNoOhv53O
+	2Z8NSGjEjyB8aXNoikCas3jTDmL7Qp37tyNW3g2cu
+X-Gm-Gg: AZFdTZfZ0KG6g3E55c8Zm0s3vMS0mIG26FTZnmvmJQ8k8BVdwhOVsgLIo3cJebGCIs2
+	KPwbtDlIWpD9IEPVEOH8YpLOF30T6yn90R4DCwQX7sEQ6e1dTFX2a8HdqpplZwVmikKI3R3Z3kF
+	ezzE+q9PpOi3SRNpQFgrv5yPKztp2hvItBK7qY22VG8nTwkt9se8W3QpjvDwGdDa7UwfmDSaCLd
+	fY5euSQpQhu5OV6GMq8mQVzc6AsV7TbI44yP2ICTnaSvSyfQweVkRcA9hSIy7JiPI8+qQBmQiEz
+	EaY12iiu/5VibuanLA9yjmHSPrce7FxWi9ZdeG8rynCvd5cx4bYbLWK91QQAsa+401ijYvDPAOO
+	7Ob/dcfQQj7J4tF/HKqvYkmdMpuYVbRKQBjsM
+X-Received: by 2002:a05:690e:1444:b0:67d:b8a9:2575 with SMTP id
+ 956f58d0204a3-67df43f279cmr12117246d50.30.1796067096469; Mon, 30 Nov 2026
+ 11:31:36 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,15 +103,13 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
-In-Reply-To: <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
 From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 30 Nov 2026 10:59:47 -0800
-X-Gm-Features: Aa3M54r7TqyfX9Nbj1U-RY5BLpaEuHTu_WeFEQqMym5W_iCa_Jm4TZTy_nuPGHs
-Message-ID: <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces
-To: Christian Brauner <brauner@kernel.org>
+Date: Mon, 30 Nov 2026 11:31:23 -0800
+X-Gm-Features: Aa3M54rj6RGojO49SgiXSP_2-zkb2g5ubFsZHJUbtaW9Pa2HF2zEsbJU30zucG0
+Message-ID: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+Subject: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Christian Brauner <brauner@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com
 Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
 	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
 	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -130,77 +127,81 @@ Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.c
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-[replying twice because this is two different logical threads]
-
 On Mon, Nov 30, 2026 at 5:39=E2=80=AFAM Christian Brauner <brauner@kernel.o=
 rg> wrote:
 >
-> On Fri, Nov 20, 2026 at 09:09:47AM -0800, Andy Lutomirski wrote:
-> > Define a whole new set of privilege bits.  As a
-> > poorly-painted-bikeshed option, I'll call them eprivs (for exposure
-> > privileges - it's a crappy name but at least it's pronounceable).
-> > EPRIV_NET_ADMIN: may use traditional CAP_NET_ADMIN abilities (all
-> > CAP_NET_ADMIN checks will also check EPRIV_NET_ADMIN)
-> > EPRIV_FSOPEN_VIRT: may fsconfig, fsopen, etc a virtual fs like fuse or
-> > tmpfs or overlayfs.
-> > available, and that my epriv proposal captures much of this but the
-> > cap_userns proposal may be too coarse-grained.
->
-> I'm rather skeptical about this. It means yet another set of completely
-> new bits that will have to be checked all over the tree. Some poor idiot
-> (aka me) then has to keep "may use netlink at all" or "may clone a mount
-> tree" meaning the same thing while the code behind it gets completely
-> rewritten. So especially for the VFS part I'm very very skeptical. I
-> would absolutely consider splitting various mount operations off from
-> CAP_SYS_ADMIN into dedicated capabilities and I'd have a pretty good
-> idea of what they would need to be initially. But new "attack bits"
-> don't really do it for me.
->
-> I don't think that plumbing a bunch of separate bits on top is going a
-> good direction. I remain confused why we would go down that route
-> instead of just breaking CAP_* bits into finer pieces and massaging the
-> codepaths accordingly.
->
+> But I really really want to merge CLONE_NO_NNP. But please call it
+> CLONE_CLEAR_NNP from the other thread. I merged CLONE_NNP for v7.1 and
+> it sets no_new_privs on the child, so CLONE_NO_NNP right next to it is
+> going to be confusing.
 
-So I think there are two ways that my epriv thing is different from
-cap_userns.  On reflection, I think they're actually sort of
-orthogonal:
+I agree on the name.
 
-1. My proposal is completely decoupled from userns (aside from the
-fact that I suggested a bit that affects userns creation).
-Specifically, my bits don't have the complexity of being tied to a
-userns and don't have namespace-related evolution rules.  Instead they
-are simply a task-based upper bound to the privileges that may be
-exercised over *any* namespace.
+I looked at the code.  I think that the core functionality would be
+quite straightforward (like ten minutes total writing the patch and
+some more to test it a bit).  But there are two messes:
 
-I like #1 - I think it makes the API simpler and it makes it easier to
-reason about them.  The cap_userns proposal could be switched to work
-like this, too -- there would be a cap_maximum or something, and
-ns_capable would return false *regardless of namespace relationships*
-if the requested permission is outside cap_maximum.  (I'm not wedded
-to that name.)
+- apparmor has this thing:
 
-2. I'm making finer grained capabilities than we currently have, and
-they differ in a couple ways.  First, most of them split existing
-capabilities into smaller pieces.  Second, I think it's valid in my
-scheme to take an operation that currently does not require a bit,
-make it start requiring a bit, and default that bit to on.  I think it
-would be confusing if we added a new capability that was default-on
-(included in cap_ambient, etc).  Third, I'm actually doing this with
-EPRIV_TUNTAP and EPRIV_UNSHARE_USERNS.
+commit 9fcf78cca198600b27c44b4e50f00f8af3927f17
+Author: John Johansen <john.johansen@canonical.com>
+Date:   Sun Oct 8 18:26:19 2017 -0700
 
-If you have a way to deal with #2 that is tidier or more maintainable
-than my proposal, I'd love to hear it -- I'm not actually thrilled by
-the idea of adding a whole new kind of permission bit.  But I haven't
-thought of a better solution yet.
+    apparmor: update domain transitions that are subsets of confinement at =
+nnp
 
-I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
-new bit using the existing capability system is straightforward.  I
-suppose we could say that CAP_SYS_ADMIN also grants it, but then we
-have sort of the same issue as with NNP: there is lots of existing
-code, including things that will live in containers, that wants
-CAP_SYS_ADMIN and won't know how to handle having only a subset of
-that subset does not involve having the literal CAP_SYS_ADMIN bit set.
-(Even people's fingers typing --cap-add=3DCAP_SYS_ADMIN will get
-confused.  I even have a script that does that for reasons that I
-consider to be utterly ludicrous.)
+    Domain transition so far have been largely blocked by no new privs,
+    unless the transition has been provably a subset of the previous
+    confinement. There was a couple problems with the previous
+    implementations,
+
+I'm concerned that the whole mechanism is unsound with CLONE_CLEAR_NNP:
+
+1. ctx->nnp is a single label, but in a CLONE_CLEAR_NNP world it's
+possible for a task to set nnp more than once and to have labels that
+are not logically subsets of each other at the times of both
+enablements.
+
+2. As noted by the comments in the code, it fails to actually capture
+the enablement of nnp -- it captures the first exec after enabling
+nnp.  But one could set nnp, then set a malicious seccomp policy, then
+CLONE_CLEAR_NNP, and then exec and change labels, thus compromising
+the new label (but only scoped to a new userns).
+
+I'm honestly not convinced that #1 is an actual problem.  #2 is,
+although it's arguably a fixable bug in the code.
+
+One solution to both would be to disallow CLONE_CLEAR_NNP by an
+apparmor-confined task.  Maybe this is a good enough solution to make
+CLONE_CLEAR_NNP useful.
+
+
+selinux: The logic seems to all be in check_nnp_nosuid and its call
+sites in selinux_bprm_creds_for_exec.  This has a similar issue to
+apparmor's but without the exec complication.  A malicious confined
+task can set nnp, set a malicious seccomp policy, unshare and clear
+nnp, and then compromise a label where the policy did not intend to
+grant permission to transition to that label under nnp conditions.
+
+
+The problem is that my proposed apparmor solution doesn't apply
+cleanly to selinux, as there is no kernel-level concept of an
+"unconfined" domain as far as I know.  There is a "permissive" domain,
+but I don't think existing policies use it for the unconfined domain.
+
+
+Anyway, here's a concrete proposal:
+
+We add a new LSM hook clear_nnp.  The logic that one may only use it
+when unsharing userns goes outside LSM (because there is nothing in
+the hook that indicates that userns is being unshared, so it can't go
+in commoncap).  Apparmor implements it by only allowing unconfined
+tasks to do it (and apparmor devs are welcome to change this policy if
+it becomes useful).  selinux adds an actual new policy
+PROCESS2__CLEAR_NNP.
+
+Open question for selinux experts: does this need a policycap at all
+or is the handle_unknown mechanism adequate? Should the existing
+selinux_policycap_nnp_nosuid_transition be checked?
+
+--Andy
