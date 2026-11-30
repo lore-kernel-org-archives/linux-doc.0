@@ -1,127 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008958;
-	b=cnYpTuX70ZZSzNgkO/X9ZbciB9RnrfEtQRCQ3CN2L8UgxKodzKv7DcIpsVHARrsICl/0
-	 +9EAWAlzB9uS6swCL8bQ3sv2bGv7TW5zMhbOcZK8aKC3rKZuiby93Bm9eI2IZxuySggOw
-	 84XnLEU9lnu5keRh3gzFqkJrzNEYzEIP6blrUzY6V8dlidAhTk8exC9W069ODWgpPtivf
-	 luNO3yj+fprnUXtTIGz1mJUPupQOHd93JcaAemomAWb1Mnx7lQYRsDcLEwBeJHami+lrw
-	 OAD9dScEwY0gS5hruGKNJcWQlXiQm5ECs7OPXmBD55Zg8wGHizb04Yd9S3vo29ru7mQ==
+	t=1796009106;
+	b=2J6Walfq2HaUYCoqmI7PqH/gSMMfMw7VRTb5MoF1RXufxm3lx3PTyA5eL5moz4Xtjh3U
+	 G0hJ3YGvt7NfU7ItzRZPjKrc7WtYiu9cH0cJqZ/XBxDfatR6SE/fUp0Zav9QNIiLKZneX
+	 nV5w6yJFwwGCS6v8g6X+4yOb2oBXZOkcbk7jsk0C8WaNMbVKWZOjnUxsd/E3XK3ZLO0Uw
+	 YI7a5tLwJz2JvS4sSYqStGP/C8TNJL1x/4hbv8CcOCSta+HZEmg3P39vxkzSFqquN7GDm
+	 e69s4cdQfKy5Z6PDUz+8P/Gb0rCb/BWQEBXqUu4SBjVhrtkqbEdDRzDMUrZ35z4+n9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-	b=Y7b80FkVAo4mhryTrDrUl4rwxIv9SFDQkE5rhRKcrZQpi5H9RMsdPAgo8hl0EHukf3KX
-	 EokUmvPctLzVyttkgr/1kH0KhlJIPeUhQAPcImgmybNFrCYzH2itbZVhduzDZo2XLtjnt
-	 IaPcrOQxL2e8DBRC9sF1cUUWqGhT/w+72GKMR2xCV/aKEuXiO2FiSRJi9K8ZJXIaspXQ5
-	 /EI3kf87gZLrtJ+/pY6L3G5Q2P3wempBis5oDDmKq0s1KdUoNioLP4qbVKC69WW8qr76I
-	 2IVwy8DgdrBy/P/Ii3LGffwTRo8Kxj+2GJt1f2C335oSQd6TSA4+yDJmMCojIbKHz1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009106;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=;
+	b=WBM8yvUkxHHaHWbd6jKnWD/ZcAWhZ++LBCWnCi2Z3BwSjFwPOYDEuLgnghRlB/Ub/eqY
+	 ixRSLu7+lOtrIPsQkrUA0ejfgyZd3bwCJOQrmNAEdsxCELIddr5KTFu55t4ZASMANnikn
+	 jDRjWy5cTmqvs6dZyzQWPh4ZQRotREdL5Me6uorJdszNL4mA+5KNRJTYi9u5rpCh0sqJO
+	 f1LJH/ffUxmjg3imTeIe8nJu8zcBiS+mQ4zQmKUOLzTX8wFbb8QSJMls9+TW3NxciQpwL
+	 OWUK9027cDUTPHmBtNaMSUcuY7QCMtT4uOYxWMqx6DgZtuuwcF6xx+CrQp1kxWtCNow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=s0Mbg8WO;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6C2606A32E
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6C2606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081E5606A31C;
+	Mon, 30 Nov 2026 03:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 081E5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so85178015e9.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
-         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
-         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
-         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
-         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
-         YpuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=vszDxCybamiBxeptemDxkV+MHfKVLX/jeOa5IzpbVorJZxM11nn8ksaTT41sMIgzDf
-         8cXqi3slaFq9xCng26HhOud7m//0kbd9MTRxIp40wNPnn+RrC2GCFtWlrPY+Mu+Pj3WK
-         aWtuaMrOXCEJc7jiVXSFaiBGErHvJQWPd6dDKlJt1K57fn1WR15N9x4+yoN/s8eAyrCJ
-         FYGgAop2dWe9/iacPlYqz9ANY2OXq9LhwBnvdsAruH4BI2IyWvOC9zPawusccPT+vWd2
-         NkF/Ec/bo0ZngZDdeD/w8ukkrGribS+/U7/6lpjYA0e1SHlni0sNt0qOdz1SDpw2GTi1
-         4jAw==
-X-Forwarded-Encrypted: i=1; AL+hErGHs3tvUOov2FFGfwhFEqsquglYaAIkdI7QZ53huIEAbZZE+/LUyU+Uc7XWpKGqSU/s3SoBxD//9QM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qUrzCtF0xA3syJKmuoMBRxhdUYLR18H7E4YGCKdhdzo16iiuI
-	v5sRaCAKhvdem1EWRM0mb4iG26UqohLPlxricfboDHwfYGOmd3GtP6/G
-X-Gm-Gg: AZFdTZf5BMDDyuzlM9NuhcI2rGyxQIHakiry7TqGeRR8VLo1hw7Ttoz8HvkTne8u6p3
-	4DngwNXzM/MjP0aASespFEjz3qeolsslOuvV8NB008twd4pdu+WDLwC51vfac3wtK+XhoDuC6cf
-	kxAuMzZ5UMymOUgTI6gNoPRQCacF690e9KCZ6lu49Ex8/0LVHhpUJzuooAteTM+evjwJUYjemZo
-	TViMZRabmFC0v4qHgEtJoUALLD0rI3+O9/o+LNm/wFFTzIhhq7zJKu5+c67SImu6yDhW0mo62OK
-	7GCYCtKiHnwlILsFFuZajlhRl51z8j/OC6FukTLibeQMpp7KvJ4FfRd9L8pxzLGP3H7p5ckL55y
-	Sepm3tiBq9h4HFXz1bgw2eA5Jt4Ne5sGPA5kq6K/pjEn6o5yEmGVowZZlPfEHyxto5LBwk5WkfP
-	CFpuB4A8Cg3z4dX8exhxRg3+NKI32RdSRvwSbYh4gzQYkJvijcC19Ijl+nC/Mnh3NcEI8nHdcoH
-	JRvxFY9VpL8hj5d6rgefh8tgWNJ5Z8cl1iA3u5p+ifUDu1yFSaICGstZMqa/94GuiBn7JtSgier
-	BIVNKZWeOuxdFcX7RZ7iaAHUlg==
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-Received: from localhost ([212.73.77.104])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-From: Askar Safin <safinaskar@gmail.com>
-To: jarkko@kernel.org
-Cc: aleksa@amutable.com,
-	alex@amutable.com,
-	alexei.starovoitov@gmail.com,
-	arnd@arndb.de,
-	bpf@vger.kernel.org,
-	brauner@kernel.org,
-	containers@lists.linux.dev,
-	corbet@lwn.net,
-	dhowells@redhat.com,
-	ebiggers@kernel.org,
-	giuseppe@scrivano.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jlayton@kernel.org,
-	josef@toxicpanda.com,
-	kees@kernel.org,
-	kpsingh@kernel.org,
-	lennart@poettering.net,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	luto@amacapital.net,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	safinaskar@gmail.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	viro@zeniv.linux.org.uk,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
-Date: Mon, 30 Nov 2026 06:22:22 +0300
-Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
-References: <awqkft-e6Tbj7dbJ@kernel.org>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=s0Mbg8WO
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=;
+	b=s0Mbg8WOFWApn5C0xablrbqNKRpnz5NlTfM/DXlINqgYp63mtY+UgYHxg+31GI3xiIGAdJAHu
+	0HCWtCdYC3j4hyorpFNtsSh4I4IgQl1amfktrCRWjSolA2IjqW6eKIepXrTgp/R1rWdz2YLlDvK
+	bDTTiDBnaLo8qgGFyjrN4gc=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jd8W56GvJzcZxm;
+	Mon, 30 Nov 2026 11:23:45 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1A20B4056E;
+	Mon, 30 Nov 2026 11:25:00 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 11:24:59 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH 00/12] fs/resctrl: Support mba_MBps on MPAM
+Date: Mon, 30 Nov 2026 11:24:35 +0800
+Message-ID: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -132,149 +75,185 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Jarkko Sakkinen <jarkko@kernel.org>:
-> We all have things that I like but let's talk about facts instead.
+Resctrl offers two ways to describe an MBA policy:
 
-Let me clarify: I don't mean that we necessary need to have
-embyotic state. I meant that we should not have time window, when
-we execute code of container manager and in the same time we are
-already inside container. This can be achieved by different ways, such
-as embryotic state or (somehow) by atomic fork+exec.
+- The percentage interface writes a fraction of the maximum bandwidth
+  into the hardware control register.
 
-Every time I say I like embryotic state I really mean that I want
-any kind of mechanism, which prevents that window.
+- The MBA software controller (mounted with -o mba_MBps) takes an
+  absolute target in MiB/s and adjusts that percentage based on the
+  MBM counters sampled once per second.
 
-When I first learned about fork+exec in UNIX, I thought that this is
-very ugly design. Later I learned that this is needed to adjust
-state before exec, for example, opening and closing descriptors, etc.
+A percentage alone is not enough for an absolute budget. The bandwidth
+it corresponds to depends on the memory frequency, the channel count,
+the number of threads generating traffic, the access pattern and the
+traffic of other groups, and neither MPAM nor x86 reports the maximum
+bandwidth in MiB/s. x86 has had the software controller since 2018;
+MPAM has never been able to use it. This series makes mba_MBps work on
+MPAM.
 
-So I started to believe that fork+exec is clever design.
+What this series does
+=====================
 
-But then I have read "A fork() in the road"
-( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
-(disclaimer: this article comes from Microsoft)
-and I changed my opinion.
+MPAM refuses mba_MBps in two places:
 
-Now I again believe that fork+exec is bad design. This is UNIX legacy.
+- Its MBM counters are assignable, and supports_mba_mbps() refuses the
+  option when they are.
+- Its maximum bandwidth control is a soft limit by default, which can't
+  hold a single requester down to the target.
 
-Proper design should be what authors of this article proposing. Here is
-text from that article:
+MPAM also makes three generic defects in the controller reachable:
+- With a 16-bit fraction min_bw rounds to 0%, so the estimate oscillates
+  and can divide by zero.
+- A failed counter read is turned into a huge bandwidth.
+- writing the control register sleeps while the worker holds the RCU
+  read lock.
 
-> While a spawnlike API is preferred for most instances of starting a new
-> program, for full generality it requires a flag, parameter, or
-> helper function controlling every possible aspect of process
-> state. It is infeasible for a single OS API to give complete
-> control over the initial state of a new process. In Unix today,
-> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
-> demonstrated an alternative model where system calls that
-> modify per-process state are not constrained to merely the
-> current process, but rather can manipulate any process to
-> which the caller has access. This yields the flexibility and
-> orthogonality of the fork/exec model, without most of its
-> drawbacks: a new process starts as an empty address space,
-> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
-> execution, without needing to clone the parent nor run code
-> in the context of the child. ExOS [43] implemented fork in
-> user-mode atop such a primitive. Retrofitting cross-process
-> APIs into Unix seems at first glance challenging, but may
-> also be productive for future research.
+The patch organization is as follows:
 
-I totally agree with this. And this is exactly what Bacik proposes.
+- Patch 1-4: Fix 3 bugs related to MPAM MBps.
 
-Note: I don't mean that I agree with Bacik's design fully.
-I just want to point out that I agree with his embryo design.
-I also have a lot of objections to his patchset, you can see my answers to
-his patchset.
+- Patch   5: Fix MPAM so that adopting a configuration feature with its
+             reset value is programmed into the  hardware.
 
-Bacik wrote in cover letter (about existing containers):
-> and a task can be half way between two sets of
-> namespaces at any given moment, which is where a depressing number of
-> our bugs come from.
+- Patch   6: Add resctrl_arch_rmid_valid(), so that an architecture can
+             refuse the RMIDs resctrl would otherwise allocate, without
+             changing the rmid_idx space.
 
-He meant here set of namespaces of container manager and set of namespaces
-of container itself.
+- Patch   7: Make the default counter assignment mode generally
+             available. (Ben)
 
-And I agree. We should not have that half-state. And this is why
-we should have embryotic state.
+- Patch 8-9: Refuse mba_MBps where only the soft limit is implemented.
+             And uses that to set MBW_MAX.HARDLIM while the controller
+             is enabled.
 
-There already were a lot of attempts to finally fix fork+exec. Namely:
-- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
-- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
-- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
-- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
+- Patch  10: Extract the counter assignment mode switch from the
+             mbm_assign_mode write path into a helper of its own.
 
-> CVE-2019-5736 was also not a sibling process racing the pre-execve
-> window: it happened inside execve() itself via binfmt_script resolving
-> container-controlled #!/proc/self/exe.
+- Patch  11: Allow mba_MBps with assignable counters: mounting switches
+             to default mode, and restores the mode when the umount. The
+	     mode cannot be switched back while the controller is enabled.
 
-Okay, my mistake here.
+- Patch   12: Add KUnit tests for the cap and the hard-limit merge.
 
-> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
-> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
-> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
-> installing userland->user_ns. Until execve(), ptrace_may_access() checks
-> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
-> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
+On x86 the new hook is a no-op, and nothing else changes: the only
+systems with assignable counters refuse the controller, as their MBA
+is not linear.
 
-All this sounds like kludges, instead of proper design, i. e. embryos.
+Testing
+=======
 
-> I mean just saying but wwanting an embryonic task state in Linux is
-> backwards architecturally for any possible topic.
+With the MPAM MSC model in QEMU:
 
-We should break free from UNIX legacy.
+- From a ~9600 MiB/s baseline, a 7000 MiB/s target converges to
+  ~6945 MiB/s, and a 9000 MiB/s target to 8630-8770 MiB/s.
+  mbm_assign_mode shows [default] while the controller is enabled.
 
-Please, read this: https://prog21.dadgum.com/74.html .
-Especially this part:
+- Writing "default" to mbm_assign_mode on a plain mount caps the
+  groups: with 8 counters and 32 PARTIDs the numbers go from 32/32 to
+  8/8 CLOSIDs/RMIDs, and writing "mbm_event" restores 32/32. While the
+  software controller is enabled, writing "mbm_event" is refused, with
+  an explanation in last_cmd_status.
 
-> Enough time has passed since the silly days of crazed Linux advocacy
-> that I'm comfortable pointing out the three reasons Unix makes sense:
->
-> 1. It works.
-> 2. It's reliable.
-> 3. It stays constant.
->
-> But don't--do not--ever, make the mistake of those benefits being a reason
-> to use Unix as a basis for your technical or design aesthetic. <...>
-> Use Unix-like systems because of the three benefits above, and
-> simultaneously realize that it's a crusty old system from a bygone era.
-> If you put it up on a pedestal as a thing of beauty, you lose all hope
-> of breaking away from a sadly outdated programmer aesthetic.
+- A modelled MSC that implements only the soft limit refuses the
+  mba_MBps mount, while a plain mount succeeds.
 
-Next.
+- With 8 counters and 32 PARTIDs, an mba_MBps mount reports 8 CLOSIDs
+  and 8 RMIDs, 7 groups can be created, the 8th mkdir fails, and a
+  group with a 5000 MiB/s target is throttled.
 
-> The build phase on struct userland (USERLAND_INIT, before any task
-> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
-> step and execve() stay as it is.
->
-> It fully lives in the *pre-existing syscall paths*".
+- With 8 counters and 32 PARTIDs, a plain mount, an mba_MBps mount
+  and a plain mount again report 32/32, 8/8 and 32/32 CLOSIDs/RMIDs.
+  During the mba_MBps mount, mbm_assign_on_mkdir, available_mbm_cntrs
+  and mbm_L3_assignments fail with -EINVAL and an explanation in
+  last_cmd_status.
 
-Did you actually read Bacik's patchset? Know your enemy! :)
+- With 4 PMGs and 64 counters, a plain mount reports 32 CLOSIDs and
+  128 RMIDs, an mba_MBps mount reports 32 and 64 and allows one
+  monitoring group per control group, and a plain mount after it
+  reports 32 and 128 again.
 
-His changes to clone and exec codepaths are susprisiongly small, too.
-"copy_process" stays. Changes to "copy_process" are minimal.
+- The MPAM KUnit tests pass (including the new ones).
 
-In his patchset we first do full-blown kernel_clone. The most
-significant change is that new process has no (userspace) MM.
-But it has kernel stack and can execute kernel code.
-New task immediately starts executing kernel code (just as kernel
-threads usually do). Then it calls kernel_execve and executes userspace
-binary. Everything is very similar to user-mode-helpers.
+Kunpeng HIP12(32 CLOSIDs and 4 PMGs, 128 RMIDs):
 
-So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
-execute parent userspace code between fork and exec.
+- Baseline with no limit is ~82 GB/s:
+  - A 49 GB/s target converges to ~40 GB/s.
+  - MBW_MAX is written with HARDLIM (bit 31) set throughout.
 
-Also, "It fully lives in the *pre-existing syscall paths*" is not
-necessary something good. We should not be afraid of making big changes.
+- On a plain mount resctrl starts in mbm_event mode.
 
-Also, I just asked Claude about your fork and exec implementation,
-and it found a bug in your exec design:
+- With the software controller enabled the mode is pinned:
+  - An mba_MBps mount shows `[default]`.
+  - Writing `mbm_event` is refused, `last_cmd_status` reads
+    `Unsupported assign mode`.
+  - Writing `default` succeeds as already the current mode.
+  - `event_filter` under `info/L3_MON/event_configs` returns -EINVAL
+    with an explanation in `last_cmd_status`.
+  - `num_rmids` reports 128 in both modes, which is 4 PMGs x 32 CLOSIDs
+    either way.
 
-> One exception: if the process has no read permission on the binary,
-> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
-> until it reaches one that is privileged over the file.
-> In that case exec_state->user_ns after exec can still be an outer namespace,
-> and dumpable stays at suid_dumpable.
+Changes in v1:
+- Drup RFC tag as the discussion has been quite clear.
+- Make the default counter assignment mode generally available (Ben).
+- Refuse switching to "mbm_event" while software controller is enabled.
+- Switch the assignment mode from set_mba_sc() through the same path
+  as the mbm_assign_mode file, so that the policy lives in resctrl.
+- Treat adopting a config feature as a change.
+- Record only whether the hard limit is implemented.
+- Make resctrl_find_cleanest_closid() skip a CLOSID whose allowed RMIDs
+  are all in limbo, and take a CLOSID with no RMID in limbo without
+  scanning the free list.
+- Warn when there is only one bandwidth counter.
+- Document default mode and capped num_closids/rmids during mba_MBps mount.
+- Add KUnit tests.
+- Reorder the patches to make it more cleaer.
+- Rebase on v7.4-rc3.
+- Link to RFC v2: https://lore.kernel.org/all/20261112131255.4043381-1-ruanjinjie@huawei.com/
+
+Changes in RFC v2
+- Extract the step decision into a helper, with no behaviour change
+- Use bw_gran instead of min_bw in the estimate
+- Drop the warning when a monitor group gets no counter, as
+  the new cap makes it unreachable (Ben)
+- While the controller is enabled, cap the CLOSID/RMID space to the
+  number of bandwidth counters (Ben)
+- Link to RFC v1:
+ - https://lore.kernel.org/all/20261109132621.3862497-1-ruanjinjie01@gmail.com/
+ - https://lore.kernel.org/all/dc1398f4-b81c-4ad8-b706-df89a1622e6c@arm.com/
+
+Jinjie Ruan (12):
+  fs/resctrl: Do not update bandwidth from a failed counter read
+  fs/resctrl: Extract the software controller's step decision
+  fs/resctrl: Fix the step-up estimate of the MBA software controller
+  fs/resctrl: Take the CPU hotplug lock for software controller updates
+  arm_mpam: Treat adopting a config feature as a change
+  x86,fs/resctrl: Let the architecture refuse RMIDs
+  arm_mpam: resctrl: Support the default counter assignment mode
+  fs/resctrl: Reject mba_MBps when the maximum is only a soft limit
+  arm_mpam: Program the hard limit for the software controller
+  fs/resctrl: Extract the counter assignment mode switch
+  fs/resctrl: Allow mba_MBps with assignable MBM counters
+  arm_mpam: kunit: Test the capped groups and the hard limit
+
+ Documentation/filesystems/resctrl.rst |  16 ++-
+ arch/x86/include/asm/resctrl.h        |   6 +
+ drivers/resctrl/mpam_devices.c        |  53 ++++++--
+ drivers/resctrl/mpam_internal.h       |   4 +
+ drivers/resctrl/mpam_resctrl.c        | 157 ++++++++++++++++++---
+ drivers/resctrl/test_mpam_devices.c   |  45 ++++++
+ drivers/resctrl/test_mpam_resctrl.c   |  54 ++++++++
+ fs/resctrl/internal.h                 |   2 +
+ fs/resctrl/monitor.c                  | 188 ++++++++++++++++++--------
+ fs/resctrl/rdtgroup.c                 |  65 +++++++--
+ include/linux/arm_mpam.h              |   2 +
+ include/linux/resctrl.h               |   3 +
+ 12 files changed, 490 insertions(+), 105 deletions(-)
 
 -- 
-Askar Safin
+2.34.1
+
