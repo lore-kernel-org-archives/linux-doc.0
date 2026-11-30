@@ -1,99 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067097;
-	b=rvTgfjimPFgmrvhn7Pc7I005va7vZ58ApaZje4RPVKWzspSlGZ1JilwPb6cFTTKCpw7D
-	 iO2nFfXYTCtUj2Itlt9KiinjWMM7uRxJdT9JPSP8xDAJCBea4jXiQABg9dBO4kqU6k00X
-	 02KyzCDTkwPmRp40YTUPskeRG3C2g0cFnR7so7JR/DBotHuvKzFARFsgdK68+eS5tATbS
-	 9HeIHdScB5YruPMl0hdtBUSmLPmoNOzw8HDpTvWqkXabb9EdaxdJqM1Bjniva4H25Ft34
-	 QzxIZfxLw9BNq6G9kvGIx6W0UjgwmSfKZ00+JpPsSCh1TNu0B42ZLreZ1p6c0aK2ccA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067097;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067884;
+	b=e8osjRrw7gwfU1KoKke0vvlL8PxXChJNyHr3hWRSTnPerCUONaT1oAxqJnFUccDmibzh
+	 lgBkPJaBVnRb1HKVdwWdrwCIV8cOv9bdO2bhCNIXyuYrNYzbIEyd7rUufp23NevM04ekq
+	 ShopLPdlHYvFMSEIjPyeqpLTT0ZE0mfEa6uwbKSyGwJfys3LkuQC3pbkCG63RvJI7jlNH
+	 x8Wdwia1fgHRdbvcDUkGmXXRaPAO0emIffaMUvOxWSmh8Ew+xzXtv2cY27Zw01BMkAPmX
+	 21tWvYHhICPGJmxr54JZvVam/a7zisfhYgZoit9soMae/4cFLZrg/ZGwWP8Qv4U6Pmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067884;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-	b=3+66u153Li8GZUnU0k9MUfeCR+cMaA3LVEMpXuPDhiJwqJJn+fT1VKWpreA+IdrEAitk
-	 YFOfcHnwSnJSmDycfB0YxaiLZOtbkzH1SeTv69FlaMDeJP/V7DHjzOLlJD0qcOFUb/1aN
-	 zsvKtFfdWeBeRLaj8LT9M215eQdAQmWT4gPtsC23RyXuU9xugIoAsDSVViNQ+1Uq2/6zE
-	 9vEooQppMuPtWKMg8u79AXr0/IeBrcTOxTvTOWlR4jeCRD0MwZIi4RwJR3QGzjvAtELCj
-	 13CDrD+2WOXHy1fDcmzWP3+bgzX6qEpMRO1ieQ8MZbVUVedlhkYVI3fdNjng0LeKajA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hoUN+hRKKXpkIo4fh2Z5QGa+KntrRVSBHtTCVAa5YjM=;
+	b=r6uwS5WtmkqbfLKwzfvzYt+PYJIDQUaPypnCwLEnrEypmOPqxmTUJbNZbZCWYKAnmXpv
+	 yPKElfCXAAEsToxjPuTtj3CVjjaVo3GSfllc/roHJjB3K6tbg5SR0u5cMr8tHmDB+HaQ/
+	 k4/J28aN0mZZ5uxkY35ECeCzI0MXSw1w4v2RsoAJLKibnDPgJsp+JsL6X9qcFuai71bsQ
+	 5Jb6U+ApNLiFohgd2xwFPnwvdF5EtzBfHDw2UwqTXr4FOyvycY8+1M3d0qqeX3tizVy+r
+	 DMoPYsjdKOMEC2e9XpyCeA0ZiQAvLZjjEy3XKwte3S1QqRoD0dSL6OL7jwIQPjHNweA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u/ex7EjK";
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745BB606A327
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 19:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745BB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FBA606A334
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 19:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FBA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da3d03263so11004870d50.1
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 11:31:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796067096; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TyhyAMyI9vUGDBX7Ty8o+L/kO45LDIcXvwKI/wYDqB/IWhjvwxEA3zg9JavPvd5tup
-         WSbNLODj2TmPNkbvCWE5olQa623Xn1DNGT3GbmAURMWR0iDSzZyKAhHBrMBelX2qi1I1
-         ZXOrEoIFRaomC9BnDwQX+TirFs5ySHvzcCAKIuc8OJqpljuTBsShvDTGPyNA0VCfniq5
-         Pck0TUz4adKlR1LuknmU/DW/WqKuJ5xUChoYdBfnQjbOVdNVQHKDjdd6tvHwcNgnOm1S
-         YVpi3Bj/reGTD4asHnWS1ZIoC3pPUBF8oXIV9Y9DK38LO2JLkgwqipOLqyE6OUvp4i81
-         7azA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        fh=sVCbYPiwsw0LKSpIXVQFvTzjlkC2DQ6KnOhCeBlJ6DE=;
-        b=qZSOqJSXotTg5WrNjCZQnUNCd9idIokyyQEd0Zn7jkydl3BLn8+Movfp5+88F3W9aT
-         LREojSzdb0dfvbh87LFmScDhqaw3W6RyEL9WpnUdITbuoTpaSNgqZXzXv95hKKkBkYuv
-         lFGJyqb+QvY44l48ikkmBHn0Swf1qGsNR2SK0sYOpe4YmTPd9zZD5A96hnoWq+wUfvUK
-         HoN9oHtP3R7wmTNIdlKN05pqjQOb0d7nMcsUzMyGM6cV17Vo2qOwOQCXhFcR+7yETgzU
-         imqWp8PcUVjgR++w5X77OAtoCu7fLB+Gw61bEoLbX1htVyhBpTqxw45j1E0HbyA7q+qR
-         6VAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/ex7EjK
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ab4354db11so107558181fa.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 11:44:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796067096; x=1796671896; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        b=PEuEelGyXhdRAar8PDfzmPiPpttUiLyIHdESDupTaUaL5FSCegYgYm2BXuecJnMctm
-         19aIV3rP4VzftmgFgClKDsH4WZUzlmNdQgdj4xR8ehwuNNAhdIoEBES162etW3e8+N8f
-         X75z/JYcBT6QlRW+LcSjPkKatHc+u8TYj7dqjZ9A/1llGxLN/9jzDbxb2ttnvIpDQxc3
-         DyAnJKlxFjB4tk+NtX+j8ayDn+nSSjLA1SDTRfcUA0Pqz8NdjKrvBxKeCtsp4S0YXcKF
-         D4q3rkRrj8mLH2ph3PSjS++d0ANH8jzgBRxF5+Tj5uNGlMZUiXOBHxHxRI7yR9MfunPG
-         KRMQ==
+        d=gmail.com; s=20260707; t=1796067882; x=1796672682; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hoUN+hRKKXpkIo4fh2Z5QGa+KntrRVSBHtTCVAa5YjM=;
+        b=u/ex7EjKM7C1tp695lQ0hQqEx717PbIy4FwKfZp2plMIWCC1x/+klMCtUlSWFC9kuO
+         EiBGUTbHrUmAilPLFX54YvvqbAWtxsFBJEPdRNOW8ZZZKHH/q8HpbO6gyqoq5wzbAuUm
+         6El3/AmazS5PDFg1n176/BUwRLk2AqN2rLXzOI61gbVOf8YpjPIyVABPQLs9OsDl68m/
+         4UaioNJSJ4luxtKzx2e5mw2FrxTttImI72cBx715BXIgt4AOonYOWYa532kvEkMNpEXj
+         7yqzsyMfk/9XUZecxzF3tjO8de+M65k62LL0L2VNj+PbWBaqxOspiz41wwTW0pnot1vS
+         g98g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067096; x=1796671896;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        b=ba/iPW2vMKcRB/Ak+A3bQYzabS6eDMOXgmtjjfeQ6zTAaYNmcXE6A5XsUrHJ5hMB5U
-         nB3kl6NdKn6CekTSg/uvFyGhxHHfHDBflbBZyRDbl51NA78nTklqmQvd9xv8teDDAPfE
-         TvnYaWfMpQucrC3Yaeoohfj2+jDw8JxSkXYlqj6CWkL0XALN59mCy7RlCIQPvk+A6G6z
-         DDKBSg8lrOIMuwVd/wvg1Gm4oJOPY3JWLTy6WgMoLTXS65dImu1rMNBtsE2oXOfQs1ij
-         Usc2rU+4VwxcGeW6r/8GlbqdSKZT9nXzrkFO8CAV5dAcl13VIBhSFXdSEMwfh14D+ygU
-         Sq4g==
-X-Forwarded-Encrypted: i=1; AL+hErGkwr5jKjDIJEqKESsMNNHBi9NgCPU7EO8Ma3mbgw/5nX8aQodg9UqJxWJrLmC3pNl0x0RZd7YsJRU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Bt30oF+fkbqT2Y7C43mDKHtY5zd5fOeqBCl2ZctHOzRdLeAtO
-	jkgEEf/r9F7vyVWwLqEk8LJir6tGudPgsFbwiebTS6DLwjHhjR0YDLPAUZ3YgxFizAmNoOhv53O
-	2Z8NSGjEjyB8aXNoikCas3jTDmL7Qp37tyNW3g2cu
-X-Gm-Gg: AZFdTZfZ0KG6g3E55c8Zm0s3vMS0mIG26FTZnmvmJQ8k8BVdwhOVsgLIo3cJebGCIs2
-	KPwbtDlIWpD9IEPVEOH8YpLOF30T6yn90R4DCwQX7sEQ6e1dTFX2a8HdqpplZwVmikKI3R3Z3kF
-	ezzE+q9PpOi3SRNpQFgrv5yPKztp2hvItBK7qY22VG8nTwkt9se8W3QpjvDwGdDa7UwfmDSaCLd
-	fY5euSQpQhu5OV6GMq8mQVzc6AsV7TbI44yP2ICTnaSvSyfQweVkRcA9hSIy7JiPI8+qQBmQiEz
-	EaY12iiu/5VibuanLA9yjmHSPrce7FxWi9ZdeG8rynCvd5cx4bYbLWK91QQAsa+401ijYvDPAOO
-	7Ob/dcfQQj7J4tF/HKqvYkmdMpuYVbRKQBjsM
-X-Received: by 2002:a05:690e:1444:b0:67d:b8a9:2575 with SMTP id
- 956f58d0204a3-67df43f279cmr12117246d50.30.1796067096469; Mon, 30 Nov 2026
- 11:31:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796067882; x=1796672682;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hoUN+hRKKXpkIo4fh2Z5QGa+KntrRVSBHtTCVAa5YjM=;
+        b=wlJ3kPgrwP01sE/6Wk2IL0wsbyCinNkVIdFizmSOnWJyglI9CKuLAok/uDQpCPxQWR
+         d0G3n3bNH2PEEf59IUoJ4AC6XlXmSalbEI5/UquO1YpGZbTLwl/FrnWLKSa4fs/lss0W
+         wJhW10/V8TUEDPZ5vuV37XRtz70SrPcvVJ/UpZkNeJzVx0pf4GKZNIZumaMmnEZ7SuTE
+         VXR9ZVkbO19gLRo23qBemp7ZiO92TW046orfUd1zgxZxqF4Z6Er2Hm81p9m5fBPQz7/C
+         87oyudoxkgCYXxtTe1tk4l7XCIfbz6rSMgvwbgBtXI1fvL+Aph1gqxsh1/AIgGHEV8L+
+         Zfnw==
+X-Forwarded-Encrypted: i=1; AL+hErHqIpSZgvA02ewk7APcVsDoPctpyoMg0Ur1NNAssN15/pYscMaEGG8TUetSd1cyfbWZ9NubGRjtdvU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81XOIkEiOhvieNqkM08o06mmPiIfY28RS+/tAk/OmH7OBK7dCd
+	jN0PfGblu4TwARi2imtoWIQuhU0Xr7e6JuzT2S0fNqwQ2fvYLcC8VhSj
+X-Gm-Gg: AZFdTZfXQGcxqTj4quc2pDY404OFAMW3wdznK7kyf/rrofA7vPzf32K4+QaI3W+YXGQ
+	tmSsCSYgKtcTFrFjgESBpxft8Z1BsYhX9G8nPVu7V67mC0gu5BEfS1EOtE0v/cVfUJ0pNVVLTUJ
+	fv1I2cVkFWzMzPC7Zu3Z1Vc3X2dLbc+8WD06TrDTDhBwtoGQ556Hul3DAPs0OveefC3WrIkpxL+
+	sJze/SJxBqi+uOznKP6jmt+6N0I9NXs+skkn0Y9cjCWrlFc6ZIXvvSeX6Nb0OtLiwgXfuPp7FMv
+	12rI5ipnKKf9byiXNwAZA0oPU2AA7HIhKwaeanDLeq3wGsKhxcvQpXZAROxfNOQuMEKVQGCAdwv
+	WMzFSwcM3Zmnlr+4iLgcCseV3QMXKEKL2RVhZdxwzxYKMrOkb1bvme4TRNlOKmAHObVOBlCivMD
+	tYuRg3IDadMob7i4035OtPMdZo/sMAGOUL8K/5yj7RzElmGnSF17rmH/CrEOsNTp9AneVAHqOiA
+	pKv23YY+oYq/pabm0Vnwsl4TKkbZdcT9L0/waOXC+qs0Nxv2zSkoqFqatYcB+DaUuIrGLOCq/Ri
+	/bdPcKOZrMT2B8rFXj5NjIVAioWyyKZ71dPL/wmivcSmxhMP/lST0DBnQOUjXFwdYkoYn7h0NwM
+	9R0idbsbehkOWw6xYfh48RaCYMItgrtvySrLAOgB4/vsu5cptwsAYlj4o41s=
+X-Received: by 2002:a2e:a805:0:b0:3aa:f8c7:d10f with SMTP id 38308e7fff4ca-3ae7f8d52a9mr93907481fa.3.1796067881691;
+        Mon, 30 Nov 2026 11:44:41 -0800 (PST)
+Received: from Lauri-G-Pro-14-M4.intra.lakuz.com (n2vuxegc87delgtevwp-1.v6.elisa-laajakaista.fi. [2001:99a:2ab:bb00:9c18:5f1f:cf38:e609])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3afa4fd8fe9sm40821241fa.2.2026.11.30.11.44.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 11:44:41 -0800 (PST)
+From: Lauri Gates <lauri.gates@gmail.com>
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Eric Biggers <ebiggers@kernel.org>,
+	"Theodore Y . Ts'o" <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	Christoph Hellwig <hch@infradead.org>,
+	Dave Chinner <dgc@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	linux-nfs@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-unionfs@vger.kernel.org
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+Date: Mon, 30 Nov 2026 21:44:35 +0200
+Message-ID: <20261130194435.61572-1-lauri.gates@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
+References: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,105 +126,40 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 30 Nov 2026 11:31:23 -0800
-X-Gm-Features: Aa3M54rj6RGojO49SgiXSP_2-zkb2g5ubFsZHJUbtaW9Pa2HF2zEsbJU30zucG0
-Message-ID: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
-Subject: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Christian Brauner <brauner@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 5:39=E2=80=AFAM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> But I really really want to merge CLONE_NO_NNP. But please call it
-> CLONE_CLEAR_NNP from the other thread. I merged CLONE_NNP for v7.1 and
-> it sets no_new_privs on the child, so CLONE_NO_NNP right next to it is
-> going to be confusing.
+On Mon, Nov 30, 2026 at 07:43:54PM +0100, koraynilay wrote:
+> Hi, can you try with this diff and setting both get_only_masks and
+> has_masks to true in ocfs2's code?
 
-I agree on the name.
+Tested. With your diff, FS_IOC_SETFLAGS sets and clears all six ocfs2
+flags again, so the may-share series can drop its VFS patch.
 
-I looked at the code.  I think that the core functionality would be
-quite straightforward (like ten minutes total writing the patch and
-some more to test it a bit).  But there are two messes:
+One case broke: on a reflinked ocfs2 file, file_setattr() with
+AT_FILEATTR_MASKS now fails with EOPNOTSUPP, setting or clearing
+NOATIME. fileattr_set_mask_to_rmw() fills the unrequested xflags from
+old_ma->fsx_xflags, which then include the read-only may-share bit. That
+bit is not in FS_XFLAG_RDONLY_MASK, so it reaches ocfs2_fileattr_set(),
+where fileattr_has_fsx() rejects the request.
 
-- apparmor has this thing:
+Could you fold something like this into v4?
 
-commit 9fcf78cca198600b27c44b4e50f00f8af3927f17
-Author: John Johansen <john.johansen@canonical.com>
-Date:   Sun Oct 8 18:26:19 2017 -0700
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ static int fileattr_set_mask_to_rmw(struct file_kattr *fa,
+ 	/* RMW filesystems expect to not have any globally read-only flag. */
+ 	new_xflags &= ~FS_XFLAG_RDONLY_MASK;
++	/* Nor xflags FS_IOC_FSSETXATTR lacks, e.g. MAYSHARE. */
++	new_xflags &= FS_XFLAGS_MASK | FS_XFLAG_PROJID;
+ 
+ 	new_flags = xflags_to_flags(new_xflags);
 
-    apparmor: update domain transitions that are subsets of confinement at =
-nnp
+PROJID stays because the code below reads it before stripping it.
 
-    Domain transition so far have been largely blocked by no new privs,
-    unless the transition has been provably a subset of the previous
-    confinement. There was a couple problems with the previous
-    implementations,
+With that line added, all my checks pass on xfs, ocfs2, overlayfs
+metacopy files and ext4. Tree: v7.4-rc1, v3 1-3, your diff (zero
+rw_mask returning -EINVAL as in your tree), the may-share series
+without its VFS patch; x86_64 under QEMU.
 
-I'm concerned that the whole mechanism is unsound with CLONE_CLEAR_NNP:
-
-1. ctx->nnp is a single label, but in a CLONE_CLEAR_NNP world it's
-possible for a task to set nnp more than once and to have labels that
-are not logically subsets of each other at the times of both
-enablements.
-
-2. As noted by the comments in the code, it fails to actually capture
-the enablement of nnp -- it captures the first exec after enabling
-nnp.  But one could set nnp, then set a malicious seccomp policy, then
-CLONE_CLEAR_NNP, and then exec and change labels, thus compromising
-the new label (but only scoped to a new userns).
-
-I'm honestly not convinced that #1 is an actual problem.  #2 is,
-although it's arguably a fixable bug in the code.
-
-One solution to both would be to disallow CLONE_CLEAR_NNP by an
-apparmor-confined task.  Maybe this is a good enough solution to make
-CLONE_CLEAR_NNP useful.
-
-
-selinux: The logic seems to all be in check_nnp_nosuid and its call
-sites in selinux_bprm_creds_for_exec.  This has a similar issue to
-apparmor's but without the exec complication.  A malicious confined
-task can set nnp, set a malicious seccomp policy, unshare and clear
-nnp, and then compromise a label where the policy did not intend to
-grant permission to transition to that label under nnp conditions.
-
-
-The problem is that my proposed apparmor solution doesn't apply
-cleanly to selinux, as there is no kernel-level concept of an
-"unconfined" domain as far as I know.  There is a "permissive" domain,
-but I don't think existing policies use it for the unconfined domain.
-
-
-Anyway, here's a concrete proposal:
-
-We add a new LSM hook clear_nnp.  The logic that one may only use it
-when unsharing userns goes outside LSM (because there is nothing in
-the hook that indicates that userns is being unshared, so it can't go
-in commoncap).  Apparmor implements it by only allowing unconfined
-tasks to do it (and apparmor devs are welcome to change this policy if
-it becomes useful).  selinux adds an actual new policy
-PROCESS2__CLEAR_NNP.
-
-Open question for selinux experts: does this need a policycap at all
-or is the handle_unknown mechanism adequate? Should the existing
-selinux_policycap_nnp_nosuid_transition be checked?
-
---Andy
+Thanks,
+Lauri
