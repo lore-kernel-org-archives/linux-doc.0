@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005832;
-	b=dn6NhXc4nbfLcPxcyUD6Emb2a9zE+HJv/gx4JQM2F3l885qCWxs52WTgVyIOdIeYkHbr
-	 IqQh0cCFpcuXej9Z7nfXyf3BDPkeiM1KJNlg5PvSY20n3UJjdGhqJXbJp9oWdSYFjPmFD
-	 pOUIhjYqCaFNNLu4/nHxJyVEq6MB1Qvzt9biF6JThb4TPQsJYU8t4PjxTQqzZkAD5axJ3
-	 3Oana3t/OgMbFr+Ov2wXf9Xj+exydAvirXq3Gm1RbY/ZlRa73ohdy59Vbtp7ubkldMNp7
-	 kchSTfOgIrOg4kWPhygyLfDKSpCM1DbE2VHcLtOSILAc5ycJc2/58kiyJqIK039FspA==
+	t=1796005841;
+	b=B4M8kCdwGH9LzrGckBdnupgaNXc3YCem9tEUykI5KwL+hiYqPHHJ2Rel5IhYhQzqVXkZ
+	 ASjxKc9zVKtW3B5XQFS6kdfBsrDpzq5TfcuaTg+RgHiOvijJG2n+AQPeM/i1ib7gqRlX/
+	 BFWBuLxof3zxVrkIo/y6bixJVN6G7NrIbxgyNJWFdx7Ie23UzLqb6Ow6K2sBx1juBxV6o
+	 Rg0qBgO0z3Ex2MvRuy6tBoijsu5HZAY9xfExhgEwDQme40ZdcExmFCT6Y/1EFFYa+Fzfm
+	 DRraB1k4lh1ATbb47o2h3pLLMI4yuzvKaLjQZcMzUzBiy9zN+bys38aVdw40XKx6k/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005841;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-	b=AIyNxh9oAjim00yXTy5otIiaBeCciQ40XoPirN+GRnWHpOIbiD34ovrIUvu+VPIv56yD
-	 lGZbhscY6PaFPQphz0KMELUkasqusuXM9YZkRXSRzQRDsnYFT2ZvQPufdnsDEmJvpV6FH
-	 7SFKEM4uZ5Igw7uyYDCOXTHluKScGZvJUPaHAMHcBa/HI2o/DaveclPL6Q/T//lPOF0qG
-	 T6n+iqyA73VtZUtSTkh58wUxMo5Z+Hw8/0g231iuKjKg7+QX62w5PgaEELE38w/N6lz5A
-	 /aa2+kZFZ5WiEYguw0DbuLLHoc4WdRQvhvNquqqBdVtFAGKwO+bMVilEWexWRoW4SQg==
+	bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+	b=wsltQm4w9ea+SPhFzG5G6uJ8KY4bVuKgUYrsQBjwy/SLj1lMBmcTr6uUx+aQEa316In1
+	 R+RV4rYCpx4EVbIwj0A9KPLGZcDudWa4xoGT6NysQtO/czJEECcTWUrqBIa+VzB60QxI3
+	 NHE/5If6+R/NtBomhalPsU/e0JuMnMKfQ/Fga6Q40rvrTEzcfAPLSLKhn/Dt6H0f/VT4r
+	 fPQXaYF37dkteXQWTkY+FoYKx/ogkEheENi2QNGq31oSS9h87ezRyCr/zPMvx8Zcmt5tV
+	 y0CcmnnBJtZs1+w4cduXVYCrURfe5mmOOJDxN5KCAj/+aYbsmBGDMif6vLY/wt1JjYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MD7CptDG;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="HH/lmm6N";
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72115606A325
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72115606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15964606A31C
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15964606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MD7CptDG
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso5562140a12.0
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:30:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HH/lmm6N
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde827b7b95so3333238a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 18:30:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005832; x=1796610632; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796005840; x=1796610640; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=MD7CptDGyByR6VCD29kmDKRyCCQzlJ9lXZsh2GbHw1BofOdbvArB5CP9vsgM03BuSY
-         COot6Oyzah1i81ImBEjxdvIy0HFTnzvKaE9beNMRgyZi4tUDk081HUleT9gzBAnPrs2y
-         PPnZT2KsfFGGBVpiX8qCh3vNowwFeIInAsrrJbdK/FjFQqc/eWhRB51o5+XewaeIt5Dd
-         Ar8rFSdL2pqfek7VHjALrthtAXMk7AqdXm/LUb4vtGbtf2RWmZxhX2s+PMsYNB0xJQSY
-         f4g2S8x7y84qNtmyZHTfPOYEOPmG3P0KCccmFkbeSfBeRvIiQbCjnrwlz+VqyjIcjTXu
-         MKJQ==
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=HH/lmm6NJGw22AB0fLJGMVgGBe81CvPbYrfk5UDqjGAXWYFeAGn35Be2V+xc2hz13U
+         yXKDg70vMDikhYAwopeE3hSNoL7TSAK7jOApXXvNdQKhh9fI9D2RdN94GH7UeJTNFPFZ
+         6iD3DRjsg0hZ+szHzi6wPAyHT5KW147M293Kb3z9RMQxZQFuMJ4c/FU2FiBlXLJYLCQt
+         sDLM8z+hwY3XmLh6VkIaQ7kdXBKfkyXrnBVyV4kpRVnuTE3F6UGiBzM962sFYOlasczY
+         KO2RR9qduZzON3Vj/B7UsclrNiEJ72uWsfco3nXqP8yEMP2pQKQYIPsS52hTtKhX04DZ
+         LLeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005832; x=1796610632;
+        d=1e100.net; s=20260707; t=1796005840; x=1796610640;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=BC9Z85UdT8IA5BGah7WkQjlvvQFOK2OiwfmaByD9RMclPt5y9frcYxdbCiJjjX535n
-         qr4ZtQRYiePiv47wsR5AbNyqaiU68xlz6TVCHyQ5JfMaMRacro+6vnKvkz3oDUidgij5
-         aI1G8U2qz9OHKM4K2y+2f5T0Sh3KBPr/EThjgT2lxj0yVelnj9ZlSyvCvbDxuMPcftNG
-         b87bmS69xu4KsJE1URV37mlSZF7tAIv9tkkh0WW7BBmNNEog5Ltes1n+OGvsU1cd2BgA
-         vHsiEXNylp7KwxD/lUgGZisN4pz/RRDFoIlceOsrfD2CKdy8HlBXtJ5SoWUhgtFmS7WQ
-         iItg==
-X-Forwarded-Encrypted: i=1; AL+hErHFBO2yisWB8WMHM6jcVRhh2hF6DqUB8UKozR2jODB4/xxA2SKh+iBCptKNjnBGhUy8mligeTrnJBI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Rvt5KVLkaFMaDmihWmm6aVEfWlk1i+2fg1YZxNvduwJRLGD22
-	hq/JjSY78vI8dlXXcn0SV1VDcIhAr9pQDtznmDgJrisqe73S+Bf3v3uq2A5ISlY6lrM=
-X-Gm-Gg: AZFdTZd+1DeqoziCPVOgmLnat09s9GSBMgdY67PXABONhA1LyDhUYtPn1ujZISWQ1km
-	TsvfBNnUbrY3g+JPg1+XeOzo4SaoVMmQrxHkZ9mYMtCdBsKXpKyMXXPQ8+Nc9uNoSAtj5eqbyzp
-	AGAMCQ7DMfB7x+7kBu86iiBifg2DUeNw/OwSmyJ9IZMXenoDBYKXor+PxJjO7YtEzMgukxgPd+o
-	UWUltHdSMGTLJ6CUcIioqUo5WSiQ2pxQZCRgYrXwdWAnTvra1QJwkr0jkQ9Q4mQGr/zndiH9+Gu
-	X5DX0YXT2svqn8mYknkBjqm55Px2nWqhLMbrwsoSGlF7bILX7Qm2UPOUvVpXrzK5g8sg2XUxhrx
-	uPnHvW4/5hH+2CmrvaVqx8igDW8Bm45DkJLRdVObJzOMDc6xIi5Hds4m8EwxbFSJx41QU8C8QEV
-	l6k9N4rI0OtLz/LRbzvlZSxwImGltIt/qThoLwVALwt90YWpIC4MDj9TRXkJv6Bn5/WNXz5bElS
-	A5ZmosfrfbG22Ob8gXLsWCk66pZWthhZeQcHDPNTwefqJWLJbO/GQgsWd2cjsfk3/7cnMRR+UAN
-	UA7lDyK24U0CPUHnsiivCPUKaAc+z95t8Ba6bBLC+K9N8SnVn4JJkM3jJkp60TNA1eA2
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34025499a91.11.1796005831567;
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=FyoO9I/8pIq7hX8yIPlM+ZLHm4yo62O9V1OBxIaHC+w8UIawp9WzhKAl9Wt0k+gWMl
+         BDwI6EOzzmkpSsScw8vc8t9+xe92kZzHShB7pBBBgNqucv32PQRQE0rmQhTus9OcLXSi
+         UgxtLrN0DLvuz+WhW/AP/l5gqBjcrthcyFLC1DOPEBtEa728DfuqLu0yIPBNYQ8wtUr7
+         xhDaV2ZA8QTdLYET44MJ7m7Dbz77E9OkA0zWRXJsgYE6CxsiIW0h7y+2/7DYhSCbcQRx
+         1TI50+mQmFLID2U/02cIvFBrLKLnxiTyKwBl2JO//oubenot7PeHWaPEQmA2c5AL85xB
+         mQQg==
+X-Forwarded-Encrypted: i=1; AL+hErGI38PmZxDy7kHnkAXtU+B7fthZdXvGwMfhKg/nWJlWVe6wT40B5kVmz2NIGLfa2PmVZ31u0KsM9h0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Cv2VGsSFtCnwYe5z55rUbeqlScwrMR+wh8DfLDaojCvOxnkhv
+	NOWJdM3QoHjKoG7rMmNpuImE8WF2SsnMEOejYA0Gszr9ztf+tLWK4an1142epSkZIzw=
+X-Gm-Gg: AZFdTZcQAIzjzk5ESRx7I555Ly6VfSQpcPkpHcCHKjR+OhSlV/NB0UJEldDOVrl9RCw
+	g59ZYmq8MbivLbWdFTMk1CX6Jy2vkDbfJ3If0t+pSi41eaKpcMCc2+Y5jY8Va54lMrjIA7wQOLQ
+	ZMbTHPffm9srwvu1hxeZ8a5w+kjKI6RFv4p8bJLKtY/7U8IwrrcEJMueO+1s2kIbdQVtsuROPRO
+	WEayngYMzle0nqB0lg0G1HoacNYTwfnyKE0Z62Zg0rXGu7HyVR0n9y6TEKkjmWlxXu0Nu/CAbag
+	/tht1E5/k3Gc6ULuk7Fez7Ql0z9/Zqf4C27g2a9mDVW8zGg78HOKvLaT0RSEqJVTXWYNNHy6x4b
+	KLV1fUKcJiZqgK5wkod+iPgSDw1XpXo8NgAwaDJVfpLdUG8iewyDWxacSii5DI6ze9obN2gj2O+
+	79d4Wn6j9FiecriWq0sj7UmQszDBUYu9P+mnseuOqCWsGbwq3xDGAsWw/Fq2Zj71EEWfLeW7x6t
+	/dIMkiAcynNmBfT9W4PE2pXKhNhmyPx8RV+orzusDWgZUDdJ8/3gKp2uZ7xrCGCSk8Bwr5bmsjZ
+	1qI1lZaG01xEKq26tYSDQb/5k3rarOPPnYn0a1d7+1hZTuGe+cQvf0cPBLp4YlWgafEw
+X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr28557514a91.4.1796005840346;
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.22
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -104,9 +104,9 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 03/13] resctrl: Add a release hook before logical control ID reuse
-Date: Mon, 30 Nov 2026 10:29:19 +0800
-Message-Id: <20261130022929.71748-4-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 04/13] arm_mpam: Record PARTID narrowing capacity per MSC
+Date: Mon, 30 Nov 2026 10:29:20 +0800
+Message-Id: <20261130022929.71748-5-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
@@ -121,108 +121,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A logical control ID may be reused after its group is removed, but any
-remaining controller mapping would make the new group select the old
-policy. Add a release hook after tasks and CPUs leave the group and
-before the logical ID is freed. If release fails, keep the group and ID
-for retry; apply the same rule to failed group creation by quarantining
-an ID whose entries cannot be released.
+PARTID_NRW_IDR reports the number of internal PARTIDs provided by an MSC
+and is not selected by RIS, so every RIS in an MSC sees the same
+capacity. Record the internal PARTID count when the first usable
+narrowing RIS is probed and use it for the existing request PARTID limit
+instead of reading the same register for each RIS. No functional change
+is intended.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/x86/kernel/cpu/resctrl/ctrlmondata.c |  5 +++++
- drivers/resctrl/mpam_resctrl.c            |  5 +++++
- fs/resctrl/rdtgroup.c                     | 16 ++++++++++++++--
- include/linux/resctrl.h                   |  3 +++
- 4 files changed, 27 insertions(+), 2 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 25 +++++++++++--------------
+ drivers/resctrl/mpam_internal.h |  1 +
+ 2 files changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-index f6ecbf10ca700..4635069df6174 100644
---- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-+++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-@@ -118,6 +118,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 27abf60f4d675..e2791d5368765 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -1131,25 +1131,22 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 		}
+ 	}
  
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 			    u32 closid, enum resctrl_conf_type type)
- {
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 9d34b1c214d32..72b4f2b2e4b6e 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1562,6 +1562,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
+-	/*
+-	 * RIS with PARTID narrowing don't have enough storage for one
+-	 * configuration per PARTID. If these are in a class we could use,
+-	 * reduce the supported partid_max to match the number of intpartid.
+-	 * If the class is unknown, just ignore it.
+-	 */
++	/* Cache the MSC-wide limit without probing unused resource classes. */
+ 	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
+ 	    class->type != MPAM_CLASS_UNKNOWN) {
+-		u16 partid_max;
+ 		u32 nrwidr;
  
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
- {
- 	struct mpam_resctrl_res *res;
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index caa9fe68308e5..30dfdc1edbf00 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -4125,7 +4125,11 @@ static int rdtgroup_mkdir_ctrl_mon(struct kernfs_node *parent_kn,
- out_rmid_free:
- 	mkdir_rdt_prepare_rmid_free(rdtgrp);
- out_closid_free:
--	closid_free(closid);
-+	if (resctrl_arch_release_ctrl_entries(closid))
-+		rdt_last_cmd_printf("Control ID %u quarantined after failed creation\n",
-+				    closid);
-+	else
-+		closid_free(closid);
- out_common_fail:
- 	mkdir_rdt_prepare_clean(rdtgrp);
- out_unlock:
-@@ -4209,7 +4213,7 @@ static int rdtgroup_ctrl_remove(struct rdtgroup *rdtgrp)
- static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- {
- 	u32 closid, rmid;
--	int cpu;
-+	int cpu, ret;
+-		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
+-		if (err)
+-			return err;
+-
+-		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
+-
++		if (!msc->nr_intpartids) {
++			err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
++			if (err)
++				return err;
++			msc->nr_intpartids =
++				FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX,
++					  nrwidr) + 1;
++		}
+ 		mpam_set_feature(mpam_feat_partid_nrw, props);
+-		msc->partid_max = min(msc->partid_max, partid_max);
++		msc->partid_max = min_t(u32, msc->partid_max,
++					msc->nr_intpartids - 1);
+ 	}
  
- 	/* Give any tasks back to the default group */
- 	rdt_move_group_tasks(rdtgrp, &rdtgroup_default, tmpmask);
-@@ -4231,6 +4235,14 @@ static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- 	cpumask_or(tmpmask, tmpmask, &rdtgrp->cpu_mask);
- 	update_closid_rmid(tmpmask, NULL);
- 
-+	ret = resctrl_arch_release_ctrl_entries(rdtgrp->closid);
-+	cpumask_clear(&rdtgrp->cpu_mask);
-+	if (ret) {
-+		rdt_last_cmd_printf("Failed to release control ID %u: %d\n",
-+				    rdtgrp->closid, ret);
-+		return ret;
-+	}
-+
- 	rdtgroup_unassign_cntrs(rdtgrp);
- 
- 	free_rmid(rdtgrp->closid, rdtgrp->mon.rmid);
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index db6558a8f47eb..495acf2f83ce6 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -424,6 +424,9 @@ int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id);
- 
- void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id);
- 
-+/* Retire entries before ID reuse; partial cleanup must be retryable. */
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id);
-+
- bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
- 			      unsigned int binary_bits, void *arch_priv);
- 
+ 	return 0;
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 1f86cc158100b..90430bd208ee8 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -94,6 +94,7 @@ struct mpam_msc {
+ 	struct mutex		probe_lock;
+ 	bool			probed;
+ 	u16			partid_max;
++	u32			nr_intpartids;
+ 	u8			pmg_max;
+ 	unsigned long		ris_idxs;
+ 	u32			ris_max;
 -- 
 2.39.2 (Apple Git-143)
 
