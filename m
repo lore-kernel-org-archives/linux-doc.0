@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058904;
-	b=gPgAvwTnWvy1GXTmkSZqGHf4JzGA465LFWstmQspOboWXcigWBlfQLK02iLgrG0i7HvI
-	 RxKNdfeeM/KyxkgmlWy2DC+hxgKFLPYqFPmLHPWXvSefwuuYsl3t5puii+fG4vZWDrlIR
-	 LQqE/7F/U7LvZvHky8scCsAXoGz7KelFs6iU/AcXVLE8b8S71mVOaYypVWJgiFx8LoNao
-	 ni89ZMXR959t173z6qGI3PrphuJR9Q4Lc0LNcMptBdTeycGL+XdYyu0HtJzbExWZ2Nz/o
-	 tlTF//bC+ShFVfv3X+1EUPPvmaWjsenK4nYzUJHxpAxiQaPCdAyk5NNRYpM8z/uqCFQ==
+	t=1796058945;
+	b=iMSNg/XA9pb+4e1fkkdB5UBwIWMX+Z+ZFABwVYAGC0FNz90zRk16EETKSlZxMCxnxWc0
+	 KrgL8bCDgc8hstg6gTTh4La7X+R2ZKQP5xx/o0tOYN3KhryVG6Lcs5P0Ci44YPmDG/7fC
+	 fIDcD178+/sSo+B7AwqzYNZbjztNEVLm4ai+WCSElf70/CKHAR0LcspT+ilCwgg702zfl
+	 Pe+TvADtZ2Vo34FDpQCWJUYMEB+4DSWWIO+fMvbEJuatd6nomJl7nKAeHKukvO1P1VSp3
+	 lQKlh256W5tRlMjoPD5aJK6F9J9vey691N9Yn2CPQ+pak1BUWSFrauKb9HskTlSiK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058904;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qwHQ8bkH2QqAxe9B0Aa5TIr4g1cW1tb30AKIESwmpwo=;
-	b=FDT/qaZRJwyRyuIzApQdC5mfg8Nr+L0zH65AXIAhk/RxTlVsZJ7Gr2VROu1b/N7hBTc9
-	 Qk3Wj4tWS1uvCNe1C7/y9j/Nc6HC4w2rvWk30FABHM0IwJLMa6g+r+FKAFRMp9yivMXW6
-	 cD3hvbCDt9DP0XTHpA3pqzw6NxIpj87E6P7p8YBmrwdGOwAuOqZtJBkVQ7B3fEpWvEFVv
-	 kSk1/nMN5QRKpo4fYhS3RvutAiNV6BW7P9nzuitQyZLbM6AskkxoA9aVpt49lexLaBCU7
-	 FtEfQUVIJwAs3w6ej3K8oM6KmQhjwBz1Vy678QXOp9xGB5L2W13SGpj/iK6fevYcc6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058945;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=;
+	b=XYO7FKAPd7lB9b0SJoKlg6melaXRrBb40oayeUTgdB7TXx85H9vlrzgGClH5+eT/F3sY
+	 njewpBsMptX3ZidNhFvk0R6vRyVn6Q7GPWkbaYt6ggA3hmX7UK3+SDnLX55YnncDhpPMo
+	 oMDJy6KWQ1waTSbwwgUatIU+8SuIpDQb80sr2pIetZQPzcWwhx6/RXUBvk/LOWdwvcrV3
+	 jGfcpJCuldkCgjYY9uZwz2A0GcwGa6GrMTeCkA45NatSMuOI+/vf/V7us9WLqc+i7crwe
+	 0k6bo/1te74LL4CeoYfnbApNWkP7SdUlwCHeZO+QW0E6MLEX+PNAdmdsGePX/+RAgpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TG9bD1RJ;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="NHp8v/q2";
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE115606A32C;
-	Mon, 30 Nov 2026 17:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE115606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3594C606A327;
+	Mon, 30 Nov 2026 17:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3594C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TG9bD1RJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=qwHQ8bkH2QqAxe9B0Aa5TIr4g1cW1tb30AKIESwmpwo=; b=TG9bD1RJLoOLsv6b0Iymg0UGbH
-	k1Q9fina4EwDOLrZ5QJbaGbRaJ5qeMTIoHvzJ6LmvvmB/5FFC5jzL6V/eD4SVMwtg4InSXUna0UXX
-	NKwMfHffqLvYZH3V4Ue34w6pcuO/PbtsGljra4/wP3LY66keRkasJA10u3C2Eq+yzHRp3FeQK3DXO
-	Hm/DWkLI0PrCC3G62v7jTMFoeRur7VNc4ywP/KT4nc03k4jfc/BkNANXaNJKS2wrIIbW3qQsGvKf/
-	z3PmdsYLvCItQ6hEUm5BmmFjE7gsepbVaQ87936Q/Y32VoNQoCMHxD3wF99sPV6M3PthUEoFpOA9s
-	LpHHR3hw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4xx-00000005Myf-0KJw;
-	Mon, 30 Nov 2026 17:15:01 +0000
-Message-ID: <7511c1e9-a8fe-464a-b041-c98426838d5c@infradead.org>
-Date: Mon, 30 Nov 2026 09:15:00 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=NHp8v/q2
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY4yM-008KHq-IH; Mon, 30 Nov 2026 18:15:26 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=; b=NHp8v/q2kktRKTFK/LGjrXoD9t
+	YwaWL8UiCNvpI40PoiJIN6EkI71/dokSE3vPyyPyH2LYgwbCv9k7M1kdoulm6DkmR2H6xeVuRnWsV
+	q5Xhn91Z1wQ8pVzYWUBkIgDicm4s1JRUpYUlMXSKjOYeSIx1I0bKZj6zPqhul9dxbetJiIpPSJZ1Q
+	QnlyGEZVZcvIDWpSRaMGgZoEbgp0NVl1/ZAhF9iE7p8YKxireDvTypS0KsCCiPvic/F3RrkZdMIIy
+	tw+aSZdGw/whclqU8O3XRGG9qE1OFWuv/6CarNiMp0ZR4VS0y1/nu4BHj2qKGAFcPOx7ywNZHC5KE
+	kvrwWMlQ==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY4y4-0003Bs-Ev; Mon, 30 Nov 2026 18:15:08 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xY4xt-008Q63-5n;
+	Mon, 30 Nov 2026 18:14:57 +0100
+Message-ID: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Date: Mon, 30 Nov 2026 18:14:55 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,99 +67,46 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs and
- a cover letter
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Leon Romanovsky <leon@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>,
- Borislav Petkov <bp@alien8.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>,
- Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
- Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Jonathan Cameron <jic23@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>,
- workflows@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-References: <20261127143124.1039470-1-sashal@kernel.org>
- <awmU4L01OH9kWEVv@gremlin> <20261127153902.1320179-1-sashal@kernel.org>
- <awmrvCPm6ZI7Yd7_@gremlin> <20261127165951.1741013-1-sashal@kernel.org>
- <aw1q05t0GOw_v9kt@gremlin> <aw2Kb9LzRwYzTn4N@laps>
- <20261130145245.GC31440@unreal> <aw2OIXylx-udNiyl@gremlin>
- <20261130150418.GD31440@unreal> <aw2WsBotfSWlrkvd@gremlin>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <aw2WsBotfSWlrkvd@gremlin>
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
+ vsock_for_each_connected_socket()
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
+ <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-
-
-On 11/30/26 7:32 AM, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 05:04:18PM +0200, Leon Romanovsky wrote:
->> On Mon, Nov 30, 2026 at 02:55:31PM +0000, Lorenzo Stoakes (ARM) wrote:
->>> On Mon, Nov 30, 2026 at 04:52:45PM +0200, Leon Romanovsky wrote:
->>>> On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
->>>>> On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
->>>>>> (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
->>>>
->>>> <...>
->>>>
->>>>>> You're adding more work by doing that, also where we want cover letters for >1
->>>>>> patch, you're now making the _key_ means of getting a gist of the series
->>>>>> actively worse.
->>>>>>
->>>>>> So again, please, don't do that.
->>>>>
->>>>> Cool, if there's a strong objection to the cover letter approach, let's figure
->>>>> out some other way to make it better.
->>>>
->>>> Somehow, we survived the pre-AI era without long cover letters for
->>>> individual patches or even entire series. I wonder why that should
->>>> be different in the AI era.
->>>>
->>>> I think we can all agree on the following:
->>>> 1. Less text is better.
->>>> 2. No to AI prose, but yes to a function ladder.
->>>> 3. Don't hide basic information.
-
-ack this.
-
->>>> Even these three items will significantly improve our lives. We can tailor
->>>> additional guidelines later.
->>>
->>> It's funny that you are the cited counter-example
->>
->> It is probably my fault, I tried to ride on Sasha's work in this area to
->> solve my issues (item 3). He tried to help me.
+On 11/18/26 02:54, Bobby Eshleman wrote:
+> Allow const transports to be passed too. The function only compares the
+> pointer against vsk->transport, which is itself const, and never writes
+> through it.
 > 
-> I completely get that need, and I agree if there's a way we could improve this
-> I'm all for it.
-> 
-> But I'd prefer this stuff in the commit message, and separate.
-> 
-> This patch is conflating a number of things all at once, and I don't think
-> succinctness and correctness need to be distinct things.
+> No functional change.
 
-s/don't/do/ ?
+Which made me wonder: why stop here? Constify all 'static struct
+vsock_transport *_transport'. I see no reason why all these transport
+callbacks are writable.
 
-since earlier you said:
-I think the correctness bit and the succinctness bit should be separate patches
-also.
+I'm happy to post a patch, just making sure I haven't missed some good
+reason why not to.
 
-
-> As you say this has been the requirement for all of the kernel's recent history.
-> 
-> --
-> Cheers, Lorenzo
-> 
-
--- 
-~Randy
-
+thanks,
+Michal
