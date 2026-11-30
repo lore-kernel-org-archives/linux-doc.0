@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053181;
-	b=sl4RlKOhlfhpWXOJTqj1pXrQATkEA2KiNHUXpZ2MWT+cw9K6KUi5cT7JItpp4Rctyp5l
-	 59g1lAxWrWb857xAblzS8wHMLaf/DIdvjMDi/iNFkYx8nd7sgXJI0kLjHZ8SFxM7PIHqf
-	 r1YRfpOMLqe6ETJUaWLXOwfDctSVUyn0T7L0R5AaOSH9QNbRxsfAWCnv1Lkoayb7r95Mb
-	 0he923cyI8BDtoNfWizP+U5qmOlrYlrJ4mALT0qTxHrs42QuIs3TCMmRuzuigoivkcz2U
-	 rhffPf6OqT06Lr8LfDlqJNR6AVKA465YZC41Niiekd0gBfWEleEZKDr5nrGtltkbUrw==
+	t=1796053915;
+	b=g48UtMPqcjzLYoc4pSfWzfh5LG/Q6NdGpipm20MIMYmUsCn6OWTwsv+1MUlYs+t3qg8r
+	 l6IMiQ7Nokew3aJp3CQRNGTtTzi+pWjOzHvBNI6W3wPcKiPGxRVZj3rNE/0x20LjLbpwv
+	 Bzjx5v3jNR1Q5djrN+DhuGdgSHcpoY6l4aVFLDRV/dCt99+ztGVe9Risr0opBHAiseQl5
+	 Rx8vNvQKJUuhsVztBUIrtsR0cWewNFj7hZYWhMgtwr4KbvfOrFk6OpIANtiJC6YtY00C8
+	 ddWr1VS0gWkuX+wIy5HCPKT2ARD4kCDOPifmpGHCRLGH3ppEzFY6yBFNm1IaiIcYWBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053181;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XwXdvxDvCv63AH3f5QG+f1nbYqXatamYWMcxrldcgz4=;
-	b=1nN0s/iL3G2bidmqytcgn/DZeSf7a5e6syUagPKjICKQzXwQcseiI9YLr6UpHtjbSOzT
-	 3gx5Lml/b7zcXQIOeAgy3fBA2qaLwzsjfRZ9yiHMPrUSf4u3X2o5HPAUc8ARdKiZRf778
-	 lkYWiY5VlpiUXAVMQLwFkBspVZwtX72tq+kI8rX9Kz54Z+nmY8dcetxiqux1+qo8WlZT/
-	 brUkBe5dmI7pNkQW1asT1bCFhqjPVApv2zVqBOMf33Tu/6FWCd4hWiUlL3mUdgQvfrhGQ
-	 xKDPhyIsqX6aSFvoH7IZxhP3+Gn96OskoVdVXVtkHUQwgS9qeu7veZZpyBNKaGlvq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053915;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8jrihXcDVOCzexP0oTMBPwUP2nut+QtLfLZJFa0HJes=;
+	b=N6eFgHRwfyGeL6vbSLZjoCwiJ6TcgIbPJp3oQ2HP3CwgbYgUIJrTmcFhbof791BxF9ZZ
+	 lpCeodo047+qun6MTAGjwHEirL3M01RSwVW4gn1/BB4/gnJRX6J2RGzi6Rt3jv+eZVfJ1
+	 Lk47+7eH8vzEVrYzuEDukwuBtHu2Y5cbKpGCpvDV7aApfXoib6yYMIJDa0v7VACgRk6OE
+	 MyLeNCKEw8wAXDffezMg4Ki9roJwUeNH6DNmPcXTPjuSvT92KOThkerzqX/4Ec53UXB2n
+	 DOuTxBTu0JtitXIX/+CGD8yASwcAGmPZtGYskIxUbO2Uv0UwmF/3oVf5ZdHKn2kmn0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYe8Akhh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF1B606A320;
-	Mon, 30 Nov 2026 15:39:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F4F2606A31C;
+	Mon, 30 Nov 2026 15:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4F2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYe8Akhh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F108B1F00896;
-	Mon, 30 Nov 2026 15:39:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053180;
-	bh=XwXdvxDvCv63AH3f5QG+f1nbYqXatamYWMcxrldcgz4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GYe8AkhhBaT9jnZM2UK0+pwVWx0uxq/8ytGpjv8AMQcbF4SaLe2qf3k+d26M22YIp
-	 VLm9hxtnOSWdHWuU66sMRfwtr9KvPsvQ4Y5IYtGxlICh9aYyAMKAqO4OHlLCHtBmS4
-	 LpF4AigPyTK75TfHzpcheaUpVa3mUOzEImGjifOIx3Bc9bPtYwSL/yJuSa4TEUpRZY
-	 nbSPT9wBohXZ9YUhLsXZhAGCqcnhEpY/C2jctbeNJIRjf1ERLenNSeYEG4uvJfX6ZQ
-	 F2PCLPW3yZSvvkKt84SV8hkr7rhxPIPCS4EFp7+HW2lUJv1AFXZLqA/iED6D1KeVKm
-	 oAkrOTrEfUcYg==
-Date: Mon, 30 Nov 2026 15:39:32 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Willy Tarreau <w@1wt.eu>, Leon Romanovsky <leon@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>, 
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
-	David Hildenbrand <david@kernel.org>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2YWSHyK_BUMTv5@gremlin>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local>
- <awjopqoCJqwChwnF@laps>
- <awlCy3vDs0fKx1ku@gremlin>
- <df266692-7078-4313-8d03-6d0863077147@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2580C1595;
+	Mon, 30 Nov 2026 07:51:51 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 85B3C3F86F;
+	Mon, 30 Nov 2026 07:51:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796053914; bh=5UTm91gIUApYbdWmAQ8KOVzlcRZScddCvW9pwh1h5TQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fbEvmeJ9tt10GMAOqN5fXdGet2XONTdUy++YIwGUHBLrq87PhI3Z8Azpr2tu0yJX0
+	 pogn0y7orlSs0sZ85g6awgc1zv8nPZrbUT9XmzN6aRPNUHT2rHWaF8WHp1vNI4tnAk
+	 lSUudPtPkwqJwIxQOYqdijlumcjwf4miY8Hykh/M=
+Date: Mon, 30 Nov 2026 15:51:51 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Amir Ayupov <aaupov@fb.com>
+Cc: James Clark <james.clark@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 2/4] coresight: etm4x: Skip features requiring
+ unavailable events
+Message-ID: <20261130155151.GM861809@e132581.arm.com>
+References: <cover.1795196854.git.aaupov@fb.com>
+ <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,34 +75,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <df266692-7078-4313-8d03-6d0863077147@kernel.org>
+In-Reply-To: <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
 
-On Sun, Nov 29, 2026 at 09:05:24AM +0100, Krzysztof Kozlowski wrote:
-> On 27/11/2026 10:18, Lorenzo Stoakes (ARM) wrote:
-> > +cc Laurent who is probably interested in this and AI policy stuff in general.
-> >
-> > On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
-> >> 2. I'd argue that LLMs these days have the capability to write better
-> >> changelogs and most of our human authors. We just need to be better about
-> >> laying out our expectations of them.
-> >
-> > Strongly disagree with this, it doesn't match what I see in practice at all.
-> >
-> > I'd say that >50% of my review work is of AI-generated patches now, and the
-> > commit messages and comments are consistently appalling + seriously painful to
-> > deal with.
-> >
-> > It feels like something they are fundamentally bad at.
->
-> Yep, the commit msgs only look good on the first glimpse, pretend to be
-> good, long text, some code snippets, explanations referring to code
-> logic, but when you read them and actually try to understand what
-> message is saying, then they just suck.
+On Fri, Nov 20, 2026 at 10:54:32AM -0800, Amir Ayupov wrote:
 
-Yeah, but if we can make it less text to read, we save reviewer's time
-significantly.
+[...]
 
-To me that's the whole point of this.
+> +static int etm4_cfg_check_eventctl0_support(const struct cscfg_regval_desc *reg_desc,
+> +					    unsigned int nr_event)
+> +{
+> +	u32 requested;
+> +
+> +	if (reg_desc->offset != TRCEVENTCTL0R)
+> +		return 0;
+> +
+> +	/* Parameters can change after loading, so check all writable fields. */
+> +	if (reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM)
+> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
+> +			    reg_desc->mask32 : U32_MAX;
+> +	else
+> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
+> +			    reg_desc->val32 & reg_desc->mask32 : reg_desc->val32;
+> +
+> +	/* Four events use the full register: do not shift a u32 by 32. */
+> +	if (nr_event < 4 && (requested >> (8 * nr_event)))
+> +		return -EOPNOTSUPP;
+> +	return 0;
+> +}
+> +
+>  /**
+>   * etm4_cfg_load_feature - load a feature into a device instance.
+>   *
+> @@ -149,6 +171,7 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
+>  	struct device *dev = csdev->dev.parent;
+>  	struct etmv4_drvdata *drvdata = dev_get_drvdata(dev);
+>  	const struct cscfg_feature_desc *feat_desc = feat_csdev->feat_desc;
+> +	const struct cscfg_regval_desc *reg_desc;
+>  	u32 offset;
+>  	int i = 0, err = 0;
+>  
+> @@ -162,12 +185,28 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
+>  	 */
+>  	feat_csdev->drv_spinlock = NULL;
+>  
+> -	/* process the register descriptions */
+> -	for (i = 0; i < feat_csdev->nr_regs && !err; i++) {
+> -		offset = feat_desc->regs_desc[i].offset;
+> +	/* Validate every description before deciding whether to skip a device. */
+> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
+> +		reg_desc = &feat_desc->regs_desc[i];
+> +		offset = reg_desc->offset;
+> +		if ((reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM) &&
+> +		    reg_desc->param_idx >= (u32)feat_csdev->nr_params)
+> +			return -EINVAL;
+> +		if (offset == TRCEVENTCTL0R &&
+> +		    (reg_desc->type & CS_CFG_REG_TYPE_VAL_64BIT))
+> +			return -EINVAL;
+>  		err = etm4_cfg_map_reg_offset(drvdata, &feat_csdev->regs_csdev[i], offset);
+> +		if (err)
+> +			return err;
+>  	}
+> -	return err;
+> +
+> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
+> +		err = etm4_cfg_check_eventctl0_support(&feat_desc->regs_desc[i],
+> +						       drvdata->caps.nr_event);
+> +		if (err)
+> +			return err;
+> +	}
+> +	return 0;
+>  }
 
---
-Cheers, Lorenzo
+Validating EVENTCTL0 here seems redundant, as built-in configs use
+fixed values.
+
+For dynamically loaded configs, I still think the ETMv4 driver should
+handle resource allocation, validation and register programming in
+dedicated functions, such as etm4_pulse_config(). This would avoid the
+need for the validation above, which checks EVENTCTL0 alone and is
+insufficient for other configs.
+
+Since this patch should not depend on refactoring, I'm happy for it to
+be merged:
+
+Reviewed-by: Leo Yan <leo.yan@arm.com>
