@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076154;
-	b=ERu9rcyMLXlORdEDJtIPei3BGiPrsyWQo2Oo8fOOqhciwinoaxU4rhGFXQiN6aNOe1Ld
-	 1/8mNj3vkUVUkKV11Qgpr9WdmLold/mN+wkzHloBhxcpyWLIBRD7bM+V4xfpiIfnBcHC+
-	 VpUF2DUJD43SngD93UugGIzPo2wx6XKZx3KgUb8sBZT6nD11W3S6JbOELNLZmOpyZg0OA
-	 zN1CZLIb5q9Cy62xEfcFsVZGXxR1bwNZdyhdsCFo365XR4woYdNVLe17CstqnSjyNwKod
-	 uXqYCFwveKI2AO8UXN+Id+uPWbWugqhaaCImQfFpwWEw8hNhj+OdYjYpw6+Iy6v2atQ==
+	t=1796076620;
+	b=oZes4bdgpeSXWuN34JTcaBmO4+udvyaZVBdkgSVCo9/FfaSTyYvv98gwpSA+Dv4fiF3I
+	 iuwrHN3Hfm/l9wkZwy3xpL+NH+1YpNuLZDr5apDEmc6gphXZx7/wv/4KURRJ82TQ63i1z
+	 MhwyQyQgVbtec0Um6n5QeQR4OFoST5US8EAlY3WBlhvuerJM7aF3AsSbV0DOBU2OYZRPI
+	 b9AuRmNaKDoostFyS0x/iIg8ePb/LAFK/5zObp7YyzPCWuaWtcTtBFE4yDB+nH0jSwCA2
+	 lPUBM55BRLlf+IzA6mFBk9sqOsz5OH7km/sPzfpsKffqgIxZyRPt2TqSKJ3/ktsD3hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-	b=MZk0s5O4Gz/GiUGdHq5RJcnnwNYMQ6MNGKiySqfVF7msf44MeqTt8ICYuTryE9Xi0HyT
-	 VCFrPL3Sfh0+BdtEmB5NoYoFLd9GTExeYUDwIpbaWDBO0eVEBbaL80HIV2N4FXGRFYbhj
-	 GqmSqEsDCpvKscG5M8EdH1Jiu7ZDJFVyA3juk+AqreQPxYGvIMyw1RQstt1aMlbd7JYKI
-	 Vs3OM9sWe7i6ZO8G7EKWIVLQcYvdZF1CIH0mm7p2HZQ3PEmBCaUev9C2+mgo3UXMHL/aB
-	 2xV467tT3IJHB15JRACDMZLRkfjqJXkkFFNjm01xEjfkQWmtvnQzjZjt8JJY8ufkp+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076620;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rfW+Bqhs7KTzoe/uMUeysW3lcnk7Xtm16WMESyDV7UE=;
+	b=f/+Ifhc21/3tSFB3QX3kQi4eww8YCt9wNlLoyr0+F6X1pqBuUNsZE3EkyMPLdT+7Ganz
+	 tkVvWcmcs73bAJeODIRDhdX5WGVTZ7wW2QEE0grsClZdIB12qSx3JKA+vuR5Nem26oPou
+	 9dKymyY6h4UyYe99UWbBjr++r8pF/oJc4V6zPoA2zN41DS64qRMId8hEpiBpu7dEAjq9v
+	 sBCK2rt4NOyT4oB+XAchV4dsvTf6APrBjhNDvNzDX3c1GmpPqt9BKv1t4ISVdsB/n0irs
+	 p+BTQo7YkAd7n95CE3cESfPRjOg3JVuxZaLJNAFGRqVvEUptrU+2W/5EDAtGmCd3Ctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=sxx2ibIG;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBEA606A329
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBEA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0590606A31A;
+	Mon, 30 Nov 2026 22:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0590606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so6011194f8f.0
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 14:02:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076152; x=1796680952; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=WxYV+r5Akh1UgFcPEPH3AJe87Kk5EBKZZf0mZrZ54AxDyIAThcHOBGrRgI0DKPZFio
-         yLJ+pjt1VO36RsUInUXZqMa8CYlpYAqiSyJMWq3osb3VnCja1psi46QpfWVv1uB9tA3y
-         ZCb9HABhSY8cVbz/WZKMbk/H9OYjL/gMI8Dy0goV4yuGENep+Bnmr5TFDIssoFPWhKPn
-         b5HBuSqfNnRArg7DCV0CREtZtV8GXsA7726vPJujxyreGWpkoeZNItUgAToojkc6YI8y
-         HFZ6L7za97t8bozwQE/rxeCrYZBQRn1BJQS6jrA88Fw1Pck/StGHhWyiASKZ2hr7fBm/
-         TzEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076152; x=1796680952;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=ZDsDdb+/43mvP7+OmuRrwZ6O503NY9IRmcY9Mva8QkQLdslSbhUHhBFHfCFa3bePfx
-         CkHaUQ7ucUiIbwyXoSQrZtulRHwt/J9Zw7hdEDcuszbrJa9H0M60I2seGGtvNu96x8mZ
-         9p0d4LzIU1HEriVXWdfAoBoXXXyqax1uTKPV1ueWRfDaHj5Qq88x/s05w2YAIjwNEScF
-         c+VHHjTqk6EChDFghy8UPxRycpUtHAU/w6uGJBM2Cb1wXn/WsyuDdZo5qtJ/Hxw3OY7D
-         THnL8rmNLiUxV/qoC6Bo9QIqZTWWNXMmoUzIkuQddzZ9YRdAFDBm9IRZmiGyDyQH62rG
-         n0xA==
-X-Forwarded-Encrypted: i=1; AL+hErEhGGUCGMe8v41vx1J+SXWdkEYaM9yySuzGnMcjbw3S4EqJKuwqIXOEfmug8BRMATkpavPh4qQ+86k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ccEw2eDBbfVfQJ6J90tgCzW/wASmQ65InvsaYbESe2yBpayJW
-	8CnJzWUEJ8gwAl8RoFtq5CziujZ+1W0osC+jhPZArG70J43oIa0m6qyV
-X-Gm-Gg: AZFdTZc4TbfvTBSZMFIkG4QzqvC3r8rBK29/dBsbIgMQhUgMUxw8DWm4VHC3Pdtg+1j
-	XWqeV0kVSFApLrskt4GoQ3ptmlRtR0HHB3gNqR0CNH0LAo/zZI8KSFmnoxPLFHKmdeOtIhgWGfM
-	fR4Ht5E6tzLjPcTOWWB1ESJB4ByOzIRSMogb5sTSsCMFB8n4RsZ+fg16Fz4iaVNAlBIizp0mItR
-	kB74WD+m6dY7+SLQi8jAIO4SKzo31IcXWPM2cTKhvfyPsdq1YQWwbVmPTQDJE/zlMByyMJvc8j2
-	N8iV17r19aPwd6FrFZyN4yRAnD9n6yUVu/92D2sAcIxW1yk0jzk4ut4sVnH7FRIHlNHfVuOWeNA
-	/iivgqZk2qglE54RKLS3NiEap28aXxFK4QJt2SPc76V4dYE+q/ZEidNkP84HpPAQ+ALBOVbyLrW
-	ux3FxqMJPEO4MFyiyCZbWNPGbnFviEvVQyea+SVwqW4Pkxr+5lreCJWOQSpQJqSQlAZp8+4gSg+
-	GKSfcAl56OinpFnM2cWQH67JWQjAz4KER+RuconPPkgpdM/k3X9KtbziFkyQffcFJ7OLq/CVvYK
-	Ybuswq3OJSLVK8KWxdx0YGuitg==
-X-Received: by 2002:adf:e189:0:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4b76a638a20mr45411239f8f.20.1796076152234;
-        Mon, 30 Nov 2026 14:02:32 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm67690706f8f.48.2026.11.30.14.02.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:02:31 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=sxx2ibIG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=rfW+Bqhs7KTzoe/uMUeysW3lcnk7Xtm16WMESyDV7UE=; b=sxx2ibIGrSJNJJsUb+PiMeq1BX
+	6T89sQXpGIgTghktooww+J2aqr4VtMQI06MUMAqWALIvocdiOW43dUzQf5/KVY8yQN9yZhfeDOC1h
+	SnLe5CNxDkaHMA9coww746/EFwBdZ0drSQu/5r3vyRSkKzRCiDOepi2HEJ78nL0QxSx26RXSg3/ps
+	rwiaiZKqcSqsd4ufdJoAIlqasUOwHa+LQDd2HbnGKGDHGNo0dd3GdIl5RDBX3Nf3pEqMDi8+6weGO
+	tjABxl15JAWu0xiCwat/oxKGxvKcBBcFsxSA888qrXMK8vynGnIziYs9gcAmxE7jJ56FcZRfaWpXF
+	UX/HqtkgXW3ecDzvR+gp7mNDDIoep8dRC7RdDM8JVdxJeZv3U5ooO7dUY3TIjEReBdjkjpVx41Y/O
+	M2uWIYSf0/zRu2hMG4mYwyUP5H+BaOm9X8OBAW0dcaSxkpyVJhgw8snBl7i3o7xLbgb93IZFBUASV
+	HAWYqBfIy9nZXcrNMeZTvMw1;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xY9ZY-000000005hA-460X;
+	Mon, 30 Nov 2026 22:10:09 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: netdev@vger.kernel.org
+Cc: metze@samba.org,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Potnuri Bharat Teja <bharat@chelsio.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: [PATCH net-next 0/3] devlink: support the enable_rdma param in runtime cmode for cxgb4, mlx5 and ice
+Date: Mon, 30 Nov 2026 23:09:57 +0100
+Message-ID: <cover.1796076486.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,102 +87,97 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 23:02:27 +0100
-Message-Id: <DN8VUVEJQ98V.76UKE5S7N78E@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Lauri Gates" <lauri.gates@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
- <20261130194435.61572-1-lauri.gates@gmail.com>
-In-Reply-To: <20261130194435.61572-1-lauri.gates@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi,
 
-On Mon Nov 30, 2026 at 8:44 PM CET, Lauri Gates wrote:
-> On Mon, Nov 30, 2026 at 07:43:54PM +0100, koraynilay wrote:
->> Hi, can you try with this diff and setting both get_only_masks and
->> has_masks to true in ocfs2's code?
->
-> Tested. With your diff, FS_IOC_SETFLAGS sets and clears all six ocfs2
-> flags again, so the may-share series can drop its VFS patch.
->
-> One case broke: on a reflinked ocfs2 file, file_setattr() with
-> AT_FILEATTR_MASKS now fails with EOPNOTSUPP, setting or clearing
-> NOATIME. fileattr_set_mask_to_rmw() fills the unrequested xflags from
-> old_ma->fsx_xflags, which then include the read-only may-share bit. That
-> bit is not in FS_XFLAG_RDONLY_MASK, so it reaches ocfs2_fileattr_set(),
-> where fileattr_has_fsx() rejects the request.
->
-> Could you fold something like this into v4?
->
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ static int fileattr_set_mask_to_rmw(struct file_kattr *fa,
->  	/* RMW filesystems expect to not have any globally read-only flag. */
->  	new_xflags &=3D ~FS_XFLAG_RDONLY_MASK;
-> +	/* Nor xflags FS_IOC_FSSETXATTR lacks, e.g. MAYSHARE. */
-> +	new_xflags &=3D FS_XFLAGS_MASK | FS_XFLAG_PROJID;
-> =20
->  	new_flags =3D xflags_to_flags(new_xflags);
->
-> PROJID stays because the code below reads it before stripping it.
+today the RDMA function of a NIC can only be detached by unloading
+the RDMA driver (iw_cxgb4, mlx5_ib, irdma), which affects all
+adapters, or with a devlink reload of enable_rdma in driverinit
+cmode, which also unregisters the netdev, so its addresses, routes
+and other configuration are lost.
 
-Right, that can even be folded in the previous line when using the new
-FS_XFLAGS_FSXATTR_RW_MASK (or FS_XFLAGS_NOMASK_RW) by just clamping
-new_flags to that macro.
+This series adds the runtime cmode of the generic enable_rdma devlink
+param to cxgb4, mlx5 and ice:
 
-We could actually also remove PROJID there, since the if below checks it
-against fa->fsx_xflags and not new_flags, but semantically it's not the
-best.
+  devlink dev param set pci/0000:03:00.0 name enable_rdma value false cmode runtime
 
-> With that line added, all my checks pass on xfs, ocfs2, overlayfs
-> metacopy files and ext4. Tree: v7.4-rc1, v3 1-3, your diff (zero
-> rw_mask returning -EINVAL as in your tree), the may-share series
-> without its VFS patch; x86_64 under QEMU.
+It only unplugs (or plugs again) the RDMA part of the function and
+leaves the netdev alone. This is useful e.g. to run a software RDMA
+provider (siw or rxe) on the same port, or to test how RDMA
+consumers handle a device going away and coming back.
 
-Thanks,
-koraynilay
+  - cxgb4 gets a devlink instance for adapters with offload support,
+    the param detaches/attaches the RDMA ULD of that adapter (there is
+    one RDMA device for all ports of an adapter). Disabling it is
+    refused while user space applications use the RDMA device, as
+    iw_cxgb4 can't disassociate them.
 
->
-> Thanks,
-> Lauri
+  - mlx5 adds the runtime cmode next to the existing driverinit one,
+    it unplugs/plugs the RDMA auxiliary device of the function and
+    disables the RoCE state of the NIC vport again, so RoCEv2 packets
+    reach the netdev. It's refused in switchdev/multiport mode and
+    while LAG is active.
 
+  - ice adds the runtime cmode next to the existing driverinit one,
+    unlike setting enable_roce and enable_iwarp to false the selected
+    RDMA protocol is kept and the auxiliary device stays unplugged
+    across resets.
 
+For mlx5 and ice enabling it at runtime requires it to be enabled in
+driverinit cmode, and a reload resets it to the driverinit value.
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Type: application/pgp-signature; name="signature.asc"
+A related iw_cxgb4 change, which reuses the uld context when attached
+again, is sent separately to linux-rdma.
 
------BEGIN PGP SIGNATURE-----
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3ycwAKCRDmj22qf5IG
-XCDwAQCawhmQb9wokKU2YhXgBRuRWN6CMAo6ZWyio553HzU5DgEA3127OOeNtVXi
-Vq461+7bbvacx+20C/0RHLM5icY06Ac=
-=2lYE
------END PGP SIGNATURE-----
+Testing: the series is part of the kernel of our RDMA test setup since
+v7.4-rc1, currently v7.4-rc4 based, two hosts with Chelsio T520-BT
+(cxgb4/iw_cxgb4), ConnectX (mlx5) and Intel E810 (ice/irdma). Its
+setup scripts use the runtime cmode regularly to detach and attach the
+hardware RDMA of the cxgb4 and mlx5 ports, e.g. to use siw or rxe on
+the same port instead. For ice the off/on cycle was done on the
+v7.4-rc4 based kernel on both PFs, one in RoCEv2 and one in iWARP mode:
+the irdma device went away and came back, the netdev kept its addresses
+and routes, and the RDMA device was usable again (SMB over RDMA with
+RoCEv2, rping with iWARP). On netdev-next/main the series was only
+build tested.
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54--
+Base: netdev-next/main (02e8a63b4685)
+
+Stefan Metzmacher (3):
+  cxgb4: support the enable_rdma devlink param in runtime cmode
+  net/mlx5: support the enable_rdma devlink param in runtime cmode
+  ice: support the enable_rdma devlink param in runtime cmode
+
+ Documentation/networking/devlink/cxgb4.rst    | 31 +++++++
+ Documentation/networking/devlink/ice.rst      |  7 ++
+ Documentation/networking/devlink/index.rst    |  1 +
+ Documentation/networking/devlink/mlx5.rst     | 11 +++
+ drivers/infiniband/hw/cxgb4/device.c          |  1 +
+ drivers/net/ethernet/chelsio/Kconfig          |  1 +
+ drivers/net/ethernet/chelsio/cxgb4/Makefile   |  2 +-
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  7 ++
+ .../ethernet/chelsio/cxgb4/cxgb4_devlink.c    | 93 +++++++++++++++++++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  6 ++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.c    | 74 +++++++++++++++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.h    |  2 +
+ .../net/ethernet/intel/ice/devlink/devlink.c  | 66 ++++++++++++-
+ drivers/net/ethernet/intel/ice/ice.h          |  1 +
+ drivers/net/ethernet/intel/ice/ice_idc.c      |  5 +-
+ drivers/net/ethernet/mellanox/mlx5/core/dev.c | 10 +-
+ .../net/ethernet/mellanox/mlx5/core/devlink.c | 70 +++++++++++++-
+ .../ethernet/mellanox/mlx5/core/mlx5_core.h   |  1 +
+ include/linux/mlx5/driver.h                   |  2 +
+ 19 files changed, 383 insertions(+), 8 deletions(-)
+ create mode 100644 Documentation/networking/devlink/cxgb4.rst
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c
+
+-- 
+2.43.0
+
