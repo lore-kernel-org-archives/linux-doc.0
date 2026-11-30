@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048758;
-	b=QffVfW7RNRBQ0QZ1sZ2F0SrEwuMz4tNg0vkToGplnk+a4F8JK15lTPVFkIjX/RLw671j
-	 tIZ5iXjf8gHYvhf2qr/Ut8dvwxSBO93gtwpRfjvZ+pIpytExVcgiiXintNxqDEPAftoFd
-	 0SbMlHiDxUWNtOVW5vG7fxmnVD+aUDZmVA5VXgUUJsqfz2J4VEMAJLKjKtsN9CZ1jeW4s
-	 HAVU9WOKN3mrvvt8F//+4LmWkzQCSoj61Xc2CD6HOOzPlgZNPBi3xbSwls7DYExwSKpxw
-	 sEawL9gYEZtgLjYLze1JbKBR8RBUKtnWkSNkoPWSj33+wfzP+tUlmfi/ICcHCEoPpmA==
+	t=1796048832;
+	b=aiE/mRYDteWBHCDHJl2wT6XR9U5IVZEkiUBD3dN9V6McDz3c4Ojaq3tjVZNV0zidh2a4
+	 sLyoLOOHuDBpQyXk/rxTD9jnqllR22jJgwN6tk7QYFNQ5lxSvZ9MrY/B6x7S3wRCQgYqS
+	 HxBbjBvwIIsV4kojykCFOViNTjX2ceJyN+LG5P0FE0N7cdBdzcJlTtljJD9iRdm7oZgwG
+	 ggfsulpPSzdAPXFc/O3XB3FtoyH+p3GBrOLfGqetAdvxgFWyIN2FsRAAsGHnwhZeLcm56
+	 5lwN3EVtbfTrn2IfpuDRv5+Y5m0JhiFyUn9mjFhW3cOZz48ewNlx5ggQTR5p+eMyGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048832;
 	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=jsO0m9A5s7T/vTywmH39I7e4dGVZTucEw1XGR9pXYLg=;
-	b=f63XdKoMdENAXcK5rF2DT/5jFWujQ8UDCe+uyIsrjMFttMRS7dne8KLdXQMt8K8h/TCw
-	 1jMFhYCrJKtWuyQBJDr4n6N0kGO9k/5XPPDNqfsM9UNeOQv6qhcmXvFCN7P+NiKNA6X0B
-	 vaJO7ZlAxYcWrCPJ4iJ4m4LXEex/ulVvqVnHZQm1CulQZP8zV+GTuxukUeJNJjjvveFiM
-	 1NPbO5lUv5TXIg1HkX/ipStZdJjRNEDkvBaabb5fNUMwU9vnrRs1G2Bd5DY/irR8JQb4u
-	 +K4NlFYrSMs5GXY7H2HTtXXrJcTY+OSHI8/I9GKdMWxJjJUUTYXEshBfCwmhR5sZgdA==
+	bh=q3werospMvGdRMKMPi1HalRfyje5FZrJ7dm7VKQjOUg=;
+	b=z0d7kDwT5PCzxU5uwyjjZFgtlaVcRRXSs5v8UQYNaYB6nsAxJO11tBLlHffb9uvTgmAb
+	 Lrcg72h3/8t5k55WydPGTmUv9pp2c0sA9KTp1mPdHojvf9Hl1pHhNUZyS8xSrrkzptY8h
+	 9kl/HJvglyvlMx9h09l2FY2Vxc22RQWZZtf1Nm5GMJj6l7EUfcQsZ91qk3YoqxlKyb1tJ
+	 fRixdk3wNb5qhnEfAY+ctc0i9v1729tG3TkVc2QAqyhMgY9k94r2QKAoU2KyrFeXdcJ4l
+	 3j9TNqDkaKAnjYW4gvvZ8rcp6Kqg/W/+0SBZ9ckOdv0cTshLZJCy4S6JczSeeiTOwXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF0E4606A331;
-	Mon, 30 Nov 2026 14:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0E4606A331
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC129606A31C;
+	Mon, 30 Nov 2026 14:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC129606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMD23RBqhw1rkcgOAA--.34726S2;
-	Mon, 30 Nov 2026 22:25:46 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMBWns@9hw1rKGovAA--.63392S2;
+	Mon, 30 Nov 2026 22:27:09 +0800 (CST)
 Received: from [100.81.40.43] (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wCHkL1hhw1rbzMzAA--.39289S2;
-	Mon, 30 Nov 2026 22:25:37 +0800 (CST)
-Message-ID: <a0dde413-48a1-4c4b-a2a7-c87c55672d8b@hust.edu.cn>
-Date: Mon, 30 Nov 2026 22:25:37 +0800
+	by gateway (Coremail) with SMTP id _____wAnzBW1hw1rRTQzAA--.22499S2;
+	Mon, 30 Nov 2026 22:27:02 +0800 (CST)
+Message-ID: <8de8ce4c-9bad-4730-bfd8-da8982958be3@hust.edu.cn>
+Date: Mon, 30 Nov 2026 22:26:46 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -55,26 +55,26 @@ References: <20261130092246.922704000@wyuan.org>
 From: Dongliang Mu <dzm91@hust.edu.cn>
 In-Reply-To: <20261130092246.922704000@wyuan.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:IQEQrMD23RBqhw1rkcgOAA--.34726S2
-Authentication-Results: app2; spf=neutral smtp.mail=dzm91@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvAXoWfXF17Kr15try5WFWfKrWxWFg_yoW8KFy7Co
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMBWns@9hw1rKGovAA--.63392S2
+Authentication-Results: app1; spf=neutral smtp.mail=dzm91@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvAXoWfXF17Kr15try5WFWfKrWxWFg_yoW8KFyxAo
 	Wa9w4jkrZrGFy7XF4kGr4rGr47JF4xJFZYqr15Za4qgw1jg3WfJw15Jw1FkwsayryrG34x
-	XFykuw4rtFZ8Jay5n29KB7ZKAUJUUUU3529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	XFykuw4rtFZ8Jay5n29KB7ZKAUJUUUUA529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
 	AaLaJ3UjIYCTnIWjp_UUUOL7k0a2IF6w4kM7kC6x804xWl1xkIjI8I6I8E6xAIw20EY4v2
 	0xvaj40_Wr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7
 	IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xv
 	wVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxV
-	WUAVWUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
+	WUtVW8ZwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY
 	07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI
 	0_Gr1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4U
-	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2
+	JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
 	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
+	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUtVW8ZwC20s026c02F40E14v26r1j6r
 	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
 	r41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
 	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07bxv3nUUUUU=
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07b-GQgUUUUU=
 X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
 
 
@@ -89,11 +89,10 @@ On 11/30/26 6:01 PM, Weijie Yuan wrote:
 >   [1/2] docs/zh_CN: remove translator-related headers
 >   [2/2] docs/zh_CN: remove Translator field in header template
 
-@Alex, this patchset is ready to merge.
+One minor issue during b4 review:
 
-Dongliang Mu
+   ✗ BADSIG: DKIM/wyuan.org
 
->
 > Changes in v4:
 > - Rebase onto commit b8372eaeae0b ("docs/zh_CN: add clang-format guide
 >    translation").
