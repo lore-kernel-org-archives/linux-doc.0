@@ -1,69 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006276;
-	b=p3E5/lzTr0Xx7U6Z8thP4rVbh+XJifa8pE30nzoTt/SsV9OjBFXKSRx8giBxvH2I+zHc
-	 n2p3AYRk2o8L9I9GKW0vHJ19BeC7W9hXU9cGPRQBdd+EX88Vg4QVFRIq4vqWLGEH10d73
-	 4rfb3wWaD8KQfsWT/MCbNJ6/C6uYk14DZa2sI6+BUwIRJNOPjtyL63AG0DE+gFYQLPLG7
-	 L/NpmnE7ZC4FYhGldyNxi+k5C54Jhff4FcjwzfCzR23pFHSMapM3Z8iiXuK5wp58nbCHa
-	 gl82k0VIqGZCUCVwvto7JheQ1fcDp47kv62AOceA9PyhfWenhyy25ADj8HWLDSVS8mg==
+	t=1796006382;
+	b=sCIP4A4nKSRSAa0FiWzIHw2U9goxcnI0i7uyG8pQ7fzLc2gJS+By2LOzXYwMyJ5kHcGN
+	 0BPicFuU3DCuRVzzV2Ln6kk9sGBZnAQM7+ybUynDyYeEav0bLDsBsOomuAphzKtJmLmYt
+	 xDmZU9E4mchBfQVJYH1Xu4A0KZkPa7HnDTytH6QhMkj6D7M+xKasproyqmE5ebPrbkJwZ
+	 4ZxD8Zg2F6cvg2oPe3QuDAHx+jxA1XV60TQTC18/mphGSMBOsapOAS84i9YbzYq3nH4I6
+	 ZfXR513EIuclkShyWQgGclODWmJo+QpQINkjVU+T6mLQe9bEZ91SFj0THvqLNbFPWUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006276;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=;
-	b=0bSxfBrkRvPOokKDpJx7rFeY6sU/mWeBOS9nRrz8yHA17jPmUqrYU78IxzmasZrt5Wf0
-	 cPITQVXKsfXO4vnpJa1O64kzeJphnBaHv8+6DFCAwN271QO3XIPyGbJQ2FvqH+EPDJ73b
-	 eVXSl+Yv6gE6xIGoCoDIDAmYNjiMkQ7oyRGXqtM4HyQX+Kkl9ZQmeAx5v1mzN2auBVIKc
-	 L2YRvlgXm7Y7j7IIwa5znpYSEJBuN4Pxrt0msr3hvncKUqHNSebDLaUsi3NVxDLRSlulN
-	 8zrg9s5KLrRZU0zUYPrJtQ1Fhjqrh64gRLwbFZF9QyTxu2LSUI2vle7DH82RJhrR6vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006382;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
+	b=EJ1fGjbi8wc82gXAve3vluxt26cSAain2uuxrdEOQNKzkSOiGav+QNrGkM/CunppUeDA
+	 AGTi2AyaF+ejcuVoPbK79XtcBLgmLqkqsD5NnpoZQtvToGlipKzJy3h5UQbLyxReWW8z4
+	 hGgq/tj1eU9wafbssXK5pdmo8vIlHp3qtPj9y34JL6vDvWHA7e1Le04O9NPtxGw/rTLLx
+	 Im+a83M9pTCtStdQA4zIFo6EG5yxdvJS4acbizXKY53ZCG2mF4gyylkkXhzY44/EgVait
+	 r0GfyjtJ3eHTeomg+QWYMwsbsmIO/pFlEgKTEEMamSr3wqeq9rkAmnEoLAAUsA3q2HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyK73D5a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9B5606A31C
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E9B5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7E916606A325;
+	Mon, 30 Nov 2026 02:39:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet
-DKIM-Signature: a=rsa-sha256; b=TfXST9QckeCsOU8ctoNANfCEqzUwT/FfysYQoy2MOTcSMkvpeVBcbzJLs2tYI47sq+15YhsoP0cvbXSXaUGDEvWmzHZJMPak5ICTfqxxO1Es32vJcDo3czF75I0mpVgSTwznw8PNIVHJKkzoXo7b2lybZYTakMqy8EUg4Ysihj6v84ZIAbtSxMEBj2uQFJmE8wgX2YB2N7Qg85g1imIYPXa/G0VHuW+ZTG0z5R6CvxQDeWTd5XocvhwTaVF1ii0yjFzNsp5AT3qwYjOBxBHe/hiBnC3JkBqK0u/5kvGf3Sp3fcA4w/cg3Eg1B9nruo3WZrtT32nI8+EaL9f3nXmDpg==; s=purelymail3; d=atomlin.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=2JYxSietKdhB+vqV7RDG1DXLtAhti3p0FKNCCmDUZcRQBGwLfl0IZGfHICmdK6ZU6xkp/z4MeD04mPU5mXBldAEm8OmQ7PlXVhpPKhmeTVebaEZxowwwmX28fiSgDJfFokSEYZaSG+erXkoF6fDQpItqfmPEY+eAcpNDO45pu8KQrSbMzYJY2vUZo31yrREGim6YQvgo5DiyfhAoIAHjzwCVcrraU9IGKrI1k/txb4dMA6TDLgE+TJn0FLzf8+8VTa7ADz7OhQFm2jy2wYN7VUHptRjGazbcPq/T1FxJKEYosHXZks7z/h9Zbk51f2yfADUW4362zbk1yIKtuhX7rw==; s=purelymail3; d=purelymail.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -390926910;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:36:55 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:36:55 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Frederic Weisbecker <frederic@kernel.org>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
-	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
-	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
-	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
-	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
-	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
-	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
- isolcpus= boot parameter parser
-Message-ID: <qqefy7igvkojp7dep5c24g6p4y3oeu5m5essjghdtzbysmlkxe@tfbwuelgvbev>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-5-atomlin@atomlin.com>
- <awydEtc72pVlMgip@pavilion.home>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyK73D5a
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 07A861F0089C;
+	Mon, 30 Nov 2026 02:39:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796006381;
+	bh=a2jXwPvAVe7G5CXqyEttRbqCkWd2EXIq/viWDKUB6Pc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nyK73D5aNTpmrlynW9orxAOIlj9xXVYGy8XEKrp4KO3I0t4WTEYpI9xtIaZdzeSih
+	 5ZxIgsxM/CwfwjYNMo0U+HOcPG4P0+PQuOeYqNED61XGCM2mXoKbcySFDB6gyd8SSA
+	 vUM1R+DgJqkUBe0hgKkw2f/0az8NJSAiEo/5DCYxPY5/5Hd3mrx+Dj8lwC95O3PfFL
+	 sF9HjgkzyMXOVMVmQ3NBaIcgSvwFG+aFqtzlpocY6DXuVUqKZ9X1C5ghnVgE7AUwtd
+	 VRTM4ud8ZIZHy3Pv5vtgGwsAE/Aw1x0HLS5/ylgpgYqIbpredR7qD5V+JrDhuIy1Ur
+	 DdHQWpjWMIsww==
+Date: Mon, 30 Nov 2026 04:39:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <awzh6QL5y30wmTHr@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,61 +87,98 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <awydEtc72pVlMgip@pavilion.home>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+In-Reply-To: <awzSm7-0rV-fR9bx@kernel.org>
 
-On Sun, Nov 29, 2026 at 10:45:54PM +0100, Frederic Weisbecker wrote:
-> Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a =C3=A9crit :
-> > The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup(=
-)
-> > contains an out-of-bounds memory read bug when handling unterminated
-> > flags.
-> >=20
-> > When parsing the boot parameter string, the logic expects flags to be
-> > comma-separated. If a user passes an unrecognised or legitimate flag
-> > at the very end of the string without a trailing comma (e.g.,
-> > "isolcpus=3Dunknown"), the strict strncmp() checks will fail.
-> >=20
-> > The execution then falls through to a fallback for loop designed to
-> > skip the unknown sub-parameter. This inner loop consumes characters unt=
-il
-> > it encounters either a comma or the NULL terminator ('\0'). When the lo=
-op
-> > terminates due to hitting the end of the string, the str pointer rests
-> > exactly on the NULL terminator.
-> >=20
-> > However, immediately following this inner loop, the code unconditionall=
-y
-> > executes str++. This advances the pointer past the end of the string
-> > and into uninitialised memory. The outer while (isalpha(*str)) loop
-> > subsequently evaluates this out-of-bounds memory. If the adjacent byte
-> > happens to be alphabetical, the parser will continue reading garbage
-> > data, potentially leading to undefined behavior or boot anomalies.
-> >=20
-> > Fix this by adding a bounds check immediately before the pointer
-> > increment. This ensures the parsing loop cleanly terminates when
-> > reaching the end of the boot parameter string.
-> >=20
-> > Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unk=
-nown sub-parameters")
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Valentin Schneider <vschneid@redhat.com>
-> > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
->=20
-> Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
->=20
-> But this should be sent seperately as a fix.
+On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > Verify the userland_open() control object, namespace sharing,
+> > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > and userns_set_idmap() uAPI and security invariants across privileged,
+> > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> 
+> At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> 
+> 	$ make
+> 	  make help                 Show this help
+> 	  make list                 List available defconfigs
+> 	  make download             Prime the download cache
+> 	  make sdk                  Build and cache SDK toolchains
+> 	  make configure            Force <BOARD> configuration
+> 	  make savedefconfig        Save minimal <BOARD> defconfig
+> 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> 	  make ssh                  Open an SSH session to <BOARD>
+> 	  make burn                 Write existing image to DEVICE (does not build)
+> 	  make clean                Remove build artifacts
+> 	  make clean-sdk            Remove cached SDK toolchains
+> 	  make lint                 Run linters
+> 
+> "userland" target builds a a hybrid ISO containing a bootc/composefs
+> based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> environment because I needed something like that for testing lockdown
+> hibernate patches.
+> 
+> Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> BOARD=tpmdd_amd64" running the kselftest:
+> 
+> 	TAP version 13
+> 	1..1
+> 	kselftest: Running tests in userland
+> 	# timeout set to 45
+> 	# selftests: userland: test_smoke.sh
+> 	# TAP version 13
+> 	# 1..17
+> 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> 	# ok 5 UserlandUapiTest.test_create_flags
+> 	# ok 6 UserlandUapiTest.test_get_nsfd
+> 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> 	# ok 13 UserlandUapiTest.test_share_nsfd
+> 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> 	ok 1 selftests: userland: test_smoke.sh
+> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> 
+> Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> 
+> Generally I plan to make it model based stochastic test with seed
+> printed at start so that failures can be replayed.
+> 
+> I've used model based testing lately very successfully in my Landstrip
+> stateless parametric agent sandbox (compatible with Anthtropic's policy
+> format): https://github.com/landstrip/landstrip
+> 
+> It feels like right way to go so that the syscall interface can be
+> actually stressed.
 
+It's also "crypto-ready" architecture. I.e. given that entities are
+inspired by confidential computing workloads, there's a clean staging
+phase, and that provides integration points for having cryptograhic
+measurement, if that is ever wanted. Obviously, that would be still
+non-trivial problem but architecture is doing best effort on helping
+to resolve it.
 
-Hi Frederic,
-
-Thank you for the review.
-
-I will drop this patch from the series and post it separately.
-
-Kind regards,
---=20
-Aaron Tomlin
+Br, Jarkko
