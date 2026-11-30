@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074220;
-	b=Do+owKQYmWN59pGGPWmOOdE3BcUpBr4sIUVIR93HdHe/CKCwu5PeXP4GB8DNuP20OUVf
-	 xN/DyQ9lyIrao5fMeHzCjA2VDPFH5cj/8xsvYjsN2n4wFSQtq7IgTqo7sNjAVWCMuFFyD
-	 FkM3mtRdeRBM6gnzvcN1LZglUc4vnCjfxu2azl8U67XgQbq664bwpbW3mofJG8cdSaumX
-	 Dj0UpqBBqKN5iDLbZ8VI/UNmJYOcVL6mlFVHVQO19CxDEhV8OuafyT4yZfsMrWxvAAwny
-	 OcFdA/Vi8uruhUou8Hvo+1pFcmoW650MB4X5YSFY0HncLTXp0PcqryHYhAVLt8YtqJQ==
+	t=1796074659;
+	b=wkRkuVk2P8N8ojPKP0T9XWs+Ip8zWO5RWhLnqSoppW6MuKQlhW62FtJ2XZRMwp6AODt5
+	 RXfgsBF08FW/wV2wqW5JZ/PCWYAukARURmRG/RZyDDxniTtOe2OG+u6exh9Soe/oRW4os
+	 Twp9eY+re+vaOxhatF8zKFD1fCm+pOnEf9IO9jO9N0kHxFY7AWYE/aOEebhgPjSsTCut9
+	 65AT7Rjh1jaH+mt0IAuaEf6ObFL3kXptkhQdJWS8riHJJkJg//rE0D+7902ExJC147ptS
+	 0+H7CUQgX66l7VAG6Am1FQcz8bAtT1Ayr4w+h9BcXkZ6bJJvUoI5fLhYGNGV0AzjmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074220;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=EHAsswohxbd/5bIpVuBZLOmIZBbHJ6Q9RVJDNhX2ssE=;
-	b=Mz8gLBvbJgN/yHTfJJ0uqQYAyW30TTBfqDInk5lP6xuyXHaAdAIoofYI/MNhOXS9ewid
-	 514lXR2PF3ZYx6YKcrEx1USwrJNep1bBoJsZln4QXrBOukSGL9wLv8vFIRpUmbNi1+O8F
-	 /gNKcyzaPTf00GzCpHR0btCeU7L6cXfZ4hBYFcJVWLVUUPeyLdHCtN5yAk6r+kV2opFsR
-	 oasdrmMWT72Zcbgfv5TsXQSlac1B2fX4C5LLcaS5NViWeqxaNF5fhSgQvlPR8L51ZbwtN
-	 Be9URBAR56ITorGN+kwpqdeSPJXiR2WgZJUt+b09XeI8jHTXSwmsM3UD2JJufsHpxMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074659;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SRS-Rewrite;
+	bh=R/+/T2P/k/TYFYIdC6Lq1lSLrIX4VD598LFtUrp+xig=;
+	b=DNJRVUreVMFYtQ4MaPs4IM2bO3VFehNe5ywy63T9iVDR3Q5oWTxrJnDSak8kmTe0ruWl
+	 QWr9oSc5t4bqvS+B+Vw4TPmaeguPeMmVSagQA3u6sOHfVC1udJlUFfAvQMuxioCi9H6RR
+	 ysTP0iW5tlxf8UQJhzytHQvuTq9tAvW4XSN1S1Xt+WLE3Ik8f3wSz2y3z+YjJZKuzYSwe
+	 P9BbRiyTiinpDHFH9eTTQ54bHQezT6K4nqoQSf/XIo+j1abSsO22hAQalEY3uJrBMCih3
+	 SU6PcTAYpoWwyFcDPdZ3idL19TyCw1PVX7deBcBo1p35cpbnoauXts79jlvcRwbT6LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fsaXNvNj;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lOfZtot0;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=f7ciQNC4;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D92606A32D
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 21:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D92606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049B0606A31A;
+	Mon, 30 Nov 2026 21:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fsaXNvNj;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lOfZtot0
-DKIM-Signature: a=rsa-sha256; b=fsaXNvNjvTn/5qNlihy30Jy7AIrkua1z8sTkfe+jrY27l0s6xGcxXPv3WG8euYrTAiRj+eO9tswj1xuhjAObGYc0NmZjvwZ+AnhJrMBTKlkyzCpN4gtVGEZEzGZfDTJWSwHhNnnGhY4GwyUNLUFFFbYlslatI7pOVo/Nnk24mTw9BTL8Q9TqMy+7ELnbfwaKvkhX9hEHU9OlTzJWamF+dfUnlGqLV8KrVnGTZZgJlH+IVy+AYzXtTbfUp7jgZjRZ/lcv3vWjJ2cMTNzphi4WHcQZXfNjICpqUMSfsPB2vXYkNFMOQwCkT8Gan3Bs+6HvIilE3n/WkWglRzlwF5KUlA==; s=purelymail3; d=atomlin.com; v=1; bh=2ca+dxoeQ0bTy28x52c5KX/oCW4QVFT4RzX4OvESqnQ=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=lOfZtot0gQOK/pFb3dv18l4UTTGGcYvS0+Cbw2nW01oFCvHUarXCGLfZXzFp14KKHOW0COazOOETs70HO32xOf/yEEeu7wGyJiApPpKth7QyuMi8HUdvc4Di5PkCbbyac/Hr1VX2B7fWBTjEiq1qCy723SbtPFss0nNFsBowFOKmH6SxTm6Wblx5D2kWghv/OKZEiddTdn3zfcEKEMX8nPdv1Ph1n5gMBVVOXJdP9pWd6/oEZ18ZKnQLp6VE8JnO8uhAtrSgiALqaMhlWBt/g5K1Ij4WBNRZyb6Ue7tJtJJeEXzfo4igLM9aqc0vOnPjW6zbo+O1pKNbVCAvgIiksQ==; s=purelymail3; d=purelymail.com; v=1; bh=2ca+dxoeQ0bTy28x52c5KX/oCW4QVFT4RzX4OvESqnQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1854005215;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 21:28:33 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v18 4/9] blk-mq: use hk cpus only when isolcpus=managed_irq is enabled
-Date: Mon, 30 Nov 2026 16:28:07 -0500
-Message-ID: <20261130212830.373057-5-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
-References: <20261130212830.373057-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=f7ciQNC4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=R/+/T2P/k/TYFYIdC6Lq1lSLrIX4VD598LFtUrp+xig=; b=f7ciQNC4lTn6OFrhOTRs+YGqTb
+	c2f51P5VqQX8f9kLO1U8AJEUIT6J821Oc7GxjQXtr/uws5G2anL6nFunL/pYPnFl6eXObYUmMHhBW
+	YAUz6HEcyvc5TvQqs0nC+sv/w5jhOYlEM0o4E1AeLE037L1Sy/5ZNZTwb6hVyXyPrncY8AZJBF+zc
+	XqXXcSARchFy/zLlTshqRiXJoiv7EHTh3ITdkkkALdWK5drwS9DzaVwxfHiCI7QScEKsswPXmTPUM
+	hIKJjnExdFgMoMYOWj2NS9Rui/aQ/NwD8k9ZYVrecIUans3vnK6m5hNlooUTy4h3xzoeOa9Cp4NKS
+	jRjQsB4w==;
+Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY940-000000013ng-1xHC;
+	Mon, 30 Nov 2026 21:37:32 +0000
+Message-ID: <04aaf8451450b366e794ee1a5b0aae623987f708.camel@infradead.org>
+Subject: Re: [PATCH v3 02/15] KVM: Define what completing an exit does with
+ its instruction
+From: David Woodhouse <dwmw2@infradead.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>,  Joerg Roedel <joro@8bytes.org>, Tom
+ Lendacky <thomas.lendacky@amd.com>, James Bottomley	
+ <James.Bottomley@hansenpartnership.com>, Thara Gopinath	
+ <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
+ Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
+ Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
+ Sriram Nambakam	 <snambakam@linux.microsoft.com>, Doug Covelli
+ <doug.covelli@broadcom.com>,  Jim Mattson <jmattson@google.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,  Borislav
+ Petkov	 <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H . Peter Anvin"	 <hpa@zytor.com>, Jonathan Corbet
+ <corbet@lwn.net>, Randy Dunlap	 <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Paul Durrant	 <paul@xen.org>, Xin Li
+ <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
+ =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
+ <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
+Date: Mon, 30 Nov 2026 21:37:30 +0000
+In-Reply-To: <CABQX2QPxMBJ6jT6t+sWOZCyia-fNaBf2YnEubr_=x97QCo6ngQ@mail.gmail.com>
+References: <20261127152730.99319-1-dwmw2@infradead.org>
+	 <20261127152730.99319-3-dwmw2@infradead.org>
+	 <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
+	 <f8048aeb500567332c8b434bc695996eca764dc9.camel@infradead.org>
+	 <CABQX2QPxMBJ6jT6t+sWOZCyia-fNaBf2YnEubr_=x97QCo6ngQ@mail.gmail.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-QOq/GbLlcSs/MTAMYp7R"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,384 +91,135 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+
+
+--=-QOq/GbLlcSs/MTAMYp7R
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
 
-From: Daniel Wagner <wagi@kernel.org>
+On Mon, 2026-11-30 at 14:51 -0500, Zack Rusin wrote:
+>=20
+> Looks great, thanks. Just wondering now, should we also mention that
+> exception.pending requires enabling KVM_CAP_EXCEPTION_PAYLOAD and
+> setting KVM_VCPUEVENT_VALID_PAYLOAD or is that obvious?
 
-Extend the capabilities of the generic CPU to hardware queue (hctx)
-mapping code, so it maps housekeeping CPUs and isolated CPUs to the
-hardware queues evenly.
+As I tell my children: Never use words where silence will suffice.
 
-Example mapping result:
+--=-QOq/GbLlcSs/MTAMYp7R
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
 
-    16 online CPUs
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+N58xLaJMWGxljcIpqr9EQ14AAAAAAAA=
 
-    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
 
-        Queue mapping:
-                hctx0: default 0 2
-                hctx1: default 1 3
-                hctx2: default 4 6
-                hctx3: default 5 7
-                hctx4: default 8 12
-                hctx5: default 9 13
-                hctx6: default 10
-                hctx7: default 11
-                hctx8: default 14
-                hctx9: default 15
-
-        IRQ mapping:
-                irq 42 affinity 0 effective 0  nvme0q0
-                irq 43 affinity 0 effective 0  nvme0q1
-                irq 44 affinity 1 effective 1  nvme0q2
-                irq 45 affinity 4 effective 4  nvme0q3
-                irq 46 affinity 5 effective 5  nvme0q4
-                irq 47 affinity 8 effective 8  nvme0q5
-                irq 48 affinity 9 effective 9  nvme0q6
-                irq 49 affinity 10 effective 10  nvme0q7
-                irq 50 affinity 11 effective 11  nvme0q8
-                irq 51 affinity 14 effective 14  nvme0q9
-                irq 52 affinity 15 effective 15  nvme0q10
-
-In this scenario, the system has 16 online CPUs with 6 isolated cores
-(2, 3, 6, 7, 12, and 13) and 10 housekeeping cores (0, 1, 4, 5, 8, 9,
-10, 11, 14, and 15):
-
-    1.  Queue allocation and ownership
-
-        Rather than allocating 16 hardware queues, the block layer
-        allocates only 10 hardware contexts (hctx0 to hctx9),
-        corresponding strictly to the 10 housekeeping CPUs. The 6
-        isolated CPUs do not own dedicated hardware queues; instead,
-        they are mapped across the existing active housekeeping queues
-        (e.g. isolated CPU 2 shares hctx0 with CPU 0). This ensures
-        tasks running on isolated CPUs can still issue I/O without
-        restriction.
-
-    2.  Interrupt routing
-
-        All device interrupts, including the NVMe admin queue (irq 42)
-        and the 10 I/O completion queues (irq 43 to 52), target
-        housekeeping CPUs exclusively. When a task on isolated CPU 2
-        issues I/O via hctx0, the resulting completion interrupt (irq
-        43) fires on housekeeping CPU 0. Consequently, isolated CPUs are
-        never interrupted by device hardware, guaranteeing zero latency
-        disturbance for isolated workloads.
-
-A corner case is when the number of online CPUs and present CPUs
-differ and the driver asks for less queues than online CPUs, e.g.
-
-    8 online CPUs, 16 possible CPUs
-
-    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
-    virtio_blk.num_request_queues=3D2
-
-        Queue mapping:
-                hctx0: default 0 1 2 3 4 5 6 7 8 12 13
-                hctx1: default 9 10 11 14 15
-
-        IRQ mapping
-                irq 27 affinity 0 effective 0 virtio0-config
-                irq 28 affinity 0-1,4-5,8 effective 5 virtio0-req.0
-                irq 29 affinity 9-11,14-15 effective 0 virtio0-req.1
-
-This corner case demonstrates behaviour when hardware queue counts are
-constrained (only 2 request queues) on a system with CPU hotplug (8
-CPUs online out of 16 possible):
-
-    1.  Coarse queue grouping
-
-        Because the driver requests only 2 queues, the 10 possible
-        housekeeping CPUs are partitioned into two groups: hctx0
-        receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
-        and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
-        offline cores 12-13) are mapped to hctx0 to share submission
-        capacity without allocating excess queues.
-
-    2.  Isolation and hotplug protection in interrupt affinity
-
-        Although hctx0 serves both housekeeping and isolated CPUs, the
-        resulting interrupt affinity mask for irq 28 (affinity
-        0-1,4-5,8) strictly includes only the housekeeping cores,
-        completely excluding isolated cores 2-3, 6-7, and 12-13.
-        Furthermore, for hctx1 (irq 29), whose assigned housekeeping
-        CPUs (9-11, 14-15) are currently offline, the kernel routes the
-        effective interrupt to an available online housekeeping core
-        (CPU 0), guaranteeing that interrupts never spill onto isolated
-        cores under any hotplug state.
-
-Signed-off-by: Daniel Wagner <wagi@kernel.org>
-Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
-Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
----
- block/blk-mq-cpumap.c | 185 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 167 insertions(+), 18 deletions(-)
-
-diff --git a/block/blk-mq-cpumap.c b/block/blk-mq-cpumap.c
-index 705da074ad6c..985e46adbfa6 100644
---- a/block/blk-mq-cpumap.c
-+++ b/block/blk-mq-cpumap.c
-@@ -17,13 +17,32 @@
- #include "blk.h"
- #include "blk-mq.h"
-=20
-+/**
-+ * blk_mq_num_queues - Calculate number of queues for multiqueue devices
-+ * @mask:=09CPUs to consider for the queue count
-+ * @max_queues:=09The maximum number of queues the hardware/driver
-+ *=09=09supports. If max_queues is 0, the argument is
-+ *=09=09ignored.
-+ *
-+ * Calculates the number of queues to allocate from @mask, restricting the
-+ * count to housekeeping CPUs when isolcpus=3Dmanaged_irq is enabled.
-+ *
-+ * Return: Number of queues to allocate (at least 1).
-+ */
- static unsigned int blk_mq_num_queues(const struct cpumask *mask,
- =09=09=09=09      unsigned int max_queues)
- {
- =09unsigned int num;
-=20
--=09num =3D cpumask_weight(mask);
--=09return min_not_zero(num, max_queues);
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09num =3D cpumask_weight_and(mask, housekeeping_cpumask(HK_TYPE_MANAGE=
-D_IRQ));
-+=09else
-+=09=09num =3D cpumask_weight(mask);
-+=09/*
-+=09 * Ensure that a count of zero does not inadvertently result in
-+=09 * allocating the maximum number of queues.
-+=09 */
-+=09return min_not_zero(num ?: 1U, max_queues);
- }
-=20
- /**
-@@ -33,7 +52,8 @@ static unsigned int blk_mq_num_queues(const struct cpumas=
-k *mask,
-  *=09=09ignored.
-  *
-  * Calculates the number of queues to be used for a multiqueue
-- * device based on the number of possible CPUs.
-+ * device based on the number of possible CPUs. This helper
-+ * takes isolcpus settings into account.
-  */
- unsigned int blk_mq_num_possible_queues(unsigned int max_queues)
- {
-@@ -48,7 +68,8 @@ EXPORT_SYMBOL_GPL(blk_mq_num_possible_queues);
-  *=09=09ignored.
-  *
-  * Calculates the number of queues to be used for a multiqueue
-- * device based on the number of online CPUs.
-+ * device based on the number of online CPUs. This helper
-+ * takes isolcpus settings into account.
-  */
- unsigned int blk_mq_num_online_queues(unsigned int max_queues)
- {
-@@ -56,23 +77,93 @@ unsigned int blk_mq_num_online_queues(unsigned int max_=
-queues)
- }
- EXPORT_SYMBOL_GPL(blk_mq_num_online_queues);
-=20
-+/**
-+ * blk_mq_map_fallback - Map all possible CPUs to the first queue of @qmap
-+ * @qmap:=09CPU to hardware queue map
-+ *
-+ * Map all possible CPUs to the first hardware context of @qmap, respectin=
-g
-+ * @qmap->queue_offset so secondary maps do not route into the default map=
-.
-+ */
-+static void blk_mq_map_fallback(struct blk_mq_queue_map *qmap)
-+{
-+=09unsigned int cpu;
-+
-+=09for_each_possible_cpu(cpu)
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
-+}
-+
-+/**
-+ * blk_mq_map_queues - Create default CPU to hardware queue mapping
-+ * @qmap:=09CPU to hardware queue map
-+ *
-+ * Distribute housekeeping CPUs across @qmap->nr_queues according to NUMA
-+ * and CPU locality, and spread any remaining isolated CPUs evenly across
-+ * the active hardware queues.
-+ */
- void blk_mq_map_queues(struct blk_mq_queue_map *qmap)
- {
--=09const struct cpumask *masks;
-+=09struct cpumask *masks;
-+=09const struct cpumask *constraint;
- =09unsigned int queue, cpu, nr_masks;
-+=09unsigned long *active_hctx;
-=20
--=09masks =3D group_cpus_evenly(qmap->nr_queues, &nr_masks);
--=09if (!masks) {
--=09=09for_each_possible_cpu(cpu)
--=09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
--=09=09return;
--=09}
-+=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-+=09if (!active_hctx)
-+=09=09goto fallback;
-=20
--=09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
--=09=09for_each_cpu(cpu, &masks[queue % nr_masks])
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+=09else
-+=09=09constraint =3D cpu_possible_mask;
-+
-+=09/* Map CPUs to the hardware contexts (hctx) */
-+=09masks =3D group_mask_cpus_evenly(qmap->nr_queues, constraint, &nr_masks=
-);
-+=09if (!masks)
-+=09=09goto free_fallback_hctx;
-+
-+=09/*
-+=09 * Iterate directly over the generated CPU masks.
-+=09 * Calculate the final, highest hardware queue index that maps to this
-+=09 * mask. This skips all intermediate overwrites and safely evaluates
-+=09 * active_hctx only for queues that survive the mapping.
-+=09 */
-+=09for (unsigned int idx =3D 0; idx < nr_masks; idx++) {
-+=09=09queue =3D qmap->nr_queues - 1 -
-+=09=09=09((qmap->nr_queues - 1 - idx) % nr_masks);
-+
-+=09=09for_each_cpu(cpu, &masks[idx]) {
- =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09=09if (cpu_online(cpu))
-+=09=09=09=09__set_bit(queue, active_hctx);
-+=09=09}
- =09}
-+
-+=09/*
-+=09 * If the active_hctx bitmap is empty, attempting to route unassigned
-+=09 * CPUs will map them out-of-bounds. Fall back instead.
-+=09 */
-+=09if (bitmap_empty(active_hctx, qmap->nr_queues))
-+=09=09goto free_fallback;
-+
-+=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-+=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-+=09for_each_cpu_andnot(cpu, cpu_possible_mask, constraint) {
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
-);
-+=09}
-+
- =09kfree(masks);
-+=09bitmap_free(active_hctx);
-+
-+=09return;
-+
-+free_fallback:
-+=09kfree(masks);
-+free_fallback_hctx:
-+=09bitmap_free(active_hctx);
-+
-+fallback:
-+=09blk_mq_map_fallback(qmap);
- }
- EXPORT_SYMBOL_GPL(blk_mq_map_queues);
-=20
-@@ -109,24 +200,82 @@ void blk_mq_map_hw_queues(struct blk_mq_queue_map *qm=
-ap,
- =09=09=09  struct device *dev, unsigned int offset)
-=20
- {
--=09const struct cpumask *mask;
-+=09cpumask_var_t mask;
-+=09const struct cpumask *constraint;
-+=09unsigned long *active_hctx;
- =09unsigned int queue, cpu;
-=20
- =09if (!dev->bus->irq_get_affinity)
-+=09=09goto map_software;
-+
-+=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-+=09if (!active_hctx)
- =09=09goto fallback;
-=20
-+=09if (!zalloc_cpumask_var(&mask, GFP_KERNEL)) {
-+=09=09bitmap_free(active_hctx);
-+=09=09goto fallback;
-+=09}
-+
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+=09else
-+=09=09constraint =3D cpu_possible_mask;
-+
-+=09/* Map CPUs to the hardware contexts (hctx) */
- =09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
--=09=09mask =3D dev->bus->irq_get_affinity(dev, queue + offset);
--=09=09if (!mask)
--=09=09=09goto fallback;
-+=09=09const struct cpumask *affinity_mask;
-+
-+=09=09affinity_mask =3D dev->bus->irq_get_affinity(dev, offset + queue);
-+=09=09if (!affinity_mask)
-+=09=09=09goto free_map_software;
-=20
--=09=09for_each_cpu(cpu, mask)
-+=09=09for_each_cpu_and(cpu, affinity_mask, constraint) {
- =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09=09cpumask_set_cpu(cpu, mask);
-+=09=09}
-+=09}
-+
-+=09/*
-+=09 * Evaluate active_hctx after mapping to handle overlapping masks.
-+=09 * This ensures queues that were overwritten do not falsely pass valida=
-tion.
-+=09 */
-+=09for_each_cpu_and(cpu, mask, cpu_online_mask) {
-+=09=09queue =3D qmap->mq_map[cpu] - qmap->queue_offset;
-+=09=09__set_bit(queue, active_hctx);
-+=09}
-+
-+=09/*
-+=09 * If no assigned CPU matches the constraint, the active_hctx
-+=09 * bitmap will be empty. Fall back instead of routing out of bounds.
-+=09 */
-+=09if (bitmap_empty(active_hctx, qmap->nr_queues))
-+=09=09goto free_fallback;
-+
-+=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-+=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-+=09for_each_cpu_andnot(cpu, cpu_possible_mask, mask) {
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
-);
- =09}
-=20
-+=09bitmap_free(active_hctx);
-+=09free_cpumask_var(mask);
-+
- =09return;
-=20
-+free_fallback:
-+=09bitmap_free(active_hctx);
-+=09free_cpumask_var(mask);
-+
- fallback:
-+=09blk_mq_map_fallback(qmap);
-+=09return;
-+
-+free_map_software:
-+=09free_cpumask_var(mask);
-+=09bitmap_free(active_hctx);
-+map_software:
- =09blk_mq_map_queues(qmap);
- }
- EXPORT_SYMBOL_GPL(blk_mq_map_hw_queues);
---=20
-2.55.0
-
+--=-QOq/GbLlcSs/MTAMYp7R--
