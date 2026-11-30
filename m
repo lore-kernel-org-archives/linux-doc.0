@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056245;
-	b=gUpuLMvqCcG47FwzuQHL1s+iN4mYcEK0Os40Z9FeOJ1ls2dQVB89rGrbKqw3xQ+2SpWd
-	 0vCB+xEe9YINmZySedF+GtzG9bRI5VCe5r1qG3A3UVnxS0+JAI7kJOkb0yjJgmty8fe+k
-	 3u+6jIHLgxppe9liZkSLPB0TD7foO51AGm/Epe1Dnz5ZGGtOKe6sfgpnO1xD+cC8khJ6E
-	 b2LPGCFyqfPPbefHmTi8vPenkzyKE+O+tQK7VJv1R0hp1L1MTZ/7CEAg+o1+eMUzs1atk
-	 FrvfxYzzct4T5S9zMmsbf7gOg15+iKVCTl9vFitqb+4vq/Z8DgLX3h3ubPp17eThaJA==
+	t=1796056246;
+	b=ZSUl6GzAzo6CKGlZeKhKiAma9RFruZqurHSkCHrjDHdcckK7Az0T3WJv3+VCxvcvU7E8
+	 FtS04CeHyJEuTQEW1Po9b27VC8cGeb+ItIIbsM0UnH5ZJ/umUpVPnH38uAnHmp0T3dxzi
+	 xGypETWbnZ3D9msGve1T3icTIaObiAHRRxQPOyyJg9WAJUnrwykQ21FteKU5JxDodOM++
+	 LPQXURQWwe8J0oq4k5I+zIL9SbdLQgUehoXWeGS38VFjfgT0844CN2zwX31foetpuHjqx
+	 vVrDJdsHzJtV4V8GHgN4kxn1jHmqOx4FZ+PAEu/pz+3YQF6YrX2uQnDbx5wo+x0yiGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=/diyqg7QY/1MGJvSdYZlxv7HwRgm18oyLDb6CPRKmRg=;
-	b=MBLt3ozJBAcVzLFwz/AhVr0bF+uFV4Zql5X/ziB5emOYRAOsDnJS4iwEYjsGS+6DdUas
-	 7p3kF/0qMSJZ3yPvQUHDK1FY9eWY/TlqgMCbMG2+xih1NmTgXpz53s8cwARmium2XUHBk
-	 LE/+QThd8f9RiOA5cjWdzyxm2XsZpMA2yzWRMePuRCfRufcBON01j0atEPEJJX1a5xztr
-	 6PHlk5o5Q4vtnGB9RFoCyFFkBKUWqkENmxSoX+5Qz8Oe38vr3DhpMKAP2AIcCPBG6bISn
-	 EQSshK6oMUoitfeDvMFXUlG6qdC9HXGV2BddO+X5i5nXAAL55D+3yjt6iewgByQtBKQ==
+	bh=EyFKKviFKEdPA1/mTIAZMpdo9jg03KTsm1zg5y/5lIo=;
+	b=40YqUEavbahViEMIhq8jahlB4ovwI9FEJjkvWvfP0wS+nLhBt7/yBERH22v9rSo8QSoJ
+	 /E25BYp6Mrk7Mlk2smkGDa3HqdHFRPKg/mg00NpCVL7gIDXzODNGhEtjHNc1KWZwdYzlj
+	 mqLelU4dnpQfob4nXBH2g5MjqP7CxO91Yv2jhLyFDlV92HwfyOnKpgRQcpwCl23ykLjoR
+	 UvWTf7YgPVazwdmbbp6VkSpicMuRQMMKQ2dLS77v8Nl6erIE8IsxyY/p+1EVho+DSHBq2
+	 6iw/6OYxkk5PHKTS5o74HHpq7XcolRMk15OPoMdqukwQ61MXbDcFq9eTnWxtdPqB1cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NYM0wsMt;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ka1A3NvP;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC34606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33E5606A330
 	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 16:30:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC34606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33E5606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NYM0wsMt
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so87365235e9.3
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ka1A3NvP
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so136602265e9.1
         for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 08:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796056244; x=1796661044; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/diyqg7QY/1MGJvSdYZlxv7HwRgm18oyLDb6CPRKmRg=;
-        b=NYM0wsMtfE2HxtQFSaxvu/4ijq6MO+gXL6cuoMim5KclUBej9P2QcOXqLL2s1r6hMD
-         Lk19GuNcE1ayCDi9TmbuAwhfqPDI6mTU5j3tVXPCcwuP0SLU00YHCASkmeTahtQvhoIX
-         HamLls+xobooeijnzRiq1OW4+hsV4Jq96waQBXLGxRA6ZaPi0HBgGQs0qsKl1R+SnvTf
-         ENfxSkSxExLhlE3OjaHDvxGyaImKp36qg9C7CDwSpakHBq2hFVJk3Tm9FyRQJ+fM75Md
-         RSpUdO9uJMEj6TrF0KRlEXseuZHgtn+dYJye0yxgD47NwiyoYyPnYoK4BAqdtIkrRsf1
-         xxNQ==
+        bh=EyFKKviFKEdPA1/mTIAZMpdo9jg03KTsm1zg5y/5lIo=;
+        b=ka1A3NvPST4eMUp0X2/pLxEiD0KBaB7u27DMPMig+0fn0eiqyBds6x3SH+LWKgHe/z
+         /YrBeCTAjfArAeANFzA06WNMfIfA/CTjdKo0OTEtBpHB+3LDxeXh+3sNJb8b1r+Kclwh
+         ZtViFCr0ojgwPBYG1KjnrC8vYk4mnBgvOytDMS0zIGkoS9NrWVrZfHQi+ai3vXL7hN5E
+         lUSFmeJumesQzTMCiW1QEPxvhC6Q2VWiSHKXnWspMQl9lpKDPxISreDU29RlPICXsn8O
+         oFBpzWH8qbu7kJfGI4zYtlaAoYNLjSSZ2RJ77BD8d13Zra7s2qsYDMrh7KuS+2X2TxTz
+         HY7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796056244; x=1796661044;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/diyqg7QY/1MGJvSdYZlxv7HwRgm18oyLDb6CPRKmRg=;
-        b=ceAv/3AVnJSzjzsFZ81sAuvPlN+wN1FqaPBLXf9wwHTF/apW1yLEHz6E/o8+gKMar9
-         aPpoUF05pANgpYL4fKYAGA3jKLnyKe5ru9OF1jUj7cKrT1AJVeZBlk7WNtFnEG+1J7OF
-         sCq9HJOnVEKHZnoVMP3GNl3DmBZLgVxs/rIztcP1jYXzCYtS3o+1mHhXArWeBpQY4s/X
-         k7suG6VmS5JZBx/2BA8l5s8U7fOKas9x4JsoEJgNw2aG777OFPZkSjXFxvs800MAviwN
-         Xk6TWQHdbG26eaUpPSFmDrqhfAK+rBqYSb7r+TKz4cARNibfuedBSJ4NCrIEa8z75Ni6
-         uOsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKOgRWzLo/yiIP6N7alP8obQDjMQxf/vPbNY+QwVBg4bPKB5fEw/NL/EFuvsnTUaVcsy6iDjglIN4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8B8OEIEptxMcS6PlVexhO0iy+b+wwkl3W8es0wzflEY0nSadoG
-	2aac9Nd42+HLDFewh2T2o8x8ADQwuS+dbhx0SvlVWNAz3PWEds4nzLfbXWQrrwYY9As=
-X-Gm-Gg: AZFdTZf+qYis3gOUlmGdzekLIP9rnOKmJxsDWOJ0HKZCmvtoVMep4/rrknvop4e9Bay
-	PvWawPIUd8Cy2mSwcOpyst+iEBreYotom+NhmHDVXfCUnITC/gVei+pwW0hZPob/MkFD+m7a84H
-	s6JUzdvp122+OnEEqtelm/TwXE52gUkPavNO9ON34l9qh2jboZisRY7tKJXvv0yeAd1xRqTGN0n
-	0OqQDwIL3SIiKCSvYjBBFfPACizVvdxTG+dfeH6+u5gOhq5LIWMGl2B3cPJSXVJmu2XdexBmAb+
-	XY7+OM+MZGCdO26aV2vqIVhW2OJTOnbFq4KabRYkJ0JBsFZlRwsUOBoYt9PHWRNg8rWWS9eM98k
-	IxJ6fGUkK4a5Ep/GSwA+GzLLAXbDLwdlsZmN2zxVzA7a/DAO8SKyYudeRtnMmOIE0MFSYe2Ee/L
-	jO/XlbkbhCIVoOGeC/Z0iH33eRinuYGXZIwo7cA+AJLX2sDi1ygOUsUxz4+Zg9Bdsx0pmJUYPSc
-	+k+9Q/GqgLSk4Qb5XI1GF95PBZ2xvjPil11jMoPhdTEetMPcr37BAcBFtkBMztQh2yK3x3AGPII
-	Yvg3+pjAydolMnT4D36u3LiVTzBK2XPWviWadi/KLU5dNgoKfCs=
-X-Received: by 2002:a05:600c:46d0:b0:4bb:8711:fee8 with SMTP id 5b1f17b1804b1-4bb8881894amr685619455e9.20.1796056242845;
-        Mon, 30 Nov 2026 08:30:42 -0800 (PST)
+        bh=EyFKKviFKEdPA1/mTIAZMpdo9jg03KTsm1zg5y/5lIo=;
+        b=hLI3lTuAzhgCcEB5pWQg7Q/f4RoTTkjrpii7LPWb7gaSDuZTTClO7X5Y6ddEMiQUw4
+         KkKRpTIf4PagnQuAMDb2BAMODbExtchTdkGTcGJNSyyrQTL8fG8ZKA2nJsChBWb0q7Jc
+         26d7OH+ZGNAkoBd5TgJT0Kb/4QT+IB8t4D9FwNj9YMP0eqKO/CGpMzd/XHwxnTAPV5Ik
+         JfetgcSLNlC4jh4idkF1Vp6V7wzCk+Na+mCnfXL/PyknqPyOIpIifO/8uSsFQnirm7Mi
+         25AIqa5Nbca0bDgA0tfH5f0UQGWJQIdLfFOqm+tCe6DZjf2+Fjl/ma0ezZJd9zg9SW1c
+         JfLA==
+X-Forwarded-Encrypted: i=1; AL+hErHsHSAwZvXrTa/+NwvP5u3PhElf8I9xRIUfdpl9wnE4xoEtrHPlbQyul36PJQZCiMw3fIyuFni9WOI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RW51VamYQbZB3cmuaIoW5Ix6Pd6hPI5PTVR1fxGGx6jz99Emc
+	VdRzgyG2vHjtVKTWX9OT3N+il8djhSDOPPzZdzttiFDW/jh7J1BKWnh0iu6PPCxvTfc=
+X-Gm-Gg: AZFdTZfpCc/lGCZP/CyQEXJvuTcjmYxG8Ja00m3dpETjyNbbN/O9THuu3ThX7cKX/PM
+	LOGa+aJON17uBZ4V6AcqIUwGJwPxQJssYSG4v+ULVwx51MATMUdElcXWqQrkZksZjL9fJyv3loo
+	YjQrcWgBRRVUZ8RavVhRTqdiUbpgGK856U999T9g+P4Punm6+O4fhk375smS66SwvHQQWeRlWTf
+	bzF4bCBzAXdKLfKq1kHa3X3L3REYwNd8613mJj3VftG1oyqWS9WKyszZjcKyCEptvcQji72lic7
+	/opNyWZ92e3mv8J9FVsdINQYAmPqjvrj2fsfiulD8WkWmmpQbYD9MHNKtVm02A58L85HVfNlO9n
+	w3etpD5t1TnVi8ScVbTnHEZaHexSYk3DAUpvL6qb2Ng5YBXxjR2gL4tORFbbkYKwcOsVjchGPry
+	z0m+DbsyS6CoDrAcdukKm29JPda4gKV9255itseReVifSM6ezfDdu44SSCN5y+dRNBvC7YP6ldF
+	BVPPYd7mcLYhdEzH0QKVnlgWt6ipiZYFksq9NvrThwfjidxzrHBfMCys19mepOEy0yNK9DFm7GV
+	O7Iy53wlWPbIm9E1gc1+Y11OgwtaO5TD+65eCJvESlc0Mm6PXDI=
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr229206385e9.8.1796056244077;
+        Mon, 30 Nov 2026 08:30:44 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm900147645e9.15.2026.11.30.08.30.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm900147645e9.15.2026.11.30.08.30.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:30:42 -0800 (PST)
+        Mon, 30 Nov 2026 08:30:43 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Mon, 30 Nov 2026 17:30:35 +0100
-Subject: [PATCH v8 1/5] dt-bindings: iio: add: document the MAX34417
- Four-Channel High Dynamic Range Power Accumulator
+Date: Mon, 30 Nov 2026 17:30:36 +0100
+Subject: [PATCH v8 2/5] unaligned: introduce be56 unaligned accessors
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-topic-sm8x50-iio-max34417-adc-v8-1-6efef2782816@linaro.org>
+Message-Id: <20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org>
 References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
 In-Reply-To: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -109,143 +108,75 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Randy Dunlap <rdunlap@infradead.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-iio@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com, 
- linux-doc@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>
+ linux-doc@vger.kernel.org, Marius Cristea <marius.cristea@microchip.com>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3254;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1503;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=rt+RNgD7W/568mSoPzZilfLHyJVHF2C60dxHxMFmmgI=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrDaSuQaLGBCtqSeWtl00HC0KiqSoS04GVpYJ/4XTz
- pL9HwE6JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw2krgAKCRB33NvayMhJ0V/kD/
- 4nsXo1VfNBbaWmVUHxEGHc+hRmduSY1O0en3kYUNhxyVnooooWkpJ1VNVMhkIAoYKWpI9ksMtU0pgz
- zIfqSV8t1fmlEg1sDbrQJp3DsrGFx6k0NZHzjVox/8xOT+tLTGy7LW5U9nxi2M3QvIdErCcDVHCRMt
- oRF7vYdz2PnBiGc45ChtkS3Hq9/3fSatqKTXMCqrQnh9EoFu98fL/12GyqB7YqZLrYgkMU6Gc7DCO1
- rX89JInbeMzTrnCwqusSFTYVBeO0YkBx+ZElfzQ3i1FBilly9G4AlDUvwEK88iweWwi6fM6mBOmv65
- kvv98gXXiAS+YzEK4YpEQ3Om7ySYdQV5Gw/k00hE9KdrJUEy2JqTSJNYxXyKxQu7w9S+6cBC9/3JMH
- Z1NyErbkz81uBsenIj5OVOD3KG1eri0LAkeEA4mR7VNBwwkM1KlCQctumPLmMoEXrgMHACP3n3xtW8
- S86uzzIcUjOJuVTNo0KnzqV1C1bzBHkMR+QVtxeB+iWBr1ao73Cn7y2W339D53LGtSBCpjwblzXBYf
- Ek/o8ul3YsTPZA0OpLHu7hBUetq6VmlZs6PeJurvWrWmFGO2Q5anJx3M9SmKg9Vy+RlG4YNN3rtf2N
- WyLQXzgq5PiXgBVCx6u9vXCHpbYFR3cdfToD8kWYjE9EOrNMeFZhuufVvkXA==
+ bh=VWjXeVXU6bySoahX+1zByOy26x+PcpghUtYIOiReO0U=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrDaSuVl75N6tT03S7nqsWCRUY7N1DoGS04XalZLc5
+ RKF1R/WJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw2krgAKCRB33NvayMhJ0dPtEA
+ DIf8dR6ur/q6H3/IRQeWLo4XqBsdHYo6GI/NjHdiLQ7JSUX/zQGFCPKy8oVOeIR4wRpiFA+1jsrifG
+ uY9uu3ftD0rXBAEAyL9EZukhKieXbIwLEXC+yhsfoLfwdvOOapPcc3hmvbXlGB/a6JO06jF8ywURjD
+ OWe+BKOmO5CgBXFHbgsoYQcuxXmiGVQ+cKeYNwzWamBEQgP+ni1D5VWHetXN6t6TQ4/o9LtOZ1bW6I
+ spN7lnQWp4on5My1E0uLIJeI18zqz7wZ/enknPcUTT5mQ3LFl55nrUKiPvXqwSNCHvF6xLzJ8QfQ2k
+ OrkdUMo/GyupUiIkO3oGWYiZ7fIstw7FWyBzbwK0d9fkvQyNQ9oq+239ljh/4Xa9TCNxLB4HBAkQx5
+ xdF8wFB6lN/rj0ZQfsA5Ke7oTpQNkCyA6PCOcWlbo4KVaVDr4EzP3Xo06gNbl9XOyEtOKJI+3NFup+
+ /YlZC4Gl+l1ZCnJs5ig2zRlxOC/mpfOhnFLvR/35h77mB0k/wvKKJaIrRLZbfa3Sap19LaPdQenlXX
+ SAGTsXMCBDr5kiEd2ik5ZMAi5cTQGvL//tHNaE5lfOazEM5uGT1/IOeREMokHtAM8xXWZ6MXgOsjOF
+ pkRFboGGP97ShaiOk9CjPBCVb9BywXoVigcPLmjNI34w4Nre/2mGAbgfMNJA==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Document the Analog Devices MAX34417 Four-Channel High Dynamic Range Power
-Accumulator used to monitor power consumption of portable systems.
+From: Marius Cristea <marius.cristea@microchip.com>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+The MAX34417, IIO driver, is using some unaligned 56-bit registers.
+Provide some helper accessors in preparation for the new driver.
+
+Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
+[narmstrong: update commit message and move to include/linux/unaligned.h]
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- .../devicetree/bindings/iio/adc/adi,max34417.yaml  | 103 +++++++++++++++++++++
- 1 file changed, 103 insertions(+)
+ include/linux/unaligned.h | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/adi,max34417.yaml b/Documentation/devicetree/bindings/iio/adc/adi,max34417.yaml
-new file mode 100644
-index 000000000000..77934a9baa81
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/adc/adi,max34417.yaml
-@@ -0,0 +1,103 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/adc/adi,max34417.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/include/linux/unaligned.h b/include/linux/unaligned.h
+index 18c4b0c00e2a..d7937088b2af 100644
+--- a/include/linux/unaligned.h
++++ b/include/linux/unaligned.h
+@@ -142,4 +142,31 @@ static inline u64 get_unaligned_be48(const void *p)
+ 	return __get_unaligned_be48(p);
+ }
+ 
++static inline void __put_unaligned_be56(const u64 val, u8 *p)
++{
++	*p++ = (val >> 48) & 0xff;
++	*p++ = (val >> 40) & 0xff;
++	*p++ = (val >> 32) & 0xff;
++	*p++ = (val >> 24) & 0xff;
++	*p++ = (val >> 16) & 0xff;
++	*p++ = (val >> 8) & 0xff;
++	*p++ = val & 0xff;
++}
 +
-+title: Analog Devices MAX34417 Four-Channel High Dynamic Range Power Accumulator
++static inline void put_unaligned_be56(const u64 val, void *p)
++{
++	__put_unaligned_be56(val, p);
++}
 +
-+maintainers:
-+  - Neil Armstrong <neil.armstrong@linaro.org>
++static inline u64 __get_unaligned_be56(const u8 *p)
++{
++	return (u64)p[0] << 48 | (u64)p[1] << 40 | (u64)p[2] << 32 |
++		(u64)p[3] << 24 | p[4] << 16 | p[5] << 8 | p[6];
++}
 +
-+description: |
-+  The MAX34417 is a specialized current and voltage monitor used to determine
-+  power consumption of portable systems. The device has a very wide dynamic
-+  range (20,000:1) that allows for the accurate measurement of power in such
-+  systems. The device is configured and monitored with a standard I2C/SMBus
-+  serial interface. The unidirectional current sensor offers precision
-+  high-side operation with a low full-scale sense voltage.
++static inline u64 get_unaligned_be56(const void *p)
++{
++	return __get_unaligned_be56(p);
++}
 +
-+  Specifications about the device can be found at:
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/max34417.pdf
-+
-+properties:
-+  compatible:
-+    const: adi,max34417
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+  vdd-supply: true
-+  vio-supply: true
-+
-+patternProperties:
-+  "^channel@[0-3]$":
-+    $ref: adc.yaml
-+    type: object
-+    description:
-+      Represents the internal channels of the sensor.
-+
-+    properties:
-+      reg:
-+        items:
-+          - minimum: 0
-+            maximum: 3
-+
-+      shunt-resistor-micro-ohms:
-+        description:
-+          Value in micro Ohms of the shunt resistor connected between the RS+ and RS- inputs.
-+        minimum: 1000
-+        maximum: 100000
-+        default: 1000
-+
-+    required:
-+      - reg
-+
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - vio-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        sensor@10 {
-+            compatible = "adi,max34417";
-+            reg = <0x10>;
-+
-+            vdd-supply = <&max34417_vdd>;
-+            vio-supply = <&max34417_vio>;
-+
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            channel@0 {
-+                reg = <0>;
-+                label = "ch0";
-+                shunt-resistor-micro-ohms = <5000>;
-+            };
-+
-+            channel@1 {
-+                reg = <1>;
-+                label = "ch1";
-+            };
-+
-+            channel@2 {
-+                reg = <2>;
-+            };
-+        };
-+    };
+ #endif /* __LINUX_UNALIGNED_H */
 
 -- 
 2.34.1
