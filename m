@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020611;
-	b=NRSQfmBQfTUIcXjxkK8sNi2hzu8/EC51+aClHXW6jdbAcgGOTjXjXsSeMcF0l+Zi1/cx
-	 nIs6+cS2oPDNqC8B7RMv4bkIfgvEtB0D96/F5U8X0mHHePLyUG60wKC9RwtCNUbZqvlru
-	 DVRoWmkAofjQB5snpD0aTaoKX79bfcCM+zMUQ7YwXNdEUEfqZHvwO9VujJgkek3FERfw3
-	 dqn0EB5LEpLBl4GTVQgKqqQ4yIRfHVpk1B9enQMugCv1KoBJsx3cjkW1X7WoEH35ayzut
-	 S7Wz/4fC82W2eFqBPrrVKdwmKq54uoLBq+LrJ21BfCJ3wgILQmnBIZ3JLmwnCDnXL4Q==
+	t=1796020615;
+	b=3K0wg+VAL2f1BV3+1B4BI/mECy/RBEesoB+HIQRSORcf7KQwKKtOg8hM+CARLTy3+eeM
+	 z+wbWegCz81BYSUP4x4gR5ha0+qK0VMADcJyHi00Ho2VPRcusJ7fH/pYC1YhByxYf+Mwv
+	 18y2ozygOdwwhn+A0LmlU/tHLQLxGePzs4UWVaVpikzoK8+p0H4jZsvt5Mt+PHXQqKy+K
+	 rblTGed5Op8MSqbVZ/3PcB80AaZGNL0ZY30IPV4Y+16Lfo1ow0PQ59sCJbx1ykdvfeRdP
+	 Uzwjvs2ftW5pvgaR4iwH3D/ZzWGvAIH9incPT0ye1iQ1EOkvZWrgtsLcdF9m2wyXmeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=;
-	b=RIgWRArMJGyAfDpPK+HN0uoFnOugKDmckK+q2vZcEbQ3Mxw2qwDBeEZFmjMbWwtcMl/d
-	 oIQjMSDAS4tNL6M4adEYCJ/HbZp09u2C+8tZDla8R0sh568rUqKz50FwtZhJRYDVGGE6s
-	 zpFKmY+upwS2xgCVY46dGTi2wYgz5kghHN9bnO0j2kWdxKL6anUYd0TJHjECd1zB1Nx9j
-	 Tm/aFlAPHAH/b4dhOv++LBfpZZ511QjQFxciQabG7AI9cqS3cbcgleb0xU6ntoUNCOJCu
-	 mtK3slcLmN0NtupeuuCaPXmUzH491UNIgNOloZw7xE9ofa+06fxoOKyJJ5pckh3FZ1Q==
+	bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
+	b=WmGmy0eMKX6lwjoMBr7rPEv6DRvZSv7HgFJXV7/vI4OlIB8lMh2x1DrSmiWUvoqg100p
+	 IzyBI/Im2zIlsGmNkYH32V0xcYOyj0Fn4vks3VJC69qZTP3OKHCyU/6OeJntmYCzSAZr9
+	 rQxd6E/cfL89UjkIydvj/x9JaJsvZuomdpNtN0vzwpoyBwhNBqZZHpW6FMj0CpNxTBAx+
+	 cKeMbWuDdN3LQxMDnsGV179kHPszu+5DxPWye0plnWN2+gFfYAK51A7xFet7OWam85Yr+
+	 02kwQmYvDjOZ6XBH4ia+NK76KaIj7LadxZmX9mGj6uzqsGjIPEY04bq6BvgAiFOmj+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpanDMz3;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWnIx1GW;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A549606A32A
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 06:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A549606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7211606A329
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 06:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7211606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpanDMz3
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so3703047b3a.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 22:36:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWnIx1GW
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3ac9f49b984so5560976a91.1
+        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 22:36:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020610; x=1796625410; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796020614; x=1796625414; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=;
-        b=HpanDMz3gG6K+hRqeG1ret29+FaGDnyitCKWC2cyJDdTs0zxKcpwW/tCy/65j2d23w
-         v0gZKwSuM049VOzabKwTcPSDIJMydmWt2szSnK8biTFVwgkqTgFADgQQ+nDipw/22TdB
-         tDiHQA4V7gaT95/wX9U3m3dIMLf7pnNDM8TFO9Y2WzEu4DkKSahTedGcduv0o4BUXAVo
-         r3NUGEmgORcHLPfDS3jXJuzNGL9Nn3Al2OMq/KTTNOQSFQDNviEWQCSHKnKgLh35+Hp3
-         4MGKO8/AsUBdvNyQTl02wkkkLZk/hAfjc+JkXpKL9yT65OSdSQ4aem/pKbeOIapE/wkQ
-         9BwQ==
+        bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
+        b=XWnIx1GWzuhXPShV2ZbUWizdvd2jTDJSjoAgWqxqDncaryIiJ/qhXa6LM5wS8m1O/L
+         RJ949OZnzCEDv5c5DE75LjC2Pd6rCKt8kO46enNgY24HEiC+uq2USenTynn2EGlakGVA
+         6cDWi9nRo3e66rc5zXTP7UDNxj8ubnRidPfM5xdLAfIr7DXRB9nMD/UjRLgpCz5OnxJY
+         bA7AVLXwJ359ohsX6n0FJOJLkTb9VeKaS3XVYQRvvtheFzVr70xy845CVIhVHbKKbJU8
+         ucENTq8vGRT3gCZMYV9eEF6UIMJso7u84b0ptPZ9nozlH0KcQwuJdLku4k4gxAHh22H6
+         YMuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020610; x=1796625410;
+        d=1e100.net; s=20260707; t=1796020614; x=1796625414;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=;
-        b=v5fXyIvsJDSVwD0H/d31W/S/bBIIYAkiAK0QBu5h/gxPdwMnHuH6lyTDYKTFmoaoqb
-         QOmcaLPg9UG7zEFJJ7T/GNK8sSbYYKExMEgrV9o2mwnw1wrZRao1zApJ0Oi38svNvZ+O
-         VcR3lU6JcJ6iwvtzk2XgLOzZaRG5K2OnJccBUplR1NgLOK7L+C7rXlKGHZtP/CIr7/zc
-         F6Skkjwt+sOkP+/Vwyn4ki3EcWW5YjbhnwjtpXS5hYCC/JGSBBgMMKZMpqmw2ruzwhF5
-         Qg3Z2L8YSP0Kdk9HonofPvObnR7LvCfHbqjKVeGaFYkWOjm8YGinzl74xFAW1NioU6vr
-         90nw==
-X-Gm-Message-State: APuU4Z+aWyARgvlj7oXL4kiZL0xJJ/FHS5wdtFDDju5Napf5IM5b/1Zo
-	QXEmF0MATxT5G3qtzsCRAfmKGF//ObEqtceE0liQk1Cn7gKXKE0cMZb1
-X-Gm-Gg: AZFdTZcZRZ8/U1oTHzMxvX/ZqjO861VDFNSlcNADrXipu0cV0dZCp9aaEwrb0j9mUl6
-	RK2vp7PGIdUN996/dhD335VlffrzP80AWSfaRbWsXmvlJYRWgmC0O/p7DEnTY/ZhJ8cmNlwkwTk
-	WDbUJQ8REAVknuYpoOwgHHoG2qDx6hFe1WjoZaoDDDuoj6RRF0gpD7AiuQipIsgruerNvtx1l4B
-	6QQ/GeiEpjH2N1wsfkSYM+jfb5SwaglxqZNrERpGBaMnxsvuQSSZUi+jfglg2w0+xEwynuI24Lt
-	HrF/0vrrzsYtqg7cWjg+rM1QR3sXJxIPtfjfAKxDvrkGyh6Zqvwcw2BjST8/TREoyGXUJakwnlw
-	N2P7zvmmK/PjhQ75C5O8++ltKZnOkf0s6gkIA7poPH7u/Ex2PmTTnSMH7NprP5fLQyujHf5qrSU
-	gqW6RdFjAL6OQL156DyQ6eS1r8do6xjZz8d7+ItKD9HENYWVhvzVEy4/kOIhK7+vvUE8Aas4ihs
-	yNqQxDZpuiMcijqGbQSmwJhuk+dtV80UQVN2JwZHc4be9bPha5d2wJkNWy4v+esvhGVfvKYxDJ9
-	HZ1ZyjhDE+7SQlvswp2GpO71ZNQ=
-X-Received: by 2002:a05:6a00:f8a:b0:8a0:20e0:b11f with SMTP id d2e1a72fcca58-8c87bac549fmr26142333b3a.20.1796020610400;
-        Sun, 29 Nov 2026 22:36:50 -0800 (PST)
+        bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
+        b=LYa8yvb1nVEtuWS2KPHrgZC9Dq7sDZ6mAAkR59fgjofloP/UQ+bkbM3bkX2aqLBMUm
+         HeNl9cIdq7Pd8ka5ohU6kNe7XGJEESGhIaOgyOVGgsC2tsJobNjPWtuMmYLPeCtGC3dP
+         1wu+lXNlLahhWaRXwWHGs/wuky7F/r6CxgkGnxm8YcHhcBaeT3HttnQuyE/cG1hWiqn4
+         14JDYOsfWiv57MhyZ7vjBRjqnXrEjLxD5YYO0BJ/rE7wJ8ttZGeIXIs/AbEwWVPPnpnM
+         /RSD/oozdL6cxVWgtSoSXBSBTe3dIvMuFGSKU61tSaRds+iEX8rGOZqHHenL8UgKeFI7
+         lZOw==
+X-Gm-Message-State: APuU4Z/fJ7q9D9Wkc4JFFwPx/op09xo27DnbPAXE6UmHxqqBF9TEftdi
+	WDTIdberzI222Y+HIV5kbkp2dWu0OePC56lv5NLqQFq5w852OMpS4hiz
+X-Gm-Gg: AZFdTZdO88FBZxJ7AL6+8opr/B7Q6XLTjlK43e05mcQTORusoBUYd3n6mXPv5UkZwd5
+	PpCLzBF/sFFYvX6oFeKGGVCW3EOhXKqYyUsyHbuKT+XpPeYu6zGE1yDJDFEeJiYNFQlxtcgBwt2
+	RxHTWrxjhlnrmr8UeB8xCVqT4HuUvOpjQ64cc94xRTl6TZuEpb0ZKpQQ+Ja6GUjoB6xvDVLiUUW
+	xlyO2hHWQLdoeHez6yG2QPlnapsYbd0C6gsZuNosKlJtqN2JyGiKKCqOK5u7Oqz4Rsg8IfhlkwD
+	sqL+u/APlCj2Gl9ZAEY/XCACpse0w68Iex1uEeMMfExbSbIbD0TcEQs/Ry4Yrh/NaonAt/EJOTo
+	BZSBqKU8QXWhu8vBI/Scbrbm5W+lcYNAe3H6snQA8HjA2KFZ7Y6z0M3Xmi48k0VhEoscOZA2aaG
+	zykdjbs6CoSQZuU7BoW9S0K0QG3ivi/oBqDHoLDmvtJO0Cw9SjWExpAuFNA32qCmSA3Db7ReR5f
+	W8SvhOfGG5tUT1oH67lirS/RCdbBT31WtKgQe3d/NAA1h/xkZgj9VGShbgNCjgSmZrFbPSvOddJ
+	RpO3JV4udpQ+WMEzPuGoR4JpjQ4=
+X-Received: by 2002:a17:90a:e710:b0:39e:6c68:fd91 with SMTP id 98e67ed59e1d1-3b41c96151cmr21685560a91.38.1796020614074;
+        Sun, 29 Nov 2026 22:36:54 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d3ba36fb92sm4371208b3a.46.2026.11.29.22.36.49
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm53822836a91.11.2026.11.29.22.36.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:50 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:53 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -113,9 +113,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 6/8] doc: phy: Document some bulk helper functions
-Date: Mon, 30 Nov 2026 14:36:05 +0800
-Message-ID: <20261130063607.294823-7-inochiama@gmail.com>
+Subject: [PATCH v6 7/8] PCI: cadence: Use phy bulk data api to simplify the logic
+Date: Mon, 30 Nov 2026 14:36:06 +0800
+Message-ID: <20261130063607.294823-8-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -130,92 +130,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document all newly added bulk helper function, it can be used to manage
-a set of PHYs automatically. This is useful when the driver want to
-simplify the management of multiple PHYs.
+According the document of cadence PCI controller, it use multiple
+phys for multi-lane setup, so replace the loop of phy operation
+with phy bulk apis.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
 Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
 ---
- Documentation/driver-api/phy/phy.rst | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ drivers/pci/controller/cadence/pcie-cadence.c | 62 +++++--------------
+ drivers/pci/controller/cadence/pcie-cadence.h |  2 +-
+ 2 files changed, 16 insertions(+), 48 deletions(-)
 
-diff --git a/Documentation/driver-api/phy/phy.rst b/Documentation/driver-api/phy/phy.rst
-index 0865c2e94eec..512bf8bc7471 100644
---- a/Documentation/driver-api/phy/phy.rst
-+++ b/Documentation/driver-api/phy/phy.rst
-@@ -114,6 +114,12 @@ it. This framework provides the following APIs to get a reference to the PHY.
- 	struct phy *devm_of_phy_get_by_index(struct device *dev,
- 					     struct device_node *np,
- 					     int index);
-+	int devm_phy_bulk_get(struct device *dev, int num_phys,
-+			      struct phy_bulk_data *phys);
-+	int devm_phy_bulk_get_all(struct device *dev,
-+				  struct phy_bulk_data **phys);
-+	int devm_of_phy_bulk_get_all(struct device *dev, struct device_node *np,
-+				     struct phy_bulk_data **phys);
+diff --git a/drivers/pci/controller/cadence/pcie-cadence.c b/drivers/pci/controller/cadence/pcie-cadence.c
+index 0ac980249941..8ed2a679625d 100644
+--- a/drivers/pci/controller/cadence/pcie-cadence.c
++++ b/drivers/pci/controller/cadence/pcie-cadence.c
+@@ -179,39 +179,22 @@ EXPORT_SYMBOL_GPL(cdns_pcie_reset_outbound_region);
  
- phy_get, devm_phy_get and devm_phy_optional_get can be used to get the PHY.
- In the case of dt boot, the string arguments
-@@ -129,6 +135,21 @@ Some generic drivers, such as ehci, may use multiple phys. In this case,
- devm_of_phy_get or devm_of_phy_get_by_index can be used to get a phy
- reference based on name or index.
+ void cdns_pcie_disable_phy(struct cdns_pcie *pcie)
+ {
+-	int i = pcie->phy_count;
+-
+-	while (i--) {
+-		phy_power_off(pcie->phy[i]);
+-		phy_exit(pcie->phy[i]);
+-	}
++	phy_bulk_power_off(pcie->phy_count, pcie->phy);
++	phy_bulk_exit(pcie->phy_count, pcie->phy);
+ }
+ EXPORT_SYMBOL_GPL(cdns_pcie_disable_phy);
  
-+The bulk helpers are useful when a controller operates several PHYs together,
-+for example the lanes of a single PCIe port. To get a set of PHYs by name,
-+the driver supplies an array of ``struct phy_bulk_data`` with the ``id`` of
-+each entry set to the corresponding PHY name. devm_phy_bulk_get() returns
-+zero if it obtains all the requested PHYs or a negative error code on failure.
-+The driver owns the array and keeps it valid until driver detach, when the
-+PHY references are released.
-+
-+When a controller needs every PHY listed in a device node's ``phys`` property,
-+devm_phy_bulk_get_all() obtains them from the controller's device node.
-+devm_of_phy_bulk_get_all() does the same for an explicitly supplied device
-+node. These functions return the number of PHYs listed in the node, which may
-+be zero, or a negative error code on failure. They store the allocated array
-+in ``*phys`` only when the return value is positive.
-+
- It should be noted that NULL is a valid phy reference. All phy
- consumer calls on the NULL phy become NOPs. That is the release calls,
- the phy_init() and phy_exit() calls, and phy_power_on() and
-@@ -149,6 +170,14 @@ The general order of calls should be::
-     phy_exit()
-     [[of_]phy_put()]
+ int cdns_pcie_enable_phy(struct cdns_pcie *pcie)
+ {
+ 	int ret;
+-	int i;
  
-+After acquiring a set of PHYs with a bulk helper, the order is::
-+
-+    phy_bulk_init()
-+    phy_bulk_power_on()
-+    ...
-+    phy_bulk_power_off()
-+    phy_bulk_exit()
-+
- Some PHY drivers may not implement :c:func:`phy_init` or :c:func:`phy_power_on`,
- but controllers should always call these functions to be compatible with other
- PHYs. Some PHYs may require :c:func:`phy_set_mode <phy_set_mode_ext>`, while
-@@ -172,6 +201,12 @@ PHY framework provides 2 APIs to release a reference to the PHY.
- Both these APIs are used to release a reference to the PHY and devm_phy_put
- destroys the devres associated with this PHY.
+-	for (i = 0; i < pcie->phy_count; i++) {
+-		ret = phy_init(pcie->phy[i]);
+-		if (ret < 0)
+-			goto err_phy;
++	ret = phy_bulk_init(pcie->phy_count, pcie->phy);
++	if (ret)
++		return ret;
  
-+For devm_phy_bulk_get_all() and devm_of_phy_bulk_get_all(), driver detach
-+releases both the PHY references and the allocated array. To release them
-+earlier, use::
-+
-+	void devm_phy_bulk_put_all(struct device *dev, struct phy_bulk_data *phy);
-+
- Destroying the PHY
- ==================
+-		ret = phy_power_on(pcie->phy[i]);
+-		if (ret < 0) {
+-			phy_exit(pcie->phy[i]);
+-			goto err_phy;
+-		}
+-	}
+-
+-	return 0;
+-
+-err_phy:
+-	while (--i >= 0) {
+-		phy_power_off(pcie->phy[i]);
+-		phy_exit(pcie->phy[i]);
+-	}
++	ret = phy_bulk_power_on(pcie->phy_count, pcie->phy);
++	if (ret)
++		phy_bulk_exit(pcie->phy_count, pcie->phy);
  
-@@ -221,3 +256,8 @@ DeviceTree Binding
+ 	return ret;
+ }
+@@ -221,10 +204,8 @@ int cdns_pcie_init_phy(struct device *dev, struct cdns_pcie *pcie)
+ {
+ 	struct device_node *np = dev->of_node;
+ 	int phy_count;
+-	struct phy **phy;
+-	int i;
++	struct phy_bulk_data *phy;
+ 	int ret;
+-	const char *name;
  
- The documentation for PHY dt binding can be found @
- Documentation/devicetree/bindings/phy/phy-bindings.txt
-+
-+Missing Bulk Helpers
-+====================
-+Currently, only a few bulk helper functions are added as they have users.
-+Functions not upstreamed can be found at https://lore.kernel.org/linux-phy/20260904083709.425893-1-inochiama@gmail.com/
+ 	phy_count = of_property_count_strings(np, "phy-names");
+ 	if (phy_count < 1) {
+@@ -233,31 +214,18 @@ int cdns_pcie_init_phy(struct device *dev, struct cdns_pcie *pcie)
+ 		return 0;
+ 	}
+ 
+-	phy = devm_kcalloc(dev, phy_count, sizeof(*phy), GFP_KERNEL);
+-	if (!phy)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < phy_count; i++) {
+-		of_property_read_string_index(np, "phy-names", i, &name);
+-		phy[i] = devm_phy_get(dev, name);
+-		if (IS_ERR(phy[i])) {
+-			ret = PTR_ERR(phy[i]);
+-			goto err_phy;
+-		}
+-	}
++	phy_count = devm_phy_bulk_get_all(dev, &phy);
++	if (phy_count < 0)
++		return phy_count;
++	else if (phy_count == 0)
++		return -ENODEV;
+ 
+ 	pcie->phy_count = phy_count;
+ 	pcie->phy = phy;
+ 
+ 	ret =  cdns_pcie_enable_phy(pcie);
+ 	if (ret)
+-		goto err_phy;
+-
+-	return 0;
+-
+-err_phy:
+-	while (--i >= 0)
+-		devm_phy_put(dev, phy[i]);
++		devm_phy_bulk_put_all(dev, phy);
+ 
+ 	return ret;
+ }
+diff --git a/drivers/pci/controller/cadence/pcie-cadence.h b/drivers/pci/controller/cadence/pcie-cadence.h
+index 4a96e1869e53..3cde29592331 100644
+--- a/drivers/pci/controller/cadence/pcie-cadence.h
++++ b/drivers/pci/controller/cadence/pcie-cadence.h
+@@ -274,7 +274,7 @@ struct cdns_pcie {
+ 	bool			             is_rc;
+ 	bool				     is_hpa;
+ 	int			             phy_count;
+-	struct phy		             **phy;
++	struct phy_bulk_data		     *phy;
+ 	const  struct cdns_pcie_ops          *ops;
+ 	const  struct cdns_plat_pcie_of_data *cdns_pcie_reg_offsets;
+ 	int				     max_link_speed;
 -- 
 2.56.1
 
