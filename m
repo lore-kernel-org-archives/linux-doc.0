@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007817;
-	b=E1ZtICo9tdFENSM7dbGPpn+E7wAWrIZjL6iVxyX1njkwZJqmwfeWHvlsPRAOdkGqxsS8
-	 y11tKy0epYLtivF6FiWRkQNAYCTDjxzzZnozGbvXFPqP6qhMMNP0ipzq8xjX1KtrxUF3g
-	 qTCz1p62t6mvtz5mV0LUcVunmz+xIbEEBWh6Unm/qj9/AQtDMX6ONpZP3qwGitgo167J0
-	 ixOkwVDFC+OlqK2yWo5PnH19hTgjo1YNzbZ88BkEuD/yHvV2MBmJP/CuF2okuTmGbhV0M
-	 8ADmvevYXqX0P1LhD90t6V9NA5sWR4BVdwV/LAvavQkc9jxXxi3MEZUPZBVBmx6WHYA==
+	t=1796007849;
+	b=GasuAFtAw5WICsLJpfNMVy7DTVtpT4Qkr46Qe4WFLEYXYaotqq7DuxVneCbPmORAHyCB
+	 HsDAnHjoRRMzY/exm9yA4QRcw9o6VlU1UfwhAx5nsjw8JjSz5GdxiF0Z9XjZcZPD65fF8
+	 uyPyXrORm4pv4nghMdX/2gOgDEfCmJilEc0L5/ku3q9ObEp3lMz2TSgrcke17aGsi1swL
+	 QKi0127t4HzJEKHw+hsnmo3K4dkRuNe80Oazz1V8QyEC8ydagM381IWolOTnTQ193kw7b
+	 b2IQDTmAcX1vvlbi4+XnGA4UQt4v1nDA9wt3ASYe0j3p0KwPDl0XHvkEsaF0DnRfD/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007817;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=AAVMru493JtRnX+YC4Du0s7C4Pu/NmNI5bNqYtEZ43s=;
-	b=LGLTt6O5BRiG1pdWLDHr5bmJDw8+DyUxeSuJWLYRd/Wbqr6JsNjS/xPOgHyBxgVn6Vwj
-	 peNTSFQH/ztfigpQPTUWIhHWKBdvrCFTmaSaS60Pa9Qeg9GSipfUFHulJTLYjVpNP6tsF
-	 Q5B1iQEOwdLezHEoWaTSpsT29oCw0G/8jWvUzV8FfyCEWnaoI69KvbGqNLluXNU3a+VKr
-	 0JTmzgLMiVwYgGxjLrLMSGei5wt8iLO1KAJLQFv2P2WtQlUBNKWVU6VGDvMT7+NkEqOWk
-	 5lMD1nfVkdc0R1hX9s8arHxy9jtYrqaGny55sJ8kljAuoS88mAJ6XFTmFmzBP8eJE+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007849;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=h4ncqr2tzKLriB+MrydewJ/KZmSxIvhCfUvmVnG3hXI=;
+	b=qLDNoM4RFYFtUWaxPKzioiPeWFFtA9rEBtibJEs9ynXvpGqUP9o2l1vYj+YYKom1ZK8F
+	 aVD4UQKTYsG8JjdsElC1etQ1ggK0A/ZDAWT2MrHO1zBw9bS9mMDQs0uoIr5h7LSG4r9Tb
+	 GBuk18uG2ULcnClbAA3AuNKazkmkLwFQdhgnkw8yRSCpV5y0SZ9J3TBNApGfHZZ1lbaPC
+	 GAK3S2xxn7UTeoeaC0uNOf9knVNsE7nTuTWCfEQfQEiymKAgytS9RTzmvIpohpOOQm3Wn
+	 kM75NZFomVhsn74HG+jx8VNG9bskjgf3JdqYyOHbcy7+C3uWTbNTpQ/vs5W7t3BlAOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=i3Nhtq7r;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJEsJuF8;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6A5606A31C;
-	Mon, 30 Nov 2026 03:03:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC6A5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0F0606A31C;
+	Mon, 30 Nov 2026 03:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0F0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=i3Nhtq7r
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796007813;
-	bh=AAVMru493JtRnX+YC4Du0s7C4Pu/NmNI5bNqYtEZ43s=; l=1065;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=i3Nhtq7rW8BcM3LWdwzwXHNQN6TSdyd7NGbYAhhHRAWN/jJ+dbmjOVmmizlEmmogs
-	 zxabZz/n4PoPq9mRBpiFFA9K63TBm5OGozCNfr0JPazaxGI2+GyjSBmh8jnPyQut2f
-	 wyDnBSzmUhJMajhSY1D+eYElaOL3tLaZMfE3ChMNiOFahu+brid5pr/G4EoEL7TmNq
-	 BHmEO4wWisRzVCmGhjM33hnZjgY+ubYgFFKAT5pwLtUPS2zfcZuxdnnScAEsDMMoDt
-	 VZvvw4ScBzhabiG0SSROhdVeAUW9lf4o1kMJx9IjI9S3pASbe+gnp6l0ELAkhpPFpN
-	 +Iv71DHSzd9JA==
-Received: from 192.168.10.46
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
-Received: from ex3.rt.l (192.168.10.70) by ex5.rt.l (192.168.10.46) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
- 2026 11:02:05 +0800
-Received: from ex6.rt.l (192.168.10.47) by ex3.rt.l (192.168.10.70) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.26; Mon, 30 Nov
- 2026 11:02:04 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Mon, 30 Nov 2026 11:02:04 +0800
-From: <cy_huang@richtek.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>
-CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Alexis Czezar Torreno
-	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
-	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
-	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
-	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
-	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
-	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
-	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
-	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
-	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH 0/2] hwmon: pmbus: Add support for Richtek RTQ2886B
-Date: Mon, 30 Nov 2026 11:01:57 +0800
-Message-ID: <cover.1796005535.git.cy_huang@richtek.com>
-X-Mailer: git-send-email 2.43.5
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJEsJuF8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=h4ncqr2tzKLriB+MrydewJ/KZmSxIvhCfUvmVnG3hXI=; b=yJEsJuF87/axMqQanykJswUveL
+	2vGIdvhXIeQHpTn37Ph6SVawag7o1+9UxK694FSxS+ZbD7NN/9oR/SnE4mSum8hwEmr2VZ170tpXQ
+	xzqMUWNHxVEnVg+VxyTOJ2n09bGN3yIsuEoQyX2qHOk5WCdyGG+dRxW1/bdixI3FlRQyuVA6W4A+r
+	KeRoNNK4m9qOUwoAbkQmypmbWv2C3N6crbi8y2KYB85cClTI/Bqkl6CyJu4tXBuiDYxLrn2acIJ/p
+	r92WrnnYs/Y+W2Sc6ePztI1zXjJ8SALiRtmtmWqOZPKP8ZQcrLgCgsz4zp89WGGLhjLes572R3uPP
+	MQAE1FdA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXrgU-000000033FG-1Ruu;
+	Mon, 30 Nov 2026 03:04:06 +0000
+Message-ID: <1e4547cd-79c6-4db0-ac5d-49491564d4a0@infradead.org>
+Date: Sun, 29 Nov 2026 19:04:05 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,36 +58,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Documentation: sound: fix "binded" typo in utimers.rst
+To: prashant.aithal@gmail.com, tiwai@suse.com, perex@perex.cz
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, ivan.orlov0322@gmail.com,
+ linux-sound@vger.kernel.org, linux-doc@vger.kernel.org
+References: <CA+tAuhOUpc47+NrhND37GnKvH=zLDntWs4o3455u08-_98_Rwg@mail.gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <CA+tAuhOUpc47+NrhND37GnKvH=zLDntWs4o3455u08-_98_Rwg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: ChiYuan Huang <cy_huang@richtek.com>
 
-The RTQ2886B is a PMBus-controlled single-output synchronous buck
-regulator.
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-RTQ2886B and are supported through the same driver.
+On 11/29/26 4:17 PM, prashant.aithal@gmail.com wrote:
+> The past tense of "bind" is "bound". Fix the typo in the
+> userspace-driven timers documentation.
+> 
+> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
 
-This series adds the Devicetree binding, PMBus driver, regulator
-integration, and MAINTAINERS entry for these devices.
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
 
-ChiYuan Huang (2):
-  dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
-  hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
-
- .../hwmon/pmbus/richtek,rtq2886b.yaml         |  60 +++++++++
- Documentation/hwmon/index.rst                 |   1 +
- Documentation/hwmon/rtq2886b.rst              |  54 ++++++++
- MAINTAINERS                                   |   8 ++
- drivers/hwmon/pmbus/Kconfig                   |  19 +++
- drivers/hwmon/pmbus/Makefile                  |   1 +
- drivers/hwmon/pmbus/rtq2886b.c                | 117 ++++++++++++++++++
- 7 files changed, 260 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
- create mode 100644 Documentation/hwmon/rtq2886b.rst
- create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
+> ---
+>  Documentation/sound/utimers.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
+> index ec21567d3..c9280e972 100644
+> --- a/Documentation/sound/utimers.rst
+> +++ b/Documentation/sound/utimers.rst
+> @@ -79,7 +79,7 @@ So, the example code for creating and triggering the
+> timer would be:
+> 
+>      /*
+>       * Now we want to trigger the timer. Callbacks of all of the
+> -     * timer instances binded to this timer will be executed after
+> +     * timer instances bound to this timer will be executed after
+>       * this call.
+>       */
+>      ioctl(utimer_info.fd, SNDRV_TIMER_IOCTL_TRIGGER, NULL);
 
 -- 
-2.43.0
-
+~Randy
