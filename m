@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043373;
-	b=SX6RJI9s2tKRJmDDyqGDHldGuyGlOS8OaGRZTWbhtt/UshzqPnDElPMmxWzajF8fs36Q
-	 um8t6iGgbdVLfcl2NkyLpbEZ4P9SgMwvLVDIPRPx2DT0P5THuuKMc/6Hw3Z3JI6XpQP8I
-	 KL8TSND8/CbP2AGI0of1Cvc62Q3lWuckqsCojCJc+RWuDay+e+AQxq1bDAEZ1d9B3zBt6
-	 LrllvckdalIbK0dKDzvZbZJetVdR/8q9NeNeq22bVqX5/CtSN4G1DDXo5R9z6Nz0QTiYQ
-	 GWbGQ9De2VTWoorLcmrubi4Yjnezeim6vYuoSsuMsdAEA3blYKK3O4z/jbzFfqjWNDQ==
+	t=1796043374;
+	b=pp4kKEw5o0v0iw6cMIvJHQ8U8S/hViOL82tSmIi2EP5EftUvJKeVnTN0hKVH2f79efz9
+	 vQv9GVyabg+64Zg39/FWkljFNNS7o3js5BRNu65ZyacMjBeJC0qNJkUP7pzFYSZeDSdVM
+	 UBUAAOyqmzLMCSSrYfaax2GCG7DnbbpGZmIGLeC1ayG1YD/baQQNlVQYx+TYIHgFRyt5H
+	 FYqAo9ZmoSF3hGhuZIzuzKhnHu42U/thC9FfYe3K+Kqk3gN83eQ9uEzeCXskw6cR8u5Wg
+	 deksMq+zL67cagG1xjTF8scunUyCBTrQvWOGNlT0y9+z0r5M9outIKkJM9aTKAGK/aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043374;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=XJyK50wa7wSDmLZ6h+6AXHYNT8UesUnz8t9CquQxrMc=;
-	b=i7J/C+PLEh52fT/49NEwRjgPFjN2MTdgGQjkSxc5TxFEsUfDjBtJaduQXqGFm1HSfeL4
-	 F1jVbVdzQdzZLuekb4EsgyjJpIzf9zTUytto1a5qTKywTt6iZiRWZ7wMNh9lut5//yA65
-	 ZcepAm4wPgoWtoIx4G78uOLoLeKFw93xxJzw8wsWIt1iCVDt5Rr+aJSsrZPZpVB7HNZaL
-	 u5HTW/2XZVX6CqzPU/3T1TVjjyG7S1UnDXNIC7lhw/XmbUjGhDSBt5HA0BGKLcuu6EF+j
-	 5c/Ve8g1kKNh5Rwq6b9pupZrE8ijkbhvZdwMzlph9K804ICY8wn6fqd3NjL2lXrf8qQ==
+	bh=0h6WPoIHtebuZtai11cK1SScVPN57oWYqBqF0QVqU/0=;
+	b=ew1RCIYR7PqfQ6VKIxkLorMYsZmxbNVvFyTFF8fabDL/Z5npVDX3gwQugIzIDLFRQWmH
+	 173eGP04QyxetzepBa6rbHKgH/qsnZ3fjMyrlmxxKzKyThJA3ChghS6gJTUPUATQ4x/Hm
+	 abllQY/0g2PczoFLo12VurnfTWN/RPXs0n27CwX74Vkq1Do1652EKyrDLQIJ7aH9Z5tMw
+	 TsOdcFLmKITaWlaIkRji78TVJGM2kOxcntcdTfmVpwa43tkDQ6lT+0Ae86T1FyF1GKGag
+	 jsKM8xdVjkE4Io6pbnNyO9xEFNQLF2Wj4DkYqsXG4k0IKSCxJ8gDnEuX6d/GgGug5TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNWu6thD;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ur7iLLb8;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006E5606A6A2
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 12:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 006E5606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCF7606A6B3
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 12:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCF7606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNWu6thD
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so61264485e9.1
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:56:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ur7iLLb8
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so90235715e9.0
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:56:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043371; x=1796648171; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043372; x=1796648172; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XJyK50wa7wSDmLZ6h+6AXHYNT8UesUnz8t9CquQxrMc=;
-        b=wNWu6thDYGxYdj8ozMZT1olMgEhrcyyEWNPED7phy4sqXolJtgVWPChHDnszdbY0bN
-         gF8Z45ptC0172wIQJihc/YXGU3CRG9XpQ7P4EGIZLTcrzBLFqLOFzgGtUty0J/s8mmXI
-         pq5LoAYYf3Jl0xyxipRuh9UUMvn53j0OPOqCW1io0+8nwNAEaVkxJhJdr/j0PNRqR7XW
-         tw8yr1k7Tqns1MEEtnmINyAav28ZwhCIT6dW+uiYehVaTKHpiDSPjP6Zyb5sfAuozPPq
-         SeKLEnZGmn/SBoeKPiptxemhPgNUHAPoGxQ7gDI6SkSkhfDsDQNvcUtirL3X0X2puRf0
-         Ef8Q==
+        bh=0h6WPoIHtebuZtai11cK1SScVPN57oWYqBqF0QVqU/0=;
+        b=Ur7iLLb8A49mciggS/iuKBxAgF3IpC7eXPZxh+OddYA4KNWZdS0+mCkwfHI12mouuW
+         d/L6obONeeRTIvUvqkgbLke7EYg1a1iI/aQ8OR2stY3/JxWH6vfuJeBNRdiGxk8AJBw5
+         qp1/RYN3B3JXBAnst1GtfQDboNTzHpMVh3gU8wccxpsGuFDG8+vHmB0UaBAJbrcfjLfX
+         XsK/r0wXGWjV5X/qjskEXLqlJyHUEmKF9sCBsriZg2tqvl9PtybVhATmrY4OHt1VoXIO
+         t9/ePz693yYCTES4wmsCjaezB8+4+jfrZCLE1GA27MnN/AtfV+QJB8O6EDCpR+QXCITv
+         d4wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043371; x=1796648171;
+        d=1e100.net; s=20260707; t=1796043372; x=1796648172;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XJyK50wa7wSDmLZ6h+6AXHYNT8UesUnz8t9CquQxrMc=;
-        b=aeFFPhnWrzDWf741wtw9RE2hpOR1JpkzWBx2Dyb78IobZlvftJnaukW5U2KDjMLR+e
-         aJcxuE1j7QzviObBqZPzy4yOS/E5FGP30Ireqs7+FQWlUsP0+XWRMy09M4CELJlaAZJm
-         u54pZ+TKuMj0YiPLdUXOn+1+bcIakWR+Y5KBorj93gp4zk/uhMBsuTyJVktXgWA8mR3Q
-         ALojUifqwmsYKyCjgR9ewylxyQgeLsfamJrUrmNGq/hJwfrBxwhuqZ0zb0BfinlDiqGY
-         uhAa/kEOzGiD5w1DeZQtXo0EF+jT95JEhqeTg6aqtAGTktS/q668/P0Qsnhqv6Rl2nuh
-         9Tfw==
-X-Forwarded-Encrypted: i=1; AL+hErEn7TGsEGUl6pFMGW5p4fxBx1oz8O6GWSH56Mq9JHoyqJejtMmhfJC3NohegowVrwjilFdIsOGSzUY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AbiKRYu77TIS5Ouq8MWrRBk8lf5pNvTW4tgvjeQVC8XLc78TC
-	cLVBeJ4lcORiMZpw2TbARz3MavUFz/cuc9nCR6+mJxz3sCTm+y+sevJxRI8Q0myv0Pg=
-X-Gm-Gg: AZFdTZemES6wJlp0MCjo0dWDf260ldGX3LKx7nRQx2ZP4lPMs8jCmVsyYzOQgw8n5IF
-	bm3x5mLxhqPCD1kyL3mCMKwraBAPnD/M9dtwVyBh3MKXjmPQIDRoVO2R9imtmRK3DqeOdyCveap
-	a7+VtzNKy6C85cHqOQZmDA4avxBmEFCi1Rw0YXPI8qu9xjiYWCzXDQE8xN/mKtNCTS1QkzturP6
-	yefLnbcBMeGi2sNZmodAS4XZ/52mRNOyW4GjpPuiNZVe9GUo5mGFLnIhGgegkMKSw6Fv2Fq4lDC
-	g/fWTMC0/XG8Ipl2xiqpRShCtBwkQg5Q0KhJAY3Mp5eqXw3SB+sMzUYDkJf9R78gwfiyKOirvHE
-	KBOPFOj11oROgkrcHNOOosWRuIv5tT+vN+wq0tArClud+qVOkPQuTD1H7AmwjgvK32fuhlhQ25e
-	qEBILuBSYk2xi78X5HBpO/revgCDE2Qw5u8Pq4et7bV56qM2Qb/CEJgoi54TiZ+FdhFh4aIuLt3
-	Zj550DN861ZI1qpZYC887O8IbmN50aP9QITWoBXKy/WtvICPLSLkHqQ2qDRmwA8kniqQ8uRb51z
-	paeRndf5vetYIZephtgvWX9lMgmIlerU
-X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbc483eeb0mr61926175e9.3.1796043371360;
-        Mon, 30 Nov 2026 04:56:11 -0800 (PST)
+        bh=0h6WPoIHtebuZtai11cK1SScVPN57oWYqBqF0QVqU/0=;
+        b=nNB+UG1pVV7x2xfbrgG0OHgTihsL76FBcSAXmPV9Z/PswkVAsxLckd2ZGsodEriJ9p
+         cwGZ22bDBdz8v+b7J0n9IoPdZ3Qb7E6jEi3BjOVs1qwCwptG9Ya2TR9GuegZuzpBRJw4
+         4w0rKzoijugl2L7fILJMPLsMloKesvMcfomQTRhdxHNtFYd3m/It+qUiAW2tYLEyk5Ri
+         ktXiISMGJ55INJdYCBOmUjAMSsceyB2KcUPmF5JCASFF2jTwVNUovNYyJ2I3KNkfcGoa
+         tpJOzTIGYdqk6YuTqAPExjPHV6BSyuLtbKbgc3UeKpUrFSw0x9RXw/5S9IRLr3hi9Ufv
+         sfcA==
+X-Forwarded-Encrypted: i=1; AL+hErHe5KAVefqxgWfN627vLZsuJoIvQ6hx6D1k6khAM/OMGw/9xZZi/FcVQFEev4TsLXpAYToOMQoWRpI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QHbjxkJqvhemGFSVwI3XyzkB0Yly+HGU5lb8ZDfwUUuQVlaf0
+	sdnChkzek+G4i96GTkvGD2igzAD6hi6fGXQtxytmXBnpWyQBD+4KCPK6KaT4muZxr2w=
+X-Gm-Gg: AZFdTZchlq8V+8SIuv3CeO2+y/vKsNwsIPHovHcsfp54W3te+6I/WFZnAw/hM3E3v/n
+	JFv5xYCCLkADzfhSyZEl8kcXg+fGxqLZV0flfFKjX9ZVxBYChpwtKTe7Em3VgM70UEe+MtLHCEw
+	D7TczrcoAGgIsvhIU0XTbk+oPsTGtDVVIQa0UI21rGP6asJCnvbh3NumawInFv+19KpWY6ArwaB
+	J37IvBr7NA1meV1W/XTYJRwdNqdEOYuKaieHD0g4NrMYfTdniU1qPq7VTLt8bS4Z53+/86a8uqR
+	lXy0hjreCVIPy3s6kgs4ZkwgsaOgHgF8llt3DfqhWiCfEfldcwNcPB5CRL+DA41UHN24jfeuYQk
+	yMBvDdc0LbBOs2TrTotZs5Vca8XSnNfpkRfQ0gD3ZkY2rZNKw6vGS4AEzG+RTC10iW7cTm5wG+H
+	T8GHmnAdpQd/B38CuP0BknA1yOOD1pkVQEUnUkCfKprrmf6UsMrJu9lr0BJQSCrdvw4EPw6u7Pm
+	We6JH26bzPPKSjdpjzKLhL2CiQI/+gJYrykuBQOMSzD8zGk61hmm8x0hDjN9vqXWiMkuDeUrVsJ
+	kcY5yp03gNoMrcLtuNQ6Rzdb+A5k+zl8
+X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr636323365e9.12.1796043372585;
+        Mon, 30 Nov 2026 04:56:12 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:10 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:12 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:22 +0000
-Subject: [PATCH v5 10/19] perf auxtrace: Turn Intel BTS snapshot search
- into a generic one
+Date: Mon, 30 Nov 2026 12:55:23 +0000
+Subject: [PATCH v5 11/19] perf arm-spe: Use generic snapshot search
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,8 +92,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-10-f1bcc4d18c9b@linaro.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-11-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -114,379 +113,235 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-Currently each auxtrace user has to implement both the snapshot search
-and the logic to fixup the 'head' and 'old' values after finding a wrap.
-IntelPT and BTS have the same fixup logic but different wrap searches.
-BTS and Arm SPE have the same search but SPE modifies head differently
-(although it probably shouldn’t), and Arm Coresight doesn't have a
-search at all, but later it will want the same search and fixup logic.
+The new generic snapshot search gives a similar result as the
+reimplemented version of it here. One slight difference is in the
+pointer fixup. SPE has:
 
-Add auxtrace_record__default_find_snapshot() as a generic
-find_snapshot() implementation that tracers can use without
-reimplementing it. It's based on intel_bts_find_snapshot() and the
-search includes the caching from it. Split the pointer fixup into
-auxtrace_record__snapshot_fixup() so that tracers with their own search,
-like Intel PT, can still share it.
+  *head += mm->len;
+  *old = *head - mm->len;
 
-No functional changes intended apart from changing the pr_debug3()s
-to print hex to match __auxtrace_mmap__read().
+Which gives exactly the same result but written in reverse order to the
+generic one:
+
+  *old = *head;
+  *head += mm->len;
+
+SPE also had a special fixup cases (if (head >= buffer_size)):
+
+ * head > isn't needed because the SPE driver always wraps them, and
+   __auxtrace_mmap__read() handles that anyway.
+ * head == buffer_size isn't wrapped by the driver, but it just
+   indicates 'full' which doesn't mean wrapped any more or less than any
+   other index in the buffer.
+
+Both of these cases are covered by the 512 byte search.
+
+It also didn't have the special case for old > head for when the wrap
+heuristic fails but the pointers showed a wrap had happened.
+
+The other feature lost is that this search only looked from head to the
+end of the buffer, rather than always at the last 512 bytes. This was
+flawed because once head is close to the end, it's likely it could
+contain zero padding from actual SPE data and a wrap would be missed.
+It's better to err on the side of caution and mark as a wrap, rather
+than trying to optimize by limiting the search from head onwards. This
+can mistake old data as evidence of a wrap, but for false positives
+[head..mm->len] contains zero data. This should be fine, as zero data
+are treated as PAD packets and discarded during decoding.
 
 Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/x86/util/intel-bts.c | 116 +--------------------------------
- tools/perf/util/auxtrace.c           | 122 ++++++++++++++++++++++++++++++++++-
- tools/perf/util/auxtrace.h           |  14 ++++
- 3 files changed, 137 insertions(+), 115 deletions(-)
+ tools/perf/arch/arm64/util/arm-spe.c | 147 +----------------------------------
+ 1 file changed, 2 insertions(+), 145 deletions(-)
 
-diff --git a/tools/perf/arch/x86/util/intel-bts.c b/tools/perf/arch/x86/util/intel-bts.c
-index 9403681297c1..2f810ff62a03 100644
---- a/tools/perf/arch/x86/util/intel-bts.c
-+++ b/tools/perf/arch/x86/util/intel-bts.c
-@@ -34,20 +34,12 @@
- #define KiB_MASK(x) (KiB(x) - 1)
- #define MiB_MASK(x) (MiB(x) - 1)
+diff --git a/tools/perf/arch/arm64/util/arm-spe.c b/tools/perf/arch/arm64/util/arm-spe.c
+index 1ba803a8d9b4..8d6a2bde2892 100644
+--- a/tools/perf/arch/arm64/util/arm-spe.c
++++ b/tools/perf/arch/arm64/util/arm-spe.c
+@@ -26,7 +26,6 @@
+ #include "../../../util/record.h"
+ #include "../../../util/header.h"
+ #include "../../../util/arm-spe.h"
+-#include <tools/libc_compat.h> // reallocarray
  
--struct intel_bts_snapshot_ref {
--	void	*ref_buf;
--	size_t	ref_offset;
--	bool	wrapped;
--};
--
- struct intel_bts_recording {
+ #define ARM_SPE_CPU_MAGIC		0x1010101010101010ULL
+ 
+@@ -37,8 +36,6 @@ struct arm_spe_recording {
  	struct auxtrace_record		itr;
- 	struct perf_pmu			*intel_bts_pmu;
+ 	struct perf_pmu			*arm_spe_pmu;
  	struct evlist		*evlist;
- 	bool				snapshot_mode;
- 	size_t				snapshot_size;
--	int				snapshot_ref_cnt;
--	struct intel_bts_snapshot_ref	*snapshot_refs;
+-	int			wrapped_cnt;
+-	bool			*wrapped;
  };
  
- struct branch {
-@@ -280,47 +272,11 @@ static u64 intel_bts_reference(struct auxtrace_record *itr __maybe_unused)
- 	return rdtsc();
+ /* Iterate config list to detect if the "freq" parameter is set */
+@@ -497,146 +494,6 @@ static int arm_spe_snapshot_finish(struct auxtrace_record *itr)
+ 	return ret;
  }
  
--static int intel_bts_alloc_snapshot_refs(struct intel_bts_recording *btsr,
--					 int idx)
+-static int arm_spe_alloc_wrapped_array(struct arm_spe_recording *ptr, int idx)
 -{
--	const size_t sz = sizeof(struct intel_bts_snapshot_ref);
--	int cnt = btsr->snapshot_ref_cnt, new_cnt = cnt * 2;
--	struct intel_bts_snapshot_ref *refs;
+-	bool *wrapped;
+-	int cnt = ptr->wrapped_cnt, new_cnt, i;
 -
--	if (!new_cnt)
--		new_cnt = 16;
+-	/*
+-	 * No need to allocate, so return early.
+-	 */
+-	if (idx < cnt)
+-		return 0;
 -
--	while (new_cnt <= idx)
--		new_cnt *= 2;
+-	/*
+-	 * Make ptr->wrapped as big as idx.
+-	 */
+-	new_cnt = idx + 1;
 -
--	refs = calloc(new_cnt, sz);
--	if (!refs)
+-	/*
+-	 * Free'ed in arm_spe_recording_free().
+-	 */
+-	wrapped = reallocarray(ptr->wrapped, new_cnt, sizeof(bool));
+-	if (!wrapped)
 -		return -ENOMEM;
 -
--	memcpy(refs, btsr->snapshot_refs, cnt * sz);
+-	/*
+-	 * init new allocated values.
+-	 */
+-	for (i = cnt; i < new_cnt; i++)
+-		wrapped[i] = false;
 -
--	free(btsr->snapshot_refs);
--	btsr->snapshot_refs = refs;
--	btsr->snapshot_ref_cnt = new_cnt;
+-	ptr->wrapped_cnt = new_cnt;
+-	ptr->wrapped = wrapped;
 -
 -	return 0;
 -}
 -
--static void intel_bts_free_snapshot_refs(struct intel_bts_recording *btsr)
+-static bool arm_spe_buffer_has_wrapped(unsigned char *buffer,
+-				      size_t buffer_size, u64 head)
 -{
--	int i;
+-	u64 i, watermark;
+-	u64 *buf = (u64 *)buffer;
+-	size_t buf_size = buffer_size;
 -
--	for (i = 0; i < btsr->snapshot_ref_cnt; i++)
--		zfree(&btsr->snapshot_refs[i].ref_buf);
--	zfree(&btsr->snapshot_refs);
--}
+-	/*
+-	 * Defensively handle the case where head might be continually increasing - if its value is
+-	 * equal or greater than the size of the ring buffer, then we can safely determine it has
+-	 * wrapped around. Otherwise, continue to detect if head might have wrapped.
+-	 */
+-	if (head >= buffer_size)
+-		return true;
 -
- static void intel_bts_recording_free(struct auxtrace_record *itr)
- {
- 	struct intel_bts_recording *btsr =
- 			container_of(itr, struct intel_bts_recording, itr);
- 
--	intel_bts_free_snapshot_refs(btsr);
- 	free(btsr);
- }
- 
-@@ -350,75 +306,6 @@ static int intel_bts_snapshot_finish(struct auxtrace_record *itr)
- 	return -EINVAL;
- }
- 
--static bool intel_bts_first_wrap(u64 *data, size_t buf_size)
--{
--	int i, a, b;
+-	/*
+-	 * We want to look the very last 512 byte (chosen arbitrarily) in the ring buffer.
+-	 */
+-	watermark = buf_size - 512;
 -
--	b = buf_size >> 3;
--	a = b - 512;
--	if (a < 0)
--		a = 0;
+-	/*
+-	 * The value of head is somewhere within the size of the ring buffer. This can be that there
+-	 * hasn't been enough data to fill the ring buffer yet or the trace time was so long that
+-	 * head has numerically wrapped around.  To find we need to check if we have data at the
+-	 * very end of the ring buffer.  We can reliably do this because mmap'ed pages are zeroed
+-	 * out and there is a fresh mapping with every new session.
+-	 */
 -
--	for (i = a; i < b; i++) {
--		if (data[i])
+-	/*
+-	 * head is less than 512 byte from the end of the ring buffer.
+-	 */
+-	if (head > watermark)
+-		watermark = head;
+-
+-	/*
+-	 * Speed things up by using 64 bit transactions (see "u64 *buf" above)
+-	 */
+-	watermark /= sizeof(u64);
+-	buf_size /= sizeof(u64);
+-
+-	/*
+-	 * If we find trace data at the end of the ring buffer, head has been there and has
+-	 * numerically wrapped around at least once.
+-	 */
+-	for (i = watermark; i < buf_size; i++)
+-		if (buf[i])
 -			return true;
--	}
 -
 -	return false;
 -}
 -
--static int intel_bts_find_snapshot(struct auxtrace_record *itr, int idx,
--				   struct auxtrace_mmap *mm, unsigned char *data,
--				   u64 *head, u64 *old)
+-static int arm_spe_find_snapshot(struct auxtrace_record *itr, int idx,
+-				  struct auxtrace_mmap *mm, unsigned char *data,
+-				  u64 *head, u64 *old)
 -{
--	struct intel_bts_recording *btsr =
--			container_of(itr, struct intel_bts_recording, itr);
--	bool wrapped;
 -	int err;
+-	bool wrapped;
+-	struct arm_spe_recording *ptr =
+-			container_of(itr, struct arm_spe_recording, itr);
 -
--	pr_debug3("%s: mmap index %d old head %zu new head %zu\n",
--		  __func__, idx, (size_t)*old, (size_t)*head);
--
--	if (idx >= btsr->snapshot_ref_cnt) {
--		err = intel_bts_alloc_snapshot_refs(btsr, idx);
+-	/*
+-	 * Allocate memory to keep track of wrapping if this is the first
+-	 * time we deal with this *mm.
+-	 */
+-	if (idx >= ptr->wrapped_cnt) {
+-		err = arm_spe_alloc_wrapped_array(ptr, idx);
 -		if (err)
--			goto out_err;
--	}
--
--	wrapped = btsr->snapshot_refs[idx].wrapped;
--	if (!wrapped && intel_bts_first_wrap((u64 *)data, mm->len)) {
--		btsr->snapshot_refs[idx].wrapped = true;
--		wrapped = true;
+-			return err;
 -	}
 -
 -	/*
--	 * In full trace mode 'head' continually increases.  However in snapshot
--	 * mode 'head' is an offset within the buffer.  Here 'old' and 'head'
--	 * are adjusted to match the full trace case which expects that 'old' is
--	 * always less than 'head'.
+-	 * Check to see if *head has wrapped around.  If it hasn't only the
+-	 * amount of data between *head and *old is snapshot'ed to avoid
+-	 * bloating the perf.data file with zeros.  But as soon as *head has
+-	 * wrapped around the entire size of the AUX ring buffer it taken.
 -	 */
--	if (wrapped) {
--		*old = *head;
--		*head += mm->len;
--	} else {
--		if (mm->mask)
--			*old &= mm->mask;
--		else
--			*old %= mm->len;
--		if (*old > *head)
--			*head += mm->len;
+-	wrapped = ptr->wrapped[idx];
+-	if (!wrapped && arm_spe_buffer_has_wrapped(data, mm->len, *head)) {
+-		wrapped = true;
+-		ptr->wrapped[idx] = true;
 -	}
 -
--	pr_debug3("%s: wrap-around %sdetected, adjusted old head %zu adjusted new head %zu\n",
--		  __func__, wrapped ? "" : "not ", (size_t)*old, (size_t)*head);
+-	pr_debug3("%s: mmap index %d old head %zu new head %zu size %zu\n",
+-		  __func__, idx, (size_t)*old, (size_t)*head, mm->len);
+-
+-	/*
+-	 * No wrap has occurred, we can just use *head and *old.
+-	 */
+-	if (!wrapped)
+-		return 0;
+-
+-	/*
+-	 * *head has wrapped around - adjust *head and *old to pickup the
+-	 * entire content of the AUX buffer.
+-	 */
+-	if (*head >= mm->len) {
+-		*old = *head - mm->len;
+-	} else {
+-		*head += mm->len;
+-		*old = *head - mm->len;
+-	}
 -
 -	return 0;
--
--out_err:
--	pr_err("%s: failed, error %d\n", __func__, err);
--	return err;
 -}
 -
- struct auxtrace_record *intel_bts_recording_init(int *err)
+ static u64 arm_spe_reference(struct auxtrace_record *itr __maybe_unused)
  {
- 	struct perf_pmu *intel_bts_pmu = perf_pmus__find(INTEL_BTS_PMU_NAME);
-@@ -445,7 +332,8 @@ struct auxtrace_record *intel_bts_recording_init(int *err)
- 	btsr->itr.free = intel_bts_recording_free;
- 	btsr->itr.snapshot_start = intel_bts_snapshot_start;
- 	btsr->itr.snapshot_finish = intel_bts_snapshot_finish;
--	btsr->itr.find_snapshot = intel_bts_find_snapshot;
-+	btsr->itr.find_snapshot = auxtrace_record__default_find_snapshot;
-+	btsr->itr.snapshot_search_bytes = 4096;
- 	btsr->itr.parse_snapshot_options = intel_bts_parse_snapshot_options;
- 	btsr->itr.reference = intel_bts_reference;
- 	btsr->itr.read_finish = auxtrace_record__read_finish;
-diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
-index e6916c2044c5..c7c30adc76d3 100644
---- a/tools/perf/util/auxtrace.c
-+++ b/tools/perf/util/auxtrace.c
-@@ -15,6 +15,7 @@
- #include <linux/kernel.h>
- #include <linux/perf_event.h>
- #include <linux/types.h>
-+#include <linux/bitmap.h>
- #include <linux/bitops.h>
- #include <linux/log2.h>
- #include <linux/string.h>
-@@ -604,8 +605,10 @@ int auxtrace_record__info_fill(struct auxtrace_record *itr,
+ 	struct timespec ts;
+@@ -651,7 +508,6 @@ static void arm_spe_recording_free(struct auxtrace_record *itr)
+ 	struct arm_spe_recording *sper =
+ 			container_of(itr, struct arm_spe_recording, itr);
  
- void auxtrace_record__free(struct auxtrace_record *itr)
- {
--	if (itr)
-+	if (itr) {
-+		zfree(&itr->snapshot_wrapped);
- 		itr->free(itr);
-+	}
+-	zfree(&sper->wrapped);
+ 	free(sper);
  }
  
- int auxtrace_record__snapshot_start(struct auxtrace_record *itr)
-@@ -631,6 +634,123 @@ int auxtrace_record__find_snapshot(struct auxtrace_record *itr, int idx,
- 	return 0;
- }
- 
-+static int auxtrace_alloc_wrap_bitmap(struct auxtrace_record *itr, int idx)
-+{
-+	int len = itr->snapshot_wrapped_len;
-+	unsigned long *new_bitmap;
-+	int new_len = len * 2;
-+
-+	if (!new_len)
-+		new_len = BITS_PER_LONG;
-+
-+	while (new_len <= idx)
-+		new_len *= 2;
-+
-+	new_bitmap = realloc(itr->snapshot_wrapped, bitmap_size(new_len));
-+	if (!new_bitmap)
-+		return -ENOMEM;
-+
-+	itr->snapshot_wrapped = new_bitmap;
-+	bitmap_clear(itr->snapshot_wrapped, len, new_len - len);
-+	itr->snapshot_wrapped_len = new_len;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Returns 1 if non zero data exists within
-+ * auxtrace_record::snapshot_search_bytes of the end of the buffer. The result
-+ * is cached for each buffer idx so the search is not repeated.
-+ *
-+ * Writes at the end mean a high chance that trace would have continued past
-+ * this search area and wrapped to the beginning. It's not a perfect heuristic,
-+ * but it's only to avoid saving mostly empty buffers into the file. A false
-+ * positive results in saving up to snapshot_search_bytes zeros before the
-+ * actual data, which a decoder should be able to skip over.
-+ */
-+static int auxtrace_snapshot_has_wrapped(struct auxtrace_record *itr, int idx,
-+					 unsigned char *data, size_t buf_size)
-+{
-+	u64 *wide_data = (u64 *)data;
-+	s64 i, a, b;
-+
-+	if (idx >= itr->snapshot_wrapped_len) {
-+		int err = auxtrace_alloc_wrap_bitmap(itr, idx);
-+
-+		if (err)
-+			return err;
-+	}
-+
-+	if (test_bit(idx, itr->snapshot_wrapped))
-+		return 1;
-+
-+	b = buf_size / sizeof(u64);
-+	a = b - (itr->snapshot_search_bytes / sizeof(u64));
-+	if (a < 0)
-+		a = 0;
-+
-+	for (i = a; i < b; i++) {
-+		if (wide_data[i]) {
-+			__set_bit(idx, itr->snapshot_wrapped);
-+			return 1;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * In full trace mode 'head' continually increases.  However in snapshot mode
-+ * 'head' is an offset within the buffer.  Here 'old' and 'head' are adjusted to
-+ * match the full trace case which expects that 'old' is always less than
-+ * 'head'. 'wrapped' is the result of the auxtrace_record::find_snapshot()
-+ * implementation's search.
-+ */
-+void auxtrace_record__snapshot_fixup(struct auxtrace_mmap *mm, bool wrapped,
-+				     u64 *head, u64 *old)
-+{
-+	if (wrapped) {
-+		*old = *head;
-+		*head += mm->len;
-+	} else {
-+		if (mm->mask)
-+			*old &= mm->mask;
-+		else
-+			*old %= mm->len;
-+		if (*old > *head)
-+			*head += mm->len;
-+	}
-+
-+	pr_debug3("%s: wrap-around %sdetected, adjusted old head 0x%"PRIx64" adjusted new head 0x%"PRIx64"\n",
-+		  __func__, wrapped ? "" : "not ", *old, *head);
-+}
-+
-+/*
-+ * Generic auxtrace_record::find_snapshot() implementation. Searches the last
-+ * auxtrace_record::snapshot_search_bytes of the buffer for data to determine
-+ * whether it has wrapped, then fixes up 'head' and 'old' accordingly.
-+ */
-+int auxtrace_record__default_find_snapshot(struct auxtrace_record *itr, int idx,
-+					   struct auxtrace_mmap *mm,
-+					   unsigned char *data, u64 *head,
-+					   u64 *old)
-+{
-+	int wrapped;
-+
-+	pr_debug3("%s: mmap index %d old head 0x%"PRIx64" new head 0x%"PRIx64"\n",
-+		  __func__, idx, *old, *head);
-+
-+	wrapped = auxtrace_snapshot_has_wrapped(itr, idx, data, mm->len);
-+	if (wrapped < 0) {
-+		pr_err("%s: failed, error %d\n", __func__, wrapped);
-+		return wrapped;
-+	}
-+
-+	auxtrace_record__snapshot_fixup(mm, wrapped, head, old);
-+
-+	return 0;
-+}
-+
- int auxtrace_record__options(struct auxtrace_record *itr,
- 			     struct evlist *evlist,
- 			     struct record_opts *opts)
-diff --git a/tools/perf/util/auxtrace.h b/tools/perf/util/auxtrace.h
-index c29a8444f08e..9d86f8366ad7 100644
---- a/tools/perf/util/auxtrace.h
-+++ b/tools/perf/util/auxtrace.h
-@@ -388,6 +388,11 @@ struct auxtrace_mmap_params {
-  * @default_aux_sample_size: default sample size for --aux sample option
-  * @pmu: associated pmu
-  * @evlist: selected events list
-+ * @snapshot_wrapped_len: number of bits in @snapshot_wrapped
-+ * @snapshot_wrapped: bitmap indicating if each aux buffer has wrapped
-+ * @snapshot_search_bytes: number of bytes at the end of the buffer that
-+ *			   auxtrace_record__default_find_snapshot() searches
-+ *			   for data to determine if a wrap has occurred
-  */
- struct auxtrace_record {
- 	int (*recording_options)(struct auxtrace_record *itr,
-@@ -413,6 +418,9 @@ struct auxtrace_record {
- 	unsigned int alignment;
- 	unsigned int default_aux_sample_size;
- 	struct evlist *evlist;
-+	int snapshot_wrapped_len;
-+	unsigned long *snapshot_wrapped;
-+	int snapshot_search_bytes;
- };
- 
- /**
-@@ -595,6 +603,12 @@ int auxtrace_record__snapshot_finish(struct auxtrace_record *itr, bool on_exit);
- int auxtrace_record__find_snapshot(struct auxtrace_record *itr, int idx,
- 				   struct auxtrace_mmap *mm,
- 				   unsigned char *data, u64 *head, u64 *old);
-+int auxtrace_record__default_find_snapshot(struct auxtrace_record *itr, int idx,
-+					   struct auxtrace_mmap *mm,
-+					   unsigned char *data, u64 *head,
-+					   u64 *old);
-+void auxtrace_record__snapshot_fixup(struct auxtrace_mmap *mm, bool wrapped,
-+				     u64 *head, u64 *old);
- u64 auxtrace_record__reference(struct auxtrace_record *itr);
- int auxtrace_record__read_finish(struct auxtrace_record *itr, int idx);
- 
+@@ -674,7 +530,8 @@ struct auxtrace_record *arm_spe_recording_init(int *err,
+ 	sper->arm_spe_pmu = arm_spe_pmu;
+ 	sper->itr.snapshot_start = arm_spe_snapshot_start;
+ 	sper->itr.snapshot_finish = arm_spe_snapshot_finish;
+-	sper->itr.find_snapshot = arm_spe_find_snapshot;
++	sper->itr.find_snapshot = auxtrace_record__default_find_snapshot;
++	sper->itr.snapshot_search_bytes = 512;
+ 	sper->itr.parse_snapshot_options = arm_spe_parse_snapshot_options;
+ 	sper->itr.recording_options = arm_spe_recording_options;
+ 	sper->itr.info_priv_size = arm_spe_info_priv_size;
 
 -- 
 2.43.0
