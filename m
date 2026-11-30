@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043369;
-	b=yguqqXUo7Nq83UxfdxiDPq4wglAzEzyAemZpLcHXsgwqT3D8Anv6+Y9hqfVZ6WddiAFA
-	 gn3vv4VadsYpwy251dkdmaVfsrUZg/UGGNUL+lLAgcvTN+m/+Ox2PJXr3bhgzH1plRd6c
-	 9L655OBXDRmx8ra0M6yLsRnD15+yY6K8yEIWZ2x9EbmFbGlbgKKZxS9GxUEpOHYCpzo+X
-	 BTiBXdAMhJVpPEaPh8sCWPVmHd8ZMWkfv+N/gZ9to8mXyogiaMWqUzOjgHQackxxE/nIt
-	 Kn6YY4zBEOTpQYXnx9LRF07v/H8/tEam8XGs4YGW9di95EEWed7c69R1bSCXTxC9mWg==
+	t=1796043370;
+	b=f5corwvu4wE6QplgdxqMWBrCy4f1X0D7MPHD5r2u4f4UrH3qBeJ3tmfcnfZ8e3clNvrT
+	 VJGW7s2n6pUKVAZbKfWNvfUWiDQ+rofoD3+uNfgNb1+PE5B3aOmqmYdrjsvsa7zKo8wNf
+	 u91kn4D5UXTWfFd7GTdvVgQmRmjNlzOyGueVG9kPuRJ6GGcPJSqcsMfhW0PqE8fcrwULm
+	 oiNb9LtVmUmd6/fZSQWjLdkI9yYuMO+kLFzOHmJ+X7oKeiWv8VVtOrgWPoW3Jbn8L52M6
+	 nMABvgtzv9zfm7ZBwDceVbWzn+mcXCZ/YPVORTFWk7K+sUrSzBBLXoDNAUst1hX/lWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=lyKZ34xWET+dLsEUhzxWHNqFspdWMnegk72cFe3Ki00=;
-	b=ZwSW2bHvMzlUdgbRq18IHA15RB1p+35oRa88r7OjyIencBujQ/Y0ZlfIPsdo1k4+yI/T
-	 tPOoj3Mx/u/pavqCDCpzXCJ57GmR1M2ijEO77264ck/k3eXGFRGlb9LRQIEW8br5o+CxL
-	 f/eZZn0zt8KyenhJ3kGZinIna0egGwDpQUh69dc1miBB01Hl/Rd/uGpnpoRgYX4jFaTdg
-	 mDZxr2pgxrdVRQLbzsJwsF5ErzcquUzOMWuNolpEupsBCzgYk38VrUkNULeul2ef0cHKT
-	 yq+MOZZKNuAj6lIRAPX0iCqDxp265VU/x0/FDAS4PHVt1mIgZB/SjqRERor4Cs9FA3g==
+	bh=z49MEnSEMTTPulUvnX3mC1j6+RjZ98X7wWOuw2hUt64=;
+	b=Ciit8+X2wXtrCU5r9R0CIAsjhZlFVQVx8cRC0HguhEqm3h2qqD0HAOcWmWbAyo3k9oku
+	 +hZ9A8lrZlFIPNWDstcWdx7dOTKsz8bYQb5Xl7JmM2hl2iohJuEhBQ2VJyW8YAWXG+2iL
+	 0LvJdDEgKqa5/HhsW0RcEMx62dmewiR2LTeGDvwvuJhPqjD/b7PZziP6irOKHLdgQhNiA
+	 BeVObnS1ex1iIT9TxMv/8TUog2Kfp3YG/vRfArs42jsydjG0ytAXqdSA+fP6IXzfd/Mez
+	 mLZY3Tf7jcZmn/Yi+jM/TLQ2eqdydwJnTi4vBAaiQSHiYIxCUZV0rK9N83DUzETDonQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=j5Ycmv+M;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uY2QxzZ1;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E109606A6A3
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 12:56:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E109606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86704606A6B2
+	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 12:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86704606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=j5Ycmv+M
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso98704015e9.0
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:56:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uY2QxzZ1
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so61264145e9.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:56:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043367; x=1796648167; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043369; x=1796648169; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lyKZ34xWET+dLsEUhzxWHNqFspdWMnegk72cFe3Ki00=;
-        b=j5Ycmv+MkHg8qlZFPfe3+mp7DoKfW5XbK9ODWlSyhLgwq6fj0ApwPBlqaZDPimAA1y
-         7zIveulWenPat4XMvIzwarK4gH3ZsoSmKNlot+d7TPXTJmsETwDFG9nRk1wbysPd229n
-         zyIw/Q33WkAC9vxKEiFKDy0ZrCfJA/N9JTqgTPHxTXM6neQDBz7Ux1rx9EJUG63x1sq8
-         pCUS9kkdjbZanKS4i7AxVHTmCHgzEScAqGny2MBjadhTfXI3awOlEgnMib0GYQwuI/el
-         s26XQG9aeyetX//+4RodZfPIiYrpO9z17tXS/eOLpfb6NXLUS7JvQoECzlzMrzSawJ8i
-         8Fmg==
+        bh=z49MEnSEMTTPulUvnX3mC1j6+RjZ98X7wWOuw2hUt64=;
+        b=uY2QxzZ1L8p37ItaHH+AEhiWbU1yuAtYTOqo+hpGVlOoRg66zjoMP389gJMcKaCnM2
+         xEEPR1+Nwlzpmcj05/V83zcfEkdLKSvSDnePrc9Z0eIBU3zQpRWztRGGbcuM91bIFp3H
+         o+6+8MN48Ua2Uu3KVgTJ/GJd8XQ5kZRQQSuyHz0qZHku/gRybBtRQBOYNZC5sCzlx/pE
+         CZ7jko3FZxayAvELDzoAz7dTUOnTGpxbXoJZQFpZBH7hFjvHLn+09aoHRD5NhvCucohW
+         IzTPE17fFyLPBnxMWm1c0+sISGsXQk879+IkcIfTfUDAst3T+6A6y0Tr3ksnYRoznlfX
+         Xy3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043367; x=1796648167;
+        d=1e100.net; s=20260707; t=1796043369; x=1796648169;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lyKZ34xWET+dLsEUhzxWHNqFspdWMnegk72cFe3Ki00=;
-        b=TIW0CBPoON5yGlLdYf+rpYfxd7wJSlXqgmQK9WnQ4P5anFpI3Q3Z9t3xAwkJpb/eTS
-         ko9HysfTkEmr3AZ25/aPmetWGIQihoyXlcY96rEPVtF/Sil/6AE1Z++JCTgYGUHp85pI
-         QsVxXVa49xwtEQ06h2KVQ7RJ0hCB9j+Kuzm3Ta1tgeDM9CJ75iDoVlJVlphXrcUkMfIG
-         6wYg38quJA/HRRD9mXNa1axeB+KtxFTyPfETdBpyBGs1vfBrTMqvJYgRVGHPYe8LChDc
-         h77f1o/6F1LjAoAzTfgHKBfjCmjdH0RAZ+lm6njNIzzw5u5nItBAzaek+wEas/v0dM83
-         jzhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDR3qB+/6IHfi8B6sMsnS72Ha4OwGwDY+sRKrqnZvQC3JqSLGiU0jezYVbMpjuskMHCrAS/3SeOFk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82+Peu3lrTYJI6n+IhLreEokJ0akyO54t3KbP1prqb1W9IQJvW
-	npKG45/5zxfYnW293gkrBhh9gPftXN/AUh4Lnv2tN5uvZTpe9e6ngSSrj3rnDc5hHMQ=
-X-Gm-Gg: AZFdTZch7dYRdqE4KGpy7hGGcsb7oX17xO0UggvH5W2p+sswVbRqR2Zr7Xz21k2JoLP
-	zTQ8HmmfMv7wT7e56AOUmDxh0N7GFVHRLoTXGctDhmKbL6eleY0ClgcJJ3M1k4SXjyyXfSJ9/lH
-	CUWCsmPGrXT1UWOWbBlTkazSenojZ354KuymkUe0jbMUmxTlCke5BStTpPSabiMJo2IPaqUwqJU
-	j+fWDdD3Y/yMAG9KOPqd2MXKcEyQpFbtpVPEQA+LolzFSM95VnhtL3RMaVuNUqap317E8x1xoc1
-	KLm7bR3W4aoTOLmkd6/0NYJhIDxtaXGqr1XlSv5hLp7WCNC1Wj0ubGE8W09riw4tUnBpShz73vS
-	weEh7jXnZw/f9NQCYh4OHICj2YXnnd4PRiQjmEwPWNEAer51ORnu54xydn2fkbFnbdSLvyHIkmE
-	Y81fKi5gHW+XqDoXFDA01H6hw5BMx9KHrrbDLSTiajQ6W15KAkpAjfJypU+pFRPiTystA+8FCmH
-	isBKEHoBjq9AzjNNVepxVcZeAZpQ6qyBx/6qatREhg5CoAHgtVq7tSvBPfQpsWytAtL4ahdewWh
-	vVJtJqbfcWERSNL6eyYGI3It4xHY9L8701XK/uwMkZi8fEv1YjZsZQ==
-X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bb8880b88fmr663310335e9.10.1796043367577;
-        Mon, 30 Nov 2026 04:56:07 -0800 (PST)
+        bh=z49MEnSEMTTPulUvnX3mC1j6+RjZ98X7wWOuw2hUt64=;
+        b=gXUibjV16lJJiP8fWSzovoydd8UI9b2f6mJpntQnk3A3iRX9f3acFDmVhMtIFgp4E8
+         9dYtD6Lbmi0XyFkJH7kPJZ4Kku1cH4BWqaNPBRWM1DCNA72vVqKyUKapnjuNitY3uaeY
+         /GHnIR0rBOv7JtTKFc7Apd5b1/BXp2jQ8dhg7dyvv83k77mSwEnhqCkDHk7bi+Y7wZ/h
+         y9IDRpKLbZvIuWzf7/Kw5aZ60OJbFSxUejR3YNl7yUb/eeKXEPdzECfVR7SKXJTCBsnf
+         Iwn7WW+JzqgNpr/R8vODIV+BQPOYajHxXEBimDqj55L+YDFkm5L0CQepw+72VCVrMvq7
+         dp9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHy9gdj8egVsq0NbATID/7gsdyrMPeQQV01ut4TmJOx3FDPjTmfmghipMFpz3whUzAFou1wlFG4CAs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pajgxlHHrEIBe6N9aOTpJ9pZaOxLXs5TPEbqY1UiruLTslJDQ
+	q0lrcY4iWndNkOUAaQCeNrWGheegHmLPrb4vUQ4/5G+1iE1Rt50zPcejj3zEroSRZzw=
+X-Gm-Gg: AZFdTZdIJuKWeqfMugD7onrCChIKOv1fjNE0Gwrna3JXLFGS8Jawa4YeE4cQ+woDAbw
+	PhJ0bGOtaZDdDvvs6MG812sIol4VrSSo8WEmRv547R8AOvK5LEHChwEsGRiWMEAPZ1opDMi2YY9
+	yKpwub/Ttg2gYAZsbl/mpgWuXpRyy3bUFxReq52ocWY7+pHmH2C7Rybp1jgCiQEVcg+nRaryp8e
+	Y0uott1kl7FSvIS9tAUbSxW4YL64ACyusEyRVwo7WFcPCR1MHr39HvYML/l8MkrY7YPmXGTudc9
+	7n3ODjdcny/w+j6nxPMe5mglwsKGctGfaBBsbGtFRqYYs9CXYCuZvkbxv3LYrJqyc1LWKK/oFZw
+	7YTJDf/LlN65pX1WKY2Ems8USNkxd/2y1It7m9QzQklRQq3327D/NSjYfWv+wYK8gW2TVaHm8/G
+	FTC7SN4YWoKEiTyCShnWrp55q+447GAk4TlOE7mpeVxBNH75jPrGhqGn/PdAHip0iqdWlwZY+fG
+	zhev7xxE0ynDvsNOAQX+Tr8DZ9CYDNeRYponXaah9LSIAiMBR2fSdUkHSEKT3nAZfTqZt4FNium
+	F20vD5noaFEr4960ovoRRDjhkBCFEPyQ
+X-Received: by 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbc5073e19mr55964535e9.30.1796043368828;
+        Mon, 30 Nov 2026 04:56:08 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.06
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:07 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:08 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:19 +0000
-Subject: [PATCH v5 07/19] perf python: Expose sample instruction length
+Date: Mon, 30 Nov 2026 12:55:20 +0000
+Subject: [PATCH v5 08/19] perf cs-etm: Use instruction length in
+ disassembly script
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-7-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-8-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -113,44 +114,44 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-Expose perf_sample::insn_len as a read-only insn_len attribute.
+The disassembly script adds four bytes to each branch sample's IP to
+include the final instruction in the range. For an exception sample
+whose IP identifies a faulting or interrupted instruction, this
+incorrectly includes an instruction that did not execute.
 
-Trace decoders supply instruction lengths on synthesized samples to
-indicate whether an instruction was executed or not during a call or
-exception. Let scripts read this value directly.
+Use the decoder-supplied insn_len to calculate the exclusive end
+address. This preserves zero-length exception entries, includes executed
+syscall instructions and also uses the decoded size for Thumb
+instructions.
 
 Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/python/perf.pyi | 1 +
- tools/perf/util/python.c   | 1 +
- 2 files changed, 2 insertions(+)
+ tools/perf/python/arm-cs-trace-disasm.py | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
-index 087da00728fd..525d34ed08dc 100644
---- a/tools/perf/python/perf.pyi
-+++ b/tools/perf/python/perf.pyi
-@@ -215,6 +215,7 @@ class sample_event(_sample_members):
-     sample_data_src: int
-     sample_insn_count: int
-     sample_cyc_count: int
-+    insn_len: int
-     type: int
-     raw_buf: bytes
-     dso: Optional[str]
-diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-index 18dfe21104f4..abb34776bb83 100644
---- a/tools/perf/util/python.c
-+++ b/tools/perf/util/python.c
-@@ -1378,6 +1378,7 @@ static PyGetSetDef pyrf_sample_event__getset[] = {
- 	sample_member_def(sample_data_src, data_src, T_ULONGLONG, "event data source"),
- 	sample_member_def(sample_insn_count, insn_cnt, T_ULONGLONG, "event instruction count"),
- 	sample_member_def(sample_cyc_count, cyc_cnt, T_ULONGLONG, "event cycle count"),
-+	sample_member_def(insn_len, insn_len, T_USHORT, "event instruction length"),
- 	sample_member_def(flags, flags, T_UINT, "event flags"),
- 	member_def(perf_event_header, type, T_UINT, "event type"),
- 	{
+diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
+index 5a7daf927bea..7cf0af5d2780 100755
+--- a/tools/perf/python/arm-cs-trace-disasm.py
++++ b/tools/perf/python/arm-cs-trace-disasm.py
+@@ -315,11 +315,12 @@ class TraceDisasm:
+         #     [ sample_prev::addr .. sample_next::ip ]
+         #
+         # sample_prev::addr is stored into cpu_data and read back as
+-        # 'start_addr' when the new packet arrives, and sample_next::ip + 4 is
+-        # used for 'stop_addr' so objdump includes the branch instruction at
+-        # sample_next::ip.
++        # 'start_addr' when the new packet arrives. Add sample_next::insn_len
++        # to sample_next::ip so objdump includes the last executed instruction.
++        # The decoder supplies a zero length for an unexecuted instruction at
++        # an exception entry, excluding it from the range.
+         start_addr = self.cpu_data[str(cpu) + 'addr']
+-        stop_addr  = ip + 4
++        stop_addr = ip + sample.insn_len
+ 
+         # Record for previous sample packet
+         self.cpu_data[str(cpu) + 'addr'] = addr
 
 -- 
 2.43.0
