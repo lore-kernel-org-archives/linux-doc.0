@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060854;
-	b=BQXt2oQoNxeU1xbD9a1VXOKv7d2+hxiYs9tlImWPCKvZKvXzPDnn0sk6WQjcYMjJMg+l
-	 iiEPiw7Xr3OQaGLyI1TNdz8XcfjjCEGhPwdRH6Xa0keh+GKc5bK16/uWs2HdXQlWIqBKH
-	 3/1uyzMeZbwzzbWCl57b4E4xIB3Pvbp2FpxA6zkICA10Tfp4kiupXhgRLfqFn1YoO3auT
-	 1as3BG+69ck6gbWrk87YMGLpm7gWOgtqDSZoSgpQRyMGiQF4wZGQJW3jiEOLW4q+M/KE6
-	 28DQuxYQgGiKDhDsbnm7OrNGK8Sy4Owjkp0TTsm3N09U97jNWOtj/xVUircvQmQxntQ==
+	t=1796061175;
+	b=gXjPj4syqazEPsLCQJDMruCH8rRMuQzsaUsROSew74BEFy9aj+gFZjcCrPZrRBakA2WX
+	 LjBABhtVOovpNJRB7PXIjzL8RTTCJ3oU3apFl3vIUmGH7L6Jw3+EovVDzRHFSN61jf1uV
+	 D+oR7YdS3lSooPw0PHK39TB8gQDp/1peuVbxgVf3Xw6Zs8S2C7oGvXMuvYaQOI5lawnK9
+	 gIMTzEe9lbfNFp6B9wU2vwPQ5OhC0+MCjxcbf/mn3CLfWSB/RymdFtn5wu+fe5i9inkL7
+	 HV/37XxFhFXSEDKqXZwr+eyFe3EG9g8w+qXiU4PgbmFRs3sgoVtFbDAKfUqYe/F8mzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060854;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oHRvMrklMG5vgEN5kbTwKVbdEQQBMlsgmFZnD5b7UIo=;
-	b=ossCch7VPtYvY6CyaMYgPCbtxtXbiiqjRNZ/lDU4qqcLWTQmZILFDYOOkLRlBQeAG48+
-	 oTdXgh4e7CNCgkqZwADA/JHfqs0rM1GNWCNVWm/Yl+yUUtXRQc7sO+8YbQrvM9zn5tcme
-	 7DW4+F439Px3jtBbyULSGQD5/7jrKhPl8pub4Lqdh1dCPuafa12ApVvXyPwTU+PYd6sQe
-	 ct5nclU/aPa3rGqD2Nb0zBmPYbmLJOO1mf+aqZbhHFAXaW0Q+wJ1L23OdMFRonh9nkovi
-	 LJclKoOR4lHnJWShz05lbBybLsBvLCeszwA31I5w9DYCOyIHT0dcvw0aeV1wyvT8d9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061175;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f2j5Mo/j4E0s+Z3szIMKfwAIMEM+4eRQUB/Xhm3fO8I=;
+	b=PB5SpXh++Qio8TJyAcDH/0PngHqcdLij+Qy39grPSu3GjgG8YPnGDS2sH0/6q1FBDGK5
+	 NQ7smSXeYC9xJmKSl7uXyrRWJcaOfzFpfTMrBUoR6oV4+jud8hGHBjVWJoa70aHAtCWa0
+	 V99+yYmit8Sg2Smr1tNxhyTDXBvMSaROCm+OmP+IvfpUuWHX+r9WwS4l29hrbLxqy2Lln
+	 VXebv8357dZTlc86t7ClAM6ziLrasgSWBRMFt8DoKHse9OI34j9cBYNoe1QGouES1OUyk
+	 fZS4jY8gV/fL3kFEdqgLypT0VzjBoP5TRtRsJ5ucRY2UkoTfbLNj+XZqFM+pz9DgOlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SorwG6Vb;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15B78606A31C;
-	Mon, 30 Nov 2026 17:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B78606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFZ+0Z0v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEA6606A31C;
+	Mon, 30 Nov 2026 17:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SorwG6Vb
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0E2EF1516;
-	Mon, 30 Nov 2026 09:47:30 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7801B3F86F;
-	Mon, 30 Nov 2026 09:47:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796060852; bh=72/gzmpVp4EqDP9JjvG4c3fLNFV2MOLyX0hxYuKECes=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=SorwG6VbcaiCM2BvqDiB4LQMCiU6OLaflY42xIGOxh8iAueH8+PaJy3R8vJ/fZRMA
-	 FdBgjyg5SK4gSxtR7X60cUjsp0dSTq9m973pvSrpvulDmVFjxzKW0VP1JMHDGNtWzL
-	 7otCgKHt3+PRBkWPEP3GwxiclIMITOrE1DRQjJHE=
-Date: Mon, 30 Nov 2026 17:47:28 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Amir Ayupov <aaupov@fb.com>
-Cc: James Clark <james.clark@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 3/4] coresight: perf: Filter sources lacking the
- selected configuration
-Message-ID: <20261130174728.GN861809@e132581.arm.com>
-References: <cover.1795196854.git.aaupov@fb.com>
- <7ba910406fc81e09d31e9c6f3909012b9b85bf22.1795196854.git.aaupov@fb.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFZ+0Z0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4FC1F00897;
+	Mon, 30 Nov 2026 17:52:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796061174;
+	bh=f2j5Mo/j4E0s+Z3szIMKfwAIMEM+4eRQUB/Xhm3fO8I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PFZ+0Z0vXgPIjFGgg6IJhv2sLXqBOukInJR2clUQ8AGZi+Obav8ZB38hXW/er5ngA
+	 JZjZDrHj01wfFoAjzbzE2X39rr2MWhVxlW8Th6lV5b3xVOhLCUgiyM6+UorHOkbbKd
+	 8ao+jI8AcSFKaMFcnTn8yBQEpQSovKOpyQPHbJJjLheI496zPwDN/Jzd+wyz4/PrxO
+	 czTfZaSlRAWF8TFDad+6loJYG8qTkA2Zbc0thcRDRB3mPNDOnchQrRvB+R8DsKdv5M
+	 hU3PLhjP3ahWfTz1podVqnBdMGgNOTORtuaB5o4ilwScmbdjXmbmFpY4WpbhF9MPoR
+	 EjnDjk/wi36Lw==
+Date: Mon, 30 Nov 2026 17:52:45 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: Leon Romanovsky <leon@kernel.org>, Sasha Levin <sashal@kernel.org>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Mark Brown <broonie@kernel.org>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>, 
+	Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <aw230NjG6vZ-nVGP@pazuzu>
+References: <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin>
+ <20261127165951.1741013-1-sashal@kernel.org>
+ <aw1q05t0GOw_v9kt@gremlin>
+ <aw2Kb9LzRwYzTn4N@laps>
+ <20261130145245.GC31440@unreal>
+ <aw2OIXylx-udNiyl@gremlin>
+ <20261130150418.GD31440@unreal>
+ <aw2WsBotfSWlrkvd@gremlin>
+ <7511c1e9-a8fe-464a-b041-c98426838d5c@infradead.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,64 +77,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <7ba910406fc81e09d31e9c6f3909012b9b85bf22.1795196854.git.aaupov@fb.com>
+In-Reply-To: <7511c1e9-a8fe-464a-b041-c98426838d5c@infradead.org>
 
-On Fri, Nov 20, 2026 at 10:54:33AM -0800, Amir Ayupov wrote:
+On Mon, Nov 30, 2026 at 09:15:00AM -0800, Randy Dunlap wrote:
+> On 11/30/26 7:32 AM, Lorenzo Stoakes (ARM) wrote:
+> > This patch is conflating a number of things all at once, and I don't think
+> > succinctness and correctness need to be distinct things.
+>
+> s/don't/do/ ?
 
-[...]
+Oops, yes :)
 
-> diff --git a/drivers/hwtracing/coresight/coresight-etm-perf.c b/drivers/hwtracing/coresight/coresight-etm-perf.c
-> index 09b21a711a8764..2d64c3314c0bad 100644
-> --- a/drivers/hwtracing/coresight/coresight-etm-perf.c
-> +++ b/drivers/hwtracing/coresight/coresight-etm-perf.c
-> @@ -350,6 +350,7 @@ etm_event_build_path(struct perf_event *event, int cpu,
->  {
->  	struct coresight_path *path = NULL;
->  	struct coresight_device *source, *sink;
-> +	u32 cfg_hash = ATTR_CFG_GET_FLD(&event->attr, configid);
->  	int ret;
->  
->  	source = coresight_get_percpu_source_ref(cpu);
-> @@ -361,6 +362,9 @@ etm_event_build_path(struct perf_event *event, int cpu,
->  	if (!source)
->  		return NULL;
->  
-> +	if (cfg_hash && !cscfg_csdev_can_activate_config(source, cfg_hash))
-> +		goto out;
+>
+> since earlier you said:
+> I think the correctness bit and the succinctness bit should be separate patches
+> also.
+>
+>
 
-Can we reuse cscfg_csdev_enable_active_config() for the check?
+Indeed.
 
-@@ -535,7 +533,7 @@ static void cscfg_set_configs_available(struct cscfg_config_desc **config_descs)
- 
-        if (config_descs) {
-                for (i = 0; config_descs[i]; i++)
--                       config_descs[i]->available = true;
-+                       smp_store_release(&config_descs[i]->available, true);
-        }
- }
- 
-@@ -1119,8 +1117,16 @@ int cscfg_csdev_enable_active_config(struct coresight_device *csdev,
-        raw_spin_lock_irqsave(&csdev->cscfg_csdev_lock, flags);
-        list_for_each_entry(config_csdev_item, &csdev->config_csdev_list, node) {
-                config_desc = config_csdev_item->config_desc;
--               if (((unsigned long)config_desc->event_ea->var == cfg_hash) &&
--                               cscfg_config_desc_get(config_desc)) {
-+               if ((unsigned long)config_desc->event_ea->var != cfg_hash)
-+                       continue;
-+
-+               /* Pairs with cscfg_set_configs_available() after loading */
-+               if (!smp_load_acquire(&config_desc->available)) {
-+                       err = -EBUSY;
-+                       break;
-+               }
-+
-+               if (cscfg_config_desc_get(config_desc)) {
-                        config_csdev_active = config_csdev_item;
-                        csdev->active_cscfg_ctxt = (void *)config_csdev_active;
-                        break;
-
-Please see whole change suggest by AI: https://termbin.com/fjkw3 (it
-also tries to fix a race condition).
-
-@Mike, does this seem feasible to you? I'd prefer not to introduce new
-interfaces here.
+--
+Cheers, Lorenzo
