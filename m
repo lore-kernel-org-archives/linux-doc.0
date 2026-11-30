@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026624;
-	b=GnrP/kl/AJNc1Dm2FkSF5Ae36tClPiqz0SMQVzjpSeqi1Vlm7yNNxARGas5lE+6Cttda
-	 ZPVEZ76mNBHIo9Ai7mSfNyvfb05HcJiiZsSB7XxKQbI2mSJ1Q3ICKvxVSSn/mKBq7M/bj
-	 dyGaKfyGsrNtRKPPHDhPN7CkL2aQHkIApoWDKXpERZMWQmBhMPL3NbcWOUmzJRfudJ091
-	 jh//PiXaPhTHbKnXg7vkAvnINOSuivAtYIdRXMJv5PDRIVUrie7glvdUMAnJZeTBaOs+B
-	 VOjIw7ETM6AeJsBZ/lKiBXUutCLsCL6IyCA/3Z+jHu3eWoIp1J+asGniQ990Q7edjAg==
+	t=1796029709;
+	b=MZSnC/9amhV3TXHntYXE0uYvPkADFwKPQ0dmOyXgP+4FN5qtuxbCPWuWjZ2jOq1yF5Y8
+	 /bRolv9M80Mee4T6gE7Z/bsaTel/GhdKATZ1JExLxlP4pjgNSRBRi5W5iRij6A4r7/3Eh
+	 KD6MdDZ6UZaGsALIhBWW6H4syW5XU7JDbMrUIw2ovcFik9R7iG+uzetDhcd1llPnmcfN+
+	 wwiJeT5qEF3aUFVbxcLRnj5MoGAKZi8qKPnzbqDlZMgqBl1TXpt/+6Wdi/qyekK2HJo12
+	 z69isDayze9X7Xd9C2Ec2gGnToJtQ52uNOlnHp7UknHz9/3WaSocLguPWCuZmf3klIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026624;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=U9rcrvXS8Y1Zug9v/kshrXajSIZjIbxuCXbqZ+cw5Uo=;
-	b=UzktD67Qn7m2wV2B1k08qdoX2FnOMqbeYuB1CYSysP+/zifo78VLn1wdlB9WXFi35BIl
-	 4o9Yj7WIu1JewdLUcLBhztyZwgfwIIrFAM2Eh1oZ3EeqbMwRytDnLFVgl25Iz0erZljsy
-	 zeSeB59Lyq/AwigzLVwfmXj7EKaSenyl08zwYDSSKdqaFmYzRL0bYvSClMjb9mUcCc/Y5
-	 AuKtg+0R57yatdmEpuVCOuiTpGLJ/ZdU5YRphIlTRrz/9ydDWL+S9ndpScDOD5QA56+GD
-	 NvG8v/vZHlFoU96DifCQLZzbGvULRUzcb8bKDtgVDVSJGuR8leCYx5AiqoOodAmOZpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029709;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=11ash5/WRLSy0/9O5a/kSF9F1RYKbG07Pcze10hweoo=;
+	b=xq60Kzrp2g0L9hGX798F0BtYxodNNg2Q39JihtBS95NNTacrJS7YP0aZBab/YqVzEsSf
+	 oVvNDAQk2YId4zE6h95muec/tn/DiqgGqjNdn1z6dobbm1lESOuwfKcQHKbEYAXUPxiLL
+	 u8Hu6AHP9v49WzgiPSIuF8UgmkqWFpe4u+cVwE29G+JbC3BSXKSwLQLizVeSN1JNX0WL4
+	 eN1tr+biHAF0HhUmiXVYz0HnnVnG1JphVYeWG6BF5tAYW68fwJQzV/jObwNoxZfkbWBRO
+	 s6Atq3ObANhc9IgI1mA2Ua+NXm6S8Hkr/0qIn0rdX6bg1FbfUp1tIkBpUQYtbo7tkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=XMoxDGej;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mCurjkJE;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60688606A31C;
-	Mon, 30 Nov 2026 08:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60688606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB55606A325;
+	Mon, 30 Nov 2026 09:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB55606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=XMoxDGej
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=U9rcrvXS8Y1Zug9v/kshrXajSIZjIbxuCXbqZ+cw5Uo=; b=XMoxDGejfbROgEeMm2PO3U1j2O
-	OD0OSpyPm9mahE1f0jVsoxwpThCrb0JF2taH6ql9ATwUhOnbmYgPZt0MUh+mHZPah5lOM3wiMPDAB
-	HmaeGYPuFEvHVxVLZl1VaqyfVloOACX9Nqs7YyHuaxJNGai6d1btYWWGEOS9CDhOQdguYzaSVI9Kb
-	ugSC55/J5Zv9xTR9isTdhAHRMLbDFnehM/QWXahCfukZp8FofgAJz0au96guXowKBqqjbvedqEZNP
-	YXDnGlKld23Zm+p89SDfhhm6nxIjwIPVRsViWGfZApx5H3GYOvnHguWP4v1R4bf7bsxLxopa6u11g
-	gLuObBLw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwZH-00000009emZ-2nBh;
-	Mon, 30 Nov 2026 08:16:59 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A38623011E4; Mon, 30 Nov 2026 09:16:58 +0100 (CET)
-Date: Mon, 30 Nov 2026 09:16:58 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Marco Elver <elver@google.com>
-Cc: Chris Down <chris@chrisdown.name>,
-	Alexander Potapenko <glider@google.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, kasan-dev@googlegroups.com,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, kernel-team@meta.com,
-	the arch/x86 maintainers <x86@kernel.org>
-Subject: Re: [PATCH v2] kfence: don't allow static keys mode on x86
-Message-ID: <20261130081658.GK2668804@noisy.programming.kicks-ass.net>
-References: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
- <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mCurjkJE
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 393611A1868;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B5B36007C;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 24A8A11EA0D69;
+	Mon, 30 Nov 2026 10:08:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796029705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=11ash5/WRLSy0/9O5a/kSF9F1RYKbG07Pcze10hweoo=;
+	b=mCurjkJEuLrv4aRkwWVJXNRnwXI7hcoVCgbKL4APAhhFbpMn2fuXvYWyurf9NUCw/j0M7S
+	Li+r5H+mmadkejrDs8iPu1hxSB8xYfHjnFACaADWUiP9vZuSDD6dGibyxVEFIU+y+MSebn
+	58SYDNr/TxGldC9u+Wg+PL9VfR+A7V7He40+R++qoZZ1HFUA7vdY0EhW3sCAnlQXIlfMGJ
+	IpR3xHBkrhJygmny2RuoseAE62PuQ1NDWwWeFa7gy1ME01jUDm8orSCe5ebjpp2SzzpmZn
+	w9zg7LxV5oHSBf74M77Cptwn8JZLrb9/OXPZw/hV0OQGQSWnF+XLShyjFqQv8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Orgad Shaneh <orgads@gmail.com>,  richard@nod.at,  vigneshr@ti.com,
+  tsbogend@alpha.franken.de,  linux-mtd@lists.infradead.org,
+  linux-mips@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  kaloz@kernel.org,  ulli.kroll@googlemail.com,  john@phrozen.org,
+  nico@fluxnic.net,  dwmw2@infradead.org,  corbet@lwn.net,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4 0/4] mtd: point() for cfi_cmdset_0002, on simple maps
+ only
+In-Reply-To: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+	(Linus Walleij's message of "Mon, 30 Nov 2026 01:09:46 +0100")
+References: <20261117214141.3826637-1-orgads@gmail.com>
+	<CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 30 Nov 2026 10:08:20 +0100
+Message-ID: <87mrqq3cvv.fsf@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,13 +77,36 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANpmjNO5Du0ixPsQVzC7Kbmcha=+si3_4SCk9AdfSh4_ovhTPQ@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Nov 29, 2026 at 12:36:35PM +0100, Marco Elver wrote:
-> The main problem is that x86 systems that are used for testing are now
-> artificially constrained from covering these codepaths, to the
-> detriment of other architectures where this option is still valid.
+On 30/11/2026 at 01:09:46 +01, Linus Walleij <linusw@kernel.org> wrote:
 
-Yeah, this is bad.
+> On Tue, Nov 17, 2026 at 10:41=E2=80=AFPM Orgad Shaneh <orgads@gmail.com> =
+wrote:
+>
+>> jffs2 scans a flash in place through mtd_point() when the chip driver
+>> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
+>> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
+>> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
+>>
+>> 1/4 lets point() through only for maps read through the simple
+>> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
+>> maps whose own accessors swap bytes, switch pins or lock the bus.
+>> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
+>> 3/4 gives each Octeon flash device its own map.
+>> 4/4 lets that map use the simple accessors when no eMMC shares the
+>> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
+>> 2/4, so taking all four through mtd with an ack from Thomas seems
+>> simplest.
+>
+> I guess I should test this on the ixp4xx but don't have time right
+> now, the patches seem sound so:
+> Acked-by: Linus Walleij <linusw@kernel.org>
+
+Great, thanks for the feedback. I'll wait a bit for Vignesh to give his
+feedback as well, but otherwise I'll eventually take it then.
+
+Thanks,
+Miqu=C3=A8l
