@@ -1,61 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048094;
+	b=fc9Fg3S2JnhO4UcEZFWsulKbnET+fRVODn2hGTZM9vN2+X//AA3SnO1ZoBCayiKkTfBR
+	 L1ZW4fo1sZ2G3VzkSfzcVuTIUm5PqZaVE56fNCl4UGYuDuAQNHdHOzZ+S2oC+r0E7P9CN
+	 76ZcxGrzNV5nXjYEqJKjEi2TPkA14BK+BWxD6aXuUteO06781LgqsPvWb6BnXjsX1mXpN
+	 5YDAL1cO9o66utK23wnjO997rq6zU70nZu0smRSt1StbzQSDo48iRDTGD9c39fTxKLsCr
+	 kMRcmZpxA3uEhH3GkgAUmCFGYryA8z0XmOJ65+NMoYbCoT2VZN4wqHFLl2qWoBVY21w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048094;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
+	b=ok1iz18Zku56u0nTIUVOIKmcOIFDIKiSHX6DSPJGWGmqIeaMy/06FIqyuOyRTev1zgsV
+	 Q8Miwh5jgq6a3Ag2Pr0AQZZrU9LJ8WF2Y71uvt8+VSt7/nuEZtgfWaW/4sEVLjsQQ+d67
+	 KzBoIKN3r+eK9A9QrxmzR0ptlGilJ1X+qDW/fSudDcO8JYpNeuuIYP+m9NLCEGIjm/qXU
+	 YaPt0drcKdcjyngQcgPB8WIW3Illwc2y3CKcPM4/ur7m0fmmasD8PIa1o4Ir74tjAwvu7
+	 6KTK6uiUruTmYvJeuIGR1JXI1qBn8GMv6b4fKUCz1EFLZIlHHrBZQcJhcz/ru+55t+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02A4B606A327;
+	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A23F1F00896;
+	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	s=k20260515; t=1796048093;
+	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	b=P+0WLN+khcdhML4mqtydlL10YsHJbsl+c6sX+cFBuwQPypyEzzl/q63WRTYeIDCzf
+	 YYyYyS9WAb3ne+mgGtNpsIIJz2/91/2ix9sPBoNYtVkFZRR2S9kci3KdBJRHYKDI76
+	 knj1GWyr2Lt2yNX0KMFW/6ySWccfv980lX94BgpXnBicxTV0wZFePkF0JMqIGLNo+9
+	 KJsmDi7qFitTeu7Dx6a2731JPCGr4hNhbxJNLe1ExcAj6wGD0uJaeyclqhlqZSa1Rv
+	 iMpMohl94SlnapqlTMfUz944dlts6pU5PU/g4XTYrZpXHrVihkAGbY8uCaxBsy3LGC
+	 M7EdhnGBha1vw==
+Date: Mon, 30 Nov 2026 16:14:49 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw2E2au2CkEBb3HY@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
+ <aw1Ltw6fvcuDX2sq@kernel.org>
+ <aw1omhddq3c-_gtM@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,54 +94,413 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+In-Reply-To: <aw1omhddq3c-_gtM@kernel.org>
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
+On Mon, Nov 30, 2026 at 02:14:23PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > > > 
+> > > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > > > 
+> > > > > > 
+> > > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > > > 
+> > > > > > 	$ make
+> > > > > > 	  make help                 Show this help
+> > > > > > 	  make list                 List available defconfigs
+> > > > > > 	  make download             Prime the download cache
+> > > > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > > > 	  make configure            Force <BOARD> configuration
+> > > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > > > 	  make clean                Remove build artifacts
+> > > > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > > > 	  make lint                 Run linters
+> > > > > > 
+> > > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > > > environment because I needed something like that for testing lockdown
+> > > > > > hibernate patches.
+> > > > > > 
+> > > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > > > 
+> > > > > > 	TAP version 13
+> > > > > > 	1..1
+> > > > > > 	kselftest: Running tests in userland
+> > > > > > 	# timeout set to 45
+> > > > > > 	# selftests: userland: test_smoke.sh
+> > > > > > 	# TAP version 13
+> > > > > > 	# 1..17
+> > > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > > > 
+> > > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > > > 
+> > > > > > Generally I plan to make it model based stochastic test with seed
+> > > > > > printed at start so that failures can be replayed.
+> > > > > > 
+> > > > > > I've used model based testing lately very successfully in my Landstrip
+> > > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > > > format): https://github.com/landstrip/landstrip
+> > > > > > 
+> > > > > > It feels like right way to go so that the syscall interface can be
+> > > > > > actually stressed.
+> > > > > 
+> > > > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > > > inspired by confidential computing workloads, there's a clean staging
+> > > > > phase, and that provides integration points for having cryptograhic
+> > > > > measurement, if that is ever wanted. Obviously, that would be still
+> > > > > non-trivial problem but architecture is doing best effort on helping
+> > > > > to resolve it.
+> > > > 
+> > > > This could be useful actually in lockdown-hibernate. It could have
+> > > > more zeroing host OS state mode as long as boostrap can decrypt
+> > > > the container after powering up back from S4.
+> > > > 
+> > > > Unconsidered idea, and partly off-topic but had to write this down
+> > > > as lockdown-hibernate is active review process.
+> > > > 
+> > > > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > > > "container mode".
+> > > 
+> > > In container-S4-wakeup the same trampoline would be used but I'm
+> > > thinking could you only sign a critical portion of the RAM and
+> > > forget rest and wake up rest of the state from a container.
+> > > 
+> > > Might be a bad idea but highlights how important it would be for a
+> > > container abstraction to be relatively opaque object so that other
+> > > things like authentication and power management have also room for
+> > > consideration.
+> > > 
+> > > I think where the design is going wrong all the time is to consider this
+> > > as Linux namespaces feature while container is actually more like "soft
+> > > arch" and the feature that I've been doing can be imagined as "soft
+> > > kexec".
 > > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
+> > I have now rudimentary model-based test. Initially it just generates a
+> > test case per category but before I push this I'll make it generate a
+> > bunch of test cases per category; each randomized per run.
 > > 
-> > [...]
+> > I also pixel-perfected Cells-emulator quite a lot and it is much more
+> > comparable than the one in this patch set. These obviously exercise
+> > also kselftest/cells/userland stack. The test is now in fact in good
+> > shape enough that it would be easy to to make it even cross patch
+> > set compatible.
+> > 
+> > Example output:
+> > 
+> > 	TAP version 13
+> > 	1..1
+> > 	# timeout set to 120
+> > 	# selftests: userland: test_smoke.sh
+> > 	# TAP version 13
+> > 	# 1..6
+> > 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+> > 	# ok 1 reproduce 
+> > 	# ok 2 lifecycle 
+> > 	# ok 3 idmap 
+> > 	# ok 4 mounts 
+> > 	# ok 5 cells 
+> > 	# # landlock: Landlock not enabled
+> > 	# ok 6 landlock # SKIP
+> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > 	ok 1 selftests: userland: test_smoke.sh
+> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 > 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+> Perhaps this should be named as userns_* something i.e. from
+> userland_open to userns_something() (userns_container()?). It's userns
+> subsystem "enough" feature so that I don't think it really even needs a
+> subsystem. Subsystem partitioning has not been considered much yet.
+> 
+> I just had a well-though solution for the long-running problem,
+> and wanted to address that. MAINTAINERS exists in the patch set
+> only because the current partitioning enforces to do so.
+> 
+> I wanted to address that because I'm not seeking for "influential power"
+> willingly or eagerly.
+> 
+> I look at different things in Linux, and namespaces is more alien world
+> to me. Sometimes it helps to look at alien topics because it enforced me
+> to play flipper with the sequencing to see what happens, what works and
+> what does not.
+> 
+> Informal reasoning is a great thing, isn't it? :-)
+> 
+> And I absolutely had to do all the wiring and Python-Cells because it
+> would be ultimately stupid (or trolling) to put out something like this
+> if you are not bullet proof on what you're saying about your work. Or
+> alternatively, be wrong but from honest grounds.
+> 
+> I extended tests to 16 per category (and will enable landlock):
+> 
+> 	TAP version 13
+> 	1..1
+> 	# timeout set to 120
+> 	# selftests: userland: test_smoke.sh
+> 	# TAP version 13
+> 	# 1..192
+> 	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
+> 	# ok 1 reproduce.00 
+> 	# ok 2 reproduce.01 
+> 	# ok 3 reproduce.02 
+> 	# ok 4 reproduce.03 
+> 	# ok 5 reproduce.04 
+> 	# ok 6 reproduce.05 
+> 	# ok 7 reproduce.06 
+> 	# ok 8 reproduce.07 
+> 	# ok 9 reproduce.08 
+> 	# ok 10 reproduce.09 
+> 	# ok 11 reproduce.10 
+> 	# ok 12 reproduce.11 
+> 	# ok 13 reproduce.12 
+> 	# ok 14 reproduce.13 
+> 	# ok 15 reproduce.14 
+> 	# ok 16 reproduce.15 
+> 	# ok 17 reproduce.16 
+> 	# ok 18 reproduce.17 
+> 	# ok 19 reproduce.18 
+> 	# ok 20 reproduce.19 
+> 	# ok 21 reproduce.20 
+> 	# ok 22 reproduce.21 
+> 	# ok 23 reproduce.22 
+> 	# ok 24 reproduce.23 
+> 	# ok 25 reproduce.24 
+> 	# ok 26 reproduce.25 
+> 	# ok 27 reproduce.26 
+> 	# ok 28 reproduce.27 
+> 	# ok 29 reproduce.28 
+> 	# ok 30 reproduce.29 
+> 	# ok 31 reproduce.30 
+> 	# ok 32 reproduce.31 
+> 	# ok 33 lifecycle.00 
+> 	# ok 34 lifecycle.01 
+> 	# ok 35 lifecycle.02 
+> 	# ok 36 lifecycle.03 
+> 	# ok 37 lifecycle.04 
+> 	# ok 38 lifecycle.05 
+> 	# ok 39 lifecycle.06 
+> 	# ok 40 lifecycle.07 
+> 	# ok 41 lifecycle.08 
+> 	# ok 42 lifecycle.09 
+> 	# ok 43 lifecycle.10 
+> 	# ok 44 lifecycle.11 
+> 	# ok 45 lifecycle.12 
+> 	# ok 46 lifecycle.13 
+> 	# ok 47 lifecycle.14 
+> 	# ok 48 lifecycle.15 
+> 	# ok 49 lifecycle.16 
+> 	# ok 50 lifecycle.17 
+> 	# ok 51 lifecycle.18 
+> 	# ok 52 lifecycle.19 
+> 	# ok 53 lifecycle.20 
+> 	# ok 54 lifecycle.21 
+> 	# ok 55 lifecycle.22 
+> 	# ok 56 lifecycle.23 
+> 	# ok 57 lifecycle.24 
+> 	# ok 58 lifecycle.25 
+> 	# ok 59 lifecycle.26 
+> 	# ok 60 lifecycle.27 
+> 	# ok 61 lifecycle.28 
+> 	# ok 62 lifecycle.29 
+> 	# ok 63 lifecycle.30 
+> 	# ok 64 lifecycle.31 
+> 	# ok 65 idmap.00 
+> 	# ok 66 idmap.01 
+> 	# ok 67 idmap.02 
+> 	# ok 68 idmap.03 
+> 	# ok 69 idmap.04 
+> 	# ok 70 idmap.05 
+> 	# ok 71 idmap.06 
+> 	# ok 72 idmap.07 
+> 	# ok 73 idmap.08 
+> 	# ok 74 idmap.09 
+> 	# ok 75 idmap.10 
+> 	# ok 76 idmap.11 
+> 	# ok 77 idmap.12 
+> 	# ok 78 idmap.13 
+> 	# ok 79 idmap.14 
+> 	# ok 80 idmap.15 
+> 	# ok 81 idmap.16 
+> 	# ok 82 idmap.17 
+> 	# ok 83 idmap.18 
+> 	# ok 84 idmap.19 
+> 	# ok 85 idmap.20 
+> 	# ok 86 idmap.21 
+> 	# ok 87 idmap.22 
+> 	# ok 88 idmap.23 
+> 	# ok 89 idmap.24 
+> 	# ok 90 idmap.25 
+> 	# ok 91 idmap.26 
+> 	# ok 92 idmap.27 
+> 	# ok 93 idmap.28 
+> 	# ok 94 idmap.29 
+> 	# ok 95 idmap.30 
+> 	# ok 96 idmap.31 
+> 	# ok 97 mounts.00 
+> 	# ok 98 mounts.01 
+> 	# ok 99 mounts.02 
+> 	# ok 100 mounts.03 
+> 	# ok 101 mounts.04 
+> 	# ok 102 mounts.05 
+> 	# ok 103 mounts.06 
+> 	# ok 104 mounts.07 
+> 	# ok 105 mounts.08 
+> 	# ok 106 mounts.09 
+> 	# ok 107 mounts.10 
+> 	# ok 108 mounts.11 
+> 	# ok 109 mounts.12 
+> 	# ok 110 mounts.13 
+> 	# ok 111 mounts.14 
+> 	# ok 112 mounts.15 
+> 	# ok 113 mounts.16 
+> 	# ok 114 mounts.17 
+> 	# ok 115 mounts.18 
+> 	# ok 116 mounts.19 
+> 	# ok 117 mounts.20 
+> 	# ok 118 mounts.21 
+> 	# ok 119 mounts.22 
+> 	# ok 120 mounts.23 
+> 	# ok 121 mounts.24 
+> 	# ok 122 mounts.25 
+> 	# ok 123 mounts.26 
+> 	# ok 124 mounts.27 
+> 	# ok 125 mounts.28 
+> 	# ok 126 mounts.29 
+> 	# ok 127 mounts.30 
+> 	# ok 128 mounts.31 
+> 	# ok 129 cells.00 
+> 	# ok 130 cells.01 
+> 	# ok 131 cells.02 
+> 	# ok 132 cells.03 
+> 	# ok 133 cells.04 
+> 	# ok 134 cells.05 
+> 	# ok 135 cells.06 
+> 	# ok 136 cells.07 
+> 	# ok 137 cells.08 
+> 	# ok 138 cells.09 
+> 	# ok 139 cells.10 
+> 	# ok 140 cells.11 
+> 	# ok 141 cells.12 
+> 	# ok 142 cells.13 
+> 	# ok 143 cells.14 
+> 	# ok 144 cells.15 
+> 	# ok 145 cells.16 
+> 	# ok 146 cells.17 
+> 	# ok 147 cells.18 
+> 	# ok 148 cells.19 
+> 	# ok 149 cells.20 
+> 	# ok 150 cells.21 
+> 	# ok 151 cells.22 
+> 	# ok 152 cells.23 
+> 	# ok 153 cells.24 
+> 	# ok 154 cells.25 
+> 	# ok 155 cells.26 
+> 	# ok 156 cells.27 
+> 	# ok 157 cells.28 
+> 	# ok 158 cells.29 
+> 	# ok 159 cells.30 
+> 	# ok 160 cells.31 
+> 	# # landlock: Landlock not enabled
+> 	# ok 161 landlock.00 # SKIP
+> 	# ok 162 landlock.01 # SKIP
+> 	# ok 163 landlock.02 # SKIP
+> 	# ok 164 landlock.03 # SKIP
+> 	# ok 165 landlock.04 # SKIP
+> 	# ok 166 landlock.05 # SKIP
+> 	# ok 167 landlock.06 # SKIP
+> 	# ok 168 landlock.07 # SKIP
+> 	# ok 169 landlock.08 # SKIP
+> 	# ok 170 landlock.09 # SKIP
+> 	# ok 171 landlock.10 # SKIP
+> 	# ok 172 landlock.11 # SKIP
+> 	# ok 173 landlock.12 # SKIP
+> 	# ok 174 landlock.13 # SKIP
+> 	# ok 175 landlock.14 # SKIP
+> 	# ok 176 landlock.15 # SKIP
+> 	# ok 177 landlock.16 # SKIP
+> 	# ok 178 landlock.17 # SKIP
+> 	# ok 179 landlock.18 # SKIP
+> 	# ok 180 landlock.19 # SKIP
+> 	# ok 181 landlock.20 # SKIP
+> 	# ok 182 landlock.21 # SKIP
+> 	# ok 183 landlock.22 # SKIP
+> 	# ok 184 landlock.23 # SKIP
+> 	# ok 185 landlock.24 # SKIP
+> 	# ok 186 landlock.25 # SKIP
+> 	# ok 187 landlock.26 # SKIP
+> 	# ok 188 landlock.27 # SKIP
+> 	# ok 189 landlock.28 # SKIP
+> 	# ok 190 landlock.29 # SKIP
+> 	# ok 191 landlock.30 # SKIP
+> 	# ok 192 landlock.31 # SKIP
+> 	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> 	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
+> 	ok 1 selftests: userland: test_smoke.sh
+> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> 
+> Not yet pushed. I think it could generate a test name just for the
+> output based on the sequence.
+> 
+> Just wanted to address maintainer part. Nope. Not that interested.
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
+Now kselftest run also generates also names of the tests on fly and
+output is more useful.
 
-Cheers,
-Benjamin
+This also led into finding a whole shebang of bugs that I'm fixing ATM.
+MDT fuzzing seems to be a winner for this type of feature. And since the
+runs are shuffled, they can from time to time squeeze out a bug or two.
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+There's USERLAND_SEED for replay.
+
+This is still local (I'll address the bugs before pushing).
+
+For what it is worth, I would think that userns is the most logical
+location for this, as it is the frame structure.
+
+For example, userns_set_idmap() and userns_container() would sound like
+common sense names, and does not prevent naming the constants with just
+"CONTAINER"-prefix. I.e., then "CLONE_INTO_USERLAND" would be
+substituted with "CLONE_INTO_CONTAINER".
+
+Not clever but naming gets the message delivered (what it is).
+
+Br, Jarkko
