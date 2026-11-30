@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796014654;
-	b=eR5lW6RUtNHaZnAbc2rJV0L0nde1YCNaw3y9Db0CabpEgVIZAgmuZMcYWK7bGvjjpmMK
-	 AME19pz7u1bzZuHvaa2ryVgc6VUMX3+mx3bbi2ljvOzsrxUSJv5saBQDtwlI7untQWEpt
-	 R3tBcct1ttuas4OFnlgjU55QaAGuYBNgEgfBQ490FrrCFr9QkwBSFMCq27bavRBeTygwi
-	 DE5tK/2K+wSgD7D0P43eMMA0RstLVIOhf2ChVafUhFsOyVsy/LbRnVwW+L8Jzuc0G2LSx
-	 kGDzHgN5hAwFfMd5RP+TYgA5APsRrixd/ARo0HEbt49OFOlg4cxYVvu5lsraG4jDBnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
-	b=agoiW2nGuSgHoW3Um3cXaqm9OREjJ5g4vSl04CL8Gj9lhobBrdIlB41HC8jM4cIxkz05
-	 WgXRGawFeDc7sHodR4/2NLx/5m3Q4R4WG8fjVcE6aOL2t/nU/R7ZanddMmJ/wt4TADkCZ
-	 +U3zwRlVPZeeRwk00kTfsitTuiDW1Nc++v71KSG/uQkQGu2jSTspYuDgVk0nHzMbQwVMq
-	 sWpPtKmGlvXSA3LF4MHkI19i8FB/mAcPhpRK0SD7Ftf33WxSOlaHealrsqaaa2oJ4r7Bp
-	 yTXc77Nm/2tQo+vei/onRXk8fgCpenvr5T64Oj0D7dDujbaz+hR574h+TSvi8YqLKLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=gHozJM9X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796015586;
+	b=scE4+uyTWGSS7yd21knXQwQak8iAUb0zVVJOYXj8KaviJcca+YOzhVS5+JUtN8du47+a
+	 cwh+t6oXlaQpXOXNyHiAqlPRpDmXK2rWEJk3EgUtBTuexL8KhFJlh86GeTqhVO4lOaQy1
+	 kkVqwDr42BSST9p6Zc1Hps/w/gXD9D9xW2kDWSx/TdUEtkMki7rpuLWml96Y0SYX18GVS
+	 pbf5Hfu/GE966nhl6hxdkGngEVT/WDa64u2EIlB9UCpRze463e0sj8BpqHsLArUMJaRzM
+	 vVDGw+oDwR7gTm1Ks6rdnJHUIIEjvzVma4lQlX/ZqOB221odmhx6NVQz2f+mOcFiQCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015586;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZqdZwOhSWgDw1BfHYbl15zZCsZNCrEhq6yGVJLi+dqE=;
+	b=AtTONsBzsDLp6L6rCYvjTkzuKoPs6ddZNpVZ2tnX6PP6Xd67dWHA9N4fgQF61ktnJAAt
+	 aijQGh5AkGZfiFHWnAZ48QdWR8WzZmJ3uOURUbwZFhwO5RYb9iRn5ekpXgCD5mX5cqEpo
+	 Q9HVESwyPf1FvrfF/pxH7+XNyq4vmCJMIdz1P2agamjGsF5gdJcjxmHussxYHdf6jajNT
+	 whGP/Alxbxhpu5qbTiNQes3gBMFdmcwPVTU/q02GsAHdFpx7Ani5z9X3d5VLfoUyFbkw2
+	 WSS922X/CmOwzaKRxlQA3b3TCrbaDl628taZW0ZXPsavD39V6qCKaish4G1geM80WWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gwj4fwSv;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4719A606A329
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 04:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4719A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F409C606A31C;
+	Mon, 30 Nov 2026 05:13:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F409C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=gHozJM9X
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso4283404f8f.1
-        for <linux-doc@vger.kernel.org>; Sun, 29 Nov 2026 20:57:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796014652; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PW+oAco5QtjPBsAWleg/5ost7qEhHu9ncmb/vu76VshDsta89AQLWf+cTr5sXTb85S
-         F9+EPkTMhJD/2f6ph1Hm3H19D6PtkoUAdM4TMRpqQ1djvq6XfkMjFO92oCqAFVXqd7lP
-         HvCiBv8urTWeyS7FB0ZskRJ5mrYcD89G1JzjiLRzvUX2kwdYQa70GSY+2IbarIhTtvfJ
-         EWqqDNDwLO6kVb/w3fms6n2MWE4n87LzrvlM9JYWXT8gsy9EFLBfSwiNrBf3FYiFcN4j
-         z7PvMC16bZy4zToXKdcth/tzQ34+qsVlPRK50KQQTDbf+RQsZ0Ls2zcAZlMN2yaK7BJL
-         624g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
-        fh=ehy7qXX6AeZr0SRrnZZGn9JnFio5wX/oTWAvDcSYqFM=;
-        b=FTFFdo7SdzFkt3yT6jWAD7hr0RLS7pQN+5jBZXelZ2yVhQ3F3EOdvYoJn/U1pr6EjU
-         Y/6j2NYeCrd6wQSFpiXlvpOYK+KeTE+q5om0XAcJxujCUSaEy/FknpMHa2a7deYRL0DE
-         1K2wSHDIPlHkd5ncw+P/maYcTEx281Gv9zsH99RFVPU6fhFnxj+TPNO/0u9ibX2b/EDC
-         xqTiWH+/B7iwklmKeoCT5Wsv5Ei/GTkRrRlxpebGOf8qL7QeqmP7dycq53jty8kwQE4A
-         111XX+gGwX+j9UiDe7M5wwoIBnxpXEN32VS4yiiZ6lLMjPP75HcRK+4h2MDif/mhbV1g
-         iKUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796014652; x=1796619452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
-        b=gHozJM9XvTF4W+B5uFhT2KvXfTRK7oFClIH8ubUSypsYXM6l7EErd2pIo5boNGNX3N
-         mthHOWXYybyJyhn7PoVFhw2uv69YOtesC219I1ZdGyajUNjXjlDABInxoneXncFIy09e
-         +9jzyoYK9Bw1XNVFItmq0mY3xJT6+ewYPjdVe7kJSnL0BckRYTp09Am44YhhlRcL1U4g
-         +iJMb82rCK0kYjHj9rNPdare8E3vcBHI0115PSYd9DZBODPtXRK5d1I1LOkuhrLGIrKK
-         Tm17oq7mRnu8ehJUNIpaHVzEM6lwaJO7ZzPl13sKi4iFmLHbwsh3dNBqurfHX02EU6ru
-         jnlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796014652; x=1796619452;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VaBASytBZP6b+2Yg6iUmGwCG/WwKXYkkZ6D9RWRWjos=;
-        b=BToPfjft6bQV2PAXI8PQoMD+P0IbjrSEXZPqF90N/TKScDAj9RqB6Nz4G9rqJ/4go2
-         vNDpD2keCXpm/G4nGONzffKnwc08runPLjp/WD0jqS+wnpREDRur3I/dJ4j69W4ckqY4
-         +gPxGSDHEoZKl4cjISPEEPfUHMqnX7DnIgXV4TzNS4Ta2dlaORrT3W2UEJTQ0yh3K7dZ
-         70WARDa1RNLy9cYf8r6dXTU52rSfbjyq1E82ErRYbtLcMvOEqa9/o1O43L6F/yLJHvUQ
-         0gG6WMSV206WlAVEYWtLqPaxr/01ctWG5ys5OzOpP4yRH9Bhu86HLX7/jvUyFGDFMOdm
-         jvTA==
-X-Forwarded-Encrypted: i=1; AL+hErHV7qF/gPjD0rp3UUgERRjDgV6/zGGlc7H9S4MOCrXp/8FwtOO41MgHqgL4uuVKpf7mWQkn9vbYwCY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99vm6SJbYgn5AgsJXMut9F874OLQEZrhIs31jh07ylN8ss/U+U
-	ah6W06Tot9fFSWAdaCYaH0Ro+wP+AVJfKOWpaCnb2kSMukUw50KIxajBKQOJoW7gJ2j5TNpKwEX
-	syHWXWHaN5CI1242jNss+GahCaa5LhuNAMjYXx42v3A==
-X-Gm-Gg: AZFdTZeOpQxLYeDHi4jab3e29rkkaNExvtahLndndMhhAeDeQFqs5bfcFSb/fbkKZtn
-	/KcvyocR12NmL6++1yr8vy8oR8GwF6xv4NK+qmZjHK0up75uDtpMMa7ZuKQGXykOMo+RdssAFN7
-	JpEpgFuluIJeRoJs54Tynk16m0iis5Pb6ZcsvX/Mgi8en3n3Mz+7af0vvSTI7EhCsJc7bO5zEI6
-	mDmWTdiAfja1/fzCKjw/AHEIe9IjpMBABI3WmqfzNb0v6unpj5hcUzz7p6mRQw56RCYxWFun1Fa
-	BTdkvxlzUdFFA/8ks9zOYxgLMxdNussZ+ZOLVLxEsNMx3qPVlPwBNAsqfcjcyhp6zGeOt+sT1qJ
-	VEe3uqtDboceGxGtMC7+VOmsRMZXCk/WfTAS8TyGE87o1R/gbtnNMCNcLyYtJSYPOSoySNAF/Yk
-	no85V7XoheYL1JkGjmcMiWWvq1bcDxB8ZzNoewQYDBs0m5mFm2k0/BoOu+
-X-Received: by 2002:a05:6000:2383:b0:492:aff5:da4d with SMTP id
- ffacd0b85a97d-4aa545e244fmr86326747f8f.7.1796014652567; Sun, 29 Nov 2026
- 20:57:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gwj4fwSv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=ZqdZwOhSWgDw1BfHYbl15zZCsZNCrEhq6yGVJLi+dqE=; b=gwj4fwSvmFLo6u7HHswvrCPJva
+	Jfjk/xn3dsSAEn8nAEaUjMjqmY4QSLmaZe08E+1WAOAZ/yBvyVR77pDWZWUyAprNSjvXb2/wzc+Ph
+	uOI6pERbGisbbh2J5koW/9YQa4gX/7qEFQjY5RCSGrRqS5j89tXCZVwWDgRN/VHFdoi5cV6iy2r2V
+	xGLJ2aFMNvm2dYWFwxTARoPAy1f2jHWWTO7W4XTiw4QsK4UT/80OGhqyI6J8VPMBTcZPQFx0hUWY+
+	ghcViIr2HH0VrIojjyJUSGRwsPtktXofGaY4zFAAUufjy707EFhGV7yUrpDwVfcL3xBqsnplRafhA
+	3tBMZYSA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXthH-00000003Fqz-1dMX;
+	Mon, 30 Nov 2026 05:13:04 +0000
+Message-ID: <c3ca578f-042d-4343-a87d-2e0456c65c86@infradead.org>
+Date: Sun, 29 Nov 2026 21:13:02 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,198 +58,132 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126013724.2533363-1-tanchi25@mails.ucas.ac.cn>
-In-Reply-To: <20261126013724.2533363-1-tanchi25@mails.ucas.ac.cn>
-From: Anup Patel <anup@brainfault.org>
-Date: Mon, 30 Nov 2026 10:27:21 +0530
-X-Gm-Features: Aa3M54oIrBjCoEOJ-cFo7n5d8rciUVe-wcl8LjcBX5Byr3CKBw90d_8bUGeIIyo
-Message-ID: <CAAhSdy2L+ZSV8n77J7-XNbKSFbqbqbuh8f-cT=DWEe-K6P-21g@mail.gmail.com>
-Subject: Re: [PATCH v2] RISC-V: KVM: Account G-stage page table memory
-To: Tan Chi <tanchi25@mails.ucas.ac.cn>
-Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org, 
-	mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing
+ regression
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, mchehab@kernel.org,
+ aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
+ tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com
+References: <20261129114700.12614-1-emmaonana18@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261129114700.12614-1-emmaonana18@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 7:07=E2=80=AFAM Tan Chi <tanchi25@mails.ucas.ac.cn>=
- wrote:
->
-> RISC-V KVM currently does not account G-stage page table memory
-> in NR_SECONDARY_PAGETABLE.
->
-> Use kvm_account_pgtable_pages() to account for the allocation and
-> freeing of the root and lower-level page tables, including those
-> allocated when splitting huge page mappings.
->
-> This makes G-stage page table memory usage visible through
-> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
-> memory.stat interface.
->
-> Update the documentation accordingly.
->
-> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
-> The observed G-stage page table memory usage was:
->
->   100 empty VMs:                         1600 KiB
->   8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
->   256 MiB mapped with 2 MiB pages:          36 KiB
->   After enabling dirty logging:           548 KiB
->
-> The accounting in /proc/meminfo, /proc/vmstat and cgroup
-> memory.stat matched the expected values and returned to zero
-> after destroying the VMs.
->
-> This reimplements the work originally proposed by Yosry Ahmed
-> in 2022, adapted to the current G-stage MMU code.
->
-> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@googl=
-e.com
->
-> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
 
-Please rebase this on latest riscv_kvm_queue and send v3
 
-Regards,
-Anup
+On 11/29/26 3:46 AM, Omokefe Emmanuel Onanaroghene wrote:
+> kernel-doc reports struct_group_tagged() members as excess because
+> the macro transformation rewrites it to an anonymous struct and drops their
+> member names.
+> 
+> Keep the tag and member name when transforming struct_group_tagged(). The
+> nested members are then recorded as names such as fast.order; accept the
+> existing unqualified @order documentation tag during validation.
+> 
+> Add a regression test based on struct page_pool_params.
+> 
+> Reported-by: Randy Dunlap <rdunlap@infradead.org>
+> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
+> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
+> Assisted-by: LLM
+> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 
+WorksForMe. Thanks.
+
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+
+> 
 > ---
-> Changes in v2:
-> - Use the allocation order to calculate the number of root page
->   table pages, fixing a Clang warning reported by the kernel test
->   robot.
->   https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel=
-.com/
->
->  Documentation/admin-guide/cgroup-v2.rst |  4 ++--
->  Documentation/filesystems/proc.rst      |  2 +-
->  arch/riscv/kvm/gstage.c                 |  6 +++++-
->  arch/riscv/kvm/mmu.c                    | 12 ++++++++----
->  4 files changed, 16 insertions(+), 8 deletions(-)
->
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
-n-guide/cgroup-v2.rst
-> index 9e3c67b02ae2..c79d6432ecc3 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
->
->           sec_pagetables
->                 Amount of memory allocated for secondary page tables,
-> -               this currently includes KVM mmu allocations on x86
-> -               and arm64 and IOMMU page tables.
-> +               this currently includes KVM mmu allocations on x86,
-> +               arm64 and riscv and IOMMU page tables.
->
->           percpu (npn)
->                 Amount of memory used for storing per-cpu kernel
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesyste=
-ms/proc.rst
-> index fa7a468e8edf..cd1a74da287c 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1208,7 +1208,7 @@ PageTables
->                Memory consumed by userspace page tables
->  SecPageTables
->                Memory consumed by secondary page tables, this currently i=
-ncludes
-> -              KVM mmu and IOMMU allocations on x86 and arm64.
-> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
->  NFS_Unstable
->                Always zero. Previously counted pages which had been writt=
-en to
->                the server, but has not been committed to stable storage.
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 0aace3215d3e..f8841136d852 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -162,6 +162,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstag=
-e,
->                                 return -ENOMEM;
->                         set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
->                                               __pgprot(_PAGE_TABLE)));
-> +                       kvm_account_pgtable_pages(next_ptep, 1);
->                 } else {
->                         if (gstage_pte_leaf(ptep))
->                                 return -EEXIST;
-> @@ -357,6 +358,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *g=
-stage,
->
->                 set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
->                                 __pgprot(_PAGE_TABLE)));
-> +               kvm_account_pgtable_pages(next_ptep, 1);
->
->                 if (flush)
->                         gstage_tlb_flush(gstage, current_level, addr);
-> @@ -399,8 +401,10 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gsta=
-ge, gpa_t addr,
->                 for (i =3D 0; i < PTRS_PER_PTE; i++)
->                         flush |=3D kvm_riscv_gstage_op_pte(gstage, addr +=
- i * next_page_size,
->                                                          &next_ptep[i], n=
-ext_ptep_level, op);
-> -               if (op =3D=3D GSTAGE_OP_CLEAR)
-> +               if (op =3D=3D GSTAGE_OP_CLEAR) {
-> +                       kvm_account_pgtable_pages(next_ptep, -1);
->                         put_page(virt_to_page(next_ptep));
-> +               }
->         } else {
->                 old_pte =3D *ptep;
->                 if (op =3D=3D GSTAGE_OP_CLEAR)
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index 6861c0e2728d..ab8d8c94a866 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -805,17 +805,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu=
- *vcpu,
->  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
->  {
->         struct page *pgd_page;
-> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
->
->         if (kvm->arch.pgd !=3D NULL) {
->                 kvm_err("kvm_arch already initialized?\n");
->                 return -EINVAL;
->         }
->
-> -       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
-> -                              get_order(kvm_riscv_gstage_pgd_size));
-> +       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
->         if (!pgd_page)
->                 return -ENOMEM;
->         kvm->arch.pgd =3D page_to_virt(pgd_page);
-> +       kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
->         kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
->         kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
->         kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
-> @@ -828,6 +829,7 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->         struct kvm_gstage gstage;
->         void *pgd =3D NULL;
->         bool flush =3D false;
-> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
->
->         write_lock(&kvm->mmu_lock);
->         if (kvm->arch.pgd) {
-> @@ -843,8 +845,10 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->         if (flush)
->                 kvm_flush_remote_tlbs(kvm);
->
-> -       if (pgd)
-> -               free_pages((unsigned long)pgd, get_order(kvm_riscv_gstage=
-_pgd_size));
-> +       if (pgd) {
-> +               kvm_account_pgtable_pages(pgd, -(1 << order));
-> +               free_pages((unsigned long)pgd, order);
-> +       }
->  }
->
->  void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
->
-> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
-> --
-> 2.53.0
->
+>  tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
+>  tools/lib/python/kdoc/xforms_lists.py |  2 +-
+>  tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
+>  3 files changed, 41 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
+> index 80d4245acd172..54b4b7bb32de4 100644
+> --- a/tools/lib/python/kdoc/kdoc_parser.py
+> +++ b/tools/lib/python/kdoc/kdoc_parser.py
+> @@ -635,7 +635,9 @@ class KernelDoc:
+>                  continue
+>              if param_name.startswith("{unnamed_"):
+>                  continue
+> -            if param_name in self.entry.parameterlist:
+> +            if param_name in self.entry.parameterlist or \
+> +               any(actual.endswith('.' + param_name)
+> +                   for actual in self.entry.parameterlist):
+>                  continue
+>  
+>              hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
+> diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
+> index db23fb650ea85..a4c5b111d191f 100644
+> --- a/tools/lib/python/kdoc/xforms_lists.py
+> +++ b/tools/lib/python/kdoc/xforms_lists.py
+> @@ -62,7 +62,7 @@ class CTransforms:
+>          #
+>          (CMatch("struct_group"), r"struct { \2+ };"),
+>          (CMatch("struct_group_attr"), r"struct { \3+ };"),
+> -        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
+> +        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
+>          (CMatch("__struct_group"), r"struct { \4+ };"),
+>          (CMatch("context_lock_struct"), r"struct \1"),
+>      ]
+> diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
+> index 4baa78ca02b3f..d31967262d639 100755
+> --- a/tools/unittests/test_kdoc_parser.py
+> +++ b/tools/unittests/test_kdoc_parser.py
+> @@ -444,6 +444,43 @@ class TestContextLockStruct(GenerateKdocItem):
+>          self.assertEqual(entries[0].name, "debugfs_cancellation")
+>          self.assertEqual(entries[0].warnings, [])
+>  
+> +
+> +class TestStructGroupTagged(GenerateKdocItem):
+> +    def test_nested_struct_group_tagged_members(self):
+> +        source = """
+> +            /**
+> +             * struct page_pool_params - page pool parameters
+> +             * @fast: Fast path parameters.
+> +             * @order: Order of pages.
+> +             * @pool_size: Number of pages.
+> +             * @slow: Slow path parameters.
+> +             * @netdev: Net device pointer.
+> +             * @queue_idx: Queue index.
+> +             * @flags: Flags.
+> +             */
+> +            struct page_pool_params {
+> +                struct_group_tagged(page_pool_params_fast, fast,
+> +                                    unsigned int order;
+> +                                    unsigned int pool_size;
+> +                );
+> +                struct_group_tagged(page_pool_params_slow, slow,
+> +                                    struct net_device *netdev;
+> +                                    unsigned int queue_idx;
+> +                                    unsigned int flags;
+> +                );
+> +            };
+> +        """
+> +
+> +        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
+> +        patcher = patch('builtins.open', new_callable=mock_open,
+> +                        read_data=dedent(source))
+> +        with patcher:
+> +            _, entries = kernel_doc.parse_kdoc()
+> +
+> +        self.assertEqual(len(entries), 1)
+> +        self.assertEqual(entries[0].warnings, [])
+> +
+> +
+>  #
+>  # Class and logic to create dynamic tests from YAML
+>  #
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+
+-- 
+~Randy
