@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007755;
-	b=1ym5gg2yoO7B9Nm3ZH9tQ7LWdu8lwV6B5x2HK5NwbHQt6F3jkRTEx6d6FeoOvbzUDz5H
-	 yBXS8au8zRPHco3hf/gbPJeIVW+lEBVn1+c6zkWgXksj8tuBbOdN+1+ifcdvKci43udwp
-	 30gimj0Zx/5SUXWlIqvR/CxHpsfnIUnwQ3pxwMJG0TPcfYYZMOkhs+YKQrjoLuioZFUlA
-	 XFJfIQcDA1/gi7oJDRl+EueHsV+lC1WJ5kEHsbC3MQyLquKtKD6+uSShs/UZ3iLFCjKte
-	 YvNs4nru5l+tXxXWWXFs36IP5ozVTWyhNcsy9e9RVDYxziG6TXrE4iZjOjWdCNPkgWw==
+	t=1796007756;
+	b=vGYK7JqT2dYeXNLVOwoRRE7ANUHppN2VJnTdohGi2SvjRVq/ppfet+H83ukVMy5i8enF
+	 uaCfTG4jMkLZnc6ZNNtCX+e3JbCew6afuWU/JZQB4tT9jjPRQ9oCFNoGEiPqMX0uYbLtd
+	 89C/L/16hNvItNxY7/93/W+BJHrVJpdXAHZugUYKIvkdtH+xMJE2C+Jgt6p8GKcwqDwDJ
+	 NvVTeqhEm/cJW0EO7AGlHuSdWlPeIegkHPhssTkE7fdIwAHW8mTzkbP+y0NlvHzCfb3tO
+	 kXQPWR3Wf2Ofb5xmxxYN8norC3Hz9nF8PeYag7kNgmmme/tozW3csF7xSXO45PZSUGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007756;
 	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
-	b=xhOcN08xwpTvCxQpIj5blR70iD3D05FYHqbxCgfmsnyDA9QnQUsz2Pkge5d5CUfzJJo9
-	 ay7XkxA6ewVLGwjo49BqMWd9Dq3LXPjcVHClU43xP7hcmF/M4HHEKEPDwQbowWSWABzWB
-	 5iKNBUp+5UYc7lrB9k8p2W4YMISnT4/DRdJV7sWiapUc3iglUKIL8UY3mDuUhrd9P7YXB
-	 byITKtqmIlWjGFYiCGE9wGSjhFYa4cjJzaqZjcNS2XsKSdWBiMzrkEBJ7kWNmjXN0mKDn
-	 XqogZzErrHd8GPeSjC5RrkTxEVWVLUp+ukjN48BQbh3ppIhVAnZ6YA7GjXq6HbraMQw==
+	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=;
+	b=39TW3RuMHX6JYUywVV9OAat6OS8Lrj8KbMrNz2aOqPSWmDLYn5qrwENyoh1dedO78Rlx
+	 +Y6xxgt5LiwU0kSYdiSdiFdpCLPX8Sx4uI2fb9R4DvraYlIC/osfV/s2ItWfFbN5kocx2
+	 B+cj6nT9qC8kxvCxk1DRIPBIHp+IxhRyOBFdUJWuhH3BgLJFOtoVSw6dS/0ggT3K7T9uR
+	 Oe9Nq93Q3lTHk+aCBaZmB/7QZD4iTPkNM9xy8ql/qSAKKvPk2yXg3jesNWKG89rZplAvI
+	 KO6fzr2ibaW/rHOnL53eGEnBybxXkNB8P0XvfnPWt/rh2XZPZqSa5OPe21DmDO1lOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=richtek.com;
 	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=sjPeM34r;
 	arc=none smtp.remote-ip=220.130.44.152
 Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CA4606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CE1606A330;
 	Mon, 30 Nov 2026 03:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CA4606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CE1606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ
+	dkim=pass (2048-bit key) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=sjPeM34r
 X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796007745;
-	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
+	s=richtek; t=1796007746;
+	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=; l=8901;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=0JcU4EmJKGPdx0tz3g/p/JHJKMlWVcqEJHBS3JGHLb7pL0gzVwjFk11noodIjRr72
-	 trSvhFkn4wDCa5dwyLOWwABCYI4CDRvlYTnon6Xxow4FQtZrIP30TAWA0afgTFNjbT
-	 IW1JISaUx5SnqyOet5k/6V/Fr2SCYWn3lgZVlbm5l+KM118FeRxMsTth9KXhYljf/l
-	 oMXoP48t8eoYNqUgeURcrJXpE67m32g5YDr9k3/3mKO12vPB2OcZc8KAzp88tCIaVX
-	 /n+eZVlDaRNLJ9NtvR2bN/bMDWsGX87UESC4bi+1tJ70JIfI9o62yD7D7G485ZdmsF
-	 n5kc3KuEHil7g==
+	b=sjPeM34r9ZopPaQdJWJBK23qsAelcC/OrPFcUFVESa73SwilozQxQsjhwcpbpLpBw
+	 X8phCRsKgSegBppQN5dJQffQP5utjv2IIZWFmsrHYtS1CkHUC3BAw241L9ECLMxQ2N
+	 h74h17C97AT514FHT4UYI4OlUbCkFl5112k1FC80xmCYVavUPyvX2q/DgML9ec4MEO
+	 7jsS/yg2Zaf00Y0lvP4wRV0fpOTQJ9EGGLRg9bn5qGanX9tk7Td3NdQtRVSQ3k7NUk
+	 HH4SZrvbsmZLZ3Yg6sXLf1Fp92IOIBbO/8Q21E431mxidGEi1i1HzsjMgBVKyBvQJ5
+	 G/V1wQyXGTPbA==
 Received: from 192.168.10.46
 	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
 	(envelope-from <cy_huang@richtek.com>)
@@ -72,9 +72,9 @@ CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
 	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
 	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
-Date: Mon, 30 Nov 2026 11:01:58 +0800
-Message-ID: <6420e55349f8dfbc5d72408ec07bc58286fe3f10.1796005535.git.cy_huang@richtek.com>
+Subject: [PATCH 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
+Date: Mon, 30 Nov 2026 11:01:59 +0800
+Message-ID: <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
 X-Mailer: git-send-email 2.43.5
 In-Reply-To: <cover.1796005535.git.cy_huang@richtek.com>
 References: <cover.1796005535.git.cy_huang@richtek.com>
@@ -92,84 +92,280 @@ Content-Type: text/plain
 
 From: ChiYuan Huang <cy_huang@richtek.com>
 
-Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
-buck regulator.
+Add a PMBus driver for the Richtek RTQ2886B single-output
+synchronous buck regulator.
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
+The RTQ2880B and RTQ2882B are register-compatible derivatives of
+the RTQ2886B and are supported by the same driver.
 
 Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
 ---
- .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+ Documentation/hwmon/index.rst    |   1 +
+ Documentation/hwmon/rtq2886b.rst |  54 ++++++++++++++
+ MAINTAINERS                      |   8 +++
+ drivers/hwmon/pmbus/Kconfig      |  19 +++++
+ drivers/hwmon/pmbus/Makefile     |   1 +
+ drivers/hwmon/pmbus/rtq2886b.c   | 117 +++++++++++++++++++++++++++++++
+ 6 files changed, 200 insertions(+)
+ create mode 100644 Documentation/hwmon/rtq2886b.rst
+ create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
 
-diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 199ca79621e9..ca8f30a48695 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
+    q54sj108a2
+    qnap-mcu-hwmon
+    raspberrypi-hwmon
++   rtq2886b
+    sbrmi
+    sbtsi_temp
+    sch5627
+diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
 new file mode 100644
-index 000000000000..ff6638ebbdbc
+index 000000000000..91e65e346376
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-@@ -0,0 +1,60 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++++ b/Documentation/hwmon/rtq2886b.rst
+@@ -0,0 +1,54 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++====================================
++Kernel driver rtq2886b
++====================================
 +
-+title: Richtek RTQ2886B PMBus Buck Regulator
++Supported chips:
++  * Richtek RTQ2886B
++  * Richtek RTQ2882B
++  * Richtek RTQ2880B
 +
-+maintainers:
-+  - ChiYuan Huang <cy_huang@richtek.com>
++    Prefix: 'rtq2886b'
 +
-+description: |
-+  The RTQ2886B is a single-output synchronous buck regulator with a
-+  PMBus interface.
++    Addresses scanned: -
 +
-+  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-+  RTQ2886B and are supported through the same driver. The primary
-+  difference among these devices is their maximum load current
-+  capability and they shall use "richtek,rtq2886b" as a fallback
-+  compatible string.
++Author: ChiYuan Huang <cy_huang@richtek.com>
 +
-+allOf:
-+  - $ref: /schemas/regulator/regulator.yaml#
++Description
++-----------
 +
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: richtek,rtq2886b
++The RTQ2886B is a single-output synchronous buck regulator with a PMBus
++interface. It exposes voltage, current, power, and temperature telemetry through
++the standard PMBus hwmon interface.
 +
-+      - items:
-+          - enum:
-+              - richtek,rtq2880b
-+              - richtek,rtq2882b
-+          - const: richtek,rtq2886b
++The primary difference among the devices in this series is their maximum load
++current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
++currents of 20 A, 16 A, and 8 A, respectively.
 +
-+  reg:
-+    maxItems: 1
++Sysfs entries
++-------------
 +
-+required:
-+  - compatible
-+  - reg
++======================= =======================================================
++curr1_crit		Critical output current limit
++curr1_crit_alarm	Output current critical alarm
++curr1_input		Measured output current
++curr1_label		"iout1"
 +
-+unevaluatedProperties: false
++in1_alarm		Input voltage alarm
++in1_input		Measured input voltage
++in1_label		"vin"
 +
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+        regulator@5e {
-+            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
-+            reg = <0x5e>;
-+            regulator-name = "vcore";
-+            regulator-min-microvolt = <300000>;
-+            regulator-max-microvolt = <5500000>;
-+            regulator-boot-on;
-+        };
-+    };
-+...
++in2_alarm		Output voltage alarm
++in2_input		Measured output voltage
++in2_label		"vout1"
++in2_rated_max           Maximum rated output voltage
++in2_rated_min           Minimum rated output voltage
++
++power1_input		Measured output power
++power1_label		"pout1"
++
++temp1_alarm             Temperature alarm
++temp1_input		Measured chip temperature
++======================= =======================================================
++
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..0bc9ee8c2b9d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
+ F:	lib/rhashtable.c
+ F:	lib/test_rhashtable.c
+ 
++RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
++M:	ChiYuan Huang <cy_huang@richtek.com>
++L:	linux-hwmon@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
++F:	Documentation/hwmon/rtq2886b.rst
++F:	drivers/hwmon/pmbus/rtq2886b.c
++
+ RICOH R5C592 MEMORYSTICK DRIVER
+ M:	Maxim Levitsky <maximlevitsky@gmail.com>
+ S:	Maintained
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index fd6641316454..876e389a7ec9 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called q54sj108a2.
+ 
++config SENSORS_RTQ2886B
++	tristate "Richtek RTQ2886B"
++	help
++	  If you say yes here, you get hardware monitoring support for the
++	  Richtek RTQ2886B and compatible PMBus regulators.
++
++	  This driver can also be built as a module. If so, the module will
++	  be called rtq2886b.
++
++config SENSORS_RTQ2886B_REGULATOR
++	bool "Regulator support for Richtek RTQ2886B and compatible devices"
++	depends on SENSORS_RTQ2886B && REGULATOR
++	help
++	  If you say yes here, the driver registers a regulator device for
++	  the Richtek RTQ2886B through the PMBus regulator framework.
++
++	  This allows the regulator output to be controlled through the
++	  regulator subsystem.
++
+ config SENSORS_STEF48H28
+ 	tristate "ST STEF48H28"
+ 	help
+diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
+index b67ec382328e..88fbde32f212 100644
+--- a/drivers/hwmon/pmbus/Makefile
++++ b/drivers/hwmon/pmbus/Makefile
+@@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
+ obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
+ obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
+ obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
++obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
+ obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
+ obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
+ obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
+diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
+new file mode 100644
+index 000000000000..f197cbac4d97
+--- /dev/null
++++ b/drivers/hwmon/pmbus/rtq2886b.c
+@@ -0,0 +1,117 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Hardware monitoring driver for Richtek RTQ2886B
++ *
++ * Copyright (C) 2026 Richtek Technology Corp.
++ */
++
++#include <linux/errno.h>
++#include <linux/i2c.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include "pmbus.h"
++
++#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
++#define RTQ2886B_ONOFF_DEFAULT	0x1E
++#define RTQ2886B_N_VOLTS	65535
++#define RTQ2886B_STEP_UV	(1000000 / 1024)
++#define RICHTEK_MFR_ID		"RT"
++#define RICHTEK_MFR_ID_LEN	(sizeof(RICHTEK_MFR_ID) - 1)
++
++#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
++static const struct regulator_desc rtq2886b_reg_desc[] = {
++	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
++};
++#endif
++
++static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
++{
++	switch (reg) {
++	case PMBUS_MFR_VOUT_MIN:
++		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
++	case PMBUS_MFR_VOUT_MAX:
++		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
++	default:
++		return -ENODATA;
++	}
++}
++
++static int rtq2886b_identify(struct i2c_client *i2c, struct pmbus_driver_info *info)
++{
++	/*
++	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
++	 * hardware control. Configure it for PMBus-controlled operation
++	 * to allow regulator output enable/disable management.
++	 */
++	return pmbus_write_byte_data(i2c, 0, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
++}
++
++static const struct pmbus_driver_info rtq2886b_info = {
++	.pages = 1,
++	.format[PSC_VOLTAGE_IN] = linear,
++	.format[PSC_VOLTAGE_OUT] = linear,
++	.format[PSC_CURRENT_OUT] = linear,
++	.format[PSC_POWER] = linear,
++	.format[PSC_TEMPERATURE] = linear,
++	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
++		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
++		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
++	.read_word_data = rtq2886b_read_word_data,
++	.identify = rtq2886b_identify,
++#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
++	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
++	.reg_desc = rtq2886b_reg_desc,
++#endif
++	.have_pmbus_revision = true,
++	.pmbus_revision = PMBUS_REV_14,
++};
++
++static int rtq2886b_probe(struct i2c_client *i2c)
++{
++	u8 buf[I2C_SMBUS_BLOCK_MAX + 1] = {};
++	struct device *dev = &i2c->dev;
++	struct pmbus_driver_info *info;
++	int ret;
++
++	ret = pmbus_read_smbus_i2c_block_data(i2c, PMBUS_MFR_ID, buf);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read MFR_ID\n");
++
++	buf[ret] = '\0';
++
++	if (ret != RICHTEK_MFR_ID_LEN || strncmp(buf, RICHTEK_MFR_ID, RICHTEK_MFR_ID_LEN))
++		return dev_err_probe(dev, -ENODEV, "Expected MFR_ID 'RT', got %s\n", buf);
++
++	info = devm_kmemdup(dev, &rtq2886b_info, sizeof(*info), GFP_KERNEL);
++	if (!info)
++		return -ENOMEM;
++
++	return pmbus_do_probe(i2c, info);
++}
++
++static const struct i2c_device_id rtq2886b_id[] = {
++	{ "rtq2886b" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
++
++static const struct of_device_id rtq2886b_of_match[] = {
++	{ .compatible = "richtek,rtq2886b" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
++
++static struct i2c_driver rtq2886b_driver = {
++	.driver = {
++		.name = "rtq2886b",
++		.of_match_table = rtq2886b_of_match,
++	},
++	.probe = rtq2886b_probe,
++	.id_table = rtq2886b_id,
++};
++module_i2c_driver(rtq2886b_driver);
++
++MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
++MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("PMBUS");
 -- 
 2.43.0
 
