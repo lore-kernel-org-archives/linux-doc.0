@@ -1,47 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060140;
-	b=vHROWqHt6029HsLH7lSlJjrDedJIslV5ZXVadU51qg4b2LjAB7s+YhzsMtH9WkNpB2Fq
-	 yf+ewT067iKiJ147Ur752dcmHaLmyOcvnTPFmSZDF6pTme7vSs9Fm0itl/YAXka0dt2sf
-	 vzgKP5wySmMfzmGs1szcvIjs0yZ1795/0nyJjBwsZRreDzxh+ix+Il3DIEgm97VqdJuH6
-	 Xxc4IgHHLVxPBBj8Aonl/dhhODuQEhr3c5YdcptSo6hv+zrcRG5i6qOAkshzUJXQ+OWqE
-	 MOvCMtQ1WCqEINlOaZ2p5ho/TJzhtDi3cTo0lFIdo8nPf65nf/hW94uT0WAhQmnJwjA==
+	t=1796060854;
+	b=BQXt2oQoNxeU1xbD9a1VXOKv7d2+hxiYs9tlImWPCKvZKvXzPDnn0sk6WQjcYMjJMg+l
+	 iiEPiw7Xr3OQaGLyI1TNdz8XcfjjCEGhPwdRH6Xa0keh+GKc5bK16/uWs2HdXQlWIqBKH
+	 3/1uyzMeZbwzzbWCl57b4E4xIB3Pvbp2FpxA6zkICA10Tfp4kiupXhgRLfqFn1YoO3auT
+	 1as3BG+69ck6gbWrk87YMGLpm7gWOgtqDSZoSgpQRyMGiQF4wZGQJW3jiEOLW4q+M/KE6
+	 28DQuxYQgGiKDhDsbnm7OrNGK8Sy4Owjkp0TTsm3N09U97jNWOtj/xVUircvQmQxntQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060140;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	b=lUo5Ji5ad8ij76T1z0k92AZR7osdZEKftagFsjvQ5UxMOUtqTPZYo+txISduRB2Ie34I
-	 L4oj8tDhFO0S19mlvD5pSEjF0M+sOQcRF9IlAci3Lbsdub9yoKpp4VJ6eQqvgXwAaYQam
-	 AAdHZm/w7Ak7bVSsMgzOABNOwOdGD2lnkVMdgqWNMfOweTd62VLQw61/ncszBSLaqQUx4
-	 0mDgMimqNxiMZjJ3O+9mOjy1kG0FrPk5gPeqyMvbVi+xO2kDBWdmi1sJXQDQdD+3Uo7AB
-	 9bf8o8iTWGp3wBCaxqVB+YpktoxDNe4kAv2QuvdluFFBrbLnue6hvuFbWnewOOKk6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060854;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=oHRvMrklMG5vgEN5kbTwKVbdEQQBMlsgmFZnD5b7UIo=;
+	b=ossCch7VPtYvY6CyaMYgPCbtxtXbiiqjRNZ/lDU4qqcLWTQmZILFDYOOkLRlBQeAG48+
+	 oTdXgh4e7CNCgkqZwADA/JHfqs0rM1GNWCNVWm/Yl+yUUtXRQc7sO+8YbQrvM9zn5tcme
+	 7DW4+F439Px3jtBbyULSGQD5/7jrKhPl8pub4Lqdh1dCPuafa12ApVvXyPwTU+PYd6sQe
+	 ct5nclU/aPa3rGqD2Nb0zBmPYbmLJOO1mf+aqZbhHFAXaW0Q+wJ1L23OdMFRonh9nkovi
+	 LJclKoOR4lHnJWShz05lbBybLsBvLCeszwA31I5w9DYCOyIHT0dcvw0aeV1wyvT8d9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CBD606A334;
-	Mon, 30 Nov 2026 17:35:40 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SorwG6Vb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15B78606A31C;
+	Mon, 30 Nov 2026 17:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B78606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FDA1F00919;
-	Mon, 30 Nov 2026 17:35:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060140;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cnHKZmS0BMdw1EaMXUYDOFZtyvpXa/w+bFQCh18JA2kyb+Xgb/EYu0PagAT32NLWD
-	 mXYCFDjCrQUWoXu5F7M8Yy32Q5zIO6CqB5aizFR/tVKXFUC6xCiBHMDgyDMRjkSw0T
-	 cD6YGfPiXsfi+Rcwlnv0X6DXe/YoelpYb0EW0AXhlqfHQ3MMSEfL5Y3a5yhvsppbzV
-	 vPgWRHzwbC4plaCnkpU3GyP6YnBqMRwOBbyCAxtEkNrXvjUN0j21gqlzwP/sUetlo3
-	 iafrWhp+ydQexNGXs4Qv09gGMbWH1uFFJM/lvBwQaxrkjJSrgiukAR0TQxTmUgZWq8
-	 8wP3V6aDfrJgA==
-Message-ID: <5db262d9-37e0-4c43-9037-fcece96f82ba@kernel.org>
-Date: Mon, 30 Nov 2026 18:35:33 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SorwG6Vb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0E2EF1516;
+	Mon, 30 Nov 2026 09:47:30 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7801B3F86F;
+	Mon, 30 Nov 2026 09:47:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796060852; bh=72/gzmpVp4EqDP9JjvG4c3fLNFV2MOLyX0hxYuKECes=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=SorwG6VbcaiCM2BvqDiB4LQMCiU6OLaflY42xIGOxh8iAueH8+PaJy3R8vJ/fZRMA
+	 FdBgjyg5SK4gSxtR7X60cUjsp0dSTq9m973pvSrpvulDmVFjxzKW0VP1JMHDGNtWzL
+	 7otCgKHt3+PRBkWPEP3GwxiclIMITOrE1DRQjJHE=
+Date: Mon, 30 Nov 2026 17:47:28 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Amir Ayupov <aaupov@fb.com>
+Cc: James Clark <james.clark@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 3/4] coresight: perf: Filter sources lacking the
+ selected configuration
+Message-ID: <20261130174728.GN861809@e132581.arm.com>
+References: <cover.1795196854.git.aaupov@fb.com>
+ <7ba910406fc81e09d31e9c6f3909012b9b85bf22.1795196854.git.aaupov@fb.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,89 +73,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v2 0/5] lisp: add a LISP (RFC 9300) tunnel device
-Content-Language: fr
-To: vjardin@free.fr
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
- <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>
-References: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7ba910406fc81e09d31e9c6f3909012b9b85bf22.1795196854.git.aaupov@fb.com>
 
-Hi Vincent,
+On Fri, Nov 20, 2026 at 10:54:33AM -0800, Amir Ayupov wrote:
 
-On 28/11/2026 01:41, Vincent Jardin via B4 Relay wrote:
+[...]
 
-(...)
+> diff --git a/drivers/hwtracing/coresight/coresight-etm-perf.c b/drivers/hwtracing/coresight/coresight-etm-perf.c
+> index 09b21a711a8764..2d64c3314c0bad 100644
+> --- a/drivers/hwtracing/coresight/coresight-etm-perf.c
+> +++ b/drivers/hwtracing/coresight/coresight-etm-perf.c
+> @@ -350,6 +350,7 @@ etm_event_build_path(struct perf_event *event, int cpu,
+>  {
+>  	struct coresight_path *path = NULL;
+>  	struct coresight_device *source, *sink;
+> +	u32 cfg_hash = ATTR_CFG_GET_FLD(&event->attr, configid);
+>  	int ret;
+>  
+>  	source = coresight_get_percpu_source_ref(cpu);
+> @@ -361,6 +362,9 @@ etm_event_build_path(struct perf_event *event, int cpu,
+>  	if (!source)
+>  		return NULL;
+>  
+> +	if (cfg_hash && !cscfg_csdev_can_activate_config(source, cfg_hash))
+> +		goto out;
 
-> The lisp support of iproute2 is a separate series, for
-> iproute2-next. The tests are skipped without it:
-> 
->   https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
+Can we reuse cscfg_csdev_enable_active_config() for the check?
 
-@net maintainers: just added on the CI side, it CI should now stop
-skipping the new tests.
+@@ -535,7 +533,7 @@ static void cscfg_set_configs_available(struct cscfg_config_desc **config_descs)
+ 
+        if (config_descs) {
+                for (i = 0; config_descs[i]; i++)
+-                       config_descs[i]->available = true;
++                       smp_store_release(&config_descs[i]->available, true);
+        }
+ }
+ 
+@@ -1119,8 +1117,16 @@ int cscfg_csdev_enable_active_config(struct coresight_device *csdev,
+        raw_spin_lock_irqsave(&csdev->cscfg_csdev_lock, flags);
+        list_for_each_entry(config_csdev_item, &csdev->config_csdev_list, node) {
+                config_desc = config_csdev_item->config_desc;
+-               if (((unsigned long)config_desc->event_ea->var == cfg_hash) &&
+-                               cscfg_config_desc_get(config_desc)) {
++               if ((unsigned long)config_desc->event_ea->var != cfg_hash)
++                       continue;
++
++               /* Pairs with cscfg_set_configs_available() after loading */
++               if (!smp_load_acquire(&config_desc->available)) {
++                       err = -EBUSY;
++                       break;
++               }
++
++               if (cscfg_config_desc_get(config_desc)) {
+                        config_csdev_active = config_csdev_item;
+                        csdev->active_cscfg_ctxt = (void *)config_csdev_active;
+                        break;
 
-I don't know if I can reset this series to "active", let's try:
+Please see whole change suggest by AI: https://termbin.com/fjkw3 (it
+also tries to fix a race condition).
 
-pw-bot: new
-
-Cheers,
-Matt
+@Mike, does this seem feasible to you? I'd prefer not to introduce new
+interfaces here.
