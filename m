@@ -1,67 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007201;
-	b=t2PMtmqtL9b9swj7JnIymiEGjajA1qzVAfdN2cXJ/4R9oCBb+KwWtCLzZldQMPKHGWbC
-	 x2okWGF5Xk80KIZ0pRQIXVJFVw/nLHEMvpyGTEZIq198RXSPkUuRmSI46JWGExRjZAvbM
-	 gZlnb8vOXsJkxC3sw0im+FRZFRvgVTGpbq96qrcGNgQfFkm5kVja2w1fGpInpt3WlZwIE
-	 Yrh2y0NwMC49iKe4L2EavLn6mAjU22jHF8q6ukSrQrZ1c8THa83xeUtdwDLPW0vL5hPDB
-	 Ns1pdKtN3JZrCZ5OXaVcsqAUug7hqG6qFhFQMbKHmGlSJISCIGD/a041mGhNVvLEQOQ==
+	t=1796007755;
+	b=1ym5gg2yoO7B9Nm3ZH9tQ7LWdu8lwV6B5x2HK5NwbHQt6F3jkRTEx6d6FeoOvbzUDz5H
+	 yBXS8au8zRPHco3hf/gbPJeIVW+lEBVn1+c6zkWgXksj8tuBbOdN+1+ifcdvKci43udwp
+	 30gimj0Zx/5SUXWlIqvR/CxHpsfnIUnwQ3pxwMJG0TPcfYYZMOkhs+YKQrjoLuioZFUlA
+	 XFJfIQcDA1/gi7oJDRl+EueHsV+lC1WJ5kEHsbC3MQyLquKtKD6+uSShs/UZ3iLFCjKte
+	 YvNs4nru5l+tXxXWWXFs36IP5ozVTWyhNcsy9e9RVDYxziG6TXrE4iZjOjWdCNPkgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007201;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=OTv44gWY0C6fC7m5MBWDSMHZT3PNenk6nVSAD+dpQt4=;
-	b=t1DGfhBMcMey/xiusCsED7hi97TsJojECthVpaaGQXydPF+gS0/v/dOq9R7BUx/p6FRj
-	 y8TUCSr3Xra2p5OJeqAQjrLSNYsoM9gl8C4ONPnoWQH38euj8oSuKMOV5LYqtU/IYSzNq
-	 2EGAMiFlVg7yDJMPf/Qo9/lRWEhvX/8hINLSxS8Moxmd7OQhIXgRzg9LRMt/7OsHminI4
-	 F9Rsk/K9HucR37GRoh2ljJPk+exvDMhOB8MSfUqIBpwXUFErPbmqVp3uo7F/k+34okxnA
-	 0s7zP7Py+sw0IiYhewzhOXU3qXO0n84XU+bdwo0B1H3yjwuC7xSBNb9upbu5gEdhmdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007755;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
+	b=xhOcN08xwpTvCxQpIj5blR70iD3D05FYHqbxCgfmsnyDA9QnQUsz2Pkge5d5CUfzJJo9
+	 ay7XkxA6ewVLGwjo49BqMWd9Dq3LXPjcVHClU43xP7hcmF/M4HHEKEPDwQbowWSWABzWB
+	 5iKNBUp+5UYc7lrB9k8p2W4YMISnT4/DRdJV7sWiapUc3iglUKIL8UY3mDuUhrd9P7YXB
+	 byITKtqmIlWjGFYiCGE9wGSjhFYa4cjJzaqZjcNS2XsKSdWBiMzrkEBJ7kWNmjXN0mKDn
+	 XqogZzErrHd8GPeSjC5RrkTxEVWVLUp+ukjN48BQbh3ppIhVAnZ6YA7GjXq6HbraMQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1748606A329
-	for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 02:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1748606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CA4606A32F;
+	Mon, 30 Nov 2026 03:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CA4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im
-DKIM-Signature: a=rsa-sha256; b=1DoYybgqPWyGJEgBcGDPDF5PwRyuuDzBpHxeFgGqAuuyD3rP3TVWJslLBF50kjKPUheZXK4wJ+xytxo7oUDMTDVzAsIAoRgk/adYpzGolf26dJTtCNnW3AxHWs9KkPJjNg5p2VpQEI9DSIxjIkZjkAL2RDdoMtaFLcmwe4vSxxovhFs0rpPfYq4hBlR3CWn43yAC1DR1c3a0sz9yYUmQk3dtuPN7OkBU6IrZcA1y0Y1e+9mHCq9fjK4ZyHleNbtiMe/03Hsbwn2/6Q+ttX8Zw5ZKxizXPqrMctT5XVC4sSygbeJywMJh2BaMAyNoi1F28hoBvCYb5k1cEf0vUDxUaQ==; s=purelymail3; d=atomlin.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=EY1Lz4imYM0cJUCA0cdxGngSysH9TNiyHda5eMO5Ot0cSMYJGW91jaM37MRJ8mJQ0k4FxBPPho1tpGdj7yyV0Vahco+sPHvz6inno9DhyVNlsJ+qrB6Aj43CoO7MXfn4MPxIBt27heIyklm/xZRyXjknEBVerDqwH0jm5zNg9mnyU6N7QMHI/2zdyLkKHtFXme8wi5Knp/IFyeRJBtvKskja8R21BGu5m9GFFqCIU2nr064wy9BCsC4JKojpj2n9PPCQAsyg0kynEpeKFRgWR6JHXTIYmLk82jmq0Bk0Xa5JQQyRYhXcnLXKtSYHI2Yara2eX91PfAGJJKDlAXiqMQ==; s=purelymail3; d=purelymail.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 187923064;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:52:17 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:52:16 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Frederic Weisbecker <frederic@kernel.org>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
-	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
-	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
-	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
-	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
-	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
-	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <awykFNkhWy57QU3Y@pavilion.home>
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796007745;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=0JcU4EmJKGPdx0tz3g/p/JHJKMlWVcqEJHBS3JGHLb7pL0gzVwjFk11noodIjRr72
+	 trSvhFkn4wDCa5dwyLOWwABCYI4CDRvlYTnon6Xxow4FQtZrIP30TAWA0afgTFNjbT
+	 IW1JISaUx5SnqyOet5k/6V/Fr2SCYWn3lgZVlbm5l+KM118FeRxMsTth9KXhYljf/l
+	 oMXoP48t8eoYNqUgeURcrJXpE67m32g5YDr9k3/3mKO12vPB2OcZc8KAzp88tCIaVX
+	 /n+eZVlDaRNLJ9NtvR2bN/bMDWsGX87UESC4bi+1tJ70JIfI9o62yD7D7G485ZdmsF
+	 n5kc3KuEHil7g==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
+ 2026 11:02:05 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Mon, 30 Nov 2026 11:02:05 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+Date: Mon, 30 Nov 2026 11:01:58 +0800
+Message-ID: <6420e55349f8dfbc5d72408ec07bc58286fe3f10.1796005535.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <cover.1796005535.git.cy_huang@richtek.com>
+References: <cover.1796005535.git.cy_huang@richtek.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,124 +87,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <awykFNkhWy57QU3Y@pavilion.home>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
-> Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a =C3=A9crit :
-> > Hi Thomas, Jens, Sebastian, Frederic,
-> >=20
-> > This is version 17 of the series enabling multiqueue devices and manage=
-d
-> > interrupts to adhere to CPU isolation constraints. The series has been
-> > rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> >=20
-> > Background and Problem
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >=20
-> > Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> > allocate one hardware queue and interrupt vector per possible CPU. When
-> > CPU isolation is requested via "isolcpus=3Dmanaged_irq", vector spreadi=
-ng in
-> > irq_create_affinity_masks() still distributes vectors across all possib=
-le
-> > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterward=
-s.
-> > However, that filtering only works when a vector's affinity mask contai=
-ns
-> > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> > isolated CPUs receive dedicated vectors whose masks contain no housekee=
-ping
-> > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, lea=
-ving
-> > completion interrupts for I/O submitted on isolated CPUs targeted direc=
-tly
-> > at those isolated cores.
-> >=20
-> > Proposed solution and architecture
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >=20
-> > Rather than introducing a separate "isolcpus=3D" sub-parameter as explo=
-red in
-> > earlier iterations, this series fixes "isolcpus=3Dmanaged_irq"
-> > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library=
-,
-> > generic IRQ affinity allocator, block layer, and virtio-fs:
-> >=20
-> >         1.  Bounded topological CPU grouping
-> >=20
-> >             lib/group_cpus introduces group_mask_cpus_evenly(), a bound=
-ed
-> >             counterpart to group_cpus_evenly() that confines NUMA and C=
-PU
-> >             locality grouping strictly to a caller-supplied cpumask whi=
-le
-> >             preserving two-stage (present-first, non-present second)
-> >             spreading for CPU hotplug safety.
-> >=20
-> >         2.  Managed and reserved IRQ affinity confinement
-> >=20
-> >             The genirq/affinity subsystem queries
-> >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and pass=
-es
-> >             it to group_mask_cpus_evenly(), restricting managed interru=
-pt
-> >             vector calculation and distribution exclusively to housekee=
-ping
-> >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or de=
-vice
-> >             configuration queues) are also confined to housekeeping CPU=
-s by
-> >             default via irq_set_reserved_mask(), while remaining unmana=
-ged
-> >             so user space can adjust their affinity after probe.
-> >=20
-> >         3.  Block layer and virtio-fs queue mapping
-> >=20
-> >             Both blk-mq and virtio-fs bound their queue counts to the
-> >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeep=
-ing
-> >             CPUs to hardware/request queues first. Any remaining possib=
-le
-> >             CPUs (including isolated CPUs) are then distributed evenly
-> >             across the active housekeeping-backed queues, allowing task=
-s on
-> >             isolated CPUs to submit I/O while completion interrupts fir=
-e
-> >             exclusively on housekeeping cores.
-> >=20
-> >         4.  CPU hotplug protection
-> >=20
-> >             To prevent I/O stalls, the block layer rejects hotplug requ=
-ests
-> >             that attempt to offline the last online housekeeping CPU
-> >             serving a hardware context (hctx) while any isolated CPU ma=
-pped
-> >             to that hctx remains online (with system suspend and
-> >             hibernation exempted via cpuhp_tasks_frozen).
-> >=20
-> > Please let me know your thoughts.
->=20
-> I don't get all the details but I like the idea. Also I like that
-> this is enhancing managed_irq instead of introducing yet another flag.
->=20
-> Acked-by: Frederic Weisbecker <frederic@kernel.org>
->=20
-> Thanks!
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-Hi Frederic,
+Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
+buck regulator.
 
-Thank you.
+The RTQ2880B and RTQ2882B are register-compatible derivatives of the
+RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
 
-Please note that the next iteration will include a few localised
-corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
-caught by Sashiko AI review, with no changes to the overall
-isolcpus=3Dmanaged_irq design.
+Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+---
+ .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
 
-Kind regards,
---=20
-Aaron Tomlin
+diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+new file mode 100644
+index 000000000000..ff6638ebbdbc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Richtek RTQ2886B PMBus Buck Regulator
++
++maintainers:
++  - ChiYuan Huang <cy_huang@richtek.com>
++
++description: |
++  The RTQ2886B is a single-output synchronous buck regulator with a
++  PMBus interface.
++
++  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
++  RTQ2886B and are supported through the same driver. The primary
++  difference among these devices is their maximum load current
++  capability and they shall use "richtek,rtq2886b" as a fallback
++  compatible string.
++
++allOf:
++  - $ref: /schemas/regulator/regulator.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: richtek,rtq2886b
++
++      - items:
++          - enum:
++              - richtek,rtq2880b
++              - richtek,rtq2882b
++          - const: richtek,rtq2886b
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++        regulator@5e {
++            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
++            reg = <0x5e>;
++            regulator-name = "vcore";
++            regulator-min-microvolt = <300000>;
++            regulator-max-microvolt = <5500000>;
++            regulator-boot-on;
++        };
++    };
++...
+-- 
+2.43.0
+
