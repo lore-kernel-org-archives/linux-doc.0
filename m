@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117518;
-	b=2vqB4ZT5hX6IImAQssQ+wS19d1j1MMiytQ6zCDvfYOz8imAlbdPQbH6ZTl09FH2EP/RZ
-	 ZRK2MYljcmftq9Mz2lMQuI3cdB2yvek3ZDvYTQLlTON8RS+3mu0ujKmesPdk5fOtSYt+H
-	 MqyWw9zGIM8ZDQcvQHOeTyASFxuYxeOlGj+5xtjqqO7cWsLRfVgpzqo2zcXHXw013NHdv
-	 OZ9M6w3ajaK/0pP1ogIR7deP4kskDn97p8pP9OsEJ8XZgL4jDZqHsO67GhbcuCknpmTX/
-	 ce5EztWEeNNklhDGZo3OGyYWG9xLM+umm9eit3E91nBVQkmuL/pfzkr3Zt8qQorTJHQ==
+	t=1796118250;
+	b=RayGP+5XR3TuV8l+2yX3E8+uhHPqvai+MeU+qtCkM44OqPx3kJSgC3WzrzxHdZotOcv/
+	 LKQgqRCXFIacpoO8OtOUAmT4u6RlAphveRq5/AGC6l7rqo7gJK+fwfVMNyewsmzOJhF1v
+	 UvcFXenLhJJXu8ar0pFo1/NKrV6KFrc+aViiY/R+RWIUxXe9nUWImf/++i7LJXLPkJau4
+	 YIfFviOm3FSPKpP4HW+qOL9khrtrex+jpCeWWgRl3c5bL4velCKPR8lN93XKYXcBKHyAz
+	 ckbfb/SPSbp4QnlULyRi+MvgTL0ZGDIqJij/Q5z80wBdI1uZvRVgXbsf+Erqwk9HViw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117518;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IryUuAMh7jB7U02IPkqvGNxqJhWB5a2Y1oNYchoPPAg=;
-	b=VGS2ab60zFEctVsniJsHFQfjWygLc4o5O3tmbYNapFsGqi7ABiM28SxCSA1W0SOqs/Wj
-	 +hTqI4TZBgKf/OVLsAJKmP2L66xNxeMTt5qaapnT/b0+XbWLU045EsE3LQsEvvTAuXoI2
-	 A4d7M7ZlAXP/tr75B6mtlJrH5Y498E2y3mKNPGXPS9fla9ttI+rbYZovwZu71scDRhnTO
-	 enMO3VLZ0eqqzUdZ9xhrrj3O7klcbbmntQNRdYJzO9HpjcUUlQsbwG8RdfYw9PUDag1pq
-	 Mrt/eW6Ecj5jC2OMyURlWWrEaYMPgWgCk9DLTQXK8jIKywloB3LmTSy6S4UORW6siTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118250;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ge6IgmvfaZKBeXkUszBtxbg65nM09+aixjAq97gRySg=;
+	b=Lv2d77OqocHNiz7cI/0jc0t7wKdjZxvcO5bWv6y1xyx7bTpeWelb25U4JL81wkdKmj/l
+	 ue0H4Rudb6rEpChTeXpMwjhe2deMdaCfnLEp0bGYqwNS/UeNfZ/EYle2hcruPxG6W4JS8
+	 Ew18YcOIzTTPu3rBVbprXUv0vzXRkfPbS0qot8Rn8/muuuGKPWBgxsp8GsR5cBKb8oHQj
+	 NqaeJg8/aQWjl2FCprcKgcYph4Y34vgGu0rS3LgwVG95gDwnHwL6nPVjYIMP9t5gpKt/8
+	 a3pyaDX7IzWIziEnvpDCAy/eHMcpsFy+g/DclpWOtA8QyZ+14JWEsc5wEBgYiqaxWiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYPbQ8hI;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab3ViTvM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB6E606A325
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 09:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB6E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE540606A31A;
+	Tue,  1 Dec 2026 09:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYPbQ8hI
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efb7c0225bso22736705ad.1
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 01:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796117518; x=1796722318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IryUuAMh7jB7U02IPkqvGNxqJhWB5a2Y1oNYchoPPAg=;
-        b=cYPbQ8hIH2FrHlvcy/iM/OAtAJZns5omy+Vd2FBTLzV+t29QVYJfSMkMfHr/Vjz+zL
-         Tm5k06+2hjF/Brp2k36v92v8k/dEs1JpmfWM0D3XjR4z1/jTjKtpgWLojVKWQk8MpV+2
-         BgnaKGVWZD2q61sUPUBPJHnbcJklIYxcXUkVBFSgvRv1Wgd6cNZrXdKzQwrbd92JSaEX
-         HcDOwNp7bDVoUrHm272uAZm1I4kqAWt5GR4SG2wppPHCKbi+tlb4yI7TFPzTLu4mdJuv
-         9XjfQuW4/rWdsvuyfBg3oVxQBL66Sy01mwObGyPvx7MangFtyAY9kXRatiAfEJdBLga2
-         nS7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796117518; x=1796722318;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IryUuAMh7jB7U02IPkqvGNxqJhWB5a2Y1oNYchoPPAg=;
-        b=yZyoV4uzBSyQvAfIMbaSGpRTmqM7HUdWY8aubA3UCatNHqLcWJ2D8mSG5MouuEel9y
-         E53y966s1MiFWr+Jn/aye9051Sbhj4e5FT00DcSeAIiDDXkicXxXU77H2GnCQSFDKlgN
-         t9J1S35ojUFsR8E2mTYa/z1IWpMBnFF06OVX7U0sb29YYruZTqamF6ZUzls6w/P+bpjW
-         CdZS81vy0g9duZ/65cfbzlQXOnoa+Wh0kmn7qh1vaBxlkgtcn5VXDO0DDHvygV0r3jyq
-         l296JCXsGs3T1kw9rR2EFxaICAyBfF5rw/KILS16yIKedoqbCBmcAVgN2x+Yz9bBE21e
-         9jVA==
-X-Forwarded-Encrypted: i=1; AL+hErElmDBew1Pqu/C5gZqhTJ6Cz1dPZLyZOUvkeYiltkxgoYbXxdbdkR7Y/6cSXFiRBQiQp5rgM7Wk7Vc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6z4/VnTiy8oU/JEO1WNB4glTV2DTsYVU50wqSK39nSlNUT3Mv
-	UKekCwVbg3jUMMT5Rh6qr4GZgvdOvU/yLsX+XkpiWANkoZue9FMbCiRO
-X-Gm-Gg: AZFdTZel60dhtCeWGXABD0tX3GjoMDlxmprVIeMAweWlYieeHh6q2Y7optTvHfbJzW2
-	Q30k7smXT8b0ZobOdYG/saYOSk2+elPWjv60WcumkZ1gVzaFEt52Dr1IUSQOVfn9oVAKD94F7M7
-	k8HwTeF4UwXS739RBx7onJo63X6D1IbI3F26bpi8xT1dKW4Me9HLfxKTYJGWos9rgEjqWFgzsVE
-	WsbMua/FSDamVOXOqf8aBoS3gZKvWkJwmB1DySL+lvCgoCg2nLl5032pFsaRlhvvIxBVOwEx1EC
-	J1ZbVJcPX6jErMNx2+H0yIJkgwhNYgnG18MKrL9bqcnF/15ExiRhpmj6sFr+34DLB4zBByDxelt
-	VgO8TIXmGesldtdGl+AqYWiYgmczgoP2ywj5B5cfUHF73GhcdcEuQoGs/lsKcS2nNCp2zXJBLO8
-	0OsEKiLQapZSdxs6VN+KM3PvvVFN/GeWlKBiRdl1ynY7An/42MxD4ZcMN4GmjfaC9G5P+gKB4yj
-	GE6WOdLqV/K6gDIyCLWfBUkg/MSp2b6w7vzAa9KmLtbC2BTsiNhOWrZdATbgzHnsBQaF8Y741TL
-	d0VUinwXcfiFIslpwQ7BYHz6mXAv6EVXmThXGb8C+LW4lYo=
-X-Received: by 2002:a17:90b:5887:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b41c93c24emr23651806a91.26.1796117517816;
-        Tue, 01 Dec 2026 01:31:57 -0800 (PST)
-Received: from nixos ([2409:8a28:ae4:7f20:f19c:719b:b7de:b33a])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a33fsm57819114a91.6.2026.12.01.01.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:31:57 -0800 (PST)
-From: Zixin Wang <w1355457260@gmail.com>
-To: darwi@linutronix.de
-Cc: bigeasy@linutronix.de,
-	frederic@kernel.org,
-	john.ogness@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Zixin Wang <w1355457260@gmail.com>
-Subject: Re: [PATCH v7] Documentation: real-time: Add runtime tuning guide
-Date: Tue,  1 Dec 2026 09:31:46 +0000
-Message-ID: <20261201093146.807098-1-w1355457260@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <aw2VBdwgmYWvwnN5@lx-t490>
-References: <20261126114102.615558-1-w1355457260@gmail.com> <aw2QbdKENwxOIu_L@lx-t490> <aw2VBdwgmYWvwnN5@lx-t490>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab3ViTvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04D3C1F00893;
+	Tue,  1 Dec 2026 09:44:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118250;
+	bh=Ge6IgmvfaZKBeXkUszBtxbg65nM09+aixjAq97gRySg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ab3ViTvMljvJ2hn/dcTFUFgvo0iw1UtkTljAE1vkYWeoCphVcySa3bu+wmAjvUprn
+	 wVZ2CrSZVL9fgZ7gjdCKib3OKmMlyueEGWgwLc6Q3fPFk7mLfPdJsOy3QW+3332xPl
+	 wKzhvmu5iFPSFODBVazU58QMr4jMs5tUI9ui2zy9zFrjyGuNlhT5x45NXsqzsVuWdX
+	 4gAj/P9Nt8DNEm82TivtgvIdiY7xxaPpQGps2L7ArCR9aq/Ww0eHQkVWpDLZEJGnmR
+	 lC4Du2rtTB38kzNHePxox9ZUY5daZLacwBkPN62fB4eTQtSTEk87RlJ0+4VtAy2DOj
+	 q+QX9R9nwk//g==
+Message-ID: <039af3ba-5e7b-431b-93ab-099e0525c405@kernel.org>
+Date: Tue, 1 Dec 2026 10:44:04 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,29 +51,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
+ XPS 16 Creator Edition
+To: Mario Limonciello <mario.limonciello@amd.com>, Brian Mak
+ <bmak@nvidia.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+Cc: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+ Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Armin Wolf <W_Armin@gmx.de>, Prasanth Ksr <prasanth.ksr@dell.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261123230905.13899-1-bmak@nvidia.com>
+ <efd2b44c-9503-4b48-835c-75364069fa48@amd.com>
+ <7a2e98b4-cee3-48eb-a885-d70f2eae2a41@nvidia.com>
+ <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
+ <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
+ <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Ahmed,
+Hi,
 
-Thanks for your review.
+On 30-Nov-26 23:32, Mario Limonciello wrote:
+> 
+> 
+> On 11/30/26 15:53, Brian Mak wrote:
+>> On 11/30/26 13:49, Mario Limonciello wrote:
+>>> On 11/30/26 15:46, Brian Mak wrote:
+>>>> On 11/30/26 13:14, Mario Limonciello wrote:
+>>>>> On 11/23/26 17:08, Brian Mak wrote:
+>>>>>> The Dell XPS 16 Creator Edition (DX16263) is an ARM64 laptop based on
+>>>>>> NVIDIA RTX Spark. Its firmware exposes the same ACPI-WMI and SMBIOS
+>>>>>> interfaces as Dell's x86 laptops, so existing Dell platform drivers
+>>>>>> apply to it as-is. Today, they live under drivers/platform/x86/ and are
+>>>>>> gated on X86_PLATFORM_DEVICES, so they can't be enabled on ARM64.
+>>>>>
+>>>>> They work as is?  How is that possible?  Is something emulating the SMI
+>>>>> and SMM mode?
+>>>> There are two backends: SMM and WMI. The SMM backend is x86-only and not
+>>>> used here. The firmware on the Dell XPS 16 Creator Edition handles the
+>>>> WMI calls with FF-A messages. This makes the necessary drivers, like
+>>>> dell-wmi, work mostly as-is (minor tweaks in subsequent patches).
+>>>>
+>>>> Thanks,
+>>>> Brian
+>>>
+>>> OK, but the dcdbas and rbu code is being moved too.  That shouldn't stay
+>>> in drivers/platform/x86?
+>>
+>> All of the x86-specific mechanisms should be gated behind CONFIG_X86 (or
+>> similar). I moved everything together, so the Dell platform drivers stay
+>> together. If there's a preference to maintain two separate directories
+>> (one for arch-independent and one for x86-specific), I can do that too.
+>> I'd like to hear other's thoughts on this too.
+>>
+>> Thanks,
+>> Brian
+> 
+> Ah got it.  Thanks for clarification.
+> 
+> I don't feel strongly on the eventual location.  It should be up to Ilpo and Hans to decide.
 
-On Mon, Nov 30, 2026 at 04:04:13PM +0100, Ahmed S. Darwish wrote:
-> I think this should be 'expectation: enabled', with a severity low.
->
-> Then, integrators can have the freedom to use rcu_nocbs=, or not.
+No strong preference from me either, but I do believe keeping everything
+together. Otherwise e.g. grep-s need to be done over 2 subdirs when
+grepping in a specific dir.
 
-On Mon, Nov 30, 2026 at 04:23:49PM +0100, Ahmed S. Darwish wrote:
-> It's nice that we're linking to the official docs.  I would also advise
-> adding a small real-world example related to PREEMPT_RT.
-> ...
->     isolcpus=1-3 rcu_nocbs=1-3 irqaffinity=0
+Regards,
 
-I have sent v8 with both changes: CONFIG_RCU_NOCB_CPU now uses
-expectation enabled and severity low, and the CPU isolation section
-includes the four-CPU example above.
+Hans
 
-Please let me know if the example looks right.
 
-Thanks,
-Zixin
+
