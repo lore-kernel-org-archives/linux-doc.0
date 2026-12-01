@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155203;
-	b=vjKXO1ooHovWOVABtK5Ux4GCalwe1uAax1w8cDbBqT1NXHRj3mWAOhP7yTOAmPJmlJhG
-	 pQyTw7SpjnMpRX71bKPp+2QcO5JpU4a2f1SFfzBjT9cwhMNSR3zlk6kcvy2Kt4bUh+2an
-	 ObLiuMtSQB5ry2KtJ1gws6OKTFjpl4u5KhBtopJCiIt/AUjyfYucx63inQiYiGDdTc4gz
-	 z1a7WcsFThwLFObDi7a2LUXTk+MwnGvS2NMniAAIZJTEsHSoH+yFcpWoUiZHbYGnli6Fb
-	 /MvVVMAU6j3c23mP01adgcsG8Q7qsgeSZyvOntkQ43HnAP9KM1yi0QSdXOiL3TcT7HA==
+	t=1796155456;
+	b=yWOYCUSWnUj9UtBXBG3tpznVdfGxB5sVd+Nb0Xs8WI8kOkUoR52ys1LfrylGXVTF4hP8
+	 Zw4AquQM43c7mHwZyrud5XXmjZrRd579KZB96ny/4CttRindVIjS7BauTJf52d65zrkFv
+	 4C2f/dA7wP7QJk/sE17UIjvglqsOYjqN8t7OU7LaJh0plv3+W1iidTZD3PCzOLQ4vv9/0
+	 tSRFlwMQK+fgyEvD56MJw81XXGplqNW+vhtacV3v4dMueTH4JmqOoQcWiGAj2zi068UHm
+	 eanuopShvZMeqplkhsg7FwSTyBd2ahXKG95ZoFuXXPG2uPullBcswocs4/sF0wYOraQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155203;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=BVu6WuYHmXWqFG6rmJrh5qNjygWvWFc6aRHpzYRzMrA=;
-	b=OhqXfXYlAhugeJUr+a+Mmt9Ul5MRjSl4XXIZfqbzzlrtMhGe9UKu3dIH7csoc1PM7cGv
-	 aCxEq047UzZ8L2cz1LRRAwf2tdIjiPgvI72MrZhazTS9F5PJmMzcqiMdDJQId/qWd4eMw
-	 3reesAgYq7tsHv0ApdDCsBne9z4nYiM8z8oYLVfMy02xgL8wJv6qNu7UWS6Q9lbUgONnr
-	 +Tq+3PPP+5y4m4HkNnNuMcDZpTZNNh1NtKq8j2s7wICY1Yzwh6xREVYTJs5x53P0R6OXX
-	 j5bbDz6W/dmkJzRBDmbGfmNSigSbZwgfgYNaVrmDpDalDkUlbcu9Qn8bjZj47JLuOUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155456;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
+	b=sbHKZnSBpcDLTHwknyja1dN+gGRzd2y1UbtvMPXk8YwjprQl42mD21QqyCzaej9zAK87
+	 VJEvP7o6nzlSLuKxcWxTrBks8vdFm9NmnRfkK86SGVhvKaCv+cRcfdunm5AfxxIomZp6Y
+	 bgG+4OJ02DYwEImWtMv2NgVwTLEbRDRmhw6p+vBq6V6yovhhq0OfRxgSmDAsGt6gJPGlC
+	 NQ0s8lfFByf+MBweCFCXrFiOHHMDulOTmwyoHjep8EANhm67h5mU4dvSkVgNV/FsIKQ3I
+	 zlYTAZtvbNs8Iv3WEEKLvzsIA9KhxRZENqJENgOJvagIJ/ErFnVYyqTXBmQ86lvoOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sMPEt1+Q;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474DF606A322;
-	Tue,  1 Dec 2026 20:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474DF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4493606A31A;
+	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sMPEt1+Q
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 2E9C240E6C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796155202; bh=BVu6WuYHmXWqFG6rmJrh5qNjygWvWFc6aRHpzYRzMrA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=sMPEt1+QvHDmhd6B57NpT9fXZ2tYtV3YkktirPthj145g+FM2tRfjq6Z6zarOpG4d
-	 h6dU4fMM8aJblj+hVcy6i9TViumxNBmZ1NceL+y4Wc+6Aty7eaIKX+BVa4lGqXmbVt
-	 ZvTj09kmW6oHbPKTm8AQkHyRwviIm+8WCknU+kuStFhnx2UFpxcMrPkl7DOZ9ohEpJ
-	 dD/r4YmDDiEeC4NvIJkB+OwMJP49TqzbIRPsh14JItiSNPN+7MD1TUNMME8EwwXSYt
-	 O0vtQug+4/JEPL3o5/VAaEX9LGVVZ2UDID6nqo7+GcnNSCp2CX7EK6GLh2K4azjwhZ
-	 ZH2368/jXxt0Q==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 2E9C240E6C;
-	Tue,  1 Dec 2026 20:00:02 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>, peterz@infradead.org,
- mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Cc: dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/docs: Rewrite sched-eevdf.rst
-In-Reply-To: <aw8gKE2wbs2GD1cu@scheduler.schedules>
-References: <20261114183618.56111-1-kayracizmeci@gmail.com>
- <aw8gKE2wbs2GD1cu@scheduler.schedules>
-Date: Tue, 01 Dec 2026 13:00:01 -0700
-Message-ID: <878q28g4am.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4A41F00897;
+	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796155455;
+	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dAgVBbBcbbC0KA2nQFq1KyvTriiQ7lD9vJ4T1Rp4rMdRp4tOPIjsK3/7AmVBhSUJp
+	 Xmv+3lSvRp77jZvFUDst/wgu+/XRXRfyJB5Cfzbva2tMVurPFKjqMfzS0SBPlz1y0z
+	 YlGbIAMJX20s3XnTolz88APzgg3DnIos8C1FjGHC4w/iD85NAn2LVu//xt5ZU5LqhX
+	 livGEXnXdK2XEdFRvNsRiK0ye9S7FkPWBD/73nYpomiXYKAvusq3dBE9Bs5Imyn6LI
+	 /T1dRkWKDxWp5cVpCeW7ECw4XcZD5c6gDx12C9kgl0kto0VIn64CT0FwjPV/nHSLSn
+	 kTjrncOl9dCPA==
+Date: Tue, 1 Dec 2026 14:04:12 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>, linux-doc@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+	Alex Shi <alexs@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-phy@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: [PATCH] dt-bindings: phy: Delete old 'phy-bindings.txt' bindings
+ file
+Message-ID: <179615545211.3044529.852801467793834835.robh@kernel.org>
+References: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,18 +67,40 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
 
-Kayra Cizmeci <kayracizmeci@gmail.com> writes:
 
-> Gentle ping. Peter / Corbet or anyone that is willing to answer.
-> Ugh, even pinging makes me feel bad. If I did something wrong on the
-> patch please let me know :-).
+On Thu, 19 Nov 2026 11:24:29 +0200, Ioana Ciornei wrote:
+> The generic PHY provider and consumer properties ('#phy-cells',
+> 'phy-supply', 'phys' and 'phy-names') are already described by the
+> phy-provider.yaml and phy-consumer.yaml schemas in the dt-schema
+> repository, which are applied to all nodes. The old free-form
+> Documentation/devicetree/bindings/phy/phy-bindings.txt file therefore
+> only duplicates them.
+> 
+> Delete the file and remove or update the dangling references to it in
+> the remaining binding documents and in the PHY driver-api documentation.
+> 
+> Signed-off-by: Ioana Ciornei <ioana.ciornei@nxp.com>
+> ---
+>  .../phy/nvidia,tegra124-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra186-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra194-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra210-xusb-padctl.yaml      |  2 +-
+>  .../devicetree/bindings/phy/phy-bindings.txt  | 72 -------------------
+>  .../devicetree/bindings/phy/phy-miphy28lp.txt |  2 +-
+>  .../bindings/phy/renesas,usb3-phy.yaml        |  1 -
+>  .../bindings/phy/rockchip,inno-usb2phy.yaml   |  2 -
+>  .../pinctrl/nvidia,tegra124-xusb-padctl.txt   |  3 +-
+>  .../bindings/usb/nvidia,tegra-xudc.yaml       |  1 -
+>  .../bindings/usb/ti,keystone-dwc3.yaml        |  1 -
+>  Documentation/driver-api/phy/phy.rst          |  4 +-
+>  .../translations/zh_CN/driver-api/phy/phy.rst |  4 +-
+>  13 files changed, 12 insertions(+), 86 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/phy/phy-bindings.txt
+> 
 
-I'm happy to apply the patch, but really would like an ack from somebody
-in schedulerland first...  They are probably as busy as everybody else
-right now, so patience is warranted.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thanks,
-
-jon
