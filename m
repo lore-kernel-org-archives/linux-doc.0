@@ -1,52 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141206;
-	b=uswXQppEQEqSsLM8kPt2PvNeObhFXQmUBaMYZlifDfzP+jS//CJPwUg6eb6M0HqRMh1S
-	 LUMKJXn/2HxBVpeCJd7qii9ptZgupLnIJKc9ihHcke94ity/DqDGtyZZLWHfepyEAqEr6
-	 cxJLnLM/5DH8DymmuFo7SohfQyI4ODDAJwy0ftO2NFHrJeqaTFRovT9LpkJzR8IFSGn76
-	 IRiWhB7U+JUqNKq5dyjincsuZLMx+EJ3r85xcaQqbYfT394jKMuRieubznkEVZ5Q6s4Lq
-	 N9dN9kYcRv3N/8V3ciBlGHD5Rs1GdxYDfvreEVvqtPD/RtThiijkKHBACdJw/pq4N6Q==
+	t=1796142010;
+	b=eCm+hCApPYXZrgLKfDoFhZTQo4lU63b7A2lBQI8cGIWTPABtlPUKdzOcTfe5xqxjfUgG
+	 Hi+JsNqYRUFDgqNoEm3gUBLH6CopK23YsaiUNv8+91PtqklOpf2XOP0Cznih+El5yEPus
+	 ndsA4un5bGBtjSnTTh62IzxQKb7qilmoYmjCG2VU2H5OjLby6mvppuqXl6fenEvUbmRgU
+	 iaxLbIxIKFJ51Ir8WKhqiQ3ta8OWFM6cEpel63H70PozoD5fnBrDTxkRlZtzteon1slfW
+	 F3+8vZ1M8dqXAJj7Xa1qbv3js4Ipkz3XXa1Cv2CMMtRoC3kFuRCCRaY5Jakbsa9j50g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141206;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
-	b=BHxtEXBecbv8qSK0tZW9XfeLPFs6zVygAMsjJEqE3TK5D13Ri38DTBbtWuQlN9/GErU6
-	 Np8PMrPwqek8ewLWCtl11fbU25knx3y5qP42TZsHo2RposNWmMtaCP9pfeGSOJ2WpmBfB
-	 a/7QV9UBq8DGLMcMZHyF3HlbRBT4+sly/aIFf8F+ZOYTmNma1bPv2XG3ELDsuoX8BgzVp
-	 61t5uXWn0BqnICoB80JImnxpzF3Ix156A2U6mAfuCDzaKGBX69iBoH5l/VE2J2t4cGhZ4
-	 cBQw518kCfORXQt1u0ICcDj1Vk0sBJeRgREcDZp8/hx0E/4m5ojMkoGyYZmbc59V7JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142010;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=82j3WfHmBl0oy34DwAHegH1bFx1iOOWpyP1+cmjD+Jw=;
+	b=R40Bjz+NvfSOpiTk4k1zI+RHLEt8oiXxELQMxQZZOfRUkgwWI8x+YSzJO0mqrOuVyxLF
+	 SZGpIzGA4R7hfqqXac++loXoSy5SGtm3gmCVUJRRS1VAoG2fh6L5dz1IsC8XbRd5tZqVY
+	 lsDUpSBsIfzTDENSjcuR1TXBnvBDWQ3VCwSuwM5TW7cNKOg/dBoFjppnZJbJO5KWGQjnh
+	 rtl6NDyF7G/eSH9HJ6ZYEknriLB3UIayekEyXrMlNyeatvNEuU0CmKCaxqXTpfhb/YcLk
+	 qNTBQFZnUDcdYkBXBvVVa/KwJxHKIUPLtNk2N5YBrphYtL7gFui3+k4B2MvOWvIFt2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU;
-	arc=none smtp.remote-ip=47.88.81.139
-Received: from mail-m81139.netease.com (mail-m81139.netease.com [47.88.81.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gh7Iqudc;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073D3606A31A;
-	Tue,  1 Dec 2026 16:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD93460A263A;
+	Tue,  1 Dec 2026 16:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD93460A263A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56b33fcf1;
-	Wed, 2 Dec 2026 00:06:32 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc <linux-mmc@vger.kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	Shawn Lin <shawn.lin@linux.dev>
-Subject: [PATCH] docs: mmc: add introduction to writing SDIO function drivers
-Date: Wed,  2 Dec 2026 00:06:19 +0800
-Message-Id: <20261201160619.3367015-1-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gh7Iqudc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796142011; x=1827678011;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=82j3WfHmBl0oy34DwAHegH1bFx1iOOWpyP1+cmjD+Jw=;
+  b=gh7IqudcP3p1V9Uii4lfJkcrkA5g/sGqF8sJqIcpIvzr2n49uCAq9oEw
+   rwhcRruSVRk9/pn6mRAq+QJKcwLuG70wMEDfgezG+azN2quaJ55h5Csdq
+   iIZnA+O2h2IlgSR2g08xgIHSCioE5/xe1pm1SzAVxpkqlDauQjruLICX+
+   HzQlF8ak1b+cUF6cOt3Jterkr2q3Ytp0WeziE9ExuQK5QZK0fwSF5b+Sm
+   kS6NDczO5lxLHW53eRETMOLAwj/qvdvEgfsCLugKWSbEJQikz6Gn6zW2W
+   TcUuan+MeE5ijTwBylrxBK3i0umRerhNMvTO+dEvnI1hyz+KNc2/pbWLM
+   w==;
+X-CSE-ConnectionGUID: BDDE4LuTThqe37oEi1/zfw==
+X-CSE-MsgGUID: ADdAUFttSnS453KOD3x0Tg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5046190"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5046190"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:20:09 -0800
+X-CSE-ConnectionGUID: 4su8wpthSiGNv3lLMj7EcA==
+X-CSE-MsgGUID: 3w+Op0ZTSbykOWFZzSImFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13769064"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.111.29]) ([10.125.111.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:19:48 -0800
+Message-ID: <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
+Date: Tue, 1 Dec 2026 09:19:47 -0700
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -56,274 +72,241 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2325b94fa03a4kunmd3e6d491364e3
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxofVh8ZTBlIHRkeHUhLHVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQkpVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=BBmgpCQUpiXakvRGzs84B6Uf4nkXyAgGcVgqacHBPKS1ewyw33MEZH/PEIWaSYZWnlbpIOrWQhZmH8cxP8ep7IaDtqV7c9ziXm3X+8nion3t1Zb317MMv94d3X7WLUZjUkdbpj8WXj8Gc7iEauq7AzQgIBwv119X2wPQuFH/6mY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
+ mr driver
+To: Jason Gunthorpe <jgg@nvidia.com>, Alexey Kardashevskiy <aik@amd.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Borislav Petkov
+ <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
+ linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
+ Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org
+Cc: Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Shawn Lin <shawn.lin@linux.dev>
 
-Add Documentation/driver-api/mmc/sdio-function-drivers.rst to describe
-the bus model, host claiming, the probe/remove sequence, register and
-data access with their buffer requirements, the interrupt model and
-power management, along with references to existing drivers for further
-reading.
 
-Signed-off-by: Shawn Lin <shawn.lin@linux.dev>
----
+On 11/30/26 5:52 PM, Jason Gunthorpe wrote:
+> tdx-guest.c is the driver for the Root of Trust inside the TDX module
+> accessed by the guest.
+> 
+> The Intel TDX spec supports two token formats and 4 measurement registers.
+> 
+> Move it into drivers/attestation/intel/tdx-guest.c.
+> 
+> Module autoloading continues to be triggered by the x86_cpu_id match
+> mechanism.
+> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+> ---
+>  arch/x86/coco/tdx/tdx.c                             |  8 ++++----
+>  drivers/attestation/Kconfig                         |  1 +
+>  drivers/attestation/Makefile                        |  1 +
+>  drivers/attestation/intel/Kconfig                   | 13 +++++++++++++
+>  drivers/attestation/intel/Makefile                  |  4 ++++
+>  .../tdx-guest => attestation/intel}/tdx-guest.c     |  4 ++--
+>  drivers/virt/coco/Kconfig                           |  2 --
+>  drivers/virt/coco/Makefile                          |  1 -
+>  drivers/virt/coco/tdx-guest/Kconfig                 | 11 -----------
+>  drivers/virt/coco/tdx-guest/Makefile                |  2 --
+>  tools/testing/selftests/tdx/config                  |  2 +-
+>  11 files changed, 26 insertions(+), 23 deletions(-)
+>  create mode 100644 drivers/attestation/intel/Kconfig
+>  create mode 100644 drivers/attestation/intel/Makefile
+>  rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
+>  delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
+>  delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
+> 
+> diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+> index 8bacbef62891fd..55124b201b3c1a 100644
+> --- a/arch/x86/coco/tdx/tdx.c
+> +++ b/arch/x86/coco/tdx/tdx.c
+> @@ -139,7 +139,7 @@ int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport)
+>  
+>  	return 0;
+>  }
+> -EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "tdx-guest");
+> +EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "attestation_intel_tdx_guest");
+>  
+>  /**
+>   * tdx_mcall_extend_rtmr() - Wrapper to extend RTMR registers using
+> @@ -175,7 +175,7 @@ int tdx_mcall_extend_rtmr(u8 index, u8 *data)
+>  
+>  	return 0;
+>  }
+> -EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "tdx-guest");
+> +EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "attestation_intel_tdx_guest");
+>  
+>  /**
+>   * tdx_hcall_get_quote() - Wrapper to request TD Quote using GetQuote
+> @@ -196,7 +196,7 @@ u64 tdx_hcall_get_quote(void *buf, size_t size)
+>  	/* Since buf is a shared memory, set the shared (decrypted) bits */
+>  	return _tdx_hypercall(TDVMCALL_GET_QUOTE, cc_mkdec(virt_to_phys(buf)), size, 0, 0);
+>  }
+> -EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "tdx-guest");
+> +EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "attestation_intel_tdx_guest");
+>  
+>  /*
+>   * Ask the TDX module what the largest Quote on the host platform might be.
+> @@ -213,7 +213,7 @@ int tdx_get_max_quote_size(u64 *max_quote_size)
+>  
+>  	return 0;
+>  }
+> -EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "tdx-guest");
+> +EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "attestation_intel_tdx_guest");
+>  
+>  /*
+>   * The kernel cannot handle #VEs when accessing normal kernel memory. Ensure
+> diff --git a/drivers/attestation/Kconfig b/drivers/attestation/Kconfig
+> index c71b6e1e5a501e..d632503a55f85a 100644
+> --- a/drivers/attestation/Kconfig
+> +++ b/drivers/attestation/Kconfig
+> @@ -18,4 +18,5 @@ menuconfig ATTESTATION
+>  
+>  if ATTESTATION
+>  source "drivers/attestation/arm/Kconfig"
+> +source "drivers/attestation/intel/Kconfig"
+>  endif # ATTESTATION
+> diff --git a/drivers/attestation/Makefile b/drivers/attestation/Makefile
+> index c48d12d31c6579..e12162cb55e30b 100644
+> --- a/drivers/attestation/Makefile
+> +++ b/drivers/attestation/Makefile
+> @@ -5,3 +5,4 @@ attestation-y := \
+>  obj-$(CONFIG_ATTESTATION) += attestation.o
+>  
+>  obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += arm/
+> +obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += intel/
+> diff --git a/drivers/attestation/intel/Kconfig b/drivers/attestation/intel/Kconfig
+> new file mode 100644
+> index 00000000000000..18a6a2b87e9188
+> --- /dev/null
+> +++ b/drivers/attestation/intel/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +config ATTESTATION_INTEL_TDX_GUEST
+> +	tristate "Intel TDX Guest Attestation Driver"
+> +	depends on INTEL_TDX_GUEST
+> +	help
+> +	  Driver for the TDX guest signed quote from the Root of Trust inside
+> +	  the TDX module for confidential VMs. The quote includes 4 measurement
+> +	  registers.
 
- Documentation/driver-api/mmc/index.rst        |   1 +
- .../driver-api/mmc/sdio-function-drivers.rst  | 212 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 3 files changed, 214 insertions(+)
- create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
+Unlike the RMM and the PSP, the TDX module doesn't sign anything. It produces the TD report, and the TD Quoting Enclave (QE) on the host signs it into a quote, which the guest gets through the GetQuote hypercall. See the Attestation section of Documentation/arch/x86/tdx.rst.
 
-diff --git a/Documentation/driver-api/mmc/index.rst b/Documentation/driver-api/mmc/index.rst
-index 8188863e5959..d7ef4179d8a8 100644
---- a/Documentation/driver-api/mmc/index.rst
-+++ b/Documentation/driver-api/mmc/index.rst
-@@ -12,3 +12,4 @@ MMC/SD/SDIO card support
-    mmc-async-req
-    mmc-test
-    mmc-tools
-+   sdio-function-drivers
-diff --git a/Documentation/driver-api/mmc/sdio-function-drivers.rst b/Documentation/driver-api/mmc/sdio-function-drivers.rst
-new file mode 100644
-index 000000000000..0482ecc556bc
---- /dev/null
-+++ b/Documentation/driver-api/mmc/sdio-function-drivers.rst
-@@ -0,0 +1,212 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================
-+SDIO function driver introduction
-+=================================
-+
-+This document describes how to write a driver for an SDIO function
-+(sometimes referred to as an SDIO client driver). It covers the driver
-+skeleton, the bus access rules and the interrupt model that the MMC core
-+expects drivers to follow.
-+
-+Bus model
-+=========
-+
-+An SDIO card carries one or more functions. Function 0 is the card
-+itself and is managed by the MMC core; the remaining functions (1-7) are
-+the actual devices. For every present function the core registers a
-+``struct sdio_func`` device on the SDIO bus, which is described by
-+``include/linux/mmc/sdio_func.h``.
-+
-+Function drivers bind to these devices with ``sdio_register_driver()``
-+using a ``struct sdio_driver``. Matching is done through the vendor and
-+device id, or through the standard interface class::
-+
-+	static const struct sdio_device_id my_ids[] = {
-+		{ SDIO_DEVICE(0x1234, 0x5678) },
-+		{ SDIO_DEVICE_CLASS(SDIO_CLASS_WLAN) },
-+		{ }
-+	};
-+	MODULE_DEVICE_TABLE(sdio, my_ids);
-+
-+Use the ``SDIO_DEVICE()`` macro for specific devices and
-+``SDIO_DEVICE_CLASS()`` for standard function classes. Device and
-+vendor ids are defined in ``include/linux/mmc/sdio_ids.h`` and new ids
-+should be added there. The ``class``, ``vendor``, ``device``,
-+``max_blksize`` and ``cur_blksize`` fields of ``struct sdio_func``
-+describe the bound function.
-+
-+Bus claiming
-+============
-+
-+All register access on an SDIO function requires exclusive access to
-+the bus. This is done with ``sdio_claim_host()`` and
-+``sdio_release_host()``, which wrap ``mmc_claim_host()`` and may sleep.
-+Every call to ``sdio_readb()``, ``sdio_writesb()``, ``sdio_enable_func()``,
-+``sdio_claim_irq()`` and friends **must** happen while the host is
-+claimed. Failure to do so triggers a ``WARN_ON(!host->claimed)`` from
-+the core at best, and corrupted transfers at worst.
-+
-+.. note::
-+
-+   Never hold the claim for long periods of time, since this prevents
-+   the core from servicing other functions on the same bus.
-+
-+Probing and removing
-+====================
-+
-+A typical ``->probe()`` claims the bus, enables the function, publishes
-+the driver data and registers the interrupt handler. The core has already
-+programmed a sensible default block size before ``->probe()`` runs.
-+``->remove()`` must undo this in reverse order, and this includes
-+releasing the interrupt (see `Interrupts`_). The following example shows
-+the expected sequence::
-+
-+	static int my_probe(struct sdio_func *func,
-+			    const struct sdio_device_id *id)
-+	{
-+		struct my_dev *dev;
-+		int ret;
-+
-+		dev = devm_kzalloc(&func->dev, sizeof(*dev), GFP_KERNEL);
-+		if (!dev)
-+			return -ENOMEM;
-+
-+		dev->func = func;
-+
-+		sdio_claim_host(func);
-+
-+		ret = sdio_enable_func(func);
-+		if (ret)
-+			goto err_release;
-+
-+		sdio_set_drvdata(func, dev);
-+
-+		ret = sdio_claim_irq(func, my_irq_handler);
-+		if (ret)
-+			goto err_disable;
-+
-+		sdio_release_host(func);
-+		return 0;
-+
-+	err_disable:
-+		sdio_disable_func(func);
-+	err_release:
-+		sdio_release_host(func);
-+		return ret;
-+	}
-+
-+	static void my_remove(struct sdio_func *func)
-+	{
-+		sdio_claim_host(func);
-+		sdio_release_irq(func);
-+		sdio_disable_func(func);
-+		sdio_release_host(func);
-+	}
-+
-+``sdio_enable_func()`` polls the function ready status for up to
-+``func->enable_timeout`` milliseconds, so it must not be called from an
-+atomic context. Likewise, ``sdio_claim_host()`` can block, so the IRQ
-+handler must not be used to claim the bus on its behalf (see below).
-+
-+A block size is only needed for multi-block transfers. Calling
-+``sdio_set_block_size()`` with 0 selects the default, the largest size
-+supported by both the card and the host, capped at 512 bytes; the core
-+does this before ``->probe()``. A driver overriding it is responsible
-+for using a value the card actually supports, as only the host limit is
-+checked.
-+
-+Register and data access
-+========================
-+
-+Two classes of access exist, and the buffer requirements differ.
-+
-+Single byte access (CMD52)
-+--------------------------
-+
-+``sdio_readb()``, ``sdio_writeb()`` and ``sdio_writeb_readb()``
-+transfer the data inside the command itself. No data phase is involved
-+and no data buffer is needed, so the value can be passed or returned
-+directly.
-+
-+The ``sdio_f0_readb()`` and ``sdio_f0_writeb()`` variants address the
-+common area (CCCR and FBR registers) instead of the function's own
-+address space. Note that ``sdio_f0_writeb()`` only accepts addresses
-+0xF0-0xFF unless the card advertises the lenient function 0 quirk.
-+
-+Word access (CMD53)
-+-------------------
-+
-+Word access is provided by ``sdio_readw()``, ``sdio_readl()``,
-+``sdio_writew()`` and ``sdio_writel()``. These are implemented as small
-+CMD53 transfers on a DMA-able scratch buffer owned by the core, so
-+drivers can use them without allocating anything.
-+
-+Bulk access (CMD53)
-+-------------------
-+
-+``sdio_memcpy_fromio()``, ``sdio_memcpy_toio()``, ``sdio_readsb()``,
-+``sdio_writesb()`` transfer a data phase. The MMC core builds a
-+scatterlist directly from the buffer supplied by the driver and the host
-+controller driver maps it for DMA. The buffer must therefore be:
-+
-+- A single, contiguous, physically mappable allocation. Use
-+  ``kmalloc()`` (or similar DMA-able memory, such as the linear part of
-+  an ``skb``).
-+- Not memory obtained from ``vmalloc()`` and, when
-+  ``CONFIG_VMAP_STACK`` is enabled, not memory on the stack either.
-+  Such buffers are not part of the kernel linear map, so
-+  ``virt_to_page()`` on them yields invalid pages. With
-+  ``CONFIG_DEBUG_SG`` enabled the kernel will BUG(); without it, DMA
-+  silently corrupts memory. With ``CONFIG_VMAP_STACK=n`` the stack is
-+  direct-mapped and the ``virt_addr_valid()`` check passes, but DMA on
-+  stack data is still not supported.
-+
-+Buffer sizes should be aligned with ``sdio_align_size()`` for optimal
-+performance. The core splits larger transfers internally, but only
-+within the one linear buffer supplied by the driver.
-+
-+Interrupts
-+==========
-+
-+An SDIO function signals interrupts with a dedicated DAT1 line. Function
-+drivers register a handler with ``sdio_claim_irq()`` and release it with
-+``sdio_release_irq()``. Both calls must be made while the bus is
-+claimed.
-+
-+The handler is always called by the core with the bus already claimed,
-+and it must not sleep. Consequently it must not call
-+``sdio_claim_host()``, ``sdio_release_host()`` or any function that
-+sleeps. If more work is needed, hand it over to a workqueue and signal
-+it from the handler.
-+
-+``->remove()`` should release the interrupt with ``sdio_release_irq()``.
-+If a driver leaves its handler registered, ``sdio_bus_remove()`` warns
-+("did not remove its interrupt handler") and force-releases it.
-+
-+Power management
-+================
-+
-+The core suspends and resumes the SDIO card as a whole. Function
-+drivers may implement ``struct dev_pm_ops`` and assign it to the
-+``drv.pm`` member of ``struct sdio_driver``. Both ``->suspend`` and
-+``->resume`` must be provided: otherwise ``mmc_sdio_pre_suspend()``
-+tears the whole card down on removable hosts so it can be re-detected,
-+and only warns on non-removable ones.
-+
-+To support wakeup from a suspended host controller, check
-+``sdio_get_host_pm_caps()`` and call ``sdio_set_host_pm_flags()`` with
-+``MMC_PM_KEEP_POWER`` or ``MMC_PM_WAKE_SDIO_IRQ`` as appropriate.
-+
-+Reference drivers
-+=================
-+
-+These existing drivers are good reading material:
-+
-+ - ``drivers/net/wireless/marvell/libertas/if_sdio.c`` - shows
-+   probe/remove, CMD53 transfers from DMA-able buffers, and interrupt
-+   handling.
-+ - ``drivers/net/wireless/ti/wl1251/sdio.c`` - shows power management.
-+ - ``drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c`` - a
-+   full featured driver with block mode transfers; the retuning helpers
-+   are used in ``.../brcmfmac/sdio.c``.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e7652ab2061a..4faaaca812f1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19320,6 +19320,7 @@ L:	linux-mmc@vger.kernel.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git
- F:	Documentation/devicetree/bindings/mmc/
-+F:	Documentation/driver-api/mmc/
- F:	drivers/mmc/
- F:	include/linux/mmc/
- F:	include/uapi/linux/mmc/
--- 
-2.25.1
+Also looking at tsm_mrs[], it looks to expose 8 measurement registers.
+
+How about something like this?
+
+	  Driver for TDX guest attestation. The TDX module produces a TD
+	  report, and the host's TD Quoting Enclave signs it into a quote
+	  through the GetQuote hypercall. The report carries MRTD,
+	  RTMR0-RTMR3, MRCONFIGID, MROWNER and MROWNERCONFIG.
+
+DJ> +
+> +	  Reports are available in user-created directories under
+> +	  /sys/kernel/config/tsm/report/ with provider "tdx_guest".
+> +	  Measurement registers are exposed under
+> +	  /sys/devices/virtual/misc/tdx_guest/measurements/.
+> diff --git a/drivers/attestation/intel/Makefile b/drivers/attestation/intel/Makefile
+> new file mode 100644
+> index 00000000000000..43ba77b6bfa012
+> --- /dev/null
+> +++ b/drivers/attestation/intel/Makefile
+> @@ -0,0 +1,4 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +attestation_intel_tdx_guest-y := tdx-guest.o
+> +
+> +obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += attestation_intel_tdx_guest.o
+> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/attestation/intel/tdx-guest.c
+> similarity index 99%
+> rename from drivers/virt/coco/tdx-guest/tdx-guest.c
+> rename to drivers/attestation/intel/tdx-guest.c
+> index 11d741da3b35f5..1ccc81f507141e 100644
+> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
+> +++ b/drivers/attestation/intel/tdx-guest.c
+> @@ -403,7 +403,7 @@ static const struct attribute_group *tdx_attr_groups[] = {
+>  };
+>  
+>  static struct miscdevice tdx_misc_dev = {
+> -	.name = KBUILD_MODNAME,
+> +	.name = "tdx_guest",
+>  	.minor = MISC_DYNAMIC_MINOR,
+>  	.fops = &tdx_guest_fops,
+>  	.groups = tdx_attr_groups,
+> @@ -416,7 +416,7 @@ static const struct x86_cpu_id tdx_guest_ids[] = {
+>  MODULE_DEVICE_TABLE(x86cpu, tdx_guest_ids);
+>  
+>  static const struct tsm_report_ops tdx_tsm_ops = {
+> -	.name = KBUILD_MODNAME,
+> +	.name = "tdx_guest",
+>  	.report_new = tdx_report_new,
+>  	.report_attr_visible = tdx_report_attr_visible,
+>  	.report_bin_attr_visible = tdx_report_bin_attr_visible,
+> diff --git a/drivers/virt/coco/Kconfig b/drivers/virt/coco/Kconfig
+> index cc5fa179f2e850..5329f82c2b1e6d 100644
+> --- a/drivers/virt/coco/Kconfig
+> +++ b/drivers/virt/coco/Kconfig
+> @@ -9,8 +9,6 @@ source "drivers/virt/coco/efi_secret/Kconfig"
+>  source "drivers/virt/coco/pkvm-guest/Kconfig"
+>  
+>  source "drivers/virt/coco/sev-guest/Kconfig"
+> -
+> -source "drivers/virt/coco/tdx-guest/Kconfig"
+>  endif
+>  
+>  source "drivers/virt/coco/tdx-host/Kconfig"
+> diff --git a/drivers/virt/coco/Makefile b/drivers/virt/coco/Makefile
+> index acda2e49d5e173..ea4e27a5ce5040 100644
+> --- a/drivers/virt/coco/Makefile
+> +++ b/drivers/virt/coco/Makefile
+> @@ -5,6 +5,5 @@
+>  obj-$(CONFIG_EFI_SECRET)	+= efi_secret/
+>  obj-$(CONFIG_ARM_PKVM_GUEST)	+= pkvm-guest/
+>  obj-$(CONFIG_SEV_GUEST)		+= sev-guest/
+> -obj-$(CONFIG_INTEL_TDX_GUEST)	+= tdx-guest/
+>  obj-$(CONFIG_INTEL_TDX_HOST)	+= tdx-host/
+>  obj-$(CONFIG_TSM) 		+= tsm-core.o
+> diff --git a/drivers/virt/coco/tdx-guest/Kconfig b/drivers/virt/coco/tdx-guest/Kconfig
+> deleted file mode 100644
+> index bfb7e6787ffc88..00000000000000
+> --- a/drivers/virt/coco/tdx-guest/Kconfig
+> +++ /dev/null
+> @@ -1,11 +0,0 @@
+> -config TDX_GUEST_DRIVER
+> -	tristate "TDX Guest driver"
+> -	depends on INTEL_TDX_GUEST
+> -	depends on ATTESTATION
+> -	help
+> -	  The driver provides userspace interface to communicate with
+> -	  the TDX module to request the TDX guest details like attestation
+> -	  report.
+> -
+> -	  To compile this driver as module, choose M here. The module will
+> -	  be called tdx-guest.
+> diff --git a/drivers/virt/coco/tdx-guest/Makefile b/drivers/virt/coco/tdx-guest/Makefile
+> deleted file mode 100644
+> index 775cb463f9c876..00000000000000
+> --- a/drivers/virt/coco/tdx-guest/Makefile
+> +++ /dev/null
+> @@ -1,2 +0,0 @@
+> -# SPDX-License-Identifier: GPL-2.0
+> -obj-$(CONFIG_TDX_GUEST_DRIVER) += tdx-guest.o
+> diff --git a/tools/testing/selftests/tdx/config b/tools/testing/selftests/tdx/config
+> index aa1edc829ab679..c5382d0cbcbad1 100644
+> --- a/tools/testing/selftests/tdx/config
+> +++ b/tools/testing/selftests/tdx/config
+> @@ -1 +1 @@
+> -CONFIG_TDX_GUEST_DRIVER=y
+> +CONFIG_ATTESTATION_INTEL_TDX_GUEST=y
 
