@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133483;
-	b=1nRE4buYbJPClurmDk96k1UiYhVtyYWyjokECzXAwvGh/VMM9RA//1ByUiy8TlEo2TMu
-	 KDsx2w8qndpGx/0YjvCfMb31tu897LSv3svG8FlUwM+tPkwXV9+hsR0adNC7lyqtyYBrg
-	 I5Qtr1PMMNWWLvFTyauDa3+o619NN2t2LaIsL1b6pI2pQ6ClO7re93er2QYkKREXnAZML
-	 vC5AX5MfKooo53VxLCs5rVn7JC7NWX3LHn24KtTmnPkkD0ustW9jWdymVL8L8JFV8OlrU
-	 cSt3E7Oksjwz3/6oJ4+o0jWtYAl/bh9QEyQMm0SQQ6sESXrv9WK9hyupNw9/yalc5PQ==
+	t=1796133528;
+	b=o3TeMK2M/27bpe/l5o4lKwfS6fLfP7o/1v+/LYMJgxEBDU1NaEB3Bkh4UvyS3AQVr2cW
+	 zNpMwZUqZjJyRI2/GtOJBqNq+wk+jRk2UCogDRCwP1wnLosd8XYPxzwb8FQoQ6dA3SRV1
+	 N5P79duWz1kdl5/Sre6IFRgVSg/HyHFIWL9FgBvyzxcIwaslK0pLv1oyfi7FYHxfDXkME
+	 M8JdqHVwsVXrZLZihRN5p+zEs/IR4peYwEO7zI/dlmuevohvqRiJk3w4BMnx6J1yMq7a3
+	 wS4pSrceAQ4YZTYp6QLBQo7uk7cbQ4tKMX5e9MiG1LCruZ7CH+9f+sa6YvxBGtf5jgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133483;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	b=lvy8JBbHpb944Koq/rHnl6YgIMFVz3FNXZmQEkcdXojVW/JdLFif94xDYRq/r6mbEERe
-	 TlkP4UpH3+skI0Zk+l+9H/23P8PxT/eNwuTJZZ64Xtw699diUuUDs8ZGOIv9HC/ZmXwEk
-	 jZuNfnb6/GB5zL8khOuAP8ont0hVTf7CDDoNpGHoEuu3mmaAPy6cqND4Rvnnpipkxzo7X
-	 jyP4T7GWqb6joGqNXRAFPCJHkS1Yn+5/APe3bvggDuOG5q+WxHeJ2EPRAKEbyC8IEzFXr
-	 Ou9fl+PAdw+uiTyMizFG6ZpuSlNMehsWICHBxlLr8R9iItDLoAKBz8fiP5arwI9cw/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133528;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=m8d78PgjbVoTYz1LKzZFJa6k92jbOSCbW34MhRm54GA=;
+	b=cnZDFPppDYUV2g/uchw5zPOFdJ3UFI5Fw5f0I5Q22GfjzjJjZFYuWfcWi+xXeXh3iBHd
+	 hE7peftaaR8zHcBCZfOijYigN6QRA2yTOsGGQfpsd6fsjic8fjniR4uvz4Fq7ESNEltVc
+	 C+M+plHeWQR8piQc7/bjSSpc0xT/PALMj1OGPvsvjHJCRmNE5ML34+D5DC/q6NbfOdYST
+	 wL1YuYV3nHEubo5MO310Mo4mKW4pgdWARS6O6GO+qLxG4cXybjhWXLQr8qI89HhZ6DYai
+	 pRaq7FjVdHMilmej65qGdMr3U/iU3IeNudDyeKbQini3+a4SWjdd+ZIB4Bl7l1bA49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=itdwLZMU;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4351606A31A;
-	Tue,  1 Dec 2026 13:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E30F606A31A
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 13:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E30F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCD31F008A0;
-	Tue,  1 Dec 2026 13:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133482;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mpsucTktj6mO8MvWP6aSCL9FAuQu1cZnYAIIGlHR5BYv/+xtP9Y6SEBbCkyGpoIlr
-	 WGEFjaMu9WJT7F8VhdchPxb8PrbBCYEcXQ0kxpfFqMwpv1t2DnvWGaaeAotzCFT+0c
-	 +JTBvfD7Cx5AKTlaN2o6kQRRWjiXMPhANc9BlQpnjkRATPUHBvHUIqkQULhSUbjwMO
-	 CBYPGZqH3tfjGrTLfiMi9wkfXKvn2VQNza6Yc0Ri5frS0SQNqHLih2RlTzqQ5IPhfX
-	 OLx3iHQzwo/CeSD2b5IbjzmwlPpkR3yjPazJWEpH1Lwnl3KDmXOuZkRIQi9ZVzHrz8
-	 EFxamiOnrZ58g==
-Message-ID: <d58cc9d7-e07f-4fef-aaa4-4faa9f5f6531@kernel.org>
-Date: Tue, 1 Dec 2026 14:57:51 +0100
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=itdwLZMU
+DKIM2-Signature:  i=1; m=1; t=1796133525;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:eoKa+bfenEJf2KZPLLB+VihKRRNF
+   MCeoNEgWmq/53BbybLPv9Xuehghxw3NI9p3dBHNaYxnMlZ3tYjF5RgOp7vBkIE3krND/3Q6qEXw
+   bnTcf4q+186/APFXzdGZ8twDUwwzNhy9PBAXlLrazi+2Cg2g4vQjlXuxQEprm4GktlxkKeK4AHp
+   Cu+u31y12FX4zE/QCK2S6AjJADV1TXZLE9G5VN2T1+iT23RawcAsasGBWGg1PwgGmVkd6OS6iuM
+   UNML7638r2TvyPfK+ftxOQOvO12yHPrJYpZqkzbTUGU39LA2ul6+V479MqhgeGmnNBA8hibcS/Q
+   zCDjZ7xnUbXgfQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   XD9Nkxsr7t8hOcwGkZ2dv4u7zCpf5eIKLYGaXk/Zzjs=:
+   ifqyzBFQPiUU/Q3Dr2EoIz/sFdG8WE4tMEFklr+JGU4=,
+  sha512:
+   d2Eqa+PEMEFvmLTA25yKqioXZKc/Apt9LJNFC88dh7uUCNNQCJ+r+/FmYPbTlmb2ds8isKPOn3mVL9w/MFaGgg==:
+   Wp8njLcPXfanSn32wZpgcFNdvXrL0qoCXsldyqF2giE8trZBeWk5SUC8g38AqKtrYNITwXtHhyASsCpRn/nLJg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1796133499; x=1796738299; i=wahrenst@gmx.net;
+	bh=m8d78PgjbVoTYz1LKzZFJa6k92jbOSCbW34MhRm54GA=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=itdwLZMUNybW0oZwpc2lBNWGypO1rCqd6WawRXNtJ7KEFWsULxjOfTK+SyrTq5mA
+	 egiUmhoEdwCKh0yD3fIlE9oXYxYdNAVx7S/1gdFzSZg4GvDYkAfuNI6svRgc08QKE
+	 IZjsmCkfwbOKQeG9hXSEUl1pQ4+JeSsIwZ4A5iylqJ35c1unqvkfbQpU5vQeeuZcj
+	 thQT2xHNkSwrwMcaDJ33bkFT4BVTXKCxURUNqN37vLRHCS/5pdOnRlcJV/u0GxZHy
+	 OOrFcjBiN53x1crNOEEKDtmIrBo/7BAbKi3bvKmegDkQV3aHtejqVSUE1OqQG9EpK
+	 tg3oZrNL/MK4BLtWRA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MDQiS-1xfZtv3Gb8-008U4n; Tue, 01
+ Dec 2026 14:58:18 +0100
+Message-ID: <bc2c3744-237c-4107-87e9-0f6c4fbd85fa@gmx.net>
+Date: Tue, 1 Dec 2026 14:58:04 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -52,107 +82,155 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Tianyi Gao <tianyi@cloudflare.com>,
- Stanislav Fomichev <sdf.kernel@gmail.com>, Jakub Kicinski <kuba@kernel.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <avTqb--WfUNBcEyN@devvm16445.scu0.facebook.com>
- <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
+Subject: Re: [PATCH v6 3/3] hwmon: add Raspberry Pi PMIC driver
+To: Sander Speetjens <sander.speetjens@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+References: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
+ <20261201-hwmon-da9091-v6-3-3e08054ea066@gmail.com>
 Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261201-hwmon-da9091-v6-3-3e08054ea066@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:dH/yr3Bzd8VLN3nR8D5hEavwaqIADv+Q3U+MoFGyFLZdgXxgmmD
+ lmXD+JwqCURBah/LSIFqofzNnpa589JpUsSHilepvNTivHxWAsxBzO3+J4yM8FbzvRhgtBK
+ EM84JXtpLdJEJMsKHYTMcMJUclf7j+UPV8wiutn77LWSPwFZAj41Iohz3oXTkiEHPZu+N5r
+ UcL/MyrVjkUulcGuvDARA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:VzMi/n+R6r4=;CiXVlVOf4D72rota/yAg91Utuqv
+ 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
+ fJ2ikcsVUNij9MnRX58rU=
 
-
-On 11/12/26 00:46, Tianyi Gao wrote:
-> 
-> On 11/11, Stanislav Fomichev wrote:
-[...]
-> 
->> and slowly creeping more features into xdp making it
->> more and more like skb.
-> 
-> I will leave this to Jesper.
-> 
-Stanislav, you made the key point yourself: an XDP prog that changes
-the packet needs a way to correct the HW offload info [3]. After a
-decap, the outer csum status no longer holds, and today BPF cannot
-flip it to NONE. The prog also cannot change a stripped VLAN tag.
-
-So this is not a new feature. It fixes what Jakub called "a known bug"
-[6]: after XDP changes the packet, the HW offload info is stale, and
-XDP has no way to tell the kernel which part it changed.
-
-And it is not another metadata area. It is part of the xdp_frame. In
-Alexei's sketch, struct xdp_rx_meta sits right after struct xdp_frame,
-in the same cache line, and flag bits in xdp->flags say which fields
-are valid. It also has the same life as the xdp_frame. The prog writes
-only the values it changed. In my proposal [7], the driver fills the
-rest after the prog has run, and only for a frame that survives XDP.
-So XDP_DROP does not touch it, and XDP_DROP performance stays the same.
-
-data_meta and this area have different owners and different readers:
-  - data_meta belongs to the BPF progs. They define the format, and
-    BPF progs (XDP, TC) or AF_XDP read it.
-  - This area belongs to the kernel. The kernel defines the format, and
-    the kernel reads it when it builds the skb.
-So they do not overlap. The kernel cannot use data_meta, because it
-does not know the format.
-
-A driver-local setter would also work, but only while the driver
-builds the skb itself, on XDP_PASS. It does not work after
-XDP_REDIRECT: the descriptor is recycled, and cpumap or veth builds
-the skb on another CPU. And it cannot support the mini-SKB direction
-[7], where the driver hands the xdp_frame to core code, and core code
-builds the skb. Core code cannot read driver-local state. A
-kernel-known area works in all three cases.
-
-On feature creep: yes, the xdp_frame grows towards a mini-SKB. But it
-only gets the fields that the skb needs from the HW offloads: hash,
-VLAN and csum, and later maybe RX timestamp and RX queue index. These
-are core skb fields, and they rarely change. So the list is short, and
-it stays short.
-
---Jesper
-
-[3] 
-https://lore.kernel.org/all/amEojEGsIGkUjIWn@devvm7509.cco0.facebook.com/
-[6] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
-[7] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
+Am 01.12.26 um 14:49 schrieb Sander Speetjens:
+> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
+> The PMIC exposes voltages, currents and temperatures exclusively
+> through the VideoCore firmware mailbox interface (property
+> 0x0003009f).
+>
+> Requires a sufficiently recent Raspberry Pi firmware that
+> implements the structured PMIC ADC property.
+>
+> The driver:
+> - is instantiated at runtime by the raspberrypi-firmware driver
+>    (same pattern as the Pi 5 RTC driver)
+> - reads all channels in a single batch mailbox call
+> - uses a short refresh-on-read cache
+> - exposes the sensors via the standard hwmon sysfs interface
+>
+> Acked-by: Guenter Roeck <linux@roeck-us.net>
+> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
