@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121363;
-	b=YQ3/fK09rKGfemnl2XrxONzL1/8ouPJbVSG1tsOcycsgV9EUW2ywMIZeESBVLNv6c3WN
-	 w5Po916Yv3NVME6YfaauFjQzNGqEwKjGBpCWRfSI+QLQSYv8RPWJj/mMwcla61C8tHvHY
-	 CnHrbFhGhRNtVbJf2u10ZnnHIVV0Rrxh2tQNZsCmeZeHcES81YYPwplPwOIzd6JpLkKlg
-	 9J34PH/a2INzn+/IuQJC4//UVCDMa6p272uiAZLBRKdo05YEDTV6YUuEdghLQPa/eRa2w
-	 djX/DCgySugZ4tcVzWAJp8rrm++vFzme2O6AKBYa8b+60imEMaulHEuu3j8IbEWCyZw==
+	t=1796122249;
+	b=aKyJs0Y2klvBVN7G5/4lCAnuYGyT9vdXBSPZo9fBqux8DC4iw324uExSiOmgTGtIKW9G
+	 k1ObxJIMBJm1xjNZ7CEGJuWFD5YZ11q4z+PnG6qiN/6u5/rIH6UhTvSEaIwt+f+3amuQw
+	 v/i7S/aKEn4H0Y1HYGoHjxE8e6yMFwC3jQo/Ly56TN9ute1+n682jvdENaBn/p6w+NTNF
+	 cBTpvp+gUp/ZNIBtxHB28Ab7Irw6z9edBktmcfjBG4Tz4aG4uNhOKaYehFUc9IESh7+Nt
+	 J9d38vEHeJU/2OSEL/vX16FtYl3L8d79/c3E+vgmSbJ7KDgVvcIEYIamCygcON2HWXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121363;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=j+am+BJBQnBXYyEWQml/AXt5YSOI6Zyq0aFOuFiFji4=;
-	b=Wf5EL+2QGy4505rsN1kV7Cn/t9Xk6k9w7F6QMnFD5jMVwztyipDJlBTzOCzY3A2dNqMy
-	 vfIRqn4MsZmvtDgy2f28JZ40liq+CQNNKrYcQkVBy1g3hStlgJH20bHlV0qzTl42O7sbP
-	 mYJBESqZ+YMAaCHEj+h24N+zFjyCg9QGOiJhoJE1UcT+PRfi96fXVEv5yaK9ekRXba/N2
-	 5n3JQiGPAeL5yFO6pc+bpUiF1FJTGxuOX7Y0KWr1zrkp049TcdpxYKw/bMvsNUdfGOMlO
-	 RJLlTtOXPxdjbuJiGkjjokcGC7YtNtLVcAOFrZbsqtvkODK7TtT1lweYpsigyPNUTMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122249;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
+	b=b1K0TPDRNIPNhIKTN+M58lPzx9aNf7+fFnp73RKlOau2MtdkWEykUyEFRwqg89YIy2g8
+	 hzQfUQFEHm3KU+YHAkPCuRLA9hjnqjbDJVw6lfCZesFgpzQn2VAPrHWtOXQ0u8nBRMNcP
+	 dRSABEr7atMZranhSjIH4E7a1haHOs/YwX35eSjlspNiIlutcokF9kVRGA7BgBgWTMR59
+	 wtP9edDxAfK1fkfBrZnIZ5wLYWnh2bHbZ5RXEY3vUtVvGC2GQ+P/8nw5u+5CvnVEXOqNi
+	 +oBheOZjBqgsot79NaD1sNPXm6XRehl/Yi9v0/JuavRxll4f1hohAlRWBpPJs+KgVLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O0IQ6oC/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78730606A325;
-	Tue,  1 Dec 2026 10:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10898606A32F;
+	Tue,  1 Dec 2026 10:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0IQ6oC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39BFB1F00893;
-	Tue,  1 Dec 2026 10:35:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB561F00898;
+	Tue,  1 Dec 2026 10:50:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121363;
-	bh=j+am+BJBQnBXYyEWQml/AXt5YSOI6Zyq0aFOuFiFji4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=O0IQ6oC/yNgx9uMX4TTxEZvHwBQ12TieF9EgwRBJJqBAp4h2nfdiCGpmOp5bpDL8s
-	 oL/wus8Rgte/lqlDFg/6ygmSBnJVy7QIUukZDEqAMAvBC3XwtEhY+L1Ro1essBYRWt
-	 wwEN9KMU1TXafc35PAd7z7++Q3H6Smwa2vTgemtZsE4uG7ajBlUPwtaHtRQff4m3OW
-	 FWZ2724uT2x/YNDT/xsFea19hgCVxeXkrixNFTQbei3E0NHDpHahne/+XBscXDaNEu
-	 TiubLSQZccbleDzzItVd+vEFnLvWAjC65tfU7px2WadoT6lRU6W6dsolbPSledgvkY
-	 xsTkV3803QsdA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: FUJITA Tomonori <tomo@flapping.org>, corbet@lwn.net, ojeda@kernel.org
-Cc: acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com,
- boqun@kernel.org, dakr@kernel.org, daniel.almeida@collabora.com,
- gary@garyguo.net, lossin@kernel.org, rdunlap@infradead.org,
- skhan@linuxfoundation.org, tamird@kernel.org, tmgross@umich.edu,
- work@onurozkan.dev, linux-doc@vger.kernel.org,
- rust-for-linux@vger.kernel.org, FUJITA Tomonori
- <fujita.tomonori@gmail.com>
-Subject: Re: [PATCH v2] docs: rust: add guidelines for Display and Debug
-In-Reply-To: <20261130234307.750295-1-tomo@flapping.org>
-References: <SPsuLLzxgxO7PaZCjQrJslthAe9jYAU5mRDRgypaT3BVUAG4QEuuGTFfiDVZT42xuKDHHNXOuT-dT0Y-_I9LFA==@protonmail.internalid>
- <20261130234307.750295-1-tomo@flapping.org>
-Date: Tue, 01 Dec 2026 11:08:41 +0100
-Message-ID: <87jylts47q.fsf@t14s.mail-host-address-is-not-set>
+	s=k20260515; t=1796122248;
+	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ADap3rgZaHN1KH+EB/nSW/MMLPUGwWyP0RqAvmEMGjOmnmBCFExjZBXu7PDbhqhJE
+	 T7vnABVyVf8pvt5loeAbgxdE4QZ0Wrdz+2QkDKE4JjUXuhvjr6kMrNV3vdc0H4yrFu
+	 yjpy4oSQuF56XwjK5am5ZO1HVywwp4qvMt9rwpdOqw0fPiaesmyfj52r0cVNsXpXgz
+	 k8vliDXO2rkksbLa5yKapio3IGyvmYZRh7+VED3AW4B1dVV9dAjdZhUOK8lxNbOoki
+	 vTblVjT0bRV28x+ED4FHr2B2KkVc0SIg0VkEyaYkAaQccGs7kpDKuA3826VH/+EOtx
+	 upHAwH2ehWjrQ==
+Date: Tue, 1 Dec 2026 10:50:37 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
+	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
+	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org, 
+	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
+ container's mapping
+Message-ID: <aw6mQyI1XWAuPHG_@gremlin>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,27 +69,16 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
 
-"FUJITA Tomonori" <tomo@flapping.org> writes:
+Jan - can I leave this patch with you to figure out and either take through your
+tree or if you feel an alternative solution is better to handle yourself?
 
-> From: FUJITA Tomonori <fujita.tomonori@gmail.com>
->
-> The kernel crate has no written rule about when a type should implement
-> Display and when it should implement only Debug. This came up in the
-> review of a patch that adds Display for Delta.
->
-> Add a section that follows the usual Rust convention, with one kernel
-> specific point about types that correspond to C types. Also say that
-> the output of Debug may change, and that a type should provide a
-> method when a stable output is needed.
->
-> Link: https://lore.kernel.org/rust-for-linux/87se19qgeu.fsf@t14s.mail-host-address-is-not-set/
-> Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+We can take the remaining 3/4 in mm.
 
-Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
+Thanks!
 
-Best regards,
-Andreas Hindborg
-
-
+--
+Cheers, Lorenzo
