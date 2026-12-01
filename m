@@ -1,69 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138265;
-	b=kNG8FXSryNUhDrpOC6kVxZhn81E0EqJ6I6oVATsxlko3KBFOrnW/vETUkSTjWPvKmz0S
-	 ozaSRlHTalP6UGeJQ4S29lDKiX8y+ZEP3h2raY1T/p4XO2yfIIJASiDVW5+Pw6ELydDKO
-	 2B1aOHQUpQ+oSN8KAVbLO6o8MuFDbuid1BMSYuOQDcCE+26hmzJPn4M4Uz7Y0f6c1o6dR
-	 i59pxCvuVodRXGbVIYt27d7pFhY4YtKAjBQIQ5EUsoOrsJIY0UKGlFLgXxmDZg/5nAkvl
-	 tLJkkdXpCIKV8mmwdd4f4SyP0i/7TZOxnwF4d9nsiABzmOGAFSiU5zTGTSpfMRAHQlQ==
+	t=1796138414;
+	b=oZetQFLSILKmCDlI8k9DItLEMaoXfRBux4q8TV3b/5gdLX1zgLiPEG7ZcH9EMHgR5vXT
+	 OiwHhY3FG201nktn8mr932Qqxhj91HYHWHc1zHyHlAb13oZxvPotK6V8NpcrhxvkfJRDD
+	 ZoBIgEM/mzuFeFLwZnl6zvQ6z5ojArFLR2YZKnEXI3XHfTtnPKumHw+x723aq4BIdCDBi
+	 QiwzaWoeFJ2k68M+MDF8uE8La6vJgKWrGU5zM+yn1iiRvnIvs5zjQG2jvS4bdDrqGSB7G
+	 WWXuGqIo04Fp/S7WydBpKEy4kSDWcKoLzoqI7vnWAa/Rdid4PoGYo2z1J+nCyGYPo+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138265;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding;
-	bh=ZdFlGDxApN0liUNs5DvJ+qXP9tud51+KhWy7uRa83JY=;
-	b=LxBrqmVg9yKQ9MyYUV4vBJmT+yi+1w3GLFO1T4pU8iiJ6k+nSjlNZhBcsq7ZahQIr5aa
-	 O2xXP2/d7Lae13qY8/7D74yxn9BhBaJ9dS3eQi4qPzJp6T1N5cj/DIW7DNaQlnXTG77R7
-	 TvCmks9MNS3NK8x0Ncjefqo8q00Fjh8NZSbRFrt3KFTSTtb/qRVUqOnVlan9aWN0TZ4Nr
-	 fgdmi5hRZQWuDxTQiQpeVikl/xQd92lRTXvjWUbQEdXdolJiH8ZXCb0BU5D/xFjugCcAy
-	 q4UmkuaYx8XHjaBrFj7mzMXS4lHhI7Rba8SrmrOkm88hzO9ItvHVFBEDIfiv6tUGQ4Q==
+	bh=rEXrq6msW196zvMirb+n60+9HDPkczBvX/vtNOyWnCk=;
+	b=S96+u/KVjgq35CDsV8oFwAvfyiqhe0x0YeN/pzWHD3dIegkxyWPUern4dUfx+IuoMeW8
+	 1BJbmTbDe5WCuKXjm8MS92AxmEHoW7G4VyE37fkSkyUGqJL1fy06QWd2MIcyekRhqvNiI
+	 bhzS5hMtRCMl9IFfQqx24DnnCR7zzmJfhYGciNAS/VFgdXl6eoElygfdADrRhB4Sef/cL
+	 qUzsR+klCsooIcguGigfymwDrT/qdOfC95/ZcU5MNiafAQPYZqufu79n0v79DdymF+18l
+	 ANgcHgqlkPH7/WjG1RnVL1AaueQkKCknc91ybdZqVkmEjXejIISN5rh2o1gd4MNhgUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="fZwf/Uoe";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoVmXzyD;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154F3606A329;
-	Tue,  1 Dec 2026 15:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154F3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214E7606A320
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 15:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214E7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZwf/Uoe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qoVmXzyD
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7099402f8f.3
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 07:20:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796138264; x=1827674264;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ZdFlGDxApN0liUNs5DvJ+qXP9tud51+KhWy7uRa83JY=;
-  b=fZwf/UoehILRpAZvPh2c4SLH1RQQ+UcC7rAoKbgfZCOA499HAMUuFPi9
-   mBEK6u1UczC81ZSmeR3KcaFd6ifBeo8Ne5jOHcWAAb4NjVsXFk8CYuVzQ
-   Wwkd7mxXqVfCFg3+nLn79R4y2mWXDbA1BwXG0nwMiJId4naz1IDmII2ZY
-   abYsts2gkFKuFcyzr9e0WUuQlTCu03VtHrbR4bPApHorrvSLVhSRUIEhy
-   AbZjW2u+N+qkOt7tv2Izbn1KYzEnLk8f0sbt0PQbzrZJFVDowDMwJ/XLY
-   JFrsRfg26De0tiL111Gnj4Ryt5V/2ZSF/4jcXh6f5ArCoQx3mLwAYGNTU
-   w==;
-X-CSE-ConnectionGUID: vQc9JiIESqul+2/AZhhWMA==
-X-CSE-MsgGUID: Tf6U1KSNTWa9F9peFk4G3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4924356"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4924356"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:16:51 -0800
-X-CSE-ConnectionGUID: hzDyYv0mSf2UVhNfP1KMng==
-X-CSE-MsgGUID: jGyTf23CReC0DfzjTaSdvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13048305"
-Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.111.28]) ([10.125.111.28])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:16:49 -0800
-Message-ID: <f38d7a0c-0d74-47c8-bdd3-cf5d86030f2e@intel.com>
-Date: Tue, 1 Dec 2026 07:16:48 -0800
+        d=gmail.com; s=20260707; t=1796138411; x=1796743211; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rEXrq6msW196zvMirb+n60+9HDPkczBvX/vtNOyWnCk=;
+        b=qoVmXzyDv6VgcMkMPFpYI1iFO3ePhcy/fKh2g6fnIlKU9Iz5vUguX6d1+KLsvAR5r9
+         0qlGvm1k27a/gPZunPvskkYQg2tVR5ji6xAKcxyQfGrzlcoROdW06jgdpK+AaDnzpi4S
+         9wD5GZqNQ+tmI8pz/ayKYMskLtRcdSDZx0t/Y+/dvhP/DMqkbg68Qw3eJiC89Z6T24Mt
+         xXWoGbwWXl/Lqts5E9FatcuwCAfG2u+bm206qbxtvaU2YANC7C1wFoDud2R1faGJJqS9
+         8vvbrTJM6RSuKXZspMjd7l4IooI6H/Gk0/pjknFbk+hcMZp8A7/diPGX09sODE11xbpF
+         BRNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138411; x=1796743211;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rEXrq6msW196zvMirb+n60+9HDPkczBvX/vtNOyWnCk=;
+        b=HUE2pLQzIEFcYllVE+AIWY+yhkTnvdtu7r1DFEgAUWJo0ZVvGfGYFT09/rZnJhgBaG
+         t/1+l1ryDYVFq6PdRz1H8O8sQT1ssxMyo/yc/HAniVpnW6e7IZ/8veXg0Co/RV75yuy/
+         530ewTH5DBfUHXfqFuLDd3vxjy2Pr0Q09zt+zf1HEH0Y6JX6BPyVmLOFe4nIfrqJZKZf
+         UOzUlQJWR6uxnt6hN8osHsbg7szTcNXTwpzli2Qicq2x5h9lJHVFnBjrfSVC6QHev9ZP
+         kSjS49te5EZSgs1sc6dSWYDkVvG1M4QCkYoT39iQP60bwtg7Kvux99rRAlV/kQU2w4C5
+         pifg==
+X-Forwarded-Encrypted: i=1; AL+hErH8Hz5rYbaUXqxmfnK9Q6AoMGqIFfzBCqxNWDYyBIei/LhYFyqcY9qxW0ie/v0YAvx97LigSb1cWxM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tp5oiijPbyVA5Kn90CT4DujzQ6tMs1gUHVtfpSq5f1FGKpc06
+	Shqf/5Ws+hP2sCXiDcJn1wZGIfd5Kbn/8WFGbvh/vUyvkBXuWo/NFfLz
+X-Gm-Gg: AZFdTZeIN+TsqqGhjHzxPn6ygeB89FtUd7sTWvruuvp0ScRbaulAFbC12/vY4X67387
+	JaNfZrd14EvFQMqtvFkFfjDduRzEqqfckAqXiH2ATgQxtm/1l8tBLv9HBP/E6vxIq0B8NOljD00
+	ea+KGXxln5EVUxVRz0+jEu9Fx1O+AE6n+yPGxDayF1FlmCjeMVTR2E4f0b0M486QMYELqdq8669
+	u+zB6W7sadbwVdjaMQRaVFaLoqKHLf5BR0k7yy1O/14T+wgBCUbmhGWbOEaI8pdPv0Sb9qEXZv2
+	Yz9F5xTwIp0SpuUKRd2X3TdxUiH6K3iMy/sy9VjCnR1w8w6lligm6XJMoGqbRx6Hi8ktnEfhr0R
+	va4YJ6Rk1nxmuUgqBiI6Jkse4IW3mVnbIQWQZJ62i+pP5mo/ktZPMkqk8YF1Fo2ILjENDHSZ38F
+	Mc4PzXf3ARKSJN9yu612eFxNT/f9LySYyLwG+Ji1rdohup2taeXO2/kZ0CgNJ5N0Wx+/2l1w+dO
+	+ICkubCtJ4NISWs7qvbEvQboE5j4jeUi2bE2P9bOh7gVOxyyrWTa2/+i9CYvL3KlAqY2TFtCnns
+	JYIx/d938H6FQi94jWS7EaoF24c4Zts=
+X-Received: by 2002:a05:600c:5303:b0:4ba:495c:2f5d with SMTP id 5b1f17b1804b1-4bb8880767amr681796765e9.9.1796138411183;
+        Tue, 01 Dec 2026 07:20:11 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm70217302f8f.49.2026.12.01.07.20.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:20:10 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	jose.exposito89@gmail.com,
+	Jonathan Corbet <corbet@lwn.net>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Lucas De Marchi <demarchi@kernel.org>,
+	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	sebastian.wick@redhat.com,
+	victoria@system76.com,
+	thomas.petazzoni@bootlin.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH v7 19/43] drm/vkms: Introduce config for plane rotation
+Date: Tue,  1 Dec 2026 16:19:58 +0100
+Message-ID: <aw7lkngdWehz4NzB@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126-vkms-all-config-v7-19-21194cda2468@bootlin.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-19-21194cda2468@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,77 +126,298 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-To: Mike Rapoport <rppt@kernel.org>, Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
- linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
- Dapeng Mi <dapeng1.mi@linux.intel.com>, Marco Elver <elver@google.com>,
- "H . Peter Anvin" <hpa@zytor.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-efi@vger.kernel.org,
- Pankaj.gupta.linux@gmail.com, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Karl Mehltretter <kmehltretter@gmail.com>
-References: <20261125120301.223907-1-pankaj.gupta@amd.com>
- <aw6cebqic5fw57Uv@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <aw6cebqic5fw57Uv@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 02:07, Mike Rapoport wrote:
->> +			[X86] Not supported in confidential guests (SEV-SNP,
->> +			TDX) that use unaccepted memory. The unaccepted memory
-> Pardon my ignorance, are there confidential guests that don't use
-> unaccepted memory?
+On Thu, Nov 26, 2026 at 12:29:02PM +0100, Louis Chauvet wrote:
+> VKMS driver supports all the rotation on planes, but for testing it can be
+> useful to only advertise few of them. This new configuration interface
+> will allow configuring the rotation per planes.
+> 
+> Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+> ---
+>  drivers/gpu/drm/vkms/tests/vkms_config_test.c | 53 ++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.c            | 46 +++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.h            | 59 +++++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_plane.c             |  5 ++-
+>  4 files changed, 161 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> index 1e4ea1863420..dcb29ed8ac4a 100644
+> --- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> +++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> @@ -1,5 +1,6 @@
+>  // SPDX-License-Identifier: GPL-2.0+
+>  
+> +#include <drm/drm_mode.h>
+>  #include <kunit/test.h>
+>  
+>  #include "../vkms_config.h"
+> @@ -185,6 +186,12 @@ static void vkms_config_test_default_config(struct kunit *test)
+>  			n_possible_crtcs++;
+>  		}
+>  		KUNIT_EXPECT_EQ(test, n_possible_crtcs, 1);
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_supported_rotations(plane_cfg),
+> +				DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK);
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_default_rotation(plane_cfg),
+> +				DRM_MODE_ROTATE_0);
+>  	}
+>  
+>  	/* Encoders */
+> @@ -481,6 +488,51 @@ static void vkms_config_test_valid_plane_type(struct kunit *test)
+>  	vkms_config_destroy(config);
+>  }
+>  
+> +static void vkms_config_test_valid_plane_rotations(struct kunit *test)
+> +{
+> +	struct vkms_config *config;
+> +	struct vkms_config_plane *plane_cfg;
+> +
+> +	config = vkms_config_default_create(false, false, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +
+> +	plane_cfg = get_first_plane(config);
+> +
+> +	/* Valid, no rotation, no reflection */
+> +	vkms_config_plane_set_supported_rotations(plane_cfg, DRM_MODE_ROTATE_0);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_0);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_rotation(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, default rotation is not supported */
+> +	vkms_config_plane_set_supported_rotations(plane_cfg, DRM_MODE_ROTATE_0);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_90);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_rotation(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, supported rotations must contain at least one base rotation angle */
+> +	vkms_config_plane_set_supported_rotations(plane_cfg, DRM_MODE_REFLECT_MASK);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_REFLECT_X | DRM_MODE_ROTATE_0);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_rotation(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, default rotation must contain exactly one base rotation angle */
+> +	vkms_config_plane_set_supported_rotations(plane_cfg,
+> +						  DRM_MODE_REFLECT_MASK | DRM_MODE_ROTATE_0);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_REFLECT_X);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_rotation(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, multiple rotation bits in default_rotation */
+> +	vkms_config_plane_set_supported_rotations(plane_cfg,
+> +						  DRM_MODE_REFLECT_MASK | DRM_MODE_ROTATE_MASK);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_rotation(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	vkms_config_destroy(config);
+> +}
+> +
+>  static void vkms_config_test_valid_plane_possible_crtcs(struct kunit *test)
+>  {
+>  	struct vkms_config *config;
+> @@ -1003,6 +1055,7 @@ static struct kunit_case vkms_config_test_cases[] = {
+>  	KUNIT_CASE(vkms_config_test_get_connectors),
+>  	KUNIT_CASE(vkms_config_test_invalid_plane_number),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_type),
+> +	KUNIT_CASE(vkms_config_test_valid_plane_rotations),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_possible_crtcs),
+>  	KUNIT_CASE(vkms_config_test_invalid_crtc_number),
+>  	KUNIT_CASE(vkms_config_test_invalid_encoder_number),
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+> index 56ab9ea6e141..d4f15f1c53b0 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.c
+> +++ b/drivers/gpu/drm/vkms/vkms_config.c
+> @@ -2,8 +2,11 @@
+>  
+>  #include <linux/slab.h>
+>  #include <linux/string_choices.h>
+> +#include <linux/log2.h>
+>  
+> +#include <drm/drm_blend.h>
+>  #include <drm/drm_connector.h>
+> +#include <drm/drm_mode.h>
+>  #include <drm/drm_print.h>
+>  #include <drm/drm_debugfs.h>
+>  #include <kunit/visibility.h>
+> @@ -176,6 +179,35 @@ static bool valid_plane_number(const struct vkms_config *config)
+>  	return true;
+>  }
+>  
+> +VISIBLE_IF_KUNIT
+> +bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+> +				      const struct vkms_config_plane *plane_cfg)
+> +{
+> +	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+> +
+> +	if ((vkms_config_plane_get_supported_rotations(plane_cfg) &
+> +	     DRM_MODE_ROTATE_MASK) == 0) {
+> +		drm_info(dev, "Configured supported rotations must contain at least one base rotation angle\n");
+> +		return false;
+> +	}
+> +
+> +	if (!is_power_of_2(vkms_config_plane_get_default_rotation(plane_cfg) &
+> +			   DRM_MODE_ROTATE_MASK)) {
+> +		drm_info(dev, "Configured default rotation must contain exactly one base rotation angle\n");
+> +		return false;
+> +	}
+> +
+> +	if ((vkms_config_plane_get_default_rotation(plane_cfg) &
+> +	     vkms_config_plane_get_supported_rotations(plane_cfg)) !=
+> +	    vkms_config_plane_get_default_rotation(plane_cfg)) {
+> +		drm_info(dev, "Configured default rotation is not supported by the plane\n");
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_rotation);
+> +
+>  static bool valid_planes_for_crtc(const struct vkms_config *config,
+>  				  struct vkms_config_crtc *crtc_cfg)
+>  {
+> @@ -333,6 +365,12 @@ static bool valid_connector_possible_encoders(const struct vkms_config *config)
+>  bool vkms_config_is_valid(const struct vkms_config *config)
+>  {
+>  	struct vkms_config_crtc *crtc_cfg;
+> +	struct vkms_config_plane *plane_cfg;
+> +
+> +	vkms_config_for_each_plane(config, plane_cfg) {
+> +		if (!vkms_config_valid_plane_rotation(config, plane_cfg))
+> +			return false;
+> +	}
+>  
+>  	if (!valid_plane_number(config))
+>  		return false;
+> @@ -394,6 +432,10 @@ static int vkms_config_show(struct seq_file *m, void *data)
+>  			seq_printf(m, "\tname=%s\n",
+>  				   vkms_config_plane_get_name(plane_cfg) ?
+>  				   vkms_config_plane_get_name(plane_cfg) : "(null)");
+> +			seq_printf(m, "\tsupported rotations=" DRM_ROTATION_FMT "\n",
+> +				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_supported_rotations(plane_cfg)));
+> +			seq_printf(m, "\tdefault rotation=" DRM_ROTATION_FMT "\n",
+> +				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_default_rotation(plane_cfg)));
+>  		}
+>  
+>  		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
+> @@ -444,6 +486,10 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
+>  	if (ret)
+>  		goto cleanup_plane_cfg;
+>  
+> +	vkms_config_plane_set_supported_rotations(plane_cfg,
+> +						  DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK);
+> +	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_0);
+> +
+>  	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+>  
+>  	list_add_tail_rcu(&plane_cfg->link, &config->planes);
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+> index e428946cb70e..8587a4a28b19 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.h
+> +++ b/drivers/gpu/drm/vkms/vkms_config.h
+> @@ -54,6 +54,8 @@ struct vkms_config {
+>   * @type: Type of the plane. The creator of configuration needs to ensures that
+>   *        at least one primary plane is present.
+>   * @possible_crtcs: Array of CRTCs that can be used with this plane
+> + * @default_rotation: Default rotation that should be used by this plane
+> + * @supported_rotation: Rotation that this plane will support
+>   * @plane: Internal usage. This pointer should never be considered as valid.
+>   *         It can be used to store a temporary reference to a VKMS plane during
+>   *         device creation. This pointer is not managed by the configuration and
+> @@ -66,6 +68,8 @@ struct vkms_config_plane {
+>  
+>  	const char *name;
+>  	enum drm_plane_type type;
+> +	unsigned int default_rotation;
+> +	unsigned int supported_rotations;
+>  	struct xarray possible_crtcs;
+>  	bool default_pipeline;
+>  
+> @@ -370,6 +374,61 @@ vkms_config_plane_set_default_pipeline(struct vkms_config_plane *plane_cfg,
+>  	plane_cfg->default_pipeline = default_pipeline;
+>  }
+>  
+> +/**
+> + * vkms_config_plane_get_default_rotation() - Get the default rotation for a plane
+> + * @plane_cfg: Plane to get the default rotation from
+> + *
+> + * Returns:
+> + * The default rotation for the plane.
+> + */
+> +static inline unsigned int
+> +vkms_config_plane_get_default_rotation(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->default_rotation;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_default_rotation() - Set the default rotation for a plane
+> + * @plane_cfg: Plane to set the default rotation to
+> + * @default_rotation: New default rotation for the plane
+> + */
+> +static inline void
+> +vkms_config_plane_set_default_rotation(struct vkms_config_plane *plane_cfg,
+> +				       unsigned int default_rotation)
+> +{
+> +	plane_cfg->default_rotation = default_rotation;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_get_supported_rotations() - Get the supported rotations for a plane
+> + * @plane_cfg: Plane to get the supported rotations from
+> + *
+> + * Returns:
+> + * The supported rotations for the plane.
+> + */
+> +static inline unsigned int
+> +vkms_config_plane_get_supported_rotations(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->supported_rotations;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_supported_rotations() - Set the supported rotations for a plane
+> + * @plane_cfg: Plane to set the supported rotations to
+> + * @supported_rotations: New supported rotations for the plane
+> + */
+> +static inline void
+> +vkms_config_plane_set_supported_rotations(struct vkms_config_plane *plane_cfg,
+> +					  unsigned int supported_rotations)
+> +{
+> +	plane_cfg->supported_rotations = supported_rotations;
+> +}
+> +
+> +#if IS_ENABLED(CONFIG_KUNIT)
+> +bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+> +				      const struct vkms_config_plane *plane_cfg);
+> +#endif
+> +
+>  /**
+>   * vkms_config_plane_set_name() - Set the plane name
+>   * @plane_cfg: Plane to set the name to
+> diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
+> index 35aabec85b33..9545bbd1744f 100644
+> --- a/drivers/gpu/drm/vkms/vkms_plane.c
+> +++ b/drivers/gpu/drm/vkms/vkms_plane.c
+> @@ -277,8 +277,9 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
+>  
+>  	drm_plane_helper_add(&plane->base, &vkms_plane_helper_funcs);
+>  
+> -	drm_plane_create_rotation_property(&plane->base, DRM_MODE_ROTATE_0,
+> -					   DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK);
+> +	drm_plane_create_rotation_property(&plane->base,
+> +					   vkms_config_plane_get_default_rotation(plane_cfg),
+> +					   vkms_config_plane_get_supported_rotations(plane_cfg));
+>  
+>  	drm_plane_create_color_properties(&plane->base,
+>  					  BIT(DRM_COLOR_YCBCR_BT601) |
+> 
+> -- 
+> 2.56.0
+> 
 
-It's a policy decision, at least on TDX.
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
