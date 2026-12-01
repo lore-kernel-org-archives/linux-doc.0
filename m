@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156411;
-	b=09odI3tJ+RhlBDQDNU9nsMArUiBAv5zQXA/kTASYp8lMvU4qjlX0jq3Qrjk44y4fu9Eb
-	 ilHUzsQyxC+CNV9f8l3HLq+wlmSGi3AWFzBD5k1M0vQGktq2cpTZf9uw258awhdLH6iX5
-	 NQXNgidceAJEelqGcBY523JBuIdXZCpCgYtVGL8Fhg1chlG3E8VGhmDtyuU4WevgJIBx9
-	 FuZM+GNoTvVjWdVaMsg5Z/R+MPWcNl6p1yObolNsCZh4U5W4G3x4gMQ6+TLEwKjjOJRDx
-	 hDatGy0KCCrtTU0Cs2IcS6rpPW6FE9HqFNG6S2SNosKQJxZBzS1ymdzEYR90wFtWJog==
+	t=1796156540;
+	b=kqZyW2q1cdPYYN51moelL8tLN9X2L+5t8ptVwWSStsicA9iSNc8v79GHOiLEzDaT1mvK
+	 fuhrzgs2YcbqPy7GM6LDZb1xCvpZ/2Ii/0BJtzVmUUUn9bn5p8gl4TFbmByX8FPJTuNvQ
+	 Ehez6hEChaBcwhRTkkwfWgMN78tg3X9lO/OkNYGskr9PNYpd15yc2gYv095oAFBExlXqD
+	 IeK0GM3KpS4llmBXkhL1db7zqaFyODPuw33iFJ9MnLToqf2CvFHyIlnxAY81eUbsWHbte
+	 aiie+yjlyZMzM/Skyx4mn5VmvVFcdUkkEB9iE3z0agYN4uiTj5bz9vu8gASCxnzeX3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156411;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	b=Sn6BRXAPxIrj6vieLEVQuMO4IoACtkVzUbby5k758FMvr0AhxeGvS1k9L85vB7mDmR5G
-	 XCj540DOOO7BmABL4esFx0x/7QRZBDCqulKBXqE8w6ca/+scqFhR4h2hJo4fhWYSEziRy
-	 6MjgPhwnv8LueK2ffSCkSNfeghNWMFSz90o7VBd9QAOIbFcCxnK/wuUuJrCtXiP/indDd
-	 IbtgrkUIk/JGsi1ok6wemuRvPLqRZSR/lqwoHfEZsc5ZnNQg4I/mV7oqS/+wTt64xxX1z
-	 XGE7YvtkqHS49cAO+O9HIsnS0OU2UBhcbnDafxbhF+f3Krj1KK0Iqfy0KdQzcjOtC3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FYA+yTHJbaxA+67SYUEu6ZSgJRQxoXqhndKddvRvfqI=;
+	b=MomE+p1LCCBZB3jMhH3z+ylSSXagszCy9L4N3T5TmhJb1oD7pc96JTHMAmK8inlNGOcp
+	 RJTipvUJnEqPaXPvxZw9jdnfr+dX8QjELjS5sBnlk+8gUd4rxu37SElJHroHcOxHw2E6z
+	 aLesJzf8vjPDTE217c6dNPIjrGbEQfywhl6Im3V2kqXeeIwjZTanpgIA0AXduVdoczBjv
+	 WLg9y39XvgQkMHGE1NZ0+IutPVn8fmT77drcjlHYIOKZ7fHYvXXXleq50bwDZ6NhfUVLW
+	 UPzjc7W/T/HpG2sJ0s0tpEbFeTAqD2rfY6hxfJlU1Ucfp5hccPyKClXeTOk6Rf+1/rA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4OtSaJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F07606A6A9;
-	Tue,  1 Dec 2026 20:20:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4OtSaJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156411;
-	b=pFVvN1Cb5sbBEZeuBlhFpVVLeKz2fKr0EEq7YpZSiowmmvX3qLrqoRUGwL1NAncVONQT
-	 oFmycWApS4l5C9Wo+FCzeKPjcXhGEB2FkROS6Kn7IrMLD8rptf2zVh1kl4MHlz7W1beLW
-	 SJGjGAIMLoEMSVxNx/SgtBzAxZCbaUzGF5yLY9HDwwSbeM8YAkfDo3MahafgOnNTImFbU
-	 9xpyQJL4UBcx7EzSZEIkCM7wNYVhrSeRs5wcx78kI2QRM6eW0paauYZKoe1TXOd1xG5WU
-	 QZaMJav8V8v3Huk60Yjr0paHzS+epx3RYuiKT+OPmwmvkhsQNpPNk57K68raHV0M5KA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	b=UwPRamYsj0ftJJKTJxMYOR9dSQBVIp8GXkhekF8Pvzob0PRnnjmYg8SPHKjNFaEQ6Bvr
-	 x3jJ1rGW5d5gwNp14pYohiXeeVLOJ0R1c/e9p+sWIQJv/8uNa9inxxNuRbXt7Vo8m4/Fp
-	 cAuMD/Eyv2FJN0rbSL/2RN1I0ueJsfn8MIdQ3EEsedf3RGDjK/rN1GTwfY3fjlrutpyG+
-	 Aq1qq8we2IAIMktAvOjHDX7IhXL3meidCIlc5RtO4zgMLayZEAWX/Ne56p6ZvQpVmgQhy
-	 8v6Ie8SRDayQ6/UI8OYBd8TQh1wca+A96c86LHj7y2hWzT4o9AZxm5za492t2xLaLUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=feHDS44A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F81C1F00A27;
-	Tue,  1 Dec 2026 20:19:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156411;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CB4OtSaJgOIFPbOH/kDEmrixmrNGLV7LyIV0avN9aX7CJxy6cJmQqrEt7Jornmd3v
-	 EnM7SiNMeNuCx4VU/Hh6JfaYBhE0Hmq5YLjsQVtfqJVHkw3e7lZktvYNT008bVb3YP
-	 FoxcO/i2jMv7LIBMpbfNwCxu3PlgD44Zdi6p4xjJR2adf/P8XnCrXt1mH69MpfcLOu
-	 so1h/MAwrP99Vi0en9UnCZBOjRWyU9MXuTBeHDpIsza0SszvonItgA8oNNNWQCDZy7
-	 wVtYimHf1kit/o1vflAry7eGJg35wFiKtfJ2T2ErALkwhd5lvzM6bgR2FCf9g7HDpb
-	 Bn+bWgCeCEwEA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 41BF64F0DD;
-	Tue,  1 Dec 2026 20:19:23 +0000 (UTC)
-From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 02 Dec 2026 04:18:59 +0800
-Subject: [PATCH v7 19/19] mm/mglru: make folio_inc_lru_refs lruvec lockless
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AB5606A327
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 20:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AB5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=feHDS44A
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso8222051a12.2
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 12:22:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796156538; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h17G8VpoHgMl8QaYcj3kldtf8YA7Q5uDp6XJiY+c6Sd8hzLAU2Kwb4TiVAGV2y/dqu
+         DiZYsc0IBvM5dfvzPU6YJ7USsvrpBhz4RjIG9xstu17Qrsr0qJyBkfkIHaxplxSZ3Q58
+         JTyx5hpfkyicm/4qtuSDfQ/bFR7pV4wmdylQJt72zrxWZsOi21mhEUreAs6BSHIXGpO8
+         HlKEQsAEC1bQ+zI4BUAAE4iKWwQVvCVpUcsr+Xeb70aO2sEJdux/Xxn1TvS/ZvWNWVv1
+         sCuIgLIYiQXvMLEmopiJaOJ+5f+PlY1jBK58Ea3VyvJxF86uAXFr6lPORafp2NIbiEjs
+         mQjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FYA+yTHJbaxA+67SYUEu6ZSgJRQxoXqhndKddvRvfqI=;
+        fh=wlIWKhBSFvKd02jtX1KbiLONV4HoTCAQKSjK1kC7Dhw=;
+        b=aO9bfgxM7EzQquCIuSnUr2qhHBLy6K+USzCfGR0wQit5Ycaf5nV5+ZTBEB2lGRPhdI
+         95Esodvfo0qTkvRSo2pn9R0yVssFzAO+mAvktST40U6cR32NUrW+LIONS4zNY0o8YDk8
+         UZrc154+HwVIHHnFaXUyTlFrcNBX4sivBNkNXMITkkH7tmMQMmuX7Hvjhno6+pia5FcM
+         glXtuTRmyCfWvP4OyL2BNr+TEb15rU3YhKyE9wRXq/F12jqwRL5YPtt7gSnSYGaWFtd5
+         YOy5L7k3iae0gydK47YohK2bSotXHNXNT1QiCqCoZDK5N6fbhFBjxvoUQQqP516zn2ay
+         S2mA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796156538; x=1796761338; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FYA+yTHJbaxA+67SYUEu6ZSgJRQxoXqhndKddvRvfqI=;
+        b=feHDS44AVqM+7+7glFDNRYVkJZJEpQ73h974LPrnr8enG9HGjhV/x07yKGnPuEseJn
+         e649jAeQUK76JSzbVe3PWOIEELOBA/PO3PFyKL1/YIMQszFojiZiR/AOBFE5pHe1y+ti
+         rViCdYRdfaDFgFGK2wnZ1VoG7SsY4Cyto8IltsmChh56nwaH3flQ4N2D5xbLDcRPDMxw
+         67POoQVFdq1AeCLGb/+os/KCK9Ebh+gw+TlGPKBduWISsvb2Nn+VlR2YrOgejkxSSYow
+         xdWAs6IGbc9m79h4R37r3V/rqmqQhp043LkLleT4DJDrLe2oXsgUTPsG/M7KBX5/+QCr
+         3dgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796156538; x=1796761338;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FYA+yTHJbaxA+67SYUEu6ZSgJRQxoXqhndKddvRvfqI=;
+        b=RHeVbAPNaSKVzxZj76JOZDWN6vd7SEcBOuO90qGo0H/Et9dgu8gJNzoNMtHbrh0aTn
+         74bl8BZnppIm6OXreYMkOvCDSuTwFc9ozDKnooCNmB5N6XZeZVm5aeeGAjoFz+TOlkRt
+         RrMf+tFnDxHZAApQ7ZgVxvVZsjH07XIE8t87mb283aA1almUtXA+u6/ygZK9xVgPrf3Q
+         HENcHmiLXdtBWgiqrTJd6KdPtO8B2yHxM1+Y0lLkmOjK+tyXi9kKlcUDvZT+vtF4u6Ku
+         9dTrogNIiCzCAuqzrLTQl4b3T+MyknLiVbHX5RsVvi2LiKTvHKe9BQvia3qBrzclQTDa
+         HGRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDolPKjGMxxB01kXt9cnxAI/xvrQuXSBmi7548OypGWYWoGMP6uJbKXlM+EpxSsGLWcwRbvsGhffo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bUmfDLdp9mcNB+4uoOvW7vr/CzOecj4reH4XTMbOq1KLqU4Uq
+	9dw5XWBDV6XI5mUgDl3YsICb8FtTti/MTdoUH6rnQ8rdKmyvMGEc7MHYfW5j3rDmEefT4DsnKos
+	V9vqEIRAzoAMRxJcKlYZRsXEgO5t32g0=
+X-Gm-Gg: AZFdTZcX/rFbxtiKX1RqT0iAzHOSYD/r3bacuFIgYjoJOR9JkUt7xRtillgTINsu4EY
+	Ri6rPAh5zbfwTrelkvv+xZpbN57/bU3+wTdXx19MXv/6XEj3xbYzOkmlFCPWAYeuo/BhIf3B1cD
+	isgt+u8UzDeweYxKp1WcGwhwx1FEVGwOdrcnDGNU2rxPh6614pVoO/0n3uGuEKXusCJYASDLTa0
+	pM3Epg9NT+nFi2Ct8B2I2npwPn777MTN/QMekd6UtEUED1qc0l7AebWvVVGSYjoeBlnY9yvkbyM
+	B877n8npwK9lcNhv9QU9wxrMSWzBpDmdp6RBn9gYkBR97yccc6qPpCefzsUwLPD8llM2JL3DZzH
+	tfnOazgytlNvq3HuX4j/IrncK7SGftjhpkIgyuVkeaC+VEsl3CsHia7gCAhpQgIe96STXgw==
+X-Received: by 2002:a05:6402:13cb:b0:6b5:709e:2196 with SMTP id
+ 4fb4d7f45d1cf-6ba37ec43e9mr26435670a12.40.1796156538030; Tue, 01 Dec 2026
+ 12:22:18 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,271 +104,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mglru-fg-v7-19-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-To: linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
- Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
- Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
- SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
- Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
- Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
- Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
- Ehab Ababneh <ehab.ababneh@intel.com>, 
- Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
- Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
- Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
- Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- damon@lists.linux.dev, linux-doc@vger.kernel.org, 
- Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=8610;
- i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=b/QvqZypvynVT0XN1J3fdQvKBNNLuXzq6IDd/Ink69c=;
- b=pq724xKNehOerr053JE2UxWYTiSdm12Z/ykWzj6MPdsvwObRKZfztYGuBU6REV7hIddUaKlRk
- gzbPQPb3FLSAKusYq2iC53k+77o9/QhmhJ6qQDW7e5nuiN61yWPIdwT
-X-Developer-Key: i=kasong@tencent.com; a=ed25519;
- pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
-X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
- with auth_id=562
-X-Original-From: Kairui Song <kasong@tencent.com>
-Reply-To: kasong@tencent.com
-Content-Transfer-Encoding: 7bit
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com> <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com> <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+ <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
+ <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com> <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
+ <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com> <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+ <DN9NOW6XVVRI.3M8UC7677DWI@gmail.com>
+In-Reply-To: <DN9NOW6XVVRI.3M8UC7677DWI@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Tue, 1 Dec 2026 21:22:05 +0100
+X-Gm-Features: Aa3M54oj-d3LyFAUqnwRz3v0K6CKB5ViQpEOtQPfU_NHy0JGK6AEFsEDF3p4gq4
+Message-ID: <CAOQ4uxiyTc1z9HZSAapcmwA-QaZi9FMFBOu5i6D0JU7Cv=G1ig@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Kairui Song <kasong@tencent.com>
+On Tue, Dec 1, 2026 at 8:51=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> On Mon Nov 30, 2026 at 11:54 PM CET, Amir Goldstein wrote:
+> > On Mon, Nov 30, 2026 at 10:25=E2=80=AFPM koraynilay <koray.fra@gmail.co=
+m> wrote:
+> >>
+> > ...
+> >
+> >> > This is exactly what I was looking for.
+> >> > PROJID is only singled out in one place (here) when defining the mac=
+ro
+> >> > and a comment above the macro explains why.
+> >> > From this point on the macro describes a trait, which has a very cle=
+ar
+> >> > meaning, without mentioning any specific flag.
+> >> >
+> >> > Good job, bot ;)
+> >>
+> >> Yes, though, when trying to change the current code to use it, I'm not
+> >> liking the name too much, since it seems like it's a subset of
+> >> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
+> >> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
+> >>
+> >
+> > IDK, you can try _[GS]ET_MASK
+> > it's a more accurate description.
+>
+> (definition reminder:)
+>
+> /*
+>  * Writable xflags used to check and convert from masked request to unmas=
+ked
+>  * request.
+>  * Includes FS_XFLAG_PROJID because masked requests use it but unmasked
+>  * filesystems that support fsx_projid don't know about it (because
+>  * FS_IOC_FSSETXATTR has no FS_XFLAG_PROJID bit).
+>  */
 
-The lruvec spinlock in folio_inc_lru_refs was only taken to keep
-concurrent aging from corrupting the size counters.  This is no
-longer needed: the per-generation counters are atomic, and the
-active/inactive ABI counters are updated per folio and linearized by
-the CAS on the folio flags, so concurrent aging can no longer corrupt
-them.  The same argument is what lets folio_reset_lru_refs() update
-the counters without the lruvec lock.
+If they don't know about it why don't we strip it?
+This comment does not explain this at all.
 
-Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
-read lock around the lruvec lookup, drop the spinlock entirely, and
-update the active/inactive counters with __update_lru_size_lockless(),
-like folio_reset_lru_refs().
+Let me try:
+/*
+ * xflags that can be changed on a filesystem that does not support masks.
+ * The VFS converts a masked request to an FS_IOC_FSSETXATTR style request
+ * for such a filesystem, so these are the writable xflags of that interfac=
+e.
+ * FS_IOC_FSSETXATTR has no FS_XFLAG_PROJID, but it can change the project
+ * ID via fsx_projid.  A masked request selects a project ID change with
+ * FS_XFLAG_PROJID, so it is allowed here and converted to fsx_projid.
+ */
+> #define FSX_FSXATTR_SET_MASK \
+>         ((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
+>
+>
+> Which of these do you think is better?
+>
+> FSX_FSXATTR_SET_MASK
+> FSX_SET_MASK
+> FSX_UNMASK_CONV_MASK
+> FSX_UNMASKED_SET_MASK
+> FSX_CONVERT_SET_MASK
+> FSX_COMPAT_SET_MASK
 
-Without the lock, aging can advance max_seq while a promotion is in
-flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
-flags can return to the value read earlier and the cmpxchg succeeds
-with a target gen computed from a stale max_seq.  Recheck max_seq after
-a gen-changing cmpxchg: if it moved, account the committed update and
-retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
-The retry may count the access twice, which is acceptable and avoids
-folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
-orders the flags read, including the one returned by a failed
-cmpxchg(), before the max_seq read.
+FSX_FSXATTR_SET_MASK is ok.
+None of the other names make much sense to me.
 
-Also simplify the post-CAS accounting guards: gen is only assigned
-non-negative values after the old_gen < 0 early exit, so gen != old_gen
-implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
-The active/inactive ABI update keeps its gen >= 0 check because an
-off-LRU folio has no lruvec to update.
+You could consider FSX_FSXATTR_MODIFIABLE
+named after FS_FL_USER_MODIFIABLE.
 
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
-Signed-off-by: Kairui Song <kasong@tencent.com>
----
- include/linux/mm_inline.h | 10 ++++----
- include/linux/mmzone.h    |  3 ++-
- mm/vmscan.c               | 62 +++++++++++++++++++++++++++++------------------
- 3 files changed, 46 insertions(+), 29 deletions(-)
+I don't think it is better than _SET_MASK, but I could live with either.
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 13fc8dbe8531..622fd447ac7f 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
- 
--static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
--				       int old_gen, int new_gen)
-+static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
-+				       struct folio *folio, int old_gen, int new_gen)
- {
--	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- 	/* use the refs from the atomic snapshot to avoid raced update */
- 	refs = lru_get_refs_flags(flags);
- 
--	lru_gen_update_size(lruvec, folio, -1, gen);
-+	lru_gen_update_size(lruvec, type, folio, -1, gen);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
-@@ -462,6 +461,7 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
- 	unsigned int refs;
- 	int gen;
-+	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
-@@ -486,7 +486,7 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- 			new_flags |= BIT(PG_active);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
- 
--	lru_gen_update_size(lruvec, folio, gen, -1);
-+	lru_gen_update_size(lruvec, type, folio, gen, -1);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 42afb5375c27..14c58bbd1606 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -540,9 +540,10 @@ enum lruvec_flags {
- #define LRU_TIER_MIN		0U
- #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
- 
--/* Access source flags for folio_inc_lru_refs() */
-+/* Flags for folio_inc_lru_refs() */
- #define LRU_REF_MAPPED		0x1U
- #define LRU_REF_EXEC		0x2U
-+#define LRU_REF_FORCE		0x4U
- 
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3ad28b41ee94..ffccc5cc887f 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -876,37 +876,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
-+	bool aged = false;
- 
-+retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
- 		old_refs = lru_get_refs_flags(old_flags);
--		file = folio_flags_is_file_lru(&old_flags);
- 		refs = old_refs + 1;
- 		gen = old_gen;
-+		file = folio_flags_is_file_lru(&old_flags);
- 		if (old_gen < 0)
- 			goto out;
--		/*
--		 * Lock the lruvec if the folio is on-list. We are already
--		 * doing lazy promotion so in theory we don't need this,
--		 * but for now, concurrent aging would still corrupt the
--		 * size counters.  This is a temporary limitation and
--		 * will be lifted very soon, so the lock here is not a
--		 * performance concern.
--		 */
- 		if (!lruvec) {
--			lruvec = lruvec_live_lock_irq(folio_lruvec(folio));
-+			lruvec = folio_lruvec_live_get(folio);
- 			lrugen = &lruvec->lrugen;
- 		}
-+		/*
-+		 * Read the flags before max_seq, paired with the store of a
-+		 * gen, which samples max_seq first.
-+		 */
-+		smp_rmb();
- 		max_seq = READ_ONCE(lrugen->max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
- 		if (old_gen == max_gen)
- 			goto out;
--
--		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
--			/* Promote second page table access or executable */
--			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-+		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
-+			if (lru_refs_is_workingset(refs) ||
-+			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
- 			else if (lru_gen_is_old(lruvec, file, old_gen))
-@@ -931,18 +929,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- 
--	if (gen != old_gen)
--		lru_gen_update_size(lruvec, folio, old_gen, gen);
--	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+	if (gen != old_gen) {
-+		/*
-+		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
-+		 * an extra reference to avoid folio_activate() latency.
-+		 */
-+		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
-+			flags = LRU_REF_FORCE;
-+			aged = true;
-+		}
-+		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
-+	}
-+
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
- 		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		enum zone_type zone = folio_zonenum(folio);
- 
--		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
--				  folio_zonenum(folio), -nr_pages);
--		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
--				  folio_zonenum(folio), nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(old_refs),
-+					   zone, -nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(refs),
-+					   zone, nr_pages);
-+	}
-+	if (aged) {
-+		aged = false;
-+		goto retry;
- 	}
- 	if (lruvec)
--		lruvec_unlock_irq(lruvec);
-+		folio_lruvec_live_put(lruvec);
- }
- 
- /**
-@@ -3592,12 +3607,13 @@ static int __folio_inc_gen(struct lruvec *lruvec, struct folio *folio,
- /* protect pages selected by the tier PID controller */
- static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
- {
-+	int type = folio_is_file_lru(folio);
- 	int new_gen;
- 	bool gen_increased;
- 
- 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
--		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
-+		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
- 
- 	return new_gen;
- }
-
--- 
-2.56.1
-
-
+Thanks,
+Amir.
