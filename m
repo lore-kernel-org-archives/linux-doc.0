@@ -1,64 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154605;
-	b=AjRw3RNFUA+LWHjDfdC6AMDcHM0E1bcH7gq71csqo1NFi8UV/BQsrHonZEQr/ARSKO6B
-	 x2oNgReJjRAJncnUqzbjG1wZ1FqoqkT99TjGsak/159BxGQ4ATtKOPIRl4pJrwJsWrzZg
-	 bLWL95oSm98nmq/C7Msb7ixaPOO6hfSlRDygNwxzPegshHgeOiqSq8UzNPHSJHEUooGBK
-	 HmBUSBTACwJZtFye/fI+rb/ek3nF5xG5S6hXOpQ0eJDS92o8iHzdbD4nWneQ92x9Lhwql
-	 TtojVisQDaSCliN/xsW3lFyKFyjxiUbnmwTPbxGOp+4FiSS6oMjnLsTFrAmeasLbieA==
+	t=1796154676;
+	b=k7+jT4rJ75No8gQ6vPNBysH0r6HGsSSqo8msMsVK8cZbkgXEHEPBzUtGXm5If20jj3fu
+	 TzO340ME20lBFoxbwf/DiGzep1cdKKxy/IuqX8x9wWUHPFEJMQS3PhBxZk0YyDig1qblT
+	 ChuldEtt8Zvm3dnvTaOQa6zPIjo4dXeDAlzQjjH1QgkkfDZPro/7lEK1FxcseCmhHg7tF
+	 IBPB/cqrKoCtC9YcPBTDLYYJEMSATNy9rdWq7sW1/iuPT8rpoL2bglTro4+VpimP0WD1L
+	 0WnJTrFOFCP8coH5Hl42lNGpoEI5Rle/da6ZJTzOZomKdTrz2N9qGUdVoOVyylU8YZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154605;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=ONnGrQePVqFtqNEnqeO7GAdlnNP8gwF+gHAh2KEpI4Q=;
-	b=MlKZO7H56AG9e+GkUPwK4gz3IC4+MZ9bp5g5WNufsG45wCsdP4ILj/kl+bsgywNJXBgQ
-	 CV8d0EBQa4/wWQEuPPg7nbatcG3mHncmxikm3x8n6XLugbjsmcPcQjeu4ZEtm5DUe0Ddd
-	 lV07ynKcn6LNqusP9gnb6NMm8oGKAh6I0/UwGtVsuejw3K/CY5JsCcc81aFOiYLvH7Nn2
-	 mf44yU5OQsobCQZbDMIUl6ge6bGitWHZEH3Frs1jhFOyOYV6E1ntc116FG3nXg/junihB
-	 4HXVFHBqkQawYgDTKxpPeEjDjW1TZ/DvwxnTbq68O6G8ykE0sAk4Z4WlZOEiWOwG6Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+	b=T5oyye+K1u4DmD8VKpsOht075owbY90khPyCnVtIJ8GsS+bqzNwyybBc2gVkRqtE3PvK
+	 ikdKaq18haUCcIAABXfr1Lyb0PhjC5UYysJL77chxKuW2rXl5ToOaud8GHFa3Iq+r70XX
+	 uEVwGm653y0GGV+Up5In2NzXcFm01Z+oNVQf3fZU9zWixWZnQdp/rUIdTQpW+w7dl9rqP
+	 RZvhSd/Yo6LH2DRurkLFTXH4XY8gnRvDNpQ2eGf0VLczVLT5w+biygOeUYIkj3ji+tv4F
+	 NgR3JJxYM7DDDNjUmmSh8xXVoPoGiXt3d2xn4o5V4FKafZo4Izf8pGwJFGGU1XDswFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=wESxg5r4;
-	arc=none smtp.remote-ip=185.125.25.14
-Received: from smtp-190e.mail.infomaniak.ch (smtp-190e.mail.infomaniak.ch [185.125.25.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A9A606A32A
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 19:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A9A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FFB606A32C
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 19:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FFB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=wESxg5r4
-Received: from smtp-4-0001 (unknown [IPv6:2001:1600:7:10::a6c])
-	by smtp-3-3000 (Postfix) with ESMTPS id 4jfBLW4fNKzQ9J;
-	Tue,  1 Dec 2026 20:49:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796154595;
-	bh=ONnGrQePVqFtqNEnqeO7GAdlnNP8gwF+gHAh2KEpI4Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=wESxg5r4eEnws8OAk6evlKBwn8pLHqGLxY0BsxyPLy0iILngoe36RqPPI0epKJuam
-	 uYpLa/v5aOBWhMR/LodWHESOASbs091hG+tVVdKxgOF85Lw4PmXYl0EIwgS205WZC5
-	 s0ymZz4pp1jHp2G1dADjc4CSUeQtz5R2vwrO1Gms=
-Received: from unknown by smtp-4-0001 (Postfix) with ESMTPA id 4jfBLT1KhSzxJG;
-	Tue,  1 Dec 2026 20:49:53 +0100 (CET)
-Date: Tue, 1 Dec 2026 20:49:52 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: shaos <shawnq1@163.com>
-Cc: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] landlock: restrict opening namespace file descriptors
-Message-ID: <20261201.iev0mael5Ead@digikod.net>
-References: <179566442733.1993761.8053687674090289362@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so60639615e9.2
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 11:51:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796154675; x=1796759475; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+        b=gvlkuxauT/CnXA1sHouDNuFRJemeiuB9/BWxvT8yktMKNqGmy2/pelzhufmfMehwLo
+         T0vQkumkb5/Z6fbmjATQbAf/T/4q+QRWzOcVOJ/OuXPBGFqRObZhhojT73d6I5mZgk9K
+         JTJT0peR8ZRIHo+o1cmdPl55TSKOcYRBFip08XHiM/aTsRPPqKUCZ8GN+JZweTkSaWIQ
+         JcJT7/WCu77prkf21O1iQyH2eiieDZgjJuEBXtOQ1aQJGQbyFSMjbi+SLxLH7y0ukLhL
+         WMMVLY6I7p2dNPb4rVoev0qcov2+rgvBW0rKJE6KS+t4FVpKjvdnSaPUhqAe2Ww2daOS
+         YFFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796154675; x=1796759475;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
+        b=iaVIw9ZYY6UJDEkrZxnfbPHfKfq843G2R7WmR9MCfgPL/X2u4bI9vWCaGFOr1FYJbQ
+         wC+YDa9oGfa4QYFPwoObnvy7ejuYiH2/swEgSWkICHfsviO9U64OnO/yypoX6nHrOoZk
+         6/8wolS9g1Q15s3GwLwAvmKmlvgCgxOPvJ1qv1MfDQt6UPmYM27tHbAntOzONKHcVEpR
+         mC9SmugSC7CZeHUs91XW5sGrpoaia9CHtRjxQrv3XL7ctCOs+u22py9pP5CaxJ16DcVF
+         icT+heRKOiFSTMilh/8H42e8y+7BDeSyx+YvY+t0WxYn5zuRsghzxSG2lkTFBtrugH9g
+         6s5w==
+X-Forwarded-Encrypted: i=1; AL+hErEEq5aP7wLxPQfWb86i6xtEo8ctvTkubrDrr1vpwRmaN9ULPsf5z7NhwQt5W5uAx6KJEv561v3uaaI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uAVRCSVse3VnKbGtnCvsGoLvsRp7gIaWj5JqMA1gCeFT6/vEx
+	7Tt0/fIiLd5jbV9JA3UrNwBWjrW4X3Kvk9RXP1LHcpNJXCPFcoDR2Cwk
+X-Gm-Gg: AZFdTZcCLvyPrncGEO/yosMSrjFsJrpYzFJytvxW6HdnifWu+KhEZAA4yApVQIimMhI
+	WbM3MEgFw1E3Tfq3P/xWYOPfrFDzSLChbWdUrSY0sRaPDha+6CYtyy2mD9qvmq7f7MBfAOND22x
+	eq2c1wRaVCL8NO0Tun3F+5RPTp2dv3GC6lHBvADiW4WCzdPKvrNKoVfBomKl5alxubBTTaa6v3J
+	BctiPfCqWKDJFVxthviHDLTVop6FKiAs/L4PtIUY1p8JXUwCoCaBMClsr3azZFdkEatDTcT3ZqD
+	zQvg4E5UYQFjFAn5Bios3kndfXY7n6LL7hL3V11TgdWPhxgEWmw2TNb/hWsG7MHxazhsycoT1ix
+	cE5+zL1I73qIAqRkOla+pwwlz6ACAHjeOdSJPb3tP1Grb01y6bXFAM71fyxD/inTgN6AF9A8AzT
+	rFV3pbHq6KbMEk84FvmtLaZvKNygcs+EuMAGtnd7lwenXxje/433kl1Y+3MyL8Mdzi7rvN0AADV
+	T/Mb1siUj3CJNx+4DvfWl0k0/nLvGRO2aHgoKRtGGVsqJGbqxmArUsmL/zTNNZQ7cebf/Kirh0e
+	Smmn2h+TIHcbUuX9jJEH6macaww=
+X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr662970155e9.20.1796154674737;
+        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1098121175e9.12.2026.12.01.11.51.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,360 +86,265 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179566442733.1993761.8053687674090289362@163.com>
-X-Infomaniak-Routing: alpha
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Tue, 01 Dec 2026 20:51:10 +0100
+Message-Id: <DN9NOW6XVVRI.3M8UC7677DWI@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
+ <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com>
+ <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+ <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
+ <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
+ <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
+ <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
+ <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+In-Reply-To: <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
 
-Hi,
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Thanks for the report and the patch.  This is not a bypass of
-LANDLOCK_PERMISSION_NAMESPACE_USE but it highlights a potential
-misleading doc. The goal of this permission is to reduce the kernel
-attack surface exposed by creating a namespace or reassociating with
-one.  Creation is covered even when it only returns a handle.
+On Mon Nov 30, 2026 at 11:54 PM CET, Amir Goldstein wrote:
+> On Mon, Nov 30, 2026 at 10:25=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
+>>
+> ...
+>
+>> > This is exactly what I was looking for.
+>> > PROJID is only singled out in one place (here) when defining the macro
+>> > and a comment above the macro explains why.
+>> > From this point on the macro describes a trait, which has a very clear
+>> > meaning, without mentioning any specific flag.
+>> >
+>> > Good job, bot ;)
+>>
+>> Yes, though, when trying to change the current code to use it, I'm not
+>> liking the name too much, since it seems like it's a subset of
+>> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
+>> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
+>>
+>
+> IDK, you can try _[GS]ET_MASK
+> it's a more accurate description.
 
-For example, creating a user namespace and a network namespace it owns
-can make privileged networking code reachable.  An important point is
-that opening an existing namespace to identify or compare it is
-intentionally allowed (when the other access checks pass).  I've
-prepared a documentation patch to clarify the overly broad "every kernel
-path" wording:
-https://patch.msgid.link/20261201193814.760891-1-mic@digikod.net
+(definition reminder:)
 
-Moving a network interface neither creates a namespace nor reassociates
-the caller with one.  The network stack checks CAP_NET_ADMIN on both
-sides; the FD identify the destination but grants no authority over it,
-and Landlock can deny the exercise of CAP_NET_ADMIN with
-LANDLOCK_PERMISSION_CAPABILITY_USE.
-
-Moreover, blocking nsfs opens would change an intentional behavior
-without mediating the move itself.
-
-Regards,
- Mickaël
+/*
+ * Writable xflags used to check and convert from masked request to unmaske=
+d
+ * request.
+ * Includes FS_XFLAG_PROJID because masked requests use it but unmasked
+ * filesystems that support fsx_projid don't know about it (because
+ * FS_IOC_FSSETXATTR has no FS_XFLAG_PROJID bit).
+ */
+#define FSX_FSXATTR_SET_MASK \
+	((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
 
 
-On Thu, Nov 26, 2026 at 03:40:27AM +0000, shaos wrote:
-> Hello,
-> 
-> Landlock checks NAMESPACE_USE when a task creates a namespace or
-> installs one with setns(), but does not check acquisition of a file
-> descriptor for an existing namespace. A sandboxed task can use
-> SIOCGSKNS on a retained socket to obtain a descriptor for a network
-> namespace denied by its Landlock rules, then pass that descriptor to
-> RTM_SETLINK to move an interface into that namespace.
-> 
-> The reproducer uses a task with CAP_NET_ADMIN in its own user namespace
-> and a retained socket reference to the target namespace. It demonstrates
-> a Landlock namespace-use policy bypass; it does not demonstrate
-> privilege escalation beyond that capability.
-> 
-> This change checks nsfs file opens from Landlock's file_open hook. It
-> covers proc namespace links and namespace ioctls that create an nsfs
-> file. It keeps the current namespace implicitly accessible, consistent
-> with the documented behavior, and records fd acquisition distinctly in
-> audit and trace events.
-> 
-> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> Git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
-> Source version: Linux 7.4.0-rc4
-> Compiler:       gcc 11.4.0, GNU ld 2.38
-> Test runtime:   QEMU 6.2.0, x86-64 TCG
-> 
-> The PoC, complete configuration, console logs, and initramfs helpers
-> are in this unlisted Gist:
-> 
-> https://gist.github.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc
-> 
-> Console output:
-> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/console-output.txt
-> Kernel config:
-> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/kernel-config.txt
-> PoC source:
-> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/poc.c
-> 
-> The reproduction script builds the specified kernel, builds the PoC and
-> initramfs, and runs the baseline, deny, allow, and invalid-fd cases:
-> 
->     git clone https://gist.github.com/b2c0b1e1951692b79d2bc2f9421abfbc.git repro
->     git -C repro checkout d2278bbd001f2c62b611fc0a5325cc4c8f7451b0
->     chmod +x repro/*.sh
->     ./repro/reproduce.sh
-> 
-> Two vulnerable boots allowed SIOCGSKNS and RTM_SETLINK despite the deny
-> rule: the move request was acknowledged and the interface appeared in
-> the denied namespace. With this patch, opening the current namespace
-> still succeeds, setns() and unshare() remain denied, SIOCGSKNS returns
-> EPERM, and the interface remains in its original namespace. Baseline,
-> explicit allow-rule, and invalid-fd controls pass.
-> 
-> Fixes: 15dd86021b57 ("landlock: Enforce namespace use restrictions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: shaos <shawnq1@163.com>
-> 
-> ---
->  Documentation/userspace-api/landlock.rst |  3 +++
->  include/trace/events/landlock.h          | 12 ++++++----
->  security/landlock/audit.c                |  4 ++++
->  security/landlock/fs.c                   | 11 +++++++++
->  security/landlock/log.c                  |  2 ++
->  security/landlock/log.h                  |  1 +
->  security/landlock/ns.c                   | 30 ++++++++++++++++--------
->  security/landlock/ns.h                   |  4 ++++
->  security/landlock/trace.c                |  1 +
->  9 files changed, 54 insertions(+), 14 deletions(-)
-> 
-> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-> index 7cc5fde482623..b1e78eef17bac 100644
-> --- a/Documentation/userspace-api/landlock.rst
-> +++ b/Documentation/userspace-api/landlock.rst
-> @@ -598,6 +598,9 @@ that references it.  The covered syscall paths are:
->    descriptor referring to a newly-created mount namespace.
->  * :manpage:`fsmount(2)` (default): the caller obtains a file descriptor
->    referring to a newly-created anonymous mount namespace.
-> +* Opening an nsfs file descriptor, including through :manpage:`open(2)` on
-> +  ``/proc/<pid>/ns/`` or :manpage:`ioctl(2)` operations such as ``SIOCGSKNS``
-> +  and ``NS_GET_USERNS``.
->  
->  Anonymous mount namespaces (created by ``open_tree(OPEN_TREE_CLONE)`` and the
->  default :manpage:`fsmount(2)`) are intentionally covered by the bit even though
-> diff --git a/include/trace/events/landlock.h b/include/trace/events/landlock.h
-> index 09e90e4a9cd7b..ae385ffb3a360 100644
-> --- a/include/trace/events/landlock.h
-> +++ b/include/trace/events/landlock.h
-> @@ -40,6 +40,7 @@ TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_FS_ACCESS);
->  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NET_ACCESS);
->  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_CREATE);
->  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_ENTER);
-> +TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_ACQUIRE);
->  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_CAPABILITY);
->  
->  #ifdef CREATE_TRACE_POINTS
-> @@ -993,8 +994,8 @@ TRACE_EVENT(landlock_deny_access_net,
->   * @namespace_id: Namespace ID, not directly visible from user space when
->   *                creation was denied.
->   *
-> - * Emitted when a Landlock domain denies namespace creation or entry.  The
-> - * namespace_op field distinguishes these operations.
-> + * Emitted when a Landlock domain denies namespace creation, entry, or fd
-> + * acquisition. The namespace_op field distinguishes these operations.
->   */
->  TRACE_EVENT(landlock_deny_permission_namespace,
->  
-> @@ -1028,14 +1029,17 @@ TRACE_EVENT(landlock_deny_permission_namespace,
->  	TP_printk("domain=%llx same_exec=%d logged=%d blockers=%s namespace_op=%s namespace_type=0x%x namespace_id=%llu",
->  		  __entry->domain_id, __entry->same_exec, __entry->logged,
->  		  (__entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_CREATE ||
-> -		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER) ?
-> +		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER ||
-> +		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE) ?
->  			  __print_flags(__entry->blockers_access, "|",
->  					_LANDLOCK_PERMISSION_BLOCKER_NAMES) :
->  			  "unknown",
->  		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_CREATE ?
->  			  "create" :
->  		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER ?
-> -			  "enter" : "unknown",
-> +			  "enter" :
-> +		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE ?
-> +			  "acquire" : "unknown",
->  		  __entry->namespace_type, __entry->namespace_id)
->  );
->  
-> diff --git a/security/landlock/audit.c b/security/landlock/audit.c
-> index 6d9e54f5deedf..ddd653b686d72 100644
-> --- a/security/landlock/audit.c
-> +++ b/security/landlock/audit.c
-> @@ -82,6 +82,7 @@ get_blocker(const enum landlock_request_type type,
->  
->  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
->  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
-> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
->  	case LANDLOCK_REQUEST_CAPABILITY:
->  		if (WARN_ON_ONCE(access_bit >= ARRAY_SIZE(permission_strings)))
->  			return "unknown";
-> @@ -118,6 +119,7 @@ blocker_prefix(const enum landlock_request_type type)
->  
->  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
->  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
-> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
->  		return _LANDLOCK_PERMISSION_NAMESPACE_NAME ".";
->  
->  	case LANDLOCK_REQUEST_CAPABILITY:
-> @@ -218,6 +220,8 @@ void landlock_audit_denial(const struct landlock_request *const request,
->  		audit_log_format(ab, " namespace_op=create");
->  	else if (request->type == LANDLOCK_REQUEST_NAMESPACE_ENTER)
->  		audit_log_format(ab, " namespace_op=enter");
-> +	else if (request->type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE)
-> +		audit_log_format(ab, " namespace_op=acquire");
->  	audit_log_lsm_data(ab, &request->audit);
->  	audit_log_end(ab);
->  
-> diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-> index 2ab67bcad1983..97b30fbffa48e 100644
-> --- a/security/landlock/fs.c
-> +++ b/security/landlock/fs.c
-> @@ -31,6 +31,8 @@
->  #include <linux/net.h>
->  #include <linux/path.h>
->  #include <linux/pid.h>
-> +#include <linux/proc_fs.h>
-> +#include <linux/proc_ns.h>
->  #include <linux/rcupdate.h>
->  #include <linux/sched/signal.h>
->  #include <linux/spinlock.h>
-> @@ -49,6 +51,7 @@
->  #include "fs.h"
->  #include "limits.h"
->  #include "log.h"
-> +#include "ns.h"
->  #include "object.h"
->  #include "ruleset.h"
->  #include "setup.h"
-> @@ -1861,6 +1864,14 @@ static int hook_file_open(struct file *const file)
->  	const struct landlock_cred_security *const subject =
->  		landlock_get_applicable_subject(file->f_cred, any_fs, NULL);
->  	struct landlock_request request = {};
-> +	int err;
-> +
-> +	if (proc_ns_file(file)) {
-> +		err = landlock_check_namespace_fd(file->f_cred,
-> +						  get_proc_ns(file_inode(file)));
-> +		if (err)
-> +			return err;
-> +	}
->  
->  	if (!subject)
->  		return 0;
-> diff --git a/security/landlock/log.c b/security/landlock/log.c
-> index c132b343f0ee0..fbcfa962cca32 100644
-> --- a/security/landlock/log.c
-> +++ b/security/landlock/log.c
-> @@ -390,6 +390,7 @@ static bool is_valid_request(const struct landlock_request *const request)
->  	switch (request->type) {
->  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
->  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
-> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
->  		if (WARN_ON_ONCE(request->permission !=
->  				 LANDLOCK_PERMISSION_NAMESPACE_USE) ||
->  		    WARN_ON_ONCE(request->audit.type != LSM_AUDIT_DATA_NS))
-> @@ -488,6 +489,7 @@ is_denial_quieted(const struct landlock_request *const request,
->  			  LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET);
->  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
->  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
-> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
->  		return !!(youngest_denied->quiet_permission.ns_types &
->  			  landlock_ns_type_to_bit(request->audit.u.ns.ns_type));
->  	case LANDLOCK_REQUEST_CAPABILITY:
-> diff --git a/security/landlock/log.h b/security/landlock/log.h
-> index 5ca87870c7b78..dee55270a7b89 100644
-> --- a/security/landlock/log.h
-> +++ b/security/landlock/log.h
-> @@ -29,6 +29,7 @@ enum landlock_request_type {
->  	LANDLOCK_REQUEST_SCOPE_SIGNAL,
->  	LANDLOCK_REQUEST_NAMESPACE_CREATE,
->  	LANDLOCK_REQUEST_NAMESPACE_ENTER,
-> +	LANDLOCK_REQUEST_NAMESPACE_ACQUIRE,
->  	LANDLOCK_REQUEST_CAPABILITY,
->  };
->  
-> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
-> index 3d443599b16f4..1ef41ac4f977b 100644
-> --- a/security/landlock/ns.c
-> +++ b/security/landlock/ns.c
-> @@ -89,25 +89,28 @@ static const struct access_masks ns_permission = {
->  /**
->   * check_ns_type - Check namespace use permission
->   *
-> - * @ns: The namespace being allocated or installed.
-> + * @ns: The namespace being created, installed, or opened.
-> + * @cred: Credentials whose Landlock domain is checked.
->   * @request_type: Namespace operation reported on denial.
->   *
-> - * Shared check for namespace_init (creation via clone(2), unshare(2),
-> - * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
-> - * when the namespace type is not in the domain's allowed set.  At allocation
-> - * time @ns->ns_id is already set even though the namespace is not reachable
-> - * from user space yet.
-> + * Shared check for namespace creation, installation, and nsfs file opening.
-> + * Namespaces in which the current task is already a member remain accessible.
-> + * At allocation time @ns->ns_id is already set even though the namespace is
-> + * not reachable from user space yet.
->   *
->   * Return: 0 if allowed, -EPERM if denied.
->   */
->  static int check_ns_type(struct ns_common *const ns,
-> +			 const struct cred *const cred,
->  			 const enum landlock_request_type request_type)
->  {
->  	const struct landlock_cred_security *subject;
->  	size_t denied_layer;
->  
-> -	subject = landlock_get_applicable_subject(current_cred(), ns_permission,
-> -						  NULL);
-> +	if (is_current_namespace(ns))
-> +		return 0;
-> +
-> +	subject = landlock_get_applicable_subject(cred, ns_permission, NULL);
->  	if (!subject)
->  		return 0;
->  
-> @@ -132,13 +135,20 @@ static int check_ns_type(struct ns_common *const ns,
->  
->  static int hook_namespace_init(struct ns_common *const ns)
->  {
-> -	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
-> +	return check_ns_type(ns, current_cred(),
-> +			     LANDLOCK_REQUEST_NAMESPACE_CREATE);
->  }
->  
->  static int hook_namespace_install(const struct nsset *const nsset,
->  				  struct ns_common *const ns)
->  {
-> -	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
-> +	return check_ns_type(ns, current_cred(),
-> +			     LANDLOCK_REQUEST_NAMESPACE_ENTER);
-> +}
-> +
-> +int landlock_check_namespace_fd(const struct cred *cred, struct ns_common *ns)
-> +{
-> +	return check_ns_type(ns, cred, LANDLOCK_REQUEST_NAMESPACE_ACQUIRE);
->  }
->  
->  static struct security_hook_list landlock_hooks[] __ro_after_init = {
-> diff --git a/security/landlock/ns.h b/security/landlock/ns.h
-> index 46d3bd17479d2..cdf6dc2f7326e 100644
-> --- a/security/landlock/ns.h
-> +++ b/security/landlock/ns.h
-> @@ -10,8 +10,12 @@
->  
->  #include <linux/types.h>
->  
-> +struct cred;
-> +struct ns_common;
-> +
->  u64 landlock_ns_type_to_bit(u32 ns_type);
->  u64 landlock_ns_types_to_bits(u64 ns_types);
-> +int landlock_check_namespace_fd(const struct cred *cred, struct ns_common *ns);
->  
->  __init void landlock_add_ns_hooks(void);
->  
-> diff --git a/security/landlock/trace.c b/security/landlock/trace.c
-> index a47fb10dec459..9d71b31e9c27a 100644
-> --- a/security/landlock/trace.c
-> +++ b/security/landlock/trace.c
-> @@ -83,6 +83,7 @@ void landlock_trace_denial(
->  	switch (request->type) {
->  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
->  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
-> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
->  		if (trace_landlock_deny_permission_namespace_enabled()) {
->  			const struct landlock_blockers blockers = {
->  				.access = missing,
-> -- 
-> 2.34.1
-> 
-> 
+Which of these do you think is better?
+
+FSX_FSXATTR_SET_MASK
+FSX_SET_MASK
+FSX_UNMASK_CONV_MASK
+FSX_UNMASKED_SET_MASK
+FSX_CONVERT_SET_MASK
+FSX_COMPAT_SET_MASK
+
+Thanks,
+koraynilay
+
+>> >> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (a=
+nd
+>> >> so also FS_XFLAGS_FSXATTR_RW)
+>> >
+>> > This reduces readability considerably IMO.
+>> > There needs to be a clear separation between the
+>> > flag macros and the flag collection macros (traits if you will).
+>>
+>> Hmm, fair, I proposed this change because the names are getting a bit
+>> long and formatting the code is harder, also they have FLAG*S* that can
+>> indicate it's a collection, but that's easily missable (and indeed, I
+>> can never remember if it's FS_XFLAG_MASK or FS_XFLAGS_MASK, one more
+>> reason removing the _MASK may be beneficial, at least to me lol).
+>>
+>> >> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
+>> >> FS_FILE_ATTR_MASK, so it's not too long.
+>> >
+>> > Losing the FS_XFLAGS_ prefix is not good IMO.
+>> > I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
+>> > to be consistent with the rest of the collection/trait macros.
+>>
+>> Hmm, right, FS_XFLAGS_FILEATTR_MASK does indeed look better, though it
+>> is getting a bit hard to distinguish between them when they have such a
+>> long prefix.
+>>
+>> FS_*_FL are easier to read.
+>> Actually, could we maybe do something like FSX_ as prefix, if the FS_
+>> prefix is not that important?
+>
+> It's not that important, but..
+>
+>>
+>> FSX_IMMUTABLE
+>
+> This is in the uapi and changing them in kernel will be a lot of churn
+>
+>> FSX_PROJID
+>>
+>> FSX_RDONLY_MASK
+>> FSX_FSXATTR_MASK
+>> FSX_FILEATTR_MASK
+>
+> Those are fine by me
+>
+>>
+>> or if FS_ is important:
+>>
+>> FS_FSX_IMMUTABLE
+>> FS_FSX_PROJID
+>
+> Those not for same reason
+>
+>>
+>> FS_FSX_RDONLY_MASK
+>> FS_FSX_FSXATTR_MASK
+>> FS_FSX_FILEATTR_MASK
+>
+> Those fine
+>
+>>
+>> or maybe?
+>>
+>> FS_XFL_IMMUTABLE
+>> FS_XFL_PROJID
+>>
+>> FS_XFL_RDONLY_MASK
+>> FS_XFL_FSXATTR_MASK
+>> FS_XFL_FILEATTR_MASK
+>
+> Those are worse than all of the above IMO
+>
+>>
+>> or something else that is shorter, idk.
+>>
+>> >>
+>> >> And at this point, we should consider all _MASKs to be frozen and onl=
+y
+>> >> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
+>> >> flags.
+>> >
+>> > This is something that we can definitely document as a guideline -
+>> > use the latest v1 syscall uapi for new flags, with the exception of
+>> > xflags for existing FS_*_FL flags.
+>>
+>> Yes.
+>>
+>> > However, a filesystem can only report a new flag after it has opted in=
+to
+>> > masks,
+>>
+>> Report as RW or as RO?
+>>
+>> Since for RO reporting it doesn't need to, it just needs to do that for
+>> get (and actually, only for the wanted xflag, it probably doesn't even
+>> need to report all its xflags in rw/ro masks apart from e.g. MAYSHARE...
+>> or maybe not even in the masks, since on the set path vfs treats it as a
+>> "legacy RMW"/VER0 filesystem).
+>>
+>
+> Whatever guideline you write - if it makes sense its good,
+>
+>> > so if a new flag requires converting many filesystems,
+>> > it may not be realistic to maintain the freeze rule.
+>> >
+>> > Hopefully, the work on the may-share flag came just at the right time
+>> > to allow for the ro_mask exception, so observing the guideline for
+>> > new read-only flags seems doable.
+>>
+>> Yes, MAYSHARE for testing read-only, BTIME for testing read-write (and
+>> read-only).
+>>
+>> >
+>> >>
+>> >> so:
+>> >>
+>> >> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
+>> >> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
+>> >>
+>> >> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
+>> >> (MAYSHARE, BTIME, ...).
+>> >>
+>> >
+>> > Yes, it sounds like we are converging :)
+>>
+>> Yes, though that has been my thinking since the first time I wrote
+>> "FS_FILE_ATTR_MASK" for the ptime patch :D
+>>
+>
+> Yeh this is a tough one
+> and this is before the patch set got review from a wider audience...
+> I praise your perseverance.
+>
+>
+>> >> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
+>> >> > FS_XFLAGS_FSXATTR_MASK?
+>> >> > Is there more to it than that?
+>> >>
+>> >> Currently it's set like this, and there shouldn't be anything more to
+>> >> it.
+>> >>
+>> >
+>> > Nice. Looking forward to v4.
+>> > I hope I have some time to rest before, but probably not :)
+>>
+>> I should take >=3D 1 breaks too instead of working on this when I'm not
+>> doing other stuff, but I already know I won't :)
+>>
+>
+> Maybe if there is AI outage you can rest :D
+>
+> Thanks,
+> Amir.
+
+
+
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw8lLgAKCRDmj22qf5IG
+XELsAPwNuKdSnH9OOeUU0WOCuwQ93MlYlu4XpqnAszCzIazLZwEAlbCctyrVKNRO
+p6mjzQjs269WDvMM69lAx1TvLY+PiQc=
+=m5MA
+-----END PGP SIGNATURE-----
+
+--a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f--
