@@ -1,117 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131473;
-	b=SSve7OqMbFesGEJZoD6Un8NirNhhXvp+V5DyzuAQdLD5CM4+29EQHsGuBjTh0M7QwntM
-	 m5dlk6ouAlLkhndwgvP6OdvYZ7LzYTE/dgy9OKP+bmRAOa17AoomBzgg11iJWnYkkj0Zt
-	 cl4st0/0h8a2ZRYuUraEkqrJhiGW8prEcTL3h6PKfVTM43zB51H12/FuQD4wL2cLtYYcy
-	 x5CquUfpiBbIvcv8G6kjknpf4wXOw0WXf0JV0T/zyyke+8ZRpH5goB/cmSFNYwNvjXZA/
-	 NGzNrjxAp1YPwGw85yk0Fm6d1/vaHVfp+ku5Cb045FaAIm+rjgR4v+GGMKOcKoBVlUw==
+	t=1796131485;
+	b=lheiYI+yZjuDy/J1zxb0oFd4ThwfK8EQ0kjW8/ullGb1GoUdIPP+vM6foP1fwC6P5pIF
+	 uYGcitT2/Rf4D7bEIiDBJnHdFBTE5abVC/vua2ApI4C3tMpLPfmmCOwpAlYuVfBzKPzNJ
+	 GtBtqiTNVL2JROi4r1Gwr3PAMFIlP93N4FErGP8SCIu+3KRtfChcf4TtyZRQv63awa6Ky
+	 ebZ1e7/M9fd2LbpeVEAs6GIEgDmhAfQtgkfCRq0l1RROySEcHIwwpGsI9G7DSI0hgsbRR
+	 5CTEKFWcAraGPNCvVDzKjZcL7FuhYkjgYQL/0X4Ihf1lMvIBFAn7aqfyI1dcsxm+WYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
-	b=e7gHohpBYnFDrYRezUu84V2Lcxidc/ku8EnwtVLCPLg1kfd4w7OmvmEJEqN1lPrnN1/q
-	 M9EeCUpf5x2ARNxR3Y36Q/D2yZzInDUXHo/PODKj/i9yjSCgSJnLD1aeOltra7hfgc9pn
-	 X8RxhP3b3OVD7Oli4UG4zN0G8LxIsn/B0arXEMe3+JDC49d3wE1aUv7lBhKsgjvRtmBId
-	 ltJ5gODUcepSotQW0d8xpHUPxxRVFm8SCvm4LKR9/Li+ObBCHxBKVR8aOpuv08Dq7jyIQ
-	 2gr1XF/59weZchubR4+l8d7qvN4zDUI74akwV28e0QXKttPaLRuLa42wV7o41q7nLWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131485;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=i4ZKueFcjEPZMihAbe5n6ouVPP4fZwO1xDJZY345UDw=;
+	b=uvVSWepuP700RCeAyp0wFI0hV1nNVrKpk2vDcOqJSLY2q41d+z17bLq2AsAWn9V91l66
+	 Tqzuf+SNNm3bTTyp9tFLAj2hXErbwnEHYtbxCp5aE+IPpDHZqZKO88/IsLOgBpz0Pehk6
+	 M4jmouuq7WMvxZti25XM6WEW1K35CqBxwlDtxMwNzgY7wAi+4iO0zTYf83WTcTmC8jjjq
+	 lcEuDrHc3A2anlptaujvY17CqDnBS5snJ4EBoAElYcTj0sT3OdTxC7bpAnaoUv15XXGvQ
+	 U+f88i8WQUxxJ22dz9pZ9nmDpB19UeM4lXj+hQWhScu8aIzSOtQE4QP8JULNpA8A0aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebbKIyN3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02381606A320
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 13:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02381606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDE2606A325;
+	Tue,  1 Dec 2026 13:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94962d80d34so662935785a.2
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 05:24:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796131472; x=1796736272; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
-        b=GR4U+BaePDaabNS4hO99tAfufjfEadpfJcMHQUWq/oqoT+uH2te/qXddRUBTTwyIOh
-         TuvNEs9KodpgdLq43rTirVRtokePju7mv4qeCbm199Bg+wotESEJgc/YEl5IRuGCX9WX
-         42nNC1VQqpvOK5BQOMk9l/+RfP2m0JPQpb3ttnOLxy5+qSYvOnp8JIjzgt14CurETnP2
-         WZ9FlhLKeq9hFdgV0+Cx1oIC8TEk5dAZvmd6XW1YNAIDyFaDIl8qjdDZztLhs5FmH9Sf
-         xgXrqBtLMRbNz9FBxb4qog9jakDmuYW1QsKGWs6Dt1hx8d1wAIqaoat9Y6caH5I2/eQv
-         3FjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131472; x=1796736272;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
-        b=I3UQOpAlSmR6nLsVEUhV/YvSdYknciuLP1UBOqJD4hiszum8Wd0EwdZGm4xxKb/rED
-         O/HgM06Pl64WXhy6fYUNELeqPtVTR090IdoJvs2EckEc5gCEEqC2rtITr1IPNnVq4OrX
-         7X3K3BauwJwroZVr5QzCJFFwNdl4ndc4C+zhhwRKC3j/Nckrq9prEo3cwK9WCWd0Kzv7
-         gQ9hKCScsHP3KWffIwsaeFm83+T1oD1st9YM+OLcq+fi2LwNSOHArYDyWSfcWKL/o0La
-         b85OCQYePATEtBkHrdbFU2DSdxcHssWzggcL/xcg/jAu86mEmdge039LdfeJl42Il+mV
-         WGuw==
-X-Forwarded-Encrypted: i=1; AL+hErEcLXHXwIU1e4DQCmLRSuIljbod1kEF6U0ZgbkdgJdfuPRxT5jVohP5u2tibkq8BBrIwH4hlZvX/8s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WuzTKbQaeNgZ9v2xHGIEKukjlsNc+pFgoTp+N1XV3g1mNhL1f
-	GU762mK8UuWlJhZFXOHv5IMjaYVMLO4diXP5wLOqcSUT9AeZKLnFmz0HjICyY4ffd8yI+ejcLz8
-	9mz3d
-X-Gm-Gg: AZFdTZcHOTy2z5ZjjB1A4ArhzxO65AwmxZOrOAau+8gYQ+JA1TIxdGuVaKUc4hmB3Hb
-	1xgzJl0CpJ3NesVEFeNegIvZOYW7xara/SdtQhlk7AxRhrdjSVtsM/Me23A2B0Zughe1yxAMeX6
-	8HIj3/r7zjVSOEt+w0CfHL3MPoEN6qvq8b4XLKxH5+emHJNUkHChJo25Q6hNrv0zEagzkratXoo
-	va8U29TvC+ISc5rs4kI4CE7gR/VLukVPhlh0xrySpj3yH0Hz6Tshgnu+OOwosNlw5oZ7PhQUXte
-	iDOgcz5xjP4vO846QjyTt7IhNZCMl5ytYGYqebBKu2b6VP3g+eAmRMJCI7dFlCoqS8NVVNFYrb4
-	bkFzMNXKpqaehpF/toyREzJCenuN4uL57ZwD/yvEX8sUnXVnAK4tM+XxOqHwONIxnLmClo6j86U
-	ovapfw991dbS3hLdgp5BiKeTHdB3qL5+sK2XnSAuosRrBz7TokKkRiSAet21754w98DQ72bve6p
-	JGLZVpGzRKzlMwpnqsd5vDrZUrpHq2oR3rdQOBg5Q16QjgbW03ysm6jlDer3i2smPprM4E4/7Dx
-	Tyoe8A==
-X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6696002185a.30.1796131471871;
-        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1592752885a.32.2026.12.01.05.24.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYNqQ-00000000nGO-2rq5;
-	Tue, 01 Dec 2026 09:24:30 -0400
-Date: Tue, 1 Dec 2026 09:24:30 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
-	acpica-devel@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Suzuki Poulose <suzuki.poulose@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Jiri Pirko <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
- attestation provider
-Message-ID: <20261201132430.GD1856591@ziepe.ca>
-References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
- <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
- <yq5abj755g1o.fsf@kernel.org>
- <aw7HFiB-fgaf69_R@e129823.arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebbKIyN3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6201F0089F;
+	Tue,  1 Dec 2026 13:24:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796131485;
+	bh=i4ZKueFcjEPZMihAbe5n6ouVPP4fZwO1xDJZY345UDw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ebbKIyN32DBq+vuMVz+CoHXUWQU04RM0ynrcgObfFkMU4afqC3wJmhoouubwXtIcD
+	 mYMOLxY5w59363AfEmeYcl5d5A0OzSF5xPn1DvG4Q9zJsj3IQl0advp3lb19guCnCK
+	 8czpA/bU3qPumGijYlPjqRXIRWAkb9xRlrAdcjTjcIqPYgpdBn+sEDy/FO/ct8ms6Y
+	 P/XvQMkBSL3vm8uANVMWVmxrlRPMuw169En09Z/TvHR8Bmg4GxTb0PvI4cOPb7A4CR
+	 dSiPf8ctvyngepEO6xbMC+7ZSB5ehsZBMZcmc0fRCcV5KQsonQvzgf1qm4G5CJmg6k
+	 0i7xWRX03aOHA==
+Date: Tue, 1 Dec 2026 13:24:34 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chuanhua Han <hanchuanhua802@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	Michal Hocko <mhocko@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Hugh Dickins <hughd@google.com>, Ridong Chen <ridong.chen@linux.dev>, 
+	linux-kernel@vger.kernel.org, Chuanhua Han <hanchuanhua@xiaomi.com>
+Subject: Re: [RFC PATCH 1/5] mm/mmap_lock: add vma_start_read_rcu() helper
+Message-ID: <aw7IZ8i6pz9yHEYH@gremlin>
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+ <20261201131135.2914944-2-hanchuanhua@xiaomi.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,21 +71,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw7HFiB-fgaf69_R@e129823.arm.com>
+In-Reply-To: <20261201131135.2914944-2-hanchuanhua@xiaomi.com>
 
-On Tue, Dec 01, 2026 at 01:09:42PM +0000, Yeoreum Yun wrote:
-> > Could you make the above a helper that can be called from
-> > arm-cca-guest.ko instead of making it an SMCCC driver?
-> 
-> So IIUC, Do you want to move the abovce not under driver/attestation
-> but under driver/virt/coco/arm-cca-guest while keep one smccc device?
+NAK. You're not doing this. Any of it, sorry.
 
-He is suggesting to just use function calls instead of creating more
-struct devices, but I rather like your solution and think it works
-better overall..
+On Tue, Dec 01, 2026 at 09:11:31PM +0800, Chuanhua Han wrote:
+> A later patch makes the MGLRU aging walk lock VMAs one at a time instead
+> of holding mmap_lock for the whole mm. The walk only tries to read-lock
+> each VMA it finds under RCU, and skips the VMA if its lock is held for
+> write, rather than waiting for the writer. It does so in two places:
 
-But you don't need to do this once my other series lands since you
-will just extend the existing arm guest attestation driver for MR. It
-isn't a new driver.
+No.
 
-Jason
+>
+>  - While iterating the VMA tree under RCU.
+>
+>  - While holding a PTE lock, inside the RCU read side critical section
+>    of pte_offset_map(), to hand the VMA lock off to the next VMA in
+>    the same PTE table without dropping the PTE lock. Waiting there
+>    could deadlock: a writer such as mprotect() takes the PTE lock
+>    after the VMA write lock.
+>
+
+No.
+
+> vma_start_read() does not fit the second place, and is awkward in the
+> first. When it fails, it leaves the RCU read side critical section,
+> which the PTE table mapped by pte_offset_map() depends on, and the
+> iteration has to look the next VMA up again. If the VMA has been
+> recycled for another mm, it also mmdrop()s that mm, and __mmdrop() is
+> heavy enough that vma_start_read() already defers it until after RCU;
+> it should not run under a PTE lock either. lock_vma_under_rcu() and
+> lock_next_vma() build on vma_start_read() and, on failure, retry or
+> fall back to mmap_lock. The walk cannot open code the locking, which
+> relies on helpers private to mm/mmap_lock.c.
+
+NO.
+
+>
+> Move the body of vma_start_read() into __vma_start_read(), which stays
+> in the RCU read side critical section and returns the other mm through
+> @drop_mm instead of dropping it, and rebuild vma_start_read() on top
+> of it with the same behavior.
+
+No.
+
+>
+> Add vma_start_read_rcu() on top of __vma_start_read(). It returns NULL
+> both when the VMA cannot be locked and when it is detached, since the
+> walk skips it either way. The caller mmdrop()s the mm returned in
+> @drop_mm after dropping its spinlocks and leaving RCU, and, as with
+> any VMA found under RCU, checks that the locked VMA still covers the
+> range it expects.
+
+No.
+
+>
+> No functional change.
+
+Not true, you're creating a brand new API and expecting VMA maintainers to
+maintain it indefinitely.
+
+Also to give you free review time.
+
+>
+> Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+
+No thanks.
+
+As VMA co-maintainer let me just make this simple - I am not interested in
+changes like this from unknown people, at all. Sorry.
+
+LLMs have changed the landscape. Do smaller changes first. I have no
+confidence you understand any of it.
+
+--
+Cheers, Lorenzo
