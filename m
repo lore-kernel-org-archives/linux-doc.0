@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145429;
-	b=cp+f5yBcEO1V9/s+Q9Qig/7L9yPy5W+V7CbZJyBXsqdEQAQ+Op80GzCBVUZix+3dd8t/
-	 aEYXUoPCHaj+xPiVEFXEHGnPCiALR0WSHFgbBV8Jts19yRcGyGv8uLDXckk1/lsXQiqq7
-	 7eU5Uq13JJzXQfIyv9MJZLxUphBa8vjI7/HuDgRX33KR3vk88XOOvixT6Fc07l0pp0F6W
-	 La7BOJdPrxWufCd3S4Qtt5QG8SV1oOcaV3cjFmZB+iEGHDy+jpDMT4VQ+/qasXwzdSPOY
-	 cLuFX+XlCxheEX1R7fkE1PHreU7zmAdsAd6/IOC+oYrXgPT2946Uo0whedmM8EHpXyA==
+	t=1796145508;
+	b=oa6pd0rWrIts0CcUo3rheAKORXXcLvofvknDweJ6y4cDF0Kn2Mwue+Ovb0ZU7007HD29
+	 be/mpYI0Ny7OgF8UFFxgQyRt0HbKBzn/IE6PGkl8x/tAqeGyr7GdWDwnF42fe1eS8ZjSe
+	 z4tk41pHQ+wDwZYQhImif8uodSQwKD6zsuWHeZdG+XBW0TWRmoe9bws2J+v/rlAPaiMwf
+	 Zkq15AVArJDI9dhc0o7iplcmRKNkVqmKf+zFeD99V0zOpvbZSBnNh2zZfTynYKx+aTRXu
+	 hswNiPYwwIct0XAvzd/ZN1mIRWtqGK48CyfkQZ0ECFn8HdwMaWwchcpNb0vOUXiyRMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-	b=JvR7SFwz/xjdcqPIamsHvcfpEKs0tHyj7QnDq4T4LZBkMScDcQO3MDrpJFXb1NZlXSY2
-	 1lVD4dnrJ7RgvxXHf6fWFX/aP1Bj9xFcRoBQChKvnIDyY8dat/Lv/lh5TgXoJKIDK84y3
-	 r50jpdgjJRcuRLiYd8Yd2zkBD+RmhLUbMV6lU12Cn7xPMxI6h2dv/OF7QiJrRZF5rTqI+
-	 5UIe193g/yHvtjKSQUUrqRjUlNZxYdnZk705r5c4PamHjaTYP5Lgp0BOrXDmha7C5NzE3
-	 KWZCl+TSIg0MMmaSlFXky5+FNSGwenQ7AlgE1iP84bR8GP2819l0qllmkY4vpM8CAog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145508;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	b=BLLh1rxp41FvSQydceYaBLpKo0yIkcC+ePc+G7/GySI8ZRG4D0o6Itxf+98y3VWo1Cn6
+	 DhbS6Lux5V3XtftsHjBOEhwY/ReCVJThIt1MAaOcq8whm07KFzzN2DQjl4aHH4r9qHkKf
+	 dNEPoDmG3zONt2a5QEd9rpnKUhHFIj5PiDVnlcpb5VQAsfOCu6QV2NjiFDquHEZDK9p+K
+	 jzso6s/SQgmw9SbmfR2TwXU0prEpu3i+bX9Fn3fWPtlEv7S34JgaPPJFhD0Bpq+nP0+CY
+	 f5uzydfGsqSgIEneAkQaqvlcmQC9XVCVpW9vsgVpBP91L7cdvWxGrVMoBbl0Dv4ijzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPIjXFwS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bseoetwk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9633D606A31A;
+	Tue,  1 Dec 2026 17:18:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bseoetwk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796145508;
+	b=vLY0Sc56daz4Y6c1J7hWIR9aDW6IrSAyeKqb8nIm0rBNH1rszMvgJ62Skq5+ZPLCq1DT
+	 LAQBwNSa+47JS1EdO/PpTiskwa1/WUV6XrFUjcjWxvK0LWiQRGGe2TzAefXRNcIpaMIEV
+	 VgStKTGp9dalXD3eVhjfbUGkEVO7LURFZjqhYPCRzQ0f/khe17jP7Sy1DLorS+MfBNaX2
+	 M+0rKiXcucehFo0Metytt1eP2THaqYjnjJ+HZBhrXpW44bFXZmzxfTxY6W36c0UD8PlVN
+	 QZ+xfybUPzVCehRWXPDpFUWKHS97vIxv2D7pkf5NiJDQWcJ3dwn0tP6oUBJX6pGVmMQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796145508;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	b=JQdf4CZic9nfPgEEqUsk9qrpoXAIUJGlpN3XDtdjirGCv8EBtkvu0wzOzpxRrUeMvCB+
+	 YKRMBxLT20ro9p2qG9eje0wGi4nb4U8G8OzRCmgQan7C2wYr2+4Sz2XAZRI1o2Z/zyCLd
+	 gOdocJhnv2DCKxG7ZRYBscTQ3VLC8t8u92Y8blIDFrHT8l7STRHbyvbIYTwoMFfrLOnmu
+	 NqG7wrumxM3fgd3JffEEcJ79PnvbdxYLQyzlH9C+/inb3VDSBm0FOgcOsRNQv7M74jkMU
+	 bT59yo+6QyBzWBq4gS13A8pj0o9QVIJz5M7dCZP+NZZKQVtH0CSaHjSSw1L/GWvU6Iw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56AD606A325
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 17:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56AD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPIjXFwS
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55be673e029so2825711cf.1
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 09:17:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145428; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Znna4yK/m6/E7XxbUbOPbKVepImNXQDSPAvo6zjQUtVi3OT5pAd2nV+C0M1tq3QiDi
-         2FBCUzTri3Q8cwJts5a5PK/ICQ5ieWQ9D9qPGYD6WNTenqIY2jC6qFxCBfJk5540tCHs
-         JeL3tpuVDR2583yh68dhmHiDhvY+BXEcxSJ0ak22qsk+BhiJMEm/Ag1bhR8g7jWX4wvk
-         WXo/y9LU+HXt/FLVSfaYLP47QOnzfVo1YhZ9j1wlt7j6FE08OrYjhZzChr0rsL6/beUI
-         rJi7MkmznqL281cn88MUup7FWrGowd5fgUWnDIXZJJzrCAzMXMyKs1cON3t6Ee+YY4nc
-         EcDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        fh=/0uhbzuUOdk0c4SaNhfNFb6+dG8TduXCTOZwXrejNCM=;
-        b=MLJIGt/87CKNQ0PmOCYW/uNGz/48UKBOw/phA59YbnHL5T+RUjgmo9sdJ1kEEKfKDz
-         X8WxjTDR0bPcRLjlzLqEXMy0h4jD8mNnDBX5lx4pYLY1Fv3JrDC6WWrsDauTAV+TZxiz
-         FG2PiEEoiZy2lXGy7XwuDuugw3wYDMGEVvQZXG5A1IojN5AH/l1GlWIqxOfHqvIOZKJa
-         xBD2/Zck1CEMAZ9XRfS+9c+bRMX1kdMaMao9iDbbSF/ODZW31d3H2SP6xYsg56lr3MEd
-         C/JZwZ4QTaHddRzYPiCBdK0xa8dFwffpDnSws0xxyhNycFgTKqHFVATPlUrt4XHUCiJ5
-         zU7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145428; x=1796750228; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        b=OPIjXFwSJCRVF6J5oypftuBhZR7TDEcUg2ehG53B9zvz/aRg4MTJSpYjZZ9OJID6MW
-         pDmauqQmhy9Eo4J50YVlTHb2y2LCzQr9cf9kh2bEf7HF/D5YAaml4TTQixzBSRxfGNPF
-         RqlXEBuE+D3tCI7iCdmmrpUZqFgSVcn6VQK9JzlJk1NqaEpxKGYarJ19yUW7/Ahf+bbF
-         RRt+/aZiBpXioj1G7S58fl0EofAd1vHhEj4Xau/jSM77fHfxl4EIQEnkE6mhnJVkANEW
-         o5ABWnnfMOo6iozqjyGCjzyWqhe0yfjKd5OIeVf27LrYlf7t/vxawtDSWJlUCTLPYDFX
-         IDXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145428; x=1796750228;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d25of67WiqfBoysIVfLhhMfDlhfLxFSHPIbTo1ijQ4Y=;
-        b=Apokqv5XJLbt6Hz19aziZN+ArJXUKHuvnr0qRpNERsBTkH1SfzfB3xIxe1qcoA7J7v
-         5yZB6ANQhdjO22+Un6RHZGO0KOjRViJBPnHWhE0bBQfL8UfFnDsg+Ei6JW9nq4xIWrM+
-         OdUpw/r4BWzJHk7bEeCohISYvu3ZovCkk5H1Qns/7gyx+V9bAmWS55RIf+99uTeuIkhU
-         6b9l2I7yxSMW03H7xKOIG5fXmzLju2U6xBVO4PhZBp5rNBHiSCkWYRcjkG68g/5KjhDN
-         ZUeorjteaANbypj03mLRFZ0G5gBkzO36zc2gX7+NTb2Xvw5RAQ9aVusQZQLjVhwZF3Fk
-         vMOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWUnYD04H0SloH5P134VCXy/2s+gegVKxoVe9OAPDbRCd8DSXODdUPaeBiw+TMNJzlZx4Wb54g8+c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8a0AUYzYu9jPSDy4y6vtMDgDP/PKJsAFWXfKUwfztgNH/aziKW
-	HZAu2TDLlG5G2HUKBMeCrYIoMOzYWq6bxP/I3eq0CTnNA+idB6zEmtn9sCTYfRiIRHJ/psjNrE6
-	FOR+nybOtPhY9tSLULy+YNcTnJY4U+mzE9Xh0Yigz
-X-Gm-Gg: AZFdTZeAhKBOciz4GPfdVl7APx90+YtKw/TRxbUH0aM0wqEKz/ZmJZV5XVumYDszeG+
-	xUv0OI8MxghOd4//ddQLR/QSocW2uZMwFsehczdz6aU3PlESUDPh7IfgN2MWZvGk15bfAXBQThd
-	N0f35NNEOVRqqMeJffrAuebtwT8gw3zYJKcZkn8j0W2JS8CIFMlwcvQRV7g4AKz9MCExDtsKU33
-	pt0WfhSpx5FrE7HhQ5fk0nFmDz8L0pkBGPNk80lpQej7Q6wqVilHFIdSXOGb+v5gW0vzXfl66P4
-	sjUaYRavB2Xxb2bNrAyw/w2fZ0H4V0/QAkQnmAiJXAzDd2RBRPA2s+eP0+TOyoSrfoqlBu1APYk
-	X6t0LW5NQeHGJvii1nd6yKOtHRKtRBrRNbywec30dAJ0gJJRmuMRDelX8B4DEhX125RtRyuKuWR
-	PfS9D2YV4QILR1CvJmvVwTn5B0wIY=
-X-Received: by 2002:a05:622a:5a12:b0:536:6ea4:e6a0 with SMTP id
- d75a77b69052e-55d89047302mr91707591cf.11.1796145426922; Tue, 01 Dec 2026
- 09:17:06 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D5C11F00899;
+	Tue,  1 Dec 2026 17:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145508;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BseoetwkrmVpTNgfB6HL1F+ygUkTdfmTZiOmqyMF5aZFti/0b7OJhfN4+UG/N5lPW
+	 YAMV6OG7SuDP4TO794IC+Vub7USn+wQoN+0RdZyn3as2AG404VrobzCoR9qZPYQxIG
+	 4w2hur7ArpVmsyBEdERxqLHzqFZJhY+ohht96EL+U6mKbpGKaECRlEy/vHHOQV8qYf
+	 gHkgr+L2KLzouV9SFreoUdDVy0hcnujHAASzFiUlDtPKTIQsfDmpTIICB48KQe13/Q
+	 6nQ3afZC+cZAG/eAZsCLst301z6wurdb47khq9TSXR/xRuGdNccCc1OkQNWxch4bpE
+	 zlh0jGmIkFLbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA38C4EEE1;
+	Tue,  1 Dec 2026 17:18:22 +0000 (UTC)
+From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
+Subject: [PATCH net v3 0/3] net: lapb: don't call the driver with LAPB
+ locks held
+Date: Wed, 02 Dec 2026 01:18:15 +0800
+Message-Id: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,120 +84,76 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org> <aw7zsnRt4sNq3Hqn@gremlin>
-In-Reply-To: <aw7zsnRt4sNq3Hqn@gremlin>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 09:16:55 -0800
-X-Gm-Features: Aa3M54q8stYaf1zURRXPIc7b_mjEd3--d91YFfVCQpQZXibta2aCovH9nUGwFmg
-Message-ID: <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags for
- PMD sharing
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, 
-	Adam Litke <agl@us.ibm.com>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, 
-	Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, 
-	"Kirill A. Shutemov" <kirill@shutemov.name>, Sasha Levin <sasha.levin@oracle.com>, 
-	Guillaume Morin <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMwQ6CMBBEf4Xs2U2gjQT9FeOhLYtUcSG7hZgQ/
+ t1WL5O8yczbQUkiKVyrHYS2qHHmDPZUQRgdPwhjnxlMbdomB05u8bjyNIcXbhab1vZDdznXxne
+ QT4vQED8/4Q2YEtz/pa7+SSEVVZl5p4ReHIexVG+niQSO4wvRhNz3kAAAAA==
+X-Change-ID: 20261202-lapb-unlock-v3-163df89502b8
+To: Martin Schiller <ms@dev.tdt.de>, netdev@vger.kernel.org
+Cc: Hillf Danton <hdanton@sina.com>, 
+ "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, 
+ Xie He <xie.he.0141@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Eric Dumazet <edumazet@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Willem de Bruijn <willemb@google.com>, 
+ syzbot+8328573e4d0514392471@syzkaller.appspotmail.com, 
+ linux-doc@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, linux-x25@vger.kernel.org, 
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145501; l=1840;
+ i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
+ bh=inLjHHJd/iLkHv67GqEdQbuicgWBvDTPNq696yANwxA=;
+ b=ouXyNeH3gvJxcqWH2Rmf1MX0HzezGKPdnu3PKjhufLd+WFNGZjIXgKSmPNk2REiw7kj1Y0IhZ
+ wDN+j5Hyuv5DQyu31t8g12Ug409UrPDxqOVbBiO81xVBztzRAhNHZgY
+X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
+ pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
+X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
+ auth_id=1634
+X-Original-From: Yu Gao <SuperSkidder@qq.com>
+Reply-To: SuperSkidder@qq.com
 
-On Tue, Dec 1, 2026 at 8:51=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.or=
-g> wrote:
->
-> On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
-> > huge_pmd_share() currently only shares the page tables of another VMA i=
-f
-> > it can read-lock the mmap lock of the corresponding mm. That refuses
-> > sharing whenever that mm is write-locked or if the mmap lock is
-> > contended.
->
-> Is this much of a problem really? I'm not sure this change is really wort=
-h
-> it?
->
-> >
-> > mprotect() holds the VMA write lock while changing the flags and the
-> > page table entries, so let's read-lock only that VMA instead. As we hol=
-d
-> > i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
->
-> Ugh lord :)
->
-> >
-> > Add vma_trylock_read(), a variant of vma_start_read(), that does not
-> > require being called with the RCU read lock held, and will also not dro=
-p
-> > it itself.
->
-> (As discussed off-list)
->
-> Hmm you're not adding a variant on vma_start_read(), you're creating a
-> completely distinct API for obtaining a VMA read lock, without a fallback=
-.
->
-> And one that relies upon the caller getting things right re: dependent
-> locks.
->
-> And given what we've seen in BPF recently, it turns out people already fi=
-nd
-> ways to open-code things to be broken so I fear what they might do with
-> this.
->
-> Also note that all VMA read locks are trylocks (yes I know a lot of the A=
-PI
-> stuff here is a mess :)
+syzbot reports two lock cycles between LAPB and lapbeth. LAPB calls
+the driver's transmit callback with lapb->lock held, and a lapbeth
+device on a tunnel that routes back into a lapbeth device re-enters
+LAPB from there.
 
-Right, it does not block on contention, it is designed to be used in a
-fastpath with a fallback that would block.
+Patch 1 stops lapb_unregister() from holding lapb_list_lock while it
+waits, patch 2 bounds lapbeth's receive queue, and patch 3 sends
+frames after lapb->lock is dropped.
 
->
-> Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without =
-an
-> mmap lock already held. For now I'd like to maintain it as that.
+v3:
+- cap the TX FIFO and limit each drain (Sashiko, Martin)
+- add patch 2: lapbeth's rx_queue has no limit; with only patch 3
+  applied, a SABM/DISC flood grew slab by about 200 MB in 150 s
+- fix the schedule_tx() wording and document the new API (Sashiko)
+- add __releases() to the lapb_tx_unlock() prototype (Sashiko)
+- Link to v2: https://lore.kernel.org/all/tencent_3E0B7A77095DABF2713232EE51F7A334BF07@qq.com/
+  (patches: https://lore.kernel.org/all/tencent_BFB53B9AEE4AF90B99337798FB43DACAC506@qq.com/)
 
-Completely agree.
-This patch does not introduce a new trylock functionality. It just
-exposes an internal function, namely vma_start_read() to the outside
-world.
+v2:
+- fix the lock order in LAPB instead of lapbeth (Willem)
+- Link to v1: https://lore.kernel.org/all/tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com/
 
-Sorry but NACK.
+---
+Yu Gao (3):
+      net: lapb: drop lapb_list_lock before waiting for users
+      net: lapbether: bound the receive queue
+      net: lapb: transmit frames outside the protocol lock
 
->
-> So overall can we drop this patch? It doesn't seem critical and hugetlb
-> screwing itself over by being built as a series of hacks-on-hacks seems
-> like a hugetlb problem :)
->
-> This seems like a perf optimisation rather than a bug fix so I think it's
-> safe too.
->
-> (Also not really all that worried about making PMD page table sharing les=
-s
-> likely, that is a cursed broken thing in itself :P)
->
-> --
-> Cheers, Lorenzo
+ Documentation/networking/lapb-module.rst |  31 ++++++++
+ drivers/net/wan/lapbether.c              |  26 ++++++
+ include/linux/lapb.h                     |   8 ++
+ include/net/lapb.h                       |  13 +++
+ net/lapb/lapb_iface.c                    | 131 +++++++++++++++++++++++++++----
+ net/lapb/lapb_timer.c                    |   4 +-
+ 6 files changed, 194 insertions(+), 19 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20261202-lapb-unlock-v3-163df89502b8
+
+Best regards,
+--  
+Yu Gao <SuperSkidder@qq.com>
+
+
