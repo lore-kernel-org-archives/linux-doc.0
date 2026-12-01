@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135228;
-	b=oWHFDUkZjPBqeeDvfWKWZX7u7G1ytbLKJZ7YDrs7jptMbkSNJfwvZpF8B4zy/tXnCau3
-	 I0+otVUo5OUMN3RloUnfB4DWDqIWpNdvX9MqPgR4Ecu8uwkxLCoZmhn1D4JkIFkKeVRlD
-	 bbnMIJPjsmsoeCtC/+pvdWyW+Jb5TRPGQZpitUfNfecEgMnXoTlTWhcjuIYPTyuMJDYEx
-	 D8/gfU3o7NA2Op6lKQM7cwyiuPujgSG6iQdkQK6MRVK/O//Jc0ClEwzPLwz4kaZaGEOOK
-	 1KEvARPqhr7X79KOsZG2Q/FZ6lW4CANjeoRzgpXfkC8qzsTiMGD6/8kjX7B2HJHBC6g==
+	t=1796135234;
+	b=vqTPtkbn8rXUzfTTdHqgcFpqysAUaJUrs/CmME7RWTnao6St9261Bkdz4De0BaR3/CKj
+	 YHRUROvn3mJLBeEMqmlhVKQiPdLqb9mLO+zSQHw6fLTx6B+In64ymQHxjkrRsGCNEjRmz
+	 8Byv+hSsVzj/8zv2KIRE4/yetupJzY930pM5YZyeTYvphwoQkp09cuUOWD29JTuWF9ada
+	 1K0xkym3f2Tq7I3K4zGvjrBSfSN90RLgjChbEcUCfASoUjv0YcloCOxCP1Q3wUlVCDGOS
+	 Dy/1qfWFzi4qKm/0y/VAJKC64YtgkBDaN9dptr+mFmmo1VlocErsXRynRNkkHSXX3xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135234;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
-	b=ccFCFoeQC3FU0Kxtj7jmTWb2uqJl1lWxKjAx7+rQVDmbjuvLc8h0sE1UePvlBPzCEjz6
-	 a2lGRN/cm70ZbJCkPxTLmIyxLaEmoypKqAG3Kvekbri5XCbewmI8YBoWATPNE7FnyIKl+
-	 gMYtFX+xqVTfPM+CGoDQmC05wx2/w5DzfwnM2hZZzq5EjWOwxdui39Z7y+YvIC45N15a4
-	 ZbcZQJH2ix4umXUFY2fvq+HLlA5YHsiT8abUuUFq59FDPvcCpLNW4IAA0g4B5j/vcFp7A
-	 lKMeQ8z64D4la/pkPEMNs0HvZvX3Jam1TTMZUlJLNXjt3VdGxPAsD7zy2AutDoWvM9g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hnkf0om1e2qwi4KMPfeiQi3i5uPrZGLwYdha6KIO15o=;
+	b=W3fnAErLlxBsDsjCfs1ZpWY03z1idJm2aD9YaVrQVMoXt1xSy/agxtmYAjeCdZSQgq4y
+	 Fr2MTSqHIy4oNO4m6jqs3y/BtPM/+VFwOY6meYJmPtlyNg6z/au46CKGYjz+/ucNx7d14
+	 MUYZPm7chIGaryqGgtlulIERezprPYbaKbkVyHP7Zmj8ZuxLgwYm+ibcPi/hNFiP+ohyB
+	 hEB6fp+W8Ee1fZbn9ceIipdKGfV/UW3THb7Dhj+VjK4vXb8Iwfn0IRvkz0nc/x+/WeSXp
+	 jbvk7qPbXQdcezPWwgIMwXVFx4ZsRZoKQI8tja3Pi4gWjLqd9fbxhuhwitkKuD0Okvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uEseRk/c";
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXnwslvw;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C8D606A33F
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 14:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C8D606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DCF606A32C
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 14:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DCF606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEseRk/c
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so6294063b3a.1
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 06:27:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXnwslvw
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b600fae14dso4492967b3a.2
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 06:27:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796135228; x=1796740028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
-        b=uEseRk/cQ4AqNrBOyRTobwvVOkByxsjM4PoVhRTmgPNsEWn9yROASw+BxEBno3ukCy
-         5h3D1j5dm4bo//aDjxQci1mw1E3aII+uX/txSEF/zXfbrcYMxL+UYbF+rUESyou63zB7
-         KYWPxLtCUpHG3Tk8p8vdyEBCQ7qOq7lonL4t/FD7R8bP8vDYBK5lmUhM0ZY2WlIwZNXe
-         wQ7lq4tNtL0SpD2O0XHJQVMWr9Jit0SZBv+NeWUMM9P5coToQBBUyAGxMoU+aM59+65X
-         USkmxxtqpaNYLS2BXc6LThG1V3lFFz6LgOpU4DwQNjMf5bEn63STFLxONVSmLW4N6Xl/
-         Bciw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135228; x=1796740028;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796135233; x=1796740033; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
-        b=UYFiKLm2h3CBjhVm0CXa2X7Ym06Yii14bYO7I789MtQ0XEzLBYXiaWhLyEU+nHOpWp
-         jsXCBwxJ2Ej4+fO6YQHJynd3X1MklaTG6Foxze/wCVgKbLVXC9/EMjayQfedJcENSzDC
-         cFx6Kq+87jF+N1QjpRPFVANc4Bt3OC3iceaVv+CYe+/4+bYi2cJicpp89LJSVQTj3b3v
-         7xXhVO2kJjMeVPlSEy5IP1dgiS3I8GrUSOE5pR8DHhNA01qwNOdKrvRiZYGnsGxls9KL
-         osrWBhSWcStFkrR4YJfwiM1XRjmJPqB2AVo3PXGBsuDEfq4ytDJ9E6KLOU8SFCdgRXDa
-         6mHg==
-X-Forwarded-Encrypted: i=1; AL+hErF1j+euN+WkLcfNU3ZJeDfIsLUgW3YBx+yD6TO3oebJvcU40b08qzCHOaHXmJd+eWAz5zYA1xYcMXM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w06jdxCSOHuHvWZj/qe6z2q2l+pwapTHaSKUx2N+YSbd9QusV
-	aQGszHVdLhvEBxbmDtgFUEYLyCiHJ57c/jBXFFrLN9L3Fpmu8NNekpYj
-X-Gm-Gg: AZFdTZclkpdF6koDUjGWwN6FLwOuavD8DEr/KvOudUwYvKM4BeYQL5JTY0lKvwBz5Ns
-	9/lt3UxrTRJUv5w49rZZTc6gYA2wrfUosb4uUpz6bB3huKfhUAEkOOtBhNg2/ghrNCefS5QWhWN
-	uOUeKQjnsXelvWRZIOOnjBgUSTOTspD6iUiYbtifZZ1zuEUi5x8hYRD9VAJoc9zIJgInv/+wOUr
-	zT/Z40/79MV/0SFpt2Cmdemfg9LCgLP7I+ShkkdtA5HrQEHgk75NKPKNAvlGVzp6ibVVm1cXiv8
-	KgI1CxZATBngR9mbw6F6lXNW8O/SQfXeBWe2cpC6ObxwgL9S4vESAiZdTr8vwb3tvlSowyrSZ0I
-	yddw2SEClwD8bCkLk2/xiJViHHc0t1hiQH8ZEDG/oCOum3ELz5InAZdpQnDsM5Rcexhe3WJO+np
-	gh3EqQtC6ebJuSiOElk0bLX6kkJro+drWSyg4tHLe3+O0JqZV0qL2NXubioSRIsLX1DmDy5elJN
-	yI1WMCzB5q69wFH71o62+cdWI3eIZU8zA8I27srEium6c4we8pCnutk6AS4lhQg5OBGr1bh2pz3
-	cRjCd3tBNXyWpKROj45udfuz4siICsiw8/TXBH7z0RzgkY9MtOdHoxhMG970wnWUhKkUYOFCoXK
-	yOEWIjLI+7dRfo1aO7BzadghxG+7+
-X-Received: by 2002:a05:6a21:a97:b0:3f8:87a0:9267 with SMTP id adf61e73a8af0-4014cf529f1mr40274087637.62.1796135227384;
-        Tue, 01 Dec 2026 06:27:07 -0800 (PST)
+        bh=hnkf0om1e2qwi4KMPfeiQi3i5uPrZGLwYdha6KIO15o=;
+        b=zXnwslvwggrwuzq8dqUOeDeSImK74O000TIbt4QX6XWxaqcsPCKQfYRsUHLxYqTeDr
+         6Vt2nwAqn1FcjS0Ue6kQiFhP0uJqHj6JhWjsZBm/7Hxi1fi2ztGFn5l9XwJ5YupmbVQ6
+         IFOR21PQZmEOIV/OfoyT5NDZnSsShdb/yKSi/XHkurln59GYwGZXCsfDXeKlzUtNRnHV
+         gbXlxwRdJeHQz1yUjByLgGDF0QkFK3PniiAvWarI4AfdMmVq6cPD8qaPX3Mpczvsbj6F
+         qrHxkAeEhst+zRcJ7ShzMWeUwbkgGzwa7nAsi+60oAqnqKxpaiE6a7mPDiAcfltAUjb2
+         dBCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135233; x=1796740033;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hnkf0om1e2qwi4KMPfeiQi3i5uPrZGLwYdha6KIO15o=;
+        b=pUg8eHSX7x76wa3q0Z70v5zXjFpFwJzREvWDLe7VFgDl3sq3yiUTokvMfG3OzZkQIE
+         mW0Py0kRjotb8K7TUNLLOdcnqCk7e7a1A1m149I+WGLKr67mz6ZunqkVFFDYn/90qKvN
+         Xv9fFpX9UCE96vdv5YSi0Wpr6Ou1npkrszdNABRqoXEZi1eFfia0vPSh+qXt2+yyhKqt
+         3ycmeqgKQpXDwdFbwfGHAuVQtwBsloe0uZcUqd6DqAjBGresGktVt1VbKTyT2em3z8vI
+         CiWAOh4+zd2sNIpkhxIKeuRG679IRg+6vg+BihHptE9vrfR21zyzJ/dRFdXJG9p3SCMZ
+         XisQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmtjSbXGc8c8r/OJ1XEywnFOmps+2islg/ODrCHuFNRAqtOylKLFzDR75V5iW5zP/C40T/3o4mD8s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8j5NHYMmvWv2ESUB8z7rMTrg9Le24qIhjlJRBvJrSukmcjLkOl
+	yCFKcnDg/M9W4VmQRbxbkGDu6LEMkzGC+kH6GOMgA7f3RliDrxWqmN3c
+X-Gm-Gg: AZFdTZcXEPq0VcnIBjtC+WIQoQO4L56T6RQLaQxgkE0ahJZIft9xHfB956EsQSRJlF1
+	k3112dOluB/gg7FWs3RV49l5I5pp2DPTI2lTOL/1ldfx2e48niOigU1ifn5wavFN3NMu5hyUPDr
+	G7qJ1NzstyKNvMapffpF7wJMsAmRom6qX/ydspn2KKdxSgElKzuYveacldQw9cvHeO8tfaFkghk
+	JPfcoXwuaMxS08ehge6GeRUaUOO8TmlaI/EX44VhgC3Mf7dJTUxENYwuDxtnCCq5tUG+RfXBe2U
+	MQCvLm/OmAuQHHhPrzFoON4lwu8m0ZM5iMOrp3+xwf7X8ZThZZfdJwqWEf6CqWHNo3roUAcuFxY
+	kYEkBcw4O0tRV1r2UWnL4zobTcptAzRMPTRmmCJGVtpaMGN6oz/Fmytw6X+FaRs/lFrvpOpv/Zy
+	EtALAyANCbBtPkocu5TWGnm6Wv5vdtT85MVKn8MU1f5NTEatmCtckjRxtc4N52cvozQVBLIvPk6
+	W5HC6qnjXKrL9uXCR/7cK3Wvkx5Y+hR6ba0DLC6ftH7NOGKSy6Hi/QQKwRSYAfbxG+XCmsT0HGz
+	7+r1bHCWNvY4q9hBSAcBepluStTA9XrUHiiQw/g+zdKQxB80Orm8VlGuJr8jG/mpilJz1gxeU95
+	sBquADygYUW4+FuVmCY5HlTHsc73C
+X-Received: by 2002:a05:6a00:17a3:b0:881:cbb0:6a90 with SMTP id d2e1a72fcca58-8c87d80b24bmr34441529b3a.58.1796135232249;
+        Tue, 01 Dec 2026 06:27:12 -0800 (PST)
 Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm20280798b3a.2.2026.12.01.06.27.05
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm20280798b3a.2.2026.12.01.06.27.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:27:06 -0800 (PST)
+        Tue, 01 Dec 2026 06:27:11 -0800 (PST)
 From: Lin Tzu Yang <rongh7426@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -88,10 +89,12 @@ Cc: Bamvor Jian Zhang <bamv2005@gmail.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] gpio: virtuser: add a selftest
-Date: Tue,  1 Dec 2026 22:27:01 +0800
-Message-ID: <20261201142703.900902-1-rongh7426@gmail.com>
+Subject: [PATCH 2/2] selftests: gpio: add a test for gpio-virtuser
+Date: Tue,  1 Dec 2026 22:27:03 +0800
+Message-ID: <20261201142703.900902-3-rongh7426@gmail.com>
 X-Mailer: git-send-email 2.51.1.windows.1
+In-Reply-To: <20261201142703.900902-1-rongh7426@gmail.com>
+References: <20261201142703.900902-1-rongh7426@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,41 +106,482 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gpio-virtuser has no selftest yet, while gpio-sim and gpio-aggregator
-do. Patch 2 adds one, driving the consumer against a gpio-sim chip.
-Writing it turned up a documentation mismatch, fixed in patch 1, and
-two driver bugs, fixed separately against gpio/for-current:
+gpio-sim and gpio-aggregator have selftests, gpio-virtuser has none.
+Add one that uses a gpio-sim chip as the provider, in the style of
+gpio-aggregator.sh. It covers:
 
-- "gpio: virtuser: fix one-byte overflow in lookup entry key show"
-  (20261201024151.872725-1-rongh7426@gmail.com, sent earlier today):
-  test 2.3 reads back a 4095-byte key. Without that fix the read
-  still returns the right bytes, but KASAN reports the overflow.
-- "gpio: virtuser: report the right dev_name before the device is
-  live" (sent just before this series): without it, test 1.1 fails
-  with "dev_name changed when the consumer was enabled".
+- creating and removing consumers, with lookups by chip label and
+  offset and by line name, several GPIOs and connector IDs, and the
+  cases that must fail: no lookup, a missing chip or offset, a line
+  that is already requested, and writing the current state to 'live'
+- the configfs attributes: defaults, accepted and rejected values,
+  a key of the maximum length, and that the configuration is locked
+  while the consumer is live
+- driving lines over debugfs and checking them on the gpio-sim side:
+  output and input values, array values, active_low, the consumer
+  name and edge interrupt counting
+- that a consumer can't be enabled while its provider is disabled
 
-Testing, in a QEMU/KVM arm64 guest (KASAN, configfs-next 2e0fad9d2eae,
-gpio-sim and gpio-virtuser built in, busybox userspace):
-- with both fixes: PASS in five runs, no kernel warnings
-- without the dev_name fix: FAIL at 1.1, as expected
-- with only the dev_name fix: PASS, plus two KASAN reports from 2.3
+The *_atomic debugfs attributes are not tested, because gpio-sim
+lines can sleep.
 
-The series is against gpio/for-next.
-
-This series was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the changes.
-
-Lin Tzu Yang (2):
-  Documentation: gpio: virtuser: list the accepted direction values
-  selftests: gpio: add a test for gpio-virtuser
-
- .../admin-guide/gpio/gpio-virtuser.rst        |   5 +-
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+---
  tools/testing/selftests/gpio/Makefile         |   3 +-
  tools/testing/selftests/gpio/config           |   2 +
  tools/testing/selftests/gpio/gpio-virtuser.sh | 420 ++++++++++++++++++
- 4 files changed, 427 insertions(+), 3 deletions(-)
+ 3 files changed, 424 insertions(+), 1 deletion(-)
  create mode 100755 tools/testing/selftests/gpio/gpio-virtuser.sh
 
+diff --git a/tools/testing/selftests/gpio/Makefile b/tools/testing/selftests/gpio/Makefile
+index 741ab21e12..a68b98879e 100644
+--- a/tools/testing/selftests/gpio/Makefile
++++ b/tools/testing/selftests/gpio/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ 
+-TEST_PROGS := gpio-mockup.sh gpio-sim.sh gpio-aggregator.sh gpio-cdev-uaf.sh
++TEST_PROGS := gpio-mockup.sh gpio-sim.sh gpio-aggregator.sh gpio-cdev-uaf.sh \
++	     gpio-virtuser.sh
+ TEST_FILES := gpio-mockup-sysfs.sh
+ TEST_GEN_PROGS_EXTENDED := gpio-mockup-cdev gpio-chip-info gpio-line-name \
+ 			   gpio-cdev-uaf
+diff --git a/tools/testing/selftests/gpio/config b/tools/testing/selftests/gpio/config
+index 1287abeaac..12a6639cc1 100644
+--- a/tools/testing/selftests/gpio/config
++++ b/tools/testing/selftests/gpio/config
+@@ -3,3 +3,5 @@ CONFIG_GPIO_CDEV=y
+ CONFIG_GPIO_MOCKUP=m
+ CONFIG_GPIO_SIM=m
+ CONFIG_GPIO_AGGREGATOR=m
++CONFIG_GPIO_VIRTUSER=m
++CONFIG_DEBUG_FS=y
+diff --git a/tools/testing/selftests/gpio/gpio-virtuser.sh b/tools/testing/selftests/gpio/gpio-virtuser.sh
+new file mode 100755
+index 0000000000..f5993904d3
+--- /dev/null
++++ b/tools/testing/selftests/gpio/gpio-virtuser.sh
+@@ -0,0 +1,420 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (C) 2026 Lin Tzu Yang <rongh7426@gmail.com>
++
++CONFIGFS_SIM_DIR="/sys/kernel/config/gpio-sim"
++CONFIGFS_VU_DIR="/sys/kernel/config/gpio-virtuser"
++DEBUGFS_VU_DIR="/sys/kernel/debug/gpio-virtuser"
++MODULE="gpio-virtuser"
++
++fail() {
++	echo "$*" >&2
++	echo "GPIO $MODULE test FAIL"
++	exit 1
++}
++
++skip() {
++	echo "$*" >&2
++	echo "GPIO $MODULE test SKIP"
++	exit 4
++}
++
++# gpio-sim
++
++sim_create_chip() {
++	local CHIP=$1
++	local LABEL=$2
++	local NUM_LINES=$3
++
++	mkdir "$CONFIGFS_SIM_DIR/$CHIP" || fail "Unable to create the chip"
++	mkdir "$CONFIGFS_SIM_DIR/$CHIP/bank0" || fail "Unable to create the bank"
++	echo "$LABEL" > "$CONFIGFS_SIM_DIR/$CHIP/bank0/label" || \
++		fail "Unable to set the chip label"
++	echo "$NUM_LINES" > "$CONFIGFS_SIM_DIR/$CHIP/bank0/num_lines" || \
++		fail "Unable to set the number of lines"
++}
++
++sim_set_line_name() {
++	local CHIP=$1
++	local OFFSET=$2
++	local NAME=$3
++	local LINE_DIR="$CONFIGFS_SIM_DIR/$CHIP/bank0/line$OFFSET"
++
++	mkdir -p "$LINE_DIR" || fail "Unable to create the line"
++	echo "$NAME" > "$LINE_DIR/name" || fail "Unable to set the line name"
++}
++
++sim_enable_chip() {
++	echo 1 > "$CONFIGFS_SIM_DIR/$1/live" || fail "Unable to enable the chip"
++}
++
++sim_disable_chip() {
++	echo 0 > "$CONFIGFS_SIM_DIR/$1/live" || fail "Unable to disable the chip"
++}
++
++sim_sysfs_line() {
++	local CHIP=$1
++	local OFFSET=$2
++	local DEV_NAME=$(cat "$CONFIGFS_SIM_DIR/$CHIP/dev_name")
++	local CHIP_NAME=$(cat "$CONFIGFS_SIM_DIR/$CHIP/bank0/chip_name")
++
++	echo "/sys/devices/platform/$DEV_NAME/$CHIP_NAME/sim_gpio$OFFSET"
++}
++
++sim_get_value() {
++	cat "$(sim_sysfs_line "$1" "$2")/value" || \
++		fail "Unable to read the simulated line value"
++}
++
++sim_set_pull() {
++	echo "$3" > "$(sim_sysfs_line "$1" "$2")/pull" || \
++		fail "Unable to set the simulated line pull"
++}
++
++sim_configfs_cleanup() {
++	local NOCHECK=${1:-0}
++
++	for CHIP_DIR in "$CONFIGFS_SIM_DIR"/*; do
++		[ -d "$CHIP_DIR" ] || continue
++		echo 0 > "$CHIP_DIR/live" 2> /dev/null
++		find "$CHIP_DIR" -depth -type d -exec rmdir {} \;
++	done
++	[ "$NOCHECK" -eq 1 ] && return
++	remaining=$(find "$CONFIGFS_SIM_DIR" -mindepth 1 -type d 2> /dev/null)
++	if [ -n "$remaining" ]; then
++		fail "Directories remain in $CONFIGFS_SIM_DIR: $remaining"
++	fi
++}
++
++# gpio-virtuser
++
++vu_create_dev() {
++	mkdir "$CONFIGFS_VU_DIR/$1" || fail "Unable to create the consumer"
++}
++
++vu_remove_dev() {
++	find "$CONFIGFS_VU_DIR/$1" -depth -type d -exec rmdir {} \; || \
++		fail "Unable to remove the consumer"
++}
++
++# Add one GPIO to the lookup for connector ID $2 of consumer $1.
++# $3 is the entry name, $4 the key, $5 the offset (-1 for a line name).
++vu_add_entry() {
++	local ENTRY_DIR="$CONFIGFS_VU_DIR/$1/$2/$3"
++
++	mkdir -p "$ENTRY_DIR" || fail "Unable to create the lookup entry"
++	echo "$4" > "$ENTRY_DIR/key" || fail "Unable to set the lookup key"
++	echo "$5" > "$ENTRY_DIR/offset" || fail "Unable to set the lookup offset"
++}
++
++vu_enable_dev() {
++	echo 1 > "$CONFIGFS_VU_DIR/$1/live" || fail "Unable to enable the consumer"
++}
++
++vu_disable_dev() {
++	echo 0 > "$CONFIGFS_VU_DIR/$1/live" || fail "Unable to disable the consumer"
++}
++
++vu_debugfs_dir() {
++	local DEV_NAME=$(cat "$CONFIGFS_VU_DIR/$1/dev_name")
++
++	echo "$DEBUGFS_VU_DIR/$DEV_NAME"
++}
++
++vu_configfs_cleanup() {
++	local NOCHECK=${1:-0}
++
++	for DEV_DIR in "$CONFIGFS_VU_DIR"/*; do
++		[ -d "$DEV_DIR" ] || continue
++		echo 0 > "$DEV_DIR/live" 2> /dev/null
++		find "$DEV_DIR" -depth -type d -exec rmdir {} \;
++	done
++	[ "$NOCHECK" -eq 1 ] && return
++	remaining=$(find "$CONFIGFS_VU_DIR" -mindepth 1 -type d 2> /dev/null)
++	if [ -n "$remaining" ]; then
++		fail "Directories remain in $CONFIGFS_VU_DIR: $remaining"
++	fi
++}
++
++# Load the modules. This will pull in configfs if needed too.
++modprobe gpio-sim || skip "unable to load the gpio-sim module"
++modprobe gpio-virtuser || skip "unable to load the gpio-virtuser module"
++
++# Make sure configfs is mounted at /sys/kernel/config. Wait a bit if needed.
++for IDX in $(seq 5); do
++	if [ "$IDX" -eq "5" ]; then
++		skip "configfs not mounted at /sys/kernel/config"
++	fi
++
++	mountpoint -q /sys/kernel/config && break
++	sleep 0.1
++done
++
++[ -d "$DEBUGFS_VU_DIR" ] || skip "debugfs not mounted at /sys/kernel/debug"
++
++# If the modules were already loaded: remove all previous devices
++vu_configfs_cleanup
++sim_configfs_cleanup
++
++trap "exit 1" TERM INT
++trap "vu_configfs_cleanup 1; sim_configfs_cleanup 1" EXIT
++
++# Use a gpio-sim chip with named lines as the provider
++sim_create_chip sim0 "gpio-virtuser-test" 8
++for IDX in $(seq 0 7); do
++	sim_set_line_name sim0 "$IDX" "vu-test-line$IDX"
++done
++sim_enable_chip sim0
++
++echo "1. Consumer creation and removal"
++
++echo "1.1. Lookup by chip label and offset"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 3
++test "$(cat "$CONFIGFS_VU_DIR/dev0/live")" = "0" || fail "consumer is live before enabling"
++DEV_NAME=$(cat "$CONFIGFS_VU_DIR/dev0/dev_name")
++vu_enable_dev dev0
++test "$(cat "$CONFIGFS_VU_DIR/dev0/live")" = "1" || fail "consumer is not live"
++test "$(cat "$CONFIGFS_VU_DIR/dev0/dev_name")" = "$DEV_NAME" || \
++	fail "dev_name changed when the consumer was enabled"
++test -d "/sys/bus/platform/devices/$DEV_NAME" || fail "no platform device $DEV_NAME"
++DBG_DIR=$(vu_debugfs_dir dev0)
++test -d "$DBG_DIR/gpiod:foo" || fail "debugfs array directory missing"
++test -d "$DBG_DIR/gpiod:foo:0" || fail "debugfs line directory missing"
++vu_disable_dev dev0
++test -d "$DBG_DIR" && fail "debugfs directory still present after disabling"
++vu_remove_dev dev0
++
++echo "1.2. Lookup by line name"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "vu-test-line5" -1
++vu_enable_dev dev0
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "1.3. Several GPIOs and several connector IDs"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 0
++vu_add_entry dev0 foo 1 "gpio-virtuser-test" 1
++vu_add_entry dev0 bar 0 "vu-test-line2" -1
++vu_enable_dev dev0
++DBG_DIR=$(vu_debugfs_dir dev0)
++for DIR in gpiod:foo gpiod:foo:0 gpiod:foo:1 gpiod:bar gpiod:bar:0; do
++	test -d "$DBG_DIR/$DIR" || fail "debugfs directory $DIR missing"
++done
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "1.4. Can't enable a consumer without any lookup"
++vu_create_dev dev0
++echo 1 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "consumer without lookups unexpectedly enabled"
++test "$(cat "$CONFIGFS_VU_DIR/dev0/live")" = "0" || fail "consumer unexpectedly alive"
++vu_remove_dev dev0
++
++echo "1.5. Can't enable a consumer whose GPIO doesn't exist"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "no-such-chip" 0
++echo 1 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "consumer with a missing chip unexpectedly enabled"
++vu_remove_dev dev0
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 8
++echo 1 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "consumer with an out-of-range offset unexpectedly enabled"
++vu_remove_dev dev0
++
++echo "1.6. Can't request a line twice"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 4
++vu_enable_dev dev0
++vu_create_dev dev1
++vu_add_entry dev1 foo 0 "gpio-virtuser-test" 4
++echo 1 > "$CONFIGFS_VU_DIR/dev1/live" 2> /dev/null && \
++	fail "second consumer of the same line unexpectedly enabled"
++vu_remove_dev dev1
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "1.7. Writing the current state to 'live' fails"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 0
++echo 0 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "disabling a disabled consumer unexpectedly succeeded"
++vu_enable_dev dev0
++echo 1 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "enabling an enabled consumer unexpectedly succeeded"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "2. Configfs attributes"
++
++ENTRY_DIR="$CONFIGFS_VU_DIR/dev0/foo/0"
++
++echo "2.1. Default values"
++vu_create_dev dev0
++mkdir -p "$ENTRY_DIR" || fail "Unable to create the lookup entry"
++test "$(cat "$ENTRY_DIR/key")" = "" || fail "default key is not empty"
++test "$(cat "$ENTRY_DIR/offset")" = "0" || fail "default offset is not 0"
++test "$(cat "$ENTRY_DIR/drive")" = "push-pull" || fail "default drive is not push-pull"
++test "$(cat "$ENTRY_DIR/pull")" = "as-is" || fail "default pull is not as-is"
++test "$(cat "$ENTRY_DIR/active_low")" = "0" || fail "default active_low is not 0"
++test "$(cat "$ENTRY_DIR/transitory")" = "0" || fail "default transitory is not 0"
++vu_remove_dev dev0
++
++echo "2.2. Valid values are accepted and invalid ones rejected"
++vu_create_dev dev0
++mkdir -p "$ENTRY_DIR" || fail "Unable to create the lookup entry"
++for VAL in open-drain open-source push-pull; do
++	echo "$VAL" > "$ENTRY_DIR/drive" || fail "drive $VAL rejected"
++	test "$(cat "$ENTRY_DIR/drive")" = "$VAL" || fail "drive $VAL not stored"
++done
++echo foobar > "$ENTRY_DIR/drive" 2> /dev/null && fail "invalid drive accepted"
++for VAL in pull-up pull-down pull-disabled as-is; do
++	echo "$VAL" > "$ENTRY_DIR/pull" || fail "pull $VAL rejected"
++	test "$(cat "$ENTRY_DIR/pull")" = "$VAL" || fail "pull $VAL not stored"
++done
++echo foobar > "$ENTRY_DIR/pull" 2> /dev/null && fail "invalid pull accepted"
++echo 65534 > "$ENTRY_DIR/offset" || fail "offset 65534 rejected"
++echo 65535 > "$ENTRY_DIR/offset" 2> /dev/null && fail "offset 65535 accepted"
++echo foo > "$ENTRY_DIR/offset" 2> /dev/null && fail "non-numeric offset accepted"
++echo x > "$ENTRY_DIR/active_low" 2> /dev/null && fail "invalid active_low accepted"
++echo x > "$ENTRY_DIR/transitory" 2> /dev/null && fail "invalid transitory accepted"
++echo 1 > "$ENTRY_DIR/active_low" || fail "active_low 1 rejected"
++test "$(cat "$ENTRY_DIR/active_low")" = "1" || fail "active_low not stored"
++echo 1 > "$ENTRY_DIR/transitory" || fail "transitory 1 rejected"
++test "$(cat "$ENTRY_DIR/transitory")" = "1" || fail "transitory not stored"
++vu_remove_dev dev0
++
++echo "2.3. A key of the maximum length reads back intact"
++# A show that writes past the page for such a key is only caught by KASAN.
++vu_create_dev dev0
++mkdir -p "$ENTRY_DIR" || fail "Unable to create the lookup entry"
++head -c 4095 /dev/zero | tr '\0' 'k' > "$ENTRY_DIR/key" || fail "long key rejected"
++test "$(cat "$ENTRY_DIR/key" | wc -c)" -ge 4095 || fail "long key truncated"
++test "$(cat "$ENTRY_DIR/key" | tr -d 'k\n' | wc -c)" = "0" || \
++	fail "long key read back corrupted"
++vu_remove_dev dev0
++
++echo "2.4. Configuration is locked while the consumer is live"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 0
++vu_enable_dev dev0
++for ATTR in key offset drive pull active_low transitory; do
++	VAL=$(cat "$ENTRY_DIR/$ATTR")
++	echo "$VAL" > "$ENTRY_DIR/$ATTR" 2> /dev/null && \
++		fail "$ATTR unexpectedly writable while live"
++done
++mkdir "$CONFIGFS_VU_DIR/dev0/foo/1" 2> /dev/null && \
++	fail "entry unexpectedly created while live"
++mkdir "$CONFIGFS_VU_DIR/dev0/bar" 2> /dev/null && \
++	fail "lookup unexpectedly created while live"
++rmdir "$ENTRY_DIR" 2> /dev/null && fail "entry unexpectedly removed while live"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3. Controlling lines over debugfs"
++
++echo "3.1. Output values reach the provider"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 1
++vu_enable_dev dev0
++LINE_DIR="$(vu_debugfs_dir dev0)/gpiod:foo:0"
++echo output-high > "$LINE_DIR/direction" || fail "Unable to set direction"
++test "$(cat "$LINE_DIR/direction")" = "output" || fail "direction is not output"
++test "$(sim_get_value sim0 1)" = "1" || fail "output-high not seen by the provider"
++echo 0 > "$LINE_DIR/value" || fail "Unable to set value"
++test "$(sim_get_value sim0 1)" = "0" || fail "value 0 not seen by the provider"
++echo 1 > "$LINE_DIR/value" || fail "Unable to set value"
++test "$(sim_get_value sim0 1)" = "1" || fail "value 1 not seen by the provider"
++echo 2 > "$LINE_DIR/value" 2> /dev/null && fail "invalid value accepted"
++echo output > "$LINE_DIR/direction" 2> /dev/null && fail "invalid direction accepted"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3.2. Input values come from the provider"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 2
++vu_enable_dev dev0
++LINE_DIR="$(vu_debugfs_dir dev0)/gpiod:foo:0"
++echo input > "$LINE_DIR/direction" || fail "Unable to set direction"
++test "$(cat "$LINE_DIR/direction")" = "input" || fail "direction is not input"
++sim_set_pull sim0 2 pull-up
++test "$(cat "$LINE_DIR/value")" = "1" || fail "pull-up not seen by the consumer"
++sim_set_pull sim0 2 pull-down
++test "$(cat "$LINE_DIR/value")" = "0" || fail "pull-down not seen by the consumer"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3.3. Array values"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 5
++vu_add_entry dev0 foo 1 "gpio-virtuser-test" 6
++vu_enable_dev dev0
++DBG_DIR=$(vu_debugfs_dir dev0)
++echo output-low > "$DBG_DIR/gpiod:foo:0/direction" || fail "Unable to set direction"
++echo output-low > "$DBG_DIR/gpiod:foo:1/direction" || fail "Unable to set direction"
++echo 10 > "$DBG_DIR/gpiod:foo/values" || fail "Unable to set array values"
++test "$(sim_get_value sim0 5)$(sim_get_value sim0 6)" = "10" || \
++	fail "array values not seen by the provider"
++test "$(cat "$DBG_DIR/gpiod:foo/values")" = "10" || fail "array values read back wrong"
++echo 01 > "$DBG_DIR/gpiod:foo/values" || fail "Unable to set array values"
++test "$(sim_get_value sim0 5)$(sim_get_value sim0 6)" = "01" || \
++	fail "array values not seen by the provider"
++echo 1 > "$DBG_DIR/gpiod:foo/values" 2> /dev/null && fail "short array accepted"
++echo 111 > "$DBG_DIR/gpiod:foo/values" 2> /dev/null && fail "long array accepted"
++echo 1x > "$DBG_DIR/gpiod:foo/values" 2> /dev/null && fail "invalid array accepted"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3.4. active_low inverts the logical value"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 7
++echo 1 > "$ENTRY_DIR/active_low" || fail "Unable to set active_low"
++vu_enable_dev dev0
++LINE_DIR="$(vu_debugfs_dir dev0)/gpiod:foo:0"
++echo output-high > "$LINE_DIR/direction" || fail "Unable to set direction"
++test "$(sim_get_value sim0 7)" = "0" || fail "active-low output-high is not low"
++echo 0 > "$LINE_DIR/value" || fail "Unable to set value"
++test "$(sim_get_value sim0 7)" = "1" || fail "active-low value 0 is not high"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3.5. Consumer name"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 0
++vu_enable_dev dev0
++LINE_DIR="$(vu_debugfs_dir dev0)/gpiod:foo:0"
++test "$(cat "$LINE_DIR/consumer")" = "foo" || fail "default consumer name is not foo"
++echo test-consumer > "$LINE_DIR/consumer" || fail "Unable to set the consumer name"
++test "$(cat "$LINE_DIR/consumer")" = "test-consumer" || fail "consumer name not stored"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "3.6. Edge interrupts are counted"
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 3
++vu_enable_dev dev0
++LINE_DIR="$(vu_debugfs_dir dev0)/gpiod:foo:0"
++echo input > "$LINE_DIR/direction" || fail "Unable to set direction"
++sim_set_pull sim0 3 pull-down
++echo 1 > "$LINE_DIR/interrupts" || fail "Unable to enable interrupts"
++test "$(cat "$LINE_DIR/interrupts")" = "0" || fail "interrupt count is not 0"
++sim_set_pull sim0 3 pull-up
++sim_set_pull sim0 3 pull-down
++test "$(cat "$LINE_DIR/interrupts")" = "2" || fail "interrupt count is not 2"
++echo 0 > "$LINE_DIR/interrupts" || fail "Unable to disable interrupts"
++vu_disable_dev dev0
++vu_remove_dev dev0
++
++echo "4. Provider availability"
++
++echo "4.1. Can't enable a consumer while the provider is disabled"
++sim_disable_chip sim0
++vu_create_dev dev0
++vu_add_entry dev0 foo 0 "gpio-virtuser-test" 0
++echo 1 > "$CONFIGFS_VU_DIR/dev0/live" 2> /dev/null && \
++	fail "consumer unexpectedly enabled with the provider disabled"
++vu_remove_dev dev0
++
++echo "GPIO $MODULE test PASS"
 -- 
 2.47.3
 
