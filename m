@@ -1,122 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138844;
-	b=ZIyqgTPwgJ4ekB/jvmzMWmsP0jq6ExnNxFOdh6tsFo+p477S82eNzyU9waHRH7JGGibm
-	 JJNe7LuOUaAehotawwmxOBDVK8ZXMXegWgANoFm3OPKVBMP7HqXwfj3IXFMdWDm3Kc8Td
-	 4GKO5YfDmbBu/7Qb3Vmv3ijJPWSHPTwLkfwE/Lrb6V0NjdtgcDbP8pRvyQOHTGBOwfQVQ
-	 AJiMXSEhE5ss28zNTqjQ2tJ9yJcIcizg9yw6bisGPzyBmCAYmvneyIOx85vwlEZO3Fq7R
-	 eMfcYndJ21KsyA82/mIAsXz+iSe8BUQy1Ceibc2Q5OxdMzGGSQPCCFqpnkoOhsUvI6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138844;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796138936;
+	b=SIWT5fF6ypzy5Ql9y8CBzVxlLvUpmHJDHl2NXbC1tmP48s60Vv8eXlC0riDWw9JfYIbu
+	 KF7J0GDNnjdpre1rXkcOHkJ0qSnK2HNNyMc3OoIOJzCKUcz9cpb/b3sLHDBnqJEk3ne6N
+	 veXyznKSe2wmoxTCHcSJNqInA4aVnOJkdyF10q7zI2zRE7WPq/sCNeisr0s7Ll3flaUy4
+	 ZsXGiq7odT9RsY8WHFm04dQtZKLtcmzzkOjBAX9enGDcdJgzrvqXlx1Nak9QQX+ZXDp9a
+	 aeGw7gcHrXFiGSStzzooycod9kJRIIrRZbGDk0d4DBXJitDQtiaQLad93Ivc+mDXs/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=g9EsOtK6FZkC6gV8rd00/FvsyB8EgIOdF3tbQT6i/+o=;
-	b=rBV1cvUJs6zU0WTWkqxOeT8BmUejSWbk+NgdzzI0xdzbaUkgJaFrjuUonQxbLptqTDmH
-	 REcNXEjuy1qpwSlDtjvR/yvyQYWr8mUMI3/eD9V7Raa+8QrJqSeGEZozj/PM81W7hwt0R
-	 K1Ohf2nGUkPDLRiqRjljfOil6LIzaxPHCTgXCgib7NmS+/IjGp80zPTvzmjwI83kRlUnF
-	 s8S0x0XF1XMrabPSWgyaLPaOwI7B63rI0THTwfWrWqvPTQgJM2nXxla0CzYYQaE8hLoCH
-	 c5mGleSSyj9f77l8ijgWCqTOxPZKX7/MuZBu0QeGJgK9bunFmmwncDSTnaVE4Fx6I+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aitINptD;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+	b=Eoac0RUdisJ4+/v670cRGiGXqcfi4OmpwEmkyU+nPtuhIpHhpUDRDOFlO2tJiWHEVXJZ
+	 oRWhF+9HoRGjg2tInsEnq9gUGer1OhWQFCsrjUykXgP/GKJplyIvq4a6c760rEnrrjIvV
+	 4XXJBBBwNv1AkYgg0aeQ2RnSzolFzbMyAjBvgxZUAdqEOj55qGXdCaAN2R8HhY9HGEYsR
+	 1xpV/89mPnPoeamjuWVRfVDMfFyJgx5In0nmDMWBTlyhTIXzoitdczbR9a6gP4GJhKyb8
+	 jLvPHAJG4XNStBiHmiyuTDjpN4xR8dRk8v4y1+FOvAzV/nDR3eWSzt2BA9D3GCAnGUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BADD606A686
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 15:27:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BADD606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4C8606A320
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 15:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4C8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aitINptD
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso146828975e9.1
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 07:27:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491971ac844so10375421f8f.2
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 07:28:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796138934; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WhBJeeEQa02uWnp2icsbEs1FllBA4iKG0Zc764FtU3UHqax7PH0m/GeikBYcgeTNiq
+         5LRnyzD/Vtm3JbDS9GeeiBZLr4KYcTC2UK1eWggH7MMvKTkwDgYii4rpFCuWOcds4nMP
+         k+niQ7RNAoCPuCQoBol7h3nbXHYNpCP20FsIT2pbBTZZeiHLMflJHqddLh6TgUZqDiVS
+         M9TYLWDouTX85i4h6atzid2rN+4xLAeBfJiFQ6RstwAIvorqELVYg2dELai4r1kOA6ve
+         xg/H6Y+NHCLq/h7rT3jjaJR6TPpIruWT3GUAnLfUaIUKbtWAGTcK4ccdXW99e/8UhiNf
+         cg7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        fh=ZZUVv11sTm9FfOCpNfefjb6c0F7NEBEINIHJJIGqoSY=;
+        b=qM7E3wEU2ByoCwnVWATIEeHyNwNBFOlySHMfi3vIBn8kL6kzN203bX49m5sJsFakDt
+         sSIWjB77TdoHRC7+rzzgOFbYrbpkp9G4AJ+HQE50qtmuqVcu1DEzb/zONESxiaBs3Eg+
+         nxrrgBVqEaO9kjWPxlFS/SNvvQ0nlq67LxmcFve3uePKZpr1ydeILbMo0IlxWJkgvb2x
+         9sRQxTWfVQtk95gXrFUSQs0k4GJ3RB+lgsMGgK3v7ohfaTQN4Iq3DsoURvXn60IBQIT0
+         lXjxcP9TgJi1vloTCONYsLe5SgNgikftLjIbzIOmVzBQTq6WgE68EXHPh1mklGHuNSPN
+         hPxA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796138843; x=1796743643; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g9EsOtK6FZkC6gV8rd00/FvsyB8EgIOdF3tbQT6i/+o=;
-        b=aitINptDz5bMF2oPkus/QpZhQtFS44l5EBFaZ0K+XPXkjW0U9ucaVwngUVpA5tr/+x
-         O+N4OpmoGVk/HBi/Y2kBtxOcNqSOweeDwUuo0Nbw4VxFVBEY7ptmHrMGxafQMI0My5fx
-         UgvCxSbN80raAPJbyYn2yrEZ7QH1iWeH2NdHMzb2ERR5qnyvwLQvIlgBgy/92y6q3Opx
-         Eiz/qbEcrm4qcIwz8+szzgMd6HEqdjFOj6XVRr2pPzLb3wh5MtLIY1RZJFOWs+zhp2fB
-         MTl4v1KLOSFjqvA96AWzQdQTxvXBd2mNYwIu2BV0/gcrtsjk+LKEQrfu+MOnkrscMxu4
-         sosg==
+        d=brainfault.org; s=google; t=1796138934; x=1796743734; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        b=jJV9mCwC4YC5EYeYyTeyYlTDvxT/nq49+gjyKx21OPL+gKyOvX0Nuo8y6KEtiipk2D
+         Gf8258kiczZU1o73hq9UPOTTu2JAdjj+y54t4fnIwIqv5oLaHq3EB+UFcgf6cU15/Ebl
+         g7zUvPciYtYv3MPlzuX/4Od5aY+lcboU2X3UrbkbXgv2MOiB7y91V7M1qMlGWdsim7CL
+         A5tvBFUZVu7KSaEESCdeYqVp9CxtFyMoZ53Z1YXYDQpPXLwXFW6L7M1UkgjQWaRC9dF9
+         7WP6+Ryfa1kXGMeLyj2L/T+JKwvRF6gk2izC5w1httgjcFOWsWX40NOE2Lu/7CcTzErr
+         8+jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138843; x=1796743643;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g9EsOtK6FZkC6gV8rd00/FvsyB8EgIOdF3tbQT6i/+o=;
-        b=cvZBeTb7z+qUTdubQfpjd/LFloiVpti85q4q6DnKx4T593iqdhUWlYiIkE5nV9B+1y
-         rn2fOfbn6c86FDUDUbSHG3WWrDizsykg/wPpXA8HGBWMlPBPdBKAMd4egBiNXUkp4joA
-         SrqAyqccLHYsMwpJNA6PrWy2mgV+8og4ZDVR0IlmBUqLZ0cZesUyWxQ3ToPyOvvUGbYG
-         X7fWNtgT6kPAvHquQiXqDNcLZk3mIEvROmP5Ado0VM8Vn4YLCWOW2zxyylTYjUMUazwL
-         +WuQtvzqnnBxOYfnEFZiL0/R2M+csRq5X+i1XIqM9gdWjxFqXsdpFKvER8S+EMNBuyLX
-         JINQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4VfB6CRcxC8hklbOxXAUD/YdXlXjh17i71OJgvHslWx3iiw48+WsbPkZ6jXrsFQFSptYtj31Odkk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VWVFNn8JfJHNcrkBkOS7oazmW8rkSxJfjaBYPZ4B1P5GbSABm
-	QK69KBywTbD18kqm+RP/aVanoLAT8IBOGpMypcoHnEaOGZ74umpe2GXr
-X-Gm-Gg: AZFdTZdd3YVkNq1ID8y6Tn/7MuhRQzlBB4n/ByDoc564/qsUDuryDGDWU08unfhlAQk
-	9ws6NvBMWhES1bFRGOLhgDF+T6rRqarECOLALoVerycph9wT/8M7wP1e0paaKRyLwte5Gezf6ra
-	r4mcCOn4rbcrf+39ydWqCYmV4UaV5ThQiyugwN5vCw52Cudgar5QRUBvuYqWHyHTSgDmVYvvnEu
-	dF7i/Sm9DFWSBqXuU3bB6foDBof78pUEAgnpH7d0DMUQLFuSH639ICwemPEmqtd8IumWQcLTHdx
-	+CPULWPsHeDvXg64Fq7QWcCT+WEVxk3fe1+5E+VqV/oDqDLTxzAnNChcMPdbNQ9JzScxfpTEssE
-	+wQn+FUychtAIJRMqMebNIxx71/Jg2rfuncrM+ZyZJ5aZhUQCR2Ek+oPaj8EZNDogQSwSkDd7HW
-	UqFc6D9zMhs0pR1aawIxg/1UAENaliSEDDHnx80NdFeRvrT6grwxrUyK34AF0wNLCLn3nVS5Lqy
-	oefQChIbRqlgifXTbx//uAxrDVawhWouiP6ekgjkqYS8RWj5vWrBfDKGWSJNpZix66Ua3AOvRG5
-	LHHMjIOsMIcFPjaJRopw/v4V+wW+7IE=
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:6118:4c9a with SMTP id 5b1f17b1804b1-4bb88819940mr872827585e9.30.1796138842849;
-        Tue, 01 Dec 2026 07:27:22 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1366540335e9.0.2026.12.01.07.27.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:27:22 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	jose.exposito89@gmail.com,
-	Jonathan Corbet <corbet@lwn.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Lucas De Marchi <demarchi@kernel.org>,
-	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	sebastian.wick@redhat.com,
-	victoria@system76.com,
-	thomas.petazzoni@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v7 20/43] drm/vkms: Introduce configfs for plane rotation
-Date: Tue,  1 Dec 2026 16:27:10 +0100
-Message-ID: <aw7nQu7k8VyF426n@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126-vkms-all-config-v7-20-21194cda2468@bootlin.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-20-21194cda2468@bootlin.com>
+        d=1e100.net; s=20260707; t=1796138934; x=1796743734;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
+        b=GU7rADqaTaJNsZP7lAfPJO3cTwtna9uguHKIBDtFt8zy9yjKjCDIxtxlOi7GsAN/ga
+         gUJiA0sxZqgeWpmrZhETIhAeT+O0O3jiyWvsu0jJLvdZov7eobZnypRfejtzhInNlHef
+         EJmr9Izm+yRaZsL4NJnCtQtYTe8g7f82cREXqbGIS7Lf5MG2efd39C1+z97VbMa3qFFD
+         aJ0sSYSBS9LT+N3u5xLrOrtGo3rypERGC5oxjqZ/eGDY5X72BHTbZWQjEBj6oVlf+Ydv
+         i9lt7bmmhwxCMQMKeJmJOx+R+x9gTUWA/ldo8moLqHofwhqeWSkQlXQ5IIi8SYe1TpZj
+         fRHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKEYJtdElSN9yqf4v5TWdofOonIMq0HrkXKMAJecUGQpw/oGl2rTxtA5cbJxc9ADN+6rlOGEBjMNs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8K0gj85CBPnssH3ibClDqPl1ud0RyQnlqn7dUGKvG2z20+9Rx
+	1GQPE2qiKK+cSTWPUt7Vwh+a2Zg34qqnUPztQjvJjYKCfINvVqlbPvvj6vzg2IjxRSv1weIvIiQ
+	1WVT9YvK6CNA71EQctg6hAU/fr/zIEX0Hrc7L+tiKOA==
+X-Gm-Gg: AZFdTZeM6Nm1VKYU4+z6J/WBeMHw0EPKCy+kskyUEdZM1HkaWiz7EZDodynfxD0g1YP
+	MuCXkMpjVyiIIwLhkp4BDm/i46F5AE+soe0tjgMNwRfC9yxKjEJwoMHY8Nu8v3BiGE+bB7jBc0V
+	3qJhyEaHibnMjcjbv0KWLIi+4ci9J1IlmKXfFrNfs/obeUiEaL3Lxqvv6XCrP7vc7SKd+qJ7LEk
+	jxTaS8shi6QypFSlCcBb+WVl2s4Dn/MdclG+5BYDZJhIDfZn4C1Jo/n6zGu415Ddx/L9lqfrJ9l
+	EOj5j94nBgdKkII2+UlG9L6oU9z0Q9f+njQxyvSUrvxynZI5fdywEHIW/0SBr5Wrvu6xaE75KPO
+	ixW1+gfmsMG0s1XBO26qXjHm0SyqODDV7VmnddY3UJupn4cyFrK0m8VD5FmRtNB1OzMkNhZkGna
+	FNAR+OLEV7kM2tm4gXHewN79o6r+LxAFRmqA+KhEm0Zz6l99YY1ZdJV+k=
+X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id
+ ffacd0b85a97d-4bcae6f3c91mr30948534f8f.13.1796138934058; Tue, 01 Dec 2026
+ 07:28:54 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -126,180 +105,196 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+References: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+In-Reply-To: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+From: Anup Patel <anup@brainfault.org>
+Date: Tue, 1 Dec 2026 20:58:42 +0530
+X-Gm-Features: Aa3M54oRqz7lTT9KTIjfc3-ifEG_InMJwvnD6k34IeNWLAYRof6KJXaEONdaBbg
+Message-ID: <CAAhSdy1kUxK2_LQYN1pDj6QnnsnL=2BKGRuzroMCKOBp=MG2pQ@mail.gmail.com>
+Subject: Re: [PATCH v3] RISC-V: KVM: Account G-stage page table memory
+To: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org, 
+	mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:29:03PM +0100, Louis Chauvet wrote:
-> To allows the userspace to test many hardware configurations, introduce a
-> new interface to configure the available rotation per planes. VKMS
-> supports any rotation and reflection, so the userspace can choose any
-> combination.
-> 
-> The supported rotations are configured by writing a rotation bitmask to
-> the file `supported_rotations` and the default rotation is chosen by
-> writing a rotation bitmask to `default_rotation`.
-> 
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+On Mon, Nov 30, 2026 at 8:06=E2=80=AFPM Tan Chi <tanchi25@mails.ucas.ac.cn>=
+ wrote:
+>
+> RISC-V KVM currently does not account G-stage page table memory
+> in NR_SECONDARY_PAGETABLE.
+>
+> Use kvm_account_pgtable_pages() to account for the allocation and
+> freeing of the root and lower-level page tables, including those
+> allocated when splitting huge page mappings.
+>
+> This makes G-stage page table memory usage visible through
+> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
+> memory.stat interface.
+>
+> Update the documentation accordingly.
+>
+> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
+> The observed G-stage page table memory usage was:
+>
+>   100 empty VMs:                         1600 KiB
+>   8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
+>   256 MiB mapped with 2 MiB pages:          36 KiB
+>   After enabling dirty logging:           548 KiB
+>
+> The accounting in /proc/meminfo, /proc/vmstat and cgroup
+> memory.stat matched the expected values and returned to zero
+> after destroying the VMs.
+>
+> This reimplements the work originally proposed by Yosry Ahmed
+> in 2022, adapted to the current G-stage MMU code.
+>
+> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@googl=
+e.com
+>
+> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+
+LGTM.
+
+Reviewed-by: Anup Patel <anup@brainfault.org>
+
+Queued this patch for Linux-7.5
+
+Thanks,
+Anup
+
 > ---
->  Documentation/ABI/testing/configfs-vkms | 19 ++++++++
->  Documentation/gpu/vkms.rst              |  7 ++-
->  drivers/gpu/drm/vkms/vkms_configfs.c    | 84 +++++++++++++++++++++++++++++++++
->  3 files changed, 109 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-> index 55e4183046ec..07ebb797617d 100644
-> --- a/Documentation/ABI/testing/configfs-vkms
-> +++ b/Documentation/ABI/testing/configfs-vkms
-> @@ -108,6 +108,25 @@ Description:
->  	Plane type. Possible values: 0 - overlay, 1 - primary,
->  	2 - cursor.
->  
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/supported_rotations
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Available rotations for the plane, as a bitmask:
-> +	0x01 - no rotation, 0x02 - rotate 90°, 0x04 - rotate 180°,
-> +	0x08 - rotate 270°, 0x10 - reflect x, 0x20 - reflect y.
-> +	The value may be written in decimal or hexadecimal (with
-> +	a 0x prefix) and is read back as a decimal number.
+> Changes in v3:
+> - Rebase on riscv_kvm_queue.
+> - Move page table unaccounting to the RCU callbacks to match
+>   the deferred freeing of G-stage page tables.
+>
+> Changes in v2:
+> - Use the allocation order to calculate the number of root page
+>   table pages, fixing a Clang warning reported by the kernel test
+>   robot.
+>   https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel=
+.com/
+>
+>  Documentation/admin-guide/cgroup-v2.rst | 4 ++--
+>  Documentation/filesystems/proc.rst      | 2 +-
+>  arch/riscv/kvm/gstage.c                 | 7 ++++++-
+>  arch/riscv/kvm/mmu.c                    | 9 ++++++---
+>  4 files changed, 15 insertions(+), 7 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
+n-guide/cgroup-v2.rst
+> index 9e3c67b02ae2..c79d6432ecc3 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
+>
+>           sec_pagetables
+>                 Amount of memory allocated for secondary page tables,
+> -               this currently includes KVM mmu allocations on x86
+> -               and arm64 and IOMMU page tables.
+> +               this currently includes KVM mmu allocations on x86,
+> +               arm64 and riscv and IOMMU page tables.
+>
+>           percpu (npn)
+>                 Amount of memory used for storing per-cpu kernel
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesyste=
+ms/proc.rst
+> index fa7a468e8edf..cd1a74da287c 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1208,7 +1208,7 @@ PageTables
+>                Memory consumed by userspace page tables
+>  SecPageTables
+>                Memory consumed by secondary page tables, this currently i=
+ncludes
+> -              KVM mmu and IOMMU allocations on x86 and arm64.
+> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
+>  NFS_Unstable
+>                Always zero. Previously counted pages which had been writt=
+en to
+>                the server, but has not been committed to stable storage.
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index 66e25b6b4743..241f4c19ca18 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -24,7 +24,10 @@ unsigned long kvm_riscv_gstage_max_pgd_levels __ro_aft=
+er_init =3D 2;
+>
+>  static void gstage_free_page_table_rcu(struct rcu_head *head)
+>  {
+> -       put_page(container_of(head, struct page, rcu_head));
+> +       struct page *page =3D container_of(head, struct page, rcu_head);
 > +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/default_rotation
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Default rotation presented to userspace, using the same
-> +	bit values as supported_rotations. The value must contain
-> +	exactly one rotation bit; reflection bits may be set in
-> +	addition.
-> +
->  What:		/sys/kernel/config/vkms/<device>/planes/<plane>/possible_crtcs
->  Date:		Nov 2025
->  Contact:	dri-devel@lists.freedesktop.org
-> diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-> index 1e79e62a6bc4..610305483716 100644
-> --- a/Documentation/gpu/vkms.rst
-> +++ b/Documentation/gpu/vkms.rst
-> @@ -87,10 +87,15 @@ Start by creating one or more planes::
->  
->    sudo mkdir /config/vkms/my-vkms/planes/plane0
->  
-> -Planes have 1 configurable attribute:
-> +Planes have 3 configurable attributes:
->  
->  - type: Plane type: 0 overlay, 1 primary, 2 cursor (same values as those
->    exposed by the "type" property of a plane)
-> +- supported_rotations: Available rotation for a plane, as a bitmask: 0x01 no rotation,
-> +  0x02 rotate 90°, 0x04 rotate 180°, 0x08 rotate 270°, 0x10 reflect x, 0x20 reflect y
-> +  (same values as those exposed by the "rotation" property of a plane)
-> +- default_rotation: Default rotation presented to the userspace, same values as
-> +  supported_rotations.
->  
->  Continue by creating one or more CRTCs::
->  
-> diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-> index bbfc0c8a922c..5c62797627c1 100644
-> --- a/drivers/gpu/drm/vkms/vkms_configfs.c
-> +++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-> @@ -322,10 +322,94 @@ static ssize_t plane_type_store(struct config_item *item, const char *page,
->  	return (ssize_t)count;
+> +       kvm_account_pgtable_pages(page_to_virt(page), -1);
+> +       put_page(page);
 >  }
->  
-> +static ssize_t plane_supported_rotations_show(struct config_item *item, char *page)
-> +{
-> +	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
-> +	unsigned int plane_supported_rotations;
-> +
-> +	scoped_guard(mutex, &plane->dev->config->lock)
-> +		plane_supported_rotations = vkms_config_plane_get_supported_rotations(plane->config);
-> +
-> +	return sprintf(page, "%u\n", plane_supported_rotations);
-> +}
-> +
-> +static ssize_t plane_supported_rotations_store(struct config_item *item,
-> +					       const char *page, size_t count)
-> +{
-> +	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
-> +	int ret;
-> +	unsigned int val = 0;
-> +
-> +	ret = kstrtouint(page, 0, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Should be a supported value */
-> +	if (val & ~(DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK))
-> +		return -EINVAL;
-> +	/* Should at least provide one rotation */
-> +	if (!(val & DRM_MODE_ROTATE_MASK))
-> +		return -EINVAL;
-> +
-> +	scoped_guard(mutex, &plane->dev->config->lock) {
-> +		if (plane->dev->enabled)
-> +			return -EBUSY;
-> +
-> +		vkms_config_plane_set_supported_rotations(plane->config, val);
-> +	}
-> +
-> +	return count;
-> +}
-> +
-> +static ssize_t plane_default_rotation_show(struct config_item *item, char *page)
-> +{
-> +	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
-> +	unsigned int plane_default_rotation;
-> +
-> +	scoped_guard(mutex, &plane->dev->config->lock) {
-> +		plane_default_rotation = vkms_config_plane_get_default_rotation(plane->config);
-> +	}
-> +
-> +	return sprintf(page, "%u\n", plane_default_rotation);
-> +}
-> +
-> +static ssize_t plane_default_rotation_store(struct config_item *item,
-> +					    const char *page, size_t count)
-> +{
-> +	struct vkms_configfs_plane *plane = plane_item_to_vkms_configfs_plane(item);
-> +	int ret;
-> +	unsigned int val = 0;
-> +
-> +	ret = kstrtouint(page, 0, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Should be a supported value */
-> +	if (val & ~(DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK))
-> +		return -EINVAL;
-> +
-> +	/* Should contain exactly one rotation */
-> +	if (!is_power_of_2(val & DRM_MODE_ROTATE_MASK))
-> +		return -EINVAL;
-> +
-> +	scoped_guard(mutex, &plane->dev->config->lock) {
-> +		if (plane->dev->enabled)
-> +			return -EBUSY;
-> +
-> +		vkms_config_plane_set_default_rotation(plane->config, val);
-> +	}
-> +
-> +	return count;
-> +}
-> +
->  CONFIGFS_ATTR(plane_, type);
-> +CONFIGFS_ATTR(plane_, supported_rotations);
-> +CONFIGFS_ATTR(plane_, default_rotation);
->  
->  static struct configfs_attribute *plane_item_attrs[] = {
->  	&plane_attr_type,
-> +	&plane_attr_supported_rotations,
-> +	&plane_attr_default_rotation,
->  	NULL,
->  };
->  
-> 
-> -- 
-> 2.56.0
-> 
-
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+>
+>  /*
+> @@ -182,6 +185,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstag=
+e,
+>                                 return -ENOMEM;
+>                         set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                               __pgprot(_PAGE_TABLE)));
+> +                       kvm_account_pgtable_pages(next_ptep, 1);
+>                 } else {
+>                         next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte)=
+;
+>                 }
+> @@ -379,6 +383,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *g=
+stage,
+>
+>                 set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>                                 __pgprot(_PAGE_TABLE)));
+> +               kvm_account_pgtable_pages(next_ptep, 1);
+>
+>                 if (flush)
+>                         gstage_tlb_flush(gstage, current_level, addr);
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index dee36dc77c8b..e92d564f9c77 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -802,17 +802,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu=
+ *vcpu,
+>  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>  {
+>         struct page *pgd_page;
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+>         if (kvm->arch.pgd !=3D NULL) {
+>                 kvm_err("kvm_arch already initialized?\n");
+>                 return -EINVAL;
+>         }
+>
+> -       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+> -                              get_order(kvm_riscv_gstage_pgd_size));
+> +       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+>         if (!pgd_page)
+>                 return -ENOMEM;
+>         kvm->arch.pgd =3D page_to_virt(pgd_page);
+> +       kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+>         kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
+>         kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
+>         kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
+> @@ -823,8 +824,10 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>  static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+>  {
+>         struct page *page =3D container_of(head, struct page, rcu_head);
+> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
+>
+> -       __free_pages(page, get_order(kvm_riscv_gstage_pgd_size));
+> +       kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
+> +       __free_pages(page, order);
+>  }
+>
+>  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>
+> base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
+> --
+> 2.53.0
+>
