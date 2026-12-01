@@ -1,54 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126904;
-	b=pEoXHOrDs1VqtlNfcbUFJ0YvZOeBPlOMgw0sF6wSrHuD16abbzFH8uZvkwHw95aS9rrD
-	 ymxQXgfhKb4r9UTNQ7LP0Jc7CG5ps72V9/rd2pLfDCSmB0x3reEUcCJwV8WTctGK/zW7n
-	 eqfBgOOzek8XHQ58g7GypOPNhTxXRlfkBR2bcdJtcGcZiKoMJ7tu3Ouv2WTof+CSTnAdG
-	 Y3KICm4PnRcIxLy7zWeMhZVbXph/Yy1aeRzKxQTK5dJ7TixI/6XanWEeT8gKynt9BhlGx
-	 1lrqXLtL+7q8N9DHRdwEy4CO7CDipvMo2FtgWTcBgdrTyVLa/VkW7e1eJ0bxE2OzmYQ==
+	t=1796128279;
+	b=PfmWfRcUctGK5y24qo4GnQJFdZ19iMjC3306LyGXbkvUovfFFHFHykLQSHhJqPcO8ZBJ
+	 QraREJ/WjKy7As9LDTkIrJ+jLPKZN6gOflJYZwVfEqbOaxu64z1gKrMY3/1UyiW0sal6C
+	 i6emerr7+0v2NtjYLuOUXqwpauC5nb/P+oINgrKNUGHVXfwNz42TxyMX6R0evjSQdftzt
+	 pDITejw+o5DF0fKgVArhRkDIsOF9vGBr437KrzP6GAmPSbkZOypq4Apy5cGNROSUj/2V5
+	 OqDpmHrBUJQgWxSMpFg9gw8a5aNEO7DN255YzgXYP9o+jc5fd8qkXL6/bGbZOK/cNRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126904;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
-	b=FDuoSZLe9WSbMQkAzvrqlZaEWbErjNSxQ5THopZ/9xKWmsjQ4GRXplcSTWwK4QvUdRg6
-	 v/MALZmSGTrS8M2OnF7y8kUDE2ddxLFgSpayKqmYfGKsPqXgqOPHmVWkIqXIkONcDC0Y6
-	 9XE7ivG5kjpiY5iOZQfCAjS9xMzlWt7c+Y7Dz20ZIGzjqbk46K3D4LtsazenFZTfkeR/Z
-	 o5FZThuJGPhDQpw07zhJdjARMNDVPDhqD6JgK7HnKDYCmO1YLhOCU7ARERUMbg2+U597G
-	 GOhmAhPCAmW/YwuMOUR1mg5Jp0sscoZGaZfMD3hqLFYRhHN5UD1G7YUqv9AiPfcG5Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGuaEYEye0B0=;
+	b=h9F246FWp/9mvTBTvsU/3cH02o7+MuqY/DEX76Z1gdegT2NedFgkDbDcAOe7RxIaa6g5
+	 46hTQ6Wz5lcnn870jEb1ZHdohi7g2ANKbnXBHDvuPOc0tpb4fHWiYq18NJryECx3JMjjM
+	 DWtnNUsvY+Cgyt9JtrKbTysBArJ+lt12ZAvHsCpws4X02kN2FKOrpinfZuvykuzw/4sFl
+	 sDz6i0BLalTPM3xGB9luoX8y7eswAppHUSIP5XehcULRsMulWjhjRBXmJbysropS8tRKl
+	 i3AEvbdNsOJw/memixTP4IEZgtOoI+xNfyDPFnjIMj/2MNYN+R9hICSm5qj19SVfjzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT;
-	arc=none smtp.remote-ip=91.218.175.44
-Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm1 header.b=VZqTRwg4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=105lum6Z;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E512606A31A
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 12:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E512606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08F8606A325
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 12:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08F8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796126901; v=1; x=1796731701;
- b=Tpv5ZSfTQYfVgumL4fropECrh1I8TvKIPvG83eytKXHvuYrpgccq9Pnjr4+TMFBjQxN2Sn4P
- TRFoMBRoPOgPLc1zfT71wbUeiVpY2JpFYwhZarTrixAV68pTRgt8yeLTBsot3J4POSMcbokXaPV
- 1yzpb/2aPy44S8EGtqPR3vNo=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4524d661c07dba2b;
-	Tue, 01 Dec 2026 12:08:20 +0000
-X-Mizu-Trace-ID: 4524d661c07dba2b
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm1 header.b=VZqTRwg4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=105lum6Z
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.phl.internal (Postfix) with ESMTP id CC2071380E50
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 07:31:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 07:31:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1796128277; x=
+	1796135477; bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGuaEYEye0B0=; b=V
+	ZqTRwg4dIe98oTZTXROy4yElm/l2RCxTp2HH+FZvzJPv2Yzx6wP2CuCT+XUEEip2
+	QC74mmasfoi0xVe/yTuncZ6J7nr9Y2qFZfjM46EKR094El30AaMdEB2oq+fYFrgE
+	pnthQfbBUrf9T4PXXVbjxiFnGu5ng7GIHNtqiw7EudhNUDyz0d0mv4keSuM/lK00
+	D1JLf5hXll3lOuAOwb63OuqD+nqRmW/hmX+PM6+Up2He02fliFMoo5LOPlsMMVsd
+	ZMaDZSjfAjAuBaj3nZw3WMTG0eVdyNTBBwTvVZ3re3hMebsFcFF7ilWqlxgMfPbE
+	aCblA/K210nfdKBaZzJdQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796128277; x=1796135477; bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGua
+	EYEye0B0=; b=105lum6ZpvfQs/Q+CZapYqGwl0QtmZeGJg/iaQgC7wXdHNN+dAb
+	QLmNwL/GxO4M6yvbBVBwNxbALeWmbJ1qGu+40208+zrQVkgldKc5jVxWpTiAuSSg
+	jEl5CMQLzQy959fSMOkGJvOmsPy7f7ucT+mx2/3c5rnB9cdWTdToz/XkcJdSpnMT
+	2ErwdbrIDwLJvznqZ/u+DMQ2jkK3K5OMekzkGeyjoT1lDyN0+Jye8vNJ8k7Eae7a
+	8JwoVnfrpuuuDiYEEtbvbbtxX8t3JwPV/YXEbjAsg7cnG++xlkwSOx5IDDPAGDws
+	938DHmNolVNMiyzBu0eHD3t5nyHf5qsz4NQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796128277; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:JTYLWDzsqJ7NNQjraA410WN4u8+2SypkiAclyhxJSKXa+0l
+	fsQNsSkuRyfvp+5ZNq93oRzg+7Ci6XAFDcCgowPiZw9z6QuHcJ/DNjO/k/QJDb8p
+	Y30Lp/vQj4m+Gpl0y4dIRnBlPVfJF5to+I5kDjiftr5k5QO8+0wn/tz9kPt4y5tk
+	/kLXgTsRq1JTZZNa2jTLer7wZrAC6Ur/LDavchaQBtr3McmA3kFu6SncMjkhrQYn
+	QvLyIXndTrIa6NcEyDn8B0iuXIqlcHaPthWPGnJ2yOhBggQBe+AaX4D9iOEqi3NJ
+	gNV0QWvLCS5NEqdjQ5fr8Uo+PirwaHjldaxkhZg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:9KYBCXogruwFMu+WiS6SwN07w3d+sRa3GLR+00WwwYM=:We2jSTTWhsa3UnWy2oyA3Vx2lOoyJeYa0bTssdwnqD8=;
+X-ME-Sender: <xms:Fb4OayPcXe6aTyu6nQt5fcoj0hrGNo4HeU31BCcagKSevlDD2e4Q2A>
+    <xme:Fb4Oayk0yzF6pzQ55BceBvZHcGMOo7BbhESjL15WG9MS7nq02lf0emSKJkCuJzGS3
+    ZxznZfcpua4O6kJ9_a1od7sYjRb94VTvRas7c6R_c1ni4o4hfeJEzts>
+X-ME-Received: <xmr:Fb4Oa9Xw787lYwL563mzQY6gdIfIRwJjRWmrM7ze40_MooWHGDp8b0N-WCE>
+X-ME-Proxy-Cause: dmFkZTFtMMYSM3THGm5plAUDtQJmZKCxc7W8H0ITdaBhowHxYW8eWvF1zIo6sP4nikvFa2
+    3drIbQ5+vvHwjvACEZu4BkR2JnK1PqjDgO7ogMp0C6huXDlxhmZosi5qY9SsvrVUbsMVrv
+    vP1pSV6OLTSV8bfA7+gmPBi40uQdN7JlWflP+OsauBVXYMIG6y0EyfWeXPVMAwrTTFH2AP
+    +3gNpk/pSaxQktVA/pRJnCtU/9dSYcXbpq83aoeles4FWRl/kMQ76AJUR/e3ZXL26gOBb9
+    M3DWz/yFm7qEx/voJvoDpOIBISaYQG1kxm3wyGNmYHHz2iTWC09KeTI8g9xQPIArHAdsdL
+    CQkYpiOZan5LkB6OuWiHadUDquXgUcz8Miq//umd8mnSthLDf1j6Qv7SsEbtalHZdeGyEj
+    kBq8EeCISFNgBngBYrlYFCXFaSghbJcCi8izCVUK0XcpfVz+/Ks2NUSzEBUl4OHzZKxgMY
+    TAq439qceab6rEKkbSg5rz+OfGSF6Ry5QOiY9H+zy2w9Gtdz3rSzCiRoi9SOSSE9WMYGhx
+    0npa9gAHDzu9ghA6oMfqciJH4JoOz5rcJLGCICYbfB0+ZVQe88bHGmghoQGAhiejvFy0mK
+    wVr2DcD8udmcxHCXrJ0hSFeyCVJH7nlOpzjrwgEyGGk4O7u2s7FhKxQeQ/1w
+X-ME-Proxy: <xmx:Fb4Oa5KP9i4LYxj83XtL-7ovfRcTP7UVsn4AAaZOAg_SfmU_x7iq4g>
+    <xmx:Fb4Oa5bpikjWvJPXrxkSk8CepDZU8Q3Qe-CJxbfa02dTMb5IcB_fyQ>
+    <xmx:Fb4Oa1Qsmx1oECCcECbRUXBZgxH3gW_N-nRgkzfj8jkn6IfUN2NEyA>
+    <xmx:Fb4Oa5hogRJ3AIuylUphWvahQswFnYGvRxyrTykYce8zbG-URiUsIg>
+    <xmx:Fb4Oa5VQc8HcOOVNVDa7119sXYs3F4LBaB530UjUJs1PTOOGE1jUw7-J>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 07:31:16 -0500 (EST)
+Date: Tue, 1 Dec 2026 13:31:14 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Martin Belanger <martin.nvme.dev@gmail.com>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	linux-nvme@lists.infradead.org,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Martin Belanger <martin.belanger@dell.com>,
+	Daniel Pereira <danielmaraboo@gmail.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+Message-ID: <aw6-EhjhIh5TuHIt@krikkit>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit>
+ <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -57,119 +137,159 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 07/21] hugetlbfs: don't zero poisoned pages in a hole
- punch
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
-Date: Tue, 1 Dec 2026 20:07:46 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Mike Rapoport <rppt@kernel.org>,
- Mel Gorman <mel@csn.ul.ie>,
- Dave McCracken <dave.mccracken@oracle.com>,
- Andy Whitcroft <apw@shadowen.org>,
- Adam Litke <agl@us.ibm.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>,
- Lance Yang <lance.yang@linux.dev>,
- James Houghton <jthoughton@google.com>,
- Yang Shi <shy828301@gmail.com>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Wanpeng Li <liwanp@linux.vnet.ibm.com>,
- Andi Kleen <ak@linux.intel.com>,
- Kenneth W Chen <kenneth.w.chen@intel.com>,
- Hugh Dickins <hugh@veritas.com>,
- Michal Hocko <mhocko@suse.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@logfs.org>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Michal Hocko <mhocko@suse.cz>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
- KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
- "Kirill A. Shutemov" <kirill@shutemov.name>,
- Sasha Levin <sasha.levin@oracle.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org,
- Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Andrew Morton <akpm@osdl.org>,
- linux-doc@vger.kernel.org,
- stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <97F45CC1-8AAC-44F6-8EB2-33BA4822FF20@linux.dev>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+
+2026-11-09, 07:14:01 -0500, Martin Belanger wrote:
+> Hi Sabrina,
+> 
+> On 11/6/26 16:40, Sabrina Dubroca wrote:
+> > I'm on a medical break so I won't be able to give this a proper review
+> > for another week or two, but since it keeps landing in my inbox, I
+> > want to make a comment.
+> [...]
+> > So this is kind of a "can we slow down until we agree that we
+> > really want that?"
+> 
+> I am sorry to hear that. I hope you feel better soon. There is no
+> hurry. I will not send a new version before we agree on the
+> direction.
+
+Thanks. I'm back now, I'm not fully caught up on everything but
+getting there.
 
 
+> >> kTLS does not currently handle TLS 1.3 KeyUpdate. It never sends a
+> >> KeyUpdate.
+> >
+> > Because it isn't meant to handle any part of the handshake at all,
+> > just the record layer.
+> [...]
+> > So what you're proposing is a very fundamental change to how kTLS
+> > works, I'm not convinced we want to go this way.
+> 
+> KeyUpdate is a handshake message, but it changes only record layer
+> state: the traffic key and the record sequence number. The new
+> secret is one HKDF-Expand-Label of the current one. Nothing else from
+> the handshake is needed.
 
-> On Nov 26, 2026, at 06:33, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
-> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
-> must not access its poisoned pages.
->=20
-> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
-> unaligned hole punch without checking for poison, which can cause
-> issues like machine-checks.
->=20
-> Let's fix it by simply not zeroing poisoned folios. We don't really =
-care
-> about their content: the folio can no longer be mapped, and read() =
-only
-> returns data up to the first poisoned page.
->=20
-> Only zeroing the pages that are not poisoned would need more thought, =
-as
-> we cannot reliably identify the poisoned pages; that is future work.
->=20
-> Note that a folio that gets poisoned concurrently, after we checked =
-it,
-> can still be zeroed, and sync'ing with memory failure handling is also
-> left as future work.
->=20
-> This has low urgency, as it requires a hole punch on a poisoned folio.
->=20
-> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from =
-pagecache")
-> Cc: <stable@vger.kernel.org>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+"nothing else but change the keys" is already significant IMO, even if
+recomputing them is quite simple.
 
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> > If userspace libraries don't do the right thing, we can fix the
+> > libraries.
+> 
+> I agree. The main users of this series are kernel consumers:
+> NVMe/TCP (host and target) and sunrpc (client and nfsd). They have
+> no user-space process above the socket. tlshd does the handshake,
+> hands the keys to the kernel and exits.
 
-Thanks.
+Not a TLS expert (beyond what's in the kernel), but that feels wrong.
 
+> > And that can't be handled with the existing handshake subsystem?
+> 
+> Not without new problems:
+> 
+> - A handshake daemon cannot write the KeyUpdate record to a kernel
+>   socket. It has no file descriptor for it.
+
+That sounds like something is missing in net/handshake.
+
+> - NVMe/TCP sets sk_set_memalloc() on its sockets so that it can
+>   write out pages under memory pressure. A daemon has no such
+>   guarantee. With root or swap on NVMe/TCP, the daemon can wait for
+>   a page-in from the queue that waits for the daemon. An upcall or a
+>   reconnect every few minutes makes this deadlock possible every few
+>   minutes.
+
+Is swap on NVMe/TCP really a thing? This whole paragraph sounds
+bonkers to me.
+
+> - The traffic secrets must reach the kernel in any design. If each
+>   consumer does the KeyUpdate itself, NVMe/TCP, nvmet-tcp, sunrpc,
+>   nfsd and every future kTLS consumer need the same state machine.
+>   In kTLS it is one implementation, which user-space applications
+>   can use too.
+
+I think almost all of it could be in net/handshake.
+
+> >> the 2^24 limit can be reached in less than 10 minutes in many cases.
+> >
+> > My math says that's 28k records/second, it's a lot.
+> 
+> Storage traffic is different from HTTPS. The NVMe/TCP host sends one
+> TLS record per command, and a 4 KiB read is a 72-byte record. The
+> record count follows I/O operations, not bytes. 28k operations per
+> second on one queue is normal for NVMe. I measured one queue reaching
+> 2^24 records in about 80 seconds. Connections stay up as long as the
+
+I know rekeys in 1.3 are pretty lightweight, but this feels kind of
+silly.
+
+> host does, so even at 1000 records per second the limit comes after
+> about 4.7 hours.
+> 
+> Without KeyUpdate, the consumer must reconnect at the limit. For
+> NVMe/TCP this tears down all queues of the controller, stops the I/O
+> in flight and repeats every handshake. NVMe/TCP is storage for
+> critical systems: databases for banking and stock trading, AI
+> training data, and systems that hold personal data. These systems
+> cannot reset their storage every few minutes.
+> 
+> > I'm not yet convinced this is a strong enough argument to justify
+> > changing the model under which ktls operates
+> 
+> RFC 9846 4.7.3: after a KeyUpdate with update_requested, the receiver
+> MUST send its own KeyUpdate "prior to sending its next Application
+> Data record". If a sendmsg() or sendfile() is in progress on another
+> thread, nothing above kTLS can stop it before its next record. kTLS
+> checks before each record.
+
+And the next paragraph says "oh well there may be some messages in
+flight", so I don't understand what difference it makes to stop a few
+records earlier.
+"rekey ASAP" sure, anything else makes no sense to me.
+
+
+[answering your new message here, since it arrived as I was finishing this:]
+> The series is not only for kernel consumers. User-space libraries
+> benefit as well.
+
+Not much, since they can't rely on the new feature being present. So
+they will still have to implement everything needed to handle rekeys
+in userspace.
+
+> A library above kTLS cannot count records
+> precisely, because the kernel splits and merges the bytes it writes.
+
+Yeah, you're not meant to do that, but you get getsockopt() and get
+the recseq back.
+
+> It also cannot place a KeyUpdate at an exact point in the record
+> stream.
+
+Why not?
+
+> With the series, GnuTLS or OpenSSL can register the traffic
+> secrets when they install the kTLS keys. The kernel then handles
+> KeyUpdate in both directions, also for sendfile() and splice().
+> Without the secrets, nothing changes.
+
+Stealing handshake messages under a full TLS implementation's feet
+doesn't seem right.
+
+> If the direction is acceptable, I would like to post v7 before
+> net-next closes for the 7.5 merge window. v7 drops TLS_TX_KEY_UPDATE
+> and addresses the Sashiko findings on v6. If you still have doubts,
+> I will wait for your review and not post v7.
+
+I'm not convinced right now.
+
+If we end up going further with this approach, please CC some crypto
+folks on at least the first patch, so they can comment on that bit. At
+least the maintainers of lib/crypto, maybe also Herbert Xu (crypto/).
+
+-- 
+Sabrina
