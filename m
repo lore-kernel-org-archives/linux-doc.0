@@ -1,147 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796139985;
-	b=GlUq7UAV8betveJYE8lpwjdDey0gXKORvpgDL33u/UfIh2DALqdvWlIV1f4YInz0DYMN
-	 uniJY5HHQx7mFjqBkcxacVGovY81o0Bb0D+PCZBijvFT4MkLKb6vFs4j+mfpPFdB0AoyO
-	 gy6l8LlPLyJs7PqKLhgqNs8RDYlBPtN2Has/1LWiOBMIqjKmuNANcSvKEd0DjQdnxUbLU
-	 V9gGLiHCQ4oj5mQhbfUNMqbBtoEGNE2DvcmxEvagsQysUOdC1qsgzfDmd0OCuhChOLSRQ
-	 MwNpnCsJuGJER50IiURQNI+IS7uKQWBYatMvWoQbOw/UoJ54gMsVMEOd9VPdhk0AD4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139985;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iKXOBNKMGlM2SNsu54W8igoNTx3/ubPrvNEpSklU+1w=;
-	b=5WaRgLldQDp+eJDxwr7VtllsxdGjd7zyDTE85+SvkujHUTGoCBbgNdOPVIprnGvdAlPW
-	 EcHDRb7Hpq8YaSQufpwSDLHoKauPIuoB8GtyLBe3bLAdu8ZnJ5bDdiKd5kYYsQiRFbOUK
-	 59gsFUT+DV9jlYIQfmlRY9wZFDs6m1znDmFvmNJlccUG1RgKCdvk2Th0tABdLvwaDCZ/S
-	 kp2xjrGDbcfdZ+7rYg4CTBD3LwO/ycCq+C3UrQ+JArHHHa755npmv8EeR18232fuma1Yg
-	 /xYUJ1DYscJ89u0mcG/vJsNOTbdWXOINBZsjuoebH6oV2lCdiF/EZE75bfl4LIxhmAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hOsq8vaL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.71
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012071.outbound.protection.outlook.com [40.93.195.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141206;
+	b=uswXQppEQEqSsLM8kPt2PvNeObhFXQmUBaMYZlifDfzP+jS//CJPwUg6eb6M0HqRMh1S
+	 LUMKJXn/2HxBVpeCJd7qii9ptZgupLnIJKc9ihHcke94ity/DqDGtyZZLWHfepyEAqEr6
+	 cxJLnLM/5DH8DymmuFo7SohfQyI4ODDAJwy0ftO2NFHrJeqaTFRovT9LpkJzR8IFSGn76
+	 IRiWhB7U+JUqNKq5dyjincsuZLMx+EJ3r85xcaQqbYfT394jKMuRieubznkEVZ5Q6s4Lq
+	 N9dN9kYcRv3N/8V3ciBlGHD5Rs1GdxYDfvreEVvqtPD/RtThiijkKHBACdJw/pq4N6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141206;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
+	b=BHxtEXBecbv8qSK0tZW9XfeLPFs6zVygAMsjJEqE3TK5D13Ri38DTBbtWuQlN9/GErU6
+	 Np8PMrPwqek8ewLWCtl11fbU25knx3y5qP42TZsHo2RposNWmMtaCP9pfeGSOJ2WpmBfB
+	 a/7QV9UBq8DGLMcMZHyF3HlbRBT4+sly/aIFf8F+ZOYTmNma1bPv2XG3ELDsuoX8BgzVp
+	 61t5uXWn0BqnICoB80JImnxpzF3Ix156A2U6mAfuCDzaKGBX69iBoH5l/VE2J2t4cGhZ4
+	 cBQw518kCfORXQt1u0ICcDj1Vk0sBJeRgREcDZp8/hx0E/4m5ojMkoGyYZmbc59V7JA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU;
+	arc=none smtp.remote-ip=47.88.81.139
+Received: from mail-m81139.netease.com (mail-m81139.netease.com [47.88.81.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7BD606A322;
-	Tue,  1 Dec 2026 15:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7BD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073D3606A31A;
+	Tue,  1 Dec 2026 16:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hOsq8vaL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Br0Ani0e6EEICS57IoYxPv6uIM+cRY0g7zrCS9pJzyJR3/Jv6esyPqzhAchBifIH9u8khwH2H+kzYdkBrOlrAxysNC9rR6prCCeUFf71q/tXIzJ8qKFRHuh2I/sXAJfVB3Gnk1aSYPqk92m6B4ZL/4OJnew0oj5U8OB8+G8HIYSuAIfF3lBnvKYEWDdTkIYzcsaM5RF8L25bK1bKMs0YhnlyGTb7JRI7Fsp1bkK+6bZnVkl/orQmDa2Qr0qDwfJpolPwwq+VQoVIFpx1WIgZ2ajuGhrIsY5bcUM0itOgcid82LKt2kuIgyjJnUfx6QirFs4IC16PNig2JDnxNRaAiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iKXOBNKMGlM2SNsu54W8igoNTx3/ubPrvNEpSklU+1w=;
- b=gn/bM+eT0M9ExyLia9njy4Lu2RDqnzX664PERMuxrKceXWWlv2Hxyk72Ots2YVsOOAk1SLGAlzl98Oa4v1CIDdiGPth1KXaf5bf6WINiUdsZh98Xyfdv6kWgpaiz3wktH994a8rr4ifGvygzeEB4cRIiPrnRijejfp2+m/FA2IPu8WScV4zcUuFb+zsGn95iPk7KaVRbeOxnMa4oZW/sL/6dwg2FUV13lYxuBPJHGSoZtivxiOf1ex/b5MUeMaE07hKoB7W6zws5HZnB08lMKdtfEcuLmxg5S3z3R1GMCbHxvc2SmpgxYzLY0YrkVKr3nRgPQBX25tgu0Ik4UkHlxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iKXOBNKMGlM2SNsu54W8igoNTx3/ubPrvNEpSklU+1w=;
- b=hOsq8vaLl0OE8CTq1ee0jcIBFgoyXKv34m6KymGIcGMYrlbGqR1IIODkTMQF57W+pxygcvgfSkiG8dM9UIsnEK9YymxBiBNB3qxjo3locWELV0Mr/TxVr/mMAP9Mz5FZQgjoiI0FPkDhzQwcl1hp0KAzAi5JzQQVqT0M/1mRrCc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SN7PR12MB8131.namprd12.prod.outlook.com (2603:10b6:806:32d::12)
- by CY8PR12MB8411.namprd12.prod.outlook.com (2603:10b6:930:6e::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 15:46:22 +0000
-Received: from SN7PR12MB8131.namprd12.prod.outlook.com
- ([fe80::c2dd:62c5:67fe:aa46]) by SN7PR12MB8131.namprd12.prod.outlook.com
- ([fe80::c2dd:62c5:67fe:aa46%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 15:46:22 +0000
-Message-ID: <b319c17c-e439-4eb5-a3ba-caef5f7b5c04@amd.com>
-Date: Tue, 1 Dec 2026 09:46:18 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-To: Jason Gunthorpe <jgg@nvidia.com>, Borislav Petkov <bp@alien8.de>
-Cc: Michael Roth <michael.roth@amd.com>, Alexey Kardashevskiy <aik@amd.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
- kvm@vger.kernel.org, linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
- Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
- Yeoreum Yun <yeoreum.yun@arm.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
- <20261201130704.GE114472@nvidia.com>
-Content-Language: en-US
-From: Tom Lendacky <thomas.lendacky@amd.com>
-Autocrypt: addr=thomas.lendacky@amd.com; keydata=
- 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
- WiyqywZI5g==
-In-Reply-To: <20261201130704.GE114472@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS1P222CA0004.NAMP222.PROD.OUTLOOK.COM (2603:10b6:8:454::6)
- To SN7PR12MB8131.namprd12.prod.outlook.com (2603:10b6:806:32d::12)
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56b33fcf1;
+	Wed, 2 Dec 2026 00:06:32 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc <linux-mmc@vger.kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Shawn Lin <shawn.lin@linux.dev>
+Subject: [PATCH] docs: mmc: add introduction to writing SDIO function drivers
+Date: Wed,  2 Dec 2026 00:06:19 +0800
+Message-Id: <20261201160619.3367015-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -151,98 +56,274 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR12MB8131:EE_|CY8PR12MB8411:EE_
-X-MS-Office365-Filtering-Correlation-Id: bdf95b3e-e9f9-45a2-771d-08df4fc23f95
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|4143699003|18002099003|22082099003|56012099006|10067099003|11063799006|261021135927099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	gCKbKze50E7Cov/5dWLIjX46qvc0yr3C/peBEYljG8J7uIJtQFK0fmGFY+oGkutkSuuiCu21LITtlPd9q5sUWtrqqbjrzp65VEPzVXUZmRjUeyzlkEnxj/kWr9c/a9KC4bIZscoxP1qjhCUt7TJgdB6aUO2Z8/i05EGA48HhdwhXUm2CGAVWxO1XwcbgnKWflyr7rH3jI1dSX1xzQ1xyElotoI+QVfzJUgzq6ruh2PB6TbJgvULuAEeoolTfN5pfgpbckhWHeyicafm76u7ndoqQ7MxMjBqZXrgEhk9WWXTRzD1Vx3QiXWVOhQREzS73FBwxVWZXQ4k6lJxY+UlR5lt3qzmxhe3X5fb2NxcId1CRiTMm4dgFJvklenQTyQMOAZqbbvL0d8XNmjXuiWKHi7C8JjpTWg9dN9QpCgmz3HRkGAZl2Jqssk29ZM98vSMlGwSmgHXkgBEY3xeyORzFgbRpNndLbVbnwQlnLvXfRB/+E94GIf+hr9oEcH1Ynll8+2EuJw7G/prfihUPPv7Qkowv2XeG0Esm6P7s8rkBWPnwJdb7e7/FjYI+LjqRRiAm+fgpsDNSdpr2vDDyS9lF4M7cUeQxnOB2sW1MW6H3Zloi4IdqrTxHPTeuuS/dNwAn6fP3vwzwU7NrefLLg3Ioel+a1iENp6RpFg5s5jzB2do=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB8131.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(11063799006)(261021135927099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TzVQYXFEYkV4NDdiaVBIU0JsNnp4c3pobXZCYUszZzVGdnhyZ2NpU0t5YWlD?=
- =?utf-8?B?VmFsWWh0NjV4TngxSjZrNTNNeldQTGdVMnQ0MFpFbXl4V0c3b1pnWGdNSHU1?=
- =?utf-8?B?Z1NMRmVRZXNOdUdrMWNFWGtRci91SzZPei9DWDZocUxYZGFFWi93UVRlUGhl?=
- =?utf-8?B?OG1oQy9sRmk3Z0dFOEpjdlU1T09CbFNqWnBLZFdtalpXODVrT0piaDEwL1k2?=
- =?utf-8?B?TkhxN3Q5ZWpoNU1XMmFxUEdhM2lpVXRCSThaeVMzZnM4ZFl1Y2o1TGZ1bncx?=
- =?utf-8?B?TzYrRlJyZzNwR2diVmlCMjhTeERFaWRacVdWN1ZJU2FGeWpRTVR1WThkaU9O?=
- =?utf-8?B?aEc0Zjc2c01XSHBQQzQwMnNhVFM2Z1F3R3BJYnhoRVA5V0RERTJiSlNYRDdm?=
- =?utf-8?B?Q01LUkNEOGxNTS8rYXNpbTJkMjZVOXcrbkJSODhMSVhFRFVPd3dMNzl2dllY?=
- =?utf-8?B?NGVKKzNtK3BoMXk5cFcrQTVoK3M2Qzd2NkFoSnkxcUg5TFlRS2JtYUUweHA4?=
- =?utf-8?B?cEMzRE9RUmRqeTdLZTJEVGg5V08wZXNGOTl0ZjdzUHJSTHBQRldpOW8yUVVx?=
- =?utf-8?B?MWZoOW9yeUEwSE1GTExlY0kzK2hraldtNmRTcklUMjM3cWMwQko3K3VBalhT?=
- =?utf-8?B?blFra0dDb0U5Um01bFNzR2k0NEhFU1FRSGl6Y21RN0ZMN3BIbEh5d1hmWE9V?=
- =?utf-8?B?MXlqUDIvQlJyZGtLcEJ4ZUJJU3ZvQ2ovZTdQQlBpRGdYa0wyc0lFeVZLSlc4?=
- =?utf-8?B?QTE0SFZ4Y25QcFJ0YTkrbjA5bDlZeVZEbHZUWVlQWjNIOHJTVGs4Tlhjb3ZY?=
- =?utf-8?B?WVQzekdPRURTUU5HTTlVeC9TQkFrUHhrUVpxMDRjQlQzUHFwZGdIT2liK3lX?=
- =?utf-8?B?bysveUdNYXRLMzZNMnE4TDNMSU9kclZ3bncyWGpWeHI0K2x6c3g3TS9VZWpK?=
- =?utf-8?B?dkQ4WW9RNVFxTlhjdE83Q0RxU2pxcDR2WTFxSUVLR1BEWEZXVG9CUHRVbmZP?=
- =?utf-8?B?WnBwclRTcGNYUXdLYWJJdjlYMXNNM0crSlBPcWhGYlFNS0tCZVVwSnEwN04r?=
- =?utf-8?B?M2ZaRnVZUzFuUHBxWk9GWEd4ZFNRUitIZk82SGs4WmlHQ3ZMWkoySThhakRn?=
- =?utf-8?B?dkNKMm5xRDFkb2ExVzVoNXZlMjZvWGFhTHhUTTVRMndTTTlnYXNiaENTWnh4?=
- =?utf-8?B?RlZGYS9wZWFFUmZHWFFzbXJTTkZlMGpsbzJObFpqTmJ6UFlkeXpmOURxM2oz?=
- =?utf-8?B?TFlXSElKR25xdGlHa2R4SVRqdFNwS3hoY3N3MnFSbHJYRlNDT1c2VmllOVJy?=
- =?utf-8?B?b3dpaDNXajBYclBWbktVMVBpOVZhWDBrSkFYTncvZCs4Sms4alNRQlNUNWdm?=
- =?utf-8?B?ellWTnRFdm1wN2pBOHB2M2phUjZ4UU5WbklWUGNRb3lrQ3VrdHlqcm1Eell6?=
- =?utf-8?B?ODY2ZWMwTitRNzIrVE1lZ0czUUs2S3oyRE1GSFFhMkxMbFgxQU1VUTQ5SUlR?=
- =?utf-8?B?dTZKSUVQekNBV3BjaU1OYkc0bU82ZHdFZ1BwOGdJWG9WK3dONXpkeUxMRXlm?=
- =?utf-8?B?R3N0b1g3SWxndHZRREw1Qnd1TGJlaXZYV3AzSWswSDdNOXBLaDJNQkxzeDVu?=
- =?utf-8?B?bWkrV3ZQdEk5ZUNkYzFXZG1ERFI4c2RDcUdnNEIxOHphOG5ZU0I2Z1h3K3FY?=
- =?utf-8?B?blJOaWR4MW9iUHZZKzNFcXJtSHBwa2plVENNeHRtNnM0d0FWQnVmZWRIZkFM?=
- =?utf-8?B?Y0ZxZURQd3l2QnZBeU50dHFsVDI5VzhINVppL1hYdldRcXEwRittWkJobnJv?=
- =?utf-8?B?Z2xNcm9tL1NlRTVjRlJudVNqUGU1WGNwTFY0Sy91SUxicWVLcDlYRXhTVHFQ?=
- =?utf-8?B?a1l1ME01ZTQ5WldPaFk1anoyTThrZVBOL2tWaHdXU01IT0MyVHh3T3RzdHNs?=
- =?utf-8?B?RzdCbG05SU8xNm4zQnJHRVBzTE4rbi9wZVUvTjRiZm1KekVuaGI5RlJCS1dV?=
- =?utf-8?B?YXdYaFFJR2xKa1UvcGlCSDlUL2VtbEVRZlk0eTROSFhXTURreWsxU1Q4OVZm?=
- =?utf-8?B?Q0hFVmdWS2djSTZXS3ppMXYxZ05TTGJMSjBQeXlrYndmZ1k4VU4zVVdjWWJr?=
- =?utf-8?B?VG53NDM2dGE3R0Y0cFBOS3JFU2VzQjFOOGRGTFVDRzVwY01PdGw3dE8weG84?=
- =?utf-8?B?Z0krUE5xN04rSEJ5SlI3cHBWQTZGN0p1VjR6NDRFbm5IMU1jbXZQNXdlQ2tD?=
- =?utf-8?B?UCtIa2JaMWVZdjd0bFRmbWNwWnE1UnNZMFMrTERCUXYrZXZTcU9IQVIvYWJq?=
- =?utf-8?Q?R85K+iIKQoOr/BojHS?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bdf95b3e-e9f9-45a2-771d-08df4fc23f95
-X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8131.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:46:22.0903
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FkyDbEi/DwAibHlG/BSBedz/ChLS/RJA53H37SLhaf5C1iTnZTKyyFdOA5v/z3OdePyUHdtrmigI/0XPZPZjEA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8411
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2325b94fa03a4kunmd3e6d491364e3
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxofVh8ZTBlIHRkeHUhLHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQkpVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=BBmgpCQUpiXakvRGzs84B6Uf4nkXyAgGcVgqacHBPKS1ewyw33MEZH/PEIWaSYZWnlbpIOrWQhZmH8cxP8ep7IaDtqV7c9ziXm3X+8nion3t1Zb317MMv94d3X7WLUZjUkdbpj8WXj8Gc7iEauq7AzQgIBwv119X2wPQuFH/6mY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/1/26 07:07, Jason Gunthorpe wrote:
-> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
->> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
->>> sev-guest.c is the driver for the Root of Trust inside the PSP accessed
->>> by confidential VMs.
->>
->> "The driver provides userspace interface to communicate with the PSP to
->> request the attestation report and more."
->>
->> So "and more" is no more?
-> 
-> What do you mean? The weird misc device is still there, but other than
-> the symmetric key derivation it is already all absorbed into
-> tsm_report and should be obsoleted.
-> 
-> Is there some other "and more" I missed?
+From: Shawn Lin <shawn.lin@linux.dev>
 
-I'm about to submit a patch series to support the new SNP_GET_TPM_INFO
-guest request, which would be obtained via the SEV guest driver. So, yes,
-there is more.
+Add Documentation/driver-api/mmc/sdio-function-drivers.rst to describe
+the bus model, host claiming, the probe/remove sequence, register and
+data access with their buffer requirements, the interrupt model and
+power management, along with references to existing drivers for further
+reading.
 
-Maybe just move the attestation support from the SEV guest driver into the
-new file and make the SEV guest driver dependent on that code.
+Signed-off-by: Shawn Lin <shawn.lin@linux.dev>
+---
 
-Thanks,
-Tom
+ Documentation/driver-api/mmc/index.rst        |   1 +
+ .../driver-api/mmc/sdio-function-drivers.rst  | 212 ++++++++++++++++++
+ MAINTAINERS                                   |   1 +
+ 3 files changed, 214 insertions(+)
+ create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
 
-> 
-> Jason
-> 
+diff --git a/Documentation/driver-api/mmc/index.rst b/Documentation/driver-api/mmc/index.rst
+index 8188863e5959..d7ef4179d8a8 100644
+--- a/Documentation/driver-api/mmc/index.rst
++++ b/Documentation/driver-api/mmc/index.rst
+@@ -12,3 +12,4 @@ MMC/SD/SDIO card support
+    mmc-async-req
+    mmc-test
+    mmc-tools
++   sdio-function-drivers
+diff --git a/Documentation/driver-api/mmc/sdio-function-drivers.rst b/Documentation/driver-api/mmc/sdio-function-drivers.rst
+new file mode 100644
+index 000000000000..0482ecc556bc
+--- /dev/null
++++ b/Documentation/driver-api/mmc/sdio-function-drivers.rst
+@@ -0,0 +1,212 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++=================================
++SDIO function driver introduction
++=================================
++
++This document describes how to write a driver for an SDIO function
++(sometimes referred to as an SDIO client driver). It covers the driver
++skeleton, the bus access rules and the interrupt model that the MMC core
++expects drivers to follow.
++
++Bus model
++=========
++
++An SDIO card carries one or more functions. Function 0 is the card
++itself and is managed by the MMC core; the remaining functions (1-7) are
++the actual devices. For every present function the core registers a
++``struct sdio_func`` device on the SDIO bus, which is described by
++``include/linux/mmc/sdio_func.h``.
++
++Function drivers bind to these devices with ``sdio_register_driver()``
++using a ``struct sdio_driver``. Matching is done through the vendor and
++device id, or through the standard interface class::
++
++	static const struct sdio_device_id my_ids[] = {
++		{ SDIO_DEVICE(0x1234, 0x5678) },
++		{ SDIO_DEVICE_CLASS(SDIO_CLASS_WLAN) },
++		{ }
++	};
++	MODULE_DEVICE_TABLE(sdio, my_ids);
++
++Use the ``SDIO_DEVICE()`` macro for specific devices and
++``SDIO_DEVICE_CLASS()`` for standard function classes. Device and
++vendor ids are defined in ``include/linux/mmc/sdio_ids.h`` and new ids
++should be added there. The ``class``, ``vendor``, ``device``,
++``max_blksize`` and ``cur_blksize`` fields of ``struct sdio_func``
++describe the bound function.
++
++Bus claiming
++============
++
++All register access on an SDIO function requires exclusive access to
++the bus. This is done with ``sdio_claim_host()`` and
++``sdio_release_host()``, which wrap ``mmc_claim_host()`` and may sleep.
++Every call to ``sdio_readb()``, ``sdio_writesb()``, ``sdio_enable_func()``,
++``sdio_claim_irq()`` and friends **must** happen while the host is
++claimed. Failure to do so triggers a ``WARN_ON(!host->claimed)`` from
++the core at best, and corrupted transfers at worst.
++
++.. note::
++
++   Never hold the claim for long periods of time, since this prevents
++   the core from servicing other functions on the same bus.
++
++Probing and removing
++====================
++
++A typical ``->probe()`` claims the bus, enables the function, publishes
++the driver data and registers the interrupt handler. The core has already
++programmed a sensible default block size before ``->probe()`` runs.
++``->remove()`` must undo this in reverse order, and this includes
++releasing the interrupt (see `Interrupts`_). The following example shows
++the expected sequence::
++
++	static int my_probe(struct sdio_func *func,
++			    const struct sdio_device_id *id)
++	{
++		struct my_dev *dev;
++		int ret;
++
++		dev = devm_kzalloc(&func->dev, sizeof(*dev), GFP_KERNEL);
++		if (!dev)
++			return -ENOMEM;
++
++		dev->func = func;
++
++		sdio_claim_host(func);
++
++		ret = sdio_enable_func(func);
++		if (ret)
++			goto err_release;
++
++		sdio_set_drvdata(func, dev);
++
++		ret = sdio_claim_irq(func, my_irq_handler);
++		if (ret)
++			goto err_disable;
++
++		sdio_release_host(func);
++		return 0;
++
++	err_disable:
++		sdio_disable_func(func);
++	err_release:
++		sdio_release_host(func);
++		return ret;
++	}
++
++	static void my_remove(struct sdio_func *func)
++	{
++		sdio_claim_host(func);
++		sdio_release_irq(func);
++		sdio_disable_func(func);
++		sdio_release_host(func);
++	}
++
++``sdio_enable_func()`` polls the function ready status for up to
++``func->enable_timeout`` milliseconds, so it must not be called from an
++atomic context. Likewise, ``sdio_claim_host()`` can block, so the IRQ
++handler must not be used to claim the bus on its behalf (see below).
++
++A block size is only needed for multi-block transfers. Calling
++``sdio_set_block_size()`` with 0 selects the default, the largest size
++supported by both the card and the host, capped at 512 bytes; the core
++does this before ``->probe()``. A driver overriding it is responsible
++for using a value the card actually supports, as only the host limit is
++checked.
++
++Register and data access
++========================
++
++Two classes of access exist, and the buffer requirements differ.
++
++Single byte access (CMD52)
++--------------------------
++
++``sdio_readb()``, ``sdio_writeb()`` and ``sdio_writeb_readb()``
++transfer the data inside the command itself. No data phase is involved
++and no data buffer is needed, so the value can be passed or returned
++directly.
++
++The ``sdio_f0_readb()`` and ``sdio_f0_writeb()`` variants address the
++common area (CCCR and FBR registers) instead of the function's own
++address space. Note that ``sdio_f0_writeb()`` only accepts addresses
++0xF0-0xFF unless the card advertises the lenient function 0 quirk.
++
++Word access (CMD53)
++-------------------
++
++Word access is provided by ``sdio_readw()``, ``sdio_readl()``,
++``sdio_writew()`` and ``sdio_writel()``. These are implemented as small
++CMD53 transfers on a DMA-able scratch buffer owned by the core, so
++drivers can use them without allocating anything.
++
++Bulk access (CMD53)
++-------------------
++
++``sdio_memcpy_fromio()``, ``sdio_memcpy_toio()``, ``sdio_readsb()``,
++``sdio_writesb()`` transfer a data phase. The MMC core builds a
++scatterlist directly from the buffer supplied by the driver and the host
++controller driver maps it for DMA. The buffer must therefore be:
++
++- A single, contiguous, physically mappable allocation. Use
++  ``kmalloc()`` (or similar DMA-able memory, such as the linear part of
++  an ``skb``).
++- Not memory obtained from ``vmalloc()`` and, when
++  ``CONFIG_VMAP_STACK`` is enabled, not memory on the stack either.
++  Such buffers are not part of the kernel linear map, so
++  ``virt_to_page()`` on them yields invalid pages. With
++  ``CONFIG_DEBUG_SG`` enabled the kernel will BUG(); without it, DMA
++  silently corrupts memory. With ``CONFIG_VMAP_STACK=n`` the stack is
++  direct-mapped and the ``virt_addr_valid()`` check passes, but DMA on
++  stack data is still not supported.
++
++Buffer sizes should be aligned with ``sdio_align_size()`` for optimal
++performance. The core splits larger transfers internally, but only
++within the one linear buffer supplied by the driver.
++
++Interrupts
++==========
++
++An SDIO function signals interrupts with a dedicated DAT1 line. Function
++drivers register a handler with ``sdio_claim_irq()`` and release it with
++``sdio_release_irq()``. Both calls must be made while the bus is
++claimed.
++
++The handler is always called by the core with the bus already claimed,
++and it must not sleep. Consequently it must not call
++``sdio_claim_host()``, ``sdio_release_host()`` or any function that
++sleeps. If more work is needed, hand it over to a workqueue and signal
++it from the handler.
++
++``->remove()`` should release the interrupt with ``sdio_release_irq()``.
++If a driver leaves its handler registered, ``sdio_bus_remove()`` warns
++("did not remove its interrupt handler") and force-releases it.
++
++Power management
++================
++
++The core suspends and resumes the SDIO card as a whole. Function
++drivers may implement ``struct dev_pm_ops`` and assign it to the
++``drv.pm`` member of ``struct sdio_driver``. Both ``->suspend`` and
++``->resume`` must be provided: otherwise ``mmc_sdio_pre_suspend()``
++tears the whole card down on removable hosts so it can be re-detected,
++and only warns on non-removable ones.
++
++To support wakeup from a suspended host controller, check
++``sdio_get_host_pm_caps()`` and call ``sdio_set_host_pm_flags()`` with
++``MMC_PM_KEEP_POWER`` or ``MMC_PM_WAKE_SDIO_IRQ`` as appropriate.
++
++Reference drivers
++=================
++
++These existing drivers are good reading material:
++
++ - ``drivers/net/wireless/marvell/libertas/if_sdio.c`` - shows
++   probe/remove, CMD53 transfers from DMA-able buffers, and interrupt
++   handling.
++ - ``drivers/net/wireless/ti/wl1251/sdio.c`` - shows power management.
++ - ``drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c`` - a
++   full featured driver with block mode transfers; the retuning helpers
++   are used in ``.../brcmfmac/sdio.c``.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e7652ab2061a..4faaaca812f1 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -19320,6 +19320,7 @@ L:	linux-mmc@vger.kernel.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git
+ F:	Documentation/devicetree/bindings/mmc/
++F:	Documentation/driver-api/mmc/
+ F:	drivers/mmc/
+ F:	include/linux/mmc/
+ F:	include/uapi/linux/mmc/
+-- 
+2.25.1
 
