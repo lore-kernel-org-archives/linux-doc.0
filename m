@@ -1,111 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111468;
-	b=HhXudZt+an5X7LLKZyqJ8E4CUBXV1UXGGd4T24gRovJo6QRBSBt6BLh/1Ar/CxoWZUQX
-	 0O5EXG1qKcL2mxUlAi2ljV/wmny9BHjH0l5fEedwCmvSqBKDyzYEjLuuxJ50/mHnx5QRn
-	 7yc/+oh/Ai5vXoedtpczvlnF/CRoKtRgxdk1YfIVObNifQxSmtBwyKxZv8hcpeB+JvYKb
-	 qbI9ywRGNKdwB4mk60GuSS5lf6X1mAfXdJKqj58rDHgDW/j89SmeIad5a0nNlJxzLa8bE
-	 htXEZaZvpO9h1xJdXtHmXLxNRi9C70CFr74zFYqHVFSuNylXvrmwiMiK8cpQazZdEYA==
+	t=1796112856;
+	b=u+0hSerupHsI1BHhsPtP83a80CbQGHLXvueiCtGjQfGWTRXTC+tB/ZfggZ/7lfscbtCW
+	 /NlxCLGYX+MK0+ylPSxXUzUZhIqhob9/nd6N2gZbqATFx2hv5bb2ag6LDsN9is9qCb+LD
+	 nfdCoxB/spd4AZOgKdbLlvaV6uQqqu5oeyrgUacIe3ij5ENQrnlOcyJg05PvQPTDQChAk
+	 WKTDoOVWRJ+fy1QzROKZEvs949CP5sUH2H20OoUpgAVfLs4wZ2jo9LsIUWHuNtfdkzo2Z
+	 EGZkMFvwZozt26uZKbIZ7OldLSBQzvy/1W2lRgqaCTpCmeVWwqzZdNCEtTy/kOcQ7Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111468;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=OIbyOIIg14XAXxVOGdMarZxMaVtPi1A3NzXWr4kkYZ8=;
-	b=L35zyfODpiLd7MUVvzdymRiNs5V4UcbRxEcXY/uVEZXCmu4L0tu+mJDroBMwwFxXTq7H
-	 e6LohAbJisZDoeB+t7w1E1WoB6kwr9aIoG9UAsllWiI1zhaQH6cghyC8fvRNvFfod4atc
-	 5rczyeViEn3rwMwDjtj1zDRvdIK9fx5z71wd2bIfxcLG6lTch8WbFGHaUz0TWMJO/c24/
-	 ueotrbYST9oMQmUoM8iY8FaW2Ap9zY/SKwrWTmfXnl8E3vOVfG3WvbU1y1b9Wsw49Vfcr
-	 C2yKy3TxbwOaqYsbRN/GpU55vR7zczgVLsCmFKLH0YJSbMAL00qOxAy8D12msPe8/3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112856;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=6j5wvMDbBNj95+9R6vi9RyZgfevV5AFAL3RfJLOKUbA=;
+	b=FUCMemx9mNaDAYbXxQxxtfYrArjdNy+uZeJ8q23DAVD90e/2O7Jigj30ZhTVl68WAKQ1
+	 uziaKYmDuAW6r2NG47BdZXBVdwJLpTaY71KaKBQouKSIdMov0ahK92mrtU2yI/NPDiFGS
+	 qXkuD6pMagPmyVr+wiE7d0SPTefC81zIFcB0Jh94XRb5Y9kYjaSD5aXyC45If3bfXvPQt
+	 GXRuH34hBSmUZCQoyfIZx+cPcASuC3zWEJw3p/kM+o4sbiygfCnFn+6lm1x8c5t8uO54X
+	 Sm900dATSCS2luLm+Y8cXB38ZbFV7M9I6hORO8reFDJfVA6K0ZKtIkeh6ZMdnSguG+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eLggFFRR;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6giH8LdA;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eLggFFRR;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6giH8LdA;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HbLNRmSo;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA39606A31A;
-	Tue,  1 Dec 2026 07:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA39606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E13606A325;
+	Tue,  1 Dec 2026 08:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E13606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eLggFFRR;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6giH8LdA;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eLggFFRR;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6giH8LdA
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id C85941F78A;
-	Tue,  1 Dec 2026 07:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111465; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OIbyOIIg14XAXxVOGdMarZxMaVtPi1A3NzXWr4kkYZ8=;
-	b=eLggFFRRLKij3fG/UnafLsJ7yQ/AGxrr17wl2jhQb7IyepUVI1CrzCCl0qGjZQ/R0PwSQU
-	chco7cH/p6VYMcPmbpiLcOGqwkaZmXvxdxAuQUmO0e6bg0UoblLtDyLvcDBmWYpxebmI49
-	2zN3MyqRcmzWhgxIXn7CXt9B7NpaeQQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111465;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OIbyOIIg14XAXxVOGdMarZxMaVtPi1A3NzXWr4kkYZ8=;
-	b=6giH8LdATn6dSQmCgoeptptdEdAUmo+w2XI4VUb7cTmk/l1CIw0xvgYfRXBFyfOK+wsL8r
-	VwoERdM8BG6+2rAw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111465; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OIbyOIIg14XAXxVOGdMarZxMaVtPi1A3NzXWr4kkYZ8=;
-	b=eLggFFRRLKij3fG/UnafLsJ7yQ/AGxrr17wl2jhQb7IyepUVI1CrzCCl0qGjZQ/R0PwSQU
-	chco7cH/p6VYMcPmbpiLcOGqwkaZmXvxdxAuQUmO0e6bg0UoblLtDyLvcDBmWYpxebmI49
-	2zN3MyqRcmzWhgxIXn7CXt9B7NpaeQQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111465;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OIbyOIIg14XAXxVOGdMarZxMaVtPi1A3NzXWr4kkYZ8=;
-	b=6giH8LdATn6dSQmCgoeptptdEdAUmo+w2XI4VUb7cTmk/l1CIw0xvgYfRXBFyfOK+wsL8r
-	VwoERdM8BG6+2rAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 661A5134E9;
-	Tue,  1 Dec 2026 07:51:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q4CAD2l8DmtALAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:51:05 +0000
-Date: Tue, 01 Dec 2026 08:51:04 +0100
-Message-ID: <87cxrl1lsn.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: prashant.aithal@gmail.com
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	ivan.orlov0322@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH] Documentation: sound: fix "binded" typo in utimers.rst
-In-Reply-To: <CA+tAuhOUpc47+NrhND37GnKvH=zLDntWs4o3455u08-_98_Rwg@mail.gmail.com>
-References: <CA+tAuhOUpc47+NrhND37GnKvH=zLDntWs4o3455u08-_98_Rwg@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HbLNRmSo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796112856; x=1827648856;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=6j5wvMDbBNj95+9R6vi9RyZgfevV5AFAL3RfJLOKUbA=;
+  b=HbLNRmSoouFSZk8wU5ogA0uARzDw8LXgTobsFPqs/0MwKjujuT7+Ab0M
+   XWPZQj8ym33h6qIMcQUIur9oD46aHOkUrxkkhLC/v5Gm2jllDUnlp/RUw
+   X13snFzkCB3XDzI3kLPCEogadOhZVVo8QaNR4EpUZrGjp6smi9r2KhjZu
+   e21UWuzH/z0VDNtPFnrMXIg3tuyV0CvrM+cZqohpACUlsYDlhPphUmrlN
+   ePMFqDr61lnH1Px1ghNs4bNXDlQ9Ym5hzk2jxuSgnLqROAHSGl7tsNktQ
+   2UGyapSdNe6MKt11wMW5FQ64zQxEJDRvERuJpY3j+wgJyJs10iCyW2WuG
+   w==;
+X-CSE-ConnectionGUID: YdQxow4HSKmv+CivgyT1tw==
+X-CSE-MsgGUID: /FwSXbLmSYmaGQzzdo18ZQ==
+X-IronPort-AV: E=Sophos;i="6.27,244,1787011200"; 
+   d="scan'208";a="35483348"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:14:13 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:10728]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.30.201:2525] with esmtp (Farcaster)
+ id 16a9ac7c-4edf-47d3-9593-1a07ae36f57e; Tue, 1 Dec 2026 08:14:13 +0000 (UTC)
+X-Farcaster-Flow-ID: 16a9ac7c-4edf-47d3-9593-1a07ae36f57e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 08:14:13 +0000
+Received: from dev-dsk-surenkj-2b-416930d2.us-west-2.amazon.com (10.169.26.94)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 08:14:12 +0000
+From: Surendran Kanagaraj <surenkj@amazon.com>
+To: <jarkko@kernel.org>
+CC: <corbet@lwn.net>, <graf@amazon.de>, <gunnarku@amazon.com>, <jgg@ziepe.ca>,
+	<joshlev@amazon.com>, <leitao@debian.org>, <linux-doc@vger.kernel.org>,
+	<linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<nh-open-source@amazon.com>, <noodles@earth.li>, <peterhuewe@gmx.de>,
+	<rdunlap@infradead.org>, <skhan@linuxfoundation.org>
+Subject: Re: [RFC PATCH v4 1/8] tpm: Add a single table for all TPM wait limits
+Date: Tue, 1 Dec 2026 08:14:08 +0000
+Message-ID: <20261201081408.58562-1-surenkj@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awoSh_ke8Si3Kxvf@kernel.org>
+References: <awoSh_ke8Si3Kxvf@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,68 +86,40 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TAGGED_RCPT(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.com,perex.cz,lwn.net,linuxfoundation.org,infradead.org,gmail.com,vger.kernel.org];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_NONE(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Mon, 30 Nov 2026 01:17:11 +0100,
-prashant.aithal@gmail.com wrote:
-> 
-> The past tense of "bind" is "bound". Fix the typo in the
-> userspace-driven timers documentation.
-> 
-> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
-> ---
->  Documentation/sound/utimers.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
-> index ec21567d3..c9280e972 100644
-> --- a/Documentation/sound/utimers.rst
-> +++ b/Documentation/sound/utimers.rst
-> @@ -79,7 +79,7 @@ So, the example code for creating and triggering the
-> timer would be:
-> 
->      /*
->       * Now we want to trigger the timer. Callbacks of all of the
-> -     * timer instances binded to this timer will be executed after
-> +     * timer instances bound to this timer will be executed after
->       * this call.
->       */
->      ioctl(utimer_info.fd, SNDRV_TIMER_IOCTL_TRIGGER, NULL);
-> -- 
-> 2.43.0
+On Sat, Nov 28, 2026 at 01:30:15AM +0200, Jarkko Sakkinen wrote:
+> On Fri, Nov 27, 2026 at 10:23:47PM +0000, Surendran Kanagaraj wrote:
+> > Yes, that should work. Something like this:
+> >
+> > 	struct tpm_cmd_duration {
+> > 		/* TPM 2.0: command code or TPM 1.x: duration class */
+> > 		u32 cmd;
+> > 		u32 duration;	/* msecs */
+> > 	};
+> >
+> > 	/* in struct tpm_chip, in place of chip->duration[] */
+> > 	struct tpm_cmd_duration durations[TPM_MAX_DURATIONS];
+> >
+> > eg:
+> > 	/* TPM 1.x */
+> > 	chip->durations[0] = { TPM_SHORT, 750 }
+> >
+> > 	/* TPM 2.0 */
+> > 	chip->durations[2] = { TPM2_CC_GET_RANDOM, 2000 }
+>
+> Hmm... in theory TPM 1.x commands could be "normalized" to have same
+> format. Is that because of sysfs files?
 
-The patch can't be applied cleanly as a line wrongly folded.
-Please resubmit.
+Yes partly. It's doable. I agree it would unify the format nicely. My
+hesitation is that the per chip copy grows from 3 values to 123
+entries just to match the format. Also the code paths which work with
+duration class - sysfs (stable ABI), vendor overrides etc would need
+additional logic. Would you prefer the normalized version?
 
-
-thanks,
-
-Takashi
+Thanks,
+Surendran
