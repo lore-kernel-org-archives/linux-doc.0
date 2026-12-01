@@ -1,122 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145828;
-	b=rMzwpMmr/qMtQcavkw7XadumkR0nXBMlDuQvZp8kacxR6A5xz93AcZtNcP/HkimBA6Id
-	 ky8z5EE7RToVnWDcqWBV2k/PkINibWS/VCDrQpH+2f2q/6NaG8+d605Q0vuNe8g9rbttu
-	 SAn3bZV+InqCKMQKtCja9ZXWCMWtMzUYsEWWWnfsIxj1zNlCHzdkzLC79eCterj5SzjEI
-	 GDF5ILE25JoRZ/RibXUFQqK9KaawJm6AKnOIhAYkbgRsPjcR8h7/fdCaq7Jl7PNRi5QhW
-	 ezuGU+NpdzuPOr8yyfCNgtk8+Np6yQNAF0FJ1a+Q3tpjOERQqV4alZ7ezaFpYfRyg6A==
+	t=1796146277;
+	b=zhHtnpyvE8Pn5DzVkaUilLfP0ED0NKxfe6fa5+bXsRULpk224Lw6posoNiDEA0DXilfs
+	 U6G4VUG+hZEw5Bv253DshvfbE94xmjoqN4GW/x0cJ4VvbHZFhlngymrgmOaRcdqXWncHQ
+	 Gn2JiT7rHfRCq9R5gwRK/bmo660mwGvuQx+BuKaIVbKeocK6fLSqz/7Tm7wMyt0wKVIJN
+	 b+EYo7labtJwhKG+cA+OG8TViajR04j4LBbiPQ7Wn7gpEcDurxinq2vxOX/RUhTbfL4Ca
+	 KTXN6GmlHkeUQSiYj0s0Px6YIXixtFbA+W83qi1xQ0wro9PJxyEcitky3vdRtpMD1HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145828;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
-	b=N3f2460t4SmgGF71oGGHjv4ku9WPJNCFHhYyNL1livJC6hKv9rYxkrWQ/MiMo3Q1vn3L
-	 nrR5AQi8yowE0n5GmkN7OZTf2oqhLWNN/tAh9phOjxOaQQouzh0VDuf5Od/BeljpE9T+Y
-	 RW5b75ibkSgOPzfGbowZzxgyDJIAgie9flk/Y5iykRVsAlSj81KVxe0iaBn+SbOlEt3Dj
-	 NyqdtXXz4Y3EGvOinG4jM9cqdgj5nqHefLoEByMo1i8C32BwegxUIsYnOHnTk6mnf2aPU
-	 ZHa0cd3xgeqwATiZ3/SVUZ52PiJmb3z6rgx5nIgrsL/mh1gb9j124DogBD9XLbyykSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146277;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6erbuMEgqp6DZ1WsNEykCbs4XsenWbKp5Fn26anOU84=;
+	b=2zuKfT9vJtlKxqiPFwJmAT3nXcf0iy8PtZitKLClEJCLyjETWlbO3hk+SYjxOGmL4Uhp
+	 +nyhQIInUvZzUCppSOd3qliGFgK450NX0h/HRK4uq4dcTz57SpTvVKQaOPfi5hjPv70tS
+	 +14rZGQAsy+fgaPt4vjwZBHxeBZWOb0FTAcXQ+2VzaYFQUW7nC9DLZBlYbYcyLAt6866o
+	 9fN9SfeDPWJTAFrGg0eCW8oX61de09PHTiJLZM8OL7vro3llleXciOknCZ/95Nush3jl+
+	 0k+ZXGzso6Yhj76nq5rs+aNywx4cDQjTbTHUrDVAfSLOct3o1vYyTeeTWndeaZ7gCcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0t/AzjzY";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yl1avfmB;
+	arc=none smtp.remote-ip=91.218.175.172
+Received: from mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD9B606A329
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 17:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD9B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7507D606A322
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 17:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7507D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0t/AzjzY
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1103340f8f.1
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 09:23:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796145826; x=1796750626; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
-        b=0t/AzjzYc96HCXNhv/ngxwJ8o3yt0qukfyIeSPN0Ao/aAQGlhRmJQjQqeBhDGjJfrH
-         RiH5I2DUKHQoeJmhCJwKYepY9CTMol/4lSWFh5zBcegOxdT55hjUSrg4zJCP6dto3ZQr
-         QdRG1jlk0ebHV6vFa0USYgyu3+jkv817k+THMg+HEb8vM/vosaMcHBVOWjOoMUiUxiZB
-         doNetogN4ugA4he5D0mcF8JAlepWFsO3NPek1nWwnYzWsaDk7UdacHtToWLBQaIxBV3S
-         Rb4UViITgGdSxjvCW4prD4XjPnnfjH6Ljpay/fmO8ME4G+DvMPceZ/Lsax7eolDOdTO5
-         zGig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145826; x=1796750626;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ob6MqaiijXECCS7ckQZVTDfXkoEoyknelg1l+pL/WY=;
-        b=tIIpETK7KSBDsDVeHO0hWTAOZbG+HMlbgo25k3icGfEoeW9kIyqRRQVkWPUCs+q8PK
-         oolMV2I6H/NnJ+bEK4wJkgWmCTOY90ryf5GkIjSHeVtSztB3GA86eX7+3qsH8OcuJWFS
-         a7/7klQJIiKuQbK7f/Z765ZhOoKG9wuGBGOAzYmmxORuxHO2xi7mhrBVeRnkr22pnHz4
-         VUP/C0p6lCtE0Pbc3ISgnmK/S42fhhcE6+5pjlH+PIuBKABIMMWT/JEk8we1ajbNvhY1
-         JnYLnin8IUVHcKl1WC0o75eB2QyvAVSaTcCfFhdl0/28FTQv0V8pyZ0NJal73LHCmqGA
-         uFWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHAMYtbmCSU7DDuhr2D55S2mgqfMxUBW77W/zYbcwqOIhviOnBoDkW9F4gr61pPHJ3dxIP2uk9yltc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XuKcVwAGSs9waxpOoV2MdRlnX1Z7J64Eq8BzruZ0vxMNHxHY6
-	Go8fSvxbTTzhwpArQ5QwKJiJpT75APQrzC+gIs/yHhvwD9OkaoxT9Evk
-X-Gm-Gg: AZFdTZfIvvXfm21QF+Ilelegs+5sxlSr+oHz0XomyO3T8M/SEwEgaOI7YXbfL6zIvnt
-	/1+/foFIuAEcc8P6vhIRbW93JkCf/60ZCtXovv1h6gysQSBBfjM71k3c0V7mqU/H8wN+EFF/TRx
-	hZBB5FJKtGkjCFJEDFGi4LlRjTi1LeZohpqBa4XbOy/itOFdZ2t68sShf3XFyqfAWXKod9PiglF
-	DeVsHHMYg8SbzLf1FeDsbm5ix2Jlm9698avzwtByJgIK+8Eo8dLeDagj7+lLWKslrovkrlsbXNn
-	8MoX8kfIJy8Gcs4lXIbMGAewjEcPHs8hQMx6jdpjmNRVH6wxCDo6TYJ0N62iLA3OVciTYiY95El
-	FpocWJX8NKrMRZ79jGjtLp+H9eu04ZLZENa/mYVJtTTYzX6SqlNc5SdvGYLKH8sOKZQf6Y9qvBi
-	PTJfMe95bshThDpmwMKvyF5A1utAsn6BcgLEy5HuC/YNwziKA1zhIJv7r0s66nuhwSRI7LBU3rJ
-	dQJSFj+GWUjJzBDS2KLZcpStpFzfR30p4nSjTzBLhUuQvXpUCXalPrXxwqXNnRqSC11Iz3BVsyf
-	vp/p3U47InwSNUfFit1CptRxEm3hXFQ=
-X-Received: by 2002:a05:6000:26ca:b0:48d:f14a:9188 with SMTP id ffacd0b85a97d-4abb0f3c225mr69860417f8f.17.1796145826444;
-        Tue, 01 Dec 2026 09:23:46 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm82592970f8f.14.2026.12.01.09.23.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:23:45 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	jose.exposito89@gmail.com,
-	Jonathan Corbet <corbet@lwn.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Lucas De Marchi <demarchi@kernel.org>,
-	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	sebastian.wick@redhat.com,
-	victoria@system76.com,
-	thomas.petazzoni@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v7 27/43] drm/vkms: Properly render plane using their zpos
-Date: Tue,  1 Dec 2026 18:23:31 +0100
-Message-ID: <aw8CiCRgYd-KVyL9@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126-vkms-all-config-v7-27-21194cda2468@bootlin.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-27-21194cda2468@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yl1avfmB
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kYgEaFgrXQALnqHRmB2j7y9KGx6cW+eq5wmHjejoTTo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796146274; v=1; x=1796751074;
+ b=Yl1avfmBE+l3mJOWhJ9j6YBX7Gsz4FR4aLTKHWlmwwujXMLEx6AHOrLKboV5wyWTj6cJnecZ
+ tkrMSoKJUawrYR6PQFfKFJeWNQbPcR96rYwHwGJZyt6iE6oOl1jJRhl8KUP9+vtird6wmje5GSW
+ eMAdyDUt1TgQbeQ4k6ORUIjs=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 91b4f8bee4bdac7c;
+	Tue, 01 Dec 2026 17:31:14 +0000
+X-Mizu-Trace-ID: 91b4f8bee4bdac7c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
+Date: Tue, 1 Dec 2026 17:44:55 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -126,121 +58,146 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/2] soundwire: multi-direction stream API
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Content-Language: en-US
+In-Reply-To: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 12:29:10PM +0100, Louis Chauvet wrote:
-> Currently planes are rendered in creation order. This is not an issue, but
-> with the introduction of new zpos configuration, it is required to
-> properly render planes.
-> 
-> Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-> ---
->  drivers/gpu/drm/vkms/vkms_composer.c | 15 ++++++++++++---
->  drivers/gpu/drm/vkms/vkms_crtc.c     | 16 ++++++++--------
->  drivers/gpu/drm/vkms/vkms_drv.c      |  2 ++
->  3 files changed, 22 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-> index 7a6a7875520c..4ccca8bd0c5c 100644
-> --- a/drivers/gpu/drm/vkms/vkms_composer.c
-> +++ b/drivers/gpu/drm/vkms/vkms_composer.c
-> @@ -592,7 +592,8 @@ static void blend(struct vkms_writeback_job *wb,
->  
->  		/* The active planes are composed associatively in z-order. */
->  		for (size_t i = 0; i < n_active_planes; i++) {
-> -			blend_line(plane[i], y, crtc_x_limit, stage_buffer, output_buffer);
-> +			if (plane[i])
-> +				blend_line(plane[i], y, crtc_x_limit, stage_buffer, output_buffer);
->  		}
->  
->  		apply_lut(crtc_state, output_buffer);
-> @@ -610,9 +611,13 @@ static int check_format_funcs(struct vkms_crtc_state *crtc_state,
->  	struct vkms_plane_state **planes = crtc_state->active_planes;
->  	u32 n_active_planes = crtc_state->num_active_planes;
->  
-> -	for (size_t i = 0; i < n_active_planes; i++)
-> +	for (size_t i = 0; i < n_active_planes; i++) {
-> +		/* Invisible planes are stored as NULL entries */
-> +		if (!planes[i])
-> +			continue;
->  		if (!planes[i]->pixel_read_line)
->  			return -1;
-> +	}
->  
->  	if (active_wb && !active_wb->pixel_write)
->  		return -1;
-> @@ -625,9 +630,13 @@ static int check_iosys_map(struct vkms_crtc_state *crtc_state)
->  	struct vkms_plane_state **plane_state = crtc_state->active_planes;
->  	u32 n_active_planes = crtc_state->num_active_planes;
->  
-> -	for (size_t i = 0; i < n_active_planes; i++)
-> +	for (size_t i = 0; i < n_active_planes; i++) {
-> +		/* Invisible planes are stored as NULL entries */
-> +		if (!plane_state[i])
-> +			continue;
->  		if (iosys_map_is_null(&plane_state[i]->frame_info.map[0]))
->  			return -1;
-> +	}
->  
->  	return 0;
->  }
-> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-> index 019d7bc90cdc..eaddd8b70494 100644
-> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
-> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-> @@ -133,9 +133,6 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
->  		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
->  		WARN_ON(!plane_state);
->  
-> -		if (!plane_state->visible)
-> -			continue;
-> -
->  		i++;
->  	}
->  
-> @@ -144,15 +141,18 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
->  		return -ENOMEM;
->  	vkms_state->num_active_planes = i;
->  
-> -	i = 0;
->  	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
->  		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
->  
-> +		/*
-> +		 * normalized_zpos is computed by the DRM core and is unique
-> +		 * in the range 0..n_planes-1: use it to index the array.
-> +		 */
->  		if (!plane_state->visible)
-> -			continue;
-> -
-> -		vkms_state->active_planes[i++] =
-> -			to_vkms_plane_state(plane_state);
-> +			vkms_state->active_planes[plane_state->normalized_zpos] = NULL;
-> +		else
-> +			vkms_state->active_planes[plane_state->normalized_zpos] =
-> +				to_vkms_plane_state(plane_state);
->  	}
->  
->  	return 0;
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-> index f73f136e5588..6c88e2a6a890 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-> @@ -155,6 +155,8 @@ static int vkms_modeset_init(struct vkms_device *vkmsdev)
->  	dev->mode_config.preferred_depth = 0;
->  	dev->mode_config.helper_private = &vkms_mode_config_helpers;
->  
-> +	dev->mode_config.normalize_zpos = true;
-> +
->  	return vkms_output_init(vkmsdev);
->  }
->  
-> 
-> -- 
-> 2.56.0
-> 
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+
+On 11/30/26 11:40 PM, Srinivas Kandagatla wrote:
+> During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
+> that we should add support to multi-direction in sdw_stream.
+> 
+> This patchset is to start that discussion on how these apis should look
+> like.
+
+Thanks for starting this!
+
+> Some SoundWire codec-codec links drive more than one direction on the
+> same BE and the two directions are coupled on the bus: they share a
+> bring-up sequence and want to fail or succeed together. The first
+> in-tree case is WSA playback plus V/I-sense feedback on the same BE
+> (DSP speaker protection and thermal/excursion feedback).
+
+Humm, maybe before we start looking further, can you clarify if the 
+feedback has the same format as the playback PCM? I vaguely recall that 
+some amplifiers use custom formats, e.g. 10bits, for IV sense. The 
+resolution doesn't need to be as precise as for PCM, does it?
+
+I initially thought that we could combine all ports for all 
+'constituents', but if they transport different data formats we do have 
+to stick with the rule 'one stream - one data format'.
+
+The second question is whether the goal is to only deal with the 
+direction problem, or if we want a way to 'link' or 'bind' data streams 
+that need to be prepared together and later activated together. In that 
+case you could simplify the API to 'sdw_multi_stream' and forget about 
+the direction?
+
+The feedback in your example does flow in the opposite direction, but 
+for companion amps the data comes from the main amp. SDCA also has a 
+concept of a DSP-generated 'enhancement' stream that would flow in 
+parallel to the main playback stream.
+
+One important point is also that the concept of multiple streams is 
+'hidden' below the ASoC dailink level, where I don't think we can 
+work-around the direction. This API would only be for low-level data 
+that is not exposed to userspace, ever. IOW the Linux drivers would 
+provide configuration capability but no PCM devices/DMA support for 
+those auxiliary streams.
+
+> Today callers like sound/soc/qcom/sdw.c hand-roll that: call
+> sdw_prepare_stream() / sdw_enable_stream() per direction, open-code
+> rollback when the second direction fails. The branching lives in
+> every driver that wants a multi-direction codec-codec link.
+> 
+> -- DO NOT APPLY THIS PATCH ---
+> 
+> This RFC proposes a small first-class object for the concept, so the
+> coupling is expressed in the type rather than left to caller
+> discipline:
+> 
+>    struct sdw_multi_direction_stream;
+> 
+>    void sdw_multi_direction_stream_init   (struct sdw_multi_direction_stream *md,
+>                                            const char *name);
+>    struct sdw_multi_direction_stream *
+>         sdw_multi_direction_stream_alloc  (const char *name);
+>    void sdw_multi_direction_stream_release(struct sdw_multi_direction_stream *md);
+>    int  sdw_multi_direction_stream_add    (struct sdw_multi_direction_stream *md,
+>                                            struct sdw_stream_runtime *stream);
+> 
+>    int sdw_prepare_multi_direction_stream  (struct sdw_multi_direction_stream *md);
+>    int sdw_enable_multi_direction_stream   (struct sdw_multi_direction_stream *md);
+>    int sdw_disable_multi_direction_stream  (struct sdw_multi_direction_stream *md);
+>    int sdw_deprepare_multi_direction_stream(struct sdw_multi_direction_stream *md);
+> 
+> A group with one constituent behaves exactly like calling the matching
+> sdw_prepare_stream() / ... directly, so callers can use this
+> unconditionally instead of branching on dai_link->multi_direction_codecs.
+> 
+> prepare/enable do all-or-nothing rollback: on failure at step N the
+> earlier streams are torn down in reverse order. disable/deprepare are
+> best-effort (first error returned, all entries walked) so the bus
+> always ends up quiesced.
+
+sorry, I am confused by the prepare/enable notation. Did you mean that 
+all streams are prepared in all-or-nothing manner, and separately that 
+the enable is also all-or-nothing? we're not combining prepare and 
+enable, are we?
+
+edit: the patch2 does suggest combining prepare and enable in the same 
+routine, that's how I understand qcom_snd_sdw_build_multi_direction_stream()
+This isn't how the Intel/AMD implementations work, see 
+sound/soc/sdw_utils/soc_sdw_utils.c. There are different callbacks for 
+prepare and trigger, not sure how they could ever be combined.
+> sdw_multi_direction_stream_init() exists for callers that want to
+> embed the handle in their own state (dai_link drvdata) and avoid any
+> allocation on the PCM hot path; _alloc() is kept for callers that
+> prefer a heap handle. Both expose the same lifecycle entry points.
+> 
+> Patch 2 illustrates the shape at the call site by converting
+> sound/soc/qcom/sdw.c. qcom_snd_sdw_prepare() and _hw_free() lose their
+> hand-rolled rollback and funnel single-direction and multi-direction
+> links through the same code. Patch 2 depends on the WSA
+> speaker-protection series for the multi_direction_codecs dai_link
+> flag; it is included here to validate the API shape and is not
+> intended to land through the SoundWire tree.
+> 
+> Open questions
+> --------------
+> 
+> 1. Future: coalescing the bank switch.
+
+I think you mean that all 'constituents' of a multi_stream would start 
+at the same time on the same frame boundary?
+
+I wonder how difficult that would be - in theory it's a broadcast write 
+command that doesn't depend on the number of ports, directions or 
+configuration.
+
+One could push-back and argue that a single bank switch isn't really 
+needed, given the internal delays inside the peripherals and the lower 
+resolution of those additional data streams. Another point is that no 
+one will have a test rig to check if the synchronous start is actually 
+happening.
+
+Ironically I think the prepare case is more complicated. One could have 
+a first pass to configure the bandwidth needs for the regular stream, 
+then a second pass for the next constituent. If that requires a clock 
+scaling or the use of another data lane this could be interesting to unroll.
+
+At any rate, this is a very interesting extension indeed, thanks again 
+for starting this thread.
