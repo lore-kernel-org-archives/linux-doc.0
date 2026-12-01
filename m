@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136791;
-	b=oypWE1dcE7LvnoKYqERjU1IGJlsDvPDCuIgAThZhSeWgrSZFFzR1kcBTH9xay1c9LRNk
-	 5d4xzCwLT7VN/O0M48myJOAp5vCuBT6KpGaTjPd+WnS/tx7AgNQUFDg4B1QAeSkvoRDXx
-	 MYbJA2CcyDS3Dwgh8ImfPcQjwfa/bZEJhQVXMnEgKJBCMmnOL2Cc7PQcUbqg8Sa0W/XJS
-	 uF0VRcpDOSIqYd5BLvG/3UfHXXxwCRb0DW9WZdSps6AFQiohWbBVrx7JkjSntI69kOabt
-	 9q1cr0P4AoNfcEdgjrM2+EVYHnl+MjvYXyNF8BJ9f60YV0sfCUTaSd2zGEkVYbdha4A==
+	t=1796136793;
+	b=5LQJtHgSNh+kavTWERmGMlFjYM3M2LxZ6QpnrTUokOkKkahLiKIzhphdnnsKGj9Ej1F8
+	 Qfb8724FjjlqiX9kg8YD6L+vjxPfqT17TJwfClIzu2c9C4PFh5PnakOFiu1NJAoXSqyKR
+	 0PLmbOkYT8Il85IEe4su5BDA04/2DD2l6LymoKeTwZ19dBpRXW+lB+xhy6a18Ls34Q+yO
+	 ogm4MSBWFoQkaZD6w1l/7L5GRi1r7oPmV1mR/8Pz13MbOuGE779/xtDUyor+6ked4hOTl
+	 ZutiQmtI+0TWEAY547XXLJl2+7niTDvjVmUwBfN1ZnQLmoFhnsI5V1yXE/aknpmAiAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136793;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=smauYZR/UYoYsbqrTUclu8ko61CGwJ1k5gxxLnFIkRY=;
-	b=ooEw8EdKGfIK2uujiO5Iuw+YNMWOrPlnY1bgjBX3rSfsBLc78xCCVnpntFS6Wl0nIyFe
-	 o8tU2lI/f1gRBbzsBr1olvaBS/XwK3zxN6C3VEgTRPa47IT+5y4pdgX3T9fRhidrOtYHp
-	 kEhHeA1RfZXIhH7elsW/JKYIM07a+TUlMmxbRqi+dU6olcy82DO7xoauS694Im1pUC3fu
-	 xMEtJe3r53Ita6FEiCAmdd4QJxzzzyg1kaXpYb16oE6r71kk79n32A6w+8i4dq1akMp38
-	 cRI6ioy+L2xcbga2Ux2bzqpzau/YQAzN/x0laKuHcW3gEhYuKgPyHRJbHClf4F/L2wQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
+	b=pMn0+oxBH2aZfuuoJL1x0HC7kN+3ptSAYj8wIP3QXeeH5EguTvbaQr+SJ5mO8Bx2gjnx
+	 +QkO87/WTRagjsdg2Z03QKIIpHuhdb12LMI0rIR1ppZih8alE1S4AlEQQtB4O9kf89CYG
+	 d4ljP7oCURv8L1Ow+ZRYF5wEooXhM8nhaifEDeLYUSSDml3BeSmmDBMa5mwXpOUIZ9xER
+	 STBjc2TBBEjPbCz1O/sUvJawKVejTUyoRVMi4BHe3cSrIuaSAcw3ZwjB3XHnRna2EaCOJ
+	 pYz2/mC5U7n/MRXUqdk8Dz/U2zJvdX/m0ExEdoHhYWdKttP5z4wC4CnW4aMYFN6dU4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7L1OZGX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gWE/dgJ6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18918606A320;
-	Tue,  1 Dec 2026 14:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3BF606A320;
+	Tue,  1 Dec 2026 14:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7L1OZGX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2A51F000C1;
-	Tue,  1 Dec 2026 14:53:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWE/dgJ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC351F000C1;
+	Tue,  1 Dec 2026 14:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136790;
-	bh=smauYZR/UYoYsbqrTUclu8ko61CGwJ1k5gxxLnFIkRY=;
-	h=From:To:Cc:Subject:Date;
-	b=A7L1OZGXA0AJ0+A9gtlCJR1Zh/H9rSL73vS2ngy8UUlr75wPbLV6JZLOhFru0nMAk
-	 KeAGeMrGQpsf2NNZA9kAiYJKAq1wMrYLWWPfbCsomnnmXU+VEcjMkGCs0GmGTISBiO
-	 KUJOaUDu89xyddjz/Cz4LLdR2eDS1fo8zeMUVZ5hM9zzIQDRF+WbtdCSS39q5BHgto
-	 i+0pSO7QTgRlY2I1fOfxNczE4mV5xnn42eNTlM0YxFGSFnNw1xBnBdjL1acN+jH/sN
-	 4HGBjnu0JGXzxYpe+sbcpoZJxHp8NFyaSGD7IUIvJq/r+BpnsXb0aWuYAGWk7spTNI
-	 4rtMe9Zbj9oMg==
+	s=k20260515; t=1796136792;
+	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gWE/dgJ6gwRGptA4+bzY9EHEisHBQB4aEv38TExeFbIW+whnNbPTFOClS9UC20lxD
+	 QLzI+lVZsD/xDAqsMnvS1fv4YJEYioG3EhfcvZRG95+fSPK+ugS0rqVL5dJbvDsona
+	 ktw1MnK6cCzhL3na0sKc2q8IaR59TZXjZzyn+5dLu9Dyr3kVMdJ8TqT3e/BR1JWex7
+	 POcWNfexb1clXnEwwwxLdbHiNvPfoSPQVwe8UONSIomY7Dla1NQzDp0HNS7OzZLWol
+	 OVQwWW8+xPq/C5DhwL2J602IqrDwB7Mk97QX0NWG+liGC5ONMTkmswrTi4BIBy8q+d
+	 ZbWJhBajCWdLw==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [RFC PATCH v2 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
-Date: Tue,  1 Dec 2026 06:52:58 -0800
-Message-ID: <20261201145302.91868-1-sj@kernel.org>
+Subject: [RFC PATCH v2 3/3] Docs/mm/damon/design: update node_eligible_mem_bp for changed behavior
+Date: Tue,  1 Dec 2026 06:53:01 -0800
+Message-ID: <20261201145302.91868-4-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201145302.91868-1-sj@kernel.org>
+References: <20261201145302.91868-1-sj@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,47 +65,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DAMOS access pattern and core filters are treated as a primary and a
-secondary target selection method, respectively.  DAMOS target regions
-are initially selected with the access pattern, and later evaluated for
-the core filters only when needed, in the middle of lower level
-operations.  DAMOS quota goal type eligible_mem_bp is ignoring the core
-filters.
+DAMOS quota goal type node_eligible_mem_bp quota was accounting for
+regions that were eligible by only the DAMOS access pattern.  The
+behavior is now changed to also account for DAMOS core filters.  Update
+the document to cover the new behavior.
 
-There is no real reason to treat DAMOS core filters as a secondary
-method, though.  DAMOS stats treat core filter rejections the same to
-access pattern-based rejections.  The core filters are effectively
-applied for every operation.  The duplicated handling of the filters in
-each operation only makes it easy to mistake.
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+ Documentation/mm/damon/design.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Promote DAMOS core filters to a primary target selection method.  Use it
-in the central high level place that DAMOS access pattern is handled.
-One consequence of this change is the behavioral change of
-eligible_mem_bp DAMOS quota goal type.  It was ignoring core filters.
-This change makes it aware of core filters.  It is difficult to imagine
-real users that depend on the old behavior.  And the new behavior is
-more intuitive in my opinion.
-
-Remove unit tests that were too duplicated and will fail after the
-change, via patch 1.  Make the promotion via patch 2.  Clarify the
-changed eligible_mem_bp behavior on the design document, via patch 3.
-
-Changes from RFC
-- RFC: https://lore.kernel.org/20261130152242.90137-1-sj@kernel.org
-- Restore dasmos_test_apply_scheme_quota_sz().
-- Rebase to the latest mm-new.
-
-SJ Park (3):
-  mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
-  mm/damon/core: apply damos core filter in __damos_valid_target()
-  Docs/mm/damon/design: update node_eligible_mem_bp for changed behavior
-
- Documentation/mm/damon/design.rst |   4 +-
- mm/damon/core.c                   |  26 ++--
- mm/damon/tests/core-kunit.h       | 210 ------------------------------
- 3 files changed, 17 insertions(+), 223 deletions(-)
-
-
-base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
+diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
+index 70baeef7ec91..5d383fb7ba4c 100644
+--- a/Documentation/mm/damon/design.rst
++++ b/Documentation/mm/damon/design.rst
+@@ -774,8 +774,8 @@ auto-tuning mechanism tries to make ``current_value`` of ``complement``-ed
+   (1/10,000).
+ - ``inactive_mem_bp``: Inactive to active + inactive (LRU) memory size ratio in
+   bp (1/10,000).
+-- ``node_eligible_mem_bp``: Scheme target access pattern-eligible memory ratio
+-  of a node in bp (1/10,000).
++- ``node_eligible_mem_bp``: Scheme action eligible memory ratio of a node in bp
++  (1/10,000).
+ - ``hugepage_mem_bp``: Total huge page to total used memory ratio in bp
+   (1/10,000).
+ 
 -- 
 2.47.3
