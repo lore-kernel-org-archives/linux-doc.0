@@ -1,59 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136793;
-	b=5LQJtHgSNh+kavTWERmGMlFjYM3M2LxZ6QpnrTUokOkKkahLiKIzhphdnnsKGj9Ej1F8
-	 Qfb8724FjjlqiX9kg8YD6L+vjxPfqT17TJwfClIzu2c9C4PFh5PnakOFiu1NJAoXSqyKR
-	 0PLmbOkYT8Il85IEe4su5BDA04/2DD2l6LymoKeTwZ19dBpRXW+lB+xhy6a18Ls34Q+yO
-	 ogm4MSBWFoQkaZD6w1l/7L5GRi1r7oPmV1mR/8Pz13MbOuGE779/xtDUyor+6ked4hOTl
-	 ZutiQmtI+0TWEAY547XXLJl2+7niTDvjVmUwBfN1ZnQLmoFhnsI5V1yXE/aknpmAiAQ==
+	t=1796136897;
+	b=o42xq5r0dq3fAR8IfVNr7NmmvCyB5pv/O1JBnFhhY1L7mK33a+rgee67NzLFqAuWobDE
+	 9RRfU7EMrB+2iDGHgVBUPxP3EUF/WJKTCQEJHbPAD0vgf3yzu+vpyDa1ldaXQS3SWpCK+
+	 iJlGauzU14yLjwATP5dLHo0tauArDa2O9XTFSRYXd34hhLhrHb9XD2njvEzPl/fZeqgGL
+	 52KW4aN7UFMVNK6APUoHgkxVBNrvOQLoUAuRJVzoDFYZg8zkAZzv4SPmTcUvDkcTKVTaE
+	 2dmw+fN/52qLnfzdCXOtPiBeBpO9EasurZI0jYVQc2KihmIiL/FyvvEJvH5A1y+q3ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136793;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
-	b=pMn0+oxBH2aZfuuoJL1x0HC7kN+3ptSAYj8wIP3QXeeH5EguTvbaQr+SJ5mO8Bx2gjnx
-	 +QkO87/WTRagjsdg2Z03QKIIpHuhdb12LMI0rIR1ppZih8alE1S4AlEQQtB4O9kf89CYG
-	 d4ljP7oCURv8L1Ow+ZRYF5wEooXhM8nhaifEDeLYUSSDml3BeSmmDBMa5mwXpOUIZ9xER
-	 STBjc2TBBEjPbCz1O/sUvJawKVejTUyoRVMi4BHe3cSrIuaSAcw3ZwjB3XHnRna2EaCOJ
-	 pYz2/mC5U7n/MRXUqdk8Dz/U2zJvdX/m0ExEdoHhYWdKttP5z4wC4CnW4aMYFN6dU4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136897;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j++QqJKCr1BxrstygPIHrQUkS7X8En0B6Ei7NoNZywg=;
+	b=JHbdY0mH4z7XGB9XnK7oUkvsXrPG5tKgTm6Ft51UwHVllsewYstGk7Smt6wgWCtgY7eE
+	 aPz9iYPoyqL/sLw3g0MR92c/OlsKFMt2vluUFuuEAaBX4cjr3wIr13+DdPRyrFYl8S5R2
+	 05ddgA97FxIaoqzhLYCFJmDIpPgKOUiVYjAXAk8JiZLDFG+JACMbS1uk8gGKIgdmBj1Z0
+	 OaiCQhY3m9j1Hle2KH5ODgrhNzok7ZVO3eLN27OFvO7sH0LluHVlWDB7C0qn1HA4MaA6m
+	 23BR5xSH0EkDRc2QBj8LmtkH17il8K44KcdQ/dRvcXp/Nempsx/1wINwhwUIEArBRPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gWE/dgJ6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=jp4uOazB;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3BF606A320;
-	Tue,  1 Dec 2026 14:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA710606A320;
+	Tue,  1 Dec 2026 14:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA710606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWE/dgJ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC351F000C1;
-	Tue,  1 Dec 2026 14:53:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136792;
-	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gWE/dgJ6gwRGptA4+bzY9EHEisHBQB4aEv38TExeFbIW+whnNbPTFOClS9UC20lxD
-	 QLzI+lVZsD/xDAqsMnvS1fv4YJEYioG3EhfcvZRG95+fSPK+ugS0rqVL5dJbvDsona
-	 ktw1MnK6cCzhL3na0sKc2q8IaR59TZXjZzyn+5dLu9Dyr3kVMdJ8TqT3e/BR1JWex7
-	 POcWNfexb1clXnEwwwxLdbHiNvPfoSPQVwe8UONSIomY7Dla1NQzDp0HNS7OzZLWol
-	 OVQwWW8+xPq/C5DhwL2J602IqrDwB7Mk97QX0NWG+liGC5ONMTkmswrTi4BIBy8q+d
-	 ZbWJhBajCWdLw==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	damon@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v2 3/3] Docs/mm/damon/design: update node_eligible_mem_bp for changed behavior
-Date: Tue,  1 Dec 2026 06:53:01 -0800
-Message-ID: <20261201145302.91868-4-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201145302.91868-1-sj@kernel.org>
-References: <20261201145302.91868-1-sj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=jp4uOazB
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net C151B410CA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796136889; bh=j++QqJKCr1BxrstygPIHrQUkS7X8En0B6Ei7NoNZywg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=jp4uOazB7g0U0l8wmrB7fR8FVl0PiKjmd+zTDHFEbPXZbycBiujfgn69admXNXG24
+	 Vn8YHtzzmusLxy8vK3QUQxRoqV0Qj2LdJO4ZN5uAK/HcA3nUQJ93FQxJj7tSPzPHKh
+	 AQKimtdI3uBdDmfNAx+y39l5PyWyfaRID8s8C5fmoTEildLnnwjeAJWG7EKa9kMJzV
+	 OirXu0oWEbHtGDRxGkqfNoys+aZGYO+WwOZcwTR8Q/nXqKba9qmlX4md7+zJsv+yEW
+	 caL0BOJZEfWvQDePwjX8j5DuW/hyTftElbqQimyM0vpkUFNpP3ITu/Wwu1O6S7ygLn
+	 SXPF5MNsq2PDg==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id C151B410CA;
+	Tue,  1 Dec 2026 14:54:49 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Ilpo =?utf-8?Q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ linux-doc@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Mauro Carvalho Chehab
+ <mchehab+huawei@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin
+ Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, Hans de Goede
+ <hansg@kernel.org>, Vadim Pasternak <vadimp@nvidia.com>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
+ describes twice
+In-Reply-To: <179613666138.15932.15969604689082412217.b4-ty@b4>
+References: <20261125221758.2535044-1-takano32@gmail.com>
+ <179613666138.15932.15969604689082412217.b4-ty@b4>
+Date: Tue, 01 Dec 2026 07:54:48 -0700
+Message-ID: <877bhtgifb.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,32 +74,44 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-DAMOS quota goal type node_eligible_mem_bp quota was accounting for
-regions that were eligible by only the DAMOS access pattern.  The
-behavior is now changed to also account for DAMOS core filters.  Update
-the document to cover the new behavior.
+Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com> writes:
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- Documentation/mm/damon/design.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> On Wed, 25 Nov 2026 22:17:55 +0000, TAKANO Mitsuhiro wrote:
+>
+>> check_issues() compares a symbol across files, but it skips the case
+>> where one file describes the same symbol twice: the loop returns as
+>> soon as the symbol has one file.  The ABI parser keys every entry on
+>> its own, so a repeated symbol on one file is visible as two entries
+>> that point at the same file.  Compare at that level.
+>>=20
+>> Doing so surfaces two entries that claim the same ABI:
+>>=20
+>> [...]
+>
+> Thank you for your contribution, it has been applied to my local
+> review-ilpo-next branch. Note it will show up in the public
+> platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+> local branch there, which might take a while.
+>
+> FYI [if applicable to your patch], as per Linus' policy change, also
+> fixes are mostly routed through for-next unless the fix is for a
+> commit introduced in the most recent cycle or is clearly a regression
+> fix.
+>
+> The list of commits applied:
+> [1/3] docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
+>       commit: deb5935bf1d96df6f48ad94496255299b7fd3564
+> [2/3] docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
+>       (no commit info)
+> [3/3] docs: python: abi_parser: Detect a symbol repeated on one file
+>       (no commit info)
 
-diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
-index 70baeef7ec91..5d383fb7ba4c 100644
---- a/Documentation/mm/damon/design.rst
-+++ b/Documentation/mm/damon/design.rst
-@@ -774,8 +774,8 @@ auto-tuning mechanism tries to make ``current_value`` of ``complement``-ed
-   (1/10,000).
- - ``inactive_mem_bp``: Inactive to active + inactive (LRU) memory size ratio in
-   bp (1/10,000).
--- ``node_eligible_mem_bp``: Scheme target access pattern-eligible memory ratio
--  of a node in bp (1/10,000).
-+- ``node_eligible_mem_bp``: Scheme action eligible memory ratio of a node in bp
-+  (1/10,000).
- - ``hugepage_mem_bp``: Total huge page to total used memory ratio in bp
-   (1/10,000).
- 
--- 
-2.47.3
+Um ... this is a docs build-system patch.  Why is that going through
+your tree?
+
+Thanks,
+
+jon
