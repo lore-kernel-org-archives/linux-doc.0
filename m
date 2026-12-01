@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155456;
-	b=yWOYCUSWnUj9UtBXBG3tpznVdfGxB5sVd+Nb0Xs8WI8kOkUoR52ys1LfrylGXVTF4hP8
-	 Zw4AquQM43c7mHwZyrud5XXmjZrRd579KZB96ny/4CttRindVIjS7BauTJf52d65zrkFv
-	 4C2f/dA7wP7QJk/sE17UIjvglqsOYjqN8t7OU7LaJh0plv3+W1iidTZD3PCzOLQ4vv9/0
-	 tSRFlwMQK+fgyEvD56MJw81XXGplqNW+vhtacV3v4dMueTH4JmqOoQcWiGAj2zi068UHm
-	 eanuopShvZMeqplkhsg7FwSTyBd2ahXKG95ZoFuXXPG2uPullBcswocs4/sF0wYOraQ==
+	t=1796155694;
+	b=XXpgueA2HOIqwuOgFNv3OLu5qtlJZGuoOhPnhhOuKS+kCIdknuQmDlU/PPfkMhYdlXPK
+	 bkRLHM0gHFyxnVCpHG3grYrtTTT9JnboXoFZXgfT57N3QJJWahOwUtpzsWwl0Sko1pDVb
+	 6BVXfMKSkS2YLP9dMmUnMKj4FlX+61lHE7XeIJszYkguMe+8cxJaCcot8BmngFAx5vHus
+	 xx3vNsZe/mhXaeIVx/S3kn86vB46LlMkrXdxSzLurca//7r9Tb4kzAl6oMykY+157TIw1
+	 Zrs9Vb3pM60f3O/Pb8rBvEzeHIyIOTX7sAZasP3ZiB5V7fxld0xop/LA1zshFltOobA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155694;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
-	b=sbHKZnSBpcDLTHwknyja1dN+gGRzd2y1UbtvMPXk8YwjprQl42mD21QqyCzaej9zAK87
-	 VJEvP7o6nzlSLuKxcWxTrBks8vdFm9NmnRfkK86SGVhvKaCv+cRcfdunm5AfxxIomZp6Y
-	 bgG+4OJ02DYwEImWtMv2NgVwTLEbRDRmhw6p+vBq6V6yovhhq0OfRxgSmDAsGt6gJPGlC
-	 NQ0s8lfFByf+MBweCFCXrFiOHHMDulOTmwyoHjep8EANhm67h5mU4dvSkVgNV/FsIKQ3I
-	 zlYTAZtvbNs8Iv3WEEKLvzsIA9KhxRZENqJENgOJvagIJ/ErFnVYyqTXBmQ86lvoOuA==
+	bh=RJ0N0AdypkWhtBymC5zhhQSejoIgMquIilLPxWdsP4s=;
+	b=eTndZM4ny7ciBGxcjXYCIBIcFWbEkRLz574qBAs1mj2hINN2OSBmDUMVszPkEKOCu6Uk
+	 bBqhelkhJr9jpFwW4GF+hWun3Znz/vN2O+NoWQsvb09xp+Y8kLvzhPtuT4FoNNZfdLTVJ
+	 W+CXdFoXs3CeD510/G86HQKmeM9wiRXIl4/kFYLsJU/bQFFVWRXy+k1ME8KGlYsIGkoBu
+	 e5FL47c5Cjgk+fu5XXdebU9a0xz39t0QD7phNQN/VQB/47SWsQgUOwP/Dqwg//cehs7xS
+	 EBMWL9E2Pb9mWsG2yKe3kZi6L8y3q8CiRH0DZvY7b/46rxlAza1TC74OKXYlioOmEWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=F2VjKZEG;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=e5sWbRNQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4493606A31A;
-	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D5B606A327
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 20:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D5B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4A41F00897;
-	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155455;
-	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dAgVBbBcbbC0KA2nQFq1KyvTriiQ7lD9vJ4T1Rp4rMdRp4tOPIjsK3/7AmVBhSUJp
-	 Xmv+3lSvRp77jZvFUDst/wgu+/XRXRfyJB5Cfzbva2tMVurPFKjqMfzS0SBPlz1y0z
-	 YlGbIAMJX20s3XnTolz88APzgg3DnIos8C1FjGHC4w/iD85NAn2LVu//xt5ZU5LqhX
-	 livGEXnXdK2XEdFRvNsRiK0ye9S7FkPWBD/73nYpomiXYKAvusq3dBE9Bs5Imyn6LI
-	 /T1dRkWKDxWp5cVpCeW7ECw4XcZD5c6gDx12C9kgl0kto0VIn64CT0FwjPV/nHSLSn
-	 kTjrncOl9dCPA==
-Date: Tue, 1 Dec 2026 14:04:12 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, linux-doc@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-	Alex Shi <alexs@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-phy@lists.infradead.org,
-	Manivannan Sadhasivam <mani@kernel.org>
-Subject: Re: [PATCH] dt-bindings: phy: Delete old 'phy-bindings.txt' bindings
- file
-Message-ID: <179615545211.3044529.852801467793834835.robh@kernel.org>
-References: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=F2VjKZEG;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=e5sWbRNQ
+DKIM-Signature: a=rsa-sha256; b=F2VjKZEGmLKjo9jssTunTlcYTjj781LM8u8xPHQxopyy9d7IE57CWSFZj2/oYCR9ZTcsxRXjxfwyMLZIwjHl+4ZKOciKLoX5Ankjy9cwaIEPg5KnYNh6aw6u5ZikjxnwiQZktu2FV8+sHCgFnKSf+/bTqCayTwKqMY6roC+PxNmc+FYBYvZBVlWXrTRKHr8LcjHS1JI75BgR+oTbIuoEkP4phuBKaZ/V9jQMfwiXfmNn0GutxMv5xufp+cJqRHc2Ct3MyoHg9gzN+c0sV2+0i53YjZU7HFRZwMCzOIONMsywzjHNE9ZetkZWVXyJaw7NroDRZ/WBfSpe02/hxiEKlA==; s=purelymail3; d=atomlin.com; v=1; bh=v/6haMUhna4J7MV831NvKIRvXaUJ/LtoaX201AQwlAg=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=e5sWbRNQ/eIcp1gbzitWBdg9OpKyhGM3P4vXEyv5VFTLHzQW6YU1RFYS6GqWJ5Wcj38uQjLbR+dOavd+ZoXuRzM7lmAB8iqLIQy+pj88tT/Dii/bDDPjG3YDXWLXb5L4Hiw7c5ZPgVCBfusWLXfJoUsJW6QCIDk3UDgAYtk5CD3wc6B/82ZCSpC7C3gOrTDl/KKXTy8mZfoCN39uIMLfsLtpfYe/q5yRx3S7EAG49Qv3QfKg3IFdiXAfeGOH+KQTjyFeKTEbJu5u/xjPXHS5Kv/Bcl4kLCHiqWGKNkV3hvOWG4BhdU2GgnAAcxqXPG6TOY68SfVJlwdwsxI26VfW6w==; s=purelymail3; d=purelymail.com; v=1; bh=v/6haMUhna4J7MV831NvKIRvXaUJ/LtoaX201AQwlAg=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-doc@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1922464207;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 01 Dec 2026 20:07:35 +0000 (UTC)
+Date: Tue, 1 Dec 2026 15:07:34 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Ionut Nechita <ionut.nechita@windriver.com>
+Cc: James.Bottomley@hansenpartnership.com, aacraid@microsemi.com, 
+	akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, chjohnst@gmail.com, 
+	corbet@lwn.net, dwagner@suse.de, eperezma@redhat.com, frederic@kernel.org, 
+	fuse-devel@lists.linux.dev, gmaglione@redhat.com, linux-block@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-scsi@vger.kernel.org, marco.crivellari@suse.com, miklos@szeredi.hu, mingo@redhat.com, 
+	mkp@kernel.org, mproche@gmail.com, neelx@suse.com, nick.lange@gmail.com, 
+	peterz@infradead.org, radu@rendec.net, rishil1999@outlook.com, sean@ashe.io, 
+	stefanha@redhat.com, steve@abita.co, tglx@kernel.org, tom.leiming@gmail.com, 
+	vgoyal@redhat.com, vincent.guittot@linaro.org, virtualization@lists.linux.dev
+Subject: Re: [PATCH v18 0/9] blk: honor isolcpus configuration
+Message-ID: <h6e76rdcy467vhznqyo6z7k7j4uvcuxgt7yvsdzrw6i3m4coo6@hojeulq4c7uy>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
+ <20261201132056.41555-1-ionut.nechita@windriver.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,40 +69,70 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
+In-Reply-To: <20261201132056.41555-1-ionut.nechita@windriver.com>
 
-
-On Thu, 19 Nov 2026 11:24:29 +0200, Ioana Ciornei wrote:
-> The generic PHY provider and consumer properties ('#phy-cells',
-> 'phy-supply', 'phys' and 'phy-names') are already described by the
-> phy-provider.yaml and phy-consumer.yaml schemas in the dt-schema
-> repository, which are applied to all nodes. The old free-form
-> Documentation/devicetree/bindings/phy/phy-bindings.txt file therefore
-> only duplicates them.
+On Tue, Dec 01, 2026 at 03:20:56PM +0200, Ionut Nechita wrote:
+> Hi Aaron,
 > 
-> Delete the file and remove or update the dangling references to it in
-> the remaining binding documents and in the PHY driver-api documentation.
-> 
-> Signed-off-by: Ioana Ciornei <ioana.ciornei@nxp.com>
-> ---
->  .../phy/nvidia,tegra124-xusb-padctl.yaml      |  2 +-
->  .../phy/nvidia,tegra186-xusb-padctl.yaml      |  2 +-
->  .../phy/nvidia,tegra194-xusb-padctl.yaml      |  2 +-
->  .../phy/nvidia,tegra210-xusb-padctl.yaml      |  2 +-
->  .../devicetree/bindings/phy/phy-bindings.txt  | 72 -------------------
->  .../devicetree/bindings/phy/phy-miphy28lp.txt |  2 +-
->  .../bindings/phy/renesas,usb3-phy.yaml        |  1 -
->  .../bindings/phy/rockchip,inno-usb2phy.yaml   |  2 -
->  .../pinctrl/nvidia,tegra124-xusb-padctl.txt   |  3 +-
->  .../bindings/usb/nvidia,tegra-xudc.yaml       |  1 -
->  .../bindings/usb/ti,keystone-dwc3.yaml        |  1 -
->  Documentation/driver-api/phy/phy.rst          |  4 +-
->  .../translations/zh_CN/driver-api/phy/phy.rst |  4 +-
->  13 files changed, 12 insertions(+), 86 deletions(-)
->  delete mode 100644 Documentation/devicetree/bindings/phy/phy-bindings.txt
-> 
+> Tested v18 on top of 946d9ed1aa02 in QEMU/KVM (4 vCPUs in 2 sockets,
+> NVMe + virtio-blk, isolcpus=managed_irq,2-3), every patch built and
+> booted, plus the full series with lockdep:
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Hi Ionut,
 
+Thank you for the thorough testing.
+
+> - With the whole series no queue interrupt lands on an isolated CPU,
+>   and with 9/9 neither does an admin / config vector (before 9/9
+>   nvme0q0 and virtio0-config were still effective on CPU 2).
+> - The new hotplug rules in 5/9 behave as described: offlining CPU 1
+>   while isolated CPU 2 (same hctx) is online is refused; after
+>   offlining 2 first it works; onlining 2 while its hctx has no online
+>   housekeeping CPU is refused and rolled back; after onlining 1 it
+>   works. No lockdep splat in these paths.
+> - Reads from isolated CPU 2 (3 x 20000 O_DIRECT per disk): p50 24 us
+>   (NVMe) / 20 us (virtio-blk); CPU 2 gets ~1 IPI per read and no
+>   device interrupt.
+> 
+> The IRQD_AFFINITY_SET hunk you added to 9/9 looks right to me; it
+> makes the platform IRQ path behave like alloc_descs(). I could not
+> test that path here (QEMU x86, PCI/MSI-X only).
+> 
+> Two things I noticed while testing:
+> 
+> 1. Bisectability: with 4/9 applied but not 7/9, nr_hw_queues follows
+>    the housekeeping CPUs while the managed vectors are still spread
+>    over all CPUs, so each device ends up with a single active hctx and
+>    nvme0q2 / virtio0-req.1 fire on isolated CPUs for 4/9..6/9. With
+>    7/9 moved before 4/9 (1-3, 7, 4-6, 8, 9; it applies cleanly) every
+>    step from there on has no queue interrupt on an isolated CPU.
+> 
+> 2. NUMA locality: with 8 CPUs in 2 nodes and isolcpus=managed_irq,5-7,
+>    CPUs 6 and 7 (node 1) are mapped to the queues of CPUs 1 and 3
+>    (node 0) although CPU 4's queue is on their node.
+
+Good catch, this could be improved. Spreading unassigned isolated CPUs
+globally across active_hctx not only causes unnecessary cross-NUMA traffic
+when a node has local housekeeping CPUs, it can also cause
+blk_mq_hw_queue_to_node() to misattribute an hctx's NUMA node if a
+lower-numbered isolated CPU from another node is mapped to it.
+
+Preferring local-node active queues first via cpu_to_node() and falling
+back to global active_hctx only when a NUMA node has no online housekeeping
+CPUs is strictly better.
+
+I think it is best to address this now. I will update the unassigned-CPU
+mapping in both blk-mq and virtio-fs to take NUMA locality into account.
+
+
+> For the series except 6/9 (virtio-fs not exercised here):
+> 
+> Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+
+Thanks again!
+
+Kind regards,
+-- 
+Aaron Tomlin
