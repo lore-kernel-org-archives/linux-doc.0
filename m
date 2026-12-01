@@ -1,91 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144127;
-	b=RYJ/6d2yhlnSALiT2oRkUewHy9mqdh93lRRWaARs3+G5bApM75p9ByP73ur5t7s7pJF5
-	 WqbPk1scIdeQxGeHIuFIsZ4izKRJ4jOaL6DovcetNnfZ5LBDY6DbRRD+XbpkIGJ6K6DPq
-	 KSFBHa8D55fC1lzJfMrHRkyFnRvUz7gRqSEpLvS/BZoic96BmrsvExhduA0zSs2dI9uwa
-	 +R4zmEv9PAJgc5u9+mssE2NqMQ0tX956dtDcuF4qwtJYVfsBYrsfa6akbMOeHFtIAQTlx
-	 8WOjufZdYzbG3EbzFq4cFNOzbaOuc91IgfXh9LBSXqoEJ53ijEIxrrYZmWUhigsBeLA==
+	t=1796144375;
+	b=u4xKCQSbLId//Epp7ktPCb5Mv+8jsWTQHn+t6Js0sJ8RYDTBWPEO7ZMbUfCp0rZ2FJMM
+	 ady1cm+BlOyZT8tdsGCFag1HEhz0SgCXJTx0n67ultEdCpJV1fNAIBL3lFlHSidD3g/UK
+	 Nd0tCewM5tAJa894YmXymxSrchRCLDfgLAj/iRzOcrYYzXl0tqwcZDJwYgQKB5auGSzuZ
+	 lToFXX5T8CQKddvuXweOOIHaPT83eAHDnliSPXaj+pwyUt2NUKtiuQVNcGR5Qlo2JVEi9
+	 +0tkMRyZK8qfnjqflAuk2uVn7YRgfDoYymOiGeeUD9tqC/J61XTRgHzGRkDafrlbxZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144127;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
-	b=D8Lh13KlOble9xMOHmpp/js1zle4FSFpqJTaGfHlnmepBc/vcmaE0KerD93VIowqtu9q
-	 paSuEj+0if4rwsdRGZKv6LZZEyrPxP+skvfNlI3N6robo1x1/mJVzEoieIi4H8NJtNJjM
-	 X6rPdwrxAGC9BuS7svQshfcasAFJP3xeAlMg0s0DBLIJJgU6proy+I60HYhYTZfahTZFo
-	 tYGjg1wXkhADoTc8mNcLipQYQcC23TgVaKVpqTOLblrwLEqMDSc4c0pP+aJlpAQiE2xRN
-	 mRqTzRpJGNMJB6kWvePTcDF8LbwUNT4jVViWfCt8AMfl2TxMGod+wqU7/RYGYQ0dSAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=t5gJl3i0yE4i1g+Ew6xzh7hXE3fWU8xPhxmhz2gDKW4=;
+	b=s8aG3zQL+UGXkUzeGmaHhMfVkmIrpC6fe1j9GoM0zANCk+hXKvLlNolSsjQG3Ke7Ie5+
+	 LoUeW8BtSnA9aFFfmNYhgcW64tEtalaQvvd87FBA3lDVS7OI1R2lo5cJ1M51nJX/agA4r
+	 l/HtIOdJaNrCjJMWerm8bHdUksLHfzKC8lbJE2xaFlk2a/LWD2v4OMeof6GDFDxa09T6D
+	 SauxAhhcwRKlrabchbU5f6DRioH0/iEJddkwOepa8gnP4M1mJ+J56ldKrdRw52HEuFgvf
+	 nrQFW4rgcuMzwRHc5FySZc7kmcG3gft54dSpQ9bk7h8p0pvLFfE9GYUZ3jN0C6hbEOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0SSt7Dot;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC30E606A68F;
-	Tue,  1 Dec 2026 16:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC30E606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D42606A31A
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 16:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D42606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k;
-	Tue,  1 Dec 2026 16:55:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144124;
-	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=r3wEAJbG4skXiRKCTrCfSeCuvjY1WfK6d/x3+vEiN2Ap+oV9rr6BaeoiSiGVHfY2O
-	 u9CYW5l0CT0TuEaeIYlwg+hjtWhDbKmdPlah6iZkQWza3cRwcksa9g+1KyrLeNOxnA
-	 qa2UmadUnGPgLSRvLeXYfrJduoortU1ez2vvq66U=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165523epcas5p1af0c24ed76e1c5683fbde21487160bf2~tL5B0fifU2536225362epcas5p1T;
-	Tue,  1 Dec 2026 16:55:23 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6T715PVz2SSKY; Tue,  1 Dec
-	2026 16:55:23 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a~tLL8ShxYy0377203772epcas5p32;
-	Tue,  1 Dec 2026 16:03:45 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160340epsmtip124f7cc41561b707a4ab9b1f788c7e590~tLL37B0q50877208772epsmtip1f;
-	Tue,  1 Dec 2026 16:03:40 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
-	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
-	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
-	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
-	<jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
-	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
-	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
-	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
-	<zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
-	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
-	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 13/13] ext4: support dma-buf registered buffers for
- direct I/O
-Date: Tue,  1 Dec 2026 21:29:33 +0530
-Message-Id: <20261201155938.3028275-14-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0SSt7Dot
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so126897655e9.0
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 08:59:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796144373; x=1796749173; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t5gJl3i0yE4i1g+Ew6xzh7hXE3fWU8xPhxmhz2gDKW4=;
+        b=0SSt7DotKxDtId7UqQZqTylbMV1HeA90L8vIVlCiKSctKGUktglZF76+4GiwjBEV0M
+         CUnWZ3M6EU/76guMTCjFVEw0ufdDa5WYyLZ/9/ZDEw03nPzdbMjtgM1XJ1SHwhLCUtNg
+         +AuRTfAGFXqqEkC9VC9NvVcLtrqY+WxHudC+cx3JI/FHZC0otNtYetwY+qpXzFurIljl
+         mQOPLMHNv5N7HOaryVHFBZIxyOFsRlpWbXdch5FlU1gj/fqgvPpl2iKh7bFP/4tQOIKI
+         ZQLwVPG7E3l0QZV7N2ZmTr1pCh+LFekfBpJ9IzupywYBtMeWzcuZPbySDTOtrEDEq/aJ
+         V7nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144373; x=1796749173;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=t5gJl3i0yE4i1g+Ew6xzh7hXE3fWU8xPhxmhz2gDKW4=;
+        b=tkT6lfrRguAw07EKWCIrESMYQ4jaUuqcgrLZ9YMB+E2C+kwhTbCLl+mi+r4ASKCS5v
+         vb8tznZpPxRuhJkcfOdSgU24UtF69I1phcGrXemHL1oqQnT5NTPRirkQsAFKqEbnl+Z6
+         T+asalvqe6q+3Jl1y0SIbroJU5Xl3vxSeLcni4/HRmv0zfNkH3ghtu8zzigIfV4awqFB
+         5qT4y32A3/PJaRMBdXJMWzEDkLQ9I0XuhLosGvTDzM7H7b9FadN9jnlVtcIddJ2cfEMA
+         O0vIMUEVd1bOhEvvso7cIcBkFr0xoqiFc1HKx1naUzRbUPK9RHuVYswh7aZgbmnDmY5X
+         fggg==
+X-Forwarded-Encrypted: i=1; AL+hErEp4r9iZ7pmtYiOQnXgZCqu6OUZxUmflWqS/0yH/Xm1c7oEF9YAHbAJiwPHciSQaXxGsKFVZU9V5xU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9H03VEz2motLlKNl5183DENNKpUnY/mQb0aVgqcEWihnAZFQ04
+	mj4xfrK26ujLFyw6DXrcdU7fLmsFWEgqMh/j/DUiYwoqFWBmwBG7HXOd
+X-Gm-Gg: AZFdTZeD1nzMttkRYjjoZIXuj1RZHyZIqMsb5BLDB1QWiU5cnKR+mlIvishKFugFw7F
+	Qz+PSdGBQtH/ub8hIH/XDEZRbL6RW8jv5hlVnRUJjmS0c8qcWT0TcsNmkKs+8P9w0zOMbIxeAL9
+	9JlD/g/mqx24UF2rCGvqH8lSW2mqAbYo1Q6tHwOgHITcJ4yH+weZxiEOA/Kn8p0d6b3xYZtCKA5
+	j3rOV1o+B6RZ0JW9aaPo+xRQCBMzpKVMI1jrqRuDvjtIce4t1OXgeXv+nq2PMUh2amQLdb4ZEVQ
+	1eDe7QjwOMqMpfd7aohB6BJqhEH7b4bXe1Au1A0U+FGyVw88EBzyfIp2ckP7irqBXrf+JoFHLeg
+	5zKW78+t+OzCPS5SCuJ351ERsxPpRa0vh28SpJPTWTe0hxi8hKGnkKqeVcpwaxS6cj/WuqZTCEn
+	qnHg3gPYEV0ZdDpWTzsO3VeOBw0z02Ssl+toKMD7+NZzsdBH51jkdUIbdm5twIAPxCAh0URpoLI
+	W1oPU+iHwfl7D4pBec5A7Itm8C/xxnnmcK6WjfJWT8Fxjk77zTEqdN4nomD9rQzPLOenh1bLJO2
+	i52BucyL9P44Hr8cCiYRXY2t9Kjkgdw=
+X-Received: by 2002:a05:600c:3b8a:b0:4ba:761:c0c5 with SMTP id 5b1f17b1804b1-4bb8880f0e0mr748682165e9.5.1796144372653;
+        Tue, 01 Dec 2026 08:59:32 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm943650525e9.1.2026.12.01.08.59.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:59:32 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	jose.exposito89@gmail.com,
+	Jonathan Corbet <corbet@lwn.net>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Lucas De Marchi <demarchi@kernel.org>,
+	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	sebastian.wick@redhat.com,
+	victoria@system76.com,
+	thomas.petazzoni@bootlin.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH v7 21/43] drm/vkms: Introduce config for plane color encoding
+Date: Tue,  1 Dec 2026 17:59:19 +0100
+Message-ID: <aw75c0nICM7WEiik@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126-vkms-all-config-v7-21-21194cda2468@bootlin.com>
+References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-21-21194cda2468@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,174 +126,308 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
-	<CGME20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a@epcas5p3.samsung.com>
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+On Thu, Nov 26, 2026 at 12:29:04PM +0100, Louis Chauvet wrote:
+> VKMS driver supports all the color encoding on planes, but for testing it
+> can be useful to only advertise few of them. This new configuration
+> interface will allow configuring the color encoding per planes.
+> 
+> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+> ---
+>  drivers/gpu/drm/vkms/tests/vkms_config_test.c | 51 +++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.c            | 48 ++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_config.h            | 64 +++++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_plane.c             | 15 +++----
+>  4 files changed, 170 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/tests/vkms_config_test.c b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> index dcb29ed8ac4a..0254268da6a2 100644
+> --- a/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> +++ b/drivers/gpu/drm/vkms/tests/vkms_config_test.c
+> @@ -192,6 +192,14 @@ static void vkms_config_test_default_config(struct kunit *test)
+>  		KUNIT_EXPECT_EQ(test,
+>  				vkms_config_plane_get_default_rotation(plane_cfg),
+>  				DRM_MODE_ROTATE_0);
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +				BIT(DRM_COLOR_YCBCR_BT601) |
+> +				BIT(DRM_COLOR_YCBCR_BT709) |
+> +				BIT(DRM_COLOR_YCBCR_BT2020));
+> +		KUNIT_EXPECT_EQ(test,
+> +				vkms_config_plane_get_default_color_encoding(plane_cfg),
+> +				DRM_COLOR_YCBCR_BT601);
+>  	}
+>  
+>  	/* Encoders */
+> @@ -533,6 +541,48 @@ static void vkms_config_test_valid_plane_rotations(struct kunit *test)
+>  	vkms_config_destroy(config);
+>  }
+>  
+> +static void vkms_config_test_valid_plane_color_encoding(struct kunit *test)
+> +{
+> +	struct vkms_config *config;
+> +	struct vkms_config_plane *plane_cfg;
+> +
+> +	config = vkms_config_default_create(false, false, false, false);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
+> +
+> +	plane_cfg = get_first_plane(config);
+> +
+> +	/* Valid, all color encoding supported */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg,
+> +							BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT709) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	/* Invalid, default color encoding is not supported */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg,
+> +							BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT709);
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_FALSE(test, vkms_config_is_valid(config));
+> +
+> +	/* Valid, no supported or color encoding */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, 0);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	/* Valid, if no supported color encoding, default is ignored */
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, 0);
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_valid_plane_color_encoding(config, plane_cfg));
+> +	KUNIT_EXPECT_TRUE(test, vkms_config_is_valid(config));
+> +
+> +	vkms_config_destroy(config);
+> +}
+> +
+>  static void vkms_config_test_valid_plane_possible_crtcs(struct kunit *test)
+>  {
+>  	struct vkms_config *config;
+> @@ -1056,6 +1106,7 @@ static struct kunit_case vkms_config_test_cases[] = {
+>  	KUNIT_CASE(vkms_config_test_invalid_plane_number),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_type),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_rotations),
+> +	KUNIT_CASE(vkms_config_test_valid_plane_color_encoding),
+>  	KUNIT_CASE(vkms_config_test_valid_plane_possible_crtcs),
+>  	KUNIT_CASE(vkms_config_test_invalid_crtc_number),
+>  	KUNIT_CASE(vkms_config_test_invalid_encoder_number),
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
+> index d4f15f1c53b0..90cc28f3d386 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.c
+> +++ b/drivers/gpu/drm/vkms/vkms_config.c
+> @@ -208,6 +208,25 @@ bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_rotation);
+>  
+> +VISIBLE_IF_KUNIT
+> +bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
+> +					    const struct vkms_config_plane *plane_cfg)
+> +{
+> +	struct drm_device *dev = config->dev ? &config->dev->drm : NULL;
+> +
+> +	if (vkms_config_plane_get_supported_color_encodings(plane_cfg)) {
+> +		if ((BIT(vkms_config_plane_get_default_color_encoding(plane_cfg)) &
+> +		     vkms_config_plane_get_supported_color_encodings(plane_cfg)) !=
+> +		    BIT(vkms_config_plane_get_default_color_encoding(plane_cfg))) {
+> +			drm_info(dev, "Configured default color encoding is not supported by the plane\n");
+> +			return false;
+> +		}
+> +	}
+> +
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_IF_KUNIT(vkms_config_valid_plane_color_encoding);
+> +
+>  static bool valid_planes_for_crtc(const struct vkms_config *config,
+>  				  struct vkms_config_crtc *crtc_cfg)
+>  {
+> @@ -370,6 +389,9 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+>  	vkms_config_for_each_plane(config, plane_cfg) {
+>  		if (!vkms_config_valid_plane_rotation(config, plane_cfg))
+>  			return false;
+> +
+> +		if (!vkms_config_valid_plane_color_encoding(config, plane_cfg))
+> +			return false;
+>  	}
+>  
+>  	if (!valid_plane_number(config))
+> @@ -402,6 +424,22 @@ bool vkms_config_is_valid(const struct vkms_config *config)
+>  }
+>  EXPORT_SYMBOL_IF_KUNIT(vkms_config_is_valid);
+  
+> +static __nocfi void show_bitfield(struct seq_file *m, uint32_t value, const char *callback(unsigned int))
+> +{
+> +	u32 offset = 0;
+> +	bool first = true;
+> +
+> +	while (value >= BIT(offset) && offset < 32) {
+> +		if (value & BIT(offset)) {
 
-Implement init_dma_buf_io_ctx and dma_buf_io_tag for ext4, using s_bdev.
-Inodes that can't do direct I/O without the page cache get no tag,
-namely DAX, encryption, verity, inline data and data=journal.
+Offset reaches 32 when bit 31 is set. BIT(32) is 1UL << 32, which UBSAN
+reports as shift-out-of-bounds on 32-bit.
 
-Refuse dma-buf iterators in the buffered and DAX paths.
-A short direct write is returned as is instead of falling back to
-buffered I/O.
+> +			if (!first)
+> +				seq_puts(m, ",");
+> +			seq_printf(m, "%s", callback(offset));
+> +			first = false;
+> +		}
+> +		offset += 1;
+> +	}
+> +}
+> +
 
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
----
- fs/ext4/ext4.h | 10 ++++++++++
- fs/ext4/file.c | 45 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 52 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..5e622175df97 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -4402,6 +4402,16 @@ static inline bool ext4_inode_can_atomic_write(struct inode *inode)
- 		ext4_dio_alignment(inode) != 0;
- }
- 
-+/*
-+ * Encrypted inodes can do direct I/O, but it may go through the blk-crypto
-+ * fallback, which copies the data through the CPU.
-+ */
-+static inline bool ext4_inode_can_dmabuf_io(struct inode *inode)
-+{
-+	return !IS_DAX(inode) && !IS_ENCRYPTED(inode) &&
-+	       ext4_dio_alignment(inode) != 0;
-+}
-+
- extern int ext4_block_write_begin(handle_t *handle, struct folio *folio,
- 				  loff_t pos, unsigned len,
- 				  get_block_t *get_block);
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index cfb22d0d5728..c35ce9eecd39 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -30,6 +30,7 @@
- #include <linux/uio.h>
- #include <linux/mman.h>
- #include <linux/backing-dev.h>
-+#include <linux/blkdev.h>
- #include "ext4.h"
- #include "ext4_jbd2.h"
- #include "xattr.h"
-@@ -66,6 +67,14 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
- 	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
- }
- 
-+static ssize_t ext4_buffered_read_iter(struct kiocb *iocb, struct iov_iter *to)
-+{
-+	if (iov_iter_is_dmabuf_map(to))
-+		return -EOPNOTSUPP;
-+
-+	return generic_file_read_iter(iocb, to);
-+}
-+
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	ssize_t ret;
-@@ -88,7 +97,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		 * taken.
- 		 */
- 		iocb->ki_flags &= ~IOCB_DIRECT;
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 
- 	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-@@ -119,7 +128,7 @@ static ssize_t ext4_dax_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (!IS_DAX(inode)) {
- 		inode_unlock_shared(inode);
- 		/* Fallback to buffered IO in case we cannot support DAX */
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 	ret = dax_iomap_rw(iocb, to, ext4_iomap_next);
- 	inode_unlock_shared(inode);
-@@ -146,7 +155,7 @@ static ssize_t ext4_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (iocb->ki_flags & IOCB_DIRECT)
- 		return ext4_dio_read_iter(iocb, to);
- 
--	return generic_file_read_iter(iocb, to);
-+	return ext4_buffered_read_iter(iocb, to);
- }
- 
- static ssize_t ext4_file_splice_read(struct file *in, loff_t *ppos,
-@@ -362,6 +371,9 @@ static ssize_t ext4_buffered_write_iter(struct kiocb *iocb,
- 	if (iocb->ki_flags & IOCB_ATOMIC)
- 		return -EOPNOTSUPP;
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	inode_lock(inode);
- 
- 	/*
-@@ -696,6 +708,13 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		ssize_t err;
- 		loff_t endbyte;
- 
-+		/*
-+		 * A dma-buf iterator can't go through the page cache, so return
-+		 * the short write instead of falling back to buffered I/O.
-+		 */
-+		if (iov_iter_is_dmabuf_map(from))
-+			return ret;
-+
- 		/*
- 		 * Buffered I/O provides no torn-write protection, so never
- 		 * finish an atomic write through the page cache. iomap must
-@@ -740,6 +759,9 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	bool extend = false;
- 	struct inode *inode = file_inode(iocb->ki_filp);
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock(inode))
- 			return -EAGAIN;
-@@ -1059,10 +1081,27 @@ loff_t ext4_llseek(struct file *file, loff_t offset, int whence)
- 	return vfs_setpos(file, offset, maxbytes);
- }
- 
-+static u64 ext4_file_dma_buf_io_tag(struct file *file)
-+{
-+	struct inode *inode = file_inode(file);
-+
-+	if (!ext4_inode_can_dmabuf_io(inode))
-+		return 0;
-+	return bdev_dma_buf_io_tag(inode->i_sb->s_bdev);
-+}
-+
-+static int ext4_file_init_dma_buf_io_ctx(struct file *file,
-+					 struct dma_buf_io_ctx *ctx)
-+{
-+	return bdev_init_dma_buf_io_ctx(file_inode(file)->i_sb->s_bdev, ctx);
-+}
-+
- const struct file_operations ext4_file_operations = {
- 	.llseek		= ext4_llseek,
- 	.read_iter	= ext4_file_read_iter,
- 	.write_iter	= ext4_file_write_iter,
-+	.init_dma_buf_io_ctx = ext4_file_init_dma_buf_io_ctx,
-+	.dma_buf_io_tag	= ext4_file_dma_buf_io_tag,
- 	.iopoll		= iocb_bio_iopoll,
- 	.unlocked_ioctl = ext4_ioctl,
- #ifdef CONFIG_COMPAT
--- 
-2.47.3
-
+>  static int vkms_config_show(struct seq_file *m, void *data)
+>  {
+>  	struct drm_debugfs_entry *entry = m->private;
+> @@ -436,6 +474,12 @@ static int vkms_config_show(struct seq_file *m, void *data)
+>  				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_supported_rotations(plane_cfg)));
+>  			seq_printf(m, "\tdefault rotation=" DRM_ROTATION_FMT "\n",
+>  				   DRM_ROTATION_FMT_ARGS(vkms_config_plane_get_default_rotation(plane_cfg)));
+> +			seq_puts(m, "\tsupported color encoding=");
+> +			show_bitfield(m, vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +				      drm_get_color_encoding_name);
+> +			seq_puts(m, "\n");
+> +			seq_printf(m, "\tdefault color encoding=%s\n",
+> +				   drm_get_color_encoding_name(vkms_config_plane_get_default_color_encoding(plane_cfg)));
+>  		}
+>  
+>  		vkms_config_for_each_crtc(vkmsdev->config, crtc_cfg) {
+> @@ -489,6 +533,10 @@ struct vkms_config_plane __must_check *vkms_config_create_plane(struct vkms_conf
+>  	vkms_config_plane_set_supported_rotations(plane_cfg,
+>  						  DRM_MODE_ROTATE_MASK | DRM_MODE_REFLECT_MASK);
+>  	vkms_config_plane_set_default_rotation(plane_cfg, DRM_MODE_ROTATE_0);
+> +	vkms_config_plane_set_supported_color_encodings(plane_cfg, BIT(DRM_COLOR_YCBCR_BT601) |
+> +							BIT(DRM_COLOR_YCBCR_BT709) |
+> +							BIT(DRM_COLOR_YCBCR_BT2020));
+> +	vkms_config_plane_set_default_color_encoding(plane_cfg, DRM_COLOR_YCBCR_BT601);
+>  
+>  	xa_init_flags(&plane_cfg->possible_crtcs, XA_FLAGS_ALLOC);
+>  
+> diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
+> index 8587a4a28b19..11457213a551 100644
+> --- a/drivers/gpu/drm/vkms/vkms_config.h
+> +++ b/drivers/gpu/drm/vkms/vkms_config.h
+> @@ -60,6 +60,8 @@ struct vkms_config {
+>   *         It can be used to store a temporary reference to a VKMS plane during
+>   *         device creation. This pointer is not managed by the configuration and
+>   *         must be managed by other means.
+> + * @default_color_encoding: Default color encoding that should be used by this plane
+> + * @supported_color_encodings: Color encodings that this plane will support
+>   */
+>  struct vkms_config_plane {
+>  	struct list_head link;
+> @@ -70,6 +72,8 @@ struct vkms_config_plane {
+>  	enum drm_plane_type type;
+>  	unsigned int default_rotation;
+>  	unsigned int supported_rotations;
+> +	enum drm_color_encoding default_color_encoding;
+> +	unsigned int supported_color_encodings;
+>  	struct xarray possible_crtcs;
+>  	bool default_pipeline;
+>  
+> @@ -429,6 +433,66 @@ bool vkms_config_valid_plane_rotation(const struct vkms_config *config,
+>  				      const struct vkms_config_plane *plane_cfg);
+>  #endif
+>  
+> +/**
+> + * vkms_config_plane_get_default_color_encoding() - Get the default color encoding for a plane
+> + * @plane_cfg: Plane to get the default color encoding from
+> + *
+> + * Returns:
+> + * The default color encoding for the plane
+> + */
+> +static inline enum drm_color_encoding
+> +vkms_config_plane_get_default_color_encoding(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->default_color_encoding;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_default_color_encoding() - Set the default color encoding for a plane
+> + * @plane_cfg: Plane to set the default color encoding to
+> + * @default_color_encoding: New default color encoding for the plane
+> + */
+> +static inline void
+> +vkms_config_plane_set_default_color_encoding(struct vkms_config_plane *plane_cfg,
+> +					     enum drm_color_encoding default_color_encoding)
+> +{
+> +	plane_cfg->default_color_encoding = default_color_encoding;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_get_supported_color_encodings() - Get the supported color encodings for a plane
+> + * @plane_cfg: Plane to get the supported color encodings from
+> + *
+> + * Returns:
+> + * The supported color encodings for the plane. Each set bit correspond to a value of enum
+> + * drm_color_encoding: BIT(DRM_COLOR_YCBCR_BT601) | BIT(DRM_COLOR_YCBCR_BT709) means that
+> + * DRM_COLOR_YCBCR_BT601 and DRM_COLOR_YCBCR_BT709 are supported.
+> + */
+> +static inline unsigned int
+> +vkms_config_plane_get_supported_color_encodings(const struct vkms_config_plane *plane_cfg)
+> +{
+> +	return plane_cfg->supported_color_encodings;
+> +}
+> +
+> +/**
+> + * vkms_config_plane_set_supported_color_encodings() - Set the supported color encodings for a plane
+> + * @plane_cfg: Plane to set the supported color encodings to
+> + * @supported_color_encodings: New supported color encodings for the plane. Each set bit corresponds
+> + *                            to a value of enum drm_color_encoding:
+> + *                            BIT(DRM_COLOR_YCBCR_BT601) | BIT(DRM_COLOR_YCBCR_BT709) means that
+> + *                            DRM_COLOR_YCBCR_BT601 and DRM_COLOR_YCBCR_BT709 are supported.
+> + */
+> +static inline void
+> +vkms_config_plane_set_supported_color_encodings(struct vkms_config_plane *plane_cfg,
+> +						unsigned int supported_color_encodings)
+> +{
+> +	plane_cfg->supported_color_encodings = supported_color_encodings;
+> +}
+> +
+> +#if IS_ENABLED(CONFIG_KUNIT)
+> +bool vkms_config_valid_plane_color_encoding(const struct vkms_config *config,
+> +					    const struct vkms_config_plane *plane_cfg);
+> +#endif
+> +
+>  /**
+>   * vkms_config_plane_set_name() - Set the plane name
+>   * @plane_cfg: Plane to set the name to
+> diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
+> index 9545bbd1744f..92018e5b7a56 100644
+> --- a/drivers/gpu/drm/vkms/vkms_plane.c
+> +++ b/drivers/gpu/drm/vkms/vkms_plane.c
+> @@ -281,14 +281,13 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
+>  					   vkms_config_plane_get_default_rotation(plane_cfg),
+>  					   vkms_config_plane_get_supported_rotations(plane_cfg));
+>  
+> -	drm_plane_create_color_properties(&plane->base,
+> -					  BIT(DRM_COLOR_YCBCR_BT601) |
+> -					  BIT(DRM_COLOR_YCBCR_BT709) |
+> -					  BIT(DRM_COLOR_YCBCR_BT2020),
+> -					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
+> -					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
+> -					  DRM_COLOR_YCBCR_BT601,
+> -					  DRM_COLOR_YCBCR_FULL_RANGE);
+> +	if (vkms_config_plane_get_supported_color_encodings(plane_cfg) != 0)
+> +		drm_plane_create_color_properties(&plane->base,
+> +						  vkms_config_plane_get_supported_color_encodings(plane_cfg),
+> +						  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
+> +						  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
+> +						  vkms_config_plane_get_default_color_encoding(plane_cfg),
+> +						  DRM_COLOR_YCBCR_FULL_RANGE);
+>  
+>  	if (vkms_config_plane_get_default_pipeline(plane_cfg))
+>  		vkms_initialize_colorops(&plane->base);
+> 
+> -- 
+> 2.56.0
+> 
