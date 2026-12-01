@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145067;
-	b=aE9SeQxLoCyGLP0kRqeu6wBjUhqomEHy1Y+7TPJDFBSDyNnLJQ5RuA1TDlx9I2EQPhzH
-	 pscZjPdjkQAC6DAeovyGlATIcPI4muXt4T+uy/803gFtLIcHu5NYhcf71HE3vKXF7BNW6
-	 OE42sS3qMpoa8mXyIzilhLErbHI53oN+AkpaukPSg3YNPuPRiLQGlxtZ61iNVn4xrQQyX
-	 xQ7jIHVcR3tFfryOcK0X3QioZJNBYihT9lv0VVC5dVifbMa7lWiVFyLMsC2bWz7ITzLA4
-	 3j5QLr7RaLW04sp+OvFvNOGXlixkBSnuSoasSGK6it3JkwFZ+z/rHtH2+75Iu8RBGVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145067;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dQXbuC6uboGZTNJldJVVcXLVUH1wo8MKi9wezdnz530=;
-	b=etn1RxtkPDw5NLR+bR28yuvqDWdoz+3Hwf6bQuRaw6hMMzLjRpdTfsMKYxO0PiStrubI
-	 hawd8vknrDc0gcKy0Dm7Mu8yY5IxfqD17M5mcGJV7UDgOP6KgI+w2OJEIp7ZNKRebger8
-	 hYYAILq4ZBEUmejI2bXx1lQjHxkjHAPlN2Qoet1T4Hr5FjrcW1oY6jTZGCZ2dfHiD+6X2
-	 Iegqr6FAFbWOFvIzPB1vQQrDXMcUFCEMvExRjyAPc3NtVz7A8bdBnqVTjh+YPHT4baO/K
-	 39bkqy/9gdHcVz0GKXvX8NiJA/2kD9AwArIUInmVUHnMTzsQsoR7iu1YmK3cDGsmUng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j1mgYhzQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010056.outbound.protection.outlook.com [52.101.85.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145364;
+	b=GXpEfaqwlssWhX9Azb4gorHFWnnm77/XrOFst0JxGK3fdOCNNOi4DwHn8AnqTsWr87u3
+	 c93gGforeZ4cEKkG7C943OC7npm7yJoW8vmeLU/ku9I8KFLlhsS/Tzv7UkvC1hhN16Zqh
+	 6HotUEwdlhSk2rtv3+HbKdA/v2feADZWkpVPpYG8oVgVLR5SjxC6veMU9eMbFnK+kCQgy
+	 nhlCZ58yZnFphzqboG1IP+pmQy7MJFOUyvxgC5J9tpU5cqeMdbeuNjzM5YEryMh7rUmVW
+	 rXie6cpBb67leD5LQOuA7kHDX9k/ZEnm8FOBGlTi271a2j1HmiOM1OYFR7iqre8T12Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145364;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KS3aSUESfMPAeTT2QALJ0+m/Yxk6Mn2t+h6Eu/AxSrI=;
+	b=jHETV/k48aaGDB5c/diWDBoDk40+s2Pab3XGBHoLhd/4Zu8YVaKVErKNa/XMPkYNL1HZ
+	 FleuPzDtt42gofmFPpRmpMJJcubZ0J+tcPDssiRc5tmzf8DosqdECXnyHYvZtODxoS3FJ
+	 EYIdSG42JTbTucwyvY9u1LMpxxmFMFIlc6tWRtwZG2mlS3EsCyHT6059zwoLFsNLAoLZO
+	 PzxPW4r8D8epAMSsK9hSnNuvk2xh8n9Uuut+e4xPfwhvJTytGdRWAlc+n9J0pZhta3NYq
+	 TcaxxhfIxw6EuWKUrufVXfOA2mhjWrGlBfXsIF5ajwVE1lNxBczat8hDMkChGo+VAQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HdILwJ6/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A55C606A327;
-	Tue,  1 Dec 2026 17:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A55C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED99606A31A;
+	Tue,  1 Dec 2026 17:16:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j1mgYhzQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l7gO2/4n3bA5SzkBKHhRHnjOQdeZTRZZuXFwyh0IGlQjPcU00W8dnRNukyhuCjbHqhfNCxlnsMWF+rPb7JYV82cV71U2YsSYLLTczC8Y9G0wrU/e6wVvbf4YwmhyI0SHmgdc1fBUnkx/dQeE/1pFX0WOhbYkmwvIjw5mfqpR5IufbIGhxODxORl9Mi6xlW4WmzyHbbzjaStbVB7VgLZnh3APjdgSQtCpyxtZpqWu0xPj8jmoEOHbYGkrh7C/U7vq5uIjvw2qyCCvpKJSAoey7NL7X6TXoQFC02xQm9DWHfM4m7rUhFepPOHiK65XLeUvYX083D9ktu371lj1qMpAmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dQXbuC6uboGZTNJldJVVcXLVUH1wo8MKi9wezdnz530=;
- b=VYh8EQkwO5Pk4rpm0eZa6L5iPIYovG1cFgvgAtF0n5SaQmxwTzw7ML6M7fEbRjYZ97j4Eo8EulFCUBtQ2gsIYu0DBLNg8qKFveSJ7jRI0dvEEcef3TD6lPHnuSW/xpUIbFSCwisHyJjpYGRXKXOCI7ZVgCnPRyXK1980WcILwcFbyD7fQSHtynLKI+44AIas4X4PEQrhXADGahHndB9Q1wSlDMBfwlrjSHKgwUVsZttuNhUUD6olLr2yRCBSx9cRjszSKLZ/4aj4637bDNkkqMGiA8zKqcq0o6v+woB/L2Uvku0yu5iC+efg+HXuQyIPjad19Pg7ioEESyuM6mU3MA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dQXbuC6uboGZTNJldJVVcXLVUH1wo8MKi9wezdnz530=;
- b=j1mgYhzQw0gpTO3z6A/X4VTT3nDnXJOKMeSnZvO7vL+USHmMGdNyMcMjIW9rxcqmp06Hfa3f0ayAlCPRAynEqpKn/LKxsdJkb1IKCHiJ5C3vaSZD6MqHMWQr2gKrTwldY8+HZC4gpbWO+xO5PrhthHthEByuE0XjC05EZBqr0oUwfc7spNl3T5ALGLd0y6DqbLzs6Yx67sD61JvXqocwPA+1aO49i0ysCoRHs+CUdgQ7usQ5h8Rkcavonxcf8Z0H4llt0DwJMdnnsZY7K9Lle8/+v8BzvKRGTcwj8rxNwDu4LonBo+AWoTNfHWRfgFRH+gT1Tb+Cfy4aTsUf4yvXEw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MW5PR12MB5623.namprd12.prod.outlook.com
- (2603:10b6:303:199::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:11:03 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:11:03 +0000
-Date: Tue, 1 Dec 2026 13:11:02 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Borislav Petkov <bp@alien8.de>, Michael Roth <michael.roth@amd.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-Message-ID: <20261201171102.GH114472@nvidia.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
- <20261201130704.GE114472@nvidia.com>
- <b319c17c-e439-4eb5-a3ba-caef5f7b5c04@amd.com>
- <20261201162018.GF114472@nvidia.com>
- <cf199d40-69c8-4c73-9e6b-26c507b8fe9d@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cf199d40-69c8-4c73-9e6b-26c507b8fe9d@amd.com>
-X-ClientProxiedBy: YT3PR01CA0129.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:83::17) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdILwJ6/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E548A1F000C1;
+	Tue,  1 Dec 2026 17:15:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145364;
+	bh=KS3aSUESfMPAeTT2QALJ0+m/Yxk6Mn2t+h6Eu/AxSrI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HdILwJ6/mpBKDbzbZMaVKkbIRaTtR9Hxg8q1p6ZH4UbhF1ilHrGjejPaeq0Yi73NA
+	 vLIixTx7JUTeDnsCpLQ/ft/2S8NJFi0jOdAAoDjhobG7XFRafC8oIu5uSuR9WeY1bN
+	 OCCO7K/LaDi9rWhGeTvc4Zcsgm5HroZeqkObgZZTgTNNNUp67FJjXfWSbW60yrBUYr
+	 FB+aOLVfOwB6ZzeTE1vvnew4fYUEJ/g7pOIbU67koM6LHSXG+X72x3sQlaXZDh7neJ
+	 jr31oZxRf0K5BLltxj93Ibutc4aaNPwavKXFiSKwPVclosXlXil2N5FMNSA/WTCKyA
+	 ok1XyYROd9iOw==
+Message-ID: <2c202587-3c85-4863-8d3a-5a10a007cb66@kernel.org>
+Date: Tue, 1 Dec 2026 18:15:45 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,119 +51,165 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW5PR12MB5623:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6f3b6434-0065-41b0-c2bd-08df4fce149e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10067099003|56012099006|5023799004|261022115727099003|261022105027099003|261021135927099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	+KukN1v70GmPXinYyG86rISVyb/y/0yKhZNUMO2nTfw7dBrOhcgZ8/nd55k7RS8SSBiDoTEYCmiXjhOZyH5mDPdTUo4stntt9IidYiyXW0/4mWEvqAAGgj0iChRkrB3CuVRgYeds4r1Coe/1kMn35XEs2MM4SbyO8RqFO/w6IB5bLB0lVcqAIjwx16asNizF5M68gF1V71+HonDgTfnXlJZb7x06GDixgasLV+daGdHQP9Dd5GWoP4k7hTIYiYvXWg56JuNmKd0UkvlYTMl/fb648aqVipIkk+NZbWqXF4xg9aLumYfQIKEIvoOuf8mNd5otCIDZtSg/y+YUQf7ofGj5x98s4aVdRVdDFeLa2ncm8NOuD7Smawb2UoCSR3UWLmiARzA6ae0fhL4JRwdW4fcrMC2G6RyVLrwmGhCR9yzGhyI3ZcpN2PJgxvA8zaTnj9t2HyBAGqDgp6era1/6ga7EEMogTwq0OAc3yZY8YYO0Fx87ZkqjHrJnho0P/Xx/UbMcEBXm+7P1ynskYcuuSnjQlDBizRD9KjwjYLj1HFdDnaRvzM8r7Up9ylCF/0mGZWPWBg7iXzTwUAKwUs1YnSr9qMg3UuIZUkmSNBdEZRFB222JyRC1052EWFh8bfmDWBIYNrz8/IGsFypcC5a273oi7bHgpGSC6dW2WCO5Eq0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(5023799004)(261022115727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?o6vYCvX0qnPLRfHpFyB6QPxf5Q31Mav8+BWhCbQbLaRI6oTlt9MuAn4PifaF?=
- =?us-ascii?Q?kCMPI1qpL4NZgj/8ZGdSl4RqM4DCKhRUXdGm3x5X3uEmhYRr0YTG+X8smgjn?=
- =?us-ascii?Q?DuNd6yIx8Zk0f10aRE6gThtbGR5cBBwMsn4Lsd10rxeoZksS+rwiJW5ORyhi?=
- =?us-ascii?Q?XmrCLtfzyC6njfJtWBNLW+y9Y7Vl7O7ZSDOmiiVZK8bk94Ns54gphv6UV9Wc?=
- =?us-ascii?Q?nn262XoQqHj/rw5h+xYUfPrenhH1DyvtV6UgYAJrvt6K+LUbMH1pImwudweH?=
- =?us-ascii?Q?qrkqDY/dddAqw8z0K8GXeFLdAgs1umRY70tYqysUHq8ZITNvFHHkzUFg+S+v?=
- =?us-ascii?Q?nCbc2taCOv5we6ufPQ9/9ZDYTw6OB4f0A6yMXKI1/Nzn//BcQ2/6b7OgCExt?=
- =?us-ascii?Q?FZXJOVGx0GoV5Yq8WYozehKjcvu4ErJzSlmymHHgjOMBqyEMq0w5XgntjYcX?=
- =?us-ascii?Q?5BGfE8r5jkWOUX95EeuNQx0nPJpUA14UW8ffPtk9xJHIebjjn8MCw21coWXH?=
- =?us-ascii?Q?iBtRXIRuueOkNE89ujBqAIwnt0yo+UD+DXdNrMcBg4d4GTlWFvcazbN9j5aq?=
- =?us-ascii?Q?ZAaoKMY5sACcowU311gp3uH3aRqm+TcmrqeMMyUOgA9bR1ue77OKUe59be1z?=
- =?us-ascii?Q?XJKLtV7fZTOfsFXZi2LJW5Udx8Yr5Zaqt565sULtwJAIOZw0W6FdzAaVSGeT?=
- =?us-ascii?Q?pyvM9/OnBnVguaoBwjFeztyXe6aPEok1YJZIH28GglOYIFCRGmEp5F8oYnN7?=
- =?us-ascii?Q?YcWFmf6B8lOnX4e5HChl5bp8UwvvuA/ucKCQmi099rPDA0mBF10B4P/pOFtl?=
- =?us-ascii?Q?ZCOWtKqj4IHmCZRkr2KRpgfuoARJfze14uzIBlKbGTT0J2SDiTg/RvTG47PV?=
- =?us-ascii?Q?M0d05UPPgheUhEpkhHaUPwAF0RNk/Fj8x0SSRcM9nWx6HyPXgDom5hPUtMKf?=
- =?us-ascii?Q?ZVo4cJHfm6Hcd3Xq3j0eJFP9kqDUYNye7th5TA1wHjEFUGa/w6odJoCxgfRu?=
- =?us-ascii?Q?NCuWeAaK6BnahdjuSz3yZVF4ZWK+uQq2dLgQ4kKrBp+a2FtfdCA5dl7cfK73?=
- =?us-ascii?Q?CgocGmfrBt5HmPOFwE6GJ4XfGKshUwwSyEmNJeX6IBG5kr2xG3lQIDqyUPCX?=
- =?us-ascii?Q?OkG14XzErygHktfZt+JNvLSkd/LOpT/X9Oek2+wdTW9ZuCs45tR3SE9nG/jJ?=
- =?us-ascii?Q?+ptH9M6x5WI3tuuU7VD9mMMhpy0naBheRKuRs6Obcef6t6HlD6J/nOirgFPN?=
- =?us-ascii?Q?ODAOvlgX0zKWI9V8Mif9L0/8Xomdba1Fa2VxdpHMObYL9pHHGm8uUo+qeus/?=
- =?us-ascii?Q?nqRnE2ew93sW8r6JtqtuQh/5JfvK/yv4oTkG0kZAqGUnmvzDW4qeNPiZ2G8s?=
- =?us-ascii?Q?t3KmRjcRT3ggsyNyV2YbXMzYYkLTt74TDfHxOoQPRjYpSsB7mt2+niCKUtKl?=
- =?us-ascii?Q?UfTJWfiTDdDJ9SShWhmKEIE+Awhu8gQK8OqEtDJklswOvXGAG5p4A0WgRjnJ?=
- =?us-ascii?Q?qIgIc6J3zo0DyYJPF5H4ye/IKHNE0MWfhWBCLuXtXqBD7RD6ThjFrDDqeilW?=
- =?us-ascii?Q?FVDudVzt4MnnarvrJNzoA8RUBiT4gVtkmH3bkjtfA7FA9iijs89X70EurjiW?=
- =?us-ascii?Q?2ASqT/IV9654z2O7V9EvP97i9RqM8dnIyx1VAwtltBssRLiUCAjqJmbWFp+T?=
- =?us-ascii?Q?1unGJH5bfNEuxORGcQGLfuUGL6SxE3fW8FyrlC6W6tuk2wepmxuwxWFqOx6F?=
- =?us-ascii?Q?Bh70suRqpA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f3b6434-0065-41b0-c2bd-08df4fce149e
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:11:03.8871
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4AkeCphHHkTUysFFQbbq+a9qSAr0NN5EehscCPoaZY/Um1ICQJzSeIVGc6I7krJk
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR12MB5623
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags for
+ PMD sharing
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>,
+ James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+ <aw7zsnRt4sNq3Hqn@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <aw7zsnRt4sNq3Hqn@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:38:03AM -0600, Tom Lendacky wrote:
-> On 12/1/26 10:20, Jason Gunthorpe wrote:
-> > On Tue, Dec 01, 2026 at 09:46:18AM -0600, Tom Lendacky wrote:
-> >> On 12/1/26 07:07, Jason Gunthorpe wrote:
-> >>> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
-> >>>> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
-> >>>>> sev-guest.c is the driver for the Root of Trust inside the PSP accessed
-> >>>>> by confidential VMs.
-> >>>>
-> >>>> "The driver provides userspace interface to communicate with the PSP to
-> >>>> request the attestation report and more."
-> >>>>
-> >>>> So "and more" is no more?
-> >>>
-> >>> What do you mean? The weird misc device is still there, but other than
-> >>> the symmetric key derivation it is already all absorbed into
-> >>> tsm_report and should be obsoleted.
-> >>>
-> >>> Is there some other "and more" I missed?
-> >>
-> >> I'm about to submit a patch series to support the new SNP_GET_TPM_INFO
-> >> guest request, which would be obtained via the SEV guest driver. So, yes,
-> >> there is more.
-> > 
-> > From the docs this looks like perfectly fine attestation evidence. It
-> > is a blob signed by the ROT after all.
-> > 
-> > Returning it to userspace should definately flow through attestation
-> > subsystem (even tsm_report can do it, I think?) not AMD private
-> > ioctls.. It is exactly why we are investing so much to build a common
-> > cross-vendor framework that works for everything.
+On 12/1/26 17:50, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
+>> huge_pmd_share() currently only shares the page tables of another VMA if
+>> it can read-lock the mmap lock of the corresponding mm. That refuses
+>> sharing whenever that mm is write-locked or if the mmap lock is
+>> contended.
 > 
-> So something like /sys/kernel/config/tsm/report/tpmblob? Both outblob and
-> tpmblob take a nonce, so would we want to use the same inblob or a
-> different file?
+> Is this much of a problem really? I'm not sure this change is really worth
+> it?
 
-I would imagine you use one of the mechanisms to change the outblob?
-It is a signed report so it should go that way as a single request
-with dedicated inblob sequence to specify the nonce.
+We'll now no longer share PMD tables if the mmap lock of the target is write
+locked or contented.
 
-eg you could give it a GUID and run it through the GUID mechanism.
+I'm not sure how much of a problem that will be in practice. I guess in the
+worst case you end up with a couple of sets of PMD tables. So some more memory
+consumption but likely still a clear benefit.
 
-With the new uAPI it will be cleaner..
-
-> Or would it be better to be a separate configfs directory, e.g.
-> /sys/kernel/config/tsm/tpm-report, with inblob and outblob for consistency?
 > 
-> Does TDX or CCA having anything similar for a pTPM binding?
+>>
+>> mprotect() holds the VMA write lock while changing the flags and the
+>> page table entries, so let's read-lock only that VMA instead. As we hold
+>> i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
+> 
+> Ugh lord :)
 
-I have not seen anyone do pROT binding into VMs yet. I'm aware of
-conversations but nothing concrete. Usually people are interested in a
-quote from the pROT, not just a binding. Is that where you are going
-too?
+Tell me about it ... :)
 
-What is the use case to share the pTPM's EK to the guest without any
-further interaction to the pTPM?
+> 
+>>
+>> Add vma_trylock_read(), a variant of vma_start_read(), that does not
+>> require being called with the RCU read lock held, and will also not drop
+>> it itself.
+> 
+> (As discussed off-list)
+> 
+> Hmm you're not adding a variant on vma_start_read(), you're creating a
+> completely distinct API for obtaining a VMA read lock, without a fallback.
 
-If you imagine further pTPM interaction then maybe this should be its
-own guest attestation driver to represent the pTPM.
+Right, no fallback needed, because we just skup in the caller as if trylocking
+the mmap_lock would fail.
 
-Jason
+> 
+> And one that relies upon the caller getting things right re: dependent
+> locks.
+> 
+> And given what we've seen in BPF recently, it turns out people already find
+> ways to open-code things to be broken so I fear what they might do with
+> this.
+> 
+> Also note that all VMA read locks are trylocks (yes I know a lot of the API
+> stuff here is a mess :)
+> 
+> Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without an
+> mmap lock already held. For now I'd like to maintain it as that.
+> 
+> So overall can we drop this patch? It doesn't seem critical and hugetlb
+> screwing itself over by being built as a series of hacks-on-hacks seems
+> like a hugetlb problem :)
+
+I'm happy to drop it and to see if anybody complains. Using the vma lock when we
+had one felt like the right thing to do, but if this exposes an API that is easy
+to abuse by others, then we can just defer it until it is an actual problem.
+
+Thanks!
+
+-- 
+Cheers,
+
+David
