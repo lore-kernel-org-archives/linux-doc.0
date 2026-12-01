@@ -1,83 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154676;
-	b=k7+jT4rJ75No8gQ6vPNBysH0r6HGsSSqo8msMsVK8cZbkgXEHEPBzUtGXm5If20jj3fu
-	 TzO340ME20lBFoxbwf/DiGzep1cdKKxy/IuqX8x9wWUHPFEJMQS3PhBxZk0YyDig1qblT
-	 ChuldEtt8Zvm3dnvTaOQa6zPIjo4dXeDAlzQjjH1QgkkfDZPro/7lEK1FxcseCmhHg7tF
-	 IBPB/cqrKoCtC9YcPBTDLYYJEMSATNy9rdWq7sW1/iuPT8rpoL2bglTro4+VpimP0WD1L
-	 0WnJTrFOFCP8coH5Hl42lNGpoEI5Rle/da6ZJTzOZomKdTrz2N9qGUdVoOVyylU8YZg==
+	t=1796155056;
+	b=TeJK0xFBNs0uhPxO5pzZh0rg/RCa78BqBdEm06UJsxWcGgq2WHlxQ5B5yV12D4ie78UT
+	 DThVPMmcPj5s1QtEV3Fkau/l8IFwTDzav3n9xyFuMB+E9T3yr+9eypCoQaXi4IdbQ9mAy
+	 2Tai/PHRozpLe/KKm/CnMUhPXqZYwtlABetzawbD88MlMJkx5m95wMT1YZx+AkAkajnEL
+	 ivLGtMDAVZKH7QwJ61ai3llJZ/ATyEYSCRrm/nczNW2yPCQLO1WGDpMKY/WXnXrvG0QWi
+	 MSEvMG9w8ign9l/UdpM0CPJ4WpDqDm1IUDz7WwjfPXdNuBgbrRa1PbFtpVBeGZK81lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
-	b=T5oyye+K1u4DmD8VKpsOht075owbY90khPyCnVtIJ8GsS+bqzNwyybBc2gVkRqtE3PvK
-	 ikdKaq18haUCcIAABXfr1Lyb0PhjC5UYysJL77chxKuW2rXl5ToOaud8GHFa3Iq+r70XX
-	 uEVwGm653y0GGV+Up5In2NzXcFm01Z+oNVQf3fZU9zWixWZnQdp/rUIdTQpW+w7dl9rqP
-	 RZvhSd/Yo6LH2DRurkLFTXH4XY8gnRvDNpQ2eGf0VLczVLT5w+biygOeUYIkj3ji+tv4F
-	 NgR3JJxYM7DDDNjUmmSh8xXVoPoGiXt3d2xn4o5V4FKafZo4Izf8pGwJFGGU1XDswFA==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+	b=Te+fF8PbPEPV+SdxxEbgm/8PHfyA9+De/3Wp3CD3p5tDhqtNoZ8pAf6Xijzm4wf5np8N
+	 cbx32GDymcMd8T4ym/1iVrFO4dv40yg9mkJ8iiE8bNGddQ4cT3kiGwIcEV/ChKRHri7//
+	 xbhfUc3IVs7NH7SAPXafFXbjqn7qqFyeGQGHGiY/Di/MR/AO1YMET/h4V7Lt+lQKVeiwB
+	 E705lAKRjr8GPbRn3vkUMchEL8dibiPuIKrWok7sFmd/mIzEJgl355okMGUR99UzuyPZj
+	 G4fxIsGSjj4zjaHcYA3aR+rEzRmUQt8KiL1Lp9QQ5qHesXoyZiUiMyyQBLJ/SwI21nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9kNOUfk;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FFB606A32C
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 19:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FFB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC01A606A322
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 19:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC01A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvlkuxau
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so60639615e9.2
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 11:51:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9kNOUfk
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92130d3ee15so107979426d6.3
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 11:57:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796154675; x=1796759475; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
-        b=gvlkuxauT/CnXA1sHouDNuFRJemeiuB9/BWxvT8yktMKNqGmy2/pelzhufmfMehwLo
-         T0vQkumkb5/Z6fbmjATQbAf/T/4q+QRWzOcVOJ/OuXPBGFqRObZhhojT73d6I5mZgk9K
-         JTJT0peR8ZRIHo+o1cmdPl55TSKOcYRBFip08XHiM/aTsRPPqKUCZ8GN+JZweTkSaWIQ
-         JcJT7/WCu77prkf21O1iQyH2eiieDZgjJuEBXtOQ1aQJGQbyFSMjbi+SLxLH7y0ukLhL
-         WMMVLY6I7p2dNPb4rVoev0qcov2+rgvBW0rKJE6KS+t4FVpKjvdnSaPUhqAe2Ww2daOS
-         YFFA==
+        d=gmail.com; s=20260707; t=1796155055; x=1796759855; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+        b=U9kNOUfk/DjtKDCUrVtBe6wIqO6IsR6ix9QCv8ahfiqwHUxqtRMf2zTuh/xiDL5Kh1
+         7CqGlxtjVgqXG5BJr1aiXyZxDqNI6h0pyac3kUiy7AdDpUIA54nS42aPKbrm0Hc/NF0D
+         m1+KaVzaFDBAo+7Ky2Cp4j7Mb+s5pRaVpm0Aj9kkTqKkEsod34YGUn7vS1AtzIDci8Vf
+         3k1FJrabrmtch8jKHdS5USQWIQ7wHLD2JVYx6ZcJ4XKiXJar/eFbFLzNX1iLEABDMChm
+         mOQdp4a/cAdVnpw0k8dx8i1Jc4IiR+bVDi0yr9BGKjnrz4NCnHGxNzosTh+R7plQIYr4
+         Bo/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154675; x=1796759475;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gnPu9XE9PUT95PocaY0RpFr6nxvoZAP5N9XrXsD+RzE=;
-        b=iaVIw9ZYY6UJDEkrZxnfbPHfKfq843G2R7WmR9MCfgPL/X2u4bI9vWCaGFOr1FYJbQ
-         wC+YDa9oGfa4QYFPwoObnvy7ejuYiH2/swEgSWkICHfsviO9U64OnO/yypoX6nHrOoZk
-         6/8wolS9g1Q15s3GwLwAvmKmlvgCgxOPvJ1qv1MfDQt6UPmYM27tHbAntOzONKHcVEpR
-         mC9SmugSC7CZeHUs91XW5sGrpoaia9CHtRjxQrv3XL7ctCOs+u22py9pP5CaxJ16DcVF
-         icT+heRKOiFSTMilh/8H42e8y+7BDeSyx+YvY+t0WxYn5zuRsghzxSG2lkTFBtrugH9g
-         6s5w==
-X-Forwarded-Encrypted: i=1; AL+hErEEq5aP7wLxPQfWb86i6xtEo8ctvTkubrDrr1vpwRmaN9ULPsf5z7NhwQt5W5uAx6KJEv561v3uaaI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uAVRCSVse3VnKbGtnCvsGoLvsRp7gIaWj5JqMA1gCeFT6/vEx
-	7Tt0/fIiLd5jbV9JA3UrNwBWjrW4X3Kvk9RXP1LHcpNJXCPFcoDR2Cwk
-X-Gm-Gg: AZFdTZcCLvyPrncGEO/yosMSrjFsJrpYzFJytvxW6HdnifWu+KhEZAA4yApVQIimMhI
-	WbM3MEgFw1E3Tfq3P/xWYOPfrFDzSLChbWdUrSY0sRaPDha+6CYtyy2mD9qvmq7f7MBfAOND22x
-	eq2c1wRaVCL8NO0Tun3F+5RPTp2dv3GC6lHBvADiW4WCzdPKvrNKoVfBomKl5alxubBTTaa6v3J
-	BctiPfCqWKDJFVxthviHDLTVop6FKiAs/L4PtIUY1p8JXUwCoCaBMClsr3azZFdkEatDTcT3ZqD
-	zQvg4E5UYQFjFAn5Bios3kndfXY7n6LL7hL3V11TgdWPhxgEWmw2TNb/hWsG7MHxazhsycoT1ix
-	cE5+zL1I73qIAqRkOla+pwwlz6ACAHjeOdSJPb3tP1Grb01y6bXFAM71fyxD/inTgN6AF9A8AzT
-	rFV3pbHq6KbMEk84FvmtLaZvKNygcs+EuMAGtnd7lwenXxje/433kl1Y+3MyL8Mdzi7rvN0AADV
-	T/Mb1siUj3CJNx+4DvfWl0k0/nLvGRO2aHgoKRtGGVsqJGbqxmArUsmL/zTNNZQ7cebf/Kirh0e
-	Smmn2h+TIHcbUuX9jJEH6macaww=
-X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr662970155e9.20.1796154674737;
-        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1098121175e9.12.2026.12.01.11.51.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 11:51:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796155055; x=1796759855;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+        b=yBAzzZ5vKlaL3iIk7N4hbQlEAlhU4YTNL5AdtL7sUnghLxWjM+V62MC8p5I+naKvSn
+         ZUbt/O0uMqXs6vrlxm8/MqcRlY+um5WfVP1mYMV1GlvPiCYPotxdlLNbj6TtJdRWMK9V
+         OBJsC0yddWnKkVUrmdCDKLE502T+erGse3cPGfdRRc55ZahD3d7GIFKU2LK44AEt3M9P
+         nV91GKoO0NWUCSe48PihjQpWqps/XZIKPp6m+b+hgJYpQoPa1JHjjZO2OQUCuX4hBDwX
+         UafUez/cbjs1daRHKXJILgipPfmwdcbkM1NRzE3ntGv/tv8NsleH8uY9dI5tYszNvrQC
+         3sKw==
+X-Forwarded-Encrypted: i=1; AL+hErF+kxG7yP9XeeqWN5BbD+sjzJh2er/3uXzH/pWoBrPRKq2KeqRQoje3tAYBE9bIxa+RjGwv/APqgnY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DOJFTy/GbbRsElg6a84OQVrt/fg4X0S/3t45U1BzzG4uj8FbU
+	6gw2P8N+nqh3ut7oO+yTm2BkvO6oeWeTB0+aB/YQjGlSSzPpJQVR55E=
+X-Gm-Gg: AZFdTZcZvmLSidR+N4kU1OFwXi2EceoH99cYyB3IgI9lsw+pB2iMMeBIlQS9zp94Rvg
+	lCMphdeQh52eck7GT3+o76LJ39XFu8c/BrbKYP2yv7mF2AGiJQVf5wVogWXwljgVv/D/4r96Ayy
+	YaoKm6PNLi4Q3fb20wWHgTkTzyvIyhqNF1WJMKi36hz7FasPK9+fLTrnhu2m4VPa1OfW0KFpmNr
+	h4Sv5JFvzX5bR+IIM+w8NVAuaL77CmVtb+WlSh6Vi9MbltcV9kC69J0WFBaB0sgOmLUU540dPeD
+	dMtxGXcBuHSUkNOTHy/1LERuoHwiYMwm17MtbKzjWuis1ePabl1hVF6Vi3zvdAQORoDUYxcTG7S
+	PZ4/3BekMDEtRnevUnYGDHMWkItbrzaVArsfI7SnfAqdBqHtxu0vN7xvAAhMtD0IABwaw+Em83l
+	G8WkN3IsRrCxFrtRm85mj+JTAzZ7cfHObpt/YQun4YjgSENdU2IvXmWv5M4hFVJ9hUwkBUtbXoI
+	isajEM98PZ35Cn1eSjm87CgyETSDvvLebM0a+ZBxAEcK7H4JsqkSZpDoFcENwEIyO070PPhsE+2
+	QSyVp2lnMe4ksax8h263RwCkLw==
+X-Received: by 2002:a05:6214:2689:b0:921:7f26:97a1 with SMTP id 6a1803df08f44-9217f269eafmr417566156d6.16.1796155054753;
+        Tue, 01 Dec 2026 11:57:34 -0800 (PST)
+Received: from gmail.com ([2a0d:5600:24:6::11])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921347966desm328129296d6.3.2026.12.01.11.57.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:57:34 -0800 (PST)
+Date: Tue, 1 Dec 2026 13:57:32 -0600
+From: Kyle Meyer <kylemeyer0000@gmail.com>
+To: linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org
+Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH] hwmon: (nct6683) Add customer ID for ASRock Z790 PG-ITX/TB4
+Message-ID: <aw8mrCT3wFLjeKFc@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,265 +93,51 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Tue, 01 Dec 2026 20:51:10 +0100
-Message-Id: <DN9NOW6XVVRI.3M8UC7677DWI@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
- <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
- <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
- <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com>
- <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
- <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
- <DN8PW80456E4.2VGKHJYNQRGJX@gmail.com>
- <CAOQ4uxg-WYz6zu8LZbVrgBfS7rJx0hMeX9tZkLQ=WnYznjfOkA@mail.gmail.com>
- <DN8V29K4KGG4.DIS2Z9VGT34B@gmail.com>
- <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
-In-Reply-To: <CAOQ4uxjjRWmUuSVP8fx3H+=QBY_x789eXBg1N8EotJF8_V-dSQ@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
---a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+ASRock Z790 PG-ITX/TB4 uses an NCT6686D with customer ID 0x161f.
 
-On Mon Nov 30, 2026 at 11:54 PM CET, Amir Goldstein wrote:
-> On Mon, Nov 30, 2026 at 10:25=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
- wrote:
->>
-> ...
->
->> > This is exactly what I was looking for.
->> > PROJID is only singled out in one place (here) when defining the macro
->> > and a comment above the macro explains why.
->> > From this point on the macro describes a trait, which has a very clear
->> > meaning, without mentioning any specific flag.
->> >
->> > Good job, bot ;)
->>
->> Yes, though, when trying to change the current code to use it, I'm not
->> liking the name too much, since it seems like it's a subset of
->> FS_XFLAGS_FSXATTR_MASK, while it's actually not, since
->> FS_XFLAGS_FSXATTR_MASK does not include PROJID.
->>
->
-> IDK, you can try _[GS]ET_MASK
-> it's a more accurate description.
+Signed-off-by: Kyle Meyer <kylemeyer0000@gmail.com>
+---
+ Documentation/hwmon/nct6683.rst | 1 +
+ drivers/hwmon/nct6683.c         | 3 +++
+ 2 files changed, 4 insertions(+)
 
-(definition reminder:)
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index c47b0709c5e7..afbdeb3ac33a 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -66,6 +66,7 @@ ASRock X570			NCT6683D EC firmware version 1.0 build 06/28/19
+ ASRock X670E			NCT6686D EC firmware version 1.0 build 05/19/22
+ ASRock B650 Steel Legend WiFi	NCT6686D EC firmware version 1.0 build 11/09/23
+ ASRock Z590 Taichi		NCT6686D EC firmware version 1.0 build 01/25/21
++ASRock Z790 PG-ITX/TB4		NCT6686D EC firmware version 1.0 build 01/22/21
+ MSI B550			NCT6687D EC firmware version 1.0 build 05/07/20
+ MSI B550M			NCT6687D EC firmware version 1.0 build 05/07/20
+ MSI B650			NCT6687D EC firmware version 0.0 build 09/27/22
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 3e8c4db0ce1f..1f3ae44e6f97 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -184,6 +184,7 @@ superio_exit(int ioreg)
+ #define NCT6683_CUSTOMER_ID_ASROCK5	0x1621
+ #define NCT6683_CUSTOMER_ID_ASROCK6	0x1633
+ #define NCT6683_CUSTOMER_ID_ASROCK7	0x163d
++#define NCT6683_CUSTOMER_ID_ASROCK8	0x161f
+ 
+ #define NCT6683_REG_BUILD_YEAR		0x604
+ #define NCT6683_REG_BUILD_MONTH		0x605
+@@ -1250,6 +1251,8 @@ static int nct6683_probe(struct platform_device *pdev)
+ 		break;
+ 	case NCT6683_CUSTOMER_ID_ASROCK7:
+ 		break;
++	case NCT6683_CUSTOMER_ID_ASROCK8:
++		break;
+ 	default:
+ 		if (!force)
+ 			return -ENODEV;
+-- 
+2.56.1
 
-/*
- * Writable xflags used to check and convert from masked request to unmaske=
-d
- * request.
- * Includes FS_XFLAG_PROJID because masked requests use it but unmasked
- * filesystems that support fsx_projid don't know about it (because
- * FS_IOC_FSSETXATTR has no FS_XFLAG_PROJID bit).
- */
-#define FSX_FSXATTR_SET_MASK \
-	((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
-
-
-Which of these do you think is better?
-
-FSX_FSXATTR_SET_MASK
-FSX_SET_MASK
-FSX_UNMASK_CONV_MASK
-FSX_UNMASKED_SET_MASK
-FSX_CONVERT_SET_MASK
-FSX_COMPAT_SET_MASK
-
-Thanks,
-koraynilay
-
->> >> Also, could we change FS_XFLAGS_FSXATTR_MASK to FS_XFLAGS_FSXATTR? (a=
-nd
->> >> so also FS_XFLAGS_FSXATTR_RW)
->> >
->> > This reduces readability considerably IMO.
->> > There needs to be a clear separation between the
->> > flag macros and the flag collection macros (traits if you will).
->>
->> Hmm, fair, I proposed this change because the names are getting a bit
->> long and formatting the code is harder, also they have FLAG*S* that can
->> indicate it's a collection, but that's easily missable (and indeed, I
->> can never remember if it's FS_XFLAG_MASK or FS_XFLAGS_MASK, one more
->> reason removing the _MASK may be beneficial, at least to me lol).
->>
->> >> And I'd also change FS_FILE_ATTR_XFLAGS_MASK to maybe only
->> >> FS_FILE_ATTR_MASK, so it's not too long.
->> >
->> > Losing the FS_XFLAGS_ prefix is not good IMO.
->> > I did want to offer a change to FS_XFLAGS_FILEATTR_MASK
->> > to be consistent with the rest of the collection/trait macros.
->>
->> Hmm, right, FS_XFLAGS_FILEATTR_MASK does indeed look better, though it
->> is getting a bit hard to distinguish between them when they have such a
->> long prefix.
->>
->> FS_*_FL are easier to read.
->> Actually, could we maybe do something like FSX_ as prefix, if the FS_
->> prefix is not that important?
->
-> It's not that important, but..
->
->>
->> FSX_IMMUTABLE
->
-> This is in the uapi and changing them in kernel will be a lot of churn
->
->> FSX_PROJID
->>
->> FSX_RDONLY_MASK
->> FSX_FSXATTR_MASK
->> FSX_FILEATTR_MASK
->
-> Those are fine by me
->
->>
->> or if FS_ is important:
->>
->> FS_FSX_IMMUTABLE
->> FS_FSX_PROJID
->
-> Those not for same reason
->
->>
->> FS_FSX_RDONLY_MASK
->> FS_FSX_FSXATTR_MASK
->> FS_FSX_FILEATTR_MASK
->
-> Those fine
->
->>
->> or maybe?
->>
->> FS_XFL_IMMUTABLE
->> FS_XFL_PROJID
->>
->> FS_XFL_RDONLY_MASK
->> FS_XFL_FSXATTR_MASK
->> FS_XFL_FILEATTR_MASK
->
-> Those are worse than all of the above IMO
->
->>
->> or something else that is shorter, idk.
->>
->> >>
->> >> And at this point, we should consider all _MASKs to be frozen and onl=
-y
->> >> expand FS_FILE_ATTR_MASK, with the exception of converterd FS_*_FL
->> >> flags.
->> >
->> > This is something that we can definitely document as a guideline -
->> > use the latest v1 syscall uapi for new flags, with the exception of
->> > xflags for existing FS_*_FL flags.
->>
->> Yes.
->>
->> > However, a filesystem can only report a new flag after it has opted in=
-to
->> > masks,
->>
->> Report as RW or as RO?
->>
->> Since for RO reporting it doesn't need to, it just needs to do that for
->> get (and actually, only for the wanted xflag, it probably doesn't even
->> need to report all its xflags in rw/ro masks apart from e.g. MAYSHARE...
->> or maybe not even in the masks, since on the set path vfs treats it as a
->> "legacy RMW"/VER0 filesystem).
->>
->
-> Whatever guideline you write - if it makes sense its good,
->
->> > so if a new flag requires converting many filesystems,
->> > it may not be realistic to maintain the freeze rule.
->> >
->> > Hopefully, the work on the may-share flag came just at the right time
->> > to allow for the ro_mask exception, so observing the guideline for
->> > new read-only flags seems doable.
->>
->> Yes, MAYSHARE for testing read-only, BTIME for testing read-write (and
->> read-only).
->>
->> >
->> >>
->> >> so:
->> >>
->> >> FS_XFLAGS_FSXATTR would have the ones that are in right now + all new
->> >> FS_*_FL converted ones (same for RDONLY and COMMON, etc)
->> >>
->> >> FS_FILE_ATTR_MASK would have all FS_XFLAGS_FSXATTR + all new ones
->> >> (MAYSHARE, BTIME, ...).
->> >>
->> >
->> > Yes, it sounds like we are converging :)
->>
->> Yes, though that has been my thinking since the first time I wrote
->> "FS_FILE_ATTR_MASK" for the ptime patch :D
->>
->
-> Yeh this is a tough one
-> and this is before the patch set got review from a wider audience...
-> I praise your perseverance.
->
->
->> >> > Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
->> >> > FS_XFLAGS_FSXATTR_MASK?
->> >> > Is there more to it than that?
->> >>
->> >> Currently it's set like this, and there shouldn't be anything more to
->> >> it.
->> >>
->> >
->> > Nice. Looking forward to v4.
->> > I hope I have some time to rest before, but probably not :)
->>
->> I should take >=3D 1 breaks too instead of working on this when I'm not
->> doing other stuff, but I already know I won't :)
->>
->
-> Maybe if there is AI outage you can rest :D
->
-> Thanks,
-> Amir.
-
-
-
---a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw8lLgAKCRDmj22qf5IG
-XELsAPwNuKdSnH9OOeUU0WOCuwQ93MlYlu4XpqnAszCzIazLZwEAlbCctyrVKNRO
-p6mjzQjs269WDvMM69lAx1TvLY+PiQc=
-=m5MA
------END PGP SIGNATURE-----
-
---a984602e007121e6690a29504d7920ccb5047bd3e28de128a8cf0f16607f--
