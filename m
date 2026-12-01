@@ -1,58 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143376;
-	b=UjeSBvywXgZrmGh5gcwMAdaDs1NpfSUeKTquGxmPQjtNYEHfrfInlR8Zvw+gQ/d8hDqD
-	 LBCoCpdItZ0OqjydHEQjM6SX2mVpZ9M7nEWwiz4aVERZHfffL4872ySM3wx/FgHQCWJc6
-	 HUGp43LmBLEFqD/xKDCXvViLveqJ6HSNOwXoAyi4FIwvpG97NnHPbUyr0W990hBAmNuDp
-	 gBJwuz1oXhLFTz2Re7Xiipwprh/Sf+5xDnJ2kjt638nqnZrKVHVT0tZHbUxC4wZS/u3hr
-	 FD9NoYtegHNzZz41qgVOSGklbs/8eKNMcxGGfjHW7d0GCbYsHpv2s0Mb0lndIp64zxg==
+	t=1796143868;
+	b=jJJYcldrzAp7WGkcf6RCda/VS3ilWl66xsZARkk12jpyr9kMfvgYYNQhirsJLq/laK8E
+	 cTzHaqkd0zPoWxqPtNOZQkpoFj4TD/deIga0okEt3UYCdUvVa3ljElAhfQfxLNCxa1sGN
+	 vIGKIUYFYw3q+aQRU/DUqf+Q0CxkF67rbwkushbmOi71+RLXTYST8LtIYHq4u1C0fBSO8
+	 KYR7mwxP6DIrrw4ai+xo/He/YcKPbGC82R16wQYG3wTdPdPLSqwr4DmL8z9zRvun5R7HH
+	 ipQOtiZWWVkc59E1cgiAFccsRREBXqCOeyog0zKwf9n+TJphb5FJKtvUsWReJKaE47g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143868;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iWAw8w8qFqWxZbcBT9vNpStfJ1YjWnHxENfZ56AicgE=;
-	b=BT0y0mtoe45OZiQXI9tMtpfynK65GREOilzdost43EjHZ94vXYBrlPd/H54v5KdWgfcg
-	 hJfBLKwO9Tam1mMXalW1R+eOYzq4sY6pVVNGlbqma4lZvI3kpJawRvnrSW/7nY+X0frs1
-	 vjuOH94Wl4WfA3IyqLHcnA6BUVzj/T+tnVTXIt9KHkNQGlsUTdS//36Qco+xcTyvuStDn
-	 hS1FRh1iHT+dBEK8I/XHba5vpprCa+BvGdnNBu4y9FaKse0xj5Xi1767qjCo1FBM2P+MY
-	 nch+xcWmWmyWtq4zcBUZfCFuqK6YJNoIpK3p2V9VZvAfKTz7CI3tch/WjWwNb7zFMkQ==
+	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
+	b=vyDv/LsgU+E5UyuGNGAtdw57LP8jmdaqj/mw3I/8h2SmbOfWhVG9QejfdIsKDBo17RwM
+	 3Z3jDmllukcBrucTpsLVy4oQduKVKNc5CQUKBClXscn7/PbXp1CeeUgRdPkX+GLkS8286
+	 E9VD+7ylNfQMy0obCh5KT55bhBKS/K9PjUxPfCaCjCsi2LXUv2euDRsMOmFL16n1oqC2N
+	 Rebo3AcHKfIXJnujRVC1m29FYvd/d/0p2D+JhPshbBE78gjhLcv3MXJ1CLKlcad7rVQG+
+	 D8z9N9RVCF/8cb4Bww9ZNzXb+L0bV87z8Et+rDWqLkJD1c1EWTf5CchYhJN9+4sRh1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwydMlP8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22315606A31A;
-	Tue,  1 Dec 2026 16:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E972A606A32C;
+	Tue,  1 Dec 2026 16:51:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwydMlP8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DBE291F000C1;
-	Tue,  1 Dec 2026 16:42:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1351F000C1;
+	Tue,  1 Dec 2026 16:50:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143375;
-	bh=iWAw8w8qFqWxZbcBT9vNpStfJ1YjWnHxENfZ56AicgE=;
+	s=k20260515; t=1796143867;
+	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dwydMlP8+87iR/ag/HdrpfYEMa7THSRd3o3gKRAJ3xmjYFrUb1/Ku5PPnjOuDN/xv
-	 B361XMSUvGzzyQD5hpU+ki1++yvTR5fUSUAu1fOzJdffwt9V57EV78iUJyNu97OH8D
-	 O/TkF2IDggERKK+29ZnUUnGYGm/lkDn9WxNAsIjs2TTjU2eP/vfeFqU99TGD+LmZkA
-	 uQrT1mTFPkTOMdN+rls51BPenoek3w4vZGx/H7YB0IHJfDaJNkA86J+7xpLYCiIh9D
-	 JARrtndthvLvMae12Cd9kc4CpLy9BJXTh7jMZf/7+pdNo6PTkNetIVKMq/rr5f0Dvs
-	 G18MmPPrCSuhg==
-Date: Tue, 1 Dec 2026 18:42:51 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Surendran Kanagaraj <surenkj@amazon.com>
-Cc: corbet@lwn.net, graf@amazon.de, gunnarku@amazon.com, jgg@ziepe.ca,
-	joshlev@amazon.com, leitao@debian.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	nh-open-source@amazon.com, noodles@earth.li, peterhuewe@gmx.de,
-	rdunlap@infradead.org, skhan@linuxfoundation.org
-Subject: Re: [RFC PATCH v4 1/8] tpm: Add a single table for all TPM wait
- limits
-Message-ID: <aw75C49kCbcqAEZe@kernel.org>
-References: <awoSh_ke8Si3Kxvf@kernel.org>
- <20261201081408.58562-1-surenkj@amazon.com>
- <aw7AZ86jtK8HFYcl@kernel.org>
+	b=VS2IdoEiEG0KLswXz6tEe2NE2xsC6rZVHzLLC7jAF4JmXxL+KOmpj+bPO7kTw1CLl
+	 p0TE1LItFrI0QL0r/oZXFCsTasSEqfebvMVo6UeFH3iipSI/itp12eLohfnEiEjOFo
+	 IQt+cnXbYqEsd55KDOJg+nMB8oxm931uOUa/hM+DblF7ecnZcDJdMVPuXy34j91G8L
+	 tWMaiFJAm0dmHrDUixqYP9ZjOJTo8z/M00nvot+sf/XXveypubFtphRHGks8uSNXhk
+	 CwpLTBDYEv5nMVp//2V13cafjo06QMZHCi4Wjby79uO7KgcAaoXNDkwdwogLxdvikN
+	 G6DZAGAeE4/Tg==
+Date: Tue, 1 Dec 2026 16:50:51 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
+	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
+	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+	Alistair Popple <apopple@nvidia.com>, Wanpeng Li <liwanp@linux.vnet.ibm.com>, 
+	Andi Kleen <ak@linux.intel.com>, Kenneth W Chen <kenneth.w.chen@intel.com>, 
+	Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
+	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
+	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
+	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
+ for PMD sharing
+Message-ID: <aw7zsnRt4sNq3Hqn@gremlin>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,57 +86,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw7AZ86jtK8HFYcl@kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
 
-On Tue, Dec 01, 2026 at 02:41:15PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 08:14:08AM +0000, Surendran Kanagaraj wrote:
-> > On Sat, Nov 28, 2026 at 01:30:15AM +0200, Jarkko Sakkinen wrote:
-> > > On Fri, Nov 27, 2026 at 10:23:47PM +0000, Surendran Kanagaraj wrote:
-> > > > Yes, that should work. Something like this:
-> > > >
-> > > > 	struct tpm_cmd_duration {
-> > > > 		/* TPM 2.0: command code or TPM 1.x: duration class */
-> > > > 		u32 cmd;
-> > > > 		u32 duration;	/* msecs */
-> > > > 	};
-> > > >
-> > > > 	/* in struct tpm_chip, in place of chip->duration[] */
-> > > > 	struct tpm_cmd_duration durations[TPM_MAX_DURATIONS];
-> > > >
-> > > > eg:
-> > > > 	/* TPM 1.x */
-> > > > 	chip->durations[0] = { TPM_SHORT, 750 }
-> > > >
-> > > > 	/* TPM 2.0 */
-> > > > 	chip->durations[2] = { TPM2_CC_GET_RANDOM, 2000 }
-> > >
-> > > Hmm... in theory TPM 1.x commands could be "normalized" to have same
-> > > format. Is that because of sysfs files?
-> > 
-> > Yes partly. It's doable. I agree it would unify the format nicely. My
-> > hesitation is that the per chip copy grows from 3 values to 123
-> > entries just to match the format. Also the code paths which work with
-> > duration class - sysfs (stable ABI), vendor overrides etc would need
-> > additional logic. Would you prefer the normalized version?
-> 
-> Memory consumption is not a concern here.
+On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
+> huge_pmd_share() currently only shares the page tables of another VMA if
+> it can read-lock the mmap lock of the corresponding mm. That refuses
+> sharing whenever that mm is write-locked or if the mmap lock is
+> contended.
 
-And as a general rule it is better to optimize a clean data flow
-over performance at first almost for any feature. Too slow but
-clean version is superior over fast but wrong.
+Is this much of a problem really? I'm not sure this change is really worth
+it?
 
-Why in some cases we end up to using unions or data packing is often due
-to evolution, legacy and architectural constraints; or parametrical
-growth in memory consumption.
+>
+> mprotect() holds the VMA write lock while changing the flags and the
+> page table entries, so let's read-lock only that VMA instead. As we hold
+> i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
 
-I.e. when space needs to be carved out in already constrained space
-and/or memory consumption is more than O(1) unions *might* start to make
-sense. Usually this should happen only when conditions enforce to make
-that choice rather than as "creative innovation".
+Ugh lord :)
 
-Linux is a high-grade software project but that position is retained by
-not being too clever; rather than being clever (I wrote this despite
-Claude phrasing :-) ). "Not being too clever" code is what makes
-e.g., data centers work.
+>
+> Add vma_trylock_read(), a variant of vma_start_read(), that does not
+> require being called with the RCU read lock held, and will also not drop
+> it itself.
 
-Br, Jarkko
+(As discussed off-list)
+
+Hmm you're not adding a variant on vma_start_read(), you're creating a
+completely distinct API for obtaining a VMA read lock, without a fallback.
+
+And one that relies upon the caller getting things right re: dependent
+locks.
+
+And given what we've seen in BPF recently, it turns out people already find
+ways to open-code things to be broken so I fear what they might do with
+this.
+
+Also note that all VMA read locks are trylocks (yes I know a lot of the API
+stuff here is a mess :)
+
+Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without an
+mmap lock already held. For now I'd like to maintain it as that.
+
+So overall can we drop this patch? It doesn't seem critical and hugetlb
+screwing itself over by being built as a series of hacks-on-hacks seems
+like a hugetlb problem :)
+
+This seems like a perf optimisation rather than a bug fix so I think it's
+safe too.
+
+(Also not really all that worried about making PMD page table sharing less
+likely, that is a cursed broken thing in itself :P)
+
+--
+Cheers, Lorenzo
