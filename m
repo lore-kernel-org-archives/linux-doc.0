@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138936;
-	b=SIWT5fF6ypzy5Ql9y8CBzVxlLvUpmHJDHl2NXbC1tmP48s60Vv8eXlC0riDWw9JfYIbu
-	 KF7J0GDNnjdpre1rXkcOHkJ0qSnK2HNNyMc3OoIOJzCKUcz9cpb/b3sLHDBnqJEk3ne6N
-	 veXyznKSe2wmoxTCHcSJNqInA4aVnOJkdyF10q7zI2zRE7WPq/sCNeisr0s7Ll3flaUy4
-	 ZsXGiq7odT9RsY8WHFm04dQtZKLtcmzzkOjBAX9enGDcdJgzrvqXlx1Nak9QQX+ZXDp9a
-	 aeGw7gcHrXFiGSStzzooycod9kJRIIrRZbGDk0d4DBXJitDQtiaQLad93Ivc+mDXs/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138936;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
-	b=Eoac0RUdisJ4+/v670cRGiGXqcfi4OmpwEmkyU+nPtuhIpHhpUDRDOFlO2tJiWHEVXJZ
-	 oRWhF+9HoRGjg2tInsEnq9gUGer1OhWQFCsrjUykXgP/GKJplyIvq4a6c760rEnrrjIvV
-	 4XXJBBBwNv1AkYgg0aeQ2RnSzolFzbMyAjBvgxZUAdqEOj55qGXdCaAN2R8HhY9HGEYsR
-	 1xpV/89mPnPoeamjuWVRfVDMfFyJgx5In0nmDMWBTlyhTIXzoitdczbR9a6gP4GJhKyb8
-	 jLvPHAJG4XNStBiHmiyuTDjpN4xR8dRk8v4y1+FOvAzV/nDR3eWSzt2BA9D3GCAnGUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796139298;
+	b=TICwJro7x1C8usc71NTPO6+K2KiL/lO5dL2B1lqs9kSt/zlFZHyTJP14js4x96eE+B2w
+	 RHQSkdMe4lvxrcMt2j5un8lPOr9RPahHkK1LXy98zgXAK12H7UKeSCu3TziU3c0PVSdoA
+	 tUv1RqFw/iimvtbNANuLX83h+iXmmejH85D5RrpHsGVrCTVLe/Tz1yn8FbPEbB6XceL1N
+	 wL7x045eD3NdM9GHK2TBZGIBis7rRwgjw1+ovbsjU4KnrlJa/7AxxZRZz2aDIT7lcLC3i
+	 47PI3HlrVrgxdD/0zvzGbZQsujbDNtnYwFhfe4jClPTDVFb6oR25BG8KLkNMXKoZDGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139298;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=787jwHELXNdWhuaoZiZIPiLFMAnt0zeKTwJy855ynYI=;
+	b=dAU031JGtkfTNK8UUhW/5ZleRtUIi6PlfuztQxSAPS+oj82YnBnvuZE02wGkuKP9Ri5a
+	 sr7Ast/0u5xbDvAb73XVHYqvne1tTK1RrQ/D6KlNQ+O3IvDVKgQC+wls7MC0vGgI/axT/
+	 CFIYq9T9FpLYsgwipbvl9YT6a+vdoANAl1Fk1gwHBHFbCxtSE2vaBPQXBrch+L3RaYOE0
+	 wm94CYR7NMTiEOxaKMqTKuW9PURgsv6jxTe799j4KARWZqQex/RZUCO63dN1b4vPY89qA
+	 ML67h4Jng4fZeJT9yaoo7XdxFDI/cXkjmpatK8I1KT6kHB+Kgks1QOeR6gSg7nYTYJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adtFZv1U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4C8606A320
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 15:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4C8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C893606A31A;
+	Tue,  1 Dec 2026 15:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=jJV9mCwC
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491971ac844so10375421f8f.2
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 07:28:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796138934; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WhBJeeEQa02uWnp2icsbEs1FllBA4iKG0Zc764FtU3UHqax7PH0m/GeikBYcgeTNiq
-         5LRnyzD/Vtm3JbDS9GeeiBZLr4KYcTC2UK1eWggH7MMvKTkwDgYii4rpFCuWOcds4nMP
-         k+niQ7RNAoCPuCQoBol7h3nbXHYNpCP20FsIT2pbBTZZeiHLMflJHqddLh6TgUZqDiVS
-         M9TYLWDouTX85i4h6atzid2rN+4xLAeBfJiFQ6RstwAIvorqELVYg2dELai4r1kOA6ve
-         xg/H6Y+NHCLq/h7rT3jjaJR6TPpIruWT3GUAnLfUaIUKbtWAGTcK4ccdXW99e/8UhiNf
-         cg7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
-        fh=ZZUVv11sTm9FfOCpNfefjb6c0F7NEBEINIHJJIGqoSY=;
-        b=qM7E3wEU2ByoCwnVWATIEeHyNwNBFOlySHMfi3vIBn8kL6kzN203bX49m5sJsFakDt
-         sSIWjB77TdoHRC7+rzzgOFbYrbpkp9G4AJ+HQE50qtmuqVcu1DEzb/zONESxiaBs3Eg+
-         nxrrgBVqEaO9kjWPxlFS/SNvvQ0nlq67LxmcFve3uePKZpr1ydeILbMo0IlxWJkgvb2x
-         9sRQxTWfVQtk95gXrFUSQs0k4GJ3RB+lgsMGgK3v7ohfaTQN4Iq3DsoURvXn60IBQIT0
-         lXjxcP9TgJi1vloTCONYsLe5SgNgikftLjIbzIOmVzBQTq6WgE68EXHPh1mklGHuNSPN
-         hPxA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796138934; x=1796743734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
-        b=jJV9mCwC4YC5EYeYyTeyYlTDvxT/nq49+gjyKx21OPL+gKyOvX0Nuo8y6KEtiipk2D
-         Gf8258kiczZU1o73hq9UPOTTu2JAdjj+y54t4fnIwIqv5oLaHq3EB+UFcgf6cU15/Ebl
-         g7zUvPciYtYv3MPlzuX/4Od5aY+lcboU2X3UrbkbXgv2MOiB7y91V7M1qMlGWdsim7CL
-         A5tvBFUZVu7KSaEESCdeYqVp9CxtFyMoZ53Z1YXYDQpPXLwXFW6L7M1UkgjQWaRC9dF9
-         7WP6+Ryfa1kXGMeLyj2L/T+JKwvRF6gk2izC5w1httgjcFOWsWX40NOE2Lu/7CcTzErr
-         8+jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138934; x=1796743734;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PMSDKv+MvoLN1Pd53fPm4tuEi3hha8wpyhex5YpxkUU=;
-        b=GU7rADqaTaJNsZP7lAfPJO3cTwtna9uguHKIBDtFt8zy9yjKjCDIxtxlOi7GsAN/ga
-         gUJiA0sxZqgeWpmrZhETIhAeT+O0O3jiyWvsu0jJLvdZov7eobZnypRfejtzhInNlHef
-         EJmr9Izm+yRaZsL4NJnCtQtYTe8g7f82cREXqbGIS7Lf5MG2efd39C1+z97VbMa3qFFD
-         aJ0sSYSBS9LT+N3u5xLrOrtGo3rypERGC5oxjqZ/eGDY5X72BHTbZWQjEBj6oVlf+Ydv
-         i9lt7bmmhwxCMQMKeJmJOx+R+x9gTUWA/ldo8moLqHofwhqeWSkQlXQ5IIi8SYe1TpZj
-         fRHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKEYJtdElSN9yqf4v5TWdofOonIMq0HrkXKMAJecUGQpw/oGl2rTxtA5cbJxc9ADN+6rlOGEBjMNs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8K0gj85CBPnssH3ibClDqPl1ud0RyQnlqn7dUGKvG2z20+9Rx
-	1GQPE2qiKK+cSTWPUt7Vwh+a2Zg34qqnUPztQjvJjYKCfINvVqlbPvvj6vzg2IjxRSv1weIvIiQ
-	1WVT9YvK6CNA71EQctg6hAU/fr/zIEX0Hrc7L+tiKOA==
-X-Gm-Gg: AZFdTZeM6Nm1VKYU4+z6J/WBeMHw0EPKCy+kskyUEdZM1HkaWiz7EZDodynfxD0g1YP
-	MuCXkMpjVyiIIwLhkp4BDm/i46F5AE+soe0tjgMNwRfC9yxKjEJwoMHY8Nu8v3BiGE+bB7jBc0V
-	3qJhyEaHibnMjcjbv0KWLIi+4ci9J1IlmKXfFrNfs/obeUiEaL3Lxqvv6XCrP7vc7SKd+qJ7LEk
-	jxTaS8shi6QypFSlCcBb+WVl2s4Dn/MdclG+5BYDZJhIDfZn4C1Jo/n6zGu415Ddx/L9lqfrJ9l
-	EOj5j94nBgdKkII2+UlG9L6oU9z0Q9f+njQxyvSUrvxynZI5fdywEHIW/0SBr5Wrvu6xaE75KPO
-	ixW1+gfmsMG0s1XBO26qXjHm0SyqODDV7VmnddY3UJupn4cyFrK0m8VD5FmRtNB1OzMkNhZkGna
-	FNAR+OLEV7kM2tm4gXHewN79o6r+LxAFRmqA+KhEm0Zz6l99YY1ZdJV+k=
-X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id
- ffacd0b85a97d-4bcae6f3c91mr30948534f8f.13.1796138934058; Tue, 01 Dec 2026
- 07:28:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adtFZv1U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EAB1F000C1;
+	Tue,  1 Dec 2026 15:34:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796139297;
+	bh=787jwHELXNdWhuaoZiZIPiLFMAnt0zeKTwJy855ynYI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=adtFZv1UX9Mjx333rvldFWeN/jkY2Q+z0qkP3KT+hIIpVw6vwfHArJ2kI2RWgN6AX
+	 QciMHH7ifCdq47EjU+ToF+A7n2dJ1NmINOzjT4AUgj+k6iv0SbGAfB4habbBrELEk3
+	 tCJ6hAf4UHnLFa3N67B85461SsRL9Qi0oGL0ZuM11tKTObGX+ch9SSrkA9f/FsObZN
+	 +NWmJtBB9P9aafFt2IdDVDOIJINyPRqDkSA7p0PaFzryzvjxHPZqb8+bqg8YeANyCZ
+	 aAtfwsDBoyQVcJxYpychDqSZkbU5pMCAkPWiMrcNXjhCu1krj5PMSRenO+HrIuxIKR
+	 xv+T2SZUpqgcg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: yogo.0917.sabu@gmail.com, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Radu Rendec <radu@rendec.net>, Ulf Hansson
+ <ulfh@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Adrian
+ Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij
+ <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
+Subject: Re: [PATCH RFC 2/6] irqchip: add the SiRF AT550 interrupt controller
+In-Reply-To: <20261117-at550-rfc-v1-v1-2-5879573cb825@gmail.com>
+References: <20261117-at550-rfc-v1-v1-0-5879573cb825@gmail.com>
+ <20261117-at550-rfc-v1-v1-2-5879573cb825@gmail.com>
+Date: Tue, 01 Dec 2026 16:34:53 +0100
+Message-ID: <87se0hovz6.ffs@fw13>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,196 +68,129 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
-In-Reply-To: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 1 Dec 2026 20:58:42 +0530
-X-Gm-Features: Aa3M54oRqz7lTT9KTIjfc3-ifEG_InMJwvnD6k34IeNWLAYRof6KJXaEONdaBbg
-Message-ID: <CAAhSdy1kUxK2_LQYN1pDj6QnnsnL=2BKGRuzroMCKOBp=MG2pQ@mail.gmail.com>
-Subject: Re: [PATCH v3] RISC-V: KVM: Account G-stage page table memory
-To: Tan Chi <tanchi25@mails.ucas.ac.cn>
-Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org, 
-	mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 8:06=E2=80=AFPM Tan Chi <tanchi25@mails.ucas.ac.cn>=
- wrote:
->
-> RISC-V KVM currently does not account G-stage page table memory
-> in NR_SECONDARY_PAGETABLE.
->
-> Use kvm_account_pgtable_pages() to account for the allocation and
-> freeing of the root and lower-level page tables, including those
-> allocated when splitting huge page mappings.
->
-> This makes G-stage page table memory usage visible through
-> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
-> memory.stat interface.
->
-> Update the documentation accordingly.
->
-> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
-> The observed G-stage page table memory usage was:
->
->   100 empty VMs:                         1600 KiB
->   8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
->   256 MiB mapped with 2 MiB pages:          36 KiB
->   After enabling dirty logging:           548 KiB
->
-> The accounting in /proc/meminfo, /proc/vmstat and cgroup
-> memory.stat matched the expected values and returned to zero
-> after destroying the VMs.
->
-> This reimplements the work originally proposed by Yosry Ahmed
-> in 2022, adapted to the current G-stage MMU code.
->
-> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@googl=
-e.com
->
-> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+On Tue, Nov 17 2026 at 22:06, yy-Local-LLM via wrote:
+> From: yy-Local-LLM <yogo.0917.sabu@gmail.com>
 
-LGTM.
+That's not a valid name, unless you are an LLM... See
+Documentation/process/
 
-Reviewed-by: Anup Patel <anup@brainfault.org>
+> Register the root controller through IRQCHIP_DECLARE and a linear
+> domain. Validate the chip ID before writes, mask both banks during setup
+> and route sources to IRQ. Keep dispatch bounded and leave the DSP mask
+> registers alone. The register operations derive from the 6.12.60
+> YPL514si bring-up. The device owner has now booted the 7.4-rc3 candidate
+> through JWM on this upstream initialization path.
 
-Queued this patch for Linux-7.5
+This is bogus change log as it describes what the patch is doing and
+nobody cares about the 6.12.60 bring-up and who booted a random kernel
+with this patch applied.
+
+>  SIS 190 ETHERNET DRIVER
+>  M:	Francois Romieu <romieu@fr.zoreil.com>
+> diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+> index 136bab41f..abf704110 100644
+> --- a/drivers/irqchip/Kconfig
+> +++ b/drivers/irqchip/Kconfig
+> @@ -852,4 +852,9 @@ config IRQCHIP_XILINX_SMMU_CSR
+>  	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
+>  	  interrupts.
+>  
+> +config AT550_IRQ
+> +	bool
+> +	depends on ARM
+> +	select IRQ_DOMAIN
+
+The entries in this file are alphabetically ordered.
+
+>  endmenu
+> diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+> index 16a5fd126..0aa36c7b8 100644
+> --- a/drivers/irqchip/Makefile
+> +++ b/drivers/irqchip/Makefile
+> @@ -136,3 +136,5 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
+>  obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
+>  obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
+>  obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
+> +
+> +obj-$(CONFIG_AT550_IRQ) += irq-at550.o
+
+Ditto.
+
+> +static void __iomem *at550_intc;
+> +static struct irq_domain *at550_domain;
+> +
+> +static void at550_irq_mask(struct irq_data *data)
+> +{
+> +	void __iomem *reg = at550_intc + AT550_MASK + (data->hwirq / 32) * 4;
+> +
+> +	writel(readl(reg) & ~BIT(data->hwirq % 32), reg);
+> +}
+> +
+> +static void at550_irq_unmask(struct irq_data *data)
+> +{
+> +	void __iomem *reg = at550_intc + AT550_MASK + (data->hwirq / 32) * 4;
+> +
+> +	writel(readl(reg) | BIT(data->hwirq % 32), reg);
+> +}
+> +
+> +static struct irq_chip at550_chip = {
+> +	.name = "at550-intc",
+> +	.irq_mask = at550_irq_mask,
+> +	.irq_unmask = at550_irq_unmask,
+
+Tabular layout as documented in:
+
+   https://docs.kernel.org/process/maintainer-tip.html
+
+> +static void __exception_irq_entry at550_handle_irq(struct pt_regs *regs)
+> +{
+> +	unsigned int count, hwirq;
+> +
+> +	for (count = 0; count < AT550_IRQ_COUNT; count++) {
+
+for (unsigned int count = 0; ...
+
+> +		hwirq = readl(at550_intc + AT550_IRQ_ID) & 0xff;
+
+                unsigned int hwirq =
+
+So that variables are declared in the scope in which they are used.
+
+> +		if (hwirq == 0xff)
+> +			return;
+> +		if (hwirq >= AT550_IRQ_COUNT) {
+> +			pr_err_ratelimited("at550-intc: invalid source %u\n", hwirq);
+> +			return;
+> +		}
+> +		if (generic_handle_domain_irq(at550_domain, hwirq))
+> +			return;
+> +	}
+> +}
+> +
+> +static int __init at550_irq_init(struct device_node *node,
+> +				struct device_node *parent)
+> +{
+> +	int ret;
+> +
+> +	if (parent || at550_intc)
+> +		return -EINVAL;
+> +	at550_intc = of_iomap(node, 0);
+> +	if (!at550_intc)
+> +		return -ENOMEM;
+> +	if ((readl(at550_intc + AT550_CHIP_ID) & 0xffff) != 0x1230) {
+
+No magic numbers. Make that 0x1230 a proper define.
+
+> +		ret = -ENODEV;
+> +		goto unmap;
+> +	}
+> +	/* A set mask bit enables a source; clear level bits route it to IRQ. */
+
+Clearly your newline key is broken. Please structure the code so it
+becomes readable.
 
 Thanks,
-Anup
 
-> ---
-> Changes in v3:
-> - Rebase on riscv_kvm_queue.
-> - Move page table unaccounting to the RCU callbacks to match
->   the deferred freeing of G-stage page tables.
->
-> Changes in v2:
-> - Use the allocation order to calculate the number of root page
->   table pages, fixing a Clang warning reported by the kernel test
->   robot.
->   https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel=
-.com/
->
->  Documentation/admin-guide/cgroup-v2.rst | 4 ++--
->  Documentation/filesystems/proc.rst      | 2 +-
->  arch/riscv/kvm/gstage.c                 | 7 ++++++-
->  arch/riscv/kvm/mmu.c                    | 9 ++++++---
->  4 files changed, 15 insertions(+), 7 deletions(-)
->
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admi=
-n-guide/cgroup-v2.rst
-> index 9e3c67b02ae2..c79d6432ecc3 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
->
->           sec_pagetables
->                 Amount of memory allocated for secondary page tables,
-> -               this currently includes KVM mmu allocations on x86
-> -               and arm64 and IOMMU page tables.
-> +               this currently includes KVM mmu allocations on x86,
-> +               arm64 and riscv and IOMMU page tables.
->
->           percpu (npn)
->                 Amount of memory used for storing per-cpu kernel
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesyste=
-ms/proc.rst
-> index fa7a468e8edf..cd1a74da287c 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1208,7 +1208,7 @@ PageTables
->                Memory consumed by userspace page tables
->  SecPageTables
->                Memory consumed by secondary page tables, this currently i=
-ncludes
-> -              KVM mmu and IOMMU allocations on x86 and arm64.
-> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
->  NFS_Unstable
->                Always zero. Previously counted pages which had been writt=
-en to
->                the server, but has not been committed to stable storage.
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 66e25b6b4743..241f4c19ca18 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -24,7 +24,10 @@ unsigned long kvm_riscv_gstage_max_pgd_levels __ro_aft=
-er_init =3D 2;
->
->  static void gstage_free_page_table_rcu(struct rcu_head *head)
->  {
-> -       put_page(container_of(head, struct page, rcu_head));
-> +       struct page *page =3D container_of(head, struct page, rcu_head);
-> +
-> +       kvm_account_pgtable_pages(page_to_virt(page), -1);
-> +       put_page(page);
->  }
->
->  /*
-> @@ -182,6 +185,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstag=
-e,
->                                 return -ENOMEM;
->                         set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
->                                               __pgprot(_PAGE_TABLE)));
-> +                       kvm_account_pgtable_pages(next_ptep, 1);
->                 } else {
->                         next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte)=
-;
->                 }
-> @@ -379,6 +383,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *g=
-stage,
->
->                 set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
->                                 __pgprot(_PAGE_TABLE)));
-> +               kvm_account_pgtable_pages(next_ptep, 1);
->
->                 if (flush)
->                         gstage_tlb_flush(gstage, current_level, addr);
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index dee36dc77c8b..e92d564f9c77 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -802,17 +802,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu=
- *vcpu,
->  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
->  {
->         struct page *pgd_page;
-> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
->
->         if (kvm->arch.pgd !=3D NULL) {
->                 kvm_err("kvm_arch already initialized?\n");
->                 return -EINVAL;
->         }
->
-> -       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
-> -                              get_order(kvm_riscv_gstage_pgd_size));
-> +       pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
->         if (!pgd_page)
->                 return -ENOMEM;
->         kvm->arch.pgd =3D page_to_virt(pgd_page);
-> +       kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
->         kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
->         kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
->         kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
-> @@ -823,8 +824,10 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
->  static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
->  {
->         struct page *page =3D container_of(head, struct page, rcu_head);
-> +       int order =3D get_order(kvm_riscv_gstage_pgd_size);
->
-> -       __free_pages(page, get_order(kvm_riscv_gstage_pgd_size));
-> +       kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
-> +       __free_pages(page, order);
->  }
->
->  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->
-> base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
-> --
-> 2.53.0
->
+        tglx
