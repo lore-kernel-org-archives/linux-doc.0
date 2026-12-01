@@ -1,99 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135558;
-	b=czWHjheUoPZsACKx2NO8uCY9aDhV1nrE6ULmHOX9kZfyB4DO6kkAthkGarnvjN/eFxsB
-	 LHQa/EmtV6dQCPn1EV2vi7QPa+U9PnfJ9gzFJKnSdrPZIiJXns9Du7sEi2npi0Ly1UtQ8
-	 W2xerWSM//XFEryeAxosQFEYDqD0+Cz06zrwDodALxm9+YwsAXsv4pDaDTaCxGLcsg/+R
-	 U3OaJBPqRbkbzjRMXFE3+95E5qdgbVrwoV4UESHuhc8m4i4+pOTs7qLVI2pUllgm0aQxg
-	 4grRjoHvlO80192jvzOXEjURP5uIeyGzLmhuIGITLuTFczzVbOuJipy7XXZAvNf/Itw==
+	t=1796135609;
+	b=Qk5LQYx1EpfuuMzhgUyxc8ppfoj+sCcwQ6CbIVGtmcl1y7dvghjHKkb5HZNHtH5JzKCj
+	 97oz7+xUmsWY2wnXcB3pdR8X2mLZMDid+CcKd8mNzijGRfs87sUaPC+YPYJoTHbtYWNP9
+	 iSry6NIkZSzSm8+by8KkBrSSVo489pMuxx6FVygTikxwTrIznJG2+p6/VYABeDniPp1+u
+	 ydv78ZNpIrHQp+5vQCJKu2HxdpPyqGmHUN3IypU0byHzDfv+YimP6mcTqkTuxk9+4lQ0D
+	 UrOzJ+YviJjkoTgjiCx4XqM7dpDoALxspPWUrq8EHxbIXBrCTqBSSyV3+amAU4kQqxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135558;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
-	b=o7zZexCHpgiu3Jhfm90+iv0NVRxcxDQ+dEHMrPWTjDf/ktVtA2oc2Vn9m1Ywy7CNR/02
-	 ADKk2ayP8OQ8Akm0dIPzNWZRBl3i1l+qc9agw3AvBTY820lHwagMPQKEOSjIi0jP/zlOz
-	 SNfuDXZF7C2W7I6qupFcJyawLmiFUPpEratTooOVA97O7C7Of8KVfqlXT0II7n2ch0MKy
-	 AOQu2Yl9TEQb0a+YhrGGMVjR1kpYgfTnrfGn3//6qKw6gXmO2RleOItJpgaq6WA1mpPbN
-	 I5rchL/qk4K68BdfqmCw/Ey0yd9i+llgX9MKNcXlDZ3JIVOjAQcs/xmu/kLIHaPcc3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
+	b=kNllPEoOMKH/hxSDh4wXVMUgw3z7jgtJNkWJNPeiHEEx2kgkCUo9X+CgT6aJ+RSnc4de
+	 Wy6pEyNL00LsPD9MdqfaZPfdOu1LD/EEidr1b7bYZ4WS3hdcw2gtYuhw66YODiiGOjTFl
+	 F/bWsDrlM4XK+VhyJbYWSw/6E7nG0IYC85xWWfuyBg8lZb+VXm2MmZHnG2KKk9VDuJqvZ
+	 j4S7YLB9FYE6KC1zHU/rgMrQ5qSgcdo/lAA7Fx/Wj45f+CXpDdloBCXru1GadvkXVyqou
+	 4Hf606/yCeniHrXK31ZgWvt3qjStxXGOBo8LT39BYliLmHzpNzkSukILdqC4M6Yk2gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kFl0azkp;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
+	arc=none smtp.remote-ip=57.103.88.221
+Received: from outbound.ci.icloud.com (ci-2002i-snip4-11.eps.apple.com [57.103.88.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6F9606A320
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 14:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6F9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752E0606A325
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752E0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kFl0azkp
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so88200045e9.3
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 06:32:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796135555; x=1796740355; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
-        b=kFl0azkpWHdDt3/BGLLaJuU9S78nMrXSpOY7Y9gg3rTk/PG943O8Rv0ECfvOhleQ4D
-         Z1vbi46Hcl011oB+Pmt1/EKmz6wOJm4u9YVUkSpbF7xtGI4WGMzNFT++dUDKfQEBHQwE
-         39vp8ZX//kZ75cF4+yieitfBpeUVbQGN6TczHVTKWWLmUZIqb70gq/cqTpCHtNDgkbFs
-         G2Mj74q8N2Sd1CAbNocEKwDPQgDkXM0M4Qu8U2x/PcviVPEWUNYBF5eyl0ssxVyBrGYI
-         Odq/WYTDOneDtpa5nwPglV67eBDg/OHk5gIvJd1ehfDD0al52YQmYig+jtj0EXx1NnIg
-         A10Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135555; x=1796740355;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
-        b=ClDOz146AEpOrReMd++P3EurCiECNcSmqMPRic/DvdiSAT48fDNLNujGmcmRqvmKPu
-         1LlAmzqHrdKjPt6U+pImOa7T+jlYQKeSnfOYlw332/6VboexzxGaC240vSVKZvb/fvKw
-         pSWB3c4MmwjUCF1aBKN5Lw6Wv7wFpOC/N3yZe+qoHrPaZjbLlANVWhjkbFx+/5N0vXce
-         CvwBoOwErR7P1wsjUHYfwcF/+GWZAzvtNd3IfzIjcNvMd99+tyldlqsCPX3JDC4rsxTH
-         91Q1y29CwUiWrFbJSB8Y3btMQJrfAG5sDHpm9i/gboppmO2UAsGvGVbl404FTEgmuJ4q
-         hP9A==
-X-Forwarded-Encrypted: i=1; AL+hErHtULBwE2e9ViXc08BWiIjXxyT+2sfh9Nu0hlVgytBQtSf3FqspsOAgiwU7BLg6WwKp9+ytJRXV2sM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4LwCa/G4Cjqb4BDlysA++AbvSdGh/7KUkuJF5xWNDisx+DCWl
-	E5ZaEM/uEQeh7YfoAKLn1wC3UUd9IQBmXtA617xviSL6stUqxMmVriF7+y8rPxJnsnY=
-X-Gm-Gg: AZFdTZcxX+RmmipnIuYFjqzJhtHaOAJe/tTmiArEMggwnkcCCL0pHTkTolxsRoWBGcu
-	Z5UmY/N7xgVvagmKt/IIJhVU1QXNQgrGwKXj0tJTxovBhXOcruTJMtaesm1Pw46iapbI1dMuxOw
-	7uGgjsZWBANV/QRq6ac9TJm0wJDeh/KALN/8QzCjJrirHUgrxvecIsuQP8X/1coCeTuDnXTrBkJ
-	4vaCDg2L7N28RJqVDlzR8u5ciQNgmY1RqXBlbGlEVSYgtTGDLJeTf8NycSos5rYvgxJc45Af9Dg
-	xBDd7wzSYNRWGDWbHKKGhO0Vj36zOgnjvpGk0fItrfIskzOOcKGxnn5rN2oK2gHmytn5kVY6elq
-	z//xmu7S0tJGDf+giywqhKpWI7WCuaZ3raYEIOywIFLsaFVo6pt/OrnMFhYOVfw0p65tXlkJile
-	20SkJmN4lTaQWiaCTz83zakP8f1ZjO13DkI9XQJtq+YVP7ZfEfGB79mXEjmxyhDIt3FUMMcyh5G
-	eIzxL/8qNuNnmfBmT/L/MtYF9DGXxN//f7/Or5qk/ZsWKOaTFA7OB84x+koQP3ItRBlaKIoFfFu
-	b1W5KNLYFxQk/Ss5zCdU8HjOMtuviIMqv7Zw
-X-Received: by 2002:a05:600c:5303:b0:4a2:1655:87db with SMTP id 5b1f17b1804b1-4bb88785d2fmr718370235e9.0.1796135554938;
-        Tue, 01 Dec 2026 06:32:34 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1080146545e9.12.2026.12.01.06.32.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:32:34 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:32:29 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org, linux-coco@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
-	Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, 
-	patches@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 0/4] Start building drivers/attestation
-Message-ID: <aw7YA_dPuqaGKRRS@FV6GYCPJ69>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
+	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
+X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
+	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,44 +54,58 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Mime-Version: 1.0 (1.0)
+Date: Tue, 1 Dec 2026 08:33:14 -0600
+Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
+Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
+Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
+ rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
+ x86@kernel.org
+To: mhiramat@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
+ 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
+ +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
+ z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
+ 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
+ 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
+ Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
+ Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
+X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
+ a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
+ xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
+ u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
+ 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
+ XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
+ DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
+ 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
+ JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
+ DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
+ YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
+ Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
+ jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
+ +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
+ 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
+ dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
+ jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
+ ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
+ XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
+ JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
+ HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
+ QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
+ BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
 
-Tue, Dec 01, 2026 at 01:52:20AM +0100, jgg@nvidia.com wrote:
->Move tsm_report and tsm_mr, along with all their drivers, into
->drivers/attestation. There are no functional changes, but some modules
->are renamed to consistent attestation_* names.
->
->This largely just moves drivers/virt/coco/* stuff to drivers/attestation
->and makes some adjustments to have per-arch subdirectories to hold all the
->stuff. virt/coco was OK when this was only going to be used inside
->confidential VMs, but with the new coming needs for bare metal and host
->support under the same umbrella it isn't a good place to build an entire
->subsystem.
->
->The attestation subsystem is intended to support drivers for all Roots of
->Trust (ROTs), both local to the CPU and on-device ROTs accessed through
->SPDM. A well-known example of a ROT is a Trusted Platform Module, though
->many different specifications for much simpler ROTs now exist.
->
->The existing drivers are all for the ROTs integrated into confidential
->VMs. AMD, Intel and ARM each have an attestation ROT linked to their
->respective implementations.
->
->A following set of drivers, like ARM FIRME, will start to bring in non-TPM
->ROTs on bare metal systems. The kernel SPDM implementation will also live
->here and use the upcoming enhanced uAPI.
->
->Eventually we hope to provide a kernel multiplexer so that in-kernel
->users, like IMA, can access any attestation measurement register instead
->of being hardwired to use only the TPM.
->
->Several reorganization and cleanup passes will be needed after this to
->turn it into a well-formed subsystem.
-
-Looks fine to me overall. Thanks!
-
-set-
-Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Gobierno de M=C3=A9xico AULA=20
+Enviado desde mi iPhone=
