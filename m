@@ -1,115 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090041;
-	b=rZ9mN36icQVlCe1usbb2Dh3Lz2Y1m5w/BkThIAdRVS7pSDTadBG7OJ3x+YWj/KQAnc1n
-	 jpJaYZEaDK+HdD1gcvjXFbMMBzO9v9FX0V9Htk+P/fVG1U18UtYBGyovSyAOqd04nuydE
-	 zdv03SkJzVOMQNWmz5wbw6tznOthpUTIv0qO1eKerYjlWL5EexWFAg7l274z7UIugtGoy
-	 7P4QBf5KlouAdAbNyRHilm/6RccyHqARtfq95uFma9StQ6gRthnR+Xa988U/hZH32oiSA
-	 EdDav37KJxNPohGjbfvI03st0tsNv7pOhLk9/V2jnlQo2OeQJ/BYZavbekfUkrfcB9Q==
+	t=1796091125;
+	b=QTgqkfkZPICqg4ZcEx+gha8Rl0MjVg0sDzB2GPBgflciu0ppzPjlnowxkaMwm6v0X/Bo
+	 YSLbA7oHfv4aPkMhmah87/GHVEsiZ7d0/q+e+++wL6FRhpJ97O0ltoevhzzgCEs2Cwgxd
+	 45c7itdbNcO8KMHs9HgeXuIUQieATX0RkK6tIZiPnQl+9y9IiRa9GJZplYeJFAcbbCZvN
+	 m0G620ss+p2v9tMFkdfhlQf/J6BVgGtnNzLkI4FKDYrzrnatgoHgfW6gs7/yZQ9AMfHKl
+	 oVMn7MoMB3U1dYOxtnlp7cmdEUhCrxi0kkaBg3tUEcv8VBIFwVIK8hbR0w1vIyYk86Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=e5/3ej0z4dgh7xxALiaZAkyLSC8ZiqMHYscFr3Az7TE=;
-	b=mp9QMFu/UI5DeEpgjjyWMeh0Dt8Li1gAVtCjt/J7Ay3qstMc+5HMgBcPNLVZM2cu82il
-	 TG8ideM7uoW8m0DKTnFRWr8zODIH6pTlaYQ51UeLMbTi1vT4/T7BL5w5aP/q4m1MxmmD3
-	 feNKFIH0APQ7Jk1xxXajWVyvC0qcJJH3XhmMxYcSyrWSksFkhEOAVmevz2HOjz3I5mPi8
-	 Y7+7vPfh1byTxth0lK5A0M33k8uBSa9qmuBAJhTmG3Fe8PS4GH2p0UfbppMPPU+cTB+Gm
-	 rE2Mx+aFHCBB3xh6CvVZ7jCCOQBofNi1PG7FL99tVKy/ywhBc8owaKnc6qF6U11I+MQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=PxM/+VLzAQMcz55L9CAGtC1eXBhSpTm/VaC6IFOki40=;
+	b=MFSNOXAX6DsI3C2eBNtsDS7lxG1SfcFZPcwnC+Shdewsmr5MGfRbQXjvPK1L+HW5XvXp
+	 SfAUgMAWxv2lFZ4L5vTyFB66M/2RggyVDSz75FRKJT3QWFYAV/R5K+BH/gHs+wKn2isgN
+	 DJzCZwYfF2bNHHE/bTmV0Fnoz2KC9dHrLcY71frDsa35VbWupyR409Pzp6Fhun7DCXENh
+	 XiWkPJ98/CDqqkLqgApXyfN553Ww7eMAyrtIWjfDPzSrGzl+0HbzbqrtW712QqXJMbmta
+	 FByolPGtFl5NequhP7P67qCDZxvkjG9DXgBJ2FzIrYvn0vmvX/SuxCkOLuynjm1dZeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yMq7HwQ1;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o946EJFN;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB64606A32C
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 01:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB64606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C607606A320
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 02:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C607606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yMq7HwQ1
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b467581b98so104139055e9.0
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 17:54:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o946EJFN
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f02f04a426so86477445ad.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 18:12:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090039; x=1796694839; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e5/3ej0z4dgh7xxALiaZAkyLSC8ZiqMHYscFr3Az7TE=;
-        b=yMq7HwQ198y8iW84H3Yr1K0Ko3m/fyWVomS//fHv2KNmE4F2VsgEOutTZOMXMlH/Lf
-         XEnFYOfBvdNQbUDk436noQ5KxQTm6T5kbvuljOxDt4+Y0UtHRBFsNeMcE0mhbtamOCgX
-         L3iL+e1dIIy5lxehZa0sSDls6r2TA98J63YKzmK8GduO8/VJt58EfLcy0XbhJpbzA7UQ
-         s8ev/lb6DHdiyYx4U75zNR6I2rJwnXzxLdfo04ury+JCStTRE4+zLfTc4i0GprPUtpQw
-         UowB9lUqCCqgm2rAsDYNr6jnlYeKRfz/HW53kNd8q9B3hj8xdJtJSI/5aoX3n5y15JPg
-         vwZA==
+        d=gmail.com; s=20260707; t=1796091124; x=1796695924; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PxM/+VLzAQMcz55L9CAGtC1eXBhSpTm/VaC6IFOki40=;
+        b=o946EJFNkyV6w1yotXkjysRjiXl5uSlZ4W2GUD4l+OLsQI7DD1VApcckxMOHt8nB67
+         ReFFdwV9cYtSReQH25e4l3szt75LnymHlLkfzOEtsNEEuMfKFgOiTakaty4KmoTmdT3z
+         Kz5mfmHHYZs3KPCJr8PsgCVaOXvZR3S/8RkABVXKpbPPdyi+zh8SrbQFh4V5AZlbEHkY
+         oqzQLMO3FLDXG2+qSS9ehiPEaEiBiiJEYan9RsYs3Pfeyoy/cnMdtb3aJKmc9Z7QoRMk
+         ZfvRGbxLbBf6e6CKGvcs9ou8rv/chXPUB0Zrq2RcTGPDI9g2HHRwl/SJcfXMGskOkqdR
+         I1fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090039; x=1796694839;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e5/3ej0z4dgh7xxALiaZAkyLSC8ZiqMHYscFr3Az7TE=;
-        b=N7s1Fmj961BFhOHlaAaz1kl+Ew45712qim46Azp0KPgdmYfa3KDpEDRqsG0kwJWtDn
-         OOWzLnCyRm+uxhG1dZM/YovLbJc2HH0ZImmvffsqQZyzrmt3wKjVO0hP+UgnG4RU6tx1
-         QjlFANAIqYP8v4F7hOEne7caswxTw56X+5gDyKVnQ0gks00YORbHMi84y13NNObYI7Ew
-         3zFgY0C33/Y9PxOGEsMjdOYLhVXr0XZf6PeWGoQCTEnNOJdybNlKObqQg+U4K7JN8Oi6
-         7hzUASJptyFtG98YuJHn5xSoxSYAlyeQsiCn1jjXQ5QrFfGKRKV8dhunXDJcR6NwDTpe
-         JXKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcoAIbbeIV+DMDMoLGIFqs0EP8hWS/YcDbi59l7twaORmX16p1uAIrVTVgLiIolEIdTTudN3rF2Vc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bUWsTBgSVctGovkV2sjv8A5XFeB45TbdglX0Zbox5gZUGQcvF
-	RofMVh0qYHgHAzXfWqDx7KYkP7yPqftrPFd1y+43antriTHpu1ixC6UX
-X-Gm-Gg: AZFdTZdlxQnGI3vLoscT/YKXA2IxBzw4BNJIKjtAT1bnJWc3nN0lecZHlkgbPIWVCyG
-	/LlnEUvPqgKhUqnyqNZmGm5fGJGG9Ng7YUQ13uLx2Vxq623B8/WkDv0QsSZIAju1o8NPEYAnSX9
-	YoXZPvFD6gZzqT76Ypc5wSAhoxHv1kzkcDyLH7a1dyUii9RRP9/kWVQ/EFVAkkMmXuXV/GkbVsq
-	+PJr2GwAyfjadh08hhy4tXUVuY8ZlrxREVpIt3Hx6Z4Sdm03R8Xsp6Fb5QkIvAw7hqPimmTUMNv
-	I9bqOpuhYULvl5ln0mDRBQBK9pa3WxQ9eHXmpWdprR58IZDdcUflsrdVnG/C4Cf+VA+4X0sUQPw
-	dP0DdonTc5PREVAOyAKzyf2EWoSq4toxGlAKAmQG7cOcvxvv421CNcemdKegcvq5zgYDqMGkhe0
-	RdarPDBBVJMoGkdHPAAZ8ePuiG8PgcrFTmIkFTDz66ORv1vMoUEs/Mz4/BhaV4Tl9Ce/pw5C8xD
-	zaiUm4YS/o4wnnWWbcVEJg/XdJvyxJqM0VhhgGWWIHlZu6dNbuJit7Vxz411AXbpKAs6BL1SNvt
-	oBmeLkFVb7JyWrTgZTSVsMosh1Ut3//+72cl2gDK+D+QSSf/3owGZWZZwuk=
-X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ecac with SMTP id 5b1f17b1804b1-4bbc483eeb0mr96063055e9.3.1796090039143;
-        Mon, 30 Nov 2026 17:53:59 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.57
+        d=1e100.net; s=20260707; t=1796091124; x=1796695924;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PxM/+VLzAQMcz55L9CAGtC1eXBhSpTm/VaC6IFOki40=;
+        b=TYhPhGTfazUGGnPbdlQBjdLWDQdN2KglWOcwSELzTwZfrcsr4eTzV8mmynP/2PiezY
+         YK1nL246LBRxauOVTUVvozJYvt6GQWVHnSq92ocU8Lk7YUKSqOeKuz3agoBRMLwNdmPy
+         HyPM+bDeBeC7MuzdOEE0sWPdWUt7fSk1tV7GeQNbEHMLRMEZ9J0NElEGHDJy3LPZ0DU7
+         MS/gJSPpuDa+Y69JGKs28siJYT1S6iOrGj+4w0E4zVMNjvk4gHxTm9ePhsmqUXzo3IDE
+         2Mgdm9OOXPfdWmZEMxOf3jEwew3dXMtj2uSpK+TfN41z/fIYwU96KmY30kVxhny9m31j
+         zafA==
+X-Forwarded-Encrypted: i=1; AL+hErHgjUuSw+wMQLesFzdwG4tVH9KzNJXVu26n6SxjDRaWyuU/rf/ulk8zs2sGcUR3g42QDJTNe9dB4RU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ywRu2z+r06HY+Smy1HWxysaZe8clJn/TRTQJHVDXEvQRkAVkW
+	Pncg5PG1uRA/jIta3TmB8eF6Pnv/HLDDRUMvnPIUKD+QFDaFc+2mZJ+z
+X-Gm-Gg: AZFdTZcoG7PZfT8Zh8LGI4icl+TQL3gFkbisLdeOdn2zK+wM0uE2Bo3IN2lhCtw69vM
+	vcS0Kzi4xtNVHn+htk8OQL9TVSJLufHtJhY+3xEQUiODFKOd805vuVcPWgoi8GmV/+NRkh+ohar
+	2UBUppdfvr90Q9wcEaDx9oXQKpUAiayMthb5Cy1OyVpdLXcNtKxxFY1w4tR9+sGYUQ5+efGnSqH
+	hNFbvf1if2I4cj2Gk2lwt060PGqeoEa4+g90NLHeSj1cyAUYXXVq6mwryiVloCW+qSPZ41VShXc
+	wheb30RMP9yDs4K0w4kwRCaK02jeYkww2Z14D35iiExgj8QXe/cSQ1P5ZOQJch2lM3oBCcrYzoK
+	CmR0QopuSv/1fcHJVHVhSCyDUAuYRekkmsrsAcV8Vg6Cxb7VM1dR68YUXHxKIjHsdQ/LYFzz9nq
+	9UPl76D8+EmNVc/z0rM15/uoehkxZnvIf2YJWKkVlhooZ1r/DAlToNwoIA9Ebpy1pTk7e5Tq2Ao
+	UhtW8/m8CqGQCYtkl1Z2XBQGGRT+k9b85DkLWIo+DEVjTD8q7IckU/5cK84CBh/v/jg8r+A6+7Y
+	zMW0c1Qa+EAKSYlDc3jTV8EnYnaJWFnwhh0hX5rt/6+1A3++Rs70i0H6FmeElymQ0Q==
+X-Received: by 2002:a17:902:d60f:b0:2e2:c283:354f with SMTP id d9443c01a7336-2f0b9123089mr229446445ad.28.1796091124298;
+        Mon, 30 Nov 2026 18:12:04 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0bc695f31sm116891195ad.49.2026.11.30.18.11.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:58 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	linux-doc@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	linux-efi@vger.kernel.org
-Subject: [RFC PATCH v2 43/43] arm64: Enable boot-time page size selection
-Date: Tue,  1 Dec 2026 01:52:15 +0000
-Message-ID: <20261201015240.1017259-44-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+        Mon, 30 Nov 2026 18:12:03 -0800 (PST)
+Date: Tue, 1 Dec 2026 10:11:52 +0800
+From: Vernon Yang <vernon2gm@gmail.com>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
+	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
+	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
+	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+	damon@lists.linux.dev, linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>, 
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v6 07/18] mm/mglru: frequency guided workingset promotion
+ (MGLRU-FG)
+Message-ID: <9f9954e6-bc95-4320-bead-316423d9bbd6@gmail.com>
+References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
+ <20261124-mglru-fg-v6-7-8ffea39934a6@tencent.com>
+ <04b1403e-8c34-4045-a75f-6c40df113af3@gmail.com>
+ <CAMgjq7AML1LeAm84P6dSA1Gd+2GxDObQf6h9_W-c9HnxVVXgaA@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,664 +122,277 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMgjq7AML1LeAm84P6dSA1Gd+2GxDObQf6h9_W-c9HnxVVXgaA@mail.gmail.com>
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+On Mon, Nov 30, 2026 at 11:55:28PM +0800, Kairui Song wrote:
+> On Mon, Nov 30, 2026 at 10:43 PM Vernon Yang <vernon2gm@gmail.com> wrote:
+> >
+> > On Tue, Nov 24, 2026 at 02:52:59AM +0800, Kairui Song via B4 Relay wrote:
+> > > From: Kairui Song <kasong@tencent.com>
+> > >
+> > > [...]
+> > >
+> > > diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> > > index 4e85bb520f76..27ba7fa6ddd6 100644
+> > > --- a/include/linux/mmzone.h
+> > > +++ b/include/linux/mmzone.h
+> > > @@ -453,57 +453,103 @@ enum lruvec_flags {
+> > >  #define MAX_NR_GENS          4U
+> > >
+> > >  /*
+> > > - * Each generation is divided into multiple tiers. A folio accessed N times
+> > > - * through file descriptors is in tier order_base_2(N). A folio in the first
+> > > - * tier (N=0,1) is marked by PG_referenced unless it was faulted in through page
+> > > - * tables or read ahead. A folio in the last tier (MAX_NR_TIERS-1) is marked by
+> > > - * PG_workingset. A folio in any other tier (1<N<5) between the first and last
+> > > - * is marked by additional bits of LRU_REFS_WIDTH in folio->flags.
+> > > + * Each generation is divided into multiple tiers. A folio's referenced
+> > > + * count maps to a tier as shown below (with one extra refs bit):
+> > >   *
+> > > - * In contrast to moving across generations which requires the LRU lock, moving
+> > > - * across tiers only involves atomic operations on folio->flags and therefore
+> > > - * has a negligible cost in the buffered access path. In the eviction path,
+> > > - * comparisons of refaulted/(evicted+protected) from the first tier and the rest
+> > > - * infer whether folios accessed multiple times through file descriptors are
+> > > - * statistically hot and thus worth protecting.
+> > > + * MGLRU (frequency guidance)
+> > > + *  Refs  Tier  |- Refs: observed accesses, capped on promotion.
+> > > + *   0      0   |- Mostly cold pages, readahead, etc. [1]
+> > > + *   1      0   |= LRU_REFS_REFERENCED: Used at least once. [2]
+> > > + * -WORKINGSET-+|- Workingset floor, unless explicitly reset. [3]
+> > > + *   2      1<-+|= LRU_REFS_WORKINGSET: Classical workingset, accessed twice, protected. [4]
+> > > + *   3      2   |- LRU_REFS_PROTECTED: Protected workingset, promoted pages capped at here. [5]
+> > > + *   4      2   |
+> > > + *   5      3   |- The tier here is MAX_NR_TIERS - 1
+> > > + *   6      3   |
+> > > + *   7      3   |= LRU_REFS_MAX: Promotion candidate. [6]
+> > > + * -PROMOTION->-/
+> > >   *
+> >
+> > Excellent design! Unifying the scattered PG_referenced and PG_workingset
+> > bits. Thank you very much for your hard work.
+>
+> Thank you for the review and comment!
+>
+> > >
+> > > [...]
+> > >
+> > > +/**
+> > > + * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote it.
+> > > + * @folio: The folio being accessed.
+> > > + * @flags: The type of ref: FD access, or mapped access optionally with
+> > > + * executable access.
+> > > + *
+> > > + * Used by both cache access (flags == 0) and page table access (flags ==
+> > > + * LRU_REF_MAPPED, optionally with LRU_REF_EXEC).
+> > > + * Context: The caller must keep the folio alive by a reference or the page
+> > > + * table lock of a mapped folio.
+> > > + */
+> > > +void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> > > +{
+> > > +     int max_gen;
+> > > +     int type, refs, old_gen, gen;
+> > > +     unsigned long new_flags, old_flags, max_seq;
+> > > +     struct lru_gen_folio *lrugen;
+> > > +     struct lruvec *lruvec = NULL;
+> > > +
+> > > +     type = folio_is_file_lru(folio);
+> > > +     old_flags = READ_ONCE(*folio_flags(folio, 0));
+> > > +     do {
+> > > +             new_flags = old_flags;
+> > > +             old_gen = lru_get_gen_flags(old_flags);
+> > > +             refs = lru_get_refs_flags(old_flags) + 1;
+> > > +             gen = old_gen;
+> > > +             if (old_gen < 0)
+> > > +                     goto out;
+> > > +             /*
+> > > +              * Lock the lruvec if the folio is on-list. We are already
+> > > +              * doing lazy promotion so in theory we don't need this,
+> > > +              * but for now, concurrent aging would still corrupt the
+> > > +              * size counters.  This is a temporary limitation and
+> > > +              * will be lifted very soon, so the lock here is not a
+> > > +              * performance concern.
+> > > +              */
+> > > +             if (!lruvec) {
+> > > +                     lruvec = lruvec_live_lock_irq(folio_lruvec(folio));
+> > > +                     lrugen = &lruvec->lrugen;
+> > >               }
+> > > +             max_seq = READ_ONCE(lrugen->max_seq);
+> > > +             max_gen = lru_gen_from_seq(max_seq);
+> > > +             if (old_gen == max_gen)
+> > > +                     goto out;
+> > >
+> > > -             folio_set_lru_refs(folio, 1);
+> > > -             return false;
+> > > -     }
+> > > +             if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
+> > > +                     /* Promote second page table access or executable */
+> > > +                     if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
+> > > +                             gen = max_gen;
+> > > +                     /* First access only defers eviction of an old generation */
+> > > +                     else if (lru_gen_is_old(lruvec, type, old_gen))
+> > > +                             gen = (old_gen + 1) % MAX_NR_GENS;
+> > > +                     refs = min(refs, LRU_REFS_PROTECTED);
+> > > +             } else if (refs > LRU_REFS_MAX) {
+> > > +                     /* LRU refs counting overflow, bump the gen */
+> > > +                     gen = (old_gen + 1) % MAX_NR_GENS;
+> > > +                     refs = LRU_REFS_PROTECTED;
+> > > +             } else if (lru_gen_is_old(lruvec, type, old_gen) &&
+> > > +                        lru_refs_is_workingset(refs)) {
+> > > +                     /* Defer eviction of just accessed workingset */
+> > > +                     gen = (old_gen + 1) % MAX_NR_GENS;
+> > > +                     refs = min(refs, LRU_REFS_PROTECTED);
+> > > +             }
+> > > +out:
+> > > +             refs = min(refs, LRU_REFS_MAX);
+> > > +             lru_set_refs_flags(&new_flags, refs);
+> > > +             if (gen != old_gen)
+> > > +                     lru_set_gen_flags(&new_flags, gen);
+> > > +             if (new_flags == old_flags)
+> > > +                     break;
+> > > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> > >
+> > > -     /* Promote on second access */
+> > > -     if (folio_lru_refs(folio) > 1) {
+> > > -             folio_set_workingset(folio);
+> > > -             folio_set_lru_refs(folio, 0);
+> > > -     } else {
+> > > -             folio_mark_accessed(folio);
+> > > -     }
+> > > -     return true;
+> > > +     if (gen != old_gen)
+> > > +             lru_gen_update_size(lruvec, folio, old_gen, gen);
+> > > +     if (lruvec)
+> > > +             lruvec_unlock_irq(lruvec);
+> > > +}
+> > > +
+> > > +/**
+> > > + * folio_inc_lru_refs_walk - Update the folio's LRU refs and lazily promote it.
+> > > + * @folio: The folio.
+> > > + * @lruvec: The lruvec the folio belongs to.
+> > > + * @vma_flags: The flags of the VMA being walked.
+> > > + * @new_gen: The gen the folio is moved to; may be unchanged.
+> > > + * @type: Returns the folio's type: file or anon.
+> > > + *
+> > > + * Similar to folio_inc_lru_refs(), but for the page table walker and the
+> > > + * look-around. The LRU size accounting is batched by the caller for
+> > > + * better performance.
+> > > + *
+> > > + * Return: The old generation the folio belongs to if the folio is still
+> > > + * on the LRU and not in the newest generation, or -1 otherwise. -1 means
+> > > + * the folio should not be promoted and @new_gen is not set.
+> > > + */
+> > > +static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+> > > +                                const vma_flags_t *vma_flags,
+> > > +                                int *new_gen, int *type)
+> > > +{
+> > > +     unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> > > +     int refs, gen, max_gen, ret;
+> > > +     unsigned long max_seq;
+> > > +
+> > > +     do {
+> > > +             max_seq = READ_ONCE(lruvec->lrugen.max_seq);
+> > > +             max_gen = lru_gen_from_seq(max_seq);
+> > > +             gen = lru_get_gen_flags(old_flags);
+> > > +             refs = lru_get_refs_flags(old_flags) + 1;
+> > > +             *type = folio_flags_is_file_lru(&old_flags);
+> > > +             new_flags = old_flags;
+> > > +
+> > > +             if (gen >= 0 && gen != max_gen) {
+> > > +                     ret = gen;
+> > > +                     /* Promote second page table access or executable */
+> > > +                     if (lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags))
+> > > +                             *new_gen = max_gen;
+> > > +                     /* First access only defers eviction of an old generation */
+> > > +                     else if (lru_gen_is_old(lruvec, *type, gen))
+> > > +                             *new_gen = (gen + 1) % MAX_NR_GENS;
+> > > +                     else
+> > > +                             *new_gen = gen;
+> > > +                     lru_set_gen_flags(&new_flags, *new_gen);
+> >
+> > I see that when folio_inc_lru_refs() sets gen, it checks
+> > `if (gen != old_gen)`, a similar check may be needed here as well.
+> >
+> > > +                     lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+> >
+> > The old refs may also already be equal to LRU_REFS_PROTECTED, do we need
+> > to check that as well?
+> >
+> > But I also looked at the implementation code for
+> > lru_set_gen_flags()/lru_set_refs_flags(), which are simple clear/set
+> > operations, so I'm wondering whether the check is really necessary?
+>
+> I tend not to bloat the code too much for too trivial optimizations..,
+> aging produces new gen, so a next aging is very likely to have to
+> promote privous folios IMO :-)
+>
 
-Introduce a new Kconfig, ARM64_BOOT_TIME_PAGE_SIZE, which can be
-selected instead of a fixed page size. When selected, the page size (4K,
-16K or 64K) is chosen at boot with the arm64.pagesize= command line
-option, falling back to ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT and then to
-the largest size the CPU supports.
+Yes, that's my thinking too. Trivial optimizations are not necessary and
+instead make the code more complex.
 
-PAGE_SHIFT, PxD_SHIFT and the associated macros resolve to the ptg_*
-variables, which are set by ptg_init() in early_map_kernel() before the
-kernel is mapped. PTRS_PER_PMD, PTRS_PER_PUD and PTRS_PER_P4D, and
-pgtable_l3/l4/l5_enabled(), are derived from ptg_pgtable_levels, and
-folded levels are handled at run time. The variables are also exported
-to the EL2 code via kvm_nvhe_sym() and to the position-independent code
-via PI_EXPORT_SYM(). Because they are needed by modules, export them
-with EXPORT_SYMBOL(), following powerpc and using the non-GPL variant.
+In folio_inc_lru_refs() sets gen, removing checks `if (gen != old_gen)`
+that as well would be better. It avoids someone else later being
+confused like I was.
 
-Limitations: only 48-bit VA is supported for now, since more work is
-required for LPA2. MMAP_RND_BITS, SECTION_SIZE_BITS and
-ARCH_FORCE_MAX_ORDER are configured for the worst case (64K pages); they
-could be made boot-time values later. The image header reports an
-unspecified page size, and the EFI stub no longer checks for 16K or 64K
-support. Add documentation for the new option and the header flag.
+> >
+> > > +             } else {
+> > > +                     ret = -1;
+> > > +                     lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_MAX));
+> > > +             }
+> > > +             if (new_flags == old_flags)
+> > > +                     break;
+> > > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> > > +
+> > > +     return ret;
+> > > +}
+> > > +
+> > > +/**
+> > > + * folio_inc_lru_refs_isolated - Update the folio's LRU refs
+> > > + * @folio: The folio.
+> > > + * @vma_flags: The flags of all the VMAs that referenced the folio.
+> > > + *
+> > > + * Similar to folio_inc_lru_refs(), but the folio is isolated.  Only used
+> > > + * on mapped folios upon the final eviction RMAP walk. Since the folio is
+> > > + * isolated, folio promotion needs to be done by the caller.
+> > > + *
+> > > + * Return: true if the caller should activate the folio, false to put it
+> > > + * back in an older gen and wait for a second chance.
+> > > + */
+> > > +static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
+> > > +{
+> > > +     unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> > > +     unsigned int refs;
+> > > +
+> > > +     do {
+> > > +             new_flags = old_flags;
+> > > +             refs = lru_get_refs_flags(old_flags) + 1;
+> > > +             lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+> >
+> > When the old refs already be equal to LRU_REFS_PROTECTED, the following
+> > checks may also be needed.
+> >
+> >                 if (new_flags == old_flags)
+> >                         break;
+>
+> Same here I'm not sure if this is likely, folio_inc_lru_refs may hit
+> folio in newest gen with max refs frequently, while here we are
+> evicting cold folios.
+>
+> >
+> > > +     } while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+>
+> But I think we really need to have a variant of try_cmpxchg later, to
+> skip the barrier when the old equals the new, speculatively.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 38c7974ea05c55b9583b12510f903a3c64968869)
----
- .../admin-guide/kernel-parameters.txt         | 11 ++++
- Documentation/arch/arm64/booting.rst          |  4 +-
- Documentation/arch/arm64/memory.rst           | 21 ++++++++
- arch/arm64/Kconfig                            | 54 +++++++++++++++++--
- arch/arm64/include/asm/kvm_hyp.h              | 11 ++++
- arch/arm64/include/asm/pgtable-geometry.h     | 22 +++++++-
- arch/arm64/include/asm/pgtable-hwdef.h        |  9 ++--
- arch/arm64/include/asm/pgtable.h              | 10 +++-
- arch/arm64/include/asm/sparsemem.h            |  4 ++
- arch/arm64/kernel/image-vars.h                | 11 ++++
- arch/arm64/kernel/image.h                     |  4 ++
- arch/arm64/kernel/pi/map_kernel.c             | 45 ++++++++++++++++
- arch/arm64/kvm/arm.c                          | 10 ++++
- arch/arm64/kvm/hyp/nvhe/Makefile              |  1 +
- arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c    | 16 ++++++
- arch/arm64/mm/Makefile                        |  1 +
- arch/arm64/mm/pgd.c                           | 10 ++--
- arch/arm64/mm/pgtable-geometry.c              | 32 +++++++++++
- drivers/firmware/efi/libstub/arm64.c          |  3 +-
- 19 files changed, 262 insertions(+), 17 deletions(-)
- create mode 100644 arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c
- create mode 100644 arch/arm64/mm/pgtable-geometry.c
+Looks good to me. Thanks!
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..fce8dbfad329 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -589,6 +589,17 @@ Kernel parameters
- 	arm64.nowfxt    [ARM64] Unconditionally disable Wait For Event with
- 			Timeout and Wait For Interrupt with Timeout support
- 
-+	arm64.pagesize=	[ARM64] Select the page size (translation granule)
-+			of a kernel built with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE.
-+			Format: { 4k | 16k | 64k }
-+			If the option is absent, invalid, or names a size that
-+			the CPU does not support, the size configured by
-+			CONFIG_ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT is used,
-+			or the largest size the CPU supports if it does not
-+			support that either. Ignored by kernels built for a
-+			fixed page size. See
-+			Documentation/arch/arm64/memory.rst
-+
- 	ataflop=	[HW,M68k]
- 
- 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
-diff --git a/Documentation/arch/arm64/booting.rst b/Documentation/arch/arm64/booting.rst
-index dae5ff9fae26..2fe72b58b088 100644
---- a/Documentation/arch/arm64/booting.rst
-+++ b/Documentation/arch/arm64/booting.rst
-@@ -113,7 +113,9 @@ Header notes:
-   Bit 0		Kernel endianness.  1 if BE, 0 if LE.
-   Bit 1-2	Kernel Page size.
- 
--			* 0 - Unspecified.
-+			* 0 - Unspecified (always the case for images built
-+			  with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE, see
-+			  Documentation/arch/arm64/memory.rst).
- 			* 1 - 4K
- 			* 2 - 16K
- 			* 3 - 64K
-diff --git a/Documentation/arch/arm64/memory.rst b/Documentation/arch/arm64/memory.rst
-index 678fbb418c3a..8207096bc7e7 100644
---- a/Documentation/arch/arm64/memory.rst
-+++ b/Documentation/arch/arm64/memory.rst
-@@ -33,6 +33,27 @@ ARM64_SPECTRE_V3A is enabled for particular CPUs.
- When using KVM with the Virtualization Host Extensions, no additional
- mappings are created, since the host kernel runs directly in EL2.
- 
-+Boot-time page size selection
-+-----------------------------
-+An image built with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE supports all of the 4KB,
-+16KB and 64KB page sizes and chooses one at boot with the ``arm64.pagesize=``
-+kernel command line option (``4k``, ``16k`` or ``64k``). Kernels built with a
-+fixed page size are unaffected. Such an image reports "Unspecified" in the page
-+size field of the Image header flags, so a boot loader must not rely on it, and
-+it is limited to 48-bit virtual and physical addresses.
-+
-+The selected granule must be implemented by the CPU (ID_AA64MMFR0_EL1.TGRAN4,
-+TGRAN16 and TGRAN64). The kernel checks this itself, and when entered with the
-+MMU on (for example from the EFI stub) it switches to the selected granule
-+early in boot, so firmware does not need to use the same one. If the option is
-+absent, invalid, or names a granule the CPU lacks, the kernel falls back to
-+CONFIG_ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT, and then to the largest granule the
-+CPU supports. The CPU is parked if it implements none of them.
-+
-+State that depends on the page size, such as swap, hibernation images and
-+kexec handover data, can only be reused by a kernel running with the same
-+page size.
-+
- 52-bit VA support in the kernel
- -------------------------------
- If the ARMv8.2-LVA optional feature is present, and we are running
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..36dab5543e75 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -110,6 +110,7 @@ config ARM64
- 	select BUILDTIME_TABLE_SORT
- 	select CLONE_BACKWARDS
- 	select COMMON_CLK
-+	select CONSTRUCTORS if ARM64_BOOT_TIME_PAGE_SIZE
- 	select CPU_PM if (SUSPEND || CPU_IDLE)
- 	select CPUMASK_OFFSTACK if NR_CPUS > 256
- 	select DCACHE_WORD_ACCESS
-@@ -280,12 +281,14 @@ config MMU
- 
- config ARM64_CONT_PTE_SHIFT
- 	int
-+	depends on !ARM64_BOOT_TIME_PAGE_SIZE
- 	default 5 if PAGE_SIZE_64KB
- 	default 7 if PAGE_SIZE_16KB
- 	default 4
- 
- config ARM64_CONT_PMD_SHIFT
- 	int
-+	depends on !ARM64_BOOT_TIME_PAGE_SIZE
- 	default 5 if PAGE_SIZE_64KB
- 	default 5 if PAGE_SIZE_16KB
- 	default 4
-@@ -302,10 +305,10 @@ config ARCH_MMAP_RND_BITS_MAX
- 	default 24 if ARM64_VA_BITS=39
- 	default 27 if ARM64_VA_BITS=42
- 	default 30 if ARM64_VA_BITS=47
--	default 29 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52) && ARM64_64K_PAGES
-+	default 29 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52) && PAGE_SIZE_64KB
- 	default 31 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52) && ARM64_16K_PAGES
- 	default 33 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52)
--	default 14 if ARM64_64K_PAGES
-+	default 14 if PAGE_SIZE_64KB
- 	default 16 if ARM64_16K_PAGES
- 	default 18
- 
-@@ -318,7 +321,7 @@ config ARCH_MMAP_RND_BITS
- 	default 28 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52)
- 
- config ARCH_MMAP_RND_COMPAT_BITS_MIN
--	default 7 if ARM64_64K_PAGES
-+	default 7 if PAGE_SIZE_64KB
- 	default 9 if ARM64_16K_PAGES
- 	default 11
- 
-@@ -366,6 +369,7 @@ config FIX_EARLYCON_MEM
- 
- config PGTABLE_LEVELS
- 	int
-+	default 4 if ARM64_BOOT_TIME_PAGE_SIZE # Advertise max supported levels
- 	default 2 if ARM64_16K_PAGES && ARM64_VA_BITS_36
- 	default 2 if ARM64_64K_PAGES && ARM64_VA_BITS_42
- 	default 3 if ARM64_64K_PAGES && (ARM64_VA_BITS_48 || ARM64_VA_BITS_52)
-@@ -1598,8 +1602,46 @@ config ARM64_64K_PAGES
- 	  look-up. AArch32 emulation requires applications compiled
- 	  with 64K aligned segments.
- 
-+config ARM64_BOOT_TIME_PAGE_SIZE
-+	bool "Boot-time selection"
-+	select ARCH_RUNTIME_PMD_FOLD
-+	select HAVE_PAGE_SIZE_64KB # Advertise largest page size to core
-+	help
-+	  Select desired page size (4KB, 16KB or 64KB) at boot-time via the
-+	  kernel command line option "arm64.pagesize=4k", "arm64.pagesize=16k"
-+	  or "arm64.pagesize=64k".
-+
-+	  Limitations: only 48-bit virtual and physical addresses are
-+	  supported (no LPA/LPA2), and ARCH_WANT_HUGE_PMD_SHARE and
-+	  ARCH_WANTS_THP_SWAP are not enabled.
-+
- endchoice
- 
-+choice
-+	prompt "Default page size for boot-time selection"
-+	depends on ARM64_BOOT_TIME_PAGE_SIZE
-+	default ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_4K
-+	help
-+	  Page size to use when "arm64.pagesize=" is not given. If the CPU
-+	  does not support it, the largest page size it supports is used.
-+
-+config ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_4K
-+	bool "4KB"
-+
-+config ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_16K
-+	bool "16KB"
-+
-+config ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_64K
-+	bool "64KB"
-+
-+endchoice
-+
-+config ARM64_BOOT_TIME_PAGE_SHIFT_DEFAULT
-+	int
-+	default 16 if ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_64K
-+	default 14 if ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT_16K
-+	default 12
-+
- choice
- 	prompt "Virtual address space size"
- 	default ARM64_VA_BITS_52
-@@ -1629,6 +1671,7 @@ config ARM64_VA_BITS_48
- 
- config ARM64_VA_BITS_52
- 	bool "52-bit"
-+	depends on !ARM64_BOOT_TIME_PAGE_SIZE
- 	help
- 	  Enable 52-bit virtual addressing for userspace when explicitly
- 	  requested via a hint to mmap(). The kernel will also use 52-bit
-@@ -1828,9 +1871,10 @@ config XEN
- # 4K  |       27          |      12      |       15             |         10              |
- # 16K |       27          |      14      |       13             |         11              |
- # 64K |       29          |      16      |       13             |         13              |
-+# BOOT|       29          |    16 (max)  |       13             |         13              |
- config ARCH_FORCE_MAX_ORDER
- 	int
--	default "13" if ARM64_64K_PAGES
-+	default "13" if PAGE_SIZE_64KB
- 	default "11" if ARM64_16K_PAGES
- 	default "10"
- 	help
-@@ -1889,7 +1933,7 @@ config ARM64_TAGGED_ADDR_ABI
- 
- menuconfig COMPAT
- 	bool "Kernel support for 32-bit EL0"
--	depends on ARM64_4K_PAGES || EXPERT
-+	depends on ARM64_4K_PAGES || ARM64_BOOT_TIME_PAGE_SIZE || EXPERT
- 	select HAVE_UID16
- 	select OLD_SIGSUSPEND3
- 	select COMPAT_OLD_SIGACTION
-diff --git a/arch/arm64/include/asm/kvm_hyp.h b/arch/arm64/include/asm/kvm_hyp.h
-index b0e42be3d9ee..1394dc2de129 100644
---- a/arch/arm64/include/asm/kvm_hyp.h
-+++ b/arch/arm64/include/asm/kvm_hyp.h
-@@ -161,4 +161,15 @@ extern unsigned int kvm_nvhe_sym(kvm_host_sve_max_vl);
- extern unsigned long kvm_nvhe_sym(hyp_nr_cpus);
- extern unsigned int kvm_nvhe_sym(hyp_gicv3_nr_lr);
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+extern int kvm_nvhe_sym(ptg_page_shift);
-+extern int kvm_nvhe_sym(ptg_pmd_shift);
-+extern int kvm_nvhe_sym(ptg_pud_shift);
-+extern int kvm_nvhe_sym(ptg_p4d_shift);
-+extern int kvm_nvhe_sym(ptg_pgdir_shift);
-+extern int kvm_nvhe_sym(ptg_cont_pte_shift);
-+extern int kvm_nvhe_sym(ptg_cont_pmd_shift);
-+extern int kvm_nvhe_sym(ptg_pgtable_levels);
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
-+
- #endif /* __ARM64_KVM_HYP_H__ */
-diff --git a/arch/arm64/include/asm/pgtable-geometry.h b/arch/arm64/include/asm/pgtable-geometry.h
-index 62fe125909c0..18a8c8d499ec 100644
---- a/arch/arm64/include/asm/pgtable-geometry.h
-+++ b/arch/arm64/include/asm/pgtable-geometry.h
-@@ -6,16 +6,33 @@
- #define ARM64_PAGE_SHIFT_16K	14
- #define ARM64_PAGE_SHIFT_64K	16
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+#define PAGE_SHIFT_MIN		ARM64_PAGE_SHIFT_4K
-+#define PAGE_SHIFT_MAX		ARM64_PAGE_SHIFT_64K
-+#else /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
- #define PAGE_SHIFT_MIN		CONFIG_PAGE_SHIFT
-+#define PAGE_SHIFT_MAX		CONFIG_PAGE_SHIFT
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
-+
- #define PAGE_SIZE_MIN		(_AC(1, UL) << PAGE_SHIFT_MIN)
- #define PAGE_MASK_MIN		(~(PAGE_SIZE_MIN-1))
--
--#define PAGE_SHIFT_MAX		CONFIG_PAGE_SHIFT
- #define PAGE_SIZE_MAX		(_AC(1, UL) << PAGE_SHIFT_MAX)
- #define PAGE_MASK_MAX		(~(PAGE_SIZE_MAX-1))
- 
- #include <asm-generic/pgtable-geometry.h>
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+#ifndef __ASSEMBLY__
-+extern int ptg_page_shift;
-+extern int ptg_pmd_shift;
-+extern int ptg_pud_shift;
-+extern int ptg_p4d_shift;
-+extern int ptg_pgdir_shift;
-+extern int ptg_cont_pte_shift;
-+extern int ptg_cont_pmd_shift;
-+extern int ptg_pgtable_levels;
-+#endif /* __ASSEMBLY__ */
-+#else /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
- #define ptg_page_shift		CONFIG_PAGE_SHIFT
- #define ptg_pmd_shift		ARM64_HW_PGTABLE_LEVEL_SHIFT(2)
- #define ptg_pud_shift		ARM64_HW_PGTABLE_LEVEL_SHIFT(1)
-@@ -24,5 +41,6 @@
- #define ptg_cont_pte_shift	(CONFIG_ARM64_CONT_PTE_SHIFT + PAGE_SHIFT)
- #define ptg_cont_pmd_shift	(CONFIG_ARM64_CONT_PMD_SHIFT + PMD_SHIFT)
- #define ptg_pgtable_levels	CONFIG_PGTABLE_LEVELS
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
- 
- #endif /* ASM_PGTABLE_GEOMETRY_H */
-diff --git a/arch/arm64/include/asm/pgtable-hwdef.h b/arch/arm64/include/asm/pgtable-hwdef.h
-index 02373c4ea474..21e9c8e76651 100644
---- a/arch/arm64/include/asm/pgtable-hwdef.h
-+++ b/arch/arm64/include/asm/pgtable-hwdef.h
-@@ -61,7 +61,8 @@
- #define PMD_SHIFT		ptg_pmd_shift
- #define PMD_SIZE		(_AC(1, UL) << PMD_SHIFT)
- #define PMD_MASK		(~(PMD_SIZE-1))
--#define PTRS_PER_PMD		(1 << PTDESC_TABLE_SHIFT)
-+#define PTRS_PER_PMD		(ptg_pgtable_levels > 2 ? \
-+				 (1 << PTDESC_TABLE_SHIFT) : 1)
- #define MAX_PTRS_PER_PMD	(1 << (PAGE_SHIFT_MAX - PTDESC_ORDER))
- #endif
- 
-@@ -72,7 +73,8 @@
- #define PUD_SHIFT		ptg_pud_shift
- #define PUD_SIZE		(_AC(1, UL) << PUD_SHIFT)
- #define PUD_MASK		(~(PUD_SIZE-1))
--#define PTRS_PER_PUD		(1 << PTDESC_TABLE_SHIFT)
-+#define PTRS_PER_PUD		(ptg_pgtable_levels > 3 ? \
-+				 (1 << PTDESC_TABLE_SHIFT) : 1)
- #define MAX_PTRS_PER_PUD	(1 << (PAGE_SHIFT_MAX - PTDESC_ORDER))
- #endif
- 
-@@ -80,7 +82,8 @@
- #define P4D_SHIFT		ptg_p4d_shift
- #define P4D_SIZE		(_AC(1, UL) << P4D_SHIFT)
- #define P4D_MASK		(~(P4D_SIZE-1))
--#define PTRS_PER_P4D		(1 << PTDESC_TABLE_SHIFT)
-+#define PTRS_PER_P4D		(ptg_pgtable_levels > 4 ? \
-+				 (1 << PTDESC_TABLE_SHIFT) : 1)
- #define MAX_PTRS_PER_P4D	(1 << (PAGE_SHIFT_MAX - PTDESC_ORDER))
- #endif
- 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 7cdff90a3b7e..7fd4e6356297 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -822,7 +822,7 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
- 
- static __always_inline bool pgtable_l3_enabled(void)
- {
--	return true;
-+	return ptg_pgtable_levels > 2;
- }
- 
- static inline bool mm_pmd_folded(const struct mm_struct *mm)
-@@ -955,6 +955,8 @@ static inline bool pgtable_l3_enabled(void) { return false; }
- 
- static __always_inline bool pgtable_l4_enabled(void)
- {
-+	if (IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE))
-+		return ptg_pgtable_levels > 3;
- 	if (CONFIG_PGTABLE_LEVELS > 4 || !IS_ENABLED(CONFIG_ARM64_LPA2))
- 		return true;
- 	if (!alternative_has_cap_likely(ARM64_ALWAYS_BOOT))
-@@ -1003,6 +1005,8 @@ static inline pud_t *p4d_to_folded_pud(p4d_t *p4dp, unsigned long addr)
- 	/* Ensure that 'p4dp' indexes a page table according to 'addr' */
- 	VM_BUG_ON(((addr >> P4D_SHIFT) ^ ((u64)p4dp >> 3)) % PTRS_PER_P4D);
- 
-+	if (IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE))
-+		return (pud_t *)p4dp;
- 	return (pud_t *)PTR_ALIGN_DOWN(p4dp, PAGE_SIZE) + pud_index(addr);
- }
- 
-@@ -1082,6 +1086,8 @@ static inline bool pgtable_l4_enabled(void) { return false; }
- 
- static __always_inline bool pgtable_l5_enabled(void)
- {
-+	if (IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE))
-+		return ptg_pgtable_levels > 4;
- 	if (!alternative_has_cap_likely(ARM64_ALWAYS_BOOT))
- 		return vabits_actual == VA_BITS;
- 	return alternative_has_cap_unlikely(ARM64_HAS_VA52);
-@@ -1128,6 +1134,8 @@ static inline p4d_t *pgd_to_folded_p4d(pgd_t *pgdp, unsigned long addr)
- 	/* Ensure that 'pgdp' indexes a page table according to 'addr' */
- 	VM_BUG_ON(((addr >> PGDIR_SHIFT) ^ ((u64)pgdp >> 3)) % PTRS_PER_PGD);
- 
-+	if (IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE))
-+		return (p4d_t *)pgdp;
- 	return (p4d_t *)PTR_ALIGN_DOWN(pgdp, PAGE_SIZE) + p4d_index(addr);
- }
- 
-diff --git a/arch/arm64/include/asm/sparsemem.h b/arch/arm64/include/asm/sparsemem.h
-index 4148f2440831..1e196360ae70 100644
---- a/arch/arm64/include/asm/sparsemem.h
-+++ b/arch/arm64/include/asm/sparsemem.h
-@@ -20,6 +20,10 @@
-  * entries could not be created for vmemmap mappings.
-  * 16K follows 4K for simplicity.
-  */
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+#define SECTION_SIZE_BITS	29
-+#else
- #define SECTION_SIZE_BITS	(PAGE_SIZE == SZ_64K ? 29 : 27)
-+#endif
- 
- #endif
-diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
-index 9c9215847d26..1774f75d0cb7 100644
---- a/arch/arm64/kernel/image-vars.h
-+++ b/arch/arm64/kernel/image-vars.h
-@@ -46,6 +46,17 @@ PROVIDE(__pi___memcpy			= __pi_memcpy);
- PROVIDE(__pi___memmove			= __pi_memmove);
- PROVIDE(__pi___memset			= __pi_memset);
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+PI_EXPORT_SYM(ptg_page_shift);
-+PI_EXPORT_SYM(ptg_pmd_shift);
-+PI_EXPORT_SYM(ptg_pud_shift);
-+PI_EXPORT_SYM(ptg_p4d_shift);
-+PI_EXPORT_SYM(ptg_pgdir_shift);
-+PI_EXPORT_SYM(ptg_cont_pte_shift);
-+PI_EXPORT_SYM(ptg_cont_pmd_shift);
-+PI_EXPORT_SYM(ptg_pgtable_levels);
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
-+
- PI_EXPORT_SYM(id_aa64isar1_override);
- PI_EXPORT_SYM(id_aa64isar2_override);
- PI_EXPORT_SYM(id_aa64mmfr0_override);
-diff --git a/arch/arm64/kernel/image.h b/arch/arm64/kernel/image.h
-index 5c10ca773363..0cfa5bc5e90f 100644
---- a/arch/arm64/kernel/image.h
-+++ b/arch/arm64/kernel/image.h
-@@ -33,7 +33,11 @@
- 
- #define __HEAD_FLAG_BE		ARM64_IMAGE_FLAG_LE
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+#define __HEAD_FLAG_PAGE_SIZE	0
-+#else
- #define __HEAD_FLAG_PAGE_SIZE	((PAGE_SHIFT - 10) / 2)
-+#endif
- 
- #define __HEAD_FLAG_PHYS_BASE	1
- 
-diff --git a/arch/arm64/kernel/pi/map_kernel.c b/arch/arm64/kernel/pi/map_kernel.c
-index 16f12fa8c890..a74a17fbd0bd 100644
---- a/arch/arm64/kernel/pi/map_kernel.c
-+++ b/arch/arm64/kernel/pi/map_kernel.c
-@@ -260,6 +260,49 @@ static bool __init ng_mappings_allowed(void)
- 	return true;
- }
- 
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+static void __init ptg_init(int page_shift)
-+{
-+	ptg_pgtable_levels =
-+		__ARM64_HW_PGTABLE_LEVELS(page_shift, CONFIG_ARM64_VA_BITS);
-+
-+	ptg_pgdir_shift = __ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift,
-+				4 - ptg_pgtable_levels);
-+
-+	ptg_p4d_shift = ptg_pgtable_levels >= 5 ?
-+				__ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift, 0) :
-+				ptg_pgdir_shift;
-+
-+	ptg_pud_shift = ptg_pgtable_levels >= 4 ?
-+				__ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift, 1) :
-+				ptg_pgdir_shift;
-+
-+	ptg_pmd_shift = ptg_pgtable_levels >= 3 ?
-+				__ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift, 2) :
-+				ptg_pgdir_shift;
-+
-+	ptg_page_shift = page_shift;
-+
-+	switch (page_shift) {
-+	case ARM64_PAGE_SHIFT_64K:
-+		ptg_cont_pte_shift = ptg_page_shift + 5;
-+		ptg_cont_pmd_shift = ptg_pmd_shift + 5;
-+		break;
-+	case ARM64_PAGE_SHIFT_16K:
-+		ptg_cont_pte_shift = ptg_page_shift + 7;
-+		ptg_cont_pmd_shift = ptg_pmd_shift + 5;
-+		break;
-+	default: /* ARM64_PAGE_SHIFT_4K */
-+		ptg_cont_pte_shift = ptg_page_shift + 4;
-+		ptg_cont_pmd_shift = ptg_pmd_shift + 4;
-+	}
-+}
-+#else /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
-+static inline void ptg_init(int page_shift)
-+{
-+}
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
-+
- asmlinkage void __init early_map_kernel(u64 boot_status, phys_addr_t fdt)
- {
- 	static char const chosen_str[] __initconst = "/chosen";
-@@ -291,6 +334,8 @@ asmlinkage void __init early_map_kernel(u64 boot_status, phys_addr_t fdt)
- 	if (!page_shift)
- 		page_shift = early_page_shift;
- 
-+	ptg_init(page_shift);
-+
- 	if (va_bits > 48) {
- 		u64 page_size = early_page_size(page_shift);
- 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index a148e80d0aef..37ccceda65ea 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -2847,6 +2847,16 @@ static void kvm_hyp_init_symbols(void)
- 	kvm_nvhe_sym(id_aa64smfr0_el1_sys_val) = read_sanitised_ftr_reg(SYS_ID_AA64SMFR0_EL1);
- 	kvm_nvhe_sym(__icache_flags) = __icache_flags;
- 	kvm_nvhe_sym(kvm_arm_vmid_bits) = kvm_arm_vmid_bits;
-+#ifdef CONFIG_ARM64_BOOT_TIME_PAGE_SIZE
-+	kvm_nvhe_sym(ptg_page_shift) = ptg_page_shift;
-+	kvm_nvhe_sym(ptg_pmd_shift) = ptg_pmd_shift;
-+	kvm_nvhe_sym(ptg_pud_shift) = ptg_pud_shift;
-+	kvm_nvhe_sym(ptg_p4d_shift) = ptg_p4d_shift;
-+	kvm_nvhe_sym(ptg_pgdir_shift) = ptg_pgdir_shift;
-+	kvm_nvhe_sym(ptg_cont_pte_shift) = ptg_cont_pte_shift;
-+	kvm_nvhe_sym(ptg_cont_pmd_shift) = ptg_cont_pmd_shift;
-+	kvm_nvhe_sym(ptg_pgtable_levels) = ptg_pgtable_levels;
-+#endif /* CONFIG_ARM64_BOOT_TIME_PAGE_SIZE */
- 
- 	kvm_nvhe_sym(spectre_v2_state) = arm64_get_spectre_v2_state();
- 	kvm_nvhe_sym(spectre_v4_state) = arm64_get_spectre_v4_state();
-diff --git a/arch/arm64/kvm/hyp/nvhe/Makefile b/arch/arm64/kvm/hyp/nvhe/Makefile
-index 56a7e2c05f73..af36e8ef2006 100644
---- a/arch/arm64/kvm/hyp/nvhe/Makefile
-+++ b/arch/arm64/kvm/hyp/nvhe/Makefile
-@@ -28,6 +28,7 @@ hyp-obj-y := timer-sr.o sysreg-sr.o debug-sr.o switch.o tlb.o hyp-init.o host.o
- hyp-obj-y += ../vgic-v3-sr.o ../aarch32.o ../vgic-v2-cpuif-proxy.o ../entry.o \
- 	 ../hyp-entry.o ../exception.o ../pgtable.o ../vgic-v5-sr.o
- hyp-obj-y += ../../../kernel/smccc-call.o
-+hyp-obj-$(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE) += pgtable-geometry.o
- hyp-obj-$(CONFIG_LIST_HARDENED) += list_debug.o
- hyp-obj-$(CONFIG_NVHE_EL2_TRACING) += clock.o trace.o events.o
- hyp-obj-y += $(lib-objs)
-diff --git a/arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c b/arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c
-new file mode 100644
-index 000000000000..17f807450a31
---- /dev/null
-+++ b/arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2024 ARM Ltd.
-+ */
-+
-+#include <linux/cache.h>
-+#include <asm/pgtable-geometry.h>
-+
-+int ptg_page_shift __ro_after_init;
-+int ptg_pmd_shift __ro_after_init;
-+int ptg_pud_shift __ro_after_init;
-+int ptg_p4d_shift __ro_after_init;
-+int ptg_pgdir_shift __ro_after_init;
-+int ptg_cont_pte_shift __ro_after_init;
-+int ptg_cont_pmd_shift __ro_after_init;
-+int ptg_pgtable_levels __ro_after_init;
-diff --git a/arch/arm64/mm/Makefile b/arch/arm64/mm/Makefile
-index c26489cf96cd..160ef2da4629 100644
---- a/arch/arm64/mm/Makefile
-+++ b/arch/arm64/mm/Makefile
-@@ -3,6 +3,7 @@ obj-y				:= dma-mapping.o extable.o fault.o init.o \
- 				   cache.o copypage.o flush.o \
- 				   ioremap.o mmap.o pgd.o mem_encrypt.o mmu.o \
- 				   context.o proc.o pageattr.o fixmap.o
-+obj-$(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE) += pgtable-geometry.o
- obj-$(CONFIG_ARM64_CONTPTE)	+= contpte.o
- obj-$(CONFIG_HUGETLB_PAGE)	+= hugetlbpage.o
- obj-$(CONFIG_PTDUMP)		+= ptdump.o
-diff --git a/arch/arm64/mm/pgd.c b/arch/arm64/mm/pgd.c
-index 5d40ce1eab3f..072e1b821b2a 100644
---- a/arch/arm64/mm/pgd.c
-+++ b/arch/arm64/mm/pgd.c
-@@ -21,10 +21,12 @@ static bool pgdir_is_page_size(void)
- {
- 	if (PGD_SIZE == PAGE_SIZE)
- 		return true;
--	if (CONFIG_PGTABLE_LEVELS == 4)
--		return !pgtable_l4_enabled();
--	if (CONFIG_PGTABLE_LEVELS == 5)
--		return !pgtable_l5_enabled();
-+	if (!IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE)) {
-+		if (CONFIG_PGTABLE_LEVELS == 4)
-+			return !pgtable_l4_enabled();
-+		if (CONFIG_PGTABLE_LEVELS == 5)
-+			return !pgtable_l5_enabled();
-+	}
- 	return false;
- }
- 
-diff --git a/arch/arm64/mm/pgtable-geometry.c b/arch/arm64/mm/pgtable-geometry.c
-new file mode 100644
-index 000000000000..645b722ced55
---- /dev/null
-+++ b/arch/arm64/mm/pgtable-geometry.c
-@@ -0,0 +1,32 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2024 ARM Ltd.
-+ */
-+
-+#include <linux/cache.h>
-+#include <asm/pgtable-geometry.h>
-+
-+/*
-+ * TODO: These should be __ro_after_init, but we need to write to them from the
-+ * pi code where they are mapped in the early page table as read-only.
-+ * __ro_after_init doesn't become writable until later when the swapper pgtable
-+ * is fully set up. We should update the early page table to map __ro_after_init
-+ * as read-write.
-+ */
-+
-+int ptg_page_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_page_shift);
-+int ptg_pmd_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_pmd_shift);
-+int ptg_pud_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_pud_shift);
-+int ptg_p4d_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_p4d_shift);
-+int ptg_pgdir_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_pgdir_shift);
-+int ptg_cont_pte_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_cont_pte_shift);
-+int ptg_cont_pmd_shift __read_mostly;
-+EXPORT_SYMBOL(ptg_cont_pmd_shift);
-+int ptg_pgtable_levels __read_mostly;
-+EXPORT_SYMBOL(ptg_pgtable_levels);
-diff --git a/drivers/firmware/efi/libstub/arm64.c b/drivers/firmware/efi/libstub/arm64.c
-index d35c6dd76601..b50674fcf40d 100644
---- a/drivers/firmware/efi/libstub/arm64.c
-+++ b/drivers/firmware/efi/libstub/arm64.c
-@@ -68,7 +68,8 @@ efi_status_t check_platform_features(void)
- 		efi_novamap = true;
- 
- 	/* UEFI mandates support for 4 KB granularity, no need to check */
--	if (IS_ENABLED(CONFIG_ARM64_4K_PAGES))
-+	if (IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
-+	    IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE))
- 		return EFI_SUCCESS;
- 
- 	tg = (read_cpuid(ID_AA64MMFR0_EL1) >> ID_AA64MMFR0_EL1_TGRAN_SHIFT) & 0xf;
+>
+> Anyway, really thank you for the careful review!
+>
+
+--
+Cheers,
+Vernon
