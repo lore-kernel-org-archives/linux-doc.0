@@ -1,51 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135609;
-	b=Qk5LQYx1EpfuuMzhgUyxc8ppfoj+sCcwQ6CbIVGtmcl1y7dvghjHKkb5HZNHtH5JzKCj
-	 97oz7+xUmsWY2wnXcB3pdR8X2mLZMDid+CcKd8mNzijGRfs87sUaPC+YPYJoTHbtYWNP9
-	 iSry6NIkZSzSm8+by8KkBrSSVo489pMuxx6FVygTikxwTrIznJG2+p6/VYABeDniPp1+u
-	 ydv78ZNpIrHQp+5vQCJKu2HxdpPyqGmHUN3IypU0byHzDfv+YimP6mcTqkTuxk9+4lQ0D
-	 UrOzJ+YviJjkoTgjiCx4XqM7dpDoALxspPWUrq8EHxbIXBrCTqBSSyV3+amAU4kQqxw==
+	t=1796136673;
+	b=Y4VCDq0UroQ86TYnpuHi0HqgjpDmAvBWbihI7v22qjyu/W8FyciaNirO+3Hh+rbdIOBU
+	 0N4ET9NuBFBKkW+OT7TAx+qzNlyPWhL9mZO/jFYbBKZtBKX+YXXjDrWh5WUMxhWVWQoOp
+	 q4CGsVCeUdbngNG3Cw0mK6gd8dAkXTAPmgWBls/YlTdHm48vywf/MDfTwP6LYiI6Ph/5q
+	 xn3Idqz0bfNLbyQOcFwg+YbbhqkHx+6FSwuiN8flJWquvUgQ7go7rulTs83Rx7oiy2C1n
+	 hMQhWsze3zBHUad+XOqAjFm5CcnfJnQmx13bz/HJVrQJuTlZekusgopy9apwrOmf6cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
-	b=kNllPEoOMKH/hxSDh4wXVMUgw3z7jgtJNkWJNPeiHEEx2kgkCUo9X+CgT6aJ+RSnc4de
-	 Wy6pEyNL00LsPD9MdqfaZPfdOu1LD/EEidr1b7bYZ4WS3hdcw2gtYuhw66YODiiGOjTFl
-	 F/bWsDrlM4XK+VhyJbYWSw/6E7nG0IYC85xWWfuyBg8lZb+VXm2MmZHnG2KKk9VDuJqvZ
-	 j4S7YLB9FYE6KC1zHU/rgMrQ5qSgcdo/lAA7Fx/Wj45f+CXpDdloBCXru1GadvkXVyqou
-	 4Hf606/yCeniHrXK31ZgWvt3qjStxXGOBo8LT39BYliLmHzpNzkSukILdqC4M6Yk2gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136673;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=zmdvQh4MrFw0UQw5lxLPNhf/43qipfrYEWapPh28zJY=;
+	b=KI7zeHCP4Tj3KfIXPDB43BPhjS2CEZJx7xiIHIDqSWQE6ZP2BCtmAYt4KoXwn0Ax90O7
+	 rhTQDiQErE+w3/dbP9GIMHIYUlxRKE4tHHSqf3O9lQDvtaDM7jLSUEiApMsFXBsepNJSf
+	 PhRrRHxMjOHZvbmjnsASe5qIJ0dLLk14fZqL/WxfYxSTMkG/b4wMCumZWdEHt3+aK0R1w
+	 9bNuJ44JV39VaRoWz2uHqOPxz9CVsM5tG6nFELYEAHbDXtRR8WshyEg3fqc83SZeOIzBx
+	 U8b1mnZaXOEqLfbyVtURf8PhRLPmULfbabi/oMm/AMRFCEDjCUIHDiuhicjk+UVtVjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
-	arc=none smtp.remote-ip=57.103.88.221
-Received: from outbound.ci.icloud.com (ci-2002i-snip4-11.eps.apple.com [57.103.88.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZsNh9m1m;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752E0606A325
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752E0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EB5606A31A;
+	Tue,  1 Dec 2026 14:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80EB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
-	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
-X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
-	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: fiizemanperez02@icloud.com
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZsNh9m1m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796136672; x=1827672672;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=zmdvQh4MrFw0UQw5lxLPNhf/43qipfrYEWapPh28zJY=;
+  b=ZsNh9m1mSdkcKCi4FIfY7DCyjR4d9+buKi7LwvE5HgM5YjaFQIIQ6cQa
+   aWN0ytFeonoofwgTRC1EhPt8qtq0B3v23UKDyQ/IufFkicxc6l/OmdlmQ
+   QlLE8r5xvnNkZm6HGtjkXZd22t0hhiZVe+HO1T5sPzKDXUtKDqhj6rS6P
+   nufhGXOsL7DtkUqDzeosrnnGnaSCZMXG8HnvFSKZRiu3DaSiNzWjGipBx
+   MOUphE3oWje48DED4nI1HLPNtbyevYKq+xQ+AKP47vZHirUk6+ASGmoTL
+   ThvjgcGtZKfHPZ0xY4qwce5eyV2Sbb8xsvzxaru5pmVoKgbnvdcey+IG7
+   g==;
+X-CSE-ConnectionGUID: VEwnWGaVQ9C5IFawkxZNxw==
+X-CSE-MsgGUID: TXBmxIZRTRuPwbUxbVAkvw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022665"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5022665"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:11 -0800
+X-CSE-ConnectionGUID: X4tjxTJ2R2KzX5KX+9JsTA==
+X-CSE-MsgGUID: hECC2HqBTcmKwXeBNvQtdw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4710637"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:07 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org, 
+ TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
+ Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261125221758.2535044-1-takano32@gmail.com>
+References: <20261125221758.2535044-1-takano32@gmail.com>
+Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
+ describes twice
+Message-Id: <179613666138.15932.15969604689082412217.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:51:01 +0200
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -54,58 +85,41 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Tue, 1 Dec 2026 08:33:14 -0600
-Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
-Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
-Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
- rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
- x86@kernel.org
-To: mhiramat@kernel.org
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
- 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
- +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
- z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
- 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
- 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
- Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
- Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
-X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
- a=QEXdDO2ut3YA:10
-X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
- xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
- u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
- 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
- XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
- DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
- 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
- JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
- DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
- YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
- Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
- jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
- +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
- 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
- dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
- jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
- ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
- XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
- JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
- HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
- QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
- BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Gobierno de M=C3=A9xico AULA=20
-Enviado desde mi iPhone=
+On Wed, 25 Nov 2026 22:17:55 +0000, TAKANO Mitsuhiro wrote:
+
+> check_issues() compares a symbol across files, but it skips the case
+> where one file describes the same symbol twice: the loop returns as
+> soon as the symbol has one file.  The ABI parser keys every entry on
+> its own, so a repeated symbol on one file is visible as two entries
+> that point at the same file.  Compare at that level.
+> 
+> Doing so surfaces two entries that claim the same ABI:
+> 
+> [...]
+
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
+
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[1/3] docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
+      commit: deb5935bf1d96df6f48ad94496255299b7fd3564
+[2/3] docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
+      (no commit info)
+[3/3] docs: python: abi_parser: Detect a symbol repeated on one file
+      (no commit info)
+
+--
+ i.
+
