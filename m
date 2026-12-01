@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142026;
-	b=UH3STEMByfhtgocicJm1ygp/eA2rJbLj1b4f26fjYYKCsuOIBxh5d+SPJ6Ba5HVLbkhK
-	 qRzRNsy8KiNaKfMtQsAOQ+vEuXjZL917MmxEDHqsMX/yzaMAf78KSIZNHxgK3kkOl3Izu
-	 qvh4IcpWe+wyBftI0n6iaaBhpKBpGuy1ttHN8pkIDIpkob5bY8m2Ws79yMa4yorbZmhQ5
-	 KvLZzsvHilULikquyXY7vB+X2wP7DQnww/TJ6o6ZyC2wWdQfpwNTvNsZrJMxXzZwdX+NY
-	 KOfCRfk1+VnBuGt7YjIHqNQNJBqWML2rodmjh9Haty8yaWYpObXPOSodMNFB9XdtYjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142026;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=;
-	b=vWOqf+kohQ6Q65+jthSZAEFGvjsr2qkFBunYzCWWygObnOY4d9zSubbo7Dthmpf8BKWx
-	 OCK/bmGs118s/TLtNkymM2Tvzzba5zmurf6K8Hqqfl5bV98Hf9hkYD5KEdrxImg9k9A1D
-	 wVX79RMVmDne8TEgzNmnz1ehW8sbndijidXKgWIGR15o9FSAuSFh1gTTvEZKsh7yaF1ws
-	 D0x6UD1aIS4CxGEVBLW8IustSydU8gLgclR5BKX/JDPpoEQk2O2WC58SoPftVjuJBTf2S
-	 E6D9M7q4Ymxe/0Tkjl64Z4jEk6Rw6SWY3VSxKRBfcQ4rXh5MBXPtsz7+MNK3tckmbZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796142651;
+	b=Zn+KXssagC8Sta1RyWZ5Pnr0l91ffMxws/psw8eChVvyzfkGXFRObDzNTfren1+VKfRp
+	 mD/f2pWtritpXfPVIlP10BklpxlYqtBSbgWrC1WzoOojdh8V0hRxckDNEvhW54k3vF+yd
+	 Sl2nbUp+rhU1tUHn/UUt4sIcydEYHL0TkqYRxxPkEMseluQauT4XdnzAQQErotXAGyzt2
+	 G1W21olzE6AQ5qSG9hjzixa+uLBmvKbAacai9XIXyO7D/R6YHypZMaqFlIk93ZIGfsOeE
+	 N7PeOuUfeoZlH/ZaeeqElbFf43e/mT53qy8fn2K1PmZF0Gz/PjaEkneyfYR+k+imyeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142651;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FZBcVZ7fg/1GpWwjKg/vwbwEx/mtiTSzf9b0uBCI37k=;
+	b=btEgLeaV9q32ux2G3g2PeqMsT0nVC6cAmovXHStHBGNuiC5Z1mMplEki/sINuzu6tdjc
+	 8yfOWv0B1wxRGUCBnssbC67zRGXsD9icaGWMAlwm8SZaZnbI5TiyfP+Pqb56pm3NjQuf/
+	 IOGQ8TCTTeBpHZroKr1kJ6ieROQYmBKgpRWcBexKz6s3rHjjft0wLBfycwtDm83tzPw67
+	 Odz7G1+DWmCBsjnihAtEMcUMS93M3oNQafL0498eiqTDIg1FLDTSWMrc+Ru3deRxYsX5f
+	 BxaFZENjX5wpuFqRPgv/0dzWFw70W0kbgGdq8tpRpKuQnqYJ8SxT0bXERS22rdTyOfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DNsEKpXw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.8
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012008.outbound.protection.outlook.com [52.101.43.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7849D606ABCC;
-	Tue,  1 Dec 2026 16:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7849D606ABCC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F645606A320;
+	Tue,  1 Dec 2026 16:30:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F645606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQaN-00Bjj5-J0; Tue, 01 Dec 2026 17:20:07 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=; b=wjDs2XKXcUit3dOCGccp1945Rr
-	Qwu2L59r+PmZ9GGqAHYbjfabQ94zajQMj3Blnpxn5QtEEayZZWd2IA8OcJUIJl4YAczGO3o1S1/G4
-	EPv8z6fYE6nkTodXDn1rlmWzZTq5mFAU27DX8NoGZxCOQW2dmMVB2CmsPuI3fo0bZiBa0Tbbmrpua
-	qShEGfc5D+wCRAcKvOhduqBef7UGd6GIQRlMW4lt3vOpqlWe+BvG/avVGgnUfpKkWxjBQdfwQHbXy
-	Ij33ZkxzDMoS7W93PQ29ZktfMdSIs3+IRfTcHb6wYjRpDdTZvWVNL8z/hKiztE6oopBSZMxvaMAp/
-	GUAmVU4w==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQa0-00069G-L5; Tue, 01 Dec 2026 17:19:44 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xYQZo-00DPam-SA;
-	Tue, 01 Dec 2026 17:19:33 +0100
-Message-ID: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
-Date: Tue, 1 Dec 2026 17:19:31 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DNsEKpXw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xYJo6hMb4znhH/zmiJ/k1jcslCm4WgwAtL++LMdXCd5liCU/n4nDIXSmeWr3UBJqmJuFFWlERSvK451vHpQnaDgnfzySG08b2BpPtGjB8oaCxFW0QanWdvzjYhyZL/KR+g6ouELkqY/NJJGtjm/l6q7tEB46mvrBD9FyaKpBqsjCYDyl6zHkRi1XSd3rL7a0Vz/3D4RyKv/KmtTveKgNSbg0V+kxlHIM0NJIk2wW6/584D4S6RTFf2szvT8sLchDYdbCqN/pztdi2fE8oZ9Hq2SLR+gwYAoZFVq7Vzb1IwVdvQ6T/O/w4P0/Z/+CB076OnmmR7RAb0LBFrhbvqiZVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FZBcVZ7fg/1GpWwjKg/vwbwEx/mtiTSzf9b0uBCI37k=;
+ b=pdbHgYCjClwyZfmK6R8/z1btBBLEOAxxmdXBoJn+FGlI78Hdx83Bky0CyDmeIg2SYEA0WUfbjBTqSbQXoYKUamTBSU2WaybysLgDjB8AUr7sPNMIO9k2F9ArOiVdo3LuM9H9ig0pSa037QgG19FkOylFBFVt1agfBLbdUmn+sdWlH3MOtxgImHQg9rDhAtc2jP9Uv+CPQI1uWzhluWL6QZ8JWJlB5B0xd6DpGF5jwo4K6AQMGfzexlhh64ZU4hGo0UYETUIl/V6OfJaSGs4QAiMHeUDky0Tdurc5PhH7/gS/uY9RKbr2CRpq+Y1sNHKUu7OP17O9woy9OAOGvaC62w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FZBcVZ7fg/1GpWwjKg/vwbwEx/mtiTSzf9b0uBCI37k=;
+ b=DNsEKpXwtfJ9XObN9H0/WORB1ii4OLUA9uYbGQGzZRmjEf0rJ2cZyLPBQLNYWewZpivu4s7vH0Zeh54i+Ew+aSQMNwOLMBuMBIav02xP/suQ6CQEC1/gp4OuszS6Q98U8jUHtNLQOSpn7d9LxSdCFPnj4AtFupHVExLBWjEI+TDlpuNQyFGjbaCFAcYLx9qQR2jLvLLcPQsaE7+lohoY1A6SWs+9HSXuUtx4UzayaAlEtJsrElMlO87/ZCUZ0vZJH47u4fIm5oqerndkzCDJCkjfzaixbmqS8dsLT+XO2iZt2ML9z0rXfD5Yl4l7nJBsaWIY7cZIq5V1vz3VxYTQ8g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS7PR12MB6239.namprd12.prod.outlook.com
+ (2603:10b6:8:95::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 16:30:40 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 16:30:40 +0000
+Date: Tue, 1 Dec 2026 12:30:39 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Dave Jiang <dave.jiang@intel.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
+ mr driver
+Message-ID: <20261201163039.GG114472@nvidia.com>
+References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
+X-ClientProxiedBy: YT4PR01CA0109.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d7::29) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,115 +110,99 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS7PR12MB6239:EE_
+X-MS-Office365-Filtering-Correlation-Id: a5ed8879-dfeb-4b75-0950-08df4fc87021
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|6133799003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|11063799006|5023799004|4143699003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Y9aE58Vb3rOAhp8Tp5seKZc4Fj5+uqHx7pfzXRoIZR9SVvJSi0MKUQXitAhLzhzTpTrBSkcCiqWtQv5R17TmI8WG1auD7fL6qs9DMoMlpmvL7F9f7XZBoPPRI5BwFhzbpDySH9NJN54B/I3uHUdkDu78fmH0Pf5Cc6ko3LfpSGA4S9TBTZ4lSN0eVTY0mW+T46qY/KXmJ5hzZVRZaP1vpi0mwQj5DO8i7t6Lz3xunP+zM+KNrIg8sxQ5R7TouBLbOVBT5Pmt9iLAhaEkBC2IbLkFlTKZ1fGMj87C0X58YefJ0045r7fJ23pk4e7tOGbTLuA6KwrPIz+mx7icr5HTTImdUFNEiSW4izOd4Cln/2edrlEEqBUM83j5L3n5o3iUB+WNTZpP5/j6ItBCEXOx/ZbGYobt0IqpHkN2NtveETqIY6J6yaA4XePV+Xsw7XwsN+p7wzfQ6pCNWhtkMzKkg3zu8H4yiPqFZWMVTizELaURLBj6SCTItfFQqeuOwl5IUDY/wphLmx0l0ussG/Hemeoo4JDlmTvGUQR/7UzndlRNUj5QJpPHXm5pYQlXpafTOMHn3yoeRRpgc25AsDBvftyetfLy4T9/j9qdHjd8oiGD5KM6y5UuA++zPVvuukglfNWcmj7h2xRwm1sWaITUEpgATunQPSVi+0yYeHILYHA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(6133799003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(11063799006)(5023799004)(4143699003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hVkd3N8JaQIN+UmJVevNCTKYVFoiCOW0JwvXbizkuPhYblzKiSfuIO/u4q7W?=
+ =?us-ascii?Q?GG4/eTPVNGpuEIONfFFoTfL92RdJA1Eg67t4/58xKi/q0SVT2R320rRREtlN?=
+ =?us-ascii?Q?wG38afpGnOT3XnliqhRp0xLoS7/Xt+2LshdCRqWlzjtSfxZqVpz447LurtbA?=
+ =?us-ascii?Q?4o6k6+PH5sYfu8+RZA0CrIb47eAs5shkGlz/4uwlFIRWQDq1QSEDdYPRMcsh?=
+ =?us-ascii?Q?czX51KiUrRyiR2xw+Sbt7ZT9msh+QFRh+GwGqUZaDRPwdBJEQAedRpbnJh20?=
+ =?us-ascii?Q?qyHYfPbh5ve3zHMUJWx5q5kKwLg3BNSfYo4+Fjtf93hCf2o3Hk69Kw7IXKlW?=
+ =?us-ascii?Q?q1t+NBJa2zQVWPt4OAbLLW6nmapnyWkNgG5KRr8jdBKzZOJU4sxZ3PN0eza7?=
+ =?us-ascii?Q?j4lUVCTP4RAuXQQazqvewgVVtgAUok/LcVaEuXuUTI2lq0k22iOZ2624Wo3I?=
+ =?us-ascii?Q?mntDQGMJypSsfCAAAJOviIZeMhbB5R+9XHWp3Sfmoq0MkguuTQaBVZfJqbrR?=
+ =?us-ascii?Q?7MZJ6QX6xf89zW5kxLVEdo6s1iK0NYFUzglO9APgnRCnY1cGTbi1UWWayUvX?=
+ =?us-ascii?Q?y0Nb3Y9p8WUjg/nEuFAjkbqY4u8KrslmIOnJAKNMNGf+Xu0eHzVXbIkAC98V?=
+ =?us-ascii?Q?DY9aUnM8avh9zFsgli+ygfBdOrT8YKBjmpRBzf7A/LzABb3jEmGLirOKr0Zo?=
+ =?us-ascii?Q?OW+OQ4uRGgdZq3YfCBkTMJPzdcUtoLDXNeUzB0eZPC7xG+4F0J3JK2gFCqJi?=
+ =?us-ascii?Q?/IJrpNBGpEo1fZhcKhk1cMNFtju9GvabgPdmg+LVxnphrLocvcBRU6girVyj?=
+ =?us-ascii?Q?0vp2A9QAXroA+JIPyCOHNx17IOSVXeTJh7htRjYKwbRUWJgWIriQxZDRwmOg?=
+ =?us-ascii?Q?TRQ7CZScbWuGw2yHwrsmpWw3U6T9qpp88VcecrEjgq6uaaZHzR5cgQii5Ktc?=
+ =?us-ascii?Q?G4tini68XyLhxu/MjuLj+Os3uEDHYsU7huvHRaxLqgYfW8jpXO9giPP8+rea?=
+ =?us-ascii?Q?qg3fMWLEynlmAHfmFk3Q/i/UtVxLsQZKmvCuFCSYBtxK7Gpiq44tskJvZ16p?=
+ =?us-ascii?Q?XuFrZvGx1zK0r/WGn3lwQjtizCRe0uywg1er8lXwVi9qJ0q3vwuvTb5Vcm3o?=
+ =?us-ascii?Q?Vg5sZ/0y0pJuBeXbIWK/InigkCvcqsTGXIF7bvNLYp/Yf9xPQs2LdDp57oat?=
+ =?us-ascii?Q?AKgH5Ud3SR4DYNJ3oBm3MRgAf0Y+MOAPpLCtftbmROzazpSvKqNOt+7Pa/wY?=
+ =?us-ascii?Q?whnZKYloN+lQYWIpmhgyw6Ks5JMYmxoy43OEmVMgtuslWnQSeiMleMu5u8TI?=
+ =?us-ascii?Q?XurEjDMMOg0q8432UDvXquC7+M8tho5U6d/kmtO7SXCb7UtkBCdGCYxXcBcJ?=
+ =?us-ascii?Q?StofGKbRJaSKzijkUhZ8IvMwdZ2H8IQlL8Il04U2wXQnXw9vsf9zFi3QIihg?=
+ =?us-ascii?Q?MfpRODp/GQBSYNSVhNfswh0y7mXdlb5McBuJDx6r5f4Ulp1k1vlRvz//1lCw?=
+ =?us-ascii?Q?mHtMmkjPIoVcnUqF0APb1X9ABtxtdVDdskhbSZqSAl/qc84kVyJNE++u88JZ?=
+ =?us-ascii?Q?jATCenyhpwqaT95s85QEXIPzo5RJdCI6+rLOIkrbfE/90WvR+JOgNK977Rkj?=
+ =?us-ascii?Q?c29kvzcMb/OW+SZnbTZ+6et7rGqvqdZCQqFPM0tLhn4WFXqBqPyQwORi6SsP?=
+ =?us-ascii?Q?DO1sVEzDWYdsPhip9mp5WGmJfne91W0FbvCXwm1phS/TiASL?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a5ed8879-dfeb-4b75-0950-08df4fc87021
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:30:40.4215
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eXWkWy/WfShew/AwOhcOVqGCoyQXztPdycNXz5bMp6bLMLwgTxNOIDoDf6IgqIHM
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6239
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
-> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> + * device does (see virtio_vsock_reset_sock()).
-> + */
-> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> +{
-> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> +		return;
-> +
-> +	sk->sk_state = TCP_CLOSE;
-> +	sk->sk_err = ECONNRESET;
-> +	sk_error_report(sk);
-> +}
+On Tue, Dec 01, 2026 at 09:19:47AM -0700, Dave Jiang wrote:
+> > +# SPDX-License-Identifier: GPL-2.0-only
+> > +config ATTESTATION_INTEL_TDX_GUEST
+> > +	tristate "Intel TDX Guest Attestation Driver"
+> > +	depends on INTEL_TDX_GUEST
+> > +	help
+> > +	  Driver for the TDX guest signed quote from the Root of Trust inside
+> > +	  the TDX module for confidential VMs. The quote includes 4 measurement
+> > +	  registers.
+> 
+> Unlike the RMM and the PSP, the TDX module doesn't sign anything. It
+> produces the TD report, and the TD Quoting Enclave (QE) on the host
+> signs it into a quote, which the guest gets through the GetQuote
+> hypercall. See the Attestation section of
+> Documentation/arch/x86/tdx.rst.
 
-...
+Yeah, but from this perspective these complications are all invisible
+and hidden in the driver. It doesn't matter that there is the
+complicated dance, at the end of the day TDX module is fully in
+control of the data that is signed by the platform. That is no
+different from any other CC VM ROT.
 
-> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> + * the device's CID.
-> + */
-> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> +				struct genl_info *info)
-> +{
-> +	struct netlink_ext_ack *extack = info->extack;
-> +	netns_tracker old_tracker;
-> +	struct net *old;
-> +	int ret;
-> +
-> +	mutex_lock(&vsock_register_mutex);
-> +
-> +	ret = -ENODEV;
-> +	if (!transport_g2h) {
-> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EOPNOTSUPP;
-> +	if (!vsock_net_assignable(transport_g2h)) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded guest-to-host transport does not support namespace assignment");
-> +		goto unlock;
-> +	}
-> +
-> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded host-to-guest transport cannot check the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EADDRINUSE;
-> +	if (transport_h2g &&
-> +	    transport_h2g->has_remote_cid(net,
-> +					  transport_g2h->get_local_cid())) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "a guest in the target namespace already uses the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret = genlmsg_reply(msg, info);
-> +	msg = NULL;
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	old = vsock_g2h_net_swap(net, &old_tracker);
-> +
-> +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> +	 * connecting sockets.
-> +	 */
-> +	vsock_for_each_connected_socket(transport_g2h,
-> +					vsock_g2h_reset_unreachable_sk);
-> +
+> Also looking at tsm_mrs[], it looks to expose 8 measurement registers.
 
-Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-fix all those lockless transport resets. With this version, instead, we're
-introducing more lockless socket state writes.
+I was only thinking of the mutable ones as measurement registers, but
+right, the non-mutable ones are there too. ARM also has non-mutable
+ones.
 
-thanks,
-Michal
+> How about something like this?
+> 
+> 	  Driver for TDX guest attestation. The TDX module produces a TD
+> 	  report, and the host's TD Quoting Enclave signs it into a quote
+> 	  through the GetQuote hypercall. The report carries MRTD,
+> 	  RTMR0-RTMR3, MRCONFIGID, MROWNER and MROWNERCONFIG.
+
+Can we simplify the first part: "The TDX module produces evidence
+signed by the platform" ?
+
+To keep the language in line with the proposed uAPI?
+
+Thanks,
+Jason
