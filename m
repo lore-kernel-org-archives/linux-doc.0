@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106462;
-	b=jEC18QEX88SgbzgYSq0et5QvR9vmQKJ7WAgXvrQTxMmvzY00nLnd7CbTSKl/U3UUJVJM
-	 F0xi513foymbeyGW0Lab1ID3XH6+L+WMcUp8ZRvTqxDNuBRCw5RYIl1URU5ceO2ZS5bnQ
-	 MKWX2A1VhlcuqGLSbqcvLQoG/gbDdp9pYr/XX51HgZSqPSl9pdGyMyGizfKZNJXP0o2Xi
-	 SKfkN8McQHt9pRhItJGGWEgOXkhNsfBZedI6T93Q41iwPCimSCHm/wWll4km3TRUU+07s
-	 yX4n1sIZiweiqnMkkoS4LttntTMdsnnFaRGS4EiL6cJcqr31ZGY3QfxNOTf6w55CdAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106462;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796106505;
+	b=sTvXcZsFZtnjEty0N4bPWYOz98r6txmLOVZ76XSfTQ2SKrSYksUEd0e0ubEIflfaGe1F
+	 Do82JjUmFMDlcCJvaZW3yo8nYLWPs9jvyi2tt5bqB2Yy6csq2E+qk4z97iCh8f3vBbdLx
+	 rz7OAS4OsTDvF9GF7lSQIpo7no+jum1BKbxdbFoKGAb8lsRU+EEuK396Oa8AGHWVDozCp
+	 ddBcMpUdMQL/Tv3yoP0At3Sq54d+uPem0ysnKUPmMvFY6a76j3oAFu/Gkvp86EfMLuOXK
+	 n/rWTiTIMHFvHlvq9mLMGBUYkS531Ssz5ra5Z2vFTrsGj6WoO7vzliq59B0k7Szd3Ig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106505;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=gzmCaNVoeTXCAqpVLf9rlElBs0SofwMQlQ4J4h97QME=;
-	b=YSMmdPp3VfAnC2ug056ieTjIUsPZplWe+/9XDrBqiYenQ+BTuchYPb6UbONODwXXYmtN
-	 lFGI0YJRLDv08m/HSkkRUhOvRG6WWuMEZXZ5Mcu/S2RTbEwJbQKqn5IQIEz67xXzdILbv
-	 d1YGwIsy8UwDVopmxZvJIDu3vfcON96JfsRAliC95HN8tKGjhmu08hmsugKHEK4lPEglV
-	 4WQFvzm5Ep4gsJckL4KVY8qE4ty04cuZ748SFprKr+eiDHH08E1CarjeAjZpetERSCN5T
-	 K/aWzU/pO+huq1rO1SSt5KyegBjo/DnbDA93+m3cGh+EM5JeKfNRT5XQpH15huqdaOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TahlsKv5;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WGJBvGqDlEWVfX+JeM9nu1amluLQlvsfSWh8ZgDVO4o=;
+	b=nAumJG6KwWoPOHTMB3eHbBhYwlZJckCj95UUEtEB1IV65l6c4m/VMP6FhwWn07QL/HPj
+	 3rUoMi7tCIXYv7YteBxgfVnKNgbRQnhaluoYJixeaQAC8uefzo1ooO8jCWlFNWuaepvAE
+	 JSt8VrRK/BLFQp7S5OXK0hq/6gdxsXgQbqtLYb1rQGGcuqUQbN7YfRvjkDkdMf/A5U+NF
+	 qtJh4pjtfSGQEtZzQ3tSG9NbtWx/yhAPhp94YZV+IceJI8/sIJPjoFo6aa0FxBVfe9GbP
+	 hBrFrHHrv40lBN1LHXPHqddxLnr70Hl+7lMtc/NELy3KBj/eyrVwJ7iBgg8Ag5AFiyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KHSMMaxz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B3C606A331
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 06:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B3C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B192606A31A
+	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 06:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B192606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TahlsKv5
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3854627c1c8so14620848eec.1
-        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:27:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KHSMMaxz
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-844a8bf7e25so6343782a34.1
+        for <linux-doc@vger.kernel.org>; Mon, 30 Nov 2026 22:28:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796106503; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ebafkuR0frmmGvHAl/rwEFL/5vrp/fakcx6ngersc6ru0ruY0pC0WVMLd1vVnHPjDK
+         v/kRNWDSV+zrqwMeiKX672dMrYAKKtp1AFanX7/QBiXjlsSJY+g4laxDpJA8xGqzEaye
+         VGKczRWIPEUUlNXj/A2HZcH88xfZ6d+pFo3ovc3CxYHkC+NufoMlcaE/IvfJzt9GKnh7
+         o4Er9xQPyPQOfFZn1c0v9LU07MJuYTQio9wDFnzMujTo6lq+dP1n8/659IuE+scbgzoK
+         CTL9kSNxURdQhRxNng3Vh8gF6Wtu9K3EXmSG/J92EAFqQR40QY6XDL/l12Lpgx932I0L
+         fFDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WGJBvGqDlEWVfX+JeM9nu1amluLQlvsfSWh8ZgDVO4o=;
+        fh=PXqozKFLjGMppqWfvLdhJQ+nxpz969FnccqCIPzZfUI=;
+        b=sKTHDQc8zDOMhgkvem6dbCigKUveIYDDCFXpvVBuCmq34WaRuLeQDi5RGj/qaVmrKW
+         hqfasQ8rQaM0eIKX+FnYRKHkP6c4KCWelDpJXXU7lANMezuaomXnFurVhZjrZr1i9YZ7
+         53tRajGXtKMmYvBGNv64UBL9oc0sEaMB+aF3TFCtPhy7Xs370cdNiEqtv0uV+a6h5KZ5
+         COIaV+CiFB0Ml46sy5tiNQk5yuVhWZJkfFh8Q/uPKvNmd/o+Wfr83CJrTrhCHT5p7vJM
+         pP1awcWfghCpwrtmiHnVk5lDVTpqkQFmbQ3ClKqa77UtpSSbXQLAtaZi9ScZ5bPiWvo2
+         sZ1w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796106461; x=1796711261; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gzmCaNVoeTXCAqpVLf9rlElBs0SofwMQlQ4J4h97QME=;
-        b=TahlsKv56x5+EMwLj36TcB4cWbGBfp0dYWzXn8/tlQTH0NcOcs/ipdXw/gclXZlbSM
-         TkTM9x+R/WyC7g+ogj3W+4rnooCLAyidjEs3FHJb6jPH+qh7RSq8zE71B4i/ZfknAWW+
-         HMh71qZy/qqwqRFUdbRLG5fs0oGFZCwWnqDNruf9LSBaw1gTZvhmJrvN5yUT2ulN6yWO
-         7i8q8AS2fJKqXIBa2VX7KTYKvzm9EV3jz40ytc65WwxrGVsJlSwXcIJxiD21Wivoa954
-         ViEGv3tMI7oICZJVA7J73+IBBkOBvlE/+PGl48FNq6d44GJtMzLEbCQQx5DOJ9xEpn9a
-         Zgpw==
+        d=bytedance.com; s=google; t=1796106503; x=1796711303; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WGJBvGqDlEWVfX+JeM9nu1amluLQlvsfSWh8ZgDVO4o=;
+        b=KHSMMaxziwuKUmbtsroI2KE8UQvUoEW+dqJzaHw3Dnz5HqWU96BXAwpbDelnq8vFJg
+         IdFIOU7PSP3jci8AMGeABblHUAHeU9Q6IudOHgHf+piTTc7poJ2rxrg9ffqVtv7DOxDD
+         F9W59AxirptMFihBUKtoWSB6m0b8KLx4R7xjRG2zT65IaqL78MMi2FpxAX4ol6zpqp2o
+         RXqxldQ/dhdNHlWkRL7JxXV1+Vk2VUYSgJDIeyo4NElcg4hyLq2LJUFgZCaUQM4Aksp1
+         aDjjGY8dLxqrzBXBnBgnK4dsAN/jR/RwNekJxRJGqvnsJWIMxZYJOkB9KXTHF0qitWhk
+         oigg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796106461; x=1796711261;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gzmCaNVoeTXCAqpVLf9rlElBs0SofwMQlQ4J4h97QME=;
-        b=aRwAqAuxNJnlq2/cnIZXPdotR5bSCXNemFvD3sL9V/ZoyLfDiQSD3uQXv9nmWFXmeA
-         qwej47YymZH8+pPDeFH976AV1xBR/d7SXLKYoHscS5r9kQxd+5WGc/AMl8uvV9zjMNBq
-         5jQITzdCLiQydWE+/fyL01DWOGzbiRXB19Us/Sde65yy1DvBkgYuXEHaEMb33lageXg2
-         aM7YS5uBLhG5gJnRbAd1f+wiQPdSUAx0LG5dLXXIs5ZH2wnSr0LtOFlijqZ5N4j3nAIn
-         a/SX2tFppNeaRgkniiS6TuypTt7wPdjDLg68YBpDqdOwhyQwbw2khp/+XifLoDjix0QY
-         E3Xg==
-X-Forwarded-Encrypted: i=1; AL+hErH8pBWGJdIDtpTx2xEj75hDtHTgPZoYtykCgQcJJCQnhLZRs6K7qhVBQPvLXIvcOQ/wZfm967xDwFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5l5RmyCJv8Spsc0+dLfYaRk4D6KPmOexDwO5LnTbxkUrM2yZl
-	qJED/MCVR6uZNUf/UFqsqLWTWN3Slj8oB/zJgU20sTVVJUUHiM2Heg0+CBPsE89KpURi/6j+/E5
-	U0CFGDWIb6zwQZd2OAg==
-X-Received: from dycui22.prod.google.com ([2002:a05:693c:6016:b0:386:9ad3:91d])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:619a:10b0:387:1743:6bb7 with SMTP id 5a478bee46e88-387174371d0mr3190152eec.41.1796106460708;
- Mon, 30 Nov 2026 22:27:40 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:27:28 -0800
-In-Reply-To: <20261201062738.1047159-1-penghuang@google.com>
+        d=1e100.net; s=20260707; t=1796106503; x=1796711303;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WGJBvGqDlEWVfX+JeM9nu1amluLQlvsfSWh8ZgDVO4o=;
+        b=tSKdeLNKy/rO9f8zNP2M1VRFOor2IsHzMzTkqAumqkfgBoTTHtV9bVH0zJdxiyENU6
+         OVUfvzMLOMsWV9/2IAWHX+M50483qF0HDUlTMyTiAjWzDfIFS9ti2ShXZ9uGf5gmBRES
+         f58bD8qyT/fuhvhvi9eCQDreuMIWRsfBYzMs0dby91KayqTuydlAB4w0ihPw2MSaSSzr
+         HBzoOeJQ7FjXkCBKM7UEZRKDaIXvk2MFoeuz2KXcjg+ZWT69/Y/c1INJ1Imq9gG3VCQx
+         8jtt5fOOtuyijaTL/xC0g8ls1jC2oJ/cQXnAEkKGO+2x7Z0OO4VroO3fjTQiVbOTr3Fe
+         +MaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEUicxz4LSpaGbPVBETi86rKMwEyr2iwIoJySwTJlCE8yGS4/qD+ctyXvbwXeBruMxepIhNI7yALxI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qf64Y09/lRDvXTrzUd5E6DFZpVSSu7vtjqil0fEyymGQNDqjG
+	5StPKc/v0SDQ2EOxZm3XhqmFUb2U++X4mYmVWhYQiutyMbaNtCKG6w9yR983xgpVDrGFKe9dqdk
+	rdCdh5s/Xhm59HOtafq+OPzoI5uikxjKo9mZYNj3oyg==
+X-Gm-Gg: AZFdTZeOp5j4hys9Oj52Oluk6Gwgae/jz7xUq9i8Yu4Dj1GqjPW84FrzJspdrEDjLv0
+	mCc6sGrzktO047x3FLyZ//PDDTqVVlkSwNCLhCcb0j2TKtxHhGs6PRSA56EIm/EAgdrAIw/ybe1
+	Mqv9gkmpNUAhCZOJfPbheCfKQHrzsfaeTU87Ybefb8ArWoWn7fo7SL200Ozw+A7cqRSD5vg+quX
+	X2vEYRdrQaA+Td4DVre56gQf0ppmNe1wogLI3pR96F3IxiqD9aott4FAHKYnMA5OCfvvR4iQ81n
+	T67+81jRkFWe3AFABM6gzyhzkNbxJ64rdZPLOegzP5rIcgAXmVypVSqI2TN8rxseP00HVO+qzTJ
+	uD3a8LqCjUBnY4PdzjPQzPCgub3gVHsQG8X1kpoRrHiM=
+X-Received: by 2002:a05:6830:4490:b0:862:88c6:1843 with SMTP id
+ 46e09a7af769-8631598542amr36947068a34.19.1796106502725; Mon, 30 Nov 2026
+ 22:28:22 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,439 +103,427 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261201062738.1047159-1-penghuang@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201062738.1047159-2-penghuang@google.com>
-Subject: [RFC PATCH v2 1/6] locking/rwsem: Track held rwsems per task
-From: Peng Huang <penghuang@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Peng Huang <penghuang@google.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
+MIME-Version: 1.0
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+ <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com> <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
+ <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com> <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com>
+In-Reply-To: <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Tue, 1 Dec 2026 14:28:11 +0800
+X-Gm-Features: Aa3M54rF9z8bwc-mN0Tj731xzYhcVe3GjfM7T7A846o8KNqzn2yarMyzqjEa19g
+Message-ID: <CAEEQ3wkp387dd2wzaYcKCF5i5LgVGBUHBCUs9uV8u1jmiVNeUA@mail.gmail.com>
+Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
+ for logical control IDs
+To: Ben Horgan <ben.horgan@arm.com>
+Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
+	Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, 
+	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, 
+	linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-An rw_semaphore does not track its readers: sem->owner keeps at most
-the last reader as a hint, because tracking all readers in the lock
-was considered too expensive.  Nothing can find the tasks holding an
-rwsem for read.
+Hi Ben,
 
-Track the other way round: record up to RWSEM_SCHED_BOOST_SLOTS (4)
-held rwsems per task in struct rwsem_sched_boost so later patches can
-boost preempted holders.
+On Mon, Nov 30, 2026 at 11:23=E2=80=AFPM Ben Horgan <ben.horgan@arm.com> wr=
+ote:
+>
+> Hi Yunhui,
+>
+> On 30/11/2026 14:09, yunhui cui wrote:
+> > Hi Ben,
+> >
+> > On Mon, Nov 30, 2026 at 7:22=E2=80=AFPM Ben Horgan <ben.horgan@arm.com>=
+ wrote:
+> >>
+> >> Hi Jinjie, Yunhui,
+> >>
+> >> On 30/11/2026 06:15, Jinjie Ruan wrote:
+> >>>
+> >>>
+> >>> =E5=9C=A8 2026/11/30 10:29, Yunhui Cui =E5=86=99=E9=81=93:
+> >>>> Some resource controllers can accept a wider request-ID namespace th=
+an
+> >>>> the number of configuration entries they provide. Arm MPAM PARTID
+> >>>> narrowing is one example: requests carry a PARTID, while an MSC maps=
+ it
+> >>>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+> >>>
+> >>> We have been working on narrow partid  for a long time. Could you ple=
+ase
+> >>> drop the patches related to MPAM narrow partid?
+> >>>> Link:
+> >>> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawe=
+i.com/
+> >>
+> >> As I see it, there are 3 different options for the use of PARTID narro=
+wing:
+> >>
+> >> Static mapping.
+> >>
+> >> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narro=
+wing series [1], is the latest
+> >> posting on this. This is an internal mechanism to the MPAM driver to p=
+rovide more RMIDs to resctrl.
+> >> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSI=
+D. This works, without
+> >> altering the user interface, resctrl itself or the interface between r=
+esctrl and the MPAM driver.
+> >> James also has a prototype branch [2] which has some known problems bu=
+t demonstrates that only the
+> >> MPAM driver needs to change.
+> >>
+> >> At components without PARTID narrowing non-aliasing controls have to b=
+e hidden, e.g. any MIN or MAX
+> >> controls. The number of controls needs to be sanitized to the smallest=
+ number of intPARTID in any MSC.
+> >>
+> >> The static mapping is useful for existing systems without many PMG in =
+hardware and that don't have
+> >> important non-aliasing controls on the MSC without PARTID narrowing. I=
+f monitors just match on PMG
+> >> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then th=
+e static mapping doesn't give
+> >> us anything over the default MPAM driver policy of a 1-1 static mappin=
+g.
+> >>
+> >> Dynamic mapping.
+> >>
+> >> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (r=
+eqPARTID, PMG) for RMID and
+> >> intPARTID for CLOSID but it changes the mapping at monitor group creat=
+ion to allow more flexible
+> >> placement of monitor groups.
+> >>
+> >> This was prototyped here [3]. Similar to the static mapping in that it=
+ provides PMG constrained
+> >> MPAMv1 systems a way of having more monitor groups. resctrl would need=
+ to have an arch hook to call
+> >> into the architecture on monitor group creating so that the MPAM drive=
+r can create the mapping.
+> >> Similar to the static mapping, the non-aliasing controls at MSC withou=
+t narrowing must be hidden,
+> >> the same intPARTID sanitization is needed and is only relevant for MPA=
+Mv1.
+> >>
+> >> User-controlled mapping.
+> >>
+> >> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the=
+ mapping.
+> >>
+> >> To make full use of MPAM PARTID narrowing the mapping of the request c=
+ontrol ID (reqPARTID) to the
+> >> internal control configuration (intPARTID) would need to be made visib=
+le to the user. For each
+> >> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of intern=
+al configuration, e.g. for L2:
+> >> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE=
+: wolf, dog, fox... The
+> >> internal configuration would determine the actual hardware values, e.g=
+. red could be the cache
+> >> bitmap L2=3D0xff00. And in the schemata file you would specify the int=
+ernal configurations, e.g.
+> >> L2:0=3Dred;1=3Dblue
+> >> L3:0=3Dowl;1=3Dnightingale
+> >> MB_NODE:32=3Dwolf;64=3Dfox
+> >>
+> >> *L3 and MB will need the same mapping if they are backed by the same M=
+PAM class.
+> >>
+> >> With a user-controlled mapping there is no need to sanitize to the sma=
+llest number of intPARTID as
+> >> each resource/mpam component can have a separate mapping. This allows =
+having a heteregeneous number
+> >> of controls at different points int the system. Non-aliasing controls,=
+ on MSC without PARTID
+> >> narrowing, don't need to be hidden.
+> >>
+> >> The user-controlled mapping still makes sense when RMID is not scoped =
+to CLOSID and so the only one
+> >> of these proposals than is potentially useful across architectures. It=
+ is however a big change to
+> >> the resctrl interface and would need some good justification.
+> >>
+> >> From an MPAM driver point of view the static mapping makes sense to co=
+ncentrate on first. Any
+> >> changes here can be fully within the MPAM driver. After this we can co=
+nsider whether a dynamic
+> >> mapping would be useful or if a user-controlled option supersedes this=
+. The MPAM policy for when we
+> >> make use of the static mapping and if we need any flags will need to b=
+e carefully considered so that
+> >> we don't make future options harder.
+> >>
+> >> Yunhui, does your series fall into one of these categories? I haven't =
+looked in any detail but it
+> >> looks to me to be a constrained version of the user controlled mapping=
+. What's are the motivating
+> >> usecases for this series?
+> >
+> > Thank you for laying out the three options in detail.
+> >
+> > As I understand it, the existing Narrow-PARTID work primarily uses
+> > additional request PARTIDs to expand the monitoring-group namespace.
+> > Please correct me if I have misunderstood or missed anything.
+> >
+> > The use case I am trying to address is the control-group limit imposed
+> > by the smallest internal PARTID table. Consider a simple example where
+> > the request PARTID range is 0..31, and both A and B support
+> > controller-local mapping but have different internal table sizes:
+> >
+> > Controller A: 32 internal entries
+> > Controller B:  8 internal entries
+> >
+> > The control-group ID is currently tied to the hardware entry number,
+> > so the whole system is limited by the smaller table:
+> >
+> > num_closids =3D min(32, 8) =3D 8
+> >
+> > This allows only the root group and g1..g7 to be created.
+> >
+> > Under the current model, g8, which uses ID 8, would need to select
+> > entry 8 in both A and B. A has that entry, but B does not, so simply
+> > increasing num_closids to
+> > 32 would not be sufficient.
+> >
+> > Similarly, if only B is configured for g1, the desired result would be:
+> >
+> > A: g1 -> root entry 0
+> > B: g1 -> private entry 1
+> >
+> > The current ID 1 instead selects entry 1 in both A and B. Although A's
+> > entry 1 can be initialized with the same value as the root entry, it
+> > remains a separate
+> > entry and consumes capacity.
+> >
+> > The approach in this RFC is to treat the resctrl control ID as a
+> > logical ID. On controllers that support mapping, all logical IDs
+> > initially map to root entry 0.
+> > Creating a control group allocates only a logical ID, and a private
+> > entry is allocated on a controller only when that controller is first
+> > explicitly configured through schemata.
+> >
+> > This would allow g1..g7 to configure only B and g8..g31 to configure on=
+ly A:
+> >
+> > Controller A:
+> > g1..g7   -> root entry 0
+> > g8..g31  -> private entries 1..24
+> >
+> > Controller B:
+> > g1..g7   -> private entries 1..7
+> > g8..g31  -> root entry 0
+> >
+> > In this case:
+> >
+> > A uses the root entry plus 24 private entries: 25 entries in total
+> > B uses the root entry plus 7 private entries:   8 entries in total
+> >
+> > Neither controller exceeds its local capacity, so all 32 logical
+> > control IDs could be provided:
+> >
+> > Current:  num_closids =3D 8
+> > This RFC: num_closids =3D 32
+> >
+> > My intention is not to expose internal configurations to users. The
+> > existing control-group and schemata interfaces remain unchanged, and
+> > the kernel establishes the mappings in response to policy writes.
+> >
+> > Controllers without mapping support would retain their existing
+> > limits. The intended change is only that the internal-table size of a
+> > mapped controller would no longer impose a global limit on the whole
+> > system.
+>
+> Thanks for the explanation. If I've understood correctly, please correct =
+me if not, you're always
+> creating 1-1 mappings between reqPARTID and intPARTID except for when you=
+ are mapping to the default
+> intPARTID. At control group creation the mapping is reqPARTID to 'default=
+ intPARTID' and the mapping
+> for a resource is changed to reqPARTID->'private intPARTID' when the sche=
+mata is written. Once
+> you've exhausted the intPARTID for one control then that control can't be=
+ configured away from the
+> intPARTID. Assuming that is the case, this breaks the user expectations o=
+f resctrl of always being
+> able to write to and configure the schemata file when its there. I would =
+consider this an ABI break.
+>
+> I do see value in supporting different number of controls for different M=
+PAM components or resctrl
+> resources but I think we need to be very careful not to break the ABI her=
+e and to create a good
+> interface.
 
-Only current writes held[] and nr_held, adding no atomics to the
-fastpath.  Trylocks skip IRQ and irqs_disabled() callers (e.g. BPF
-helpers that defer unlock to irq_work).  A blocking reader takes a
-slot before queueing, because rwsem_mark_wake() grants the lock before
-the reader runs; an interrupted wait drops it under wait_lock.  Slots
-are cleared before sem->count is released, so they never outlive their
-lock.
+Yes, that is how the current RFC behaves. At control group creation,
+the request PARTID maps to the default internal PARTID. When a policy
+is first written for a controller, a private internal PARTID is
+allocated for that group. Once the controller's internal entries are
+exhausted, the first private-policy write from another group returns
+-ENOSPC.
 
-down_read_non_owner() drops its slot immediately, and callers handing
-a held rwsem to another task must call rwsem_boost_untrack() first.
-A v7.4-rc5 audit found one plain rwsem released cross-task (btrfs
-io_uring encoded reads, handled next); all *_non_owner() releases
-already pair with untracked acquisitions.
+I think your ABI concern is fair. Although this behavior is introduced
+only when exposing additional logical groups beyond the previous
+global limit, changing the default meaning of num_closids and schemata
+could still be surprising to existing users.
 
-Add CONFIG_RWSEM_SCHED_BOOST (default n) and rwsem_sched_boost=.
+One possibility would be to preserve the existing behavior by default.
+num_closids would continue to reflect the number of control groups
+that all relevant controllers can guarantee, without introducing a new
+failure caused by controller-local entry exhaustion.
 
-Signed-off-by: Peng Huang <penghuang@google.com>
----
- .../admin-guide/kernel-parameters.txt         |   5 +
- include/linux/rwsem.h                         |  14 ++
- include/linux/sched.h                         |  25 +++
- kernel/Kconfig.locks                          |  15 ++
- kernel/locking/rwsem.c                        | 179 ++++++++++++++++--
- 5 files changed, 222 insertions(+), 16 deletions(-)
+The allocation of controller-local entries only when a policy is first
+written could then be enabled explicitly through a mount option. In
+that mode:
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 176648941aec..2c5207dd9c53 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6778,6 +6778,11 @@ Kernel parameters
- 
- 	rw		[KNL] Mount root device read-write on boot
- 
-+	rwsem_sched_boost=
-+			[KNL] Enable or disable rwsem scheduler priority
-+			boosting when CONFIG_RWSEM_SCHED_BOOST=y.
-+			Defaults to 1 (enabled). Format: <bool>
-+
- 	S		[KNL] Run init in single mode
- 
- 	s390_iommu=	[HW,S390]
-diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
-index 6a1a7bae5f81..2df33131bb5f 100644
---- a/include/linux/rwsem.h
-+++ b/include/linux/rwsem.h
-@@ -327,8 +327,22 @@ extern void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
- # define down_write_nest_lock(sem, nest_lock)	down_write(sem)
- # define down_write_nested(sem, subclass)	down_write(sem)
- # define down_write_killable_nested(sem, subclass)	down_write_killable(sem)
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+void down_read_non_owner(struct rw_semaphore *sem) __acquires_shared(sem);
-+void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
-+#else
- # define down_read_non_owner(sem)		down_read(sem)
- # define up_read_non_owner(sem)			up_read(sem)
- #endif
-+#endif
-+
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+void rwsem_boost_untrack(struct rw_semaphore *sem);
-+bool rwsem_boost_set(bool enable);
-+#else
-+static inline void rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+}
-+#endif
- 
- #endif /* _LINUX_RWSEM_H */
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 7cd8df8f463c..a98be7c4537d 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -78,6 +78,7 @@ struct rcu_node;
- struct reclaim_state;
- struct root_domain;
- struct rq;
-+struct rw_semaphore;
- struct sched_attr;
- struct sched_dl_entity;
- struct seq_file;
-@@ -833,6 +834,26 @@ struct task_ipi_mask {
- struct task_ipi_mask { };
- #endif
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+#define RWSEM_SCHED_BOOST_SLOTS		4
-+
-+/**
-+ * struct rwsem_sched_boost - per-task rw_semaphore boost state
-+ * @nr_held:	number of non-NULL entries in @held
-+ * @held:	rw_semaphores held, one slot per tracked acquisition
-+ *
-+ * Only the task itself writes @nr_held and @held, so the lock
-+ * fastpaths need no atomics.  A slot is filled before the rwsem can
-+ * be granted (a blocking reader fills it before it queues) and cleared
-+ * before the rwsem is released or the wait is abandoned, so a
-+ * non-NULL slot always names an rwsem the task holds or waits for.
-+ */
-+struct rwsem_sched_boost {
-+	u8				nr_held;
-+	struct rw_semaphore		*held[RWSEM_SCHED_BOOST_SLOTS];
-+};
-+#endif
-+
- struct task_struct {
- #ifdef CONFIG_THREAD_INFO_IN_TASK
- 	/*
-@@ -927,6 +948,10 @@ struct task_struct {
- 	struct uclamp_se		uclamp[UCLAMP_CNT];
- #endif
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+	struct rwsem_sched_boost	rwsem_boost;
-+#endif
-+
- 	struct sched_statistics         stats;
- 
- #ifdef CONFIG_PREEMPT_NOTIFIERS
-diff --git a/kernel/Kconfig.locks b/kernel/Kconfig.locks
-index 1c6423aafcd4..8e67fe0b6f8d 100644
---- a/kernel/Kconfig.locks
-+++ b/kernel/Kconfig.locks
-@@ -279,3 +279,18 @@ config ARCH_HAS_MMIOWB
- config MMIOWB
- 	def_bool y if ARCH_HAS_MMIOWB
- 	depends on SMP
-+
-+config RWSEM_SCHED_BOOST
-+	bool "Scheduler priority boost for contended rw_semaphores"
-+	depends on !PREEMPT_RT
-+	help
-+	  Track held rw_semaphores per task and temporarily raise the load
-+	  weight of fair holders that block higher-priority waiters, to
-+	  mitigate reader and writer priority inversion.
-+
-+	  Every rwsem lock and unlock records or clears a per-task slot
-+	  (no atomic operations), task_struct grows by 56 bytes and each
-+	  runqueue by 16.  Boot with rwsem_sched_boost=0 to turn the
-+	  tracking off.
-+
-+	  If unsure, say N.
-diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-index b9c180ac1eee..798a8db7636c 100644
---- a/kernel/locking/rwsem.c
-+++ b/kernel/locking/rwsem.c
-@@ -28,8 +28,131 @@
- #include <linux/rwsem.h>
- #include <linux/atomic.h>
- #include <linux/hung_task.h>
-+#include <linux/jump_label.h>
- #include <trace/events/lock.h>
- 
-+#ifdef CONFIG_RWSEM_SCHED_BOOST
-+static DEFINE_STATIC_KEY_TRUE(rwsem_boost_key);
-+
-+/**
-+ * rwsem_boost_set - Enable or disable rwsem holder boosting
-+ * @enable: track held rwsems and publish waiter priorities if true
-+ *
-+ * Return: the previous state.
-+ */
-+bool rwsem_boost_set(bool enable)
-+{
-+	bool was_enabled = static_key_enabled(&rwsem_boost_key);
-+
-+	if (enable)
-+		static_branch_enable(&rwsem_boost_key);
-+	else
-+		static_branch_disable(&rwsem_boost_key);
-+	return was_enabled;
-+}
-+
-+static int __init rwsem_boost_cmdline(char *str)
-+{
-+	bool enable;
-+
-+	if (kstrtobool(str, &enable) != 0)
-+		return 0;
-+	rwsem_boost_set(enable);
-+	return 1;
-+}
-+__setup("rwsem_sched_boost=", rwsem_boost_cmdline);
-+
-+/*
-+ * Record @sem in a free held[] slot so the scheduler can find the
-+ * holders of a contended rwsem.  Blocking acquisitions call this
-+ * directly: might_sleep() guarantees task context.
-+ */
-+static inline void rwsem_boost_track(struct rw_semaphore *sem)
-+{
-+	struct rwsem_sched_boost *b = &current->rwsem_boost;
-+	int i;
-+
-+	if (!static_branch_likely(&rwsem_boost_key))
-+		return;
-+
-+	/* rwsems do not recurse; a recursive trylock takes a slot. */
-+	for (i = 0; i < RWSEM_SCHED_BOOST_SLOTS; i++) {
-+		if (!b->held[i]) {
-+			WRITE_ONCE(b->held[i], sem);
-+			WRITE_ONCE(b->nr_held, b->nr_held + 1);
-+			return;
-+		}
-+	}
-+}
-+
-+/*
-+ * Trylocks can run in IRQ context or with IRQs disabled, e.g. BPF
-+ * helpers that defer the unlock to irq_work and release the lock
-+ * with up_read_non_owner().  Leave those untracked.
-+ */
-+static inline void rwsem_boost_track_trylock(struct rw_semaphore *sem)
-+{
-+	if (unlikely(!in_task()))
-+		return;
-+	if (unlikely(irqs_disabled()))
-+		return;
-+	rwsem_boost_track(sem);
-+}
-+
-+/*
-+ * Clear @sem from held[] before sem->count is released, so that once
-+ * another task can acquire or free @sem, scheduler inspection no
-+ * longer finds it.  Unlike tracking, ignore rwsem_boost_key and
-+ * irqs_disabled() so no slot outlives its lock; an acquire that was
-+ * not tracked can only end tracking early (losing boost).
-+ */
-+static inline void __rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+	struct rwsem_sched_boost *b = &current->rwsem_boost;
-+	u8 nr = b->nr_held;
-+	int i;
-+
-+	if (nr == 0)
-+		return;
-+	/* IRQ/softirq unlocks pair with untracked trylocks. */
-+	if (unlikely(!in_task()))
-+		return;
-+
-+	for (i = 0; i < RWSEM_SCHED_BOOST_SLOTS; i++) {
-+		if (b->held[i] == sem) {
-+			WRITE_ONCE(b->held[i], NULL);
-+			WRITE_ONCE(b->nr_held, nr - 1);
-+			return;
-+		}
-+	}
-+}
-+
-+/**
-+ * rwsem_boost_untrack - Stop tracking @sem as held by current
-+ * @sem: rwsem that current holds
-+ *
-+ * Call before another context can release @sem, e.g. an io_uring
-+ * completion that runs in a different task.  Task context only.
-+ */
-+void rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+	__rwsem_boost_untrack(sem);
-+}
-+EXPORT_SYMBOL_GPL(rwsem_boost_untrack);
-+#else
-+static inline void rwsem_boost_track(struct rw_semaphore *sem)
-+{
-+}
-+
-+static inline void rwsem_boost_track_trylock(struct rw_semaphore *sem)
-+{
-+}
-+
-+static inline void __rwsem_boost_untrack(struct rw_semaphore *sem)
-+{
-+}
-+#endif
-+
- #ifndef CONFIG_PREEMPT_RT
- #include "lock_events.h"
- 
-@@ -255,6 +378,7 @@ static inline bool rwsem_read_trylock(struct rw_semaphore *sem, long *cntp)
- 
- 	if (!(*cntp & RWSEM_READ_FAILED_MASK)) {
- 		rwsem_set_reader_owned(sem);
-+		rwsem_boost_track(sem);
- 		return true;
- 	}
- 
-@@ -1021,6 +1145,12 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	struct rwsem_waiter waiter, *first;
- 	DEFINE_WAKE_Q(wake_q);
- 
-+	/*
-+	 * Track @sem before queueing, as rwsem_mark_wake() grants the
-+	 * lock to queued readers before they run; out_nolock untracks.
-+	 */
-+	rwsem_boost_track(sem);
-+
- 	/*
- 	 * To prevent a constant stream of readers from starving a sleeping
- 	 * writer, don't attempt optimistic lock stealing if the lock is
-@@ -1125,6 +1255,8 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	return sem;
- 
- out_nolock:
-+	/* Under wait_lock: drop the slot before @sem may be freed. */
-+	__rwsem_boost_untrack(sem);
- 	rwsem_del_wake_waiter(sem, &waiter, &wake_q);
- 	__set_current_state(TASK_RUNNING);
- 	lockevent_inc(rwsem_rlock_fail);
-@@ -1327,6 +1459,7 @@ static inline int __down_read_trylock(struct rw_semaphore *sem)
- 		if (atomic_long_try_cmpxchg_acquire(&sem->count, &tmp,
- 						    tmp + RWSEM_READER_BIAS)) {
- 			rwsem_set_reader_owned(sem);
-+			rwsem_boost_track_trylock(sem);
- 			ret = 1;
- 			break;
- 		}
-@@ -1344,9 +1477,14 @@ static __always_inline int __down_write_common(struct rw_semaphore *sem, int sta
- 
- 	preempt_disable();
- 	if (unlikely(!rwsem_write_trylock(sem))) {
--		if (IS_ERR(rwsem_down_write_slowpath(sem, state)))
-+		sem = rwsem_down_write_slowpath(sem, state);
-+		if (IS_ERR(sem)) {
- 			ret = -EINTR;
-+			goto out;
-+		}
- 	}
-+	rwsem_boost_track(sem);
-+out:
- 	preempt_enable();
- 	return ret;
- }
-@@ -1368,6 +1506,8 @@ static inline int __down_write_trylock(struct rw_semaphore *sem)
- 	preempt_disable();
- 	DEBUG_RWSEMS_WARN_ON(sem->magic != sem, sem);
- 	ret = rwsem_write_trylock(sem);
-+	if (ret == 1)
-+		rwsem_boost_track_trylock(sem);
- 	preempt_enable();
- 
- 	return ret;
-@@ -1384,6 +1524,7 @@ static inline void __up_read(struct rw_semaphore *sem)
- 	DEBUG_RWSEMS_WARN_ON(!is_rwsem_reader_owned(sem), sem);
- 
- 	preempt_disable();
-+	__rwsem_boost_untrack(sem);
- 	rwsem_clear_reader_owned(sem);
- 	tmp = atomic_long_add_return_release(-RWSEM_READER_BIAS, &sem->count);
- 	DEBUG_RWSEMS_WARN_ON(tmp < 0, sem);
-@@ -1413,6 +1554,7 @@ static inline void __up_write(struct rw_semaphore *sem)
- 			    !rwsem_test_oflags(sem, RWSEM_NONSPINNABLE), sem);
- 
- 	preempt_disable();
-+	__rwsem_boost_untrack(sem);
- 	rwsem_clear_owner(sem);
- 	tmp = atomic_long_fetch_add_release(-RWSEM_WRITER_LOCKED, &sem->count);
- 	if (unlikely(tmp & RWSEM_FLAG_WAITERS)) {
-@@ -1735,21 +1877,6 @@ void _down_write_nest_lock(struct rw_semaphore *sem, struct lockdep_map *nest)
- }
- EXPORT_SYMBOL(_down_write_nest_lock);
- 
--void down_read_non_owner(struct rw_semaphore *sem)
--	__no_context_analysis
--{
--	might_sleep();
--	__down_read(sem);
--	/*
--	 * The owner value for a reader-owned lock is mostly for debugging
--	 * purpose only and is not critical to the correct functioning of
--	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
--	 * context here.
--	 */
--	__rwsem_set_reader_owned(sem, NULL);
--}
--EXPORT_SYMBOL(down_read_non_owner);
--
- void down_write_nested(struct rw_semaphore *sem, int subclass)
- 	__no_context_analysis
- {
-@@ -1775,6 +1902,26 @@ int __sched down_write_killable_nested(struct rw_semaphore *sem, int subclass)
- }
- EXPORT_SYMBOL(down_write_killable_nested);
- 
-+#endif
-+
-+#if defined(CONFIG_DEBUG_LOCK_ALLOC) || defined(CONFIG_RWSEM_SCHED_BOOST)
-+void down_read_non_owner(struct rw_semaphore *sem)
-+	__no_context_analysis
-+{
-+	might_sleep();
-+	__down_read(sem);
-+	/* Another context releases it: leave no slot behind. */
-+	rwsem_boost_untrack(sem);
-+	/*
-+	 * The owner value for a reader-owned lock is mostly for debugging
-+	 * purpose only and is not critical to the correct functioning of
-+	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
-+	 * context here.
-+	 */
-+	__rwsem_set_reader_owned(sem, NULL);
-+}
-+EXPORT_SYMBOL(down_read_non_owner);
-+
- void up_read_non_owner(struct rw_semaphore *sem)
- 	__no_context_analysis
- {
--- 
-2.56.1.839.g22a8290db9-goog
+- num_closids would describe the logical/request-ID namespace;
+- a new group would initially select the root entry on mapped controllers;
+- the first private-policy write for a controller would allocate an
+internal entry;
+- if the controller's entry pool were full, the write would return
+-ENOSPC, and last_cmd_status would identify the affected
+resource/domain.
 
+The default mount would therefore retain the existing behavior, while
+users who explicitly select the new mode would also accept
+controller-local capacity limits and the corresponding -ENOSPC
+behavior.
+
+Would this seem like a reasonable way to address the ABI concern? Do
+you have any suggestions for a better interface?
+
+Thanks,
+Yunhui
+
+>
+> Thanks,
+>
+> Ben
+>
+> >
+> > I hope this clarifies the use case I am trying to address. I would
+> > appreciate your thoughts on whether this distinction makes sense.
+> >
+> > Thanks,
+> > Yunhui
+> >
+> >>
+> >> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@hu=
+awei.com/
+> >> (Same link as in Jinjie's message)
+> >> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/lo=
+g/?h=3Dmpam/narrowing/v0
+> >> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@hua=
+wei.com/
+> >>
+> >> Thanks,
+> >>
+> >> Ben
+> >>
+> >>>
+> >>>
+> >>>> expected to need a similar mapping from request RCIDs to controller-=
+local
+> >>>> entries. Resctrl currently uses one ID both to identify a control gr=
+oup
+> >>>> and to select its hardware entry, so the smallest table limits the n=
+umber
+> >>>> of groups exposed to user space.
+> >>>>
+> >>>> The framework uses a logical control ID in generic resctrl while eac=
+h
+> >>>> architecture selects a hardware entry according to its own model:
+> >>>>
+> >>>>                          generic resctrl
+> >>>>                         logical control ID
+> >>>>                                 |
+> >>>>              +------------------+------------------+
+> >>>>              |                  |                  |
+> >>>>             x86             arm64 MPAM       RISC-V CBQRI
+> >>>>         direct index        MSC mapping     mapping (proposed)
+> >>>>              |                  |                  |
+> >>>>        hardware entry     internal PARTID    controller entry
+> >>>>
+> >>>> Without controller-local request-ID mapping, the same request ID dir=
+ectly
+> >>>> indexes every controller. If g1 configures only A and g2 only B, g1
+> >>>> cannot select its private entry in A and B's root entry while g2 mak=
+es
+> >>>> the opposite selection. Each group therefore consumes an entry in bo=
+th
+> >>>> controllers. Controller-local mapping makes these selections indepen=
+dent,
+> >>>> so A needs entries only for the root group and g1 while B needs only=
+ the
+> >>>> root group and g2.
+> >>>>
+> >>>> This series gives control groups logical IDs. A new group initially
+> >>>> selects the root policy and consumes no private entry on a narrowing
+> >>>> controller. Its first explicit policy write allocates and programs a=
+n
+> >>>> entry only on the affected controllers, then publishes the
+> >>>> request-to-internal ID mapping. Controllers that have not been confi=
+gured
+> >>>> continue to follow the root policy. A same-value write still creates=
+ a
+> >>>> private policy, so a later root update does not change it.
+> >>>>
+> >>>> Entry reservation is completed before a multi-controller policy upda=
+te
+> >>>> and mapping changes are published only after the entries are program=
+med.
+> >>>> Group removal maps requests back to the root entry before an interna=
+l
+> >>>> entry or logical ID can be reused. CDP keeps separate data and code =
+root
+> >>>> entries so the default policies remain distinct.
+> >>>>
+> >>>> Identity-mapped architectures retain their current behavior, and I/O
+> >>>> allocation continues to address a hardware entry directly. The gener=
+ic
+> >>>> framework supports both direct-index and mapped controllers. The RIS=
+C-V
+> >>>> backend itself is outside this series.
+> >>>>
+> >>>> Base: next-20261127
+> >>>>
+> >>>> Yunhui Cui (13):
+> >>>>   resctrl: Introduce interfaces for logical control IDs
+> >>>>   resctrl: Add prepare, commit and abort hooks for control updates
+> >>>>   resctrl: Add a release hook before logical control ID reuse
+> >>>>   arm_mpam: Record PARTID narrowing capacity per MSC
+> >>>>   arm_mpam: Select PARTID narrowing per component
+> >>>>   arm_mpam: Add an internal PARTID allocator
+> >>>>   arm_mpam: Add request-to-internal PARTID mapping
+> >>>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
+> >>>>   arm_mpam: Separate request and internal PARTID limits
+> >>>>   arm_mpam: Map CDP data and code defaults separately
+> >>>>   arm_mpam: Add kunit tests for PARTID narrowing
+> >>>>   selftests/resctrl: Add a test for control ID allocation and reuse
+> >>>>   docs/resctrl: Document logical control IDs and hardware entries
+> >>>>
+> >>>>  Documentation/filesystems/resctrl.rst         |  88 ++
+> >>>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
+> >>>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++=
+++-
+> >>>>  drivers/resctrl/mpam_internal.h               |  25 +-
+> >>>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
+> >>>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
+> >>>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
+> >>>>  fs/resctrl/ctrlmondata.c                      |  28 +-
+> >>>>  fs/resctrl/rdtgroup.c                         |  18 +-
+> >>>>  include/linux/resctrl.h                       |  17 +-
+> >>>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
+> >>>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
+> >>>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+> >>>>  13 files changed, 2470 insertions(+), 62 deletions(-)
+> >>>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
+> >>>>
+> >>>
+> >>
+> >>
+>
