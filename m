@@ -1,55 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151594;
-	b=17u+qxO5ZLjEDgwpFVJvsfi+mAD9jkKm8Tm75pSy4sWUiTRvPQGQd5PzdD3NIioC/STT
-	 WM+GF3oyhZtK6+RjfWAgYFFuaZCEWeDew9d+jG96GfqOIS9sQLDIfHSbQwlR6zHOCZuO+
-	 cFqs6PHcr0OQgd81vL9PsCIb4HNjJDDkrvdJi0axzS2JeX6z+Xi2ULmHF9xsfYfqTzrNi
-	 967wO7KGu6FZ+JeDQ9+fPOjo2WGkeOG1q+Ugle8PFdDD+D7fxdRNfh3xCwAfUKQ2ZG3+j
-	 5/X9E/Sf9y/k4NGiIaPwTzuEx3poNNWGmIrcMa0jP+Atteh3l7HoSTpmtJ9adEwSGdA==
+	t=1796152244;
+	b=1s34HxQRNguQwzecvxvLr5dfpTWDuh0vlBjJE84/PakQb3sJSo6T7c5HuzwpIodeJ8eI
+	 0Oc+PRF/BY8FslNxTUd49X2dU1OpNlZvNM4bY15hFbrqFJhFtdzscgUTj9AQkb8Oe2/ed
+	 gQs8uFWdQIv31B21R1rtayaycb+toaZ3CUY+JlagNyRgWpA+wafheMoDyuh+AgmjfULal
+	 7WaZz/amd2SwWJybCXvGLtx9JyjzHEtkZAxytFJcJ8BDGKnJB7hsrORQ6MYZnFdH6v/52
+	 gO7/uQUxDJWoclmQvqvrJ8g7JmqBb8HjSGowaFsupCG5HEPTBN2v2v56AJpO47me7iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151594;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1r0UJQ5u2C06O4c50dh18IR1f8rOhxaxKTndqsl2TsU=;
-	b=0lCaNfbDtaa8Y+oKYnMPimf9P/wDe24Cgb6puCBMRS0EHm03jE/Itw9sBlcwSzalc4iP
-	 2tNXvCU4j6AOvjJQ+GkgbycgpIxYEyYMWwobtlh8JWlpwlw6wHD15LfBZC9w0IOxQqyOo
-	 igdLi3sJX+cootfFoqTKOwSdjPMzd9gzE32svEmEKDmhI0IYXDYxbJ7dAD29hEmyPQPVQ
-	 OyCojoIxrnJVLUx/cHKeaKHSbe9KqHTVcLdeT0kKJbGSZjGGdavcan1VaKqs//d0ki0H7
-	 2u/UTHzX/lFXwkxAvL17nSGBW4rCE6iXcotXEVzv1ajVpqciu7jKRyEzfiis1s/6fsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152244;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
+	b=owZ9g527561tl5adc7u0z2A5Kr6+DJJz4a8K+NopItO7zDF2fbMXS0yRrDbVSr+lUOPH
+	 HYvDSVOwjembz4vBDXhOi1dbeuy/puaP+PVBYMBknPoaDyZZP9X8s4ipy2ln2Icn6e39F
+	 iVs3gCM46W6fLCKdxOVJgqg2qTzgxasJ+cq3YJGde6swho1JIRrbqQJTuS97VA0vk0N5n
+	 CCUv40t796nsbRV/dEYpltMSWv3PL8hHoM7pbjVHf251V6is6qU53oOF710MDLMnFGdKb
+	 GzZLcuFJkduRguSWaZr/y/XV3TEyCxnmyq9g+9x0vsIW9umDb0iWsRqd54acJ0oxHRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xa2BLAmP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95E1606A322
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 18:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E25606A31A;
+	Tue,  1 Dec 2026 19:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xa2BLAmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852411F00924
-	for <linux-doc@vger.kernel.org>; Tue,  1 Dec 2026 18:59:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B121F000C1;
+	Tue,  1 Dec 2026 19:10:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151594;
-	bh=1r0UJQ5u2C06O4c50dh18IR1f8rOhxaxKTndqsl2TsU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Xa2BLAmPyubE1LZtgUgNLMCE6Ls3WrOANtTBVzUGmDsDlXu1CUcOz/9rfIcwdJUFx
-	 pRMNEhv45lpfZhEKxn+Lq3jfJAS005BANQFEZ9E0wg+zjQ5fcOEeD0i8LXGpq/Qd1h
-	 YQaCCgo/1PLxESiebRKbrwybSQvYbJ7V/ElLNmFGnSmM4+DmARpU9yMy2qzEHidNLf
-	 oCZHn3Ls7r6gWLvbn7ncnIoSRuU6RYX9MHBu9ex10Vy8q7D5yG3AeDqqARD7Dd3NS0
-	 sFYSk+ERR7F/Z1unhwSf1oKCln64AiIn6dxK0jS5c+rtO+6IZRc+w3FhDE3tXgTq2w
-	 3cKvMjezacIiw==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1705694e87.3
-        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 10:59:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHD5wYveG/+AETqUBA6tPrICvCSin/tEh5rVwQvqBLg5VyG275i2guuhFVYaKOKN56p2jd/HLrvHEQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BUVCNOYHURQxiMW5QQIGVIWXNfo62ccKw5XxjQICxzeMeP8WM
-	1dBjhBbJmBbjLhRP9/vxoY/5V2i9RPShAwJc7r4f0OFuDUKGBihnWlA6Vr17fRKmZ5wA18hDmV1
-	KSbDmH79RKz7kWI3vQHPMTdo2WfhzgX0=
-X-Received: by 2002:a05:6512:3f18:b0:5c1:56a1:9549 with SMTP id
- 2adb3069b0e04-5c1bc7fe767mr11488650e87.11.1796151593233; Tue, 01 Dec 2026
- 10:59:53 -0800 (PST)
+	s=k20260515; t=1796152244;
+	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=MzC+J75EtTQWvx+3CGBoQf56MAJ+sGbKmI5mZm3dDco0eFbaaGBT9z2c1HQOSEznG
+	 OoyEMF5q7RTIxe/XMqn1n/bRG0DeH6uxjlaAgJQcYr2V4oE8ogA36Nasj3vyK9HEpE
+	 zfbiLyg7yB6IoGiQCRR4Gc3/EKn8Lssr4jXadLfUdv6SIKwquhNk9IBSXL96LDOE2b
+	 J8ft403PLMNKsAn8iHEB+BYnCWcaF+bTcANm3B3ntFwFkgOwMMFC5/r3P/fG+Gkjfm
+	 51heuH2XoGU2pBR5hdgnj22cNqGe/ONlcaBthwnrIbsVBobhC2fRlBsfvEr44n572O
+	 ufiBTMoMlcVeg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Todd Bert Freed <toddfreed@meta.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, Boris Pismenny <borisp@nvidia.com>, Cosmin
+ Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>, Donald
+ Hunter <donald.hunter@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Leon
+ Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Paolo Abeni
+ <pabeni@redhat.com>, Pedro Tammela <pctammela@mojatatu.com>, Saeed
+ Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>, Tariq
+ Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, Willem de Bruijn
+ <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ bpf@vger.kernel.org, =?utf-8?Q?Asbj=C3=B8rn?= Sloth =?utf-8?Q?T=C3=B8nnes?=
+ =?utf-8?Q?en?= <ast@fiberby.net>, Qingfang
+ Deng <qingfang.deng@linux.dev>, Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgense?=
+ =?utf-8?Q?n?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+ Jonas =?utf-8?Q?K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, Hangbin Liu
+ <hangbin.liu@linux.dev>
+Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp
+ associations
+In-Reply-To: <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <20261124221758.3230929-5-toddfreed@meta.com>
+ <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
+ <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+Date: Tue, 01 Dec 2026 20:10:40 +0100
+Message-ID: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,61 +81,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130142435.1292201-1-eli.gavril@gmail.com>
-In-Reply-To: <20261130142435.1292201-1-eli.gavril@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 19:59:40 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=8bk0CxDUCuvSsKbnKJMuGiaCTYmixGcOY9e9rkH+W0w@mail.gmail.com>
-X-Gm-Features: Aa3M54oYT3Q6Qpze_Nnk4I8nFmDBUtQYbLGnDyJys9B5GAQ6Y8Xh2FqjKzyNnA8
-Message-ID: <CAD++jL=8bk0CxDUCuvSsKbnKJMuGiaCTYmixGcOY9e9rkH+W0w@mail.gmail.com>
-Subject: Re: [PATCH 0/3] hte, gpio: HTE timestamps in CLOCK_REALTIME on NVIDIA Tegra
-To: Eli Gavril <eli.gavril@gmail.com>
-Cc: Dipen Patel <dipenp@nvidia.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Kent Gibson <warthog618@gmail.com>, Thierry Reding <thierry.reding@kernel.org>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	timestamp@lists.linux.dev, linux-gpio@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-api@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 3:24=E2=80=AFPM Eli Gavril <eli.gavril@gmail.com> w=
-rote:
+Todd Bert Freed <toddfreed@meta.com> writes:
 
-> HTE supports the NVIDIA Tegra Generic Timestamping Engine (GTE), but
-> only in the GTE's own counter time, not in CLOCK_REALTIME, so it cannot
-> be used as is to timestamp a GNSS PPS. NVIDIA instead uses its
-> out-of-tree nvpps driver [1], which reads the GTE through HTE but
-> reports through its own character device rather than the GPIO API. This
-> series adds CLOCK_REALTIME timestamps to HTE and the GPIO API.
+>> > The kernel doesn't enforce key rotation for socket-less Rx the way it
+>> > does for socket associations. A tc filter which matches a SPI of one
+>> > generation will also match that SPI if subsequently re-used in another
+>> > generation. It is up to userspace to deal with this eventuality by
+>> > removing such rules in time. Userspace may subscribe to rotation
+>> > notifications for this purpose.
+>>
+>> Could you talk about the rationale here? rx-spi-alloc returns the key
+>> rotations, why not make the generation part of the flower match?
 >
-> Patch 1 adds a CLOCK_REALTIME-correlated time to struct hte_ts_data,
-> patch 2 fills it in the Tegra194 GTE driver, and patch 3 returns it when
-> user space requests HTE and REALTIME together, which is rejected today.
-> If a separate flag is preferred over combining the two, I can change it.
+> Thanks for taking a look. The reason for doing it this way, is to enable
+> hardware offload. The device can check the psp spi, psp version
+> (packet fields), and psp device (it won't be seeing the packet otherwise).
 >
-> Tested on a Jetson Orin NX with a 1 Hz PPS for one hour, on 6.18 with
-> this series and eba302268a01 ("timekeeping: Provide
-> ktime_get_snapshot_id()"): no pulse was missed, and consecutive
-> intervals differed by at most one 32 ns GTE tick in 91% of cases and by
-> at most 96 ns overall. HTE alone, REALTIME alone and no clock flag
-> behave as before, both there and with gpio-sim in QEMU.
->
-> The series was developed with an LLM coding assistant (Claude Code,
-> model Claude Opus 5.5), which drafted the code and messages; I reviewed
-> and tested all of it.
->
-> [1] https://gitlab.com/nvidia/nv-tegra/linux-nv-oot/-/tree/jetson_39.2.2_=
-GA/drivers/nvpps
->
-> Eli Gavril (3):
->   hte: add CLOCK_REALTIME-correlated timestamp to hte_ts_data
->   hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
->   gpiolib: cdev: report HTE timestamps in the CLOCK_REALTIME domain
+> The rotations counter is stored on the psp device object (psd->stats).
+> The device would not be able to perform a check against that.
 
-This stuff looks good to me!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Thanks, that makes sense...
 
-Yours,
-Linus Walleij
+I was thinking of the generation as part of the rule's lifetime. Could
+flower remember the generation returned by rx-spi-alloc and still
+program just the SPI match on the PSP device?
+
+The rule would stay valid through the first rotation. On the second
+rotation, could the PSP core and the driver make sure the old rule is
+inactive in hardware before the device can hand out that SPI again? That
+would keep the generation check out of the packet path and avoid the
+window where userspace is reacting to a rotation but the stale rule can
+already match a new owner's packets.
+
+Is there a hardware or ordering constraint that makes that difficult?
+
+Bj=C3=B6rn
