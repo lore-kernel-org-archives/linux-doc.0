@@ -1,114 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102173;
-	b=LW0+AU8nci7tJ8YJtb6kw2r2/sHRN9qWTDyh1aa7/HXIwTteyXLuDBOw9VKIW7f8kABK
-	 nvBRDvjQYrHXJQHRRk4pcAoyLYsrwhha6H6PUKRBRqna4QhD+W/xT2SX458QMf8CsXF+o
-	 dQakfeDloEwymZOFoKtIQ2Q7Ncv4qNMB6eOSZg6cdVDAXEt/NPq0UPTemtTxDKANBMn9G
-	 H37AOcRosCuophnyUYi3alx7eV+o7u7UmKn7ZS8Umu731dYBQl7N6QXkjF4ouVfvHaItH
-	 CV8SE6teTxcrBg6/PJkRelm+tA0nyyc8wdA1+nKwM3RX5c+SzUVEioWA+J66OJM79UA==
+	t=1796102712;
+	b=yf1rnRyZsjsObipbxg9qS7tIMfxToc1ra+Rt/u1Ue8BiiGfneMXyA7R0Ynm12d9v9Sr8
+	 HGGv4CSASoPV6NixbGaslIUD1xfO3GJjSDBZrTkhcTkDnKTNJJF63Ib8ss3wYxFfCj5xA
+	 shT2eCgRUEsAOl+DxdYGO5t3DycHOvENhU9eYdZ16BuyC4oLV0pzdsx/CdWyzKUWTtcZp
+	 j/+MRPDW3km1qHD++zOqplBNtaB4xxQpi8RM5JrbGUchxMkX1XhAhzhQfSQ4ZB/kYOf7u
+	 NC+XakZ1lYIuOFLwLVTy+CfSvplPPeXr1HK/nX6UDH4QCgZ5dMj7nvVu7Z3hI1JvlNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102173;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zlJhOKPAYgVLHCzOReLjjL1tbTThNjMu5bxd++2+fw4=;
-	b=5Dr3IDIJGqwzISmTFO9BgOd3xDU0r9l/NYccA465ZKT1mPVPmb4MEk09H1xI6z6GiuUG
-	 xUo5Ar9S13egch6emTNw4TzIm/eYdY87Gkw9qMEWhFiAJdAB5Tfz+pGnGHK/pYOtDg1Aw
-	 qUpURebG7hZdjPw+d/soJR6U8MHf24cdEgDzf9dA+4oG8W2xfO6xB6+iEnTph9N+eA0dK
-	 BzEA1RhwPfqfs0n6hjqlwTGpQFCSRXqSihvGxOtLEE7/fqZcZoewXupwettoKSWdhsjyg
-	 W7tArYH/bna2UHVy54V+u4G7CxL4yK0/pdmc7+hlGE8r0dqnMDdxnJF8Ido14UPSLVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102712;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
+	b=T+b33avc6i/mkUyuDl4n3ekTyXiovxWHpNfP7tnzj8s+S3uJOYJPAQfgWHGwDZ7GlIFJ
+	 6utMqoxHr9HI0DE1JAksLK6TVgu22BrRxRrvYDgwTl9QfnoKg/YCfsEXFgRjG7hEgKOnH
+	 GMln2hGxrn+SznhHAlmrDXtMcoEVFUxE8dzuyhxj9Bbsb4nMuMGZITcMb73oi0ejc4pmX
+	 6jBVSrKVk3aZKGYoWHtv8xVRv2S9D6hNpoWKe96N2BqMLJt9sghUOGTj4iv5EXmWEnxwW
+	 bUnR4DOvzWps/CGcxCtvroauIRpUwMxyPSK4sMdHc6ZzGFWiTfh5ni15kSVH6Ns7KxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbpWHBdi;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB1F606A320;
-	Tue,  1 Dec 2026 05:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB1F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866AE606A31A;
+	Tue,  1 Dec 2026 05:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbpWHBdi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796102172; x=1827638172;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=zlJhOKPAYgVLHCzOReLjjL1tbTThNjMu5bxd++2+fw4=;
-  b=lbpWHBdixVp/kpU4ePB2KwWobp8jGFksOandrQ5xuHdV01RBzTY9y9WH
-   Nq43ft6JT9E6LwKhhQnPn/Beuy+wsYhx+1z24fYeGDSBXvgfqWfja/3nt
-   B/0GoPihG/95USdctun6ZwEzVQbUUw4XEO3mmHZUe9EpbLOnxCRVAfRzY
-   TOgELdZQIAQSt4N9JFTzCNNnNwXrTKk4x4ily6TmwSHCS80rJwYakX9w7
-   fc5ffSyzD5TZnZqUhcqQ+dxJallNCOAjB+xUICPu/CCpCeSZ9SFdAfJFN
-   B5erlLZjFi5pchr0MOFHBNny68t8Z+w7BTTT0ZmAv5ZBJmNYD6O+wyKTT
-   w==;
-X-CSE-ConnectionGUID: sAgG8zJ4Rfu60CAdFHcb1w==
-X-CSE-MsgGUID: 9SMpJTvjQ7m0EMVew7nZkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4851421"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4851421"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 21:16:11 -0800
-X-CSE-ConnectionGUID: pmjLvzsdT3K4XyDcC4g4CA==
-X-CSE-MsgGUID: G3QvItfaRlCwAVlCcJjwhQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13722840"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 21:16:02 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Marc Zyngier <maz@kernel.org>
-Cc: baolu.lu@linux.intel.com,
-	bhelgaas@google.com,
-	bigeasy@linutronix.de,
-	bp@alien8.de,
-	clrkwllms@kernel.org,
-	corbet@lwn.net,
-	dave.hansen@linux.intel.com,
-	davem@davemloft.net,
-	decui@microsoft.com,
-	dwmw2@infradead.org,
-	edumazet@kernel.org,
-	frederic@kernel.org,
-	haiyangz@microsoft.com,
-	hpa@zytor.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	juri.lelli@redhat.com,
-	kuba@kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	longman@redhat.com,
-	lpieralisi@kernel.org,
-	mingo@redhat.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	robin.murphy@arm.com,
-	steve.wahl@hpe.com,
-	suravee.suthikulpanit@amd.com,
-	tj@kernel.org,
-	vasant.hegde@amd.com,
-	vincent.guittot@linaro.org,
-	wei.liu@kernel.org,
-	will@kernel.org,
-	x86@kernel.org
-Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from runtime-isolated CPUs
-Date: Tue,  1 Dec 2026 13:13:10 +0800
-Message-ID: <20261201051310.3791344-1-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpivx+1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4C01F00893;
+	Tue,  1 Dec 2026 05:25:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796102712;
+	bh=qLLnv/LCBr55RKcJsbUhy17dW6pYjZus9CfaVan69gA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=dpivx+1Aj8UHZ5TdBLXg24Q+FqaeBxU1AMjsjbwdx2rk5EclNM5vOIKy/O9MtzcHw
+	 k8QEuU+kjHN+X+zk27hZSD13eLXt9Qy7ppGIPEiWG2g/15Jjgb4DPhORR3RG8PcQNb
+	 JdXr3Qcey5tlTbXdkbvqhkWLytZsrSdEY3F+JcLo7NKQGTH7m4L0O9I1osTF8+scDo
+	 qTxUx7Yb7ybviWledEKtjyTzqJJhqvjCEoyAIvkG8lvVVuaEvOl1JSxB+0dbDi0VZx
+	 tKsL6FYoLHHFW1PSXxSLu82qbnS1FK+VHDgQ402cbVFmtPEBmxFezqswqiWG8n9JzS
+	 +OvjxePHVvwIg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
+	linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>,
+	Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org
+Cc: Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 2/4] attestation: Move the ARM Realm Token
+ tsm_report driver
+In-Reply-To: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+References: <2-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+Date: Tue, 01 Dec 2026 10:55:02 +0530
+Message-ID: <yq5ah5gx609d.fsf@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,13 +74,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Please ignore this series.
+Jason Gunthorpe <jgg@nvidia.com> writes:
 
-It is an early work-in-progress version; please do not spend time
-reviewing it.
+> drivers/virt/coco/arm-cca-guest/main.c is a bit broadly named, but it is
+> the driver for the Root of Trust inside the RMM, which the guest accesses
+> only through RSI calls.
+>
+> This is commonly called the "Realm Token". It also has 4 measurement
+> registers, but there is no driver for them in Linux yet.
+>
+> Move it into drivers/attestation/arm/cca-guest.c.
+>
+> The simple rename takes the arm_smccc_driver for SMC_RSI_ABI_VERSION along
+> with it. This isn't going to work long term, but Yeoreum has some good
+> ideas on how to split multi-function SMCCC interfaces into
+> subsystem-specific drivers that will solve this.
+>
 
-Sorry for the noise,
-Kris
+ [ ... 150 lines skipped ... ] 
+
+That creates quite a bit of confusion around the guest driver. The CoCo
+driver, arm-cca-guest.ko, will gain many additional features. The model
+I have been working towards is for arm-cca-guest.ko to be the driver for
+the arm-rsi device and, depending on the relevant conditions, register
+with different subsystems. For example, it registers an attestation
+device by calling:
+
+	attestation_cca_guest_register(dsc->realm_dev, dsc->binding, tsm);
+
+attestation_cca_guest_register() will be provided by
+attestation-cca-guest.ko, with the implementation in
+drivers/attestation/arm/cca/da-guest.c.
+
+IMHO, drivers/virt/coco should remain the location of the CoCo driver,
+which should manage the arm-rsi device. Once tsm_report is moved to the
+attestation framework, the cca-guest attestation driver would similarly
+provide the corresponding registration functions.
+
+-aneesh
