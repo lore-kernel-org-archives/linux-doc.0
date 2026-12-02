@@ -1,65 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205828;
-	b=g4obRqBNB/fWsfQhVWlsoexYtHOub7vIG9Ax4Ziply1yggHIl02/lDjDtt8xZllWPPD/
-	 cIY/VIvIbdOBObL7kz5e4IHzKVcTQIHxD9i6EqMRRBiZdC/2/uGHkjeXGc0y8FdnRdnFd
-	 wHT2ry7IE84zM3lt/StlxhhUB5++QROI6WCJ3bnf/Prf17LILNszNh47neFFo6WghQGPP
-	 JDkcAUsHoKlM8MCHwitpxbt5Y+PPKewrXfa9w4TfTTPpEcnPwrqtU1yOxMMddZCmcG3JD
-	 mQUfaRmKfkxztVo3VTLer21T+ZGT3ya3DQv++8v9lVXXlPyOsLq5k/W0HMRZPKIItXA==
+	t=1796206125;
+	b=U1RV8k6S4MNfVTddvetpgwTPis5GRr6lh8i0rTSTigEP7cT7877tKbnr/t0F7GFAe5q6
+	 1jQZgoT8yQLe/DIqMgzcpij/ROyAAsYcpWl2kH16xSiIPLZ30dehvd/NJh8iE4muV35oR
+	 xiqmnPoONHrbXhYW+mtIVxQ0mxOhQK9ZMzb7Qw6Pnlx2RBWqs1q0tTDzFqwWPjaEQUsFy
+	 MCF8MnKw/b8jmxKTJ68JkHzGnkdPBmCaKLEoP0UFzGQEBkI6TPRW5r0uMR4I1BWcdZnoH
+	 k22qS65cATjV2WLOpXT9/F9svthwFC38ZwOsuhcrhBLvWCHK6XwyZmPnB0cnZ+xil3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205828;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7mSjPRk+9j4BUhUQXPS4Fh2yvpES8ayRybYpXPOrU1Y=;
-	b=3IbMsTfvx68ICUgrvugPOaFvo3HDc/VDvkutplcBxcsjFAQQ+oTSBSbUviWEPkmALTpP
-	 3CgrwrAyGz7MQrhXxQW33OSp4CFfRlLvYJPjovvLGqw0Vp4yqteiLAveWiRi8cT7nW3ZO
-	 b+BxuGSb2vGK780rZgrUbWXIQifNNe/MDLJgCpJ5QDzoCCzGgOsKml/BDov6ckqzi5PKR
-	 PrhOsWsKEzUZkmZmOYX6WIQWvvhalxFSkW0/iKO4wNtiweD29IiOFyLsx8UCU+La6737/
-	 uu6Lhsk3mmp5VSwY9bmKLSYejNailoRB4NEh8jVOeACuTqhLZHTNuTejxNf81YGHkzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206125;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	b=whcs3oPs6TDNX3lXQ/z4yKdouDHNWMxh4LRGqSN8Ehwm5pLOAaTYCCgMT/grwa2Zcqds
+	 /fxbEaYqDtgn1C5UXjX6SOqdKOzr9Vknjdu7OqkocQGklQFQ+e+NZmjFW4HXfC4IIZDF2
+	 8FOUMKUs0t72Im8d/bZGnk5q9lJuGmM0rRsUm9tcdTQqSG+89t49Ocy7ID1DswOVZrV1C
+	 HAxabGcu3IMmK0GWV3GwTRX8vgeYN5j4afek9Wr3L0Wdl4bCuZKl7xXQeokzkJ7PuMW4s
+	 b3Fa+jIzHlwzWCA3fRNPyXwvw67TBtsgCbBYXV6PO/tbX0BvdpglY1zwIl9WLe5KVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=I8iER0yq;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D25D606A322
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 10:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D25D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90706606A329;
+	Wed,  2 Dec 2026 10:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=I8iER0yq
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RKFZZlyO2Yu0zEOqdmdE0JhATzfRQVWzuftc9g7wnmc=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796205826; v=1; x=1796810626;
- b=I8iER0yqt8jfYds+YruHybBKO1nLtvoKMYHdjZir8D/QbAgEcEPzC2EG1H2ih2MUHbJcIfRb
- PoP0fu8Qlw9p6hkwjsdaxwYtRLXAijj0hk5MJe87cthEg6E8pdwl8HE0b04JJuso5f5zP1WXbFe
- tWhpQ28+W0MCAJTjaCXiIYZWUp9gVWWsRgoDFWNCm7RBGQIg4nTAsAG3zaoV6kn37Q0mzYMC+wB
- BkkDUopjvFhNJlh/iXY8odf9Vo/eG6vZmczYtB88u+hU6krgeOJUqo13iKaMhiQVw2RJurv92PD
- H5cjWNRBX0xqpwzzrTYSuSGbKGPiCp4lonpTMVDQXQRfg==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a32705b60c6f6ac9;
-	Wed, 02 Dec 2026 10:03:45 +0000
-X-Mizu-Trace-ID: a32705b60c6f6ac9
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 18:03:35 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 22/25] docs/zh_TW: process: sync license-rules.rst
- with the English original
-Message-ID: <aw_s9_tSGGj9g9eM@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-23-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6e1WYA+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94DB61F00927;
+	Wed,  2 Dec 2026 10:08:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206123;
+	bh=q2Kvc0IYljwYUznE2KORz9nhVyEdkoeblsjTfxwjcc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m6e1WYA+nnCmAsBsTH2haRhLOVbzxu1YlvQw/o9RK+5QXtvYknkCqtNPo9Y8sQd67
+	 AihOIZyd9qgPucsVftgtmBVXiiAODlhXHOktOzuaaYdGOqbeupIYd5Qhhhx72JNkQi
+	 8582Mb6AI8q6b3O3Wc1qhSAU8AE3jGsZ2er/xsRQ6u0tcefK4QjvpuN9oORwAQuFqS
+	 8EAh2CWS7cFtY4Pe5mNm1dMVA5jvV2GIlNRfLIg9Lr7VKqGOkmaxN7l/KekE+huLT+
+	 X4CIl6Fv5fyO7JCMJR9YlI+3qPibQM/cs1/LgNtbIm9AUA22H3SGPepyCSS/qbkMIv
+	 ewfHq05BbbulA==
+Date: Wed, 2 Dec 2026 12:08:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw_uHbrZwtRzu1s5@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
+ <aw89-6Z7cNQXs_zr@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,57 +119,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-23-chenyou910331@gmail.com>
+In-Reply-To: <aw89-6Z7cNQXs_zr@kernel.org>
 
-On Mon, Nov 23, 2026 at 07:02:13PM +0800, Chen-Yu Yeh wrote:
-> The previous update was marked as synced to
-> commit ebf1bafd0907 ("LICENSES: Explicitly allow
-> SPDX-FileCopyrightText"), but the content still predated several earlier
-> English changes.  Bring the translation in line with the current English
-> text:
+On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> And if the patch set won't fly, I'll discard it without second thought.
 > 
-> - point the deprecated licenses at LICENSES/deprecated/ and use ISC and
->   GPL-1.0 as the examples, following commit 6132c37ca543 ("docs: Don't
->   reference the ZLib license in license-rules.rst") and
->   commit 62be257e986d ("LICENSES: Rename other to deprecated")
-> - add the missing "Dual Licensing Only" section from
->   commit 8ea8814fcdcb ("LICENSES: Clearly mark dual license only
->   licenses") and renumber the exceptions section
-> - restore the Linux-syscall-note example and the "/\* \*/" literal
-> - fix the mistranslated purpose of the MODULE_LICENSE() tag and the
->   numbered list markup of the "Placement" item
+> I can measure this and if the quantitative facts fight against what I've
+> been doing, then I can at least fail with a peaceful mind :-) I also
+> proactively want to prove myself wrong, and there are odds that of that
+> being a legit outcome. That'd be totally fine by me.
 > 
-> Also localize a few remaining mainland terms (表達式→表示式,
-> 通信→通訊, 擴展→擴充, 行業→產業, 當前→目前, 導入→匯入).
-> 
-> update to commit ebf1bafd0907 ("LICENSES: Explicitly allow
-> SPDX-FileCopyrightText")
-> 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+> The topic is complex enough that I rather trust in measurement than
+> arguments (including my own ones).
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+and instead of deleting kselftest, I ported it to use Cells uAPI via
+in-kernel syscalls. The commit was renamed as
 
-One issue below.
+	"selftests/cells: Add Cells test suite"
 
-> ---
->  .../zh_TW/process/license-rules.rst           | 86 ++++++++++++++-----
->  1 file changed, 65 insertions(+), 21 deletions(-)
+The code for kselftest shrunk to about quarter of its old size.
 
-[...]
+I can run it either with Cells-enabled kernel or, with nsexec-enabled
+kernel by issuing:
 
-> @@ -337,8 +381,8 @@ _`模組許可`
->     許可證資訊（SPDX-License-Identifier），也不以任何方式表示或確定提供模組
->     原始程式碼的確切許可證。
->  
-> -   此標記的唯一目的是提供足夠的資訊，該模組是否是自由軟體或者是核心模組加
-> -   載器和使用者空間工具的專有模組。
-> +   此標記的唯一目的是為核心模組載入器和使用者空間工具提供足夠的資訊，以判斷
-> +   該模組是自由軟體還是專有軟體。
->  
->     MODULE_LICENSE（）的有效許可證字串是:
+	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
 
-I guess we need to use English "()" instead of "（）" to make it
-rendered properly in html. But we can leave this matter later.
+nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+executes syscalls I introduced and pre-existing syscalls, such as BPF
+LSM shenanigans, which is a sweet spot complement to what I've created.
+
+I've now peaked the source code of Cells a bit but it is not comparable
+to my code.
+
+My code is not specially awesome kernel code but I mean... Cells is just
+across the board quite bad stuff. There's no other way to put it.
+
+It's now so that I finished the job; and Mythos finished the slop.
+
+So we'll wait for it so that we can let it win this artificially mounted
+context :-) Love this reality.
+
+Br, Jarkko
