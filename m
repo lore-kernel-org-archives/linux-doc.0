@@ -1,103 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245604;
-	b=paHJw0NBCNjsSDw+JsvFwXE2i6SbIyxvenP2hPP+fCFnmG6TVt90efgh6+Rmqdc2ca5Q
-	 QO7ifRqVUmDRP4G7WR7ROhLLQW5GUpeQDcBrfMm+fAKNZQp/lCBQsbw9zeOt1iOQBxYWy
-	 kRfiZ5lCVXg7xTPPnZTvhBaAKNPtRGfstXOVKjlHLewWilqi3WEEtgKZ36n8oaCG4c+S0
-	 NTlii0AM9B9n2u9Sfxve5ILMSQzpz/8BP9Sp5FLqDChS7SkaPfla9u5It/7JjOYkYrwNS
-	 EGKrPhaBnHk8P7TEuRa3m2T4rk9RKykb8Ghx15JFDAsVAeeMQDDITfKgxYmIpV7rLlA==
+	t=1796246496;
+	b=LuzXszm5qwLNtQKRe6J3tHcTCIis4dtCVKw9ATPqEBlyBzpyrnsNVsA6y7N5xjAFCmB9
+	 q3OTa3P3uWsqoeAvf1KQEKA3lKyGM/HAmWiv2TuXfabx57uDNrpJ50v8uMUdQ+nUkXxUy
+	 AylMKGfoaoFKtfrcvgxl3B9WD+qlfRzdb/1GAZVUQl6ehq4hQqFdwEDUaFyMNy8YPJ64p
+	 k1tbK9bmsmOvL27cEYD2A9DwBxN65qnV45+hbHbi9DP9sC2XNeAWlLTZ03EELSMCH29iR
+	 xqq/BZClnzkDqnA5xFfbcpeBd8v4EZWH+6WtW/2QRu2mdVb4tQzNfJ0FlyplvfbaWEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
-	b=dmTnvTq9XY1337YUfM1zBgNq1S7BJJ7EHhpYK7I9wCC0Iwl0J9uk1yXXN7ugwlBduojd
-	 /Oh+Dh+QGCTJMPE9lEZuO9Yv+cP+5o8mAESAO8YkvVAvEJr6HHtuiPpRxBwZL6/PbgOEO
-	 gqZYNxUAPoafYP3bCFQ9L+Fi4k2PVuXy+24Gll2CMcYY8gdzlJFlaNn9ZK7bbUHINXo1X
-	 Y4y8tKA0HEYw4PyIa3y1JTJG/swW3fOQESA4rW5v6NAogSfpBesXwfGjhvYW/nhFUn7TN
-	 ufq72A3+P0TAO8uarM3SAw0R1t/Kbv52XBvb6jGDI2QPPtv5WrA1bD0uvTebaw2hnCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246496;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=z8gnjv/UM4ImQY8OOuormJBN278/MPnTL+KXvR76+Sk=;
+	b=OVtm3/C1iYGjDB6xk2xNdzORvIi7eRBeltGWfAeyGV211qDd4BP5FoBeSTJM71gepw5o
+	 xN+qTJD20yk8HnWmpsVGaoKMLQ2KygpeuoYdVDO+uEedMAX3NRaSkKi02tHwdGWbqeFz5
+	 nCPWeRBPdNPmQ388HBEau5QqsArvEx7MZqT4wyh7SUeS4Aa3yQ59hXxFTw8u7HHuie5B8
+	 3mjz5HHuf4Z5tRKPXyCL2s7kOLQyUbGGgJWip+DuLRC+DW1Wh5SEy6ibzdI1V3scXovUA
+	 +A6X/mwRoiqxRTg3x/L+CmuMH0M3E426X6BLZaJcBRZ6Xr9/TNBEWNfd/smESwHPl7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b="CiaL+W/F";
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hNUz+3CT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iiWFiZLy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC291606A32D
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 21:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC291606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608FA606A32D
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 21:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 608FA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=CiaL+W/F
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862b090e41eso6904133a34.0
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 13:06:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hNUz+3CT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iiWFiZLy
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LGd5a1425039
+	for <linux-doc@vger.kernel.org>; Wed, 2 Dec 2026 21:21:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	z8gnjv/UM4ImQY8OOuormJBN278/MPnTL+KXvR76+Sk=; b=hNUz+3CTbty6RBAx
+	mtLAdKwLolDLgY/pILH5ydEhD85TSUBgDrnyEpW9WwwjH10XnDgXYQbbsT9udxfy
+	RkiGe1mjkr6G3xfAUQ5KGZlh5lYpfQF01hF5DsQHA3a5yiiTWCK+t1JP3Gt9ncxT
+	Cy9bvcCr+ukE85R8x4ldKF6hk++jbs7f2uRK2+m+uKTpqGEEMt9ZXIYVOtb4CmME
+	HVEB+vshyxQQgugujQRfYHoShrDaQKXujXYul799cRixzv6HBnJAUAhUce5qyLI3
+	DNjikTtxbA8gTOWVLg5wygA2L8JlFPXOAirGNhEaH13dvx3MSykTpBK6/7TpJmfH
+	GnstBQ==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jamyp9psx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 21:21:35 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b592e9841bso14803284c88.1
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 13:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796245603; x=1796850403; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
-        b=CiaL+W/FJsDigJgsTENd2wucBk8Mr0cml8dBtfZCbPuHYOWLHYIMmDiS9DoNzJ1uS2
-         tBQWw8OOSzS5PrCtFRXArO0rq5u/Ke8iaYmXALzPtOd+XfheYoU4CFEirnLWKLvS6PAF
-         mxp9rDr9kCZKnFMNZnWeRBZ/haT34S4ARJnBjPznyaiCQKqN4j/X64hxkVG6aw+Tnxgd
-         peKUdUdV7mxGmXtJbgu04FJtfNBW3/OHxeRxq0Bx8KTDTXyCnimOgnowLjm9XgCTXjqL
-         Yc8oRPhh75IwqiGXoBVOgRLJbYw9wFbCPB1Gc/GLaunOzKf6/sc+ZK04mMyM74G6UupB
-         fSbQ==
+        d=oss.qualcomm.com; s=google; t=1796246494; x=1796851294; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=z8gnjv/UM4ImQY8OOuormJBN278/MPnTL+KXvR76+Sk=;
+        b=iiWFiZLy0/9WJ3ZSF40jIo+h1rB7MIgVfIk+gKjB6u0iby+SKJYX9FaBX8tuMruHYN
+         NMxP+o7svbFh1mSYZx1tnDS+uS9T0itO/rDi8tzCOpoJRg8oJknVBLSVdFsBLiwNte4q
+         XHXTD6D2dmGWtcP8bPZBCQ0lscD/42Xw8ifQJANveX79Eycd4zPfvyYx7cr8wzeeLe7K
+         Fr33kjvDhiKRGAmXtxXZkZO0AyRv7n9/aLMzTNWM5rEm2A8bEqaCh8i3zPUM7b3BwSbl
+         b5OhUhj/vm7m7hmdsnrwDJNwC+vFsZwuqywz8laALFnMJ+Xn6y+khKfhTeICe/UtHXDP
+         Sakg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245603; x=1796850403;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796246494; x=1796851294;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
-        b=LPXFQoj5AQhqp/Xiau+CacVRN6dL3ZGtsrMrLayDkuHMiJGthu50PlaBuq7BqgMPqB
-         4X5kWFjdvZFa73Wc22oOX04na4r6usGiEFpim1OlXIrIN6UZ7yS6dKLWzgcflomEIZOQ
-         q896cAwPHF9aDkJKM9gzCaYV6xG1AN1+pTVBcfHuP22nvE2I1tdvdSgOGSmmqQSyoeDJ
-         1hvKzcfgVES+OwQIPxjaR07kSP+uTjROVF0xOm8uRjMLsGz38UJAQ/rkExEC8PlSDomH
-         EpAKXyVwnTw9XwrPbT/4HZpXPR6LNI1+R7i2SNN2o7PtzixDyhWksw3O9m5IT5zan4p4
-         1Vmw==
-X-Forwarded-Encrypted: i=1; AL+hErHnvwT+EF22jfx/BLkSKpdPJ4H+Pap/rbxQrCD96DEsvj2K5iw/YHZQmUHhfGFSdpNfKP6ra84aMI0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91Exzry90FFlgtHOQzqhRgWa1wOiBNgy5WYFZZQY/SxHWt5FKj
-	7gZqLplVwGM9uK3JZEqgjicd0b435rTr8fyab8M3x//QBLZif1nw5Ch2gt1FckO9ifs=
-X-Gm-Gg: AZFdTZetgTRi3RfUOdv586GLKW2p5TlIHQDZq5rYLdox/xuUSyzyzq9/EEyvE9vlM+j
-	t587Oa1ZouBeco9SjxivTyWfSBg+VqjrBrs0rMl/+sbJyOTJJ59gLmZa6ypzsSZ4JdWX+bjHoYr
-	qzbXUKeMKDgU2YOC4X/QC1xAtH+6SZi7qvQtkJSo002yM8yVPQVop1o4muhOJmr88GCzfT67kEg
-	yU1GAsC8g1tx4Of4+Ga5f3amrN4xh6ENHAz1W9h4DhJhIZf2RYylvV4W/80kVfKqBAEBL1VRuiq
-	5gwl8bD9LYUy6tnTd7ABL6tAobvparpESMLSmlQeM80VuJqs0OQq5TTJFHiHxgvyDIUOpRWgMCX
-	0gbmNnMXocHnulzZhwEi0hd3/fkBLuiBJR5Es5XVc5gJsCxteXBDV0f3PT5lFp9FAmtVKcwteCl
-	PE3zkRmy72eVxur3IoU+O4XaSKSDU3PtUIwuTBf6/SxZ21NCdgrJLnb80i7Qp7G2O3lCuNRfgfI
-	MQP2g1zO32pwSJQNqrPWQUYHPnbtAhDBAxC29CknDUkIqhFzNwWOfpE+cFHVP7kyOEYYYPzFY+y
-	/y49iTKmnw==
-X-Received: by 2002:a05:6830:b14:b0:81e:a323:f3bc with SMTP id 46e09a7af769-86315963eaemr45178877a34.13.1796245602581;
-        Wed, 02 Dec 2026 13:06:42 -0800 (PST)
-Received: from 20HS2G4 ([2a09:bac6:bf21:1923::281:c])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dd6d8sm29336694a34.10.2026.12.02.13.06.39
+        bh=z8gnjv/UM4ImQY8OOuormJBN278/MPnTL+KXvR76+Sk=;
+        b=BrDBDiRlccT6RZJ/uWLxIB+6DjEHuctmUe2FSUbw3XY/Q0TDnfdJsZTzDPXzzlebr5
+         ncVUJrSyfawdvdBKHlvMrgFVmt0LY3ywkbvuhviMTCDxmwxwDkpsfkUeSor/HQYFTFgK
+         v4yDyBmBBIwBXZnbo14VxvehpW1OR7r6iXJEjzeIfw/ghzKqiDwmyI5JJMB5ULiMQyWu
+         AtnpazeFCNAeMwg7BQIhfQR8h/U+rt7ySOB2sAJ2yaGWc2hvARP8zF3wejBA9jZbbkXS
+         IP+Ub4k8mNA+DYO4F3jgfvru2sWoL64Ft5oM7mydQ5DPXjzIVhxmGLAFGH02m+Hk3bOx
+         RC0g==
+X-Forwarded-Encrypted: i=1; AL+hErFR0rTvniEJE3a7ls5v6SBFoQuWh5IIdLWb6Bd7YpnKXgy0ovz8Cn8x1pMy8sPtRSgc1cqdav/XgJE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SoWk2NxD3JF3BZMOYGQoXd6z0MN/tQV2Q20Q/pBKScy/lagSO
+	M8ykTKDdyGCvo94IFm2Y/LdwWuSeBpAaIH/8mL+I1s9bCgKxpzzhoDNJYzuu+rBGUbSU6yyAApL
+	Kzew5PG/uqe9OJEZvuls3qOkpg/4Z/C5LRwV6sevR6LuosEgrA14NsyG563IwIE0=
+X-Gm-Gg: AZFdTZdkNVjQvW69lUkwhA6P/l5LT/rRixH6g9HUsxtWAAOzz96llVQBvYYTFyJNdUh
+	+30hpu7LSBCvgAvggevXq6IpVV8OsuO0ipJWT71IX+TDaGGu7J2yEs4cQuwXQ287VECjIAk/75R
+	xfNxTsOWivUZWDF10qBKvDgG30RSpHSuf163p/FGdb9Mb1PvoWLZGh7AMedLhr37AgW+u6+HcFC
+	vPArBGvbig3vKr8FKMIpUqsKN3ojEDxUmOHaorUJ63w3CB9FWnNUJwSDocKHqvZi8VvZL+0oSGr
+	8zK2ybNTQOfAMh3uoLiOMoPTNW5XUqDv+47ZljP2Gc/yRyMejk9Y1q7JiEWE+S/mH1AlfAYigmv
+	8Oyxl6ikgO/DKXowPguKpXCN4RMVGfLsyWgPInqMf549ii83XsNTDxumJwAMIpX8RbF9QBUlmeE
+	6xf7Tp/xJFeKaLJujEMmv1DCLigWQ=
+X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr11176253c88.15.1796246493608;
+        Wed, 02 Dec 2026 13:21:33 -0800 (PST)
+X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr11176224c88.15.1796246492911;
+        Wed, 02 Dec 2026 13:21:32 -0800 (PST)
+Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm156833809c88.9.2026.12.02.13.21.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:06:41 -0800 (PST)
-Date: Wed, 2 Dec 2026 15:06:38 -0600
-From: Chris Arges <carges@cloudflare.com>
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Paulos Yibelo <habte.yibelo@gmail.com>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	virtualization@lists.linux.dev, linux-um@lists.infradead.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH RFC net v9 5/6] net: virtio: compute the outer checksum
- of non-GSO tunnel packets
-Message-ID: <axB_NPcujvScN_OI@20HS2G4>
-References: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
- <20261202.rfcv9.41657.5.zakinko@snowrabbit.org>
+        Wed, 02 Dec 2026 13:21:32 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:21:26 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+        Ard
+ Biesheuvel <ardb@kernel.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>,
+        Justin Stitt <justinstitt@google.com>,
+        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers
+ <ndesaulniers@google.com>,
+        Palmer Dabbelt <palmer@dabbelt.com>, Paul
+ Walmsley <pjw@kernel.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan
+ <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
+        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+        Piotr
+ =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
+        Ross Philipson
+ <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can
+ be used
+Message-ID: <20261202132126.00003151@oss.qualcomm.com>
+In-Reply-To: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+	<10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -107,107 +149,168 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202.rfcv9.41657.5.zakinko@snowrabbit.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX6wpI3wvQBtlS
+ KDA8OgrAYsjxaSUb+FApQdHV8lKSJ4q5Q1dK2jlDFV1HhpQ6hxwPb/swm0YfJSPDuJTUFYcCuPT
+ ymyD4gLjlTHc6wgM1GnOBOaE8uvGcPM=
+X-Proofpoint-GUID: 7P0aSza8p0RiT9p_S4q-8jJW1w60CXAy
+X-Authority-Analysis: v=2.4 cv=U/8Hnuru c=1 sm=1 tr=0 ts=6b108bdf cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=WZJADADnZ8VQ7vuQ:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=hxPuknAiZnPdgHUYtZ8A:9 a=CjuIK1q_8ugA:10
+ a=vBUdepa8ALXHeOFLBtFW:22
+X-Proofpoint-ORIG-GUID: 7P0aSza8p0RiT9p_S4q-8jJW1w60CXAy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfXyJ7tUjCnnu2m
+ uDU4uJviUrkTkPscCEzU7BCm2Kiu6xx7/3UiegwWXqgRXCIyKnVOKuedYghErDqg0SY4qU0Np6X
+ NEa1lfNV7qg/3V2mavzhyZ5eY5FrjBG7lAcoFLxH60r02QPrJU1sa602E07+gq3MfqZD6nCIISe
+ Byyb+myPxT1p5cL0BJ0bHvDXqLvmCW/oRC04w/cx+AeyfalAEM2y7UAXZ144P/z5R1s7I0Ug2Vi
+ bMOnJOmzIwgeSqV65bK6s/0XSbjHayvbxfQLLNtCKFoyxnvZ7eUSRTUZR44YX8sk7O9/tIAC2NL
+ YoHHTfqC/lnnt2id+Mtmwx+OwpJkkFd5HgkDCBuK4c2JKuupjrJzlI3dGSOO7SYsLAeD8lCpLaa
+ Way+MTe0c4Avm81AyNdXe3IKXwMryJMqq+cVrOpMS3Dh68q/18JZERRP1wPv0c7Gy4feD+8I9JS
+ JyKYTJVtVi4Yemt3ZAA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020085
 
-On 2026-12-02 13:00:00, Showta Ishizaki wrote:
-> A packet may be tagged as UDP tunnel GSO and still be too small to
-> segment. Then nothing consumes the pseudo-header seed the sender left in
-> the outer UDP checksum. The GSO layer is not run, and transmit checksum
-> offload completes only the inner checksum, so the seed goes out as the
-> outer checksum.
+On Fri, 20 Nov 2026 13:52:03 -0400
+Jason Gunthorpe <jgg@nvidia.com> wrote:
+
+> DRTM is defined over SMCs, but if the stub blindly issues an SMC the
+> machine might crash. To do this safely and automatically, the stub has to
+> extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
+> then check with PSCI if SMCC 1.1 is supported
 > 
-> Zeroing it is not an option either: IPv6 receivers drop a zero UDP
-> checksum unless the tunnel opted in (RFC 6935, RFC 6936).
+> Implement a really basic ACPI walk down to the FACP and pull it out.  Be
+> strict about parsing the ACPI. Put it in the drtm file for now as it is
+> the only expected user.
 > 
-> Compute the outer checksum when VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM asks
-> for one: with local checksum offload while the inner checksum is still
-> partial, or by a full sum once the inner one was completed in software
-> because its metadata did not match the packet. Such packets no longer
-> need to be dropped.
+> Follow the overall design in the kernel and finish up with trying to call
+> ARM_SMCCC_VERSION_FUNC_ID like the kernel does.
 > 
-> The addresses come from the outer header in the frame and the length
-> from the UDP header. udp_set_csum() is not used: it is built with
-> CONFIG_INET, which virtio_net does not depend on.
-> 
-> Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-> Suggested-by: Willem de Bruijn <willemb@google.com>
-> Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 > ---
->  include/linux/virtio_net.h | 105 ++++++++++++++++++++++++++++++++++---
->  1 file changed, 98 insertions(+), 7 deletions(-)
-> 
-> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> index 714b20acd38f..9fb71a5ee991 100644
-> --- a/include/linux/virtio_net.h
-> +++ b/include/linux/virtio_net.h
-> @@ -8,8 +8,10 @@
->  #include <linux/netdevice.h>
->  #include <linux/udp.h>
->  #include <net/ip.h>
-> +#include <net/ip6_checksum.h>
->  #include <net/ipv6.h>
->  #include <net/tcp.h>
-> +#include <net/udp.h>
->  #include <uapi/linux/tcp.h>
->  #include <uapi/linux/virtio_net.h>
->  
-> @@ -553,6 +555,64 @@ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
->  	return ip_proto == IPPROTO_UDP && outer_th == thoff;
->  }
->  
-> +/* Fill in the outer UDP checksum of a tunnel packet that is not GSO.
-> + * While the inner checksum is still CHECKSUM_PARTIAL this is local
-> + * checksum offload, as udp_set_csum() does for udp_tunnel_xmit_skb(),
-> + * and needs the transport header at @outer_th.  Once the inner
-> + * checksum has been completed the datagram is summed in full.
-> + *
-> + * The pseudo-header comes from the frame, not from the seed the sender
-> + * put in uh->check: the addresses of the outer IP header and the
-> + * length of the UDP header, which skb->len exceeds when the frame is
-> + * padded.
-> + *
-> + * udp_set_csum() itself is not used: it is built with CONFIG_INET,
-> + * which virtio_net does not depend on.
-> + */
-> +static inline int
-> +virtio_net_tnl_set_outer_csum(struct sk_buff *skb, bool has_eth,
-> +			      bool outer_isv6, unsigned int outer_th)
-> +{
-> +	unsigned int thoff;
-> +	struct udphdr *uh;
-> +	int ip_proto, nhoff;
-> +	__be16 proto;
-> +	__wsum csum;
-> +	int len, err;
-> +
-> +	/* virtio_net_tnl_offsets_ok() has passed; this finds nhoff. */
-> +	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto) ||
-> +	    !virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
-> +		return -EINVAL;
-> +
-> +	err = skb_ensure_writable(skb, outer_th + sizeof(*uh));
-> +	if (err)
-> +		return err;
-> +
-> +	uh = (struct udphdr *)(skb->data + outer_th);
-> +	len = ntohs(uh->len);
-> +	uh->check = 0;
-> +	if (skb->ip_summed == CHECKSUM_PARTIAL)
-> +		csum = lco_csum(skb);
-> +	else
-> +		csum = skb_checksum(skb, outer_th, skb->len - outer_th, 0);
+Few trivial things.
 
-After doing some testing, I found that non-zero Ethernet padding causes
-full-checksum fallback to product incorrect outer UDP checksums. I was able
-to fix my tests with this change:
-```
-	if (skb->ip_summed == CHECKSUM_PARTIAL) {
- 		csum = lco_csum(skb);
-	} else {
-		if (len < sizeof(*uh) || len > skb->len - outer_th)
-			return -EINVAL;
-		csum = skb_checksum(skb, outer_th, len, 0);
-	}
-```
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
+
+> diff --git a/drivers/firmware/efi/libstub/arm64-smcc.c b/drivers/firmware/efi/libstub/arm64-smcc.c
+> new file mode 100644
+> index 00000000000000..a722522e1af85e
+> --- /dev/null
+> +++ b/drivers/firmware/efi/libstub/arm64-smcc.c
+> @@ -0,0 +1,212 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/* Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES
+> + *
+> + * Determine if ARM64 can use SMCC 1.1 calls.
+> + */
+> +#include <linux/acpi.h>
+> +
+> +#include <uapi/linux/psci.h>
+> +
+> +#include "efistub.h"
+> +#include "arm64-stub.h"
+> +
+> +static bool efi_acpi_checksum_valid(const void *table, u32 length)
+> +{
+> +	const u8 *p = table;
+> +	u8 checksum = 0;
+> +
+> +	/*
+> +	 * Nothing this code walks is remotely close to this large.  The length
+> +	 * fields are firmware supplied and are used to bound checksum loops, so
+> +	 * cap them to avoid checksumming forever if one is corrupt.
+> +	 */
+> +	if (length > SZ_1M)
+> +		return false;
+> +
+> +	while (length--)
+> +		checksum += *p++;
+> +
+> +	return checksum == 0;
+> +}
+> +
+> +static const struct acpi_table_fadt *
+> +efi_acpi_find_fadt(const struct acpi_table_xsdt *xsdt)
+> +{
+> +	u32 nr_entries;
+> +	u32 i;
+> +
+> +	nr_entries = (xsdt->header.length -
+> +		      offsetof(struct acpi_table_xsdt, table_offset_entry)) /
+> +		     sizeof(xsdt->table_offset_entry[0]);
+> +	for (i = 0; i < nr_entries; i++) {
+
+Might as well do
+
+	for (u32 i = 0; 
+
+
+> +		u64 address = xsdt->table_offset_entry[i];
+> +		const struct acpi_table_header *table;
+> +
+> +		if (!address)
+> +			continue;
+> +
+> +		table = (const void *)address;
+> +		if (!memcmp(table->signature, ACPI_SIG_FADT,
+> +			    sizeof(table->signature)))
+> +			return (const void *)table;
+> +	}
+> +
+> +	return NULL;
+> +}
+
+> +static bool efi_arm64_smc_conduit_available(void)
+> +{
+> +	const struct acpi_table_fadt *fadt;
+> +	const struct acpi_table_xsdt *xsdt;
+> +	const struct acpi_table_rsdp *rsdp;
+> +	u32 length;
+> +	u16 flags;
+> +
+> +	rsdp = get_efi_config_table(ACPI_20_TABLE_GUID);
+> +	if (!rsdp) {
+> +		efi_debug(
+> +			"DRTM: ACPI 2.0 RSDP is unavailable; SMC conduit is unknown\n");
+
+It is long anyway, so definitely go longer and avoid that ugliness!
+
+> +		return false;
+> +	}
+> +
+> +	if (memcmp(rsdp->signature, ACPI_SIG_RSDP, sizeof(rsdp->signature))) {
+> +		efi_err("DRTM: ACPI RSDP signature is invalid\n");
+> +		return false;
+> +	}
+> +
+> +	if (rsdp->revision < 2) {
+> +		efi_err("DRTM: ACPI RSDP revision does not provide an XSDT\n");
+> +		return false;
+> +	}
+> +
+> +	length = rsdp->length;
+> +	if (length < sizeof(*rsdp)) {
+> +		efi_err("DRTM: ACPI RSDP length is invalid\n");
+> +		return false;
+> +	}
+> +	if (!efi_acpi_checksum_valid(rsdp, offsetof(struct acpi_table_rsdp,
+> +						    length))) {
+
+Could use acpi_rsdp_common instead of offset in the combined structure.
+Not sure it is much clearer though.
+
+> +		efi_err("DRTM: ACPI RSDP legacy checksum is invalid\n");
+> +		return false;
+> +	}
+
+
+
