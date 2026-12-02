@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224955;
-	b=yqITTggTvAMwF93Safd4kZ2p61bAqqtsBUsDOllFt9cs8ScnecxgqS7jfYtu6wJksQX3
-	 kqPcjZByr/3N7FkWNXx5ItHWnbqRoZ0X5ZzoeMzq1O5l7qadL6goDOE1b3YjEdFDdJ/Sc
-	 WEE4coB1z8UzanN/fPais3gAEwlz7zgHkuyma3mzFXSGOYrkWiWiSPsHk02rDZWiM7zT+
-	 H9j+O9SGqLfnvOV05z/C0thFSebbMBe91VUx+00b58Rs2inE8u77vow/GkG5YPXGkucne
-	 ApGcnnhhB1v9UwXRThNgoRxwQ8f/t0tgH5naf+eC0216jLJ79fZI+FDKbrJnlFV4KGg==
+	t=1796225321;
+	b=VThYSGuTy/2Q4LNFq03GhEixMR8HPD0bELgVilV9wX9ug6EDHbepEWoAzSu1beaMImH5
+	 O3zw7xM0a8rbz3SvGrN6l0Msd8U0d6t33bPng73Jhc3K0m6ioHzJat4ScrN8c9geNZpfY
+	 6A0ScX5JdZ8AUxsWq+wGdPW1Ft1wphW9bsp2IbLq/fAX9UO2DsMba2Ec2syWKgw51xxAk
+	 JFNw7wzZQZ+/Yp0zPZpjKUAJuBenywGIeMRNcrNnnmrAKjDf6kaZmJDlrBuxbRG3maMRh
+	 PPhPP0je0HLef0lQEtk5LXc2tbUP0/79Fe8ywhMqcmxSWPVwNDS1lh4tMcbI2jAZKgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224955;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=g13nJ6IfY452cHvAamgcQ5w19ab1N8zfI0ZMaW5noXE=;
-	b=aPLEKYJxNdSgf4zfWSeAmCg2aj2pcIMYA4WAwt9ao7CqEKYWnpjbPlHH1sUzO/U9MiBH
-	 resZ+kNTVB2I380Rw4tyOS7/KBSBhhnXQkJWWw1AsK/g3nirwSQwvlsST00SVhVophezQ
-	 ZdIal9+okqwxa+6eAb6FeDhnkV1MIxiF70a6dS34o6iGKGITRhoVL4JeJKJsWcEOdgBPE
-	 hr2USZrg7YcAjh8YW7/4wKWo0n0PY94FMN+px6Jk2/Cd1Vdn55oEayg3zm2KKB5jARP10
-	 EJmtABnkDdCWWS7Im9TGNz7jQ2DbgReSuOUe+eQuMhNlk6fUEer7ooxjwlKNHgliRFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225321;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Subject:
+	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=DfqweXezKPc0a2v/0x4ezmjH0sYUqN+lztxY2y7nakk=;
+	b=ldXGNPu+UxoK6mzY5JIEEvxHARldL7WJs3S5rWwCxcAmjz8uz/z/sluMGsc3Xy61giiD
+	 h+2JTJdFCKE4Dy938K5W6J3OdbJDOmY0TAcyOchWzgXzj5Nzm5ilhBsYO4J3gblK36uSM
+	 R0b3if0aNHgXI8RPihTQnvhAunUPGUbn469Ogx+F56acrrLA4k6nTlJ0QTGIRzCnRyIae
+	 BsM0GEezAgPAWWWOAPrj5X3/ywctW3MICUg0RHVY+pSxWRaCJfFEisz/Qazf2qDsuCRXS
+	 2fbYpaKwH4JRRe8dBSCSWAEFlgvN1chgplXjWQdbdJsBt4oZnKjTZC8lpT3NHj4eg5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Y3TwDqnd;
-	arc=none smtp.remote-ip=45.157.188.14
-Received: from smtp-bc0e.mail.infomaniak.ch (smtp-bc0e.mail.infomaniak.ch [45.157.188.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SiMEajPb;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8311606A322
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 15:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8311606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6D4606A322
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 15:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6D4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Y3TwDqnd
-Received: from smtp-3-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246c])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jfhMV4TXzzgxC;
-	Wed,  2 Dec 2026 16:22:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796224950;
-	bh=g13nJ6IfY452cHvAamgcQ5w19ab1N8zfI0ZMaW5noXE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Y3TwDqnd5yFSA4fh9LJgtAu7V5Dw/JsLKlV5WEbTfQnMGOx2L32P6BvUJU+eOvXdr
-	 D3QGZQWnI4UYPK9UMAcWkLunmHZsQx11wQrfUctyvhncorq8BfTVcHcgxMiS+EnNdC
-	 oBpMUzFfwFcJwL861gnb27rIrn5dISKMOxJc3y2Y=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jfhMT1lLszqyr;
-	Wed,  2 Dec 2026 16:22:29 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jonathan Corbet <corbet@lwn.net>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shawn Shao <shawnq1@163.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH v2] landlock: Clarify namespace and capability permission boundaries
-Date: Wed,  2 Dec 2026 16:22:26 +0100
-Message-ID: <20261202152228.805597-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SiMEajPb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796225321; x=1827761321;
+  h=from:to:subject:in-reply-to:references:date:message-id:
+   mime-version;
+  bh=DfqweXezKPc0a2v/0x4ezmjH0sYUqN+lztxY2y7nakk=;
+  b=SiMEajPbr6G5Yy8RgUWBIX7L9Zkr1iq2m2OCIqvfZq/gQqDRbuuq2yQW
+   8DaxYLOyaBYRAiGM9XptjhXp2J/U1afhd0qRWhJnHx11N5oWflu03XQt7
+   EDnLbfpv3d+YS3Vj+3EJk6MszapFsah3ic60MEypy90uuBysJjlA887Jc
+   CBmcpPU66YHwU92LmdI3nC37Ii6DmIcgmqqvEex2ajDpYaJeUKkSqoXnn
+   a4IROTs99/5KwLd4m6vcoulcObRn1+uAuOvpJ5xPYEmY3ZdNig5nuHiqk
+   WCoIX/2/W4e9//eTVmP43OlJKRsSrLjtG9L6YcrefQz8viU6g+AXdVKQb
+   g==;
+X-CSE-ConnectionGUID: 39FEOOQXSi6sP8l13oO0Mg==
+X-CSE-MsgGUID: yV+tFGAYQr2LmeHgQzQAgw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5259898"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5259898"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:28:41 -0800
+X-CSE-ConnectionGUID: iXpeSA2eRIWZDLQ4AAkPJw==
+X-CSE-MsgGUID: YDO7537ZRRmRW/TkZzi7Lg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15305913"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.245.105])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:28:39 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH] docs: conf.py: use master_doc instead of hardcoding index
+In-Reply-To: <20261124163820.1587424-1-jani.nikula@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261124163820.1587424-1-jani.nikula@intel.com>
+Date: Wed, 02 Dec 2026 17:28:36 +0200
+Message-ID: <7bb61e5c719b74fa208e322694dd9336e938c473@intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,182 +79,57 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain
 
-A report [1] interpreted opening a reference to an existing namespace as
-an operation covered by LANDLOCK_PERMISSION_NAMESPACE_USE.  The current
-wording invites that reading, but a namespace reference identifies a
-target without authorizing reassociation or capability exercise.
+On Tue, 24 Nov 2026, Jani Nikula <jani.nikula@intel.com> wrote:
+> The name of the root document is specified by the master_doc
+> configuration option. Use that instead of hardcoding "index" in conf.py.
+>
+> It would be preferrable to use root_doc, but that was only introduced in
+> Sphinx 4.0. While at it, add a FIXME comment next to master_doc about
+> it.
+>
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 
-Distinguish namespace creation and reassociation from opening existing
-namespaces.  Describe capability exercise as an independent check so
-readers can tell how the two permissions limit reachable kernel code.
+Forgot to add Jon in recipients originally. Ping. :)
 
-Cc: Günther Noack <gnoack@google.com>
-Cc: Shawn Shao <shawnq1@163.com>
-Link: https://patch.msgid.link/179566442733.1993761.8053687674090289362@163.com [1]
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
----
+> ---
+>  Documentation/conf.py | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> diff --git a/Documentation/conf.py b/Documentation/conf.py
+> index 5ab26ce89daf..6c986f64f764 100644
+> --- a/Documentation/conf.py
+> +++ b/Documentation/conf.py
+> @@ -103,9 +103,8 @@ def config_init(app, config):
+>  
+>          # get index.rst, if it exists
+>          doc = os.path.basename(app.srcdir)
+> -        fname = "index"
+> -        if os.path.exists(os.path.join(app.srcdir, fname + ".rst")):
+> -            latex_documents.append((fname, doc + ".tex",
+> +        if os.path.exists(os.path.join(app.srcdir, master_doc + ".rst")):
+> +            latex_documents.append((master_doc, doc + ".tex",
+>                                      "Linux %s Documentation" % doc.capitalize(),
+>                                      "The kernel development community",
+>                                      "manual"))
+> @@ -114,7 +113,7 @@ def config_init(app, config):
+>      # When building all docs, or when a main index.rst doesn't exist, seek
+>      # for it on subdirectories
+>      for doc in os.listdir(app.srcdir):
+> -        fname = os.path.join(doc, "index")
+> +        fname = os.path.join(doc, master_doc)
+>          if not os.path.exists(os.path.join(app.srcdir, fname + ".rst")):
+>              continue
+>  
+> @@ -267,6 +266,7 @@ source_suffix = {
+>  # source_encoding = 'utf-8-sig'
+>  
+>  # The master toctree document.
+> +# FIXME: switch to root_doc when needs_sphinx gets bumped to >= 4.0.
+>  master_doc = "index"
+>  
+>  # General information about the project.
 
-Changes since v1:
-https://patch.msgid.link/20261201193814.760891-1-mic@digikod.net
-- Align the ruleset tutorial, compatibility note, and UAPI kernel-doc
-  with namespace creation and reassociation (pointed out by Sashiko).
----
- Documentation/userspace-api/landlock.rst | 75 +++++++++++-------------
- include/uapi/linux/landlock.h            | 12 ++--
- 2 files changed, 39 insertions(+), 48 deletions(-)
-
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 7cc5fde48262..1608292c898b 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -8,7 +8,7 @@ Landlock: unprivileged access control
- =====================================
- 
- :Author: Mickaël Salaün
--:Date: November 2026
-+:Date: December 2026
- 
- The goal of Landlock is to enable restriction of ambient rights (e.g. global
- filesystem or network access) for a set of processes.  Because Landlock
-@@ -284,11 +284,10 @@ process can call :manpage:`chroot(2)` inside a user namespace):
-         err = landlock_add_rule(ruleset_fd, LANDLOCK_RULE_CAPABILITY,
-                                 &cap_attr, 0);
- 
--For namespace access-control, we can add rules that allow using specific
--namespace types (see :manpage:`namespaces(7)` for the list of ``CLONE_NEW*``
--values): creating them via :manpage:`unshare(2)` / :manpage:`clone(2)` /
--:manpage:`clone3(2)`, joining them via :manpage:`setns(2)`, or acquiring an fd
--reference via :manpage:`open_tree(2)` / :manpage:`fsmount(2)`.  For instance,
-+For namespace access-control, we can add rules that allow creating or
-+reassociating with namespaces of specific types (see :manpage:`namespaces(7)`
-+for the list of ``CLONE_NEW*`` values).  Creation is covered even when it
-+returns a file descriptor without making the caller a member.  For instance,
- to allow creating user namespaces (which grants all capabilities inside the new
- namespace):
- 
-@@ -525,25 +524,23 @@ rights (``handled_access_*``) or cross-domain scopes (``scoped``), per-category
- permissions constrain the sandboxed process's own use of these enums; members
- not allowed by a rule are denied by default.
- 
--``LANDLOCK_PERMISSION_NAMESPACE_USE`` gates *acquisition of access* to
--namespaces: creation via :manpage:`unshare(2)` / :manpage:`clone(2)`
--/ :manpage:`clone3(2)`, entry via :manpage:`setns(2)`, and fd-reference
--acquisition via :manpage:`open_tree(2)` / :manpage:`fsmount(2)`.  Namespaces
--the process is already a member of when the domain is enforced are implicitly
--allowed (the process could not continue running otherwise); rules describe
--which new namespace types the process may acquire.
-+``LANDLOCK_PERMISSION_NAMESPACE_USE`` restricts which namespace types a
-+process may create or reassociate with.  It covers creation even when the
-+caller does not join the new namespace, but does not restrict opening an
-+existing namespace.  Enforcing this permission does not revoke existing
-+namespace membership.
-+
- ``LANDLOCK_PERMISSION_CAPABILITY_USE`` gates the exercise of capabilities
- after the domain is enforced, regardless
- of how the capability was obtained (inherited credentials, ``CLONE_NEWUSER``
--grant, ``setuid``/file-cap-bearing :manpage:`execve(2)`, etc.).  Configuring
--both together restricts what privileges are available *and* the namespaces in
--which they take effect, which matters because user namespace creation has no
--capability check and grants all capabilities within the new namespace: gating
--only one of the two leaves a kernel attack-surface widening path open.  When a
--domain handles both permissions, an operation is allowed only if each
--independently allows it: :manpage:`unshare(2)` with ``CLONE_NEWNET`` then
--requires both a rule allowing ``CLONE_NEWNET`` and a rule allowing
--``CAP_SYS_ADMIN``.
-+grant, ``setuid``/file-cap-bearing :manpage:`execve(2)`, etc.).
-+
-+Together, the namespace and capability permissions limit reachable kernel code
-+by restricting namespace creation and reassociation separately from capability
-+exercise.  An operation must be allowed by every handled permission that
-+applies to it.  For example, when both of these permissions are handled,
-+:manpage:`unshare(2)` with ``CLONE_NEWNET`` requires rules allowing both
-+``CLONE_NEWNET`` and ``CAP_SYS_ADMIN``.
- 
- ``LANDLOCK_PERMISSION_CAPABILITY_USE`` complements :manpage:`prctl(2)`
- ``PR_SET_NO_NEW_PRIVS`` but does not replace it.  ``PR_SET_NO_NEW_PRIVS``
-@@ -579,25 +576,21 @@ effect, so a rule compiled against future kernel headers loads without error on
- older kernels.  Future kernels gain new members denied by default until a rule
- explicitly allows them.
- 
--The single ``LANDLOCK_PERMISSION_NAMESPACE_USE`` bit gates every kernel path
--that grants the calling process access to a namespace of the controlled types,
--whether by becoming a member of the namespace or by holding a file descriptor
--that references it.  The covered syscall paths are:
--
--* :manpage:`unshare(2)` with ``CLONE_NEW*``: the caller becomes a member of a
--  newly-created namespace.
--* :manpage:`clone(2)` (or :manpage:`clone3(2)`) with ``CLONE_NEW*``: the
--  child becomes a member of a newly-created namespace.
--* :manpage:`setns(2)`: the caller becomes a member of an existing namespace
--  referenced by file descriptor.
-+Examples of covered namespace creation and reassociation operations include:
-+
-+* :manpage:`unshare(2)` with ``CLONE_NEW*``: creates namespaces for the caller.
-+* :manpage:`clone(2)` (or :manpage:`clone3(2)`) with ``CLONE_NEW*``: creates
-+  namespaces for the child.
-+* :manpage:`setns(2)`: requests reassociation with one or more existing
-+  namespaces.
- * :manpage:`open_tree(2)` with ``OPEN_TREE_NAMESPACE``: the caller obtains a
-   file descriptor referring to a newly-created mount namespace.
- * :manpage:`open_tree(2)` with ``OPEN_TREE_CLONE``: the caller obtains a file
--  descriptor referring to a newly-created anonymous mount namespace.
-+  descriptor for a detached mount in a new anonymous mount namespace.
- * :manpage:`fsmount(2)` with ``FSMOUNT_NAMESPACE``: the caller obtains a file
-   descriptor referring to a newly-created mount namespace.
- * :manpage:`fsmount(2)` (default): the caller obtains a file descriptor
--  referring to a newly-created anonymous mount namespace.
-+  for a detached mount in a new anonymous mount namespace.
- 
- Anonymous mount namespaces (created by ``open_tree(OPEN_TREE_CLONE)`` and the
- default :manpage:`fsmount(2)`) are intentionally covered by the bit even though
-@@ -1047,12 +1040,12 @@ permission flag and ``LANDLOCK_RULE_CAPABILITY`` rule type.
- Namespace (ABI < 12)
- --------------------
- 
--Starting with the Landlock ABI version 12, it is possible to restrict namespace
--use (see :manpage:`namespaces(7)`) across creation (:manpage:`unshare(2)`,
--:manpage:`clone(2)`, :manpage:`clone3(2)`), entry (:manpage:`setns(2)`), and
--fd-reference acquisition (:manpage:`open_tree(2)`, :manpage:`fsmount(2)`) with
--the new ``LANDLOCK_PERMISSION_NAMESPACE_USE`` permission flag and
--``LANDLOCK_RULE_NAMESPACE`` rule type.
-+Starting with the Landlock ABI version 12, the
-+``LANDLOCK_PERMISSION_NAMESPACE_USE`` permission flag and
-+``LANDLOCK_RULE_NAMESPACE`` rule type restrict namespace creation and
-+reassociation (:manpage:`setns(2)`) by namespace type (see
-+:manpage:`namespaces(7)`).  Creation is covered even when it returns a file
-+descriptor without reassociating the caller.
- 
- .. _kernel_support:
- 
-diff --git a/include/uapi/linux/landlock.h b/include/uapi/linux/landlock.h
-index 8ce0406ba543..bab3f034a793 100644
---- a/include/uapi/linux/landlock.h
-+++ b/include/uapi/linux/landlock.h
-@@ -613,13 +613,11 @@ struct landlock_capability_attr {
-  * operation is allowed only if each handled permission independently allows it.
-  * See Documentation/userspace-api/landlock.rst.
-  *
-- * - %LANDLOCK_PERMISSION_NAMESPACE_USE: Restrict the use of specific namespace
-- *   types: creation (:manpage:`unshare(2)`, :manpage:`clone(2)`,
-- *   :manpage:`clone3(2)`), joining (:manpage:`setns(2)`), and acquiring an fd
-- *   reference (:manpage:`open_tree(2)`, :manpage:`fsmount(2)`).  A process in a
-- *   Landlock domain that handles this permission is denied from using namespace
-- *   types that are not explicitly allowed by a %LANDLOCK_RULE_NAMESPACE rule.
-- *   Support added in Landlock ABI version 12.
-+ * - %LANDLOCK_PERMISSION_NAMESPACE_USE: Restrict namespace creation and
-+ *   reassociation (:manpage:`setns(2)`) by type.  This covers creation that
-+ *   returns a file descriptor without reassociating the caller.  A domain that
-+ *   handles this permission denies these operations for types not allowed by a
-+ *   %LANDLOCK_RULE_NAMESPACE rule.  Support added in Landlock ABI version 12.
-  * - %LANDLOCK_PERMISSION_CAPABILITY_USE: Restrict the use of specific Linux
-  *   capabilities.  A process in a Landlock domain that handles this permission
-  *   is denied from exercising capabilities that are not explicitly allowed by a
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1
-
+Jani Nikula, Intel
