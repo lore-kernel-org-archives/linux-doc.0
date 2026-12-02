@@ -1,65 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191572;
-	b=wRMpjT3kYlOTFOGIln9SStZsgi1HF1hvHN6QKiNWPvNumW3wp3wklZfdA+9cto5BE71o
-	 EIF7Kze3xk87pax9p5J0BQYxZ8NZpkTDBKFgL4os2yGEfhGX2fEcIZpA5XRts2GuA0ea6
-	 U/rZJV1zaZZB+97tMdOBor05ExgIrBbUN7o+KrybBnYZlWnjJvsXKkO/hqUApHK9TR+7L
-	 VqeudFQjPMyL3qLc3LvX5gxrRShuoqVP/BqdwOK279ndDni2J1YCbQlcaNAgbyMSFNvax
-	 5PmPYRfGiH7P/+st9jjruFLVN0I3qznjqa5Zp2MKvOQVCt4O0AnSEovdRlG4sm3powQ==
+	t=1796192017;
+	b=TDxCfByS5CHdhOIn6Crd3ANmdVPC/dD7RkXh7EKHo3Ue1qmtBf+5ZyvGDEEt2jhfjnwH
+	 habWmh0BjXlaB6AiB45A5hmaoSiNyT4tBarYTsFAALc7pAunRErTVv2ahxpAkaYL9Q/sd
+	 lG9PWUsyTsO3nXKeIhNzfb/1fPe9m2dSv2rzd8jemTUqLdHvwt+qrNgPLaUAHQ8b+Hjc5
+	 s5WCIV9dpVYBMQB2+eVaEXX18I83yFWM7joCvy5Z3xY/BHznc1aR4s5YkVW6Azdv+ALdu
+	 VqjJpXeYaCH+gFcPLqWTAHb5II8CJMgqIFh9eqiN8P6Hbs2d0xT9U9qgcb5zggOYynw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191572;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=r1vx4EUs/c2CZzA5+45V30oVpEY6SryWGnYlgGR2P+w=;
-	b=umr6c0Znx+mzGiH5KIlzJnuYTNhCTL/2CM+qmm18dKXsmNTGOUf771H//ak+Nzz4PrjU
-	 MJ9e7TD2XCBTmjBzu9q06IaIfc3D9VziMWyw8ebvpycui6Iw9rmgFfT33tFfxpNNZZ8dC
-	 fStsfBnks9dSKK7PjbAShHNYbaak8M8JLc7Dd7gVXPHb4v2CMfqSnZvjDG+sDOTK/dhpI
-	 VjwCqRikSy860++52Tr3Qp0LMwVScvxYjbbv4/UTDyRkbBJz2PPa4gHZ6o25HB9gPSzil
-	 cezXQ3X1eKUNq8DV//VndZeMQF+0DNSxco6aKEYHRbfJxzgJvdijXj80k05S2nqVtkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192017;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
+	b=Ncf2XbtTIXtrQImICp1V11Z/Zkti8EYbyOEZbZ6GRWBWF6W/0mquVjyZjM6l6PNNVuPs
+	 nUHBMKgAnBdng1hcmYqlLUWsCeptEvESd/aOX74RAm8EbzzXmHn6MN/HIzQ6FhYf7tK4V
+	 0wH9nnx1K66XiY9IY5mL5LNv1uFcCC39NNnOuOsBIStW99U4EiJKS3Mt5YkHmURRtu6Di
+	 q3N4F9x22q6HeHGI4g5sZTLp24evj+nEd0JTn3Nt9cZ3k+CbPmtWMZp1bJlgSVeq8uIQj
+	 yEpVZ70Rug5ggyR4C0eIIb4+6cPQN6QDR8K9a/jXSGX30TuNd9DCEUDYL5DVllPmvnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=MbhXA7N3;
-	arc=none smtp.remote-ip=95.215.58.140
-Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16A0606A322
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 06:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16A0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A1E606A322;
+	Wed,  2 Dec 2026 06:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A1E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=MbhXA7N3
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TQU9bK+Tcs6YmxTjE0m3EIydfnNKxGZQR1JY6f7M1Sc=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796191570; v=1; x=1796796370;
- b=MbhXA7N3G1EVmhkzFFYEK5AyzgaKRjGPBihgibbmUK/cghxzls4mRAewEbTmGZkuXElVPVBX
- WSx686rWetmXnthD4kD631JwF3WIJagiL/qhNJrNRC8G/VyjI/ZlP0Q5UZVT8mBzcIN+FtpxSP9
- iY8v/BuE/RGamQI0GBkTIBt5PnqR1UNwGatTHjyfFKo8b8I6mVaacN5dUNl0/ZDFVumjjax1PiZ
- sfxXG+G6NtRhxnV+u8MhycU8+NJFFRI2yZ0ZvJOBOuLvVetZqpu60DHx4WlJL6J+nhopqneqVI5
- yeXxlS4qhdb1A6Wsg3vWfPzW/1Er4QfFkVSoy+IpP8oyw==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 749c71c09f52dbeb;
-	Wed, 02 Dec 2026 06:06:09 +0000
-X-Mizu-Trace-ID: 749c71c09f52dbeb
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 14:06:02 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/25] docs/zh_TW: process: sync 5.Posting.rst with
- the English original
-Message-ID: <aw-1Sm2vc1PG3G4y@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-5-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796192012;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=tQ+mFw94EyR1oIe53zKoE/4i2RZ8p2hCBqbMSVrSiIAg1X6Yve7+7Y+LMxBHoM8ar
+	 2jbCBaR29mj2KSNM8C9IzDsto5rf3PIZ19m/OlsPlhmFWohiFJeUjxj9Ik/RTvx+gt
+	 +bA4grum6b7pspKmQw+zKxPLKgM6lGwejIN2JT95Af0v/yOsQ3YkOVKaxO60G20S1T
+	 WqU4KwHl1p2Wn2jAIILoTehJVq4ESSEDAqISajGTp+gGidlDaXmjzWysJqAdCHkbjx
+	 9j3D/NBHVncFvVXqDvi0nnaE0p4I2WVOSdjwo9W/wmqeMBiuu8Yt1+svNiu6jijTaO
+	 IrQR395qST6Tw==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325277:1:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 14:13:11 +0800 (CST)
+Received: from ex5.rt.l (192.168.10.46) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
+ 2026 14:13:10 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex5.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Wed, 2 Dec 2026 14:13:10 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+Date: Wed, 2 Dec 2026 14:13:05 +0800
+Message-ID: <3232ef067b6d4dd6028fe47c1906031aa7e01dce.1796191596.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <cover.1796191594.git.cy_huang@richtek.com>
+References: <cover.1796191594.git.cy_huang@richtek.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,51 +87,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-5-chenyou910331@gmail.com>
+Content-Type: text/plain
 
-On Mon, Nov 23, 2026 at 07:01:55PM +0800, Chen-Yu Yeh wrote:
-> The translation claims to be up to date with commit 0a83293322fd ("doc:
-> development-process: add notice on testing"), but a section-by-section
-> comparison against the current English text shows it still carried
-> wording from an older original and mistranslated a number of sentences.
-> Bring it in line with the full current original:
-> 
-> - drop the "since "Co-developed-by:" denotes authorship" clause that is
->   no longer in the original, and fix the order it gave: a
->   "Signed-off-by:" must follow each "Co-developed-by:", not the other
->   way round
-> - add the missing reference to the reviewer's statement under
->   "Reviewed-by:"
-> - use gender-neutral wording for "Signed-off-by:", following the English
-> - capitalize Git and Quilt when they name the tools, and fix the
->   "git bisct" and "coilt" typos
-> - retranslate sentences whose meaning had drifted (reasonable detail,
->   half-baked patches, reasonable configuration combinations, the
->   employer "likely" owning the work, branching off at an arbitrary spot,
->   the summary line, adding the From line when in doubt, gratuitous
->   white-space changes, erring on the side of too many copies, copying
->   the original poster, and mail threading, which was rendered as
->   execution threads)
-> - replace mainland terms with Taiwanese usage (代碼, 激活, 響應, 嵌套,
->   分銷商, 專案 for "items", ...)
-> - show English paths in the :ref: links to submitting-patches.rst,
->   submit-checklist.rst and email-clients.rst, as the other synced files
->   do, which keeps the lines within 80 columns
-> - replace the en dash in --chain-reply-to and the full-width colon
->   after Cc
-> 
-> update to commit fdd100ee60a0 ("docs: process: use gender-neutral
-> pronouns")
-> 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-Looks good.
+Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
+buck regulator.
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+The RTQ2880B and RTQ2882B are register-compatible derivatives of the
+RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
 
-> ---
->  .../translations/zh_TW/process/5.Posting.rst  | 121 +++++++++---------
->  1 file changed, 61 insertions(+), 60 deletions(-)
+Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+---
+ .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+
+diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+new file mode 100644
+index 000000000000..ff6638ebbdbc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Richtek RTQ2886B PMBus Buck Regulator
++
++maintainers:
++  - ChiYuan Huang <cy_huang@richtek.com>
++
++description: |
++  The RTQ2886B is a single-output synchronous buck regulator with a
++  PMBus interface.
++
++  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
++  RTQ2886B and are supported through the same driver. The primary
++  difference among these devices is their maximum load current
++  capability and they shall use "richtek,rtq2886b" as a fallback
++  compatible string.
++
++allOf:
++  - $ref: /schemas/regulator/regulator.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: richtek,rtq2886b
++
++      - items:
++          - enum:
++              - richtek,rtq2880b
++              - richtek,rtq2882b
++          - const: richtek,rtq2886b
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++        regulator@5e {
++            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
++            reg = <0x5e>;
++            regulator-name = "vcore";
++            regulator-min-microvolt = <300000>;
++            regulator-max-microvolt = <5500000>;
++            regulator-boot-on;
++        };
++    };
++...
+-- 
+2.43.0
+
