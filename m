@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239664;
-	b=EUpeH1jg6bIAbU298WrdjxP1lIKre4jJrb2Yf+iiYttvJyF0/VezHrt291gAv3UbOGgU
-	 yOrHKo9YSDxR2WeSN51w1e6QAB2OQ6itbsHRw4XEjX5anzpzZuc3pD+X4kp2RsBr3Cv3J
-	 G6Y0lbCueRMEId31n4hL8iMxtaBpi6qsLzZOP485wZeHtsh9piKPSCp5imC1x8ebrLxgH
-	 6JpHhdv5gMgQcx7twflaoX+lsM8zTHOizM/UupKK1lOQ50hgPgX+KV9JvdmgQIIx68pnD
-	 g7YnguwyOO9JRK3JF8JCN5UBYca6ZPl4UCkIMUYNbTHeZ54QfUO/ldBwCiFGXdGsqtQ==
+	t=1796239913;
+	b=fB2fYNu9KHZuvATgqiynQ3Y5yw+F9MXWOBkcTIfhS5iHMCSzl5xGaDDCldGSjVETm8K3
+	 /QotYLBqx/OO5N2k4Ly4kbYKWVw5bS+M2xxAEaiiRIGrLbRlWXcmCPz1OQl36iYoi7MVI
+	 +xWEEtcWDmHBkGVaaTfE/K+F1Dowzq+SC3Rp+klxzXZxbpznWYG+g6KrGLJc+4qYZty/9
+	 cmvSZ1Qmtdy159D/hRitIX63Ho2nRtYMxIGfGhc/iMGQOLHTVPWP5k/EdVE9bswxNUOPB
+	 rezH5doxKn09tgv0ZwMY/jTdaOmxWHDOw8QocE4K9CsVI1m5NJdQewKPOwaXKj6knYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239664;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
-	b=Nuuvh11K1UZsuxv3ThJKrq8ckAYOBgRjsQd+i4ii+pJ7AeLvCL9bvhfxE0to2UiukSOi
-	 GYoUYcJqScFRp7so1Sit1j6w+3zi2y2cNGtmeLNzt1j11y0VsllBVrvKPVMEsMVWrb6kK
-	 gv67VNNfXSwVTYxjoqOq70lUAqBt+25s3o6glWfpYLLve2N/gXjo6SYyADkbQF7R7DzUd
-	 M1n7877NcZ6YVyrCVmH03SdnSdYFZXZH81tvAdormsTr+9JdQTfgRgvfk1laRC0RaRD6y
-	 nO4NJS8u4HuiWvaF87Se0NpRhOW0u8Bb02gj0TKYoH9I7Ph/Q2ooSN9QspbR2dewG2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239913;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=NGbWCd2au8+bm7axF9hF2UHzmOIRkwAdM11x+00j5tc=;
+	b=F8CibDaFPPBqKS4UjtoUPUkoKGxKW/NM2p62V/pxVnV8Zx3lvYw+1tBwpqjdG0/Ao7cP
+	 IMguF+hWlBWZFPRMhBr89AFCbsnz8qJcGPGlr/CzW9y6Kx0yq7hS9J2RMQzzsKB+S/o+K
+	 UCADOu6AcM/1h5g4hKoNpVHgsnGekt7P5a8gPVVmltQYMDmdpyiPVSawXOXJNxmUJ8FNI
+	 23rx73n3IxbNFxJEtOpc0QXyw9+Zu4DxT5vpiZCnalX3MQu2txf5S0GPMfTawsArZJTGb
+	 8GqpfFr5vgfhO4Rh/Mz5r6SgsvcVP8h/NCMsOtrYasdK6+caQMVxqN/6Cgxqn8ik+ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=hTLOX7bI;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C817606A335;
+	Wed,  2 Dec 2026 19:31:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C817606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=hTLOX7bI
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net A81E0415B8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796239911; bh=NGbWCd2au8+bm7axF9hF2UHzmOIRkwAdM11x+00j5tc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=hTLOX7bIN6TDoCvaQXXLWHY/3yMqNseI9mIBcDORv8DLlwtXSpzdmI7iFbECMQDGG
+	 gq4cuFfVUs77Hqu5vcTDiYuNtfyDqD7bHhLT+L6zyYKV87T2vEwE57nz5yqXw7pN4b
+	 0fnfbyOm0f7XBIbu9cvrDJBxMaFi/VZv0gYRyuUbV+dB8QyQ7e+OMAq6QCCGnSkEzZ
+	 6S/BWUnZsI9KNKHwovpwoGH2mi+zi969wnRp/Hldj7+dqLD39lgBiPBe6D6ayJZYI1
+	 9Vv/lzpCOAUPSBpDukKvxNuPgLtPf1hL6SXB8cc/3SWKYhQV75AqQvXc4TS04Ugjtt
+	 5suC0U4KcsApA==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3C2606A322;
-	Wed,  2 Dec 2026 19:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3C2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYpz1-00FnsZ-Dr; Wed, 02 Dec 2026 20:27:15 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
-	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
-	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
-	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
-	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
-	jkxLtZdQ==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xYpxr-00Gtsl-LR;
-	Wed, 02 Dec 2026 20:26:03 +0100
-Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
-Date: Wed, 2 Dec 2026 20:26:01 +0100
+	by ms.lwn.net (Postfix) with ESMTPSA id A81E0415B8;
+	Wed,  2 Dec 2026 19:31:51 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Daniel Pereira <danielmaraboo@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Alex Shi <alexs@kernel.org>, Yanteng Si
+ <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>, Chen-Yu Yeh
+ <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>, Federico Vaga
+ <federico.vaga@vaga.pv.it>, Akira Yokosawa <akiyks@gmail.com>, Carlos
+ Bilbao <carlos.bilbao@kernel.org>, Jani Nikula
+ <jani.nikula@linux.intel.com>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Daniel Pereira <danielmaraboo@gmail.com>
+Subject: Re: [PATCH v3 0/2] docs: add a guide for translators
+In-Reply-To: <20261119041009.63651-1-danielmaraboo@gmail.com>
+References: <20261119041009.63651-1-danielmaraboo@gmail.com>
+Date: Wed, 02 Dec 2026 12:31:50 -0700
+Message-ID: <87tskvbhsp.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,62 +72,24 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
- <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/1/26 22:05, Bobby Eshleman wrote:
-> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
->> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
->> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
->> fix all those lockless transport resets. With this version, instead, we're
->> introducing more lockless socket state writes.
->>
->> thanks,
->> Michal
-> 
-> I definitely agree with that goal. But since the lockless resets are a
-> broader vsock issue (virtio_vsock_reset_sock(),
-> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
-> to treat them as pre-existing for this series and fix socket state
-> handling across vsock in follow-up patches.
-> 
-> Long term I agree with using lock_sock(), but in this series AFAICT it
-> mostly just prevents an inconsistent state that doesn't affect the user
-> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
-> ECONNRESET). I'm just not sure I see a big enough win to justify the
-> extra complexity of iterator functions, the extra mutex, etc...
-> (additional ~75 lines of code) for this series in particular.
+Daniel Pereira <danielmaraboo@gmail.com> writes:
 
-Ah, ok. I get your point. Let me know if you'll be following up on this
-locklessness or I should give it a try. I just hope my questions were not
-taken as an attempt to put more work on you.
+> The documentation has seven translations, but the English documentation
+> has no guide on how to contribute to them; the only one that exists,
+> Documentation/translations/zh_CN/how-to.rst, is in Chinese and covers
+> zh_CN only.
+>
+> Patch 1 adds Documentation/doc-guide/translations.rst, a guide that
+> covers the whole workflow of a translation.
 
-Thanks,
-Michal
+So, finally, I have read through all of this stuff.  Apologies for being
+so slow...life has been complicated...
+
+I could make various quibbles with it.  Some of what's there duplicates
+the process documentation that we really want people to be reading
+anyway.  But there's nothing that merits sending it for another round,
+so I have applied the patches.  Thanks for doing this.
+
+jon
