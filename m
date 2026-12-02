@@ -1,88 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238744;
-	b=IHjsSyrdI0bkn1LetxyXg4lvmp89cnZOZ90AZsFj4kFMcXCauHJeofFskkXfSnENprft
-	 lbKkeQvt4XlYDUrS9ZrR1lVz4xDBBxzOckB/r5Y3hjVCBVndwxA5HKqHzygDukNYMh135
-	 A6yXkp2em8npHayWRHfgAFMkgUHZfqzVreV1dfBCKkktaigj0z7Ib9bu1VxsMkzLS0ACC
-	 lW9ZExbTKJAtOxlcuJ29TpQhAYH1dVmDL+m4STY1KxmuSxS/yrO9GoD3ML0r1MzUQdY98
-	 6AX+9osv3WAO0hJ5QVg/aANV8WMcnNzeu6/SSJW3otFYRVceia+mjEfWk765uTdIE9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-	b=plETLi0+urqbPbPmZe/pnUP1QKBjil3C6SmvjR/LcQa92hvhjOZQ5KUxMdKvdd0gIF/a
-	 UyY0GX0/omQsrIxnvEOeXxOr9BOb6MGCIose2Nfs2fzqO5yslwTQrOqNJ7jkpZlcNOwaj
-	 QamUKM9H5X87G5MVImL40E5aV6YLCkQDxg3RTzP2bvDs+0dhDb+ekM7xntnYjicLsFR8x
-	 4GoGPkIh3G27vTzWRspJzr/Ak/x8jU2bIK+saA6VpWnn9JpYeceBe9mnKoj2/EHe6Vna7
-	 Uknr+ynoeRbIPZgdGEF/kZ7h+VuiwaLUqfBBDBBP/HDU29OsygwI/GvyKfL4lb+cQzg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796238987;
+	b=WCEqbnTaJKmbrQ1CWdeIKR/JPEQ+HYnssjcZhRmkUEnE4iF+Pt3xogqg5JApomFwHmK3
+	 DJbxE1MtfDPmjdGwXsMZOfIdsGcX1x+ezGyk4IZxtltfVxumtjvYJxJKBLV69AmNwqMQE
+	 QFncmMgN4r2aG2N0B7cG/VamOVpAkB+mp6tVnUES7BsU0PI6EJOKJ6mZbYUTlqQob7oF2
+	 CnMrZpHYIrkc9n1rvmti1nEYMN7Be9UfUAMkYbLU5wS66PDg9GABm0f9AfaSAhY6wNXjh
+	 VnfEIOiduxRS/ORdcY0VMJixp6b6uWL4VrWChcPkQ0RYybLEDXgtNHs6ISw+3URvGMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238987;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+	b=YZGFa7DeAa2BHRNHHeNw7fKmyLT4jzpCaPRF6H7QuLA6kB2Sfy9FDIfqnXEKAl222MHa
+	 ajbjoBsG0G68trjTWvfh0lO5FRECm1n7KmWhZR0MEjdQyTpS8JQuCwn7P9mLOnpia9PWZ
+	 Be/pNiIfw++qdkzmE7xphvsmyB1TLqw1o33yCTrnslqG+TMHN6U0rlwm6T+U8eZQa9msb
+	 ZQpmoXa2h2sXVO0aj6Q/mtGOaS9GnOhJvRPV2cSycklZXtb1ORsWQfpCqI8442dD0fMHy
+	 i5RJZF7/XW+DsjS3o5m5mdwyN6w8t60zP+szMHZLcbOeRw5P4O/pE1IG0zbmBsjQpYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FvtYGbaX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F89606A338
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 19:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F89606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234D5606A330
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 19:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234D5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q
-Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b2fc584e77so24982797b3.1
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 11:12:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238743; x=1796843543; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-        b=oUir6t8qFQcu3FhLFkgbH+nYrX2Gdp/4A+otJpYTT9wNLf27CdABB3ti+fc/jEHBKn
-         /jFbMCGWeR4Ol8GgyMzhO0FNiuGWiFCHN339ohMiUPSqXlHqkj8Jd1XvUDj0PUId6XEb
-         TYQksoMq8SgWFHZRxwLqnpz8UX8ZONvgg/W0pt4D6QRQquLdZ2Nxni0Y7i0gfKegLx3F
-         rx2Hu9SuB+BMbJKEZWf6sNc3Y946mRABXtGLcKsOfxtQoRsl7jNztF8V9TclU7rwwV6R
-         whD8eHKAIa4XF3j0QY1/3EAAPNmOh7Wx3874DO/gc5f3WMnT+ac2orXiMgX0rEs51C4j
-         ONQg==
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FvtYGbaX
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ItqeM2012704
+	for <linux-doc@vger.kernel.org>; Wed, 2 Dec 2026 11:16:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=iFM3oeIY4P1
+	tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=; b=FvtYGbaXM7JPfTMCPI988OmpPh/
+	6U5BbR01w52gNwzrR4jtpfJchvpLxt2ILasOOp6D4inBl6HD71RQf+sgMVDr/Xtr
+	PXwCTG0IwfyokPO77HkD1POQNJ49kruRQm+496/sB6RJNf3tYbINwL1vNKNR4I50
+	oMkxPGA33lgnwYHBRByBPT8zZ+AutSkOpmBSncfUY7pbZnwNN53de4omjdaxd7xO
+	SLnmEl+YWc7kTzETtSbwazNjgIVGTBF14ASITSlsPrGdBdTlQYGqTTf1DfO3mCNA
+	M5xZBZgHdc2cpVlaCK1g1FZpn+/4yeFsj8clTFijO1/2stU5hRKRT5lNHlQ==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1cgtk8s-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 11:16:26 -0800 (PST)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cde6bb2c56dso7222895a12.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 11:16:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796238985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HgPpP4jizHoW0qhHh7K7Clmib6duE9jmyzH0MvfB1KqJx8rg2dzhecgMfPasmJs0aZ
+         Ka8I790QVKPoIwfGcDrgIyIH4F49DJ0zwvo92s3HdemcUlOiu5ULYVIIHu9qS42m1A7X
+         03KWjA8Iz4g3dHU1cIvNY29OgFlO9bgALXYlPLjy641PV22NnEoWxX/apgyYNLQUQG4Z
+         1DDYsR730eh1EEXKw5N9mW0L6rCzY6HQeMVpDR9vHQDPSCSzNe3IqDr90lKOht/06iMw
+         UVMNFHkUQosUFNwcWRFBTz6ynl8e+cpR2rFnpx02T3sbdbfVcas9wPIEFABrGhyHYyLd
+         VPxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+        fh=qGZSx0K3iKjmGSU3S8lMknkl66cET6Vrpy5td0caVas=;
+        b=RB2KNUC8Bm6gpovlQKqCEW/2a4M9wkwEmhPhla/NpHoeS6gdfgYtXoXjlcwebEWJS3
+         FvVCLxDjcxADxb2mH8PKTGG8L6xpienI9gMCQux1Fu3Ctc8gWOGFCoZEeP5e0r+HXkSY
+         VcY2Jjvm7BrK5wnsWgRxuqq3ZIBk+MlSRaGvEq4g6Y/hTwb/3JtU7Re+4ta/KURysVD7
+         YOUe4If/x90wdWJo/zmTEomQcAXzBZqxHJqBl31j7lNgSgO4xUhzHdQurPyEHn06F76/
+         cOntycelCGzDvFVz8V+emTFz6/DgjauhX8rs0B81kM1dK+14wzNZjyM/o2eubTuziG1g
+         QCAA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238743; x=1796843543;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-        b=pKIDPT7c4G6nQOxU92Xkjku8KmgdEab29Yz6tkmVu4SICJBF+cK6IvgdY+meFrlQSM
-         eVMCw51N1hCY0Nx0H/7FWDrhtKjO/b2q11tTP3oj8+aJhv08+Xqfaj3a3L/GHlhciCZh
-         gwYjYVV9wR3bjCwKuHdjt+K8yxqh/Mraujd0MWs6XSDCWDl4wEhp49gr8HxqyzQqP9eB
-         YUvE7WfRNKfOgLp8gq4l2+esZT5gK7K+p+44WDEl4orpGkdmadRbi/2CY6yEjmSe7h3/
-         mjIAtCOVru13G56Oi9Oe7tdm0s8KAXl+2VKC4bQiGqaCQdmG+HKovRNGYsLuON6X9RsU
-         eEFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdRviTyxWpZNO6MPbiVc0IG9HuewwKqEccn/YMDvz94LVN27PqHcw8N83ssyeKqk4nTmgrhlnP9EA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gHMH8PdleVOl4OvRlLpZXW+xNZOsq/60CnEXMulkASU1IWA+O
-	W69mpIQ+TtGPqc4NRUdEYTg/xCRnHtUqMMV9NyWVxT201bTkbUqYBR2V
-X-Gm-Gg: AZFdTZfqPlOyLkPyN09KmUkzMgO0kVdlurPNq+eriW69hTBe8vG+W0lI6HdtFB9B9eO
-	I/nic3eBr3gH4KVuyRDOTHtYaPgyXt6mT1YT80cSvGxuM8DnVi+Y0sPlmSTnK8Zk0yLFb5CjJtG
-	4zDwq39O/tRvC1y/Kh8kzATJI7TOdUQ4jeitH9QebygqhYvtee2pCKIUdZlJcUjTXCr39HeVu1P
-	9uSRhPeNAovHc44kTDbktKl7v6x2sT2Zyqbxw+MzN8cxJJawkFYwk3VVd1TwTDUY/Ua4Qef7dim
-	W0Pk29xZ+4VXP8LBNZEQZxlYVOIkpZ3D0Jis8rgXqG7hZhttVLgwzzy3Mhir4a/t6zel96s0Hl3
-	S8y0WZK3I2fg2ec2h3JEhCcvobMccEC4KzqMVt0Z639LIw8SGyG8xAgX2enDj9F278y98sTqSj6
-	rxlTo8KyEZAH/yYmei+CcoQKuaiOLL1gA5zRcXrwwVouUfF/lc1dyqOKuv+wO/mVym3v0EEP4xC
-	dVXCLq3ideN7ae29+RqBsfMdgqXLtLQBE4+yXtroP5FN+aIiQd2UKOo7FrUVjhBKqPFWZ2nZoLH
-	ntLRCsUhNLqzWzbeNio+0QHIjFWaaV9qUw==
-X-Received: by 2002:a05:690c:9b13:b0:8b3:47fd:a021 with SMTP id 00721157ae682-8b5204dd365mr176033867b3.75.1796238742775;
-        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201ba5absm163240967b3.4.2026.12.02.11.12.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
-Message-ID: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
-Date: Wed, 2 Dec 2026 14:12:21 -0500
+        d=1e100.net; s=20260707; t=1796238985; x=1796843785;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iFM3oeIY4P1tp6nUp6LHwzcrfOfZfLPsHDATFibfrn8=;
+        b=dtJzbdn53IHFkNzf1l/oOz23AKs9BHUqTkd9He20GofypcVRxQQmQMrEjCgD0uF+sj
+         GZuctvbAv93OKq5IadmxTO3h9b61A9MISFg0KRtLgYp74Uyorjnj5hRMgD4o7h4Dr3zb
+         etnUBYwMmu4DH3RQV7P9f4T8mtYPdh4qevx7vrUZXx7gBkWJgNBtD5pE8rKYQpfT8RCU
+         ZCaWU5vzz/D5xDxBEagnM3HVOu/1thSlSc1ejckmvu4hZTTlVHyk0pllmQVsckUI9sRR
+         rQO8O71waLzbWwhDCeJp4/keQ4ic2/k9Mk4L9gtfiDPuub7b9RCWMXkBFDwhNKxsoFw+
+         5paw==
+X-Forwarded-Encrypted: i=1; AL+hErGPgPxmUq7AZVONaCpgowiHKk6IMC1rPpa5D0E8G0XbM5HllOR1f5CpX6kY82UxJUf2D263RfNVOMc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wmsA7Gi3wQPFwCOiJUQMkh2lSnKBE4xPITuT7Po6Ms86gYmHG
+	ohmX7OI29GP7F/Opo1XRCOzU7Lo91Gkl4JQm3cyuulLS0AsiMzV51J/63hdm7/kf3tsTXFuZYmQ
+	/7NUtK7jctzhnku9EKWuS6uesaOeAyf5FwO7tbK64ojcrdxx0rNLiFQtifBeGL2RBfCZdQlujh9
+	IUvI0ywWo1gRZVhNMtO/843aVs8STxqNBze6M=
+X-Gm-Gg: AZFdTZcFlmxCEhafIIZMpMdL6SqBEgf9+Dkmsjkw9yq5ZXqPwaYuEjXrQ6nyDJItEm6
+	1xtwE2OmMtdshCOoaMkuY7ZCNI3v+crXElwW1FYr/WlQwFyOquAymAY0mspJ0LHrZ3/XPGoJHiW
+	xZZNoFho4XOwzG0sc4Wm5mtNmpXS3zmCgziO5fh4hm7P3cpwOR5G6eIgaB2a7JA51mD7Lb0o8EI
+	COxtv8fyF8A+4kT1huqFdJ2p3xKSBl0
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id adf61e73a8af0-4014d964b2amr39415929637.60.1796238984998;
+        Wed, 02 Dec 2026 11:16:24 -0800 (PST)
+X-Received: by 2002:a05:6a20:ce49:b0:3f9:9897:4ac with SMTP id
+ adf61e73a8af0-4014d964b2amr39415881637.60.1796238984466; Wed, 02 Dec 2026
+ 11:16:24 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,60 +111,95 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-To: Chuck Lever <cel@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
- linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
- Martin Belanger <martin.belanger@dell.com>,
- Daniel Pereira <danielmaraboo@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
- <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-5-toddfreed@meta.com>
+ <87cxrriqcl.fsf@all.your.base.are.belong.to.us> <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+ <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Wed, 2 Dec 2026 11:16:12 -0800
+X-Gm-Features: Aa3M54r5u5UHk9a2X0-zwb039Bq18dboqISzthpaiIHkijEuM1DiLMAUoNkLwIg
+Message-ID: <CADh2yMzHgbR5SoOKs+xJ2kgw_9MB5aFhJnhWrF+idaEK+LY0Wg@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp associations
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter <donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
+        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu <hangbin.liu@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+X-Authority-Analysis: v=2.4 cv=BtkIUoX5 c=1 sm=1 tr=0 ts=6b106e8a cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=k5Gl4aezDf-GuBWZa-sA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfXwXqIefHO06k2
+ SWFrfnXotbGYxwog2ne0Kt5mB1+7oO1AfeMRpvQGMOA3JVOlBUreA8vSReJmtKnmHde8fCkPe3y
+ m5MzwTfU1sQjZYPWHCFcELsPWsrNASo=
+X-Proofpoint-GUID: 0aHX0setvGtUuC-VgmGHTs2UxbgVrDM_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfX74MEYZzZj0KZ
+ f190V9CX4HREb/UCVBmrLuELnu6h+7cDHe+fuNPJhiwxnYZQfuM3nG9rbxYSlLDFA4SPTP8Y2/u
+ jT1TsiwTdybgXvA6pBRYXZ3z/k6ds/tmf0hLHBE8JJtDHVA7zW2LEf/OyAIOJ3c6Ypo8zARnRKM
+ MvE3MNGmcT3n8jicJHokKA8kaoTUP8OkGZnvIyzvZ+T5K4FvjL9ZtU8WE0zH45+8yDk8CqnuN7S
+ ioiUBg7BB+JbR9nmb6/zZd/exw77UUKf2DlGCTNY5SmEq5/0ma8THgSy/SMVrAg4BTJTsKflqEv
+ GZJy/eZV1ZVkGzzip2cs2ZnBeqQo8eOc7tAkAxjGudds2FQsRYnrPMHCfOq3jIrEO5TN+oG/eUT
+ 6E/veKuD9wo5u2JB+9rJkOGuEy0fIi31/Hbtr0Y5i1DekxKO5YP3G1Jp/OYFl+yNOS+woyGZfcN
+ VZfxaoYPXpOQUKQvyfQ==
+X-Proofpoint-ORIG-GUID: 0aHX0setvGtUuC-VgmGHTs2UxbgVrDM_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
 
-Hi Chuck,
+> I was thinking of the generation as part of the rule's lifetime. Could
+> flower remember the generation returned by rx-spi-alloc and still
+> program just the SPI match on the PSP device?
+>
+> The rule would stay valid through the first rotation. On the second
+> rotation, could the PSP core and the driver make sure the old rule is
+> inactive in hardware before the device can hand out that SPI again? That
+> would keep the generation check out of the packet path and avoid the
+> window where userspace is reacting to a rotation but the stale rule can
+> already match a new owner's packets.
+>
+> Is there a hardware or ordering constraint that makes that difficult?
 
-On 12/2/26 13:51, Chuck Lever wrote:
-> Do you have a long-term plan for KeyUpdate for hardware offload?
+We had some previous discussion on this topic in v1,
 
-Not yet. Today the device path supports only TLS 1.2
-(tls_set_device_offload() rejects other versions), so a TLS 1.3
-socket always uses the software path. KeyUpdate in hardware needs TLS
-1.3 offload first. This does not affect the proposal: it works on the
-software path today.
+https://lore.kernel.org/netdev/CADh2yMx8MPjcH7Bpj72rNNd_tT=6uSC5Ow9JyGjTMjFgs499Pw@mail.gmail.com
 
-The proposal keeps the door open. net/handshake does not depend on
-the record layer: it derives the next key and asks kTLS to install it
-at a record boundary. For a device, kTLS would pass that key to the
-driver instead of calling tls_set_sw_offload(). This needs a new
-driver operation. I have not looked at what the NICs support.
+Originally I had rx-spi-alloc allocate an rx assoc object, similar to
+tx assoc. In that model, the rx assoc would contain psp spi, version,
+device, and generation. A psp decap rule would make reference to
+an rx assoc object, from which it would source those fields, instead
+of flower matches. And that would allow the kernel to take action
+on key rotation events and deactivate or delete rules which had
+become stale.
 
-> The only concern is about dealing with mismatched tlshd and kernel
-> versions with regard to KeyUpdate support.
+I do think that's doable. Daniel suggested to keep that complexity
+out of the kernel and make it the job of userspace to delete rules
+before two rotations take place. That has some merit, too. At the
+end of the day userspace is controlling the key rotation cadence.
 
-The prototype handles both cases:
+Either approach is going to work for me.
 
-- New tlshd, old kernel: tlshd checks the DONE policy of the kernel.
-  If the new attributes are missing, it does not send the secrets.
-- Old tlshd, new kernel: DONE has no secrets. net/handshake does not
-  register with kTLS, and the socket behaves as today.
-
-I will coordinate the attribute numbers with you. Attribute 4 stays
-reserved for your DONE_TAG.
-
-Martin
+-Todd
