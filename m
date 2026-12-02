@@ -1,123 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235328;
-	b=UYT01vksMihlVRJ1wTasOo0YdOOh20Mq6dOHuali/21XUgXkL59xMQkfISx4UjIlR2//
-	 B275FEOLrBmSiIA6We0qWkdC/RFODa2OtFMiv4l7HVWUtyZSIfQsbIZ+hi7udF6hU7Kzb
-	 2GZ5141nn4N3aDDTmcBNJxWL6VTMCvJgy9Tk4ySEgsS+NSuRATXk+52VoHPuycPgj7gaW
-	 EhV8UULsvBymkAgXQxnampkNOvS4g6suJ2IbM1RQj5CwiUzeRYsI0P+nt7A7tJ/M9tVT8
-	 CIjN+l5vB6QYhTOJGHuNs9JsXBmUYS49B9Zfw1h5DFTZAy163RohyHrDP+foiuP/+kw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235328;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-	b=fadCnOJh4U04r/IaExYF8YyDXCl4Wvkn6u2yjwNW5yYzrOz/rRHM8C4IhWFDBMhzi/Hx
-	 i/n01yUDvsTt7EDkpYh05I/VObYGK4lvU5tVeG1ghSMsV7PXtacIVGeEvx9QipS4WDM5J
-	 wspJyNE8icRXaRCcIO5b+Bx9ZGd6Bh1FDLesmErgRxTSAGSrPUKUxg9Idtq0BlKcONJAT
-	 pYo9Jer6DPQtzy8sT3Kjv4ZoItCEB0Glsv3bA59WQRQTGSqTB7phf6nn3lOXDjbXwrGoG
-	 TAKsUvZr3js4xGvkbl9zDgZhIWpgFYoKu9Fj3yQvcp8Nq6oQO28qLHkrG+CpQ4OipaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GNHuiJei;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TV4s11c2;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236209;
+	b=qYS1lLEM89F1rSRGZDx878nF+wZYZ87UajQ84zwf5wQZQpAgZynZkhP2XbGErrh6r7Z+
+	 k0S5h4pJpcBUpKMPXqqorqrwH2jl3dkZPm0vyEN6S8cczXSIBtleW+PXNmETyx5Fi8jlQ
+	 W87FR2whYaDMO/5Be///CB+O4WyJug7U7JCqHc+PBiywbdYYveHkt+HKaV3bSNvwbt4E6
+	 hc2eYpwapRmkMb5wB82r12MTTllwXefcwjmXNYGY37OaQcsBZuwoaoVNqttkkKqrHwNzM
+	 O0VC7Q5TGz5duh9pSfELIi9XB9TNPbkPML+e6kBWa5AsBEZPh5eDI80sYkKgxd4MkKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236209;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+	b=1m39BnmA1c9rm91w3pOHNFAXz2kQywa/45eJwFZQviphRJbWBYUJIA7tHkmbvNCWcR/c
+	 nouHgqmR/V8x/DTasje2jh56JOFbJUd6nuBsZIS/3QVzyTwG5sU+45b8xU4I8R4ke5T8W
+	 8i/jHd+dYb+ZCDp/P+JkZhmgE3piLP1ZbnF67tuDCQcgjFPQ5Mk5jkdRXR5/hwkRKT4Zd
+	 vdLgYr0pMW7fYIrt0tqsnYxK9gil87UhOz/pFT7gSI0snM0jLMC4qKEZrNhAPKre99fbL
+	 K6GSWohQoMZC3ReEOdgBW//k7PiG9tq1sMrFFR4lVlDfK/JBIsa8mNnrycBs4HuvA2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FmziJgxN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6538C606A33F
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 18:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6538C606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A60606A6B8
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 18:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8A60606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GNHuiJei;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TV4s11c2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796235326;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-	b=GNHuiJei016jMgmMBS4KF1UySktkjChn+z+bN092z1xyITBscJLKvObHRcqlbJWKhUFoMu
-	XY4J4rSVUBkW/clD0Ya9ex648p86+CbQlHRhSpNXpD0VeDa4qkgPR1MuNhud63GwPAncDY
-	eT9VZwrWx4pJoViF8nEDvnUVHZO0/+Y=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-215-OUK9cVnGNTihfazpE7mGhg-1; Wed, 2 Dec 2026 18:15:24 +0000
-X-MC-Unique: OUK9cVnGNTihfazpE7mGhg-1
-X-Mimecast-MFC-AGG-ID: OUK9cVnGNTihfazpE7mGhg_1796235323
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso112762275e9.2
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 10:15:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796235323; x=1796840123; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-        b=TV4s11c2DW1h77mKoIYQvlOXhrsM8QaMt2YKhBd4Mg+DasQz8Ycyc2JOPgulBPH3Ww
-         EcQMPScp4vDPAV0X65kDiVL8fbLgLCo/j6zAkhSAk7a4DQnsGzFLZ93FgeC/uWQ977va
-         pxydi45W0wLVoBLsKlqIUnRTghxwK1PwwLWqc5rn01fXjDBbl38N7bqLMZK1hK29QvsR
-         Zi/C61z3Mw3q4Ez8nRWYIy8ye6Z0IqAy1YPMC8NrC5rgGAfEmUVyWtHT3l1g2Ac6i8e6
-         nscO6shH5Pu+D0+nJVWiNGey14Te32k6VYv2Pf+eMM6EGYSA0JPXRMhjVE90GdJI5IfL
-         pBKg==
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FmziJgxN
+Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I6GKK2185118
+	for <linux-doc@vger.kernel.org>; Wed, 2 Dec 2026 10:30:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GMQzdwE1v37
+	3nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=; b=FmziJgxNLdiqtTWRfr8wQxHhHUL
+	gMX1N/AYm+J9DEUXVZo584pj4bQ69g8dAhs3yYIDXEzey5DgrzwWiLRk8LAIojOK
+	Shp8DOhvMccvOW7g50PolwhcSDdNYI2awG0RIVNeC27fvI+8+RpwUAUBRGghYV3H
+	2iSuIRYRjC5YyQf0+Y6gGhrU12wQO9Ih9RDWw2QygtHXOQiMc3s56VWi8eXjwCpS
+	VfGTnuCiFFnSSiIvqiJbtvkHbt5yahfTEXNK7psY3tJdTAPJIo7gvNSYKyyNgq1E
+	75nOjexaNeJRqpxffdD4SZiT5kT762/azMILArhoxsYlS+7aIIvRCxDiuNA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja52fycg2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 10:30:08 -0800 (PST)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b3fc6a0083so11511332a91.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 10:30:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796236207; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O1vNxH5uCDmQpt7ZWt1cL0WIs599EQuAiivvEChOzB3flsykM57lsGjDlEKDmv89/q
+         naRLM/rBWv+mlH7Fudi6hzCXX3hFDS56CzqNtyGPboZG0DFcduC1rIlWOiSM6cW9VQPQ
+         WzNoeeyj9YmNQXRfzCenfI4UFWdghnKMRLa/b3YSokk1aWzZ1gYsSgb0G4EE3P3hukEQ
+         qbJF4OCPHj7MoqNJ7AGFpfOGZ1qU+Qn209IO2JNvEUENSRY18HwMhWiIU2cuLFDtW5yI
+         d3fl/CtQOdW0rX++UWGeysTZLAnvOZC3d7JElitrgmMrKmrqDBTfUaGBHIiXuAt9uJG1
+         bU1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+        fh=s+gDuF6i/wryPpOhBTUmV083no1WZgRlty9xDBnXnEo=;
+        b=KDA5GxtsYPF+IY36idp82ZG16zWCfNEBydENt3+YxZKOMAXAslZ/P4dlofMi51+a3x
+         ScLm+4vq6aGjKOgkn6bNJ2WC9O368l/0r3gMuP0/q7ztiYafl2Vm2ycDmTLiSe1Qqpsg
+         w8ZKMX0wPyFrhxfgMDayT5aDpcwMRjaUAPQhmvmQVb7kQdIDy9foISleAe1nIQSpGUIJ
+         h4P8IQ2PV9wMxtZ+1XIbZpOgITcEkB6gdY5o46yrUOZrpHSgsZ+nGoL6kDrAuEQv1NMM
+         IuTz31UtlveXZFPmpPw+SNsD2EO3N6hWJpq0a5eRHT5hxrxY3XP292yjDLjyxXXCYwIJ
+         uvkg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235323; x=1796840123;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-        b=1mFxJmJPCaH70oGOR4gp6dMqA09yCUkRFAVBZTJN/PRnIuRZBrDu2Hj5U353xjHB1l
-         vzfR56qigEofu7+QcylC0n9G3idOQErGlJXC8MKTLsmKdtYvKZjd5h4MUAt25LSsH29s
-         mwSp9+vcKEZolBtoBJ50vnlE3aWlffNN8SPHnnGEi2Dx/cIqmjjImdIQJwvEF2bFxgzR
-         1XkrO/+c0eRWkFLwBlLIif+6+xXfJ5BkXPC3Hn+ILT9k4C4dkRFBim6sbnwDjq4rOND6
-         8TZJf3MZYJvGAj53O927PxdLnzXilqidnEP8cCyAAupnJWsDqs9ffGE5ygR39qHuf3Rn
-         20ng==
-X-Forwarded-Encrypted: i=1; AL+hErGg9w/UOx3kOUAevgYNmnBzzn/W8oHRINnouRsvmVXwn0xguinSaBLdqCbZvNvrrSnOhy2j6e94K+4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91/o6+rvb6WZhSBnruW19/Zesl/pKbRlCvJGTbpvnd34aAl7V9
-	dkoscvWccVofmRVKX8o84yDC05y2yVkc0+jH+skSiR8ersT8tYJqBVphQH+U5IGzP5EiAijNVtQ
-	t66jVA0jGd6HecQDYaw/6eqCf7thELGL1JsptPzRc9G6Epg3uXjPMfCl1cwMeDQ==
-X-Gm-Gg: AZFdTZeHGgopkzkxevN/OF15+mvrfULfzHG1nSAi/uWqHHjy+BNV+ArI9aUw8Y98Cod
-	Rtj7X59unXZSQb/B0cXLb+h0MxFb9R9CObJGL9NRhDIQZTfRh9j3mWamdkWbf5WQvJ+GPnuBMCb
-	FO37zPaJ/P+2Wj+sOVN/knHjWZMc6AHmeZUhQ4ZvNxo8HiKRkAtyj/TVN49RfBV5RfG4fjwosft
-	ZThCNWPLSAIclJm6G2ms/+dppXYx2lETN2dbkidU/1FLKoYsfky81k7ZUQKzJ1Dw4NsW85ASEb1
-	Lb5nmOZswcb+oDw68seQdHHeb1OZGjVzHTw0iIqwyTS3FhJhk2RyVulLM0K2IcSQax2o7iitMFe
-	N6ejy3EelgB3OOFdU0CYYfehyxUqotOefkd8ATS8rCBWQz25IP7hspPZ7/H9e9ITHQnVGAz6uuS
-	wVPZeg614xH1TliQ==
-X-Received: by 2002:a05:600c:a09:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bb88829115mr859954065e9.35.1796235323096;
-        Wed, 02 Dec 2026 10:15:23 -0800 (PST)
-X-Received: by 2002:a05:600c:a09:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bb88829115mr859953395e9.35.1796235322550;
-        Wed, 02 Dec 2026 10:15:22 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceb834dfc5sm646625f8f.40.2026.12.02.10.15.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:15:20 -0800 (PST)
-Date: Wed, 2 Dec 2026 19:15:14 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
-	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
-	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com, 
-	Bobby Eshleman <bobbyeshleman@gmail.com>
-Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+        d=1e100.net; s=20260707; t=1796236207; x=1796841007;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+        b=NCOuC3Z7iOx+TkVMjav6f4q+Tu1/ozk0IrfXztL5+dzzHpru8bOMTJFHdtZVjuWKdw
+         rvwIBpkxguprfyGwaZTWii4GrWvEp79wLy4rjyGCaaq+aV/A2Vq7ISfU6Sr6Js1WsbRY
+         VFwGLdUP1uf0X2PTisnZXU4BIyAFee6w3cU+/pFUQ2a5Et0zpsrxBXG7I5uJR/NPrxHR
+         lSnaFbaW8/YJ1ilDQ4hlFeZYlWRELGMMAeZzyI8q4/VsB6BqCOLV0sxXUiW3xGAvzUy9
+         bc/i2PNWms+iTuLXmr74srvDK9il8wzC6b6nYadtWOABybETIwpoJlD4ZL32GZ/vtVX6
+         BkwA==
+X-Forwarded-Encrypted: i=1; AL+hErGIzRTGBijZbZufW66WIFznBNsLGAO0Z6xv9FSOgHMYsa7oFmgqakIs4AhuYbV/C/K5Qp2N6tn2EzE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/L9wL8xQGsL2L3dEBCyJzfhZ4dCVt3ZnSnD8OPLXpCahQeb6gA
+	5JQF18fOy6Z5qQ6kIRcN1oLMimQwCE2q7dshQ7Nin4QKLD2Ukw4xAZXTlz9tbcNu/FsxJDtFlBT
+	XbVBpkYKd4yx1TBjbgo4NUzJUZ1CFB6nCgl98NyjzNPFsyw/zLuVecw8IhcZVIjg8luWdnAtfkO
+	B9IAGjle7D9q9G96alqEd1bsxrzzbubd587Sc=
+X-Gm-Gg: AZFdTZfEa5BKaM+E29Ede7QLErVauMEzHQxke2l/8i7Z2a1jCDTTAzYxzUBe5VPZpSr
+	AWrNAkf8p+0a0vsZGAsMZ4y8WS1qaPsStS7p8a/7YeFcUxMbgu++JzaKU3A8rWl4EoTnZNsSUIM
+	jNKdCw2K5GTSJIp93MWvNy3s9Yt/ioz2GcRiD/WHTDRAcjC4jo5zdPUwbUmsFrbwgbC9FU687bI
+	X2DdVwDrodZWAw7UzuoS59PIRb3XTRV
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b41cb235d6mr39866712a91.56.1796236207217;
+        Wed, 02 Dec 2026 10:30:07 -0800 (PST)
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id
+ 98e67ed59e1d1-3b41cb235d6mr39866637a91.56.1796236206648; Wed, 02 Dec 2026
+ 10:30:06 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -127,81 +111,102 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+References: <20261124221758.3230929-7-toddfreed@meta.com> <179591022206.3135.561641643662591036@kernel.org>
+In-Reply-To: <179591022206.3135.561641643662591036@kernel.org>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Wed, 2 Dec 2026 10:29:54 -0800
+X-Gm-Features: Aa3M54oQw4HAXTIy3XzUz6kf4Q3Nx2R7H2uEDtdK8BAaFUz-Jf9zQxH8aY2jX_o
+Message-ID: <CADh2yMyEQuGuWDm4rdgciu5jmdhg7YC59Q-yrQqEyuJKVwAd8A@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 06/12] net/sched: add act_psp for psp
+ transport mode
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+        bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+        daniel.zahka@gmail.com, donald.hunter@gmail.com, dtatulea@nvidia.com,
+        edumazet@kernel.org, kuba@kernel.org, jhs@mojatatu.com,
+        jiri@resnulli.us, leon@kernel.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, mbloch@nvidia.com, pabeni@redhat.com,
+        pctammela@mojatatu.com, saeedm@nvidia.com, horms@kernel.org,
+        tariqt@nvidia.com, weiwan@google.com, willemdebruijn.kernel@gmail.com,
+        kuniyu@google.com, bpf@vger.kernel.org, ast@fiberby.net,
+        qingfang.deng@linux.dev, toke@redhat.com, shuah@kernel.org,
+        corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+        matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
+        hangbin.liu@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-GUID: XH9I9COuJiwf1tQy7WNrGJ6VEBtQwnVP
+X-Authority-Analysis: v=2.4 cv=CIq/zhrD c=1 sm=1 tr=0 ts=6b1063b0 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22
+ a=VwQbUJbxAAAA:8 a=RUGQRKH_EixZywuEZssA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX4cNWRWr884Ie
+ edwkLjWxxbWM0VKw0kFXCRy7liSmRd/fJn73U3V7400UzqwDgifNmbOMk4ChaFEGJH0ua7RtAtO
+ 7FfyhXjlFLqGQN7Xka3EnagVb4p6HnI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX1x2WT0BK0SaX
+ +tXvFzh/VNZbe6SW+Gjs6D+7A4/Ru2rvuJ8sh46XS9iWUNrYsX1sJXIvHKDqA7CvUltd+hYwTsq
+ nS3+00USCFH6ZXXsvLYtmXqHHNpWf8acZ7bKCCaWtD7rjSDuZX21fiK1sY5Ij9H0eZJOVIZMw2Y
+ dltJzdzp7rAw2tXyH51U0E4akSCP+uGItrXa4oUycMMbFKVkXs13LMLiLK9twsj1hy8VXqPhjIq
+ +tbuRwpd0EWhnCW/k0yWdJEQG0lZFcxpXcdxpa4Vkc4AOCnzQUGPaVxF5rHjMM7ybmvBMt+/JXq
+ HAjxIK7x0/WN9RbL6jdLadqPrCDwyPDWLQSDEWlIs3zdqK3RDB5O2V58sEexS5tlC38nYJIIkEh
+ tuf1suLq3Yg0HWQAfxhoW7gaPrv6bBJ6KfLVD38vUKRxT6ksClLmtd9dgIWhEbRtqzGW2tFec4X
+ YhSquiYVidIeQVNwUjg==
+X-Proofpoint-ORIG-GUID: XH9I9COuJiwf1tQy7WNrGJ6VEBtQwnVP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
 
-On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
->vsock network namespaces let a host put each VM in a namespace of its
->own. A guest has no equivalent yet. It has a single G2H device that
->cannot be assigned to a network namespace.
+> [Severity: Medium]
+> Can a later action in the same rule move this skb to ingress with
+> skb->decrypted still set?
 >
->This series lets a guest move that device into a network namespace. A
->new generic netlink family, "vsock", supports the command
->VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
->by fd or PID, or else to the namespace the request was sent from. The
->namespace's existing ns_mode then decides who may use it: a "global"
->namespace shares the device with every other global namespace, and a
->"local" namespace keeps the host connection to itself. The device starts
->out in the initial namespace, so until the command is issued global
->namespaces see no change, and local namespaces still cannot use it.
->There is no explicit unassign as assigning the device back to the
->initial namespace is equivalent.
+> The skb then reaches TCP with decrypted set. On a kTLS socket using
+> TLS_HW RX offload:
+> ...
+> Would the record then count as already decrypted and authenticated by
+> the NIC, so software decryption and tag verification are skipped? If so,
+> plaintext chosen by whoever controls the tc rule would be accepted as
+> genuine TLS record data. That plaintext could be a frame built with
+> AF_PACKET or rewritten with pedit.
+> ...
+> A later patch in the series, Documentation/networking/psp.rst, says such
+> a packet is "delivered locally with skb->decrypted still set" and calls
+> this unsupported. The kernel still doesn't prevent it, and the document
+> doesn't cover the kTLS impact. The code is still the same at the end of
+> the series.
 >
->The command requires CAP_NET_ADMIN in the initial user namespace, so
->that an unprivileged user namespace cannot claim the device.
+> Reaching this needs all of the following:
 >
->Connections that can no longer reach the device after a move are reset,
->so that a namespace which has lost access cannot keep using a socket it
->opened while it still had access. They are reset the same way as when
->the device is removed, so to the old namespace a move looks like an
->unplug. The assignment holds a reference on the namespace, so deleting
->that namespace does not move the device; only another assignment does.
->
->Because a move looks like an unplug, swept sockets share two known
->issues with unplug and replug: connect() can fail with ECONNRESET and
->leave the socket SS_CONNECTED, and shutdown() and credit updates can
->still be sent once the device is reachable again. These will be
->addressed in a separate series.
->
->A socket swept while connect() sleeps hits the same connect() vs reset
->race as on unplug, which is fixed separately in net. This series builds
->and applies without it:
->https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
->
->Transports opt in through a new netns_assign_allow flag. Only
->virtio-vsock sets it here, because it is the only guest transport
->that I am able to test against.
->
->Based off of Stefano's original series:
->https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
->
->Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
->Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
->Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
->---
->Changes in v8:
->- When the device moves to a netns that can no longer reach it, model
->  the behavior after a device unplug instead of a peer RST. This
->  simplifies the code by reusing vsock_for_each_connected_socket() and
->  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
->  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
->- Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
->  vvs->bytes_unsent elevated (Sashiko)
->- Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
->  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
->  read (fixing that requires recvmsg() to drain regardless of socket
->  state)
->- Fix stale comments
->- Rebased to latest net-next, the tap netns fix is now merged
->- Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
->
+>   - CAP_NET_ADMIN in the netns.
+>   - A PSP association that the netns can access.
+>   - PSP hardware.
+>   - A kTLS HW RX socket in the same netns.
 
-Aaaaa, I tried spending time today to review this, but I failed, sorry 
-:-(
+tl;dr - before this series, if an skb that originated from the network
+had skb->decrypted set, then it definitely had been decrypted by the
+device.
 
-FYI I'll be travelling till Dec 8, so on Dec 9 this will be my 
-priority.
+The new psp encap action sets skb->decrypted on egress, but the skb could
+later be redirected to ingress.
 
-Sorry about that!
-Stefano
+Thus, you could now have an skb from the network which traverses
+ingress -> egress -> ingress, and is delivered locally with
+skb->decrypted set, but which had not, in fact, been decrypted by the
+device. I reproduced this with CX7.
+
+Note the previous discussion about egress-to-ingress redirect, here
+
+ * https://lore.kernel.org/netdev/20261118182729.21bcf5f5@kernel.org
+
+In this case, the concern is not about preventing cleartext leaks onto
+the network (it can't cause that), but about preventing local delivery
+of unauthenticated data.
+
+I am going to address this by adding a new patch which drops packets
+redirected from egress to ingress, by mirred or bpf, when a METADATA_PSP
+dst is present.
+
+-Todd
+
+pw-bot: cr
