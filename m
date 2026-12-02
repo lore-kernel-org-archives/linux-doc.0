@@ -1,88 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225838;
-	b=sy2LnRj5U4YMjtitfJ26S7zgopjLI3DkQ5l8cuvZED1aibRdys9KsV0szU1UvYMOA3fL
-	 Qj+vb66gf9a8H5iBBO0AgkCOBXuX3yNg2PSQxzfrL7nYWAYyp21ksQK065CkK+dVmZLBI
-	 0oCOPuKmxk1Tp+19E+a1+HTo3+7VeKZmB1PgT5ZwH1WOtE56CZkxqTxjIAioPPJYMdr0e
-	 3Y/4ExAjxK+/I4boc9cpx5bR4xCFpIxsNm44vK23GbA3VhwvqYZDQTA2ptZgzZ7AJA7D8
-	 05QqLTZt1Nh8OuhHr5jequ3G6qZ4p7eb7rZt4gOYVEDjxmmDpWmYrMutV76AzcTHWyQ==
+	t=1796225922;
+	b=iKEHgFR5rGcg3RcRXEW6Vo0lx0SiaNQwwgOvzssjy4jmCDYV9tRf7VG7irLXjqOz85i2
+	 D15bfgzSugNgMU0Be0koM8P01XYbuD2zhcqAO3tq4IPJIlHP4WHquztsyGauABSL0j21l
+	 Y7lkeIt1+yKDGp368s60GQ/2aQN1yruLyZ8Z7I8zVuNnCVTPvC4RKUX2u0xcg/mnEcz1N
+	 kqTnp2sPU+45AZ4Wj0Ro7wjIINI1EHCuo569NnMdnXwthb1U7ZFvjJOtqinTiGbdxM4M5
+	 HBHAwkBTrbO4ldhLYG5a5fUCCmINAVvsz0mFOAwbhtJQfPqkFaGDiGEMsZRZLtcxLFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225838;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
-	b=V/OmyLN3j3m3Vwu9glvE/y5hVicSQZu4Uu1ATu72YedKEYROIQRz4yg1sBP8wA51lV6k
-	 SE7naB4aBP3p/tRtdVNw3tdJbzN0TRut8uNlsKyFq2tiulqj0iTGnT3sdxFUObiRx9s+Y
-	 UfVxbrCpuvnpGw7kSBZUh+E6tv/je8T8kkHbKlAYbbydHdFp0FtupzWlVwZX6NS/hbpsn
-	 lm/u+DuET/BJkZRLErdS2wXFdb8ory2bfYXZM0UBviRPVyGLB+Hc1AGax6vctWHjBTkeU
-	 yutgEOHNTsqM9GFOvwgZDV8Br9sjdBel9BPz5UcHdxGFNqg/QjpIBmUQcEmq4IQvM5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225922;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
+	b=1DE9lL5z56XsqgcKZKpVHS+VLdRSYKotjN8FECd5XXpfiWxsMucjqy47mfjWnTVEG+kh
+	 Cmd3HkK9NdIFeJmwkaq1Yb8SBB2T+3LxvmJFp1pkfZROdgbg3PnLOiYG7iRcKK6Ix3atm
+	 oKBM+yO6w/X+Z8Z6nNBunE8z1vmj+iBbcXTIXvH9OukRhzSgeAvdoDh5Qu7de22JLSVGf
+	 3AoL1if6TEXGJ/VizfKCHG+wnpcPZiSHMK1/AKTKPTqaA9QcKdA9PvSeTE9JcbH0S1nu9
+	 RE8DDBWwsvINurA9FRiFjib2LFeGgCSvexKRr/1ReqVgxiTzPGBclJveTQvdSQSQxbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTNGXatv;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 912A8606A323
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 15:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 912A8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2C431606A322;
+	Wed,  2 Dec 2026 15:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTNGXatv
-Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b2fa622fddso31158657b3.0
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 07:37:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225837; x=1796830637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
-        b=pTNGXatvcK0xrK3FcnyKD2uOHBP4948UbLLyVi6G+OKm8Da3wwiI6/9dfG3aBTkQM6
-         VMMzmv84ft73Y8gKzaP13NRKdqu9cYZ+D+KHE3A2yBGrMHL5BeSfXAGflDUKv1nSb9IH
-         xDd2Sg0HGxA8RT2C6920WNGMHafKkrOxYJB8FsryM7UmTZKhFaYzABoBEgMJq4EeKZDC
-         +aLlMKvSsgcw8VT5f0UKM4Mw90g3QQL/80cy75B8daoaMBLTetAXAc47i/5UI+pD/47m
-         dOMH9cx9zGWM1wYctSbpkjrt0ni0WAJgx8khUQp4KteQGnNqqYlQEhUPWc/93FZT8l68
-         VtUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225837; x=1796830637;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
-        b=s5u6Gy/b/+NcJkOybrI7ho/4bigzyAZaMMY6lZSJABiWovx/4BipfIy3QdTjJ6mNqq
-         3UAHtREI7CPrllyn+In1LGnX7uKEQ6VP+MpLxp8kvTLpHd8Ony/Izd3cJzyPz+wcLIaz
-         dFRQ+/uBgufDCv9To3aAmOasK93rWZgFwijNCxNcJ16ajo1A0vUlugDHUKlmIDcKjQYs
-         ku2/j6BVoQfTS1btXa6fW7BmvDBcoUNONjBS0HsO/xc2GNAG57zi1ihT/iDuTxcMzFxU
-         KNowf8naPw/3NadbzU4S9Mz4VAeyRw1bTsE+1EYjaNI/L/szHMlXux4Bdp+HLfLpJawA
-         y++Q==
-X-Forwarded-Encrypted: i=1; AL+hErHeUNQREcM1IH4Ju19m8PaIgj8FXKU6eWIeMS2u+4KtIdKSxngq2f7cqYx7JoJomjz55Td/D8CZ4LU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+n4XyAVXoZajF1xTxCCcS+d3d3DAHXBoKpPr6YUL8VA13vQ+PG
-	t92FxM8tZq6drX0qS9dtrhJQiUMNun7BYU3F2nSbL7Ws8G8FvOCMyVmh
-X-Gm-Gg: AZFdTZdshmKUIeaXYBIg6w7wfs01DFXwvaSxRujej11pntpw+Tkz0nHUbXsQUoAs9P+
-	18i5CeeeJ9Kc8tzL6TG8AjGXLITmNF53sz9W5kuUTbA4HtZW+rMuDa5JoO1i2BUdQvvaaYhr5Kk
-	KFqRT1frKCJIfNXZJ0146K+HUxytHylfHDWKGTL1622+Knv0X8aZOt6l6SopTYhju4xescGtK3Z
-	ITZ0UNCTtQTGqMMvWvuJ04tPODZRpjgMIZUy5+OdtVXMKnHlkVOsJ0O78hO76ZYM4NptnA6qkRJ
-	XLTAAHad6Z2CT6pLomSOCBT0oyBENbjn83+wsn2W3tN3tDh0qhBkm6JCdFZQQjA2doYQ/eqJnEh
-	e6W2c1GO39laIoX2JnIQy4mAjhvSKZ7m0/7kdh5d5rIuONkVGshfxGqhwn64tkTnJ3Q/WTiP/2k
-	WmEmA0auWd3RDWe9dxIVRSy9TpCc5c+nwbJYzjQC6FLUwHn4ymtQzKv0hVK5YzgsbEbZR6WJWKf
-	M7AINp9wnkbNBfujnhHRqfyDOrk9UOH9unTPzf3RytESPinJFxXaIHHujxVfQXI5W/6QRDZEn/U
-	8IauCMvA58lcal2A4pQkfo26afrw02fBLQ==
-X-Received: by 2002:a05:690c:9a05:b0:8b4:dc54:1d3a with SMTP id 00721157ae682-8b520329966mr181774257b3.8.1796225837330;
-        Wed, 02 Dec 2026 07:37:17 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201b8cdbsm156599847b3.1.2026.12.02.07.37.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 07:37:16 -0800 (PST)
-Message-ID: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
-Date: Wed, 2 Dec 2026 10:37:16 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DA6DF1F00899;
+	Wed,  2 Dec 2026 15:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225921;
+	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oMArssYmRPwqQQOK9Kq4ohH/+NpfY8y8aHgqwmRj67BniBCMx/of1OjgyfYaJEO1y
+	 Ma2w8wcrsHGT8CPCYA4u/wVoBYseC3LJqt6Q+/7HsxXxT87fmnRxrRcVa/yuVlj/IN
+	 0u6vcd+n4jNEN/AnRm7vgNfW+1nWQRpZHnun6aSW87GkEArPx06NY122DVBo2y0h/u
+	 W8boRPgNQjOUZwktJla7Zl7nq70p0uv5bHvsaI9AE9ICJdqOMMIQcUid5X3yFKy+aY
+	 k5PZvLPumRnp0Jpf4wkw7Ecqs99yM7SW3ad18hPMQ7Ov7VRWHK2ZE2JLMTCyKJYt8u
+	 ck+qF295sfNZA==
+Date: Wed, 2 Dec 2026 17:38:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axA7fTsB1rH6V9WC@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,101 +75,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- Alistair Francis <alistair.francis@wdc.com>,
- Martin Belanger <martin.belanger@dell.com>,
- Daniel Pereira <danielmaraboo@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <aw6-EhjhIh5TuHIt@krikkit>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-Hi Sabrina,
+On Wed, Dec 02, 2026 at 03:01:58PM +0100, Jiri Pirko wrote:
+> Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+> >On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+> >> >> +  # A layout of an evidence object that one vendor defines, given by the
+> >> >> +  # device's family.
+> >> >> +  evidence-vendor-format: extension
+> >> >
+> >> >I find this 'standard' 'vendor' distinction confusing. Is this an
+> >> >artifact of the compilation process?
+> >> >
+> >> >This would be more usable if there was one enum but both this yaml and
+> >> >the driver yaml can contribute values to it. If we made an 'extendable
+> >> >enum' then the values could be full 64 bit ID numbers with the tree
+> >> >coding so that the extension works the same way as a op and record?
+> >> >
+> >> >Though I'm a bit nervous about what happens if something in a driver
+> >> >turns into a standard. It would be nice to be able to make the
+> >> >driver's ID promoted to a global ID without changing the ID. That
+> >> >sounds like something the generator could learn to do later I guess.
+> >> 
+> >> I see your point. Bit if we have 64bit enum value what included the
+> >> family id, we still have per-family namespace of enum values. Hard to
+> >> "promote to global id". We would have to have one range of enum values,
+> >> some of which would be driver, some global. How exactly you see this
+> >> happening?
+> >
+> >I would just do the dumb simple thing, if we put something in a driver
+> >and realise later it was really global, then have some syntax like
+> >
+> >  xx:
+> >    - new_global = 0x1212342345
+> 
+> Ugh, hate this... Will try to figure something else up.
+> 
+> 
+> >
+> >Where the hex is the exact value in use by the driver, and the driver
+> >continues to have its enum unchanged to hold the value and keep source
+> >compatibility.
+> >
+> >This would be something used only rarely and to correct mistakes so I
+> >view it as OK if it is a bit messy.
+> >
+> >> >The comment should be improved to define what consitutes a 'format'. I
+> >> >was advocating that the format should define enough to check the
+> >> >signature and the challenge universally.
+> >> >
+> >> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+> >> >
+> >> >Poking at the IETF RFCs with AI a bit I think it should be described
+> >> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+> >> >challenge and uses the CWT packaging which defines how the signature
+> >> >is placed.
+> >> >
+> >> >I think ARM uses this format too, IDK what AMD uses.
+> >> >
+> >> >The EAT itself should have information inside that describes the
+> >> >"tdx-quote-1.0" idea, so we don't need it externally.
+> >> 
+> >> Perhaps we need 2 attributes, "evidence-packaging" and
+> >> "evidence-format"? This is a bit unclear to me to be honest.
+> >
+> >I think for now we can just have the packaging, the "CWT EAT". It is
+> >supposed to be self describing so userspace should be able to
+> >understand what it is after looking inside it.
+> 
+> Okay.
+> 
+> 
+> 
+> >
+> >> >I wonder if it would be wise to put a bit more syntax here:
+> >> >    supported-hash-algorithms[num_entries(hash-algo)]: hash-algo
+> >> >
+> >> >Just to be clear about exactly what is being extracted from
+> >> >hash_algo.. It is the total number of entries, not the maximum value
+> >> >or something else.
+> >> 
+> >> I already have this changed in my work tree as:
+> >> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+> >> is enough, what do you think?
+> >
+> >I still look at it and wonder what value is inside the [], max value
+> >or total number? Here we want total number
+> >
+> >The enum is certainly helpful though
+> 
+> the docs define it as "up to once per value of the enum". So it is the
+> number of values,n ever the highest one.
 
-Welcome back, and thank you for the review.
+What does provider need to provide dissected into pieces at
+apples/oranges abstraction level? ;-) Assets could be e.g., machine
+certificates, event logs (signed probably?), attestation keys,
+endorsement certificates, encrypted credentials (e.g.,
+TPM2_ActivateCredential).
 
+Unless you got TPM2 covered I could probably write a provider within
+hours when I sit down and do it (even without AI) as long as I
+know what it needs to output. It's not a big stretch  and then
+it is easier to review the patch set overall.
 
-On 12/1/26 07:31, Sabrina Dubroca wrote:
-> I think almost all of it could be in net/handshake.
-
-I agree. Here is a proposal along that line. I would like your view
-before I post patches.
-
-> Stealing handshake messages under a full TLS implementation's feet
-> doesn't seem right.
-
-No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
-and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
-so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
-the rekey support you added.
-
-This is less than v6 offered. Only kernel consumers (nvme-tcp,
-nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
-libraries such as GnuTLS and OpenSSL get nothing new from this. They
-keep doing KeyUpdate themselves, as today.
-
-KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
-the DONE command. net/handshake keeps them and does all the TLS 1.3
-parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
-state, and the choice of the record limit. The consumers (nvme-tcp,
-nvmet-tcp, sunrpc) do not change.
-
-kTLS gives three record layer services to net/handshake.
-net/handshake registers for them on the socket when the handshake
-completes:
-
-1. kTLS shows each received handshake record to net/handshake.
-   net/handshake consumes a KeyUpdate. Any other handshake message
-   goes to the consumer as today.
-2. Before the next data record, kTLS sends a KeyUpdate from
-   net/handshake, with the current key. kTLS does this when a reply is
-   pending (net/handshake set this flag when it processed the received
-   KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
-   Both are plain checks in kTLS: there is no call into net/handshake
-   for each record.
-3. At a record boundary, kTLS installs the next key that net/handshake
-   derives, through tls_set_sw_offload(), the same path as your
-   rekey. The sequence number restarts at 0.
-
-kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
-for the software path only.
-
-I have a working prototype. kTLS gets about 210 lines of code, instead
-of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
-host and target with AES-128-GCM and AES-256-GCM, with and without
-update_requested, and with a KeyUpdate every 20000 records to make
-them frequent. The data read back matched the data written.
-
-Testing: the v6 selftests register the secrets from user space. That
-is not possible without the socket options. I plan KUnit tests in
-net/handshake, which already has KUnit tests. I have not checked yet
-how well KUnit can drive a kTLS socket pair. If you prefer another
-way, please tell me.
-
-> If we end up going further with this approach, please CC some crypto
-> folks on at least the first patch
-
-I will Cc the lib/crypto maintainers and Herbert Xu.
-
-Chuck, this adds attributes to the DONE command and per-socket state
-to net/handshake. Is that acceptable for you?
-
-Thanks,
-Martin
+Br, Jarkko
