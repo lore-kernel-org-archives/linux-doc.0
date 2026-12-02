@@ -1,77 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231746;
-	b=hOlve/Ny9nsnz0tQbb0RrHWcvEqm6xQeUPmoJ2yaFzIWRS8w7Jay3kA5RNYef9E/ATYx
-	 4T1y5Rz/Is4NFPTNAjIUQoIJzZNjUEKqnPMt6+FjIt4ADtyPUKIF/n+MjOEgdCNNo6Cvt
-	 YgTmTzpU3p0mffwVOextF93+cNEjwc3OhhCeJvbq1YM3OpzM/RhY9Ary+62qo/3hvBWkY
-	 JaZswSGlsQBFHNvGHEDY9DgVW4W3YfC9FnLWKgR4T07tUoYPAI/3RS8+dLyDID5Jnap3y
-	 5pxvw1jaLI9xJCLuQSH5mXDos4qWInE4z4Y4NiZ1KaU3Le9AFJiXuEs/QubH8WkjEag==
+	t=1796232331;
+	b=1Cb7UnyQGhPo78BNspsdQJwIiVCnYzkbIvRCq2c6fExYIh4JdrMjjpabnRIklqciEQm3
+	 vlYSZs8fJaSkC/JSGUzZTe0BPwLfSEABYBxCMLpw1zBoBf96+6LXXDwmTHlF/PvTyOrl+
+	 n9iZX/G5FqhkhoVCktIb1VF61qnSiY/NUf1qxpi/m4NByhU+dajubnHfwmEZ8a1ApjsVi
+	 l95Bghbg/pFVZjIWoIe8bRBtqpMr2dnOR7HY+IhboayxYA8Y5D4qIIGrcA0SFzQwuooQh
+	 +pe82SkCjPos1PQJ6kISyYH5NN9NyXk9CQ4X8SlK8dHT+kb16fYyg1jxMf13Murk4yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231746;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
-	b=MDJWKF+jLI6UJ2869xm+Rqn5+/9V3E4AirImWCC9frjNZHHuAs7PMvoPIuSxnPqtq27L
-	 0VqLjmY1B7yrLQWoUO6C3g9xwR3VKkUEMJbX8oQxY7Ma1oieDfSamqUNO5H0SGs8oOU/l
-	 efS6mLQktz2WY7Xv7IVJaSm1wV++HiT/RuxZxPYY/IGZ9iSZMZ28cfJm2ZntlOS7TPx4F
-	 +Hzpoas0SFw648E8MwP+bna1IKe+qDCzzZgMmIREAbhSZuzJaU1ZMRDH3IkvRmE4hCn5f
-	 d+1bTh09W6NmNMgqqQrp8PBm9YySPF/OP8CqRbHKAw92p3FVw4Ohi/eFaatKkQvIOwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=I5/0w05NlO9FHI3n9PTeUdY6i5YlWAfQX3K1q7008Mk=;
+	b=QFVsIYbOgT9QP4hrPK9FFTXlJZ1oLSqNHaVnV3x56zYdRsfz3oc2gNn4J9gCZeU4F7IL
+	 TVr6Tf6oFrgpaErOQbTRYAXnsinodf0ho+O5H61d4Z9kWfMs4/IRxBvIWteETK2s1gp9a
+	 3K9Js1KmLVlPQqx5v3bNj8oyIHzConobWPlJaGq7i0acIPYf6floU7xm31dshMyoEe0F2
+	 4Y9PYSWS77IDeO3O3X6NVyCqwzuNLpmyatLQ8LcdwAt+Q8XgIjIN4MxSJK9PwKiCeV4Wi
+	 dLmLVlaIadIf+Ss33AIJxUuAPDwTA06aj6Iuwjrlui3iKz4O+PC3gTM/lHqBOspZIbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dGR/8l5F";
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55458606A31A
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 17:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55458606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BB9606A325
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 17:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BB9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG
-DKIM2-Signature:  i=1; m=1; t=1796231743;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:lK9j7m/2OxSNIubwviMnwaKbQ8VI
-   3xZOfUK5aj9sTtOUNVyLcYQ2ffeDIxyS8iHs+R+TNmcrIsHz9Mj0XL/vs1eBqIiGDHHN0Jbdhqc
-   qB1p+Zasjils6dTU7zaj6NRII6G9ZaWPA9HG7y18IlDf7qdPdmUx98y+pWPPvBtYmf18ObhbzrC
-   DY9vyiKc0Jypveo0YJfd3zvogtK8gn0sWc8IUSFr0JDJ3YTu0PcaN3ohFamBcWpriQo7drZKtr5
-   QZ24y5JDh5IucXieHvysVczqopdTQkAufi2wZnIwzX23TvXGji1grNk58R9av6lPt+Ci9a/xxZR
-   yimuYkke2jyj3w==;
-Message-Instance:  m=1;
- h=sha256:
-   tH2iPcxyCmyV/x1Cwu9Fq5uRK/xk9pRH5Vt+rP8onvI=:
-   egxUnRzFT6Uq3rs4eeK1IpEfdOPJP+bC/kJQgAapir8=,
-  sha512:
-   O6k1xFSJ73Dx/2odYKt113wSDbrsRe/df3OQF09+mmOAP+roln6m0Pan71ou2Ex0s0A7T2hP+eMTB5mzBsbFdA==:
-   Bqbf6LDYOYU0zpqjQ3pNxbyfepv+KrMusA6WI8inLhQ9hRkFaFUMZlchhKfWjqIpiGEfxZDbeJoyUXsbQbXGAg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796231703; x=1796836503; i=w_armin@gmx.de;
-	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=TPeOK6xGo/Uls7x7+XqDN9cGVpw0r5aEZYnmyrWbwD6Ijmuds/Ab4OtdRpgtfiPb
-	 vYVW+xS4S8KzWsWu8/wOmH1OzD6n6z4q4s8VrAUrxg9tDh3Cru23/8RyV7AsLO2Tf
-	 Wmlz1a4J1mj9OysKmqjFWLyFIlKFCM4wK6detbiqMN6b+Vd15/euZbSuzkXJbb5XI
-	 uSce32ONj/9ZYluHawYghl70Yg3YWkNE2/rTFsES10F1wpzgH3hCyMcoqNteVBPOr
-	 Oog5uM/sNw/sSMTu8L5nwGScVTd8o/QraYuTKb15Foa5IKZAdbKTYWXGkNAOxEUea
-	 Mp0X3QFQukkjSDCIOg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MOA3F-1xoOzf43QX-00KBwy; Wed, 02
- Dec 2026 18:15:03 +0100
-Message-ID: <ff7761ad-6455-4489-9037-acd5aa329935@gmx.de>
-Date: Wed, 2 Dec 2026 18:14:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGR/8l5F
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so3998528a91.3
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 09:25:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796232330; x=1796837130; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I5/0w05NlO9FHI3n9PTeUdY6i5YlWAfQX3K1q7008Mk=;
+        b=dGR/8l5F4aa65vJrpKh7w6DLsnQl4O81xMLJmPEKtA/zm/yudNZ219j2gfFm1PpMuO
+         M2dnUIpO9iGWT5ZkvDVOVCuOEqKHMbnE7jRp9LwRVlnfsp+iu6EQuaNHkbc5vC6eyW9z
+         +AGanXGefBQvcPSQU/NtRNMVM4GI6Q+/T8sHRtX+5ocak91AabFXNL3zGNaG3Pk0W7XY
+         MAAy4yRvKq2cHgKTTOppNodDkKdF9eLXQ3WBCviop7mnfxNCf/6Kkpdak/7ccUdVWmaQ
+         0PnmRS5ZVPFZFq3wclSuCti7AhJBYtRh59qCzpCjVbmMf1NVCCM9zDUVkyC6HtgxYkBB
+         0bDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796232330; x=1796837130;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I5/0w05NlO9FHI3n9PTeUdY6i5YlWAfQX3K1q7008Mk=;
+        b=S2Da4Qg9t8bLeCaRfyyEgZY7wWvw+Aq3+sgrl/TlxhNhp1Fy5iI+PFPPu2r/oZoN81
+         gvCZd0gsssMK7uE4PIZ3yNW68RPQgSUDPo+5c+8GtH7a5CDQD2yNfkVJcBbGLE49SMvU
+         VeTmqu0H8cfroIN75xEEfzSMzaUNUaO9QFd8XZctqh3/5SQNd8pCO12dha2TPyc4WGH3
+         YD5nNXsk5QmoZCApZ7TEymsbnblyAyIsAXK8DzVQGlpGtVBr5oF63k913ZS0ZhbXChIz
+         7iRBL3G7vFebiF3IxyNjFpPs481rV4Grn6zFkqUKI/jZ/N2JHtsOGLFTmaeixzznGRIP
+         34ag==
+X-Forwarded-Encrypted: i=1; AL+hErF7xZehA0M7k0M3Tt6c2SEWykwky3UDqlkNhBAArwTwuY4972SpcSK4OREGtx1iv1b8UiVMl1S4Wak=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CXHxa/Jahu3/2woXlUE1HVENi6oZOi24YcoOs6qcBWDs9Vgaa
+	DEUEMBbKokiIOlPJKD9N/hLfMvrHSIt8RzFk9ikU5UznkeyYV6gw+GtZ
+X-Gm-Gg: AZFdTZfmu1rx9iXfGpYB7K4BwRVZB7r3Z39+IH4yPdsqiOSjUG6OMSQpKhS3ejcIkdh
+	Swjx162PCJT9+sg5enOJiUY8lrHJkbRVhoVgIMeQ3aADG3j0Jn7NzH0G30lkhJNWU4/jkWSzbNi
+	7XATFQf7L/uD0vN5OVFRLJepTASJVqdOen8LhSRkS2wqZebPQSAcCVi7MCdW1djuhtVjgZiXciQ
+	gXTQthQYOQp7KLRHtGz9nbccav6Jy7aA6zSu1gHY3VFMFXc20jJQ5TvQFkLIvevu2+juq3wZLYw
+	NVX+6rv44hZWxpYPtoD4UnRCimy9OC8cYpBKoz29qLaQD4+X1hvhU7CT+U4ZaVujak9AOgJ6wQM
+	Jgga6sRf8GC6Vw1TaLL8g73ZVH8I9o6D0gy06gWlatz28LfBipsSdDJvnFdDcBEg6SAh/58wRT1
+	HscZaY4Wi2uKxK9Au0cyklPyWlh7X9TJyM4YV1RImcZY6nZZ3xnb4N0HMaUH115v3iwr3AAdjD0
+	xFax2FWqSdGYjNXNHHOc75LmqDplz16ddUUQsZvJQLsJKqYFhjBpzDJ1DIX7cNe2KUVS7TVHLIh
+	J6ENI6APJUkBJz745Jim91Sf2UYNZ4UYRtHh9bMw+PoLlq9Cqiq1Sy9pqYMUT5uChDu/Slw=
+X-Received: by 2002:a17:90b:52:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b4f457a24amr28931049a91.9.1796232330321;
+        Wed, 02 Dec 2026 09:25:30 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm62534a91.10.2026.12.02.09.25.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:25:29 -0800 (PST)
+Date: Thu, 3 Dec 2026 01:25:14 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, linux-kernel@vger.kernel.org, 
+	cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion (MGLRU-FG)
+ and flag cleanup
+Message-ID: <aw-9rUJdAUxHUOG1@KASONG-MC4>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+ <20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -81,204 +119,132 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/8] platform: dell: smbios: Add quirk for non-functional
- calling interface
-To: Brian Mak <bmak@nvidia.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
- Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
- Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261121000556.173028-1-bmak@nvidia.com>
- <20261121000556.173028-7-bmak@nvidia.com>
- <f3dc7e25-9c22-4b1d-9555-e83db82d05a1@gmx.de>
- <792a7fdd-b2a0-4a2d-88b3-7aecf1af3d7c@nvidia.com>
- <12ff3c7e-0425-42ea-9994-69f9d56a4591@gmx.de>
- <a851c757-3110-4ecc-b920-a98736b190b5@gmx.de>
- <f95b8efb-1719-4b39-9c23-5313903d1d4e@nvidia.com>
- <a6458b0a-125b-4df7-b41e-a4975fe8905c@gmx.de>
- <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:KMq+56VdHCOCDjkCQT3rZtANPrf5gZH+mJCTP2ljVGkacvkgZxH
- 6qPRNnnKUNw8lRyJHxjsOBRVGnrE1uJeQ07lrtQhgBk9c5V9n3kublTx4+ykHRLObvgGszQ
- cDqv0uVVnEsbTaPPQhw6FTHeUpiBfaUVL4inveCjhZ+JYdoGaWZQnVWzb+qzxSyBR84mKzp
- 2C+TjPGO8SBpBsfZxt4iw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:G2q07s+lq6U=;upyBUK9FZbBIolNydNbBg9/IVT2
- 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
- g0tVVxyfA==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
 
-Am 01.12.26 um 03:13 schrieb Brian Mak:
-> On 11/24/26 12:59, Armin Wolf wrote:
->> i took a closer look at the ASL code inside the WMBA ACPI control metho=
-d
->> (responsible for handling
->> SMBIOS calls), and i noticed that the ACPI method will return the outpu=
-t
->> buffer unmodified if the
->> FFA call fails.
->>
->> Currently dell_fill_request() will initialize all output data with zero
->> before performing a SMBIOS
->> call, so a failed call will look like a successful one because output[0=
-]
->> will still read zero
->> (aka "success"). Maybe a solution would be to initialize the output dat=
-a
->> with 0xFFFFFFFF so
->> dell_smbios_error() will detect it as an error.
->=20
-> In light of your findings below, this wouldn't make a difference.
->=20
->> I also noticed that the WMI method will return not enough data, so i
->> think all WMI SMBIOS calls
->> will fail starting with kernel 7.2 because then the WMI core will emplo=
-y
->> stricter size checks
->> for the output data. Can you check if this is indeed the case?
->>
->> Thanks,
->> Armin Wolf
-> I removed the dell-laptop and dell-pc quirks and tried it on a 7.3
-> kernel. I saw that dell-pc fails to probe with -ENODATA, due to the
-> stricter checks you pointed out. However, with dell-laptop, the driver
-> still loads, but reading/writing things, like the mute and mic-mute
-> LEDs, returns -ENODATA.
->=20
-> Given this information, which option do you think would be best?
->=20
-> 1) Keep the dell-laptop and dell-pc quirk as-is, so that the drivers
-> both gracefully return -ENODEV and do not log failures.
->=20
-> 2) Drop the quirk, and:
->     a) modify dell-pc to check for the -ENODATA condition after whicheve=
-r
->        call it fails on and turn that to -ENODEV,
->     b) modify dell-laptop to send some dummy request on probe, such as a
->        keyboard backlight info request, and return -ENODEV if we get
->        -ENODATA.
->=20
-> Or, would you suggest a different approach?
->=20
-> Thanks,
-> Brian
+On Tue, Dec 01, 2026 at 07:22:18PM +0800, Andrew Morton wrote:
+> On Wed, 02 Dec 2026 04:18:40 +0800 Kairui Song <kasong@tencent.com> wrote:
+> 
+> > This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> > this year [1], based on current mm-new. Depending on the workload, it
+> > improves the performance or reduces IO by roughly 10% to over 50%,
+> > fixes multiple long-standing issues with MGLRU metrics, and drops one
+> > page flag.
+> > 
+> 
+> I gave this a 2-hour workout on 64 vCPU QEMU.  Everything checks out. 
+> It might have found one thing:
+> 
+> : The test gives a 128 MiB cgroup a 4 MiB file that it reads repeatedly
+> : and a 512 MiB file whose reads force reclaim.  The 4 MiB file is the
+> : hotset: 1,024 pages we expect to survive the cold-file scans.
+> : 
+> : With three hot-file reads per scan, the kernel before the series (A)
+> : kept all 1,024 pages after warmup.  The 19-patch kernel (B) sometimes
+> : evicted every one: in 6 of 10 cycles in one run and 3 of 10 in another.
+> : Reading the hot file then took about 2.4-3.2 ms on B versus about 1.3
+> : ms on A.  B also scanned more pages.
+> : 
+> : The result depends on access rate: with one hot-file read per scan, B
+> : kept the pages and A mostly lost them.  So the series helped one
+> : workload but regressed this more frequently read one.  The trace points
+> : to hot pages being selected for eviction, but the run did not establish
+> : a safe correction or isolate which of the 19 patches causes it.
 
-I am not sure why the ACPI bytecode gets away with returning a=20
-undersized buffer, but i fear that there exists (another...) bug inside=20
-the Window WMI service where the length of the data buffer gets ignored=20
-during parsing.
+Ah I see, this is the typical hot cache pollution vs code cache
+pollution issue. Here it's trying to fit 512MB + 4MB in a 128MB
+cgroup, so clearly it won't fit and if the 512MB is the cold part,
+it will turns the memcg LRU over about 4 times.
 
-Can you check if manually executing the WMI method under Windows using=20
-powershell and check if the call succeeds? If it does then the correct
-solution would be to relax the size check inside the driver a bit.
+Still TLDR (as LRU related things are always complex to explain):
+It's a trade off and I consider it a good one, and the problem will
+be fully covered by refault distance with no regression.
 
-Thanks,
-Armin Wolf
+I'm not sure how the agent actually conducted it, and maybe in the test
+env LRU_REFS_WIDTH is shrunk? But right now, FG does tend to be more
+proactive to avoid stall cache pollution, while mainline MGLRU does have
+the trend of (over)protect stall cache in some cases.
+
+Note the case here has a "warm up" which generates shadow, so the 512MB
+is not actually cold but more like "warm". A "warm" scan will trigger
+aging, and by trigging the aging 4 times, it will replace previous
+hotter workingset, as that workingset is now considered stalled.
+
+Without that, in mainline, stall cache pollution is a sometimes even
+worse problem. Many people reported that issues in previous discussions.
+
+See this table which I collected from my VM (30 rounds):
+
+setup    | 512M warm + 4M hot (3 reads)        | 64M hot (3 reads) -> 72M hot (loop)
+baseline | keeps the 4M (27/30)                | keeps 64M, FAILS to cache 72M (fd)
+FG       | LOSES 4M (14/30) try cache the 512M | keeps 64M, fully caches 72M
+FG+RD    | keeps the 4M (30/30)                | keeps 64M, fully caches 72M
+
+The 64+72 column is to demostrate the stall-LRU problem: 64M is scanned
+3 times, then it loops on the 72M set. Mainline over protects the old
+64M set, so the new 72M only gets 64M cached and thrashes every scan
+(cost ~473ms per scan).  FG demotes the old set and caches 72M fully
+(only 5-7ms per scan now). The stall LRU issue is harder to handler
+as it could get stuck there forever.
+
+Clearly for the 512M / 4M case we should not try cache the 512M part at
+all since it won't fit anyway. To solve that properly we can use refault
+distance, which is described in the cover letter (refault distance
+can help the workingset shift go faster too in some case, in this
+case is can help to prevent invalid shift). This RD code is also
+what I posted previously:
+
+https://lore.kernel.org/linux-mm/avd5bI-b9y1nKWw5@KASONG-MC4/
+
+Also results on Maxim case here:
+https://lore.kernel.org/linux-mm/CAMgjq7DDUHrHEXiGDnPn6+keL6VxWWMabAr-BRrNM_bwsKPZnQ@mail.gmail.com/
+
+With the above refault distance adaption, FG + RD behaves better
+in all rounds.
+
+The idea of FD is when the cold part is way larger than memcg (random
+or scan), folios faulting back with a too long distance should not be
+protected at all (the 512M part). And meanwhile if the refault distance
+is short, consider protect it more proactively.
+
+I have to say we are still trying to tweak the refault distance part
+better, but I think we are good and in the right direction.
+
+> And it proposed a little GUP speedup:
+> 
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mm/mglru: skip refs decoding for already referenced GUP folios
+> Date: Tue, 01 Dec 2026 17:59:24 -0800
+> 
+> GUP-fast calls folio_inc_lru_refs_fast() for every folio it pins. After
+> its first reference, a folio with PG_referenced set still incurs the
+> generation decode, refs decode and static-key test on every pin. The
+> v7 GUP helper is measurably slower than the preceding queue endpoint
+> in this repeated-pin workload.
+> 
+> Test PG_referenced first. If set, both the MGLRU refs count and the
+> classical LRU referenced state are already nonzero, so the helper has
+> nothing to change. Otherwise, check the remaining MGLRU refs bits and
+> atomically set PG_referenced only when needed. Reevaluate all tests
+> after a failed cmpxchg. This retains the original behavior for MGLRU
+> on, off and during switching, including a folio still on a generation
+> list after the static key turns off.
+> 
+> In fresh 7.4.0-rc4 guests with the 19 v7 patches, GUP_FAST_BENCHMARK
+> pinned 16 MiB of 4 KiB pages in 64-page batches for 8192 calls per
+> thread. Across two interleaved baseline/fix pairs, the single-thread
+> median kernel get time fell from 52.9/53.8 to 49.3/50.1 us per call.
+> The 64-CPU medians fell from 88.3/85.7 to 79.8/85.8 us, with wider
+> run-to-run variation. GUP selftests passed 60/60 with MGLRU enabled
+> and 60/60 with it disabled; MADV selftests passed 24/24 with MGLRU
+> disabled. No kernel warnings were observed.
+> 
+> Link: https://patch.msgid.link/20261202-mglru-fg-v7-10-5965a96d86d0@tencent.com
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: linux-mm@kvack.org
+> 
+>  include/linux/mm_inline.h | 15 +++++----------
+>  1 file changed, 5 insertions(+), 10 deletions(-)
+
+This one looks good to me, thanks!
