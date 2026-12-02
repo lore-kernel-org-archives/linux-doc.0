@@ -1,109 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213689;
-	b=HeSgGzvEF+ljcA3+IUb5KeXSswlU5o+1J/DfpLOkPxqxbNsLOXAoDg6b4qCX5ZbZKw+C
-	 Szwg0X1vjGdy3GJltLmqzR1b7F0tqsdMAeIg94BY2IGm0dFlI+MNm+t2p0u+QrxZM9Ozw
-	 RHj7U0rrzW4qQzizxSTBs9kLOUot55uJiKqE1VLIdmc/RR0LJ9jRASGjMaoZgZGZipG3v
-	 zRgTF7kmW1ffvGXy0otFQs9Fn/BKxpbubEqrvb+CAVzNMnw5RS14dyu11baUIPazsTJj+
-	 aXumxt8+Yjc8smowkmixdyfiDwfB7STNqthf1gNsoI14soLVDn9omrPysUKbDFBfTFQ==
+	t=1796214406;
+	b=qaTyGIfYM5LQlx4R7kOgGyLtmq/DOvfrcD39H8wJWs/EYq+nD2ik66YxZg3PTVHNMS36
+	 ail1NFqJ2nFuQDzNCbdJk65gDK1tMBpXH/6EC5INq66WGFkwkxP2zaFi4S7591Z2CFvlG
+	 h5UwB4aUL2CoebxcOldiuS6yT2HI/mRChWb2hyzLoXz75Nz5oPVZD1pOVVxV6RYRdE2uY
+	 rG10T4w57tt/7tMZAr+4fOAF6cbYMm5PjL7YVFBwba16bPmqu5EA2bh0LOD01Gamch+Ws
+	 V3CZV3F009xRGifxl0ydc1AwuYWqsj47mtIMvQWviw2tg3tuYLw7EMhnwH4hEsJrSOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nnuSYjJjHwvjH/Z//OFgbv83pPZJUlIXBJkP6ppiDTc=;
-	b=2ntoAuh54449bMGybqVEAZsOGlz5rvc+J3FmJdLXQtvbSJAzKxWsaBgte3cB1SWH3nXK
-	 zLYL+jr0yVrVUg2JZDUhzqcpQ2XFfEZYV6moJ7EH9KLH8vd9sk1rwj6z6YLV1vI21aYEV
-	 VS4AimKeQKNRhBR9rJ9k9dHdZaCexTBOeoug8MZVns5LG50TvoxusoXChVhBb7Bwl5n/E
-	 Ee1IQSssO17qE7trCyOV5W5YOsiX+bZntOGYSqUqWBZFgdqlROPentlmSIYTyUWWO8S/e
-	 O/nQklYrRSe5pTk9MjU8s494rV7N4gQ5BIE+jdtcuT7uIVt8YtzYQy65n7kbAocM7jQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AH6ufnABeuzEhfBNo9e/9SruYl+dyJli/lqbcVP7QRg=;
+	b=Fr7MSXyBah1FeQRAD8EFqJGSFgqIBGtdyQ28M84UAZjynvKIbKaU5K8Z1dvvN/DFNpKG
+	 +3aXamLAqurfWB0EY05FxdkJQLvUIMif/aMR77hllv4SGlUwUU1tXXTMH4ZZ/pZAk2pxD
+	 q4A4QbSloKVL78S9D2IlYxOyJzN86A/0vOAb5YqQb+4N62d71tHe58QQCgxR2sQimVVoJ
+	 KZUuf6itV1Zx7bv93XragnEaqwzktIqvbpBUUpfCWKLbSWEErlmtRa12pukmKZHosHkxI
+	 qVhY941FX61ezwIBKIpntMXPvhkSGbXRMfFLH/wJecjM51pXX/pEMfHzkffgEchkZ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcueVG3v;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B8mHUjnp;
+	arc=none smtp.remote-ip=74.125.227.7
+Received: from mail-vs2-f7.google.com (mail-vs2-f7.google.com [74.125.227.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFED7606A322
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 12:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFED7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2506606A322
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 12:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2506606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcueVG3v
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdd8c20bccaso660574a12.3
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 04:14:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B8mHUjnp
+Received: by mail-vs2-f7.google.com with SMTP id ada2fe7eead31-7d8a5e7d3baso1947395137.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 04:26:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796213688; x=1796818488; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nnuSYjJjHwvjH/Z//OFgbv83pPZJUlIXBJkP6ppiDTc=;
-        b=ZcueVG3vSXXhRRm2H95ZrFt0v8h00uiG2GJ65j8LYDJ4AdiHQYbQzZhzxhd29KJ/+0
-         2ynd712exRDImw+h0xATeiIeVJjdg66MrX7hpMstcuwARAOAXyWFE8a4UiP3ufA1nqIw
-         hagATQa/SEDcCE/Xt9Xm9P2qwJXy2DQJC5Xd32TshQvYtz8bd+JM/L2IAvfWO5wt8lgM
-         3Fb1J3fSY690nvzlB0ogeMlVhwcWn0G5xgPmyU1xP7XMN6fCXjVR3CScQ4VH2LVNR4uf
-         g5sGkMJ1rE/JST4Td+Ee35XrTNzoFmjHhCUymjZF6METd9E5rfyuIt6XrzX1QwMdJcfv
-         bb+A==
+        d=gmail.com; s=20260707; t=1796214405; x=1796819205; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AH6ufnABeuzEhfBNo9e/9SruYl+dyJli/lqbcVP7QRg=;
+        b=B8mHUjnpdn2VkQpDYFy1e3BF6MMXb/uyoBakg9FatHGsIzCD8YJIGQ5QcsPZkWSjmX
+         TnUyqstoKk38ZS9vM7TNIorQoHTrheZbfG5BhWoucJEoZpRPuBGUJxAaIZbdF9QgV8Qh
+         Qk7pe0rAlXuBFl9Ov5G8Zn4hBg8yh7bYnA6TN9oUOg9wYny6JYBADtmm1CbuWxEdLQqV
+         Du6eKRgM9uClyPUVQyEfpq8VoUe087SmIUjbOAKijYwpn/1P4jSUVksKLlLa0s4Z6tWX
+         aO5kl5rIscnLfv9K/++r+pLSs/oUNJHWHW3wxrN1HnkxxdOfhHGESTfe1UltnH2sE+gK
+         I08w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213688; x=1796818488;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nnuSYjJjHwvjH/Z//OFgbv83pPZJUlIXBJkP6ppiDTc=;
-        b=N43LDPzX9eT1M+jZUnaNlhFxocF6rJIH+h5hCTk26jnESkQC3YaKA8Ao8BZM8Kch5a
-         4bWr6M3rjl5Btyz9QPKy8j5u2DMeB8Isf5k9P7vhTrGwhVCi2pbZ7oM7kojOdQ44/Zed
-         i3kjoPZbGONVuhARug/sO4Ca/lTXEsymyFFZ76pt/ON0KHzso6XQZ0TcRQKKNT3Z8rWu
-         p0ONa+mpjVjpfb3o2VLfyUqjE3VSxrATLKy2p4CtkO8eNdVimkgbQKgJLkgeEYxRSCxB
-         nmW57Frb3ujm7llEMnFdOdR0GFhs6NVAfvJ2o/ygkZHnOQ2lTxd85gRjLwf5PFm2Orv5
-         sagQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyZgayCxlELqOzRyewuzmhfCurz5QAG8lMd6Mz52bnBcohZlDUeif1/o8ekAgla4W4Fymx2itSVQI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9nVdYT+yLQODQGkcJJXMUBMmo3x/FKGox75rAvMTYsYm8oSKC
-	ngJaI557YcWwsLqt39D39d5hTVrA61vKpmTsOBNc3C7gg8P8CKQdJKQQ
-X-Gm-Gg: AZFdTZddakBVPT7zuSmp0PLDYtzVuUXD5RzdTDX8A3rUP/++3VG9NINXv/SufDp5DBs
-	NdP4yC4z8RT9q0vZqOr16RJciEPY3/yWdV0vuoh+2gAvKZ55K5OsNEvAhZpzReNd4n+6KHNWfD0
-	jInhQBKF/IVptqkXypdJ9P30BAvYluhmfIyIWwk1GyePL0IP6rwMmFkSc5BXY+2+m1HUK7V+kIR
-	37Too3hsq5tTPUI/8wqSWUEN6uWdfAaLYyUBdDo5X9e9AiX+E0eKnlZ5//ygyNbWp5/upSmc4wQ
-	TvUNoHjtb4245a4KttHwHorUaYk5vJIf3sunDHfpPIGqN8DjXne6I5DcjyIJKXZqw/rcOIcJgeQ
-	Vn8ZRb0OyhZl+RmzSfXZjSXEtMDsY7wdmUK9D2rXAWRt0fJykMESiaqqCLelFRGpLX/Q7arbLQ7
-	U+tzpyFIyMmyLzzu1BHPGFzFyKHVgic9MbxmuzQqmPe78yr9jNEb+S68jmDEyrOBC7n2umQ3VCG
-	K8Zji7cPc1vlfXmEXakeNRxOThywg7lBUlQflVXnMIV5EJQKRCI+XEvinaAj7MAufw1ZuKQQsDU
-	odCEyuqGk/3gDZWF9iQb/pC+6SkQPStUOwAqUYBzjKg/Ilc=
-X-Received: by 2002:a17:90b:4b05:b0:3b4:33a:4cf6 with SMTP id 98e67ed59e1d1-3b41c908fafmr61379040a91.4.1796213687805;
-        Wed, 02 Dec 2026 04:14:47 -0800 (PST)
-Received: from localhost.localdomain ([129.126.148.254])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b828ab9sm24519954a91.2.2026.12.02.04.14.39
+        d=1e100.net; s=20260707; t=1796214405; x=1796819205;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AH6ufnABeuzEhfBNo9e/9SruYl+dyJli/lqbcVP7QRg=;
+        b=C0ANmm9ek740IgszIu6Mg8sBoj8Q+YN7FIRSXLdNG72hWrO4JkU3xkkEVhcOqY/kuX
+         S82aa/wQ37K9ikmXQcrvWr62cxviGNhGqxjFAejlyNoKr+BGiDODRsH2j4l9MOTksPFW
+         P89/GGfivMaq+A7SepO71kH2VFNa+3LZ/dGELaD72N5HGkLzdQ3aJpz90hWwRoxtQtYd
+         1+6jTeDWSQgzIu3IZt1Ve/aNSxDCIYgeXoJgwwvyvdZuEVccJx2ijrn3qM3DTEWAjWwV
+         ZFxfgCIJQKPcHEOfHAUDxbxLdHym3spn17ic6j0MLLhunIpCRYeO3Q7AxTSMh5SDbkVf
+         hr+w==
+X-Forwarded-Encrypted: i=1; AL+hErHfY3HOPlvPrYzopoimFMbG33hxTyEvvPdHQGBxWCQGAUtaA/VUDL5xTL1pLCF5cOsFzPjEOFmodhY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hsKqPxu+I+xF7dnK4qPTOo9PiMqGDfBCAIYmbXPPk5UhGx0AZ
+	1rOQ5apVOypjhh8jb/B+QV5xKqWJs6L2BV3CXn6OhlhmMNs6G4nKWrt9
+X-Gm-Gg: AZFdTZezFyXXwkLX7NwHgLqRNcX+iFoC+OoUnL87qVcBROtSXTbCypigPqcZsyfE7pF
+	3dJktkvoSyQkjdVT5mdc5g0AuZRne80Im0fZynKNiw7tQDWDOeWk6Z+rTUL691GeLZcG9Sdlnky
+	E8GxWh0F30dpNX5BoMYc8IETHLiZ5NOG6ZTJUs4mEod1IKKX6Es7LFghmVtg2L1e1n6cVz7Ma5J
+	QL4ubbHzEFlCrbTkIr/R1Y89SySMNzH7/aMPQ3qxUPthibcfymYFFlRLowp4vvxqj2tz4PnSFjA
+	wA+kpAlbzZFzM/C2aGUagpvA0FoS4JRR8qPaa68WEdx8r3hRrx6veaFojcWH9NwsG518xV2ZrO4
+	oIJjAuoP6IN91FeC2/Mz4qzuqLrJ731amgbW+OG6zfnoKDgWkFV1QRKOQzBWk4py3XZfCGO6iIq
+	vfraTWl8RJEWKSPbZ6XzumB6Gd+TZKKd6wRMSgHLrnMeoerLbG9YZOS2ntamsUwp33xyLMFXRky
+	fgQ2Bi6Y2FQEkwbCu1gGi0tbeyTkcT9G45ADGnWcqSHkaGfCiwRB3Pge/AjSrUJN05T/o9h358/
+	KHzN80q3eqMBImtLYM83ya82qYvxPZVnT2g1GrpphF1E
+X-Received: by 2002:a05:6122:2904:b0:5ea:c330:77c9 with SMTP id 71dfb90a1353d-5ee8adf3fc8mr26106223e0c.1.1796214404144;
+        Wed, 02 Dec 2026 04:26:44 -0800 (PST)
+Received: from workstation ([2804:29b8:50af:c5b9:eb28:d00f:5a29:a72a])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e08a02asm40533002241.11.2026.12.02.04.26.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:14:47 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
+        Wed, 02 Dec 2026 04:26:43 -0800 (PST)
+From: =?UTF-8?q?=C3=81lysson=20Gleyson=20da=20Silva?= <alyssongleyson.dev@gmail.com>
+To: danielmaraboo@gmail.com
+Cc: corbet@lwn.net,
 	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [PATCH] mm/mglru: document swappiness for the aging command
-Date: Wed,  2 Dec 2026 20:14:19 +0800
-Message-Id: <20261202121419.4026587-1-hanchuanhua@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
+	=?UTF-8?q?=C3=81lysson=20Gleyson=20da=20Silva?= <alyssongleyson.dev@gmail.com>
+Subject: [PATCH] docs: pt_BR: process: debugging: Translate the kgdb.rst
+Date: Wed,  2 Dec 2026 09:26:29 -0300
+Message-ID: <20261202122629.113471-1-alyssongleyson.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -113,68 +96,991 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-documented as can_swap, but lru_gen_seq_write() parses it as a
-swappiness value, the same as for the eviction command.
-Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
-anonymous memory only") added "max" to this field, but documented it
-only for eviction.
+Translate Documentation/translations/pt_BR/process/debugging/kgdb.rst
+into Brazilian Portuguese and add it to the debugging index.
 
-For aging, the value decides which pages the page table walk scans: 0
-skips anon pages, "max" skips file pages, and any value in [1, 200]
-scans both. Document the field as swappiness.
-
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+Signed-off-by: Álysson Gleyson da Silva <alyssongleyson.dev@gmail.com>
 ---
-Tested under QEMU x86_64 without swap. A task in a new memcg touched
-64 MB of anon memory and 64 MB of a mapped ext2 file, leaving the anon
-pages in generation 2 and the file pages in generation 1. After
-"+ memcg_id 0 3 swappiness", lru_gen showed (seq age_in_ms
-nr_anon_pages nr_file_pages):
+ .../pt_BR/process/debugging/index.rst         |   2 +-
+ .../pt_BR/process/debugging/kgdb.rst          | 948 ++++++++++++++++++
+ 2 files changed, 949 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/translations/pt_BR/process/debugging/kgdb.rst
 
-  swappiness 0, only file pages scanned:
-            1       1013          0          82
-            2       1013      16394           0
-            3       1013          5       16448
-  file pages moved from gen 1 to gen 3, anon pages stayed in gen 2.
-
-  swappiness 1, both scanned (200 gave the same):
-            1       1017          0          82
-            2       1017          1           0
-            3       1017      16398       16448
-  anon pages moved from gen 2 and file pages from gen 1, both to gen 3.
-
-  swappiness max, only anon pages scanned:
-            1       1028          0       16530
-            2       1028          6           0
-            3       1028      16391           0
-  anon pages moved from gen 2 to gen 3, file pages stayed in gen 1.
-
- Documentation/admin-guide/mm/multigen_lru.rst | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..431013f098de 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -122,10 +122,12 @@ the former is the largest and that of the latter is the smallest.
- Users can write the following command to ``lru_gen`` to create a new
- generation ``max_gen_nr+1``:
+diff --git a/Documentation/translations/pt_BR/process/debugging/index.rst b/Documentation/translations/pt_BR/process/debugging/index.rst
+index ab739a6a34c3..2ab44f4bb66a 100644
+--- a/Documentation/translations/pt_BR/process/debugging/index.rst
++++ b/Documentation/translations/pt_BR/process/debugging/index.rst
+@@ -11,12 +11,12 @@ Guias gerais
+    :maxdepth: 1
  
--    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-+    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+    userspace_debugging_guide
++   kgdb
  
--``can_swap`` defaults to the swap setting and, if it is set to ``1``,
--it forces the scan of anon pages when swap is off, and vice versa.
-+``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
-+and the valid range is [0-200, max]. If it is set to ``0``, the page
-+table walk skips anon pages; if it is set to ``max``, it skips file
-+pages; otherwise, it scans both, even when swap is off.
- ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
- employs heuristics to reduce the overhead, which is likely to reduce
- the coverage as well.
+ Todolist:
+ 
+ *   driver_development_debugging_guide
+ *   gdb-kernel-debugging
+-*   kgdb
+ 
+ Guias específicos de subsistemas
+ --------------------------------
+diff --git a/Documentation/translations/pt_BR/process/debugging/kgdb.rst b/Documentation/translations/pt_BR/process/debugging/kgdb.rst
+new file mode 100644
+index 000000000000..c6f95b111133
+--- /dev/null
++++ b/Documentation/translations/pt_BR/process/debugging/kgdb.rst
+@@ -0,0 +1,948 @@
++================================================
++Usando kgdb, kdb e o depurador interno do kernel
++================================================
++
++:Author: Jason Wessel
++
++Introdução
++==========
++
++O kernel possui duas interfaces de depuração diferentes (kdb e kgdb), que
++se comunicam com o núcleo de depuração. É possível usar qualquer uma das
++interfaces e alternar dinamicamente entre elas, desde que o kernel seja
++configurado corretamente durante a compilação e em tempo de execução.
++
++O kdb é uma interface simples, no estilo de um shell, que pode ser usada
++em um console do sistema com um teclado ou em um console serial. Com ele,
++é possível inspecionar memória, registradores, listas de processos e
++dmesg, além de definir pontos de interrupção para parar em determinado
++local. O kdb não é um depurador em nível de código-fonte, embora permita
++definir pontos de interrupção e executar algumas operações básicas de
++controle do kernel. Seu principal objetivo é auxiliar na análise durante
++o desenvolvimento ou no diagnóstico de problemas do kernel. É possível
++acessar alguns símbolos pelo nome em componentes internos do kernel ou
++em módulos, desde que o código tenha sido compilado com
++``CONFIG_KALLSYMS``.
++
++O kgdb foi projetado para ser usado como um depurador em nível de
++código-fonte para o kernel Linux. Ele é utilizado em conjunto com o gdb
++para depurar o kernel Linux. A expectativa é que o gdb possa ser usado
++para interromper a execução do kernel e inspecionar memória, variáveis e
++informações da pilha de chamadas, de maneira semelhante à utilizada por
++um desenvolvedor de aplicações ao depurar um programa com o gdb. É
++possível definir pontos de interrupção no código do kernel e executar
++algumas operações limitadas de avanço passo a passo.
++
++São necessárias duas máquinas para usar o kgdb. Uma delas é a máquina de
++desenvolvimento e a outra é a máquina alvo. O kernel que será depurado é
++executado na máquina alvo. A máquina de desenvolvimento executa uma
++instância do gdb sobre o arquivo vmlinux, que contém os símbolos (não uma
++imagem de inicialização, como bzImage, zImage ou uImage...). No gdb, o
++desenvolvedor especifica os parâmetros de conexão e se conecta ao kgdb.
++O tipo de conexão feita pelo gdb depende da disponibilidade de módulos
++de E/S do kgdb compilados diretamente no kernel ou como módulos
++carregáveis no kernel da máquina de teste.
++
++Compilando o kernel
++===================
++
++-  Para habilitar a compilação do kdb, primeiro é necessário habilitar o
++   kgdb.
++
++-  As opções de compilação dos testes do kgdb são descritas no capítulo
++   da suíte de testes do kgdb.
++
++Opções de configuração do kernel para kgdb
++------------------------------------------
++
++Para habilitar ``CONFIG_KGDB``, procure por
++:menuselection:`Kernel hacking --> Kernel debugging` e selecione
++:menuselection:`KGDB: kernel debugger`.
++
++Embora não seja um requisito obrigatório ter símbolos no arquivo
++vmlinux, o gdb tende a ser pouco útil sem os dados simbólicos. Portanto,
++é recomendável habilitar ``CONFIG_DEBUG_INFO``, chamada
++:menuselection:`Compile the kernel with debug info` no menu de
++configuração.
++
++É recomendável, mas não obrigatório, habilitar a opção de kernel
++``CONFIG_FRAME_POINTER``, chamada :menuselection:`Compile the kernel with
++frame pointers` no menu de configuração. Essa opção insere código no
++executável compilado que salva as informações dos quadros de pilha em
++registradores ou na pilha em diferentes pontos. Isso permite que um
++depurador, como o gdb, construa rastreamentos da pilha de chamadas com
++mais precisão durante a depuração do kernel.
++
++Se a arquitetura utilizada oferecer suporte à opção de kernel
++``CONFIG_STRICT_KERNEL_RWX``, considere desativá-la. Essa opção impede o
++uso de pontos de interrupção de software porque marca determinadas
++regiões do espaço de memória do kernel como somente leitura. Se o kgdb
++oferecer suporte a pontos de interrupção de hardware na arquitetura
++utilizada, você poderá usá-los e manter a opção
++``CONFIG_STRICT_KERNEL_RWX`` habilitada. Caso contrário, será necessário
++desativar essa opção.
++
++Em seguida, escolha um ou mais drivers de E/S para interligar o host de
++depuração e o alvo que será depurado. A depuração durante a inicialização
++exige um driver de E/S do KGDB que ofereça suporte à depuração antecipada
++(early debugging), e esse driver deve ser compilado diretamente no
++kernel. A configuração dos drivers de E/S do kgdb é feita por meio de
++parâmetros do kernel ou do módulo. Mais informações podem ser
++encontradas na seção que descreve o parâmetro ``kgdboc``.
++
++Veja um exemplo de símbolos ``.config`` que podem ser habilitados ou
++desabilitados para o kgdb::
++
++  # CONFIG_STRICT_KERNEL_RWX is not set
++  CONFIG_FRAME_POINTER=y
++  CONFIG_KGDB=y
++  CONFIG_KGDB_SERIAL_CONSOLE=y
++
++Opções de configuração do kernel para kdb
++-----------------------------------------
++
++O kdb é consideravelmente mais complexo do que um simples gdbstub sobre
++o núcleo de depuração do kernel. O kdb precisa implementar um shell e
++também adiciona algumas funções auxiliares a outras partes do kernel,
++responsáveis por imprimir informações úteis, como aquelas exibidas pelos
++comandos ``lsmod`` e ``ps``. Para compilar o kdb no kernel, siga as
++mesmas etapas utilizadas para o kgdb.
++
++A principal opção de configuração do kdb é ``CONFIG_KGDB_KDB``, chamada
++:menuselection:`KGDB_KDB: include kdb frontend for kgdb` no menu de
++configuração. Em teoria, você também já terá selecionado um driver de
++E/S, como a interface ``CONFIG_KGDB_SERIAL_CONSOLE``, caso pretenda usar
++o kdb em uma porta serial, durante a configuração do kgdb.
++
++Se quiser usar um teclado no estilo PS/2 com o kdb, selecione
++``CONFIG_KDB_KEYBOARD``, chamada :menuselection:`KGDB_KDB: keyboard as
++input device` no menu de configuração. A opção ``CONFIG_KDB_KEYBOARD``
++não é usada pela interface gdb do kgdb. Ela funciona somente com o kdb.
++
++Veja um exemplo de símbolos ``.config`` para habilitar ou desabilitar o
++kdb::
++
++  # CONFIG_STRICT_KERNEL_RWX is not set
++  CONFIG_FRAME_POINTER=y
++  CONFIG_KGDB=y
++  CONFIG_KGDB_SERIAL_CONSOLE=y
++  CONFIG_KGDB_KDB=y
++  CONFIG_KDB_KEYBOARD=y
++
++Argumentos de inicialização do depurador do kernel
++==================================================
++
++Esta seção descreve os vários parâmetros de execução do kernel que
++afetam a configuração do depurador. O capítulo seguinte aborda o uso do
++kdb e do kgdb e apresenta alguns exemplos dos parâmetros de configuração.
++
++Parâmetro do kernel: kgdboc
++---------------------------
++
++O driver kgdboc originalmente era uma abreviação de "kgdb over console"
++(kgdb pelo console). Atualmente, ele é o principal mecanismo para
++configurar a comunicação entre o gdb e o kgdb, bem como os dispositivos
++usados para interagir com o shell do kdb.
++
++Para kgdb/gdb, o kgdboc foi projetado para funcionar com uma única porta
++serial. Seu objetivo é atender à situação em que se deseja usar um
++console serial como console principal e também para realizar a depuração
++do kernel. Também é possível usar o kgdb em uma porta serial que não
++esteja definida como console do sistema. O kgdboc pode ser configurado
++como parte integrante do kernel ou como um módulo carregável. Só é
++possível usar ``kgdbwait`` e a depuração antecipada se o kgdboc tiver
++sido compilado diretamente no kernel.
++
++Opcionalmente, é possível habilitar a integração com KMS (Kernel Mode
++Setting). Ao usar KMS com kgdboc e um driver de vídeo que possua hooks de
++atomic mode setting, é possível entrar no depurador pelo console gráfico.
++Quando a execução do kernel for retomada, o modo gráfico anterior será
++restaurado. Essa integração pode ser útil para diagnosticar falhas ou
++analisar a memória com o kdb, permitindo que os aplicativos do console
++gráfico continuem em execução.
++
++Argumentos do kgdboc
++~~~~~~~~~~~~~~~~~~~~
++
++Uso::
++
++	      kgdboc=[kms][[,]kbd][[,]serial_device][,baud]
++
++A ordem apresentada acima deve ser respeitada quando mais de uma das
++configurações opcionais for utilizada.
++
++Abreviações:
++
++-  kms = Kernel Mode Setting (Configuração do modo de kernel)
++
++-  kbd = Keyboard (Teclado)
++
++É possível configurar o kgdboc para usar o teclado e/ou um dispositivo
++serial, dependendo de estar usando kdb e/ou kgdb, em um dos cenários a
++seguir. A ordem apresentada acima deve ser respeitada quando mais de
++uma das configurações opcionais for utilizada. Em geral, usar kms +
++somente gdb não é uma combinação útil.
++
++Uso como módulo carregável ou integrado ao kernel
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++1. Como parte integrante do kernel:
++
++   Use o argumento de inicialização do kernel::
++
++	kgdboc=<tty-device>,[baud]
++
++2. Como módulo carregável do kernel:
++
++   Use o comando::
++
++	modprobe kgdboc kgdboc=<tty-device>,[baud]
++
++   Veja dois exemplos de como formatar a cadeia kgdboc. O primeiro é
++   para um alvo x86 que usa a primeira porta serial. O segundo é para o
++   ARM Versatile AB, que usa a segunda porta serial.
++
++   1. ``kgdboc=ttyS0,115200``
++
++   2. ``kgdboc=ttyAMA1,115200``
++
++Configurar o kgdboc em tempo de execução com sysfs
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++Em tempo de execução, é possível habilitar ou desabilitar o kgdboc
++escrevendo parâmetros em sysfs. Veja dois exemplos:
++
++1. Habilitar o kgdboc em ttyS0::
++
++        echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. Desabilitar o kgdboc::
++
++        echo "" > /sys/module/kgdboc/parameters/kgdboc
++
++.. note::
++
++   Não é necessário especificar a taxa de transmissão (baud) se o
++   console em tty já estiver configurado ou aberto.
++
++Mais exemplos
++^^^^^^^^^^^^^
++
++É possível configurar o kgdboc para usar o teclado e/ou um dispositivo
++serial, dependendo de estar usando kdb e/ou kgdb, em um dos cenários a
++seguir.
++
++1. kdb e kgdb somente por uma porta serial::
++
++        kgdboc=<serial_device>[,baud]
++
++   Exemplo::
++
++	      kgdboc=ttyS0,115200
++
++2. kdb e kgdb com teclado e uma porta serial::
++
++	      kgdboc=kbd,<serial_device>[,baud]
++
++   Exemplo::
++
++	      kgdboc=kbd,ttyS0,115200
++
++3. kdb com um teclado::
++
++        kgdboc=kbd
++
++4. kdb com Kernel Mode Setting::
++
++        kgdboc=kms,kbd
++
++5. kdb com Kernel Mode Setting e kgdb por uma porta serial::
++
++        kgdboc=kms,kbd,ttyS0,115200
++
++.. note::
++
++   O kgdboc não oferece suporte à interrupção do alvo por meio do
++   protocolo remoto do gdb. É necessário enviar manualmente um
++   `SysRq-G`, a menos que você tenha um proxy que divida a saída do
++   console entre um programa de terminal e o depurador. Um proxy de
++   console possui uma porta TCP separada para o depurador e outra porta
++   TCP para o console "humano". O proxy pode enviar o `SysRq-G` por você.
++
++Ao usar o kgdboc sem um proxy de depuração, pode-se conectar o depurador
++em um de dois pontos de entrada. Se ocorrer uma exceção depois que o
++kgdboc tiver sido carregado, uma mensagem deverá ser exibida no console
++informando que o sistema está aguardando o depurador. Nesse caso,
++desconecte o programa de terminal e conecte o depurador em seu lugar. Se
++quiser interromper o sistema alvo e entrar à força em uma sessão de
++depuração, será necessário emitir uma sequência `SysRq` e, em seguida,
++digitar a letra `g`. Depois, desconecte a sessão do terminal e conecte o
++gdb. Se não quiser fazer isso, as alternativas são modificar o gdb para
++que ele também envie `SysRq-G` na conexão inicial ou usar um proxy de
++depuração que permita que um gdb sem modificações realize a depuração.
++
++Parâmetro do kernel: ``kgdboc_earlycon``
++----------------------------------------
++
++Se você especificar o parâmetro do kernel ``kgdboc_earlycon`` e o driver
++serial registrar um console de inicialização que ofereça suporte a
++polling (não dependa de interrupções e implemente uma função
++read() não bloqueante), o kgdb tentará funcionar usando esse console
++até poder passar para o driver tty normal especificado pelo parâmetro
++``kgdboc``.
++
++Normalmente existe apenas um console de inicialização (especialmente um
++que implemente a função read()), portanto, adicionar somente
++``kgdboc_earlycon`` é suficiente. Se houver mais de um console de
++inicialização, você poderá adicionar o nome do console para
++diferenciá-lo. Observe que os nomes registrados pela camada de console
++de inicialização e pela camada tty não são iguais, mesmo quando se
++referem à mesma porta.
++
++Por exemplo, em uma placa, para ser explícito, você poderia usar::
++
++   kgdboc_earlycon=qcom_geni kgdboc=ttyMSM0
++
++Se o único console de inicialização do dispositivo fosse "qcom_geni",
++seria possível simplificar para::
++
++   kgdboc_earlycon kgdboc=ttyMSM0
++
++Parâmetro do kernel: ``kgdbwait``
++---------------------------------
++
++A opção de linha de comando do kernel ``kgdbwait`` faz com que o kgdb
++aguarde uma conexão do depurador durante a inicialização do kernel. Essa
++opção só pode ser usada se um driver de E/S do kgdb tiver sido compilado
++diretamente no kernel e se a configuração desse driver tiver sido
++especificada como uma opção da linha de comando do kernel. O parâmetro
++``kgdbwait`` deve sempre vir depois do parâmetro de configuração do
++driver de E/S do kgdb na linha de comando do kernel. Caso contrário, o
++driver de E/S não será configurado antes de o kernel receber a
++solicitação para aguardar.
++
++Ao usar essa opção, o kernel irá parar e aguardar o mais cedo possível,
++de acordo com o que o driver de E/S e a arquitetura permitirem. Se o
++driver de E/S do kgdb for compilado como um módulo carregável, o
++``kgdbwait`` não fará nada.
++
++Parâmetro do kernel: ``kgdbcon``
++--------------------------------
++
++O recurso ``kgdbcon`` permite visualizar mensagens printk() dentro do
++gdb enquanto ele está conectado ao kernel. O kdb não utiliza o recurso
++kgdbcon.
++
++O kgdb oferece suporte ao uso do protocolo serial do gdb para enviar
++mensagens do console ao depurador quando ele está conectado e em
++execução. Há duas maneiras de ativar esse recurso.
++
++1. Ativar com a opção de linha de comando do kernel::
++
++        kgdbcon
++
++2. Usar sysfs antes de configurar um driver de E/S::
++
++	      echo 1 > /sys/module/debug_core/parameters/kgdb_use_con
++
++.. note::
++
++   Se isso for feito depois de configurar o driver de E/S do kgdb, a
++   configuração só terá efeito na próxima vez em que a E/S for
++   reconfigurada.
++
++.. important::
++
++   Não é possível usar kgdboc + kgdbcon em um tty que seja um console
++   ativo do sistema. Um exemplo de uso incorreto é::
++
++        console=ttyS0,115200 kgdboc=ttyS0 kgdbcon
++
++É possível usar essa opção com o kgdboc em um tty que não seja um
++console do sistema.
++
++Parâmetro em tempo de execução: ``kgdbreboot``
++----------------------------------------------
++
++O recurso kgdbreboot permite alterar como o depurador trata a
++notificação de reinicialização. Há três opções de comportamento. O
++comportamento padrão é sempre definido como 0.
++
++.. tabularcolumns:: |p{0.4cm}|p{11.5cm}|p{5.6cm}|
++
++.. flat-table::
++  :widths: 1 10 8
++
++  * - 1
++    - ``echo -1 > /sys/module/debug_core/parameters/kgdbreboot``
++    - Ignorar completamente a notificação de reinicialização.
++
++  * - 2
++    - ``echo 0 > /sys/module/debug_core/parameters/kgdbreboot``
++    - Enviar a mensagem de desconexão a qualquer cliente depurador conectado.
++
++  * - 3
++    - ``echo 1 > /sys/module/debug_core/parameters/kgdbreboot``
++    - Entrar no depurador quando houver uma notificação de reinicialização.
++
++Parâmetro do kernel: ``nokaslr``
++--------------------------------
++
++Se a arquitetura utilizada habilitar KASLR por padrão, considere
++desativá-lo. O KASLR randomiza o endereço virtual no qual a imagem do
++kernel é mapeada e confunde o gdb, que resolve os endereços dos símbolos
++do kernel a partir da tabela de símbolos do vmlinux.
++
++Parâmetro do kernel: ``rodata``
++-------------------------------
++
++``CONFIG_STRICT_KERNEL_RWX`` é habilitado por padrão e não aparece no
++menuconfig em algumas arquiteturas (arm64, por exemplo). Nesse caso, é
++possível passar ``rodata=off`` para o kernel.
++
++Usando kdb
++==========
++
++Início rápido do kdb em uma porta serial
++----------------------------------------
++
++Este é um exemplo rápido de como usar o kdb.
++
++1. Configure o kgdboc na inicialização usando os parâmetros do kernel::
++
++        console=ttyS0,115200 kgdboc=ttyS0,115200 nokaslr
++
++   OU
++
++   Configure o kgdboc depois que o kernel tiver sido inicializado,
++   supondo que você esteja usando um console em uma porta serial::
++
++	      echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. Entre manualmente no depurador do kernel ou aguarde um oops ou uma
++   falha. Há várias maneiras de entrar manualmente no depurador do
++   kernel; todas envolvem o uso de `SysRq-G`, o que significa que é
++   necessário habilitar ``CONFIG_MAGIC_SYSRQ=y`` na configuração do
++   kernel.
++
++   -  Quando estiver conectado como root ou em uma sessão de
++      superusuário, execute::
++
++	      echo g > /proc/sysrq-trigger
++
++   -  Exemplo usando minicom 2.2
++
++      Pressione: `CTRL-A` `f` `g`
++
++   -  Quando estiver conectado por telnet a um servidor de terminal que
++      ofereça suporte ao envio de uma quebra remota
++
++      Pressione: `CTRL-]`
++
++      Digite: ``send break``
++
++      Pressione: `Enter` `g`
++
++3. No prompt do kdb, execute o comando ``help`` para ver a lista completa
++   de comandos disponíveis.
++
++   Alguns comandos úteis do kdb incluem:
++
++   =========== ================================================
++   ``lsmod``   Exibe onde os módulos do kernel estão carregados
++   ``ps``      Exibe somente os processos ativos
++   ``ps A``    Exibe todos os processos
++   ``summary`` Exibe informações sobre a versão do kernel e o
++               uso de memória
++   ``bt``      Obtém um rastreamento da pilha do processo atual
++               usando dump_stack()
++   ``dmesg``   Exibe o buffer de log do kernel
++   ``go``      Continua a execução do sistema
++   =========== ================================================
++
++4. Ao terminar de usar o kdb, considere reinicializar o sistema ou usar
++   o comando ``go`` para retomar a execução normal do kernel. Se o kernel
++   ficar pausado por muito tempo, aplicativos que dependem de uma rede
++   responsiva ou de qualquer atividade relacionada ao tempo real do
++   relógio poderão ser afetados negativamente. Leve isso em consideração
++   ao usar o depurador do kernel.
++
++Início rápido do kdb usando um console conectado a um teclado
++-------------------------------------------------------------
++
++Este é um exemplo rápido de como usar o kdb com um teclado.
++
++1. Configure o kgdboc na inicialização usando os parâmetros do kernel::
++
++	      kgdboc=kbd
++
++   OU
++
++   Configure o kgdboc depois que o kernel tiver sido inicializado::
++
++	      echo kbd > /sys/module/kgdboc/parameters/kgdboc
++
++2. Entre manualmente no depurador do kernel ou aguarde um oops ou uma
++   falha. Há várias maneiras de entrar manualmente no depurador do
++   kernel; todas envolvem o uso de `SysRq-G`, o que significa que é
++   necessário habilitar ``CONFIG_MAGIC_SYSRQ=y`` na configuração do
++   kernel.
++
++   -  Quando estiver conectado como root ou em uma sessão de
++      superusuário, execute::
++
++	      echo g > /proc/sysrq-trigger
++
++   -  Exemplo usando o teclado de um notebook:
++
++      Mantenha pressionada: `Alt`
++
++      Pressione e solte a tecla identificada como: `Fn`
++
++      Pressione e solte a tecla identificada como: `SysRq`
++
++      Solte: `Fn`
++
++      Pressione e solte: `g`
++
++      Solte: `Alt`
++
++   -  Exemplo usando um teclado PS/2 de 101 teclas
++
++      Mantenha pressionada: `Alt`
++
++      Pressione e solte a tecla identificada como: `SysRq`
++
++      Pressione e solte: `g`
++
++      Solte: `Alt`
++
++3. Agora digite um comando do kdb, como ``help``, ``dmesg``, ``bt`` ou
++   ``go``, para continuar a execução do kernel.
++
++Usando kgdb / gdb
++=================
++
++Para usar o kgdb, é necessário ativá-lo passando informações de
++configuração para um dos drivers de E/S do kgdb. Se nenhuma informação
++de configuração for passada, o kgdb não fará absolutamente nada. O kgdb
++só se conecta ativamente aos hooks de trap do kernel quando um driver
++de E/S do kgdb está carregado e configurado. Se um driver de E/S do
++kgdb for desconfigurado, o kgdb removerá todos os pontos de hook do
++kernel.
++
++Todos os drivers de E/S do kgdb podem ser reconfigurados em tempo de
++execução, se ``CONFIG_SYSFS`` e ``CONFIG_MODULES`` estiverem habilitados,
++escrevendo uma nova cadeia de configuração em
++``/sys/module/<driver>/parameters/<option>``. O driver pode ser
++desconfigurado passando uma cadeia vazia. Não é possível alterar a
++configuração enquanto o depurador estiver conectado. Antes de tentar
++desconfigurar um driver de E/S do kgdb, desconecte o depurador com o
++comando ``detach``.
++
++Conectando o gdb a uma porta serial
++-----------------------------------
++
++1. Configure o kgdboc.
++
++   Configure o kgdboc na inicialização usando os parâmetros do kernel::
++
++	      kgdboc=ttyS0,115200
++
++   OU
++
++   Configure o kgdboc depois que o kernel tiver sido inicializado::
++
++	      echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. Pare a execução do kernel (entre no depurador).
++
++   Para conectar ao gdb por meio do kgdboc, primeiro é necessário parar
++   o kernel. Há várias maneiras de fazer isso, incluindo usar
++   ``kgdbwait`` como argumento de inicialização, enviar `SysRq-G` ou
++   executar o kernel até que ocorra uma exceção e ele aguarde a conexão
++   do depurador.
++
++   -  Quando estiver conectado como root ou em uma sessão de
++      superusuário, execute::
++
++	      echo g > /proc/sysrq-trigger
++
++   -  Exemplo usando minicom 2.2
++
++      Pressione: `CTRL-A` `f` `g`
++
++   -  Quando estiver conectado por telnet a um servidor de terminal que
++      ofereça suporte ao envio de uma quebra remota
++
++      Pressione: `CTRL-]`
++
++      Digite: ``send break``
++
++      Pressione: `Enter` `g`
++
++3. Conecte-se a partir do gdb.
++
++   Exemplo (usando uma porta conectada diretamente)::
++
++           % gdb ./vmlinux
++           (gdb) set serial baud 115200
++           (gdb) target remote /dev/ttyS0
++
++
++   Exemplo (kgdb conectado a um servidor de terminal na porta TCP 2012)::
++
++           % gdb ./vmlinux
++           (gdb) target remote 192.168.2.2:2012
++
++
++   Depois de conectado, você poderá depurar o kernel da mesma maneira
++   que depuraria um programa aplicativo.
++
++   Se estiver com problemas para se conectar ou algo estiver dando
++   muito errado durante a depuração, geralmente será útil habilitar
++   mensagens detalhadas do gdb sobre a comunicação com o alvo. Faça isso
++   antes de executar o comando ``target remote``, digitando::
++
++	      set debug remote 1
++
++Lembre-se de que, se continuar a execução no gdb e precisar interrompê-la
++novamente, será necessário emitir outro `SysRq-G`. É fácil criar um ponto
++de entrada simples colocando um ponto de interrupção em ``sys_sync``.
++Em seguida, execute ``sync`` a partir de um shell ou script para entrar
++no depurador.
++
++Interoperabilidade entre kgdb e kdb
++===================================
++
++É possível alternar dinamicamente entre kdb e kgdb. O núcleo de
++depuração memoriza qual deles foi usado por último e inicia
++automaticamente no mesmo modo.
++
++Alternando entre kdb e kgdb
++---------------------------
++
++Alternando de kgdb para kdb
++~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++Há duas maneiras de alternar de kgdb para kdb: usar o gdb para enviar
++um pacote de manutenção ou digitar às cegas o comando ``$3#33``. Sempre
++que o depurador do kernel parar no modo kgdb, ele exibirá a mensagem
++``KGDB or $3#33 for KDB``. É importante digitar a sequência corretamente
++de uma só vez. Não é possível usar backspace ou delete, pois o kgdb
++interpretará esses caracteres como parte do fluxo de depuração.
++
++1. Alterar de kgdb para kdb digitando às cegas::
++
++	      $3#33
++
++2. Alterar de kgdb para kdb com o gdb::
++
++	      maintenance packet 3
++
++   .. note::
++
++     Agora é necessário encerrar o gdb. Normalmente, pressione `CTRL-Z`
++     e execute o comando::
++
++	      kill -9 %
++
++Alternando de kdb para kgdb
++~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++Há duas maneiras de mudar de kdb para kgdb. É possível entrar
++manualmente no modo kgdb executando o comando kgdb no prompt do shell
++do kdb ou conectar o gdb enquanto o prompt do shell do kdb estiver
++ativo. O shell do kdb procura os primeiros comandos típicos que o gdb
++enviaria pelo protocolo remoto. Se detectar um desses comandos, muda
++automaticamente para o modo kgdb.
++
++1. No kdb, execute o comando::
++
++	      kgdb
++
++2. No prompt do kdb, desconecte o programa de terminal e conecte o gdb
++   em seu lugar.
++
++Executando comandos do kdb a partir do gdb
++------------------------------------------
++
++É possível executar um conjunto limitado de comandos do kdb a partir
++do gdb, usando o comando monitor do gdb. Não execute operações de
++controle de execução ou de pontos de interrupção dessa maneira, pois
++elas podem interromper o estado do depurador do kernel. Se o gdb
++estiver conectado, use-o para operações de pontos de interrupção e
++controle de execução. Os comandos mais úteis são, por exemplo, lsmod,
++dmesg, ps e alguns dos comandos de informação de memória. Para ver
++todos os comandos do kdb que podem ser executados, use
++``monitor help``.
++
++Exemplo::
++
++    (gdb) monitor ps
++    1 idle process (state I) and
++    27 sleeping system daemon (state M) processes suppressed,
++    use 'ps A' to see all.
++    Task Addr       Pid   Parent [*] cpu State Thread     Command
++
++    0xc78291d0        1        0  0    0   S  0xc7829404  init
++    0xc7954150      942        1  0    0   S  0xc7954384  dropbear
++    0xc78789c0      944        1  0    0   S  0xc7878bf4  sh
++    (gdb)
++
++Suíte de testes do kgdb
++=======================
++
++Quando o kgdb estiver habilitado na configuração do kernel, também será
++possível habilitar o parâmetro de configuração ``KGDB_TESTS``. Ao
++habilitá-lo, será incluído um módulo especial de E/S do kgdb, projetado
++para testar as funções internas do kgdb.
++
++Os testes do kgdb destinam-se principalmente aos desenvolvedores, tanto
++para testar os componentes internos do kgdb quanto como ferramenta
++para desenvolver uma nova implementação específica de arquitetura do
++kgdb. Esses testes não são realmente destinados aos usuários finais do
++kernel Linux. A principal fonte de documentação é o arquivo
++``drivers/misc/kgdbts.c``.
++
++A suíte de testes do kgdb também pode ser configurada durante a
++compilação para executar o conjunto principal de testes, definindo o
++parâmetro de configuração do kernel ``KGDB_TESTS_ON_BOOT``. Essa opção
++destina-se a testes automatizados de regressão e não exige modificar os
++argumentos de inicialização do kernel. Se estiver habilitada, a suíte
++de testes do kgdb poderá ser desativada especificando ``kgdbts=`` como
++argumento de inicialização do kernel.
++
++Componentes internos do depurador do kernel
++===========================================
++
++Especificidades da arquitetura
++------------------------------
++
++O depurador do kernel é organizado em vários componentes:
++
++1. O núcleo de depuração
++
++   O núcleo de depuração está em ``kernel/debug/debug_core.c``. Ele
++   contém:
++
++   -  Um manipulador genérico de exceções do sistema operacional, que
++      inclui sincronizar os processadores em um estado parado em
++      sistemas com várias CPUs.
++
++   -  A API para comunicação com os drivers de E/S do kgdb.
++
++   -  A API para chamar a implementação do kgdb específica da arquitetura.
++
++   -  A lógica para realizar leituras e gravações seguras na memória
++      enquanto o depurador está em uso.
++
++   -  Uma implementação completa de pontos de interrupção de software,
++      a menos que seja substituída pela arquitetura.
++
++   -  A API para invocar a interface kdb ou kgdb do núcleo de depuração.
++
++   -  As estruturas e a API de callbacks para atomic kernel mode setting.
++
++      .. note:: É no kgdboc que os callbacks de kms são invocados.
++
++2. Implementação do kgdb específica da arquitetura
++
++   Essa implementação geralmente está em ``arch/*/kernel/kgdb.c``. Por
++   exemplo, ``arch/x86/kernel/kgdb.c`` contém os detalhes necessários
++   para implementar pontos de interrupção de hardware (HW), bem como a
++   inicialização para registrar e remover dinamicamente os
++   manipuladores de trap nessa arquitetura. A parte específica da
++   arquitetura implementa:
++
++   -  Um capturador de trap específico da arquitetura que invoca
++      kgdb_handle_exception() para iniciar o trabalho do kgdb.
++
++   -  A conversão entre o formato de pacote específico do gdb e
++      struct pt_regs.
++
++   -  O registro e a remoção dos hooks de trap específicos da arquitetura.
++
++   -  Qualquer tratamento especial de exceções e limpeza.
++
++   -  O tratamento e a limpeza de exceções NMI.
++
++   -  Pontos de interrupção de hardware (HW), opcionalmente.
++
++3. Interface gdbstub (também chamada kgdb)
++
++   O gdbstub está localizado em ``kernel/debug/gdbstub.c``. Ele contém:
++
++   -  Toda a lógica para implementar o protocolo serial do gdb.
++
++4. Interface kdb
++
++   O shell do depurador kdb é dividido em vários componentes. O núcleo do
++   kdb está localizado em kernel/debug/kdb. Existem várias funções
++   auxiliares em alguns dos outros componentes do kernel para permitir
++   que o kdb examine e informe informações sobre o kernel sem adquirir
++   locks que poderiam causar um deadlock do kernel. O núcleo do kdb
++   implementa as seguintes funcionalidades:
++
++   -  Um shell simples.
++
++   -  O conjunto de comandos do núcleo do kdb.
++
++   -  Uma API de registro para adicionar comandos ao shell do kdb.
++
++      -  Um bom exemplo de módulo kdb independente é o comando
++         ``ftdump``, usado para despejar o buffer do ftrace. Veja:
++         ``kernel/trace/trace_kdb.c``
++
++      -  Para ver um exemplo de registro dinâmico de um novo comando do
++         kdb, compile o módulo do kernel kdb_hello.ko a partir de
++         ``samples/kdb/kdb_hello.c``. Para compilar esse exemplo, defina
++         ``CONFIG_SAMPLES=y`` e ``CONFIG_SAMPLE_KDB=m`` na configuração
++         do kernel. Depois, execute ``modprobe kdb_hello``. Na próxima
++         vez que entrar no shell do kdb, será possível executar o
++         comando ``hello``.
++
++   -  A implementação de kdb_printf(), que envia mensagens diretamente
++      aos drivers de E/S, ignorando o log do kernel.
++
++   -  O gerenciamento de pontos de interrupção de software (SW) e de
++      hardware (HW) para o shell do kdb.
++
++5. Driver de E/S do kgdb
++
++   Cada driver de E/S do kgdb deve fornecer uma implementação para:
++
++   -  Configuração como parte integrante do kernel ou como módulo.
++
++   -  Configuração dinâmica e chamadas para registro de hooks do kgdb.
++
++   -  Interface de leitura e gravação de caracteres.
++
++   -  Um manipulador de limpeza para desconfiguração a partir do núcleo
++      do kgdb.
++
++   -  Metodologia de depuração antecipada (opcional).
++
++   Qualquer driver de E/S do kgdb precisa operar em estreita relação
++   com o hardware e deve fazê-lo de modo que não habilite interrupções
++   nem altere outras partes do contexto do sistema sem restaurá-las
++   completamente. O núcleo do kgdb irá consultar repetidamente um
++   driver de E/S do kgdb em busca de caracteres quando precisar de
++   entrada. Espera-se que o driver de E/S retorne imediatamente se não
++   houver dados disponíveis. Isso permite, futuramente, acessar o
++   hardware do watchdog de maneira que o sistema alvo não seja
++   reinicializado quando esses dispositivos estiverem habilitados.
++
++Se você pretende adicionar suporte específico ao kgdb para uma nova
++arquitetura, ela deverá definir ``HAVE_ARCH_KGDB`` no arquivo Kconfig
++específico da arquitetura. Isso habilitará o kgdb para essa arquitetura.
++A partir desse ponto, será necessário criar uma implementação do kgdb
++específica para a arquitetura.
++
++Há algumas flags que devem ser definidas em todas as arquiteturas no
++arquivo ``asm/kgdb.h``. São elas:
++
++-  ``NUMREGBYTES``:
++     O tamanho, em bytes, de todos os registradores, para garantir que
++     caibam em um pacote.
++
++-  ``BUFMAX``:
++     O tamanho, em bytes, do buffer no qual o GDB fará a leitura. Esse
++     valor deve ser maior que NUMREGBYTES.
++
++-  ``CACHE_FLUSH_IS_SAFE``:
++     Defina como 1 se for sempre seguro chamar flush_cache_range ou
++     flush_icache_range. Em algumas arquiteturas, essas funções podem
++     não ser seguras em SMP, pois mantemos outras CPUs em um estado de
++     espera.
++
++Também existem as seguintes funções para o backend comum, encontradas
++em ``kernel/kgdb.c``, que devem ser fornecidas pelo backend específico
++da arquitetura, a menos que estejam marcadas como (optional). Nesse
++caso, poderá ser usada uma função padrão se a arquitetura não precisar
++fornecer uma implementação específica.
++
++.. kernel-doc:: include/linux/kgdb.h
++   :internal:
++
++Componentes internos do kgdboc
++------------------------------
++
++kgdboc e uarts
++~~~~~~~~~~~~~~
++
++O driver kgdboc é, na verdade, um driver muito simples, que depende de
++o driver de baixo nível do hardware oferecer "hooks de polling" aos
++quais o driver tty esteja conectado. Na implementação inicial do
++kgdboc, o serial_core foi modificado para expor um hook UART de baixo
++nível, usado para leitura e gravação por polling de um único caractere
++em um contexto atômico. Quando o kgdb faz uma solicitação de E/S ao
++depurador, o kgdboc invoca um callback no serial core, que por sua vez
++usa o callback do driver UART.
++
++Ao usar o kgdboc com uma UART, o driver UART deve implementar dois
++callbacks na struct uart_ops.
++Exemplo de ``drivers/8250.c``::
++
++    #ifdef CONFIG_CONSOLE_POLL
++        .poll_get_char = serial8250_get_poll_char,
++        .poll_put_char = serial8250_put_poll_char,
++    #endif
++
++
++Qualquer implementação específica para criar um driver com polling
++deve usar ``#ifdef CONFIG_CONSOLE_POLL``, como mostrado acima. Lembre-se
++de que os hooks de polling precisam ser implementados de modo que
++possam ser chamados em um contexto atômico e restaurem o estado do chip
++UART ao retornar, permitindo que o sistema volte ao funcionamento
++normal quando o depurador for desconectado. Tenha muito cuidado com
++qualquer tipo de lock que considerar usar, pois uma falha nesse ponto
++provavelmente fará com que seja necessário pressionar o botão de reset.
++
++kgdboc e teclados
++~~~~~~~~~~~~~~~~~
++
++O driver kgdboc contém a lógica para configurar a comunicação com um
++teclado conectado. A infraestrutura de teclado só é compilada no kernel
++quando ``CONFIG_KDB_KEYBOARD=y`` está definido na configuração do
++kernel.
++
++O driver principal de teclado com polling para teclados do tipo PS/2
++está em ``kernel/debug/kdb/kdb_keyboard.c``. Esse driver é conectado
++ao núcleo de depuração quando o kgdboc preenche o callback no array
++chamado :c:expr:`kdb_poll_funcs[]`. A função kdb_get_kbd_char() é a
++função de nível mais alto que consulta o hardware para obter a entrada
++de um único caractere.
++
++kgdboc e kms
++~~~~~~~~~~~~
++
++O driver kgdboc contém a lógica para solicitar que o monitor gráfico
++mude para um contexto de texto quando você estiver usando
++``kgdboc=kms,kbd``, desde que o driver de vídeo ofereça suporte a um
++console de framebuffer e a atomic kernel mode setting.
++
++Sempre que o depurador do kernel é iniciado, ele chama
++kgdboc_pre_exp_handler(), que por sua vez chama con_debug_enter() na
++camada de console virtual. Ao retomar a execução do kernel, o
++depurador chama kgdboc_post_exp_handler(), que por sua vez chama
++con_debug_leave().
++
++
++
++Créditos
++========
++
++As seguintes pessoas contribuíram para este documento:
++
++1. Amit Kale <amitkale@linsyssoft.com>
++
++2. Tom Rini <trini@kernel.crashing.org>
++
++Em março de 2008, este documento foi completamente reescrito por:
++
++-  Jason Wessel <jason.wessel@windriver.com>
++
++Em janeiro de 2010, este documento foi atualizado para incluir o kdb.
++
++-  Jason Wessel <jason.wessel@windriver.com>
 -- 
-2.34.1
+2.56.1
 
