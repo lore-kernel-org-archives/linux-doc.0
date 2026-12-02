@@ -1,67 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240878;
-	b=lDDOgw/6bO4TDvu9oLGK65AOGv7/ip/bYOg/CCalLdnfuyxdcddN8yCiJerD4MXVP3/F
-	 +9eFkMer6RX9QnH5MNbId1Rbkn2+tJkyhZkXRjcDGSMJt4lhTH0MXHfbYnhvuvqCl5kC1
-	 AW16j6Unmwrqug9e61Y5BCJYZx8xLPYe8nuMPRx+UsoBVag2Ca8hc+MIh0KcIxN4ZUeO5
-	 6DvGM2mnQQCGEaNH3WKyMC9Ifr9luaJITmDlSD+VFdhKH3etRWjstDUmXA2Nu/WS4Twf6
-	 opYvWWKLKb7wUTqSQqWGWQb+Tzhn58t3k1JFs6C7P3sH08LVi1QbL9dC3hyxfZrHK+w==
+	t=1796240925;
+	b=JS+PRqXJ1hdFbh6WaF9LG5ctMAi62Gk3nevk3H3sc1bZU0PW5zE3Tu+SB0McCSv4NbxG
+	 4B32zyGXSIVJv3t8IANjNVLWR7xad0MhdjBLNoDEFuQZ0XOhr+sbbrbg4N30KEl6CxWn6
+	 zAqNFN0SUWq9iFKSZNcZAfqEbEOy3RAcyoncuIHhYDx/xAB0phIsf7bZ/yuU5ZPwHxk4o
+	 bgM0MnU1OprG2ZCzf1IP4n85EOprfLSwsQDqYNH+SjVbtOOMRCwLti8VoObrkbrW5DRVy
+	 KWYTblny8d5Fw+2oxkA7fLZmWeV02Qm3MUtYoMKRE0lJPCoMutYrwIoCtq9Zl9LwlRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240878;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=3n8XSsmvAt2cGZRiexyGeyLW8aTS9asGEJ3vzeJ9+oc=;
-	b=K2dfzxD6/nRCGibft4o50SjDvd14wKPnTLnySEfKkZAsDJUNLjAD3IM8eV5wnvdGzzFx
-	 TAyPMsEaSfmx+8Q7xCM2O6Wobf9vC714PMFC1jETZvg8jVXDTxRlH1tKOjVzNM+8q1GYg
-	 4Jz8bN00FvbfoxfxGqs7e6aUQFFy+69hADRm9abPanJ3+othp6KdpVPBTwSxOx66NaGFq
-	 lEMp58Uy9uUluoZyVS+kP0jBGHF+FGW9QsQfR3BR1+wYz6Byy7PsGu3Gbc6zh23b7XQCS
-	 kFmV593RxFQE0+Eqx8/BKqdD1mAUJGAGv5gJyTFFuMzF9W/xgHoYG2z47ZDbLqwMzXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240925;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
+	b=vUNNtdR3P4dOR4qbhvX3xmKhS2bC7xtPokS525Pey6X46N/I7te2+smq9oS2ILOUB+cl
+	 oTCMDsfbMPzSEDIRVKngQ9SzNuDDZS4w8GO6VoaXmIBF04FKMxUWPQ/NY2yHMl+Rd8JcA
+	 pcE10Yttx0hSVreXmGIMHbGphS2Clmfy3c1TMqGqUJHdqJTG5rSKSPgb5IW32ysI9K2Et
+	 Fmuj8gakQAkGuKpl3P0S8UAg8OrYx9epQgKJAdwyLxKAoDVx8f84XcsNmn/kQdjI+VHLG
+	 PUsjl4mty6IxEm0CFnQlcnktnrwBxi6AP2Bour5wv7gt79t4osOUcGZzg5dLUa6wZeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b="BKwC0/2h";
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYYq1S3G;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XFSsW65S;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608C1606A322;
-	Wed,  2 Dec 2026 19:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 608C1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60BBA606A32D
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 19:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60BBA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=BKwC0/2h
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 7214E40904
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796240877; bh=3n8XSsmvAt2cGZRiexyGeyLW8aTS9asGEJ3vzeJ9+oc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=BKwC0/2hxzSqxAtAbJsmubLletcS5Qg3AliKamsDIzvwW3v3YfD5WbnMuGy/DLits
-	 CZGSvYr7ZBZ+lMbjbBNMps2U7MvXEE8pul50QMN/lNa8jveZ+lw/28wZmkDnKwK6tX
-	 FdHLvgJjfk3vkfw9q5YVBXLyM0HeQCl141MLsGfY+IGsHRe5A7bhd/pgQI/ixf/qR6
-	 D9WtKVxj9L1mqxddmTomjohmgsh0LXkJe5rXMh4flvg3OtD4+jN3BX2GKA71wkGArk
-	 LFiU82MqL21P0kjUYx8O0CB3Ph51wo0aak616BEA7L3gthq3hHKWY6aEdP7YzV0uzc
-	 zVrGRBJt5Ky3A==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 7214E40904;
-	Wed,  2 Dec 2026 19:47:57 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mchehab@kernel.org,
- aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
- tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com, Omokefe
- Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: Re: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing
- regression
-In-Reply-To: <20261129114700.12614-1-emmaonana18@gmail.com>
-References: <20261129114700.12614-1-emmaonana18@gmail.com>
-Date: Wed, 02 Dec 2026 12:47:56 -0700
-Message-ID: <87cxrjbh1v.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYYq1S3G;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XFSsW65S
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Iu6YH1910227
+	for <linux-doc@vger.kernel.org>; Wed, 2 Dec 2026 19:48:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=; b=jYYq1S3GRZHefD5/
+	9yzh2DXZhF2f76im/kCz98FBsJ3ARrjJmtNWZbKtsIwnTr7kA/ybgQI/sf4bk45I
+	d9h9z55dVmvOD1mR7BJupEaRm8wnU4bUr0gYCYine3aFuqZDeI4Gq/sHtemRHodP
+	FGD4WIkEeRAqhYqUBFRPpAuHngvBZsJzp7gcL4XlTlOL9Tyo+kgWoLmZmWFPqqEM
+	aRuhbZvHAAJfM8bBObaEWUb9+mXLDt0VPp8eyyWksRHl4PKblUI/IeiaJ5DTXYnq
+	1ClPOZQDbkWaTX74W5F5/WmGq63KD6tvfYT+LvY5qXSj3odf56fOVIeaPHPAT0d7
+	+ZLVeQ==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj4323c9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 19:48:43 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso19828489eec.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 11:48:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796240923; x=1796845723; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
+        b=XFSsW65Sc0eEAH2B2uSY46mjkBkGl7K5OzGyXLvRmCGUqHwXk6kwQuZIi5YsU20Hb/
+         Ur5E/TdG0jZLXuy/Ed9dcSrX2+UOdn3z49wPsnZpozIX4DQTM2fJGvKaC1oYkj2noZ39
+         crD1tfTxSCFV4Alk0GSFRAPS5/StmsoVipnpIS6/tAluDOH05sMvs8Wogs4gFRy2ncQX
+         wnuBb8B3f6RWhtCrV27vKVdzg+DEQikiVuk54wfwKN0LqGgWi7d7DV8GnLG1hrcb82/S
+         W58ql72YveCtJlgBGCCV8C2nwtDaJ71MFyaXhIIvDemEeqPzr/uFYocUpQItZmYpeGo6
+         B0rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796240923; x=1796845723;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=76h0XKxypxm3EKnSvrg6vIfd0lYVLzZ4oUu2ZbkvaPg=;
+        b=TGYMPJ/o7ngntuaXTFL3ALWQFAYGrR7i39b3NJac9y9LxykB3GwVqsc02ftLVAuJxo
+         O19qaoP1eLwAeWmYCZyU9hWsLRARfJuJkjuMqkr8gIK9W+ri+CGBQSKSXnpKUxljMFD8
+         Cf5/L6IlQvNupRBfHPu8mjVIZmcVoax9Jj8v9BpxzwCrq3/12T7G4cDmWccY+Pa3K+/u
+         RaArfd+bnXxc99bXYwE52ljlytdPMCq2XcllLwlXBxX4L0S/XWD8koO9esAOEmoBUeq3
+         lADTuRiOh4X5tplSTJx9P96VumfupukXQgc9OtpUGUQKyjuG4MCMWFheQbjjQMdoWzkO
+         5zkw==
+X-Forwarded-Encrypted: i=1; AL+hErG7rDlMF8zzthpviHtpIe7no30vRe48pq3xvI3EdkTiM1K5/V9nxK6Yca5KnP//QxFDMGHfXgXnSAw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EachM072ujnFsL178+1sxakD1SSVB8vwW9UZNL5iNdWsb97MB
+	nlzR/Hn5eMgWRkQz6vWUbKyKQTXfwfpqlxBQF8JIwEICahovo5UrrUhJMlT5S+tte/zvUGrT8/0
+	qozdYtlcFtwJQzdrlYuWbt1CyCg3Jm1sex4xaRBAuw8de1trid0sTQyGMQJYhQAI=
+X-Gm-Gg: AZFdTZc4EANbYpCPtWCLOlSQZfF9T8bgQNcE9UZ3/UjJYom9Dn3tksDr2O9W9H89m/N
+	G1A/iRpsQiv82k9IR/n7oC30Xu6DORXYhMu9XThOJKDJgEa2Bw+sAghhb5d5hG9Vo3xjdoQpDoo
+	+sQ+pVtRZe6xN5896t3tvZtQygcQ+DZhzxEnwLoK5uWT5uW8gNma8abqQrHMAEtJzwRMyLWfEWz
+	7LFWQZq9+2P8WWkCy4SlmW5Ry3alQkXl2RCKKmYS6r/3Sg50EOZuzOBd8q885ASP/apJoWBi2H/
+	vMJQWdLjClgpiMCYv3/x7ZIEP6hb/TDD2mj4LctWbeM7cGjs1z0SAlkUWOrIpR50XrbFcrDLBxZ
+	5vIiJD6tRv1C5bWz3v6/R886GkdfjqIyq0Pf5MdRvriiepVVJ7LrjVtqrK8xAqvOjsDgc0uiCxy
+	noURIuqWIpkZ+45r8omqw3Pa8BT/U=
+X-Received: by 2002:a05:7300:bf11:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-3856fe5971amr42823146eec.13.1796240922720;
+        Wed, 02 Dec 2026 11:48:42 -0800 (PST)
+X-Received: by 2002:a05:7300:bf11:b0:36a:15cb:30bf with SMTP id 5a478bee46e88-3856fe5971amr42823124eec.13.1796240922096;
+        Wed, 02 Dec 2026 11:48:42 -0800 (PST)
+Received: from localhost (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm83117845eec.17.2026.12.02.11.48.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:48:41 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:48:37 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+        Ard
+ Biesheuvel <ardb@kernel.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>,
+        Justin Stitt <justinstitt@google.com>,
+        linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+        linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+        llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers
+ <ndesaulniers@google.com>,
+        Palmer Dabbelt <palmer@dabbelt.com>, Paul
+ Walmsley <pjw@kernel.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan
+ <skhan@linuxfoundation.org>, Will Deacon <will@kernel.org>,
+        linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+        Piotr
+ =?ISO-8859-1?Q?Kr=F3l?= <piotr.krol@3mdeb.com>,
+        Ross Philipson
+ <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 03/11] efi/libstub: Have efi_kaslr_relocate_kernel()
+ handle extra_size
+Message-ID: <20261202114837.00004961@oss.qualcomm.com>
+In-Reply-To: <3-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+	<3-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,34 +149,58 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfXwdEcBbS9iOpR
+ BWX4hBEOrOdac14SJb/8vqSbENBnF2y6Wm1s2Mn4m9RjpOZ27X3TodcmFgAWlMV6O8VD0qCc7CT
+ e89RvUeY8/k8rb8Q9rn84lYpxpqLO70CIpcIsfsqKycV3eMo5+MPoBS6k7bYipZfC38FFfwNWFL
+ oBMLU6Nfk6lPW1T4PkpToGEY3s9NkD12NUXEh4YKJa+vuWOKCD5qQaQxmhAW18z8jl+KBz36rBM
+ KbJgnjnjVqOMlI9iRyrcJ9tvs30vHehcqhar9+vhGuNcmxhgfmbydyvwVVGcwK1BHVPkHlW97z4
+ KaF99Ugh4TfMWdjHReHVsfK72QETJp9/iPgRDzDQKZUfWPCylBdV9ZjcOTkp52OJcHsyai8VNyV
+ NL/3x+lv5sKd3I+bY78d41Vpy7SlA/DLQLoHogDDouTwtIecgD9WlSCdGBLG4TbYNdOuxjMVS41
+ YMmgQ3OK8wRF1iU6Rnw==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b10761b cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=Ikd4Dj_1AAAA:8 a=EUspDBNiAAAA:8 a=Jw3Q2Ysju7ncA0wcSGUA:9 a=CjuIK1q_8ugA:10
+ a=ZXulRonScM0A:10 a=zZCYzV9kfG8A:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3OCBTYWx0ZWRfX7b8ykUkFH+dy
+ yZplOHK7WCgs3S8aa864a5R7WOVrslYK/6/AT6PdjEszCYBARA3Gz7g01IogJemEu6ReFpKiUbC
+ 5T0E2dsB1Bf+644YR5tWRqCNUiK9eI0=
+X-Proofpoint-GUID: -SjirwM8kQoG6A0Q2-YVwnJnKUOVk13U
+X-Proofpoint-ORIG-GUID: -SjirwM8kQoG6A0Q2-YVwnJnKUOVk13U
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020078
 
-Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com> writes:
+On Fri, 20 Nov 2026 13:51:56 -0400
+Jason Gunthorpe <jgg@nvidia.com> wrote:
 
-> kernel-doc reports struct_group_tagged() members as excess because
-> the macro transformation rewrites it to an anonymous struct and drops their
-> member names.
->
-> Keep the tag and member name when transforming struct_group_tagged(). The
-> nested members are then recorded as names such as fast.order; accept the
-> existing unqualified @order documentation tag during validation.
->
-> Add a regression test based on struct page_pool_params.
->
-> Reported-by: Randy Dunlap <rdunlap@infradead.org>
-> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-> Assisted-by: LLM
+> extra_size is additional memory required that must be immediately after
+> the image.
+> 
+> There are three possibilities here, each a little different:
+> - relocating for kaslr, just request extra_size like the zboot flow does
+>   when allocating the random placement from EFI
+> - in place, attempt to allocate from EFI precisely after Image to
+>   confirm nothing weird is there, failing that
+> - like any other error with the in place EFI location allocate
+>   non-randomly with extra_size included
+> 
+> Adjust things to use a kernel_allocsize which is >= the memsize computed
+> from the image_info.
+> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
-That tag is no longer needed.
+Comment on patch 2 follows through.  Assuming you'll either resolve
+that or convince me otherwise,
 
-> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-This patch is not even close to applying to docs-next; you appear to
-have built it against 7.4-rc4, which is not helpful.  Please resubmit
-based on docs-next.
-
-Thanks,
-
-jon
