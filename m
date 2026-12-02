@@ -1,113 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796218783;
-	b=nUuuAuDYUPtAdfaGk+bBIwrJmvQUryfba3D4HIM/W3QN2dai0crS2patok3piBExLtsE
-	 L03zIPytpsaAOloPjYg5jGdYWw8aR2lT9FKhWrf6xr+KhqM/LzJNYgZEWkyafJ+LLKLgW
-	 WLzbDQ7v1tNBbKl1SiNjnUVXkDQCTOnzpOy4FeRTf9xqOVtXPtzwSLIs2rsV6phk0EI2W
-	 9lY9HIjAzbuHTCnS5bXL/SSB3zpTTxS3T+tSlrFxlYG1GZI0DPgbxgfs0ROnW5PB7oPA4
-	 2y5fHTrNhD/wmLTJJeTEiHN3U5TdUN4Pp1fkat4mAp9Gw4zXG4SUr8w6zx2nt/hSGDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218783;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lMjsniX8AsMDusdFmHA95po3up48Jh3mj8hpAOwcWoY=;
-	b=vlw8ftmVgSehH6c3mOqcTXS3nf+sgJrgSBLxjHXSiJhu0FRp0P7B2n2eTlIR3fwmsyJ6
-	 0sg7xVPR55zYsJ6rlZlzVXqH96fi/9CTtgo44MJSGcUyp7DDy/8Sa7xPRsXshNaiBIAaO
-	 BD47EjGHOK/yL+8i55HEq6kOyFzeETW3zCIfsgr+wuXEQJur2P4ECXFBgjfC/FOpe5/0G
-	 cCEM2Oq7HjSayz8gDltLpcEAb8JF8uVkVxDd2ToXO/FA9n65cChkdLJKoxszhmPpBiuCN
-	 YrSw5nzdkCJYEYA/xthcuK7HKpgX+aE2Ntf32RDfWXJZ9bsmTdn79NP3iB5RkQVaNWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UihPd2cb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.71
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010071.outbound.protection.outlook.com [52.101.201.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796220127;
+	b=tfaWLvt2bYLd4/c6wAZsAH/E7F7XvdHO3AOIZkBFnkiIkQ6Hp55NqipeWsoknKjnvRVM
+	 8mFl2GhUS/frMzTlag1zOpUJTbNFdtUqxbpHaJ2XKWfD7PiZViGZvGy/b4T+t7ePsLLIx
+	 V7keMAalZwfXSYVqDq/wRDzDXciHU71uNJeKSu4rU5O8DsALpWeCCZPUDAsM0NdRHuLR4
+	 cgdlx8ebwCummj3I4LjrC9Id8vibT1VJNJn7Zb+XMNpGa/m7ElSli5TGNusqQpDIak3Sp
+	 kApi1rkSh85zG5rgwyfKllMFY+gUP7d5oewOhdr2qqMGINSWHi716jIWRjII0QEXk7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+	b=IqMeMC0DigLMVdUdP+Qcx+18IU4EuvPoJbakPYdBpp+eMPOAfEfLAQbu8tDeg5PPK9kF
+	 cnGs/rukG5W4hajirXPuov4f9zXbnK+iKXvk/Ez6jGATpl23nOc0bVcA6YQKRNYurT1Kq
+	 UP8dX+xkKn9srYdVUAxFjUflTx1z9HEn0wZkZa+r886gzaXv117eSNJMho57P+dYqSFEW
+	 MRZG59dVOz7s53hSrhYehnz0ZqnxVrESvR/wT3vcQI5XUiPgYbceRxqKpZLznzM60Q5Ru
+	 Cs7//akOHcJXg70t/egmr6NaUPr4vID5zKDwvxbe1dXpcBPyiPDy7zA8EfJJHoBsiow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e0+O9W9L;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2401D606A32D;
-	Wed,  2 Dec 2026 13:39:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2401D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97D5606A33D
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 14:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97D5606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UihPd2cb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FW2qlip/kDIbtdewl1BfZiUYvLEGQF42x7yqUXxUqGKnvs+0ZlrkjjhgDvN2NFau+/zdS5L/Vd2Bbxs8n/ucZ+qwnOy4bg90Pni9Xt03rjZCZ077PGztYjGO/vyM9JUjJeGVnY1OLZ5YcBErQwjjqgwnaSgY/krvNE3qTHETL1T4MKa54aOLfa1YllsFoayvtFxLTlUGQKQBrTlytOG1/YNmS32HIoeXoRhpjbW+9cvQi5I91BJdX9b/J46qCLDGuUVL+0Z3t/ZKVR2qy+IttSbAy1PKju7n5hkDm0kbLaqthsPejB2atFGLpI6HVas2bEbWxqRahQsMLIQdq7quXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lMjsniX8AsMDusdFmHA95po3up48Jh3mj8hpAOwcWoY=;
- b=MsH+DFNmF3gKjeVvz7QHUcgYNZKtC4XRFH1bDwLdUUgTq+xED+FNQ+Q2vx05Z0/FjLjcIL1Xr5thjBCqK5+cLCvFWdRMJXASECECLBgpdwjIPyY8foy5+uLe0B9Co1aaUuheXoBJ3znZsnVLkFUJAHLdUqkdYKRVeJczfuoMjx8zQTngQezO+VRHiE6yhstYTzEK9JrhMFGS53SUzqgCdeKhQEcPRyRIBRwio/k5pvyirDr4FjZ5oQ1pxZrm+QuvEC4vI4Bh8KA3+E/vs1qjv/4QQAZ4j7aHuxT1I5mxpShuAcqPVzkrQXvIR/vYF6FEkOyjAwtKpm8344VyuGzdYQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lMjsniX8AsMDusdFmHA95po3up48Jh3mj8hpAOwcWoY=;
- b=UihPd2cbnLBI5a/x5KT1nVyfSDABkjvqmqMPF1Zn6/SZy0fn8JQ2NgW7nIaDJJmEt7HCwuYv04nfsuvYzAZVU0QOhP0s76E8cN73EZovoSLHUhRAzG2x/UhQ5qwVTaSbf8IhL8NTmDM0N+mGyHdSlGQRt2nZYduflXSFVJNYCDgQFfzCDC67pQ/PDv58uWmvd2OXBCaNjZXDx2YtLssTuRBN8peNfAT9rFVBQ7Y2ApG6t7FU3ZeJWcTON11ax001EYA6qsxiSq/yfRmnSVSAald0ryKQTg8NPEPJAEFe3nzwMtIg9Q18WJ4crW2Xo1Kjxbz2nkVMP7XNpPZdHcoqWA==
-Received: from CH0PR13CA0057.namprd13.prod.outlook.com (2603:10b6:610:b2::32)
- by SA1PR12MB6917.namprd12.prod.outlook.com (2603:10b6:806:24c::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 13:39:35 +0000
-Received: from CH2PEPF000166BB.namprd04.prod.outlook.com
- (2603:10b6:610:b2:cafe::78) by CH0PR13CA0057.outlook.office365.com
- (2603:10b6:610:b2::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
- Dec 2026 13:39:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- CH2PEPF000166BB.mail.protection.outlook.com (10.167.252.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 13:39:35 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 05:39:16 -0800
-Received: from c-237-113-240-247.mtl.labs.mlnx (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 05:39:11 -0800
-From: Cosmin Ratiu <cratiu@nvidia.com>
-To: <netdev@vger.kernel.org>
-CC: Jiri Pirko <jiri@resnulli.us>, "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "Simon
- Horman" <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, "Tariq
- Toukan" <tariqt@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, Carolina
- Jubran <cjubran@nvidia.com>, Dmytro Linkin <dlinkin@nvidia.com>, Vlad Buslov
-	<vladbu@nvidia.com>, <linux-doc@vger.kernel.org>
-Subject: [PATCH net 2/2] devlink: Restore parent -> nested instance locking order
-Date: Wed, 2 Dec 2026 15:38:38 +0200
-Message-ID: <20261202133838.834971-3-cratiu@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202133838.834971-1-cratiu@nvidia.com>
-References: <20261202133838.834971-1-cratiu@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e0+O9W9L
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so124870865e9.3
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 06:02:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796220124; x=1796824924; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+        b=e0+O9W9LqybAn04HgsPQG08zxTiUAahX75owxKJveAQ33a4ysisuk3Vhpc1clDuLw5
+         MLRoTC9W+SkWrAG8gh8RmB1OCeW31vKkDQtmdFDMtkH8zqXnzWVgFWn2nXtW96qvYO96
+         EB7BdlIRwWSAbLyUpcltlzsQkxnW/TYmhlG/fCoN5jJCQNDeM1sSkWM4HTC4PlVql8vM
+         YQChWst/N+WivlGWLiIyczI6iFcGscV18UV4fNM81ZlEFfV5+ArPeNpLEWdAs2vTmCZY
+         YdOiq1vVeX4lJ9BJJrsx6boOf45Z9UuxTgDyux+MTRlwP7OTClR4XuIHyqbdy+gcsOJL
+         6v6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220124; x=1796824924;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+        b=BizySDIHViqQ9BYfbCqGX61GmH1Zi28nMB9+BbOYQVvtTWENfBZkjcaPG/o6tl05QI
+         rZkpWvXIv7sPDqRVYyByKyZVoSnBfS0pY5xaWI+e0QiVY9UCu6B8kTWKKkVj7Cy6Wia+
+         i6Ww/2yLtNf0FqGNAGjTdxheUKHcqYDC0b83CfxS6OEE8R0pIIE275e0EkmhKccOOg5k
+         zi14rnBfYPo/yfDkEIvzKKnqjeGsV80z3d7/ii0BmF8mZl0hr7uz90KVETyCZ2Iow6bn
+         23A0fvl94+nVFpqfSzAyO2sHMNbiRY2MeA+LxbDzqHl1n9UOgF6O3+mGv7Vi6w2gDRrK
+         +Ckg==
+X-Forwarded-Encrypted: i=1; AL+hErEZh2nVuv9yqN59fXX4Rt+SRw9wjYBfgWg6GaNiblUETW91/u0moqCmAxAc3JQPAGzi/DkNJz1qvjc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GpxUZDodtlh19MEf+OzkAbjSQyBneLMwgk1dgETkqO2Qb28+O
+	/8YYkEEwfSw6QIMimV/zHLkuCX+NSM0YVPWJrEpp+/j9NpCYAmA4Zqkt8mM16eYRmq8=
+X-Gm-Gg: AZFdTZeINvbwSZlCpUnZYFiMe/fFJNOClA6GiQ5pEAr2r3EecQxe9C3iMnIYmivnTfm
+	cJJSAisdn+qYwq1wipJ2ysweU3psOyyjJOA4AwXWaW3ZAe4d6+nOlcoDBd6x9/O9bV/yBHeDpTf
+	ImY9F+5L5lzUYphsPGHc/si4FBd9goLHauEUbmWQSXYaVVR7B/mxo4XwLjS9tEXtIsqXVwa0pAI
+	WeyT5wLvoSW0kM20dg+OnALdPcn4xa6Z/VRjmZY1b/5a3QAwWTl4fHikuPUz0509gzx7Xe+Em0c
+	vgpR2FEIrVLZlqYSDA4M8iCJWt+Bc6JhQJ7ygZM9SO02SOnr4MlPOCurZs9CEmA0IhaDtt67fU6
+	Z2jETzZKWC1m72KWBCAkF/oE489EwRbOyQECca5F5U4dbQZf2PSVF6RageBZxGlYR4f6yNvjiWJ
+	LSdWSbvU5ocKDLnynogd1Ib6Omzl0NePmJoPGKS6Y6ZK5ok0sDphOEJtsUFzcdmknO55IyVgWSv
+	BE0GRIxBQsZoeOXluGj8Hy0eMAJI1zkpAGTVqKj5T3QSEzLFfjnBemgS7+ukqJQeXJ+En4ermK9
+	fwuJ3uQp4sS9WheoYXbo9HjdMGFUzDqUF3W2
+X-Received: by 2002:a05:600c:64c9:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bb88938dbemr781581665e9.29.1796220123747;
+        Wed, 02 Dec 2026 06:02:03 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm89072368f8f.24.2026.12.02.06.02.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:02:03 -0800 (PST)
+Date: Wed, 2 Dec 2026 15:01:58 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,127 +110,95 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BB:EE_|SA1PR12MB6917:EE_
-X-MS-Office365-Filtering-Correlation-Id: cc274cbc-44ef-4717-bb2c-08df5079b40e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|7416014|11063799006|18002099003|261009223027099003|22082099003|10067099003|56012099006|261022075727099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	1gBRGjN0tzQS9mU2DO6FneV2YpqMiXMQzW8qreZoDWsJofKwVTOnDEXhizqsCgmYfE1AG7gM8trgidQ3+3IYRIshm/iuIVAJ3u1btyI1FC9zm0bnomTdNnYXOKhLZTuMg3Ypzzq0jDY3X3aYP+5OWfS5g87mFmfwnIIu8mK4dJYq5UPh0YWVruakBYkNcY/yXmbOXmS9hEFE1up4JW+9uKR5GhcN+CqFk5ExZjF3rwgNkvDsVwi+LYaz+5I8tS024uU9EoiFxu086r+PX3olCXaEUshc64RRM8sA/YXKcnn2ZNrgN8tjI52k0pjvfy4AQY9cOZ9G0ur1asm3R8IixvfwGYx1gpTWcEHbtGO8HsA1My1gnYOE9IBDWRZs0ZkJyf9zYlriVtDSbD3srZN/d5JamThSw2RdUf/6gwETVC3mkLwf49w8PTOvAEXY8vF6Mtq6/mCq0QjSliW4+Bas/CK37vqn8cv6dFR9GvLmMGANFe5pg1P23t+iPki08k9uJwglEdbMGvDDSr/vaWxoV+M/cyJuxEe5QmPJNy5MhAv8Y6TYxvMEUUuj8sGSx2J62fSjbGcHcMPenLHfAkNVhwFs0eBLws1QlrVCfFS/DAlJ9ry+3CysUkUMsDnctkKICyLg8g8hbIYpoHy8XtqX+sssRFaeaMHueoJyM0KW9LvGtIWrKuSUIXo2DA7Lv5MkQOBw+GSi6JBBdm8RQAxatQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	kXuCKhlhQgIDYLvAXRRjO9BRdyRUO6A+GE5ZCv/34RzGR8ROEgAIudPcAFTHGBQKPPyUrOXzpjws7bB9qvpSKK2/7a5zRNd3h6pGjYPaH/q9bdzrS/5oxDASOth5sU+i8pEQySzEKPMTc2YxzJkox2SCG1FJy8967JC8SS21Yf8vCTrx2hqEIYJ8izEH3qxJ/6Sx83UafLXKR94f4ZizoghoP8X8G+XSgknrWX9gvO1/VqmbCUUTWJRYGSLzzYPpQ3ifBApIU8nPbzhohW9fs/zo2EXjizBOClgG2QqnNyLEV8i97AiSnQiMWSPJlmDidF/BNAXZa7MJx2VEcn5RCqAsB4KN5rDqqwPjxyJlWNEifOJR9yW8EIOU3R+DC3/ApoTHTjiRXwu5dwksP4Xe1oR+jxs98WLnlGaNfNRrW0S4npUFZDPb7LXvNrOOiDju
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:39:35.0647
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc274cbc-44ef-4717-bb2c-08df5079b40e
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166BB.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6917
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130202539.GA114472@nvidia.com>
 
-Commit 0061b5199d7c ("devlink: Reverse locking order for nested
-instances") and commit 3bf4c5970ca8 ("devlink: Update nested instance
-locking comment") documented that a nested instance lock must be taken
-before its nested-in (parent) instance lock, in preparation for
-cross-device rates walking up the nested devlink chain.
+Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> >> +  # A layout of an evidence object that one vendor defines, given by the
+>> >> +  # device's family.
+>> >> +  evidence-vendor-format: extension
+>> >
+>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+>> >artifact of the compilation process?
+>> >
+>> >This would be more usable if there was one enum but both this yaml and
+>> >the driver yaml can contribute values to it. If we made an 'extendable
+>> >enum' then the values could be full 64 bit ID numbers with the tree
+>> >coding so that the extension works the same way as a op and record?
+>> >
+>> >Though I'm a bit nervous about what happens if something in a driver
+>> >turns into a standard. It would be nice to be able to make the
+>> >driver's ID promoted to a global ID without changing the ID. That
+>> >sounds like something the generator could learn to do later I guess.
+>> 
+>> I see your point. Bit if we have 64bit enum value what included the
+>> family id, we still have per-family namespace of enum values. Hard to
+>> "promote to global id". We would have to have one range of enum values,
+>> some of which would be driver, some global. How exactly you see this
+>> happening?
+>
+>I would just do the dumb simple thing, if we put something in a driver
+>and realise later it was really global, then have some syntax like
+>
+>  xx:
+>    - new_global = 0x1212342345
 
-The previous commit removed that walk. Devlink core now only takes the
-shared instance lock while holding a nested instance lock, never the
-lock of an intermediate parent. Drivers, on the other hand, take the
-parent lock first, e.g. mlx5 holds the PF devlink lock while tearing
-down its SFs.
+Ugh, hate this... Will try to figure something else up.
 
-Restore the original parent -> nested order in the documentation and in
-the devlink_rel_nested_in_notify() comment, and document the shared
-instance lock as the exception, always taken last. Also update
-devlink-shared.rst, which described the shared instance lock order as
-following the general nested instance rule.
 
-Fixes: 0061b5199d7c ("devlink: Reverse locking order for nested instances")
-Fixes: 3bf4c5970ca8 ("devlink: Update nested instance locking comment")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
----
- Documentation/networking/devlink/devlink-shared.rst |  7 +++++--
- Documentation/networking/devlink/index.rst          | 12 ++++++------
- net/devlink/core.c                                  |  4 +++-
- 3 files changed, 14 insertions(+), 9 deletions(-)
+>
+>Where the hex is the exact value in use by the driver, and the driver
+>continues to have its enum unchanged to hold the value and keep source
+>compatibility.
+>
+>This would be something used only rarely and to correct mistakes so I
+>view it as OK if it is a bit messy.
+>
+>> >The comment should be improved to define what consitutes a 'format'. I
+>> >was advocating that the format should define enough to check the
+>> >signature and the challenge universally.
+>> >
+>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >
+>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >challenge and uses the CWT packaging which defines how the signature
+>> >is placed.
+>> >
+>> >I think ARM uses this format too, IDK what AMD uses.
+>> >
+>> >The EAT itself should have information inside that describes the
+>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> 
+>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> "evidence-format"? This is a bit unclear to me to be honest.
+>
+>I think for now we can just have the packaging, the "CWT EAT". It is
+>supposed to be self describing so userspace should be able to
+>understand what it is after looking inside it.
 
-diff --git a/Documentation/networking/devlink/devlink-shared.rst b/Documentation/networking/devlink/devlink-shared.rst
-index 16bf6a7d25d9..aa594c06d552 100644
---- a/Documentation/networking/devlink/devlink-shared.rst
-+++ b/Documentation/networking/devlink/devlink-shared.rst
-@@ -85,8 +85,11 @@ Locking
- 
- A global mutex (``shd_mutex``) protects the shared instances list during registration/deregistration.
- 
--Similarly to other nested devlink instance relationships, devlink lock of
--the shared instance should be always taken after the devlink lock of PF.
-+Unlike other nested devlink instance relationships, devlink lock of the
-+shared instance is always taken last, after the devlink lock of the PF or
-+of any other instance nested in it. It must not be held while taking
-+another instance lock or while waiting for a nested instance to be torn
-+down.
- 
- Reference Counting
- ------------------
-diff --git a/Documentation/networking/devlink/index.rst b/Documentation/networking/devlink/index.rst
-index aebfa5c06751..2fc929bf5544 100644
---- a/Documentation/networking/devlink/index.rst
-+++ b/Documentation/networking/devlink/index.rst
-@@ -31,8 +31,8 @@ sure to respect following rules:
- 
-  - Lock ordering should be maintained. If driver needs to take instance
-    lock of both nested and parent instances at the same time, devlink
--   instance lock of the nested instance should be taken first, only then
--   instance lock of the parent instance could be taken.
-+   instance lock of the parent instance should be taken first, only then
-+   instance lock of the nested instance could be taken.
-  - Driver should use object-specific helpers to setup the nested relationship
-    before registering the nested devlink instance:
- 
-@@ -48,10 +48,10 @@ attributes of devlink netlink.
- 
- A shared devlink instance (see ``devlink_shd_get()``) is inherited at
- register time by all instances nested in it, directly or indirectly, and
--can be obtained with ``devlink_shd()``. Devlink core may take the shared
--instance lock while holding a nested instance lock, without taking the
--locks of intermediate instances. Hence, the shared instance lock must not
--be held while waiting for any nested instance to be torn down.
-+can be obtained with ``devlink_shd()``. As an exception to the rule above,
-+the shared instance lock is taken last, after any other instance lock it
-+may be nested with. Hence, it must not be held while taking another
-+instance lock or while waiting for any nested instance to be torn down.
- 
- Interface documentation
- -----------------------
-diff --git a/net/devlink/core.c b/net/devlink/core.c
-index 07b409198e41..009df043d253 100644
---- a/net/devlink/core.c
-+++ b/net/devlink/core.c
-@@ -184,7 +184,9 @@ int devlink_rel_nested_in_add(u32 *rel_index, u32 devlink_index,
-  * a notification of a change of this object should be sent
-  * over netlink. The parent devlink instance lock needs to be
-  * taken during the notification preparation.
-- * Since the parent may or may not be locked, 'work' is utilized.
-+ * However, since the devlink lock of nested instance is held here,
-+ * we would end with wrong devlink instance lock ordering and
-+ * deadlock. Therefore the work is utilized to avoid that.
-  */
- void devlink_rel_nested_in_notify(struct devlink *devlink)
- {
--- 
-2.53.0
+Okay.
 
+
+
+>
+>> >I wonder if it would be wise to put a bit more syntax here:
+>> >    supported-hash-algorithms[num_entries(hash-algo)]: hash-algo
+>> >
+>> >Just to be clear about exactly what is being extracted from
+>> >hash_algo.. It is the total number of entries, not the maximum value
+>> >or something else.
+>> 
+>> I already have this changed in my work tree as:
+>> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+>> is enough, what do you think?
+>
+>I still look at it and wonder what value is inside the [], max value
+>or total number? Here we want total number
+>
+>The enum is certainly helpful though
+
+the docs define it as "up to once per value of the enum". So it is the
+number of values,n ever the highest one.
