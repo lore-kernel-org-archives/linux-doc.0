@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796233083;
-	b=YJMo6tccTppXa0fCdB0cUjDhRItz4HA58GqoanUg79mTgwVFQpKrsZBtO8w3bwPmv+oR
-	 Qg/MZJJmOaoLdng0W0hwfpqSEhbFqKNFmby/0dqLaC6TZ4JQrHdNd6GFTU9oUM3hNPPC3
-	 vjMKtVPC5BizNZjcxX5JZVGCs4chU0QmSG2UhxxO8Zji5IoZIrKZMHshUTe825K/s1pPH
-	 auC4aNBqLvAUKgNFqr7I7aIiiaxHuJfZHGonK+/LsuytjVb8hskkTkkusvMSMTk5gAkIc
-	 iiG1dnRcLSayuk++9+kaS2FWYbEsBHY4tGANHsFbtJAHcNBdJdoTWm1Tlk2RTDleJWg==
+	t=1796233094;
+	b=QBarTQfhus+MwybuURtkp5Sx8AmhSeBux6oRj5i/2iT4EGy73IGz/YRRk+Iu7GnJwhLX
+	 aVCGoVLF52Ky9O01L2yaV50FlaDakTegS94qG0p2ROdIHJKrGm8J26cHUulnbU1R5SvV/
+	 KZnEQ4Kn9nbf09bLZJSkHj7xvXA3wvNnObOYq1cjbgXrREWITLfY1eer8YgBWsl390V6D
+	 4oeiDsqw2ml/FzlcaNFLnqkG8Sh1l7qvWPc0ALY3eVZwYgHTYdejwAyeNWUELmBDccepd
+	 8jTB0CyCd8vxgBYce1jS81XGWSnIJ2/Ov3BJU58VK5gSs1kFRTmcFfeqXDM/ctT4udw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233094;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
-	b=U3O9gFDjkYWMKD73alQSrtFquPbjnFR2Fk0xLa+qrJUwAnH1bPOZH/jF8mIk0UqKgIuR
-	 R5IAccXWxMhc81KB3eJjrPkvxItKtzj4HfzToLtXcZ9akiovqk+J7nMOSBW9RQQMzeSpQ
-	 U2RtndaxcZ/uCslzWtRdhlYwIhOry3x8k1TbCAep7WsSgQks4lXEW8yvIdZjiQFonU0KK
-	 efxAI/5cBHelUUWZkrkii8kKDeFbS9qYD1HMX2L7cT7hRnRibUuOFm9jrpOGwXxXSi/CM
-	 +e/hgGw3P9XOY4Ba0pQJIz4LwUckoUIlXQsIFQiDhTKXFnixSuZpEhWgRnVHoCYL1oQ==
+	bh=g5LIR6AyNwEV33/DNzrJN0MDNlZsLcVmD2jKmxok8tI=;
+	b=obZXFKsycP/+eExqpy+lyRxsNG/zOUZwOibgW8RcG3NHQ7za2rtMueNOeC1OyZ79TC+R
+	 D+PvMr6bRGnzoBvln0TFKIErtMlydzgsq+lnkv6BjdnEmMsAcl8GEyvHTXcM5rduTFqPD
+	 m5QPRboOxFqSgBvaBUz3OE99GE96Edat9vlJ5i98YLBGgNkic7E4iXdKbohFzz7Xvtji1
+	 sCoaezcDEfhVi6PaTEZ/6E08VsnLwtKTBoWHYx7rnNzwBE+U6TloE4cRyrEspwbQIJ3HS
+	 WqEECFJkVccJF7lC6XizlVhq4N/e7X0zrYcER9ECJk5VwtzGQC/bNGiNFaCXCn6XOcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhkdEttp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LECCDBIr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E9E606A325;
-	Wed,  2 Dec 2026 17:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D60606A685;
+	Wed,  2 Dec 2026 17:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhkdEttp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LECCDBIr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796233083;
-	b=AssSN/lN1mM/3IsTEWqP02w+hnP94uXk1VqTF+sQVpF7LY7j8rggliwioOlriTsGBUwn
-	 BAU/Jk3P8V0ILNd3Tha6ejq2i3j4V3wIxCZt2OpQGcC95N32tJxUkvbahyptAlgp/+7CF
-	 pcLfBc8/WTqWV3gcj4yzsIE7VGiq4CuBx18FlsPw1k0AnvrL/d+93OKAMOW/cRKjdG9D/
-	 jmnTdLyCBnw5EkDDdPxPUTiSpcvf9kZO+LvWMnv/aZYdGx4/zrDXdvN0F9+vAzH3rw1Qc
-	 hoNvGNbogXmFQoOdCjp0FpPcOd6M1062cF6FIFwM0kRxD6qM203YqAMG+8oJzEtFu0w==
+	t=1796233093;
+	b=QPwD3kw1VsYT3E2hEj7Yzmd07T74BtdhtmwYyXs7hxqjO9p5ztRCI3FcQsaDyXGCn71m
+	 Wxxlo2mk9IVKNvJrZvRHz+VtdHRAw677cn0aA4w+LNoR45XykDrOe8T/+odm7vYZItuwS
+	 VVeM7vZd0XsPYtV98ObAXGxsl1rJgxo2Cn38HQJ/25+0PpJLORQHg7l+58AisojepOek8
+	 IL3ec0cmO6pjNTflKYrU55tFy8nwUWiNp/oXrf0CWknUtbOShgeOkLQDA+D7ST4lBYXG1
+	 1774bw1CNecA48Q2qWUJtL/fzmUfawrGJD0tUSSsvJJPKP7JmMuHRl7Py+rJavS+n2A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796233083;
+	c=relaxed/relaxed; t=1796233093;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
-	b=kU8lv6C36GB8iROja83O+DTlO18nZf63PeT/dmWXLyCKGWjjLTmHNnsWwYcapDEziJAs
-	 5nqOU1J66ybDWDR08F9pcWkuUtnOQXYhfr6eVWfRw+WPnoti1iSD001OCgDRyJosGEDdy
-	 yAO6c2YcHSpR0BfNcUbYHIzGUnPCnNORU4kvqN/QSi1WtCz969VAkK6QPg4r3J/jNkmYV
-	 v+SxKpVqtwd24XEJyZ17C+umNTZ7ZyEKU4EoGf3V5HUj4P8URCyXkVi10tlsso2/E5Y9e
-	 2ceQve64RxH0HtEDyzAaTrkh8CthtdyQt4qIzQHTtYl8da4ZPuAarC2fnpSoYJCmk3g==
+	bh=g5LIR6AyNwEV33/DNzrJN0MDNlZsLcVmD2jKmxok8tI=;
+	b=qzplTeMjyTJNoK7xGySSHJo9pHjjt/E4/56gVfXjL6cQ35sLsumAW5P3/U4P7CTMpyxl
+	 T7DOsdw+Du2kDbUb99vfWCmpCI6NTQjN28IKn+oFTjmYZcl9IC5vkYzqB5GfQoyHUvEHV
+	 sw7aHmMA+ALbsfug0vG25WEcstT+HfC89Z9r0cgIeqrIwZEQP7SPln5W4U+COb94Hzuq1
+	 IrkXam6h1dIMnLR/DlgMf4e3oP8QcG8oFUqBwx1busziTFyVtS7qAtuYnsqBxuqEATmzP
+	 B4J8z5Cbl3o14oPXCWCCUe+iq0q442XzpRc+m3LU6TbqviyMM75IXgZbK9yewtAP7BQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FB1D1F00896;
-	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF8681F00925;
+	Wed,  2 Dec 2026 17:37:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233083;
-	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
+	s=k20260515; t=1796233093;
+	bh=g5LIR6AyNwEV33/DNzrJN0MDNlZsLcVmD2jKmxok8tI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PhkdEttpn+61n7J9WyiBJrChs2lYJphJeIdHLFRdlz9x5bSh3PBiFN3xMuuX3ulNq
-	 mCx4PfKDxVUCBq/S0G9VtErrE3lBveHKwU2+VvAD017Yp0BQ/r9thWa0hOGfTlKu08
-	 pTF8B6aBmH1OEBnjXyBAqRMiaLeOQyr2/WgA4yYq9LdB0B23e+D8BTPMXJ3HTy695H
-	 4xYP6IpnsCpmnNNiN5PYTadiy23lX+EWeyXX5FGBfaJWCTM7kPCbThjI0/cH5aNo9B
-	 K89B1EOYTlYfbnC2MO08fmIs8JEDGUlOawgi0OYECTLAhXXD3bdTfz42RvS6+s2Jer
-	 k9Clq7PygRpBA==
+	b=LECCDBIroLiU6wkJEtRxEwT8Mfh2xO6RP45/y1wtiLrxB8anBJ+uIj3y6MmXYurzd
+	 exiHuMmp6lJHEw+hBALaWUYvQoAc8/Do+Zdg4JKfabweWIaQdgHKZzFRckH9GJAcDS
+	 kF+oSPxz/pozh5WBil9f636fteD7A8pGU5BNNCKMGBmWMCrrVXIDl+6WpdZHHG+Dae
+	 86AQyafz2mWMtqnuFAa4hzC1Ljn02bKjMtpydKpdc2R9UTErszkqEuh5/8/XdF0lp0
+	 KHE8BS/SndDRFYqodpVQo2wsMFAWlHZgs2eWLqvQQ4qdo/r1N36RwC/Dg60frxuIOv
+	 jhT0PxNo8AsgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BB3C74F591;
+	by lkml.kernel.org (Postfix) with ESMTP id 6AA1A4F589;
 	Wed,  2 Dec 2026 17:37:51 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:37:46 -0800
-Subject: [PATCH net-next v13 03/15] net: ethernet: oa_tc6: Move oa_tc6.c to
- its own directory
+Date: Wed, 02 Dec 2026 09:37:44 -0800
+Subject: [PATCH net-next v13 01/15] dt-bindings: net: add onsemi's S2500
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-s2500-mac-phy-support-v13-3-a2908fad2693@onsemi.com>
+Message-Id: <20261202-s2500-mac-phy-support-v13-1-a2908fad2693@onsemi.com>
 References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 In-Reply-To: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -106,13 +105,14 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  netdev@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
  Jerry Ray <jerry.ray@microchip.com>, 
- Ciprian Regus <ciprian.regus@analog.com>
+ Ciprian Regus <ciprian.regus@analog.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=5342;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=4386;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=UvLW9OoKkGwPEkq0XWMYdBzJJGHpdMnIHESs//jTKWs=;
- b=/g8bkIJ3gcM1bRhIQcHRSChtBgd9xRcgIJcmsxT/fbeKASV6fYPEXsUyeNrNQpH8t/RTRCmLD
- bn+s2nyL4saAgWTRfdtvKF39eqyA6PtHM9I07uqGQlddtNns6z2JuLN
+ bh=ySp7e7DalHFpv9C9x5GgrUGj2xgk3KLE6+Kn8OeeuT0=;
+ b=8YrMuKLTVKbUzjwJLwPnSzBdrqIZliIC/IREGX/PZTNzVBuVdgFd7lNk55weVvZDFbzF4+KSq
+ gAB/ruq0p4kBrfDo4weZBlrtQ7QM8dZecEar1eE4aZoFUBRO1AtOLh9
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,151 +123,148 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Move oa_tc6.c to its own directory, drivers/net/ethernet/oa_tc6.
-File oa_tc6.c is renamed to oa_tc6_main.c to maintain the kernel
-module's name as oa_tc6.
+Add device tree binding for the onsemi S2500 IEEE 802.3cg
+compliant Ethernet transceiver device.
 
-Having a separate oa_tc6 directory will facilitate adding more
-files as subsequent patches will add files for hardware timestamping
-and PTP support.
+S2500 has both Media Access Controller (MAC) and 10BASE-T1S
+Ethernet PHY. MAC implements 10 Mbps half duplex Ethernet
+MAC. Communication between the host and MAC-PHY is defined in
+OPEN Alliance 10BASE-T1x MACPHY Serial Interface document.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
 changes in v13
   - No change
 changes in v12
-  - Changed the commit message to remove the term "patch series".
+  - No change
 changes in v11
-  - Mentioned the renaming of oa_tc6.c in the commit message
+  - No change
 changes in v10
-  - Kernel module restored to oa_tc6.ko from oa_tc6_mod.ko
+  - No change
 changes in v9
-  - Changed MAINTAINERS to add "all files" under oa_tc6
-  - Added the missing "if COMPILE_TEST"
-  - Added Reviewed by tag
+  - No changes
 changes in v8
-  - No change
+  - Changed the interrupt type to level triggered
+  - Added reset-gpios entry that was recently supported.
 changes in v7
-  - No change
+  - Added the missing review tag
+  - Removed the word YAML from the commit message
 changes in v6
-  - No change
+  - Moved the signed off information to the right place.
 changes in v5
-  - No change
-changes in v4
-  - Removed reference to onsemi in Kconfig files
+  - no changes
+changes in v4:
+  - added spi-max-frequency as suggested by AI review
+  - changed interrupt to IRQ_TYPE_EDGE_FALLING as it is
+    being taken care in net (stable) branch
 changes in v3
-  - Moved oa_tc6.c to its own, oa_tc6 directory under ethernet.
-  - First patch
+  - Removed URL link that failed verification
+changes in v2
+  - removed spi-max-frequency entry
+  - changed the compatible string to s2500
+changes in v1
+  - Added the first version of YAML file for onsemi MAC-PHY
 ---
- MAINTAINERS                                             |  2 +-
- drivers/net/ethernet/Kconfig                            | 12 +-----------
- drivers/net/ethernet/Makefile                           |  2 +-
- drivers/net/ethernet/oa_tc6/Kconfig                     | 15 +++++++++++++++
- drivers/net/ethernet/oa_tc6/Makefile                    |  7 +++++++
- drivers/net/ethernet/{oa_tc6.c => oa_tc6/oa_tc6_main.c} |  0
- 6 files changed, 25 insertions(+), 13 deletions(-)
+ .../devicetree/bindings/net/onnn,s2500.yaml        | 71 ++++++++++++++++++++++
+ MAINTAINERS                                        |  6 ++
+ 2 files changed, 77 insertions(+)
 
+diff --git a/Documentation/devicetree/bindings/net/onnn,s2500.yaml b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+new file mode 100644
+index 000000000000..e1df674c0f1e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/onnn,s2500.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: onsemi S2500 10BASE-T1S MACPHY Ethernet Controllers
++
++maintainers:
++  - Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
++
++description:
++  The S2500 combines a Media Access Controller (MAC) and an
++  Ethernet PHY to enable 10BASE-T1S networks. The Ethernet Media Access
++  Controller (MAC) module implements a 10 Mbps half duplex Ethernet MAC,
++  compatible with the IEEE 802.3 standard and a 10BASE-T1S physical layer
++  transceiver integrated into the S2500. The communication between
++  the host and the MAC-PHY is specified in the OPEN Alliance 10BASE-T1x
++  MACPHY Serial Interface (TC6).
++
++allOf:
++  - $ref: /schemas/net/ethernet-controller.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++properties:
++  compatible:
++    const: onnn,s2500
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description:
++      Interrupt from MAC-PHY asserted in the event of Receive Chunks
++      Available, Transmit Chunk Credits Available and Extended Status
++      Event.
++    maxItems: 1
++
++  reset-gpios:
++    description:
++      GPIO connected to the active-low RST_N pin of the MAC-PHY.
++    maxItems: 1
++
++  spi-max-frequency:
++    maximum: 25000000
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - spi-max-frequency
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    spi {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      ethernet@0 {
++        compatible = "onnn,s2500";
++        reg = <0>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&eth0_pins>;
++        interrupt-parent = <&gpio>;
++        interrupts = <25 IRQ_TYPE_LEVEL_LOW>;
++        spi-max-frequency = <15000000>;
++      };
++    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 1b3698d696ac..a841def286d4 100644
+index 9336fa93ce38..1b3698d696ac 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -21028,7 +21028,7 @@ M:	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/networking/oa-tc6-framework.rst
--F:	drivers/net/ethernet/oa_tc6.c
-+F:	drivers/net/ethernet/oa_tc6/*
- F:	include/linux/oa_tc6.h
+@@ -20998,6 +20998,12 @@ S:	Supported
+ W:	http://www.onsemi.com
+ F:	drivers/net/phy/ncn*
  
- OPEN FIRMWARE AND FLATTENED DEVICE TREE
-diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
-index c2b0161d0bec..5758e0fbbca5 100644
---- a/drivers/net/ethernet/Kconfig
-+++ b/drivers/net/ethernet/Kconfig
-@@ -135,6 +135,7 @@ source "drivers/net/ethernet/netronome/Kconfig"
- source "drivers/net/ethernet/8390/Kconfig"
- source "drivers/net/ethernet/nvidia/Kconfig"
- source "drivers/net/ethernet/nxp/Kconfig"
-+source "drivers/net/ethernet/oa_tc6/Kconfig"
- source "drivers/net/ethernet/oki-semi/Kconfig"
- 
- config ETHOC
-@@ -147,17 +148,6 @@ config ETHOC
- 	help
- 	  Say Y here if you want to use the OpenCores 10/100 Mbps Ethernet MAC.
- 
--config OA_TC6
--	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
--	depends on SPI
--	select PHYLIB
--	help
--	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
--	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
--
--	  To know the implementation details, refer documentation in
--	  <file:Documentation/networking/oa-tc6-framework.rst>.
--
- source "drivers/net/ethernet/pasemi/Kconfig"
- source "drivers/net/ethernet/pensando/Kconfig"
- source "drivers/net/ethernet/qlogic/Kconfig"
-diff --git a/drivers/net/ethernet/Makefile b/drivers/net/ethernet/Makefile
-index a306dae23bcb..e0e86c249e42 100644
---- a/drivers/net/ethernet/Makefile
-+++ b/drivers/net/ethernet/Makefile
-@@ -72,6 +72,7 @@ obj-$(CONFIG_NET_VENDOR_NETRONOME) += netronome/
- obj-$(CONFIG_NET_VENDOR_NI) += ni/
- obj-$(CONFIG_NET_VENDOR_NVIDIA) += nvidia/
- obj-$(CONFIG_LPC_ENET) += nxp/
-+obj-$(CONFIG_OA_TC6) += oa_tc6/
- obj-$(CONFIG_NET_VENDOR_OKI) += oki-semi/
- obj-$(CONFIG_ETHOC) += ethoc.o
- obj-$(CONFIG_NET_VENDOR_PASEMI) += pasemi/
-@@ -105,5 +106,4 @@ obj-$(CONFIG_NET_VENDOR_XILINX) += xilinx/
- obj-$(CONFIG_NET_VENDOR_XIRCOM) += xircom/
- obj-$(CONFIG_NET_VENDOR_SYNOPSYS) += synopsys/
- obj-$(CONFIG_NET_VENDOR_PENSANDO) += pensando/
--obj-$(CONFIG_OA_TC6) += oa_tc6.o
- obj-$(CONFIG_NET_VENDOR_ZTE) += zte/
-diff --git a/drivers/net/ethernet/oa_tc6/Kconfig b/drivers/net/ethernet/oa_tc6/Kconfig
-new file mode 100644
-index 000000000000..ec2787eae4b1
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# OA TC6 10BASE-T1x MAC-PHY configuration
-+#
++ONSEMI S2500 10BASE-T1S MACPHY ETHERNET DRIVER
++M:	Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
++L:	netdev@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/net/onnn,s2500.yaml
 +
-+config OA_TC6
-+	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
-+	depends on SPI
-+	select PHYLIB
-+	help
-+	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
-+	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
-+
-+	  To know the implementation details, refer documentation in
-+	  <file:Documentation/networking/oa-tc6-framework.rst>.
-diff --git a/drivers/net/ethernet/oa_tc6/Makefile b/drivers/net/ethernet/oa_tc6/Makefile
-new file mode 100644
-index 000000000000..c51621fae8be
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/Makefile
-@@ -0,0 +1,7 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Makefile for OA TC6 10BASE-T1x MAC-PHY
-+#
-+
-+obj-$(CONFIG_OA_TC6) += oa_tc6.o
-+oa_tc6-objs := oa_tc6_main.o
-diff --git a/drivers/net/ethernet/oa_tc6.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-similarity index 100%
-rename from drivers/net/ethernet/oa_tc6.c
-rename to drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+ OP-TEE DRIVER
+ M:	Jens Wiklander <jenswi@kernel.org>
+ L:	op-tee@lists.trustedfirmware.org (moderated for non-subscribers)
 
 -- 
 2.43.0
