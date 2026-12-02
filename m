@@ -1,78 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.16
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796221021;
-	b=kVyryzsjpX0gLY+YRp83osYJKVazwsMAmM93/3ewDusBxN5XvYFRhJiWoCUWF0Uouqbd
-	 Ap562ClQwI9btTIetDqmtkyPmLp5SksPKUosoBbFl/IG1oAO66xT++hsey0IwuvWobVDl
-	 r/Edt0aG+PyoMDMjKZyV9LmEF1Qh7t53LITjAVwfSPwB608ex1nPHq7PmjOJAqOTOKAEk
-	 EPvxwkj7RW/thw1baF9axHOo42i4jHNG2YCy98wbKB+WZTSufKxutF4ZJL5PQfBf1I9xH
-	 3SLPOZjxICH9vlDETVkfXigZeB/IY/dRMn7bxP9CHeVhblb6Du4B+/O74Z6x24xHJ/Q==
+	t=1796221694;
+	b=FgSikfNUwa4u+c3FighiMzVH2SDEFt5wWU0zEozg48n82YDgjNap7Zwx0RJHnZMIdqxg
+	 LK08cTBoOCfj9zF4FlEM6mm6HKX54n6E29/Z8G/i3ediqom7dSUlt9AE/P9ZiJOhXsHUZ
+	 uacmxv8xaG5HAXx12V2oJISY0Gex6OTQsRas5vJGVE5+/7INWT46SZXSuC7IwpRb3SAKc
+	 1AEGQmsuhGEUk1eRnye+bFT2Uw0Ko2uTT8aoxez4S9AaIwjm1uWq0yjfTLqqDRuyHH9nx
+	 LFB0D1ZR4YRSxSL4LAJAPS1arLWOP0n2aFUs1I7pqi0ptlXPLmLqRIU1rDgHXP2aE6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221021;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OzCXFhBN3A+b9BBqEtkWqb3UDrOD6pBOSZ5VTPNY1a4=;
-	b=HqMgIbvkHNQm+Zk6IICkFgCG0NtWZYOk5RKH9SFypvVD/ChqEmscLzRmrJrCwtPUlHh1
-	 ny2DnGRLur0R92z+e/H4FkwGq9Qr6F3upwPuWnYIZ8U2+X6M61biGbwY50vMgEUPQ5QkG
-	 53fVNmIF3QiOumaYF5x6atHCAoetFcBT6Pm0eDCsxWf81J3ZMKv6Sge/B5in0PM86HhTm
-	 vF93m/6cVzE+X32GFhzpn9WOYufJ8HnkgYyXKk3dxIou3Q2cLep7frBgw3fqNQgUT147m
-	 simo+twemzAnvKZ8YdlgeSdQKSBPMbFhIUh5J71ZUmuWG6FRXOrjTnbV7fBdCI0abEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221694;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QjwtXP4HhyQD7kDyL3rKaQZfWDdu+Ua85jrlDGzCnvM=;
+	b=vYi2AN4r3yX8ogjSiQsntmji9mI2lGNaTr26zu5YPk1hZQ/5dlEMjf85/H8l7Witam2y
+	 C+zUYNdRvjp409be/8O8KuSaF0nVhlC7Jeqse/x8fk+CLlZMs9BIO2aBXE6+4bEMxRAgL
+	 bCoEPhXH8Cb3VDeMO20lqjBfsCKiCXEFvaPXZo1V8F3EEIUdhPYOJWOPqyMlWyNwa9DDP
+	 eKbU+aFkkJ3njBQXyYo1W1XnO78/j8WQ8iFUf4CgcrINOs68BAsYpfRKpb1+UPiWlgwII
+	 gl3iyUaYA2muqTereGsh0G5dQkk5Pof/ASJysOMPc8gzRg6rfT//k55w+jdlQoJwi/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt80GdAP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t7W+2UIc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.16
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011016.outbound.protection.outlook.com [52.101.52.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656CD606A683;
-	Wed,  2 Dec 2026 14:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557BD606A31A;
+	Wed,  2 Dec 2026 14:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 557BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lt80GdAP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796221020;
-	b=a8lufLj8j4gFx0AD3f4vYYgWkG7f31eLIXEwdFB+VZRG26EzXqLpPkWdgOe5iw4zFtOt
-	 ql84FtHLcPrPjIaJddcfz0jHPJLsM+SLPMcSl8nBgz63IssbKdC5ToulqU+N2XV5mCdmG
-	 OQTAmylAMepx3Wjgbb/nM713oNzl+460vBuIn+Z/KIuTxxCiKuzRida66v/OuXCTio9db
-	 CJQ8zu3qY8frG/JeoqTzJXLJDjO+JptKdBHVGcWAZlGQqGQohnJ5hdvG6AcBxqimCo4Dq
-	 5t/cEf/DnBbhA11ZD7sAfPQZMJOLEtNAwaZ2izorFNCHGarmpKc9m67JKN9P5PEn/Tw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796221020;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OzCXFhBN3A+b9BBqEtkWqb3UDrOD6pBOSZ5VTPNY1a4=;
-	b=RpyV7iYSR090PMgSz0EamGnqrCbJZw3OS8uxCFblYvwtUfE5LVnEls79P8+aLae0HOOi
-	 1JULb/tiWz3eDmMX8WZkXwR5G/SV4RBq+sgC54NUMhxuJ9KlT1s2pAzjBIbJOntgJ3fpo
-	 +cNRRbd7q27PJXIp9j0yckiAtfecIM1vSUwtrY3yqqBj7fO1b2IlhmYKwPaqad8Qn+mOv
-	 MOB4MCAIqTqmmUqjPYZqfCF1notXYoKSBortHcIVnutHCihasWZudle7RRMmb/OOxcbls
-	 dOtviz9I78X/CzaCgZI9IWv/t+AIbc6IFjU/QTg5oeE6wgAVOvcpCkk3tRu2yQNjliQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5281B1F00A2B;
-	Wed,  2 Dec 2026 14:16:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221020;
-	bh=OzCXFhBN3A+b9BBqEtkWqb3UDrOD6pBOSZ5VTPNY1a4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Lt80GdAPIkbAZdyWdJxWEnfZ4v1FPUHtaNbuCPbeIeLp4tomxpjenX4W/WFwzN1wd
-	 n+iL7KIvwA5HIXp1FUYaE+UggVd9Cvm6KF9+eHnVFmSLwbBo2J1QhqBs7B3dquK0te
-	 u/GBZUSgj4dnS08KOfR3rHspS9BRVfZtIgfktcZn9wsmbYS4zGSV4j08H+0J1U3nTt
-	 oyPR1kUDqdjTamo+ptBBNB9wG196yLrHWARxSLydmmIs+YpAL8vJEF99hLCmINGqPM
-	 rQy5Ct6mlID/O+13KqQhPNR2BZOro4SkDDEfochoTFV1GIfiBVAG9RMnCFc0lRgtus
-	 I6sHHB//lZpWw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7D274F46F;
-	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Wed, 02 Dec 2026 15:16:36 +0100
-Subject: [PATCH net-next v3 5/5] selftests: net: add a scale test for LISP
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t7W+2UIc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ijCAp+HBjTFEv+4gQZdjnYPIJYruBdHZkjQsnc9cw3PDkTdPZnOLu2y5e+40c4UIczM//Qcve1hTmHoaQiPwEVAFdNXArmC2hLCTc/fTWOzFkcYjZ79hGiveEe+Xpys5FAToQI87F04lIX5s5cTq1p3GzcqrJyqhIWIIjbDLFqLv74deXEGpAb5gPLnEUyzmWMO5TBjPCcI0vvu/nFN9MnpEaEXt3PabgAYtYF/BTK1TWL7PyA7hE176ibAjtZ0JZQ0HeejMpTXy8HfkID/m7cm+MalluO6x1xBLkVx1Wsxeu8I6P9xuSz8WHbHnc3XEpV9zE6U6SzDasSFAVDDv8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QjwtXP4HhyQD7kDyL3rKaQZfWDdu+Ua85jrlDGzCnvM=;
+ b=AzVRxnaJ2W7zG0yXnn+DqafFIKneamSasB7IJpOSlePG1IYH1SUL8ZvZYVIJAmiSirwLdA+MaEzCK/QHtttt9XL1oF453ZQXWMh081kbyae7xXCrKxN6ZEVtC8d9gojZzyz8y8A8HGbj3kRZiOwvJyslIsvXAeYIKKNX4EUDk0vNuNqtoFKkgGClwqTqtpwqRzt25VhUeCfHZvMhMkRbIMLbuSD6evsq1ibJ1nYri98ElH+L+3CV/xvrEihiSWY0rheIdY54OLHDzzDdWuS8/D3SKr9TNwJM8trJKLHA9Lwe1o8lOikSw38wAGOIIiTo/w9/PKUPZ3tK9dAtp6H13A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QjwtXP4HhyQD7kDyL3rKaQZfWDdu+Ua85jrlDGzCnvM=;
+ b=t7W+2UIcnON3f0LuXy9JnJ8TNrNYwT0l45wD7a6huYbsQ0CDRzgXfM/nNMfoyxcDOIUcaBMrhWRYm8wtwTbsHyQgo9JRiaqsxza8h9Tm7D8QD+ey/WONehLk9UaRDP1TyCpgS8Lo212RG/Dtp5Tr25DibivO7aVwXKxHO7Sjd4yxkplahuKTYXeCyxuQCD+VZTjEz2y+RXer5hop1DPklG/nyov+txvKNVJotQ15opIlb4NDL9U04OKM4ioUlRIpjZEvMe4LXFseOgxbBjmVAqMYSoN2HFZE9I1yaTdHf7w2V/eo3lMRcatoutueU5xDCd5hQi4qsocbz335khzGWA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by IA4PR12MB663679.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:28:11 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:28:11 +0000
+Date: Wed, 2 Dec 2026 10:28:10 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <20261202142810.GB868208@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+X-ClientProxiedBy: YT4PR01CA0214.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:ad::21) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,622 +113,90 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-for-upstream-lisp-v1-v3-5-5106ead913fd@free.fr>
-References: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
-In-Reply-To: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
- Danielle Ratson <danieller@nvidia.com>, 
- Willem de Bruijn <willemb@google.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796220996; l=16642;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=Y/mpFYY2KpOH36pWOqOTm8Dz6Iu9hTTopw6BQR9au48=;
- b=R5vvwib5p9gUNIMl69+WeF8LyLZOCXOfcrcmokSL0T9fvafyZpbDooU9v/J/cOq0gBBWGdg3X
- LjeKoDJl3hXBFz5yqBRZR21p8ZzwG5ru49vEeXXp7za3GGdOLBzqled
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA4PR12MB663679:EE_
+X-MS-Office365-Filtering-Correlation-Id: 39397006-4b40-4112-257e-08df50807e14
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|260925021311599003|260925021911599003|260925022911599003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	uN8JhXkww/s62q34YPpSvJBeyaYbaI6X1HgsDmFGm8cswdf++X0OP8DgdUGem4gwSbOW7/VqFtMoquEhZraB4MOLbQqclCZA5lBdjsrmSqmpap9Bm9bGp+47hSwJ2SXqCGX3kSChzE+ypMw+jtvj5AlXjrlbMKnKkEmXW6ldbNpotuGjF87JQc52tf7iqekh3n2OsA7BA4+upLvf3SBKn19802ZtrU7thqL9JJVqFsfYiv69A3QksFpMvu0CFi0ILLH7uq0GRhF4bGg9hzMuMJCZV1EU9dQGU2NOuPQjJvxebmeMu5LPEVt/OMr6rq4uYRmJVa0XZVUO3i2BaOT6BbV3GpGPvu6yZFSAPyCOiLq+32l5q/ZGlPWcQyqCIzUU4yODvsNh+FqhlrIKAkFjnTn2TniIPiXfE5i4kRR7pXQDla7YvnAEPOG3EEUVqJWW9DTcCV2Ex2ukwt1kcla/8oS4pnDMIueEKVkQiG+J2d9VR4r2XHIw54DP1rKRpECdoXijbPUPgI5IYHiwYpbmkkuzdEMesUBRMWfquVsh/6hxHfBzNG93G2UVvyumOio2J0Hy85qJBnkwbOplumWSlJLGhcH+rLbZPGXJ60C9mgXKeCkca9V0eT0pBTenDAtn3TRL1zo/1zjkIptc3xrM9PlN2b+pxNrXNlf4ZD5osbk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(260925021311599003)(260925021911599003)(260925022911599003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hXGCjpqeSZS3jyK0tbP4JMatKy+hgQ9gRSTCREnMBnR33pUnmMrQNtVPuWY2?=
+ =?us-ascii?Q?K2jt8P3st1xc9EPEQXF2926pbYxyw/1q2Fg5e/rRtQoIQ/unz4o+bnqWe/48?=
+ =?us-ascii?Q?uoJuKDFMjYjlFRF8FtiboEG5Fr/BJJRLtaAmiwy4+OxGmzYYufwk+Fv1vSA2?=
+ =?us-ascii?Q?1rwNMVur7bYXW0dzAtoI4q0YI/PZK9QqRy/eXHIbEPWtwiHaEN+xTvYRuw0G?=
+ =?us-ascii?Q?F+1Dto+8huRTMcJPWLGXm5O1KTRTfpBmKZIrvPMyt2X0kacGgIpl07IO5N9W?=
+ =?us-ascii?Q?8LQZddOI6QBDXLDBEKeaNrFKdWTTR59pKnAH1DRZGlaJSIP8GUmVyqNjbIYA?=
+ =?us-ascii?Q?DlPUNpoum/qI676HnxyWhmD9jeH4aWpDCoRwBfiXY0VSrgckE/Bzz4mhoAXs?=
+ =?us-ascii?Q?QiwExviY/xQ7Wmsj9wk8YN6Csjf8lU4/v5jTL9IiW0svX18jPPtgQg1bRDYV?=
+ =?us-ascii?Q?0+lK11JUor+oF6UN9oVA/XenC/+VooyUkdE6jiFeF1VxGAxwUqzL1OVycFyZ?=
+ =?us-ascii?Q?0PI3rA5ZMc6fvPzgEGjVyfLT4oD47wFchKxzUQkurdzRSYNKNzbdD1aBtlWu?=
+ =?us-ascii?Q?KaMYemmsmE0P5g7IoNk6LKW8Kk47s9xH7AUYQIdwaJuh64pwlddTXkpYttwh?=
+ =?us-ascii?Q?KvZj9x+XqvNZCkjqE2eFhVwgc9E66TkaLSVx1S+kxuzetBDR5sTSBY/ch1Qt?=
+ =?us-ascii?Q?9A03c/FyE4GH7FB96Q9nRqOrZ1h4NGaR37s2TamPVfNbh9PvxrRbSGSKjct/?=
+ =?us-ascii?Q?yb4gM9PJiGFSXAzE8Sh+0OH9vh6SHizdtGaD4Nzx622N6zNd+9gG0Jpwe7Lk?=
+ =?us-ascii?Q?SXmkxOyAZ+5gs7t2Vgms4yXeAm2U+0FpF6ca05UpF6HvNw80qZ4+3fwpUH5g?=
+ =?us-ascii?Q?sjvMeS/lPuWFWw/6lZtxcGCHHXk0FfaoB3l8agMjfj+WpiKd6DJtLgquaFc8?=
+ =?us-ascii?Q?iJtvghQyLpC0SSpMFGz4Lu2jU+6dSZ4+fj+kjqqtf53YCQl4+/Nw8bZUq8l9?=
+ =?us-ascii?Q?PbKcdg7FhY1/o35edcEE7sVGNXVbtdMLIIUpMNGZa2Lc5zXEUofCu0nOuFqQ?=
+ =?us-ascii?Q?wxlVEdMgVWg104/BAs+yIe++GsJDfwsUvRZhtpRAhP0uWptisNTGM5SyRL23?=
+ =?us-ascii?Q?neOxPyZ1HYMd+FL5t7VRKy/SvQVuPSpQravoc8QlJc7cQsARC00jMrWpIfbs?=
+ =?us-ascii?Q?9nqeS31WBgNakiLm2rmjsEVtVVncon5mz8dAQKJippdE4WHm4RsxxTK/8aG/?=
+ =?us-ascii?Q?2DndCwIv1ues6H0hcC69z9crfy9+UuEKj2E5FOZmEpqMkW2ItyROe5XL655k?=
+ =?us-ascii?Q?OmHecdh6v4OdW8RU9kKV5ig0bwdz9W4gkBX1M4GmmW6ZguBlHvCO1JmrkzUq?=
+ =?us-ascii?Q?QRePzerqz6wPZgzQaMRto81C9mUw5Ruz5YaQeqItpqMGUautb4A7Y5Fcm1ol?=
+ =?us-ascii?Q?ls9N/RYcsAi/5nqCRU+hEHbQJ9PKEvakXPDGPVfH/6UBMCLjJyKcy+xvATJP?=
+ =?us-ascii?Q?geQSbVX/86xHvsJPzeRYkmV+jciWhxT/w3JpkmhHPQn3ApjUr7iljJSG9mLl?=
+ =?us-ascii?Q?N0E1bt4ItygG9Zl6um0eDj7W4RjRZtBuC7NDGwU1caf61NVP83OpxW2WX2nM?=
+ =?us-ascii?Q?lswxGwgPiYh2x5neZbHHWyDJjleq1n1V7TwBmgXyfeyVb39e+tVcUnaIn0Db?=
+ =?us-ascii?Q?2hhO+JbuLFsQmfK8CrLJjlMWdp2XQsHKUISjKvlvP9KjM5qv?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 39397006-4b40-4112-257e-08df50807e14
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:28:11.2073
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XcNvb2AADOAdcUJ5jzqO6zzUSllYxNDOgLc51355cDW8sExSfLuZGemiPQPfUNKF
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB663679
 
-From: Vincent Jardin <vjardin@free.fr>
+On Wed, Dec 02, 2026 at 03:01:58PM +0100, Jiri Pirko wrote:
 
-Scenario: an xTR with the mappings of many remote sites on one LISP
-device.
-1 nexthop per site, half of them with an IPv4 RLOC and half with an
-IPv6 one, and 4 routes per site, 2 IPv4 and 2 IPv6 EID prefixes.
+> >I would just do the dumb simple thing, if we put something in a driver
+> >and realise later it was really global, then have some syntax like
+> >
+> >  xx:
+> >    - new_global = 0x1212342345
+> 
+> Ugh, hate this... Will try to figure something else up.
 
-Another xTR stands for all the sites.
+I'm thinking this should be pretty rare in practice.
 
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
----
- tools/testing/selftests/net/Makefile      |   1 +
- tools/testing/selftests/net/lisp_scale.sh | 550 ++++++++++++++++++++++++++++++
- 2 files changed, 551 insertions(+)
+> >> >Just to be clear about exactly what is being extracted from
+> >> >hash_algo.. It is the total number of entries, not the maximum value
+> >> >or something else.
+> >> 
+> >> I already have this changed in my work tree as:
+> >> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+> >> is enough, what do you think?
+> >
+> >I still look at it and wonder what value is inside the [], max value
+> >or total number? Here we want total number
+> >
+> >The enum is certainly helpful though
+> 
+> the docs define it as "up to once per value of the enum". So it is the
+> number of values,n ever the highest one.
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 7263049ab7c4..27a1e9e6b4ed 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -64,6 +64,7 @@ TEST_PROGS := \
- 	l2tp.sh \
- 	link_netns.py \
- 	lisp.sh \
-+	lisp_scale.sh \
- 	lwt_dst_cache_ref_loop.sh \
- 	macvlan_mcast_shared_mac.sh \
- 	msg_zerocopy.sh \
-diff --git a/tools/testing/selftests/net/lisp_scale.sh b/tools/testing/selftests/net/lisp_scale.sh
-new file mode 100755
-index 000000000000..010c07d93ba6
---- /dev/null
-+++ b/tools/testing/selftests/net/lisp_scale.sh
-@@ -0,0 +1,550 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
-+#
-+# Scale of the LISP data plane of drivers/net/lisp.c: the mappings of many
-+# remote sites on one device of an xTR. A site is an RLOC, which is a nexthop,
-+# and EID prefixes, which are routes to it. The sites with an even number have
-+# an IPv4 RLOC, the others an IPv6 one. Each site has two IPv4 and two IPv6 EID
-+# prefixes.
-+#
-+# x2 stands for all the remote sites: their RLOCs and their EIDs are local to
-+# it, and it answers to the EIDs of x1.
-+#
-+#   x1 (VRF "site")                                    x2
-+#   172.16.0.1, fd01::1    lisp101 ...... lisp101      10.0.0.0/8, fd00::/16
-+#   192.0.2.1, 2001:db8:1::1  veth        veth         198.18.0.0/15,
-+#                                                      2001:db8:ffff::/48
-+#
-+# LISP_SITES is the number of sites: 40000 by default, 8000 on a slow machine,
-+# which is also the least: the tests change sites of their own, below 8000.
-+
-+# shellcheck disable=SC2154 # variables assigned by setup_ns
-+source lib.sh
-+
-+if [[ $KSFT_MACHINE_SLOW == yes ]]; then
-+	: "${LISP_SITES:=8000}"
-+else
-+	: "${LISP_SITES:=40000}"
-+fi
-+
-+ALL_TESTS="
-+	install_test
-+	stats_test
-+	move_test
-+	replace_test
-+	withdraw_test
-+	churn_test
-+	down_test
-+"
-+
-+X1_RLOC4=192.0.2.1
-+X1_RLOC6=2001:db8:1::1
-+
-+# The nexthop of a site has its number plus 1 as ID. Those of the sites that
-+# move are above the others, and the groups above them.
-+NH_MOVED=1000000
-+NH_GROUP=2000000
-+
-+################################################################################
-+# Helpers
-+
-+site_addr()
-+{
-+	local site=$1; shift
-+	local format=$1; shift
-+
-+	awk -v i="$site" "BEGIN { printf \"$format\", $* }"
-+}
-+
-+site_rloc()
-+{
-+	local site=$1; shift
-+
-+	if (( site % 2 )); then
-+		site_addr "$site" "2001:db8:ffff:%x::1" i
-+	else
-+		site_addr "$site" "198.18.%d.%d" "int(i / 256), i % 256"
-+	fi
-+}
-+
-+# The IPv4 RLOC that a site gets when a test moves it.
-+site_moved_rloc()
-+{
-+	site_addr "$1" "198.19.%d.%d" "int(i / 256), i % 256"
-+}
-+
-+site_eid4()
-+{
-+	site_addr "$1" "10.%d.%d.129" "int(i / 256), i % 256"
-+}
-+
-+site_eid6()
-+{
-+	site_addr "$1" "fd00:%x:1::1" i
-+}
-+
-+sites_batch()
-+{
-+	local family=$1; shift
-+	local first=$1; shift
-+	local last=$1; shift
-+	local program=$1; shift
-+
-+	awk -v first="$first" -v last="$last" -v moved="$NH_MOVED" \
-+	    -v group="$NH_GROUP" "
-+	BEGIN {
-+		for (i = first; i < last; i++) {
-+			nh = i + 1
-+			hi = int(i / 256)
-+			lo = i % 256
-+			if (i % 2) {
-+				encap = \"ip6\"
-+				rloc = sprintf(\"2001:db8:ffff:%x::1\", i)
-+			} else {
-+				encap = \"ip\"
-+				rloc = sprintf(\"198.18.%d.%d\", hi, lo)
-+			}
-+			$program
-+		}
-+	}" | ip -n "$x1" ${family:+-$family} -batch -
-+}
-+
-+SITE_ROUTES='
-+	printf "route %s 10.%d.%d.0/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s 10.%d.%d.128/25 vrf site nhid %d\n", cmd, hi, lo, to
-+	printf "route %s fd00:%x:0::/64 vrf site nhid %d\n", cmd, i, to
-+	printf "route %s fd00:%x:1::/64 vrf site nhid %d\n", cmd, i, to
-+'
-+
-+sites_add()
-+{
-+	local first=$1; shift
-+	local last=$1; shift
-+
-+	sites_batch 6 "$first" "$last" '
-+		printf "nexthop add id %d encap %s dst %s dev lisp101\n", \
-+			nh, encap, rloc
-+	' && sites_batch "" "$first" "$last" \
-+		"cmd = \"add\"; to = nh; $SITE_ROUTES"
-+}
-+
-+count_nexthops()
-+{
-+	ip -n "$x1" nexthop show dev lisp101 | wc -l
-+}
-+
-+count_routes()
-+{
-+	local family=$1; shift
-+
-+	ip -n "$x1" "-$family" route show vrf site | grep -c " nhid "
-+}
-+
-+eid_ping()
-+{
-+	local eid=$1; shift
-+
-+	ip netns exec "$x1" ping -q -c 1 -W 2 -I site "$eid" > /dev/null 2>&1
-+}
-+
-+site_ping()
-+{
-+	local site=$1; shift
-+
-+	eid_ping "$(site_eid4 "$site")" && eid_ping "$(site_eid6 "$site")"
-+}
-+
-+rloc_filter()
-+{
-+	local rloc=$1; shift
-+	local protocol=ip
-+
-+	[[ $rloc == *:* ]] && protocol=ipv6
-+	tc -n "$x2" filter add dev eth0 ingress protocol "$protocol" pref 1 \
-+		flower dst_ip "$rloc" action pass
-+}
-+
-+rloc_packets()
-+{
-+	tc -n "$x2" -j -s filter show dev eth0 ingress pref 1 |
-+		jq '[.[] | select(.options.actions) |
-+		     .options.actions[0].stats.packets] | add'
-+	tc -n "$x2" filter del dev eth0 ingress pref 1
-+}
-+
-+site_check()
-+{
-+	local site=$1; shift
-+	local rloc=$1; shift
-+
-+	rloc_filter "$rloc"
-+	site_ping "$site"
-+	check_err $? "no answer from the site $site"
-+	(( $(rloc_packets) == 2 ))
-+	check_err $? "the site $site is not reached through $rloc"
-+}
-+
-+elapsed()
-+{
-+	local start=$1; shift
-+
-+	echo "$(( $(timestamp_ms) - start )) ms"
-+}
-+
-+################################################################################
-+# Setup
-+
-+setup()
-+{
-+	local ns
-+
-+	setup_ns x1 x2 || return
-+
-+	ip link add eth0 netns "$x1" type veth peer name eth0 netns "$x2"
-+	for ns in "$x1" "$x2"; do
-+		ip netns exec "$ns" sysctl -wq net.ipv4.ip_forward=1
-+		ip netns exec "$ns" sysctl -wq net.ipv6.conf.all.forwarding=1
-+		ip -n "$ns" link set eth0 up
-+	done
-+
-+	ip -n "$x1" addr add $X1_RLOC4/30 dev eth0
-+	ip -n "$x1" addr add $X1_RLOC6/64 dev eth0 nodad
-+	ip -n "$x1" route add 198.18.0.0/15 via 192.0.2.2
-+	ip -n "$x1" -6 route add 2001:db8:ffff::/48 via 2001:db8:1::2
-+	ip -n "$x1" link add site type vrf table 10
-+	ip -n "$x1" link set site up
-+	ip -n "$x1" link add lisp101 type lisp id 101 \
-+		local $X1_RLOC4 local $X1_RLOC6 || return
-+	ip -n "$x1" link set lisp101 master site up
-+	ip -n "$x1" addr add 172.16.0.1/32 dev lisp101
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
-+
-+	ip -n "$x2" addr add 192.0.2.2/30 dev eth0
-+	ip -n "$x2" addr add 2001:db8:1::2/64 dev eth0 nodad
-+	ip -n "$x2" route add local 198.18.0.0/15 dev lo
-+	ip -n "$x2" -6 route add local 2001:db8:ffff::/48 dev lo
-+	ip -n "$x2" route add local 10.0.0.0/8 dev lo
-+	ip -n "$x2" -6 route add local fd00::/16 dev lo
-+	ip -n "$x2" link add lisp101 type lisp id 101
-+	ip -n "$x2" link set lisp101 up
-+	ip -n "$x2" route add 172.16.0.1/32 encap ip dst $X1_RLOC4 dev lisp101
-+	ip -n "$x2" -6 route add fd01::1/128 encap ip6 dst $X1_RLOC6 \
-+		dev lisp101
-+	tc -n "$x2" qdisc add dev eth0 clsact
-+}
-+
-+cleanup()
-+{
-+	defer_scopes_cleanup
-+	cleanup_all_ns
-+}
-+
-+################################################################################
-+# Tests
-+
-+install_test()
-+{
-+	local routes=$((4 * LISP_SITES))
-+	local start
-+	local site
-+
-+	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_add 0 "$LISP_SITES"
-+	check_err $? "the sites are not installed"
-+	log_info "$LISP_SITES sites installed in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == LISP_SITES ))
-+	check_err $? "unexpected count of nexthops"
-+	(( $(count_routes 4) == 2 * LISP_SITES ))
-+	check_err $? "unexpected count of IPv4 routes"
-+	(( $(count_routes 6) == 2 * LISP_SITES ))
-+	check_err $? "unexpected count of IPv6 routes"
-+
-+	for site in 0 1 $((LISP_SITES / 2)) $((LISP_SITES / 2 + 1)) \
-+		    $((LISP_SITES - 2)) $((LISP_SITES - 1)); do
-+		site_check "$site" "$(site_rloc "$site")"
-+	done
-+
-+	log_test "$LISP_SITES sites: $LISP_SITES nexthops, $routes routes"
-+}
-+
-+stats_test()
-+{
-+	local rx_before
-+	local tx_before
-+	local packets
-+	local i
-+
-+	RET=0
-+
-+	ip -n "$x1" nexthop add id "$NH_GROUP" group 6001/6002
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = group; $SITE_ROUTES"
-+
-+	tx_before=$(ip -n "$x1" -j -s link show dev lisp101 |
-+		    jq '.[0].stats64.tx.packets')
-+	rx_before=$(ip -n "$x1" -j -s link show dev lisp101 |
-+		    jq '.[0].stats64.rx.packets')
-+	for i in $(seq 6000 6063); do
-+		site_ping "$i"
-+		check_err $? "no answer from the site $i"
-+	done
-+
-+	(( $(ip -n "$x1" -j -s link show dev lisp101 |
-+	     jq '.[0].stats64.tx.packets') == tx_before + 128 ))
-+	check_err $? "unexpected count of sent packets"
-+	(( $(ip -n "$x1" -j -s link show dev lisp101 |
-+	     jq '.[0].stats64.rx.packets') == rx_before + 128 ))
-+	check_err $? "unexpected count of received packets"
-+
-+	packets=$(ip -n "$x1" -j -s nexthop show id "$NH_GROUP" |
-+		  jq -c '[.[0].group_stats[].packets]')
-+	(( $(jq 'add' <<< "$packets") >= 128 ))
-+	check_err $? "unexpected count of the packets of the group: $packets"
-+	[[ $(jq 'min' <<< "$packets") != 0 ]]
-+	check_err $? "an RLOC of the group is not used: $packets"
-+
-+	sites_batch "" 6000 6064 "cmd = \"replace\"; to = nh; $SITE_ROUTES"
-+	ip -n "$x1" nexthop del id "$NH_GROUP"
-+	log_test "Counters of the device and of a group"
-+}
-+
-+move_test()
-+{
-+	local start
-+
-+	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_batch 6 1000 2000 '
-+		printf "nexthop add id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", moved + i, hi, lo
-+	' && sites_batch "" 1000 2000 \
-+		"cmd = \"replace\"; to = moved + i; $SITE_ROUTES" &&
-+	sites_batch "" 1000 2000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not moved"
-+	log_info "1000 sites moved to new nexthops in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == LISP_SITES ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 1000 "$(site_moved_rloc 1000)"
-+	site_check 1999 "$(site_moved_rloc 1999)"
-+	site_check 2000 "$(site_rloc 2000)"
-+
-+	log_test "RLOC changed with new nexthops"
-+}
-+
-+replace_test()
-+{
-+	local start
-+
-+	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_batch 6 2000 2100 '
-+		printf "nexthop replace id %d encap ip dst 198.19.%d.%d" \
-+			" dev lisp101\n", nh, hi, lo
-+	'
-+	check_err $? "the nexthops are not replaced"
-+	log_info "100 nexthops replaced in $(elapsed "$start")"
-+
-+	site_check 2000 "$(site_moved_rloc 2000)"
-+	site_check 2099 "$(site_moved_rloc 2099)"
-+	site_check 2100 "$(site_rloc 2100)"
-+
-+	log_test "RLOC changed in place"
-+}
-+
-+withdraw_test()
-+{
-+	local start
-+
-+	RET=0
-+
-+	start=$(timestamp_ms)
-+	sites_batch "" 3000 4000 '
-+		printf "route del 10.%d.%d.0/25 vrf site\n", hi, lo
-+		printf "route del 10.%d.%d.128/25 vrf site\n", hi, lo
-+		printf "route del fd00:%x:0::/64 vrf site\n", i
-+		printf "route del fd00:%x:1::/64 vrf site\n", i
-+	' && sites_batch "" 3000 4000 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the sites are not withdrawn"
-+	log_info "1000 sites withdrawn in $(elapsed "$start")"
-+
-+	start=$(timestamp_ms)
-+	sites_batch "" 4000 4100 'printf "nexthop del id %d\n", nh'
-+	check_err $? "the nexthops are not removed"
-+	log_info "100 nexthops removed with their routes in $(elapsed "$start")"
-+
-+	(( $(count_nexthops) == LISP_SITES - 1100 ))
-+	check_err $? "unexpected count of nexthops"
-+	(( $(count_routes 4) == 2 * (LISP_SITES - 1100) ))
-+	check_err $? "unexpected count of IPv4 routes"
-+	(( $(count_routes 6) == 2 * (LISP_SITES - 1100) ))
-+	check_err $? "unexpected count of IPv6 routes"
-+
-+	eid_ping "$(site_eid4 3500)"
-+	check_fail $? "an IPv4 answer from a site that left"
-+	eid_ping "$(site_eid6 3500)"
-+	check_fail $? "an IPv6 answer from a site that left"
-+	eid_ping "$(site_eid4 4050)"
-+	check_fail $? "an IPv4 answer from a site whose nexthop was removed"
-+	eid_ping "$(site_eid6 4050)"
-+	check_fail $? "an IPv6 answer from a site whose nexthop was removed"
-+	site_check 4100 "$(site_rloc 4100)"
-+
-+	log_test "Sites withdrawn"
-+}
-+
-+churn_test()
-+{
-+	local nexthops
-+	local loops=()
-+	local pids=()
-+	local rounds=0
-+	local site
-+	local out
-+	local pid
-+
-+	RET=0
-+
-+	nexthops=$(count_nexthops)
-+	out=$(mktemp -d)
-+	defer rm -rf "$out"
-+	for site in 5500 5501; do
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid4 "$site")" > "$out/$site.4" 2>&1 &
-+		pids+=($!)
-+		ip netns exec "$x1" ping -q -f -w 10 -I site \
-+			"$(site_eid6 "$site")" > "$out/$site.6" 2>&1 &
-+		pids+=($!)
-+	done
-+
-+	# The loops end with the first ping, if nothing kills them first.
-+	for site in 5000 5001; do
-+		while kill -0 "${pids[0]}" 2> /dev/null; do
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid4 "$site")"
-+			ip netns exec "$x1" ping -q -f -w 1 -I site \
-+				"$(site_eid6 "$site")"
-+		done > /dev/null 2>&1 &
-+		loops+=($!)
-+		defer kill_process "$!"
-+	done
-+
-+	while kill -0 "${pids[0]}" 2> /dev/null; do
-+		sites_batch "" 5000 5200 'printf "nexthop del id %d\n", nh'
-+		sites_add 5000 5200
-+		check_err $? "the sites are not installed again"
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap ip" \
-+				" dst 198.19.%d.%d dev lisp101\n", nh, hi, lo
-+		'
-+		sites_batch 6 5000 5016 '
-+			printf "nexthop replace id %d encap %s dst %s" \
-+				" dev lisp101\n", nh, encap, rloc
-+		'
-+		rounds=$((rounds + 1))
-+	done
-+	log_info "$rounds rounds of changes under traffic"
-+
-+	for pid in "${loops[@]}"; do
-+		kill_process "$pid"
-+	done
-+	for pid in "${pids[@]}"; do
-+		wait "$pid"
-+		check_err $? "no answer from a site that did not change"
-+	done
-+	# The ping that a loop was running goes on for a second without it.
-+	ip netns pids "$x1" | xargs -r kill 2> /dev/null
-+
-+	# The changes of the other sites cost them less than half their packets.
-+	for site in 5500 5501; do
-+		awk '/packets transmitted/ { n++; if ($4 * 2 < $1) lost = 1 }
-+		     END { exit lost || n != 2 }' "$out/$site.4" "$out/$site.6"
-+		check_err $? \
-+			"most packets of a site that did not change are lost"
-+	done
-+
-+	(( $(count_nexthops) == nexthops ))
-+	check_err $? "unexpected count of nexthops"
-+	site_check 5002 "$(site_rloc 5002)"
-+	site_check 5199 "$(site_rloc 5199)"
-+	site_check 5500 "$(site_rloc 5500)"
-+
-+	log_test "Mappings changed under traffic"
-+}
-+
-+down_test()
-+{
-+	local start
-+	local duration
-+	local pid
-+
-+	RET=0
-+
-+	ip netns exec "$x1" ping -q -f -w 4 -I site "$(site_eid4 7500)" \
-+		> /dev/null 2>&1 &
-+	pid=$!
-+
-+	start=$(timestamp_ms)
-+	ip -n "$x1" link set lisp101 down
-+	duration=$(elapsed "$start")
-+	log_info "device down with its nexthops and routes in $duration"
-+	(( $(count_nexthops) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	(( $(count_routes 4) == 0 && $(count_routes 6) == 0 ))
-+	check_err $? "routes outlive the device"
-+
-+	ip -n "$x1" link set lisp101 up
-+	ip -n "$x1" addr add fd01::1/128 dev lisp101 nodad
-+	sites_add 7000 7100
-+	check_err $? "no site can be installed again"
-+	site_check 7000 "$(site_rloc 7000)"
-+	site_check 7099 "$(site_rloc 7099)"
-+
-+	start=$(timestamp_ms)
-+	ip -n "$x1" link del lisp101
-+	log_info "device deleted in $(elapsed "$start")"
-+	(( $(ip -n "$x1" nexthop | wc -l) == 0 ))
-+	check_err $? "nexthops outlive the device"
-+	wait "$pid"
-+
-+	log_test "Device down and deleted"
-+}
-+
-+################################################################################
-+# Main
-+
-+require_command jq
-+
-+if ! ip link help lisp 2>&1 | grep -q "^Usage: ... lisp"; then
-+	echo "SKIP: iproute2 does not know the lisp devices"
-+	exit "$ksft_skip"
-+fi
-+
-+if (( LISP_SITES < 8000 || LISP_SITES > 65536 )); then
-+	echo "SKIP: LISP_SITES must be between 8000 and 65536"
-+	exit "$ksft_skip"
-+fi
-+
-+trap cleanup EXIT
-+
-+setup_ns probe
-+out=$(ip -n "$probe" link add lisp0 type lisp id 1 2>&1)
-+if [[ $out == *"Unknown device type"* ]]; then
-+	echo "SKIP: the kernel does not have the lisp devices (CONFIG_LISP)"
-+	exit "$ksft_skip"
-+fi
-+cleanup_ns "$probe"
-+
-+if ! setup; then
-+	echo "FAIL: the setup of the test failed"
-+	exit "$ksft_fail"
-+fi
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
+I guess my point is it should be clear enough without having to
+consult the documentation. IMHO this YAML is not a good place to trade
+succinctness for readability.
 
--- 
-2.43.0
-
-
+Jason
