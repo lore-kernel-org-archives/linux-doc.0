@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200881;
-	b=Ncy4o43AVDO+yPwyh30uKqqTICWbP4hw3ZPzdajIFgx7HKyG+1GkLfDHyvuAgpmvLdNg
-	 uw0S8xrsDAecytIzXsDO9lZ/Wt54DlKGyfCC34nQLDjHANMEjbtJt4bPySN2V437Z5gFI
-	 ymeZ9kbf8BOfs6O78Uxf8Mm1yYLrqBxR1QWrdj9rbXRR5XeF6HC2DPqpiJzwiwcTlBWcy
-	 28bBP+bnu3TJDxgmhwtGHcqWBCIlTf0B7bUW0pT0wZPPfLsA0lYEDCZQQr4OexD6T6NcP
-	 dRXONbYuAZuUvDG/tfsqB1/oks4na0rdVAKGHsP2G4q3Unp00MA1bUVeWP2sBvvEJPA==
+	t=1796201199;
+	b=xtjXhGYRsxkCoRtFJBmB8/xnl8GjID7FAZvKlZ0JEAseXwjw3Hb+XiKXffK9CfUw0gbj
+	 DEGVKWk37RjeFRl2xLY0MKO2vuS4VQctRl4+jlF2KvBAGkilU5ZGZh1JNEb3XFOCR/cTR
+	 UwQHOOJe/591puNVjkSbvow+mkneK/oVy0Uc2jJzS5S39vcEdxVmnrIKCB2Csbn7DBpJ3
+	 C8NIvS/eo8NnEsrCJFLxqYSVyXbawzBxhsQ8W+nOsG/Qc/y2UbyfN0LuKKHdL17FeVp+w
+	 gOV/EQ7vRWaDVdBmRaYziPE9QfDcnnWUWOiHuSoaHuh2Xq0HFxU95OU/bicRwvkDCCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200881;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LE1MoOqD1bPBOB1PsiSMzkE5uV0FwBOCp5uwH58wo0M=;
-	b=uJWg58ugjBAZdYwIPTODRX2/uztzkvRMlQ2VPVPjKvQMES2nRVKeAgGRYf606ge0Vc6V
-	 3IsKgoHiEE+2zvRvldy3fO7SncXsbZ7NmUU7NURMy6ROe2NnpYj1koD1IV7aCSEy2xVNW
-	 6IGuvpWAkOrF5MTccEArmBNzGhSffgCobpl3z2YFd6JLwkkPnH6jtyqkadZO9jWls69Uv
-	 83oA4HLd3B3cjzuRH5HKeJzgFek6y/MhgqN6HwYZzWpLXbBVTRaclusGnXx8wYkJIc87N
-	 B7QCXpvrP8o3maXT74abIwQi4kPabpQPdf1FPJ+fRZf1siId9t63IFd9wRA5arH8M3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201199;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yodzL9snWBlJB6Qaw/zqDxIvJGpQw921hD5P90qh9xw=;
+	b=bvUsXwpFOlOlxJ95US+mC6udNZYPjaqdNtmX5zw4bNXsPsUMYZosTzpccNw57UalR1Te
+	 Le1EwcqlyIqzzx9eeLfxDbVPQMDrbcpeDNcN9rutVERAe7QcAtSUSvLzSwdvKgjXFwBDc
+	 KW5hz7UJS0jFa2amY3gtrsF09/eRFS2IYHcvNP48DGetHvy0sfVW+8xFA2YkYVZ9ULFwQ
+	 8IZAF7efP0wNA6cDp+VeDiXK8SvNNNowZiFTs8ivhRpqe95tTyTtkEjAio+d2rT9WqUdz
+	 Ch/UkbSjYzhsJhgz6kEtOZ4TIauIZfQSkqdqaDFIYKq6Nz+9d0iJl3zhJwt435bYIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=mtGETMzX;
-	arc=none smtp.remote-ip=95.215.58.16
-Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="izWNx/a0";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF622606A322
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 08:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF622606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BFA606A68E
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 08:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=mtGETMzX
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4fb/Zi4t+S1MdG9+KhhHXFdicWsV7vR7qJyoKTsCIiM=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796200878; v=1; x=1796805678;
- b=mtGETMzXhHQxeKEShy9MbTGj3cRc+fGrlHHNCcqw91gJhn815bUlhxqVkCrBRvxx5o6GXpal
- X9frYgac+1wMAKtUmGx+UvA5nl9S76bgKrVtVihXJCiSbttKVzyGu2LSyXXlZTO5WDk8q/wacfO
- q6+u5GbJ9fmE4CDdxtlyNUa4TFuDURS/48L0Py24uKqms3CsM85MrmJrNWHBCoWSSAfkIsk+gz7
- KrdZFvNyfh3RgVIwBSOfzxVhn5ptmI5A21SdzgIsmnX8H/EI8f1pcznHKwCq/4oTt934FMW9vwS
- GDaiSfiFn3fs/qgxraRyP4CW0+x0nvwwLF1bVk5SMb+aw==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f6238328a1a38812;
-	Wed, 02 Dec 2026 08:41:18 +0000
-X-Mizu-Trace-ID: f6238328a1a38812
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 16:41:14 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/25] docs/zh_TW: process: sync
- development-process.rst with the English original
-Message-ID: <aw_ZqoCPhC1by2-l@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-12-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izWNx/a0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0348F1F000C1;
+	Wed,  2 Dec 2026 08:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201199;
+	bh=yodzL9snWBlJB6Qaw/zqDxIvJGpQw921hD5P90qh9xw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=izWNx/a0HGIL2Y36UXuJfUnlL1djQlvrjqkrPVyrqlzAFhyAB+1mwtDdOnIOye6w8
+	 PE326x+aXxgm9YK1klLrm9AgsAj2qL7hRijFP/F9gchB0D/kg1AN6jxPwehnsoFY0P
+	 5B/mIV8YTEV9ePwN86V7VCdHHSK9fFLegVN9WpFXpwAZ2orS7ivDO36O3lR66FjkdZ
+	 YwNnv9Vwa9j2IgujcxkyLK0cu5MjEojQN98jjwxpfmj08bX26ea5nZv2q90pVQY05g
+	 46U49mwYRower3QQbs1UBDm4fkvk3lnIcfRlcSCpbbztaLs0bmAc4Ri2J4Cceb1xar
+	 1/o9+4XyQ6iyw==
+Message-ID: <a1c56b8e-d69e-473e-93cf-ec05e6f730ee@kernel.org>
+Date: Wed, 2 Dec 2026 09:46:34 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,37 +51,106 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-12-chenyou910331@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/page_owner: document shell usage of page_owner filters
+Content-Language: en-US
+To: Mauricio Faria de Oliveira <mfo@igalia.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Zhen Ni <zhen.ni@easystack.cn>
+Cc: kernel-dev@igalia.com, linux-mm@kvack.org, linux-doc@vger.kernel.org
+References: <20261126-page_owner_filter_shell-v1-1-cbbcff2fcb08@igalia.com>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261126-page_owner_filter_shell-v1-1-cbbcff2fcb08@igalia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 23, 2026 at 07:02:02PM +0800, Chen-Yu Yeh wrote:
-> The translation carried no "update to commit" marker.
-> commit 2b7703e15a55 ("docs: use toctree :caption: and move
-> introduction") moved the introductory paragraph above the table of
-> contents, but the zh_TW file now has that paragraph twice: once above
-> the toctree, as in the English text, and a second, older copy left below
-> it in simplified-style characters (軟件, 裏, 瞭解).  A comparison
-> against the current English text brings it in line with the full current
-> original:
+On 11/26/26 17:40, Mauricio Faria de Oliveira wrote:
+> Document how to use page_owner filters directly from the shell,
+> without relying on the page_owner_filter tool, with an example.
 > 
-> - drop the stale copy of the introduction below the toctree
-> - retranslate the introduction and the title with zh_TW terminology
->   (內核→核心, 文檔→文件, 社區→社群, 編程→程式設計), and rephrase "in a
->   way which is accessible to" instead of the literal "可以訪問"
-> - wrap the :Original: line and the introduction to keep them within
->   80 columns, as in 8.Conclusion.rst
-> 
-> update to commit 2b7703e15a55 ("docs: use toctree :caption: and move
-> introduction")
-> 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+> Signed-off-by: Mauricio Faria de Oliveira <mfo@igalia.com>
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-
-Thanks.
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 
 > ---
->  .../zh_TW/process/development-process.rst            | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+> Tested with `make htmldocs` and checking the change in a web browser.
+> ---
+>  Documentation/mm/page_owner.rst | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+> 
+> diff --git a/Documentation/mm/page_owner.rst b/Documentation/mm/page_owner.rst
+> index bd027377dff6ee8f06462884baee458d621686b7..11fdde0ab77d6610dc3ad2234e30238bcdf1f226 100644
+> --- a/Documentation/mm/page_owner.rst
+> +++ b/Documentation/mm/page_owner.rst
+> @@ -343,3 +343,21 @@ terminals you can run different filters simultaneously::
+>  
+>  	# Terminal 2: Filter node 1 (runs concurrently)
+>  	./page_owner_filter -n 1 > node1_output.txt
+> +
+> +The shell can also be used instead of the page_owner_filter tool, as long as the
+> +same file descriptor is used to write filter commands then read filtered output.
+> +For example, using file descriptor 3::
+> +
+> +	# Open file in read-write mode
+> +	exec 3<>/sys/kernel/debug/page_owner
+> +
+> +	# Write filter command(s)
+> +	echo 'mode=handle' >&3
+> +	# (and/or)
+> +	echo 'nid=0' >&3
+> +
+> +	# Read filtered output
+> +	cat <&3 >output.txt
+> +
+> +	# Close file
+> +	exec 3>&-
+> 
+> ---
+> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+> change-id: 20261126-page_owner_filter_shell-efce38f24e20
+> 
+> Best regards,
+
