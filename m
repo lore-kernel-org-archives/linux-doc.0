@@ -1,123 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193811;
-	b=ua+vmbh1vIhDLOAE+9BHK6owQvedAV0UXSjxt90FTj6kfQ66kvhYoXOZrCp2ReIZ0/Wy
-	 NsogecuwAW/NhC7K+5BzKcfHZUbo7EELsk9eIf5M6Fxvj7v/zO4N3FgVLqSXbKoSDul5d
-	 kI/pLIxuwcv0kOal3Txb6/zMwrBWkHEmDegR17ceq8y//lrxyC9S1o6n9qvd/VqdU2Pho
-	 rM8SsroB7gcK1NhNVwbuU/O+mIk5ALIGT2vb1CDAphyMhVgEedTyrmBZ4zIiJUZOxgAlG
-	 huaAyc+ZYAXMe7WeczR1i5iGzCeMv/VVFjM0yxsfug0EOgGzdQZhVxFUwATLsQY5N7g==
+	t=1796194096;
+	b=g+AM9QegpBD5RodpBmeI25t7xy292PquPskyd9acUc7K/TInYugZ6wIWEEtTg69eYLzy
+	 Mf02Ya8ctLxKcR53pKn8wyroH4HMh2CyqIVhsrBQJTEB8FhQBMl5TW1Ks/pEdNcRYDQ7p
+	 m2ey6QQ8hA5Ck31emJ/Ha1N58zUdhkY0F0+j4A2eL3cDmAHMehxj9aEbx7rPC6vR2gAZE
+	 ld4Ge/TzjLa8E1BnPuoRbCuQYadoI5DLdIbYWhwknBAnbETK3FFxW97bHXTGiCLYkmL5S
+	 VAoWIfbG66g5vT7gL1GHRVTQf4SKipnNyEOITGr/D42ipgKGFNMYQeEvXQzwgRLDBxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193811;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194096;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TJZBSLT3HpgxjZ4qx2NXpZx5nSEKqnl0DNY3CyIlI5o=;
-	b=ojUwoFebrce8OLwV2CIc6zmcBniTaOnD3yd7tjKzAL+OG5iX+EKbmjTi1bF6yZuthPwK
-	 tjDHzaXKUfvdff8ukj3wBXTg9PJyHQ9gZoIdIVi84Guh2hXk5dKZ/MJkqu4jMr82WqXDm
-	 VgGHTUysqAf9sYl1WIE2cOwr9gfrJRIb+Dqvm4IMn7pLNE0ImYUWx06xnIFDRFCrmhFFs
-	 GL+Meiom1krbgUg9oi34IYho8YG6P0mdhKO6kjpI3OpbKb34dNCyuiXJtA8kJimtmuxL2
-	 Wy1KaJ0D4NxMI/7P6hBZ3DHArhutCFJIFwQYyPjSNb16ed30Y7paSDc1/M+Z1+EWviQ==
+	bh=yDx5kH5j9qhEFwfa/gi5n5ctU2q0r8PFjHtH+4Xk8wM=;
+	b=J9kiFDEyypTxcfXGoA9EP70Tbo37YLRwKR0Cb8CPMp+Xz1TkQkB8zx5ci2sww7TyHvx6
+	 SitgZQ9QGRrXHOix3tU837wZiSIKzWlM+MYoY4UvEx42OhbPqWuwr50eEgJCY2YQ2+M9/
+	 gQSMomI+canjmSNIwGG3hMdLPxrwO0QOomzKXBJq+bSg/Uv9rEMGZx8RWfLg0aJ6kyrd4
+	 NTiyKKGUQ7gx1jkxrl0ZaBB1hvWCA2bnHKZfhgU+2gm4t93suB+iOWHOCagsvniYRqqcB
+	 YM8ZRjQLxdBdMsPdbeZi9X1tP58CEZwd3L61A8x86GyjGTiSSnHhX8ZxCfnrDeOol/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=who-t.net;
-	spf=pass smtp.mailfrom=who-t.net;
-	dkim=pass header.d=who-t.net header.i=@who-t.net header.a=rsa-sha256 header.s=fm2 header.b=CJI5tFNg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Mkr55Pa7;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0izbA9X;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4D9606A325
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 06:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB4D9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=who-t.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=who-t.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A67E606A329
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 06:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A67E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=who-t.net header.i=@who-t.net header.a=rsa-sha256 header.s=fm2 header.b=CJI5tFNg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Mkr55Pa7
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id BE2787A00E5
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 01:43:29 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 01:43:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=who-t.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796193807; x=1796280207; bh=TJZBSLT3Hp
-	gxjZ4qx2NXpZx5nSEKqnl0DNY3CyIlI5o=; b=CJI5tFNgbNCqx9x6b1doqSIh92
-	+budqgykAya2rxVZqcm5bcLbs0ZSEvAXpSCKm28clSlp6kZtgXhRBhUmwL/lmV5O
-	A0l/B2/N0251dgMOirGohTwPFfy6X37cKU8ywruvAKi3mf+PI6l1QA+YLCQ2SE2Z
-	LySJLYMoKeLJiXkRFu3+GIEMWCKKdEv5tqRJ7WTGDKx2dpfyblXBHoZpSmb54fBy
-	WijET60Nd1n4qbvWf2NcyKRJ//CV5Th3d+O9Ntp7pE25pVRSmyzHs4Cz8QkyO/9r
-	zVXx9hnx0GaV3SbjstvwlvhbgdUpA1jtGRJAXDSx89k2c0vNqRgCcA75rdQQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796193807; x=1796280207; bh=TJZBSLT3HpgxjZ4qx2NXpZx5nSEKqnl0DNY
-	3CyIlI5o=; b=Mkr55Pa7eaHNi/Wnkv3ydzw8OWbzwQqXzP2X313fy+cOSMiZFyR
-	XzRrItLAIgP8ChuVBc/YzArRJWvWlkq3aNe/7Im7yG8NzojPQ5aNklW1EtYh3TMi
-	y5cDnZJauTQ8UVmybHZqCab4d0fmJUqm7bQiI9OEBgLoMkiV+y9EqgUxhMY913n9
-	n+NDHMNOI0Vk3fP8qzvK6uqTHaZil7xL+8enKbbHDy3KDn46qipk2hUWC7Ag3WPD
-	sFVLPu2F7YpbSsvVIb8yDB15LSWmrFxX9MCFiULrvyITI6AzA45rYS56JLnfZ8yx
-	4ftf3qTlpA/0Gzt6W/wrff85k9aDjbGdwCw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=who-t.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796193807; d=who-t.net;
-	mf=PHBldGVyLmh1dHRlcmVyQHdoby10Lm5ldD4=;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:jHv7hMm8cNTedbkPr8H2nwBOQuvjW11Ty/4JeLlEqPG2VK6
-	m9D7TlgeU80v2LyqhKMX83dAscZZ4Ofrehpl8yJazPXxgXNqnTiDNjNvvY7WqJVl
-	wK2L1V3HuCQqb0NPQS5jk2tCpHcoBktuMMym0qhyYp4JuDCd5lWgwt6kn8hN7x5k
-	I5ZkSaU9c0VymHmoOJ0L3vt+bwK2oMOM9tuLgaP1y07uNhykjj4Otcv890gSJUc/
-	Dv62ZqbpGriz/rt4V9pwYm+t2EQH5s8vF1T07bTlLRBs/4XJS3B3DRFpJlbDFyro
-	8bCvEPz3cT2yGcqHjoNAknxLH6r7/U4tjLZxJ6g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1O+TnUPye8H11g2IGns+qiMGg+HjVA9qQEbaE7MYA8g=:i4KVbaxcdlRUJ/CY3+H0Rl35dffJAYHcuiVmhCshYqM=;
-X-ME-Sender: <xms:D74Pa3rt2W7B70sjH_fiy7v9liYA5ySKICab8PFf47SDp2CA9qXVKA>
-    <xme:D74PaxP4u1SaK8dOrd0jWnvfxANJJ7I2ubD_OAa5DIwY7E0lzdWHmBiLbRjjbHCoy
-    sGwj2y1sRuJsa3z8TGYDo4Y8d9dq-ZNfStCkO0zHK5xnJAQZAiAa6ei>
-X-ME-Received: <xmr:D74Pa4hF6QKJZJQFaf-Q-k3uzW7d9FhQETM8bfgYWdort68nHgPYOA>
-X-ME-Proxy-Cause: dmFkZTEPeprUHldk8tSc9YPRZfxI2ypWuEU2TgqporPSS2nsOpqllHsSHcXUXYI8f+7uq+
-    BTvdilnDeTo5hYTUwkOhfrWB81hMEyesz2TEHtNbETuMM+jiFObIk27gY4kCY8fRzJVE2w
-    t0dYXq8t4K6/G0Y24FkIR0Jo5jWMz3ZAwysFnqauONanNL2lkaCE0CvnDEcCz7OIapbQ68
-    tpj6rSEZLbJ97kTiD+ZNrgWtYcWzI5ujI7rYLLa1Pj2iIbLye0ZpVBYm4wX2bk0xz7ikO+
-    xLbC8e44qw27tTqEXBph7Jvllt/v3Zor0zNqthrPl0Z+G+fjZO6Ci1YJO+1dI76iIe0+iR
-    7/l/8uqC8B7+TaVWE+Nd9a3fw9O/HZzrL4OJf2aL7MD7No5pRCQFoNhp2w7CsByp/YtgZV
-    sSJQDSLmra9aS5ASw/zIGs9EideE4cxLd5A8cQTT1gttHBosXUYLVdjNIo42h43ibBxP0T
-    PBCEmNswZnCFafFvgstjMsT3C2Jl7mUEjJ4T6q7TjbkoJO2o2sO38+lnBKgwI/k5vBtaa/
-    GcvYlpVlARZNM1PFyNyiOe1bijQaJ7zYmjkCRUOujb/2umb6KRkAxYOq9+ar/6QshVRtzf
-    d9JvA0+AOHF6vcF/dstb6GuGBFiBTeE1rr7ie++LvUnIQs9UNPK5b8rCGz7Q
-X-ME-Proxy: <xmx:D74Pa9ZKCxxhYNjqimLCKMUhq9uylzYzi8B48BZunmVPqyFAUEuxaA>
-    <xmx:D74Pa0iyDurd-vmpHmCA1pj8JpYONCPr-UKLRuqSSkNNTMYuEclmfw>
-    <xmx:D74Pa3atAy6NFo4G3aMbvdVohdwUxESbzt3QcogB6e-s0uylpz8qBg>
-    <xmx:D74PayN_986NfyCs5QTKifkYlr9f5ulGVFMZr3yVNeNWHPzIkEmpWQ>
-    <xmx:D74Pa2sbK_fcaN_CxNfVvnXUY2DY0p1vMe4zip2WVPvl2Q6W6UV2hem6>
-Feedback-ID: i7ce144cd:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 01:43:22 -0500 (EST)
-Date: Wed, 2 Dec 2026 16:43:18 +1000
-From: Peter Hutterer <peter.hutterer@who-t.net>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Siarhei Vishniakou <svv@google.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
-	Jason Gerecke <jason.gerecke@wacom.com>, Jason Gerecke <killertofu@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, 
-	linux-input@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] Input: add ABS_TWIST event code
-Message-ID: <aw-3US5YGXayXGbj@frog>
-References: <20261126024337.4168845-1-svv@google.com>
- <20261126024337.4168845-2-svv@google.com>
- <awfJCmpYAxF5uUfm@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0izbA9X
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f037bc348dso98724925ad.0
+        for <linux-doc@vger.kernel.org>; Tue, 01 Dec 2026 22:48:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796194095; x=1796798895; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yDx5kH5j9qhEFwfa/gi5n5ctU2q0r8PFjHtH+4Xk8wM=;
+        b=M0izbA9XN2aKlNoxtgOTVIVRUHO8k6hbJPkAulOUG1urEyLdlY2r6opRi1k8MzS/bZ
+         90vzJ+YWCw/LeZvV8Cvvb/xT4iNxRkwXkToEReUhJNXgNUp9uoBI2ugOCP5mag5WrXXB
+         iFvb7zwE0c9ZX+/pHMSfEPyvN6vaUCc1YJ4UBysbnGz1cQnidj0mthhUY4h8cQgYos9v
+         U7xQe2dPOOdNiNDNIQxLeSE+W0bXfuZ8rpkGZPi4EJwJC8KnVAcBBhQr4H28D8JWY+NH
+         8W2j9HF68t9PQNW4TEe3g2/mLg0i91koPNeLGjpLgAxvavuv4QggXEQP/3vgQyJUuXPq
+         rWHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796194095; x=1796798895;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yDx5kH5j9qhEFwfa/gi5n5ctU2q0r8PFjHtH+4Xk8wM=;
+        b=nRHWQzzgDuqHQKoC0tm7PBofgxoqxkx0TDP6ee7hb5ug9sLQpyeFFG+xeG2bhiwKu9
+         I4cPqrVLG35AwPLwXkJMJ47f113659aAexZwbsUhUUVfYFTfPRmsUV4ve1Qeuf68qvdm
+         L87A/6GZ2/QLycj2sphIhinam8Q+lC6sulsU/H+wKi6j4l9Kk3Pxz6J4ExvL+6nNrMTO
+         cLxrsVUnnOKosKRqSvdGrCMJYBl5JtDlF+E8+URdLOisuOM59r/3WhYXJHUeNxgsbo+z
+         DkSsKDkHk3oYDCCtZozACerWazct9oeVZ60KwuBU00VW1x8naZCb2jNRlCwxssFweRJl
+         H17g==
+X-Forwarded-Encrypted: i=1; AL+hErExYBkNJRu5N2vgGzBqZJVLmTTmgla+ABZkBcX3yPGJdGdOXtzrB9+2ZnocY5+sF7eNF7Gv/sU9//I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qI+/hHi/NW6JuUwx4uBej7Hh5MnHwayekZl0FKktdDnUTJPp+
+	/tqyieM+vAgqpV4kQPM+AmSJi8+cwMRQkc9ZIgJ/7egFSY92RyaQ0r+U
+X-Gm-Gg: AZFdTZeMkOYSuzQVumEzOIbf4h1CzliJJEo00cRd0kqEGBIDhlklMlYBIGnCGuV30r1
+	Xlkd6VicksJXFOCVFjRUbwvm3+X+AwWT3zBruTOT2wtxbI+Gjmnbvz/60eGv2NjoCslio2aHusH
+	FW68molkQJauLQrHjCVKPlNfvHhKA8vHlFWH06TkZPwcFsssHB5Mb7/XHJE1S/Dd/yiCFPUneJr
+	3ZjzoyqUmpRgp2pY/5T7RUgVzoZ+3sLCszuJD8r7ZeLMSndc/Rm3zpXRVzKncLOa7uyYVzSMnod
+	XagdsNAo5R5MuFgzbJjk4YvsEjFBpwlWUr1BrjymJQSMzBkW7ni/CVRI023joAX0LC+DbGki2dq
+	RL511f67s/zmgfKHqNnDZ6ungz3O2EFXORKSkqCeSaxxnu0vjCDraQJTz8LtiW/dzFV2tbbxWWC
+	q5+rIYuZkTT9UMROTN8aUCf4Sbt7J0t157GSHkGoRjAbAtnL558T432TcuJhfXAm1QNmtdX6a5v
+	aU8BEKs+OfV44GOi5ukz1Xx3+jxQjnN7zYWhxKEIb4oxcss/gQpPZ3HQuMczj8+f0Sdbe0ZocjK
+	uo5uOzpSpJYzyy6KNdkyQg==
+X-Received: by 2002:a17:902:ec81:b0:2f0:44b2:648a with SMTP id d9443c01a7336-2f161981dcemr59540625ad.42.1796194095373;
+        Tue, 01 Dec 2026 22:48:15 -0800 (PST)
+Received: from rigel ([203.206.255.89])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42a6sm197624585ad.23.2026.12.01.22.48.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:48:14 -0800 (PST)
+Date: Wed, 2 Dec 2026 14:48:01 +0800
+From: Kent Gibson <warthog618@gmail.com>
+To: Eli Gavril <eli.gavril@gmail.com>
+Cc: Dipen Patel <dipenp@nvidia.com>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, timestamp@lists.linux.dev,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-api@vger.kernel.org
+Subject: Re: [PATCH 0/3] hte, gpio: HTE timestamps in CLOCK_REALTIME on
+ NVIDIA Tegra
+Message-ID: <20261202064801.GA25224@rigel>
+References: <20261130142435.1292201-1-eli.gavril@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,140 +106,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awfJCmpYAxF5uUfm@google.com>
+In-Reply-To: <20261130142435.1292201-1-eli.gavril@gmail.com>
 
-On Wed, Nov 25, 2026 at 09:53:31PM -0800, Dmitry Torokhov wrote:
-> On Wed, Nov 25, 2026 at 06:43:35PM -0800, Siarhei Vishniakou wrote:
-> > Some styli can report the rotation along their long ("barrel") axis.
-> > This is typically referred to as "twist".
-> > 
-> > Unlike ABS_MT_ORIENTATION (which describes the 2D alignment of the
-> > contact ellipse on the surface, analogous to stylus azimuth/tilt
-> > projected onto the surface), twist captures the roll of a tool around
-> > its own longitudinal axis independently of tilt or azimuth.
-> > 
-> > In the HID usage pages, twist is already supported as HID_DG_TWIST
-> > (0x000d0041). However, this usage is not reported to userspace via the
-> > evdev interface today, since there is no MSC_SCAN equivalent for axes.
-> > 
-> > Peripheral OEMs get around this today by mapping this axis to other axes
-> > like ABS_Z or ABS_RZ. This is not a valid way to report twist.
-> > 
-> > As a result, userspace programs that would like to support twist must
-> > account for the various ways specific OEMs map this, since there is no
-> > generic axis for this.
-> > 
-> > Unify this behaviour by introducing a new axis, ABS_TWIST (0x1d). This
-> > axis applies to single-pointer devices (such as styli), as opposed to
-> > per-slot multi-touch devices (which would use an ABS_MT_* axis).
-> > 
-> > Document ABS_TWIST in event-codes.rst with its value semantics:
-> > clockwise-increasing when viewed down the tool's major axis toward the
-> > surface, 0 aligned toward the top (-Y, north) of the interaction surface
-> > matching HID_DG_TWIST, supporting either non-negative [0, maximum] or
-> > signed [minimum, maximum] full-revolution ranges, and resolution in
-> > units/radian.
-> > 
-> > Signed-off-by: Siarhei Vishniakou <svv@google.com>
-> > ---
-> > Changes since v1:
-> > - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst
-> >   (Dmitry).
-> > - Expanded event-codes.rst documentation with precise value semantics:
-> >   clockwise-increasing direction viewed down the barrel toward the
-> >   surface, 0 aligned toward the top (-Y, north) of the surface,
-> >   non-negative [0, 360) and signed [-180, 180) ranges, wraparound
-> >   behavior, and distinction from ABS_MT_ORIENTATION (Dmitry).
+On Mon, Nov 30, 2026 at 04:24:32PM +0200, Eli Gavril wrote:
+> HTE supports the NVIDIA Tegra Generic Timestamping Engine (GTE), but
+> only in the GTE's own counter time, not in CLOCK_REALTIME, so it cannot
+> be used as is to timestamp a GNSS PPS. NVIDIA instead uses its
+> out-of-tree nvpps driver [1], which reads the GTE through HTE but
+> reports through its own character device rather than the GPIO API. This
+> series adds CLOCK_REALTIME timestamps to HTE and the GPIO API.
 > 
-> I'd like Peter (CCed) to take a look at this too...
+> Patch 1 adds a CLOCK_REALTIME-correlated time to struct hte_ts_data,
+> patch 2 fills it in the Tegra194 GTE driver, and patch 3 returns it when
+> user space requests HTE and REALTIME together, which is rejected today.
+> If a separate flag is preferred over combining the two, I can change it.
+> 
 
-thanks for the CC
+Using a combination of the two flags seems appropriate.  A separate flag
+would be more confusing.
 
- 
-> >  Documentation/input/event-codes.rst    | 23 +++++++++++++++++++++++
-> >  drivers/hid/hid-debug.c                |  1 +
-> >  include/uapi/linux/input-event-codes.h |  1 +
-> >  3 files changed, 25 insertions(+)
-> > 
-> > diff --git a/Documentation/input/event-codes.rst b/Documentation/input/event-codes.rst
-> > index 77a6c9b3956d..4f03dcacbd55 100644
-> > --- a/Documentation/input/event-codes.rst
-> > +++ b/Documentation/input/event-codes.rst
-> > @@ -247,6 +247,29 @@ A few EV_ABS codes have special meanings:
-> >      An event is emitted only when the selected profile changes,
-> >      indicating the newly selected profile value.
-> >  
-> > +* ABS_TWIST:
-> > +
-> > +  - Used to describe the rotation of a tool (such as a stylus) around its own
-> > +    major (barrel) axis. Unlike ABS_MT_ORIENTATION (which describes the 2D
-> > +    orientation of a contact ellipse on the surface), ABS_TWIST reports the
-> > +    tool's roll around its longitudinal axis independently of tilt or azimuth.
-> > +  - Values increase for clockwise rotation and decrease for counter-clockwise
-> > +    rotation when viewed looking down the tool's major axis toward the
-> > +    interaction surface (e.g., from the eraser end of a stylus toward the tip).
-> > +  - A value of 0 corresponds to the tool's neutral reference orientation (e.g.,
-> > +    its primary barrel button or flat edge) facing toward the top (-Y, north)
-> > +    of the interaction surface.
-> > +  - The range reported in struct input_absinfo may be either non-negative or
-> > +    signed. A non-negative range ([0, maximum]) covers [0, 360) degrees.
-> > +    A signed range ([minimum, maximum]) is centered at 0 and covers
-> > +    [-180, 180) degrees.
-> > +  - Unless the hardware only supports a restricted angular range, the
-> > +    [minimum, maximum] range spans one full revolution and wraps between
-> > +    maximum and minimum.
-> > +  - If the resolution is non-zero, the twist data is in units/radian. If the
-> > +    resolution is zero, userspace may assume the full [minimum, maximum] range
-> > +    represents one full revolution.
+A couple of nits:
 
-from what I remember about the tilt axes on some tablet devices they are
-happy reporting i8 ranges (-128/127 and -90/90 are popular iirc) without
-units and we have to quirk them for each device. What we ended up doing
-is quirking them to the available degrees, so -64/64 is a 0-centered
-range of 64 degrees. 
+I would prefer if the HTE consumer (gpiolib-cdev here) could confirm that
+the HTE provider supports realtime so a request would return EOPNOTSUPP
+if not, rather than using time 0 in edge events for that purpose.
 
-I'm suspicious that something like this will happen for twist as well,
-though I don't really have any good idea how to fix it - we *probably*
-end up putting heuristics in userspace for the full i8 range to be 360
-degrees and anything else being degrees off center? Time will tell, I
-don't have enough hardware to confirm how often this will occur, and
-maybe this isn't as much of an issue for rotation as it is for tilt.
+Similarly, it would be preferable for the HTE provider to only populate
+realtime_ns when requested by the consumer, so as not to waste time for
+consumers that do not require it.
 
-Either way, not sure we can do much about this. This patch is
-Acked-by: Peter Hutterer <peter.hutterer@who-t.net>
+Both of those could be achieved by adding a capability request mechanism
+to the HTE API.
 
 Cheers,
-  Peter
-
-
-> > +
-> >  * ABS_MT_<name>:
-> >  
-> >    - Used to describe multitouch input events. Please see
-> > diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-> > index f44e6e708404..2e9ff8a3b2cf 100644
-> > --- a/drivers/hid/hid-debug.c
-> > +++ b/drivers/hid/hid-debug.c
-> > @@ -3518,6 +3518,7 @@ static const char *absolutes[ABS_CNT] = {
-> >  	[ABS_HAT3Y] = "Hat 3Y",		[ABS_PRESSURE] = "Pressure",
-> >  	[ABS_DISTANCE] = "Distance",	[ABS_TILT_X] = "XTilt",
-> >  	[ABS_TILT_Y] = "YTilt",		[ABS_TOOL_WIDTH] = "ToolWidth",
-> > +	[ABS_TWIST] = "Twist",
-> >  	[ABS_VOLUME] = "Volume",	[ABS_PROFILE] = "Profile",
-> >  	[ABS_SND_PROFILE] = "SoundProfile",
-> >  	[ABS_MISC] = "Misc",
-> > diff --git a/include/uapi/linux/input-event-codes.h b/include/uapi/linux/input-event-codes.h
-> > index 4217950e5d16..d4ed115fdeca 100644
-> > --- a/include/uapi/linux/input-event-codes.h
-> > +++ b/include/uapi/linux/input-event-codes.h
-> > @@ -892,6 +892,7 @@
-> >  #define ABS_TILT_X		0x1a
-> >  #define ABS_TILT_Y		0x1b
-> >  #define ABS_TOOL_WIDTH		0x1c
-> > +#define ABS_TWIST		0x1d
-> >  
-> >  #define ABS_VOLUME		0x20
-> >  #define ABS_PROFILE		0x21
-> 
-> -- 
-> Dmitry
+Kent.
