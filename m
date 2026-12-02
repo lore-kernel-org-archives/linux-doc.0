@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183418;
-	b=iZZzD/FCP2rHrSX6WeTX6DOSIog5RH4W9VCesEDWqPzpm97iQ+E1hjg8h7xrUZdbCmoz
-	 rlAxPrc9wtA9pkLAVsk+rolPpXiZLuEnqr1Ct9v1VcVvzyMLi2NIjqu6dnb8nhi4ipL/H
-	 k+g5el4LA4xZh6Q1vsmyUPbOugGPW1uD4J46PVehsw3HZqdeRnGLs2t2Hib7DpUrQAqWV
-	 6PCio2BFeFZ4EEuZyXOqpsYTQoP9GvLeBeRWFHAyVFj0jWUTWmgUt38QKiBRDQIAlvtPs
-	 rV6Yu2iZ4rxuvFN9LpiA6SnM426sqEjgVo4r3247g/QW/raZd8FSHFLTroCI1k0Tobw==
+	t=1796183420;
+	b=AEk9AT4KpxokmCdYd0VnLdA+fDojUtftOxexZDHuooz+IUMhcDgzTXezuCkqiGHvA/ux
+	 Ng7UFa9qz1NrZQ3CWDnqO9dxNlF31VYaMhzZf7aklQWWf7M76wSk3BsH/zcyqCZHiKXaj
+	 E6XMIkk1Dguns1Jz8VPSO0UQNL0A1X/EF5M+Cjb5odMLYPpTNY3FkWH82tiv0+RaVOmqC
+	 ZtmNg9PpZKbX36j83QsA8SnIdkGU5fVuXg6olinrFrs+XL6WWw3V/xvW/mHMp+SWBbDMM
+	 AasP7Us97CdS7M5rgSsqtJIcGTz6wLNUY9VT8ylKWrJDqIEbCAUI8a9OpSgPnmCBXLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183418;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=;
-	b=IEcjN9kmvdTnVR46CfN0mHxhmNbob2PNXgHBr+L/BAMfS5sebei4dVYhWppNWnMBE3wW
-	 95QSaCM/3oaDyodKejn5A3DR+P/GDZXyhQAC31MFP5I5/czU+vqdqMhpNfYbd+EljPpYx
-	 XQ+sse72GjsId7xog0IMuVaBBGDA6PnAyMz8+D3us9hfpsd4eRyRqI2N006m9tQGay2bb
-	 7N5goTcDg8mTlkIhMExmuTp2iQ8eZLmZJmllXeLRJC/5YphpOKFejVSJ9H4aioZt+aKzp
-	 cWs/gFYEF1x38U+qcWBTZWikVhLT416g0OTH2QlPqInm1ZH6GCNN9imfu2443FSjE1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183420;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TVLJm6dlQiTmgjWSpD/sBSdrb7VAxNeufhADWvEbWlE=;
+	b=uslwluVZK/JKhFUNQ/EfQZyFhn42bERmkXT6Sz/sojrHLwKaV8HAp4/mqY7fPs6o/jwe
+	 GWKgPYBHBiZVD115cadK57leQhFvfhn75Kp2ecQ1jakRrmBQBLNnW0i8Gmz+QWuWHNTZq
+	 pElZNJ7Scrsds4GOlqhCQpDdCf4K88KVe1ca4cDiiCDRvb2r2ddBhBNvewLOshZde/8ul
+	 WL5h9FoB47fMK7aj7Ub3y+84tP/t957NEh2o96l/7LfMsfXoP7FVUcHcvrIGqEneUjkmY
+	 ZK0cHzxhEyZqxlM/0oN8n0laR7hrnPv+q7+T0BCS8k9CcZry016QpkEPAz9sFd3b8hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOsDFjmF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E049606A31A;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOsDFjmF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304141F00893;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183418;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XOsDFjmFOawHRDCl52hsFa8yX2/oe62t1OqwzbuxllrP0Ksb8KFxFxnxXFBCJ3seH
-	 OpT886Bt+Af9vclpY0acqdOrJpxL/zXTMIRaaJb0SChGdw9hKBMtymEnfCpe11/CR3
-	 xZ/4e+x+sEdT2Ha/xMfaVxBGbWBDsgzAaIF4DEz/9DU3EtLGVclo+hnFe41bQazug/
-	 /a0HSpnYoMlTaMoc5EHqUYUprWXAK3g/4QzSnHZaNkBR/bMDCIYussl5E9Vq0cHvg4
-	 j1hJJMm/qrrmPJsQevp9HhfaaksU/7lclrEz5jZdc6bH5WIxsygWJEIdhtSXbJZGsK
-	 MyN0bMk7qdtzw==
-Date: Tue, 1 Dec 2026 19:50:17 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DBCA606A33B;
+	Wed,  2 Dec 2026 03:50:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBCA606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 7D4C1C8E1D; Wed,  2 Dec 2026 12:50:18 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	=?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 16/33] KVM: arm64: Set up MDCR_EL2 to handle a
- Partitioned PMU
-Message-ID: <aw-VeT2KvcuBsjHG@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-17-coltonlewis@google.com>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v9 1/6] net: account for ingress-resolved virtio net
+ hdr state
+Date: Wed, 02 Dec 2026 13:00:00 +0900
+Message-ID: <20261202.rfcv9.41657.1.zakinko@snowrabbit.org>
+In-Reply-To: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
+References: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,186 +69,196 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-17-coltonlewis@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 19, 2026 at 06:51:58PM +0000, Colton Lewis wrote:
-> Configure MDCR_EL2 for a Partitioned PMU in kvm_arm_setup_mdcr_el2():
-> set HPME, HPMD, and HCCD (plus HLP on FEAT_PMUv3p5 so host counters
-> retain 64-bit overflow width), program HPMN to the guest's general
-> purpose counter count, and clear coarse-grained TPM and TPMCR traps when
-> FEAT_FGT is available. Protect MDCR_EL2 updates with local_daif_save()
-> so GICv3 pseudo-NMI PMU handlers toggling MDCR_EL2.HPME cannot race with
-> kvm_arm_setup_mdcr_el2().
-> 
-> Update kvm_nested_setup_mdcr_el2() for the two nested execution contexts:
-> - Nested guest context (is_nested_ctxt(vcpu), L2 at vEL1/vEL0):
->   NV_MDCR_GUEST_INCLUDE already propagates L1's virtual TPM and TPMCR.
->   When L1 sub-partitions its counters (vHPMN < nr_pmu_counters, so
->   kvm_pmu_hyp_counter_mask(vcpu) is non-zero), physical MDCR_EL2.HPMN
->   still equals nr_pmu_counters, so hardware alone cannot stop L2 from
->   accessing L1's hypervisor counters (vHPMN..nr_pmu_counters-1) or
->   reading nr_pmu_counters from PMCR_EL0.N. Force TPM and TPMCR so L0
->   emulates 0..vHPMN-1 locally and forwards hypervisor counter traps to
->   L1.
-> - Nested hypervisor context (else branch, L1): under VHE, both L1 vEL2
->   (physical EL1) and VHE host EL0 (physical EL0) run in this context
->   without exiting to L0 across ERET and SVC. When L1's PMUSERENR_EL0 is
->   0, hardware traps EL0 PMU accesses directly to L1 vEL2, allowing TPM
->   and TPMCR to stay clear for untrapped L1 vEL2 access. When L1 enables
->   EL0 access in PMUSERENR_EL0, propagate L1's virtual TPM/TPMCR (and set
->   TPM/TPMCR if L1 sub-partitions counters) so VHE host EL0 cannot bypass
->   L1's traps or vHPMN boundary.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/debug.c  | 41 +++++++++++++++++++++++++++++++++++++++--
->  arch/arm64/kvm/nested.c | 35 ++++++++++++++++++++++++-----------
->  2 files changed, 63 insertions(+), 13 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
-> index 89c9fb0cfeee2..a1cb4c076bdb4 100644
-> --- a/arch/arm64/kvm/debug.c
-> +++ b/arch/arm64/kvm/debug.c
-> @@ -11,6 +11,7 @@
->  #include <linux/hw_breakpoint.h>
->  
->  #include <asm/arm_pmuv3.h>
-> +#include <asm/daifflags.h>
->  #include <asm/debug-monitors.h>
->  #include <asm/kvm_asm.h>
->  #include <asm/kvm_arm.h>
-> @@ -37,9 +38,10 @@ static int cpu_has_spe(u64 dfr0)
->   */
->  static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  {
-> +	unsigned long daif;
->  	u64 mdcr;
->  
-> -	preempt_disable();
-> +	daif = local_daif_save();
->  
->  	/*
->  	 * This also clears MDCR_EL2_E2PB_MASK and MDCR_EL2_E2TB_MASK
-> @@ -53,6 +55,41 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  		 MDCR_EL2_TDRA |
->  		 MDCR_EL2_TDOSA);
->  
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u8 nr_host_cntr = *host_data_ptr(nr_event_counters);
-> +		u8 nr_guest_cntr = vcpu->kvm->arch.nr_pmu_counters;
-> +
-> +		if (cpumask_test_cpu(smp_processor_id(),
-> +				     vcpu->kvm->arch.supported_cpus) &&
-> +		    nr_guest_cntr < nr_host_cntr &&
-> +		    (cpus_have_final_cap(ARM64_HAS_HPMN0) || nr_guest_cntr > 0)) {
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-nr_pmu_counters <= *host_data_ptr(nr_event_counters) should be a
-precondition of running on a supported CPU... IOW, the number of guest
-counters must already be supported by the selected PMU implementation.
+A later patch will add ingress resolution of uncommon virtio net
+hdr checksum metadata (software checksum completion at ingress) which
+adds performance overhead to the packet processing.
 
-> +			u64 hpmn = FIELD_GET(MDCR_EL2_HPMN, read_sysreg(mdcr_el2));
-> +			bool hpme;
-> +
-> +			if (hpmn < nr_host_cntr)
-> +				hpme = !!(read_sysreg(mdcr_el2) & MDCR_EL2_HPME);
-> +			else
-> +				hpme = !!(read_sysreg(pmcr_el0) & ARMV8_PMU_PMCR_E);
+We should make it visible, so a hypothetical workload relying on
+uncommon metadata can be distinguished from none at all. This way issues
+in the parsing will be reported and not quietly pay the host-CPU
+checksum overhead instead of offload.
 
-This bit is extremely confusing. MDCR_EL2.HPME needs to always follow
-the host enable/disable of the PMU. We already have the PMU driver
-publish information into KVM for percpu state, this might be another
-example of where that makes sense.
+Flip every call to virtio_net_hdr_to_skb to test for negative errno
+only.  The um vector raw transport even ignored the return value
+altogether: rejected packets went on into the stack with their
+metadata unvalidated, so check it there as well.
 
-It shouldn't ever be the case that on vcpu_load() the canonical bit for
-the host PMU is MDCR_EL2.HPME.
+Have tun count these events per device as rx_csum_sw, exposed via
+ethtool -S.
 
-> +			mdcr |= (MDCR_EL2_HPMD | MDCR_EL2_HCCD);
-> +			if (is_pmuv3p5(read_pmuver()))
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on the has_eth argument of virtio_net_hdr_tnl_to_skb()]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_transports.c |  4 ++-
+ drivers/net/tap.c                   |  4 +--
+ drivers/net/tun.c                   | 44 ++++++++++++++++++++++++++---
+ drivers/net/virtio_net.c            |  2 +-
+ net/packet/af_packet.c              |  4 +--
+ 5 files changed, 48 insertions(+), 10 deletions(-)
 
-read_pmuver() reads the ID register for every invocation which will be a
-trap to the L0 hypervisor every time under nested. If you need this sort
-of percpu state, set it up in kvm_init_host_debug_data().
+diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
+index e1fb2a76fdff..8b7548458663 100644
+--- a/arch/um/drivers/vector_transports.c
++++ b/arch/um/drivers/vector_transports.c
+@@ -210,7 +210,9 @@ static int raw_verify_header(
+ 		return 1;
+ 
+ 	skb_set_network_header(skb, ETH_HLEN);
+-	virtio_net_hdr_to_skb(skb, vheader, virtio_legacy_is_little_endian());
++	if (virtio_net_hdr_to_skb(skb, vheader,
++			virtio_legacy_is_little_endian()) < 0)
++		return -1;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 2f19fb07bb2d..101994870bac 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -650,7 +650,7 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, &vnet_hdr);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			drop_reason = SKB_DROP_REASON_DEV_HDR;
+ 			goto err_kfree;
+@@ -1090,7 +1090,7 @@ static int tap_get_user_xdp(struct tap_queue *q, struct xdp_buff *xdp)
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, gso);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			goto err_kfree;
+ 		}
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..19647fa97775 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -211,6 +211,7 @@ struct tun_struct {
+ 	u32 flow_count;
+ 	u32 rx_batched;
+ 	atomic_long_t rx_frame_errors;
++	atomic64_t rx_csum_sw;
+ 	struct bpf_prog __rcu *xdp_prog;
+ 	struct tun_prog __rcu *steering_prog;
+ 	struct tun_prog __rcu *filter_prog;
+@@ -1969,11 +1970,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		break;
+ 	}
+ 
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
+-				    (tun->flags & TUN_TYPE_MASK) == IFF_TAP)) {
++	err = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
++				      (tun->flags & TUN_TYPE_MASK) == IFF_TAP);
++	if (err < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		err = -EINVAL;
+ 		goto free_skb;
++	} else if (err > 0) {
++		atomic64_inc(&tun->rx_csum_sw);
++		err = 0;
+ 	}
+ 
+ 	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP)
+@@ -2663,12 +2668,15 @@ build:
+ 	/* Frames always start with an Ethernet header here, as the
+ 	 * eth_type_trans() call below expects.
+ 	 */
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr,
+-				    true)) {
++	ret = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr, true);
++	if (ret < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		kfree_skb(skb);
+ 		ret = -EINVAL;
+ 		goto out;
++	} else if (ret > 0) {
++		atomic64_inc(&tun->rx_csum_sw);
++		ret = 0;
+ 	}
+ 
+ 	skb->protocol = eth_type_trans(skb, tun->dev);
+@@ -3821,7 +3829,35 @@ static void tun_get_channels(struct net_device *dev,
+ 	channels->max_combined = tun->flags & IFF_MULTI_QUEUE ? MAX_TAP_QUEUES : 1;
+ }
+ 
++#define TUN_STATS_LEN	1
++static const char tun_ethtool_strings[TUN_STATS_LEN][ETH_GSTRING_LEN] = {
++	"rx_csum_sw",
++};
++
++static int tun_get_sset_count(struct net_device *dev, int sset)
++{
++	return sset == ETH_SS_STATS ? TUN_STATS_LEN : -EOPNOTSUPP;
++}
++
++static void tun_get_strings(struct net_device *dev, u32 stringset, u8 *data)
++{
++	if (stringset == ETH_SS_STATS)
++		memcpy(data, tun_ethtool_strings,
++		       sizeof(tun_ethtool_strings));
++}
++
++static void tun_get_ethtool_stats(struct net_device *dev,
++				  struct ethtool_stats *stats, u64 *data)
++{
++	struct tun_struct *tun = netdev_priv(dev);
++
++	data[0] = atomic64_read(&tun->rx_csum_sw);
++}
++
+ static const struct ethtool_ops tun_ethtool_ops = {
++	.get_sset_count		= tun_get_sset_count,
++	.get_strings		= tun_get_strings,
++	.get_ethtool_stats	= tun_get_ethtool_stats,
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_RX_MAX_FRAMES,
+ 	.get_drvinfo	= tun_get_drvinfo,
+ 	.get_msglevel	= tun_get_msglevel,
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..fb9359ef48ab 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -2548,7 +2548,7 @@ static void virtnet_receive_done(struct virtnet_info *vi, struct receive_queue *
+ 	skb_set_network_header(skb, ETH_HLEN);
+ 	if (virtio_net_hdr_tnl_to_skb(skb, &hdr->tnl_hdr, true, vi->rx_tnl,
+ 				      vi->rx_tnl_csum,
+-				      virtio_is_little_endian(vi->vdev))) {
++				      virtio_is_little_endian(vi->vdev)) < 0) {
+ 		net_warn_ratelimited("%s: bad gso: type: %x, size: %u, flags %x tunnel %d tnl csum %d\n",
+ 				     dev->name, hdr->hdr.gso_type,
+ 				     hdr->hdr.gso_size, hdr->hdr.flags,
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index e0ebd0627509..930e85e4bf73 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2941,7 +2941,7 @@ tpacket_error:
+ 		}
+ 
+ 		if (has_vnet_hdr) {
+-			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le())) {
++			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
+ 				tp_len = -EINVAL;
+ 				goto tpacket_error;
+ 			}
+@@ -3164,7 +3164,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 	if (vnet_hdr_sz) {
+ 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
+-		if (err)
++		if (err < 0)
+ 			goto out_free;
+ 		len += vnet_hdr_sz;
+ 	}
+-- 
+2.54.0 (Apple Git-157)
 
-> +				mdcr |= MDCR_EL2_HLP;
-> +			if (hpme)
-> +				mdcr |= MDCR_EL2_HPME;
-> +
-> +			/*
-> +			 * Take out the coarse grain traps if we are using
-> +			 * fine grain traps and enforce counter access with
-> +			 * HPMN.
-> +			 */
-> +			mdcr &= ~MDCR_EL2_HPMN;
-> +			mdcr |= FIELD_PREP(MDCR_EL2_HPMN, nr_guest_cntr);
-> +
-> +			if (cpus_have_final_cap(ARM64_HAS_FGT))
-> +				mdcr &= ~(MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +		}
-> +	}
-> +
->  	/* Is the VM being debugged by userspace? */
->  	if (vcpu->guest_debug)
->  		/* Route all software debug exceptions to EL2 */
-> @@ -73,7 +110,7 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  	if (has_vhe())
->  		write_sysreg(mdcr, mdcr_el2);
->  
-> -	preempt_enable();
-> +	local_daif_restore(daif);
->  }
->  
->  void kvm_init_host_debug_data(void)
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index b80d90ede9004..06a535c54b708 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2241,16 +2241,29 @@ void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr)
->  {
->  	u64 guest_mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
->  
-> -	if (is_nested_ctxt(vcpu))
-> +	if (is_nested_ctxt(vcpu)) {
->  		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
-> -	/*
-> -	 * In yet another example where FEAT_NV2 is fscking broken, accesses
-> -	 * to MDSCR_EL1 are redirected to the VNCR despite having an effect
-> -	 * at EL2. Use a big hammer to apply sanity.
-> -	 *
-> -	 * Unless of course we have FEAT_FGT, in which case we can precisely
-> -	 * trap MDSCR_EL1.
-> -	 */
-> -	else if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> -		*mdcr |= MDCR_EL2_TDA;
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    kvm_pmu_hyp_counter_mask(vcpu))
-> +			*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-This could use a comment, because there's a rather load bearing detail
-here: you're emulating the effects of HPMN because the architecture
-doesn't nest.
-
-> +	} else {
-> +		/*
-> +		 * In yet another example where FEAT_NV2 is fscking broken,
-> +		 * accesses to MDSCR_EL1 are redirected to the VNCR despite
-> +		 * having an effect at EL2. Use a big hammer to apply sanity.
-> +		 *
-> +		 * Unless of course we have FEAT_FGT, in which case we can
-> +		 * precisely trap MDSCR_EL1.
-> +		 */
-> +		if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> +			*mdcr |= MDCR_EL2_TDA;
-> +
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    (__vcpu_sys_reg(vcpu, PMUSERENR_EL0) &
-> +		     ARMV8_PMU_USERENR_MASK)) {
-> +			*mdcr |= guest_mdcr & (MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +			if (kvm_pmu_hyp_counter_mask(vcpu))
-> +				*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-Why do we need to do this in a hyp context?
-
-Thanks,
-Oliver
