@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.127
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226549;
-	b=oA6HiG7WmtPvA3BBlj6uYAsON8LzRvaA7//vrSeNg+wNufSSQDPIHajcx0hakyr2KnY5
-	 4h+/k02bV0DFPkYGCVHNESmzZYQBrSoGSOs4QFIHHUZns1xwspGGAdjcRgYPytYgzk5c1
-	 EFvSqZXVgJ+GIDCnmbmVU8/UV636ZPQlZ5x2kYmjbkS8j8M0DaDePlRkeEDXXQHyihU/Y
-	 HwUxVCfAIgPfIYUq9IE5QBsVRW5sINebnRBffeBQUHy/pAxV1n93GPYBp2Vl+zzpu5a+9
-	 fJI6Sa89uzHHxcneZTsX/Xs33P161YlT0w8rm3sPbTGakX9GjWlv2ijniMCVQfUgEbg==
+	t=1796226598;
+	b=KMEBjkPw/vdVMmfupcMIvooK4FdvYsuTszOil8fp9ea/GSBAMQb0pvZFTCXJ1CDkAqc8
+	 CP7Yl3lB0Yw3Cjz9NTDyveLfdcIud8FOxI5bKVz58vqUvWrCTRQpfdaIrbs1lhdY/4G7k
+	 SdNDZeO/JcOLR4WonuZ8h+H+9TJiUd/RQwUnm702hCt0chQLBCKm8vL1kIw9NT51zSBGR
+	 l003+kHPj3ZzAeZHcqTAFzNEBKedpBGZsJ7iFuIaL78HlPs2JDaHU1m83idK9aj2+p0gP
+	 uzwf6oecdNgT2vBpwkJxhv29/cgFV0HF9iVRFgUcdrWAVimpUy7XrRUvveEphwimWEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-	b=KJhdKoFePoiYvkA/DRus1bsnS3rVTgR+qz5xRB18bcO/gpY9dIyBZ3WbGYgUsDXwmpxp
-	 +To88FuXJUEZKUdRDzAyr8zNKm+Y5fdKcsiPlffTig5+xHpEB23blKEAQXu/cdtdaIknN
-	 hzirvETHlYL2/6Yr+GphVG07e4EfY761Ub84ZUzE2ztrMYqf7+P+CLAP36IKjtgLuDXQc
-	 eNGk+6XpXU81UJRreWnuSWBjfjf+QO1h4wDzmd2nzQd+opztrGOyqrSbELxP1vsG9tjn6
-	 91m4Q1rEwAIWdogxjmQfGzBhu85kkn8GBZpsnJGgEIhvS/tnwQrV3GLX08D0otYb5Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226598;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MMpPrkKzOAj0+U8HQGPGH8TFXl8Kn3H/I0ZCELlgegg=;
+	b=ekpcVuWZM1f67xsXgWlQbtoD2kyLSKfq8CmoMHpEjjt6jJN3F3rIRo5SopExujKjcnHa
+	 4UNvhB/g2tMZLbEUZkWfLGY+PPD8F9STANQ41j9ElNnBl3EAshXshEzfDmrv0uimzAdOM
+	 tT7FQvsJTGAY05LAAI6Wb1tvt7er4IecdyKfxx9fmIR7O/1bQemR2zWbtjrsYL8U5zc/M
+	 ZfEmnI06sBauX309zPBJI1LPRhRw2zQg+7DEBs0ldUXa/pF2eVgySXoDqM577Y5eFOBQw
+	 JcI6Q44pSGtJq28M27TmmjVmv2ThgC3uD4IUGhM5orYTTtmm/W14UDK7bt9bQkpbljQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPgnrQem;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Agyy9cjN;
+	arc=none smtp.remote-ip=91.218.175.127
+Received: from mta0.migadu.com (out-127.mta0.migadu.com [91.218.175.127])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9412F606A323
-	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 15:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9412F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85FD606A327
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 15:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C85FD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fPgnrQem
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so10145279f8f.0
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 07:49:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796226547; x=1796831347; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-        b=fPgnrQemS+2MbRsWb5FT7sE5HZjoTrbK0f1UeqPqUbD/tOcwWVEdmh/iMAr0GYzUlO
-         XlLsTCFUJEqgH5fGsjz4iOYhPjblTGLjPj72oMfuPw/O2f/117D3cip44g0gtVRPZmkK
-         Fe6DiyAHAC2KedvnMeP66Jp0+c7L5c7RbMCuY89LWqsj+hobD+EZixY9x9ZoXcfAQt56
-         QqIjyj0j4wEp9dmnGzLHT5SVJXRxXpZHadVe1Vvi3ycw+/VrlMLJsDHH/AAz4TWfpmDz
-         yOaYKn16vy5RXMiW5defHiTz52D14gMJmGXidgaBdI+6HUsUC02V2ugfH43fx62X1UiP
-         oxEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226547; x=1796831347;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lQlv7s7MQZyUZyhC7qochRPM3hW5uEIxO4smyUjfENM=;
-        b=Ksdy2TMVP3YMy97wNRXODi3ogwmJXIDZPgEWMV9ZO9PUfLPTrHZ0HG/vXfLJzLSVK/
-         4LwOjj8hckn00Mz+krgX+iUaYcjj09tGbE8BPBA9/9dB5WOYJLKxAzsAaKvbC3nqJBue
-         513DS1rL/Md/RYUaIZE2KrwbjDYDTJGHqSbiaWSsq2YpzxlZO8GsL1NFans1b7Ivwf9h
-         5VZEsrLZxwC9boiQv6jbacEhsVMzYbR79i+JNYKwcmY38528iffLbzknkaAmYmO+So4Y
-         4StkGLPNjqwExvMMD3O89GMrpL1rhFBDP2eC4nq5qrszsVQUX8p2S3bLR/y0k2QDVkyD
-         R1Iw==
-X-Forwarded-Encrypted: i=1; AL+hErF1JH5QUZT1bu76k+9Fy4rWCN7DRA0aFhRxR2MHyZEi+RAPm27pfcN499diBEG/MXbpWAHs2Vgci84=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+o0Bj6OjEhd3416SShdBPmcd5DVgmOB2DU1DCGjqRRlIY2hxS
-	YOKFYFp1irV67gcY0TO56pxyqJe8+zAyn1FtG9LfGLKEego0haYykZIu
-X-Gm-Gg: AZFdTZfpFYTLFVGJqFhK4QnBQ4WenJIVWAvvaobRPMK5SyiX9XfCC0UP32OTvvzTg9h
-	tQNskmG7B5ZMXEq+wgq3M5mvAQzY+CzO4l8qSLK1MGnz1sJlmNxZ+6OttKb5H98kOAnW+FNr+d5
-	lIsVjxqnLnQhP/4EHZdu5stVcoc+C2Ch9z2BZiLEMySSIk3Dm9WzJqMOqyHYWZt5kEfixE4YKtG
-	RHecPeQfBzvjUkkpjDsIxsM5PTyBgXOK/8gd7niymukhJiXdX/5eg/osr3XYXXsJmwkbOuc+ZCV
-	3Nda0gFG5ETOKlxgjpipYxH5UMYEch6EfZElvvtsSmLOEg+4qZgn3j2fGq7uBEYwovmSu8Ern2/
-	p4dwM04+Y+wBGXNbM0oKR+K/LW5BrA46SsaYhfBJRQu++m3+NuVRja5f1SIpm5A4dhbxsO5hdqV
-	GfuJ6YC4aOp155utFyG7Vpnx47K3Cl1IpXHz1ngqWmcnbEnZqGs2zOcypdl5OwrThu67wh/I9pG
-	sLNOolQLfhi8xiFMByn0Dn5CN8TDtmLH5l2/torK5INbAoWfO7RkNJ3GfD8vnQVcgaMUNf1P/4D
-	4N8esdTQktZ3hENuHGzp5G0QOGcLKhUa1qTqsayF/TlNURnDs49x3wA=
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr37205834f8f.43.1796226546591;
-        Wed, 02 Dec 2026 07:49:06 -0800 (PST)
-Received: from localhost.localdomain ([102.105.99.22])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm65369373f8f.19.2026.12.02.07.49.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:49:06 -0800 (PST)
-From: mohamedalibouhaouala@gmail.com
-To: willy@infradead.org,
-	jack@suse.cz,
-	corbet@lwn.net
-Cc: skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
-Subject: [PATCH v3 1/1] docs: filesystems: update filesystem type, superblock and inode documentation
-Date: Wed,  2 Dec 2026 16:48:40 +0100
-Message-ID: <20261202154840.26554-2-mohamedalibouhaouala@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202154840.26554-1-mohamedalibouhaouala@gmail.com>
-References: <20261124223841.45091-1-mohamedalibouhaouala@gmail.com>
- <20261202154840.26554-1-mohamedalibouhaouala@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Agyy9cjN
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9cfcgdnS2M2Aj5w2hU4HZQEFja1JcKc4dj/H21HAh0E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796226596; v=1; x=1796831396;
+ b=Agyy9cjNS4pIcjjp1Bji6KqFOeWnXFhiEcAUw1FYc5kK/1N2VwuY2T0+dZp6sIjYTXTM4ziT
+ s0U2rGm7O1zBTL8NNTPeQU/GRf5uzRZA+qgMGl6Rt/g9oQTmPLHZ4qyCfq2MNLCEdc+tdS5iIzq
+ itfKg5YdxfqvD5lLZNihKsT8=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a8385b3bed4cde6f;
+	Wed, 02 Dec 2026 15:49:55 +0000
+X-Mizu-Trace-ID: a8385b3bed4cde6f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c5fead8a-e3e2-439b-97c2-eac7e2a041f6@linux.dev>
+Date: Wed, 2 Dec 2026 16:40:26 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,374 +58,92 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/2] soundwire: multi-direction stream API
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+ <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
+ <1dbe1208-dd21-42be-a005-f2cf4744e12f@oss.qualcomm.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <1dbe1208-dd21-42be-a005-f2cf4744e12f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
 
-Update the VFS documentation to reflect changes in
-file_system_type, super_operations, inode_operations structs.
 
-Refresh the documented structure members and callback signatures
-for super_operations and inode_operations, including missing
-members from documented structs such as sync_inode_metadata(),
-remove_bdev(), shutdown(), report_error(), and fiemap().
-
-Clarify inode allocation and destruction semantics, RCU requirements,
-inode eviction behavior, filesystem freezing, and block device
-removal handling.
-
-Also fix outdated terminology, callback descriptions, and
-documentation references.
-
-Signed-off-by: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
----
- Documentation/filesystems/vfs.rst | 181 +++++++++++++++++++++---------
- 1 file changed, 130 insertions(+), 51 deletions(-)
-
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 1824462a4371..b44fefa2d826 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -129,6 +129,8 @@ members are defined:
- 		struct lock_class_key i_mutex_key;
- 		struct lock_class_key invalidate_lock_key;
- 		struct lock_class_key i_mutex_dir_key;
-+
-+		struct lock_class_key d_lookup_key;
- 	};
- 
- ``name``
-@@ -156,14 +158,15 @@ members are defined:
- 	for internal VFS use: you should initialize this to THIS_MODULE
- 	in most cases.
- 
--``next``
--	for internal VFS use: you should initialize this to NULL
-+``list``
-+	for internal VFS use: this should be zero-initialized,
-+	with ``next`` and ``pprev`` set to NULL.
- 
- ``fs_supers``
- 	for internal VFS use: hlist of filesystem instances (superblocks)
- 
-   s_lock_key, s_umount_key, s_vfs_rename_key, s_writers_key,
--  i_lock_key, i_mutex_key, invalidate_lock_key, i_mutex_dir_key: lockdep-specific
-+  i_lock_key, i_mutex_key, invalidate_lock_key, i_mutex_dir_key, d_lookup_key: lockdep-specific
- 
- The Superblock Object
- =====================
-@@ -186,15 +189,16 @@ filesystem.  The following members are defined:
- 
- 		void (*dirty_inode) (struct inode *, int flags);
- 		int (*write_inode) (struct inode *, struct writeback_control *wbc);
-+		int (*sync_inode_metadata)(struct inode *inode, struct writeback_control *wbc);
- 		int (*drop_inode) (struct inode *);
- 		void (*evict_inode) (struct inode *);
- 		void (*put_super) (struct super_block *);
- 		int (*sync_fs)(struct super_block *sb, int wait);
--		int (*freeze_super) (struct super_block *sb,
--					enum freeze_holder who);
-+		int (*freeze_super)(struct super_block *sb, enum freeze_holder who,
-+			    const void *owner);
- 		int (*freeze_fs) (struct super_block *);
--		int (*thaw_super) (struct super_block *sb,
--					enum freeze_wholder who);
-+		int (*thaw_super)(struct super_block *sb, enum freeze_holder who,
-+			const void *owner);
- 		int (*unfreeze_fs) (struct super_block *);
- 		int (*statfs) (struct dentry *, struct kstatfs *);
- 		void (*umount_begin) (struct super_block *);
-@@ -206,12 +210,15 @@ filesystem.  The following members are defined:
- 
- 		ssize_t (*quota_read)(struct super_block *, int, char *, size_t, loff_t);
- 		ssize_t (*quota_write)(struct super_block *, int, const char *, size_t, loff_t);
--		struct dquot **(*get_dquots)(struct inode *);
-+		struct dquot __rcu **(*get_dquots)(struct inode *);
- 
- 		long (*nr_cached_objects)(struct super_block *,
- 					struct shrink_control *);
- 		long (*free_cached_objects)(struct super_block *,
- 					struct shrink_control *);
-+		int (*remove_bdev)(struct super_block *, struct block_device *);
-+		void (*shutdown)(struct super_block *);
-+		void (*report_error)(const struct fserror_event *);
- 	};
- 
- All methods are called without any locks being held, unless otherwise
-@@ -219,23 +226,46 @@ noted.  This means that most methods can block safely.  All methods are
- only called from a process context (i.e. not from an interrupt handler
- or bottom half).
- 
-+Exceptions:
-+
-+* ``->free_inode`` is called from an RCU callback and must not block.
-+* ``->drop_inode`` is called with ``inode->i_lock`` held and must not block.
-+
- ``alloc_inode``
- 	this method is called by alloc_inode() to allocate memory for
- 	struct inode and initialize it.  If this function is not
- 	defined, a simple 'struct inode' is allocated.  Normally
- 	alloc_inode will be used to allocate a larger structure which
- 	contains a 'struct inode' embedded within it.
-+	A filesystem that defines ->alloc_inode must also define
-+	->free_inode or ->destroy_inode (see below), because the VFS
-+	default would free the inode into its own cache.
- 
- ``destroy_inode``
--	this method is called by destroy_inode() to release resources
--	allocated for struct inode.  It is only required if
--	->alloc_inode was defined and simply undoes anything done by
--	->alloc_inode.
-+   This method is called by :c:func:`destroy_inode` to release resources
-+   allocated for ``struct inode``. It is called synchronously, before
-+   the inode memory is freed.
-+
-+   The VFS handles inode memory as follows:
-+
-+   * If ``->free_inode`` is defined, the VFS frees the inode through an
-+     RCU callback that invokes ``->free_inode``. In this case,
-+     ``->destroy_inode``, if defined, must release only other resources
-+     and must not free the inode itself.
-+
-+   * If ``->destroy_inode`` is defined without ``->free_inode``, it is
-+     responsible for freeing the inode memory, including deferring
-+     reclamation until it is safe to do so.
-+
-+   * If neither is defined, the VFS frees the inode to its own cache.
-+     This is only correct when ``->alloc_inode`` is also not defined.
- 
- ``free_inode``
--	this method is called from RCU callback. If you use call_rcu()
--	in ->destroy_inode to free 'struct inode' memory, then it's
--	better to release memory in this method.
-+	this method is called from RCU callback, after
-+	``->destroy_inode`` (if any), and must free the memory of the inode.
-+	It must not block.  Prefer it over calling  :c:func:`call_rcu` from
-+	``->destroy_inode``: if ``->free_inode`` is defined, the VFS does the
-+	:c:func:`call_rcu` for you.
- 
- ``dirty_inode``
- 	this method is called by the VFS when an inode is marked dirty.
-@@ -251,18 +281,30 @@ or bottom half).
- 	disc.  The second parameter indicates whether the write should
- 	be synchronous or not, not all filesystems check this flag.
- 
-+``sync_inode_metadata``
-+	called by the writeback code to synchronize inode metadata
-+	that was previously written asynchronously.
-+	The writeback_control argument describes the writeback mode.
-+
-+	Optional.
-+
- ``drop_inode``
- 	called when the last access to the inode is dropped, with the
--	inode->i_lock spinlock held.
-+	``inode->i_lock`` spinlock held; it must not block.
- 
- 	This method should be either NULL (normal UNIX filesystem
--	semantics) or "inode_just_drop" (for filesystems that do
--	not want to cache inodes - causing "delete_inode" to always be
--	called regardless of the value of i_nlink)
-+	semantics) or ``inode_just_drop`` (for filesystems that do
-+	not want to cache inodes).
-+
-+	A non-zero return value makes the VFS evict the inode immediately,
-+	regardless of the value of i_nlink:
-+	``->evict_inode`` is called if the filesystem provides it,
-+	otherwise the VFS truncates the page cache and clears the inode
-+	itself.
- 
--	The "inode_just_drop()" behavior is equivalent to the old
--	practice of using "force_delete" in the put_inode() case, but
--	does not have the races that the "force_delete()" approach had.
-+	The :c:func:`inode_just_drop` behavior is equivalent to the old
-+	practice of using :c:func:`force_delete` in the :c:func:`put_inode` case, but
-+	does not have the races that the :c:func:`force_delete` approach had.
- 
- ``evict_inode``
- 	called when the VFS wants to evict an inode. Caller does
-@@ -281,11 +323,13 @@ or bottom half).
- 	should wait until the write out has been completed.  Optional.
- 
- ``freeze_super``
--	Called instead of ->freeze_fs callback if provided.
--	Main difference is that ->freeze_super is called without taking
--	down_write(&sb->s_umount). If filesystem implements it and wants
--	->freeze_fs to be called too, then it has to call ->freeze_fs
--	explicitly from this callback. Optional.
-+	Called instead of ``->freeze_fs`` callback if provided.
-+	Main difference is that ``->freeze_super`` is called without taking
-+	down_write(``&sb->s_umount``).  The second parameter identifies the
-+	freeze holder, and the third identifies the owner of the freeze.
-+	If filesystem implements it and wants ``->freeze_fs`` to be called too,
-+	then it has to call ``->freeze_fs`` explicitly from this callback.
-+	Optional.
- 
- ``freeze_fs``
- 	called when VFS is locking a filesystem and forcing it into a
-@@ -332,6 +376,7 @@ or bottom half).
- 
- ``get_dquots``
- 	called by quota to get 'struct dquot' array for a particular inode.
-+	Managed under RCU rules. More info in Documentation/RCU/whatisRCU.rst.
- 	Optional.
- 
- ``nr_cached_objects``
-@@ -339,16 +384,17 @@ or bottom half).
- 	return the number of freeable cached objects it contains.
- 	Optional.
- 
--``free_cache_objects``
-+``free_cached_objects``
- 	called by the sb cache shrinking function for the filesystem to
- 	scan the number of objects indicated to try to free them.
- 	Optional, but any filesystem implementing this method needs to
--	also implement ->nr_cached_objects for it to be called
-+	also implement ``->nr_cached_objects`` for it to be called
- 	correctly.
- 
--	We can't do anything with any errors that the filesystem might
--	encountered, hence the void return type.  This will never be
--	called if the VM is trying to reclaim under GFP_NOFS conditions,
-+	The VFS cannot do anything with errors the filesystem might
-+	encounter, so no error code is returned: the return value is the
-+	number of objects freed.  This will never be called if the VM
-+	is trying to reclaim under GFP_NOFS conditions,
- 	hence this method does not need to handle that situation itself.
- 
- 	Implementations must include conditional reschedule calls inside
-@@ -357,8 +403,32 @@ or bottom half).
- 	about whether implementations will cause holdoff problems due to
- 	large scan batch sizes.
- 
--Whoever sets up the inode is responsible for filling in the "i_op"
--field.  This is a pointer to a "struct inode_operations" which describes
-+``remove_bdev``
-+	Called when a block device backing the filesystem is being
-+	removed. Filesystems that support graceful removal of a
-+	device and can continue read-write operations should
-+	implement this callback.
-+
-+	Return 0 if the filesystem can continue read-write
-+	operations. A non-zero return value, or the absence of
-+	this callback, causes the filesystem to be shut down as usual.
-+
-+	Optional.
-+
-+``shutdown``
-+	Called when the filesystem needs to be shut down following
-+	block device removal.
-+
-+	Optional.
-+
-+``report_error``
-+	Called to report a filesystem error. The callback receives
-+	a pointer to an error event describing the error.
-+
-+	Optional.
-+
-+Whoever sets up the inode is responsible for filling in the ``i_op``
-+field.  This is a pointer to a ``struct inode_operations`` which describes
- the methods that can be performed on individual inodes.
- 
- 
-@@ -410,7 +480,7 @@ struct inode_operations
- -----------------------
- 
- This describes how the VFS can manipulate an inode in your filesystem.
--As of kernel 2.6.22, the following members are defined:
-+The following members are defined:
- 
- .. code-block:: c
- 
-@@ -433,8 +503,9 @@ As of kernel 2.6.22, the following members are defined:
- 		int (*setattr) (const struct mnt_idmap *, struct dentry *, struct iattr *);
- 		int (*getattr) (const struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
- 		ssize_t (*listxattr) (struct dentry *, char *, size_t);
--		void (*update_time)(struct inode *inode, enum fs_update_time type,
--				    int flags);
-+		int (*fiemap)(struct inode *, struct fiemap_extent_info *, u64 start, u64 len);
-+		int (*update_time)(struct inode *inode, enum fs_update_time type,
-+			unsigned int flags);
- 		void (*sync_lazytime)(struct inode *inode);
- 		int (*atomic_open)(struct inode *, struct dentry *, struct file *,
- 				   unsigned open_flag, umode_t create_mode);
-@@ -460,16 +531,18 @@ otherwise noted.
- ``lookup``
- 	called when the VFS needs to look up an inode in a parent
- 	directory.  The name to look for is found in the dentry.  This
--	method must call d_add() to insert the found inode into the
--	dentry.  The "i_count" field in the inode structure should be
-+	method returns ``d_splice_alias(inode, dentry)``;
-+	(or :c:func:`d_add` plus return NULL for non-directories,
-+	and for negative dentries).
-+	The ``i_count`` field in the inode structure should be
- 	incremented.  If the named inode does not exist a NULL inode
- 	should be inserted into the dentry (this is called a negative
- 	dentry).  Returning an error code from this routine must only be
- 	done on a real error, otherwise creating inodes with system
--	calls like create(2), mknod(2), mkdir(2) and so on will fail.
-+	calls like ``create(2)``, ``mknod(2)``, ``mkdir(2)`` and so on will fail.
- 	If you wish to overload the dentry methods then you should
--	initialise the "d_dop" field in the dentry; this is a pointer to
--	a struct "dentry_operations".  This method is called with the
-+	initialise the ``d_dop`` field in the dentry; this is a pointer to
-+	a struct ``dentry_operations``.  This method is called with the
- 	directory inode semaphore held
- 
- ``link``
-@@ -487,28 +560,29 @@ otherwise noted.
- 	d_instantiate() just as you would in the create() method
- 
- ``mkdir``
--	called by the mkdir(2) system call.  Only required if you want
-+	called by the ``mkdir(2)`` system call.  Only required if you want
- 	to support creating subdirectories.  You will probably need to
--	call d_instantiate_new() just as you would in the create() method.
-+	call :c:func:`d_instantiate` just as you would in the :c:func:`create` method
-+	but preferably :c:func:`d_instantiate_new`.
- 
--	If d_instantiate_new() is not used and if the fh_to_dentry()
-+	If :c:func:`d_instantiate_new` is not used and if the :c:func:`fh_to_dentry`
- 	export operation is provided, or if the storage might be
- 	accessible by another path (e.g. with a network filesystem)
--	then more care may be needed.  Importantly d_instantate()
--	should not be used with an inode that is no longer I_NEW if there
-+	then more care may be needed.  Importantly :c:func:`d_instantiate`
-+	should not be used with an inode that is no longer ``I_NEW`` if there
- 	any chance that the inode could already be attached to a dentry.
- 	This is because of a hard rule in the VFS that a directory must
- 	only ever have one dentry.
- 
- 	For example, if an NFS filesystem is mounted twice the new directory
- 	could be visible on the other mount before it is on the original
--	mount, and a pair of name_to_handle_at(), open_by_handle_at()
--	calls could instantiate the directory inode with an IS_ROOT()
-+	mount, and a pair of :c:func:`name_to_handle_at`, :c:func:`open_by_handle_at`
-+	calls could instantiate the directory inode with an :c:func:`IS_ROOT`
- 	dentry before the first mkdir returns.
- 
- 	If there is any chance this could happen, then the new inode
--	should be attached with d_splice_alias().  The returned
--	dentry (if any) should be returned by ->mkdir().
-+	should be attached with :c:func:`d_splice_alias`.  The returned
-+	dentry (if any) should be returned by ``->mkdir()``.
- 
- ``rmdir``
- 	called by the rmdir(2) system call.  Only required if you want
-@@ -587,6 +661,11 @@ otherwise noted.
- 	called by the VFS to list all extended attributes for a given
- 	file.  This method is called by the listxattr(2) system call.
- 
-+``fiemap``
-+	called by the VFS to report the extent layout of a file
-+	via the FIEMAP ioctl.
-+	More info in Documentation/filesystems/fiemap.rst.
-+
- ``update_time``
- 	called by the VFS to update a specific time or the i_version of
- 	an inode.  If this is not defined the VFS will update the inode
--- 
-2.43.0
-
+On 12/2/26 12:36 AM, Srinivas Kandagatla wrote:
+> On 12/1/26 4:44 PM, Pierre-Louis Bossart wrote:
+>>
+>>
+>> On 11/30/26 11:40 PM, Srinivas Kandagatla wrote:
+>>> During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
+>>> that we should add support to multi-direction in sdw_stream.
+>>>
+>>> This patchset is to start that discussion on how these apis should look
+>>> like.
+>>
+>> Thanks for starting this!
+>>
+>>> Some SoundWire codec-codec links drive more than one direction on the
+>>> same BE and the two directions are coupled on the bus: they share a
+>>> bring-up sequence and want to fail or succeed together. The first
+>>> in-tree case is WSA playback plus V/I-sense feedback on the same BE
+>>> (DSP speaker protection and thermal/excursion feedback).
+>>
+>> Humm, maybe before we start looking further, can you clarify if the
+>> feedback has the same format as the playback PCM? I vaguely recall that
+>> some amplifiers use custom formats, e.g. 10bits, for IV sense. The
+>> resolution doesn't need to be as precise as for PCM, does it?
+> 
+> For dai links with multi-direction flag there is a fixup callback where
+> we set the format constriants for VI in our speaker protection dai-link.
+> 
+>>
+>> I initially thought that we could combine all ports for all
+>> 'constituents', but if they transport different data formats we do have
+>> to stick with the rule 'one stream - one data format'.
+> Not necessarly because the format for codec-to-codec like in this case
+> is not necessarily same, VI module only supports fixed format.
+> 
+>>
+>> The second question is whether the goal is to only deal with the
+>> direction problem, or if we want a way to 'link' or 'bind' data streams
+>> that need to be prepared together and later activated together. In that
+>> case you could simplify the API to 'sdw_multi_stream' and forget about
+>> the direction?
+> 
+> Its both. That is good idea.
+> 
+>>
+>> The feedback in your example does flow in the opposite direction, but
+>> for companion amps the data comes from the main amp. SDCA also has a
+>> concept of a DSP-generated 'enhancement' stream that would flow in
+>> parallel to the main playback stream.
+>>
+> That should not matter I guess, in that case codec-codec without any
+> multi-direction flag should work.
+> 
+>> One important point is also that the concept of multiple streams is
+>> 'hidden' below the ASoC dailink level, where I don't think we can work-
+>> around the direction. This API would only be for low-level data that is
+>> not exposed to userspace, ever.
+> correct.
+> 
+> IOW the Linux drivers would provide
+>> configuration capability but no PCM devices/DMA support for those
+>> auxiliary streams.
+> true.
+There's yet another case that I just thought of, in the SDCA spec there 
+are mentions of amplifiers providing speaker protection information to 
+other amps, so that all amps adjust their volume. Amps could be on the 
+same link or use low-latency loopback capabilities on the manager for 
+the cross-link connections. Having this 'multi-stream' without any 
+mention of direction could cover this case, what really matters is the 
+prepare/activation done for all constituents.
