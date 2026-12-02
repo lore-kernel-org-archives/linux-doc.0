@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239545;
-	b=iP5jnm/ponCU2q7egiooqpUnPoXejas/YVGP7L7/e6CnbusbpVPl7epNUPSKRdASb8PJ
-	 q/iLhUIBQ20oE6COBD8KeptQKoVahhaJm4u3wscdF5FXYBne0JOCAkHLSDO7+5moFBMKK
-	 RmHwemE5OysKvnN7cieGPFS3F9MoHxtr4Q+JjUSj07aMmhAVdvnL/cZ/NHXtYz0zWi1q6
-	 +ITGJFNXbeN+i9iqmkl7CnWNxUwLBAaR3MngzgdhElSdvcczDL7d+ljpQ5vD6SKTEM/AM
-	 5To6WNZNNqbHXxzCgEiELwl3Fk408r+Danlq+UAHWrAhVLIl0onL8kMIc/lhEqG/qsg==
+	t=1796239664;
+	b=EUpeH1jg6bIAbU298WrdjxP1lIKre4jJrb2Yf+iiYttvJyF0/VezHrt291gAv3UbOGgU
+	 yOrHKo9YSDxR2WeSN51w1e6QAB2OQ6itbsHRw4XEjX5anzpzZuc3pD+X4kp2RsBr3Cv3J
+	 G6Y0lbCueRMEId31n4hL8iMxtaBpi6qsLzZOP485wZeHtsh9piKPSCp5imC1x8ebrLxgH
+	 6JpHhdv5gMgQcx7twflaoX+lsM8zTHOizM/UupKK1lOQ50hgPgX+KV9JvdmgQIIx68pnD
+	 g7YnguwyOO9JRK3JF8JCN5UBYca6ZPl4UCkIMUYNbTHeZ54QfUO/ldBwCiFGXdGsqtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239545;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	b=MGLFb91/+Mhw43YhvY5/P29jn1WkhxIVk4MCuJZbckbMRB1LImiNDNqQkX08VIusGWBA
-	 zGwmWr2MXb3TSEhVlaCxUwNEvtDkCrOWskgc1tHiFk7K8N4HqsaKvAwABfF5MMujqWzQJ
-	 PeQA+zPf6GIKMYe8tYkie8Hmd9BpmqKT4o7pw/CKjPBe19jph4kIkGyglugOu8kEe6XMJ
-	 uumTZPx8aCLJvU3rrIgbWCtDPBD2K168m7bp2imy60AaLxUml3LID9h0bjVPP2Fx+sGm1
-	 NteyRbwbGOMGdcelgPrKblSxYt0TCnTfb3BFhUco3UYCxuHkNLl7J5yz1EEH+eMmcIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239664;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
+	b=Nuuvh11K1UZsuxv3ThJKrq8ckAYOBgRjsQd+i4ii+pJ7AeLvCL9bvhfxE0to2UiukSOi
+	 GYoUYcJqScFRp7so1Sit1j6w+3zi2y2cNGtmeLNzt1j11y0VsllBVrvKPVMEsMVWrb6kK
+	 gv67VNNfXSwVTYxjoqOq70lUAqBt+25s3o6glWfpYLLve2N/gXjo6SYyADkbQF7R7DzUd
+	 M1n7877NcZ6YVyrCVmH03SdnSdYFZXZH81tvAdormsTr+9JdQTfgRgvfk1laRC0RaRD6y
+	 nO4NJS8u4HuiWvaF87Se0NpRhOW0u8Bb02gj0TKYoH9I7Ph/Q2ooSN9QspbR2dewG2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA9E606A322;
-	Wed,  2 Dec 2026 19:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3C2606A322;
+	Wed,  2 Dec 2026 19:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3C2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB581F000C1;
-	Wed,  2 Dec 2026 19:25:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239545;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RcirwxX07RjemeS9nn2Pya8fpW1JksawZ0bVRs4urrKeDwo+20RjzVgrDl2U1kjDo
-	 Ce0PjbS8BbHYziS93soUJA5UPtp0RyoVBvN1WrgSASXO+gQoOmxRu1H+Df6PRNp43+
-	 Psv/3ByEFzhfVRRxaON8lfBm+8DuXxbetJl8ITTnNC7wOCmxqAL0qyODVeaB3jVOCK
-	 X6NCC+abl0P8EkWrbFiy32YsGTznGY09vR6NJL5LgCc3TWSS/t8yEuiSUaDabTlQFO
-	 hllqZxBhxBd446461M/FHGy1odTHC98PppTEcaXkXpb3YZPSdLbYQ57HQwHCT62DeB
-	 lIv0wWY+IKZbQ==
-Date: Wed, 2 Dec 2026 19:25:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
-	Hongfu Li <lihongfu@kylinos.cn>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Mike Kravetz <mike.kravetz@oracle.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Dave Airlie <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
-	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
-	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
-	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
- for PMD sharing
-Message-ID: <axBwH0Pjt7kyHr4D@gremlin>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
- <aw7zsnRt4sNq3Hqn@gremlin>
- <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
- <b1ccbb99-b796-45fd-8d42-af4a3e0d4788@kernel.org>
- <CAJuCfpGiQ3ujrcVRRSkHm9rcbWzSWj7bLXrjZ60a0srFJRu5=g@mail.gmail.com>
- <46cdc685-9176-45d7-ab83-ac33cf35b5d5@kernel.org>
- <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpz1-00FnsZ-Dr; Wed, 02 Dec 2026 20:27:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
+	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
+	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
+	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
+	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
+	jkxLtZdQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYpxr-00Gtsl-LR;
+	Wed, 02 Dec 2026 20:26:03 +0100
+Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+Date: Wed, 2 Dec 2026 20:26:01 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,34 +66,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 03:03:06PM -0800, Suren Baghdasaryan wrote:
-> > It's hard here: we hold the i_mmap lock, which guarantees for hugetlb PMD
-> > sharing that the VMA can't go away.
-> >
-> > That's very very special :(
->
-> Indeed, that's quite an unusual way of stabilizing a VMA...
->
-> Sounds like this is an outlier and not really a performance-critical
-> case (I might be wrong, so feel free to correct me). If we get more
-> compelling cases, a dedicated API sounds reasonable. Ideally it would
-> include assertions for the proper locks that stabilize the VMA.
+On 12/1/26 22:05, Bobby Eshleman wrote:
+> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+>> fix all those lockless transport resets. With this version, instead, we're
+>> introducing more lockless socket state writes.
+>>
+>> thanks,
+>> Michal
+> 
+> I definitely agree with that goal. But since the lockless resets are a
+> broader vsock issue (virtio_vsock_reset_sock(),
+> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> to treat them as pre-existing for this series and fix socket state
+> handling across vsock in follow-up patches.
+> 
+> Long term I agree with using lock_sock(), but in this series AFAICT it
+> mostly just prevents an inconsistent state that doesn't affect the user
+> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> ECONNRESET). I'm just not sure I see a big enough win to justify the
+> extra complexity of iterator functions, the extra mutex, etc...
+> (additional ~75 lines of code) for this series in particular.
 
-We've literally already seen a case with BPF doing something broken that forced
-us to change core mm. It's not a theoretical risk :)
+Ah, ok. I get your point. Let me know if you'll be following up on this
+locklessness or I should give it a try. I just hope my questions were not
+taken as an attempt to put more work on you.
 
-And it ends up being VMA people who have to deal with it.
-
-So anything like this would have to be explicit, i.e. a variant of a VMA lock
-that takes or at least asserts the required lock.
-
-Hugetlb is obviously not a great example as it's doing a lot of things you're
-not supposed to do (their own variety of 'VMA locks' especially) and 'gets away
-with it' because it's historical.
-
---
-Cheers, Lorenzo
+Thanks,
+Michal
