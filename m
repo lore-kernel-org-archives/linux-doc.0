@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229854;
-	b=Jvqr++mm8TVsk00150vQNL47cMFrfMQleQMykjbRSEqjTn2zvIvOqLq3qAAeOuZgXMCt
-	 5xXJxeF9hQBh2ibiNE7DaKmfutcRdDJgtvS92iTa08D2ovnXZ3ZJm17EdZywC2xkf/lHY
-	 XxuiPtMkDI8W8HdZEpVv5ga/MITRFT3b3g+V4FlqfLkH/WsAHlreWTBt4cyihbpiMKc1q
-	 TAFgcz48mGUhBwO9fnsr1qLVFXuRl+HKVBCk1qF/RJQpoG/WStYmICdgcYmQaghYcpTDh
-	 HwPW7ZJ6jOzPj3U/Jx+VaJrItCZSe9UGpmw4zcGfT+kguM9teM9eq9ac1ud9/LZ+JMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229854;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UUA7ffF6/ABzouNcaqPlYoI0osTJVmIHDVQsZOpunUM=;
-	b=iKTOkZQNNMKNqZicMflnWXDwScvrHtUjNqmD8V52KL5fGuQ9MZehmKyV05d03z4LdZVH
-	 dM/hnVUzr2NQhwemCj1qK97atMlSls5Y/INcltMweZa7Cm35X1E7nqmBJQnWrPa18m/x3
-	 Tnj1Or3YcDv7AAfI4mttX3RXNiV5QpX/w/hrD2W5QyPY7Rd0jiyEDAFPBOzgFGhSfYzyR
-	 amXzRbniCAaJ4q8uCL0bDe8IeKpvRe2x3Y/pZYu76hviA1DCRocbAkdz9l7j9Duv/z31I
-	 2kXWucHdB36fSxIUHIgAMp6QcECJ6B0MDyaQ6nyLxRr8hOp6NxAGLIxfHwEoknRoiag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNziN2ah;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796231746;
+	b=hOlve/Ny9nsnz0tQbb0RrHWcvEqm6xQeUPmoJ2yaFzIWRS8w7Jay3kA5RNYef9E/ATYx
+	 4T1y5Rz/Is4NFPTNAjIUQoIJzZNjUEKqnPMt6+FjIt4ADtyPUKIF/n+MjOEgdCNNo6Cvt
+	 YgTmTzpU3p0mffwVOextF93+cNEjwc3OhhCeJvbq1YM3OpzM/RhY9Ary+62qo/3hvBWkY
+	 JaZswSGlsQBFHNvGHEDY9DgVW4W3YfC9FnLWKgR4T07tUoYPAI/3RS8+dLyDID5Jnap3y
+	 5pxvw1jaLI9xJCLuQSH5mXDos4qWInE4z4Y4NiZ1KaU3Le9AFJiXuEs/QubH8WkjEag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231746;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
+	b=MDJWKF+jLI6UJ2869xm+Rqn5+/9V3E4AirImWCC9frjNZHHuAs7PMvoPIuSxnPqtq27L
+	 0VqLjmY1B7yrLQWoUO6C3g9xwR3VKkUEMJbX8oQxY7Ma1oieDfSamqUNO5H0SGs8oOU/l
+	 efS6mLQktz2WY7Xv7IVJaSm1wV++HiT/RuxZxPYY/IGZ9iSZMZ28cfJm2ZntlOS7TPx4F
+	 +Hzpoas0SFw648E8MwP+bna1IKe+qDCzzZgMmIREAbhSZuzJaU1ZMRDH3IkvRmE4hCn5f
+	 d+1bTh09W6NmNMgqqQrp8PBm9YySPF/OP8CqRbHKAw92p3FVw4Ohi/eFaatKkQvIOwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCEB5606A684;
-	Wed,  2 Dec 2026 16:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55458606A31A
+	for <linux-doc@vger.kernel.org>; Wed,  2 Dec 2026 17:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55458606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNziN2ah
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796229854;
-	b=NVy7m6CMCDmzeTesV7mmF5e74NKVHyyWZpRuRV8SjKq6xK+nrA50jWy/P7r8j13kzREX
-	 sb3TCST2oX8FBSnYxeBU3JcOLBlAa4KTRKovXL5PSzq5hBy6QSDGb+Q5KCf31daH4LZSU
-	 pHcDbrqzr0c5/ZjTri47E2XqT83B+x7HeH2mee4gBzswYd06nSSSSedff7mrYrp783Ve3
-	 rpxJSfCpjp7X+7AWSTlEuS5jnDLlO7KJdYp+gdwpQlaGyPZXP6le05ikwA6rgFJkUGVvP
-	 PJxtmTC9wxM6GDCMCbi+HSnnfZxRbqWXeHU9BUbK5svVfp9QFDHXzm9wICOAQby7HVw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796229854;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UUA7ffF6/ABzouNcaqPlYoI0osTJVmIHDVQsZOpunUM=;
-	b=slGeexLkLV7qlcFid3ISyiPJIWrOB7e7QI99+X16A+h1xoHI7Dmb3cLIlFugdtLpr0JX
-	 aChPFjU0dWHqOFePD0uap0/0i1CpiYCYG9+9P1O7faT5TNYjQgqO1M0ulzAcwy+gDz5EZ
-	 4hiuHIAEq0gYRJWuleXW7oFW/3DhMKrm2iY+LtsLms95KPj40DmADB0m3ApBSNT54TUhh
-	 Zo2AEll+AEf3fTR0lzKiAlztglP986k3n9wAexwbWjpgDudyLfJ6dN1AIRI1ZjkCtCjx6
-	 hbzBW1ECjnMkrQosmcjmtlEMMPGQj7NtaRqya8ygprcGT8V4Oiu+QWCyBdlWmgt3gow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 041501F00A02;
-	Wed,  2 Dec 2026 16:44:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229854;
-	bh=UUA7ffF6/ABzouNcaqPlYoI0osTJVmIHDVQsZOpunUM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GNziN2ahnpqbWuPAb4JQLfaasCz9B8BnQUXjpbjbUkiUvq6n6JWFK6FPOxkAxdHBV
-	 cfar5++uYU2nJz1sTg0NZdu7fKh306F5Fc8O7IgiuzN3Ys7MzcxUhQP1LudeP/q4NH
-	 yicg7HiY4prkXewL59CmW8poLHDBjkcSlZQknc5FxHqvC8tvujfR/+4xWXISYOdK8h
-	 y+sycw1XZj0v8Kk8kgKFL9TEf9kb6kAe/LI6ouygOdsDrDaIrh4XSZzUjrf59fv2Td
-	 H6VSw5wb1JreAObO5e1nXUYcLi9dPaCYpPRAMN+FEGAKaP9opRd+nH74WRT1TemdDw
-	 h1RLTDJWXUFZw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 84B244F529;
-	Wed,  2 Dec 2026 16:44:00 +0000 (UTC)
-From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 17:43:39 +0100
-Subject: [PATCH 2/3] regulator: Add Maxim MAX17135 driver
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG
+DKIM2-Signature:  i=1; m=1; t=1796231743;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:lK9j7m/2OxSNIubwviMnwaKbQ8VI
+   3xZOfUK5aj9sTtOUNVyLcYQ2ffeDIxyS8iHs+R+TNmcrIsHz9Mj0XL/vs1eBqIiGDHHN0Jbdhqc
+   qB1p+Zasjils6dTU7zaj6NRII6G9ZaWPA9HG7y18IlDf7qdPdmUx98y+pWPPvBtYmf18ObhbzrC
+   DY9vyiKc0Jypveo0YJfd3zvogtK8gn0sWc8IUSFr0JDJ3YTu0PcaN3ohFamBcWpriQo7drZKtr5
+   QZ24y5JDh5IucXieHvysVczqopdTQkAufi2wZnIwzX23TvXGji1grNk58R9av6lPt+Ci9a/xxZR
+   yimuYkke2jyj3w==;
+Message-Instance:  m=1;
+ h=sha256:
+   tH2iPcxyCmyV/x1Cwu9Fq5uRK/xk9pRH5Vt+rP8onvI=:
+   egxUnRzFT6Uq3rs4eeK1IpEfdOPJP+bC/kJQgAapir8=,
+  sha512:
+   O6k1xFSJ73Dx/2odYKt113wSDbrsRe/df3OQF09+mmOAP+roln6m0Pan71ou2Ex0s0A7T2hP+eMTB5mzBsbFdA==:
+   Bqbf6LDYOYU0zpqjQ3pNxbyfepv+KrMusA6WI8inLhQ9hRkFaFUMZlchhKfWjqIpiGEfxZDbeJoyUXsbQbXGAg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796231703; x=1796836503; i=w_armin@gmx.de;
+	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=TPeOK6xGo/Uls7x7+XqDN9cGVpw0r5aEZYnmyrWbwD6Ijmuds/Ab4OtdRpgtfiPb
+	 vYVW+xS4S8KzWsWu8/wOmH1OzD6n6z4q4s8VrAUrxg9tDh3Cru23/8RyV7AsLO2Tf
+	 Wmlz1a4J1mj9OysKmqjFWLyFIlKFCM4wK6detbiqMN6b+Vd15/euZbSuzkXJbb5XI
+	 uSce32ONj/9ZYluHawYghl70Yg3YWkNE2/rTFsES10F1wpzgH3hCyMcoqNteVBPOr
+	 Oog5uM/sNw/sSMTu8L5nwGScVTd8o/QraYuTKb15Foa5IKZAdbKTYWXGkNAOxEUea
+	 Mp0X3QFQukkjSDCIOg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MOA3F-1xoOzf43QX-00KBwy; Wed, 02
+ Dec 2026 18:15:03 +0100
+Message-ID: <ff7761ad-6455-4489-9037-acd5aa329935@gmx.de>
+Date: Wed, 2 Dec 2026 18:14:58 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,789 +81,204 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-max17135-v1-2-beae6b70d575@gmail.com>
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
-In-Reply-To: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
-To: Michiel van Beers <michielvanbeers@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229839; l=22607;
- i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=mqciqkxuUYfhBNQA2t3tlQ+KTo6H2D6r5DFdZBTnRls=;
- b=5m2duCTOV4hQlvR6MuI7Km0mNwruK0WAK+tKCZqoaX6BlwtzjMZzVj6/a72D1nkHmr12uoZf2
- SuF9OZ88AIDDftMBONzdzp/CYQrJpsIVXTrHit1zceodeijhX1S/hTc
-X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
- pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
-X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
- with auth_id=1444
-X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
-Reply-To: michielvanbeers@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/8] platform: dell: smbios: Add quirk for non-functional
+ calling interface
+To: Brian Mak <bmak@nvidia.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261121000556.173028-1-bmak@nvidia.com>
+ <20261121000556.173028-7-bmak@nvidia.com>
+ <f3dc7e25-9c22-4b1d-9555-e83db82d05a1@gmx.de>
+ <792a7fdd-b2a0-4a2d-88b3-7aecf1af3d7c@nvidia.com>
+ <12ff3c7e-0425-42ea-9994-69f9d56a4591@gmx.de>
+ <a851c757-3110-4ecc-b920-a98736b190b5@gmx.de>
+ <f95b8efb-1719-4b39-9c23-5313903d1d4e@nvidia.com>
+ <a6458b0a-125b-4df7-b41e-a4975fe8905c@gmx.de>
+ <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:KMq+56VdHCOCDjkCQT3rZtANPrf5gZH+mJCTP2ljVGkacvkgZxH
+ 6qPRNnnKUNw8lRyJHxjsOBRVGnrE1uJeQ07lrtQhgBk9c5V9n3kublTx4+ykHRLObvgGszQ
+ cDqv0uVVnEsbTaPPQhw6FTHeUpiBfaUVL4inveCjhZ+JYdoGaWZQnVWzb+qzxSyBR84mKzp
+ 2C+TjPGO8SBpBsfZxt4iw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:G2q07s+lq6U=;upyBUK9FZbBIolNydNbBg9/IVT2
+ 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
+ g0tVVxyfA==
 
-From: Michiel van Beers <michielvanbeers@gmail.com>
+Am 01.12.26 um 03:13 schrieb Brian Mak:
+> On 11/24/26 12:59, Armin Wolf wrote:
+>> i took a closer look at the ASL code inside the WMBA ACPI control metho=
+d
+>> (responsible for handling
+>> SMBIOS calls), and i noticed that the ACPI method will return the outpu=
+t
+>> buffer unmodified if the
+>> FFA call fails.
+>>
+>> Currently dell_fill_request() will initialize all output data with zero
+>> before performing a SMBIOS
+>> call, so a failed call will look like a successful one because output[0=
+]
+>> will still read zero
+>> (aka "success"). Maybe a solution would be to initialize the output dat=
+a
+>> with 0xFFFFFFFF so
+>> dell_smbios_error() will detect it as an error.
+>=20
+> In light of your findings below, this wouldn't make a difference.
+>=20
+>> I also noticed that the WMI method will return not enough data, so i
+>> think all WMI SMBIOS calls
+>> will fail starting with kernel 7.2 because then the WMI core will emplo=
+y
+>> stricter size checks
+>> for the output data. Can you check if this is indeed the case?
+>>
+>> Thanks,
+>> Armin Wolf
+> I removed the dell-laptop and dell-pc quirks and tried it on a 7.3
+> kernel. I saw that dell-pc fails to probe with -ENODATA, due to the
+> stricter checks you pointed out. However, with dell-laptop, the driver
+> still loads, but reading/writing things, like the mute and mic-mute
+> LEDs, returns -ENODATA.
+>=20
+> Given this information, which option do you think would be best?
+>=20
+> 1) Keep the dell-laptop and dell-pc quirk as-is, so that the drivers
+> both gracefully return -ENODEV and do not log failures.
+>=20
+> 2) Drop the quirk, and:
+>     a) modify dell-pc to check for the -ENODATA condition after whicheve=
+r
+>        call it fails on and turn that to -ENODEV,
+>     b) modify dell-laptop to send some dummy request on probe, such as a
+>        keyboard backlight info request, and return -ENODEV if we get
+>        -ENODATA.
+>=20
+> Or, would you suggest a different approach?
+>=20
+> Thanks,
+> Brian
 
-Add a driver for the MAX17135 E-paper display PMIC.
+I am not sure why the ACPI bytecode gets away with returning a=20
+undersized buffer, but i fear that there exists (another...) bug inside=20
+the Window WMI service where the length of the data buffer gets ignored=20
+during parsing.
 
-The display rails POS, NEG, GVDD and GVEE share one enable and one power
-good signal, so implement them as a single regulator, vposneg. VCOM is a
-second regulator, supplied by vposneg.
+Can you check if manually executing the WMI method under Windows using=20
+powershell and check if the call succeeds? If it does then the correct
+solution would be to relax the size check inside the driver a bit.
 
-VCOM is only set through the volatile DVR register; the non-volatile
-memory is never written. As VCOM is panel specific, refuse to enable it
-while the chip holds a default value and the device tree gives no
-voltage.
-
-The temperature sensor is exposed to a hwmon driver through an auxiliary
-device.
-
-Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
----
- MAINTAINERS                        |   8 +
- drivers/regulator/Kconfig          |  14 +
- drivers/regulator/Makefile         |   1 +
- drivers/regulator/max17135.c       | 643 +++++++++++++++++++++++++++++++++++++
- include/linux/regulator/max17135.h |  18 ++
- 5 files changed, 684 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9eaee28958b6..6b2af23ec2bf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16491,6 +16491,14 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
- F:	drivers/power/supply/max17042_battery.c
- 
-+MAXIM MAX17135 E-PAPER DISPLAY PMIC DRIVER
-+M:	Michiel van Beers <michielvanbeers@gmail.com>
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
-+F:	drivers/regulator/max17135.c
-+F:	include/linux/regulator/max17135.h
-+
- MAXIM MAX20086 CAMERA POWER PROTECTOR DRIVER
- M:	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
- L:	linux-kernel@vger.kernel.org
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 390d109ad932..08f92967d427 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -622,6 +622,20 @@ config REGULATOR_MAX1586
- 	  regulator via I2C bus. The provided regulator is suitable
- 	  for PXA27x chips to control VCC_CORE and VCC_USIM voltages.
- 
-+config REGULATOR_MAX17135
-+	tristate "Maxim MAX17135 E-paper display PMIC"
-+	depends on I2C
-+	select REGMAP_I2C
-+	select AUXILIARY_BUS
-+	help
-+	  This driver supports the Maxim MAX17135 power management IC for
-+	  E-paper displays. It provides the display rails and the VCOM
-+	  output as regulators. The temperature sensor of the chip is
-+	  supported by a separate hardware monitoring driver.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called max17135.
-+
- config REGULATOR_MAX5970
- 	tristate "Maxim 5970/5978 power switch and monitor"
- 	depends on I2C
-diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-index 9332c68a90f6..ab562e775b28 100644
---- a/drivers/regulator/Makefile
-+++ b/drivers/regulator/Makefile
-@@ -75,6 +75,7 @@ obj-$(CONFIG_REGULATOR_LTC3589) += ltc3589.o
- obj-$(CONFIG_REGULATOR_LTC3676) += ltc3676.o
- obj-$(CONFIG_REGULATOR_MAX14577) += max14577-regulator.o
- obj-$(CONFIG_REGULATOR_MAX1586) += max1586.o
-+obj-$(CONFIG_REGULATOR_MAX17135) += max17135.o
- obj-$(CONFIG_REGULATOR_MAX5970) += max5970-regulator.o
- obj-$(CONFIG_REGULATOR_MAX77503) += max77503-regulator.o
- obj-$(CONFIG_REGULATOR_MAX77541) += max77541-regulator.o
-diff --git a/drivers/regulator/max17135.c b/drivers/regulator/max17135.c
-new file mode 100644
-index 000000000000..b192a228d0aa
---- /dev/null
-+++ b/drivers/regulator/max17135.c
-@@ -0,0 +1,643 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Maxim MAX17135 power management IC for E-paper displays
-+ *
-+ * Copyright (C) 2026 Michiel van Beers
-+ *
-+ * Datasheet:
-+ * https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device.h>
-+#include <linux/device/devres.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/export.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/jiffies.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/regulator/driver.h>
-+#include <linux/regulator/max17135.h>
-+#include <linux/types.h>
-+
-+#define MAX17135_REG_TEMP_EXT		0x00	/* 16 bit, word read only */
-+#define MAX17135_REG_CONFIG		0x01
-+#define MAX17135_REG_TEMP_INT		0x04	/* 16 bit, word read only */
-+#define MAX17135_REG_STATUS		0x05
-+#define MAX17135_REG_ID			0x07
-+#define MAX17135_REG_DVR		0x08
-+#define MAX17135_REG_ENABLE		0x09
-+#define MAX17135_REG_FAULT		0x0a
-+#define MAX17135_REG_HVINP		0x0b
-+#define MAX17135_REG_CONV_RATE		0x0f
-+#define MAX17135_REG_T1			0x10
-+#define MAX17135_REG_T5			0x14
-+#define MAX17135_REG_T8			0x17
-+
-+#define MAX17135_CONFIG_SHUTDOWN	BIT(0)
-+#define MAX17135_ENABLE_EN		BIT(0)
-+#define MAX17135_ENABLE_CEN		BIT(1)
-+#define MAX17135_FAULT_MASK		GENMASK(6, 0)
-+
-+#define MAX17135_ID			0x4d
-+#define MAX17135_DVR_POR		0xff
-+#define MAX17135_DVR_FACTORY		0x7f
-+
-+#define MAX17135_NUM_DELAYS		4
-+#define MAX17135_STARTUP_MS		10
-+/*
-+ * Typical worst case: two 5 ms converter soft starts, t1-t4 of up to 255 ms
-+ * and a 10 ms rail soft start.
-+ */
-+#define MAX17135_POK_TIMEOUT_MS		400
-+#define MAX17135_OFF_MARGIN_MS		5
-+
-+struct max17135 {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct gpio_desc *pok_gpio;
-+	struct gpio_desc *en_gpio;
-+	struct gpio_desc *cen_gpio;
-+	struct completion pok_done;
-+	u32 up_delays[MAX17135_NUM_DELAYS];
-+	u32 down_delays[MAX17135_NUM_DELAYS];
-+	bool has_up_delays;
-+	bool has_down_delays;
-+	unsigned int off_delay_ms;
-+	/* The DT or a consumer chose the VCOM voltage, DVR may be written */
-+	bool vcom_programmed;
-+	unsigned int vcom_sel;
-+};
-+
-+/*
-+ * 0x0b (HVINP) sets the level of the display rails and 0x0c (PCR) burns the
-+ * non-volatile memory, which survives only a few writes. Neither is ever
-+ * written.
-+ */
-+static const struct regmap_range max17135_wr_ranges[] = {
-+	regmap_reg_range(MAX17135_REG_CONFIG, MAX17135_REG_CONFIG),
-+	regmap_reg_range(MAX17135_REG_DVR, MAX17135_REG_ENABLE),
-+	regmap_reg_range(MAX17135_REG_T1, MAX17135_REG_T8),
-+};
-+
-+static const struct regmap_access_table max17135_wr_table = {
-+	.yes_ranges = max17135_wr_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(max17135_wr_ranges),
-+};
-+
-+/*
-+ * The temperature registers 0x00 and 0x04 are 16 bits wide. A byte read of
-+ * them can leave the chip holding SDA low, so they are kept out of the regmap
-+ * and are only read by max17135_read_temp(). 0x0c is write only.
-+ */
-+static const struct regmap_range max17135_rd_ranges[] = {
-+	regmap_reg_range(MAX17135_REG_CONFIG, MAX17135_REG_CONFIG),
-+	regmap_reg_range(MAX17135_REG_STATUS, MAX17135_REG_HVINP),
-+	regmap_reg_range(MAX17135_REG_CONV_RATE, MAX17135_REG_T8),
-+};
-+
-+static const struct regmap_access_table max17135_rd_table = {
-+	.yes_ranges = max17135_rd_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(max17135_rd_ranges),
-+};
-+
-+static const struct regmap_config max17135_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = MAX17135_REG_T8,
-+	.wr_table = &max17135_wr_table,
-+	.rd_table = &max17135_rd_table,
-+};
-+
-+/**
-+ * max17135_read_temp() - read one of the temperature channels
-+ * @dev: the I2C device of the MAX17135
-+ * @channel: internal sensor or external diode
-+ * @millicelsius: result
-+ *
-+ * Return: 0 on success, a negative errno otherwise.
-+ */
-+int max17135_read_temp(struct device *dev,
-+		       enum max17135_temp_channel channel,
-+		       long *millicelsius)
-+{
-+	struct i2c_client *client = to_i2c_client(dev);
-+	u8 reg = channel == MAX17135_TEMP_EXTERNAL ?
-+		 MAX17135_REG_TEMP_EXT : MAX17135_REG_TEMP_INT;
-+	int ret;
-+
-+	ret = i2c_smbus_read_word_swapped(client, reg);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* 9 bits, two's complement, in D15..D7; 0.5 degrees per step */
-+	*millicelsius = sign_extend32(ret >> 7, 8) * 500;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(max17135_read_temp, "MAX17135");
-+
-+static int max17135_set_en(struct max17135 *ddata, bool on)
-+{
-+	if (ddata->en_gpio)
-+		return gpiod_set_value_cansleep(ddata->en_gpio, on);
-+
-+	return regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
-+				  MAX17135_ENABLE_EN,
-+				  on ? MAX17135_ENABLE_EN : 0);
-+}
-+
-+static int max17135_set_cen(struct max17135 *ddata, bool on)
-+{
-+	if (ddata->cen_gpio)
-+		return gpiod_set_value_cansleep(ddata->cen_gpio, on);
-+
-+	return regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
-+				  MAX17135_ENABLE_CEN,
-+				  on ? MAX17135_ENABLE_CEN : 0);
-+}
-+
-+/* Switch everything off and wait for the power-down sequence to end. */
-+static void max17135_power_off(struct max17135 *ddata)
-+{
-+	max17135_set_cen(ddata, false);
-+	max17135_set_en(ddata, false);
-+	msleep(ddata->off_delay_ms);
-+}
-+
-+static void max17135_power_off_action(void *data)
-+{
-+	max17135_power_off(data);
-+}
-+
-+static irqreturn_t max17135_pok_handler(int irq, void *dev_id)
-+{
-+	struct max17135 *ddata = dev_id;
-+
-+	complete(&ddata->pok_done);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int max17135_vposneg_enable(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+	unsigned int fault;
-+	int ret;
-+
-+	ret = regmap_read(ddata->regmap, MAX17135_REG_FAULT, &fault);
-+	if (ret)
-+		return ret;
-+
-+	/* A latched fault is only cleared by cycling VDD. */
-+	if (fault & MAX17135_FAULT_MASK) {
-+		dev_err(ddata->dev, "fault 0x%02lx latched, rails stay off\n",
-+			fault & MAX17135_FAULT_MASK);
-+		return -EIO;
-+	}
-+
-+	reinit_completion(&ddata->pok_done);
-+
-+	ret = max17135_set_en(ddata, true);
-+	if (ret)
-+		goto err_off;
-+
-+	wait_for_completion_timeout(&ddata->pok_done,
-+				    msecs_to_jiffies(MAX17135_POK_TIMEOUT_MS));
-+
-+	ret = gpiod_get_value_cansleep(ddata->pok_gpio);
-+	if (ret < 0)
-+		goto err_off;
-+	if (!ret) {
-+		/* On a fault the chip switches itself off and says why. */
-+		if (!regmap_read(ddata->regmap, MAX17135_REG_FAULT, &fault))
-+			dev_err(ddata->dev, "no power good, fault 0x%02lx\n",
-+				fault & MAX17135_FAULT_MASK);
-+		ret = -ETIMEDOUT;
-+		goto err_off;
-+	}
-+
-+	return 0;
-+
-+err_off:
-+	/* Never leave the high voltage half on. */
-+	max17135_power_off(ddata);
-+	return ret;
-+}
-+
-+static int max17135_vposneg_disable(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	ret = max17135_set_en(ddata, false);
-+	if (ret)
-+		return ret;
-+
-+	msleep(ddata->off_delay_ms);
-+
-+	return 0;
-+}
-+
-+static int max17135_vposneg_is_enabled(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+
-+	return gpiod_get_value_cansleep(ddata->pok_gpio);
-+}
-+
-+static const struct regulator_ops max17135_vposneg_ops = {
-+	.enable = max17135_vposneg_enable,
-+	.disable = max17135_vposneg_disable,
-+	.is_enabled = max17135_vposneg_is_enabled,
-+};
-+
-+static bool max17135_dvr_is_default(unsigned int dvr)
-+{
-+	return dvr == MAX17135_DVR_POR || dvr == MAX17135_DVR_FACTORY;
-+}
-+
-+static int max17135_vcom_enable(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+	unsigned int dvr;
-+	int ret;
-+
-+	if (!ddata->vcom_programmed) {
-+		ret = regmap_read(ddata->regmap, MAX17135_REG_DVR, &dvr);
-+		if (ret)
-+			return ret;
-+
-+		/* VCOM is panel specific; a default value is not calibrated. */
-+		if (max17135_dvr_is_default(dvr)) {
-+			dev_err(ddata->dev, "VCOM is not calibrated\n");
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return max17135_set_cen(ddata, true);
-+}
-+
-+static int max17135_vcom_disable(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+
-+	return max17135_set_cen(ddata, false);
-+}
-+
-+static int max17135_vcom_is_enabled(struct regulator_dev *rdev)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+	unsigned int val;
-+	int ret;
-+
-+	if (ddata->cen_gpio)
-+		return gpiod_get_value_cansleep(ddata->cen_gpio);
-+
-+	ret = regmap_read(ddata->regmap, MAX17135_REG_ENABLE, &val);
-+	if (ret)
-+		return ret;
-+
-+	return !!(val & MAX17135_ENABLE_CEN);
-+}
-+
-+static int max17135_vcom_set_voltage_sel(struct regulator_dev *rdev,
-+					 unsigned int selector)
-+{
-+	struct max17135 *ddata = rdev_get_drvdata(rdev);
-+	int ret;
-+
-+	ret = regulator_set_voltage_sel_regmap(rdev, selector);
-+	if (ret)
-+		return ret;
-+
-+	ddata->vcom_sel = selector;
-+	ddata->vcom_programmed = true;
-+
-+	return 0;
-+}
-+
-+static const struct regulator_ops max17135_vcom_ops = {
-+	.list_voltage = regulator_list_voltage_linear,
-+	.map_voltage = regulator_map_voltage_linear,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_voltage_sel = max17135_vcom_set_voltage_sel,
-+	.enable = max17135_vcom_enable,
-+	.disable = max17135_vcom_disable,
-+	.is_enabled = max17135_vcom_is_enabled,
-+};
-+
-+static int max17135_vcom_of_parse(struct device_node *np,
-+				  const struct regulator_desc *desc,
-+				  struct regulator_config *config)
-+{
-+	struct max17135 *ddata = config->driver_data;
-+	u32 min, max;
-+
-+	/* A single voltage in the DT is the calibration of this panel. */
-+	if (!of_property_read_u32(np, "regulator-min-microvolt", &min) &&
-+	    !of_property_read_u32(np, "regulator-max-microvolt", &max) &&
-+	    min == max)
-+		ddata->vcom_programmed = true;
-+
-+	return 0;
-+}
-+
-+static const struct regulator_desc max17135_vposneg_desc = {
-+	.name = "vposneg",
-+	.of_match = "vposneg",
-+	.regulators_node = "regulators",
-+	.id = 0,
-+	.ops = &max17135_vposneg_ops,
-+	.type = REGULATOR_VOLTAGE,
-+	.owner = THIS_MODULE,
-+};
-+
-+/* VCOM is negative; it is exposed as its magnitude, 0.5 V to 3.05 V. */
-+static const struct regulator_desc max17135_vcom_desc = {
-+	.name = "vcom",
-+	.of_match = "vcom",
-+	.regulators_node = "regulators",
-+	.of_parse_cb = max17135_vcom_of_parse,
-+	.supply_name = "vposneg",
-+	.id = 1,
-+	.ops = &max17135_vcom_ops,
-+	.type = REGULATOR_VOLTAGE,
-+	.owner = THIS_MODULE,
-+	.n_voltages = 256,
-+	.min_uV = 500000,
-+	.uV_step = 10000,
-+	.vsel_reg = MAX17135_REG_DVR,
-+	.vsel_mask = 0xff,
-+};
-+
-+static int max17135_read_delays(struct max17135 *ddata, const char *prop,
-+				u32 *delays, bool *present)
-+{
-+	int ret, i;
-+
-+	if (!device_property_present(ddata->dev, prop))
-+		return 0;
-+
-+	ret = device_property_read_u32_array(ddata->dev, prop, delays,
-+					     MAX17135_NUM_DELAYS);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < MAX17135_NUM_DELAYS; i++)
-+		if (delays[i] > 255)
-+			return -EINVAL;
-+
-+	*present = true;
-+
-+	return 0;
-+}
-+
-+/* The timing registers are volatile; the preset in the NVM is not touched. */
-+static int max17135_write_delays(struct max17135 *ddata)
-+{
-+	int ret, i;
-+
-+	for (i = 0; i < MAX17135_NUM_DELAYS; i++) {
-+		if (ddata->has_up_delays) {
-+			ret = regmap_write(ddata->regmap, MAX17135_REG_T1 + i,
-+					   ddata->up_delays[i]);
-+			if (ret)
-+				return ret;
-+		}
-+
-+		if (ddata->has_down_delays) {
-+			ret = regmap_write(ddata->regmap, MAX17135_REG_T5 + i,
-+					   ddata->down_delays[i]);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int max17135_read_off_delay(struct max17135 *ddata)
-+{
-+	unsigned int val, longest = 0;
-+	int ret, i;
-+
-+	for (i = 0; i < MAX17135_NUM_DELAYS; i++) {
-+		ret = regmap_read(ddata->regmap, MAX17135_REG_T5 + i, &val);
-+		if (ret)
-+			return ret;
-+
-+		longest = max(longest, val);
-+	}
-+
-+	ddata->off_delay_ms = longest + MAX17135_OFF_MARGIN_MS;
-+
-+	return 0;
-+}
-+
-+static int max17135_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct regulator_config config = { };
-+	struct auxiliary_device *adev;
-+	struct regulator_dev *rdev;
-+	struct max17135 *ddata;
-+	unsigned int val;
-+	int id, irq, ret;
-+
-+	if (!i2c_check_functionality(client->adapter,
-+				     I2C_FUNC_SMBUS_READ_WORD_DATA))
-+		return -ENODEV;
-+
-+	ddata = devm_kzalloc_obj(dev, *ddata);
-+	if (!ddata)
-+		return -ENOMEM;
-+
-+	ddata->dev = dev;
-+	init_completion(&ddata->pok_done);
-+	i2c_set_clientdata(client, ddata);
-+
-+	ddata->regmap = devm_regmap_init_i2c(client, &max17135_regmap_config);
-+	if (IS_ERR(ddata->regmap))
-+		return dev_err_probe(dev, PTR_ERR(ddata->regmap),
-+				     "failed to init regmap\n");
-+
-+	ddata->pok_gpio = devm_gpiod_get(dev, "pwr-good", GPIOD_IN);
-+	if (IS_ERR(ddata->pok_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ddata->pok_gpio),
-+				     "failed to get pwr-good gpio\n");
-+
-+	ddata->en_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
-+	if (IS_ERR(ddata->en_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ddata->en_gpio),
-+				     "failed to get enable gpio\n");
-+
-+	ddata->cen_gpio = devm_gpiod_get_optional(dev, "vcom-ctrl",
-+						  GPIOD_OUT_LOW);
-+	if (IS_ERR(ddata->cen_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ddata->cen_gpio),
-+				     "failed to get vcom-ctrl gpio\n");
-+
-+	ret = max17135_read_delays(ddata, "maxim,power-up-delays-ms",
-+				   ddata->up_delays, &ddata->has_up_delays);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "invalid power-up delays\n");
-+
-+	ret = max17135_read_delays(ddata, "maxim,power-down-delays-ms",
-+				   ddata->down_delays, &ddata->has_down_delays);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "invalid power-down delays\n");
-+
-+	ret = devm_regulator_get_enable(dev, "vin");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable vin\n");
-+
-+	ret = devm_regulator_get_enable_optional(dev, "vdd");
-+	if (ret && ret != -ENODEV)
-+		return dev_err_probe(dev, ret, "failed to enable vdd\n");
-+
-+	/* The datasheet gives no start-up time; 10 ms is ample in practice. */
-+	msleep(MAX17135_STARTUP_MS);
-+
-+	ret = regmap_read(ddata->regmap, MAX17135_REG_ID, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read the ID\n");
-+	if (val != MAX17135_ID)
-+		return dev_err_probe(dev, -ENODEV, "unexpected ID 0x%02x\n",
-+				     val);
-+
-+	/* Start with everything off, also after a warm reboot. */
-+	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
-+				 MAX17135_ENABLE_EN | MAX17135_ENABLE_CEN, 0);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to clear enables\n");
-+
-+	ret = max17135_write_delays(ddata);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to write delays\n");
-+
-+	ret = max17135_read_off_delay(ddata);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read delays\n");
-+
-+	ret = devm_add_action_or_reset(dev, max17135_power_off_action, ddata);
-+	if (ret)
-+		return ret;
-+
-+	irq = gpiod_to_irq(ddata->pok_gpio);
-+	if (irq < 0)
-+		return dev_err_probe(dev, irq, "failed to get pwr-good irq\n");
-+
-+	ret = devm_request_threaded_irq(dev, irq, NULL, max17135_pok_handler,
-+					IRQF_TRIGGER_RISING | IRQF_ONESHOT,
-+					"max17135-pok", ddata);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request irq\n");
-+
-+	config.dev = dev;
-+	config.driver_data = ddata;
-+	config.regmap = ddata->regmap;
-+
-+	rdev = devm_regulator_register(dev, &max17135_vposneg_desc, &config);
-+	if (IS_ERR(rdev))
-+		return dev_err_probe(dev, PTR_ERR(rdev),
-+				     "failed to register vposneg\n");
-+
-+	rdev = devm_regulator_register(dev, &max17135_vcom_desc, &config);
-+	if (IS_ERR(rdev))
-+		return dev_err_probe(dev, PTR_ERR(rdev),
-+				     "failed to register vcom\n");
-+
-+	ret = regmap_read(ddata->regmap, MAX17135_REG_DVR, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read VCOM\n");
-+
-+	if (ddata->vcom_programmed)
-+		ddata->vcom_sel = val;
-+	else if (max17135_dvr_is_default(val))
-+		dev_warn(dev, "VCOM is not calibrated, vcom stays off\n");
-+
-+	/* Last, so that it is removed first: the hwmon driver uses our I2C. */
-+	id = (client->adapter->nr << 10) | client->addr;
-+	adev = __devm_auxiliary_device_create(dev, KBUILD_MODNAME, "hwmon",
-+					      NULL, id);
-+	if (!adev)
-+		return dev_err_probe(dev, -ENODEV,
-+				     "failed to create hwmon device\n");
-+
-+	return 0;
-+}
-+
-+static void max17135_shutdown(struct i2c_client *client)
-+{
-+	max17135_power_off(i2c_get_clientdata(client));
-+}
-+
-+static int max17135_suspend(struct device *dev)
-+{
-+	struct max17135 *ddata = dev_get_drvdata(dev);
-+
-+	/* This only stops the temperature sensor. */
-+	return regmap_set_bits(ddata->regmap, MAX17135_REG_CONFIG,
-+			       MAX17135_CONFIG_SHUTDOWN);
-+}
-+
-+static int max17135_resume(struct device *dev)
-+{
-+	struct max17135 *ddata = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/* The chip reloads its NVM presets if it lost power. */
-+	ret = max17135_write_delays(ddata);
-+	if (ret)
-+		return ret;
-+
-+	if (ddata->vcom_programmed) {
-+		ret = regmap_update_bits(ddata->regmap, MAX17135_REG_DVR,
-+					 0xff, ddata->vcom_sel);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return regmap_clear_bits(ddata->regmap, MAX17135_REG_CONFIG,
-+				 MAX17135_CONFIG_SHUTDOWN);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(max17135_pm_ops, max17135_suspend,
-+				max17135_resume);
-+
-+static const struct of_device_id max17135_of_match[] = {
-+	{ .compatible = "maxim,max17135" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, max17135_of_match);
-+
-+static struct i2c_driver max17135_driver = {
-+	.driver = {
-+		.name = "max17135",
-+		.of_match_table = max17135_of_match,
-+		.pm = pm_sleep_ptr(&max17135_pm_ops),
-+	},
-+	.probe = max17135_probe,
-+	.shutdown = max17135_shutdown,
-+};
-+module_i2c_driver(max17135_driver);
-+
-+MODULE_AUTHOR("Michiel van Beers <michielvanbeers@gmail.com>");
-+MODULE_DESCRIPTION("Maxim MAX17135 E-paper display PMIC driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/regulator/max17135.h b/include/linux/regulator/max17135.h
-new file mode 100644
-index 000000000000..8116e484ec39
---- /dev/null
-+++ b/include/linux/regulator/max17135.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/* Maxim MAX17135 E-paper display PMIC */
-+
-+#ifndef __LINUX_REGULATOR_MAX17135_H
-+#define __LINUX_REGULATOR_MAX17135_H
-+
-+struct device;
-+
-+enum max17135_temp_channel {
-+	MAX17135_TEMP_INTERNAL,
-+	MAX17135_TEMP_EXTERNAL,
-+};
-+
-+int max17135_read_temp(struct device *dev,
-+		       enum max17135_temp_channel channel,
-+		       long *millicelsius);
-+
-+#endif
-
--- 
-2.43.0
-
-
+Thanks,
+Armin Wolf
