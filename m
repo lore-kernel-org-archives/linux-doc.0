@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307156;
-	b=d0nzBbSGPxigJzInWRrtbtFz0pdaZY+FZSSBZgi29uh+N7HAXmIrxt0gfD3R9bKIeD2i
-	 h4vgql/bXo/9jhwODJu0KLKtRVilbNNK/+A+TlS8d11oSbhH8A51njvEVa1/yv6G9mMO1
-	 YdfJMhNYMmxLK3sLznrEpUtyHuvJ5sntNYM5dtwqOP9t3geayBHamnsIxKR5dSuA0oaG3
-	 5WnkYKc7SZ+IB0n+7+dkU3EO1hegKq5OWISjgZpbvxCETVqVPoaHESU4I+b+vReOjagD7
-	 +rqUvftoSEMCIBAQVC40ccxmEcFIFPQ4PtG0tcmf4tZXHf3XnzsBw/RrlhaRXCWXroQ==
+	t=1796307959;
+	b=pFpa5Gam4q38PrSXlheZnAmwxu68yo9L9JKCsCVOEFaoidPr+uw6RPlydCvEQiW5l60C
+	 5Z4z+jwwzgN2w+KceToLjrbmHDNezqobG1/W+aIr6oZjAyOI0mse2II3ZEvr0NCKtuIzn
+	 wzyStBJQuqk/Vw1INniq42nCAVKadEgJGgzgIdgeY+pEb4JfPRRAdljDdLNIBN5MnjHfT
+	 WvXbOVMaTFYBRoklVPH0D8WDY4lhcwxanAgJSWExg+c4+yLs9KUlMGOA+AfWLYziMkQhU
+	 P+khrfivdtk+BeRoT0INF3e8HP2DKbgwmsifdXOCD66P/9c7G9zYc7haXx/9NfqaEKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-	b=chBjp9btGUJZn1XgTM8HZv4LkRj+aaev4HGgUXGjOCJB4die1ogeTGP7MbWb5ELE5jxe
-	 B8hgS7C3VoWwAnVhxfBUX9TxPzjZwPlO+8fpbmjqFtsNz415oQDSWa53o9Pfn2LOZbuQf
-	 tnHfSJygwEbf0SS1ysIY0LPPpPrfAMY5u7WRVt/HMaj8h0fjf0C+RYFqtNMe6fjIedzci
-	 ct3qUvBO/y+aXSnaBuzOrrkBBlvA7enZGpK7A/rOAQiAYv2h+O16oLvU9oTnS8LTDE0J1
-	 zjsbWiJYYAFpa4AKKkYYqu0Xz4/24IQiXtNFt3xeGE4gaKVoXu0Dq2RJJeFPOxtheUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307959;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
+	b=kEUF9NAyBqY+Vm2gISGwaXf+kDa7qX4QLKiZ6vBaFPlf7EaouPl8KkobVLAf3OxDNY8h
+	 g7Stt1MMTMatJMln8S1ew0F7/INVXq7+3sEW0flHiZILGdH3PKoW7JXrBvwqDSikLY06b
+	 6y4Fgv0ofIhtICiATnoSCDegs67M/cyCPK9oRfDHYZd0el8C04VTHAFz25b0LAXty1327
+	 TfNy0xE2POM71elAvRjqTp41Yj9nn/y9o6gYf6QggrpEdVl1e7ksVTREdS+iy7qoAF4+2
+	 HmAaMrMQRaILcIyKRlSe41XWzV9IP7plus88p61tZrEhBhie6E/e0RW1NZUwXmO/Hhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02059606A32C
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 14:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02059606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B88606A32C;
+	Thu,  3 Dec 2026 14:25:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B88606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso3516629a12.1
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 06:12:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796307153; x=1796911953; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-        b=ZbMtvNcuzqg+pBWWvrc+Kx6CsMY42C08D0Do1PMe1VvBny/A92mtQgEbRdcUNkDmmk
-         vECa9cqxt78HKbfWe8gZ8uTx2g8Uh/qJOfrJ8fA7mi7ZJx/44Ek4qMZfWLr90H6JEySq
-         ZU2GVkgZx/M26AxGw7NHY+kESRqw7uSIS1LxwzPv54xh8cBdXVteDtiqhrGMVNIDbuH8
-         zsKa4yobtGTdRz3prho8Prz5EXPCNL8KEtDgkyW935qQlRGs3kbpkyDjUhHrXOvZfl7X
-         vAKQBnYI1KI9BFnBqFP/jdjecxPPPHIZGUwsVV4oXf2D3ImpzDHcdCwiUxqKsglVr4AV
-         ESIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307153; x=1796911953;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-        b=dEWxk7tDeleUNjaHQ85SgTGWo7sRE+uKyqrs64IP+1uNSyKO+ng0XnPk8WU2rSawbG
-         JXWOG2j3AtA/dTWQohCNybzS3wnIAGsm/0S36X57dhor7dN8eo42EkWtDhX3zijg47pR
-         19jl7dEK5Ns/Cjab1M3v+hftxHc4JZs8qn4nNIhJd23k3c0/YbPd3SvqIl5UNFFaPAxK
-         m6kyq0wtQYZJfIhCnYQGq9r9pCcKSI15SuBGveB2cNEUjBkq/eg+77K4ku5Jrqlgy8Rb
-         dl1yO/XVfyXzWFtdHfUUb5YJCF02zkyD7r2u/BFUFGgK0NtgxfVMZmERY31W1CyIETlY
-         qExQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8dT89ulhrkI06eoQ2/D0MBBKeY0tJlvx9RrBJH4FIDTeQVfoCHFoKu8VL52b39Hxmp3ZpnHW7Tq4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WAsZTj07nLGzGz6qNFfAqqEbOTaYYjp3gV1PqdTwyHqMhVYCA
-	vA+QRuZTb7kl4bLQYeVVOo6IUIWsC80zQtOVi/7V8kRrcZKCzCKNc0bGRlBWQtAsVg8=
-X-Gm-Gg: AZFdTZeUpSQdN3DWBqkNXq3HvIHZmLRLHB0CWIDOjQeNVFpLNGwvGaYk/g7O29hPTW4
-	7K2yvJXncO8GaWOXaQ0xvzhsEK1ajBG/abNnqTyh3C3Goc+ekJ6rlUiFjlkuZ12DSfPVAzBoyOL
-	E3lg3uskVCpCuPbbV+ZuWLnOvxX4EIRJPKlz/ql3Gj3lwrxfwCZ46STLvQmv1/uCg/G/mGAU2ul
-	xoq1hhtXHkXWVZ3trfYnfEBVi3w1nSW/4uiodUV3SqJK63P3l7v1Ig2oTv/dovZQ1ZenXJ+VqPV
-	l0QpZ1y1p9llGzNdVMxsPPwtVgofog0kksHTdt7dCXlvEdcYIy8D23sObikQndloB5Aa9n5EnZn
-	XgX9JN7BuhXHdEijC549XcJI+YFD3rWiv9vxzrFpFux/gTgYHdau6F/E+9gbdWpUFGk6h0N8ZxC
-	stNbvWnumhdA7xW5OguY0EV8zEFXzf87lRavgCaZKgfMUIEZSNW7p346ONysC1StRemxmKMwZfL
-	elfoCDAyZ6wyW0IEgDz+4erc/VXpzxQz/dDwg48HoDTvLQ7EGwbHhByUNSZO8NaA7+e8HJ1eDdv
-	Qb93+FMFSsmYB2lAqGG+PPgtwZWSdoE5YP6lPZ4=
-X-Received: by 2002:aa7:d587:0:b0:6b7:a647:c28d with SMTP id 4fb4d7f45d1cf-6ba37eb44b0mr21257497a12.32.1796307152919;
-        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fc020sm17079848a12.25.2026.12.03.06.12.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:12:28 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <axF4WQDafr68Mdkc@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <179573913907.519186.16798649738277789303.b4-review@b4>
- <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
- <20261130203738.GC114472@nvidia.com>
- <axE8zBsGqfXQjBtA@FV6GYCPJ69>
- <20261203134344.GJ868208@nvidia.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j;
+	Thu,  3 Dec 2026 14:25:56 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796307956;
+	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=o66O9JSs8/pvGChhQclnOqP/j0tEZenzrvb0iKRMFHX2yIcRBJFCERXR1cJjt98jd
+	 pw1pNeTgP97e2DuEMULr/WvDlmHHoqkNCKINwQBhAzwBPmGtcyu4PQYrKG9pByeI0/
+	 uF1y8XxRq2wgzNvABvHlX6YwO7dKkGrv7Nd13mog=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa~txJGD4BY12761327613eucas1p2E;
+	Thu,  3 Dec 2026 14:25:55 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203142553eusmtip29d5c347e7eb1409f08b4c9cce401b1f5~txJEIx-Wb3180631806eusmtip2h;
+	Thu,  3 Dec 2026 14:25:53 +0000 (GMT)
+Message-ID: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
+Date: Thu, 3 Dec 2026 15:25:53 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -112,55 +64,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203134344.GJ868208@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
+ 9
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axDTLreo7yRoRPrp@google.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+	<axDTLreo7yRoRPrp@google.com>
 
-Thu, Dec 03, 2026 at 02:43:44PM +0100, jgg@nvidia.com wrote:
->On Thu, Dec 03, 2026 at 11:16:43AM +0100, Jiri Pirko wrote:
->> Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
->> >On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
->> >
->> >> After IMA is work will be posted, I'll look at finding the instance
->> >> through the class device instead, so there is one ID and no limit on the
->> >> endpoints of a parent.
->> >
->> >Yeah that makes more sense and more broadly we should have some string
->> >based way to identify the ROT for IMA to use, somehow. I don't know
->> >what that will look like but it can come in a later series.
->> 
->> For IMA, I have following identification in mind for now:
->> 
->> kernel parameter:
->> 
->>   ima_attestation=<family>:<mr-name>
->>   ima_attestation=<bus>/<dev>:<mr-name>
->
->We probably want an option to select a "pcr policy", which defines
->both a ROT to host them and the way the PCRs should be assigned in the
->system. Overall, in a way that effects all the kernel users and is
->visible to userspace too.
->
->Like tpm-non-drtm and tpm-drtm both specify the ROT and the MR # to
->use.
-
-Okay. That would be even more abstracted out config.
 
 
->
->Most liekyl bus/dev is not that useful because we probably won't see
->two ROTs of the same type in real systems.
+On 12/3/26 03:26, Sergey Senozhatsky wrote:
+> On (26/12/02 18:32), Michal Wilczynski wrote:
+> [..]
+>> +++ b/drivers/block/zram/backend_lz4hc.c
+>> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+>>  		 */
+>>  		pr_err("invalid compression level %d\n", params->level);
+>>  		return -EINVAL;
+>> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
+>> +		/*
+>> +		 * These levels select LZ4's optimal parser, which on a page
+>> +		 * compresses 2-5 times slower than level 9 for well under
+>> +		 * 1% smaller output.  It suits data compressed once and
+>> +		 * read many times, not swap.
+>> +		 */
+>> +		pr_info("level %d compresses as level %d\n", params->level,
+>> +			LZ4HC_OPT_MIN_CLEVEL - 1);
+>> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
+>>  	}
+> 
+> My preference would be to just return an error.  We should not correct
+> "bad" user input.
+> 
 
-True. I have it in unlikely case there are multiple devices of the same
-family and user would still like to pick (like 2 tpm devices).
+Levels 10 - 12 aren't bad input today. Zram accepts them and they compress
+within 0.05% of level 9. With the vendored lz4 they select the optimal
+parser, which on 4K pages makes the output at most ~0.25% smaller
+while compressing 2-4x slower.
 
+The clamp is there to keep existing settings as fast as they are now.
+-EINVAL would instead break them on a kernel update.
 
->
->In practical cases this would be selecting between FIRME and (firt)
->TPM, as an example on ARM systems.
->
->It probably makes sense to offer a fixed MR option somehow, maybe that
->is defining some policy on the command line instead of subsystem by
->subsystem, I don't know.
->
->Jason
+If you're fine with that, I'll return -EINVAL in v4.  Or I can drop the
+patch and pass the levels through unchanged.
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
