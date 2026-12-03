@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339137;
-	b=MSfEq8RHHGIQMPXICmumkMG5wNoPJuQ9fM76kR53+2USfGNOAnSAydWfA642hT//nooW
-	 lfRCmGzsTPRqzHpP6l6rn1RzlXbRobNIV6VfejVM615dazOVurIWKtVCjmT8lgVqCQY+J
-	 Xd4mIAPACbE0oJ9R64r4DQNSPN7dz5DUtwp3e0iyWV4HJf58ER/vLx0tO1YFNO4Q4LYzl
-	 leA0V5fFYRHhzhxWC2GuUt+L3qGZET5x5iW/SXRE5uvGkCXSB7l1PdeYEd6PljG20qhRo
-	 Yl6CyCZjDq3kMnxdXB2y4RAu1pHQwxlWet7Bsvm5piFSQS4/SKRJBYUD5ruEf2D0d/w==
+	t=1796339238;
+	b=4aLESx+E1HhRFi9I+sy6hqSRPL5c8esRgZInMMWU8YXsle0jHjMenQ/2MHHw7QkeGnf2
+	 JRf6Bm1S0pHAiAMoC26/n0fkFpro61ZROg4UA3WhiRGtTvGamex1AWKBOWHuWhvGvb38F
+	 eDDMhnRvLo+snVwZSRBccTGFwSSRRST1O14/RyxstTuaawmmxuv/vaqwFdqZ5oRKsiS0A
+	 Fi9OjdbIG+5wMAeea9cAgOdDpwE+qpGH84d8co6ucC9cHGGB5BNRMjgpeyGGBPxfLL5qu
+	 EAs7TDxMFjcObAVxgq17jLIDu2bzkppO2mODqNqvbKu2x+T8mLA/dtUSQihYNPcN2WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339137;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=yiI7zPPbukPOmCB9N1I82tFX8U8K3MLTVCp5BmO1dh4=;
-	b=Lulr4eQK3Xwoy89EA3hoQTts4ANlbODwtaoYULeOBWKHE89gklxQYOWP46HDAsZk5Kyv
-	 KyI45YUkwogcmfFqjajvYPCoNV6qLyWzFnFjinwV9ID9EP2Tl3a22c7zc5YlpbjWG/98S
-	 Z26LSKG6807Gv/dyA8tLBxC+4urP1y7FknOWEKd1wiZ6rY7CrYdEAPFDw0qeUegdtvxRj
-	 D5psM4xKljl20zQqdylAdWlUM61y/y+v9KQR3VNpYESUqYRgHguuv4rcidduzeFpuqUVG
-	 46hYCVCIZQkG4rgthe52rneBVcekMABB1t+g2YXiExxAZoDtiHpNDS6DqNiSTVlfzTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339238;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
+	 References:In-Reply-To;
+	bh=FCvvo4xZynu0nsOoB9AZsaCSIwwpPXLDJDXIznnI9Yc=;
+	b=xEvVEphoXQ7gB8Bau5X0SChTAvOpoqRENwAOMF0Nd4+duD2LJmm1bmU0pC0VVLNV5wDt
+	 NCcxUef8VvGfb6Y4csHXy9exS55pDbtfqDIzZJnJLnUBNXT/1ImHHHcpl+CwV6UzWhOJ8
+	 EAeTVie7CfMhjfX73L7w4npTgEGMTM5judv52Zp1n0P4g1wftdshFOR0q/bhJq/4PzdYG
+	 LWwt/Yq3wmAI5iRfno/13VzNIriMQ+OxT41x93sn7Ma7Vnx3NWtXiKlDGYzF6fVpMca/p
+	 W2yNTfxCm8EQaq5Ib3L0C6zpLDo8A+rBxdvfpTWTkUeRmqWkZVW5/HXv7LRcmqdhauQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MX9Zn0ag;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cs+jx9;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45A6606A32D
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 23:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C80606A32C
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 23:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C80606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MX9Zn0ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7721F00931
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 23:05:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796339137;
-	bh=yiI7zPPbukPOmCB9N1I82tFX8U8K3MLTVCp5BmO1dh4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MX9Zn0ag3IsjpgSFPJmuATygtf6PrPn4XsFo4/p+q4izlBENYpLRZp1o7DISQeANp
-	 FH1c3Lh+LKFgdw2c7rfWWErNLKB+4KJ7KPUZcA9DZHBiLpB2yZs7UpZouvkv3LZESa
-	 V0f6ypynb93JsNGbmax8peWUpI34KyDOtYkYYmYkZdZHHw4tcF7GwizTb2aRbASc57
-	 P4a2n+OOK/nNlmwaGqit0NYm7FKvGnjjUdoZQ/tGNFU40A7vzcf0QEvhuyUgmEcsxc
-	 tlT+FLm/w5C0rPMMhgPS1299Na9MCYG/LK3MUfZT+gdp685Gm67Mke0LGC8SyEuo1Q
-	 DVF+PrXZFdQ+g==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c51d158acc6so80460166b.0
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 15:05:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFe6Zp0K15zS0vshSh6MEKw6TlwliKdDI1Ml9Zv04NJ2K6yfNeJcxd6tsy7QUGVDfOff906XFPL7DI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//NtX3KzhhldU7tWWyyOko2M2YTn4V3jWWIUdLsd/3ok/VHkv+
-	UiG/AbdgcsYDi4UfFLP1uWLeLuWaYmrRJyIEohfT+z/o047fXx0+K8U8VU36WkWtPl7jkpJejQ8
-	drB/KiFdutqaNzZ7qqC7Fd0zYCkfwh54=
-X-Received: by 2002:a17:906:4fce:b0:c51:1e51:6e5a with SMTP id
- a640c23a62f3a-c5262187aa8mr7670666b.15.1796339136185; Thu, 03 Dec 2026
- 15:05:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cs+jx9
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so3020445e9.2
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 15:07:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796339236; x=1796944036; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FCvvo4xZynu0nsOoB9AZsaCSIwwpPXLDJDXIznnI9Yc=;
+        b=Q2cs+jx9KpahwSShMiPa+Djd07zF43bJmkghapYIF6QhHEU8Igd/tnmhj6Fndj4H6X
+         qbgXr+kjJsNqxLDW965crwVuuFU1rONLN702cBQnQTEwycA1PpJ72VieI6CtkOkgIdEY
+         XHv+8LJzg7apkc0Y217is95ACg0J/r72mOLRJ/MlsHZ+G4KpEnPvV4fOG3LAudIXBsFB
+         R66OMGEMfzcHNWQW6Ftc7U+zJgXhpxNpjYBGFzMNBsQ+FVEqUDlFexIKq/OfEWjFNYia
+         XJDij7q6QZsGI9MIws1vH/iYp/V8DjDLIMAo3chY6gqWXnpjnIe7SYJrItW0AyDw/z/3
+         xegg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796339236; x=1796944036;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FCvvo4xZynu0nsOoB9AZsaCSIwwpPXLDJDXIznnI9Yc=;
+        b=ouqwZNZORMh0fF5v1qyhqCO6RF/Vzk1F2jHtqZEhDp/3m77mF5OqYU5B/GmyPTkZuD
+         SOn1sxLgMfDvsTUHiRWmY7GiyCDPw93ZYv8SHqiEbNj3he8IA1+1v0wCYbV//oCfs8hq
+         DIuP3yiRbmsZ3E7EaYbw5B5oZkGVuXILlvuZKKoMVbXBxHnS/YHm9v0Q8Cp6CaiROpL1
+         fCOGLHSBbuufvyBu1eiVRDHm6yJ7i43rq2zGLllX7gH3NbuqBaM88WLNSxT0vjeou4Uf
+         MVVZb/iTnr8FaM1SGfXv44I8gyf6CimuDf/uxhJxFKtA3N2VoGnn7TJsxRMOtTKqmkxe
+         Pj5A==
+X-Forwarded-Encrypted: i=1; AL+hErHC2ucwqFflR1574V9tsERwz4bibcv4Y11v0bmu2pfK7S0QyQp9JgZwfQk2P8RA1XZNH70Ykd0JWVE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/j7ke2mMSUv7IHNw34ghIAEQNkZlMw9ZZQYQuvGrShCcqnlqIL
+	msLLYX1QbuYOhgnqiaaGH7baWDBYHkA5ZqszI50XypjT3S8wGlqZemqX
+X-Gm-Gg: AZFdTZeMIcLZfCAELQCifbfCqr2tGxYulIRnBO06ObaweQG+KqjQeeIzMgHhwez+0+p
+	VmtcU2nJj5G1PaftXkp6zj1MeG7NhCJMcu1qY2mu9uhhmuxHLMWYefzXevSq7CjKsnAOo7UW9iL
+	yKso3k5H5Wx/cbrCB8a25cT6AGMfG57zmdXhp4cN3/aQHK0pVMgF8/Dx5apXvJUepcr4EU6N+1x
+	MbZkoivY18ffJuRSTL53fz0R5dlwnjJ4pC0bDWYHn1vkifScXv0fn51+zqy/8AceS5VvJBQT3yg
+	Z6oBWuFbM4GNb9fcvNmcB3CBJV6IcYYBhbPXhwPqF/TxWIa13CmKkbbsCLLEYDg7kyB8xMTgl12
+	Jl6lmNWG7ZM8xX0elRiVEmEpVRF3218v/EGLU+hX/Du/5CPm0rH7ETChBDFY2saqyE8c+KiphSr
+	RWmQYoXIbDfIvVFlMFvrdsYb02M12Wcvz3LWG8+pvG3Nx3zwJ85lc5YylSpPam7fS71ahq04svz
+	roCXMrgoSNTQ+yndscmRmpMPlDjXTjQbNqTkBDK8RsexyQcKH9jrD2KMvlvAhlVNme8aM9/mtMj
+	WvQnvzTfOqt3AHHEWIdwWe7Epg==
+X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr2439545e9.20.1796339236482;
+        Thu, 03 Dec 2026 15:07:16 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea298de4sm7706825e9.1.2026.12.03.15.07.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 15:07:15 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,117 +86,181 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203220010.1302207-1-nphamcs@gmail.com> <CAO9r8zOsyFWcB3omX4aHu8Snfrc-bsv50EMygK0b_wARPwVWMg@mail.gmail.com>
- <CAKEwX=MtY-ivj4xGiajVV1ePy4XH_kJ93kFQirehUHqmcveD8Q@mail.gmail.com>
-In-Reply-To: <CAKEwX=MtY-ivj4xGiajVV1ePy4XH_kJ93kFQirehUHqmcveD8Q@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 15:05:24 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMPfr1M69LjrUiC_s0VL2qEVRck_jicGM5iE9Ws3seLXA@mail.gmail.com>
-X-Gm-Features: Aa3M54qYeNvYX7-TyiTMe54BBoSMRcJVeaBu7A-wH4TQUe0wWxDNbss2qvZWxgM
-Message-ID: <CAO9r8zMPfr1M69LjrUiC_s0VL2qEVRck_jicGM5iE9Ws3seLXA@mail.gmail.com>
-Subject: Re: [PATCH v7 00/20] mm: mandatory virtual swap
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Hugh Dickins <hughd@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Arnd Bergmann <arnd@arndb.de>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
-	Marco Elver <elver@google.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-	"Borislav Petkov (AMD)" <bp@alien8.de>, Jeff Layton <jlayton@kernel.org>, linux-doc@vger.kernel.org, 
-	cgroups@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=049e4ba8ee2dc3100e4361fb97c2966e971b4cd61eaa7db98b3f6687b60d;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 00:07:14 +0100
+Message-Id: <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+From: "koraynilay" <koray.fra@gmail.com>
+To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
+ <amir73il@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
+ <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
+In-Reply-To: <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
 
-> > > II. Design
-> > > ==========
-> > >
-> > > Patches 1-15 build the optional vswap implementation, roughly equivalent
-> > > to v6 in functionality. Patches 16-20 then make it the common layer for
-> > > ordinary swapping.
-> >
-> > I assume that if we decide to go this route we will fold these patches
-> > into the series (i.e. start with always-on vswap to begin with)?
->
->
-> Let me try that one first. If it's easier to review then I certainly
-> can give it a shot.
+--049e4ba8ee2dc3100e4361fb97c2966e971b4cd61eaa7db98b3f6687b60d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-I would expect/hope so. Thanks!
-
-> > > III. Mandatory vswap
-> > > ====================
-> > >
-> > > In the v6 version, vswap keeps separate virtual and direct physical swap
-> > > paths.
-> > >
-> > > At the last vswap sync, we discussed making vswap mandatory to simplify
-> > > the implementation. Patches 16-20 apply this conversion after the
-> > > optional vswap implementation.
-> > > Anonymous and shmem swapping use virtual entries throughout, with swap
-> > > counts, swapcache and cgroup ownership held at the virtual slot.
-> > >
-> > > Physical swap supplies disk backing and raw hibernation slots. Its swap
-> > > table records reverse mappings to virtual slots, so backing reclaim can
-> > > find the owner directly. Compressed zswap entries live in the vtable,
-> > > removing per-device zswap trees. Initialize vswap automatically when
-> > > CONFIG_SWAP is enabled, and move virtual-only fields out of physical
-> > > clusters.
-> >
-> > This section should call out the extra memory overhead when zswap is
-> > not used. More generally, I think the cover letter should call out the
-> > memory overhead for zswap and non-zswap cases (I believe the former is
-> > 0?).
+On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
+> On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
+>> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmail.com>=
+ wrote:
+>>>
+>>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
+>>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.c=
+om> wrote:
+...
+>>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
+>>> >> ++------------------------+--------------------------------+
+>>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
+>>> >> ++------------------------+--------------------------------+
+>>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
+>>> >> ++------------------------+--------------------------------+
+>>> >> +|                        | ``FS_XFLAG_PROJID``            |
+>>> >> ++------------------------+--------------------------------+
+>>> >> +|                        | ``FS_XFLAG_HASATTR``           |
+>>> >> ++------------------------+--------------------------------+
+>>> >
+>>> > Still very much not happy about this section.
+>>> > How about merging only some of it with with XFLAGS table above
+>>> > For example:
+>>> >
+>>> >> +| Flag Macro                     | Hex Value  | Xflags mode | Flags=
+ mode  | Description and Constraints                           |
+>>> > ...
+>>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Case-ins=
+ensitive lookups.                             |
+>>> >> ++--------------------------------+------------+--------+-----------=
+--------------------------------------------+
+>>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Case not=
+ preserved in directory lookups.              |
+>>> >> ++--------------------------------+------------+--------+-----------=
+--------------------------------------------+
+>>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Project=
+ ID value flag (VER1).                         |
+>>> >> +|                                |            |        | Updates re=
+quire ``init_user_ns``.                     |
+>>> >> ++--------------------------------+------------+--------+-----------=
+--------------------------------------------+
+>>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Compress=
+ed file flag.                                 |
+>>> >> ++--------------------------------+------------+--------+-----------=
+--------------------------------------------+
+>>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encrypted=
+ file flag (fscrypt). Read-only.             |
+>>> >> ++--------------------------------+------------+--------+-----------=
+--------------------------------------------+
+>>>
+>>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a column so w=
+e
+>>
+>> Yes.
+>>
+>>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) and hav=
+e
+>>> only 1 table instead of 2?
+>>
+>> One table, yes.
+>> Writing all the flags there like this and their hex values:
+>>
+>> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
+> (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
+>>
+>> I think it's just silly and has no place in this doc.
 >
-> Yeah the former is 0.
->
-> For non-zswap backend, it's 16 bytes per entry! For the forward and
-> reverse map. We can get rid of the reverse map, if we can get rid of
-> cluster readahead, and implement a different scheme to do
-> swap-cache-only freeing. We can do it as a follow-up.
+> Hmm, can you check how it looks? https://koraynilay.neocities.org/vfs-mas=
+ks/fileattr
+> (don't mind the unclear writing in the note above it, I haven't read it
+> manually yet)
 
-This is per used swapped out entry, not for the entire swapfile size, right?
+Ok sorry updated the html at the link to not include the hex values,
+that is indeed pretty useless since it's just a matter of reading
+fs/uapi/linux/fs.h.
 
-> > > IV. Benchmarks
-> > > ==============
-> > >
-> > > Highlights
-> > > ----------
-> > >
-> > > The largest gain is with zswap and its shrinker. Host usemem throughput
-> > > rises about 47% and wall time falls about 32%; kernel build wall time
-> > > falls 3.6%. With zswap, usemem free time falls about 10-11%. MariaDB TPS
-> > > rises 11.7% with the shrinker and 6.8% without it. Mean p95 latency
-> > > falls 12.0% and 6.2%, respectively.
-> > >
-> > > Overall wall-time and throughput regressions are mostly a few percent in
-> > > tight-memory microbenchmarks. Some separate costs are larger: cgrouped
-> > > SSD usemem free time rises 3.8% and host-zram free time rises 7.0%.
-> > > These overheads are a tradeoff for simplification: ordinary swapping
-> > > shares the virtual layer, removing separate direct physical paths.
-> >
-> > Do we know what the specific cause of regression is? Is it something
-> > that can be optimized later while keeping vswap always-on?
->
-> There's a couple more places where I can optimize. For e.g, on the
-> free path right now I'm separating the reference dropping and
-> uncharging options, but those can be merged to save memcg lookup work.
-> I think I might also be clearing the zeromap bits twice - a simple
-> check might be able to shave that one off too.
->
-> I can perf around a bit to see how much we can reduce it even further,
-> but FWIW though it feels like I will just be overindexing on some
-> microbenchmarks :)
+Thanks,
+koraynilay
 
-Yeah I am not saying we need to do this, just wondering what the
-options are if it becomes a real problem. Thanks!
+>> If you want you can tell the story about file attributes, some can be
+>> access by one API, some by another and some by both the story can
+>> tell about the template of the FS_*_FL and FS_XFLAG_* constants etc
+>> and the table could be keyed by the attr name (e.g. ENCRYPT)
+>> and the table will say for each what it is and which API can access it
+>> with which mode, hence:
+>>
+>> | Attribute              | xflags | flags  | Description and
+>> Constraints                           |
+>> ...
+>> | ``NOCOMP``       |   -   | RW  |  ....
+>> +------------------------+-----+-------+--------------------------------=
+-----------------------+
+>> | ``COMPR``          | RO | RW  | Compressed file flag.
+>>                  |
+>> +-------------------------+-----+------+--------------------------------=
+-----------------------+
+>> | ``ENCRYPT``         | RO | RO | Encrypted file flag (fscrypt).
+>> Read-only.             |
+>> +-------------------------+-----+-----+---------------------------------=
+----------------------+
+>
+> So you mean only saying the attribute name and not the flag/xflags
+> macros?
+>
+> In that case, I would still keep the flag|xflag table as it is in this
+> patch series (so devs have a visual way to know which flags have a xflag
+> counterpart and which don't)
+>
+>> And then somehow also represent masked only xflags, maybe:
+>>
+>> | ``MAYSHAREEXT``   | MRO | - | Maye sharing data extends with other
+>> files.             |
+>> | ``BTIME``                   | MRW | - | Birth time (modifiable on
+>> some filesystems).             |
+>
+> Yes, but IMO this could be done in the same table as in the link above,
+> just like all other FS_XFLAG_*.
+>
+> Thanks,
+> koraynilay
+>
+>> Thanks,
+>> Amir.
+
+
+
+--049e4ba8ee2dc3100e4361fb97c2966e971b4cd61eaa7db98b3f6687b60d
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxH2IgAKCRDmj22qf5IG
+XHQ+AP9iNGpq2UesCbuRsvIApVy/szFhmoLIOAQEP1ecoNMJNgD/UMw8wwhk6paW
+gLMd1FL5F9Bha4HU2j8EatW3M5sKkAk=
+=4mj5
+-----END PGP SIGNATURE-----
+
+--049e4ba8ee2dc3100e4361fb97c2966e971b4cd61eaa7db98b3f6687b60d--
