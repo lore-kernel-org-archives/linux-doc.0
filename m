@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796341560;
-	b=0EbAD3Vg8H1g1968S52Qk+Nd2nLV0OhJUTW7n8Tw+p27MaFYp2uXG4Wgx/jj/tdUqJ3F
-	 /sdgn51w0Xw7BoKtTHlWZHCdi3MqAZD9r8yKKDIVbkKf5lkzGiiw8LIFRxsK4Q9SFv6xI
-	 eYdrax/krbl6ky43nTP5ejReJGGVGUk+ryii/yGaylDnDrUBDxJ+Bcn5pNTpLhhJVv+eK
-	 H6v+tdyboyzQe6WfSk0daYhm5CXJzN/3HiEh/hiN9iHECVuQ6YKi5C78FfZNjPtTUsPSw
-	 4Bjz9q/WNpNRasSjc2NFa51EHJ+P+nezTVx5InlkjvrimGrmHbTFTC6UODr6I84M2Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-	b=xRmX59JtorJmBXUfB41PMUwGMkOxPK/GdW4cQC69nCP+oTHcCMdNKyM4iElmzdYYhvaS
-	 1NJdyKFWxUlWxIyQOUmKqDU3dmO09Yd/6tyvlUD/iUV+2aP+/KMpihs3A0dtZnloRvPaM
-	 kFQ+eL2LvCV/mjad98aIFyJnat1g+dKUlMO9bZ3AECSrgRlcUrnK6/QhF/qBe3lGF2OQ7
-	 tCjPRZ1cyWV8LgOqTEc8865lK8sp9TRCc7vh7Jhe7qzRvvHbHgIa07o82zSL8WrKrYVej
-	 Rk7lXRQWWgdogWLtrCybh5eK544RqgcaB7VDLrA1Q9jp9tZc7kVYxDciAdjz/8YVdwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pA+j+cC4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796341789;
+	b=bI/0b/eM32auyGmIB4jezhVl/MxmPIKx+XvDx/6ATfdNfYP7/OgBjkKqZgoVigRLOk6D
+	 B76sYGwGycXnNQmc3xAQBVv3d6fy1FRHRtzJk/PrKBIsKkto+bc2YCbNq3JxYWhiRebvW
+	 vmtuBX2ZEhF4Y2viGU3I9yOCumZubeyZX1QX05IX7SrBXSzxK5vQc0VOtBVb01i57w56M
+	 JJE33jT9soiheQ5ramrQ1kCpWuqVmbdEnMukUDVZxvSWrxH6WKq9jO9e5lcAy3lpaOILn
+	 KuoILbdeAPaI1a+hc47Jw35dcBy7A330IBkxpsH47WKxS81M0FKM9q0O2fFPMlD275w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341789;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
+	b=3dx5/mJtgzLKsfW6zYg5lIcEORs1EBOQ9WsvPNDsp7q8xPoi62mPAE00UM/r4+wh2CDN
+	 zrlYSyO1d0X7n6ACMM/o0AtyNkgddAVNnf9pIAzyrjEG2jJNZObbug5LQHlBdrw6Y3AvE
+	 j1Fse2pqcyBRESTZa7ovTBgf95E+mslaNyLs70uSzjMivSUqlC5fPVHPzN1NcnDkvJPoh
+	 oGutZLqz4JSSpNXmm8dI/GdhUSm60OmI1i3aCNQEGx5uOsSOXTIRTKH7KPXX3Gg4ID3tZ
+	 VyO0IBVoEUpSF0vGbOxSrgSW7Qgav6q99E8Ay45PTCA1P+weguC8E/7t/LvZeDgnYbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=reusswig.codes;
+	spf=pass smtp.mailfrom=reusswig.codes;
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=DUuUSOgl;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD07A606A322
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 23:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD07A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B8F606A32F;
+	Thu,  3 Dec 2026 23:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B8F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pA+j+cC4
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so68262666b.2
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 15:45:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796341558; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fdmecLmjdysqQ7Prt1l4YvTZcnHtWq9k8mn1H87Ub6ECOI3+dXZCJ3OPxMay4U+XU8
-         zU1aN1g/KjhNMgy+BtTLRgHQ6cBVxIgNwOSINAlSX69qyFmUKunRNkE0mNCCmoIruDB/
-         xmd2e2AVl0zuBNCwoZKTfWhLzpMr7aFaoszgD856va16QTw/OH3gYxRpar9J1f626Zqf
-         dZopHSEP0eoXEJM2xY2SJVq0LrGPtTbCqW08pYKmy0U0kpnw3k7eBJvt2xwXsknaVLl6
-         +qhT7BjhdsHGQbqsAihdm1DRNdndgeWBFxfOrBqemBNZnZ9oPqEZOjhisvbrvi5nkPMV
-         Yd6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        fh=OcaFVLNHJNkg18t7dmgmHoo7JuLbEbw5/xxpQ+LZ7EY=;
-        b=jscnVOso+UXSmOWOwdb6HwQEdV5iFmjdWy4LoeqRWWLffDpbi9kpGPPwRWY1LU0X4x
-         D+p4pveThomdiK+CVlrUm3ZT84pgEKQY2hZ4FgK/15X3+JMw1AvZQBGK8MLM/kfH8yyK
-         XkJCqLMuIb7mu60azW8Pmoa9kfzjFExO52zqjQoFgudi8Z7eb1UyrQmuum+XwDHlqErn
-         WuF0SJKnu+DCSum4nva7Pn72N9Fen4cR2LO63qGKt0iKNinLpjPYcBqVot3PwiTh7QSh
-         81mQ2NntUMPfJOQmkitNm0U7ahzZVoxj8q27gvcmSzc6Zm7NajnBDu6h2G9z8vaPYpQ7
-         Ez2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796341558; x=1796946358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        b=pA+j+cC4Gpn4j+6FROj5NtdbsO/5/VG1OZ8Yw+9rGzNG1uNl4NcU4Q7swj9USluQbs
-         Lor5y7LPQiNeSuvMrWN15ncBVOK3449YeDv7UBb9C/SS1HOlEytUYy94c7IRzVizv9ih
-         mxZTPK3d4uI1gbQ1RgwaXF7BR2Eb9dveMPfZXFXkQkXiMMHEvQDKFc+Vx+7G1g9EgJr9
-         rEOLQ2YTH38S3JnoHCitLcN5mK4HIJ8zmav3gFNuSR3gUQja64cUUXVJoimeDM3hv5Tr
-         047yiqIf73YIx/C3Yd1GSI7VWYNH1CDjFum/46M2t3qPnbnImYlAWufqJO3jr0QNqxvO
-         qW2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341558; x=1796946358;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zVPzGc7CaCALOHJ0ZrKI7tBE5uUWRqOrpicyv2COOo0=;
-        b=CSAtSNApd8iumer921G9UQ5Y1GIsX2B7ZpvMVIv75zzsfSN8H5s0LpGMGDt1Xg4YCy
-         1VdIdSs80i693v54Uau3js1UCeWXv3+OMjFuvbOQMxj1cE7zRCMbAVXiBK9vD5mzfHpR
-         earhSTOgZ7D9qAfG2c/hZ762+XwMo7AC45DAxglqr4SYTP54/IRwJFEQpCg7GCj7/0E/
-         AVQ4kV/hCOGRvCiUA6tRRJIKUJR41RESjeyzaghEaLlaeoix4nWLn/4Mx92T0OBUGNtf
-         PKFsJtzMF+mf7CDCshM6DBTgpdCGWGgawkyCKIiedu3WuiIQrt8+nLbufPlJ5pCV3CM5
-         qlSw==
-X-Forwarded-Encrypted: i=1; AL+hErFX5O0Se8uUhUhzNAdvdi9dWBfoX5au9sIPbngNgOyzPJrvgrrTQ+Yw8KWxYfkySCmfQOBOEOa/MZM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Xem4NtUEM1enSXGT37g9SsFAQgdmgm6pTCJd47jdSa7Nt7PzY
-	LLDHDl1s1KZfgxXEFRxD+0m6X2n5+7fn+vjKeY2hw8mXxkEWk0LfLLASvCqBL6vr1ADqeXZWQMa
-	WphbKGJMB0BSEGZNbw41HDNiLL5q8aqI=
-X-Gm-Gg: AZFdTZek0R5CXAKRHMRFYv5/CAnMwr59IspwzjtvO5ROAHQdybIZBR4B+AvRoL1ja7K
-	HEp3lfsGPRkrwgPcMqSnb/Kkmoc96+1P+S7G0PtrzxZEZwvRo7RMR59XIG654WpDFJiNopjC3Ww
-	AHvu1Rj2VLtZgIntmmdD1oFvcw7tHPIJoVD28b917PM8Zl8Cfv9qaJhF/EWBOohDDn1htLqxjd/
-	/3zokIBc9HmbXGztTXGxkQIw2F69BoVfREo6eKQRHRTiMyhesZ4NJ3LFVDaBiEis11/ZL0PXuLr
-	3U6GzB1ts3FIxOM2N1xU5nqdYZWakSzWQzbjztSt6FmLFtVm29m+MI7zF1ZahRDNA4PE3WJ4sba
-	kD7QZAD+25NWWZb/WOLX7nE/8kVw6lmd5rWlhiceouvuCblI9e262U9xmAfEnINCkdAB+XQ==
-X-Received: by 2002:a17:907:7289:b0:c4d:28ba:f221 with SMTP id
- a640c23a62f3a-c52624d20a6mr12024966b.42.1796341558133; Thu, 03 Dec 2026
- 15:45:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=DUuUSOgl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
+	s=protonmail3; t=1796341784; x=1796600984;
+	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
+	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=DUuUSOglt0NbTc3E3NBvgNbwLExtrmM78B9oxQ1TW1uK91mpx1zatZNwxVV9gdCdP
+	 Y3az+Jw+AFGKyRmm06Rk5pDhrqELX1G3JB6x/T6wm47j6JkYV8F7q3DBu8hEDLJqSB
+	 peRA5yzOmJlGyExMTPemvyczKJMUct6OSwpvDMRItdYIUp1NjgheqDnd5WRKMJR6OY
+	 FothgTSkUhENFghTNCs2J0bNEexba3CCCUN2Yu58+RmfM8HixLokUl07SHc2SZO/MD
+	 WWj7tzug0Zxv69ejWUHatCGF0wBBR6T9p9XFEg7cbla/wpwCy43obahPgscrYQD6S+
+	 Yh7/IT5g8Wjxg==
+X-Pm-Submission-Id: 4jgWZF5M7Sz2ScNb
+From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Date: Fri, 04 Dec 2026 00:49:14 +0100
+Subject: [PATCH 01/10] KVM: nVMX: Allow CET entry/exit controls with
+ enlightened VMCS
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,178 +59,217 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com> <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
-In-Reply-To: <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 00:45:46 +0100
-X-Gm-Features: Aa3M54oh-XtkiZ1_9Zkzi2rBbkLLsuDm--NOTqF8TrfU_sBCQq_9nBJma0TYwFY
-Message-ID: <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-nested-sss-v1-1-57de06f58b2b@reusswig.codes>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
+In-Reply-To: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
+ Vitaly Kuznetsov <vkuznets@redhat.com>, 
+ Panayotis Katsaloulis <panayotis@panayotis.com>, 
+ =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7962; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=MyKlpgUuwLA6OnJ9oUUUAsNYYt0kvoCXT6oyIcZaCps=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAIxWwcC1l4/0+mqhbiJH3+pPJeBC+QihuZd
+ MS5aot3wW2JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIACAAKCRBgbnKEZUxr
+ ggQuD/9lJiN0CtO20uPi2mJ4oo1jrZtUtwlTp8DqSK0Avb0Hd6zGvPfhQRCpZUWlsGWghRJQjtn
+ zxVzrvPM+DMizMm929c03TQtWMS+2J/17Rc8wpURbqZDZ/3Hctvj/MXRTZc5vY4SDwoqlt/A+GX
+ FD98weJQlIUjmT8YvsEgqdMy1XnAfxyY/5zPHQBMyfcCuhXwGTHU4OtT/sPl0jGMe6BAOfjhgx4
+ lSsobIJTQcA5gNa99BalI64rnmGa0/G3vrS8Cno8hLp7JHkigAeDwcWZAh1QFrxxzz8iUljC4+f
+ cdg0yzskQ0UIvw/zObIhp8F7+zrJjPS4JRJQG1TLWqN50ASgRQXr2Q34IrsdPgsIQ2EbpREmQm9
+ eAZzGtXWuMaWY2zu1kqt76Q9Rie1y7SMdcBcTcrKH5rQTKOSeT3AwhUaZO4rUBduyi44qgzX7Xc
+ dAcGgkuBTz0XgNYDuCbJuEiYpIi1CAaOAqZ1tbvFnUgoiCtAd+o+vKijDCKB9uF+Xm/r/dol3I5
+ 2Tnuc9QP6UT2QDwLkJieFH1PH1agqjkFWnMPr7slThizOHif90eV/rY1D/yEklU23t+RcBLEa8R
+ ySCdRLWcEfJmKzlbTcSzTgf/FMF9Q8J3L0Wp9WyvlPrY9uZ1IqhVEdr57Jczu00peCUuT1FsGtG
+ 6zmioBeJ7BL9Ijg==
+X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
+ fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> On Fri Dec 4, 2026 at 12:29 AM CET, Amir Goldstein wrote:
-> > On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.com=
-> wrote:
-> >>
-> >> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
-> >> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
-> >> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmail=
-.com> wrote:
-> >> >>>
-> >> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
-> >> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gm=
-ail.com> wrote:
-> >> ...
-> >> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
-> >> >>> >> ++------------------------+--------------------------------+
-> >> >>> >
-> >> >>> > Still very much not happy about this section.
-> >> >>> > How about merging only some of it with with XFLAGS table above
-> >> >>> > For example:
-> >> >>> >
-> >> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode | =
-Flags mode  | Description and Constraints                           |
-> >> >>> > ...
-> >> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Cas=
-e-insensitive lookups.                             |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Cas=
-e not preserved in directory lookups.              |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Pr=
-oject ID value flag (VER1).                         |
-> >> >>> >> +|                                |            |        | Updat=
-es require ``init_user_ns``.                     |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Com=
-pressed file flag.                                 |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encr=
-ypted file flag (fscrypt). Read-only.             |
-> >> >>> >> ++--------------------------------+------------+--------+------=
--------------------------------------------------+
-> >> >>>
-> >> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a column=
- so we
-> >> >>
-> >> >> Yes.
-> >> >>
-> >> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) an=
-d have
-> >> >>> only 1 table instead of 2?
-> >> >>
-> >> >> One table, yes.
-> >> >> Writing all the flags there like this and their hex values:
-> >> >>
-> >> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
-> >> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
-> >> >>
-> >> >> I think it's just silly and has no place in this doc.
-> >> >
-> >> > Hmm, can you check how it looks? https://koraynilay.neocities.org/vf=
-s-masks/fileattr
-> >> > (don't mind the unclear writing in the note above it, I haven't read=
- it
-> >> > manually yet)
-> >
-> > In my eyes it is ugly, because it looks like a page from a spec, which
-> > is not what
-> > this doc is about, but I can get over it if it means so much to you.
-> >
-> > How exactly is this:
-> >
-> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >  +------------------------+-----+-------+------------------------------=
--------------------------+
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> >
-> > Less informative than your expanded form?
-> >
-> > As a design/overview doc, what is missing to you when you read this?
->
-> A way to see, at a glance, which flags already got converted to xflags
-> and which not.
-> While I like this because it's informative, thinking about it it would
-> be pretty useful for the
-> > Please document the rule that a filesystem should accept masks on set
-> > only after all of its writable FS_*_FL flags have xflag counterparts,
-> > because FS_IOC_SETFLAGS of a flag without an xflag will fail with
-> > EOPNOTSUPP. Until then, use get_only_masks.
-> part from the first email, so developers can see how many of their flags
-> need to be converted and decide if it's worth the effort or not.
->
-> This way they don't have to grep around and still not be 100% sure (or
-> they just make their LLM generate a table like this).
->
-> > As a design/overview doc
-> Personally I don't mind if it's in this exact doc or not, but if not,
-> where would we put it?
->
-> (I am also totally fine with keeping 1 general table like this
-> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >  +------------------------+-----+-------+------------------------------=
--------------------------+
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> and have the table with only the conversions by itself (like in this
-> patch).)
->
+Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
+offered mode-based execute control also when it uses the enlightened
+VMCS.  Windows Hyper-V then enables CET for its guests and needs the
+VM-entry and VM-exit controls that load CET state.  With eVMCS,
+nested_evmcs_filter_control_msr() hides them from L1, because they are
+missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
+EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
+neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
 
-We are talking past each other.
+Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
+HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
+the clean-field groups of the entries that were commented out, copy
+them in copy_enlightened_to_vmcs12() and the guest fields back in
+copy_vmcs12_to_enlightened(), and allow the two controls.
 
-I didn't mean to remove any INFORMATION that you included in your
-docs, I just proposed a compact format for the same exact
-information that was in two bloated tables inside one compat
-table, so I ask again: what information is missing in the table
-format that I proposed?
+This alone does not make Windows boot: Hyper-V also needs supervisor
+shadow-stack control for nested EPT, which is added later in this
+series.
 
-> >  | ``NOCOMP``       |   -   | RW  |  ....
+Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
+Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
+Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
+Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
+---
+ arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
+ arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
+ arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
+ 3 files changed, 29 insertions(+), 32 deletions(-)
 
-is a non converted old flag entry
+diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
+index cc728c9a3de5..f00e4edf1e6c 100644
+--- a/arch/x86/kvm/vmx/hyperv_evmcs.c
++++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
+@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
+ 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
+ 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
+ 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
++	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
++	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
++	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
++	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
++	EVMCS1_FIELD(HOST_SSP, host_ssp,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
++	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+ 	/*
+ 	 * Not used by KVM:
+ 	 *
+-	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+-	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
+-	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+ 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
+ 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+ 	 */
+ 
+ 	/* 64 bit read only */
+diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
+index 052b62b8ed8e..a6e9210e4fa5 100644
+--- a/arch/x86/kvm/vmx/hyperv_evmcs.h
++++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
+@@ -104,7 +104,8 @@
+ 	 VM_EXIT_LOAD_IA32_EFER |					\
+ 	 VM_EXIT_CLEAR_BNDCFGS |					\
+ 	 VM_EXIT_PT_CONCEAL_PIP |					\
+-	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
++	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
++	 VM_EXIT_LOAD_CET_STATE)
+ 
+ #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
+ 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
+@@ -115,7 +116,8 @@
+ 	 VM_ENTRY_LOAD_IA32_EFER |					\
+ 	 VM_ENTRY_LOAD_BNDCFGS |					\
+ 	 VM_ENTRY_PT_CONCEAL_PIP |					\
+-	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
++	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
++	 VM_ENTRY_LOAD_CET_STATE)
+ 
+ #define EVMCS1_SUPPORTED_VMFUNC (0)
+ 
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index 1a98f28651f7..a7c8bbdfe4ca 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -1758,10 +1758,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->guest_rflags = evmcs->guest_rflags;
+ 		vmcs12->guest_interruptibility_info =
+ 			evmcs->guest_interruptibility_info;
+-		/*
+-		 * Not present in struct vmcs12:
+-		 * vmcs12->guest_ssp = evmcs->guest_ssp;
+-		 */
++		vmcs12->guest_ssp = evmcs->guest_ssp;
+ 	}
+ 
+ 	if (unlikely(!(hv_clean_fields &
+@@ -1809,12 +1806,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
+ 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
+ 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
+-		/*
+-		 * Not present in struct vmcs12:
+-		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
+-		 * vmcs12->host_ssp = evmcs->host_ssp;
+-		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
+-		 */
++		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
++		vmcs12->host_ssp = evmcs->host_ssp;
++		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
+ 	}
+ 
+ 	if (unlikely(!(hv_clean_fields &
+@@ -1932,11 +1926,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
+ 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
+ 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
++		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
++		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
+ 		/*
+ 		 * Not present in struct vmcs12:
+-		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
+ 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
+-		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
+ 		 */
+ 	}
+ 
+@@ -2046,6 +2040,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
+ 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
+ 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
++	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
++	 * evmcs->host_ssp = vmcs12->host_ssp;
++	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
+ 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
+ 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
+ 	 *
+@@ -2054,13 +2051,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
+ 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
+ 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
+-	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
+-	 * evmcs->host_ssp = vmcs12->host_ssp;
+-	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
+-	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
+ 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
+-	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
+-	 * evmcs->guest_ssp = vmcs12->guest_ssp;
+ 	 */
+ 
+ 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
+@@ -2154,6 +2145,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 
+ 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
+ 
++	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
++	evmcs->guest_ssp = vmcs12->guest_ssp;
++	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
++
+ 	return;
+ #else /* CONFIG_KVM_HYPERV */
+ 	KVM_BUG_ON(1, vmx->vcpu.kvm);
 
-> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+-- 
+2.53.0
 
-is a readonly converted flag
-
-> >   | ``BTIME``          | MRW | -  | Birth time.
-
-a masks only flag
-
-What information does it not describe that you want another table or more
-columns to describe?
-
-Thanks,
-Amir.
