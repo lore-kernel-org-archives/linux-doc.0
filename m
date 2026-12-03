@@ -1,112 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297945;
-	b=ovt5syleSyc1btntq2ULPNjplt5+dIwjGjt9WcvYFYe699hZyXt4lnK3rPDjtRU0JzAg
-	 oKUuJw1OE4zgNDIPpIVx+H9jDrrIiWGBkLCIqh14d0j1fCY6pC+4g/NhH67fA2TTSRtRW
-	 d90n1G32gEc19VHMEqOoT7wcOkkVQ+R8J4yiFaLsywgAVMYrrOffL9b++LApTehiRgzq3
-	 d6e5Ei9smKqQ2Y1KRXxR8wTNMAqB0+e7J3YNaRM2KDTitR14Tp71OHC7YkYf+PCS/pn5v
-	 SrZbPvhjs3+K3CAVMF0IVk/6UXseyYo4nLjya7SCHee1K2uBkFtZtUXyX60LTcauAuw==
+	t=1796297959;
+	b=H1POeG/DQEMC36P65uFYW4S8tGr5LKHpPBQxBEClL42ZWlBOU8jnTokANfoKRnW68ZxV
+	 F8emazTWEGIDRwJgtwwqIg03FyYbdzxFuDDArgse/vqaHz3J4UJqcQMH5bV9xSFzhntE3
+	 xStdIhZKFGN0jx5OiPR5WiGfYbr6tYtKfCYwIORPhJdDI3Czg7zl08wzS5vZWNXXbBA2r
+	 N3vXIkmzhoTdM7BEkQ4OFjZ5urwJ3Tn/uCJKDPnBwqboa2nrWN/M4kGTls5Jz4c748pBh
+	 6yGHsorBXsKjW4+hQSqJIpOiwtQOJYRJs0XbVCaQqGu4NmTNh0/EwRJ3oUuGilCfG8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297945;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
-	b=MFVW/AGSI9A8mUr4gNMDJ83ItVjbCK+WFRDHAF8LzJz2/7YRvtuhmrV8j7ALNDDoDxMC
-	 hb01GWsT4LjlvONmhDofz59wXffo2DSqfYrJcQ0YELl146bWSuILU26dt9TgrBw+WqDQY
-	 koFW6hEDgLfM8PaNVndfric7eC3wMUemL/JNCyWtPEIcsSMlw4SmUTT7CmbM0VOjV3YIH
-	 v116BINnJNadYwVYd5DwtgHaPKmnQorwYPu8qsEvVbOkZdD/aHYloedtXl8wPvX3IWtUk
-	 iNe3k6EwtImivx5BZD3RMk/VUIRziam/YW7Il4Xi7cVMTR68OI7G5+G0v/b7nKFqXfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297959;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
+	b=vt3frDhezygdd0qytHK/2mj2LL2jqn+SawDuw7gVqdqTaVoCGiMay2X0tv0SlCd1wuMt
+	 bX+DRXo7Zxqv9nzREFf1Oym1Pm8RXKu88WBhbr+LptRuIFi1wHotHgI6l8xVKCq6W4dlq
+	 pIqBNJvw/KruKY2DjHvd9F1VS+/byXkXq9naCpLxoviPdyzBHcICvwgYIsfsn8BFRp2ml
+	 NqLYrTKikG5oopnxrMivqll/QPN6NE/Cqz/9HMaH81mSEGqgTt4SdqO9ltXxrhSeTgI15
+	 h/lOqd7+2C/8FT8HCSOV22wX7w60ru8O2yBDJswLAARO8yDnmsrleYwrX4+EhtRL0/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rn4SxUPU;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sYNxssJL;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sXQZSqsl;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A02Cf13L;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096FC606A32D;
-	Thu,  3 Dec 2026 11:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 096FC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583C8606A322;
+	Thu,  3 Dec 2026 11:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rn4SxUPU;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sYNxssJL;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sXQZSqsl;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A02Cf13L
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1630B22C62;
-	Thu,  3 Dec 2026 11:39:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796297943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
-	b=rn4SxUPU1Aickg8GSEzjlSQZ73t2Z3BnNAK1qlc3WM8tHN08qF2SS9QnDB4ZmniFF2IaIn
-	11K5rI/f8xzKy/YaxybPL6HYT30oFyg/rFtjTiWIiHmBwDHdjxhk/e+segoDICsqAiVBn7
-	OHL39SjYvZBwlPNElfFmk7bbcoZ2YjQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796297943;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
-	b=sYNxssJLz8w1euE9EQUizIfSfn4SSnbF2AGI5Mwx/JL+u5PNMjvircCY7GFGg0UGbvLi+b
-	P5AN/8to0FlQYvDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796297942; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
-	b=sXQZSqsl+uy8OooigRY2dOBRmXkiG2cEJrhucKwgrpokcKDmrSDkREJ08e1dV0Sj78bf3B
-	RqPYr43M0XbPQXKvaLXsIbhppmoSzYZ6uzIrsjD1akniECiKFjTQvhChQzPTPPdSnrECsZ
-	dbZ+SuUPzJ+xZBHKhB/Z+1iiINZTrZM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796297942;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
-	b=A02Cf13LdzTzSFEL/4Jzg9bjgOyNqKqE+XaRIodbXYFHFYss4tI0bf5/LvtCdnM+rGyS59
-	yk3dnLf5heQA1oAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AA1321348F;
-	Thu,  3 Dec 2026 11:39:01 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d10uINVUEWuVaQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Thu, 03 Dec 2026 11:39:01 +0000
-Date: Thu, 03 Dec 2026 12:39:01 +0100
-Message-ID: <87cxrivbje.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Prashant Aithal <prashant.aithal@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ivan Orlov <ivan.orlov0322@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH RESEND] Documentation: sound: fix "binded" typo in utimers.rst
-In-Reply-To: <CA+tAuhM-jZ2ivUzcPVSQO9mGv0fH0LnnivT_cp_2r9odfgW_8g@mail.gmail.com>
-References: <87cxrl1lsn.wl-tiwai@suse.de>
-	<CA+tAuhM-jZ2ivUzcPVSQO9mGv0fH0LnnivT_cp_2r9odfgW_8g@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgk38fn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6671F00896;
+	Thu,  3 Dec 2026 11:39:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796297959;
+	bh=zkKfSQtb30Ku/2CQkfALnP9qKzuIObdkjHwip0slT58=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Xgk38fn6nInA+amdXEWdKzojtn7nN1U3KF1RhwWtLCYsH6ukPmnM6vI/MFj+uKItE
+	 DHhZXpfZmaOKkF+d834aDzWLF48z8vLheaoWz1ndhuyhW47GcvxEFAA4Ds+mWLNeY3
+	 Tasz2AOu77bCN55D7OP2jQQZRdM+jd2sOOX3B06/8VCIb/sEeQ0gyZUKvn0I+hECUp
+	 wGVqa7CnmT8f3vL2Gcgf83UTTNFnDf66mjPyeGHWNJ9zgjqoXQRs4NAlCqGZvfJzoW
+	 UyTKMI3q4bxXhBHxbw7E49JaaeBJhTr2FMXepe2TwliFTolKuTt7RxWzWwqdpt8JNl
+	 e4dLbnNpTZbWA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:29 +0100
+Subject: [PATCH v2 06/35] mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,59 +51,133 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,perex.cz,lwn.net,linuxfoundation.org,infradead.org,gmail.com,vger.kernel.org];
-	RCVD_COUNT_TWO(0.00)[2];
-	TAGGED_RCPT(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,infradead.org:email]
-X-Spam-Score: -10.80
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3101; i=david@kernel.org;
+ h=from:subject:message-id; bh=W+RMXmJ11W15Efa31o5arL5YXUNAOzqAPz2JILD+Dy4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rSpxSp+nHLMOs8Xn0819H1um3fHmc2tkjWvFB72
+ 2n7hGQ6SlkYxDgYZMUUWYKC7xu8fLmuttqNjxlmDisTyBAGLk4BmMifNoafjNOSipj5ZM7NyJja
+ LvtLMHn/j+r9+5u2hF+4sfu11v4N7IwMsyxm7T7adklbZe991di2oh2me25qhd42MjPx1rjz56o
+ 7OwA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-On Wed, 02 Dec 2026 21:18:15 +0100,
-Prashant Aithal wrote:
-> 
-> The past tense of "bind" is "bound". Fix the typo in the
-> userspace-driven timers documentation.
-> 
-> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
-> Acked-by: Randy Dunlap <rdunlap@infradead.org>
-> ---
-> Resent because the previous submission had a line folded by the
-> mailer and could not be applied. The patch itself is unchanged.
-> 
->  Documentation/sound/utimers.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
-> index ec21567d3..c9280e972 100644
-> --- a/Documentation/sound/utimers.rst
-> +++ b/Documentation/sound/utimers.rst
-> @@ -79,7 +79,7 @@ So, the example code for creating and triggering the
-> timer would be:
+If a COW fault of the owner of a MAP_PRIVATE hugetlb reservation fails to
+allocate a folio, the owner keeps the folio, and unmap_ref_private()
+unmaps it from all other private VMAs that map it.
 
-The same failure still seen here?
+We mark these VMAs with HPAGE_RESV_UNMAPPED, such that future faults in
+them fail instead of looking like the data was lost.
 
+However, when a process whose VMA has HPAGE_RESV_UNMAPPED set forks,
+hugetlb_dup_vma_private() clears vm_private_data of the child's VMA,
+including HPAGE_RESV_UNMAPPED.
 
-Takashi
+Consequently, faults in the grandchild of the original process can map a
+page cache folio or a new zeroed folio without any signal, silently
+losing the data.
+
+Reproduced by forking a child after writing to a folio in a private
+mapping, exhausting the pool such that the COW fault of the owner fails,
+and letting the child fork a grandchild after freeing up the pool again:
+the child gets SIGBUS when accessing the folio, but the grandchild reads
+zeroes.
+
+Let's fix it by keeping HPAGE_RESV_UNMAPPED when clearing the private
+data of the child's VMA.
+
+This has low urgency, as it requires a failed COW fault due to an
+exhausted pool, followed by a fork(). No need to CC stable.
+
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/hugetlb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 68d90c7297921..f64c3293fd109 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -1218,7 +1218,7 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+ {
+ 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
+ 	/*
+-	 * Clear vm_private_data
++	 * Clear vm_private_data, except for HPAGE_RESV_UNMAPPED
+ 	 * - For shared mappings this is a per-vma semaphore that may be
+ 	 *   allocated in a subsequent call to hugetlb_vm_op_open.
+ 	 *   Before clearing, make sure pointer is not associated with vma
+@@ -1227,7 +1227,10 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+ 	 *   been called to allocate a new structure.
+ 	 * - For MAP_PRIVATE mappings, this is the reserve map which does
+ 	 *   not apply to children.  Faults generated by the children are
+-	 *   not guaranteed to succeed, even if read-only.
++	 *   not guaranteed to succeed, even if read-only.  But keep
++	 *   HPAGE_RESV_UNMAPPED: if the reservation owner unmapped folios
++	 *   from this VMA when its COW fault failed, faults in children must
++	 *   fail as well.
+ 	 */
+ 	if (vma->vm_flags & VM_MAYSHARE) {
+ 		struct hugetlb_vma_lock *vma_lock = vma->vm_private_data;
+@@ -1235,7 +1238,11 @@ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+ 		if (vma_lock && vma_lock->vma != vma)
+ 			vma->vm_private_data = NULL;
+ 	} else {
++		const bool unmapped = is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED);
++
+ 		vma->vm_private_data = NULL;
++		if (unmapped)
++			set_vma_resv_flags(vma, HPAGE_RESV_UNMAPPED);
+ 	}
+ }
+ 
+
+-- 
+2.56.1
+
