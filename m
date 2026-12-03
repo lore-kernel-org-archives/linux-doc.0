@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322688;
-	b=nLJ1AHpXwuIKcOIaupaVaXje73z0UppotycTkDlMNUEzszifuwAoG0JftO1GS1NA2MS1
-	 sI5rlAMOzrvmGJuvCZc+FEZShc56lqW4oLvlOJVLyn6c7Is9gHXH1duGxWrxo/r0FVpLO
-	 0Ey7JzGXgWgWS4EiwRpKVAIUoPONet8eTtwTxTLewwRQAvMGeuy6NFmP0zmqdJmIYY4PM
-	 f8NGtNtt86OI+9iiLqeNkbYUZonFxFjCIY274FrCb7+4p5bOps3ca9rzCD+0cKsebL7nm
-	 80W0Mmg4SjPCbmrZdE/K/8qV0z389clzT9mJeQZxe4+JPZ39n+sQJUoCbHhT9CRp9Sg==
+	t=1796322845;
+	b=imfhwUnzNMNwoA7Zcqem4qTw3CFLKwI+0VG6yVGAur5NnM/QpRJbfr9vZRzMCQqLmRz0
+	 0brSdgiwWoMDyZHIGlhv0P4Q5yG6x4WtREcgibibG8+ORqVmR+EM273YhmP5fa0BDRq8J
+	 QnK8ievlWbE+OBuYp4QB5t0uv+fsbPkJ4yoL7Jf6NLxckWDmzsZL1P7ghOPLoTuSqalD+
+	 l0epworm8kNjNhmBRYIAqlhgRBZ5e2FOcb5BiR3UTOmTE6J/7AXMwH8f64P0axOValvl/
+	 Lum9MCXSfyJqWcRjmCkSo70AC0uukzvi7tDysvxKUmy/IHLILk3HJ1+ITyz1wDMMm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322845;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ahGbymhhuiQrir7Hyi1wd62LQQx4IH1kWn6O+5LzY4k=;
-	b=sQeun46serJ9tUEOQWQviri47p8y7rQdz2aqQWAail719pYE2F2z5AK9kUcqlpVXnH2m
-	 4uwPw5Ap8Tdqm7Bndjp1eYMBpmgszyFBAKJtf+mB802apzbqPBhT9LXsMWW0qV7yQdPNb
-	 diu1n+lKyMH0JPX1EEB3lgaQRkWjN1Wvmp5SgyMWXZdZctnIuQ75nXicnc0SA8fkBhF/3
-	 6c15Xa812+FViIpPTg+uic0kcoYOJNnSqQDIjeyfhCM0zpPcISTeSoSPVxqbHU9WNes0d
-	 F95fPQUBEvRe/8OY7SWsEEW6P0SVnMv2/mC2EvINVlWQg34oqE13yv54kyJRSnJALqA==
+	bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+	b=1XSjdQAxoTraVN8JhSeB8lpRUXlRLpGZcn40K+tpaZWNScZ0POv4u4HBfxGDOtZLRITy
+	 rJwZsrlppe161+x1bHEnFGAgraLvP0XRcn8GXVcw7l7tafP66O9jud67ks9aetALl7zlJ
+	 An3bAISDaCVHgomPnQTw2dM/eifJ5hGw5KdLZmfjhoCAzFqSV1DHs32zlMtGxvd3Ipe5g
+	 3oaTXfEOd+EZxQt0zQa5YJvN86ij2divgiBufQb4fu2S5ImPCdWXyBxLLHEOlsSzza2nc
+	 1FUWOW0LFLiXvyf0ylgOPXYj/xqpQ+nCzzvj+2bfnK+mtgb5TigUtWMvywLY5M9WANA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XWmOsIiV;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E87C606A335
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 18:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E87C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D1B606A322
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 18:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D1B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XWmOsIiV
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862b2e1885cso193328a34.3
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 10:31:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8615cc92488so148900a34.2
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 10:34:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322687; x=1796927487; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796322844; x=1796927644; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ahGbymhhuiQrir7Hyi1wd62LQQx4IH1kWn6O+5LzY4k=;
-        b=XWmOsIiVPCi0JUYQmt4r8HVyhop12MvAhOhfeEDX/wGVt2s1dztCKarf1DiXT2KYsV
-         yVyZ19Khss8n7pc7zdUGI1AIfidKAg77rs+XZEuqLG01wUQglq63Ip2Stykbz/AaBga4
-         ymUu1f+TwOXfK8m7U8LdPW1/088PfT+5UBFBq8Unl6RVI1PUaZt1VuspNy2yaJLqO5MK
-         2xQYR5/c51Uo1v4WyUOVYmqLld4x0wWQPw+elVJNgRdc0EyrV2CQh3wBt/7vt5cgk3C6
-         RSSfsOefcA9NclLHyTriefstKmMXIHySiaFwGTcR8nkhpfmoeu1jrzH3KYm1jra6KEXM
-         mD1w==
+        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+        b=QrmgD8dLL8Fl1nuD4591NJWi+CHp0pDIHb+7W3txCTYLaXEm8hL2sicUl7hDT2g4qx
+         lvQlBTE/OQSPx0UFst5muOO8Q1qK5zk3eyUmOZNEKn55XEeMKqREu8efmlFr2tXNkeb1
+         lvhALg+OkYCbqPOwaOq86qMkSxCVPDnzBcLuoM3fOa2Vh5v5e1M6+aHOe8f1VUARfWuV
+         VK7RMmNveD/ydQHT4teA0kdPxEb9Doct4/sCKmeysTn3XxBA1G/jLh9JgDvRDwJaJ7W8
+         /nh1JrHb6RFgt+ktxuM81YPIYumQRu2Dv11pvTQ+JuLn2y5cS5lm/0nJXvwCBO4F2VsB
+         6hUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322687; x=1796927487;
+        d=1e100.net; s=20260707; t=1796322844; x=1796927644;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ahGbymhhuiQrir7Hyi1wd62LQQx4IH1kWn6O+5LzY4k=;
-        b=Usrh4JMMM7OYWBCCottW+9iyahthkUDDQnZ/0Ao4EYqcORqShjqd66m1QrYcBjDCbH
-         6wnuChfmSpSnr9Xnf92s+ukuqPolkWpdNTmaXcd3pmdxW66ankAPqNKt5nAzIfihOnsu
-         BTKUQEzJ7VwNyMM/0koLf03zHJ5qCm/1GNpycqe3dWbcfXcU+GBN1bcJzYJ5dL4VFztC
-         YX0WZLN7BS2xNVeBDGQ1Y0ulXtJAgJ/xfTfh87PC67mgQRkdC4DUnRo9f8xdMyV0UpmD
-         DU097nk4Ok9+q2fYAW07/mFped3crsHOlQpqOmUxBHUG7RmkUXsvNbYsY5fimsSXZ8B4
-         plVQ==
-X-Forwarded-Encrypted: i=1; AL+hErFe78TKhBPN+nqV3lnCZLqcRwZJPr/IM0NOPWygEOL2owJnILtqGiNHVgkK7K6VKoWwEknPPAivYMM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/M3xTgh9FjI8v72+gGcWTU+P9pZkXmCWo2EEIbfXBHmQ/VlC4k
-	bSlFzQ1DC+YA0ddjV1MuH71loojl2+zXudg8CV0wqt5rXbNjxiNmfGURlw9iJg863/xPy+ClIjP
-	3rXl6oMEOA2ErmECsCmR7uwm38g==
-X-Received: from jabdp35.prod.google.com ([2002:a05:6638:1ca3:b0:622:bd1a:1ecf])
+        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
+        b=Mgnu8kkIJmRTYE9JuVywahxR56NKEoeL/kMM2zDhSfye8jPckYawq+JErbRl55Z7kY
+         bpeZHecI67vPDcjhkNnNkBi0EV4aGYV8WVBNCag4y6xkTuDpYt9cCgI81kiAVcp2Xk88
+         4Dt/sDLiknWeok5v1ZBdqkMfO9ALVy7k1t6g9qRoZUUyCevYGoCKhQe6XOonjJ11myYc
+         xzhUX+YjarbsbQnSRRwO//vFiQFwBoicNwop4Tlz5460voYHq1hVyiBOl/NAempzlfsT
+         KCXnSZV/LT4oECidTStXG6E4FtAGJ4dP5MHZOgdsmVye40zyps0xECp2bZR4+hkOFMHG
+         m7Xg==
+X-Forwarded-Encrypted: i=1; AL+hErGClhD6oeJuq02yZwqpOvEylKC+lnx/cWfsE6LZ1kD1AeZCw1gDZJPQFCEAquBrwqxUrdjQ2KMSOJg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CHMESGzEL2Vzi0uj8gx1BcNQWoGCf4AqyjYcHUoKGcMhlcQL1
+	6Nfq4BjiSb7nzVBRNPrz5FxWw3YuUvO0cdtOx5vWzUHZSH8oIGo4Lls5/ihY0Ir0A9S6xN9tDOx
+	sxE5IOwexlv5lA/Rdcrs2eafoSg==
+X-Received: from ioop20.prod.google.com ([2002:a05:6602:2594:b0:9e9:db36:fd4])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:f026:b0:71b:d0b0:4d54 with SMTP id 006d021491bc7-71bd0b050d6mr7082562eaf.69.1796322687074;
- Thu, 03 Dec 2026 10:31:27 -0800 (PST)
-Date: Thu,  3 Dec 2026 18:31:26 +0000
-In-Reply-To: <aw9iUehGO1w7zQ1J@kernel.org>
+ 2002:a05:6820:55da:10b0:71a:f794:49c2 with SMTP id 006d021491bc7-71b39501d54mr26992739eaf.55.1796322843995;
+ Thu, 03 Dec 2026 10:34:03 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:34:03 +0000
+In-Reply-To: <aw9rQfH3OEoPPKMg@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,10 +80,10 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-5-coltonlewis@google.com> <aw9iUehGO1w7zQ1J@kernel.org>
+ <20261119185215.632334-13-coltonlewis@google.com> <aw9rQfH3OEoPPKMg@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203183126.2133556-1-coltonlewis@google.com>
-Subject: Re: [PATCH v10 04/33] KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+Message-ID: <20261203183403.2143499-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
 From: Colton Lewis <coltonlewis@google.com>
 To: Oliver Upton <oupton@kernel.org>
 Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
@@ -103,15 +103,11 @@ Content-Type: text/plain; charset="UTF-8"
 
 Oliver Upton <oupton@kernel.org> writes:
 
-> On Thu, Nov 19, 2026 at 06:51:46PM +0000, Colton Lewis wrote:
->> As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
->> while the vCPU is at vEL1 or vEL0 (for example, when entering a nested
+> On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
+>> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
 >
-> vEL1 and vEL0 aren't real things. The only virtual EL that we have is
-> vEL2, i.e. running software at EL1 under the impression that it actually
-> EL2.
->
-> The patch otherwise looks fine.
+> There's no reason to use the RES0 mask. If one of the FGT bits you set
+> depends on a feature that's not present in hardware then it's up to
+> *hardware* to ignore the value.
 
-Ack, thanks. I'll change this (and a similar reference in patch 16/33's
-commit message) to EL1/EL0 in v11.
+Good point. I'll drop that masking here.
