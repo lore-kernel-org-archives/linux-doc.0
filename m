@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314523;
-	b=i/BPKx5zI/vkoEhIuTHjKveeMkdLDC+v9dDe2MyKK7sIvDWC1IG+X8A3Mh5ZwTVWXjgN
-	 sKSIr/RyaBVazM3NobRC4nllo1u0T9ld58d8oxe7T3o0EklvwwSuwRJATkMyt+gNNEmqp
-	 ueuJ6vEO3y5bI3sWqka26eH5mZm5xIa+zFnbNQnzqpALB0Pwj5grxP6IKKhfXYYheDbZ4
-	 Qj12E3sNft7Ptuz2A+0K0qf2RLI3tpEPYiwpQOLVrk086jnALlBtojFZySzi+pT/7bvNx
-	 ty1y6cnlIwWo10dc4RsUFuDZ0cKaxeo/rJW4EhDx/4Lej48IAssOmSH6pqSeATE4+fw==
+	t=1796315725;
+	b=mChgHlFbzSi+jZkJb50PehcBvWjIQ9mqJxNSwjz7zsPajrbVWMr77xK9/X/7mk/9CMtE
+	 Qrx+1YGobcVzmNuPhYi/BsFcQwExTF33jWYn79fX+PnR09rubm68/n5TQ8A+aSCWQDT4V
+	 9Riwho+Lh6rGerWP0ChgeNGN42rTVvOA3ieeUWdOivUau+wltyUWORy7KBY/XzAxkk3JT
+	 I7Qb4Ff30CLgnun5zHjOKZQ/U2sRDbz+MgonP9V0nN/b6KbKmFu2juw0xLQtDjJKLB6TE
+	 pRNp8O2e4Suy0ao350h/aKER3bboKm9EtVoaCHYoB+4v91WKjEOuc2W0K390Ow64MEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314523;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
-	b=qIljoBoUBaiXTdiUyoWwr8uHLIRdgqO1np6hEQkvxVblZ8QTWxQq/Lmia6YsyhAWP8tc
-	 UYzlWaeilEIsi+cEr/mwQtwzHElBKY73vE9am3mFOnup0jgf7HssfXsMC+PgQPnSk5gnv
-	 J4DmX3+BpVuGms2fqSMNWRUDiXM39fgaReSK/wBaJpnfRPB5C/IhEqbw4NVb9o0+F0joz
-	 WsO6VoQc69vuagNWLwQEY6mju3dlvRkY32MwT+lcxjZbCnKtwF5xwgOqvJmreAg17jYZl
-	 oz+68eOiuJX8rnCiZsJhI/J3IXR+lo5aKVgNcZMFTAzyDFlrq4cc8Vbfj5OjoMIoyKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315725;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=;
+	b=LxaMuDO+uOpkaLdjKnPSXpvtBziFjpTFyK85aCALc9Zmr4Ryhf72s4qaVla/dvhNU/WT
+	 2BMCwf/Cn/He9b+/eONeQsOpR5oWL04K02k8xevik/ei+awnQ4xdXBUNaCTzhkejzRp7D
+	 pwna9Vhde8BCjTzhsquB1hA3pWIwynRXQSa8xRRia8T/OJXpthbg81MvO2kERZbE6x4bi
+	 qQiBKEe7FwR3IDXW13VaahhfV24uZj+hY8qhF69DpGiCqA5oZIXsDKK0Vo9/oM81wiBKk
+	 /wSlkLtSqME7qTxQbIeO+opsW7f2rJsRUe34AHJysu6M3bDrRIMJyEiSKAnrMx+JZqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F4B606A337;
-	Thu,  3 Dec 2026 16:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2852606A322;
+	Thu,  3 Dec 2026 16:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2852606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AAFD1F00896;
-	Thu,  3 Dec 2026 16:15:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314523;
-	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=aQWhuKnyiq6Uiqbynz2eyhfI+OatBQTNLKIo7AfjvFWms+49l1FCkf328k++CP7QQ
-	 tDcSX7qdI7penvZ2gRbiF0+RBsHxQ7thtu3ota4nIAUCe9JnInFs8NOxp+f2p+kvd8
-	 N9irncoReiUWfAuzgn4W0elau7Y7pTUZ+ySPV9UlyIBNSd9w2oGzvUGYJAUuDYPYae
-	 GcFzZSsVcrDAlrYvxCMQ81siQ4g/6AB3PXe27ffUX/lboSq/T7hiz7HgBqazrASLtj
-	 B8UHWXQ6xXrkj42yDGM4BdNa+fMnkXBIpECfLFA2YdCFo324sUo4GeAyAjFJhYtEZE
-	 1KG5Iw63tbbtg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 355EF198003A;
-	Thu,  3 Dec 2026 11:15:20 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:15:20 -0500
-X-ME-Sender: <xms:lJURaxGPD-62RBiwUuvehRoksHt5HrMSDbLtQuXkBAvSpqxUCe2y_g>
-    <xme:lJURaxIEZNSR2SAUQoAThVjpV2KOIRsHcrOWNz2OcXgFMG7ooNnix0Tp1j0UTzbJI
-    2XRdlXRlxbHT6y2QbpQzRyf05tIYENPi6IwHIRsMWbuyOdxGZWPhhyx>
-X-ME-Proxy-Cause: dmFkZTFG6foWzo6yftxjdr265sX7MnV7kNxbgfEcq57JkbfF7sXvNHT21Y5jInMb92KhQh
-    qZuEmoeMHUHqNw/RtNT5GQfpJccjiYcBNxmzhgbAxxSLJQuJUvpLYg9O3Z6Os/dPz89OCF
-    poSywk8NMDk4pVSt7Nt5XALGZMuuvr74lzaw/uL2wcXYLg174gOG26E5W/BRNtjNmzRuu0
-    //vQPM2HIM8mwETDY4pcFO65KZQ/H3cJCIYmbEdkZTFXN8SKebX2WAAByboFixIxlPcyjd
-    gh4KXwhGXX+ZGNLz8pDMT9nXiIw4cItDj8SH7zg14L2kAXxB7fldvWpSB3XrAZF2JZmXCg
-    JKB/cQCs0zr9n3Zgj6JiqfVCWll7H4dsxsWmjwhZItauel9DeslDmxHRktcmQsgWkbsdPM
-    QbCpT1lpGGl05fCNJ7Wm2iUFqplnQCsNZz8RUf55pC4rWch1tT2qgOQUsPRhDRzLokkqCk
-    //kY4vABGiMzh1rIdG5Bel1/zozlNeO+JfwzFCEHzvuyEy6UMIO/Qnha6atd4dpNcGVbMs
-    xj1/eswQ+pwz0nr8wc8b7exqQKnikin/tmsTG/3N8UmfFGKvIWnXG40kBEqGGbwyEJqwsq
-    UH5D80tWAoWSEoTMRTsV7HLLBguVk1g4+H08Gp9Td+Gqx3E15VbWcnRltbig
-X-ME-Proxy: <xmx:mJURa_XmhAviwRolSVl5CwTlOu5ycVrYXn1XP_QhTlHkJxtv1nptPw>
-    <xmx:mJURawpqYQgnowDciiXvEXUuCPVS9lazOvC0w1KJ9iH917PNCzNOww>
-    <xmx:mJURa0d_Y4gi2KADr3BqyeNAjSgtzVxWXvjwWx9CYRZSJyKqozRyMQ>
-    <xmx:mJURa2F6DX9IwgJpvYJEev1t0n88RqMrchj2TANg15x7OsDwl_bSHw>
-    <xmx:mJURay1I9Ho5RHzP0nVlds4-oTyMUSHd0j3v4qIOsJGumA7uFo_NLnDl>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 31435F80096; Thu,  3 Dec 2026 11:15:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9m3-0019Le-VQ; Thu, 03 Dec 2026 17:35:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:From:Subject:MIME-Version:Date:Message-ID;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=; b=FX4apOo1duIbWeXtuUTtOaWANI
+	9jhCHL1GVQP6SQUCYPX7E6TLGl5C7cW4kl68iCia//htfTx+tJs1FyA0IWHqLBuKDNEuF+rmu5eBR
+	wOEiHxZ5kvOIymfq4g5TG1rrxQetT90a42+uwu/NxYec14HCon88ckEWP/Br00NPE9pVePRmD82CA
+	NpkBa2O4yR//W9e2LFqv5jXgKFm/kOGxQ4/d08ZOLdX555RUaPO9RX0NeJ9PIBeza3yY/wIuCY5/s
+	3MDF2XLnvxeE+f67BZshU5J2iMj4wHVkgKf2ky1ZCWjXwaiBCQBGUHz99x19zD2AKKUCajiVcv0xP
+	GZTazLyA==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9ls-00023k-QW; Thu, 03 Dec 2026 17:35:00 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZ9lg-000rQi-W8;
+	Thu, 03 Dec 2026 17:34:49 +0100
+Message-ID: <01aa6029-f304-48c7-b4d0-03a33a1e8ea7@rbox.co>
+Date: Thu, 3 Dec 2026 17:34:47 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,57 +66,39 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aiv10jouAmtc
-Date: Thu, 03 Dec 2026 17:14:55 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Dave Hansen" <dave.hansen@intel.com>,
- "Pankaj Gupta" <pankaj.gupta@amd.com>, "Thomas Gleixner" <tglx@kernel.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Cc: "Arnd Bergmann" <arnd@arndb.de>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>,
- "Marco Elver" <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
- "Tom Lendacky" <thomas.lendacky@amd.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- linux-kernel@vger.kernel.org, "Mike Rapoport" <rppt@kernel.org>,
- linux-mm@kvack.org, linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
- "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
- "Karl Mehltretter" <kmehltretter@gmail.com>
-Message-Id: <fbce8196-0017-41f6-bd3b-c21a7bd19339@app.fastmail.com>
-In-Reply-To: <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
-References: <20261203113547.250526-1-pankaj.gupta@amd.com>
- <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
-Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
+ vsock_for_each_connected_socket()
+From: Michal Luczaj <mhal@rbox.co>
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
+ <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
+ <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-
-
-On Thu, 3 Dec 2026, at 16:20, Dave Hansen wrote:
-> On 12/3/26 03:35, Pankaj Gupta wrote:
->> +			This option is best effort and may break the mutual
->> +			consistency of the various memory descriptions provided
->> +			by the platform firmware.
->
-> I'm not sure folks are going to know what "mutual consistency" means.
-> *I'm* not sure what it means.
->
-
-I could explain what I meant by this but I suppose that is not your point.
-
-> Why don't we just say it can and will break things and stop there? If
-> folks want to know more details, they have git blame and the changelog.
-
-I'd prefer to refer at least in some way to the fact that it may not be
-possible to reconcile these with descriptions coming from the boot
-environment. But I suppose even mem= and memmap= themselves could be
-contradictory.
-
-I'm fine with reducing this statement to "this may break stuff when
-used incorrectly"
-
-
+On 11/30/26 18:14, Michal Luczaj wrote:
+> ...
+> I'm happy to post a patch, just making sure I haven't missed some good
+> reason why not to.
+Here it is. Stamped "RFC" so it won't clash with your in-flight series:
+https://lore.kernel.org/netdev/20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co/
 
