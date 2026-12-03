@@ -1,75 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291469;
-	b=hyou7yo+Zxgpbcw4PpeXDkfZWBO09zfC+7ew/31QzobbU+BMrdY2m7GwUPiAYz82R2KX
-	 oGfQM4ZR5RrDxgHHeXefYU1IkXmmsx6V/9UW96uMh9TmQEVdRV4R6fnd56Qa9MO/WQaKl
-	 wFLDxmZr44OHx90z7sAq1x9Hhg0o20K6qeuYUzEhNYSAt+rPKAQe2Bttik6ZneuLJFboJ
-	 Tt8uDUWoVDtwrtCr5sryQW6JBNN+nZko+gZWiRJiYcfUbadivRxrXqFt18TG444UtPB57
-	 OXIDam9pAkdWjfhFNq/+vBl8b3SHBqXxVCuKSy3A43swUgD2QP4rQ/dngbbY9WcLrNA==
+	t=1796291613;
+	b=w5dF0IMsx4rvwIu0dfhXEF65G4w2POd+MbpQvyedn/AY8BRpKoxEgzx0LeJB2YnRNo2R
+	 q16cG15s8Nl0jP5Mh/ntM4MP7a7/RruPuD6Mku0Jd/tZSQTrwPZnANxSV+W0UeZBDVPk5
+	 t2uaRJu2zKlJQ5mhFMpGvKk4j99eYrUAZZlNNj36mdBGReV3RPfzLrvITCfkSSmD4xVAO
+	 nPF9CEtOSFeZKpbwZg/+5EVKNaaK4LUGPggi5r33JLo2Q1f8mYxWLjVc2NX3H9Bnwi9hL
+	 gx5GV2+mlzQIX/Js44ETp1JsLqYwXec58OekVniSLwZJxcCsqKBuYpR3sfPMXaTbYIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291469;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zUb6nrraQX3FfX7eNtpihKPwEOZKo6oPuP2Fu6Jn+K0=;
-	b=ZV6hqSmoe5uunaNGCEd7YVWM3KEsEyFmgkYXf/h6pP0Fp4JviTE3mI43bCFWLi82Y1iC
-	 pQCFaOrsqHEJXqNbhF5j7Z4+6wcIOQc3CEkxx267yNvXBGz3ke37uemAfUsmcR5SSLQyY
-	 197b4a11nqSIXI7BaKRcBXo9xCmrjSc9Avn8llRivV0BOiA3Jjjfl/04SP44jPBZNWKjy
-	 IuBtyrasKUvnTuiC06LbZisVcmY5aSMooah56IzsIBPp9j8GTdOCztFKQwhu7N/X7FQDZ
-	 qTZ4NhEq8awZ1U8CIsbdw6csB3HckSGwNwLNdbFPEXFPfDPor0akbuHAG6GdLD5SU8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+	b=kwGNYkLmCClG/Zd/XWqkk1hG1n2ZBPMqOo5KkjWBziuPJt8tW1oc8ow6Ord7LKPnqfRg
+	 kDvkG3orq+GBqrDnGkN0kn1588B+PI1S/t8A9M1ef8Pz8EFYzO4UElXKM2kuIQRUUV9BK
+	 n7R33e3LtbV0MMkqrlQuh1gZ2StdzAU6Hl2RurOO3P+d9CGUKeWss2LpCJATrqwZ1g/KY
+	 hiMrGJysZ2tEuckwB93wHoTp+Le9MLOCiyAPGcdm0B44NOFnurzQ8bFE2Kw0N/6r+g69c
+	 uSE0Ovaeea75wujro/Buo6JW7cz71lfSb0VMf0Acojfb9wySOoo41Zt0B75ghpIIXQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=EUc2kwwJ;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DC8606A32C;
-	Thu,  3 Dec 2026 09:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DC8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0b4b582eeeff11f19a56ed5b684f684d-20261203
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:894a05ab-6283-4a4a-a41c-436de7b15549,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:ab14220e2a190feea3561a9f65aae753,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0b4b582eeeff11f19a56ed5b684f684d-20261203
-X-User: sunshaojie@kylinos.cn
-Received: from sunshaojie-pc [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <sunshaojie@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1072688370; Thu, 03 Dec 2026 17:50:59 +0800
-From: Shaojie Sun <sunshaojie@kylinos.cn>
-To: Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shaojie Sun <sunshaojie@kylinos.cn>
-Subject: [PATCH v2] docs: sched_ext: Document the isolcpus= domain isolation restriction
-Date: Thu,  3 Dec 2026 17:50:44 +0800
-Message-ID: <20261203095044.805668-1-sunshaojie@kylinos.cn>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261203080337.732449-1-sunshaojie@kylinos.cn>
-References: <20261203080337.732449-1-sunshaojie@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFF0606A330
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 09:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFF0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=EUc2kwwJ
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso6271877f8f.2
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 01:53:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796291611; x=1796896411; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=EUc2kwwJMPr+JNzEOIzZfiRA4wnMgJ854VNbDz1dOk7omS35+0nWHzBRlckiR/XtKU
+         m4+yoYkN4LhvKLmATlxULXFBElQOfPDI0+comWCQQUaFyL5ZmqO8Cf7wIrnJFa0b+UOy
+         htSPdPAxHjQVNqQHsP2k/68XmgFtQtlo8qvVvSPj5eM77iBQyXe/lSH6YUBAx4xk8lLr
+         9S5bVEs23pd5aQPgLZBl4Hgu/zVzZOuhcjgFSrVaT3x7SepatASFJjzG9fa3cep92cS4
+         V/oJCP7FAd8Ig5Bvv0ensTuFy5QmobLxAbsjNJiVx6XLNyVDhu4PSR/CWbOGwRdL4HeA
+         W9mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291611; x=1796896411;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=a+J9Flz1WByB07sCEIPdqFeZHyf+Ue6p0bQ/y1iyGmZ2xm+QVdwnbgALpHDRjfpoaq
+         a1M2JdsrDX46Ul2+mmTfbW3/9b6lCm/U21Mw1dTbDP0yKBiVp+ID39TU3J2DG7xulqpP
+         n7WZEyRZClFGJi+zA1HQPL8S5jEr30IA7SnLStZdcyl9jM+bRd8VV8PuOedeIqPmHJkf
+         IQl/PentL2yB2if/S/47dlCsxt6agBG7q27TRtE+0E4gsHfziovJjKXJVkV4VeTWXclo
+         qvrX0BR5dbDbGBzrnCqlrZcujwT1DyN7GN/t3bRZHG8xumLembEzlv06qIy5QFMX2U5T
+         E6pQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIikZWjmKFBf3PVzl7Wi+Ro+VgJZDBcX/xQhFPpkynCl10JnXpQ4RCSvYnPuEkl9rxO0SsWtAsi9k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cjNaZjNbtZ9CV+qWNoOgYOvjN2G1scirETQ3s51tiPQ2LT5da
+	dj76T/y/39s7djimwYyKB1jripCqVMaQOnF7VZCbxlN1ByFCWKDekGV/jWYa5M0pD4w=
+X-Gm-Gg: AZFdTZdfPoQ9mWnS9RzrJvhI10eZ0Zyd1fg/d8wzp7rgqPHb37JAEktSIpW58dcBDYs
+	xGVSq6h/ugNoNKLtWf/+jrCX6R9c7YUFUnF0ObV2e3ksCqW/JNPY68bJ0LsOAMJ/XqLGEfcZFWi
+	dgtgNrMtS7sBEheCsP9mT01DK4xAY4M74jnONRK6dzlEy5mFty7ezuuacAktUUqMNVIpQRrRJ4p
+	9tyIpedlQmcfgvKO1JhqiQVgW5Ti5nATHiNiyJCkbc0m3dvFk3J5DjmObEc+w4hOsbp60hNNcOT
+	b4tvLPHtVf1nO+QrgEO2QXMU6ZdvkNXsu7knFQHflKnyfeqQwvROQ7upe6YRzU2Jpyaeu0q+Au+
+	zpum8ccMirfz1pCLjYIB40f3YDgJPyuKqoHDJqhCgyqry4K0vt18vBdw7wFtMYfUlNTLMCM1cly
+	sAaNC58hIzLIWI2LDJbDArVZy/eidrdRYHRyUcxSriDBbNC/ZYMzPJ7KLFHJ6HDC6gDdmQT9Ot3
+	H1yF5JGNKVDgx+em39m15nbuWkHVx7+iQZ6UPY0sbBfEBkoEGWQb0shWS1z0U00Vb4py1w0XXZD
+	X5WQRpW6nyGDSukbXHMSXU0nauVO+pzaxFAjH/8=
+X-Received: by 2002:a05:6000:4b1e:b0:48c:7143:610c with SMTP id ffacd0b85a97d-4abb2910b8fmr79230515f8f.36.1796291610743;
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm5027600f8f.59.2026.12.03.01.53.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:53:26 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axE7wbSd4S7dVTV2@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
+ <axCOTHnGiBPYWppc@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -79,77 +109,22 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axCOTHnGiBPYWppc@kernel.org>
 
-sched_ext refuses to load when the machine was booted with isolcpus= using
-the domain flag, which is the default when no flag is given. This has been
-the behavior since commit 9f391f94a173 ("sched_ext: Disallow loading BPF
-scheduler if isolcpus= domain isolation is in effect"), but neither the
-sched_ext overview nor the CPU isolation guide where isolcpus= is
-described mentions it. Attaching a BPF scheduler on such a machine only
-fails with -EINVAL from the BPF link creation and a single line in dmesg,
-so users have to reconstruct the reason from the housekeeping and
-sched_ext sources.
+Wed, Dec 02, 2026 at 10:31:56PM +0100, jarkko@kernel.org wrote:
 
-Document this in the sched_ext overview for users configuring CPU
-isolation from the command line, and cross-reference it from the scheduler
-domain isolation section of the CPU isolation guide.
+[..]
 
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
----
-v2: Fixed the inaccurate task affinity mask description pointed out by
-    Sashiko: the masks are not left unrestricted, they are just not
-    confined to a partition the way cpuset isolated partitions are.
+>
+>One more why that came to mind from this: why yaml? Not for or against;
+>I just have not found out so far where the roots are for that pick.
 
- Documentation/admin-guide/cpu-isolation.rst |  5 +++++
- Documentation/scheduler/sched-ext.rst       | 18 ++++++++++++++++++
- 2 files changed, 23 insertions(+)
-
-diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/admin-guide/cpu-isolation.rst
-index 8c65d03fd28c..cf7751bc1ae2 100644
---- a/Documentation/admin-guide/cpu-isolation.rst
-+++ b/Documentation/admin-guide/cpu-isolation.rst
-@@ -116,6 +116,11 @@ Interfaces
-   less flexible alternative that doesn't allow for runtime
-   reconfiguration.
- 
-+Note that boot-time domain isolation is not compatible with sched_ext:
-+loading a BPF scheduler fails with -EINVAL because the isolation is not
-+enforced on task CPU affinity masks. See
-+Documentation/scheduler/sched-ext.rst.
-+
- IRQs isolation
- --------------
- 
-diff --git a/Documentation/scheduler/sched-ext.rst b/Documentation/scheduler/sched-ext.rst
-index 0e97fd019994..89a8a6953414 100644
---- a/Documentation/scheduler/sched-ext.rst
-+++ b/Documentation/scheduler/sched-ext.rst
-@@ -60,6 +60,24 @@ by sched_ext, while tasks with ``SCHED_NORMAL``, ``SCHED_BATCH`` and
- ``SCHED_IDLE`` policies are scheduled by the fair-class scheduler which has
- higher sched_class precedence than ``SCHED_EXT``.
- 
-+Boot-time CPU isolation using ``isolcpus=`` with the ``domain`` flag, which
-+is the default when no flag is given, is not supported: loading a BPF
-+scheduler fails with ``-EINVAL``:
-+
-+.. code-block:: none
-+
-+    sched_ext: Not compatible with "isolcpus=" domain isolation
-+
-+``isolcpus=`` domain isolation removes the isolated CPUs from the top-level
-+sched domains, but unlike cpuset isolated partitions it puts no further
-+restriction on task CPU affinity masks: a task can be affined to both
-+isolated and housekeeping CPUs. sched_ext has no notion of such a
-+partition, so it may place that task on any CPU in its mask and would
-+silently break the isolation; the kernel therefore refuses to load. Use
-+cpuset isolated partitions (``cpuset.cpus.partition``) if CPU isolation is
-+needed. Boot-time domain isolation is reported in
-+``/sys/devices/system/cpu/isolated``.
-+
- Terminating the sched_ext scheduler program, triggering `SysRq-S`, or
- detection of any internal error including stalled runnable tasks aborts the
- BPF scheduler and reverts all tasks back to the fair-class scheduler.
--- 
-2.50.1
-
+The spec is input to a generator: the uAPI header, the kernel's
+schema tables, the user library, ctlvctl's tables and the ABI check
+all come out of it. So it has to be something a tool reads and a
+reviewer can still read in a patch, with comments. The kernel
+already writes its netlink specs and DT bindings in YAML, and the
+tools to check a file against a schema exist. Nothing deeper than
+that. Looks like the best fit for the job.
