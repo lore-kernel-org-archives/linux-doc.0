@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796319924;
-	b=T0Mt1wOXGuFfCnO9L09YJgoJ5aIWIcNqMAtzgIIMk2avf1W1l98teAqgTOoLmCx+E3AT
-	 CyQJYlhEmtntRfNYvyMmACMWzqcIKXZANw2hbIkGlGw5k9AbZ8hB72ZT33F6nf4lwUQ+Z
-	 SG6o4+fMW9uIr6T3EwuSK/bwjntAraB13AL+lvX0CFv9RKiVCfJTtQFU5LtzxoAbGNwrX
-	 PityMsQEIk7kurYzs0DrEOybTHaKAr6HywYTSoOnmPns+tMx4rvSLWbExuR+VSzMOTLfS
-	 vJL4Vg6pnCs3G1mamEbi84DbblbSEJq64deFLR3CAVEtXu2KnsOdHQdsBbIJ0u7iKrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rfG+V/Mlpmiudtke+kEQ4Ksqb/1YUj5rUEvWjEr1ZWc=;
-	b=Nno4oo/fV1evFysGXOm6CFfc2yn7XfRi6SK06IbHiI+XioZDx8SrrVzh/zQcvkM1A10t
-	 GWyYanoe/zS6S5wEuhUwUjXV61D7b0DpW3CdRxoYL4g11cAr9Xbpn5JEA5nyrsSL/6y0a
-	 Tax4qZCZIiM9ThRvgk0Io8ilJnZ8RCKxCwVorxV0fKjLB+tJpiuEeZ3F22yiMLFsao5qr
-	 CTZcW1dNRAaDJutNzbUdyPt7kyddH2IYE2oOB2VwJNN7oH7LTnxDUTzagwSAio90mnBnr
-	 UQG+42fsLm9EZr0p0FQyufNe9nM1UIU0jX/bN2W6XHgeMl7QU+SZRwSecuhtvBFxJmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jj5ibw9D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796319993;
+	b=4d2mrOWI0RTsMGhlCeB0bqB1Mp55/UZa4TvvBK8vn+sTgW4h3TAooClXQmeBONbFmAZV
+	 vvBBlqgZ1Y2NCjL/0SLZqUpftJEI55Xf1HkEHPuW9YXSTwQ3UdOzqpsWWGzH2OgCaH5Ir
+	 9D2TOu6gsBNe3Jf9JOJ0uSTTZ6naxhic0bjaRTJb7kgahRk6+nuat+Zj6/ZgFFpfBm8Sh
+	 RMr/cXZ28yCWTWBCAZUtn8aI+wiZf7a7oqCrpq9vurQj69jF0lZaeLUFs2EkSlzXQ/vEO
+	 lsARDu3TLZuMJkuVA+YhFKzDfKfIKOg5IJcE+ZCpOga1NIlzMcqLdLO2DcyqwG5O9rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319993;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aJzVuj4OWBcLtiAc9IqnYIYpG5PWB/qT0Auyb2iKHfw=;
+	b=ySODwcAPcDOzj5zocuSmyDB9uQahcsjbAG5gnhI9T8AnYBzsRg0RlkkDP15F0k9OdKd9
+	 3fhYjVmq5/secam0SlQGIYgoesV17eTcu3MQYm1TM6u83vRAJ+Xgu1SNCKdf4jXVn40xo
+	 Y9a184j4vlRPbDA6GrUqh8pWfdjzFOX501I1Ec1iKBYaDalTJhAgn+HzJ/i+G05JOkrwl
+	 H5Dghohs4ZJYU5OB+pF+t2TTdgqefAMz9eJtUwGfsI6gxfGxJyXqJ7Fs1bOZFwgiu6EJ6
+	 qHz3a7hcyknHu0AnTS//3vscm2AqVuIt6fChtFvHRL4aAh4Xas+kd2hVCjFfu2MN35Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1VbR0DA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5CA606A332
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 17:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF5CA606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7097606A33E;
+	Thu,  3 Dec 2026 17:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jj5ibw9D
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5255770bf8so62170866b.0
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 09:45:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796319922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UTMEPOI0TRRJouE8mE1AEjj4/c2QiT4ZQRbMxb9tdoy5PX0VKoqTvJW81X88W+7y+3
-         glP/cZOhNOm0sFg02JOGRkSWuAL+ILKYXIvf75B7wUa8oA522HXVZJCVyErMoOE02mbh
-         2o5yyon/IM3uOyf0yHEyQYSrZiU7UBftWXBlbL48E/5qXYoOpD9p7ts8gQWXSlbNT8cm
-         hvnmwLMgiCQlc2NY0K/uhytHMWbJGlF7Rg2AxnlmXuC71iSmsyjcOxc5mzdo8Ro2ANlT
-         n7wsFFETptNA7YwFrONpbnrHRyCD8Pt/L8DqllpUOUmddtFCRCbqNQUrq3JEMlTBXA3+
-         V2Mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rfG+V/Mlpmiudtke+kEQ4Ksqb/1YUj5rUEvWjEr1ZWc=;
-        fh=FsueJvYtXfAbjfznzDA4Tj+zgmgJTJqDUvugrDBPXBs=;
-        b=sufmP7kqD49VYuvevJ8OTxcbLgVZe5K9LI6ImNrpfw4KgVD/TOGEZ+VebjYezyTAft
-         5/FCmzCqSXrvkMLK0OyhI+3auz/iz1e+RrP7PmsiQF0jUtmnJJl9oiSN1+Rj6JSy5LMN
-         r0fN/Cm7SDiuMKIGPK0qN1ERMe8GbkNuQI0nTESs9XMrvFtK0jRoZdfNhuezjDTb2Jek
-         EW3PsWrxW9P1tIbaL4r1sC16YIaV9XMQWdNCabaK/ql87jmrWF6RJp8NWAWDexswCh83
-         IgpGJPGHY3y39Te72jqDat4BLw/Do9wzjQL2fDvk1Ti4ml0UsM+88JMe0jkI65nkShv1
-         LHrQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319922; x=1796924722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rfG+V/Mlpmiudtke+kEQ4Ksqb/1YUj5rUEvWjEr1ZWc=;
-        b=Jj5ibw9Dp84luYRpNOghu53lfmCJcjNfryCCjKpImdHh71AI+ua69BMZHODZoDSqZk
-         0+Nj16dBqcsYXdtvBW7bUFvc4dQMsmWsFiteyh2Y6F5xGtOxCrsYN7E73IWx64FtPAi6
-         tVX5sjThmadOwWfZCHf5szPPkHIrMlp1l4GwJJ5fKZVzEGN6pb/5dWVPZj269M/7evw2
-         4LUX85fHrOeKbQUlv03Lso9mECeRB52kUNOrAMKAoNhqqPAd4ESgqWIZHH3/nNkIjJNY
-         Pc6TJ8/aZsSz8xJYQlDHgqi74O7m26iY48ipgraXU+Ex+JOYrtdvUF/qIMO3whDyTFwC
-         rF/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319922; x=1796924722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rfG+V/Mlpmiudtke+kEQ4Ksqb/1YUj5rUEvWjEr1ZWc=;
-        b=oNh80XS+FOpbeS1IxRq8F6o6pnRB3y4Ubq8h3DenTR5HidZNKj9sKW4fY6syzNfZuU
-         qSnlF0L9xAZQpRGNaobvO8SucWwa81e6r3NDASAkxJv3k+Y8dQgDVr1VDM4TKp0isyMy
-         /xcMc7YjhcEIXzpXBfRxdPL3WP6251ftoxMwAkf9lQilbDMEHQwjfL9w/YTiuM5RSZ4a
-         +Aapl3y1x0MIfXR33rbskdqG/A/RVC/B6uAtNbYwi4hahqmBdHdH7qxti6qkG6ZhbN/J
-         A7cq8H2kjOighmdlIOG1AHAXth3cFioE64dLCL+VDRos+/u0Sv7Ynv1hV6PkQ2YG1omI
-         CawQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLyUEsTvw3u8Sm6q4PIjrNpFCZ8b9tRcxv926jzXbl89MexKD6Dcb76SE1+cEwn4AcKeoe7GmIghI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9V1TTybNGOWZj2iiojQq5y99yHceCP5pOc9Ba8HGCW6uDkoUcM
-	1Tn7hL7NvbtIOEqdksJ0ylMVmpg80MXczZNARstMl/0Qms1fNl6lxJmPOHhX3DoTqg5BgtnQnwu
-	4VY8l+ab4rLGIesvoE6sVdDonsNtAfmA=
-X-Gm-Gg: AZFdTZdBPO3da/wNP+vz3x+nQtBafSQZl8xbsYWrhmJB5DezuyQUwRu6S3MyrIuLkOH
-	gjUMxnNVL+e8rnf5OWfN5xjkqCb+LtV001TCiYCrMSQFXvE+wfCg9SRcExP+CzYs70G/tMCkuqO
-	c2LhJCPlIUIyn1oWtGmykVy4H5ppKipD1lo2KAak21umulVQ/QB6lpTDAO52c6cbvO/5HcQsEc9
-	fiYvqj+IWL8+1ovV09HRENFzDaNx3f10de0I5IH6uj/TBMtHsiwgg7M9ANGRUSh25e/WMJISR/H
-	0h6DrCmm72dkBvbr/DIDyaelwKwfFDoIQ2gToCs1lUWegzxhT/wiUxWqswOVuOnGPnHUtXzfUUU
-	xnJizYEXkvnyqKfcvaVeJkj4X3ZXHXRZHYjGgUnD73HYWIyzy8uC+KvmSjmwwgslyRYaIpA==
-X-Received: by 2002:a17:907:9348:b0:c3e:2224:1b86 with SMTP id
- a640c23a62f3a-c5248f48396mr253946766b.2.1796319922038; Thu, 03 Dec 2026
- 09:45:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1VbR0DA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F871F00923;
+	Thu,  3 Dec 2026 17:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319993;
+	bh=aJzVuj4OWBcLtiAc9IqnYIYpG5PWB/qT0Auyb2iKHfw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=N1VbR0DAC7KEJtmueO4orbpLWloSBzz49PqZiZfsy/tq5OTEeGt4sQ45aL9RX+Rxs
+	 3+4L1qzNAV8y7KU76UOxnfQtetM65SacVzYP6g7DJ3a+t/brgzHrV6fKMewFyJoGMX
+	 6U++urutxUuVzebVCyItuwX+/SlApm3NwgA+rSTouV5fP+YTZwjnGWitI/y1AQgcoT
+	 bL4dOSvjdjIE9p8hXk7EcABc5k0xeS9QcwRcHBQe+htYpbkoUxUYDNL1M+PKwZDFqf
+	 U6pygGFS4AQdhhzFF8n6hfZBpcn2vNhBdUkYVf9bB887I7VBD3tVfpTIRYqoouQNkz
+	 GUd22ZWFgC4zg==
+Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+From: netdev-bot+sashiko@kernel.org
+To: Selvamani.Rajagopal@onsemi.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ jerry.ray@microchip.com, ciprian.regus@analog.com
+Date: Thu, 03 Dec 2026 17:46:31 +0000
+Message-ID: <179631999173.3146.3476539071105534145@kernel.org>
+In-Reply-To: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,596 +69,303 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
-In-Reply-To: <20261202215427.798262-8-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 18:45:10 +0100
-X-Gm-Features: Aa3M54ovMq1YtcXU1WKDEVXoGOXMRR08qBlK4haeHf-HNporeH5YW-pnGWUvARY
-Message-ID: <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> Add documentation for the fileattr API.
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  Documentation/filesystems/fileattr.rst | 469 +++++++++++++++++++++++++
->  Documentation/filesystems/index.rst    |   1 +
->  Documentation/filesystems/vfs.rst      |  19 +-
->  3 files changed, 481 insertions(+), 8 deletions(-)
->  create mode 100644 Documentation/filesystems/fileattr.rst
->
-> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/files=
-ystems/fileattr.rst
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Nothing times out or reclaims a TX timestamp capture register
+  (TTSCA/B/C), or the skb parked on it, if the MAC-PHY never reports the…
+- [Low] The commit message does not match the code on how short RX frames
+  are counted.
+- [Low] oa_tc6_init() now registers a netdevice notifier for every OA TC6
+  device, including LAN865X and ADIN1140, which never register a PHC and…
+- [Low] If an in-flight frame that already holds a TX timestamp capture
+  register is discarded, oa_tc6_cleanup_ongoing_tx_skb() clears the…
+- [Low] oa_tc6_set_hwtstamp_settings() programs the hardware in three
+  separate writes: STATUS0 (W1C, conditional), then INT_MASK0, then…
+- [Low] The new NETDEV_DOWN notifier adds a writer of
+  netdev->stats.tx_dropped that runs at the same time as the threaded…
+
+--
+
+net: ethernet: oa_tc6: Support for hardware timestamp
+
+This adds hardware timestamp support to the OPEN Alliance TC6 framework.
+It provides PTP clock registration helpers and exports hwtstamp and
+ethtool helpers for vendor drivers. TX timestamps are tracked through
+three capture registers, RX timestamps are parsed from the 8 bytes the
+MAC-PHY prepends, and a netdevice notifier releases skbs waiting for a
+TX timestamp on interface down.
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> index 341d13c97f91f..3bb274d0f647d 100644
+> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+
+[ ... ]
+
+> @@ -49,6 +62,222 @@ static int oa_tc6_get_parity(u32 p)
+
+[ ... ]
+
+> +/* Pause new timestamp requests while an off request is pending. */
+> +static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *skb)
+> +{
+> +	u8 tsc;
+> +
+> +	lockdep_assert_held(&tc6->tx_skb_lock);
+> +
+
+[ ... ]
+
+> +	tsc = tc6->ttsc_current_id;
+> +	if ((tc6->ttsc_pending | tc6->ttsc_held) &
+> +	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+> +		tc6->tx_hwtstamp_err++;
+> +		return;
+> +	}
+
+[Severity: Medium]
+What frees a capture register if the MAC-PHY never reports the TTSCAx
+event for it?
+
+Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
+is registered and STATUS0 has the matching bit set. On ifdown,
+oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
+
+	if (hold)
+		tc6->ttsc_held |= tc6->ttsc_pending;
+	tc6->ttsc_pending = 0;
+
+A down/up cycle therefore turns the pending bit into a held bit instead
+of freeing the register. Until then, oa_tc6_queue_tx_tstamp_skb() keeps
+the skb on ttsc_skb_list with no expiry, and the skb keeps its socket's
+wmem charge.
+
+When the register at ttsc_current_id is busy, the check above returns
+without advancing ttsc_current_id. Does one stuck register then make
+every later TX timestamp request fail, even with the other two registers
+free?
+
+TX_OFF also seems affected. oa_tc6_hwtstamp_req_process() only claims a
+TX_OFF request when nothing is pending or held:
+
+		if (tc6->ts_cfg_new.tx_type == HWTSTAMP_TX_ON ||
+		    !(tc6->ttsc_pending | tc6->ttsc_held)) {
+
+With a stuck bit, wouldn't every attempt to turn TX timestamping off get
+-ETIMEDOUT from oa_tc6_hwtstamp_post()? FTSE would stay set and the TTSC
+interrupts unmasked until unbind.
+
+One possible trigger in this series: s2500_stop()->s2500_shutdown()
+clears TXEN before NETDEV_DOWN, while a TSC-tagged frame may still be
+buffered in the MAC-PHY. A frame the MAC-PHY drops, for example after
+collisions, could leave its register stuck in the same way.
+
+The commit message and the oa_tc6_hwtstamp_set() kernel-doc mention the
+100 ms -ETIMEDOUT and "may wait for outstanding TX timestamps". They do
+not say TX timestamping can stay unusable in this case. Do these
+registers need a timeout or some other way to be released?
+
+[ ... ]
+
+> +static int oa_tc6_update_ts_in_rx_skb(struct oa_tc6 *tc6)
+> +{
+> +	unsigned int expected_len = ETH_HLEN;
+> +	struct sk_buff *skb = tc6->rx_skb;
+> +	struct oa_tc6_ts_info_rx *ski;
+> +	__be32 ts_val[2];
+> +	u32 ts[2];
+> +
+> +	ski = oa_tc6_tsinfo_rx(skb);
+> +	if (ski->rtsa)
+> +		expected_len += OA_TC6_TSTAMP_SZ;
+> +
+> +	if (skb->len < expected_len) {
+> +		tc6->netdev->stats.rx_length_errors++;
+> +		tc6->netdev->stats.rx_errors++;
+> +		return -EINVAL;
+> +	}
+
+[Severity: Low]
+The commit message says:
+
+    RX frame shorter than ETH_HLEN (plus 8 bytes when timestamp is
+    present) is dropped now and counted in rx_length_errors and
+    rx_dropped.
+
+The code increments rx_length_errors and rx_errors. The caller,
+oa_tc6_submit_rx_skb(), then calls oa_tc6_free_rx_skb(), which updates
+no counter, so rx_dropped is never incremented. Should the commit
+message say rx_errors instead of rx_dropped?
+
+This drop path also applies to every OA TC6 user, not only timestamping
+hardware.
+
+[ ... ]
+
+> @@ -624,6 +860,14 @@ static void oa_tc6_cleanup_ongoing_rx_skb(struct oa_tc6 *tc6)
+>  
+>  static void oa_tc6_cleanup_ongoing_tx_skb(struct oa_tc6 *tc6)
+>  {
+> +	if (tc6->ongoing_tx_skb &&
+> +	    oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc) {
+> +		u8 tsc = oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc;
+> +
+> +		spin_lock_bh(&tc6->tx_skb_lock);
+> +		tc6->ttsc_pending &= ~BIT(tsc - OA_TC6_TTSCA_REG_ID);
+> +		spin_unlock_bh(&tc6->tx_skb_lock);
+> +	}
+>  	oa_tc6_drop_tx_skb(tc6, tc6->ongoing_tx_skb);
+>  	tc6->ongoing_tx_skb = NULL;
+>  }
+
+[Severity: Low]
+Should tx_hwtstamp_lost be incremented here as well?
+
+oa_tc6_req_tx_hwtstamp() has already claimed a register for this skb and
+set SKBTX_IN_PROGRESS, but the timestamp is never delivered. struct
+ethtool_ts_stats defines @lost as requests "where the timestamping
+information from the hardware never arrived for submission with the
+skb". oa_tc6_cleanup_tx_tstamp_skbs() does increment tx_hwtstamp_lost
+for each skb it drops.
+
+This path is reached through oa_tc6_free_ongoing_skbs() from the device
+error branch of oa_tc6_try_spi_transfer(), from oa_tc6_disable_traffic()
+and from oa_tc6_exit().
+
+> @@ -649,6 +893,26 @@ static void oa_tc6_free_pending_skbs(struct oa_tc6 *tc6)
+
+[ ... ]
+
+> +static int oa_tc6_netdev_event(struct notifier_block *nb, unsigned long event,
+> +			       void *ptr)
+> +{
+> +	struct oa_tc6 *tc6 = container_of(nb, struct oa_tc6, netdev_nb);
+> +
+> +	if (event == NETDEV_DOWN &&
+> +	    netdev_notifier_info_to_dev(ptr) == tc6->netdev) {
+> +		oa_tc6_cleanup_waiting_tx_skb(tc6);
+
+[Severity: Low]
+Can a tx_dropped update be lost here?
+
+oa_tc6_cleanup_waiting_tx_skb() releases tx_skb_lock before it drops the
+skb:
+
+	spin_lock_bh(&tc6->tx_skb_lock);
+	skb = oa_tc6_detach_waiting_tx_skb(tc6);
+	spin_unlock_bh(&tc6->tx_skb_lock);
+
+	oa_tc6_drop_tx_skb(tc6, skb);
+
+oa_tc6_drop_tx_skb() then does a plain tc6->netdev->stats.tx_dropped++.
+
+The threaded IRQ handler keeps running across ifdown. Its error path,
+oa_tc6_try_spi_transfer()->oa_tc6_free_ongoing_skbs()->
+oa_tc6_cleanup_ongoing_tx_skb(), does the same unlocked increment.
+
+Until now, oa_tc6_cleanup_waiting_tx_skb() was only called from teardown
+paths that are serialized against the IRQ thread.
+
+> +		oa_tc6_cleanup_tx_tstamp_skbs(tc6, true);
+> +	}
+> +
+> +	return NOTIFY_DONE;
+>  }
+
+[ ... ]
+
+> @@ -1463,6 +1785,14 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
+>  		goto phy_exit;
+>  	}
+>  
+> +	tc6->netdev_nb.notifier_call = oa_tc6_netdev_event;
+> +	ret = register_netdevice_notifier(&tc6->netdev_nb);
+
+[Severity: Low]
+This notifier is registered for every OA TC6 device, including LAN865X
+and ADIN1140, which never register a PHC.
+
+On NETDEV_DOWN, oa_tc6_netdev_event() frees the queued non-timestamp
+waiting_tx_skb through oa_tc6_drop_tx_skb(), which increments
+tx_dropped. Before this patch the queued frame stayed in waiting_tx_skb
+across ifdown.
+
+The commit message only says:
+
+    A netdevice notifier registered in oa_tc6_init() releases the skbs
+    waiting for a TX timestamp when the interface goes down.
+
+"Drop the queued TX frame on interface down" appears only in the v13
+changelog below the --- line, which does not end up in git.
+
+Could the commit message say that a queued normal frame is dropped on
+ifdown for all OA TC6 devices? Could it also say that each probed device
+registers a global netdevice notifier?
+
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev,
+> +			"Failed to register netdev notifier: %d\n", ret);
+> +		goto phy_exit;
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
 > new file mode 100644
-> index 000000000000..ee47ae2c9447
+> index 0000000000000..1806aa81a2852
 > --- /dev/null
-> +++ b/Documentation/filesystems/fileattr.rst
-> @@ -0,0 +1,469 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +Fileattr API
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +Overview
-> +=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +The fileattr API provides a modern way to query and modify file attribut=
-es and
-> +it should be used instead of the older ``FS_IOC_[GS]ETFLAGS``
-> +(:manpage:`fs_ioc_getflags(2const)` / :manpage:`fs_ioc_setflags(2const)`=
-) and
-> +``FS_IOC_FS[GS]ETXATTR`` (:manpage:`ioctl_xfs_fsgetxattr(2)` /
-> +:manpage:`ioctl_xfs_fssetxattr(2)`) ioctls.
-> +
-> +The "file attributes" that this document refers to are an overlap of the=
- ones
-> +reported by :manpage:`statx(2)` in its ``stx_attributes`` field (e.g. im=
-mutable
-> +or append-only). Not to be confused with "Extended attributes", which ar=
-e
-> +the ones managed by :manpage:`getxattr(2)` and :manpage:`setxattr(2)`.
-> +
-> +.. note::
-> +    For usage by userspace, see :manpage:`file_getattr(2)`,
-> +    :manpage:`file_setattr(2)` and :manpage:`file_attr(2type)`.
-> +
-> +Userspace API Summary
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +struct file_attr is versioned by size:
-> +
-> +- ``VER0``: The base structure, equivalent to struct fsxattr.
-> +- ``VER1``: Adds the ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask`` fie=
-lds,
-> +  see :ref:`Masks <masks>` for more details.
-> +
-> +.. kernel-doc:: include/uapi/linux/fs.h
-> +   :identifiers: file_attr
-> +
-> +.. _fileattr_flags:
-> +
-> +Flag Reference
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +This is the full list of currently implemented xflags.
-> +
-> +.. note::
-> +   In the Mode column, "RO/RW" means that the flag is read-only via the =
-xflags
-> +   APIs (``FS_IOC_FSSETXATTR`` and file_setattr()), while some filesyste=
-ms
-> +   allow modifying its ``FS_*_FL`` counterpart via ``FS_IOC_SETFLAGS``.
-> +
-> +   "RW" means the flag is writable via file_setattr() (and via
-> +   ``FS_IOC_FSSETXATTR`` / ``FS_IOC_SETFLAGS`` where applicable), and "R=
-O"
-> +   means it is read-only across all fileattr userspace APIs. Filesystem =
-support
-> +   may still vary.
-> +
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| Flag Macro                     | Hex Value  | Mode   | Description and=
- Constraints                           |
-> ++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+=3D=3D=3D=
-=3D=3D=3D=3D=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D+
-> +| ``FS_XFLAG_REALTIME``          | 0x00000001 | RW     | Realtime volume=
- storage (XFS).                        |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_PREALLOC``          | 0x00000002 | RO     | File has preall=
-ocated extents.                        |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_IMMUTABLE``         | 0x00000008 | RW     | Inode cannot be=
- modified. Requires                    |
-> +|                                |            |        | ``CAP_LINUX_IMM=
-UTABLE``.                              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_APPEND``            | 0x00000010 | RW     | All writes appe=
-nd only. Requires                      |
-> +|                                |            |        | ``CAP_LINUX_IMM=
-UTABLE``.                              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_SYNC``              | 0x00000020 | RW     | File writes are=
- synchronous.                          |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_NOATIME``           | 0x00000040 | RW     | Do not update i=
-node access time (atime).              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_NODUMP``            | 0x00000080 | RW     | Exclude file fr=
-om dump/backup utilities.              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_RTINHERIT``         | 0x00000100 | RW     | Inherit realtim=
-e bit on newly created files           |
-> +|                                |            |        | (directories on=
-ly).                                   |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_PROJINHERIT``       | 0x00000200 | RW     | Inherit project=
- ID on newly created files             |
-> +|                                |            |        | (directories on=
-ly).                                   |
-> +|                                |            |        | Updates require=
- ``init_user_ns``.                     |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_NOSYMLINKS``        | 0x00000400 | RW     | Disallow creati=
-on of symlinks (directories only).     |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_EXTSIZE``           | 0x00000800 | RW     | Extent size all=
-ocator hint (regular files only).      |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_EXTSZINHERIT``      | 0x00001000 | RW     | Inherit extent =
-size allocator hint                    |
-> +|                                |            |        | (directories on=
-ly).                                   |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_NODEFRAG``          | 0x00002000 | RW     | Disable filesys=
-tem defragmentation for file.          |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_FILESTREAM``        | 0x00004000 | RW     | Enable filestre=
-am allocator (directories only; XFS).  |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_DAX``               | 0x00008000 | RW     | Direct Access (=
-DAX) I/O (regular files and            |
-> +|                                |            |        | directories onl=
-y); mutually exclusive with            |
-> +|                                |            |        | ``FS_XFLAG_VERI=
-TY``.                                  |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_COWEXTSIZE``        | 0x00010000 | RW     | Copy-on-Write e=
-xtent size allocator hint              |
-> +|                                |            |        | (regular files =
-and directories only).                 |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_VERITY``            | 0x00020000 | RO     | fs-verity enabl=
-ed, read-only (set via verity ioctl).  |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO/RW  | Case-insensitiv=
-e lookups.                             |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO     | Case not preser=
-ved in directory lookups.              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW     | Project ID valu=
-e flag (VER1).                         |
-> +|                                |            |        | Updates require=
- ``init_user_ns``.                     |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO/RW  | Compressed file=
- flag.                                 |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO     | Encrypted file =
-flag (fscrypt). Read-only.             |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_HASATTR``           | 0x80000000 | RO     | Inode has exten=
-ded attributes. Read-only.             |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +
-> +
-> +.. _masks:
-> +
-> +Masks
-> +=3D=3D=3D=3D=3D
-> +
-> +In ``VER1``, the fileattr API introduced the ``fa_xflags_rw_mask`` and
-> +``fa_xflags_ro_mask`` fields, to enable its usage without needing a
-> +Read-Modify-Write cycle like ``FS_IOC_SETFLAGS`` and ``FS_IOC_FSSETXATTR=
-``
-> +require.
-> +
-> +To use this feature ``AT_FILEATTR_MASKS`` needs to be set in the ``at_fl=
-ags``
-> +argument of file_getattr() / file_setattr(), otherwise the normal behavi=
-our is kept.
-> +
-> +.. note::
-> +   For filesystems that don't support masks (and for userspace without
-> +   ``AT_FILEATTR_MASKS``), conversion between the two formats on set is =
-handled
-> +   by the VFS as described :ref:`below <conversion>`.
-> +
-> +On file_getattr()
-> +-----------------
-> +
-> +- If the filesystem supports mask reporting, file_getattr() populates
-> +  ``fa_xflags_rw_mask`` with all xflags it supports modifying on this in=
-ode,
-> +  and ``fa_xflags_ro_mask`` with all read-only xflags it supports report=
-ing.
-> +- If the filesystem does not support masks, file_getattr() sets to ``0``
-> +  both ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask``.
-> +
-> +.. caution::
-> +
-> +   Passing the result of file_getattr() directly into file_setattr()
-> +   like this (e.g. in backup/sync workloads)::
-> +
-> +       file_getattr(file1, &fa, ..., AT_FILEATTR_MASKS);
-> +       file_setattr(file2, &fa, ..., AT_FILEATTR_MASKS);
-> +
-> +   is a change of behaviour compared to the old RMW APIs, where unsuppor=
-ted
-> +   flags were often silently dropped:
-> +
-> +   - on filesystems without mask support, file_getattr() returns
-> +     ``fa_xflags_rw_mask =3D 0``, causing file_setattr() to fail with
-> +     ``-EINVAL``;
-> +   - on filesystems with mask support, file_getattr() returns all suppor=
-ted
-> +     writable xflags in ``fa_xflags_rw_mask``, so file_setattr() tries t=
-o set
-> +     all of them on ``file2`` and fails with ``-EOPNOTSUPP`` if ``file2`=
-`
-> +     doesn't support all of them, instead of silently dropping them.
-> +
-> +   With masks, the program can inspect ``file2``'s masks first and decid=
-e how
-> +   to handle unsupported flags.
-> +
-> +On file_setattr()
-> +-----------------
-> +
-> +- Userspace populates ``fa_xflags_rw_mask`` with the xflags it wishes to
-> +  change. If ``fa_xflags_rw_mask`` is ``0``, the request fails with
-> +  ``-EINVAL``.
-> +- Any valid flag outside ``fa_xflags_rw_mask`` is ignored and left unmod=
-ified.
-> +- For boolean attributes:
-> +
-> +  - Setting the xflag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags`=
-`
-> +    enables the feature.
-> +  - Setting the xflag bit in ``fa_xflags_rw_mask`` and clearing the bit =
-in
-> +    ``fa_xflags`` disables the feature.
-> +
-> +- For value attributes (like ``FS_XFLAG_PROJID`` and ``FS_XFLAG_COWEXTSI=
-ZE``):
-> +
-> +  - Setting the flag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags``=
- sets
-> +    the attribute, taking the value from the corresponding field in the =
-struct.
-> +  - Setting the flag bit in ``fa_xflags_rw_mask``, clearing the bit in
-> +    ``fa_xflags`` and setting the field value to ``0`` unsets/clears the
-> +    attribute. If instead the field value is left non-zero, the request =
-fails
-> +    with ``-EINVAL``.
-> +
-> +- Validation:
-> +
-> +  - If the filesystem supports masks, requesting modification of any fla=
-g not
-> +    advertised in the filesystem's writable mask fails with ``-EOPNOTSUP=
-P``.
-> +  - If the filesystem does not support masks, requesting modification of=
- any
-> +    flag outside ``FSX_FSXATTR_SET_MASK`` fails with ``-EOPNOTSUPP``.
-> +
-> +Usage Examples
-> +--------------
-> +
-> +See :manpage:`file_setattr(2)` for examples.
-> +
-> +Behaviour without ``AT_FILEATTR_MASKS``
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +When not using ``AT_FILEATTR_MASKS``, file_getattr() and file_setattr() =
-behave
-> +in the same way as ``FS_IOC_FSGETXATTR`` and ``FS_IOC_FSSETXATTR``
-> +respectively.
-> +
-> +In-Kernel Filesystem Interface
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D
-> +
-> +Filesystem Operations
-> +---------------------
-> +
-> +Filesystems wanting to implement this API, need to set the ``fileattr_ge=
-t`` and
-> +``fileattr_set`` functions in ``struct inode_operations``:
-> +
-> +.. code-block:: c
-> +
-> +    struct inode_operations {
-> +        ...
-> +        int (*fileattr_get)(struct dentry *dentry, struct file_kattr *fa=
-);
-> +        int (*fileattr_set)(const struct mnt_idmap *idmap, struct dentry=
- *dentry,
-> +                            struct file_kattr *fa);
-> +        ...
-> +    };
-> +
-> +Internal Structure: struct file_kattr
-> +-------------------------------------
-> +
-> +Defined in ``<linux/fileattr.h>``:
-> +
-> +.. code-block:: c
-> +
-> +    struct file_kattr {
-> +        u32  flags;              /* FS_*_FL legacy flags */
-> +        u32  fsx_xflags;         /* FS_XFLAG_* modern flags */
-> +        u32  fsx_xflags_rw_mask; /* Supported writable flags (get) / fla=
-gs to set (set) */
-> +        u32  fsx_xflags_ro_mask; /* Supported read-only flags (get) */
-> +        u32  fsx_extsize;        /* Extent size hint */
-> +        u32  fsx_nextents;       /* Extent count */
-> +        u32  fsx_projid;         /* Project ID */
-> +        u32  fsx_cowextsize;     /* CoW extent size hint */
-> +        bool flags_valid:1;      /* Legacy flags valid */
-> +        bool fsx_valid:1;        /* Modern xflags valid */
-> +        bool has_masks:1;        /* Struct has valid masks */
-> +        bool use_masks:1;        /* Set request uses masks (AT_FILEATTR_=
-MASKS) */
-> +        bool get_only_masks:1;   /* Transitional: fs supports ro_mask on=
- get, RMW on set */
-> +    };
-> +
-> +Fields of struct file_kattr have the same semantics as their user-facing
-> +counterparts in struct file_attr above.
-> +In addition, struct file_kattr has:
-> +
-> +``flags``
-> +    Bit mask of the ``FS_*_FL`` flags, used by ``FS_IOC_GETFLAGS`` and `=
-`FS_IOC_SETFLAGS``.
-> +
-> +``flags_valid`` / ``fsx_valid``
-> +    Selector indicating whether the field to be used is ``flags`` or
-> +    ``fsx_xflags``. They should be treated as mutually exclusive.
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
 
-Not accurate. On get they are hints, and on set both may be true (e.g. ksmb=
-d).
-Please describe what each means on get and on set.
+[ ... ]
 
-> +
-> +``has_masks``
-> +    Indicates whether ``fsx_xflags_rw_mask`` and ``fsx_xflags_ro_mask`` =
-contain
-> +    valid masks.
-> +
-> +``use_masks``
-> +    Indicates whether the set request uses mask semantics (the in-kernel
-> +    equivalent of ``AT_FILEATTR_MASKS``).
+> +static int oa_tc6_set_hwtstamp_settings(struct oa_tc6 *tc6,
+> +					const struct hwtstamp_config *ts_cfg)
+> +{
 
-Please describe the contract for a filesystem that accepts masks in set:
-what it receives (only bits within fsx_xflags_rw_mask, value fields zero un=
-less
-selected, flags_valid false) and that it must change only what rw_mask sele=
-cts.
+[ ... ]
 
+> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev, "failed to write IRQM register\n");
+> +		return ret;
+> +	}
 > +
-> +``get_only_masks``
-> +    Transitional flag indicating that the filesystem supports ``fsx_xfla=
-gs_ro_mask``
-> +    on get, but still expects unmasked RMW input in ``->fileattr_set()``=
-.
+> +	ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev, "failed to write CFG0 register\n");
+> +		return ret;
+> +	}
 
-Please document the rule that a filesystem should accept masks on set
-only after all of its writable FS_*_FL flags have xflag counterparts,
-because FS_IOC_SETFLAGS of a flag without an xflag will fail with
-EOPNOTSUPP. Until then, use get_only_masks.
+[Severity: Low]
+If this CONFIG0 write fails, INT_MASK0 has already been changed and is
+not restored, while tc6->ts_cfg keeps the old configuration. Can the
+hardware and the driver then disagree about the timestamping state?
 
-> +
-> +VFS Helpers
-> +-----------
-> +
-> +When implementing ``->fileattr_get()``, filesystems can populate struct
-> +file_kattr using either fileattr_fill_xflags() or fileattr_fill_flags():=
-:
-> +
-> +    void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
-> +
-> +    void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
-> +
-> +This way filesystems can handle flags internally either as ``FS_*_FL`` f=
-lags or
-> +``FS_XFLAG_*`` xflags and let VFS translate the common ones (defined in
-> +``FS_COMMON_FL`` / ``FSX_COMMON``).
-> +
-> +New and mask-aware drivers should use fileattr_fill_xflags() and set
-> +``fa->has_masks =3D true`` along with their supported masks, while
-> +``FS_*_FL``-only drivers use fileattr_fill_flags().
-> +
-> +Drivers that only support ``FS_*_FL`` flags can check for unsupported
-> +xflags in ``->fileattr_set()`` using fileattr_has_fsx(), while
-> +mask-aware drivers can validate against their allowed xflags masks with
-> +fileattr_has_invalid_fsx_masks()::
-> +
-> +    bool fileattr_has_fsx(const struct file_kattr *fa);
-> +
-> +    bool fileattr_has_invalid_fsx_masks(const struct file_kattr *fa,
-> +                                        const u32 allowed_rw,
-> +                                        const u32 allowed_ro);
-> +
-> +The table below lists all ``FS_*_FL`` and ``FS_XFLAG_*`` flags and their
-> +corresponding translations:
-> +
-> ++------------------------+--------------------------------+
-> +| ``FS_*_FL``            | ``FS_XFLAG_*``                 |
-> ++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D+
-> +| ``FS_IMMUTABLE_FL``    | ``FS_XFLAG_IMMUTABLE``         |
-> ++------------------------+--------------------------------+
-> +| ``FS_APPEND_FL``       | ``FS_XFLAG_APPEND``            |
-> ++------------------------+--------------------------------+
-> +| ``FS_SYNC_FL``         | ``FS_XFLAG_SYNC``              |
-> ++------------------------+--------------------------------+
-> +| ``FS_NOATIME_FL``      | ``FS_XFLAG_NOATIME``           |
-> ++------------------------+--------------------------------+
-> +| ``FS_NODUMP_FL``       | ``FS_XFLAG_NODUMP``            |
-> ++------------------------+--------------------------------+
-> +| ``FS_DAX_FL``          | ``FS_XFLAG_DAX``               |
-> ++------------------------+--------------------------------+
-> +| ``FS_PROJINHERIT_FL``  | ``FS_XFLAG_PROJINHERIT``       |
-> ++------------------------+--------------------------------+
-> +| ``FS_VERITY_FL``       | ``FS_XFLAG_VERITY``            |
-> ++------------------------+--------------------------------+
-> +| ``FS_CASEFOLD_FL``     | ``FS_XFLAG_CASEFOLD``          |
-> ++------------------------+--------------------------------+
-> +| ``FS_COMPR_FL``        | ``FS_XFLAG_COMPR``             |
-> ++------------------------+--------------------------------+
-> +| ``FS_ENCRYPT_FL``      | ``FS_XFLAG_ENCRYPT``           |
-> ++------------------------+--------------------------------+
-> +| ``FS_SECRM_FL``        |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_UNRM_FL``         |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_DIRTY_FL``        |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_COMPRBLK_FL``     |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_NOCOMP_FL``       |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_BTREE_FL`` /      |                                |
-> +| ``FS_INDEX_FL``        |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_IMAGIC_FL``       |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_JOURNAL_DATA_FL`` |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_NOTAIL_FL``       |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_DIRSYNC_FL``      |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_TOPDIR_FL``       |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_HUGE_FILE_FL``    |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_EXTENT_FL``       |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_EA_INODE_FL``     |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_EOFBLOCKS_FL``    |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_NOCOW_FL``        |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_INLINE_DATA_FL``  |                                |
-> ++------------------------+--------------------------------+
-> +| ``FS_RESERVED_FL``     |                                |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_REALTIME``          |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_PREALLOC``          |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_RTINHERIT``         |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_NOSYMLINKS``        |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_EXTSIZE``           |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_EXTSZINHERIT``      |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_NODEFRAG``          |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_FILESTREAM``        |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_PROJID``            |
-> ++------------------------+--------------------------------+
-> +|                        | ``FS_XFLAG_HASATTR``           |
-> ++------------------------+--------------------------------+
+Take TX_ON to TX_OFF as an example. TTSCAA/B/C are now masked, FTSE
+stays enabled, and ts_cfg.tx_type is still HWTSTAMP_TX_ON.
 
-Still very much not happy about this section.
-How about merging only some of it with with XFLAGS table above
-For example:
+oa_tc6_req_tx_hwtstamp() would keep tagging frames with a TSC whose
+captures no longer raise an interrupt. Wouldn't those skbs stay on
+ttsc_skb_list and their registers stay pending?
 
-> +| Flag Macro                     | Hex Value  | Xflags mode | Flags mode=
-  | Description and Constraints                           |
-...
-> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Case-insensit=
-ive lookups.                             |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Case not pres=
-erved in directory lookups.              |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Project ID v=
-alue flag (VER1).                         |
-> +|                                |            |        | Updates require=
- ``init_user_ns``.                     |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Compressed fi=
-le flag.                                 |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
-> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encrypted file=
- flag (fscrypt). Read-only.             |
-> ++--------------------------------+------------+--------+----------------=
----------------------------------------+
+In the opposite case, TX_OFF to TX_ON with a failed CONFIG0 write, the
+TTSC interrupts are left unmasked while ts_cfg still says off.
 
-Thanks,
-Amir.
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	tc6->ts_cfg = *ts_cfg;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-s2500-mac-phy-support-v13-0-a2908fad2693%40onsemi.com
