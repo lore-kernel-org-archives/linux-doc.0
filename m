@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291205;
-	b=AzmwtyKyrA9jtJQFnd9XpFqXS3OmkHXX18BZmchUb/HCkOAKeDepYmGFN1vpgEk+SpX8
-	 8XMHWRZfUMUbBo8pA+PTtqkeoN/a+nebrQ2IMEzSc2Uuo2zFHHXMDbhilXRVY6wQOUhef
-	 6Yjq8uObK8WMW35sde2VjbB+VYV4F+XQ1qLzjwrmJ2l7gq8HVOPiizRUY0bh8KG2Ksw/o
-	 ry5ub5nWG+CItsvQ7WwgxfW33OXjIKQg6t3oacDOt+GwmSUqLwM6Ke5K9UmhAhCRKanRM
-	 MxLymEeLjwFmMR3YF4bMPj8wQxSAKWM53tOtb/81N7ee+Ib8vaerl6HnwG7FRhNw22A==
+	t=1796291469;
+	b=hyou7yo+Zxgpbcw4PpeXDkfZWBO09zfC+7ew/31QzobbU+BMrdY2m7GwUPiAYz82R2KX
+	 oGfQM4ZR5RrDxgHHeXefYU1IkXmmsx6V/9UW96uMh9TmQEVdRV4R6fnd56Qa9MO/WQaKl
+	 wFLDxmZr44OHx90z7sAq1x9Hhg0o20K6qeuYUzEhNYSAt+rPKAQe2Bttik6ZneuLJFboJ
+	 Tt8uDUWoVDtwrtCr5sryQW6JBNN+nZko+gZWiRJiYcfUbadivRxrXqFt18TG444UtPB57
+	 OXIDam9pAkdWjfhFNq/+vBl8b3SHBqXxVCuKSy3A43swUgD2QP4rQ/dngbbY9WcLrNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291205;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OOn7/eqh3KxtpBwWVeK0W09M0kLW3PnrkOFEM/caKHM=;
-	b=O9GZnIONJqNfYlpXbid5HRoWqg4hKWrbr2jBdzqdM43ma6UKQ1h57PujPiwmRIU0nqPi
-	 rIPGxaPLF3kuJcr/FjSTo98y9BzouREh9Xup9+WambqBKuaY6GJoB9hPbxF4owkTaZjuY
-	 e3BQ3CRTQSfD06+08d0J2YkZPNIUPm6eweN5KnCxqpUSEO41Gd8lceXyJknmXFkKcVqiY
-	 AJwoDLkuGad2kQ+OekI6bJZ+J2QZ9lECWPRdnO3eOkFrzGCty+xbH5EHYKw3ukjdorY+F
-	 AmVTONmkO7n2DVH6L/3svvlvlwawWTYf5p/5OVA7aUDnEvuMst5np4f26KeX9grdpXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291469;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zUb6nrraQX3FfX7eNtpihKPwEOZKo6oPuP2Fu6Jn+K0=;
+	b=ZV6hqSmoe5uunaNGCEd7YVWM3KEsEyFmgkYXf/h6pP0Fp4JviTE3mI43bCFWLi82Y1iC
+	 pQCFaOrsqHEJXqNbhF5j7Z4+6wcIOQc3CEkxx267yNvXBGz3ke37uemAfUsmcR5SSLQyY
+	 197b4a11nqSIXI7BaKRcBXo9xCmrjSc9Avn8llRivV0BOiA3Jjjfl/04SP44jPBZNWKjy
+	 IuBtyrasKUvnTuiC06LbZisVcmY5aSMooah56IzsIBPp9j8GTdOCztFKQwhu7N/X7FQDZ
+	 qTZ4NhEq8awZ1U8CIsbdw6csB3HckSGwNwLNdbFPEXFPfDPor0akbuHAG6GdLD5SU8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqyJ036f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9142360A2600;
-	Thu,  3 Dec 2026 09:46:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqyJ036f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21EB1F0092C;
-	Thu,  3 Dec 2026 09:46:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291205;
-	bh=OOn7/eqh3KxtpBwWVeK0W09M0kLW3PnrkOFEM/caKHM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XqyJ036fxOzEz8OGPduw6lawJ47eKa1CcflLhO9B3tisGYdx7Au0tmlTwYgihh/sZ
-	 JpX6zKhaNEAUNpJH9JJkofGewGJO0+sO8qpnbjka2MZwOF11hG2Zn7RLIlBvIAGdVO
-	 kDvHtFsw0sQ2uoKwZ80WWVweMcRIlRPeFpftEPsaG/2wvFWV5kUJCSQS/wlj8/Gl0g
-	 bzB+8Ir+Oj/qCFMfmr2JS5u29kwU1U7oZLLnzJ3fR8Z1YHLKx6dxz+N5ZzBBaRpxsM
-	 5ma4k0Kh3K0A2/e4yYeeQgybvfhJSU+7dwuyALsGNBDI+MLKRkzdESR13fgV5w1HEx
-	 6W6eUIrrsV0gQ==
-Subject:
- Re: [PATCH net-next v14 6/6] net: wwan: t9xx: Add AT & MBIM WWAN ports
-From: netdev-bot+sashiko@kernel.org
-To: jackbb_wu@compal.com
-Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
- johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
- shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
- edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 09:46:43 +0000
-Message-ID: <179629120355.3146.3262911149272753703@kernel.org>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-6-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-6-08ebc870ea94@compal.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DC8606A32C;
+	Thu,  3 Dec 2026 09:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DC8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0b4b582eeeff11f19a56ed5b684f684d-20261203
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:894a05ab-6283-4a4a-a41c-436de7b15549,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:7db8b62,CLOUDID:ab14220e2a190feea3561a9f65aae753,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
+	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0b4b582eeeff11f19a56ed5b684f684d-20261203
+X-User: sunshaojie@kylinos.cn
+Received: from sunshaojie-pc [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <sunshaojie@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1072688370; Thu, 03 Dec 2026 17:50:59 +0800
+From: Shaojie Sun <sunshaojie@kylinos.cn>
+To: Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shaojie Sun <sunshaojie@kylinos.cn>
+Subject: [PATCH v2] docs: sched_ext: Document the isolcpus= domain isolation restriction
+Date: Thu,  3 Dec 2026 17:50:44 +0800
+Message-ID: <20261203095044.805668-1-sunshaojie@kylinos.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261203080337.732449-1-sunshaojie@kylinos.cn>
+References: <20261203080337.732449-1-sunshaojie@kylinos.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,168 +79,77 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+sched_ext refuses to load when the machine was booted with isolcpus= using
+the domain flag, which is the default when no flag is given. This has been
+the behavior since commit 9f391f94a173 ("sched_ext: Disallow loading BPF
+scheduler if isolcpus= domain isolation is in effect"), but neither the
+sched_ext overview nor the CPU isolation guide where isolcpus= is
+described mentions it. Attaching a BPF scheduler on such a machine only
+fails with -EINVAL from the BPF link creation and a single line in dmesg,
+so users have to reconstruct the reason from the housekeeping and
+sched_ext sources.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Document this in the sched_ext overview for users configuring CPU
+isolation from the command line, and cross-reference it from the scheduler
+domain isolation section of the CPU isolation guide.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+---
+v2: Fixed the inaccurate task affinity mask description pointed out by
+    Sashiko: the masks are not left unrestricted, they are just not
+    confined to a partition the way cpuset isolated partitions are.
 
-- [Medium] The new .tx_blocking op mtk_port_wwan_write_blocking() is
-  called by wwan_port_op_tx() (drivers/net/wwan/wwan_core.c:830-839)…
-- [Low] The new READY hook mtk_port_enable_by_type()
-  (drivers/net/wwan/t9xx/mtk_port.c) calls ->enable() on every…
+ Documentation/admin-guide/cpu-isolation.rst |  5 +++++
+ Documentation/scheduler/sched-ext.rst       | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
---
-
-net: wwan: t9xx: Add AT & MBIM WWAN ports
-
-This adds AT and MBIM WWAN ports to the t9xx port infrastructure. The
-WWAN ports are created from mtk_port_wwan_enable(), which runs on
-FSM_STATE_READY through a new mtk_port_enable_by_type() hook. The patch
-also adds start/stop/tx/tx_blocking WWAN ops, with TX back-pressure
-reported through wwan_port_txon()/txoff().
-
-> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
-> index 92fc791452851..b305ec9c8fcfc 100644
-> --- a/drivers/net/wwan/t9xx/mtk_port.c
-> +++ b/drivers/net/wwan/t9xx/mtk_port.c
-
-[ ... ]
-
-> @@ -605,6 +611,21 @@ int mtk_port_ch_disable(struct mtk_port *port)
->  	return ret;
->  }
->  
-> +static void mtk_port_enable_by_type(struct mtk_port_mngr *port_mngr, int tbl_type)
-> +{
-> +	struct mtk_port *port;
-> +	unsigned long index;
-> +
-> +	/* READY is reached at most once per bind and FSM_STATE_OFF is
-> +	 * terminal, so port->peer_enabled never carries over from an
-> +	 * earlier port enumeration.
-> +	 */
-> +	xa_for_each(&port_mngr->port_tbl[tbl_type], index, port) {
-> +		if (port->peer_enabled)
-> +			mtk_port_get_ops(port->info.type)->enable(port);
-> +	}
-> +}
-
-[Severity: Low]
-Is this comment accurate? Several MD port enumerations can run before
-the single READY.
-
-In mtk_fsm_startup_act(), a bare STARTUP that arrives in BOOTUP is
-treated as a new boot, and the HS2 results are dropped:
-
-drivers/net/wwan/t9xx/mtk_fsm.c:mtk_fsm_startup_act() {
-    ...
-		if (fsm->state != FSM_STATE_BOOTUP)
-			mtk_fsm_switch_state(fsm, to_state, event);
-		else
-			fsm->fsm_flag &= ~FSM_HS2_DONE_MASK;
-    ...
-}
-
-A repeated HS1 also clears that side's HS2 flag. The next HS2 then goes
-through mtk_fsm_parse_hs2_msg() and calls mtk_port_status_update()
-again. That function only writes peer_enabled for channels listed in
-the current message:
-
-drivers/net/wwan/t9xx/mtk_port.c:mtk_port_status_update() {
-    ...
-		port = mtk_port_search_by_id(port_mngr, ch_id);
-		if (!port)
-			continue;
-		port->peer_enabled = FIELD_GET(MTK_INFO_FLD_EN, le16_to_cpu(port_info->channel));
-    ...
-}
-
-Nothing resets peer_enabled when the new boot is detected. Suppose the
-first enumeration marks a channel enabled and the rebooted firmware
-omits it. That port then keeps peer_enabled == true.
-
-When READY arrives, wouldn't mtk_port_enable_by_type() call
-mtk_port_wwan_enable() on it? That would run mtk_port_ch_enable() and
-wwan_create_port() for a channel the current firmware did not
-advertise. The same stale state seems possible if a first HS2 sets some
-peer_enabled values and then fails inside mtk_fsm_parse_hs2_msg()
-before the device reboots.
-
-Should peer_enabled be cleared on a new boot, or before the parse loop
-in mtk_port_status_update()?
-
-[ ... ]
-
-> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
-> index 392d2ae54ef55..dd0a8ed4ed79a 100644
-> --- a/drivers/net/wwan/t9xx/mtk_port_io.c
-> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
-
-[ ... ]
-
-> +/* Called with the WWAN core's ops_lock held and sleeps interruptibly.  Port
-> + * disable clears PORT_S_WR and wakes trb_wq before wwan_remove_port() takes
-> + * that lock, so removal ends the wait.
-> + */
-> +static int mtk_port_wwan_write_blocking(struct wwan_port *w_port, struct sk_buff *skb)
-> +{
-> +	return mtk_port_wwan_tx(w_port, skb, true);
-> +}
-
-[Severity: Medium]
-Can this hold the WWAN core's ops_lock for an unbounded time while the
-modem stalls TX completion?
-
-wwan_port_op_tx() calls this with port->ops_lock held:
-
-drivers/net/wwan/wwan_core.c:wwan_port_op_tx() {
-	mutex_lock(&port->ops_lock);
-    ...
-	else
-		ret = port->ops->tx_blocking(port, skb);
-    ...
-}
-
-Under that lock, mtk_port_common_write(blocking=true) sleeps twice with
-no timeout. The first sleep is in mtk_port_wait_tx_space():
-
-	wait_woken(&wait, TASK_INTERRUPTIBLE, MAX_SCHEDULE_TIMEOUT);
-
-The second is once per CCCI packet in mtk_port_send_data(), waiting for
-the modem to complete that packet's TRB:
-
-	/* no timeout in tx blocking mode */
-	ret = wait_event_interruptible(port->trb_wq,
-				       mtk_port_trb_done(trb) ||
-				       test_bit(PORT_S_FLUSH, &port->status) ||
-				       !test_bit(PORT_S_WR, &port->status));
-
-Only a signal to the writer, a port disable or PORT_S_FLUSH ends these
-waits. In the meantime, other ops_lock users of the same wwan_port block
-in an uninterruptible mutex_lock(). These include wwan_port_fops_poll()
-on every poll()/epoll call, open()/close() from another process through
-wwan_port_op_start()/wwan_port_op_stop(), and other writers.
-
-If the CLDMA queue or the firmware stops completing TRBs on the AT or
-MBIM channel, won't those tasks stay in D state for as long as the stall
-lasts, and possibly trigger hung-task warnings?
-
-The commit message cites the t7xx .tx path as precedent. That path only
-waits for queue budget. Waiting for per-packet modem completion under
-ops_lock seems new here. The other in-tree tx_blocking user,
-rpmsg_wwan_ctrl through rpmsg_send(), has a bounded wait.
-
-Would a timeout on the per-packet completion wait, or not waiting for
-completion under ops_lock, avoid this?
-
-[ ... ]
-
+diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/admin-guide/cpu-isolation.rst
+index 8c65d03fd28c..cf7751bc1ae2 100644
+--- a/Documentation/admin-guide/cpu-isolation.rst
++++ b/Documentation/admin-guide/cpu-isolation.rst
+@@ -116,6 +116,11 @@ Interfaces
+   less flexible alternative that doesn't allow for runtime
+   reconfiguration.
+ 
++Note that boot-time domain isolation is not compatible with sched_ext:
++loading a BPF scheduler fails with -EINVAL because the isolation is not
++enforced on task CPU affinity masks. See
++Documentation/scheduler/sched-ext.rst.
++
+ IRQs isolation
+ --------------
+ 
+diff --git a/Documentation/scheduler/sched-ext.rst b/Documentation/scheduler/sched-ext.rst
+index 0e97fd019994..89a8a6953414 100644
+--- a/Documentation/scheduler/sched-ext.rst
++++ b/Documentation/scheduler/sched-ext.rst
+@@ -60,6 +60,24 @@ by sched_ext, while tasks with ``SCHED_NORMAL``, ``SCHED_BATCH`` and
+ ``SCHED_IDLE`` policies are scheduled by the fair-class scheduler which has
+ higher sched_class precedence than ``SCHED_EXT``.
+ 
++Boot-time CPU isolation using ``isolcpus=`` with the ``domain`` flag, which
++is the default when no flag is given, is not supported: loading a BPF
++scheduler fails with ``-EINVAL``:
++
++.. code-block:: none
++
++    sched_ext: Not compatible with "isolcpus=" domain isolation
++
++``isolcpus=`` domain isolation removes the isolated CPUs from the top-level
++sched domains, but unlike cpuset isolated partitions it puts no further
++restriction on task CPU affinity masks: a task can be affined to both
++isolated and housekeeping CPUs. sched_ext has no notion of such a
++partition, so it may place that task on any CPU in its mask and would
++silently break the isolation; the kernel therefore refuses to load. Use
++cpuset isolated partitions (``cpuset.cpus.partition``) if CPU isolation is
++needed. Boot-time domain isolation is reported in
++``/sys/devices/system/cpu/isolated``.
++
+ Terminating the sched_ext scheduler program, triggering `SysRq-S`, or
+ detection of any internal error including stalled runnable tasks aborts the
+ BPF scheduler and reverts all tasks back to the fair-class scheduler.
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-t9xx_driver_v1-v14-0-08ebc870ea94%40compal.com
+2.50.1
+
