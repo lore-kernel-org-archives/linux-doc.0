@@ -1,41 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306218;
-	b=I2HH+ZjjmssZykIwlurjrhaQMf6mfq72+S8xqYY49C/tir0MXddMiB3rvTB4GK5cy+Zs
-	 AcDJ/TJVUzZR+0BEoE+zE3rYq26EPmEJSiW7ScotiYllVgOMCRX07qfnzJHUpsObixZ14
-	 sxdHDiAEcGIXoTrsp4KD6YPOrgEZ2JdfJy2tCI6E5kxwfqIW4sTJO/My7vhtdDm27oVTI
-	 CzPc6pMzG22Rvq/JGl0Uvx5n3QW6OpOkDz0dCuy9vn5vcMHkXzwBErNJVrNZC9Nk1r8yP
-	 G2gMiDXBVD4M+ZEwcKlWxmstNYaZISN8fjc/BEsvhMdf4WKS1MwWQtknuK5NhLclLTw==
+	t=1796306347;
+	b=MWsAss9dxuTRpM38WxpHbwszVUmeJqrpNBiX0yi68tfNxT7hf1NHDLCIDjZwodkljFOC
+	 9S4e+N4WsPrwXmMpMBkbFhva8aDeKt7qzGrI8JYSMs3UlQcxNaoeebDEu/AdtWu//+CSm
+	 1WnAV/J7WuYDpyMFh8G1rAHSJLpLr0cjeDvBBiaezNimYOrlSPLTI6/U3hUL2o5xfutLS
+	 VFLHSB5/Z6teVvCDdZGWQao5NevZshRKB1M+OjWw63mjjG7MOj8ELzw6ehuCzxVXhiQsi
+	 SBCk/bpvS9sMEvR2ZwG1mAoxt6J5HbaMIIz7PSxG2WqID8sWcgrXTnjGeh+CkPnf6tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306218;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=pYviATI9DqHKBxwjNKs6nGIHv/eRPx+UwTsbr2iHfY8=;
-	b=zN11q5ir/VGpHtc6+kid2MjEHl3OG7wSGmpDuQCNHsPhJ+9eJ2rO8ZFIqcDwX9y52Dd0
-	 280F6LH/94kncKnHXBVX7BCZ1BI2XJGOWvjwOL2ejgAbaRuZvismj7DTkmKEIrAQV1pUB
-	 vQKBjCZyoSOI1ItqWAiCO6FD9fIeMFlJ5g/cSN609Tl0Wpg2wZiR3QR+ywHoXbqukmpIV
-	 h/iqGOugPUKZs+7Z80aMcVzsvrCpgNa0MUu8msJjwm0LQT9fyxrSRPKEJMnC3Ot9t3R94
-	 zmECU3lypdvnf2P1Ung3x2VhS42dIVveWxX3Ej3v53hh51JdI2ApAgYF7nBm+5TzvEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306347;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	b=WkJDgt39V7rVL/X+0bX47aqP20Y12muD4i9jU7LE4qu8gHMUHhp+31ejSEUkgU4HsUSj
+	 J7SPjBg7YemRIW0fLCO7uw7/rxbusbRnrRKOeRpskXUte/7v3esgGCelUE++Ubu70VnkH
+	 Y8ye8I+cGzvodg5Q9sZbcuZpwyv4yVILrc5rPfpbWslzQlV5t5shGXVBgvj9CLnsOYrjV
+	 FE5erNKA9i6B9hAhCZC0biNXAc0OpE5TULFXFCDkedCJaCPcz+GTNhX8sBXsi+cuIXj0N
+	 QM55Q21vFA2KowDoYuP+SKViByD1Ws9aTXiCCfVpAwU31wced6Kyfprk5lVNkIZStCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BFE9606A322
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 13:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BFE9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMBGKw4cdRFriFsWAA--.6439S2;
-	Thu, 03 Dec 2026 21:56:44 +0800 (CST)
-Received: from [100.81.40.43] (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wBXQRcWdRFrq_s+AA--.49212S2;
-	Thu, 03 Dec 2026 21:56:40 +0800 (CST)
-Message-ID: <50f8dbdb-dd50-403c-991c-687e02e7f192@hust.edu.cn>
-Date: Thu, 3 Dec 2026 21:56:38 +0800
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A32C;
+	Thu,  3 Dec 2026 13:59:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963B21F00893;
+	Thu,  3 Dec 2026 13:58:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306347;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WcvGyWtRlWlvfkKmOgwrGsMneMseY/TQsYXYeAyXSFS3kUfU3yu5kYhAY/TYjmOj9
+	 psbx6BM7OHYgh+WTtR/M3bwTktBTU0c/CmRbkzZMVA64iuHXFCDdOmiMgKLl6SDs3E
+	 mRUj9IevN73fAFfoP2t066n+tXTeq/+o7voSFQXdBZcK6SvJ4MIB7YYrt16Z38COVB
+	 PYQLOOALF0sbVxD+CxcK6VefutENHILtcFP7T28ffcsnAsfqtizo++RI9Sxd+EljxH
+	 L0afSAeucsxnquS1BHehHQHFTh4a1HJ0sJx5iudwc0O46B28ertinsGBtBmpuCHm9k
+	 YpABqcaQuXC+A==
+Message-ID: <c3fb44fb-e2f6-44f8-a8a5-706bcf0796c6@kernel.org>
+Date: Thu, 3 Dec 2026 14:58:56 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -46,111 +52,103 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs/zh_CN: sync process/cve.rst with upstream
-To: Weijie Yuan <wy@wyuan.org>, Pavee Zheng <pavee.zheng@gmail.com>
-Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-References: <20261203-patch-zh-cn-cve-sync-v1-1-33a62229fd5b@gmail.com>
- <axFd-tuPM551y0D-@wyuan.org>
-From: Dongliang Mu <dzm91@hust.edu.cn>
-In-Reply-To: <axFd-tuPM551y0D-@wyuan.org>
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
+Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com,
+ Tianyi Gao <tianyi.gao@linux.dev>
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
+ <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
+ <20261115113902.4834dda6@kernel.org>
+ <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
+ <20261116142710.347e8571@kernel.org>
+ <CAG4wq-cDYa2GkpWSYeOLwEPv45BtucZk+r=N2b1Srd=gUUO4MQ@mail.gmail.com>
+ <20261117161856.6f6c2ce9@kernel.org>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261117161856.6f6c2ce9@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMBGKw4cdRFriFsWAA--.6439S2
-Authentication-Results: app2; spf=neutral smtp.mail=dzm91@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFyfGw45KrWrCr1UKF48JFb_yoWrtrWxpa
-	92gFn3Jws7G3WakryxWF48Z3WrKFyxGFW7Gr17K3Z5JFn5Ca95GrZxtFyjgr9xW34rAF1j
-	qFWvkrZ3CryIyFDanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQGb7Iv0xC_Zr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_JF
-	0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r
-	4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIec
-	xEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I3I0E
-	4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGw
-	C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48J
-	MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMI
-	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E
-	87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jDkucUUUUU=
-X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
+Content-Transfer-Encoding: 7bit
 
 
-On 12/3/26 8:18 PM, Weijie Yuan wrote:
-> On Thu, Dec 03, 2026 at 09:38:50AM +0800, Pavee Zheng wrote:
->> Translate the newly added "Getting security fixes" section of
->> Documentation/process/cve.rst into Simplified Chinese, preserving the
->> upstream :ref: cross-reference targets to process/security-bugs.rst.
->>
->> Update the translation through commit a0062a099c40
->> ("docs: cve: Describe how security fixes reach users")
->> The initial Chinese translation draft of the added section was generated
->> with an AI coding assistant (Antigravity) and checked against the
->> English source. Verified with tools/docs/checktransupdate.py (0 commits
->> behind), scripts/checkpatch.pl --strict, and in a Linux container
->> (Sphinx 9.0.4) with "make htmldocs" using both
->> SPHINXDIRS="process translations/zh_CN" (0 RST syntax warnings) and a
->> root Documentation/ build scoped via include_patterns (0 warnings on
->> cve.rst; verified both :ref: links resolve to process/security-bugs.html
->> in rendered HTML). An unfiltered full-tree "make htmldocs" build was not
->> run.
-> The disclosure is very much appreciated but please put it ..
 
-Same comment here. This statement is suitable as comments instead of 
-commit message.
+On 11/18/26 01:18, Jakub Kicinski wrote:
+> On Mon, 16 Nov 2026 23:55:42 +0000 Tianyi Gao wrote:
+[...]
+>> On the setup we want to build: an XDP program on the NIC does the
+>> decap for all traffic. The services run in namespaces, so the packets
+>> must be delivered into them. Some services attach their own XDP
+>> program to the veth, and some do not. The host does not control the
+>> service's program.
+> 
+> The host doesn't have to control the program, just know whether the
+> program will be attached, and therefore whether to use TC or XDP.
+True, the host can know. But TC does not fit our setup, because it
+builds the skb on the isolated RX CPU. The reason why we avoid that is
+in [1]. With bpf_redirect_peer() it is even more work: the RX CPU also
+runs the whole receive path into the netns, up to the socket.
 
-Then this patch looks good to me.
+bpf_redirect_peer() is great in a micro-benchmark, where one CPU does
+all the work. In production we handle much more concurrent traffic.
+There we split the netstack processing into pipeline stages: XDP on
+the RX CPUs, the skb and the netns stack on other CPUs. This scales to
+more CPUs.
 
-Dongliang Mu
+[...]
+>> In a minimal benchmark, pktgen sends UDP, and perf stat counts the
+>> cycles on the RX CPU. bpf_redirect_peer() from tc costs 3% more
+>> cycles per packet than XDP_REDIRECT with the checksum status kept
+>> (mlx5, one extra __netif_receive_skb_core()). So one XDP_REDIRECT path
+>> for all namespaces is both simpler and cheaper.
+> 
+> That's noise.
+Agreed, but the test measured the wrong thing. veth runs its NAPI on
+the sending CPU unless NAPI is threaded. So both paths did all the
+work on the RX CPU, and the test compared two ways to do the same work
+on one CPU.
 
->
->> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
->> ---
-> here.
->
->>   Documentation/translations/zh_CN/process/cve.rst | 24 ++++++++++++++++++++++++
->>   1 file changed, 24 insertions(+)
->>
->> diff --git a/Documentation/translations/zh_CN/process/cve.rst b/Documentation/translations/zh_CN/process/cve.rst
->> index e39b796efcec..82486a2812d8 100644
->> --- a/Documentation/translations/zh_CN/process/cve.rst
->> +++ b/Documentation/translations/zh_CN/process/cve.rst
->> @@ -87,3 +87,27 @@ Linux用户都应该意识到，大量分配的CVEs与他们的系统无关。
->>   说，整体问题的解决方案并不是在单个更改中找到的，而是在彼此之上的许多修复的总
->>   和。理想情况下，CVE将被分配给所有问题的所有修复，但有时我们将无法注意到一些
->>   修复，因此某些修复可能在没有CVE的情况下被采取。
->> +
->> +获取安全修复
->> +============
->> +
->> +安全问题的修复与所有其他修复一样，都是通过 https://kernel.org/releases.html
->> +列出的稳定版和长期维护版内核版本送达用户的。这些版本发布频繁，且每个版本都由
->> +众多社区成员作为一个整体进行测试。CVE 分配团队会在 linux-cve-announce 邮件
->> +列表上公布这些修复，并且仅在修复进入稳定内核树之后才会公布，因此在对应的 CVE
->> +公布时修复已经可用，没有任何供应商会比其他人更早得知某个 CVE（极少数
->> +:ref:`受限披露的缺陷
->> +<process/security-bugs:Disclosure and embargoed information>` 的情况除外，
->> +其中不包括 :ref:`AI 发现的缺陷
->> +<process/security-bugs:What qualifies as a security bug>`）。所有这些都面向
->> +所有人免费提供。
-> Although we have the corresponding Chinese version of security-bugs.rst,
-> it seems to have not been updated for a relatively long time. So I think
-> it's okay and fine to use the English original here. We can switch it to
-> Chinese version when it's updated.
->
-> Thanks.
->
->> +
->> +应对 CVE 的最佳方式，也是获取修复的最快途径，就是运行这些内核版本之一并持续
->> +保持更新。不再受上述列表支持的内核版本，只有在有人向后移植修复后才能获得修
->> +复，而这项工作是在内核社区之外完成的。
->> +
->> +如果您的内核来自某个 Linux 发行版或其他供应商，将修复合入该内核是该供应商的
->> +责任。内核开发者和稳定版维护者负责发布修复，但不会将其集成到各个供应商的内核
->> +中。如果修复送达您的时间晚于您的需求，请向您的供应商提出，尤其是如果您为其支
->> +持服务支付了费用，因为保持内核最新且安全正是该支持服务应提供的一部分。如果您
->> +的供应商跟不上更新节奏，有些发行版会紧跟稳定版发布并及时提供修复，且同样免费。
+The number that matters is the cost on the RX CPU, with veth NAPI
+threaded on a CPU outside the RX set. I will work with Tianyi on a
+better test that shows this.
 
+I answered the rest of your mail in [2].
+
+--Jesper
+
+[1] 
+https://lore.kernel.org/all/f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org/
+[2] 
+https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
