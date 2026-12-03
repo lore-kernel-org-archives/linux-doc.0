@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312166;
-	b=jDcQmq1L8h6zZgd5linwj6WYvQGUVItP4ERJlvVBy4In+ia4/TClMPfq5kMK1KRU8bqV
-	 NFlTfSO0fkf2bDvi8gZb7+2T5CemnoAon4lCYUnETtw59H0w91VNNHA/oczuA8N8iEpHT
-	 aXsEbp368y/uJml0ypGlS0D3SNuCnyU4bwaAv8YfHXZ4ZWaNTgFGDz3DCBLBOmy2b2Tp3
-	 zbBO+45PiaR/798/8dRUSbHUI+WMhmIDNMeyMNtpC/OlKYcQY4XtRPvu9aaomOYc3d+wY
-	 bZSPdbb0ZUMY+B8U8JdcNaOHjkYKbQYM69DVFocN82i/KWTmhAvrnj6JjO4HCOZOY7Q==
+	t=1796312172;
+	b=MRqOsEYhbZv1ug7c1Mx3uterX8XRFWNNIVietO00W50/5CjaUt66QbBw8K9EUBScrbKP
+	 B9RXp3dMWeY31ghrvfpGTeRQJi8zuW1CJtQycVOj3XkLyR7jr/sBbnPexSijL1O65FTay
+	 pK2VYsw4s+hRxtOHeeBmn2kM8TWbSWc3uif0wnnDmICRxYVN0BX319UYP1W01/HM2H3tr
+	 she8RcfHM8ENNB8LjHOQ7N7upRvNqlf8WRbAs6t7lJu03rIDJnHf26L6ehdTaxz2RBd0e
+	 wEGuOrpTM45DSkZ6moDU22SqMStAExm+z0DqFfsKoFs9S1UEs7RTUfBHpTU8+2SDBuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312172;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UriS/Lu73Bto7cpVEACXQgiExojtkfQnsBm3a1tCwbM=;
-	b=A6281sOes2QpHGbGeREB/juhmoWmJTNBPzgYEik9dR1sBuTuIRwjGxyJQX7RCqTxQ2nX
-	 B7kC/upNY3bR7C94ymdW49m+h8C2ttyOeY22VpWb1SJ1wpF/5wXb5t/HXtmAKAcahWJ9l
-	 pkoSngT0tzrzUM3c3v2fM3YWHV90qlqEud9TlrIgg7hGI7kb3FRHDjL9CI72pMdLY0pIv
-	 h3tdPPVE4nrjGuseCEnk9+4N0VQdtjWvO/oPsiRhbooey2s1shCJIdKaGVEGXyzA0ky2M
-	 hXmSRj8egtXh0lbYDEoPEqo4WQN/Kzzn0Q3bfuIrQmrNyXT/0AxMljn8HQpEvYuqAFA==
+	bh=ZSLAdCvOmbyB66NMlLlk9bj/t28xP+ox/kX6MgtP0mI=;
+	b=NYTkSACVJULQhI7O7vp1wDu8eMO/CKcdf80tvCh4pI60s56VDIZkj9+Ql13D+x5pUyBq
+	 BgG46SPlKVSg9n5CEAeCDqIpnwtkqPcB1+jLH+auZ8WKgeESLDk9XPcdv70Zv7qTayexU
+	 4HmJOgTtd7zsgjGV12cKLVNLdKKHpBXkFgZOaKjerm/w8d1pnuI6GAOSojUA/EqnAC/cM
+	 vmIFDprf6rbQxRqzELW5r3hqPAD95bGmBDwpwxg5i2zIb7hqoJNCTWyIgcll65NqlGLdK
+	 rZiUS6HXrTNs13V4MkyPqxchiW3slYvIw/3+bP31/u5WIlX90PSpLesywggVKH9LQjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ5vzGM8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTUPT26J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3CD606A332;
-	Thu,  3 Dec 2026 15:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5868D606A32C;
+	Thu,  3 Dec 2026 15:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ5vzGM8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7181F000C1;
-	Thu,  3 Dec 2026 15:36:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTUPT26J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C941F000C1;
+	Thu,  3 Dec 2026 15:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312165;
-	bh=UriS/Lu73Bto7cpVEACXQgiExojtkfQnsBm3a1tCwbM=;
+	s=k20260515; t=1796312171;
+	bh=ZSLAdCvOmbyB66NMlLlk9bj/t28xP+ox/kX6MgtP0mI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iQ5vzGM8lu52u5cc6d8/r88W14ywT+FxdhgBkbYBAG/qLUsTeNOnUtAycQWHwJbD7
-	 rSABnvJP5jykJU0yJxdougd0ooCYYTo9FzEamYW9fZG0GBuqLl6+aDrT35Na6CbGCt
-	 9ohEoRKgSVgz62+93mGThDr98+KjmgE9LKvot7QgRB652O30IQPqVOSd49oF8ks4SX
-	 j/bbERWUfoHECNRaxp+X1MuQPVSRNAuALQsl71eGzP362GDu9I+RHznFry4fPqONyW
-	 /8lTy4DZ0znGpwI72fgdcu0Ilqzk3afYNY/keoYExh6/crM5WdVrZLO3eCpCunXRRL
-	 i4GcfNfsksAvg==
-Subject: Re: [PATCH net-next v6 02/14] selftests: dpll: add test library and
- device lifecycle tests
+	b=cTUPT26J/Y2gnQOkhJGZMeuvOQl3a8/g1S2wF7DnriRQHA7S3XhiPSKGX0EFw7IlY
+	 6b2sTB7kKmKwDvZIu1ALFI5+G3FOObELZEt7EPhXpdUfYNwb1F4VVJdHHSlcvFeIo0
+	 kjDwheWzfatUDbQi1MPF5+TfKKwKdx50PUls9H3f7DeeNk3MQhEaXKlH1SsXfDVTmj
+	 OUJ7s1H/YB+S4VihK9PTe68FfKFXxVjslSEVmR3mQzIg/cr2fnfKo5tbO4ZdMcWHfQ
+	 IZsOOHSby185Rf8zTfwDvxoZubCLRUScspcOI/dcuEbK3rA69KJIf5u2cKUCGjPnv1
+	 dmzxb8Wh3oj3w==
+Subject: Re: [PATCH net-next v6 10/14] selftests: dpll: add pin frequency test
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -50,10 +49,10 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:36:04 +0000
-Message-ID: <179631216428.3146.5011387728926987110@kernel.org>
-In-Reply-To: <20261202153223.2725780-3-poros@redhat.com>
-References: <20261202153223.2725780-3-poros@redhat.com>
+Date: Thu, 03 Dec 2026 15:36:10 +0000
+Message-ID: <179631217029.3146.839603646090989679@kernel.org>
+In-Reply-To: <20261202153223.2725780-11-poros@redhat.com>
+References: <20261202153223.2725780-11-poros@redhat.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +66,10 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,200 +77,153 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After a device has been removed, its name stays recorded in
-  DPLLSIM_CREATED_NAME, and the exit cleanup deletes whatever directory…
-- [Low] The header of tools/testing/selftests/drivers/dpll/dpll_stress.sh
-  (lines 4-5) says "Uses dpllsim to put the DPLL core under load, the…
-- [Low] dpll_lib_run_dir() in
-  tools/testing/selftests/drivers/dpll/dpll_lib.sh (lines 70-72) makes…
+- [Medium] test_pin_frequency_set_get() in
+  tools/testing/selftests/drivers/dpll/dpll_features.sh can leave an…
 
 --
 
-selftests: dpll: add test library and device lifecycle tests
+selftests: dpll: add pin frequency test
 
-This adds a shell library for DPLL selftests. It wraps the iproute2 dpll
-tool and the dpllsim configfs interface, and the patch adds two scripts
-built on it. dpll_basic.sh checks the mandatory netlink attributes of a
-hardware or simulated device. dpll_stress.sh drives dpllsim devices
-through repeated create/delete and register/unregister cycles.
+This adds test_pin_frequency_set_get() to the dpll selftests. It picks a
+supported frequency other than the current one for a spare input pin, sets
+it, reads it back and restores the original value. A deferred restore
+covers interrupted runs.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> new file mode 100644
-> index 0000000000000..0b75220d7d0bc
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> @@ -0,0 +1,448 @@
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> index e50b60608f1e9..dd5320a1e9498 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
 
 [ ... ]
 
-> +# Create DPLL_RUN_DIR private when it is missing and make an existing
-> +# one private too, whatever the umask, others that can write to it
-> +# could plant a symlink in place of the lock file. Skip when that fails.
-> +dpll_lib_run_dir()
-> +{
-> +	mkdir -m 0700 "$DPLL_RUN_DIR" 2>/dev/null
-> +	if ! [ -d "$DPLL_RUN_DIR" ] ||
-> +	   ! chmod 0700 "$DPLL_RUN_DIR" 2>/dev/null; then
-> +		echo "SKIP: cannot set up $DPLL_RUN_DIR"
-> +		exit "$ksft_skip"
+> +	# The core refuses a frequency outside the supported ranges, the
+> +	# current one included, and a driver may report one it does not
+> +	# offer, zl3073x reads a sub-Hz reference back as 0 Hz. Such a pin
+> +	# could not be restored, so bail out before it is touched.
+> +	if ! jq -e --argjson cur "$before" \
+> +		'any(.["frequency-supported"][]?;
+> +		     .["frequency-min"] <= $cur and
+> +		     .["frequency-max"] >= $cur)' <<< "$json" &> /dev/null; then
+> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
+> +		    "current frequency is not a supported one"
+> +		return
 > +	fi
-> +}
-> +
-> +dpll_lib_lock()
-> +{
-> +	if ! command -v flock &> /dev/null; then
-> +		echo "SKIP: flock not found"
-> +		exit "$ksft_skip"
+> +	# A driver without a frequency setter refuses the current value as
+> +	# well, writing it changes nothing otherwise. The restore is
+> +	# deferred once that went through.
+> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
+> +		reason=${DPLL_LAST_ERR%%$'\n'*}
+> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
+> +		    "cannot write the frequency back${reason:+, $reason}"
+> +		return
 > +	fi
-> +	dpll_lib_run_dir
-> +	# A redirection that fails makes exec return non-zero here, bash
-> +	# exits the shell for it only in POSIX mode.
-> +	if ! { exec {DPLL_LOCK_FD}> "$DPLL_LOCK_FILE"; } 2>/dev/null; then
-
-[Severity: Low]
-Does dpll_lib_run_dir() fully provide the protection the commit message
-describes?
-
-  "Its directory is made private whatever the umask, for the same reason."
-
-mkdir -m 0700 sets the mode atomically only when it creates the directory.
-If /run/dpll-selftest already exists, the code falls through to [ -d ] and
-chmod 0700. Both of those follow symlinks, and neither checks the owner.
-
-If the existing directory belongs to a non-root user, chmod 0700 leaves
-that owner with write access. The owner can then replace lock with a
-symlink, and the truncating redirection in dpll_lib_lock() opens it as
-root and truncates the target.
-
-If /run/dpll-selftest is itself a symlink to a directory, chmod changes
-the mode of the target, and the lock file is opened inside it.
-
-/run is normally root:root 0755, so only a privileged process could set
-this up.
-
-Would a check such as [ ! -L "$DPLL_RUN_DIR" ] && [ -O "$DPLL_RUN_DIR" ],
-plus opening the lock file with >> or <> instead of >, close this? The
-code is the same at the end of the series, where this directory also
-holds the ref_tracker snapshot files.
-
-> +		echo "SKIP: cannot open $DPLL_LOCK_FILE"
-> +		exit "$ksft_skip"
-> +	fi
+> +	TUNE_CHANGED=0
+> +	defer tune_restore dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"
 
 [ ... ]
 
-> +dpllsim_create_device()
-> +{
-> +	local name=$1
-> +	local clock_id=$2
-> +	local dev_path="$DPLLSIM_CFG/$name"
-> +
-> +	# A directory of that name was left behind by something else and
-> +	# must never be recorded as a device of this run.
-> +	[ -e "$dev_path" ] && return 1
-> +
-> +	if ! mkdir "$dev_path" 2>/dev/null; then
-> +		return 1
+> +	# A refused restore is taken like in the state test, the deferred
+> +	# one tries again. A driver may swallow the refusal of a value it
+> +	# cannot program, zl3073x lists the current frequency of a
+> +	# reference whether or not it can factorize it back into a base
+> +	# and a multiplier, so the restore of one it cannot reports
+> +	# success and leaves the pin at the target, which the readback
+> +	# reports and the interface cannot undo.
+> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
+> +		reason=${DPLL_LAST_ERR%%$'\n'*}
+> +		reason=${reason:+, $reason}
+> +		if [ "$RET" -eq 0 ]; then
+> +			dpll_log_test_skip_or_fail \
+> +			    "DPLL pin frequency set/get" \
+> +			    "cannot restore frequency$reason"
+> +			return
+> +		fi
+> +		check_err 1 "cannot restore frequency$reason"
+> +	else
+> +		TUNE_CHANGED=0
 > +	fi
-
-[ ... ]
-
-> +	DPLLSIM_CREATED_NAME=$name
-> +	if ! echo "$clock_id" 2>/dev/null > "$dev_path/clock_id"; then
-> +		rmdir "$dev_path" 2>/dev/null && DPLLSIM_CREATED_NAME=""
-> +		return 1
-> +	fi
-> +}
-
-[ ... ]
-
-> +dpllsim_delete_device()
-> +{
-> +	local dev_path="$DPLLSIM_CFG/$1"
-> +	local ret=0
-> +
-> +	[ -d "$dev_path" ] || return 0
-> +
-> +	dpllsim_undeploy "$1" || ret=1
-> +	rmdir "$dev_path" || ret=1
-> +
-> +	return "$ret"
-> +}
 
 [Severity: Medium]
-Is DPLLSIM_CREATED_NAME left stale once the device it names is gone?
-dpllsim_delete_device() removes the directory but leaves the record
-alone. dpllsim_create_device() only clears it on the failed clock_id
-write path.
+Can this leave a zl3073x input reference on a user-provided device stuck
+at the target frequency?
 
-None of the callers clear it after a successful delete either:
+The comment above describes this case, but neither of the two guards that
+run before the first set catches it.
 
-  test_rapid_create_delete() and test_deploy_cycle() only call
-  untrack_device "$name".
+The jq check always passes on zl3073x. zl3073x_pin_props_get() lists
+curr_freq without the zl3073x_pin_check_freq() factorizability check that
+the firmware-node entries go through:
 
-  create_stress_device() deletes on a deploy failure and returns.
-
-  dpllsim_setup_standard_device() deletes on a deploy or netlink wait
-  failure and returns 1.
-
-The early returns in dpllsim_create_device() (the [ -e ] check and a
-failed mkdir) also leave the previous, already deleted name in place.
-
-Both cleanup() handlers then run:
-
-tools/testing/selftests/drivers/dpll/dpll_stress.sh:cleanup() {
+drivers/dpll/zl3073x/prop.c:zl3073x_pin_props_get() {
     ...
-	if [ -n "$DPLLSIM_CREATED_NAME" ]; then
-		dpllsim_delete_device "$DPLLSIM_CREATED_NAME" ||
-			log_info "cannot delete device $DPLLSIM_CREATED_NAME"
-	fi
+	if (curr_freq) {
+		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
+
+		ranges[j++] = freq;
+	}
     ...
 }
 
-dpll_basic.sh has the same lines. dpllsim_delete_device() checks only
-[ -d ] before it writes 0 to live and calls rmdir.
+curr_freq is base * mult * M / N. With a fractional FEC ratio, for example
+156.25 MHz * 66 / 64 = 161132812, zl3073x_ref_freq_factorize() returns
+-EINVAL for it.
 
-After test_rapid_create_delete() ends, the record names the last
-"st<clock-id>" device for the rest of the run. Suppose something outside
-this run creates a dpllsim item with that name before exit. Would
-cleanup() then undeploy and remove it? The lock file only keeps out
-other dpll selftest runs. This looks the same at the end of the series,
-where more tests run between the first test and the cleanup at exit.
+The write-back of $before never reaches the driver either. The core
+returns early when the value has not changed:
+
+drivers/dpll/dpll_netlink.c:dpll_pin_freq_set() {
+    ...
+	if (freq == old_freq)
+		return 0;
+    ...
+}
+
+So that probe only catches a missing setter or a value outside the
+advertised ranges.
+
+The set to the target then succeeds, because the firmware-node values
+factorize. On the restore, zl3073x_dpll_input_pin_frequency_set() drops
+the error from zl3073x_ref_freq_set() and commits the ref unchanged:
+
+drivers/dpll/zl3073x/dpll.c:zl3073x_dpll_input_pin_frequency_set() {
+    ...
+	/* Update frequency */
+	zl3073x_ref_freq_set(&ref, frequency);
+
+	/* Commit reference state */
+	return zl3073x_ref_state_set(zldev, ref_id, &ref);
+}
+
+That call returns 0, so the else branch here sets TUNE_CHANGED=0 and the
+deferred tune_restore does nothing. A retry would fail the same way. The
+readback only logs "frequency not restored", and the standby reference
+stays at a nominal frequency that no longer matches its signal.
 
 The commit message says:
 
-  "A device name is recorded only once its directory exists, so that the
-  cleanup cannot remove a directory another user created in between."
+    the restore is deferred before the pin is changed so that an
+    interrupted run restores it too.
 
-The cleanup comment also says "a double delete of a tracked one is
-harmless". Both seem to hold only while the directory still belongs to
-this run.
+and:
 
-Could dpllsim_delete_device() clear DPLLSIM_CREATED_NAME when it removes
-that name, or could the callers clear it after a successful delete?
+    A refused restore is taken as in the state test, the deferred
+    one tries again.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
-> new file mode 100755
-> index 0000000000000..2c60ac9faefda
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
-> @@ -0,0 +1,201 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# DPLL subsystem stress test. Uses dpllsim to put the DPLL core under
-> +# load, the tests below say what each of them exercises.
+Neither of these holds in this case.
 
-[Severity: Low]
-This isn't a bug, but neither test has the description this header
-points to. test_rapid_create_delete() has no comment. The only comment
-in test_deploy_cycle() explains why the busywait timeouts cannot add up,
-not what the test exercises.
+The driver was already dropping this return value before this patch, but
+this test is what now exercises it on user hardware.
 
-The same holds at the end of the series for test_rapid_create_delete,
-test_pin_state_flooding and test_many_devices.
+Could zl3073x_dpll_input_pin_frequency_set() return the error as part of
+this series, along these lines:
 
-[ ... ]
+	rc = zl3073x_ref_freq_set(&ref, frequency);
+	if (rc)
+		return rc;
+
+Or could the test skip the destructive set on such a device? No later
+patch in the series touches drivers/dpll/zl3073x/ or dpll_netlink.c, and
+the comment above is still in dpll_features.sh at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202153223.2725780-1-poros%40redhat.com
