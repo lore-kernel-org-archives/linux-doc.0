@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796308212;
-	b=orJw8iTt1h7u5Hmp7G6C08Px6ojiGI0ucsn7rChRQA+HkTJ9hb1ghynBhS2sZAxXtpWs
-	 gLtV/r8MjssH9e0px+WUyxc9c5+UFzaEzVstqOwNREj9tuuff+NqNJDuAg+gpMVU0gY55
-	 b5VHZi+aju1Gz8Q1dD/i3bJ6Wedv7F8KsRK5trG+Eku+e94uJ81oaq+qtJCQQe5H3gwcF
-	 lXExqD6a0hrXBQshCyuYMavAqAZ8ZpZstYqs9uncn3hWVUfm4CYdv0d5Ca4HAytUvvn7c
-	 438gP998loN3vE5NVrtp3X+QDRrDxLfoWSCVduNc+WQKIMXfVuPz4mi606nNWhAdCTw==
+	t=1796308377;
+	b=RQcbJvqsrTVh++yP+RjkcM3ffip/Tk0wy5Q7jIGB4IV0BoUZomgfhkcAhwTBLzhFxu/r
+	 6etOLs3l26AeNO0kz8yBEuZCnpEINDvr1OojWNZwUzVJFEjz1e60LGxXyF2sJuR59wViE
+	 KGxyBC2O3552k++ySptDNaMHd4OcM/Ybh7oc4N+IG/BLZIwM8ASyPpnl/5B6Z2X228T8q
+	 N3PpTzIOMWJ5Hvir1c/hDIfryKr0RAWoGCmx1gLVvdOBeEIhhaj/asIFr56jVfrMsXUEH
+	 V3Dj5jc4Pu16BxM6mpLdoGe1LLW90OuwJRMvpmtzsKR+B2DE7Ksw+W7Dh6/Q004qtiA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308212;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coWqrZxWxYjIziyo4l8RpgmEhrolirlnzI53pIFPcv8=;
-	b=C0F/DRfQjretWY3uE4w60L3OhzOQopYbbeZorC7u2roECsmQYabiaBmijHwu3tnMy5tR
-	 t3SMMA9EVOrAa1Wn9rzl255QniOyCvrunyS2e1w9AfCqdiQod6aSy8cY0BLXrPyFmbE6q
-	 T+3J5q4e+ZdNMtKlio8smTG/QUYIJFITSjvq/9You2NUKzVEVMLNWwCiw43Mj/3QHJhVT
-	 sgCYU23EGzfZ01pnrFL0hEbRKMX6qs599AP8QK2mNd2ZSNDG5TxlPjZAx0ltkChYOJ4pl
-	 qQI09RmuQF4w6fdD9pR//E4vcgPuUl20vtEyBJPd5ySE8QlL7q7gwCTEMxByA9b/NvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308377;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+	b=oDmUhHHIV0DQlfgLtJlxCppKh6krPzmhXef4cEBuIc3XqZjL1ziwRFNFtQINN4zgfLOq
+	 qZpyfyHiu60+y3ktXu2ehYeLiJ/d2YftfuEZs7BK+AdGFxGL84ziNdZAn9VnuaQuq2RyQ
+	 f10I8Bw3qOIsInSL4yOEsMwsH/HjnQAc0VyosSgwPEoFhg9riDcLN3ka1cA99NQP5rwG1
+	 Sbqr7902hTqAdxmpnL8bm5w7PJYeyQ9ebWnH5/F9Lt0mmcwxCR1bP8qDGisZGpC9vaYxo
+	 Y40gQ1U8goCkXGVGWHqAp2JUGapgcwuSSh0A+G5ptWeKPIbUE1n2RAVHygThtngwfoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuFKkTCa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4935606A32C
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 14:30:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuFKkTCa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796308212;
-	b=AEPoZ8N+jkUKSC+Mbov/jN7KV89vBg6PQ0ENIC9tWN54KBKddtLC6695n4Dpc0N1p8YA
-	 PqHSddfiRfska7fUjCgzd707y3FcPikpACdNBigiH+YH6G2+S7PlZLEWr9l4bcQQMFSoL
-	 dGEKQiykE0zjcoSXMSp5wSs0qJFfq4rOzEPED2IRdpFDUceKe76Dnh425BU6sE4Mk1Y4E
-	 tulSvEHgMZ/hkomC5Ru9ZpyJO8sPTdf1NIHgUXFE0zP4MWBN8DAqIyF3zaibQvlcxmWkY
-	 O18/+Xckk9+RogvGp3ENznc/P5n3U+RLz7s3Y6fZIJOugqNiRS68ky864xau0SpjIww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796308212;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coWqrZxWxYjIziyo4l8RpgmEhrolirlnzI53pIFPcv8=;
-	b=ScA6HaWOAbsz052Zeedl2O1H/GVcuJqf7WPkW9kkwFXbUo0z5LloOfA7vQ+vVjjBwB9g
-	 aJvbhvHNJWuwgwJDy5tGU3b5R45lwtaIM2QFo3feRTDqMz19Vo0DLQpOoPwFkIuS2FCQ1
-	 Fr64cR0MgRwHnI3IzkHDp+2dZ6hf2UDxQmtODsyoCK6iW2/9TNuW99GFxqjdVxTG/hZyr
-	 +NY649wCbGi8Dt7WtDBNoVmhUztAwGE2RUyju0F9y/OXNgjfjmOEIgljQEcrRrBAI3FAX
-	 gLS6Pev/jqUmeCbdqOFX1XKbDghtYFbxViVtDLhpyincNpIuNo0vgiodD+dsVwKGnDA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cp307wkO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDA6B1F00924;
-	Thu,  3 Dec 2026 14:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308212;
-	bh=coWqrZxWxYjIziyo4l8RpgmEhrolirlnzI53pIFPcv8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kuFKkTCakfJJNGez07EJPmcNv+bSkvmzfIXi9wcllNB5CuNHVQUPqr0XWRiUtiZkA
-	 CtjGXYY6T57bJ4PAhqu1kT9u1+SlyQmE6pIgmQVrY/Trz4kyqrZ5ZFcAja8fdW5tRC
-	 JbM2QoipLpxyQwOdxjumX04lLnzkT9qZS9uUB6DPnGJuIF4KN3LAy2hUW8NOU/whUl
-	 S0Yd8eXuYPW/EtYgyZXS2e1v8+HXokmTtSFd94xptItO1D7cvKMVGre0PlfaMhAtGC
-	 lR4mS+7ZMXKYC68U33GL5BNF2bfAcrahQqwXMBNBtMFPMaSXi8uCe5MJnoRRsJZXWw
-	 aFCo++g63ul3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E90E4F9DE;
-	Thu,  3 Dec 2026 14:30:03 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 22:29:55 +0800
-Subject: [PATCH v2] docs/zh_CN: sync process/cve.rst with upstream
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1681E606A32D
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 14:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1681E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cp307wkO
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3aff85737d8so478691fa.0
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 06:32:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796308375; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N671Zh9d2w9Y/5yDkpzFglIqeQsMBIxaH1ww937USwS7ke8140cCcdQvhc7opaXTHs
+         6Vaqi78i6gLOUOP3CIjUC8iRPNtdtuWN1FDK/wfkiOfyWDp8PKEuGhY8+8nfBLbgEps9
+         UPaSQvmaJ9d5Q5Ami4uBMmtfJv7EseqOyEC/qXP8ht99W9tEE9jIPDPr/7npXfz0uFSS
+         PZdiaf657AouuaXt9LlF3/vhtS00L9wR90Hwa6xhHYv54QtNR1AscABW68ZpX0/FB2qn
+         SO2ygE5VNEMzj/wNT8RhEZ65o236Ep/Kkn6/Ax5RrLCngFA25+VQTFlAtOVjiohY7hpX
+         +IGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        fh=reGmJYha7u2Yk4PQ4mFZSEjCBTZsuET/+7wXwZJR3Ac=;
+        b=Du0a2VKjKAd+1VnFsRcgGjsWOiA8ZhnQ26lbRPnlbDEfFur56Mf5ZCm6/d/viqNKi9
+         IkNf2wVfC5Se5yqSBNBSDbzc77VHde1rk16f3IVmUjRDmY3oSbvCTJinLxd7F8oCN2e/
+         wEmYS7awS9YbsHcnV4zl0jaTfClYM+oX1lExlUxSGVYEhAghyPRDnp/dWxKb+Rps/pwh
+         LxUGASnc/MolvC6bIOYPQ0C47WBDMpFeLx24KbWUBnMoHEQgv5EqvPXX7hV+/Aj6Ib3e
+         E8B5NkiTlOgiUcUxWe2UojMCMk78U07VD3sI5EUZlqDwyWNM4QL70jPn/O1RBAz4UQlv
+         jajQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796308375; x=1796913175; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        b=cp307wkOrWgOqdkBwpKJcbELSesNa28RyoIBcFgweAURa23MnbJlXE9cY1IPa2RYyC
+         6jGJT7r+rLVqUTJ8881Rm1ufgaHP0qICz4px/OpYYZ3ytVweX8JNlJHQGe7PaM7u0w/j
+         Fp24lPuqMqMS45ekOgsWhDVqPmntYI1vkviyn5uL8d2VQFzrVzaxhSvSq4P1UxCDIMaY
+         ceyODUXVJXYfYc1K49siLYd/A0AkwOyAZ+O7EMeZz/uRVGAVH0kW/d52/A74b9UpgJb4
+         5Pq6dq84cuTNYuV2LLx4uo3jHMVpZ8L92wZMnDCfrX2oBPg8X4Zcsin7orHN+GqPHx+d
+         Eu9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796308375; x=1796913175;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FmRhc6s/+9z54kvuRGx1+gGCFoXNFpaHa4tuqGJ1Zlk=;
+        b=k/86vXhmff3NNAG6yd/AQ4VKz7KT3L+M7AQOpE0+Tt+EUboSVNYeuTe1mBsxDkonfo
+         SbZS64PS3A1PpOJogFC4QLLTfTDt55UUhQwPkrgCrMme8PQqZ/Dz/EUcg/K4XjDEtFiA
+         qZUGTU29uNyCr8AZKpwAeEOyv6CqvsbALNt16XC9u3H4ZSsKYGzwDyeExgyTyBRhDFca
+         j8dS0YiLUcIH0LjIj92N37DGDSQuBkkoivkQtZ3eZ1CLP2fbSkKMlSUXUsvoT5j7/giU
+         RUsmeO9tLZf/YGmRFAzQA+lwgyyo5GELdRkdEED+0rQuKdmPgBXdxZtSpRR5fTC+Hhix
+         76Lw==
+X-Forwarded-Encrypted: i=1; AL+hErFiMDIRPjeNmRCAcbG/J/SY1lWkLyrf6xGifDu9qMBGhwxu+oDj/E9/MojTlLZRbfKuLh1266H44Wc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aEAl6VtQ8t8PiAasvcmV/x+D/toUODfNv+WmECyCEnnCYuh+M
+	xt47GqiI+U6SabDoezgEt6rcr51jzZH3+iOMGnnEySS1l/M4JFHUPVl60ZIhnrOOk1+WY8A5qs4
+	3TvdVYE7DlskkgKcafw0EmSTt6Y3mysU=
+X-Gm-Gg: AZFdTZfKuQ1EGC8kHwn1IewmWvSU4jPGmLwV/bv+fywBRZfPct3lHu+GJSRpe4unV3f
+	LZQwgRyxIKO7O+1gB95P2knvJQ8oiFptRRZvVLTJoTAh+FASIMB4sgIn9Z3/IOSbGD1kxN2P3/2
+	x6Pa+tHiZBk4LakpOY2rNWw0iArmx+/bD9ONDvGxCTsBAKfhJLXkFyIeEeJkICaE8jvutmvx/Ue
+	8Vol18MbVZDaLbQC0U+ey3ccXFlXe4i3IKhNlbF5EQ27RiKaeVxSXKsDJoaqwlQOG1fhCseEZTn
+	DJTg2U6Vd02YwT7Jm7z5XN2wcH351ypThiv9al/LjweDzThUTKT/wKAPrMEs64KVoJ/s1/g0zp3
+	pKoiDMgfIT5KZGqtHnXh2ZCzypCSe0y3OClUnO7yw194TL5scuvngPZBT/eDakDgKSDCaSMl0Ny
+	V/qNPXMbY5WLQ77v+Lx9IwkfB8fMjmnmJVDzJXCXUNeGObG0DjTD31z8l7psi869aiKAG7NZ7FH
+	++WqFI/nHKbfq5/vebvwOOto3x0lzgdV8n4kjvn8vDRFJWP133E2Hq8WZx1iEfxBlX/c7cF
+X-Received: by 2002:a05:6512:3e0e:b0:5c1:5703:46ed with SMTP id
+ 2adb3069b0e04-5c37b2cdca0mr680891e87.6.1796308373971; Thu, 03 Dec 2026
+ 06:32:53 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,102 +106,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-patch-zh-cn-cve-sync-v2-1-365f94316775@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6dkw7RBJdeQ/Doh0GOkaKabERC
- XcX8AAuX/L++7NKHIWTuhSzipwlyRBWwEOhyNvQMUizskKNlUFdwtOO5OHjgQJQZkhTINDIutW
- snXaVWqfPyK289+yt/nF6uTvTuLU2w0sahzjtv9ls3p+LbMBAWdoKEc9tc3LXrrfyONLQq3pZl
- i8JFdsmygAAAA==
-X-Change-ID: 20261203-patch-zh-cn-cve-sync-02e0f0e0b0b6
-To: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>, 
- Dongliang Mu <dzm91@hust.edu.cn>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Weijie Yuan <wy@wyuan.org>, linux-doc@vger.kernel.org, 
- Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796308201; l=3937;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=90kJorWaUqlFwakNpMugR/80Pso5Noz91e8XOqrWmNU=;
- b=3DU2OuAGhLQk79osZlgoy+UwCtswBKpI4ZgotBSIxUUcZxUWV6aqE0gAfPcgV4OV2QcXQKsl1
- +HHm/RVt2T/AYwNkMDv7cE6GuNseeDrYdTZoOpGzguVGjmH5TIBSNwC
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 8bit
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com> <axF2hLqWs-uJhuDb@houat>
+In-Reply-To: <axF2hLqWs-uJhuDb@houat>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 15:32:42 +0100
+X-Gm-Features: Aa3M54pL8v8CjYEAmB5Y5xDEnUD4pbJZ35eYZfHQpIC6gdrtTb_jxcsN4thwm-M
+Message-ID: <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in GSP_INIT
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Alexandre Courbot <acourbot@nvidia.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, John Hubbard <jhubbard@nvidia.com>, 
+	Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+	Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, 
+	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+	rust-for-linux@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On Thu, Dec 3, 2026 at 3:03=E2=80=AFPM Maxime Ripard <mripard@kernel.org> w=
+rote:
+>
+> It looks like you have a spurious comment here?
 
-Translate the newly added "Getting security fixes" section of
-Documentation/process/cve.rst into Simplified Chinese, preserving the
-upstream :ref: cross-reference targets to process/security-bugs.rst.
+It is a workaround to get `rustfmt` to do what we want, which avoids
+merge conflicts; please see:
 
-Update the translation through commit a0062a099c40
-("docs: cve: Describe how security fixes reach users")
+  https://docs.kernel.org/rust/coding-guidelines.html#imports
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-The initial Chinese translation draft of the added section was generated
-with an AI coding assistant (Antigravity) and checked against the
-English source. Verified with tools/docs/checktransupdate.py (0 commits
-behind), scripts/checkpatch.pl --strict, and in a Linux container
-(Sphinx 9.0.4) with "make htmldocs" using both
-SPHINXDIRS="process translations/zh_CN" (0 RST syntax warnings) and a
-root Documentation/ build scoped via include_patterns (0 warnings on
-cve.rst; verified both :ref: links resolve to process/security-bugs.html
-in rendered HTML). An unfiltered full-tree "make htmldocs" build was not
-run.
----
-Changes in v2:
-- Move the AI assistance and verification disclosure below the '---' cut
-  line as requested by Weijie Yuan and Dongliang Mu.
-- Link to v1: https://patch.msgid.link/20261203-patch-zh-cn-cve-sync-v1-1-33a62229fd5b@gmail.com
----
- Documentation/translations/zh_CN/process/cve.rst | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+(We are trying to get that feature stabilized in `rustfmt`; we may get
+it for the next Debian Stable; otherwise, the next one)
 
-diff --git a/Documentation/translations/zh_CN/process/cve.rst b/Documentation/translations/zh_CN/process/cve.rst
-index e39b796efcec..82486a2812d8 100644
---- a/Documentation/translations/zh_CN/process/cve.rst
-+++ b/Documentation/translations/zh_CN/process/cve.rst
-@@ -87,3 +87,27 @@ Linux用户都应该意识到，大量分配的CVEs与他们的系统无关。
- 说，整体问题的解决方案并不是在单个更改中找到的，而是在彼此之上的许多修复的总
- 和。理想情况下，CVE将被分配给所有问题的所有修复，但有时我们将无法注意到一些
- 修复，因此某些修复可能在没有CVE的情况下被采取。
-+
-+获取安全修复
-+============
-+
-+安全问题的修复与所有其他修复一样，都是通过 https://kernel.org/releases.html
-+列出的稳定版和长期维护版内核版本送达用户的。这些版本发布频繁，且每个版本都由
-+众多社区成员作为一个整体进行测试。CVE 分配团队会在 linux-cve-announce 邮件
-+列表上公布这些修复，并且仅在修复进入稳定内核树之后才会公布，因此在对应的 CVE
-+公布时修复已经可用，没有任何供应商会比其他人更早得知某个 CVE（极少数
-+:ref:`受限披露的缺陷
-+<process/security-bugs:Disclosure and embargoed information>` 的情况除外，
-+其中不包括 :ref:`AI 发现的缺陷
-+<process/security-bugs:What qualifies as a security bug>`）。所有这些都面向
-+所有人免费提供。
-+
-+应对 CVE 的最佳方式，也是获取修复的最快途径，就是运行这些内核版本之一并持续
-+保持更新。不再受上述列表支持的内核版本，只有在有人向后移植修复后才能获得修
-+复，而这项工作是在内核社区之外完成的。
-+
-+如果您的内核来自某个 Linux 发行版或其他供应商，将修复合入该内核是该供应商的
-+责任。内核开发者和稳定版维护者负责发布修复，但不会将其集成到各个供应商的内核
-+中。如果修复送达您的时间晚于您的需求，请向您的供应商提出，尤其是如果您为其支
-+持服务支付了费用，因为保持内核最新且安全正是该支持服务应提供的一部分。如果您
-+的供应商跟不上更新节奏，有些发行版会紧跟稳定版发布并及时提供修复，且同样免费。
+I hope that helps!
 
----
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-change-id: 20261203-patch-zh-cn-cve-sync-02e0f0e0b0b6
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+Cheers,
+Miguel
