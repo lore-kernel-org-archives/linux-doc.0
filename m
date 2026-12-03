@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296538;
-	b=OaqrlBo2vt7MOe84A1EH+pwmQiVUt+W5pA0xwZeIxvYFLA7TTnEtukRAiGzvrimybEY5
-	 ZNLbW9kELLpbvXcbDpE3qtxAg1EEWcrwsMRBGAJsgE6kyVoSTO9Ty0LkVzBQjjEgsdszn
-	 RJ3G/Z6SXV1J8JQH4H6Gr+2olXd93GXIi5dUyTPlYpptLrj9njCEC9fimZU5PnssAeeky
-	 wRp6EFwHtar4s6VniLAdj5DNLVOYShEjDqlaBJt7jaaivav3YwwqnMdHTg75k9nyYGd4i
-	 EhTL+skGZMnXkFc/9bU40kHf06pF/IGCfRqxSur8TBv9KJAXJJTvK5wh4VqISrVsb4A==
+	t=1796296701;
+	b=wJ8Jjnf5+9wCtKf/Ex8eTl3FALAYw/7Qh2h3Y8BR8jC3cCqz6aqAawxrpQW8BN/x/5f6
+	 LjrEwU0l14YoR93J95UVH1NkaNyFTxMLZgeZ+NK1olKCkqg2Y3ViJrjRifZMyBhpdqtoI
+	 +k2M4hOWZFQL9+AsIX5/2lgDCJ1txbQZEsXixnvLxVkYJ6RtPkfjK4tF56Rl4s+0KU5LL
+	 1H500eT9WdltZ1EnBxc6mfiiZpx4m36LABleMz/fAXxxU2NB0bynPjs8lDcAkL75ws13y
+	 eISax5GbzR2nIUsUi4k1+9Q7ZOaYCyomfHhLD1yubds9ZCKKsGejEn9JMXuhYmsk64g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296701;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oDnWh3W61Siou10z2tcWEn70ZS/oJt3taFg34edoVrI=;
-	b=G6xGGhchzbd888dw5Blilkd+ZaWftiO4FjMs0AQ1KuO9MwpiWYAB1uSI5w4KIt1U3tE5
-	 wpiiULwu3x8e4InXX3dGY8iyPizQTTUMOS9Yl2Rlf+bgVV6TnI2tK12arKNm/scx30ghO
-	 ERcFgk/VkQuXQiE9CaUplyn6zyA1bJ7POVppTnEv5VIVbMw3phUqVJlLgYhE+JA95lXIV
-	 tZq6V1oUmNYFh1wb3kSa0hy+xFpxxu/+Shfizbcy9g7kh8wxNjBu7AE5DjLrxEYMAB41h
-	 a29PxDfPJhZbYOJn2gMzH8QVCrMwNmIuIToTkOddLR0xNuWPycHykKPTK9XMir/MRZw==
+	bh=Q7IJxrMAFoZ/Bft9Y0xE/RYPXUqdVIi0qggPb8EybQg=;
+	b=vv3plU85qv6dVkrVtKpNgT6aww8otwkGxw+XI2xl9w0oakJKyLvttgLSnTRgxsCNzcaU
+	 58da/D4iNPWxUxAxaSV8IZALmNXVA0ntgVSjTNeOHyVYRxDSe1i2ehnBHoxwbBeC5lgb0
+	 pX2nX0Viv+PiGAqFSYSAgHfc7fuD2HmxbOv2cOvdeoXUC3kcLucBi13AnO17ER/nlSwbW
+	 h/2MjTWA7uzJdyf/p9GNi79ltjB8eoehwFVnXUDtHZXwm5ptn/hbw5Fp4ag5tbMnMYRnX
+	 bAl6rjNey1sTtMv7G8KVSKP3Onzd+PKI/LNo5YhD35yMA58t1r5C5fPc2V0JS2d1bQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wyuan.org;
 	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Y9xeBehT;
-	arc=none smtp.remote-ip=95.215.58.139
-Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hqRJ8IZn;
+	arc=none smtp.remote-ip=95.215.58.199
+Received: from mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BFA606A32C
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 11:15:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9BFA606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA93606A692
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 11:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA93606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Y9xeBehT
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hqRJ8IZn
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TNew4/Us07lOJGNh6xqRxA89Y9Vd3lq/fj41d2T24w0=;
+DKIM-Signature: a=rsa-sha256; bh=Jgx/t1LRAHWa8lewox9pOcA4GAQ/76zIy10CpcwdMCI=;
  c=simple/simple; d=wyuan.org;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796296535; v=1; x=1796901335;
- b=Y9xeBehTaUWKr7Ah0OvASaAYE10/c3IuqWHHdHOqsudDG57ByXKiiKnCIf142xBdJK9ozwOt
- xOKHvtLReFx9BYgCDSL5euyZF5dg8syHO/8rwtDKb6rVxr2LVl6LPOxqp9ExT7jotVu99yFIz3m
- pWa3UKpPxDbxOafip9nXq00bO+XZ4YSj1DfHLi0sTuk6YWE/8bEX3Qsy5iLyWvzBJfUjl5bG7V+
- z5NaFfkHP6Qhxl5FJYKDeMWusnd8Aqs3wUOe9GTBtXNhHYIfvrQv6INQ4qYbN/M8VAFHmWlWeEc
- /gZCVmaK+4F8PytHq8JfpTTQxGbddxYFG6R8C2g2mQZ0w==
+ t=1796296691; v=1; x=1796901491;
+ b=hqRJ8IZnZOoKRkagIkSfCBiMQJteLV8Mo2WKae32U9zByyl6xAX599Ds85e/xpzuw9WCXii2
+ RCuqSwI8sU+YJqcJzhFTqCCjsfTa4C76K1Hhp6zbUI6+IInyD1wTqbd52qHIpUDxdrmztfS682P
+ FV6l8KCZ46qZ2/kFM58CNZSClMeRUZNfk8AAgYhstIwNxyiWutr4J2XIuH3KRlQmHlPlN5E3TJK
+ tEifV3pAQqZCZJi6b2iZ46NA3GTBB/kGdkjsXboEuebYh9pG5jfEfINntEwDXCZHBfyrLa0oAJD
+ MTZNJ/nmwOhAAScQHHBh0LW/s7k8IlToU2OT3edxhovnA==
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8182f31e68484c84;
-	Thu, 03 Dec 2026 11:15:30 +0000
-X-Mizu-Trace-ID: 8182f31e68484c84
+Received: by smtp.migadu.com with ESMTPS id 5941e03ac46d3df6;
+	Thu, 03 Dec 2026 11:18:11 +0000
+X-Mizu-Trace-ID: 5941e03ac46d3df6
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 19:15:26 +0800
+Date: Thu, 3 Dec 2026 19:18:05 +0800
 From: Weijie Yuan <wy@wyuan.org>
 To: Chen-Yu Yeh <chenyou910331@gmail.com>
 Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
 	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 23/25] docs/zh_TW: process: sync
- stable-api-nonsense.rst with the English original
-Message-ID: <axFPTku5AAZCBkEm@wyuan.org>
+Subject: Re: [PATCH v2 24/25] docs/zh_TW: process: sync submit-checklist.rst
+ with the English original
+Message-ID: <axFP7Uox4xtVr1jo@wyuan.org>
 References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-24-chenyou910331@gmail.com>
+ <20261123110217.170025-25-chenyou910331@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,36 +72,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-24-chenyou910331@gmail.com>
+In-Reply-To: <20261123110217.170025-25-chenyou910331@gmail.com>
 
-Sorry my email service had some issues yesterday.
-
-On Mon, Nov 23, 2026 at 07:02:14PM +0800, Chen-Yu Yeh wrote:
-> The translation carries no "update to commit" marker, and a comparison
-> against the current English text shows it still follows the original
-> 2016 version:
+On Mon, Nov 23, 2026 at 07:02:15PM +0800, Chen-Yu Yeh wrote:
+> The translation carries no "update to commit" marker.  It was converted
+> from zh_CN and, apart from a few later spot fixes (CONFIG_SLUB_DEBUG,
+> the abi.rst reference), still follows the flat 24-item list from before
+> 2021.  Bring it in line with the current English text:
 > 
-> - drop the "<insert link to leech comment from Andrew and Linus here>"
->   placeholder removed by commit 1d2375f048b7 ("doc:process: remove note
->   from 'stable api nonsense'")
-> - say "drivers released under a GPL-compatible license" instead of
->   "GPL released drivers", following commit 8f7e6d134bda ("doc: process:
->   GPL -> GPL-compatible")
-> - add the subtitle, restore the note block and the emphasis of the
->   introduction, and split the merged paragraphs of "Stable Kernel Source
->   Interfaces" and "What to do" as in the original
-> - use a transition instead of the "感謝" section title that the original
->   does not have
+> - regroup the items into the "Review your code", "Review Kconfig
+>   changes", "Provide documentation", "Check your code with tools",
+>   "Build your code" and "Test your code" sections, following
+>   commit 5969fbf30274 ("docs: submit-checklist: structure by category")
+>   and commit 47c67ec1e8ef ("docs: submit-checklist: use subheadings")
+> - fold the ppc64 item into the cross-compile item and replace it with
+>   the word size and endianness note from commit 2783096fb1dd ("docs:
+>   submit-checklist: Expand on build tests against different word sizes")
+> - test against the latest linux-next tag instead of the -mm patchset,
+>   turn the checkstack note block into a sentence, and drop the htmldocs
+>   sentence from the kernel-doc item, as in commit 5969fbf30274 ("docs:
+>   submit-checklist: structure by category")
+> - use KCFLAGS instead of EXTRA-CFLAGS, following
+>   commit 163ba35ff371 ("doc: use KCFLAGS instead of EXTRA_CFLAGS to pass
+>   flags from command line")
+> - drop the sparse.rst pointer that the original does not have
 > 
-> Also retranslate the whole text from the English: the old text
-> paraphrased several sentences loosely (the "much more volatile" topic
-> rendered as an endless one, structure padding, a single build multiplied
-> by the number of distributions and releases, Greg's "you will go insane
-> over time") and used mainland terminology throughout (內核→核心,
-> 代碼→程式碼, 操作系統→作業系統, 內存→記憶體, 數據→資料, 體系結構→架構,
-> 二進制→二進位, 分配→配置, 死鎖→死結, ...).
+> Also fix the opening paragraph, which said the checklist is provided
+> in submitting-patches.rst rather than going beyond it, link
+> submitting-patches.rst and coding-style.rst through their zh_TW labels
+> and kernel-doc through the label used by the original, and retranslate
+> the text with Taiwanese terminology (內核→核心, 補丁→修補程式,
+> 代碼→程式碼, 內存→記憶體, 構建→建置, 接口→介面, 菜單→選單, 默認→預設,
+> 堆棧→堆疊, 字節→位元組, 體系結構→架構, ...).
 > 
-> update to commit 8f7e6d134bda ("doc: process: GPL -> GPL-compatible")
+> update to commit 5a63f0369bda ("docs/.../submit-checklist: Use
+> Documentation/admin-guide/abi.rst for cross-ref of README")
 > 
 > Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
@@ -110,31 +115,5 @@ Thanks,
 Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
 > ---
->  .../zh_TW/process/stable-api-nonsense.rst     | 243 +++++++++---------
->  1 file changed, 127 insertions(+), 116 deletions(-)
-> 
-> diff --git a/Documentation/translations/zh_TW/process/stable-api-nonsense.rst b/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
-> index 94748429c182..25adea1146c2 100644
-> --- a/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
-> +++ b/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
-> @@ -7,143 +7,154 @@
->  :Original: :ref:`Documentation/process/stable-api-nonsense.rst
->             <stable_api_nonsense>`
->  
-> -Linux 內核驅動介面
-> -==================
-> +Linux 核心驅動程式介面
-> +========================
->  
-> -寫作本文檔的目的，是爲了解釋爲什麼Linux既沒有二進制內核介面，也沒有穩定
-> -的內核介面。這裏所說的內核介面，是指內核裏的介面，而不是內核和用戶空間
-> -的介面。內核到用戶空間的介面，是提供給應用程序使用的系統調用，系統調用
-> -在歷史上幾乎沒有過變化，將來也不會有變化。我有一些老應用程序是在0.9版本
-> -或者更早版本的內核上編譯的，在使用2.6版本內核的Linux發佈上依然用得很好
-> -。用戶和應用程序作者可以將這個介面看成是穩定的。
-> +（你所有的問題在這裡都有解答，而且還不只這些）
-
-Although I personally think that we should keep Greg's name here to keep
-consistent with the ending.
-
-[...]
+>  .../zh_TW/process/submit-checklist.rst        | 159 ++++++++++--------
+>  1 file changed, 91 insertions(+), 68 deletions(-)
