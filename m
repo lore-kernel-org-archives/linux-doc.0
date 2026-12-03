@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287335;
-	b=KVzaUhQ3UneWDLVeB6Qe2SsoJ6foOm6Scf9lxMGwCfb7M/FNmz58Uird5LnVCBd8CaQ8
-	 TKyl/GEX1tBC3r/BG9502GRRtHVRwgvB8y6peNmQOcnEiPTRDKTYwhYSXcFZ9OyzZHQj/
-	 WtkIb/pqWulDgpO3OYvCu3ZgiKexnFyKrGOKgieHUmuEY6sZ1QSxzw4NQn+ZzBDj9RKi0
-	 5+PWG3N5M4z6AV8OODHYm30YnashGfyhPoYNuNdenHZ6n/o44VA73RwRVhh8GU6cH1RW2
-	 4934RoTfW2g64G+iX9vXRHVC/etGzv/ChU0doTu3RW1efc8/JTDpbsfZcHQXG5v6TPw==
+	t=1796287645;
+	b=DxHtbJn8Fr8CFNH80wqXaFsCRptBwP8d0IK8quPDF78GwubdqrWaFjgHxOzvRFVLhQq6
+	 4iFq+w5kPz6zSSoc4gx+UN9xwFaCT4Sl80jH+jMCgrxxgHluOhzJ911gkcNfNKwqJU1/F
+	 1B/wFJboK4hjRtHTsGueDIPr2iFM5QSAnmWr8Dx6HQOOWMugdLyrX7L+rQiIWj5jI087q
+	 yNljOm6krIp7kgYueugITvbK+jx+drXu+itIpWY5gQADbgzaB32eFlTLRsH2wYL2UKMZq
+	 qFnBT2yDm0z1phjeV/ITRhzN61uHYPr9swhkO6qQWg0+NDuwVKRHY9d24Sk7jibLMUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287335;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/DfHXUjfw4ZLQhgTVi5FJiiPD7Kl+JvFYMFiTVAoppA=;
-	b=kWR917F4ITa1sjuDJIQOz6hi8BNK1H10dlkEptwPICgO6ctuTTZt9QeSb9e4bnVQTYDz
-	 UvK54e5hok6vsnB7ezkq0IOKrwgNeqPEzOjpuNhoAQwU8c++lsNU26lmPAzTQnAv/yyw4
-	 p3LzYnmnmdhWBmc4GgBfHj/G5MRS+MhufqeTccUX4yGGdaRBpreVNn10rDPKk+OYICZ0v
-	 JS2n03mVqnSS0Lb9Q+rTXQqXyDgmoUFoRYSNuesIBbYa1B0Afi/AotSIrtWp68ru+YpGP
-	 S2AjkoAkXKVIiY8F0LDN0yBL+vJ0lyDrYn1bDQOz//6DyAVSUAXuxtE6iizGCeDi57A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=usF5ubaNS2XVS1O/Mca03dwlLUHIniHKYcrJ0L0yF0I=;
+	b=0KTskxBRMY4h5kbSKNbwIrL59niyYY7zN+7YAqISlWEX3lFmoicUAnONQT//581GuQ+C
+	 ZpUEHkwPwtIkag9MjpV8NeRhSUzmuIwqm0YjcnXrmxW6Pve90sWRotkWvPYzuT110MWh5
+	 KFRuPW3Ppm0mcHZtH0LoSCTTcVvpKd7t0vZ3tgaVRU3zLTFfj2FTx07mhkkYfOEvp7tNB
+	 T/Dfwf57/I3xlq6z/kG+kElbwqK4KdRH2xEwOxBtiSjhh1/35L2UGZ7bBqmbQ2EQQZLtJ
+	 7W1yPfoQLVA7K3EFj9gKhrHrLmbzy3WR0XHMpj48nmLwOxe+i5gsGuuBER7CMYyTDuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCJj7bl9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UpNWa6Jc;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21803606A332
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D95A606A32D
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D95A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCJj7bl9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82C81F0092C
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287334;
-	bh=/DfHXUjfw4ZLQhgTVi5FJiiPD7Kl+JvFYMFiTVAoppA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aCJj7bl9Syap1+EmRF+hrovX5314ZgK30gDAlMhdvF8z1+VlO+LAeJms7gvxsHrE8
-	 gseXSeuy2mjyNKn71fqvGHo0r8v2wnsmA53AfnJBTV6RyknALm0c/wCLJ94FbeRyFv
-	 TcLE/3FK56nZHgFNrBfipml7dWnBg3HI0R0weK0x8dyvTfMeQPdn/kRjeiAffjEGtt
-	 H+5NIqCAlMmZoawmIBlawX4cwsWvaveNnysZr8mAfyggNMkwBz05DykP5AmgieHC5l
-	 Lj24WyhgR5d1ZifB1zGqWJ3JGJI7aylyOGuEZIPUbGUnR7UQAo7qrnF5YF3mG7/7ci
-	 +TnOFUZ0rokbA==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3afecb19877so4590731fa.2
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 00:42:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE024qprSLOyv8Zj3gn8lEhexAtSQRPLZR+yLhhfrOhEVOHBArXf6n+3MV3Ti3Kmzav1mb/MI2qa8Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//TdtQE065GcOUCM/xrka3xLkzTVAVIojZFUkztlU7hxU0SGD+
-	JjuQtMo/pfIJlUmZ2T8itiQ6HcWCk4Gfqgl+kUXtAEkMhVF3oCTrL/vPe1hFcR7NHpmpl8u9LOe
-	kTb0DhYYbxNjiev6CWuGYJWIsZGSfuho=
-X-Received: by 2002:a05:651c:a0c3:10b0:3af:9509:95b1 with SMTP id
- 38308e7fff4ca-3af95099631mr63143961fa.3.1796287333533; Thu, 03 Dec 2026
- 00:42:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UpNWa6Jc
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso6160503a91.1
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 00:47:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796287645; x=1796892445; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=usF5ubaNS2XVS1O/Mca03dwlLUHIniHKYcrJ0L0yF0I=;
+        b=UpNWa6Jc6KzjPvLOGJsEIN97x3unEJ7mwYX189zsqpcM7nCLRRLKQt+i91ajY0wNxc
+         wchGysHEI49y8E4vNGWL7HeKwmHyWKXrSppPp4Zty3w1t1izD04Om+Wkd4OwJe4XxW40
+         9qlLNdkiTbMJUz9P5nYkkpflSFUli75kfFqqJ2Df1Nsm2ZVX/ABUrv6y0ckbYplO2xUK
+         F4z9JSBERXtAsLl4dtQw09mUR0vXQDUbFzaqASLVyKSNsmvIGxB0zf6NkjHDGiaBlIKj
+         aEcL+GgWQpRfmr1L/KpC/a8h9OS62oaETJWf1OOWMCMbxrYtelaAU5f8EDJnuhMK1//d
+         kiIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287645; x=1796892445;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=usF5ubaNS2XVS1O/Mca03dwlLUHIniHKYcrJ0L0yF0I=;
+        b=M//GIEwpp6Mch39is2h5bwxTfvxWptR4bkrhK8wmEcV2uBTc5xPzVYBnZXZE9+IPkI
+         jlGRYGoEB3NY+dp8H70lWyaUCv8WhCW74PO3wS8ZdOPt3to00WvM0eGp2EMrEa8VM2YL
+         xSk+c57WP4NGzyuFWUs2ch2sGgGKpTVGBoobctUr/tPX9sAd1iPBvyDVenqenv4KhGtU
+         EpzBEfNqDyHWkynWntbqLGYjxpsKbeN52IT1qkh7gussVjFI5RRfebCrN1yVGcT7ltWO
+         jP8F9CAIBgGzPPEuk+gePMWty5ExsVEIdBLvZbu9PPLllAguQa0yMHM/EMDlix3bEi2C
+         B1TQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDycJFZHi+M4LCVNZdFwlGvAkTj/oGZtpWTrmP/5b4XxtbjLltpsuLurbczzUDn7vlgtYjPNTSPJQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rrBo5RRlx3R/AQLSwcm3/iB0Q9WsMTmfLxj7F3P+yBFI0mEYK
+	MuxgGzdzqPJ1Pf/uwDY3fFca1MElB6g1j/YiAxAm8scTzXIo5jvYcMHz
+X-Gm-Gg: AZFdTZeaWVizkKpQ70MQsvQW/D8RF3C+OyYRbmZssBserHJ1UXTsMTCO11+K4eXhSx1
+	IU9mR3SX1deDXCxbrtqclbbfGo8y/59xXl9KfXyIBWAgEswGJyb2sc4FaZ/+TA6xpO/teoy2N1S
+	BMlA/ZtUOiXRxm4VhQnwwck9/5bM1h1Jfe8jWCcNMJgW10BqL6gzS6mOHJxHqlps+LdAWtrFxm0
+	/3hzykegK4q9KeJbzYy1C8rSdSe1nsamPKZ6NG2vk3vACBynMcqPkR7zTaE32ZyLUsF/0My3+/e
+	nQkb57pcfeYBFkSXbZoG/ScJQfEwSNUyw1+f+caCWcSVxGqmte9droTviSuGH9o+vBKDw5YWiKA
+	8sap0wn3ncz0Ga6tbSc/Hu+O+zymzuXM6MN0AYMzgcHmO/ooZKs9kx+VUqAV7/rlWU4xsS6gMXZ
+	VJ85pg3a6MwfU3Z9A/WeTXxA5/3KYf94m+gpRz0nT9b1ERAmw5DPxkexynE7ZwA57prvufWRwKm
+	mexGEneOvOWgFV1mHDkS7WH/0j+dyZlGOqO/q0P3qNfxao0AIt+RWALIWrzw7py65IrFrwEfNxq
+	E7aFxylp++6hycDbMv5F8hcc8tXPyrGDOLYYUK1y+hW+xjfcQajiSzVOiNDvCavVI844YJmQPzr
+	WtF0jF7nD6IC+jeDEVadmeOC03E6Obwrr
+X-Received: by 2002:a17:90b:5109:b0:3ac:9176:e837 with SMTP id 98e67ed59e1d1-3b41c956568mr43067738a91.50.1796287644709;
+        Thu, 03 Dec 2026 00:47:24 -0800 (PST)
+Received: from cs00-MS-7C09.. (2001-b400-e350-ead7-f2f8-9ae3-fb38-7c5e.emome-ip6.hinet.net. [2001:b400:e350:ead7:f2f8:9ae3:fb38:7c5e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm3237475a91.9.2026.12.03.00.47.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:47:24 -0800 (PST)
+From: hsyemail2@gmail.com
+X-Google-Original-From: syhuang3@nuvoton.com
+To: Conor Dooley <conor+dt@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sheng-Yuan Huang <syhuang3@nuvoton.com>
+Subject: [PATCH v1 0/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
+Date: Thu,  3 Dec 2026 16:46:33 +0800
+Message-ID: <20261203084635.5694-1-syhuang3@nuvoton.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,41 +104,25 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-7-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-7-703175c6340c@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:41:59 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmwxKNUmXPX-3t+ee9wLPRHEps2g0S+c+2CErOO2v3O3g@mail.gmail.com>
-X-Gm-Features: Aa3M54rhWkkfpqXSEz2bnUqahuaL9GFN5H30HqveGyA4nkC3GmYOnY8ol_VUnNM
-Message-ID: <CAD++jLmwxKNUmXPX-3t+ee9wLPRHEps2g0S+c+2CErOO2v3O3g@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 7/7] docs: networking: describe the CS7542
- flowtable RFC limits
-To: filipp.dunsky@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
+From: Sheng-Yuan Huang <syhuang3@nuvoton.com>
 
-> +CS7542 hardware flowtable RFC
+Add support for the Nuvoton NCT7719W, a temperature sensor with one
+local and two remote channels.
 
-Why would a documentation patch describe itself as "RFC"?
+The first patch updates the Device Tree binding. The second adds
+driver support and updates the hwmon documentation.
 
-RFC is just something we tag onto patches, don't reference that
-in code or documentation.
+Sheng-Yuan Huang (2):
+  dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
+  hwmon: (tmp401) Add support for Nuvoton NCT7719W
 
-Yours,
-Linus Walleij
+ .../devicetree/bindings/hwmon/ti,tmp401.yaml  |  27 ++-
+ Documentation/hwmon/tmp401.rst                |  14 ++
+ drivers/hwmon/tmp401.c                        | 213 ++++++++++++++++--
+ 3 files changed, 227 insertions(+), 27 deletions(-)
+
+-- 
+2.43.0
+
