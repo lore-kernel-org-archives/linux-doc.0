@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796297945;
-	b=fkwMS1/WQSDlHjPS2IUhHawc7UVo+effShiZJ1QDn3mNabbR3nyGuZ1PuMmrF9fMhUvb
-	 FYrj00aSUBEdtdd8ZXdUXBCMUGjuu/A27rb36c8yhZWuLodnvIjEpLSy1PNIfD9H9prWg
-	 780PFUvsJDC1k9/qhwvKxBcLxJMyp3VxUJwpvhzE83Oaf0uKEq/eP3RbCvwaarY4uQWej
-	 Pcfyc9Cc8rzGfaRSsgafo0/TPPh1lwknjIfGRM1+i4jSB+NwHFZDg3noj1jfTWsLtWIaF
-	 O+sgEJUexCcE9OWlxrSQCINxIpy6TnHOEUXEfhEi3vpIMBtgy6kNF2MpgK/OeZVumwA==
+	b=ovt5syleSyc1btntq2ULPNjplt5+dIwjGjt9WcvYFYe699hZyXt4lnK3rPDjtRU0JzAg
+	 oKUuJw1OE4zgNDIPpIVx+H9jDrrIiWGBkLCIqh14d0j1fCY6pC+4g/NhH67fA2TTSRtRW
+	 d90n1G32gEc19VHMEqOoT7wcOkkVQ+R8J4yiFaLsywgAVMYrrOffL9b++LApTehiRgzq3
+	 d6e5Ei9smKqQ2Y1KRXxR8wTNMAqB0+e7J3YNaRM2KDTitR14Tp71OHC7YkYf+PCS/pn5v
+	 SrZbPvhjs3+K3CAVMF0IVk/6UXseyYo4nLjya7SCHee1K2uBkFtZtUXyX60LTcauAuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796297945;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=akpQwuAlG1rC0IswKUJ903aOYKCkGoeN/9B+v48euOs=;
-	b=v2/2ffa4c3cP+oQO8wdoVrZ5pNF9543cvrM3MYyAEo1YwUTAFmFtIiq3C6CMMwqu5O80
-	 FDZcj6FpSdKhFRtc7NJCxiJjIAGnVctfLTsP4xD+yxk2PQIyWq3NpfO2+LK9fYhq37xky
-	 rfAVMrnx1UQztBVJdJb2OmYpE+8l/7haNXrAb0Ezjrk+Prskb1RuJz92KGnG0NzSG2toc
-	 DpXkdvxH96bmRXA2P8HisyUDIzBtSgov2K/KQQ3WLrISlRDKAr72IkoO4jEJ4qa8dufLS
-	 IJxPZTRS2YEgKsmbJEHjF6EyVvaFuAMGibXzGE+X0szae9YUA2Dh3NKugnSD9v0u26w==
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
+	b=MFVW/AGSI9A8mUr4gNMDJ83ItVjbCK+WFRDHAF8LzJz2/7YRvtuhmrV8j7ALNDDoDxMC
+	 hb01GWsT4LjlvONmhDofz59wXffo2DSqfYrJcQ0YELl146bWSuILU26dt9TgrBw+WqDQY
+	 koFW6hEDgLfM8PaNVndfric7eC3wMUemL/JNCyWtPEIcsSMlw4SmUTT7CmbM0VOjV3YIH
+	 v116BINnJNadYwVYd5DwtgHaPKmnQorwYPu8qsEvVbOkZdD/aHYloedtXl8wPvX3IWtUk
+	 iNe3k6EwtImivx5BZD3RMk/VUIRziam/YW7Il4Xi7cVMTR68OI7G5+G0v/b7nKFqXfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZMfw62f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rn4SxUPU;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sYNxssJL;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sXQZSqsl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A02Cf13L;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7338A606A32C;
-	Thu,  3 Dec 2026 11:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096FC606A32D;
+	Thu,  3 Dec 2026 11:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 096FC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZMfw62f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE8C1F00893;
-	Thu,  3 Dec 2026 11:38:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297945;
-	bh=akpQwuAlG1rC0IswKUJ903aOYKCkGoeN/9B+v48euOs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=DZMfw62foUdMvq31hoKx8G99oTYPrPcehRgnDlsMVlet1vcNJEWxY0TkIK3Z1wfHx
-	 V0DC1ubKbGaiEuKhwmpSe3ffBqqLPPbB9HxfEs/3vSv1TWhu6HYozcjaWUSnd/YBHy
-	 aQcsrbtkRCW7OzLeFLVQTMoNpI5lFiCtirlvNax20Je2/qgtB/Y0d67cLVIxbN7ygr
-	 F9+2PkCKdNsj9NDTJcRxY1yMUHiNOf//t1L1Uy3krzGL4RJAzbQA3sojrgeyCLjKMP
-	 yjtN3Tbd3j1vrQ0Axs86WRgy8DoWxbzg6/UslgV7d2fGaz/EZikYMxwydvPqX6VrM5
-	 YoWm4esjRUdCQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:28 +0100
-Subject: [PATCH v2 05/35] mm/hugetlb: report reservations that we actually
- added from hugetlb_reserve_pages()
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rn4SxUPU;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sYNxssJL;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=sXQZSqsl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A02Cf13L
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1630B22C62;
+	Thu,  3 Dec 2026 11:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796297943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
+	b=rn4SxUPU1Aickg8GSEzjlSQZ73t2Z3BnNAK1qlc3WM8tHN08qF2SS9QnDB4ZmniFF2IaIn
+	11K5rI/f8xzKy/YaxybPL6HYT30oFyg/rFtjTiWIiHmBwDHdjxhk/e+segoDICsqAiVBn7
+	OHL39SjYvZBwlPNElfFmk7bbcoZ2YjQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796297943;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
+	b=sYNxssJLz8w1euE9EQUizIfSfn4SSnbF2AGI5Mwx/JL+u5PNMjvircCY7GFGg0UGbvLi+b
+	P5AN/8to0FlQYvDw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796297942; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
+	b=sXQZSqsl+uy8OooigRY2dOBRmXkiG2cEJrhucKwgrpokcKDmrSDkREJ08e1dV0Sj78bf3B
+	RqPYr43M0XbPQXKvaLXsIbhppmoSzYZ6uzIrsjD1akniECiKFjTQvhChQzPTPPdSnrECsZ
+	dbZ+SuUPzJ+xZBHKhB/Z+1iiINZTrZM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796297942;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AFpfNEvkmoo1SWuUeXA8+a4e6fCaNwpc/eexd7XdPmA=;
+	b=A02Cf13LdzTzSFEL/4Jzg9bjgOyNqKqE+XaRIodbXYFHFYss4tI0bf5/LvtCdnM+rGyS59
+	yk3dnLf5heQA1oAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AA1321348F;
+	Thu,  3 Dec 2026 11:39:01 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id d10uINVUEWuVaQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 03 Dec 2026 11:39:01 +0000
+Date: Thu, 03 Dec 2026 12:39:01 +0100
+Message-ID: <87cxrivbje.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Prashant Aithal <prashant.aithal@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.de>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ivan Orlov <ivan.orlov0322@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH RESEND] Documentation: sound: fix "binded" typo in utimers.rst
+In-Reply-To: <CA+tAuhM-jZ2ivUzcPVSQO9mGv0fH0LnnivT_cp_2r9odfgW_8g@mail.gmail.com>
+References: <87cxrl1lsn.wl-tiwai@suse.de>
+	<CA+tAuhM-jZ2ivUzcPVSQO9mGv0fH0LnnivT_cp_2r9odfgW_8g@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -52,132 +115,59 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3089; i=david@kernel.org;
- h=from:subject:message-id; bh=/1JVq9wtIacWdIHyiF8Bpmv3iPUgfF7BkvF1pdEHJD0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6piH9vODHfhifoyUejMyxtFxxd+cg5ueud/gOGcm
- 4mJXfqXjlIWBjEOBlkxRZag4PsGL1+uq61242OGmcPKBDKEgYtTACYi+YKRYcs5u2kLe2+YM879
- xh/SeW/NrfqwXZO27K6ffm86/zxx/VuMDBOiE6z2nZJ6P3FB4YlbwjZO3Gv0vayENgauMnrodEu
- DgwcA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.de,perex.cz,lwn.net,linuxfoundation.org,infradead.org,gmail.com,vger.kernel.org];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,infradead.org:email]
+X-Spam-Score: -10.80
 
-memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-of the folio it is about to allocate. If allocating the folio or adding
-it to the page cache fails, it undoes that reservation, but only if
-hugetlb_reserve_pages() reported that it actually performed the
-reservation.
+On Wed, 02 Dec 2026 21:18:15 +0100,
+Prashant Aithal wrote:
+> 
+> The past tense of "bind" is "bound". Fix the typo in the
+> userspace-driven timers documentation.
+> 
+> Signed-off-by: Prashant Aithal <prashant.aithal@gmail.com>
+> Acked-by: Randy Dunlap <rdunlap@infradead.org>
+> ---
+> Resent because the previous submission had a line folded by the
+> mailer and could not be applied. The patch itself is unchanged.
+> 
+>  Documentation/sound/utimers.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/sound/utimers.rst b/Documentation/sound/utimers.rst
+> index ec21567d3..c9280e972 100644
+> --- a/Documentation/sound/utimers.rst
+> +++ b/Documentation/sound/utimers.rst
+> @@ -79,7 +79,7 @@ So, the example code for creating and triggering the
+> timer would be:
 
-If the index was already reserved, for example through an mmap() of the
-same file, memfd_alloc_folio() must not undo that reservation.
+The same failure still seen here?
 
-However, if hugetlb_reserve_pages() races with another reservation for
-the same index, region_add_limited() can reserve fewer pages than
-region_chg() counted. hugetlb_reserve_pages() will then hand back the
-surplus charges, but still report the number of pages that region_chg()
-counted.
 
-Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-on error, and a later fault at that index can fail with SIGBUS.
-
-Reproduced by artificially delaying hugetlb_reserve_pages() after
-region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-process mmap()s the memfd, and failing the page cache insertion with
-fault injection. Once all unreserved huge pages are in use, the mmap()
-caller gets SIGBUS on fault.
-
-Let's fix it by only reporting the reservations that we actually added.
-Other callers are not affected, as they only care about error vs.
-success, not the actual number of reserved pages.
-
-This has low urgency, as it requires an allocation failure after racing
-with an mmap() of the same file.
-
-Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/hugetlb.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 025aae6d0b72e..68d90c7297921 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6907,9 +6907,9 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
- /*
-  * Update the reservation map for the range [from, to].
-  *
-- * Returns the number of entries that would be added to the reservation map
-- * associated with the range [from, to].  This number is greater or equal to
-- * zero. -EINVAL or -ENOMEM is returned in case of any errors.
-+ * Returns the number of huge pages that we reserved in the range [from, to],
-+ * or a negative error code.  On a later error, callers must only undo
-+ * these reservations, not reservations that already existed in the range.
-  */
- 
- long hugetlb_reserve_pages(struct inode *inode,
-@@ -7052,6 +7052,11 @@ long hugetlb_reserve_pages(struct inode *inode,
- 			rsv_adjust = hugepage_subpool_put_pages(spool,
- 								chg - add);
- 			hugetlb_acct_memory(h, -rsv_adjust);
-+			/*
-+			 * Only report the reservations that we added, such that
-+			 * callers will not undo the racing reservations.
-+			 */
-+			chg = add;
- 		} else if (h_cg) {
- 			/*
- 			 * The file_regions will hold their own reference to
-
--- 
-2.56.1
-
+Takashi
