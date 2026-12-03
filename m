@@ -1,67 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354443;
-	b=tyfOTy6WXXPNudgPVkx1egD4PXvWzO2U51JVJiI/SniwQNoT4mNoi3YhBloNj0QSlQRz
-	 2Lnrpe9u5XNLh+yOEbcO1IG8WcXsbLV+UgXbTijQB+MZmB3Eq5GjkXh/2XyVHNFLmbnHn
-	 //JzII/VEgWukl95QDISoRpnxlKtnc8KBddwxniigex1zO81UQm+RH7UruAR5fP1eS1Qe
-	 cPT29YZSkM4egKtuHC6i8/o4zg5H+leyfeaheHuFW+g9xK7wXIdgnP/NBO3IX3ZN15YCa
-	 SDJQf4AipWakI9MwiIvoxTV6Prdy7ncpdMWnJrtPCzxktaMUVriAKZYrd6B23+wdUWA==
+	t=1796354565;
+	b=WDZPA4LGQ22Hjm/CErWrHhxHnhzY185zrEjl7Oa5vp7WcvjcudNa5e9U3R1ej5qVn1/o
+	 XiR2sosZ+hwyjcT02ZTi+6D8nOMew+wQvfIOfEyJ5KjLYUfSxQDw5SvdaxJIeMYzPi8KT
+	 gGJ/FgDpCCVgraajDKYBJRXkx9xrtYgImI62aQH0cPY84vly5D/W1U5fm5NMOK+wNLnBL
+	 idlpC8LoXzyRZnPko9Qy4rEOef64vVANk+Ce9Dyg0PW+Lf3++g91+wrlx7AtNm+2X8dsn
+	 zE1cGLdersSt33fEZlDv1YsJhJ5SpuPVlCUm7ji1zUgfZGLZ9wz9bsF6QLPxAQu9ARQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354443;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354565;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v5y6JVEQ7y2pktwHcIVRBjB6SN8QsdCijPvclcuBtNo=;
-	b=BpO3e3bMRNC3rTCIBm1yHFF+bZqXgrglqIb+8E2MXH+QynTBsTiUgvyryfl/CuqJm5xo
-	 hItK/MPBsAiujf/XC+IB9uNkDJr60dp2UkX7djvf6WGW99VAC0hClQh9afoQu3vgsjE92
-	 PiGupeXwLuYACjct1/fuRllWyuh91ZpdeuraA+unpCt1cWCMtx1Ae7hDOjP4/CKndHEC0
-	 8ipodZnT1T5dcJkpUOBaoBQ3Kk0n/M6jGOrR3L9XnliNWp0km/NFcMeA0In3V7jHqYqLL
-	 jKRL4OKGHe+EvsvUz3FiUxtWB4czviL6b5UCSDRu3n4AZURHxU+gxbzI40967NegJGQ==
+	bh=uN6l3Jt63vAUzfwUbHybOJdBPY9kUf85O0fVcR8Tifk=;
+	b=S/Js/fKdF9UktWMDeispw8rr7H/t9T0gs26wdyzVGRiktU/K9+vpTbE5mNEDaon2Vzem
+	 pisvptsTW3NUphV8tjmZmfKpbMRtYMyMdx8bbVHDCE2S9Qfm7O7cJiLXf0XBEsOM4oIsV
+	 HwW6isj/bkbnOyJn2UtdRLHOKbn7VSHj6vKrdiBOxL8PrPQIk7PZAsbBVZYbc+t2eDysn
+	 6gl6LGUgMBnk+yPQNYWkYrqFmSnrutVZgSBg6ugcJ4PamWp/L0F2SUvrzHknwKg6yiEMP
+	 L92+/hFAUE7lxlTodHJMc5QNUjtSRKFuNJIK6lUKZip6r2iuPcVhhlNtQAcW9YFusmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Hwqer0X0;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGSbjxPA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03183606A322
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 03:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03183606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1CB606A322;
+	Fri,  4 Dec 2026 03:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Hwqer0X0
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Y4OPgovUAE1Odzt8CdzWRkw8ik9pDZtuPd3YN+4xIQg=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796354440; v=1; x=1796959240;
- b=Hwqer0X0Ba9WYps4lEHjo2oN+ko0GLPCOhyOL4aIbc9PMjlFqXAaPG1O3yWBSezOgSdx98Mc
- 6PskQ3/YdmU9yC9EqAoi71svBY2X91BHG7zj2W1OcNmogkyjkBpRzSY2FCX8+0dmG5y8d6FBouK
- AWkpohMWLMKBVdfsl11DEtQD9FywCWBT9Y3O0f+Hz8S8HH1wpX5bbhnP2kJwaXlJirp89qZVf45
- 4yWfw5I8wH+3FmUovdsgnpZMu61Gx4skdzO344cUPED3JyoG975j7dH+dz+Xo0CLaKW5T+9yA1b
- do7hIEfMjvt2+enO0e4WAbDgyzPvHqW8V+h2OuW+x9ZIw==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f65cdad68d8d6a9f;
-	Fri, 04 Dec 2026 03:20:40 +0000
-X-Mizu-Trace-ID: f65cdad68d8d6a9f
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 11:20:37 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Dongliang Mu <dzm91@hust.edu.cn>
-Cc: Pavee Zheng <yanzzp999@gmail.com>, Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGSbjxPA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B651F000CE;
+	Fri,  4 Dec 2026 03:22:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796354564;
+	bh=uN6l3Jt63vAUzfwUbHybOJdBPY9kUf85O0fVcR8Tifk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XGSbjxPAQ0XMQcJJqBOodtUic0M4RkZJFt8CHz0wU+eMnNxAGEapSndgBuQ0UK3c9
+	 tkojQaGsuCSkWS3Oib0moGGxIUFE1CdUmrxwX35aGtok7ibpACZctS0F6ZriV7D1rv
+	 /tgYBDWRqOeuhvMGcgbO1T4SUCK9y/2POhM+Jj4o=
+Date: Thu, 3 Dec 2026 18:31:10 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: admin@or1k.net
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Pavee Zheng <pavee.zheng@gmail.com>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v2] docs/zh_CN: sync process/cve.rst with upstream
-Message-ID: <axIxhXgwVFmn31Od@wyuan.org>
-References: <20261203-patch-zh-cn-cve-sync-v2-1-365f94316775@gmail.com>
- <5d0a13cc-b5a9-43b8-ae32-27a7ac1eeec6@hust.edu.cn>
- <20261204030815.48907-1-yanzzp999@gmail.com>
- <eb20ae51-70ad-46f8-a93c-6bd5f178d147@hust.edu.cn>
+	Alan Stern <stern@rowland.harvard.edu>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 1/2] USB: core: Add USB_QUIRK_DISCONNECT_PARENT_SUSPEND
+Message-ID: <2026120358-dedicator-concise-9d9b@gregkh>
+References: <20261120-quadcast-s-suspend-v1-0-add8ccf12c8f@or1k.net>
+ <20261120-quadcast-s-suspend-v1-1-add8ccf12c8f@or1k.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,34 +59,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <eb20ae51-70ad-46f8-a93c-6bd5f178d147@hust.edu.cn>
+In-Reply-To: <20261120-quadcast-s-suspend-v1-1-add8ccf12c8f@or1k.net>
 
-On Fri, Dec 04, 2026 at 11:15:46AM +0800, Dongliang Mu wrote:
+On Fri, Nov 20, 2026 at 12:22:25AM +0200, Oleh Kurudz via B4 Relay wrote:
+> From: Oleh Kurudz <admin@or1k.net>
 > 
-> On 12/4/26 11:08 AM, Pavee Zheng wrote:
-> > On Thu, 3 Dec 2026 22:36:53 +0800, Dongliang Mu <dzm91@hust.edu.cn> wrote:
-> > > Nit: there is not a base commit in
-> > > https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git.
-> > > 
-> > > Where do you obtain this commit id?
-> > (Replying from my backup address as Gmail temporarily blocked my
-> > replies from pavee.zheng@gmail.com with 5.7.1.)
-> > 
-> > Thanks for the review and the Reviewed-by!
-> > 
-> > Commit 799dd9365531 comes from linux-next (tag: next-20261202).
-> > Sorry about that -- I will base future docs/zh_CN patches directly on
-> > alexs/linux.git (docs-next).
-> > 
-> > If you'd like me to rebase and resend a v3 based on alexs/linux.git
-> > (docs-next) with your Reviewed-by included, please let me know.
+> Some USB products are several functions behind a small hub inside the
+> same enclosure. On the HyperX QuadCast S microphone one of these
+> functions drops off the bus while the system is suspending, and the
+> built-in hub then reports the connect change upstream and wakes the
+> system, even though remote wakeup is disabled for the hub and for
+> everything behind it. On s2idle systems the suspend bounces back within
+> about a second.
 > 
-> I think this is better, but not resend. Just send a v3 patch.
+> USB_QUIRK_DISCONNECT_SUSPEND does not help here. Set on the function
+> that drops off, it disables that function's port on the built-in hub,
+> but the hub itself still signals the wakeup. Set on the hub, it would
+> affect every product that uses the same generic hub chip (a Huasheng
+> 214b:7250 in this case), including ones with a keyboard behind it that
+> is expected to wake the system.
 > 
-> Curiously, which tool add such a commit? b4? git format-patch should not
-> output this commit.
+> Add USB_QUIRK_DISCONNECT_PARENT_SUSPEND. When a hub has a child with
+> this quirk, usb_suspend() disables the hub's upstream port after
+> suspending it, just as USB_QUIRK_DISCONNECT_SUSPEND would for the hub
+> itself. The children are checked at suspend time instead of copying the
+> flag to the hub at enumeration, because a reset-resume of the hub re-runs
+> usb_detect_quirks() and would drop a copied flag.
+> 
+> Like USB_QUIRK_DISCONNECT_SUSPEND, this only affects system sleep;
+> runtime suspend does not go through usb_suspend(). The quirk can also be
+> set with the usbcore.quirks parameter, using the letter 's'.
+> 
+> This patch and its changelog were written with the help of an AI
+> coding assistant (Claude, claude-opus-5-5). I reviewed the result and
+> tested it on my hardware, see the next patch.
+> 
+> Signed-off-by: Oleh Kurudz <admin@or1k.net>
+> ---
+>  Documentation/admin-guide/kernel-parameters.txt |  5 +++++
+>  drivers/usb/core/driver.c                       | 20 +++++++++++++++++++-
+>  drivers/usb/core/quirks.c                       |  3 +++
+>  include/linux/usb/quirks.h                      |  7 +++++++
+>  4 files changed, 34 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index 176648941..7751c373a 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -8235,6 +8235,11 @@ Kernel parameters
+>  					9-bytes configuration descriptor request.
+>  					Ask for 255-bytes request instead to mirror
+>  					Windows' behavior);
+> +				s = USB_QUIRK_DISCONNECT_PARENT_SUSPEND
+> +					(Device sits behind a hub that signals
+> +					a spurious wakeup when the device drops
+> +					off the bus during suspend; disconnect
+> +					the hub before suspend);
+>  			Example: quirks=0781:5580:bk,0a5c:5834:gij
+>  
+>  	usbhid.mousepoll=
+> diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
+> index d3a61ebc6..a40d9595b 100644
+> --- a/drivers/usb/core/driver.c
+> +++ b/drivers/usb/core/driver.c
+> @@ -1620,6 +1620,23 @@ static void choose_wakeup(struct usb_device *udev, pm_message_t msg)
+>  	udev->do_remote_wakeup = w;
+>  }
+>  
+> +/*
+> + * Check whether a child of @hdev wants @hdev disconnected during system
+> + * suspend. The caller must hold @hdev's device lock, which keeps the set of
+> + * children stable.
+> + */
+> +static bool usb_child_wants_parent_disconnect(struct usb_device *hdev)
 
-Do you mean the template "base-commit:foo change-id:foo"? I think it's
-b4 prep. "From: Pavee Zheng via B4 Relay" clearly shows that.
+Why "hdev" and not just "udev"?  So you "know" this is a hub?  Are you
+sure?
 
-https://b4.docs.kernel.org/en/latest/contributor/prep.html
+And can you use __must_hold() here?
+
+> +{
+> +	struct usb_device *child;
+> +	int port1;
+> +
+> +	usb_hub_for_each_child(hdev, port1, child) {
+> +		if (child->quirks & USB_QUIRK_DISCONNECT_PARENT_SUSPEND)
+> +			return true;
+> +	}
+> +	return false;
+> +}
+> +
+>  /* The device lock is held by the PM core */
+>  int usb_suspend(struct device *dev, pm_message_t msg)
+>  {
+> @@ -1637,7 +1654,8 @@ int usb_suspend(struct device *dev, pm_message_t msg)
+>  	if (r)
+>  		return r;
+>  
+> -	if (udev->quirks & USB_QUIRK_DISCONNECT_SUSPEND)
+> +	if ((udev->quirks & USB_QUIRK_DISCONNECT_SUSPEND) ||
+> +	    (udev->parent && usb_child_wants_parent_disconnect(udev)))
+>  		usb_port_disable(udev);
+>  
+>  	return 0;
+> diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
+> index a4bcbe9c9..3933cf9c0 100644
+> --- a/drivers/usb/core/quirks.c
+> +++ b/drivers/usb/core/quirks.c
+> @@ -146,6 +146,9 @@ static int quirks_param_set(const char *value, const struct kernel_param *kp)
+>  			case 'r':
+>  				flags |= USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE;
+>  				break;
+> +			case 's':
+> +				flags |= USB_QUIRK_DISCONNECT_PARENT_SUSPEND;
+> +				break;
+>  			/* Ignore unrecognized flag characters */
+>  			}
+>  		}
+> diff --git a/include/linux/usb/quirks.h b/include/linux/usb/quirks.h
+> index a4043b33c..101dd1ca4 100644
+> --- a/include/linux/usb/quirks.h
+> +++ b/include/linux/usb/quirks.h
+> @@ -84,4 +84,11 @@
+>  /* Use a 255 bytes config descriptor request mirroring windows behavior */
+>  #define USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE	BIT(19)
+>  
+> +/*
+> + * Device sits behind a hub that signals a spurious wakeup when the device
+> + * drops off the bus during system suspend; the hub needs to be disconnected
+> + * before suspend.
+
+So you want to disconnect the parent before the child?  That feels wrong
+and really broken.  How does Windows handle this?  Surely it doesn't
+have a quirk list like this?  How did this device pass usb.org testing?
+
+thanks,
+
+greg k-h
