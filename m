@@ -1,69 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308721;
-	b=dx5GSWz4nOVZzWl+pN30uHMozfTsUcnU7c8mCIi1DSijPjlj1i2FjSOxx70wB3OL093d
-	 72rEtN42+gIaQH7ajFPtzivCp+yeninqfVNCTXaEXMOzQTeiyTJAG83/ciBBwx9EcAas+
-	 ObgF3Vb7kuu/xoR6ZwtTa7aYIx60GZpsf80OL58c8mHq1M79A+TUSwUh1PdLTNEwjW+c9
-	 BDUo+YeRFC0n7sljWgVPf53Ul3P9RLhxROoq9X3xUpPu+Fbz0vNZOXSnkuTFBv2qcG95A
-	 +N5/RZgAk0X0iBW7F716vCrYYyZb/tEBue87Z1Winyp/N2JYOH/+2MoYdpSWhyHqdmA==
+	t=1796309915;
+	b=B2znYwBSo6dMF+ptDOUBqC9NjXxn2dkbkCI/28QhJpbCY4M06CsFv+W0Wo5JTnBRDrXE
+	 3XNrVNvnsPW0dJpkdYxNi5gfXfxcbdlkTGyOumT0M90lhyUOnkpjj+dH93N2kWQKKRXpu
+	 wy6TE3VmXLJUQlcacCYkZa9biKJlMqqWQqv8kRmTB0dDSFOPKZD1X9MSfYYyPf6MVhDon
+	 HCRh+KZ4fXdTiHp0//h2/PEV9hagknIJc8xF6SWwyWcRpMMjz4wdGYCNwRGb/q/kIoF7Z
+	 5FmsakoubTT4acPTe63vV/KLs8SvDah+4DmVumO83qrRiewzHpXdH8GGkwrcLApeCZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309915;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pw868bEcsXbpvL9qDvIBW5CYMP/a/ScZCMi6oYefaM8=;
-	b=4QCmVwXcfum1uAnM90/CHk6u1ZIDUyzzZLJzUsVMJyTva7zdvkvMk+uXWpMHjchPhJPN
-	 mpPdHsDwZ+/x4+uub/w4TBDhCENrnTnDo8A/KXI6J48Rygct6NLbne6qINhi6ui3Rt6gE
-	 IH/gmnRMyyz+ZBH/a55m6XkbvmcKL+VVrn+cI4jVSTu9Zg4/4QwSp7ZPXdqk7qaopBK76
-	 aapwoYFNNOIBzUHv87CCNCnwnUs1k5p34bYT7rgsUfzaPgLLIKQbBxFxZ+YBgOYwhUd77
-	 JJQxuwKVqxrckRZBSb4U0ll5uSd1/O9FGdseDD4Nsz0f6ezRO7L1yi4okDgrGzzIuIw==
+	bh=FXtWgb3e35/SLLgckQwz9HTipW3RqGXCZIAfa3R9IUo=;
+	b=WJVm5FAGW+Pq1PGJj1lAJEMrIFuddxZAnEFvMaq3BE9nZAsHz0ddscStc5DlNHCH5DPW
+	 X+1XeQtKfrS2sOBPGwezy4Mmw53TE8O+oWBrynjkevCftfbItFfNSqaIMYSVJV3YwskVS
+	 hghB5k4TzAn6ey6sxdx5mMXfCzjMemqJ8TJ+WyEbYPZPU4X83zy6J5nyOGryQFAI3ojjy
+	 vTviqVvsS2JHDLuxfD9nxsYG2kC1eZ/dVe6fY4+mD9ililT0onPFvFrTKRbJkqJvBWYnV
+	 u36xs6rUucN/ENcmVVMlgPQYIIF0XoBU6wUsB+1r331SCn+16wQK1gUi7JXwHj+aFLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f59aYGFc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0sd1Nvw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA4D606A322;
-	Thu,  3 Dec 2026 14:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C0E606A32C;
+	Thu,  3 Dec 2026 14:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f59aYGFc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D81A1F000C1;
-	Thu,  3 Dec 2026 14:38:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0sd1Nvw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1871F00924;
+	Thu,  3 Dec 2026 14:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308720;
-	bh=Pw868bEcsXbpvL9qDvIBW5CYMP/a/ScZCMi6oYefaM8=;
+	s=k20260515; t=1796309914;
+	bh=FXtWgb3e35/SLLgckQwz9HTipW3RqGXCZIAfa3R9IUo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f59aYGFcCM7GSUk6mm6hOkbIsT6he0vdJVAkD5SMR0TdOqlkDqkvoXCapPK+Zp9JK
-	 ZsxwFTfRiMkxWKzeO6H//1M213ev1klEubp+0Abj0FJtBzAg6bzYWpAcvBLKOfN6+C
-	 AX9PuXMkSsM7ETkjD9dg/CVstDwLplJM3cEac48IVv0uUQxG6z5SkjBNZvQ5NjaB1f
-	 OVwrUQtZPsFAHwiYVMZYIs0UqgGO7MVO2xfK52PIrDjtGIhTEYmt0kL+ugZAe9yEfS
-	 LmzcAZfz/Rl1gRecvj55bnEAORZnM2vkLpS5/cSLSo4/Bjl/eyc1+LWG0X4NFNWG2X
-	 USnvmgbVKx5KQ==
-Date: Thu, 3 Dec 2026 15:38:38 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Alexandre Courbot <acourbot@nvidia.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>, 
-	Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, 
-	Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
- GSP_INIT
-Message-ID: <axF-3kSu3JfPGDon@houat>
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
- <axF2hLqWs-uJhuDb@houat>
- <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
+	b=D0sd1Nvwh0XsKztdjBItdwA8SXhmQuJ14U2hfuUECuY69bNzB7cDbxFvROMVCy+Yu
+	 KKqYZGde0zj1zgT0K6AIa5zh0i7hRge1jvSOjbO/a+ywZJE7QPrRek+RGSLCsIz2si
+	 Aw+gVG8crZ2R7d/E7Ydy7rniuhl7TqyHyUX2cLYz4pIQx8Y5ypIHkcM5KjOg6Y+R81
+	 RrbmZ5qSE8V9/+eaRoMtVvHVLIM8x5RaFEwk/OUJDutou8CcTScYM7cx70sfn4dpeo
+	 SZmdupZ04mv63xzcbKE9yTP+skiiq04J6ZXQD+BvLqoxWrlbXTJQr/kfay4j8EBgzx
+	 9IsKipZxqlkaw==
+Date: Thu, 3 Dec 2026 08:58:32 -0600
+From: Rob Herring <robh@kernel.org>
+To: Drew Fustini <fustini@kernel.org>
+Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Atish Patra <atish.patra@linux.dev>,
+	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
+	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
+	James Morse <james.morse@arm.com>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
+	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Peter Newman <peternewman@google.com>,
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Sunil V L <sunilvl@oss.qualcomm.com>,
+	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
+	yunhui cui <cuiyunhui@bytedance.com>,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org, x86@kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
+ controllers
+Message-ID: <20261203145832.GA2762559-robh@kernel.org>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,50 +86,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="spjbj7nfba6k6zac"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CANiq72kOPv-e7JBEg1=LSBzNu6vseofsbeRnLtsojCE5uws92g@mail.gmail.com>
+In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
 
+On Thu, Dec 03, 2026 at 01:57:05AM -0800, Drew Fustini wrote:
+> Document the device tree binding for RISC-V CBQRI capacity and bandwidth
+> controllers. Each controller is named by a device-specific compatible
+> followed by the generic compatible. The binding also describes the
+> common riscv,cbqri-rcid and riscv,cbqri-mcid properties, and the
+> riscv,cbqri-cache phandle, required for capacity controllers, that
+> links a capacity controller to the cache whose capacity it allocates.
+> 
+> Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+> Reviewed-by: Zeng Heng <zengheng@picoheart.com>
+> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Drew Fustini <fustini@kernel.org>
+> ---
+>  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 98 ++++++++++++++++++++++
+>  MAINTAINERS                                        |  1 +
+>  2 files changed, 99 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> new file mode 100644
+> index 000000000000..160b0bc797b1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+> @@ -0,0 +1,98 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) controller
+> +
+> +description: |
+> +  The RISC-V CBQRI specification defines capacity-controller and
+> +  bandwidth-controller register blocks that allocate cache capacity and memory
+> +  bandwidth to resource-control IDs (RCIDs) and monitor usage per
+> +  monitoring-counter ID (MCID):
+> +  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
+> +
+> +  Allocation and monitoring share one register block, and a controller may
+> +  implement either or both. A driver discovers which at runtime from the
+> +  capabilities register, so the compatible names only the controller type. It
+> +  does not distinguish allocation-only, monitoring-only or combined
+> +  controllers, and no property declares monitoring support.
+> +
+> +maintainers:
+> +  - Drew Fustini <fustini@kernel.org>
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - tenstorrent,ascalon-shared-cache-controller
+> +          - const: riscv,cbqri-capacity-controller
+> +      - items:
+> +          - not: {}
+> +            description: Needs a vendor-specific compatible
+> +          - const: riscv,cbqri-bandwidth-controller
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      The CBQRI controller register block.
+> +
+> +  riscv,cbqri-rcid:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description:
+> +      The maximum number of RCIDs the controller supports. RCIDs are the
+> +      resource-control IDs that allocation operations target.
+> +
+> +  riscv,cbqri-mcid:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description:
+> +      The maximum number of MCIDs the controller supports. MCIDs are the
+> +      monitoring-counter IDs that usage-monitoring operations target. Present
+> +      on controllers that implement monitoring.
+> +
+> +  riscv,cbqri-cache:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the cache node whose capacity this controller allocates.
+> +      Applies to capacity controllers that back a CPU cache. The cache level
+> +      and the harts sharing it are taken from that node's cache topology.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: riscv,cbqri-capacity-controller
+> +    then:
+> +      required:
+> +        - riscv,cbqri-rcid
+> +        - riscv,cbqri-cache
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    l2_cache: l2-cache {
+> +        compatible = "cache";
+> +        cache-level = <2>;
+> +        cache-unified;
+> +        cache-size = <0xc00000>;
+> +        cache-sets = <8192>;
+> +        cache-block-size = <64>;
+> +    };
+> +
+> +    qos-controller@a21a00c0 {
+> +        compatible = "tenstorrent,ascalon-shared-cache-controller",
+> +                     "riscv,cbqri-capacity-controller";
+> +        reg = <0xa21a00c0 0xf40>;
+> +        riscv,cbqri-rcid = <16>;
+> +        riscv,cbqri-cache = <&l2_cache>;
 
---spjbj7nfba6k6zac
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
- GSP_INIT
-MIME-Version: 1.0
+Is there any reason why this node can't be the L2 cache? Is this really 
+a separate block?
 
-On Thu, Dec 03, 2026 at 03:32:42PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 3:03=E2=80=AFPM Maxime Ripard <mripard@kernel.org>=
- wrote:
-> >
-> > It looks like you have a spurious comment here?
->=20
-> It is a workaround to get `rustfmt` to do what we want, which avoids
-> merge conflicts; please see:
->=20
->   https://docs.kernel.org/rust/coding-guidelines.html#imports
->=20
-> (We are trying to get that feature stabilized in `rustfmt`; we may get
-> it for the next Debian Stable; otherwise, the next one)
->=20
-> I hope that helps!
-
-Yeah, it does. Sorry for the noise :)
-
-Maxime
-
---spjbj7nfba6k6zac
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxF+7QAKCRAnX84Zoj2+
-dr/dAX0VFFlf1fS4VbUdWIVD/gGuD02lkEWSUWbTFrxSEYmoTz7l74VZ/3cWEnlT
-6JSbndsBfiApcCCQs1gZoZgYFSXR0J7IvmwzQ+WuY+xucR0IVM/0pEuLzCsvl+Fl
-xSbV0tKjyQ==
-=5ETU
------END PGP SIGNATURE-----
-
---spjbj7nfba6k6zac--
+Rob
