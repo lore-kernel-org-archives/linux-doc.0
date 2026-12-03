@@ -1,47 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294555;
-	b=zTYKCAjnSyLeNqaRkzsC4KA9avIkFUTyvgg31t3uILl5M3lEDPxEvbrHUVF/iaK3UxAY
-	 7/HmuBSqRdwdStpz2MJkmTWN4maX6XZHI9Ec0nnrleb8+op7ebxp+OMx0x4Zun9fyyGBr
-	 tNzF9Tu09k4ROrHpjmw6Y2TcUqajforuTdRc3QbuPKnOdqD0LQJabZU3FDjWF96BANPDg
-	 rqdcghid20rxaVLbMB4mNQvO2phc1Oj9MOwangxjYEuyq6RzFV9xYYS+bfRDTFHahhWOQ
-	 ShTg1jzDeQ8fPtZ2qnTe1R7sKAazx6H2oCxXABGoKoeD10Hb8aT3iYnB1yAwvc0xsYQ==
+	t=1796295701;
+	b=C7C5k/oJzWvxyX+zxH9vbsZVgEV5rpO0L4YkrB/d7KVgrj+aJDsyQLUVK7p+/V0V+Lv3
+	 CW5dviVzxydKeXk+PfZCXKekjy0ArY3Z4vHiXwzJkh3vQaWT7aKB2XZtVs2rVTxWA7xTI
+	 8ivIo+0gmNKhZ8Jis6Ie8a4JxLgxbtQr3/djDBiWeI+XUATJH0KuEJb9fYollQNfwLmO9
+	 rulMlB5L5ZxtOos5kj5PydhuVTjZAv0fNgi3WguWzaILRoiWUJ7EUTa4ifEjYqd4EUeXj
+	 vJjEaUk77e8s489PbcABIOJPbNnpf5VOGUdFIqRVcPhDLBtSclQKCaQPN4y2Toud0rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294555;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	b=nEXssiosoWdzbLTQlFkJyfN1jaIahCfhm48kYAKS9qrdo0vQijLUZL+w/bKQqbUNEipU
-	 Ac4wGkWw2zc3tfAdR18SoPx8m/PKQwGxWQhCCKqUL6toyDkYFGld5VuiHZLWIfA6Ud1rC
-	 BVs/1qMnqm7pSnUwofUjavN/2aPgb56ysHDa8R7E3wn5exv4kpYe/EwOxsLnQUCX/2hQo
-	 BIMjbIZQ3Ray00twhWFQek49XBwXx5xh4NrvEjz9OqdFOK2fOLo6ww0w7cFELIVisqm/P
-	 SMOO4MuBFB8A8aM0tRdKb3er4uMZUy60MPGX0f1T9N4O0mABqYIWPmYfMsBmgDmZniQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295701;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
+	b=YI+7IgX9z0NBETDnjB264M1yDx1g7b2xyop3E1ni0zcX7WcyA/G7uHvS3J57VE7Nkzx9
+	 RSLTRucFQxuC1wgVAU5nLLZNP3tuvXLZ3NQ6gAFi3mhXrEoT29qfjQegGabYFTbytj/F8
+	 xwqAJop7lpXEx+7/XHynnA4kELNWzFknAVnIsvnsUVwOiG5rHn3cR8Z6bLSyltz6FMyRW
+	 W53HP6VUY92Xkfn4HJQQdxhrY/i5A35E9t8WpfNpbvHwtKwe3KGf8hfKBrfylNGhcOlP6
+	 41iQG/GmIUo+AzyNYPER9u1irAjStQBqspFEdND0ljHfR3//iX6m6OtCJ5i1hKuRqRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89340606A322;
-	Thu,  3 Dec 2026 10:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D0606A322;
+	Thu,  3 Dec 2026 11:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD85F1F000C1;
-	Thu,  3 Dec 2026 10:42:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784FE1F00893;
+	Thu,  3 Dec 2026 11:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294555;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eFYys1lvAVoWQh0DNcC41VnMEUXND3T2A0/7nC4ezi3qPBGieW8PK10wikaLkbo14
-	 +sLbndsZz8dJlu0SpxbLnG8/k+IHMqjuzoU1QcYTSKIjsoXtZYIKdKrrTzToLw1/Lh
-	 Au40shBsYtOZyvetI4Iyg3fstPjXOMZtTB5EW1zS46HvpDb8uqVDFAVSyH+c52BkEj
-	 cviMvUTQt/z/+KtoFI1x2sjfXWeQ3WAmW2XXjueprzetGB/zzUlhZb2DLg6T2PBama
-	 bF8cN8BJYKfzGxrl0zZ1tL2rsm0HY99sgVc1TkmirQKX/Qpa2pw+pqWM+AKZxDCLgc
-	 fNZJFGd90yYxA==
-Message-ID: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
-Date: Thu, 3 Dec 2026 11:42:20 +0100
+	s=k20260515; t=1796295701;
+	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IxowhWcuqSA7pWBLwiQi6ZWktudm1JtpYgRZzQ2VmaWURpMyuEzIqrmJZU0QEZ8eE
+	 22XGRxvAidpI4jNANXoeOaICUFOXJo/H8iJPiTSImdVPFZ2J0YkNikGUMfshrGA8iF
+	 iS1LinqTATQG7N4eUcaqU+ecAXxgSAH+8PczR/QTSxZt43spUcV0g7iohqnWMx/ut+
+	 oJtd0YsWm8XGpzNjF6OlpOOUDHQLbeXfQeAM+O0tDg363gAlHHv4jtfgwRa4SfhRkg
+	 bH9ogriqYP3TZ+ZYHPLdTqQJWO168Xdlk+1tcpSJM5a/EFj4GAkVNwzNnK2mt6nmf8
+	 gg7M/lEZM16TQ==
+Date: Thu, 3 Dec 2026 13:01:36 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 1/4] attestation: Start the new subsystem using
+ tsm_report and mr
+Message-ID: <20261203110136.GP31440@unreal>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,136 +71,73 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Todd Bert Freed <toddfreed@meta.com>,
- Alexandre Cassen <acassen@corp.free.fr>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 
-Hi Todd, Alexandre,
-
-On 02/12/2026 20:34, Todd Bert Freed wrote:
->> FYI, this series is conflicting with the one from Alexandre:
->>
->> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
->>
->> Especially in include/uapi/linux/pkt_cls.h.
->>
->> It would be good if you could sync to avoid such conflicts: for the
->> moment, the CI cannot validate both series at the same time. The same
->> conflict is visible in the IPRoute2 patches.
+On Mon, Nov 30, 2026 at 08:52:21PM -0400, Jason Gunthorpe wrote:
+> Create a basic starting point for drivers/attestation by moving the
+> tsm_report and tsm_mr core code into drivers/attestation and revising the
+> Documentation.
 > 
-> Thanks for the heads-up. I've applied both, and the two series are
-> compatible, and can be applied in either order. All of the conflicts
-> are additive.
+> The attestation subsystem is intended to support drivers for all Roots of
+> Trust (ROTs), both local to the CPU and on-device ROTs accessed through
+> SPDM. A well-known example of a ROT is a Trusted Platform Module, though
+> many different specifications for much simpler ROTs now exist.
 > 
-> Is there some kind of change I can make, that allows both to be
-> exercised in CI? I don't think so, but please let me know if so.
-
-Thank you for having checked. The conflict I had was with Alexandre's
-patch 6/11 and your patch 7/12:
-
- https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
- https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
-
-You both adds entries in tcmsg in tc.yaml (which also caused conflicts
-in pkt_cls.h, visible on IPRoute2 side).
-
-I understand it is not conflicting in a way that series are not
-compatible, but we still need to respect a certain order for the enum :)
-
-How do you want to solve that? I guess you both don't want to wait and
-are closed to the end? :)
-
-Would it be OK if one sends a new version, and max a week later (or
-earlier if a new version is required -> use pw-bot), the other one sends
-his? That means I will have to update IPRoute2 each time, but that's OK
-if you ping me on time.
-
->> Before sending a new version, please ping me to know what to put in
->> place there.
+> In general, a ROT is a HW device that securely holds a private key, can
+> generate signed evidence reflecting its current state, and often includes
+> a measurement register system to create a tamper-proof log signed by its
+> private key. Sophisticated ROTs may also provide functions like sealing.
 > 
-> Will do. There will be a v4 of this series in the next couple of days.
+> ROTs have become a significant security technology in the server space.
+> They are used to ensure the supply chain has not been tampered with and
+> to confirm directly that devices are running the expected, untampered
+> firmware and software.
+> 
+> tsm_report and tsm_mr each implement half of a ROT. tsm_mr allows
+> manipulating the measurement registers that tsm_report produces signed
+> evidence over. As things are restructured there will be one driver for
+> the ROT, and the two uAPIs of report and mr will continue forward using
+> that single driver.
+> 
+> Ultimately the subsystem should encompass at least the following devices:
+>  * A simplified TPM interface for quote and PCR extend
+>  * AMD CC VM signed reports
+>  * ARM CCA VM signed reports and REM measurement registers
+>  * ARM FIRME bare metal signed reports
+>  * Caliptra open source ROT
+>  * Intel TDX CC VM signed reports and RTMR measurement registers
+>  * SPDM protocol over PCIe DOE and other transports in bare metal
+>  * "SPDM" evidence inside a CC guest using a TDISP device
+> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
-Thanks! But in this case, let's already drop this series from PW to
-reduce the netdev maintainers queue:
+<...>
 
-pw-bot: cr
+> --- /dev/null
+> +++ b/drivers/attestation/Kconfig
+> @@ -0,0 +1,17 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +menuconfig ATTESTATION
+> +	tristate "Attestation and root of trust devices"
 
-Cheers,
-Matt
+I wonder if you really want this subsystem to be built as module. Why
+not to declare as bool?
+
+Thanks
+
+> +	select CONFIGFS_FS
+> +	select CRYPTO_HASH_INFO
+> +	help
+> +	  Attestation and root of trust (RoT) devices include a range of
+> +	  hardware used in machine attestation. Typically, this hardware
+> +	  protects a private key and can generate signed evidence to report
+> +	  its state. A root of trust often has measurement registers used to
+> +	  create a tamper-proof log.
+> +
+> +	  The subsystem supports drivers for devices of this class and provides
+> +	  uAPIs to get the information out to userspace.
+> +
+> +	  If you are unsure, say N.
