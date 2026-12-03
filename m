@@ -1,66 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306598;
-	b=sHaiqJDnSz9XZD/oWGWAucu81Ymsvxf+ZtsFYe/0Z2/asWi/Cp//gKjukkltKQUlzdXM
-	 ZB4C/qQ80HhP7AzVBBVudWrQv6R6CkeJj91Djy4AV2bSaxVGKbmkfuZ0X33VPabpnfJLR
-	 ODYVu10yw2c8IexoNu6a/57kDLOYeXe/OYBL8+F080il0ENOXtrNfiRSRoTdHM5wBicPE
-	 wfaV8LSNmDEv1FkM1f+YvvbuphHGhYFAhSDoEudXDR62QHaAkIcin9e7fTEmJaesnvFHZ
-	 4cU3OVkQQoSyUiWXHQIe+slxUYCuGQUEygYLLsHU/aMjBafEN1vrmsVgbohhX1rysyg==
+	t=1796307156;
+	b=d0nzBbSGPxigJzInWRrtbtFz0pdaZY+FZSSBZgi29uh+N7HAXmIrxt0gfD3R9bKIeD2i
+	 h4vgql/bXo/9jhwODJu0KLKtRVilbNNK/+A+TlS8d11oSbhH8A51njvEVa1/yv6G9mMO1
+	 YdfJMhNYMmxLK3sLznrEpUtyHuvJ5sntNYM5dtwqOP9t3geayBHamnsIxKR5dSuA0oaG3
+	 5WnkYKc7SZ+IB0n+7+dkU3EO1hegKq5OWISjgZpbvxCETVqVPoaHESU4I+b+vReOjagD7
+	 +rqUvftoSEMCIBAQVC40ccxmEcFIFPQ4PtG0tcmf4tZXHf3XnzsBw/RrlhaRXCWXroQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306598;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=l/EQxb9Qx37PyLVQkRn2PkVwt5hJPOD65WhmztjKDzQ=;
-	b=lK10jufneD5dUBpY9DDVN8GeFiEiAHFNyxlLuc4hWwgbdqbCHV8Y5VH6AENuiIs2TjNM
-	 bF+HGSJfIObW+Psi6BPubJvqzdkeh/+xLVkcxcfHwLtmJ/5om6chwL44q8KTSOqNo/nZP
-	 Yee0h7XzXUHDmtF3OsAewAnHEvbDsoQJ6lqYpB4Kgb9db/YqrMxAp0QmYc/PvWDe9sKDw
-	 rUyDUTSHP/9rRaXnaREqE+iY/tqbfysGjeVPpFu9LCTZD9Ct0xFEKLuiNAJIelKEdf5wJ
-	 QmF6DAcU0i9Dsdtk5R32hwhJztjCP39T87EtMtpIqgvZg81awaRvQnEB6ZZIdJ3CEHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
+	b=chBjp9btGUJZn1XgTM8HZv4LkRj+aaev4HGgUXGjOCJB4die1ogeTGP7MbWb5ELE5jxe
+	 B8hgS7C3VoWwAnVhxfBUX9TxPzjZwPlO+8fpbmjqFtsNz415oQDSWa53o9Pfn2LOZbuQf
+	 tnHfSJygwEbf0SS1ysIY0LPPpPrfAMY5u7WRVt/HMaj8h0fjf0C+RYFqtNMe6fjIedzci
+	 ct3qUvBO/y+aXSnaBuzOrrkBBlvA7enZGpK7A/rOAQiAYv2h+O16oLvU9oTnS8LTDE0J1
+	 zjsbWiJYYAFpa4AKKkYYqu0Xz4/24IQiXtNFt3xeGE4gaKVoXu0Dq2RJJeFPOxtheUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I2dbzL/c";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F286B606A330;
-	Thu,  3 Dec 2026 14:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02059606A32C
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 14:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02059606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2dbzL/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030881F00893;
-	Thu,  3 Dec 2026 14:03:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306597;
-	bh=l/EQxb9Qx37PyLVQkRn2PkVwt5hJPOD65WhmztjKDzQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I2dbzL/cTN0sDehfYs1D6eozY5HwWitk9jYsofHJdkeScbMJwi2lmZS5lieycVYv2
-	 U4R/ODtzH1rnwJhl/RGObbLs3omb4SaPFAv+ugReVyFsUoZUY/4oewgQIxFmWE0PsU
-	 rc0Kq2cvWsfAK1Ax8jSnqIxO/GK9U9vQjTiVb1BZS+QGRUwqLU1+28jgaU/nfh/Qc9
-	 pa/Mvd5haXLT+l4sb93GPcVs3OcMn9FalLMw63OwCRikyIYQHLbhZAjROwCBdUS61S
-	 lsFyzIcN742x1ln/zikvrxLDhiIzcx/QtXhOEH/uBu+bNd2CJTbJZgNmYcUh8bsdUm
-	 GGDgJqp3OKD8w==
-Date: Thu, 3 Dec 2026 15:03:14 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Alexandre Courbot <acourbot@nvidia.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>, 
-	Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, 
-	Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
- GSP_INIT
-Message-ID: <axF2hLqWs-uJhuDb@houat>
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso3516629a12.1
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 06:12:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796307153; x=1796911953; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
+        b=ZbMtvNcuzqg+pBWWvrc+Kx6CsMY42C08D0Do1PMe1VvBny/A92mtQgEbRdcUNkDmmk
+         vECa9cqxt78HKbfWe8gZ8uTx2g8Uh/qJOfrJ8fA7mi7ZJx/44Ek4qMZfWLr90H6JEySq
+         ZU2GVkgZx/M26AxGw7NHY+kESRqw7uSIS1LxwzPv54xh8cBdXVteDtiqhrGMVNIDbuH8
+         zsKa4yobtGTdRz3prho8Prz5EXPCNL8KEtDgkyW935qQlRGs3kbpkyDjUhHrXOvZfl7X
+         vAKQBnYI1KI9BFnBqFP/jdjecxPPPHIZGUwsVV4oXf2D3ImpzDHcdCwiUxqKsglVr4AV
+         ESIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307153; x=1796911953;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
+        b=dEWxk7tDeleUNjaHQ85SgTGWo7sRE+uKyqrs64IP+1uNSyKO+ng0XnPk8WU2rSawbG
+         JXWOG2j3AtA/dTWQohCNybzS3wnIAGsm/0S36X57dhor7dN8eo42EkWtDhX3zijg47pR
+         19jl7dEK5Ns/Cjab1M3v+hftxHc4JZs8qn4nNIhJd23k3c0/YbPd3SvqIl5UNFFaPAxK
+         m6kyq0wtQYZJfIhCnYQGq9r9pCcKSI15SuBGveB2cNEUjBkq/eg+77K4ku5Jrqlgy8Rb
+         dl1yO/XVfyXzWFtdHfUUb5YJCF02zkyD7r2u/BFUFGgK0NtgxfVMZmERY31W1CyIETlY
+         qExQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8dT89ulhrkI06eoQ2/D0MBBKeY0tJlvx9RrBJH4FIDTeQVfoCHFoKu8VL52b39Hxmp3ZpnHW7Tq4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WAsZTj07nLGzGz6qNFfAqqEbOTaYYjp3gV1PqdTwyHqMhVYCA
+	vA+QRuZTb7kl4bLQYeVVOo6IUIWsC80zQtOVi/7V8kRrcZKCzCKNc0bGRlBWQtAsVg8=
+X-Gm-Gg: AZFdTZeUpSQdN3DWBqkNXq3HvIHZmLRLHB0CWIDOjQeNVFpLNGwvGaYk/g7O29hPTW4
+	7K2yvJXncO8GaWOXaQ0xvzhsEK1ajBG/abNnqTyh3C3Goc+ekJ6rlUiFjlkuZ12DSfPVAzBoyOL
+	E3lg3uskVCpCuPbbV+ZuWLnOvxX4EIRJPKlz/ql3Gj3lwrxfwCZ46STLvQmv1/uCg/G/mGAU2ul
+	xoq1hhtXHkXWVZ3trfYnfEBVi3w1nSW/4uiodUV3SqJK63P3l7v1Ig2oTv/dovZQ1ZenXJ+VqPV
+	l0QpZ1y1p9llGzNdVMxsPPwtVgofog0kksHTdt7dCXlvEdcYIy8D23sObikQndloB5Aa9n5EnZn
+	XgX9JN7BuhXHdEijC549XcJI+YFD3rWiv9vxzrFpFux/gTgYHdau6F/E+9gbdWpUFGk6h0N8ZxC
+	stNbvWnumhdA7xW5OguY0EV8zEFXzf87lRavgCaZKgfMUIEZSNW7p346ONysC1StRemxmKMwZfL
+	elfoCDAyZ6wyW0IEgDz+4erc/VXpzxQz/dDwg48HoDTvLQ7EGwbHhByUNSZO8NaA7+e8HJ1eDdv
+	Qb93+FMFSsmYB2lAqGG+PPgtwZWSdoE5YP6lPZ4=
+X-Received: by 2002:aa7:d587:0:b0:6b7:a647:c28d with SMTP id 4fb4d7f45d1cf-6ba37eb44b0mr21257497a12.32.1796307152919;
+        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fc020sm17079848a12.25.2026.12.03.06.12.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:12:28 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <axF4WQDafr68Mdkc@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
+ <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+ <20261130203738.GC114472@nvidia.com>
+ <axE8zBsGqfXQjBtA@FV6GYCPJ69>
+ <20261203134344.GJ868208@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,71 +112,55 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="x3v66ggg6smdmdhv"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203134344.GJ868208@nvidia.com>
+
+Thu, Dec 03, 2026 at 02:43:44PM +0100, jgg@nvidia.com wrote:
+>On Thu, Dec 03, 2026 at 11:16:43AM +0100, Jiri Pirko wrote:
+>> Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
+>> >On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
+>> >
+>> >> After IMA is work will be posted, I'll look at finding the instance
+>> >> through the class device instead, so there is one ID and no limit on the
+>> >> endpoints of a parent.
+>> >
+>> >Yeah that makes more sense and more broadly we should have some string
+>> >based way to identify the ROT for IMA to use, somehow. I don't know
+>> >what that will look like but it can come in a later series.
+>> 
+>> For IMA, I have following identification in mind for now:
+>> 
+>> kernel parameter:
+>> 
+>>   ima_attestation=<family>:<mr-name>
+>>   ima_attestation=<bus>/<dev>:<mr-name>
+>
+>We probably want an option to select a "pcr policy", which defines
+>both a ROT to host them and the way the PCRs should be assigned in the
+>system. Overall, in a way that effects all the kernel users and is
+>visible to userspace too.
+>
+>Like tpm-non-drtm and tpm-drtm both specify the ROT and the MR # to
+>use.
+
+Okay. That would be even more abstracted out config.
 
 
---x3v66ggg6smdmdhv
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
- GSP_INIT
-MIME-Version: 1.0
+>
+>Most liekyl bus/dev is not that useful because we probably won't see
+>two ROTs of the same type in real systems.
 
-Hi Alex,
+True. I have it in unlikely case there are multiple devices of the same
+family and user would still like to pick (like 2 tpm devices).
 
-On Thu, Dec 03, 2026 at 09:09:20PM +0900, Alexandre Courbot wrote:
-> From: Zhi Wang <zhiw@nvidia.com>
->=20
-> GSP firmware requires the VF BAR layout to route interrupts and doorbell
-> events to individual virtual functions.
->=20
-> When vGPU mode is enabled, read the VF topology from the typed PCI
-> SR-IOV extended capability and populate the existing NVKV VF information
-> schema in GSP_INIT.
->=20
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
-> [acourbot: also add `RMSetSriovMode` regkey here.]
-> [acourbot: avoid double-match of `VgpuState`.]
-> [acourbot: use `bitfield!` for `VfInfo::flags`.]
-> [acourbot: document more returned errors.]
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/commands/gmc.rs | 13 +++++--
->  drivers/gpu/nova-core/gsp/fw/commands.rs  | 65 +++++++++++++++++++++++++=
-+++---
->  2 files changed, 70 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> index f74ada78f7ac..f0a0a6798d6b 100644
-> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> @@ -37,6 +37,7 @@
->          },
->      },
->      sbuffer::SBufferIter,
-> +    vgpu::VgpuState, //
 
-It looks like you have a spurious comment here?
-
-Maxime
-
---x3v66ggg6smdmdhv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxF2mQAKCRAnX84Zoj2+
-drgUAYD/AYKh+SPrLkouxHkZfKAsTdQyZCzzF8y3aRyjK+oRR5ewk4BnYf+zUOrg
-nVyMdGUBf1wtX4HkEONjmAPr959bcRYSe0r5EeoA6uEuilU/uOJej/7q1GZV/cdS
-ougM0sBJ4g==
-=zNWl
------END PGP SIGNATURE-----
-
---x3v66ggg6smdmdhv--
+>
+>In practical cases this would be selecting between FIRME and (firt)
+>TPM, as an example on ARM systems.
+>
+>It probably makes sense to offer a fixed MR option somehow, maybe that
+>is defining some policy on the command line instead of subsystem by
+>subsystem, I don't know.
+>
+>Jason
