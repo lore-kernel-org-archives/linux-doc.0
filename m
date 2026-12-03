@@ -1,110 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270413;
-	b=aqQvv7GSwCDPtaEWJJRPKUX0ILWhhPkf0F6MYd7SXF7tY+eTT4nSf6pSm6A/V0v/D7Df
-	 ktrYnDhtNkd1rm6S9wpaUV/My9HXcNQPqKi/TqVZpccN999NvP6Pg/Y3yxTi+Q8ttcqAr
-	 ESmLtpqG7d9HltLOjbsvb2wV+CXXRkShGnm9OyjVH1Auv3063X4W/u1ywk/aa0hAwY2Et
-	 YuqukKfDEZL+qule6nKQ6QmunMgGb5JTBdph86hHWgb8LjXFRelysHQK+zMZo2oLp0LJW
-	 nAzPmOQExjxC7YD8CfxKCvvbcFCQ1Fswpcy0dVjLAibntqTXYi46AFZsyU3MLNacuRw==
+	t=1796272815;
+	b=v+8pl9tokjMvbm9QilAuSkMtfTajxbEr6sHyCq3GG8pgIvIH3vt4cnKuPe27qf9W8l6b
+	 9f7oPRIXFb+0PK5VZSd8zNkO6JV1J7KtQy7wqVcVJ8GcipGFioeD4/oHhADONkggVhRHq
+	 94g6FtP6TFF+Oj8hCpRIU8UXr6qD4nWGmOVp5UWWfpfiW1dabKzKlkYPy/UDxmrUDgqsB
+	 rWpsevNgcBe/w+rZWUNow76npO9ED8lguZGzz8H4MfaPc1DTCLZqTKXTG/+jNk1dIhqdp
+	 G/hv2ywk/p6XH2wLMhrYfy499zWbQgxsAospVUfxu2I3AnKHSd37AG+BLd3oMRj8Qyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-	b=Her3bqEBR7VcQBI82wjpcNekOdG7khTbe0dQGpQ8gPvP8uxmS5iKJasgm16EiqlfRP8X
-	 cxRRB0526E2Mn90jYV+GmR73DEnAr16XGDcMcOwz3PQtwc+yqEW4LJo2L2Miu9tl08IaX
-	 iKzmCwf1BZRK/T/k3O+4oTj3J9o4upU1yzgakXPjKHVD26/dAKnHZ32NSHm4ZAKXOyjG8
-	 ou/S13SNrINZJdDgqnM0eqj3SH6FYM2lNHRPdZu668RUntEmW+Arba0wnNEYrXMJkHFwr
-	 8WXUL2LUNbACl1MGBirl1Tex3JllVu2sXuUH41c2RwyyvJau8P8jlvAVXRe5Td8QNcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272815;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=0C5vS18tfbqW2U1F+CCkWz8UcVEXTFCCD3zfPSw6Kf0=;
+	b=kV6kmifcPN0f7rW9FF+11QZKgy5ncVzzfdVi8mfo3UY34TuMEeQg5v6LgzpfmIaCeEQT
+	 OZIpPEoX8g98ogTZaPb73MYBwNu4aDO3HTzuu2QgH+HsKBl8j0FjqhVsFzBYUByd7RcpI
+	 SEmF4n8GDAMcYqP5UYlSV50N0VWtrq+INmVcJuNJ1MsCtblVabI8DHuqmBIOWCm5FXzFy
+	 AlrBfCX9SazKyPWzNFQ3/DEdYlojB4NuJyH4gx4N/iqJ223EExcOQEDCeXQU11xWtAvit
+	 500IgJ8F+Z1/9BNe4P27dUeh+f5BRS5nYBtdrU/DwzuHT0x566V47vtJRD8FGUdka9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgqLS0Kk;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP5WfAyf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34961606A330
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 04:00:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34961606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F46606A695;
+	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgqLS0Kk
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b59bbfc8b0so45407a91.0
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 20:00:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796270412; x=1796875212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-        b=JgqLS0KkkIERkUS5KrN5i28JvyJAnneIPfX9GUzBf+y0OWHc1V7Rz5EQnLnGBhMHgO
-         db3ZB7K9jk2oUIt8SlFPk8fPDG2iUC+DEMcqVccmuUG1vV+XajSVOxMQZ8WwejpTkFj9
-         maNyWQSiJUBVbfdaV9osu54oYj6pfzawPjr2JXdsKna5YcKiLD74Ids0jYNSsVTAY11f
-         eFQD7AMs5i9QeuFdrFmRpiELEXMyaYd8ZRWCRKqVkwdS6M8mBw4ItVUaHmsNOuOWYx5p
-         3dGST3cGkYucyd4kGL/XpkqIGa1ZdPPdpQwDuvM+pQKNR82OHOLEPH0147erXKGV1gh6
-         sFSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270412; x=1796875212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xCsr1kNUTGEtgs8f6RPspEANwfl+aCSCdNE2NR6lb6M=;
-        b=NIySsp2sokhpJd9pBdRPfTCbothkbiixDd6dD6L8tPbuzWFj3+7sRzvMM+hZEla8Gq
-         wGlOtYO10hE7qUxwQdfYy5I+snRx3+wgu08h3ySzdWEgkV1umiQ8cCDlo83FMyaZc9jP
-         zzWizk+FaHaUhfwIeTA8x+CMNocjgCQNcWQ5pipG+TQBKXAkFdQa3JDZTXkj95kdCcos
-         r8iHRRWlIpwegSWe7b9z0Ax9aEUwqaENAp6MNwG6aImTbWFw8KMONIbmQjPXX4wRt8wv
-         th+0PyQVou0VxWk+9oJfACZji/sJWk34CL9KABvBWN4Y7Qf5HUWdIhbFrlACfTEGXyVU
-         RvyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAkaQQEmgio9VsB/NJyGljTs6VK8eird4cUaLlyIouxm/ZplhMycccXbEiGJtgmM06fiEw7+TNRRM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8v101PSf5JEq5jbjOVGi79Zeb4l4wBOL1CID3vD9WfDiXtKGPg
-	OENP31N8J7t6A/NG++ToGh2T71U846Nu2Etm3orxaIXcW6I9X8L3vy8A
-X-Gm-Gg: AZFdTZd38ItD9C7knO/dv5b0V1MUUEzPO+kyBHM2gFKpkn1fShhOLpLzEGdxA+x1Z6b
-	vQX02gL59zkGAfcLTWyQZxws8mfFy6MUxF9C15vDTRY+XkSuzitBfJjUdvyyJ6ZLyGGHItuU+U1
-	xCMPnvgpGoeSt79OdRl+QLK57rr+kS163Sy2vI5L1/HGD9pENvMdk8oYXO+hH3gm9EPx0ixF0lW
-	h0OruMgTYfKWVghz1rw+J+Fbo2oSJypss/7RK4ap3PSFTNApcg2UH1UM9UZKhtgl745jXWmJD26
-	FGy9XWSDsnccr8fEadPy9LS8gqG9Bvza6UnXkfgxdGg0Y0vL7ShS7VA5x9FNz2y4Wfdc+ZxHcqn
-	mvZDKzES+32uIY6+sK/JT8fG1ZgTmUU3BxvaL8aNC2RhdqJaBEMhIvOC2Of/XPpJ0iVXJl+ZQkz
-	p0N89uKQ+AN6bPTQmLmc1EjMZKRZQ13dhs1R9o03/RQjqBU3tVXp5XwbSGyI2v/K/ilsIkglfS5
-	UNK7HwB3Y12vQLoP3wI86Ljvpn+NHY9UplkYXU9BaDX4M0Q9pl42boJHmYYJ9vKnc18JSdFCgLk
-	igjrs/jp4WH+iCwlCpw4jILpRutxZaeVTu8fSFARh1BPMuh+EnuxHsEj5+m6EtN7H1ruHTI0qig
-	N8Y1z+/Po
-X-Received: by 2002:a17:90b:2543:b0:3b4:33a:4cf6 with SMTP id 98e67ed59e1d1-3b5ce28fa6emr1106400a91.4.1796270412225;
-        Wed, 02 Dec 2026 20:00:12 -0800 (PST)
-Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea770asm23649704a12.3.2026.12.02.20.00.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 20:00:11 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Chuanhua Han <hanchuanhua802@gmail.com>,
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging command
-Date: Thu,  3 Dec 2026 12:00:03 +0800
-Message-Id: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP5WfAyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7811F000C1;
+	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796272815;
+	bh=0C5vS18tfbqW2U1F+CCkWz8UcVEXTFCCD3zfPSw6Kf0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=HP5WfAyfpXBVMQNwgb+ZG63cDNpAKmv97QjAlyi75VD/FySr0GwK4a8gei75McxUv
+	 jiO94NnwltXydm7pwmjoH8r7PdyCQGixQWQgF8suo1mHqZYuGqe6CjswXX+TJnI+i/
+	 kF8RMgRtXJ8NX/K57tApJGna1NwG15QdvE1hGxh5bopFQEH6YQJZ0j/nMee90aZkVO
+	 eqKI+JfJpvGbYHa8lE22q4wAi8U78+hDiTayY4R7BHmJt3AJwe0gpYB5kaG/YEOq4X
+	 HYw38DLAfNxTYwIimxyriEMBBnxc516GTi2q7vy5YGWwtWrwCFRqz99xhvkiVcfthu
+	 Ie4oGbGRf8+Tg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3472B3808236;
+	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,53 +54,46 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v07 0/1] net: hinic3: Bugfix for later patch-set.
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179627281374.2359732.12689746623018397384.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:40:13 +0000
+References: <cover.1795514513.git.gongfan1@huawei.com>
+In-Reply-To: <cover.1795514513.git.gongfan1@huawei.com>
+To: Fan Gong <gongfan1@huawei.com>
+Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, andrew+netdev@lunn.ch, ioana.ciornei@nxp.com,
+ maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
+ dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
+ larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ zhoushuai28@huawei.com, wulike1@huawei.com
 
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+Hello:
 
-The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-documented as can_swap, but lru_gen_seq_write() parses it as a
-swappiness value, the same as for the eviction command.
-Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
-anonymous memory only") added "max" to this field, but documented it
-only for eviction.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-For aging, the value decides which VMAs the page table walk scans: 0
-skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
-any value in [1, 200] scans both. Document the field as swappiness.
+On Tue, 24 Nov 2026 17:49:24 +0800 you wrote:
+> These issues were discovered by LLM Gemini-4-Argon and Claude-Opus-5-5.
+> At the same time, LLM recommended submitting an independent patch.
+> These issues were not actually triggered. Based on theoretical analysis
+> and consideration of actual risks, this patch is used to fix the issues.
+> 
+> Testing:
+> * Tested on hinic3 hardware.
+> 
+> [...]
 
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
----
-v1 -> v2:
- - Reword the subject to make it clear this is a doc fix (Barry)
- - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
- - Fix the From/Signed-off-by mismatch (Barry)
- - Drop the test notes (Barry)
-v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
+Here is the summary with links:
+  - [net-next,v07,1/1] hinic3: Fix the RX stalls in hinic3_rx_poll()
+    https://git.kernel.org/netdev/net-next/c/906ccf355bef
 
- Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..7c2c6af61fe0 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
- Users can write the following command to ``lru_gen`` to create a new
- generation ``max_gen_nr+1``:
- 
--    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-+    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
- 
--``can_swap`` defaults to the swap setting and, if it is set to ``1``,
--it forces the scan of anon pages when swap is off, and vice versa.
-+``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
-+and the valid range is [0-200, max]. If it is set to ``0``, the page
-+table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
-+file VMAs other than shmem; otherwise, it scans both. For any nonzero
-+value, anon and shmem VMAs are scanned even when swap is off.
- ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
- employs heuristics to reduce the overhead, which is likely to reduce
- the coverage as well.
+You are awesome, thank you!
 -- 
-2.34.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
