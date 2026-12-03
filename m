@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263642;
-	b=N2kMqh8bCRCgbRvPdQ9y2yzqjEZDwPtp3kpsFjk42dBQmZ+UCoTHva5BodlNONcCItcZ
-	 j6Ekhguz+FC3Sdob3GFw29zpTsIxLyrN2CaNtxoURltSKcjY35KUpIjyDLfV34Z/humgp
-	 fErq0JshXaitgAs4gOhGgM5UsKVKczO7jEAyrYE8SR3A40f6uTdVHlg6i6md4wLw0DAks
-	 6Cl4zQlYjUVqLpmqLcAeedbivQsqMPRM3PZcljaG239RqZnVa2xD1n5nhVSJVGDL9J6OH
-	 HzXFKzFlYdm3MyscoZo4R7JSvl8HCQPwyW5wStVDcNFnOLIeNsyLouexOegdELrHPgQ==
+	t=1796263815;
+	b=pE4/+PMgcg6pve9GOi5U2jOlKs8rp46c9drlMuzImuzD/S67rNAxQMAsjdjpBRz/WXgz
+	 xgugVMhXz497N7jeSGdAoTLPgobmdLk3XQgZfZ9pfAfgtpkuR5knNBnQJ1UalPmfg3Li3
+	 rEOccR2QS2SxbfKlBtyD/tvfHkTx45gjx7GL+T320HzrIYC1LvsfCYjNTAMZ/VLDNdmll
+	 QH8C/7N9Stk7W+vdI/ioZPPiAtYVrtPFt3Si/2aBeHQXvbAIacV3ETGjrufCNkoqX5Vsw
+	 an+pYFY5Q4bapuIguS4KEXk2BlwTlzi3scL7aTDeuM/ZOcduBpvoDwSTMfjU4jFg8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263642;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=Wne3VlxtMwZkz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=;
-	b=MuODJQgSreS7TswSKQ9ey1fHvC+ET0jzO1/NRmeycMY3X4nYarloROpkC5Lyydenq8KT
-	 BZQ48UVMV0qFgNgK6k2EBWDHoJOsCtf8DdnDH5ZppyPY8j64j4En0hsDT2ZseNshmXoQC
-	 tvCAFxVW2Ro6gKGRwpP7plNDCz/Lly8go2AYrv3Ep+BNG5j7cDG24nVRoz5EEyDhgXfyx
-	 ua2fEfDH70LDb8xl3pJBwT+VuC3TddBrFDpncIRF16v/5u+n0caGt1grcrp/U6Ulmd1+3
-	 6The3nxgGnTmehFXh56t2B8L+tCnjo0u1203y7To1AC3Be636H3wcoi13D6URgMFAqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+	b=mre2qP9XY9U0BmgnjW3NX/fCrVCIiSLqcn8dLlx9OmfyFaAy2rtMxGdwDA7wA5dVZx85
+	 rGoSgRabbUUDNxWPF2GpOWabqQ0ieorS8hDBys0e5L53SFgi9UZA8f2lKhrDERF26N/1W
+	 c60hv06rtiKbRl9SNELP5tDSmsKetiETlMQxXzICzsC9OCvzmNdeTJqCejwbURqs/rbHT
+	 pujRgZqm2eFTGx8iNjQnpXH/Z+LXkeX00sTGlcgw3oIi7DVa4rDRDnrkMp6yQPNkRWksa
+	 WTHcxSbPmHl0aUz560ZiA18MI6WyUseHpktroTFTlLQ7hjtEx9Wm5eBLek8hhsExvRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--svv.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BOD/gbnt";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBF606A322;
-	Thu,  3 Dec 2026 02:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F85606A322
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 02:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F85606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--svv.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305jK0457815;
-	Wed, 2 Dec 2026 18:06:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Wne3VlxtMwZ
-	kz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=; b=dCizOYU0/ky1arrV3jPhMCszBCH
-	6/PSlm7T11mHMvUlPTsMkLvmqrXiXV92RNk6qrbjyBd+ofVaUAOOtSQgSxgKsk0v
-	tY/RHt7ribUzVTO/EgKoSQ2fJ155bt0lZp1w09kL3PoyrUkDeRLzjp24XqJ7vwQE
-	rBmKw7iQLCoD86gEg5aNt8fAsA6RXagk5hdwBNtKESAwmBsGfT2oFbllaRi8Z3qH
-	vjobtAjYYYhxokZTeKYSnxNM0pje51PDk+F7OFNoRyRbDxH9z0ubWqZ9ntqglNq9
-	0K5NYIAezJ5yMd0r0nAoE73/RLT/wA/qF/t9eirBStcHg2EZkuR98LSBH6A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jawbv8paq-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 02 Dec 2026 18:06:55 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
- 2026 02:06:54 +0000
-Date: Wed, 2 Dec 2026 18:06:54 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <axDOvpwmS+mR6cyd@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <axBfZ6dAEoqFJVBY@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BOD/gbnt
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso2088468c88.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 18:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796263814; x=1796868614; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+        b=BOD/gbntOUIVBLQyScQc7wR83615Y2D6E2ZdpKt/PG9IkO+xdDZ41CC+VJd2mRe7Eh
+         yAQeJo7z9jxebqFy4n6lCgkEg4P3D6UZ4pzKdCgTZIc0GfH7bPekzaU1zmJZWMp7K80R
+         uYCpz2SHlBIPAO+Ce4Gnxoka6bakqLawvRQwYbBFrZ8PI5GalUw6RJ/1ulmSNwoNfPjA
+         oMMAtsraxWInSOYj8nHUm2i7ebumNZ3ycr2EK41JteFbGM6tD4CdtsRR9yxhHsAQXaAb
+         vqTOifGEuYNkxOwxe3ny3N9Iz6J9G0rsinMsqc9Q/SxiFfdYFwRUhWnrrsCcK78On2DO
+         R6ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796263814; x=1796868614;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+        b=txTw1ng5shvEk4yQF7MJbcjwOWuMNDFZsGgQER42OTWtsCJiCSLT7M2WY9FyTSpxzP
+         Q1bcCbyvmUd912X1y7eWiztvdlmWORSiDAnIdJN5DTi7wKoTTPeDOL44l2jSU/2X4qfl
+         2fn22Rz60nOk12E49UrQiDiaiCo5Q6tDC7UzEL8hGQiVFXDOPRcC8aUSeWm926DKrupo
+         1HSVX1iuJzaajrbPRvBlqyHskehHwTzyJ7XYadTrA8SA7oOtLM7v0VbBANJTAsElfrFA
+         nWxz82e9lsnUnUP3ZCioFGpAg9ecHsntKiSrolF+O8r4Z/sTwMUUmaQA54uXfZ8KooVb
+         9sbA==
+X-Forwarded-Encrypted: i=1; AL+hErGpzgksehxY00mWhAZLYvxWLz9oBSGTW16zHjC+miNhcH3Kpe4yjUXAsbMKzwdxVQng1bRZEjas9cI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RF5adzLgUTUqttW8klFzP+5jGxTzK7W/bpAbqxbf3lrGI09I8
+	HfrO9PSdD2gNLjXT7/5V1nnmkCY4D/rvCQOmqF5qXXpRL8Xml0mwheCda2LQs95EeU+8YA==
+X-Received: from dlxx13.prod.google.com ([2002:a05:7022:408d:b0:1b2:4b00:1331])
+ (user=svv job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4555:20b0:1b5:2988:eba7
+ with SMTP id a92af1059eb24-1b556947286mr42507328c88.41.1796263813311; Wed, 02
+ Dec 2026 18:10:13 -0800 (PST)
+Date: Wed,  2 Dec 2026 18:10:02 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,108 +74,104 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
-X-Proofpoint-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-ORIG-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfXywZJfbBDeQwj
- z2YCJfESWZSXf3wXhr+uK2T/h92kLT9SxfZ82Gjc5Im0Saf3JqKs/7yy21TpgwLrCJTpG2N8W3g
- /UPXp4DIvJtTGdrj/SCeMJChM+WJhog=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX2gqIgyUQJGX+
- Vgpcd/2Q4XxJDWBmS0JgbMYJu4yjDiN47/OQuLxfZGYrAGL/R/ygdberywrCKSgYUG90pg8F9rG
- kjAt1pjZqPQSm8K/R7LhFv2/7eU/Uf4bFXgNKMQmDZ+NP2SXHcnkWtgJuk8owDTFiHgCFF/HhHC
- bqDxttEFS/VzsHLl21+GsZc2BNd+cSu/0q6fFY+qFy6GLavPtSwlCnkXPqV6xfL277Ehl9+pPLY
- 7uMwQaYyZgbfNhz1neFtpiJy7Tbf8VGNVWftArAkuO0LjcKDJ1GoMrwkE3lolTA05qqRzxF8Jal
- WlJcqIsccBGkt8Kj+UtdR5xeuVrriXXlaaov3C2NX2NnjtHwW9PZDNIpiqO2faAqnIqQuo4sdBT
- COF3NbAzBqNpIiwDK9K+hBK8sgVJujmEkDPpxZ09JXL523eggz91V6vt9v10iUzYy/b+wZsqzVT
- IRHPTrIaax9TEfwz+eg==
-X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b10cebf cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=FX3rGARlmeLr0HBe6AcA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203021005.1106826-1-svv@google.com>
+Subject: [PATCH v3 0/3] Input: add ABS_TWIST and support it in HID and Wacom
+From: Siarhei Vishniakou <svv@google.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
+	Jason Gerecke <jason.gerecke@wacom.com>
+Cc: Peter Hutterer <peter.hutterer@who-t.net>, Jason Gerecke <killertofu@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Siarhei Vishniakou <svv@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 02, 2026 at 07:15:14PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
-> > vsock network namespaces let a host put each VM in a namespace of its
-> > own. A guest has no equivalent yet. It has a single G2H device that
-> > cannot be assigned to a network namespace.
-> > 
-> > This series lets a guest move that device into a network namespace. A
-> > new generic netlink family, "vsock", supports the command
-> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > by fd or PID, or else to the namespace the request was sent from. The
-> > namespace's existing ns_mode then decides who may use it: a "global"
-> > namespace shares the device with every other global namespace, and a
-> > "local" namespace keeps the host connection to itself. The device starts
-> > out in the initial namespace, so until the command is issued global
-> > namespaces see no change, and local namespaces still cannot use it.
-> > There is no explicit unassign as assigning the device back to the
-> > initial namespace is equivalent.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > that an unprivileged user namespace cannot claim the device.
-> > 
-> > Connections that can no longer reach the device after a move are reset,
-> > so that a namespace which has lost access cannot keep using a socket it
-> > opened while it still had access. They are reset the same way as when
-> > the device is removed, so to the old namespace a move looks like an
-> > unplug. The assignment holds a reference on the namespace, so deleting
-> > that namespace does not move the device; only another assignment does.
-> > 
-> > Because a move looks like an unplug, swept sockets share two known
-> > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > still be sent once the device is reachable again. These will be
-> > addressed in a separate series.
-> > 
-> > A socket swept while connect() sleeps hits the same connect() vs reset
-> > race as on unplug, which is fixed separately in net. This series builds
-> > and applies without it:
-> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > 
-> > Transports opt in through a new netns_assign_allow flag. Only
-> > virtio-vsock sets it here, because it is the only guest transport
-> > that I am able to test against.
-> > 
-> > Based off of Stefano's original series:
-> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> > Changes in v8:
-> > - When the device moves to a netns that can no longer reach it, model
-> >  the behavior after a device unplug instead of a peer RST. This
-> >  simplifies the code by reusing vsock_for_each_connected_socket() and
-> >  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
-> >  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
-> > - Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
-> >  vvs->bytes_unsent elevated (Sashiko)
-> > - Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
-> >  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
-> >  read (fixing that requires recvmsg() to drain regardless of socket
-> >  state)
-> > - Fix stale comments
-> > - Rebased to latest net-next, the tap netns fix is now merged
-> > - Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
-> > 
-> 
-> Aaaaa, I tried spending time today to review this, but I failed, sorry :-(
-> 
-> FYI I'll be travelling till Dec 8, so on Dec 9 this will be my priority.
-> 
-> Sorry about that!
-> Stefano
+Some styli can report rotation along their long ("barrel") axis,
+commonly referred to as "twist". While the HID specification defines
+this usage as HID_DG_TWIST (0x000d0041) in the Digitizers page, there is
+currently no corresponding evdev axis code to expose it to userspace.
 
-No worries, safe travels!
+Because evdev has no MSC_SCAN equivalent for axes, drivers and OEMs
+currently work around this by mapping stylus twist onto unrelated axes
+such as ABS_Z or ABS_RZ. As a result, userspace input stacks must
+maintain device-specific workarounds to know which axis carries twist.
 
-Best,
-Bobby
+This series introduces a dedicated ABS_TWIST (0x1d) axis for single-tool
+devices such as styli and wires it up in the HID subsystem:
+
+1. Input: Define ABS_TWIST (0x1d) in input-event-codes.h, add its name
+   to hid-debug.c, and document its semantics in event-codes.rst.
+2. HID: Map HID_DG_TWIST (0x000d0041) to ABS_TWIST in hid-input, compute
+   its resolution in units/radian, and add KUnit test coverage.
+3. HID: wacom: Report un-offset pen twist on ABS_TWIST (zero at top/-Y)
+   while keeping the shifted ABS_Z axis (zero at left/-X) for backwards
+   compatibility with existing applications.
+
+v2: https://lore.kernel.org/linux-input/20261126024337.4168845-1-svv@google.com/
+v1: https://lore.kernel.org/linux-input/20261110020632.4003499-1-svv@google.com/
+
+Changes in v3:
+- Patch 1 (Jason, Peter):
+  - Clarified docs on how to properly handle restricted angular ranges.
+    Also explained that asymmetric ranges are acceptable.
+- Patch 2:
+  - No changes.
+- Patch 3:
+  - No changes.
+
+Changes in v2:
+- Rebased onto v7.4-rc4 (8d7fe9885c62, including hid-for-linus-2026112301).
+- Patch 1 (Dmitry):
+  - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst.
+  - Expanded event-codes.rst with precise value semantics: clockwise
+    rotation when viewed down the barrel toward the surface, zero when
+    the neutral reference faces the top (-Y, north) of the surface,
+    support for both non-negative [0, 360) and signed [-180, 180)
+    full-revolution ranges with wraparound, units/radian resolution,
+    and the distinction from ABS_MT_ORIENTATION.
+- Patch 2:
+  - No changes.
+- Patch 3 (Jason):
+  - Added comments explaining the forced angular resolution_code in
+    wacom_map_usage(), the order-dependent double-mapping in
+    wacom_wac_pen_usage_mapping(), and explicit ABS_Z emission in
+    wacom_wac_pen_event().
+  - Emit un-offset twist (zero at top/-Y, matching ABS_TWIST
+    documentation and HID_DG_TWIST) on ABS_TWIST across all three pen
+    rotation paths, while preserving the +1/4 revolution offset (zero at
+    left/-X) on legacy ABS_Z.
+
+Testing:
+Hardware-tested with a Wacom Intuos Pro and Art Pen 2 (HID_GENERIC
+path): verified ABS_TWIST reports 0 when the barrel button points to the
+top (-Y) edge, increases clockwise when viewed from eraser toward tip,
+tracks ABS_Z with a constant +450 (+90 deg) offset, resets cleanly to 0
+on proximity exit, and exposes min -900, max 899, resolution 287.
+
+Note for Input/HID maintainers: Patch 1 has Peter's Acked-by and Patch 3
+has Jason's Reviewed-by. Patch 2 still needs HID review, and please let
+me know how you prefer to merge this cross-subsystem series (e.g., all
+patches via the HID tree with Dmitry's Ack on Patch 1, or Patch 1 via an
+Input immutable branch).
+
+Siarhei Vishniakou (3):
+  Input: add ABS_TWIST event code
+  HID: input: map Digitizers Twist usage to ABS_TWIST
+  HID: wacom: report ABS_TWIST alongside ABS_Z for pen twist
+
+ Documentation/input/event-codes.rst    | 26 +++++++
+ drivers/hid/hid-debug.c                |  1 +
+ drivers/hid/hid-input-test.c           | 87 ++++++++++++++++++++++++
+ drivers/hid/hid-input.c                |  5 ++
+ drivers/hid/wacom_wac.c                | 94 ++++++++++++++++++++------
+ include/uapi/linux/input-event-codes.h |  1 +
+ 6 files changed, 192 insertions(+), 22 deletions(-)
+
+
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+-- 
+2.56.1.911.g883d8bcb20-goog
+
