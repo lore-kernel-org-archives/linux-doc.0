@@ -1,47 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306347;
-	b=MWsAss9dxuTRpM38WxpHbwszVUmeJqrpNBiX0yi68tfNxT7hf1NHDLCIDjZwodkljFOC
-	 9S4e+N4WsPrwXmMpMBkbFhva8aDeKt7qzGrI8JYSMs3UlQcxNaoeebDEu/AdtWu//+CSm
-	 1WnAV/J7WuYDpyMFh8G1rAHSJLpLr0cjeDvBBiaezNimYOrlSPLTI6/U3hUL2o5xfutLS
-	 VFLHSB5/Z6teVvCDdZGWQao5NevZshRKB1M+OjWw63mjjG7MOj8ELzw6ehuCzxVXhiQsi
-	 SBCk/bpvS9sMEvR2ZwG1mAoxt6J5HbaMIIz7PSxG2WqID8sWcgrXTnjGeh+CkPnf6tQ==
+	t=1796306598;
+	b=sHaiqJDnSz9XZD/oWGWAucu81Ymsvxf+ZtsFYe/0Z2/asWi/Cp//gKjukkltKQUlzdXM
+	 ZB4C/qQ80HhP7AzVBBVudWrQv6R6CkeJj91Djy4AV2bSaxVGKbmkfuZ0X33VPabpnfJLR
+	 ODYVu10yw2c8IexoNu6a/57kDLOYeXe/OYBL8+F080il0ENOXtrNfiRSRoTdHM5wBicPE
+	 wfaV8LSNmDEv1FkM1f+YvvbuphHGhYFAhSDoEudXDR62QHaAkIcin9e7fTEmJaesnvFHZ
+	 4cU3OVkQQoSyUiWXHQIe+slxUYCuGQUEygYLLsHU/aMjBafEN1vrmsVgbohhX1rysyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306347;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
-	b=WkJDgt39V7rVL/X+0bX47aqP20Y12muD4i9jU7LE4qu8gHMUHhp+31ejSEUkgU4HsUSj
-	 J7SPjBg7YemRIW0fLCO7uw7/rxbusbRnrRKOeRpskXUte/7v3esgGCelUE++Ubu70VnkH
-	 Y8ye8I+cGzvodg5Q9sZbcuZpwyv4yVILrc5rPfpbWslzQlV5t5shGXVBgvj9CLnsOYrjV
-	 FE5erNKA9i6B9hAhCZC0biNXAc0OpE5TULFXFCDkedCJaCPcz+GTNhX8sBXsi+cuIXj0N
-	 QM55Q21vFA2KowDoYuP+SKViByD1Ws9aTXiCCfVpAwU31wced6Kyfprk5lVNkIZStCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306598;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l/EQxb9Qx37PyLVQkRn2PkVwt5hJPOD65WhmztjKDzQ=;
+	b=lK10jufneD5dUBpY9DDVN8GeFiEiAHFNyxlLuc4hWwgbdqbCHV8Y5VH6AENuiIs2TjNM
+	 bF+HGSJfIObW+Psi6BPubJvqzdkeh/+xLVkcxcfHwLtmJ/5om6chwL44q8KTSOqNo/nZP
+	 Yee0h7XzXUHDmtF3OsAewAnHEvbDsoQJ6lqYpB4Kgb9db/YqrMxAp0QmYc/PvWDe9sKDw
+	 rUyDUTSHP/9rRaXnaREqE+iY/tqbfysGjeVPpFu9LCTZD9Ct0xFEKLuiNAJIelKEdf5wJ
+	 QmF6DAcU0i9Dsdtk5R32hwhJztjCP39T87EtMtpIqgvZg81awaRvQnEB6ZZIdJ3CEHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I2dbzL/c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A32C;
-	Thu,  3 Dec 2026 13:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F286B606A330;
+	Thu,  3 Dec 2026 14:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963B21F00893;
-	Thu,  3 Dec 2026 13:58:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2dbzL/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030881F00893;
+	Thu,  3 Dec 2026 14:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306347;
-	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WcvGyWtRlWlvfkKmOgwrGsMneMseY/TQsYXYeAyXSFS3kUfU3yu5kYhAY/TYjmOj9
-	 psbx6BM7OHYgh+WTtR/M3bwTktBTU0c/CmRbkzZMVA64iuHXFCDdOmiMgKLl6SDs3E
-	 mRUj9IevN73fAFfoP2t066n+tXTeq/+o7voSFQXdBZcK6SvJ4MIB7YYrt16Z38COVB
-	 PYQLOOALF0sbVxD+CxcK6VefutENHILtcFP7T28ffcsnAsfqtizo++RI9Sxd+EljxH
-	 L0afSAeucsxnquS1BHehHQHFTh4a1HJ0sJx5iudwc0O46B28ertinsGBtBmpuCHm9k
-	 YpABqcaQuXC+A==
-Message-ID: <c3fb44fb-e2f6-44f8-a8a5-706bcf0796c6@kernel.org>
-Date: Thu, 3 Dec 2026 14:58:56 +0100
+	s=k20260515; t=1796306597;
+	bh=l/EQxb9Qx37PyLVQkRn2PkVwt5hJPOD65WhmztjKDzQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I2dbzL/cTN0sDehfYs1D6eozY5HwWitk9jYsofHJdkeScbMJwi2lmZS5lieycVYv2
+	 U4R/ODtzH1rnwJhl/RGObbLs3omb4SaPFAv+ugReVyFsUoZUY/4oewgQIxFmWE0PsU
+	 rc0Kq2cvWsfAK1Ax8jSnqIxO/GK9U9vQjTiVb1BZS+QGRUwqLU1+28jgaU/nfh/Qc9
+	 pa/Mvd5haXLT+l4sb93GPcVs3OcMn9FalLMw63OwCRikyIYQHLbhZAjROwCBdUS61S
+	 lsFyzIcN742x1ln/zikvrxLDhiIzcx/QtXhOEH/uBu+bNd2CJTbJZgNmYcUh8bsdUm
+	 GGDgJqp3OKD8w==
+Date: Thu, 3 Dec 2026 15:03:14 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>, 
+	Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, 
+	Zhi Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, 
+	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
+ GSP_INIT
+Message-ID: <axF2hLqWs-uJhuDb@houat>
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,104 +70,71 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
-Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
- netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Martin KaFai Lau <martin.lau@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com,
- Tianyi Gao <tianyi.gao@linux.dev>
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <20261115113902.4834dda6@kernel.org>
- <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
- <20261116142710.347e8571@kernel.org>
- <CAG4wq-cDYa2GkpWSYeOLwEPv45BtucZk+r=N2b1Srd=gUUO4MQ@mail.gmail.com>
- <20261117161856.6f6c2ce9@kernel.org>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261117161856.6f6c2ce9@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="x3v66ggg6smdmdhv"
+Content-Disposition: inline
+In-Reply-To: <20261203-b4-r000-switch-v1-3-b1463ec6dae2@nvidia.com>
 
 
+--x3v66ggg6smdmdhv
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 03/15] gpu: nova-core: gsp: populate VF information in
+ GSP_INIT
+MIME-Version: 1.0
 
-On 11/18/26 01:18, Jakub Kicinski wrote:
-> On Mon, 16 Nov 2026 23:55:42 +0000 Tianyi Gao wrote:
-[...]
->> On the setup we want to build: an XDP program on the NIC does the
->> decap for all traffic. The services run in namespaces, so the packets
->> must be delivered into them. Some services attach their own XDP
->> program to the veth, and some do not. The host does not control the
->> service's program.
-> 
-> The host doesn't have to control the program, just know whether the
-> program will be attached, and therefore whether to use TC or XDP.
-True, the host can know. But TC does not fit our setup, because it
-builds the skb on the isolated RX CPU. The reason why we avoid that is
-in [1]. With bpf_redirect_peer() it is even more work: the RX CPU also
-runs the whole receive path into the netns, up to the socket.
+Hi Alex,
 
-bpf_redirect_peer() is great in a micro-benchmark, where one CPU does
-all the work. In production we handle much more concurrent traffic.
-There we split the netstack processing into pipeline stages: XDP on
-the RX CPUs, the skb and the netns stack on other CPUs. This scales to
-more CPUs.
+On Thu, Dec 03, 2026 at 09:09:20PM +0900, Alexandre Courbot wrote:
+> From: Zhi Wang <zhiw@nvidia.com>
+>=20
+> GSP firmware requires the VF BAR layout to route interrupts and doorbell
+> events to individual virtual functions.
+>=20
+> When vGPU mode is enabled, read the VF topology from the typed PCI
+> SR-IOV extended capability and populate the existing NVKV VF information
+> schema in GSP_INIT.
+>=20
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+> [acourbot: also add `RMSetSriovMode` regkey here.]
+> [acourbot: avoid double-match of `VgpuState`.]
+> [acourbot: use `bitfield!` for `VfInfo::flags`.]
+> [acourbot: document more returned errors.]
+> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/commands/gmc.rs | 13 +++++--
+>  drivers/gpu/nova-core/gsp/fw/commands.rs  | 65 +++++++++++++++++++++++++=
++++---
+>  2 files changed, 70 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
+-core/gsp/commands/gmc.rs
+> index f74ada78f7ac..f0a0a6798d6b 100644
+> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> @@ -37,6 +37,7 @@
+>          },
+>      },
+>      sbuffer::SBufferIter,
+> +    vgpu::VgpuState, //
 
-[...]
->> In a minimal benchmark, pktgen sends UDP, and perf stat counts the
->> cycles on the RX CPU. bpf_redirect_peer() from tc costs 3% more
->> cycles per packet than XDP_REDIRECT with the checksum status kept
->> (mlx5, one extra __netif_receive_skb_core()). So one XDP_REDIRECT path
->> for all namespaces is both simpler and cheaper.
-> 
-> That's noise.
-Agreed, but the test measured the wrong thing. veth runs its NAPI on
-the sending CPU unless NAPI is threaded. So both paths did all the
-work on the RX CPU, and the test compared two ways to do the same work
-on one CPU.
+It looks like you have a spurious comment here?
 
-The number that matters is the cost on the RX CPU, with veth NAPI
-threaded on a CPU outside the RX set. I will work with Tianyi on a
-better test that shows this.
+Maxime
 
-I answered the rest of your mail in [2].
+--x3v66ggg6smdmdhv
+Content-Type: application/pgp-signature; name="signature.asc"
 
---Jesper
+-----BEGIN PGP SIGNATURE-----
 
-[1] 
-https://lore.kernel.org/all/f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org/
-[2] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxF2mQAKCRAnX84Zoj2+
+drgUAYD/AYKh+SPrLkouxHkZfKAsTdQyZCzzF8y3aRyjK+oRR5ewk4BnYf+zUOrg
+nVyMdGUBf1wtX4HkEONjmAPr959bcRYSe0r5EeoA6uEuilU/uOJej/7q1GZV/cdS
+ougM0sBJ4g==
+=zNWl
+-----END PGP SIGNATURE-----
+
+--x3v66ggg6smdmdhv--
