@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265602;
-	b=4WhrXHuUwz/ggPFvqQYZt7U6YryqbmZAmjiRpBRfpxUUEFhYmrA7t7vHqtf3ktmY2Emy
-	 2Ufv49ieSLUvE6oahXxsKYDhPcMm559rG7y+ztE8XLqghrj1m697cX48iNfTrG5iPv80X
-	 9z/HBnl0mDlEH8cHA1X1k7VCwhA2qZVyvqaia+dQc5z0Ln9MPgoZby7wF+e6MGKYI2lOg
-	 dMk7cmZmK4I+KYLKX2r5un+BXuy4BM8ufbLPsPTkYygHFFBjZM3VrZD7uga8g+YRuvSZ5
-	 g1W7bKBSvyLk0USuRFqsh0BuNVj7HS2S0my8aEdjCtz1e05fCGun1lSWfQK0s7vgnkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265602;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rSPMpyEjF9Owrag1cNVQpqHPluJlUpY2fyiXMmR4X5U=;
-	b=Lzsa4+1wjdtkSSsQ2dtvsWroKQfFy+/AvSiUgqQYxZSQc7AC+B39752LaHDJNbhQr237
-	 OwgVhrgOvrhaacp5eHKt5Pcb5Hii+zUUgeG3TMBX8E1W65pBHiwI4M00tnhxAD0nRyLoC
-	 37xts0tdXriPwUeBAabwVqRCdb+++0spRlkCw25olsqu8n3OJ9jQJlVI1j8fUllJEoGCC
-	 Bz6N8kDsUWDMYdm5AF3QIM/xOeyOG/d0rFcFK1UOWOmCT6Wz1osVAmoldWfpVHVZ3CjRo
-	 yJSKKNWZOIEH0T9X69tvfp0mDLrIr+IMdeL+4oicxNHkdN69jJNmocSE3c8BjCtCXTA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C04E606A32D;
-	Thu,  3 Dec 2026 02:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C04E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A6F9FC92FC; Thu,  3 Dec 2026 11:39:59 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v10 0/6] more virtio-net csum hardening
-In-Reply-To: <179626315509.3305.6607913790638974560@kernel.org>
-References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
-	<179626315509.3305.6607913790638974560@kernel.org>
-Message-ID: <20261203.rfcv10-reply-bot.zakinko@snowrabbit.org>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796265608;
+	b=jpTgSgoC02VuZ9Yjre6JY/M0XOi6VeH9qFl3BrZKIw7vaOpf/N/R1GxQjHaNh6iF54g+
+	 W1LHnJWUKLkog9Z16/ZJCOXN3Od4JhF3jbDF4aiK0BD8KLpvyIt9w3dKuXGnUC1qV95G0
+	 s7DSxq9xiIOSJbeWIRAk/XXBjJRu4QnQwcOBzJ9MJ3Wi3ffmMkdvA748ODPX6hQm2i39S
+	 SNvMt1rToUPlL9I65wBovsFmRka5XVtCujGNWpnYbOl6trUv92LJKBzuwcAGp6aH7Vx5k
+	 R345/G4mKAjlHAHlCWIcKjOw8U723QOQos4oXPN1Mu+H6eOjqojJjls7G5fySqhMjTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+	b=lVsgr3rPWjy+qqpqnLkB+1U8erOsnJNzsU1RaU0v+1fugm7Zxrtd7VxRRcoEX7u4cpU/
+	 vff9jiaPVDWVG3FEbb97I2G22mWqQwwbkZs7FU7E2NnP39VaFeCN+AS08tEP/gDowEsHA
+	 P46rOVm5+rePnljDQpxoqmMzvd5PjApvD4k3ETMHoy91wx7lI8XTDNg4BAuX2+g52fRSA
+	 sdHq/TLGxGlbJ7HJj7YWa1Eexenc09DTIUSewIleJ+ijiLnsnQazPLyUIlHj33NyvW2Mv
+	 toEb5oX4Scb7Ksyv1GYDhHcJDFRp8k+YvfSFOecxag1dQHdvC7+O5KQ3HsjuEytdrrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rg9i2nwj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066E4606A32C
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 02:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066E4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rg9i2nwj
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso8988920e87.0
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 18:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796265606; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IGapealLUzHjEckZkPY1nvL08FUqTwsOpCnTf28G6D0arxdL2liOFD1aIhCU9D0dao
+         6VLjLx2Xi/VnjtYcNUoHq0/hEbAzqjHa1d3ocv0NPdgIKdYg+eTfYQy9dag+faGlpGsr
+         sEsDIoK2DLgEYAHlc+5rkHlmbpEeAlaUbSGwJvS/kOpkBnyFZd+gHinPGRP36ngBlTL8
+         djOsLq9DbUPamH0KYPKb4OJ/i/f7KNeWPvoFA0E6lcPaLNxSYx0tmJXVgsQ//3jeqMzG
+         pXlhNEZgl3dbXDTn6ix+CYTBcNSCzZ7vSou+7wBkzcSyE7Czg8cseLUwfFiojdd8EyQO
+         GDFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        fh=1TAdk/WBOBR9mMaiMW1E0iM/y4YyTC+FALz9u9yvUqo=;
+        b=J8AkYGjfIsnOVUQNUwLK+eKxTrt4/cSRV0quIYtne2a7PMY2CybN9Or5vW1NmYo2ep
+         MWZUTxBHCxA4kyt8VlaJFlWpYnHwsG8zqRa3fddAsQsOHXGexBvOKq5Z21y2icqZLvyl
+         /sKhimxx0Sohg1odgB1bViXw7T/FwS71lzzywRxHFlAW10demAW9EPCkGGTIcNBYOqo0
+         DsXd18ElMbUfG0t3NuMOqcNrkRmpYNxBaIABZA1e5Z4t7Zyh7+5LDiCsKthnhuT0P6w9
+         pCyuYQM9yaWm3k0q4vLeqczCGSKpFzKOa7kj4mARkYXaZKU45ptC718SF6Lg3c6cK+zS
+         ZM1w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796265606; x=1796870406; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        b=Rg9i2nwjfrndOG//G6QcF1TB/zW3oDX3UCVIuadxovQQiHX0imnfVrxSrqSctsICqI
+         7V/t8UOwkSX38KzigpNntih+O/dX9XQOs8BIinUHXpxKgGqdDeVXjbL3U7fBP7aYkJga
+         s6/krzLV8BXBY9WksOltV9iug55fZWnaPN2frj2B2yWQw/OW1Rn6DfU9U0Z6uHeHSmqw
+         FG8Q4AvPylawF3WTMgAStaJYw40Gg/z50ZSGLgU+MICgxEw3zqVgDCdfxlwIbqnOF1iZ
+         rhM7/ojde73n+nGGkWJuH2mpMK49S8Ss2F2HyvTBOKyH2wneu4cj4iMVZQhTQb3bLS6s
+         6sVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265606; x=1796870406;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5CgpWv5/9B+w7GMl7z5KpJkAIVRnGQqCqdIZAVkRxVg=;
+        b=DPb+Y7h+C++d0nJNNC1JhQI53L5vAZlGYoKoZgHQVPdMb1iUVTL7txxShFrmbk5VPL
+         Q0kncS4hw0ljAJAgXqDsumxYrnBBaC7Ba5p2s5txFx333pBIjIFuIUlRA5+5bS0XfJO0
+         l9rldLYx0WF/IsWXjSaxKVfBJrwiKCTmZchn1Jf4Dsf9ByVpCjZnDKR+eWMfWKemcpV6
+         MDgOXf+PFZJiobcinqY+lv9XLHuRn2wRZs1Aw8HMGy9tZZbke+kgScNKxT8M6hI6wyVe
+         Q8uD+B3Wg3cl7k8voR534pfXXEFStWM9AJvTCUiIRUmlU6VM8LLFrJNOCu0UpRhpUql2
+         H0wQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4glg9W5VzVUwe2yrrxzIoAkIhkKCMI3+3SKknm0gv2vERem/dBdMYdj9DeoWoqfD76sQLkNrLnec=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9N3rlWV3BT16Vndb6YdvjlfNQ6Iy4033B3F2UURKIKD+bNgOUX
+	tKpMi8kATlHwxg9JcjliJZlAkNM4pZtVMv5koY2y4OHlWG0w8T7rERM1QBTe5HLsq9oDP8yyWkG
+	oYWiiJMMmTr2coeNcV0pkO48+l0lG7/BppvoBh4OI
+X-Gm-Gg: AZFdTZcoq9RXjRPp/VHi1NuTlWmPb+s6pTgJt7YsioEIiXQvidBUXirbSCnogZORyY5
+	0JwtzjRQYh+/NzasKFsRN/2eaovdegghv2aupAyY6bcklYwG4SzKqHYKuiisv7y4vSQlramlXJ0
+	ClGGC0G5Dzvhz01Qf3Jsyz+439yL2GwdBatn5xJNHE7DvpCtB1btz4bkz5rr3qdtbFMmaAwUwlp
+	dg9NmzJEVQoVpKRuoGpg0qK1CsWnKJeT1CbTWiB/eP8iNUyRH/xiwIiuq96iwQnMzgjDFswDiKQ
+	gGePbKeNTBA4XvEDZdDVTM3clWceo04D5GeAWmPn5RZfSNc6X/kAuWJ8FuRi5jjTey0CuzWtg3j
+	SdkI2xtSL1wnB+lWLqxXElhWxH8snH6SLpw0uPuz8Z3oTT/4TwSLP1TRWF895GRaiN9vVc8x25s
+	7OxNlrehs6aIFBwa+zNlrftfnKzZdc/eAtwoR9EqRav6vFRQVnsX2ZLHTsMMAhisEofGVy9W68A
+	j8JUKnOhdFqiiPEjSjA7+9owjb5c6gcAfY=
+X-Received: by 2002:a05:6512:1111:b0:5bf:a172:db47 with SMTP id
+ 2adb3069b0e04-5c1bc7fbf6emr12441297e87.16.1796265605852; Wed, 02 Dec 2026
+ 18:40:05 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,29 +106,93 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Date: Thu,  3 Dec 2026 11:39:59 +0900 (JST)
+References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-7-tianyi@cloudflare.com>
+In-Reply-To: <20261124175824.60470-7-tianyi@cloudflare.com>
+From: Willem de Bruijn <willemb@google.com>
+Date: Wed, 2 Dec 2026 21:39:28 -0500
+X-Gm-Features: Aa3M54pUL0-_11ekcuK48zGg6OaMwC5q2CpQbcdMNCK3nvuwc624w4MnzMOnqHk
+Message-ID: <CA+FuTSfgrjqro7OqikziNVXZBKzuTtYPV3C9fGC4DT6iJ5XK1g@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 06/11] bpf, tcx: Set tx_extra_headroom from a
+ decl tag on egress programs
+To: Tianyi Gao <tianyi@cloudflare.com>
+Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, David Keogh <dkeogh@amazon.com>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	David Woodhouse <dwmw2@infradead.org>, Dragos Tatulea <dtatulea@nvidia.com>, 
+	Nimrod Oren <noren@nvidia.com>, Alasdair McWilliam <alasdair@mcwilliam.dev>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Magnus Karlsson <magnus.karlsson@intel.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Alexei Starovoitov <ast@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Breno Leitao <leitao@debian.org>, 
+	=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>, 
+	Danielle Ratson <danieller@nvidia.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	kernel-team@cloudflare.com, nh-open-source@amazon.com, 
+	Stephen Hemminger <stephen@networkplumber.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	"Remy D. Farley" <one-d-wide@protonmail.com>, Amery Hung <ameryhung@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andy Roulin <aroulin@nvidia.com>, 
+	Anil Kaushik <anilkaushikwireless@gmail.com>, Demos Ra <demosthenes.ra@gmail.com>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Hangbin Liu <hangbin.liu@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Joe Damato <joe@dama.to>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Li RongQing <lirongqing@baidu.com>, 
+	Louis Scalbert <louis.scalbert@6wind.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Martin Karsten <mkarsten@uwaterloo.ca>, 
+	Matt Bobrowski <mattbobrowski@google.com>, Michael Bommarito <michael.bommarito@gmail.com>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, Song Liu <song@kernel.org>, 
+	Thorsten Leemhuis <linux@leemhuis.info>, Wang Zhan <wang.zhan@smartx.com>, 
+	Yonghong Song <yonghong.song@linux.dev>, Zhou Qiuyue <n0ps1edzz@gmail.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jeff Layton <jlayton@kernel.org>, 
+	Tianyi Gao <tianyi.gao@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks. This is Michael's series; I'm carrying it, and the issue it
-hardens is not theoretical and was not found by an LLM -- it was first
-reported by Paulos Yibelo, with further variants from the people
-credited in patch 4.
+On Tue, Nov 24, 2026 at 12:59=E2=80=AFPM Tianyi Gao <tianyi@cloudflare.com>=
+ wrote:
+>
+> A program at TC egress can push headers, for example to encapsulate a
+> packet. A locally generated UDP, raw or AF_PACKET packet gets only
+> LL_RESERVED_SPACE() of headroom, so bpf_skb_adjust_room() reallocates
+> every such packet.
+>
+> The kernel cannot know how many bytes a program pushes. Let the program
+> declare it with a BTF decl tag on its main function:
+>
+>         SEC("tcx/egress")
+>         __attribute__((btf_decl_tag("tx_extra_headroom:64")))
+>         int prog(struct __sk_buff *skb)
+>
+> The verifier parses the tag when the program is loaded, as it does for
+> "exception_callback:", and stores the value in struct bpf_prog_aux. The
+> new field fills a hole after freplace_link_cnt, so struct bpf_prog_aux
+> does not grow. The verifier rejects the program if the tag does not
+> parse or exceeds NETDEV_TX_EXTRA_HEADROOM_MAX (512 bytes).
+> tx_extra_headroom is then recalculated with
+> netdev_update_tx_extra_headroom() under RTNL whenever an egress program
+> is attached, detached or replaced.
+>
+> The egress programs of a device run one after another, so the headers
+> that they push can add up. Their tags are summed and added to the
+> headroom for XDP on the veth peer. The total is capped at
+> NETDEV_TX_EXTRA_HEADROOM_MAX.
+>
+> Tags on programs at tcx ingress, on tail call targets and on freplace
+> programs are ignored, like "exception_callback:" on subprogs. An ingress
+> program does not see transmitted packets. A tail call target or a
+> freplace program is never attached at tcx, so its tag is never added.
+> The tag on the attached program covers the whole chain.
+>
+> Only tcx is supported. A cls_bpf filter is attached to a tc block,
+> which can be shared by several devices.
+>
+> Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
+> Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 
-I triggered it at runtime. Injecting, through a tap with a
-virtio_net_hdr, a frame whose csum_start/csum_offset point away from the
-real transport checksum, a kprobe on __dev_queue_xmit showed the skb
-reaching transmit still CHECKSUM_PARTIAL with csum_start inside the
-payload; the stack then completes the checksum at that offset, past the
-protocol processing that already read those bytes. With the series the
-metadata is validated at ingress and such a frame is resolved or
-dropped.
+This probably needs an Ack from the BPF maintainers.
 
-For patch 5, Chris Arges triggered a wrong outer UDP checksum with
-non-zero Ethernet padding and I reproduced it for a v4 and a v6 outer;
-the v10 I posted folds in his fix.
-
-I can put these symptoms in the cover letter or the commit messages on
-the next repost if that would help.
-
-Showta
+Same for patch 8 which is all tools/testing/selftests/bpf
