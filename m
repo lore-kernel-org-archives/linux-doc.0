@@ -1,74 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287219;
-	b=IGiD3f1VGO/9DgfaqjjqxcfKLG+iqyLIQd0hgEZWgqD/0IHOrPBZd3rsZA0VQXfFAFQn
-	 EzfTG4t4cdl+rfJTLjpS+Ne3v4CuNZeFeRMb0/U8gNP0TOa5XMrMRFfXqYQjyZ3LXlmxo
-	 KqaWtp+/dFYLgexcxGkFLyG2F93MSXPSCD5BdFHh6f2EI85XYmsYK5vaRFQvlGmrE6+38
-	 WmjY91CYUGR0Mgfv5D9OD+BmD9ZcDuS1be1hz6HMCTCj4hD18TWWZzGi+HcZqpgDi6s1w
-	 HzmdYtOtOHeXAhxbcoEmJpCZrXckl0dTIeJWyYl/TV0rdM0zJfkYHGiJBIbl3tI5bmQ==
+	t=1796287236;
+	b=sjTkQeIvmff7eA7RWZnwTMB9vU7d4Pal+/ciFg+oF0Eit/Laggko7v0h8MakbAt6yXzT
+	 w/kSE5rvGzqOFQG21fFhSkfAKdOuUAXT7rfFWT++Jdf3nA6Q3cVF9RuKQrtNnEp2LhkUx
+	 Q2TNoLsKK0kjBBf+BSvqroBoZlsWuVYAzU4/Ggse7LCXhpzA4sIs2uO/ZJR1YsCL9Li6j
+	 gQ4ZZ/f4cJ9FKCtVrWRj7nQHG3khMxZ/mmfDUd1+pGXz8U8StyAT+CmZxn1DtlrRPmMt9
+	 lMlZn6cnQm7jirqK0d+x7MH6pIDLXJVy856WLDtUBTV1jPUkUIAue2NtMCmEPLGf1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287219;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M4rvTwHaWif51SXBkeNFHieCjJEo+Mk/HDSJqtkzHHQ=;
-	b=PYi93L3qugra8Co5JUeyCO6Fo0VMjL+oqi0TAUIM0lT/KnPO0QeHg14Mo+xHxaAt5nzx
-	 UZcIL2Uy2lE5N/wrsdZsfwSdM5HKvkPhOQ/TU5HOMJ2Rvj4/ot71gkMVvmPLDqsL6+2gK
-	 TReK5GG3H8lWxBZKc//w5uE1nnUChpctxbFV3wHkFiwQnn/IMtkbaORqe+mgfVWrYclzH
-	 Kqw7LARNtoiPKfiAKf0Tf1dgXhpTKw8xz5Qnl1L/cl3QqxmXClS5TegFqEy1MemA5qV9g
-	 p+jtR327k/j7AvYtfIyXBm/qnbhGtfpd7KWreymf4pFDldvNBHDAN/fVCkl/J01eUJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	b=f/R/olSzZejxJoLVCCIJ5gYil9iZ7ka/VJLoE7M8hz09aLd4ElivH+YuUUvJuI+WwLku
+	 4txTsuUmqQciRa5RYKCUOHFzhw0bF1wO8XTWq+2P8w3Ju+HWWdNDLnvsiu1898cISt1gR
+	 pDD+fwCIRD1E9eNmkEyn6i6RoKGqW2ECxXx5xW5ulE6iCvrqgfNw/dDL9nKFuY9zsf9Eh
+	 6Eju7H/ftuBHvxNU+XjVatz5z2IiGoSGca2IZT7nELZ7LOGnWpT2LeRB4slOgPDBGaobw
+	 94mMuGVGrlNUA5q3jTMh0RuPuNUsd6POjGtpCZQHU9YnkT4MmwLpFvUqSz5C/t4GHPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkn71+HC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKpangjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCC8606A322
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:40:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5814B606A333
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkn71+HC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145D01F00896;
-	Thu,  3 Dec 2026 08:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKpangjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEFFF1F0093B
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287219;
-	bh=M4rvTwHaWif51SXBkeNFHieCjJEo+Mk/HDSJqtkzHHQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rkn71+HCOsKZKIDHAQQ4zL0p5UpsOkD2dNadMs6qynFnpOg0KXiKQPDOKRADIC0oj
-	 XG72MZ+V8ohh5QQEn8uhE8rLvGX/KBULjDCpYTOWSGjbKeuSYr9LBgMnmgReu/Oogv
-	 eHPN1/nORXGD104wUgnmzqlrKpMuUlnzqUkF2gX1lMl9Dtb0Qvy1BLY0u9IgqrUoGv
-	 ipd/f3HtiXjACsBYEnNj9qrx/2njZ0jjt/yo87Kkxdzh8CxTe7xRd7pOHVGunVuRSF
-	 uaY9PEy/w3ylQgM1Mn+kd8BrGRgjpLkEBhmq5SgtPas3TClprUWEmRHjPjUVp8N6ro
-	 bwlF7XZ3RSJsA==
-From: Barry Song <baohua@kernel.org>
-To: qi.zheng@linux.dev
-Cc: akpm@linux-foundation.org,
-	axelrasmussen@google.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	corbet@lwn.net,
-	david@kernel.org,
-	hanchuanhua802@gmail.com,
-	hanchuanhua@xiaomi.com,
-	kasong@tencent.com,
-	liam@infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org,
-	mhocko@suse.com,
-	rdunlap@infradead.org,
-	rppt@kernel.org,
-	shakeel.butt@linux.dev,
-	skhan@linuxfoundation.org,
-	vbabka@kernel.org,
-	weixugc@google.com,
-	yuanchu@google.com
-Subject: Re: [PATCH v2] mm/mglru: fix the outdated can_swap field of the aging command
-Date: Thu,  3 Dec 2026 16:40:13 +0800
-Message-Id: <20261203084013.13396-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <f3525ca5-1037-43a1-8291-70675826d635@linux.dev>
-References: <f3525ca5-1037-43a1-8291-70675826d635@linux.dev>
+	s=k20260515; t=1796287236;
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mKpangjh5NUM5LLxUcTlmipnWpVRSaEGphHJBNqJuA4nK5W8SsiWnmoVw+QpPWdLi
+	 sCIo4K2q2k25qHAnhSfCm17IefZspuahYn8iuR89NgalX3TBUo3YCJDiXQ0EJBE55d
+	 0J0nCQPEdptKo6o495UEsgfEJXTUHfBjZfs3carCxYO07ip9GbcqPM5AnKAJfQT7mj
+	 vSQUvE5JVbj6mf0zUdaF50dQLf3cSaCR4ntQy+QIOe7CMXVSHOQGWn0eiBojl1k+HY
+	 EBEFz/L5MIrsdWHam62FdF9ya3oJ+i1BbSWmq6oDF4Z0xNCwDakkteFdzP+xO7Tp65
+	 alNgVwhE69C6Q==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so3087271fa.0
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEUqbLPnfxtqZAdfOtle642/ICYbc9guqv/4gLB6QC0+vIA8btQ4uFZ2C626j3wstpN6lyWmBedqIg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kI9TYW+nx1bA79N8asVVEFgB6tNjei4p0EB01+RfL3B0riXzD
+	+cB74omnQ5kPoDf1ieMJoKhtovPcbjkl2J6I5C98SNs2H5Ko3HESw+VmaQe1upyydfxaoFZOCRe
+	NujcfzpR2IKBq7o+xHoF+A62eXpkczaI=
+X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
+ 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
+ 00:40:34 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,145 +59,60 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 09:40:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
+Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
+ format before port activation
+To: filipp.dunsky@gmail.com
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 2:43 PM Qi Zheng <qi.zheng@linux.dev> wrote:
+Hi Fil,
+
+On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
+<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
+
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
 >
-> Hi Chuanhua,
+> Select the requested format from the CPU ports before DSA chooses its
+> tagger. Stop packet actors and verify the switch header state before
+> opening user ports. Use MDIO for management and preserve both conduit
+> MTUs.
 >
-> On 12/3/26 12:00 PM, Chuanhua Han wrote:
-> > From: Chuanhua Han <hanchuanhua@xiaomi.com>
-> >
-> > The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-> > documented as can_swap, but lru_gen_seq_write() parses it as a
-> > swappiness value, the same as for the eviction command.
-> > Commit b40599930f00 ("mm: add max swappiness arg to lru_gen for
-> > anonymous memory only") added "max" to this field, but documented it
-> > only for eviction.
-> >
-> > For aging, the value decides which VMAs the page table walk scans: 0
-> > skips anon and shmem VMAs, "max" skips file VMAs other than shmem, and
-> > any value in [1, 200] scans both. Document the field as swappiness.
-> >
-> > Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
-> > ---
-> > v1 -> v2:
-> >   - Reword the subject to make it clear this is a doc fix (Barry)
-> >   - Say "VMAs" instead of "pages" and mention shmem VMAs (Barry)
-> >   - Fix the From/Signed-off-by mismatch (Barry)
-> >   - Drop the test notes (Barry)
-> > v1: https://lore.kernel.org/linux-mm/20261202121419.4026587-1-hanchuanhua@xiaomi.com/
-> >
-> >   Documentation/admin-guide/mm/multigen_lru.rst | 9 ++++++---
-> >   1 file changed, 6 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-> > index 9cb54b4ff5d9..7c2c6af61fe0 100644
-> > --- a/Documentation/admin-guide/mm/multigen_lru.rst
-> > +++ b/Documentation/admin-guide/mm/multigen_lru.rst
-> > @@ -122,10 +122,13 @@ the former is the largest and that of the latter is the smallest.
-> >   Users can write the following command to ``lru_gen`` to create a new
-> >   generation ``max_gen_nr+1``:
-> >  
-> > -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-> > +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
-> >  
-> > -``can_swap`` defaults to the swap setting and, if it is set to ``1``,
-> > -it forces the scan of anon pages when swap is off, and vice versa.
-> > +``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
+> On teardown, retire flowtable lookups before changing the format.
+> Restore and verify the two-byte baseline before releasing the format
+> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
+> arrangement; unsupported topologies remain rejected.
 >
-> Or could this also be `memcg->swappiness` under cgroup v1?
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Good catch. Currently, the documentation only mentions
-/proc/sys/vm/swappiness for both the eviction and aging paths.
-However, we actually override either vm_swappiness or
-memcg->swappiness in cgroup v1.
+Over 1000 lines of code added to the QCA driver?
 
-static int run_cmd(char cmd, u64 memcg_id, int nid, unsigned long seq,
-                   struct scan_control *sc, int swappiness, unsigned long opt)
-{
-        ...  
-        if (swappiness < MIN_SWAPPINESS)
-                swappiness = get_swappiness(lruvec, sc);
-        else if (swappiness > SWAPPINESS_ANON_ONLY)
-                goto done;
-        ..  
-        return err;
-}
+Just to handle daisy-chaining this with another tagger, or something?
 
-I guess we can put some words for both "Proactive reclaim" and "aging" path
-with the below incremental changes?
+The idea with the taggers are to work independently of one another,
+not to incur enormous patches to handle this or that special case, they
+should be re-usable independently of how they are chained together
+so this patch is just one big warning sign that something is off with this
+patch series.
 
-From 36deb839afb2c1a3421a54889c1e43bdea438016 Mon Sep 17 00:00:00 2001
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 3 Dec 2026 16:33:50 +0800
-Subject: [PATCH] 
- Fix-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
-
-Also mention that the swappiness override can override the memcg's
-swappiness in cgroup v1.
-
-Suggested-by: Qi Zheng <qi.zheng@linux.dev>
-Signed-off-by: Barry Song <baohua@kernel.org>
----
- Documentation/admin-guide/mm/multigen_lru.rst | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index e59621fb052f..cfb208430411 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -125,10 +125,11 @@ generation ``max_gen_nr+1``:
-     ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
- 
- ``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
--and the valid range is [0-200, max]. If it is set to ``0``, the page
--table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
--file VMAs other than shmem; otherwise, it scans both. For any nonzero
--value, anon and shmem VMAs are scanned even when swap is off.
-+or ``memory.swappiness`` in cgroup v1. The valid range is [0-200, max].
-+If it is set to ``0``, the page table walk skips anon and shmem VMAs;
-+if it is set to ``max``, it skips file VMAs other than shmem; otherwise,
-+it scans both. For any nonzero value, anon and shmem VMAs are scanned
-+even when swap is off.
- ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
- employs heuristics to reduce the overhead, which is likely to reduce
- the coverage as well.
-@@ -153,10 +154,11 @@ generations less than or equal to ``min_gen_nr``.
- 
- ``min_gen_nr`` should be less than ``max_gen_nr-1``, since
- ``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged and therefore
--cannot be evicted. ``swappiness``
--overrides the default value in ``/proc/sys/vm/swappiness`` and the valid
--range is [0-200, max], with max being exclusively used for the reclamation
--of anonymous memory. ``nr_to_reclaim`` limits the number of pages to evict.
-+cannot be evicted. ``swappiness`` overrides the default value in
-+``/proc/sys/vm/swappiness`` or ``memory.swappiness`` in cgroup v1.
-+The valid range is [0-200, max], with ``max`` being used exclusively
-+for the reclamation of anonymous memory. ``nr_to_reclaim`` limits
-+the number of pages to evict.
- 
- A typical use case is that a job scheduler runs this command before it
- tries to land a new job on a server. If it fails to materialize enough
--- 
-2.39.3 (Apple Git-146)
-
->
-> > +and the valid range is [0-200, max]. If it is set to ``0``, the page
-> > +table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
-> > +file VMAs other than shmem; otherwise, it scans both. For any nonzero
-> > +value, anon and shmem VMAs are scanned even when swap is off.
->
-> It reads a bit odd at first glance.
->
-> Maybe add a note on why we still need to scan here — e.g. to update the
-> stats? Demotion could also be a case?
-
-The context is already clear that we're talking about aging:
-"Users can write the following command to ``lru_gen`` to create a new
-generation ``max_gen_nr+1``."
-So it should already be clear that the scan is for aging, right?
-
-Thanks,
-Barry
+Yours,
+Linus Walleij
