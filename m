@@ -1,78 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310311;
-	b=QXUHkpEooR1QG3T5+gyO++qd0cRE4QO8/MV6YE+ZNNmJKWFYOa+vkoBAa3o5khhzvvPU
-	 cFHndr3ytxcqHYtaVQiVHNORYxHKs6xR8vep8LhQj3psi4tv1Zh3GsLCiiQDQJ80h9uT3
-	 bZ1dwPKJlGqQ2yKysEa9KzH3DsVqX1wh8pswjVBHMgrHgt3DUGSP5EqnXrCvR13rXweE/
-	 GcEp2QuM4Fj5JujabvagNulfq5ypVcx2GJhMsGjsySe4OJXwPbXEbEGzyVUmXUgmAazzT
-	 bc5F2AwIC6pafYGBBu0hUsapHpSnNvuh+GswPuU/lvA64r3Tb8QQUkRD5CO9AsiVKFw==
+	t=1796311261;
+	b=lI/z9wqBCwXc7RGjeoay/khlpKLgHlUxXOJOj5mM4gAVKiWvyKT13WI8Inuy1AOe8oI/
+	 OgtfB7EcXG2eUDajtocCl26lqfC4pCy7bh8eeFApb4m2Z033fCuQN8dMZzPiE/3bRzC9U
+	 wvzdZMfi9q/rcK546hxG44LFO8i2FCZjmj0CWQtMK5YA8WuL8xifJ8JJ11umlMkdDCQqK
+	 UDWzW/vuD+IXWX3dQDDntqdwE7Zqx4PUdX4bn7pDSYI1vEJBTwDQm07XZSW6CitUONL0I
+	 FAXKqGmwx9dzC854MxNpdAcyqN6Ej5gyBZzpF8OEwJhBGXUMWFjHOZr6JxxdBfvl8EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311261;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=avVz2kgXDdipxzlHpsT2+90dwv6m4+LTmLWFQNTSBvQ=;
-	b=aknN8SiROplFXGwKg3gVvqrYzPcK5aBwvytwQP2OEKMQ+HXyUcS0nVQkPQ0fep8LRDQb
-	 EiOLpTm6a1DY+dWZDfi4fz9tHC4yq8jJw2RoCZQTLcAqsJwfoh1DOSWWHUy50+E6J7/6X
-	 l+XAXMyxXN4lEdkqvJ7X3y4qW5QZ0NTrNN5XXK7fL18Zskcbv9AL8TYgZRltk58PD9epQ
-	 cMAUX+homHSBUC5FmPJaucSbJ1FyqIkfOW8RfY5PYS9DIu6XideyMvCkPsLJ8EmA8LGVP
-	 rj7X7yQIDgq+l62dVnLOg/PrX6w7RVnxU2Cu4FY1fiNetptc7Z1hhBsF83UPb6vpyww==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P7Pr5S2tqb0MC1fYVDhtEiXHz8BCXPAmkaPMgi+EmI8=;
+	b=4oL7eUEnq6neOicR5PdFsL7vzkgpuVjUOCto56J9AV2LVOS9tkQy24jt55JM1Kkb1zqx
+	 nDgw52HXVYEnrDRtWGBnvOqYfJtB3B/AfguophAdysJjwoyFXMjEwiacv3wtJoc9F2Ia+
+	 bioFAfW7fyN2DW8UmHyPRyu4eUfqLs+nWRbD5KjvrlKG5u8jGgdXQsrxIM3vdKqGDD+2c
+	 c0rMOF4mzDkF15Mkcomg/plbJNwtcTF4LXGZlKn0f5YZzUZaaQITqzYPMtAVkgoFy826H
+	 TtE1y9ladFrbuiCPCvbscW8CeiHTm8f5w4bUcasYs/L1NBupjv0Cfa3uVIQGhXnW+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEGKMbOl;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k1FJNPYb;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C622606A32D
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 15:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C622606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5625860A5BE5;
+	Thu,  3 Dec 2026 15:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5625860A5BE5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEGKMbOl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k1FJNPYb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796310310; x=1827846310;
-  h=date:from:to:cc:subject:message-id;
-  bh=ONbhtbkRwO4b/OqmOoZdw+iLm2nOVjDuo6lSTWxo4Pw=;
-  b=dEGKMbOlYYwRi2nlT0OhcmJm2CRn2gu2toWkhlT3lyyYnWS6VPKwm+nD
-   McER6lKKb3qyWdbx53AHaVQnjmk0kH/vxVV1NmmYB3apqpxfF0ngO+bOo
-   L1iXNXvt+lv8mL//A4JiOO+gzw4N4m4L3+lLovHuNTFrT2X8sQ5nqYoZl
-   mZOexDEp+shcZc77Jy7l7QOWiygd5p2Tv/vF5fvJ2UrrmkMUd2XGGE+pU
-   qHmO9KP5OR2GF5ajy8Xw6q2aMmTbjap4oQNxT6mSDdC4/Aga9bD6jby1O
-   6rp78YPOimfUucvBdN7sV3zVxv6fL3Gcqc7mORetbOwzNxSrfQRcdZzv8
-   g==;
-X-CSE-ConnectionGUID: 6cL7P0gDRdKdds+d+1SoVg==
-X-CSE-MsgGUID: jd4c8bdOSG+zMf7hfMOhbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="25980"
+  t=1796311261; x=1827847261;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=P7Pr5S2tqb0MC1fYVDhtEiXHz8BCXPAmkaPMgi+EmI8=;
+  b=k1FJNPYbQ9eTDnt6ZyZLnSfaj31Q5JkNon7zze+yKtZQeUnSgIc19JRO
+   OhrHAqpzgCmqYoWKcLsZ7xrXDhKv/FrJoHuk05RYQpNDTowKBNTk+dAC3
+   Vw0p6ezQbll09ehT58T1A8/1Xmt6d2o5fv5TxJgC5/muugSRmjPpMRyYI
+   fI0t2nJwKUW1kT68/hCpBYZQEKETh/kjqgrqn3Nl9KdV8XBJ41M/F9R8F
+   /FM09j0R8+QXqb7ERDLY1rdE3YnjH1TfFeoKIZjjCjrPxjWhe7bWVBMd0
+   qO8Nla9mg3fYfjoz7wrMEEmEHBeAG7IfxsUqnNzmE7xAwwTpZZcmAAVym
+   A==;
+X-CSE-ConnectionGUID: et+Pwf5wQ+OLXvEUBbwlEg==
+X-CSE-MsgGUID: 2euJK6EERVCAqMTAjGrDRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5162700"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="25980"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:05:09 -0800
-X-CSE-ConnectionGUID: Q5/17/egT5m6V4pDO4Wqhw==
-X-CSE-MsgGUID: CwKrNzDjRn2FES2Mu3+JXw==
+   d="scan'208";a="5162700"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:21:00 -0800
+X-CSE-ConnectionGUID: Vmma8xySQUyPAnnW1TGVOw==
+X-CSE-MsgGUID: +hXYG4xjQ4eAk10jCEzxaw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="14068924"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 03 Dec 2026 07:05:08 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ8Mr-000000003nO-46r2;
-	Thu, 03 Dec 2026 15:05:05 +0000
-Date: Thu, 03 Dec 2026 16:04:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Badal Nilawar <badal.nilawar@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, intel-xe@lists.freedesktop.org,
- Anshuman Gupta <anshuman.gupta@intel.com>, linux-doc@vger.kernel.org
-Subject: [drm-xe:drm-xe-next 4/5] htmldocs:
- Documentation/ABI/testing/sysfs-driver-intel-xe-amc:1: WARNING: Definition
- list ends without a blank line; unexpected unindent. [docutils]
-Message-ID: <20261203160326.de2YUA8C-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+   d="scan'208";a="15802355"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:20:58 -0800
+Message-ID: <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+Date: Thu, 3 Dec 2026 07:20:56 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -81,39 +72,81 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+To: Pankaj Gupta <pankaj.gupta@amd.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ rdunlap@infradead.org, linux-doc@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
+ Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, Mike Rapoport <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>
+References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261203113547.250526-1-pankaj.gupta@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-tree:   https://gitlab.freedesktop.org/drm/xe/kernel.git drm-xe-next
-head:   9aebc8e322508d912451d9904b124bad09fa8dae
-commit: a7203f33910e05f4824bd06a172655563e0be6e5 [4/5] drm/xe/i2c: Expose AMC alert reason through sysfs
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261203/20261203160326.de2YUA8C-lkp@intel.com/reproduce)
+On 12/3/26 03:35, Pankaj Gupta wrote:
+> +			This option is best effort and may break the mutual
+> +			consistency of the various memory descriptions provided
+> +			by the platform firmware.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203160326.de2YUA8C-lkp@intel.com/
+I'm not sure folks are going to know what "mutual consistency" means.
+*I'm* not sure what it means.
 
-All warnings (new ones prefixed by >>):
-
-   Using alabaster theme
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
->> Documentation/ABI/testing/sysfs-driver-intel-xe-amc:1: WARNING: Definition list ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
-
-
-vim +1 Documentation/ABI/testing/sysfs-driver-intel-xe-amc
-
-   > 1	What:		/sys/bus/pci/drivers/xe/.../amc_alert_reason
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Why don't we just say it can and will break things and stop there? If
+folks want to know more details, they have git blame and the changelog.
