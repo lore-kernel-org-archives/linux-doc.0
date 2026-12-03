@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335862;
-	b=Ugs1tPjU/s170f0btYFh5aqtwHaklu/ZMbZIR9DGAAfAudCdCNHiDeeJx1SETE8tB33v
-	 s4Gk4sdsxTARMVCE2zEeUMdX/bfOrOEt8WPHueqnTmpcvM0aqUaRthQ6yE7Y1/MJvxBGb
-	 kPoDIEl8ykQJI73FO9Rdlq/3bbRk3lbWlFGlheio51KwqV74dd2Bz+UXhkdv6lOsYSG0p
-	 vaTFsYCc9PM6ZWDnFx2JEgJKnC/f8i0ZG7YadPEwAHcrI1jInXxjqOYZkUc8gCdqmi2yJ
-	 tXY/5QS6Z4boJuX8sZdt7BFXoRTY7fIGzezQzkRk+O3PlIwmGI0js5d5/VZvrLP3SCg==
+	t=1796335998;
+	b=EBPmj1c9h3zgdExlvf5+Hzr9LFXuQdE9NyVJQnjnGG2yZrY0OmjEoR477pDVVJYm0DnI
+	 0vD074JeiF0inj3MXleB33TGf1iRi4d3iUs139VsRTgZmIr7izQxsu3vRUXLSa7IqlkVW
+	 2JhRhcl2JDLPTPeES4GRisc/gGvJDK4d+5c7wYas3Di9rl3gl7U90osD/BV6VvnMHIeZW
+	 +KwVhFMF1w1acbpZxQEyrFb6ih7vlQrTGSixCf3cKwog3///aMdOyvi7aguO1GujiWVrW
+	 kiSC4dii6aCwJFy6lfQOoGHwdOqNwwrDfA1C4egp/6+Iu0pBbgAGGd5zewEN0wIst4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=PMREX0Vl3if8rEHO6vxL+kSFa7QGANGy9LfISrRsixQ=;
-	b=j0rIQ3eQ2V6nRfB/xY1mc2ERE4wbGUJxrUD5Ydu7SaLZ5iIFIgroA5ACkJATVtce+8uZ
-	 c2QgT7P6OqpKniMYavc11x7iG64Dx7b6hXIEodELVvbQFnQQGFfUoWkvy0mn9R84aQb33
-	 lDvKYEln+TB3FSDbf5mt2zpU1lRL6+Pe0JWrCmfqn+eQXYjpgRNzBazfl/vVfRHN3VV0/
-	 tHNS/8yIyGpGNzFaAwPcb43VZkWz3FoLgqQdvOrgV+iunlHK2QmQnntKUfoi5t4jH32ek
-	 nsDKhe4roKl6UvXyIDZgdoZtev6FP4qY4xQasqK/sgglxDLSgs8NdTT8ieZDWLUSGZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335998;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=tzwdtV93jwZS463rH/Pp8l/3tCdUeYUR6uKCtL1ipsw=;
+	b=rwDPfCbd4WCT1qVxhc/b0+a6Odneb/19YnwDU/rZcRn2ZGyr1mvxeO0V6C41SE6IuiyJ
+	 cCOjz2I8p3H1jZ1nYMhdDOtxEDAt69Mtqe+ReUWsw0lVGj9MmLXTGazzClFH/5o0+21Fu
+	 YqyRmeFeK7HF6u0ljiEsXKCrpBhLwRIwSfUUXUP/S3aDuTdj4angqCnxbg9iNlstyRTsb
+	 8sFkwvtJr+I62fGMe+geUwIUa+Jy27a86+rpdd24QucgH+G643kT83xr/utHz0TPaWyYm
+	 cQeoDbW5DOmoaZZDnBmhmI8yHc/uxecEzo80gixc/Jdt/MqdWNE6KT9KQANiSrzagAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qfS/UZ7i";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="cuI/woNe";
+	arc=none smtp.remote-ip=34.218.115.239
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA529606A322
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 22:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA529606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F807606A322;
+	Thu,  3 Dec 2026 22:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F807606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfS/UZ7i
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so2395275e9.2
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 14:11:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=cuI/woNe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796335860; x=1796940660; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PMREX0Vl3if8rEHO6vxL+kSFa7QGANGy9LfISrRsixQ=;
-        b=qfS/UZ7i9vFODKc3g0jF/ysZ7CyA7LXzI5eb8h+gVtd6TD03nsL94YezcoZYPDQ9zo
-         TWiZgL6LoQYuz6DX0sFPfDMeVDwAIR9XI+QqUef6Va8tx1cIx5SlArAWai/pEV4GH2ql
-         e1Oi0pRqEjq8k2mB4qZx6Cjj00YyPdQ/r9yqa4325/9t1hG7mhz6La+cfzf6TE2r4Kgv
-         ss9QZGNtOgkPtk2plslO2BNLnOtNYvM9aengne7tZTgUg7peebC1pno2si4livPnnI34
-         +ZVhaMVqMRboTcvl10MX7dA6Sq1fV8I6qe2eaB9asVBrRZVhC5MhBmBIfAKTbOJYAM0b
-         BQcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796335860; x=1796940660;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PMREX0Vl3if8rEHO6vxL+kSFa7QGANGy9LfISrRsixQ=;
-        b=yiqrAea9/aMgWAd7WGvT5ENITLh6+Ic0zb4Xs683yQ8Z4BrjDNm92PNdiEayjascfO
-         ykakveHoWCcjbWLMkbx/5B4ay9t/pNYbOh6UpBi2IdbpRR3lMSlzACRLmECIZPKRQEM1
-         66ghE0cjat33TlnlRKAjZo7W6aWZKhkOAHhQHyEczSutWSNWfNmtjKabeZUP3RWBEDXK
-         rwew+6ZCNt0Iogcqa6N6K2KjuZp2152uU9AyzyBUS1xk6yfSvcEDYHm3Owypb2VyMgFU
-         IRad2XSHMBxUuOK0YbAWNXXRTzecY5k4DrK0qi+lYaHoD8y+tVZ/mupBUAfWsYpEdPJ2
-         /oHw==
-X-Forwarded-Encrypted: i=1; AL+hErHsuHN0g1VYtgl5DsJtfDCVJVzKPe92fmeoqelHXtAHhM5UWRMkomC9G7p2B2SfhIAPRt2Cf/lCEhI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9eLLgn2gEjoWJbj7gUvkinhWhddaZE5ELw8DkbJj04Mjp3EGA/
-	ehOpR+NWBqiHKajE5Dkz4RUGk4nMU5TlNpWDMmSBUIhedpDSxrewKPvg
-X-Gm-Gg: AZFdTZdnu3F9JB3FsR8xI0VSWUyBVdrBliOPfAPsZHqQx/sGTj72ZWD3Q3bYjGrLW5d
-	kge7/utIPsmhfOKQdK/dq+WDdnnlKvsHTTbnMNMJZ0DxKLRx17y5oNPu9GsV7KGDx5aUImx4LrX
-	gAcnt0QX+Vwb2CN8B7aB5yb6cXljQjQ+VDi1HWphEYpzoiH9/9ETDDaisjeI4WCZ8ApH+z9f+UJ
-	LWqIU7NfratlanlgNcIZmUaQxBZZGfRV0qr/3RmYMYcIpvQEQArH5sW9X02B4YlVA7LrM8acWun
-	LUaf/0sDivl9fucEiuAttI0G+y/bbQ19X0qPGKuYywW8qqkxbdWQZsMUn/Vekkui5UXIoQR4J6b
-	RLrJ8jJMWvo0pnUoKI+bSS9KuLyACfxqEb97ZYRSLA7QDBZaXaZNY0uNvmb/qu45U2NKcGFSu0+
-	sJVc50J60PZwbXVt0IyLGjdhQHYQ2Yoo6u0MAKLGJwonl6AYP8pIv0quBuBnl9Or8nYf1X+GD4q
-	yAm65cgQ+cFCA6glliPS88BAUCEou+HX8BznvgQaRyhwVXGJCWYA7PN/LARQUpkw6Zt+Xy8l5RS
-	1MIend7ZLZIP/gvdnd82m8lFmg==
-X-Received: by 2002:a05:600c:848a:b0:4bb:60ba:49e0 with SMTP id 5b1f17b1804b1-4bbeb8ec624mr217625e9.26.1796335860344;
-        Thu, 03 Dec 2026 14:11:00 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6c3452sm704505e9.3.2026.12.03.14.10.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 14:10:59 -0800 (PST)
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1796335998; x=1827871998;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=tzwdtV93jwZS463rH/Pp8l/3tCdUeYUR6uKCtL1ipsw=;
+  b=cuI/woNej1CWxAOywXIrBkXBOdb4lFc5TcMO2i3RcQ3gQrYDMNyD8cQL
+   vShivbPO4vKHfyEp+WJBsx5zafV4tVez4SyPXql7++EvqXoPX26WT11OA
+   5gK/Y5sxBrtsPxlsuj02JT3vyMhEQaNwfevhrQ7SLrswHdEf5CGvvkOAA
+   59v2Jg13f9RvmH/gHkNt6ukZZfQ20BTJF9khG9/3KojA32I72Vhba9LOf
+   nHwYOb3RVo7uthEqhxH6mekOiCAq5FacZCkOralcKBDYgUfBIT+lBKY/b
+   Fg4yVOlxSrpdnQ3py2cgQdKMW+iZee38ndD8yYLGJsiwWqeOHqAU64b0M
+   A==;
+X-CSE-ConnectionGUID: r03qW3t5Q+Knn6PPD1noKQ==
+X-CSE-MsgGUID: 1SS3y3DxRF6BoSNvAkk8VA==
+X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
+   d="scan'208";a="35680336"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:13:15 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:18837]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id df297cc0-cf33-496a-b0b2-070ec66cac54; Thu, 3 Dec 2026 22:13:15 +0000 (UTC)
+X-Farcaster-Flow-ID: df297cc0-cf33-496a-b0b2-070ec66cac54
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:13:15 +0000
+Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 22:13:12 +0000
+From: Ahmed Abdelraoof <araoof@amazon.de>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
+ Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ahmed Abdelraoof
+	<araoof@amazon.com>
+Subject: [PATCH 0/4] sched/core: Core scheduling beyond SMT siblings
+Date: Thu, 3 Dec 2026 22:13:03 +0000
+Message-ID: <20261203221307.86078-1-araoof@amazon.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,330 +87,37 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=37a1d43f6af88c190cf7299d4d6f631aff905d04f94c555e1c48cb0c041f;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 23:10:58 +0100
-Message-Id: <DNBFX0TWI3EJ.11K0JQ9YMMN1T@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 6/7] ntfs: support the fileattr API masks in
- ntfs_fileattr_get/set()
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-7-koray.fra@gmail.com>
- <CAOQ4uxj-fy+Js_03YGQdpgb=nje6K583wZC_wRgrEbwShPqEAA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxj-fy+Js_03YGQdpgb=nje6K583wZC_wRgrEbwShPqEAA@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
---37a1d43f6af88c190cf7299d4d6f631aff905d04f94c555e1c48cb0c041f
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: Ahmed Abdelraoof <araoof@amazon.com>
 
-On Thu Dec 3, 2026 at 5:55 PM CET, Amir Goldstein wrote:
-> On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> Add support for the new fileattr API with masks in ntfs_fileattr_get()
->> and ntfs_fileattr_set().
->>
->> To check for unsupported xflags, add fileattr_has_invalid_fsx_masks()
->> helper and use it in place of the previous checks in ntfs_fileattr_set()=
-.
->>
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/ntfs/file.c           | 72 +++++++++++++++++++++++-----------------
->>  include/linux/fileattr.h | 31 +++++++++++++++++
->>  2 files changed, 72 insertions(+), 31 deletions(-)
->>
->> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
->> index ca088e7d636b..44c025c7280a 100644
->> --- a/fs/ntfs/file.c
->> +++ b/fs/ntfs/file.c
->> @@ -150,6 +150,11 @@ int ntfs_file_release(struct inode *vi, struct file=
- *filp)
->>         return 0;
->>  }
->>
->> +#define NTFS_RO_XFLAGS (FS_XFLAG_COMPR | FS_XFLAG_ENCRYPT | \
->> +                       FS_XFLAG_CASEFOLD)
->> +#define NTFS_RW_XFLAGS (FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->> +                       FS_XFLAG_NOATIME | FS_XFLAG_NODUMP)
->
-> I think you may have misunderstood or missed my comments about introducin=
-g those
-> in the prep patch, or maybe I missed your answer, so I will repeat it her=
-e.
-> Include the above and below in the prep patch...
+Core scheduling isolates tasks that distrust each other by never
+running them simultaneously on CPUs that share microarchitectural
+state. Today the isolation unit is hard-wired to the SMT sibling set.
 
-Ah, yeah, completely forgot about that.
+New processors can share an L2 cache between pair of cores while
+providing no SMT at all. There, the SMT sibling set reduces to a
+single CPU, so core scheduling has nothing to isolate, while the
+shared L2 exposes the same class of side channel one level up.
 
-> #define NTFS_XFLAGS (NTFS_RO_XFLAGS | NTFS_RW_XFLAGS)
->
->> +
->>  /*
->>   * ntfs_fileattr_get - inode_operations::fileattr_get
->>   * @dentry: dentry to report the flags of
->> @@ -180,6 +185,9 @@ int ntfs_fileattr_get(struct dentry *dentry, struct =
-file_kattr *fa)
->>                 xflags |=3D FS_XFLAG_CASEFOLD;
->>
->>         fileattr_fill_xflags(fa, xflags);
->> +       fa->fsx_xflags_ro_mask =3D NTFS_RO_XFLAGS;
->> +       fa->fsx_xflags_rw_mask =3D NTFS_RW_XFLAGS;
->> +       fa->has_masks =3D true;
->>         return 0;
->>  }
->>
->> @@ -207,65 +215,67 @@ int ntfs_fileattr_set(const struct mnt_idmap *idma=
-p, struct dentry *dentry,
->>  {
->>         struct inode *vi =3D d_inode(dentry);
->>         struct ntfs_inode *ni =3D NTFS_I(vi);
->> -       u32 allowed =3D FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | FS_XFLAG_=
-NODUMP |
->> -                     FS_XFLAG_NOATIME;
->> -       u32 readonly =3D 0;
->> -       u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
->> -       unsigned int new_fl =3D 0;
->> -       bool forced_immutable;
->> +       u32 linuxflags =3D ni->linuxflags;
->> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
->> +       unsigned int new_fl =3D 0, mask_fl =3D 0;
->> +       unsigned int new_linuxflags =3D 0, mask_linuxflags =3D 0;
->> +       bool forced_immutable =3D false;
->>         int err;
->>
->>         err =3D ntfs_emergency_state(ni->vol);
->>         if (err)
->>                 return err;
->>
->> -       if (fa->fsx_extsize || fa->fsx_cowextsize || fa->fsx_projid)
->> -               return -EOPNOTSUPP;
->> -
->> -       /* chattr passes the unchanged read-only flags back to us too. *=
-/
->> -       if (NInoCompressed(ni) || NInoWofCompressed(ni))
->> -               readonly |=3D FS_XFLAG_COMPR;
->> -       if (NInoEncrypted(ni))
->> -               readonly |=3D FS_XFLAG_ENCRYPT;
->> -       if ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENC=
-RYPT))
->> +       if (fileattr_has_invalid_fsx_masks(fa, NTFS_RW_XFLAGS, NTFS_RO_X=
-FLAGS))
->
-> If has INVAL flag return EOPNOPSUPP? do you read how weird that sounds?
+This series generalizes core scheduling to a configurable isolation
+unit and adds support for cluster unit, which on x86 is the set of CPUs
+sharing an L2. Two side-channel classes motivate this:
 
-Personally I find it fine lmao, but I can see what you mean.
+- Cache-based channels (Prime+Probe and friends): if an attacker and
+  a victim can co-run on cores sharing an L2 between a small number of
+  cores, a reliable cross-core channel exists. Restricting each cluster
+  to same-cookie co-residency removes that concurrent precondition.
+  Attacks that span a context switch remain out of scope, as they are
+  for SMT core scheduling.
 
-> Why not has_unsupported_?
+- Frequency-domain channels: one core's activity modulates the clock
+  the whole cluster observes, leaking information without any cache
+  traffic. This series does not attempt to mitigate that class; it is
+  future work.
 
-I did it with has_unsupported_ originally, but
-fileattr_has_unsupported_fsx_masks() is a bit too long and I'd have had
-to put the ntfs arguments in a new line and I didn't like that for a new
-function introduced by us lol.
-
-        if (fileattr_has_unsupported_fsx_masks(fa, NTFS_RW_XFLAGS | NTFS_RO=
-_XFLAGS)
-
-is more than 80 chars and
-
-        if (fileattr_has_unsupported_fsx_masks(fa,
-                                               NTFS_RW_XFLAGS | NTFS_RO_XFL=
-AGS)
-
-is pretty ugly IMO.
-
-(this could also be done, but eh, still not the best:
-
-        if (fileattr_has_unsupported_fsx_masks(fa,
-                                               NTFS_RW_XFLAGS |
-                                               NTFS_RO_XFLAGS)
-
-)
-
-
-> Also if you use the fileattr_has_unsupported_fsx_flags() (see below)
-> in prep patch,
-> this patch becomes:
->
-> -        if (fileattr_has_unsupported_fsx_flags(fa, NTFS_XFLAGS)
-> +       if (fileattr_has_unsupported_fsx_masks(fa, NTFS_RW_XFLAGS,
-> NTFS_RO_XFLAGS))
->
-> Do you see what I mean?
->
->>                 return -EOPNOTSUPP;
->> -       allowed |=3D readonly;
->>
->> -       /* Case folding is a read-only, mount-wide property. */
->> -       if (!NVolCaseSensitive(ni->vol))
->> -               allowed |=3D FS_XFLAG_CASEFOLD;
->> -       if (fa->fsx_xflags & ~allowed)
->> -               return -EOPNOTSUPP;
->> -
->> -       forced_immutable =3D ntfs_is_forced_immutable(vi);
->> -       if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_immutable)
->> -               return -EPERM;
->> +       if (rw_user_mask & FS_XFLAG_IMMUTABLE) {
->> +               forced_immutable =3D ntfs_is_forced_immutable(vi);
->> +               if (!(fa->fsx_xflags & FS_XFLAG_IMMUTABLE) && forced_imm=
-utable)
->> +                       return -EPERM;
->>
->> +               mask_fl |=3D S_IMMUTABLE;
->> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
->> +       }
->>         if (fa->fsx_xflags & FS_XFLAG_IMMUTABLE) {
->>                 new_fl |=3D S_IMMUTABLE;
->>                 /* Do not persist an immutable bit derived from the moun=
-t. */
->>                 if (!forced_immutable ||
->>                     (ni->linuxflags & NTFS_LINUXFLAGS_IMMUTABLE))
->> -                       linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
->> +                       new_linuxflags |=3D NTFS_LINUXFLAGS_IMMUTABLE;
->> +       }
->> +
->> +       if (rw_user_mask & FS_XFLAG_APPEND) {
->> +               mask_fl |=3D S_APPEND;
->> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
->>         }
->>         if (fa->fsx_xflags & FS_XFLAG_APPEND) {
->>                 new_fl |=3D S_APPEND;
->> -               linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
->> +               new_linuxflags |=3D NTFS_LINUXFLAGS_APPEND;
->>         }
->> +
->> +       if (rw_user_mask & FS_XFLAG_NODUMP)
->> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
->>         if (fa->fsx_xflags & FS_XFLAG_NODUMP)
->> -               linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
->> +               new_linuxflags |=3D NTFS_LINUXFLAGS_NODUMP;
->> +
->> +       if (rw_user_mask & FS_XFLAG_NOATIME) {
->> +               mask_fl |=3D S_NOATIME;
->> +               mask_linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
->> +       }
->>         if (fa->fsx_xflags & FS_XFLAG_NOATIME) {
->>                 new_fl |=3D S_NOATIME;
->> -               linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
->> +               new_linuxflags |=3D NTFS_LINUXFLAGS_NOATIME;
->>         }
->>
->>         mutex_lock(&ni->mrec_lock);
->> -       err =3D ntfs_ea_set_linuxflags(vi, linuxflags);
->> +       new_linuxflags |=3D linuxflags & ~mask_linuxflags;
->> +       err =3D ntfs_ea_set_linuxflags(vi, new_linuxflags);
->>         mutex_unlock(&ni->mrec_lock);
->>         if (err)
->>                 return err;
->>
->> -       inode_set_flags(vi, new_fl, S_IMMUTABLE | S_APPEND | S_NOATIME);
->> +       inode_set_flags(vi, new_fl, mask_fl);
->>         inode_set_ctime_current(vi);
->>         mark_inode_dirty(vi);
->>         return 0;
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index 898511c04f3f..2f9b9fed1600 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -95,6 +95,37 @@ int copy_fsxattr_to_user(const struct file_kattr *fa,=
- struct fsxattr __user *ufa
->>  void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
->>  void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
->>
->
-> This would be the helper introduced in prep patch:
-> (document that it is used from set methods of fs that support setting
-> fsx flags but do not support masks)
->
-> static inline bool fileattr_has_unsupported_fsx_flags(const struct
-> file_kattr *fa,
->                                                       u32 supported)
-> {
->         if (fa->fsx_xflags & ~supported)
->                 return true;
->         if (fa->fsx_extsize &&
->             !(supported & (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT)))
->                 return true;
->         if (fa->fsx_projid && !(supported & FS_XFLAG_PROJID))
->                 return true;
->         if (fa->fsx_cowextsize && !(supported & FS_XFLAG_COWEXTSIZE))
->                 return true;
->         return false;
-> }
->
->> +static inline bool fileattr_has_invalid_fsx_masks(const struct file_kat=
-tr *fa,
->> +                                                 const u32 allowed_rw,
->> +                                                 const u32 allowed_ro)
->
-> This should be fileattr_has_unsupported_fsx_masks()
-> and document it would typically be used as a gate in
-> filesystem set methods which support the masks in set.
->
->> +{
->> +       const u32 allowed_all =3D allowed_rw | allowed_ro;
->> +
->> +       if (WARN_ON_ONCE(!fa->fsx_valid || !fa->has_masks))
->> +               return true;
->> +
->> +       if (WARN_ON_ONCE((fa->fsx_xflags & allowed_rw) & ~fa->fsx_xflags=
-_rw_mask))
->> +               return true;
->> +
->> +       if (fa->fsx_xflags_rw_mask & ~allowed_rw)
->> +               return true;
->> +
->
->         return fileattr_has_unsupported_fsx_flags(fa, allowed_rw | allowe=
-d_ro);
-
-Oh, right, I didn't think of having both helpers, that is indeed
-cleaner.
-
-> }
->
-> Do you see what I mean?
-
-Yes (comment on Patch 5 for the reason).
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
-
-
---37a1d43f6af88c190cf7299d4d6f631aff905d04f94c555e1c48cb0c041f
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxHo8gAKCRDmj22qf5IG
-XIyrAPwK8lMorb9OLY9ANhsaBxkQdL73hlYnozqQOF2jem6IjgD9E8LtBMkfqB+I
-q0RfPnRFzaqmNYvMSi4Y6Ez4zOemsQ0=
-=Q5sH
------END PGP SIGNATURE-----
-
---37a1d43f6af88c190cf7299d4d6f631aff905d04f94c555e1c48cb0c041f--
+base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
