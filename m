@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321800;
-	b=2vLpYUI+49nQMXJUcEeezcCR2kV2epqNY8xRQ4YIO2gqjkrHGDy7EdmJoQSmbwnJKbV6
-	 cczNVfyYDoCRoKHJ8IMZIBqw4yFtMHG9Vro/tKL5+dpcRszu2N9ddDapb5gqUZf94llRS
-	 RiBa80C+jIvFL26PMIJo+HWy9mQf2d9uQQ26LFLr0hK8QyVrh6dCd61Ycb8dWqHOwJ8Zm
-	 NGEAW9dF/9ikTXY1Uvl6zbzUXEbAR0Ma6oUfxHjk1NHrvPhWNoRX6aig3/+hrlCMbKzc1
-	 XGpP67lnmcRg7MHa1Zi9d27+lmADq/tBN4Mkcc7sCGWzQlbY43xsRV3JEfLOm58qZ7Q==
+	t=1796321924;
+	b=oSsijpu1MFDmX8PGKFWQ8c6puhOWqChfz5bzO5SVl8nv8LmuSHSlVGj6D9Tj5mx/aa/Q
+	 nbmB1zG+6RDw1bhDA4S/1ec/zd512qf7jDqqYQmm1trwt9szZEXAaZkzsh92uKxuCxtnq
+	 HqTE7m2WRXs1kI+q6IFuEkl9JR3b0sKOkZnkwcXEBSY1wXJSaRUBDaHUQ8DPEZpTfOfeh
+	 vOuxG5tcfHoVcidGpAVx6jJf17ODBFnElGafN35XeosAIA/jN+Mo6ca6qSnEzaoJLJ2Fc
+	 KUNq2Z6LMhCqBIwQK/U8ncSbmQE73OOhVQAZWEi/WA+lfZh5TUqoM8htpLxOZ20vaIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321800;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=fV+XVoirL07+M3xnmBiJNNvUzx+SEVFtylwPmHhPOcA=;
-	b=q5Ovt5moGAEA+ICT7MiPgpDjdp4zXCRewAxAC5eRoV9wK7H4fBax1LRWQvqa1IZcvQzH
-	 1VT05JJW0dRY7z9ewipEbuP8r6w6naQNeToPI32IFojQKlJ1E87MMKrBvF7ZmPIBavgTy
-	 xm82HWp73dN/z2zADp+6vUkP29kCgAh/QItpIxc1WGK27+HB+uDRB78tML9f2U+idVjaC
-	 EDFBShMf6yxbC3iOiC8BIAjvuEJ9wNUfq5CSjvh19S5+jIdF2+wsePPfjI2y73oJz10N6
-	 IU4936pZFyRTuROR3sBqHolLgFS+ybQCjevz7/DjQCK9a6rKeSW2fHS7YGwwR0U2I8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321924;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8tvxeo7ih1ienpmgaeWh/WH1I2IIyvEQRFwy8PVKbfk=;
+	b=f0wAU9J3NT/Kdy7s/ruf7EsXSvUrYhFvnPenKudeCDaOjsHdiGLqchuf33FY/dedzqE2
+	 LzakSP+kLMkhlGUc3EO3kOGoFNjAi6oG3VcRpRkdhmiGAha7jdeVYI0IaksERnKing6dg
+	 ADipMWaBGXOVbIeSL312MNTYmS4r32YXB4Ntqeh/hD64j4OIW6XcrKHsEikG/eHJyNZFF
+	 8BQHlFd5jVUh3EcDaSb+s6OPI4oBSxaev5Cl7Z7V6S6zo0Bfc4DMU83BTDdF19F1x4gT2
+	 LOoYopdyGvQwvJCU62tstqlWaze9Yyoxk6Z0SLkIvsVavCSRig7laT3APaCjr95DjGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bezArgNO;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X2RB9C51;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A66606A32F
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 18:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A66606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843EA606A322;
+	Thu,  3 Dec 2026 18:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bezArgNO
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id YpCGxh20dVK9UZBMFxPuKG; Thu, 03 Dec 2026 18:16:39 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZBMExUmb5dTimZBMEx0YtL; Thu, 03 Dec 2026 18:16:39 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b11b207
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=BxgfbMJPAAAA:8 a=XwKJzJyuix3x-qzYtNoA:9 a=CjuIK1q_8ugA:10
- a=-j4ASRGczZqhCHD74e4j:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fV+XVoirL07+M3xnmBiJNNvUzx+SEVFtylwPmHhPOcA=; b=bezArgNOPQ2Hy1RAwMePDjbS4w
-	vHnnLzijmqzcp9fiQcQvJqj0qHpdGLY5MwxudzNP580Qm+dmu1xULg3M2/QMXgq/KLOwKRWq3roio
-	fN5lQXzJQg4fvmi+tfnEl/JlgVHH0ILn0KmgAOBKaKv2MGYOyJSHiiOeTLbTcR6NwwUtjXTYh98do
-	ayby18ShnVsgeWrdmUwZaYwoYqOk/u7HmtvbE33/Jqz5/TDax+AFE10dpvLq0WZBFy63rCQJwlZXh
-	H0eGro1Uzk5JNEdQP/BBpsE62cPIgnsMBPLGXKuyDFJd+Vx9eRX4KfYQaP+y/vaMclWhHePvfoxuu
-	cFhqHHtg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:32794 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZBME-00000000B9s-17qy;
-	Thu, 03 Dec 2026 23:46:38 +0530
-Date: Thu, 3 Dec 2026 10:16:37 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: hsyemail2@gmail.com
-Cc: Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Subject: Re: [PATCH v1 0/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
-Message-ID: <52b39a88-3172-4c32-9f18-c8950faef801@roeck-us.net>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X2RB9C51
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CAA1F000C1;
+	Thu,  3 Dec 2026 18:18:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796321924;
+	bh=8tvxeo7ih1ienpmgaeWh/WH1I2IIyvEQRFwy8PVKbfk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=X2RB9C51nMl3q7+0Jn5WdwmvU+cfM3ue7Ra6HqfDPeXYUnezQS28DVFNiWcNcVeex
+	 PVMHysoVqMnYjADvhAhMXl8oApZw218jrNGV3eLrOP42yyDHoBPDoMD9npL7WCwRe1
+	 sb/DkRhe1stkzn4pYudIJ0XQDTmQeBL0fIMNoGyw=
+Date: Thu, 3 Dec 2026 10:18:42 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: kasong@tencent.com
+Cc: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>,
+ linux-mm@kvack.org, Johannes Weiner <hannes@cmpxchg.org>, Muchun Song
+ <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He
+ <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, David
+ Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham
+ <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
+ <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
+ <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
+ <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
+ <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
+ <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, Xiang Liu
+ <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, Zhao
+ Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>,
+ Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>,
+ Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi
+ Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
+ <ridong.chen@linux.dev>
+Subject: Re: [PATCH v8 00/19] mm/mglru: frequency guided promotion
+ (MGLRU-FG) and flag cleanup
+Message-Id: <20261203101842.7f85da8e6bc5deaf7bedb59c@linux-foundation.org>
+In-Reply-To: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,56 +83,115 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203084635.5694-1-syhuang3@nuvoton.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZBME-00000000B9s-17qy
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:32794
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKlQkqFDVJpiVrlw+r8hn4lYVbmh0ZLcZrUtso3oEwEN9mKxYXosJCfrkJ2TydOLZ7L4r+vk5Ri8WjuFaGEOPvME0LcNys8JNpEIJpRVmJAffFQozjQ5
- cQMsBLZkMTOmhfnmGixcZjHRNygdYFaYh2yv452BHAImut7IYDb15/HVohs972lnsOah48w59s0ZOaiuMMl3upItwE+kEqjg0MNJopE5+m69mY1YUjvG60zI
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Fri, 04 Dec 2026 01:02:31 +0800 Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org> wrote:
 
-On Thu, Dec 03, 2026 at 04:46:33PM +0800, hsyemail2@gmail.com wrote:
-> From: Sheng-Yuan Huang <syhuang3@nuvoton.com>
-> 
-> Add support for the Nuvoton NCT7719W, a temperature sensor with one
-> local and two remote channels.
-> 
-> The first patch updates the Device Tree binding. The second adds
-> driver support and updates the hwmon documentation.
-> 
-> Sheng-Yuan Huang (2):
->   dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
->   hwmon: (tmp401) Add support for Nuvoton NCT7719W
-> 
->  .../devicetree/bindings/hwmon/ti,tmp401.yaml  |  27 ++-
->  Documentation/hwmon/tmp401.rst                |  14 ++
->  drivers/hwmon/tmp401.c                        | 213 ++++++++++++++++--
->  3 files changed, 227 insertions(+), 27 deletions(-)
-> 
+> This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> this year [1], based on current mm-new. Depending on the workload, it
+> improves the performance or reduces IO by roughly 10% to over 50%,
+> fixes multiple long-standing issues with MGLRU metrics, and drops one
+> page flag.
 
-These changes look quite invasive. I'll need to determine if it even makes sense
-to add support for this chip to the tmp401 driver, if it would be better to add
-it to another driver, or if it should be a separate driver. Would it be possible
-to send me a datasheet ?
+Thanks, I've updated mm-unstable.
 
-Thanks,
-Guenter
+> Changes in v8:
+> - I ran a few end to end test, no observable difference from v7 as
+>   the code is basically identical, but micro benchmarks seems very
+>   slightly better.
+> - Fix Zhengzhuo's tags, collect new tags,
+> - Foldin a micro-optimization from Andrew:
+>   https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
+> - Fix a racy usage of folio_set_workingset in MADV_COLD path, due to a
+>   rebase mistake in v7.
+> - Fix a potential RCU lock warning during intermeidate commits, do not call
+>   folio_lruvec without holding RCU lock first. Final code is identical.
+>   And slighty change the patch order, helpers come first, then MGLRU changes.
+> - Link to v7: https://patch.msgid.link/20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com
+
+Here's how v8 altered mm.git:
+
+
+ include/linux/mm_inline.h |   22 ++++++++--------------
+ mm/madvise.c              |    2 +-
+ mm/vmscan.c               |    2 +-
+ 3 files changed, 10 insertions(+), 16 deletions(-)
+
+--- a/include/linux/mm_inline.h~b
++++ a/include/linux/mm_inline.h
+@@ -464,8 +464,7 @@ static inline bool lru_gen_del_folio(str
+ 	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
+ 	int delta = folio_nr_pages(folio);
+-	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
+-	unsigned long max_seq = READ_ONCE(lruvec->lrugen.max_seq);
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 
+ 	if (lru_get_gen_flags(flags) < 0)
+ 		return false;
+@@ -482,7 +481,7 @@ static inline bool lru_gen_del_folio(str
+ 		gen = lru_get_gen_flags(flags);
+ 		refs = lru_get_refs_flags(flags);
+ 		new_flags = flags & ~LRU_GEN_MASK;
+-		if (!reclaiming && ((max_seq - gen) % MAX_NR_GENS) < MIN_NR_GENS)
++		if (!reclaiming && ((lruvec->lrugen.max_seq - gen) % MAX_NR_GENS) < MIN_NR_GENS)
+ 			new_flags |= BIT(PG_active);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
+ 
+@@ -535,24 +534,19 @@ static inline bool lru_gen_del_folio(str
+  * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
+  * everywhere else.
+  */
+-static __always_inline void folio_inc_lru_refs_fast(struct folio *folio)
++static inline void folio_inc_lru_refs_fast(struct folio *folio)
+ {
+ 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+-	unsigned int refs;
+-	bool has_gen;
+ 
+ 	BUILD_BUG_ON(LRU_REFS_REFERENCED >= LRU_REFS_ACTIVATED);
+ 	do {
+-		has_gen = lru_get_gen_flags(old_flags) >= 0;
+-		refs = lru_get_refs_flags(old_flags);
+-		if (has_gen || lru_gen_enabled()) {
+-			if (refs)
+-				break;
+-		} else if (refs & LRU_REFS_REFERENCED) {
++		if (old_flags & BIT(PG_referenced))
+ 			break;
++		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
++			if (old_flags & LRU_REFS_FLAGS)
++				break;
+ 		}
+-		new_flags = old_flags;
+-		lru_set_refs_flags(&new_flags, refs | LRU_REFS_REFERENCED);
++		new_flags = old_flags | BIT(PG_referenced);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ }
+ 
+--- a/mm/madvise.c~b
++++ a/mm/madvise.c
+@@ -380,7 +380,7 @@ static void madvise_cold_prep_folio(stru
+ 	if (!lru_gen_enabled()) {
+ 		folio_clear_lru_refs(folio);
+ 		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++			__folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
+ 	} else {
+ 		folio_test_clear_young(folio);
+ 	}
+--- a/mm/vmscan.c~b
++++ a/mm/vmscan.c
+@@ -1004,7 +1004,7 @@ bool folio_reset_lru_refs(struct folio *
+ 		reset = (gen != lru_gen_from_seq(seq));
+ 		if (lru_refs_is_active(refs)) {
+ 			enum zone_type zone = folio_zonenum(folio);
+-			enum lru_list lru = type * LRU_FILE;
++			enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 
+ 			__update_lru_size_lockless(lruvec, lru + LRU_ACTIVE,
+ 						   zone, -nr_pages);
+_
+
