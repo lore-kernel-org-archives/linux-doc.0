@@ -1,43 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276993;
-	b=tHi5rbxVtkjV1jT4sq8E3ZWOyEaLUacQQEfYA/1/nWhswEisXIDM+yAMX1zOuWosH/Rf
-	 cdSu9xRFI1tDqH+7ILpxf7BSWma24SWjBTiHnqwwVnY4qTkBLAEqEm7fCqQLQLmdicLyC
-	 BbPbTMx6iYIBndXl8edAoKHrKwwe4u/8O2haIopI0l+il5K3oU0Mwl7c49EJ6q8qQLhbO
-	 IQux/p7rFkKYI9xS4R58lAUGpDvQIC7uoexhSTzPKnXmFl2MjmZaG9/BebwKRnb4HVHzc
-	 rtap6sV2Us3RP4F4wiAlzwb/NxgIITNJMi0POnrMfGaYEmAT0eSugKrmpyNeqY6vF5w==
+	t=1796279672;
+	b=JbrWqAyxqbfD53U7mw8MtJns85rAcxGaeLJoCLfVgOln9BBaQmuTd0SlXV4Eb7jmrAvO
+	 HFsJ4+lIbl5V5yn+DOrPuca+KXcIeQdVyL7z7z4y7Tvd5xf7b8n0LlSkVBudVhwzQMs7r
+	 e1Mx/M+1MrjVMihlQyYnzwL+twVj9qQX9J+C4ulLsXvGM67UCIBMqiT0MNjfkpoRIJMs9
+	 ZqjWCt2Frggq+qLw7r5sr5xuvw3L7f0PSofnqbJ5+poBG2xzNSPs7+oVfiTtYleUWtw5h
+	 r4dJ8C3Jf1BWXOjf50nGRRaOTRXzjK00CXi8BU3WvcsVMOzs9dgmb8DsJINfArOUKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276993;
-	h=Received:From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=2QyVOONVdFm6hJUucAIFhcQkce6+7k1fR11ZmzNZkOY=;
-	b=0pgB0EfCDRoI70PqRIENAh0OlIhcnMQUa55IdMp/RFFyJfLuFCucF0myenYUVepnUBgp
-	 pPN91jDjvJj8OVZdrl1xSZz+NoOf/vdFFzr9S+QlGfWYd/+dzEcCyRyPAI/u5Yue1J6bA
-	 jHOsn+U4pyPQsKNOr9wuJsdruOIuNVaMzAPcD5dVwAHeFyRbk8lPNfjvnPEmXBqeTntnk
-	 JHFQeTkgyTtjOm4GBL5SBm6QfGCZzaayU2hF56+XZ4qkSOJRjZjNaH/l0EPxuZ7mpeN/N
-	 IBVtUAdfkORbZAI+RgRSYuykdgXrsRDKFhvD822HSJN6BhfjefI1dA/GFKr15xNOuyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279672;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zA/vJrhbkoJKVWobgkcpvdnUDA8PWdzKkl4/IV6SW0U=;
+	b=oQvjt6UEMZEbGE0Y7vE6woOWV9n16Rtw9YmgojSFDi+L4GAdJ8dbC/3/lkpHtMsFyTWW
+	 br1oJtIkcoenLedc19aC1L5rGOsBdzLsnQ2P7wqXLP/b2piaovKxd4BXxkFOIhx1WKRfx
+	 3AJc8yF9p1aoIyiqUb4yRG9HKv3ny1ZJbVju/FkApKce4+REEkFvzLVjrXYoDpn0gZy6K
+	 EcIeiSfOG0r1HaNEjVTkClsJj1c8N7IdjZu1Kt6qzuJ7+C7xRzmYbw5+eBm7tOWob+87u
+	 nbuw1/wlQQP+EY9kQCjFKoSYSQHJLygRQwVrHYkSiSclAeZcJQBhDnIkS9Y4zLEWRhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NWPWtbDi;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FF9606A322;
-	Thu,  3 Dec 2026 05:49:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E9B1F00893;
-	Thu,  3 Dec 2026 05:49:52 +0000 (UTC)
-From: Leon Romanovsky <leonro@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
-References: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
-Subject: Re: [PATCH rdma-next v2 0/5] RDMA: Document maintainer workflow
- and bug-fix policies
-Message-Id: <179627698889.830111.17392928277201789567.b4-ty@b4>
-Date: Thu, 03 Dec 2026 07:49:48 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E918606A330;
+	Thu,  3 Dec 2026 06:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E918606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=NWPWtbDi
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8605440E02A9;
+	Thu,  3 Dec 2026 06:34:28 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id oV9ulQ9Hl82N; Thu,  3 Dec 2026 06:34:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796279665; bh=zA/vJrhbkoJKVWobgkcpvdnUDA8PWdzKkl4/IV6SW0U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NWPWtbDiJJtMSvN9Q2K4dDuctR9+XET8XYhHu3ey9b16vjejd9b8tOlt3NYFGEqZP
+	 St5YnAWP2QcQ620t93DUA9EUjrKUjAdAj07zI3GFOGJC+0MQdSdW47reN2AxdTXYBu
+	 nC6wVzbJWSjkOtt6Y768+IcyvxL9Onfl/V7agUXzjiKsHs6iubcx62SiHFyt0OimLN
+	 JDCH9NFJxoV1UlOXDWR1RP3M931EXzDSZfpqejuY2+hgT0XPoIreGCDGb7POUqepGA
+	 iSQrj2/OO3COSTRDpyinLDQ2IsEK1Yrnq+ZYQ+0rv08wYPBqcpp0h4MB78bfQzWnXT
+	 w3d8VmS/EGfTVqnGFZeoPmyBR+ZHTm/e6yCjPmwHaqSVcuM7kR5nvbv8vTrjZ94+X0
+	 GgMtj7cPylw7eRvDJVfj6gkuA8alS3Njjw/lFqR4XREydVhooCBz1vrBv0864hrWSC
+	 NzjU4zaoLtT+LA08OeKbT7jLI2vLEPfZYGoCMo0UMmmRe7tycRZlw7f7MWmjGe1p94
+	 99D834cJNBTz3+64ltSeY3yOMfEQzw4AnQgp8GOhFVAxiXavXgABm1x+HgjZ/D76SI
+	 HCEV/WtNtoZmxvb/dNX4NlGDEwJ7aQ853JoSpKHqUjgngFgxRPn28B+9vKDPrQtNdi
+	 ax5gCpQxqW/FEUNKwch1SyGg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 3988840E00C2;
+	Thu,  3 Dec 2026 06:33:48 +0000 (UTC)
+Date: Wed, 2 Dec 2026 22:33:45 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: shijujose2008@gmail.com
+Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
+	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
+	Yazen.Ghannam@amd.com, mchehab@kernel.org,
+	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
+	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
+	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
+	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
+	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
+	gthelen@google.com, wschwartz@amperecomputing.com,
+	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
+	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
+	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
+	wanghuiqiang@huawei.com
+Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
+Message-ID: <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+References: <20260726212812.89266-1-shijujose2008@gmail.com>
+ <20260726212812.89266-3-shijujose2008@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -47,36 +93,77 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20260726212812.89266-3-shijujose2008@gmail.com>
 
+On Sun, Jul 26, 2026 at 10:28:12PM +0100, shijujose2008@gmail.com wrote:
+> +static int ras2_scrub_monitor_thread(void *p)
+> +{
+> +	struct ras2_mem_ctx *ras2_ctx = (struct ras2_mem_ctx *)p;
+> +	bool running;
+> +	int ret;
+> +
+> +	while (!kthread_should_stop()) {
+> +		mutex_lock(ras2_ctx->pcc_lock);
+> +		if (!ras2_ctx->reenable_bg_scrub)
+> +			goto exit;
+> +
+> +		/*
+> +		 * If ras2_get_demand_scrub_running() fails here, re-enabling background
+> +		 * scrubbing immediately may not be possible or correct. In that case,
+> +		 * the admin or firmware may need to re-enable background scrubbing
+> +		 * after demand scrubbing has finished.
+> +		 */
+> +		ret = ras2_get_demand_scrub_running(ras2_ctx, &running);
+> +		if (ret)
+> +			goto exit;
+> +
+> +		if (!running) {
+> +			ret = __ras2_hw_scrub_set_enabled_bg(ras2_ctx->dev, ras2_ctx, true);
+> +			if (ret)
+> +				dev_err(ras2_ctx->dev,
+> +					"Failed to enable background scrub ret=%d\n", ret);
+> +
+> +			goto exit;
+> +		}
+> +
+> +		mutex_unlock(ras2_ctx->pcc_lock);
+> +		msleep(1000);
+> +	}
+> +
+> +	mutex_lock(ras2_ctx->pcc_lock);
+> +exit:
+> +	if (ras2_ctx->driver_active)
+> +		ras2_ctx->thread = NULL;
+> +	mutex_unlock(ras2_ctx->pcc_lock);
+> +
+> +	return 0;
+> +}
 
-On Tue, 01 Dec 2026 20:36:55 +0200, Leon Romanovsky wrote:
-> RDMA contributors need a single reference for the branch workflow and
-> subsystem policies on stable fixes and software RDMA devices.
-> 
-> Add a maintainer profile describing the development branches, stable
-> fix requirements, and SIW and RXE reporting policy. Document the -rc4
-> cutoff for current-release fixes and require Fixes tags on every bug fix.
-> Require full kernel panic output in commit messages that claim a panic.
-> 
-> [...]
+Uuff, is that part of the functionality which is supposed to reenable
+background scrubbing once demand scrubbing is finished?
 
-Applied, thanks!
+And it needs to be a kthread because you cannot know when on demand scrubbing
+will be over?
 
-[1/5] RDMA: Add a maintainer profile and document branch workflow
-      https://git.kernel.org/rdma/rdma/c/f05ad59fd619cb
-[2/5] RDMA: Document requirements for stable fixes
-      https://git.kernel.org/rdma/rdma/c/0a46d7bd7f980b
-[3/5] RDMA: Document SIW and RXE reporting policy
-      https://git.kernel.org/rdma/rdma/c/d82e859e03efb3
-[4/5] RDMA: Document release-cycle rules for bug fixes
-      https://git.kernel.org/rdma/rdma/c/3f4b1b6b441b5c
-[5/5] RDMA: Require full panic output in bug-fix commit messages
-      https://git.kernel.org/rdma/rdma/c/17afb11d810525
+And that "logic" around kthread_run() is an unreadable mess for which good
+reason?
 
-Best regards,
+What are we trying to achieve here with those gymnastics?
+
+Why is it so important to restart background scrub when demand scrub is over?
+
+If the reason is a good one, why don't you have a simple thread which checks
+whether demand scrubbing is on and then doesn't do anything. If demand
+scrubbign is off, it would start background scrubbing again.
+
+What is that unnecessarily complicated synchronization even needed for here?
+
+Thx.
+
 -- 
-Leon Romanovsky <leonro@nvidia.com>
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
