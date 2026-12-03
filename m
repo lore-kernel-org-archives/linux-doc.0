@@ -1,114 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265679;
-	b=vVqPTgSuUgeTjvtLbFhSBFc7gRjLe/RoIGzyYVWao7hQsqcUbbP/A0wNfwLr0PBW1JHk
-	 pvb5rCt8ZpujpsAClsaZGNfh0U+IIurNcalpvSACB9DA1Q0W+dmGS/nQ6p/uEhn2i/Sel
-	 HfhNUS6mCzCZabr0wzO/uB0sccv00MQ+Ug1TjncoLfZznw+7ezXFIyp35oKk9aFLJVS4o
-	 phxozs9I8ysiL1pvjpBMwfjPEQq05abumZg+3T7C58Po7OPorfqY8M3QUNttbb8b5T3i8
-	 kJaip0zNPcfQANgnfDCdWya88ncCHBFLTcnlJozVR68YmolKH6h3H1wX6hJH95V247Q==
+	t=1796267240;
+	b=T4KpFGBEhC820bw3Wb93ZZHbZrnTxsN8TdI2+xxyd/G0pAtiByfbUdFspcX383PuU7nt
+	 i3sIy33MrPGZHSlGHiPFfwwPkkO+qNRb9btHGSQG3xwkMOr/K90L9MTnacHpX2fIJUCdS
+	 garjeVPCxEM5OboD4BKFWwNt4Tq1NqaUDIu2iM8iGd9kcYYvn6FGiTmFlFhyzkXTKuXhC
+	 DpR00JwRsaQuwLN70oMmVhMx5kxiVftQspQLqPJQYvE2inVMkpTxX0z+wrxYrpIF7nbuF
+	 ddzRG+OiVFyP7xSq59vyp8IdwlOANQad5rsST1xexPdcE+0HDq34IROa5ctMOXr+SNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265679;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-	b=tvekM+yCMfelBhcFdu4wODAsgWtJoEj8mlrkCsqFnW5GZcWm5pKH9LavJcJa2+d7Mb5/
-	 CyggS5avLru4aeBW4s0IL4DJQYuYb9xzwy6ZeWo4lYORCQF4D+7a7xJO1EIt9ZOMNYTkw
-	 R2+qst4+CtjPcOMtAB4CEMdoDhdCCJ/y9NASr+Ri62CPeH7hmDif3SfqIq61ozD9/8Qg8
-	 DqdRQaGV+4uBf2qB3IZWtEZ1saLz7G5IjcQl7C6POSKh3StAHQHWztZ5zLQchfZHN+3YA
-	 N0E+66FlMi3GQijnNpohtUbIoeWySwnvqJ/G/BdP04g8j+7TGFAHA0Om79twUS/scmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267240;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KTF7aIrgS8fe36JgTaI4F40zX07VT1L6zqTSX/SyMjI=;
+	b=PEqgIMFZ+0wqYXsqwXCbm9iA2WccGAbg7ez3N2u5acpUAKEq7P7owKlZd3AugmH3pNva
+	 Zzm8eeI5hCUGRbAeKBdn/nT2NFWYGxu90Q//8y1Cag2pDVcSIvaqm/69neZY/TGJZrQ1d
+	 ns1ml5koz3KC5MtFG2x48Ek0OQ6YWsOFUgYGzyOyXA1bMbOH1fRHFxOheCSIHMcMvnzU0
+	 wcl0YR+cCcpqzZ+gK+TQa19PurXDFqQOxDFRh/EWhn/g0WV5I4fZA+Jq0QZfd41PV7FdL
+	 TFK2pabVCaFImmJ26sLT9teUBWu99Pem0dcZw09zjL8G3m+3xYd81rzhDkxmBDOHUWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K20g1MGU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A7E606A32C
-	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 02:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A7E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81AB606A322
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 03:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CheIBSiY
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c71feeeaso11826636eec.0
-        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 18:41:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796265678; x=1796870478; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-        b=CheIBSiYEzGHXgAklL1J2Lh1hd9EwOZ3lKXDO7xlBVfQu3r4e79EzTkPAfLc1Jywpx
-         wPQKbsd1l3bY6l9OMxNdq+Pcqzya5155KYmeuhqxYkcE7/hx+QsgO+vu67vEJ6xH/2ET
-         imjdxp/ZPktaXMwp6j2bd6CBYLKE3hTG4IWQ4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265678; x=1796870478;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uKnFhyi7GPMH4mmXGTANUAn79RXi1xOwPgvVMU5OEDY=;
-        b=SCT48AF4fPjr0TIU2igSkaLfi4GH9/G19ft23j0LH23f3s59xFA7++j4bgs2DSq8r5
-         N8RE6W9haMTHYTn/8Juyr6M+RdNkgvyqWh8T+mkJpKBTBy2fJnBCk1GMxaM2h9uSTttB
-         oNBw3v/D9Vl+pgqwl/oVdg16b/OZfyOiGt8SlGpFkrAgpkpo3JacEmy7iYYU/y9+PCMI
-         pwVerGon8kuep3VB/fgYHsIl+q1nO/mUJ1slLwjYGs7yB6Df9jC9W25qOegRChHbUB8Y
-         WXZjfr/aoGWqH1jM1N9aRuaFGiV4N/K6TYEt51fdtnOSYYwbptH4P2jQnNDBxFkdK8yz
-         aQJQ==
-X-Forwarded-Encrypted: i=1; AL+hErEa6ONHcU7EbGBEfA2inFGSxDaE60zgxC8DA2Abb1z2V8F2QMSn2pcoFqau2uBz7ktQy8XguGpuK0A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZfnQpoVL7BKV9NQ40SHmlgiZTycgPqtQANauszwjldcwUgKP1
-	aukv3IPuVxKGl0nVfP16CznMIw84cHtI2EqB1VZsSButZR7rlcR46MSp2Jp2CG5dhw==
-X-Gm-Gg: AZFdTZeHnHrBQFOUcfdsibisYMgAU3U2vaPAsEg2ZNBNW+xi/LVAEEzfQtQUCIovCjC
-	Dk0ZNl4Jnu9W563DeuGZpu2I5KkybkPOvrOnbGmgEkMS6OH5KjY8iGJ2j3WrhrVDV8OaakBN6d5
-	R7sRsgccURUnDvbZlGlaPnYEWP+yRAMkQsNydI1VP0y/MBr6F5Ma3pMXJ3LeS/o/z10bf6WDaJF
-	88BlYGdUpd4i4vnvezPh6wv134o2Fhj6GRERiYncyMHICcHzQstZ/Kz3c43UMRKX4Xoz6AX7he4
-	fxN2ds3NRrhTgHIWnCQycSFEMT/6O2koFivux6HB1EHp9nN1x6zf7bykFd9xCWyJswXQLI8Y3Mi
-	yKAHkWy/uV4liGnD4hUSTXznlEdvPEYTyZX2gT4fqLTLJled8n5T+jPeB+R4CLscij+Hb41JFus
-	PHmXxYSC0fo/ZFTrCCAtFA9BBjf+j1ItPfy2OEa0uqSsppr2AyrfYiXLsuIi1ae0ZnfbiIAIKh4
-	V5bJe7SzSPcMmNwBeYPxQyk1NQOKdpFGK+UT0YcBwiDK08oaaJGZXqft+CY8c2RgcWc3OB33G9X
-	XomTwtG463vDQ22+AKIuK3AOP5ZkBqa2KBPLUVaLM2rs/G9I/zWI6+IsMpdANnSTX0laYxwovMJ
-	hH2Y7lsPffGooqA==
-X-Received: by 2002:a05:693c:65c5:b0:386:b5ce:4627 with SMTP id 5a478bee46e88-386b5ce496bmr29584568eec.30.1796265677994;
-        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm89953363eec.9.2026.12.02.18.41.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:41:17 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:41:08 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
-	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
-	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Subject: Re: [PATCH v3 04/18] zram: lz4/lz4hc: size the streams by the
- library's constants
-Message-ID: <axDWqh9eKrEwPl26@google.com>
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <CGME20261202173352eucas1p2d976742de8a458d459de6650e3771c89@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K20g1MGU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835F11F00896
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 03:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267240;
+	bh=KTF7aIrgS8fe36JgTaI4F40zX07VT1L6zqTSX/SyMjI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=K20g1MGUuXfK0KooAdhdWTWQHomGMu4il1VX358mFQvClST5JmaDrpTgKMMAZHG6d
+	 X/98yq2js/D5tEHt/azv9RJfqC8OLBaCQT2crQZD0OewOVFyFJqRtG50e3lTuRHTa9
+	 7UUJ00WnsV9OHk3JQ7B1Wkp872yLMGAm2x8rSHHsfx9AWJWYUlYrpC1Fo9TbPJayty
+	 ER+I9afn9Mne4MTukwk8NrtnlpmqEb5zcNm8EWMdfLXTBKM/EwZzEupLFUR8v9mjD0
+	 Dj6RsfXw3lzW/uknwsk6DT8ec7zlfxEJm6PvDZGU1D8dAmI35TW7DGqjKnLKj9GfvD
+	 gp03Ri/TNJIgw==
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9495e8ae23aso1118078585a.2
+        for <linux-doc@vger.kernel.org>; Wed, 02 Dec 2026 19:07:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFG+3Nv38/pnkQI3yrNDkzWO3HnxOVPkPf/iCrMqwdQqW5carX6w9vWzVeaaCGl9huDvtDZ1gmren0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uWuvMOGtz1rs3di/85/EviHExvkRXAOkRWqX5mBtu7yXdIDaW
+	Kcn+OX6/OrB5CRFQ04BX9NDjqPEt/OmlFFxmCmM/DUQhLl+KlLXv52g2b6ACsfBhLZhWyefZ2yn
+	nf7EiEPnQ04l0Vr3oo5BnI2PlXb/VlkE=
+X-Received: by 2002:a05:620a:4625:b0:93e:c12c:43fa with SMTP id
+ af79cd13be357-949bab78b0bmr7730836685a.71.1796267239922; Wed, 02 Dec 2026
+ 19:07:19 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,27 +59,113 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-4-a53bffa82fbb@samsung.com>
+References: <20261202121419.4026587-1-hanchuanhua@xiaomi.com>
+ <CAGsJ_4yayU6ukCS1gp-_dA847KxgpUnw_6BVq2rrgWSgXy9XWg@mail.gmail.com> <CAD0eUraapJF2DqC44g5J5VKuiOph6g2ao4SctWQwyXycL0QyEQ@mail.gmail.com>
+In-Reply-To: <CAD0eUraapJF2DqC44g5J5VKuiOph6g2ao4SctWQwyXycL0QyEQ@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 3 Dec 2026 11:07:08 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yMmraantFJaQ20A=uJhMQ4Co1b7Wm9oMrm+J3Srzi0BQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rtigg3bi7X0Ud7a8zxKEmy3UYV808MorZONE3tNQMehY1r9KTAv2PBgoI
+Message-ID: <CAGsJ_4yMmraantFJaQ20A=uJhMQ4Co1b7Wm9oMrm+J3Srzi0BQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: document swappiness for the aging command
+To: chuanhua han <hanchuanhua802@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Baoquan He <baoquan.he@linux.dev>, "Liam R. Howlett" <liam@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On (26/12/02 18:32), Michal Wilczynski wrote:
-> <linux/lz4.h> gives the size of a compression stream as
-> LZ4_MEM_COMPRESS and LZ4HC_MEM_COMPRESS, and lz4_create() and
-> lz4hc_create() allocate by them. The dictionary streams and the per-page
-> memcpy() use sizeof() instead, and BUILD_BUG_ON()s tie the two together.
-> 
-> Use the constants throughout. The vendored library that replaces the
-> fork later in this series declares LZ4_stream_t and LZ4_streamHC_t as
-> incomplete types, as upstream does, so sizeof() stops compiling; the
-> library asserts the constants against upstream's layout at build time
-> instead.
-> 
-> lz4hc allocates its streams by lz4hc_mem_compress(params->level): with
-> the vendored library, levels 10 and up need a workspace after the state.
-> The per-page memcpy() keeps copying LZ4HC_MEM_COMPRESS bytes, the state
-> alone, since the workspace holds nothing between calls.
-> 
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+On Thu, Dec 3, 2026 at 9:13=E2=80=AFAM chuanhua han <hanchuanhua802@gmail.c=
+om> wrote:
+[...]
 
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> >
+> > >
+> > >  Documentation/admin-guide/mm/multigen_lru.rst | 8 +++++---
+> > >  1 file changed, 5 insertions(+), 3 deletions(-)
+> > >
+> > > diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Document=
+ation/admin-guide/mm/multigen_lru.rst
+> > > index 9cb54b4ff5d9..431013f098de 100644
+> > > --- a/Documentation/admin-guide/mm/multigen_lru.rst
+> > > +++ b/Documentation/admin-guide/mm/multigen_lru.rst
+> > > @@ -122,10 +122,12 @@ the former is the largest and that of the latte=
+r is the smallest.
+> > >  Users can write the following command to ``lru_gen`` to create a new
+> > >  generation ``max_gen_nr+1``:
+> > >
+> > > -    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
+> > > +    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+> > >
+> > > -``can_swap`` defaults to the swap setting and, if it is set to ``1``=
+,
+> > > -it forces the scan of anon pages when swap is off, and vice versa.
+> > > +``swappiness`` overrides the default value in ``/proc/sys/vm/swappin=
+ess``
+> > > +and the valid range is [0-200, max]. If it is set to ``0``, the page
+> > > +table walk skips anon pages; if it is set to ``max``, it skips file
+> > > +pages; otherwise, it scans both, even when swap is off.
+> >
+> > I'm pretty sure we don't scan anon when swap is off, as
+> > can_reclaim_anon_pages() returns false. So please drop the phrase
+> > "even when swap is off."
+>
+> I'll drop the phrase. As far as I can tell, though, the aging command
+> doesn't go through lruvec_evictable_size(). When swappiness is given
+> explicitly, run_cmd() passes it straight to run_aging() ->
+> try_to_inc_max_seq(), and the page table walk only checks
+> walk->swappiness in should_skip_vma(). can_reclaim_anon_pages() isn't
+> checked on this path. My test ran without swap, and with swappiness 1
+> the anon pages were still moved to the new generation. The old
+> can_swap text ("forces the scan of anon pages when swap is off")
+> described the same behavior.
+
+
+Sorry, I was wrong. I was mixing up the eviction and aging paths.
+You're right that the aging path still scans anon VMAs.
+
+However, please avoid saying "scan anon pages", as the aging path
+skips VMAs rather than individual folios, whereas the eviction path
+operates on a folio-by-folio basis.
+
+> If it is set to ``0``, the page table walk skips anon pages;
+> if it is set to ``max``, it skips file pages; otherwise, it
+> scans both, even when swap is off.
+
+Please replace "pages" with "VMAs" in the above description. Also,
+please mention that shmem VMAs are skipped when swappiness is 0.
+
+static int should_skip_vma(unsigned long start, unsigned long end,
+struct mm_walk *args)
+{
+        ...
+        if (vma_is_anonymous(vma))
+                return !walk->swappiness;
+        ...
+
+        if (shmem_mapping(mapping))
+                return !walk->swappiness;
+
+        if (walk->swappiness > MAX_SWAPPINESS)
+                return true;
+
+        /* to exclude special mappings like dax, etc. */
+        return !mapping->a_ops->read_folio;
+}
+
+
+>
+> So the phrase isn't wrong, but it isn't needed either. I'll remove it
+> to keep the text simple.
+
+Please keep it. Values from 1 to 200 scan both anon and file VMAs.
+With "max", anon VMAs are also scanned unconditionally, right?
+
+Thanks,
+Barry
