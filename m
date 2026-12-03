@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298388;
-	b=rMcJwlNbkCVXgPOmpdc+Fo6+ST0limucFXWbt+7pEPrZmHbaosQf/VtPxy2roYYTnjiH
-	 DF77Q6uulIxNYdZsL08QEt91zxA6jpk5A6/o1c95uWoyRAP/IpfOD2HWYu9K3RanBcQ5D
-	 wWO+7R4JdC8s5onq9gbFkyUc0XJVEJ8FpalSOsiiHbLybCXfZ1w4fSuJuZl7dNAcSxTpO
-	 Asis8ry2U+BWiSTVc4wa/GsZn6VkVY+jmPmSfcEWOIx75lReZ7r4axrKU57AgRhoUHR/Y
-	 sUsBNPjalUEsCwYpWubcAnNLT2hxhdZ0wASe49hOVTdauO/61C1t/foedoQvTjfXJ3A==
+	t=1796298748;
+	b=wW/53NGEbF/9y/38fxM7QMmI+JM3i/EQQLHlsfEQHbYcboVvyf5XvYo2P3+VXGbQLi71
+	 UL5DfmF3xXluzKfsH5Ofce0l8Ra1Eh1rbLeoqXUgLdODAp9u6FOEOdNWcHumRtUXegBbM
+	 GnOdNKcBREXvD8KrZinCwyasLXCuwqcRUc3pZyQ7lpvHYnvOKN5wr976SoFIbNaGPSmO7
+	 ubVrdLeqnO9m+gu1uJehu8kKKgCSDHqnkVnb9G5dFBmgjo44C/94JIkVX8p9iV3112zdj
+	 SpMaJVh1VcsUNDZ/ccFpGr9IAHlH9D9J7weNwAaHMhjI/R2szS77VYoKB5iDmm0HZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298388;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JvOyj2MHTqDti7l6gVN4eKh07e2QgEU9uDOpBSJlR7A=;
-	b=WfsnSD9OfWBes70mb+GaxPZlTx+78SSgLbBG9NX3QcoF2roaL9GgSptp9bxSbHT7MeWc
-	 dZIGbAAvnuMGFwHVH24vbm6lveVLtbsgis0XZ/ej+PGk0oT34r1uMcH/hM+0FGIS0O3Nl
-	 GWXvJWO4oZSA7wAWFKmqL2hwxazRaYV3Wh1AtYtopJAB63j/m4SSRr+vHOdcvxax5VBoO
-	 itRsnOF6g6Jl0qZfJkpIOKJErp5zLaspZK2zZKSXmtRkYDiUiBIOpKKUf8mAwyt3bmRAa
-	 AKRwrUquLzqjtTcSTJK+OSAgmZG3c/IDxvwMAZCb/VxWytu6gsE3JhXlnMdXWyHvz4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298748;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eyKnrh0kyPzh09md+KD27/2C2it6a4e7hct4PSKbStM=;
+	b=Zul6+serAKMaJ2uljGv2Kr+HYMCoa3UGR7/z1xx4k/0cFwOF4J6rRAsRAh/AfdKQ67Oq
+	 trWjAufQr7rNjZuAGkMtELVD9tYRSB9Z4cZ+JenHYcgfS/oHfztoeTbccW5Z2n0lOXpQC
+	 nAXWXlgTti4M0cf5QVPGdMHo+1e4XFxpUBwYORQBZd/RCK6xGiydUrUB5JfCT+qNzh4V7
+	 DaZcmRCsVuBjrNhCLupBG0F3v8rYiuFlPrLnxIIyMcY+glGWpbwGw7XDvqFeUHhSBvWYq
+	 aWaJbM6/tQxPQqtLNJjVopTzIu5qp1woo41QHr2V8HgLdkW1scjNXJ8Zhib/2bb6XXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I1Ql5g5/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E;
+	arc=none smtp.remote-ip=95.215.58.125
+Received: from mta1.migadu.com (out-125.mta1.migadu.com [95.215.58.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06A6606A322;
-	Thu,  3 Dec 2026 11:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6B9606A33C
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 11:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6B9606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1Ql5g5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B15B1F00898;
-	Thu,  3 Dec 2026 11:46:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298388;
-	bh=JvOyj2MHTqDti7l6gVN4eKh07e2QgEU9uDOpBSJlR7A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=I1Ql5g5/p+cmNVCmTXn65E4KJU3OPBQmxBJsQB8RydpZzdd5YTvTFhKbPn1kUb+K4
-	 IHFIRgJiF2yKxCXC73okIKG3gtLn/P9hvXGQwklugcq5ly6mcbyoL7tt4JCWuFbpJa
-	 dI2BNMSzJcVl7U6KTml/eAHU/57tawbs6RahLxKpEDHtyr+cwKbXORq+r/zACtRzoY
-	 b30LImNOtvAuQHXoJZ0seW+QMLF9ooyoUlN8jqSKJhgL5x/oJBpeO0kW2EoaiHkDHn
-	 +tXvWNbhdTZxGmIe8KewjqZgywhsnJpPP+knD/w1oUCZ3vUv95NzUpX4Z4o5oKf/2Z
-	 jID2F8zHWrrWg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:58 +0100
-Subject: [PATCH v2 35/35] mm/hugetlb: resolve protnone faults without a
- uffd bit
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ug1tr58E
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DVszrLujsKWbX3LWrEisICdCCSGc9CgmggSpUdos1m4=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298745; v=1; x=1796903545;
+ b=Ug1tr58ExGm8RfLogVgkf2yYqmKWlstVuJ2oE3pVHnna/Z6y2EPkVzjQO5lNr3tH3yQHTmwX
+ x/PaOt29WB1j5aNWcMVHTvGjRp9W7poHET7S0nhP1POsGRYPnUjUmEq0v9f+yutr+0ATjaXQ6QY
+ JVit9jFca7/xJai5oeChW060MV7QtlA9kpRLfcKziLZhEHHhYBVu2+8tmLaG+lWX0GY/ANS8fE7
+ i/2ZXKz1nozd89Q1yCydfcGlKiVt0L/6oXDMIR5FoOW/oGgu+vDQBje9z3U6i0doLFwIz5qJ6cw
+ GJOGotlZ/lTgMenlLhXib2aG3vdL3/SESpmzI+6qR6BXA==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 91443306d5cf5787;
+	Thu, 03 Dec 2026 11:52:25 +0000
+X-Mizu-Trace-ID: 91443306d5cf5787
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 19:52:20 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
+ documents
+Message-ID: <axFX9FWlnpyuoXUd@wyuan.org>
+References: <20261123110637.172045-1-chenyou910331@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,135 +67,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3028; i=david@kernel.org;
- h=from:subject:message-id; bh=iUvq3CYkkh0DiH4XV9JlLzK+47otuXwhK/RhX/BkQHo=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ2pf9rfs5n6g56VfKdIbINqo17JyVkT25z+JWzzer
- 1q9Vkm8o5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgImwvGdkuLlHIGVbj17v79uz
- lxYf4b33pNZQ47+krpHt5t6gYxrn+xgZ5oS8Z/aqaxPTkVfgT8zOfCy0exvbCbmPc3/4Jm5vnVj
- FBwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123110637.172045-1-chenyou910331@gmail.com>
 
-From: Chris Mason <mason@kernel.org>
+On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
+> I previously promised Jon that if no contributors stepped forward
+> within two months, the maintainers would have to produce some results
+> ourselves.
+> 
+> This series adds zh_TW translations for 13 process/ documents that had
+> no Traditional Chinese version, and moves each one from the TODOList
+> into the toctree of process/index.rst.
+> 
+> It is independent of the "resync translations with the English
+> originals" series sent alongside it, and applies on its own.
+> 
+> Terminology follows the decisions in that series; whole-file
+> terminology unification and the glossary.rst update will follow
+> separately.
+> 
+> The series is based on the docs-next branch of
+> https://github.com/kernel-zh/linux-zh_TW.
+> 
+> Changes in v2:
+>  - Drop the seven labels that nothing refers to (Dongliang)
+>  - handling-regressions.rst: display the zh_TW path in the :ref:s that
+>    point at zh_TW labels, so the text matches where the link goes
+>    (Weijie)
+>  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
+>    instead of the English one
+>  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
+> 
+> v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
+> 
+> Chen-Yu Yeh (13):
+>   docs/zh_TW: process: add researcher-guidelines.rst translation
+>   docs/zh_TW: process: add cve.rst translation
+>   docs/zh_TW: process: add applying-patches.rst translation
+>   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
+>   docs/zh_TW: process: add changes.rst translation
+>   docs/zh_TW: process: add handling-regressions.rst translation
+>   docs/zh_TW: process: add deprecated.rst translation
+>   docs/zh_TW: process: add kernel-docs.rst translation
+>   docs/zh_TW: process: add maintainer-handbooks.rst translation
+>   docs/zh_TW: process: add contribution-maturity-model.rst translation
+>   docs/zh_TW: process: add conclave.rst translation
+>   docs/zh_TW: process: add threat-model.rst translation
+>   docs/zh_TW: process: add maintainers.rst translation
 
-hugetlb_fault() only restores the protection of protnone entries that
-have the uffd bit set, assuming that accessible VMAs cannot have other
-protnone entries. If such an entry existed nevertheless, any access to
-it would result in an endless fault loop.
+To avoid excessive noise, I just leave my Review-by for the whole
+series here,
 
-We are not aware of a way to trigger this: paths that drop the uffd bit
-(fork(), mremap(), unregistering) restore the protection, and
-remove_migration_pte() only drops the uffd bit for writable migration
-entries, which cannot be created from protnone entries.
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-Let's be defensive and make any protnone entry in an accessible VMA
-accessible again, unless it is an RWP fault that has to be reported to
-user space, like do_numa_page() does for small folios.
+And a few comments (nitpicks) later in each patch.
 
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comments and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/hugetlb.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+By the way, I'm planning to combine this series with the previous one
+[*] for Jon to bring into 7.4-final, so I will also manually add my
+trailer.
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 92f27dd6c4604..04de7949a3862 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6383,32 +6383,33 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- 	}
- 
- 	/*
--	 * Protnone hugetlb PTEs with the uffd bit are used by
--	 * userfaultfd RWP for access tracking. Plain PROT_NONE (without the
--	 * marker) is not an RWP fault and is not expected on hugetlb (no
--	 * NUMA hinting), so let normal hugetlb fault handling proceed.
-+	 * Protnone hugetlb PTEs with the uffd bit are used by userfaultfd RWP
-+	 * for access tracking. Without the bit there is nothing to report, so
-+	 * just make the PTE accessible.
- 	 */
--	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma) &&
--	    huge_pte_uffd(vmf.orig_pte)) {
-+	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma)) {
- 		spinlock_t *ptl;
- 		pte_t pte;
- 
- 		/* Sync: drop hugetlb locks before blocking in handle_userfault() */
--		if (userfaultfd_rwp(vma) && !userfaultfd_rwp_async(vma))
-+		if (huge_pte_uffd(vmf.orig_pte) && userfaultfd_rwp(vma) &&
-+		    !userfaultfd_rwp_async(vma))
- 			return hugetlb_handle_userfault(&vmf, mapping, VM_UFFD_RWP);
- 
- 		ptl = huge_pte_lock(h, mm, vmf.pte);
- 		pte = huge_ptep_get(mm, vmf.address, vmf.pte);
--		/*
--		 * TODO: fix all cases where uffd PTE bits remain in VMAs that
--		 * are no longer registered with uffd.
--		 */
--		if (pte_protnone(pte) && huge_pte_uffd(pte)) {
-+		if (pte_same(pte, vmf.orig_pte)) {
- 			unsigned int shift = huge_page_shift(h);
- 
- 			pte = huge_pte_modify(pte, vma->vm_page_prot);
- 			pte = arch_make_huge_pte(pte, shift, vma->vm_flags);
--			/* huge_pte_modify() preserves _PAGE_UFFD; drop it on resolution */
-+			/*
-+			 * huge_pte_modify() preserves _PAGE_UFFD; drop it on
-+			 * resolution.
-+			 *
-+			 * TODO: fix all cases where uffd PTE bits remain in VMAs
-+			 * that are no longer registered with uffd.
-+			 */
- 			pte = huge_pte_clear_uffd(pte);
- 			pte = pte_mkyoung(pte);
- 			/*
+Thanks.
 
--- 
-2.56.1
-
+[*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
