@@ -1,109 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796305437;
-	b=LRhmlOGjJZGRi+TRf7hoXdV1TEbBv2kM4gLzicNmupjbS6qdVSzYclgW/FapA7npTmOx
-	 ah31BLlxz5hMDqhXOYFoPBcK97qPdzyM3LJtk7TaRytC7nioKnJK1MQ1RUX4Nlpmqz9Xn
-	 xaP/T4bjrJo5lGxLCCcEr+c+NPREgqHI2IdIXVKmbtK5huTx5qIzmFAqnZUKUuac+PvAX
-	 4yZ+vm03XRkWbePjXuNxJaU3hjrDX/genbYcJJtHdljLCL/Uz/v+65tu5Xw6IuFVosU2J
-	 cGtJhfaum+GaHb+nXT0q+I0yHLk7K5u5wHWAFL7FeL/1he8du5pRGV9+yXiRcuPPVGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305437;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
-	b=sMCbwHlHqfDEl/yVl40bN6WjgYsThgqEpVlEhn5981s1k0VSAU/ptRuTX4d2v4f40RmK
-	 ONi4p3TpBam4z9pBtfTMAXDbQVSlz99xOf6DPjABjayUm6FaVjFm8HWnJ/C1EktBTsO8f
-	 fW9TGgW6izyabK7NX2AHbfi9WMx+WvxIxg03yjk20+Pq+WPYAY2AN+7xMkmtd8zUNq8vq
-	 VeG2T+DCWd4+yY/pJFYL6BhC8BzFFs6hluWDW773N9T2SPEpQYPs3JxJwpQw2vIo2hw02
-	 sHsd+cjnz8Hzgx9QNcP7YAIQambe8naCeSU4dJCymUZUVOzA+CBHHLmk6ZZp5yG7UHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qCYDyIGD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.40
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012040.outbound.protection.outlook.com [40.107.200.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08CE606A322;
-	Thu,  3 Dec 2026 13:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08CE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qCYDyIGD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tV8helC/cVEgIQgVA8amEcCEgoVvHIKv6vnjyvlUrt0qS/PrxGJdGX8MkC85FD1GT2+a/bmyS7iDtB0N0wQYsU7chkpXLLlT2PwaCKVcV3IRQoIdC6yAXe+D1wBf6Saa83JrHA1+o5Ydn8Rsg/Wv5QYh8DOY/GHyGyDDm9sE47erKNS+AbIvHFFaaOS1e4+pZ0mKIqdsKVSbJcbRcSJQGFcmxsDxBNLzM8w4DFvAWT0JTIhZ/HzbaCbzc61zp18SWglMCtDC7p2EvH3YxkK85tvcXNIEGV5DlYjVHn8sDZxsNHozHamSLQhucrnPRF2JA3uVLM95rArkuBkdQp/4vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
- b=GPGdbHQNAnDULwMfmkC6JnnUJN1bmR1KbFfj5eDbxN/w9+f30TT5JJrXMInZ1IxnmtWLDh9Lh/5U/pGXEK705R/QwOYsFTE/wvX7BX8XxMgHuoTJGAeNMhIvXVTvBdOnQg3JRbroa027S97osyeAPepP3vIb9J79Ua9alMHyCkb9LpjGjJioSCyWzfZIt2mBGdpyo/mCDPG31RHJijHabRKQunBcEnweGYOjgBwPkZIiMgRDvm9rDKFrXERjDhG3PV1hPPrnPW+4vSW6dYZrXE/pSKTO3hU5dqbzN4iocUxwnoeBZ+WaQ7BuIsNRrRcIfvZJ9SXw3xb4pziR/cWb9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
- b=qCYDyIGDaCVAXJU7jJgHzW+1MzJNJzowgAUwOff7rFmZ0hZO4yjXz8FVxYROzIcooPNBC1DibafHSboXyUnh/fQauSZgVAN/50drpN0+frsR4vkELA4cTorfbty5jWQt6ovYRPQ3W5I12wIX762mJRhYUjVBjgnUUUBizO5ysQjc5Ldt0r/wqXD5KfMe2BA/OFZlmuHsLi/+/H5mr1L0PhoTyjiVijUH3d6xGYmDoZMp8ihdduzlY9xzIWmzedxox4CqhAT4XtlP2FbRbMetw+6wAsg6xW4edGX1k0YAuRYmE6AYYQczzFSS1c4R4WjsOKMHhWLiZSm1gc4LVowRHg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SJ0PR12MB6879.namprd12.prod.outlook.com
- (2603:10b6:a03:484::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 3 Dec
- 2026 13:43:46 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 13:43:46 +0000
-Date: Thu, 3 Dec 2026 09:43:44 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
-	sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <20261203134344.GJ868208@nvidia.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <179573913907.519186.16798649738277789303.b4-review@b4>
- <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
- <20261130203738.GC114472@nvidia.com>
- <axE8zBsGqfXQjBtA@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axE8zBsGqfXQjBtA@FV6GYCPJ69>
-X-ClientProxiedBy: BY1P220CA0042.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59e::17) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796306218;
+	b=I2HH+ZjjmssZykIwlurjrhaQMf6mfq72+S8xqYY49C/tir0MXddMiB3rvTB4GK5cy+Zs
+	 AcDJ/TJVUzZR+0BEoE+zE3rYq26EPmEJSiW7ScotiYllVgOMCRX07qfnzJHUpsObixZ14
+	 sxdHDiAEcGIXoTrsp4KD6YPOrgEZ2JdfJy2tCI6E5kxwfqIW4sTJO/My7vhtdDm27oVTI
+	 CzPc6pMzG22Rvq/JGl0Uvx5n3QW6OpOkDz0dCuy9vn5vcMHkXzwBErNJVrNZC9Nk1r8yP
+	 G2gMiDXBVD4M+ZEwcKlWxmstNYaZISN8fjc/BEsvhMdf4WKS1MwWQtknuK5NhLclLTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306218;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=pYviATI9DqHKBxwjNKs6nGIHv/eRPx+UwTsbr2iHfY8=;
+	b=zN11q5ir/VGpHtc6+kid2MjEHl3OG7wSGmpDuQCNHsPhJ+9eJ2rO8ZFIqcDwX9y52Dd0
+	 280F6LH/94kncKnHXBVX7BCZ1BI2XJGOWvjwOL2ejgAbaRuZvismj7DTkmKEIrAQV1pUB
+	 vQKBjCZyoSOI1ItqWAiCO6FD9fIeMFlJ5g/cSN609Tl0Wpg2wZiR3QR+ywHoXbqukmpIV
+	 h/iqGOugPUKZs+7Z80aMcVzsvrCpgNa0MUu8msJjwm0LQT9fyxrSRPKEJMnC3Ot9t3R94
+	 zmECU3lypdvnf2P1Ung3x2VhS42dIVveWxX3Ej3v53hh51JdI2ApAgYF7nBm+5TzvEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BFE9606A322
+	for <linux-doc@vger.kernel.org>; Thu,  3 Dec 2026 13:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BFE9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app2 (Coremail) with UTF8SMTP id IQEQrMBGKw4cdRFriFsWAA--.6439S2;
+	Thu, 03 Dec 2026 21:56:44 +0800 (CST)
+Received: from [100.81.40.43] (unknown [10.12.191.55])
+	by gateway (Coremail) with SMTP id _____wBXQRcWdRFrq_s+AA--.49212S2;
+	Thu, 03 Dec 2026 21:56:40 +0800 (CST)
+Message-ID: <50f8dbdb-dd50-403c-991c-687e02e7f192@hust.edu.cn>
+Date: Thu, 3 Dec 2026 21:56:38 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -113,96 +45,112 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ0PR12MB6879:EE_
-X-MS-Office365-Filtering-Correlation-Id: 95f974fd-5b8f-4acb-323f-08df5143741f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261021121427099003|261026121527099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	3ld0DpAav+F/WaTbfTfF5v5o4ERBaW1VEv5b6iyHxaBFeMPfqCMsGq0Rd8BELJ31BZ6gXbEK2QsVnwXKNk2h4UN4upyoPrLaLBgeAt4AEjUGKEkHUQ3QY6GSSuaMhK6B514F23EBMNjW+/eMgje14ibnlHGElvJfSA25yy/3W9NW3sHOjuvIDTy66QNMshOOcQ0c/yAWx4g4ePcuSu48rolbh1Fj4nSZDCBlikKcEWO14PrNoxIYOTX1+7it+k/Fhjc5FDqL/I4w3UZIxvlykW6f3M5/E1WDsFAAo6XZqXOutweXMLpNM0KO4rrMED0aVl6b4rBJKYnuktGX/xFA+bH1OfoSR2IjO8hKDEWOANoZ9ydPTM1JRYBWQeDcm+RTxEW9p7P0+9zyIL5Qu0SXWszVXoEwwJNoBLC1dr9dBHZVYBrhyapLBxTEQ5Y/gJf8sXhfE/h97fNA0ggz7TLTjEMZN6MkVJ4LVfXvjUtnrRlo6NhwWXlgi4mqU50biBCICw63Bh4WXNzWhDzdOz+WysUAMfPZMcT8GKZm92Y2HHRJvVkuMPVnj0odRyEr/QDsShbjTdza0YBxv9V3oowWHZriHvqCYVF2G4glOWr4D3S8+ZTkkTf8zOLbo2kC3Vb3M7aic6MdYIn2NJy5P1lp8DBYFQY8MQYwKuI4js/NQZc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?F07rOeuVrnaR/OOZPlD9MJfcoAix+ZrqmQrxWE5o+rqdU8QcCOT8tvAk4OfW?=
- =?us-ascii?Q?43LwS00qfgN8H4AkTbrSnLgzUD11+ZLCR5D/LnNHiJ8E9TKesarrA0hbLhwb?=
- =?us-ascii?Q?Q7AK21tRFFg53dKQ/l6IlGZ06krNOlJMoCGRdOEcBEJ+MzpPvQkydUX38uqx?=
- =?us-ascii?Q?mF5ywQKohF2I2AEjliBQ1op1Sgp4P96R4A1R7tpRBvCDGE0hxg0Lsc+xDGNz?=
- =?us-ascii?Q?ZUIsyuMGJQ7FjdKw+wVeHUMn8gQZzmVczKIh/JHtms8G9eEkUeMlrbE9py7n?=
- =?us-ascii?Q?9mTfU7GvtTG6yabVvgIwcqrJKSFLst2TTyuqBauU/boxW61SV+4JTJJT8o5Y?=
- =?us-ascii?Q?iLtucNhmZm0skRAR9t7LtaWekMYRFIXwowSJfHpiAhAsQxkazB3mNrTmVdN3?=
- =?us-ascii?Q?FaYCB81z9swD9to0P2ZRZMF0NA+U0l6zy5C1Hx6xQaKSXy5WXHL+9qkGrLKH?=
- =?us-ascii?Q?NURbZfIWMnKTLoEjgAFnNgRd1WRbmBsKi2bJUVV+bwdEn+Htg9xsTA3Yu3kg?=
- =?us-ascii?Q?2XILtyXT1PST+DHmYeUAnk5C1dX1SjtjUa4Vl2Od8mu7zVYJCwqs73/4DoTq?=
- =?us-ascii?Q?rTGuPJgLr5X9jaGPJBYxWGZZ7uZ+LRVVzHUUZTh2z0ek5n20DarJGwLAa13p?=
- =?us-ascii?Q?Q8cJxAoUziwKmhZpf0v2LLGH/vbgebxcu2A6JjEWWzX5nSqVjwh6gV23OaIL?=
- =?us-ascii?Q?ty8mzpemiM5iSdWhM3EIh90Q6sL8rSnlC4rDhbXshbV71uiPnv6++C0A0zXc?=
- =?us-ascii?Q?kRT3IPvEx1mzX8q0FMQsP4PWUMLxNlK0l8IcfrBeTRzlPArtGI/ak6qxuVuj?=
- =?us-ascii?Q?asUMtCsGsm77ZnWF6veP89V8AOsCW/nSBlSJ3hlYJ/8vLNsvP25YvaiJPcTK?=
- =?us-ascii?Q?aIlSXPjPbjN6xR8ZeOrqr1ov+ANeA5/KbbkoCxplnbup44CNUdIWBH6ru7Dw?=
- =?us-ascii?Q?fVMktZJPpfkPBMeRWvM33BaWD29CYq+7MoWbmdCBI6voJyVGRLKv1qAnUCGm?=
- =?us-ascii?Q?s8UY14xysZya3JIxERjn/CQRaAz6VrpjdXW+G4vOe3BTeYRi+rArNgLxlQ5N?=
- =?us-ascii?Q?reD9yQAnD/tEdvanMq7jn2wTKPYzUOcxsSReibtI0eW9l39Jm0L8imZ+Nmnf?=
- =?us-ascii?Q?MKlRNFwbjeuE46eQReuPI4V9mFzn+nd1+gTAjkf2nEyLqdSkGWlLibSSAbvZ?=
- =?us-ascii?Q?ROVQHt7FX9HjpuBZ7416+dxz0apiMbRh3HaIiXrf+iTR68Pz49QhFanOJda5?=
- =?us-ascii?Q?RH8iVEuJbtbD/ZyhmqyEQ0ygHnmQVRd5bIHIWLUW+GGaLvWR9w16sG7RGEtj?=
- =?us-ascii?Q?lHHr0h11FGp7qAaPr1WGENglmQRS5f2bztF77yMM2DKVhIYO0/NituLOnYWA?=
- =?us-ascii?Q?qAxo5isMw6ssW+Ku/TGsp8kajaKO6LhDUPJL3h/ch4dnmevehkjv6m0tknGD?=
- =?us-ascii?Q?eq7W7xujIiNIxsZeMKcdFwKBOHBhoYuskVd9aIS7sdGL/056qZCBLLtk9SWe?=
- =?us-ascii?Q?PzbrObzGu/2IcIKIqXFQjWZfizcJ4lgQ3yMjK/EfvzzMEJv+0ufkJa+S59mE?=
- =?us-ascii?Q?sOP6ZjwmXNd9BQZULFELz/YqRgVeK84CfyuB8266/HLTJWqZt1MdjyHhMjOc?=
- =?us-ascii?Q?8S6zaIkBxZj+gbupNojvBgz1Lc+mhABr52T00YMbHtX7bYdeO5+c0LcWLdv7?=
- =?us-ascii?Q?fRjJbIrhLd7pXNt+/+IM36fyQoZDC51kpB2K98hD/5kXXp3R3LyI3rjPz0GC?=
- =?us-ascii?Q?Z0Nk0kH6/Q=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 95f974fd-5b8f-4acb-323f-08df5143741f
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:43:46.3795
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ivWjcf0WD8Kobmt6WrO711bJC2PdJUq+pwMnh4lvSteVFOAFH+tSubK4JDl/SZDA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6879
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs/zh_CN: sync process/cve.rst with upstream
+To: Weijie Yuan <wy@wyuan.org>, Pavee Zheng <pavee.zheng@gmail.com>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+References: <20261203-patch-zh-cn-cve-sync-v1-1-33a62229fd5b@gmail.com>
+ <axFd-tuPM551y0D-@wyuan.org>
+From: Dongliang Mu <dzm91@hust.edu.cn>
+In-Reply-To: <axFd-tuPM551y0D-@wyuan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IQEQrMBGKw4cdRFriFsWAA--.6439S2
+Authentication-Results: app2; spf=neutral smtp.mail=dzm91@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxWFyfGw45KrWrCr1UKF48JFb_yoWrtrWxpa
+	92gFn3Jws7G3WakryxWF48Z3WrKFyxGFW7Gr17K3Z5JFn5Ca95GrZxtFyjgr9xW34rAF1j
+	qFWvkrZ3CryIyFDanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQGb7Iv0xC_Zr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_JF
+	0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r
+	4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
+	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIec
+	xEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I3I0E
+	4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGw
+	C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48J
+	MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMI
+	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E
+	87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jDkucUUUUU=
+X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
 
-On Thu, Dec 03, 2026 at 11:16:43AM +0100, Jiri Pirko wrote:
-> Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
-> >On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
-> >
-> >> After IMA is work will be posted, I'll look at finding the instance
-> >> through the class device instead, so there is one ID and no limit on the
-> >> endpoints of a parent.
-> >
-> >Yeah that makes more sense and more broadly we should have some string
-> >based way to identify the ROT for IMA to use, somehow. I don't know
-> >what that will look like but it can come in a later series.
-> 
-> For IMA, I have following identification in mind for now:
-> 
-> kernel parameter:
-> 
->   ima_attestation=<family>:<mr-name>
->   ima_attestation=<bus>/<dev>:<mr-name>
 
-We probably want an option to select a "pcr policy", which defines
-both a ROT to host them and the way the PCRs should be assigned in the
-system. Overall, in a way that effects all the kernel users and is
-visible to userspace too.
+On 12/3/26 8:18 PM, Weijie Yuan wrote:
+> On Thu, Dec 03, 2026 at 09:38:50AM +0800, Pavee Zheng wrote:
+>> Translate the newly added "Getting security fixes" section of
+>> Documentation/process/cve.rst into Simplified Chinese, preserving the
+>> upstream :ref: cross-reference targets to process/security-bugs.rst.
+>>
+>> Update the translation through commit a0062a099c40
+>> ("docs: cve: Describe how security fixes reach users")
+>> The initial Chinese translation draft of the added section was generated
+>> with an AI coding assistant (Antigravity) and checked against the
+>> English source. Verified with tools/docs/checktransupdate.py (0 commits
+>> behind), scripts/checkpatch.pl --strict, and in a Linux container
+>> (Sphinx 9.0.4) with "make htmldocs" using both
+>> SPHINXDIRS="process translations/zh_CN" (0 RST syntax warnings) and a
+>> root Documentation/ build scoped via include_patterns (0 warnings on
+>> cve.rst; verified both :ref: links resolve to process/security-bugs.html
+>> in rendered HTML). An unfiltered full-tree "make htmldocs" build was not
+>> run.
+> The disclosure is very much appreciated but please put it ..
 
-Like tpm-non-drtm and tpm-drtm both specify the ROT and the MR # to
-use.
+Same comment here. This statement is suitable as comments instead of 
+commit message.
 
-Most liekyl bus/dev is not that useful because we probably won't see
-two ROTs of the same type in real systems.
+Then this patch looks good to me.
 
-In practical cases this would be selecting between FIRME and (firt)
-TPM, as an example on ARM systems.
+Dongliang Mu
 
-It probably makes sense to offer a fixed MR option somehow, maybe that
-is defining some policy on the command line instead of subsystem by
-subsystem, I don't know.
+>
+>> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+>> ---
+> here.
+>
+>>   Documentation/translations/zh_CN/process/cve.rst | 24 ++++++++++++++++++++++++
+>>   1 file changed, 24 insertions(+)
+>>
+>> diff --git a/Documentation/translations/zh_CN/process/cve.rst b/Documentation/translations/zh_CN/process/cve.rst
+>> index e39b796efcec..82486a2812d8 100644
+>> --- a/Documentation/translations/zh_CN/process/cve.rst
+>> +++ b/Documentation/translations/zh_CN/process/cve.rst
+>> @@ -87,3 +87,27 @@ Linux用户都应该意识到，大量分配的CVEs与他们的系统无关。
+>>   说，整体问题的解决方案并不是在单个更改中找到的，而是在彼此之上的许多修复的总
+>>   和。理想情况下，CVE将被分配给所有问题的所有修复，但有时我们将无法注意到一些
+>>   修复，因此某些修复可能在没有CVE的情况下被采取。
+>> +
+>> +获取安全修复
+>> +============
+>> +
+>> +安全问题的修复与所有其他修复一样，都是通过 https://kernel.org/releases.html
+>> +列出的稳定版和长期维护版内核版本送达用户的。这些版本发布频繁，且每个版本都由
+>> +众多社区成员作为一个整体进行测试。CVE 分配团队会在 linux-cve-announce 邮件
+>> +列表上公布这些修复，并且仅在修复进入稳定内核树之后才会公布，因此在对应的 CVE
+>> +公布时修复已经可用，没有任何供应商会比其他人更早得知某个 CVE（极少数
+>> +:ref:`受限披露的缺陷
+>> +<process/security-bugs:Disclosure and embargoed information>` 的情况除外，
+>> +其中不包括 :ref:`AI 发现的缺陷
+>> +<process/security-bugs:What qualifies as a security bug>`）。所有这些都面向
+>> +所有人免费提供。
+> Although we have the corresponding Chinese version of security-bugs.rst,
+> it seems to have not been updated for a relatively long time. So I think
+> it's okay and fine to use the English original here. We can switch it to
+> Chinese version when it's updated.
+>
+> Thanks.
+>
+>> +
+>> +应对 CVE 的最佳方式，也是获取修复的最快途径，就是运行这些内核版本之一并持续
+>> +保持更新。不再受上述列表支持的内核版本，只有在有人向后移植修复后才能获得修
+>> +复，而这项工作是在内核社区之外完成的。
+>> +
+>> +如果您的内核来自某个 Linux 发行版或其他供应商，将修复合入该内核是该供应商的
+>> +责任。内核开发者和稳定版维护者负责发布修复，但不会将其集成到各个供应商的内核
+>> +中。如果修复送达您的时间晚于您的需求，请向您的供应商提出，尤其是如果您为其支
+>> +持服务支付了费用，因为保持内核最新且安全正是该支持服务应提供的一部分。如果您
+>> +的供应商跟不上更新节奏，有些发行版会紧跟稳定版发布并及时提供修复，且同样免费。
 
-Jason
