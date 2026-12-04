@@ -1,88 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381188;
-	b=E4+J0ZpHZvVuRQweFe4N1JBgtuVMwY8TNgLhJJMkX0C0MBWOUBDgB9PlWz56SiMrj874
-	 Uh77UhiYBW3kfAZfr5VqyRBnNB3PxIBIL+Bxq80ONL8AcFopqHvmlOCyYVzNpJhdrYhJr
-	 67j3BeHLRiFtt5KTRh3566BtF7pnoO6frxXqAG8KMKCRw1zDMzPEmw6/yAm4DoLOPFBzc
-	 H179kr6MAyJMGGhnmhDhJ5gK38EpKZM+xF09LqyEgOYMgyUesYmPU98MNshF9EdmTCOmK
-	 VXeBvPtlfyTnwTgQ7YfKbaVIiUldtQMHs2aIgtxJ8FjIazdlllLvDsWYBmQ1dLVJGCA==
+	t=1796381272;
+	b=l0YAaS0M5hB0w8rqNvgkAVTqS4CDWR0eJlRvJaeHbIpvUdVi1nkdMPbxJVy6NVKc8E+K
+	 KuYu+dxElyoRHLVBa0H2Dlj0rZGUX8Cj5piks2qPPDYL0gNvXidVerNy8LE4n6FiruCc+
+	 Ew8c46hAHBdqSy7g7Y6A4kS+jgT5Aj8GolaEDnVHCJtMsP/HW7eFVai7GFvr06rFYWq+f
+	 NOuOZCWofoRHaWa3dLz6O1Z/3VLw4rArnHcfQSA41wgBYTEKTYWeeHWKBLVN40X07moXN
+	 PKiB1NroIJtrRfydCF4e6bvw7dN4fIJdN9c+Mj8/DCw+KlZ0CEG3Ky8LCMfUGi6OZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-	b=jHb/QOYka10dOvY4vAidj4p8uoDsddrP+5dSqkmtzW8GOpY24X9EkScIwYRP+LkJ1TYw
-	 9CK5llyFFflZ6kU0fkqnKjcKm4LyqeyBqCaXDo9Ir9f2QRQ4cMJcZjDpvcbUhOGepkz0M
-	 qHEHZcosq3IFx8708rcp2AJ0FGWx+D9oG5BAsWAAHFUsJVq8RyNGVaevL6H6mM8C+8xNQ
-	 mebraGKmCSYcOCY6is7pkPoDpOJltxwMZgig8B2IZPz/rPMcqrvW5UYiu0HqD4xdc3YQH
-	 OBvTVlUAteGm8quqNih+yK0W63Zbe3oWRL85055jVn+gzUoN9w3c+hIhan/1pjjUEeA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=QVBcMUAWO+rFjiEf1AnpUhMgRM0A3FRpupWqqw6g/gb05Bohl0SYE79EV2kU8ijW1d+4
+	 M9yfAQ87fHyIsLM6o1M1yIfUhiDMPmqxVRSWVfY0rMG/byVPbJidK4S3jBbqkB4s70Jb/
+	 7vGKZ4VaYkDra5axSHSxN6pBG2GliKBhTmwiHfHD1tqjXWhg64nXL3ndJxZA+qxNaDe6e
+	 rHWPnA6bkDBHzR0PS4R+AJCZS1r4hcYP+7IvpJyPqfBG5yX0ukXK3rIocjJl04iFhNWGk
+	 EO18xc1LswwOROBnO2mJEokl/rPCvFR+hjS2YkxKIBXGsH+1sbO/0nkGaFPF1YGy2lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppuL7LQR;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65B3606A330
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C65B3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06C4606A688
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06C4606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppuL7LQR
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so14178755e9.1
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 02:46:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso7081055e9.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381186; x=1796985986; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-        b=ppuL7LQRLQU4mFwpLUo5iPvW7I547bftAg5HYCVXfW8bBEDmj1z5eEramv5xOLhpqk
-         9iltC1mo7VhHnMwpSO51JQXKAz8aIKmCTyXjIu419Rw6c09Ute8Lz07NfLUzu5JNSYRl
-         y1W8RbcIl2SO1VCH22TNYDOf7GwyQsKLdDPw5Bj/74fO6kOBnuguRZ6qJ1KEGXOK1U/T
-         mKU1Im7XDuIlGtL1PPbUgTrnC+8mEIARt4PJ5f6PGFgDoA0nctPy+gYJAnTM3ZLMDYgU
-         9docEn2MiUivLMWA0lQ/hpBtMeU10HSci7AP60b00il/5MfVOB1lKpavRagqnnauKlZ/
-         OwNQ==
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381186; x=1796985986;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-        b=m/5Me/8w9/7PGiPPMb1EEqhwFD/h1f8pSNkKGmqOzINXk7M4altvviPB2jHdf3g1WX
-         F3ejio2OTk7XZOFN0q1nuTXUPSryDp60bB2sdUxM1qMOjARNeot7f2qY6NaAP0gwdWlu
-         pcuk6yAO6PWgZjXUQE256E0juiOhZGk4YGOHePDJjONiIDuSiMV252CZcStpv2cg5gdU
-         drXKwUOIWYO1yfnj1GmzNfXgh7GjbWABJGMd6o9xup/V1zKEDmLEZV/m+b2Z+bK8HilC
-         D/iQoe+dwDVH5RMtOue/SpoS0TkZMcT7T/GY/o1bPFW+YlhrvYyxm5W/9tSnmESKQQi6
-         PfPQ==
-X-Forwarded-Encrypted: i=1; AL+hErECXBuTiIYCiUhrl1gdkinFsROFl9EFOa022DwFnRyfoBa8T+h73lPvUSdCoV7+iMyx0cLgW+VU4es=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zhkvoh6fUWa9m3yDFe3oHWfv0QHWvUVsudpiP4svvBFcUn5xH
-	wCS2XqHROUQPr+1nkJBe4j8C6xVqLpD95iLmjwjwWSEFJyBxK8f8YnRO
-X-Gm-Gg: AZFdTZft/m8my7TpM+v3Xrg3K3WoRjxturjd49gm6PknN7g8c04Iz4HWcOPTUanBKkP
-	goVtn+m7Xao0tEa9LVcx61ZbNYFy5eS9jWkapYnjq0kHADytBbZzqtu6xbLYSgLvd00lp+LS62d
-	0ULcBD2VsT86TiRn0vXrSb+MYo5KA8tHCQeW3j0UGYOQFEq+MrOJLZcm6WyZ9LN8qo2E72Dilpz
-	fjuKwzh2cYklnCmbVwuiW8CD8Iy5l8ciNuidotUBxZhSoaNPM4zmmXoDoWnCzZdUaKHKrw+bumi
-	VWceQa2uwrlvvhe9wBvT3OJU5s46Pp9k7U2bRXdPqaNbm26y8HwMgJN98SEL9qwQ/OW12KJ+u+i
-	ZbPtzqHDie2ldX69UdQABvxhrWAe0N6epM2RYuM+nwGveueUGCXXJY5g7Q6atW3Wrn1CT1e028I
-	zTe2VqQPCggBUxfvHDcW2+Mop3mvREEEWbzL0Gb8eLPDJPYLidT9icKz8CGmcYwxQWm2SUZsGwV
-	cTamC/ByXuvb6pBjJkVJ0XfEjWGxODCzTpajQVDr1JbgNyU6KUSAbrrN2tutmEwPTtgLugo+mjG
-	QtpusDu66RbQKJ/ChPXAWRpLipdIUC9nvXNhh6rJGtODToF4xFVZwoyn
-X-Received: by 2002:a05:600c:4743:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bbeb851326mr27208375e9.4.1796381186066;
-        Fri, 04 Dec 2026 02:46:26 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6bb90bsm28592495e9.2.2026.12.04.02.46.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:46:25 -0800 (PST)
-Message-ID: <5685aff7-3c37-4316-a3af-fcfe59b6e2bf@gmail.com>
-Date: Fri, 4 Dec 2026 11:46:22 +0100
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=GHDGqSGxaVtuz3d1/jdp4yjL29ohmvPpYEYDJk9vGa+xOUYUtXCI6K96oYjU6snqKh
+         kQUAO9brJmUK177sliRke1pMlu0GYn4IxvB3wgz8TG0ud9YZ/LJ8n7C+ATpWByz5VuTO
+         c2dXqDQrK3hk2mvmK32Chi+gQs8wPM+yw4/SObRbmP6n7uDzqQ6Oawgf210WvItvfvBe
+         1nXwEGCMl0CXiCsujG65uYslz7kUMTknf2V3otU9w+f6z/jhtGJ2HelU81KlKDyuKTht
+         4GtVZoX9I2aRrmDYLWeL8M2/2X+ZgbEgsLYnrA6/zVtpYReutJ46gxERxlza9VyRDEEs
+         x9Aw==
+X-Forwarded-Encrypted: i=1; AL+hErHU7ghIrFxEDGZkNIZNn2eI7PKOzrMU9VPOwXQU50EnVNAI1Tcl5228/Hdfj6PQXh4EW8R96dU94gg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nZzR0cfB5jhWXjqUyNR82Kc5t+37FUs/YJ4Rv7VAz2uZu9L2H
+	jkdvxwclllIbn/4GcDWYMxI+EjhxdJwDZocJhpc2DfEIMpvl+YgZF1LDuC3BkoIFKWo=
+X-Gm-Gg: AZFdTZe5pTG0JFHBoFfvHLmvxLqInan9sfoV0Jy4CmtoTfrsYBAS2O1p34uAe1cSnIm
+	Q80DF0hxBZ+La8UgX0IIuiE8wnwmmGWHOvHHlAGbsQsHna8l20/Upy6H93njT14NXUoJXuCNZxO
+	DYj26/nGqWeJ7KmdIFd83ZkHTreqjFmDt8mRpHWjlhjiUR2eGwyz5VHLeOJBgC/rFQ1HG2t020p
+	iDzMWEr31+kX769aQGr86ICCvL8tdU0KYiBWUZPTPwyt/Nt0U0lCwHX5tiQqGCKwNFscsDYiQVm
+	anfqLGG2zcXv8Fuy5mfBwJO3xRy9RA0lqNb98ZWlv5QDg+x6/Q/JYBN/sAMtY+2dfxp8Txigwbc
+	5f9oNWJPDCfEM98dp21oGAVEEhzW2D4r4cjAEKVQGR+JevWNH/YzCHC5cSAPHg6QslphNDpxrtg
+	u8jpeMo/lZIihdQ4S2u7bwYUG2gwBr5Zhi+HI35XofzmkDOl8nT7X5BKVEXZWz0NeUXZrUqVaB2
+	ilO2DTe2Cp5Qa9yMSC2VFhRqQvkjm86ADhLpO5VxofFl65YAhmNGq8NQRje435p4MDcAL4Q4S29
+	njrhC4AwjfOnYnqV78hZS509qXWBfpI0y8zwy8hnhP9AqGhAuQ8BJwcIKqHl1or07uFyFMzoXag
+	R3jq6A4UUPA7rBlFI
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,171 +171,138 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes
- on free
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> Surplus hugetlb folios are accounted per node, but reservations are
-> global. When free_huge_folio() frees a hugetlb folio whose node doesn't
-> have any surplus folios, we currently keep it as a free hugetlb folio.
-> 
-> However, we might then have surplus folios on other nodes that are no
-> longer required for the global reservations.
-> 
-> This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
-> nr_overcommit_hugepages=1:
-> 
->  (1) Allocate the single hugetlb folio on node 0 from the pool.
->  (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
->      needs a single folio. This will reserve + allocate a surplus folio
->      on node 1.
->  (3) Free the folio from (1).
->  (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
->      consumes the reservation and allocates node 0's free folio, and
->      immediately punch a hole, freeing the folio without restoring the
->      reservation. Node 0 has no surplus folios, so the folio is kept.
-> 
-> The pool ends up with a free surplus folio on node 1 that nobody
-> reserved:
-> 
->   HugePages_Total:       2
->   HugePages_Free:        2
->   HugePages_Rsvd:        0
->   HugePages_Surp:        1
-> 
-> Let's fix it by freeing a surplus folio of another node when
-> free_huge_folio() keeps a folio whose node has no surplus folios, using
-> the same rule as for the folio's own node: the free folios cover all
-> reservations without it.
-> 
-> With this fix, the surplus folio is already freed in (3), as the two
-> free folios then exceed the single reservation, and we correctly end up
-> with a single free folio on node 0 and no surplus folios.
-> 
-> Note that the freed surplus folio might have been required by a task
-> that was bound to that node. But we don't care about that: reservations
-> are inherently not NUMA aware, and anybody who needs guarantees on
-> specific nodes has to preallocate, like QEMU does, for example.
-> 
-> This has low urgency.
-> 
-> Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-> Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/hugetlb.c | 31 +++++++++++++++++++++++++------
->  1 file changed, 25 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 662cb87fe740a..5984377160d37 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
->  				unsigned long end, struct folio *folio,
->  				zap_flags_t zap_flags);
->  static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
-> +static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
-> +		nodemask_t *nodes_allowed, bool acct_surplus);
->  
->  static inline bool subpool_is_free(struct hugepage_subpool *spool)
->  {
-> @@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
->  	struct hstate *h = folio_hstate(folio);
->  	int nid = folio_nid(folio);
->  	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
-> +	struct folio *surplus_folio = NULL;
->  	bool restore_reserve;
->  	unsigned long flags;
->  
-> @@ -1815,19 +1818,35 @@ void free_huge_folio(struct folio *folio)
->  		folio_clear_hugetlb_temporary(folio);
->  		spin_unlock_irqrestore(&hugetlb_lock, flags);
->  		update_and_free_hugetlb_folio(h, folio, true);
-> +		return;
->  	} else if (h->surplus_huge_pages_node[nid] &&
->  		   h->free_huge_pages >= h->resv_huge_pages) {
->  		/* Free this surplus folio that is not required globally. */
->  		remove_hugetlb_folio(h, folio, true);
->  		spin_unlock_irqrestore(&hugetlb_lock, flags);
->  		update_and_free_hugetlb_folio(h, folio, true);
-> -	} else {
-> -		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-> -				    -(long)pages_per_huge_page(h));
-> -		arch_clear_hugetlb_flags(folio);
-> -		enqueue_hugetlb_folio(h, folio);
-> -		spin_unlock_irqrestore(&hugetlb_lock, flags);
-> +		return;
->  	}
-> +
-> +	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-> +			    -(long)pages_per_huge_page(h));
-> +	arch_clear_hugetlb_flags(folio);
-> +	enqueue_hugetlb_folio(h, folio);
-> +
-> +	/*
-> +	 * This is not a surplus folio on this node, but we might have surplus
-> +	 * folios on other nodes that are no longer required, as reservations
-> +	 * are global and surplus folios are per node. So free another folio
-> +	 * instead.
-> +	 */
-> +	if (h->surplus_huge_pages &&
-> +	    h->free_huge_pages > h->resv_huge_pages)
-> +		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
-> +							  /* acct_surplus= */ true);
+Hello,
 
-with Chris's hwpoison check folded in here:
+here comes v3 of this series, compared to v2[1] the following things
+changed:
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
 
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
+
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
+
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
+
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
+
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
+
+
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
+
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
+
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
+
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 -- 
-cheers,
-jose a. p-a
+2.47.3
