@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400212;
-	b=3KqZca9WKPhPfbSgM6+p9E5YozNiypAfL4Cj+y5hSm8VPFGSVuSFNEDaDOAi1GXQ/eVd
-	 H4DzpjjP29dM0kY5qY3QGVTA6nd0bWP454n5L7Qdtv1k8ZgMEeplQPus5AqSAbFFMS/cy
-	 YqYHbkFCc2rX9cJe5b9D6Hts1BxuWr6fsIOJv+x4qFd5dv/pc216+BWxRDILTBCZNsBuC
-	 F34NvLQ2MUYl9JxwHhUu/F7lwsX9QGDlJ4H+9tp4B4zGtcsFxV9EoEjj+2DBbiNop6ZrK
-	 j4l16infrZoV22AMiu/fe7XH5+DjrF46+ij1eGQHbp+rF/JQ9gG3LTibWHgCE8Hwsig==
+	t=1796400671;
+	b=gDdrzAJdFIzCMuvsaK8XbWajURTiEQ8/ERM8hR9kC5eEppfFZnbFyFmmaCebckWJmBDe
+	 8RUK+7QShWfO75PDk+D5C0NjhB7Iaur1LzBBxLAUzd8U2ijfni3C3l0AYfgPe67gTyH0K
+	 L/ENKxk1tkTje5Jhjx/ME5i+/sAIgSGzzAzs74lkOmt+0IQO0HocFEmhaptLsGPhWBSVw
+	 1Tj3SsnNvufSdc+Wx1sOm/W+XChToBUoY6FrizPA66MnalPYT/YJA8FKPMQ+L1WrYTpIz
+	 Xv75Q744pqe8VM0XKVuspF89E8j/ggJw8iJM/vhvgxuYj36vANTrKN36M8YZNVyc+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400671;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=a02M9wLFK/Qpje5jD067GlDo/ureJ1DrOCSzF1Mw0O4=;
-	b=R0C0bEWLJRw8pEmvAgdqdh9RThuDz+ZwrJZ1B7xXG+OfjQkBu1DiREiSKb0OkXKtSWy6
-	 OdsfvhLSeL9117go1uRyubtYUByomu80GqzJx7XY2djQ7ZzCrWAsdjUPU0k497/Ttv1oe
-	 BUIOmQN1l9y5pCikkxUjuwXyAHi2aFWYDR8y1b73sim2fc6shsAgKhnWsWaMf1IFz5I6/
-	 vGJ58nmb2+4lJ/+52i+6FOlhEidKSWJkC1txutlX5DlQL2mUgWIwJXBZO2GR40xGXsJet
-	 Zr09/2CHvnoyLzb+G3qK27UV2Ne10SCtPi2/bY8GTjCBASWyxDiDmpmXotEqxolJyHA==
+	bh=NhImPkPeQQ5tPTB+zCSB4vS1H8rZ7iiuA+Id+pEQKq0=;
+	b=cM5JzJI5v3FOWh+mlhKqPWiWAunBv1rqOX2w6WJcaPFZEq5ERGgpcTLBTLJtxmhvUP7y
+	 XpBRsMkrtM9PEzkcRwT7LJeXZm3bBNg02/ydYkbig64hC5CVyemA/K/CQgho7znVHH+DL
+	 DBXe3HtyEXvvpKtX0I1tsJxenPBY1NHGTk/O0aEi5J1qhu5xRO4miH6/+yTy06tAS70XC
+	 4LGWffRwuilEFY/ID6VMV+aPa4QA86SdH/G6ODtxbRSLWO1s4MsytyxhS5uZ3VsRl/ao1
+	 tiG3qoaNwItU6xTH8nPrrri9deKNYn6cmxNkZ663IW5LWdfb5eOPH4sDxkHAB7ymnkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ds2Jof58;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="r/bOSFPJ";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C63BB606A32F;
-	Fri,  4 Dec 2026 16:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63BB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1E94606A322;
+	Fri,  4 Dec 2026 16:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E94606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ds2Jof58
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=r/bOSFPJ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BF7814BF;
-	Fri,  4 Dec 2026 08:03:27 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F65014BF;
+	Fri,  4 Dec 2026 08:11:07 -0800 (PST)
 Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A916F3F632;
-	Fri,  4 Dec 2026 08:03:29 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7DBCB3F632;
+	Fri,  4 Dec 2026 08:11:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796400210; bh=mHvQQSQLHV3riJkVYOoTBFv1HjQSOxm7bKUOzozxKIc=;
+	t=1796400669; bh=NhImPkPeQQ5tPTB+zCSB4vS1H8rZ7iiuA+Id+pEQKq0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Ds2Jof58Ib08rho/jGHJLyVbgokhXD/jGz0N2SS4HT/z35Wxk245kWhk2Urv+bRrM
-	 c+l1y+ZLTHMHMSsd/C5GEI4t3JN0vCkp//qZWLFmP9EfTYzcL2fl/KCW0Iz3Rlan5A
-	 5qkP2U8FR66DrcuRY/n1pZO8ozvYSAdTn09dH5j4=
-Date: Fri, 4 Dec 2026 16:03:27 +0000
+	b=r/bOSFPJjoNY0RfYtc3aoaxdnEZILjfrKdqKjwC9nKigyYZ6HdMwqrRZsfaj3Fm0i
+	 dxkOh4XN6yO+Ibk9kxmh9iTT1y7rWyDz2a3snTaaoj+N/W/g4iT3CdQs/vGgx+QhD4
+	 11aNocfB3iZcKP+r731NJK7UjpJkGS/2uxHQqUUU=
+Date: Fri, 4 Dec 2026 16:11:07 +0000
 From: Leo Yan <leo.yan@arm.com>
 To: iav@iav.lv
 Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
@@ -58,11 +58,11 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Douglas Anderson <dianders@chromium.org>,
 	Petr Mladek <pmladek@suse.com>,
 	Feng Tang <feng.tang@linux.alibaba.com>
-Subject: Re: [PATCH RFC 01/10] Documentation: coresight: cpu-debug: Fix the
- module parameter name
-Message-ID: <20261204160327.GC3159023@e132581.arm.com>
+Subject: Re: [PATCH RFC 02/10] coresight: cpu-debug: Make the enable
+ parameter read-only in sysfs
+Message-ID: <20261204161107.GD3159023@e132581.arm.com>
 References: <20261127-b4-coresight-cpu-debug-lockup-v1-0-69d3ad1e0fc8@iav.lv>
- <20261127-b4-coresight-cpu-debug-lockup-v1-1-69d3ad1e0fc8@iav.lv>
+ <20261127-b4-coresight-cpu-debug-lockup-v1-2-69d3ad1e0fc8@iav.lv>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,15 +74,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-b4-coresight-cpu-debug-lockup-v1-1-69d3ad1e0fc8@iav.lv>
+In-Reply-To: <20261127-b4-coresight-cpu-debug-lockup-v1-2-69d3ad1e0fc8@iav.lv>
 
-On Fri, Nov 27, 2026 at 08:38:38AM +0200, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The parameter that enables the debugging is "enable"; the module has no
-> "debug" parameter.
-> 
-> Fixes: 0cd555c35131 ("doc: Add documentation for Coresight CPU debug")
+On Fri, Nov 27, 2026 at 08:38:39AM +0200, Igor Velkov via B4 Relay wrote:
+
+> Leave the parameter for the command line and for module load, and the
+> debugfs knob for run time, as the documentation describes. A set
+> callback that does what the knob does would also work, but one run-time
+> interface is enough.
+
+Makes sense to me.
+
+> Fixes: 2227b7c74634 ("coresight: add support for CPU debug module")
 > Signed-off-by: Igor Velkov <iav@iav.lv>
 
 Reviewed-by: Leo Yan <leo.yan@arm.com>
