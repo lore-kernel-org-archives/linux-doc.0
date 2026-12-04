@@ -1,75 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386770;
-	b=WFh1TqOG8M3pR6lveuKhUFxa5AtHYwDdKhJm2fRD6TSzAnplzsqGVJybl4//2/Z1b6uv
-	 jUvu7kerJFue9M7kvODZwgx/S4/PUF/Y0AZ0JcZe2PF3c/+L9z3sbk+PeW1mQrYzKDvFV
-	 gLhwcNTKKE9donGWBti8WZUzwIFDY8K4r+NKO6RWguBFqurb+ORtK6krDTVlbbjMV62fh
-	 nAOCWgMhMMWJcxS2hyaQ0qnZTmshzO2M5TSMY0e/qUZqZcgF+UA/Dxlza98S4Kp+f554s
-	 L7+xuBE29uXso5DTwddgrk7nNGmJLxZ1/jbSwUlQmQvxaaqwBzGYKtFx41/gFIqKy2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386770;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	b=ZZae/ZJuEJ2rFeaH/H03tHueMUACcbQZ1Tfg82LTB+h8nA/u+dGiLQTHLeMN5cie+WDw
-	 wML7znXaDKwj4qOWzlmx8MrMVg5j4oKmFtn/jeXvvPEyemPNwX916BjhozUR+uryixCsb
-	 4UaRui6E4iCoUmmibdofOg+zrkDPeegki5ZNGBmin+ccj2mAJsmdQN/jyzeC6zSa3YZK4
-	 7sn0hFa1vQBPaM9RcMd57z3ZkxnyRMSDYVYvVgw9ou5z19/ATWisVCmOs6fk/OXNGYbzH
-	 qc9DR4oycbFjST/F5cSLWE9+KX+LAgdXOKXrZELlr5Rh9CE1inW97CkvULJOclRexlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSNiqLx6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796387120;
+	b=B12s9B1V6wYaZenP7scYRIedMtHqfziY6U3NRmCIEjQizvLgR/ou7yw/KvmAMJDyhRsl
+	 1iapOln1JuSlhPuraj2QdV33aS/CvXqvz3W1/6NkIecH+9zuK7Ztok5Au6m1U0SWhGSAo
+	 J5lx+OYQknrccF9QGBCOHG+caAXBinRFozHV3R7hN4K3CE7uEdRoobP5luyjt7ubr8eZn
+	 WCKu9B90yXQGethu/0ExhC4YqpVXoJO75CR7WXREt5qYyNP93+Is2wn09CfTiQYIhVsfj
+	 WBwp9g4g1Qs97KYpqLhaAGCI2l/hIFOhSKd7wLeBzAmSJ8IG7jImT35Y02q6mA8n/8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387120;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QNyo6yC+zAxHPx2vSukv+80HGoFpP2FjstwS70y/YSY=;
+	b=XNfiXKtEXd8Ndb2vDA9rDM9Wva2v2lxWw51cdtHdf690/0kOH8ippAoDrV8panLQnogM
+	 Z8FCjUw54d/pDajZ2vJ4t3WyyroNY9lQvWKnDvyGmWHHIT0rrz6UZIQo2REWBe7A3YRu1
+	 J9UHFMJoIdu1++uxselKyq0fCy+6jcU9eefD+bd4eNlK4mwmCa6X0QY1ScCRl+aEjbqP0
+	 LMwfKLiCTqrEcTuMNQaTQC7EGUfUR+KN54eqO8FDk9kdtbOo0HCMEu0nMSceELM9/Jmmf
+	 SwoVosf3Sx/xCMGQcXMCrzitWBUraGEtT5I1F7/cWVrnVgu4pbQa6AmD538tbFGCArw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redadmin.org;
+	spf=pass smtp.mailfrom=redadmin.org;
+	dkim=pass header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b=Ct0UnmEI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
+Received: from www.redadmin.org (bc043154.ppp.asahi-net.or.jp [222.228.43.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E86606A322;
-	Fri,  4 Dec 2026 12:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94150606A322;
+	Fri,  4 Dec 2026 12:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94150606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=redadmin.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redadmin.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSNiqLx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21FD1F000CE;
-	Fri,  4 Dec 2026 12:19:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386769;
-	bh=Im4QfAsg2Hu8Oow5FozvUPgBYX9rcLOwFOBvYnm4ANg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mSNiqLx61YAoX21jIWO9Rr/A8NCQMs/5gkGx41CYBBKSR/Iy4ocGG//SEf0SbJEuZ
-	 RQLZ9kwKtO56JNEZzEe374yGIF4JZM3HqIIZHvyzShjoAsHLZTVZYWZU5ag+ZKW6n9
-	 Zp2qm+eGVVwP6oo5EMbAXTvV61rEfPaod4zPeiNVyl2czkdvnOHWyTLzGWP1ua+Kls
-	 deKksmRqf0U1Obso+B9rQzOPRQ1dgPOca2UJ2x0eHKmDkyYA20f1CqruqZkUJTHxlM
-	 k6pyYvmtfO+Vten/jeF0FTygI0dsPFRFGzQujV+sSJPKl8ByzMI+OkIY//X2LvzE8i
-	 g2nnByDJwHF4g==
-Date: Fri, 4 Dec 2026 12:19:14 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axKudfuJamQd_i0G@gremlin>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+	dkim=pass (1024-bit key, unprotected) header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b=Ct0UnmEI
+Received: from localhost (localhost [127.0.0.1])
+	by www.redadmin.org (Postfix) with ESMTP id 881F810A06517;
+	Fri,  4 Dec 2026 21:25:08 +0900 (JST)
+X-Virus-Scanned: amavis at redadmin.org
+Received: from www.redadmin.org ([127.0.0.1])
+ by localhost (redadmin.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h1NgbfTWyB-4; Fri,  4 Dec 2026 21:25:02 +0900 (JST)
+Authentication-Results: www.redadmin.org; arc=none smtp.remote-ip=127.0.0.1
+ARC-Seal: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256; cv=none;
+	t=1796387102;
+	b=S+t/n/U7+jTzOj3xwMxU/bGl41uxLP/Wzn5vsPgvSIlRGE3OqmhT1MzunPWxSrOTKCj1
+	 C0hr+f5XMBcge7mqv9EkvMS2UQ7pvvvKZRTjNbsjEJNwwCfi4+IWHFs5dpQz6TDcqT91k
+	 Y6tWVPO/61lPx8xxYWv8RnZ1lVhd5omrLQ=
+ARC-Message-Signature: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796387102;
+	h=DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QNyo6yC+zAxHPx2vSukv+80HGoFpP2FjstwS70y/YSY=;
+	b=FCZmyqZoVf3WXlzYdST7bHjyt39ehg87401S4PeluKeigwLholhqqVfEaBAPBeVZUCVi
+	 LSJq2tSWnAnbvkoMh6lMRUyemeNJVjMdhvCr+nrpHSD7UZSmA0qWqjkHRegXWSlp3lFyG
+	 twtl9J68VxQTYG7aiuCkeAycw4q2Oui2W4=
+ARC-Authentication-Results: i=1; www.redadmin.org; 
+	arc=none smtp.remote-ip=127.0.0.1
+Received: by www.redadmin.org (Postfix, from userid 1000)
+	id 8DEFF109EBF26; Fri,  4 Dec 2026 21:25:02 +0900 (JST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 www.redadmin.org 8DEFF109EBF26
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redadmin.org;
+	s=20231208space; t=1796387102;
+	bh=QNyo6yC+zAxHPx2vSukv+80HGoFpP2FjstwS70y/YSY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Ct0UnmEIE/XYMLTbgnU5tok2pQ0AMDEaHtpYb5Da/ZQjGqnIOstpL3WOtjbCm5dHX
+	 ut98ITG+FaGUHohHAbLgxwx2uw9k6GCfpmwPza/wbe9YpwK5dtriBSQZj8otWA0XAL
+	 ti1AkWS61r+LyliTDqn7UIYIf1M5mgo6kzw1vlrY=
+From: Akiyoshi Kurita <weibu@redadmin.org>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Akira Yokosawa <akiyks@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Akiyoshi Kurita <weibu@redadmin.org>
+Subject: [PATCH v1] docs/ja_JP: translate submitting-patches.rst (base tree)
+Date: Fri,  4 Dec 2026 21:24:59 +0900
+Message-ID: <20261204122459.372971-1-weibu@redadmin.org>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -79,137 +87,214 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> For the active/inactive LRU, madvise clears PG_referenced so that one more
-> access is not enough to reactivate a folio, and keeps PG_workingset on a
-> folio demoted out of the active list so its refault is still accounted as
-> a workingset refault (PSI).
->
-> MGLRU keeps that history in the folio's refs count instead, which now
-> lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> those bits directly corrupts the count. The two hints want different
-> things:
->
-> - MADV_COLD resets the count in folio_deactivate(), which also requests
->   deactivation.
-> - MADV_PAGEOUT clears non-workingset refs and caps the rest at
->   LRU_REFS_WORKINGSET after isolation, before handing the folio to
->   reclaim_pages(). The hint marks the folio as cold, so the
->   eviction shadow records the capped count and does not inflate the
->   eviction/refault counters of the hot tiers that drive aging, while
->   folios at or above the workingset threshold keep their PSI
->   classification.
->
-> PG_young is cleared for both LRUs as before, so the referenced walk does
-> not count stale history as a recent access.
->
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+Translate the sections on explicit In-Reply-To headers
+and providing base tree information into Japanese.
 
-It'd be nice for us to figure out a way eventually to make this modular re:
-reclaim backends.
+Preserve the original command examples and reStructuredText markup.
 
-The implementation looks sensible and you're breaking things out sensibly also
-so not objecting to it though :)
+Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
+---
+ .../ja_JP/process/submitting-patches.rst      | 84 +++++++++++++++++++
+ 1 file changed, 84 insertions(+)
 
-Also hopefully Gregory's rework of the cold/pageout bits can make this even
-nicer (I realise I owe review on that, swamped etc. :)
+diff --git a/Documentation/translations/ja_JP/process/submitting-patches.rs=
+t b/Documentation/translations/ja_JP/process/submitting-patches.rst
+index c98ef4b5b527..383f2212e739 100644
+--- a/Documentation/translations/ja_JP/process/submitting-patches.rst
++++ b/Documentation/translations/ja_JP/process/submitting-patches.rst
+@@ -892,3 +892,87 @@ From =E8=A1=8C
+   ...
+=20
+ =E9=81=A9=E5=88=87=E3=81=AA=E3=83=91=E3=83=83=E3=83=81=E5=BD=A2=E5=BC=8F=
+=E3=81=AE=E8=A9=B3=E7=B4=B0=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=81=AF=E3=
+=80=81=E4=BB=A5=E4=B8=8B=E3=81=AE=E8=B3=87=E6=96=99=E3=82=92=E5=8F=82=E7=85=
+=A7=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82
++
++.. _jp_explicit_in_reply_to:
++
++=E6=98=8E=E7=A4=BA=E7=9A=84=E3=81=AA In-Reply-To =E3=83=98=E3=83=83=E3=83=
+=80=E3=83=BC
++------------------------------
++
++=E3=83=91=E3=83=83=E3=83=81=E3=82=92=E4=BB=A5=E5=89=8D=E3=81=AE=E9=96=A2=
+=E9=80=A3=E3=81=99=E3=82=8B=E8=AD=B0=E8=AB=96=E3=81=A8=E7=B5=90=E3=81=B3=E4=
+=BB=98=E3=81=91=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB=E3=80=81
++``git send-email`` =E3=81=AA=E3=81=A9=E3=82=92=E4=BD=BF=E7=94=A8=E3=81=97=
+=E3=81=A6=E3=80=81``In-Reply-To:`` =E3=83=98=E3=83=83=E3=83=80=E3=83=BC=E3=
+=82=92
++=E6=89=8B=E5=8B=95=E3=81=A7=E8=BF=BD=E5=8A=A0=E3=81=99=E3=82=8B=E3=81=A8=
+=E5=BD=B9=E7=AB=8B=E3=81=A4=E5=A0=B4=E5=90=88=E3=81=8C=E3=81=82=E3=82=8A=E3=
+=81=BE=E3=81=99=E3=80=82=E4=BE=8B=E3=81=88=E3=81=B0=E3=80=81=E3=83=90=E3=82=
+=B0=E4=BF=AE=E6=AD=A3=E3=83=91=E3=83=83=E3=83=81=E3=82=92
++=E3=81=9D=E3=81=AE=E3=83=90=E3=82=B0=E3=81=AE=E5=A0=B1=E5=91=8A=E3=83=A1=
+=E3=83=BC=E3=83=AB=E3=81=AB=E9=96=A2=E9=80=A3=E4=BB=98=E3=81=91=E3=82=8B=E5=
+=A0=B4=E5=90=88=E3=81=A7=E3=81=99=E3=80=82
++
++=E3=81=9F=E3=81=A0=E3=81=97=E3=80=81=E8=A4=87=E6=95=B0=E3=81=AE=E3=83=91=
+=E3=83=83=E3=83=81=E3=81=8B=E3=82=89=E3=81=AA=E3=82=8B=E3=82=B7=E3=83=AA=E3=
+=83=BC=E3=82=BA=E3=81=A7=E3=81=AF=E3=80=81=E9=80=9A=E5=B8=B8=E3=80=81=E5=8F=
+=A4=E3=81=84=E3=83=90=E3=83=BC=E3=82=B8=E3=83=A7=E3=83=B3=E3=81=AE
++=E3=82=B7=E3=83=AA=E3=83=BC=E3=82=BA=E3=81=AB=E9=96=A2=E9=80=A3=E4=BB=98=
+=E3=81=91=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB ``In-Reply-To:`` =E3=82=92=E4=
+=BD=BF=E7=94=A8=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=AF
++=E9=81=BF=E3=81=91=E3=81=9F=E6=96=B9=E3=81=8C=E3=82=88=E3=81=84=E3=81=A7=
+=E3=81=97=E3=82=87=E3=81=86=E3=80=82=E3=81=93=E3=82=8C=E3=81=AB=E3=82=88=E3=
+=82=8A=E3=80=81=E8=A4=87=E6=95=B0=E3=81=AE=E3=83=90=E3=83=BC=E3=82=B8=E3=83=
+=A7=E3=83=B3=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=8C
++=E3=83=A1=E3=83=BC=E3=83=AB=E3=82=BD=E3=83=95=E3=83=88=E4=B8=8A=E3=81=A7=
+=E7=AE=A1=E7=90=86=E3=81=97=E3=81=8D=E3=82=8C=E3=81=AA=E3=81=84=E3=81=BB=E3=
+=81=A9=E8=A4=87=E9=9B=91=E3=81=AA=E5=8F=82=E7=85=A7=E9=96=A2=E4=BF=82=E3=82=
+=92=E5=BD=A2=E6=88=90=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=82=92
++=E9=98=B2=E3=81=92=E3=81=BE=E3=81=99=E3=80=82
++
++=E4=BB=A5=E5=89=8D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=82=B7=E3=83=AA=
+=E3=83=BC=E3=82=BA=E3=81=B8=E3=81=AE=E3=83=AA=E3=83=B3=E3=82=AF=E3=81=8C=E5=
+=BD=B9=E7=AB=8B=E3=81=A4=E5=A0=B4=E5=90=88=E3=81=AF=E3=80=81
++https://lore.kernel.org/ =E3=81=AE=E3=83=AA=E3=83=80=E3=82=A4=E3=83=AC=E3=
+=82=AF=E3=82=BF=E3=83=BC=E3=82=92=E4=BD=BF=E7=94=A8=E3=81=A7=E3=81=8D=E3=81=
+=BE=E3=81=99=E3=80=82
++=E4=BE=8B=E3=81=88=E3=81=B0=E3=80=81=E3=82=AB=E3=83=90=E3=83=BC=E3=83=AC=
+=E3=82=BF=E3=83=BC=E3=81=AE=E6=9C=AC=E6=96=87=E3=81=AB=E4=BB=A5=E5=89=8D=E3=
+=81=AE=E3=83=90=E3=83=BC=E3=82=B8=E3=83=A7=E3=83=B3=E3=81=B8=E3=81=AE=E3=83=
+=AA=E3=83=B3=E3=82=AF=E3=82=92
++=E8=A8=98=E8=BC=89=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=E3=81=A7=
+=E3=81=8D=E3=81=BE=E3=81=99=E3=80=82
++
++
++=E3=83=99=E3=83=BC=E3=82=B9=E3=83=84=E3=83=AA=E3=83=BC=E6=83=85=E5=A0=B1=
+=E3=81=AE=E6=8F=90=E4=BE=9B
++----------------------
++
++=E4=BB=96=E3=81=AE=E9=96=8B=E7=99=BA=E8=80=85=E3=81=8C=E3=83=91=E3=83=83=
+=E3=83=81=E3=82=92=E5=8F=97=E3=81=91=E5=8F=96=E3=82=8A=E3=80=81=E3=83=AC=E3=
+=83=93=E3=83=A5=E3=83=BC=E3=82=92=E9=96=8B=E5=A7=8B=E3=81=99=E3=82=8B=E9=9A=
+=9B=E3=81=AB=E3=81=AF=E3=80=81
++=E3=81=9D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=8C=E3=81=A9=E3=81=AE=
+=E3=83=99=E3=83=BC=E3=82=B9=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=E3=82=84=E3=
+=83=96=E3=83=A9=E3=83=B3=E3=83=81=E3=81=AB=E9=81=A9=E7=94=A8=E3=81=95=E3=82=
+=8C=E3=82=8B=E3=82=82=E3=81=AE=E3=81=AA=E3=81=AE=E3=81=8B=E3=82=92
++=E6=8A=8A=E6=8F=A1=E3=81=A7=E3=81=8D=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=
+=E4=B8=8D=E5=8F=AF=E6=AC=A0=E3=81=A7=E3=81=99=E3=80=82=E7=8F=BE=E5=9C=A8=E3=
+=81=AF=E5=A4=9A=E6=95=B0=E3=81=AE=E3=83=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=83=
+=BC=E3=83=84=E3=83=AA=E3=83=BC=E3=81=8C
++=E5=AD=98=E5=9C=A8=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=80=81=E3=81=93=
+=E3=81=AE=E6=83=85=E5=A0=B1=E3=81=AF=E7=89=B9=E3=81=AB=E9=87=8D=E8=A6=81=E3=
+=81=A7=E3=81=99=E3=80=82=E5=89=8D=E8=BF=B0=E3=81=97=E3=81=9F
++MAINTAINERS =E3=83=95=E3=82=A1=E3=82=A4=E3=83=AB=E3=81=AE **T:** =E3=82=A8=
+=E3=83=B3=E3=83=88=E3=83=AA=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=82=82
++=E5=86=8D=E5=BA=A6=E7=A2=BA=E8=AA=8D=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=
+=E3=81=95=E3=81=84=E3=80=82
++
++=E3=83=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=83=BC=E3=81=8C=E3=83=AC=E3=83=93=
+=E3=83=A5=E3=83=BC=E3=82=92=E9=96=8B=E5=A7=8B=E3=81=99=E3=82=8B=E5=89=8D=E3=
+=81=AB=E3=80=81=E6=8F=90=E5=87=BA=E3=81=95=E3=82=8C=E3=81=9F=E3=83=91=E3=83=
+=83=E3=83=81=E3=81=AE=E5=93=81=E8=B3=AA=E3=82=92
++=E7=A2=BA=E8=AA=8D=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=80=81=E4=B8=80=
+=E9=80=A3=E3=81=AE=E3=83=86=E3=82=B9=E3=83=88=E3=82=92=E5=AE=9F=E8=A1=8C=E3=
+=81=97=E3=82=88=E3=81=86=E3=81=A8=E3=81=99=E3=82=8B=E8=87=AA=E5=8B=95 CI
++=E3=83=97=E3=83=AD=E3=82=BB=E3=82=B9=E3=81=AB=E3=81=A8=E3=81=A3=E3=81=A6=
+=E3=81=AF=E3=80=81=E3=81=95=E3=82=89=E3=81=AB=E9=87=8D=E8=A6=81=E3=81=A7=E3=
+=81=99=E3=80=82
++
++``git format-patch`` =E3=82=92=E4=BD=BF=E7=94=A8=E3=81=97=E3=81=A6=E3=83=
+=91=E3=83=83=E3=83=81=E3=82=92=E7=94=9F=E6=88=90=E3=81=99=E3=82=8B=E5=A0=B4=
+=E5=90=88=E3=81=AF=E3=80=81
++``--base`` =E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=82=92=E6=8C=87=
+=E5=AE=9A=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=A7=E3=80=81=E3=83=99=E3=
+=83=BC=E3=82=B9=E3=83=84=E3=83=AA=E3=83=BC=E6=83=85=E5=A0=B1=E3=82=92
++=E6=8F=90=E5=87=BA=E3=81=99=E3=82=8B=E3=83=91=E3=83=83=E3=83=81=E3=81=AB=
+=E8=87=AA=E5=8B=95=E7=9A=84=E3=81=AB=E5=90=AB=E3=82=81=E3=82=8B=E3=81=93=E3=
+=81=A8=E3=81=8C=E3=81=A7=E3=81=8D=E3=81=BE=E3=81=99=E3=80=82
++=E3=81=93=E3=81=AE=E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=82=92=
+=E6=9C=80=E3=82=82=E7=B0=A1=E5=8D=98=E3=81=8B=E3=81=A4=E4=BE=BF=E5=88=A9=E3=
+=81=AB=E4=BD=BF=E7=94=A8=E3=81=99=E3=82=8B=E6=96=B9=E6=B3=95=E3=81=AF=E3=80=
+=81
++=E7=89=B9=E5=AE=9A=E3=81=AE=E4=BD=9C=E6=A5=AD=E7=94=A8=E3=83=96=E3=83=A9=
+=E3=83=B3=E3=83=81=E3=82=92=E5=88=A9=E7=94=A8=E3=81=99=E3=82=8B=E3=81=93=E3=
+=81=A8=E3=81=A7=E3=81=99::
++
++    $ git checkout -t -b my-topical-branch master
++    Branch 'my-topical-branch' set up to track local branch 'master'.
++    Switched to a new branch 'my-topical-branch'
++
++    [perform your edits and commits]
++
++    $ git format-patch --base=3Dauto --cover-letter -o outgoing/ master
++    outgoing/0000-cover-letter.patch
++    outgoing/0001-First-Commit.patch
++    outgoing/...
++
++``outgoing/0000-cover-letter.patch`` =E3=82=92=E7=B7=A8=E9=9B=86=E3=81=99=
+=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB=E9=96=8B=E3=81=8F=E3=81=A8=E3=80=81
++=E6=9C=AB=E5=B0=BE=E3=81=AB ``base-commit:`` =E3=83=88=E3=83=AC=E3=83=BC=
+=E3=83=A9=E3=83=BC=E3=81=8C=E8=BF=BD=E5=8A=A0=E3=81=95=E3=82=8C=E3=81=A6=E3=
+=81=84=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C
++=E3=82=8F=E3=81=8B=E3=82=8A=E3=81=BE=E3=81=99=E3=80=82=E3=81=93=E3=82=8C=
+=E3=81=AB=E3=82=88=E3=82=8A=E3=80=81=E3=83=AC=E3=83=93=E3=83=A5=E3=83=BC=E3=
+=82=A2=E3=82=84 CI =E3=83=84=E3=83=BC=E3=83=AB=E3=81=AF=E3=80=81
++=E7=AB=B6=E5=90=88=E3=82=92=E5=BF=83=E9=85=8D=E3=81=99=E3=82=8B=E3=81=93=
+=E3=81=A8=E3=81=AA=E3=81=8F ``git am`` =E3=82=92=E9=81=A9=E5=88=87=E3=81=AB=
+=E5=AE=9F=E8=A1=8C=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB
++=E5=BF=85=E8=A6=81=E3=81=AA=E6=83=85=E5=A0=B1=E3=82=92=E5=BE=97=E3=82=89=
+=E3=82=8C=E3=81=BE=E3=81=99::
++
++    $ git checkout -b patch-review [base-commit-id]
++    Switched to a new branch 'patch-review'
++    $ git am patches.mbox
++    Applying: First Commit
++    Applying: ...
++
++=E3=81=93=E3=81=AE=E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=81=AE=
+=E8=A9=B3=E7=B4=B0=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=81=AF=E3=80=81``m=
+an git-format-patch`` =E3=82=92
++=E5=8F=82=E7=85=A7=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=
+=E3=80=82
++
++.. note::
++
++    ``--base`` =E6=A9=9F=E8=83=BD=E3=81=AF git =E3=83=90=E3=83=BC=E3=82=B8=
+=E3=83=A7=E3=83=B3 2.9.0 =E3=81=A7=E5=B0=8E=E5=85=A5=E3=81=95=E3=82=8C=E3=
+=81=BE=E3=81=97=E3=81=9F=E3=80=82
++
++=E3=83=91=E3=83=83=E3=83=81=E3=81=AE=E7=94=9F=E6=88=90=E3=81=AB git =E3=82=
+=92=E4=BD=BF=E7=94=A8=E3=81=97=E3=81=AA=E3=81=84=E5=A0=B4=E5=90=88=E3=81=A7=
+=E3=82=82=E3=80=81=E4=BD=9C=E6=A5=AD=E3=81=AE=E5=9F=BA=E7=82=B9=E3=81=A8=E3=
+=81=AA=E3=81=A3=E3=81=9F
++=E3=83=84=E3=83=AA=E3=83=BC=E3=81=AE=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=
+=E3=83=8F=E3=83=83=E3=82=B7=E3=83=A5=E3=82=92=E7=A4=BA=E3=81=99=E3=81=9F=E3=
+=82=81=E3=81=AB=E3=80=81=E5=90=8C=E3=81=98 ``base-commit``
++=E3=83=88=E3=83=AC=E3=83=BC=E3=83=A9=E3=83=BC=E3=82=92=E5=90=AB=E3=82=81=
+=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=E3=81=A7=E3=81=8D=E3=81=BE=E3=81=99=E3=
+=80=82
++
++=E3=81=93=E3=81=AE=E6=83=85=E5=A0=B1=E3=81=AF=E3=80=81=E3=82=AB=E3=83=90=
+=E3=83=BC=E3=83=AC=E3=82=BF=E3=83=BC=E3=81=BE=E3=81=9F=E3=81=AF=E3=83=91=E3=
+=83=83=E3=83=81=E3=82=B7=E3=83=AA=E3=83=BC=E3=82=BA=E3=81=AE=E6=9C=80=E5=88=
+=9D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=AB
++=E8=BF=BD=E5=8A=A0=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=
+=E3=80=82=E9=85=8D=E7=BD=AE=E3=81=99=E3=82=8B=E5=A0=B4=E6=89=80=E3=81=AF ``=
+---`` =E5=8C=BA=E5=88=87=E3=82=8A=E8=A1=8C=E3=82=88=E3=82=8A=E4=B8=8B=E3=80=
+=81
++=E3=81=BE=E3=81=9F=E3=81=AF=E4=BB=96=E3=81=AE=E3=81=99=E3=81=B9=E3=81=A6=
+=E3=81=AE=E5=86=85=E5=AE=B9=E3=81=AE=E6=9C=AB=E5=B0=BE=E3=81=A7=E3=80=81=E3=
+=83=A1=E3=83=BC=E3=83=AB=E3=81=AE=E7=BD=B2=E5=90=8D=E3=81=AE=E7=9B=B4=E5=89=
+=8D=E3=81=AB=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82
++
++=E3=83=99=E3=83=BC=E3=82=B9=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=E3=81=AF=
+=E3=80=81=E5=85=AC=E5=BC=8F=E3=81=AE=E3=83=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=
+=83=BC=E3=83=84=E3=83=AA=E3=83=BC=E3=81=BE=E3=81=9F=E3=81=AF mainline =E3=
+=83=84=E3=83=AA=E3=83=BC=E3=81=AB
++=E5=AD=98=E5=9C=A8=E3=81=99=E3=82=8B=E3=82=82=E3=81=AE=E3=82=92=E6=8C=87=
+=E5=AE=9A=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82=E8=
+=87=AA=E5=88=86=E3=81=A0=E3=81=91=E3=81=8C=E3=82=A2=E3=82=AF=E3=82=BB=E3=82=
+=B9=E3=81=A7=E3=81=8D=E3=82=8B
++=E5=86=85=E9=83=A8=E3=83=84=E3=83=AA=E3=83=BC=E3=81=AE=E3=82=B3=E3=83=9F=
+=E3=83=83=E3=83=88=E3=82=92=E6=8C=87=E5=AE=9A=E3=81=97=E3=81=A6=E3=82=82=E3=
+=80=81=E4=BB=96=E3=81=AE=E9=96=8B=E7=99=BA=E8=80=85=E3=81=AB=E3=81=AF=E5=BD=
+=B9=E7=AB=8B=E3=81=A1=E3=81=BE=E3=81=9B=E3=82=93=E3=80=82
+--=20
+2.52.1
 
-> ---
->  mm/madvise.c | 50 ++++++++++++++++++++++++++++++++++++--------------
->  1 file changed, 36 insertions(+), 14 deletions(-)
->
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 227f1c759668..28ffaf921e9f 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
->  				     FPB_MERGE_YOUNG_DIRTY);
->  }
->
-> +static void madvise_cold_prep_folio(struct folio *folio)
-> +{
-> +	/*
-> +	 * For the active/inactive LRU, a folio demoted out of the active
-> +	 * list should have PG_workingset so its refault is still accounted
-> +	 * as a workingset refault, and the referenced bit always needs to
-> +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-> +	 */
-> +	if (!lru_gen_enabled()) {
-> +		folio_clear_lru_refs(folio);
-> +		if (folio_test_active(folio))
-> +			folio_set_workingset(folio);
-> +	} else {
-> +		folio_test_clear_young(folio);
-> +	}
-> +}
-> +
-> +static void madvise_pageout_prep_folio(struct folio *folio)
-> +{
-> +	unsigned int refs = folio_lru_refs(folio);
-> +
-> +	/*
-> +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> +	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-> +	 * should not record its hotness in the high tier counters, but
-> +	 * the workingset classification is preserved for PSI.
-> +	 */
-> +	if (lru_gen_enabled())
-> +		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-> +}
-> +
->  static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  				unsigned long addr, unsigned long end,
->  				struct mm_walk *walk)
-> @@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
->  		}
->
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
-> @@ -552,18 +582,10 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
->  			tlb_remove_tlb_entries(tlb, pte, nr, addr);
->  		}
->
-> -		/*
-> -		 * We are deactivating a folio for accelerating reclaiming.
-> -		 * VM couldn't reclaim the folio unless we clear PG_young.
-> -		 * As a side effect, it makes confuse idle-page tracking
-> -		 * because they will miss recent referenced history.
-> -		 */
-> -		folio_clear_referenced(folio);
-> -		folio_test_clear_young(folio);
-> -		if (folio_test_active(folio))
-> -			folio_set_workingset(folio);
-> +		madvise_cold_prep_folio(folio);
->  		if (pageout) {
->  			if (folio_isolate_lru(folio)) {
-> +				madvise_pageout_prep_folio(folio);
->  				if (folio_test_unevictable(folio))
->  					folio_putback_lru(folio);
->  				else
->
-> --
-> 2.56.1
->
->
-
---
-Cheers, Lorenzo
