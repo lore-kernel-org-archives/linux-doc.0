@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401678;
-	b=kV3dm9PWkHUZjS6u4i3kyqV0QbEB1o5g54lal+9fk7ZZPfcu1nhYLfgWoYW7PN2/HAfS
-	 j37g2lGb/z1/ACgIMY7SHQbihK01V2pVmbepsHdEmluMZF9d+OkoMMReTNtmmRIqv8NqY
-	 F9RnsI3NqZsTeXn7bv2BZOppC1P1Z6/8FV2tJ2R1K7lY2ELWv43hqGDrEvz2N8rUr2Dky
-	 N+KViNYh5A2o54GCkNH3FaXbio2R3OfN/Mn35gW15Zlx0lGdcl40jK37Glm5XOYDOb97G
-	 LwkM67/19M6E4OYEYd4FhkA+405rE1wPKv7nBsec4+7HniEoZ6e8pXdvMqFVnbBlkbw==
+	t=1796401696;
+	b=WtSNIk8R90JoymypJAm6k8BiLMLej2KY4XBbKwLAuSTudLNn25ewsZ8VoU3AspgKAZUS
+	 Oz7UJ/SzGylZfPN3fBKVwfvH6TKQlpRZ6lwDLXbIPZV3giH9UvhwNWaYa5Nb6mfzaNTAt
+	 MR46aYyPEk44q6GgpU4S2vUlQcUjq+DQ4uSo8R7LpsFIagaxY/WuexwPxp3iHijaZMlLj
+	 i47LRUF/OjmA8b+ifVci9HxZKpWm7BQhKbZsI+Qa6GhiRZXe2+86TGoIxwrEncNYhIB+R
+	 DauPdC67sXIwfseO7UI8zQfaCfTwTq6aW/3/TwQ3YCSNsVcpERE3od+CZNApxf7TCjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ytm8fd6whRx+25y8ADBsNQuX7TeR+E/2oxToW/6StCY=;
-	b=u7cMaBi4th6KnqGDiSdvZd0M3t3k4L+kpr02BCoIhOrokgIMq9bax8LbLRTsNz6naJA0
-	 bpoMIPjjhpuvhTEKnGRG/c7YVQGAQu3Q5SoedBx0AglKQ2p8+FKZ2fLpw1CV4EoU83EqA
-	 Eh3GRT6DOTyF8zz3G1e1xPPquAWKcANqPoEJcKbGmMkSEGcwZUA7NnEFiFrOfsqulCPVm
-	 Dd/bVSG5sQe1fvOgF2zEbTID/6icSHP/1xD50muVix3ecShOsgplf48LaJw+ALE59/ucr
-	 m4F6NePHx5994AxnjQX1FUWsVNzn4nOc0WutAg2B2zkiKo5WR0TryN5vbZmD1u5Nf/g==
+	bh=n9HYx0ccBJzTsMRzi60ol3eN3/NUzLAwUmHuiLJjE74=;
+	b=Gpf+bVB7Kn4CWdJNOyN3Ye0wWRQpz0c2NYdJoP/lk+gQaahCezhCaFwRf8TNkHZoUO/T
+	 9QWIqZu0LDq5yffh2QApejxytWhKpGSHtQ+iIus3Is0URGiOPndRl8CQY6EpRqNajyDOB
+	 ZqNdLmS3uINqOxWqzZVv4Gbm0LJGNUU8zhBBsJ5nkvyuarlAR9datDJaOSA20uhPg17xw
+	 EvKehQnNnULfUs1Vye2k25+Xu5mkl0t7wW3BaBmjQOVOvDCj/Pikb0EzFoaGt+aTv6Rcj
+	 VGCN69Uu3tWhLpTkL+I7UBsmw4zZjRK9MNXRkHF/7ZOW6ouleMCz0ywBmna7+fWU+fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2bX2dqW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2eA4Z38;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7526F606A322;
-	Fri,  4 Dec 2026 16:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDAE606A32C;
+	Fri,  4 Dec 2026 16:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2bX2dqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58831F000CE;
-	Fri,  4 Dec 2026 16:27:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2eA4Z38
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773EA1F000C2;
+	Fri,  4 Dec 2026 16:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401678;
-	bh=ytm8fd6whRx+25y8ADBsNQuX7TeR+E/2oxToW/6StCY=;
+	s=k20260515; t=1796401695;
+	bh=n9HYx0ccBJzTsMRzi60ol3eN3/NUzLAwUmHuiLJjE74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e2bX2dqWBx93OkZfFj8jpldPpq4Pm/pw2XQASluFGWLdI6q6TZMBvSLJasXIjZbfb
-	 5j9NYjEKk9bad/Y6nxqkjZZmPQbNxbKFMqj+9J7O2t0j70T7jCu/r1utoFpO2I8Cra
-	 bjtg0jPsdrT+yG7u3XbRHi/NNpZhKXtmQ5mYUpacR1fSFd67OrBSKb/hHWNfl/Uv3J
-	 zgFMGmXmYPfHP7/0SOvr8KdHwqyIPeXCW39FRyx5dI5K7Acx6RO7GhrcNBoJ8vPxto
-	 uHcglOnnUnNEMLWUfufDVyBSOdVDk8z43Hv/ZCgTINUbL39tuElc0yRMu60MCxBEAi
-	 C916Duzz9GL7Q==
+	b=K2eA4Z38FMN7uZ8rhpj6zHy/4gbZlMqPQP/sJjoRQJ+NZLLK4zHQT4qxuqwcopY4H
+	 76/cIAvlebaU9L7VkYymHNqimGkO2+Q1nHmxi7r5zB8yNUOQuC4YIYgRXPLxW91/hj
+	 RGzNfR72CaIe3JGVKxw42evCO71gbGS0Uw2l46UlEkVJjM9mktIJ3uf12egcpX/ch3
+	 LHyjUBIDu50RKAUuwnVZjgOLJ3RmMMdza/CYNYZ1MtJvQ7KUIXwco9jX9IBEEmxQW8
+	 aYPACIcgX1TFLNfqABKR+tS2k2+vZfOVp5zKjGuZoL7zMmS1VEJfI1++Z37gqrGNMz
+	 lJWq5nZrnqdtg==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -87,9 +87,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 02/15] net: Add memory providers that only feed XDP
-Date: Fri,  4 Dec 2026 17:27:07 +0100
-Message-ID: <20261204162723.755897-3-bjorn@kernel.org>
+Subject: [PATCH net-next v2 04/15] xdp: Run programs on XDP-only buffers
+Date: Fri,  4 Dec 2026 17:27:09 +0100
+Message-ID: <20261204162723.755897-5-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
 References: <20261204162723.755897-1-bjorn@kernel.org>
@@ -105,388 +105,360 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, the core requires header split for memory providers and
-refuses native XDP next to them, as they serve payload to the stack.
-The AF_XDP provider later in this series feeds only XDP.
+The AF_XDP provider needs native XDP to steer packets and for the RX
+metadata kfuncs. XDP reads its UMEM chunks through the kernel mapping,
+but userspace may write them at any time. Currently, multi-buffer
+shared info, XDP_TX and redirect frames, and XDP_PASS skbs live in the
+buffer.
 
-Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
-both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
-install fails on others.
+Run programs on such XDP-only buffers, but keep kernel structures out
+of them.
 
-The provider takes no lock. With the flag, the driver lets one context
-at a time use the queue's buffers, its NAPI or an operation that runs
-only while that NAPI cannot use the rings. It runs that NAPI once
-after the queue starts, so that a queue that starts with FILL empty
-asks for a wakeup, and passes the buffers only to the queue's AF_XDP
-socket.
+The core tells an XDP-only head by its address, with one range check
+under a static key, so other buffers pay nothing while no provider is
+bound. Such a buffer keeps its shared info in the provider.
+Registering such a page pool without its RX queue fails with
+-EOPNOTSUPP.
 
-Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
-its page pools exist.
+The core turns XDP_TX and XDP_PASS of these buffers into XDP_DROP, so
+drivers need no checks. Frame and skb construction refuse these
+buffers, so devmap and cpumap drop them.
 
-Until now, classic zero copy could not bind next to any provider of
-the device. Refuse it only next to providers that block native XDP.
+The kernel takes bounds only from its own fields, and a helper that
+reads bytes twice must check a copy.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 
 Notes (v2changes):
     Changes in v2:
-    - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
-      call before the page pools of a queue exist.
-    - Refuse classic zero copy, also through netkit, only next to
-      providers that block native XDP, so that it binds next to an
-      XDP-only provider on another queue of the device, in either order
-      (Sashiko).
-    - Say that the private data of such a provider starts with its
-      net_iov area, and that a driver that sets the flag lets one context
-      at a time use the buffers of the queue and runs its NAPI once after
-      a start, as the provider takes no lock.
-    - Say in a comment that the core counts an XDP-only provider as
-      unreadable.
+    - Rename from "xdp: Run programs on buffers that must not hold kernel
+      structures".
+    - Keep the shared info of XDP-only buffers in the provider, with the
+      queue only pointing to it. In v1 the queue owned it, which breaks
+      for drivers that copy their queue info.
+    - Take the frame and skb refusals of v1 patch 2. The rest of that
+      patch went to net as a series of its own, which covers classic zero
+      copy too (Maciej). The frame and skb paths of classic zero copy stay
+      as they are.
+    - XDP_PASS and XDP_TX stay drops in this posting. A follow-up adds
+      them as copies (Maciej).
+    - Call the buffers XDP-only rather than sink buffers, also in the
+      names of their flag, test and static key.
 
- drivers/net/netkit.c                    |  2 +-
- include/linux/netdevice.h               |  1 +
- include/net/netdev_queues.h             |  1 +
- include/net/page_pool/helpers.h         |  4 +-
- include/net/page_pool/memory_provider.h | 19 +++++++++
- include/net/page_pool/types.h           | 23 ++++++++++-
- net/core/dev.c                          | 21 +++++++++-
- net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
- net/core/page_pool.c                    | 16 ++++++--
- net/ethtool/rings.c                     |  5 ++-
- net/xdp/xsk_buff_pool.c                 |  2 +-
- 11 files changed, 126 insertions(+), 19 deletions(-)
+ include/net/netmem.h          |  9 ++++-
+ include/net/page_pool/types.h |  7 ++--
+ include/net/xdp.h             | 70 ++++++++++++++++++++++++++++++++++-
+ net/core/xdp.c                | 55 +++++++++++++++++++++++++++
+ 4 files changed, 135 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 82e608e733d9..b1f8e3b9292a 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct netdev_bpf *xdp)
- 		ret = -EOPNOTSUPP;
- 		goto out;
- 	}
--	if (!create || !dev_get_min_mp_channel_count(phys))
-+	if (!create || !dev_mp_blocks_xdp(phys))
- 		ret = phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
- out:
- 	netdev_unlock(phys);
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 694b6d29f680..9e542d793df7 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
- u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
- 
- u32 dev_get_min_mp_channel_count(const struct net_device *dev);
-+bool dev_mp_blocks_xdp(const struct net_device *dev);
- 
- int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
- int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
-diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
-index c5335e935b7d..813388778797 100644
---- a/include/net/netdev_queues.h
-+++ b/include/net/netdev_queues.h
-@@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int rxq,
- 			 struct netdev_queue_config *qcfg);
- 
- bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rxq_idx);
-+bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_idx);
- 
- /**
-  * DOC: Lockless queue stopping / waking helpers.
-diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/helpers.h
-index 28635ce9454e..e3cca0a8efa1 100644
---- a/include/net/page_pool/helpers.h
-+++ b/include/net/page_pool/helpers.h
-@@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page_pool *pool, int new_nid)
-  * kernel. This will only be the case if user space bound a memory provider (mp)
-  * which returns unreadable memory to the queue served by the page pool.
-  * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
-- * this helper will return false. See also netif_rxq_has_unreadable_mp().
-+ * this helper will return false. An XDP-only mp is unreadable here too,
-+ * though netif_rxq_has_unreadable_mp() leaves it out, as its queue needs
-+ * no header split.
-  *
-  * Return: true if memory allocated by the page pool may be unreadable
-  */
-diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-index bceb5f7740e2..ae300f9504d0 100644
---- a/include/net/page_pool/memory_provider.h
-+++ b/include/net/page_pool/memory_provider.h
-@@ -19,6 +19,24 @@ struct sk_buff;
-  * Per-provider custom logic must be delegated to memory_provider_ops rather
-  * than handled directly in page_pool core code.
-  */
-+
-+/**
-+ * enum mp_flags - how a memory provider differs from the default
-+ * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the stack.
-+ *	They back the RX page pools of the queue that set
-+ *	%PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, and
-+ *	native XDP may run next to them.
-+ *	XDP may read them, but userspace may write them at any time,
-+ *	so the kernel must keep its own data out of them.
-+ *	The core finds the &net_iov_area of such a provider at the start
-+ *	of &page_pool.mp_priv, which must point to a struct that begins
-+ *	with one. The driver uses the buffers of the queue from one
-+ *	context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
-+ */
-+enum mp_flags {
-+	MP_XDP_ONLY		= BIT(0),
-+};
-+
- struct memory_provider_ops {
- 	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
- 	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
-@@ -27,6 +45,7 @@ struct memory_provider_ops {
- 	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
- 		       struct netdev_rx_queue *rxq);
- 	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
-+	u32 flags;
+diff --git a/include/net/netmem.h b/include/net/netmem.h
+index 5d3ec8554fb0..9a3994fb12ab 100644
+--- a/include/net/netmem.h
++++ b/include/net/netmem.h
+@@ -68,6 +68,7 @@ DECLARE_STATIC_KEY_FALSE(page_pool_mem_providers);
+ enum net_iov_type {
+ 	NET_IOV_DMABUF,
+ 	NET_IOV_IOURING,
++	NET_IOV_XSK,
  };
  
- bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
+ /* A memory descriptor representing abstract networking I/O vectors.
+@@ -81,7 +82,9 @@ enum net_iov_type {
+  * CPU-readable or unreadable. New code must not assume net_iov implies
+  * unreadable memory (check readability via netmem_address() or
+  * skb_frags_readable() instead) and should, as much as possible, generalize
+- * existing limitations to match the design principles.
++ * existing limitations to match the design principles. AF_XDP memory provider
++ * net_iovs (%NET_IOV_XSK) are unreadable for the core and the stack as well:
++ * only XDP reads them, through their XDP view (&net_iov_area.xdp_vaddr).
+  *
+  * @pp_magic:	pp field, similar to the one in struct page/struct
+  *		netmem_desc.
+@@ -115,6 +118,10 @@ struct net_iov_area {
+ 	void *xdp_vaddr;
+ 	size_t xdp_vsize;
+ 	unsigned int xdp_shift;
++	/* Shared info of the XDP buffers of an MP_XDP_ONLY provider, in its
++	 * kernel memory, see %XDP_FLAGS_SINFO_EXT
++	 */
++	struct skb_shared_info *xdp_sinfo;
+ };
+ 
+ static inline struct net_iov_area *net_iov_owner(const struct net_iov *niov)
 diff --git a/include/net/page_pool/types.h b/include/net/page_pool/types.h
-index 5306e34105eb..c9b9b738e8ba 100644
+index c9b9b738e8ba..4172e9aee28f 100644
 --- a/include/net/page_pool/types.h
 +++ b/include/net/page_pool/types.h
-@@ -31,8 +31,27 @@
-  */
- #define PP_FLAG_ALLOW_UNREADABLE_NETMEM BIT(3)
+@@ -33,9 +33,10 @@
  
-+/*
-+ * Allow an XDP-only memory provider of the queue (%MP_XDP_ONLY) to back the
-+ * pool. The driver registers the pool as the memory model of the RX queue,
-+ * sets up XDP buffers with xdp_prepare_buff() at xdp_netmem_address() of
-+ * their head, and puts heads back by netmem, not by address.
-+ *
-+ * Such a provider takes no lock, so the driver also lets one context at a
-+ * time use the buffers of the queue: its NAPI, or an operation that runs
-+ * only while that NAPI cannot use the rings of the queue, as a queue
-+ * restart or an error recovery. It fills and drains the rings only then,
-+ * runs the NAPI once after the queue starts, so that its refill can ask
-+ * for a wakeup, and lets the buffers leave the driver only to the AF_XDP
-+ * socket of the queue, as the core turns XDP_PASS and XDP_TX of them into
-+ * drops.
-+ */
-+#define PP_FLAG_ALLOW_XDP_ONLY_NETMEM BIT(4)
-+
- #define PP_FLAG_ALL		(PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV | \
--				 PP_FLAG_SYSTEM_POOL | PP_FLAG_ALLOW_UNREADABLE_NETMEM)
-+				 PP_FLAG_SYSTEM_POOL | \
-+				 PP_FLAG_ALLOW_UNREADABLE_NETMEM | \
-+				 PP_FLAG_ALLOW_XDP_ONLY_NETMEM)
+ /*
+  * Allow an XDP-only memory provider of the queue (%MP_XDP_ONLY) to back the
+- * pool. The driver registers the pool as the memory model of the RX queue,
+- * sets up XDP buffers with xdp_prepare_buff() at xdp_netmem_address() of
+- * their head, and puts heads back by netmem, not by address.
++ * pool. The driver registers the pool as the memory model of the RX queue
++ * with xdp_rxq_info_reg_mem_model(), sets up XDP buffers with
++ * xdp_prepare_buff() at xdp_netmem_address() of their head, and puts heads
++ * back by netmem, not by address.
+  *
+  * Such a provider takes no lock, so the driver also lets one context at a
+  * time use the buffers of the queue: its NAPI, or an operation that runs
+diff --git a/include/net/xdp.h b/include/net/xdp.h
+index da4bb98fceeb..077d4b4b2614 100644
+--- a/include/net/xdp.h
++++ b/include/net/xdp.h
+@@ -65,8 +65,13 @@ struct xdp_rxq_info {
+ 	u32 reg_state;
+ 	struct xdp_mem_info mem;
+ 	u32 frag_size;
++	/* Area of the MP_XDP_ONLY provider of the page pool, see
++	 * xdp_mark_xdp_only()
++	 */
++	struct net_iov_area *xdp_only_area;
+ 	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
+-	 * pool, set by xsk_pool_set_rxq_info().
++	 * pool, set by xsk_pool_set_rxq_info(), or where an XDP-only memory
++	 * provider keeps it, set by xdp_rxq_info_reg_mem_model()
+ 	 */
+ 	struct skb_shared_info *ext_sinfo;
+ } ____cacheline_aligned; /* perf critical, avoid false-sharing */
+@@ -93,6 +98,15 @@ enum xdp_buff_flags {
+ 	 * must copy what it needs.
+ 	 */
+ 	XDP_FLAGS_SINFO_EXT		= BIT(3),
++	/* XDP-only memory, see %MP_XDP_ONLY: the buffer may only go to the
++	 * AF_XDP socket of its queue. Userspace may write it at any time,
++	 * also while the kernel reads it. So the kernel takes bounds only
++	 * from its own fields, and only the XDP program and its helpers read
++	 * the bytes. A helper that checks bytes and reads them again later
++	 * must check a copy. Nothing builds a frame or an skb in the
++	 * buffer.
++	 */
++	XDP_FLAGS_MP_XDP_ONLY		= BIT(4),
+ };
  
- /* Index limit to stay within PP_DMA_INDEX_BITS for DMA indices */
- #define PP_DMA_INDEX_LIMIT XA_LIMIT(1, BIT(PP_DMA_INDEX_BITS) - 1)
-@@ -84,7 +103,7 @@ struct pp_alloc_cache {
-  * @netdev:	netdev this pool will serve (leave as NULL if none or multiple)
-  * @queue_idx:	queue idx this page_pool is being created for.
-  * @flags:	PP_FLAG_DMA_MAP, PP_FLAG_DMA_SYNC_DEV, PP_FLAG_SYSTEM_POOL,
-- *		PP_FLAG_ALLOW_UNREADABLE_NETMEM.
-+ *		PP_FLAG_ALLOW_UNREADABLE_NETMEM, PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
-  */
- struct page_pool_params {
- 	struct_group_tagged(page_pool_params_fast, fast,
-diff --git a/net/core/dev.c b/net/core/dev.c
-index b7757f91fdf9..9ca2bfedcab5 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10666,7 +10666,7 @@ int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf)
- 			return -EBUSY;
- 		}
- 
--		if (dev_get_min_mp_channel_count(dev)) {
-+		if (dev_mp_blocks_xdp(dev)) {
- 			NL_SET_ERR_MSG(bpf->extack,
- 				       "unable to propagate XDP to device using memory provider");
- 			return -EBUSY;
-@@ -10747,7 +10747,7 @@ static int dev_xdp_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 				       "unable to install XDP to device using tcp-data-split");
- 			return -EBUSY;
- 		}
--		if (dev_get_min_mp_channel_count(dev)) {
-+		if (dev_mp_blocks_xdp(dev)) {
- 			NL_SET_ERR_MSG(extack,
- 				       "unable to install XDP to device using memory provider");
- 			return -EBUSY;
-@@ -11173,6 +11173,23 @@ int dev_change_xdp_fd(struct net_device *dev, struct netlink_ext_ack *extack,
- 	return err;
+ struct xdp_buff {
+@@ -148,6 +162,14 @@ static __always_inline void xdp_buff_set_frag_unreadable(struct xdp_buff *xdp)
+ 	xdp->flags |= XDP_FLAGS_FRAGS_UNREADABLE;
  }
  
-+/* Native XDP runs next to XDP-only providers only, see %MP_XDP_ONLY */
-+bool dev_mp_blocks_xdp(const struct net_device *dev)
++static __always_inline bool xdp_buff_is_xdp_only(const struct xdp_buff *xdp)
 +{
-+	const struct memory_provider_ops *ops;
-+	unsigned int i;
++	return !!(xdp->flags & XDP_FLAGS_MP_XDP_ONLY);
++}
 +
-+	netdev_assert_locked_ops_compat(dev);
++/* Enabled while an AF_XDP socket receives with explicit return */
++DECLARE_STATIC_KEY_FALSE(xdp_only_mp_key);
 +
-+	for (i = 0; i < dev->real_num_rx_queues; i++) {
-+		ops = dev->_rx[i].mp_params.mp_ops;
-+		if (ops && !(ops->flags & MP_XDP_ONLY))
-+			return true;
+ static __always_inline u32 xdp_buff_get_skb_flags(const struct xdp_buff *xdp)
+ {
+ 	return xdp->flags;
+@@ -176,6 +198,26 @@ xdp_init_buff(struct xdp_buff *xdp, u32 frame_sz, struct xdp_rxq_info *rxq)
+ #endif
+ }
+ 
++/* Drivers take the address of a head buffer with xdp_netmem_address(),
++ * which for an AF_XDP memory provider lies in its XDP view, the UMEM, see
++ * &net_iov_area.xdp_vaddr. Mark such buffers before the driver adds
++ * fragments: their shared info lives in the queue, and they may only go to
++ * the AF_XDP socket of the queue.
++ */
++static __always_inline void xdp_mark_xdp_only(struct xdp_buff *xdp)
++{
++	struct net_iov_area *area = xdp->rxq->xdp_only_area;
++	unsigned long off;
++
++	off = (u8 *)xdp->data_hard_start - (u8 *)area->xdp_vaddr;
++	/* A byte-wide update would leave the next load of the flags two
++	 * stores to merge, which x86 cannot forward
++	 */
++	if (off < area->xdp_vsize)
++		WRITE_ONCE(xdp->flags, xdp->flags | XDP_FLAGS_MP_XDP_ONLY |
++				       XDP_FLAGS_SINFO_EXT);
++}
++
+ /* XDP view of net_iovs: a memory provider may give XDP an address for its
+  * net_iovs, see &net_iov_area.xdp_vaddr. XDP code may read and write a
+  * net_iov only through these helpers, and only if its provider offers a
+@@ -216,6 +258,9 @@ static __always_inline void *xdp_frag_address(const skb_frag_t *frag)
+ 	return addr ? addr + skb_frag_off(frag) : NULL;
+ }
+ 
++/* Marks XDP-only buffers in @xdp->flags too: call it after
++ * xdp_init_buff(), which clears the flags
++ */
+ static __always_inline void
+ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+ 		 int headroom, int data_len, const bool meta_valid)
+@@ -226,6 +271,10 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+ 	xdp->data = data;
+ 	xdp->data_end = data + data_len;
+ 	xdp->data_meta = meta_valid ? data : data + 1;
++
++	if (static_branch_unlikely(&xdp_only_mp_key) && xdp->rxq &&
++	    unlikely(xdp->rxq->xdp_only_area))
++		xdp_mark_xdp_only(xdp);
+ }
+ 
+ /* Reserve memory area at end-of data area.
+@@ -351,8 +400,12 @@ static inline bool xdp_buff_add_frag(struct xdp_buff *xdp, netmem_ref netmem,
+ 
+ 	if (unlikely(netmem_is_pfmemalloc(netmem)))
+ 		xdp_buff_set_frag_pfmemalloc(xdp);
+-	if (unlikely(netmem_is_net_iov(netmem)))
++	if (unlikely(netmem_is_net_iov(netmem))) {
+ 		xdp_buff_set_frag_unreadable(xdp);
++		/* XDP-only memory may only go to the socket of its queue */
++		if (netmem_to_net_iov(netmem)->type == NET_IOV_XSK)
++			xdp->flags |= XDP_FLAGS_MP_XDP_ONLY;
++	}
+ 
+ 	return true;
+ }
+@@ -481,6 +534,13 @@ int xdp_update_frame_from_buff(const struct xdp_buff *xdp,
+ 		return -ENOSPC;
+ 	}
+ 
++	/* XDP-only buffers go to their AF_XDP socket, or nowhere. They
++	 * exist only while the key is on.
++	 */
++	if (static_branch_unlikely(&xdp_only_mp_key) &&
++	    xdp_buff_is_xdp_only(xdp))
++		return -EFAULT;
++
+ 	xdp_frame->data = xdp->data;
+ 	xdp_frame->len  = xdp->data_end - xdp->data;
+ 	xdp_frame->headroom = headroom - sizeof(*xdp_frame);
+@@ -761,6 +821,12 @@ static __always_inline u32 bpf_prog_run_xdp(const struct bpf_prog *prog,
+ 	 */
+ 	u32 act = __bpf_prog_run(prog, xdp, BPF_DISPATCHER_FUNC(xdp));
+ 
++	/* XDP-only buffers go to the AF_XDP socket of their queue only */
++	if (static_branch_unlikely(&xdp_only_mp_key) &&
++	    xdp_buff_is_xdp_only(xdp) &&
++	    (act == XDP_PASS || act == XDP_TX))
++		act = XDP_DROP;
++
+ 	if (static_branch_unlikely(&bpf_master_redirect_enabled_key)) {
+ 		if (act == XDP_TX && netif_is_bond_slave(xdp->rxq->dev))
+ 			act = xdp_master_redirect(xdp);
+diff --git a/net/core/xdp.c b/net/core/xdp.c
+index 33a6740b411f..56b32ef795a0 100644
+--- a/net/core/xdp.c
++++ b/net/core/xdp.c
+@@ -15,6 +15,7 @@
+ #include <linux/rhashtable.h>
+ #include <linux/bug.h>
+ #include <net/page_pool/helpers.h>
++#include <net/page_pool/memory_provider.h>
+ 
+ #include <net/hotdata.h>
+ #include <net/netdev_lock.h>
+@@ -142,6 +143,14 @@ void xdp_rxq_info_unreg_mem_model(struct xdp_rxq_info *xdp_rxq)
+ 	}
+ 
+ 	xdp_unreg_mem_model(&xdp_rxq->mem);
++	/* Both belong to the provider, which may go away now. The pool of a
++	 * classic zero-copy queue owns its shared info, so leave that
++	 * pointer to xp_set_rxq_info().
++	 */
++	if (xdp_rxq->xdp_only_area) {
++		xdp_rxq->xdp_only_area = NULL;
++		xdp_rxq->ext_sinfo = NULL;
++	}
+ }
+ EXPORT_SYMBOL_GPL(xdp_rxq_info_unreg_mem_model);
+ 
+@@ -332,11 +341,23 @@ static struct xdp_mem_allocator *__xdp_reg_mem_model(struct xdp_mem_info *mem,
+ 	return ERR_PTR(errno);
+ }
+ 
++/* The page pool has an MP_XDP_ONLY provider */
++static bool xdp_mem_is_xdp_only(enum xdp_mem_type type, void *allocator)
++{
++	struct page_pool *pp = allocator;
++
++	return type == MEM_TYPE_PAGE_POOL && pp && pp->mp_ops &&
++	       pp->mp_ops->flags & MP_XDP_ONLY;
++}
++
+ int xdp_reg_mem_model(struct xdp_mem_info *mem,
+ 		      enum xdp_mem_type type, void *allocator)
+ {
+ 	struct xdp_mem_allocator *xdp_alloc;
+ 
++	if (xdp_mem_is_xdp_only(type, allocator))
++		return -EOPNOTSUPP;
++
+ 	xdp_alloc = __xdp_reg_mem_model(mem, type, allocator);
+ 	if (IS_ERR(xdp_alloc))
+ 		return PTR_ERR(xdp_alloc);
+@@ -344,16 +365,30 @@ int xdp_reg_mem_model(struct xdp_mem_info *mem,
+ }
+ EXPORT_SYMBOL_GPL(xdp_reg_mem_model);
+ 
++DEFINE_STATIC_KEY_FALSE(xdp_only_mp_key);
++EXPORT_SYMBOL_GPL(xdp_only_mp_key);
++
+ int xdp_rxq_info_reg_mem_model(struct xdp_rxq_info *xdp_rxq,
+ 			       enum xdp_mem_type type, void *allocator)
+ {
+ 	struct xdp_mem_allocator *xdp_alloc;
++	struct net_iov_area *area = NULL;
+ 
+ 	if (xdp_rxq->reg_state != REG_STATE_REGISTERED) {
+ 		WARN(1, "Missing register, driver bug");
+ 		return -EFAULT;
+ 	}
+ 
++	/* MP_XDP_ONLY providers put their net_iov_area first in mp_priv. As
++	 * userspace may write XDP-only buffers, the provider keeps their shared
++	 * info.
++	 */
++	if (xdp_mem_is_xdp_only(type, allocator)) {
++		area = ((struct page_pool *)allocator)->mp_priv;
++		if (WARN_ON_ONCE(!area->xdp_sinfo))
++			return -EINVAL;
 +	}
 +
-+	return false;
-+}
-+
- u32 dev_get_min_mp_channel_count(const struct net_device *dev)
- {
- 	int i;
-diff --git a/net/core/netdev_rx_queue.c b/net/core/netdev_rx_queue.c
-index a7261fedd5e7..212f1b9415b3 100644
---- a/net/core/netdev_rx_queue.c
-+++ b/net/core/netdev_rx_queue.c
-@@ -79,15 +79,46 @@ __netif_get_rx_queue_lease(struct net_device **dev, unsigned int *rxq_idx,
- 	return rxq;
- }
+ 	xdp_alloc = __xdp_reg_mem_model(&xdp_rxq->mem, type, allocator);
+ 	if (IS_ERR(xdp_alloc))
+ 		return PTR_ERR(xdp_alloc);
+@@ -361,6 +396,22 @@ int xdp_rxq_info_reg_mem_model(struct xdp_rxq_info *xdp_rxq,
+ 	if (type == MEM_TYPE_XSK_BUFF_POOL && allocator)
+ 		xsk_pool_set_rxq_info(allocator, xdp_rxq);
  
--/* See also page_pool_is_unreadable() */
-+/* See also page_pool_is_unreadable(). An XDP-only provider backs the headers
-+ * too, so its queue needs no header split, see %MP_XDP_ONLY.
-+ */
- bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rxq_idx)
- {
--	if (rxq_idx < dev->real_num_rx_queues)
--		return __netif_get_rx_queue(dev, rxq_idx)->mp_params.mp_ops;
--	return false;
-+	const struct memory_provider_ops *ops;
-+
-+	if (rxq_idx >= dev->real_num_rx_queues)
-+		return false;
-+
-+	ops = __netif_get_rx_queue(dev, rxq_idx)->mp_params.mp_ops;
-+	return ops && !(ops->flags & MP_XDP_ONLY);
- }
- EXPORT_SYMBOL(netif_rxq_has_unreadable_mp);
- 
-+/**
-+ * netif_rxq_has_xdp_only_mp() - whether an XDP-only provider backs an RX queue
-+ * @dev: device of the queue
-+ * @rxq_idx: RX queue of @dev itself, not of a lease
-+ *
-+ * The page pools of the queue that allow it take the provider, see
-+ * %PP_FLAG_ALLOW_XDP_ONLY_NETMEM. They are created under the instance lock,
-+ * which the caller holds, so they agree with the answer.
-+ *
-+ * Return: true if the queue has a provider with %MP_XDP_ONLY.
-+ */
-+bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_idx)
-+{
-+	const struct memory_provider_ops *ops;
-+
-+	netdev_assert_locked(dev);
-+
-+	if (rxq_idx >= dev->real_num_rx_queues)
-+		return false;
-+
-+	ops = __netif_get_rx_queue(dev, rxq_idx)->mp_params.mp_ops;
-+	return ops && ops->flags & MP_XDP_ONLY;
-+}
-+EXPORT_SYMBOL(netif_rxq_has_xdp_only_mp);
-+
- bool netif_rxq_has_mp(struct net_device *dev, unsigned int rxq_idx)
- {
- 	if (rxq_idx < dev->real_num_rx_queues)
-@@ -189,6 +220,7 @@ static int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 			       struct netlink_ext_ack *extack)
- {
- 	const struct netdev_queue_mgmt_ops *qops = dev->queue_mgmt_ops;
-+	bool xdp_only = p->mp_ops->flags & MP_XDP_ONLY;
- 	struct netdev_queue_config qcfg[2];
- 	struct netdev_rx_queue *rxq;
- 	int ret;
-@@ -196,15 +228,17 @@ static int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 	if (!qops)
- 		return -EOPNOTSUPP;
- 
--	if (dev->cfg->hds_config != ETHTOOL_TCP_DATA_SPLIT_ENABLED) {
-+	/* An XDP-only provider backs headers too, and runs next to XDP */
-+	if (!xdp_only &&
-+	    dev->cfg->hds_config != ETHTOOL_TCP_DATA_SPLIT_ENABLED) {
- 		NL_SET_ERR_MSG(extack, "tcp-data-split is disabled");
- 		return -EINVAL;
- 	}
--	if (dev->cfg->hds_thresh) {
-+	if (!xdp_only && dev->cfg->hds_thresh) {
- 		NL_SET_ERR_MSG(extack, "hds-thresh is not zero");
- 		return -EINVAL;
- 	}
--	if (dev_xdp_prog_count(dev)) {
-+	if (!xdp_only && dev_xdp_prog_count(dev)) {
- 		NL_SET_ERR_MSG(extack, "unable to custom memory provider to device with XDP program attached");
- 		return -EEXIST;
- 	}
-@@ -219,7 +253,8 @@ static int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 		return -EEXIST;
- 	}
- #ifdef CONFIG_XDP_SOCKETS
--	if (rxq->pool) {
-+	/* Only the AF_XDP socket of the queue installs an XDP-only provider */
-+	if (rxq->pool && !xdp_only) {
- 		NL_SET_ERR_MSG(extack, "designated queue already in use by AF_XDP");
- 		return -EBUSY;
- 	}
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index d7c88c0b67e5..8a1ea21ccdcd 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -272,12 +272,22 @@ static int page_pool_init(struct page_pool *pool,
- 
- 	xa_init_flags(&pool->dma_mapped, XA_FLAGS_ALLOC1);
- 
--	if (pool->slow.flags & PP_FLAG_ALLOW_UNREADABLE_NETMEM) {
-+	if (pool->slow.flags & (PP_FLAG_ALLOW_UNREADABLE_NETMEM |
-+				PP_FLAG_ALLOW_XDP_ONLY_NETMEM)) {
-+		const struct memory_provider_ops *ops;
-+		u32 allow;
-+
- 		netdev_assert_locked(pool->slow.netdev);
- 		rxq = __netif_get_rx_queue(pool->slow.netdev,
- 					   pool->slow.queue_idx);
--		pool->mp_priv = rxq->mp_params.mp_priv;
--		pool->mp_ops = rxq->mp_params.mp_ops;
-+		ops = rxq->mp_params.mp_ops;
-+		allow = ops && ops->flags & MP_XDP_ONLY ?
-+			PP_FLAG_ALLOW_XDP_ONLY_NETMEM :
-+			PP_FLAG_ALLOW_UNREADABLE_NETMEM;
-+		if (pool->slow.flags & allow) {
-+			pool->mp_priv = rxq->mp_params.mp_priv;
-+			pool->mp_ops = ops;
-+		}
- 	}
- 
- 	if (pool->mp_ops) {
-diff --git a/net/ethtool/rings.c b/net/ethtool/rings.c
-index e3810c0320e3..84ba17412a40 100644
---- a/net/ethtool/rings.c
-+++ b/net/ethtool/rings.c
-@@ -258,7 +258,10 @@ ethnl_set_rings(struct ethnl_req_info *req_info, struct genl_info *info)
- 		return -EINVAL;
- 	}
- 
--	if (dev_get_min_mp_channel_count(dev)) {
-+	/* Providers that take the payload need header split. XDP-only
-+	 * providers back whole packets: they neither need it nor block XDP.
++	/* The queue only points to both, which live as long as the page
++	 * pool. Copies of the queue info need no care.
 +	 */
-+	if (dev_mp_blocks_xdp(dev)) {
- 		if (kernel_ringparam.tcp_data_split !=
- 		    ETHTOOL_TCP_DATA_SPLIT_ENABLED) {
- 			NL_SET_ERR_MSG(info->extack,
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 28bdc63551bf..d707fb308001 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -244,7 +244,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 		goto err_unreg_pool;
- 	}
++	xdp_rxq->xdp_only_area = area;
++	if (area) {
++		xdp_rxq->ext_sinfo = area->xdp_sinfo;
++		/* The driver publishes the queue to its buffers after this,
++		 * as mlx5 does when it starts the new channel, and a reader
++		 * of a buffer takes the queue with READ_ONCE(xdp->rxq), as
++		 * xdp_get_shared_info_from_buff() does: order the shared
++		 * info of the queue before the queue reaches a buffer, the
++		 * way xp_set_rxq_info() does for classic zero copy.
++		 */
++		smp_wmb();
++	}
++
+ 	if (trace_mem_connect_enabled() && xdp_alloc)
+ 		trace_mem_connect(xdp_alloc, xdp_rxq);
+ 	return 0;
+@@ -638,6 +689,10 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
+ 	u32 nr_frags = 0;
+ 	int metalen;
  
--	if (dev_get_min_mp_channel_count(netdev)) {
-+	if (dev_mp_blocks_xdp(netdev)) {
- 		err = -EBUSY;
- 		goto err_unreg_pool;
- 	}
++	/* XDP-only buffers go to their AF_XDP socket, or nowhere */
++	if (unlikely(xdp_buff_is_xdp_only(xdp)))
++		return NULL;
++
+ 	if (unlikely(xdp_buff_has_frags(xdp))) {
+ 		sinfo = xdp_get_shared_info_from_buff(xdp);
+ 		nr_frags = sinfo->nr_frags;
 -- 
 2.56.1
 
