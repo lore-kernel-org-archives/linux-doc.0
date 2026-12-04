@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796408421;
-	b=sD2Fr21J7lQOe04euy9jaOXukakud2kWYvjQpor5bk9fRLKykuiOGt5HfmBpkoJBI0tp
-	 oVQw7qK8lAkFtyQfujG5fLGPH0ECOLHuLsN4yrvQqEZymKrPV6PoUew5tYnBXjxQRNdO8
-	 d2dPSbNiJ03IPdn/ErfxI50ATiczdCYihV0KcPaqr9xkk1205QBxX1mlCMxgD9/KaPbIv
-	 uqBsQH3AEU98y6rNduZ6tu48QzCh6VKKiYdJYFtaUVmVVuE+5bbzrzZkSBKBmijnDRpRZ
-	 hOsIZCNWkoXD6RBeBegwZ5fL96htShZo3tF+b69bwWcq3ddp0tq04nsrFJ9wF2oisxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MDnRYWXR2B9f2cNzhLHZGdJzuz/BL1Y0UwLio+U+PKA=;
-	b=11TalsWSWXUsaXcXJa3UzWSwAT5NILNRl5zZLFqqm0mOi7nFlSagVN2V0ULlCDBRzIe9
-	 kJSsI/zQ71RMBRV91UYLzs1Z8/h/t9fqk7YQagDmc4eDsuksKVSKBUcu8ZKVXEqcNmbsR
-	 UaIHJWsN+Os1V0UKP1nmNm+O2TV6BgmWmkWuRaAZvSg6JntlvdfH3xYwRBqSoy8IihVjS
-	 DqfHGOZepSeUBn+cyi9RYSPReykVusUCLENTLJ9TPzc+70yiHUIRLDbNeS7jKDStxyFFd
-	 J35Br60oxeAhUEohV9MDsgrzmzXDuPSaxLWY9sr+wLRcrkt7D8TkltzSGr0LxQR8tsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=beY5Vyqo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796410502;
+	b=CIxt0+rVNmt8sxnb8F3m2aSWatYKXf5yZQeT3Gcw9pb/ann8WgR6CkCyYgbkGG0OjQfm
+	 ZHUctO3O4SI4mIAQ8DxPgmO09xE8Kr1IgHbqLVktaf4p47O4K4U9R6k8c3Pg+Izt1Xivp
+	 EsYTQlOve2CjHbwrQGLN7ixW6i7dGHS9HYgIcE8ro3Zwv0sSvviqP+wsjnSchtIFJ16pW
+	 oOhX57C9Bl2Cacx1U1ke6qugaSTDg9SQT4Iz9NAsuTy27rShvoagMQI6SXC8+1gq940GN
+	 g6S5QKdalyJOqaQ8skPPSvpAHJ0/9DOKdsY+1K7cZn3fgWg3IxYwalfrCEvZGORk9sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410502;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oSwX5q6XO6HbTxpz26deDpM0gI+8b6kfna23c93KbJo=;
+	b=E3RaBRjn89Ksyv3aG3VoVQZ2sAXeN9AP6JDM4AnDFqopKk8kqnWLWYz3uA0QdNuJHLmm
+	 E6oFmyt2J96194DPuOxRvmBJ7r2ngiO3H4NFIxi5eoMtxNNWiktlhbDvUJb5UpIf1kowi
+	 6emXdBPvw0itwgo36LgM0QfX2Ao5ga2OiMSvLR9tKptzYfAgkU3k7RgJ0LsvkWKA/nLje
+	 UV+rPL13CEPPBIgE8+yDvc7X6Ij0N+v9ocq7o8EQwfywAzx8lE+vsOsF+bxg+H2RJExVn
+	 nDW/AxdrVrWyoFQR8BBxEUOVW6Cga4WqE3fnVwEgZG6dSfT0UUUxKKhAs1fZOhuuezg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1nQ+HDT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78569606A32D
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 18:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78569606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234F9606A322;
+	Fri,  4 Dec 2026 18:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=beY5Vyqo
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55be673e029so8471cf.1
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 10:20:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796408420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fDzKQsPTitFdAcfSLsYXYy74Z11EVcfvsfeiy6+B/dE/YxjggHSn2AOp3oZJGM3xer
-         LppLlqrd1zk5Cu3CyXYd4lsoUdz5lx+KGoR/78YWWHMkgQhlIxCepgOxksUZZC5Ln4P6
-         gUcH3c6JsaIrEtGmjfo/e65lbAvAgXpsfko6H4zv57rMHIGvnooIy9dLHQoN3tK/y3gv
-         LsurVC3uMHAi4uBK1Wy7XObwBTQvQYPkcCXNYCAhowkLDizGjJCzE4Cn5JxpOVQ30DZ1
-         SIWgIeWHxAYpcnd+jw5SaIF4ssHsfXFfhq03LCsKgQz1Al4keer2XknNu4nAE3eaXkyc
-         wqSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MDnRYWXR2B9f2cNzhLHZGdJzuz/BL1Y0UwLio+U+PKA=;
-        fh=tjJnkdKyJaTfBNLEnsk6YW41465ACHLcZQVAhRYXIc4=;
-        b=iikmubFl4KE9doqhzVb7/AjkHBSRG1jWlsGnWAcy2lT3UvJOoJVLu6hDE69a9uld7r
-         CJmbmTttefMBv2InQKWWRrTWsvIOkQb2gR849tDPPDQlJKQOQb2Jp5JC0Y7QYZotYYgf
-         soSNabNygarXUC0/E9g9JmMgYAFqyUVRPiWk5JpUfB0fiDVjIqaEGJNjbEM1ctSOX9cv
-         QzTnQJVQGp2U0pgMMDbL72ZMJSDsb77rXG8YF8gUAUfGxwKFvJY7thj0G4DB5FfXbaBl
-         m7QNi6Kp0pdtT4AvWBo2DgCYbmKfGZE5xuloEu4UzDtBBKOEAeMfm+CWZjpqh5/yo7CS
-         aJwg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796408420; x=1797013220; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MDnRYWXR2B9f2cNzhLHZGdJzuz/BL1Y0UwLio+U+PKA=;
-        b=beY5VyqotusqsCZrssFjLy1cp2D/E+TpndTjEIdnZrTyPF5XQUBE5TdKfs5ZJxMVwE
-         B+/p5/XU2HVBJ7QEreGYNitHcwFkZPfMVNFCl8lJzSboo4qV5NYQIbEzxEdlCei4pH0R
-         EGIfg88vJocICkI1vL4SjRw9lbavuZ61hGKfKRdRAkl+QQFUbzFqfaIydbZMnmrijb35
-         pl3r49pGd1HnTo3wlMfMzz7q9YtpnFeODljNZdmIVEuVj89sL9tQzTp0XMePVEUXE/z/
-         feBqqGkXuH6SXU4ju+/Don8xfgyr1QiDPswGuirQXfaF2tcqog+yphadJWaHVIHYBA5W
-         b+3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408420; x=1797013220;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MDnRYWXR2B9f2cNzhLHZGdJzuz/BL1Y0UwLio+U+PKA=;
-        b=i9+QckCpg4iRKYWS7jydwP18ZSJDP9uI+BsEHcQ7pfodoLxwH64oFijM+tz4h4uFmh
-         yU9ZJkA5WoLuRhLcRiax4WD5Bad1BHE3zftgcD+vaBx7qm/9YM7Q2wo0/TBB2VeUU3Ic
-         9RyRoPartykf14E53ZS0pYinhTsemMP7iwAYMDqIuV4jVSYi1gdXyS1iSPQCgvKTRjcI
-         anEwS+4rtbbCG1Ph9PzKvqtNaE2d1yI8+pNWp2YM5HTy/ruyTCjRclxio07TOHAxTPCf
-         yCNb4AjwfIT3alBOKmYf9/XJHrrC9Er10sQCPv0bksbGa96UBIQ4TAamvdvhPDV1yj2L
-         bkMw==
-X-Forwarded-Encrypted: i=1; AL+hErFR2DMJVXAVy6cZhnZl41EMApuE42GyrTs84cR/wjGclykw1GKfanD5PYCpXbR6uFQFJch9qUFiE44=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BA1DHusztcQa3ZG25D7LgqilhD9+YGsH2A7v0lwzbFkLPjCMw
-	SRk+lM8fMxf6GkF9HlbVxvEtaO0xFYjvOe2BzCQKuYS3cQterpcsxD7WDS1qexujjzMq9ECmOD6
-	fD7cUctlmn10Moh6Vb367KmnyOK0UHXO2azwWZpE6
-X-Gm-Gg: AZFdTZd/D0bGVvumP9jie2FBjbB5Bbw+V6D4OZwxtStGUNW4o0sJUkRQMZpi9RgAy7G
-	hfI+1xN9YxHLMdvJ0ntP3v6yL5CVSMR/zhGagZMiRnzvmPlU/qRol5uZmpyVFEwwjOtwntdUICp
-	Pbgxos2RB9TqswSYhXBJ0BB8Ov3C3SlpvY98yMS2bBgXEoG6sOcku9nfKi/z2H9VJoaltp6T1K/
-	e4Ltr1GfiyxNpfljD1VvZuJdZNMjiZW5ZQlX3TzLCzg8gRXQUB2GmM12iXXDBCnYsU19glZyAI2
-	Q8bfgzTAbAw4YyE9YFLzeNm1AAzHqieLiZkLHlkGaDLvYS8bGrbnFqLKer14SjMSRZzQpHmOgD6
-	Anz7EDnLTwR0AIhOWtyajnb0Bah5TsVoZ1FZX0DBEhzR62H72sblP09HtQjcL4L2ch9aiLZI=
-X-Received: by 2002:a05:622a:5149:b0:55c:1ea6:e5e7 with SMTP id
- d75a77b69052e-55e47d64fbamr369771cf.13.1796408419329; Fri, 04 Dec 2026
- 10:20:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1nQ+HDT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3ABC1F00A06;
+	Fri,  4 Dec 2026 18:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410501;
+	bh=oSwX5q6XO6HbTxpz26deDpM0gI+8b6kfna23c93KbJo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L1nQ+HDT1SgKRSKDKD+SIJOvKLDDIKukC+JZeG1wWvHDE6NLVpSU7I2jEpQoabjf+
+	 BjqR0YIKPZiYmFocnZD0g5ZNhkrMtd8NHILzcJ10864xEaU93XbENlSPcz02hQYsr6
+	 mYhGFa3p6R3QLvuY/JOqBYhXIXyt/AQdvt25x4INFobmQrgEqVWtngqV/MySmDDEff
+	 6rCN6WvF6WPitLWQ+JEKagiC+QyptlRpZt1zrTR6sJAiNyhBn/fxl/AhkKItfl+oXb
+	 HnXpkJBFqvmoJp7IS1w+6ABM/EKIJU8MkUN9B8YcmAvbGOwbqWCgr+IoJ9UG0yW23+
+	 yV1+LlP2obPeg==
+Subject:
+ Re: [PATCH net-next 2/3] dpll: zl3073x: always fetch device state on start
+From: netdev-bot+sashiko@kernel.org
+To: ivecera@redhat.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ min.li@microchip.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, linux-doc@vger.kernel.org
+Date: Fri, 04 Dec 2026 18:55:00 +0000
+Message-ID: <179641050045.3146.1515029809826961628@kernel.org>
+In-Reply-To: <20261203180627.215256-3-ivecera@redhat.com>
+References: <20261203180627.215256-3-ivecera@redhat.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,165 +65,158 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
- <20261204103856.71027-1-wangzicheng@honor.com> <CAGsJ_4xbvgmZ-prxJh7ejnPw1CuCpEMNE6FBD6_DV4DJyMRWng@mail.gmail.com>
- <axKhUdzhlqgs4DNY@gremlin> <CAD0eUrYw41M5q_qhZVVftTcdb1siae+LXv27U8jHUmtw=fLsNg@mail.gmail.com>
-In-Reply-To: <CAD0eUrYw41M5q_qhZVVftTcdb1siae+LXv27U8jHUmtw=fLsNg@mail.gmail.com>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Fri, 4 Dec 2026 10:20:07 -0800
-X-Gm-Features: Aa3M54pV-0EM_0YFgTyekgyPQ9aexDvLHtcuiks21HavN7mKpWhXXjVEPyKO5Yk
-Message-ID: <CAJuCfpEWYUfVOYKGzvRJoEsb9ny1SczEg7zkgFRMwHw=cEc26w@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] mm/mglru: walk page tables under per-VMA locks
-To: chuanhua han <hanchuanhua802@gmail.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Barry Song <baohua@kernel.org>, 
-	Zicheng Wang <wangzicheng@honor.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	tao.wangtao@honor.com, zhangji1@honor.com, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, liam@infradead.org, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org, Matthew Wilcox <willy@infradead.org>, 
-	Hugh Dickins <hughd@google.com>, Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 8:55=E2=80=AFAM chuanhua han <hanchuanhua802@gmail.c=
-om> wrote:
->
-> Hi Lorenzo, Suren,
->
-> On Fri, Dec 4, 2026 at 7:22=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.=
-org> wrote:
-> >
-> > On Fri, Dec 04, 2026 at 06:43:33PM +0800, Barry Song wrote:
-> > > On Fri, Dec 4, 2026 at 6:39=E2=80=AFPM Zicheng Wang <wangzicheng@hono=
-r.com> wrote:
-> > > >
-> > > > Hi Suren, Chuanhua, Lorenzo,
-> > > >
-> > > > We hit the same stalls (140-250ms mmap/munmap/mprotect waits on
-> > > > SurfaceFlinger and Launcher) and have a measurement that may be
-> > > > relevant to the try_lock_next_vma() direction.
-> > > >
-> > > > In 3 dogfood user traces we picked for this problem, each with jank=
-y
-> > > > frames over 500ms, a direct reclaim task doing the aging walk holds
-> > > > mmap_lock for 140-250ms. Over 99% of that hold is spent runnable,
-> > > > waiting to be scheduled; the aging walk itself runs for less than 1=
-ms.
-> > > > Each trace has thousands of direct reclaim events inside the jank w=
-indow.
-> > > >
-> > > > A finer lock narrows who waits, but not how long. The walker runs w=
-ith
-> > > > preemption enabled while holding the lock, so a round can be preemp=
-ted
-> > > > mid-way and the lock is then held for the whole scheduling delay.
-> > > >
-> > > > Since the aging walk itself is already fast (<1ms), could we simply
-> > > > disable preemption during the walk's lock-hold window instead of
-> > > > changing the lock? We are testing a ~60-line prototype (no new lock=
- or API)
-> > > > and will send the patch and data separately=E2=80=94mainly wonderin=
-g whether
-> > > > you would prefer bounding that non-preemptible window at PUD or PMD
-> > > > granularity.
-> > >
-> > > Hi Zicheng,
-> > >
-> > > Disabling preemption for 1 ms is unlikely to fly upstream, as
-> > > that's simply too long. Now imagine 200 threads doing direct
-> > > reclaim, each in a different memcg. That could result in a
-> > > cumulative preemption-disabled time of 200 ms.
-> >
-> > Yup :) In general we don't disable preemption unless we have to, and in=
- general
-> > I think when you look to a solution like this it's typically indicative=
- that the
-> > abstraction level of the proposed fix is wrong, i.e. you're asking the =
-wrong
-> > question :)
-> >
-> > IOW this suggests that holding the VMA lock is the right solution.
-> >
-> > Since (as I gather) Suren is looking to provide try_lock_next_vma() and=
- update
-> > the BPF code to reflect this (Suren - let me know if this is accurate),=
- I
-> > suggest you wait for this work.
->
-> Suren, are you already working on this? I'd rather not duplicate it.
-> If you are, I'll wait and build on yours, and I'm happy to test it :)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Yes, I was planning a major cleanup of VMA locking APIs over the
-holidays but it sounds like I need to accelerate my schedule.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
->
-> If you haven't started yet, I have a version I've been testing. It is
-> modelled on the BPF task_vma iterator, takes the caller's vma_iterator
-> and an end address, and never falls back to mmap_lock. It is called
-> under rcu_read_lock() and never drops it, so the iterator stays valid
-> across calls. The VMA the iterator found is locked directly with
-> vma_start_read() instead of being looked up again from the root, and a
-> VMA that cannot be locked is skipped.
->
-> Once locked, the VMA is checked again. If it was detached, or no
-> longer covers the lowest address of interest (e.g. it was split), that
-> range is looked up again. If only its end moved, the iterator is moved
-> to the new end. So only a VMA that cannot be locked, or one mapped into
-> a range already searched, is missed.
->
-> vma_start_read() still leaves RCU on failure, so it takes a nested
-> rcu_read_lock() around it. Since Lorenzo's mmdrop_async() change, the
-> failure path only queues the mmdrop, so nothing heavy runs inside the
-> caller's RCU section. If vma_start_read() later stops dropping RCU on
-> failure, the nested rcu_read_lock() is no longer needed.
->
-> Converting bpf_iter_task_vma_find_next() to it removes the open-coded
-> retry loop. A debugfs microbenchmark of just the lookup and locking,
-> locking every VMA of a process in turn (one-page VMAs, so the worst
-> case), on an i7-14700, median of 5 runs:
->
->  VMAs     before     after
->   523      31 us     17 us
->  5023     343 us    197 us
-> 50023    3740 us   2272 us
->
-> That is 68 -> 39 ns per VMA at 5023 VMAs.
->
-> I could send just those two patches (mm + bpf), with no MGLRU changes.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This sounds promising. Yes, please send those two patches and I'll see
-if they align with the larger cleanup plans.
-Thanks,
-Suren.
+- [Medium] Regression: a devlink DRIVER_REINIT reload now throws away the
+  cached NCO frequency offset (chan->df_offset) of any DPLL channel the…
+- [Low] The commit message admits an existing defect ('The device CPU
+  reset at the end of a flash update already allows the same.') and this…
 
->
-> >
-> > Another point to be cautious of here is that a pure-VMA lock walk of VM=
-As is
-> > very fiddly - you control nothing about what the _other_ VMAs are doing
-> > i.e. have no stability on that, so you may observe unexpected things in=
- a
-> > traversal.
-> >
-> > Suren has written a lot about this into the VMA lock work around /proc/=
-$pid/maps
-> > (in both comments and commit msgs and what is asserted in self tests) s=
-o I
-> > suggest having a look at that code in the meantime to assess what would=
- need to
-> > be taken into account in this approach.
->
-> Understood. I'll go through the /proc/$pid/maps work and its selftests
-> first. Before posting anything for MGLRU again, I'll write down which
-> concurrent VMA changes the walk can see and how it handles each one.
->
-> --
-> Thanks,
-> Chuanhua
+--
+
+dpll: zl3073x: always fetch device state on start
+
+This commit removes the 'full' parameter from zl3073x_dev_start(). The
+function now always fetches the device state and sets up the phase offset
+measurement block. The devlink DRIVER_REINIT reload, which used to skip
+both steps, now goes through them as well.
+
+> The devlink FW_ACTIVATE reload, added later in this series, resets the
+> device, which reloads the whole configuration from flash. If the
+> restart after the reset fails, a following DRIVER_REINIT reload would
+> register the DPLLs with cached state that predates the reset, and would
+> not set up the phase offset measurement block again. The device CPU
+> reset at the end of a flash update already allows the same.
+
+[Severity: Low]
+This describes an existing problem in the flash update path, and this patch
+fixes it. Should the patch carry a Fixes: tag for that?
+
+Before this patch, zl3073x_devlink_flash_finish() reset the device CPU
+through zl3073x_flash_mode_leave() and then called
+zl3073x_dev_start(zldev, true). If that start failed partway through
+zl3073x_dev_state_fetch(), or returned early because the ready bit was not
+yet set, a later DRIVER_REINIT reload called zl3073x_dev_start(zldev,
+false). That path skipped both the state fetch and
+zl3073x_dev_phase_meas_setup().
+
+The patch is presented only as preparation for FW_ACTIVATE. Without a
+Fixes: tag, it probably won't be picked up for stable trees.
+
+> diff --git a/drivers/dpll/zl3073x/core.c b/drivers/dpll/zl3073x/core.c
+> index 27a55d810d5b0..5495d2c67848a 100644
+> --- a/drivers/dpll/zl3073x/core.c
+> +++ b/drivers/dpll/zl3073x/core.c
+
+[ ... ]
+
+> @@ -895,19 +893,16 @@ int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full)
+>  		return 0;
+>  	}
+>  
+> -	if (full) {
+> -		/* Fetch device state */
+> -		rc = zl3073x_dev_state_fetch(zldev);
+> -		if (rc)
+> -			return rc;
+> +	/* Fetch device state */
+> +	rc = zl3073x_dev_state_fetch(zldev);
+> +	if (rc)
+> +		return rc;
+
+[Severity: Medium]
+Does this lose the cached NCO frequency offset on a DRIVER_REINIT reload?
+
+Before this patch, zl3073x_devlink_reload_up() called
+zl3073x_dev_start(zldev, false), so zldev->chan[].df_offset was kept
+across the reload. Now the path is:
+
+zl3073x_devlink_reload_up()
+  zl3073x_dev_start()
+    zl3073x_dev_state_fetch()
+      zl3073x_chan_state_fetch()
+
+and zl3073x_chan_state_fetch() does this unconditionally:
+
+drivers/dpll/zl3073x/chan.c:zl3073x_chan_state_fetch() {
+    ...
+	/* If firmware left the channel in NCO mode, mark df_offset as
+	 * unknown - we cannot know whether the preconditions for a valid
+	 * nco_auto_read capture were met.
+	 */
+	if (zl3073x_chan_mode_is_nco(chan))
+		chan->df_offset = ZL_DPLL_DF_OFFSET_UNKNOWN;
+    ...
+}
+
+On DRIVER_REINIT nothing resets the hardware. reload_down only runs
+zl3073x_dev_stop(). If the driver itself put the channel into NCO mode,
+the channel stays in NCO mode with a known offset. That offset came from
+zl3073x_chan_nco_mode_set() or from adjfine.
+zl3073x_chan_state_update() keeps df_offset in NCO mode on purpose.
+
+After the reload, the cached value is ZL_DPLL_DF_OFFSET_UNKNOWN, and
+zl3073x_dpll_nco_pin_ffo_get() returns -ENODATA:
+
+	df_offset = zl3073x_chan_df_offset_get(chan);
+	if (df_offset == ZL_DPLL_DF_OFFSET_UNKNOWN)
+		return -ENODATA;
+
+This lasts until user space calls adjfine again or leaves and re-enters
+NCO mode. Re-entering means going through FREERUN, and
+zl3073x_chan_nco_mode_set() from FREERUN also marks the offset unknown.
+
+The commit message says "A DRIVER_REINIT reload is rare, so fetching the
+state again there costs little", but it doesn't mention this lost state.
+Should df_offset be preserved across a DRIVER_REINIT reload, or should the
+NCO check in zl3073x_chan_state_fetch() apply only when the firmware set
+NCO mode?
+
+The code is the same at the end of the series: "dpll: zl3073x: add device
+reset via devlink reload" calls zl3073x_dev_start() unconditionally from
+reload_up for both actions and doesn't change chan.c.
+
+>  
+> -		/* Setup phase offset measurement block */
+> -		rc = zl3073x_dev_phase_meas_setup(zldev);
+> -		if (rc) {
+> -			dev_err(zldev->dev,
+> -				"Failed to setup phase measurement\n");
+> -			return rc;
+> -		}
+> +	/* Setup phase offset measurement block */
+> +	rc = zl3073x_dev_phase_meas_setup(zldev);
+> +	if (rc) {
+> +		dev_err(zldev->dev, "Failed to setup phase measurement\n");
+> +		return rc;
+>  	}
+
+[ ... ]
+
+> diff --git a/drivers/dpll/zl3073x/devlink.c b/drivers/dpll/zl3073x/devlink.c
+> index 218b08fd8a306..10143ec81a116 100644
+> --- a/drivers/dpll/zl3073x/devlink.c
+> +++ b/drivers/dpll/zl3073x/devlink.c
+> @@ -125,7 +125,7 @@ zl3073x_devlink_reload_up(struct devlink *devlink,
+>  	}
+>  
+>  	/* Restart normal operation */
+> -	rc = zl3073x_dev_start(zldev, false);
+> +	rc = zl3073x_dev_start(zldev);
+>  	if (rc)
+>  		dev_warn(zldev->dev, "Failed to re-start normal operation\n");
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203180627.215256-1-ivecera%40redhat.com
