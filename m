@@ -1,89 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420299;
-	b=BdPes0Lj9jkrdJfAHN/ORZpkdqkra4Kn6K0L4zZvrQWDMAab+zCeWMnYEyPjKpQfeZVt
-	 ZWuJ0VoUo2QEp+1Nk9xkaw2JmXFk0B42vNTK6effFQWP0JL/14TZpZaWNorTLxkXqFN0v
-	 m0TAtg5rShohIpbA0F9nFxSRQK/JvqI1Xxr4Y/NQRgPbb0SnA8VWjQVqCtZwhC7SYiIDO
-	 iBio6pYKtRQ53hmYBL89LpxkkGXMCAIvjRFXMq4qz4OEuSIK5eUJJbnHKlpD3f0Tq/8RX
-	 d7H6aNFEqCC2QciGKAdC1NgXCxU/2sPcX/I99I7N7uZhTRBov9RrQ84tjgXiEtsUV9A==
+	t=1796421065;
+	b=fZC5zTIrW1kZCANXt6qJ6IG+ahUj2YZ2QZcB3aOAEECmFY6kDD218YA9xXiX+QC11qvz
+	 9xGHb/n16vvZkF401yGfau9cDjAWcA6/60yGxKzc4cIgiFZ0fcwJkB7j/sY7bjXgQO5iQ
+	 Nh9nhCh9rz7sHLocrBbTwUzpE0SPzqvt3eqDTysAYZq0YwwtoqBH1Zj+YUz0NAUcZ9GtK
+	 agi3cDLo8m/cgMoGvtEF7Y4HAk2HAKhFfuDNGa4m1ybBUfweCtzQVRSAywZNagBx8sbNL
+	 OxnzlioJSFQDe2lVbbmSiUrozWCaLtQiRzmPqJOT5mFeZT5W08fs90xNV3bm7a9U5wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420299;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2v6FKy96HKCJBQUnSmQU4Wk5Ba4fIofCO08M+V/YEDU=;
-	b=g9pSlkoPOtU4XSlqwz3AVVE2MQ6RNXnJmRg6zkhfgSNEqRiIpGHc96uOhWdvE9j8HfKT
-	 9O8H0hKwJcMgZSmqpGhlEbwb4h9pRLGBFN6TRV7lIdTL3HD69gEmstXUqPBUe7lxNFbey
-	 t+aDwTbz21l0zKZWVd/QMiqVB8TSasDXLZwmWalWCE+85WUGSHOAMIhPJHIaVoySw1S8U
-	 u6VeurGigwlbKieR46JfMMckVQOg/S24JmcPXsMfTj1Hgm5ZkeuuG27ggz47ojIsK79sh
-	 9lKq1iDLx6hkil/qextXl24ExVIvWVLi6ljCQN+LhKe3sA02YeK+gGqpvqxUGpxjPSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421065;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=1qiEM+dvZOK4cKjpPtdFBzpcAu96lAGIiFsnlcxkylg=;
+	b=4RXOKYkJqD4HVLQadi3NdDEqj3TL1z4h8HuDHC2m1WanPjM0P/pyU20LWc4r09yE4FYE
+	 8TeueZi5Gc1f5j/I6Piy2sTHMpiWVbfxwRbwU4fhMotBUYrCqyeZ9nUvgSaj8KXxXvkBO
+	 0cSeqkE/XD2HWulWvh9DPoxH69/sI6RgyM1fhCiRnxBMUpbe8W5NfdNvEjhQhobp56XxR
+	 50h+eE71u/CrYSCEYIROPgVJl5oGY+upGZXoPWOh2a89SIIAUQUFNy3O386CcK0dUq6Us
+	 xc/tsHH+Xh094DkHl3Kzj9mWXhFMs0baLxJOsGxspgSUexG4s/EpwPs14Vfnge0ObmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SqT2wD8N;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=25gYxOGL;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF644606A333;
-	Fri,  4 Dec 2026 21:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF644606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE48606A333
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 21:51:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE48606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SqT2wD8N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796420299; x=1827956299;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=2v6FKy96HKCJBQUnSmQU4Wk5Ba4fIofCO08M+V/YEDU=;
-  b=SqT2wD8N+NVRYGUiTqYzQE4Ro8bPrNbxkBVi4KW4r6YZfUdwesMtytvY
-   6qDgST8JjehNCZcaD8At3HnTzCX5eHIQGMcYF5S29xyxb3u+qlCsZ/lpX
-   6QN5RiSyjhwHf9jnKRcriDnGMhcXRea4eiiEq16bPF7gzfOtg822V1rkv
-   l3ZHnkfGjmrWQDcNkaw844UAEfFk5cMWWNQ5P2gKpbAuXh/oR/fS30Y9E
-   Q4WWLFm5ACm6rdsN2Wz/foo1GBR8oIpGOZR370BIBp2dbKljsc7ubzr6M
-   wrmm/BvIqHCsHfT4bdVvuXuMnLlzZmGriguHZ2L32GlYDXhjBbprm2dRx
-   Q==;
-X-CSE-ConnectionGUID: 9e5GHvwZTtOq6AJDP+2GDg==
-X-CSE-MsgGUID: /0ZoayBnQzGQmNBADUrDBA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5335873"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5335873"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:38:17 -0800
-X-CSE-ConnectionGUID: waSVeC1BQsWYTc3RFWWyvg==
-X-CSE-MsgGUID: nxZIZqDVSdeu7YhOAfH4XA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="15823266"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by fmviesa012.fm.intel.com with ESMTP; 04 Dec 2026 13:38:16 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	netdev@vger.kernel.org
-Cc: Mohammad Heib <mheib@redhat.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	jiri@resnulli.us,
-	horms@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 2/2] i40e: add devlink parameter for Flow Director ATR sample rate
-Date: Fri,  4 Dec 2026 13:38:10 -0800
-Message-ID: <20261204213811.3397760-3-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261204213811.3397760-1-anthony.l.nguyen@intel.com>
-References: <20261204213811.3397760-1-anthony.l.nguyen@intel.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=25gYxOGL
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C13A61A1969;
+	Fri,  4 Dec 2026 21:51:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E09D603C4;
+	Fri,  4 Dec 2026 21:51:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F244311EA17C9;
+	Fri, 04 Dec 2026 22:50:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796421062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=1qiEM+dvZOK4cKjpPtdFBzpcAu96lAGIiFsnlcxkylg=;
+	b=25gYxOGL5Yq3Pv3IuXZF+pPdfeoJo5KhrXv4Hlu+WEG2WmBF94cOEMws3Vt0y0ndwcrb3W
+	RUlqTurAaDeyGvA8rr7XQonLGF8kqaROc2h/IuZ8tYLARJk9Ao33EkdjwSh8skx1SBm1EF
+	WbN+WGJLIdIiQvw1qCWkdRaHS9HsQNIisBhaa5X8NtPvrQbnf/kuHY8i6WyvzuDSihHu7M
+	5UGbyZPFEkCF3Y/LMlip6Pf9YRfR91tFOCUTBJTZ1N7dqJzu+zD5+l0F3gdwEzGezpYSeY
+	tw1KwWeKpnI9nkPp7J9fLNRtf+0Dtkf/vFhBshyut2gdnWaroiIHquFFlcKzwg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: richard@nod.at, vigneshr@ti.com, tsbogend@alpha.franken.de, 
+ Orgad Shaneh <orgads@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linusw@kernel.org, kaloz@kernel.org, 
+ ulli.kroll@googlemail.com, john@phrozen.org, nico@fluxnic.net, 
+ dwmw2@infradead.org, corbet@lwn.net, linux-doc@vger.kernel.org
+In-Reply-To: <20261126085906.814373-1-orgads@gmail.com>
+References: <20261126085906.814373-1-orgads@gmail.com>
+Subject: Re: [PATCH v5 0/4] mtd: point() for cfi_cmdset_0002, on simple
+ maps only
+Message-Id: <179642105879.1389060.5208384239146225230.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:58 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,133 +73,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Mohammad Heib <mheib@redhat.com>
+On Thu, 26 Nov 2026 08:59:02 +0000, Orgad Shaneh wrote:
+> jffs2 scans a flash in place through mtd_point() when the chip driver
+> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
+> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
+> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
+> 
+> 1/4 lets point() through only for maps read through the simple
+> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
+> maps whose own accessors swap bytes, switch pins or lock the bus.
+> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
+> 3/4 gives each Octeon flash device its own map.
+> 4/4 lets that map use the simple accessors when no eMMC shares the
+> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
+> 2/4, so taking all four through mtd with an ack from Thomas seems
+> simplest.
+> 
+> [...]
 
-The i40e driver uses Flow Director ATR to periodically update flow
-steering information for active TCP flows. The update frequency is
-currently controlled by I40E_DEFAULT_ATR_SAMPLE_RATE and is fixed at
-driver build time.
+Applied to mtd/next, thanks!
 
-On systems with a large number of queues and high-rate TCP workloads,
-the default sampling interval can result in frequent Flow Director
-reprogramming for long-lived flows.
+[1/4] mtd: maps: only point() maps read through the simple accessors
+      commit: 916a23c3ce2d0d1ab48dd57f3c1962600386e752
+[2/4] mtd: cfi_cmdset_0002: implement point() for simple linear maps
+      commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
+[3/4] MIPS: Octeon: flash: allocate the map per device
+      (no commit info)
+[4/4] MIPS: Octeon: flash: use the simple map accessors without a shared eMMC
+      (no commit info)
 
-The amount of TCP packet reordering observed on some systems is
-sensitive to the ATR sampling interval. Increasing the interval reduces
-Flow Director programming activity and can significantly reduce the
-associated reordering.
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-Since the optimal sampling interval depends on the workload and system
-configuration, a single fixed value is not suitable for all deployments.
-
-Add a devlink parameter to allow administrators to tune the ATR sample
-rate at runtime without rebuilding the driver or disabling ATR
-functionality entirely.
-
-Signed-off-by: Mohammad Heib <mheib@redhat.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
----
- Documentation/networking/devlink/i40e.rst     | 21 +++++++++
- .../net/ethernet/intel/i40e/i40e_devlink.c    | 46 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
-
-diff --git a/Documentation/networking/devlink/i40e.rst b/Documentation/networking/devlink/i40e.rst
-index 51c887f0dc83..d280c17fe987 100644
---- a/Documentation/networking/devlink/i40e.rst
-+++ b/Documentation/networking/devlink/i40e.rst
-@@ -40,6 +40,27 @@ Parameters
- 
-         The default value is ``0`` (internal calculation is used).
- 
-+.. list-table:: Driver specific parameters implemented
-+    :widths: 5 5 90
-+
-+    * - Name
-+      - Mode
-+      - Notes
-+    * - ``atr_sample_rate``
-+      - runtime
-+      - Controls how frequently Flow Director ATR updates flow steering
-+        information for active TCP flows.
-+
-+        ATR programs Flow Director entries based on sampled TCP packets
-+        per Tx queue. The sampling interval is the number of TCP packets
-+        transmitted on each queue between ATR updates.
-+
-+        Lower values increase Flow Director programming activity, while
-+        higher values reduce the update frequency.
-+
-+        Setting to ``0`` disables ATR sampling (no filters will be programmed).
-+
-+        The default value is ``20``.
- 
- Info versions
- =============
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_devlink.c b/drivers/net/ethernet/intel/i40e/i40e_devlink.c
-index 229179ccc131..8af2487776f2 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_devlink.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_devlink.c
-@@ -33,12 +33,58 @@ static int i40e_max_mac_per_vf_get(struct devlink *devlink,
- 	return 0;
- }
- 
-+static int i40e_atr_sample_rate_set(struct devlink *devlink,
-+				    u32 id,
-+				    struct devlink_param_gset_ctx *ctx,
-+				    struct netlink_ext_ack *extack)
-+{
-+	struct i40e_pf *pf = devlink_priv(devlink);
-+	u32 sample_rate = ctx->val.vu32;
-+
-+	WRITE_ONCE(pf->atr_sample_rate, sample_rate);
-+
-+	/* Setting rate to 0 disables sampling but does not remove
-+	 * existing ATR entries. Flush them so stale filters do not
-+	 * persist on devices without HW ATR eviction.
-+	 */
-+	if (!sample_rate) {
-+		set_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state);
-+		set_bit(__I40E_FD_FLUSH_REQUESTED, pf->state);
-+	}
-+
-+	return 0;
-+}
-+
-+static int i40e_atr_sample_rate_get(struct devlink *devlink,
-+				    u32 id,
-+				    struct devlink_param_gset_ctx *ctx,
-+				    struct netlink_ext_ack *extack)
-+{
-+	struct i40e_pf *pf = devlink_priv(devlink);
-+
-+	ctx->val.vu32 = READ_ONCE(pf->atr_sample_rate);
-+
-+	return 0;
-+}
-+
-+enum i40e_dl_param_id {
-+	I40E_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
-+	I40E_DEVLINK_PARAM_ID_ATR_SAMPLE_RATE,
-+};
-+
- static const struct devlink_param i40e_dl_params[] = {
- 	DEVLINK_PARAM_GENERIC(MAX_MAC_PER_VF,
- 			      BIT(DEVLINK_PARAM_CMODE_RUNTIME),
- 			      i40e_max_mac_per_vf_get,
- 			      i40e_max_mac_per_vf_set,
- 			      NULL),
-+	DEVLINK_PARAM_DRIVER(I40E_DEVLINK_PARAM_ID_ATR_SAMPLE_RATE,
-+			     "atr_sample_rate",
-+			     DEVLINK_PARAM_TYPE_U32,
-+			     BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-+			     i40e_atr_sample_rate_get,
-+			     i40e_atr_sample_rate_set,
-+			     NULL),
- };
- 
- static void i40e_info_get_dsn(struct i40e_pf *pf, char *buf, size_t len)
--- 
-2.47.1
+Kind regards,
+Miquèl
 
