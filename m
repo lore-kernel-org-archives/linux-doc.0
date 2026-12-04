@@ -1,119 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372509;
-	b=WJhJD31kkImjQK/Mxk+cyO5fniP/dKkKisxuM9NE9A4o0hi/5i/Vb4PT5y9S+9IU7MZS
-	 PdzfU32XL4SqUx520PQnpznuS3TeBAiroKe3ugQqBBcHm+hwtbeO8yxdrBdSguOENJ0ic
-	 22NttRtv2x85T12Fa75yyIRYYNdluh8ZyrVCbc3DihOJL6HCztBJg5r0V2xydwUsCZdum
-	 O55sqibHTFmmJB8h5utl593Uks6GO5PBnhNpCZGmlWeUvXYR/fpk1H3xCtXr3+FaRlV9b
-	 FiV5EQ/wPIqqSNcsFk5WpUVpJ1l6DpRskvy8jkAOJ3GK3aLlcpjEBr0TA9urHLxWbjA==
+	t=1796372647;
+	b=jSGLzg/QQ9sIrjoM/rbHLuVl1vfUv/U6A2zTX5CwIfwFhRgs3ay3HSs56wkZhSnzIidf
+	 euyr6AMsH1jeJouIUtMWwGlBdNCPRdUrkw+AxclL4OpTovBEli5qZ3ZyuNYL23B8kaZke
+	 o67RiXmcPMaEfp0G0gcb2igXZ9NlLtiER7m7Y6jpqmqpEPp+GoUNH9t93y1JF/O4z2mBZ
+	 2h1OO29txFtVgSyA4erVNmIgHs8gtMcCx/TuGcEVM0hxRZvblD94YC333lMD1ynlVM4is
+	 do2M2NbDFUe81oiN92L/2lRGBxAOMrnrqVH8LSL/fArwyMUqt/KOC3+kgo0Dz1C3AFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372509;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=PsYV4fyBQhtCGHks6Sm7BQX390/YKKw/nTNR3BD1FpAbamkJxnxRVFLcpy6OVaKBPrJT
-	 oivv9jNReWnq8CCjUow9JEIFtKOrhkYOJUsFfnvx+luI9Ynpcj2IB+pKcdPOypGFMCELo
-	 KjYJFLOlqKsl41phIUk+U3tQQl3u8rEEkAz+VQwbFJIg4NQbr78wj5FQJ9TFtZ1Gyh96y
-	 gJea2euQ4nnixmEta+MjvisdN8tiqsYr0OE+b32OWqoptqFL/CciwdmoBrHzPuCcQ6Sxz
-	 QLTwjU4Ju4u2ueeQf26qcAjjzBK5eIh1YEOUnU7yq1gShwrP3bTnB/fElwPWWKNLAbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372647;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
+	b=3MC7Zp/l644Lqo0J92AWXYuyQdjeZ+68PVBabaFHRd5aRMEoVtIOJQimfAYfY4xg8pSe
+	 /KRyUT8WdysoVuGpZaeWSkhxS2rbaHBK6xR6Mq0/xLpMGFH4FKT2Tzlx5M7j0HGjl+Fep
+	 BKn53gsWruVrbpgLlrZfpFbknd4eE7pN8i7tjwriUxqMLvf8nTpcMD7EWQaocLz92bgbr
+	 bs5B2NWytRR6UoPc1ZL6KrJNG6oqxEiH25nPTBIZO65O3otrBAZazZprQKdcHsKauN/RC
+	 yhfpNbmjGDdeH5Zl4U1vFWtqUJ96vnFaK9Fkjrx5kfQPq6rj/5qMtcrRYVvkbfgAeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=V7yjXPyp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d0F68gzX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=buRrKcx4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2Nr9HzHf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890B9606A32C;
-	Fri,  4 Dec 2026 08:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890B9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F122E606A33F;
+	Fri,  4 Dec 2026 08:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=V7yjXPyp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d0F68gzX;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=buRrKcx4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2Nr9HzHf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 7480D5FB29;
-	Fri,  4 Dec 2026 08:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796372506; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=V7yjXPypyxPtSpcj4zKc4TfKMvjBQ5vNodCCPHWGz6btM9QgaCI+gPa7ZMhFUVOGGNA9hI
-	TZDNWwpqV5rqfFj/st6k8yl8GJwaAp/eioAIXi7UnvuDSYq0RT4IycaF2YXi6Y8b9qbLiT
-	VOOPvs7RnuI1Y0dynQsR4H7dzCJNaVY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796372506;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=d0F68gzXOjvOvHY5+A417bIoyGf8AByqk3grupgnmMWEdd1LScs5EZqvwY+UA9/TXbyvvF
-	Yo0MZKWf4varrAAA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796372505; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=buRrKcx4Wl1wkuTZN1TVfTNEo03DCWcZ1U5vZr1FYgtpwWX6iYNtDW8bxVPaMBlEBwNu3y
-	qV7sn3/c72WfYnuLD2CmT22lh/7MngJEhRnu10cnRKSgumEHdduRfLR7XazQQh3NVI619A
-	Qr5O38KITfPnouFiJuXwWgYWZEUYvUg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796372505;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=2Nr9HzHfHGe2gjyAk2imm+OrDFm6ePa1b1q2QhQjes7O28sr2NSJzj2L0orMjxi/VziXjC
-	JZz330kAXfNE4ODg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E34651342D;
-	Fri,  4 Dec 2026 08:21:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Ck8zLhh4EmtQTwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 08:21:44 +0000
-Date: Fri, 04 Dec 2026 09:21:44 +0100
-Message-ID: <87pkvhtq07.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Joonho Lee <mynameisjune111@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	linux-sound@vger.kernel.org,
-	anton.yakovlev@opensynergy.com,
-	mvaralar@redhat.com,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
-In-Reply-To: <179634617856.15491.368694265706846481@gmail.com>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
-	<871p7zyjfb.wl-tiwai@suse.de>
-	<179634617856.15491.368694265706846481@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F52A1F000C2;
+	Fri,  4 Dec 2026 08:23:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796372646;
+	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ZzfFZU1q7IgV+ZNGaF4E5SqLgcvKi1LPgcD3+ewZqEju3bk+xqOkrsBCEB4Ba9uY+
+	 GjIA9ZrpWfx8fhBcBCJS/OrD35M7BnyEmFFFIEXmEQo0bqVXdW/DGkTkrKb96Lz2tH
+	 qCvHiMHPp7MpL448nQC2le7bnWCOoVaoc8GYWcS62Zzs/F47N8qWtwueBRIEGo7wjh
+	 811A7P2Wlg12dHn8fC8M7rWKUzRw6cZrLRUJY5cQbTuQUyu5C1CXEFE4RuljA1HcBK
+	 5cVfGu2mbnfp0+NtvrO6ZxRLrRVDVjhWZtb5XNOxUuN1zu2OSg7xiwngqiZhcxCQEd
+	 IrRGe1JcKY0rw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@HansenPartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
+In-Reply-To: <20261113155515.2510194-16-jiri@resnulli.us>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-16-jiri@resnulli.us>
+Date: Fri, 04 Dec 2026 13:53:52 +0530
+Message-ID: <yq5atskt1mjr.fsf@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -122,57 +71,62 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Fri, 04 Dec 2026 02:03:32 +0100,
-Joonho Lee wrote:
-> 
-> Hi Takashi,
-> 
-> I tested virtio-snd without "prepare_complete" on QEMU. At first guess I
-> thought it needs a direct callback at that time, but I think that not
-> introducing the callback from your introduction is much more beneficial.
-> 
-> But in some cases, if both streams were already PREPARED when B's
-> re-prepare failed, userspace could still call START on the group. A
-> started on the device, B rejected START, and ALSA stopped A and returned
-> -EPIPE. Is this rollback implementation policy is acceptable? Love to
-> hear your thoughts.
+Jiri Pirko <jiri@resnulli.us> writes:
 
-I guess that would be fine as long as it doesn't break the existing
-usage patterns.  OTOH, it's no mandatory behavior, as the management
-of linked streams is a matter of applications, after all.
+> From: Jiri Pirko <jiri@nvidia.com>
+>
+> Add a command-line client that discovers and queries any CTLV device,
+> with optional names from a specification directory.
+>
 
-That said, if the implementation doesn't look too intrusive and
-verifications with existing apps using the links are done, that can be
-a nice improvement.
+ [ ... 182 lines skipped ... ] 
 
+> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
+> +blob holds the file. An output blob is written to the file whole, so give it
+> +the ``"length"`` the operation writes; without one it starts at a byte and
+> +grows to each ``required-length`` the operation fails with, the operation
+> +being retried. An ``inout`` blob is read from the file and written back.
+> +
 
-thanks,
+ [ ... 1376 lines skipped ... ] 
 
-Takashi
+> +/* The device does not say how much it wrote, so a file gets the whole blob. */
+> +static int blobs_save(const struct blob_files *blobs)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < blobs->count; i++) {
+> +		const struct blob_file *blob = &blobs->files[i];
+> +		FILE *file;
+> +		int ret = 0;
+> +
+> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
+> +			continue;
+> +		file = fopen(blob->path, "we");
+> +		if (!file)
+> +			ret = -errno;
+> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
+>
+
+Should we limit this write to the length returned by evidence-get? IIUC,
+blob->len is the output buffer capacity, while evidence-get reports the
+actual evidence length in results.length. That can be smaller than
+blob->len
+
+> +			ret = errno ? -errno : -EIO;
+> +		if (file && fclose(file) && !ret)
+> +			ret = errno ? -errno : -EIO;
+> +		if (ret) {
+> +			fprintf(stderr, "%s: %s: %s\n", prog, blob->path,
+> +				strerror(-ret));
+> +			return ret;
+> +		}
+> +	}
+> +	return 0;
+> +}
+> +
+
+-aneesh
