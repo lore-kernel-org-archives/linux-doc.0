@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796369070;
-	b=k4TpgjKGZI2xGyqFrP1QJ4bvi9Cavo+ZBuuc1v9TK/7uZmC5Fd6JPZeBuNjrfJnwffyB
-	 ScVFiVq3hd6Q9FffeNubmu/UKqXIaWdx/CZsKdo1DGFGwRopf70QRQFgJUCdbRBm6TieC
-	 YNuFNx4LNu+RsmLHHfZZjfyKry9JbV7AUkxMVR6vLsjrUulsLet0n4rsBVt4oWFMXQ7xk
-	 NGigKqgHYstNxsdTJp26kSYK6keXgPETQja13K7HiDSiP1ABE1MGI65wSJWjQ9vxQ0B7B
-	 UuorSZsLsO/yB5P/NR1fCkD1IIgAHl/KaFTPmbO/fiVFNw7hwcVYOg3BSBRxGm3hA4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369070;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oIxZRuYmPuON0G57aaQqT07Qi2AEehvAxoMKoJEyCAQ=;
-	b=wG/rDq0yVAMI+E82qK5xHGJ4JKVrGTxx71A1Nqoq9iMrdkFdou7rdjRg0bKCcWS4160K
-	 FJVh9nz5inmFVGh955T0ZpDqKdRGBOeRV8pXU1pFKBBbs/96djJYALf1NuyfuqDToenWO
-	 9MFfrQQXJvS0mUX38HcGhET3mkzAn+ao1rAaAy10Spjy8mcL4c2Lo+Y1dzRDWGORJaM90
-	 /1LMCo4oyyGAhCK6UIfplmEo4KFag+iCZrtybos94XafjlPuUHRA4WupCHzzgOyesO1f1
-	 FqZIfQzLBQbmT0FJGszGWFzDRHAeaXYvj74DA19fG/WH2diMdOPx8F5bo0E/ienopHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ADpzqAO+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010007.outbound.protection.outlook.com [52.101.56.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796369879;
+	b=aqfpHIhxFM0A30f9NcSRLahWOTzz9J8aNHJjwLgxFzqEEJtIVeXRpnI7zSkYpzz67eY6
+	 nUXAD8D/rpaO7GPVx2aYdYfxy41e5As4VgncQdveU7XL32csZAsL0cepP3RJrPhTjyaww
+	 V0FvxqEQxAquJumuPTOXWh8cc45TJzEX7EpJnfobUtB+se9Dr+2hbJIyOJEXDcP/9E5Ar
+	 f524IPkY8ADun8epA1EDq0sGUbxz4ZAkodwn/Td3poLlhFhrSz7F/1EMju0SilOR/d7MM
+	 rC1stl3J+S9j4wUKxviWxbdshsL1ZxR9zawmwA07mrR10x2pmCCO41qF1wKIwcfYWkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+	b=ah4ZfamUuLCqF4M9JMO+Wtj/YbukNzu3cp8D19Utq2ChkPWe11QnWw13hmuXcEW2IFQN
+	 6VOexidas3O1R6gGNLqIwfsEfOL4wy9R428pPsowToWTy9MjJUgd8SW3f3l3whHCmYZVp
+	 zjupYffx7w6F4gVqVlFjh4vUzmPK3N+qiqbNqrTH0ohi0S2X3mLj+DUwMdDP1W92Qfbye
+	 iz9NU6Idx3OBh+V5pnLcV01dXNRavVE+q1y3oJprwhLkO3PFUdSgVlOKTUjzyIqINq+cu
+	 JaZ32RfeUdWZcojq4lU96oi6iNMCm78LDAX4G/61urKNf2ZKcogOQLu/fNJXiG6KBHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5FZzO8V;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A266606A322;
-	Fri,  4 Dec 2026 07:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A266606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC5C606A322
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 07:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC5C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ADpzqAO+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U9UfBETpNKJZbJ1WAcAk+DrX8o9zr4PXXfjmiGD60w+b5pmm9DAPFV5KfaTZCFYYM7NxlKYyG5wdUJ12SSjR7uIgMJlbkK99kebvpx7cvIJQMUtkUAeg9q2yXu3Orw2IrbWj3dADi9u1uWwoSugK9OiadB1+sX6w7/BK8wOD1+0HOQIfaCqdxarNc+suEwuvk2/L//0l+jhP86lE7EcKftSpdoLRJYjEWBi/AkbZYe/MNXVbt3D2rEOg8pUMcbK7c1fxqIKN7tYqNew6Zzp6QryewMpELzB4U5l0dKWQE43tH1rGD+rquPVNgAYbqe4r71N55Oh4g5787OaVYYSdXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oIxZRuYmPuON0G57aaQqT07Qi2AEehvAxoMKoJEyCAQ=;
- b=j9dClgZ/GE4o3d5ZCZKWZdwh2cnL1BAXuFmeC4ao97eaHtjC0BQnQ5ccFmmInFUWfLZLKTQRYQXLzOi81st2ngdtkjKvcUHrw6ecFYhmnLbKSS9iESNSriaBC4KiPQCC2Nbf2SlF9iX6xC16X7d0JaGnqqZYb1B5OcPHa0eV1EsnHc9I8k6+SgYCeBRsldsO8yo641HET5DtqFFFrKM4Eb0RRGteBM7XK3h7d8whLZW2GfpcnOHR7+OUFI4qBgVjoUvoa8y3u9GpE+y9ZlYM1J0g8XjDZ8SfIff9Prvn35x+DjvrRphALaUTZY1tj7nStamROfRb9npQf8jfXCdN6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oIxZRuYmPuON0G57aaQqT07Qi2AEehvAxoMKoJEyCAQ=;
- b=ADpzqAO+vUh1qTcCItJOWuhhTvqbZCoYBPOOYQC+woEFH2AUUb7/lcF62gCy9OIxD0NYvONkeebS1+F/vjRHJKq8sJvZDRDTDXfpS2uXZDZtrq1uKvVax8wG0DH4muF01xNmIxrXERumsQwFS/glUyxErQW6kuSKPEjaYWIhoST5gjjnvRJCcB+6/c5lz8+FdLP0nFCkeRUX3WyjnTSPHYlldf02kONs5JrciFZfteNJmEveI0NXxaM7K+1SvMzPSxMSFjEMetX+j6eMSxYB+/qIPCTBPN3SP0WQ3erpeM1Ht9edviUTN5NPftY5PklF1LD5IZrCwHzixWZ3jvQ9hw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- CH3PR12MB9026.namprd12.prod.outlook.com (2603:10b6:610:125::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 07:24:19 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 07:24:17 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 16:24:13 +0900
-Message-Id: <DNBROMJSGX8J.J67YUIZ78CWG@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 02/15] gpu: nova-core: gsp: add the GSP_INIT command and
- its reply
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-2-b1463ec6dae2@nvidia.com>
-In-Reply-To: <20261203-b4-r000-switch-v1-2-b1463ec6dae2@nvidia.com>
-X-ClientProxiedBy: TYCPR01CA0150.jpnprd01.prod.outlook.com
- (2603:1096:400:2b7::19) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5FZzO8V
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f07a960666so6785895ad.1
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 23:37:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796369878; x=1796974678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+        b=w5FZzO8VJySt2u1ZuKqouk6c+j4NjqC//EM/U4deTCvzSuQEdbDiGalhM1rrR9mHLu
+         jhpsPyS60KS28l0UFAHYd/4i5cVfc4zxgTmteYle9ng76E29gpEJLcXbi7+jqBIVVZsx
+         rxnQ27IDAvxbfhL/eYCXJISS/FDfEQuUnRaefeTVLJwFME+hs70dm6IyIVTgLhg5jYon
+         y2LvmvJdV/bpjlpYCQ35wpURgYHfQpeXiUhf7fZf0IGtQ3icfkggsr2cmyXoDJjGSPHw
+         cARKp/rQK8LF31JBI6D3sHt5KNnJSkXEoHlMtkmCQoPq4/WN7UpN/Mlv7YPvuytkDEZ3
+         UKdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796369878; x=1796974678;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+        b=a/Z0D2tT0LS5Ola162BJtoJlYVeoGg2n18ukSJ3wclJTiQvOed37ctbUtHL4OeepYo
+         8pzQ/IRg4OurauRMfTNiq6cRX4eoVxnadyAHmad/bXZyCoPJgpfGfyWqCwEyEP8QQJNq
+         T04GRSD9GGshaXThk0/xTmIlRkf/Yltrz2AYIex6RdNlkb7jsoT1QtM9GA6c9WUclKFT
+         wBT2riHP+YlJcal5A55BydlRLH0Hp6ZSiogr+JOt8cC6Ifg61sB8kOS1acnAevVG3eUV
+         BknYNgngQsQeFG6zC3o8ztchn6swutXcmBTpvCPyal0HiCVR8102uCWpJM/3QPYLHrjv
+         qqbg==
+X-Gm-Message-State: APuU4Z/P0ykWicKI/OnbQQ0DdWIHDMlGXd+DXACqj4dMB9/Q+BXNJ4Vp
+	71l+1ql8oQLR7F/9BcJxAKADVtkRryI+o+8360+eznlxZgJMl+HUKq8bkGfTbA==
+X-Gm-Gg: AZFdTZcptdA0S2hajv9/3fXrKu8rHvh9Tm725s6YM3f7dXH4nTmtQDcEGZPbQ98jEUJ
+	5MMOkKa+7gRy5x86CxT/vhSOh1Ibe3YB7VDls+2m4ELlxs8l06gNyEsmgaS7JvrdFsfDEJnRh1k
+	yxOOaDSQV7Bpl3Rb00LbtfTFtiEH0uQLdovxGy/toBBFiaCTUMsUWH1/amLJzZezK2IfT4ZlbzR
+	S033WsXYNq3Ay5b6J95R8ABRB4pyxeHxxru+oALQ1X6kJlkrw0Rl8YiCPKJmJgHW60ONHK+mBFM
+	wdoRpkrSt41m70hln8i3zvpbSyo+XpWXXbiNNMCAM8l25ZXh1n6v5Bgg6L/mB4Iv2Pn0fcMkv67
+	/LC8GXffB9e4L1w+5erTjECtWjDCz8JkudGadRKy/5ZUv7M7syXyxFMbtEMFR4+PJgp2v+jh6mg
+	ajchijK0dXahwHRge4eqXefG3zLqd2DdlSK3ZEyrc5Qgj8aaRGtytFBz2eRDIH5gsXQZMppN0I4
+	VgxXFcKMxWOLD751MWK8GBRXLvXs+89gHMSumkpfwOEB2qkoU3MaSIOC8xyyce+fDKoJKh9Ou2O
+	WMbUep8/ELy/5UZy/IsFY+B1L0bY9zzenCMV15C3qOmdPZDaJA==
+X-Received: by 2002:a17:902:d986:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f1ba1a4697mr10852815ad.38.1796369877674;
+        Thu, 03 Dec 2026 23:37:57 -0800 (PST)
+Received: from [198.18.0.1] (104.194.78.75.16clouds.com. [104.194.78.75])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e842sm6811245ad.4.2026.12.03.23.37.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 23:37:57 -0800 (PST)
+Message-ID: <6317141c-beaf-42ba-a9c1-150cedb72c89@gmail.com>
+Date: Fri, 4 Dec 2026 15:37:51 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -116,433 +89,401 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|CH3PR12MB9026:EE_
-X-MS-Office365-Filtering-Correlation-Id: 05146410-b832-44f4-17f9-08df51d79b0d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|10070799003|23010399003|366016|921020|56012099006|10067099003|261021123027099003|261022105027099003|261009223027099003|261021121427099003|261022075727099003|261022113327099003|261026140227099003|261028144727099003|261102123227099003|261026121527099003|18002099003|22082099003|4143699003|6133799003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	WhUCk/j+w/0cEI0DPT2WP/yFNQSMrkl9bTqBvCg+hpc32eBtND6tUUz14s1eamxrj3+JUowDZb5ZZ+/l2KleczUi2pJyI9jPx3uDfIOmcKaZ8J7gKYWDosh8zz4Mg4RK/zz8zsNwmWpxmQBNxhB4D2JHnXQQZBC5RNNPOHfMHZPfX0tPtg5z2I2rQ3vG7pHGJG6k3fJNDdzTjZjOHUN4xu2hPB5yHCxK+Z5yEwPR3RyNtUmOQSu0SsU//u3SbHTwdwPlR4efTWbfnDL2f1e84ofkTMvq1H2csXVNkzJi6+b1B+RZoS/9cdH/itmhaHtd5I32b3rvo+8PGylRq9ECv9H+77Ty8nZnYPea+20BePWUNYMC95K++2dRzfNZjs9v9dQA4QoXavyasBYuVInAUw5sh3GbqbxD7iPiE4MLPmpa6cFIjwch5zBZliaR866pR1e/gr74NpbRoJpqJr6h8MnXpn93IgtQJ3S9IA6GwRrIAPulFDhw3W0MM7KF3ZyB/O+FSA6Kt88tmJ90DCLE9pNylk4ROPU4ZXVHxJQv5ymReY/vnfEJYneGtut1KVjK/kdCB9THULrKHNbjK9aQknvcZQI5f6AWpb56f6cxN/+ujTAKdPJHCzvpOk6ghzdA/rFbNYk4kix+ULR3IUzn1aaK0Zo+WSKx5q6yAtOUuVnmQbuslZ/jPrZvpqLY7zNqERA3O6C9YYdDHCkdeYzXDw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(10070799003)(23010399003)(366016)(921020)(56012099006)(10067099003)(261021123027099003)(261022105027099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022113327099003)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NVRBMytkS0lxUUVvbEhuN0lhV0JYYkd2bG9tTFVLdVpPYkg1ZlF1WUhaN0dr?=
- =?utf-8?B?dXNtZCtFUkRlNTQrd0pta0hjZ0xpSFVKa3MwaVJXSHBFVXB3WUg1dDl5MWxh?=
- =?utf-8?B?V1NDWXVYMXowcmRJZUNWd05YT2VwRVFWU211Yzg2eWZzMmg2blhRRW9KdHVS?=
- =?utf-8?B?MUhRVnBTZXdnM3FBNzZTWjdNenIvMWk2UjBVdEg1TDFET0prNG9iejgxejda?=
- =?utf-8?B?NUE3WktuRmFXTG1LcnJPbHBFalFMYk1mYTlzQWNNUTk5NEprNEIyZ0d5cVhL?=
- =?utf-8?B?L1p4OFdGV0pXWmUrdkxaUEh1U1pia3FYdGFPR1Q3RktNaEhMM3FvYmJOMkph?=
- =?utf-8?B?VW0zV0FtZTcvRElWeFhzTmU0aTNyWWRYOCtLZitGQk1oTys4NGF5UUh0NHFj?=
- =?utf-8?B?TThJeE1rWDI0a0ZETmRsVThMM2Q5QUpCOExHSGtyWTgvck1jM0lFSHlOdFdl?=
- =?utf-8?B?clF3R2taZnRIRXpZRk1XcTlNNXNwWStTU1d1dVVBMXEzcUMzSDdKZDA5a3Zh?=
- =?utf-8?B?MFluWHZ4dHNicGhWUGZ2VjRvMXlqamp1Nk4rMDYzMGt4cjhSTmo3NSt6U0k4?=
- =?utf-8?B?Y0xBQ0lsRFpDV0E0a0FXNUZmTzJxM2c1LzkxbFhheGNQcnBYK2Nkc2s2WGVH?=
- =?utf-8?B?SkhmK1VEcHhrNmw4b2NWeEVZaFRkbTVydGFycTBJWkJRYkFnSXIvKzFkeGp5?=
- =?utf-8?B?SG8raVBtZjg2aC9FL3ViaXNHVU03QldkQThWNHhqYlVjRXkySng4b01nYnAy?=
- =?utf-8?B?YWpEUHkxcVRLcHp1NVdJeWxKWWpXQzE0ZVNuYkpYaHRtbWVwNWhzTktxMzFm?=
- =?utf-8?B?VDJxWVZkVTc0MVVYNFZja0JnbXF3Mjh0bERFU2FwWEV5YTVxVDhLN3JpbzRm?=
- =?utf-8?B?NmVvc2dzYnRYdnJkS1phM3NLSkMyajJKNmVEQnArenVZRTdja1VKMVVMejVu?=
- =?utf-8?B?Vzc4anZkR2t2aEplMHZBMlI2cUYzWkNZaUlOSFFUYkJWTGl6Q01uYjZmZVdG?=
- =?utf-8?B?ejgyakxlcjVnemhLWEVyZTh1REZRUFJGRVo0ZmZEOVpnSjhVdjFyVUp5Q0pi?=
- =?utf-8?B?NjhBdGVzTE9YMldjYzBQUi9jNEZZTUx0eG83ZTJNaTBNZ3llbWNnWjNQNUJn?=
- =?utf-8?B?QnRPUGtKbUprbXFJMlB3VUJlV3k0Vzl0ZnR4Q0RWYi9sem95eVh6V2NGU1Q3?=
- =?utf-8?B?dlFkMlVtb2hONUowTUJHQ3ZoN0pvVTF5S0xRU0RNcjBuakhuS3g5aUdkQjhi?=
- =?utf-8?B?UDQraEhDYzQ1ekx6c2xBZ0xBWGRIcnBqVGpaTzRFbWlnbW05MTBxUlFpRmM4?=
- =?utf-8?B?amNLaGs2KzNabE1lTkFXVGh5NVBEdzZBM3A0NUFTeUthd0RvTGdENzBRVUFr?=
- =?utf-8?B?OXJmZWZxeGlFOWdKdDRQbDlaanZvZ0QxQ0NodEozL2JOZVBxVnhtaFRsb0gw?=
- =?utf-8?B?K1p6cnlDd0F0S2FWM254ZVVEcG5HYUU0TzIwOGxQMjJrdXA2a25SK21uL3Zh?=
- =?utf-8?B?MlJnV3BzL3NJb3VPbkJvYWNodE40QkFJWEdpVnJycVN2Ry82SGVRaXZmWjJQ?=
- =?utf-8?B?eXc4QTdJYjZ3SzgzM2U4eHd4anI4TU16Q295Vitrd3RnTFZnZ3hTZjBuczN3?=
- =?utf-8?B?UHBzWUE0Tlo5d3JhQkpNTFNXN1lCbW9WVHB5Q3o3V3Z0Y3M0Vnl2bzJjSkhm?=
- =?utf-8?B?enZ5cHJ4NGpkQ3VRblp4TmNRZ0Vkc2paMVJrR0Y4OEtGNkp0ODVmOU16RXlP?=
- =?utf-8?B?UlRROEFKVnV1YlBhZ3RFQXJVVXV2Sy9SSGt5OEd0aWQ3SHhUS3VSa05BbmJn?=
- =?utf-8?B?dDNmNC9lSk1SOVNSWHY3dTdPK3IzWkk3K29DVENBQkNJZmtKdVptZm5ZWllR?=
- =?utf-8?B?bWRYZDU1Z0VnMDE5dUQ5bEdUeTdwczlReS81aldYUzZvTm1EbDZBTDBMaVl6?=
- =?utf-8?B?YjlpWGppUU5WMnkzN3NzdWoydHRkVTluTU9mWGhqc2k4cndPSmI0Tkl3UTFq?=
- =?utf-8?B?cXFZNTRPM3F4dEpLV3g4N2djL09qYlFUVEtzeTNXS0ViaENlVWFTY2FSZXRQ?=
- =?utf-8?B?OXVnaWdsTDhJK0F6WWVCMS94QkJYMFpsQmpUakkzelBXVGlKUk1wSGtZV3Q4?=
- =?utf-8?B?L2NYSU9UTTdFakdSRGJ2YThnekRWV3R6NGxpb1JDQVZNUWdWanAxTUkvYk9Q?=
- =?utf-8?B?cmdZTjNmQmJIaFpyT3F1QlFYZVAxMmNBZDNBRld4Q0VkM3IrODU4RDJpQzh4?=
- =?utf-8?B?SSt4bktNNXZlWUtTYXBlZ014MGVtclpTR1BaLzhIMjlVdWM0SlhNb3pNVVh4?=
- =?utf-8?B?dE0yaUpkd2xKem1pM3d6djdWZkYvSHp5U1Z1VHM3UFZqd1E4c0cyQWRyV0pD?=
- =?utf-8?Q?Q8uMOsijJsNA5+bOI7J+CY/2nK1e3dVFWuQA9ETQcD5Wy?=
-X-MS-Exchange-AntiSpam-MessageData-1: PDxpT9+WSDkACQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05146410-b832-44f4-17f9-08df51d79b0d
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:24:17.3967
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CZQV9M7S+NJf1vvsdekllV8Jm/mOsl+O9eDJrdAdgtManJ9U2P9NZAekwbpj8trgK0wo6oyh4hNVHoif5pbgRA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9026
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] docs/zh_CN: cleanup headers
+To: Weijie Yuan <wy@wyuan.org>, Alex Shi <alexs@kernel.org>,
+ Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130092246.922704000@wyuan.org>
+From: Alex Shi <seakeel@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261130092246.922704000@wyuan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
+Applied, thanks!
+
+On 2026/11/30 18:01, Weijie Yuan wrote:
+> As discussed in [*], the Translator field (and related ones) is
+> repetitive, redundant and difficult to maintain.
 >
-> The r000 boot protocol replaces the system-info, registry and
-> static-info RPC commands with one GMC command, GSP_INIT, whose payload
-> is an NVKV stream of key-value pairs. GSP-RM answers it once it has
-> finished starting, with the static GPU configuration.
+> Let's remove them to make our source clean.
 >
-> Nova-core has the NVKV codec and the GSP_INIT schemas. It has no code
-> that fills the request schema in from the PCI device, and no code that
-> decodes the reply into the static configuration type that the boot
-> sequence returns.
+> [*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
 >
-> Add the GSP_INIT command, whose variable payload is the encoded request,
-> and decode its reply into the static configuration type, so that the
-> rest of the driver reads the same configuration whichever firmware
-> reported it.
+>   [1/2] docs/zh_CN: remove translator-related headers
+>   [2/2] docs/zh_CN: remove Translator field in header template
 >
-> The request carries the registry keys that the r570 registry command
-> sends, and it reports the architecture that the kernel is built for.
+> Changes in v4:
+> - Rebase onto commit b8372eaeae0b ("docs/zh_CN: add clang-format guide
+>    translation").
+>    [ It is possible that not applying these changes on this specific
+>    commit is likely to result in failure or conflicts. ]
+> - Still remove "Copyright Chucheng Luo 2020" thanks to the ack from him.
+> - Remove newly added ones in recent commits.
 >
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> [acourbot: declare `REGISTRY_ENTRIES` as const `Key`s.]
-> [acourbot: avoid double-copy in `read`.]
-> [acourbot: use `CStr` in `RegKey::new`.]
-> [acourbot: return fixed-size arrays from `GspInitResponse`.]
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/commands.rs     |   3 +
->  drivers/gpu/nova-core/gsp/commands/gmc.rs | 133 ++++++++++++++++++++++++=
-+
->  drivers/gpu/nova-core/gsp/fw/commands.rs  | 155 ++++++++++++++++++++++++=
-+++---
->  3 files changed, 279 insertions(+), 12 deletions(-)
+> Changes in v3:
+> - Add the content that should have been deleted. (thanks, Dongliang)
+> - Add Reviewed-by trailer for [2/2] from Dongliang.
 >
-> diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-cor=
-e/gsp/commands.rs
-> index 91f63f704e55..b48cf30978cf 100644
-> --- a/drivers/gpu/nova-core/gsp/commands.rs
-> +++ b/drivers/gpu/nova-core/gsp/commands.rs
-> @@ -1,6 +1,9 @@
->  // SPDX-License-Identifier: GPL-2.0
->  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
-AFFILIATES. All rights reserved.
-> =20
-> +// The r570 firmware does not use GMC.
-> +#[expect(dead_code)]
-> +pub(crate) mod gmc;
->  pub(crate) mod rpc;
-> =20
->  use core::{
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> new file mode 100644
-> index 000000000000..f74ada78f7ac
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> @@ -0,0 +1,133 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFIL=
-IATES. All rights reserved.
-> +
-> +//! GMC (GPU Management Controller) API commands.
-> +
-> +use core::convert::Infallible;
-> +
-> +use kernel::{
-> +    device,
-> +    pci,
-> +    prelude::*,
-> +    time::Delta,
-> +    transmute::AsBytes, //
-> +};
-> +
-> +use crate::{
-> +    gpu::Chipset,
-> +    gsp::{
-> +        cmdq::gmc::{
-> +            CommandToGsp,
-> +            MessageFromGsp, //
-> +        },
-> +        commands::GspStaticInfo,
-> +        fw::{
-> +            commands::{
-> +                GspInitRequest,
-> +                GspInitResponseSchema, //
-> +            },
-> +            GmcCommandId, //
-> +        },
-> +        nvkv::{
-> +            Decoder,
-> +            Encodable,
-> +            Encoder,
-> +            Schema,
-> +            UnknownKeyPolicy, //
-> +        },
-> +    },
-> +    sbuffer::SBufferIter,
-> +};
-> +
-> +/// The `GSP_INIT` command, which carries the system information and reg=
-istry keys to GSP-RM.
-> +///
-> +/// GSP-RM answers it with the static GPU configuration once it has fini=
-shed starting.
-> +pub(crate) struct GspInit {
-> +    /// The NVKV-encoded request.
-> +    payload: KVVec<u64>,
-> +}
-> +
-> +impl GspInit {
-> +    /// Builds the request for `pdev`.
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `ENOMEM` if the request or the encoder buffer cannot be alloca=
-ted.
-> +    pub(crate) fn new(pdev: &pci::Device<device::Bound>, chipset: Chipse=
-t) -> Result<Self> {
-> +        let mut encoder =3D Encoder::new();
-> +        GspInitRequest::new(pdev, chipset)?.encode(&mut encoder)?;
-> +
-> +        Ok(Self {
-> +            payload: encoder.finish(),
-> +        })
-> +    }
-> +
-> +    /// Returns the request as the bytes that the GSP reads.
-> +    fn payload_bytes(&self) -> &[u8] {
-> +        AsBytes::as_bytes(self.payload.as_slice())
-
-Can we use zerocopy intobytes stuff here instead?
-
-> +    }
-> +}
-> +
-> +impl CommandToGsp for GspInit {
-> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
-> +    /// Largest reply that the driver accepts, in bytes.
-> +    const MAX_REPLY_SIZE: u32 =3D 48 * 1024;
-
-I know this is what OpenRM uses, but for stability purposes it might be
-safer to use a larger value. I guess the largest value we can use would
-be
-
-`GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<QueueElementHeader>() - size_of=
-::<GmcApiHeader>()`
-
-Perhaps as a new constant (GMC_MAX_PAYLOAD_SIZE, for example).
-
-> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
-s.
-> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
-> +    type Command =3D ();
-> +    type Reply =3D GspStaticInfo;
-> +    type InitError =3D Infallible;
-> +
-> +    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-> +        pin_init::init_zeroed()
-> +    }
-> +
-> +    fn variable_payload_len(&self) -> usize {
-> +        self.payload_bytes().len()
-> +    }
-> +
-> +    fn init_variable_payload(
-> +        &self,
-> +        dst: &mut SBufferIter<core::array::IntoIter<&mut [u8], 2>>,
-> +    ) -> Result {
-> +        dst.write_all(self.payload_bytes())
-> +    }
-> +}
-> +
-> +impl MessageFromGsp for GspStaticInfo {
-> +    type InitError =3D Error;
-> +
-> +    /// Decodes the `GSP_INIT` reply, an NVKV stream, into the static co=
-nfiguration.
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `EINVAL` if the payload is not a whole number of NVKV words, i=
-f the stream is malformed
-> +    ///   or omits a required key, or if GSP-RM reported no framebuffer =
-region.
-> +    /// - `ENOMEM` if the words or the decoded regions cannot be allocat=
-ed.
-> +    fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) =
--> Result<Self> {
-> +        let mut words =3D KVVec::new();
-> +        while !payload.is_empty() {
-> +            let mut word =3D [0u8; size_of::<u64>()];
-> +            payload.read_exact(&mut word)?;
-> +            words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
-> +        }
-
-This code will probably get repeated, so some options could be adding a
-try_into_u64_vec function SBufferIter (ala flush_into_kvec), or exposing
-a len() method so we can read_exact into a preallocated KVVec<u64>.
-
-Unfortunately we can't easily let the decoder run directly on
-SBufferIter, because DecoderValue takes direct references to NVKV
-arrays, so it requires the memory to be contiguous. OTOH it may be
-better for us to quickly copy out of the command queue and return the
-lock anyway. So I think that is compatible with the direction of
-adding a kvvec<u64> readout to SBufferIter. WDYT?
-
-> +
-> +        let decoder =3D Decoder::new(&words, UnknownKeyPolicy::Ignore);
-> +        let mut schema =3D KBox::init(GspInitResponseSchema::init(), GFP=
-_KERNEL)?;
-> +        let reply =3D KBox::try_init(decoder.decode(&mut *schema)?, GFP_=
-KERNEL)?;
-> +
-> +        let mut usable_fb_regions =3D KVec::new();
-> +        for region in reply.usable_fb_regions() {
-> +            usable_fb_regions.push(region, GFP_KERNEL)?;
-> +        }
-> +
-> +        Ok(GspStaticInfo {
-> +            gpu_name: reply.gpu_name(),
-> +            gpu_short_name: reply.gpu_short_name(),
-> +            gpu_gid: reply.gpu_gid(),
-> +            bar1_pde_base: reply.bar1_pde_base(),
-> +            usable_fb_regions,
-> +            total_fb_end: reply.total_fb_end().ok_or(EINVAL)?,
-> +        })
-> +    }
-> +}
-> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
-core/gsp/fw/commands.rs
-> index 76f8d4a75562..c7f544775ce9 100644
-> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-> @@ -331,6 +331,25 @@ fn from(value: HostArch) -> Self {
->      }
->  }
-> =20
-> +impl HostArch {
-> +    /// Returns the variant that names the architecture for which this k=
-ernel is built.
-> +    fn host() -> Self {
-> +        if cfg!(target_arch =3D "x86_64") {
-> +            Self::X86_64
-> +        } else if cfg!(target_arch =3D "aarch64") {
-> +            Self::Aarch64
-> +        } else if cfg!(all(target_arch =3D "powerpc64", target_endian =
-=3D "little")) {
-> +            Self::Ppc64le
-> +        } else if cfg!(target_arch =3D "arm") {
-> +            Self::Arm
-> +        } else if cfg!(target_arch =3D "riscv64") {
-> +            Self::Riscv64
-> +        } else {
-> +            Self::None
-> +        }
-> +    }
-> +}
-> +
->  nvkv_encode! {
->      /// A GSP registry entry.
->      struct RegKey {
-> @@ -339,6 +358,18 @@ struct RegKey {
->      }
->  }
-> =20
-> +impl RegKey {
-> +    /// Creates a registry entry.
-> +    ///
-> +    /// GSP-RM counts the NUL terminator in the encoded name length.
-> +    const fn new(key_name: &'static CStr, key_value: u32) -> Self {
-> +        Self {
-> +            key_name: Key::new(key_name.to_bytes_with_nul()),
-> +            key_value: Key::new(key_value),
-> +        }
-> +    }
-> +}
-> +
->  impl Encodable for KVVec<RegKey> {
->      fn encode(&self, encoder: &mut Encoder) -> Result {
->          for regkey in self {
-> @@ -362,10 +393,7 @@ struct VfInfo {
-> =20
->  nvkv_encode! {
->      /// Payload of the `GSP_INIT` command.
-> -    // TODO: expect() doesn't work here before rustc 1.97.0
-> -    // https://github.com/rust-lang/rust/pull/154377
-> -    #[allow(dead_code)]
-> -    struct GspInitRequest {
-
-Unfortunately this still causes errors on some versions of rustc. I have
-sent a prereq patch that should fix this [1].
-
-[1]: https://lore.kernel.org/all/20261204-nvkv-build-fix-v1-1-72b42a776511@=
-nvidia.com/
-
-> +    pub(crate) struct GspInitRequest {
->          pci_device_id: Key<u32, 0x0001>,
->          pci_sub_device_id: Key<u32, 0x0002>,
->          pci_revision_id: Key<u32, 0x0003>,
-
-I noticed that openrm additionally sends HOST_OS_TYPE, HOST_PAGE_SIZE,
-SYS_TIMER_OFFSET_NS; and
-DEFAULT_TIMEOUT_US_{VGPU,GRAPHICS_MODE,COMPUTE_MODE} in r620. We even
-have, in timer.rs, a comment saying that it should be passed to GspInit.
-Should we be passing these values too?
-
-I see that Alok has sent one adding the default timeouts [2].
-
-We also appear to have dropped sending these which were sent in r570:
-NVGMC_SI_GPU_PHYS_ADDR
-NVGMC_SI_GPU_PHYS_FB_ADDR
-NVGMC_SI_GPU_PHYS_INST_ADDR
-NVGMC_SI_MAX_USER_VA
-
-[2]: https://lore.kernel.org/all/20261117061053.915254-1-alkumar@nvidia.com=
-/
-
-> @@ -406,15 +434,55 @@ fn new(dev: &pci::Device<device::Bound>) -> Self {
->      }
->  }
-> =20
-> +/// Registry entries that the driver sends to GSP-RM on every boot.
-> +const REGISTRY_ENTRIES: [RegKey; 3] =3D [
-> +    // Enables PCI secondary bus reset.
-> +    RegKey::new(c"RMSecBusResetEnable", 1),
-> +    // Makes GSP-RM preserve PCI configuration registers across any PCI =
-reset.
-> +    RegKey::new(c"RMForcePcieConfigSave", 1),
-> +    // Lets GSP-RM boot when the PCI device id is absent from its produc=
-t name database.
-> +    RegKey::new(c"RMDevidCheckIgnore", 1),
-> +];
-> +
-> +impl GspInitRequest {
-> +    /// Creates the request for `dev`.
-> +    ///
-> +    /// The registry keys are [`REGISTRY_ENTRIES`].
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `ENOMEM` if the registry list cannot be allocated.
-> +    pub(crate) fn new(dev: &pci::Device<device::Bound>, chipset: Chipset=
-) -> Result<Self> {
-> +        let mut regkeys =3D KVVec::new();
-> +        for entry in REGISTRY_ENTRIES {
-> +            regkeys.push(entry, GFP_KERNEL)?;
-> +        }
-> +
-> +        let mirror =3D chipset.pci_config_mirror_range();
-
-openrm sends (0, 0) for this for gb100,102. It's not an error in this
-patch but let me send a follow up to fix this.
-
-> +        let device_id =3D (u32::from(dev.device_id()) << 16) | u32::from=
-(dev.vendor_id().as_raw());
-> +        let sub_device_id =3D
-> +            (u32::from(dev.subsystem_device_id()) << 16) | u32::from(dev=
-.subsystem_vendor_id());
-
-optional nit: We could define a new bitfield (could be used for both of
-these) instead of manually bitpacking. WDYT?
+> Changes in v2:
+> - Do not touch top-level labels, maybe deal with them later. (Dongliang)
+> - Still miss SPDX-Identifiers in some files by checkpatch, because we
+>    generally want our translation aligned with English version unless
+>    direct ack/instruction from original translators.
+>
+>   .../zh_CN/accounting/delay-accounting.rst          |    2 --
+>   .../translations/zh_CN/accounting/index.rst        |    1 -
+>   .../translations/zh_CN/accounting/psi.rst          |    1 -
+>   .../translations/zh_CN/accounting/taskstats.rst    |    2 --
+>   .../translations/zh_CN/admin-guide/bootconfig.rst  |    2 --
+>   .../translations/zh_CN/admin-guide/bug-bisect.rst  |    4 ----
+>   .../translations/zh_CN/admin-guide/bug-hunting.rst |    4 ----
+>   .../translations/zh_CN/admin-guide/cputopology.rst |    4 ----
+>   .../translations/zh_CN/admin-guide/index.rst       |    8 --------
+>   .../translations/zh_CN/admin-guide/init.rst        |    4 ----
+>   .../zh_CN/admin-guide/lockup-watchdogs.rst         |    1 -
+>   .../zh_CN/admin-guide/media/omap3isp.rst           |    8 --------
+>   .../zh_CN/admin-guide/mm/damon/index.rst           |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/lru_sort.rst        |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/reclaim.rst         |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/start.rst           |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/stat.rst            |    4 ----
+>   .../zh_CN/admin-guide/mm/damon/usage.rst           |    6 ------
+>   .../translations/zh_CN/admin-guide/mm/index.rst    |    5 -----
+>   .../translations/zh_CN/admin-guide/mm/ksm.rst      |    5 -----
+>   .../zh_CN/admin-guide/module-signing.rst           |    3 ---
+>   .../translations/zh_CN/admin-guide/numastat.rst    |    2 --
+>   .../translations/zh_CN/admin-guide/README.rst      |    5 -----
+>   .../zh_CN/admin-guide/reporting-issues.rst         |    5 -----
+>   .../zh_CN/admin-guide/reporting-regressions.rst    |    5 -----
+>   .../translations/zh_CN/admin-guide/sysrq.rst       |    8 --------
+>   .../zh_CN/admin-guide/tainted-kernels.rst          |    4 ----
+>   .../translations/zh_CN/admin-guide/unicode.rst     |    4 ----
+>   Documentation/translations/zh_CN/arch/arm/Booting  |    2 --
+>   .../zh_CN/arch/arm/kernel_user_helpers.txt         |    3 ---
+>   .../translations/zh_CN/arch/arm64/amu.rst          |    2 --
+>   .../translations/zh_CN/arch/arm64/booting.txt      |    2 --
+>   .../translations/zh_CN/arch/arm64/elf_hwcaps.rst   |    2 --
+>   .../translations/zh_CN/arch/arm64/hugetlbpage.rst  |    2 --
+>   .../translations/zh_CN/arch/arm64/index.rst        |    1 -
+>   .../zh_CN/arch/arm64/legacy_instructions.txt       |    2 --
+>   .../translations/zh_CN/arch/arm64/memory.txt       |    2 --
+>   .../translations/zh_CN/arch/arm64/perf.rst         |    2 --
+>   .../zh_CN/arch/arm64/silicon-errata.txt            |    2 --
+>   .../zh_CN/arch/arm64/tagged-pointers.txt           |    2 --
+>   .../translations/zh_CN/arch/loongarch/booting.rst  |    4 ----
+>   .../translations/zh_CN/arch/loongarch/features.rst |    1 -
+>   .../translations/zh_CN/arch/loongarch/index.rst    |    1 -
+>   .../zh_CN/arch/loongarch/introduction.rst          |    1 -
+>   .../zh_CN/arch/loongarch/irq-chip-model.rst        |    1 -
+>   .../translations/zh_CN/arch/mips/booting.rst       |    4 ----
+>   .../translations/zh_CN/arch/mips/features.rst      |    4 ----
+>   .../translations/zh_CN/arch/mips/index.rst         |    4 ----
+>   .../translations/zh_CN/arch/mips/ingenic-tcu.rst   |    4 ----
+>   .../translations/zh_CN/arch/openrisc/index.rst     |    4 ----
+>   .../zh_CN/arch/openrisc/openrisc_port.rst          |    4 ----
+>   .../translations/zh_CN/arch/openrisc/todo.rst      |    4 ----
+>   .../translations/zh_CN/arch/parisc/debugging.rst   |    4 ----
+>   .../translations/zh_CN/arch/parisc/index.rst       |    4 ----
+>   .../translations/zh_CN/arch/parisc/registers.rst   |    4 ----
+>   .../zh_CN/arch/riscv/boot-image-header.rst         |    4 ----
+>   .../translations/zh_CN/arch/riscv/boot.rst         |    4 ----
+>   .../translations/zh_CN/arch/riscv/index.rst        |    4 ----
+>   .../zh_CN/arch/riscv/patch-acceptance.rst          |    4 ----
+>   .../translations/zh_CN/arch/riscv/vm-layout.rst    |    5 -----
+>   Documentation/translations/zh_CN/block/blk-mq.rst  |    8 --------
+>   .../translations/zh_CN/block/data-integrity.rst    |    6 ------
+>   Documentation/translations/zh_CN/block/index.rst   |    6 ------
+>   .../translations/zh_CN/core-api/assoc_array.rst    |    8 --------
+>   .../translations/zh_CN/core-api/boot-time-mm.rst   |    8 --------
+>   .../translations/zh_CN/core-api/cachetlb.rst       |    9 ---------
+>   .../zh_CN/core-api/circular-buffers.rst            |   10 ----------
+>   .../translations/zh_CN/core-api/cpu_hotplug.rst    |    8 --------
+>   .../translations/zh_CN/core-api/errseq.rst         |    8 --------
+>   .../translations/zh_CN/core-api/genalloc.rst       |    8 --------
+>   .../zh_CN/core-api/generic-radix-tree.rst          |    4 ----
+>   .../translations/zh_CN/core-api/genericirq.rst     |    8 --------
+>   .../zh_CN/core-api/gfp_mask-from-fs-io.rst         |    8 --------
+>   Documentation/translations/zh_CN/core-api/idr.rst  |   10 ----------
+>   .../translations/zh_CN/core-api/index.rst          |    4 ----
+>   .../translations/zh_CN/core-api/irq/concepts.rst   |    4 ----
+>   .../translations/zh_CN/core-api/irq/index.rst      |    4 ----
+>   .../zh_CN/core-api/irq/irq-affinity.rst            |    4 ----
+>   .../translations/zh_CN/core-api/irq/irq-domain.rst |    5 -----
+>   .../zh_CN/core-api/irq/irqflags-tracing.rst        |    4 ----
+>   .../translations/zh_CN/core-api/kernel-api.rst     |    5 -----
+>   .../translations/zh_CN/core-api/kobject.rst        |    4 ----
+>   Documentation/translations/zh_CN/core-api/kref.rst |    8 --------
+>   .../translations/zh_CN/core-api/local_ops.rst      |    4 ----
+>   .../zh_CN/core-api/memory-allocation.rst           |    8 --------
+>   .../translations/zh_CN/core-api/memory-hotplug.rst |    8 --------
+>   .../translations/zh_CN/core-api/mm-api.rst         |    9 ---------
+>   .../translations/zh_CN/core-api/packing.rst        |   10 ----------
+>   .../translations/zh_CN/core-api/padata.rst         |    4 ----
+>   .../translations/zh_CN/core-api/printk-basics.rst  |    5 -----
+>   .../translations/zh_CN/core-api/printk-formats.rst |    5 -----
+>   .../zh_CN/core-api/protection-keys.rst             |    8 --------
+>   .../translations/zh_CN/core-api/rbtree.rst         |    4 ----
+>   .../zh_CN/core-api/refcount-vs-atomic.rst          |    4 ----
+>   .../zh_CN/core-api/symbol-namespaces.rst           |    4 ----
+>   .../translations/zh_CN/core-api/this_cpu_ops.rst   |    8 --------
+>   .../zh_CN/core-api/unaligned-memory-access.rst     |    8 --------
+>   .../translations/zh_CN/core-api/watch_queue.rst    |   10 ----------
+>   .../translations/zh_CN/core-api/workqueue.rst      |    6 ------
+>   .../translations/zh_CN/core-api/xarray.rst         |    9 ---------
+>   Documentation/translations/zh_CN/cpu-freq/core.rst |    8 --------
+>   .../translations/zh_CN/cpu-freq/cpu-drivers.rst    |    8 --------
+>   .../translations/zh_CN/cpu-freq/cpufreq-stats.rst  |    8 --------
+>   .../translations/zh_CN/cpu-freq/index.rst          |    4 ----
+>   .../translations/zh_CN/dev-tools/gcov.rst          |    1 -
+>   .../translations/zh_CN/dev-tools/index.rst         |    2 --
+>   .../translations/zh_CN/dev-tools/kasan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/kcov.rst          |    1 -
+>   .../translations/zh_CN/dev-tools/kcsan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/kmemleak.rst      |    1 -
+>   .../translations/zh_CN/dev-tools/kmsan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/sparse.rst        |    8 --------
+>   .../zh_CN/dev-tools/testing-overview.rst           |    1 -
+>   .../translations/zh_CN/dev-tools/ubsan.rst         |    8 --------
+>   .../translations/zh_CN/devicetree/changesets.rst   |    7 -------
+>   .../zh_CN/devicetree/dynamic-resolution-notes.rst  |    6 ------
+>   .../translations/zh_CN/devicetree/index.rst        |    7 -------
+>   .../translations/zh_CN/devicetree/kernel-api.rst   |    7 -------
+>   .../translations/zh_CN/devicetree/of_unittest.rst  |    6 ------
+>   .../zh_CN/devicetree/overlay-notes.rst             |    6 ------
+>   .../translations/zh_CN/devicetree/usage-model.rst  |    7 -------
+>   .../zh_CN/doc-guide/checktransupdate.rst           |    2 --
+>   .../translations/zh_CN/doc-guide/contributing.rst  |    2 --
+>   .../translations/zh_CN/doc-guide/index.rst         |    2 --
+>   .../translations/zh_CN/doc-guide/kernel-doc.rst    |    2 --
+>   .../zh_CN/doc-guide/maintainer-profile.rst         |    2 --
+>   .../translations/zh_CN/doc-guide/parse-headers.rst |    2 --
+>   .../translations/zh_CN/doc-guide/sphinx.rst        |    4 ----
+>   .../translations/zh_CN/driver-api/gpio/index.rst   |    6 ------
+>   .../translations/zh_CN/driver-api/index.rst        |    6 ------
+>   .../translations/zh_CN/driver-api/io_ordering.rst  |    7 -------
+>   .../zh_CN/driver-api/media/v4l2-dev.rst            |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-device.rst         |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-event.rst          |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-fh.rst             |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-intro.rst          |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-subdev.rst         |    8 --------
+>   .../translations/zh_CN/driver-api/phy/phy.rst      |    4 ----
+>   .../translations/zh_CN/filesystems/debugfs.rst     |   11 -----------
+>   .../translations/zh_CN/filesystems/dnotify.rst     |    4 ----
+>   .../translations/zh_CN/filesystems/gfs2/glocks.rst |    8 --------
+>   .../translations/zh_CN/filesystems/gfs2/index.rst  |    8 --------
+>   .../zh_CN/filesystems/gfs2/uevents.rst             |    8 --------
+>   .../translations/zh_CN/filesystems/index.rst       |    2 --
+>   .../translations/zh_CN/filesystems/inotify.rst     |    4 ----
+>   .../translations/zh_CN/filesystems/sysfs.txt       |    2 --
+>   .../translations/zh_CN/filesystems/tmpfs.rst       |    2 --
+>   .../zh_CN/filesystems/ubifs-authentication.rst     |    8 --------
+>   .../translations/zh_CN/filesystems/ubifs.rst       |    8 --------
+>   .../translations/zh_CN/filesystems/virtiofs.rst    |    7 -------
+>   .../translations/zh_CN/iio/ep93xx_adc.rst          |    4 ----
+>   .../translations/zh_CN/iio/iio_configfs.rst        |    4 ----
+>   Documentation/translations/zh_CN/iio/index.rst     |    4 ----
+>   .../translations/zh_CN/infiniband/core_locking.rst |    9 ---------
+>   .../translations/zh_CN/infiniband/index.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/ipoib.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/sysfs.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/tag_matching.rst |    9 ---------
+>   .../translations/zh_CN/infiniband/user_mad.rst     |    9 ---------
+>   .../translations/zh_CN/infiniband/user_verbs.rst   |    9 ---------
+>   .../translations/zh_CN/kbuild/gcc-plugins.rst      |    1 -
+>   .../translations/zh_CN/kbuild/headers_install.rst  |    1 -
+>   Documentation/translations/zh_CN/kbuild/index.rst  |    1 -
+>   Documentation/translations/zh_CN/kbuild/kbuild.rst |    1 -
+>   .../translations/zh_CN/kbuild/kconfig.rst          |    1 -
+>   Documentation/translations/zh_CN/kbuild/llvm.rst   |    1 -
+>   .../zh_CN/kbuild/reproducible-builds.rst           |    2 --
+>   .../translations/zh_CN/kernel-hacking/hacking.rst  |    4 ----
+>   .../translations/zh_CN/kernel-hacking/index.rst    |    4 ----
+>   Documentation/translations/zh_CN/locking/index.rst |    4 ----
+>   .../translations/zh_CN/locking/mutex-design.rst    |    4 ----
+>   .../translations/zh_CN/locking/spinlocks.rst       |    4 ----
+>   .../zh_CN/maintainer/configure-git.rst             |    5 -----
+>   .../zh_CN/maintainer/maintainer-entry-profile.rst  |    4 ----
+>   .../zh_CN/maintainer/modifying-patches.rst         |    4 ----
+>   .../zh_CN/maintainer/pull-requests.rst             |    5 -----
+>   .../zh_CN/maintainer/rebasing-and-merging.rst      |    4 ----
+>   Documentation/translations/zh_CN/mm/active_mm.rst  |    7 -------
+>   Documentation/translations/zh_CN/mm/balance.rst    |    7 -------
+>   Documentation/translations/zh_CN/mm/damon/api.rst  |    7 -------
+>   .../translations/zh_CN/mm/damon/design.rst         |    7 -------
+>   Documentation/translations/zh_CN/mm/damon/faq.rst  |    7 -------
+>   .../translations/zh_CN/mm/damon/index.rst          |    7 -------
+>   .../translations/zh_CN/mm/free_page_reporting.rst  |    6 ------
+>   Documentation/translations/zh_CN/mm/highmem.rst    |    6 ------
+>   Documentation/translations/zh_CN/mm/hmm.rst        |    6 ------
+>   .../translations/zh_CN/mm/hugetlbfs_reserv.rst     |    6 ------
+>   Documentation/translations/zh_CN/mm/hwpoison.rst   |    7 -------
+>   Documentation/translations/zh_CN/mm/index.rst      |    6 ------
+>   Documentation/translations/zh_CN/mm/ksm.rst        |    4 ----
+>   .../translations/zh_CN/mm/memory-model.rst         |    7 -------
+>   .../translations/zh_CN/mm/mmu_notifier.rst         |    8 --------
+>   Documentation/translations/zh_CN/mm/numa.rst       |    7 -------
+>   .../zh_CN/mm/overcommit-accounting.rst             |    8 --------
+>   Documentation/translations/zh_CN/mm/page_frags.rst |    7 -------
+>   .../translations/zh_CN/mm/page_migration.rst       |    6 ------
+>   Documentation/translations/zh_CN/mm/page_owner.rst |    7 -------
+>   .../translations/zh_CN/mm/page_table_check.rst     |    7 -------
+>   .../translations/zh_CN/mm/page_tables.rst          |    6 ------
+>   .../translations/zh_CN/mm/physical_memory.rst      |    4 ----
+>   .../translations/zh_CN/mm/remap_file_pages.rst     |    7 -------
+>   .../zh_CN/mm/split_page_table_lock.rst             |    7 -------
+>   .../zh_CN/mm/vmalloced-kernel-stacks.rst           |    6 ------
+>   Documentation/translations/zh_CN/mm/zsmalloc.rst   |    6 ------
+>   .../translations/zh_CN/networking/alias.rst        |    6 ------
+>   .../translations/zh_CN/networking/driver.rst       |    4 ----
+>   .../translations/zh_CN/networking/generic-hdlc.rst |    4 ----
+>   .../translations/zh_CN/networking/index.rst        |    6 ------
+>   .../translations/zh_CN/networking/ipv6.rst         |    4 ----
+>   .../translations/zh_CN/networking/mptcp-sysctl.rst |    4 ----
+>   .../translations/zh_CN/networking/msg_zerocopy.rst |    9 ---------
+>   .../translations/zh_CN/networking/napi.rst         |    4 ----
+>   .../translations/zh_CN/networking/netif-msg.rst    |    4 ----
+>   .../translations/zh_CN/networking/netmem.rst       |    4 ----
+>   .../translations/zh_CN/networking/secid.rst        |    4 ----
+>   .../translations/zh_CN/networking/sriov.rst        |    4 ----
+>   .../translations/zh_CN/networking/team.rst         |    4 ----
+>   .../translations/zh_CN/networking/timestamping.rst |    4 ----
+>   .../translations/zh_CN/networking/vxlan.rst        |    9 ---------
+>   .../zh_CN/networking/xfrm/xfrm_proc.rst            |    4 ----
+>   Documentation/translations/zh_CN/PCI/acpi-info.rst |    7 -------
+>   Documentation/translations/zh_CN/PCI/index.rst     |    7 -------
+>   Documentation/translations/zh_CN/PCI/msi-howto.rst |    8 --------
+>   .../translations/zh_CN/PCI/pci-iov-howto.rst       |    8 --------
+>   Documentation/translations/zh_CN/PCI/pci.rst       |    8 --------
+>   .../translations/zh_CN/PCI/pciebus-howto.rst       |    8 --------
+>   Documentation/translations/zh_CN/PCI/sysfs-pci.rst |    8 --------
+>   Documentation/translations/zh_CN/peci/index.rst    |    6 ------
+>   Documentation/translations/zh_CN/peci/peci.rst     |    6 ------
+>   .../translations/zh_CN/power/energy-model.rst      |    4 ----
+>   Documentation/translations/zh_CN/power/index.rst   |    4 ----
+>   Documentation/translations/zh_CN/power/opp.rst     |    4 ----
+>   .../translations/zh_CN/process/1.Intro.rst         |    8 --------
+>   .../translations/zh_CN/process/2.Process.rst       |    8 --------
+>   .../translations/zh_CN/process/3.Early-stage.rst   |    8 --------
+>   .../translations/zh_CN/process/4.Coding.rst        |    8 --------
+>   .../translations/zh_CN/process/5.Posting.rst       |    8 --------
+>   .../translations/zh_CN/process/6.Followthrough.rst |    8 --------
+>   .../zh_CN/process/7.AdvancedTopics.rst             |    8 --------
+>   .../translations/zh_CN/process/8.Conclusion.rst    |    7 -------
+>   .../zh_CN/process/applying-patches.rst             |    4 ----
+>   .../translations/zh_CN/process/changes.rst         |    2 --
+>   .../process/code-of-conduct-interpretation.rst     |    1 -
+>   .../translations/zh_CN/process/code-of-conduct.rst |    1 -
+>   .../zh_CN/process/coding-assistants.rst            |    3 ---
+>   .../translations/zh_CN/process/coding-style.rst    |   12 ------------
+>   Documentation/translations/zh_CN/process/cve.rst   |    1 -
+>   .../process/debugging/gdb-kernel-debugging.rst     |    2 --
+>   .../zh_CN/process/development-process.rst          |    1 -
+>   .../translations/zh_CN/process/email-clients.rst   |   10 ----------
+>   .../zh_CN/process/embargoed-hardware-issues.rst    |    1 -
+>   .../zh_CN/process/generated-content.rst            |    3 ---
+>   Documentation/translations/zh_CN/process/howto.rst |   11 -----------
+>   Documentation/translations/zh_CN/process/index.rst |    4 ----
+>   .../zh_CN/process/kernel-driver-statement.rst      |    1 -
+>   .../zh_CN/process/kernel-enforcement-statement.rst |    1 -
+>   .../translations/zh_CN/process/license-rules.rst   |    1 -
+>   .../zh_CN/process/maintainer-pgp-guide.rst         |    4 ----
+>   .../zh_CN/process/management-style.rst             |    1 -
+>   .../zh_CN/process/programming-language.rst         |    1 -
+>   .../zh_CN/process/researcher-guidelines.rst        |    3 ---
+>   .../translations/zh_CN/process/security-bugs.rst   |    5 -----
+>   .../zh_CN/process/stable-api-nonsense.rst          |    6 ------
+>   .../zh_CN/process/stable-kernel-rules.rst          |   10 ----------
+>   .../zh_CN/process/submit-checklist.rst             |    3 ---
+>   .../zh_CN/process/submitting-patches.rst           |   10 ----------
+>   .../translations/zh_CN/process/threat-model.rst    |    3 ---
+>   .../zh_CN/process/volatile-considered-harmful.rst  |   11 -----------
+>   .../translations/zh_CN/rust/arch-support.rst       |    4 ----
+>   .../translations/zh_CN/rust/coding-guidelines.rst  |    4 ----
+>   .../zh_CN/rust/general-information.rst             |    5 -----
+>   Documentation/translations/zh_CN/rust/index.rst    |    4 ----
+>   .../translations/zh_CN/rust/quick-start.rst        |    5 -----
+>   Documentation/translations/zh_CN/rust/testing.rst  |    4 ----
+>   .../translations/zh_CN/scheduler/completion.rst    |    8 --------
+>   .../translations/zh_CN/scheduler/index.rst         |    9 ---------
+>   .../translations/zh_CN/scheduler/sched-arch.rst    |    8 --------
+>   .../translations/zh_CN/scheduler/sched-bwc.rst     |    8 --------
+>   .../zh_CN/scheduler/sched-capacity.rst             |    8 --------
+>   .../translations/zh_CN/scheduler/sched-debug.rst   |    4 ----
+>   .../zh_CN/scheduler/sched-design-CFS.rst           |    4 ----
+>   .../translations/zh_CN/scheduler/sched-domains.rst |    8 --------
+>   .../translations/zh_CN/scheduler/sched-energy.rst  |    4 ----
+>   .../zh_CN/scheduler/sched-nice-design.rst          |    4 ----
+>   .../translations/zh_CN/scheduler/sched-stats.rst   |    4 ----
+>   .../translations/zh_CN/scheduler/schedutil.rst     |    4 ----
+>   Documentation/translations/zh_CN/scsi/index.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/libsas.rst   |    6 ------
+>   .../zh_CN/scsi/link_power_management_policy.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/scsi_eh.rst  |    7 -------
+>   .../translations/zh_CN/scsi/scsi_mid_low_api.rst   |    8 --------
+>   .../translations/zh_CN/scsi/scsi-parameters.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/scsi.rst     |    8 --------
+>   .../translations/zh_CN/scsi/sd-parameters.rst      |    8 --------
+>   Documentation/translations/zh_CN/scsi/wd719x.rst   |    6 ------
+>   .../translations/zh_CN/security/credentials.rst    |    3 ---
+>   .../translations/zh_CN/security/digsig.rst         |    3 ---
+>   .../translations/zh_CN/security/IMA-templates.rst  |    3 ---
+>   .../translations/zh_CN/security/index.rst          |    4 ----
+>   Documentation/translations/zh_CN/security/ipe.rst  |    3 ---
+>   .../translations/zh_CN/security/keys/index.rst     |    3 ---
+>   .../translations/zh_CN/security/landlock.rst       |    4 ----
+>   .../zh_CN/security/lsm-development.rst             |    3 ---
+>   Documentation/translations/zh_CN/security/lsm.rst  |    4 ----
+>   Documentation/translations/zh_CN/security/sak.rst  |    4 ----
+>   Documentation/translations/zh_CN/security/SCTP.rst |    3 ---
+>   .../translations/zh_CN/security/secrets/coco.rst   |    4 ----
+>   .../translations/zh_CN/security/secrets/index.rst  |    2 --
+>   .../zh_CN/security/self-protection.rst             |    4 ----
+>   .../translations/zh_CN/security/siphash.rst        |    4 ----
+>   .../zh_CN/security/snp-tdx-threat-model.rst        |    4 ----
+>   .../translations/zh_CN/security/tpm/index.rst      |    3 ---
+>   .../zh_CN/security/tpm/tpm_event_log.rst           |    3 ---
+>   .../zh_CN/security/tpm/tpm_ftpm_tee.rst            |    3 ---
+>   .../translations/zh_CN/security/tpm/tpm_tis.rst    |    3 ---
+>   .../zh_CN/security/tpm/tpm_vtpm_proxy.rst          |    3 ---
+>   .../zh_CN/security/tpm/tpm-security.rst            |    3 ---
+>   .../zh_CN/security/tpm/xen-tpmfront.rst            |    3 ---
+>   .../translations/zh_CN/sound/hd-audio/controls.rst |    2 --
+>   .../translations/zh_CN/sound/hd-audio/index.rst    |    2 --
+>   Documentation/translations/zh_CN/sound/index.rst   |    2 --
+>   Documentation/translations/zh_CN/staging/index.rst |    4 ----
+>   .../translations/zh_CN/staging/magic-number.rst    |    8 --------
+>   .../translations/zh_CN/staging/speculation.rst     |    4 ----
+>   Documentation/translations/zh_CN/staging/xz.rst    |    4 ----
+>   .../translations/zh_CN/subsystem-apis.rst          |    4 ----
+>   Documentation/translations/zh_CN/usb/acm.rst       |    7 -------
+>   .../translations/zh_CN/usb/authorization.rst       |    7 -------
+>   Documentation/translations/zh_CN/usb/chipidea.rst  |    7 -------
+>   Documentation/translations/zh_CN/usb/CREDITS       |    7 -------
+>   Documentation/translations/zh_CN/usb/dwc3.rst      |    7 -------
+>   Documentation/translations/zh_CN/usb/ehci.rst      |    7 -------
+>   Documentation/translations/zh_CN/usb/index.rst     |    7 -------
+>   Documentation/translations/zh_CN/usb/usbmon.rst    |    7 -------
+>   .../zh_CN/userspace-api/accelerators/ocxl.rst      |    4 ----
+>   .../zh_CN/userspace-api/ebpf/index.rst             |    4 ----
+>   .../zh_CN/userspace-api/ebpf/syscall.rst           |    4 ----
+>   .../translations/zh_CN/userspace-api/futex2.rst    |    4 ----
+>   .../translations/zh_CN/userspace-api/index.rst     |    4 ----
+>   .../zh_CN/userspace-api/no_new_privs.rst           |    4 ----
+>   .../zh_CN/userspace-api/seccomp_filter.rst         |    4 ----
+>   .../zh_CN/userspace-api/sysfs-platform_profile.rst |    4 ----
+>   .../translations/zh_CN/virt/acrn/cpuid.rst         |    8 --------
+>   .../translations/zh_CN/virt/acrn/index.rst         |    8 --------
+>   .../translations/zh_CN/virt/acrn/introduction.rst  |    8 --------
+>   .../translations/zh_CN/virt/acrn/io-request.rst    |    8 --------
+>   .../translations/zh_CN/virt/guest-halt-polling.rst |    8 --------
+>   Documentation/translations/zh_CN/virt/index.rst    |    8 --------
+>   .../translations/zh_CN/virt/ne_overview.rst        |    8 --------
+>   .../translations/zh_CN/virt/paravirt_ops.rst       |    9 ---------
+>   Documentation/translations/zh_CN/how-to.rst        |    4 ----
+>   351 files changed, 1802 deletions(-)
 
