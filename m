@@ -1,108 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796423693;
-	b=oi+rOLyKN0jPvk7wbuBSq5cDqqWm47VF6N99Wgi3Hm5Zji7oKaR1dh2ivNQMBhDx7INE
-	 onPlCBwaJZ+DO8B5RA9pUv25pSdRv5uDnpjXQPk+ippcV0Bh+xKN4VwALhbPWrDhzRqme
-	 A7G/q7WwqGr8mQBLoJ80inm1Qavd2Ei8sJqydGQSdQlkyS0tqvBFSGTZB0hAGVNTV3xy7
-	 /fHcJJJILPc2cuyYMXH+eQ7n7ZKu35mzXDfWJY63D9hBP4OqIlzPwwXFVp1twu/CjYP7f
-	 1safZLIlgiYOKxlJ3L0uxL9oc3dFM294ugNtw+xJTARk7/TQTvY+a8yGenFKP8wbWxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423693;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
-	bh=PmC0EtbRjNCIf5nk3O9FMldE/7hxW2bzEN/McQKiHCk=;
-	b=LagAxFnMCM3BsOrGpDEInsZbhjRWsWkVEc/+VhY5JIZgqXDI3E+TpAAdzm20PLun0kfQ
-	 VHBnTNe+/FqdJShECVYauUwjCJWbp57TjSNdfbqM5FvVdxEyMlP/IasqIQKm+uPsknSHk
-	 p0qUvBFlr/XTTUOvaVn/jXGVGOwzF2RLjuIZIto1PA2Wilffj1uq3d9C5oLPuhNdrp4E4
-	 IStdnqzihFTwVbkJg6X96vj/0xuACLI9SU4UbE9cVvNmGKyLwJOQr2HEh9GHLwxqAVbgj
-	 wbmxPBfva2TqVXFmzfB1GJY50L0cJNroTb51iLZlrV6CPBL7ccM/FmOhPM9Njs3XRKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WAAu9X0h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796424321;
+	b=jV61GozmGT28fqOAtIKG85rwgHZcAHvH0EvFIotv13O5DcJRyf5KxVgRxA2q9QXvbFsw
+	 GmQttt92x811d9zD7krhcPoIbZbWxEubD9SXxa14ErK/2h0ua9UawodgfK/FLitcaJIMx
+	 khttPsQ1PnL602W7ZrfVZtCzAAKQ1KBLIWSul4Hz8ehryw6JIUZCoT1q+lHTnWDqQTrsK
+	 3XGyuhVDeqcVaDA44DHijQJE0ca5YukadpbHAoSwWg5L5BqaiO56ficLt4dSGDP/ndGZq
+	 df8zv/ujjaHfCqnxYULjWdE05kMc9Fi8kwoJixG3uCW0nG6tt2lP4YJk071xPn2QisQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+	b=amrM2iVX468RxY8seIhCymiSucQUrjg4TM/I5mVTicKH1H+kheTlXFjvyDFYsPe1sXLM
+	 /O/NT6i8OsXkeq2dUFaeeMbHBKUV6PV68r8xp31k9h/4HWB8ChHDW8aIXswcQcX6J4j13
+	 GbLVZiyBdYeoQ0BEM72n6RDyGasccRg8FIYaKSNWSX0Hvupq+tkXP1LYwOrB7GN/h56vM
+	 WLmiX8c+UXaLx6prUdn5diHsPV8l3xFoBJtGfCzx6qkBo/VGdsaQc3jEIC9U5vNNsN18T
+	 OgP6hVn9m/qtbSumlrSh9o9i8ZXBpTFYvyEk0N8U+R/oaZJ0NzifwElcipyJXWIVgxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZzbfHV4y;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A34606A32D
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 22:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A34606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B486A606A332
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 22:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B486A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WAAu9X0h
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4LekfP1888599
-	for <linux-doc@vger.kernel.org>; Fri, 4 Dec 2026 14:34:51 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=PmC0EtbRjNCIf5nk3O9FMldE/7hxW2bzEN/Mc
-	QKiHCk=; b=WAAu9X0h1SLmDDHBTwQgWnn6VLCHvTHR6XgTr4UtHwSRmPOeZYwBD
-	cmOiBeIlWyXU5VsJyakVqjoWTzCi/c+/FEUTSl7uLIzmvxM6zReCAzkWUwE/q+15
-	07qCZwMbnWNjByK/+6xRfGD8XoaGROo4oHoaDTFK+L18ICIbXxGoWScc71+xdzsW
-	ChyK8YZYS1e3WMHYe2DmxbOHe1jHMzmXaHv3Tu8KnXGz2NgmQ/OydFbxOMUA1wi2
-	sHyJQd1Woe0iCcPMZag9Mp/GG5qhcI7w8hjs9XUzgqGuqHhf6Rvyny1zpJDnQkau
-	k/LPv58bdV2OI615TvUQL679W7Yy/+vPA==
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jc3tq19ng-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 14:34:51 -0800 (PST)
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-703a37d970eso1786423eaf.1
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 14:34:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796423690; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cMemTeYtZlWSclp3pe5AKg0XqJ/eXUfTor2hVa4iKjieUqOn8gRkeNpImPO0w9Ax2v
-         ECfXkWcWQuVDIcFCrXVQvcOkgab86iWQij2tDdNIsI8uqIVahws0CdINNxbKlWtCDP6V
-         wbS5dPsTk1r8tHfdRIGRkgCQCUTnYMJE0EbsUL+C4AJZHy9692YyIFZ02ewrghPDJHZ5
-         hiveXJyadQawFXICrKd8EkHInqbIgVslRPHP0XxXbKybIC/+NmrZcvCvVJ45bR9BhhdW
-         Evy+tID7ml0PbYIOW2yPCkvifQWIFk0sDKGdt+WbMcxOix03NWhIrvoGZtGOpwnI1ZlQ
-         MNwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=PmC0EtbRjNCIf5nk3O9FMldE/7hxW2bzEN/McQKiHCk=;
-        fh=kGPvcAD30X5FPYfi5VY0qX+tTCVQektRR4IRJ6rrXEE=;
-        b=nG1DA5pLOtyploWPAC1LY2q8vjBa/tVbcY3X/z8IZQZs2QmNiWq/xaLP8XYgRxlwW3
-         Wlz5qQ9ODWVILRwdgJVy0yOgvtp5TSGcqm8/Dh14+4Ab996KUdQxeEQsgcfN4S4KMlmH
-         y8FCQCtJqB2aEB80z23W4xUB7vOhuG/dc9MmY3q+1Fh8nP6Q+2cF465DPAGCPLtR1tJq
-         hywU7Z7DOjwtcfACKYRoOB+uPf8TrD51e8K+CPsSqSmUqJB1gUCtSwXhRo6Fu0aW1hlt
-         hMpT1KOs2Sa4AvN4TSK+dZZ28AihtoQ90bocLCy9y5qCK8wM5wICcP605WcnPilrXFp5
-         M15g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZzbfHV4y
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso1781231a12.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 14:45:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796424319; x=1797029119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+        b=ZzbfHV4yM+fuNJvi6vmHSkHbhvYujJkmOGLO4eLYKAndNQ2FHcwMXyma6hG1Da/IqY
+         +r4fFsmfnqAH79T0BKnXcBe8wnqtvslgQg2uEZ625/VloQ55rW+HKXBqS/ScEd/fQglW
+         ymN9qPmyZF6nP5RujkJPYgTE+afdxoHC6ovICGWIX8YKEVJix4F3pE4eH8aiVMEtyfNO
+         n7pEiq6QgvkSgf3+1o6UdJpL9EIf4GVEgMcG01TT3IUIjtyCuhqrdLhCnkIRk27uTT6c
+         i+CM5wo243Zf8dCK3fBKvgdLgz6dbXhT2BDzwJFHQ3lT8FIMpgeFBrPKzUhUO7RhOVgM
+         qcCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423690; x=1797028490;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PmC0EtbRjNCIf5nk3O9FMldE/7hxW2bzEN/McQKiHCk=;
-        b=w3l+E6/dBofQTVagNGwhDX1tqBByQewU39SKPVBu5Nytbn39b1GqKeG2WDSvyWqSdt
-         XYC+AFvWoU92rzO2jnpb3U4ioiQmZGzNsb8lu1Borm8ZoAZQBKCw5/jNAsXxSQFldxHn
-         COXLGiLrm8SJqfjRveHYWBmSRniNuR6SWBYVMLgQkWyymyymGzvoqlDb+yECyt3OXJMw
-         vm+vvvfG3kV8lGm5Uspk02H4bm+Vfw+gmj3KXNCxsgWmQ22omlbxbVrHkw8kCMhqZFYt
-         ek549ioImOkFaVAhCIJ84q1gX4uE56JWp091XKQ/uJ7qdpv+coLgXrpI0Sm1g5m0SW4I
-         HGxw==
-X-Forwarded-Encrypted: i=1; AL+hErGmtTyznNlX0VhwJjQqmv8hL8FBUw4q7zjGI3z0eTe1WhXlSAtbOpA+3UhMoxPNh1zZO1SzTfOeJsc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86P73J5BaWTxKj/U6goqsDAf28Ov0Dbd9Gwm8eWTmkvxjsCDIU
-	y8LQFEb0Cd0zmdObNPdyFHXp9GgJ8eDh/PxfgJLXxlQh6D7hxTq7Pv6gPbD1gJnQsnd0oAbGowT
-	WNVJsFMvgubxCoKI1GyoS2OVrEilXbGKf9V3rl7rVxIxc3nsg5Tk71B3lX9OCzJsRUFgAsi9Rv0
-	05aPqn9dG4oFo6kSomqZUkLsjlL/SdmEKxiY8=
-X-Gm-Gg: AZFdTZfLSn0Jszxs+kPH52oio19lvFAN3sIhTYfecQpt67KXuuNARggIQhwvKdU7Lgb
-	+nIe2XsHX2CS1QnrN3Ve2hJ07z1uHgfub61mO4fPWRs45coVRoTfiSXMgc20hkgTHv9dFB5HpRI
-	dDbJvLN316tWQ2WVsuk/t5paouTF6CzIdnsgAlq3qiYM3nqYmxH8iDV9bDJE37ly34AR8H5dec
-X-Received: by 2002:a05:6820:a286:10b0:71b:1715:7cee with SMTP id 006d021491bc7-71bf208751dmr2472348eaf.35.1796423690407;
-        Fri, 04 Dec 2026 14:34:50 -0800 (PST)
-X-Received: by 2002:a05:6820:a286:10b0:71b:1715:7cee with SMTP id
- 006d021491bc7-71bf208751dmr2472305eaf.35.1796423689907; Fri, 04 Dec 2026
- 14:34:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796424319; x=1797029119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V4rYtJVAyq7QiVNpqWI541lIBkw3BL2PbP7SNMD9LvM=;
+        b=sWKje3Rd5oaqqJQUr3uvdwUN24nlrRkzYVnBAXOfN9GHAv801cufjghux8l6rnBRop
+         haJcJykoYmwcps7xZeWG1Gvbc9/+NxVPe7HhNFjwEkcwO/hUDAZ1lIZ6o7XvOt9lPe+E
+         Z9xDhqAJKTKEbOtfDX7gK0EilMzcpBV9m723hzX5RsXE55Vll3/bEyKR3kbc33b2pTwz
+         Ocsq8nXpQd0QeYz9Gd0kWgeZfeF9DTo8o7KwGp7RW9s1kvFyvSTALDjUqnRdxJnGSCsg
+         STBZKku8wjcmz9gS69pXIOn8NFdEz3X/6dKICgMWwC2Zfv5bU2la1vmRmRNPyeqYx3Ks
+         XmyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHI07klCPlifX+i+cz8E8gTlMpCB7B5t4cbDfMs/ecmwahQ8CMvM52Qr6f7+pwA3yPMT6wg/BSqAeM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx/ajBSpCvwjIZsD9M3NOBgN5/aG9mY0/YYaH7yzw13V9/c4x0
+	/Gg8f6skii+0q/UxRtcNcg6Ub52VEIO8PrjGnfvQSA76mWAgVrRuQitQuA+OaErejg==
+X-Gm-Gg: AZFdTZeXaUrcFyyBoKjn59vSO+S1r46ffqyzeFRPvJmug5ikwcZkZAofiUh9xcD6vHu
+	wp4ipoih3prbNSH7ASvAGuXSmsS2pahJ+CZt8GPQOixcNchRMh66aNf2VIpYsyYhbLzPSOyKkQp
+	lGHlC8aLyJq++rVQuYtc0af0lk2JyR36tRbDvQ1OhXZFXe9PotBE++F9DT0dZH8NlZJ8TwZC6wn
+	zvDBrqlx8kbKwyxKF9LVAPYTZFe4/3wQFaej6kzzxLKKqnS9JhXVqdSfBnVhAnQIoURd7r36yDA
+	F3Dypea0oUtAOXcnAFZoyXGBBjwBppvBrdbiGudH5sSC6nedcFkwj5MZMCOZDKL/07GYcHXcADo
+	CS7id3PqEVVNWzOiK8yHS8jG6hOjAbb3pdXUYboL4apVbaLWZ5DFbDDWPimLCRrfIurcpp4Rz4H
+	DZd1TRgPNm/DNRCwA7/WixWQu2n9in1b1ZqIOsPZfkUIh+uVd9fcuYNhWnz4YiW5TQrvxksw5E4
+	mo+6MxmDYq54MIDpOZdfaWV6xr0gCezu0CqprAcshIbdRxV45lW6+W7u1jbAReIyJi6+Bzh8kYu
+	ImDH72jOMI6WiJa3nrUcu7bR6LK5HKD8j4Qo60+a+yIGg+yB5W2vaKtgrzlRDyXThlWKYIT4FmD
+	WytdrIp2Xln0qfbTefD7PJddwzbfv4kcrNe03vh1kV4UyqQx4TUkekRndC9QOu4IbPF422h9w0b
+	57SAE2bEx/RpLkPnANEDLSHdlGbFbH1M/l8WANWzRsORewQjmo8Y0eO3BjtYBwPpvzgZexPiOaM
+	JH/Er9DiFkDHwYx8ltVl+CH4lqTmrD4ZKNQypumBNVm/mDWkgx3+Xbnc+f5JjQBy76FdGOjLOPv
+	la7bsn8soIwsz4TGsSRh/3e6sd/ZCANAS38WvJ1NIMLw/RMPX69+OiLgt0mkShw=
+X-Received: by 2002:a05:6402:5111:b0:6bc:4863:570f with SMTP id 4fb4d7f45d1cf-6bcc1641c61mr2652838a12.11.1796424319089;
+        Fri, 04 Dec 2026 14:45:19 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa4343sm1366837a12.6.2026.12.04.14.45.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:45:17 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 0/2] net: keep the TCP fixed-ID flags on the header they describe
+Date: Fri,  4 Dec 2026 23:45:16 +0100
+Message-ID: <cover.1796423662.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -112,97 +143,102 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-10-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-10-bjorn@kernel.org>
-From: Alexander Duyck <alexanderduyck@meta.com>
-Date: Fri, 4 Dec 2026 14:34:39 -0800
-X-Gm-Features: Aa3M54o6VJKQJP5HjuxSPdkdWaLAKIfPR9t0c7N3ScWmijNKpVaVVRie363XQNE
-Message-ID: <CAOqJK24sBsJTVd2d+dkKnJM6UJcUhWCFLqoPcenxNGDa2No5EA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 09/15] eth: fbnic: Receive into XDP-only
- memory providers
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Jesper Dangaard Brouer <hawk@kernel.org>,
-        John Fastabend <john.fastabend@gmail.com>,
-        Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman <eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Nikolay Aleksandrov <razor@blackwall.org>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-        Magnus Karlsson <magnus.karlsson@intel.com>,
-        Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-        Donald Hunter <donald.hunter@gmail.com>,
-        Alexander Duyck <alexanderduyck@fb.com>,
-        Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
-        Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
-        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        netdev@vger.kernel.org, bpf@vger.kernel.org,
-        Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
-        Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis <emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
-        Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
-        kernel-team@meta.com,
-        "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-        linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA4OSBTYWx0ZWRfX3o0skx/kbvDv
- ViSqJbC7/i9gVUdalWo+/si+Rnx+S0WXemFevTjOZw7eQzUneJg1V2pmO9K9pvRsG0ZxiWaFYS0
- T+GOzoWsLNAZzAXZkebZxZidVLrBC+pDizw5ECr9PG2mj/qpddXoH1nk6LpAfuETJ9fy03QGKh/
- R/8AgV0m9BssQ7Mf/kSKkl/J+3b3GG1E5jNRd5ryYAejtE7FL07gtfkDv58Y0hdvf6g8L6Vp7io
- zJ5hDPQ6YiH9f7LQjgJW1mg1R8e5UrbP10d5Ak8efYQMZ0TIyOYg5wP531+yBzoEjanSoSGh9fK
- SyZjSkRpSFTqPEJnFI0R1j8W6ACWOX1+A6aJyUaIK5lGVE2j+NYxUXFmxcWhXGbUQ+Zp0gsf3NX
- bJneq9xsOpjEo08zUhsJ31rEoes0CYkcWHh/mhIAKcqJzr2XvA5QxrWqOb0eqIKAFp1MMkjE4S0
- opI+d6+PJM6Epo/qv/A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA4OSBTYWx0ZWRfXzLcw4YtMAoVD
- 7DFkQGO3f7m0RJGMYB1ohiW8BP08/GeQWVnPdzlGveV7sBHRyYSMkt3aJaKRbPcLO4SzCSauei1
- kIupy1bli8agYoRobBoXUDB5SzPEeuQ=
-X-Proofpoint-ORIG-GUID: vFKAMfv0KsE0Oe5TA3uRLj2Zhhek8Ocq
-X-Authority-Analysis: v=2.4 cv=WOLqzXsR c=1 sm=1 tr=0 ts=6b13400b cx=c_pps
- a=V4L7fE8DliODT/OoDI2WOg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22
- a=FOH2dFAWAAAA:8 a=HabI2mT8BcBX9wMcOLMA:9 a=QEXdDO2ut3YA:10
- a=WZGXeFmKUf7gPmL3hEjn:22
-X-Proofpoint-GUID: vFKAMfv0KsE0Oe5TA3uRLj2Zhhek8Ocq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_05,2026-12-03_04,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Fri,  4 Dec 2026 17:27:14 +0100, Bj=C3=B6rn T=C3=B6pel wrote:
-> fbnic still handles RX heads by page address, so an XDP-only provider
-> cannot back its RX pool.
+GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+headers correctly") the flag describes the outermost header and
+SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+removes a header would have to move the flags. None does, and a TCP
+stream that GRO merged and that crosses a tunnel boundary is segmented
+with the fixed-ID state of the wrong header.
 
-[...]
+Patch 1 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
+replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
+suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
+encapsulation clear the outer flag when they add a header,
+iptunnel_pull_offloads() and bpf_skb_net_shrink() when they remove one,
+and ESP transport and BEET mode with crypto offload, which keep the IPv4
+header, copy the inner flag to the outer one. GRO of an IPv6 stream in
+an IPv4 tunnel sets the outer flag as it does for an IPv4 stream, and
+xfrm_output() no longer treats a decapsulated packet as an encapsulated
+one. Two flags cannot describe the middle header of a packet with three
+IPv4 headers: software segmentation uses SKB_GSO_TCP_FIXEDID for it, as
+it used SKB_GSO_TCP_FIXEDID_INNER before. Patch 2 adds a selftest.
 
-> +static bool fbnic_has_xdp_only_mp(struct net_device *netdev)
-> +{
-> +     unsigned int i;
-> +
-> +     for (i =3D 0; i < netdev->real_num_rx_queues; i++)
-> +             if (netif_rxq_has_xdp_only_mp(netdev, i))
-> +                     return true;
-> +     return false;
-> +}
+A host with GRO on its ingress device that forwards a TCP stream into or
+out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
+that repeat across the segments of a tunnel's outer header, or that
+change on a header whose IDs the sender kept fixed.
 
-Not a blocker: net/core/dev.c already has this loop as the static
-dev_has_xdp_only_mp function. Exporting it next to the
-netif_rxq_has_xdp_only_mp function would save drivers a copy.
+The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
+packets" series reported the issue [1], its reviews of the later
+versions the IPv6, xfrm_output() and selftest points, and the selftest
+in patch 2 reproduces each.
 
-The rest looks good to me. Heads go back by netmem through pkt->head.
-The rings are filled and drained only while the NAPI is disabled, and
-the FBNIC_INTR_SET write in the open and restart paths runs the NAPI
-once after the queue starts, as PP_FLAG_ALLOW_XDP_ONLY_NETMEM asks.
-The fbnic_pkt_tx function still finds the head with virt_to_page, which
-is safe only because the core turns XDP_TX of XDP-only buffers into
-XDP_DROP.
+Tested in QEMU (KVM) with the selftest, 25 cases, 400 segments each:
+- net-next (d5cf954cebe4), the 6in4 and ESP cases, 1 run: 6in4 with
+  fixed outer IDs fails (390 outer IDs the sender did not write), the
+  ESP tunnel mode cases fail (390 of 400 inner IDs renumbered, or after
+  fraglist GRO no outer ID increments), ESP transport mode after VXLAN
+  decapsulation fails (390), and after fraglist GRO all 400 segments
+  are dropped as SKB_BAD_GSO.
+- v4, the same cases, 2 runs: both ESP cases after VXLAN decapsulation
+  with fraglist GRO lose all 400 segments (SKB_BAD_GSO), the rest pass.
+- this series, the same cases, 1 run, and the whole selftest, 3 runs:
+  every case passes.
 
-Reviewed-by: Alexander Duyck <alexanderduyck@fb.com>
+Changes in v5:
+- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
+  offload path for a packet that is not encapsulated, so that the tunnel
+  and transport mode outputs record its inner headers; after fraglist
+  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
+  (Sashiko, Willem).
+- Patch 2: check the 6in4 outer IDs against the values the sender wrote
+  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
+  and in transport mode.
+- Rebased onto net-next d5cf954cebe4.
+- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
+  state of the removed header, with and without this series (Sashiko);
+  that is a separate netfilter fix.
+- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
+- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (2):
+  net: keep the TCP fixed-ID flags on the header they describe
+  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+
+ .../networking/segmentation-offloads.rst      |   8 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
+ drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
+ include/linux/netdevice.h                     |   2 +-
+ include/linux/skbuff.h                        |  12 +-
+ include/net/ip_tunnels.h                      |   1 +
+ include/uapi/linux/bpf.h                      |  16 +-
+ net/core/filter.c                             |   1 +
+ net/core/lwt_bpf.c                            |   2 +
+ net/ipv4/af_inet.c                            |   9 +-
+ net/ipv4/ip_tunnel_core.c                     |   2 +
+ net/ipv4/tcp_offload.c                        |   7 +-
+ net/ipv6/tcpv6_offload.c                      |   5 +-
+ net/xfrm/xfrm_output.c                        |  20 +
+ tools/include/uapi/linux/bpf.h                |  16 +-
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c     | 554 ++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh    | 494 ++++++++++++++++
+ 19 files changed, 1132 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
+
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+-- 
+2.53.0
+
