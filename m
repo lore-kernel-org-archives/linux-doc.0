@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417948;
-	b=NbGc5btoxReW49SNh4nZuLQ92p+Gp7aoiB3lE1kk56GLpffZXNmLANugPJCEQDTMG3Q9
-	 Uh+MhM140B0033DInc7BRpFt6xe1XO7ssEpokfKFbEvSgbGyurYbmoEB8WSaUVXFEB0hU
-	 +PMgTglGsKdSOPOri9rYQJvoBamxDjU4bw9d8r0d+UvUWnepWYGas2evYxC+KWdzhxt7a
-	 w8QHQaWKjsfuD/45iFhSdzCtxEeg+ZjpWOEvz2Q0v1Ta6khqtXCcLNSV2/esr69dSq/RU
-	 oKlG874OUGotuVdzBagsh5JU9oBWo+17EGBe4CUjRbrAsJmG7s27jfYZzFhM1bdp4ZQ==
+	t=1796417949;
+	b=Y4sSmlgQ1CXgMJSxn/+LIeNCRyLDj0bhXAti71J2orPXV9sNkabA/vGolYL4Mngi67nF
+	 rmszBUCDZDw8Pj3wj9GpDJtCUUWanYZ1xpmi5ezMg4gIMekiKqZmppNq/328xJVk7yp1H
+	 RlW5kaIZzl7zsY4Vp/S9thsmul3MAayx3LBikO4/2wmQ9hORphP4VmOjwRrAcGwVpnvEr
+	 rzn37sO/nAl0T1JgwJyRyG7Xy7mtwaNuPZXXWEt+/udxGV1rMVS+v24D3dBgALIYS/SyO
+	 tg1qvtLzUtTatimQFEe/ZL1riL1ALsCHqFW+Cic4PnHoF3t5p9cAgLnCPhcV6pCSo9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=6CV2wtDkFl+1pJZPW0awgPER/A2d8IQBNVGoWjb5ryo=;
-	b=H0c1SSIDW/HliCaFoeSstxtN4fTEK8gyW04hLT2iZJMsgaJVFbotPXRRmiwqG7T7Jlbo
-	 e+9oaWvuqEhwVEoYdg3J3zayvB25MuCOP+dNwUg2z5VbMUERK2b3SAzj8jvaTgsV+HORK
-	 IerzGcyCRopTpNAV558rmkexuCTn7brGktMZzSMht3M9Bu+5+zPMK3jfrvwvT2yyDbLf1
-	 hnL1aqBX8h+dHUONxS70aRtfwRg3PvhPsPC0oxsDj+XIJdymCkulUfn2M97Rt3F7SqkAK
-	 4JUrx96AEsM7/oQC1M+lpoJ59U1pFR+uEzQDbkZ23tshNOtJoLHcm0WRwMf/4KmVhyA==
+	bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+	b=JZjp5TUJdJYyKz1o6zMMNBBj/atp9t6wZ+0z4YPKk7WKfUj3BP8YP4NhfSj+quNGL+zs
+	 lDTWEi5FZI/ck0Rus57QLaHduUDjFH9c1Y/NwMFp0U8HDHi/NLvlNWUfIy4MiL24d5qKR
+	 wLKmadvYH3hTNRVz+G5NRiBy4mE26Dk75C8l05bPa4CjPqMt9rPI3I7/FQuDpEnyKxHkn
+	 vIwu47jSaMZPxuMIkA5dEqvUqmdOfYHhZA6UIzQTxEEnAh3MHFr0j/qBWMkhpDguXNvtR
+	 LXIrQImqs1ssFXWpUfFHVhRGtQ6f+k6si/wdq2iKXZzvivKOnp66yNpYh2yjaGPl6HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="mnQ/nlBC";
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XD58AC7x;
+	arc=none smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F7606A33C
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 20:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F7606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60861606A691
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 20:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60861606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mnQ/nlBC
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b5f67966adso12791817b3.3
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 12:59:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XD58AC7x
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67ede48c826so930201d50.2
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 12:59:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796417947; x=1797022747; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796417948; x=1797022748; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=6CV2wtDkFl+1pJZPW0awgPER/A2d8IQBNVGoWjb5ryo=;
-        b=mnQ/nlBC6gewBcE2SETzWg/gIGi8ChY1v6eaPWLE4DwOD+5FrnOIptRf/COP/KVC2O
-         a9w5uqvb7BkpMH9ptsenIjtmpiGzycIQ3d5Vd0if0igh+22wtbv8LBQxJKFMUsOeHBSq
-         bdVM5t3SfbcQIENaA0wWATWZuTNI8ULxnYtqs=
+        bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+        b=XD58AC7xXul63hNujIEFGDuMa2Ft+7Zriky1jleHMA1e03m/qJMQWKXaYcbtewj3na
+         uzG57WY+VBOvCkBxOx7wbh/TLc6DBjm54PDyHtpz0dwcncBx1gdfcmsRR8xjUGmjPxG6
+         zBNTcm7YDf71m/Dt745XOInYz5yZGh9v2wpx8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417947; x=1797022747;
+        d=1e100.net; s=20260707; t=1796417948; x=1797022748;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6CV2wtDkFl+1pJZPW0awgPER/A2d8IQBNVGoWjb5ryo=;
-        b=kuvpsOd5rNW7796tkbpQ7TaGE78zjoocMb4c0PH9iC1n5DDnlarQE42884X1/AUncy
-         B8zywwQrZG8TvCgi7H3EteY3phXHg4b+ulk9cUNQdQgxrIsOkVckC1qJGlaJe+K1nI8o
-         NYoOu7zBi4mATydq+/tRaT6l61wDsSYEfrjigEz/Yc+HCRtC7HjUtY0OhhFxzrbiGU7Z
-         lr4ufWh5mFhMfolTY7hdvGYoIL++WkpHg5VFTpvQudtaNKcK3Yr+E8QTNQq/d8u663G1
-         WnWAJNiLCmIIU1CcjgHrFxbPBoSIX4KnbjKRG/yqA4toM9h8+pJlP+gCqBGQxIHPXKIW
-         qqBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlGKzAJmjOgT+CZgWLhI6egB6SXeGtU1kBFFlCXHRFj8Xr78yT1+67fLvJUcSGRemrdUgVAqe4xIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHn9VMaxjUty4uayX3XrtwzWim+43+m5TKFxSfervBMHvACh4e4
-	Az6gI2lYV1S/JnsZZKbrxeKWbct1OYDgHvm3B09iKomsE9z9UaNWCw0fz4Dn6fQP+PU=
-X-Gm-Gg: AZFdTZfg8PZqZMJt5/lAhu1YF5CMzKgLfn5Yjz9nAfnb4WymgC09IKvax+yZ9Ey7tFi
-	VB+Bv9gIwAlFqBimsf+136qCDpimtPd/tjn574GKhBkm1whTFsy5q6mvso1A2DZOvhuDY3FQQRZ
-	DJn+zRmxjVlFd9n0DmrqjVLZWTsComE2bzjVs2m9Yd0+S07BUN34k6/VhjBQ0dx1pHPcxE6k1x0
-	uqbAwuCCVlpBvSyboHH7cv4Hs/Duke/UIAuYym2nPAI74h8r6iBf0VHWs8pNRLuxFRV1hNirgRb
-	s39QFKznD7um3bwj2tlhV7OShnxRpHnrNHSAOjbrPz46b8uvJY3Ca11YSPMFkRT3l9tqUd4gqqJ
-	v7oyN0BG+zK9Mo9nnMtc+gU/0HLkDG8OLxPWDY/ad/KsOh1nFKVifUxC8sWJX1gy8+wsnYjILTQ
-	Q5fXxXda/VDBPcxJF3A1NUmPCsvJGifI1OtwLVUTJGPcygGFk21obyeFDuRXCoNhid/BOealXWI
-	DF3kGuZhomHBrK9Trlf/NGD7LWpgLwDNXQksqmPNlp9jWE/vs205u6tONUPxzaZWkBmz+6XsnjT
-	KafZn+qXYWeQrNZTGVYgOPyjamCNGjeWLEq7aYQjaATUugOQLoQ4+eFzTmgbkXUGbVwhnGAYP8r
-	P6Khmg0osAFb7Yrxp0dWSHLW8NwEfcELyGb9je2fxC+w6FXlX05CzYbUCYnWK1OUyFcr2OanPR4
-	0/e5U1qzE+rFtcP655SAY2qoLcS5178A3ZapdMEgh7BLa+LsCuL8dwtZIZ51J5kZBXg6k0o4Y7A
-	8CFKA0osC5dlwSbN+6xAPT9YlHcPRG1jVb3NDQ8d7O4
-X-Received: by 2002:a05:690c:4cb5:b0:8b4:ca74:6f6b with SMTP id 00721157ae682-8b660d4ecfamr17849847b3.36.1796417947049;
-        Fri, 04 Dec 2026 12:59:07 -0800 (PST)
+        bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+        b=EGvuktRc0AWOkoEGzUcMkL8EBPJFPFOf7loL/AA9sCx+8isOFn6GOWyM7fdzvYQPR7
+         fXAc4Yhp2YWJsG8LBZvGsp2NhPBF6V4HHBMbFwnIbLs6NUsYb2z6SRd2ZVOHszXrFVqJ
+         bgrum3BE6Tiefb8Lm/8dq5bxMkX6VUVpICImIZumBek6ZBEVRbq7W+PGaGBD8hI1fp5F
+         J7uVj+S3u5dpUfgOZk8c8Om0dHxKWDTi7ka0qgoiY9z3VjNifJX1XqcNNdD4R5Xhtfr8
+         V/EK24MVBqVnQTLozNeef1dwDYqfO+KVfg5tVTWtjKJt6KCq/CFPzV7awTeQjrvSHui7
+         NrFw==
+X-Forwarded-Encrypted: i=1; AL+hErFFoBAY+iy4N9dcLKTvU2DZ7d8HMIoll/4XoCFmJfkabf76NW5MkZUawmow+3mYvuL+L1iMqVJ2zHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDi3f9Jiag6z3kQEn0b50/8KNc4OErAmGbYu3cmUlJKqSvrorH
+	QkD3h8uj+wh8MymGUapffilaYC4XHgMw4gtEupPw0AMVCj01jcttkWNvGHUx6vs+yvo=
+X-Gm-Gg: AZFdTZfB2nUhFUOdjuo/arvXDsTY9bkeKAbP+nBIToauZit3Ncv3E92MYaOecjY3n+j
+	SKce4uUP3nZzpzX6A/CNjOLGk6I9qKVoOX9wCDNtRoUU4J+4hq371atE/HfcypmvXpY04qcgufH
+	EwUXQrWEFyfPHT006Zr4RJlG1LWBqPRlKXHUE+70t5kqDWHaWXG/IU+CxDzkKRMpPWWz5Y6WB5X
+	mlK6RmwdR4p6Qojn0+njNcZfQiPb0N/whO/JBveOlfD7YeJ/JS85W8IPeAaD8THluKMBSWhfAsR
+	a4lHX2jAtOijG4/U0EA+9fgGtB4BPO/kIx9P2AX/6DKUBHz+GXMJxQvMmdn+Wrjd3ewTKJUZm6z
+	GXj/aIFYRQC6ioFBKtq3+hB94uarNP0ptHnKfwDCeaq+V1peZW8CAig8ErKtUghLwXolJ4M7Ru/
+	bQNkKxeyxTWUU8GqFIgbW9pKnRP4cMmh7KvFySIvLqms0qzY+Rp9ar/jpO3G76CoqHmz6+Ks9vr
+	tsXCmN8x0mW8xFRKU5/b9PU27jkvhAx93SST8fpcuqYSirfHj/rPhpEAZok+DHgz3Z/qHYLFHmw
+	eUzBzvjafthuzQOUziIbEUQK44bjbngQGf31zL3so0rPPDVDRQ/1kTUFuha+8M8Loe8OnDmmK8Y
+	tJAzT/wwX89UYtvrNNaxOq51US9jG/KRZQV9PTG9QIm1ma/XZLBkyxa+rKkUGlIyqUXurfJzGGq
+	Z+4l5Bx3lBD94XprwsIbuGsS4IrPOl5iij2ZbvdBQUDjOm20h5/C0pnK74m8IxYSBfR5c4zRR4D
+	7fabvDTD2tHBjwZUmKI+JA=
+X-Received: by 2002:a05:690e:11cb:b0:67c:1218:f0d9 with SMTP id 956f58d0204a3-67f72437852mr1299226d50.35.1796417948400;
+        Fri, 04 Dec 2026 12:59:08 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm14690057b3.0.2026.12.04.12.59.05
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d9a917sm14950757b3.29.2026.12.04.12.59.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:59:05 -0800 (PST)
-Date: Fri, 04 Dec 2026 12:59:03 -0800
-Message-ID: <02d1d407213475eee84315642dd1327d94413f28.1796416344.git.chris@chrisdown.name>
+        Fri, 04 Dec 2026 12:59:07 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:59:06 -0800
+Message-ID: <6416d6f5dfad381bcef751482a4cbecece14ee3e.1796416344.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796416344.git.chris@chrisdown.name>
 References: <cover.1796416344.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 1/3] x86/crash: Reserve crashkernel=size@offset at 1M-aligned
- offsets again
+Subject: [PATCH 2/3] crash: Don't report a misaligned crashkernel offset as
+ memory in use
 To: Andrew Morton <akpm@linux-foundation.org>,
     Baoquan He <baoquan.he@linux.dev>,
     Mike Rapoport <rppt@kernel.org>
@@ -117,96 +117,42 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Since x86 moved to the generic crashkernel reservation code in v6.7,
-crashkernel=size@offset fails for any offset that isn't a multiple of
-16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-easily have over 1G of free memory:
+When the offset in crashkernel=size@offset isn't aligned the way the
+architecture requires, reserve_crashkernel_generic() can't reserve
+anything. Rather unhelpfully, it then prints the following:
 
-    crashkernel=256M@1000M
     crashkernel reservation failed - memory is in use.
 
-    crashkernel=256M@1024M
-    crashkernel reserved: 0x0000000040000000 - 0x0000000050000000 (256 MB)
+But that is codswallop, the problem is that it's not aligned, not that
+the memory is in use.
 
-As you can see, the messaging we give to users here is a bit janky too,
-that's fixed in the next patch.
+To fix this, let's check the offset's alignment before trying to
+reserve anything, and tell the user what it must be aligned to. With
+this applied, crashkernel=256M@1000500K on x86 gives:
 
-The bug likely went unnoticed since the usual offsets are multiples of
-16M, but nevertheless this means that a command line that worked up to
-v6.6 may have silently stopped working.
+    crashkernel reservation failed - offset 0x3d10d000 is not aligned to 0x100000.
 
-For context, I ran into this in practice when testing kexec/KHO code,
-and was rather bemused by the error given (which is also improved in the
-following two patches).
-
-To fix this, let's add CRASH_FIXED_BASE_ALIGN. This is the alignment
-reserve_crashkernel_generic() asks for when the user gives an offset,
-and it defaults to CRASH_ALIGN, so other architectures are unaffected.
-x86 sets it to 1M, which restores the pre-v6.7 behaviour.
-
-Fixes: 9c08a2a139fe ("x86: kdump: use generic interface to simplify crashkernel reservation code")
-Cc: stable@vger.kernel.org
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- arch/x86/include/asm/crash_reserve.h | 2 ++
- include/linux/crash_reserve.h        | 3 +++
- kernel/crash_reserve.c               | 4 +++-
- 3 files changed, 8 insertions(+), 1 deletion(-)
+ kernel/crash_reserve.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/x86/include/asm/crash_reserve.h b/arch/x86/include/asm/crash_reserve.h
-index 047f638a766d..b5dafc771325 100644
---- a/arch/x86/include/asm/crash_reserve.h
-+++ b/arch/x86/include/asm/crash_reserve.h
-@@ -5,6 +5,8 @@
- /* 16M alignment for crash kernel regions */
- #define CRASH_ALIGN             SZ_16M
- 
-+#define CRASH_FIXED_BASE_ALIGN  SZ_1M
-+
- /*
-  * Keep the crash kernel below this limit.
-  *
-diff --git a/include/linux/crash_reserve.h b/include/linux/crash_reserve.h
-index 30864d90d7f5..5c8cce363147 100644
---- a/include/linux/crash_reserve.h
-+++ b/include/linux/crash_reserve.h
-@@ -46,6 +46,9 @@ static inline bool arch_add_crash_res_to_iomem(void)
- #ifndef CRASH_ALIGN
- #define CRASH_ALIGN			SZ_2M
- #endif
-+#ifndef CRASH_FIXED_BASE_ALIGN
-+#define CRASH_FIXED_BASE_ALIGN		CRASH_ALIGN
-+#endif
- #ifndef CRASH_ADDR_LOW_MAX
- #define CRASH_ADDR_LOW_MAX		SZ_4G
- #endif
 diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-index eee37a11380c..d3364242e3a9 100644
+index d3364242e3a9..817cfe6b7d93 100644
 --- a/kernel/crash_reserve.c
 +++ b/kernel/crash_reserve.c
-@@ -393,11 +393,13 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
- 					bool high)
- {
- 	unsigned long long search_end = CRASH_ADDR_LOW_MAX, search_base = 0;
-+	unsigned long long align = CRASH_ALIGN;
- 	bool fixed_base = false;
- 
- 	/* User specifies base address explicitly. */
+@@ -400,6 +400,11 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
  	if (crash_base) {
  		fixed_base = true;
-+		align = CRASH_FIXED_BASE_ALIGN;
+ 		align = CRASH_FIXED_BASE_ALIGN;
++		if (!IS_ALIGNED(crash_base, align)) {
++			pr_warn("crashkernel reservation failed - offset 0x%llx is not aligned to 0x%llx.\n",
++				crash_base, align);
++			return;
++		}
  		search_base = crash_base;
  		search_end = crash_base + crash_size;
  	} else if (high) {
-@@ -406,7 +408,7 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
- 	}
- 
- retry:
--	crash_base = memblock_phys_alloc_range(crash_size, CRASH_ALIGN,
-+	crash_base = memblock_phys_alloc_range(crash_size, align,
- 					       search_base, search_end);
- 	if (!crash_base) {
- 		/*
 -- 
 2.56.1
 
