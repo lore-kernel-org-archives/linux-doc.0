@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355343;
-	b=dTS3WKcg2x1LTqLZLrstBgyiDqK+d2hnMeIOO1PJy0O3icNLkK5QazlvnFP+9fO05IxK
-	 1wyFOM78oL9NH3kgBoW1oVSDIZkj1VlKHcoIql2Yx/3POtZpciFhraAHk+sn8OepagZw7
-	 tLF6DHOkI7GjjgJ18T176emUs9qGpp64R3rj50MpdDgsPAF2oQ3Z6PHS/v43zE3ku+v8K
-	 doAT1GkWuwluax5WdXVvJWNvJvQmzliuOi9bX8SDynf21H++h34TdrdwmG+G5r5zuE2KN
-	 t7chmAjEPHNFGds627HM80VryHMoQ9/PIiOCzibVJ3x2gozwmnu7nd2eJsxoiKqGp1A==
+	t=1796356902;
+	b=H3KeZdzmIOfaX8kus0+SmNHmICGGOM2b1MyrpJlIO4pa+r4MGXhfVmHs1BAwF78AFQVs
+	 mE613xLvnerDB7LGyxO9viGnngmuYgdiuUPfJjJ064ADqVzyj8/tAuoEu/NHL1vRwTn/B
+	 ghw1z7VUQE+OrzJRrTZKTI6qfgCfsTSgNF852H3fi4CMUptkVkxpeWjGNAPspdGwqCOyR
+	 LdQENpVYvCHf7ZNO7BjngGU4L3npP+E+WgTgqs/3Qa+e1ZeefxFRtyWz3k89TPRwZlWIo
+	 HCNaNyE1KcRxEf2tq1157RROcZYmX/quo1wvPWQOgFioEKIw/crHVTQQEZmWQBelLRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355343;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Az4LBhRbP6JdDPdhVvyCGO0XLskI9DRFvSsTlcL6574=;
-	b=nQEE9AapH2ZvvEVnTuox1TzFEb12CH0C69i49xlF1e6mO6UaCTXTYgOHg7kF+tuvE4/Y
-	 M5eOdRe0bRdIxqJG65/5F6GKXXJJrIQ1OpfnskQig4aMfG9lq+VkXv/w4MZZGG3d63qX8
-	 23zk68y/vp90EYX1stSNDjwSX0l55wD6V1tTgXybYtEWFlD9MzvrkyXcqUbSmPg7ShgzN
-	 WjeA3U2EtrebJA35hT9wcrpLakPDg+eWsebTo7RmJbHIJLn4xvU44kUkxUYucyu/Wd14f
-	 8e0OehAs5sKDCltsBSF7g0VFgfWO+dJK8rqdNUbamyFfyEZtphb0yQb5omuiZiWufsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356902;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oMH2qyDlUTDFdNpXd9VdB/jN7L51B92pLjaAlx20g40=;
+	b=JvHA63RisRoMcrliumTum0CLxhGsKNR2qCoMqSVj0KqVlTUylMpNjfdFZI8gEuSYXSA9
+	 6qr4CTo/DwZLhWDnytBfNXoazXHGvvVGp8hwOPsm4MPZggOUz9gTrL/aYuF4lFa+0qk1o
+	 FLlEoV46ujEO2UhvlYqXlgG3V2yS5yyRun9YMpdiAWqo/cY5dqy0WrrnkRGYJBnct2h7W
+	 BD5TubgIBdJ+6JWi727+buxTPRLu6BxCMDhIY7jpzHiDcLBDsOhcKoFRFBuVX4qgU1XTb
+	 QYFZyHVexJgBu0whkGijmMzXelmklkDIgFUvzB6HtIg2opDk2zHxM/hnZy5axcB3Y8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=GlQnMlwh;
-	arc=none smtp.remote-ip=95.215.58.127
-Received: from mta1.migadu.com (out-127.mta1.migadu.com [95.215.58.127])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EB9606A322
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 03:35:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EB9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=GlQnMlwh
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kD4hQKZaGoFLyXYHAoTM66KLQ4yArLkxfD+rj1iQeLY=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796355340; v=1; x=1796960140;
- b=GlQnMlwhZ8/GkDplxEdNRbOhTlIpB+7lFWGPT0AesQPbRPNBC+yAHLiPjLwJ9ZNImoYrYZ14
- 0lqO/lHVf8mXzmfNllIVNmGALxS9WnUJhvhq6TXqR2ZYDCMk0rz+I01kPeEoviprs3qz9GVRKYd
- oPyRhZe3CcioARrcvuDIuRslyYOSGeWElh263DmWty3Qi8Njwb+21Ku6JRKFJLI063FULAJKznB
- ofOVtETKcEKR+eXGGBB+MfmlpTPxvTdjKjyLMzp+FwGvZfyxcKdOGfWZSf+MCqo9tgWBS1FRkvS
- +wnE6AHUWPr0ayxkT2EPDOOGSbM5flC1cp1tqz1v4LgNQ==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9388784b96d35db4;
-	Fri, 04 Dec 2026 03:35:34 +0000
-X-Mizu-Trace-ID: 9388784b96d35db4
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 11:35:26 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Dongliang Mu <dzm91@hust.edu.cn>
-Cc: Pavee Zheng <yanzzp999@gmail.com>, Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16465606A32D;
+	Fri,  4 Dec 2026 04:01:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16465606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 17D04C9331; Fri,  4 Dec 2026 13:01:40 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Pavee Zheng <pavee.zheng@gmail.com>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v2] docs/zh_CN: sync process/cve.rst with upstream
-Message-ID: <axI0_qv7pFq7pDnR@wyuan.org>
-References: <20261203-patch-zh-cn-cve-sync-v2-1-365f94316775@gmail.com>
- <5d0a13cc-b5a9-43b8-ae32-27a7ac1eeec6@hust.edu.cn>
- <20261204030815.48907-1-yanzzp999@gmail.com>
- <eb20ae51-70ad-46f8-a93c-6bd5f178d147@hust.edu.cn>
- <axIxhXgwVFmn31Od@wyuan.org>
- <85a45354-f3b8-421b-84d8-13f663ffc482@hust.edu.cn>
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v11 2/6] um: vector: trim skbs before verifying the
+ header
+Date: Fri, 04 Dec 2026 13:01:23 +0900
+Message-ID: <20261204.rfcv11.99731.2.zakinko@snowrabbit.org>
+In-Reply-To: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
+References: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,43 +69,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <85a45354-f3b8-421b-84d8-13f663ffc482@hust.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 11:27:51AM +0800, Dongliang Mu wrote:
-> 
-> On 12/4/26 11:20 AM, Weijie Yuan wrote:
-> > On Fri, Dec 04, 2026 at 11:15:46AM +0800, Dongliang Mu wrote:
-> > > On 12/4/26 11:08 AM, Pavee Zheng wrote:
-> > > > On Thu, 3 Dec 2026 22:36:53 +0800, Dongliang Mu <dzm91@hust.edu.cn> wrote:
-> > > > > Nit: there is not a base commit in
-> > > > > https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git.
-> > > > > 
-> > > > > Where do you obtain this commit id?
-> > > > (Replying from my backup address as Gmail temporarily blocked my
-> > > > replies from pavee.zheng@gmail.com with 5.7.1.)
-> > > > 
-> > > > Thanks for the review and the Reviewed-by!
-> > > > 
-> > > > Commit 799dd9365531 comes from linux-next (tag: next-20261202).
-> > > > Sorry about that -- I will base future docs/zh_CN patches directly on
-> > > > alexs/linux.git (docs-next).
-> > > > 
-> > > > If you'd like me to rebase and resend a v3 based on alexs/linux.git
-> > > > (docs-next) with your Reviewed-by included, please let me know.
-> > > I think this is better, but not resend. Just send a v3 patch.
-> > > 
-> > > Curiously, which tool add such a commit? b4? git format-patch should not
-> > > output this commit.
-> > Do you mean the template "base-commit:foo change-id:foo"? I think it's
-> > b4 prep. "From: Pavee Zheng via B4 Relay" clearly shows that.
-> 
-> Yes, I rarely use b4 to send patch. It's better for patch review IMO.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Yes, b4 was invented mainly for maintainers at first, and then added
-features like this for contributors.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-Well, it does simplify the sending process to a certain extent. So
-inevitably, you might lose some degree of control over the details.
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
+
+Trim first, so the import sees the packet as it was received.
+
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index e902e78c5ff6..828bd61995b8 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -873,6 +873,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
+-- 
+2.54.0 (Apple Git-157)
 
