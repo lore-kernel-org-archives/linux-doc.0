@@ -1,89 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.70.206.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380681;
-	b=ThbL09TPGHfy4lyg85qeh1EnVFNDVYt7OVAM5n7KxwdSi3XTuAEWYfQ8gY6bVZ7RuNtF
-	 Bvz4u/6esmXSc3wFkbMefNV5K0W5UQBKMF/cCtlez6GWUGu46kMzifPyxSdekXSpRMtTL
-	 qWzxLVqtI+EGlqMamQ1IZO9kZETVq1XdrdVcBJ7bUItvBmh5BcvecP1RVHsPT7/2tkKZK
-	 0qNwk6m6yNLbM5qCrF0COhC6NjrKRtyd0FFK6SUZA6dlBsQEXaoCheOC0fVIv89Hcicny
-	 iMO2VhlTwVLqafzz7Vu9HC/k7f1qTbZLsmCx6IuFMknvodfmeGVdVsFL1tnu2gDpm+g==
+	t=1796380749;
+	b=vhgYFrnYXSXlgypY5eOFQB9fYZaS1w7YCA1bSalHE4ssYV3t7+i0bp9HBWnYYIu+BSuw
+	 Qx6q1jctDm80rvp0Bn+vn1DvildRu67RnXNyLrvEiwNrcAGE1xgBVEF00fIh7luDZS9PJ
+	 iRxwC0eVzX/vJWgrTwoYfljjVwfqtzeSckTOoU338Lx8ohzGBS2ZNRY2lSOJbD9orZ+Gl
+	 vTwMgQTRGGtQiAEerc+r7t9mCNf20uXvsbvBmxdd59GfIVHQsW+1IC1e4IOwD4DMOFhbD
+	 dzSE4dNwFvHCgvtSnmUCLKh7sXJxoM84qIySsPa5ORsursEI6D4xm3iDPkQEyPwKnuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-	b=XcCSckgBaGJLxUB3FV5Hik3w2I6pCHDKMeEN88DQwwz3H1xQ/0fIHVvh2o1o4oiq6yR6
-	 aGZCwKpusBwhos+jdWuAgejGi3RfquRBj5kqlkkP/dHm8+uKU+yugRbyTOUYIVDy2CE8N
-	 6BUvRa4nW2ws2EwHkhdNvIRqJLfR5y9SvEF8wTBv8sCQtDVFvdi9zgbEBy7S2qpDtZAqf
-	 GYyFrUtbXmcTy+a2caaCduTDV1IAHVf81bRk+lBlHmxtfCx4I9dI/qpAzkahWf+l9lHUK
-	 cHBei04JqomvOIdmEkRmGPno4En5yKFlG7HcDZgEsTBJ1Yr+X1UwuogrrrzBxrkI3Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380749;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=tjh9bHGVZMxJbjczA8CxXjZmJ/oDL9ndk89y4frIoNY=;
+	b=CN81q2vNVbAWJ2agoPVugJvYLwJpMkI0AY8Zfh07t4yRfpxqQRZDCM3qSLQMZmK1A9hz
+	 mvn9LogRFfsb/xqkZ8kQirlxFX7UfPC2NJcTG1EX/W1VKS/lj5fihbt4ykyLuNFcQX9di
+	 8exEmrg8GkyGW9magGzQtYMVfhM65cYB5TNsUJLfC1KZraslUexLJp55/OmKJ6rrMr0pJ
+	 LUGpnO1BISusAQLuzzUOJLufw3MxoOzUAQCCCgP8CYYy/hw3SYIpQxqlUJQttrUnVDe3B
+	 6LKKe3pPf6LMaJnoNPszEPxuDvfX5DJWvFCEZNKQsaywRw5ohRAd1e9uHrnZ2jPgFJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=honor.com;
+	spf=pass smtp.mailfrom=honor.com;
+	dkim=pass header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=CmuKGswc;
+	arc=none smtp.remote-ip=81.70.206.69
+Received: from mta20.hihonor.com (mta20.hihonor.com [81.70.206.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DF1606A330
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DF1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960A7606A322;
+	Fri,  4 Dec 2026 10:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=honor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=honor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso15883525e9.0
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 02:38:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380680; x=1796985480; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-        b=iXBvuosId6oSDwBWhrnnul58N3IFVe8RrwFE7DZHJB90jAwgJfe0WeBjLgt1vqNVWd
-         vJofvJa3exxgXU8ISm1CzJuuSxhXOvVCtqpeOEYER5ak2FMAUUlJkb/IeBsU5fdtwE7y
-         m97I6rtylWhfmdbK8ATj4NAW6/5CTSp1pfnwykrVBwscFekWMhQPcHtabyVQizLmQPRw
-         zHMDgxMXf1GLowdUCp95oGo0TputKdFr99O7+Kz+UzjLuFnZfPYGF2tVfRyTWwFjanXt
-         nH/qeqyn58fxZFFBYBt+Tn4oLkWXJtyqO7q5PpBL25DCvj6swXbZVHnNK4imS9dAuisE
-         vSjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380680; x=1796985480;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
-        b=uRcOV3QjB/DBDXyvsW8/Z3H5EvKb30CJWbksIGIM2VJRUnp7Ij3Cel7gnN2JJoanp+
-         OKjyFU31tlO/rvz3U0YXSm8LRExm96qUnnQDCfMcMh9yKeSIRGFz6jVxoH8B+kOnzaCA
-         doh2Q9KcyQu8CCfeJuP+nCwuIgXGI2hyRaSApqlmK5T+aJOT2trJATUhD3E/rSsUfO7F
-         lwlG7k40YzwLTGeLw1GgJckBTlWgJVO36rgslo/i6kBm8/4dDL4x4F2SZo23D01y3dii
-         SpOrzbCglnGKGoC6rPftijCO4R+N4Ysxp3E1hrlPjZwb5nSBJKDAoHtY2Oe/aZDpJ04f
-         YlDA==
-X-Forwarded-Encrypted: i=1; AL+hErFItTHsBGbvwtNgqb0OWjxsHlaSCIzGNQ2/lvrNgd5xgKIbgn6Nj3seQCdY1WPwD47QffwhnWV411c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8r5FUnjXXdxoNDW3fJ9izB9YtlNrZuo1GaqWDGoukA0WGj6Yn3
-	SPnC9JzBeUqPMGNtjMDf6DyTlLBW+c88L+nQV+Ghp9CuC1W9Wbv117So
-X-Gm-Gg: AZFdTZfS3KRA8BdlxEhc5YZVlyfTX3VqMcJ/a8h4BOj2ub0vIfozjmY2fz4AjdpiY/I
-	ykncJDrm4a9cZHAC4E7AQeNb9rTvmSjVnzwarU0CYgpeyaZ3LhBGUbIdGrY2gh9uFZFBoCSWV1s
-	6ND1tVEDD/J9USIn4h3Xj/8l7lcCTJ6GLgS6EuIjKcY2+gltMjBIvemAQmyYYAopoVhDYlgqGla
-	cpeHahCVN83bRsaitx43ZziWdm7MJxCxuSS5OGWGfO8/prNXe6AC/S4v9nEN1jw2iatTqYy36jV
-	0ad2Ep+RkL0vo+6e3etm3xnqfV8XxGTKnfUMW2ujZU6/2BpjO7pd6dt98qygEGQXDHTjhja+Qpp
-	3JecWkypanHvdYduJ70EmVxrUv8dDQQS1V/Zqv5H3Hgg+GZ9npU24efHJ/QGZM2j1UkazIJz/0O
-	GckGmvKiS7tEZ52vA4qc1YkpbO0QWJ9Kmbdh6tuiLFcMg02lZoFmK7sj50HP0Wp0kj3QEHxorVZ
-	P0FpPofP3BUVc3WZVFg6csp+//CDLo2jQED+Q3ted26IXtrQ3QjkhMA4i7a/16JtKH9N42Ggmzi
-	/OpVYheUqM6SLK0iU5uSndC/3UJ+Vuhw13SFhy0S1F4Qj89+V0mVnhwwW6o/HIAog9kDV/s8wPu
-	KWg==
-X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr32423415e9.0.1796380679893;
-        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm4267071f8f.48.2026.12.04.02.37.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
-Message-ID: <18d128f6-de1a-49da-8545-f8c8ee6d5818@gmail.com>
-Date: Fri, 4 Dec 2026 11:37:56 +0100
+	dkim=pass (1024-bit key) header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=CmuKGswc
+dkim-signature: v=1; a=rsa-sha256; d=honor.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=To:From;
+	bh=tjh9bHGVZMxJbjczA8CxXjZmJ/oDL9ndk89y4frIoNY=;
+	b=CmuKGswcUW1GMksfBS31xUYresZR7JhBUosg369GAtJQlswOmkFJS0TgHTW2KASTXrxJizXtz
+	fQKkl6Urb2imPwI5qOjkR75E7cRpXlrYg8NiGHJK0aQPMVgWQ4IQt/LW52UefMndCZKGo+LJjUe
+	c75/JHsAtcdZgSn4sdqbfzA=
+Received: from TW003.hihonor.com (unknown [10.77.199.161])
+	by mta20.hihonor.com (SkyGuard) with ESMTPS id 4jgnzP0rkgzYmnQk;
+	Fri,  4 Dec 2026 18:38:57 +0800 (CST)
+Received: from TA012-1.hihonor.com (10.77.199.132) by TW003.hihonor.com
+ (10.77.199.161) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 18:38:54 +0800
+Received: from localhost.localdomain (10.144.5.36) by TA012-1.hihonor.com
+ (10.77.199.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 18:38:48 +0800
+From: Zicheng Wang <wangzicheng@honor.com>
+To: Chuanhua Han <hanchuanhua802@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>, Andrew Morton
+	<akpm@linux-foundation.org>, <linux-mm@kvack.org>
+CC: <tao.wangtao@honor.com>, <zhangji1@honor.com>, Yu Zhao
+	<yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, Kairui Song
+	<kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng
+	<qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen
+	<axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
+	<weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>,
+	<liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+	<rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Pedro Falcato
+	<pfalcato@suse.de>, Jann Horn <jannh@google.com>, Johannes Weiner
+	<hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>, Matthew Wilcox <willy@infradead.org>, "Hugh
+ Dickins" <hughd@google.com>, Ridong Chen <ridong.chen@linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [RFC PATCH 0/5] mm/mglru: walk page tables under per-VMA locks
+Date: Fri, 4 Dec 2026 18:38:56 +0800
+Message-ID: <20261204103856.71027-1-wangzicheng@honor.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,89 +86,35 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
- migratable
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TW002-1.hihonor.com (10.72.0.137) To TA012-1.hihonor.com
+ (10.77.199.132)
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
-> hugetlb_migratable for a new folio once they installed the PTE.
-> 
-> If they back out after adding the new folio to the page cache, for
-> example because the PTE changed or is no longer empty, the folio will
-> stay in the page cache without the migratable flag set.
-> 
-> Later faults will find it as an existing folio and never reset the flag.
-> Such a folio can never be isolated for migration, which breaks memory
-> offlining, alloc_contig_range(), longterm pinning and memory failure
-> handling.
-> 
-> Worse, if the folio is not longterm pinnable, because it resides in
-> ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
-> forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
-> be fixed independently.
-> 
-> Let's fix it by setting hugetlb folios migratable whenever (1) a new
-> anon folio gets mapped; or (2) a new folio was added to the page cache,
-> like hugetlbfs_fallocate() already does.
-> 
-> This has low urgency.
-> 
-> Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Suren, Chuanhua, Lorenzo,
 
-LGTM:
+We hit the same stalls (140-250ms mmap/munmap/mprotect waits on
+SurfaceFlinger and Launcher) and have a measurement that may be
+relevant to the try_lock_next_vma() direction.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+In 3 dogfood user traces we picked for this problem, each with janky
+frames over 500ms, a direct reclaim task doing the aging walk holds
+mmap_lock for 140-250ms. Over 99% of that hold is spent runnable,
+waiting to be scheduled; the aging walk itself runs for less than 1ms.
+Each trace has thousands of direct reclaim events inside the jank window.
 
--- 
-cheers,
-jose a. p-a
+A finer lock narrows who waits, but not how long. The walker runs with
+preemption enabled while holding the lock, so a round can be preempted
+mid-way and the lock is then held for the whole scheduling delay.
+
+Since the aging walk itself is already fast (<1ms), could we simply
+disable preemption during the walk's lock-hold window instead of
+changing the lock? We are testing a ~60-line prototype (no new lock or API)
+and will send the patch and data separately—mainly wondering whether
+you would prefer bounding that non-preemptible window at PUD or PMD
+granularity.
+
+Polished-by: LLM :)
+
+Thanks,
+Zicheng
