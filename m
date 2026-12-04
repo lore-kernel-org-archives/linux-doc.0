@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366130;
-	b=vyrF+9P/XFeVB6QiXMPJu5PIakteXSKJ1PrHvHkooi+sCA35ZWK/3knujhzTwjX+sChC
-	 mOmoqKXzPcHW+DvPAxnxyxlBTlRitRvYL+OT39Z9tPH58doZTrEy3Q//NWdlNMR65T9H+
-	 rqeaxC21Tu31/Dt0EjYYvmRnS2BC9Rv5kob3uT3ThuaiPEqYMx3W26XLyYpnxHMbK+9za
-	 waddV2s/Fn5KqXe9X2GmLUKgcO/YNiuw6W3ObWGk82q+He2zXTnPAqIQU54PyOz1j57hg
-	 OF2RfMTxp93+g422m7lI2nZG9mRbjvesIvaj3cPch6Rup/Y/9NPfpnSXUU/BCxuZFeQ==
+	t=1796366447;
+	b=EZJa+2A39gbkA1AZDPNwqqYOOgWfmL64qQLghujc2a7XvWd0mc592pB9HJzAmG4u4e8k
+	 hjlH1j4R3LxVt+oSW1Jd90Jvaouez3ofJT7myQ0FoH1U95Pb8zvmsZiUWHQ7B7Xv2uVTJ
+	 RDQRGCw80pPvFaLlJaLcz1wPanPNxPhhsQVYYgogM0He9QzuVZ8JdfYL6F7DL3x8l5aOO
+	 /pWWbcpYsw9YbOVakz54MkhVfoqpszxDfVq+9xS8goow5T6noBYaq9RCrPUibtO2UN8MB
+	 aBP8QPLXU8EQRy/PuHAAHw9mtxFqC1+ZoxavIt6EH4/gZxPuapWops0t4m/Y+ouPYtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366447;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=u5LwBNBom2LlTg2T4If99yRwaa1OpmScfNaOmjlnx6M=;
-	b=gnUlzKhplPgkmQRl1Lo49lc5LeVntRxy8mPE+vmiAl4UihPsIVYmQ3hLCVFBz8Y+6MYu
-	 q8ecQRW46tY0ffD1avb5z3jNxilWKAGyJflNcUu4EngbrkEZwpFG0fW5OWVG2CGlghYtp
-	 STxMTnHfdSdjoZwWC8NRVo96CvgCgB/L65bCJegiQhdayNyJ8HlyD4q/BFjCVMrG8JV64
-	 Kw5cHxgxcewqrKwtdEHm1Ppc1RiO983ZAbnvbHhNhMzjoGxiWFFJ+6SjXMxxY6sbMMXE4
-	 OcYrbOyT8A28BiMmzB+077xUG8cJugagFl+BDvyZRm7FvhXqS+U7JgjLVeG6lqIxdAQ==
+	bh=wSkCZ9ZzOSPsW/VcTHD3+dANl64QHLisB++o0dg9p24=;
+	b=TMpJQ0/hEs8fayy05+bLQlPHMdpJCtIjzOTy0aCn+F3zH8AqSjUUrzRop8Iz8qsAGM81
+	 UoHSnujx0CPGtvqf0YY9Pb5zmDsoGrVaAoNak6KcaVi14+DGo2kQ+nNtLcaXI45FIJcTe
+	 6P7PhkVBpbkzkm3EdIURr9/mreIkCQpY4MUxwZ9QQYPrVYLykElEDkM7//m3AjstvZ0Su
+	 a8+WLQ43shEpoZZO9W/REOZTmAEfz4AcQ52Ul1VncqZhHsDbYjLM5mP4ccEoIcYV72YbJ
+	 gQkejNhuz5fV8WqKl3LNAO25vZ9nvoknXWRkZWOCjCC1KnDr2IpciG5pRuMaOAFXPWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WGzLM5p5;
-	arc=none smtp.remote-ip=91.218.175.180
-Received: from mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0;
+	arc=none smtp.remote-ip=95.215.58.195
+Received: from mta1.migadu.com (out-195.mta1.migadu.com [95.215.58.195])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3794F606A32C
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 06:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3794F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F342B606A32D
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 06:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F342B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WGzLM5p5
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o9lC2/RYvOZRb5CQMEzSX9yt7plfru2rPMm8oRq2Qow=;
+DKIM-Signature: a=rsa-sha256; bh=0TjfBM4eSq6WHc2m3ZDDr2kzaIBFNyAVWZwOqAFOInM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796366128; v=1; x=1796970928;
- b=WGzLM5p5UgdIyPYEum+7Fdn9rM9igjHBufMPhkxx7Op2ZaHQEyMGqyp8hm6xI7mobhh5oy9b
- vU6H16Mjvj3Na6GsMbrh3zZPO+3eMZaKb4PyBySFdu4ooaF9BFMMZFpPQ/wGzvR0IXqncPyafp4
- DwHwPl4d9NM2KuqAja0FSvJQ=
+ t=1796366444; v=1; x=1796971244;
+ b=T0Ft6Hl0kLIKKBinhryyi3lcNtKj/fzy+bRIRUEPJ62WDKvi5uauonRsZL1+BOXP/lap163W
+ gd2e0+LkviD/6jwEEYBr0QqKxQ/U09Ce2gbL8J67Y/ZWJ1XK8SAUZyayQXobIWmZ214N2PHlst+
+ PcQAEI2G0Pcp7H3NALz8qrMs=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e1476ba29b9ed54;
-	Fri, 04 Dec 2026 06:35:19 +0000
-X-Mizu-Trace-ID: 9e1476ba29b9ed54
+Received: by smtp.migadu.com with ESMTPS id 15280984329fc7a8;
+	Fri, 04 Dec 2026 06:40:42 +0000
+X-Mizu-Trace-ID: 15280984329fc7a8
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 35/35] mm/hugetlb: resolve protnone faults without a
- uffd bit
+Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
+ and memory failure
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:34:48 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:17:51 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -125,36 +125,82 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-fsdevel@vger.kernel.org,
  Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <B1D2902F-5A5F-4B1A-BA56-51032ECBD2CF@linux.dev>
+ Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6055BAF3-0936-4442-95DC-C93F83DF98C9@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> 
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
 > From: Chris Mason <mason@kernel.org>
-> 
-> hugetlb_fault() only restores the protection of protnone entries that
-> have the uffd bit set, assuming that accessible VMAs cannot have other
-> protnone entries. If such an entry existed nevertheless, any access to
-> it would result in an endless fault loop.
-> 
-> We are not aware of a way to trigger this: paths that drop the uffd bit
-> (fork(), mremap(), unregistering) restore the protection, and
-> remove_migration_pte() only drops the uffd bit for writable migration
-> entries, which cannot be created from protnone entries.
-> 
-> Let's be defensive and make any protnone entry in an accessible VMA
-> accessible again, unless it is an RWP fault that has to be reported to
-> user space, like do_numa_page() does for small folios.
-> 
+>=20
+> Punching a hole that isn't aligned to the huge page size can deadlock
+> against memory_failure() on a mapped folio at the edge of the hole.
+>=20
+> hugetlbfs_punch_hole() locks and zeroes the partial folios with
+> i_mmap_rwsem held for write, following the hugetlbfs locking order
+> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+>=20
+> However, try_memory_failure_hugetlb() locks the folio first, and then
+> collects the processes to kill under i_mmap_rwsem:
+>=20
+>    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =
+            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D
+>    i_mmap_lock_write()
+>                                        folio_lock()
+>    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
+>      filemap_lock_hugetlb_folio()        collect_procs_file()
+>        waits for the folio lock            i_mmap_lock_read()
+>                                              waits for the writer
+>=20
+> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
+> *only* one that still takes i_mmap_rwsem before the folio lock. All
+> other scenarios always take the folio lock before the i_mmap_rwsem.
+>=20
+> Only memory failure can deadlock with the hole punch:
+>=20
+> * truncation and hole punching of full folios are serialized against =
+it
+>  through the inode lock
+> * unmap_ref_private() holds the lock of an anon folio, not of a page
+>  cache folio that the hole punch zeroes
+> * migration only tries to take the i_mmap_rwsem.
+>=20
+> There is no need to zero the partial folios under i_mmap_rwsem. The =
+lock
+> only protects the VMA tree and PMD table sharing, nothing about =
+zeroing;
+> the inode lock and the folio lock are sufficient.
+>=20
+> Let's fix it by only holding i_mmap_rwsem while unmapping the full
+> folios of the hole.
+>=20
+> Update the documented locking order in mm/rmap.c and the function
+> comment above hugetlb_folio_mapping_lock_write().
+> hugetlb_folio_mapping_lock_write() could now take the lock
+> unconditionally, but we leave that for a separate change.
+>=20
+> The order of the folio lock and i_mmap_rwsem now matches the one for
+> other folios, which is nice.
+>=20
+> This has low urgency, as the race shouldn't really happen all that =
+often
+> in practice (never seen).
+>=20
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
+hole punch")
+> Cc: <stable@vger.kernel.org>
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comments and description ]
+> [ david: adjust comment and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
