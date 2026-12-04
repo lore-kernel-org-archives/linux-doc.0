@@ -1,74 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357418;
-	b=UDGe12kdCYamyTZrGeQtb1ds1MRjNBxtkHAvdqr1TaSPuppcOUvdNOQNBOaBSG8pm9vQ
-	 gRWVTtPAj7736Jm4GeEB8edkFGscyn/JkW4Olvp9+A6McBCNJH1dvRFaESq3RlpU4OUWU
-	 qdxfD8x9TBsAiHpZfrth/DFs37t/TVlak6allAcIfXK00jsNHo7t8w8gHT6jxT07Lc8bh
-	 pVHqYe94hhzE41Wa8ysuAxEEUEEtmhDFKCsFV7cyXMLJLqE/Uyyx5shqyvWB3ALJEXSBm
-	 m0HgZlFptWGza8KIS+ALvMfB4LSgJXoHyRkVDjv/o/1ARb/O7GskpXhNW01sxsve7cQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357418;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-	b=uz4gAGOTcbcPPydC7I9PEu0YRXtZfgdDoqlXGsbgnYI1o9jdj0MfUfBtEFwuQm9cF0a2
-	 GL3M3Z/4hade3Qm3kKDDuCY0aXUtqV93B/m72Jbsx5egU7o14yscHw9adobcK9pvKaom1
-	 MotSaDtlc64Tc6M5m40cqig89rXafLEFkL7RwkAktBrTQojI5w2wduycmFDycjMvVl5ZW
-	 5Fwp7sslFkUc3oEOX5GQxnK+AX7EozYu4fFE6P8yVmPcbYHu3uXFU/ChTWWfItPK9XxtE
-	 J3cnhpg/NU1kv4/uU6alXg3iolhnjYdvblRI1QwEgjV+1F2V97Q5ijPMgN4wXrzlLQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796358343;
+	b=YYy32dNhFtd3x0Iusx8+SpcEBAlJKIvG+stkN8IBmyJHVJcAmrluMrzCVXHeR8NAn9H8
+	 ybOTRMJBeMoAUmCHIcsiFvLOd95MaDxMQ3ySyn0indTQP0XieN4Xbz4x9g0G4L87eRFpZ
+	 NllU2bFwVcnS1QSbV1tYnK6S623qARXi0GWL3SM+QcuUOFiWdN0Dq7yFf8TdMM4A1IlLx
+	 a86iNtdlv/lsfWhNPqydFE24hJLnLw7qXHRgteJWrWUZUKCVBmMGtgdlz84LI66DtA7+O
+	 BjehpJ9CaX6BUmqn9B7MDYIx1XAVUXm3122c/Nca8wWHFnilG5bFZ02YWbkhdWFp7yw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358343;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
+	b=bCmXNEwJ4lw6msCjtEZ1DfR1wlLdEX+h0KTBNpnUrSkPApkHdNC6mViDn6i5LgnKC2k9
+	 eY3Uti5DZGdbuiPPz+ZBJO3QGBacWDt2qvu1qZeYtwt5QNEewKMQrc9fU9vMWmEXkM2w+
+	 wEWr2ZIBGMEG72dJJxPjFo++wE4gxpn/TZQPfiP/hXHgNkjyjskUT+PvQai2CEyezvCkq
+	 EtCgU92Jqj5Su6xmCNuenUg4KFBQmhhwyUDaKZn8I38ZKClSAcWpFzjstmEexiKSszqxo
+	 LPDD2mTHWcOR2o2cYkMxB2G56ywV9eobJxCcqYpqz512gczvhGyD+WnBMcRAd1U1Y7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSru+4bA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.29
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010029.outbound.protection.outlook.com [52.101.46.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BEE606A32D
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 04:10:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0BEE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BB6606A322;
+	Fri,  4 Dec 2026 04:25:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BB6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55e2a69fd42so9356611cf.3
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 20:10:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796357417; x=1796962217; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-        b=ZzAKKvj1pISfcKoEn35KhgYBmi8cLfEx/JNusyxF2CcjR/QvBFPIwCJe4afI8kCTMH
-         d4edjlk0NhSzT1PH4xJDVy8T58sPgmTdJmGWcXZo0SW2Zy/QrbW4c/GHJwWmJ+RbEs3S
-         zxFfJeyf1DChiOZgNN4lCf7HIspJjUUzKRW7+uGaL4rm/phtVjRZxu0nqsLgkmxrh+7L
-         rFAC6CTk4Hng8EoGbggrj6rPSCyjPSDjUNzY9upPfRjW4hOWpsCVywxPAEdl5hgPu9pm
-         pZD5IOwHC1x5dNqjQ6IzSrK3WPDaIqu4B+dkpRitLkuVxP8whdkmC6KDi8Y+XLhI//3K
-         ammg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357417; x=1796962217;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-        b=rfeag8/FghGlD+aeKMfU7UBxZtT/MNIGyHoGymtu4piYevgz5TtKp1RD8Jhphn6bn+
-         ANFwb959hqWVzJy5npxENjrd/DPUgGdT0LBzEqMWGN0ZvjeThJbYzn3S2slV2fCtNXcy
-         Qpn6HM8Kl4Ef2qomzyIhMyqr8PB2v2B1QIkipkuvqAj+SKsS2jVdE2iW2nfNo9ymvfbh
-         h3qGcHhcNluJpqcXiANkFrF8x4Psw4H+0Eb5CwntUgFwEfUt6Ar24jifr77ufE/PsdOq
-         0xgUOwP1IO6kIljrFv+DanFJC378gxVtwETIu7wnOvOhX5eqUZ7eobnSftMfGGz6/fvy
-         s96g==
-X-Forwarded-Encrypted: i=1; AL+hErFYJTnVFkabfk8vIg2Ew3sjHZSZE6zdqVyYW0xp6990qraBYFde2X1BwkUs/k+FTiIjmZ2nsSTSGc4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97wYHqho2/g0QZpIee6wjZV0OMrzq3tBKQV15wuWZmA52pKBag
-	hbCPKU/0vo9EJPJmmKL+0GiEwOQy/AAUeda/7L2fiOy/4L3/Q3cC85DkPEG9suKpdadlHs0SFWr
-	REcd6ffY8gQ==
-X-Received: from qvoj16.prod.google.com ([2002:a0c:f9d0:0:b0:921:d63c:3527])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:986:b0:55d:1944:a2ab
- with SMTP id d75a77b69052e-55e38d6821fmr10377671cf.49.1796357416363; Thu, 03
- Dec 2026 20:10:16 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:10:15 -0500
-In-Reply-To: <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSru+4bA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LC7fG0a727Q3bE+tsLTqELJTKwL9kehHvSxb+3jjkTexXqSyYP7JwEypaxXqB/5krViodj70QfwfVgTBLYGL+bGPK9S2vrx0OAEsG/frGuqtji48wJ3qlTAXpHMw4G7LsVo+9aNMkURhTXium5aBBA6DR7TCQ1Nr5HO4q6qEwvLOrs3iQN/ZVx2DbGyKWOnKMgMKk14wfny9Dzsl3v5tSmpjXF3kDiFMQqwB27NKAmwnaeSg4eLPQbL1wxMi5ckz3pvwTrEGkWfwFZjXKea2ujrCChx8URyWSDfPBoyEI5y0v5K8QMbFh8TTcGj/esMh/4Cba6bwf9NE0bcgqSY1Ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
+ b=H2SK2b773mKxIRHooVfccl4GbdZhqEUTg4bz6/Ek3GPYOBDvdsq9l80zmL2yhDu9rkjeBpok+55Qxfi4qZ3410NmX9gGx2Zxl4bdvg8BcA1Q1rONEiTXNkiLj8K19zFAuj8tFTJKjvTT+elUTRmxyIqMlAxcgxzLCQ7WQAplM2uWVQ4M+NT8K+trZbJZtG50cgZ0EwV1PGZECCXH7dtqmJ9nkP4Et1OnEnMgNug5sBZ9QpDPSR95NLQ41aJGJOmIKj4TyH6tXAqkhGvwKIBHoaZPiyJskuevoeHqclmYUvb8xG8ecZaXCXGo2wfG6HZmtZkXrBfl7OHKOfz9PtRIZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
+ b=LSru+4bAYsfpcmm5ycCVdgQ0qEvQ6xYwT+4+z3OFN4TUwbuRwO6dmJ0FUSoNB21YOEKnBT6yJz4QpNqgmyHgv0kToYoeLPBaoZJOnNQ5V1o/O16fyrYOxzxEc4pAuEFM9eVmDeB7kMFAUkEYSS65wnzaUBW+4Sljip2YQAKHNpI5+m7WKZ1SgUXmJNFCDpOQLNvPgQuURG0mLK+eLp3B9Pz41M/CR3Lyy6NuqECTM8qXdhFBwnINJ1LGp2a9n4qjbl+UWHZqOQY0Mkh2EM1EEt0cxzGVnYhO3Q9c9YsHzzZagrEmdAsg2/L/0lLitLxC/hg7rh8dgHJ+PZw8xWUUVQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ SA3PR12MB307772.namprd12.prod.outlook.com (2603:10b6:806:516::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 04:23:37 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:23:37 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:23:34 +0900
+Message-Id: <DNBNUB0DCGQQ.3TIV6P4R1NEK0@nvidia.com>
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 01/15] gpu: nova-core: gsp: nvkv: add const constructor
+ for Key
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0213.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c5::19) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,459 +115,116 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
-Message-ID: <willemb.26a81c70aad48@google.com>
-Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the
- header they describe
-From: willemb@google.com
-To: Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com, 
-	ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com, 
-	herbert@gondor.apana.org.au, richardbgobert@gmail.com, ecree.xilinx@gmail.com, 
-	andy.moreton@amd.com, alex.austin@amd.com, linux-net-drivers@amd.com, 
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org, 
-	linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com, 
-	zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org, 
-	ipsec@lists.linux.dev, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SA3PR12MB307772:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8643fb8d-3642-474f-d304-08df51be5dcd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|7416014|376014|23010399003|366016|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	LUvcrEfPpY3+yZrOZ+tlneiE+Y7jyZTRU0g0/wDmCy1RemV5XXjrFCRQx/RDUdgsDcWbPAPmawxEfqqyAfU5MvLzImuMRADH8eDZ/ktQ9PKHtiU4dqkxLWK9XkgVTscbVPj+Apc7b0ibfr6DN2KppHWvcjiMCAuVUXezV9ZDJJH/6kUq1ihNdJulIw/lL5C/dxvfABqSKgbNiaSEcz8Gp9w3jDspGaO+62mhrm/gABo1mE/TM4jW62HUX9AiFKHzcWaatHz77+SGrfvgAEhQg9tEg/81tj5un36kURMXvnCrs5BWhUezm82b+47sGrB+x2F0cle9wHrhjEd8CM6KJJKrGe1hQKG1Dxa6+fq93bZLf2cie7WzsI+zpFzl1Ya6y9XVxwqj30ewJvoZezWks69R2uiWymAiZ4SG72zuaMY/Zx7i+mh22wXv/IhMsglTo5AOInJBrnImPID/MwhxLMKc+MSfo+n/zwnMatx+ZpL7WXaWpjKXV91UN59yQ3DIudw3ag0c+c/pqj+2KmxJaMWU8BqRP0qQauSxQP5uu9c3Q7xi6PB07bUQFNEOG+CTpmMzljyAABVAZnTgyImhueJBxiKkJO3OM/V1yYhKnndEjtr/fNUKA8bmcmRsrZyzm5EFCxHR60ttCX8o5DarYsVg3soCLRQnuNOpyBbGv2uhJdzP88snZtg/5NqDJJNj1hBSpgk+EvHZLBcYO4NokA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MFJldzFuS3ZFUzU3ZGNsWmpCUEt3WEtRT1lIeHZmak81L2tOWTdrTXNhQkJq?=
+ =?utf-8?B?bVk5YTBCMDNGV3JreHVpVDIvMDNON0dUby91b05KSkdrK0N2Q3l3RmJHdG1o?=
+ =?utf-8?B?cW1iSldleFhrdWhmbExIM24rTHFzN2sxUFNjdFZIaGNsMTVmUWJLQ29KYzRY?=
+ =?utf-8?B?ZFFyS0VqWmdXY21XMkRBV3VaYWw5ei9TY2FSZGNYZjRXUVdqTVlXY3BRUGNq?=
+ =?utf-8?B?S2lkazR6YTdhM2FSUEx4QWJlUWJvak9IWXkxTkRrWXBjRnlOUjl4ME1LMytX?=
+ =?utf-8?B?N01zSWV6U2E0djZJd21teXlNR2hKYzlYSjY5d01uYVNyVjIzSTgxM1BjZk5Y?=
+ =?utf-8?B?SlgwS3ovYTVrcG8yRXdNamNTNFIxaTdleU1QQ2JvMk5vTnNDdlM5d0lRYWZ2?=
+ =?utf-8?B?MUlpOEFVU3VnejJJUFh4K0NlbjE3SWx1ODFGc1VpQ2ZKR2RoeDZEUkh3VmJs?=
+ =?utf-8?B?R1hWZHFDL05Qckd0WTZCT1dtY3IzQkhNUGpJL0NLYUx2ZktVVWcyRVhtUTVZ?=
+ =?utf-8?B?WnIzN0xPcWRvRXFudGhsRmVtSGxkR1RsWnV5ZHdDVGFXbW9PM0o1OGlQUEJR?=
+ =?utf-8?B?TGVtUVFMaGJZdy9XQ0xXVTJQSTQ1b0lReWpTR1NXVFdySWNoUDA2TkFsRytu?=
+ =?utf-8?B?ait5Yk9aWnhBckJCeWwvc01veGF3L05UTXZIK0xRTG9LVEZMVlo4cmE2WTVQ?=
+ =?utf-8?B?UDEvTGZ6aUtnZXdTUndDTFM4cmptV1kwVDJzN3JyaFQ3WnhENG1zME4venZU?=
+ =?utf-8?B?YThDMFE3UUVtYmJJU0g1OC83M1dHMXdDQXRLSEpMZExodURaRjVkQ1RZeFRz?=
+ =?utf-8?B?NUNRV0p6TXBMdkMvNVZxb0FsNWttK0ZPRUtWWVNzTTVvRFhmdUQyYmNWRUlR?=
+ =?utf-8?B?a2lmMmFXaDNNdkxkSktRNVB4aTdWTmhERjBqbUV6SXVqR3lxeVk0SEtsand4?=
+ =?utf-8?B?RkpERjdZMVd1RHk3b0dkay95azIybmd2SURVTk9BeWJmN25hQVlBZ1U2OUI4?=
+ =?utf-8?B?dHRtSGxHUXB2Ynpyb2lOZkNzeTkxNmlzWWp4Ly8zTGU1cjg1N0xDelJQU1hv?=
+ =?utf-8?B?RnNYSVVjMzM4UVlyekFDSElJWFpwVzBTU3JKWi9EVmNOb3lGZWU1SkhZWC9D?=
+ =?utf-8?B?ZkhXVVl2WkJ6M09NR2JOS3F3bllmMXl0a21PVThiZG0xZHdUblJYdy93Rjdi?=
+ =?utf-8?B?eXNqTi9hWGdUdTlxSEJUUE5jL1NWdUxzYVdIeU0yeUxld1MwU3RlR3ZhSFBr?=
+ =?utf-8?B?SW1aMUNYbVZJN0RnVnZ3bGYrMWdzM0QzL1lYeHV2ZDA1Z0hNRzluTy9oSURC?=
+ =?utf-8?B?YXdjY05TOXBIbWNTajZJek9TTzlkR2NEak8yaDN3K1Zqc3BuVkZpN0hYSXY0?=
+ =?utf-8?B?cGhyQVUyTjl0Nit6TW5yRk13RWxKekV1cUhHWnNSZFVWZG5ZWTcvWE9qWHdD?=
+ =?utf-8?B?M1NoVEVTRy8vb1pxMk5EVzU0ZEx0Nmw3dmovN3M1QlZFLy8xS2NLZUd4cXhC?=
+ =?utf-8?B?MHFUMVB4WlhTOWlZOEovdDV6NFczNThaUW5vL3BoK3gyNVVXS2pVbXh4QWtH?=
+ =?utf-8?B?Z2QyRjA5dnhzaGhtUS94N2J2MTZBSjBId2w5Vk1wRkgwKysrbk95V0dlUlhE?=
+ =?utf-8?B?Z0xEbUt3aWE0Tk5SNEE4OGk1bTVheHlMNDdVV05BY2l1d3hRMUk3TmZUY0F4?=
+ =?utf-8?B?Nm91NmRaZlIvRWpEUzdOY293dlhaZitML0hhMnFSVHlGTTR3SWRwUlFlSUxY?=
+ =?utf-8?B?TUZUeVdiNkt1WmNSWnczdGpUdXRlKysvL05pTWhybE1tVnJyL2tUb2M2R3o5?=
+ =?utf-8?B?K2ZjYVQrdmliVmIvNU8wSGtrSUdHWnVSc2JqMmF3QmNkcHJKM0hDYld6OVVw?=
+ =?utf-8?B?eVBsR3NyRWRnQ1J2aDlkRUtiNFJVbVNzLytqSVhkbjdLcWlvL2NpUGRVRCtt?=
+ =?utf-8?B?NStsOWtGL0xaQjc4QUplNzU3OWZTVVhPQ2EvL013bFNPdW81UjNGdXVwZzR2?=
+ =?utf-8?B?N3ErRVh0cVFwVGFjSUFxWUVpcFZ1WnBaWisyME5ETTdtNG04emhjVFhnQXhr?=
+ =?utf-8?B?RmdXZDlKUEJMeTJjUjg4R21pSHREc1I0WTRSYUExZGY4aW1PcTNSeGlnTmVu?=
+ =?utf-8?B?c012U0JNelc2SFh0bkxWTFc1UTlrZmhqY1Q1V0p5TjRIaDFENEEvQ2l0SDRw?=
+ =?utf-8?B?bWtabTFhMmxBdy9oNnRDSGJsckVaYk5LdEcrZEZxR3BTQVF2RXB5bjNicCtV?=
+ =?utf-8?B?WjZ6UGdpQXBha3pZejYwZUVIYXJiZWJYNnV5S0JqczJnNVV3eitWeGM1R01S?=
+ =?utf-8?B?aEo5eklNVGxaY0g4UW1BV3JLRWdSOFZvVXBiaFltTThmY3h2TUJ0SWFpaXpt?=
+ =?utf-8?Q?lKBJOzLOpEGSes0G/uIFsrFEOhf+94c9aiBqOQjwYIz2q?=
+X-MS-Exchange-AntiSpam-MessageData-1: 0/bKi6QjZQFw4g==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8643fb8d-3642-474f-d304-08df51be5dcd
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:23:37.1052
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MIlSVVSTN1kJtZHnTZ5HlPJymvvULUfNz3XG5cyyQYOZlBK5ehDlt3oW6mKfkTpxrrsOUD8NWXPLWhxYxFdwwQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB307772
 
-Julius Bairaktaris wrote:
-> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
-> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
-> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
-> encapsulated packet. Every path that adds or removes a header then has to
-> move the flags, and none does. A TCP stream that GRO merged with fixed
-> IDs and that is forwarded into an IPIP tunnel, or into an ESP tunnel mode
-> SA with crypto offload, is segmented with one outer ID for all segments
-> and with incrementing inner IDs. A tunnel that decapsulates such a packet
-> in iptunnel_pull_offloads() leaves the state of the removed outer header
-> on the new outer one, and the inner header of a GRE or UDP tunnel, which
-> segmentation reads at encap_level 0, gets the state of the outer header.
-
-> Let SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header again, as it
-> did before that commit, and replace SKB_GSO_TCP_FIXEDID_INNER with
-> SKB_GSO_TCP_FIXEDID_OUTER for the outermost header of an encapsulated
-> packet. Where a header is added in front of a GSO packet, in
-> iptunnel_handle_offloads() and in the BPF LWT encapsulation, clear the
-> outer flag, so that the new header gets incrementing IDs as it does on a
-> packet that was not encapsulated before. Clear it as well where
-> iptunnel_pull_offloads() and bpf_skb_net_shrink() remove the outer
-> header. ESP transport and BEET mode with crypto offload set
-> skb->encapsulation but keep the IPv4 header and its ID, so xfrm_output()
-> copies the inner flag to the outer one for them. Convert mlx5 and sfc,
-> the two drivers that use the inner flag.
-
-> GRO of an IPv6 TCP stream in an IPv4 tunnel (SIT, or VXLAN over IPv4)
-> records fixed outer IDs as it does for an IPv4 stream, but
-> tcp6_gro_complete() never turned that into a flag: set
-> SKB_GSO_TCP_FIXEDID_OUTER there as tcp4_gro_complete() does. As for an
-> IPv4 stream, a device without NETIF_F_TSO_MANGLEID then leaves such a
-> packet to software segmentation.
-
-> xfrm_output() segments a GSO packet for a tunnel mode SA with crypto
-> offload before ESP when skb->inner_protocol is set, as an encapsulated
-> packet, but a tunnel that decapsulated the packet leaves inner_protocol
-> set, and segmentation then reads the outer flag for its only IPv4
-> header. Take that path only for a packet that is still encapsulated.
-
-> Two flags cannot describe a header between the outermost and the
-> innermost one of a packet with three IPv4 headers: software segmentation
-> uses SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER
-> before.
-
-> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
+> It is useful to be able to build keys as constants, which the `From`
+> implementation does not allow. Add a const `new` constructor and use it
+> where relevant.
+>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 > ---
-> v4:
-> - Set the outer flag in tcp6_gro_complete() for an IPv4 outer header
->    with fixed IDs in front of an IPv6 TCP stream (Sashiko).
-> - Take xfrm_output_gso() for a tunnel mode SA only for a packet that is
->    still encapsulated; a decapsulated one kept inner_protocol (Sashiko).
-> - Target net-next (Paolo), Fixes: tag dropped.
-> v3:
-> - Clear SKB_GSO_TCP_FIXEDID_OUTER in iptunnel_handle_offloads() and in
->    the BPF LWT encapsulation, where a header goes in front of an
->    encapsulated packet (Sashiko).
-> - Copy the inner flag to the outer one in xfrm_output() for ESP transport
->    and BEET mode with crypto offload (Sashiko).
-> - Name the paths that change the outer flag and the middle-header limit
->    in skbuff.h, segmentation-offloads.rst and the message; list the outer
->    flag in the bpf_skb_adjust_room() decap flags of the uAPI header
->    (Sashiko).
-> - Wrap lines at 80 columns (NIPA).
-> v2:  
-> https://lore.kernel.org/netdev/f7d096c63c6a0b7a23a4dcea9a3de0915a48ac56.1794139176.git.julius@bairaktaris.de/
-> v3:  
-> https://lore.kernel.org/netdev/7c74b2076dc7dee1d481d39a135e0946d5e04145.1795284858.git.julius@bairaktaris.de/
+>  drivers/gpu/nova-core/gsp/nvkv.rs | 9 +++++++--
+>  1 file changed, 7 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gs=
+p/nvkv.rs
+> index f81a9e60d89c..20015b5b0509 100644
+> --- a/drivers/gpu/nova-core/gsp/nvkv.rs
+> +++ b/drivers/gpu/nova-core/gsp/nvkv.rs
+> @@ -50,17 +50,22 @@ impl<T, const KEY_ID: KeyId, As> Key<T, KEY_ID, As> {
+>      /// The maximum size in bytes we allow to materialize on the stack w=
+hile
+>      /// encoding or decoding a [`Key`]. This is checked at compile time.
+>      const MAX_STACK_SIZE: usize =3D 32;
+> +
+> +    /// Create a new [`Key`] from `value`.
+> +    pub(crate) const fn new(value: T) -> Self {
+> +        Self(value, PhantomData)
+> +    }
+>  }
+> =20
+>  impl<T, const KEY_ID: KeyId, As> From<T> for Key<T, KEY_ID, As> {
+>      fn from(value: T) -> Self {
+> -        Self(value, PhantomData)
+> +        Self::new(value)
+>      }
+>  }
+> =20
+>  impl<'a, T, const KEY_ID: KeyId, As, const N: usize> From<&'a [T; N]> fo=
+r Key<&'a [T], KEY_ID, As> {
+>      fn from(value: &'a [T; N]) -> Self {
+> -        Self(&value[..], PhantomData)
+> +        Self::new(&value[..])
+>      }
+>  }
+> =20
 
->   .../networking/segmentation-offloads.rst       |  8 +++++---
->   .../net/ethernet/mellanox/mlx5/core/en_rx.c    |  8 ++------
->   drivers/net/ethernet/sfc/ef100_tx.c            | 12 +++---------
->   include/linux/netdevice.h                      |  2 +-
->   include/linux/skbuff.h                         | 12 +++++++++++-
->   include/net/ip_tunnels.h                       |  1 +
->   include/uapi/linux/bpf.h                       | 16 +++++++++-------
->   net/core/filter.c                              |  1 +
->   net/core/lwt_bpf.c                             |  2 ++
->   net/ipv4/af_inet.c                             |  9 ++++++---
->   net/ipv4/ip_tunnel_core.c                      |  2 ++
->   net/ipv4/tcp_offload.c                         |  7 +++++--
->   net/ipv6/tcpv6_offload.c                       |  5 ++++-
->   net/xfrm/xfrm_output.c                         | 18 +++++++++++++++++-
->   tools/include/uapi/linux/bpf.h                 | 16 +++++++++-------
->   15 files changed, 78 insertions(+), 41 deletions(-)
+optional nit: Also switch the Default impl over?
 
-> diff --git a/Documentation/networking/segmentation-offloads.rst  
-> b/Documentation/networking/segmentation-offloads.rst
-> index 25a8b7eca847..45c1703d68b8 100644
-> --- a/Documentation/networking/segmentation-offloads.rst
-> +++ b/Documentation/networking/segmentation-offloads.rst
-> @@ -49,9 +49,11 @@ The default behavior is to increment the IP ID with  
-> every segment.  If the
->   GSO type SKB_GSO_TCP_FIXEDID is specified then we will not increment the  
-> IP
->   ID and all segments will use the same IP ID.
-
-> -For encapsulated packets, SKB_GSO_TCP_FIXEDID refers only to the outer  
-> header.
-> -SKB_GSO_TCP_FIXEDID_INNER can be used to specify the same for the inner  
-> header.
-> -Any combination of these two GSO types is allowed.
-> +For encapsulated packets, SKB_GSO_TCP_FIXEDID describes the innermost  
-> header
-> +and SKB_GSO_TCP_FIXEDID_OUTER the outermost header. Any combination of  
-> these
-> +two GSO types is allowed. A header added in front of a packet gets  
-> incrementing
-> +IDs. A header between the outermost and the innermost one has no flag of  
-> its
-> +own; software segmentation uses SKB_GSO_TCP_FIXEDID for it.
-
->   If a device has NETIF_F_TSO_MANGLEID set then the IP ID can be ignored  
-> when
->   performing TSO and we will either increment the IP ID for all frames, or  
-> leave
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c  
-> b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 1586cb2404c0..e47b1232130c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -1175,12 +1175,8 @@ static void  
-> mlx5e_shampo_update_ipv4_tcp_hdr(struct mlx5e_rq *rq, struct iphdr *
->   	tcp->check = ~tcp_v4_check(skb->len - tcp_off, ipv4->saddr,
->   				   ipv4->daddr, 0);
->   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4;
-> -	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id) {
-> -		bool encap = rq->hw_gro_data->fk.control.flags &  
-> FLOW_DIS_ENCAPSULATION;
-> -
-> -		skb_shinfo(skb)->gso_type |= encap ? SKB_GSO_TCP_FIXEDID_INNER :
-> -						     SKB_GSO_TCP_FIXEDID;
-> -	}
-> +	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id)
-> +		skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID;
-
->   	skb->csum_start = (unsigned char *)tcp - skb->head;
->   	skb->csum_offset = offsetof(struct tcphdr, check);
-> diff --git a/drivers/net/ethernet/sfc/ef100_tx.c  
-> b/drivers/net/ethernet/sfc/ef100_tx.c
-> index 03005757c060..162cfa54f2d0 100644
-> --- a/drivers/net/ethernet/sfc/ef100_tx.c
-> +++ b/drivers/net/ethernet/sfc/ef100_tx.c
-> @@ -201,16 +201,10 @@ static void ef100_make_tso_desc(struct efx_nic *efx,
->   	bool outer_csum;
->   	u32 paylen;
-
-> -	if (encap) {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_INNER)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	} else {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> +		mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (!encap || (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_OUTER))
->   		mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	}
-
->   	if (efx->net_dev->features & NETIF_F_HW_VLAN_CTAG_TX)
->   		vlan_enable = skb_vlan_tag_present(skb);
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 694b6d29f680..9e0992afbbed 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5545,7 +5545,7 @@ static inline bool net_gso_ok(netdev_features_t  
-> features, int gso_type)
->   {
->   	netdev_features_t feature;
-
-> -	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_INNER))
-> +	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_OUTER))
->   		gso_type |= __SKB_GSO_TCP_FIXEDID;
-
->   	feature = ((netdev_features_t)gso_type << NETIF_F_GSO_SHIFT) &  
-> NETIF_F_GSO_MASK;
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14..caf374b452ca 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -724,9 +724,19 @@ enum {
-
->   	/* These indirectly map onto the same netdev feature.
->   	 * If NETIF_F_TSO_MANGLEID is set it may mangle both inner and outer  
-> IDs.
-> +	 * SKB_GSO_TCP_FIXEDID describes the innermost IPv4 header and
-> +	 * SKB_GSO_TCP_FIXEDID_OUTER the outermost one. Adding a header in
-> +	 * iptunnel_handle_offloads() or with BPF LWT clears the outer flag, and
-> +	 * so does removing one in iptunnel_pull_offloads() or in
-> +	 * bpf_skb_adjust_room() with a BPF_F_ADJ_ROOM_DECAP_L4_* or
-> +	 * BPF_F_ADJ_ROOM_DECAP_IPXIP* flag. xfrm_output() sets it from the
-> +	 * inner flag for ESP transport and BEET mode offload, which keep the
-> +	 * header.
-> +	 * Software segmentation uses SKB_GSO_TCP_FIXEDID for any header in
-> +	 * between.
->   	 */
->   	SKB_GSO_TCP_FIXEDID = 1 << 30,
-> -	SKB_GSO_TCP_FIXEDID_INNER = 1 << 31,
-> +	SKB_GSO_TCP_FIXEDID_OUTER = 1 << 31,
->   };
-
->   #if BITS_PER_LONG > 32
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 5cccf4c0e691..a8e1cd7021fc 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -667,6 +667,7 @@ static inline int iptunnel_pull_offloads(struct  
-> sk_buff *skb)
->   			return err;
->   		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
->   					       NETIF_F_GSO_SHIFT);
-> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   	}
-
->   	skb->encapsulation = 0;
-> diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
-> index 8d7228834305..e5aae5320af9 100644
-> --- a/include/uapi/linux/bpf.h
-> +++ b/include/uapi/linux/bpf.h
-> @@ -3097,20 +3097,22 @@ union bpf_attr {
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_L4_GRE**:
->    *		  Clear GRE tunnel GSO flags (SKB_GSO_GRE and SKB_GSO_GRE_CSUM)
-> - *		  when decapsulating a GRE tunnel.
-> + *		  and SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a GRE tunnel.
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_L4_UDP**:
->    *		  Clear UDP tunnel GSO flags (SKB_GSO_UDP_TUNNEL and
-> - *		  SKB_GSO_UDP_TUNNEL_CSUM) when decapsulating a UDP tunnel.
-> + *		  SKB_GSO_UDP_TUNNEL_CSUM) and SKB_GSO_TCP_FIXEDID_OUTER when
-> + *		  decapsulating a UDP tunnel.
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP4**:
-> - *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) when decapsulating
-> - *		  a tunnel with an outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
-> + *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) and
-> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
-> + *		  outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP6**:
-> - *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) when
-> - *		  decapsulating a tunnel with an outer IPv6 header (IPv6-in-IPv6
-> - *		  or IPv4-in-IPv6).
-> + *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) and
-> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
-> + *		  outer IPv6 header (IPv6-in-IPv6 or IPv4-in-IPv6).
->    *
->    *		When using the decapsulation flags above, the skb->encapsulation
->    *		flag is automatically cleared if all tunnel-specific GSO flags
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index d6a6dd9c9547..5a7957c21d17 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -3856,6 +3856,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb,  
-> u32 off, u32 len_diff,
->   		/* Clear encapsulation flag only when no tunnel GSO flags remain */
->   		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
->   			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
-> +			shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
->   						  SKB_GSO_UDP_TUNNEL_CSUM |
->   						  SKB_GSO_GRE |
-> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-> index 484cd3b53dea..a7d6fda69f60 100644
-> --- a/net/core/lwt_bpf.c
-> +++ b/net/core/lwt_bpf.c
-> @@ -585,6 +585,8 @@ static int handle_gso_type(struct sk_buff *skb,  
-> unsigned int gso_type,
->   	struct skb_shared_info *shinfo = skb_shinfo(skb);
-
->   	gso_type |= SKB_GSO_DODGY;
-> +	/* The outer flag described the header below the new one. */
-> +	shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   	shinfo->gso_type |= gso_type;
->   	skb_decrease_gso_size(shinfo, encap_len);
->   	shinfo->gso_segs = 0;
-> diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-> index 5d03a9149b40..c4541c924aaf 100644
-> --- a/net/ipv4/af_inet.c
-> +++ b/net/ipv4/af_inet.c
-> @@ -1404,10 +1404,13 @@ struct sk_buff *inet_gso_segment(struct sk_buff  
-> *skb,
-
->   	segs = ERR_PTR(-EPROTONOSUPPORT);
-
-> -	fixedid = !!(skb_shinfo(skb)->gso_type & (SKB_GSO_TCP_FIXEDID <<  
-> encap));
-> -
-> -	if (!skb->encapsulation || encap)
-> +	if (!skb->encapsulation || encap) {
->   		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
-> +		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
-> +	} else {
-> +		fixedid = !!(skb_shinfo(skb)->gso_type &
-> +			     SKB_GSO_TCP_FIXEDID_OUTER);
-> +	}
-
->   	ops = rcu_dereference(inet_offloads[proto]);
->   	if (likely(ops && ops->callbacks.gso_segment)) {
-> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
-> index 6c2855adff28..dbf6bbf25114 100644
-> --- a/net/ipv4/ip_tunnel_core.c
-> +++ b/net/ipv4/ip_tunnel_core.c
-> @@ -193,6 +193,8 @@ int iptunnel_handle_offloads(struct sk_buff *skb,
->   		err = skb_header_unclone(skb, GFP_ATOMIC);
->   		if (unlikely(err))
->   			return err;
-> +		/* The outer flag described the header below the new one. */
-> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   		skb_shinfo(skb)->gso_type |= gso_type_mask;
->   		return 0;
->   	}
-> diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
-> index 7691be01da4d..93ea20b90550 100644
-> --- a/net/ipv4/tcp_offload.c
-> +++ b/net/ipv4/tcp_offload.c
-> @@ -463,6 +463,8 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
-> sk_buff *skb, int thoff)
->   {
->   	const u16 offset =  
-> NAPI_GRO_CB(skb)->network_offsets[skb->encapsulation];
->   	const struct iphdr *iph = (struct iphdr *)(skb->data + offset);
-> +	const u8 fixedid = NAPI_GRO_CB(skb)->ip_fixedid;
-> +	const u8 encap = skb->encapsulation;
->   	struct tcphdr *th = tcp_hdr(skb);
-
->   	if (unlikely(NAPI_GRO_CB(skb)->is_flist)) {
-> @@ -477,9 +479,10 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
-> sk_buff *skb, int thoff)
->   	th->check = ~tcp_v4_check(skb->len - thoff, iph->saddr,
->   				  iph->daddr, 0);
-
-> -	BUILD_BUG_ON(SKB_GSO_TCP_FIXEDID << 1 != SKB_GSO_TCP_FIXEDID_INNER);
-> +	/* Bit 0 of ip_fixedid is the outermost header, bit 1 the inner one. */
->   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4 |
-> -			(NAPI_GRO_CB(skb)->ip_fixedid * SKB_GSO_TCP_FIXEDID);
-> +		(((fixedid >> encap) & 1) * SKB_GSO_TCP_FIXEDID) |
-> +		((fixedid & encap) * SKB_GSO_TCP_FIXEDID_OUTER);
-
->   	tcp_gro_complete(skb);
->   	return 0;
-> diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
-> index 71feb92aeac2..f232d5b38bbf 100644
-> --- a/net/ipv6/tcpv6_offload.c
-> +++ b/net/ipv6/tcpv6_offload.c
-> @@ -96,7 +96,10 @@ static __always_inline int tcp6_gro_complete(struct  
-> sk_buff *skb, int thoff)
-
->   	th->check = ~tcp_v6_check(skb->len - thoff, &iph->saddr,
->   				  &iph->daddr, 0);
-> -	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6;
-> +	/* Only an IPv4 outer header sets bit 0 of ip_fixedid. */
-> +	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6 |
-> +		((NAPI_GRO_CB(skb)->ip_fixedid & skb->encapsulation) *
-> +		 SKB_GSO_TCP_FIXEDID_OUTER);
-
->   	tcp_gro_complete(skb);
->   	return 0;
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index f1f612cd7b43..e5bcb845e9ac 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -791,6 +791,7 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->   	secpath_reset(skb);
-
->   	if (xfrm_dev_offload_ok(skb, x)) {
-> +		bool encap = skb->encapsulation;
->   		struct sec_path *sp;
-
->   		sp = secpath_set(skb);
-> @@ -805,10 +806,25 @@ int xfrm_output(struct sock *sk, struct sk_buff  
-> *skb)
->   		xfrm_state_hold(x);
-
->   		xfrm_get_inner_ipproto(skb, x);
-> +		/*
-> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
-> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
-> +		 * one as well.
-> +		 */
-> +		if (!encap &&
-> +		    (x->props.mode == XFRM_MODE_TRANSPORT ||
-> +		     x->props.mode == XFRM_MODE_BEET) &&
-> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
-> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
->   		skb->encapsulation = 1;
-
->   		if (skb_is_gso(skb)) {
-> -			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
-> +			/*
-> +			 * inner_protocol is only valid on an encapsulated skb:
-> +			 * a tunnel that decapsulated the packet leaves it set.
-> +			 */
-> +			if (encap && skb->inner_protocol &&
-> +			    x->props.mode == XFRM_MODE_TUNNEL)
->   				return xfrm_output_gso(net, sk, skb);
-
->   			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
-
-Please respond to the sashiko finding:
-
-[Severity: Medium]
-When !encap and a stale skb->inner_protocol remains from an earlier tunnel
-decapsulation, does skipping xfrm_output_gso() without clearing
-skb->inner_protocol cause xfrm4_tunnel_encap_add() and
-xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
-
-net/xfrm/xfrm_output.c:xfrm4_tunnel_encap_add() {
-	...
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-	}
-	...
-}
-
-For a decapsulated SKB_GSO_FRAGLIST GRO packet (where inet_gro_complete()  
-set
-skb->inner_protocol, while tcp4_gro_complete() returned early on is_flist
-without calling tcp_gro_complete() to set inner_transport_header),
-inner_transport_header is left unset when xfrm4_tunnel_encap_add() pushes  
-the
-outer IP header.  qdisc_pkt_len_segs_init() then sees a negative or invalid
-skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and  
-drops
-it with SKB_DROP_REASON_SKB_BAD_GSO.
-
-https://lore.kernel.org/all/sashiko-outbox-239682@kernel.org/#t
-
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
