@@ -1,54 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345977;
-	b=G0Eb931TdIIjTvrjwsdKO2ld9j2UmIq0IORWzelfU4CPqF3wv3QsBtjpDQHxHZ16YCpc
-	 EmtZiUmGga1ojJEq1Tx6x/VdlO6aqDu4EiycKXec94nL21W52FJViwlsaiZdcTJw6XUnH
-	 Ut673HEGsAv96xlQIYhKAhWEik4othphnErzm6zK1EJMaCiuRdx1IloKmZB3qZV7QznXN
-	 us4gtVnAExntlQALCi5qM/u4tMNqR51Mj4tWJS+IaGnHIoCZMt+4Yuq6vno0Ag6Oj54RX
-	 EGtXC8SI90yYWxmpZJ9WahzbLJgtgN6ZLgvYJKOTsw59DroHCEQc/zTtk1S/l+xg+tQ==
+	t=1796346220;
+	b=ZVMwbbn8vBkyUJEUHVqHKkJMTZrqd/LfamT/LmfoLNWPNlTD7U1l/P8uaQvNPNH5Pf1q
+	 012iy2k+PpU2C5uTcG+mAsjuzg2q8JBiGh/cbad3K8e/z2gCWMV/9wUDmMpTCKfhITZS4
+	 j58NSYX2fv16TrzJbgOTr64y+Gp1aefXbc/WKiOuMVVu4SD7rOYmoe9rUdKC+8QGGxYmF
+	 mv8nseMyLJl8zF01G/au5EROgcyiBDbo1yVXuckwVDGR/St+z5dEEafKV+0o7MaqMjvGq
+	 TRCmHZHdg8CQ6wIJzIWZmlleEuTv19VVLNVkBXC5lto8C6GIEzLZoPYNVaRqLnJeYTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345977;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y2UWU2vqOwVGExYfy6VRIK7YY80iQP9PozNbQSiq6c4=;
-	b=mgZaXLmeDraL7rrtc7gG1g2Hi/+opTZEtiSoJQODUZ9fhPonUwgaRf88Z20FBo9Ho0M6
-	 E/JJseOhUFjksPWZ9lJgjfIsKH78fl981nm2ghax2nqTDvKMVqSZKxoSwayESAo7NevYa
-	 K4ymEp6hkDNt8wXeQnLBK6c9iHlwr6RJVTbeephw6JHbyuTlGXbQ6L34VySgyz0Cd9gCg
-	 Oc3ww42GDNyIMxZUJ2XL3lUbZUDuVzqHf3izKIAvroEbTrztTJTTnT/d8uHXxARog2W0W
-	 3E6EIaKoclsPpvfftGBYssQMAce5gDEFDhnuHWGbOskfxg9cObIp8Hilbw/j6Y20BLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=Bl66oT9BrgaWwOfzu8XsIytj1kZnUNsWK4U6vcyApOY=;
+	b=EWj4f5jhafsezWVMhIh1J2DF9qAYWnf80Go/WrxKI8832INnlU8uiPmknIzrBgp+2qCC
+	 n7P/lV9bT//MWlc1x0LIryZnUELJBcNVOVr8sNRuZBd58+4A8x0pwt5k47/LJg/ZVTREi
+	 draqgYr4wM4FDeTQqePvPkNib6wNTFCHQ9RGt4CdKzGPdZMOSpzZrViSBbsC89jQ9cpIN
+	 jbqBm5O5ENwqD27Uuldn9HlhHhSJG5wr3Y2tzsjKVBLUpq+coZ233dSrh30iTVUvbNfVT
+	 OdF1gIwmudMIgX3PN9XxODp6aO2v5vZyRRNl9hRX2he3SF1vvWwCTC06zWmWzTUrLVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="A5/MtFCK";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xMwVW6e7;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A05606A335;
-	Fri,  4 Dec 2026 00:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A05606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8640606A339
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 01:03:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8640606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A5/MtFCK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=y2UWU2vqOwVGExYfy6VRIK7YY80iQP9PozNbQSiq6c4=; b=A5/MtFCKny5JQ+QOtkcbXsWOEJ
-	1oQX+g6aa0IOxH4LvZqkSbYjk4HFUchK3Lu4P6e5KMyI/dZXCsx6y6k9quqtAoXvnir+o5cf7YJs1
-	JPU7/EjG9jopWVUwdEvwHULXkD0R4rPGNchRNK+xxtab3leiBSgmXdQ1lSkTd4EiT/hW0GnKpaRtb
-	hSVg1NM1xFfOOi++z7Af1pekQreMf2QvLMD66HORXoC1A+VBcRbewB2TYdJlBYdW7W5PHEIyC+cRt
-	aBqXX7bo7lORXb7OMy04MVbqGZVd28hXlhjkOMj8Tn+/1MVqn09OdFrtpM9kPl7IHXeanfVrvwRLz
-	ZIDxlnxg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZHeB-0000000GI3G-11wq;
-	Fri, 04 Dec 2026 00:59:35 +0000
-Message-ID: <e1067f41-ce75-4a33-94c8-018e8510ff76@infradead.org>
-Date: Thu, 3 Dec 2026 16:59:34 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xMwVW6e7
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0918f9e6cso1920365ad.1
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 17:03:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796346219; x=1796951019; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Bl66oT9BrgaWwOfzu8XsIytj1kZnUNsWK4U6vcyApOY=;
+        b=xMwVW6e76spp7pKcfRPU6wtLxCeBgIaVHcfaIZGOv/j6qOLtNbHPgrrZ2ve9QqPpHz
+         lklvWG3KX+VuNjDE2bTzK/aqwClRoLoFeUSI4dmqFPzl/ySrCthY/TwArpPge88lMigz
+         Oyqnz1ParjUVLMglmC7+70JamrnlHHCJ6CInrg3qfKeoBXcUqdhCTqF2IfUNbyP6IbH1
+         k4t5xUNiNJ+dGjVxFKlgFIfNB1BuRjp0n6vla1BOe6hksFh8JMi22KGuiNQq4PKID47f
+         eMC35baerYMk4pkT+hKNNTc0jhmwCpZVWDMY8y9ZUpbgsgKWduK9gwSsYDEhQNrT/2fl
+         kNLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796346219; x=1796951019;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bl66oT9BrgaWwOfzu8XsIytj1kZnUNsWK4U6vcyApOY=;
+        b=2k0RgS63eNY6lXJvQz+z2sfOBksBlXELNvKGpKuZ6Ou6JUaKmitBxFrAxpP9qqIkLz
+         8VbmxV9Kwz6Epk+7FrO6snqg+QA9p4k1JtDIyhT4si8wEQQrnayd97IETM1fXeMd4IBm
+         DJWkEb47CSxkOMnlI4HgmfSyESbtN+B4Jj+Da+GVa3D/4rJFZUCoSV6teSEPAlWVmlU5
+         Wc6T/m5s9rcd7Fl/liq+Tnucn0W/hW/CEw6VoLLFxb02ybf5pWGExstMHnpAPKBTO5xO
+         HpCPvY0Vt7LWgl47sK2RXIYx8TCmSDSUCDo4fBWAyK6LkIlklFeeuUM0ZwkL4j3Gg2sC
+         pqSg==
+X-Forwarded-Encrypted: i=1; AL+hErGeuMqC59uhC3WxVCCyMsHxV8IV/zwNOhcMsAl6pviktoFcMzh1qrcMykELRJ16dIlpTItDiJHzPOc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mspPgMVAP16vxtyRXapjx3e86V0W+wdTq1l5X3NlbuXWaDdc0
+	Lwrrj3tG46+Gl3xKR8zYpYMEeK3xO9ulkQD6RNKgt4Dl2A88FcoKs9v4
+X-Gm-Gg: AZFdTZeX1ngIQ86Za8LeXnuCJ1s/Nckc9kJigytsWIG/LmtfLU31FA1njiAA87st/EK
+	9PeJQL35esHbzaIWz3WDV+wrTVoQzN44Zmu63hDINsnNtzvPyJZMkhtx//iA789QePwVxBwvjcO
+	A1yOMDKw0J1OUncQacplJqBaWetDhjtbblcgIv/5tRR6JmAPGCU/uI5jnCyLTZFfiSTjEHuQgRD
+	NOpqbtLF32mVBe0uR01SrWiKonrRck8R+jgSzdA+OntjHhP8pFwnXfs+ApMv7fn7dYwtSnh9du4
+	Gt15qD3X44zd8GrAeijGbGq7038f5ZWQVPIso7ybb+d805QABqGe8OPrBwUm5wL1Wz/wfL+MkEB
+	HkqIzw03eSd/DDBEn0T045IPvwSVgsHD9w2avZEX6yYImP0p4bz1e5HKikIxpXicGRTK1y52hHa
+	H3kypPBemVGJ3xIwRJnYJe91eIEnzkzhmIrrabyhDmsxiuoUOSmOtPUMpSegIL43B7ZSQ+JZt10
+	lKcpF9upPI2MzDcKPUB6DKYrLKUo79DJneYH6g17wfVZSSJ12yguXVv2aoj0JJ7o6AbehEaDzyg
+	xP36zH3MokKszHebgg0+lnMO2rG5qzvUsqT2nPk3fFyF6XaXN4LVK+5pE+q0LllhPvpq1chB+iR
+	2H/8BNZKFY43m2Xp/CS99rAKxdZi5XFq/mM3krukLyev9pw==
+X-Received: by 2002:a17:902:e80d:b0:2e9:7dda:bfc7 with SMTP id d9443c01a7336-2f1ba1a632amr2914535ad.66.1796346219101;
+        Thu, 03 Dec 2026 17:03:39 -0800 (PST)
+Received: from localhost.localdomain ([183.96.175.225])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784d7b8sm2211305ad.10.2026.12.03.17.03.35
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 17:03:38 -0800 (PST)
+From: Joonho Lee <mynameisjune111@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: linux-sound@vger.kernel.org,
+	anton.yakovlev@opensynergy.com,
+	mvaralar@redhat.com,
+	tiwai@suse.com,
+	perex@perex.cz,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
+Date: Fri,  4 Dec 2026 10:03:32 +0900
+Message-ID: <179634617856.15491.368694265706846481@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <871p7zyjfb.wl-tiwai@suse.de>
+References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com> <20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com> <871p7zyjfb.wl-tiwai@suse.de>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,132 +110,19 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] docs: python: abi_parser: Detect a symbol repeated
- on one file
-To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125221758.2535044-1-takano32@gmail.com>
- <20261125221758.2535044-4-takano32@gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261125221758.2535044-4-takano32@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Takashi,
 
+I tested virtio-snd without "prepare_complete" on QEMU. At first guess I
+thought it needs a direct callback at that time, but I think that not
+introducing the callback from your introduction is much more beneficial.
 
-On 11/25/26 2:17 PM, TAKANO Mitsuhiro wrote:
-> check_issues() warns when a symbol shows up on more than one file, but
-> it never looks at a symbol that two entries on the same file claim:
-> "if len(files) == 1: continue" skips that case.
-> 
-> The parser stores every entry under a key of its own, so a repeated
-> symbol on one file is visible as two entries with the same file.
-> Compare at that level and warn, and keep the cross-file case
-> informational, because two drivers may expose an attribute with the
-> same name for different devices, as sysfs-driver-hid-lenovo-go and
-> sysfs-driver-hid-lenovo-go-s do.
-> 
-> Verification: get_abi.py --dir Documentation/ABI validate used to
-> print four warnings for the cross-file case and nothing for the
-> repeated one.  It now prints four informational messages for the
-> former and two warnings for the latter, at sysfs-driver-mlxreg-io
-> lines 348 and 744 and at sysfs-driver-hid-lenovo-go lines 389 and
-> 566.
-> 
-> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+But in some cases, if both streams were already PREPARED when B's
+re-prepare failed, userspace could still call START on the group. A
+started on the device, B rejected START, and ALSA stopped A and returned
+-EPIPE. Is this rollback implementation policy is acceptable? Love to
+hear your thoughts.
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Thanks.
-
-> ---
-> Changes in v2:
-> - The documents are fixed before the checker is added, so the tree
->   does not gain warnings in the middle of the series.
-> - The internal MCU protocol_version entry points at the top-level
->   attribute; v1 gave it the prefix of the removable controller's
->   group, which made it name the same file as that entry.
-> - The checker keeps its warning for an entry without a file, counts
->   lines rather than occurrences, and drops an unused loop key.
-> 
->  tools/lib/python/abi/abi_parser.py | 48 ++++++++++++++++++++----------
->  1 file changed, 32 insertions(+), 16 deletions(-)
-> 
-> diff --git a/tools/lib/python/abi/abi_parser.py b/tools/lib/python/abi/abi_parser.py
-> index d7bb20ef3acc..8b51659fb6ca 100644
-> --- a/tools/lib/python/abi/abi_parser.py
-> +++ b/tools/lib/python/abi/abi_parser.py
-> @@ -554,28 +554,44 @@ class AbiParser:
->      def check_issues(self):
->          """Warn about duplicated ABI entries."""
->  
-> -        for what, v in self.what_symbols.items():
-> -            files = v.get("file")
-> -            if not files:
-> +        # Two entries on the same file that claim the same symbol are a
-> +        # copy-and-paste mistake.  The parser gives every entry a key of its
-> +        # own, so such a pair shows up as two entries here.
-> +        per_file = {}
-> +        for v in self.data.values():
-> +            if v.get("type") == "File":
-> +                continue
-> +
-> +            file_ref = v.get("file")
-> +            if not file_ref:
->                  # Should never happen if the parser works properly
-> -                self.log.warning("%s doesn't have a file associated", what)
-> +                self.log.warning("%s doesn't have a file associated",
-> +                                 v.get("what"))
->                  continue
->  
-> -            if len(files) == 1:
-> +            fname = file_ref[0][0]
-> +            for what in v.get("what", []):
-> +                per_file.setdefault((fname, what), set()).add(v.get("line_no"))
-> +
-> +        for (fname, what), lines in sorted(per_file.items()):
-> +            if len(lines) < 2:
->                  continue
->  
-> -            f = []
-> -            for fname, lines in sorted(files.items()):
-> -                if not lines:
-> -                    f.append(f"{fname}")
-> -                elif len(lines) == 1:
-> -                    f.append(f"{fname}:{lines[0]}")
-> -                else:
-> -                    m = fname + "lines "
-> -                    m += ", ".join(str(x) for x in lines)
-> -                    f.append(m)
-> +            self.log.warning("%s is defined %d times at %s: lines %s",
-> +                             what, len(lines), fname,
-> +                             ", ".join(str(x) for x in sorted(lines)))
-> +
-> +        # The same symbol on more than one file is normal: two drivers may
-> +        # expose an attribute with the same name for different devices, as
-> +        # sysfs-driver-hid-lenovo-go and sysfs-driver-hid-lenovo-go-s do.
-> +        # Report it, but do not call it a problem.
-> +        for what, v in self.what_symbols.items():
-> +            files = v.get("file")
-> +            if not files or len(files) < 2:
-> +                continue
->  
-> -            self.log.warning("%s is defined %d times: %s", what, len(f), "; ".join(f))
-> +            self.log.info("%s is documented on %d files: %s", what,
-> +                          len(files), "; ".join(sorted(files)))
->  
->      def search_symbols(self, expr):
->          """ Searches for ABI symbols."""
-
--- 
-~Randy
-
+Thanks,
+Joonho
