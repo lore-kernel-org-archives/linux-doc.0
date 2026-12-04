@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382649;
-	b=yBmm9TR2ApJZtpBYIInAtePGd0dui+McGwd30KRXXgnH0mRHRTpOgFdGwBtEw1X3fnXj
-	 Tim+KOxq0g7SqZGMEllHMs8CaaIWDpJYh5i7UTSNETpLcdgbCuFRIc78Hwgx6wmr2efI9
-	 GyzlZr9h6BZBatx/9uYganG2eQHHlsgXFs0s4hy1SuqS60+xRhb5ltE7AiVDk2t/hMybJ
-	 o7e1rfFvUuL9pTMNLLcIhb27VKV3/UdvKRzDqCeGSk8Ue9I6EfVFjxDYuT2eDxP+xgfLn
-	 Nl2IgQ0pg56PD0+Z+mUUdAlpggF14lRG7i1mYc8AWW7CZrIpJvBIXBGLy/JVVlaaTHQ==
+	t=1796382765;
+	b=19B1IAQh+g+ZBBn28fptOE+Y3l2m8PG8bVGRcmaqr5qUVlGMUI+7I+Wy34dYMKAkwHBe
+	 H/rl9wJ83u0SzgW3EUOP7Y8YRWdpDimGuVp/vide34vKGyT7U5ZHpW/nb1Iqu5gPFAlpl
+	 QMDdyU0gJ43XIlzXlRVagb/r0fUdQpWanFJ5J8guR6MfSNdAjim3dfw7dPAt2pmazK2TW
+	 kDOX+zN54lih9fAiaDnwt3eX+wLCXlV/6wnpm6ZRmqo+7DVNpMXvbrmnAY+5lIQrWCZpt
+	 IOBSnTIJCnVZUIkLBNhijN3LqccTWA3JwVcQjU+oX3MTOZgiQRS9K8s/X2zlCYekmqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382765;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-	b=jhHAz7bX8RTib5gYPXe/+94bfFaR0RDuNaO9cEv4pLO5QqDCyPDFZ3GS0e35I2zDtpF2
-	 LMWBBJ16VBqoekM1c/jSbS3rwIh9LSGx/cJrW2xcgGXWHWyXxZvvKx+Fv+HCsWqfXYBzP
-	 rul1/8V13NwAfgz4AZbQxs1E/E5rXeFjeeCyYVicZRjML/hVSVP8jIwoktkUxiqO+oMRw
-	 mSd757JiGLDgFLxNVQx6YgOT3qvoLtr3kDTjNLdfWYalGmgH5EC/d9J2ydzHLeczFqzwB
-	 Fg+4Bs/VNU93pdB/zgr31kebv5pJtEEVNAaS5fpSPm+saNUFATWAthk9zFEoJrhV7HQ==
+	bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+	b=DrK6LvQbMyZ9hGZVPjvbgJ/ntk7ankat/uqtffPoUK7VIEwysJOrcYluycjxNkvNhiJB
+	 L/vRBUdz57WUS0QUJdS8TB4mPlOywkaLX/GI5Q9JV9sCQBchwtIdk/5eSH1kD+gqIgeFC
+	 XZNTceeluaMHCtgOHZZl3iSfT8c4eFXfLlJT4uPij7JP2Q9QA6KOYVEaEb2M8VTHT8NG3
+	 RkQAwRmethQk/A0yQqO/7vGWJeH96ZPJRvTt1HIFA81bPrfgejaTiUcQ2iMQFY6EuAhHX
+	 CTrhCEZnqQ0mz1f6p1zD/UDCsADt6YFvfQt8yVsOO68ZJjRxafKvETAagL53BkPJ5CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AonxsZKk;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMqxcEl5;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6D7606A32D
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:10:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF6D7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7043606A32C
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7043606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AonxsZKk
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so3697385e9.2
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:10:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMqxcEl5
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so742678f8f.0
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:12:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796382647; x=1796987447; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796382763; x=1796987563; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-        b=AonxsZKkG25vJVq/EaD/PbxaCkaNqfIpxuvX3luDcCf1S7O55PmnA/CrdQ6ZwSUwWE
-         Beg9etRtE2BofNtLMJForjb4XWUG507puSocuJTOqD2KXre22Yx3tmKuGVrMQSnuL+Rg
-         rildyApkXiq5AgzcMPZRcWyS0l5dJmVyt0lfwlD3eacm67+yEPhcVoD38EQjNsGf6zcw
-         48LqT6hkpTxrpmndTZjYBLFtIdW6p8x3WnM63GuNNtjFdxG44uLdI266jCqEGLCObw06
-         tZAOqVhH6/rnBvnNKI6cv3THHETX5LpJd3hE0JXPLJO1EciwXtkOIfxAmXdUMe7Ojp13
-         EoyQ==
+        bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+        b=iMqxcEl5DKTkv9zpT2ZKu+9vvpUu1iLHTqC+KJXv8zh3khV992EeyMiyMWEoaGXDgy
+         +1Bhwl8UXuHUmajwbDDcbLdoJP/irdMmIb7zqCQRosZsjsg0U8D6RhG5T04KnTZPKjaz
+         tTbC6IRHnZi101EYnNkMteflmV6KetJmLr7QcX9koJpiOVeevFd1kKX4UBdPdKyk8tpa
+         9wybLIm8Iwc5BqCU+lZ96jupk1XaeRykvwR/K9ZmIWqKLpHE33ij2owLUf71rPyEyRqx
+         DNQjt5utWa2+fqnPtkSJynLEKBqfSfEZkGPNWOIKiksCOoXNsatWWDOAqPvzqvhoe1Ol
+         EDhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796382647; x=1796987447;
+        d=1e100.net; s=20260707; t=1796382763; x=1796987563;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-        b=SqDsssYvuikRPnPJhC1+/aV5fLahGNhUwkZH9AoHXWNkv6ls6SlScVqxIW+G9MfOD4
-         MLmjRuDFIFPliOEzx2qMHfLHC4ul5bUl/5f4IWohEEtKVQZ9AfGBBpCKhjGUgXJd/crY
-         PihIJHK/7IvSLnGbGVopfPgjtNDWYvsQDuQiK7Gk4ZLGONUWphw/vcHoCa20/8n6qGRA
-         VZqJNlUWVP7X7I3Shw6uWvjqAPYBx0Lc1IeFJV9SaiCEupHjI7RxI3+TOKqNLM1Z2SmN
-         EubW+uEGwxA/jM59mE2DwzJEqa0oPXjaO22bDFS8HgC3AzzTNGpUpvPf9CrZq02FaeSU
-         U5CQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5hDRoNrDItWybQ5sPagaYxkh3WfmiYyCnSL7e65eiVtV6ZjdjRQC8oMJNuIwzF34q65vmeoAKzd0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KmV3dRLMaN4bIjaF4gyxECKr3Htl1mbbS0w3Zu4OEBl+BKKHt
-	ShNVg9cW5Nyt+XtHOumspR5TTw/AQ9SPC5UqJZz8nTEdtrFI7ekl/nLr
-X-Gm-Gg: AZFdTZfb6kr1a+lobNHebcdD/zDiw+xygQsxHOI+H00KWxjtWUTnuiU5OZE1r/ERhSW
-	RceUMnvC7h4jwBCyfDWHVfCjWMnUXhEn251+zurdPCvJbqNPKpUWd7rkBhDfA25VZdm0tmMENdm
-	Hcsm4QCwAtGo/t0X+k/aW9rpO7ay+V46IFBx28bm0XxlxTtDDtAmLdClzAe7qDRTEXLs9ur+gem
-	wfpyoCLbkd6X1bglHwGR6f0H8/vY7C8qvp1gB4wL+mCxieBRNnTFZS6lJTp0zUiB2rBKgjAzh96
-	Lgy+beJonnea8EwvJ16hdjSo/UNGRqbXxBVMcc9ef3RiSnA7IPKxfJyVLZiBPMSDUZObO4atq6w
-	dlIs6ygT6XgZHiOe5upFdoD+eZNJGc42SNEdu3pa2C/NgHFx7dSiiJ9o9HnVKku2Zh7A+XwUvCO
-	34y16nR+HufY3ZuuLgKESJp9Lcw2jUddT9MTkUjzgxqYfZL97OQYL+G3tc6mayTkUkYVqU5nfUF
-	/93daKTqnyxBeB1FFQHXhDvXPZvStH/+76VzHrhhhaVE9DuQxayCcIke82kN3PqzQKvMtCv934B
-	RSmKBZHmZmtIj454f2KUzcd3nhYp8j51gKtly1+kyenac4hWFRT8Ygo=
-X-Received: by 2002:a05:600c:c8c:b0:4ba:761:c0c5 with SMTP id 5b1f17b1804b1-4bbeb8bd834mr30904045e9.5.1796382646855;
-        Fri, 04 Dec 2026 03:10:46 -0800 (PST)
+        bh=GqlC2N9dm1LycpIvzACICLBqGur0RarwP6EZ5tx6mW8=;
+        b=QjPFL1fla+HxCUJvmNLJv2f1+CF5VA0Nojp8oou90wKn8ZU4+yap4OFhw0ss3G+wJv
+         Ep/yLvH7YQPojwoRQTXBp5D76TXnZfhlsR1f93EdVZT5Zzdyo6zJpzHXcdtNlqcaWHIb
+         iDE4U5HCpkBTdHHwtR/Y4UXHxM7WqmuLoyA4eauVbsMinisujekBLaPiRbJY/DBVyXxj
+         o5C6VJAXCWwg6cbI21BxP+1nC2bo29f3u+uoO5fBfT6xhFJ2B0xie5mVfUIPWOZpIhhF
+         ZWyiVeNaQ0WEzyFWgpz/gm9ktV1iFNKwkL8j4E5YNBc+KjvodiX8OYrx42+7rOUb3eV8
+         EYlg==
+X-Forwarded-Encrypted: i=1; AL+hErEP0I6mDwibEp0sASKPJ6q4l49aKJ9GTlI0sKbTSwAj+oMPcRoM8jM2aqc5y2YqYE3vQdtkl7CIXfo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9O1n1tY6Wm4/ouwx7Ct/Ywo0SmLJu3eTf4BZr6bjse5V0TqSX+
+	cunWLna/XgEnKnDRBqKuZdJ6nfgE6M1fg0sfp5dL98zulz0DiRJpvEbz
+X-Gm-Gg: AZFdTZen9Qr1t0eNTjXujiVm8R9JOawzKlypbKWqndEr+xuRKUqGA9irJNlpHrNmU+O
+	GVQx6jIej10CGSTCD51aZm+tTHG3Gjch+IGQf6maR2586lMX+iTR+iYGqOqAsQgMb8oYDpJ8RFp
+	wN8iAjZJWUCmBhbEfIX5xVFgdutPrMtZESxVMsI1/w4Eq+CLLywMye4KpmkhjByyFPK6nt8sLd6
+	GF/nmZMazceIhFkzZGf8Y5hD+wF7MPvD6+8blyLHfZ/k9GxUXc0MQW/oUi5JrZjTOWOvUDxc1QY
+	P2KTS9LruCeGi28grOCmVvuIBJb6yoD/3P8nDT2+wfB32V7i9PAqLGjCPYvaLp21FCINbEaQrbn
+	7cgWNv8qAaJBTcb2S6YPbp+kC/Mf6Di1B+4mDYJXHS/+mJfychZnUNEYKTiShsGIvXKg4Xn0zT+
+	9U6NjyLz0d7Z2B+XKD11cYK7t+bqKUaXIm0TmMIh0KQ7Y5luPLTW2Jyp61YFJz79I5e355ngp2b
+	2C5jDx1eEVrgzuu7J1VeFDnpe3gXx4L3/S79EcOW8sIqbpnhE5JFaFXwCaGepTHOfV0j2JZVi77
+	mM7IJ7FBIOv1iJUsiAwVcv6T3dQJwlvjn+FIHFMgWUIoZYvq11bU3Vk=
+X-Received: by 2002:a5d:5d10:0:b0:48e:412:3813 with SMTP id ffacd0b85a97d-4d1e8db7b53mr3779180f8f.20.1796382763108;
+        Fri, 04 Dec 2026 03:12:43 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890bcsm140246705e9.7.2026.12.04.03.10.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm4669703f8f.23.2026.12.04.03.12.39
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:10:46 -0800 (PST)
-Message-ID: <e4096b26-b8f5-4ebc-a55b-826426cca1ac@gmail.com>
-Date: Fri, 4 Dec 2026 12:10:43 +0100
+        Fri, 04 Dec 2026 03:12:42 -0800 (PST)
+Message-ID: <d9c2a49e-e489-4fc9-8f8a-4b0f90dff98e@gmail.com>
+Date: Fri, 4 Dec 2026 12:12:39 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,8 +93,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
+Subject: Re: [PATCH v2 19/35] hugetlbfs: recheck the vma range after the lock
+ wait
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -131,37 +131,67 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-19-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
-> vma_offset_end() to translate the end of the range in the file to an
-> address in the VMA, limited to the end of the VMA.
+> From: Chris Mason <mason@kernel.org>
 > 
-> However, the end of the range can lie far beyond the end of the VMA, and
-> on 32-bit, calculating the address can overflow before we limit it.
+> A hole punch or a truncation of a hugetlb file that races with a split
+> of a shared vma can lead to a use-after-free read of a page table, and
+> to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
+> in KVM.
 > 
-> Consequently, we might unmap only part of the VMA, or nothing at all. For
-> example, when punching a hole covering the first 4.5 GiB of a file that
-> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
-> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
-> anonymous folios in private mappings, and for example poison markers,
-> stay in the hole.
+> hugetlb_unmap_file_folio() computes the address of the folio in a vma
+> and walks the page tables to unmap the folio. As free_pgtables() unlinks
+> a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
+> does not protect page tables outside of the vma, so walking them can
+> result in a use-after-free read.
 > 
-> Let's fix it by checking whether the range ends beyond the VMA before
-> calculating the address, which also simplifies the code.
+> The rmap tree walk guarantees that a found vma spans our folio. However,
+> when we have to fall back to locking the vma lock first and drop the
+> i_mmap_rwsem, we don't check whether that is still the case after we
+> acquired the vma lock and the i_mmap_rwsem. The following is then
+> possible:
 > 
-> This has low urgency, as it requires 32-bit and punching a hole that
-> extends 4 GiB or more past the start of a mapping. No need to CC stable.
+>     hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
+>     ==========================          =============================
+>     hugetlb_vma_trylock_write() fails
+>     i_mmap_unlock_write()
+>     down_write(&vma_lock->rw_sema)
+>                                         vma_prepare()
+>                                           i_mmap_lock_write()
+>                                         vma->vm_end = addr
+>                                         vma_complete()
+>                                           i_mmap_unlock_write()
+>     i_mmap_lock_write()
+>     vma_lock->vma is not NULL
+>     vma_offset_start() >= vma->vm_end
+>     vma_offset_end() == vma->vm_end
+>     hugetlb_vma_maps_pfn(vma, v_start)
+>     unmap_hugepage_range(vma, v_start, v_end)
 > 
-> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
+> Similarly, a split with new_below == 1, where the vma keeps the upper
+> part and vm_start and vm_pgoff move up, or shrinking the vma with
+> mremap() can leave the vma not covering our folio.
+> 
+> Let's fix it by checking whether the possibly split vma still spans our
+> folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
+> previously missed.
+> 
+> This has medium urgency, as this is triggerable by unprivileged users.
+> 
+> Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM:
