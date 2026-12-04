@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410503;
-	b=WHAZF2t3fctYcr0yYz40Kqbu9itqmWqQHXPOtpEuLNJa5smu07ZuNnWhSt9mOOFDus9a
-	 vFugqi+gmIhDV7At82WEOPi+VRJx0ujQdQsQqYF5lEvUgduN9i5Umy52XOfoBSHN2PsAb
-	 6wQjv/WHSFtipk0YptsNiC8nD4QNlWePyK6gYOvyZL8BomZWhsS7+SxxO/n8EVriWANaa
-	 BZ6iuRvYeu+BG45P1mq3NQ2/7Vg2QBxTHxZW30PAq5T1ATPs0IO20j+Yw+md4ELHWqUIf
-	 lrK+hBN4EK8hHpLEvEmvR/I+zXkOgc4oa7KXNoxMI0qaA6Z8Su1bXHKZPSmBP8HgKOA==
+	t=1796411222;
+	b=UKog7Rz8UDn6Uw1bSsw+VlwVOZyt/x5cVelUm/s+SxDR7qQAma9ndNrBXfmogzHwBZfS
+	 4TzDNmFPzLgZqIEorDbalxbcJKyCGHPxCX0pZJlCC66zRIQey6YPQphsIuiwEU7xk0RIN
+	 FcgjaScXx4wkHT6BBXjq+Y97WRUuiEf5jf45MuVn9N9/73Hpd9+uBjOH50gNWzeHUNEEC
+	 LAfzrxa1e0zkD1JYoqZ6e4kPEmI7C7YfS5W0HB0xKKSk1/c/4GRCFkGp4yJHT5MCz9XQf
+	 xew2M17XlsFCK9I/QTeYitCGKsIHM+mCxOS4WLbj6FOpq7uWtSzw6Bds4O8uZqdNWuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410503;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FGHxAhADxg4gIr4+3goUwyLw8zq6LJb9iiFNYeWJkI8=;
-	b=2AsXtZoiQRgecTAZIz4h0VRwy0+WmyOa1UBVUMAIBBqX9Xm09RsRD1Uw/Rtz52I3fPQ2
-	 bhnSFwIzmR/U3dAnVAGcanRr0vkKDJHRiSbRiArIf4XunZAm/PnGJZmR5CYKvJbGCUdGv
-	 wM1IOIKkgDP4zAdjVV5fnCSEQMayaoKOjk0KPte/AWSKTDNKSIeOZeVLoWyRQmiwTdHJS
-	 P4zLz5NAMpQAqsRBxxzlSUk0rLDvv7twfLCBea6wyL2VDbjN7IuKwdkrHsiO85aEFz9RM
-	 J8GhDIToLZyFoa312oO41C61sOVA5D4uBw1uJPDGjui/4JaHgTLhG44mRjaJaHxpzZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411222;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
+	b=KeGWfIf8E44dMPMjn+a57MWMd+EDu+lvnSpz3no0pmGK/QnaeQSgJnclM5sOoaL3sm35
+	 tWMObkTEAqp2npSU28TSimW42+X+fNqDdG0bLlum5QnfI1st1IImJfAiXd6+AU976KelB
+	 SUhKSJCznXZYVeJNrQtwR5+CCJpDelwfpK3Qo9EySzN6tWX4ZSVq2A1EdMgX4vkndK5Mx
+	 dRWSbtgEszV3ihaKVfCNhlTwlpwg7lMaLdP814G2iUm+Vj5xJmMIrDCLJeroO0RFl+7c/
+	 L92uxPvsPwhV85zhCrk2HPCRSAjkgi9JIOucpttlvLoxJTuuc+oLqiABqBNLeqkZPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVR4XNz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6888B606A338;
-	Fri,  4 Dec 2026 18:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E2E606A32D;
+	Fri,  4 Dec 2026 19:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E2E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adVR4XNz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F92C1F00936;
-	Fri,  4 Dec 2026 18:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410503;
-	bh=FGHxAhADxg4gIr4+3goUwyLw8zq6LJb9iiFNYeWJkI8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=adVR4XNzj3mMjLUN0sKesU36jNd+aUPg+g48ImypGADix2A6naVz3BsBCqGBXUVc3
-	 GnJPBsTegog+gCOTyI31xiM5/Km0LbcPh6j/gIYN025XvNykYPlcmbgLctEBv24+Hm
-	 j9L86zNBMeFp/fNw36Tiqaiw1FooNAtc+oDPn04FYcHqwTcvXoFTgdjI6ohhNK4G6o
-	 x1PhT8cJgAJBC4cknm3oLG5kDVE8qdcnYPWlmfv46YakKBIK3Szq4+ZBggCmhA0Sem
-	 9R2XeHxpsBwWRJ7BrPENUa+BWOBWQvgoC1I8BD+fAASRX2RFzZzPCJpiWDGmmCBxdn
-	 iiCSm3vDwi0bQ==
-Subject:
- Re: [PATCH net-next 3/3] dpll: zl3073x: add device reset via devlink reload
-From: netdev-bot+sashiko@kernel.org
-To: ivecera@redhat.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- min.li@microchip.com, vadim.fedorenko@linux.dev,
- arkadiusz.kubalewski@intel.com, linux-doc@vger.kernel.org
-Date: Fri, 04 Dec 2026 18:55:01 +0000
-Message-ID: <179641050190.3146.13785948564015380782@kernel.org>
-In-Reply-To: <20261203180627.215256-4-ivecera@redhat.com>
-References: <20261203180627.215256-4-ivecera@redhat.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcL-004wOn-LI; Fri, 04 Dec 2026 20:06:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
+	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
+	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
+	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
+	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
+	Yf5YIeqQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZYc9-0044Vm-TQ;
+	Fri, 04 Dec 2026 20:06:38 +0100
+Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+Date: Fri, 4 Dec 2026 20:06:36 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,178 +66,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/1/26 02:06, Bobby Eshleman wrote:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new FW_ACTIVATE path in zl3073x_devlink_reload_up() resets
-  the device CPU with zl3073x_dev_hw_reset() and then calls…
-- [Low] The patch also fixes a bug in the existing DRIVER_REINIT reload,
-  but it does this inside a feature commit and gives no Fixes: tag.
-
---
-
-dpll: zl3073x: add device reset via devlink reload
-
-This commit adds the devlink fw_activate reload action. The action resets
-the device so the firmware reboots and reloads its configuration from
-flash. The patch also moves the clock_id update into a helper that only
-driver_reinit uses, and makes reload_up() return the error from
-zl3073x_dev_start().
-
-> diff --git a/drivers/dpll/zl3073x/devlink.c b/drivers/dpll/zl3073x/devlink.c
-> index 10143ec81a116..0ff93889acd50 100644
-> --- a/drivers/dpll/zl3073x/devlink.c
-> +++ b/drivers/dpll/zl3073x/devlink.c
-
-[ ... ]
-
-> @@ -124,14 +121,51 @@ zl3073x_devlink_reload_up(struct devlink *devlink,
->  		zldev->clock_id = val.vu64;
->  	}
->  
-> -	/* Restart normal operation */
-> -	rc = zl3073x_dev_start(zldev);
-> -	if (rc)
-> -		dev_warn(zldev->dev, "Failed to re-start normal operation\n");
-> +	return rc;
-> +}
->  
-> -	*actions_performed = BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT);
-> +static int
-> +zl3073x_devlink_reload_up(struct devlink *devlink,
-> +			  enum devlink_reload_action action,
-> +			  enum devlink_reload_limit limit,
-> +			  u32 *actions_performed,
-> +			  struct netlink_ext_ack *extack)
-> +{
-> +	struct zl3073x_dev *zldev = devlink_priv(devlink);
-> +	int rc, restart_rc;
-> +
-> +	*actions_performed = 0;
-> +	switch (action) {
-
-[ ... ]
-
-> +	case DEVLINK_RELOAD_ACTION_FW_ACTIVATE:
-> +		/* Reset the device CPU to reboot the firmware and reload the
-> +		 * configuration from flash. On failure, normal operation is
-> +		 * still restarted below on a best-effort basis.
-> +		 */
-> +		rc = zl3073x_dev_hw_reset(zldev);
-> +		if (rc) {
-> +			NL_SET_ERR_MSG_MOD(extack, "Hardware reset failed");
-> +			break;
-> +		}
-> +		*actions_performed |= BIT(DEVLINK_RELOAD_ACTION_FW_ACTIVATE);
-> +		break;
-
-[Severity: Medium]
-After the reset, does anything wait for the firmware to finish loading
-its configuration from flash?
-
-After the reset, zl3073x_dev_hw_reset() only sleeps for a fixed time and
-then checks the reset flag once:
-
-drivers/dpll/zl3073x/core.c:zl3073x_dev_hw_reset() {
-    ...
-	msleep(500);
-
-	/* Read again the reset status register */
-	rc = zl3073x_read_u8(zldev, ZL_REG_RESET_STATUS, &reset_status);
-    ...
-	if (reset_status & ZL_REG_RESET_STATUS_RESET) {
-    ...
-}
-
-zl3073x_dev_start() then reads ZL_REG_INFO once. If the ready bit is
-clear, it returns success:
-
-drivers/dpll/zl3073x/core.c:zl3073x_dev_start() {
-    ...
-	if (!FIELD_GET(ZL_INFO_READY, info)) {
-		...
-		dev_info(zldev->dev,
-			 "FW not fully ready - missing or corrupted config\n");
-
-		return 0;
-	}
-    ...
-}
-
-Suppose the firmware clears ZL_REG_RESET_STATUS_RESET before it sets
-ZL_INFO_READY, or takes longer than 500ms to apply the configuration.
-Wouldn't a device that is still booting then be treated as having a
-missing configuration?
-
-In that case reload_up() returns 0 with both FW_ACTIVATE and
-DRIVER_REINIT set in actions_performed. devlink reports a successful
-reload, but the DPLLs, pins and PTP clocks stay unregistered until
-another reload is done.
-
-Before this patch, this reset-then-start sequence only ran at the end of
-a flash update. With this patch it can be triggered at any time with
-"devlink dev reload ... action fw_activate".
-
-Would a bounded poll of the reset flag and ZL_INFO_READY work better
-here than the fixed delay?
-
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
->  
-> -	return 0;
-> +	/* Restart normal operation */
-> +	restart_rc = zl3073x_dev_start(zldev);
-> +	if (restart_rc)
-> +		NL_SET_ERR_MSG_WEAK_MOD(extack,
-> +					"Failed to re-start normal operation");
-> +	else
-> +		*actions_performed |= BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT);
-> +
-> +	return rc ? : restart_rc;
-
-[Severity: Low]
-This isn't a bug, but this change also fixes existing driver_reinit
-behaviour. Should that fix be a separate patch with a Fixes: tag?
-
-Before this patch, reload_up() logged a zl3073x_dev_start() failure with
-dev_warn(). It then set DRIVER_REINIT in actions_performed and returned
-0. By that point reload_down() had already unregistered the DPLLs and
-pins.
-
-As a result, devlink_reload() cleared reload_failed and updated the
-reload stats as if the reload had worked, while the DPLLs stayed
-unregistered.
-
-That behaviour came from:
-
-ebb1031c5137 ("dpll: zl3073x: Refactor DPLL initialization")
-2df8e64e01c1 ("dpll: Add basic Microchip ZL3073x support")
-
-The new code returns the restart error and only sets the DRIVER_REINIT
-bit when the restart succeeds. Because this is mixed in with the new
-FW_ACTIVATE support and has no Fixes: tag, stable trees with the reload
-code will keep reporting success for a failed reload.
-
-The other side effect, where a clock_id lookup failure now falls through
-to the restart, doesn't seem reachable in practice.
-zl3073x_devlink_register() calls devl_param_driverinit_value_set() for
-CLOCK_ID, so devl_param_driverinit_value_get() can't fail here.
-
+>  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+>  {
+> -	return vsock_net_mode_global(vsk);
+> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
 >  }
+
+> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+>  	struct virtio_vsock *vsock;
+>  	bool seqpacket_allow;
 >  
->  void zl3073x_devlink_flash_notify(struct zl3073x_dev *zldev, const char *msg,
+> -	if (!vsock_net_mode_global(vsk))
+> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+>  		return false;
 
-[ ... ]
+I was comparing this with other transports and noticed
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203180627.215256-1-ivecera%40redhat.com
+static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
+					u32 port)
+{
+	return true;
+}
+
+static bool
+vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+{
+	return vsock_net_mode_global(vsk);
+}
+
+If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
+seqpacket is not. Just checking, was this the intention?
+
+thanks,
+Michal
