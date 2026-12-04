@@ -1,64 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377313;
-	b=Otg1r03qHikH1h4o+f/Y0vMk2xhofgCYtcwuzy9Pl/G8OWP0l+ewf84CBtui22C8kLL8
-	 jYHE85+89nRLGKQCvt2p2OlqZLe1MerjbqlTIztKjk3+8lpJRPmJbk8TbVFTjkrGvYt0L
-	 4VWtO+w9coaXH832ybG3XJ6421yr6XVZ6poZ2rlv9JYGVHocq34hh8OoRlq9TNgWynADu
-	 ++0h6ACMiPqQNfLU3zpBSDik65e5tAefd2IBe8GHzqt788ZNi8ly91MQweqoRJJ9k/7+G
-	 ZUK/cpq9c5Xs2SsWx8YcqRVGMiEDUqHheKddPaO4G50qqrMeByy27lSlBamU5iZKzbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377313;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUjZ9DE8m88n+X6nTBrvxR0MKDoEEAh/GtyPtWhCZBM=;
-	b=aFue7Qupt7lrGNzHS/BmApucMokMoKseCEGA+BiT0c1UsCxQ27uK8z+Hi8SbdAp0mxj6
-	 SnjIt392k3XdC6pDNIWsdIyM9qn4x669DqATJTA08BnLQpdTITnS/NKwxMh1sVz5z9eZ/
-	 F/J/oOS9/pIpECu6xj/cJcACBpsAsM8TjZfeygCr/wiCC5JvLB1jBoTnQh7jF6wlAaSNx
-	 6vW/IMOFb3h/yc9GnsmlqFRN0an22fBuY179fiGcPwYvrDGJ2FIA4pvxRhnszqceKlAVx
-	 sStT3KMNne983t2gVu8ugx28Q9wMFe4WQ1butIWAI2zEm+PL0eMb9mlJRjKr9lo4EyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=lail54Fg;
-	arc=none smtp.remote-ip=95.215.58.172
-Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796377704;
+	b=OKD+yp0wy96PzxS92GWKeT8hiacJQOoJUYLs+HFAuk27tbUygWt15k476PFLJhXgY+SH
+	 AU3p7IPKZYq5BTxxF45+4edmFNx9PQ7AfR1Ek3SCisiuY13WvGvXjqoVIeotFZ1jT50gA
+	 FwDoM+qp7fH3JgmP9+0RWid6mVox/FSn6bFJH6K0OL6+ToJl7NsIeeU5C/hTbWBsjsgyI
+	 Fss5LjlHrAFM+ZbjP5Inf9001MiiQXhYLeGSOzTPixgdDwCNW6vzaUHLo7JXSSQENMKxV
+	 UatlYRzSRHirj2/QQFIdclfhoYHwEQ8Gk09XzclEKDbShLgPEJz91GGQOPgn50+CejQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377704;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
+	b=PsLFPBBDREY3F2UC83l/8WHpWTwQME0xtespb7d1yDaOmhj5Z0wvH9kS8uIre+Xpc6UE
+	 yacx3dzkQgtvvqHbLAzZ1PReCSWthunEiYfF+SXYpqi8R1qL+3R/yu579ujbN169bnCxu
+	 XcumK5wj297g7vJs0wJ6uWr2jgWN0kTaAGgeBq78FiH5suxmCm0z2LEQ7Hvl3Un4f9zoj
+	 wBo0vGvYvNl704xa6AVuW0+pvhhsSpmDOr/u2UUEPSEhEqsJJIYGo+gmvVqox7W/ilyDd
+	 3GTO1MUEjxXpp504Ye+6BoxXgQOaCqsayGJdiVGMJ/jio2vCNyrWld1NjL1KhjRaxWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="somWg9p/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.66
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010066.outbound.protection.outlook.com [52.101.85.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBC8606A322
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 09:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBC8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30161606A32C
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 09:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30161606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=lail54Fg
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GUalK1uM8FxSKT+1NZ13P/kin5Otz7VR0aWz7s1GRF4=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796377309; v=1; x=1796982109;
- b=lail54FgBIwf1XnUSxQebsyi82XxI0NxwH0ThM4X8+QIpDI7Sl/X+IgEXAQMdwdfS2YqcawG
- YeOjmD92uqH00bHywx6j+6cM6Nu5RftKGgFTXaWQckpl1TEovJA7zsX7ftosNVEJh6MhI+oDfor
- vPqwf5TmMxcXhLWVE9ZBPkAC+kk5lyrJFZl+ddpgxiz2xEP/py1PkNjo6AVAyu+6OWXuQJOOSZ/
- wvMBAfvnaNgvyatXgsG3ubB1OerUIziAG3hFupGKYYH8yxQe3q0yDty7mSZ+fBPjn6MtN3yT14j
- Lsq81diufTfhiywzBhlwpW4MwWgh080STtA+shEowTLSA==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4089de405a16d5e6;
-	Fri, 04 Dec 2026 09:41:49 +0000
-X-Mizu-Trace-ID: 4089de405a16d5e6
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 17:41:44 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Weijie Yuan <kernel@wyuan.org>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] docs: submitting-patches: use git switch to create
- branches
-Message-ID: <axKK2I-E96FJr73A@wyuan.org>
-References: <ardqGdjnd7kC1B-E@wyuan.org>
- <87qzfza1v9.fsf@trenco.lwn.net>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=somWg9p/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tiKutUlvTKprO6LTWSRFqh6sw2PQ8djr+IWjMW2KxtSBiaiTicANSrH9c7fr6aSKRX8df9TMmBtHZgw3GkL/2Oy1uLk/p9F8JGeml7dhn+AFagv1Sz6bvse83qOeyOpWTehfk5fILmynz6wLUr2GIem/G1d4xCedH1snxttba149WyEc3Xw7inO7F6I7broJJZeaeVRinqiQlKYac2goR9FJ5zEsO8ZairGydBRPwnveNK4FZ6/wv4FtkpikrigLqbUU9SpQ90Ld5b2swPHndfiUwE3PFVNSXkfZWCDqS2lXE1W4yWk0/yU/FfjPGpf348Uh1U7KlXMWJN96w1Zlwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
+ b=MAwQTTJ81mSHtnzQi5GulWTTTjuzBxlZ2Fvo8YthLMkUetMGHNm9ym29zFWgILy3XPEPgLgushiN6Xqkpe716ZQZL+OuKqYzN2IQzGUXdnhxx9FPZ4AnT6pN+GBpij4ZT/l2oPXRz13/ex9Qwt+2aS+9+bUQa7rSzZhWinKlH2CKrAtzAVY9csv31lZNlaTmR8DrVAy+nUQyydhzmI+bzFSIu5ve5g4ZUn9muPXnu+cUTu+qNg9IhIJNkBEOABT9TmavGavQenHAVcSKmqKFTQQeIPzMktHthbAyXug+2giCsQ+tJjaILPpUe+dVJA1KXuJgp221ZAprfb9rptWs3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
+ b=somWg9p/p7HIlZjlfIjxM45JR8lpbeQFxNh/rqfe5WI/Sfkm1/2h7P3/f7cPOncW24cgmPlrdZHW6Hm6ArxxLzaY3u0GNFrEOBTqEfxy3UrSQ6XQ8jvJ2/F9x0BEj9UlrMkqoJzjs6KCNqSF+xFb0vg9M3q24Vhiw8enS3MYYiY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SJ1PR12MB6364.namprd12.prod.outlook.com (2603:10b6:a03:452::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 09:48:20 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:48:19 +0000
+Message-ID: <9886f457-3db8-401f-984e-108da91817b1@amd.com>
+Date: Fri, 4 Dec 2026 10:48:15 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdgpu: fix documentation about amdgpu.vm_update_mode
+ parameter
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Alex Deucher <alexander.deucher@amd.com>
+References: <20261203205559.1035916-1-cascardo@igalia.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261203205559.1035916-1-cascardo@igalia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0056.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:111::24) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,34 +99,108 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87qzfza1v9.fsf@trenco.lwn.net>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ1PR12MB6364:EE_
+X-MS-Office365-Filtering-Correlation-Id: deabf914-2092-4df6-3a61-08df51ebba57
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|11063799006|261009223027099003|3023799007|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	m0OE4iPJYZgjFz2GShz6G0G83175QWZvVlnN0L7Cww4Y7TYR+Wfr1LNMNYUm8Pj5wZAW8GGqTvyofQZLG+jvnCimZP99l2JU81By5CsZrCFBVSArmWbMxAkXsyBrJtHU2WJnOb56kzs6wm3xDITPFTje5N09/j+KaFA4Tx95aQIGDJiZH+39PPPYvOm52TBg0otfjgNSyuO7TZr/j8s6MkNueMmeovTy2ylhC8T13LrK0lbjtVM88tdX4IMrKJ0/jfYbYAAdyTpYqQMm7XTGdHqso2Po5ZNXaibfFv57Y7wZZ8JoqkPgBCCGLLjQDYnzcRM6aD2QFPAcDzwFaM0J52JKFArat8nQG+8a3cq3RwnIgHFecpWmL+9eHGN/BVqLbAOZn9SXRoPUkzctu/aB06v9a/Onhi42RzqXOWiTvIBys4ecIlKF16x9vKMWWvcB/vltzmzE5BqaqVi1Z1RAtJJgndjaCCW/Ia6DLy/QBguN4fxt3d9r+zTZ7Tr/ZHWlxOu51EjxrotDEuZuXjfSktC0Jyn+Jcte9CTprgmbjL/jRWBo38nPmuqskjJhpVxX4Lgj6kwyf1EgBBDhUy3VYQNSzV9oXcgvio3WlLwBjSpHjQXu6AJaj9r6K8EXhPAMZuTxBqfGohEIpA79q2PZZgKsHV032Xu5aAEjHzZPnD4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eXlUYzFkTzBqdllhVFRjV2t2ZEZUS3o2UklOb25mNWpGQ2cwTU9BWjcwdFd0?=
+ =?utf-8?B?cFo0OWlhMmRyOW4yL3Fxekp2QWlhNXAxQm1TTERNbzQ3eFBVakEybEcyUHRk?=
+ =?utf-8?B?S3BSZXFsZHAzcjhTMDhUZUdZVEZ4V0NOZWI3R2p6eVFmWUtseTB3RnlsdWQ5?=
+ =?utf-8?B?SEU3RkZud0RxZVFWbjBDMm1sR3hueU4wRjc4d0duNU1yUitGbllReWFTcEpE?=
+ =?utf-8?B?NHF1b0lkcTlzaC9iaUFYTmJqRGc0NkRrTGdQdlQ0d3B4RUpGRjUzby9tdVZp?=
+ =?utf-8?B?d3I5NFBvWSs0UjZyd3JGUElVYXhGVS91Q0VhUmU5T01XYkZnUjhFTlJoNzZJ?=
+ =?utf-8?B?WFZjcW9STnNSbVdHL0JqUjZhUmZ6WWdvQ3Z3cGd2MTVQRGg5ZmlTQUx5aVNL?=
+ =?utf-8?B?WmVaeTVFYVM3eHNpVUoyd3ZWQ3F2V05vK0dQdUtUdHZoVUd3TFBvYmpKN2Vp?=
+ =?utf-8?B?RmhNQUMzSzNpNEZabGQ4VFF5SENOampaaUdZL2EydU0rU042cjNQamQ0TXFK?=
+ =?utf-8?B?dzRudDZHdGxDa2F4L0hiM045c2pwMDQyc2wreXU2Uk90UXdwckFKajZ1NTRK?=
+ =?utf-8?B?dnl6eXNWYzJZL2Q2ZlVSdHRnNXBNUHZuZ3ZPSFo5aVJiVkI4TytabDJBbHNs?=
+ =?utf-8?B?MHZXSTMwYXA3SjRFbHorL1NRMkJaYjVzN3JLdEs3VVRSb2t6TzBBZW5IOW1t?=
+ =?utf-8?B?K1VjQUxFcEo0d09sTnpWWExNVFJjbk1kMWFNVTlUVjQvTXFrVWp3enJSK2dG?=
+ =?utf-8?B?djRscTlialgzMkxYU2xLZUpRNjNlczJIbkdEZy9zZjhpTjl1N3NhcGdTTXpY?=
+ =?utf-8?B?SkNtNUttQlJCUm5YeTROUjlZMXFCS0ZtY1JkUHhPU3QyZmU5dmxhUE9CVjMz?=
+ =?utf-8?B?ZEh6TDJxbmZhLzNlbDhsWmFDS1hUL2YrRzROdHVxYzZ4Vk1CaXBQbFpuYlZu?=
+ =?utf-8?B?M2YyMjhDUVpTQld6bk9ETlJnT3ZjQXEzdVl5aTNhazJNc082dG1ndit0cmJN?=
+ =?utf-8?B?Z0YxcXNBMTZ0VUt6T0dDWEVXODg1bDZtNE96WDlMZFJIa2VlNEhYbUExajJ5?=
+ =?utf-8?B?Y0R1UFhGUVNCa0ZrbVArRGZOSVdPSEJhc1R0eUdGZVBXbXJ5YjJON1BOVkNU?=
+ =?utf-8?B?dEFZZFk3bmJ0MEo0QUNMOGxuMy9KNXYxOGxIdXpuek1jOFZEQk94WU5WclR2?=
+ =?utf-8?B?ZlZaaC84aVFRYVErWHFUYnk3cXg5T2dNWkFDWGYrcEMwVitBeTR4dTQwU1FZ?=
+ =?utf-8?B?djdnSS9SSWV2Q3kyUG90Znc2YTJwQmN4amd0ZlJ6UEMrSGpxYzZyVEJYNGtN?=
+ =?utf-8?B?c1YxdXc3MFpDY2kycTZuL29xVThhRkw3amhqUkpVSGMycTY2aDZJVGFJR1Jx?=
+ =?utf-8?B?VzRlOHdvcGVuaFFKM2N3RzhsM2VkTTJycXlZR2NvS0FyZzZsbjFMVUR6Wis1?=
+ =?utf-8?B?MFd3MXEyMXIyUHpJWklIaGRPYWw5R0ZBTzFqQUJsN0NobVltZk9rdVFEOUhH?=
+ =?utf-8?B?d1JVaHFUVmt0U1V3a3d4ZWpqeThsNVMrSXVBK2pxMng5U092QXdIbEp5Q1NM?=
+ =?utf-8?B?czMwNFNIL1J6RHl1eTFreVZPNFJsK1lHdGJuRGpFNXF5UkhpUWlTR2UwZjgz?=
+ =?utf-8?B?SUp3UTN2MUxBWG9velE5REJ0aVpKRWtBdStBZzF5OHpZSnlEMWlHMHp6eXZY?=
+ =?utf-8?B?TUF4MTgyek9RM0FUbTAwVmVZaFFPUEkzVDFLVmFDbU51ZkZWZmxicTRyY3FP?=
+ =?utf-8?B?cTdSdU9qcnVvZzVTK2xpZGRVbzlrNCs3WThjN3NlMTRROTk3VDBRQ1ZHTk5Y?=
+ =?utf-8?B?OWVLMk1vd0FTV1ZnYU9ZQUlkY0x4Mm1HUU5tUkFYUXJKckZMZytoVGxxU2R6?=
+ =?utf-8?B?NW4zdUh2QUNiTmNFNGNzVG5QSE9zbkl6Y2pRWHRJSVVWdXc2dHp2c2FtNWF0?=
+ =?utf-8?B?SHVUU3RySVVGajZXWlZTMEVMbkE5WFQ5NDJFNmtuWmJCaStKZWhXQVB2bkJC?=
+ =?utf-8?B?SjB6VTVWdTY2cTNpMzBDS1cvd0J3VGJhUHBsTVB4OFd2WTh0azZmSG9Lam5L?=
+ =?utf-8?B?SEVmbTJQRnZOU3RXVHo5R0F6aEJwazNDdUVpeXV2d1hJZGxnd1BjS3Q4eDFL?=
+ =?utf-8?B?cGVUUHVKd1NVQUJWRk55aEFCUStySXpWS2x4OElIWTVVSnpXMlVpZm5xVEhB?=
+ =?utf-8?B?SWlaRnE2RUhYMjlUMFNEMno5QUhqSXBHVXpBalZqM2JiaXNpd2FXWXB5SGFL?=
+ =?utf-8?B?dUttVVZQaTRvT0F3aXBVZVorZHpzeDBaUWpUUzA3VDJLWFYrVmZ6VzdjU3p6?=
+ =?utf-8?B?VG9BQW4wajMxRmdUNjNKRVc3WlhXQ215OTRrNUlqbUtuQmplUnpSdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: deabf914-2092-4df6-3a61-08df51ebba57
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:48:19.7558
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CSGUDzfQfLkew3SjR32RT+JUK5fyVPht4HdufnSUold13I9fvvy3Vcvh5tGAD1an
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6364
 
-On Wed, Dec 02, 2026 at 01:01:14PM -0700, Jonathan Corbet wrote:
-> Weijie Yuan <kernel@wyuan.org> writes:
+On 12/3/26 21:55, Thadeu Lima de Souza Cascardo wrote:
+> The documentation implied that any non-zero value would make the VM use
+> the CPU for updates, which is not correct.
 > 
-> > From: Weijie Yuan <wy@wyuan.org>
-> >
-> > Git has been promoting "git switch" since git.git commit 328c6cb853d7
-> > (doc: promote "git switch"), and the command is no longer experimental
-> > as of Git 2.51.0.
-> >
-> > Suggested-by: Nguyen Duc Thinh <ducthinh100812@gmail.com>
-> > Signed-off-by: Weijie Yuan <wy@wyuan.org>
-> > ---
-> >  Documentation/process/submitting-patches.rst | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> Fixes: 23808afc61a8f ("Documentation: add a page on amdgpu debugging")
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> ---
+>  Documentation/gpu/amdgpu/debugging.rst | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/gpu/amdgpu/debugging.rst b/Documentation/gpu/amdgpu/debugging.rst
+> index ac914d524741..5e742ec38376 100644
+> --- a/Documentation/gpu/amdgpu/debugging.rst
+> +++ b/Documentation/gpu/amdgpu/debugging.rst
+> @@ -17,8 +17,15 @@ number of options module parameters:
+>  
+>  `vm_fault_stop` - If non-0, halt the GPU memory controller on a GPU page fault.
+>  
+> -`vm_update_mode` - If non-0, use the CPU to update GPU page tables rather than
+> -the GPU.
+> +`vm_update_mode` - Use the CPU to update GPU page tables rather than the GPU.
+> +Valid values are:
+> +
+> +- -1 (the default): on large BAR systems, use CPU to update GPU page tables
+> +  for Compute only, otherwise never.
+> +- 0: never use CPU to update GPU page tables.
+> +- 1: use CPU to update GPU page tables for Graphics only.
+> +- 2: use CPU to update GPU page tables for Compute only.
+> +- 3: use CPU to update GPU page tables for both Graphics and Compute.
 
-[...]
+We should probably add a warning that CPU based updates should only be used for testing and are not validated on almost all HW.
 
-> I found this languishing in my docs folder ... applied now, apologies
-> for the delay.
+AMD should probably re-consider using it for the few compute use cases were it was added for, the whole concept of the KFD is about to be deprecated.
 
-Thanks, Jon!
+Regards,
+Christian.
 
-I fully understand that how a small patch like this could get lost in
-all the list traffic. I'd nearly forgotten about it myself until you
-brought it up ;-).
+>  
+>  
+>  Decoding a GPUVM Page Fault
 
-Thanks.
