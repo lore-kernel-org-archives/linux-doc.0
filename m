@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352458;
-	b=M9T+rytWxgr7GhIYUdVuDqibmcG3B9aven1nrg0AsdgU/kvQh4iKhsg/YAbjr+glRKao
-	 +Ya4r9XJKxURLFsg13PUM1VSvVvk4ryFePCN5r1c0LwhV+BEYx9OXdFPNECx5tvFQ/yCx
-	 BDgEUdzQN9X/7WKyu4Kn/Zy193+qmhcbH2fYLKoN5jzMMbv8soIQCcYp9P/W60Pn5d2gc
-	 kJTD59W6g2gDcOIs3UEHiDXdZMIbtMhdClUrUih0ccPVf6lbuTSy/Vm5ayAljQuN2Z1ts
-	 fbZwzI6YHubifQoYQnJwanopGjEmlDkHhZVZI/f0n4D7VoQffe1zZfM0XBYg9gsVLgg==
+	t=1796353706;
+	b=4HUeIWQjdpR9Tcfse66azhopCBiYhehMCjS8Z9y4yqZ9tUVamiFK54jllOfjpCk/CM1b
+	 53dN0Y5CqVB0ee8rJ/zbL3OZaf1Qj1f6xz+PZX9iNyallNFtav2A3WZf+lOzVlJ5b79q8
+	 rHtHgt4LX+W0s8Ep+UjaZOkgI+WWidkw275v9TQbSwrvzeyzPy1LGIFkIedx62VtkGOPA
+	 q1rbfzDn8fgkYCfXJ9haRMXgvEf421lPBbEGc77BfOwTZzxujToZKRoxZJC1eEq0ccxQV
+	 lwPe219koS55PqSyqNeAJgj46xSUtBQ85T8P0bNEUqjSygZwX7gBMSPYzVt4JepLRUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352458;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hoiq9rksewXXWjpu8T17neFT7Or2WKvuu40q+r+vQ3A=;
-	b=jYuuU2Az4xD3pA1J6QuNnOiOA08OE+vpwuYgh8wZwHmGKXwrwMtaWjlCfmoiYsk/QFSH
-	 zfIXzl5s+4XWHvEWLBxZBHZQGAwvR2u4x9KpuyGS7gYb41jWZs5mT5XaEp0TRZt/cDrHb
-	 i/gLju8Ru/rh3dCPphgPHpTsfQ0+2ZvlbUFaE4z/546OguI8fORnuYxNiTVa/8jN0fgCG
-	 R44wHXwwZm76BfYc1E0fiRRLU3DKOpRHGGfjPycWIf02y5VPGSSdP71oxCpl6t51vuaPe
-	 pSCSkUHNbOSVdIqVkd+3IqYdFOBHU+dxknsvwijMkPuXaz0mA1CpvjFcKr/GW9g1wSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353706;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0OxtWweLHdqA8aCC703df1No3Yopg6TQGxeVs6f9yww=;
+	b=iTojmG04Cx7MyBGlrDsMUVBK9mW+SunS6QtrH2hSmi1hxQRsZS/AZQ7MIyNofZPW9vRX
+	 QtVfWQ99yeu+RExZWvUEawuPpiyy9xGAx5hDIHj+D1QuRpINPoMRLlc1r+t7Mk8Oxr+LY
+	 TXB9Npgseme8Kh4h75RT0Effy2UI76t7+rMxyvsRLZxYqFq9XcQ03dv1aEvrU5IQsBOpd
+	 vZcEvyRUXq4B24HVXVzOx0fF+cHUEJqaITnSfKK2o++BCtJdPyTNgziV+ZzkExWAqfHD3
+	 L7lZPvvOE7yHvP8K7HuG5Txm238BY9NOa0u1/+8ih6DUaifNiVoRHmUxWc4sTLEtjyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkFRaDVY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBcjfy31;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72493606A322
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 02:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89681606A32C
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 03:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89681606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkFRaDVY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0468D1F000CE
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 02:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352458;
-	bh=hoiq9rksewXXWjpu8T17neFT7Or2WKvuu40q+r+vQ3A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VkFRaDVYY1xAjF7TCKvOmLVr9h+ZMRI/RzfBdggM8kxxiWUy1KX4u+Kp6UYNf8Vxl
-	 p+fGOuat5IatzhIIF8vA4pZ1wQK0/U5vvzgCIv9PbS+hqkAc2MXP5W5H6UGa5Y2KTG
-	 DZ66IPNbHYrgGCxmif21F//eXT5bT3pSY/6MrWF4YBOg8uqx4+TMyd+/plIuQRN/zM
-	 Zbj+jpNeo27AN28iYsD/IiCtTH649MK/NgMzou6H3TbYi1lB0rzIrZxlbk7AqI/cy2
-	 mGA/llc8EmTHOOg6IXW/yYdK9QZx6DLohZ8apYAaX+JpJxeO35dLjASv+p/3BtphYC
-	 wRWEWuQtO7Dug==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso1783151fa.3
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 18:47:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFArkSMNm67ShwXiBVS4k7vok7MYvQXwAq45WlXhlM+bGgJOvadetlOsCdPhzB+P/Z2Ijf/ZE/Vzxg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ksuvLCOH4GGmqqcmlFns1IO6Z8+YaQFFHex6MLvfV+b3gW6fL
-	SyP2EPxVQoCZEAIM79jFAKgtLPdflGqsJ7K1wU6x25wB6BlGs9kH/wmSqnLPAbuiXU3H7TUkcmq
-	2uxFVuujpCQ5heKvmNjQQGToBdOFkgKU=
-X-Received: by 2002:a2e:9a0b:0:b0:3a3:3170:5420 with SMTP id
- 38308e7fff4ca-3b0040bd51dmr1689401fa.3.1796352456823; Thu, 03 Dec 2026
- 18:47:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBcjfy31
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04b676219so3774395ad.0
+        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 19:08:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796353706; x=1796958506; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0OxtWweLHdqA8aCC703df1No3Yopg6TQGxeVs6f9yww=;
+        b=vBcjfy31I8P85fMk6XwyV6eFi4WNMgpx1UNYrtNGcH1JZB6g4O+4DQL3IXjyZzalQQ
+         m+bQcVQfDRfBb4lPx6wlp7A8wuOAUkB+FEf00LPaJvu/OfCJP+K2SzoEcBrdR6HM1y28
+         qaXmXA7J7DFANzrRadihP6//SMuPh6E4138BqThee4uqTm3aee7RsAdYyKbUW/CtKNVX
+         7YBg/VmP+T2zpP0GebEQY+evDi1VFSik5zO7VwkXIMuSSh5qYP8e3DFDG6UDjdDTRS9o
+         B+p0tVuPyBuXmYsA/damW/YCj8UfS/5nf8+cA4hH26sk2U48eO7lU7ZNgVRgPXhNYzIq
+         TewA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796353706; x=1796958506;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0OxtWweLHdqA8aCC703df1No3Yopg6TQGxeVs6f9yww=;
+        b=KmKpDsXJ0wrYBpioy7QViN14qkFLoHj1GVNpbdkm+STEx0K8kKZz66S5pX/jiOBHSa
+         H1/YtvcKPcA/FxxqKvvWp8LQSh9JM6NTE9U33ObnV/OQlXPlBPnr57CrIb+g1ODlFhXC
+         gL3UHsxckirhL9USvpxA5KWvCc2Iq9QNRoE9Bl7aKnMzJ/Sxl/ADCWmln2KWSfSMAl6Z
+         uz9aIgoZxQa+W1vjfr7C0kLAaFxvsL9Q41wiKGO/JCjWcUR77q6gsDpazbOrvDrtqInz
+         3w6GsXeyGKUC1sRZ+6LKAit3jWEayMPdy/PRWW1HH0Efv7Ld7en7DQytIWWNKTB9G094
+         /SLw==
+X-Forwarded-Encrypted: i=1; AL+hErH5aqU2F2Xu93dTm9PF/zVkOxAXD49IOXQuwk7znkbPC0ss6HdNq43PYnxGBVNOVac8nl72N9NUz9Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/0Z1CjkUTwD/ZCoSnUc20CTMrDS3m/3Wray1zP2/VlSUin9hN
+	RIv8GxqkGF5u7mBGSVqqmZsooL6qTen98pEq8zyu5MIqbnQMSV8wjqo4GVgeGBP7oy0GkQ==
+X-Gm-Gg: AZFdTZeC8E8uPO2pIa+ADgBF8jXYNZcHsLhEwrBrYftOFqxxuyk9HRIdTg4+Yx1iI8J
+	+kiA5KQJ3VztCOTdwVJmVY3Hiwz9hjy25xNzGygweOqkX7cks2k/S+6xt9XhJKwTwtIdFxCcj0M
+	gRDD1RYGISbgcp1+J/HBtwks30al4tbaATDPYFdtcxgzYNZVg5cpFE/ZJZWQxj13L0HqIpIYLuB
+	E7uDxeWhxhPuka8gjKnGf7w3fj89tvMDkGuMdGSVx1slrRRwd17qIDOTqXUKtxtivPdMWdBxPl9
+	V4ZNP4whWkFa2RAerTnaBdWiin24F0SnRfBakIfTVww9oWiQRKK2j9f3rHFy3zUWUBQeukQbMbn
+	WlsJH2mCWBBgKwqs1xj+jGP0w2paLUcQEZ9r6KtDQK1Zayoe/2FXlNVpY8cbms9xOu9bAvm7ncr
+	IcDFbctOrUR68U+7XNQkjWFOyCjls6GK98inzn06LQHscVvpJ0V0Z/eeieQBiA7mWxvhnepsvJ9
+	i7x+LgJvWIaR8IJmIolbun7lpHlHe62PVwoBOdc1G0CZaPBBJeMFj7w1YBisJdBx3PQmZtdYp+B
+	gkLx4LzijOUxaE485aLLsJfWRaul5jZU6g==
+X-Received: by 2002:a17:90b:1d09:b0:3b5:dd3e:92a3 with SMTP id 98e67ed59e1d1-3b5e06c5da5mr536584a91.67.1796353705654;
+        Thu, 03 Dec 2026 19:08:25 -0800 (PST)
+Received: from Yanzzps-Mini.lan ([14.155.122.40])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de13b6c3sm621406a91.0.2026.12.03.19.08.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 19:08:25 -0800 (PST)
+From: Pavee Zheng <yanzzp999@gmail.com>
+To: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: Alex Shi <alexs@kernel.org>,
+	Yanteng Si <si.yanteng@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Weijie Yuan <wy@wyuan.org>,
+	Pavee Zheng <pavee.zheng@gmail.com>,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2] docs/zh_CN: sync process/cve.rst with upstream
+Date: Fri,  4 Dec 2026 11:08:15 +0800
+Message-ID: <20261204030815.48907-1-yanzzp999@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <5d0a13cc-b5a9-43b8-ae32-27a7ac1eeec6@hust.edu.cn>
+References: <20261203-patch-zh-cn-cve-sync-v2-1-365f94316775@gmail.com> <5d0a13cc-b5a9-43b8-ae32-27a7ac1eeec6@hust.edu.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,90 +103,25 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <1796267904.6B10DF80.000.4jg0FX1Yylz4cZV@fangwg01>
-In-Reply-To: <1796267904.6B10DF80.000.4jg0FX1Yylz4cZV@fangwg01>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Fri, 4 Dec 2026 03:47:25 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzy0M84crdam3nhpX=+cZLsXKM6bt7dxKO1vDRA+5_w6yQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rhy4IM4D_9VsBgVSEitEHiIrHjwW79lM171Q-bgGjquMP6j2MOHlZGkKo
-Message-ID: <CAOuZWzy0M84crdam3nhpX=+cZLsXKM6bt7dxKO1vDRA+5_w6yQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] ceph: add compression_hint mount option
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Daolong,
+On Thu, 3 Dec 2026 22:36:53 +0800, Dongliang Mu <dzm91@hust.edu.cn> wrote:
+> Nit: there is not a base commit in
+> https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git.
+>
+> Where do you obtain this commit id?
 
-> I'll send v4 shortly.
->
+(Replying from my backup address as Gmail temporarily blocked my
+replies from pavee.zheng@gmail.com with 5.7.1.)
 
-BTW, I didn't find the 2/2 patch for V4 series from my mail box. It
-seems lost for some reason.
+Thanks for the review and the Reviewed-by!
 
-Just read and get it from
-https://lore.kernel.org/ceph-devel/1796267904.6B10DF80.000.4jg0FX4g0sz30hc6=
-@fangwg01/T/#t
+Commit 799dd9365531 comes from linux-next (tag: next-20261202).
+Sorry about that -- I will base future docs/zh_CN patches directly on
+alexs/linux.git (docs-next).
 
-Tested against a BlueStore OSD with passive/aggressive compression:
-buffered, O_DIRECT, AIO and sync writes, the writepages mempool fallback,
-the snapshot writeback path, fscrypt RMW, uninline and the AIO
--EOLDSNAPC retry all carry the hint as the last op, and the OSD
-compresses (or doesn't) as expected.  fsx and fsstress pass.
+If you'd like me to rebase and resend a v3 based on alexs/linux.git
+(docs-next) with your Reviewed-by included, please let me know.
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-
-BRs
-Xiubo
-
-Daolong Zhang <dlzhangak@isoftstone.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=883=
-=E6=97=A5=E5=91=A8=E5=9B=9B 04:18=E5=86=99=E9=81=93=EF=BC=9A
->
-> This series adds support for the
-> compression_hint=3D<none|compressible|incompressible> mount option to the
-> CephFS kernel client, along with a prerequisite libceph fix to ensure
-> uninitialized op slots in multi-op OSD requests are safe to release on
-> early constructor failures.
->
-> Changes since v3:
-> - Add patch 1/2 to zero req->r_ops in ceph_osdc_alloc_request() (and
->   clear op->extent.sparse_ext after kfree() in osd_req_op_data_release())
->   so early failures in ceph_osdc_new_request() or callers cannot
->   double-free stale sparse_ext pointers or touch uninitialized op slots.
-> - Always place CEPH_OSD_OP_SETALLOCHINT after WRITE (including on the
->   initial (1, -1ULL) sentinel) so that SETALLOCHINT never creates an
->   object before WRITE evaluates its truncate fields on either classic
->   OSDs or Crimson/BlueStore OSDs. This also simplifies the CephFS write
->   paths.
->
-> Changes since v2:
-> - Preserve missing-object behavior for WRITE's truncate handling by
->   placing SETALLOCHINT after WRITE instead of creating an absent object
->   before WRITE runs.
-> - Rebase onto latest ceph-client/testing (3f90412e989c).
->
-> Changes since v1:
-> - Preserve existing compression_hint across remount when the option is
->   omitted, while allowing compression_hint=3Dnone to clear it explicitly.
-> - Rebase onto latest ceph-client/testing.
->
-> Daolong Zhang (2):
->   libceph: zero r_ops slots on request allocation
->   ceph: add compression_hint mount option
->
->  Documentation/filesystems/ceph.rst | 13 +++++++
->  fs/ceph/addr.c                     | 62 ++++++++++++++++++++++--------
->  fs/ceph/file.c                     | 30 ++++++++++++---
->  fs/ceph/super.c                    | 51 ++++++++++++++++++++++++
->  fs/ceph/super.h                    |  1 +
->  net/ceph/osd_client.c              |  4 +-
->  6 files changed, 139 insertions(+), 22 deletions(-)
->
-> --
-> 2.48.1
->
->
+Best regards,
+Pavee
