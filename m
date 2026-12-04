@@ -1,45 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796406114;
+	b=VUJWnTiCvxuIQJnZu3cQFijLLbim8q01ODo8vV8KvzXiHtyEeStGCPPnM+WMS8f6eUb0
+	 CVBXive3GmFG1PfUxmWbEy9BlcFl8fD9LvxZineQK3vWfGB3HqbLnYT0ODToaHMneGBxz
+	 ja3Z06qIInJfkoeCc0R3GivO7wtgTbG6S2Elo1bs9TIeTgiNH+qaIYXjL8vHO3KXWIw6Y
+	 2py7X3QuVKIcKe6gTP2nUH1jUzUCsmo2PgDrN0jNnfEchwPEwp8RrpPChPwi73s7rsU8h
+	 VMUKgoiXrz/0Baryymm8NdN1BN3jukyaqxb6JWqXz2zFatqTfijYGQL6+RsMKuAenGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406114;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=zzKcv7YjZoKfE2O4sWH2K/PA2xDco0yn2Zw1y7D7rwI=;
+	b=J6iKfJhYQpXjL5rW1N+eiV4/YWqNP5pcqjaChs6HSre41OS5xBsLqqnMFP9P+dOp8bJO
+	 rNcVcSt2CYS5Dmm37AXunHzQIyRJkmLwUG8F05+GxJ1wp2I8WgqEfdSQUDNwCUpCfZF2y
+	 bZLFBm80nfgDZv0u8y4p1n4e8VcEs3rKwwbYQTwB4rNs4Hrh8IuXFeI/HxxRynRpLA1uj
+	 QHjhZgeyEidIdTofpCSjv04JtA1Max421TG6o19e5PhzkIUNX3it8RHb3k4AAHT2ka2ul
+	 7yDN3Z56FIf7QO1T8vpnCLp6TrXKZQ0cCvxH+wnqUV70p81Yy/r5zDGWHNoBbnrYemQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e9nXtL/h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BAF606A322;
+	Fri,  4 Dec 2026 17:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9nXtL/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292D21F0093B;
+	Fri,  4 Dec 2026 17:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	s=k20260515; t=1796406113;
+	bh=zzKcv7YjZoKfE2O4sWH2K/PA2xDco0yn2Zw1y7D7rwI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e9nXtL/hcffoC7nOogRKd0E87Fc59NquwYXv7sQf/SzwMUb35buckGpsKe6X8fzw9
+	 /LTIFxwPcoeTycfQrV8UAJcrvv7XLJO2ju3by0/ciX60YGO9r4V5lkOPlamRbsSgln
+	 DDwM991xHGfKGr09KHDz4VSBHlidf5TXquw5A7+f8k+KneBNh4s8HGJhnm6YzX4V0E
+	 SC6TWVdLx6zxZjeCFxVI4g0GGvdIYtJ22vvJYxylR7u5snmN/YHTCi+vTFc/UCdHIq
+	 PBKnZDIaed3BS15napa8SRt9TEAV5bXRid97u+AE5yJALGUneU9UZxgL9sJTMc7DaA
+	 mb3vn0wBYipwA==
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 62933F40068;
+	Fri,  4 Dec 2026 12:41:52 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Fri, 04 Dec 2026 12:41:52 -0500
+X-ME-Sender: <xms:YPsSa8fAMJ0QWDAzfZ8UJRf1f3CSM9WGsDObagfKkc2mxtU60CsoHA>
+    <xme:YPsSax7SLqLrmkVbkCVITpCy72qTvvVTM6Q9WB1kPWuOqQI-u-x9Zwk4IFt8XYHyR
+    2_bg9mqxanc5oZn-iwJLtdPcCeHLwMxIQiI0vKAR96_47C4RoX1GBQ>
+X-ME-Received: <xmr:YPsSa2K41Z0jQ6ah2A-5P1xJHC0RzfPCjXawWc1Tt1ZWGikTFX4D8UA6T2Oh_wnwlpN0AKXQcwGYZYRKzS1CeM-gms1vCfRO>
+X-ME-Proxy-Cause: dmFkZTGf+n7o7aX4YvRo9wCHwB7syapQw/UgnmdvEzfyw0OlJDU8hC4upP8hFoL/N0HQlv
+    Vc1TigpXQ5CRCwiokJchE9KrUkusd5m1857Bjegelj7M554pNpDIPzYnIalbRLyTvFbCFb
+    NqTKrwf7txpGI0wfyY2ChdnhNpi6AgP3xuhOarHqqFSQnR2BOrnpgH7wmvC7OqQRa621h0
+    Bfd4mVGCXlg43QRd2CZGMN2S7t8jKM/vUgd6mDz/kg0MdRoAP6nZFjpIVAUiBvinbLQj+E
+    QTEMVKTtsF7I11eumEJG7kDNdlpPjd91qW1E41co/1pSPx5vVCPCQG7cGSCg0NNVHWldqK
+    BdadOWzNd2lSfWwez1f6N3irPJQ4Zw8HCOxqxstPjf+7h8csQCfvJXNQixVC7n3fQCdyi9
+    9O9IijtIG0Omve9Xtxwa0JKn4jqxapQoJ/2wAyPnEQ2M/8nLF4OYD4yOiVUXxNNNyzX+rv
+    H7v2MEx7toibiHNORSHNJOmckh3bMP2iegbSooAKv5CZNHFxh6rw0lRmUq6eRfAMcIvlap
+    KVPgrkYoknLeGpzdE7ZVqapsQ5pIAKm/8gUvEjPsWYlyTzOeoxPlVdCcAqzVMWhPpDBOIy
+    8lUbPbrX2Yg325FJqjqR5S+STgywaCpfNvjecDG7NLQrVnoFjyvfKbGwNYCA
+X-ME-Proxy: <xmx:YPsSazXVf177XzDyb2SxQqKxFLeXN89kq2ubHLOhvSqbkMqr4Qd8AQ>
+    <xmx:YPsSa6HtQbjNSWQixmyaCG8v-56KZJkEMSkyiP4XsWB40AgTsld4yw>
+    <xmx:YPsSa64SG_xeIQHhO3bNEQNnpxkqIcv-8r7_f4ER5vrFPAB-up_M-Q>
+    <xmx:YPsSa4fbMqkihCNPQfYl1N_VUtwkqwPi3jIO-kjCA1lqF6v0-u-q6g>
+    <xmx:YPsSa2lCN2_OzwE7CcgGvV6hGGdIBziw3YFm7UNGn_6of4OMZEyWyMlq>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 12:41:51 -0500 (EST)
+Date: Fri, 4 Dec 2026 09:41:50 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: xiongwei.song@linux.dev
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+Message-ID: <axL7XucP1RB7eOAR@tardis.local>
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -48,148 +88,220 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261126132802.6627-3-xiongwei.song@linux.dev>
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+> From: Xiongwei Song <xiongwei.song@linux.dev>
+> 
+> Translate .../RCU/whatisRCU.rst into Chinese.
+> 
+> Update the translation through commit b3eb16109ae1
+> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+> 
+> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
 
-On this point, I think it makes sense to provide some general context.
+Thanks for the patch! A few comments below
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+[...]
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+> +synchronize_rcu()
+> +^^^^^^^^^^^^^^^^^
+> +	void synchronize_rcu(void);
+> +
+> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+> +	区执行完成。例如，考虑下面事件序列::
+> +
+> +	         CPU 0                  CPU 1                 CPU 2
+> +	     ----------------- ------------------------- ---------------
+> +	 1.  rcu_read_lock()
+> +	 2.                    enters synchronize_rcu()
+> +	 3.                                               rcu_read_lock()
+> +	 4.  rcu_read_unlock()
+> +	 5.                     exits synchronize_rcu()
+> +	 6.                                              rcu_read_unlock()
+> +
+> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+> +
+> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+> +
+> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+> +	synchronize_rcu()的开销必须非常小。
+> +
+> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+> +	能极其重要的情况下非常有用。
+> +
+> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+轻易 -> 随意
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
+> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+> +
+> +rcu_assign_pointer()
+> +^^^^^^^^^^^^^^^^^^^^
+> +	void rcu_assign_pointer(p, typeof(p) v);
+> +
+> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+> +	呢？）
+> +
+> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+> +	构的加载和存储操作都是排好顺序的。
+> +
+> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+> +	原语被间接使用，比如list_add_rcu()。
+> +
+> +rcu_dereference()
+> +^^^^^^^^^^^^^^^^^
+> +	typeof(p) rcu_dereference(p);
+> +
+> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+> +
+> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
 
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
+Instead of translating it, I would prefer keeping the English word
+"volatile" here, mainly because it's a C key word and the concept is
+better expressed in the formal of the key word instead of a translation.
+Make sense?
 
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
+> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+> +
+> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+> +	地变量，然后解引用这个本地变量，如下所示::
+> +
+> +		p = rcu_dereference(head.next);
+> +		return p->data;
+> +
+> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+> +
+> +		return rcu_dereference(head.next)->data;
+> +
+> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+> +	开销。
+> +
+> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+> +	例如，下面的用法是不合法的::
+> +
+> +		rcu_read_lock();
+> +		p = rcu_dereference(head.next);
+> +		rcu_read_unlock();
+> +		x = p->address; /* BUG!!! */
+> +		rcu_read_lock();
+> +		y = p->data;	/* BUG!!! */
+> +		rcu_read_unlock();
+> +
+> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+> +
+> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+> +
+> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+> +	注释以获取更多的细节和使用样例。
+> +
+> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+> +	界区之外调用，并且没有mylock的保护下发出警告。
+> +
+> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+> +::
+> +
+> +
+> +	    rcu_assign_pointer()
+> +	                            +--------+
+> +	    +---------------------->| reader |---------+
+> +	    |                       +--------+         |
+> +	    |                           |              |
+> +	    |                           |              | Protect:
+> +	    |                           |              | rcu_read_lock()
+> +	    |                           |              | rcu_read_unlock()
+> +	    |        rcu_dereference()  |              |
+> +	    +---------+                 |              |
+> +	    | updater |<----------------+              |
+> +	    +---------+                                V
+> +	    |                                    +-----------+
+> +	    +----------------------------------->| reclaimer |
+> +	                                         +-----------+
+> +	      Defer:
+> +	      synchronize_rcu() & call_rcu()
+> +
+> +
+> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+> +针存储和加载传递空间变化。
+> +
+> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+> +
+> +a.	rcu_read_lock() / rcu_read_unlock()
+> +	rcu_dereference()
+> +
+> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+> +	local_bh_disable() / local_bh_enable()
+> +	rcu_dereference_bh()
+> +
+> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+> +	preempt_disable() / preempt_enable()
+> +	local_irq_save() / local_irq_restore()
+> +	硬中断入口 / 硬中断出口
+> +	NMI入口 / NMI出口
+> +	rcu_dereference_sched()
+> +
+> +这三种模式使用场景如下：
+> +
+> +a.	RCU应用于通常的数据结构。
+> +
+> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+> +
+> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+> +
+> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
 
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
+Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+their English form.
 
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
-
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
-
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
-
-Thanks,
-Danilo
+Regards,
+Boqun
