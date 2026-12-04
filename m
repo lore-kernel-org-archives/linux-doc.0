@@ -1,88 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380184;
-	b=xg5y8UzklYYJ1Ci7DqMSuBhBcEOjL9qMvcSUZVQANWVDqBO54IDjcQNw/9vQ9Wb7SpWn
-	 2H3+u5uTO2MsQugr2KYlCBGXm1Cxq9rwChQlKyOoX0rimWTFp0K89wQmBxk+O4+yyYq3H
-	 VMK7jpESHJwO5AB3jjYUlI8I274gqPyuv8nSGllOF56OH9gXwkM7ZKM1Bb+xWnUfbzZhK
-	 6zKVBJLO65ZJ02LECUFmFeTCvy5Rpv0y+aLjY6lz5LVFPE+EKDprhDr7GQMDdPUGwBayj
-	 0XEcY9ikwnG8DehxYJi2Tu4GFbA+2lsuCsCJBg/Hv4pPbx3SVnx4ijppvo68j1+2uxA==
+	t=1796380349;
+	b=4GMyHEuk7W1W3byzL/HhoRLzglbXV6RMTkiHJvam9+Y/loRFV8noSfPVkMNU/etf3jnj
+	 xC+iNU6g1FGrNwfnaN4ZJ24whfBjeCiqGGlvWzPxNS/GuAdVAV7uWmwT/cMfmL3Zu5KQA
+	 X/m8GK9NhfnHCAUL1ecAgo97XZj08YQ43ejD7m53enyw+xe94OE0LCceMJKMmTlYgSamb
+	 Lz8j/RJTxYHpDbIEHyOxmNWA6q9f+waqoa8qpbTvMU/iDCcj7xJTE6zPaSPNMLEfjNSFc
+	 MjJy4Eqw+w1I0+KuTsEPIPlLAfOidXKlv6jDaMzUItjP/SQ1RJgWWq4JBohjMI23OMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380349;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bcjxztZBC7nt7uOggykie7EuspGP2TjmJyfugNHmRJE=;
-	b=mYVwSI+Dr0xxJPM7UXVDj8xxHO8KS40iSTxK9GWzyqiNhSmXs806sunfKMfS0TSj41Xs
-	 btZyXqWx5Vi6D5ekIRrgufpGFDA89GHyRVR/RAvIcvNc4fePzBAU7NE5DLuTMN+5JoEYC
-	 //TV30gmUD5gQVQFRcZuZ5JUnYQB9gHvZmaP3YtSo3SbecbiMSIAZl0ZOLzRJTE6gMIHd
-	 oV70Mk4RinCEcvHWbKyvhXv0ZfAw+IPc2CYqALRyGrIa3eAvWPLltqQTLwWHQAVvX4CDp
-	 ZLeCrwcuVTjKEJtwMgzQx2FB86BIkXD0aKkNHuVcHcdBJfS77qqTPyX3cw1DzKoLxwA==
+	bh=k7Olk++pLkFjRSmN4bPO5XkSLiMXMGbSCTdr0THTXbk=;
+	b=BMmm01dPstRGT/8T9p8DlOPNY1GBo8AegBt5+EMGNp7/CEu6kc/l8givF+eSqhdYe8KB
+	 t08NSGCdOREE+oB3nvPTlJQVbIbMk5S0TdDIwL17Pu5qjJicTo4tJaIURcUUPDGqKeQLD
+	 eqeFRiYRVd+AdJQDo5cwu4s/FCcs6pqZY33cL8Kxgfk+cBP8L2RtXdFhI3CWgvUR8FVkF
+	 Kz6NPNSK8PJmzd1vNpF8jXgaqKegqqxyU9/1h6EWcFDH94Nt+g+ySgbN89SXyChUvIBcP
+	 MHPC87wNpyT2mxow5Nx0cgl3Yro9pjuocGnk6RRUtIwYTRt8AqX7qoeyVc6V/li4BQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3UkkTgS;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pK6mWhkZ;
 	arc=none smtp.remote-ip=209.85.128.53
 Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EF9606A33F
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78EF9606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A09606A33A
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A09606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3UkkTgS
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso7227865e9.0
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 02:29:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pK6mWhkZ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so6997405e9.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 02:32:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380183; x=1796984983; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796380347; x=1796985147; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bcjxztZBC7nt7uOggykie7EuspGP2TjmJyfugNHmRJE=;
-        b=Y3UkkTgSusGJcvbikpgCWp5ZkO7blnqf0F3csilAYCU1j5f1ex4jE5GLbApF6vVhGi
-         D9jOF1RyDiP7XQTgq81ATgvTDuebfuzIyzgj+1h6i2JO+SPMymr2VejVuH4ire8n+b+j
-         oBKlLYbi5SI3CaVbBjN2QUtq3ApI56AhobJhrHopGyZB7pQqPxLzRdldrp7rvdzr9aLW
-         oen5cfr/iAtk0gdYZlIZb6qmpfB+qO4nFwTc9PFrrv/DKPKIWj+Ym2uKSjm7GAiRAlvi
-         xD8hOzyiGAJpwzyVjMMVs+rNgSKdGtMKXYyruzuIfPN0LjkbpaRszoNKP84FQa7/y26N
-         aBxg==
+        bh=k7Olk++pLkFjRSmN4bPO5XkSLiMXMGbSCTdr0THTXbk=;
+        b=pK6mWhkZvGtI+mo2bYzkMKZVzSEwcVHaRsF54QRq1qHTHEZgFqg4Jv/PxHFsW2cP+Y
+         6aOuSySv9GPb5BWlFMe7hKZuU616k/oo2uaHg/Cs6UGpeBcvij1mm5oEkiAaRea+w9DH
+         DpKUMHPqwOdOPkNil0Xxy0EvyoO7kDFXUWUUnzGE/vabJiD+0iP7kQMPRMA3lRX2om0+
+         eVxaNnsnbLSXOsjb4/b1Cc+w2t0GOlXMD4lgFMKApjghv7pSj1n/QAPxFYtylYme2ID+
+         tDB0d2NQF5Fc9OfxKQ6n8eCIpoE5wyCsDcSoRR7ylhfHsF/f3lHS0h56D94CGctdlO+L
+         2jHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380183; x=1796984983;
+        d=1e100.net; s=20260707; t=1796380347; x=1796985147;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bcjxztZBC7nt7uOggykie7EuspGP2TjmJyfugNHmRJE=;
-        b=rNk1aKSWPkhlwCrzHa6eeAY79cWoISqnzT2Wr0ZMzPjnc9QqVPP+hw34/2fY2SMwVg
-         pK+ASsUln7dNbnPt79vouLMBTAsJDNLqTi7U1IJAnOSY0xLOpmb/Qs4OK0YDnqoor3Sm
-         BEDd7f/mdcFOFqqFHP755Ay+BELBNp8392Gz5koe1mfTCrm/ERnCaQhdL58NiSSYKVqy
-         0vPkPk1C5RA6PYrNRP9G2R08yMLERDSKL9T6Pl1KTmwvXj4pXwOo56aCGkWX8+w97mpz
-         TNVDA/LlGITtpBJHaPj6+jS6E7npyAlg85Drk5G61SXpIPLabbmg1Grpr/dPollX94WJ
-         bkSQ==
-X-Forwarded-Encrypted: i=1; AL+hErERg+8ltQyYMWZb0ITA6PgOvxafq7y8JaPpWrIllAS+vx7LazzKfEfQz+Hj5h2I/RAXKpGnrLX0d74=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+F749+G61QiyMAKeVpLIOrw1dr0pvfLy+g8SHLeuYXN+oujO8/
-	zGyzjhckA8DGXR0+s9+0ofm2ElH4J4nDYbhxqxctdN8ErbF3vTmw8cYL
-X-Gm-Gg: AZFdTZe5OxSkZ1l/1ejgFLrCZ4Hl+JSboNemcqnKl33+ikai6lw7lpHT/a/m5ngZVz/
-	Dwq3DpMp756fYGUxAtoVj8tnJEmEwX5Z0r+bSPCPzLt4zfab/33xfyPja6hyCwOM87gUm8UiHdr
-	DD+jabn4Cz5MQlXHJmDYnFaxIPofbe6uxqnU7RX/uhmMrvJMiuzu2OLDzbrnUxCh8bChOwSyIJQ
-	WvN9sbef7LjOGiHvUZZYgMtRon44jaSQas5La9sxfOZbM0fI3EIfHi2AoyLDVw91SbHBswy9+dE
-	S0OYRZTHq/Ry2voFhG+a0H/dGSeom8RQieI8fMAlxWy9ZDXjyQFLMv2eVbSmeikONveE9zpG14X
-	uzco9tbsJjBRVjwB3rZub8RaT+/nZqKSQgQZ3PJogSYVm/n9vLFIwbjFwPLjn2RD9+/oye9iOEi
-	r5GN+8787K2+QBr+/KcK1XL64nhG+mENMqk178nVjDG6C3V8x9edCIBlFtvnrvFUvvDgVOoDUlA
-	JMDnRkmQPUxtS+olQR6ntDGYTsnpthoH+jKcHqZjYrw4VPSJIRpBGZ2AxdG96Aq19sr75/x68ef
-	rzHTPKpN0HaovfLQ0Tr8P3mUgRXfPQq/Guvw3jVMm42dgOhzLH1dZ3Q=
-X-Received: by 2002:a05:600c:c163:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bbeb8d09d6mr30005375e9.31.1796380182883;
-        Fri, 04 Dec 2026 02:29:42 -0800 (PST)
+        bh=k7Olk++pLkFjRSmN4bPO5XkSLiMXMGbSCTdr0THTXbk=;
+        b=LruHSC8XAgqDJUiBzlqYdITkwr1VAJqHUeg9tLs35SxBwZhSpVp0HSrPJ6E88NaZI+
+         H3G2cfOJCwY/HYzh/q7FC6LcbvRaJGR+rSuQ2vpI0gKgkwXxsyHsrVcTqhglt7t2pqjw
+         9BkNfmKTjlx81zMy3vOBf/x7brUOGoUNeJ+IAJt+kL1WNEtMw0fRMYDcLidKFb7mm/sN
+         p9M5JVXGe2+2Cdae7xaqj9Fn8HID0JjWuVcCbPvDX2E6kybQ7HwVZpCfayHThqk/igXY
+         H8Z59tcx1+/yqKWDSi6WOymSEG5bESHQOT+1wG8Iwb8EXn0vxOd1wgNJuWzpvxOLW7ZS
+         HiUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnIUZ4v9qROYTxCFt+iVeTD57XneBPV4QJzt8A8LiLFMO5W1W0gzE0sbUk1mE2uzJ0hcSB59rlrYc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0b4aHw6/CC3vsxEE1u5zjQENMJHl/66rMb4AIK4oguEUFlRP3
+	Ajo2WuGYT35Dem1kju/Zp6A09bbBD9vTKJ1JYQztIy9PC3hg4mbu3Oh0
+X-Gm-Gg: AZFdTZcPtm4lFAugr9kf/ZGL4MfxBATsMrFKNC4QL/AMG0940F15GXWl3K5MfDCeFti
+	Ivn66JLJNOC1GNomNvo4L2BUqLt+AdSoVmjSQYKvNExeeKvWhHXpTY8AlbjmGfttVEOdQJ5yhzf
+	PMlvSxieXGY5lKDkx9XA2gxJDVdvDIIQ4RqZktp/MNfWm/cp3yTddWFPpnq1ZTzPnt868eZnae8
+	iUbvfXGILhCKY6+uOAZuh161kszl8lYnsNLw0HyV5oxCLKz8VdmuPR9YPS1oZhDeKMRZ0BDRG7M
+	paQFjsPg2Ce6NPz8n8Fp5/lGLPmZKt48h7oX2kBPXqhNNO2sWiiPXX5MaTlBEqHsTOx0WYeMjJv
+	qMujciKuPMOgd22/IEkd6nJgE3byZKuf+Ur2kQC/dllZsMf32DyyEuYtACO2M1lfbg01iG2haGQ
+	Yvcqyh5M3mgVCOSe/dllGYlZa+6uk7WV1UFp1JFdRhnujtePyyFRJjkALwy8uSv5t8uBgGOSP2G
+	/IBzKhw4Awtlequjf0vhO/z38Clw3jBSztGHCR8vEXVBfI01wmcbUQ+WKtYfs0Eh7n1VrsffFOF
+	VCEe8ZIbNQcRCPppNEOesJLamDoRKdkqbGtRD05V2HN6q+2XF6h2OevyvigS2m8MSgjgBiG7K4O
+	o
+X-Received: by 2002:a05:600d:82e5:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bbeb8afe06mr28985035e9.17.1796380347133;
+        Fri, 04 Dec 2026 02:32:27 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm151759815e9.3.2026.12.04.02.29.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm1029408f8f.6.2026.12.04.02.32.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:29:42 -0800 (PST)
-Message-ID: <a6ee8b74-747a-4365-901e-ea11b6579279@gmail.com>
-Date: Fri, 4 Dec 2026 11:29:39 +0100
+        Fri, 04 Dec 2026 02:32:26 -0800 (PST)
+Message-ID: <c8ca8c96-c9b2-4f2b-860a-3252fb46f064@gmail.com>
+Date: Fri, 4 Dec 2026 11:32:23 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,8 +94,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/35] mm/hugetlb: report reservations that we actually
- added from hugetlb_reserve_pages()
+Subject: Re: [PATCH v2 06/35] mm/hugetlb: keep HPAGE_RESV_UNMAPPED when
+ forking
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -131,52 +132,45 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
  Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-> of the folio it is about to allocate. If allocating the folio or adding
-> it to the page cache fails, it undoes that reservation, but only if
-> hugetlb_reserve_pages() reported that it actually performed the
-> reservation.
+> If a COW fault of the owner of a MAP_PRIVATE hugetlb reservation fails to
+> allocate a folio, the owner keeps the folio, and unmap_ref_private()
+> unmaps it from all other private VMAs that map it.
 > 
-> If the index was already reserved, for example through an mmap() of the
-> same file, memfd_alloc_folio() must not undo that reservation.
+> We mark these VMAs with HPAGE_RESV_UNMAPPED, such that future faults in
+> them fail instead of looking like the data was lost.
 > 
-> However, if hugetlb_reserve_pages() races with another reservation for
-> the same index, region_add_limited() can reserve fewer pages than
-> region_chg() counted. hugetlb_reserve_pages() will then hand back the
-> surplus charges, but still report the number of pages that region_chg()
-> counted.
+> However, when a process whose VMA has HPAGE_RESV_UNMAPPED set forks,
+> hugetlb_dup_vma_private() clears vm_private_data of the child's VMA,
+> including HPAGE_RESV_UNMAPPED.
 > 
-> Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-> index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-> on error, and a later fault at that index can fail with SIGBUS.
+> Consequently, faults in the grandchild of the original process can map a
+> page cache folio or a new zeroed folio without any signal, silently
+> losing the data.
 > 
-> Reproduced by artificially delaying hugetlb_reserve_pages() after
-> region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-> process mmap()s the memfd, and failing the page cache insertion with
-> fault injection. Once all unreserved huge pages are in use, the mmap()
-> caller gets SIGBUS on fault.
+> Reproduced by forking a child after writing to a folio in a private
+> mapping, exhausting the pool such that the COW fault of the owner fails,
+> and letting the child fork a grandchild after freeing up the pool again:
+> the child gets SIGBUS when accessing the folio, but the grandchild reads
+> zeroes.
 > 
-> Let's fix it by only reporting the reservations that we actually added.
-> Other callers are not affected, as they only care about error vs.
-> success, not the actual number of reserved pages.
+> Let's fix it by keeping HPAGE_RESV_UNMAPPED when clearing the private
+> data of the child's VMA.
 > 
-> This has low urgency, as it requires an allocation failure after racing
-> with an mmap() of the same file.
+> This has low urgency, as it requires a failed COW fault due to an
+> exhausted pool, followed by a fork(). No need to CC stable.
 > 
-> Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
+> Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM:
