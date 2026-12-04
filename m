@@ -1,95 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796377704;
-	b=OKD+yp0wy96PzxS92GWKeT8hiacJQOoJUYLs+HFAuk27tbUygWt15k476PFLJhXgY+SH
-	 AU3p7IPKZYq5BTxxF45+4edmFNx9PQ7AfR1Ek3SCisiuY13WvGvXjqoVIeotFZ1jT50gA
-	 FwDoM+qp7fH3JgmP9+0RWid6mVox/FSn6bFJH6K0OL6+ToJl7NsIeeU5C/hTbWBsjsgyI
-	 Fss5LjlHrAFM+ZbjP5Inf9001MiiQXhYLeGSOzTPixgdDwCNW6vzaUHLo7JXSSQENMKxV
-	 UatlYRzSRHirj2/QQFIdclfhoYHwEQ8Gk09XzclEKDbShLgPEJz91GGQOPgn50+CejQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377704;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
-	b=PsLFPBBDREY3F2UC83l/8WHpWTwQME0xtespb7d1yDaOmhj5Z0wvH9kS8uIre+Xpc6UE
-	 yacx3dzkQgtvvqHbLAzZ1PReCSWthunEiYfF+SXYpqi8R1qL+3R/yu579ujbN169bnCxu
-	 XcumK5wj297g7vJs0wJ6uWr2jgWN0kTaAGgeBq78FiH5suxmCm0z2LEQ7Hvl3Un4f9zoj
-	 wBo0vGvYvNl704xa6AVuW0+pvhhsSpmDOr/u2UUEPSEhEqsJJIYGo+gmvVqox7W/ilyDd
-	 3GTO1MUEjxXpp504Ye+6BoxXgQOaCqsayGJdiVGMJ/jio2vCNyrWld1NjL1KhjRaxWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="somWg9p/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.66
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010066.outbound.protection.outlook.com [52.101.85.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796378436;
+	b=LjehrueqcbymZPisqCd8YXpKShQ1SKJS4mIHF61+QRdIL+S2COCaDmlimEFuNMa08nvr
+	 AYN4bi5eGoluisV0QKlRBVs3KOfXDmq6GxTpb6VgyUrDWKQKjLdDtDVjNKR3wxYxSugp4
+	 DwBhdx9y7se1uI7OZTy3LJoICXE9HAnLC0opyYJPKiBDioCXkIo0+pobmnEXgugkjhOai
+	 mt1iPS1kay6KWAuktHBq5jUTbtF1N3nDsWTYzo4jmXt/OHwGB9xNHYMl4/777ZQOUlpK2
+	 xa+BZ9/Jp9p1T76XcsH1313NJpZWbMYgAB6dy8JMY/lPqUeceoalLd7HDGWRDfGzr0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378436;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ri0WFReus3KzzoCtzav9Oay/XL+msghurQ1OpNI5sqM=;
+	b=jvJXdyChNYtrsxAP9NZV3d5c5irs+672PaJVB6Df2tXBgCODiPdrQF+cwm+rYXsIXqnw
+	 vgmOCdw4q6Y9LzzNtJCH+DEKGrkXqShaKlcJbScSoT3FQLyjt8Sq/ovEYPJ98R9TIa/0s
+	 ACediqGh3Gh7+IVkzU2R35NlhqGNlFbT5XUR2kzLVpLjjICNfAUfmUpo7JgUISqj14TlF
+	 b9i4sLRjvogFTa+vl6HG5tvFhlrjJmnfW/kiOn1NqE3XIeDRoSp0KejiReefSxQyJdOjV
+	 mI0hYHpMH4ZSHhilM4v+ObmJwOpfHTBwDBCI+Xk/mIo7ihjFMKI1OM3MW/fFfAZBNow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=U5KWH+1u;
+	arc=none smtp.remote-ip=91.218.175.70
+Received: from mta0.migadu.com (out-70.mta0.migadu.com [91.218.175.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30161606A32C
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 09:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30161606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFD6606A32D
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 10:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AFD6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=somWg9p/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tiKutUlvTKprO6LTWSRFqh6sw2PQ8djr+IWjMW2KxtSBiaiTicANSrH9c7fr6aSKRX8df9TMmBtHZgw3GkL/2Oy1uLk/p9F8JGeml7dhn+AFagv1Sz6bvse83qOeyOpWTehfk5fILmynz6wLUr2GIem/G1d4xCedH1snxttba149WyEc3Xw7inO7F6I7broJJZeaeVRinqiQlKYac2goR9FJ5zEsO8ZairGydBRPwnveNK4FZ6/wv4FtkpikrigLqbUU9SpQ90Ld5b2swPHndfiUwE3PFVNSXkfZWCDqS2lXE1W4yWk0/yU/FfjPGpf348Uh1U7KlXMWJN96w1Zlwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
- b=MAwQTTJ81mSHtnzQi5GulWTTTjuzBxlZ2Fvo8YthLMkUetMGHNm9ym29zFWgILy3XPEPgLgushiN6Xqkpe716ZQZL+OuKqYzN2IQzGUXdnhxx9FPZ4AnT6pN+GBpij4ZT/l2oPXRz13/ex9Qwt+2aS+9+bUQa7rSzZhWinKlH2CKrAtzAVY9csv31lZNlaTmR8DrVAy+nUQyydhzmI+bzFSIu5ve5g4ZUn9muPXnu+cUTu+qNg9IhIJNkBEOABT9TmavGavQenHAVcSKmqKFTQQeIPzMktHthbAyXug+2giCsQ+tJjaILPpUe+dVJA1KXuJgp221ZAprfb9rptWs3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CLtZrpe+DBthygz9G9ZO3fAz224hu06PtCMTZMGt4/A=;
- b=somWg9p/p7HIlZjlfIjxM45JR8lpbeQFxNh/rqfe5WI/Sfkm1/2h7P3/f7cPOncW24cgmPlrdZHW6Hm6ArxxLzaY3u0GNFrEOBTqEfxy3UrSQ6XQ8jvJ2/F9x0BEj9UlrMkqoJzjs6KCNqSF+xFb0vg9M3q24Vhiw8enS3MYYiY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SJ1PR12MB6364.namprd12.prod.outlook.com (2603:10b6:a03:452::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 09:48:20 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 09:48:19 +0000
-Message-ID: <9886f457-3db8-401f-984e-108da91817b1@amd.com>
-Date: Fri, 4 Dec 2026 10:48:15 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: fix documentation about amdgpu.vm_update_mode
- parameter
-To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
- amd-gfx@lists.freedesktop.org
-Cc: linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Alex Deucher <alexander.deucher@amd.com>
-References: <20261203205559.1035916-1-cascardo@igalia.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261203205559.1035916-1-cascardo@igalia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0056.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:111::24) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=U5KWH+1u
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8xgokPAINrYaKp8Hf/yUkW20Givbcye1JLO6zaNZ+NE=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796378433; v=1; x=1796983233;
+ b=U5KWH+1uCilhhBOZfpE7K93Oot+u4lSEnCTzytyy6kli6PfjJENMnABCYMkxwO4FkQWDYpOX
+ JMqLyl48Ybv0A0RffehEIjcY1DtbtzUrgXrz48FIXoFN1CKhXDHjKvFA67xvwWe+hpkNKB6LXVU
+ lNqZdH1aMD7uPGAQ0CGEwwewxgbYNuJ1tFXdHh9nZPYGSq69fdx831fxdFQk9cROi9GjKWHyJA5
+ 1+SdTfTB4TBUesYjeGAOvURLxWAP2nF3Dnk6oHoPt5bgUTQ2QadBNzG9cUkNfzak3n6zcmEEfUf
+ 5WZIkgcslAA5IerwpwlDme9U/soOsCR5LbDltaJBq1XEg==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3c14896285d2d813;
+	Fri, 04 Dec 2026 10:00:31 +0000
+X-Mizu-Trace-ID: 3c14896285d2d813
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 18:00:27 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Yan Zhu <zhuyan2015@qq.com>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, corbet@lwn.net, mic@digikod.net,
+	dzm91@hust.edu.cn, skhan@linuxfoundation.org, gnoack@google.com,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 01/10] docs/zh_CN: add LSM/index Chinese translation
+Message-ID: <axKPO99n2n4Y6XxS@wyuan.org>
+References: <cover.1781105672.git.zhuyan2015@qq.com>
+ <tencent_EF8DF9217CBE27B90C58FE6419DF3D1EC50A@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -99,108 +68,137 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ1PR12MB6364:EE_
-X-MS-Office365-Filtering-Correlation-Id: deabf914-2092-4df6-3a61-08df51ebba57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|11063799006|261009223027099003|3023799007|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	m0OE4iPJYZgjFz2GShz6G0G83175QWZvVlnN0L7Cww4Y7TYR+Wfr1LNMNYUm8Pj5wZAW8GGqTvyofQZLG+jvnCimZP99l2JU81By5CsZrCFBVSArmWbMxAkXsyBrJtHU2WJnOb56kzs6wm3xDITPFTje5N09/j+KaFA4Tx95aQIGDJiZH+39PPPYvOm52TBg0otfjgNSyuO7TZr/j8s6MkNueMmeovTy2ylhC8T13LrK0lbjtVM88tdX4IMrKJ0/jfYbYAAdyTpYqQMm7XTGdHqso2Po5ZNXaibfFv57Y7wZZ8JoqkPgBCCGLLjQDYnzcRM6aD2QFPAcDzwFaM0J52JKFArat8nQG+8a3cq3RwnIgHFecpWmL+9eHGN/BVqLbAOZn9SXRoPUkzctu/aB06v9a/Onhi42RzqXOWiTvIBys4ecIlKF16x9vKMWWvcB/vltzmzE5BqaqVi1Z1RAtJJgndjaCCW/Ia6DLy/QBguN4fxt3d9r+zTZ7Tr/ZHWlxOu51EjxrotDEuZuXjfSktC0Jyn+Jcte9CTprgmbjL/jRWBo38nPmuqskjJhpVxX4Lgj6kwyf1EgBBDhUy3VYQNSzV9oXcgvio3WlLwBjSpHjQXu6AJaj9r6K8EXhPAMZuTxBqfGohEIpA79q2PZZgKsHV032Xu5aAEjHzZPnD4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eXlUYzFkTzBqdllhVFRjV2t2ZEZUS3o2UklOb25mNWpGQ2cwTU9BWjcwdFd0?=
- =?utf-8?B?cFo0OWlhMmRyOW4yL3Fxekp2QWlhNXAxQm1TTERNbzQ3eFBVakEybEcyUHRk?=
- =?utf-8?B?S3BSZXFsZHAzcjhTMDhUZUdZVEZ4V0NOZWI3R2p6eVFmWUtseTB3RnlsdWQ5?=
- =?utf-8?B?SEU3RkZud0RxZVFWbjBDMm1sR3hueU4wRjc4d0duNU1yUitGbllReWFTcEpE?=
- =?utf-8?B?NHF1b0lkcTlzaC9iaUFYTmJqRGc0NkRrTGdQdlQ0d3B4RUpGRjUzby9tdVZp?=
- =?utf-8?B?d3I5NFBvWSs0UjZyd3JGUElVYXhGVS91Q0VhUmU5T01XYkZnUjhFTlJoNzZJ?=
- =?utf-8?B?WFZjcW9STnNSbVdHL0JqUjZhUmZ6WWdvQ3Z3cGd2MTVQRGg5ZmlTQUx5aVNL?=
- =?utf-8?B?WmVaeTVFYVM3eHNpVUoyd3ZWQ3F2V05vK0dQdUtUdHZoVUd3TFBvYmpKN2Vp?=
- =?utf-8?B?RmhNQUMzSzNpNEZabGQ4VFF5SENOampaaUdZL2EydU0rU042cjNQamQ0TXFK?=
- =?utf-8?B?dzRudDZHdGxDa2F4L0hiM045c2pwMDQyc2wreXU2Uk90UXdwckFKajZ1NTRK?=
- =?utf-8?B?dnl6eXNWYzJZL2Q2ZlVSdHRnNXBNUHZuZ3ZPSFo5aVJiVkI4TytabDJBbHNs?=
- =?utf-8?B?MHZXSTMwYXA3SjRFbHorL1NRMkJaYjVzN3JLdEs3VVRSb2t6TzBBZW5IOW1t?=
- =?utf-8?B?K1VjQUxFcEo0d09sTnpWWExNVFJjbk1kMWFNVTlUVjQvTXFrVWp3enJSK2dG?=
- =?utf-8?B?djRscTlialgzMkxYU2xLZUpRNjNlczJIbkdEZy9zZjhpTjl1N3NhcGdTTXpY?=
- =?utf-8?B?SkNtNUttQlJCUm5YeTROUjlZMXFCS0ZtY1JkUHhPU3QyZmU5dmxhUE9CVjMz?=
- =?utf-8?B?ZEh6TDJxbmZhLzNlbDhsWmFDS1hUL2YrRzROdHVxYzZ4Vk1CaXBQbFpuYlZu?=
- =?utf-8?B?M2YyMjhDUVpTQld6bk9ETlJnT3ZjQXEzdVl5aTNhazJNc082dG1ndit0cmJN?=
- =?utf-8?B?Z0YxcXNBMTZ0VUt6T0dDWEVXODg1bDZtNE96WDlMZFJIa2VlNEhYbUExajJ5?=
- =?utf-8?B?Y0R1UFhGUVNCa0ZrbVArRGZOSVdPSEJhc1R0eUdGZVBXbXJ5YjJON1BOVkNU?=
- =?utf-8?B?dEFZZFk3bmJ0MEo0QUNMOGxuMy9KNXYxOGxIdXpuek1jOFZEQk94WU5WclR2?=
- =?utf-8?B?ZlZaaC84aVFRYVErWHFUYnk3cXg5T2dNWkFDWGYrcEMwVitBeTR4dTQwU1FZ?=
- =?utf-8?B?djdnSS9SSWV2Q3kyUG90Znc2YTJwQmN4amd0ZlJ6UEMrSGpxYzZyVEJYNGtN?=
- =?utf-8?B?c1YxdXc3MFpDY2kycTZuL29xVThhRkw3amhqUkpVSGMycTY2aDZJVGFJR1Jx?=
- =?utf-8?B?VzRlOHdvcGVuaFFKM2N3RzhsM2VkTTJycXlZR2NvS0FyZzZsbjFMVUR6Wis1?=
- =?utf-8?B?MFd3MXEyMXIyUHpJWklIaGRPYWw5R0ZBTzFqQUJsN0NobVltZk9rdVFEOUhH?=
- =?utf-8?B?d1JVaHFUVmt0U1V3a3d4ZWpqeThsNVMrSXVBK2pxMng5U092QXdIbEp5Q1NM?=
- =?utf-8?B?czMwNFNIL1J6RHl1eTFreVZPNFJsK1lHdGJuRGpFNXF5UkhpUWlTR2UwZjgz?=
- =?utf-8?B?SUp3UTN2MUxBWG9velE5REJ0aVpKRWtBdStBZzF5OHpZSnlEMWlHMHp6eXZY?=
- =?utf-8?B?TUF4MTgyek9RM0FUbTAwVmVZaFFPUEkzVDFLVmFDbU51ZkZWZmxicTRyY3FP?=
- =?utf-8?B?cTdSdU9qcnVvZzVTK2xpZGRVbzlrNCs3WThjN3NlMTRROTk3VDBRQ1ZHTk5Y?=
- =?utf-8?B?OWVLMk1vd0FTV1ZnYU9ZQUlkY0x4Mm1HUU5tUkFYUXJKckZMZytoVGxxU2R6?=
- =?utf-8?B?NW4zdUh2QUNiTmNFNGNzVG5QSE9zbkl6Y2pRWHRJSVVWdXc2dHp2c2FtNWF0?=
- =?utf-8?B?SHVUU3RySVVGajZXWlZTMEVMbkE5WFQ5NDJFNmtuWmJCaStKZWhXQVB2bkJC?=
- =?utf-8?B?SjB6VTVWdTY2cTNpMzBDS1cvd0J3VGJhUHBsTVB4OFd2WTh0azZmSG9Lam5L?=
- =?utf-8?B?SEVmbTJQRnZOU3RXVHo5R0F6aEJwazNDdUVpeXV2d1hJZGxnd1BjS3Q4eDFL?=
- =?utf-8?B?cGVUUHVKd1NVQUJWRk55aEFCUStySXpWS2x4OElIWTVVSnpXMlVpZm5xVEhB?=
- =?utf-8?B?SWlaRnE2RUhYMjlUMFNEMno5QUhqSXBHVXpBalZqM2JiaXNpd2FXWXB5SGFL?=
- =?utf-8?B?dUttVVZQaTRvT0F3aXBVZVorZHpzeDBaUWpUUzA3VDJLWFYrVmZ6VzdjU3p6?=
- =?utf-8?B?VG9BQW4wajMxRmdUNjNKRVc3WlhXQ215OTRrNUlqbUtuQmplUnpSdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: deabf914-2092-4df6-3a61-08df51ebba57
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:48:19.7558
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CSGUDzfQfLkew3SjR32RT+JUK5fyVPht4HdufnSUold13I9fvvy3Vcvh5tGAD1an
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6364
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <tencent_EF8DF9217CBE27B90C58FE6419DF3D1EC50A@qq.com>
 
-On 12/3/26 21:55, Thadeu Lima de Souza Cascardo wrote:
-> The documentation implied that any non-zero value would make the VM use
-> the CPU for updates, which is not correct.
+Hi Yan,
+
+On Sun, Nov 15, 2026 at 11:19:57PM +0800, Yan Zhu wrote:
+> Translate Documentation/admin-guide/LSM/index.rst into Chinese, and
+> update admin-guide/index.rst to include LSM/index in the toctree.
 > 
-> Fixes: 23808afc61a8f ("Documentation: add a page on amdgpu debugging")
-> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> Update the translation through commit 504f231cda56
+> ("doc: ReSTify and split LSM.txt")
+> 
+> Assisted-by: Claude:deepseek-4-pro
+> Signed-off-by: Yan Zhu <zhuyan2015@qq.com>
 > ---
->  Documentation/gpu/amdgpu/debugging.rst | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/gpu/amdgpu/debugging.rst b/Documentation/gpu/amdgpu/debugging.rst
-> index ac914d524741..5e742ec38376 100644
-> --- a/Documentation/gpu/amdgpu/debugging.rst
-> +++ b/Documentation/gpu/amdgpu/debugging.rst
-> @@ -17,8 +17,15 @@ number of options module parameters:
->  
->  `vm_fault_stop` - If non-0, halt the GPU memory controller on a GPU page fault.
->  
-> -`vm_update_mode` - If non-0, use the CPU to update GPU page tables rather than
-> -the GPU.
-> +`vm_update_mode` - Use the CPU to update GPU page tables rather than the GPU.
-> +Valid values are:
-> +
-> +- -1 (the default): on large BAR systems, use CPU to update GPU page tables
-> +  for Compute only, otherwise never.
-> +- 0: never use CPU to update GPU page tables.
-> +- 1: use CPU to update GPU page tables for Graphics only.
-> +- 2: use CPU to update GPU page tables for Compute only.
-> +- 3: use CPU to update GPU page tables for both Graphics and Compute.
 
-We should probably add a warning that CPU based updates should only be used for testing and are not validated on almost all HW.
+Okay, I'm here again.
 
-AMD should probably re-consider using it for the few compute use cases were it was added for, the whole concept of the KFD is about to be deprecated.
+I suspect you missed this comment from Dongliang:
 
-Regards,
-Christian.
+https://lore.kernel.org/linux-doc/895533d5-99d7-406e-acc2-1f8659075f91@hust.edu.cn/
 
->  
->  
->  Decoding a GPUVM Page Fault
+which says please drop the "Assisted-by".
 
+And then, since the title misses "v2", our automation cannot work well
+[*], unless manually applying each.
+
+The comments I observed were generally positive, do you mind review all
+the comments again and set up your email config (or change one) to make
+an end of this series?
+
+Thanks.
+
+
+[*]
+
+$ b4 shazam https://lore.kernel.org/linux-doc/tencent_EF8DF9217CBE27B90C58FE6419DF3D1EC50A@qq.com/
+Looking up tencent_EF8DF9217CBE27B90C58FE6419DF3D1EC50A@qq.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 29 messages in the thread
+WARNING: duplicate messages found at index 6
+   Subject 1: docs/zh_CN: add LSM/tomoyo Chinese translation
+   Subject 2: docs/zh_CN: add LSM/tomoyo Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 7
+   Subject 1: docs/zh_CN: add LSM/Yama Chinese translation
+   Subject 2: docs/zh_CN: add LSM/tomoyo Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 4
+   Subject 1: docs/zh_CN: add LSM/SELinux Chinese translation
+   Subject 2: docs/zh_CN: add LSM/SELinux Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 1
+   Subject 1: docs/zh_CN: add LSM/index Chinese translation
+   Subject 2: docs/zh_CN: add LSM/index Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 5
+   Subject 1: docs/zh_CN: add LSM/Smack Chinese translation
+   Subject 2: docs/zh_CN: add LSM/SELinux Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 9
+   Subject 1: docs/zh_CN: add LSM/ipe Chinese translation
+   Subject 2: docs/zh_CN: add LSM/ipe Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 10
+   Subject 1: docs/zh_CN: add LSM/landlock Chinese translation
+   Subject 2: docs/zh_CN: add LSM/ipe Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 3
+   Subject 1: docs/zh_CN: add LSM/LoadPin Chinese translation
+   Subject 2: docs/zh_CN: add LSM/LoadPin Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 8
+   Subject 1: docs/zh_CN: add LSM/SafeSetID Chinese translation
+   Subject 2: docs/zh_CN: add LSM/tomoyo Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 3
+   Subject 1: docs/zh_CN: add LSM/LoadPin Chinese translation
+   Subject 2: docs/zh_CN: add LSM/LoadPin Chinese translation
+  2 is not a reply... assume additional patch
+WARNING: duplicate messages found at index 2
+   Subject 1: docs/zh_CN: add LSM/apparmor Chinese translation
+   Subject 2: docs/zh_CN: add LSM/index Chinese translation
+  2 is not a reply... assume additional patch
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  ✓ [PATCH 1/10] docs/zh_CN: add LSM/index Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 2/10] docs/zh_CN: add LSM/apparmor Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 1/10] docs/zh_CN: add LSM/index Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 3/10] docs/zh_CN: add LSM/LoadPin Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 5/10] docs/zh_CN: add LSM/Smack Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 4/10] docs/zh_CN: add LSM/SELinux Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 7/10] docs/zh_CN: add LSM/Yama Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 8/10] docs/zh_CN: add LSM/SafeSetID Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 6/10] docs/zh_CN: add LSM/tomoyo Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 10/10] docs/zh_CN: add LSM/landlock Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ✓ [PATCH 9/10] docs/zh_CN: add LSM/ipe Chinese translation
+    ✓ Signed: DKIM/qq.com
+  ERROR: missing [12/11]!
+  ERROR: missing [13/11]!
+  ERROR: missing [14/11]!
+  ERROR: missing [15/11]!
+  ERROR: missing [16/11]!
+  ERROR: missing [17/11]!
+  ERROR: missing [18/11]!
+  ERROR: missing [19/11]!
+  ERROR: missing [20/11]!
+  ERROR: missing [21/11]!
+---
+Total patches: 11
+---
+WARNING: Thread incomplete!
+Applying: docs/zh_CN: add LSM/index Chinese translation
+Applying: docs/zh_CN: add LSM/apparmor Chinese translation
+Applying: docs/zh_CN: add LSM/index Chinese translation
+Patch failed at 0003 docs/zh_CN: add LSM/index Chinese translation
+error: Documentation/translations/zh_CN/admin-guide/LSM/index.rst: already exists in index
+error: patch failed: Documentation/translations/zh_CN/admin-guide/index.rst:52
+error: Documentation/translations/zh_CN/admin-guide/index.rst: patch does not apply
