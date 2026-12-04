@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386323;
-	b=WFAj+5ymFI/+dgHZRzdUgenhzK7pDlmj4oEz+FbtXrWBhm/Dxoy3uzMlYYFWX089sTD7
-	 gaOxBgp+Mko7KvcV9OjRk2uhDs8eUEXX97arBFXQxSHwAgX5yh31hc/YqqG/6X3M8Ajjz
-	 KgqrXkz1RsucS7iOsc86EzLJ9ToT4W5jYNCgITSu86iLlLFcYwxw/GiUuRKcvCQGIjugB
-	 7G3zmqizNMOEkE6AeYohkYGZsFr8vSpSMKyvrwuhqg3wBfJX5jyIg6q/Trn8cMYy1+Mwq
-	 Kuo0gWyiQ8qRKamfRqR6/DZ7OZr4wSEEgu+QXg/5mGK1yCu9sRdMcLNKw01N+qf8BWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386323;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qO4RlI4tV4TloYvBuhoXC1h1GAN/szc+tf+/yetOzFE=;
-	b=26VLGKK68m0/zmEwy2Lot/33W07oKDX9ugOn2fYz6htfirM5YIFTF00qaNWaqPnYEW59
-	 GbvW8PkeZg8WWRUIZsvHJ8VaC7GhFP/B58D+/j1tBVAhG11NK2bYXP60Db6Wn6gKNmm+H
-	 3oGef1JfnBU4/4WBNXGngVvBNbYTau4lUvvabPqjatr6Tx06Cx4VXqoXvFmBn+d8L2SUH
-	 VSaT9cdvV4cemrvVriWQwvHXWvRksQ7Io4+qFncU4+TwkZcPDZ1vLeePzCt9MsGtqdlBN
-	 x5+KYND2clPe1zrJO6WbYwa1ycdG4ocslzTFpBUym+53tRViRcMxy9dAcXorS50USFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzjqiu55;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796386366;
+	b=TVWeEAqP4JwnrtAUZZGcM2G1tcQpoGDsk20RWxoMQMz7JqulPxQmtbTbpx9YimLV8pEH
+	 PeHMxej74EnwfmtpI1glRohYpitafPTVE7eKfeBLsq/hekUFwx1XI0eHSmDlgVA8eVnav
+	 +vaAuKlWbg/caR89ltuC1f+03O5Ttcw/FOqqCbTXLxZhhTLmiq8lk1POcyuVDbQF8Cd8e
+	 c43kqDWLlQ9dO9JGhXyi5NwvOmodO2lOsQiHUmyAsfVQPa6dY9KsA5pZL8EJckXTsg4oO
+	 y8wv8TLyLYvwdyzprT5BxSmMSaxV6iTJAv0sC0PNx0YpGMyEFaAf10A8Ax6JQ+UZa1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
+	b=KPfAdA2+R8GUMM+Nw0lBBh8CykSG5Fu0hQAk0L980gY2b3t/iy1H3A7BhTOFWMKrdN2a
+	 mLzYhpCyWbd8kXBGnbreC9yJcISSW3tc3tjqbF2dzWvDMeFqGRw21olZFj5bDPWEE05tt
+	 hOaFXBS5dh/c0RRJEjqTLeDPUvSZkWYtSfTfWZhjk3X1qsrrl3hfZyx+NVyKN657f4EAb
+	 Z3xrsaURWoCIvzGK+Zx7oVlRk1ax0JpZsh2pJ7BhigMlNXW84r0brQOFxjfreH8LTRtWC
+	 F3BvJBEoAPPa3INaAGJmSdNQXVCa7mZl9EpVxpC5jsvBbhrglTi8ivLuWablw0FE6Sw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3egL7HX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
+Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72754606A335;
-	Fri,  4 Dec 2026 12:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DE2606A338
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 12:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51DE2606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzjqiu55
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58001F000CE;
-	Fri,  4 Dec 2026 12:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386323;
-	bh=qO4RlI4tV4TloYvBuhoXC1h1GAN/szc+tf+/yetOzFE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bzjqiu55nvD174UVIrqUBnADdokT4TNjFRU0M6d6fYh2vA+tHq6CZK3r5cDxVVo42
-	 dyoYr1H1x1qg9tdwtJ1syMm0gvvFHCiZ0mKTq1tj8d7F6GCrb/En1tRIlNJKiePjTG
-	 QRJmhY6SAe+KTkqv0YKcGHS25VURv8wTQ+M1/+VRyYN1w6OYpj7mDa1Kr3UsiCMPGc
-	 mZrWK65kx9axv2/OJLMsaKZpwEBkUHu1QiWV6DKeWsQueL9R2Ge12tDFciGvVLE1ce
-	 mWRNVQ8DLzw7INdd8hH7Rd5hdbOaLKPJmAe5GH2fRWi6yhqJFt08rD6i3LWDvz1Oxa
-	 aKkB7I33HlxPg==
-Date: Fri, 4 Dec 2026 12:12:01 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Kees Cook <kees@kernel.org>, Marco Elver <elver@google.com>, 
-	GONG Ruiqi <gongruiqi@huaweicloud.com>, Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com
-Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening
- features at boot
-Message-ID: <axHy2fPB63lBBoGY@thinkstation>
-References: <cover.1794506262.git.chris@chrisdown.name>
- <8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
- <awu2R73hy6gULDkz@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3egL7HX
+Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-860f8b7b943so345197a34.0
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 04:12:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796386365; cv=none;
+        d=google.com; s=arc-20260327;
+        b=id14/US6DxMgZbX3btAFmOIyoOfanQgfUxoDDvzG8XkKo10SiMUc5M36pTFGuldLKp
+         thFMjbtwjMNxFtUz+7IvCrg0dMC8HeAxC1hpzgN41dkE6KhhVR+7j3sLDrFFH3HyTlFR
+         2Ykn0DpJoCbx78EbFbifKPwC+67oh33VxNJQ9DArXgZjG9j6D1iARviFM5PKZqHknGTQ
+         uwZPS16dqZdDl/bvVYMdjYslgzzHGBg20QYCZScU3kVZEn6oTst2w02naOMwnt8bK3Ak
+         RHmT1vxayX04AqVBhipjfDGZx4PS3Qt9X2n/ZFXBnjZXGytTnxOrXgVitvBsU4uxwn1L
+         TILQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
+        fh=tjCkfmLpZwj4xhH/aaRdAF1HhvHmC4QWLA2pC87cEks=;
+        b=sKIMgVprmicsYFELe8S6NP+AEC6wbbasHOGg5XQiWVI93vIugvFl3isgZXRwh6mQa1
+         6vGQQ87waM8zqzQIea0VjQCqVAdPkmuc8g43hovDa5zgI1St0K0eHculnt8w0VqWz3Gc
+         qaM8e4GRJcmwNXjTznof0LYnLGSE4bdWCiLylxxaOqdIlF1c5QE4qnEr3xuKmYrkTH6L
+         ZKaJKc2IgZj57M0LcBvEEKt5X7Hx13aJ+zIOKgImH/95fHMZPtCUUkbrorEaD/azb4Hg
+         6OX1tnNhIHIzpnlATL+S5HqNTCrfSg/n5f30d6TAsHmCg6Cad1OAgTO2OUXK9P1K6hMC
+         92VA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796386365; x=1796991165; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
+        b=f3egL7HX7D7Y/bxXi3rAaZPdfUzvE8rzrO8opwWTQOVQzuX4O0dGMaWPWtMjWEDol7
+         LzSI8iPB4nnXLyXCL1gXR5FvYgfTxDjWdjeKz26GeLPDyFy9R9YUB0M3YWRxaTFyInt+
+         w7mFxR+9uSowtqzuamP4cWZrL/wyPGgRRO3cQ41UfOfY04rRORgmWIBqjWKa7wqtX22A
+         Zd1vOtvMe525+Tr3fIidd1tgsmIFymlt3d6lVe9jkoSU6rq+hroyc2VGy8rWhFeFzpMb
+         VVy0LRHX0rXEExHn1YOhManzGSxzK01+WmnbIzPlXJmQepZKavYxv7QO7gSC0lMUz5h7
+         TLYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796386365; x=1796991165;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
+        b=xMT6JZFk5S9NE92xf5fzWqfItPCaCkxqA7HogP3injye8tI2ONOubKBeYBp9PixPUv
+         l8/Nm4fm8VfhYAfbCVWvWKs594P7PrbySFQ+SbWqc4DChf2Ko3mGu0uMKJt4hAnRSsr6
+         VMM+U1dmApqdtRCbTb5Cemno0DeSyRM9EyNnS5RwL3MWLJYr+YMJMipZB8joT2bem8d/
+         fF73nvS+KO59uuPszh323H+M+urZnAw2OlMncd041EmwxUaUl2rD+dME+zEWevXo7pRO
+         qVMFdtlX/YnKj83SbgeQomcsgpNXAN4QpZy2Fl+xEUZsF+JrkBH0SOCqpT4rTPQ5Ouaa
+         BPlA==
+X-Forwarded-Encrypted: i=1; AL+hErGrex+VqIbC4taFgepk6i9HqDK7ivqc4B9qLK0e+wlCuwYYuK97fF2rSeqTf8Li0UrEYNQwFp0UZhU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KqJMbdClEwG3U+ZAoJXamgH8o7YOp/l/wUA7sP4VTtK5AM4EI
+	DC4zQ+Dse3AnJTPeu5v6CoSN4BYoQN/LNcw1+z/aushtHI4CUyzTLsVSWm1N4G3Zdqh8VzmTuoD
+	0YdFPDgQgmIEpBnoa0W/lIK2dve9ddT0=
+X-Gm-Gg: AZFdTZdSUQoElaTpGmRQs02rIZWkiKdJZzpzq248VR/QlNV+FVSRo0eC56bbMAJvPL7
+	IbduEDNw/TRTvi8ugUYZm/ZMOGFgi3VAgefCDKoPmLnsqPpoTFXtUZjFIWDU4Uy2iyXnzaNYDdl
+	OL9RzTd9mYGAhRhVfjmBZ4rMyPEWIR/paYAxFwHB+PWSXAiGG1MtlxH27RlPT0Xni+TlJbIsNj6
+	/1/ETBJ2BnM5tBxAKLJc25DWQf5UNwtoM47Maxat6q3cdnx3y6T28gxlX/VN5nfirROMP1mUvwQ
+	ojpnE+GN0imWdvKiy0RYR8TiiSAuVl4qGEUOptYzBfKmju+L4GdJ/sA77edxxKXAgb4XPmekdmH
+	OfsHihGS0XW88Nl6ph4fqp4MNyXRIvoZboTQiNnexW/+1fulJTMoErYxdMOKx0/YQTjv7/g0A++
+	zK8XCX//OBM7zeBTf0EXG4UKAbzXJep2jh7gbqsM+MkQ4FHahpewTc
+X-Received: by 2002:a05:6820:617:b0:71b:44d:4fc6 with SMTP id
+ 006d021491bc7-71bf206faa9mr1511820eaf.14.1796386365297; Fri, 04 Dec 2026
+ 04:12:45 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,69 +104,31 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awu2R73hy6gULDkz@chrisdown.name>
+References: <20261120153939.81178-1-dennylin0707@gmail.com>
+In-Reply-To: <20261120153939.81178-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 4 Dec 2026 04:12:34 -0800
+X-Gm-Features: Aa3M54oaoVrSbR41ilh7iNRHX25SJpk1IMk9bouVPI4X0pZIST_AtcEl1c2rs8k
+Message-ID: <CAGEkeHdbSPH1aUPKgMUVjZc1t5_NkyQjysW5XSnJJ0BKkhBkdA@mail.gmail.com>
+Subject: Re: [PATCH v3] blk-ioprio: check capabilities before promoting a
+ cgroup to RT
+To: axboe@kernel.dk
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, josef@toxicpanda.com, 
+	bvanassche@acm.org, cuitao@kylinos.cn, corbet@lwn.net, 
+	skhan@linuxfoundation.org, rdunlap@infradead.org, cgroups@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Nov 28, 2026 at 09:21:11PM -0800, Chris Down wrote:
-> Hi Vlastimil,
-> 
-> Vlastimil Babka (SUSE) writes:
-> >I'm not thrilled about the "default to on". We usually do these features
-> >opt-in. Now our distro kernel would likely need to have these "disable this"
-> >options in the default command line, with documentation to remove it for a
-> >hardened setup.
-> >
-> >But yeah doing it opt-in, the hardened setups would now have to start
-> >passing the extra params to enable this, even if until now enabling the
-> >config option was enough. Also not great, but we can argue they are still
-> >the minority?
-> >
-> >Of course there's always the possibility of adding another _DEFAUT_ON
-> >configs. Not great either. Sigh.
-> 
-> Yes, it is ugly. Given that Harry asked for one of those [1], how about
-> a single SLAB_HARDENING_DEFAULT_ON for both features in v4?
+On Fri, Nov 20, 2026 at 7:39 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> ioprio_set() and the per-request I/O priority of aio and io_uring only
+> hand out IOPRIO_CLASS_RT to tasks that have CAP_SYS_ADMIN or
+> CAP_SYS_NICE. The io.prio.class cgroup attribute has no such check.
+> Writing "promote-to-rt", or its alias "none-to-rt", to it changes the
+> requests of the cgroup to the RT class.
 
-Revisiting my own proposal, the main reason why I suggested
-*_DEFAULT_ON flags is because unconditionally compiling hardening
-features could have measurable overhead e.g.) partitioned kmalloc
-caches.
+Jens, gentle ping. This has Bart's Reviewed-by, and it still applies
+cleanly to block for-next. Could this be picked up?
 
-For SLAB_FREELIST_RANDOM and SLAB_FREELIST_HARDENED, unconditionally
-compiling in the feature has negligible overhead so we could instead
-let them determine default behaviour instead of introducing _DEFAULT_ON
-configs.
-
-For SLAB_BUCKETS, Vlastimil is working on making it less expensive to
-enable at runtime (which is inspired by your series)
-https://lore.kernel.org/linux-mm/20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org
-
-  "If this is accepted, [1] should be rebased on it as it makes the
-  slab_buckets boot-time handling really straightforward. In fact
-  CONFIG_SLAB_BUCKETS could be repurposed to only control the default
-  behavior, while the code is always compiled in."
-
-With that, SLAB_FREELIST_RANDOM, SLAB_FREELIST_HARDENED, SLAB_BUCKETS
-could always be in compiled and repurposed to determine the default
-behavior instead of *_DEFAULT_ON.
-
-For KMALLOC_PARTITION_CACHES I don't have strong opinion on having
-_DEFAULT_ON flag for this, but I'd argue it's fairly reasonable to
-assume it's on by default when it's compiled in, as compiling in the
-feature has _some_ overhead already.
-
-With that and slab_hardening= boot parameter I don't have any further
-concern to raise at the moment.
-
-Does that sound good to you, Chris?
-
-> The downside is that SLAB_BUCKETS defaults to
-> SLAB_FREELIST_HARDENED, which this series makes default y, so a defconfig
-> kernel would get the buckets built in and on at boot.
-
-...with above we don't need to worry about this!
-
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks,
+Hungyu
