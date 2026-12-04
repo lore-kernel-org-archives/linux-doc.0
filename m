@@ -1,91 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421940;
-	b=XGhP8dj85l+uTKBazEblZqonGvjmKw6rEh9hCq2k9zRk/93oI9IuXkeibopj3VM8ql38
-	 zfHYSeajIMm/p3cBFXBfgugRgS8bw+TNjc9XEgy5i+tdoc68ILlGL4Fqpha1cXgpqfq+O
-	 GlrJx/d3bogoj55jQBvEpA0afPu3bSmuuQj/uAMZBGMLeNTsFAdnarHvPcKNvGqc0aD8i
-	 ly5ryRazCJfZZxoWf4VBoujFR7Uevw7eirnhJUpOMxDjPOgqcPTFN3SoXZv8xUc1JXx6G
-	 rhvFq+YSkoGaoTY72d6S/YuEQyQMn4MZ7/BPX0H06MMK1pXEcylLcOvAlQ3G46WhE1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421940;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	b=1KFWSP+A3jYxbY9pFzEIBW0pA8GWNEKVfqnXFXlxA1FbRVEBdjmTqVCLYfL7tEaNm5xv
-	 v8WjB0XyyLQHr6ebWhcvB3LTrX3AbUYDH2G8gdP2HfnUMZ4xXxuLjuC+ekDFvShgpFGPc
-	 zzxf3pDtNBFGg0oX/6mMrjcG/raVhchCCCIipnsjX///49R3LzfIBXAv7jPT7B8irYEFw
-	 cWEsKQGI5tYfjrA+asUh/6VFpq6ZDG2bqFObcZ4tqlnGhnFUAsJCUZ8ffaEGjCHNqE5zC
-	 VrI6KISFcZO5ALsuhFdYVV6jZHJRfYPXLNTe6YXzyzC/JCr9lLfPw8/czLve6DC9n/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796422236;
+	b=gavI9ia85w5QMugApwUsJs2LaIoiN7l/GXvS6Og1lR/QPqGxAdkNeWhejQDyZ5LedcSp
+	 JVprFWfH6M7GDYRmPdTM1X2zjUonpe2sxkBuDH2nn3yUYX4QF5tqV9jfNQF5L6tgxBFWl
+	 zjH5tdzX/vER97Pg4igKlsD0O5qzmRhWYJpy359ih2Fi6ZTttwjS8HW5PY0t2MbM3EY+p
+	 VYiJZdYCZGFHEwoc3YiAHQTitV/J2GOMmjuTCftHnBjjPsOSZ5k9Mc/oUmVhAdnXCVt4b
+	 faWC7PGgbID6FJP7oiW09s6gbZH58oGtBVQlJiGit+g94boKMuo4gQRhpTSLbBdC1Uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422236;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
+	b=pAaOfN7gl9mCi5jWBASWnio90nUA9duHKt+5F+G9HS6qX9J/NINJfxeuK7KeaDkIEbYu
+	 VHtDctAUXXrpevOltuJ/RjCBkiFX67eCLRnBp/IRwYh4actGfjhjhcxlHvsCWvqwltdgM
+	 xrfqd8fC7tbCQTc1K4BDFSA6JinncvkkdzHEQMhrJF8g9VE3aM/noLN/KDhnkgCCIQJXb
+	 0aNTUOKzYOYQ0MfH9nnklTOtVv8RtKIAjLBA7VZ5MaX1OagTESFrWUDcu4GhQxtOkJgKv
+	 CsI+DnsZaFVQOT0f8XOwgXgOI0dFdxzgez2vLblhb8IpTBdiPIMoTf3wmI3RK5+aw7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="3Da/E/5n";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010002.outbound.protection.outlook.com [52.101.56.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA03A606A322;
-	Fri,  4 Dec 2026 22:05:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA03A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5667F606A322;
+	Fri,  4 Dec 2026 22:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5667F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 7A00A40E024D;
-	Fri,  4 Dec 2026 22:05:30 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id TWfULsHggEAd; Fri,  4 Dec 2026 22:05:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796421927; bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=D0OLLXSb54K62f5uc1MW/O1vr5itsCPOnVDgXVkMhZfVZLz+i0NqEEGnPX5m/GU/0
-	 OYeQI9oYU+9KzA+f1qJyxcMGcGX+HtxlAG3U5GEa7qDAJA4F8XxmhSd0VAhESFQDYi
-	 LY60p2sKrAKubg+YggHVuM+55bJJwyDQCVy9xPnB2zGEJQQxzbzfcVwnr/0EEby+g3
-	 dZHzXwDriW5hWSd4CSA+PdQbf/AXGWiyQTfh0QUBhYhbRQuAqIBeHQTGJWnbEsLKUn
-	 DQPVpYF9/tm1iebWOf34RkM05zhqF+VZf4fIqpqlendCFdvZcbc02hRIKLXFDBe2qK
-	 5JAylQY0i+/09Dnt4ikV/kstaevcni5/s5jP1YVLloQA2Zo7YsELJxu0Xnw2CLv637
-	 wwksxvT8b8WwJsXuMTqpbCYj93ao/zsH2kpQSHcFIy10UJa+QJwC3hA2UzBJNa0iO0
-	 hr0CGiS2iAMMSU3zhRUPuoMGLzyILUO5M9Al6jT2x/7OXAhveNwdQglRgGeoVjmm3a
-	 OI694A28IPgAurLRVp9FeT2VK7lO7MEmO9PUHV+PVu+3YpvyQ9I1tYheOpyqflZh9O
-	 h9Ig5wCfF82IOwoL/I6dmjjjg9NQRt7dg7z54Ge2FNW06pGeWmAuMd5GeQNUJj6/Vo
-	 OmVHdmenrogL5zuVpthTA83Q=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4C4BD40E0219;
-	Fri,  4 Dec 2026 22:04:50 +0000 (UTC)
-Date: Fri, 4 Dec 2026 14:04:46 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Shiju Jose <shijujose2008@gmail.com>
-Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
-	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
-	Yazen.Ghannam@amd.com, mchehab@kernel.org,
-	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
-	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
-	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
-	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
-	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
-	gthelen@google.com, wschwartz@amperecomputing.com,
-	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
-	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
-	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
-	wanghuiqiang@huawei.com
-Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
-Message-ID: <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
-References: <20260726212812.89266-1-shijujose2008@gmail.com>
- <20260726212812.89266-3-shijujose2008@gmail.com>
- <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
- <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3Da/E/5n
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KWa0ycnwRaV7RWJebV+EFGcs7OX91oVWrs6BQQJN+1DrHZCwAMXG61KLSL7imHmraOFIgjKUDPtmtZ58S95L/LRy9+oM07os57fHJ1Sol6SEP93JtpqMZEFgduJRV5CQyjJpNTXTAWa6dgwBmoxSh/aFePfEWzk19seQiNUdBg/SGuXFM7In62wkQmlICEp+ctzcLvTgprBtLwGtflwoA0f8+rX3ZQfBWVLKvkE6a+Ii/etz0nmWnqLkceZepg0HbdTu+lN7QbiQi0DvTguF947Cauvn7kQx5d0puKe3qBm0d3loH4879Td6t1KZXRvW/fkpa58yHDEo8x3NChpbQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
+ b=JtX49qY/b/7rPKYJvEB/wPMNqQFkbOrZeCRI03DwbeyYB7L0CdBvYg4WNClD8B4+/NPjDwSARFc8WLj9OV6A+S7kQdpDiIu3nObuhb8uytPQVrhOyHGZgNLUuu5SAxosSKgKl1p7vwCilXANrVepmE1G2MwbkJclJXFhkjvyqwfxmS5gfrVHkA9EuFS762Od3LShD5Ahq/6s26kFKrvcgblhaE2vy5qDL4ZF5TEpSK1GSkA4cOln7ZRuwOHa8rkO7rWTqaFtA9UpppOhRgG2IXRs6Vn2l64iMME1FTNbUyoVN8rh4TDqI3oVn3a+6KOnTJOGNmZGNY9N/vEdflQE6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
+ b=3Da/E/5n+Zl3l1qpN2n1NLq1PzmO0qsmhYmVdXQOpOZQsXAfXbLePg5BeV3r/7VRAj6NBSR+6hVIM4dJtGpiwa5wvQkAgSNyjPgdso9I+i93AXOpPoAZihtbe0QZOvmnO4DFIrPvY/0GZ6VYAiFbdqe1dwACEeD4Yy97uEyiDLY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by PH7PR12MB6466.namprd12.prod.outlook.com (2603:10b6:510:1f6::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 22:10:22 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 22:10:22 +0000
+Message-ID: <d67efc1e-ed58-47c4-a2b4-79ef1d81dd0c@amd.com>
+Date: Fri, 4 Dec 2026 16:10:18 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 09/19] fs/resctrl: Rearrange top-level files in info
+ directory
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
+ Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <fe6f1e9ce6d812c1801115266720eef07831d6e0.1794437052.git.babu.moger@amd.com>
+ <29f43167-b74d-4b6c-93d3-0af22140e345@intel.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <29f43167-b74d-4b6c-93d3-0af22140e345@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SA0PR12CA0018.namprd12.prod.outlook.com
+ (2603:10b6:806:6f::23) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,30 +111,141 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH7PR12MB6466:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e5e8881-deb4-4718-b06d-08df525363d0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022075727099003|261009223027099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	1CtRMzP7Nt1q4CSH9i11KR5uw2i+ZlC+YbvtxYFdDwiPInbo85XTAYxgutkIc1aA/6hjBiOrEU/NQ/apq8OJVbCA3j9f1H9P0IEVUZ8rc/zJNC8lRz+xowpPNUFwKMuVNESiUt6NUt1d/k696In5ey/qlEFXkGiLzXEgc2VFqPiFdLiry9NG2QlbIQ0qfMCDmKUtXqkEDtfTd+iktr0IASQGEbve/OYskMzAK0todqJIvhLEw0bSruOm3/0GderpKz39/YmOiWMTWRUzFuQUJjfrmFAAL5Svrsj32qiN1nkPLA8uNouyc/DosJVsqEf9InuhS20AV+OfE4atUKEVR3+uVcufrOGGoNm1U5eKZA5UaaxhVOHLB4XN5TPcOwbVCgmRBMHfuEIZgMmKFVjVzYXAwt6aW7Q5384lztWuB4wDZon2A3bsY2jbVhrQrqWfcV0J+/yU2iA3F1zLnyftfxAeCpd840OyP079RrF6YHUa9dxmCI6byMLN57zOkoCLjmDVBb+gz5CSoslMbMwOYdQdz7/BY7bTN1V9bv5AZZ6LU6Jf6TdMOiwug6C/i25P9DUMTbisvMqxvB+SePYYCHY7kehu5k1cuJ+jwPW0vz8awY6YB3/Nxr5nmxxprGL5gMdqPSNYbO2VORPMYP6/6S85u6pPMIn8GCHdOzvQ4Fg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261009223027099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RnNSajBTQUpLWnRwVllIUXowai9BanZ2VklkNFU2Tk5yYjhaeThCOEhsOGV1?=
+ =?utf-8?B?K0EzU3A4TzdiNEVveVNhbG9ObUkvalBXTEhuZ0ZCM3ZwcU5TY2xIZUljdWkz?=
+ =?utf-8?B?MG1WdmlubDBnUXcwc24xZzg0SVFxeEtXWDFIdUdvaGl3cE4wTGlzM3ZoUCtM?=
+ =?utf-8?B?RmUzT0JUK2NleXVaUWxPcWdYWDMvdm10ZjNTdnIxRzQ4UXB0MTU2MHBBZ2py?=
+ =?utf-8?B?clhGZGZXcE1UVWhCUHNnUTdJdUpPUEpnZ050RHlLU2YwYUFHUGgydlc3QzI5?=
+ =?utf-8?B?L1F3ZmVtV0l1YjNMY01IZVZpL0RsUmw1RGVoYWdoUGg0U0FyTThZOXFybHhW?=
+ =?utf-8?B?d0c0VWRVMm1hVE95U1pwYytOZEJhSG1WTEdvQnZHRmZ1enVaek9KV1FLM0Fn?=
+ =?utf-8?B?c01DVFNLdlVUcnp4akhweENPbC9rYVFodjNmL1Q5NW9QSmU4ZHBCN09tVEg4?=
+ =?utf-8?B?K3czOWdUWlNYa0RZc3FBSnc2YWFHcXprbzU1L2Q0MFBOc1lzSzBnbGJuenpY?=
+ =?utf-8?B?WFJwaXQ1OERIY3hDbXBXQ0RPdUJKN2tIa3pPSHhoVFJKYU1HVlBIOXQyWWJ3?=
+ =?utf-8?B?cHRKOFFCcHR1TWtlaVJ5M1htUVFaSlc1OVhoZlpCcWVkemhIcElDVkMvS2VP?=
+ =?utf-8?B?T1loMm41NW9oeTJOS1ViNHhqYmhpd3hhL0dXQUcyY0RQL1JYTVhDT1M3Nmk5?=
+ =?utf-8?B?d0Z4ZStDd1N6UnZPVnl2TThVSmhyQzk2MG85MWhnMmxNdTlDYXNsS0hjK2V1?=
+ =?utf-8?B?K0ZVV0FxbkkvT1hsYVFiK2dWYUp5VUpBakk3ZEx1QlRkYzBwTmxYSUNmR2VT?=
+ =?utf-8?B?UjRHMkNxTkpkRUZGNmlSRmtrK01kTDJoQmtsa3hwNXlvOHNzVFpaSDhldVBo?=
+ =?utf-8?B?VEFzUFFPZ2JTWDZpMHBKSzBpVFV1a0FYUXpUcm9pNWhmOGlsd0daaWxoODdI?=
+ =?utf-8?B?MnJjenJWdjN1TEI0ZFR6dklwMGFIb3YzYVNSNzR3amhKVGpySzIxNXJhek5p?=
+ =?utf-8?B?bWlHWURZU2RrM05FdEZVMlBOWjNCK0doS0RoMnFKK2NLR2pDQVEydjUrR3NG?=
+ =?utf-8?B?RmZsblUrY3hiV0lOMmp5anZyVnYwanhyamNGbk9yd1g2WndYeWZ4dFFJZXZP?=
+ =?utf-8?B?R2FMK3JoTFQwZGJxRTJXcEtJZFBGM1l2REZkVWFEdnJRcXl6YlVrSSszT0Nv?=
+ =?utf-8?B?TGRwbDJudWdaT3h1bGs3bWxreG1BajRjeUV4SEwwOElxREN5ZW4vb2xRVnhZ?=
+ =?utf-8?B?N2ExVVIzaC9GT2xwTEd6UXYzRmx2OHZ0Nnp2RWYwZG5HSmt3bXNSeGprQkVJ?=
+ =?utf-8?B?clNWQ0JhbVg3R3ErdU93NlR6aERQMExrRnR3UHZZcEQvYWpDOGxMMlUwQXUw?=
+ =?utf-8?B?OXI2ZEpsREdVZXordm9NY21kSVZWNXJXbUl1dzRTZlV6VlZ3SlR3cHpVOWVX?=
+ =?utf-8?B?MVpTSE9WR1dHaXo0REMydmhlWjZmS3lxZXI3TjB4ZmN5WmVkUVpiVU8ybkN3?=
+ =?utf-8?B?cllWVHdVZ21QZTBnN2ZyZGt0YWF5MWh6bHhsNDgzTGVMWm01WThyOXQyMk96?=
+ =?utf-8?B?dTZjRjk4UWllWHBHYnhueHgrS3FwM0ZiU2hhU2lKbFZ5d1NsUVZYUnZ3Y2U3?=
+ =?utf-8?B?VDA2T3VQbEpJWldsLytXbVJyTm5Eb2RtdlhrSm51QURKNXR1RUJqYnpqRTdl?=
+ =?utf-8?B?Rm5nVmJtMlRqTVlneEVRM3lzRXVGSGREVTI4YkRIeGxsNWVrVTM5b212dlJi?=
+ =?utf-8?B?VWNaTmxxblcwMWdrM084RFFhNkFTbStZREdCYUNSNDJJQWNJQWFRQlFrVUVn?=
+ =?utf-8?B?MFl2WVA2em51QnFpcy9IVkdpTmpzUXZkQjRqdE5WOWpNR1lVVGZvaWt6QUNw?=
+ =?utf-8?B?dWhwMVdDUFNiVnh3Sk15NDV3bHFEUkJlVEszbis1UElmeVdtTFpMVU9NakQ3?=
+ =?utf-8?B?cDMrb09oVm5VZ0dnVWNpY0NvK0NndmZSa0hJSUwvVjAycWFkOGpwU2cyREds?=
+ =?utf-8?B?bzk0T1pyKzJIaDlxSHQzd3I0M3hzREVWUnhOZGJhNEhBZHNKbUgwOXlBVGF5?=
+ =?utf-8?B?aVVuUzhIUERHSmszNnNYQlQzamk2cWdHMXRvdzZoaWExV0orNERBZWxRTzky?=
+ =?utf-8?B?b25Jc3Q3cTdaNkFIOVF2RkJhWlJUbjJRNmtGVmJENGlxWGpVZkFNb0lXWUhL?=
+ =?utf-8?B?VGI5WC9lMGg1N1BOOGFtbnA0SWNaRWxrRWxFMGE0dzhhQ1FRZTFnYThOL0Y5?=
+ =?utf-8?B?Z3FRNllJdjUzM1gxZmp2dnNjWTV1ODU3K0JwdS9lT2xIdmU1RzVpUTZ2dzda?=
+ =?utf-8?Q?Yuhq2BcwofQV0DVc5Q?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e5e8881-deb4-4718-b06d-08df525363d0
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 22:10:22.2495
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: u+R2ngyLt2kYb+mHCSOY856CxFUGLkjZI2hth2AQEKY9wQtCvpAks0063CB3e99i
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6466
 
-On Thu, Dec 03, 2026 at 10:02:07AM +0000, Shiju Jose wrote:
-> > Why is it so important to restart background scrub when demand scrub is over?
-> The restart background scrub was added log time ago based on the
-> feedback/requirement from the
-> Jonathan/community.
+Hi Reinette,
 
-That doesn't answer my question.
+On 12/1/2026 10:54 PM, Reinette Chatre wrote:
+> Hi Babu,
+> 
+> On 11/11/26 2:44 PM, Babu Moger wrote:
+>> The "last_cmd_status" file reports the status of the last command
+>> executed by the resctrl subsystem. Since it is documented after all
+>> other files in the info directory, it is easy to overlook.
+> 
+> No. This just makes up this strange reason to justify a change that
+> is actually needed by this series. The _actual_ reason is that the
+> documentation contains "Finally, in the top level of the "info" directory
+> there is a file named "last_cmd_status"", so it's written as if that is the
+> last and only top-level file. Since this series introduces more top-level
+> info files the existing structure needs to change to support that.
 
-> > What is that unnecessarily complicated synchronization even needed for here?
+Ack.
+> 
+>>
+>> Create a dedicated section for top-level files in the info directory
+>> and move the "last_cmd_status" documentation there.
+> 
+> Needs motivation _why_ this change is needed.
+> 
+> Consider:
+>    The resctrl documentation describes the "info" directory's files
+>    directory by directory and closes with "Finally, in the top level of the
+>    "info" directory there is a file named "last_cmd_status"." The text
+>    assumes that "last_cmd_status" is the only file in the top level of the
+>    "info" directory, leaving no place to document another one.
+> 
+>    Add a section for the files in the top level of the "info" directory, in
+>    preparation for documenting additional top-level files.
+> 
 
-> These synchronizations were added in the kthread scrub monitor function to
-> fix the corner cases reported by the AI based code review in the previous
-> versions, especially during/after simultaneous cleanup in the
-> ras2_mem_drv_remove().
+Looks good. Thanks
 
-Sounds overengineered and not really necessary. Lemme take a stab at
-simplifying it.
+>>
+>> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+>> Signed-off-by: Babu Moger <babu.moger@amd.com>
+>> ---
+>> v7:  New patch to move the last_cmd_status in new section.
+>> ---
+>>   Documentation/filesystems/resctrl.rst | 29 +++++++++++++++++----------
+>>   1 file changed, 18 insertions(+), 11 deletions(-)
+>>
+>> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+>> index d13a4998ee7e..2d672bbb69be 100644
+>> --- a/Documentation/filesystems/resctrl.rst
+>> +++ b/Documentation/filesystems/resctrl.rst
+>> @@ -529,18 +529,25 @@ with the following files:
+>>   The upper bound for how many "CTRL_MON" + "MON" can be created
+>>   is the smaller of the L3_MON and PERF_PKG_MON "num_rmids" values.
+>>   
+>> -Finally, in the top level of the "info" directory there is a file
+>> -named "last_cmd_status". This is reset with every "command" issued
+>> -via the file system (making new directories or writing to any of the
+>> -control files). If the command was successful, it will read as "ok".
+>> -If the command failed, it will provide more information that can be
+>> -conveyed in the error returns from file operations. E.g.
+> 
+> Reading this I believe the original text has a typo:
+> "more information that can be conveyed" -> "more information than can be conveyed"
+> 
+> This patch just copies it as-is but this seems like a good time to fix this.
+> If you agree, could you please add the fix as well as a mention in the
+> changelog ("Fix the description to say that the file provides more
+> information "than" can be conveyed in the error returns.")
+> 
 
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Agree. Will do.
+Thanks
+Babu
