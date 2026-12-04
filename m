@@ -1,143 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424373;
-	b=WjU/K/3WkI3s/2Ht4ec6TaaE8m96Mjjf28oXShvBNyoeKACnJVRSi1TkJosQbY53qD8p
-	 Mex2AXc/Wnf2UN7B0syetN5XJjQjN6nhi9CO1jnPXCPDfv0+0L3vozMRQ3qG/35Uv1uU4
-	 96IxdWSVFpjXEHcijuTB/KPVutLSFNPw8CVaq24llrakJ7qG15+0JmMXe3AtNwmZFZlXR
-	 5ZSt/3JUDn1IlYt6vdreY6UgO5k0vyjFk8WsGDLAwH3whXtt+jQ0I5ZY8q4EoQGh5U7wK
-	 GXEa1SXCpdcUiWBjdLRZNbRhWgpJ0Md1TIzCxST5aNDl++cCnJlZUuPZrALDic59+Gg==
+	t=1796424790;
+	b=sHTJxAZnhXA9AjZ0sgzHM2mlJHoI2JZ4Qf+rzoa3wV51VSKN45UTfLafRjgux4H7Ndph
+	 6rTCDisBy8Vdf2Y+qgc4wH+qFpKkmoKwVN4VsZVbTx/PzqehZxoGvll5Fvx6zIh9mXrJ9
+	 d6qG28UrqD2YYVbM08MFCxzlVOBhG2CSQ4KnF88Wtk2hzGfKISMk6lQOrc/MSFeQwm4G5
+	 K/VpDfbO1jSu/2BKTsUwRNIoY67hS4LBDylIphm7I42izbc7BI89p50OKxucISaN64Hvs
+	 jDlbzpCDD+DUATd0kYzGHycX6dWWw3hHhQLTLiOV8tjvhnL/1G/US7x8lSaY+jYisfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424790;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-	b=VtJ0zWqQhB6PBrqEPZQS0+i9sd6U8ZIKiY+5s16y+UustgTO8pdMys+WGeJbTu3QBA44
-	 0Ku6+Vgr9rRw7O9fynsnrVx0WJjkfi09lNa9VTjwspwxR8o+e/YLsLtpyqIXp10D9H/zS
-	 boGB4QHkmQ1ZLfC5nZ3ZupIAVf/ojh2kbx7aLEwCGZa4XJMmjAGFCwxzK5uHhVMgV3nka
-	 VPzUkANdjxJ1J73b3bNSIy4WybD17ttrE50WoIwCR0rXzYsSZAGESnLWP2l1P+TAL0EzJ
-	 9trxWO/2NPZlKtZTI4GtVY/2zlzphd86ao0nJuGTibEDvgC0NTdWJ8oNijLKmwhWgyQ==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+	b=acprMbDtvxJ5nryijhhuQNkzVemcDPnxh5ozsN8eVfcoIZiZtR0YFEJ8Bmy+KhVbaA6t
+	 p6okG1qtK/5vxnX97/i90FRthVqRkLzREhYaAEOzwrLaK5n/8H5oMz0mb3790Yf6dCAwj
+	 oR2fmQPS2sonSpBfQdrkJiE7lh7axNXhD/SPXaWqwcYJPU/zLMbV91GRANUGjIMFtw/JL
+	 ANkxWZmMOaeXy0TMEaPqI+WGlFEmCKYX+LTyrVCCW0260fsM0cVPIvxTo2QfwhHb6Gluz
+	 bCIyQGDRnito29HD5vaKVymsBM7KHWLojShW/pW5yNMiX/tkr0cntDJ1of8KPSG0YKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="L/oV7YTE";
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exUXWCN1;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A62F606A330
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 22:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A62F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C94E606A322
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 22:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C94E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L/oV7YTE
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so1833680a12.1
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 14:46:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exUXWCN1
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso1040882a12.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 14:53:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796424372; x=1797029172; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-        b=L/oV7YTE9NrFmS0cNFak18rrcaAPGOonWu+beuM8YdRytt/IgipuPAeOpIMME1paVx
-         6oqPrDTSGX+6JuXMg9MOSwHWpnUSugWy97xlcfsueWT53JT1uDLkebV0Z89YyAjA8oGL
-         QK0F2armRddmie8PXvfMSI0EJgc/ATqEd/1tRGVFERMHy/3STW9Bes1S1bMBjNytGC7z
-         /LWRs5u3AjdwM/7nXSi0fTxswoThoVqhO10gz+2A/jeZ9EPDle3DolYos05Gu8mi5nh+
-         Qutcph892ai7yWe1p6gqBn8KNe5N0NSaK/9gFzcSpU+ugS0RoBwlDxau5+MyAB+3XBLG
-         zkSA==
+        d=google.com; s=20260707; t=1796424789; x=1797029589; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=exUXWCN196BZaNdvDE50JMQo3pbCN0TRbbd6Vf6utBlBwse4IzdublAKdaIlT5PKqV
+         0eJ7FeRr1wBlbzjC9amGGzALOtW0vvBB86zVlaUHtk0aLFyxbbUO9P9LUzm7YalM3AYa
+         Q8x3kyqWHjExUTXf0uIPfkY2lFIqffHboohgfrfVM+xzp9lOnAyxRMwW6crjZNk14lHV
+         7wZ56ndn0mLnBEsi9bUlQophcic9ULx3AlYLeKLBuubgrYq4QWk0KzpC4rwxHNs9NVEH
+         VwMDE2bVqsZ4HoT04IDbUJfKe58KmXA56VpscPVAad2+6xUCE3HTRmS1K+eVm5/Zv8cC
+         JHEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424372; x=1797029172;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796424789; x=1797029589;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-        b=dEV0bJivTzXnKpS62+kv9asa3nHM0HZyFOJa2JI+8SO2xbdald1srRazMq4sYpG30n
-         s9QzY5r6acjUIAUZl0cRtnNOLwbLQ4+4gPqIpXJl+5HUHo8RgL1+8rtQR8WVnMZT3uMN
-         MPImzXFo2wcxOsrPwe6Va1mLzZjsbAHQMlSEp8hs4wnmDvIOjnwqFvk1zRB3H83WcuaZ
-         RHKTqi2HhfWtYKgiON1sZgcSJj9uvTREXllQmA416SJ8P7gR1P9V/46FCZ4hjIzEwsfr
-         uGN5Rr8RwQo9XDW4P8SBjfktSO9ydEUftlh1mte9RjeuIWrr2IMy6jp5Pr563rXp7z+w
-         SiTw==
-X-Forwarded-Encrypted: i=1; AL+hErFAyS8rLf6C4r3pmHN2WOfBH446AN9UfxVtHJ1GX5a01DAxB4fLYdbonf++h/qMwkHFcS+bN7I/ycE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGao28t/F3u+bLm8ugEhdb9hJD93RRw3BUG6bpH2q9jtLQ3J8U5
-	dv9f7YlZzTepAUCBUUJPYMAEl1IRXUyvVTYLbMm5mnNfilQRnS79CzZzWkyEqqCiFg==
-X-Gm-Gg: AZFdTZfLHyoCp4haulZbLWSP7UstzRxFvSE3y0XtpHIcJNXNW08GscFQm9oYm/j0D6C
-	jXJicDdjsPYdsDEE3ETlNwi03lCkX3ZrMiteYQyg7gRknN+Phx9Nzcj92it8MpD0pQQgRGTWzn7
-	uSsRFpGVfSoJbRwnXln8rXPFREv9T0O9pSnhDNku/c1fOfPhOi8CiblaCURW71S7/ErWe/5oWRm
-	jZAaxAStTvyDeI/F4MzND3+0RQi+wJUozE4bUab1kA+3k4Qq4DPVis6JUsxut6vt7HuYCGOYFbG
-	W+wQ3SQeX4gQl65dVPCSIfypolAfs6upMf0Dk812CtTbmaWWfB+kYznLzk6wgiikZlZxvSQw1dY
-	Bv2nRhzYKLvneOFI9y/Sm6+4CsKdKYkp+w/4d6KPPGl4qSkzouAEvCJP2VNkbZSs4zu/kYOFrQx
-	zLjffTgM1PDpr2rXoVgvK180aqdU7PZVo2YY2TQG8vparUmv1Zx9UyU+BiAoh9IpiyDVEXGmTLs
-	t5mO5FnwaZgmLZ47Uqok+oMFDvpgbDCcpKSO6kdI2bCjKnd234aWvDKJVPghglhwS6Ctc4hMHLx
-	WzZS4m4WzZbEqStjy/Nag0z4VMC9Q6Aa23kxNCbVAnB24WiZa2veXp03uHvj3KzC8Ic4uGwU71a
-	7EuEBaMlM6wkzEkxHApY3Vt/z7MmWu+lth2Yyh2YsLEQz/Lnv/EVVdQ9jWSMxZ0+lutbqWAYwjN
-	CfThBC7EyPcrHTT2rTH+h9mxNhPaRNCIuNZuWqclwCiIsdwvRWJb/+i3lt54uakcYi6RAtj/uMO
-	I7swj+P6+m7TSWxRgZeGYr3Ph7IZuuTkU7huV5WMA1th14Z04RYvOYVsTCdDowaTgYoTYLhh/nr
-	IrqwdoVGXQ4xXvHG9mIYwp4cdXsQ3zYDLs540ysRW0A=
-X-Received: by 2002:a05:6402:c746:b0:6bc:3179:8ed4 with SMTP id 4fb4d7f45d1cf-6bcc192da07mr2111854a12.17.1796424371566;
-        Fri, 04 Dec 2026 14:46:11 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfcd34csm1311998a12.17.2026.12.04.14.46.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:46:10 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemb@google.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	ecree.xilinx@gmail.com,
-	andy.moreton@amd.com,
-	alex.austin@amd.com,
-	linux-net-drivers@amd.com,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	izaiahsun@gmail.com,
-	zirajs7@gmail.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the header they describe
-Date: Fri,  4 Dec 2026 23:46:10 +0100
-Message-ID: <20261204224610.237968-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemb.26a81c70aad48@google.com>
-References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de> <willemb.26a81c70aad48@google.com>
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=QRUAAGn1SPtWP2nKOImPifvsZNvZY0LHzPaGsQ1N0D5yKna6jPoEqO7DxFYk2UUjf+
+         KXyd377fkxWn/3pnk0GHDGywfpgawNmxHwiz7OtWndNHRVcr30jQIdQUyXB30a7oVXOc
+         7prnE4P5SpqcH0Tswof/eX/0t3Z62pCNU5JLawOdOhySUG6LcCx7mff2fwyw/6+wJqom
+         playQ25Bg6KYX49UHv/UsTa9uhKlAK5fn53Nj6gEkq/amlijrmpVSVmvE+CYfkn0UZS8
+         BVXGGug2QmkYi2n4j07XHQ4hbk+LcrglWJdJzuiyKMzFBhR/fov7jRK8usYnHt1PBg2h
+         QZqA==
+X-Forwarded-Encrypted: i=1; AL+hErFXiT4OWQRr6jmlnGrTLnYNrKerBlbkFX8sYxhvuMQPABcNRVbD3eeMjVdy0FCFVyh6s5UEGYR1oWQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jgXZYUNLsJKIDpuDkK0/0v0Bq7oSCy+tbxdp35EPjhThJL2bT
+	tkCc7qDEkZyD0Mfkz0iR3iWSbmc5wrIdJOW3df8eIaHqFNLteLVjOYRYHbgPIXLbbw==
+X-Gm-Gg: AZFdTZdlqxRMJVhHEW9fvDSl/mOM8AlKYxl2k19TEpwC4qj94o99JzKBgiAuX8avjci
+	sRZwriZnp/KTUtdSf/Tvb6Yq+ZwxBNISvDC4XoWurXf1Ljn9bdJ65fEuN2JB6lYcxTdhc+BqUNs
+	8K3vnykCqByGBx6CTTg3g3dbwwlBhbaqC79yakJUox8BsmMxBmo1WFn6SF2ZkLYp9jCQ3qPktXl
+	CySCbjsfBSEtmbovG2SkHWZga9cdvA6Tx4r18bRb8hRdZBGRyL/xzDPh3EM7DR/rruC+pldIUKr
+	n13CCYW5zayif0yk8KO/8pKKiiNHWclfS+LW3TSAsdUEh1BJA8JdYoIWiDj3KjZ4hvo4Lj4Au7x
+	CzSsgc+3sIr+TC1xolW9qx0Y4SM+Ebm5nmHcMHwqiuXgeMFS6RCyIaoaNSIzD4mtfRXAUywKzD9
+	rjyQFAGR4v9Q/FANWDXSuaZFbVQYpnD9BdVjwnPzGhHyugFJt4eOsES5nbntqXkMPD6bqlN1aq4
+	36HwF5LHHyeix4uX14kkUZNDFKOy9UXv3N0+6foHL02KpqRVlX87vhGzB+TKVq7aZuNgGmDdwju
+	meFe76mRBR+rahwKB68wGSihpAMi2j7s6T5UB0gQarjIQs1TPc5WomncDDPn+tSQJ4Y5E15lFcq
+	Y3kHy4nb5m1I=
+X-Received: by 2002:a05:6a20:c998:b0:3e2:8114:12e3 with SMTP id adf61e73a8af0-41562226d3emr3907597637.41.1796424788923;
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12358ee24sm2073148a12.11.2026.12.04.14.53.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -146,32 +88,77 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 04 Dec 2026 14:53:07 -0800
+Message-Id: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
+ Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
+ "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
+ <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
+ <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+From: "David Matlack" <dmatlack@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
+In-Reply-To: <axKnTqO7TXbMx43H@wunner.de>
 
-Willem de Bruijn wrote:
-> When !encap and a stale skb->inner_protocol remains from an earlier tunnel
-> decapsulation, does skipping xfrm_output_gso() without clearing
-> skb->inner_protocol cause xfrm4_tunnel_encap_add() and
-> xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
+On Fri Dec 4, 2026 at 3:43 AM PST, Lukas Wunner wrote:
+> On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
+>> Allocate the DPC capability's save buffer in pci_dpc_init() rather than
+>> in dpc_probe(), and report an allocation failure, which dpc_probe()
+>> ignored.
+>
+> Good catch, could you amend dpc_probe() to handle the allocation failure?
 
-Yes. A tunnel that decapsulates clears skb->encapsulation but leaves
-inner_protocol set, and the xfrm tunnel and transport mode outputs take
-a set inner_protocol to mean that the inner headers are recorded.
+As you pointed out in your follow-up, a failure there only means DPC
+Control isn't saved and restored, and the per-capability buffers go away
+later in the series anyway. So I'll leave dpc_probe() as is in the next
+version.
 
-[...]
-> qdisc_pkt_len_segs_init() then sees a negative or invalid
-> skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and
-> drops it with SKB_DROP_REASON_SKB_BAD_GSO.
+>> dpc_probe() runs when the portdrv DPC service binds to a port, which is
+>> long after the device has been added, and does not happen at all if the
+>> service is not enabled. Until then pci_save_dpc_state() silently saves
+>> nothing, so a reset in that window loses the DPC Control register.
+>
+> That shouldn't hurt.  I think the expectation is that until the
+> DPC port service driver binds, the DPC Extended Capability is in
+> power-on reset state and it's not managed by the kernel.  So the
+> kernel doesn't have to care about restoring it.
+>
+> Moreover according to PCI Firmware Spec r3.3 table 4-6 bit 7,
+> the kernel is not supposed to modify the DPC Extended Capability
+> unless it has been granted control by platform firmware.
+> It seems this is violated by moving the allocation to pci_dpc_init().
 
-It does: after fraglist GRO inner_transport_header was never set. v5
-clears inner_protocol in the crypto offload path of xfrm_output() when
-the packet was not encapsulated on entry, so both modes record the
-packet's own offsets. The selftest now forwards a decapsulated VXLAN
-stream with rx-gro-list on into offloaded tunnel and transport mode
-SAs; both cases lose every segment on v4, transport mode also on
-net-next, and pass on v5:
-https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
+You're right, thanks for catching this. I missed that the existence of
+the save buffer was also what kept the kernel from touching DPC Control
+when firmware hasn't granted control. With this patch, and through the
+rest of the series, pci_restore_dpc_state() writes DPC Control on every
+port with a DPC capability.
 
-Julius
+> So my impression is that this patch isn't needed
+
+Yeah. I'll drop this patch in v3.
+
+My plan is to keep reserving DPC Control in pci_dpc_init() and have
+pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+behavior of restoring DPC Control only after the DPC service has bound
+to the port.
+
+The one difference is that pci_save_state() would read DPC Control on
+every port with a DPC capability, since saving reads every reserved
+register. My understanding is that a read doesn't count as modifying the
+capability, but I could gate the save on the same flag if you'd prefer.
