@@ -1,67 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383330;
-	b=Zh7AYJXGLucxi9uhFYi2o4DcCIpLh+DZ9OwkZrj4AeTivY2+XaTGWHn0HO0WYjyAEfyR
-	 ADGK8djvP7SlR84/Szn+yk2HDoTLLPOP1xQVVRSwAvifpEM3NSYHhu0zNdgpLFJYdKDsF
-	 PmFZAs32085cqXy+sAqkzfVOXS4e9R4eNFvTSU5Q48/O4ddLiWWJfotEOxIGZnBtv+yUB
-	 uHYVZb+GlOpVyH9uTlwAGJa3qS8nNnlux4VuPCt4jnXLEKkWAIBIwVeBQurG2TF6avi0x
-	 H2H7eP3nb2SNasbt78ozQyAAIgbdRCsoJDc9/DLegOK2W6mX70wBaSv2VKAPS+Jqppw==
+	t=1796383522;
+	b=IcPxveg9aEN78jSsWIqPVxDblmHeHgzUrIOciVTQYoh0NaguMsfBaDeB9uXxqk72/IjO
+	 IQFhS1DI7ScAqsL41WOOtLhGsZUpKbt81LL+ENMdVXq7la1LLnCMfu6Pgc3IJj2nAypLZ
+	 X66gQC3MA2QZj0XNIGZWQSC5MToi+s2eTWzybdTGmgFMbjLT37yWPr+L8T6DbK63i9VWq
+	 8OUWK/EMZM4fENo4jQQI5GdCi/pAV5kuMrLsBFd/08WvwsWeR/rtZajcbONdQI53ZmDPU
+	 4SeFGG1Qrdwqrs89B6cW6AuwgS70UjK+ytbnI8qaZbXruRuUo7MUuPzJkGnMjXRwI9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383330;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=T5mlCcYR2P9c+Eaoea59WiT5hE4mxxwkCvVQHOBtC58=;
-	b=5VMLWkZEtHRqVGBFaAxASlY1rbSxxR0UyXJkElAI4HWsccXoq3ZKmAf8LqsgwwQzOcha
-	 v8cUKcF/Z4ZN/2ERlW7CPwu8QTw5b0UJXfLrIyB6evkgUQOrvPYQlRhtKX+yo1xN0YVcs
-	 GWETz3EDdLQP0rJcrG6ScczjYbBBoFMMYstWF+JaD4SfM5jRWjRrClswCMqytoalKZ5pG
-	 kdQrKWGQeQ9s2dAmsfbFVF3855DeieDZU+/24RWayZo9Liew6XGvp0tZbeWT1njZZrJL/
-	 fzsLI0gtlkiZFDcofXQN1tNR0ey+gF/leHsRwIqt75Eq8tNyOL4yF2y7f3u0DbQK7+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+	b=WFGXY5hwrMHDnGs2iVd+e7bbw031mhWmnfVbMMbjuHA/FerpuPhIhINBXay3yJeLjJAG
+	 v7BXIX2RiUssnMmr6qrdyBH9qaM9QNAbykm/1Hg1pk91pQwZ9Oq5Za4wEyjNkVdQzAfFY
+	 Bv0hAs0QgBNIWCr/8yO0O4RgSZ83kjoQhtugY6i2vwOHrPNRhmPj2OpbVGQkLBEEBtyDu
+	 3h4sEh6ee5gCA/KAWJN0QRWcAp78GtGy4MXZ8WjNCmrM/FleKbaAwzxYY4QHYXMpt+vi2
+	 1QOymhnt0ygDO1BV3ZmhSQ182L8vzvTfUGtDn9vHea8yIRkfc4zObnxd6hcmi9UZTWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e91ljy/Y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04593606A322;
-	Fri,  4 Dec 2026 11:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205B8606A332
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205B8606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e91ljy/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3B41F000C2;
-	Fri,  4 Dec 2026 11:22:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796383329;
-	bh=T5mlCcYR2P9c+Eaoea59WiT5hE4mxxwkCvVQHOBtC58=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e91ljy/YhY6FXQiFJuoeqWFcnqgFSNCbAiLRgNcYIZpdwmp3NHxBJfpVAE983PZjD
-	 6hq4m240ndFVch+AnMziSq1J+dsr8n9jbjeIzixpg2lxUG31RzBLdnEUTdjnLNQuUK
-	 /+/iqR7NCrMJkgnc04wvu6f4jwZmF3P6Fr74c5jKlZfAD/tAgSWjnTWGfFMirfsL+l
-	 7rOT66hpvkiiefTmWC3yQ4iDFSsKEOcFnbFY7B1WLlLglXl1Itn9yQAbdD/i8NB1+4
-	 7/8kKG4xJQEXY6m3IQrPMrEGmwOwsQFB0wRCW37+cKKsNEguTJdhoyNu7McuJoWfLA
-	 jJxCMs55NZWAQ==
-Date: Fri, 4 Dec 2026 11:21:59 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Zicheng Wang <wangzicheng@honor.com>, 
-	Chuanhua Han <hanchuanhua802@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, tao.wangtao@honor.com, zhangji1@honor.com, 
-	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, liam@infradead.org, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/5] mm/mglru: walk page tables under per-VMA locks
-Message-ID: <axKhUdzhlqgs4DNY@gremlin>
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
- <20261204103856.71027-1-wangzicheng@honor.com>
- <CAGsJ_4xbvgmZ-prxJh7ejnPw1CuCpEMNE6FBD6_DV4DJyMRWng@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso9061065e9.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383521; x=1796988321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=ddk3fZD2g1hUyK8ARb7V0HOlC/4lUCFaimpMS5l8FnHbwAB6MmoMoLKkUn7I5I3PCL
+         0lfXbbkdf1fdKm1LTNzJ21OG/oI2R7miO1NNXspO+5DSBjM8uZIF5xhlvcWgSa1nC9dA
+         CWED30KtxwTNioWhHs6Z4v1WG/zFmyDt239MknOvm/oAOpYuI7UWDlQVm+C6Q5/raaUn
+         Aq7e0JP6yhfsiHiTdCzici4rtuZpVKrvgdlByZXXudB5FpNib3V3Ya3M9yPOYnexQbZ0
+         Ly/iZa8re52O69B6Btsh7IIE/vhsaPXnAVzpMC74zDDY7/W0M/aHUQ6rNokkV8lNt7a8
+         qmmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383521; x=1796988321;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=tqVM5WwpuJYw85Zxcx/hWFbGdjoc5xo2x7+Mm5wJ2frcvXk5gX6pN6gBvt4wYd9pRC
+         E5GLR6J7Dt6xROR3ATkjb4gc2k37aCZnL4/kO1ejX0TDD6qPawjv76+T7jtgRL5fTHZH
+         ukJJXQwc2V5bHXdk/tcSLy8mLuHnpHp9qjaGBskFDxxYiDyGANCsithWcl34nYnWDsR8
+         X67FHiutv30y1Vyo55S9hXe5H4GqjJ2r8g4OKJ9+gTV6ob/OEnbccO02Q5fBdB5cTBWv
+         FcZmqA9sNcG/pkwj4ltGkImpMuwY/wNdCI0m0w7F82xcyrozcju44cbXM3yiiePzKS2u
+         j0jw==
+X-Forwarded-Encrypted: i=1; AL+hErG/fQ/wxnXpZt3kTblUPuFC3njKqS6f1gc54HVVgxQcleiT/UYI0JUW1+E7xj40Vv5GsiNJzuKN/h8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99R9/r4SPf4L7aeIPfm9YVAbmDiydi7or2zLuESKpMq9KVpyu0
+	l6BaKItiUmuxebZc082fbQkrh/DDeVrFRx9y0jXptbItpX+l265ZRRNP
+X-Gm-Gg: AZFdTZd2cQcQJL8m7F4pqpbJWcQzKJwkuzCzVIbtoEZQHGXiWQaMOYLWPix6tXEimZp
+	PWhA4ta0xhFOF2P/5SQbA5Xu9ISAq3c5cB8eIfE2hlgfOVdBOAFJmF4AtGfnee6wTm5eAoQXKjs
+	TsIJl5ZB9yHivKZ6i0NyIvYvrplBORUNxH9aWkudCZIkLh7UT1yiqcHv9yURmgWi1Hsp7LoiYR+
+	8mDWx5/y/9lP3xjkusF1qMFM7DXvvo6iqTINz2d3w3Fip10yy+At4VCiEUs+2VW2Y2/L+2KH46x
+	17l8iAfKG4Lhu4K8ZbgPxkiaoHuUX6jSQ/78/vnQXGFhuK2mkyq92BtQY0L1cw2YlzEdrYqOGMs
+	OzqZ3K1D1IghysG6phSNEVnBgi/Bn8ppW5Jyk8ADcwYK7os9JRptXmGVaH5RQ0ARqRYU8ilK20Z
+	VplmqPmkpeiR1EHcllWEP//DIKsSAx3bc9ivJyBOCp7x070RU/HyTOVvMA+OCYc2gecTLQKGlrw
+	VrbMTsRczefXtrJfEsLnSEGjvTcomroMFHLCDby2acruaqDNH9uxvfo6DD0LFfBz9SRFXyTqzxo
+	lonUNqE65l9tbgtwwjEGaYxFJ+8JLzn9WW/jlTTw7DWb2ytWM9/C9fs=
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr32560875e9.27.1796383520553;
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm4738037f8f.28.2026.12.04.03.25.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
+Message-ID: <e47a9751-8950-4c0d-9eff-6de24d1a0b1e@gmail.com>
+Date: Fri, 4 Dec 2026 12:25:16 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,64 +92,95 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4xbvgmZ-prxJh7ejnPw1CuCpEMNE6FBD6_DV4DJyMRWng@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 23/35] mm/hugetlb: check EOF for UFFDIO_COPY and
+ UFFDIO_POISON
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 06:43:33PM +0800, Barry Song wrote:
-> On Fri, Dec 4, 2026 at 6:39 PM Zicheng Wang <wangzicheng@honor.com> wrote:
-> >
-> > Hi Suren, Chuanhua, Lorenzo,
-> >
-> > We hit the same stalls (140-250ms mmap/munmap/mprotect waits on
-> > SurfaceFlinger and Launcher) and have a measurement that may be
-> > relevant to the try_lock_next_vma() direction.
-> >
-> > In 3 dogfood user traces we picked for this problem, each with janky
-> > frames over 500ms, a direct reclaim task doing the aging walk holds
-> > mmap_lock for 140-250ms. Over 99% of that hold is spent runnable,
-> > waiting to be scheduled; the aging walk itself runs for less than 1ms.
-> > Each trace has thousands of direct reclaim events inside the jank window.
-> >
-> > A finer lock narrows who waits, but not how long. The walker runs with
-> > preemption enabled while holding the lock, so a round can be preempted
-> > mid-way and the lock is then held for the whole scheduling delay.
-> >
-> > Since the aging walk itself is already fast (<1ms), could we simply
-> > disable preemption during the walk's lock-hold window instead of
-> > changing the lock? We are testing a ~60-line prototype (no new lock or API)
-> > and will send the patch and data separately—mainly wondering whether
-> > you would prefer bounding that non-preemptible window at PUD or PMD
-> > granularity.
->
-> Hi Zicheng,
->
-> Disabling preemption for 1 ms is unlikely to fly upstream, as
-> that's simply too long. Now imagine 200 threads doing direct
-> reclaim, each in a different memcg. That could result in a
-> cumulative preemption-disabled time of 200 ms.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
+> hugetlb_mfill_atomic_pte() checks EOF under
+> filemap_invalidate_lock_shared() and holds it until the folio is mapped,
+> such that a concurrent truncation either unmaps the new folio, or we see
+> the new i_size. For other file-backed mappings, mfill_file_over_size()
+> checks EOF for all userfaultfd operations.
+> 
+> However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
+> where the new folio does not go into the page cache, and we don't check
+> it for UFFDIO_POISON at all.
+> 
+> Consequently, both can install an anonymous folio or a poison marker
+> beyond EOF, even without racing with truncation. Accessing that range
+> then maps the stale folio or reports memory poison instead of raising
+> SIGBUS, and once the file is extended again, the stale folio or poison
+> marker remains instead of a fresh folio getting faulted in.
+> 
+> Reproduced by truncating a file and using UFFDIO_COPY in a private
+> mapping or UFFDIO_POISON on the truncated range: both succeed, and after
+> extending the file again, accessing the page returns the copied data or
+> raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
+> before allocating the folio, while another thread truncates the file,
+> leaves the page beyond EOF mapped.
+> 
+> Let's fix it by checking EOF under the invalidate lock for all
+> UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
+> UFFDIO_CONTINUE maps an existing page cache folio under the fault
+> mutex, which serializes against its removal on truncation.
+> 
+> This has low urgency, as it requires UFFDIO_COPY into a private mapping
+> or UFFDIO_POISON beyond EOF. No need to CC stable.
+> 
+> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+> Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Yup :) In general we don't disable preemption unless we have to, and in general
-I think when you look to a solution like this it's typically indicative that the
-abstraction level of the proposed fix is wrong, i.e. you're asking the wrong
-question :)
+LGTM:
 
-IOW this suggests that holding the VMA lock is the right solution.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Since (as I gather) Suren is looking to provide try_lock_next_vma() and update
-the BPF code to reflect this (Suren - let me know if this is accurate), I
-suggest you wait for this work.
-
-Another point to be cautious of here is that a pure-VMA lock walk of VMAs is
-very fiddly - you control nothing about what the _other_ VMAs are doing
-i.e. have no stability on that, so you may observe unexpected things in a
-traversal.
-
-Suren has written a lot about this into the VMA lock work around /proc/$pid/maps
-(in both comments and commit msgs and what is asserted in self tests) so I
-suggest having a look at that code in the meantime to assess what would need to
-be taken into account in this approach.
-
---
-Cheers, Lorenzo
+-- 
+cheers,
+jose a. p-a
