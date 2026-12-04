@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345530;
-	b=lfDP3l2X0GjuZiMDd5Ok+x5nRK3nCRsYnHIZchnrj2ObHU0bgTM9+I0zMWHjOyKlB3c4
-	 NqSQ0OQailCfHBbJt6f2c/jzJUxux5H/0uvVIHx0AgDxi5k1WbRPYwJMCv2w3gT0yIFf5
-	 9kQhHD7iHIT3c1d0O3xMzpIkjv3ps3UHtI8BXMqrQBR0cuY2kCW2oEBOFK4EFX/Zd646s
-	 XumxA8SEcsFXKKdR+lG1i9VKq7HbzHTNCzuqTSTvDnjulEmrH0idMP6OoYt5nO/MBPhjf
-	 2+7C0Sa+8SdE55+JWPdg6gQOQVzei+6hBWhQvQJl0e6eScqPUcrSr48wR8qzUe5caeg==
+	t=1796345978;
+	b=2E4ly2GN1jsgSRxd8FnasxNP26StmuO2/Q0yUOordXma7UVDj0sBfytRSWu345IvwLRj
+	 cnhel3SjrK6xP6pAdKAi4vQMnPuwgKOnMnTV16yrawWQulPTzhMa6+dQ8KbLZ+w3NMLlX
+	 i+sDaxevJU7Pea9j290/9Z9k1QrM0NOWXhyH/U6Bj2KmNL5Iy19kmF1X9PLnkaaucdm9D
+	 Qnji18wd/3BFQmgjg8g7FJdg8Uinrn5bXvxPvES8SXkWdHK3oYZla3e6eUKOGwZZ7I0v3
+	 unLlKzVh1jSDv2VJCqPIIdbL/2QoBgRu8lAD+bVFs/JX1IGnRJvQaQBvsEzjqHJA39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
-	 References:In-Reply-To;
-	bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-	b=1/pJch9UvLRlX8rAwKMzQ4GVDxAR9gqfABf6+WxqvHbuhep0EgC3wiWMjwYcmOLiTEel
-	 rZCa2MBUEtjNZBVk6dsO9r5XpGdW77ZCRip2mmOFKfN8ZkwQWyppgr+/Lr/YdaJiYl4bq
-	 Ys6J8zvBIpzCU+ivmofyjOLFIvG5FHhEqPOZOLu503vboOeBnW4IaQlX8SX6euzkjKQ+1
-	 fCtOOpxTNlh/vbgYpAC5u7O2Jg/YafEHQi3seOh550o/keGRgXwiH041CI3A7jjvRpDMH
-	 o85moU3BFDD2+LbQOJyBXG5c4tKl7yk/Nea/cB5tQrvJ/l3CHImx5g0t5ce0+6y1Abw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345978;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=;
+	b=YIvnoGgdip/k5rXYd0qii7wOa4BXc3JzeF9SOSZMzvTDlpqh6zgFm4VoUlEKOvYNbrxE
+	 Ua3vo0qtbS3vUut292SpSB3GbiJRLd5uUl2C3MeSl2C3u6kIHqg+9HPZjZsDN5xOU91FY
+	 egBgkwbtv1AucvEHu55gSyWRuy5lQq8BbSg2Bn8HRjDgpu24u30pRFKYC2Gk6GGpdYxRY
+	 dTWJ9fubwtcz0gpCEYY2lQe9JmBf6oIuLY3LsIP5h0jBwvwPpksQUhHoVgxS2zOyRUD67
+	 xR7vrb40FO3+6TMP7SGcQI6BSK/ckC63JhZfQVFc9N59dAeoFoHUvX+Jk17MZbA906A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A02606A332
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 00:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A02606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D54606A680;
+	Fri,  4 Dec 2026 00:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D54606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso1924035e9.0
-        for <linux-doc@vger.kernel.org>; Thu, 03 Dec 2026 16:52:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796345528; x=1796950328; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-        b=u4aim3WROmAOyuIr754992DZ1jST75kWxrWPTFFIRnZh3ilKFSQnOFkglgyrnXnk8f
-         L5pu03jJGAp7Kyh1cIdocFvz7ZvjX3G64542FbI77xb920u45FyuVjvqEv2u+6+He6WX
-         x8BluRnLH7iL8ElMqZSjqY21Ax2mh8xIbj7sgXjPRDUEVQzz68htgTknBPHw4tgW033B
-         d3Shhf/HCraXEMMAIlNX62dCMlaQi2g2QY2AONyy2Q9D248vGZP7pWhduqDstFlNzBSE
-         Ea48vscwr0tcnhvLEMmRuRH2axYQowACBaSs/CBqBevBfzhfgxF+ixAa6LMbAuypf1x4
-         1ZSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345528; x=1796950328;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
-        b=FhKvyUyQCLrx1BmpMtbN0XHbBn4li9iAbkbL6Zz2UzYUxW2uEUI1UKIs1Rd2ganboA
-         0TZlQ66OUFd/kCa3pg6KEn9GyMpkRs3f1xsKT/C30xK+OnwOWXENcw0ZDUip/19cp339
-         mWEWNz6jipzotvxgcDh3VzmNm8SHRbDoVc5Z11zYhncsqqm0NWrPmnzNMFEXkDMHSs5q
-         g/vNY2w/JpJo2SRnf22ZbukhpoCm4RN4kjAyQhhqbyyAnHfyRMQi9DKc/LIxlSugJ8jo
-         dw1RWolJD0Bzn8AuvY9vc9/ZvxmMsM49shuYunUyJBnWHUXj1mewjT9+UkKT4g4gotJD
-         c5Hg==
-X-Forwarded-Encrypted: i=1; AL+hErEafovZBDFKT5jEcrZhRM/W1MZ+3VC5yTRejlyAusgy2H1kz3aRzxlXlW48DWmsXHvYkWFlpRa6Z6o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yMQd264lzUH2vRp4i6EiOFsHVW4nKy61SPYfrjO4FC0v9pjK2
-	IqUOVxSfCvNZbyXsPY9p6VIjDgEhdHWnql3l3csqKfTvhTOZ4RK9JqQ1
-X-Gm-Gg: AZFdTZfdWEc70DuwD9tysf7js0tYUckaFNKTVFiEaa4/UvlOIVgOgSPHJWvXyN2IWUD
-	aqCPTuk9QfJIz/bKSm8HB0DW9ulSuaGfagY5KfcV1aNMZvSRNon3DqAt74wAqJHg2lj8CgZGE1n
-	0q7iQe49OsRT5mno7NkYUHG/2/Pub/lxOcXgIGvm/+95aXbZ8Y7nuvbJWHd1RjKT4K1FJmp3N4y
-	qIeKpDe9969002x+SXEiJJRQ02Ls0nvcU0AYcsqMAcdnxWrfsfqCcCp31Q21hbiINBuuHlQTIWm
-	oE3p/AU4Peq5cSNX8yZ2vhsZPy0LjhmeVyoRWgcKUoETSbEqS8lkSweNRpOksd3xQMAmpQQCn9I
-	gphwiHKIQXDU4Ftv1HIWSFyqLVWS6PeJnmHCwY3+ZW+2H6nt7npq37ZtdQrb2x2u+X2iffCNd+i
-	lMTapo0ljxcHJXYjXcaAxBkfq0yGZQaWvs4vWJNVWj6oU7GGogC/0k0KSnoggKeVfNwqXtl3EN5
-	d+oKnXxKPlocZvE8oCotMMWxIDXu85wOFNCoiUICwvu5zbMTdUQLUkpO+FUasCEDh6DVtuMqarX
-	n3l8uU0Br5n9cjLYsgRPOCVvWw==
-X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr5843575e9.31.1796345528400;
-        Thu, 03 Dec 2026 16:52:08 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm28793635e9.1.2026.12.03.16.52.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 16:52:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=; b=V+SNt5mnjkE+ybLMbM29YMs6m1
+	Y6b1Px/1eZVlVF925WvEi6uSw2HrOas/ut2fHlvK8iNlG356gBhDcR1N2e+TMMcEI9WzFa5E+bmP7
+	LBHrh01Dul1X/LClBD+Nr7I15/Bcv5cCBqMtJWFBeqg0ETfM1AfELAnsQgyWZ/qr34QN5jA+8upcq
+	RRcp6+YFDAWeczRgw9WO7VFTtS2ammW1g2v7ZOOmgKhkPKGT4EsE744c6JC3biu4BqAN1aGVi06V0
+	Pcy4fjAr/YDcGrzbEJGW9lcwcObXmBmkp3f24f7/AZsXRCm2qWBiZJ9t6Mz91WypbKVvuphcIfoAd
+	I+2iGASA==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZHeD-0000000GI3G-1xnR;
+	Fri, 04 Dec 2026 00:59:37 +0000
+Message-ID: <613ae587-d842-46cf-a5d7-3ad4d91857f2@infradead.org>
+Date: Thu, 3 Dec 2026 16:59:37 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,107 +57,92 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 01:52:03 +0100
-Message-Id: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-From: "koraynilay" <koray.fra@gmail.com>
-To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
- <amir73il@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261202215427.798262-1-koray.fra@gmail.com>
- <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
- <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
- <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
- <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
- <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-In-Reply-To: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
-
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] docs: ABI: hid-lenovo-go: Point one entry at the
+ top-level attribute
+To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261125221758.2535044-1-takano32@gmail.com>
+ <20261125221758.2535044-3-takano32@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261125221758.2535044-3-takano32@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-
-On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
-> On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
->> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com>=
- wrote:
-...
->>
->> We are talking past each other.
->>
->> I didn't mean to remove any INFORMATION that you included in your
->> docs, I just proposed a compact format for the same exact
->> information that was in two bloated tables inside one compat
->> table, so I ask again: what information is missing in the table
->> format that I proposed?
->>
->>> >  | ``NOCOMP``       |   -   | RW  |  ....
->>
->> is a non converted old flag entry
->>
->>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
->>
->> is a readonly converted flag
->>
->>> >   | ``BTIME``          | MRW | -  | Birth time.
->>
->> a masks only flag
->>
->> What information does it not describe that you want another table or mor=
-e
->> columns to describe?
->
-> Ah, I'm sorry, yeah I understand now, that makes sense.
-> Basically it's "concept" "xflag support" "flag support" and if someone
-> wants to see the actual macros they can just grep the concept string and
-> find both, right?
-
-Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
-
-What do you think?
-
-Thanks,
-koraynilay
-
->> Thanks,
->> Amir.
+Content-Transfer-Encoding: 7bit
 
 
 
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
-Content-Type: application/pgp-signature; name="signature.asc"
+On 11/25/26 2:17 PM, TAKANO Mitsuhiro wrote:
+> The protocol_version entry at line 389 describes the internal MCU, but
+> its path carries a right_handle/ prefix, which is the group the
+> removable right controller lives in.  The entry at line 566 already
+> uses right_handle/protocol_version for that controller's own attribute,
+> so two entries claim the same file and abi_parser reports the symbol as
+> repeated.
+> 
+> The internal MCU attribute is not under a group directory.
+> LEGO_DEVICE_ATTR_RO() takes its fourth argument as the prefix of the
+> _show() callback, not as a sysfs group name, and mcu_attr_group has no
+> .name:
+> 
+>   LEGO_DEVICE_ATTR_RO(version_protocol_mcu, "protocol_version",
+>                       USB_MCU, version);
+> 
+>   static struct attribute *mcu_attrs[] = {
+>           ...
+>           &dev_attr_version_product_mcu.attr,
+>           &dev_attr_version_protocol_mcu.attr,
+>           NULL,
+>   };
+> 
+>   static const struct attribute_group mcu_attr_group = {
+>           .attrs = mcu_attrs,
+>   };
+> 
+> So the attribute appears directly under the HID device, beside
+> product_version, and the path loses the prefix.
+> 
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
------BEGIN PGP SIGNATURE-----
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Thanks.
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIOswAKCRDmj22qf5IG
-XBCIAQD5mbQZY3sAxv055Q7JBxvGGg6q+pZAyxbg37Rn1CQ6ewEAqyesgk/WcS8y
-g+vBpo3ZWJqVI5WH3CGhroLJScoTqgk=
-=bNwK
------END PGP SIGNATURE-----
+> ---
+> Changes in v2:
+> - The documents are fixed before the checker is added, so the tree
+>   does not gain warnings in the middle of the series.
+> - The internal MCU protocol_version entry points at the top-level
+>   attribute; v1 gave it the prefix of the removable controller's
+>   group, which made it name the same file as that entry.
+> - The checker keeps its warning for an entry without a file, counts
+>   lines rather than occurrences, and drops an unused loop key.
+> 
+>  Documentation/ABI/testing/sysfs-driver-hid-lenovo-go | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> index c8221373ef76..6ba874913c1e 100644
+> --- a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> +++ b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> @@ -386,7 +386,7 @@ Description:	This displays the product version of the internal MCU.
+>  
+>  		Applies to Lenovo Legion Go and Go 2 line of handheld devices.
+>  
+> -What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/right_handle/protocol_version
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/protocol_version
+>  Date:		April 2026
+>  Contact:	linux-input@vger.kernel.org
+>  Description:	This displays the protocol version of the internal MCU.
 
---717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff--
+-- 
+~Randy
+
