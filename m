@@ -1,67 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384170;
-	b=S4f96X5bemu4nlTwDDg+24eTUyFTzSt8v0b6B8fCUdsfB8gFRqVl3P8XJ473ipT4atR1
-	 4mr3RYO+3Ta8uHYtbFPFGR91kcLrmadYkdTcV+7z3KIeRQk8sc5H2/FJJagTd30wzA7SP
-	 tXR8GY37assm7FqaQKuiINzt2IZB//4NFWMSiW7iUViVLoC8QCxTA+gmVaWvpaMfwMlMX
-	 D3UJmSSYBbyHM5tIme4tbvJPjzidK2rOU0XR3muruPl5AB10vEosSmD9ynjBvgXCq/qUk
-	 Z4Ov77DsXsnCQBSEg30PEMeQVDnxlPpq5DO6r7tLhLzRtO76feYD5zYC6biLlDKaEMQ==
+	t=1796384340;
+	b=g5BmLi/n4gKqTWMcGunvHaeosv5m/XO+XGsdKumTPbNMQbNzTr4ddWZyj9Cefm3F58ra
+	 3zcZ9lAUtJGUlLkUUieUiNGTXXgot96SzlCr2MP5QJZbYPupkoLgNpvt8+6u5wudMP/Ut
+	 qjNVctI8PRGePyRRKqH5Rp18gpO3tn74yM9+dfDJvOpcmRWTVyQGCeSFBEH4ckuTcKJcI
+	 0bzgZI4orTfIwhf2mVhnBk5ocp6Ayz1H7H3GY/F2kT9j34jCQd4RMqT/cKZ8lU30fOnhJ
+	 JEPu9VhQWgCl65tU7/Cm6WG3quzcBr5pThQUkc5n2K8GPFTqdEVErSjKhPYcwep1kYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384170;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BUV454BhBhwPFye+RifQvjOSEAYTNz66Dka8oUVtDQQ=;
-	b=NRSO7FuGvL7FlbtQ74a1hp2sM9xKPeuyVf1HtDzDPc1jUPCpCB4gHdHoNnedgWJCtr01
-	 NwF1tKwcRR53w3yFmUsThV0QPBE4SW1xhb4PQXg7OHXFCCVlp+D8aZUhXC0LKjtJNP1j0
-	 pHfoeYJezG5dZEb3K3su09F5loEz7wjVTLNSXpHnIKj28Jeak1HNjGHPM8YDv1wybVs+N
-	 yDbiIWiyXt5+BnEJmE7B1c/S2ZbfJVCJhUaolyWagvvEiwTPMfRHg7zbPxugBQGnGi3AU
-	 D3bOzeLyZuvLxfxUSgqnDfJn4cXgIaM18uHyum1S5XXa8hyxCGEg3TJkrq+Ejdh4juw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384340;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
+	b=aX2bu8ntixLiDQigMDSdHKh7iHIayiu4I9p+PpINcDTpK4hOqukd9MDAqyvy2yKuy38e
+	 4uVRRZQTF5J0daCHpSdvIKEVYCmQhzBG1+LVVf4o8al7AqVs4BgRN71lrxIfBVxCYOlny
+	 syYZbUUJ3WFY82Ywun/btU3ScpRtU5RsW5Ec4jXHkjuUj5+gbvVBstuwWWcwgzRVdpWNA
+	 Iogt1Rgo/4PeVWn8crdwt9FKkIVf8d6cNWd8bN19nEXSzmU3nY690bcJuLy1NF3ZOtZTd
+	 fBtsi6rHMdGvvx0upc+Yhw6k72bcMCN7l/yQsMm6/nXOGcfw3lBoOjVsShj/MCo8V7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E67C606A32C;
-	Fri,  4 Dec 2026 11:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E67C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykmCZduu;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ED0606A32D
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6ED0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EAE831655;
-	Fri,  4 Dec 2026 03:36:06 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 95B503F632;
-	Fri,  4 Dec 2026 03:36:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796384169; bh=plintFvleb35D3Zm1+oLCCfg0W30RI80SpEZCrC3nC4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=lKHPVLRFiQahhMPhzohJsuKEld1xaAbTnZRYCRfse0mKcDa8v1migR1Kmi9tTyQlq
-	 39gi6rcS7p3lMUVpgEN3aesD77xIreVUzcQDwPcl4MBWv6oBPopiG+28tmkkUSs0We
-	 xXTBigAjw3883i8KZHNDiwpkp5EUFag2mSpb1Tls=
-Date: Fri, 4 Dec 2026 11:35:57 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	linux-doc@vger.kernel.org, Alberto Ruiz <aruizrui@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
-	Eric Chanudet <echanude@redhat.com>,
-	Enric Balletbo <eballetb@redhat.com>,
-	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
- every clock at boot
-Message-ID: <axKlnR6Mz6wt-Edn@pluto>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykmCZduu
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso796118f8f.2
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796384338; x=1796989138; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
+        b=ykmCZduuyk0UOpGjm0ISNGTCtUoGuCO+11Sml2InAasTdt715vlxkwoktLKTjx94vy
+         3OYV7flAwr4K4//HV+kjqRdkNg6cQFiEwif96LjKzL7hkR6+AWezpWdaUrAyLtSPi11T
+         HNNXPJ9J1KwGhNZ5vg9c4JEd5HM+BVYys5VK0uWyVrB/2UX42/3PlT0TjYZ3/IvQON8s
+         opXh/CoTcZOxuk0OisFNNlLMQpkoBHHELXV2jBsebg1KrMmEYGN3nhYqF63x0UR/B0SV
+         PwBGbhQmf3973yT8yuUa7VekMYoATCOQQqBht/44TzHMv4wkMaedz22n1uSkM/OfTTTu
+         e3eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384338; x=1796989138;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
+        b=M4Ahb25AYWfa0MFCJv6cUNdRUtGX0rzeC0Z0dzoXbywO28Bgeyu2JkI1/bkcjdUJRr
+         6kDLICELoXtXTH292k+2d7uKz7cVDMrLbA56fWS9+aQKLIFQlWZg9ljFf2hSBu1jQykv
+         WQbJXMDnLL7Fd2dZ0uLBX/zcnraY6UW5qs110ZT5rZ42K4YvQ4yKwSm66ZDnD0k4Fhw3
+         5v1pnLB4v3wrDzpYc6TW2K/47byCdBgnzAfGJ74LP17M2dmbIdq+aRwGEmIR42pOPdzx
+         3jVsx1ePqZbXkHe6JBusPwYzHuU6z+bZmRE+YPkP3NCyk8Yv8lQhfZwFzRRDSAqH4fHq
+         3drg==
+X-Forwarded-Encrypted: i=1; AL+hErGwWYuiIMvqTx+mzeN1dCGeVvalzHSvUatqcTQHX9FiWD6VUnVpdOYk7H5lFXGj1vVvJ6jM27rqjlg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yguvJFoTTegCp5wwAqVgPrUHfYn3pQx6qX+gJPZJHOlbR6PO/
+	zhoMavSvN70ykrxm66m85kndC7f/fpuGLkP7BxO8LYncq4dTu/w/etq5
+X-Gm-Gg: AZFdTZfdNIiwH20vvoh/RgPqxkHaBPOnw5FioJ/O7zyw69lUM6ef76stIbkxLbj1DHD
+	t4shHkMeweQUCTSJvlipsTWxI9EwZxORSZkVXU0KjKo+tqpYyn+tA4BRvt+yho6+1eL9qzSJBap
+	d01GPWqCDQdL3TjxW9gDZ4tcS4ACuPrxyYSXwhR0/xusPNmqGyTPAmmMqp4JBEW8qOdyenV/jgs
+	qy3qkC7sF6QsIdFClPvnBTLGHgskfNyMDw7cKy1b+/8MYuhMqbqDD5kuU/lMGUFqzVrLvKq+GB/
+	GdVgmAxIhoXeg4t9ES3TFZQ6p3Z33DxZSVH1QVnxM0VqoPk/Doqj+rbVWhsiyfqwZqLpXREkGF9
+	iXdf+LoXARpfgfOVZhwgAqP2ck2UevbV2Ir+TS8Z0lOD1zt7rXGLY312GEWm7/D4nqN5ckgwr4R
+	glRr8iMa8AGpem1s5qlT2Ln2QTpPm0ZD99FD3M0QdV5o1uqFZbtXzSYEkE2fG5mT+gOANdm8iAg
+	l+kHidL7PaMGtPSN7B+dkrsWcgyuVdMVAKoYQIR/GSfxZ/fPAzzJppEMEP1qztfdlV/hRWKEDVb
+	W2XUw6JE+468nmvw/p/iNJ9X0XP5zrxlrD8OhWnBDb3xAj/Pdyoh4o0=
+X-Received: by 2002:a05:600c:a085:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbeb6eeddbmr35149925e9.2.1796384337949;
+        Fri, 04 Dec 2026 03:38:57 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm161983035e9.14.2026.12.04.03.38.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:38:57 -0800 (PST)
+Message-ID: <1a321e6c-eda2-422e-9396-7360cdfb70f2@gmail.com>
+Date: Fri, 4 Dec 2026 12:38:54 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,84 +92,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 28/35] mm/migrate: check hugetlb PMD sharing in
+ move_pages()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-28-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-28-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
-> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
-> > Hi all,
-> > 
-> > At probe, the SCMI clock protocol and clk-scmi discover and register
-> > every clock the platform reports, whether or not a Linux consumer
-> > references it. On platforms that report hundreds of clocks, this can
-> > add tens of milliseconds or more to every boot.
-> > 
-> > This is sent as RFC to get feedback on the direction before a final
-> > version. The questions are listed at the end.
-> > 
-> > The problem
-> > ===========
-> > 
-> > For each clock, probe sends a fixed number of messages:
-> > 
-> >   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
-> >   - CLOCK_GET_PERMISSIONS, if the platform supports it
-> >   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
-> >   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
-> >   - CLOCK_RATE_GET, from __clk_core_init() at registration
-> > 
-> > The total cost is about N_clocks x messages_per_clock x message_latency.
-> > It grows with the number of clocks the platform reports, not with the
-> > number of clocks Linux uses. Three properties make it worth addressing:
-> > 
-> > 1. It is paid on every boot. The result does not change between boots
-> >    with the same firmware, but nothing is cached. Every cold boot, warm
-> >    reboot or kexec pays it again, and so does every VM that has its own
-> >    SCMI clock provider.
-> > 
-> > 2. It is on the critical path. scmi_clocks_probe() runs synchronously
-> >    and registers the provider only at the end. Every consumer of an SCMI
-> >    clock waits for the whole set to be discovered, and through fw_devlink
-> >    so do the devices that depend on those consumers. A storage controller
-> >    that needs one clock to mount the root filesystem waits for hundreds.
-> > 
-> > 3. Most of the work is for clocks Linux has no use for. SoCs that run
-> >    several agents or partitions on one SCMI server often report the full
-> >    clock space to every agent. An agent may have only a dozen clocks
-> >    referenced in its device tree, and may not even be allowed to control
-> >    the others, but it still discovers and registers all of them.
-> > 
-> > clk_disable_unused() adds to this. It walks every registered clock and,
-> > for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
-> > including clocks Linux can never disable.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> Without MPOL_MF_MOVE_ALL, which requires CAP_SYS_NICE, move_pages(2)
+> refuses to migrate folios that might be mapped by other processes.
 > 
-> Hi Sudeep, Cristian, Stephen, Brian,
+> However, folio_maybe_mapped_shared() does not check for page table
+> sharing. So move_pages(2) with MPOL_MF_MOVE can migrate hugetlb
+> folios that other processes map.
 > 
+> mbind(2) and migrate_pages(2) already handle PMD table sharing since
+> commit 73bdf65ea748 ("migrate: hugetlb: check for hugetlb shared PMD in
+> node migration"), but we missed move_pages(2).
+> 
+> Let's fix it by using hugetlb_folio_maybe_mapped_shared() for hugetlb
+> folios in move_pages(2). Such folios are now reported with -EACCES in
+> the status array.
+> 
+> Rework the code to have separate checks for hugetlb vs. !hugetlb.
+> 
+> This has low urgency.
+> 
+> Fixes: e632a938d914 ("mm: migrate: add hugepage migration code to move_pages()")
+> Cc: <stable@vger.kernel.org>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Hi,
+LGTM:
 
-this seems to me in general a good optimization for a known issue in
-the scenario you described; the concern, and the source of never-ending
-debate around this kind of SCMI issues, is usually WHY the FW is exposing
-such a huge set of clock to the SCMI agent for no use ?
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Ideally the SCMI point of view is that a clock (or any other SCMI
-resource in these regards...this has really been raised before for other
-protocols) that is not supposed to be used at all in any capacity by a
-specific agent should be hidden by the SCMI platform server from the view
-of that agent, since the SCNI server is supposed to present a per-agent
-view of strictly the resources needed by each agent....
-....this has been usually ignored on a number of FW implentation to
-ease the implementation itself, but is means basically that you are
-presenting a set of non-contiguosly numbered IDs for such resources...
-
-...so if we are gonna allow programatically such partially out-of-spec
-behaviour and employ this optimization, we have to reason about what
-could go wrong while doing that, since most of the protocol enumeration
-logic across all the SCMI stack has been originally written assuming a
-set of contiguos resources...I am not saying that is necesarily broken
-all over the place but it is worth considering...
-
-Thanks,
-Cristian
+-- 
+cheers,
+jose a. p-a
