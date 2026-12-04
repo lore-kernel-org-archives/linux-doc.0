@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383886;
-	b=bL4z0eYTZq+7s6DQcDhLOyHdNgRvMH+Ja6uTASYuxMcr1W8RFlip0Um3DCXE+0jQlkno
-	 pUIrJharr8CXo27N5nE4QUfqm6VErGmRyFzacolmJ/Jh3Ygwf/H6xBi12pKQ9oYTGpQlk
-	 OZMrCvFmzjKz4Jwu5VggEGpzSm4j207UHiuRdvG6KoVlOoUI//rfg2W3JDGX90+1smexB
-	 ZApSn4WNuARe9ujs1BabIV7q89x4cMMPQAr/THs4l/j0v3Cu6QgkKtaBNpamgkJOBf3up
-	 1uTbqpD1iOPiQNfpgPzlH6CNGfkvwUqrCasAuATDdmZqXJAjNCUBWovkzUir23Or8LA==
+	t=1796383889;
+	b=x8nAGBPW385bGm3iLb6EbkhdiSQCHurYgh6qg010jmByA+owHP3yGx7AbcBbC7Gng5Ks
+	 D9oaiXttAJwvPEhhlsB0VT7a2q1vYw9rmy5Jxt3G9Kg6HgFpkalH4yC+eYIfawa0bMXbN
+	 aztVTCXDarUQy8BVcH376vTTrt33t9v/RctBuwv53rUBLAHgIYbO1MtLU8Aw+QzJUkcqk
+	 yvwIN/nc4U4vG6QBSkl0jgaoe02mEDHA6DMrRQvA43MQVd89YCTzjvVmlKAFsBEBK9trR
+	 1Y8E2FKdFM4R1lhEQLVB6qhQzpMOX8aeuA74LJvSs2Ei9JRDaBv9lX90G76IARKCMUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383889;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,90 +16,90 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dq0MT/nhP9kyrpQOEAtSEFac9QlsD7LbiwWw+vwZE+w=;
-	b=kgyRFiPC+7/0HtUG2UCmaK749Fbx2VsmmfX1MZmesPDoOpjOnMtosIUlkGB5fqvQ3tuP
-	 XSLlyaKuXmJMdM426PBQXavRQxse+48HTMcEOoV6oZkkzh//gwghl8JUJx3pxt316kP1v
-	 2dhjFCfZT3nzXYuMw/stzciUzkJ1ugkjGz5zXsFOOxSirJSLIJPSxtM0zV3l3+d7sW4+Q
-	 u5AXrsRLAmgPd8Rv7s9LWkihaWL48JV2Evjij36j3dAaCDAgGPBNHgICaLj34y2/MPbnI
-	 uArlT3jM6fQ3v0QvgBqNn/CHTvMiE0vGR+m/2dOKdmUFf2X0993E7EUNA1hef5kGbrw==
+	bh=n0t7CxBoJ77k9cqNBBmHcghuNOetm/tI6Mym0VQjPo0=;
+	b=Kmudi86v3wmTNkUfEBtx+g9nVeaTXJgBx1qzgRl/7nARcdmY117fdcXb1Q/1tShWVfCN
+	 vqUamNGYwLguiRBgHWlidUSmcxrj1vS0JK4eSeXnsccqjh/c0wi46ZWQ3veZoXNRdf/7J
+	 hlxuWEUDnxqqCmsphVfdZ7AEQZExbq+yf/+nh0Le6FQQjKptFe4JPtnELF7Fvovgcd5KH
+	 d9RncVjYTO/9F7nOGBBTVXYD9/Mp743sGjMQcgA/YeuV3RRrUPqW4itCeTvrw2Lv5ARdc
+	 89gci7bvXMjtIrEG7xQT7OnSnjRYoZpyQiovbPxsRPSjGzWAleBT2ZscmzJeqKs7WAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BwFv4fjf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eg1wKWbg;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rmo4tdQv;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VbL9TT4d;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1A2606A337
-	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1A2606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEFD606A685
+	for <linux-doc@vger.kernel.org>; Fri,  4 Dec 2026 11:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEFD606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BwFv4fjf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eg1wKWbg
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rmo4tdQv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VbL9TT4d
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIrxn2325428
-	for <linux-doc@vger.kernel.org>; Fri, 4 Dec 2026 11:31:24 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BItsT2325456
+	for <linux-doc@vger.kernel.org>; Fri, 4 Dec 2026 11:31:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=dq0MT/nhP9k
-	yrpQOEAtSEFac9QlsD7LbiwWw+vwZE+w=; b=BwFv4fjfVzlW+b8mmcEz5LCR0T6
-	rxXzBPdeHk2AVOx/lvWj40iATTLIjAKnGBdR9Z4qXZnajG5P4CXCoAoRjs0E9WOz
-	dEGREpBjGaN+pJFgnbJV+o/k5NxUGNJLzHQbZYlLEWcqL9Cnfnj2vN/DxJoyXVS5
-	2k01s2cQBD4S2/J7qIbuxZFHjrRBT8cUYZXRjpL2kvHIkPhPMtt2PZRQXoBa1cjZ
-	GujUo5KGJ/+BzBB2CVBey4Npr01N6ea3pnMjD0nbRbZmn/aSSYU43Zuj0JuYW42Z
-	955RmagcSAlLDoXWxFWsZGogpNlWBqSmD+sdtVChDvB7orv/vDQPB750fcQ==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8nh42g-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=n0t7CxBoJ77
+	k9cqNBBmHcghuNOetm/tI6Mym0VQjPo0=; b=Rmo4tdQvvGEwt+sij6IelwKIm0N
+	djteIfYgBCvifUsF7k05kmMnBdtVCX7VinN7tYlEbuJ1CMoNok/ozsRA1Nx9z5k3
+	IeAWw+Kssj+jMMh4BpRpgHtDQJPG2YqUA/pmLR4rSG3PIaK6O8zQfjbmfWfOcp26
+	L6wPWUmZbXCVJh6gnbNK1XDVSZ2+vQR7u67JsZgY9agIW0+a3Ccvp24uHuKyh7bZ
+	Kt0cXIOE+5nENN5efdlNURYfib24/2NW3LLFFOuWG+EtPm80ccWgO/31zyasDxfG
+	ST6dxR9Fr4vCPOyIgYIejGPpNnks0rizwn9m8OBX2xYTmVoLqZwmi2QIkJw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8nh42r-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 11:31:24 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d57f6ea49bso142071137.2
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:31:24 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 11:31:27 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495a1f5e47so78686685a.1
+        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 03:31:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796383884; x=1796988684; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796383886; x=1796988686; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dq0MT/nhP9kyrpQOEAtSEFac9QlsD7LbiwWw+vwZE+w=;
-        b=eg1wKWbgSC0xsK3auwbddGnszTnW2p1Y7wWtJt6i82NwQ7r9bsDjqPhC4pHUnx36ai
-         NU0C6L/loVJU7DzCuP8wKp5T56/L4LyFjageSQUk17PFvdBTYnoWBUq0lPqjxvt/0edK
-         rXNo5KfPz6sx0ty6+JBnLHzLzbwI/9sW/lc4/ArMxCua/Yi/dMGWq/RPDTeKp31mL9y/
-         Il4JmC5zdzBtwa4U1RV3NBqHTXvx7A+nXd6a70OR01Cg+0Nt6k2KLrr1GAYYW4+TAMSE
-         GGrzyDwEQEVlxwcCE+jlCpUUDKlWTAHIo3g4VFnsPsemJS7JDni42yd11sFqvTlLwcXc
-         NASg==
+        bh=n0t7CxBoJ77k9cqNBBmHcghuNOetm/tI6Mym0VQjPo0=;
+        b=VbL9TT4dD1v2ruWzBB7VkBcGr0NsLlO2tDWzsxKolzIZ2KvQ+6kD/1sIYYriRmfr81
+         0XOM1/LXUcTQMMmpyDA3g0NtfOqrcs79cVOZfLo1GhLMVD5oO1K74LkCGdI29xm80Orc
+         oCwOabHLUsGWHk2EqsfChEWB8PCFQvR7uRoX2GUatOT/uZY7t896yLosrE7Vx8kESUyY
+         AKsw7RkMo2Ms4w171tK8X54zvwTrUR4M6aF2cKj51fNC8EESZWvMPKkA/5Iazf33UHt6
+         QsORZYxHDcVBpRvLYzSDYApAvMincBRnELaSgGIu3zUU3rDdC8dD951o7cRGMOX5s2Dv
+         2tyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383884; x=1796988684;
+        d=1e100.net; s=20260707; t=1796383886; x=1796988686;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dq0MT/nhP9kyrpQOEAtSEFac9QlsD7LbiwWw+vwZE+w=;
-        b=fc5tuhhGiBwnp9XQnfkZN++IS1uv1lyr8h3jF0eprbt3pMXnzJHW6vyTEuip9PijGL
-         nwCJUzGNyBZxNaRBlgIpbXs6FbwuruyjMdwMsoOfRNal+DwPgHhy2UFKf7/L2vK+YvM5
-         FvXJf7RnTLyQEEmX2BpkZ5lTqVQrdurpOUess3r02G/k09xu6sDj/RCP2kKz6zOvIMIr
-         51FrpVj0n2LzGILZKhlqrHgjEc2rbQSXIw/KppWfPxI+8kdC+9q/LfklzoOrI8SqL7LK
-         VoUF1DQ0Mf2WWOkO3QCoZ0dNmXf+TrxMWX65b1aVfgVLY0sHk2pd24RDBW1f5PHbrVKT
-         uUYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFojFPjCd3sKVhfBA1epZwpgfmYKbM0LeE685IVptetuVO8QNVvvPQ0ly+WHKtb+LXPHyb8BTc1AC4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kzsJqBicOxohxObWLVV7pZ4e9M/6PPuZsD+4T7aNKhCD5gGri
-	hflT5x2tnKzvweRINUvPimzkXuO6eBYT8D4X86gvYFC5ez2m0YUiYt40aO/YPm5Nb4kcvnHHxVN
-	1iBpSM/yfOyFjTwkhoXQHMPKS9CESS9XwmQutooLtL/W6LahAhBlA59Zdc2hJW3Q=
-X-Gm-Gg: AZFdTZenIjR2AVmJHABLgr9vrLzRZ1nWOv2E/ChBxftGiXdx9tQSzV4VSF3KqmoDu2Y
-	tCTBMHoxBlUAt+XPP4HMFLZHTOMTCNxnqi1X8G/CaMghkitW7tfjKQZ7lKyIqhhVOuKHLZvy0/n
-	YfE2HnUg3DmSqN0hwitfbhh7WMAAVx0OkwWY4y+ojWhPa8ESrm4hFR0Gwe9qeZ69xrvLNxHG9dG
-	Oqq6bKWFqCS5mT+61EOE/SZVkKuprvgohCc8fJ3KCp3l3Lg4LuamRNRrXzZqKdpEVUexb9AQbg/
-	UOLlsd8LfLvspUR4TAkgTOAh5lfzSu8/gPxImoM6RQ80nGPsaxmnCiV4iBoPeX1awQeFQWFStGl
-	twXsEjzo0R9i4pshG7nS9HJSDru0xYaBy7mIDv95DMjmT71IiLF91SJQbriGEd7Sl
-X-Received: by 2002:a05:6102:644c:b0:7cc:1a41:20e7 with SMTP id ada2fe7eead31-7daec740ad5mr1087836137.7.1796383884116;
-        Fri, 04 Dec 2026 03:31:24 -0800 (PST)
-X-Received: by 2002:a05:6102:644c:b0:7cc:1a41:20e7 with SMTP id ada2fe7eead31-7daec740ad5mr1087824137.7.1796383883680;
-        Fri, 04 Dec 2026 03:31:23 -0800 (PST)
+        bh=n0t7CxBoJ77k9cqNBBmHcghuNOetm/tI6Mym0VQjPo0=;
+        b=ufWBfeeZCi8JbdxpggT+7odq5bwIpfdN7GGzRuO6NGfVXKXwDPk8i8PL5ScdiOafxl
+         3npIxdUUJupywTn5e3+OVg3zRBC1VuReR+RwY9HYuGDmMgZuWFRCwDqRbA6flFvP7W/g
+         wQRD+Y6lY1viV7ODk5lUs4iVhEmchka223Mob9dmZYUUChMi1H1s3xm0aJ6QBszXXLG1
+         dQDPIzN65RzpR84Ck6JoFJS/3pbfFG6Ro/+AmwUv8JeRisWe9EWbKNuHn5FNhyap/CSh
+         3ACLBIETZbvTZdbq0V2Nfn8/XGGif8aa69bz8ZYmpvcHqTi/bVZTR60ur4sU914p67E6
+         CfYA==
+X-Forwarded-Encrypted: i=1; AL+hErG4A2sT9srq2FhLp0zRykPWGXIi3MYccdS5AhKR1iAJ9vng6gO0MS42IX1pmQJvK4h/2GjRtfBpstM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bzpZ5lhmn1eOMFc3td28qmtcHVOPtcTCprhCS52GLdl4UkT7h
+	CtblsjxpQUD/h58MXuAYgRx9rNiNhRFV6hGeTlmOc6AsAb6QUnlL2HaxP4Eh3jKBdDp3JvYAbPY
+	G67xahNLHMdnouxoL/vA84VSXhvsDi4EvYi+gLb5mL3WVAhf/gryry+ujQp0ADms=
+X-Gm-Gg: AZFdTZf07rByi+ZGipV+r+EZ+WLFgI2rs1Mal+/2ffgkKxdhvGE69E8zh/MsDLSYDBc
+	h3H3YoyOxV1SxNi80Bi/8H3eO48JHyrEuX9Zz9FB+AYk8xLruQ19/0VWzNk4M7gluM3H3SNwLL+
+	ccDwOwhc0IK0Ta4zcmAKIzbNqWVWMLej4jxixR3uWhoYEgawhDF5V2bTxAwQmBSXwNHZ/EFrQJ5
+	3yp/NJDmIGJj5LurIqDhbFRRIYy2gfi4PWnrcUaU67q3RDIT9+XeyksNWEyvnplqJ5/WTghqkKI
+	Mpbn8FhCV9GTlgSdAtYApID1/iJkXWa/Mqux4cxSDBXp8ndKA4oSnBXNgqBN9xYlWFZeVg0MJbE
+	jzDDLC6MzOT/2+4TmJGPT6m9AXOComSXwv2SQMBq5pKvQOn7OFfQBGpg7yPmSQMed
+X-Received: by 2002:a05:620a:132c:b0:949:7710:37ef with SMTP id af79cd13be357-94a82e10197mr224047385a.61.1796383886025;
+        Fri, 04 Dec 2026 03:31:26 -0800 (PST)
+X-Received: by 2002:a05:620a:132c:b0:949:7710:37ef with SMTP id af79cd13be357-94a82e10197mr224039885a.61.1796383885211;
+        Fri, 04 Dec 2026 03:31:25 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:31:23 -0800 (PST)
+        Fri, 04 Dec 2026 03:31:24 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -117,9 +117,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v5 01/24] ASoC: soc-core: bump MAX_DEFAULT_CH_MAP_SIZE to 18
-Date: Fri,  4 Dec 2026 11:30:37 +0000
-Message-ID: <20261204113101.1141644-2-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v5 02/24] ASoC: soc-pcm: add multi_direction_codecs link flag
+Date: Fri,  4 Dec 2026 11:30:38 +0000
+Message-ID: <20261204113101.1141644-3-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -133,24 +133,24 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: CotZYy0jzGq_hEahY_yWAeOybUadBJXZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX+zrBMpi/eqp/
- uudUzIs7LTF8qARL+VJzBXwCeszqIk7vzxUcFGhQj3546tbdlKqmLvjl66STJQ+hLSn8MlTLcGi
- TvW0mf30vu6TA3LEP0YMsfpIJiZiMQU=
-X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b12a48c cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-ORIG-GUID: JL0m_da7EipN_cBmFzQPCTqfO0bFmwrP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/Qm6mc+8IZeN
+ gvJfM7zJTP21v8CcqJRpaZP6eA3oqzRhOjk0/gT/1aEfwKA7Fn+CwC+pdUCcuCFzwheVTRFEauE
+ e7JpI0MG01XDHBhe4DuEOPYPvd1OwFs=
+X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b12a48f cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=yC-0_ovQAAAA:8 a=t7f8eNB_dtoVRbBvnb4A:9 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX3QXs03W2jcaM
- ac5TGuRJmdixc/7Xub+Xfk/6UKeOW+9kbNOgEDQD3CqIC6wH3a2Gq9WF8WGrcNjdsPkE35HrOB5
- pSv2GP/t1bST/Ota1R/OLU2dNg4iYdILLKs/Y/InPuW4OP1AiemQBdu2aiGNYkbZCMuZ+gd/XvL
- v+a0N6+GjtwcYhxz0pj1sueTW3/gtt5vAQ+VnYs0qlOWbrSaggK4KEJ8TCTGd2x6HY0y6UkQdtH
- NyqbMypTtSNIKQ6hL0So2uvJG/roOXKPW76Ei1f9k+xAF8sqF3z1qehi4W4+1h1coXyOeFyAzO3
- Ux8U3d24TsCV7iGwQBx0W0AlYmsfHtgy+tPXyalHZURcdGUsb+pqqhiuAGAQHSM9xUwQRWiy7sX
- /PbEKyfbdirf60L+t1NpwJQtHy4V+5xswruKvyp1uSxAVf6ZxdW2c2wAMXcibITpJjBzVp1enjf
- hSXZKkhaEEbNi8LoFMg==
-X-Proofpoint-GUID: CotZYy0jzGq_hEahY_yWAeOybUadBJXZ
+ a=ydLYoo5a1XT2-liKb_8A:9 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX4b6QKPTtiJDI
+ luF0fsQVDBagw/LkenlBHWX0Xk7gdUBDw+Z3UikBQBcPyrfcAirHm/0w3nymkJGsJELOrC5fF3N
+ hf1xSNgRpPHm3MO09xpTzO7vFMIZpBFxGHomUdVqcW1Hf81IwSYC2zksiNw9wUQoxWvuM2vTYTt
+ dKZIPTzqU5FIIFsXPFi02Z1EzDXLrPGjkCMNIfPf2oQcAeI9nv+k0jn6Yf7c3woly94fonfO7Dq
+ S8GLnO/2SN8Vk/e5m/4OhpkJb5fPDJ2qxKu8wLwHPERMGaAFcTf+DrSzO8L2xb6NTH3dBtuuOxE
+ tAxysB9U5HgRkZiYtsu8YZRdwBKDyvCQvSSsoFd7Ys4HY03i9MW9igTcAwdbHweyNuNIIBuh/bs
+ kYtwQ4SGo/YgydaonUngk4+fSGJ6QaqHNJlJ7giA2gcw1JyMa7GJ1wGovKkk3KyxS/qH3rxN4pO
+ opmw1tdkfUf+1HRJLGg==
+X-Proofpoint-GUID: JL0m_da7EipN_cBmFzQPCTqfO0bFmwrP
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
@@ -160,71 +160,502 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
 
-The WSA Playback BE on glymur-crd carries 4 WSA speakers plus their V/I
-sense feedback for speaker protection, which works out to 18 codec DAIs
-on one link (4 speakers x 2 DAIs + 8 SoundWire ports + 2 WSA-macro
-DAIs). The current 12-entry default ch_maps reject the link up front.
+Speaker protection needs the amplifiers' V/I sense capture running
+whenever the speakers play. Putting the capture codec DAIs on the
+playback BE link ties the two together, but the core skips codec DAIs
+whose direction does not match the substream.
 
-Grow the three default tables and the cap from 12 to 18.
+Add a multi_direction_codecs link flag. When set, the core also calls
+.hw_params and .hw_free on codec DAIs of the other direction, with the
+substream direction switched to theirs for the call under pcm_mutex,
+and sends the matching stream events so their widgets power up and
+down. An optional multi_direction_params_fixup callback lets the
+machine driver set the parameters for those DAIs. Links without the
+flag are unchanged.
+
+There is no capture CPU DAI on such a link: the V/I feedback data
+never reaches userspace. The capture codec DAIs power up their
+SoundWire capture ports and feed the DSP through a codec-to-codec
+control link in the topology (the SP_VI module in the AudioReach
+case), so userspace just opens the playback FE. The per-direction
+SoundWire stream runtime needed to configure those capture ports is
+added by the following qcom sdw patch.
+
+Document the flag in Documentation/sound/soc/multi-direction-codecs.rst.
 
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Acked-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 ---
- sound/soc/soc-core.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ Documentation/sound/soc/index.rst             |   1 +
+ .../sound/soc/multi-direction-codecs.rst      | 156 ++++++++++++++++++
+ include/sound/soc-dapm.h                      |   2 +
+ include/sound/soc.h                           |   8 +
+ sound/soc/soc-dapm.c                          |  32 ++++
+ sound/soc/soc-pcm.c                           | 139 +++++++++++++---
+ 6 files changed, 318 insertions(+), 20 deletions(-)
+ create mode 100644 Documentation/sound/soc/multi-direction-codecs.rst
 
-diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 894a81b2d983..29b1e7254f90 100644
---- a/sound/soc/soc-core.c
-+++ b/sound/soc/soc-core.c
-@@ -766,7 +766,7 @@ static int soc_dai_link_sanity_check(struct snd_soc_card *card,
- 	return -EINVAL;
+diff --git a/Documentation/sound/soc/index.rst b/Documentation/sound/soc/index.rst
+index 22878d73f7a5..62d01a0a6e52 100644
+--- a/Documentation/sound/soc/index.rst
++++ b/Documentation/sound/soc/index.rst
+@@ -18,4 +18,5 @@ The documentation is split into the following sections:-
+    jack
+    dpcm
+    codec-to-codec
++   multi-direction-codecs
+    usb
+diff --git a/Documentation/sound/soc/multi-direction-codecs.rst b/Documentation/sound/soc/multi-direction-codecs.rst
+new file mode 100644
+index 000000000000..8d3fa62bb1c6
+--- /dev/null
++++ b/Documentation/sound/soc/multi-direction-codecs.rst
+@@ -0,0 +1,156 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++===========================
++Multi-direction codec DAIs
++===========================
++
++Overview
++========
++
++An ASoC backend (BE) link that bundles **codec DAIs of both directions**
++on a **single-direction CPU DAI** can set
++``snd_soc_dai_link.multi_direction_codecs`` to tell the ASoC core to
++call ``.hw_params`` / ``.hw_free`` on opposite-direction codec DAIs with
++their own direction, instead of skipping them.
++
++Typical use case: a smart-amp speaker protection link where the CPU
++side is a playback-only DMA (e.g. ``WSA_CODEC_DMA_RX_0`` on Qualcomm
++AudioReach), but the codec side exposes both a playback SPKR DAI and a
++companion capture V/I-sense DAI on the same SoundWire bus. Opening the
++playback FE should bring up both the amplifier output chain *and* its
++V/I feedback capture chain atomically, without userspace having to open
++a secondary PCM.
++
++Without the flag, the second codec DAI's ``.hw_params`` is skipped
++because its native direction does not match ``substream->stream``;
++``snd_soc_dai_stream_valid()`` filters it out. With the flag set, the
++ASoC core:
++
++1. Still iterates every codec DAI on the link.
++2. For a codec DAI whose native direction is **opposite** the
++   substream's, calls its ``.hw_params`` / ``.hw_free`` with its own
++   direction (by briefly flipping the substream direction under
++   ``pcm_mutex``, encapsulated in ``soc_pcm_dai_hw_params_at_stream``).
++3. Optionally calls ``.multi_direction_params_fixup`` so the machine
++   driver can rewrite rate/format/channels on a per-codec copy of the
++   params (an 8 kHz / S32_LE V/I-sense codec DAI will not accept a
++   48 kHz / S16_LE playback stream's params verbatim).
++4. Sends start and stop stream events for the opposite direction in
++   prepare and hw_free, so the stream widgets of those codec DAIs power
++   up and down with the link.
++
++Links that do not set the flag retain the pre-existing behaviour
++exactly.
++
++When to use this
++================
++
++Prefer ``multi_direction_codecs`` when:
++
++* the two directions are physically **inseparable** on the codec side
++  (same chip, same wire); and
++* a single open semantically covers both (speaker protection, playback
++  with feedback for echo-reference, haptic/boost feedback); and
++* you do not want userspace to see or manage two PCMs.
++
++Prefer **DPCM FE/BE pairs** when:
++
++* the two directions can be exercised independently; or
++* userspace legitimately needs to control each direction (classic
++  playback + microphone capture).
++
++Prefer a **DAPM supply widget** when:
++
++* only the DAPM power graph (clock, LDO, bias) needs linking, and
++* no ``.hw_params`` plumbing is required on the secondary direction.
++
++Interaction with DAPM
++=====================
++
++DAPM edges are directional and the flag does not change the graph. The
++opposite-direction codec DAIs' stream widgets are powered by the extra
++start and stop stream events the core sends for that direction in
++prepare and hw_free.
++
++Only ``.hw_params`` and ``.hw_free`` are called on the opposite-direction
++codec DAIs. Their ``.startup``, ``.prepare``, ``.trigger``,
++``.shutdown`` and mute callbacks are not, so a codec DAI used this way
++must not depend on them.
++
++Machine-driver example
++======================
++
++A machine driver that bundles V/I-sense capture codec DAIs onto a
++speaker-playback BE link::
++
++    static int wsa_vi_params_fixup(struct snd_soc_pcm_runtime *rtd,
++                                   struct snd_pcm_hw_params *params,
++                                   int stream)
++    {
++        if (stream != SNDRV_PCM_STREAM_CAPTURE)
++            return 0;
++        /* VI capture chain runs at 8kHz / S32_LE / 4ch */
++        hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->min      = 8000;
++        hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->max      = 8000;
++        hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->min  = 4;
++        hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->max  = 4;
++        snd_mask_none(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT));
++        snd_mask_set(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
++                     SNDRV_PCM_FORMAT_S32_LE);
++        return 0;
++    }
++
++    SND_SOC_DAILINK_DEFS(wsa_sp, ...);
++    SND_SOC_DAILINK_REG(wsa_sp);
++
++    static struct snd_soc_dai_link board_dai_links[] = {
++        {
++            .name                           = "WSA Playback",
++            .multi_direction_codecs         = 1,
++            .multi_direction_params_fixup   = wsa_vi_params_fixup,
++            SND_SOC_DAILINK_REG(wsa_sp),
++            /*
++             * codec DAIs include both the playback SPKR DAIs and
++             * their companion capture V/I-sense DAIs on the same
++             * SoundWire bus.
++             */
++        },
++    };
++
++Ordering with other fixups
++==========================
++
++``multi_direction_params_fixup`` runs per codec DAI inside
++``__soc_pcm_hw_params()``, after link-level params have been settled
++and after each codec has its own copy of ``params``::
++
++  snd_soc_link_hw_params()               /* machine driver .hw_params */
++  be_hw_params_fixup()                   /* DPCM only, applied by FE */
++  for each codec DAI:
++      tmp_params = *params
++      if direction-flipped:
++          multi_direction_params_fixup(rtd, &tmp_params, codec_stream)
++      apply ch_map / TDM ch_mask narrowing
++      snd_soc_dai_hw_params(codec_dai, substream, &tmp_params)
++
++The fixup sees the stream's params after link / BE adjustments and
++may rewrite rate, format or channels for the flipped-direction codec
++DAI only. It does not affect the originating stream's params or
++other codecs' ``tmp_params``.
++
++Notes
++=====
++
++* ``multi_direction_params_fixup`` is called with the **flipped**
++  direction so the fixup logic can key off ``stream`` to decide
++  whether the params need rewriting.
++* ``snd_soc_dai_symmetric_set_params()`` runs after the flipped
++  ``.hw_params``. The symmetric-params tracking is per-DAI, so each
++  codec DAI records the format it was called with in its own
++  direction; nothing cross-contaminates.
++* The transient ``substream->stream`` flip is bounded to a single
++  codec DAI's ``.hw_params`` / ``.hw_free`` call and its DAPM update,
++  under ``pcm_mutex``. The codec DAI callbacks see the flipped value,
++  which is the purpose of the flip. ALSA core paths that do not take
++  ``pcm_mutex``, such as ``snd_pcm_info()``, can observe it during that
++  window.
+diff --git a/include/sound/soc-dapm.h b/include/sound/soc-dapm.h
+index 33c4a3e9c1d4..90e527406a54 100644
+--- a/include/sound/soc-dapm.h
++++ b/include/sound/soc-dapm.h
+@@ -661,6 +661,8 @@ void snd_soc_dapm_free_widget(struct snd_soc_dapm_widget *w);
+ 
+ /* dapm events */
+ void snd_soc_dapm_stream_event(struct snd_soc_pcm_runtime *rtd, int stream, int event);
++void snd_soc_dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
++				     int stream, int event);
+ void snd_soc_dapm_stream_stop(struct snd_soc_pcm_runtime *rtd, int stream);
+ void snd_soc_dapm_shutdown(struct snd_soc_card *card);
+ 
+diff --git a/include/sound/soc.h b/include/sound/soc.h
+index 5abebfa329b5..6fb83ced64fe 100644
+--- a/include/sound/soc.h
++++ b/include/sound/soc.h
+@@ -736,6 +736,11 @@ struct snd_soc_dai_link {
+ 	int (*be_hw_params_fixup)(struct snd_soc_pcm_runtime *rtd,
+ 			struct snd_pcm_hw_params *params);
+ 
++	/* Adjust params for codec DAIs of the other direction */
++	int (*multi_direction_params_fixup)(struct snd_soc_pcm_runtime *rtd,
++					    struct snd_pcm_hw_params *params,
++					    int stream);
++
+ 	/* machine stream operations */
+ 	const struct snd_soc_ops *ops;
+ 	const struct snd_soc_compr_ops *compr_ops;
+@@ -770,6 +775,9 @@ struct snd_soc_dai_link {
+ 	/* This DAI link can route to other DAI links at runtime (Frontend)*/
+ 	unsigned int dynamic:1;
+ 
++	/* Also run codec DAIs of the other direction on this BE link */
++	unsigned int multi_direction_codecs:1;
++
+ 	/* DPCM used FE & BE merged format */
+ 	unsigned int dpcm_merged_format:1;
+ 	/* DPCM used FE & BE merged channel */
+diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
+index 3ef13d2b1f5e..4bda3e5b930d 100644
+--- a/sound/soc/soc-dapm.c
++++ b/sound/soc/soc-dapm.c
+@@ -4670,6 +4670,18 @@ static void dapm_stream_event(struct snd_soc_pcm_runtime *rtd, int stream, int e
+ 	dapm_power_widgets(rtd->card, event, NULL);
  }
  
--#define MAX_DEFAULT_CH_MAP_SIZE 12
-+#define MAX_DEFAULT_CH_MAP_SIZE 18
- static struct snd_soc_dai_link_ch_map default_ch_map_sync[MAX_DEFAULT_CH_MAP_SIZE] = {
- 	{ .cpu = 0, .codec = 0 },
- 	{ .cpu = 1, .codec = 1 },
-@@ -780,6 +780,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_sync[MAX_DEFAULT_CH_MAP_SIZ
- 	{ .cpu = 9, .codec = 9 },
- 	{ .cpu = 10, .codec = 10 },
- 	{ .cpu = 11, .codec = 11 },
-+	{ .cpu = 12, .codec = 12 },
-+	{ .cpu = 13, .codec = 13 },
-+	{ .cpu = 14, .codec = 14 },
-+	{ .cpu = 15, .codec = 15 },
-+	{ .cpu = 16, .codec = 16 },
-+	{ .cpu = 17, .codec = 17 },
- };
- static struct snd_soc_dai_link_ch_map default_ch_map_1cpu[MAX_DEFAULT_CH_MAP_SIZE] = {
- 	{ .cpu = 0, .codec = 0 },
-@@ -794,6 +800,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_1cpu[MAX_DEFAULT_CH_MAP_SIZ
- 	{ .cpu = 0, .codec = 9 },
- 	{ .cpu = 0, .codec = 10 },
- 	{ .cpu = 0, .codec = 11 },
-+	{ .cpu = 0, .codec = 12 },
-+	{ .cpu = 0, .codec = 13 },
-+	{ .cpu = 0, .codec = 14 },
-+	{ .cpu = 0, .codec = 15 },
-+	{ .cpu = 0, .codec = 16 },
-+	{ .cpu = 0, .codec = 17 },
- };
- static struct snd_soc_dai_link_ch_map default_ch_map_1codec[MAX_DEFAULT_CH_MAP_SIZE] = {
- 	{ .cpu = 0, .codec = 0 },
-@@ -808,6 +820,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_1codec[MAX_DEFAULT_CH_MAP_S
- 	{ .cpu = 9, .codec = 0 },
- 	{ .cpu = 10, .codec = 0 },
- 	{ .cpu = 11, .codec = 0 },
-+	{ .cpu = 12, .codec = 0 },
-+	{ .cpu = 13, .codec = 0 },
-+	{ .cpu = 14, .codec = 0 },
-+	{ .cpu = 15, .codec = 0 },
-+	{ .cpu = 16, .codec = 0 },
-+	{ .cpu = 17, .codec = 0 },
- };
- static int snd_soc_compensate_channel_connection_map(struct snd_soc_card *card,
- 						     struct snd_soc_dai_link *dai_link)
++static void dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
++				    int stream, int event)
++{
++	struct snd_soc_dai *codec_dai;
++	int i;
++
++	for_each_rtd_codec_dais(rtd, i, codec_dai)
++		dapm_dai_stream_event(codec_dai, stream, event);
++
++	dapm_power_widgets(rtd->card, event, NULL);
++}
++
+ /**
+  * snd_soc_dapm_stream_event - send a stream event to the dapm core
+  * @rtd: PCM runtime data
+@@ -4691,6 +4703,26 @@ void snd_soc_dapm_stream_event(struct snd_soc_pcm_runtime *rtd, int stream,
+ 	snd_soc_dapm_mutex_unlock(card);
+ }
+ 
++/**
++ * snd_soc_dapm_codec_stream_event - stream event limited to codec-side DAIs
++ * @rtd: PCM runtime data
++ * @stream: stream direction
++ * @event: stream event
++ *
++ * Variant of snd_soc_dapm_stream_event() that only targets codec-side DAIs.
++ * Used by multi_direction_codecs links to power up/down the flipped-
++ * direction codec widgets without altering the CPU DAI's direction
++ * tracking.
++ */
++void snd_soc_dapm_codec_stream_event(struct snd_soc_pcm_runtime *rtd,
++				     int stream, int event)
++{
++	snd_soc_dapm_mutex_lock(rtd->card);
++	dapm_codec_stream_event(rtd, stream, event);
++	snd_soc_dapm_mutex_unlock(rtd->card);
++}
++EXPORT_SYMBOL_GPL(snd_soc_dapm_codec_stream_event);
++
+ void snd_soc_dapm_stream_stop(struct snd_soc_pcm_runtime *rtd, int stream)
+ {
+ 	if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
+diff --git a/sound/soc/soc-pcm.c b/sound/soc/soc-pcm.c
+index dac353fec4bc..c1b32c5f2f2d 100644
+--- a/sound/soc/soc-pcm.c
++++ b/sound/soc/soc-pcm.c
+@@ -986,6 +986,13 @@ static int __soc_pcm_prepare(struct snd_soc_pcm_runtime *rtd,
+ 
+ 	snd_soc_dapm_stream_event(rtd, substream->stream,
+ 			SND_SOC_DAPM_STREAM_START);
++	/*
++	 * Only flip codec-side widgets; CPU DAIs must keep their recorded
++	 * direction so later state that reads it stays consistent.
++	 */
++	if (rtd->dai_link->multi_direction_codecs)
++		snd_soc_dapm_codec_stream_event(rtd, substream->stream ^ 1,
++						SND_SOC_DAPM_STREAM_START);
+ 
+ 	for_each_rtd_dais(rtd, i, dai) {
+ 		if (!snd_soc_dai_mute_is_ctrled_at_trigger(dai))
+@@ -1032,6 +1039,59 @@ static void soc_pcm_codec_params_fixup(struct snd_pcm_hw_params *params,
+ 	interval->max = channels;
+ }
+ 
++/*
++ * Call .hw_params on a codec DAI of the other direction, with the substream
++ * direction switched to the DAI's under pcm_mutex.
++ *
++ * Only ->stream is flipped. ->runtime is not; codec .hw_params callbacks
++ * on multi_direction_codecs links read from @params, per convention.
++ */
++static int soc_pcm_dai_hw_params_at_stream(struct snd_soc_dai *dai,
++					   struct snd_pcm_substream *substream,
++					   struct snd_pcm_hw_params *params,
++					   int stream)
++{
++	int saved_stream = substream->stream;
++	int ret;
++
++	if (stream == saved_stream)
++		return snd_soc_dai_hw_params(dai, substream, params);
++
++	substream->stream = stream;
++	ret = snd_soc_dai_hw_params(dai, substream, params);
++	substream->stream = saved_stream;
++	return ret;
++}
++
++/* hw_free counterpart to soc_pcm_dai_hw_params_at_stream(). */
++static void soc_pcm_dai_hw_free_at_stream(struct snd_soc_dai *dai,
++					  struct snd_pcm_substream *substream,
++					  int rollback, int stream)
++{
++	int saved_stream = substream->stream;
++
++	if (stream == saved_stream) {
++		snd_soc_dai_hw_free(dai, substream, rollback);
++		return;
++	}
++
++	substream->stream = stream;
++	snd_soc_dai_hw_free(dai, substream, rollback);
++	substream->stream = saved_stream;
++}
++
++/* DAPM counterpart, so the DAI's own direction widget gets updated */
++static void soc_pcm_dapm_update_dai_at_stream(struct snd_pcm_substream *substream,
++					      struct snd_pcm_hw_params *params,
++					      struct snd_soc_dai *dai, int stream)
++{
++	int saved_stream = substream->stream;
++
++	substream->stream = stream;
++	snd_soc_dapm_update_dai(substream, params, dai);
++	substream->stream = saved_stream;
++}
++
+ static int soc_pcm_hw_clean(struct snd_soc_pcm_runtime *rtd,
+ 			    struct snd_pcm_substream *substream, int rollback)
+ {
+@@ -1053,6 +1113,10 @@ static int soc_pcm_hw_clean(struct snd_soc_pcm_runtime *rtd,
+ 
+ 	/* run the stream event */
+ 	snd_soc_dapm_stream_stop(rtd, substream->stream);
++	/* Flip only codec-side widgets; see __soc_pcm_prepare(). */
++	if (rtd->dai_link->multi_direction_codecs)
++		snd_soc_dapm_codec_stream_event(rtd, substream->stream ^ 1,
++						SND_SOC_DAPM_STREAM_STOP);
+ 
+ 	/* free any machine hw params */
+ 	snd_soc_link_hw_free(substream, rollback);
+@@ -1060,11 +1124,30 @@ static int soc_pcm_hw_clean(struct snd_soc_pcm_runtime *rtd,
+ 	/* free any component resources */
+ 	snd_soc_pcm_component_hw_free(substream, rollback);
+ 
+-	/* now free hw params for the DAIs  */
+-	for_each_rtd_dais(rtd, i, dai)
++	/*
++	 * CPU DAIs go through the unflipped path only, mirroring
++	 * __soc_pcm_hw_params(). Only codec DAIs can be direction-flipped
++	 * on a multi_direction_codecs link.
++	 */
++	for_each_rtd_cpu_dais(rtd, i, dai)
+ 		if (snd_soc_dai_stream_valid(dai, substream->stream))
+ 			snd_soc_dai_hw_free(dai, substream, rollback);
+ 
++	for_each_rtd_codec_dais(rtd, i, dai) {
++		int codec_stream = substream->stream;
++
++		if (!snd_soc_dai_stream_valid(dai, codec_stream)) {
++			if (!rtd->dai_link->multi_direction_codecs)
++				continue;
++			codec_stream ^= 1;
++			if (!snd_soc_dai_stream_valid(dai, codec_stream))
++				continue;
++		}
++
++		soc_pcm_dai_hw_free_at_stream(dai, substream, rollback,
++					      codec_stream);
++	}
++
+ 	return 0;
+ }
+ 
+@@ -1114,30 +1197,44 @@ static int __soc_pcm_hw_params(struct snd_pcm_substream *substream,
+ 		goto out;
+ 
+ 	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+-		unsigned int ch_mask = snd_soc_dai_tdm_mask_get(codec_dai, substream->stream);
++		int codec_stream = substream->stream;
++		unsigned int ch_mask;
+ 		struct snd_soc_dai_link_ch_map *ch_maps;
+ 		int j;
+ 
+ 		/*
+ 		 * Skip CODECs which don't support the current stream type,
+-		 * the idea being that if a CODEC is not used for the currently
+-		 * set up transfer direction, it should not need to be
+-		 * configured, especially since the configuration used might
+-		 * not even be supported by that CODEC. There may be cases
+-		 * however where a CODEC needs to be set up although it is
+-		 * actually not being used for the transfer, e.g. if a
+-		 * capture-only CODEC is acting as an LRCLK and/or BCLK master
+-		 * for the DAI link including a playback-only CODEC.
+-		 * If this becomes necessary, we will have to augment the
+-		 * machine driver setup with information on how to act, so
+-		 * we can do the right thing here.
++		 * unless the link runs them in their own direction.
+ 		 */
+-		if (!snd_soc_dai_stream_valid(codec_dai, substream->stream))
+-			continue;
++		bool direction_flipped = false;
++
++		if (!snd_soc_dai_stream_valid(codec_dai, codec_stream)) {
++			if (!rtd->dai_link->multi_direction_codecs)
++				continue;
++			codec_stream ^= 1;
++			if (!snd_soc_dai_stream_valid(codec_dai, codec_stream))
++				continue;
++			direction_flipped = true;
++		}
++
++		ch_mask = snd_soc_dai_tdm_mask_get(codec_dai, codec_stream);
+ 
+ 		/* copy params for each codec */
+ 		tmp_params = *params;
+ 
++		/* The substream params describe the other direction */
++		if (direction_flipped && rtd->dai_link->multi_direction_params_fixup) {
++			int fret;
++
++			fret = rtd->dai_link->multi_direction_params_fixup(rtd,
++									   &tmp_params,
++									   codec_stream);
++			if (fret < 0) {
++				ret = fret;
++				goto out;
++			}
++		}
++
+ 		/* fixup params based on TDM or ch_map masks */
+ 		if (!ch_mask) {
+ 			for_each_rtd_ch_maps(rtd, j, ch_maps)
+@@ -1148,13 +1245,15 @@ static int __soc_pcm_hw_params(struct snd_pcm_substream *substream,
+ 		if (ch_mask)
+ 			soc_pcm_codec_params_fixup(&tmp_params, ch_mask);
+ 
+-		ret = snd_soc_dai_hw_params(codec_dai, substream,
+-					    &tmp_params);
+-		if(ret < 0)
++		ret = soc_pcm_dai_hw_params_at_stream(codec_dai, substream,
++						      &tmp_params,
++						      codec_stream);
++		if (ret < 0)
+ 			goto out;
+ 
+ 		snd_soc_dai_symmetric_set_params(codec_dai, &tmp_params);
+-		snd_soc_dapm_update_dai(substream, &tmp_params, codec_dai);
++		soc_pcm_dapm_update_dai_at_stream(substream, &tmp_params,
++						  codec_dai, codec_stream);
+ 	}
+ 
+ 	for_each_rtd_cpu_dais(rtd, i, cpu_dai) {
 -- 
 2.53.0
 
