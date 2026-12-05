@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475342;
-	b=H1Xj96ENeywJP2vbnDeAwJPbvJ4FnNDYUA41G5RUqIqWqC8RDRb7C9ztx1+OOyNVXtIx
-	 NDV4lvkpWi8aRLLZG/GU2YyFgLqAqVi1PuZ8ZJ1KOC5wBkRKUbJvLF82tiXkrDIHQgcrk
-	 p5W3q8/9c5U8bsPQ9CTtuOZztOpVKOdNIdEf+XBVLYCt5AGD4NGGt9aU4TOMwt0SvWKPT
-	 fh8Ecl8oqRDTlkn0Soo1cJaKzjlPk3DOGjUryokE3dldxZdxQ0NbmQjPpxf4R3UZecxPG
-	 0rRyM8gJVB0oIgpae+cy0gxV54vqzoqtguScmBCXXhE2fZE1aRllLITArARwQhPWKgQ==
+	t=1796475347;
+	b=dBLdSn76nMFHODZCvz56fHAr+GdyCu/MbPkK4PCn+oKKzwrPKIpyukiH7AjGo9IX2ihw
+	 YBxnXAebipLHMm5WV8HC4ZuG5ZRzvZt0MvPqOqOQqzqOBoDeE2xCcqe7tuA2DwnpSL0O0
+	 EJYG8Y20D+pToaH8YRh4sbJPfKdtHDkG+Azm+pnKghbmI3F7xzEczrepS77bilJRxUwSr
+	 1ZmBPmuI0MBie1+J6MNtBLK53h2pAIQe5y577kDSv1VNer7iwY9AASDfr1JRVIEHKB6kw
+	 2ZfklW2uA0kOwNq0PDKgMUI/lO3gJ46yqrKsHat26b1ajmSApniMv9yVOqQUCg47XUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475347;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8aT+nNJOCiE+xVjJTRDzaLHUW7yaQSwobFQVRoG2CqU=;
-	b=HGsgONeSBm+aZiDf6pypJcYI4cE8+zsZUiR1qWTW+KWp719xjPJQYkEzvkpzzYFhB6R1
-	 5Th3jqVCcKdzn+tUcoFPoo+N4L6/5tQCzhLxnd2L0AQdDE/RdWBEZjR0Xn5AZfymRyIuD
-	 nZKjrDLiqq3dyLD9Y5KuQx168x1nmVnJFWtD/V6Tc+pArVGS8PqyZwzK+vfAq2Ir9DUw0
-	 jr4uRsMDJTevxuCphEifwuPSaLeqY0ZjfJ5+PdXHVWNcv9/97+xCifB8Kosf+E6OFF8wp
-	 L6yB12PiN1ulBc4oJyEFi5m30RXPsDehGy0Ku2R2vCrgr2sbp3F308ZY5fVZQwVDLBw==
+	bh=NDDY4csKPLAhxUbcTtUNW4SZFS1MmMHrWvRDsKmoX98=;
+	b=Zxk+STiMHSZgEX0k8U9jEqdSTVsyGwtDFgslT3iIws3KqqERkiwPz5plmGHlJjWa4FAi
+	 q1pkz+XKIj1Mgzl2A5R4DLzMPMuD6djvdpWHnduz+64KrgQRBlkDi+Kd15QdCsaCzg9dw
+	 u7/7FF35XPvp8EpstcoJRul+UX+RjNd4SL10frmTLtHn0H+VJXhCQIVqUHE+UIcJ/Tiid
+	 5scvqR9gtxADbszzHR/dTxRySFcPhffMZpo4n2UJ8ZiudTiEPccCDZNPBvh1WSXQ6vPuD
+	 YeVkCXJCbc3iXL+Ooyo/GZPbbGoaAEQByn4FZYf1El5dCbpVpCmcuYMLOWDtVo6RDBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dT7QEX28;
-	arc=none smtp.remote-ip=95.215.58.37
-Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BgcloYrX;
+	arc=none smtp.remote-ip=95.215.58.39
+Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E556C606A322
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 12:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E556C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CE9606A32F
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 12:55:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CE9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dT7QEX28
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BgcloYrX
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lwlm5Yw8Nzd9q38Ut5KE+Zq3HL73Cn3wAUjwWLq4aQY=;
+DKIM-Signature: a=rsa-sha256; bh=4dVd9/DmcA/Gm3shtObwg1npCcuQh5E1hb2eTHUX1EY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796475340; v=1; x=1797080140;
- b=dT7QEX28dUWwMbbrktP7WP01Ic3BsTtt29slXipTeI8BR1Tb/BNBj8ePYZXjQWl6gXJzRhnL
- BY71L7MiK3PbpLCJrCvrkdB1RxN/JSPQmTNAw21DJRy49UBumkf3m86uTlaqJP5MfVBE288ubOb
- dyetcBH0eE1q0+A/RBglh+bA=
+ t=1796475344; v=1; x=1797080144;
+ b=BgcloYrXWLjcOmxnhgjO9Bd7BQOrOlYa+9zIngjde0DHk8cXzzxCdBOtcGU8rHSoHh1Zc40/
+ FoSov/2ZYinkKjFGPEq6gLaG5YIqsAP91VA7F0grZXF/76cBc3mpotaDAyPjL7czEKIjb2bgvO+
+ 5H2qeESWluoU8VIuOCoq3CKQ=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 046999bb12efd831;
-	Sat, 05 Dec 2026 12:55:34 +0000
-X-Mizu-Trace-ID: 046999bb12efd831
+Received: by smtp.migadu.com with ESMTPS id dc1bf09b7f797c5d;
+	Sat, 05 Dec 2026 12:55:44 +0000
+X-Mizu-Trace-ID: dc1bf09b7f797c5d
 X-Migadu-Flow: FLOW_OUT
 From: Md Haris Iqbal <haris.iqbal@linux.dev>
 To: Jens Axboe <axboe@kernel.dk>,
@@ -54,10 +54,11 @@ Cc: linux-kernel@vger.kernel.org,
 	Christoph Hellwig <hch@lst.de>,
 	Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
-	Md Haris Iqbal <haris.iqbal@linux.dev>
-Subject: [PATCH 2/2] block: copy BIO_ERROR_INJECTED to the split in bio_split()
-Date: Sat,  5 Dec 2026 13:55:09 +0100
-Message-ID: <20261205125510.29717-5-haris.iqbal@linux.dev>
+	Md Haris Iqbal <haris.iqbal@linux.dev>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH for-rc 3/3] block: copy BIO_ERROR_INJECTED to the split in bio_split()
+Date: Sat,  5 Dec 2026 13:55:10 +0100
+Message-ID: <20261205125510.29717-6-haris.iqbal@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205125510.29717-1-haris.iqbal@linux.dev>
 References: <20261205125510.29717-1-haris.iqbal@linux.dev>
@@ -77,12 +78,14 @@ rule from being evaluated again when it is resubmitted.  bio_split()
 does not copy the flag to the split.  raid10_handle_discard() resubmits
 the front split of an unaligned discard to the md device, so a discard
 delayed by a rule on that device has its front part evaluated, and
-delayed, a second time.
+possibly delayed, a second time.
 
 Copy the flag in bio_split(), as is already done for
 BIO_TRACE_COMPLETION.
 
 Fixes: 6bd856cc9996 ("block: allow error injection rules to delay bios")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261111215838.103356-1-haris.iqbal%40linux.dev?part=2
 Signed-off-by: Md Haris Iqbal <haris.iqbal@linux.dev>
 ---
  block/bio.c | 2 ++
