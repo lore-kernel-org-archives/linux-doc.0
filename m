@@ -1,67 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480377;
-	b=kz+U7LU8eJ5zNEwoWCxEPsPpPFy95ERpvZkbaTDdXaE3nYO0Cvrde5M6t0thh0+s9Sao
-	 RvUh2QCVu0QuPMu+XFl73rhm5WsMzKkGuTvxqdAOlbys2UcGZlKn6pi/gKj01chTP75zJ
-	 7V9dx4aIzUpK1opuzkkAoPx6kLvAyOECrhKx6jum2bKjIgq3bCHjMhRZ4BoUtbt+uRUr5
-	 Y3bITwK1G4vOhFVWkPYKZ3ahiActWHTCPmQZjGBLUQd0jid22j+ttRFjInZefeNour1a5
-	 Suj0jvjGcXZGx3C6LbRd09P4xcM2ZuUy/NRuEoKHlpo0VbzwgGUFGoQSTNDfUo9HbOg==
+	t=1796480541;
+	b=Prpx04xoschhs7GN8uCbiT6DrZbj9mUIJVjB3cfE8pDTAuWuzf0Lag43unl/VD5GiC5Y
+	 zJjQ9FBZ6wa8QqiB0slfrX6sTLiCzCJmQhHRcPwQtDtXvL46k61rrDJp+qM7RAmTDUHpM
+	 wNt9CBoiob6IJ77o0VjCtwkxI0Zqz1LQ6LpURW8gAd8bkRGpT6ANi/t8tnY52WYuYgMM/
+	 Xn7+HeSroA85weIr9pgr4i9tzMk9ti7O3Mp/DjxwomA5dBQri/PvAV43Z5Ha8wezz0zBO
+	 z/ray04XNr5y+GwK6FD8Mu4tVDWp+gp1z1Rdn4xxAbaWQBvH4YLmk19dzmi6YZBZN1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480377;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NDDY4csKPLAhxUbcTtUNW4SZFS1MmMHrWvRDsKmoX98=;
-	b=MTzd8TgzEhyjLFjZxAWbj7sWzZuWftTkbe/lhaY1ONaUoHEdh5yDibM134syhxioI/Bi
-	 JWyMxVhVQbm5iIr9e8qmJipstrMGdUSyWTl1zK21UmBkpOz8fRuraYcuCAOJwdWRqXI6W
-	 JxiUY0fOuN35JKa+Gi2+24ya/mCcEMTo2YEF5fNAyLxGYNifnc1AjExi9adrbFtuxDtyI
-	 ZnI20LaaAt6VEDBlS/vsYQIjPO4sUHlXWXQAdplZv1XwgvVeim0QlvKCSea7ae07eV0N2
-	 kme+WxXsIwqMcHVQi3BJNb/bNetKomnS97EeIYUc69Y2oOPfLJhrnA/Qpru6Ub07EtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480541;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
+	b=Lncx+lo2i7msRvYe/0H/2kf/1gQgIbn+cHc45q3GZ9R59pwW4x/hsgqKOSNSI1K9oTPZ
+	 qA7SiUHaiQWobzIzksvHBLDObU7o3bdV/itT95xcEI/YLCBiuJ30Pp4QlArwWUUmIzDYh
+	 fK+X2M6xD/t64sy/bQr9ktEBhzwdjO9t2bwQ/uI8YF406o7T3SJKAmWrXdNUdP8H5DA9U
+	 eoL3Jmcr9vAOsv/8Cst1cb2ClU+WFQ90dhxzDcNd9fC3pgh3NbJy/dHWWlAve+lxZ7NxC
+	 As8noYrguV4wDvN8hDlJ28nHQ2ZbkSgUXb5FEr34n8uZNAQdpPUdhaOZcKd3O21IYqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MOzA55X9;
-	arc=none smtp.remote-ip=91.218.175.226
-Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/rrfOLz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474CB606A33B
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 14:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474CB606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED4BF606A322;
+	Sat,  5 Dec 2026 14:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MOzA55X9
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4dVd9/DmcA/Gm3shtObwg1npCcuQh5E1hb2eTHUX1EY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796480375; v=1; x=1797085175;
- b=MOzA55X9Qrm77CELD3NoyDMwihqd/P+tlbTMS9/95MqFsbqq2fOmMPnJSYg3FF5d2NRfsE5x
- Z2KDuB892Qv4PXLj4dUSFev0qMvVOXTMgD9WQlpCwt1XKFUgo3HfsIhSCxJGEfkAIw/Nf1o94Lj
- a7SZiyUck1TCL0z6VjQEAQkg=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7f51625d99b95926;
-	Sat, 05 Dec 2026 14:19:35 +0000
-X-Mizu-Trace-ID: 7f51625d99b95926
-X-Migadu-Flow: FLOW_OUT
-From: Md Haris Iqbal <haris.iqbal@linux.dev>
-To: Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Christoph Hellwig <hch@lst.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org,
-	Md Haris Iqbal <haris.iqbal@linux.dev>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH for-rc 3/3] block: copy BIO_ERROR_INJECTED to the split in bio_split()
-Date: Sat,  5 Dec 2026 15:19:12 +0100
-Message-ID: <20261205141912.37608-4-haris.iqbal@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205141912.37608-1-haris.iqbal@linux.dev>
-References: <20261205141912.37608-1-haris.iqbal@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/rrfOLz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CBDFD1F0092B;
+	Sat,  5 Dec 2026 14:22:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796480540;
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a/rrfOLznWo6jR2xdeVyDY6B4XctCHbNHZqXwU2iX0Si/TLpZN5BHQKMlkAsc9z2Q
+	 RT96n83OEZkUu//fdMXE2ytj5nAkzp8twme7OHtypQxMIqIgPOpF0NVQ3gGmOLLLen
+	 RpA/lVY/sNrVjeLHQS/stWQeCVYBN01Qf2bUTamdK9on9mIxPA+SfFKLz4TzKqWwYD
+	 yid31hpzBMC8FkDx9MXhCJZLYjNgJlGMqOhhIUr3uSima1VDmlke4KDIz4DYimv5+H
+	 X2MKr/fM+r+pK2kA+oBFWAY5dztEjZComwlnc0G5RDQZzz3SYUF3NZHqf1wZUQKuF+
+	 qPwvATIO7VGMg==
+Date: Sat, 5 Dec 2026 16:22:16 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: bot+bpf-ci@kernel.org
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	aleksa@amutable.com, alex@amutable.com, viro@zeniv.linux.org.uk,
+	ast@kernel.org, akpm@linux-foundation.org, andrii@kernel.org,
+	luto@amacapital.net, arnd@arndb.de, baolin.wang@linux.alibaba.com,
+	bsegall@google.com, brauner@kernel.org, daniel@iogearbox.net,
+	david@kernel.org, dhowells@redhat.com, dwmw2@infradead.org,
+	dave@stgolabs.net, dietmar.eggemann@arm.com, eddyz87@gmail.com,
+	emil@etsalapatis.com, ebiggers@kernel.org,
+	georgia.garcia@canonical.com, giuseppe@scrivano.org,
+	gnoack@google.com, hughd@google.com, ihor.solodrai@linux.dev,
+	mingo@redhat.com, jmorris@namei.org, jack@suse.cz, jgg@nvidia.com,
+	jlayton@kernel.org, jolsa@kernel.org, john.johansen@canonical.com,
+	corbet@lwn.net, josef@toxicpand, a.com@smtp.subspace.kernel.org,
+	juri.lelli@redhat.com, kees@kernel.org, kprateek.nayak@amd.com,
+	kpsingh@kernel.org, memxor@gmail.com, lennart@poettering.net,
+	liam@infradead.org, manfred@colorfullife.com, martin.lau@linux.dev,
+	matt@bobrowski.net, mgorman@suse.de, mhocko@suse.com,
+	mic@digikod.net, rppt@kernel.org, neal@gompa.dev, oleg@redhat.com,
+	paul@paul-moore.com, ptikhomirov@virtuozzo.com,
+	peterz@infradead.org, rdunlap@infradead.org, serge@hallyn.com,
+	sergeh@kernel.org, skhan@linuxfoundation.org, song@kernel.org,
+	stephen.smalley.work@gmail.com, rostedt@goodmis.org,
+	vschneid@redhat.com, vincent.guittot@linaro.org,
+	yonghong.song@linux.dev, zygmunt.krynicki@canonical.com,
+	martin.lau@kernel.org, mason@kernel.org
+Subject: Re: [RFC PATCH v10 01/28] userns: Factor out idmap validation and
+ commit helpers
+Message-ID: <axQeGBZCTqCOOFQd@kernel.org>
+References: <20261205032633.1702772-2-jarkko@kernel.org>
+ <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
+ <axQcDjIibe6iP9Uu@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,39 +88,51 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <axQcDjIibe6iP9Uu@kernel.org>
 
-BIO_ERROR_INJECTED keeps a bio that was delayed by an error injection
-rule from being evaluated again when it is resubmitted.  bio_split()
-does not copy the flag to the split.  raid10_handle_discard() resubmits
-the front split of an unaligned discard to the md device, so a discard
-delayed by a rule on that device has its front part evaluated, and
-possibly delayed, a second time.
+On Sat, Dec 05, 2026 at 04:13:38PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 04:01:58AM +0000, bot+bpf-ci@kernel.org wrote:
+> > > userns: Factor out idmap validation and commit helpers
+> > 
+> > TL;DR: Commit message only: it claims "no functional change", but the
+> > extent-limit check and the map_write() error-path cleanup were rewritten. It
+> > asks the author to say so and explain why they are equivalent.
+> 
+> This, and other commit message issues reported by Sashiko have been
+> addressed at
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+> 
+> Other Sashiko and BPF bot issues have been addressed too, and fixup
+> diffs have been sent as responses to the corresponding patches.
+> 
+> Ucells is a Cells v3 ABI written in C:
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/about/?h=main
+> 
+> The gist:
+> 
+> - Ucells uses seccomp user notification to intercept Cells v3 syscalls
+>   and handle them in a userspace supervisor.
+> - The supervisor uses runfd to stage each cell’s namespaces,
+>   launch its init process, and track its exit.
+> - BPF programs enforce per-cell isolation rules at runfd and
+>   other kernel security hooks.
+> 
+> It's much more realistic than the Python daemon I had.
+> 
+> BPF LSM is still relatively fresh kernel feature that already exist in
+> the mainline, and  would really need more use cases so that we can make
+> it better.
+> 
+> I was wondering a while ago how I would practically use BPF LSM. Now it
+> found its use case :-) I'm glad it exists; otherwise this would not be
+> as conclusive as it is now.
 
-Copy the flag in bio_split(), as is already done for
-BIO_TRACE_COMPLETION.
+With this, I guess reached singularity, and the rest is recursive
+self-improvement.
 
-Fixes: 6bd856cc9996 ("block: allow error injection rules to delay bios")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261111215838.103356-1-haris.iqbal%40linux.dev?part=2
-Signed-off-by: Md Haris Iqbal <haris.iqbal@linux.dev>
----
- block/bio.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/block/bio.c b/block/bio.c
-index b0fcc69de653..0bf72f7b9f4d 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1962,6 +1962,8 @@ struct bio *bio_split(struct bio *bio, int sectors,
- 
- 	if (bio_flagged(bio, BIO_TRACE_COMPLETION))
- 		bio_set_flag(split, BIO_TRACE_COMPLETION);
-+	if (bio_flagged(bio, BIO_ERROR_INJECTED))
-+		bio_set_flag(split, BIO_ERROR_INJECTED);
- 
- 	return split;
- }
--- 
-2.53.0
-
+Br, Jarkko
