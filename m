@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498466;
-	b=NVK0b4nkqZmiuZqjkRp1LBc+2PuXEaYF23BMizb8wVP2ZFT27efYbnhf+h1L3ARi/6Xc
-	 q9mk2+8W0k51o3CKtsCebNyCuNh5/AxrGX32Kqv6jxVwk5Iyaj5ODKG1KDwpEN+uDzro4
-	 E+yy7YtcCOcRjYbFdvAjwlj1ikeFXJyY54Pn+8rO04yMMc+CS7l2apqMMfaAgtMPVsTh6
-	 SoB3CNffrAIZa4wba7Zgcd4edr+1P5UVUvJkyjNDSIm/sokw3VODv0Fq4Sv0Uwk1XECFj
-	 Hw+tQvn7uoQ9JI+pisaYh9SujC6lV/j6fLsIzyKqYxKCNcX/yGvx6GHO3haDbO9Ld9A==
+	t=1796499428;
+	b=kc4SZJ/QlZ4dk2zh9cItAcCtgDB54RnGoTFRnSU0IHwGBnw9bNNDVZ0rt2kIAJ+Ox/JK
+	 yEgYvnvhMZHg7KUQmRfi1fiVttZD3nbeB9BbEcokSee4cQd+FpSh8N+eEm8oQQ7yHQH/1
+	 IwH1nCPh2VU9sBm+BTptN0j/tMjOjRtFdTIc1A/HKw0kT7rmAOUu6vyOqg793hw860gMR
+	 8lzLr9hGnWXYGXwNe/m9D+drfVk7cpvUapi4CFPCE21gY7CTHzj9geC99vDB4N5FZBhe+
+	 KKbvD0EAqbJzh0Nti5UGeU0hPWIQHcn0Yh4VG7arTy+d1kC7VlYbLph5LOlYMyNHeIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4KXBqoFnkPnm0E3CFyD9Zs7+g2JvZMai6To+IjejfuU=;
-	b=gMA5ZS5ovirU5mZHCGISkzns6KPTjy7RTVVra2Q/T2sjVjl29XrMvjT1g8ybXtYCjFNe
-	 knK52JzLNufr/zMigfU+7U/yuYegUnZH3qZrbRNFi1NyzyYJniGdTeQ5M4BmYeMPmuCgu
-	 sc7XksmnCoHq9gGBjRXppdSYHcNVwwBeA7wI1yjBn+Vku4iQ6JU/9nTfG4OhWG/eM+FAy
-	 phnAvzamZPZ5V58e/WHhf8z5fuWTip9bgI1/rPFdrWtMACwGsAFdM9FebrwwZg31Xi7tm
-	 T2Ra4likkqBNsD1RVULBV6z1AWxjbspTxxb6oG22vYiVNb2dUhzELSVkhktYUNPofag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499428;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=pSRJs2iVT704FwpKb6mrhPLbQcNqMXCgXvLh74Nf4mY=;
+	b=rgKWmEJyFdDlY0mhZ0J8z+/oCH9yopAK5czLQ1S41X5BSNxD1OzihAqu98q6UlWH0Ths
+	 e5dz4SqTX/gi7GY5kIOVjyqgeja6RnUGN15KnyO8VmCv30VzYgOJQ/ze/AJRLXeY+EN+G
+	 uFDZtFURQlJOQEM5GKeH8k3+skdpIhFQt1WexHD3twS5LDGE7/MpSUmpadq42m/bTZDNf
+	 0kHZp41FCF3r7xLhPJHVf8wKtrg9MLJfFKUj3QfP9u24fMyGCNvu0yDhrjmpgHc07N79d
+	 4gI3kaXTwNZ4tny3D2LVl/OU9IQVojOw0RywFEuZNx0zG2BBKCyPuxMYWTTiKGYvuHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ry43bKYK;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MEudq2np;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E03606A336
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 19:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E03606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AFA606A31F
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 19:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AFA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ry43bKYK
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2303785c88.1
-        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 11:21:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796498465; x=1797103265; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4KXBqoFnkPnm0E3CFyD9Zs7+g2JvZMai6To+IjejfuU=;
-        b=Ry43bKYKefRNOMpWKiXu0HhnYc6dc7TS6fSgU6a3zc2SLyi3nawmSgQKqHyj+mAul0
-         F/ju+mBLsyZvwiS/lYQQTDFxplOmhym9bgdfSTczbqBSgAnd63VU7/prAFqJQPj5iplR
-         7HNi/4G6eyjz/IxPNrZRUHkcdSgiQxa8glx9OI29wJQylKSAhykI2jaF3rGmzW94HIwC
-         fnN9fqtqS+SJXftukEwCvQUh9DmAssyPT2jkLgr1KBQxs8QZfpGUh+61XE1IASWj2bz7
-         MpTVOj5sXl+O5IqyrhusYdLByg5iBxo3xO8KGzTegP63j3ha4DuJyLXUyWytArnha+md
-         UxSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796498465; x=1797103265;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4KXBqoFnkPnm0E3CFyD9Zs7+g2JvZMai6To+IjejfuU=;
-        b=NWt9am5FTGnR7xCirCaZECZ7AL1SP1Ro/NEYNcmWoiDE3wTB7Gz7RrFreEeILQgS+I
-         vvqaq4rjIPh1Q9K4WYssxau+s44eWB3EftjzYpdKF7vtxhYnbA1AMtpAZviQauFT4+7I
-         CvlQBOuD6oELdrx9yuCcEPnvTPzPy8bv3QXa4urXojxPSjBbPUATauYfpCS/KDGZPK1Y
-         uP20eU5Npc+7e6ZA7YHEYnJDHeriqn0G7j3T4z9c7IhZ8v+Eo/jKosmD7Y3xJ8QXxhMn
-         Glp1+XKKXhyyaPHAyfgiixWDTFdCBSZWPTpFRdFJPZxwPDRDE/uO7jbXifm83T+ZZnv4
-         e+dQ==
-X-Gm-Message-State: APuU4Z/ZnLEc/b8J2kofs9lr7gYvrTo8ZuUrQHUtpOPZK/du33j/3m5G
-	2dxFT33iZ0vXJRCnkm8jz9ryzUqakA4Asxb1R1Sd4g8Oj1QsPRyhOViKmfBz5cbY
-X-Gm-Gg: AZFdTZdOEI5FtTaeuwyuWDFHqXZTJIMut5oXJJjJuNAzVK7FvK6F2B6irUPAkmoK+Qd
-	EaAyLU0jfDGTh+5xuw6JYSQOPndW6u0QCuALaAS6EWvxPBFHRSCC0BJI/Cf2AH4E8ckalHiVxu6
-	btAb3sGoF5bc1zY7aDzv7FgsBEeFMdhXU1xXGS60g/CjTFJekCRVJKkDXtCXy4/guq5NUMfoYnm
-	+7qRESKToa/pzO73iBDkoiyNyZZdsODjfLyAnV8IGx3ceyM9CoWie7DXUbYFgqspVyJPnmVpEZp
-	MWg058vqQHbMZvQ6JWv3BEHAchagsj/4tPycMrfUFLsCpbgiWN3RCkSsL9QvsXTU0HwSzvjPs6u
-	vkHc9/8NQdVutksp2Jbddo3fXlJ6RsXHKI0If8tSaZp52fUV8Ex14Q0XxRQlNhvqVwX1OjGvwak
-	i/UbrmlbthQ5+CBYJlPqudKg5257k01HYTMxzJivGMgmv4cDqLgzo9QLxD0JikImu9vOAcXTZZ5
-	3d7gOK/aNBSMy0gfSk16Fj6gYPPULCDqIguEjiJsXI7nfsIgUx2FhITVTWsPpKXQ/Nmqm/gZO1E
-	/Uv/pruizlRpDS7D+us3yK10/ORvLjvSI9Jnclz4U8gnruzqYB4UM2jMAJBbHbVQXE9aVNiLxjq
-	4K/8s06ymSJ9TkAO0Y8qhXJdmW23+DPURFDpZvubZv+lrdpAvJVCCdl6lToyokJmpNxYwoIhVqu
-	iUMIdv4GVDMA==
-X-Received: by 2002:a05:7022:b1ca:10b0:1b5:b93b:da99 with SMTP id a92af1059eb24-1b5d705cb82mr5522135c88.3.1796498464526;
-        Sat, 05 Dec 2026 11:21:04 -0800 (PST)
-Received: from Daniel.bbrouter ([2804:6a90:c:620:b243:562e:3cc5:327c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm22438963eec.13.2026.12.05.11.21.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 11:21:04 -0800 (PST)
-From: Your Name <danielmaraboo@gmail.com>
-X-Google-Original-From: Your Name <you@example.com>
-To: corbet@lwn.net
-Cc: linux-doc@vger.kernel.org,
-	Daniel Pereira <danielmaraboo@gmail.com>
-Subject: [PATCH v2 3/3] docs: translations: pt_BR: use "branch" instead of "ramo"
-Date: Sat,  5 Dec 2026 16:19:01 -0300
-Message-ID: <20261205191901.59602-4-you@example.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205191901.59602-1-you@example.com>
-References: <20261205191901.59602-1-you@example.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MEudq2np
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id Ze8CxOtkIAR1iZvZDxIEx9; Sat, 05 Dec 2026 19:37:08 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZvZDxHLAkDPUgZvZDxMyFU; Sat, 05 Dec 2026 19:37:07 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1467e3
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
+ a=PuPtyRGyKLQSZC3TfrYA:9 a=CjuIK1q_8ugA:10 a=Kzw2ibXTn4KUc_je-_D-:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=pSRJs2iVT704FwpKb6mrhPLbQcNqMXCgXvLh74Nf4mY=; b=MEudq2np2O0ZyIu9600TeQqs/R
+	qYnyOc97HM49931QORFOkPGg+Kob4irWAXoXBKXVm3KRvO+mvVXcMS9M2ymeAE0oXD1N8UcB3e3Oe
+	61BKTlEREjxqQxNlxxEfzUeRKO3ihnjbmPE4PDKyQ+fYgFh26vlH5URb0VICugIT48jIM0N1HBGU3
+	zAftZKIWDET10S39jvJmPu2nkvRNu1wbhBJr651yfwtBah7dopY5YcEWjZfPrBA3KgiWhBrbsvpQY
+	f6G6Kgvv9HjTBFhPo0jV7yrvELVk67ioHk6YzyqDNKpOhKRIx2UzIYOF/tmdTw5Sl+mSbnJys7rGs
+	30pra1EA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48120 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZvZC-00000001Qy5-3ClA;
+	Sun, 06 Dec 2026 01:07:06 +0530
+Date: Sat, 5 Dec 2026 11:37:05 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+Message-ID: <574b68aa-14b0-4b52-bfc6-6a3e10244288@roeck-us.net>
+References: <SN1PR12MB25286AB7CB896D4B92FD8914A5492@SN1PR12MB2528.namprd12.prod.outlook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,90 +87,75 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <SN1PR12MB25286AB7CB896D4B92FD8914A5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZvZC-00000001Qy5-3ClA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48120
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCa0iiFi50dH5DErGzOhwS6ySV/JEtmw8yvrCKK1QpdGQWpbh23ibarymTc9cMEjzsFchYrMJZLO+aaXTwsztPSTov1TYf7YbekWiv0V//QM3PRmYeeI
+ diXnQvvFnMGlVznAitpn922Svsy+Ws3AFB5JlNJquMMXxbrs3ZPWqqhsUI+SBUziCvrxFdtQ03mlIR60JvdbZprslrN7NTGGvihMDtZ3DOKXvAxTwdiIZKVB
 
-From: Daniel Pereira <danielmaraboo@gmail.com>
+On Sat, Dec 05, 2026 at 01:13:36PM -0600, Victor Chernyakin wrote:
+> This is a USB fan controller (VID 0x1532, PID 0x0F3C) that supports
+> up to 8 connected fans. The driver exposes their RPM readings and allows
+> setting their PWM duty cycles.
+> 
+> The controller can report which of its ports actually have fans connected,
+> and whether those fans are 3-wire or 4-wire. The driver uses this
+> information to limit the exposed sysfs attributes to meaningful ones.
+> 
+> Although the controller supports hotplugging fans (it can generate an event
+> when this happens), I've chosen to not implement this in the driver,
+> because it seems like a big headache (manually tracking and dynamically
+> adding/removing all those sysfs files) for little gain (is anyone actually
+> hotplugging their fans?). Instead the driver just queries which fans are
+> present once at startup and goes with that.
+> 
+> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+> ---
+> 
+> I've included two nonstandard sysfs files that expose the controller's
+> firmware version and serial number. I know the contributing guidelines
+> discourage nonstandard attributes, but this seems like a reasonable use,
+> for this kind of extra info? If not I can remove them.
+> 
 
-Replace "ramo(s)" with "branch(es)" in howto, cve and
-embargoed-hardware-issues. The text mixed both terms, even in one
-phrase ("ramos (branches)").
+Please use debugfs for such attributes.
 
-coding-style keeps "ramo": there it means a branch of an if/else.
+> Tested by manually poking sysfs attributes, and in CoolerControl.
 
-Signed-off-by: Daniel Pereira <danielmaraboo@gmail.com>
----
-Changes in v2:
-- Rebase, no changes.
+Not an actual review, but this is what checkpatch reports.
 
-v1: https://lore.kernel.org/linux-doc/20261116115605.174735-4-danielmaraboo@gmail.com/
----
- Documentation/translations/pt_BR/process/cve.rst          | 2 +-
- .../pt_BR/process/embargoed-hardware-issues.rst           | 4 ++--
- Documentation/translations/pt_BR/process/howto.rst        | 8 ++++----
- 3 files changed, 7 insertions(+), 7 deletions(-)
+CHECK: Please use a blank line after function/struct/union/enum declarations
+#404: FILE: drivers/hwmon/razer_pwm_pc_fan_controller.c:103:
++};
++static_assert(sizeof(struct razer_pwm_report) == 90);
 
-diff --git a/Documentation/translations/pt_BR/process/cve.rst b/Documentation/translations/pt_BR/process/cve.rst
-index 83977eda3..a3e93d1b4 100644
---- a/Documentation/translations/pt_BR/process/cve.rst
-+++ b/Documentation/translations/pt_BR/process/cve.rst
-@@ -64,7 +64,7 @@ atribuído a partir de seu lote de identificadores reservados.
- 
- Nenhum CVE será atribuído para qualquer problema encontrado em uma versão do
- kernel que atualmente não esteja sendo mantida ativamente pela equipe de kernel
--Stable/LTS. Uma lista dos ramos de kernel atualmente suportados pode ser
-+Stable/LTS. Uma lista dos branches de kernel atualmente suportados pode ser
- encontrada em https://kernel.org/releases.html
- 
- Contestações de CVEs atribuídos
-diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-index bb9dec5db..4fdae43d9 100644
---- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-@@ -191,8 +191,8 @@ problemas de segurança de hardware no passado.
- A lista de e-mail opera da mesma forma que o desenvolvimento normal do Linux.
- Os patches são publicados, discutidos, revisados e, se aprovados, aplicados a
- um repositório git não público que é acessível apenas aos desenvolvedores
--participantes por meio de uma conexão segura. O repositório contém o ramo
--(branch) principal de desenvolvimento contra o kernel mainline e ramos de
-+participantes por meio de uma conexão segura. O repositório contém o branch
-+principal de desenvolvimento contra o kernel mainline e branches de
- retroporte (backport) para versões estáveis do kernel conforme necessário.
- 
- A equipe de resposta inicial identificará outros especialistas da comunidade
-diff --git a/Documentation/translations/pt_BR/process/howto.rst b/Documentation/translations/pt_BR/process/howto.rst
-index db263f89e..712edc339 100644
---- a/Documentation/translations/pt_BR/process/howto.rst
-+++ b/Documentation/translations/pt_BR/process/howto.rst
-@@ -170,7 +170,7 @@ que são de leitura obrigatória:
- 
-   :ref:`Documentation/translations/pt_BR/process/applying-patches.rst <pt_BR_applying_patches>`
-     Uma boa introdução descrevendo exatamente o que é um patch e como
--    aplicá-lo aos diferentes ramos (branches) de desenvolvimento do kernel.
-+    aplicá-lo aos diferentes branches de desenvolvimento do kernel.
- 
- O kernel também possui um grande número de documentos que podem ser
- gerados automaticamente a partir do próprio código-fonte ou de
-@@ -243,8 +243,8 @@ O processo de desenvolvimento
- -----------------------------
- 
- O processo de desenvolvimento do kernel Linux consiste atualmente em algumas
--"branches" (ramos) principais diferentes e muitos ramos de subsistemas
--específicos. Esses diferentes ramos são:
-+branches principais diferentes e muitos branches de subsistemas
-+específicos. Esses diferentes branches são:
- 
-   - Árvore principal (mainline) do Linus
-   - Várias árvores estáveis com múltiplos números de versão principal
-@@ -298,7 +298,7 @@ lançamento principal da árvore mainline. Cada lançamento em uma série
- estável principal incrementa a terceira parte do número da versão,
- mantendo as duas primeiras partes iguais.
- 
--Este é o ramo recomendado para usuários que desejam o kernel estável
-+Este é o branch recomendado para usuários que desejam o kernel estável
- mais recente e não estão interessados em ajudar a testar versões de
- desenvolvimento ou experimentais.
- 
--- 
-2.56.1
+--> Add empty line
 
+WARNING: msleep < 20ms can sleep for up to 20ms; see function description of msleep().
+#451: FILE: drivers/hwmon/razer_pwm_pc_fan_controller.c:150:
++		msleep(10); /* Synapse seems to use approximately this delay. */
+
+--> Use fsleep().
+
+Let's wait and see what Sashiko has to say.
+
+Thanks,
+Guenter
