@@ -1,126 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478546;
-	b=beh1fJowiYfNxgE3ccVxAFkVBYQEiENfijGkam8cr4V4nm5cnyRo/JFZmJANVbFlvuwt
-	 3N56cljPuFR+8F8O6RtZNioszBq9id84R9IhWRd+sZxHLTm5WzVy5+KiZnn1MyWl73kKB
-	 KhGFKB9OWFhe8PvByhiPwSDS77IT7XxGNPxUW3Ya0hocExCtEmEN2kwvwD0HOYDKZtHus
-	 OYoTPUzQJp5nxwC5hbYNXdAM4Mdg5HMGN1gqx0BQQoXorqW/nDOwna2hjhySBYM7nNU6D
-	 OlyJPMQisnEU8sn4p+IY+oXyHtssmQ9npTYlysKTpZbMz4DNLvt0vnm+CKV2XbtZLug==
+	t=1796479584;
+	b=auDYqtvF1mDGd4CI2C5HxvhDjEWQX3YpOoSoI+4wdm87vA+Fz/R8T0VBsHtDoInz7x1I
+	 1BKC7MuWdwwoXkAdMyUQncLpqGkdWBk6Sb3Mb6dSbrUGXRYvWbyk35izi/fUr5Gm1MJWK
+	 glBuz2xo5I0lyZ4u17q0SFd1Q/dMyqB3xBSUSQAVr5so/ZfmqTYlT2D/URCAM5SUjPgDn
+	 KVp48e+73hY2pd+ivjir7n2Imjo3VU6oFTCayO9Swg0rYLGTwGSybqMv/+9KNoRhIDGMN
+	 R+QmbfNgFbebUPH6DBj7MkUbKyURv3i5tk7T/dizXvAkh5NIvmoSMcZSCAkvPcdEXlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478546;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
-	b=ynUXlMWdUwegjQeoyWddqceERzW2oiNBjKrHmmgJ6N220zEnWhuFtEikNC/SVorUFWR7
-	 0yYHyrAOBeSTwLP6g5d9iy1aPnemAPncl1uyVW6ttIe7+H8o9JfnKJAmCbjDa3/SxlzYN
-	 XSEY9kmyG58WABHmO85z4NUI0MVjIqAI7sjiceRmTlx8RpzyebEKvoZgPVJGACUYi/OaJ
-	 ZtRjZSg4GI/EkEsY2MuMhM6urVIzJpnLek657oTfmD3ORzaIraZFi8ZztAry3u29clkdb
-	 EAkxmvkbp3F6u6jTD8XHScR3vcGwuc6UZ0mN8IWAt2XD+5nLrlJI7dfpIjOYHEXqO/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FrqQAAxqfVA/LJZXbxO34fcORq+y3TZJsulhD0DO2s4=;
+	b=WzjxfZucyfLZ01P0yA2UJJnleYZ/nb5ve6/0hHJmVkoSB9YdY7b13U9yjELUUKQQGB9P
+	 M33yjQtKIi9ZIChu1Ak0JUl82GcUN4t9P5vuC3qZOJLV3oVhICfaDgfv9gfPUk1OvUaYK
+	 TF3ctRE8rAgahgJTPQFfc5F3SvpWQuVcTpnuKIaWoHcdYLAyClXCBbY0O0mak28SQmEKa
+	 dyWO0f9RScs7mXvbL8+h1bk4iUdH8Ch45ouNrs871Ke26kuFk4qplDSsHc/LWTTqaxt7U
+	 L+mfpoUh1rL7mxR48SectXlGnOK9gdmsh6Xhph12LadE9JKOs0cc+y8/Kbe/3Jqi2vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="o/E1sHVZ";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7C44A606A330;
-	Sat,  5 Dec 2026 13:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BD5606A322
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 14:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BD5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6M7AJgY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A256D1F00A10;
-	Sat,  5 Dec 2026 13:49:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478546;
-	bh=Fwt68Fyn9zIGgHZ2Ksd4VKdKhvXQk+SqpZtVljtjJ7o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6M7AJgY7s5CBDRJUxbUuX/8MeK48LdZBruqqwfNn9bAycG7fKatWThLxt872IDjO
-	 GiY2ntownyxUPde3UlQdxGhmKBEI2+pCPILslrJ43bNxUx0PlnoVAARRFPkamtBdE2
-	 RJ/BeTBkeUGcNwlasegfEVrttI21wwo+0/soNar6k8KECY8zhCQXFz3HRkNAVOCBKD
-	 d61erKbvaqBLid7KLiLEo2ZlPPUMeXQ/BIuKsZO4rBt88YfDjy14oKhYMUHMRQfRIp
-	 vRt5ZtwNqKlVOQcp2JOJ0j/Ltp1qfN3hJ/NZlizulDapNeALrJ2p0Ovf6q4kI/tfSe
-	 FDGnnlQal7QaQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	aleksa@amutable.com,
-	alex@amutable.com,
-	viro@zeniv.linux.org.uk,
-	ast@kernel.org,
-	akpm@linux-foundation.org,
-	andrii@kernel.org,
-	luto@amacapital.net,
-	arnd@arndb.de,
-	baolin.wang@linux.alibaba.com,
-	bsegall@google.com,
-	brauner@kernel.org,
-	daniel@iogearbox.net,
-	david@kernel.org,
-	dhowells@redhat.com,
-	dwmw2@infradead.org,
-	dave@stgolabs.net,
-	dietmar.eggemann@arm.com,
-	eddyz87@gmail.com,
-	emil@etsalapatis.com,
-	ebiggers@kernel.org,
-	georgia.garcia@canonical.com,
-	giuseppe@scrivano.org,
-	gnoack@google.com,
-	hughd@google.com,
-	ihor.solodrai@linux.dev,
-	mingo@redhat.com,
-	jmorris@namei.org,
-	jack@suse.cz,
-	jgg@nvidia.com,
-	jlayton@kernel.org,
-	jolsa@kernel.org,
-	john.johansen@canonical.com,
-	corbet@lwn.net,
-	josef@toxicpanda.com,
-	juri.lelli@redhat.com,
-	kees@kernel.org,
-	kprateek.nayak@amd.com,
-	kpsingh@kernel.org,
-	memxor@gmail.com,
-	lennart@poettering.net,
-	liam@infradead.org,
-	manfred@colorfullife.com,
-	martin.lau@linux.dev,
-	matt@bobrowski.net,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	mic@digikod.net,
-	rppt@kernel.org,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	peterz@infradead.org,
-	rdunlap@infradead.org,
-	serge@hallyn.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	song@kernel.org,
-	stephen.smalley.work@gmail.com,
-	rostedt@goodmis.org,
-	vschneid@redhat.com,
-	vincent.guittot@linaro.org,
-	yonghong.song@linux.dev,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
-Date: Sat,  5 Dec 2026 15:49:02 +0200
-Message-ID: <20261205134902.1870224-1-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-27-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=o/E1sHVZ
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso2998684eec.0
+        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 06:06:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796479583; x=1797084383; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FrqQAAxqfVA/LJZXbxO34fcORq+y3TZJsulhD0DO2s4=;
+        b=o/E1sHVZI0a4mOPWQuxs2FUWVakwq3yKaP3Lo7P58+oMyL/0qsWE8iZlYkTdGo2eij
+         AYhaxtRcdMKSCnAbUsCxkZg4vF30Q3tZOCjE+HicmmzyOVPhoiEufJm1EuVdpo3yIZx0
+         dHRMo06fYsbCLiaBj5H0ImSHWXNsSLcNAaAeewVAtZaEwPgpzFcJmboGkceF9n4CGgh/
+         +A7L/jx4Gdq+CFBRYNyh+XjDXZ8NNHQPXvhGmMaYmLz7sJi25Az2zCo5b0GWw9m7fCws
+         N5bnL7agi0VKQsvcwh8KH+y9rs4LUXTR+fDnAl5TW5DBIxKssFPkfyJl+qkhbPIDvX+S
+         rv2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479583; x=1797084383;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FrqQAAxqfVA/LJZXbxO34fcORq+y3TZJsulhD0DO2s4=;
+        b=X3E/NFDkzgI2uaGrPAxzKtx4AsISeFXVHTQQUHIoV5fk8mwdOhy/5PQSgTxkpxE2Cm
+         ermod9uddPQUZ2DUL7T8jjaRTNM4Yjj7GFVnPdIyto0J3bWvsIZ6EPs+OoRI/QCMobtc
+         CiewBeVl8YDJMVPdTu1EnQsC58gKrZoSKdL3zOljT9WIOLzNfQJvtdpPjHQMR1Hj7xE2
+         afnuGAQZjZDC/HLdvN1VTPlNwa1pQ4IL4RWidnypqU/0hSu2hpTOgPmxmNyIgzCJiTPP
+         G56exJDBsBp0DXFLtYHfhCu/iVixD2GpaNRVLOM5P1jfwKVo+73YOjv34z8Zeu0Xj+n/
+         JbFQ==
+X-Forwarded-Encrypted: i=1; AL+hErElOnxG7McmkOrSvlPoVqDmdmwVsLUM3nzryZgZk6IhLLkyPJT2Z8sCNYGCMpgx/fXGT4w/a5ZRROk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsCpZkFUJbHSMU3vfotlI51nfwKdiYHg+W/BnY9cL7Fvoqye3q
+	BiUwl9WHpnKKi1NC/uaRicACpsnViIK4+hmPrKhJKxo0qGZjZ/HdPlwaaDkAxaED0Gk=
+X-Gm-Gg: AZFdTZdgG+KHuXzjEvxZtezLKQTEf4+6Ku+43kGZ8GsQocaDTHpKtm5JhUMOoSXgY5J
+	ToB/TpUYXqKs1EIdM4URgD3qsrlToc8OmhhUV+/5Sj3zZh2YR0tXZnoHLklHQgNP7tzGQOr/NI8
+	qvCF8QQJBlMH/R/n9bNV+23BzKUWY2AtgzMItQDrLe9fPnxhThx0BPyiwH2AnFkMzG+Ah2Ftu43
+	GWSRdTO155a+MpSlQC/cQJxCAsJtDZv+K9WJ6GBaQy13071wMQAT0KrSw97hHR/FcxpmBFL44nm
+	cwnhT/H4CeiykggDRoeCZAMRJbHx6ZDGBagVm93QzqlzQUwNNZuZE2hJegA31Ij6gtW9BduTReC
+	hwhDNEWzXkuYMVsHK/7DA6iuhuIyFxIuMMjdW37hQiygvdDW5W3ZYIJTcOEFy+7ez7uNXqttfvX
+	y5+d3wcNhuExJgKISt2a5qzOZCigEOaxKldiMn2EwnghVnnXrwXx58LEgdYrfsiwaQidfUkXg99
+	3Xy7+VEVrUFC+LGSCpUSKpuNxbF/aXzUdfJSKvGUalsrca7GpXp0Ts/68vW84U1zGjoFClKkS7r
+	g5cF+j4vPFvdG5TVbPSAW1IdWeevHBPFgARNmmPWWnCVoE1AHZO4P0I+hZYlpTFOofYLUmq2aHL
+	J1iifn24oF0WvU1aDYfVf9lhpgOsQc6aGKoz/ojyPnkwOWOA=
+X-Received: by 2002:a05:7301:5157:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-387521cab7fmr4426687eec.27.1796479582966;
+        Sat, 05 Dec 2026 06:06:22 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27570895eec.7.2026.12.05.06.06.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 06:06:22 -0800 (PST)
+Message-ID: <a7da714a-a058-4c6e-aebb-77ed3eba2779@kernel.dk>
+Date: Sat, 5 Dec 2026 07:06:21 -0700
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -130,27 +93,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] block: hold the disk while error injection delays a
+ bio
+To: Haris Iqbal <haris.iqbal@linux.dev>, linux-block@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
+ Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+References: <20261205125510.29717-1-haris.iqbal@linux.dev>
+ <20261205125510.29717-3-haris.iqbal@linux.dev>
+ <f974c5a6-bdd0-4818-9e36-1071d825aedd@linux.dev>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <f974c5a6-bdd0-4818-9e36-1071d825aedd@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documenta=
-tion/userspace-api/ioctl/ioctl-number.rst
-index ee1f8cd048c2..c82674453d79 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,7 +385,7 @@ Code  Seq#    Include File                             =
-                Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Mar=
-vell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Mic=
-rosoft Hyper-V /dev/mshv driver
-                                                                        <ma=
-ilto:linux-hyperv@vger.kernel.org>
--0xB9  00-0F  uapi/linux/runfd.h                                       runf=
-d uAPI
-+0xB9  00-0F  uapi/linux/runfd.h                                        run=
-fd uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pas=
-ha Tatashin
-                                                                        <ma=
-ilto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
+On 12/5/26 5:59 AM, Haris Iqbal wrote:
+> Ugh. Apologies for the mixup.
+> 
+> Please drop the patches marked */2 (this one, and another one), as
+> they were an older batch and they got sent because I mistakenly used
+> "send-email 000*"
+
+Please just resend a prpoer series, this situation is enough of a mess
+as it is without potentially having more screwups.
+
+-- 
+Jens Axboe
