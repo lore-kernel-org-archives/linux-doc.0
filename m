@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443400;
-	b=J0Q+yL0fJs4/xjTE4d/qDGF/B1F+qpvwjBNIaMnmdtZfFGSJQ1F5bXZDfA5sQlMvuoKp
-	 VadbYywOEJPgcL6g7bdFjoj95UiJzynbRWDJADzXjbyVz5gfD9jB1szQTPfb2g8K01XgB
-	 82iMqgiQtIa7Zn7ITyfFabiB1HlwLX6la6kNoF1mjpHq1zEuSzDjyUA7gz9lROJbhu6sU
-	 +lz4xhO9FYIReho/W+sUb9pNVrMk6dlDbB19H+eFDk0JH5hu1A3Ea8izdHzmEJfESgwpp
-	 qfYadMtm3rS39TrPvflg4uzjh/QvLevAk8GpW7TszxfgWZSwd4cirAJjUT3s2waJt9g==
+	t=1796444272;
+	b=4kdWenQY2IDOk/u/cgt/1OQ8pjhdG7GQdP/+jyG6F5+BYQP7ZO+yQYi313jv9oQbeJ1U
+	 8gAopAMjZmC86yrcCL1oqq3chyq+NuqvJ6hWwyz54hc56R+ChNf1P4gTW4otIw35/4tuo
+	 PP68uE+/xIZcy2oenFnMipDBXN6WH5C74/sR7ycL5POGgfgRLJi8XXV5+mVDGYLyHo0Kz
+	 vUHW+D/nXZLpzCon0M9hL7U65c4IMmr5csqFXD2EUBJK3ZU1MJfP7e6sXrR4REhnxhz7d
+	 XBRvOFjEOnwKQi4Z66brxwQkmOwq89PzGd2KoU3rvH9PWHAh7Kgxs3yU1PTBd+hQSsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443400;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	b=TR6myik4GJppsjto0PqUXRW8Fpz9bDFKUxGFx8tfz9vCMc72B0//1yGrnqicOQoHBBRO
-	 tDi8e/a8+1qCI3GpqbKuePgHD2O9Tk4PVqX7BUeb38nUiHskna5EzCpEsFLmz0EXNA8Hi
-	 XvDduThN/eE5o7VCQ1J8yH0KYjZ0dQTty2G/bC6zIG+Uq/5JhlhxRrqUNgMg8TzodDQa7
-	 hf1I1bd7GZS92kgmS6eVRVrTYg7CHW+I0czJDpeVsXa7VDbvV1nGdByLvmGk1JracIifx
-	 WLB6KL78j2AqKLqkdc5yUfgd1oarxxXMCbxE9nN2zKspmLJxgu5e3b+BXHYjfXRyM8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444272;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	b=3COikmtwTth7Pkc77ZUe6KTqWN2/PAZvPq0mpYpKV9nQgtKSOkaUsQHjvBzCZXiKTCl8
+	 oxUDBgqlmPb9ann5goLI8EhXceWbvWHw9TbM/yBUkkPsHu/cLEcZGkuUKbVbIdHobapaJ
+	 MqYDKZ50uyuA8k6g0NqWTvD++6EkpPRzAO6roRuCnpX/tAodwHmq7PGo3/osoPyQQfYIt
+	 fISV5DcTvX/3zJoFCMJWwh5VZkFEVppshtWb3+jZ3vwvQrWMkLHcbJd7W8WHUygx7SHWy
+	 AsmnXOE/MBHEjUz8p65C46uPewSOsQAMZaDnDYMmO00lq2LsjlS4bMe6sQ7FeNp8jlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRrhdtUB;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CF5606A6AC
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDE3606A32F;
+	Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRrhdtUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6231F00A11
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 04:03:20 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC4F1F0092B;
+	Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443400;
-	bh=9UNjs06GJIJJd5otxGiGwLMU/uc/mExchc8r9XDOWto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRrhdtUBIiStF/OdXWgDzVLSmpk5WOgJj7HAWqZRmiZzBZ5EE3p2X65Z0f2T3QXUM
-	 hC1LteoKEy5Ush7ryQulTTgLh0LcBRAFjVTNWw2IRLy0AOSsuULZ1mi8DLo3clw/eh
-	 xsmrNKnBcLFqBkzrQiZMutYM5Dc0H2GHKd+2ZTGWzdOngXWfxH2Y1MJx2dNaE2SqQp
-	 ki5qYs7DBVBRsxCeN+ajC3RKMRSPZsPg1Br20L2RaGSURFOBrUcMyKxiu+z4fXRAA8
-	 AwvQPtDXk8N44H6kWq7t311je9YDZDJmhAbuHhxWOKkf8LDTkxfyek4pUZLuZkL//e
-	 KHsNPw+JPagRw==
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92110499585so15798796d6.0
-        for <linux-doc@vger.kernel.org>; Fri, 04 Dec 2026 20:03:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEWh4XKN5TkfEK9t5VqlQArwTdkaYEWUFRktQhIM9/FVbqN7EaHC1rHxtfBuT9MEg7H5WKLtMp4CAU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrsLiz6uM8eD9sU8FTM2TOAnDDBSAvnXGqr3oGyRPBF7hA/KXd
-	J6frgZuZY+CGaawl4hdchbRpMrogn2q/BOwR3smCnklIQ1FjJvZVvdvjz4tEEBZeiK94GOYpc1J
-	N4dyMPMl+UENRAnfQflggfwFm9/cy4hs=
-X-Received: by 2002:a05:6214:400c:b0:921:8686:1607 with SMTP id
- 6a1803df08f44-921e2686bc2mr69406836d6.46.1796443399388; Fri, 04 Dec 2026
- 20:03:19 -0800 (PST)
+	s=k20260515; t=1796444271;
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=HE5EfmTLKOWCz7LIWGBLG+PbR9KUmuhn0I7++vlzEtKkQgkiozBiMuFWWXBRVOvsA
+	 Nbc5inmSAZl97QP8YakP15D7BTcdYgJ7LnhAj4zhKSeDmAiAruzcqf/wNl8+4Zz4Ay
+	 JBM4/oaafFeYzBziojKAhjY7szEQTQrXLbS1bkoquTi4GzPkcMa90LI5PY24PRO7zX
+	 VgK8BuR4JxtzxSouI0gN7DSYJxwulPtN5LVOR0vt+cI6EvRRWhI/e0lhLauGV7aQ0z
+	 N2b3wGyqkJ2kkxqwFq2OXRHvPh34+f3A3rrKoIvrz4r5OQli1Bb9AeKime8hqlGstH
+	 OgSGfU67/sf1Q==
+Content-Type: multipart/mixed; boundary="===============4011792300157996071=="
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,88 +49,65 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com> <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-In-Reply-To: <20261204-mglru-fg-v8-2-64f81c876c15@tencent.com>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 12:03:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-X-Gm-Features: Aa3M54pc6jh4EpUrMLX3enuyVH5CwR-HnR9hXmMn6jFPHUT-b8Vfxfh0xNO-85I
-Message-ID: <CAGsJ_4w2tmJAHh-aF2HrRxdd2nqUixw-TJbTzdGsPCT8rtrpDA@mail.gmail.com>
-Subject: Re: [PATCH v8 02/19] mm/memcontrol: avoid potential counter leak when
- reparenting local stats
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, 
-	Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
-	Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
-	damon@lists.linux.dev, linux-doc@vger.kernel.org, 
-	Ridong Chen <ridong.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Message-Id: <6a55c0f79ed188a3985b11f045ec7ca42736572ebea2162ff840a903d4d20fbc@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-19-jarkko@kernel.org>
+References: <20261205032633.1702772-19-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
 
-On Fri, Dec 4, 2026 at 1:03=E2=80=AFAM Kairui Song via B4 Relay
-<devnull+kasong.tencent.com@kernel.org> wrote:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> lruvec_page_state_local() clamps negative values to zero on SMP.  That
-> is right for readers reporting page counts, but can be wrong for
-> reparenting once MGLRU updates the counters without the lruvec lock.
->
-> Reparenting runs after the forced stats flush, so a negative is a real
-> balance that has to move to the parent, not be discarded. We will
-> introduce lockless MGLRU promotion which may cause following problem:
->
->  1. A refs CAS on a folio on the child's lruvec moves it from
->     inactive to active, and its active/inactive counter update follows
->     as a separate step.
->
->  2. A concurrent isolation of the folio reads the folio as active,
->     debits the child's NR_ACTIVE_* by delta before CSS_DYING is visible
->     to it.
->
->  3. The child is killed, and the two __update_lru_size() calls from
->     step 1 land on the parent: NR_INACTIVE_* -delta, then NR_ACTIVE_*
->     +delta.
->
-> The child is left with NR_ACTIVE_* -delta while the parent holds the
-> matching +delta, and reparenting the child's raw value is what cancels
-> the parent's credit.  However, if the child happens to hold few enough
-> folios for that counter to be negative, lruvec_page_state_local() clamps
-> the child's negative to zero, which drops the debit instead, so the
-> parent keeps NR_ACTIVE_* overcounted by delta, and its active + inactive
-> total overcounted as well, permanently: the child's local counters are
-> gone once reparenting is done.
->
-> So use a raw signed helper and reparent with that.  Ordinary readers
-> still keep the clamp.
->
-> Reported-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Closes: https://lore.kernel.org/linux-mm/CAN_Opa-+nb0vxQ+HsENCG2fEEMZoxG9=
-Sy_DBC4CLkWjNLzDWKw@mail.gmail.com/
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Reviewed-by: SJ Park <sj@kernel.org>
-> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
+--===============4011792300157996071==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+> fork: Support CLONE_INTO_RUN in clone3()
+
+TL;DR: Design/cleanup question, not a bug: new pid_ns_is_adding() in fork.c
+duplicates runfd_pidns_alive() and the loop in alloc_pid(), differing in
+READ_ONCE() and init_pid_ns handling. Could they share one helper?
+
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+
+[ ... ]
+
+> @@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
+>  	return clone_flags & CLONE_VM;
+>  }
+>  
+> +static bool pid_ns_is_adding(const struct pid *pid)
+> +{
+> +	int i;
+> +
+> +	for (i = pid->level; i >= 0; i--) {
+> +		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
+> +			return false;
+> +	}
+> +	return true;
+> +}
+> +
+
+This isn't a bug, but this helper answers the same question as
+runfd_pidns_alive() in kernel/runfd.c, which walks pid_ns->parent using
+READ_ONCE() and stops before init_pid_ns.  alloc_pid() in kernel/pid.c also
+has an open-coded copy of the same loop:
+
+    for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid)
+        if (unlikely(!(upid->ns->pid_allocated & PIDNS_ADDING)))
+
+Could these share one helper in kernel/pid.c or pid_namespace.h?  Or is
+there a reason they differ in READ_ONCE() use and in whether init_pid_ns is
+checked?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============4011792300157996071==--
