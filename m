@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508006;
-	b=WnJtMTiCzsNRo133Ewxm3Ep3HKSbEBTRXt9NaWPuIf2BSEZ+kxsjv3mk5AcpVQuxR9Fj
-	 RWvJoepVEkeTZoNDrbNuiChCp9nqMktkutPPujciDQdfobWaVJYvrg6LnIs6w3+qz3J23
-	 PqKpO7/vvpYPC/21ysbsTEonqI2dlyG5EujcFZSTbqVYzHqgZV+OemPianyidrO4IZ6Zp
-	 wTZG7cnhkUgJBoXyYmqC0hL7ir5pi0AMFif2diZ1O9ko9AetEGLN9PWTa6F2XY3WZYpQR
-	 wCkrAuX7zRp0ZMXbgFmRqSHXbuBFpBRi+9MvwOZ2YqpaVejPcJcLswDDBASGRxJac2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508006;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796508531;
+	b=Rl5NJUNTBZcA9YM3pbc2KTeBKyhNgOmGtvuK/CZ+cTHNpVPe+Qcx/MdvKOQCnAfedG7c
+	 mttbpnq7L1JNW0eKGZ4bIpQcMq65EFppd7Jtk3kG2Emz/dCvjHT5Wb8w4QQMNGkPeess/
+	 M6XJEenkgOuNVZYYh0HmSnR9pEGnAFfLFY8+Iei4WIbkWgtxSPPOwbj2iPiQGSw82oNqV
+	 96tYYnYttNWoYEYqfDDBk7g/NsX/8B1u7RAqVxolMUccztG6qoeuBD+4Gdu3LX/ce1eQ+
+	 lNWpSHMQtKtkJLVy7haQKRRviUFq3vGHajLyQLz9TsSOTu14XpfGOpnxRoujg0lkE+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/GTEyZNVdHgsJCFgcOT2w1vv221Iie2WuLvj4ujym+g=;
-	b=rxLDT3KKO3fnFgYBMf3TiUDgqTBpihtZpA4+mJ00CiIjxdDZvDLfM1020TCeVtUtxdr7
-	 R7z0enR/D5yhsKI83FdyPVpdUMGU/NsIMl+O9ZL02PZxCgfHz2VyqKUi5PtLE/+XFaGED
-	 wwDnc37xc0/klNwQoShgWydM7yYPsMy4Rx1NXzokggf7WOeQtu+ztTng76rnBAbX9WxCJ
-	 60tqLoaXSLcZsWB+gW//9GbnlOcyNe2TBLuX23aTqIUrPMLnwjbuCV9hZLgvSee1B3WpQ
-	 wjRSb5W29IUv9cal3BTjbjCgIdxfeL+SilN70EpYDY/yibvdLZgGRpWSC2HJjwsGrUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=a0s3vy7M6q+gZoko2sCSgqUcf2jv+OLAJVX5USVpWjc=;
+	b=PDSfKWljyPABTtR3f8ecVC059PQIYzAy4DxFRE0j0HqwkdyyFb+hXXBqGpQjCjSZtYWy
+	 ZLlyXkyjyj3YzTFVEjOov7vmisSFOpIt23EF6BW9kbmtuHJP71ryO3ktxejrYNXbUYSIk
+	 ZkS5x5bNiQWNCLlWqhHLKAlPY/OWAKcQMAVNInQPwKS7CkG0CKjkP+1Sq511gASf1yIrW
+	 BK0+Beswg03mW7epgY0BVImtzAi5C8hACKipPCrmXl1pABD0MJRrbIPNwh6fARadXWrqn
+	 9IQlwj8E9Qk9wEYFptUihC/A9avoq4Gk9lWP9i11c+jQuBEx57N0+SMojhzXHTz9cWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuw4QLyB;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8DYVxPr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A470606A339
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 22:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A470606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0648606A332
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 22:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0648606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuw4QLyB
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so23003545e9.1
-        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 14:00:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8DYVxPr
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5545be03b2so50981466b.3
+        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 14:08:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796508529; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R4JrqumAwmsgpkyY2+xaE0H7RoaxE5ZCQA64tWSpYJ7EKPVZcMzrqR7rC/i+en73Hc
+         nPB7o3ehd18eTldYk/9DLr9qz2KVhSmIQBwIEZOR3u4iuDAWWnRfABwrkpexFXg+RY0H
+         B0Uw4XoQSl7C8xAotDv1QRIk7Y/EA7LuPvFJ6i8PhZNb9l5n/D7NNxgy4yYJ/L67RJ6a
+         ZfBzuN5dUUFlTKOT6Lwls5NgD/ZTR+XjoST8zyoTlwXNnArKm3u8gp4oDCcI8YOoPtq9
+         LIGOfhYTm246MXlMyxy9CkHNn5sgHmhY8KMmMqcfbOV+ivsIRCsfE/m2VB87DC1m19hH
+         9EBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=a0s3vy7M6q+gZoko2sCSgqUcf2jv+OLAJVX5USVpWjc=;
+        fh=mt92UMBsCc4s6+N2rN7O9AX5iGDSS26sz1yTxM8a1Zs=;
+        b=MqpfO9/v218NHIISKyc1nA0o+19sFG9WeTdZdgMAFkIuXs8/a0Z8hwacgcv+biuPYz
+         IyiragIk97OwnsmlVvnqvZYTdxjDCs6YR7VC9zJVqIvjq30aCV0zYYRk0DHI4GDNkVo1
+         sUdnNxcRhXNWbQuWfDc3XAzEAEd36I5OHpfZvpjItFBc6nVxw8tAm6eTOEcgXtQbaDzB
+         2memfIZyASi5rs8Nbn0n4ErAxYAfE8oS/5XdHcNsqHO1zl1fS3QtyrbSaS3Ay/GtMsRa
+         4DMCtzA5ZoVGvf0zC+UaMUrXcuIAFqEjhGD9b7Ij8PAuzKgQf4pbG0VPS+HA4GlVEkH7
+         FX0A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796508004; x=1797112804; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/GTEyZNVdHgsJCFgcOT2w1vv221Iie2WuLvj4ujym+g=;
-        b=uuw4QLyBWznshgztagvcxKQbJc4xXf1jIl0HOMmMMp3qwiuWjUo3LpulL6xkbyYl+i
-         Ub1Z8JCtFnGhtTEI0FkWp5JdXlqTkZgT50slrBHzBbrzuLgGqGL0IcT0B+3cjdsMjGO8
-         ehOtLm2HozxU0FvZVzRe07n63kHs1xazAjfX63rGMbxIMJqSgkf4bisZR3IWZsIZosq3
-         0DBQq4pySHgVkVbcIXwQsB4Zm7WrKd/AX01FU3sXVhpTQBFEB+6iuvtnNpAAaEZ+znJH
-         NYSpGv6oIXZmRPbFeu93NbDjJTJvPKCE9OXg5GUvuRAXjpSkq2H6IQkxl9C+hdkSdiRE
-         b+Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796508004; x=1797112804;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796508529; x=1797113329; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/GTEyZNVdHgsJCFgcOT2w1vv221Iie2WuLvj4ujym+g=;
-        b=Czwcq9KgZUcgoD2y8mjQgLgtOss/zs5cgeD8YVaks7eIXMETo3T6jmKgTtDeF3bc7U
-         JcCRJdkiP0hhOSebhTUKyRsQtyNFChnYLpwT2l0o+3BmS4IcgmkaP4Kl7LhqO6kuvuul
-         asXJYDkar+JPITpxXuGXJZ6xXx01xQfOdi97IQJ56r63de7rA4i8ISMcynrRJMV5Hu8R
-         bArZE9CLyZvRi/snqc2TyjWQGYz+OnjVCQmWPw0I0l4EnPYID6HDFtW3li89hq6CW697
-         fgEeE2ubnJNL0NELniFgasUE8QhqKIbIEHxn0oNZE5KEuGwDMbqkEbjcsVh4qiPn+EcK
-         c5fQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3n2QY4th8IHDItHzXs+WuHXgJ3vrwovA7glZr14GmnjF3eKpo3EQszxrmvJ9+J1sJte5BVOsWruE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YFhZP2NNWKLoI1zff73LhMLdjwBifGN9ygXlRf27hupJqrPeI
-	w2mLAPb/pcMQgX/LaX0I6EvNE0pWQT2axoO1+mMOo3+BdFdTPkpij9Dy
-X-Gm-Gg: AZFdTZeVgAM50QpWuLxNjfHR2sLIAHOAxHH1oPJzuigRqdXoSBU+N8nUgY3+BSVRR3+
-	Vw6MNFesTxrD7RjVoXA/Lois16jV28b6IQjKqpJd0oTnRNJK75WM/8t1S1XjPIutz77MQx5lWHH
-	sRIkoNoKlj3coivlALFVnuZWogFm6a6COeVqDm6/cX+Mu0mgW5tFALPlXMEyt/kxbCR9Jk4L1VQ
-	Ga7oA4YPW6sNBMw+TvenBgrVfyquQxTtwc5L4F8dz4eTjoqi/F34/48zZtHWq7myl1fODHW5o7M
-	Kyjjr/ECX+hgRDIGh6ymEypNYW9wqlojCWOX9LdB+P1FvwtbLHMi0xDjJ8EpsbNQtyrUQR/AkEm
-	YbYXZSo3oKPhT0qPSekjRU1exYCDIRfvjvjXtWCQmNSMdI94esd2MlmuujXrspA8Fw8lEzjfwC7
-	gbIFJaTbYMg+3/EkKUc8vVECfxP6JJKljM7loOmwrl6Nzgl567QeE6Rzki5eM3xG3wlvDRaV654
-	DfpAZVeZrAjqznBcEB6KP0/7+zRsUkKEUoXkzfd8XkVDe5gSkHomea+VWN2CC8pV/b9P56CuXkH
-	LErOQbWV337Qnt+20oSYu/w3KOLh/sMb0LaP59EAGf1pN/y8/clYeaxNCA==
-X-Received: by 2002:a05:600c:6b6e:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bbeb8bb055mr93938405e9.15.1796508003992;
-        Sat, 05 Dec 2026 14:00:03 -0800 (PST)
-Received: from localhost.localdomain ([31.205.32.99])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17de711sm60560625e9.4.2026.12.05.14.00.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 14:00:03 -0800 (PST)
-From: Yiming Wang <yiming050305@gmail.com>
-To: Alex Shi <alexs@kernel.org>
-Cc: Yanteng Si <si.yanteng@linux.dev>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] docs/zh_CN: Add locking/pi-futex Chinese translation
-Date: Sat,  5 Dec 2026 21:59:29 +0000
-Message-ID: <20261205215929.97891-1-yiming050305@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=a0s3vy7M6q+gZoko2sCSgqUcf2jv+OLAJVX5USVpWjc=;
+        b=I8DYVxPrmOPBOxMpAL2rumLep/cO/wUAjeNId2zEkj/LuiYrla5dCRqVD8TVpWZXa/
+         dzJ7FNzGj5hc7JFtMjMQDPtDjRU2uN5fM2EIaL+zoa8fqL7kw49swmp0gJ2FaybGf7Br
+         BhCpA1Q6EiOosoBpCTURJ+f6XFToSkS2Ql+VGCOGIcSS54MBABbjhFVTGnrDBBPyCbjI
+         BeM/n+f3s+u9Hoy3U6OJ4m43jj0UPNW1zautSHjaZQvAdXE6xczIANp/0fEY/ZzgyIG4
+         EqgggLgQ6MJw0VnigXbWV8Xo1uMuPeDaA9O/MyrjJxEzdISOC/MulTfgekTiN9+fZYJ1
+         gR4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796508529; x=1797113329;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a0s3vy7M6q+gZoko2sCSgqUcf2jv+OLAJVX5USVpWjc=;
+        b=DHDBZ/VUox1J1/ZcP1ATUilUu41dyYitzNa4br6CkJRm8C9fC1tJCWUyomt2bvwYXt
+         5Zq/hekJRnt64tMGh5WUBAWNdFjpy91giudteqSUrJwy5dar9Yk6wI/M2beFDT3hUess
+         GGA+z88Y6xUdKvabK6lHRZENT1dPGqTorUKIvrYeeB9UW11hmmgrd2jStioXIFgBzvKT
+         uaGVlsT1+hE+d4XY0reCbdCbku1gKZpuwMcwk83OibMkxk90uvQ6MjJMzPwJXJ3tsFtv
+         b2PmjsFtgjPGY2ugh25HH9Goy4p0PZPNEp/VPMSgTGK3lDo6+2bsOC5xw/vpnKtwmt/E
+         Nclw==
+X-Forwarded-Encrypted: i=1; AL+hErEbFV+nsBUaho8oxvZ8HOxI41cPtEmL3NgkhgGRJNXInh0lNw6XdIGAdOMOyptHHuTlXlCE7xbcjQU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHbGB/rgR/G6y1GE8RQZfRkrFQacDfzVqSc5xIh2tn+kACKCDj
+	kkSeRrJ5eLdSVBZSLt15Y/XMicZ2R5WVgP2ziN7fPvWSuWD4Q7S/YzieWkqTrC5u6F/vdN8+Rw/
+	U3E68UoVjw6TVHezu2rmi0wIwxXCBluE=
+X-Gm-Gg: AZFdTZc2y1FNFT0toa+DkHWx3nIWzvfQtUBUpRbvbjoy9hvT3n9bSM7iY0JJLJBzGvT
+	uRzG19kNORu5R+I70vcPkEkY4yfpIZICY4lKlvxA97hDi/idtulAaBnPU7BJjP7yx6yOHy6z5L1
+	M//q8neLsz5t5Aq/bJy9ixgzTJ+abmIdFKvi1fYqjB4I5izi0yk46AxS9PlRcH8cQ6OxEet11zL
+	Rv5aG270LvBUTdQgdftnV6Vbx0UhFNn0SQhuwTO5DvCvWGFFPP+UXVvjCWd+XUyd5Gh1XPhSxE2
+	TOkv59bE18yCxiP7Uz7DFuvkGKRKa2VCgW08CYmcxiLULbP3H4cSt2A01KogD/lX6X0TdoGsLKY
+	K0teKQzoZJQDUMmStiN+lBODIkkN7r5oJmiiNgc3nNXKw1w/DYZMs6jxQKqgNQ1V6ng4Gsw==
+X-Received: by 2002:a05:6402:13cc:b0:6bc:31f7:146a with SMTP id
+ 4fb4d7f45d1cf-6bcc116162amr3675642a12.26.1796508529156; Sat, 05 Dec 2026
+ 14:08:49 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -100,153 +104,227 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-8-koray.fra@gmail.com>
+In-Reply-To: <20261205142411.164484-8-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 5 Dec 2026 23:08:37 +0100
+X-Gm-Features: Aa3M54ouEBnKni2hlDx95e96ZUnkM9KYLY79cedlxR46ZW0G-RMpVAcBimORig8
+Message-ID: <CAOQ4uxhX6jOwMJ=NEi25QvUG2Rb4LVg2zFO7nKqYLDUoB1SR8A@mail.gmail.com>
+Subject: Re: [PATCH v5 07/12] fs: add missing FS_XFLAG_PROJID xflag
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Translate .../locking/pi-futex.rst into Chinese.
+On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Add FS_XFLAG_PROJID to the UAPI header and include it in
+> FSX_FILEATTR_MASK so file_[gs]etattr() with AT_FILEATTR_MASKS can
+> advertise, set and clear the project ID using masks, while keeping it
+> out of FS_IOC_FS[GS]ETXATTR and non-AT_FILEATTR_MASKS callers.
+>
+> Add FSX_FSXATTR_SET_MASK to specify xflags that are settable by
+> file_setattr with masks on non-masks filesystems. This macro is then
+> used to validate input xflags in fileattr_set_from_masks().
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  fs/file_attr.c           | 32 ++++++++++++++++++++++++++------
+>  include/linux/fileattr.h | 12 +++++++++++-
+>  include/uapi/linux/fs.h  |  6 ++++--
+>  3 files changed, 41 insertions(+), 9 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 8b9785447e72..7bfd7651d1d8 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -138,6 +138,8 @@ static void fileattr_to_file_attr(const struct file_k=
+attr *fa,
+>         fattr->fa_extsize =3D fa->fsx_extsize;
+>         fattr->fa_nextents =3D fa->fsx_nextents;
+>         fattr->fa_projid =3D fa->fsx_projid;
+> +       if (fa->fsx_projid)
+> +               fattr->fa_xflags |=3D FS_XFLAG_PROJID;
+>         fattr->fa_cowextsize =3D fa->fsx_cowextsize;
+>  }
+>
+> @@ -208,6 +210,13 @@ static int file_attr_to_fileattr(const struct file_a=
+ttr *fattr,
+>         else
+>                 fa->fsx_extsize =3D 0;
+>
+> +       if (fa->fsx_xflags & FS_XFLAG_PROJID)
+> +               fa->fsx_projid =3D fattr->fa_projid;
+> +       else if ((rw_user_mask & FS_XFLAG_PROJID) && fattr->fa_projid)
+> +               return -EINVAL;
+> +       else
+> +               fa->fsx_projid =3D 0;
+> +
+>         if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
+>                 fa->fsx_cowextsize =3D fattr->fa_cowextsize;
+>         else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowext=
+size)
+> @@ -290,8 +299,11 @@ static int fileattr_set_to_masks(struct file_kattr *=
+fa,
+>                 if (fa->fsx_extsize !=3D old_ma->fsx_extsize)
+>                         new_rw_mask |=3D new_xflags & FSX_EXTSIZE_MASK;
+>
+> -               if (fa->fsx_projid !=3D old_ma->fsx_projid)
+> -                       return -EOPNOTSUPP;
+> +               if (fa->fsx_projid !=3D old_ma->fsx_projid) {
+> +                       new_rw_mask |=3D FS_XFLAG_PROJID;
+> +                       if (fa->fsx_projid > 0)
+> +                               new_xflags |=3D FS_XFLAG_PROJID;
 
-Update the translation through commit 95ca6d73a8a9
-("docs: move locking-specific documents to locking/")
+Where did this > 0 come from
+All other places including fileattr_fsx_ok() treat this as
+if (fa->fsx_projid) or
+if (fa->fsx_projid !=3D 0)
+if you want the uglier version of fileattr_has_fsx()
+which I anyway suggested to convert to use fileattr_fsx_ok().
 
-Signed-off-by: Yiming Wang <yiming050305@gmail.com>
----
-The initial Chinese translation draft was generated with an AI
-assistant (Claude) and then reviewed and revised line by line against
-the English original by me. Verified with scripts/checkpatch.pl --strict
-(only the MAINTAINERS warning about the new file) and htmldocs builds
-via tools/docs/sphinx-build-wrapper, both full and restricted to
-translations/zh_CN, with no new warnings.
+Other than this nit, nice readable patch, so:
 
- .../translations/zh_CN/locking/index.rst      |  2 +-
- .../translations/zh_CN/locking/pi-futex.rst   | 99 +++++++++++++++++++
- 2 files changed, 100 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/locking/pi-futex.rst
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-diff --git a/Documentation/translations/zh_CN/locking/index.rst b/Documentation/translations/zh_CN/locking/index.rst
-index c3b1c9ae8..88953d234 100644
---- a/Documentation/translations/zh_CN/locking/index.rst
-+++ b/Documentation/translations/zh_CN/locking/index.rst
-@@ -12,6 +12,7 @@
- 
-     mutex-design
-     spinlocks
-+    pi-futex
- 
- TODOList:
- 
-@@ -24,7 +25,6 @@ TODOList:
-     * seqlock
-     * ww-mutex-design
-     * preempt-locking
--    * pi-futex
-     * futex-requeue-pi
-     * hwspinlock
-     * percpu-rw-semaphore
-diff --git a/Documentation/translations/zh_CN/locking/pi-futex.rst b/Documentation/translations/zh_CN/locking/pi-futex.rst
-new file mode 100644
-index 000000000..58f8dbb0b
---- /dev/null
-+++ b/Documentation/translations/zh_CN/locking/pi-futex.rst
-@@ -0,0 +1,99 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/locking/pi-futex.rst
-+
-+===============
-+轻量级 PI-futex
-+===============
-+
-+我们称其为“轻量级”，原因有三：
-+
-+ - 在用户空间的快速路径中，启用了 PI 的 futex 完全不涉及内核工作（也不
-+   涉及任何其他 PI 相关的复杂性）。无需注册，无需额外的内核调用——只有
-+   在用户空间执行的纯粹的快速原子操作。
-+
-+ - 即使在慢速路径中，其系统调用和调度模式也与普通 futex 非常相似。
-+
-+ - 内核中的 PI 实现围绕互斥锁（mutex）这一抽象进行了精简，并通过严格的
-+   规则使实现保持相对简单：一把锁只能有一个所有者（即不支持读写锁），
-+   只有所有者才能解锁，不支持递归加锁，等等。
-+
-+为什么需要优先级继承（priority inheritance）？
-+----------------------------------------------
-+
-+简短的回答：用户空间的 PI 有助于实现/改善用户空间应用程序的确定性。在
-+最好的情况下，它可以帮助实现确定性和良好有界的延迟。即使在最坏的
-+情况下，PI 也能改善应用程序中与加锁相关的延迟的统计分布。
-+
-+详细的回答
-+----------
-+
-+首先，在多个任务之间共享锁是一种常见的编程技术，通常无法用无锁算法取代。
-+正如我们在内核（其本身就是一个相当复杂的程序）中所看到的，无锁结构是例外
-+而非常态——目前在共享数据结构中，无锁代码与有锁代码的比例大约在 1:10 到
-+1:100 之间。无锁编程很难，而且无锁算法的复杂性常常会妨碍对这类代码进行
-+可靠的审查。也就是说，关键的 RT 应用程序通常会选择用锁结构而不是无锁算法
-+来保护关键数据结构。此外，在某些情况下（例如共享硬件或其他资源限制），
-+无锁访问在数学上是不可能的。
-+
-+媒体播放器（例如 Jack）就是一个合理的应用程序设计示例：多个（具有多个
-+优先级的）任务共享持有时间很短的锁。例如，一个高优先级的音频播放线程，
-+与中优先级的音频数据构建线程以及低优先级的界面显示线程协同工作。再加上
-+视频和解码，优先级层次还会更多。
-+
-+因此，一旦我们承认同步对象（锁）是不可避免的现实，并且承认多任务的
-+用户空间应用程序完全有理由期望能够使用锁，我们就必须考虑如何让用户空间
-+能够选用一种具有确定性的锁实现。
-+
-+大多数反对实现优先级继承的技术论点只适用于内核空间的锁。但用户空间的锁
-+不同：在用户空间中，我们无法在临界区内关闭中断或使任务不可抢占，因此
-+“使用自旋锁”的论点并不适用（用户空间的自旋锁与其他用户空间的加锁结构
-+一样存在优先级反转问题）。事实上，目前几乎唯一能让用户空间的锁（例如基于
-+futex 的 pthread 互斥锁）获得良好确定性的技术就是优先级继承：
-+
-+目前（在没有 PI 的情况下），如果一个高优先级任务和一个低优先级任务共享
-+一把锁（这对于大多数稍具规模的 RT 应用程序来说是相当常见的场景），即使
-+所有临界区都经过精心编写以保证确定性（即所有临界区的持续时间都很短，并且
-+只执行有限数量的指令），内核也无法保证高优先级任务的确定性执行：在低
-+优先级任务持有共享锁并执行临界区时，任何一个中优先级任务都可能抢占它，
-+并可能无限期地推迟它的执行。
-+
-+实现
-+----
-+
-+如前所述，启用了 PI 的 pthread 互斥锁在用户空间的快速路径中完全不涉及
-+内核工作——它们的行为与普通的基于 futex 的锁非常相似：值为 0 表示未加锁，
-+值等于 TID 表示已加锁。（这与基于链表的 robust futex 所用的方法相同。）
-+用户空间使用原子操作来加锁/解锁这些互斥锁，而无需进入内核。
-+
-+为了处理慢速路径，我们新增了两个 futex 操作：
-+
-+  - FUTEX_LOCK_PI
-+  - FUTEX_UNLOCK_PI
-+
-+如果加锁的快速路径失败（即从 0 到 TID 的原子转换失败），则调用
-+FUTEX_LOCK_PI。剩下的工作全部由内核完成：如果该 futex 地址上尚未附加
-+futex 队列，代码就会查找拥有该 futex 的任务（该任务已将自己的 TID 写入
-+futex 值），并将一个“PI 状态”结构附加到该 futex 队列上。pi_state 中包含
-+一个 rt-mutex，它是一种支持 PI、基于内核的同步对象。“另一个”任务被设为
-+该 rt-mutex 的所有者，并且 futex 值中的 FUTEX_WAITERS 位被原子地置位。
-+随后，当前任务尝试对该 rt-mutex 加锁，并阻塞在它上面。一旦返回，它就已
-+获得该互斥锁，接着它将 futex 值设为自己的 TID 并返回。用户空间无需再做
-+其他工作——它现在拥有这把锁，并且 futex 值为 FUTEX_WAITERS|TID。
-+
-+如果解锁一侧的快速路径成功（即用户空间成功地将 futex 值从 TID 原子地转换
-+为 0），则不会触发任何内核工作。
-+
-+如果解锁的快速路径失败（因为 FUTEX_WAITERS 位已被置位），则调用
-+FUTEX_UNLOCK_PI，由内核代表用户空间解锁该 futex——同时它也会解锁所附加的
-+pi_state->rt_mutex，从而唤醒所有可能存在的等待者。
-+
-+请注意，在这种方法下，与以往的 PI-futex 方法不同，PI-futex 无需事先
-+“注册”。（而由于 pthread 互斥锁现有的 ABI 特性，事先注册本来也不太
-+可行。）
-+
-+此外，在该方案下，“健壮性”（robustness）和“PI”是 futex 的两个正交属性，
-+四种组合都是可能的：futex、robust-futex、PI-futex、robust+PI-futex。
-+
-+有关优先级继承的更多细节，请参阅 Documentation/locking/rt-mutex.rst。
--- 
-2.54.0 (Apple Git-157)
+Thanks,
+Amir.
 
+
+> +               }
+>
+>                 if ((new_xflags & FS_XFLAG_COWEXTSIZE) &&
+>                     fa->fsx_cowextsize !=3D old_ma->fsx_cowextsize)
+> @@ -326,14 +338,14 @@ static int fileattr_set_from_masks(struct file_katt=
+r *fa,
+>         u32 new_xflags =3D fa->fsx_xflags;
+>         u32 new_flags =3D 0;
+>
+> -       if (rw_user_mask & ~(FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK))
+> +       if (rw_user_mask & ~FSX_FSXATTR_SET_MASK)
+>                 return -EOPNOTSUPP;
+>
+>         /* Do RMW. */
+>         new_xflags |=3D old_ma->fsx_xflags & ~rw_user_mask;
+>
+>         /* RMW filesystems only expect writable fsxattr xflags. */
+> -       new_xflags &=3D FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK;
+> +       new_xflags &=3D FSX_FSXATTR_SET_MASK;
+>
+>         new_flags =3D xflags_to_flags(new_xflags);
+>         new_flags |=3D old_ma->flags & ~FS_COMMON_FL;
+> @@ -357,7 +369,12 @@ static int fileattr_set_from_masks(struct file_kattr=
+ *fa,
+>                 }
+>         }
+>
+> -       fa->fsx_projid =3D old_ma->fsx_projid;
+> +       if (!(rw_user_mask & FS_XFLAG_PROJID))
+> +               fa->fsx_projid =3D old_ma->fsx_projid;
+> +       else if (!(fa->fsx_xflags & FS_XFLAG_PROJID))
+> +               fa->fsx_projid =3D 0;
+> +       /* Strip PROJID now that we've used it, old format doesn't have i=
+t. */
+> +       new_xflags &=3D ~FS_XFLAG_PROJID;
+>
+>         if (!(rw_user_mask & FS_XFLAG_COWEXTSIZE))
+>                 fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
+> @@ -443,7 +460,8 @@ static int fileattr_set_prepare(struct inode *inode,
+>          * namespace. Enforce that restriction only if we are trying to c=
+hange
+>          * the quota ID state. Everything else is allowed in user namespa=
+ces.
+>          */
+> -       if (!fa->has_masks && old_ma->fsx_projid !=3D fa->fsx_projid) {
+> +       if ((rw_user_mask & FS_XFLAG_PROJID) &&
+> +           old_ma->fsx_projid !=3D fa->fsx_projid) {
+>                 /* Caller is not allowed to change the project ID. */
+>                 if (current_user_ns() !=3D &init_user_ns)
+>                         return -EINVAL;
+> @@ -488,6 +506,8 @@ static int fileattr_set_prepare(struct inode *inode,
+>                 fa->fsx_xflags &=3D ~FSX_EXTSIZE_MASK;
+>         if (fa->fsx_cowextsize =3D=3D 0)
+>                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
+> +       if (fa->fsx_projid =3D=3D 0)
+> +               fa->fsx_xflags &=3D ~FS_XFLAG_PROJID;
+>
+>         return 0;
+>  }
+> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> index adb586e21fd5..8dcabbb294fa 100644
+> --- a/include/linux/fileattr.h
+> +++ b/include/linux/fileattr.h
+> @@ -52,9 +52,19 @@
+>         (FSX_COMMON | FSX_RDONLY_MASK | FSX_VALUES_MASK | \
+>          FSX_DIRONLY_MASK | FSX_MISC_MASK)
+>
+> +/*
+> + * Writable xflags for filesystems that don't support masks.
+> + * The VFS converts masked requests to FS_IOC_FSSETXATTR format, which l=
+acks
+> + * FS_XFLAG_PROJID and uses only file_kattr.fsx_projid instead.
+> + * Include FS_XFLAG_PROJID here so masked callers can use it to select p=
+roject
+> + * ID changes on unmasked filesystems.
+> + */
+> +#define FSX_FSXATTR_SET_MASK \
+> +       ((FSX_FSXATTR_MASK & ~FSX_RDONLY_MASK) | FS_XFLAG_PROJID)
+> +
+>  /* All xflags supported by VER1+ file_[gs]etattr() with AT_FILEATTR_MASK=
+S */
+>  #define FSX_FILEATTR_MASK \
+> -       (FSX_FSXATTR_MASK)
+> +       (FSX_FSXATTR_MASK | FS_XFLAG_PROJID)
+>
+>  /*
+>   * Merged interface for miscellaneous file attributes.  'flags' originat=
+es from
+> diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+> index d402db1a2254..337bb00b0e64 100644
+> --- a/include/uapi/linux/fs.h
+> +++ b/include/uapi/linux/fs.h
+> @@ -236,8 +236,8 @@ struct fsxattr {
+>   *              suggests a preferred extent size for new allocations. (i=
+n/out)
+>   * @fa_nextents: Number of data extents in the file, read-only. Filled i=
+n by
+>   *               file_getattr(2) and ignored by file_setattr(2). (out)
+> - * @fa_projid: Project identifier. Used by quota systems quotactl(2) to =
+group
+> - *             related files. (in/out)
+> + * @fa_projid: Project identifier, value of FS_XFLAG_PROJID. Used by quo=
+ta
+> + *             systems quotactl(2) to group related files. (in/out)
+>   * @fa_cowextsize: Copy-on-Write (CoW) extent size hint in bytes, value =
+of
+>   *                 FS_XFLAG_COWEXTSIZE. This value suggests a preferred =
+extent
+>   *                 size for CoW operations. (in/out)
+> @@ -294,6 +294,8 @@ struct file_attr {
+>   */
+>  #define FS_XFLAG_CASEFOLD      0x00040000      /* case-insensitive looku=
+ps */
+>  #define FS_XFLAG_CASENONPRESERVING 0x00080000  /* case not preserved */
+> +#define FS_XFLAG_PROJID                0x00100000      /* project ID */
+> +
+>  #define FS_XFLAG_HASATTR       0x80000000      /* no DIFLAG for this   *=
+/
+>
+>  /* the read-only stuff doesn't really belong here, but any other place i=
+s
+> --
+> 2.56.1.dirty
+>
