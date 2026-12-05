@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456197;
-	b=3ZMG/RcDZZ5IB5iS9BHwhKrxqCnxfynxqyh6s1wZ99b7nP28Stf4A1dbfJNMYyJgDNhc
-	 xs3YtQ24hFtJw15LoxFTNN3jBH/ZTWZERQJ8kn2OBgZMeo3ixXFPf56P4M5J6uUH75QZL
-	 yB4HdjiZzWOlgFMr21QdM6IEY/dUNck94aOBI2qncu2gYf6JehtBW/YjJR5r1EHITM9u/
-	 HZ1m3fwPw3sPp/LQKaeLdXSyu1ksCyfFUWrRrcQoSDLrqoZoTNBeKqa78lxTRRVCdUWXR
-	 CeAwsLJBeO7J7SoSqwT1r/trGF5/yXTOAMU00qFtqYO0+UV9ldCgMV8D38YLziWPQDA==
+	t=1796457244;
+	b=eSAv221mMX73tUE5fAYiVkIPUk7z0ZraPTfTZjWGut/+8y0SAo3Y2ykYCyUD3U9x9X9n
+	 ppUQkRO44ZAqoqCYhDrUSe403tZVdAtbOhkfVmQsAC/FL7npY2eNjiNzTiJYBQJ/BMh5Y
+	 61ZAyttBxiqFdAXMuVIWJ3LpKDLAxJ1wozsIcGjgq+SWAtyRwYi/Lice4d7oYjzRdS/7h
+	 rEzWSsNZmgMva7jPpAiJFrSOWAYFnTmE6e38uuBpg+2S8gWKqjxMymKWwLjfJvir6HOHG
+	 TXGeeUBUW0M3sdbl1L/NLEFNaloYOmTjIpqduuewYsT8i9bWZVUiuWVTwb5M0+qkR2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456197;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
-	b=eWdvS14ae26e9KOwz8FgZXjv9A2OiHCWg/khNpbN7iLT8GJVn1YS8cxX2e5rtByhvNoi
-	 pFq9SHlgpTLeJme+5jW9i3GfbpY3nfo6zeR6lrIYHR0GLJJTLnvE1B+pKhdkWZp/7E9IF
-	 ZadC9B5/FBgZVlevInksilbw4zlcCLeWgd95+DhWWqwwYIneAcJCVh+hF73lCE5bW3JUp
-	 qonfMnW/7nmj38vyV8GJgXbX0NZ8t3BKW4uDyw6UBCsTynq2d/87n8OqZa/sAyzMGelI2
-	 Zi+jJW4uZuBFzyOkWCct9Xy7wjDENLaSzNLVDSeei/vvCdsERZ5fsTtGKveIWHjDaBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796457244;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=YyODpK7u0RaHdYkYIuHIJsXB+8D8DDAZo4IBMa8aUb0=;
+	b=0nl//tX7fBoKFZMQ9y3XbXAQYsQrPA0Vcnts+8xCybmBXfDNffg1Zh0wA+0v23P6MRlz
+	 rLBpBO8Z/e+V0YmXXSoSkpIqbsNFw2C8BAxIsdIKCqSIPocX7fsJ/dhyEuiDdxio8NQxU
+	 Ah7vUYm14RMYtMSJUT7iDYaoCkNvVDnje97peLz5LscZPrhveW/FVrvMKGgNoVT2rM87Z
+	 Ky11BQlif2Ja8cu7zcMdM6H1Nr9waxSoMBJpXYZllKeAvMgcHiX4mpFK0t1lSQZw/Z9/j
+	 SvH1NfFXTInQnnTso+OGWxuIlx/+zpdaQXcMjyyxI4E350t3QZOoIZv97wKm1F0p89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=JDkKxswN;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B07A606A322;
-	Sat,  5 Dec 2026 07:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B07A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C9A606A322;
+	Sat,  5 Dec 2026 07:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C9A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
-	b=arFVuZtFseBVYXtcX9zeojWwmoHxJ3Kv3HyFV7PoBRpMOKJ1gFvcmsUpGZq1M7W/Osh1WlLVV
-	s6uNnDP/4BLwL6AAXanLsGZMjscDm27kupvDIHw26YVyAxvOS9YTSF2Oe5MYKpZrnYVwUkN0/LV
-	S2IUs85yu1QM7aKlWRI7sJM=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhKrj2h5kzpStk;
-	Sat,  5 Dec 2026 15:35:01 +0800 (CST)
-Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5FDE920333;
-	Sat,  5 Dec 2026 15:36:21 +0800 (CST)
-Received: from [10.67.120.233] (10.67.120.233) by
- whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 15:36:18 +0800
-Message-ID: <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
-Date: Sat, 5 Dec 2026 15:36:17 +0800
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=JDkKxswN
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jhLGc0cbtzMlV2;
+	Sat, 05 Dec 2026 08:54:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796457240;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YyODpK7u0RaHdYkYIuHIJsXB+8D8DDAZo4IBMa8aUb0=;
+	b=JDkKxswNjUqUURlQEEF2MSdZKTMIc66QS7qf1sBvOCUUZrkLve5/VKWECOmwrAV01PFeZg
+	+ZonqMaRV78sq5LOwLDPBnNXZoAgc/gFxEBsybYa1BDxG10vu7Y+dW5cr2oAiXhtO3xHmk
+	9izi5ih7UwkddPHboyVSy7ev3WMPYD/hguUijM8j1lb6BjzOZhuNOMfAbjKK11cCX/ntnV
+	0Lavc7oKnl7NrSel/6Fixl2M11tXexlLzqACOSjN7pGv/frAevtliiJn6kLcgp4qfLPftu
+	2iK8/tKbKtAvbbBNnhpL81k4f0/iKMrJy0m54s25aAHC8Kz6/BA7ZxdYonhXyw==
+Date: Fri, 4 Dec 2026 23:53:58 -0800 (PST)
+From: vdso@mailbox.org
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: hargar@linux.microsoft.com, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, mhklinux@outlook.com, muislam@microsoft.com,
+	ssengar@linux.microsoft.com, anbelski@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, corbet@lwn.net, decui@microsoft.com,
+	wei.liu@kernel.org, haiyangz@microsoft.com
+Message-ID: <580714666.62719.1796457238593@app.mailbox.org>
+In-Reply-To: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+References: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,216 +74,345 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
-	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
-	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
-	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
-	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
-	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
-	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
-	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
-	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
- <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-From: Sizhe Liu <liusizhe5@huawei.com>
-In-Reply-To: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemo200004.china.huawei.com (7.152.184.18)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: 163skdq5ixp47bhfqkwxyab5ryer1fup
+X-MBO-RS-ID: d51b9dec44df0e3f339
 
-On 2026/12/1 0:03, Suzuki K Poulose wrote:
-> Hi Sizhe,
-> 
-> On 11/09/2026 07:41, Sizhe Liu wrote:
->> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>>> The original hisi-ptt-decoder only prints raw hex values with
->>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>>> defined packet format.
->>>>
->>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>>> decoder in perf tool to provide detailed field-level parsing of TLP
->>>> headers based on message type, and adds a versioning mechanism for
->>>> backward compatibility both in hisi_ptt driver and perf tool.
->>>
->>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->>> kernel and tools, I wouldn't have a problem if it was processed by whoever
->>> maintains the kernel part.
->>>
->>> - Arnaldo
->>>
->>
->> Hi Suzuki,
->>
->> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
->> driver and tools. Arnaldo is fine with the tools part. Would you mind
->> reviewing the driver part and picking it up through your tree if it looks good?
->>
->> If there are any changes needed, please let me know.
->>
->> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
-> 
-> I ran AI review and it came up with the following. Now, I am not an
-> expert on the topic, so take it with a pinch of salt. Please could
-> you take a look ?
-> 
-> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/DW2/DW3"
-> 
-> 
-> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
-> 
->       Tag<7:0> 56 Last DW BE a First DW BE 5
-> 
->       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
->       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
-> 
-That's right, in non-flit mode, the mapping of ST[7:0] is different
-for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
-The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
-in Memory Write Request Header; The ST[7:0] reuses the Byte7
-(Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
-Request Headers.
+Hi Naman,
 
-I think it's ok for this patch series, because there is a more general
-representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
-and fig 2-37.
+I do remember num_vtl0_transitions was shared through a /proc-based interface
+but maybe that part wasn't upstreamed. The new interface is above and beyond
+that by any measure.
 
-AI brought up something worth optimizing, a more detailed division for
-Memory Requests of TPH scenario. I will consider it as the next patch work.
+LGTM.
 
-Regards,
-Sizhe> 
-> 
-> Here is a test that it generated :
-> 
-> $ cat decoder-test.py
-> 
-> # SPDX-License-Identifier: GPL-2.0
-> import pathlib
-> import random
-> import subprocess
-> import sys
-> 
-> root = pathlib.Path(__file__).resolve().parent
-> 
-> def decode(binary, words, pattern, header):
->      args = [str(root / binary), str(words), str(pattern)]
->      args += [hex(n) for n in header]
->      return subprocess.check_output(args, text=True)
-> 
-> rng = random.Random(12345)
-> for words in (4, 8):
->      for _ in range(32):
->          header = [rng.getrandbits(32) for _ in range(4)]
->          before = decode("decoder-baseline", words, 0, header)
->          after = decode("decoder-current", words, 0, header)
->          assert before == after, (words, header, before, after)
-> print("PASS: legacy output matches origin/next for 64 pairs of packets")
-> 
-> # PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
-> for words in (4, 8):
->      head0 = (1 << 22) if words == 4 else (1 << 16)
->      output = decode("decoder-current", words, 1, [head0, 0x123456a5, 0x1000, 0])
->      (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
->      print("TPH example:", words, "DW:", output.splitlines()[1 if words == 4 else 2].strip())
-> 
-> # AtomicOp FetchAdd: byte enables are reserved when TH=0.
-> for words in (4, 8):
->      head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 4 else 24))
->      output = decode("decoder-current", words, 1, [head0, 0x12345600, 0x1000, 0])
->      (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
-> print("Saved TPH/AtomicOp reproducer output.")
-> 
-> if "--fixed" in sys.argv:
->      count = 0
->      for words in (4, 8):
->          for fmt in range(4):
->              for typ in range(32):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24))
->                  header = [h0, 0x123456a5, 0x1000, 0]
->                  old = decode("decoder-current", words, 0, header)
->                  new = decode("decoder-fixed", words, 0, header)
->                  assert old == new
->                  if typ not in (0xc, 0xd, 0xe) or fmt < 2:
->                      assert decode("decoder-current", words, 1, header) == decode("decoder-fixed", words, 1, header)
->                  count += 1
->      for words in (4, 8):
->          for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
->              for th in (0, 1):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24)) | (th << (22 if words == 4 else 16))
->                  out = decode("decoder-fixed", words, 1, [h0, 0x123456a5, 0x1000, 0])
->                  line = out.splitlines()[1 if words == 4 else 2]
->                  if th and typ == 0 and fmt >= 2:
->                      assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
->                      assert "Last DW BE a First DW BE 5" in line
->                  elif th:
->                      assert "ST<7:0> a5" in line and "DW BE" not in line
->                  elif typ in (0xc, 0xd, 0xe):
->                      assert "Reserved a5" in line and "DW BE" not in line
->                  else:
->                      assert "Last DW BE a First DW BE 5" in line
->      print("PASS: candidate fix, 48 TH/type/width cases and", count, "compatibility cases")
-> 
-> 
-> 
-> 
->>
->> Thanks for your time!
->> Sizhe
->>
->>>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
->>>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). - Add protocol defined TLP header length parsing in patch 05/08. -
->>>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
->>>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
->>>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
->>>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
->>>> description of pattern=1 in the document in patch 07/08. - Extract
->>>> the bit-field printing of v1 version into functions in patch 08/08. -
->>>> Link to v3: https://lore.kernel.org/linux-
->>>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
->>>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
->>>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
->>>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
->>>> into independent patch series for backporting (Bjorn). - Use bitwise
->>>> operations instead of C bitfields for cross-platform cases (Sashiko).
->>>> - Add `pattern` parameter in hisi_ptt driver for layout
->>>> compatibility. - Link to v1: https://lore.kernel.org/linux-
->>>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
->>>>
->>>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
->>>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
->>>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
->>>> message types and proto length perf hisi-ptt: Add field-level
->>>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
->>>> PMU config for trace format selection perf hisi-ptt: Pass pattern
->>>> version to decoder for compatibility
->>>>
->>>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
->>>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
->>>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
->>>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
->>>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
->>>> ptt.c                    |  51 +- tools/perf/util/hisi-
->>>> ptt.h                    |   9 +- 8 files changed, 872
->>>> insertions(+), 95 deletions(-)
->>>>
->>>> -- 2.33.0
->>
-> 
+Signed-off-by: Roman Kisel <vdso@mailbox.org>
 
+> On 12/02/2026 9:43 PM PST Naman Jain <namjain@linux.microsoft.com> wrote:
+> 
+>  
+> The VTL driver does not expose per-CPU transition counts or timing.
+> This information is important to track number of VTL transitions based
+> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
+> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
+> information periodically or on error handling paths. Report entry and
+> return counts, the latest timestamps, and total and maximum interval
+> durations. Include the last observed state so userspace
+> can calculate the age of an unfinished interval. These are elapsed times,
+> not exclusive CPU execution times.
+> 
+> Use ioctl number 0x46 to avoid numbers already used by out-of-tree
+> OpenHCL ioctls.
+> 
+> While at it, remove the unused num_vtl0_transitions counter.
+> Add documentation in a generic VTL interface file. Documentation for
+> existing ioctls is outside the scope of this patch.
+> 
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
+>  Documentation/virt/hyperv/index.rst    |  1 +
+>  Documentation/virt/hyperv/mshv-vtl.rst | 98 ++++++++++++++++++++++++++
+>  drivers/hv/mshv_vtl_main.c             | 72 ++++++++++++++++++-
+>  include/uapi/linux/mshv.h              | 35 +++++++++
+>  4 files changed, 204 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
+> 
+> diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
+> index c84c40fd61c91..9fcff8c0f7db8 100644
+> --- a/Documentation/virt/hyperv/index.rst
+> +++ b/Documentation/virt/hyperv/index.rst
+> @@ -13,3 +13,4 @@ Hyper-V Enlightenments
+>     vpci
+>     hibernation
+>     coco
+> +   mshv-vtl
+> diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
+> new file mode 100644
+> index 0000000000000..c8038dbdf3ff5
+> --- /dev/null
+> +++ b/Documentation/virt/hyperv/mshv-vtl.rst
+> @@ -0,0 +1,98 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +MSHV VTL userspace interface
+> +============================
+> +
+> +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
+> +and run a lower VTL.
+> +
+> +The ioctls described below operate on a VTL file descriptor returned
+> +by ``MSHV_CREATE_VTL``.
+> +
+> +MSHV_GET_VTL_STATS
+> +------------------
+> +
+> +Return a snapshot of transition counts and timing for one Linux CPU.
+> +
+> +Set the ``cpu`` field in ``struct mshv_vtl_stats`` before calling the
+> +ioctl. All other fields are output. Possible CPUs are accepted even when
+> +offline. Statistics are shared across VTL file descriptors and accumulate
+> +for the lifetime of the loaded driver.
+> +
+> +.. kernel-doc:: include/uapi/linux/mshv.h
+> +   :identifiers: mshv_vtl_stats
+> +
+> +Accounting
+> +~~~~~~~~~~
+> +
+> +Each lower-VTL switch attempt increments ``entry_count``. Its return to
+> +VTL2 increments ``exit_count``. Every switch in an in-kernel re-entry loop
+> +is counted separately. Work or cancellation before a switch does not
+> +add a transition.
+> +
+> +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
+> +
+> +* Lower-VTL intervals run from an entry attempt to its return.
+> +* VTL2 intervals run from a return to the next entry attempt.
+> +* Totals and maxima include completed intervals only.
+> +* The initial VTL2 interval before the first entry is not measured.
+> +
+> +The statistics work without tracing. They measure elapsed time,
+> +including switch overhead and descheduling, not exclusive CPU
+> +execution time. Only switches made through this driver's x86-64 Hyper-V
+> +return path are measured. Intervals are not split by target VTL.
+> +
+> +There is no reset, histogram, or transition-history buffer. Accounting
+> +adds two clock reads and short per-CPU critical sections to each switch.
+> +
+> +Current interval
+> +~~~~~~~~~~~~~~~~
+> +
+> +The ``state`` field reports the last observed software state:
+> +
+> +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
+> +* VTL2: Use ``snapshot_ns - last_exit_ns``.
+> +* LOWER_VTL: Use ``snapshot_ns - last_entry_ns``.
+> +
+> +Counts, durations, and transition timestamps are zero before the first
+> +switch. The state does not prove that the CPU is currently executing in
+> +that VTL. An offline CPU retains its last recorded statistics.
+> +
+> +Errors
+> +~~~~~~
+> +
+> +* ``EINVAL``: The CPU number is outside the possible CPU set.
+> +* ``EAGAIN``: The statistics are busy. Retry later.
+> +* ``EFAULT``: The userspace buffer could not be accessed.
+> +
+> +Reading another CPU's statistics does not send an IPI to that CPU.
+> +The per-CPU lock is never held across lower-VTL execution.
+> +
+> +Example
+> +~~~~~~~
+> +
+> +Using an existing VTL file descriptor::
+> +
+> +    struct mshv_vtl_stats stats = { .cpu = 0 };
+> +
+> +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
+> +        perror("MSHV_GET_VTL_STATS"); /* Retry later on EAGAIN. */
+> +        return -1;
+> +    }
+> +
+> +    printf("cpu=%u state=%u\n"
+> +           "entry_count=%llu exit_count=%llu\n"
+> +           "last_entry_ns=%llu last_exit_ns=%llu\n"
+> +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
+> +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
+> +           "snapshot_ns=%llu\n",
+> +           stats.cpu, stats.state,
+> +           (unsigned long long)stats.entry_count,
+> +           (unsigned long long)stats.exit_count,
+> +           (unsigned long long)stats.last_entry_ns,
+> +           (unsigned long long)stats.last_exit_ns,
+> +           (unsigned long long)stats.lower_vtl_total_ns,
+> +           (unsigned long long)stats.lower_vtl_max_ns,
+> +           (unsigned long long)stats.vtl2_total_ns,
+> +           (unsigned long long)stats.vtl2_max_ns,
+> +           (unsigned long long)stats.snapshot_ns);
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 8e374c02128f3..042b73f63c019 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -19,6 +19,8 @@
+>  #include <linux/poll.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/file.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/timekeeping.h>
+>  #include <linux/vmalloc.h>
+>  #include <asm/debugreg.h>
+>  #include <asm/mshyperv.h>
+> @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
+>  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+>  
+>  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
+> -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
+> +
+> +struct mshv_vtl_cpu_stats {
+> +	raw_spinlock_t lock;
+> +	struct mshv_vtl_stats stats;
+> +};
+> +
+> +static DEFINE_PER_CPU(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
+> +	.lock = __RAW_SPIN_LOCK_UNLOCKED(mshv_vtl_cpu_stats.lock),
+> +};
+> +
+>  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+>  
+>  static const union hv_input_vtl input_vtl_zero;
+> @@ -649,6 +660,36 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
+>  	return 1;
+>  }
+>  
+> +static void mshv_vtl_record_transition(bool entering)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
+> +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
+> +	u64 now, elapsed;
+> +
+> +	raw_spin_lock(&cpu_stats->lock);
+> +	now = ktime_get_ns();
+> +
+> +	if (entering) {
+> +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
+> +			elapsed = now - stats->last_exit_ns;
+> +			stats->vtl2_total_ns += elapsed;
+> +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
+> +		}
+> +		stats->entry_count++;
+> +		stats->last_entry_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
+> +	} else {
+> +		elapsed = now - stats->last_entry_ns;
+> +		stats->lower_vtl_total_ns += elapsed;
+> +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
+> +		stats->exit_count++;
+> +		stats->last_exit_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
+> +	}
+> +
+> +	raw_spin_unlock(&cpu_stats->lock);
+> +}
+> +
+>  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  {
+>  	struct hv_vp_assist_page *hvp;
+> @@ -672,7 +713,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
+>  	}
+>  
+> +	mshv_vtl_record_transition(true);
+>  	mshv_vtl_return_call(vtl0);
+> +	mshv_vtl_record_transition(false);
+>  }
+>  
+>  static bool mshv_vtl_process_intercept(void)
+> @@ -725,7 +768,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+>  		local_irq_restore(irq_flags);
+>  
+>  		hvp = hv_vp_assist_page[smp_processor_id()];
+> -		this_cpu_inc(num_vtl0_transitions);
+>  		switch (hvp->vtl_entry_reason) {
+>  		case MSHV_ENTRY_REASON_INTERRUPT:
+>  			if (!mshv_vsm_capabilities.intercept_page_available &&
+> @@ -807,6 +849,29 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
+>  	return ret;
+>  }
+>  
+> +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats;
+> +	struct mshv_vtl_stats stats;
+> +	unsigned long flags;
+> +	u32 cpu;
+> +
+> +	if (get_user(cpu, &user_stats->cpu))
+> +		return -EFAULT;
+> +	if (cpu >= nr_cpu_ids || !cpu_possible(cpu))
+> +		return -EINVAL;
+> +
+> +	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
+> +	if (!raw_spin_trylock_irqsave(&cpu_stats->lock, flags))
+> +		return -EAGAIN;
+> +	stats = cpu_stats->stats;
+> +	stats.cpu = cpu;
+> +	stats.snapshot_ns = ktime_get_ns();
+> +	raw_spin_unlock_irqrestore(&cpu_stats->lock, flags);
+> +
+> +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
+> +}
+> +
+>  static long
+>  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  {
+> @@ -826,6 +891,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  	case MSHV_RETURN_TO_LOWER_VTL:
+>  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
+>  		break;
+> +	case MSHV_GET_VTL_STATS:
+> +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
+> +		break;
+>  	case MSHV_ADD_VTL0_MEMORY:
+>  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
+>  		break;
+> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+> index 32ff92b6342b2..cdb38773802fe 100644
+> --- a/include/uapi/linux/mshv.h
+> +++ b/include/uapi/linux/mshv.h
+> @@ -365,6 +365,40 @@ struct mshv_vtl_set_poll_file {
+>  	__u32 fd;
+>  };
+>  
+> +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
+> +#define MSHV_VTL_STATS_STATE_VTL2		1
+> +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
+> +
+> +/**
+> + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
+> + * @cpu: Input Linux CPU number; all other fields are output.
+> + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
+> + * @entry_count: Number of lower-VTL switch attempts.
+> + * @exit_count: Number of switch calls that returned to VTL2.
+> + * @last_entry_ns: CLOCK_MONOTONIC timestamp of the last entry attempt.
+> + * @last_exit_ns: CLOCK_MONOTONIC timestamp of the last return.
+> + * @lower_vtl_total_ns: Total duration of completed entry-to-return intervals.
+> + * @lower_vtl_max_ns: Maximum duration of a completed entry-to-return interval.
+> + * @vtl2_total_ns: Total duration of completed return-to-next-entry intervals.
+> + * @vtl2_max_ns: Maximum duration of a completed return-to-next-entry interval.
+> + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
+> + *
+> + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
+> + */
+> +struct mshv_vtl_stats {
+> +	__u32 cpu;
+> +	__u32 state;
+> +	__u64 entry_count;
+> +	__u64 exit_count;
+> +	__u64 last_entry_ns;
+> +	__u64 last_exit_ns;
+> +	__u64 lower_vtl_total_ns;
+> +	__u64 lower_vtl_max_ns;
+> +	__u64 vtl2_total_ns;
+> +	__u64 vtl2_max_ns;
+> +	__u64 snapshot_ns;
+> +};
+> +
+>  struct mshv_vtl_hvcall_setup {
+>  	__u64 bitmap_array_size; /* stores number of bytes */
+>  	__u64 allow_bitmap_ptr;
+> @@ -392,6 +426,7 @@ struct mshv_sint_mask {
+>  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
+>  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
+>  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
+> +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
+>  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
+>  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+>  
+> -- 
+> 2.43.0
