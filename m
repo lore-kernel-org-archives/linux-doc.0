@@ -1,132 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472463;
-	b=y4O54IuRvuZh8rowIsMgUfyGQe6WlhCKxkybnJkr7OksqJQrWY+5nQTChXWk+1ZMAvx1
-	 2CKf47WXdPtKD7s17/xvMTYyxJJeCYh1C4VTtMkxDjxOv9J8YXatN6/BM2tpMvOHQqLie
-	 nHwnFbMQa/25syf5NOheqtp1U9EIp9fAHME2AxTnDjQipSngC/lVwi1pAVtRt5QalrdN6
-	 4JUmrpY+QJykqgmWi/El9YrdbauALTAkIggkwQvvUkAu8HWyE8P49kAeY/PVphg4HbLBG
-	 /5TqmOHwt7whdSur08ne0DyWPEvR38dIBHkZK3FcAahDpk50QS58au6j1GcTlJivXDQ==
+	t=1796472920;
+	b=D5drAsvwDzaRg8N/6XnxjQKL/ISR5aGnj+gLtnqpayeXjr3JMyzDBMIeSesP0X9rDcjj
+	 BPzeA/iCcquCFegG8YGbRBMH6SS7FoxhD6NXVFtJWgOAfc+ajxXBJdw+0DJrIrtAKPSIt
+	 YnJ8awfawUliKgelKCoRe0vldg1ZTtk3HNuVLlavifJ+Nsn4wxPTp6FeUq5BuZfaa+0Ol
+	 zDoKpyupgnm4Iqt+L6SlatuefKacwzZY6UR5k9hh6YS9xI27vLoQ38eJg2wUDgZfEntU1
+	 BKAnDf27M+8JAA8y9eG3q5Cwgvg8QOjZqeFOkXdUl6gINbHobBS34OoWa7a4gc44QVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472463;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:
-	 Message-ID:From:To:Cc:Subject:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
-	b=tGnjpNTUHqCTTR0KFohC0evp4/xYCznvcZ2Ummw1x2FS/Vu3YAh7QO52Ze49OoPlq2WY
-	 /vxHGdaIeHkITLK7F6q6VuMe8kU9rDBA2oGZKZcjN/L9//vj6COK86DQ4HGYGVl39naXJ
-	 rx/Grt/Ska8A/Ki4Cqw14THkq9S4gqOmP4R+n2VuYU1Zj9khhg689GxlXC2g4GxeAlVnE
-	 tNMX/WPTJTlJjKk5IIm2YY5LFrYCqxn6dsMJzpltkRoGakOw9QGApru4wv+Z1ZjE37nS7
-	 hLLx1q7WAC7Nj/kUOpfzHgfdpsC0IjTeVj9Eej0yJNFd1AmoqN8JN+piijAU7BWL8ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472920;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=jbMVXLvwYKnhuWKZxe+kf+aMdugxjeFDaDgYMazM17I=;
+	b=WrzHC2WxFhYnOl2LCK/UsOw83mi5eveNcJk0iyBohogTxqMNTUgioJuEsd75A+b++69u
+	 mQNRhDtgCmTw+a6eB5K70ztn3K8e83l0VOF6qtcT/zOc593Y80wpsUkzjGTz2JNgVy/UY
+	 Vk2Ovmzw6ZNdWivRNzma2JOA/+vnmxyIF/evwdSxlA234kH4SyNOOI+kgnC5bCfMNgPAb
+	 JH+ee/3njqKVLY1M7cHp5EYrGBqWwds8qJxsCzccVxHAMGqxpL7ELyubRIbtGMLVaAdem
+	 snwpkmmUzI1+JR6V0sIVpOq0pmurwTzwynL6WpkqBxFAkntcyafERcf2rEShYAcjy1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bBAXyQDG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gl2l9hsc;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItzA13Ia;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CEF606A322
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 12:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89CEF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AA4606A334
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 12:15:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65AA4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bBAXyQDG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gl2l9hsc
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B597SdZ3592985
-	for <linux-doc@vger.kernel.org>; Sat, 5 Dec 2026 12:07:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=; b=bBAXyQDGt/L532zt
-	yoiKusAJrycJUDMEDvWBclHDXXmXC7WqZ3NloQTxf3LRh3OvrTdBu+DE73RfozXu
-	sDMU7g1iszJoz5Oocd1qFfwi1W0XOhHkJ6ggE6OoWZo1gVmHrDaNCi2FfqxmxL8c
-	KkPt+T/JQX9FmsfcE5LP38KGHJubr8m3bmUa9a09/3MVuCqkgq28h6TRLFkcxtCI
-	ip0Sz0miKrsQ3dhInVnokjIeH3H1cp9SY8JriA0qoKT04Ti0F945iXVopVUSEpTJ
-	cVqkelf92/h/iJ+aMSxFXv85BdjJzH2tWo8tk75UwEQQhrzaBJBRXx2pWKt36XX+
-	ry9nwA==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvru70-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 12:07:34 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-6798fd97f3aso2768555d50.1
-        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 04:07:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItzA13Ia
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso16893865e9.3
+        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 04:15:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796472454; x=1797077254; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
-        b=gl2l9hsc+ZqiPs5FaQfaZsT0B38/kFLrZf4pr8pK11TCwfaaF/8yG/nRX4nurchpiM
-         K8liC32OGG4B6OrnhnRrJZCP5hd3XltPVh4gZ1nTInB/GbmlgGJ/q+wkkWvFNxRG72iZ
-         Ame6Nq2LWA2REcdDtu8f4IBdysrbGOVxJqyd/4btoE0uEYhemLfa3LGVIrkFwq6qI/gh
-         f6u0J13UR1rB1kERcCqnXYWUtcUlxcp7c6bE/yI+5vq6RnpvC05446MCYPc6vByoyD1Q
-         xu8cujshqP6aRZLD2lo+O202BoWIOA82cQKWcRnMHxz8KHA9iEIWqBwlq9T/eBCzF5w9
-         lCPw==
+        d=gmail.com; s=20260707; t=1796472918; x=1797077718; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jbMVXLvwYKnhuWKZxe+kf+aMdugxjeFDaDgYMazM17I=;
+        b=ItzA13Ia08Bw/W9IUsfSm6ad7oZsQbk1MSxtd8fX8XUCF9AhOLxrFxUtKz1dVgu3oy
+         gWczA1n0qsvWGBlkTNHgO2npk5aM07OhSd7lZDqoFIsubVcKSH3Dm0owJoyCEgQKWirL
+         Negyjld4v1+C6IzSJ5Qbgs4EGR5qO6PvGMNop31DmcyWKCvFzELa3W6+HHzWS13WmT6G
+         +pSCyMhetKmkYlqCttdpmhdbGSgIfDGv9os309qZs1usxixxSMRIVnFpXCUmcd6FZgQW
+         YetuAHlqFhqf2ya1rRFJt9KYlOiy0M5ZgdaJVwS8kgkZEnXlR9mDToKpJEuDL+fcB8Lb
+         Tw8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796472454; x=1797077254;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
-        b=WdJD/qKjpeLeT4fiMUTo82j4Dnl72qtP9eoLQLTiIqtIF0Z8uVMQt/JQv2Vg1XlOMk
-         tCexQO1q0JiWD+1R9K39oFGxkXBSE/cA7YF4QvZfX1CMtHv2aoyFPr8oFgk23vy4sdYU
-         URduoQgvnFdDQLqqvAxwQpDiCuMgWnuc3GLSaJIfyKBbPaKft6jlVr5TyWQsTcMzpDLD
-         J6x54yTDeEoX3yMvfngpdbyh5hcxxP/5Gfq+6OYbs/+V5VEgrbSzqNWiSo5pwDspxvzV
-         XCRV/tpDi4MO2UgfRx9TvjZxT4f8qFw32hvfm+b69KL7uHZBvpDAZin8TpkmmmstS+8d
-         t2KA==
-X-Forwarded-Encrypted: i=1; AL+hErGCM31J792xLfEiAU1RIr6mm9vvYejh1HxSY/KNjncJ14+QXA9H30vPQyrvXwVejiSXwvVr/ohkKO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFluJqj/BwIqH6SqTwga8FfG9NSwwxwGdHCGZicF3B0WOHFzpQ9
-	SASv5PNWhpFhPVd3OxVKaujMEM1kyD5xQZ39Q6aroESiHhHteA/LFOtfw/2r7wfPEfmKkCALsFU
-	MWp4t8CD+KDru9R++HvLYySV7Omb3M9HtLJPobLArTIwqAngmlZDKSm5DRFPpcUg=
-X-Gm-Gg: AZFdTZeYzDat7CgO1Fdf2M6f/LM1UOTlSgDbubSyeXaDerRqN8Qe9yh71Rki3PN/O6h
-	LApDuDCZgl1BiSqSFd6g9vG9gJ1XavsED5ofdjky13tfoGkV8r4C9rQHLj/NYFYkjgT5vQNJzED
-	gKSJCSFY7QZJWWk8Ek7OSMaOSf2TsLjkAquNR1TlEHj+TTFMAwd0H5qOChP7PnavLGTHC9grie6
-	U7+rcsxIcugDiyO7hunMTOoviMs71btuSDHxKsgymtx21DS40SuhWbp7eovmt6WcK9eQVVw68L/
-	9hVtDuIItUxuO+z8Q9ICw7FLHSsE5LZrvQDNdn3cZY5+yPwIoNoZfRuVNHP9wepviN1UTW/UNZl
-	DiWG4sXbx1CLTyiCEeHCfIJReuK9dZvwAmkUlK5tADSKQTbsTCSAB1sBHp/PIxADaXRPxP49wRO
-	LqiqjZrM++bw==
-X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063867d50.16.1796472453850;
-        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
-X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063859d50.16.1796472453345;
-        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
-Received: from localhost ([120.244.9.50])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm2165593d50.14.2026.12.05.04.07.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 04:07:32 -0800 (PST)
-Date: Sat, 05 Dec 2026 07:07:24 -0500
-Message-ID: <b7d84209803965f9c300ac14f501da48.guodong.xu@oss.qualcomm.com>
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-To: Radim =?utf-8?b?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-        Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>,
-        Deepak Gupta <debug@rivosinc.com>,
-        Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
-        Alexandre Ghiti <alex@ghiti.fr>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        Conor Dooley <conor@kernel.org>,
-        Charlie Jenkins <thecharlesjenkins@gmail.com>,
-        Andy Chiu <tchiu@tenstorrent.com>, kvm-riscv@lists.infradead.org,
-        kernel@oss.qualcomm.com
-Subject:
- Re: [PATCH] riscv: cfi: parse riscv_nousercfi before riscv_fill_hwcap()
-In-Reply-To: <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
-References:
- <20261108-nousercfi-early-param-v1-1-ea22d3a60683@oss.qualcomm.com>
- <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796472918; x=1797077718;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jbMVXLvwYKnhuWKZxe+kf+aMdugxjeFDaDgYMazM17I=;
+        b=y3+PWwit8TP0Tl3173mok/Wl/JHxwP82eWr7IQtflgA6B0li6/pNc5DPfFqPaDupFQ
+         fbfMEmFHodhfxufk3xKJL5NSGN46TizmVbC+jA51g/MXSbYcslXIQSjrccOzuoA/fo8K
+         KY8Vr90zAeBFxDSW0BhBah5yRITeIfDjbj3gVP3kJ+fOLcXmn7ZPOQKY0z6u38jiI/zZ
+         DBPENO0gOAvMbunxg60zSts0KoXd47R8nxxOkDFWbAaFlnE/k+t2uASItJFFtTLUTpHy
+         kUN6R2Rizu5RPQwsM6jVxUybgWVb8r+lX6fwaMmfi01PEb1gunZeyZCtdqLQnpeV8Hfn
+         6Qug==
+X-Forwarded-Encrypted: i=1; AL+hErEUEWmF5gSARhjM1SGYwH5Vw4s7SsW6Ew8/DnNr7TjdmjST3evUjVTxfW76ZkwP+5pQHSVeIDEX+FI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bHgF/84E1t81QZtMTDZCkU7ygnz94hja4Ht0Jxw6wV97CUEGy
+	22ePsdOR1N+pdGIQprV+GFbxcfUr5YqsLGfLc5f2NTVdNlm2kaiuhQRa
+X-Gm-Gg: AZFdTZej6EPD0FesTksCu93fMqfwiuo5qHD8Gmjeg5wDksOTJANihmd6sNxQO1NIAGv
+	9Zjhm9dY/hZYoNZQMwo3KeDI8r9VK6MvQuAxVuy17S/AqJl5zI5dRv86Q2300IHmaAZjwiE/DAf
+	5zVBr53EBS8PZykWKRuNRvTsFBN5k/XNfGyLO+AX2yPKgBDSevUgj/RIJQT9h9LN83Jf4WpLB09
+	FjZCVwliKSo/M5E4YhkGZgCIzpBeyE5kLm9jEG3On3D4JlwUB0mI60/iRjV1hWczR/xTrUYPUW6
+	jqpDBK1hIPF6L53UWsb/QGhBzefw+i3lxdrIDRo3SGiiR1nQrpgl7/97eQfWgugjQ9P7QAuvNWU
+	/0JL6v9CvbPDm3mR/g9iEhTY2IAU+5hGESnvL2iNUKS28HG7aUbWeMVAp4rsrWGyVLJdtVXthWx
+	mUZIPWjiMK1DblMbQKNwY3XdPJ5utFJAX7mlNrALzR1Ck5TZO97xy0k7LlXElN+jJLwN2jTUXwE
+	jD3Cpb8YCoGh/9giwcmHQxWRqW4pLsS9/voNL5XU3FTo+tdGlbFwKq7I9o4bg3JjkQPzJhtrQUf
+	tJWzYuBBtRjtUUKd+2NyejEWjr9VEgCjmwzzxNHnQQdEqrBSDEExTAg=
+X-Received: by 2002:a05:600c:314a:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bbeb6ecd1emr86426595e9.3.1796472917530;
+        Sat, 05 Dec 2026 04:15:17 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm10020067f8f.14.2026.12.05.04.15.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 04:15:17 -0800 (PST)
+Message-ID: <63224c35-36b9-4f9a-8918-c34d6631770a@gmail.com>
+Date: Sat, 5 Dec 2026 13:15:13 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -136,129 +90,111 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-GUID: l7uhNV87X_6Y-PrJlg-x2eks6yl7Zpay
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfXyfZradrYve7K
- mq+MYu7Z/YWpfcIbDlG7WeSLlehH6ZxZ3cUEOUa3GiAzocQVOKAGGdsHly1Sa/WGhrRGkhyHKop
- h50nPo1MXIYCNfrtXI7Qh/+1uALfeJ7oK1YIZhDtXNz/eJUeihFO5MAOeMhmWna7MvENcRizUZf
- kS+JtNpZWjaAbilFz3OGLcYqKLGacD/jgscJqEet/5NxDxlsHb9lsKzHgff53JJw+hlMsw4ZaO4
- 1V8+F5dCIgdpNkzpUSnV/1dC0wek45eKxIZZhU9Vceqte8UTdAnk51GDqou+H0MPqlu0sjCBtiv
- 85RWhQQ/nj61mK1eZv6N/8S+4q9xRba1w0pX+9gVU0+mfxTmrIIRxmUHYcgjfEEwF+J9ed53HSJ
- dAPAQVuaGb/McIVEu0AcY0BEFuaI/dMPr5WpeXj7TGJOVokuxDRnmPXaojVHe+2TpJjb9z7BOgQ
- q5vcw4303Ui0qrCeG/Q==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b13fe86 cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=LDcyo4_c80dZv4EJVywA:9 a=QEXdDO2ut3YA:10
- a=nd2WpGr1bMy9NW-iytEl:22
-X-Proofpoint-ORIG-GUID: l7uhNV87X_6Y-PrJlg-x2eks6yl7Zpay
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfX9fs97YzzdOau
- fZ8wnFNXxbvhoqySGG+Amj252k6YpLny0Xk98G2p9T8nj5I20jMCEQkBsGT2r8XqTUAggqIW6py
- FRWR3zFkAE9jApVK9RRv/JEOMAsxn/k=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612050048
+User-Agent: Mozilla Thunderbird
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, 18 Nov 2026 21:09:53 +0100, Radim Krcmar wrote:
-> 2026-11-08T04:42:01-05:00, Guodong Xu <guodong.xu@oss.qualcomm.com>:
-> > ISA bitmaps don't honour riscv_nousercfi because the ISA bitmaps are
-> > composed during setup_arch(), while riscv_nousercfi is a __setup()
-> > parameter, and those are parsed from start_kernel() after setup_arch()
-> > has returned.
-> >
-> > As a consequence, the riscv_nousercfi test in riscv_cfilp_validate() and
-> > riscv_cfiss_validate() always sees zero, and Zicfilp and Zicfiss stay in
-> > the ISA bitmaps even when user CFI is disabled on the kernel command
-> > line.
->
-> (I thought that was the intention.)
->
-> riscv_nousercfi definintely should disable the hwprobe reporting of
-> those features (my series did that), and prevent their enablement in
-> user-mode.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
+> 
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
+> 
+>     vCPU thread                     kworker
+>     ===========                     =======
+>     __kvm_mmu_faultin_pfn()
+>       hva_to_pfn(), FOLL_NOWAIT
+>         hugetlb_alloc_folio()
+>           charge fails
+>         KVM_PFN_ERR_NEEDS_IO
+>       kvm_setup_async_pf()
+>                                     async_pf_execute()
+>                                       get_user_pages_remote()
+>                                         hugetlb_alloc_folio()
+>                                           charges the root
+> 
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+> falls back to the root cgroup, we fail the charge if the mm has no owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
+> 
+> This changes the charged hugetlb cgroup in these scenarios:
+> 
+>  (1) Kernel threads that fault on a user mm, such as KVM async page
+>      faults, kvm_xen_set_evtchn() in the irqfd work item and
+>      iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>      of the root cgroup.
+>  (2) vhost kthread workers, which join the cgroups of the task that
+>      created them, now charge the cgroup of mm->owner.
+>  (3) With cgroup v1, threads of a process that are in different hugetlb
+>      cgroups now all charge the cgroup of mm->owner.
+>  (4) Processes that fault on the mm of another process, such as a
+>      userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>      /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>      target's mm->owner instead of their own cgroup.
+> 
+> ... which should just be the right thing to do.
+> 
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+> 
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Thanks for the review, Radim. Yes, that's what I expect too. And it
-is also what kernel-parameters.txt says the option does ("Disable
-user CFI ABI to userspace even if cpu extension are available"), I
-mean the user-mode part.
+LGTM:
 
-> Why disable Zicfilp and Zicfiss in the ISA bitmaps by setting nousercfi,
-> though?  Aren't the validate functions just misusing riscv_nousercfi
-> instead of defining a clear detection mechanism?
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Then the kernel part, as you pointed out, the real issue seems to be the
-misuse of a user-mode facing variable in the kernel facing ISA bitmaps.
-So my next question is whether a new variable is needed (I tend to say
-yes) to record what hardware and SBI firmware support.
-
-In the current code riscv_nousercfi has "firmware refused shadow stack"
-(in head.S) merged with "kernel cmdline asked for user CFI off". I think
-this is a confusing design.
-
-It also leads to a bug actually. When the FWFT SHADOW_STACK call fails on
-a secondary hart, head.S stores the bcfi value to riscv_nousercfi (by
-then, the kernel cmdline parsing is already finished) and overwrites
-whatever the command line had set:
-
-	beqz a0, 1f
-	la a1, riscv_nousercfi
-	li a0, CMDLINE_DISABLE_RISCV_USERCFI_BCFI
-	REG_S a0, (a1)		/* a plain store, not an OR */
-
-With riscv_nousercfi=all or riscv_nousercfi=fcfi the fcfi bit is
-lost, so landing pads stay available to user space although the
-user asked to disable them. I see this under QEMU with 4 harts and
-an OpenSBI that refuses FWFT SHADOW_STACK: the boot log says
-"landing pad status : disabled", but prctl(PR_GET_CFI) and
-prctl(PR_SET_CFI) with PR_CFI_ENABLE both succeed.
-
-Two more things about the current code.
-
-1) head.S, on the boot hart and on secondary harts, only asks for and
-checks bcfi (SBI_FWFT_SHADOW_STACK). It does not do the same for
-fcfi (SBI_FWFT_LANDING_PAD). I can't tell if that is by design or an
-omission, so I only point it out and would like to hear opinions.
-
-2) The riscv_nousercfi test in riscv_cfilp_validate():
-
-	if (!IS_ENABLED(CONFIG_RISCV_USER_CFI) ||
-	    (riscv_nousercfi & CMDLINE_DISABLE_RISCV_USERCFI_FCFI))
-		return -EINVAL;
-
-is dead code, based on the reason I mentioned in my v1 commit
-message: the command line is parsed after the validation has run,
-and nothing else sets the fcfi bit.
-
-> I think the ISA bitmaps should consider whether Linux has the
-> extensions, which with standard SBI means a successfuly executed FWFT
-> set/get.
->
-> Linux can then use the ISA bitmap to decide whether to use CFI for
-> kernel code, allow it in KVM guests, report it as available hardware
-> feature, or allow it in user mode.
->
-> nousercfi seems like it should only restrict use of CFI in user mode.
->
-> Thanks.
-
-In v2 I plan to add a separate flag for the result of the FWFT call in
-head.S (such as 'riscv_fwft_shstk_failed', the name is open), checked in
-riscv_cfiss_validate(), and to keep riscv_nousercfi for user mode
-only. It also fixes the secondary hart overwrite bug above.
-
-With that, the ISA bitmap validation does not read riscv_nousercfi
-any more, so KVM does not depend on riscv_nousercfi in any way.
-
-Radim, Anup, Paul, Deepak, what do you think?
-
-NOTE: today all the code discussed above is wrapped by
-CONFIG_RISCV_USER_CFI. With that set to n, the ISA bitmap never has
-Zicfilp or Zicfiss, so KVM guests cannot use them either.
-
-Guodong
+-- 
+cheers,
+jose a. p-a
