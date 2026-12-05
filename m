@@ -1,94 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458266;
-	b=L59XiOv2SpSLQmux/2bMb31+VhUe9btbfSFDlJBvImcgB5ms6gjSliR7d0GsQtOYx1kg
-	 178ODuKHtPavuQCVM2/M16DMxuXCJN4YNw8npJsai6WckmuJF6mE/Y8/3SG07HZa2MKSu
-	 PFIrxDPfRL78u4uBbauCzVyU7oXoEHpePGZAARRdy6GQDUzZh5C64fwk86rquSn6dAWF2
-	 /kIUvdzN1BbzGP+zerCMX9kehYu6C6LPikxR0BUT/iGYiocXv/oI3REv5zNR2VgtVD3zK
-	 fHVoycBcxw/qsPL9HWM5MFEVRTh5erHDQZFKiBoL4KPUzwNGN/SX02xziqUsi1Gcojw==
+	t=1796459731;
+	b=zkoU4hu+nWDCyFLLtxupMalg6+hOFLdDZc9UN9vpct/FymsQCByXY47573OtoIqlOd+W
+	 bHyAZTraDqBGWGqdwtNLYjoeqfMoQIwy+Hr8zbS8lyrZm/yEVhu+22iReJq/SRQt4ZWQh
+	 ADw4SPYa4WhHgDvy4ZOnEVoKiqICINnpUSTlmskjhVNVFuvhrxmHNLsx6kR9GIf0f1Lhv
+	 jia+mgYReVue91x2hISQascMbs5Ajvlrg+CwaPdgVLnCs0xxMQ85N0T2BiIdXgZtVPb6o
+	 NRlwTzFZblAvWIgb+cbthUx/tGkEOtr273yRGpt2iHwDenqrADYZpljLuQXtMe388Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q91z2uMpC2rU3AWdpa/8aLEdL0fjKKe9LGg7YgYGSfM=;
-	b=5FjCD9lwrDaZGqGOJ5YT+EKU1rf+1NMY+t0TeUFVVt/xwEXTma89xHCypUcgWD4RUi2S
-	 Kc99eHDzn2HIfDXCRn02ossTsYWIRdR24DKsZuIm7eX/fxUSfxVoMnPVa8nwRwAxWFVoq
-	 tRiKbDWB1L2S9P5BxA+ocN20xmo4TJ/EkKJ4HtjTsc9ZNTAQTOSt/PEQkgg9cugoJwwit
-	 7UXi76H4h+mFgQqGuqYe8baQuUjn2PRm1LjRHRzPN6T7KSK/pYXVSpB7Q9MCq6d8XniUq
-	 /f7p9V1ElKXsYgxUJp7B1luvoQgW+5G807mV1LN/jqNkfCcUk9cNzs+1Va3fzF1wygQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459731;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=AF+CQ1Gckb4TBjQ7iguNFXFizqaIXHFETwLiEg7KCCQ=;
+	b=J9bM+9mYt7m+4Q+755oyswsyeDSQfCfZOPD4AzVxjgoRJP1dejFwXqn9zEAbnYW/tYO0
+	 5lWqG0xLYvBiH6crUAr/+Irwc76rShWMFRn4AtNsuZTTS0GuistXxk9wseaaaOL5KHHmo
+	 KThkUJrUviny6erzOsexNnw7SjvodLw8oyEaKIaOKIXCBpEYJzL0HPot12Q3YUB1Zvlge
+	 K5c6+gBof+Wu53vDKmECTbt3jxJ5ctuMtmIknzPMtCotvKR6XghwcFqLESA8Cf6MT+8Tm
+	 Vzlj8Te9ECgynlubJSYkHKk10pxy/hFpvKBAukfJdm0qZyyKRrXT1/SVRMSUVfRlEzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CNQAzOkX;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eEzetQsj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4F606A322
-	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 08:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD4F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484B5606A338
+	for <linux-doc@vger.kernel.org>; Sat,  5 Dec 2026 08:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484B5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CNQAzOkX
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so833779b3a.3
-        for <linux-doc@vger.kernel.org>; Sat, 05 Dec 2026 00:11:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458266; x=1797063066; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q91z2uMpC2rU3AWdpa/8aLEdL0fjKKe9LGg7YgYGSfM=;
-        b=CNQAzOkXFTvbD0FSn7i/WLAVEDiFzFFWcf/qu7JgplYvfRe/IrMH0WdcrdP9ZpkuaP
-         18c8v1mlxyUm98J26W8JV7AuJvWJdZFngmDS5alsEhlscb9KEw5DHSlGoH/1eStaCBMU
-         WmijQBcHjNjO58hKLejPa39G1a2UzydAgeybNBcY0APNNEg7aSaSZpAH6gsyewimgfwy
-         xT1mo0oEqmtl2Sto7Gng7mRj6FNwznnfGj20ccrVLOswyXThYQD/HWXz/RSvmr/GP/cJ
-         c5CSHOD/WL1k9YLuTw2PDBZOl4/LQ0wmjV+BqRuFjZWFHdOqQOjbDm4QCb6rLecPeVO4
-         rb1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458266; x=1797063066;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q91z2uMpC2rU3AWdpa/8aLEdL0fjKKe9LGg7YgYGSfM=;
-        b=l64D7AdBLNVD8mQWfq0o5ZJeVMtwfnN1ECndmOfo6RHOui3tcx1nOwPlPeOCjo9AZ7
-         LSBOibr7+w0h6hBgkoGS9Icaijo9+KSa8u5bJO/F5Jl7xOe9WJVzIl6BWmcQtvJszj3b
-         S518dPXEFgd/LS/cHFmLYeJW5Urv3KH6AG1N+TrNZfTiFLj2pQLZ27Ruh/mYQFstAZmT
-         1i/IvA2o+1Ny1hd2SUUum+LeUlaqTA8WMTD+ym8/AuJWqE66jl5gnLnsLt9MUK/f7b6A
-         Kg9vZ/zTSTC1ciKhjMJtmS+wnGnUIgbShoEmG+KtoI3Qxq3vnV36swE/aWqIwytN99Ih
-         02fw==
-X-Forwarded-Encrypted: i=1; AL+hErHgS1+3+FsXKefPsD3EQwHy5Eg+VjvotrSh4izeFmaT7IjNs17c6R99TSMMnshoUcOYWyK2D06Qa88=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wBUI1xAOFTsW3qR6DYmgoDtnidqVmcJe/Enb3QmJaSM5xgzZI
-	+uJyC8fSgxCUZVJ0ZWaLvZq+DfhqEaj1WJt2ckmF/kAY3THyYWaJQkb34v5gdQ+m
-X-Gm-Gg: AZFdTZdX5LMipUzEBOqB0DQngOJvoH0Fk18X4pA4oI1ivW1rzJyyYY6ItfCBOI7x1Cf
-	hlFL0NE6lkREo8qBib5zHdk27ndqYha69j6ff4VTYp8+gvijz3mdLQ/aQkTgAyfBvhkgDEA69CH
-	+MRINe4Z6UzN0SC7dCCMqoUiu1UIlfgsi1F/HKJP+jVcxITyKBLGFeWICZr9gRFTBTRhicxamyo
-	8O1hbI9RJtZrzYXtuBRsY/aUMmsy6PKNaOgBytvhRU0+JSw/ViooGFi8YNZDzHLtjTru2Th7Pgs
-	1DbWdLfVH+johjDfEUaQhXsfKllby8kac3X3a0ZsiFWHLstyeVABbzxJydNTWoCy6MeVgP+0PUf
-	YKm6O3bm1YHT+RAaSPJqxkQ/RX6YMf9zBgbsmAqtLKblnj9y3goXCLZKHvA1eGXeoKRNzh334G7
-	+AKRropmAWfgQL5phFSBTggt2MnfVMp5uSZxO+uNCthbxlzteSY/eeBRYExOn3l68UCXU/CbGNx
-	cjS3E6aSLNzAK4l++EF0Nz2NYmOexCmK971fLj23xgikAbVuOWF7xVAOB1TrYW45Q2CMxeE7dAP
-	YI/Oy+vYVPYfm4wb+ssZMthVtAoulPMFnObv+EDkdBbTE9V2JmotJnjEMJNLl4y2Z+mZ0+n3ojO
-	q5Q8=
-X-Received: by 2002:a05:6a00:10d3:b0:892:a02d:b6c8 with SMTP id d2e1a72fcca58-8de2d4266f2mr3318306b3a.22.1796458265638;
-        Sat, 05 Dec 2026 00:11:05 -0800 (PST)
-Received: from EVO-X2.tailde7a2d.ts.net ([121.125.111.193])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfe398387dsm526494b3a.49.2026.12.05.00.11.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:11:05 -0800 (PST)
-From: Hojeong Park <parkhj062@gmail.com>
-To: jaegeuk@kernel.org,
-	chao@kernel.org
-Cc: corbet@lwn.net,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-doc@vger.kernel.org,
-	parkhj062@gmail.com
-Subject: [PATCH] f2fs: doc: fix broken Flash Card Survey link
-Date: Sat,  5 Dec 2026 17:10:11 +0900
-Message-ID: <20261205081011.64244-1-parkhj062@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eEzetQsj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796459730;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AF+CQ1Gckb4TBjQ7iguNFXFizqaIXHFETwLiEg7KCCQ=;
+	b=eEzetQsjoDMViQIPShssk7WrvXBIU5sp5YJoskwpDZrhF9iH3HR538eDV5vfpOzSH8FF3C
+	fcfj2AV9dUTVL4LvE/EcDmN7JT37Het4t0AW79rzdzzx/ncz+6de/8v+e9BRLem1U4DIQb
+	DkIGwV7XgpuwCJ0O9YD9xdwyGNo0YEE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-374-RHftOb2gOQugQ8bLNTVFoA-1; Sat,
+ 5 Dec 2026 08:35:25 +0000
+X-MC-Unique: RHftOb2gOQugQ8bLNTVFoA-1
+X-Mimecast-MFC-AGG-ID: RHftOb2gOQugQ8bLNTVFoA_1796459722
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C8C7618B626A;
+	Sat,  5 Dec 2026 08:35:21 +0000 (UTC)
+Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 44C133003EBC;
+	Sat,  5 Dec 2026 08:35:17 +0000 (UTC)
+Message-ID: <0493484f-4b32-457c-b57c-4f019586d968@redhat.com>
+Date: Sat, 5 Dec 2026 09:35:15 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -98,29 +71,101 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/3] dpll: zl3073x: always fetch device state on
+ start
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ min.li@microchip.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, linux-doc@vger.kernel.org
+References: <20261203180627.215256-3-ivecera@redhat.com>
+ <179641050045.3146.1515029809826961628@kernel.org>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+In-Reply-To: <179641050045.3146.1515029809826961628@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-The Flash Card Survey link returns HTTP 404. Replace it with an
-Internet Archive snapshot preserving the original survey content.
+On 12/4/26 19:55, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Regression: a devlink DRIVER_REINIT reload now throws away the
+>    cached NCO frequency offset (chan->df_offset) of any DPLL channel the…
+> - [Low] The commit message admits an existing defect ('The device CPU
+>    reset at the end of a flash update already allows the same.') and this…
+> 
+> --
+> 
+> dpll: zl3073x: always fetch device state on start
+> 
+> This commit removes the 'full' parameter from zl3073x_dev_start(). The
+> function now always fetches the device state and sets up the phase offset
+> measurement block. The devlink DRIVER_REINIT reload, which used to skip
+> both steps, now goes through them as well.
+> 
+>> The devlink FW_ACTIVATE reload, added later in this series, resets the
+>> device, which reloads the whole configuration from flash. If the
+>> restart after the reset fails, a following DRIVER_REINIT reload would
+>> register the DPLLs with cached state that predates the reset, and would
+>> not set up the phase offset measurement block again. The device CPU
+>> reset at the end of a flash update already allows the same.
+> 
+> [Severity: Low]
+> This describes an existing problem in the flash update path, and this patch
+> fixes it. Should the patch carry a Fixes: tag for that?
+> 
+> Before this patch, zl3073x_devlink_flash_finish() reset the device CPU
+> through zl3073x_flash_mode_leave() and then called
+> zl3073x_dev_start(zldev, true). If that start failed partway through
+> zl3073x_dev_state_fetch(), or returned early because the ready bit was not
+> yet set, a later DRIVER_REINIT reload called zl3073x_dev_start(zldev,
+> false). That path skipped both the state fetch and
+> zl3073x_dev_phase_meas_setup().
+> 
+> The patch is presented only as preparation for FW_ACTIVATE. Without a
+> Fixes: tag, it probably won't be picked up for stable trees.
+> 
+>> diff --git a/drivers/dpll/zl3073x/core.c b/drivers/dpll/zl3073x/core.c
+>> index 27a55d810d5b0..5495d2c67848a 100644
+>> --- a/drivers/dpll/zl3073x/core.c
+>> +++ b/drivers/dpll/zl3073x/core.c
+> 
+> [ ... ]
+> 
+>> @@ -895,19 +893,16 @@ int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full)
+>>   		return 0;
+>>   	}
+>>   
+>> -	if (full) {
+>> -		/* Fetch device state */
+>> -		rc = zl3073x_dev_state_fetch(zldev);
+>> -		if (rc)
+>> -			return rc;
+>> +	/* Fetch device state */
+>> +	rc = zl3073x_dev_state_fetch(zldev);
+>> +	if (rc)
+>> +		return rc;
+> 
+> [Severity: Medium]
+> Does this lose the cached NCO frequency offset on a DRIVER_REINIT reload?
 
-Signed-off-by: Hojeong Park <parkhj062@gmail.com>
+Good catch, DRIVER_REINIT does not reset the device, so the cached
+state including df_offset must stay. Will fix in v2.
+
+Thanks,
+Ivan
 ---
- Documentation/filesystems/f2fs.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Documentation/filesystems/f2fs.rst b/Documentation/filesystems/f2fs.rst
-index 55798421f2c4..72027197dd07 100644
---- a/Documentation/filesystems/f2fs.rst
-+++ b/Documentation/filesystems/f2fs.rst
-@@ -626,7 +626,7 @@ start block address of Main area with the zone size by reserving some segments
- in SSA area.
- 
- Reference the following survey for additional technical details.
--https://wiki.linaro.org/WorkingGroups/Kernel/Projects/FlashCardSurvey
-+https://web.archive.org/web/20171016194250/https://wiki.linaro.org/WorkingGroups/KernelArchived/Projects/FlashCardSurvey
- 
- File System Metadata Structure
- ------------------------------
--- 
-2.43.0
+pw-bot: cr
 
