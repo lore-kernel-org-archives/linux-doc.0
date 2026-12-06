@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560572;
-	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
-	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
-	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
-	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
-	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
+	t=1796560796;
+	b=w4v4TkYNDZejCqaE92qKT+QgJDZ6nhkSJXftXH6EBtxGUeu3V2zSu43LOP97BOcd+6zx
+	 CZOmblSOR6KR+NwY5S8dqNu4WSZuXEU8k8k94H9DSCbf54ZEdu6UZo/Y3PnEguPux0Kcn
+	 9k7LDDwD01cnyxYX3fHlC9i+fmhv1osOea9BdwpozEcQsgROWFeBiQsyY4MX00V7MNMuZ
+	 5hC0TTHN9Gxs7xmco2FvJ0ERz19JcD4tKYDscq/JQxLnC5RjrnKNkr+3cs9BAgqPqGAE4
+	 cVUlAVTnWsz9hj4SdzUOSCLN8kKf0kyCNXil8nI/uSPw64W6R7fN4D3s4eDDb/3ZDcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
-	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
-	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
-	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
-	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560796;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TkwpSs8Z40PBTxrpLIOiI/OvT99Y4S/jP5C5XYrd2ek=;
+	b=lC6nydtdE3Rkph534G9LD+aZY5bUDa6whaEbo0/GjVeIcqXYvw1BsBDvq4fWI7/HHO+l
+	 LwpUyxhsi6PwZyORNbCOAUAttPCL+I+u0OrSwWAXWKqOekneFud7T7t5aNR7qQILFs6nZ
+	 W7vO4uqYw98l1qlUt83OAQWziVxt0rhwgmEDsMr4KFhVzh84DzD3XbbTYHuIAKn7t2s40
+	 Yzi0kA6d+1DV6wl7ZkTk2MG7Z1eSTb0LJloMlXvCjZ8i3xuWvoG555MkQNnFk+gm/AMZm
+	 mTngLRpx27LtSmXdYtYP6aBq3N8mUDADJR8MT6dLbQ0MXw5aiPq3f2pkZb6YlBmE2dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=PKEnzzcx;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
-	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A119C606A334
+	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 12:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A119C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
-	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796560572;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
-	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
-	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
-Date: Sun, 6 Dec 2026 21:36:07 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <2026120645-lash-matchbox-0008@gregkh>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
- <20261205065417.GC31440@unreal>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=PKEnzzcx
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8ZSH3INTZhR1DhPYz+LnNev1Qwc8UuZ8BBybu8EqLuU=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796560793; v=1; x=1797165593;
+ b=PKEnzzcxj3hZ/1uLkl8APnw9WDQzKZ2cas4mAsdJe22j8bMwMcjuxQS71K2wnB3DyTF8ztCD
+ xN9PDb2ssafA6sGKWFtuBlAY8HojyUQwYiuMsIOaLuLK6cre6hDYCAjI3g1ZXCQoMlYJDgQZb66
+ 5odDNBPNmsVR0NS3LZkEk5FDqqeDibKhc/U1Kx1yNlMHLT/RGr7HtSEsE1KrFqlW/x4pe87cgWX
+ X0Ig+gHSGWSOzPnSgNXDmMCXKv+yeRFWcSCi+U8mAu/jJ8/kZ03HTMwIp4tw/Fepi73Qfte6J4H
+ 2PJ5Q8gr3OIeIFd4V9w6PHQCqXF6Lsvtp4ioiwYKNLrcA==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dee1de7802c30ab9;
+	Sun, 06 Dec 2026 12:39:53 +0000
+X-Mizu-Trace-ID: dee1de7802c30ab9
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 6 Dec 2026 20:39:45 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: bobbyshop-vui <hqm.langtiengnhat@gmail.com>
+Cc: linux-doc@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, Claude <noreply@anthropic.com>
+Subject: Re: [PATCH 00/10] Add Vietnamese translation of kernel documentation
+Message-ID: <axVXkUB9ZHSUZ9M6@wyuan.org>
+References: <20261206113354.3916-1-hqm.langtiengnhat@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -100,69 +65,82 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205065417.GC31440@unreal>
+In-Reply-To: <20261206113354.3916-1-hqm.langtiengnhat@gmail.com>
 
-On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
-> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > > Device trust policies need to precede driver setup, including manual
-> > > attachment, so userspace can authorize devices before they operate.
-> > > 
-> > > This series introduces device trust policy, authorization, and lifetime
-> > > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > > will follow in a separate series.
-> > > 
-> > > The table below tries to summarize the possible kernel command line
-> > > options and system behavior after that:
-> > 
-> > <snip>
-> > 
-> > As many/most of these patches (or at least the start of the series),
-> > deal with USB locking issues, let me go take those patches now, through
-> > the USB tree, so that you can build on top of them for later releases.
-> > That way we can get this work into 7.5-rc1 and then we can go and argue
-> > policy and naming and the like for the rest of the series, and you
-> > aren't having to juggle USB stuff around.
-> > 
-> > Sound good?  I can make you a named/tagged branch for this as well
-> > (which I probably should anyway...)
-> 
-> Sounds good. I'll need a named branch so I can rebase the series and resend it
-> before then. We are still at v7.4-rc5, with approximately four weeks until
-> v7.5-rc1. I'm sure we'll receive comments by then.
-> 
-> It would be great if you could take patches 1 through 20, excluding patch 19:
->       wifi: mac80211_hwsim: lock device for manual driver binding
->       Bluetooth: btusb: Fix MediaTek ISO claim locking
->       USB: Lock interfaces during manual driver binding
->       USB: serial: Register USB drivers with their owning module
->       USB: Reject claims of DT-disabled interfaces
->       USB: Reject usbfs connect requests for unregistered interfaces
->       USB: Release interface claims according to binding state
->       USB: Reject claims after interface registration failure
->       ALSA: usb-audio: Release interface claims when probe fails
->       USB: Pin modules for unregistered interface claims
->       USB: Add helpers to release unpublished interface claims
->       USB: Unwind interface claims after registration or binding failure
->       PNP: Attach card devices through the driver core
->       cdx: Propagate DMA configuration errors
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
->       Input: gameport - use the compatibility driver attachment API
->       Input: serio - use the compatibility driver attachment API
->       USB: Drain usbfs when a device is unregistered
-> 
-> Note that patch 19 is excluded from this list. I’ll need to send it separately
-> to trigger netdev CI, as PHY has many corner cases:
->       net: phy: Use the compatibility driver attachment API
-> 
-> If it helps, I can prepare a proper PR for you.
+On Sun, Dec 06, 2026 at 11:33:20AM +0000, bobbyshop-vui wrote:
 
-A proper emailed set of patches would be great, saves me from having to
-hack up just the ones to apply here, thanks!
+> From: Claude <noreply@anthropic.com>
 
-greg k-h
+Hmph..?
+
+This is *not* how we work.  Since you want to translate our docs, then
+you'd probably read our docs carefully first.
+
+Thanks.
+
+> This patch series adds a complete Vietnamese (vi_VN) translation of key kernel
+> documentation, including the development process, coding style guidelines, patch
+> submission procedures, and other essential resources for kernel developers.
+> 
+> The translation covers:
+> - Process documentation (code-of-conduct, coding-style, submitting-patches, etc.)
+> - Cross-references to Vietnamese documents where applicable
+> - Proper Sphinx integration for the documentation build system
+> - MAINTAINERS entry for the Vietnamese translation maintainer
+> 
+> This work makes kernel development documentation more accessible to
+> Vietnamese-speaking developers and community members.
+> 
+> Claude (10):
+>   docs/translations: add vi_VN skeleton
+>   docs/translations/vi_VN: translate first process/ documents
+>   docs/translations/vi_VN: translate submit-checklist,
+>     generated-content, coding-assistants
+>   docs/translations/vi_VN: fix submit-checklist title markup
+>   docs/translations/vi_VN: add maintainer and MAINTAINERS entry
+>   docs/translations/vi_VN: summarize howto, coding-style and
+>     submitting-patches
+>   docs/translations/vi_VN: translate key sections of coding-style
+>   docs/translations/vi_VN: translate submitting-patches in full
+>   docs/translations/vi_VN: fix Sphinx errors and list summaries in
+>     process index
+>   docs/translations/vi_VN: point cross-references to Vietnamese
+>     documents
+> 
+>  Documentation/sphinx/translations.py          |   1 +
+>  Documentation/translations/index.rst          |   1 +
+>  .../translations/vi_VN/disclaimer-vi_VN.rst   |   8 +
+>  Documentation/translations/vi_VN/index.rst    |  71 ++
+>  .../vi_VN/process/code-of-conduct.rst         |  86 ++
+>  .../vi_VN/process/coding-assistants.rst       |  78 ++
+>  .../vi_VN/process/coding-style.rst            | 479 ++++++++++
+>  .../translations/vi_VN/process/conclave.rst   |  39 +
+>  .../vi_VN/process/development-process.rst     |  19 +
+>  .../vi_VN/process/generated-content.rst       | 114 +++
+>  .../translations/vi_VN/process/howto.rst      | 158 ++++
+>  .../translations/vi_VN/process/index.rst      |  58 ++
+>  .../vi_VN/process/programming-language.rst    |  60 ++
+>  .../vi_VN/process/submit-checklist.rst        | 137 +++
+>  .../vi_VN/process/submitting-patches.rst      | 830 ++++++++++++++++++
+>  MAINTAINERS                                   |   6 +
+>  16 files changed, 2145 insertions(+)
+>  create mode 100644 Documentation/translations/vi_VN/disclaimer-vi_VN.rst
+>  create mode 100644 Documentation/translations/vi_VN/index.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/code-of-conduct.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/coding-assistants.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/coding-style.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/conclave.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/development-process.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/generated-content.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/howto.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/index.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/programming-language.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/submit-checklist.rst
+>  create mode 100644 Documentation/translations/vi_VN/process/submitting-patches.rst
+> 
+> -- 
+> 2.43.0
+> 
+> 
