@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559243;
-	b=tMTYAQyFjjYoIcVQ7d1bheyvDV9TMlrOqzNREZrWEY53mF7nY59sNIW6/K/mTg+Zml/+
-	 NCfFQgPEvYDJ70757cgXR2DVEf75CIizVBdU8d0NXP/x9nsvSWaR3KdeL7p49bR+Rdmis
-	 cELfQu80gKzTFmRxn77WtArWBVSuP3wrSaVkgDf24rSzS+6fwz6xlGRQLds6RexWueuma
-	 02wYSzOVdXgJmYyLcIhtmD8/MDZUpbuuDMs42/z6abehYqBq/5r8OVv2cNRJabTWaWyXA
-	 4h1MizjeDzH0je0hi2lBzQwyjOLjP8yGm5WUOifEW5zn2bmtT3/H06gGF5QkooZ3K7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559243;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gyoaLChBI5Zvh+oRsgmV9fMcN3ZGvGIEX+PV2DT2810=;
-	b=kfgP0DePzlHsLevOKfSkQBuHU38MA1QOrYzuzyT2eD8kiX/hjnl/kW8CKrzqwKBqbV3a
-	 r3TCexdPD2+kiJX5PE1kyW2y2gbcqdLXp/3QRNOIEcgGUOgUk7XikH2fFU6NkF2WEGMRk
-	 SSg30ZZozIs6MSe4NjMbJPtB+8uEfJ5P3aRso5jRghzI6AznHk+Vlm3yGVXPJ9keIULIf
-	 o+QZpplwVZPbAhYDrb5lkgQAV1wfpQZaPDS5K1nDv80hlvw8bkrB6flXwAtMgGGJsgO+9
-	 dvQ6EtW1oiFuFMAm4ZD3VI1THd0V4hKqlevhQXCyqcrO0pfuWWyZAB0OZJAowSrGFWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=x63IiSLa;
-	arc=none smtp.remote-ip=91.218.175.116
-Received: from mta0.migadu.com (out-116.mta0.migadu.com [91.218.175.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796559570;
+	b=mOpBsg+OibQCBJuTwpNM1M9k5kpqNX/FFztl19pRYs2bfds2jR+ZEm/LmyTdLm0H88yF
+	 C3/LuKMbTs9DMl0ZZQ+bas7kuzA2fmUwVZQNBkZQye3J2igVj9HhExKduMizYZmd3772J
+	 /+CqIlFTqnUbRXlN16NNPQk/JilMiZubWTjZ+kf5cv/BQ4ZXy7z23kVwUeumcTU3L8/a6
+	 qdFeO6SXCRHrGtRTQh8L0FykVWDJIL5EbrW8Q90MLQyFsqhXbQpGmV7KeRWpKMTHKh5T/
+	 Co7CObwfYBnDSgkAEuXj9h/GHSsCrfZA3rPtsGppn4zI5zSjk0wX4RdcjCQukQSo6fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
+	b=TZuFb8tcbxcqoWD9iMPWMJevh5kiVoBKYJceWI9xLervuKoOuKRwhrFcL9rgtky4/BXR
+	 dLYLOYUYQFO+C+mvORwGUDCxjvJXEv0umulq3B7hd9xZ9YbBrzuF9R35TcYrs9L6xxpg6
+	 80pp29mnYPzMaCLNMIvDTQfTjXxqC0O17YT/EO7L0IKAq77dJUBIjf7bX4jgU0oXWixPj
+	 0q9O3HeAbOQGgUvTSoE+WfZXoFe4MKTtNIgAT6kdzm0FyMCnBPSrSnrR8XylClGYddiA6
+	 Dmhle3CxJNPy5qlmoX34tkv4DKP3G7VT/1YbhCMNlbnPkJ6W+nCkBzVtOvGjag53OEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVvsu+V7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A77606A31F
-	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 12:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A77606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360B7606A330
+	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 12:19:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 360B7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=x63IiSLa
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KYrU8RONxIc0GpI6k3dKgrEPOrAyOaWdmStC3wWVZW0=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796559240; v=1; x=1797164040;
- b=x63IiSLamlN4rlGxnPapPXCS/gKdqf3sqt65dOriOqdEL1EPvnMFVBx8M6dbFL85h2NKMpAm
- Hd2L9+y8X/FX2VHkZeaJZJg5UlBSCfm3sPO6VclQJh4eof0nqz3rw22jlNIvi5fUkUgmzZiGDTK
- q7Ial6UaCK4h6DQ+cTUy572hdy4y50mJjv1gUzYDVxjpOjxNTKalev/yOeIAYldVeKKN6vXwMvF
- DX6XeNI3YgyDJ9sLYyehTZYBvBtbvz8X92rVkuZiTCPiaQTIsBTzBPCvfVroWQjCSwMFAfKkYie
- saMH5ncVUGgZ+bzfqiufMdEVDxzWUz7PQm5Q7UvI46ong==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f23de4a47b2ae8f2;
-	Sun, 06 Dec 2026 12:14:00 +0000
-X-Mizu-Trace-ID: f23de4a47b2ae8f2
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 20:13:53 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
- documents
-Message-ID: <axVRgaeALYy45goE@wyuan.org>
-References: <20261123110637.172045-1-chenyou910331@gmail.com>
- <axFX9FWlnpyuoXUd@wyuan.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UVvsu+V7
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso3440173a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 04:19:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796559568; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y8zEskoQhjZiiZ7+lNLQE6UK7BQyjolsGMzKwgKKkm7Xf/cPmX+YpAL/aFOeHKVGIz
+         q0y4qdlt4/rJShp4dzo2ELCN73DGwOVTSuQusOX2yaO7o+11ItHQPYZFvsrad4N8Jvf2
+         CFwiPoL2IR/9OmlH5pGaTocTDruRJ1FCCtQdAx6AvBd6LVzrGNXarE6x3c56Elcpc/ge
+         Np+6HISTFeLYEk704jsB86tacEo2tVypx1CmE2Kv1LXPdQcTXlNgzVK0OntrKVDGP5Yu
+         BJqLqobFWOaA18YcJ3Qg/nDII5LZfS2o7gaLadbahO1I2ddEgbF6yIVIe0aLrMSXC5H4
+         eAsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
+        fh=uea6m56UgNzpn12VVaJVTR2GOdKIOVbi79XDtjqpF20=;
+        b=Xx0v45R6USo/KYZ8ugjupfpNBZephCkhnWdswBPmbsamViAGBSvPrBY5EGLgYJROE2
+         B/cke+cpnDDkCy6xu4vSBpCMKKQ7IGHcHffAPKS/VO20vWy5vAYBRUv1nLzzhK7f59tt
+         sjDbjVAS+ZO8jfACfURlTNtfCi49p6un1CyM3XNEAdedwNXE25VLOHYzqhhjGI/og/F8
+         Y+EQP5GdZpStblSqo3DGJa/6a/jV/6mHFx0WEgj8rGl6OPLYJ3Q7y5M1KnOk/M8pD2Gw
+         +C5IQ0LXrP3suKGS9aGyCFUHD3kDYWEZ+b3Ld6F5I74Ji1K3Sqsd10KYqqbSwePc6p/f
+         kibw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796559568; x=1797164368; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
+        b=UVvsu+V7TENASsy+gY1aA0T4imbu/LUgWcsFneQzXGfg6zzA2S7YEpZ3zAFXmAe+33
+         COQ4wooeonXO9fyEq8L72LW9rAgl1BUXenfFaiNPxyKt0+l76fS7wha/PXh/bB868Sc/
+         z+y576R4VgIev2zlmcwX/LRm630G2Mvd2qRdPtAHV3Zwrv/3nAzwM4EzoEk97Fd4ARaa
+         hxR195XNERSLIpD3UZpkWYlLBgTaPAtgqA+TVCM6PskIfMwxyS3TkWn7h0GikLjKeJ+U
+         HFZzCrCTs4iR3zCu1GFVj51mfu0+IRBHRNeivDZrbqVYQNA2Nn0s6TCYKJVyrnRm9Coy
+         w8Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796559568; x=1797164368;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dCkwRh/8twJjUwO1T0DyomBW2E9uIV7MmPWhVv2CJwc=;
+        b=1GqLHhqyOFZhuKw/XAH4XXGnzWJV1idTHX1Dx43bdGFh8Hznfw0+qGZpN/MfH6hUgM
+         IEhGqAsBXdMjcSJxc7VVfTr6BGU37NgVAdmT8lA3Pd+mT3JzeG803Y/XcZswPZRXfLhQ
+         ThLHhzLgZcaaYLA15sGVTxMpsT8zH4oOfJ7HK6fT3LvQ15RZulhOIbOEpOd/MAaeKuG+
+         XuvRQ+FzIiq+86ZjVAZApLF7Nn49oQC40vKbWuadbC1GkvDFR9XtlLGoJwP27EfQntBR
+         6O48b33Ce/bk+WC0Sf4kCOdYOBMKUXnogCxFU7kiazWQqmvHHseCwsiQLp4Gx2GdYwNT
+         W7iQ==
+X-Forwarded-Encrypted: i=1; AL+hErF78lBe08wP9jIAJ8RX0m7djYTSsZW47k+8fk4jqYalvLtc/5F9l2tLd6KSS9wq4c1ffORCk85Cd48=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUMOpW3OeH7SZ+W2px518+WYzOgr7d2nCVmQLrbd+KQjrkFzEn
+	KUYzDrsiKtkEIcvrk7hIfDZKFymYWAGFrLZMNEYkO7TdoLxtbqCFgiM0u6kN+I40QfOyNDkKqN9
+	ViBFlopRICxJ2MsRUR7SflbMjo0NKbB8=
+X-Gm-Gg: AZFdTZcnPdALOWVVr2Gsu9z2sx3eITArys7fo+LCjDvF3sLB4kpG6AwnBq0uep+1h58
+	mB+z22txB4j7OZwmP7IkGJIMmu80gnayf9EZrPhKHlWR/vkevy9jbcooRZY3CDAufirJP35rczV
+	AWthSR87FFpi3KwiD7PlSeqI+wL0yuq2w+kefbwh59EOzsEMmpY5KZ8st/EIWiw/zCCWXq12zAf
+	aW2tYD/PtLeKS+gA1+2FJwZI/SHRkaIdNCEQmDklxKUotLTPvo7Bf616Z0Xr0K48q6gwAf79tVm
+	OLAUYSoEV6Fzh6zCkGXrx+Pm7YZqk04BRhIvECoy8cPeazcsfntGoPp9BV3facW+e/qF2oMdHpY
+	ajfG2VQ/5DGOVTUO5AMnuwj3yvoeg6MN5mlAeSaDGIZD5cY7S+qd+MvxHYHecDZ3Vy0q5wRI=
+X-Received: by 2002:a05:6402:1d52:b0:6bc:9242:fa82 with SMTP id
+ 4fb4d7f45d1cf-6bcc163db13mr3738075a12.34.1796559568332; Sun, 06 Dec 2026
+ 04:19:28 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,71 +104,100 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axFX9FWlnpyuoXUd@wyuan.org>
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-5-koray.fra@gmail.com>
+In-Reply-To: <20261205142411.164484-5-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 6 Dec 2026 13:19:17 +0100
+X-Gm-Features: Aa3M54qt4cDok51z--rXmiZUfWmxMeYRWty-a7l5nSyem--5QseD-PMRatuN0iI
+Message-ID: <CAOQ4uxj3aP3pc7hhBe7FeQvcAuhq0HpHqKjudLYfEQT553actA@mail.gmail.com>
+Subject: Re: [PATCH v5 04/12] fs: switch fileattr_set_prepare() to xflags and
+ refactor projid check
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 07:52:25PM +0800, Weijie Yuan wrote:
-> On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
-> > I previously promised Jon that if no contributors stepped forward
-> > within two months, the maintainers would have to produce some results
-> > ourselves.
-> > 
-> > This series adds zh_TW translations for 13 process/ documents that had
-> > no Traditional Chinese version, and moves each one from the TODOList
-> > into the toctree of process/index.rst.
-> > 
-> > It is independent of the "resync translations with the English
-> > originals" series sent alongside it, and applies on its own.
-> > 
-> > Terminology follows the decisions in that series; whole-file
-> > terminology unification and the glossary.rst update will follow
-> > separately.
-> > 
-> > The series is based on the docs-next branch of
-> > https://github.com/kernel-zh/linux-zh_TW.
-> > 
-> > Changes in v2:
-> >  - Drop the seven labels that nothing refers to (Dongliang)
-> >  - handling-regressions.rst: display the zh_TW path in the :ref:s that
-> >    point at zh_TW labels, so the text matches where the link goes
-> >    (Weijie)
-> >  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
-> >    instead of the English one
-> >  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
-> > 
-> > v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
-> > 
-> > Chen-Yu Yeh (13):
-> >   docs/zh_TW: process: add researcher-guidelines.rst translation
-> >   docs/zh_TW: process: add cve.rst translation
-> >   docs/zh_TW: process: add applying-patches.rst translation
-> >   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
-> >   docs/zh_TW: process: add changes.rst translation
-> >   docs/zh_TW: process: add handling-regressions.rst translation
-> >   docs/zh_TW: process: add deprecated.rst translation
-> >   docs/zh_TW: process: add kernel-docs.rst translation
-> >   docs/zh_TW: process: add maintainer-handbooks.rst translation
-> >   docs/zh_TW: process: add contribution-maturity-model.rst translation
-> >   docs/zh_TW: process: add conclave.rst translation
-> >   docs/zh_TW: process: add threat-model.rst translation
-> >   docs/zh_TW: process: add maintainers.rst translation
-> 
-> To avoid excessive noise, I just leave my Review-by for the whole
-> series here,
-> 
-> Reviewed-by: Weijie Yuan <wy@wyuan.org>
-> 
-> And a few comments (nitpicks) later in each patch.
-> 
-> By the way, I'm planning to combine this series with the previous one
-> [*] for Jon to bring into 7.4-final, so I will also manually add my
-> trailer.
+On Sat, Dec 5, 2026 at 3:24=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> In preparation for the addition of masks to the fileattr API, switch
+> fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
+> xflags and refactor project ID value check to be cleaner.
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  fs/file_attr.c | 30 ++++++++++++++++++++----------
+>  1 file changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 77e2f1bc22ad..c1a0272f1a83 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -74,6 +74,14 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
+ags)
+>  }
+>  EXPORT_SYMBOL(fileattr_fill_flags);
+>
+> +static u32 xflags_to_flags(u32 xflags)
+> +{
+> +       struct file_kattr tmp =3D {};
+> +
+> +       fileattr_fill_xflags(&tmp, xflags);
+> +       return tmp.flags;
+> +}
+> +
+>  /**
+>   * vfs_fileattr_get - retrieve miscellaneous file attributes
+>   * @dentry:    the object to retrieve from
+> @@ -201,17 +209,20 @@ static int fileattr_set_prepare(struct inode *inode=
+,
+>                               const struct file_kattr *old_ma,
+>                               struct file_kattr *fa)
+>  {
+> +       u32 changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_FSXAT=
+TR_MASK;
+>         int err;
+>
+>         /*
+>          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
+>          * the relevant capability.
+>          */
+> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_FL=
+) &&
+> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
+>             !capable(CAP_LINUX_IMMUTABLE))
+>                 return -EPERM;
+>
+> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags)=
+;
+> +       err =3D fscrypt_prepare_setflags(inode,
+> +                                      xflags_to_flags(old_ma->fsx_xflags=
+),
+> +                                      xflags_to_flags(fa->fsx_xflags));
 
-* 7.5 merge window.
+Why is this needed?
+fa->flags and old_ma->flags are kept in sync with fsx_xflags by the
+VFS in all paths,
+including the masks conversions,
+and fscrypt only cares about a newly set CASEFOLD flag.
+I think this hunk can be dropped and xflags_to_flags() can be introduced
+in the patch that first needs it.
 
-Sorry for the noise.
+With that changes you may add
 
-> Thanks.
-> 
-> [*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
+Reviewed-by: Amir Goldstein amir73il@gmail.com
+
+Thanks,
+Amir.
