@@ -1,71 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.160.252.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597733;
-	b=Z+XwbacIDg1eJh7hwF1OC/9/00nVxJJgSqii2l8+WIX3PVb/hwnDSIHw5fAEDv3Dj8nJ
-	 2spIsqErGBf44GWlaI/VZNrq2bAPvnShZIE5RaAOLsCzkVg0fGLpQasebbEBAFyl24xna
-	 1ofrPXG3Qya2VH9cMJfW6VKHzm4LwFZeUQimO7gldi/xVwKbx9IoEEVUPFbBgrXErzEY9
-	 EP6hk5CCyi36yOoD3ydxCD1/Qb+DVYcdRf54es/gyD7jg1MGBMbPxkzJykiXhQtmhq8vq
-	 hmHBThwxKFzV4OKnVzYkho0XwdyX5gciO3JC/dfSHGHThONku0TvV+i2AukB0Y/xtvw==
+	t=1796600390;
+	b=uvsis37HXEKOc7Ff28j9/OfMG+acp2q1LHymagwneueCWYauzs9ehved2AuFo8zpT1lW
+	 82GQN12tklI/UIbfjFNmi/tMX35999OX4NwyIz2KmZ5VYo1pXpkuO3RI1YMpNrS2Y4juf
+	 FrCSVgma7Hv05G6wIN6Q6Sdp7jI1SppI0m0IJNDFUDsFLmB8yOc15R3cQXhJ7kHBBwhdn
+	 eJzbfuuon3pkM2h8b4z3RA4Vmde4A3IXekwgMu6xKSWs19QCmz1YDTqmST7c8ShH2mLxx
+	 bYY2FSDFwaMMkuHZ8Oy8npvRUmkjaDiDFQU3CWkWrz1aB/TpluNoEKg2oJvYNe8GUDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597733;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Index:
-	 Thread-Topic:X-Spamd-Bar:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=1VwjAC0pxTkC9lfS3RWpKITHNCUuH5o+3l6Nyp8rc8c08iPz5YOL7bfEAQhW5Xaa41s0
-	 RRXOnMR+D8/j764jkNq7V6ZeUbjazxgPGWr32cgT/tb9luGhulYbm+gfFVidEp5v5CnEN
-	 mKlirNj1kUApqYXbCt6qsjmcV68jLIDx4u/S+beuyLIxV6kiThbIhh4ZVBRaLHPLu4gcm
-	 1CPWHSYPIZrNmf1R4KgdwQ27/llVuxe8Q5U/DuFuKSniDLArMfS9WvOGMuBeknyUYoCnU
-	 JyaecneAMi8od+NXyC7FGaXH3IDB10nAaSC3AvD6c1J5iOovpp7UdPFWZVS2oT5OfXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+	b=HUeLVm9S9+LSCrX/upb++QesHBcomCWh6ioeJ42firZFDAGUPpAmKqk7I2C92KXJDehF
+	 VNWHSDiwyw9dGF6yTODiFqIJemrS1YLDfLyTtXUCogpI5MdX+sIClbbYL0bpOrquWe6oJ
+	 DNO+riJdaKTYWwPBtBFIAV+mhFXPTmStV6h+RwKa9BjKzXoAIxi37nEh3R6zetBBgS+w+
+	 /7Dff4VF7KPtQChyfI/bTViqCTEGdsRdCl158aSuqI3Fs5a9koUDezn2AHh2K30lrBcU0
+	 tQxZUlrk8wfpj4VNg9jdzw67nVcrcLvY+i8FCTBwPbop/JhrtqaVie0uCxUFsGLa6/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ncf.ca;
-	spf=pass smtp.mailfrom=ncf.ca;
-	dkim=pass header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb;
-	arc=none smtp.remote-ip=104.160.252.19
-Received: from mx5.ncf.ca (mx5.ncf.ca [104.160.252.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=TZlkIaGd;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2894C606A332
-	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 22:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2894C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ncf.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncf.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07DA606A330
+	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 23:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C07DA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb
-Received: from mail.ncf.ca (mail.ncf.ca [104.160.252.45])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx5.ncf.ca (Postfix) with ESMTPS id 7434F10918
-	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ncf.ca; s=mail;
-	t=1796597726;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=cdboYGzbJpfHpKxmpI+gZsIaVcTHW/+DCf4LFr79aRAycp8g5bS6sGW+6M46gcpg4cpt4q
-	hjylAhuoa/RTAqsjMoIUgeMfko2KGgfKDXxZ04WrohrFKp1N5POJojzoK/6DZJ5zqcKgdw
-	WpoQtjCyBGkFqjr+cWd2s4j5XJSrz+I=
-Authentication-Results: mx5.ncf.ca;
-	dkim=none;
-	spf=pass (mx5.ncf.ca: domain of SebTardif@ncf.ca designates 104.160.252.45 as permitted sender) smtp.mailfrom=SebTardif@ncf.ca;
-	dmarc=pass (policy=none) header.from=ncf.ca
-Received: from mail.ncf.ca (localhost [127.0.0.1])
-	by mail.ncf.ca (Postfix) with ESMTP id 4AD89626A0;
-	Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-Date: Sun, 6 Dec 2026 17:55:26 -0500 (EST)
-From: Sebastien Tardif <SebTardif@ncf.ca>
-To: linux-security-module@vger.kernel.org
-Cc: mic@digikod.net, gnoack@google.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
-	kees@kernel.org, gustavoars@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Message-ID: <509976246.97242029.1796597726247.JavaMail.zimbra@ncf.ca>
-Subject: [PATCH 0/2] landlock: exclude one child name from a directory allow
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=TZlkIaGd
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so28851255e9.3
+        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 15:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796600388; x=1797205188; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=TZlkIaGd4UdKXe3eHr+R/AOgwgiOfLFxX+bEE6urIx5gH+u+Fn+Ejksd7j3I35vslu
+         WqT0HKnJM9smkj6oSFrXUBAtX1U0GjRDCPXCvqLSygiE8N9rUfwiiDH8WfOBKqJv9pYS
+         0II3u6pS+cdeEgTD4ErKbT/uy3CCn3XUg6OC+lYc0NxnsiGwX7DkRooyt6OFScmZet+Q
+         IdMrmNY5Zu0IuRvZwavsUHOmYXGjZVLTMRSF251KikTyiDbJ9M7yjoYoNlfpkAiKa3X+
+         3KaRWSKniwkbnMDdS+iz9ThXEgOi53OVVWUYn36TZh9l3ajvS0hVxo/rIJIPcrC6/BWS
+         B5BQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796600388; x=1797205188;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=u2/YHB5qRSc+02UzEDjuSZYJTm9y/5fZEbKzdp/MekDulnAgV8OaQVaEtghYRACLRz
+         a23B4DcspKPUBE3Jd4h5MFk1+6b/p4ywZZvNLRQYsZ8FyFEbHiP++BaBkcxyJaRM2kzu
+         pDTHjFG/TMRIuJ5aMXBz8ZVruiipPQ12MvshFknPL4Fpsw9w4EzgCCGlFeD2tQ/QBKBI
+         Gw10NU/TLkn08oIs+XN9mWlrAmd0uAt/nfY6nC6yitAcGyj4qzF5eqAOp6l4KlOGV63M
+         BgApf2ImZTgStVQOrSLQdc8X38newN1bSHyrr2T8Aixx2YE41AUV+gZmwTYcqF02b3cc
+         hFMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiujSW4v4PStIF4hfTgnZmcjsO+jM3uVM52VObeCSo3GeNMiju4Kt2clzZT3Gpfv21STWmIKB0C9w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bD0KxIR7tEszxfGVUoPKh20EShEdWytwGhKrKJ6bVw5zvVWdt
+	TqLv01pNrnK+GunH2qJ/UT4jK22vflUHUNDrUikJii9dgQn0tYsCGmR2pRSpWd1vSuY=
+X-Gm-Gg: AZFdTZed+oQ0o3O6YGWK0JtFfzmlhrAcNT5VGqQmqBrKAxMarXCUxdYq7WJRM7TTy3l
+	qLbn0RuBkga0DCqOTxrK4kmSIZ+k5BINUBWPTdlB1ZDUOZ5pXE+WFBmCp5icRsUiR34CYJhjyHV
+	lz9X7PhY+t/a22mO3ASO0nXjK0LKvaAP8QhnoH00JpacmJcMNMZB53Kz2iuZaxeonOVICcYY4lV
+	d6s8ilDIh/D+g0XfY4nkJ8M3xZpv9QXIt+L9fTpDepJiwm5AnK7cG3NJWw26HiN9cXUaN9hRJVD
+	quCLZYDBgXTRH2sK2HMVOCyJQLAkJZAG/kWK/tyGHdFBweNaPeS34GCF+QxY3gjzkOByF3jbgZk
+	djIQisbEUjSb5mXKryrgRFF4P7KtOPU+Jthn7SchT+uKTTiJzz3/gc8cv5KPdkn5Ovi6hrKQtfp
+	QOa3WwAZGdTB64iqVgHksuhIggiP3qWgDuMqsVbWDgEp/AfmJDzME3Z/kIUmuF6IMfMYcBch5jF
+	De3za/q2JRdX3A+V5aHRHX4EQWuGY5Vx7V9Fa90PJ8xYmOGqS2j8PdX3O67v8A/xdW4ZtWe0UMa
+	BjjOLEJ/ZdzQyBz4vuTQnEHHDXokD7XFtLh1BFNCu3gZUOLiLwnIqaTu5PYXH9B+lcv/pryeYAI
+	=
+X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr178674805e9.7.1796600387824;
+        Sun, 06 Dec 2026 15:39:47 -0800 (PST)
+Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm20390804f8f.56.2026.12.06.15.39.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:39:46 -0800 (PST)
+From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+	Chuck Lever <cel@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	nvdimm@lists.linux.dev,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: [PATCH v5 00/21] drbd: DRBD 9 rework
+Date: Mon,  7 Dec 2026 00:39:20 +0100
+Message-ID: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,120 +118,183 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Zimbra 8.8.15_GA_4652 (ZimbraWebClient - GC158 (Mac)/8.8.15_GA_4652)
-Thread-Index: l2A2bqf8gW1tigJIdiqtbi9dSjbwNw==
-Thread-Topic: landlock: exclude one child name from a directory allow
-X-Spamd-Bar: /
-X-Spamd-Result: default: False [-0.80 / 20.00];
-	DMARC_POLICY_ALLOW(-0.50)[ncf.ca,none];
-	R_SPF_ALLOW(-0.20)[+ip4:104.160.252.0/24];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_ONE(0.00)[1];
-	SUSPICIOUS_AUTH_ORIGIN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[104.160.252.45:from];
-	ASN(0.00)[asn:397168, ipnet:104.160.252.0/24, country:CA];
-	ARC_NA(0.00)[];
-	R_DKIM_NA(0.00)[];
-	NEURAL_HAM(-0.00)[-0.996];
-	DKIM_SIGNED(0.00)[ncf.ca:s=mail];
-	DCC_FAIL(0.00)[failed to scan and retransmits exceed];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	HAS_XOIP(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[checkpatch.pl:url,mail.ncf.ca:rdns,mail.ncf.ca:helo,ncf.ca:mid,ncf.ca:email,digikod.net:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: mx5
-X-Rspamd-Queue-Id: 7434F10918
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-A directory path-beneath allow covers every descendant.  Issue 71
-asks for a way to keep that allow and exclude one child name,
-including a name created after landlock_restrict_self().
+As discussed in [0], this is the DRBD 9 rework series, for
+for-7.x/drbd and linux-next, and later the block tree.
 
-An inode exception cannot name a file that does not exist yet.
-Issue 60, a non-inheriting rule on the parent, would drop every
-other child and would not cover a later create.  The exclusion is
-the parent directory file descriptor plus the child name, the shape
-discussed on issue 69, used here to deny rather than to grant.
+The in-tree driver is DRBD 8.4. Development has continued out of tree
+as DRBD 9 [1] for more than ten years, and the two have diverged a long
+way. This series brings the in-tree driver up to DRBD 9: multi-peer
+replication, a transport abstraction with a TCP transport, the new
+state machine and meta-data format, and an optional DRBD 8.4
+compatibility layer. The patches are grouped by topic. Some of them are
+large, because they replace most of a file.
 
-LANDLOCK_RULE_FS_EXCLUDE_NAME removes selected access rights for
-that one component and for everything beneath it.  A sibling stays
-allowed.  rename() and link() return EACCES when the source path is
-excluded or the new name is excluded, so the sandboxed process
-cannot reveal the object by moving it.
+Existing userspace keeps working. The "drbd" generic netlink family is
+still served at version 1, with its serialization and UAPI header
+unchanged, so every released drbd-utils works with this driver. DRBD 9
+utilities use a new family, "drbd2", specified in YNL under
+Documentation/netlink/specs/. Both families map onto the same core:
+version-1 clients see single-peer semantics, and drbd2 exposes the
+multi-peer model.
 
-Creation and removal rights are stored on the parent directory.  The
-second patch starts those checks at the named child, so an excluded
-name cannot be created or removed when those rights are part of the
-exclusion.  A path-beneath allow on a file beneath the excluded name
-does not restore the removed rights: the walk keeps going until that
-ancestor name has been recorded.
+Most of this code has shipped in DRBD 9 releases for years, so
+automated reviews such as sashiko also report findings in it. We fix
+those out of tree first, where each fix can get a proper review instead
+of being rushed into the next revision, and they reach this series with
+a later sync. Findings in code that is new with this series are fixed
+here directly.
 
-A prefix such as auth* does not fall out of this attribute.  It
-stays in issue 71.  This series does not close issues 28, 60, or 69.
+The RDMA and load-balancing TCP transports will follow as separate
+series.
 
-This is ABI 13.  mic/next already uses ABI 12 for namespace and
-capability rules.
+The series is based on for-7.5/block.
 
-Base: 5288b149f412 ("selftests/landlock: Size the audit domain ID
-buffer for 16 hex digits"), branch next of
-https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git
+Thanks,
+Christoph
 
-An LLM assistant drafted the series from issue 71 and those
-discussions.  Assisted-by: LLM is the tag required by
-Documentation/process/coding-assistants.rst.  Both commits carry
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>.
+[0] https://lore.kernel.org/linux-next/899e0337-9642-4ca6-9050-aeab14fa22ef@kernel.dk/
+[1] https://github.com/LINBIT/drbd
+[2] https://lore.kernel.org/linux-block/20261111083505.3998706-1-christoph.boehmwalder@linbit.com/
+[3] https://lore.kernel.org/linux-block/20261126145257.592085-1-christoph.boehmwalder@linbit.com/
 
-Tests:
-- scripts/checkpatch.pl --strict on each commit diff, before the
-  message trailers: clean (0 errors, 0 warnings, 0 checks).
-- scripts/checkpatch.pl --strict on the formatted patches: no missing
-  Signed-off-by.  Each patch still warns that Assisted-by is a
-  non-standard signature and errors on the unrecognized address
-  "LLM".  checkpatch.pl in this tree has no Assisted-by pattern.
-- arm64 defconfig in a Debian bookworm container, after the second
-  patch: make security/landlock/ rebuilt with no compiler warnings
-  from those files.  fs_test compiled and linked.  The kselftest
-  binary was not executed.
-- The BLK* and fcntl macro redefinition warnings in fs_test.c come
-  from that file's existing includes.
+v4: https://lore.kernel.org/linux-block/20261125153511.3060599-1-christoph.boehmwalder@linbit.com/
+v3: https://lore.kernel.org/linux-block/20261110162646.3028472-1-christoph.boehmwalder@linbit.com/
+v2: https://lore.kernel.org/linux-block/20261006154607.3936501-1-christoph.boehmwalder@linbit.com/
 
-Not run:
-- The kselftests were not executed.  This host is macOS and has no
-  QEMU.  The container kernel is not this tree.
+Changes since v4:
+- Fixed the warnings the kernel test robot reported for v4, and the
+  problems the sashiko review found in code that is new with this
+  series; sparse and smatch now report nothing for drivers/block/drbd/
+- Rebased onto the current for-7.5/block. It now has four in-tree DRBD
+  fixes [3], which this series replaces: DRBD 9 does not have the bugs
+  they fix
+- Synced with the current out-of-tree state
 
-Not sent.  scripts/get_maintainer.pl listed:
-  Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-  G=C3=BCnther Noack <gnoack@google.com>
-  linux-security-module@vger.kernel.org
-  plus linux-doc, linux-kselftest, and linux-hardening because the
-  diff touches Documentation and the kselftest.
+Changes since v3:
+- Fixed the problems that the kernel test robot and the sashiko review
+  found in v3 in code that is new with this series, mostly in the
+  version-1 netlink compatibility layer and the drbd2 family: among
+  others, string attributes longer than their buffer, the 8.4 peer slot
+  and history UUIDs in 8.4 meta-data, the peer commands before the
+  first connect, the resource-name filter of the drbd2 resource dump,
+  and the notification error paths
+- Fixed the link failures with NET_HANDSHAKE=n and with BLK_DEV_DRBD=y
+  and DEV_DAX_PMEM=m: TLS for the TCP transport is now its own option,
+  BLK_DEV_DRBD_TCP_TLS, which a new patch allows to enable
+  NET_HANDSHAKE; the DAX meta-data code now depends on FS_DAX instead
+  of the device-dax driver
+- The link failure with CRYPTO=n is in the current in-tree DRBD as
+  well; it is fixed by a separate patch [2]. This series applies with
+  and without it
+- Dropped drbd_transport_template.c, which did not compile and was not
+  built
+- Removed the userspace branches of the #ifdef __KERNEL__ blocks in
+  the protocol and meta-data headers
+- Fixed kernel-doc warnings
+- Synced with the current out-of-tree state
 
-Link: https://github.com/landlock-lsm/linux/issues/71
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>
----
-Sebastien Tardif (2):
-  landlock: exclude one child name from a directory allow
-  landlock: apply name exclusions to create, remove, and lower allows
+Changes since v2:
+- Rebased onto for-7.5/block; v2 no longer applied
+- Kept the in-tree DRBD changes that went into v7.4: the explicit
+  linux/umh.h include and the conversion to sk_set_nospace()
+- Synced with the current out-of-tree state
 
- Documentation/userspace-api/landlock.rst     |  34 +-
- include/uapi/linux/landlock.h                |  65 ++++
- security/landlock/domain.c                   |   7 +-
- security/landlock/fs.c                       | 280 ++++++++++++++-
- security/landlock/fs.h                       |   5 +
- security/landlock/ruleset.c                  | 212 +++++++++++
- security/landlock/ruleset.h                  |  57 ++-
- security/landlock/syscalls.c                 |  86 ++++-
- tools/testing/selftests/landlock/base_test.c |   2 +-
- tools/testing/selftests/landlock/fs_test.c   | 357 +++++++++++++++++++
- 10 files changed, 1085 insertions(+), 20 deletions(-)
 
---=20
-2.56.1
+Christoph Böhmwalder (21):
+  drbd: mark as BROKEN during DRBD 9 rework
+  drbd: extend wire protocol definitions for DRBD 9
+  drbd: introduce DRBD 9 on-disk metadata format
+  drbd: add transport layer abstraction
+  drbd: add TCP transport implementation
+  net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+  drbd: add DAX/PMEM support for metadata access
+  drbd: add optional compatibility layer for DRBD 8.4
+  drbd: add application/resync IO synchronization documentation
+  drbd: rework sender for DRBD 9 multi-peer
+  drbd: replace per-device state model with multi-peer data structures
+  drbd: rewrite state machine for DRBD 9 multi-peer clusters
+  drbd: rework activity log and bitmap for multi-peer replication
+  drbd: rework request processing for DRBD 9 multi-peer IO
+  drbd: rework module core for DRBD 9 transport and multi-peer
+  drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+  drbd: rework the netlink core for DRBD 9
+  drbd: serve the "drbd" genl family at version 1 for existing userspace
+  drbd: add the "drbd2" genl family
+  drbd: update monitoring interfaces for multi-peer topology
+  drbd: remove BROKEN for DRBD
+
+ .../application-resync-synchronization.rst    |   208 +
+ .../admin-guide/blockdev/drbd/index.rst       |     1 +
+ Documentation/netlink/specs/drbd2.yaml        |  2605 +++
+ drivers/block/drbd/Kconfig                    |    63 +
+ drivers/block/drbd/Makefile                   |     9 +-
+ drivers/block/drbd/drbd2_nl_gen.c             |   811 +
+ drivers/block/drbd/drbd2_nl_gen.h             |   113 +
+ drivers/block/drbd/drbd_actlog.c              |  1515 +-
+ drivers/block/drbd/drbd_bitmap.c              |  2144 +-
+ drivers/block/drbd/drbd_config.h              |    46 +-
+ drivers/block/drbd/drbd_dax_pmem.c            |   175 +
+ drivers/block/drbd/drbd_dax_pmem.h            |    43 +
+ drivers/block/drbd/drbd_debugfs.c             |  1767 +-
+ drivers/block/drbd/drbd_debugfs.h             |     2 +
+ drivers/block/drbd/drbd_int.h                 |  4111 +++-
+ drivers/block/drbd/drbd_interval.c            |    39 +-
+ drivers/block/drbd/drbd_interval.h            |   130 +-
+ drivers/block/drbd/drbd_legacy_84.c           |   653 +
+ drivers/block/drbd/drbd_legacy_84.h           |   129 +
+ drivers/block/drbd/drbd_main.c                |  7198 +++++--
+ drivers/block/drbd/drbd_meta_data.h           |   163 +
+ drivers/block/drbd/drbd_nl.c                  | 10435 ++++++---
+ drivers/block/drbd/drbd_nl.h                  |   416 +
+ drivers/block/drbd/drbd_nl_84.c               |  4066 ++++
+ drivers/block/drbd/drbd_nl_defaults.c         |   168 +
+ drivers/block/drbd/drbd_nl_drbd2.c            |  2675 +++
+ drivers/block/drbd/drbd_nl_types.h            |   402 +
+ drivers/block/drbd/drbd_polymorph_printk.h    |    42 +-
+ drivers/block/drbd/drbd_proc.c                |   327 +-
+ drivers/block/drbd/drbd_protocol.h            |   621 +-
+ drivers/block/drbd/drbd_receiver.c            | 17987 ++++++++++++----
+ drivers/block/drbd/drbd_req.c                 |  3248 ++-
+ drivers/block/drbd/drbd_req.h                 |   343 +-
+ drivers/block/drbd/drbd_sender.c              |  4663 ++--
+ drivers/block/drbd/drbd_state.c               |  9262 ++++++--
+ drivers/block/drbd/drbd_state.h               |   338 +-
+ drivers/block/drbd/drbd_state_change.h        |    80 +-
+ drivers/block/drbd/drbd_strings.c             |   103 +-
+ drivers/block/drbd/drbd_strings.h             |     4 +-
+ drivers/block/drbd/drbd_transport.c           |   550 +
+ drivers/block/drbd/drbd_transport.h           |   526 +
+ drivers/block/drbd/drbd_transport_tcp.c       |  1828 ++
+ drivers/block/drbd/drbd_vli.h                 |     6 +-
+ include/uapi/linux/drbd.h                     |   305 +-
+ include/uapi/linux/drbd2.h                    |  1039 +
+ include/uapi/linux/drbd_limits.h              |   138 +-
+ net/Kconfig                                   |     2 +-
+ 47 files changed, 64273 insertions(+), 17226 deletions(-)
+ create mode 100644 Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
+ create mode 100644 Documentation/netlink/specs/drbd2.yaml
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.c
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.h
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.c
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.h
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.c
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.h
+ create mode 100644 drivers/block/drbd/drbd_meta_data.h
+ create mode 100644 drivers/block/drbd/drbd_nl.h
+ create mode 100644 drivers/block/drbd/drbd_nl_84.c
+ create mode 100644 drivers/block/drbd/drbd_nl_defaults.c
+ create mode 100644 drivers/block/drbd/drbd_nl_drbd2.c
+ create mode 100644 drivers/block/drbd/drbd_nl_types.h
+ create mode 100644 drivers/block/drbd/drbd_transport.c
+ create mode 100644 drivers/block/drbd/drbd_transport.h
+ create mode 100644 drivers/block/drbd/drbd_transport_tcp.c
+ create mode 100644 include/uapi/linux/drbd2.h
+
+
+base-commit: 6a810e54342ffe3efe6c6d55c584a4c6244a087c
+-- 
+2.56.0
+
