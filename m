@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796563666;
-	b=IMwp31wBQ6NEzfi6HDyKhWkCDMxB05QxR59V4yGBOJ/LagtptS1w9cuPQd+V7C/MAVBj
-	 d8lWODhEF2yArXuN7936qXg25T3EaY2vCc8SMxoAsaIgMQaIXxBHEeZjyJVQnGaAUu9dW
-	 n0aXBO+tpH4rlbxR82Lc1jvJUMXYGuvrqOnliOTelXD9xZebXrtlMYKgRGvLtJG9uNpRn
-	 ngDBsdPi+Eg/9im1viafTbDkp8fLFVw8qZCS+/36jNZd3rVgKZox/0wfEwnYJaXTgktRk
-	 uMr2Mb0pQ4Y3OuWkBXw2+xHgvKomOwUOJV9e789C5U3FH0tchp50zHayTzGO8mqCt1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796563666;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796564434;
+	b=JuIJluaehor07+bdwK1uiCzqfrQjSttzHWGfmlpiG+hrBORxpuwQ7o26t+l7Zh9yIUuk
+	 lx1joAobHsOosGYV3twpfPQ407bG2snuuYDe1KvhmVFiNHzgYLQiWipKuLTN1M3pJYh29
+	 FgQyCwvEdx9doUxouuf1iFJsYFRLs/awu7ErfMf7bcG1jOI4z2T+rrUydESR95YOprqLu
+	 8QD2vso9D7voctXaFCfJToCjJHgkQFQbWr1KIqXJ/E7IPe3QXiKmsZP0mfi/PoBBd+oQ7
+	 8yrC8W5d/rqJOcZxUOfHtdlpVCffJmCzAYhv84SEar25kB8CuptF/OOn+PNQKOtWHIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796564434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EgXbBUu6AjO+iuWVPmIKwt3r9HAORn8r3YhX37UU+oM=;
-	b=z7+jJNhcdC4llK2911ofhL7ddYcm/v31Pz9RV1ND13K7qBBgkASf9oVCqb8l9Xza5m41
-	 ESWrAPHO7SRGM668MmWZUn5UUPqa6WNEcY7M7EyX177ZNzTt4NSD1yT0gX1CXpAQgLw1L
-	 s/2UCodDbg3ExkBLZuv1B1MhTK1Z0uxQypkda3n2ukJ79D7hwQ2Apkqy2cK+z4YnZ2Afo
-	 rEQFNEJqEAF2ouy98IPjw1NxJE4Gri3mms07+gV37PPNCY7yIOTpA3XQemcTrfIkooIku
-	 awjbRMmPN2DpFVkq829pRw06Acso2mMvcTxYoNVa6hFDnGl/RTeE6K6Gargy6vy3cPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jqIiFYN06of2UV6bOc9XHu7fW8HostUmcsHyEcghIYs=;
+	b=oO6iDlTuodwyjDkJDsTXahzM3Wqjnjz/WDXO3zO1dITRMc4xqGVVOWnivzRT0x+GoSUk
+	 TEboR/ko7CkGmOnLIEbLOZgbUXUUzGt8GE32XewOrkgar3/IR0B3TKTeLZye3oIKte+GF
+	 3FuOqnAYeCqvm+K9xANzGkXvr4oL/xm/ycC0W2WepccH/3Z5J9RB/XHIpGZvXTSonRJo0
+	 4E864a7oKyDC1usjK4OguM+aw+DD0xNcIo0LHbYPBU1VNIUd6S0cImMJ8Kl5U+oMc+AHk
+	 X93Y70Rd5JVNLgCj9VOlFFHdYoVIQxrTmemFGmnrB2SwH3O1+QT0lOb9hlRnBh6uELw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO6YLXfs;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5UfAbjH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F293606A333
-	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 13:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F293606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3127606A31F
+	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 13:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3127606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO6YLXfs
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0481b35c9so16572265ad.0
-        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 05:27:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5UfAbjH
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2391526a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 05:40:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796564432; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MxpN1n0UDuhDe4Ye0a9EaP65cb+6heaHRVCZw0gsdNCfCb64yNAaknoAjZKrHeIXDO
+         124xGsu8gqjFmLHRI2tow7ngysWA7zat5DYONCbX2cHM19THcZy2JUOYKNorgvGX0bDW
+         4I3SqpADwNd4SKGuld+MeDc131j6r0k/l7lWAYuaLjticjjE40MNrk6eUl6IAVbecOD4
+         7tqUlTHfTh17s76w1MGU928Qz9/PFWGmIDMZXgbGvYeNb61gz5qQbJeZNDkfUeQXL3jC
+         fJm36vTSA9+RAuQhALCJQZHWht4yxLR2iYjlgXOI4ggQNdaLMIzCg54JXi3h5Mvemi4a
+         xRYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jqIiFYN06of2UV6bOc9XHu7fW8HostUmcsHyEcghIYs=;
+        fh=TdPROdj3zTi+/9012pUolm8Pas12epAgQ5vShVV8lHM=;
+        b=lEplAiQfJVNyJ585Kh1KUfwOTlBv5/yvpoejFOlX9IIbCO1O6pWKd0w7iVRkSdf99z
+         N0GaXAutj2dejPTZ/JHjMC1j0OP01AoLcqX/ke7+qAnGdDx4FOxeRUzQq8ny+wvP6FRM
+         G0dgMTcnfPvUft3ZWAra8vrApe9XsHqpgIR4BZijWOEeoJOJjeGgwnj7fm+NDZpIwVpw
+         Vh7BmmojcaxY3P5FEpeUOIdRIsc973TjAF7XI1/co4N3sTbiFQcWuoDzjaiELU/lmx6m
+         wmVCgLvH0JWb3cbLVid/mGv8g9OWLZr+qXrJaej4C8ApVvVjHyq5s1Hu5a408fldrenF
+         1WtQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796563665; x=1797168465; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796564432; x=1797169232; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EgXbBUu6AjO+iuWVPmIKwt3r9HAORn8r3YhX37UU+oM=;
-        b=UO6YLXfsUF8vR7cacbBHTrUKYVuFMjR1Yb30o47Iy+SpgRYQWXoREeuMgUCO9scRoL
-         J4jK6yVU3rhfnZIF9RXBuaJrwJmYVcRqU1lk4xtAhehOmrUjpdmBV/MF9C2xjSCq9dPd
-         yrkO6N03S0IWQiBpAquTOkD9k+gat1Gxo4LODTCDTJo1yCqtTxZUvDlJ6a9vdVy9oTAz
-         ug/lXkCEXdFbl1z+uwULtizCMA2jED+a/daoVzGarKppHnivtXUG5wWYPcyegnPBp+k1
-         hH2+dhEJgcQ0IGtRwqUVIUjBzGgC/qD07dcJeR410+jK2epMw54zgo2NLG0CLERNTZL9
-         LN2g==
+        bh=jqIiFYN06of2UV6bOc9XHu7fW8HostUmcsHyEcghIYs=;
+        b=r5UfAbjHMYGsJK5a6+PpaAraZIkwBZ88kaBw0bnk78DLH5qNjFWKsLyX2l/HVtjrC3
+         w9MmZXp2x/g3eZIHKbz2jtZlcCj7On/Ypx9X+V+d+zJK7QXVfVpOtgwib0CCQTm/aVBS
+         axEGsNqlyZlNdsxEfjTH4xBwMRl0ehkriy8mJFWCknSurRWFWxSSSACWU87xpMR7LEGw
+         dHAgEdPq+KYXVDrkkFX6NQpcK/PVJV03uTAjnmvgSPNpT3ACuRCkQxJ6U8rt13FgzuZu
+         JHEq1NIN3jROdkXNxj6UVgMZn8iTsJjSJ342hP621YH9elXiwu8sPBUjCsqfSaB8BiVt
+         pOhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796563665; x=1797168465;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796564432; x=1797169232;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EgXbBUu6AjO+iuWVPmIKwt3r9HAORn8r3YhX37UU+oM=;
-        b=2ZX8aBybjjHAYnG3zMO78TtibzD8sdKdY9xMVn73Vbzv+3Qs/qa5nD5gGMVIftJf08
-         ZFDl7UlltMoC3hQbi+AA+aOI6MwzNy7FdqJWweboxFEgSe9yRsHgjZxW7ZN/Wdc/odFP
-         UOAGjvOWsyyDoZksF/wGwW+b6Dd8kRXZcf+wX0ErZiwn3D7PPtmEGJTISmVCrr3Uy/zB
-         k5OqppusPAyvWZvDoMF+f1MHrlkVHDIbJvrey45RtWbUMhn2F5bzBpv3s8U9puu2UjAx
-         baJ8ccE40GaKqq0cacl5c5PiDmgZA2MuFqWHeE8UiBOPuY7ZTVaUtVN3vzN/vyQFu4xx
-         ZXNA==
-X-Forwarded-Encrypted: i=1; AL+hErG8Ja8tHNcwgsw8wyTPEmchT8Zvdzp70h0tAg5TUGD95o2hwwilfNU1TcDB9MTm5VxrelaIIiEE3i0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpFkT+CgOFepdkQ6q6C05VMmPty9M0/MenvK1hM0LQ7UTRbS9v
-	vpn5PgOzX53hApCwpBUpp7VbKSollJQXoX6eCofzANmj5E3TRQ5cxBQM
-X-Gm-Gg: AZFdTZfF+mSCBk20TvV9lTF4iFSjBvHlBvecLH/w0W2BZC0XmeNhZjqVNPTRBszZPiK
-	cpYU/j3M6kiHtVYCfUhwxhymT4l6L5ouGn/D5pOaPp0Hb1MUm7XH7wWNLtIUYpqXGNJMJ6bLCGy
-	X9ja99ea85P20wxnEOBESOGAGXLEUck6it2sYrUF+V/5DsEXdNuuto6+hMPEETK44aoivkJ1F9j
-	9MGVIi9ETVzA6eCMUm7PHwuVqKicN8tTEeNgDFJORrUPCFZl3LB8x5AXvtbGV4/yIqdhvnD4rYq
-	ryMZAOkthcBA6XkboCLj6gs5A9bqBROV2KMvOJIOGqtKGetYbvP4N9Ym95GZ4xwHOyJUPEQf26I
-	Aywv8aICQXTJwQyvdo3p0+y07psSapwIm4NG7uKm19j+FTObnk4HR0cqsPWn4jls6OQ5uGSFdZR
-	ZgGDMMrT5UfWRgBNXSpOdqOiPi+SuZuv+lvERMzeGRAXvxa9x5sH0fTgP1suFyNhfnGrBnk22V8
-	4rl28zLnKIqacBiV4EKnKciSaxABjfhBcUJLi23rClUkora1uEB/BPLkDls3hYfZnxP7+SiSGCT
-	XW6aeadykAOLl644MqCXYa15lYPyc6AILyNOnVga
-X-Received: by 2002:a17:903:41ca:b0:2df:a4d8:57ad with SMTP id d9443c01a7336-2f1ba1d1e34mr68700895ad.72.1796563665400;
-        Sun, 06 Dec 2026 05:27:45 -0800 (PST)
-Received: from yunyun.localdomain ([210.126.232.75])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1e21ba94csm25843995ad.41.2026.12.06.05.27.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:27:44 -0800 (PST)
-From: "Yaoze Wang (Yunyun)" <wangyaoze999@gmail.com>
-To: alexs@kernel.org,
-	si.yanteng@linux.dev
-Cc: dzm91@hust.edu.cn,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Yaoze Wang (Yunyun)" <wangyaoze999@gmail.com>
-Subject: [PATCH v2] docs/zh_CN: Add i3c Chinese translation
-Date: Sun,  6 Dec 2026 21:27:36 +0800
-Message-ID: <20261206132736.31-1-wangyaoze999@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261115034307.15-1-wangyaoze999@gmail.com>
-References: <20261115034307.15-1-wangyaoze999@gmail.com>
+        bh=jqIiFYN06of2UV6bOc9XHu7fW8HostUmcsHyEcghIYs=;
+        b=T/HuutsPRnOVJfQcgtywY7iZXvP/UDauS6Vx50OaQB3Ck6fyZZV4+uTIbhZlGM2ayc
+         oax8Rew5TryAQr0vTi9aHnuv8rgZM1IFj9PstfvfbkT64I4ze3BrE6C2a7cC38PBB9ot
+         b6tWz1iOsPW2FFvcngoG3iT+kJL/hmtcbvibPXOjfJl5gDzs5nDn80taS2G9V79Xr8Tw
+         BCk6MumKmBMvKGzCOp3PHZXYTdc2qS1vZxebuPIW7fowk0Q/ANWKe+RXFxvLTWNGM8iP
+         l3ds87y/b7AXQQxuLAsgLGOEmZc3mqgyDn+wTGPfGYCEY9uPlA6M0jzv3p0Z38aottdI
+         sDJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVWiFOKCV2nBxG7/i8dD403TX8zG9k2Agf9qoq23cS1C4nJYQci2fvBWRX4k60K6qynSQssQp7ZHU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHihxUQY1aEEd8GyXD0eTShXOLlngFhZaohLiU7mBGiqY0fh4ye
+	FzlUusrYCSZiE3sMxt/wZmVj0S0IHwoOtu+Lt1ldXWLt/vDSYtRFGY39eMnj6iloueWQjy75bBV
+	bZFcVcbmeG9+6j2KY0IqP9J+ekmXdo+k=
+X-Gm-Gg: AZFdTZfhLO4zwcCTKUWZXew9U91+Q6T1KYhfABY9OpAwfEeKzWLSIznaYXX1TUrp88/
+	zR7szWYS2XCnLStUN+2ZKZetQyZzm0cyQKPyWOl7rvIATcYbL7WskY2jAuhi/EqxnC/qUQfAp3Q
+	JpDeIa6yJg4PucAdjDQUs+2fmYtmFM0Zk4m59hQaulpZqqe+GGWcTdGxMgd9a8Uy0CMQiHnTQ6m
+	v7yk5Jts81HNExsDaWxfie+wnEtOnduG3KcQTcqNb2dMcn/pYVNHCGgaQnutH9F+AfZWwXkZeFp
+	rAn5g0Y4nNOP9ytN6EWZ+pxRNlzg24x2SCmiAIsPzJCQe604LYxrAIvvgDyT2+1EJUj5KP04byE
+	3skhHxPo+fjEpUctceFdo+7ak0FAqzPXcF/qr06ZnVU+VvIoBhMGhsXWqGp/nJq0+QSeu4A==
+X-Received: by 2002:a05:6402:1f8f:b0:6b5:7fe8:5275 with SMTP id
+ 4fb4d7f45d1cf-6bcc1d221d4mr4606244a12.38.1796564431653; Sun, 06 Dec 2026
+ 05:40:31 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,287 +104,296 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261205142411.164484-1-koray.fra@gmail.com> <20261205142411.164484-7-koray.fra@gmail.com>
+In-Reply-To: <20261205142411.164484-7-koray.fra@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 6 Dec 2026 14:40:20 +0100
+X-Gm-Features: Aa3M54ogDOtkmMr4lnfbcFNx_i-9ntLRQXyuw17fR8o56BNrH6LO6peENQbHy-Y
+Message-ID: <CAOQ4uxg00KrZjvDTOiA16treyPU2cqGVERD10+fOj8TJzcgFQA@mail.gmail.com>
+Subject: Re: [PATCH v5 06/12] fs: add UAPI implementation of xflags masks to
+ fileattr API
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Translate .../driver-api/i3c/index.rst and protocol.rst into Chinese.
+On Sat, Dec 5, 2026 at 3:25=E2=80=AFPM koraynilay <koray.fra@gmail.com> wro=
+te:
+>
+> Add fa_xflags_rw_mask and fa_xflags_ro_mask to struct file_attr, both
+> __u64 to match fa_xflags' size, and bump FILE_ATTR_SIZE_LATEST to
+> FILE_ATTR_SIZE_VER1.
+>
+> Add FSX_FILEATTR_MASK macro to define VER1+ xflags, even though we have
+> none yet, since it makes the code clearer.
+>
+> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
+> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
+> otherwise normal FS_IOC_FSSETXATTR semantics are used.
+>
+> Without AT_FILEATTR_MASKS:
+> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
+>   xflags added in or after VER1, so older programs doing RMW don't pass
+>   them back on SET;
+> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
+>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
+>   necessary for masks filesystems or do normal RMW for non-masks
+>   filesystems.
+>
+> With AT_FILEATTR_MASKS:
+> - on GET: if the filesystem supports masks, they will be filled,
+>   otherwise they will be zero, either way return the full struct;
+> - on SET: convert the input as necessary for non-masks filesystems or
+>   pass the input directly to the filesystem if it supports masks; if the
+>   rw_mask is 0, reject it with -EINVAL; also reject with -EINVAL if a
+>   value xflag is in fa_xflags_rw_mask and it's cleared in fa_xflags, but
+>   the value field is non-zero.
+>
+> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> ---
+>  fs/file_attr.c             | 104 ++++++++++++++++++++++++++++++-------
+>  include/linux/fileattr.h   |   9 +++-
+>  include/uapi/linux/fcntl.h |   6 +++
+>  include/uapi/linux/fs.h    |  31 ++++++++++-
+>  4 files changed, 127 insertions(+), 23 deletions(-)
+>
+> diff --git a/fs/file_attr.c b/fs/file_attr.c
+> index 2cc06b5117f8..8b9785447e72 100644
+> --- a/fs/file_attr.c
+> +++ b/fs/file_attr.c
+> @@ -116,10 +116,10 @@ int vfs_fileattr_get(struct dentry *dentry, struct =
+file_kattr *fa)
+>                 return error;
+>
+>         if (fa->has_masks) {
+> -               fa->fsx_xflags_rw_mask &=3D FSX_FSXATTR_MASK;
+> -               fa->fsx_xflags_ro_mask &=3D FSX_FSXATTR_MASK;
+> +               fa->fsx_xflags_rw_mask &=3D FSX_FILEATTR_MASK;
+> +               fa->fsx_xflags_ro_mask &=3D FSX_FILEATTR_MASK;
+>         }
+> -       fa->fsx_xflags &=3D FSX_FSXATTR_MASK;
+> +       fa->fsx_xflags &=3D FSX_FILEATTR_MASK;
+>
+>         return 0;
+>  }
+> @@ -128,10 +128,13 @@ EXPORT_SYMBOL(vfs_fileattr_get);
+>  static void fileattr_to_file_attr(const struct file_kattr *fa,
+>                                   struct file_attr *fattr)
+>  {
+> -       __u32 mask =3D FSX_FSXATTR_MASK;
+> -
+>         memset(fattr, 0, sizeof(struct file_attr));
+> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
+> +       /* Pass the masks to userspace if underlying fs uses them. */
+> +       if (fa->has_masks) {
+> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
+> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
+> +       }
+> +       fattr->fa_xflags =3D fa->fsx_xflags;
+>         fattr->fa_extsize =3D fa->fsx_extsize;
+>         fattr->fa_nextents =3D fa->fsx_nextents;
+>         fattr->fa_projid =3D fa->fsx_projid;
+> @@ -167,15 +170,50 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
+>  static int file_attr_to_fileattr(const struct file_attr *fattr,
+>                                  struct file_kattr *fa)
+>  {
+> -       __u64 mask =3D FSX_FSXATTR_MASK;
+> +       bool use_masks =3D fa->use_masks && fa->has_masks;
+> +       u64 mask =3D use_masks ? FSX_FILEATTR_MASK : FSX_FSXATTR_MASK;
+> +       u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
+>
+>         if (fattr->fa_xflags & ~mask)
+>                 return -EINVAL;
+>
+> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_MASK);
+> -       fa->fsx_extsize =3D fattr->fa_extsize;
+> -       fa->fsx_projid =3D fattr->fa_projid;
+> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
+> +       if (!use_masks) {
+> +               fileattr_fill_xflags(fa, fattr->fa_xflags & ~FSX_RDONLY_M=
+ASK);
+> +               fa->fsx_extsize =3D fattr->fa_extsize;
+> +               fa->fsx_projid =3D fattr->fa_projid;
+> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
+> +               return 0;
+> +       }
+> +
+> +       if (rw_user_mask & ~FSX_FILEATTR_MASK)
+> +               return -EINVAL;
+> +
+> +       /*
+> +        * Pass xflags clamped to the rw_mask, so the rest of the code ca=
+n
+> +        * assume that if a flag is not in fsx_xflags, it isn't being cha=
+nged.
+> +        */
+> +       fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask);
+> +       fa->fsx_xflags_rw_mask =3D rw_user_mask;
+> +
+> +       /*
+> +        * For value attributes, clearing the xflag bit in fa_xflags whil=
+e
+> +        * selecting it in rw_mask requires the field value to be 0, to p=
+revent
+> +        * accidental resets.
+> +        */
+> +       if (fa->fsx_xflags & FSX_EXTSIZE_MASK)
+> +               fa->fsx_extsize =3D fattr->fa_extsize;
+> +       else if ((rw_user_mask & FSX_EXTSIZE_MASK) &&
+> +                fattr->fa_extsize)
 
-Update the translation through commit 395107a7c91a ("docs:
-driver-api: fix spelling of "buses".")
+nit: this line break seems unneeded and break the flow
+FS_XFLAG_COWEXTSIZE doesn't do it
 
-Signed-off-by: Yaoze Wang (Yunyun) <wangyaoze999@gmail.com>
----
+> +               return -EINVAL;
+> +       else
+> +               fa->fsx_extsize =3D 0;
+> +
+> +       if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
+> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
+> +       else if ((rw_user_mask & FS_XFLAG_COWEXTSIZE) && fattr->fa_cowext=
+size)
+> +               return -EINVAL;
+> +       else
+> +               fa->fsx_cowextsize =3D 0;
+>
+>         return 0;
+>  }
+> @@ -377,7 +415,7 @@ static int fileattr_set_prepare(struct inode *inode,
+>                               struct file_kattr *fa)
+>  {
+>         u32 rw_user_mask =3D fa->has_masks ?
+> -                          fa->fsx_xflags_rw_mask : FSX_FSXATTR_MASK;
+> +                          fa->fsx_xflags_rw_mask : FSX_FILEATTR_MASK;
+>         u32 changed =3D 0;
+>         int err;
+>
+> @@ -593,7 +631,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __=
+user *, filename,
+>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
+>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST)=
+;
+>
+> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
+> +       if ((at_flags &
+> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS)) =
+!=3D 0)
+>                 return -EINVAL;
+>
+>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
+> @@ -602,7 +641,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
+_user *, filename,
+>         if (usize > PAGE_SIZE)
+>                 return -E2BIG;
+>
+> -       if (usize < FILE_ATTR_SIZE_VER0)
+> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER1=
+)
+> +               return -EINVAL;
+> +
+> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER1=
+)
+>                 return -EINVAL;
+>
+>         CLASS(filename_maybe_null, name)(filename, at_flags);
+> @@ -627,6 +669,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
+_user *, filename,
+>                 return error;
+>
+>         fileattr_to_file_attr(&fa, &fattr);
+> +       /*
+> +        * Caller doesn't know about masks, so it also doesn't know about
+> +        * xflags added in or after VER1.
+> +        * Zero out the masks and strip VER1+ xflags.
+> +        */
+> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
+> +               fattr.fa_xflags &=3D FSX_FSXATTR_MASK;
+> +               fattr.fa_xflags_rw_mask =3D 0;
+> +               fattr.fa_xflags_ro_mask =3D 0;
+> +       }
+> +
+>         error =3D copy_struct_to_user(ufattr, usize, &fattr,
+>                                     sizeof(struct file_attr), NULL);
+>
+> @@ -646,7 +699,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __=
+user *, filename,
+>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
+>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST)=
+;
+>
+> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
+> +       if ((at_flags &
+> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS)) =
+!=3D 0)
+>                 return -EINVAL;
+>
+>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
+> @@ -655,7 +709,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
+_user *, filename,
+>         if (usize > PAGE_SIZE)
+>                 return -E2BIG;
+>
+> -       if (usize < FILE_ATTR_SIZE_VER0)
+> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER1=
+)
+> +               return -EINVAL;
+> +
+> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER1=
+)
+>                 return -EINVAL;
+>
+>         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr),=
+ ufattr,
+> @@ -663,9 +720,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __=
+user *, filename,
+>         if (error)
+>                 return error;
+>
+> -       error =3D file_attr_to_fileattr(&fattr, &fa);
+> -       if (error)
+> -               return error;
+> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
+> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
+> +               return -EINVAL;
+>
+>         CLASS(filename_maybe_null, name)(filename, at_flags);
+>         if (!name && dfd >=3D 0) {
+> @@ -682,6 +739,15 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
+_user *, filename,
+>                         return error;
+>         }
+>
+> +       if (at_flags & AT_FILEATTR_MASKS) {
+> +               fa.has_masks =3D true;
+> +               fa.use_masks =3D true;
+> +       }
+> +
+> +       error =3D file_attr_to_fileattr(&fattr, &fa);
+> +       if (error)
+> +               return error;
+> +
 
-Hi Dongliang,
+What is the reason to move this call after the path lookup?
+It changes the user visible error for invalid input, e.g. invalid
+fa_xflags on a non-existing path now returns ENOENT instead of EINVAL.
 
-Thanks for the review.
+I see no reason to do it and it is inconsistent with the get syscall.
 
-> Please double check the compilation warning before and after this patch.
-> This patch introduces some new warnings.
+With those monir comments fixed you may add
 
-Confirmed.  The duplicate declarations came from the two kernel-doc only
-API pages, which registered the same C declarations as the English
-pages.  Full make htmldocs on this tree:
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 
-  baseline (no patch): 95 warnings/errors, 39 duplicate declarations
-  v1:                 406 warnings/errors, 350 duplicate declarations
-  v2:                  95 warnings/errors, 39 duplicate declarations
-
-The remaining 39 duplicates are pre-existing (drm, power, time, ...),
-there is no i3c one anymore.
-
-> As done in thread [1], please remove 翻译 field from the patch.
-
-Done, the :翻译: field is gone from both files.
-
-> Could you avoid registering these declarations twice?
-
-Yes.  The two kernel-doc only pages are not translated anymore; they
-are listed in the Todolist of the Chinese index, following what
-driver-api/gpio/index.rst does.
-
-v1 -> v2:
-  - Drop the kernel-doc only API pages and list them in the Todolist.
-  - Remove the :翻译: field from the headers.
-  - Polish a few sentences for readability.
-
- .../zh_CN/driver-api/i3c/index.rst            |  18 ++
- .../zh_CN/driver-api/i3c/protocol.rst         | 180 ++++++++++++++++++
- .../translations/zh_CN/driver-api/index.rst   |   2 +-
- 3 files changed, 199 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/driver-api/i3c/index.rst
- create mode 100644 Documentation/translations/zh_CN/driver-api/i3c/protocol.rst
-
-diff --git a/Documentation/translations/zh_CN/driver-api/i3c/index.rst b/Documentation/translations/zh_CN/driver-api/i3c/index.rst
-new file mode 100644
-index 000000000..ff0167848
---- /dev/null
-+++ b/Documentation/translations/zh_CN/driver-api/i3c/index.rst
-@@ -0,0 +1,18 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+.. include:: ../../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/driver-api/i3c/index.rst
-+
-+==========
-+I3C 子系统
-+==========
-+
-+.. toctree::
-+
-+   protocol
-+
-+Todolist:
-+
-+*   device-driver-api
-+*   master-driver-api
-diff --git a/Documentation/translations/zh_CN/driver-api/i3c/protocol.rst b/Documentation/translations/zh_CN/driver-api/i3c/protocol.rst
-new file mode 100644
-index 000000000..38adb5232
---- /dev/null
-+++ b/Documentation/translations/zh_CN/driver-api/i3c/protocol.rst
-@@ -0,0 +1,180 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+.. include:: ../../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/driver-api/i3c/protocol.rst
-+
-+========
-+I3C 协议
-+========
-+
-+免责声明
-+========
-+
-+本章重点关注与软件开发人员相关的内容。至于所有与硬件相关的内容（例如总线上
-+数据如何传输、冲突如何避免等），请参阅 I3C 规范。
-+
-+本文档只是对 I3C 协议及其概念的简要介绍。如果需要更多信息，请
-+参阅 MIPI I3C 规范（可在此处下载
-+https://resources.mipi.org/mipi-i3c-v1-download）。
-+
-+简介
-+====
-+
-+I3C（读作 'eye-three-see'）是由 MIPI 标准化的协议，旨在克服 I2C 的局限
-+（速度有限、中断需要额外的外部信号、无法自动检测总线上连接的设备等），同时
-+保持低功耗。
-+
-+I3C 总线
-+========
-+
-+一条 I3C 总线由若干 I3C 设备构成，也可能包含一些 I2C 设备，但这里先只讨论
-+I3C 设备。
-+
-+I3C 总线上的 I3C 设备可以扮演以下角色之一：
-+
-+* 主设备（Master）：该设备驱动总线。它负责发起事务，或者决定谁可以在总线上
-+  发送（I3C 中允许从设备产生事件，见下文）。
-+* 从设备（Slave）：该设备作为从设备工作，不能向总线上的另一个从设备发送帧。
-+  如果主设备允许，它仍可以主动向主设备发送事件。
-+
-+I3C 是多主协议，因此一条总线上可能存在多个主设备，但在任一时刻只能有一个
-+设备充当主设备。主设备要获得总线所有权，必须遵循特定的流程。
-+
-+I3C 总线上的每个设备都必须分配一个动态地址才能通信。在此之前，设备只应响应
-+有限的一组命令。如果设备有静态地址（也称为传统 I2C 地址），它可以响应 I2C
-+传输。
-+
-+除了每个设备各自的地址之外，协议还定义了一个广播地址，用于寻址总线上的所有
-+设备。
-+
-+一旦为设备分配了动态地址，与该设备的任何直接通信都将使用该地址。注意，即使
-+已经分配了动态地址，设备仍应处理广播消息。
-+
-+I3C 设备发现
-+============
-+
-+I3C 协议定义了一种机制，用于自动发现总线上存在的设备、它们的能力以及它们
-+提供的功能。在这方面，I3C 更接近 USB 这样的可发现总线，而不是 I2C 或 SPI。
-+
-+这种发现机制称为 DAA（动态地址分配，Dynamic Address Assignment），因为它
-+不仅发现设备，还为它们分配动态地址。
-+
-+在 DAA 期间，每个 I3C 设备会上报三项重要信息：
-+
-+* BCR：总线特性寄存器（Bus Characteristic Register）。这个 8 位寄存器描述
-+  设备与总线相关的能力
-+* DCR：设备特性寄存器（Device Characteristic Register）。这个 8 位寄存器
-+  描述设备提供的功能
-+* Provisioned ID（预配置 ID）：一个 48 位唯一标识符。在同一条总线上不应出现
-+  Provisioned ID 冲突，否则发现机制可能失败。
-+
-+I3C 从设备事件
-+==============
-+
-+I3C 协议允许从设备自行产生事件，从而允许它们临时接管总线。
-+
-+这种机制称为 IBI（带内中断，In Band Interrupts）。顾名思义，它允许设备在
-+没有外部信号的情况下产生中断。
-+
-+在 DAA 期间，总线上的每个设备都会被分配一个地址，这个地址将作为优先级标识，
-+用于在两个不同设备同时于总线上产生中断时决定谁获胜（动态地址越小，优先级
-+越高）。
-+
-+主设备可以根据需要禁止中断。这种禁止请求可以广播（对所有设备生效），也可以
-+发送给特定设备。
-+
-+I3C 热加入
-+==========
-+
-+热加入（Hot-Join）机制类似于 USB 热插拔。该机制允许从设备在主设备完成总线
-+初始化之后加入总线。
-+
-+这涵盖以下使用场景：
-+
-+* 总线探测时设备未上电
-+* 设备通过扩展板热插拔到总线上
-+
-+该机制依赖从设备事件来通知主设备：有新设备加入了总线，正在等待动态地址。
-+
-+随后主设备可以自行决定如何处理该请求：忽略它，或者为该从设备分配动态地址。
-+
-+I3C 传输类型
-+============
-+
-+如果不考虑 SMBus（它只是对访问 I2C 设备寄存器方式的一种标准化），那么 I2C 只有
-+一种传输类型。
-+
-+I3C 除了为向后兼容 I2C 设备而保留的 I2C 传输之外，还定义了 3 种不同的传输
-+类别。
-+
-+I3C CCC 命令
-+------------
-+
-+CCC（通用命令码，Common Command Code）命令用于所有与总线管理相关的事务，
-+以及一组设备共有的所有特性。
-+
-+CCC 命令包含一个 8 位的 CCC ID，用于描述所执行的命令。该 ID 的最高位
-+（bit7）指定这是广播命令（bit7 = 0）还是单播命令（bit7 = 1）。
-+
-+命令 ID 之后可以跟随一个负载。取决于具体命令，该负载要么由发送命令的主设备
-+发送（写 CCC 命令），要么由接收命令的从设备发送（读 CCC 命令）。当然，读
-+访问只适用于单播命令。
-+注意，向特定设备发送 CCC 命令时，设备地址放在负载的第一个字节中。
-+
-+负载长度不会显式地在总线上传递，应当从 CCC ID 中解析出来。
-+
-+注意，厂商可以使用一段专用的 CCC ID 范围来定义自己的命令
-+（0x61-0x7f 和 0xe0-0xef）。
-+
-+I3C 私有 SDR 传输
-+-----------------
-+
-+私有 SDR（单数据速率，Single Data Rate）传输用于设备特有、且不需要高传输
-+速率的场合。
-+
-+它在 I3C 中相当于 I2C 传输。每次传输都会携带设备地址（DAA 期间分配的
-+动态地址）、一个负载和一个方向。
-+
-+与 I2C 的唯一区别是传输速度快得多（典型时钟频率为 12.5MHz）。
-+
-+I3C HDR 命令
-+------------
-+
-+HDR 命令用于设备特有、且需要高传输速率的场合。
-+
-+HDR 命令首先附带的是 HDR 模式。I3C 规范目前定义了 3 种不同的模式（详情请
-+参阅规范）：
-+
-+* HDR-DDR：双数据速率（Double Data Rate）模式
-+* HDR-TSP：纯三进制符号（Ternary Symbol Pure）。只能用于没有 I2C 设备的
-+  总线
-+* HDR-TSL：传统三进制符号（Ternary Symbol Legacy）。可用于带有 I2C 设备
-+  的总线
-+
-+发送 HDR 命令时，整条总线必须进入 HDR 模式，这通过一条广播 CCC 命令完成。
-+一旦总线进入特定的 HDR 模式，主设备便发送 HDR 命令。一条 HDR 命令由以下
-+部分组成：
-+
-+* 一个 16 位的命令字（大端序）
-+* N 个 16 位的数据字（大端序）
-+
-+这些字可能会被特定的前导码/后导码包裹，具体取决于所选的 HDR 模式，详情见
-+规范。
-+
-+16 位命令字由以下部分组成：
-+
-+* bit[15]：方向位，读为 1，写为 0
-+* bit[14:8]：命令码。标识所执行的命令、数据字的数量及其含义
-+* bit[7:1]：该命令所寻址设备的 I3C 地址
-+* bit[0]：保留位/奇偶校验位
-+
-+与 I2C 设备的向后兼容性
-+=======================
-+
-+I3C 协议在设计上向后兼容 I2C 设备。这种向后兼容性允许在同一条总线上混接 I2C
-+和 I3C 设备；不过，为了真正高效，I2C 设备应配备 50 ns 的尖峰滤波器。
-+
-+I2C 设备无法像 I3C 设备那样被自动发现，必须通过静态声明添加。为了让主设备
-+了解这些设备的能力（包括总线相关限制和功能两方面），软件必须提供一些信息，
-+这通过 LVR（传统 I2C 虚拟寄存器，Legacy I2C Virtual Register）完成。
-diff --git a/Documentation/translations/zh_CN/driver-api/index.rst b/Documentation/translations/zh_CN/driver-api/index.rst
-index 4050a2fb5..00dab29c4 100644
---- a/Documentation/translations/zh_CN/driver-api/index.rst
-+++ b/Documentation/translations/zh_CN/driver-api/index.rst
-@@ -22,6 +22,7 @@ Linux驱动实现者的API指南
-    :maxdepth: 2
- 
-    gpio/index
-+   i3c/index
-    io_ordering
-    phy/index
- 
-@@ -54,7 +55,6 @@ Todolist:
- *   i2c
- *   ipmb
- *   ipmi
--*   i3c/index
- *   interconnect
- *   devfreq
- *   hsi
--- 
-2.43.0
-
+Thanks,
+Amir.
