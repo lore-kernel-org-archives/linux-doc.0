@@ -1,100 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575923;
-	b=NK7YPJQr0hFL7Mqk5gvrGuqjUduDhHvn7UVPBH2dMiSq1Qom9JWgJzaey0G6yfaJfylL
-	 8HMpYRBHv/X3hTfB6fqUQl7l+1h86QhZ3kQL2EHhPa0T73QcNxzbXENPOaDfeMY514HZ8
-	 3kOflF5ZN9aREoCvhNX0SCGe+uFJI0iQ5ToIosy0deS7f9rHZY3UcuOYDwqjh7aiYr40x
-	 h3yCPU+hzQ/ymWKbV+pFyWDmtoYBBMJpShclHlXcEgLJsvnmGvD1WAzIlr2oEGeg1kGdT
-	 Cg17OIztYtnvDkZPIMwOl3gjGlC0cxwzq6vdJE8FSiBUVkGqya0JggmIdH4ybiQu35A==
+	t=1796576267;
+	b=AzSD7CP97uWzMOhXtdDJCrX1bJTmK7/TpCk5V8Zy4X1yaqtGOABH7wpzSY78lHDkgG+g
+	 TQGUbrJp/yWGQ+x+yvT4XAJDDr6ArY2tbENk8CDQspAhQhmVdvSlAgvCUvvLqnFjnMurU
+	 yNZ3zRXE7kfAXgARIEYsMewg6DH4q5sNoi/q3OGl2kbrn3rf3Z+aMS/4+Q/nfwRAeL64Y
+	 0WW0FXmanf8Of9Qh/i7FYdPKt94ec1orDPw+fGeVYjtg/AzehgOKUC2wiaoATKiL2aHf6
+	 t3D9yYeKyYT0auyonoXWaObJqN9vErON21M8OBpXhVaD6Dab3dwsPP5WIz+0yelznhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-	b=uEtvFksaN4aEbKRZKT4ubxhv8dwbU5R5tYrd5ifQ9LR8inzXpKUCcG9MZNEfYGcIfEQd
-	 AI3KihsjCt/7/yn6Uq2rEv4HKy7VzonJ8WUm+s/05jbfB35607M6uJ6YEA3Vw9LVtOKpc
-	 NpdEmYzCttrA0eiwpWqVCqStHiJ0eQXQVEmaCG6eZfRp23DdXeKrktQgCoyeXLX9GGJmW
-	 hNKtxvBZhxk59cnKAJf8UQC7rx9G7aP8l3SdzL13dolikez+uMBN0t/3m+HuQD3UlDBHC
-	 Jp6ITUYAu/7hy8KsHqgqwuvi4O2LqwqPEYmbgTPVyN0dOgV6zELSJQ0/TOmhjribcoA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
+	b=JkViamLo915ehR7OPrAOtwLmR4GQtZDXPjDAAbsbIn88kW/fnomkCy4AOIlcgszf5R2w
+	 gxSkJNITiFbjXrx971irfEaaMH9KqiCOtx9ekqksMYNsM9cxW/rBVu5xUBwLWCr2+jCYA
+	 Cmyy2YWE4G4WCp0hNg3NSu2lfJCgt9dLe1QghD1VChSYpQSy4B+nlRDFkwVdRuvXHtVex
+	 8k6U4g951Tp0Fe+gXfnZyWfs7eDeagkE5kE9tx4NuzScDG32li1DE0i1Mi/AAgn2Xqkvz
+	 6uud5DJSRD7l9d/5VF6s3x1Orpzt/SCI0aVLSvyg2nko9AUNU+SvJFzqRNvgnL/h2DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZABE2Cmn;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1953606A322
-	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 16:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1953606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E92606A33A
+	for <linux-doc@vger.kernel.org>; Sun,  6 Dec 2026 16:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E92606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvyqP0sd
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1339cfa3dso346108a12.3
-        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 08:52:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZABE2Cmn
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so3650735a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 08:57:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796575921; x=1797180721; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-        b=XvyqP0sdU3QP8064SJJyV5aVtN8GsW6h1HuOVmUI2xUjvUEWDdmQb/r04/8vxxDaTR
-         r01WHBpuu/EBGVBCZL/xLKalGphjh4cos2QBb3gUdJGQ9cWmcM+rRhHMG1fSVPKlTd17
-         crZHSGxoZNg8ONtevUU1zmb9ErYbRqvfy3fiAQM801y5lYNu5nDoHNoiIdDUlzQdG8dQ
-         gL1meCJZnry34LU7scrrlWIhnzUxA7S7h087l7TeoGiRJuiHiA4UKdP+7GSv1SxCT/F8
-         lOQni4ALv1qNbiZI5DTkE4GhVk8dxIC6EtabsFOyDMY05/mrvgQHIlv+1OhQFp1menu9
-         lZ+A==
+        d=bairaktaris.de; s=google; t=1796576265; x=1797181065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
+        b=ZABE2CmnTk7fD1uYuYS1O9Lkw8h+nYqdlDT08AqKoIJLn7dgiNuf8aZdm/kGJuOKhP
+         xkxm2Tgh9JNrTHSlEU4MRtTPv+xeKHxQ0DDFn+nDEqn/CfzcfKrAsFUwA6EgA0aKksUP
+         b+SZqiVnhgGhxQXOMtBFVEVXHze/cqsG/KVSEXUBOTMxuIJHnMAETs/engZHHEFtCg0c
+         BWp4s44+rgIwAFY6U00m6d4U0fAMQ0X23deyxqmnhH18AZqIPwIMYtCldO5mwHr11pwZ
+         clsgMTJ/SVOB9C6Vjy5GBAM7IhQaEtc1Fwa6IHKUvGBpdyr6qGuBItoybUrvzM+kNdx5
+         sRew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575921; x=1797180721;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0RVkMkGRUW8+/N/ADWzyzk7+EfK1voGtMUlPZ1WRpWQ=;
-        b=T5EVQlFoaAUZm/bjujgTy1IM2Qw82KdYl5GteplI8tbOgm2KMfziZnS6zomg/8JDC2
-         GB+vMw0zmkvNVcoROSoSkNBls79fuNZSUHUOHt6j5Bcy/uqht0lQFPN8CiTmUphc8klY
-         TWtoW74OC/9LS58J390D7QfuEjuu9co1Gvdcxzl5a/sAvIqkQgt93a+zyIlzgY+MRHNn
-         Q0zGaeihXoYqdk1dI43BSIJWmaWGJm1EnzqymCnpT4v4Cp3a6ISroVWGnuH+//j9q2Xb
-         +uSK7NL23nMHjeW76QU6uewpgkpWn+7/CLqjvd0cINQMzbTDYI/et/nIf17h5INQzIC2
-         x/bw==
-X-Forwarded-Encrypted: i=1; AL+hErGSfLZ3m42e0WLQ0UDHZPnxhoiEQjnlKOYNHCrFNhWWqp5xt1RkNO6t7o106lKT7zHaUzwfUbLv8LI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjPp0E+dDS09Ki4FnVRR0xDVDDp9UCoQpWX6KG4Ih2W1eD6bn8
-	M3Sc1DZGv41UsQSum+Sik32QQZByv1XY3siVLuuY8Ibm9Q66mzlES8KT
-X-Gm-Gg: AZFdTZfZI1uYec/s9TSWjdAg0ji6Avjtc5oA4KniqViVPrhgHmUMCSDh9tYCjhIIs8f
-	vKjm4IIeVnBlvcy0g7Npnl2IV/69WgC4i/KnCZscyJndAzvZ+4mgQdUFmbI6fE4aydNDEl61A9J
-	rAtA6hsM120M1+Hwi65GVISJ0faDR9unnBGFCPT5e1Jt9lO5qafgK8gc+0+p2GOnkEwR9and/Mn
-	JAY7KTbBy2E859Yj0mumIlClUPoCGyvrLWVg4VT18AMGKbB0WQs53uWJwyNdhwaPVXfIOFsbzg2
-	basQu2dJthHBPhTjFqDAkFmZUElSI8soYlRdaktmD7hnCIo/5pklq47XaTvaT1irj9cXjlYEd2R
-	xv6q0DEEIorfsKvHjJ5SSSKDDLAGpbyrHs53NxEIlaaDY4mzBC5RK2ACcu9SU7z5Dm0TyW/bsss
-	iDJkmwGN4yVxrXz4C5n07ecaTBkBtqQhee2f68cpD5UgZfcACilQDS15ATM8XzwXmAltP850aVO
-	CHBf0OEumMqk4r6tRhNeeDg3kXBbGz9lJuL+S8/1XF2R6IBJNCzeR5rFP4DlfmOtpwPoEHgKxBk
-	zqZYMHRuZ1l9f/7B45nOpMF7Wq3tIt8=
-X-Received: by 2002:a17:90b:4c81:b0:3aa:f2c4:12e9 with SMTP id 98e67ed59e1d1-3b5e0567a58mr7345168a91.3.1796575921078;
-        Sun, 06 Dec 2026 08:52:01 -0800 (PST)
-Received: from skinsburskii ([76.135.114.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm18510210a91.0.2026.12.06.08.52.00
+        d=1e100.net; s=20260707; t=1796576265; x=1797181065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
+        b=pYSXorWp3lEjYTUIYaVHZS0rprm6CM8lhGGUGtLUoMMMuHwWN0tQVRr2yAGywM6ml+
+         nhyJ9XtKdQnCxmSf2an6DCJMyb4+y/L8jAAVXsNurtv6sbeoziCkPgGTjZlj3agHTGC6
+         XxPflIKolpl5nOenr5B0qV6b8l+p/aDFmSwzKd4wWbbu2CLIZAPiBE1kqth//28+CPEN
+         Ah66DnOJNbvySbc7bjZiHAOxt6xfuvuV/TyLGyuR1DrXOeudkj4X0Xr6C7BuiqjObqbV
+         snMqil+vEGv7DY0CDmbcDn7hljyS0ORrx9wa/TI4ZqRKf6+umeb8T3ab201t/64xJSu7
+         gz/g==
+X-Forwarded-Encrypted: i=1; AL+hErGRD+4k3Oi2+LBsr/z0XUL1OupovU47U8vtaQmAd62tM5trRRZQHNPXHw2FjHaM6YpTottcdoDXBEE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxkQwd46iCA5taM0xnNSOSf7DffhUhH6YtfGqQIuIpJ23M7jFR
+	rY4lXoLGyhKL2+3gbYPVj895wSwjFubQwvLS2FsWLytutNw+Lan/wqgYhrmVJvj+Sw==
+X-Gm-Gg: AZFdTZe8W9dCZOynT/BeczUJnVii1vuzga7IbiBdWioHnGfppLYsCl1OnXj2Nlwm4oM
+	8oTcEqQfOCpmGpG80he25le1EehqwUPe52qDUxcrdeaIruTGJbBNqH6qXHuphPt9WVPDX5DWN94
+	dm7XBYk7qXMvRsZhgsGf1C9LHefteenj8iJLmvVajdCu42AbWfn7sR0wbp7/yqoJa8TJ1CDYWvB
+	xV+I+n0E5cjfITZD52nmdlOBzbQ9hkWsLR7Y1pkt7tbGqEiwMNvXvfd902NHChgDn0vV7JXNz9U
+	rqaaEl+mUESWCiC54JGY99ClVP3KNqwcM76FPtZaejoKSSh6UOY+6w5JK1wbIaMKBhLzbtnXPxR
+	qaPSU1qkMWhn1NrF2bL51JbZHTlwPCY1cFn7LkByQZxqjkl6lE+NAPlR3DhSHpXGR6nGq2B3npx
+	jjCk1e8p4voAcznMXHPgq9a3zSJtBR8vdkiZ1NkyLqZp8ZLJJSeAap7D41BJ2N6SJN6SC6lWnIA
+	WQSmLE9h3YC/vEpkkoMOaOC8oalsDf+oMh+fBJ3A/5m7LCKgNiLpeDUt7qu7LjBLwgkCZDqqflm
+	44zwZaz87mPcHfIkWVW4eH9Z85huqs0cJEENfSoSSN0cuyBOrCXIhHDoWDvEcfqpp0RTtyeuRnC
+	qHsjYzz3rn7VQrOjYFJwyZUpSyWeKHRcJ2w4yCx3+aJVNCR+xUuBjBRYaqtv4+ULFQ98WD04yOk
+	WC/WVnXG430pooSfNiAuHlmzYt7jYy1BJxsvYbWCMTYlRmKP9vjUhZ5teavmixTQAELOY5mleVt
+	fM4zh/7L4J/LLA81+wW5RswqIQCh0fbHKVEcc/UmfChcQNgAwctoUcoguBYI7eRzYEZt9lpqYrU
+	DMJdWDAPoitxgOA+YroP2mxfRDvxYlUT3GATvMTlbHM=
+X-Received: by 2002:a05:6402:4508:b0:6b4:5d8c:95e2 with SMTP id 4fb4d7f45d1cf-6bcc0bf9535mr4018650a12.4.1796576264665;
+        Sun, 06 Dec 2026 08:57:44 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb3572sm2475166a12.2.2026.12.06.08.57.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:52:00 -0800 (PST)
-Date: Sun, 6 Dec 2026 08:51:57 -0800
-From: Stanislav Kinsburskii <skinsburskii@gmail.com>
-To: Bernd Schubert <bernd@bsbernd.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	Robert Byrnes <byrnes@wildpumpkin.net>, fuse-devel@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] fuse: add negotiated per-inode open and release
- suppression
-Message-ID: <axWSrW-Xst-5tm9E@skinsburskii>
-References: <20261008-fuse-per-inode-no-open-v3-0-99cfd3dbc06b@gmail.com>
- <20261008-fuse-per-inode-no-open-v3-1-99cfd3dbc06b@gmail.com>
- <5d69dce1-ba9b-4eca-8949-94f4a29cea57@bsbernd.com>
- <asl4BJhIO6aIZnIm@skinsburskii>
+        Sun, 06 Dec 2026 08:57:44 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v6 0/3] net: keep the TCP fixed-ID flags on the header they describe
+Date: Sun,  6 Dec 2026 17:57:39 +0100
+Message-ID: <20261206165742.2696132-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,401 +143,125 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <asl4BJhIO6aIZnIm@skinsburskii>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Oct 09, 2026 at 04:25:59PM -0700, Stanislav Kinsburskii wrote:
-> On Fri, Oct 09, 2026 at 08:34:30PM +0200, Bernd Schubert wrote:
-> > 
-> > 
-> > On 10/8/26 21:20, Stanislav Kinsburskii wrote:
-> > > Filesystems serving cached content may not need per-open state for most
-> > > inodes, while still relying on OPEN for control files. The connection-wide
-> > > no-open behavior selected by ENOSYS cannot express this distinction.
-> > > 
-> > > Add FUSE_PER_INODE_NO_OPEN to INIT negotiation and FUSE_ATTR_NO_OPEN to
-> > > inode attributes. For marked inodes, use the existing zero-handle defaults
-> > > and normally omit OPEN/OPENDIR and the corresponding RELEASE/RELEASEDIR.
-> > > Remember whether each handle was opened locally, so later attribute updates
-> > > do not determine the release behavior of existing handles.
-> > > 
-> > > Retain RELEASE after a successful remote flock operation, even when OPEN
-> > > was skipped, so FUSE_RELEASE_FLOCK_UNLOCK can clean up server-side locks.
-> > > Servers negotiating remote flock must accept this RELEASE with a zero file
-> > > handle and no preceding OPEN, including after an explicit unlock.
-> > 
-> > fuse_file_put() would get a lot easier if FUSE_PER_INODE_NO_OPEN is ignored 
-> > when FUSE_PER_INODE_NO_OPEN gets ignore if FUSE_FLOCK_LOCKS is set. 
-> > I personally don't like the idea of release without an open.
-> > 
-> > Do you really need flock and this per-inode no-open feature?
-> > 
-> 
-> I'm fine with making remote flock and per-inode open suppression mutually
-> exclusive for a given handle. However, FUSE_FLOCK_LOCKS is negotiated per
-> connection, while FUSE_ATTR_NO_OPEN applies per inode. Disabling the new
-> capability at INIT would also prevent suppressing opens on cached content
-> files when remote flock is needed only for unmarked control files.
-> 
-> Would keeping both capabilities, but rejecting remote flock on handles
-> opened locally through FUSE_ATTR_NO_OPEN, be acceptable?
-> That would avoid RELEASE without OPEN while preserving remote flock for
-> other files.
-> 
+GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+headers correctly") the flag describes the outermost header and
+SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+removes a header would have to move the flags. None does, and a TCP
+stream that GRO merged and that crosses a tunnel boundary is segmented
+with the fixed-ID state of the wrong header.
 
-A gentle ping on the proposal above.
+Patch 2 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
+replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
+suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
+encapsulation clear the outer flag when they add a header,
+iptunnel_pull_offloads() and bpf_skb_net_shrink() when they remove one,
+and ESP transport and BEET mode with crypto offload, which keep the IPv4
+header, copy the inner flag to the outer one, and geneve sets it for the
+nested IPv4 header that its GRO hint decapsulation leaves outermost. GRO
+of an IPv6 stream in an IPv4 tunnel sets the outer flag as it does for
+an IPv4 stream, and xfrm_output() no longer treats a decapsulated packet
+as an encapsulated one. Two flags cannot describe the middle header of a
+packet with three IPv4 headers: software segmentation uses
+SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER before.
+Patch 3 adds a selftest.
 
-Would rejecting remote flock on handles whose OPEN was suppressed, while
-preserving it for server-opened handles on the same connection, address
-your concern about RELEASE without OPEN?
+Patch 1 makes xfrm_output() unclone the header of a GSO packet before
+its crypto offload path changes gso_type, which it already did for
+SKB_GSO_ESP and which patch 2 does for the outer flag as well.
 
-I'd appreciate your feedback before preparing the next revision.
+A host with GRO on its ingress device that forwards a TCP stream into or
+out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
+that repeat across the segments of a tunnel's outer header, or that
+change on a header whose IDs the sender kept fixed.
 
-Thanks, Stanislav
+The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
+packets" series reported the issue [1], its reviews of the later
+versions the IPv6, xfrm_output() and selftest points, and the selftest
+in patch 3 reproduces each.
 
-> > > 
-> > > Keep the release argument allocation for regular files, which pins the
-> > > inode while asynchronous I/O completes. Honor the hint for internal opens
-> > > used by file-attribute ioctls as well. The capability check excludes CUSE
-> > > before accessing its non-FUSE inode as a fuse_inode.
-> > > 
-> > > The per-inode hint does not suppress OPEN for atomic O_TRUNC, since the
-> > > server must perform the truncation. CREATE retains its existing handle
-> > > lifecycle. Connection-wide no-open/no-opendir behavior selected by ENOSYS
-> > > continues to take precedence.
-> > > 
-> > > Update the cached hint from LOOKUP, GETATTR, SETATTR and READDIRPLUS
-> > > attributes. Preserve it across STATX replies, which do not carry
-> > > fuse_attr.flags.
-> > > 
-> > > Document negotiation, cache and handle semantics, and the server's
-> > > responsibilities. No additional access-time or open-reference accounting
-> > > is introduced.
-> > > 
-> > > Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-> > > ---
-> > >  Documentation/filesystems/fuse/fuse-no-open.rst | 49 +++++++++++++++++++++++++
-> > >  Documentation/filesystems/fuse/index.rst        |  1 +
-> > >  fs/fuse/file.c                                  | 26 ++++++++++---
-> > >  fs/fuse/fuse_i.h                                | 17 ++++++++-
-> > >  fs/fuse/inode.c                                 |  9 +++++
-> > >  fs/fuse/ioctl.c                                 |  3 +-
-> > >  include/uapi/linux/fuse.h                       | 13 ++++++-
-> > >  7 files changed, 110 insertions(+), 8 deletions(-)
-> > > 
-> > > diff --git a/Documentation/filesystems/fuse/fuse-no-open.rst b/Documentation/filesystems/fuse/fuse-no-open.rst
-> > > new file mode 100644
-> > > index 000000000000..2e0cf43f9ef7
-> > > --- /dev/null
-> > > +++ b/Documentation/filesystems/fuse/fuse-no-open.rst
-> > > @@ -0,0 +1,49 @@
-> > > +.. SPDX-License-Identifier: GPL-2.0
-> > > +
-> > > +Per-inode open suppression
-> > > +==========================
-> > > +
-> > > +A filesystem can avoid OPEN and RELEASE requests for individual inodes by
-> > > +negotiating FUSE_PER_INODE_NO_OPEN in INIT and setting FUSE_ATTR_NO_OPEN in
-> > > +``fuse_attr.flags``.  For directories, the flag suppresses OPENDIR and
-> > > +RELEASEDIR instead.  This allows, for example, cached content files to avoid
-> > > +open round trips while control files on the same connection retain their
-> > > +open handlers.  Without the negotiated capability the attribute is ignored.
-> > > +
-> > > +The kernel updates the hint when it accepts attributes in replies such as
-> > > +LOOKUP, GETATTR, SETATTR and READDIRPLUS.  STATX replies do not carry
-> > > +``fuse_attr.flags`` and leave the hint unchanged.  The hint is cached inode
-> > > +state; it is not independently revalidated on every open.  A server changing
-> > > +the hint must arrange for fresh attributes to reach the kernel and tolerate
-> > > +concurrent opens using the previous value.
-> > > +
-> > > +For an open served locally, the file handle is zero, FOPEN_KEEP_CACHE is
-> > > +set, and directories also have FOPEN_CACHE_DIR set.  Subsequent requests
-> > > +identify the object by the node ID and may carry a zero file handle.  The
-> > > +server must support these requests without per-open state.  Whether OPEN was
-> > > +sent is recorded for each handle and is not changed by later attribute
-> > > +updates.  An existing server-opened handle still receives its matching
-> > > +RELEASE if the inode hint subsequently becomes set.
-> > > +
-> > > +Remote flock locking is an exception to RELEASE suppression.  When
-> > > +FUSE_FLOCK_LOCKS is negotiated and a handle has successfully performed a
-> > > +server-side flock operation, its final close sends RELEASE with
-> > > +FUSE_RELEASE_FLOCK_UNLOCK and the lock owner, even if OPEN was suppressed.
-> > > +The server must accept this RELEASE with a zero file handle and no preceding
-> > > +OPEN, and use the node ID and lock owner to remove any remaining flock locks.
-> > > +This also applies after an explicit unlock, since the kernel records whether
-> > > +a flock operation succeeded rather than tracking the server's current locks.
-> > > +
-> > > +When FUSE_ATOMIC_O_TRUNC is negotiated, an open with O_TRUNC still sends
-> > > +OPEN and receives a matching RELEASE, so the server can perform truncation.
-> > > +CREATE also retains its usual open and release semantics.  Connection-wide
-> > > +no-open behavior selected by an ENOSYS response continues to take precedence.
-> > > +
-> > > +The hint does not make an inode immutable, grant permissions, or suppress
-> > > +other operations such as FLUSH, FSYNC, locking or data I/O.  Servers supporting
-> > > +remote flock must implement the RELEASE cleanup described above.  A server must
-> > > +only set it when its access policy and file semantics permit the default
-> > > +open behavior described above.  Servers needing per-open authorization,
-> > > +nonzero handles, direct I/O, passthrough or other OPEN reply flags must keep
-> > > +handling OPEN for those inodes.  No additional access-time or open-reference
-> > > +accounting is performed by this feature.
-> > > diff --git a/Documentation/filesystems/fuse/index.rst b/Documentation/filesystems/fuse/index.rst
-> > > index 3dada6c4057a..6dd9192f74fe 100644
-> > > --- a/Documentation/filesystems/fuse/index.rst
-> > > +++ b/Documentation/filesystems/fuse/index.rst
-> > > @@ -12,4 +12,5 @@ FUSE (Filesystem in Userspace) Technical Documentation
-> > >     fuse-io
-> > >     fuse-io-uring
-> > >     fuse-passthrough
-> > > +   fuse-no-open
-> > >     uapi/fuse-uapi-io-uring
-> > > diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> > > index 3d209e2b71ba..31c22ff5c8c1 100644
-> > > --- a/fs/fuse/file.c
-> > > +++ b/fs/fuse/file.c
-> > > @@ -108,8 +108,9 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
-> > >  			fuse_file_io_release(ff, ra->inode);
-> > >  
-> > >  		if (!args) {
-> > > -			/* Do nothing when server does not implement 'opendir' */
-> > > -		} else if (args->opcode == FUSE_RELEASE && ff->fm->fc->no_open) {
-> > > +			/* No release needed when OPENDIR was skipped. */
-> > > +		} else if (args->opcode == FUSE_RELEASE &&
-> > > +			   (ff->fm->fc->no_open || (ff->no_open && !ff->flock))) {
-> > >  			fuse_release_end(args, 0);
-> > 
-> > I think this could be become
-> > 
-> > if (!args) {
-> >         /* No release needed when OPENDIR was skipped. */
-> > } else if (ff->no_open) {
-> >         fuse_release_end(args, 0);
-> > } else if (sync) {
-> > 
-> > just in fuse_file_open() you could set ff->no_open for the -ENOSYS condition and
-> > if FUSE_PER_INODE_NO_OPEN gets ignored when FUSE_RELEASE_FLOCK_UNLOCK is set.
-> > 
-> > 
-> > What do you think?
-> > 
-> 
-> I agree.
-> 
-> Thanks,
-> Stanislav
-> 
-> > 
-> > Thanks,
-> > Bernd
-> > 
-> > 
-> > >  		} else if (sync) {
-> > >  			fuse_simple_request(ff->fm, args);
-> > > @@ -130,13 +131,26 @@ static void fuse_file_put(struct fuse_file *ff, bool sync)
-> > >  	}
-> > >  }
-> > >  
-> > > +static bool fuse_open_needed(struct fuse_conn *fc, unsigned int open_flags,
-> > > +			     bool isdir, bool no_open)
-> > > +{
-> > > +	if (isdir ? fc->no_opendir : fc->no_open)
-> > > +		return false;
-> > > +
-> > > +	/* Atomic truncation must still be performed by the server's OPEN. */
-> > > +	if ((open_flags & O_TRUNC) && fc->atomic_o_trunc)
-> > > +		return true;
-> > > +
-> > > +	return !no_open;
-> > > +}
-> > > +
-> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > > -				 unsigned int open_flags, bool isdir)
-> > > +				 unsigned int open_flags, bool isdir, bool no_open)
-> > >  {
-> > >  	struct fuse_conn *fc = fm->fc;
-> > >  	struct fuse_file *ff;
-> > >  	int opcode = isdir ? FUSE_OPENDIR : FUSE_OPEN;
-> > > -	bool open = isdir ? !fc->no_opendir : !fc->no_open;
-> > > +	bool open = fuse_open_needed(fc, open_flags, isdir, no_open);
-> > >  	bool release = !isdir || open;
-> > >  
-> > >  	/*
-> > > @@ -152,6 +166,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > >  		return ERR_PTR(-ENOMEM);
-> > >  
-> > >  	ff->fh = 0;
-> > > +	ff->no_open = !open;
-> > >  	/* Default for no-open */
-> > >  	ff->open_flags = FOPEN_KEEP_CACHE | (isdir ? FOPEN_CACHE_DIR : 0);
-> > >  	if (open) {
-> > > @@ -189,7 +204,8 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > >  int fuse_do_open(struct fuse_mount *fm, u64 nodeid, struct file *file,
-> > >  		 bool isdir)
-> > >  {
-> > > -	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir);
-> > > +	struct fuse_file *ff = fuse_file_open(fm, nodeid, file->f_flags, isdir,
-> > > +					    fuse_inode_no_open(fm->fc, file_inode(file)));
-> > >  
-> > >  	if (!IS_ERR(ff))
-> > >  		file->private_data = ff;
-> > > diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> > > index 87e2bd9d4bb1..76157a84db22 100644
-> > > --- a/fs/fuse/fuse_i.h
-> > > +++ b/fs/fuse/fuse_i.h
-> > > @@ -257,6 +257,8 @@ enum {
-> > >  	 * or the fuse server has an exclusive "lease" on distributed fs
-> > >  	 */
-> > >  	FUSE_I_EXCLUSIVE,
-> > > +	/* Server does not need OPEN/OPENDIR for this inode */
-> > > +	FUSE_I_NO_OPEN,
-> > >  };
-> > >  
-> > >  struct fuse_conn;
-> > > @@ -322,6 +324,9 @@ struct fuse_file {
-> > >  
-> > >  	/** @flock: Has flock been performed on this file? */
-> > >  	bool flock:1;
-> > > +
-> > > +	/** @no_open: Open was served locally without an OPEN/OPENDIR request */
-> > > +	bool no_open:1;
-> > >  };
-> > >  
-> > >  struct fuse_release_args {
-> > > @@ -556,6 +561,9 @@ struct fuse_conn {
-> > >  	/** @no_opendir: Is opendir/releasedir not implemented by fs? */
-> > >  	unsigned no_opendir:1;
-> > >  
-> > > +	/** @per_inode_no_open: Honor FUSE_ATTR_NO_OPEN */
-> > > +	unsigned per_inode_no_open:1;
-> > > +
-> > >  	/** @no_fsync: Is fsync not implemented by fs? */
-> > >  	unsigned no_fsync:1;
-> > >  
-> > > @@ -833,6 +841,13 @@ static inline struct fuse_inode *get_fuse_inode(const struct inode *inode)
-> > >  	return container_of(inode, struct fuse_inode, inode);
-> > >  }
-> > >  
-> > > +static inline bool fuse_inode_no_open(struct fuse_conn *fc, struct inode *inode)
-> > > +{
-> > > +	/* CUSE uses a non-FUSE inode and cannot negotiate this capability. */
-> > > +	return fc->per_inode_no_open &&
-> > > +		test_bit(FUSE_I_NO_OPEN, &get_fuse_inode(inode)->state);
-> > > +}
-> > > +
-> > >  static inline u64 get_node_id(struct inode *inode)
-> > >  {
-> > >  	return get_fuse_inode(inode)->nodeid;
-> > > @@ -1261,7 +1276,7 @@ void fuse_file_io_release(struct fuse_file *ff, struct inode *inode);
-> > >  
-> > >  /* file.c */
-> > >  struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
-> > > -				 unsigned int open_flags, bool isdir);
-> > > +				 unsigned int open_flags, bool isdir, bool no_open);
-> > >  void fuse_file_release(struct inode *inode, struct fuse_file *ff,
-> > >  		       unsigned int open_flags, fl_owner_t id, bool isdir);
-> > >  
-> > > diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> > > index cbb10e19e7e8..63924d95caa3 100644
-> > > --- a/fs/fuse/inode.c
-> > > +++ b/fs/fuse/inode.c
-> > > @@ -299,6 +299,11 @@ void fuse_change_attributes_common(struct inode *inode, struct fuse_attr *attr,
-> > >  	 * anyway. Its less efficient but should be safe.
-> > >  	 */
-> > >  	inode->i_flags &= ~S_NOSEC;
-> > > +
-> > > +	/* STATX replies do not carry fuse_attr.flags. */
-> > > +	if (fc->per_inode_no_open && !sx)
-> > > +		assign_bit(FUSE_I_NO_OPEN, &fi->state,
-> > > +			   attr->flags & FUSE_ATTR_NO_OPEN);
-> > >  }
-> > >  
-> > >  u32 fuse_get_cache_mask(struct inode *inode)
-> > > @@ -1432,6 +1437,8 @@ static void process_init_reply(struct fuse_args *args, int error)
-> > >  
-> > >  			if (fuse_syncfs_enable(fc, flags))
-> > >  				fc->sync_fs = 1;
-> > > +			if (flags & FUSE_PER_INODE_NO_OPEN)
-> > > +				fc->per_inode_no_open = 1;
-> > >  		} else {
-> > >  			ra_pages = fc->max_read / PAGE_SIZE;
-> > >  			fc->no_lock = 1;
-> > > @@ -1510,6 +1517,8 @@ static struct fuse_init_args *fuse_new_init(struct fuse_mount *fm)
-> > >  	if (fuse_uring_enabled())
-> > >  		flags |= FUSE_OVER_IO_URING | FUSE_HAS_IO_URING_BUFPOOL;
-> > >  
-> > > +	flags |= FUSE_PER_INODE_NO_OPEN;
-> > > +
-> > >  	ia->in.flags = flags;
-> > >  	ia->in.flags2 = flags >> 32;
-> > >  
-> > > diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
-> > > index ce1807704da6..7fc11bb3eee9 100644
-> > > --- a/fs/fuse/ioctl.c
-> > > +++ b/fs/fuse/ioctl.c
-> > > @@ -492,7 +492,8 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
-> > >  	if (!S_ISREG(inode->i_mode) && !isdir)
-> > >  		return ERR_PTR(-ENOTTY);
-> > >  
-> > > -	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
-> > > +	return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir,
-> > > +			      fuse_inode_no_open(fm->fc, inode));
-> > >  }
-> > >  
-> > >  static void fuse_priv_ioctl_cleanup(struct inode *inode, struct fuse_file *ff)
-> > > diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
-> > > index 10a7f31c4bdf..1b5699407e11 100644
-> > > --- a/include/uapi/linux/fuse.h
-> > > +++ b/include/uapi/linux/fuse.h
-> > > @@ -251,6 +251,9 @@
-> > >   *
-> > >   *  7.47
-> > >   *  - add FUSE_HAS_SYNCFS opt-in flag for privileged userspace servers
-> > > + *
-> > > + *  7.48
-> > > + *  - add FUSE_PER_INODE_NO_OPEN and FUSE_ATTR_NO_OPEN
-> > >   */
-> > >  
-> > >  #ifndef _LINUX_FUSE_H
-> > > @@ -286,7 +289,7 @@
-> > >  #define FUSE_KERNEL_VERSION 7
-> > >  
-> > >  /** Minor version number of this interface */
-> > > -#define FUSE_KERNEL_MINOR_VERSION 47
-> > > +#define FUSE_KERNEL_MINOR_VERSION 48
-> > >  
-> > >  /** The node ID of the root inode */
-> > >  #define FUSE_ROOT_ID 1
-> > > @@ -473,6 +476,7 @@ struct fuse_file_lock {
-> > >   *		with CAP_SYS_ADMIN in the initial user namespace (the same
-> > >   *		privilege that mounting virtiofs or fuseblk requires).
-> > >   *		Insufficiently privileged servers ignore it.
-> > > + * FUSE_PER_INODE_NO_OPEN: honor FUSE_ATTR_NO_OPEN in inode attributes
-> > >   */
-> > >  #define FUSE_ASYNC_READ		(1 << 0)
-> > >  #define FUSE_POSIX_LOCKS	(1 << 1)
-> > > @@ -522,6 +526,7 @@ struct fuse_file_lock {
-> > >  #define FUSE_REQUEST_TIMEOUT	(1ULL << 42)
-> > >  #define FUSE_HAS_IO_URING_BUFPOOL (1ULL << 43)
-> > >  #define FUSE_HAS_SYNCFS		(1ULL << 44)
-> > > +#define FUSE_PER_INODE_NO_OPEN	(1ULL << 45)
-> > >  
-> > >  /**
-> > >   * CUSE INIT request/reply flags
-> > > @@ -605,9 +610,15 @@ struct fuse_file_lock {
-> > >   *
-> > >   * FUSE_ATTR_SUBMOUNT: Object is a submount root
-> > >   * FUSE_ATTR_DAX: Enable DAX for this file in per inode DAX mode
-> > > + * FUSE_ATTR_NO_OPEN: Skip OPEN/OPENDIR and matching RELEASE/RELEASEDIR;
-> > > + *                   requires FUSE_PER_INODE_NO_OPEN. Atomic O_TRUNC opens
-> > > + *                   still go to the server. RELEASE is also sent after a
-> > > + *                   successful remote flock operation to clean up locks,
-> > > + *                   even when OPEN was skipped and the file handle is zero.
-> > >   */
-> > >  #define FUSE_ATTR_SUBMOUNT      (1 << 0)
-> > >  #define FUSE_ATTR_DAX		(1 << 1)
-> > > +#define FUSE_ATTR_NO_OPEN	(1 << 2)
-> > >  
-> > >  /**
-> > >   * Open flags
-> > > 
-> > 
+Tested in QEMU (KVM) with the selftest, 27 cases, 400 segments each:
+- net-next (d5cf954cebe4), the ESP cases, 1 run: 7 of 8 fail; the ESP
+  tunnel mode cases and the transport mode cases after VXLAN
+  decapsulation, with fixed inner IDs or fixed VXLAN outer IDs,
+  renumber 390 of 400 inner IDs, ESP tunnel mode after
+  fraglist GRO increments no outer ID, and ESP transport mode after
+  fraglist GRO loses 399 of 400 segments.
+- this series with iptunnel_pull_offloads() left without the clear of
+  the outer flag, the ESP cases, 1 run: both new cases with fixed VXLAN
+  outer IDs fail (no outer ID increments in tunnel mode, 390 inner IDs
+  renumbered in transport mode), the rest pass.
+- this series, the whole selftest, 3 runs: every case passes.
+
+Changes in v6:
+- New patch 1: unclone the header of a GSO packet in the crypto offload
+  path of xfrm_output() before gso_type is changed (Sashiko).
+- Patch 2: its write of the outer flag in that path now comes after the
+  unclone; geneve sets the outer flag for the nested IPv4 header that
+  its GRO hint decapsulation leaves outermost.
+- Patch 3: compare each inner ID with the one the sender wrote for that
+  segment; add ESP cases with fixed IDs in the VXLAN header, which catch
+  a decapsulation that keeps the outer flag; give every skip its reason;
+  open the packet socket without a protocol and bind the receiver only
+  (Sashiko).
+- Rebased onto net-next 76c4fde24582.
+- v5: https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
+
+Changes in v5:
+- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
+  offload path for a packet that is not encapsulated, so that the tunnel
+  and transport mode outputs record its inner headers; after fraglist
+  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
+  (Sashiko, Willem).
+- Patch 2: check the 6in4 outer IDs against the values the sender wrote
+  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
+  and in transport mode.
+- Rebased onto net-next d5cf954cebe4.
+- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
+  state of the removed header, with and without this series (Sashiko);
+  that is a separate netfilter fix.
+- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
+- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (3):
+  xfrm: unclone the header before the offload path sets SKB_GSO_ESP
+  net: keep the TCP fixed-ID flags on the header they describe
+  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+
+ .../networking/segmentation-offloads.rst      |   8 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
+ drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
+ drivers/net/geneve.c                          |   7 +
+ include/linux/netdevice.h                     |   2 +-
+ include/linux/skbuff.h                        |  13 +-
+ include/net/ip_tunnels.h                      |   1 +
+ include/uapi/linux/bpf.h                      |  16 +-
+ net/core/filter.c                             |   1 +
+ net/core/lwt_bpf.c                            |   2 +
+ net/ipv4/af_inet.c                            |   9 +-
+ net/ipv4/ip_tunnel_core.c                     |   2 +
+ net/ipv4/tcp_offload.c                        |   7 +-
+ net/ipv6/tcpv6_offload.c                      |   5 +-
+ net/xfrm/xfrm_output.c                        |  27 +
+ tools/include/uapi/linux/bpf.h                |  16 +-
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c     | 555 ++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh    | 509 ++++++++++++++++
+ 20 files changed, 1163 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
+
+
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+-- 
+2.53.0
+
