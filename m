@@ -1,74 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679006;
-	b=V/tXCkHT9r/kq3mm54LSGL6n9Lr6TvNRsKIP87JkkaQKmZunNOEjGoEzZsoLshYpxFZT
-	 J3O486OiEHfdyIKQyzmV7DHd5ZHBKdwYfb8+gcyaOZHSs6hRGP7fxvIQYnTykIAOBNiGO
-	 Y3KVuKFFouRc94cTUvUEeP2HNc/DDg0TAwwJTMbNS60OE+IDeMszZffQeeRFz/VTG+v0J
-	 ovsFxqgYn34DrEDU1yB6BnhKZgK3+QMyjIBVDoCsrJCBojfa7NHHK8u1ThJf3WdKmmgia
-	 x70jQB9mJUWy7Otm5h1YGoHO4RC4w89V7REg3D6B0Ym2aklIoKAvG87PKEvjmBAsofA==
+	t=1796679119;
+	b=C3BAcF3fMZGruX/MTsT1DQwH9vryX6rxRC8xelX++5X/+Gm9IfZAKD5hvyrMOWKQyDsd
+	 rDC/PLyj/pR9L19ltM0V6YXZ9zkqeFft5r8QqT/UPl2gu1+uLNEONOmfk/DYOVX9QmnRD
+	 RbkPhxsLqb3fWC7VCDuQtDKtFvwEj636o/YGumTSWZV1pWmKkpZmpjdjB8WBUvw4TLe+e
+	 7aEpPyg6DxgOX0y95WH3dG1hG2aPW7HBgfbtRIhmgz8oq0u6RsSFrdLdGgIh8DW7ASIAq
+	 BRd9ElPRCJGzExfjVvpb37499KT5BPFUJpahtgwUDGoO4vIrkNKSl9QfSEdpAz3MNVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679119;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
-	b=Lj3IIUTJUqRQa9Bg2olEtDyZHeqokgbBfBhTJrvKm99KMyBXbXn5rxeUuNFnPwf+ybkQ
-	 v3XkHsvMyP/dR46m0k/oLKOvbikOvBjHHuO9/nmGxhdxjdLABdBbOWpyJo2IZwATmiOw2
-	 /uw46j/1UBBTRyaQcRAze2+XvTQw3v0PEebs9rxO6T6/awqBwNbEXc3C3VxFKRE4MbaKA
-	 uJ8pnF1WCDBnGrmbjGJFTw3b4y/yi2zmJ5eAB0051BiLf5+4RgU1jsERRgJFx38kdEIO3
-	 hLZ6bPEV6t1wO5XfJJIMyUKtwF4xi09VEW6SR2QL56OQQE1dbrExlBr2SgIFPh7YLjA==
+	bh=ftQYQvT4cHp1mWkHpanfhI8+J8posV0eWyFTI6QLSFY=;
+	b=ZPfHCHYrsmZLdLFBPDpjoswscbHvUpTgKPfma5wait+DlPFxuTbH79QJMH0x5MJrrT5Q
+	 whBIABo7ar3/ePlbHrKcFaMcEZhkFCN1OW51OkDT31RJhMq51/e83MbzVTMqmmj67qEQg
+	 IjCheLuRKK3DwchgdIPZ8EhfSwsMfSOeVOJSDcam0OD9p68VCG9ghIghuIWC0U4mwQ7PU
+	 iquBOBquT0ITOu1VlHXtF2ccNekbF+j2zPyWzML5dtNrC3wOApNddCf40ZqHyYf9ZsCk0
+	 GCb9udjRGCnV7eRnYo2D3pZWCsxnW6MhaeLEv6lP2U1SitwRCRnn0ENt1ijDfPH88pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bOJw/kqM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A03606A687;
-	Mon,  7 Dec 2026 21:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BC942606A31C;
+	Mon,  7 Dec 2026 21:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy3Fj1f7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00A07;
-	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJw/kqM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BA2F11F00A04;
+	Mon,  7 Dec 2026 21:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679005;
-	bh=NJ4C4+EaOyUEqYyWSWmYnQIachW5NDtWE6YO49ItyLE=;
+	s=k20260515; t=1796679119;
+	bh=ftQYQvT4cHp1mWkHpanfhI8+J8posV0eWyFTI6QLSFY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wy3Fj1f7OajTkdKkbo2kHtq28CWbitIqojo18zotz2UYt+LYbLT+1W1yadQKQd4El
-	 n7DFdRoPOBjYYXycIr6xxzx6FfXQkmrcILh93RpduGM00Vset9SAMHm9UA0o8qaboJ
-	 xeQ1s6D2PclcNmx3X49FFFb9js5NNMlEywWVqMFVHpk8FwQ5zCD7f+QdYlgKVSses+
-	 buKaSW2huEgkqMDwpOkMHhcOs2quHSMrxFTO3MT2Q4HdxeiIIiImirJZSKum9TMsBd
-	 qNsud4xX3CdWPBS6Z/4hrbYE8yjQEawzqbhCjaX/1Y0nthRc0w4XnBNOMbwOTI1Hoh
-	 EgTk1TJk5qblg==
-Date: Mon, 7 Dec 2026 21:30:03 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Theodore Y . Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
+	b=bOJw/kqMNlH5i1c2s3bPU0zrtw9XHPVX5LGvfRuxV18f4aKTNDL+hPpYQa6AsSxu9
+	 ytZT1yT1TTDjFQ7JAIa114EYRnKERPBXr2T3ybRIsUTXwKgDOpjnokOyxWpaQ8oLJh
+	 zwTjKxGi3g/X0BuFTJKgb+mjRxx0mWAOgiCs4HSD3TD4BHjoMC0QfJGk25DfQCk0mJ
+	 Yn2VjM0ZJ61EsGG8xn70chDVNa/tyc6NTq9ctztk3oEzro4eJEDedKVelWKh4icq3N
+	 AHVgXBDtPovDIS1O0mqNJukKByjy5J/nkwxTGgULeZ3CAuL22Rx5U0t94lBcoz3Bh9
+	 H7XJaIMItPEgQ==
+Date: Mon, 7 Dec 2026 23:31:55 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev,
-	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-Message-ID: <20261207213003.GF1010416@google.com>
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axcly5HZkwNfrfYJ@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,19 +82,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129024233.2361718-4-koray.fra@gmail.com>
+In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
 
-On Sun, Nov 29, 2026 at 03:42:31AM +0100, koraynilay wrote:
-> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
-> _masks API upgrade for fs/ntfs ([1] and newer versions).
+On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> tpm2sh load is yet to be updated to support trusted keys with policies
+> but this how that would look like:
+> 
+>      data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+>      tpm2sh seal 81000042 sha256 --data "$data" --policy 'pcr(sha256:7)' \
+>             -O pcr.pem
+>      tpm2sh load --kernel pcr-key -I pcr.pem 81000042
 
-Do we really need yet another way to request the same information?  To
-check whether a file is encrypted we already have FS_IOC_GETFLAGS,
-statx(), and FS_IOC_GET_ENCRYPTION_POLICY_EX.
+This is now supported in tpm2sh v1.2.7 that I just released.
 
-Also, the proposed documentation for FS_XFLAG_ENCRYPT also says it is
-for fscrypt, yet this patchset makes ntfs return it for NTFS encrypted
-files (which are unrelated to fscrypt).  If it is intended to have a
-filesystem-specific meaning then the documentation should say so.
+tpm2sh allows to specify more complex expressions too for policies, such
+as 'pcr(sha256:7) or pcr(sha256:5)', and that is the logical next step
+where to head the kernel feature in v2.
 
-- Eric
+It was not possible to implement TPM2_PolicyOr for the first iteration,
+as tpm2sh load --kernel was not yet capable for end-to-end testing,
+and other reasonable user space tools do not exist.
+
+Br, Jarkko
