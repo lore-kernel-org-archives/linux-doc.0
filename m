@@ -1,120 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667320;
-	b=R/uVk4QZxnAPvklZ0UK5L1SJsDgvf9DJ1rOQjiVE3TvDHASlyHxMv6pW5R6ctGRvxBEJ
-	 uKSt5gDdXofg7JLzZ04CSlPzm6uq9bOoWk7q9Za5Mfu89TYDNvn1YInzqBrEpAofr5J/E
-	 Ta5r5TK0p9i4jPKrT+rczpQCldmh1vZX0y06UFs+EphMnzo4UUSNqbcOTO8RI3pVsbbsm
-	 aQECZJZeZkiKJEWXldzIlhbDk+HNExEME1YDr6AJBPy0crJWJ3BvSmKluBcHU21x2XIxr
-	 XEgepwPmn6R8AFqtjOLASW+PuusMkcouovdXZOnct/5YlLpsSk+0PfQ+A4B5NFpb3gg==
+	t=1796667686;
+	b=ONunqrKKWp1rbCHduFO/NJOKC7oXWyY4oyWbYMAkGERI4j914asXvDdCcyyBL8W8NCf+
+	 Pl3UuPtGtX7KcvHSgnhqDIAOaIGWLJqsKyLP02HMo6024mZvosJAfcMZY/RBNoMVeE4h7
+	 0jTX7Nke71fALJgEavczJJt5n7JQ3cbMymUFwcdvrmkz+34el5jITiH1t4XSDfuSqmwaZ
+	 b8hac10fZnHnHNV9Nc2E3LTF3VnQWGWPngbYCkk53GCjsoiHcQFepOj2i3yS+3tt2QxVI
+	 NYyAx+K4eCdXTMkhKP/tGOLVlKtRIbXGjfHNKlrZozUpHPYIUEZ2tueoapy1nudOWNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667320;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-	b=AqIDWL6/nrWCkgvS6H6s4UgwJrVXvrEHO8iwJKZ+ArUQNFDikPljmTmSXhMyK1BDVd7x
-	 28vcZSHuxcm0yp4qkiCPD06ex7auzFnlh+tqZM5n+yssizlYDOvsi/YgRHkCNvV403bO3
-	 ceMfjyHbZ4/HYGHTzZ+EmUqB4hKfdpazS+Uuopumr3YrKk5RFDjiJVVnHs/RKwppIKtK5
-	 f7OZgIkilSKGfxrrQJh0CubAQK0lcftefY5GDIqolBx/4s5gceD1TwlSaxWI0OnBzYDDC
-	 zKNOY5H/7pUf/pwnLDNFHGcPMLveJ9MP1Knq75GRZrV+FQuh5N+9jmM/J3ZY07arjsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667686;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=;
+	b=IswHt2TtO9KlkCM2Ez/4ZSC1w4fEvvdBRI5TiLDcwx6SDPXggtQZoMnwcHIk+Y9LKPSw
+	 a/TApZK8QK1qQufFVk8gSeKEtVSnt8pO117Yh1JdcHDAV+iC4YDpOpDjhyG7MiOZzks66
+	 31UAY8zGvHaRrNSUGZGDhIUzeCkL2fAru9ZQAKyn6g9bbC1rEGS1vJXPAb4UjHOcqhMU6
+	 XPAVLav8KF9zySRQAXkCsB86+f5cDfgIjq0eF52T5nNLrOhyOu617u/xn+c4r4uAWVRDM
+	 kJZdaCQ6X78rR1+tt+TEKG2g6GYNUR3oVG0hmKVwoypMDJ8BI6LWDILYDHrp4f7Ap4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LjSVrP9M;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48160606A682
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 18:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48160606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A32D;
+	Mon,  7 Dec 2026 18:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F052606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LjSVrP9M
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ce12248de51so1468542a12.0
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 10:15:20 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667319; x=1797272119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-        b=v8MWOPzhn7WDqOzGFGESFKDXw8lp54IN6yfoOnMR7R+tXb3DbI6RKJjtb8Mg4xGPlN
-         vXAn/QNfqkDTksQfER7Zee/y8+0ozHVu+tmokdu1gwBI822jN/My2uBq6dzeN8rkEMsi
-         EN8V2M/sOFYGGlNiIQC3uuC2Bu8x4vx97p4hMMivi08AyjUYBFvP+cQrrqlaKNT9+n71
-         TqSnY556MPnKDVPxandkh3FDy7oSagOf2Pa8I+rXqkLOr2bXOW/BUqREq3EgPIoH0cdW
-         RFNJdyW19YkDlKtnVaQYqwv4QAa4AvGbuyAiPvHAdNmsSM5YLsqwey6RylwO0q+OZTWS
-         guhw==
-X-Forwarded-Encrypted: i=1; AL+hErEbD0DEUk/jkd6uzeUIkoAKQ0/Y8LJdg1OMykx706EOt3OUuPOPXHxX5vZexsIcvZfUP/KiYkN/BYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEw3nmlD6fdl/9xdxy0BhP69JV6NqXNwJtMkByZ5fKaMMqQekxZ
-	NG2xfe6FK01E6/0AQWCyUhQxgAJ7WFs0DFlg+PJ9HrT33nEYOqDFDtqnz5MIeP2orHEg/Zuky76
-	7T68CuNHLolaOdcBUCGTaAoaaA1NM6iWUC7kMV3EECffCK1+QZqrZK6YWjwN9tPFs/OruTG7pVi
-	dggNVSStWb+cw+CzfMPLmhlLcrw5fdBJuWnsAbhvTvhVo5hwDQCjg/FkDhhXCtiuUZVLVgCjp1m
-	Pwdt+V71LW3Ssew57Cw
-X-Gm-Gg: AZFdTZe+jXcH67ys876wTHNeHiOVvuGT8GovhS2A68PbUaduVU7pnRFRKrtXUL8ZjkS
-	gJ9B9W8hZSds7lIhQf61mqw7vUWd4AymTjP5S5vVDvn417uHhdVcYEILjg4YA1wM56DEjkhhllj
-	mS3kP64JtiNMoWDSRCSY7dFw6hqVSdhl0dzjMLVsbyBNMAKETgTwwALNBj1hstsihgnxoPuUp0o
-	9rFSFDjiK2rUZHUu+AQ8ox3HhxQACkw2jUvZitTqpVx13owH38DH4fE9PXMtyDBMAnKArIzOysD
-	5+1WJfGFGNXMs9bJcqQ63QrJJcaLkeZ4TzJRc0Guvszl54oua3L3hvTscmmZTxZGcnh8rtgn+GK
-	WfUoi3L41v9Jo8owVvUMDqIj4CTtAMf8O0iHmietipYU0JWjlS5axJJtPv2lV2/hQ6Y6VkSNNfG
-	vkTVsvg9wpuF/8EoPu9gNn6oWrJ3q7AU0Te83OANP/
-X-Received: by 2002:a17:90a:e18b:b0:3b1:2d60:66cc with SMTP id 98e67ed59e1d1-3b5e054af04mr10493150a91.8.1796667319214;
-        Mon, 07 Dec 2026 10:15:19 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bddce9asm124507a91.7.2026.12.07.10.15.18
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:15:19 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b427e5a37dso3416782a91.2
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 10:15:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796667317; x=1797272117; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-        b=LjSVrP9Mc8gLkdPIO1Up2VftagJgD/8aFDNYaIMcfkn9mErogieeCmoKUAknkyxiQo
-         ILzyR7EoaEIsnwaVo4hkZp30tgodOStsIDvzEKm2Pl+AXdIv8jk45ClxI4mXRCq+uwMJ
-         smD9LbC1sPq4NbqjlW1CIcnto9eh4Lwr4mlEo=
-X-Forwarded-Encrypted: i=1; AL+hErFHbcGlq7+bygyvmS+dmEcX52H7GLaUSxZ8kMvlBnmbFPdUnWSTyJ2f3qh6DM57jI/9s6+VZx1WG1c=@vger.kernel.org
-X-Received: by 2002:a17:90b:4b86:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b5e047c31emr10996402a91.0.1796667317117;
-        Mon, 07 Dec 2026 10:15:17 -0800 (PST)
-X-Received: by 2002:a17:90b:4b86:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b5e047c31emr10996358a91.0.1796667316454;
-        Mon, 07 Dec 2026 10:15:16 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf185bsm320267a91.16.2026.12.07.10.15.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:15:15 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: bcm-kernel-feedback-list@broadcom.com,
-	Sander Speetjens <sander.speetjens@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Peter Robinson <pbrobinson@gmail.com>
-Subject: Re: [PATCH v7 3/3] hwmon: add Raspberry Pi PMIC driver
-Date: Mon,  7 Dec 2026 10:15:14 -0800
-Message-ID: <20261207181514.768432-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
-References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com> <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=; b=TfAz3gnRs1cbQKlH6C063C6PbT
+	uS8InOMd8qVPa5si5+xT2hn9RFbyjm02Pa5jpFcLDs3lqNLxwFPknRqpE3Vctv47BX9p3RtDD/c8E
+	tkSYg7t5xCRdXcuX58zJTsL/bhhBkZWPljpEW0TPjhJkZfgFSTdFkl7su9zb4SkJ55VTBRwSUtM0E
+	wpujhU+1RMzNfzusFVLZjSe2GGfiK6wNFrSsS6YCPGpHjCnvYl7eflXQUDBuvX6jBiBfw9lG+RKQX
+	V+HlTBtn7R3yic5unRXmIOtu05YUK6XPjTjyp0Edjg8W7VQ9XH7IBTmGoGjl+Bfa0/IId3aODF0zT
+	zDHXaghg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xadKm-00000006sAi-1Rkk;
+	Mon, 07 Dec 2026 18:21:09 +0000
+Message-ID: <a20d85d3-5e8f-450e-9418-8c6d8d13c486@infradead.org>
+Date: Mon, 7 Dec 2026 10:21:06 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -124,31 +58,61 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>, corbet@lwn.net,
+ skhan@linuxfoundation.org, viro@zeniv.linux.org.uk, brauner@kernel.org,
+ jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
+ Roberto Sassu <roberto.sassu@huawei.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Florian Fainelli <f.fainelli@gmail.com>
 
-On Tue, 01 Dec 2026 20:40:53 +0100, Sander Speetjens <sander.speetjens@gmail.com> wrote:
-> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
-> The PMIC exposes voltages, currents and temperatures exclusively
-> through the VideoCore firmware mailbox interface (property
-> 0x0003009f).
-> 
-> Requires a sufficiently recent Raspberry Pi firmware that
-> implements the structured PMIC ADC property.
-> 
-> The driver:
-> - is instantiated at runtime by the raspberrypi-firmware driver
->   (same pattern as the Pi 5 RTC driver)
-> - reads all channels in a single batch mailbox call
-> - uses a short refresh-on-read cache
-> - exposes the sensors via the standard hwmon sysfs interface
-> 
-> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
-> ---
 
-Applied to https://github.com/Broadcom/stblinux/commits/drivers/next, thanks!
---
-Florian
+On 12/7/26 6:53 AM, Roberto Sassu wrote:
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> new file mode 100644
+> index 000000000000..6748cab485d6
+> --- /dev/null
+> +++ b/fs/digest_cache/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0 OR MIT
+> +config INTEGRITY_DIGEST_CACHE
+> +	bool "Integrity Digest Cache"
+> +	select FSNOTIFY
+> +	help
+> +	  This option enables a new component able to maintain a per inode cache
+
+Might as well remove "new"      ^^^
+or do you plan to submit a patch to remove it after 6 months?
+
+> +	  of reference digests extracted from digest list files. It allows its
+> +	  users to query a digest for a given inode and to make a decision upon
+> +	  the query result.
+> +
+> +	  Digests can be extracted from supported data formats (e.g. a
+> +	  TLV-based format). Support for more formats can be added through
+> +	  third-party kernel modules.
+
+-- 
+~Randy
+
