@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652115;
-	b=HGnTiPoeZNU3iVEqIOhqnJMZ9A/n/iCNjBOVdxyCyh/BweFSJ95AaeUgYg3KFa83UB8U
-	 wtLnKDd/1zJ2hf0vIUqONwPpRZCQichH8EjRWw84k01QcogJ5kMlgDqkB+Kh6Y63HVSmN
-	 O8B4wzocPIf8/qhKbAYaMJyse/PZTARcR4ulxQULRZBVO8NnstY7yS7x5jX6aekWcWIZM
-	 8FVWxXPcFIIKEVYkv3NW0K6PYAyVvANfgnpkXDvUfpiQn+PkOoXflSesy0HiIusOy4ERK
-	 +C0oPwjK21st+FTebyfh3p0vl0P5ak4ItIZUdbwr2DeDWquRg2Nv9AExt5x+zodOUoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652115;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653061;
+	b=gbFcm8B6xLEB4HGVfZ6Rv3LONP52jPYq3fhGTZBPuMI1GgktbltVyrsOGTTS5bXmf010
+	 xreXQJWroImxA17/sc70/KL7dPmQRfeDrcZSIswAsGVTfBKVmnR7CVA08wUL/RpBGQC+S
+	 SXNWCthwYX+1GRPTXkFb7qk8EGZyv9Zb2/9O7gMae6+lSD613d2W5czWqi28lNTLIQiER
+	 gBNNo6Xmvuq4zQ8waD2/LChmtSlXrP/Csggrw3VIfej+2WBwb3dd1VKgWJ10IU20vJdMo
+	 SYTWGNGPzbiqL6k7J1d+KXC7dQlrlMGGaRphvKxxZHwx8eMMUNO+lLvl/p88+vi5V7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-	b=VyaLYsZJVmOrzMs11zBKybbTKDS9QXfu6a2dTy40TVerjDLPMDIsG5dItLXAQv/Wxs/W
-	 bFIZUXALa/OHeUn526SAfmZW1ynjaFCQk11eZUMkbEVFh5Jhd8NxpGXv+RB27vgCj9su3
-	 h/jQifd8qyRwbdeNZcSrc4BWRE8Vdz55/Jsuz310ROxLWfhKyXG1sOKqp51GrqmnUIFoY
-	 R55SBZ8nl3XSTixGYkaoxBiUtVOJzNjZQpCjQBfjMD9MgSGAI4KEuvj0Ew+JFM5F3Z73M
-	 vlxilWWp78LWiKYsgRSklc1pRXXCHPZ1V2U6/ppr1MBDm1uoZBhlHUf2kCMaPjqoK8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KpTFW/mU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+	b=qa85i+QOSvAiADjuSVkhwYn8n2244SHWEGXYtO6Z/QqJnX5Un3TmxqIvlShrKk8QrvPv
+	 zSY1A3JWQNvUc0i2DjIGtIZdjE7fKa5pzFXNiuEXvLXWUPLsI6eMjt9HCpktcdRNVTiak
+	 4PVxI2Kx4agrsruZv7bCdsRb+pRMf/3AeHHc3kEzDlWdIZhXWKN7NwkBjaGTxS+0bEarS
+	 9eeIZMXsbXaSLLdMEa+tN78gNPc5w/7jRDu3rhirmZU/LZo/Y5XDUPYNJTyMah4lKns7j
+	 Efos9SsKT8W8m8NIQ8h2WYcFtfswZXkaRz+X/KIxL1VELZJ5bd3kHEtRqphddXxPwQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="qNH/r7Ba";
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543E8606A31F
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 14:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 543E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50588606A326
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 14:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50588606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KpTFW/mU
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f052ae3c86so20740435ad.1
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 06:01:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796652113; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jUFsSYhXwAiumbkUcP/XQmmE+VBSyLkef0cL1DWFoD3l4C+CT03fgdwFH5KAbVkiYD
-         hIr1MXeBVqz+CeXP9l1QOPpnk6+fREbE7qfmNYPb7bgbj9e4+UtMPBa6dnsVysXznUQl
-         1XkYPQge3lsvEJdl4Teu024/6PZPP/hV7P+ww44JqV7csVQyUkiKW6JYob54urrCRiRI
-         BkVhYdNhPMCGR0BrJbbUxU03y0iv+tMGTpx3M046jcQrIey4DOz0/n7pjpun9OiGXK8W
-         DBUcVZlRRKhKKt2a9UhQUXHxj0+cwN2mRTOuB4WkYQxqvD6L2ugliH+a1zU2sKmqhdtg
-         6haQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        fh=OrdcGavLseFfFCQ8AGMRaykJpew+fvtEop9zsLN3Iw0=;
-        b=ZHRXDBGCqwFDQCWE7iJK1LzZQXu8ueS/qZ5dg0vp4/LjfXbOMPfbx3mMWRrEE4IkBN
-         8jjTVQt74P439ZTlXalapxCnZ9k9ffiRW2NS1N2mH2XSfwYP0O9yvFHb+CkN5kdJOyfS
-         srhZkgEUzJdrqyIFETo0hYlwmbDyEdN0ZuGYBzIL/l+M4cflZOxJUgopBTgh8p8bCzUR
-         gT23NBaU1xv1TSXlU5Fez9krzZNAN6/O850CBQ5j7879G2PORAUykoz7og+fyn7rYbaR
-         /o1mxE6BnZQ7s0x3G3NSmnT8Z5L5fuO8SWIv/q0s1sXxNYmbx4U01M/lFeYl4L6TeLjk
-         CnuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=qNH/r7Ba
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so657663e87.0
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 06:17:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796652113; x=1797256913; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=resnulli.us; s=google; t=1796653059; x=1797257859; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        b=KpTFW/mUx0n8Ng6RwtZYWXlPVHde948e+Ll1Ml1YM/u9ClKQ4FeXFrV8AvdCBTSBnV
-         AjvfFEHeyn5w5C5Od3BG/1fdN+ca1BQXpunanWdIkRj6aIxatSL0w4WYxSWTA0lE3mH1
-         KfKvjfUbTdIM/+rEJfyvwMsZSS9Fq4aJ+8VhoUurjtFfW3Gg4jWBgqKfvJIb+li7Mtwr
-         wAVTgjekoU+drAoDHKKmb0sSszpsRwhthDrRqL9DhnjeJnGcrliaPMAjehqpUfy3pJKV
-         VLW/37Na1s8g2auZwmeV2HEeWMI5gVYqdl2PnzbTBlquECcl5ouJijDyJgk0M4/KPAKY
-         I0Lg==
+        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+        b=qNH/r7Ba+nYifHCcz3wVzxpRV7Dvvuwvw0ALm8XJ2k5j/H1h3tlfTVRDbgu0kOx693
+         D3GxACvoeTO/w1N8m+mQlra4jo7T/I/0w5XPh7ReA8k8M7D/UlSLf29qDu9m6J5EfbQx
+         wGoUnT0saRKONBbjAvCcGB8EhkfvcyoRutF9WjQTeOA7hMy7el+Zro/GWtB1qKs+kfu7
+         cM2y80d4sdg/WBmZh1/NsMGZZteOwIYbkpn/2w379dttjJQ2DVwXdXS6cyCEXnwecIGz
+         TOldyxM25L9+dDxz30hiATdxZ6lwLFj+p5PWAmM92ZFU9FelK/obv32eHtNkFfiz+dGC
+         gZ/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652113; x=1797256913;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796653059; x=1797257859;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        b=Z6Xc0TqxY0B0dnYkO5WqMlbSWseALLng41wbrPsCWZXZUb8kckcFkCmhZ6yDmGxrpr
-         kenuku7feN5mXCAklycsnTxC6uL/GA4F86kG3OoRcaW8YhTy3BrXM71EQA5mRwwDF8cg
-         P/lB/cVs1Us20kDw3D8/Ja4POiM/8RgAZe3XgbqMBBKksklZ8MHZOW2N1nkGSUuADTX8
-         sgK/xQSCRgqwWqNPGaS/oOKaBfn/qGSqXDt8ac9jAwCxwn9PwhLkeEaKYTJZoV3LZz1/
-         mQZE+l8/Qx9tHIxPZuUpkgTqR+nXYOcc4IEaORGPhbVVMgHNfkiCtmOs6ae75a3IEZDM
-         xq1A==
-X-Forwarded-Encrypted: i=1; AL+hErFfUJCH3qQP77wAQPA7Ydz+4uRQDYksJkZB1ImbDUQPoRgF1I5hhnZQIiZFMD69SW6Gf1VdsZaaqVE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW7hnWOGA/S5ScbfAckusjs8npRg/tjxtLFQlnMutih73MJxXU
-	+d9lS+JMTROqaHwPQpQmbzsrDz/ei4RL23cPZoEsVrVdPPHf/IJLvePy180ML/PEfMzEyt3OP08
-	qtvleKn81EvFSF6xlIXzfr+UKn2ugoH0=
-X-Gm-Gg: AZFdTZemGDiui/8JZAvdPRhobNeka8pC3h7tIXbd7NPL3w9fqH+aXY1fy1X8rKx4BVY
-	H2vfj3Wk8q/+Fvywv9uLO4XiTrSH5Bx/ku0Pgo8lHlIfVQTtjCd+FTT8lDvTp2/B5dPK8I+MLuR
-	auR1TGvcYrgQWKJNUYGTFUcxA6icRp7t9WZLVecLEmQK4mPKlZ1Xgvn1UM3d/pdkkTmLX3o/3m7
-	mWtCzXhk5LNT1NA0uNgovboF+Dg6l4b0vgM1wMz+kyjdt7qOPaY1Vrhq7vgsDffVTwjJR/AdG4j
-	pillhogJ7Mkx9aIvEjj9nCvJYCITWwstTWY6fpwSIcyfSh1PDB6Yms9CXJDpv2re0oLFbwCHlVn
-	3mVbH/TWAgev16KlLaDdN5IuhKnwRCgKFoagkZ9NGi1wBiFPVuD3dCz/XlXnJ
-X-Received: by 2002:a17:902:e849:b0:2e4:a360:fcc6 with SMTP id
- d9443c01a7336-2f1ba1a329cmr112542425ad.35.1796652112742; Mon, 07 Dec 2026
- 06:01:52 -0800 (PST)
+        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+        b=TLQNSTHjvVn7tvRDCMEcCsyNQSalczup4Yzs7wGQ8zzuZqbRHbw6xlyg/im/4WpWFe
+         IY8GwIcT5+0Am+57Tw6fX09BjUtfk3RQ9VAS38xK3WmLq0unB5M21d0ufUEHQKYAzD3j
+         ac+4fC80c4PljLhUmSazk5p2iwZaKq4pPeiktNcQDWizFKvzVtrAPh6mwHzhLoS0zMH4
+         TuD8gg9eAnt/w2/ZKPq01OfPtEFDoQV/enOCMA/d++lNZ31I1hQGCp+X4qTwRlfnEyqd
+         TP3RXbd5kFw7KDoQpyczvGOATebjCvk2cN+2i89X0ZXmMmsybidW9hqXjSLYVDm0y6a+
+         5iFA==
+X-Forwarded-Encrypted: i=1; AL+hErHInE3wpOy2a32YAMWjhMLwkryb+rZAVg1oBmYxe2U4OFfpGlYLwlrp/sghpA6LRLxvhkKnKIabV+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHa+nr2/07eGM2UJ7vXDJk7Hrr/bIgclDp+I8FIxmA6W1GNc4Qq
+	FUeAVGFNKFVnVCtoHLkFSfGmpk/2GOGo7q6w2a8NjmHbyvj3BktlTsIphohsUy94GfA=
+X-Gm-Gg: AZFdTZfFXukid17ta6GxZ8M0YR6QJ7IGV3CAlg9Lvbin386tqCRDihdUI7ElZxwTwka
+	3KZxreX0e40yVtfVOxxwcw1M13MxBCo1ajhwdG/UM6LJ2RYrtMPpZvRBFvPg3NrafjLJzizDp0n
+	Iy6rAtgErfhGXxK5qpIRHfR/nT+0TsGiS9CZA2kVFoaZv5jkLwYf6JErXe1hVcAGSm4l62r90te
+	pX2kN1pQ+VuLQc68PanwmQ9nwYKK5RDYd3nZwz5X8itNu0UysikOp6nP5BDfGZOgUNTN7oTKgvU
+	mzGWLqY/2ChgWdDtmOz4jrgtRQZcgYDxWj70IjXjtSIIg1INElkrB4QRqE1Rbz3WVfHMtjHiggQ
+	1HzYNzGWYDWKQOed9h4Yl4z/9FxuNX4Jy124y1eNy1bVHt1ZrFDb6b3QDxF4tC8eZSjUND1+eA2
+	Gxhu9IQNOFRHz3gu4xE5q+H0OhEB4v77fuK0kcbtc28SaX5lfqmUVkuHlFly3Te1E8R9Unr2l6w
+	ZaNxarQsZ8or/pkfpfS3Ss/KAncvPr00osjdqKqd4AneOXs0Q0cBsqWrmcsc7pfD/10lQlFx96B
+	gRMZzXbCRFuU+VlTB2dJS3nnoD3XrCfWfO6s
+X-Received: by 2002:ac2:4bc4:0:b0:5bf:f39f:cfc1 with SMTP id 2adb3069b0e04-5c386188d30mr2750844e87.31.1796653059255;
+        Mon, 07 Dec 2026 06:17:39 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb97sm37233281fa.35.2026.12.07.06.17.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:17:38 -0800 (PST)
+Date: Mon, 7 Dec 2026 15:17:33 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axa9Zw07B2rlh06m@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,523 +111,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-8-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-8-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Mon, 7 Dec 2026 15:01:39 +0100
-X-Gm-Features: Aa3M54qPsxjF82gW_UYVCbqD3bJoxJUn0xlHRD_7S9hkep8gJsFLU8QPQVGxun4
-Message-ID: <CAJ8uoz1PrNomaVevscobj_0TiK473JiQR0eL14bvyhQy9fODTQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 07/15] xsk: Receive with explicit chunk return
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrote=
-:
+Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>>> >> +  # A layout of an evidence object that one vendor defines, given by the
+>>> >> +  # device's family.
+>>> >> +  evidence-vendor-format: extension
+>>> >
+>>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+>>> >artifact of the compilation process?
+>>> >
+>>> >This would be more usable if there was one enum but both this yaml and
+>>> >the driver yaml can contribute values to it. If we made an 'extendable
+>>> >enum' then the values could be full 64 bit ID numbers with the tree
+>>> >coding so that the extension works the same way as a op and record?
+>>> >
+>>> >Though I'm a bit nervous about what happens if something in a driver
+>>> >turns into a standard. It would be nice to be able to make the
+>>> >driver's ID promoted to a global ID without changing the ID. That
+>>> >sounds like something the generator could learn to do later I guess.
+>>> 
+>>> I see your point. Bit if we have 64bit enum value what included the
+>>> family id, we still have per-family namespace of enum values. Hard to
+>>> "promote to global id". We would have to have one range of enum values,
+>>> some of which would be driver, some global. How exactly you see this
+>>> happening?
+>>
+>>I would just do the dumb simple thing, if we put something in a driver
+>>and realise later it was really global, then have some syntax like
+>>
+>>  xx:
+>>    - new_global = 0x1212342345
 >
-> UMEM registration still refuses XDP_UMEM_EXPLICIT_RETURN.
->
-> Accept it with aligned page-sized chunks and no headroom, and install
-> the provider when a socket with such a UMEM binds. A bind that cannot
-> install it fails rather than fall back.
->
-> Only the first socket with an RX ring receives, and later ones get
-> -EBUSY until the provider goes, so the NAPI never sees the receiver
-> replaced. Sockets sharing the UMEM may transmit, in copy mode.
->
-> The provider goes with the queue's last socket, from the freezable
-> buffer pool teardown, so unbind never restarts the queue of a
-> suspended device. Until then, a queue without a receiver drops what it
-> redirects.
->
-> Returns need no wakeup, so recvmsg and poll wake the NAPI only for an
-> empty FILL ring. A wakeup fails with -ENETDOWN once the provider or
-> NAPI is gone.
->
-> Once its fd is closed and its rings unmapped, the receiving socket
-> waits out the NAPI polls and hand-offs that may write to its RX ring.
-> Later hand-offs return chunks without descriptors.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->
-> Notes (v2changes):
->     Changes in v2:
->     - Rename from "xsk: Receive in the device's buffer layout".
->     - Move the XDP_USE_NEED_WAKEUP requirement to patch 5 (Magnus).
->     - Let the provider go with the last socket of the queue, from the
->       deferred teardown of the buffer pool on a freezable workqueue, so
->       that unbind never restarts the queue of a suspended device. v1 let
->       it go with the receiving socket, but a queue that only TX-only
->       sockets used kept it until its pool went (Sashiko). A program detac=
-h
->       right after the last close may now fail with EBUSY for a short time=
-.
->     - Hand-offs and wakeups follow the single owner of a queue, see patch
->       6; need_wakeup reports only an empty FILL ring. Read the NAPI of th=
-e
->       queue under RCU, and mark its writes (Sashiko).
->     - Once the receiving socket closes, give the chunks that the kernel
->       owes it back to the application without descriptors, and drop what
->       the queue redirects until the provider goes (Sashiko).
->
->  include/net/netdev_rx_queue.h |  5 +++
->  net/core/dev.c                |  3 +-
->  net/xdp/xdp_umem.c            |  5 +++
->  net/xdp/xsk.c                 | 82 ++++++++++++++++++++++++++++-----
->  net/xdp/xsk_mp.c              | 85 ++++++++++++++++++++++++++++++++---
->  net/xdp/xsk_mp.h              |  4 +-
->  6 files changed, 163 insertions(+), 21 deletions(-)
->
-> diff --git a/include/net/netdev_rx_queue.h b/include/net/netdev_rx_queue.=
-h
-> index 9415a94d333d..c5cc9d10f0c2 100644
-> --- a/include/net/netdev_rx_queue.h
-> +++ b/include/net/netdev_rx_queue.h
-> @@ -28,6 +28,11 @@ struct netdev_rx_queue {
->  #ifdef CONFIG_XDP_SOCKETS
->         struct xsk_buff_pool            *pool;
->  #endif
-> +       /* Readers without the instance lock, such as AF_XDP wakeups, use
-> +        * READ_ONCE() under RCU. Drivers clear it before netif_napi_del(=
-),
-> +        * and wait for a grace period before they free the NAPI, as they
-> +        * already must for napi_by_id(), so the NAPI stays valid for the=
-m.
-> +        */
->         struct napi_struct              *napi;
->         struct netdev_queue_config      qcfg;
->         struct pp_memory_provider_params mp_params;
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 12e852cc3855..42ed8e2514d2 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -7631,7 +7631,8 @@ void netif_queue_set_napi(struct net_device *dev, u=
-nsigned int queue_index,
->         switch (type) {
->         case NETDEV_QUEUE_TYPE_RX:
->                 rxq =3D __netif_get_rx_queue(dev, queue_index);
-> -               rxq->napi =3D napi;
-> +               /* See &netdev_rx_queue.napi */
-> +               WRITE_ONCE(rxq->napi, napi);
->                 return;
->         case NETDEV_QUEUE_TYPE_TX:
->                 txq =3D netdev_get_tx_queue(dev, queue_index);
-> diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-> index de8a2747ac9f..84caa001ff6a 100644
-> --- a/net/xdp/xdp_umem.c
-> +++ b/net/xdp/xdp_umem.c
-> @@ -145,6 +145,7 @@ static int xdp_umem_account_pages(struct xdp_umem *um=
-em)
->                 XDP_UMEM_UNALIGNED_CHUNK_FLAG | \
->                 XDP_UMEM_TX_SW_CSUM | \
->                 XDP_UMEM_TX_METADATA_LEN | \
-> +               XDP_UMEM_EXPLICIT_RETURN | \
->         0)
->
->  static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
-> @@ -198,6 +199,10 @@ static int xdp_umem_reg(struct xdp_umem *umem, struc=
-t xdp_umem_reg *mr)
->         if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
->                 return -EINVAL;
->
-> +       if (mr->flags & XDP_UMEM_EXPLICIT_RETURN &&
-> +           (unaligned_chunks || chunk_size !=3D PAGE_SIZE || headroom))
-> +               return -EINVAL;
-> +
->         if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
->                 if (mr->tx_metadata_len >=3D 256 || mr->tx_metadata_len %=
- 8)
->                         return -EINVAL;
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 482bb2cd94bf..33d4cbee658d 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -55,7 +55,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
->                 return;
->
->         pool->fq->ring->flags |=3D XDP_RING_NEED_WAKEUP;
-> -       pool->cached_need_wakeup |=3D XDP_WAKEUP_RX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup | XDP_WAKEUP_RX);
->  }
->  EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
->
-> @@ -72,7 +73,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
->         }
->         rcu_read_unlock();
->
-> -       pool->cached_need_wakeup |=3D XDP_WAKEUP_TX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup | XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
->
-> @@ -82,7 +84,8 @@ void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *poo=
-l)
->                 return;
->
->         pool->fq->ring->flags &=3D ~XDP_RING_NEED_WAKEUP;
-> -       pool->cached_need_wakeup &=3D ~XDP_WAKEUP_RX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup & ~XDP_WAKEUP_RX);
->  }
->  EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
->
-> @@ -99,7 +102,8 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *po=
-ol)
->         }
->         rcu_read_unlock();
->
-> -       pool->cached_need_wakeup &=3D ~XDP_WAKEUP_TX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup & ~XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
->
-> @@ -800,9 +804,16 @@ u32 xsk_tx_peek_release_desc_batch(struct xsk_buff_p=
-ool *pool, u32 nb_pkts)
->  }
->  EXPORT_SYMBOL(xsk_tx_peek_release_desc_batch);
->
-> +/* Context: RCU read side, see xsk_mp_unbind() for a provider */
->  static int xsk_wakeup(struct xdp_sock *xs, u8 flags)
->  {
->         struct net_device *dev =3D xs->dev;
-> +       struct xsk_mp *mp;
-> +
-> +       if (xsk_explicit_return(xs)) {
-> +               mp =3D READ_ONCE(xs->pool->mp);
-> +               return mp ? xsk_mp_wakeup(mp) : -ENETDOWN;
-> +       }
->
->         return dev->netdev_ops->ndo_xsk_wakeup(dev, xs->queue_id, flags);
->  }
-> @@ -1404,7 +1415,7 @@ static int __xsk_sendmsg(struct socket *sock, struc=
-t msghdr *m, size_t total_len
->                 return 0;
->
->         pool =3D xs->pool;
-> -       if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-> +       if (READ_ONCE(pool->cached_need_wakeup) & XDP_WAKEUP_TX) {
->                 if (xs->zc)
->                         return xsk_wakeup(xs, XDP_WAKEUP_TX);
->                 return xsk_generic_xmit(sk);
-> @@ -1444,7 +1455,9 @@ static int __xsk_recvmsg(struct socket *sock, struc=
-t msghdr *m, size_t len, int
->         if (xsk_no_wakeup(sk))
->                 return 0;
->
-> -       if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-> +       /* A socket with explicit return receives without driver zero cop=
-y */
-> +       if (READ_ONCE(xs->pool->cached_need_wakeup) & XDP_WAKEUP_RX &&
-> +           (xs->zc || xsk_explicit_return(xs)))
->                 return xsk_wakeup(xs, XDP_WAKEUP_RX);
->         return 0;
->  }
-> @@ -1467,6 +1480,7 @@ static __poll_t xsk_poll(struct file *file, struct =
-socket *sock,
->         struct sock *sk =3D sock->sk;
->         struct xdp_sock *xs =3D xdp_sk(sk);
->         struct xsk_buff_pool *pool;
-> +       u8 need_wakeup;
->
->         sock_poll_wait(file, sock, wait);
->
-> @@ -1475,13 +1489,20 @@ static __poll_t xsk_poll(struct file *file, struc=
-t socket *sock,
->                 goto out;
->
->         pool =3D xs->pool;
-> +       /* Drivers change it from their NAPI */
-> +       need_wakeup =3D READ_ONCE(pool->cached_need_wakeup);
->
-> -       if (pool->cached_need_wakeup) {
-> -               if (xs->zc)
-> -                       xsk_wakeup(xs, pool->cached_need_wakeup);
-> -               else if (xs->tx)
-> -                       /* Poll needs to drive Tx also in copy mode */
-> -                       xsk_generic_xmit(sk);
-> +       if (need_wakeup) {
-> +               if (xs->zc) {
-> +                       xsk_wakeup(xs, need_wakeup);
-> +               } else {
-> +                       if (xsk_explicit_return(xs) &&
-> +                           need_wakeup & XDP_WAKEUP_RX)
-> +                               xsk_wakeup(xs, XDP_WAKEUP_RX);
-> +                       if (xs->tx)
-> +                               /* Poll needs to drive Tx also in copy mo=
-de */
-> +                               xsk_generic_xmit(sk);
-> +               }
+>Ugh, hate this... Will try to figure something else up.
 
-Should this be a fix to net? Without the READ_ONCE in the beginning we
-could have been reading cached_need_wakeup twice in this routine.
+I was thinking about this:
 
->         }
->
->         if (xs->rx && !xskq_prod_is_empty(xs->rx))
-> @@ -1571,6 +1592,28 @@ static void xsk_delete_from_maps(struct xdp_sock *=
-xs)
->         }
->  }
->
-> +/* The pool, and with it the provider, may outlive the socket, see
-> + * xp_put_pool()
-> + */
-> +static void xsk_mp_release(struct xdp_sock *xs)
-> +{
-> +       struct xsk_buff_pool *pool =3D READ_ONCE(xs->pool);
-> +       struct net_device *dev;
-> +
-> +       if (!pool || !READ_ONCE(pool->mp))
-> +               return;
-> +
-> +       rtnl_lock();
-> +       dev =3D pool->netdev;
-> +       if (dev) {
-> +               netdev_lock_ops(dev);
-> +               if (pool->mp)
-> +                       xsk_mp_del_sock(pool->mp, xs);
-> +               netdev_unlock_ops(dev);
-> +       }
-> +       rtnl_unlock();
-> +}
-> +
->  static int xsk_release(struct socket *sock)
->  {
->         struct sock *sk =3D sock->sk;
-> @@ -1592,6 +1635,7 @@ static int xsk_release(struct socket *sock)
->         sock_prot_inuse_add(net, sk->sk_prot, -1);
->
->         xsk_delete_from_maps(xs);
-> +       xsk_mp_release(xs);
->         mutex_lock(&xs->mutex);
->         xsk_unbind_dev(xs);
->         mutex_unlock(&xs->mutex);
-> @@ -1744,6 +1788,18 @@ static int xsk_bind(struct socket *sock, struct so=
-ckaddr_unsized *addr, int addr
->                                 goto out_unlock;
->                         }
->
-> +                       /* A queue with explicit return has one
-> +                        * receiving socket, and none once that one went
-> +                        */
-> +                       if (xs->rx &&
-> +                           umem_xs->umem->flags & XDP_UMEM_EXPLICIT_RETU=
-RN &&
-> +                           (!umem_xs->pool->mp ||
-> +                            xsk_mp_rx_taken(umem_xs->pool->mp))) {
+Say we have extendable enum values, where child adds values prefixed by
+it's family prefix. It is a bit confusing to see such in userspace, as
+the parent values do not have any prefix. So should we add the family id
+prefixes to *all* enum values according to where it is defined?
 
-Do you really need to test for !umem_xs->pool->mp here? Should it not
-always be true when you get here with the RTNL lock held?
+Also, regarding promotion. How likely is that some vendor-specific thing
+(format, etc) is going to get promoted to something "generic"? I would
+rather think that instead something new will replace it.
 
-> +                               err =3D -EBUSY;
-> +                               sockfd_put(sock);
-> +                               goto out_unlock;
-> +                       }
-> +
->                         xp_get_pool(umem_xs->pool);
->                         xs->pool =3D umem_xs->pool;
->
-> @@ -1796,6 +1852,8 @@ static int xsk_bind(struct socket *sock, struct soc=
-kaddr_unsized *addr, int addr
->         xs->sg =3D !!(xs->umem->flags & XDP_UMEM_SG_FLAG);
->         xs->queue_id =3D qid;
->         xp_add_xsk(xs->pool, xs);
-> +       if (xs->pool->mp)
-> +               xsk_mp_add_sock(xs->pool->mp, xs);
->
->         if (qid < dev->real_num_rx_queues) {
->                 struct netdev_rx_queue *rxq;
-> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-> index f7db0d6f788a..fa5e715233ad 100644
-> --- a/net/xdp/xsk_mp.c
-> +++ b/net/xdp/xsk_mp.c
-> @@ -93,8 +93,10 @@ struct xsk_mp {
->          * for, see xsk_mp_rcv()
->          */
->         u32 owed;
-> -       /* Set once: see xsk_mp_add_sock() */
-> +       /* The receiving socket, see xsk_mp_add_sock() */
->         struct xdp_sock *xs;
-> +       /* A socket received on the queue, so no other may */
-> +       u8 rx_taken;
+I think that 2 fields, evidence-format and evidence-vendor-format give
+to the user very clear distinction about what it reads:
+1) evidence-format X -> generic format
+2) evidence-vendor-format A -> vendor/provider specific format
+In unlikely scenario that vendor format A is going to be promoted to
+something generic, X is going to be introduced and both evidence-format
+and evidence-vendor-format can be passed alongside each other? That
+would maintain backwards compatibility.
 
-Nit: should be a bool.
+I would rather like to avoid oddities like mixed enums and promotion.
 
->         /* One node per chunk: chunks that page pools released, from any
->          * context
->          */
-> @@ -385,10 +387,27 @@ static bool xsk_mp_hand_off(struct page_pool *pp, n=
-etmem_ref netmem)
->         struct xdp_sock *xs;
->
->         niov->mp_hand_off =3D 0;
-> -       /* A buffer of the chunk reached the socket, which stays */
-> +       /* An owner outside the NAPI, as a queue restart or an RX error
-> +        * recovery, runs in process context. The read section keeps the
-> +        * socket and its RX ring until this is done, see xsk_mp_del_sock=
-().
-> +        */
-> +       rcu_read_lock();
->         xs =3D READ_ONCE(mp->xs);
-> +       if (!xs) {
-> +               /* Without a receiver the chunk is the application's agai=
-n,
-> +                * and counts against @pp no longer. @pp, and with it the
-> +                * provider, may go once it does, so touch neither after =
-that.
-> +                */
-> +               /* Pairs with xsk_mp_take_fill() */
-> +               smp_store_release(&niov->mp_state, XSK_MP_USER);
-> +               net_mp_release_page_pool(pp, 1);
-> +               rcu_read_unlock();
-> +               return true;
-> +       }
-> +
->         xsk_mp_return(mp, xs, niov);
->         xsk_mp_publish(mp, xs);
-> +       rcu_read_unlock();
->         return true;
->  }
->
-> @@ -410,7 +429,14 @@ static void xsk_mp_stop(struct xsk_mp *mp)
->
->         WRITE_ONCE(mp->rxq, NULL);
->         WRITE_ONCE(mp->fq, NULL);
-> -       /* Wait for wakeups that found the provider or the queue */
-> +       /* Later hand-offs return chunks without descriptors, also if the
-> +        * receiving socket closes after its device went away and finds n=
-o
-> +        * provider to leave, see xsk_mp_release()
-> +        */
-> +       WRITE_ONCE(mp->xs, NULL);
-> +       /* Wait for wakeups that found the provider or the queue, and for
-> +        * hand-offs that found the socket
-> +        */
->         synchronize_net();
->         if (fq)
->                 xp_dma_unmap(mp->pool, XSK_MP_DMA_ATTR);
-> @@ -586,18 +612,39 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct =
-net_device *dev,
->   */
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> -       if (xs->rx && !mp->xs) {
-> +       if (xs->rx && !mp->rx_taken) {
-> +               mp->rx_taken =3D 1;
->                 /* The NAPI acquires the socket once it is set up */
->                 smp_store_release(&mp->xs, xs);
->         }
->  }
->
-> -/* The receiving socket, if any.
-> +/* Whether a socket received on the queue.
->   * Context: RTNL and the instance lock of the device
->   */
-> -struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp)
-> +bool xsk_mp_rx_taken(struct xsk_mp *mp)
->  {
-> -       return mp->xs;
-> +       return mp->rx_taken;
-> +}
-> +
-> +/* The provider stays until the pool goes, see xp_release_deferred(), so
-> + * that the queue restarts from a freezable workqueue. A receiving socke=
-t
-> + * that goes before leaves the queue to drop what it redirects, and
-> + * xsk_unbind_dev() waits for the NAPI before its RX ring goes.
-> + *
-> + * Context: RTNL and the instance lock of the device
-> + */
-> +void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs)
-> +{
-> +       if (mp->xs !=3D xs)
-> +               return;
-> +       WRITE_ONCE(mp->xs, NULL);
-> +       /* Waits for the NAPI polls and the hand-offs that may still writ=
-e to
-> +        * the RX ring of the socket. Later hand-offs give chunks back wi=
-thout
-> +        * a descriptor, so the kernel owes the socket nothing.
-> +        */
-> +       synchronize_net();
-> +       mp->owed =3D 0;
->  }
->
->  /* Context: RTNL and the instance lock of the device */
-> @@ -618,6 +665,30 @@ void xsk_mp_unbind(struct xsk_buff_pool *pool)
->         xsk_mp_detach(pool);
->  }
->
-> +/* Schedules the queue NAPI, which refills from FILL. If the NAPI runs,
-> + * NAPI_STATE_MISSED makes it poll again. Returned chunks need no wakeup=
-, as
-> + * their owner posts them as it lets go of them.
-> + *
-> + * Return: 0, or -ENETDOWN without a NAPI.
-> + */
-> +int xsk_mp_wakeup(struct xsk_mp *mp)
-> +{
-> +       struct netdev_rx_queue *rxq;
-> +       struct napi_struct *napi;
-> +
-> +       /* See &netdev_rx_queue.napi */
-> +       rcu_read_lock();
-> +       rxq =3D READ_ONCE(mp->rxq);
-> +       napi =3D rxq ? READ_ONCE(rxq->napi) : NULL;
-> +       if (napi) {
-> +               local_bh_disable();
-> +               napi_schedule(napi);
-> +               local_bh_enable();
-> +       }
-> +       rcu_read_unlock();
-> +       return napi ? 0 : -ENETDOWN;
-> +}
-> +
->  /* The net_iov of @netmem if it is one of ours; tells by its address */
->  static struct net_iov *xsk_mp_niov(struct xsk_mp *mp, netmem_ref netmem)
->  {
-> diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-> index 46d73fdb40a1..b2e3909f282f 100644
-> --- a/net/xdp/xsk_mp.h
-> +++ b/net/xdp/xsk_mp.h
-> @@ -12,8 +12,10 @@ struct xsk_mp;
->  int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
->                 u16 queue_id, u16 flags);
->  void xsk_mp_unbind(struct xsk_buff_pool *pool);
-> +int xsk_mp_wakeup(struct xsk_mp *mp);
->  void xsk_mp_flush(struct xsk_mp *mp);
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
-> -struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp);
-> +void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
-> +bool xsk_mp_rx_taken(struct xsk_mp *mp);
->
->  #endif /* XSK_MP_H_ */
-> --
-> 2.56.1
->
->
+Makes sense?
+
+[..]
