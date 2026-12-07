@@ -1,89 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657782;
-	b=iGbYwpV6KXnMumsyJDPZK0Kpg+OwQhpdLwh1JEz46qMd04wx6p6CiGzPVAjZ1eW41ieY
-	 7PAJaCGb2A3PJ+EiB1Xx0a6qwmaPFfyU3YP7SErF8gO/00npac371FFIcC56ttcXXZDFC
-	 tA7qw6gar2tiq4Kx89UB9Yh9/4GQWa6BziKvxZByQN1qiWP4jsnoHXY1HR20B7fyvY9ZG
-	 +oBF5VTxY6BUvrEwY0Hfr23UnsjnYGLFOazw+n45dCjZndtXT7hygQd8kkAC9NJE4nRkm
-	 9BJXwiWzL5VxPo3RumlOLZ+Z0IMufWcO82p/o0ae6czrT2g73FdgKHTj3uSE+41arzA==
+	t=1796657804;
+	b=xz9iaRiJwEcxwjbLoAg9jFVWouQ9+qSG7mmAXsmy4J6Q2HoiCMepkX9rvpA3H76xoYqE
+	 cIIYQwZV0Xp6M9nltzZdeHNN5dDEE+oWfj22Qx+LMjSnaRuH8xFu1ahiqzDMJiSI6gH+I
+	 eLxEX5iYJ65awlzoZGuCqfLSIVBKhQIspqxIiupi/fIIwG2JYH6Fc0UK4PNfoCWpcr3wA
+	 TB4TZSACJrrAlTS/M/ABUhpTer/HrqyOyl1UJ4r/S0CGGMifmDK7kry5WoaAihYeWjtgs
+	 I7L3p+xaFNnY+/81lhHh7jw/h2WHfdQ0O/lxMq3PGTSXO7K5DkBJ0hA2eR2ZDXbPYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-	b=JRwgAN/uXI7GNjLywh/NLubo2gUDspNZniSrSydWhzPd4MhbqfaUUy7BNlMbU+F9VAbQ
-	 lyfhnmVITVnIhr+uQspR/7y56wd7N+1TZU2dShNijD6NikSvnwpm170qqeo8RK6DReH9/
-	 7DmsuRAytMEGMzWq6M7bn+VbAB1CT6/efioQuVdpFD0BfBabYN44kgiMYOXEagDeBJ4Bi
-	 BcIRsAQEg4dOdj9LPdRdXeV3w35AkPD7kZkDx25oC3JXxDa4byudDVFbS/P5EDn+sBo7e
-	 VeKy0bYPGEKyHXADj0nBennSbXRa9HFsZkr35FXfQkeK3O5vU1Wt8UstEVnaxSaLUNw==
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References:
+	 MIME-Version:Content-Type;
+	bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+	b=dDCofqvPcDXdowX2Ghq30R2NZCOfISuol5Jmtv7QDnh5BoQnAaSEtk6ebgZmzQYVM5yc
+	 4xq7oWs0xCEeMCI+PGGXxNEodrp8t+YUWOFlqmv7qkNBJCGuXsuXsBWicCLI0iLFyoAEm
+	 8BgFHDlM3iIazKXADaJhjW2O7KPh8FAJgogjcIlCrlinf+Oh2W3t3i4GjtGwKGnsKTmzQ
+	 KmQxEe8BsdbhNbVob9Y4t1VyChmVW/skcByL65DeSXceCO/t/KyOla5BcznapFrqyuShV
+	 CW9XSni19D1CYIzplE0sxMRma01pnYYToHY7obRuFQIcEYo2GstkxyKntHZgfGd71mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lists.scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC9D606A33E
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC9D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2B4606A321
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2B4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so23710705e9.1
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 07:36:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso6047247eec.0
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 07:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796657777; x=1797262577; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=kk0yS9VwfaZNva7sENeiUiQRZ4e60YPt4y1phtpcBLsEfg95lP4fp2jdbAVU/mJyE7
-         91/I58sRx7K9lRDiyLRyYWZ6ijuHN8P7c2DiUSz03DfMEF0L1/HmAQvlZlKnFrYoXXR5
-         THFphzQ+1ssKr4HIZlWNjfCP5gXxWi+xB/4N2AnUMk8XmemlTXPtbhZenGYUbpvYpDAd
-         B97Q3k0dEksjM1ihNFkAtvDyc6qUfGGDH85Z7Eya44PJAz9dmFaJs13vx8u9UNg6/OKk
-         lWszoynQdClETZc0aucm8ntJL2iFUFxbANWIBAthP6DchSl7hT3+RD1oYKTh2AYLrwGx
-         KMmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657777; x=1797262577;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796657802; x=1797262602; darn=vger.kernel.org;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=n/t1C0qYvF+c6bA5o8LAVe5SHEGac/SjZ1N1+6M7SrurPIK9vTlwjy8S1KE55mQaoc
-         ZIPlivYOBAXbdgwh1VgMPG/p0DuY+YMs2kXAN+5UFKvVyPhoN6qzdWCGPO6VPquuKbSh
-         VRqZILiWfMbmYo3IGEmNU1eNqXZfBQMaP4i0Tocr4uVd89aDkMENLhqaLWvvJoK/s6XJ
-         lLw8SjCwWwDRFvj/mbcDgdLY3yWYb6Kg+yTS61nV4z1yzRTNWl/1nTlZZ6f+aMy9+Qsw
-         SJYZ1lxLO7Io4VhAd318+9hoAKicdXfLhqpnaLypWy2V9bpwRYqFFGnKL+Rt5zGcp4Gl
-         bNHA==
-X-Forwarded-Encrypted: i=1; AL+hErHkfV+Y2EnGxNFlkvt2xk07hgf4cgTDYDaUptfmBXeWhyx3lH2+GNwTQYZSFwUK/zrig1zF+j7jlig=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HRBON6jm/VexG/FDluNKIOgKbK3jSo2YEtbRTlT6Mgd/GqKeh
-	I5ZT+Pc47uQFke1cbdPm1oBlEBvEGxXU4CQjmdhi6ODOjC05NtuPuTXJa3wtscwYGjI=
-X-Gm-Gg: AZFdTZe7brT5KzdI5gcQZnfJoixhzqctHMOgmT4az0hhZnidqvx3ZOniXVVCYx0tzdJ
-	8VoBYFPYXZcE7RdoG1lyOgF9mYedgGd89pdZLHM73nv+w4xFqoYf/STIVCb/cEROjZ99oAeLLMW
-	LXLTGaTIiLmJYKEUb68TQnC8En6BuhwvpVJABy42mpf3gA6imH0qEm6J+DKPCuPugcfWIPnH5vF
-	N+R/DpVCbmk8zCBgpAe5s7+Xmxpu3DJygBIu0fXvQzao+f80AGfU0h+69BbUcXoNQkYNgjAlSTG
-	bSO44C5pyw1LV5ynpsC7NnTrBNzA0sjrYJrYFpnXp4g+8c8U5gzFP+eAYVCnfawJVkwV7bd8DWG
-	cqKmdV44aleoqpaXda2gUGxPxn/XyLasG82TIWsTeYZUZv02Gb63oVmBf49IlBOcQoemAntNzqb
-	EHu1/qy7eHDftyBG9l1hmhKfxVlbryo5JKuyx+ry1DkHp2RWg0RlAqxOpRfRsylr0x2xp6qr7pk
-	aHzfRW/oYwKdVpuym6D632Wu47dj6IPatme198cpe2pNqtjrtrkyED40N9ijEjo5qg0LyBIoZ+U
-	6a0ESysWLozsLLy2cIKbNgAirkFmo5nuNsyL2ZSYqNohIBc83n+FB5feqDANcN9mdm4GgimlWRA
-	hNj/2HFxI
-X-Received: by 2002:a05:600c:354f:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbeb8cafc3mr235244135e9.12.1796657777112;
-        Mon, 07 Dec 2026 07:36:17 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.13
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=UGZ9C6OSCw7texUg8QiU66B4jN9699Pd/2kWI85zOa29qvsvca+ZrzDPO+GHs793UL
+         j2c19SRNEhaeR7j/jAENBK3rBuHGS5Q8O2+5QOhTDJuIz0YDd9fEahGQ6z5AAPgBhekG
+         JCQ6pouWOJSACER/fOWCxT6wcphoMIGUuU5h1ZOACHZ5CMYZZEpwOjBqPsoPnmGNLZ0U
+         F0r+tc8TjfERsdy1pgi0Eao7bdxJoCd3glP2y8tCdo7+LGeq9fxG+2DR+GufSbHQ7My8
+         m2Si5SCCRu9WK533LD8MbHxRREzdK+BVgEVRgPD1jsa0l3VwNNk8gOvRFqye2cUJ/005
+         K3wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657802; x=1797262602;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=H5olHCnf1oLXto/MGeeJWLIM7U22mtUb2hEBo6aI49x7CuhFMiVTTAxUp09LL1lFkT
+         ITPgVxU44hdVK4FxMXXyuSgsSMUGVB4LArQbpyofCj9iWnVvp+VsbW7Eu3V1Fv6a0sxu
+         oPzOwRvGF/CtTuvD3A7DCm9etAndkagk5R82loRYrDXbmuvfur1uY0bbEtcacUQLjDb1
+         OEjo0iIryzfGJOjzHBkWWAYybs42XRTF73+1/07grEbVC3i4foPv+iDvomA/kkV6nroA
+         bt3nt/B4E2xSVZM/+12Lssecc9G1IZsHlhnEx8LhvIxA0pQxNdZDV52NDTFf5gjmc8TF
+         VnZg==
+X-Forwarded-Encrypted: i=1; AL+hErFLLV/USqvBLSha62rQ/Jdg3mctlTcBBu5iT7BeQx/hQCzGu9G5Hu8tjgsO9xXD6HILWLNBuX81qTQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpNZb6CU1A5oC1TWUbZSkXeSbcbnFyplcQz0RxUsKTMY8nmPDq
+	csRRdNwI+sXArD/ZwFMOi9mH8V4uC5p1EauXTwC7WlJmKBSEM73FDLhe
+X-Gm-Gg: AZFdTZfpH3gpYox3VLhIlbi1IRuBPF9AcWxsHfcSxKsD0rTyiV/nIBKjm9jHtx2o3L9
+	DNO3lB0lNdhKZPqXC1csgxnchBUzeigb+PUHXdrTm8Rwwb6UhFHqiX1513HvPseYTg2RQV8S/Su
+	Io18ytIxhNiIcmKeyOb/XOYh7Bx9KjY+JOC+RBH+V38BYbPnsnv0cu/wXQqWkjkVYvUVf+VXh66
+	JFVpuRqZS43SQF//ZH4yPUL7CPFT+Qph0K1J4rrwtEXvHdLnZLBZzZxI2n4QixmvfBdzioE/C4A
+	c3wkeuyZQ88qtqJHgpLh/PBJwoRijAKqeOZpLNOnYGprzE+71jsXKa/qRWv5HlkKWbXVk1yagXq
+	0/xCXiE1lsbY6LDNCufBN4Y6SfoHtnK9smYBD3syugPWuOUjNDRITVaoaK3xWYs/34GsHxZVi4V
+	PrsUyRF0S+pxwo3KbQw3ZtHULgDQ7S25p8jV6CSC5zVHbyxZ7+9JceXJIiJjoQPSKiLNtIX8gNe
+	karAIjHTd8IlSKRTK4zxyeBp5C0gdOhtCoCuj/vtnjNKGw6lSNcyF5qtJZ2nrP3R2qSXQleyaRY
+	ff/mowaEpkobSqKHqCQrWi+qL28=
+X-Received: by 2002:a05:693c:62cf:b0:387:465a:8e77 with SMTP id 5a478bee46e88-3875218dc24mr10834863eec.16.1796657802232;
+        Mon, 07 Dec 2026 07:36:42 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm71205748eec.18.2026.12.07.07.36.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:16 -0800 (PST)
-From: Avi Kivity <avi@lists.scylladb.com>
-Date: Mon, 07 Dec 2026 17:35:52 +0200
-Subject: [PATCH v2 2/2] kho: allow disabling KHO at runtime
+        Mon, 07 Dec 2026 07:36:41 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
+	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+	Christian Brauner <brauner@kernel.org>, "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+	Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, Sashiko <sashiko-bot@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Date: Mon, 07 Dec 2026 20:53:27 +0530
+Message-ID: <se09unbk.ritesh.list@gmail.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org> <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,351 +120,51 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
-References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-In-Reply-To: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-To: linux-mm@kvack.org, kexec@lists.infradead.org, 
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Avi Kivity <avi@scylladb.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=10732;
- i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=LIj1UmW1BrmpS2toanAUlaApxoC9gffVxJ7jOpb2lDA=;
- b=bZO91i13bkO165s3uuV3OoVWXc7mDGoPYou0LZVut8CBUUM+zZ2qpivoPfPRkAbjhU2J20++e
- 5ZJeJFaQ+CwDTcrkVp8i0HuR6zQynJyKLs3M0O/dOp9Tvqw8vMiM/O9
-X-Developer-Key: i=avi@scylladb.com; a=ed25519;
- pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
+Content-Type: text/plain
 
-From: Avi Kivity <avi@scylladb.com>
 
-When KHO is enabled, its bootmem areas are released to the page allocator
-as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
-memory available to unmovable kernel allocations, which hurts workloads
-that mlock() most of memory, even when kexec handover is never used.
+++linuxppc-dev
+  ...will help if affected arch mailing lists are also put in cc please.
 
-Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
-writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
-with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
-since unmovable allocations may now land in the former bootmem areas.
+"David Hildenbrand (Arm)" <david@kernel.org> writes:
 
-Disabling is refused with -EBUSY while a kexec image is loaded, since its
-segments may live in bootmem with checksum verification skipped, and when
-live update is enabled, since it relies on KHO to carry its state. The
-kexec lock is held while switching KHO off to serialize against
-kexec_file_load(), which consults kho_is_enabled() when placing segments
-and deciding whether to verify checksums. It is dropped before releasing
-the bootmem areas, so crash kexec and crash hotplug updates are not
-blocked by the scan.
+> With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+> huge pages. If it ends up not reserving anything, it sets
+> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+> the hugetlb CMA area exists.
+>
+> However, if the architecture does not support hugetlb CMA,
+> hugetlb_cma_reserve() only warns and returns, but leaves
+> hugetlb_cma_size as set by the command line.
+>
+> Consequently, we skip the boot-time allocation of gigantic huge pages,
+> which matters on architectures where gigantic huge pages are allocated at
+> boot, like powerpc with the hash MMU in an LPAR, where the firmware
+> provides 16G pages. Further, we disable demotion of small huge pages and
+> don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+> at all.
+>
+> This only affects architectures with gigantic huge pages but without
+> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+> an LPAR.
+>
+> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+> the other paths that don't reserve anything.
+>
+> This has low urgency, as it requires passing hugetlb_cma= on one of these
+> architectures. No need to CC stable.
+>
+> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Disabling is refused with -EOPNOTSUPP after a KHO boot: the bootmem
-pageblocks are then made MIGRATE_CMA without being accounted in
-zone->cma_pages, and early CMA areas managed by mm/cma.c may have been
-placed inside bootmem, so they cannot be released blindly.
+Thanks! That explaination make sense.
+For Hash on LPAR the gigantic hugepages comes from firmware & DT.
+So, if someone passes hugetlb_cma= there, then we should ensure that if
+arch doesn't support it, we reset hugetlb_cma=0, otherwise the boot-time
+allocations of gigantic hugepages on that platform gets skipped.
 
-After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
-are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
-memory or new preservations. Readers of kho_bootmem_cnt snapshot it with
-READ_ONCE(). kho_enable is no longer __ro_after_init and is accessed with
-READ_ONCE()/WRITE_ONCE().
+Feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Avi Kivity <avi@scylladb.com>
----
- Documentation/ABI/testing/sysfs-kernel-kho      |  13 +++
- Documentation/admin-guide/kernel-parameters.txt |   2 +
- MAINTAINERS                                     |   1 +
- kernel/liveupdate/kexec_handover.c              | 144 +++++++++++++++++++++++-
- kernel/liveupdate/kexec_handover_debugfs.c      |   8 +-
- 5 files changed, 162 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-new file mode 100644
-index 0000000000000..994333c284d76
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-kho
-@@ -0,0 +1,13 @@
-+What:		/sys/kernel/kho/enabled
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	linux-mm@kvack.org
-+Description:
-+		Reads 1 if Kexec HandOver (KHO) is enabled, 0 otherwise.
-+
-+		Writing 0 disables KHO and returns its bootmem areas, which
-+		are otherwise restricted to movable allocations, to general
-+		use. This fails with -EBUSY while a kexec image is loaded or
-+		live update is enabled, and with -EOPNOTSUPP if the kernel
-+		was booted via KHO. Once disabled, KHO cannot be enabled
-+		again until the next boot; writing 1 then fails with -EINVAL.
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae980..587e926d5ca27 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3021,10 +3021,12 @@ Kernel parameters
- 	kho=		[KEXEC,EARLY]
- 			Format: { "0" | "1" | "off" | "on" | "y" | "n" }
- 			Enables or disables Kexec HandOver.
- 			"0" | "off" | "n" - kexec handover is disabled
- 			"1" | "on" | "y" - kexec handover is enabled
-+			KHO can later be disabled at runtime, releasing its
-+			bootmem reservation, via /sys/kernel/kho/enabled.
- 
- 	kho_bootmem=	[KEXEC,EARLY]
- 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
- 
- 			Defines the size of the KHO boot memory region. The
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c498..713a4b7693fe3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14788,10 +14788,11 @@ M:	Pratyush Yadav <pratyush@kernel.org>
- R:	Alexander Graf <graf@amazon.com>
- L:	kexec@lists.infradead.org
- L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
-+F:	Documentation/ABI/testing/sysfs-kernel-kho
- F:	Documentation/admin-guide/mm/kho.rst
- F:	Documentation/core-api/kho/*
- F:	include/asm-generic/kexec_handover.h
- F:	include/linux/kexec_handover.h
- F:	include/linux/kho/
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index 42c6609a1766a..c972c764aa8b3 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -17,10 +17,13 @@
- #include <linux/count_zeros.h>
- #include <linux/kasan.h>
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
- #include <linux/kho_radix_tree.h>
-+#include <linux/kobject.h>
-+#include <linux/liveupdate.h>
-+#include <linux/sysfs.h>
- #include <linux/utsname.h>
- #include <linux/kho/abi/kexec_handover.h>
- #include <linux/kho/abi/kexec_metadata.h>
- #include <linux/libfdt.h>
- #include <linux/list.h>
-@@ -65,15 +68,15 @@ union kho_page_info {
- 	};
- };
- 
- static_assert(sizeof(union kho_page_info) == sizeof(((struct page *)0)->private));
- 
--static bool kho_enable __ro_after_init = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
-+static bool kho_enable __read_mostly = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
- 
- bool kho_is_enabled(void)
- {
--	return kho_enable;
-+	return READ_ONCE(kho_enable);
- }
- EXPORT_SYMBOL_GPL(kho_is_enabled);
- 
- static int __init kho_parse_enable(char *p)
- {
-@@ -804,14 +807,14 @@ static phys_addr_t __init bootmem_size_node(int nid)
- 	return round_up(size, BOOTMEM_ALIGNMENT_BYTES);
- }
- 
- bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
- {
-+	unsigned int i, cnt = READ_ONCE(kho_bootmem_cnt);
- 	phys_addr_t bootmem_start, bootmem_end;
--	unsigned int i;
- 
--	for (i = 0; i < kho_bootmem_cnt; i++) {
-+	for (i = 0; i < cnt; i++) {
- 		bootmem_start = kho_bootmem[i].addr;
- 		bootmem_end = kho_bootmem[i].addr + kho_bootmem[i].size;
- 
- 		if (phys < bootmem_end && (phys + size) > bootmem_start)
- 			return true;
-@@ -2112,5 +2115,138 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
- 
- 	ret = kho_walk_bootmem(kbuf, func);
- 
- 	return ret == 1 ? 0 : -EADDRNOTAVAIL;
- }
-+
-+/**
-+ * kho_disable - Disable KHO at runtime and release the bootmem areas
-+ *
-+ * The bootmem areas are kept as MIGRATE_CMA so that they can only hold
-+ * movable allocations, which leaves less memory for unmovable kernel
-+ * allocations. This hurts workloads that mlock() most of memory. Users that
-+ * do not need kexec handover can give that memory back to general use here.
-+ *
-+ * KHO cannot be re-enabled afterwards, since unmovable allocations may land
-+ * in the former bootmem areas.
-+ *
-+ * Return: 0 on success, -EBUSY if a kexec image is loaded or live update is
-+ * enabled, -EOPNOTSUPP if the kernel was booted via KHO.
-+ */
-+static int kho_disable(void)
-+{
-+	unsigned int i, cnt;
-+	int err = 0;
-+
-+	/*
-+	 * Holding the kexec lock serializes against kexec_file_load(), which
-+	 * places segments into bootmem and skips checksum verification based
-+	 * on kho_is_enabled().
-+	 */
-+	if (!kexec_trylock())
-+		return -EBUSY;
-+
-+	if (!kho_enable)
-+		goto out_unlock;
-+
-+	/*
-+	 * After a KHO boot, the bootmem pageblocks were made MIGRATE_CMA
-+	 * without being accounted in zone->cma_pages, and early boot CMA
-+	 * areas managed by mm/cma.c may have been placed inside bootmem.
-+	 */
-+	if (is_kho_boot()) {
-+		err = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	/*
-+	 * A loaded image may have segments in bootmem and no checksums, and
-+	 * live update relies on KHO to carry its state over.
-+	 */
-+	if (kexec_image || liveupdate_enabled()) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
-+
-+	WRITE_ONCE(kho_enable, false);
-+
-+	/*
-+	 * Stop treating the former bootmem areas specially: preservations
-+	 * there are now allowed and hotplugged memory is not made CMA.
-+	 */
-+	cnt = kho_bootmem_cnt;
-+	WRITE_ONCE(kho_bootmem_cnt, 0);
-+
-+	/*
-+	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
-+	 * rather than hold it across memory hotplug locking and the long
-+	 * bootmem scan below, where it would make crash kexec and crash
-+	 * hotplug updates fail their trylock.
-+	 */
-+	kexec_unlock();
-+
-+	for (i = 0; i < cnt; i++) {
-+		unsigned long start = PHYS_PFN(kho_bootmem[i].addr);
-+		unsigned long end = start + PHYS_PFN(kho_bootmem[i].size);
-+
-+		release_cma_pageblocks(start, end);
-+	}
-+
-+	pr_info("disabled, released %u bootmem areas\n", cnt);
-+	return 0;
-+
-+out_unlock:
-+	kexec_unlock();
-+	return err;
-+}
-+
-+static ssize_t enabled_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			    char *buf)
-+{
-+	return sysfs_emit(buf, "%d\n", kho_is_enabled());
-+}
-+
-+static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	bool enable;
-+	int err;
-+
-+	err = kstrtobool(buf, &enable);
-+	if (err)
-+		return err;
-+
-+	if (enable)
-+		return kho_is_enabled() ? count : -EINVAL;
-+
-+	err = kho_disable();
-+
-+	return err ? err : count;
-+}
-+
-+static struct kobj_attribute kho_enabled_attr = __ATTR_RW_MODE(enabled, 0600);
-+
-+static struct attribute *kho_attrs[] = {
-+	&kho_enabled_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group kho_attr_group = {
-+	.attrs = kho_attrs,
-+};
-+
-+static int __init kho_sysfs_init(void)
-+{
-+	struct kobject *kobj;
-+	int err;
-+
-+	kobj = kobject_create_and_add("kho", kernel_kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	err = sysfs_create_group(kobj, &kho_attr_group);
-+	if (err)
-+		kobject_put(kobj);
-+
-+	return err;
-+}
-+late_initcall(kho_sysfs_init);
-diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
-index 3a91c47ad7a6d..4d2c04aaae04d 100644
---- a/kernel/liveupdate/kexec_handover_debugfs.c
-+++ b/kernel/liveupdate/kexec_handover_debugfs.c
-@@ -76,20 +76,24 @@ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob)
- 	}
- }
- 
- static int bootmem_phys_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].addr);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_phys);
- 
- static int bootmem_len_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].size);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_len);
-
--- 
-2.56.1
 
