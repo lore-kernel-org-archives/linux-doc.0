@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796663947;
-	b=KZAykbJTq6QAhwhUnwViuak6PUHja6V/ZCqeZjhU1nETuLJpxkB17V2GDePxMn/OkjX3
-	 9LMdMlw/rn2oe71t2Z9Dvy8PzTwt8Y8Mntu+QX5tObSW4OOfV+Cv4DkeKN8RdkjKQNeRE
-	 X8qOxQP9Bs9lRB6NTZv4H9rBHYfePfq7GanuQn9u39rbm+QsIyzzKv9hUDa+5kcN5HQnT
-	 pHiqHWbSGWjvNK2bVVYF1tBPJO2RpNZXe/XD2VnoP7YgKfhYFFfSiAsesUD1Frek2vYH8
-	 D+TE29dJhIfCuoaDvfih4ZjJKSc0CdahB6NPkfZ198H049przmGTxF9LLkjuUgDd1pQ==
+	b=R/01UDRsFo5KDDKsf7wpA/pUDrkHq21K44rByWXibWdtAEORiGiEcdmcOL0J6W1OyYQr
+	 Ox2VOgdyYBx08ZM2WguKUncBMlUjnnOYsunlaXMsf3Bi/NdEmeqiZfLLwpWN5TeW6eUo+
+	 /CJlvajlA8nOmn5nXodtUlYVawix6su2k5mK9UM+PdBH+hUQ2bnXu0QpTK70rmgAa/nZj
+	 0OKhMCtkZvGIsFKhB/xL+QYILNdDcf/dOh+SuNu636C40bCioMl0zSAxzfPiIdQ2y+cKY
+	 QHtnsp/dCYVRCZUAzwGlm7kIHw0tAOyH98t9TveUXN70N3/j1FCv1jq0CMqviV9Emcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796663947;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Infomaniak-Routing;
-	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
-	b=F3UotQqIvFXxfsVcC/97gIqGmRTAdlTxL4VagnjgM7EJkh37sfQ43k8A4lXUNrgM4x5I
-	 nMi3YMREm6dG9I/RZS0aL/31I7U15ja1EGozdmhNNe+6oTDCiJv6NPY1shgrGAJmxyOpK
-	 Cd7Pl7HT8ewwpZN9j9tlZVvXKF6uiLAb6+NR17jHGg3POmd0+rSFydqS3vSnShor4XQDf
-	 OdKK6F4KtEd6iw8v49/6cy4WjpNc7bHsbNSQ9nzNHOZNb6WYcQqIGhqd0ubDrC2sBloMz
-	 s7wnVhqAJP6yCoopIc7j2ONa35F1mG2WB4eQn7+AW+FQ6m7Qqzz819UG3TuWfLOIPrQ==
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=0xwAibg8r8lCTA6qENc6bFq7PtQGjRVbfN/NC80lVDk=;
+	b=gJhQpR8lEp9ScNxQ36hgEa7Rc69CxbbumG4JhG/qdHg3ZFT2eARPcX0g8F/2cUUl/7Zt
+	 MwDzdgq6dbIYGJ3SklV1uuHELT8aLeTngcVOpJPTJQn2/yITUmheRj9ryAvFIShaTOUA0
+	 2I0BsH7yEZbHmbuzpAbYuCXoKDs5V56e2gSh0kVGb9HUjqwPU2oy0sfFXMGyOyUBT6MWj
+	 MDrHdPoy2ruFn/iwCcgWHDVktgB5oY4Qwk9FxOGKOsZjbagZOW3pW1FEl//dTb0xLueKK
+	 Zp1o3MrmJrypHi0j+U8YhvfdEHXO/uAij+dCub6mYn8rHyw8rAlfq6ceoDE1x+/vzGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=digikod.net;
 	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OF9qwLW+;
 	arc=none smtp.remote-ip=84.16.66.175
 Received: from smtp-42af.mail.infomaniak.ch (smtp-42af.mail.infomaniak.ch [84.16.66.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26108606A32F
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 17:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26108606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C398606A31D
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 17:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C398606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OF9qwLW+
 Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjb2YYzz2g6y;
-	Mon,  7 Dec 2026 18:18:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796663939;
-	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ljupt9A+44VwH5+V+rfJK+8akJwlkteLu49qspNEU0Qu0MuO1dWNwtH2tPiIDPV9U
-	 Ac5O4oFIdVHAp4qkwrSLz1u4Nj1YwCNdU8Rs8BFUHqzfnSVw3d2Tai6qrzuaoaiVp8
-	 9AJEoEWaHDgJIEbncgdW5+yKuFkwV+QTKhddgSyk=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjY5jryz159;
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjY4ZWMz2fs4;
 	Mon,  7 Dec 2026 18:18:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796663937;
+	bh=0xwAibg8r8lCTA6qENc6bFq7PtQGjRVbfN/NC80lVDk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=OF9qwLW+ItViY38vEarxckAO91AfvnJ5U8bsconfRoTvKcAEKDhfG/ddvnh6Vfyob
+	 lMY9mGqcIoVjdwC7uxGUltl/09Y2kWgdRU14QILW/o08dPixcZOMe2ZbHLBERt/+pG
+	 HwRjPLqI1Mx1kB+eL4PgK5N8xRVHR2AeoXQLsIZA=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjW1xw5z157;
+	Mon,  7 Dec 2026 18:18:55 +0100 (CET)
 From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
 To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
 Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
@@ -69,11 +69,9 @@ Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH v2 1/2] landlock: Document delegation through io_uring personalities
-Date: Mon,  7 Dec 2026 18:18:47 +0100
-Message-ID: <20261207171850.2666336-2-mic@digikod.net>
-In-Reply-To: <20261207171850.2666336-1-mic@digikod.net>
-References: <20261207171850.2666336-1-mic@digikod.net>
+Subject: [PATCH v2 0/2] landlock: Document the threat model
+Date: Mon,  7 Dec 2026 18:18:46 +0100
+Message-ID: <20261207171850.2666336-1-mic@digikod.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -87,67 +85,46 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Infomaniak-Routing: alpha
 
-A thread can select an io_uring personality to open a file on behalf of
-a sandboxed thread.  Applicable Landlock checks use the domain saved at
-registration without changing the submitting thread's own domain.
+Whether Landlock should deny an operation depends on the active policy
+and the credentials used for that operation. This series documents that
+distinction without changing enforcement or the ABI.
 
-Document this delegation next to file descriptor rights to distinguish
-it from passing an already-open file.  A personality retains its saved
-credentials, so enforcing a policy later does not update the domain used
-for delegated opens.
+Patch 1 follows up on Günther Noack's io_uring documentation [1]. It
+shows how a submitting thread can open a file on behalf of a sandboxed
+thread by selecting a registered personality.
+Patch 2 describes how to distinguish a policy bypass from a compatibility
+bug or a limitation. The two patches keep guidance for sandbox authors
+separate from guidance for reporters.
 
-This follows up on the standalone documentation patch by Noack [1] and
-the discussion of delegation [2].
+The revised text was drafted with AI assistance from the mailing-list
+reviews and checked against the io_uring and Landlock implementations.
 
-Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
----
+Günther and Jens, does the revised wording in patch 1 capture the
+delegation example and registration order clearly?
 
-Changes since the standalone io_uring patch:
-- Narrow the credential discussion to explicit personality selection for
-  a delegated file open and explain why registration order matters.
-- Place the subsection after "Rights associated with file descriptors"
-  rather than under "Current limitations".
----
- Documentation/userspace-api/landlock.rst | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+[1] https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com
 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 7cc5fde48262..5a1b99e89e31 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -8,7 +8,7 @@ Landlock: unprivileged access control
- =====================================
- 
- :Author: Mickaël Salaün
--:Date: November 2026
-+:Date: December 2026
- 
- The goal of Landlock is to enable restriction of ambient rights (e.g. global
- filesystem or network access) for a set of processes.  Because Landlock
-@@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
- descriptors between processes, keeping their Landlock properties, even when some
- of the involved processes do not have an enforced Landlock ruleset.
- 
-+Delegating io_uring requests
-+----------------------------
-+
-+A sandboxed thread can register an :manpage:`io_uring(7)` personality
-+with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
-+on its behalf.  The submitting thread selects the personality in the
-+submission queue entry.  Any applicable Landlock checks on the open
-+use the domain saved at registration.  Sharing the ring FD does not
-+select a personality or change the submitting thread's domain.
-+
-+Register the personality after enforcing the intended policy.  A
-+personality registered earlier retains its original credentials;
-+selecting it does not apply Landlock restrictions added since
-+registration.
-+
- Compatibility
- =============
- 
+Changes since v1:
+https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+- Classify the documented operation under the applicable domain, not
+  just its effect. Loss of inherited restrictions does not require an
+  explicit domain transition (pointed out by Günther Noack).
+- Distinguish intentional TSYNC policy replacement from unexpected
+  loss, and clarify that userspace chooses best-effort fallback.
+- Shorten the model, drop the sandbox-construction guidance and avoid
+  repeating limitations (feedback from Jann Horn and Günther Noack).
+- Add patch 1 to explain io_uring delegation in the userspace guide.
+
+Mickaël Salaün (2):
+  landlock: Document delegation through io_uring personalities
+  landlock: Document the access-control threat model
+
+ Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
+ Documentation/userspace-api/landlock.rst | 21 +++++-
+ 2 files changed, 110 insertions(+), 5 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
 2.56.1
 
