@@ -1,77 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663947;
-	b=R/01UDRsFo5KDDKsf7wpA/pUDrkHq21K44rByWXibWdtAEORiGiEcdmcOL0J6W1OyYQr
-	 Ox2VOgdyYBx08ZM2WguKUncBMlUjnnOYsunlaXMsf3Bi/NdEmeqiZfLLwpWN5TeW6eUo+
-	 /CJlvajlA8nOmn5nXodtUlYVawix6su2k5mK9UM+PdBH+hUQ2bnXu0QpTK70rmgAa/nZj
-	 0OKhMCtkZvGIsFKhB/xL+QYILNdDcf/dOh+SuNu636C40bCioMl0zSAxzfPiIdQ2y+cKY
-	 QHtnsp/dCYVRCZUAzwGlm7kIHw0tAOyH98t9TveUXN70N3/j1FCv1jq0CMqviV9Emcw==
+	t=1796664251;
+	b=O0JRBUKX9uxqcYmHz1bUc+3hk8D6Uemt3VBxRT3uyC+2fPwIFmgqtYmxgR6LUr4hWYXF
+	 DA1pXOj5pnmI+na5G/NLAzyDEXizqx2icKhcj/OihNBCKg1xga/kglqXA65asthB1wna5
+	 CBGOeKG6RWPBN1qWqrCqfo/qzS4YpuKNSoc7FSk9mpR9KN7Ya+7c4sPONdgBZ6BpzA8ZD
+	 2azUPpNN/D2JoZu+qdnKNp+3W/gEZKKeRcaEStZiNJECaKQkbWenTINY8AZglHn5ykMCb
+	 Rmg8d2dnfOAx4G2OVa01ZnlXaNUgPWOhR6NmNxFCwZypQmNj7Yb/3mGjgnLYfDR8JVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663947;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=0xwAibg8r8lCTA6qENc6bFq7PtQGjRVbfN/NC80lVDk=;
-	b=gJhQpR8lEp9ScNxQ36hgEa7Rc69CxbbumG4JhG/qdHg3ZFT2eARPcX0g8F/2cUUl/7Zt
-	 MwDzdgq6dbIYGJ3SklV1uuHELT8aLeTngcVOpJPTJQn2/yITUmheRj9ryAvFIShaTOUA0
-	 2I0BsH7yEZbHmbuzpAbYuCXoKDs5V56e2gSh0kVGb9HUjqwPU2oy0sfFXMGyOyUBT6MWj
-	 MDrHdPoy2ruFn/iwCcgWHDVktgB5oY4Qwk9FxOGKOsZjbagZOW3pW1FEl//dTb0xLueKK
-	 Zp1o3MrmJrypHi0j+U8YhvfdEHXO/uAij+dCub6mYn8rHyw8rAlfq6ceoDE1x+/vzGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664251;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=2yApBmV8Opdr0mjI+gfyKqy4Uzk891hMY0CjO63KXmQ=;
+	b=hjjZciEoZGdkBJgMCNfwInUO5wJGYTyvNJ9ZoThsKOfbdIGtju9KBHtAyjhgVu09t2fA
+	 iIilIT8NdNHUrEQumFCD2SDMllMJqKYB2YBXLhUFbwOfGeCGqLkwefn4fPTgi3mcWabFL
+	 GZWBEIKLdFr55F3+xc1GmyQ8YR/42AgzBHb7eiKmYStjUuETfIBstnuVEcaMs9gLbCXuW
+	 4iGPbCJFW0dhs3OnKsxn+ytZdnFQJey/qgKdlDAuTl08LRe4rJDySIB0qFnxFpJcittqk
+	 Nxn9rJuDNlNiGi+dUJfqiqpdmhDrLlZMhovFzBh3MUmHcR2UwUPHREKfuGsohhkItwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OF9qwLW+;
-	arc=none smtp.remote-ip=84.16.66.175
-Received: from smtp-42af.mail.infomaniak.ch (smtp-42af.mail.infomaniak.ch [84.16.66.175])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dWwR3VBr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fU+JVG3F;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C398606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 17:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C398606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280CB606A321;
+	Mon,  7 Dec 2026 17:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280CB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OF9qwLW+
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjY4ZWMz2fs4;
-	Mon,  7 Dec 2026 18:18:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796663937;
-	bh=0xwAibg8r8lCTA6qENc6bFq7PtQGjRVbfN/NC80lVDk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=OF9qwLW+ItViY38vEarxckAO91AfvnJ5U8bsconfRoTvKcAEKDhfG/ddvnh6Vfyob
-	 lMY9mGqcIoVjdwC7uxGUltl/09Y2kWgdRU14QILW/o08dPixcZOMe2ZbHLBERt/+pG
-	 HwRjPLqI1Mx1kB+eL4PgK5N8xRVHR2AeoXQLsIZA=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjW1xw5z157;
-	Mon,  7 Dec 2026 18:18:55 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>,
-	Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>,
-	landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH v2 0/2] landlock: Document the threat model
-Date: Mon,  7 Dec 2026 18:18:46 +0100
-Message-ID: <20261207171850.2666336-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dWwR3VBr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fU+JVG3F
+Date: Mon, 7 Dec 2026 18:24:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796664247;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2yApBmV8Opdr0mjI+gfyKqy4Uzk891hMY0CjO63KXmQ=;
+	b=dWwR3VBrT+IAyVIYpdnvdFp61UNNLEK9IrW+moTp+y9S7fjo/BLoAgLRbcLixe4Uah4ltE
+	DoE2hkuHSyfget3iqgbMPGFICGtgegLoh0TZpBogwPsrLXQzHOl637J8Ib4AEmn1X26BTW
+	GEKzeZO8pjIpjPB5wltMTpw5v7dKxom12lwQZDE1ns0TSt4b1m5QLJAlfZcvI/91krKG+q
+	Hz0C5CtuXrFosDawfA4rDk0m589/G5EzJlBq8Q+YtQAkcOWoNzFYjH73gMJmN9d8Bx2F24
+	hfVOi725tn+qANn/gCAXS07c9WLrMkJjN1PkcVxLVuWZuxX8/1OvNrnyLUj/EA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796664247;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2yApBmV8Opdr0mjI+gfyKqy4Uzk891hMY0CjO63KXmQ=;
+	b=fU+JVG3F31gri6s87Ivm9dOHwmYjhyPS5AIEs4N6A5T2bYtIH8T3MHbJsyhnuEi00O21+2
+	JXCRMhrFFwXIXTAg==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: Zixin Wang <w1355457260@gmail.com>
+Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de, frederic@kernel.org,
+	john.ogness@linutronix.de, clrkwllms@kernel.org,
+	rostedt@goodmis.org, corbet@lwn.net, wagi@monom.org,
+	atomlin@atomlin.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8] Documentation: real-time: Add runtime tuning guide
+Message-ID: <axbrtasNDcyFrK6G@lx-t490>
+References: <20261201092418.804018-1-w1355457260@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -81,50 +74,20 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201092418.804018-1-w1355457260@gmail.com>
 
-Whether Landlock should deny an operation depends on the active policy
-and the credentials used for that operation. This series documents that
-distinction without changing enforcement or the ABI.
+On Tue, 01 Dec 2026, Zixin Wang wrote:
+> v7 -> v8:
+>   - Set CONFIG_RCU_NOCB_CPU to expectation enabled and severity low,
+>     as suggested by Ahmed S. Darwish.
+>   - Add a four-CPU PREEMPT_RT CPU isolation example, as suggested by
+>     Ahmed S. Darwish.
+>   - Drop the Reviewed-by carried over from v6, since the patch has
+>     changed since that review; please re-review.
+>
 
-Patch 1 follows up on Günther Noack's io_uring documentation [1]. It
-shows how a submitting thread can open a file on behalf of a sandboxed
-thread by selecting a registered personality.
-Patch 2 describes how to distinguish a policy bypass from a compatibility
-bug or a limitation. The two patches keep guidance for sandbox authors
-separate from guidance for reporters.
+Thanks a lot for incorporating all the feedback.
 
-The revised text was drafted with AI assistance from the mailing-list
-reviews and checked against the io_uring and Landlock implementations.
-
-Günther and Jens, does the revised wording in patch 1 capture the
-delegation example and registration order clearly?
-
-[1] https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com
-
-Changes since v1:
-https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
-- Classify the documented operation under the applicable domain, not
-  just its effect. Loss of inherited restrictions does not require an
-  explicit domain transition (pointed out by Günther Noack).
-- Distinguish intentional TSYNC policy replacement from unexpected
-  loss, and clarify that userspace chooses best-effort fallback.
-- Shorten the model, drop the sandbox-construction guidance and avoid
-  repeating limitations (feedback from Jann Horn and Günther Noack).
-- Add patch 1 to explain io_uring delegation in the userspace guide.
-
-Mickaël Salaün (2):
-  landlock: Document delegation through io_uring personalities
-  landlock: Document the access-control threat model
-
- Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
- Documentation/userspace-api/landlock.rst | 21 +++++-
- 2 files changed, 110 insertions(+), 5 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.56.1
-
+Reviewed-by: Ahmed S. Darwish <darwi@linutronix.de>
