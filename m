@@ -1,115 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609868;
-	b=VehJIDMZfVTV/12IfYQuT4+3A6Nmpnp6K0VEGIJF+ya4Ng4/UW+MAcWVCI/yDbSVQUME
-	 xcUNgfTCQFo0uUn60h0zyYGXdFCk1Qe7Ph4A5Gp21BUVjaekkWu+WSYjkcA8w5lkUrP2S
-	 BwawW44LSUdJechezBMJ5O3oUQ27+Imisokyocuv4r90BnbbgVipE0RUQeRuGOartMK4V
-	 exO45G3li6rI16T+RDDSGGj/arzRFsDWahyGK7rJZRz2qWC7t51/0ZdR8jKjU0UeHiA1B
-	 SRQzaCZeT1Kyj9l7914XzenbWlpLqzf2mCPJisZ3q5VEabGiifelmVdms9MerfnagxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-	b=GI/RjwHh99rnoTSGJmkoY+486cDeu+OtXLnlmIk+0EkRb//JAj3pKYpwpDNH7d4AoaOU
-	 jJUxJzu2RHjYFFm3k5lRuQGaQsImP8ZUxkW4JTarfchmOExoN2nYCW58jk4FCZDZaDuE8
-	 vikiEFJnOPeFCGdzgPD5jdkPZNJuKx4X9AH4Tm/vHV9BvZjbAo2YkU3m2V5YeDJS4s5O9
-	 eTNOLI6/XQqJ/PNraO6GhuZd0mrJ3+KWX9KNct9KB8DvgCmecH6/pSXw07cWRVlF/d++1
-	 IqpYKfV41QcuagNL09VC90RKs4LvEtTmGtPlPzHmj2mpWu+cgi8S8s/6Go/Pua8zvUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796610877;
+	b=0l8u9R4/ZFLYWwea9Zav06b1Yeyx8c2BxFA4qb05B+cL3GEG9d2iploiE2mUOizpSsnB
+	 AVwTcJb04JaENgGGnIESXQxBVk5axqt9gFit/ITz3xVMapz22ZzL6n14evhAbUMTvDaBm
+	 0AIfr0v+MljN3UgwpWrdS2HSBx1D0r41hw38z0tv4QvB9UK5IW09qKY7CVlsYXKqrfjKg
+	 vc+tM9Vl0UjsNmF4Bz9DYFxH9lOZhy7+wHZoCWXXu4JXYP4+ZmBiYdA8wTwB9HSLEn66C
+	 mK6NgEpaDshFv0ZngY39gBDwYAlzm0LbsPDdfIqHsGGcip0knrS+xQFdXy40FOjYOGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610877;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	b=B817SPp2M+HKKAdZMPcdV4tqq4kYlliKAMZzwg0ByDRRTAAzJsDePfkukOnD8uJtfvp1
+	 Rb8xetHtiWmWN9eVpsAvFJ40SCuVRNzNG4tNDbG/lT79bJz/0i1Fec42RYjG5uk1QcQUr
+	 KGevIOOZEZNpHrLKBbdd5g/WtlcUocisU3+l7GmngX5ZHu9xR9kFPSJp9n6rhyYryyDlP
+	 pTEzG1/5zbQKoOYcB0jJaizDZB/ZJFxr0C0LdelNZLliDuuXmpVHRVyXmqTNofdhslMpC
+	 j3oislY7yvgzOS+cNzCMa/3dgVrdSRxyPKqtiu6GspG/r8u+N9KvtLcxa2AY4HNqeRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHa9Bge+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20261606A31F;
+	Mon,  7 Dec 2026 02:34:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHa9Bge+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796610877;
+	b=AZj7PNlcYyBhgnTbf5Z9y6AY0FoD8d7dRbA90XL+h6MZHDgDth5gN/nonv5GM7JjS6fD
+	 WgCuMDjYKv5G5MkCMJ9AviC/AB4TKwSiNy9ClH6uygKjI44L3s6SaasvvBnHuy1yvaEmM
+	 KD505456uPZdzBB4tKpNkquvatbVBdi+J2wslegq+oCDR7qgtW/+n691wp4ogfvObV4tK
+	 a4fWSnlOr5Zn5LhlLEjzpUD2HlhB3RFk6hCnlpxYgFSH0Eh5y0iAZUy3rSQUfb8h70JzC
+	 jmx+J4jLw9YKuEBUsgwkVGmkzKFOrZAMHe+zMddpGs50fByLg7ObsJPo6Ql4aj0tl6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796610877;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	b=oSEM0Ic4Bru7gqavzxr7tnTzr4d+Stp4/s2BO+ZhRmMvpNL/nGp2W/gn7QWuFyf0NFZZ
+	 nKuTGmp8Owo4+40UmMAeJ32uqQFNTQuev/RToHAl3F0jT0vlbf6GCxtBao1hO2JkQZr9n
+	 LgniqSiiN6MBIzSMS8+iefKSb0Oggd1RF3kXJ7r9irw/MYhK83f18TTqyf7XFHg2yOZR6
+	 N6oJyQ71rUXBQVAM9ljN33oE7UgYkdtgjTTIrfMsRNXDQ/iR4nQf3oTBYxgh//4t51Cam
+	 UY6MdohmBTmi9wNsnL6FXI/Vt6GTmhUML207xtJ9U6HW/VvdLbZwuuLOrEtE0T1nEaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B69A606A322
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 02:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B69A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1908418a91.1
-        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609867; x=1797214667; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=Tmo05u5F/g2+wn4L0J6xwgFbw9WEeEKJv+0hZ9KhgQgapTXzpIzdA4U2vbGLSqKjZb
-         WstuNT88tWPQ/BKW8fqLaeRqz49KZLIfS86Sy51pfchl6j0Paqn3Vrk8NDrBDMk1y/y5
-         EGG3UmT0PrMMcG/DYuLJuvutwoCd4Xh+xc3FlZv6y1Z3dz4IWWIqTpT+GUXg6RgiSyiX
-         rsZzNlDyJ/sim5c8PBOQtxB5mslz48BcHxNpn44HmPgrlwB596H2tnuiLbfE9HxVTjX1
-         cL9XL5pnrBZsPbVLa0uyEXnxZ0iEU20UxpQGNjq+dE9HMJmFwklxXjoh+1O4tIR6Zizl
-         ztMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609867; x=1797214667;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=KdV4umDF/+yIOwx14X5iEdouP8OfeMu3w0KNm9F2bTRV9qIgsnLp9NbgvWUnZF/I4j
-         vM/rylMCOdeP/prJB39UTM7j4fV8TQyrXmSz7XzyYLbmpMa3sspTVP7ttmg570XS0n8V
-         ZcJod+48xexofm2L83/LZA++6VrfNjjgk7H093XtWEuTofYa72GzQnzPyRcex9Velw3/
-         UBObmXIjz8TZw0OmU++T3iOTeWKalm/Rw6RLhX+iTw+gz7xQyouDtqyHfjcYiEYEqXS7
-         pr1VX4hCpMPEeWDMMHiXPIUUY6/YsxP9HHR5/e80nLY1wbnsu8G++W/aJBcFpRDCqn0p
-         787g==
-X-Forwarded-Encrypted: i=1; AL+hErGxIiTyoPooLz4ZeCAES7CeCdNuUNUuKj95ICKLnn2J8OJisHIaDaZ0Yij1NLsznSFvfLedTLwYvTY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECvhyQPAbJE5BBVQ4o2c/FOP5vieXcabxltVCT2cLooSdG7iPK
-	Jcidm+ik3KmKbNqdsaAURJE+UqPkZ3oTWXuePsDxiClqpMOPArSHEdtj
-X-Gm-Gg: AZFdTZdz82DvX+ENH86xJOo0cLjixWPCFdjecpk2JacFsJLKS8lE0cYOxsHdLEMkBRy
-	Mfnh9l/10/DQmrHJSx1ikjq+cY/ZngRyQJOib0NpsmN1psYyiRU0dQJJ6VvXVCEkAQZu3+9hwv6
-	Mrx6UW8Fb8pmvbgagjFd3l0OUTKKePKrnHJ290cLtznFz3CKW+HKDT/p3r4zEX+SMkfAqfaA4fV
-	EM7KseQXj2s8jE/EsGqpiK+rxV9iWP9t98mM7XUaxDjEROXFMunPV6qGhssbJ+/N72MfIzUzw6F
-	kfGDOSOzfWYJP2kVRy/9K0LJ6sx3LmAwhWtWfbXnhvY38fxqk1z1wBvOhkCl0z4EhT9aztOkfIG
-	7KgGREY8u9EMOvkCJQJdQ1hkRk5sNJHTFxQjasuVW5U5kqXLmLr/s755uFwAaYkKlNRsXhyrQF3
-	lpRBxVltzd86wH4gAcUarpirujAB+g1Q9N0fEf8rtUnfzepcSU89pk/tQs4R4FMa9QdE47Wy8Kd
-	bYqjtaajYLqQ9NzODaR3GE1XHrm3GxdD9ZRWNC35mf8OeOxsqZBaJZHqWEU1Y9qWUJUqfMWF2lz
-	yp26n9kq28RgxvcG8SGrSPVxCKrNwf4O35KhV4nXNyjF
-X-Received: by 2002:a17:90b:3c87:b0:3b4:1877:8d31 with SMTP id 98e67ed59e1d1-3b5e06a52d3mr8152745a91.55.1796609867166;
-        Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm20376805a91.8.2026.12.06.18.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:17:46 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:17:32 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 10/19] mm/mglru, gup: mark folios referenced via a
- fast helper
-Message-ID: <315f48c8-a85f-473f-bdf2-455d8dccfbfd@gmail.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B2E51F00936;
+	Mon,  7 Dec 2026 02:34:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796610876;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dHa9Bge+/y8BfPBMylOXRk0v88PkWLGzx89nDJXsWuPGb+L9mkg532VLTTTLRMsBF
+	 OnPXbMmgznNa5fasE74apoy3arH0qqvQCVUL3DLkSR+Lvk7d6TmdLD4gktaUbHbF/D
+	 mbh7iac2tTMYr+bLrNDe93IOC6A9IPUmPfXvrjtq8SyBoRWWGojgVSDkqFO5QOQWC1
+	 R4mWTXc3n5MJfX/S0JARKIiPRQuomzQab/Fd8ybKTkDjgtT7I5uhK3632aHcqRqnV2
+	 1AWTyjRqyflXr1s3eWVRuCrEij1asVB2FHkuGjF2w1STpuD80sZeXloqtXRcBvlOQV
+	 tjIziBA1OeXyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C1A1150A5A;
+	Mon,  7 Dec 2026 02:34:35 +0000 (UTC)
+From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
+Subject: [PATCH v34 00/16] ALSA: virtio: preserve PCM progress
+Date: Mon, 07 Dec 2026 11:34:00 +0900
+Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,137 +83,99 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5WOMQ7CMAxFr4IyY9TUKVAm7oEY0tRQI0iQUyIQ6
+ t1JYGGE8T99P/+niiRMUW1mTyWUOHLwOaCZz5QbrD8ScJ+Bqqt6qbVGOPAdEsvIAaLvQciFRPL
+ I3NszmEpbs+6aBldrlR1XoXzwfrDbf3K8dSdyY5GWRmcjQSfWu6GgGG7ZeggCnu5jKQwcxyCP9
+ 8SEdTH9uibXoQJDbdOuWkJdu+3xYvm8cOGiypyE+J8Ps0+jbdHYviFH375pml4MedTXUAEAAA=
+ =
+X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
+To: linux-sound@vger.kernel.org, 
+ Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
+ Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
+Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+ linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
+ Joonho Lee <mynameisjune111@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610869; l=3405;
+ i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
+ bh=H4+Fwi1cunQZqk1O6uHF/oviDcU71hGHdfGUzbB+dGg=;
+ b=9DFe5ZxyIHV2s1AIRpnwonPr/lPmn5Hy+t1f+0NSLtBqfF/ZZfdwITZ9q9W95IdVkjTUf4Po+
+ Ud41Y3DvVmTA1kmVcZgbsDtKNDTH4wV4788jnMJusaYQwYF1LTM5Wob
+X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
+ pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
+X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
+ auth_id=1508
+X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
+Reply-To: mynameisjune111@gmail.com
 
-On Fri, Dec 04, 2026 at 01:02:41AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> Introduce folio_inc_lru_refs_fast(): raise refs from 0 to
-> LRU_REFS_REFERENCED via cmpxchg, or just set PG_referenced for the
-> classical LRU as before. No counter update or promotion is needed,
-> nonzero MGLRU refs are left unchanged.
->
-> The classical path is taken for a folio that is off the gen lists while
-> MGLRU is off, not on lru_gen_enabled() alone: while MGLRU is being
-> turned off, a folio can still be on a gen list after the static key
-> flips, and setting PG_referenced there would bump its refs count.
->
-> That check uses lru_get_gen_flags(), so move the helper out of the
-> CONFIG_LRU_GEN block, it is now built with the option off, where
-> LRU_GEN_WIDTH is 0 and LRU_GEN_MASK is zero. Keep the decoded value in
-> an int so the subtraction of the offset-by-one encoding cannot fold to
-> ULONG_MAX before it happens to avoid -Woverflow error with CONFIG_WERROR.
->
-> This helper only aims to be fast, it exists so the gup fast path can
-> stay a fast path: folio_set_referenced() would corrupt the MGLRU refs
-> count, of which PG_referenced is bit 0, and folio_inc_lru_refs() is too
-> heavy, while this one only raises the count to LRU_REFS_REFERENCED and
-> never moves the folio to another generation, so a cmpxchg is all it
-> needs. The new helper doesn't account for refs above LRU_REFS_REFERENCED
-> but that's fine for now as GUP never used that or anything similar for
-> CLRU either.
->
-> Convert the gup fast-path sites. No behavior change for classical LRU,
-> no regression for MGLRU either. Just prepare for the following changes
-> by providing a helper that follows the new convention.
->
-> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Link: https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
->  include/linux/mm_inline.h | 58 ++++++++++++++++++++++++++++++++++-------------
->  mm/gup.c                  |  6 ++---
->  2 files changed, 45 insertions(+), 19 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index e88229aeb641..0f3d1fe0e0f6 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -127,6 +127,22 @@ static __always_inline enum lru_list folio_lru_list(const struct folio *folio)
->  #define MIN_SEQ_UNBOUNDED	0UL
->  #define MAX_SEQ_UNBOUNDED	ULONG_MAX
->
-> +/**
-> + * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> + * @flags: folio flags
-> + *
-> + * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> + * -1 if the flags indicate the folio is off the list (e.g., isolated).
-> + */
-> +static inline int lru_get_gen_flags(unsigned long flags)
-> +{
-> +	int gen = (int)((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF);
-> +
-> +	/* The gen is stored offset by one, so zero means off-list */
-> +	VM_WARN_ON_ONCE(gen > MAX_NR_GENS);
-> +	return gen - 1;
-> +}
-> +
->  #ifdef CONFIG_LRU_GEN
->
->  static inline bool lru_gen_switching(void)
-> @@ -190,22 +206,6 @@ static inline void lru_set_gen_flags(unsigned long *flags, int gen)
->  	*flags |= (gen + 1UL) << LRU_GEN_PGOFF;
->  }
->
-> -/**
-> - * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> - * @flags: folio flags
-> - *
-> - * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> - * -1 if the flags indicate the folio is off the list (e.g., isolated).
-> - */
-> -static inline int lru_get_gen_flags(unsigned long flags)
-> -{
-> -	int gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
-> -
-> -	/* Exclude the legal -1 from the unsigned MAX_NR_GENS comparison */
-> -	VM_WARN_ON_ONCE(gen != -1 && gen >= MAX_NR_GENS);
-> -	return gen;
-> -}
-> -
->  static inline int folio_lru_gen(const struct folio *folio)
->  {
->  	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-> @@ -493,6 +493,32 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
->  }
->  #endif /* CONFIG_LRU_GEN */
->
-> +/**
-> + * folio_inc_lru_refs_fast - Bump folio refs count without promotion.
-> + * @folio: the folio
-> + *
-> + * Raise refs from 0 to LRU_REFS_REFERENCED and leave hotter folios
-> + * untouched. For a folio off the gen lists with MGLRU off, a plain
-> + * PG_referenced set. This replaces folio_set_referenced(), which corrupts
-> + * the MGLRU refs count, for paths that must stay cheap like GUP-fast: no
-> + * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
-> + * everywhere else.
-> + */
-> +static inline void folio_inc_lru_refs_fast(struct folio *folio)
-> +{
-> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-> +
-> +	do {
-> +		if (old_flags & BIT(PG_referenced))
-> +			break;
-> +		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
-> +			if (old_flags & LRU_REFS_FLAGS)
-> +				break;
-> +		}
-> +		new_flags = old_flags | BIT(PG_referenced);
-> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> +}
-> +
+This series keeps capture and playback accounting consistent across
+short transfers, PCM control failures and recovery.
 
-LGTM, Thanks!
+v34 drops the prepare_complete callback and the linked-buffer locking
+patch. The latter is covered by bedefcbb8a08 on sound.git for-next.
+Virtio-snd handles prepare failures in the driver.
 
-Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
+I tested linked duplex with JACK2 on ARM64 QEMU. Start and stop worked.
+With a playback re-prepare error injected before START, capture started
+briefly and ALSA stopped it when playback rejected START. JACK received
+-EPIPE. Relaunching JACK on the same VM restored capture and playback.
 
---
-Cheers,
-Vernon
+I also tested RW and MMAP with a physical microphone on macOS VZ.
+First open and reopen captured audio on all four boots. The first
+second of each initial capture was silent. No START timeout occurred.
+
+v33: https://lore.kernel.org/linux-sound/20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com/
+Prepare rollback: https://lore.kernel.org/linux-sound/87pkvhtq07.wl-tiwai@suse.de/
+
+Assisted-by: LLM
+
+---
+Joonho Lee (16):
+      ALSA: pcm: mark stop-threshold accesses for capture policy sampling
+      ALSA: pcm: report partial progress under the stream lock
+      ALSA: pcm: add an optional reset operation under the stream lock
+      ALSA: virtio: propagate playback send failures through ACK
+      ALSA: virtio: Recover PCM state after a failed start
+      ALSA: virtio: Retain queued messages through device reset
+      ALSA: virtio: bound PCM transfers and retain DMA buffers
+      ALSA: virtio: Keep control payloads alive through DMA completion
+      ALSA: virtio: wait through signals for PCM teardown
+      ALSA: virtio: use request-owned capture and serialize recovery
+      ALSA: virtio: prioritize capture period work
+      docs: describe virtio-sound capture options
+      ALSA: virtio: reject invalid playback completions
+      ALSA: pcm: add an explicit application pointer to indirect playback transfer
+      ALSA: virtio: preserve playback progress across pause and buffer access
+      ALSA: virtio: settle PCM control state from late replies
+
+ Documentation/admin-guide/kernel-parameters.txt |   14 +
+ Documentation/sound/alsa-configuration.rst      |   36 +
+ include/sound/pcm-indirect.h                    |   24 +-
+ include/sound/pcm.h                             |   22 +
+ sound/core/oss/pcm_oss.c                        |    2 +-
+ sound/core/pcm.c                                |    3 +-
+ sound/core/pcm_lib.c                            |   69 +-
+ sound/core/pcm_native.c                         |   50 +-
+ sound/virtio/virtio_card.c                      |  159 +-
+ sound/virtio/virtio_card.h                      |    6 +
+ sound/virtio/virtio_ctl_msg.c                   |  433 ++++-
+ sound/virtio/virtio_ctl_msg.h                   |   40 +-
+ sound/virtio/virtio_kctl.c                      |  109 +-
+ sound/virtio/virtio_pcm.c                       |  105 +-
+ sound/virtio/virtio_pcm.h                       |  194 +-
+ sound/virtio/virtio_pcm_msg.c                   |  821 ++++++++-
+ sound/virtio/virtio_pcm_ops.c                   | 2202 +++++++++++++++++++++--
+ 17 files changed, 3938 insertions(+), 351 deletions(-)
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
+
+Best regards,
+--  
+Joonho Lee <mynameisjune111@gmail.com>
+
+
