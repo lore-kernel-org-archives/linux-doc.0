@@ -1,64 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634649;
-	b=wiLd8rAuFBDkxkDHbDes7CLTqBZLCSmpn5i3IPyMaUJ2qYgKtxnDZBDX2r4QMTuoJXGT
-	 JMxw2wkJSi24VARz4bF9CyUrEO7rPV4vUS+QpljtmpskpF9vh/lj0gRfyVxVvZBb0bhbx
-	 amv9CFYdRDdwN+XIAZdUQzXICYBfYbVQsujyXkFrO7O9gm59TOalbct+HXc6zw2yM72bZ
-	 qpHGM9DgO5ow/Nset4IoPErcU13uG0438KHPbadGUZmBEAOVOt9Pw6GfAJu/0I8BPa1AW
-	 Fw1cfIcNrOS9kjraK6ctN5QBLuIZlL3zkNRIhaeajxDmwlnItMJKJ0hwpS25N/V/0BA==
+	t=1796635048;
+	b=xRV2e74AWql/LZNabUnbftOkyxoja81WSW3nVIEx/+9eIwySkIy00ALXDGKG4ZwpAGi5
+	 AnXiPjgxdkjAYpe2gjHTlvJig4awWwnCwa2Pj4E70gcyv4VO5vM0+gzfKehIWpy7azDO1
+	 7hgeGZBFZML78SVeoYQQX4PF8A88vPAR3UwbzbbC5FcXVEVboy2Hh6nh8LljZROFIw2rX
+	 SgGfMpxjJ7a19TyTiOnwgjrlWZgIC8hQ7RRbWkhM7T9Wb/ZFFNHJcu80YKXl08k46Cji/
+	 Y4zL7Lv9EOd57PvH8YdD5aht2l0PTtjU1jHKGOv8Lq3zMIn1q7mWU7YdKA6vPEiGZyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634649;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ED1SElDfM5FYfOjZ1Y4Vw7OssMl5G7rhL2Iv4L2qy8g=;
-	b=kSXX39LymsHQ6iydg2BbQOToGwG3acBaurFY+URXgwcm7qA70VfclXTL12Pjez9yaNe/
-	 CPDLavEhgey1EkFGZu00Q9Dd1TL9M9mA4RRjNyLTARwaVfHYUqnJolWb20CoG2RkMeM+Q
-	 mDEsZB/jwWhGZVRNtB33PC07ovtyY5SVBDLgYtstLaCVjgVzdL7+dPaaEuxMqSh59IjG5
-	 iEo1+w9dCcvNst9AKo+8hvPZAwGoYtikm+9s1NzaCbISVrtvVr/C723YrPQo8g9FR2Skb
-	 3XErVNZk/GyH4SzpsB4cMqWKZRp0RyeVNta4vAYT/aURn6dXppnzRQYoSlxq7sK7Njw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635048;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=xzRnLpLMprwLeoFrJFoZOFXo0nIu9Q/guCAfL3ildCk=;
+	b=MTte729U7zdHgIYP7SWZuT23Esn6M4VrJJyPzhmNv/ZaICSw3PihKbUPz0GBN6fxAFe5
+	 StjHzdwS4SaIhM2M1QjRF/ejaBgjtZV3u0CpoVgxyeUW1HzBSyoYM2oYUWWIjHE/E4kZG
+	 tR86J1i1dAG3D2aT8yKcgGUbeWZ4ZcUDRhV1LSk4Z/0aL2fuaFn9ZaCUzL7GAciQUqDjv
+	 XCSJvxuzD3Coe8PsFG5tTSxjB8JeC6I71l/Ui6JrrF22R4IL2W7q1VIuAsu6QdZV5EQWn
+	 sSKu2EWIwmEPMPIs7WBXqha54abMeI/ewL8MDeEGRtSmoQzKfS01CXrLK04rX/n1zaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=sBXvxMqk;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6389606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 09:10:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6389606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=sBXvxMqk
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RI3C8qKFk8wePGy365rndn3101iuWAp/aATH6Av6Wco=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796634646; v=1; x=1797239446;
- b=sBXvxMqkBo61NQoPQnWM9XzOr3//lr687PEC47M7V7+Amk1SHSH/68ml6Is1+lhJs4CQP6UF
- 9mIn+xkMWsieyEo+PONlmCW12uSeJ2+LXZEmYM1rz40+tbDFoLfX6q9z/DWqXpAceVypICoCL6K
- r3YomGk8TCHjEFgYDA3H4CMNZVqZ/Ivu8OWz9SLhIWjvANRT2IO2X+rZ+BaS3PyW9a0jRJqZvbO
- CQFPHhNfWX4n2FbXnBxf3E/LIup4BQ0UBx91x63kuA/iA5a3etmgH1+7aeSdntQYIPODcXGqrJ5
- LmYTPDxN1QeLgIkRaVV20PGJ4/1j8ePDLf7avVTYz50IQ==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 107f98953c918938;
-	Mon, 07 Dec 2026 09:10:46 +0000
-X-Mizu-Trace-ID: 107f98953c918938
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 17:10:42 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>, Dongliang Mu <dzm91@hust.edu.cn>,
-	linux-doc@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] Docs/translations/zh_CN/mm: fix CONFIG_SPARSEM_EXTREME
- typo
-Message-ID: <axZ4EqW2qbNCbv7V@wyuan.org>
-References: <348AF72591419D23+20261207085137.917042-1-zhaozhengzhuo@uniontech.com>
- <axZ2thm8cUF6cuVA@wyuan.org>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E59E4606A31F
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 09:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E59E4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMDWHM6beRZrMCddAA--.51146S2;
+	Mon, 07 Dec 2026 17:17:15 +0800 (CST)
+Received: from [100.81.40.43] (unknown [10.12.191.55])
+	by gateway (Coremail) with SMTP id _____wBXQReZeRZr4p9MAA--.58895S2;
+	Mon, 07 Dec 2026 17:17:15 +0800 (CST)
+Message-ID: <e6fac9b3-82de-4b6d-8d3c-8eaab6ae20b0@hust.edu.cn>
+Date: Mon, 7 Dec 2026 17:17:13 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,33 +45,67 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZ2thm8cUF6cuVA@wyuan.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Docs/translations/zh_CN/mm: fix CONFIG_SPARSEM_EXTREME
+ typo
+To: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>, Alex Shi <alexs@kernel.org>,
+ Yanteng Si <si.yanteng@linux.dev>
+Cc: Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org,
+ linux-mm@kvack.org
+References: <348AF72591419D23+20261207085137.917042-1-zhaozhengzhuo@uniontech.com>
+From: Dongliang Mu <dzm91@hust.edu.cn>
+In-Reply-To: <348AF72591419D23+20261207085137.917042-1-zhaozhengzhuo@uniontech.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMDWHM6beRZrMCddAA--.51146S2
+Authentication-Results: app1; spf=neutral smtp.mail=dzm91@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7tr1DKr4fZw1fKF1ruF4kWFg_yoW8Xw47pF
+	WkK34fGay3tryYgF4fua1DCFyxt3WDGayUKFy2ywn5JrnxAr1IyFsrKr9Iq3s7XryxZFZ8
+	Xr4rKrWvv340y3DanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQCb7Iv0xC_Cr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
+	W8Jr0_Cr1UMcIj6x8ErcxFaVAv8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1U
+	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02
+	Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8uFyUJr1UMxC20s02
+	6xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2
+	z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUVYhFDUUUU
+X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
 
-On Mon, Dec 07, 2026 at 05:05:05PM +0800, Weijie Yuan wrote:
-> On Mon, Dec 07, 2026 at 04:51:06PM +0800, zhaozhengzhuo wrote:
-> > The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
-> > missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
-> > while the same paragraph already uses the correct spelling below.
-> > 
-> > Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
-> 
-> Thanks.
-> 
-> Would you mind changing your signoff to
-> 
-> Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com> or Zhengzhuo Zhao
-> in your v2?
-> 
-> Even though we Chinese could tell it's a real name, we'd better
-> avoid causing any misunderstandings.
-> 
-> (and also update your From: email header together)
 
-Oh, looks like you have been using this for a while, so I guess it's
-fine as a known identity.
+On 12/7/26 4:51 PM, zhaozhengzhuo wrote:
+> The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
+> missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
+> while the same paragraph already uses the correct spelling below.
+>
+> Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Except the tag issue from Weijie, modify commit title as "zh_CN/mm: fix 
+a typo in memory-model.rst"
 
-Thanks.
+Dongliang Mu
+
+> ---
+>   Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/Documentation/translations/zh_CN/mm/memory-model.rst b/Documentation/translations/zh_CN/mm/memory-model.rst
+> index c0c5d8ecd880..2f3627bc3dca 100644
+> --- a/Documentation/translations/zh_CN/mm/memory-model.rst
+> +++ b/Documentation/translations/zh_CN/mm/memory-model.rst
+> @@ -75,7 +75,7 @@ SPARSEMEM模型将物理内存显示为一个部分的集合。一个区段用me
+>      NR\_MEM\_SECTIONS = 2 ^ {(MAX\_PHYSMEM\_BITS - SECTION\_SIZE\_BITS)}
+>   
+>   `mem_section` 对象被安排在一个叫做 `mem_sections` 的二维数组中。这个数组的
+> -大小和位置取决于 `CONFIG_SPARSEM_EXTREME` 和可能的最大段数:
+> +大小和位置取决于 `CONFIG_SPARSEMEM_EXTREME` 和可能的最大段数:
+>   
+>   * 当 `CONFIG_SPARSEMEM_EXTREME` 被禁用时， `mem_sections` 数组是静态的，有
+>     `NR_MEM_SECTIONS` 行。每一行持有一个 `mem_section` 对象。
+
