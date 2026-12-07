@@ -1,116 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657804;
-	b=xz9iaRiJwEcxwjbLoAg9jFVWouQ9+qSG7mmAXsmy4J6Q2HoiCMepkX9rvpA3H76xoYqE
-	 cIIYQwZV0Xp6M9nltzZdeHNN5dDEE+oWfj22Qx+LMjSnaRuH8xFu1ahiqzDMJiSI6gH+I
-	 eLxEX5iYJ65awlzoZGuCqfLSIVBKhQIspqxIiupi/fIIwG2JYH6Fc0UK4PNfoCWpcr3wA
-	 TB4TZSACJrrAlTS/M/ABUhpTer/HrqyOyl1UJ4r/S0CGGMifmDK7kry5WoaAihYeWjtgs
-	 I7L3p+xaFNnY+/81lhHh7jw/h2WHfdQ0O/lxMq3PGTSXO7K5DkBJ0hA2eR2ZDXbPYQg==
+	t=1796658438;
+	b=lXGTaOLc+tCjc1HDWkLcfAYzIRcBcuEeTRQUJI6a/cxMLI2NMgdNl8h6hKOa5/mkXWgL
+	 Wq5XcScEWIFgwxyrIBrwlHnMdm33qW7GlG0/tRMP8ks11wWSSY7qJ1/CKBbgT9nZAIOij
+	 gJ1Poz/g5I5o92tV/IcfecHfXyqrRwrzko217/V6bMUXViczE7sj6ttuj3wiR6HNADLra
+	 yHxrbg1fkwQURi00Wapxausy28+dAMlqGssgsZrybsvnLAEsvVMGsrDxOhY1u52/JUatA
+	 aAwiZqPsYBVqNsQC68cJ3cOL2JpLyDR4R/HhUGFfDRxTvOQ4DKlTVXU5ypfSHBsIuvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658438;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References:
-	 MIME-Version:Content-Type;
-	bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
-	b=dDCofqvPcDXdowX2Ghq30R2NZCOfISuol5Jmtv7QDnh5BoQnAaSEtk6ebgZmzQYVM5yc
-	 4xq7oWs0xCEeMCI+PGGXxNEodrp8t+YUWOFlqmv7qkNBJCGuXsuXsBWicCLI0iLFyoAEm
-	 8BgFHDlM3iIazKXADaJhjW2O7KPh8FAJgogjcIlCrlinf+Oh2W3t3i4GjtGwKGnsKTmzQ
-	 KmQxEe8BsdbhNbVob9Y4t1VyChmVW/skcByL65DeSXceCO/t/KyOla5BcznapFrqyuShV
-	 CW9XSni19D1CYIzplE0sxMRma01pnYYToHY7obRuFQIcEYo2GstkxyKntHZgfGd71mA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+	b=lLwJldUe8Og9tS5oQZpfbjdb++uUEE2qmrwAPqmGNjIzwTeOekN9AYocAmogZEu00eQn
+	 8X7FdV+Vl1maeV29/9AXeCPKNpZjuymex9oZFVZUXE9OUn7U0upFla87LLGhjeXioknRI
+	 iBR4fGoDtsrqkdcG++9aGYIR5DhwX3M+FbPaUmYE+CpUvnI/W97e6pMKqZmfY5B1HtU7g
+	 B9eFQwQxZWpR6KEHZUktBtxqEluONWK3GrYIarn0hzTfrpC4oBkRdrE9do7R7VIimiK2Z
+	 cpoq54M93/joAw1MIA6zgjAW/DTEozAd69eyzd38ffQ18kk8cQmvjvQUuA+9Mhg73Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2B4606A321
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2B4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E75606A322
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E75606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso6047247eec.0
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 07:36:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so25040135e9.0
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 07:47:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657802; x=1797262602; darn=vger.kernel.org;
-        h=content-type:mime-version:references:message-id:date:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
-        b=UGZ9C6OSCw7texUg8QiU66B4jN9699Pd/2kWI85zOa29qvsvca+ZrzDPO+GHs793UL
-         j2c19SRNEhaeR7j/jAENBK3rBuHGS5Q8O2+5QOhTDJuIz0YDd9fEahGQ6z5AAPgBhekG
-         JCQ6pouWOJSACER/fOWCxT6wcphoMIGUuU5h1ZOACHZ5CMYZZEpwOjBqPsoPnmGNLZ0U
-         F0r+tc8TjfERsdy1pgi0Eao7bdxJoCd3glP2y8tCdo7+LGeq9fxG+2DR+GufSbHQ7My8
-         m2Si5SCCRu9WK533LD8MbHxRREzdK+BVgEVRgPD1jsa0l3VwNNk8gOvRFqye2cUJ/005
-         K3wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657802; x=1797262602;
-        h=content-type:mime-version:references:message-id:date:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=resnulli.us; s=google; t=1796658435; x=1797263235; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
-        b=H5olHCnf1oLXto/MGeeJWLIM7U22mtUb2hEBo6aI49x7CuhFMiVTTAxUp09LL1lFkT
-         ITPgVxU44hdVK4FxMXXyuSgsSMUGVB4LArQbpyofCj9iWnVvp+VsbW7Eu3V1Fv6a0sxu
-         oPzOwRvGF/CtTuvD3A7DCm9etAndkagk5R82loRYrDXbmuvfur1uY0bbEtcacUQLjDb1
-         OEjo0iIryzfGJOjzHBkWWAYybs42XRTF73+1/07grEbVC3i4foPv+iDvomA/kkV6nroA
-         bt3nt/B4E2xSVZM/+12Lssecc9G1IZsHlhnEx8LhvIxA0pQxNdZDV52NDTFf5gjmc8TF
-         VnZg==
-X-Forwarded-Encrypted: i=1; AL+hErFLLV/USqvBLSha62rQ/Jdg3mctlTcBBu5iT7BeQx/hQCzGu9G5Hu8tjgsO9xXD6HILWLNBuX81qTQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpNZb6CU1A5oC1TWUbZSkXeSbcbnFyplcQz0RxUsKTMY8nmPDq
-	csRRdNwI+sXArD/ZwFMOi9mH8V4uC5p1EauXTwC7WlJmKBSEM73FDLhe
-X-Gm-Gg: AZFdTZfpH3gpYox3VLhIlbi1IRuBPF9AcWxsHfcSxKsD0rTyiV/nIBKjm9jHtx2o3L9
-	DNO3lB0lNdhKZPqXC1csgxnchBUzeigb+PUHXdrTm8Rwwb6UhFHqiX1513HvPseYTg2RQV8S/Su
-	Io18ytIxhNiIcmKeyOb/XOYh7Bx9KjY+JOC+RBH+V38BYbPnsnv0cu/wXQqWkjkVYvUVf+VXh66
-	JFVpuRqZS43SQF//ZH4yPUL7CPFT+Qph0K1J4rrwtEXvHdLnZLBZzZxI2n4QixmvfBdzioE/C4A
-	c3wkeuyZQ88qtqJHgpLh/PBJwoRijAKqeOZpLNOnYGprzE+71jsXKa/qRWv5HlkKWbXVk1yagXq
-	0/xCXiE1lsbY6LDNCufBN4Y6SfoHtnK9smYBD3syugPWuOUjNDRITVaoaK3xWYs/34GsHxZVi4V
-	PrsUyRF0S+pxwo3KbQw3ZtHULgDQ7S25p8jV6CSC5zVHbyxZ7+9JceXJIiJjoQPSKiLNtIX8gNe
-	karAIjHTd8IlSKRTK4zxyeBp5C0gdOhtCoCuj/vtnjNKGw6lSNcyF5qtJZ2nrP3R2qSXQleyaRY
-	ff/mowaEpkobSqKHqCQrWi+qL28=
-X-Received: by 2002:a05:693c:62cf:b0:387:465a:8e77 with SMTP id 5a478bee46e88-3875218dc24mr10834863eec.16.1796657802232;
-        Mon, 07 Dec 2026 07:36:42 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm71205748eec.18.2026.12.07.07.36.23
+        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+        b=rEVmE4pQjTyjwO0PX869eS5X6sQMvKWJLuGtQ6uOsLpuzUn/hptwoSaGaCT+TNdn3G
+         e2FIfLV5/bzrjq90lKpEq3sAaLVXI+JVYW4E+RFPsj+pEX/UoKNIEbBpIJDJuokPm+D4
+         MM81C+80SqJbRBP850x2yaFL9eiDwfT4+oY4ov9E0JuaWu4hgf5dMIagZtuDaUIvgIvZ
+         5b9mCJy1pJhmmYuZ9feFhrhiuFN19YvxRGXmebrrb2axTlLplZ2sUxrXeFvvGoWH7Z3Z
+         kNJrvQ7Mh+544F+1E0+j5fkbczkXZRgjcLO6L5dYC0bO5rEADBO6xzmrmxTApex9HbiC
+         q5vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658435; x=1797263235;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+        b=MgU2gilmzNQ7ifMFz7E8lKRfdlu+1GdHSy6i+yXV1ELBtHxUw3nXj4NMHvOxqwNgTq
+         rer7vqr8MFuWkPLDZV0FVUz+nAPjqJkSduLCsoKsqE23tEV05C0yY5VYDH2JbBt1IseU
+         P8NkeuWWGUsdW+SAnZvugPiSZwfuqFrirdk/opCo/mojJTFfaiVTG653QZ5r6XQtPld3
+         gqGbSQb84dSC95qgjgH/qOFYHX9MvngaWLKVRmcMBIm3lnl7IxkcKrhLwVO1woKTgVku
+         cEEzroy5L4kj2C6Teea8DjRApeo5Tgg6tMJgF01VuLghEff7rT/yZMQ+3n1hLXbgiWpG
+         3kBw==
+X-Forwarded-Encrypted: i=1; AL+hErFDJ9XpeBZWya+DI3djnyUB0DmQm8MemKQjask3Q5nZGEyJ6D/k3/Nm9lsJEd8b0UK9jhT+V63Lc18=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3V1GM1h3uFHOF8yR5OgSIyen+pK7CnwXnJNfDumWghHipBSJX
+	JMwtYSoXLCVQJwzhpf8zqxXZ9G20epv8jzPf/l8H849SNuy6DN2cdGhardfBcA5AxW4=
+X-Gm-Gg: AZFdTZe/Fga60B7IOPh0wqbciN0xiZCz4RY/K4As7F8z0jJ6Box75MP69m4idju4O6n
+	6NcIG5S6yR5m6tYSBydZd8yKprEoKWdk+8fqpRllgfyFl0Ov+9K1Fsn3eZlFIfX+imBiE837IUu
+	4DE3pOLu32pVUC/v3W4UpJV3cAMj+82WRjieMN91EzSSIGm1vg3WT235uZwFJWFPNnXyjjJJzjq
+	HaaE5wrF3QmK9dXH8ksn8k6/bAFB1w4moYlbLXxGKizA1z0bPpuk87z8XGmc9wU/dJghNZubnEe
+	xLdbqg3xv0mnAedYJiqzrg981mp1Ok0CCEoZ3VRCa6EiDrMCPfxyE88D7esvNs4g0RjniAEMRCm
+	BzAFjcVkJFC8Bi2+DUpUsHdpQyf/ZG5iUleEPWgX5M2oPQcY4WBAWqJpOoJTJpSuvTfbhmoz/Vh
+	j/ot5YgNZVIHUQ2wtLXVnXWDFFO6YjShcRtELqbkrbhDsiJOnic/BnXI6X9GtfjgCKJJcKTczRG
+	gxgrWc81fn+OTzojNPGH+4CbDTkG0N+VAxNuVQd6BlsrpViSyXayorcN0w5goTPN2zd3/r5MKKC
+	qcWYq6Le/fNYyt0GYNBjPjnOwFQ5Cge93FRD
+X-Received: by 2002:a05:600c:3544:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bbeb8bf40bmr222652735e9.6.1796658435586;
+        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c68f0sm141516405e9.3.2026.12.07.07.47.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:41 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
-	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
-	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
-	Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, Sashiko <sashiko-bot@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
-Date: Mon, 07 Dec 2026 20:53:27 +0530
-Message-ID: <se09unbk.ritesh.list@gmail.com>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org> <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
+Date: Mon, 7 Dec 2026 16:47:10 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axKOsolwxcVp0oxE@FV6GYCPJ69>
+ <axL5AoaIN8KYeaT8@intel.com>
+ <axa5KNdTgiGop9RV@FV6GYCPJ69>
+ <20261207135522.GA4186851@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,51 +115,130 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207135522.GA4186851@nvidia.com>
 
-
-++linuxppc-dev
-  ...will help if affected arch mailing lists are also put in cc please.
-
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
-
-> With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
-> huge pages. If it ends up not reserving anything, it sets
-> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-> the hugetlb CMA area exists.
+Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
+>On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
+>> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
+>> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
+>> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> >> 
+>> >> [..]
+>> >> 
+>> >> >>> >The comment should be improved to define what consitutes a 'format'. I
+>> >> >>> >was advocating that the format should define enough to check the
+>> >> >>> >signature and the challenge universally.
+>> >> >>> >
+>> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >> >>> >
+>> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >> >>> >challenge and uses the CWT packaging which defines how the signature
+>> >> >>> >is placed.
+>> >> >>> >
+>> >> >>> >I think ARM uses this format too, IDK what AMD uses.
+>> >> >>> >
+>> >> >>> >The EAT itself should have information inside that describes the
+>> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> >> >>> 
+>> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
+>> >> >>
+>> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
+>> >> >>supposed to be self describing so userspace should be able to
+>> >> >>understand what it is after looking inside it.
+>> >> >
+>> >> >Okay.
+>> >> 
+>> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+>> >> find this anywhere. Could someone from Intel jump in and point me to
+>> >> where this is claimed? Peter?
+>> >
+>> >Hi Jiri,
+>> >
+>> >The public documentation is not out yet. Intel should publish something
+>> >in the near future. The DICE-based quotes will be in the CWT EAT format,
+>> >but I think the exact details are still in the works.
+>> 
+>> Okay, thanks for confirmation. I will make this a generic cwt-eat format
+>> then.
 >
-> However, if the architecture does not support hugetlb CMA,
-> hugetlb_cma_reserve() only warns and returns, but leaves
-> hugetlb_cma_size as set by the command line.
+>But just to be really clear, use of the cwt-eat format would require
+>that the eat be self-describing, ideally in a consistent way.
 >
-> Consequently, we skip the boot-time allocation of gigantic huge pages,
-> which matters on architectures where gigantic huge pages are allocated at
-> boot, like powerpc with the hash MMU in an LPAR, where the firmware
-> provides 16G pages. Further, we disable demotion of small huge pages and
-> don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
-> at all.
+>IIRC there is a standard locator in the EAT that you should be using.
 >
-> This only affects architectures with gigantic huge pages but without
-> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
-> an LPAR.
->
-> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-> the other paths that don't reserve anything.
->
-> This has low urgency, as it requires passing hugetlb_cma= on one of these
-> architectures. No need to CC stable.
->
-> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>I'd really be happy to see drivers come with dumps of what are in
+>their tokens before we allow them to use these generic
+>interfaces. Just so we know it is being done properly. Maybe that is
+>too much of a dream..
 
-Thanks! That explaination make sense.
-For Hash on LPAR the gigantic hugepages comes from firmware & DT.
-So, if someone passes hugetlb_cma= there, then we should ensure that if
-arch doesn't support it, we reset hugetlb_cma=0, otherwise the boot-time
-allocations of gigantic hugepages on that platform gets skipped.
+Okay, I'm starting to be a bit clueless about how exactly to lay this
+out. I used AI to decode the CCA and TDX DICE samples. Here are the
+layouts at the same level of detail:
 
-Feel free to add:
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Arm CCA, delegated mode [1][2]:
 
+    CBOR tag 907: CCA evidence collection
+      map key 44234: Platform evidence
+        [263, byte string containing CBOR]
+          CBOR tag 18: COSE_Sign1
+            headers, Platform claims (including eat_profile), signature
+      map key 44241: Realm evidence
+        [263, byte string containing CBOR]
+          CBOR tag 18: COSE_Sign1
+            headers, Realm claims (including eat_profile), signature
 
+44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
+number for application/eat+cwt. Both members are CWT EATs, even though
+neither has the optional CWT tag 61 [3]. The Platform token binds the
+Realm signing key, so the verifier needs both. In CCA direct mode,
+the Realm member is a bound claims set, not a second signed token.
+
+Intel TDX, DICE [4][5]:
+
+    CBOR tag 61: CWT
+      CBOR tag 18: COSE_Sign1
+        protected header: signing algorithm
+        unprotected header: X.509 certificate bag (x5bag, label 32)
+        signed claims: eat_profile, REPORTDATA, measurements
+        signature
+
+This is one CWT EAT. The nine certificates in the sample are carried
+in its header; they are not additional EATs. The sample carries the
+challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
+
+Intel TDX, legacy DCAP [6]:
+
+    Intel binary Quote (no CBOR tags)
+      versioned header
+      TD measurements and REPORTDATA
+      quote signature and certification data
+
+The distinction is at the outermost level: CCA returns a collection
+containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
+TDX returns a binary Quote. So each needs to be treated differently.
+
+Any ideas?
+
+[1] Arm CCA token draft, top-level wrapper:
+https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-token-05#section-4.1
+
+[2] CCA sample:
+https://github.com/TrustedFirmware-M/tf-m-tools/blob/2508bc0da2e6e71ffc44700185743a3b7bf8d439/iat-verifier/tests/data/cca_example_token.cbor
+
+[3] RFC 8392, optional CWT tag:
+https://www.rfc-editor.org/rfc/rfc8392.html#section-6
+
+[4] TDX DICE sample:
+https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/testing/testdata/quote_sample_dice.dat
+
+[5] Intel TDX Module Extension for Quoting, Table 3.8:
+https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf#page=19
+
+[6] Intel TDX DCAP Quote format:
+https://download.01.org/intel-sgx/latest/dcap-latest/linux/docs/Intel_TDX_DCAP_Quoting_Library_API.pdf#page=39
