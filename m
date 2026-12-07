@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683741;
-	b=O1i2/UErRDlK+e1xuqCMk4uMi6Kt4M5GDoYNlCgTCXWEHTAL1XyIXqjQgwRJOQV7S8/q
-	 Phnw4mOk2xqJUOf0Xj64eLiAlkip181JII/k0f3iGp0c8XSwuFYON6lPUbzaAMUxqZlnC
-	 qc5jXuCQOLCBzzkKJg7ZFV+9dAPHENwErlD5d8Ld6sC4q3nnpAfUjUQCxMJhQPWw5jmFL
-	 CaTFSMJvdEdrduWvtQLO1Rkk9hIWuzq4COJYuJjzXfWs26XQCaeZFdRMGa4SgQXtRozzh
-	 4yzGSTKfPGYqub5V82aZAdJydXMyGTOAC0C0kdzGuulqIe3cIQ2dxITkdTVp4FVq+ng==
+	t=1796683744;
+	b=hySzwSMFSdE+1DHGhp2vpk3zdp0KYbdSSeY/c8564IJxV1Ye7caaRH8nPv6ugrhMf/Ow
+	 C7xj+gMgBL0rrCxErNHlENhkqPs9LRDVn68hDU7IB38sBXNKoRfpU4kESYrRXu8o7AUm7
+	 P1+LhVhEbUduFuThjopQkiFKn5PfVbL2wEE0DJHomH+aVnQnTVO4h3mFQxddwLNJi3UKd
+	 e9sisdzGRBLL+PMuqhXdT0AJ4a/+1nGoZYWQqtd49qmM1jpjKeaolkdvOP3gNeUkv4iLY
+	 z8NnwRbLFW81gTe6quJSDiukEDAWkRCCTLLjhWIHhmP4iFFWKT1B6wZcLQOW+PqcNUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683744;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=V4mbrM7GcRZb23Mw92IaTK81KhkT0fFUqTWWPT1z1DM=;
-	b=3yeWGIo9pbwSVtTRxPtqNCNAu7Oh5HptA8GKHG8/5Q6B9BkQCbbD4Gkf8q/1S0D0Zx6/
-	 UhQMkzny2DsJNpJgbrTi3F4T+M0cko3YybMmaJkEyYst09m8FFb/Lif4/qPYlee/CVtps
-	 YJmHGRw8FLCtBmaFtMwwpsUoaG4XfR3tbiXuXFWrM3Bh9O3jdMg2hW0HzLAkv+4P0aQQ0
-	 hbZT1Ie8cDFdKR4btNc4vDw8xD9L7fm479dQy1DmC9RSTYigub+MERg57mGdLdQ1cRt2h
-	 3VVOFedvhkv4nODX5InvJbtZlhmigpvACq9kfncvfW8RAYWYGfeq2E57iyiiMbCqXhw==
+	bh=DtLVX7ZTtHBdItgx1UZI3iqIU2KIft8rzH2mv6gdNGo=;
+	b=SigLJBk7gWXPGJ9vUcS1WJw02toFc/fs8vufemVLJGYFMprssOoqAoZMoRLFTvcydOkQ
+	 6iUkl/LOqa68JQy/43WNT4a7oj00Bv4Zjb0v1k/6AGuNBM0ialZyClD84oyxGPnHt9qMH
+	 tfCbdHeszyzCVRc8tyYcK/5YtF5Eboc68v1NyMoY+3KO+qiqThs/NHGM5FTYsKddwdgIj
+	 G6OuXKOVVqS+pszSt5B/icVY4FFyS9uyns56VXhtEi9MILMPDjEP9Sn0kl5WHdKIJwPkh
+	 xsgEZgMyXzV0la3mkafrqFV6sF1aRwAHeO4+vWzGigaj1bUdBefi9gJLBI/n1g81yDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=d+Q39FPJ;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mpl6p3Y0;
 	arc=none smtp.remote-ip=67.231.145.42
 Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F978606A680;
-	Mon,  7 Dec 2026 22:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F978606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62BE606A680;
+	Mon,  7 Dec 2026 22:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C62BE606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=d+Q39FPJ
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVmx01295132;
-	Mon, 7 Dec 2026 14:47:52 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mpl6p3Y0
+Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWMV84107393;
+	Mon, 7 Dec 2026 14:48:06 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=V4mbrM7GcRZb23Mw92IaTK81KhkT0fFUqTWWP
-	T1z1DM=; b=d+Q39FPJoBS/P82Ya+75Nt65l/K2f7/gyhWlXWoM2G+0GQSGbDoAz
-	1OVPIITo44jOQMz/uZVm6p06E0XrzUv5frJzAYpYaq6CUgl/k6JYkOQPNx0I95u1
-	CPs8ohfQmimS+fHwVfeUFNVSExW6ALfmVXBYTiVCrShe5C+ldXySaKRFh5pUF+aa
-	U5OTa40PDjOm9Xob4aEapUnZZFxwTrsjgqml+VcaY1gN6BJuPOkOkz6gNccz/FJZ
-	21ScnfuCkSjjFBBkxQbpzHzwgpHGrmffVpXX/ctxoHE03A9zoCQVdYw1I84UeLX8
-	3tq1rF1eldvCeZ4hS+AdQEtm3s6Nb8xZQ==
+	pps82601-s2048-2026-q3; bh=DtLVX7ZTtHBdItgx1UZI3iqIU2KIft8rzH2mv
+	6gdNGo=; b=mpl6p3Y0dZD9aCn7sr9cVciEKX2fItjlb6yB7uMaMWbbPp+FygUNp
+	al70jEbAo+7rcfKDYZA5LfGH4RNSiTc0N9UcXxupPAXzHNMOR5DT2bJ5nBgzxtkI
+	cg2Qw5V/9gQEwwJ0EXHEupXvI0p6MbV0vrq396itDm821+EYvGluCQp9dQExWrSJ
+	TLNBr3NIZVc2fdVqr9rTI55zC+TRCiVYmyliPF0AM8BMuGPqJvXN/VbhlaDRmoc/
+	T+VtAA6FqpNKmGGS3A6GxlehOO3GV07QYAEUZhZP7ZLMVecC/NBUI/NQtZKa8oPO
+	vaKOtNNvTM2S0TdyWNWnCgMjRNWPML0tA==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jdt2uwfvd-2
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd7gvryvx-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:47:52 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+	Mon, 07 Dec 2026 14:48:05 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
  (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:47:51 +0000
+ 2026 22:48:04 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -121,9 +121,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
  Fastabend <john.fastabend@gmail.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 02/13] psp: take the psp nexthdr from the packet on encap
-Date: Mon, 7 Dec 2026 14:47:15 -0800
-Message-ID: <20261207224731.1740952-3-toddfreed@meta.com>
+Subject: [PATCH net-next v4 13/13] Documentation: networking: psp: document socket-less associations
+Date: Mon, 7 Dec 2026 14:47:26 -0800
+Message-ID: <20261207224731.1740952-14-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
@@ -138,353 +138,279 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=LoUHWXdc c=1 sm=1 tr=0 ts=6b173798 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Mer5KJ/f c=1 sm=1 tr=0 ts=6b1737a5 cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=tpM8CJlwf7uhpglF1g9U:22 a=VabnemYjAAAA:8 a=03990i5_SBXqFRaEe1MA:9
+ a=4h92JMTCafKA-fb_NiOh:22 a=VabnemYjAAAA:8 a=jXkxNKoHmyxkpPupgE8A:9
  a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX3swjoL2lKJqA
- fRl0Kborin1HXPVaIPvWSaN1dHXrhwwYGW+OGnmZB9zW4Q/NFqfb0r++m/M3WjInLoqjIWA2ZzL
- cWNaoJMtCyM78kFWKz56DHO210o/0xDklFiw/uOcN4er8OrXOSCyKVShFfLsld0P0hY23Ks07Fp
- WsgWJ7CrvSsrdj/EEsgmQOmNOwJwJfKUE7jfFPaWcij2ymfOnh3rsSoaknLQL2VP8Mti5a1Ryh/
- McwhKyMuTvziOJrkC4iIEdlXa1dJGTwYy5LyuawYHRvAowPRMPlCGYaHB3nqcrpuQTv4DBy106L
- dD/MlLDHqUFROONk4GZU+SaO6cR6us+WHoZqQEkqe9/Lydu5ysrgTl1TtzOl1+9qbSPl1fxwJir
- EzwoPZTw0F/WB1cIR5nx9FK3h/4iNYK8XQZ2DOKSyO6exeI4yK3Cd2A6dkyCwFZYsala9mK0lVl
- 0mMo/uHZV5VvFFUKCWA==
-X-Proofpoint-ORIG-GUID: vux_APEenZ-pvFf8Cr0IGu9NRqIr4c6x
-X-Proofpoint-GUID: vux_APEenZ-pvFf8Cr0IGu9NRqIr4c6x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX1zg6mJRaEBt3
- D1/H4EZj0m/9bLaO7LQZlIzJB/IhgAIM7Zo5bD++sHuupSfjqGIkR3I1Py0b4Q+Y4O0E0v2GyDt
- ZQy+aU3+U23GxcwY0MO6a4OrlMFV7zk=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX4dNXFFe5IRbV
+ eKLZuCC5k7Ip/rM2HM5SJHEPTl2mcCcCJYcIvVazHBR62ouXanr/w28q9wRRiqKBZXHDErdZdpf
+ t9XOyor+4C5NB82YBIoniRD2/TAX/n4=
+X-Proofpoint-ORIG-GUID: t0pOOHTZWbF0DctqotnmmeTfe5PSAU_u
+X-Proofpoint-GUID: t0pOOHTZWbF0DctqotnmmeTfe5PSAU_u
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX8/X0TAkutI/P
+ 73YD96n3DaNeFLUixrvmhCD7HagzaLVYf5M+H2YAmd6aphU+R7kjjtA2zsD12IXan8DtsoLJQBZ
+ dif1Kxtk3WGCT/jXk2g+0ySwD/PTsdwrwAmyI3lLqpKDTnFUVXKX7P6iqgZPXjSQjzt9A0a97Rd
+ 4dDRHxzmj4ZM5r32XuuGz9xdx+7+yraf1XqY5xkn9IBbP0Mmojn92G6l+KDuF18+g5pquPb1ng2
+ H7hjqh9h+lb7boBzGDvl/b0amROz9nIhh1TY0kvaptVRQJR/bcLyqJIYFn815iwnw2utIPwFmGX
+ SlxZaQEw23/yhwOSdRdJLwtOoeZv7oh02kcG3+mp76hwZ6iESU1WcSV+CXhVSIStNV4S0yIP6GF
+ YrNjPnAJ3Sj8y559541cAaK7d9sQ+x99AvU6WMNFGU537U/nWuvhN/uuIzwSdrUrBVcu22P7xlH
+ JteELxcK1ywhOFTedBQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-PSP socket support has thus far been limited to TCP, and
-psp_dev_encapsulate() hardcodes IPPROTO_TCP as the PSP next header.
+Describe PSP associations, and how they differ for the socket and tc use
+cases.
 
-Socket-less PSP associations will also support UDP traffic. Populate the
-PSP next header from the IP header of the original packet instead.
+Document the new netlink commands for socket-less PSP, and what
+userspace must do on key rotation, since the kernel keeps no state for
+socket-less Rx SPIs.
 
-With the next header taken from the fixed header, psp_dev_encapsulate()
-now refuses some cases which are unsupported:
+Document the psp tc action, and the flower psp_spi, psp_ver, and psp_dev
+matches.
 
- - IPv4 and IPv6 fragments. Non-initial fragments have no L4 header, so
-   this cannot work. With the PSP fixes for net, the stack doesn't
-   fragment the packets of PSP sockets ("net: don't fragment decrypted
-   skbs").
- - IPv6 extension headers. More generally, any packet whose transport
-   header isn't right after the IP header (IPv4 options are fine). Some
-   of these could be supported in the future. With the PSP fixes for
-   net, the packets of PSP sockets with extension headers are dropped
-   ("psp: don't encapsulate ipv6 packets with extension headers").
- - Already encapsulated for a tunnel (skb->encapsulation). Their inner
-   headers are already set up.
- - A checksum to complete (CHECKSUM_PARTIAL) for a next header other than
-   TCP or UDP, which the device can't complete behind the PSP header.
-   Software GSO of a tunnel with an outer checksum, e.g. GRE with csum,
-   clears skb->encapsulation on the segments but leaves the outer checksum
-   to the device.
-
-Both callers of psp_dev_encapsulate(), mlx5 and netdevsim, drop the
-packet when it returns false. So this isn't a behavior change for PSP
-sockets with the PSP fixes for net; without them, the packets of PSP
-sockets in the first two cases, which went out malformed, are now
-dropped.
-
-mlx5e also fixes up the TCP checksum of GSO skbs for the device, which
-is only valid for TCP. Have the stack segment other GSO skbs, e.g. UDP
-from socket-less associations, in software. Likewise the device only
-completes a TCP or UDP checksum behind the PSP header: have the stack
-checksum the other CHECKSUM_PARTIAL skbs.
-
-For the outer UDP source port, psp_write_headers() already branches to
-use TCP ehash if the skb has a socket, with fallback to
-udp_flow_src_port(). Previously, sk always meant TCP. Add an explicit
-check on nexthdr, and on the socket being a TCP one (a raw or packet
-socket can send TCP segments, and has no sk_hash), so that the fallback
-branch is taken for other packets. udp_flow_src_port() hashes the flow
-if the skb has no hash yet. Move the source port selection to a helper,
-which psp_dev_encapsulate() calls before the headers are moved and the
-IP protocol rewritten, so that the hash covers the packet's own flow
-rather than the outer headers being written. psp_write_headers() then
-takes the port through its sport argument, which was unused. Also remove
-the unused sport argument of psp_dev_encapsulate(): both callers pass 0.
+Add a Statistics section: the existing PSP device stats, the counters of
+the psp action, and the reasons PSP packets are dropped, most of which
+this series adds.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- .../mellanox/mlx5/core/en_accel/psp_rxtx.c    |   2 +-
- .../net/ethernet/mellanox/mlx5/core/en_main.c |  33 +++++
- drivers/net/netdevsim/psp.c                   |   2 +-
- include/net/psp/functions.h                   |   2 +-
- net/psp/psp_main.c                            | 124 +++++++++++++-----
- 5 files changed, 125 insertions(+), 38 deletions(-)
+ Documentation/networking/psp.rst | 185 ++++++++++++++++++++++++++++---
+ 1 file changed, 167 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-index 8b474f75dd61..2d3fe248c4a7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-@@ -171,7 +171,7 @@ bool mlx5e_psp_handle_tx_skb(struct net_device *netdev,
- 		return true;
+diff --git a/Documentation/networking/psp.rst b/Documentation/networking/psp.rst
+index ceb1e232317f..f7f8ddd62eac 100644
+--- a/Documentation/networking/psp.rst
++++ b/Documentation/networking/psp.rst
+@@ -69,20 +69,43 @@ The PSP netlink family defines operations to retrieve information
+ about the PSP devices available on the system, configure them and
+ access PSP related statistics.
  
- 	/* psp_encap of the packet */
--	if (!psp_dev_encapsulate(net, skb, psp_st->spi, psp_st->ver, 0)) {
-+	if (!psp_dev_encapsulate(net, skb, psp_st->spi, psp_st->ver)) {
- 		kfree_skb_reason(skb, SKB_DROP_REASON_PSP_OUTPUT);
- 		atomic_inc(&priv->psp->tx_drop);
- 		return false;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 8be881065959..b761142fe881 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -5248,6 +5248,23 @@ static netdev_features_t mlx5e_tunnel_features_check(struct mlx5e_priv *priv,
- 	return features & ~(NETIF_F_CSUM_MASK | NETIF_F_GSO_MASK);
- }
- 
-+/* The L4 protocol right after the IP header (and its IPv4 options), which
-+ * the PSP Tx path requires, is one the device can complete the checksum of
-+ */
-+static bool mlx5e_psp_l4_csum_ok(const struct sk_buff *skb)
-+{
-+	u8 proto;
-+
-+	if (skb->protocol == htons(ETH_P_IP))
-+		proto = ip_hdr(skb)->protocol;
-+	else if (skb->protocol == htons(ETH_P_IPV6))
-+		proto = ipv6_hdr(skb)->nexthdr;
-+	else
-+		return false;
-+
-+	return proto == IPPROTO_TCP || proto == IPPROTO_UDP;
-+}
-+
- netdev_features_t mlx5e_features_check(struct sk_buff *skb,
- 				       struct net_device *netdev,
- 				       netdev_features_t features)
-@@ -5256,6 +5273,22 @@ netdev_features_t mlx5e_features_check(struct sk_buff *skb,
- 
- 	features = vlan_features_check(skb, features);
- 
-+	/* The PSP tx path fixes up the TCP checksum of a GSO skb for the
-+	 * device, which is only valid for TCP, and the device only completes
-+	 * a TCP or UDP checksum behind the PSP header. Have the stack segment
-+	 * and checksum other skbs.
-+	 */
-+	if ((skb_is_gso(skb) || skb->ip_summed == CHECKSUM_PARTIAL) &&
-+	    mlx5e_psp_is_offload(skb, netdev)) {
-+		if (skb_is_gso(skb) &&
-+		    !(skb_shinfo(skb)->gso_type &
-+		      (SKB_GSO_TCPV4 | SKB_GSO_TCPV6)))
-+			features &= ~NETIF_F_GSO_MASK;
-+		if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+		    !mlx5e_psp_l4_csum_ok(skb))
-+			features &= ~NETIF_F_CSUM_MASK;
-+	}
-+
- 	/* Validate if the tunneled packet is being offloaded by HW */
- 	if (skb->encapsulation &&
- 	    (features & NETIF_F_CSUM_MASK || features & NETIF_F_GSO_MASK))
-diff --git a/drivers/net/netdevsim/psp.c b/drivers/net/netdevsim/psp.c
-index 0701f38aee6d..eebe628cd790 100644
---- a/drivers/net/netdevsim/psp.c
-+++ b/drivers/net/netdevsim/psp.c
-@@ -37,7 +37,7 @@ nsim_do_psp(struct sk_buff *skb, struct netdevsim *ns,
- 	}
- 
- 	net = dev_net(ns->netdev);
--	if (!psp_dev_encapsulate(net, skb, pas->tx.spi, pas->version, 0)) {
-+	if (!psp_dev_encapsulate(net, skb, pas->tx.spi, pas->version)) {
- 		rc = SKB_DROP_REASON_PSP_OUTPUT;
- 		goto out_unlock;
- 	}
-diff --git a/include/net/psp/functions.h b/include/net/psp/functions.h
-index 5a7a518b9579..9d7e10994f17 100644
---- a/include/net/psp/functions.h
-+++ b/include/net/psp/functions.h
-@@ -18,7 +18,7 @@ psp_dev_create(struct net_device *netdev, struct psp_dev_ops *psd_ops,
- 	       struct psp_dev_caps *psd_caps, void *priv_ptr);
- void psp_dev_unregister(struct psp_dev *psd);
- bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
--			 u8 ver, __be16 sport);
-+			 u8 ver);
- int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv);
- 
- /* Kernel-facing API */
-diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-index 964749a865b1..438390f3d342 100644
---- a/net/psp/psp_main.c
-+++ b/net/psp/psp_main.c
-@@ -213,33 +213,34 @@ unsigned int psp_key_size(u32 version)
- }
- EXPORT_SYMBOL(psp_key_size);
- 
--static void psp_write_headers(struct net *net, struct sk_buff *skb, __be32 spi,
--			      u8 ver, unsigned int udp_len, __be16 sport)
-+/* A bit of theory: Selection of the source port.
-+ *
-+ * We need some entropy, so that multiple flows use different
-+ * source ports for better RSS spreading at the receiver.
-+ *
-+ * We also need that all packets belonging to one TCP flow
-+ * use the same source port through their duration,
-+ * so that all these packets land in the same receive queue.
-+ *
-+ * udp_flow_src_port() is using sk_txhash, inherited from
-+ * skb_set_hash_from_sk() call in __tcp_transmit_skb().
-+ * This field is subject to reshuffling, thanks to
-+ * sk_rethink_txhash() calls in various TCP functions.
-+ *
-+ * Instead, use sk->sk_hash for TCP which is constant through
-+ * the whole flow duration.
-+ *
-+ * Other packets fall back to udp_flow_src_port(), which hashes the flow
-+ * if the skb has no hash yet: call this before the headers are moved and
-+ * the IP protocol rewritten, so that the hash covers the packet's own flow.
-+ */
-+static __be16 psp_flow_src_port(struct net *net, struct sk_buff *skb,
-+				u8 nexthdr)
- {
--	struct udphdr *uh = udp_hdr(skb);
--	struct psphdr *psph = (struct psphdr *)(uh + 1);
- 	const struct sock *sk = skb->sk;
- 
--	uh->dest = htons(PSP_DEFAULT_UDP_PORT);
+-Securing a connection
+----------------------
 -
--	/* A bit of theory: Selection of the source port.
--	 *
--	 * We need some entropy, so that multiple flows use different
--	 * source ports for better RSS spreading at the receiver.
--	 *
--	 * We also need that all packets belonging to one TCP flow
--	 * use the same source port through their duration,
--	 * so that all these packets land in the same receive queue.
--	 *
--	 * udp_flow_src_port() is using sk_txhash, inherited from
--	 * skb_set_hash_from_sk() call in __tcp_transmit_skb().
--	 * This field is subject to reshuffling, thanks to
--	 * sk_rethink_txhash() calls in various TCP functions.
--	 *
--	 * Instead, use sk->sk_hash which is constant through
--	 * the whole flow duration.
--	 */
--	if (likely(sk)) {
-+	if (likely(sk && nexthdr == IPPROTO_TCP &&
-+		   (!sk_fullsock(sk) || sk_is_tcp(sk)))) {
- 		u32 hash = sk->sk_hash;
- 		int min, max;
+-PSP encryption is currently only supported for TCP connections.
+-Rx and Tx keys are allocated separately. First the ``rx-assoc``
+-Netlink command needs to be issued, specifying a target TCP socket.
+-Kernel will allocate a new PSP Rx key from the NIC and associate it
+-with given socket. At this stage socket will accept both PSP-secured
+-and plain text TCP packets.
++PSP Associations
++----------------
  
-@@ -254,14 +255,24 @@ static void psp_write_headers(struct net *net, struct sk_buff *skb, __be32 spi,
- 		 * reciprocal divide.
- 		 */
- 		hash ^= hash << 16;
--		uh->source = htons(reciprocal_scale(hash, max - min + 1) + min);
--	} else {
--		uh->source = udp_flow_src_port(net, skb, 0, 0, false);
-+		return htons(reciprocal_scale(hash, max - min + 1) + min);
- 	}
+-Tx keys are installed using the ``tx-assoc`` Netlink command.
+-Once the Tx keys are installed, all data read from the socket will
+-be PSP-secured. In other words act of installing Tx keys has a secondary
+-effect on the Rx direction.
++PSP encryption and decryption happen in the context of an association.
++An association holds the PSP device, PSP version, and either Rx state
++for decrypting and authenticating packets (the SPI and Rx key), a Tx key
++for encrypting packets, or both.
 +
-+	return udp_flow_src_port(net, skb, 0, 0, false);
-+}
++Associations are used in two ways. First, a TCP socket can be bound to
++an association, and all packets flowing over that socket inherit its
++association. Second, socket-less Tx associations are used with tc,
++together with Rx SPIs allocated without a socket. This allows PSP for
++forwarded traffic, or for non-TCP traffic. A tc action attaches a Tx
++association to packets. On Rx, the device decrypts packets sent to an
++SPI it allocated, and a tc filter matches the SPI, version and PSP
++device a packet was decrypted with. The kernel keeps no state for
++socket-less Rx.
 +
-+static void psp_write_headers(struct sk_buff *skb, __be32 spi, u8 ver,
-+			      u8 nexthdr, unsigned int udp_len, __be16 sport)
-+{
-+	struct udphdr *uh = udp_hdr(skb);
-+	struct psphdr *psph = (struct psphdr *)(uh + 1);
++An association is of one type or the other; that is, sockets may not
++use socket-less associations, and tc actions do not address associations
++which are attached to a socket. Device statistics count both.
 +
-+	uh->dest = htons(PSP_DEFAULT_UDP_PORT);
-+	uh->source = sport;
- 	uh->check = 0;
- 	udp_set_len(uh, udp_len);
++Securing a socket connection
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++PSP encryption can be enabled for TCP sockets. Other kinds of sockets
++are not supported. For a TCP socket, Rx and Tx keys are allocated
++separately. First the ``rx-assoc`` Netlink command needs to be issued,
++specifying a target TCP socket. Kernel will allocate a new PSP Rx key
++from the NIC, create an association with it, and bind it to the given
++socket. At this stage socket will accept both PSP-secured and plain text
++TCP packets.
++
++The Tx key is installed into the socket's association with the
++``tx-assoc`` Netlink command. Once it is installed, all data read from
++the socket will be PSP-secured. In other words act of installing Tx keys
++has a secondary effect on the Rx direction.
  
--	psph->nexthdr = IPPROTO_TCP;
-+	psph->nexthdr = nexthdr;
- 	psph->hdrlen = PSP_HDRLEN_NOOPT;
- 	psph->crypt_offset = 0;
- 	psph->verfl = FIELD_PREP(PSPHDR_VERFL_VERSION, ver) |
-@@ -270,20 +281,63 @@ static void psp_write_headers(struct net *net, struct sk_buff *skb, __be32 spi,
- 	memset(&psph->iv, 0, sizeof(psph->iv));
- }
+ There is an intermediate period after ``tx-assoc`` successfully
+ returns and before the TCP socket encounters it's first PSP
+@@ -141,7 +164,7 @@ torn down. ``connect()`` on a socket that has PSP assoc state will
+ return ``-EINVAL``.
  
--/* Encapsulate a TCP packet with PSP by adding the UDP+PSP headers and filling
-- * them in.
-+/* UDP+PSP goes in at the transport header, the protocol of the IP header
-+ * becomes UDP, and the PSP next header takes the protocol it had. The
-+ * transport header must directly follow the IP header: IPv4 options are fine,
-+ * IPv6 extension headers aren't.
-+ */
-+static bool psp_dev_encap_ok(const struct sk_buff *skb)
-+{
-+	u32 network_len = skb_network_header_len(skb);
+ Rekeying
+---------
++~~~~~~~~
+ 
+ A connection which has completed the exchange described above and is
+ in the "PSP Full" state can be rekeyed in place without being torn
+@@ -162,6 +185,93 @@ or the PSP version of the association. It is rejected with ``-EBUSY``
+ if the socket has not completed its initial exchange in both
+ directions.
+ 
++Socket-less associations
++~~~~~~~~~~~~~~~~~~~~~~~~
 +
-+	/* inner headers already set up */
-+	if (skb->encapsulation)
-+		return false;
-+	/* fragments not supported for transport mode */
-+	if (skb->protocol == htons(ETH_P_IP))
-+		return network_len == ip_hdrlen(skb) &&
-+		       !ip_is_fragment(ip_hdr(skb));
-+	if (skb->protocol == htons(ETH_P_IPV6))
-+		return !ipv6_ext_hdr(ipv6_hdr(skb)->nexthdr) &&
-+		       network_len == sizeof(struct ipv6hdr);
-+	return false;
-+}
++Socket-less PSP is managed with these netlink commands:
 +
-+/* Encapsulate a packet with PSP by adding the UDP+PSP headers and filling
-+ * them in. The PSP next header is taken from the IP header: packets with
-+ * IPv6 extension headers, or whose transport header isn't right after the IP
-+ * header, are refused, as are IP fragments, packets already encapsulated
-+ * for a tunnel, and packets with a checksum to complete for a protocol other
-+ * than TCP or UDP.
-  */
- bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
--			 u8 ver, __be16 sport)
-+			 u8 ver)
- {
- 	u32 network_len = skb_network_header_len(skb);
- 	u32 ethr_len = skb_mac_header_len(skb);
- 	u32 bufflen = ethr_len + network_len;
-+	__be16 sport;
-+	u8 nexthdr;
++- ``rx-spi-alloc`` allocates an Rx SPI and key, like ``rx-assoc`` but
++  without a socket, and creates no association. It also returns
++  ``key-rotations``, the number of key rotations of the PSP device so
++  far. The key should be passed to the peer out of band, and installed
++  with ``assoc-add``.
++- ``assoc-add`` adds a Tx association with the peer's SPI and key, and
++  returns its ID.
++- ``assoc-del`` deletes a Tx association. tc actions and packets which
++  still reference it keep it alive.
++- ``assoc-get`` reports Tx associations, never their keys.
 +
-+	if (!psp_dev_encap_ok(skb))
-+		return false;
- 
--	if (skb->protocol != htons(ETH_P_IP) &&
--	    skb->protocol != htons(ETH_P_IPV6))
-+	if (skb->protocol == htons(ETH_P_IP))
-+		nexthdr = ip_hdr(skb)->protocol;
-+	else
-+		nexthdr = ipv6_hdr(skb)->nexthdr;
++Tx associations are removed when their PSP device is unregistered.
 +
-+	/* Devices complete only a TCP or UDP checksum behind the PSP header.
-+	 * Software GSO of a tunnel with an outer checksum, e.g. GRE, leaves
-+	 * the segments here with encapsulation cleared and CHECKSUM_PARTIAL
-+	 * at the tunnel header.
-+	 */
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    nexthdr != IPPROTO_TCP && nexthdr != IPPROTO_UDP)
- 		return false;
- 
-+	sport = psp_flow_src_port(net, skb, nexthdr);
++The ``psp`` tc action attaches these associations to packets:
 +
- 	if (skb_cow_head(skb, PSP_ENCAP_HLEN))
- 		return false;
++- ``psp encap assoc ID`` attaches a Tx association. The packet must then
++  be transmitted on the main netdev of the association's PSP device, which
++  encrypts it (``mirred egress redirect``). If it is transmitted on any
++  other device, or the PSP device is unregistered before transmit, it is
++  dropped, rather than sent in the clear. So is a packet which loses the
++  association on the way (e.g. its dst is replaced). Encap on ingress, and
++  redirect to ingress after encap, are not supported, and drop the packet.
++  mirred and bpf don't send a packet given an association from egress to
++  ingress, even if it has lost the association since: it would keep
++  ``skb->decrypted`` and read as decrypted by the device. A mirred mirror
++  doesn't copy it.
++
++- ``psp decap`` removes the PSP Rx state (the ``SKB_EXT_PSP`` extension and
++  ``skb->decrypted``) of a decrypted packet, so that it can be forwarded. It
++  takes no association. Its filter should match ``psp_spi``, ``psp_ver``
++  and ``psp_dev``.
++
++The flower classifier matches what a packet was decrypted with:
++``psp_spi SPI[/MASK]``, ``psp_ver VERSION`` and ``psp_dev DEV_ID``, the
++ID of the PSP device which decrypted it. These never match a clear text
++packet, so ``psp_spi 0/0`` matches any packet decrypted with PSP.
++Together they tie a decap rule to one Rx SPI.
++
++The top bit of an SPI, the key phase, selects which of the two device
++keys its Rx key is derived from. A key rotation replaces the device key
++of the other phase than the SPIs allocated since the previous rotation,
++and the SPIs allocated after it have that phase. An SPI keeps decrypting
++through one rotation, which leaves time to move peers to new SPIs. After
++the second rotation its device key is gone, and the device may allocate
++the same SPI again, with a new key.
++
++Unlike for sockets, the kernel does not enforce key rotation for
++socket-less Rx: a decap rule for an SPI also takes the packets of a later
++allocation of the same SPI. Userspace which installs decap rules is
++responsible for removing them in time:
++
++- Any process with ``CAP_NET_ADMIN`` in the initial user namespace, in
++  the network namespace of the PSP device's main netdev, can rotate its
++  key, or allocate SPIs with ``rx-spi-alloc``. Any process with a TCP
++  socket in a network namespace where the device is visible can allocate
++  SPIs from the same space with ``rx-assoc``. Once the device has rotated
++  twice, either can return an SPI which a stale decap rule still
++  matches, and the rule would strip the PSP state of its new owner's
++  packets. Remove the decap rules of the SPIs allocated before the
++  previous rotation before rotating the key again: right after that
++  rotation, the device may allocate their SPIs again. When another
++  process rotates the key, remove them as soon as the rotation happens
++  (``key-rotate-ntf``); until then, an SPI allocated again can be matched
++  by a stale rule. This is simplest when one process allocates the
++  socket-less SPIs, owns the decap rules and rotates the key. Move peers
++  to new SPIs before the next rotation.
++- An SPI allocated when ``key-rotations`` was N stops decrypting with
++  rotation N + 2. Comparing it with the ``key-rotations`` of a later
++  ``rx-spi-alloc``, or of ``get-stats``, detects missed notifications.
++
++tc can help with this bookkeeping. A tc action cookie (``cookie``, up to
++16 bytes) is opaque to the kernel and dumped with the action, so it can
++record the owner of a decap rule, its SPI and its ``key-rotations``.
++Filters added with a known priority and handle can be deleted without a
++dump. Putting the decap rules of each key phase in their own chain lets
++one command remove all of them on rotation.
++
++The device adds 40 bytes to each packet on transmit: the UDP and PSP
++headers, and the ICV. The operator must size the MTU of the traffic
++source for this. A packet which would not fit the PSP device's MTU once
++encapsulated is dropped on transmit.
++
+ Rotation notifications
+ ----------------------
  
-@@ -304,11 +358,11 @@ bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
- 		be16_add_cpu(&ipv6_hdr(skb)->payload_len, PSP_ENCAP_HLEN);
- 	}
+@@ -171,6 +281,38 @@ The PSP netlink family will generate a notification whenever keys
+ are rotated. Applications are expected to rekey their connections,
+ as described above, before device keys are rotated again.
  
--	skb_set_inner_ipproto(skb, IPPROTO_TCP);
-+	skb_set_inner_ipproto(skb, nexthdr);
- 	skb_set_inner_transport_header(skb, skb_transport_offset(skb) +
- 						    PSP_ENCAP_HLEN);
- 	skb->encapsulation = 1;
--	psp_write_headers(net, skb, spi, ver,
-+	psp_write_headers(skb, spi, ver, nexthdr,
- 			  skb->len - skb_transport_offset(skb), sport);
++Fragments
++---------
++
++PSP transport mode does not support IP fragments, either for sockets or
++socket-less associations.
++
++Statistics
++----------
++
++The ``get-stats`` netlink command reports the PSP device statistics:
++kernel statistics (key rotations, stale events), and the device statistics
++defined by the PSP specification. The device statistics count what the
++device decrypts and encrypts.
++
++The tc action counts the packets it processes and the ones it drops
++(``tc -s``). Encapsulated packets dropped on transmit count in the
++``tx_dropped`` of the netdev they were transmitted on. Drops are reported
++with these drop reasons:
++
++- ``SKB_DROP_REASON_PSP_OUTPUT``: encap ran on ingress, or failed to
++  parse the packet, or it is an IPv4 fragment or has IPv6
++  extension headers, which transport mode doesn't support, or it is
++  already encapsulated for a tunnel, already marked decrypted, or of a
++  socket with its own encryption offload; or an encapsulated packet
++  lost its association on the way, or reached a device which isn't its
++  PSP device's netdev, or its PSP device was unregistered while it was
++  queued, or its socket gained an encryption offload of its own while it
++  was queued, or mirred or a bpf program redirected it from egress to
++  ingress.
++- ``SKB_DROP_REASON_PKT_TOO_BIG``: an encapsulated packet would not fit
++  the device's MTU once the device adds the PSP encapsulation.
++
+ Kernel implementation
+ =====================
  
- 	return true;
+@@ -199,8 +341,11 @@ device key twice), to avoid potentially using a SPI+key which previous
+ OS instance already had access to.
+ 
+ Drivers must use ``psp_skb_get_assoc_rcu()`` to check if PSP Tx offload
+-was requested for given skb. On Rx drivers should allocate and populate
+-the ``SKB_EXT_PSP`` skb extension, and set the skb->decrypted bit to 1.
++was requested for given skb. The association comes from the skb's socket
++or, for socket-less associations, from a ``METADATA_PSP`` dst which the
++core keeps on the skb for the driver to use. On Rx drivers should
++allocate and populate the ``SKB_EXT_PSP`` skb extension, and set the
++``skb->decrypted`` bit to 1.
+ 
+ Deferred Tx key deletion
+ ~~~~~~~~~~~~~~~~~~~~~~~~
+@@ -248,8 +393,12 @@ Kernel implementation notes
+ ---------------------------
+ 
+ PSP implementation follows the TLS offload more closely than the IPsec
+-offload, with per-socket state, and the use of skb->decrypted to prevent
+-clear text leaks.
++offload, with per-socket state (or per-association state, for
++socket-less associations), and the use of ``skb->decrypted`` to prevent
++clear text leaks. A packet given a ``METADATA_PSP`` dst is also marked with
++``skb->psp_md``, which it keeps if it loses the dst on the way (e.g. a tc
++action replaces it): the transmit path and the redirects to ingress
++recognize it by the bit, and drop it.
+ 
+ PSP device is separate from netdev, to make it possible to "delegate"
+ PSP offload capabilities to software devices (e.g. ``veth``).
 -- 
 2.53.1-Meta
 
