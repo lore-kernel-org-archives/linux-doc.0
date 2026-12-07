@@ -1,54 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621393;
-	b=MZeoovzpyxWbtjVvTn8RrFlU7KVU1BUdhmldpCc43vxEpevP+uay1Nj6HccBN6OFKSld
-	 PTJxacsKtxvV8zy61Fj/GG+bk9yktV2d3qGE5Obw3e7zvpnItJ3axdb3E6Jno3BBASR8i
-	 YzVlIp69z+Vo0E7/FoSVVPUEg/7KiA1iNiBHVsbs16+ViCzHB3Lo/kJWXR9wzwoL7mjE7
-	 OcoC1o6EHzkxMh68FvNSBAH/Go7wAZHgxq99WeF4F3Y7D34wT9d9G/HuN9bcs2yioDwUi
-	 N6Oey3FbYwN1WG8WZGo5S32DDMV6QcLpgVXXLvfdckRTTJVb5R7go0NPEC//G8Iy2vw==
+	t=1796624039;
+	b=3kBhDDIoQth8Ip0I/nEksiySsGWtSGaPOaj8BmHsBFhoIDM2QGRnZMyteycgZJmfLkRp
+	 NI0E5gDyLd7fiQFUvkwSN28HPOeuS4sXCPetuL2ez7qCtAyr6whvMvbyorVr9f0ujwU/y
+	 w6zhLjlRX6bU76AmqgNsLQctBGQc+dI75nQNFaJvwsGU/0cB/Itq6zedxX0OCxg0YVXWf
+	 3aMxE9rN5CzkBkrof20HXeAlneVi3s5PNcaheofNAUv/C4KHcn0pEFBZfwQnq5z9uYN+A
+	 94gv0rJ0DAi0yNKZKHRR5hNzkYunn4lGWSndLcQSr5CofhwE0NClZFT58qX+rve3Fxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621393;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SwiQL/uCQ+pH37dmf4AzOFMW9zPpSk7VgJ3rDWfF33w=;
-	b=G9ydhBoa+qsObkgWmafc1xlj/+AhDnwvIgsCQKl2s3jhsJGoMwxUtoU+Okgw4uN0R2lY
-	 lbIyQsHdO0KdOTc+1CchDhbKWsQmAWTw8VBDdtrJVc8gsxyIX8o9jfhlPn7vg5Y8uREd8
-	 xA4k04LM3OHRrMmisAsBlDkM/ccMfyKC5UwMgjU6dheV4LmNpKFG3E9LKbwMSoMvJdVwo
-	 jn4bZtAfPZPLBCv4jl18ijEJNk3g+eFEUpqVDQsvVI/Omyff+iOZu+x2wEcqx9UoFnUiw
-	 MZO5tQE3aT7kol4frJix0P3nqzsua6mZSAVmSOtcEQjVOq3xhqjRgHZkCE9Hsf5tgvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624039;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=UwpB1enckLia6ZiVmwF8ZWS7M2Tg72nkD9w5+rjcAq0=;
+	b=kJffgBViRA5cSDOUYNEsjurqY6pHo5htkYJE0CeXysAhCyXSsXcIgff42f/knMxmhz5I
+	 BG8VcrlRymrt9S0THbXM3yzhIIqaigzQgQ/1UuVh2LoaNIh0Pv8RYgmWk6rCiac1aOtd4
+	 EZAHF2PFBX34boK/4T9+dJwKCttL2D5KYibI0h4ps7xdqqKFsQUhUlPAGkj92pgJmelUZ
+	 3VQVyzOTd/ctefer5COF7tfSLnmi/JmYcPqNZn+fHWAisvdjmH7vFWlkE+byVzJYOho2c
+	 5y6fx3jZgzrpKjVYRQJ8aIRY0qn27uVdT7XloZ7Bje9zzIQ6KOiBKO591MNIDNIQHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg;
-	arc=none smtp.remote-ip=95.215.58.253
-Received: from mta1.migadu.com (out-253.mta1.migadu.com [95.215.58.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="uolb/yXj";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B57606A334
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 05:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B57606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815B5606A31D;
+	Mon,  7 Dec 2026 06:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815B5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=z2cna9215al9gAgJK0hq2tF4/vHkonF+6nLrZRmb6d4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796621390; v=1; x=1797226190;
- b=RP4E5+LglcoANyMLseIc0QSDtJN9qJueODjCkEVw93BCu8R0LfgtO1BivB7ffsM4ziogJBJd
- jnzxjMy1KVc36QpLfC6oscZcFbMhf3OXJyJDZtKDOtksAEiFuX4rup2t3iAlGjE14UmSvj2Igz0
- WCnVHNEaBuQTUoN7Tx5jZGz0=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 289531459884309f;
-	Mon, 07 Dec 2026 05:29:50 +0000
-X-Mizu-Trace-ID: 289531459884309f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
-Date: Mon, 7 Dec 2026 13:29:43 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uolb/yXj
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjWy36sq8zKqMp;
+	Mon, 07 Dec 2026 07:13:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796624028;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UwpB1enckLia6ZiVmwF8ZWS7M2Tg72nkD9w5+rjcAq0=;
+	b=uolb/yXjMrew7sY+DyGi09BMoZaf42WqKo8fclYwoW+e3ZiUafSqA0+O1rv2F+CEk5K39R
+	ZkCfwRI3z9F8daKFpUAMpbpY0YWQp0ZfISy8gj9mqzCl1B0UV+6d1VnVCJpO05dG8zy1oi
+	ZFFR+ypRoCcdpCMl4gAwHDrZziVS9VNfXP8PQwauBzCGIiIAkjSXYfkvwCYa8GPVlKlaP2
+	lWSeJPdwcx7LDVDbrx39/t44T94SlD6/+Pzwz5fhjsrecj5g03n50I5WgaKNMX6KiQwU5h
+	QdRbEDF2RL4GEz+zC9tD6vSMTbfT03IFcHk8bUaSjhKbSdb0+zfrERpIuxRvUQ==
+Date: Sun, 6 Dec 2026 22:13:47 -0800 (PST)
+From: vdso@mailbox.org
+To: Naman Jain <namjain@linux.microsoft.com>, haiyangz@microsoft.com,
+	wei.liu@kernel.org, decui@microsoft.com, corbet@lwn.net
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com,
+	romank@linux.microsoft.com, skinsburskii@linux.microsoft.com,
+	muislam@microsoft.com, anbelski@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, hargar@linux.microsoft.com,
+	ssengar@linux.microsoft.com
+Message-ID: <536228749.145221.1796624027061@app.mailbox.org>
+In-Reply-To: <20261203112422.52576-1-namjain@linux.microsoft.com>
+References: <20261203112422.52576-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,252 +75,402 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
- translation
-To: Boqun Feng <boqun@kernel.org>
-Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261126132802.6627-1-xiongwei.song@linux.dev>
- <20261126132802.6627-3-xiongwei.song@linux.dev>
- <axL7XucP1RB7eOAR@tardis.local>
-From: Bruce Song <xiongwei.song@linux.dev>
-In-Reply-To: <axL7XucP1RB7eOAR@tardis.local>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: cep1fucqhzc9biyoa7uy3hktyxuqcqdz
+X-MBO-RS-ID: 252a7b015dcedffad4e
 
 
-
-On 12/5/2026 1:41 AM, Boqun Feng wrote:
-> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
->> From: Xiongwei Song <xiongwei.song@linux.dev>
->>
->> Translate .../RCU/whatisRCU.rst into Chinese.
->>
->> Update the translation through commit b3eb16109ae1
->> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
->>
->> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+> On 12/03/2026 3:24 AM PST Naman Jain <namjain@linux.microsoft.com> wrote:
 > 
-> Thanks for the patch! A few comments below
+>  
+> The VTL driver does not expose per-CPU transition counts or timing.
+> This information is important to track number of VTL transitions based
+> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
+> It is needed in production, where debugfs and tracing are not enabled.
+> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
+> information periodically or on error handling paths. Report switch
+> counts in each direction, the latest timestamps, and total and maximum
+> interval durations. Include the last observed state so userspace
+> can calculate the age of an unfinished interval. These are elapsed times,
+> not exclusive CPU execution times.
 > 
-> [...]
+> Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl. Include a
+> flags field and reserved space so the interface can be extended later.
 > 
->> +synchronize_rcu()
->> +^^^^^^^^^^^^^^^^^
->> +	void synchronize_rcu(void);
->> +
->> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
->> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
->> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
->> +	区执行完成。例如，考虑下面事件序列::
->> +
->> +	         CPU 0                  CPU 1                 CPU 2
->> +	     ----------------- ------------------------- ---------------
->> +	 1.  rcu_read_lock()
->> +	 2.                    enters synchronize_rcu()
->> +	 3.                                               rcu_read_lock()
->> +	 4.  rcu_read_unlock()
->> +	 5.                     exits synchronize_rcu()
->> +	 6.                                              rcu_read_unlock()
->> +
->> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
->> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
->> +
->> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
->> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
->> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
->> +
->> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
->> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
->> +	synchronize_rcu()的开销必须非常小。
->> +
->> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
->> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
->> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
->> +	能极其重要的情况下非常有用。
->> +
->> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
+> Use ioctl number 0x46 and capability 0x5 to avoid numbers already used
+> by out-of-tree OpenHCL interfaces.
 > 
-> 轻易 -> 随意
-
-Pesonally, I think 轻易 is better here because "lightly" in this 
-circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't have 
-this meaning. Could you please share some detials of why you think 随意 is 
-proper?
-
+> While at it, remove the unused num_vtl0_transitions counter.
+> Add documentation in a generic VTL interface file. Documentation for
+> existing ioctls is outside the scope of this patch.
 > 
->> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
->> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
->> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
->> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
->> +
->> +rcu_assign_pointer()
->> +^^^^^^^^^^^^^^^^^^^^
->> +	void rcu_assign_pointer(p, typeof(p) v);
->> +
->> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
->> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
->> +	呢？）
->> +
->> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
->> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
->> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
->> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
->> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
->> +	构的加载和存储操作都是排好顺序的。
->> +
->> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
->> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
->> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
->> +	原语被间接使用，比如list_add_rcu()。
->> +
->> +rcu_dereference()
->> +^^^^^^^^^^^^^^^^^
->> +	typeof(p) rcu_dereference(p);
->> +
->> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
->> +
->> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
->> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
->> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
->> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
->> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
+
+Hi Naman,
+
+LGTM!
+
+Signed-of-by: Roman Kisel <vdso@mailbox.org>
+
+> Changes since v2:
+> https://lore.kernel.org/all/20261203054302.3544702-1-namjain@linux.microsoft.com/
+> Address Sashiko AI review -
+> - Use per-CPU sequence counters so readers do not block transition updates.
+> - Cacheline-align the per-CPU statistics with DEFINE_PER_CPU_SHARED_ALIGNED().
+> - Remove the contention-related EAGAIN error and update the documentation.
+> Other changes:
+> - Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl.
+> - Add a flags field and reserved space so the struct can be extended.
+> - Rename the count and timestamp fields to state the switch direction.
 > 
-> Instead of translating it, I would prefer keeping the English word
-> "volatile" here, mainly because it's a C key word and the concept is
-> better expressed in the formal of the key word instead of a translation.
-> Make sense?
-
-Ok, I will keep the English word.
-
+> Changes since v1:
+> https://lore.kernel.org/all/20261117081211.2063781-1-namjain@linux.microsoft.com/
+> Address Hardik's review comments -
+> - Rename the per-CPU variable to mshv_vtl_cpu_stats.
+> - Change the ioctl number from 0x41 to 0x46 to avoid existing OpenHCL
+>   allocations, and explain the choice in the commit message.
 > 
->> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
->> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
->> +
->> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
->> +	地变量，然后解引用这个本地变量，如下所示::
->> +
->> +		p = rcu_dereference(head.next);
->> +		return p->data;
->> +
->> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
->> +
->> +		return rcu_dereference(head.next)->data;
->> +
->> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
->> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
->> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
->> +	开销。
->> +
->> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
->> +	例如，下面的用法是不合法的::
->> +
->> +		rcu_read_lock();
->> +		p = rcu_dereference(head.next);
->> +		rcu_read_unlock();
->> +		x = p->address; /* BUG!!! */
->> +		rcu_read_lock();
->> +		y = p->data;	/* BUG!!! */
->> +		rcu_read_unlock();
->> +
->> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
->> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
->> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
->> +
->> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
->> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
->> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
->> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
->> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
->> +
->> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
->> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
->> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
->> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
->> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
->> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
->> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
->> +	注释以获取更多的细节和使用样例。
->> +
->> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
->> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
->> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
->> +	界区之外调用，并且没有mylock的保护下发出警告。
->> +
->> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
->> +::
->> +
->> +
->> +	    rcu_assign_pointer()
->> +	                            +--------+
->> +	    +---------------------->| reader |---------+
->> +	    |                       +--------+         |
->> +	    |                           |              |
->> +	    |                           |              | Protect:
->> +	    |                           |              | rcu_read_lock()
->> +	    |                           |              | rcu_read_unlock()
->> +	    |        rcu_dereference()  |              |
->> +	    +---------+                 |              |
->> +	    | updater |<----------------+              |
->> +	    +---------+                                V
->> +	    |                                    +-----------+
->> +	    +----------------------------------->| reclaimer |
->> +	                                         +-----------+
->> +	      Defer:
->> +	      synchronize_rcu() & call_rcu()
->> +
->> +
->> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
->> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
->> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
->> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
->> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
->> +针存储和加载传递空间变化。
->> +
->> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
->> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
->> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
->> +
->> +a.	rcu_read_lock() / rcu_read_unlock()
->> +	rcu_dereference()
->> +
->> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
->> +	local_bh_disable() / local_bh_enable()
->> +	rcu_dereference_bh()
->> +
->> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
->> +	preempt_disable() / preempt_enable()
->> +	local_irq_save() / local_irq_restore()
->> +	硬中断入口 / 硬中断出口
->> +	NMI入口 / NMI出口
->> +	rcu_dereference_sched()
->> +
->> +这三种模式使用场景如下：
->> +
->> +a.	RCU应用于通常的数据结构。
->> +
->> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
->> +
->> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
->> +
->> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
->> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
+>  Documentation/virt/hyperv/index.rst    |   1 +
+>  Documentation/virt/hyperv/mshv-vtl.rst | 106 +++++++++++++++++++++++++
+>  drivers/hv/mshv_vtl_main.c             |  77 +++++++++++++++++-
+>  include/uapi/linux/mshv.h              |  43 ++++++++++
+>  4 files changed, 225 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
 > 
-> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
-> their English form.
-
-I will keep the Enlgish form. To be honest, I was not sure which form 
-was better.
-
-Thank you for the review, Boqun. I will send v4.
-
-Regards,
-Xiongwei
-
+> diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
+> index c84c40fd61c91..9fcff8c0f7db8 100644
+> --- a/Documentation/virt/hyperv/index.rst
+> +++ b/Documentation/virt/hyperv/index.rst
+> @@ -13,3 +13,4 @@ Hyper-V Enlightenments
+>     vpci
+>     hibernation
+>     coco
+> +   mshv-vtl
+> diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
+> new file mode 100644
+> index 0000000000000..d28bc08686c81
+> --- /dev/null
+> +++ b/Documentation/virt/hyperv/mshv-vtl.rst
+> @@ -0,0 +1,106 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +MSHV VTL userspace interface
+> +============================
+> +
+> +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
+> +and run a lower VTL.
+> +
+> +The ioctls described below operate on a VTL file descriptor returned
+> +by ``MSHV_CREATE_VTL``.
+> +
+> +MSHV_GET_VTL_STATS
+> +------------------
+> +
+> +Return a snapshot of transition counts and timing for one Linux CPU.
+> +
+> +Set the ``cpu`` field in ``struct mshv_vtl_stats`` and set ``flags`` to
+> +zero before calling the ioctl. All other fields are output; ``pad`` and
+> +``reserved`` are returned as zero. Possible CPUs are accepted even when
+> +offline. Statistics are shared across VTL file descriptors and accumulate
+> +for the lifetime of the loaded driver.
+> +
+> +Userspace can check for this ioctl by calling ``MSHV_CHECK_EXTENSION``
+> +with ``MSHV_CAP_VTL_STATS`` on ``/dev/mshv``. It returns 1 when the ioctl
+> +is supported.
+> +
+> +.. kernel-doc:: include/uapi/linux/mshv.h
+> +   :identifiers: mshv_vtl_stats
+> +
+> +Accounting
+> +~~~~~~~~~~
+> +
+> +Each switch from VTL2 to the lower VTL increments ``to_lower_vtl_count``,
+> +and each switch back to VTL2 increments ``to_vtl2_count``. Every switch in
+> +an in-kernel re-entry loop is counted separately. Work or cancellation before a switch does not
+> +add a transition.
+> +
+> +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
+> +
+> +* Lower-VTL intervals run from a switch to the lower VTL to the next
+> +  switch back to VTL2.
+> +* VTL2 intervals run from a switch back to VTL2 to the next switch to
+> +  the lower VTL.
+> +* Totals and maxima include completed intervals only.
+> +* The initial VTL2 interval before the first switch is not measured.
+> +
+> +The statistics work without tracing. They measure elapsed time,
+> +including switch overhead and descheduling, not exclusive CPU
+> +execution time. Only switches made through this driver's x86-64 Hyper-V
+> +return path are measured. Intervals are not split by target VTL.
+> +
+> +There is no reset, histogram, or transition-history buffer. Accounting
+> +adds two clock reads and short per-CPU critical sections to each switch.
+> +
+> +Current interval
+> +~~~~~~~~~~~~~~~~
+> +
+> +The ``state`` field reports the last observed software state:
+> +
+> +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
+> +* VTL2: Use ``snapshot_ns - last_to_vtl2_ns``.
+> +* LOWER_VTL: Use ``snapshot_ns - last_to_lower_vtl_ns``.
+> +
+> +Counts, durations, and transition timestamps are zero before the first
+> +switch. The state does not prove that the CPU is currently executing in
+> +that VTL. An offline CPU retains its last recorded statistics.
+> +
+> +Errors
+> +~~~~~~
+> +
+> +* ``EINVAL``: The CPU number is outside the possible CPU set, or
+> +  ``flags`` is not zero.
+> +* ``EFAULT``: The userspace buffer could not be accessed.
+> +
+> +Reading another CPU's statistics does not send an IPI to that CPU.
+> +Readers retry if an update overlaps the snapshot; they do not hold a lock
+> +that blocks the transition path.
+> +
+> +Example
+> +~~~~~~~
+> +
+> +Using an existing VTL file descriptor::
+> +
+> +    struct mshv_vtl_stats stats = { .cpu = 0 };
+> +
+> +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
+> +        perror("MSHV_GET_VTL_STATS");
+> +        return -1;
+> +    }
+> +
+> +    printf("cpu=%u state=%u\n"
+> +           "to_lower_vtl_count=%llu to_vtl2_count=%llu\n"
+> +           "last_to_lower_vtl_ns=%llu last_to_vtl2_ns=%llu\n"
+> +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
+> +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
+> +           "snapshot_ns=%llu\n",
+> +           stats.cpu, stats.state,
+> +           (unsigned long long)stats.to_lower_vtl_count,
+> +           (unsigned long long)stats.to_vtl2_count,
+> +           (unsigned long long)stats.last_to_lower_vtl_ns,
+> +           (unsigned long long)stats.last_to_vtl2_ns,
+> +           (unsigned long long)stats.lower_vtl_total_ns,
+> +           (unsigned long long)stats.lower_vtl_max_ns,
+> +           (unsigned long long)stats.vtl2_total_ns,
+> +           (unsigned long long)stats.vtl2_max_ns,
+> +           (unsigned long long)stats.snapshot_ns);
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 8e374c02128f3..4cbb17a2a6402 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -19,6 +19,8 @@
+>  #include <linux/poll.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/file.h>
+> +#include <linux/seqlock.h>
+> +#include <linux/timekeeping.h>
+>  #include <linux/vmalloc.h>
+>  #include <asm/debugreg.h>
+>  #include <asm/mshyperv.h>
+> @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
+>  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+>  
+>  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
+> -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
+> +
+> +struct mshv_vtl_cpu_stats {
+> +	seqcount_t seq;
+> +	struct mshv_vtl_stats stats;
+> +};
+> +
+> +static DEFINE_PER_CPU_SHARED_ALIGNED(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
+> +	.seq = SEQCNT_ZERO(mshv_vtl_cpu_stats.seq),
+> +};
+> +
+>  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+>  
+>  static const union hv_input_vtl input_vtl_zero;
+> @@ -158,6 +169,8 @@ mshv_ioctl_check_extension(void __user *user_arg)
+>  		return mshv_vsm_capabilities.return_action_available;
+>  	case MSHV_CAP_DR6_SHARED:
+>  		return mshv_vsm_capabilities.dr6_shared;
+> +	case MSHV_CAP_VTL_STATS:
+> +		return 1;
+>  	}
+>  
+>  	return -EOPNOTSUPP;
+> @@ -649,6 +662,37 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
+>  	return 1;
+>  }
+>  
+> +static void mshv_vtl_record_transition(bool to_lower_vtl)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
+> +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
+> +	u64 now, elapsed;
+> +
+> +	/* Only the local CPU writes, with preemption and interrupts disabled. */
+> +	now = ktime_get_ns();
+> +	write_seqcount_begin(&cpu_stats->seq);
+> +
+> +	if (to_lower_vtl) {
+> +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
+> +			elapsed = now - stats->last_to_vtl2_ns;
+> +			stats->vtl2_total_ns += elapsed;
+> +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
+> +		}
+> +		stats->to_lower_vtl_count++;
+> +		stats->last_to_lower_vtl_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
+> +	} else {
+> +		elapsed = now - stats->last_to_lower_vtl_ns;
+> +		stats->lower_vtl_total_ns += elapsed;
+> +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
+> +		stats->to_vtl2_count++;
+> +		stats->last_to_vtl2_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
+> +	}
+> +
+> +	write_seqcount_end(&cpu_stats->seq);
+> +}
+> +
+>  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  {
+>  	struct hv_vp_assist_page *hvp;
+> @@ -672,7 +716,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
+>  	}
+>  
+> +	mshv_vtl_record_transition(true);
+>  	mshv_vtl_return_call(vtl0);
+> +	mshv_vtl_record_transition(false);
+>  }
+>  
+>  static bool mshv_vtl_process_intercept(void)
+> @@ -725,7 +771,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+>  		local_irq_restore(irq_flags);
+>  
+>  		hvp = hv_vp_assist_page[smp_processor_id()];
+> -		this_cpu_inc(num_vtl0_transitions);
+>  		switch (hvp->vtl_entry_reason) {
+>  		case MSHV_ENTRY_REASON_INTERRUPT:
+>  			if (!mshv_vsm_capabilities.intercept_page_available &&
+> @@ -807,6 +852,31 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
+>  	return ret;
+>  }
+>  
+> +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats;
+> +	struct mshv_vtl_stats stats;
+> +	unsigned int seq;
+> +	u32 cpu, flags;
+> +
+> +	if (get_user(cpu, &user_stats->cpu) ||
+> +	    get_user(flags, &user_stats->flags))
+> +		return -EFAULT;
+> +	if (flags || cpu >= nr_cpu_ids || !cpu_possible(cpu))
+> +		return -EINVAL;
+> +
+> +	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
+> +	do {
+> +		seq = read_seqcount_begin(&cpu_stats->seq);
+> +		stats = cpu_stats->stats;
+> +		stats.snapshot_ns = ktime_get_ns();
+> +	} while (read_seqcount_retry(&cpu_stats->seq, seq));
+> +	stats.cpu = cpu;
+> +	stats.flags = flags;
+> +
+> +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
+> +}
+> +
+>  static long
+>  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  {
+> @@ -826,6 +896,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  	case MSHV_RETURN_TO_LOWER_VTL:
+>  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
+>  		break;
+> +	case MSHV_GET_VTL_STATS:
+> +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
+> +		break;
+>  	case MSHV_ADD_VTL0_MEMORY:
+>  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
+>  		break;
+> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+> index 32ff92b6342b2..ae3167b93d256 100644
+> --- a/include/uapi/linux/mshv.h
+> +++ b/include/uapi/linux/mshv.h
+> @@ -330,6 +330,7 @@ struct mshv_get_set_vp_state {
+>  #define MSHV_CAP_REGISTER_PAGE          0x1
+>  #define MSHV_CAP_VTL_RETURN_ACTION      0x2
+>  #define MSHV_CAP_DR6_SHARED             0x3
+> +#define MSHV_CAP_VTL_STATS              0x5
+>  #define MSHV_MAX_RUN_MSG_SIZE                256
+>  
+>  struct mshv_vp_registers {
+> @@ -365,6 +366,47 @@ struct mshv_vtl_set_poll_file {
+>  	__u32 fd;
+>  };
+>  
+> +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
+> +#define MSHV_VTL_STATS_STATE_VTL2		1
+> +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
+> +
+> +/**
+> + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
+> + * @cpu: Input Linux CPU number.
+> + * @flags: Input flags; must be zero.
+> + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
+> + * @pad: Reserved; returned as zero.
+> + * @to_lower_vtl_count: Number of switches from VTL2 to the lower VTL.
+> + * @to_vtl2_count: Number of switches back to VTL2.
+> + * @last_to_lower_vtl_ns: CLOCK_MONOTONIC time of the last lower-VTL switch.
+> + * @last_to_vtl2_ns: CLOCK_MONOTONIC time of the last switch back to VTL2.
+> + * @lower_vtl_total_ns: Total time of completed intervals in the lower VTL.
+> + * @lower_vtl_max_ns: Longest completed interval in the lower VTL.
+> + * @vtl2_total_ns: Total time of completed intervals in VTL2.
+> + * @vtl2_max_ns: Longest completed interval in VTL2.
+> + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
+> + * @reserved: Reserved for future fields; returned as zero.
+> + *
+> + * All fields other than @cpu and @flags are output.
+> + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
+> + */
+> +struct mshv_vtl_stats {
+> +	__u32 cpu;
+> +	__u32 flags;
+> +	__u32 state;
+> +	__u32 pad;
+> +	__u64 to_lower_vtl_count;
+> +	__u64 to_vtl2_count;
+> +	__u64 last_to_lower_vtl_ns;
+> +	__u64 last_to_vtl2_ns;
+> +	__u64 lower_vtl_total_ns;
+> +	__u64 lower_vtl_max_ns;
+> +	__u64 vtl2_total_ns;
+> +	__u64 vtl2_max_ns;
+> +	__u64 snapshot_ns;
+> +	__u64 reserved[4];
+> +};
+> +
+>  struct mshv_vtl_hvcall_setup {
+>  	__u64 bitmap_array_size; /* stores number of bytes */
+>  	__u64 allow_bitmap_ptr;
+> @@ -392,6 +434,7 @@ struct mshv_sint_mask {
+>  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
+>  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
+>  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
+> +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
+>  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
+>  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+>  
 > 
-> Regards,
-> Boqun
-
+> base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+> -- 
+> 2.43.0
