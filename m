@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639056;
-	b=Yh5Gb1kz/VBH+DVfbQ+EQi7T90gLVUTmWS69k1wvhnAFa6ZBuPBF6zA0M08wtmUlDwJv
-	 Gs4RR0/KSatSBUR8LOIqsr3tz0fYgqE2rQXjH6bwujuGowTOueE916aunQm3/sLCtKioY
-	 k38ng9QV9XlHCo4RYYNr/IaEfw1TTRyiu5ec7ybu4Gx+fIOGl96Wzn5SHy0hbY1UkzEx7
-	 8QFOwYPgTGOXNweqoHavDPHN9wo4IStZhwYBpT3IUnOrY2ARS3sw7nDmIhXLLbv1L2CTO
-	 OlzJRh4CxB6HewGWVkMxwBUzY9rR721HLcXYguriuM+g1MgROZMWr40U8f4AQACaXAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639056;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796641339;
+	b=QwudQWZdc3BgoVVZvuFD1iVKhTI3K0c0tcjxkQppj6vAUDYUd4DEi3XGnCEO39hqC+o5
+	 db+frOBCbFO9hEE5UgyeEK7mb5PQndE9zwZ1BB7uqa2Ovask/ImrlS1T6ckWgIZxuBlUN
+	 Q+MNecGOeUpqbgfpuoko3y90iEXIkEBYiLvCzBET7d9JNJnODYTvA5jlual1DugNOeITN
+	 c73An/YO+sg+w5itOP6H1pofsbseB70FcQfnzhzQ1zqtN+O98+D+/bKfJYRWijKIN/XEI
+	 cfFwwhSKVbKpSKb1t7AAQzLp6udzCNr2XxfgVylnxPNVsjA+VG3fD32WNNpEaJMidbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
-	b=lIRMOzWzVsyivgf3Azfoyk9s885UGEgiLvSuFd9CjnqFaD8Y2K6MAIek8lq3xOYXgiBZ
-	 20TSC509LFG7Zgmg8ojo2h/2bly7dJIwrdyUFkdIS5/j0iu99DWX9wonuQIVdqmyIwg35
-	 qNrbN/uvKYXU0BbVg247FPMxFMt2Ir8dKrsxooMEn9kYA4wTfKLSzArUj97UcEBxLnNnb
-	 0NKKa22H99Jqhmc59LEg4E7+5xFbsE1HKc4kE073Qf9XPM147ZVOILXxsEt2gbrnLDzHO
-	 b4I+PrlGqHeyfTabbbCvVe5/91nOVle27Xr4PxH1cgYe9yix9zq4HK3lbUGCBWVZ/cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtWrR4jP;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gLg8kyAOmYi3yDFa2g5Sqj5+9JhJWXl1Xzic4RbP3hg=;
+	b=UN8y/a1dohQsOvS6R2G/1wrOQylq04uswOj7Q/V/V5OOF1HU3+J8l/+LmsGRNL/CsNw8
+	 PS9SvREcVEw6kcyCBY7XRRUwlmWb1ur2D5+Drxl1VzDXeZbR5AuVpN/RU4NEU3lZfgY8O
+	 k835ySawIKYRvzzalu3n/Y9Ycpffu/TEbGzkTWjBZxNYZiJFjzX2dEwGOHDdc4TyBGhmF
+	 1jbZ1x+3uWismeHXXPYVR9ArUSQpcAhc5qVICvxhGwMwwhdoYN7bRze2WWHKkcX94b5Jo
+	 PRQzSIYM6d5ULo0Ymysm8b/UZKwU3di4qI2JZkXBEMyMKCvp0efTIYnbXv88gSPhDzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=YgyzbiT5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5407C606A324
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 10:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5407C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642BC606A32D
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 11:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 642BC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtWrR4jP
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso2954576f8f.2
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 02:24:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=YgyzbiT5
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-930c0f9c1b1so350013185a.1
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 03:02:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796641337; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gUEYpqP1cd+xcqSncyfXpJ5gJGa1r001lppKlzCZ9K3QdLOMLljg3Q5B8b1TlMU/kV
+         2995EhIBe8d5CfWPanbxBgmRm5DLmgLa1Vf5y4tGm9ZLb0ia/7DHQSL8h/KAcYShFcHb
+         J3smz4xP7aK6P/4dEWWdbP58+5Uck1hPvY//nmo+JwRsdhFp11PMHgNKX1BaK44sNx90
+         qlfn1CMUiyMUvyEyDeS4/AOt71pOsdPeLH0AlIM++59AH+iFPawQ5fR6NBMhEUPpUFVq
+         btjb5+uAJMLbAwnwRg4a4DTM1QWCPEi/82LVuzG1kl+ALE96m8WYyR1VxZEvghrSZwCy
+         za+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=gLg8kyAOmYi3yDFa2g5Sqj5+9JhJWXl1Xzic4RbP3hg=;
+        fh=KpRrWKbzlEZUath1pSztzHnKKxRfjOn8Ho+GQz4cA84=;
+        b=nyYAzN4Rq9Hx3nC90aswRS2Oy2L1pEDkqx4aYqq4vJ+0z1lvfnixwZKf6T+UIM6CAY
+         BDYAtFwwiQC2q1oItaNMH6LsjwegnJ+sz0q7Ady3Q5oYd2NbPI+T024Q0eakKqLfDuta
+         Qji9DNKPDzcHG3SJJx+anUNVmSgjZi9X6xvI2xPQqTxk4H/amxqXI6H3EROK+Cqbm7WQ
+         ioe7mDC7SWfUjO+Ouij7xyERleG5bH0QlCu4Ss03kTs/si1WHyfulOFct65DpDKGK4ml
+         hxRIARHv7Nfpy53jJbNGQ0auz8vghlPieEZMRoCEI65CzGUrL6NZYvMJRXm17VcZMz90
+         IITg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639055; x=1797243855; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=szeredi.hu; s=google; t=1796641337; x=1797246137; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
-        b=WtWrR4jPp3g/nu1pmpSqjcxiudi7HN9xCWVo2IT/bMDCoYsTuSNsIb3YAogrofvDPE
-         Hvab1PJceqihd4gbE1oUp4rnxsk3k/L+5gISlIpya6okMjk9eIkcQYmQN7PmNLNOIdS2
-         io1QB8SswwLDKK/80O1UGnK3dLk1ar3AxFa5/YsrZ7oUcRb2Kg1bAcnUsJi87gX1gA0c
-         gS/CDcitbMZyhZYh2wFzofN4+feBP5URGouKANstp+YMTRfep/rHehiP0gjm/RQpHDM6
-         v7aVg7a0ZW9T0dXHyndRGHI4/kKc8bgMCFuCmyCrCQVCVJrLi1hQHpcfjK72npd10plM
-         ocMw==
+        bh=gLg8kyAOmYi3yDFa2g5Sqj5+9JhJWXl1Xzic4RbP3hg=;
+        b=YgyzbiT5diz/JNxYz75XTuoHlSZqnkybzcoJuW4N4N7jM5Vj8NJSQCLGM+7aWEByNK
+         A05NJiXESDhs+sjz0xljeUJ+XsTgunfOho+5SU+VRRzyVUDhMRSiwhozQIoZ2FCXpIVr
+         B6rzRLarNOn8HVjG1zpdVhwXnQVJEPtgfdmdo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639055; x=1797243855;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
-        b=nb/rM2mggm1TRFk3waAFVyUrrzW8yvqSlgfrHy3/R9vWwc7Xj/E1xdyQi9JGc6ncLP
-         +TuwE5aGVsidHmAhUaZcZMLZwyjsWShgmSQnCpSwk7j9zbRvXtP3YrT9OxJcYTNUjhGG
-         priMukmW9VK3t4khKhMDCNh84r0Tr1xBiu4k4Nibj84FbB3X4vB3EJ4c0HVBiudg9T62
-         LJLMsdg7cRSRpvpj3I5e0b0wZxOnJzLVxDOdczwfP6UBjLi4PZM5g4CcvHqfZZQGQiO8
-         FaavHol37q7c+tA/QBYxfMXzoZ/LjFRiUQKFL7RVAPYLExmozFYe+rase/e3fznHHMkG
-         g/YA==
-X-Forwarded-Encrypted: i=1; AL+hErGhjqeYtFSlOxnU2rDwc3uBWwz6bVQRpheWnXmxMYRS+V5Krqw2PKclesfT2+SbX6nWWa8qyFfnaDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYWsrcYWpRWkjjtP358vyOijE0SrPzvNPxME4nAitmQ8ZU/HuZ
-	riDlpwDe+QfrXAYS2ZrMyl8uBjDqr7dqdQbk6nlMpIax5HdcrCoqvqOO
-X-Gm-Gg: AZFdTZdiQcubYtoq87bAiuuTq57JZ5R2+hIixN8jbLgkn4EtKYeTju8Y3XDdI0usSK+
-	ZwpXN5stx3VxhuyaAAkJFD2ahXVKuUHvCqKv9Rg5UX2jv8xe/c/gpKeLa8pkvd4YGCaFNFaVG4L
-	kFzRD7q6KKqCmQw///wNn3tPducuuHjxBEM5u/925u+F3xqZgEVLqPxJOwm0cI2qZ0PvqXk8PNo
-	cSpqXh1n+9O3b5S4nhEK9KkbWtclQo7fJiZfdE/pIFPsaIqfKzihW90WPttjyis+rptS1ZNDuVC
-	cIjw/h2c+S1uYQ3zwrTi5S253IaHjwEYpb3C2Zx2L4j9EncKzMKlEx+NkEF2wHDi06jM1ULmNjI
-	bMuleOyDO19Jy6ZyIMbHddJuSepawGVXYTq83h8R4YNXOlDQZlffq9nWy7XQ42j87WxFkrYf4VZ
-	Gfv5Ej2CJ4Dw62m3NKgQ55kl2HDzVMQpJEmgOMql3QRubczOYyJWb2GJ4TnaCVeDPEeEvwGawuk
-	WYYPh4dikPCw4HFHLy4PDYHpMrJkDbI3lv83KlVnAg50kn5HR4L/3E5G1E6MBwXcQN9PXE6i/N9
-	scppZ2tMuLdeoEm3DR4k9aXO2TdkArxh4w139i7JqupOLQP16sXYtls=
-X-Received: by 2002:adf:ea86:0:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4d1ec81dedfmr17126334f8f.57.1796639054672;
-        Mon, 07 Dec 2026 02:24:14 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm22799093f8f.15.2026.12.07.02.24.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 02:24:14 -0800 (PST)
-Message-ID: <b971353e-396f-4d62-940c-3ecb13f66675@gmail.com>
-Date: Mon, 7 Dec 2026 11:24:12 +0100
+        d=1e100.net; s=20260707; t=1796641337; x=1797246137;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gLg8kyAOmYi3yDFa2g5Sqj5+9JhJWXl1Xzic4RbP3hg=;
+        b=C50aiVtr5+xthg0BGDUNQSAZTt/KZWPTjaByqT31Br6hfYFGw1NbqGpOSxCvJUU1iC
+         lazxuQt/NtVd+osyEayorxAfMIfqTN0ZQMEZU/7ommnoZKVDa3gRiTYh9rAujAHXeurL
+         HOPpS/Kr6CdCBBYLlWN4GjP6fpbLiEsQ6aEvnqIDjWwdgMgYE2bG7fd4os+F3d9srxs7
+         dWhNFbwcWrnfrqhyrqWCbHHa5C2YWAN59TkV1n3s/bQj81Z6wDFzvIT3L1PkVJ6jOpaW
+         WBWvUXu7J7Dbi8RqNrKxkdDv7hsrJM9e+UrcwpPK7uWKPVPcavAaIYgD1qc0YpWXPeh6
+         Hdkg==
+X-Forwarded-Encrypted: i=1; AL+hErGsx5d0YV3HDLCkIdKFgJWGsU1pXk3X76y4Xz1nHlUcrIpf6+Zzd+r8lb6y7f3xkvJAaWAA+TV08Ic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LU/mmEUvtWxaSJoJYJsjUlgaSOIfwffQTXrFVxaBmFiYlUcP/
+	v4Ssz37xnsWr3z1tTcMyEzuirx5Qx14zGlnAndJxFqaCQbgWBVXmJUHenfcw4//Ezzs9r9ksVTH
+	GAhxDH9S1CHmTG4Xk8eE3HPmuhZ95AerA978o8AGceA==
+X-Gm-Gg: AZFdTZeeuzAtZeenYfDaKJpw1yVb7iu9EN8fAgB4H49FV1UVQ5TBi2XeqablnnSlCJ+
+	oeUFBOU3ifYdeUh6OagnX90DGnhd14KHfxlIarV1w05OIkMfODhxilPRKd2foIjWCSgi7vxooen
+	DWIipfr75uSJWw1Z/h0oRJLrkiiM0yaZ/0Q9A935dZs9Nu4X/1I1RLK46YLqbpfc67zDVbQXZqF
+	R6QHGz9J8xc8Q1eR2cANkxQdxK8gd8Tj7FBUylh2fWcMpuyEblGYeq3vOluIRtgljkThJShyQsq
+	lNTE28qG96RfBe4Xv7z36zB5CsM/BwGo0p+dTLa63RmxyZOcJcLgD3/jb7ufb2ojSGfbNySVieC
+	zyYxGEQUK4mKrFCT17YMGDpJQ3hI3z4He/XhzU5Pmc16556dgF73eyg7THSFaObCI1QY16F+wV+
+	WPJ7bN5KqJv6vSwA==
+X-Received: by 2002:a05:620a:44d6:b0:93e:c12c:43fa with SMTP id
+ af79cd13be357-94a82f4365cmr1441886185a.71.1796641337104; Mon, 07 Dec 2026
+ 03:02:17 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,53 +101,39 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/6] mm/slab: Support disabling
- KMALLOC_PARTITION_CACHES at boot
-To: Chris Down <chris@chrisdown.name>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
- Marco Elver <elver@google.com>, GONG Ruiqi <gongruiqi@huaweicloud.com>,
- Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org
-References: <cover.1796415960.git.chris@chrisdown.name>
- <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
+In-Reply-To: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Mon, 7 Dec 2026 12:02:05 +0100
+X-Gm-Features: Aa3M54riGJxpDaxYuwbkDmxj8VFlyfxPu9jcs__MVDvZcCw2X2_-UaIBbLMkRsQ
+Message-ID: <CAJfpegufBQJLKXgTMvU07jBxp8=KatmcYvF4uGWy-4kxTDOj6Q@mail.gmail.com>
+Subject: Re: [PATCH 0/3] fuse: allow to refuse mounts from user namespaces
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, adrianvovk@gmail.com, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Jeff Layton <jlayton@kernel.org>, Amir Goldstein <amir73il@gmail.com>, linux-doc@vger.kernel.org, 
+	fuse-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/7/26 4:09 AM, Chris Down wrote:
-> KMALLOC_PARTITION_CACHES creates several copies of each normal kmalloc
-> cache and spreads allocations across them. That costs a fair bit of
-> memory: Harry measured about 18 MiB more slab memory after boot on a 64
-> CPU, 64 GiB VM, mostly from under-used slabs [1]. It can only be chosen
-> at build time.
-> 
-> Add partition and nopartition options to slab_hardening=. Partitioning
-> is still enabled by default on kernels built with
-> CONFIG_KMALLOC_PARTITION_CACHES=y. When it's off, the copies alias the
-> normal caches rather than being created.
-> 
-> Unlike SLAB_BUCKETS, the config option still decides whether the code is
-> built, because with it every kmalloc() call passes a token and picks a
-> partition from it. Kernels built without it shouldn't have to pay for
-> that, so partitioning can only be turned on at boot where it's built in.
-> 
-> Let's leave kmalloc_type() unchanged since each index simply resolves to
-> the same cache when partitioning is off.
-> 
-> Link: https://lore.kernel.org/r/179312451613.474906.1475329637924619088@kernel.org [1]
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+On Mon, 7 Dec 2026 at 11:17, Christian Brauner <brauner@kernel.org> wrote:
 
-LGTM:
+> So this adds fs.fuse.userns_mounts_disabled:
+>
+> 0: Mounting fuse from a non-initial user namespace is allowed. That's
+>    today's behavior and stays the default.
+>
+> 1: Mounting fuse from a non-initial user namespace is refused. The
+>    admin can switch back to 0.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Can't this be done today by "chmod o-rw /dev/fuse"?
 
--- 
-cheers,
-jose a. p-a
+Then it's possible to selectively allow approved fuse fs marking them
+sgid-fuse.
+
+> 2: Same as 1 but locked. Every write that would change the value fails
+>    until reboot.
+
+Not quite convinced this needs a separate kernel mechanism.
+
+Thanks,
+Miklos
