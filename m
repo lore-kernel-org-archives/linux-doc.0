@@ -1,84 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635194;
-	b=snIj/OdQh3pcGFTD+l1wUCCfn8KpEhO4NaZVXkV+XGiJbjg/mZD2b3s3MNXIKrQWtqQX
-	 ipQSpnisC7qGaR36bnUSTrVpO9kTLRNGAjrTONH2Do76n9YuhmThzK9StLLbwlvN3Qhth
-	 NB/cq2BVoj53NOKD2ZAYlVYG117bLgA4IfzwOcG61NvN8H+7nUyQIftJcP9GlzTzsLABH
-	 cbZLU+eSzlgRfrVROg+e+QI5gusHPavbF4fzXLtgIIWnHXVMm6ZaitaglNAyxBL65RGs2
-	 XLjfQ2d03jXSqEcWGGaS6uc9FDTYiEK5WkdiM6AoMa4KoifhvIZtZe8cB8QsYeWakAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635194;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.89
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635636;
+	b=K7+B5dl6EsI1lylOrdnpCGDrOQcEH4A55buU7hvTbpnIKCIXGFQZtD0QdXMKV2GzeMI9
+	 gG3OZyh8MuhJmPVZ/AFxP6t2E6Z0SJZ40M0dx3YyGBAKslXObCieL/ZPKhyNeVPGKFwzf
+	 qe6gj6ffy+GzLr5tMD/mOq6M2Ul6HcjoMlaZzaTyXguBDEcSX1kgILmDqg1gp8ku1OsXD
+	 DxE0Oxo250e5G1hGB8yEtFQ9lbCEA9IGTnQjPvb8pMO3J/YqCR6vDsvsVkhqbQJTw+ic1
+	 rfci21gAkaZ2HzSikb/IcU03Tcp/rBvU2AjeXG56s6nzMVyUjShMeK1g6ncwRI96oEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635636;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ruloBguCZpFQZdxskItqocpZ67NeMHuZBdyauFx3r0o=;
-	b=myStmb1kU0cFM/KVvu+Be/xGsMKQHyQwJzEkpaGbxLcGoZDvctN66CZkdJ3XfaFhynVA
-	 wzj7lSstclvUWYoICKAQ98GguEyPs/COxUrxO+jrNEfoV7WosWpBBKxuQ33EBKB6Aj7k6
-	 DDxpL/+UIWRjGpYtd9TsHCDonIpLc47uB5mBlXVfpVDHbKbZZMKQQS+YD1Ey1CYDsMDOc
-	 yoAWnVwIJ9aARgUeEdPOfOfseh2mIKKIiVpkMFB4he2ZqIk5VyOSxCSxCggtrNHRApSTk
-	 UbnDYBcwOu39TAIULacUVT4/a+l12L3thDshflvf73TomwkgKKGDHFin3P8hXdVyjUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redadmin.org;
-	spf=pass smtp.mailfrom=redadmin.org;
-	dkim=pass header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b="azCVA/B1";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
-Received: from www.redadmin.org (bc043154.ppp.asahi-net.or.jp [222.228.43.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=t7ouaw9yKKoFfX+i567RJZkx1VGi9PqRhO2UBpOcD2w=;
+	b=RthUiYFkR35LP11HQImFaafrwLNVO2vyt70hc6a4G0NXmeTi/qG7GF27lbEy9rKl48Dk
+	 kUVLdDEMiBEsjiV0il0lEwAIQ4kYxproEXJzegC3BbwpIXb9XoXSyOxGERi45HA/4UkaA
+	 l5iHvEnkO9toYON3eCGigVz8Cu1+KVSnmEj9GDZoc18aSt0Y1QqR+izcFa9XxmbUoOOYp
+	 16uBRYd/zqTXgWRK8fYyjA/qVoZA+I+k1XWZa/1lqpkIjwSgUMWb+sdpMfD/gUmn0SklN
+	 DXYRY/Q1At0CXXhsgBsQ2RLekr7KftTqJ6G20+jwWh1mwHFxV9HoPfcb8C6fgkgzZQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AROIlSUP;
+	arc=none smtp.remote-ip=91.218.175.89
+Received: from mta0.migadu.com (out-89.mta0.migadu.com [91.218.175.89])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FECB606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 09:19:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FECB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=redadmin.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redadmin.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F45B606A31F
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 09:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F45B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b=azCVA/B1
-Received: from localhost (localhost [127.0.0.1])
-	by www.redadmin.org (Postfix) with ESMTP id E4B7C1070EFD5;
-	Mon,  7 Dec 2026 18:19:42 +0900 (JST)
-X-Virus-Scanned: amavis at redadmin.org
-Received: from www.redadmin.org ([127.0.0.1])
- by localhost (redadmin.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 49KPmhXRqty3; Mon,  7 Dec 2026 18:19:37 +0900 (JST)
-Authentication-Results: www.redadmin.org; arc=none smtp.remote-ip=127.0.0.1
-ARC-Seal: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256; cv=none;
-	t=1796635177;
-	b=wy+sIYH/V6GT8e/+gZXU5vo1kphCtj3Im1TnclVz5oAdBrTq+6XZD4AK36CTwDb1XYxY
-	 6irrQPzNlvenIRjbS914CtuW2Fp0jzdzRouEvsu/sjZKiHg1LAVd6iOzKxbL8iFdS3VZU
-	 GsB23xTNWrdAisMf+/4m333psBnL631PEM=
-ARC-Message-Signature: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796635177;
-	h=DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ruloBguCZpFQZdxskItqocpZ67NeMHuZBdyauFx3r0o=;
-	b=k6Qbd3ZvrPq1IO3CZwpPexIqia9x/utFsoWWsW7AjEA1jmPp7kIA1V998X60MXSJkJm1
-	 h+N2D46pAokLi5bmmUtKgg6q64mrF/Ai8/+zCxlfVQFfT+sqEei/8kRRiZHn+b7OZWxQH
-	 g6q5MBWWqd+lcMx8clZWF4F81Jjf4MfsFY=
-ARC-Authentication-Results: i=1; www.redadmin.org; 
-	arc=none smtp.remote-ip=127.0.0.1
-Received: by www.redadmin.org (Postfix, from userid 1000)
-	id ECF561070EFD3; Mon,  7 Dec 2026 18:19:36 +0900 (JST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 www.redadmin.org ECF561070EFD3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redadmin.org;
-	s=20231208space; t=1796635176;
-	bh=ruloBguCZpFQZdxskItqocpZ67NeMHuZBdyauFx3r0o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=azCVA/B1VpfNH1upFbarJF5JDoNQDjpoSn3u/HyW+tJGEvf+hw0CrlFbZxPTbWX3e
-	 3S9mo+LzlrpxM2xZyspmVpdZkZ/bBxMEIYElhkbnpC8mP8ynt1cOqTcys9eemD9Z/H
-	 KM6EnYuz4DLE2mXTjMxSYmRVMf3+nNyCPbbqtipg=
-From: Akiyoshi Kurita <weibu@redadmin.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Akira Yokosawa <akiyks@gmail.com>,
-	linux-doc@vger.kernel.org,
-	Akiyoshi Kurita <weibu@redadmin.org>
-Subject: [PATCH v2] docs/ja_JP: translate submitting-patches.rst (base tree)
-Date: Mon,  7 Dec 2026 18:19:33 +0900
-Message-ID: <20261207091933.321041-1-weibu@redadmin.org>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261204122459.372971-1-weibu@redadmin.org>
-References: <20261204122459.372971-1-weibu@redadmin.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AROIlSUP
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uoyMI9DgXCck6l4901V0O+c3YBa5+wrnCUsKQVgpbC8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796635632; v=1; x=1797240432;
+ b=AROIlSUPLEBJ3P3apMaezuRIojf1mdQoN2GTSPdyaH4+sOS+1tkuidOl7pTRKIl22TXF3aAL
+ 9A/pJxoCeR/06PCzDTjCWAZD1D9bJw7gSlwKpS3+hHsindsAarp76UX/W2RcZwP1+l2SHz8dRyT
+ L50sxhYQIUImqberTG38i0DA=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d66a483c220d5e52;
+	Mon, 07 Dec 2026 09:27:11 +0000
+X-Mizu-Trace-ID: d66a483c220d5e52
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <11f99092-a77b-4e06-bb52-6b98f7baadd5@linux.dev>
+Date: Mon, 7 Dec 2026 17:26:56 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,222 +58,261 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ hongfu.li@linux.dev
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Translate the sections on explicit In-Reply-To headers
-and providing base tree information into Japanese.
 
-Preserve the original command examples and reStructuredText markup.
+在 12/3/26 19:37, David Hildenbrand (Arm) 写道:
+> We can bypass hugetlb cgroup limits when a kernel thread faults in
+> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+> charges the hugetlb cgroup of current, and kernel threads usually live
+> in the root cgroup, which has no limit.
+>
+> For example, a KVM's async page fault repeats a fault of a vCPU that
+> just failed at the limit in a kworker, which then charges the root
+> cgroup:
+>
+>      vCPU thread                     kworker
+>      ===========                     =======
+>      __kvm_mmu_faultin_pfn()
+>        hva_to_pfn(), FOLL_NOWAIT
+>          hugetlb_alloc_folio()
+>            charge fails
+>          KVM_PFN_ERR_NEEDS_IO
+>        kvm_setup_async_pf()
+>                                      async_pf_execute()
+>                                        get_user_pages_remote()
+>                                          hugetlb_alloc_folio()
+>                                            charges the root
+>
+> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+> allocate or reserve for an mm, like memcg does. If we don't allocate for
+> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
+> falls back to the root cgroup, we fail the charge if the mm has no owner
+> (anymore), as we would otherwise bypass the limits again. As mm->owner
+> depends on CONFIG_MEMCG, nothing changes without it.
+>
+> This changes the charged hugetlb cgroup in these scenarios:
+>
+>   (1) Kernel threads that fault on a user mm, such as KVM async page
+>       faults, kvm_xen_set_evtchn() in the irqfd work item and
+>       iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+>       of the root cgroup.
+>   (2) vhost kthread workers, which join the cgroups of the task that
+>       created them, now charge the cgroup of mm->owner.
+>   (3) With cgroup v1, threads of a process that are in different hugetlb
+>       cgroups now all charge the cgroup of mm->owner.
+>   (4) Processes that fault on the mm of another process, such as a
+>       userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+>       /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+>       target's mm->owner instead of their own cgroup.
+>
+> ... which should just be the right thing to do.
+>
+> This has low urgency, as it only affects hugetlb cgroup limits. Let's
+> not CC stable, as this might not be particularly easy to backport.
+>
+> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
----
-Changes in v2:
-- Reword the base commit/branch explanation as suggested
-  by Akira Yokosawa.
-- Clarify the description of automated CI processes.
-- Update git checkout examples to git switch, following
-  upstream commit aec75188eb36.
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 
- .../ja_JP/process/submitting-patches.rst      | 84 +++++++++++++++++++
- 1 file changed, 84 insertions(+)
-
-diff --git a/Documentation/translations/ja_JP/process/submitting-patches.rs=
-t b/Documentation/translations/ja_JP/process/submitting-patches.rst
-index c98ef4b5b527..073d337af007 100644
---- a/Documentation/translations/ja_JP/process/submitting-patches.rst
-+++ b/Documentation/translations/ja_JP/process/submitting-patches.rst
-@@ -892,3 +892,87 @@ From =E8=A1=8C
-   ...
-=20
- =E9=81=A9=E5=88=87=E3=81=AA=E3=83=91=E3=83=83=E3=83=81=E5=BD=A2=E5=BC=8F=
-=E3=81=AE=E8=A9=B3=E7=B4=B0=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=81=AF=E3=
-=80=81=E4=BB=A5=E4=B8=8B=E3=81=AE=E8=B3=87=E6=96=99=E3=82=92=E5=8F=82=E7=85=
-=A7=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82
-+
-+.. _jp_explicit_in_reply_to:
-+
-+=E6=98=8E=E7=A4=BA=E7=9A=84=E3=81=AA In-Reply-To =E3=83=98=E3=83=83=E3=83=
-=80=E3=83=BC
-+------------------------------
-+
-+=E3=83=91=E3=83=83=E3=83=81=E3=82=92=E4=BB=A5=E5=89=8D=E3=81=AE=E9=96=A2=
-=E9=80=A3=E3=81=99=E3=82=8B=E8=AD=B0=E8=AB=96=E3=81=A8=E7=B5=90=E3=81=B3=E4=
-=BB=98=E3=81=91=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB=E3=80=81
-+``git send-email`` =E3=81=AA=E3=81=A9=E3=82=92=E4=BD=BF=E7=94=A8=E3=81=97=
-=E3=81=A6=E3=80=81``In-Reply-To:`` =E3=83=98=E3=83=83=E3=83=80=E3=83=BC=E3=
-=82=92
-+=E6=89=8B=E5=8B=95=E3=81=A7=E8=BF=BD=E5=8A=A0=E3=81=99=E3=82=8B=E3=81=A8=
-=E5=BD=B9=E7=AB=8B=E3=81=A4=E5=A0=B4=E5=90=88=E3=81=8C=E3=81=82=E3=82=8A=E3=
-=81=BE=E3=81=99=E3=80=82=E4=BE=8B=E3=81=88=E3=81=B0=E3=80=81=E3=83=90=E3=82=
-=B0=E4=BF=AE=E6=AD=A3=E3=83=91=E3=83=83=E3=83=81=E3=82=92
-+=E3=81=9D=E3=81=AE=E3=83=90=E3=82=B0=E3=81=AE=E5=A0=B1=E5=91=8A=E3=83=A1=
-=E3=83=BC=E3=83=AB=E3=81=AB=E9=96=A2=E9=80=A3=E4=BB=98=E3=81=91=E3=82=8B=E5=
-=A0=B4=E5=90=88=E3=81=A7=E3=81=99=E3=80=82
-+
-+=E3=81=9F=E3=81=A0=E3=81=97=E3=80=81=E8=A4=87=E6=95=B0=E3=81=AE=E3=83=91=
-=E3=83=83=E3=83=81=E3=81=8B=E3=82=89=E3=81=AA=E3=82=8B=E3=82=B7=E3=83=AA=E3=
-=83=BC=E3=82=BA=E3=81=A7=E3=81=AF=E3=80=81=E9=80=9A=E5=B8=B8=E3=80=81=E5=8F=
-=A4=E3=81=84=E3=83=90=E3=83=BC=E3=82=B8=E3=83=A7=E3=83=B3=E3=81=AE
-+=E3=82=B7=E3=83=AA=E3=83=BC=E3=82=BA=E3=81=AB=E9=96=A2=E9=80=A3=E4=BB=98=
-=E3=81=91=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB ``In-Reply-To:`` =E3=82=92=E4=
-=BD=BF=E7=94=A8=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=AF
-+=E9=81=BF=E3=81=91=E3=81=9F=E6=96=B9=E3=81=8C=E3=82=88=E3=81=84=E3=81=A7=
-=E3=81=97=E3=82=87=E3=81=86=E3=80=82=E3=81=93=E3=82=8C=E3=81=AB=E3=82=88=E3=
-=82=8A=E3=80=81=E8=A4=87=E6=95=B0=E3=81=AE=E3=83=90=E3=83=BC=E3=82=B8=E3=83=
-=A7=E3=83=B3=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=8C
-+=E3=83=A1=E3=83=BC=E3=83=AB=E3=82=BD=E3=83=95=E3=83=88=E4=B8=8A=E3=81=A7=
-=E7=AE=A1=E7=90=86=E3=81=97=E3=81=8D=E3=82=8C=E3=81=AA=E3=81=84=E3=81=BB=E3=
-=81=A9=E8=A4=87=E9=9B=91=E3=81=AA=E5=8F=82=E7=85=A7=E9=96=A2=E4=BF=82=E3=82=
-=92=E5=BD=A2=E6=88=90=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=82=92
-+=E9=98=B2=E3=81=92=E3=81=BE=E3=81=99=E3=80=82
-+
-+=E4=BB=A5=E5=89=8D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=82=B7=E3=83=AA=
-=E3=83=BC=E3=82=BA=E3=81=B8=E3=81=AE=E3=83=AA=E3=83=B3=E3=82=AF=E3=81=8C=E5=
-=BD=B9=E7=AB=8B=E3=81=A4=E5=A0=B4=E5=90=88=E3=81=AF=E3=80=81
-+https://lore.kernel.org/ =E3=81=AE=E3=83=AA=E3=83=80=E3=82=A4=E3=83=AC=E3=
-=82=AF=E3=82=BF=E3=83=BC=E3=82=92=E4=BD=BF=E7=94=A8=E3=81=A7=E3=81=8D=E3=81=
-=BE=E3=81=99=E3=80=82
-+=E4=BE=8B=E3=81=88=E3=81=B0=E3=80=81=E3=82=AB=E3=83=90=E3=83=BC=E3=83=AC=
-=E3=82=BF=E3=83=BC=E3=81=AE=E6=9C=AC=E6=96=87=E3=81=AB=E4=BB=A5=E5=89=8D=E3=
-=81=AE=E3=83=90=E3=83=BC=E3=82=B8=E3=83=A7=E3=83=B3=E3=81=B8=E3=81=AE=E3=83=
-=AA=E3=83=B3=E3=82=AF=E3=82=92
-+=E8=A8=98=E8=BC=89=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=E3=81=A7=
-=E3=81=8D=E3=81=BE=E3=81=99=E3=80=82
-+
-+
-+=E3=83=99=E3=83=BC=E3=82=B9=E3=83=84=E3=83=AA=E3=83=BC=E6=83=85=E5=A0=B1=
-=E3=81=AE=E6=8F=90=E4=BE=9B
-+----------------------
-+
-+=E4=BB=96=E3=81=AE=E9=96=8B=E7=99=BA=E8=80=85=E3=81=8C=E3=83=91=E3=83=83=
-=E3=83=81=E3=82=92=E5=8F=97=E3=81=91=E5=8F=96=E3=82=8A=E3=80=81=E3=83=AC=E3=
-=83=93=E3=83=A5=E3=83=BC=E3=82=92=E9=96=8B=E5=A7=8B=E3=81=99=E3=82=8B=E9=9A=
-=9B=E3=81=AB=E3=81=AF=E3=80=81
-+=E3=81=9D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=AE=E5=9F=BA=E7=82=B9=
-=E3=81=A8=E3=81=AA=E3=82=8B=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=EF=BC=8F=E3=
-=83=96=E3=83=A9=E3=83=B3=E3=83=81=E3=81=8C=E3=81=A9=E3=82=8C=E3=81=AA=E3=81=
-=AE=E3=81=8B=E3=82=92
-+=E6=8A=8A=E6=8F=A1=E3=81=A7=E3=81=8D=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=
-=E4=B8=8D=E5=8F=AF=E6=AC=A0=E3=81=A7=E3=81=99=E3=80=82=E7=8F=BE=E5=9C=A8=E3=
-=81=AF=E5=A4=9A=E6=95=B0=E3=81=AE=E3=83=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=83=
-=BC=E3=83=84=E3=83=AA=E3=83=BC=E3=81=8C
-+=E5=AD=98=E5=9C=A8=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=80=81=E3=81=93=
-=E3=81=AE=E6=83=85=E5=A0=B1=E3=81=AF=E7=89=B9=E3=81=AB=E9=87=8D=E8=A6=81=E3=
-=81=A7=E3=81=99=E3=80=82=E5=89=8D=E8=BF=B0=E3=81=97=E3=81=9F
-+MAINTAINERS =E3=83=95=E3=82=A1=E3=82=A4=E3=83=AB=E3=81=AE **T:** =E3=82=A8=
-=E3=83=B3=E3=83=88=E3=83=AA=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=82=82
-+=E5=86=8D=E5=BA=A6=E7=A2=BA=E8=AA=8D=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=
-=E3=81=95=E3=81=84=E3=80=82
-+
-+=E8=87=AA=E5=8B=95 CI =E3=83=97=E3=83=AD=E3=82=BB=E3=82=B9=EF=BC=88=E3=83=
-=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=83=BC=E3=81=AB=E3=82=88=E3=82=8B=E3=83=AC=
-=E3=83=93=E3=83=A5=E3=83=BC=E5=89=8D=E3=81=AB=E6=8F=90=E5=87=BA=E3=81=95=E3=
-=82=8C=E3=81=9F=E3=83=91=E3=83=83=E3=83=81=E3=81=AE=E5=93=81=E8=B3=AA=E3=82=
-=92
-+=E7=A2=BA=E8=AA=8D=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AE=E4=B8=80=
-=E9=80=A3=E3=81=AE=E3=83=86=E3=82=B9=E3=83=88=E3=82=92=E5=AE=9F=E8=A1=8C=E3=
-=81=97=E3=82=88=E3=81=86=E3=81=A8=E3=81=99=E3=82=8B=EF=BC=89=E3=81=AB=E3=81=
-=A8=E3=81=A3=E3=81=A6=E3=80=81
-+=E3=81=93=E3=82=8C=E3=81=AF=E3=81=95=E3=82=89=E3=81=AB=E9=87=8D=E8=A6=81=
-=E3=81=A7=E3=81=99=E3=80=82
-+
-+``git format-patch`` =E3=82=92=E4=BD=BF=E7=94=A8=E3=81=97=E3=81=A6=E3=83=
-=91=E3=83=83=E3=83=81=E3=82=92=E7=94=9F=E6=88=90=E3=81=99=E3=82=8B=E5=A0=B4=
-=E5=90=88=E3=81=AF=E3=80=81
-+``--base`` =E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=82=92=E6=8C=87=
-=E5=AE=9A=E3=81=99=E3=82=8B=E3=81=93=E3=81=A8=E3=81=A7=E3=80=81=E3=83=99=E3=
-=83=BC=E3=82=B9=E3=83=84=E3=83=AA=E3=83=BC=E6=83=85=E5=A0=B1=E3=82=92
-+=E6=8F=90=E5=87=BA=E3=81=99=E3=82=8B=E3=83=91=E3=83=83=E3=83=81=E3=81=AB=
-=E8=87=AA=E5=8B=95=E7=9A=84=E3=81=AB=E5=90=AB=E3=82=81=E3=82=8B=E3=81=93=E3=
-=81=A8=E3=81=8C=E3=81=A7=E3=81=8D=E3=81=BE=E3=81=99=E3=80=82
-+=E3=81=93=E3=81=AE=E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=82=92=
-=E6=9C=80=E3=82=82=E7=B0=A1=E5=8D=98=E3=81=8B=E3=81=A4=E4=BE=BF=E5=88=A9=E3=
-=81=AB=E4=BD=BF=E7=94=A8=E3=81=99=E3=82=8B=E6=96=B9=E6=B3=95=E3=81=AF=E3=80=
-=81
-+=E7=89=B9=E5=AE=9A=E3=81=AE=E4=BD=9C=E6=A5=AD=E7=94=A8=E3=83=96=E3=83=A9=
-=E3=83=B3=E3=83=81=E3=82=92=E5=88=A9=E7=94=A8=E3=81=99=E3=82=8B=E3=81=93=E3=
-=81=A8=E3=81=A7=E3=81=99::
-+
-+    $ git switch -t -c my-topical-branch master
-+    Branch 'my-topical-branch' set up to track local branch 'master'.
-+    Switched to a new branch 'my-topical-branch'
-+
-+    [perform your edits and commits]
-+
-+    $ git format-patch --base=3Dauto --cover-letter -o outgoing/ master
-+    outgoing/0000-cover-letter.patch
-+    outgoing/0001-First-Commit.patch
-+    outgoing/...
-+
-+``outgoing/0000-cover-letter.patch`` =E3=82=92=E7=B7=A8=E9=9B=86=E3=81=99=
-=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB=E9=96=8B=E3=81=8F=E3=81=A8=E3=80=81
-+=E6=9C=AB=E5=B0=BE=E3=81=AB ``base-commit:`` =E3=83=88=E3=83=AC=E3=83=BC=
-=E3=83=A9=E3=83=BC=E3=81=8C=E8=BF=BD=E5=8A=A0=E3=81=95=E3=82=8C=E3=81=A6=E3=
-=81=84=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C
-+=E3=82=8F=E3=81=8B=E3=82=8A=E3=81=BE=E3=81=99=E3=80=82=E3=81=93=E3=82=8C=
-=E3=81=AB=E3=82=88=E3=82=8A=E3=80=81=E3=83=AC=E3=83=93=E3=83=A5=E3=83=BC=E3=
-=82=A2=E3=82=84 CI =E3=83=84=E3=83=BC=E3=83=AB=E3=81=AF=E3=80=81
-+=E7=AB=B6=E5=90=88=E3=82=92=E5=BF=83=E9=85=8D=E3=81=99=E3=82=8B=E3=81=93=
-=E3=81=A8=E3=81=AA=E3=81=8F ``git am`` =E3=82=92=E9=81=A9=E5=88=87=E3=81=AB=
-=E5=AE=9F=E8=A1=8C=E3=81=99=E3=82=8B=E3=81=9F=E3=82=81=E3=81=AB
-+=E5=BF=85=E8=A6=81=E3=81=AA=E6=83=85=E5=A0=B1=E3=82=92=E5=BE=97=E3=82=89=
-=E3=82=8C=E3=81=BE=E3=81=99::
-+
-+    $ git switch -c patch-review [base-commit-id]
-+    Switched to a new branch 'patch-review'
-+    $ git am patches.mbox
-+    Applying: First Commit
-+    Applying: ...
-+
-+=E3=81=93=E3=81=AE=E3=82=AA=E3=83=97=E3=82=B7=E3=83=A7=E3=83=B3=E3=81=AE=
-=E8=A9=B3=E7=B4=B0=E3=81=AB=E3=81=A4=E3=81=84=E3=81=A6=E3=81=AF=E3=80=81``m=
-an git-format-patch`` =E3=82=92
-+=E5=8F=82=E7=85=A7=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=
-=E3=80=82
-+
-+.. note::
-+
-+    ``--base`` =E6=A9=9F=E8=83=BD=E3=81=AF git =E3=83=90=E3=83=BC=E3=82=B8=
-=E3=83=A7=E3=83=B3 2.9.0 =E3=81=A7=E5=B0=8E=E5=85=A5=E3=81=95=E3=82=8C=E3=
-=81=BE=E3=81=97=E3=81=9F=E3=80=82
-+
-+=E3=83=91=E3=83=83=E3=83=81=E3=81=AE=E7=94=9F=E6=88=90=E3=81=AB git =E3=82=
-=92=E4=BD=BF=E7=94=A8=E3=81=97=E3=81=AA=E3=81=84=E5=A0=B4=E5=90=88=E3=81=A7=
-=E3=82=82=E3=80=81=E4=BD=9C=E6=A5=AD=E3=81=AE=E5=9F=BA=E7=82=B9=E3=81=A8=E3=
-=81=AA=E3=81=A3=E3=81=9F
-+=E3=83=84=E3=83=AA=E3=83=BC=E3=81=AE=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=
-=E3=83=8F=E3=83=83=E3=82=B7=E3=83=A5=E3=82=92=E7=A4=BA=E3=81=99=E3=81=9F=E3=
-=82=81=E3=81=AB=E3=80=81=E5=90=8C=E3=81=98 ``base-commit``
-+=E3=83=88=E3=83=AC=E3=83=BC=E3=83=A9=E3=83=BC=E3=82=92=E5=90=AB=E3=82=81=
-=E3=82=8B=E3=81=93=E3=81=A8=E3=81=8C=E3=81=A7=E3=81=8D=E3=81=BE=E3=81=99=E3=
-=80=82
-+
-+=E3=81=93=E3=81=AE=E6=83=85=E5=A0=B1=E3=81=AF=E3=80=81=E3=82=AB=E3=83=90=
-=E3=83=BC=E3=83=AC=E3=82=BF=E3=83=BC=E3=81=BE=E3=81=9F=E3=81=AF=E3=83=91=E3=
-=83=83=E3=83=81=E3=82=B7=E3=83=AA=E3=83=BC=E3=82=BA=E3=81=AE=E6=9C=80=E5=88=
-=9D=E3=81=AE=E3=83=91=E3=83=83=E3=83=81=E3=81=AB
-+=E8=BF=BD=E5=8A=A0=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=
-=E3=80=82=E9=85=8D=E7=BD=AE=E3=81=99=E3=82=8B=E5=A0=B4=E6=89=80=E3=81=AF ``=
----`` =E5=8C=BA=E5=88=87=E3=82=8A=E8=A1=8C=E3=82=88=E3=82=8A=E4=B8=8B=E3=80=
-=81
-+=E3=81=BE=E3=81=9F=E3=81=AF=E4=BB=96=E3=81=AE=E3=81=99=E3=81=B9=E3=81=A6=
-=E3=81=AE=E5=86=85=E5=AE=B9=E3=81=AE=E6=9C=AB=E5=B0=BE=E3=81=A7=E3=80=81=E3=
-=83=A1=E3=83=BC=E3=83=AB=E3=81=AE=E7=BD=B2=E5=90=8D=E3=81=AE=E7=9B=B4=E5=89=
-=8D=E3=81=AB=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82
-+
-+=E3=83=99=E3=83=BC=E3=82=B9=E3=82=B3=E3=83=9F=E3=83=83=E3=83=88=E3=81=AF=
-=E3=80=81=E5=85=AC=E5=BC=8F=E3=81=AE=E3=83=A1=E3=83=B3=E3=83=86=E3=83=8A=E3=
-=83=BC=E3=83=84=E3=83=AA=E3=83=BC=E3=81=BE=E3=81=9F=E3=81=AF mainline =E3=
-=83=84=E3=83=AA=E3=83=BC=E3=81=AB
-+=E5=AD=98=E5=9C=A8=E3=81=99=E3=82=8B=E3=82=82=E3=81=AE=E3=82=92=E6=8C=87=
-=E5=AE=9A=E3=81=97=E3=81=A6=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84=E3=80=82=E8=
-=87=AA=E5=88=86=E3=81=A0=E3=81=91=E3=81=8C=E3=82=A2=E3=82=AF=E3=82=BB=E3=82=
-=B9=E3=81=A7=E3=81=8D=E3=82=8B
-+=E5=86=85=E9=83=A8=E3=83=84=E3=83=AA=E3=83=BC=E3=81=AE=E3=82=B3=E3=83=9F=
-=E3=83=83=E3=83=88=E3=82=92=E6=8C=87=E5=AE=9A=E3=81=97=E3=81=A6=E3=82=82=E3=
-=80=81=E4=BB=96=E3=81=AE=E9=96=8B=E7=99=BA=E8=80=85=E3=81=AB=E3=81=AF=E5=BD=
-=B9=E7=AB=8B=E3=81=A1=E3=81=BE=E3=81=9B=E3=82=93=E3=80=82
---=20
-2.52.1
+> ---
+>   include/linux/hugetlb_cgroup.h | 10 +++++-----
+>   mm/hugetlb.c                   | 12 +++++++-----
+>   mm/hugetlb_cgroup.c            | 32 +++++++++++++++++++++++++-------
+>   3 files changed, 37 insertions(+), 17 deletions(-)
+>
+> diff --git a/include/linux/hugetlb_cgroup.h b/include/linux/hugetlb_cgroup.h
+> index 1c437eb2e1c30..97208bb9d9639 100644
+> --- a/include/linux/hugetlb_cgroup.h
+> +++ b/include/linux/hugetlb_cgroup.h
+> @@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
+>   }
+>   
+>   extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					struct hugetlb_cgroup **ptr);
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+>   extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+> -					     struct hugetlb_cgroup **ptr);
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+>   extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+>   					 struct hugetlb_cgroup *h_cg,
+>   					 struct folio *folio);
+> @@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
+>   }
+>   
+>   static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					       struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+>   	return 0;
+>   }
+>   
+>   static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
+> -						    unsigned long nr_pages,
+> -						    struct hugetlb_cgroup **ptr)
+> +		unsigned long nr_pages, struct mm_struct *mm,
+> +		struct hugetlb_cgroup **ptr)
+>   {
+>   	return 0;
+>   }
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1b12277cd3f0a..92f27dd6c4604 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -2312,7 +2312,7 @@ struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
+>   	int idx = hstate_index(h);
+>   	int ret;
+>   
+> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
+> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
+>   		return NULL;
+>   
+>   	spin_lock_irq(&hugetlb_lock);
+> @@ -3010,7 +3010,8 @@ void wait_for_freed_hugetlb_folios(void)
+>    * hugetlb_alloc_folio - Allocate a hugetlb folio.
+>    * @h: Hugetlb state control block.
+>    * @mpoli: Interpreted memory policy to use for allocation.
+> - * @mm: Memory descriptor of the allocation target.
+> + * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
+> + *      hugetlb cgroup of the owner of @mm is charged.
+>    * @alloc_flags: Flags controlling the allocation behavior.
+>    *
+>    * Allocates a hugetlb folio and handles cgroup charging and global hstate
+> @@ -3036,10 +3037,10 @@ struct folio *hugetlb_alloc_folio(struct hstate *h,
+>   	int ret;
+>   
+>   	if (charge_hugetlb_cgroup_rsvd &&
+> -	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
+> +	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
+>   		return ERR_PTR(-ENOSPC);
+>   
+> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
+> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
+>   		ret = -ENOSPC;
+>   		goto err_uncharge_hugetlb_cgroup_rsvd;
+>   	}
+> @@ -7044,7 +7045,8 @@ long hugetlb_reserve_pages(struct inode *inode,
+>   	}
+>   
+>   	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
+> -				chg * pages_per_huge_page(h), &h_cg);
+> +						chg * pages_per_huge_page(h),
+> +						vma ? vma->vm_mm : NULL, &h_cg);
+>   	if (err < 0)
+>   		goto out_err;
+>   
+> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+> index 6ee771334a3bd..67446ad417571 100644
+> --- a/mm/hugetlb_cgroup.c
+> +++ b/mm/hugetlb_cgroup.c
+> @@ -281,9 +281,22 @@ static inline void hugetlb_event(struct hugetlb_cgroup *hugetlb, int idx,
+>   		 !hugetlb_cgroup_is_root(hugetlb));
+>   }
+>   
+> +static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
+> +{
+> +	struct task_struct *task = current;
+> +
+> +#ifdef CONFIG_MEMCG
+> +	/* Like memcg, charge the owner of the mm we allocate for. */
+> +	if (!mm)
+> +		mm = current->mm;
+> +	if (mm)
+> +		task = rcu_dereference(mm->owner);
+> +#endif
+> +	return task ? hugetlb_cgroup_from_task(task) : NULL;
+> +}
+> +
+>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -					  struct hugetlb_cgroup **ptr,
+> -					  bool rsvd)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
+>   {
+>   	int ret = 0;
+>   	struct page_counter *counter;
+> @@ -293,7 +306,12 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>   		goto done;
+>   again:
+>   	rcu_read_lock();
+> -	h_cg = hugetlb_cgroup_from_task(current);
+> +	h_cg = hugetlb_cgroup_from_mm(mm);
+> +	if (!h_cg) {
+> +		rcu_read_unlock();
+> +		ret = -ENOMEM;
+> +		goto done;
+> +	}
+>   	if (!css_tryget(&h_cg->css)) {
+>   		rcu_read_unlock();
+>   		goto again;
+> @@ -318,15 +336,15 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>   }
+>   
+>   int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+> -				 struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
+> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
+>   }
+>   
+>   int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+> -				      struct hugetlb_cgroup **ptr)
+> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+>   {
+> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
+> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
+>   }
+>   
+>   /* Should be called with hugetlb_lock held */
+>
+-- 
+Best regards,
+Hongfu
 
