@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607784;
-	b=L5t7P0GkJXGiEB61Ymf11l2p99TG0huwEjO+gGCzBkH4MwOtwj6eU0/sXM+83ivd8o2l
-	 T3SDOLxuV8iXfUdr1FD56gmADhCmcfL46bvB5nHn3zegJM2vHkmq+eHwWyykZYtiLJ9cB
-	 MQqpNhO+6t9+fU1BSq312sdU9Fxbrmo+oHo+SblV5TwonFXN/sn6m/YFlOvpQhkFs0lgP
-	 mODYzvh9dA+oRZP+sJWjFKBNRSPvsGYw2Zmk6Dr1Zx+fzOk3T+fFCWh8S6VCloRX/Afwd
-	 mSILdHEsEhGR1oGimuiZRQxTGUY4GJXRoHG6ZB/hpDavQx9OAhhe2UIFrCorDD2s6rQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	b=5U793PIA7bai0VEDz2hS/m2gLQ5jymD6qvmu0EvvMMUPWY4C3WhZClfKFuA/3E7YnQtl
-	 6l833DYMtPCelLn40uv64vhhg9cpTCcqW0OFSnE1Je6GTqauorUbRJkT8VGmpnuHctDc/
-	 9cr04zYwZMaSbg6N1Cg+5plWPVWocTrHEhay3GwOjvAI5L+UWP0uC9F0OcK95JYZjjSWI
-	 Oovw4/8ImMe5hz0ASCo2aiIiU8ojeT483CRTHgt8UC5jFxkO030TTHz4JN7eDEKkuNb2h
-	 CZT8c//M8f4d8nzkU0cwZtOZXWZ7bczCxqpvFtDKyVxGuq3XuiE6Ti1c0MnJTWTzOzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796608134;
+	b=Ouc23y89yGpi+00rFN+laOzrPhe0E/yas9y3mEx/6vkCw/oZQx4ABOQmAaDrupG0yOS4
+	 sbuk9PpQq/LKTEDmK4VmMTAmq5VtXGLBtuWGGY36f4Hcj3IC+m43ql++1sqGxaboQmOzz
+	 aD/8KVfcrOW+/Dskx7mU7/Ww0K7M1Wbtw2TF0xyItnFtJd+HdSd4BlwQ/IsjMbUXFJnmB
+	 dcmsNY3rvwN7PVc0f741FRnuhRKjiwzqUFDEvzHAM+ZOBd+qjUQjC5PQIb2ZlcKD/3Ahb
+	 vPiNYuyWjio5+WA2M5x5Si2+efnkxsSN8no8Bdt/IvCZOVGlWpK2Xp5ff8g10UYWPfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608134;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
+	b=gjn1Y+iHO3/bQIkK6UnNurvxRURMN3xawUoiGgAh6wKv7A5LeJo8UfXiun/L9HBjeCu9
+	 qgSQsiCzXLUfkwykmY8Yxa+olGU3Uu8N4Oj/JyO2NEjLZ0fP4bMEG+xddyd+/XZsQoFwh
+	 BxL3AZNNHe7qnpkz5LesZFIjoZHsG2zVWWR65NRvHGTZ//hvxV6TCyF2szx1jvnLwDPR0
+	 pLpbrKWrtGNWPqHmbzDIvoAEUvZv8NqJs6YRNQQGTZJfJV+zEnh890p5WUsstSPh6SDM3
+	 ybDC1yhNRlnD9te39vBYLzI0w2lQdygVyjtgiw/mAY2hBhvF71kV9Dz1hOTaHu/AyTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXbM3x+k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3F1F606A31F;
-	Mon,  7 Dec 2026 01:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A1C606A334;
+	Mon,  7 Dec 2026 01:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A93A21F00A07;
-	Mon,  7 Dec 2026 01:43:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXbM3x+k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796608134;
+	b=t3dFKd+5Jyh3dz5aGg7s4QiBYQsp3vMblJC8BoFJmZpcoIel4UZjtPiUwU7+6O3GMXmM
+	 SR8uLxjzCK1zfvpVHfDkKklcWi5pF/VzL1icXiFrIg6ExZSDoyc/SrORrAEYHaGRLEmMR
+	 qzG4fgt1w87Fj9H1Odo9fYl/LtWACdBMXlV8EZ0NUi+YZ2KEzg7b05CKC5qgx8Hadvk12
+	 pqiiCno2CBdeDH/OYQCnuaMFJR9xSqy35r3z16JtQSf5Y0gQGE6RtXUZsJAwGE0Yj0EyH
+	 6IHbyOdEGShkhbIojUZ6VXg9qXlk9tRh7F3z9xX9F3fBnYjpZncnGm0U5VEdr+y2p6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796608134;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
+	b=xZWcvQY9/Dj5TBamhLZaza8enwuHY07Uv59K5i4qqm0LR6GN5RUpezp/xwjGuru3Tw13
+	 vqOAgcBvkMH5+GcdKLO7vN5lgl5XhwTLhne9sjP38AsQ6xwNn1WjS18WzBj1VpzIJ25YC
+	 9cvVUCKmWSsnDjay3FDW7eXymJrXEg1i9wVl3+Fea7TeZm+H3NoAmwnj/iqWoa8iFl2ai
+	 oWtCEa91XUAtW7wqNcEYuMw8wJ49u/ik/skGP/SakxcnsUiJmUYnvb4ZaojiyC5m23I8+
+	 mnFNTj7Wfqoix8b4wO14fHGXBT1kAEVVvgUllihcZv4wan4naU4x/AC9R9vDKsCagDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 782811F00936;
+	Mon,  7 Dec 2026 01:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796607784;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D3064MKkgPrEAlaU2So2JiUk69TfMN1bBMHEof6LAqC0TnRV6SRO2NUFkzPHm/6CG
-	 k+0VElheCEIZJXsZXkDOf0t+t5FfXI1QUFevRMOJH/ptr5BxNT15EBBnLkYkMFtOCG
-	 gp8xf5YZeJ+97Dyd8farctGmHZe0uy3InEin3O+BQWTGFPatn8AfEz4UI+XRj/8gqw
-	 zQ+S7KdtBbv3DI7n7/Xx5iLrh88ZAMWw7XGjkmwZn1jsXrSPsq8DW+G/iX02z3oOdg
-	 PuV63RYj4/DFCOURYqZ6JMaci0BXkxLq0G6c1htaq0+FZVPBZ/iAYiENWRq+OXIzQT
-	 hc1/OXOc0+Vlg==
-Date: Mon, 7 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
-Message-ID: <axYPJFZOm2Rb-LHi@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261128215621.2253928-11-jarkko@kernel.org>
+	s=k20260515; t=1796608133;
+	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QXbM3x+kEgL6P4tgyNFdWbkpIdjCEWKge4DByzDZN89l4a/M31JcXBFDqi8SRtL+r
+	 1uX0RcT+5q25C50EbxZVRVXdGI8cgN8NbLtlgDCUT3hygnuTYGOvsWBRbSi9I4Df+y
+	 cyzRMz6vheir7VXHxDV6mSkpq958u3qWI/EarVJOuQ3bO1PLwGWL9qTxu9AsyogBc+
+	 noTsvO03DGUlF9ux+fit4Ll9M3UPjO0cgc7Xzfv34vvjV+OLRNxxCgPw8lcXEmltnF
+	 KFdoM/xEoMyKD7rEQpnxAEZJuei0pk3qhV/dUQra5ScCsHUh3WwYBXRdWfVDnoPF6N
+	 XgJLufGxnOovg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C878150A38;
+	Mon,  7 Dec 2026 01:48:52 +0000 (UTC)
+From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
+Subject: [PATCH net v4 0/3] net: lapb: fix lock cycles between LAPB and
+ lapbeth
+Date: Sun, 06 Dec 2026 17:48:50 -0800
+Message-Id: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,28 +84,90 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128215621.2253928-11-jarkko@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQrCMBBFr1Jm7UAMoaJXEReZyWijNS2ZtAild
+ zfR5Xv8/zZQyVEULt0GWdaocUoV3KEDHnx6CMZQGayx/dGaHkc/Ey5pnPiFq0PH5nQ2HIg5QD3
+ NWe7x8wteIUmB21/qQk/h0lJtRl4FKfvEQ1Nvr0Uy7PsXFMN+SZAAAAA=
+X-Change-ID: 20261206-lapb-unlock-v4-4c0790cdbccd
+To: netdev@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
+Cc: Eric Dumazet <edumazet@kernel.org>, Hillf Danton <hdanton@sina.com>, 
+ Simon Horman <horms@kernel.org>, Xie He <xie.he.0141@gmail.com>, 
+ linux-doc@vger.kernel.org, 
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com, 
+ Jakub Kicinski <kuba@kernel.org>, linux-x25@vger.kernel.org, 
+ "David S. Miller" <davem@davemloft.net>, 
+ syzbot+8328573e4d0514392471@syzkaller.appspotmail.com, 
+ Shuah Khan <skhan@linuxfoundation.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, Randy Dunlap <rdunlap@infradead.org>, 
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796608131; l=2488;
+ i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
+ bh=LHTP9GiEN0gK3t8wEk/xLGkm1H31HmV8EqohTUucOF0=;
+ b=agbUPKsbRlq7saKQTr6aC/kePFUdaZMd0MxkgGAvdUYYxvq+f2MhXEhktvD9uC4Xipk6vKzMe
+ DZOWH0u6KlJCtQzPv4aobbRtfrF2xF82u7SB/1mKDhPSmHScUTYMOdn
+X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
+ pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
+X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
+ auth_id=1634
+X-Original-From: Yu Gao <SuperSkidder@qq.com>
+Reply-To: SuperSkidder@qq.com
 
-On Sat, Nov 28, 2026 at 11:56:12PM +0200, Jarkko Sakkinen wrote:
-> Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
-> callers such as trusted keys.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+syzbot reports two lock cycles between LAPB and lapbeth. LAPB calls
+the driver's transmit callback with lapb->lock held, and a lapbeth
+device on a tunnel that routes back into a lapbeth device re-enters
+LAPB from there.
 
-I investigated policy blob loading and PoC'd implementation.
+Patch 1 stops lapb_unregister() from holding lapb_list_lock while it
+waits, patch 2 bounds lapbeth's receive queue, and patch 3 passes
+lapbeth's frames to the driver from a work item, without lapb->lock.
 
-I used tpm2-policy-language and tpm2-tpmkey Rust crates as my main
-reference while implementing the PoC, and they are my own
-implementations from the past.
+Tested in an arm64 VM with lockdep and KASAN, and with PREEMPT_RT
+and KCSAN: the two syzbot reproducers, an X.25 call over two lapbeth
+devices, ifup/ifdown under traffic, a lapbeth device looped back
+through a gretap/MPLS route, and a SABM/DISC flood.
 
-As probably obvious, the PoC implementation supports only a proper
-subset from all TPM2 policy commands.
+v4:
+- send from a BH work item in LAPB instead of lapbeth's NAPI poll
+  (Sashiko)
+- defer only for lapbeth; hdlc_x25 cannot re-enter LAPB and is called
+  as before (Sashiko)
+- bound rx_queue where the indications are queued: refuse data frames,
+  merge link state indications (Sashiko)
+- Link to v3: https://lore.kernel.org/all/20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com/
 
-It requires patch 01-10 from this patch set (up to this patch).
+v3:
+- cap the TX FIFO and limit each drain (Sashiko, Martin)
+- add patch 2: lapbeth's rx_queue has no limit; with only patch 3
+  applied, a SABM/DISC flood grew slab by about 200 MB in 150 s
+- fix the schedule_tx() wording and document the new API (Sashiko)
+- add __releases() to the lapb_tx_unlock() prototype (Sashiko)
+- Link to v2: https://lore.kernel.org/all/tencent_3E0B7A77095DABF2713232EE51F7A334BF07@qq.com/
+  (patches: https://lore.kernel.org/all/tencent_BFB53B9AEE4AF90B99337798FB43DACAC506@qq.com/)
 
-They don't carry the weight of existential proof as it is already
-a feature that is half-exposed but not fully finished.
+v2:
+- fix the lock order in LAPB instead of lapbeth (Willem)
+- Link to v1: https://lore.kernel.org/all/tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com/
 
-Br, Jarkko
+---
+Yu Gao (3):
+      net: lapb: drop lapb_list_lock before waiting for users
+      net: lapbether: bound the receive queue
+      net: lapb: don't transmit lapbeth frames under lapb->lock
+
+ Documentation/networking/lapb-module.rst | 22 ++++++--
+ drivers/net/wan/lapbether.c              | 64 +++++++++++++++++++----
+ include/linux/lapb.h                     |  6 +++
+ include/net/lapb.h                       |  9 ++++
+ net/lapb/lapb_iface.c                    | 89 ++++++++++++++++++++++++++++----
+ 5 files changed, 167 insertions(+), 23 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20261206-lapb-unlock-v4-4c0790cdbccd
+
+Best regards,
+--  
+Yu Gao <SuperSkidder@qq.com>
+
+
