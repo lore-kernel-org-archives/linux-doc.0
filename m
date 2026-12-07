@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647752;
-	b=OvyxDk+zIXXsaOkfD6qs7EErx1oftZ2W0tPYCpimF3+54eZDpe+BMQmNKXAuVFaAEB5g
-	 eFL73oJBu3K4FrXEJPacisvlBm2lBiln1mQSSaqOtijKbVOsTXWXAG+FspmjN3KDjd5de
-	 +yh0qvyD36oxAy7zob/+cx4yXBgJr7BGFL60k78BNaaqeN2Fi6y4wt7mwiMdcnyeBw32+
-	 iee79eWJSF2aJ+UI+mthrHOjj4EFKGGdMUQxhsAIVWVlm39UnK1hUB/vYuxAy44sGddpb
-	 pgTuiAONJYWbQoQzHS5PBvv7vQod5wxs6RaaVle4tEr6QWfGLswXGt2vqgH/4dvPfGQ==
+	t=1796648297;
+	b=aBgn6KaengFmLxzt2B30APy5WOX4gE+RB3bZqEJGAFsKP1LK4iBGiWb3frVSPzZMNBBe
+	 44kUEvZsYMqFcjV48B3y6S3EjLCgW8t5uJ8GLz9g697cxpPBVI4y/nYN+b9mpntFbk0lv
+	 fTE9W7toxMXR4dugJyb9zevGmKXf+MdIePfIegxIquWJKHqB5tjS7VnaF7mAIeKBeNpk5
+	 ks5KL6fDUe5aKQKp73SwjCgGeHV4z6tPOPOjaEJplxaA+yLsgeFZR77ESbycOdFHawueN
+	 sXTrosRb0t241F0huednp8XiyqvXVyfHVdjSvYcywuEYeRqvu/JPaLjBLbFGsIEd91w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647752;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:Cc:To:From:References:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0ILVCSKxUoSwnHB2PwSP4jFBF9NzVYU3behjOvi3Uh8=;
-	b=NUoEhmC0t6zvAOvI8OOdIplqvvHrqJu5RBP3JgXJqBTmxsk4KWo2jHMSI6uPwY1jo64x
-	 pP1xvqC+PGJzAQPoIMyRc1xeifgZJMbmBHouqCOt0W4mG25ElHFW6fHJumWnAESG0v2q5
-	 XKFzBGw6hDpKJkCLGcW6/caGJOgjRH7uw97SR3e6OhT3SGFXzC53QC4PZM9FlKBsVnHh4
-	 So6ISBeoJ86fTYBMn3XVanPyFJn+fw2XESupSqYTNLff/vjSAjJ8pYOFpfkSxGt9ZvU3h
-	 D//rdNwDFfFi61NnSyRkdQSV4CichnzT4c7mLl2IQ0YqxBv8L5l6FJ0QRr/RfEBVuaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648297;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KMgYmKomcOAErh/uElTBz5rzH1JSY1Pb+wVD/ZY676s=;
+	b=AOC8fXG5NAdeA6wi4NQpoDXABp5A8dJPMhqq9Aj2a74BDzGSkdcg+KBOU+sKIoybFsAL
+	 hhw/Q+Qx7y7+qa+QTYht2z7chQcVKSxpyfM2hbqOUc3esbfrJQ5WQq6P8N3zEsm4YGoX5
+	 8ewCTTQjFcwc6fbKD8e0yFfFX4UJ66pvB49AKju7qMhTFlo/mIDHdeQnP93kQpnc9HVP0
+	 jKRalB0OB5kNWvIDsGmwFOjYk4oIssOt5G7BasVGeVXTbm09r4HmJEf6XNXYwWM/ytWsT
+	 X5WFGie2mSI3AsFxMPWFM1EiKKfUhW3ltVsY7/oD0+ptmv7vryfQoD06kp8JODfLNTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=feyIYD5L;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="HmGC4O3/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mjsfx+Cd;
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E8A606A332
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 12:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E8A606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA28E606A321
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 12:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA28E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=feyIYD5L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HmGC4O3/
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AQBJD1408812
-	for <linux-doc@vger.kernel.org>; Mon, 7 Dec 2026 12:49:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0ILVCSKxUoSwnHB2PwSP4jFBF9NzVYU3behjOvi3Uh8=; b=feyIYD5LSgxjqPVJ
-	Af645AUQ+ibrOkUPXwN3z9GPB4XsKfbD/G5mxgAq0CABhKOdFjAyUoO531auEOGf
-	LVkazPkT0BVsV138ME7YTmqQUdHRM3XiCcD8oSiDn/Ta9Hu+kssbfuWoc4M8TYBd
-	WhuVlJzMbOSkVAQVWNGz8G9qBVmXyWJDPaNtdV2HHnzI3fzM4aFzEtuFZA3WrU7O
-	NOksBTrpSp1PMVcQT+NImJa0YDinDyX3Rap3fp9G5OSa+KOnKlsSiGhNwaslyutz
-	B/99VWAuwbzq7gfuymv7k69blEr/mKLIEyGjaWpGMZC4/4CmB4IjtEMciIV6/wWA
-	FZabvQ==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvykst-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 12:49:10 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-98a9c848bf0so473407241.0
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 04:49:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796647750; x=1797252550; darn=vger.kernel.org;
-        h=in-reply-to:references:from:to:cc:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0ILVCSKxUoSwnHB2PwSP4jFBF9NzVYU3behjOvi3Uh8=;
-        b=HmGC4O3/71fRUGkTK7rg4LQmUMWy5b2IcyyL0/oSH726PGToyIZfayAkRadZs0UbWh
-         5MzDxJ00JhiNI87PYNKw4pH5R8dLjhiVrSQ/lbmVZtk0/7jpt0do1a76H8dqKmqn8rej
-         3zYqYLcAzr+aIKaKGzqaFcUSemX8/HzcJLNs2E+L8+tXJUBWAxVc+MxC3joikKAqouDR
-         1sY5lJeJc87g2NWGBX2IfLDS5FeUtBPCaweqI3gL0OfVI84aCOsyqpbLKc1iAqICr6is
-         8OL1DAFWwOckO1Ap5MgQUcWdRp+hyy4OzdR9tUeAHcXmgxb3egpo9Mk6r8Wje3RPqL1Z
-         v5Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647750; x=1797252550;
-        h=in-reply-to:references:from:to:cc:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0ILVCSKxUoSwnHB2PwSP4jFBF9NzVYU3behjOvi3Uh8=;
-        b=Ft7kXGP/tYrRHhJcVBVyg/SyHIJVGaV8t+xeZNRR464swNi+VFJgpNTCKPQItZADwh
-         pdOyrmtTedSvvn5Vc+TlA4R/cPBiIakVjl2XMJXmMkegIMBO0esBJCeRrF7UsWENcfde
-         Za8y/uy+IRreQQqF6bilpve7yKHydAL0YyxPALrwFLO2lJi0g7vhKj5saAQF/nVbWCoq
-         Y+ORqwS3HV8K+DnoLlBW3GoOeg8kmvlqZgYv1DVTaMQjkbvgpaIHQFthAEk20ACG+6O2
-         /6YsolnUiOHeRyyRCzIxNe3dyScwRx6hV+QLGZ3wex81G5uzjQpmO1auwbPD4Iw/t24P
-         vgJA==
-X-Forwarded-Encrypted: i=1; AL+hErE3pWAw4oyn/HRhB+US8lkjeUkt2GyktbdWk2tUzDhEOIpQXnLStKoPWRGxbEfpoaIR407l7NnVUhU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5K9+adP/Bkfbfm49FpH096U7MvOD+2rHPKwl1zRjC3duML8nc
-	YcwQCXhkvoQGJ/gULj0VxBU6piOQc9CY+PXt8MVSxvTMAvzL5JMyH1kTmVGBohBNi6a733rTHtH
-	jycRLLErvNzaqWBOFA5ksv0ZRF42ZkO6yAFT+YNW8oOAIfpAGE+oOKtFaM4kwMfI=
-X-Gm-Gg: AZFdTZdqWlVJqCCrPuLUIbajHCpqR3wETF41e0ieckJ7/XcC+i5Dlcv9vs5DrEpgQ/I
-	HOoQFMWpXf3lsrPLPpl5yjFlJ8XI4NQlHVj3HvR9lJ3G/1J2WN1Mo9m+ZydpwMnoKWOu5j188ZL
-	k2Evla+YfYHr511ywH0hvBj2BlZr9nlQ9HgWCsAH5CZFeh9LpaEthpcDp6tIX4fVecPMcSTwj2C
-	E8XWGPXOi644pXL4tGxeDMSgPuetyOrfRzM+5nDpNo+7WdJHqDo4pWx+b1WAILvdhTM9xloVNy0
-	l4r9CMDNcY0Myeo8JPGl8mOa1lfeS6k4lcV1we5mQCj7jb13giaIGThfoNKHLXaVivR5TgwoRzl
-	3c+zUCX/zVkchuDfGU2irE5NnDFRhGtFaxr4ftLvVIQdhAHvQJnYIu9zuhoyThEJYvNQPGPgtq3
-	LDG9vEMnhA0mQ=
-X-Received: by 2002:a05:6102:2c0b:b0:7c1:8aa5:36d6 with SMTP id ada2fe7eead31-7daec764953mr8310612137.11.1796647749956;
-        Mon, 07 Dec 2026 04:49:09 -0800 (PST)
-X-Received: by 2002:a05:6102:2c0b:b0:7c1:8aa5:36d6 with SMTP id ada2fe7eead31-7daec764953mr8310567137.11.1796647749202;
-        Mon, 07 Dec 2026 04:49:09 -0800 (PST)
-Received: from localhost (ip-86-49-245-11.bb.vodafone.cz. [86.49.245.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b54sm22006898f8f.17.2026.12.07.04.49.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:49:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mjsfx+Cd
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oQoBgRejoxvubqXYSyuirJ44JYJVcBQeC5W+ksGiDjc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796648294; v=1; x=1797253094;
+ b=Mjsfx+CdNZWChohiW11rRsGxHBbWvNrg8/3ifNOqpCWFxHAmrPgXNnueBXtOO4wnidFezjd3
+ 3rYnnvOYrH3a6Xw+p/FUJ83Tb/qOkChMWJOPO6icUePHKK0PqTq/pBePILP6BslODhtrwVnCY/k
+ ecwrwCPJ/GjobVhxtDPsXowE=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 39ef495c8e4b2104;
+	Mon, 07 Dec 2026 12:58:13 +0000
+X-Mizu-Trace-ID: 39ef495c8e4b2104
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b52d9a07-0781-4d8a-a849-2654abd11b5d@linux.dev>
+Date: Mon, 7 Dec 2026 20:57:56 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -111,173 +57,284 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:49:07 +0100
-Message-Id: <DNEIH0RMRI09.1YC69TENK29C4@oss.qualcomm.com>
-Subject: Re: [PATCH] riscv: cfi: parse riscv_nousercfi before
- riscv_fill_hwcap()
-Cc: "Jonathan Corbet" <corbet@lwn.net>,
-        "Shuah Khan"
- <skhan@linuxfoundation.org>,
-        "Randy Dunlap" <rdunlap@infradead.org>,
-        "Palmer Dabbelt" <palmer@dabbelt.com>,
-        "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
-        <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <linux-riscv@lists.infradead.org>, "Conor
- Dooley" <conor@kernel.org>,
-        "Charlie Jenkins"
- <thecharlesjenkins@gmail.com>,
-        "Andy Chiu" <tchiu@tenstorrent.com>, <kvm-riscv@lists.infradead.org>,
-        <kernel@oss.qualcomm.com>,
-        "linux-riscv"
- <linux-riscv-bounces@lists.infradead.org>
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>,
-        "Anup Patel"
- <anup@brainfault.org>, "Paul Walmsley" <pjw@kernel.org>,
-        "Deepak Gupta"
- <debug@rivosinc.com>,
-        "Heinrich Schuchardt"
- <heinrich.schuchardt@canonical.com>
-From: =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?=
- <radim.krcmar@oss.qualcomm.com>
-References: <20261108-nousercfi-early-param-v1-1-ea22d3a60683@oss.qualcomm.com> <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com> <b7d84209803965f9c300ac14f501da48.guodong.xu@oss.qualcomm.com>
-In-Reply-To: <b7d84209803965f9c300ac14f501da48.guodong.xu@oss.qualcomm.com>
-X-Proofpoint-GUID: kyBpCI0aONe81masZT0QVnuuGIjJoRqh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX92Cw1KxQFlhF
- Lk8JWcpFz3jYWvM2vAMDQumMH5OoxX7xH5N4ZA90rioeGy1nIxhP2wXrUsOi2Vf+Z2W+pkhkIos
- 4eI8E3PfuxKwNbYMOPQJ/H4uGDpQO6Uc8PbbaPmG0oFQsYvx98cmiZVrkqTYMo2U0MnbjNjhMp6
- 1WN93lnf2vEUzfAiBNP2SRs3yBrQx+BNivGT7T4fUQuTAc2rCrF/QKrGXhiY+YMo4yTG3rpEs/E
- I7biPM6bPJYSgJYqUkJXBk7A6xANDjOUcFcXq0yx1ZY44T42rVsU3XOJRjUJqfW2jKyWTKYs4vl
- HgFXWYnKfIaysXaXBITUxL4UFgVzQ1/cynQg+XFxjbv+f4xglzhGZcgzYKAyux4LAxtXF7/Dxr2
- AQFi8efAV2mCK5F57JAFVKAMZm03ecqf45eYigtGaEBlLBiZMTsH/GlkFcjCP4HuoA3MXiTw/e/
- gSpuB60+tIsj1ry17yA==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b16ab46 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=4CXLxsOAgPM/krjtHEZQyA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=NT-gCQsORwejCQQjPxMA:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-ORIG-GUID: kyBpCI0aONe81masZT0QVnuuGIjJoRqh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX4P4kgChah71Z
- 6rsl3Ky/joXUGlzAIlQY/P6+Wy+7TnX4WjlqxCtpKokCHV/MxncAdqNBTJRpBnbF0iEMJOfZiXE
- N33cPdYcP2hj/y4siS+cFirYhD0OJ2Y=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070040
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Boqun Feng <boqun@kernel.org>, alexs@kernel.org, si.yanteng@linux.dev,
+ dzm91@hust.edu.cn, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, paulmck@kernel.org, linux-doc@vger.kernel.org,
+ rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+ <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev> <axZaronCRlHyYms3@wyuan.org>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axZaronCRlHyYms3@wyuan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-2026-12-05T07:07:24-05:00, Guodong Xu <guodong.xu@oss.qualcomm.com>:
-> On Wed, 18 Nov 2026 21:09:53 +0100, Radim Krcmar wrote:
->> 2026-11-08T04:42:01-05:00, Guodong Xu <guodong.xu@oss.qualcomm.com>:
->> > ISA bitmaps don't honour riscv_nousercfi because the ISA bitmaps are
->> > composed during setup_arch(), while riscv_nousercfi is a __setup()
->> > parameter, and those are parsed from start_kernel() after setup_arch()
->> > has returned.
->> >
->> > As a consequence, the riscv_nousercfi test in riscv_cfilp_validate() a=
-nd
->> > riscv_cfiss_validate() always sees zero, and Zicfilp and Zicfiss stay =
-in
->> > the ISA bitmaps even when user CFI is disabled on the kernel command
->> > line.
+
+
+On 12/7/2026 3:05 PM, Weijie Yuan wrote:
+> On Mon, Dec 07, 2026 at 01:29:43PM +0800, Bruce Song wrote:
 >>
->> (I thought that was the intention.)
 >>
->> riscv_nousercfi definintely should disable the hwprobe reporting of
->> those features (my series did that), and prevent their enablement in
->> user-mode.
->
-> Thanks for the review, Radim. Yes, that's what I expect too. And it
-> is also what kernel-parameters.txt says the option does ("Disable
-> user CFI ABI to userspace even if cpu extension are available"), I
-> mean the user-mode part.
->
->> Why disable Zicfilp and Zicfiss in the ISA bitmaps by setting nousercfi,
->> though?  Aren't the validate functions just misusing riscv_nousercfi
->> instead of defining a clear detection mechanism?
->
-> Then the kernel part, as you pointed out, the real issue seems to be the
-> misuse of a user-mode facing variable in the kernel facing ISA bitmaps.
-> So my next question is whether a new variable is needed (I tend to say
-> yes) to record what hardware and SBI firmware support.
->
-> In the current code riscv_nousercfi has "firmware refused shadow stack"
-> (in head.S) merged with "kernel cmdline asked for user CFI off". I think
-> this is a confusing design.
->
-> It also leads to a bug actually. When the FWFT SHADOW_STACK call fails on
-> a secondary hart, head.S stores the bcfi value to riscv_nousercfi (by
-> then, the kernel cmdline parsing is already finished) and overwrites
-> whatever the command line had set:
->
-> 	beqz a0, 1f
-> 	la a1, riscv_nousercfi
-> 	li a0, CMDLINE_DISABLE_RISCV_USERCFI_BCFI
-> 	REG_S a0, (a1)		/* a plain store, not an OR */
->
-> With riscv_nousercfi=3Dall or riscv_nousercfi=3Dfcfi the fcfi bit is
-> lost, so landing pads stay available to user space although the
-> user asked to disable them. I see this under QEMU with 4 harts and
-> an OpenSBI that refuses FWFT SHADOW_STACK: the boot log says
-> "landing pad status : disabled", but prctl(PR_GET_CFI) and
-> prctl(PR_SET_CFI) with PR_CFI_ENABLE both succeed.
->
-> Two more things about the current code.
->
-> 1) head.S, on the boot hart and on secondary harts, only asks for and
-> checks bcfi (SBI_FWFT_SHADOW_STACK). It does not do the same for
-> fcfi (SBI_FWFT_LANDING_PAD). I can't tell if that is by design or an
-> omission, so I only point it out and would like to hear opinions.
-
-Landing pads in U can be used independently of their state in S.
-
-(Shadow stack in U requires shadow stack in S, which is why we bothered
- to turn it on without making further use of it in S.)
-
-> 2) The riscv_nousercfi test in riscv_cfilp_validate():
->
-> 	if (!IS_ENABLED(CONFIG_RISCV_USER_CFI) ||
-> 	    (riscv_nousercfi & CMDLINE_DISABLE_RISCV_USERCFI_FCFI))
-> 		return -EINVAL;
->
-> is dead code, based on the reason I mentioned in my v1 commit
-> message: the command line is parsed after the validation has run,
-> and nothing else sets the fcfi bit.
-
-Yes.  This one was confusing me too.
-
-It will be a fun ISA bitmap design once we fail FWFT for kernel, but
-still want to keep landing pads for userspace.
-
->> I think the ISA bitmaps should consider whether Linux has the
->> extensions, which with standard SBI means a successfuly executed FWFT
->> set/get.
+>> On 12/5/2026 1:41 AM, Boqun Feng wrote:
+>>> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+>>>> From: Xiongwei Song <xiongwei.song@linux.dev>
+>>>>
+>>>> Translate .../RCU/whatisRCU.rst into Chinese.
+>>>>
+>>>> Update the translation through commit b3eb16109ae1
+>>>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+>>>>
+>>>> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+>>>
+>>> Thanks for the patch! A few comments below
+>>>
+>>> [...]
+>>>
+>>>> +synchronize_rcu()
+>>>> +^^^^^^^^^^^^^^^^^
+>>>> +	void synchronize_rcu(void);
+>>>> +
+>>>> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+>>>> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+>>>> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+>>>> +	区执行完成。例如，考虑下面事件序列::
+>>>> +
+>>>> +	         CPU 0                  CPU 1                 CPU 2
+>>>> +	     ----------------- ------------------------- ---------------
+>>>> +	 1.  rcu_read_lock()
+>>>> +	 2.                    enters synchronize_rcu()
+>>>> +	 3.                                               rcu_read_lock()
+>>>> +	 4.  rcu_read_unlock()
+>>>> +	 5.                     exits synchronize_rcu()
+>>>> +	 6.                                              rcu_read_unlock()
+>>>> +
+>>>> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+>>>> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+>>>> +
+>>>> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+>>>> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+>>>> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+>>>> +
+>>>> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+>>>> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+>>>> +	synchronize_rcu()的开销必须非常小。
+>>>> +
+>>>> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+>>>> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+>>>> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+>>>> +	能极其重要的情况下非常有用。
+>>>> +
+>>>> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
+>>>
+>>> 轻易 -> 随意
 >>
->> Linux can then use the ISA bitmap to decide whether to use CFI for
->> kernel code, allow it in KVM guests, report it as available hardware
->> feature, or allow it in user mode.
+>> Pesonally, I think 轻易 is better here because "lightly" in this
+>> circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't
+>> have this meaning. Could you please share some detials of why you think 随意
+>> is proper?
+> 
+> Although I feel like there's no *that* much difference between these
+> two, I think 轻易/轻率 is slightly better, if have to choose.
+> 
+> I read "should not be used lightly" as advice to think carefully before
+> choosing call_rcu(), especially given the point about update-rate
+> limiting in the next sentence.
+> 
+>>>> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+>>>> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+>>>> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+>>>> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+>>>> +
+>>>> +rcu_assign_pointer()
+>>>> +^^^^^^^^^^^^^^^^^^^^
+>>>> +	void rcu_assign_pointer(p, typeof(p) v);
+>>>> +
+>>>> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+>>>> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+>>>> +	呢？）
+>>>> +
+>>>> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+>>>> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+>>>> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+>>>> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+>>>> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+>>>> +	构的加载和存储操作都是排好顺序的。
+>>>> +
+>>>> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+>>>> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+>>>> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+>>>> +	原语被间接使用，比如list_add_rcu()。
+>>>> +
+>>>> +rcu_dereference()
+>>>> +^^^^^^^^^^^^^^^^^
+>>>> +	typeof(p) rcu_dereference(p);
+>>>> +
+>>>> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+>>>> +
+>>>> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+>>>> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+>>>> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+>>>> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+>>>> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
+>>>
+>>> Instead of translating it, I would prefer keeping the English word
+>>> "volatile" here, mainly because it's a C key word and the concept is
+>>> better expressed in the formal of the key word instead of a translation.
+>>> Make sense?
 >>
->> nousercfi seems like it should only restrict use of CFI in user mode.
+>> Ok, I will keep the English word.
+> 
+> Agreed.
+> 
+>>>> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+>>>> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+>>>> +
+>>>> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+>>>> +	地变量，然后解引用这个本地变量，如下所示::
+>>>> +
+>>>> +		p = rcu_dereference(head.next);
+>>>> +		return p->data;
+>>>> +
+>>>> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+>>>> +
+>>>> +		return rcu_dereference(head.next)->data;
+>>>> +
+>>>> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+>>>> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+>>>> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+>>>> +	开销。
+>>>> +
+>>>> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+>>>> +	例如，下面的用法是不合法的::
+>>>> +
+>>>> +		rcu_read_lock();
+>>>> +		p = rcu_dereference(head.next);
+>>>> +		rcu_read_unlock();
+>>>> +		x = p->address; /* BUG!!! */
+>>>> +		rcu_read_lock();
+>>>> +		y = p->data;	/* BUG!!! */
+>>>> +		rcu_read_unlock();
+>>>> +
+>>>> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+>>>> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+>>>> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+>>>> +
+>>>> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+>>>> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+>>>> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+>>>> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+>>>> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+>>>> +
+>>>> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+>>>> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+>>>> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+>>>> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+>>>> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+>>>> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+>>>> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+>>>> +	注释以获取更多的细节和使用样例。
+>>>> +
+>>>> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+>>>> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+>>>> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+>>>> +	界区之外调用，并且没有mylock的保护下发出警告。
+>>>> +
+>>>> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+>>>> +::
+>>>> +
+>>>> +
+>>>> +	    rcu_assign_pointer()
+>>>> +	                            +--------+
+>>>> +	    +---------------------->| reader |---------+
+>>>> +	    |                       +--------+         |
+>>>> +	    |                           |              |
+>>>> +	    |                           |              | Protect:
+>>>> +	    |                           |              | rcu_read_lock()
+>>>> +	    |                           |              | rcu_read_unlock()
+>>>> +	    |        rcu_dereference()  |              |
+>>>> +	    +---------+                 |              |
+>>>> +	    | updater |<----------------+              |
+>>>> +	    +---------+                                V
+>>>> +	    |                                    +-----------+
+>>>> +	    +----------------------------------->| reclaimer |
+>>>> +	                                         +-----------+
+>>>> +	      Defer:
+>>>> +	      synchronize_rcu() & call_rcu()
+>>>> +
+>>>> +
+>>>> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+>>>> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+>>>> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+>>>> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+>>>> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+>>>> +针存储和加载传递空间变化。
+>>>> +
+>>>> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+>>>> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+>>>> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+>>>> +
+>>>> +a.	rcu_read_lock() / rcu_read_unlock()
+>>>> +	rcu_dereference()
+>>>> +
+>>>> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+>>>> +	local_bh_disable() / local_bh_enable()
+>>>> +	rcu_dereference_bh()
+>>>> +
+>>>> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+>>>> +	preempt_disable() / preempt_enable()
+>>>> +	local_irq_save() / local_irq_restore()
+>>>> +	硬中断入口 / 硬中断出口
+>>>> +	NMI入口 / NMI出口
+>>>> +	rcu_dereference_sched()
+>>>> +
+>>>> +这三种模式使用场景如下：
+>>>> +
+>>>> +a.	RCU应用于通常的数据结构。
+>>>> +
+>>>> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+>>>> +
+>>>> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+>>>> +
+>>>> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+>>>> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
+>>>
+>>> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+>>> their English form.
 >>
->> Thanks.
->
-> In v2 I plan to add a separate flag for the result of the FWFT call in
-> head.S (such as 'riscv_fwft_shstk_failed', the name is open), checked in
-> riscv_cfiss_validate(), and to keep riscv_nousercfi for user mode
-> only. It also fixes the secondary hart overwrite bug above.
->
-> With that, the ISA bitmap validation does not read riscv_nousercfi
-> any more, so KVM does not depend on riscv_nousercfi in any way.
->
-> Radim, Anup, Paul, Deepak, what do you think?
+>> I will keep the Enlgish form. To be honest, I was not sure which form was
+>> better.
+> 
+> Agreed.
+> 
+> By the way, please remove the following part below while at it, see
+> commit 644fa4ac4115 ("docs/zh_CN: remove Translator field in header
+> template") as per guidance from Jon Corbet.
 
-Sounds good to me.
+Thank you for sharing this. But I can't find the commit number from 
+upstream, am I missing somthing?
 
-Thanks.
+> 
+> | +:翻译:
+> | +
+> | + 宋雄微 Xiongwei Song <xiongwei.song@linux.dev>
+> | +
+> | +:校译:
+> 
+> And it seems that Sashiko has a few comments. Although I only took a
+> quick look, it doesn't seem to be any major issue. So maybe we could
+> just ignore..
+> 
+> https://sashiko.dev/#/patchset/20261126132802.6627-1-xiongwei.song%40linux.dev
+
+Yes, looks not so important comments in it. I will ignore.
+
+Regards,
+Xiongwei
+
+
