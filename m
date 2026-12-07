@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629914;
-	b=xSRsF1Q7aXQAKMYAK3L56b19h7Gz2PUKGOoXHY6SIBiilpBTtm1D/+zkH66cEcUGNioD
-	 WEMasr+yfR2Jxn/ehu/mZ9+2SxC7ldDjg38a24BNxiSMSXrwijXYD/cEvaByH1SJuIBAm
-	 Twrz9h6uAsw3A6pdnb/hzIeiGz5tuAMGmOduMCQ5Rxw2Uq+B2MrxK8MwiUGpDnf6u3ZQu
-	 a+7uPe/F2gEd5PTShtDDPO6Mk50PQLvECMv1jwbl4JKzjG5Ut+NdtjPwRxin4pMwrfPB8
-	 ct9Vgmi0MJBzPw6s6D7C9ivqe+aNK7IDuHI+H6uFMGt+WCIaV9aAopnH2y6BskDhxXw==
+	t=1796630463;
+	b=de4d6K4qr6Kt/LRSuiH4caNLUwCQOprxPxQlN9JP2VfFM9s++v6+4tSOiNr7RN2Sld1v
+	 9ydnkJ05hoNKy5WtJXlS3U1Vls5bbNQyddWNc/sUcGYXdUNZL7b1Up0yoGCwlYNduOuJu
+	 C8qXNgEwrMY66wRqvR1sV9b2U7g8hIixBTcsIlLKjFZ6ecuywcJJBuY4/BFo2wC0JTtbe
+	 538wTKXBUw0zc4t8dr59CfXUt40T08JrGJE/kxSpYKUR3ChsT14O8vRkcTg+kUv7oDTFM
+	 LBrugzBjTZxf3PqoLJML9ezWxeADv8hj+Z0YVB/QxbnzaQKr0SkRdhmVbQHU/YLvBRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629914;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=PFoKs7KYqlpyVUxyVM23PmbTZtBy9usQUy5wvDNFhss=;
-	b=lyr0L0nz0PeJQNFG6Dlw+ibPPBpfpo5lFaYJxDsGYXZuizqV7lNroE+N5K6Bm036/X4T
-	 l3kmbpeVzqS22mOkrhHrwGe6KuwPE0YN94iVbL27YK2tvkpORt4v712njEsJL2VGAgFDj
-	 kbBBb37IzwfehY7PgDc3aQTRvnmacDEOSyVhmfq5pVKy1J7cqgWra4Gys/e3Mjwy8Xvb0
-	 CkHH0EoKmfF+NtAcjrKKl5urWMrjaPkeZTv2cKzATsgrpQjiY2kZ8MNVTjAvKom6S0GaF
-	 FH+UO5POmAGM1nfSpfk8vXTgK6Dijc5KnMMnUpq67Nf+FZfLXNIgwmN8MURMuIGPReg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630463;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	b=PVvPeVrzbEHJa8IYRnbvUm+N4IvRbKadReYCwTrPAWcVg+kp3Ef95+EB7d84HIEogPTp
+	 g7YfG+uTjkoLSGwyMtTfX0cp5CIDhK76kqin0A267Fq8ek5JdHPu3amRLXa/kylFBD33P
+	 rd0SFp7x+vxtrIO3ePL99WX2luduiXJL2Sr5qVDl8JkPJ5jzaDUQOEqY8sVpRLNzZf0g4
+	 ZaMJFAJdKhblzXhP5aks5h8hc9xVZWcNvt31YLHuPt7WV8Gup//I7iI8n9c8U/RxoKb7W
+	 LpO+ZIrOtAREnX8CJBQOUgzyEgBDnrkNuZnVYpvUxOwecRAZkj2/le+f7BlqHaAbODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=feEraxza;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C18D606A332
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 07:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C18D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F52606A31F;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=feEraxza
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796629914;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PFoKs7KYqlpyVUxyVM23PmbTZtBy9usQUy5wvDNFhss=;
-	b=feEraxzawrmsa7h6lIt+TXoU1R43192XSE1SG80TikmOLCRtY6DoCbmvKq4Ar4yDtW2TVA
-	OrVOUZjGdGxYyqcFeb0l600saZX4HDOY7AcuxNYsxSZnNCZeKABlaP5Ep9Ir6uRuTlc0vr
-	Zg/Y628EUJd57mzpCL+4FQqulB2nnXE=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-41-hA0SD04JMImWMUsmcFPGEQ-1; Mon,
- 7 Dec 2026 07:51:48 +0000
-X-MC-Unique: hA0SD04JMImWMUsmcFPGEQ-1
-X-Mimecast-MFC-AGG-ID: hA0SD04JMImWMUsmcFPGEQ_1796629906
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 07C771945CAD;
-	Mon,  7 Dec 2026 07:51:46 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9305818011F5;
-	Mon,  7 Dec 2026 07:51:40 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	netdev@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	shuah@kernel.org,
-	rdunlap@infradead.org,
-	jani.nikula@intel.com,
-	vadim.fedorenko@linux.dev,
-	arkadiusz.kubalewski@intel.com,
-	jiri@resnulli.us,
-	ivecera@redhat.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v6 14/14] selftests: dpll: add reference leak tests
-Date: Mon,  7 Dec 2026 08:51:05 +0100
-Message-ID: <20261207075109.961071-6-poros@redhat.com>
-In-Reply-To: <179631217187.3146.6072670993050508350@kernel.org>
-References: <20261202153223.2725780-15-poros@redhat.com> <179631217187.3146.6072670993050508350@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9861A1F0093B;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630462;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ok+luNUEomW8lOuco+y1sISrNXOhO89JKjSQX4kkKj0bQ9w1rhRQaTiiaHavw50uw
+	 /GlEVKvDgYl+EgRLkEo2LJRUJI4rJQix+RXV5Y8fnNxiUGj6elmjY48Lh/4hlPlRJp
+	 hBdFgs1v3Y+xm/+wB571LabkfH+fm5OOkflWYC3gP5S211c1Mqkw3O/CBR3QzdCvOA
+	 IpyDrJBd9X9wpvYWj74lzh5gLMXVSnTnEdvYGGnhuhO3q6Gnp/C9AN40KRKWfEbj1H
+	 dcjxP1HSgoTSyD7ukw3HXJTiW/Qm2Cuv2yaAPWGzHVGjx7szWaN3WNCaAEEcbYCayI
+	 NFM50S2hjwvLw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xaTec-00000007AqC-09U0;
+	Mon, 07 Dec 2026 09:00:58 +0100
+Date: Mon, 7 Dec 2026 09:00:58 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,23 +106,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 
-Thank you for the review. The probe device is covered by the change to
-dpllsim_delete_device() that the review of patch 2 led to. The name
-leaves the record once the device is gone, and the device
-test_basic_reftrack() removes through destroy_device() goes the same
-way.
+On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> A successful CDC-ACM control probe can claim its data interface before
+> registration. If data registration fails, cleanup can race with module
+> unload when no tty is open:
+> 
+> Thread A (cleanup)                            Thread B (unload)
+> 
+> usb_driver_release_refused_claim(data)
 
-On the result of the stress script you are right. On a kernel without
-the tracker the probe test and the final check skipped, lib.sh ranks a
-skip above a pass, and the script ended as skipped with all five stress
-tests passed. In v7 a full run of the stress script marks the leak
-check as something that comes on top of its own tests, and the skips for
-a missing tracker are still logged but stay out of its exit status. A
-run that TESTS restricts keeps them, it may hold nothing but the probe
-test and the leak check. Whatever else the two tests report counts as
-before, and dpll_reftrack.sh, whose subject the tracker is, still ends
-as skipped there.
+This function is not added until later in this series so this
+commit message does not make much sense as it stands.
 
+>  usb_unbind_interface(data)
+>   acm_disconnect(data)
+>    usb_driver_release_interface(control)
+>     device_release_driver(control)
+>      device_release_driver_internal()
+>       __device_release_driver()
+>        klist_remove() [last bound interface]
+>                                               delete_module()
+>                                                acm_exit()
+>                                                 usb_deregister()
+>                                                  driver_unregister()
+>                                                   bus_remove_driver()
+>                                                    driver_detach()
+>                                                     [empty list]
+>                                                free_module()
+>    [resumes in freed acm_disconnect()]
+>    tty_port_put()
+> 
+> The empty list lets unload skip the USB device lock and free the module
+> before the callback returns. Hold a module reference through registration
+> or cleanup, preparing for the cleanup added next.
+> 
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+
+Johan
