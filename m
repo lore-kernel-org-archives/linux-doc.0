@@ -1,69 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627135;
-	b=xUS94tXzUHdy9jY63ODeQjbPvZGemSiVQKgw2fFx2W8OwUcV2UgxD8UloKtqbrtMpOCa
-	 W0QVLW5kCaasmfRVbNQZvIQvCqyPTuEpIllqmJiwyrEtyY1RVwYZSfQ9Bw6B53VVl6aTw
-	 G46lroGzdcNxLOD9o6edKz1EsuPXvrKegTGXGbYITB2OYkiP5bsC6EdmdgQgGmkFXrA9v
-	 cYtPGf4EfZ5IdbVKs5dcVrjQym1i6FUiago6wVpCVT+DQu9mHZV3XlyzHFO43w9+xSSWZ
-	 bBjEZwUWfJnpNGMUcAWtGPDCrT1xG9t9royCY3EaNKajB6tBmvdapLoxZppHCrnbwRw==
+	t=1796627831;
+	b=zK1F5g4egFLWGJLAe/1T1WOpC4hrnO6hN4JzAs8banLFvvM23nZ52xavpFvBdnUxpZeI
+	 UNZbX2sI7y2NAf2yGZNTddSt/6ZPsRMqVb9UCUjl3H9aTxzJSkZAgCtEeeUMTdp1zNhHZ
+	 6k2a8sd6gJbUJHPHyQ7vpgv6e0mLS4VFTuIxjKdziLM4W+g4RPKF5RRmN/Zegg4ajX2Pd
+	 6u51dnnpWmAWa4+kUxrUlqQh5QQf5sStJ4izXtZrODRJmhfyGQQa7W4qKFDIv9p0V14QE
+	 LavCYv/6natC0bmzxpIZ+Ul1DSxuS/Z/tUPVpUVmhJur3WCs5kf3B2R4269/wd/JPMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627135;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=wIJUe+/20iAOjMAuT/eG/xOmT3kgTVwTDUNJywoaC2Q=;
-	b=1m0Ctpf+tenI+KMWraMQww4t8NcsU+ylIvo/dffpzZBWLc1kYWFN61owbcVC27ncsiYF
-	 OubOTDgyhyd+kBmG8pcCbtbYGA0SK7b57kiy7W8WKT2tU/ko3ZJDiKS3sWQ4yDOTU0lGm
-	 hiLDLmWQIJ+cSnGdNflhmlJKjvdBlKmbOwHUqaPixOhniOkX8sExziN04Y8hXrY7SuRB7
-	 4aLbn28xNUjGrakkyzCN1CCp+AdjbdpqMw/21LKce4saFpHnJt/e7k4EcuZoZx3bFtq8f
-	 hA+KQMkMFeoq8aeotm8ca+PpJDx2qNsoAFK6AN5FJQucGn77r0iZLuBVW3cyUZLfmrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627831;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=m3vOVFRMzS5QSYyfM+UaAUtkhY8dltU34liaLOf5yPA=;
+	b=H1p186s3WxpPEZwNO/Nx2wpvFwmLpQlUgPMDUUVHKO6bikbzL/fWHwHwc16ewRvUuVER
+	 uhu3apnVaEdl+iHpForRbU5DbXZeJanHZlxUBvkAAKdijVZ9/CERC0vG17rofxMvcj+xk
+	 1WA/M4N4c8ACbai56I24jp2GWcewwuOB2jNTs2+Gx4xXyFmjoWc6ADXZ995u3oOm6rUnV
+	 bDpP2R9OrY7TCiusr0YLzPNjt+q8d5UNxLXy8k1BbWtLw0imrUNCoyXHB6D5ujVQgSuKp
+	 5VndNdZ89Ph/+98VqzwHrFKi8pvt2/wNupCSVp+loowZrjB3PUq8vfZ/hniwuMJccDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=eaRHBZOd;
-	arc=none smtp.remote-ip=91.218.175.61
-Received: from mta0.migadu.com (out-61.mta0.migadu.com [91.218.175.61])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjajEG5+;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F9E606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 07:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F9E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7EA606A322
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 07:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB7EA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=eaRHBZOd
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AVrF07hMi7xCq6y9erwdGBhxJ+hhk/S0stQsz7fue7Y=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796627132; v=1; x=1797231932;
- b=eaRHBZOd9VCQsvLfUtUzNxaOtSblvE+q8IN7l1JqQKHR67V5UUeqEfbZYuDpkkTscVoSKtBu
- WHpqvHeBX2SooQ+87SGSBrB8Zh8zoC+HEn4wBQkMWCMYWOjECpuTQgHV8HY7awHI150MQx7thmV
- 1APY0As1mm9S01nGqgZgMQokEraS4yVsj+NdvO63/g1T/hc/XgC9jI38JhKAW+OJ7k7U1bV+n43
- P+vMgPIpDHtxGTXQY9qRpBrZJpvjw+P+Wi9HT340euLmK2O3Z3xmj1+qEJs5cFAHepgJJr7hagb
- RTez7jezh3YiiF3betDGMNVi7lwosUohC4wiJE6hTVQEQ==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 22d7992c8158b8be;
-	Mon, 07 Dec 2026 07:05:29 +0000
-X-Mizu-Trace-ID: 22d7992c8158b8be
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 15:05:18 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Bruce Song <xiongwei.song@linux.dev>
-Cc: Boqun Feng <boqun@kernel.org>, alexs@kernel.org, si.yanteng@linux.dev,
-	dzm91@hust.edu.cn, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, paulmck@kernel.org,
-	linux-doc@vger.kernel.org, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
- translation
-Message-ID: <axZaronCRlHyYms3@wyuan.org>
-References: <20261126132802.6627-1-xiongwei.song@linux.dev>
- <20261126132802.6627-3-xiongwei.song@linux.dev>
- <axL7XucP1RB7eOAR@tardis.local>
- <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjajEG5+
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b2d14968c9so25880757b3.0
+        for <linux-doc@vger.kernel.org>; Sun, 06 Dec 2026 23:17:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796627830; x=1797232630; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m3vOVFRMzS5QSYyfM+UaAUtkhY8dltU34liaLOf5yPA=;
+        b=TjajEG5+KwsKRrAdobnhQZHZIL4oSVnE9lYHPybuBfB2o4PhKVLn3llCLVLoviwceX
+         A/F3osQHtq74v/++dPY4gEtRFRP3/VxmzhIkcwCiu0wWN1CNxHrQuPpfyn8w5+3KKCAk
+         /BIeIldZD8rOJzdrchbpeyx7jj1Bwryv40VflTpZmhlra3tQqIXfMi5upusUsgF9S4bH
+         GObyCXdcT70DkJ31tz6J8YL1D+vwt6HoGZVOZle60DLZnQUFu+SP2EMZNMsSiRb4dwfZ
+         m4QZcN+D/2YhAlXBXU4KJVxYW8OjB/JGuIIjf+YbwtNHXjroptDfYPjew48aNXrImnrC
+         4M1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796627830; x=1797232630;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m3vOVFRMzS5QSYyfM+UaAUtkhY8dltU34liaLOf5yPA=;
+        b=HmCnjxjHQrnb+rK3D8zS5NDIn5W51TIPYYxieNpSD/XVBn58LJS0Qxh4vs0dBhsE8M
+         omSZyp3Uww8pLhHcqnO/hzwU8nW7CUdDXKNPxjbfdvUIY96nZsL9DpZU+0V3RcZPKs5v
+         m4+BRJMUW6ZRdDBUf5VfAF3xeod4qRpAS/etKl7UQ2UWNsZr/a/SmD7UBhOGY++QXunb
+         EUEKeJBeG6a8odPuZaFiZ4suoIGNlF3sf8GxcHw8H9mDAqaUpeSuTeK1tcApLpg4vZJx
+         Lt9XAOlraarZ0aP9ws693/o1X8L1lQhXYRRGD2EG+xGNmup+LoMiPBn95xHaUfossvGQ
+         H1ZQ==
+X-Gm-Message-State: AB4q+uELf3g9CmiBQtkOOujmrvCqULJL+glrGB/VH0RpXsKPDf1cbg3q
+	4gRZf5FizunEkUz6uP7OVqaXKFMneb3UnnxYuOh6tIKws2BUdJ/CYgX3
+X-Gm-Gg: AZFdTZfWeVbWHLOjwlhM9u7UAa+llGKMsPZ7/0Xc0/3/UefidnLZo85eNP0wMdGigGM
+	Mfj0Sfxumb9DLmwcxKK5kbjEY1KzrY2pn9rq1bd/Ybp0AvWrqKx7zvQha3lAfSCRASe8eLoR3Qu
+	ICM7u48SssRiQAYUzV+ODACUrYk9FwFvCOdtN/+YhUOtw+ec6u75yJ9o+6U57DB+i0mceHZ4YCz
+	cl4nxX6psa0CZpha58r8rF1cCwTwMpuPnfR286N3z+otBb4pBPLazxJ0ucjKnQHSDZ5yQ69eKli
+	BaM58UqSfpXXFPFxqzCW7xf8MLWhGhzYAwrqb2UubXgiFdeKHpQC7rtyo5SjlyTWAam6A8W+IYB
+	m4H1kl6JybvpFVoWFghabJ9O8Jifu95IjPTtYMRvuCpu85peomWxSc1wqdhCRK5VT8q131xd0Fy
+	bhT4YL7tJ2+dclCia1QlDpmq8rEeQsgvM7K+id589yVNFTN0sxFhyZHvnfdibq9tFUwMhTAnw0l
+	z5dErIIcfLfJtNTG08gD4k76/8giLvT74USq5Ya4UTcym5cSmQ97ecxHCen/VS1ABM0pjf3Ge7h
+	32wKRzegujWk7gO/nTwcH8cg4s8o17omYwpQpd3o7McIUGVa5YF6VnXzV1QKDOLvmf3xoH2rUsf
+	5bJGa921pMX0b42VcsyjdAeT4oLDq5CW2E4ffdpWKrrtJYMcXhICExNtl7YmP9L8cAPrnnkdbIb
+	6VUvwH2HwqNmEax8YgK37qOvyx4/PReoDrZH0m4Bq2ApFmWOD0YMkgzcjk0CpfQCBXmv22qs4cW
+	WTynJcWTDRIc716
+X-Received: by 2002:a05:690c:4006:b0:8b7:1da7:ad1f with SMTP id 00721157ae682-8b71da7ae27mr554727b3.13.1796627829477;
+        Sun, 06 Dec 2026 23:17:09 -0800 (PST)
+Received: from [192.168.0.23] ([141.223.145.26])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f6990b16sm26174817b3.35.2026.12.06.23.16.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 23:17:08 -0800 (PST)
+Message-ID: <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+Date: Mon, 7 Dec 2026 16:16:50 +0900
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,259 +93,442 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+To: Michal Wilczynski <m.wilczynski@samsung.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Sungguk <sungguk.na@samsung.com>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, linux-s390@vger.kernel.org,
+ Herbert Xu <herbert@gondor.apana.org.au>, Jonathan Corbet <corbet@lwn.net>,
+ David Laight <david.laight.linux@gmail.com>,
+ Eric Biggers <ebiggers@kernel.org>, Yann Collet <yann.collet.73@gmail.com>,
+ Gao Xiang <xiang@kernel.org>, "S. Biplab Raut" <Biplab.Raut@amd.com>,
+ linux-block@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, Nick Terrell <terrelln@meta.com>,
+ linux-parisc@vger.kernel.org, linux-mips@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+ linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+Content-Language: en-US
+From: Juhyung Park <qkrwngud825@gmail.com>
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 01:29:43PM +0800, Bruce Song wrote:
+FYI,
+
+1. The 'current' macro rename is merged upstream: 
+https://github.com/lz4/lz4/pull/2112
+
+2. Latest LZ4 tag causes EROFS decompression corruption.
+I've been personally running latest LZ4 and encountered this recently 
+while working on Android.
+
+This was fixed upstream via https://github.com/lz4/lz4/pull/2102
+but not released as a tag yet.
+
+Once other merge concerns are resolved, might wanna ask Yann to drop a 
+stable release. I'm sure he'll cooperate if it's for kernel merge.
+
+Thanks,
+
+On 12/3/26 2:32 AM, Michal Wilczynski wrote:
+> The in-kernel LZ4 is a fork. The decompressor was last synced with
+> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+> hand. Upstream has made over 600 commits against lib/ since, and the gap
+> is maintained one cherry-pick at a time.
 > 
+> That has left real bugs in place: for example, the forked
+> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+> input reads past its end and before the output buffer.
 > 
-> On 12/5/2026 1:41 AM, Boqun Feng wrote:
-> > On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
-> > > From: Xiongwei Song <xiongwei.song@linux.dev>
-> > > 
-> > > Translate .../RCU/whatisRCU.rst into Chinese.
-> > > 
-> > > Update the translation through commit b3eb16109ae1
-> > > ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
-> > > 
-> > > Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
-> > 
-> > Thanks for the patch! A few comments below
-> > 
-> > [...]
-> > 
-> > > +synchronize_rcu()
-> > > +^^^^^^^^^^^^^^^^^
-> > > +	void synchronize_rcu(void);
-> > > +
-> > > +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
-> > > +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
-> > > +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
-> > > +	区执行完成。例如，考虑下面事件序列::
-> > > +
-> > > +	         CPU 0                  CPU 1                 CPU 2
-> > > +	     ----------------- ------------------------- ---------------
-> > > +	 1.  rcu_read_lock()
-> > > +	 2.                    enters synchronize_rcu()
-> > > +	 3.                                               rcu_read_lock()
-> > > +	 4.  rcu_read_unlock()
-> > > +	 5.                     exits synchronize_rcu()
-> > > +	 6.                                              rcu_read_unlock()
-> > > +
-> > > +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
-> > > +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
-> > > +
-> > > +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
-> > > +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
-> > > +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
-> > > +
-> > > +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
-> > > +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
-> > > +	synchronize_rcu()的开销必须非常小。
-> > > +
-> > > +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
-> > > +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
-> > > +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
-> > > +	能极其重要的情况下非常有用。
-> > > +
-> > > +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
-> > 
-> > 轻易 -> 随意
+> This series vendors the upstream sources unmodified and adapts them at
+> build time, so a re-sync becomes a directory copy:
 > 
-> Pesonally, I think 轻易 is better here because "lightly" in this
-> circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't
-> have this meaning. Could you please share some detials of why you think 随意
-> is proper?
-
-Although I feel like there's no *that* much difference between these
-two, I think 轻易/轻率 is slightly better, if have to choose.
-
-I read "should not be used lightly" as advice to think carefully before
-choosing call_rcu(), especially given the point about update-rate
-limiting in the next sentence.
-
-> > > +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
-> > > +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
-> > > +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
-> > > +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
-> > > +
-> > > +rcu_assign_pointer()
-> > > +^^^^^^^^^^^^^^^^^^^^
-> > > +	void rcu_assign_pointer(p, typeof(p) v);
-> > > +
-> > > +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
-> > > +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
-> > > +	呢？）
-> > > +
-> > > +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
-> > > +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
-> > > +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
-> > > +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
-> > > +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
-> > > +	构的加载和存储操作都是排好顺序的。
-> > > +
-> > > +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
-> > > +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
-> > > +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
-> > > +	原语被间接使用，比如list_add_rcu()。
-> > > +
-> > > +rcu_dereference()
-> > > +^^^^^^^^^^^^^^^^^
-> > > +	typeof(p) rcu_dereference(p);
-> > > +
-> > > +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
-> > > +
-> > > +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
-> > > +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
-> > > +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
-> > > +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
-> > > +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
-> > 
-> > Instead of translating it, I would prefer keeping the English word
-> > "volatile" here, mainly because it's a C key word and the concept is
-> > better expressed in the formal of the key word instead of a translation.
-> > Make sense?
+>    upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+>    upstream/lz4hc.c, upstream/lz4hc.h
+>    lz4_deps.h                        the build environment
+>    lz4_kernel_api.h                  hands the LZ4 names back
+>    freestanding/                     ISO C headers -nostdinc drops
+>    lz4_compress.c                    the kernel's entry points
+>    lz4_decompress.c
+>    lz4hc_compress.c
 > 
-> Ok, I will keep the English word.
-
-Agreed.
-
-> > > +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
-> > > +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
-> > > +
-> > > +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
-> > > +	地变量，然后解引用这个本地变量，如下所示::
-> > > +
-> > > +		p = rcu_dereference(head.next);
-> > > +		return p->data;
-> > > +
-> > > +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
-> > > +
-> > > +		return rcu_dereference(head.next)->data;
-> > > +
-> > > +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
-> > > +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
-> > > +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
-> > > +	开销。
-> > > +
-> > > +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
-> > > +	例如，下面的用法是不合法的::
-> > > +
-> > > +		rcu_read_lock();
-> > > +		p = rcu_dereference(head.next);
-> > > +		rcu_read_unlock();
-> > > +		x = p->address; /* BUG!!! */
-> > > +		rcu_read_lock();
-> > > +		y = p->data;	/* BUG!!! */
-> > > +		rcu_read_unlock();
-> > > +
-> > > +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
-> > > +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
-> > > +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
-> > > +
-> > > +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
-> > > +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
-> > > +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
-> > > +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
-> > > +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
-> > > +
-> > > +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
-> > > +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
-> > > +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
-> > > +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
-> > > +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
-> > > +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
-> > > +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
-> > > +	注释以获取更多的细节和使用样例。
-> > > +
-> > > +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
-> > > +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
-> > > +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
-> > > +	界区之外调用，并且没有mylock的保护下发出警告。
-> > > +
-> > > +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
-> > > +::
-> > > +
-> > > +
-> > > +	    rcu_assign_pointer()
-> > > +	                            +--------+
-> > > +	    +---------------------->| reader |---------+
-> > > +	    |                       +--------+         |
-> > > +	    |                           |              |
-> > > +	    |                           |              | Protect:
-> > > +	    |                           |              | rcu_read_lock()
-> > > +	    |                           |              | rcu_read_unlock()
-> > > +	    |        rcu_dereference()  |              |
-> > > +	    +---------+                 |              |
-> > > +	    | updater |<----------------+              |
-> > > +	    +---------+                                V
-> > > +	    |                                    +-----------+
-> > > +	    +----------------------------------->| reclaimer |
-> > > +	                                         +-----------+
-> > > +	      Defer:
-> > > +	      synchronize_rcu() & call_rcu()
-> > > +
-> > > +
-> > > +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
-> > > +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
-> > > +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
-> > > +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
-> > > +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
-> > > +针存储和加载传递空间变化。
-> > > +
-> > > +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
-> > > +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
-> > > +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
-> > > +
-> > > +a.	rcu_read_lock() / rcu_read_unlock()
-> > > +	rcu_dereference()
-> > > +
-> > > +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
-> > > +	local_bh_disable() / local_bh_enable()
-> > > +	rcu_dereference_bh()
-> > > +
-> > > +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
-> > > +	preempt_disable() / preempt_enable()
-> > > +	local_irq_save() / local_irq_restore()
-> > > +	硬中断入口 / 硬中断出口
-> > > +	NMI入口 / NMI出口
-> > > +	rcu_dereference_sched()
-> > > +
-> > > +这三种模式使用场景如下：
-> > > +
-> > > +a.	RCU应用于通常的数据结构。
-> > > +
-> > > +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
-> > > +
-> > > +c.	RCU应用于调度器和中断/NMI-处理程序任务。
-> > > +
-> > > +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
-> > > +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
-> > 
-> > Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
-> > their English form.
+> Patches 1-5 prepare the fork: the pre-boot decompressor moves off
+> LZ4_decompress_fast(), which then goes, and zram and f2fs size their
+> streams by the library's constants and the new lz4hc_mem_compress()
+> rather than sizeof(). Patches 6-12 import the sources and switch the
+> compressor, HC compressor and decompressor over one at a time; patch 11
+> also widens the in-place margin erofs relies on. Patch 13 has zram
+> compress lz4hc levels above 9 as level 9, patch 14 (S. Biplab Raut)
+> adds KUnit tests, and patch 15 gives lib/lz4 its first MAINTAINERS
+> entry.
 > 
-> I will keep the Enlgish form. To be honest, I was not sure which form was
-> better.
+> Patches 16 and 17 take two lz4hc changes I have filed upstream as lz4
+> pull requests #2216 and #2217, not merged yet, and patch 18 has
+> lib/lz4 use the second to leave out lz4hc pattern analysis. With them,
+> lz4hc in zram is faster than today at levels 6 and 9 on program
+> memory; level 3 stays 0.5-2% slower. They come last so they can be
+> taken or left on their own: patches 1-15 do not depend on them, and
+> they go away at the next re-sync to a release that has them.
+> 
+> This is meant to go through Andrew's tree and is based on linux-next,
+> which carries the zram rework the lz4 backends saw this cycle; patch 8
+> needs acks from the boot maintainers, and patch 5 from f2fs.
+> 
+> The exported API changes in four ways.
+> 
+> The three stream types become incomplete. <linux/lz4.h> spelled out
+> their layout for the fork's benefit, upstream headers define the same
+> types and lib/decompress_unlz4.c ends up with both in one translation
+> unit. Callers allocate LZ4_MEM_COMPRESS, lz4hc_mem_compress(level) or
+> LZ4_MEM_DECOMPRESS bytes instead of sizeof(), as every caller but zram
+> already did. Each conversion patch makes its own type incomplete so no
+> step leaves the tree broken.
+> 
+> Sixteen macros go with them: the hash geometry (LZ4_HASHLOG,
+> LZ4_HASHTABLESIZE, LZ4_HASH_SIZE_U32, LZ4HC_DICTIONARY_LOGSIZE,
+> LZ4HC_MAXD, LZ4HC_MAXD_MASK, LZ4HC_HASH_LOG, LZ4HC_HASHTABLESIZE,
+> LZ4HC_HASH_MASK) and the sizes derived from it (LZ4_MEMORY_USAGE,
+> LZ4_STREAMSIZE{,_U64}, LZ4_STREAMHCSIZE{,_SIZET},
+> LZ4_STREAMDECODESIZE{,_U64}). They existed to lay out structures the
+> fork defined here; none has an in-tree user outside lib/lz4.
+> LZ4_compressBound() goes too: a static inline whose only caller was
+> lib/decompress_unlz4.c, now using the LZ4_COMPRESSBOUND() macro.
+> 
+> LZ4_MEM_DECOMPRESS, LZ4HC_MEM_COMPRESS_OPT, LZ4HC_OPT_MIN_CLEVEL and
+> lz4hc_mem_compress() are new.
+> 
+> LZ4_decompress_fast(), LZ4_decompress_fast_continue() and
+> LZ4_decompress_fast_usingDict() go. Upstream has deprecated them since
+> v1.9, and their last in-tree user, the pre-boot decompressor, now uses
+> LZ4_decompress_safe().
+> 
+> Three behaviour changes come from upstream. I have kept them rather
+> than patch the vendored sources, which is the divergence this series
+> removes.
+> 
+>   - LZ4HC levels 10 to 12 select upstream's optimal parser, and levels
+>     above 12 compress as 12. The fork had no optimal parser - level only
+>     scaled search depth - and its levels 10-16 compressed within 0.2% of
+>     its level 9, 0.05% on 4K pages. The parser's ~64K workspace follows
+>     the state (LZ4_STREAMHC_EXTSIZE), so callers allocate
+>     lz4hc_mem_compress(level) bytes: 64K more than LZ4HC_MEM_COMPRESS
+>     from level 10 up, nothing more below. A caller that still allocates
+>     LZ4HC_MEM_COMPRESS and asks for level 10 or more now writes past its
+>     state; the in-tree ones allocate by lz4hc_mem_compress() or, like
+>     crypto's lz4hc, compress at level 9, and patch 14's tests catch it
+>     under KASAN. The parser suits data compressed once and read many
+>     times. Level 12 against the fork's level 16, in independent blocks,
+>     library level with the kernel's code generation flags:
+> 
+>                         binary            kernel source
+>         block      size     speed      size     speed
+>            4K    -0.07%     -80%     -0.29%     -54%
+>           16K    -0.10%     -80%     -0.45%     -44%
+>           64K    -0.14%     -79%     -0.63%     -33%
+>          256K    -0.18%     -78%     -0.73%     -21%
+> 
+>     Level 10 is seldom worth it: on the binary from 64K up it is 1%
+>     larger than level 9, in upstream's own lz4 tool too. f2fs, which
+>     compresses clusters of 16K and more, gets these levels as upstream
+>     has them. zram compresses single pages, so patch 13 has it compress
+>     levels above 9 as level 9 and log it, recompression included, so
+>     existing zram settings do not drop to a quarter or half of their
+>     speed.
+> 
+>   - LZ4_decompress_safe_partial() with a zero-length target returns 0
+>     rather than -1, matching upstream since 725cb0aafdf7. No in-tree
+>     caller depends on it.
+> 
+>   - The compressors require wrkmem aligned to 8 bytes. Upstream checks
+>     this and LZ4_initStream() returns NULL, which upstream's own callers
+>     then dereference or ignore. The entry points check the alignment
+>     themselves, warn once and fail the call. Every in-tree caller uses
+>     kmalloc() or vmalloc() and is already aligned; <linux/lz4.h> now
+>     documents the requirement.
+> 
+> The layout follows lib/zstd, except that LZ4 has no upstream import
+> tool or deps header, so the glue lives outside the vendored files.
+> 
+> The import is the v1.11.1 release tag, unmodified. v1.11.0 contains the
+> three upstream commits v2 backported on top of v1.10.0, and v1.11.1
+> fixes LZ4_resetStreamHC() on uninitialised memory and turns on the fast
+> decode loop on ppc64.
+> 
+> checkpatch reports about 3400 errors against patch 6, and a few against
+> patches 16 and 17: upstream's coding style, and no SPDX tags, in files
+> kept verbatim.
+> 
+> Measured in the kernel: three kernels differing only in lib/lz4, booted
+> one core under KVM, each reading 1.3GB of kernel source from an LZ4
+> erofs image with the page cache dropped before every pass, median of
+> 140 passes on an idle machine. The middle column is upstream v1.11.1
+> with LZ4_FAST_DEC_LOOP=0, to separate the version bump from the decode
+> loop upstream added in v1.9.0.
+> 
+>                          erofs read, MB/s
+>    erofs cluster    today   v1.11.1   + fast loop    net
+>               4K     2131      2155          2356   +11%
+>              64K     2602      2627          2869   +10%
+> 
+> The same three decoders at the library level, each block decoded on
+> its own as zram does a page: x86_64, the kernel's code generation flags
+> (no SSE), median of 21 interleaved runs, on upstream's datagen with a
+> fixed seed (byte-identical anywhere) and on a tar of kernel sources:
+> 
+>                                   decompression, MB/s
+>    corpus           block  ratio    today   v1.11.1  + fast loop   net
+>    datagen -s0 -P60   4K  1.09x     4451      4446         5660   +27%
+>                      16K  1.34x     3835      3825         5022   +31%
+>                      64K  1.90x     4620      4651         5617   +22%
+>                     256K  1.92x     6665      6767         8160   +22%
+>    kernel source tar  4K  2.31x     3616      3527         4136   +14%
+>                      16K  2.60x     3641      3569         4176   +15%
+>                      64K  2.85x     3640      3570         4097   +13%
+>                     256K  2.98x     4022      4078         4741   +18%
+> 
+> Compression is slower in places without patches 16-18. Measured
+> in zram under KVM on the anonymous memory of four programs (setup in
+> the section at the end), write speed and compressed size against
+> today's kernel, with patches 1-15:
+> 
+>                       lz4            lz4hc:3   lz4hc:9   lz4hc:9
+>                   speed    size                          16K dict
+>    Firefox        +0.5%   -1.47%      -6.0%     -1.0%    -32.2%
+>    Chrome         +1.6%   -0.43%      -6.1%     +2.5%    -31.4%
+>    gcc (cc1)      +1.1%   -0.43%      -6.1%     -2.5%    -33.8%
+>    Python         +0.1%   -0.44%      -5.0%     -5.8%    -40.4%
+> 
+> lz4 is within 2% of today and compresses up to 1.5% smaller; on
+> synthetic data it is within 3%. lz4hc is slower at most levels, up to
+> 40% at zram's default level 9 with a dictionary, and compresses up to
+> 0.3% smaller. That is upstream's own behaviour; the section at the end
+> explains it. With all 18 patches, the same test gives:
+> 
+>                       lz4            lz4hc:3   lz4hc:9   lz4hc:9
+>                   speed    size                          16K dict
+>    Firefox        -0.1%   -1.47%      -1.3%    +10.9%    +10.4%
+>    Chrome         +1.1%   -0.43%      -0.7%    +10.8%     +8.2%
+>    gcc (cc1)      +1.8%   -0.43%      -1.1%    +14.4%    +12.5%
+>    Python         +0.2%   -0.44%      -0.5%    +12.1%     +9.0%
+> 
+> lz4hc's size is then within 0.05% of today's. Level 3 stays 0.5-1.3%
+> slower, and on the binary and synthetic inputs of the section at the
+> end levels 3 to 9 stay up to 5% slower. Patches 9 and 10 have
+> library-level numbers.
+> 
+> The cost is size: lib/lz4 grows from 45K to 89K of text on x86_64,
+> the compressors most (lz4 21K to 40K, lz4hc 12K to 36K). That is
+> upstream code the fork never had.
+> 
+> ========================================================================
+> Background: lz4hc on small blocks, and the upstream changes
+> ========================================================================
+> 
+> This explains the lz4hc numbers above and patches 16-18. The table
+> below is an earlier run, with lz4hc.c from earlier revisions of the
+> pull requests; its v1.11.1 rows differ from the tables above by up to
+> 3%, run-to-run spread on another day.
+> 
+> The time goes to LZ4HC_InsertAndGetWiderMatch(), which every lz4hc
+> level runs. Since the fork it has gained a separate maximum match
+> length (upstream 502b02b44630), an external dictionary branch and the
+> level 9+ pattern analysis, and it now keeps more values live than
+> x86_64 has registers; perf shows no extra cache or branch misses. I
+> have filed two pull requests against upstream's dev branch:
+> 
+>   1. https://github.com/lz4/lz4/pull/2216
+>      Check the maximum match length on pointers the search already
+>      holds, and build the hash chain search a second time without the
+>      external dictionary branch, for input without a dictionary. Same
+>      output, no opt-in.
+>   2. https://github.com/lz4/lz4/pull/2217
+>      LZ4HC_PATTERN_ANALYSIS=0 leaves pattern analysis out. The default
+>      builds the same code as today.
+> 
+> zram write speed against today's kernel: one core under KVM, 20 passes
+> in each of 5 boots per kernel, kernels interleaved, median of the
+> per-boot ratios. The data is the anonymous memory of four programs
+> started fresh (Firefox and Chrome headless on local pages, cc1
+> compiling kernel/sched/core.c, Python running scripts/kernel-doc),
+> same-filled pages dropped, 27-32MB each, plus four synthetic inputs.
+> "1" and "1+2" are v1.11.1 with those changes:
+> 
+>                             no dictionary        16K dictionary
+>                          lz4hc:3  :6     :9    lz4hc:3  :6     :9
+>    Firefox     v1.11.1      -8%   -6%    -4%      -8%   -6%   -34%
+>                1            -2%   -2%     0%      -8%   -6%   -33%
+>                1+2          -3%   +1%   +10%      -2%    0%   +10%
+>    Chrome      v1.11.1      -7%   -4%     0%      -7%   -4%   -34%
+>                1            -1%   +1%    +4%      -7%   -4%   -33%
+>                1+2          -1%   +2%   +10%      -1%    0%    +8%
+>    cc1         v1.11.1      -7%   -4%    -5%      -7%   -4%   -36%
+>                1            -2%   -1%    -3%      -7%   -5%   -35%
+>                1+2          -2%   +2%   +13%      -2%   +1%   +12%
+>    Python      v1.11.1      -7%   -4%    -8%      -7%   -5%   -42%
+>                1            -2%    0%    -6%      -7%   -5%   -41%
+>                1+2          -2%   +3%   +11%      -1%   +2%    +9%
+>    binary      v1.11.1      -9%   -7%   -14%      -8%   -7%   -26%
+>                1            -2%   -1%    -9%      -9%   -7%   -25%
+>                1+2          -3%   -1%    -1%      -3%   -3%    -1%
+>    kernel src  v1.11.1      -7%   -5%    -1%      -7%   -4%    -8%
+>                1            -1%   +1%    +4%      -7%   -4%    -8%
+>                1+2          -3%   +1%    +5%      -1%   +1%    +8%
+>    datagen     v1.11.1     -14%  -15%   -15%     -12%  -12%   -11%
+>                1            +3%   +3%    +3%     -12%  -11%   -11%
+>                1+2          -5%   -5%    -5%      -4%   -4%    -4%
+>    byte runs   v1.11.1      -3%   -2%  +184%      -2%    0%  +254%
+>                1            -2%   -2%  +188%      -1%    0%  +258%
+>                1+2          -2%    0%   +39%      -1%   +2%   +41%
+> 
+> Upstream dev unchanged measures as v1.11.1 within 1% on the synthetic
+> inputs. 1 does not touch the dictionary path. Without pattern analysis,
+> byte runs at level 9 drop from +184% to +39%, and level 9 output on the
+> program memory grows by up to 0.3%; zram never compresses pages of a
+> single value. Patch 18 sets the macro in lz4_deps.h, so a re-sync to a
+> release with the changes keeps it, and lz4hc stays at 36K. In upstream's
+> own -O3 build, 1 adds 13-21K to lz4hc.o and 2 removes 11-16K; the pull
+> requests have upstream's benchmark numbers.
+> 
+> ---
+> Changes in v3:
+> - Rebase on linux-next (next-20261201), which carries this cycle's
+>    rework of zram's lz4 backends (Sergey)
+> - Patch 8 also covers alpha's new pre-boot decompressor stub
+> - Import upstream v1.11.1 instead of v1.10.0; the three backports are
+>    in the release, so patches 5-7 of v2 go
+> - Drop v2's patch 3: linux-next's zram resets the lz4hc dictionary
+>    stream once in setup_params (Sergey)
+> - New patch 4 has zram size its streams by LZ4_MEM_COMPRESS and
+>    lz4hc_mem_compress(), so the lib/lz4 patches no longer touch
+>    drivers/block/zram (Sergey)
+> - Keep LZ4HC levels 10-12 as upstream has them rather than clamping
+>    them to 9: new patch 3 adds lz4hc_mem_compress(), patches 4 and new 5
+>    have zram and f2fs size their lz4hc states by it
+> - New patch 13: zram compresses lz4hc levels above 9 as level 9, since
+>    on a page the optimal parser takes 2-5 times as long for under 0.3%
+>    smaller output
+> - New patch 14: KUnit tests for lib/lz4 (S. Biplab Raut), with the HC
+>    level test sizing its work memory by lz4hc_mem_compress()
+> - Fold the in-place margin into the decompressor switch (Gao Xiang),
+>    and widen it to upstream dev's (compressedSize >> 8) + 65 (lz4 PR
+>    #2104) for v1.11's 64-byte match copies; +65 is upstream's bound,
+>    where an earlier reply in the v2 thread said +68
+> - Patch 1 decodes with LZ4_decompress_safe() rather than the partial
+>    variant, and rejects an image that ends before its stated size
+> - Restore the current macro after the vendored sources: fixes the arc
+>    allmodconfig build (kernel test robot)
+> - Predefine LZ4_FORCE_NOINLINE, new in v1.11, which the kernel's
+>    noinline macro otherwise expands inside
+> - Remeasure everything with v1.11.1
+> - Measure compression in zram; explain the lz4hc slowdown on small
+>    blocks and the upstream changes that would fix it, in a separate
+>    section at the end
+> - New patches 16-18, optional and last: take the two lz4hc changes
+>    filed upstream as lz4 pull requests #2216 and #2217, and leave out
+>    pattern analysis, so lz4hc in zram is faster than today at levels 6
+>    and 9 on program memory instead of slower
+> - Link to v2: https://lore.kernel.org/r/20261106-lz4-vendor-upstream-v2-0-ee04c3f0d7dc@samsung.com
+> 
+> Changes in v2:
+> - Drop the RFC prefix
+> - New patches 1-2: move the pre-boot decompressor to
+>    LZ4_decompress_safe_partial() and remove LZ4_decompress_fast() and its
+>    variants from the fork, ahead of the import (Sergey)
+> - New patch 3: zram's lz4hc backend resets its stream once, not per page
+> - New patches 6-7: backport upstream's arm64 fast decode loop (Sergey)
+>    and its match length limit fix
+> - New patch 12: widen LZ4_DECOMPRESS_INPLACE_MARGIN for the fast decode
+>    loop
+> - Compressor entry points check wrkmem alignment, warn and fail (Sergey)
+> - Patch 13 names the upstream counterpart of each retired local patch
+>    (Sergey)
+> - MAINTAINERS: also cover lib/decompress_unlz4.c and
+>    include/linux/decompress/unlz4.h (Eric)
+> - Remeasure erofs reads with more runs on an idle machine
+> - Link to v1: https://lore.kernel.org/r/20260925-lz4-vendor-upstream-v1-0-1c7ffbe21c4b@samsung.com
+> 
+> ---
+> Michal Wilczynski (17):
+>        lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+>        lib/lz4: remove LZ4_decompress_fast() and its variants
+>        lib/lz4: add lz4hc_mem_compress()
+>        zram: lz4/lz4hc: size the streams by the library's constants
+>        f2fs: size the lz4hc context by the compression level
+>        lib/lz4: import upstream LZ4 sources verbatim
+>        lib/lz4: add the build environment for the vendored sources
+>        arch: boot: put the LZ4 freestanding headers on the decompressor path
+>        lib/lz4: switch the compressor to the vendored sources
+>        lib/lz4: switch the HC compressor to the vendored sources
+>        lib/lz4: switch the decompressor to the vendored sources
+>        lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+>        zram: lz4hc: compress levels above 9 as level 9
+>        MAINTAINERS: add an entry for the LZ4 compression library
+>        lib/lz4: take lz4 PR #2216's lz4hc hash chain search speedup
+>        lib/lz4: take lz4 PR #2217's LZ4HC_PATTERN_ANALYSIS build macro
+>        lib/lz4: leave out lz4hc pattern analysis
+> 
+> S. Biplab Raut (1):
+>        lib/lz4: add KUnit tests for compression and decompression
+> 
+>   Documentation/admin-guide/blockdev/zram.rst |    4 +
+>   Documentation/filesystems/f2fs.rst          |    2 +
+>   MAINTAINERS                                 |   10 +
+>   arch/alpha/boot/compressed/Makefile         |    3 +
+>   arch/arm/boot/compressed/Makefile           |    3 +
+>   arch/mips/boot/compressed/Makefile          |    4 +
+>   arch/parisc/boot/compressed/Makefile        |    3 +
+>   arch/s390/boot/Makefile                     |    3 +
+>   arch/x86/boot/compressed/Makefile           |    3 +
+>   drivers/block/zram/backend_lz4.c            |    6 +-
+>   drivers/block/zram/backend_lz4hc.c          |   23 +-
+>   fs/f2fs/compress.c                          |    2 +-
+>   include/linux/lz4.h                         |  265 +--
+>   lib/Kconfig                                 |   15 +
+>   lib/decompress_unlz4.c                      |   22 +-
+>   lib/lz4/.kunitconfig                        |    5 +
+>   lib/lz4/Makefile                            |   17 +-
+>   lib/lz4/freestanding/limits.h               |   14 +
+>   lib/lz4/freestanding/stddef.h               |   15 +
+>   lib/lz4/freestanding/stdint.h               |   14 +
+>   lib/lz4/freestanding/string.h               |   14 +
+>   lib/lz4/lz4_compress.c                      |  946 +--------
+>   lib/lz4/lz4_decompress.c                    |  724 +------
+>   lib/lz4/lz4_deps.h                          |  133 ++
+>   lib/lz4/lz4_kernel_api.h                    |   36 +
+>   lib/lz4/lz4defs.h                           |  247 ---
+>   lib/lz4/lz4hc_compress.c                    |  799 +-------
+>   lib/lz4/tests/Makefile                      |    2 +
+>   lib/lz4/tests/lz4_kunit.c                   |  912 +++++++++
+>   lib/lz4/upstream/lz4.c                      | 2955 +++++++++++++++++++++++++++
+>   lib/lz4/upstream/lz4.h                      |  871 ++++++++
+>   lib/lz4/upstream/lz4hc.c                    | 2356 +++++++++++++++++++++
+>   lib/lz4/upstream/lz4hc.h                    |  402 ++++
+>   33 files changed, 8078 insertions(+), 2752 deletions(-)
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+> 
+> Best regards,
 
-Agreed.
-
-By the way, please remove the following part below while at it, see
-commit 644fa4ac4115 ("docs/zh_CN: remove Translator field in header
-template") as per guidance from Jon Corbet.
-
-| +:翻译:
-| +
-| + 宋雄微 Xiongwei Song <xiongwei.song@linux.dev>
-| +
-| +:校译:
-
-And it seems that Sashiko has a few comments. Although I only took a
-quick look, it doesn't seem to be any major issue. So maybe we could
-just ignore..
-
-https://sashiko.dev/#/patchset/20261126132802.6627-1-xiongwei.song%40linux.dev
-
-Thanks.
