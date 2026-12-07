@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646622;
-	b=nM9EtxZhQ3zpcf/5xBEfkR7OdJbf97bbaYo7t96pVq2lPhrh5DQdEdrJy/wGbpUTbUD7
-	 1zYohTHksFMsZnQ4R+BddMBl9xj3Ap39yexl5z1wPp0H2V6pNBedGZ3Cak6MFneoo0Ece
-	 fFV9ekYm5QTCEOGGQXxLEjl8HjezumQ/oVWTZbNP5NEMy8Qhp3kYHLQmRzr02ip3pbm9e
-	 nSNMiy8WTm2fb50k0+amEEO0Sw2yRJdMeu0ClHbU2pBGA/naq9PHNg+VG+xnIoF31WkoR
-	 Zivlcd0CQQJFuFU5yFT6mMG1Q9F2RsMZzLY/ItDay6q0RcTig4th8al/DP4j5Uz8Dtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646622;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=bXz+Rzwsfz4sBvkwjwAOrWvBm4SIPWG4eLp9T1djOG4=;
-	b=NceenKd+y2Ww/wr80z1zSwr+U4u/mfaU6wLyUSYsCUV/LYc9kQd53Bc5a47/BT3xoGVW
-	 td8pcMU0SOJuYZdJpApcdM9jxxAJE0CQ79FlP2I/zM77bvjEd8Db8FXW0ImctKTXbsT8f
-	 hGmsB2oz9e8l5l3fu9MegaTwWeKAYjt0pi8ci/xqoH4O8TsZ7bLTqg0fJcJN5J79UTTQc
-	 Up5CXPdKPQzAvaUHyBWcYOVyZVb5V6qfkAsMU0Ky/8JvO08lvO0cosADfWI0zv7pGWjHm
-	 Fmespg5W08sfuUONIX3Az+Pk/jwLkLRuW8nRpl4BFisgPw9rua0FFBbiYnuPd8wAiKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJvd0jkE;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796647290;
+	b=izErYJYW1NifzlzgPiEf6UDexuHtUaUq9UZ2V+8Tnb4AjHbawL5gqxjWyKZZ8NfWG2ua
+	 1OsGeuSwk8aGJdbSWT8oTtgsHSJQhmsC0O9rRidFXWz11BVTGRjhI7kP3PKf6xchws/6J
+	 Ho5gzzSo8aVbbdG7FYW9MI8odm7rZgiaUacRJTc5Q/O8xXu15sPSahWgrEUCpUk/oJQ6Q
+	 ZV4MYAGwY5/CzHTO2HhXBjqyrCrEDrLfZJyan0M0F4e6aK0iLK5VZp7/yuEss5bOBn6E2
+	 sgIyILwYnNw2lp+idCpP3Nn9a1KdsVIPbXoUYMTLEUJkm0UJFKiS2qLxnbypAI6WcZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+	b=uAT2CNy4ajPOI5Sybb1i+gnUflOmLXDipSi2IGsw+3UHbyBAiXrnAS3Ln1cSxgdEF5Eh
+	 NT5YNhO/lNgxjSNxvZORmhkmIESaMu/zMrLsAn9rtWSv2FiogJmdLK21ntNhFcVXPMexo
+	 /Xahb3F2kBJVa/kmz8/YF1O5sLDGGT4IbjWF1Wnkqm63PeMENOSOAri5/cNixvsVZOjze
+	 JSISnumzqMLurP/At6XPfc+EyO7PJ6kKqB0Lx/eJqqgF/2X5N079YhbdAZx/gjFXS7IGL
+	 P+IjEEOEoDMsDxemBIuL7HvvejPvSuoyn4sEh2VAMzSmz/NxJihy5d8+lV2eOJRoCQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b="JspzT/IK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99664606A31F;
-	Mon,  7 Dec 2026 12:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99664606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70519606A31F
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 12:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70519606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJvd0jkE
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=JspzT/IK
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921d59aa5d2so25149376d6.0
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 04:41:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796647288; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bwuvr49F9xhNmSDXpv6JGLU/Iz4rXu55DtIBd0d3rYQqiF9zxBlbWzUq+jirkIbUFG
+         RyrOR5EMGF69gkIMftjsUAnqU/cSsw5MMn95DZRXSETLS9lXdg3Dy58KxYS8Z+7XFOal
+         he3pbyj5fzF4nY5diZZRRcysnpf/BTEJJlwrEC+gUoqKtqCWaKb5oqHF50bV1Ef09+Zq
+         vBSMkPDt3TtmrXGYIuK6RQ/trW38vyy/s01Ryyu77TEZpLLum1b5IOGz+Vk6Y3N6pR3F
+         b5cxI0vZJhul+GQhgAC9+Ak/qD8Uc9X5qAaq7Jm/euBetQ/+M8r83xW58u79cN1jUmOo
+         lk9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        fh=utND4r8yMzCLNvrZxVbdpIS7lbS6pv3wVZCnFxs8lRQ=;
+        b=Ke/f6pk/hp4x1OWRnb8MUOy7wpDUfqAypc6X70QYqZnzskbvnL/3XG2LdXl6pZCs7r
+         WLE2gdzGRNZwxx1tw4k3VmMT5DHeJKCLY9vgnDAgFGZSWDZ8fRkA228v9Zb/CVrE8oyj
+         JcQk7/bQ1fPhMtTu2rnR4PMXK4m2/I1p7027PO1kI3E+/Q27M81vzvgp5A2xOe3ofhQH
+         yVmlfMGgm1nKRZghC+5AHEcVV8TMUkyHimYyKYIRYvGxwqS9XcsTXkz7mC7DCW/c7p8v
+         pHompITNmACaawTw8XZp0Uu4+N4KUsGHMKiphgzM5Cy5P38GEQGoeKxLSova6Q9CqBK4
+         Npzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796646622; x=1828182622;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bXz+Rzwsfz4sBvkwjwAOrWvBm4SIPWG4eLp9T1djOG4=;
-  b=mJvd0jkEGkR9Pv+W9NGCwo5RPrsdAGm9QWM561xldYPmGku67o2D8kUr
-   oAdA3HbTSAGiNcylWiTk+caPCPeCMVe2Al1uQ3sLQMI+iSybyo6djG2mi
-   CUGdZQrsna5vBiMpXpOUqPV1FVjBcrE5EyZQA7OM9Nx50NvTXO37/dWHx
-   pN3q8NZUB7AiTRYajbOzETs4pDV0xecpOLDfwMk0OUH+XQoYmC+qwMH4p
-   y8Fhp+zaa5vyUUV8gqZUDG2iT4bM3qht2nLklDeZ30GJa9RsyL2Ir2yIS
-   0kUQXVRGCxjA4o8Dk5mLdghh0YfCFiUrO7JVCCBWqYTJyVF3oVE6OVvAw
-   g==;
-X-CSE-ConnectionGUID: F99TBGtKQaGIZslyKA7H9w==
-X-CSE-MsgGUID: mJlJKb5FRiKBQebpmsDV4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5414628"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5414628"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:30:20 -0800
-X-CSE-ConnectionGUID: H/beR3apQ+STaEB418X36w==
-X-CSE-MsgGUID: nfvd0wqqTXmwkeTYCrNk3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14953243"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:30:16 -0800
-Date: Mon, 7 Dec 2026 14:30:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Rupesh Majhi <zoone.rupert@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Eddie James <eajames@linux.ibm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Lucas Stankus <lucas.p.stankus@gmail.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Petre Rodan <petre.rodan@subdimension.ro>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux@analog.com,
-	linux-doc@vger.kernel.org, linux-iio@vger.kernel.org,
-	crofts@kernel.org
-Subject: Re: [PATCH v4 2/7] iio: core: add iio_access_debugfs_regmap_reg()
-Message-ID: <axam1dP11hQMh6DR@ashevche-desk.local>
-References: <20261206100326.45569-1-zoone.rupert@gmail.com>
- <20261206100326.45569-3-zoone.rupert@gmail.com>
+        d=szeredi.hu; s=google; t=1796647288; x=1797252088; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        b=JspzT/IKJbHzOyI0IJh2MA6yfwr93xM9zSNwRbVjVkLD6uNW1P3sVa7IJ+RAk6Hf0s
+         6xkWHLVU5h/cvfzpUwnfwspXxirckRoNjSWyEaZOKeTZl9MxAWMoEU+BsN7zIm4UmKio
+         6RKZqjol8fMQ3rt+dGFxI1myf/Q6FbXkIS3OQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647288; x=1797252088;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Dppf6rhfhEPdWZbqD/Ev89W87ODKSPhv6iAtJUgIdqU=;
+        b=IQulq1gKjrKxKva1DHeamCJ8C/mzJ5G5emKuclcayOeLzDuWeQry2+pviZ5uZ9nkDj
+         PGf7XCowSC7SM0jh2rz9S7yVN6/u/lIhMtVEsydndiVI4uaTFcpxbZuXf1qtjh/YCw1S
+         91TpdNwDoHACW/hSUigP+X10U7Tb8BQBYzawT9BZI7VgkzMOkLAE7qwqeewZV3VlSa7a
+         B/rJ5oU3z2gpV2mBNS7pNu9Pg46+4Z3IDoQDwnq45QLbLxXAt+3mTub/TkhLz8bQZels
+         BGRa8w1ZIop/EMjRFqtsEa6bxnarJBpvAcLautaCQ9ASugJsHiy7EEITfDYuioPEybEi
+         wpow==
+X-Forwarded-Encrypted: i=1; AL+hErFgz0cTiEmn8/wQoKDOqlPMs3iUPyyalFsR1z7MIEiWwFs9Gj6ZNry3aGbCuE5DlDsst9bfJxMiRKo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBmn8ABtFPW5NUjGD5HKevKLbi/26+nImakwkoSMteyahvh9ZQ
+	q3rcdHDbe0z/BIjgjmnuGEHRdr4NfijtaqMF89E2jnSLCps9ltrMQexQE+RzrqijVjp5eVgAj6i
+	hqmLDdu92zvuUfnrIS6KSQpZO+finXb5xgDe3MDedgQ==
+X-Gm-Gg: AZFdTZf4cUOvSBKdrQPK0T93fg/18BUlsA63/eahEKc3TDTB5ZfMVy/z/oWUBOCIIS0
+	jszkgvjnf/lEr+Q/LKUvg5FhhLLSsjuf1/RjD89pLSl5HxRgsNf3ibZd65MBtxin2AOIKbeith7
+	VJYwTRRrKrvd/3fJDXzWiZGw9s75j/NHladW27YdCorAjsKXCktIvyc8golYm4yDLnAbcNwd4Q2
+	SYIAWoNMBFHiZbnh5TtpjYy/Wamw0/kDLVblh+gd6vML4ZrdukWpAJoRHKbLsvcauaMipDSfEpC
+	83AMzvU+wwunwBjQPbGS1wpJzH8PNoDeUqMA3aDzc4nj1gXKq2rLSe/qAnSrBmYIfXo+bcNenQY
+	FJtwzhkUKLWaP0WZwsfibJZ559nUBQp8hzlvrje2TlKlHeiZY/ZaGbMrhYqqWeIj6gPnD
+X-Received: by 2002:a05:6214:85d0:20b0:922:1670:2f2f with SMTP id
+ 6a1803df08f44-92216702facmr41926876d6.55.1796647288461; Mon, 07 Dec 2026
+ 04:41:28 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,25 +100,33 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206100326.45569-3-zoone.rupert@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261207-work-fuse-userns_sysctl-v1-0-80c8613af5f9@kernel.org>
+ <CAJfpegufBQJLKXgTMvU07jBxp8=KatmcYvF4uGWy-4kxTDOj6Q@mail.gmail.com> <20261207-nahaufnahme-dezent-lehrstellen-4bd38b141ad7@brauner>
+In-Reply-To: <20261207-nahaufnahme-dezent-lehrstellen-4bd38b141ad7@brauner>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Mon, 7 Dec 2026 13:41:17 +0100
+X-Gm-Features: Aa3M54oVr8fstAvyfDwCT8bgupfMhAz0mQTt78N35iM9dW5pJOfoKtCZ6AOwPjw
+Message-ID: <CAJfpegtjqzujppWVbXUfGpCkYyuGO5_+EdD+-c7T54hO4G8rzw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] fuse: allow to refuse mounts from user namespaces
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, adrianvovk@gmail.com, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	Jeff Layton <jlayton@kernel.org>, Amir Goldstein <amir73il@gmail.com>, linux-doc@vger.kernel.org, 
+	fuse-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 06, 2026 at 12:03:21PM +0200, Rupesh Majhi wrote:
-> More than 25 drivers implement .debugfs_reg_access() with only a
-> regmap_read() or regmap_write() on the regmap of the parent device.
-> Add a helper that looks that regmap up with dev_get_regmap(), so these
-> drivers can drop their own copy.
-> 
-> Without CONFIG_DEBUG_FS the helper is defined as NULL, like
-> adis_debugfs_reg_access(), so drivers can use it without ifdefs.
+On Mon, 7 Dec 2026 at 13:25, Christian Brauner <brauner@kernel.org> wrote:
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> The thing is that I'm simply not clear how we can keep up with the flood
+> of FUSE based exploits against both the kernel and userspace. This isn't
+> at all theoretical. "hangfs" is basically an exploit primitive now
+> everywhere.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Understood.  I just think this is
 
+ a) too big a hammer, admins will set this, then realize legit uses break
 
+ b) achievable with existing tools, (LSM, if plain permissions are insufficient)
+
+Thanks,
+Miklos
