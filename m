@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621323;
-	b=tduVCvXYpSeIcMUzeVtohh+5ZjQE9smLCKzd5e7gw/xBXyzPZ53RhSCDQaHklO6SN0u3
-	 3DqUkyfbS7UqWfacVJFjlTKD2LomBtZyRnS4ev6IP57eluPJ4aIoMDI7tGVdXZZQ6Rt++
-	 WEdrSJn3bCmzAzIoumdGdWO75xnLePFHIS7yhVBJt8cFkLA3mBI8DCQ4caXvoXXNgWc8P
-	 oqXXIzU78Y/Gg4/af0wRZmj9fYsRhNPldu6/Ol1ltggD08vcvm6iI+O8bZE9zXpR6bMdu
-	 q25p70c6vaShgVTiQPXEGeTGpApdsZmnLdT8tVbQPTyykMr6mtcfieZlrZVxoU36Z0g==
+	t=1796621393;
+	b=MZeoovzpyxWbtjVvTn8RrFlU7KVU1BUdhmldpCc43vxEpevP+uay1Nj6HccBN6OFKSld
+	 PTJxacsKtxvV8zy61Fj/GG+bk9yktV2d3qGE5Obw3e7zvpnItJ3axdb3E6Jno3BBASR8i
+	 YzVlIp69z+Vo0E7/FoSVVPUEg/7KiA1iNiBHVsbs16+ViCzHB3Lo/kJWXR9wzwoL7mjE7
+	 OcoC1o6EHzkxMh68FvNSBAH/Go7wAZHgxq99WeF4F3Y7D34wT9d9G/HuN9bcs2yioDwUi
+	 N6Oey3FbYwN1WG8WZGo5S32DDMV6QcLpgVXXLvfdckRTTJVb5R7go0NPEC//G8Iy2vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621323;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	b=vDw4K5hYz7MVR0JgsOvfu023knQtrRqKpxJPAz6I15OHx7KwikWwqVAYJSbgOPQyeaHr
-	 iyVKtM3TxVB/XDeHCFbKQfQEM51M9qXXVHmi9IbxZNtilg9KFOKvvh51J7LT2A6Fjw0fg
-	 Grs+0JWnBAyiMpnAueY33T1Z01hTMqHjutPf0W9kaAKBKWWDWK05mQdHXmwZqvwVH7Zfb
-	 1puf9eXpER5i1k/QiE8GrgHLkBeWaDvzBcRQ4e6Xk1vI1Q0xpR9NWtj2Q6NnjDjiV7oyK
-	 VRHVhe2OVzuMhuW25/ZfVVsbj+CyCq+Y9j3bYQBP9HL+lZX/o5QBWau6X+4/lvIroLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621393;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SwiQL/uCQ+pH37dmf4AzOFMW9zPpSk7VgJ3rDWfF33w=;
+	b=G9ydhBoa+qsObkgWmafc1xlj/+AhDnwvIgsCQKl2s3jhsJGoMwxUtoU+Okgw4uN0R2lY
+	 lbIyQsHdO0KdOTc+1CchDhbKWsQmAWTw8VBDdtrJVc8gsxyIX8o9jfhlPn7vg5Y8uREd8
+	 xA4k04LM3OHRrMmisAsBlDkM/ccMfyKC5UwMgjU6dheV4LmNpKFG3E9LKbwMSoMvJdVwo
+	 jn4bZtAfPZPLBCv4jl18ijEJNk3g+eFEUpqVDQsvVI/Omyff+iOZu+x2wEcqx9UoFnUiw
+	 MZO5tQE3aT7kol4frJix0P3nqzsua6mZSAVmSOtcEQjVOq3xhqjRgHZkCE9Hsf5tgvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gti6E/ge";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg;
+	arc=none smtp.remote-ip=95.215.58.253
+Received: from mta1.migadu.com (out-253.mta1.migadu.com [95.215.58.253])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A31D;
-	Mon,  7 Dec 2026 05:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B57606A334
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 05:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B57606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gti6E/ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9731F0093B;
-	Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621323;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gti6E/ge2X1yAfhpbNe+2mA0vUJ5J6chgt03YPUN5eEY5q+4mY91M/KPefEWx7xQC
-	 ZiP+PNQU1V1KB7/q+30onLgisOhlrzeuBGwt7bcRuV3iHbB0H/VjZofNK22cv9tTaf
-	 6nMwprX5J4WpvNvZihW0ABp0v+1jFipb4nlLURiAbdY7vNLAiqZ+eZuSsRqCKDukZ3
-	 DqQtbxU2dMuHzFN6+se5ylX4ufrB6TSyQRq6eU0GMhanR8eXB17dbc5F1p0czhHn/u
-	 EPZDIdhqLafqqSzVy7/4NYM58bXZLgeVFCoMOWnZMVm+fbFRPpxFe+GxeHHuAnlQwh
-	 j6suSeLeXMIzQ==
-Content-Type: multipart/mixed; boundary="===============2141725060935679485=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=z2cna9215al9gAgJK0hq2tF4/vHkonF+6nLrZRmb6d4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796621390; v=1; x=1797226190;
+ b=RP4E5+LglcoANyMLseIc0QSDtJN9qJueODjCkEVw93BCu8R0LfgtO1BivB7ffsM4ziogJBJd
+ jnzxjMy1KVc36QpLfC6oscZcFbMhf3OXJyJDZtKDOtksAEiFuX4rup2t3iAlGjE14UmSvj2Igz0
+ WCnVHNEaBuQTUoN7Tx5jZGz0=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 289531459884309f;
+	Mon, 07 Dec 2026 05:29:50 +0000
+X-Mizu-Trace-ID: 289531459884309f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+Date: Mon, 7 Dec 2026 13:29:43 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -49,79 +58,252 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c1d63fa94ef4dce1fd56e8d0dacd860b023aded5c04292b4c98556d77e4ca515@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
-References: <20261207044042.3902629-6-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
-
---===============2141725060935679485==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-
-TL;DR: The "root can be installed only once" claim for MOVE_MOUNT_T_MNTNS "/"
-may not hold: a task in the namespace can umount the root with MNT_DETACH,
-letting a second root be installed. Fix the docs or add real one-shot state?
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-
-[ ... ]
-
-> +/**
-> + * move_mount_mntns - move a mount tree into a target mount namespace
-[ ... ]
-> + * Attach a detached anonymous mount tree to the mount namespace referred to
-> + * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
-> + * on top of the nullfs root of an empty mount namespace, which can happen only
-> + * once. Otherwise @to_pathname must be relative and is resolved beneath the
-> + * live root of the target mount namespace.
-
-The kernel-doc says installing "/" "can happen only once", and the commit
-message says the root is attached "at most once".  Is that enforced?
-
-The only check is in do_move_mount():
-
->  		if (flags & MNT_TREE_MNTNS_INIT) {
->  			if (mp.parent != target_mnt_ns->root)
->  				return -EBUSY;
-
-This only tests whether the nullfs root is covered right now.  Nothing
-records that a root was installed before, and nothing prevents the installed
-root from being removed.
-
-Consider this sequence.  A manager installs tree R on an empty namespace T
-with move_mount(..., T_fd, "/", MOVE_MOUNT_T_MNTNS).  When the source user
-namespace is inside T's owning user namespace, attach_recursive_mnt() leaves
-R unlocked, since child_user_ns == user_ns and cross_child_src is false.
-
-A task in T with CAP_SYS_ADMIN over T->user_ns can then call
-umount2("/", MNT_DETACH).  can_umount() and do_umount() accept this:
-check_mnt() passes, MNT_LOCKED is not set, mnt_has_parent(R) is true because
-the parent is nullfs, and MNT_DETACH skips the do_umount_root() special case.
-
-The nullfs root of T is now uncovered, so a second MOVE_MOUNT_T_MNTNS "/"
-call passes the mp.parent == target_mnt_ns->root test and installs another
-root.
-
-Should the comment and the commit message say that the root can be installed
-only while nothing covers the nullfs root?  Otherwise, does the code need
-real one-shot state?  The follow-up commit 1042982e4602 ("mount: Support
-MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS") keeps the same wording, so the
-series does not address this.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Boqun Feng <boqun@kernel.org>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axL7XucP1RB7eOAR@tardis.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============2141725060935679485==--
+On 12/5/2026 1:41 AM, Boqun Feng wrote:
+> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+>> From: Xiongwei Song <xiongwei.song@linux.dev>
+>>
+>> Translate .../RCU/whatisRCU.rst into Chinese.
+>>
+>> Update the translation through commit b3eb16109ae1
+>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+>>
+>> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+> 
+> Thanks for the patch! A few comments below
+> 
+> [...]
+> 
+>> +synchronize_rcu()
+>> +^^^^^^^^^^^^^^^^^
+>> +	void synchronize_rcu(void);
+>> +
+>> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+>> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+>> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+>> +	区执行完成。例如，考虑下面事件序列::
+>> +
+>> +	         CPU 0                  CPU 1                 CPU 2
+>> +	     ----------------- ------------------------- ---------------
+>> +	 1.  rcu_read_lock()
+>> +	 2.                    enters synchronize_rcu()
+>> +	 3.                                               rcu_read_lock()
+>> +	 4.  rcu_read_unlock()
+>> +	 5.                     exits synchronize_rcu()
+>> +	 6.                                              rcu_read_unlock()
+>> +
+>> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+>> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+>> +
+>> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+>> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+>> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+>> +
+>> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+>> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+>> +	synchronize_rcu()的开销必须非常小。
+>> +
+>> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+>> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+>> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+>> +	能极其重要的情况下非常有用。
+>> +
+>> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
+> 
+> 轻易 -> 随意
+
+Pesonally, I think 轻易 is better here because "lightly" in this 
+circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't have 
+this meaning. Could you please share some detials of why you think 随意 is 
+proper?
+
+> 
+>> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+>> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+>> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+>> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+>> +
+>> +rcu_assign_pointer()
+>> +^^^^^^^^^^^^^^^^^^^^
+>> +	void rcu_assign_pointer(p, typeof(p) v);
+>> +
+>> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+>> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+>> +	呢？）
+>> +
+>> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+>> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+>> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+>> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+>> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+>> +	构的加载和存储操作都是排好顺序的。
+>> +
+>> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+>> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+>> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+>> +	原语被间接使用，比如list_add_rcu()。
+>> +
+>> +rcu_dereference()
+>> +^^^^^^^^^^^^^^^^^
+>> +	typeof(p) rcu_dereference(p);
+>> +
+>> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+>> +
+>> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+>> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+>> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+>> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+>> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
+> 
+> Instead of translating it, I would prefer keeping the English word
+> "volatile" here, mainly because it's a C key word and the concept is
+> better expressed in the formal of the key word instead of a translation.
+> Make sense?
+
+Ok, I will keep the English word.
+
+> 
+>> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+>> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+>> +
+>> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+>> +	地变量，然后解引用这个本地变量，如下所示::
+>> +
+>> +		p = rcu_dereference(head.next);
+>> +		return p->data;
+>> +
+>> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+>> +
+>> +		return rcu_dereference(head.next)->data;
+>> +
+>> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+>> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+>> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+>> +	开销。
+>> +
+>> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+>> +	例如，下面的用法是不合法的::
+>> +
+>> +		rcu_read_lock();
+>> +		p = rcu_dereference(head.next);
+>> +		rcu_read_unlock();
+>> +		x = p->address; /* BUG!!! */
+>> +		rcu_read_lock();
+>> +		y = p->data;	/* BUG!!! */
+>> +		rcu_read_unlock();
+>> +
+>> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+>> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+>> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+>> +
+>> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+>> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+>> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+>> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+>> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+>> +
+>> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+>> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+>> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+>> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+>> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+>> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+>> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+>> +	注释以获取更多的细节和使用样例。
+>> +
+>> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+>> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+>> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+>> +	界区之外调用，并且没有mylock的保护下发出警告。
+>> +
+>> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+>> +::
+>> +
+>> +
+>> +	    rcu_assign_pointer()
+>> +	                            +--------+
+>> +	    +---------------------->| reader |---------+
+>> +	    |                       +--------+         |
+>> +	    |                           |              |
+>> +	    |                           |              | Protect:
+>> +	    |                           |              | rcu_read_lock()
+>> +	    |                           |              | rcu_read_unlock()
+>> +	    |        rcu_dereference()  |              |
+>> +	    +---------+                 |              |
+>> +	    | updater |<----------------+              |
+>> +	    +---------+                                V
+>> +	    |                                    +-----------+
+>> +	    +----------------------------------->| reclaimer |
+>> +	                                         +-----------+
+>> +	      Defer:
+>> +	      synchronize_rcu() & call_rcu()
+>> +
+>> +
+>> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+>> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+>> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+>> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+>> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+>> +针存储和加载传递空间变化。
+>> +
+>> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+>> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+>> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+>> +
+>> +a.	rcu_read_lock() / rcu_read_unlock()
+>> +	rcu_dereference()
+>> +
+>> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+>> +	local_bh_disable() / local_bh_enable()
+>> +	rcu_dereference_bh()
+>> +
+>> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+>> +	preempt_disable() / preempt_enable()
+>> +	local_irq_save() / local_irq_restore()
+>> +	硬中断入口 / 硬中断出口
+>> +	NMI入口 / NMI出口
+>> +	rcu_dereference_sched()
+>> +
+>> +这三种模式使用场景如下：
+>> +
+>> +a.	RCU应用于通常的数据结构。
+>> +
+>> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+>> +
+>> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+>> +
+>> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+>> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
+> 
+> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+> their English form.
+
+I will keep the Enlgish form. To be honest, I was not sure which form 
+was better.
+
+Thank you for the review, Boqun. I will send v4.
+
+Regards,
+Xiongwei
+
+> 
+> Regards,
+> Boqun
+
