@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653342;
-	b=r4MwvQUGqDdhuA9jDKK3xvVshz1Q24qDx1IfqQmwwE0CBjYDz/nPcwiizN6LPjBazcfS
-	 ClA/V08+GpvCdfgfxbIX9AdyMLgxcUoTSPU11LfhQnl3t/SpTCRFaOj0P8tGtX7tBtlJY
-	 fcC7wD+Ak8P4p+EzNHrN47AwxMqvPy5k75tg1LYbKyFzjttt9Va0vm9NX1VixX7O4CmlK
-	 FOPbjHIo58WkAXSsGGvrAgpXTnv3fX0UJM3hwEfLnH3+9lPYhThj8STClcrbkLmnLRRM7
-	 1IcbWmBnoMl3dBALCklW4tKvoF8jrqd4oh/elIP+IyHTqS8JmpsBunKBbyGggBzmtEw==
+	t=1796653742;
+	b=mpUu/cYxt2Xp+Z0mpDOCKghKrn1sQaIetTpdF8FuiqoIto4jjuLGcDjULJiq6ozG7JZv
+	 y4+Mvb1FjDw72i5XYmpo3c0x1DmFdhioDjv5A0ZREcrk75avJGJZ1RtQ/skxlkXe9Qx3z
+	 TX9g1qqB58lTodY/DsCiDqKiXfRH1LjHsbP7B6HkmieIz7TgDscAUxZuAU3a12cvtxav/
+	 pv9asHHAV6nUXENJX8YdxjNH4ieAuHv6ouWlQbkC0/1i7yCrGTOyQj9uF5H3ZiZo0XZak
+	 3sr4OSdke7hiYO7NH9EXXfA7WjbzawJqMpJmXOYiyYZEpeU5GS5HR6CXHebDbC6iEwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653342;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vBRmj/j9PauYTCbPNV7xIcR1xoh7vn73IqCz91EpUF4=;
-	b=LenOmrxIFMzJ91Uqm/epEUkLioc5NrDHuvERgFhaviS4wHaBGHdIRYCsM+cC5PayiSX+
-	 iEmQ7/sDm8Rd8Dm3KfSYh2ssdzkgfDA6xURLfi+W2DjY6kCHGDNvC7H/dvOesG+qL6qnB
-	 1KkOUNtPQdsfiHICyqXRvj32HNx2Vqgq+q0M9JI8omtx2lmgZMj5LhBQyt7L9wpKKvmVE
-	 H1SNcKjtRsDMUAV+R2c3x9+gAX62hwueZn+yWIqNokQ2SUcHMt13qF9Uc//pI690eZxgX
-	 MY74DsvtNox0vVB2fac1+vmQNKK/nlSwjwKoEMuwbhNl3zo1Q1DTZGJkb0GbRHJQ+0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653742;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
+	b=Fk9JQ7xJTv0WHBdzcRfjwic1OBT9HeK5quRhAK84jPH/q3SII9sxQR0oeX4F+g3KOB57
+	 iadYYAyVe0BhTxeDX3/Vu7E2S1XL463RxExJuIBGTNa8y9nG0cKAFxkbNrEW6qMe+eNgs
+	 HzxMDl7uXHRHrnSiaFRPyWnCFaFInTWAjQVdhSlT5Dsd/FWHo7dfRzA5z8gzBf/U0UdwD
+	 YaM80DCvhV8yRUVM5yk/kHIDPTN+ff4/lQnJEbGwqYabys/zmbVy4qraDefqI9uc4z34L
+	 oWc12J2IgwgHKkFskIyjPlNwO4HLETZ+F+NozOzrxF6EwoP85rTQPTsv2Z1b3TGIMFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ;
-	arc=none smtp.remote-ip=212.27.42.1
-Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [212.27.42.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF513606A31F;
-	Mon,  7 Dec 2026 14:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF513606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C09E606A31D;
+	Mon,  7 Dec 2026 14:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ
-Received: from L30177.local (unknown [213.36.132.10])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp1-g21.free.fr (Postfix) with ESMTPSA id F140FB0054E;
-	Mon,  7 Dec 2026 15:21:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796653332;
-	bh=iaor0DSltC0wI1AJkDiC0b/oMP6EuVcdRFV6jMNZQ7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H5SaVjCZSUsj2n5nPrU0SXVA2MTdZtSi34UsNXY4KmDTkbGKNiHPlvV/9xuOUBwGz
-	 KfHkJodT7qKaZmoLY4mkbf1rfWFRhl0rH5H5xJJn9fThjF1uO2rFnL1lO46CMr5Tzp
-	 Lm3Gcbb1ZL6E3FFqEcchguH7jbWNfYhFHlJ8jP+qjtFqzHdyRqq0BmfoWgV1MPmavE
-	 O3MMNw8x0csEpY0Htog4fQ3IxP5SvaxWl/zisFSLLAf9A1SU91PK5HstHBQACrxfmN
-	 m3Rf9FW0m5ddkHSYezFvrT6Dq8ynx+DOYh7nuKNOZzgqigKKSsivADkt2+rASRgf2k
-	 +cqSONExSFpNQ==
-Date: Mon, 7 Dec 2026 15:21:57 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Wensheng Wang <wenswang@yeah.net>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, devicetree@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: add MPQ8746 driver
-Message-ID: <axbBBe9pDFuN5ndu@L30177.local>
-References: <20261207084012.1430605-1-wenswang@yeah.net>
- <20261207084202.1430938-1-wenswang@yeah.net>
- <20261207084202.1430938-2-wenswang@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C461F00A13;
+	Mon,  7 Dec 2026 14:29:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796653742;
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=EDb53DkPGdOifSi2Xb5R2y4rG0NeZCBNQzaASqdrc6Wb1U/7x6pH81+hmoyFZK00x
+	 oyOr5Lv/x/fduqlbslqNhBHWibEOPoQi+C810BzXemgfoX7S7sMfpmpTW+jO807ILo
+	 D1RN0r7+j/6Gnk+imlUS9i9GkHdvtGYpzvnZJSlPom0ZT8K6Ov2hA2UpPaVGOLjeFN
+	 xdiI0gqyeJeFxIDvP6rjh5UO3N92CLG+CnQT+DKx2mBEJBTrNcHQxZ8QH4T4OBisrB
+	 8PXmKl9SXT5c3HM6tN/Bu/bpLE0jdSZOB7BPLJdD4XXN5Fm5RNKgpWM6JX0OvGmO1Z
+	 qjCZhssItpwQw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 06/15] xsk: Deliver packets and return
+ chunks explicitly
+In-Reply-To: <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-7-bjorn@kernel.org>
+ <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
+Date: Mon, 07 Dec 2026 15:28:58 +0100
+Message-ID: <878q21xiz9.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,40 +84,95 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207084202.1430938-2-wenswang@yeah.net>
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-On Mon, Dec 07, 2026 at 04:42:02PM +0800, wenswang@yeah.net wrote:
-> +#define MPQ8746_VIN_OV_UINT	8
-> +#define MPQ8746_IOUT_OC_UINT	16
+> On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
+te:
 
-typo: _UNIT instead of _UINT ?
+>> diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
+>> index 60f01759a1d4..a319e8d83a97 100644
+>> --- a/include/uapi/linux/if_xdp.h
+>> +++ b/include/uapi/linux/if_xdp.h
+>> @@ -182,12 +185,20 @@ struct xdp_desc {
+>>
+>>  /* Flag indicating that the packet continues with the buffer pointed ou=
+t by the
+>>   * next frame in the ring. The end of the packet is signalled by settin=
+g this
+>> - * bit to zero. For single buffer packets, every descriptor has 'option=
+s' set
+>> - * to 0 and this maintains backward compatibility.
+>> + * bit to zero. Single buffer packets never set it, and this maintains
+>> + * backward compatibility.
+>>   */
+>>  #define XDP_PKT_CONTD (1 << 0)
+>>
+>>  /* TX packet carries valid metadata. */
+>>  #define XDP_TX_METADATA (1 << 1)
+>>
+>> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
+>> + * kernel is done with the UMEM chunk of the descriptor, and puts nothi=
+ng
+>> + * more in it. The chunk is userspace's again. An empty descriptor at t=
+he
+>> + * chunk carries only this flag, when the device let go of the chunk af=
+ter
+>> + * its last buffer.
+>> + */
+>> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
+>
+> I like the names here now. Much clearer.
+>
+> One nit here is that I do not think we need to mention driver specific
+> stuff in this file. It is fine to just say "An empty descriptor can
+> carry only this flag", "It is possible to get a descriptor back
+> without a packet (len =3D=3D 0) but with this flag set", or something like
+> that. The reason why is not important to the user.
+
+Good point! I'll fix that.
 
 [...]
 
-> +	if (FIELD_GET(GENMASK(6, 5), ret))
-> +		data->vout_scale = 100;
-> +	else
-> +		data->vout_scale = 125;
+>> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
+>> index 0e33fd4d9fd5..f7db0d6f788a 100644
+>> --- a/net/xdp/xsk_mp.c
+>> +++ b/net/xdp/xsk_mp.c
 
-Is the register map of the MPQ8746 the one of the MPQ8785 ?
+>> @@ -39,9 +64,11 @@
+>>  /* Chunks a refill tops up to with released ones */
+>>  #define XSK_MP_RESERVE 32
+>>
+>> -/* &net_iov.mp_state: whether userspace or the kernel has the chunk */
+>> +/* &net_iov.mp_state */
+>>  enum {
+>> +       /* Userspace has the chunk */
+>>         XSK_MP_USER,
+>> +       /* The kernel has it */
+>>         XSK_MP_LENT,
+>>  };
+>
+> I think it would be much clearer with XSK_MP_KERNEL instead of LENT.
+> What do you think?
 
-The VIN, IOUT and temperature coefficients give the same 25mV, 62.5mA
-and 1C per LSB as mpq8785_info, and these two VOUT scales are the ones
-mpq8785_identify() selects. The MPQ8785 datasheet also has
-VIN_OV_*_LIMIT at 200mV per LSB and IOUT_OC_*_LIMIT at 1A per LSB, the
-8 and 16 factors used here.
+Indeed!
 
-If so, could the MPQ8746 be a new entry of mpq8785.c instead of a new
-driver ?
+> A nit is that the comments could go into the patch that introduces
+> this enum, patch 5 I believe.
 
-[...]
+ACK, will fix!
 
-> +static struct pmbus_driver_info mpq8746_info = {
+>> @@ -182,6 +221,104 @@ static u32 xsk_mp_take_released(struct xsk_mp *mp,=
+ struct page_pool *pp,
+>>         return n;
+>>  }
+>
+> Really nice that you managed to get rid of the locking. Just cross my
+> fingers that it will survive Sashiko :-).
 
-It is only copied into data->info in mpq8746_probe(): could it be const-ified ?
+Magnus, don't jinx it!!!
 
-Thank you,
-  Vincent
+
+Thanks for taking a look!
+Bj=C3=B6rn
