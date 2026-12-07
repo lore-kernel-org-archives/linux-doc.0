@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796659964;
-	b=0TkfBOfsZXk1nqfl4u91tpHaxOmRm9oAuYqmcTEJMwge/I1wKbp9JYWJyvMNAwLHl8kz
-	 3ehu5PhrVKriwbSRb/EVmUcMmHPCg06Uck7SEER5/8t651NCp2MEp3ZWDGw9/wz95pwY3
-	 3wtL+/9aRS1bj229ICQQmBC7E6hZ12rWvKKqGWTF8YbmYdtQMDzgrQAu99M8bA8+zENOD
-	 3pJRf/27LOCyfvZWXL6PmEJNmLzWnJeU2I6nSi7cr+k0xTY5bMfW9H7pqX0IdwZfmsV32
-	 NhX+WMSm44AC3iaVhWB6ZSKTe3prqfrMtCMTgmXoraocGX4HBPY7rBwpubnoUj9FBcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659964;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YtmhiiR9w2GcnsAB35N/rprJWF6PSIXGzhzwAfbyiOs=;
-	b=A2ScMWRKNx/hQ3EIHCX32WbSbMzTMw6x8XgpwA80AKn8psYetP398f6W0Xf1JCHxikx0
-	 l3YPO1IDRU8BU/y44h9YV95KSdVFbWx+X1lWn4dB+Kxd0nLaT1bPhFeHIZEtFdON3le2h
-	 CH+QRhiTlkIRxIjgvD+tWmY4TLJT5ugMkvgixFF5Jw/K+yFl5sI9sEqxAZCtiQQuIuUt4
-	 oclmz6DxImjFg/Q8xTxXu88C3vjs0YzemzwXQQTyrYi0tBG8ktWlS72as4wCraKKqd6O9
-	 b6xJN85H1vDicRhiaztLNcsnK77hm9XzuIrqTedo1HK74lu900u8fs6CMuFI7Xi2+9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=X2oTJW5p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.28
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010028.outbound.protection.outlook.com [52.101.193.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660053;
+	b=MLUx0G+f+sy/77OQ8B2g48UsVeNVSIMyBKO/AlXftrYp7SDnO8o7pZBeafXd2DDqrjh6
+	 vat1Cf0/TvEBymzmWjg2euP7TBAG336CEp1NvtuMTenJaUceu1hTVD4STdDrYK2ovQ+6/
+	 Lrc7hqzWi0wAIvRH6vlaAD4uTFvSmiN3D52k+o5DwUi6+5Gaykj3wtt40tDJ3l2zhigqL
+	 xvlUamolswXQBbk6eQs7Py+YosbHQi7Qb+ZEqpRZveESU3UtQONS/UjDgYHUV0DeaQb5T
+	 m8JWQmMp+8j+hZBNPjxBZgoS1+rR640ZhJ9XIOzeNWIGQtN53FpltINlGbdiaQCTpvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660053;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
+	b=s3FXSiwVrC2Rm4uY84/09s5RNE88Y8aNfxtP0s2I0JzLEERPzpxPQlRbttJYPvNS9ENl
+	 cUO8LuwfOTHMhy/FofCVVGp+W3RY9XjgHELpoAUI/DsT1P1N/lNns78YJC3T4XMEJZtLZ
+	 +Mwx/OnxsOIyw0a+ZPow6/xZPWe3/xmklftRBe/m+RV1Fgu4lP1/4TIE30xtz4Kz61zrO
+	 0pf1ioJ2RjUs/Vjgw9Rr5Nb93OS2JRp5jGubBDwN13OzCS7t895cvExWT1rvMw1GbjkuN
+	 BpbFINLxXZPCdMjVLrmGMdl1Pb3O8yBwE8Z9A68QgPdN4jFmCvupaVXOltQ4RD/Opcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JLl5Ij8w;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AFA606A326;
-	Mon,  7 Dec 2026 16:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08AFA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C4D606A339
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 16:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C4D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=X2oTJW5p
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bxLMERWmqpQhomWXqLWsGzkXeRITVOJUx1WLGcupjXTCFAKM2e7/AoTP9rVHAgglCAFpwBPPM0byv0HPsa7n/n+oi35thrpWld6oP1pB50eA/DFPUVGY9Mdi7IDz/2BCYsd7QENWajb9ev/l6q47JqP/b6hYUhvkRQ/MQZGKba9STsXIInlYHu18Cq9+fbpDyEUJIOGnc+p+i/6mtwPMiQ4ASI0BgXSbj40WIZX6jzL90euja64nf2HzXtA7ZF2ZnCrTKo2CiK8rGjxhfD1FVvPHWMb+fgxApD523f4ZLB7WvCcmxgtM0vo8EM6aC+va4aJIuiwR9C7q7vEi3w2O1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YtmhiiR9w2GcnsAB35N/rprJWF6PSIXGzhzwAfbyiOs=;
- b=hqu2nQb+cN0D9Bm6ocwO5+pDAmsf3Jk8cG2Kja+Da7X49XT/nvwPSVh4+TvQh9PITwXmOrx4lk0aq85kCUHY0mZWJYeEp9gyCcsDfKN2E8lCawKMUb2CPD8xb3NDAQxV35598lHbNpQklBzvdf6Yl5rlo0q7cCm+c7DytJ45YsT/i2ABZLkBdwSqV/5JI0a7j+gMe91CuhdhPaUVJdO0nzmkgJc4XL66ZXOc8yFdPLxyk6o9B1p7YFnqjOXoFp2Jrt3MWGYt27beDZ12mTSR/4kIipIeooZbJBQyj9qDz9GDzJADQkUvm5fEzK9yIDiCDcwVIat0+ECI0YZmTLQ+JQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YtmhiiR9w2GcnsAB35N/rprJWF6PSIXGzhzwAfbyiOs=;
- b=X2oTJW5pY2bV1R2oysO3pnJ9a0A3FQjABLpJ0iZjvK6t1fpCCl/3qc1TvEkHCTlfWviZdJT/DHB9afIj8AuJRTCyT33frXtgsbSoFG3MvbWqJY6bbqi8OyHFDFFNoQP3PDiZ3AgkdkCMvGtPTlPfnR9cv1LsZ5pP46hDcQA0ztL8ef3Piso2LXMdTVL2u84w/sQvrJRznnEyYXoZx1PC5db7Oi9v+HPWkyD/q/7tN0JtrwXJGKgUI76TxOf0rq5pYdoig6FvhXdbWDRNKQqhznekc9jZ+jaGc2TI+nBZ7cLrTlKo76eciYPXXElDkCrw4zDMVF0n/ij4UN5aBUBq+Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY8PR12MB8194.namprd12.prod.outlook.com
- (2603:10b6:930:76::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:08:59 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:08:59 +0000
-Date: Mon, 7 Dec 2026 12:08:56 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-	Bill Wendling <morbo@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Will Deacon <will@kernel.org>,
-	Leif Lindholm <leif.lindholm@oss.qualcomm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	linux-integrity@vger.kernel.org, patches@lists.linux.dev,
-	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
-	Ross Philipson <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can
- be used
-Message-ID: <20261207160856.GB4186851@nvidia.com>
-References: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
-X-ClientProxiedBy: SJ0P220CA0019.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:41b::35) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JLl5Ij8w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796660052;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
+	b=JLl5Ij8wJ3q7Hm0ngEcdwEoWc5DZkGDN4UYIA/4XFKEg3o144REC1zsXizA9ex3iUcp7hg
+	Zzxv6MJ+RIdm8mJ2PxxyjsSzsyFHpx10jKhR8Vdwdxcl4yIj+2cdv/tz3TGS8Nvcg+e6jC
+	uN/c6g/1b5/d2CZaOlWXrt48jTE8L3E=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-260-pL-t4O3yPJ2UXZbYCZfagQ-1; Mon,
+ 7 Dec 2026 16:14:07 +0000
+X-MC-Unique: pL-t4O3yPJ2UXZbYCZfagQ-1
+X-Mimecast-MFC-AGG-ID: pL-t4O3yPJ2UXZbYCZfagQ_1796660046
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5A461805399;
+	Mon,  7 Dec 2026 16:14:05 +0000 (UTC)
+Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9EDFA356;
+	Mon,  7 Dec 2026 16:14:03 +0000 (UTC)
+Message-ID: <ff9316e3-ff5c-4c5c-a5ad-f0d972a076d0@redhat.com>
+Date: Mon, 7 Dec 2026 11:14:02 -0500
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,91 +71,123 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY8PR12MB8194:EE_
-X-MS-Office365-Filtering-Correlation-Id: 93f09322-96fb-4745-2e4e-08df547c66e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|10067099003|56012099006|261026121527099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	DnWFnfBsbiv7AGNeVXzM5CRQxJEZcLeTO1jgf0rs8wRgqB8QUO/A7+K5iOgAGh+DAwxRt7WdHQ1UR6wLIkgLfERsB1bmHfbFopTHSe2ypzOusRIjucfGxIZTLUKqvSp3m0Dynnjfh34SI3r/OJHkwpKTdK7m0KGUEBZlVWRcuJYeFXOmomfp7BO+6z5T/lZPaY5iAaslxNsK80D0KcoGUkS3wPbLc+YAZib+mKsCkE8EgkyuZUHSSzghcMX3sKuGueQxdkDb017czwJJvLcvjcZJPB/0ZdeyKVXBZznLci+vfbBhetbhtjYI7YQLzHSr3LQapCtnT5Ux4j5mC4keYpK7I+WHAUC8u5CwoQBZ2n2GBDNt1rBrWqmiUW/+58+Ti8F7xdz/PhL2HTOPG+Wejq1QZxbG8LeXvGAv06e5dLG9mHIcxXij4OmxIIevW2Cl0xOMlredzdnPi5ncdcnWXBeYBgstACYWYpfHhZD3UkcuTqLCYSpE8TtAjOq/iBWNRQd2v+78+p5h2cV+a5GjXhEfHxu1WfUFMbwuBLD9+E782Mi9Q1BkFdVm5vUz55taHHHE6GashEL+iTmicwfTo+RESu6O5UUtOC4odY3QJLiTeYkc5GCpdgvR70sStvUD8gZ+XwXfnjxH/78qxahyseWOheXLJCo+TmmOaUSNZ20=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6oX7oUITichENeJ+6c4WPDAvzw9NC1gmAkItkNj3VHMrDrLrV9sR0J0YBmPO?=
- =?us-ascii?Q?TKGnGvBmaED6+2z1r23o42In8pZkhH4l5HsS7zpjycu8aN+OZjVqpEmwCXgK?=
- =?us-ascii?Q?YbOggp2fpmXDaj4uf41eI6UPGpSGn5aL88e1oiZ1N2CI54uj1cccb6vfvfiv?=
- =?us-ascii?Q?byqyZnf8znj7iwjwYsruAXyGlewGkqdZDYnShdVm6LOEue7poJRO42iLk9yh?=
- =?us-ascii?Q?wT5prbl+UZZV2VfS4/rYPXPDiROAim72jHAhS46LvLUk6Hmjrde6oam8zob+?=
- =?us-ascii?Q?tiQfLtx6vztkaOVD1Cinw2mOybPmMQGSGDDpaIsA8x02DZKuyDyG+gWQAHkj?=
- =?us-ascii?Q?wljCtw3PRGbSnu06wOeRLxgsVKlzcLVP4u8uYdMGqyNq4Pqh3+ElHbLoc4xr?=
- =?us-ascii?Q?3PD0JVPay2FlQP3uSEWfaVRs6tUEyb5act2PFjxux4AFyaWlZ4FpBraprjZR?=
- =?us-ascii?Q?GHqiVh2pVFYlehxiYG/LQ0ufUfIBjexOyFSwJwqRwCmJjcRhAt7CQPHJDWKO?=
- =?us-ascii?Q?Sz4lcW/XeP31c7rJyZvhNHF+A4l6AaNQNCWkwe7+UiMtmnQJvQRvwP+vczI+?=
- =?us-ascii?Q?QnH9wKj7rBFnaoEOY0P1mESdQkoFIguUGsXxWILj8nj1yBcGeaxwSAIhQiS5?=
- =?us-ascii?Q?BNbNBNANPKYnOAJ0k+QCpRn5FdWcAs6D5LjiP0xaX1HIwYLpHdHKKk3nHeAS?=
- =?us-ascii?Q?vm6JinZEQOiPXscJINX64G/6VOb/kehTO/z++gc5tf5QTOJ59QS1v5DKg34c?=
- =?us-ascii?Q?6opfwptJ5XzoYSRFr9MWdT5fimHcFve5stivP53kDs/xOlyQpWgznSz1KLgz?=
- =?us-ascii?Q?Zai/6gjPRCf3KwoGUD6GZXgFz91Q9J37DkAhwmNDm5SspnEiqLz4ZKhXvnQ9?=
- =?us-ascii?Q?m3zx92xbNnS9TDIgcQvXgJ6PAqe9nGYISmdcYH0DxUuevMtPj1PXzvHWLTJy?=
- =?us-ascii?Q?AN47uF8D9xyskgSeAwIaA2Ks67G7CE9kwa8SLvxiyEy71MujsVoMwM0iEi1x?=
- =?us-ascii?Q?m8fwUnfEmb8k1xuE8spOVwq72cZnOmyueK6VAZFKpm0D1GAdZdeSu1mSsL+K?=
- =?us-ascii?Q?A+/cdlrfwvX5awCg+CYYlUIkeSGDsQwhB3fovBtqV9oZGsrIV2K5cOFItIFK?=
- =?us-ascii?Q?FwShEuhAdox4VEHe3Dfq0Dsmn+FepGdmRPeSstdZvsAXdNnARMg3PPS0HYmX?=
- =?us-ascii?Q?lR2cR9NdAzQoQnatXOz5eSjO6Q/9O+qlxXDJbDp2FN6eKw3wXOLhfVDCrZTx?=
- =?us-ascii?Q?dgYsnagqHFbvfLoBgyhDFbYDOL5BbE9I8Rbh2LvKHqBywqH4jAZLCxYJ83pT?=
- =?us-ascii?Q?N0NP3o1TG9nuV4Gn3kktKpNty9QVtqhjwkSw1mbeKMsyyJDPBs0OnjUuSZY5?=
- =?us-ascii?Q?nXgpm1WPjdKCRBlO4HLRk8vFRTAqnBOY7lO97GEGOKzoC9MGsM2oLYssybQY?=
- =?us-ascii?Q?TtFwhhJtpnN0QQIlIgY0mZ2ijslzCdj2qE8CwwuDX5ZaI9kHFOaO9sCeaw0K?=
- =?us-ascii?Q?gqTh0VtigiZA8aDAeiVxhnDUw3V4Swi7ttz7bJh80TrwqAA3PfVtj5XaM58a?=
- =?us-ascii?Q?7aJb1ilBuWX5PTP8nrhcO79xuDk1zgBzguRIjGx3Fptv0CbPyg4Xh2JqZ1ak?=
- =?us-ascii?Q?EvH100SbgDWluaoKQsZmqBRhDJcx2aHJ9wOJP6gmXpmq2Tuggv2huf4aJTQ8?=
- =?us-ascii?Q?I/cHgVmLTovYdUYmht/jCtZxf3f+/kI9Wqqqx4TAgZ3cxDsR?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 93f09322-96fb-4745-2e4e-08df547c66e9
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:08:59.0553
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8zOe7yw3RtFg2gDATB96nXrEQWxU63edlIi+TFEPH54GlddQ/ivmExrMYWmym4AT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8194
+User-Agent: Mozilla Thunderbird
+Subject: Re: RT/DL tasks in isolated cpuset partitions
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, mumumu0722@gmail.com,
+ Juri Lelli <juri.lelli@redhat.com>, Steven Rostedt <rostedt@goodmis.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Gabriele Monaco <gmonaco@redhat.com>,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
+Content-Language: en-US
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Mon, Dec 07, 2026 at 04:48:52PM +0100, Ard Biesheuvel wrote:
-> Hi Jason,
-> 
-> (cc Leif)
-> 
-> On Fri, 20 Nov 2026, at 18:52, Jason Gunthorpe wrote:
-> > DRTM is defined over SMCs, but if the stub blindly issues an SMC the
-> > machine might crash. To do this safely and automatically, the stub has to
-> > extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
-> > then check with PSCI if SMCC 1.1 is supported
-> >
-> > Implement a really basic ACPI walk down to the FACP and pull it out.  Be
-> > strict about parsing the ACPI. Put it in the drtm file for now as it is
-> > the only expected user.
-> >
-> 
-> This is fine as proof of concept code, but not for production.
-> 
-> We shouldn't have to parse ACPI tables to find out something that the firmware
-> should be able to tell us directly. If no protocol exists today that can help
-> here, we should define it and make it mandatory for systems that support DRTM.
 
-This is only to support the 'auto' mode, if the user requests "DRTM or
-fail to boot" then we don't need to probe anything, we just call the
-DRTM SMC.
+On 12/7/26 9:43 AM, Keisuke Nishimura wrote:
+> Hello,
+>
+> While testing RT and deadline tasks with cgroup v2 cpuset partitions, I
+> noticed two things about isolated partitions and wanted to check my
+> understanding of how they work.
+>
+> First, with deadline admission control enabled, no deadline task can be
+> created in an isolated partition once there are two isolated partitions
+> (or an isolated partition and isolcpus=). All the isolated CPUs are
+> attached to def_root_domain, and __sched_setscheduler() requires the
+> affinity of a deadline task to cover the whole root domain. Since a task
+> in an isolated partition can only have the CPUs of its own partition in
+> its affinity, sched_setattr() fails. For example, with partitions A {1}
+> and B {3} both isolated, a deadline task can be created in neither A nor B,
+> while it works in both if B is changed to a "root" partition. A user
+> reported the same affinity issue with isolcpus= and a smaller cpuset [1].
+>
+> I am not sure if this is intended. Perhaps, it may be a side effect of all
+> the isolated CPUs sharing def_root_domain. One possible solution would be two
+> have a separate root domain for each isolated partition, although I am not
+> planning to work on this right now.
 
-So lets take out the auto mode from this series and then we don't need
-this. We can work to define an EFI based discovery for SMCC support as
-a later task.
+The effect of isolating a CPU with isolcpus= or isolated partition can 
+be considered as putting each isolated CPU into its own 1-CPU root 
+domain or partition. Perhaps the deadline scheduler can treat such 
+isolated CPUs as such.
 
-I did not think this would be well received, it is why I left it out
-of the first two postings, but Jonathan asked to include it..
 
-Jason
+> Second, the cgroup-v2 documentation describes isolated partitions as
+> "without any load balancing from the scheduler". I saw RT tasks move
+> between CPUs in an isolated partition. My understanding is that the
+> documentation is referring to sched-domain load balancing for a
+> fair-task, and that RT and deadline tasks can move within the partition
+> via push/pull if their affinity allows it. Is my understanding
+> correct?
+
+The scheduler should not move tasks in isolated CPUs from one CPU to 
+anther. If there are multiple runnable tasks on an isolated CPU, the 
+scheduler will still be responsible for switching among those tasks. If 
+there is only one runnable task, it should keep running on that CPU 
+unless there are other interruptions like interrupt or NMI. The task 
+itself is responsible if it wants to run on another CPU by changing its 
+affinity to force the move.
+
+
+> It might be worth clarifying these points in the documentation? I have
+> included a draft patch below and would appreciate any feedback.
+>
+> [1] https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
+>
+> Thank you,
+> Keisuke
+>
+> -- >8 --
+> Subject: [PATCH] docs: Clarify RT/DL behavior with isolated cpuset partitions
+>
+> The cgroup-v2 document says that the CPUs in an isolated partition are
+> without any load balancing from the scheduler. However, this is only
+> true for fair tasks; RT tasks are still moved among the CPUs of the
+> partition.
+>
+> The deadline document suggests using a restricted root domain to pin a
+> deadline task, but does not mention that isolated partitions cannot be
+> used for it. All the isolated CPUs belong to def_root_domain, so the
+> affinity of a deadline task needs to include all of them. With two
+> isolated partitions, no deadline task can be created in them.
+>
+> Update both documents.
+>
+> Link: https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
+> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+> ---
+>   Documentation/admin-guide/cgroup-v2.rst    | 10 ++++++----
+>   Documentation/scheduler/sched-deadline.rst |  7 +++++++
+>   2 files changed, 13 insertions(+), 4 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+> index 9e3c67b02ae2..2db3ba996821 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -2767,10 +2767,12 @@ Cpuset Interface Files
+>   	determined by the value of its "cpuset.cpus.exclusive.effective".
+>   
+>   	When set to "isolated", the CPUs in that partition will be in
+> -	an isolated state without any load balancing from the scheduler
+> -	and excluded from the unbound workqueues.  Tasks placed in such
+> -	a partition with multiple CPUs should be carefully distributed
+> -	and bound to each of the individual CPUs for optimal performance.
+> +	an isolated state without load balancing of fair tasks from the
+> +	scheduler and excluded from the unbound workqueues.  Real-time
+> +	tasks are still moved among the CPUs of the partition.  Tasks
+> +	placed in such a partition with multiple CPUs should be carefully
+> +	distributed and bound to each of the individual CPUs for optimal
+> +	performance.
+
+The description about real time task may not be correct. I will let the 
+scheduler people to confirm if that is the case.
+
+Cheers,
+Longman
+
