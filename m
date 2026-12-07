@@ -1,111 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658438;
-	b=lXGTaOLc+tCjc1HDWkLcfAYzIRcBcuEeTRQUJI6a/cxMLI2NMgdNl8h6hKOa5/mkXWgL
-	 Wq5XcScEWIFgwxyrIBrwlHnMdm33qW7GlG0/tRMP8ks11wWSSY7qJ1/CKBbgT9nZAIOij
-	 gJ1Poz/g5I5o92tV/IcfecHfXyqrRwrzko217/V6bMUXViczE7sj6ttuj3wiR6HNADLra
-	 yHxrbg1fkwQURi00Wapxausy28+dAMlqGssgsZrybsvnLAEsvVMGsrDxOhY1u52/JUatA
-	 aAwiZqPsYBVqNsQC68cJ3cOL2JpLyDR4R/HhUGFfDRxTvOQ4DKlTVXU5ypfSHBsIuvw==
+	t=1796658561;
+	b=cRwhcOFIENVqOMC2BIRlj+G6v7OCgpixL67VI1N70n8LrEEQm1tOHvchHxYu1LQaIv/9
+	 BPqbLwwFD0xlgFsUMjIbQnq3mOuHWObejw7HvElHvCPIxIhvwm66Sk0R8lzYb5ZBSJrH0
+	 +sUzOw4Rvc0QHxhNLDz5iBrS7PEB8IN7+C6OU/ATquzbq1mmYwB5/aeZoDmfCCYztWCkO
+	 j3+NcZI36KrxAfRI1sCagqw/ncFWnusRV0VhYNgsESA+DpN923eqDkiuaZ5Kxb4AGu72x
+	 OK3MgF3Yo4guJEsAHmskN7bBImpRR6T5Tl9cMBEKAcq8PCfmf++s0eBAMSf/5UhzS6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658438;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
-	b=lLwJldUe8Og9tS5oQZpfbjdb++uUEE2qmrwAPqmGNjIzwTeOekN9AYocAmogZEu00eQn
-	 8X7FdV+Vl1maeV29/9AXeCPKNpZjuymex9oZFVZUXE9OUn7U0upFla87LLGhjeXioknRI
-	 iBR4fGoDtsrqkdcG++9aGYIR5DhwX3M+FbPaUmYE+CpUvnI/W97e6pMKqZmfY5B1HtU7g
-	 B9eFQwQxZWpR6KEHZUktBtxqEluONWK3GrYIarn0hzTfrpC4oBkRdrE9do7R7VIimiK2Z
-	 cpoq54M93/joAw1MIA6zgjAW/DTEozAd69eyzd38ffQ18kk8cQmvjvQUuA+9Mhg73Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658561;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
+	b=SkKkst3s64/UqOtAPw19zVAapTgeIuAsBP3e/o9/T4P4OylqaXydC7yCtRrf+El7L6Bc
+	 dNy/wEk1X1IYUFWJdgi0b2C7khJ/J1YxQziJKsXZUOa+MA+PHRrrjcoaMC5NR5wlw6i31
+	 3bEOCg8KFD9a+eSxyBZhZOwOEj+t+ZkHPsq+0M8/dUi5roVmwJIULs1Ou7b5Y5uq69Tzv
+	 U8T7+ygVQl1hzJbpbILZkSWqf5KHT1edxvCiihn/Do5n5L323BOpSn/Gzqq3T1UxV3BMw
+	 wkgKuoJ68ROM0m++8FvepshmiBoRniBKcGUjjQ0gXFz/14G92PCEN+q4qoKp2ILGglQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E75606A322
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E75606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DDB606A31F
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 15:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so25040135e9.0
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 07:47:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796658435; x=1797263235; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
-        b=rEVmE4pQjTyjwO0PX869eS5X6sQMvKWJLuGtQ6uOsLpuzUn/hptwoSaGaCT+TNdn3G
-         e2FIfLV5/bzrjq90lKpEq3sAaLVXI+JVYW4E+RFPsj+pEX/UoKNIEbBpIJDJuokPm+D4
-         MM81C+80SqJbRBP850x2yaFL9eiDwfT4+oY4ov9E0JuaWu4hgf5dMIagZtuDaUIvgIvZ
-         5b9mCJy1pJhmmYuZ9feFhrhiuFN19YvxRGXmebrrb2axTlLplZ2sUxrXeFvvGoWH7Z3Z
-         kNJrvQ7Mh+544F+1E0+j5fkbczkXZRgjcLO6L5dYC0bO5rEADBO6xzmrmxTApex9HbiC
-         q5vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658435; x=1797263235;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
-        b=MgU2gilmzNQ7ifMFz7E8lKRfdlu+1GdHSy6i+yXV1ELBtHxUw3nXj4NMHvOxqwNgTq
-         rer7vqr8MFuWkPLDZV0FVUz+nAPjqJkSduLCsoKsqE23tEV05C0yY5VYDH2JbBt1IseU
-         P8NkeuWWGUsdW+SAnZvugPiSZwfuqFrirdk/opCo/mojJTFfaiVTG653QZ5r6XQtPld3
-         gqGbSQb84dSC95qgjgH/qOFYHX9MvngaWLKVRmcMBIm3lnl7IxkcKrhLwVO1woKTgVku
-         cEEzroy5L4kj2C6Teea8DjRApeo5Tgg6tMJgF01VuLghEff7rT/yZMQ+3n1hLXbgiWpG
-         3kBw==
-X-Forwarded-Encrypted: i=1; AL+hErFDJ9XpeBZWya+DI3djnyUB0DmQm8MemKQjask3Q5nZGEyJ6D/k3/Nm9lsJEd8b0UK9jhT+V63Lc18=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3V1GM1h3uFHOF8yR5OgSIyen+pK7CnwXnJNfDumWghHipBSJX
-	JMwtYSoXLCVQJwzhpf8zqxXZ9G20epv8jzPf/l8H849SNuy6DN2cdGhardfBcA5AxW4=
-X-Gm-Gg: AZFdTZe/Fga60B7IOPh0wqbciN0xiZCz4RY/K4As7F8z0jJ6Box75MP69m4idju4O6n
-	6NcIG5S6yR5m6tYSBydZd8yKprEoKWdk+8fqpRllgfyFl0Ov+9K1Fsn3eZlFIfX+imBiE837IUu
-	4DE3pOLu32pVUC/v3W4UpJV3cAMj+82WRjieMN91EzSSIGm1vg3WT235uZwFJWFPNnXyjjJJzjq
-	HaaE5wrF3QmK9dXH8ksn8k6/bAFB1w4moYlbLXxGKizA1z0bPpuk87z8XGmc9wU/dJghNZubnEe
-	xLdbqg3xv0mnAedYJiqzrg981mp1Ok0CCEoZ3VRCa6EiDrMCPfxyE88D7esvNs4g0RjniAEMRCm
-	BzAFjcVkJFC8Bi2+DUpUsHdpQyf/ZG5iUleEPWgX5M2oPQcY4WBAWqJpOoJTJpSuvTfbhmoz/Vh
-	j/ot5YgNZVIHUQ2wtLXVnXWDFFO6YjShcRtELqbkrbhDsiJOnic/BnXI6X9GtfjgCKJJcKTczRG
-	gxgrWc81fn+OTzojNPGH+4CbDTkG0N+VAxNuVQd6BlsrpViSyXayorcN0w5goTPN2zd3/r5MKKC
-	qcWYq6Le/fNYyt0GYNBjPjnOwFQ5Cge93FRD
-X-Received: by 2002:a05:600c:3544:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bbeb8bf40bmr222652735e9.6.1796658435586;
-        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c68f0sm141516405e9.3.2026.12.07.07.47.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:47:10 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axKOsolwxcVp0oxE@FV6GYCPJ69>
- <axL5AoaIN8KYeaT8@intel.com>
- <axa5KNdTgiGop9RV@FV6GYCPJ69>
- <20261207135522.GA4186851@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7371F00A12;
+	Mon,  7 Dec 2026 15:49:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658560;
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=j0wFwKXSlBSA9aqmW6789X6bOOeoSXJWOAWXHSR5NXM2alKND6ukVWK5BNxafVZ1K
+	 6vpbZgHOtk/uZKlxrsBxgOMYV2qTY9QeZEQ5T/o7ofhCAKisDHu0nhnC+zOZrW8RjU
+	 sm0Phl1e6eByc3/LLH+UEaAEz+CANJtF3VGbpzTPVkZI6UXGuRZ8lsTO4dbESzX70I
+	 qQBFDW9i0o+YWIbm0StYmIIjhkc2oDlhNL7e/IvcNW4jffPBEWEKGlXFlWnLJ0SXqp
+	 kLCFuetwL+Ow/fkd25/lj6aB9oCBeQxyU1tn9X7Ey9MsizMK4cY3SGIWQKeTfPl8pz
+	 vGFG52+yzWXSg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 38324198003A;
+	Mon,  7 Dec 2026 10:49:17 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:49:17 -0500
+X-ME-Sender: <xms:eNUWayN5vikp4PugrdYy6IrSHhf1t9WUfXVXupdHi_PvMcnI2NVi_g>
+    <xme:eNUWa6Y7dJpk1wlGf6Ic4iQyLJUI3rvxtWbkiD2zu_h8aMPE4NFVXvpvPumgOWvH3
+    _RZcdjNrJ-vX11M2X5skJ6EJheo6gxBehns4X5bG8b_QLWiyOQ6VvTg>
+X-ME-Proxy-Cause: dmFkZTE2a6DqUWkz6+OA/JI10iMeSMO+NgwmbEHxz2Qjp0RnV6pCMZFmF3dHCf43KZbS3T
+    SKjswWa0qmNtEIfcy1icDphMFoTxXM7LIxTY4jibAKUym2dSuRaxJE33NeRJYQIJj/XaZd
+    BurbvTd7V3JbGIkSUslvhyp6wb2Ev9r/Djv80c8ctQooL+lWQO7BaAEBrShEGDNtUtM9LZ
+    GzTEBUUa+lmGzb102DZZS0fPw2UQF6XgwBWvjQk6gAgWwoUrBICN5Ni9Ku1XOUYIEfvfNq
+    l4huhryNZjbpnxLA7OVJ90h4xsPu0RLqn5j8Wg/2+Mq4TSjmSqQHQzjpG71ZZJA6apq8ny
+    yYRGeegGoQZHI4CgFnKjmiqaqbGpTqPfLU1gGwg3GNI3+DIeWWPypAfO0gD7XpZTbEVxo7
+    rUK+7HCbEAAdUL8GB9d3XR1ALdTSc4NqPQfpiHMYhh+Ls/uvyAbag7WOiMST6ralGrCLc5
+    P/LCAsDoa5LwiVqPWeTG9Nf9J1zM19oOANoSZQimspWASKJ1SQ8wULtUHph3iKQdFBILAP
+    bQOHuZU6q4U515FHbaFoCc7xq0hYTzLqckUK/VJgEDzYLWTQFqkHG/TN8IKKGbc/CpqY4M
+    Mxvl6l1WO1ZDx0nLbldo6PK+F5EiRSE9jTsS35hcT//u6yLWShnJ4oCUSpHQ
+X-ME-Proxy: <xmx:fdUWa5Ffalj59k0MNL6hiyd7yIhCGMLLSownUZ9gVVoMRnbbaraDJg>
+    <xmx:fdUWa5KIC97MsfZMKvqB_DnTol34E1oK20gcH0TprAaUzgn5SJEWjg>
+    <xmx:fdUWa5YeXDzdX2U__EW8Be1uIjnco5B2wfgsHzRmcdxHIcKN2qC5ag>
+    <xmx:fdUWa-qB48a2lVINhb6mhPxu6-uCnL6pZY95XxJtaOiJdRRIdRTiGA>
+    <xmx:fdUWa5EN3qi0zniclRwIqMuEmoUX8JYQ6r7M15wIkbJo6YOTYqPa-Q6D>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E1EAAF80093; Mon,  7 Dec 2026 10:49:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,130 +77,52 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207135522.GA4186851@nvidia.com>
+Date: Mon, 07 Dec 2026 16:48:52 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Jason Gunthorpe" <jgg@nvidia.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Jonathan Corbet" <corbet@lwn.net>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Justin Stitt" <justinstitt@google.com>,
+ linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+ llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
+ "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
+ "Leif Lindholm" <leif.lindholm@oss.qualcomm.com>
+Cc: "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>,
+ linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+ =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
+ "Ross Philipson" <ross.philipson@gmail.com>
+Message-Id: <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
+In-Reply-To: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+References: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can be used
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
->On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
->> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
->> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
->> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->> >> 
->> >> [..]
->> >> 
->> >> >>> >The comment should be improved to define what consitutes a 'format'. I
->> >> >>> >was advocating that the format should define enough to check the
->> >> >>> >signature and the challenge universally.
->> >> >>> >
->> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->> >> >>> >
->> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
->> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->> >> >>> >challenge and uses the CWT packaging which defines how the signature
->> >> >>> >is placed.
->> >> >>> >
->> >> >>> >I think ARM uses this format too, IDK what AMD uses.
->> >> >>> >
->> >> >>> >The EAT itself should have information inside that describes the
->> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
->> >> >>> 
->> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
->> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
->> >> >>
->> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
->> >> >>supposed to be self describing so userspace should be able to
->> >> >>understand what it is after looking inside it.
->> >> >
->> >> >Okay.
->> >> 
->> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
->> >> find this anywhere. Could someone from Intel jump in and point me to
->> >> where this is claimed? Peter?
->> >
->> >Hi Jiri,
->> >
->> >The public documentation is not out yet. Intel should publish something
->> >in the near future. The DICE-based quotes will be in the CWT EAT format,
->> >but I think the exact details are still in the works.
->> 
->> Okay, thanks for confirmation. I will make this a generic cwt-eat format
->> then.
+Hi Jason,
+
+(cc Leif)
+
+On Fri, 20 Nov 2026, at 18:52, Jason Gunthorpe wrote:
+> DRTM is defined over SMCs, but if the stub blindly issues an SMC the
+> machine might crash. To do this safely and automatically, the stub has to
+> extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
+> then check with PSCI if SMCC 1.1 is supported
 >
->But just to be really clear, use of the cwt-eat format would require
->that the eat be self-describing, ideally in a consistent way.
+> Implement a really basic ACPI walk down to the FACP and pull it out.  Be
+> strict about parsing the ACPI. Put it in the drtm file for now as it is
+> the only expected user.
 >
->IIRC there is a standard locator in the EAT that you should be using.
->
->I'd really be happy to see drivers come with dumps of what are in
->their tokens before we allow them to use these generic
->interfaces. Just so we know it is being done properly. Maybe that is
->too much of a dream..
 
-Okay, I'm starting to be a bit clueless about how exactly to lay this
-out. I used AI to decode the CCA and TDX DICE samples. Here are the
-layouts at the same level of detail:
+This is fine as proof of concept code, but not for production.
 
-Arm CCA, delegated mode [1][2]:
+We shouldn't have to parse ACPI tables to find out something that the firmware
+should be able to tell us directly. If no protocol exists today that can help
+here, we should define it and make it mandatory for systems that support DRTM.
 
-    CBOR tag 907: CCA evidence collection
-      map key 44234: Platform evidence
-        [263, byte string containing CBOR]
-          CBOR tag 18: COSE_Sign1
-            headers, Platform claims (including eat_profile), signature
-      map key 44241: Realm evidence
-        [263, byte string containing CBOR]
-          CBOR tag 18: COSE_Sign1
-            headers, Realm claims (including eat_profile), signature
-
-44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
-number for application/eat+cwt. Both members are CWT EATs, even though
-neither has the optional CWT tag 61 [3]. The Platform token binds the
-Realm signing key, so the verifier needs both. In CCA direct mode,
-the Realm member is a bound claims set, not a second signed token.
-
-Intel TDX, DICE [4][5]:
-
-    CBOR tag 61: CWT
-      CBOR tag 18: COSE_Sign1
-        protected header: signing algorithm
-        unprotected header: X.509 certificate bag (x5bag, label 32)
-        signed claims: eat_profile, REPORTDATA, measurements
-        signature
-
-This is one CWT EAT. The nine certificates in the sample are carried
-in its header; they are not additional EATs. The sample carries the
-challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
-
-Intel TDX, legacy DCAP [6]:
-
-    Intel binary Quote (no CBOR tags)
-      versioned header
-      TD measurements and REPORTDATA
-      quote signature and certification data
-
-The distinction is at the outermost level: CCA returns a collection
-containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
-TDX returns a binary Quote. So each needs to be treated differently.
-
-Any ideas?
-
-[1] Arm CCA token draft, top-level wrapper:
-https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-token-05#section-4.1
-
-[2] CCA sample:
-https://github.com/TrustedFirmware-M/tf-m-tools/blob/2508bc0da2e6e71ffc44700185743a3b7bf8d439/iat-verifier/tests/data/cca_example_token.cbor
-
-[3] RFC 8392, optional CWT tag:
-https://www.rfc-editor.org/rfc/rfc8392.html#section-6
-
-[4] TDX DICE sample:
-https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/testing/testdata/quote_sample_dice.dat
-
-[5] Intel TDX Module Extension for Quoting, Table 3.8:
-https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf#page=19
-
-[6] Intel TDX DCAP Quote format:
-https://download.01.org/intel-sgx/latest/dcap-latest/linux/docs/Intel_TDX_DCAP_Quoting_Library_API.pdf#page=39
