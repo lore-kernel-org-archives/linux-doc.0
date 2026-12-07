@@ -1,131 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=ElXjVASqfULCjH9911hJseMGOrbIHr8SRebKlYpDW3Z1995Ti17L5rjK+XE1HoLv8bNc
-	 pFAhuWwZWLGbDI2jdhOvZ00jUzRAgRRKejU8X0yM+gjqj9oiuAjmZb43ie//IbNcRS4ip
-	 9chRIlFNWLBfET7jIQUp1fA+7+Iyx3gEJYU7tU3XcEngWwqWtM07/dX+km/hYGkDKN2dZ
-	 EmXOZ4icVb3gClqbrt8jTAY4HEkPyRimKG0b1aT7bkbkrmps8qE+bPOSNf14Sb/7Ed2Ia
-	 Hrt7J65sGRM2+20WTFyDJUDby9Q3d/qGR4Gtspr1TGq/wgkgCdZVV4X3GEID1r/Shqg==
+	t=1796651370;
+	b=FjZO3XozWJKXbdH9De4DTR9lY6Jj1fS6+Gne60tcDv4TdN8WhFBbisZjbA0vh3oZia0z
+	 C+n9RAPqhx47WpzT82KtiV99g7PLxHSyZ8IeAHzO1JGzeCNTcPHoEzCYevS/e1uZxiUzK
+	 PxLMR1Rf/5a1pcsrTztStuzhejZeKHRzj0cZKJzlEe8CSHU5Nd4o3hwURO5uTwsHDIMLQ
+	 DFNFgUMxk8pbAIjDUR+38VtfCAxUYU2WrV87bONl6XoydHbQpnqdLuswQ4ADNj7SzOzJY
+	 czaUiWLf6PgNkp/kJXR1QqGdT2JzxWnSGivMLx8PHxy47al2WSJI7fgV+xSsafzYYrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=CQyrflr9djug8dzz7IAV80wGRsrn0lcpn/l7SbUN8AHc5e3Ol4H/HtFmkKWt3RklnivE
-	 KlOpEb2//EZnXAjHFyIcEpGiJheQu87S2X14shCbtZjcTbMpN8CYDKXcoW+iZSEaNBFzG
-	 8BvfHPNiKMoALMOzCAKHqMk5yNx8S2LLwMAm2gLaDWq93aFum0Z6nEtl4SjL7bFuAe1GF
-	 vC8YpIV02Q6nb1SRdD844yxEJMaNexbk7tWT8VWFuHjj/bb5z/aCfM2S9k/3p4ezuSrLp
-	 l3egezdarWADtQ+kWepPCZhV7w8QTw3EYch89n6LkVfGQfFUe2dp9kUnU+Y4T2DvYGg==
+	bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+	b=XJW4UWI5h5OHn7kSbr476VcwTbZSB+wL21MeQEcNeT0WMio2GEDht149I+rMYLIQRmHY
+	 zPNLYVh4S6oQ/GGLfh/hgMKru/kpQ/JylSmTRm2UYwmowDw+5Vj0QpkqgeuXskNOW2vsH
+	 PU7tofzt0L979UNDj66FHeh6NiF3RVKDDtBhdA7Lr7zejs8BDNelBIo/Fs2VM7fjYv6y2
+	 Ca2hjNw/0MM5OMWfJeQLBfTU8ojH/RVH7qJVpG62cD6zGqb4NMqlzi/U2NxvUpNAElrUQ
+	 Fqi4rXULnlb6XMQyV9S7NAHTcpwZDuLmWNUIAi7QIGnVlLq1yj8vnudVIqYgnjmi1iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=fG2gB8Ni;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D35606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D35606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55CF2606A31F
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 13:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55CF2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921cf98f9e4so18801156d6.3
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=fG2gB8Ni
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so16621655e9.3
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 05:49:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
+        d=resnulli.us; s=google; t=1796651368; x=1797256168; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
+        bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+        b=fG2gB8NiLDUqQt6r4j8qPENc6WdExWchuOiAb1XWARGB1/Ayarj0NV+g+Jpp15FYeZ
+         9cIPX4Btf/aejQ/HSxXYxofB42ArzN1jenUs6PGSecEX3rksfgwPu/dTMc4Pdqh3KiuQ
+         CreMLTOa89qhQQ1OCDnU2YdU6Cq/+9GqqeVISYdfGotKYqa2v6uPzMmaosFGQJY50inV
+         xl5c4lJwZC1YKhKOZFS9HiS2gl0OS4wmtkNQ2/h/f/9BEaBb6dXzxKfTV5c0sXpS1P2Q
+         Qvl1V5Fo4sv3U/HL8Wz7w9hTEzhambDwbxFLXpnXu+0GPjV8DeN/cMpH2pObARlnzsFG
+         4tAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
+        d=1e100.net; s=20260707; t=1796651368; x=1797256168;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=dirTr2RZEi9WQPWQlarE019j0da7VKZueODvqZoKAhaSMbiy5PTDb7fM8ufmEwFfyF
-         3Lnoauj6xWN1vYmJvrIpFNsRGhQQFxzs7aFzgOcSFyc6EW7XdQkEQgXTnxmA3+XvYsqG
-         dWHjDAXnjXeLc+kAf1+VC8CEnOPjgpx5WbqfBgScjphS1lEiKJOAiRNm6g2t1ZUqVHG5
-         uhBVp1XWwcOo85oz1FcvsEakOkgqcEvf1P49EpZ17UGWoLE7lE4sVDTXLp2VyrVud4Ve
-         VDj4h8AoGt3GYrbCJO0r5yrwJPWzuvlezxesXyKbBkedtxgMLtYuIiNXut8benH2dXyD
-         7trw==
-X-Forwarded-Encrypted: i=1; AL+hErFwTun9WcHOGQsFYDsZAjyH0ROw6UPD6gJqMYznYcOHlWD+1TRZnvxYJ+A0nl7C3SEc6UZek1yR4fQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOlTCN0tJXjGyQG3xN0GfP23XbbRRuSwV5E/0pHTBLIB25Y/Kb
-	k4WwISSPvk7EdfJEg0KY+9KhK6gl1Hxl1CJgxd6gVEffsfIWprs8OS/v7jVOr5VdaJA=
-X-Gm-Gg: AZFdTZeyTD77YqH4DFtiCeKDPXuqRp2THSgWhRIn0ErDKlkCK2DpkCX1fXkOiJNfRZx
-	f0l+j0z2RwdL36MOsdp1J9EbsDn5JXp2O7utw1SwQsDfNz3gLqL+04QSfMqzlk8Zvh+a0FWyQ5u
-	J1AYFHOxP2dC0x04MDd72+3J1ZFhntWQ0NTCVWjxBQV03Eu7OuLr8aLu06j9OtfbuIRYrMQcEGn
-	N4yjhs1QqYNjqhCtEP2plk0/8eVifVtDzOeUYMoA/2403u7E568ee4IH4VjQiJNQT4WRVjvPNf0
-	hZ3eY1DGHJ0YoL1xTZ3cCFOXEvj6ULgC/yfAYP+t4M305FkTrwpsl6VyAB3DbX5OAqi4AQYgoka
-	4lcPAS7FjoQGjS8MKHPtFPwLektQtWjazc30LReTk9KuEi7EYTYo8kHwqn8XJ5p5bjJ9xBdxxhF
-	hkYAzA5ibjTPwNTKEoOhprMxcBWBIqDKvZInfDXNtWAa9n+j6vgMAE4JFT++B2/QcpFvMC4afKO
-	7xq1cOzXOfUw0RclyhG6BuvEsU9jnK/qyTS44cUmb+mxDSUqQBZod9eshu/guYffPojgsPEf/9Z
-	MiYOnkN85+v05K0VTYogrQHXyHRo555KVu6anB/1zyNYUH+CU0xHQmGuJr2feTDJX9IJbqq6bcN
-	bHRbsyDAiMApqHqeraE10zicB+wnf0PE=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
+        bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+        b=ZsI0RJRPDRPrLcNnFsCq5kFmBCpN3cVqxOp5SC9VEYP52eo3LY057erjwis3ukgT4O
+         ZvIoaUrBmuQ4jMq7hCS0UiwVTkW29J3WWGiO3t7WgzvsaorgCri3fRSYqbzZdSWtKySb
+         K8qKHmj5UTbQ7+ALn+L9YQLSVwhzBMF76zsiR8m5J0UYJ9f/yrjl2fbwhSsfFLtKte7H
+         hj+o3U2KuY23GPNXpmiW5LGtih+kK2+ydE+I7Ypb9S8uEnt9zS4qRPvg+L/mgBEC2QLT
+         J0TVwIZapdqSFpH0IDEK1u+q/VyPQwReUee8zInn1GOiA+1EaiM3riiNdM8X7qoWrMxc
+         /Y4g==
+X-Forwarded-Encrypted: i=1; AL+hErFtJDB4BrYeFG/3lexCZl+FwV26gzL/TX9ZkFxpvbnVR+QTiHD/foOHh7wzCLCJ30H00CaekGKn6UM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LQMmCRhNY2ISC0JF0V/grR1740eeczhQoxDxtdv2+omTxx5wB
+	WLGn1PuSrbI0pbWtGneMAvVcraddyPTk0/Izp/mSPrE0oXIBlqC16BV+vm55xUvuu6U=
+X-Gm-Gg: AZFdTZcllrDEIop2JwZIpw7/87ltoFJEfroJIygH5RPZ6K0Rl0Zubxx4PXFGyf21hB6
+	a+mNHQo66QJaPOpVG6fEqX/CfmojKeLmVbVeBV0PLjqfy9FFN3Ov8muv2szSzvfx/7a7ij0l1At
+	7Pd0a9p+yHxxeXWJ+76WCHe7U4WEm6tZyLBbGEfGpdnvApn5KabylMPDmhDYbZUlJNvHYPUomPd
+	IrBZH1nHuM3LPn1hiQNEh+8j9JkpRrlZKDMww571Qrs6tXFokgqfCIYNSqCQxpTvAKdh1uFR1Ia
+	QGKMgryM1waO4ZDw42xX0JJu7XOK4LK7OKxFAWJDvPvcbCwqM5oLbsK+jKwkk566BKQheZj4AW8
+	+XgqyDTrs9CFOZgoG9WwNk/+q8zJwcFKqAzAZbm8PhxD7yiXms7lgMi7ThUeddCpI4QV1fkHVqG
+	1Jo6M56ykL8Cr8ivZ20D/xU1O0KWOqG8AxfH+7VxVc5/KQxC14qffI0nuu/hPYpzHhWGwxqepQH
+	LtBpj5VGWbVHJtVSw6sO6qH75eCFirXrN/rpR03Q1iR44RM2Jlzt2eod+YXpJuXSNpMNTq+REfb
+	83TPExvAu3Hrpwl7M8XKhUpmjEqVF2jA2YaO
+X-Received: by 2002:a05:600c:3b1d:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bbeb8df168mr196804825e9.33.1796651367573;
+        Mon, 07 Dec 2026 05:49:27 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm267145555e9.13.2026.12.07.05.49.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+        Mon, 07 Dec 2026 05:49:26 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:49:22 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axa5KNdTgiGop9RV@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axKOsolwxcVp0oxE@FV6GYCPJ69>
+ <axL5AoaIN8KYeaT8@intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -137,45 +115,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
+In-Reply-To: <axL5AoaIN8KYeaT8@intel.com>
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
+>On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
+>> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> 
+>> [..]
+>> 
+>> >>> >The comment should be improved to define what consitutes a 'format'. I
+>> >>> >was advocating that the format should define enough to check the
+>> >>> >signature and the challenge universally.
+>> >>> >
+>> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >>> >
+>> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >>> >challenge and uses the CWT packaging which defines how the signature
+>> >>> >is placed.
+>> >>> >
+>> >>> >I think ARM uses this format too, IDK what AMD uses.
+>> >>> >
+>> >>> >The EAT itself should have information inside that describes the
+>> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> >>> 
+>> >>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> >>> "evidence-format"? This is a bit unclear to me to be honest.
+>> >>
+>> >>I think for now we can just have the packaging, the "CWT EAT". It is
+>> >>supposed to be self describing so userspace should be able to
+>> >>understand what it is after looking inside it.
+>> >
+>> >Okay.
+>> 
+>> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+>> find this anywhere. Could someone from Intel jump in and point me to
+>> where this is claimed? Peter?
+>
+>Hi Jiri,
+>
+>The public documentation is not out yet. Intel should publish something
+>in the near future. The DICE-based quotes will be in the CWT EAT format,
+>but I think the exact details are still in the works.
 
-Why?
+Okay, thanks for confirmation. I will make this a generic cwt-eat format
+then.
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
 
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
-
-Jason
+>
+>Thanks,
+>Peter
+>
+>> 
