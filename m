@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796616846;
-	b=ZSJ9X/hpR4Za9ow7oy08dl55wedVCGCjaXXI18dnjuOwC8efhM3D2B7orOSBdead/ZCu
-	 jpWJKpwskNuf/hbezBBGDIjyaPlGH7VlXXlYu+WwNO0EGiKBKtNIsUmtV2ZOMBWyRHNvz
-	 +kQTO5SiL5mZBjZUlmXw8bG0vVkNujuRoMOCXDT5ctdY5X8Ogt0TCwjEvoF+9mtcYKmX7
-	 ZSRXpUcFITHd1VSSeD48141M9XSH7aatJMHzBjkpM9Zk6NXnwDVVk4d+1Nq77S4EZMe0l
-	 ldXmokXDjiRwbXq37kTa3gN6UyTULp5A6K/IwHMm0xiR8cYQlU4kpY7ZQvmzYbZqK/g==
+	t=1796618001;
+	b=lniOTNJcSJ4naxFjqYYdUNjN4R42ndHIgpSvoCJz0mo9y57NHMhcCydsO2iSeVRdS8O+
+	 //zhc2cs3VtLNOqf822GwQbh/dpA7q5UtMhlCKH6JhbkNVed/x65EhPrVzxCdt5u4uzHF
+	 J7+ZakAkAgIUYMXi0v9RpawIQPlRCifL5F3DMhQzAr7Ea/BnKROtfDygLfutrFp8rx9Hj
+	 /sJca4FdQCjKYgvMJwgsfpg6v/8AfI3f4wGVxQitpF6jF/fBRSbjL2qPa8GOKZ3INiRPR
+	 wXdePZBI3GGkVUSzImfm6nb0TmjAxC6+LdK4u26wrM4AZc/dhW3HcdoJfD3eO1RhR/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796616846;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=saoBIN9bP0S7onw3IaWMtIn+sOu/JrdE8EVuUQpah+M=;
-	b=YXn35qECBKs37OFZlDtCvIB9zESW66bmsBMft8jgAGimBk5ycJIogs24PAk6gXhWssnn
-	 O6iNjGzEJijCe5nOytIWKYwvXaWckQ2I7TE6hTRtlX/xLazEgihs1L382DmbYyY5TQOzn
-	 j8polGWu3fjoj+f6JRDAJc0f4NWmISOrCCbaRsEGr4uonNpf3D2RcXZZBPaX1LvD6k2Wy
-	 zo5p/1sumxsFd2R5rAud+A6MHmzEI0OiCpcMyFDv0JD3Q/ZapYCueRqi0esXKGzOIzqWw
-	 Wkb70piq+DqfY2MZ7gKegdRYQ+o+evnboiy2hPQHnys7LuxK9SDf4eKlxxcWAFW8jgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618001;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	b=WsQtnquBnMQwlWxhofc5LimfTUw4kqGo6mDTuaKRIIF7lVw9iGXtwRG1MjfOMdnP+jE9
+	 l85KsxJ6RF/Kd9hj0vFuASfUsFIXvbSkPSKgd7GW5LqAHbH527EfI5wgixgCD57GSarjo
+	 THP2vrYujt6UpQrKUOly/UAsQwphRQoU6ly7IFTvMqzdW94AMNIDC9f1fxonge66f6Sr+
+	 S0Fgm4jbljieYu9sLJxMBmTAzQz5ezDXaN2tsH0zXUH7uBb5sma4ldnp7ABQy0usV9OYO
+	 k3mApVy1oHAASnWMuV02fLZOZld00eWUchbLikgkPpA4cKNpOHI4dQmq+CuLs+oDXbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbG7VcHv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4314F606A31D;
-	Mon,  7 Dec 2026 04:14:06 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE666606A339;
+	Mon,  7 Dec 2026 04:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE666606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbG7VcHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671301F00936;
-	Mon,  7 Dec 2026 04:14:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796616846;
-	bh=saoBIN9bP0S7onw3IaWMtIn+sOu/JrdE8EVuUQpah+M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CbG7VcHvPY55+zaUdLiT0893sQXe0zW6y67cBkG9hxhHLRZRuBUqqBLZG/LuB6RVT
-	 ELGZiEaJB3Q1/eumitP3VIqXw2h045EsIq5lZZu34oPhAUb9taSfOEEDcnfJfS1Cdp
-	 xzlJankJqKZyvpCJMA8Zht70NqJv68ZTibPsLRSfqbY49H1F8W809e0hbkrd1VjeHp
-	 EwLUaZbB091HcaFIZqApt9jWwg1XKA3acsEN7wOOfIP4E7eg50Z+0MrSc/h/6faY0r
-	 /vfDbOuoeMd1CtZvfjpuRarrawhzY1s7Gfsn05UHAd68b5a2AuhpdcvtRyCiWn8IJY
-	 QspjpgLgejhUw==
-Date: Mon, 7 Dec 2026 05:14:02 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Subject: Re: [PATCH v5 05/24] ASoC: dt-bindings: qcom,wsa8840: allow one
- sound DAI cell
-Message-ID: <20261207-humongous-devout-caracara-aca7bd@quoll>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV
+Received: from [10.95.64.55] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 246C620B7178;
+	Sun,  6 Dec 2026 20:33:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 246C620B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796617998;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VTHDhifVZr4hXJyaFWL6Va4SuLDalPilVz07Lo+7vcBu4zrxzJ4zsadlQn/owyiM1
+	 5tRoEb/eahiWqkQ7HHDFmKkf6lPJfFvqfGEi0l/NpzcoOc4dlLRJRFaDGgN0/Lvj02
+	 9eCnguOKe9wnbdNOacnsa/T4ENYumgiZobhsTNR8=
+Message-ID: <762d0243-ec02-4049-96ca-27f0cc6fec8c@linux.microsoft.com>
+Date: Mon, 7 Dec 2026 10:03:11 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,26 +53,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
+To: vdso@mailbox.org
+Cc: hargar@linux.microsoft.com, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, mhklinux@outlook.com, muislam@microsoft.com,
+ ssengar@linux.microsoft.com, anbelski@linux.microsoft.com,
+ linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, corbet@lwn.net, decui@microsoft.com,
+ wei.liu@kernel.org, haiyangz@microsoft.com
+References: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+ <580714666.62719.1796457238593@app.mailbox.org>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <580714666.62719.1796457238593@app.mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 11:30:41AM +0000, Srinivas Kandagatla wrote:
-> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+
+
+On 12/5/2026 1:23 PM, vdso@mailbox.org wrote:
+> Hi Naman,
 > 
-> The codec now has a VI sense capture DAI next to the playback DAI, so
-> boards which wire up speaker protection need to address them separately.
-> Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
-> boards which only use playback.
+> I do remember num_vtl0_transitions was shared through a /proc-based interface
+> but maybe that part wasn't upstreamed. The new interface is above and beyond
+> that by any measure.
 > 
-> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+> LGTM.
+> 
+> Signed-off-by: Roman Kisel <vdso@mailbox.org>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Hi Roman,
+Thanks for reviewing. Yes, there were couple of challenges in
+upstreaming that interface, so we had to move to this new approach.
 
-Best regards,
-Krzysztof
+Would you mind sharing your review on v3 please. I had to solve AI
+review comments on this one.
+
+Regards,
+Naman
 
