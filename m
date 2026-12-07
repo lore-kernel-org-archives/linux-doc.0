@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674674;
-	b=4yviqpjtBpxWxpbQh2pQ32o60/Xcyt4OV26kTzqFmxv6+l6VKDcsnjKBwG+5vE7e3wZL
-	 UktJYhab8uz7qyvFNs87IbTPJVRObyQA1kcdA+h6oiiH4VYjWVs9jdO7rRdLwMRLRcD4a
-	 PKaWNIqzIa5cy/IBeJvRBY0DANhCLrym7XVSwz82PjZsuRcjQdl6+rCGFOm4Cren54s2c
-	 rIx+3oyYv0WA/Us/+3scNHlA2P2WTNXsQQlOxjwSOB2uqMLz1XF+0dTloTOsW9N5QIjdi
-	 YCmIfetxYYNimkQikD4Cojut72SlKyg3N07V5VKe9Mde43vaCW2sCFZt7U9nxns27nA==
+	t=1796675049;
+	b=MTgwjHSKmJvbNDnOW3FVOCDgiRXxOqfp7ibhpYmEGIV+QrBVurWhaz5Kr8tmX1ex/H1z
+	 kqNLb+bQSJ69/eSm85mzQnkyn7gv3SznOe5RogdCeWNTz8mvjyiaxtdyUcX5+16LDsQmW
+	 WjNLhyD/4FJFAMDe56NGUSNOkIUq4rO5cgsu13OlJU1vwoIHFExblH3KzSNr3Q0xNxZFw
+	 JaB2hpUdMx7PcsEDnou0aDBB41FrD30l829KQEmHF1o0/ixZQpodH4oMHcFY+15HWWRLx
+	 sWpyYfuSoqe+aQlNpQTjd72SZXS3QwI3WqCWq2KT8fy9JEBYRw+exL7GI1sgxNhfIhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-	b=s5jnk6grKzlHWa1Db9MB62cBjEWMqB+Gr3QZrgp4/NgL64ZuLCnjlXcWT79kxDTDaoHm
-	 3tBENsJTcXJ1Q0rGTAKFI/hwEvPgQLA6rDnh7T+bTU+bMZLU2yWYJ5IKOdyVHKp2rWj1x
-	 X+OXKQh1lAJUOci9xD5hf+XBZlWDAYhESqbUapBZMaiEXLJIkppWRfd1mvSrB5Z/ab6os
-	 tX5H1osyxcHOZoYNQAL8ZbvhSPbbz68OTtr9LiunjQVIVvNNTom6C1Cs2+b659xIBuKxu
-	 2qN99iU84JLCJoGo17A6sPq0/YDFMqM6rQpcIJJRmQja6DQ47y8YmGYWFy1VZRoINbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675049;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=cn0bAjt537zW8AgZZJMUwIHtTC2sPN2+YuPQToe2zpY=;
+	b=XWFfl6F9csyo8KYTj4Zr2dhqU5cMaUuzGvdabOoAY6TvwJxEzp8LgQXU+iTJ5KO+4lwl
+	 BY6o/Gfg/BqVlNfjHxLuIyUa1i/d/T1oQucr5FmEBtzXWkCN9gKVT7a8+bP/kiDDVJB7I
+	 hE7Aj+wXo4Xl6xG1gJe/XVzkyc8fRXIUkqGsZ+oB4lsXbLPbF+yBoJivZEMGSnmniKCc7
+	 8Va49aE/A7FVi4RhGSY2JVgeF2/9M4YJf63pjLWYqTYAUG8sJ7n6dPDAXj2bNzdm42nV3
+	 YM3u5TZYbM2lZ1V7j/YNhJWuQeILgmiZJcGGsUWS+2bfArDKGfrUr76jFhWu3octfnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=GRD5EH2K;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=JeMkNkXz;
+	arc=none smtp.remote-ip=84.16.66.174
+Received: from smtp-42ae.mail.infomaniak.ch (smtp-42ae.mail.infomaniak.ch [84.16.66.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1218C606A31D
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 20:17:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1218C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECEA606A31C
+	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 20:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ECEA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=GRD5EH2K
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ae5389c00so2318511eaf.2
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 12:17:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796674673; x=1797279473; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-        b=GRD5EH2K3iwuk7pwF6tnihkY8lwLvEM1VFhjkP62LUZfBqdRV24byg5oB+hSavVzG8
-         tB0ZJOETnBne70HyVp6R0yneRgYEPl7CPOkY+01RoL+ofev13hyP2mfK/5znr9D3mAZ+
-         RPrSENibWg36b8GZ2ZzR7bnYFNuNB7K9LGMUM8bKgn6gxpLpRwbcvi5l4KdhLx/9ZZAb
-         yW8g6qTdSGvY5XevfC4oxa0FTgln+ueoxjXkwD1NPwv6RjyOexhco2wt0OaXuYE5TdGO
-         8muHotQpj6kRsFbbcnig/RN8UPyf7JlvzhOsJqBCTuJct3Mb6eam2mK7Qf/81r+96o8f
-         nFGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674673; x=1797279473;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-        b=G/Btb34GBypC3hBeR+nvP/RaJQ4rcUPztyDfIVtBm0gzXcDOFv4Nau6lI35aHBQzmF
-         B5Tf15rVBsg7uzb4E2VAnInJmUn7KmIf3e2Av86hBXAEDRN8b/I+WnARKrxb9kX4Bg4t
-         77LwHgi9ZUOSYGSLpiBy5s3mcpQTUDCwHeq+LXpDZC0OkM2v/yeAmdF+gyfqeTRd7tWI
-         4mvKhFwcbv5rPzXThRaiyEg73b2F96a6rbgLgFdr0cVXPLd/QitvvO6wuEeuUJeCvcIH
-         Fbtbgg6zgRigj8ZymPIckWEcjeGC4I/7UjH1CjcclkwLqLzRlq/4Dityn/5ieKFQ8whp
-         pzFA==
-X-Forwarded-Encrypted: i=1; AL+hErEdX4NyoMvT8RkUN4fG1+UBdIaQOlmibEchaLHPN4/yaqk/vIXrpS62ZOQtNzImRPdPLwXUp2lVt7Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9M4+lIXMJm3WFU+1ZbGgQYnmpN2RFCHx+PjmBokPsE5OXqapX5
-	Hh8HX7pLE7zNxQx/Fkt9s6X0BTltS0UpZ9+W+xtCMfatWdQAM7FXIm/I6ZXKFuYSVJA=
-X-Gm-Gg: AZFdTZe8DaP4NoLh1czDHIGCU5JB07R1HCFDV3ruOQnaxas0dwRNhxRzL/WLOvz9Cj6
-	yxzJW3kg59D+4uJ+pO0U0XQ0K+njeRrn8Y7rS34/gzkvwod46WRz4nB+qoQ8Xd7lD2i605afzyJ
-	73xrghlXf3Nd8ubrjGlmqpH5Xf8ie+M+ozz+JKrqSAERI+dyUB9wGPWSFCy8zkllgOTiQmauVH1
-	nHEs51SnksrIF9bO1wQXtwPRtjT2vAGc0YQiIb9HBBHKPqQ/NKrZ5W+NDJJO5IpxzhPFt6xogyQ
-	Y0EskoKR6cc+u5rO/MhkcqEo42C1Kb4Wab1b4wEK62iAr70J/FqGDYmA1XAmC6fFxd7CBxf7pAW
-	2S3VK9PSWNtw+RBq1DIplSFSO5h/ORxoNyMy6o3i2P4zjKIR4uVJF4Fz6ZCI8ww8EkCh0zRPTD0
-	m+rRD0a9yE3SrYFyoz+U/lBCNlQxETE/dd5EjIw9tscP02hlEelggnzFz4GU/cwtkGnyfg4EbSI
-	Ll918MI/qjEI1GazKSffRlmjOer5s61vQoxcEqP/EY4mtZjirNywjjV/oz7XCEanECTwUkCX8+A
-	GpE/4CKzgVlf580t9ERAt5Hsk0aoBBOA
-X-Received: by 2002:a05:6820:8917:b0:71a:e4a8:bed3 with SMTP id 006d021491bc7-71bf22c12a8mr7259674eaf.77.1796674672937;
-        Mon, 07 Dec 2026 12:17:52 -0800 (PST)
-Received: from 20HS2G4 ([2a09:bac6:bf21:3064::4d2:5e])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beee02c30sm10980890eaf.0.2026.12.07.12.17.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:17:52 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:17:49 -0600
-From: Chris Arges <carges@cloudflare.com>
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Paulos Yibelo <habte.yibelo@gmail.com>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	virtualization@lists.linux.dev, linux-um@lists.infradead.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH RFC net v12 0/7] more virtio-net csum hardening
-Message-ID: <axcTz7ExI5fDrrwi@20HS2G4>
-References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=JeMkNkXz
+Received: from smtp-4-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:7:10::a6c])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjtqC2Qlyz11Wt;
+	Mon,  7 Dec 2026 21:24:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796675046;
+	bh=cn0bAjt537zW8AgZZJMUwIHtTC2sPN2+YuPQToe2zpY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=JeMkNkXzS24JbH3sZfUGR3z2dHL8Yu8f76aNP1NSE0GbejGsLQbpzA3oUq0J5Q4xK
+	 OGVbNKWZu3QtL22okojrC37+Bl+JxH881MCVVi+ZeKMy+ttXGLM2f1oYRY3KeAQMlq
+	 W9dre54RfS3l3QGEBAlv4DDHWobDkExxh11WAJew=
+Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjtq92D74zRvK;
+	Mon,  7 Dec 2026 21:24:05 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>,
+	landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH v3 2/2] landlock: Document the access-control threat model
+Date: Mon,  7 Dec 2026 21:23:48 +0100
+Message-ID: <20261207202349.2805999-3-mic@digikod.net>
+In-Reply-To: <20261207202349.2805999-1-mic@digikod.net>
+References: <20261207202349.2805999-1-mic@digikod.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,68 +83,201 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-On 2026-12-08 01:34:20, Showta Ishizaki wrote:
-> Michael's series again, now v12. Patches 1-4 and 6 are his; patches 5
-> and 7 are mine. v11 did not link with CONFIG_PACKET=m, sorry about
-> that. The other changes come from Sashiko's review of v11.
-> 
-> Changes since v11:
-> - Rebased on net 6902a2bb708c. 7ea2308ccebc changed the conditions
->   around the two pskb_trim() calls that patch 2 moves.
-> - Patch 4: has_eth compares header_ops->parse_protocol with
->   eth_header_parse_protocol(). eth_header_ops is not exported.
-> - Patch 4: skb->protocol is put back when validation fails. On an
->   IFF_TUN device, a frame with proto 0 in the packet info header that
->   failed validation went on as ETH_P_IP.
-> - Patch 4: af_packet reads dev->header_ops and dev->type once.
-> - Patch 4: on a device whose link layer header is not Ethernet,
->   AF_PACKET no longer validates; the checksum is completed and GSO is
->   dropped. On an NBMA ipgre device the sender writes the template the
->   outer IP header is built from, and a frame that validated as IPv4/UDP
->   left as another IP protocol, still CHECKSUM_PARTIAL.
-> - Patch 5: with an odd number of bytes between the outer UDP header and
->   the inner transport header, or with padding behind the datagram,
->   lco_csum() gave a wrong outer checksum. The inner checksum is
->   completed then, and the outer one summed in full. A UDP length that
->   does not fit the frame is refused on both paths.
-> - Patch 5: with a Routing header in the outer IPv6 header, the
->   pseudo-header takes the final destination from it (RFC 8200, 8.1).
->   Type 2 and segment routing headers are read; a packet with another
->   type is dropped, where it used to leave with a wrong checksum.
-> - Patch 6: the netns is read under RCU.
-> - Patch 7 is new. The validation dropped GSO packets with NSH in front
->   of the IP header, and tools/testing/selftests/net/nsh_gso.sh sent
->   nothing. It is a separate patch so that it is easy to drop, or to
->   fold into patch 4.
-> 
-> I replied to Sashiko with what I measured for each finding, and why
-> some are left as they are.
-> 
-> The two issues Michael listed as open in v7 are still open, hence the
-> RFC: the inner packet of a tunnel can have a valid header at
-> inner_nh_offset that overlaps the real transport header, and completing
-> the checksum at input breaks nf/BPF programs that edit the payload and
-> rely on CHECKSUM_PARTIAL.
-> 
-> For the bot that asked on v10 and v11: the issue is not theoretical.
-> It was reported by Paulos Yibelo, with more variants from the people
-> credited in patch 4. Injecting, through a tap with a virtio_net_hdr, a
-> frame whose csum_start and csum_offset point away from the transport
-> checksum, a kprobe on __dev_queue_xmit() showed the skb still
-> CHECKSUM_PARTIAL with csum_start inside the payload.
-> 
-> I ran the checks from v9 to v11 and the new ones on the base, on v11
-> rebased and on v12, in a VM. Apart from the changes above, the only
-> difference between v11 and v12 is that a tagged frame that fails
-> validation on a vlan device now leaves with the skb->protocol it has
-> without the series. nsh_gso.sh passes with patch 7. The um vector
-> driver builds at each patch with W=1; I did not run it.
->
+Landlock restricts a task's ambient rights, as described in the original
+submission [1].  An enforcement report needs to distinguish a missing
+check from use of authority already granted or an operation that the
+policy never restricted.  The general kernel threat model does not
+describe that boundary for a Landlock domain.
 
-Tested patches on an x86-64 system. This mitigates test-cases I have.
-I did not test the UM or little-endian patches, for the others:
-Tested-By: Chris Arges <carges@cloudflare.com>
+TCP and MPTCP illustrate why this distinction matters.  The TCP rights
+apply to TCP sockets, not MPTCP sockets, even when an MPTCP socket
+communicates with a plain TCP peer.  Extending the TCP rights to MPTCP
+could turn operations allowed under existing policies into denials.
+Separate rights let Landlock extend coverage incrementally without
+changing what those policies restrict.
+
+Document how to identify the applicable restriction and subject.  A
+missing check on one operation differs in impact from losing an
+inherited domain, and other mechanisms may still deny the operation.
+Link to the userspace guide for file descriptor rights and credential
+selection.  Retitle the document to reflect its focus on Landlock's
+security design.
+
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Günther Noack <gnoack@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Willy Tarreau <w@1wt.eu>
+Link: https://lore.kernel.org/r/20210422154123.13086-1-mic@digikod.net [1]
+Closes: https://github.com/landlock-lsm/linux/issues/64
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
+
+Changes since v1:
+https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+- Classify the documented operation rather than its effect alone, and
+  cover loss of restrictions without an explicit domain transition
+  (pointed out by Noack).  Distinguish intentional TSYNC policy
+  replacement from such loss.
+- Classify a missed check as under-enforcement even if another mechanism
+  denies the operation.
+- Describe per-category permissions alongside access rights and scopes.
+- Make the TCP example hinge on the socket protocol, and explain why
+  separate MPTCP rights would preserve existing TCP policies.
+- Distinguish an open file from a new open relative to a directory FD
+  (suggested by Noack).  Refer to the userspace guide for file
+  descriptor rights and io_uring delegation.
+- Clarify that userspace chooses best-effort fallback; the kernel
+  rejects unknown handled rights.
+- Keep impact brief and drop the sandbox-construction guidance and
+  duplicated limitations and logging details.
+---
+ Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
+ Documentation/userspace-api/landlock.rst |  4 +
+ 2 files changed, 94 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/security/landlock.rst b/Documentation/security/landlock.rst
+index 98c2e7139e8d..934bff3a6c21 100644
+--- a/Documentation/security/landlock.rst
++++ b/Documentation/security/landlock.rst
+@@ -3,12 +3,12 @@
+ .. Copyright © 2019-2020 ANSSI
+ .. Copyright © 2026 Cloudflare, Inc.
+ 
+-==================================
+-Landlock LSM: kernel documentation
+-==================================
++=========================
++Landlock: Security design
++=========================
+ 
+ :Author: Mickaël Salaün
+-:Date: November 2026
++:Date: December 2026
+ 
+ Landlock's goal is to create scoped access-control (i.e. sandboxing).  To
+ harden a whole system, this feature should be available to any process,
+@@ -29,6 +29,92 @@ constraints can be added.
+ User space documentation can be found here:
+ Documentation/userspace-api/landlock.rst.
+ 
++Threat model
++============
++
++This section concerns policy enforcement.  Vulnerabilities in Landlock's
++implementation, like those in other kernel code, are also subject to
++Documentation/process/threat-model.rst.
++
++What Landlock protects
++----------------------
++
++A Landlock domain is the policy enforced on a thread.  It is attached to the
++thread's credentials, inherited by its children and preserved across
++:manpage:`execve(2)`.  Its restrictions come from the rulesets enforced in
++successive layers:
++
++* A layer declares the access rights or permissions it handles.  Its matching
++  rules grant exceptions to the restrictions, for example to open files beneath
++  a directory or to exercise a particular Linux capability.  For a given
++  access, the grants from matching rules in one layer form a union.
++* A layer can scope an outgoing interaction.  For example, it can restrict
++  signals sent to other processes to recipients in the domain it creates or in
++  descendant domains.
++* Some restrictions are implicit.  For example, a sandboxed tracer thread can
++  only establish a tracing relationship with a target thread in the same or
++  a descendant domain, regardless of the rights its rulesets handle.
++
++The domain allows the intersection of the accesses allowed by its layers.  A
++thread cannot regain access by enforcing another ruleset on itself.  Threads of
++one process share an address space and are not security boundaries.  A
++successful sys_landlock_restrict_self() call with
++``LANDLOCK_RESTRICT_SELF_TSYNC`` replaces the sibling threads' policies with
++the caller's resulting Landlock policy rather than adding a layer to theirs.
++
++Authority already held
++----------------------
++
++Adding a layer does not revoke rights already attached to an open file.
++Those rights stay with the open file when its descriptor is inherited or
++passed to another process, even one in a less restricted domain (see
++:ref:`landlock-fd-rights`).  In contrast, opening another file relative to a
++directory descriptor is a new access: the descriptor identifies where to
++start lookup, not which files the task may open.
++
++Landlock can restrict a caller's access to a service's socket, but work
++performed under the service's own credentials is subject to the service's
++policy, not the caller's.
++
++For asynchronous work, the submitting thread and the credentials that govern
++the request can differ.  For example, an io_uring file open can use a
++registered personality's saved credentials (see
++:ref:`landlock-io-uring-credentials`).
++
++Classifying a report
++--------------------
++
++Identify the documented operation and the Landlock restrictions that should
++have applied to it, including which credentials should have governed it.
++Consult :ref:`userspace-api/landlock:Kernel interface` for the scope of each
++control.  A Landlock restriction applies to the operation it covers regardless
++of which system call performs it.  For example, the TCP connect right covers
++connecting a TCP socket, even implicitly.  It does not cover connecting an
++MPTCP socket.
++
++* **Under-enforcement:** Landlock fails to enforce an applicable restriction,
++  even if another mechanism ultimately denies the operation.  Unexpected loss
++  of an inherited restriction is also a security bug, even without an explicit
++  domain transition.  The sibling synchronization described above is
++  intentional.  Holding a capability does not exempt a task from an applicable
++  Landlock restriction.
++* **Over-enforcement:** Landlock denies more than its contract requires.  This
++  is a compatibility bug, not a bypass.  An intentional implicit denial is
++  not over-enforcement.
++* **Not restricted:** A policy can leave a covered operation unrestricted if
++  no explicit or implicit restriction applies.  An operation outside
++  Landlock's documented coverage for the running ABI and kernel configuration
++  is a coverage limitation.  Best-effort sandboxing is a userspace choice:
++  the kernel rejects unknown handled rights (see
++  :ref:`userspace-api/landlock:Compatibility`).
++
++For an enforcement bug, distinguish a missed check for one right from loss of
++an entire domain; other access controls, including DAC and other LSMs, still
++apply.  Follow Documentation/process/security-bugs.rst for security reports
++and Documentation/admin-guide/reporting-issues.rst for ordinary bugs.  For
++coverage requests, see :ref:`userspace-api/landlock:Current limitations` and
++the `Landlock issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
++
+ Guiding principles for safe access controls
+ ===========================================
+ 
+diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+index 0fa4bfb4817e..d09d30d25ab0 100644
+--- a/Documentation/userspace-api/landlock.rst
++++ b/Documentation/userspace-api/landlock.rst
+@@ -669,6 +669,8 @@ for writing, sidestepping the ``LANDLOCK_ACCESS_FS_TRUNCATE`` right.
+ 
+ The truncate right is associated with the opened file (see below).
+ 
++.. _landlock-fd-rights:
++
+ Rights associated with file descriptors
+ ---------------------------------------
+ 
+@@ -688,6 +690,8 @@ both before and after the enforcement.  It is also possible to pass such file
+ descriptors between processes, keeping their Landlock properties, even when some
+ of the involved processes do not have an enforced Landlock ruleset.
+ 
++.. _landlock-io-uring-credentials:
++
+ Sharing io_uring rings
+ ----------------------
+ 
+-- 
+2.56.1
+
