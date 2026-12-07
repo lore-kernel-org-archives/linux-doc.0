@@ -1,112 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660110;
-	b=kRm5lBHr4SsAPJyCOjxV8WmFq170ySNxtu+MRWIVR0Lc0MIc/lzwpogHlw9oJZgWhOFY
-	 flivYMa26jVbASi+8BeZ1UGpbP9FR+GI2FLgKlYg08u3fsEnx78FJxk8tsy4pwzMKo1zf
-	 mY9OR+VYeq97mhYqL+6vMJBv/03ZTiQERfb8scZF9mTs6Q/7Vo7vQK2BYcIVRL9U7atdP
-	 +2bXFoT+EkNucyDJ3YxaCRqwJa7V7PUj0gvk7qZLVfJ+OvrDi1alLZZJPN2Mc6cQNUpVC
-	 14SzbNuJgO1sh+WiDtb/djuQUKjZN8a9Ai+JkrGo6YSt0zzsvt+FYsA0YdMVeb3qXAg==
+	t=1796660685;
+	b=eLPfpIZxggkS2E4e9kzwK0TQQ+Bt0nShLvl+QzsyQhr/WoP6HwsDzzfqrL5mnJMlewHQ
+	 jF4ST1bAUcXrUiqwL9bpbe7ei7HzLiGHbgg14+nKJfIx1NhdM9lKCJzQVQeUgMt7lIrt2
+	 zOcobXLti5iRfpESu8GquwRRwk5DkaWL0hgRSEdZNYc08/SpDFN9BljsEossBDUj7qy68
+	 7LxMliby0vtBPisxjQBPHhU9yFzlZnmT1LmojRX3hstkodyB2vGyNJ5sezI8gWVrB1rix
+	 89+hGP7nVIthN3yhxqC64XScoEmXDt6zZNPu0P45/R9J5AZ4iokZzZCHX73szoYGQGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-	b=jRZH+fB/xuLvlp7Xk1yi65uIGtGWJJ+N1n4j5IzJmaDc1NfvMkXXP1IACzIvXQm9mj9O
-	 nvtkg/LuZLdBHB9f091Am7WFpxx1F9IvJRVv2UQRew43HbF96z/YuIBag1ByU54JyMGym
-	 HiX9x/sDLixsRHk+OyaKMrr+81T9gscbTcYiKAnbwmT7edjKqKfIImq2pXychniZ5qOxV
-	 1RmE/ztwokf3EpsC4/etD30b+ESYRWjbyj+Nm5M8vE2yrRP5Dj7jrIl4tXBKCV0q8rPw2
-	 STnHbzKdHOzitLIvcq3ZA3MnjCrvJojIpHRpyawMJn/9jJRkwcK5UJTjlyqEEfeMY1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660685;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
+	b=qg4nquCyp6uVileIXPaRWYH7VHq4zrgNxBjC4n+GHO22Mm5DOTnHUsXlJwZuH0qyVcfR
+	 Yx8+XD5dBDzP1OIROJ01CaHUUPWmoxuTX2ReAxHXfF14qbOzMKvk/nJTJnDrtPd62eCwd
+	 p5qGd9IW49+gyE1FjIHM0xykxiW8UbZRXBfpnM7gbBlzeT7m7yR6eNvzNoIPDiB0fAgEs
+	 mnD4gNhB6FQ3p/EONqYR/BrX5RrI3S1++VoVLjtevyPp8e9Y4B9yp934yCLWq05Z3mGHH
+	 b0+IMG/5Z7tfgxKm936pOURJz0jwtgH1noNr9+u/Vh3l4AvtnmKd2t3+F0dhH5pdgzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A403606A31F
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 16:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A403606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764AA606A31F;
+	Mon,  7 Dec 2026 16:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92110499585so32966806d6.0
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 08:15:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796660109; x=1797264909; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=BgP3+oP0GENjUqjqaTKc+skJI0UCg09bF5KXkKD6f+W2vjLklNYX8uNyVnWGz4gbgm
-         aL8b3qMMD36eGqe+ycz8y2YORra/B9nu+cMplJtQdTvaZSFjKpc/3PCrqxRaWOcPlF6v
-         5airbn5GjGnaKb/jAd7yyz/vTl2UXWATGWY1iRukwimTXeT0EODyGyi5Ze03vk9KQ2p+
-         abbkYhw9zOiqdc6JSSuOI7YBWBJJ6iamhd2DrOaSd0xlFTOLp7KKqeeZEV+zYv5kEJ5N
-         Px0clS+TBKOhPuWB0XYsM6TaNGlZ62ZOG8CnKAtuhYINKa5FGp0J+LkYIC5RZez71voy
-         mTUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660109; x=1797264909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=zmIqn83OJ7ffY6sSxKBvu2ikKzJ8EleQfIFJo2xDAXm+FGWGqEwjeF5jBUK371K+WY
-         XjfRj7T+pxFQ/DxdcG6RuqYtnNouihF8pkk1EHeUZUFpxKodknwrCM/fC4tLSZrvlK5L
-         I5tkwctupl1HLZAgpKeFqLdqAz22ixuEnWM3410y+Z5S9bRD7pqceqaxWXYA34PLshiW
-         Z3PJMJWgD3R/Zb1IGz6e1aSP5bhGF6wVSsATKFRjpcx8Fy4hjQtfBN4R+AM+jpe41v5B
-         j2pv+aiWbcYcwEQI3gr38sa2UhKY9w9Je69sTXKReO47cwac5yl2hKIRIFVDP1lK8Wt1
-         yY4w==
-X-Forwarded-Encrypted: i=1; AL+hErEYsYPaJM1Zq4IqIw7ixXZsvj0oiHQAcBWD5MJYiqvfcIayWy6q4kauWPZhGTdjJIMDArAVsbWtYCs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD4RP/s965JOjeE8QjSWOhwICVZNMNks4IzYwUaFrkvlDXVOgJ
-	XovcLg4uiQOUIgt+wLQGYuczel+/Kholk5C5Pze5F7KuChl+wqoWV59Scr6rMiWIpBc=
-X-Gm-Gg: AZFdTZceVEUbWhrwDD8mM2sLr47PnYLvXCJ7zJSwnHuUBKA1xFqsa6Ap+luKvcSzQBx
-	8xSrGpWVIeUKM+I9jQdkK1SOU8ElRZFSIO6+bZKi/1XJyxq3e8oXaMyBf3yRfKn6VpK2PBRY5HX
-	i5Klh/QA4Mzmo+wC80IziUB/FyD7eca81AMN9jSDyp5dkjXSDA12st9Bxs5kAdd6zjc5LA8/0Il
-	DfuURDWmjARvSQFKeHS38NdPcpwLD+LsY/ugVA1aJMAgubdwL5aKoAaVRdL/5NZVgaNnjoY1K64
-	Kgdt9sQ4swOiRZUdk0L5NKSfF44opHeIIAu10DUdRQ6xinp9qkVIk/dmzGAEi5LZodiSVMF5H/S
-	K4vg9U6aCN0SIyzbE8U7/AWSt69a0KGqk8c3lX/rZTtY1YZM97A+bWs/Rt3KjtoLclTekBOeBCv
-	vWEN6aPm/C5TJKLRKGQKbPctEMoWI/YYnMgYwhoFoupaBrDAL48Jn/udcHBAs9YT6DyfA5jOjH0
-	whsmK4XV++eFfu9ji3WAxRirsCinCMzn4bUozNlv/gRD962bGwk4k0buXLem0KXLvwKeWLWlG2A
-	uwZ3BpxEFbFWHWU9Suj4qrw=
-X-Received: by 2002:ad4:5c4d:0:b0:921:de4a:f696 with SMTP id 6a1803df08f44-921e244f227mr169254056d6.10.1796660108438;
-        Mon, 07 Dec 2026 08:15:08 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm91707636d6.38.2026.12.07.08.15.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:15:07 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xabMp-00000000M7u-1ILk;
-	Mon, 07 Dec 2026 12:15:07 -0400
-Date: Mon, 7 Dec 2026 12:15:07 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <20261207161507.GP1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22001F00A07;
+	Mon,  7 Dec 2026 16:24:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660685;
+	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=jUsSXhgwzkeL5fbqL15F2heOOWfVoTE+YSrKPtiM2S9pJKLfCAXXEmZVzOcN82ux3
+	 ZAp7hsB9oODwM2VpKvYChyZCAMg99ucw0H9E3e0GjT1k64DZNPny0MxXSg/l5iY/IK
+	 wRqnAnhc74B4GykMbvE/i9kO1xsWhKOUOTH+CgYlxEcjo9yDbXZWc8LOjDLdszr1X6
+	 J0Ncb5/npFeadXfTVlp2vyaerPP04u/LyBjAEULocOqDYG6B8+NnQv332sW+l1O5Qq
+	 xq5IgiIq1KGcZV2+nz73tH1hDh65AHFL30pZmThNeKHgSzw1yGP+z/ixBAPHS7Sq5j
+	 l91Wk7GdRdXzQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 19C18198004A;
+	Mon,  7 Dec 2026 11:24:42 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 11:24:42 -0500
+X-ME-Sender: <xms:xd0Wa_cEW3JgaJSRdI7NLLplZf8-Jga0bC3_oGZqqvWpI2RekTwNpg>
+    <xme:xd0WawDbeRjyoz-ry3l08HZvyeNh32mIOoi69723fTuUJ33OyCUVytewoyEEIjKk7
+    ULM19bh0mEwcsT_ai8813C-PkMyfb-heYIskPmjHWL93sO5UzTXP46W>
+X-ME-Proxy-Cause: dmFkZTFfhFdn+foDq7387+KR4SrMFW2B52rVQ4EJJsrmUIf/jcCOxaXzM83VPS3Qjwm8Yx
+    Y4EY9+imCRq6oT6A6mi6xb07aqMZae/Gmq3lW8kyUABtk9zfSzL2886rTc4jiRL7V4umSS
+    3d7P9x1+ESTj5FOF1DhDtKydeIIE8+tWnzcIi2kIPVOTSG5vskDgm3JMtkfci+cHWQ7iSw
+    qNMT5novh1kixQHZTVC+J6FOZ8TUbIumvN/2VkaEQ66j+fjkpHrc3jOTa2lP69T1GcqkRW
+    wbpFWz7cRMCU/3Qq7Lo/VVu4zzTQ8fd9KDvT8iRIjE9vrtELXq8+dXcdXTqy9yC8ZkjVGc
+    Jkpv3BhhfnGjEVxzaEtQJFBxfj/fxPiNnvVJ5CwYWx7V7gWRBPBB+gleK7k+OOIuXo1luD
+    puR2Zx26nuw7af+hPFOvJDIfhxSYibY0S+uUctVzUV8mevdSgK+39Eg26IKnGJ0i993ffT
+    2H5zfyw0YlV+CQNElQFu5d1ddziN/hQZyUJqeGKzgmz63d516iLic3sgWLne78St88GQny
+    fvBLgRO7bs8+PqBmo45xgsBK9vC0q3iUDINQkZnBW2wntD5KPQ/vWQXekyCHtegosUMazA
+    9rY8VoKYKq9UZD+zDMJwk8wjDqklvO5hX4C+VMJlXCqkff6NmbhAwhg3YRhw
+X-ME-Proxy: <xmx:yt0Wa2ywTvOvhrWwgvuc6nfq6K3RRoChl1FnQOMyeT-opob081OG_g>
+    <xmx:yt0Wa3Y8NiCmt1QqSjVSGxXl4fMDZBn7D7sjQYVr9CRwp2DriotCeQ>
+    <xmx:yt0Wa_nL4tFI7-q2H4-SVYSC3rcUafoPaom-Vkp5nO3v2fuGcvEIww>
+    <xmx:yt0Wa0FwDBaz4lyz02_WivxfKjgLLcVd2J1PwBZWZr0iIRbfLLgWyg>
+    <xmx:yt0Wa-iENadYO7_7vdWd_ORwa0qxlTj2qZCaqSPCWvtoibcjXm82EDlB>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7C589F80093; Mon,  7 Dec 2026 11:24:37 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -116,27 +77,76 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+Date: Mon, 07 Dec 2026 17:24:17 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
+Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Jonathan Corbet" <corbet@lwn.net>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Justin Stitt" <justinstitt@google.com>,
+ linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+ llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
+ "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
+ linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+ =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
+ "Ross Philipson" <ross.philipson@gmail.com>
+Message-Id: <063dcdd0-8fec-49e6-b466-4b62532fca37@app.fastmail.com>
+In-Reply-To: <20261207143130.GA17448@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <20261202114138.000076af@oss.qualcomm.com>
+ <20261207143130.GA17448@nvidia.com>
+Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
+ handle_kernel_image
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
-> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
-> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> >> From: Jiri Pirko <jiri@nvidia.com>
-> 
-> [..]
-> 
-> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
-> >  name rather than 'ccel').
-> 
-> I renamed "ccel" format to "tcg-event-log"
 
-I'm not sure this is fully best, tcg-event-log is a data format
 
-but ccel/acpi/dtrm are who created the log, and userspace does need to
-know that, I think.
+On Mon, 7 Dec 2026, at 15:31, Jason Gunthorpe wrote:
+> On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
+>> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
+>> > +				  unsigned long *free_addr,
+>> > +				  unsigned long *free_size,
+>> > +				  const struct efi_image_info **image_info)
+>> > +{
+>> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
+>> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
+>> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
+>> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
+>> > +
+>> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
+>> > +	*free_addr = image_addr;
+>> > +	*free_size = kernel_memsize;
+>> 
+>> This feels like it's in slightly the wrong place.  The allocation
+>> was what made these necessary to free not the copy.
+>
+> I put it here to avoid duplication, the copy is mandatory because of
+> the allocation, and image_addr/kernel_allocsize is always the size of
+> the allocation.
+>
+> Probably the function name is just misleading, I called it copy_kernel
+> but it is really 'finish full allocation'
+>
+>> Could we set those two just before calling this copy function?
+>> Means duplicating these two lines which isn't ideal.
+>
+> Yes, and yes.
+>
+> I'd rather leave it than duplicate
+>
 
-Maybe tcg-event-logs is a new class and the format is the ccel ?
+For the next round, can we drop the logic that attempts to keep the Image
+in place and allocate adjacent memory, and just relocate it in that case?
 
-Jason
+We can always bring it back later, but it is creating a mess in this area
+that I would prefer to avoid if we can.
+
