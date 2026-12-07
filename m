@@ -1,84 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661424;
-	b=wp0HB/CNgqm5AAhSEiDFt0RqqzShrwZ6HfbUJsHBiZQvviJDULAKPuOHWCfOCGa9FJ11
-	 tnxwAtXiUepe5x74HOYR+msspEIINFTIBnnSHO7yp6Qkj1QSmyFprpNjmiFPhiC+OtO+x
-	 1WfiNF9F66UPtLzGvAbaHJs3laQAWb1xP1zvLlqn70Nr6bZGcVU0MMPJUgeRZQiXzlJ4i
-	 ZNDzBAALr0MHBup7fVNXjG0RzbCBjcL/NpMuyh4Veeg0yIGvkOO/lpXw1aDYmkaWjvsws
-	 6sI+6Dw89u0uslNpXtvgmwG7k4rIclAfv8R4egOWohnbJivEaFJXBQqhkC2tKgLsVZg==
+	t=1796662024;
+	b=M7pf4JnuRTMIeW6sbBebInBj6I1JE3oAwu2lYUsAZQpxnNN+LKCnsvLJbe17uOH5fo3t
+	 aMYbc0R7gEgW+6iuLZ7FHh1yZKH8CZcLMafUzXiBb3ndt7OX13ZknIq8KZYcCTyljjF6s
+	 tTAfnbTMmNBkf+E4E3lV4R9DZSBfJWvHIYk5eqVadQLVObvuULYdu7PTOqJ9yALRmScFu
+	 SvmfpdSPCiJKYy5q0A5cOWXQxJxgcIP1EyrAyYs8INuoECOSrg+gz4+DVi5NtKuufkZal
+	 sFXVEiluHUfpCTEQQ73KtcnDGDkVsG6B4l5ex8pk9MsvxgnEI+LS06ki3W5l+71n79Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661424;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5SLjsAzw+gzTO//edupN4rkBSeYR7AFHdGB1dGa1Hbk=;
-	b=l8TmpZQ9NvfFEE2f4VR5dZ0odp+Nt2ZrpKU+NzeJi/nV+yIdBnZ7l+XojMsIum8baJGN
-	 LnQ+PXnGGhvxyii8Ob+HmQuNkZf0XEOxSvnHKnEvRLk/VZy1ijA8hy0s8wfHCTUUIYDKB
-	 4Nuts/d+tlLPImvAWLxdAaSeaj813zP9DqYgfamZzafZVF6DdBktMPKr16q19mpqdseQm
-	 jt3q3WjcTmm56KfD5x74ojy6fr1N4ZV/Zad3cThnfJVzp5x4m8guNX1L0Inqi5B9tzDSS
-	 gUdth/IfBD0mT3LMLfNBL2fRDwY3FhRQfQnK6TzBzoN3LBQ0ZFMyNKVi0VgdtKmYOLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662024;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:Organization:
+	 x-ms-reactions:X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:
+	 X-purgate:X-purgate:X-pfmilter;
+	bh=HaI2o8BO4gOLzW4jAyeBK7ybxbOz6+P94j/MjfBoaBM=;
+	b=5U2iPxta7FrgECMALWYzJmJPUxzsjk9a1bKjyH8Ujt6sCLaxUfvxvVi+Xgllb/pE//1u
+	 9rTiHXexHm4F3liLstoOywgYGMoWLG4d7oZfLMJLTFKJ8kwQlCn8psyhPTD2bXP5IIE2I
+	 GUDMe7jGn/rLZqWojWdj/iRqNNl49MwYqh2pc5rXyQoIRj9l6NtbDby4+giPiJju0BxMQ
+	 mYrZyk54Sykr6Dm5wWguTrAe86bzKY096guXywWI7kLWN7MjEWaobJvl7eL7cOum3IuMN
+	 zgVVd9/iMXeAtOYJneXiVjQ7VKhJXjo2iK4FnzJ5jWswg5LsEKa5d2W/AjlNfQkqvUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJgC47Hh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 26DAA606A322;
-	Mon,  7 Dec 2026 16:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E57A606A31D;
+	Mon,  7 Dec 2026 16:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E57A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJgC47Hh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 68BA71F0093B;
-	Mon,  7 Dec 2026 16:37:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661424;
-	bh=5SLjsAzw+gzTO//edupN4rkBSeYR7AFHdGB1dGa1Hbk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hJgC47HhK3mBUm4rDUMVNDtFAXo4OdC3sAUkErcByDFrDTKpSMqFPm6tI95MdO5q8
-	 raXShaGqc8/dBSpyqDrSf36IqtlqMThq+aB6J81Y/CzVnQipVSBNBR9f22jEm+8DaY
-	 3v35559OplGS04eDDgW4YRBTtNkEgQwx5r7+uN5HGBVTx1ZNPIm/eWPRnu24YnxxN+
-	 mrEcDiCJAdGxsWGyDwETOnIoIjlhdNSQVjKeGFqfT35WOmlauMnd94puoUmMi2QLqH
-	 56+Tj0B5QUSbfjUSkSudgOYF0fPrClKUgAVxwnHnErKgm64KH8rLoSiMs9cywpb6Nb
-	 7Svju0J70v5qw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Gary Guo <gary@garyguo.net>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: [PATCH 14/14] docs: trusted-encrypted: Describe TPMKey policies
-Date: Mon,  7 Dec 2026 18:35:54 +0200
-Message-ID: <20261207163555.1045690-15-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796662019; bh=QT5+cTdtQCw0/ltuRO0kwc9CF0Z/efj8S2OSNqkPliA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bPzABF7swGtxa830o7tiOBw4xoJGXBUUC0q+NdnAjDhdcFCaWZUSoOO7ywMPmIztd
+	 eYVtl6cp3Xssit5ohQyUMsJXiYTp3JKaGfZLgNhe06WR01mOsdPnGNKE2J1bF+7MtI
+	 vLVpmib+a2P4cGL1tmx/v2Un0ZZwA6+0COyvfssLgyEtSN0mTZhFnzplmVMJSUtyUx
+	 JRcRwDHt+A12sYHPb6ZhKbJPN+VirYpZake1Is8JNWrPjrIeJeA3SUXawW/1AnUdGI
+	 /O6oO+e1qf85qkkWRRCH4uqZPrzcfaHqACQk6ezkNX73z8Xogf7htFHUc9P1fK79cR
+	 TLoYYwTpYkLuw==
+Received: from [212.42.244.78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b16e303-9684-7f0000032729-7f0000019978-1
+	for <multiple-recipients>; Mon, 07 Dec 2026 17:46:59 +0100
+Received: from mail-auth.fritz.com (unknown [212.42.244.78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 17:46:59 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:46:58 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: "Ahmed S. Darwish" <darwi@linutronix.de>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
+Message-ID: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
+Mail-Followup-To: "Ahmed S. Darwish" <darwi@linutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-11-darwi@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,110 +101,78 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203224916.118064-11-darwi@linutronix.de>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796662019-D15A1B72-9555B079/0/0
+X-purgate-type: clean
+X-purgate-size: 2002
+X-Notice: Whitelisted
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: 8F988A0122  external: no
 
-Document the supported TPMKey policies and supported policy commands.
+On Thu, Dec 03, 2026 at 11:49:11PM +0100, Ahmed S. Darwish wrote:
+> Add an auditconfig target to check the current .config against a selected
+> kconfig-audit policy.  Accept an optional overlay through OVERLAY=.
+> 
+> Use kconfig-audit to perform all sanity checks.
+> 
+> List the target and its usage in make help.
+> 
+> Example usage:
+> 
+>    make POLICY=preempt_rt auditconfig
+> 
+> Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+> ---
+>  scripts/kconfig/Makefile | 25 +++++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
+> 
+> diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
+> index 5baf1c44ffa2..b216761c534f 100644
+> --- a/scripts/kconfig/Makefile
+> +++ b/scripts/kconfig/Makefile
+> @@ -125,6 +125,28 @@ testconfig: $(obj)/conf
+>  	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
+>  clean-files += tests/.cache
+>  
+> +auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
+> +auditconfig_overlay = $(if $(OVERLAY),-o "$(OVERLAY)")
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- .../security/keys/trusted-encrypted.rst       | 74 +++++++++++++------
- 1 file changed, 50 insertions(+), 24 deletions(-)
+Do we really have to support spaces in OVERLAY names?  If not, a simple
 
-diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
-index ddff7c7c2582..5244e0878ea0 100644
---- a/Documentation/security/keys/trusted-encrypted.rst
-+++ b/Documentation/security/keys/trusted-encrypted.rst
-@@ -561,6 +561,11 @@ policy::
-     TPMKey ::= SEQUENCE {
-         type		OBJECT IDENTIFIER
-         emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL
-+        policy		[1] EXPLICIT SEQUENCE OF TPMPolicy OPTIONAL
-+        secret		[2] EXPLICIT OCTET STRING OPTIONAL
-+        authPolicy	[3] EXPLICIT SEQUENCE OF TPMAuthPolicy OPTIONAL
-+        description	[4] EXPLICIT UTF8String OPTIONAL
-+        rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL
-         parent		INTEGER
-         pubkey		OCTET STRING
-         privkey		OCTET STRING
-@@ -579,33 +584,54 @@ available are::
-                     RSA2048 or Elliptic Curve) which can be imported by a
-                     TPM2_Import() operation.
- 
--    2.23.133.10.1.5 TPM Sealed Data.  This is a set of data (up to 128
--                    bytes) which is sealed by the TPM.  It usually
--                    represents a symmetric key and must be unsealed before
--                    use.
-+    2.23.133.10.1.5 TPM Sealed Data.  This holds 1 to 128 bytes of data
-+                    which must be unsealed before use.
- 
- The trusted key code only uses the TPM Sealed Data OID.
- 
--emptyAuth is true if the key has well known authorization "".  If it
--is false or not present, the key requires an explicit authorization
--phrase.  This is used by most user space consumers to decide whether
--to prompt for a password.
--
--parent represents the parent key handle, either in the 0x81 MSO space,
--like 0x81000001 for the RSA primary storage key.  Userspace programmes
--also support specifying the primary handle in the 0x40 MSO space.  If
--this happens the Elliptic Curve variant of the primary key using the
--TCG defined template will be generated on the fly into a volatile
--object and used as the parent.  The current kernel code only supports
--the 0x81 MSO form.
--
--pubkey is the binary representation of TPM2B_PRIVATE excluding the
--initial TPM2B header, which can be reconstructed from the ASN.1 octet
--string length.
--
--privkey is the binary representation of TPM2B_PUBLIC excluding the
--initial TPM2B header which can be reconstructed from the ASN.1 octed
--string length.
-+``emptyAuth`` is a hint to userspace about whether the object has an empty
-+``authValue``. The kernel does not use it to authorize unseal.
-+
-+``parent`` is the parent handle. It can name an existing storage key, for
-+example the persistent handle ``0x81000001``, or one of these hierarchies:
-+
-+* Owner (``0x40000001``)
-+* Endorsement (``0x4000000b``)
-+* Platform (``0x4000000c``)
-+
-+For a hierarchy handle, the kernel creates a transient ECC P-256 storage
-+primary from the TCG H-2 template with empty hierarchy authorization. The
-+kernel flushes the primary once it is no longer needed. RSA primary creation
-+via ``rsaParent`` and TPMKey import via ``secret`` are not supported.
-+
-+``pubkey`` and ``privkey`` contain the complete marshalled ``TPM2B_PUBLIC``
-+and ``TPM2B_PRIVATE``, respectively, including each two-byte size field.
-+
-+When ``policy`` is present, the kernel can load the sealed data without an
-+externally prepared session. It validates up to eight commands and checks the
-+computed SHA-256 policy digest against the object's public area before using
-+the TPM. The sequence contains ``TPMPolicy`` entries::
-+
-+    TPMPolicy ::= SEQUENCE {
-+        commandCode	[0] EXPLICIT INTEGER
-+        commandPolicy	[1] EXPLICIT OCTET STRING
-+    }
-+
-+``commandPolicy`` holds only the marshalled parameters, not the TPM command
-+header or policy session handle. Supported commands are:
-+
-+* ``PolicyPCR`` (an explicit expected PCR digest is required)
-+* ``PolicyAuthValue``
-+* ``PolicyCommandCode``
-+* ``PolicyLocality``
-+* ``PolicyCounterTimer``
-+* ``PolicyPassword`` (only when ``CONFIG_TCG_TPM2_HMAC`` is disabled)
-+
-+Provide the object authorization value with ``blobauth=`` when required by
-+``PolicyAuthValue`` or ``PolicyPassword``. ``PolicyAuthValue`` uses HMAC
-+authorization even when bus protection is disabled. ``PolicyPassword`` sends
-+the authorization value in plaintext. With bus protection enabled, the kernel
-+encrypts and authenticates the unseal response.
- 
- DCP Blob Format
- ---------------
--- 
-2.47.3
+auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
 
+could be enough.
+
+> +
+> +list_auditconfig_rules =						\
+> +	echo -n >&2 "Available POLICY: ";				\
+> +	$(auditconfig) list-policies >&2;				\
+> +	echo >&2
+> +
+> +PHONY += auditconfig
+> +auditconfig:
+
+> +	$(Q)if [ -z "$(POLICY)" ]; then					\
+> +		echo >&2 "Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig"; \
+> +		$(list_auditconfig_rules);				\
+> +		exit 2;							\
+> +	fi
+> +	$(Q)if ! $(auditconfig) list-policies | grep -qw "$(POLICY)"; then	\
+> +		echo >&2 "Unknown POLICY profile = $(POLICY)";		\
+> +		$(list_auditconfig_rules);				\
+> +		exit 2;							\
+> +	fi
+
+Personally, I still don't like turning kconfig-audit into a make target.
+
+But if it shall come: Wouldn't it be possible to have a seperate 
+make-entry into kconfig-audit, that handles these cases from the python 
+code itself?
+
+Kind regards,
+Nicolas
