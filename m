@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662024;
-	b=M7pf4JnuRTMIeW6sbBebInBj6I1JE3oAwu2lYUsAZQpxnNN+LKCnsvLJbe17uOH5fo3t
-	 aMYbc0R7gEgW+6iuLZ7FHh1yZKH8CZcLMafUzXiBb3ndt7OX13ZknIq8KZYcCTyljjF6s
-	 tTAfnbTMmNBkf+E4E3lV4R9DZSBfJWvHIYk5eqVadQLVObvuULYdu7PTOqJ9yALRmScFu
-	 SvmfpdSPCiJKYy5q0A5cOWXQxJxgcIP1EyrAyYs8INuoECOSrg+gz4+DVi5NtKuufkZal
-	 sFXVEiluHUfpCTEQQ73KtcnDGDkVsG6B4l5ex8pk9MsvxgnEI+LS06ki3W5l+71n79Q==
+	t=1796662065;
+	b=lQelMjS1naJNRjMUtXbrI2l6sXPX4O2c/1VMVWPdIRw7dnGFzDKCRuqLBEGSEToGTGzz
+	 1J+6DuG3J3UXeC/GKt+Tt3ixdZntqeVTPhNr8FJevhEGHsophFJPJqE0hETtlAqV2Pkpm
+	 tj0R91bn8w+nYZMjptEX4w9CYmej6i9o4UOdle2b8Zh+RC9Btvo3Rt1AGZM+NpBzWw/zA
+	 f5JLrbJK5qSFMhzCGnj6JFH5QST4Jla7VnsuM5KYidT773qqXY/ZcicLaRe7l4JaayRcx
+	 gyQ2MKXE45mYlDCrzawrtd+QVXTibdxUldzYvRdwvDnecNHXB4o3E1ZwkpgQ9LmexzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662024;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:Organization:
-	 x-ms-reactions:X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:
-	 X-purgate:X-purgate:X-pfmilter;
-	bh=HaI2o8BO4gOLzW4jAyeBK7ybxbOz6+P94j/MjfBoaBM=;
-	b=5U2iPxta7FrgECMALWYzJmJPUxzsjk9a1bKjyH8Ujt6sCLaxUfvxvVi+Xgllb/pE//1u
-	 9rTiHXexHm4F3liLstoOywgYGMoWLG4d7oZfLMJLTFKJ8kwQlCn8psyhPTD2bXP5IIE2I
-	 GUDMe7jGn/rLZqWojWdj/iRqNNl49MwYqh2pc5rXyQoIRj9l6NtbDby4+giPiJju0BxMQ
-	 mYrZyk54Sykr6Dm5wWguTrAe86bzKY096guXywWI7kLWN7MjEWaobJvl7eL7cOum3IuMN
-	 zgVVd9/iMXeAtOYJneXiVjQ7VKhJXjo2iK4FnzJ5jWswg5LsEKa5d2W/AjlNfQkqvUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662065;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z4FcDJxmOE1xSw78M7Tn68lny3obiR86tyBeiG1/Sqs=;
+	b=Ppcx1nvYMDVf94KsVvmUEa0GM5394kHQoHrYhnqj4y3Pf64yBh+pJkf6KrJXWXKCoJlU
+	 E8j75T18GuKstTKqyQqom92Y5XYuc9qoZTKk8pMnyOsWtdxIvOur50Mjguk9c/HWXrwl5
+	 4OlXC3/cJIAYPQQP/qOTfD6u718jYeyq2bhNaSmjsnM9sEariHzQcaEoJvI4eIrt4L3OL
+	 QSayKSKFMbSOxOm9jeg728jbYwywo4kXGRnToS32GOTLYuA19BrJzJuVNbdWk2bBSmwEP
+	 Y0Zz0sGGYkqwTnuCCVvaJvCI2GCKuZhN6fvz9kclHLJ48nBE/s1zubpr6L87Rbo25pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fritz.com;
-	spf=pass smtp.mailfrom=fritz.com;
-	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s;
-	arc=none smtp.remote-ip=212.42.244.119
-Received: from mail.avm.de (mail.avm.de [212.42.244.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFNX4kZr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E57A606A31D;
-	Mon,  7 Dec 2026 16:47:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E57A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98669606A31D;
+	Mon,  7 Dec 2026 16:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=bPzABF7s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
-	t=1796662019; bh=QT5+cTdtQCw0/ltuRO0kwc9CF0Z/efj8S2OSNqkPliA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bPzABF7swGtxa830o7tiOBw4xoJGXBUUC0q+NdnAjDhdcFCaWZUSoOO7ywMPmIztd
-	 eYVtl6cp3Xssit5ohQyUMsJXiYTp3JKaGfZLgNhe06WR01mOsdPnGNKE2J1bF+7MtI
-	 vLVpmib+a2P4cGL1tmx/v2Un0ZZwA6+0COyvfssLgyEtSN0mTZhFnzplmVMJSUtyUx
-	 JRcRwDHt+A12sYHPb6ZhKbJPN+VirYpZake1Is8JNWrPjrIeJeA3SUXawW/1AnUdGI
-	 /O6oO+e1qf85qkkWRRCH4uqZPrzcfaHqACQk6ezkNX73z8Xogf7htFHUc9P1fK79cR
-	 TLoYYwTpYkLuw==
-Received: from [212.42.244.78] (helo=mail.avm.de)
-	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
-	(envelope-from <n.schier@fritz.com>)
-	id 6b16e303-9684-7f0000032729-7f0000019978-1
-	for <multiple-recipients>; Mon, 07 Dec 2026 17:46:59 +0100
-Received: from mail-auth.fritz.com (unknown [212.42.244.78])
-	by mail.avm.de (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 17:46:59 +0100 (CET)
-Date: Mon, 7 Dec 2026 17:46:58 +0100
-From: Nicolas Schier <n.schier@fritz.com>
-To: "Ahmed S. Darwish" <darwi@linutronix.de>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
-Message-ID: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
-Mail-Followup-To: "Ahmed S. Darwish" <darwi@linutronix.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-11-darwi@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFNX4kZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7811F00936;
+	Mon,  7 Dec 2026 16:47:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662065;
+	bh=Z4FcDJxmOE1xSw78M7Tn68lny3obiR86tyBeiG1/Sqs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lFNX4kZrSssKWCGb+m7caeYqDkqxqyyTCRTJD9sQueXx3HLYmZCVZk+8gm52oXxOV
+	 m3/epMVZz6J07BSOj3yeGJlmj3U3IixLXLB3PqL/zr6gZOd+rFRVNMyHmp+ZZrYYFR
+	 LTexLV0h9JzH0o9LpFcFcjxSHlykQQmZqAmxQ99sZk8P2tOAxaUpE6okdIXHmTa+68
+	 n0YSHjHoCnPoFVqZLf3jaEkTwsDbe6NbLKHA6T4xYqOavDOmr6vZTKTYWiRv+nn6Yq
+	 cForigfZF//pjeWIXtlsTk8ls/xzGeCmqZOo1Hl2DUdQ7fBzKskW20QDlxbEDf7D1E
+	 24mHHrW6juRCQ==
+Date: Mon, 7 Dec 2026 18:47:34 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Dave Hansen <dave.hansen@intel.com>
+Subject: Re: [PATCH v3] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Message-ID: <axbjJir3exX238tK@kernel.org>
+References: <20261204105341.252273-1-pankaj.gupta@amd.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,78 +71,74 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203224916.118064-11-darwi@linutronix.de>
-Organization: FRITZ! Technology GmbH
-x-ms-reactions: disallow
-X-purgate-ID: 149429::1796662019-D15A1B72-9555B079/0/0
-X-purgate-type: clean
-X-purgate-size: 2002
-X-Notice: Whitelisted
-X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
-X-purgate: clean
-X-pfmilter: host: postfix-mx-02  mail-id: 8F988A0122  external: no
+In-Reply-To: <20261204105341.252273-1-pankaj.gupta@amd.com>
 
-On Thu, Dec 03, 2026 at 11:49:11PM +0100, Ahmed S. Darwish wrote:
-> Add an auditconfig target to check the current .config against a selected
-> kconfig-audit policy.  Accept an optional overlay through OVERLAY=.
+On Fri, Dec 04, 2026 at 04:53:41AM -0600, Pankaj Gupta wrote:
+> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+> memory bitmap before the command line is parsed. memmap= and mem= edit
+> the E820 table only afterwards, so the two no longer match.
 > 
-> Use kconfig-audit to perform all sanity checks.
+> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+> touch a memmap= hole, which is not mapped, and crashes the guest early
+> in boot. TDX accepts by physical address and does not fault.
 > 
-> List the target and its usage in make help.
-> 
-> Example usage:
-> 
->    make POLICY=preempt_rt auditconfig
-> 
-> Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+> Making the bitmap follow these options is not feasible in the current
+> design, as a unit cannot be half accepted. So document that these
+> options can and will break things.
+
+I'd make the changelog more general and bring coco guest as an example.
+ 
+> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+> Suggested-by: Dave Hansen <dave.hansen@intel.com>
+> Suggested-by: Ard Biesheuvel <ardb@kernel.org>
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+
+Other than that:
+
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
 > ---
->  scripts/kconfig/Makefile | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
+>     v3:
+>      - Say only that the options can and will break things (Dave).
+>      - Move the mem= note out of the x86 part (Mike).
+>      - Mention that the other memmap= variants are covered too (Mike).
+>     v2: https://lore.kernel.org/all/20261203113547.250526-1-pankaj.gupta@amd.com/
+>     v1: https://lore.kernel.org/all/20261125120301.223907-1-pankaj.gupta@amd.com/
 > 
-> diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
-> index 5baf1c44ffa2..b216761c534f 100644
-> --- a/scripts/kconfig/Makefile
-> +++ b/scripts/kconfig/Makefile
-> @@ -125,6 +125,28 @@ testconfig: $(obj)/conf
->  	$(if $(findstring 1,$(KBUILD_VERBOSE)),--capture=no)
->  clean-files += tests/.cache
+>  Documentation/admin-guide/kernel-parameters.txt | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..a8617544b225 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -3915,6 +3915,8 @@ Kernel parameters
+>  			 the hypervisor, then assigned to KVM guests.
+>  			4 to limit the memory available for kdump kernel.
 >  
-> +auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
-> +auditconfig_overlay = $(if $(OVERLAY),-o "$(OVERLAY)")
-
-Do we really have to support spaces in OVERLAY names?  If not, a simple
-
-auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
-
-could be enough.
-
+> +			This option can and will break things.
 > +
-> +list_auditconfig_rules =						\
-> +	echo -n >&2 "Available POLICY: ";				\
-> +	$(auditconfig) list-policies >&2;				\
-> +	echo >&2
+>  			[ARC,MICROBLAZE] - the limit applies only to low memory,
+>  			high memory is not affected.
+>  
+> @@ -3971,6 +3973,9 @@ Kernel parameters
+>  			Example:
+>  				memmap=100M@2G,100M#3G,1G!1024G
+>  
+> +			This option and the other memmap= variants can and will
+> +			break things.
 > +
-> +PHONY += auditconfig
-> +auditconfig:
+>  	memmap=nn[KMG]#ss[KMG]
+>  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
+>  			Region of memory to be marked is from ss to ss+nn.
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> -- 
+> 2.34.1
+> 
 
-> +	$(Q)if [ -z "$(POLICY)" ]; then					\
-> +		echo >&2 "Usage: make POLICY=<profile> [OVERLAY=<overlay>] auditconfig"; \
-> +		$(list_auditconfig_rules);				\
-> +		exit 2;							\
-> +	fi
-> +	$(Q)if ! $(auditconfig) list-policies | grep -qw "$(POLICY)"; then	\
-> +		echo >&2 "Unknown POLICY profile = $(POLICY)";		\
-> +		$(list_auditconfig_rules);				\
-> +		exit 2;							\
-> +	fi
-
-Personally, I still don't like turning kconfig-audit into a make target.
-
-But if it shall come: Wouldn't it be possible to have a seperate 
-make-entry into kconfig-audit, that handles these cases from the python 
-code itself?
-
-Kind regards,
-Nicolas
+-- 
+Sincerely yours,
+Mike.
