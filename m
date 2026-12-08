@@ -1,81 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752616;
-	b=ciVNTb1PEBTPsCEJXuadOeRT6vAqlhbLoKg/yBzHEfUE2cgCGUqH2kLDBadFegxhJCgi
-	 xqL19fpUPrBoqCVDmuT8lYe1OmlyLj3m4oQVrOrz54ctdMMhnAw7YTh6vPQrRt3Q2SCVI
-	 ZjEMLTbZJpx7oSaaG1wNEJHUORWDC8padDiif7SSHNVjguc9ScWvzAquZdJr3RISbq2as
-	 ftQCKKygUQyPCDUDmktNOSd3oPSJvNJRyuCiVdmPscNQ4TtLg4W/UZiJdac1bDwqtKzgU
-	 loGmkFlwgxzPIo5JYdYp8jylGHLx/i7xvdRVGgfiivLRH9S6y8VV8fmuc57ZOXsmFkg==
+	t=1796752647;
+	b=sgg8Rx/dLtJ+ckUHG3mouLg8kHvk/uEskSNZnt4+9GZCRGXG7L/vbOzgqHQj0Ormyvuu
+	 7yspzrZaerexmaGPIDTkUkRTXfExxVQqbpj5JzIajfIL5sq08NgzEOpt8LUIG947ln2MB
+	 tmFG63pJb6w43q8vSnn2QYvXzltFcZjr3AJ7Ldi4iIKpHak/BefWmY/Izp8oCR6ISIpNL
+	 1H1F+Hxfqa500gqJmr+b+hFqGZmpIt2Z/NwyMZ5mIosP0gotNg1ZiyucdY9hVXD7qisId
+	 IjwhS3M/I1PWLrYER/9PgytpubBE+csGBEqxPlQ0U09c/cVtfbTZDD/UOq4woX6bj8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752616;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=dY+qgJbS5d7jgFng+zhFgX+RGEvdFlqMZvXB3OrZ354=;
-	b=VdtOYt6oC7OMtX2/LBjYJINC2H9C/PxxR56pmV+TJsIgUCZ49eZxbQQ+1yAVc62p/oT6
-	 00DZwsvshn4dodJRkZlBYiKkmrH6hbXEe9n/sCZHtRT+Bx7x6eA5zVldvy3wQsieruxUJ
-	 e2disIGDkrNdnvDelbbCIXzhbwPMHNMSfPEbfjqpzG6fMHhXvNb1aFtpV8OyPJRrJidyq
-	 u+gy/+HnSXuMu7JOIrAzKZDFTSeFSeaiv8hOBg/fl6q7EG8pq5Ah493ALdh2DYq2EvJ+r
-	 QFua56bG8lyG36lOHd1WDIaQ109Ee+staeLrtCF3h2m7GDVJS7xSbVyNd9mbCi5ljfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752647;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
+	b=0O7rKwD+ydlZWTmaus8ASQa0XKS0j0JSUCTcfDkqILxdxOSCUCuuwTF6HZ4Tg7btbJ9q
+	 fgewIqPoiw3Zy3TC05FjzKLz95O2RJo+eQkeXlRX2i0OHiXGRuVDrYHzJ1AR5MY4VmwG+
+	 5BKPSZbI5uWXBPyvKAKdl8ERGPBP27K6B9bkdY4rLCawnt2cefy/I/0wNxtumWfIp630y
+	 /aVvVsXhySJ5AVFhbaCQzVH8BliC9gCI8+Hr343WP0TNygY8O2Gv1rbqWxX3ZZeQoYF/R
+	 XlvwTjhaC0qLjColWphigrTPdtnUmeKlxD6cGeyf9clPHPV8KaDgI/mZi1C9VldXHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=SQUnhXQ9;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823E0606A32D
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 17:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 823E0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC86606A32D;
+	Tue,  8 Dec 2026 17:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC86606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=SQUnhXQ9
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id atrXxUO4Syb4YazQuxwBOM; Tue, 08 Dec 2026 17:56:56 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id azQtxudpjl0cZazQtx4GfG; Tue, 08 Dec 2026 17:56:56 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1844e8
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=MvuuwTCpAAAA:8
- a=SJhZ7QZYfMndrIsUd5UA:9 a=CjuIK1q_8ugA:10 a=rJZlOtsc8RcA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=dY+qgJbS5d7jgFng+zhFgX+RGEvdFlqMZvXB3OrZ354=; b=SQUnhXQ9LXqBVY84VmLFJTel/L
-	+RHQrJV+uqgvtYfOVZwTp7aK4XUZZ8xPgCTdyxjks9akDASdzVti5jYWZ4lcvBmW1AljPDn4jnMag
-	6MLE0Qv9I05UyWpeO0zd1jzn+tAAIYmzEoW0Wis2VSD4Q1WmGU3DFBReJZQtSIUIil1/MWcGCSdD3
-	WGBrlXOtyXyb424OU7qP8qYJueX1bU5v1N/lvnpuktWmrceHzm5SeW/PJMFdNLnfEVXwSqbQcH/Tj
-	MBsdafLl2VgTbp/U3ZrnxjpKRPqm1tDfvNd4wSCpgyjLaR8hcnf/C9c6x8VUg1InfQscvXsTVDRpH
-	s6oemM2A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44728 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xazQt-00000001ACC-0X4W;
-	Tue, 08 Dec 2026 23:26:55 +0530
-Date: Tue, 8 Dec 2026 09:56:54 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Debjit Ghosh <dghosh@juniper.net>
-Cc: linux-hwmon@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, linux-doc@vger.kernel.org,
-	devicetree@vger.kernel.org, debjit.ghosh@hpe.com
-Subject: Re: [PATCH v3 2/3] hwmon: (max20751): Add OF device ID table
-Message-ID: <1892b9cf-a642-4a54-a866-13285f34f4e5@roeck-us.net>
-References: <20261202012744.2802478-1-dghosh@juniper.net>
- <20261202012744.2802478-3-dghosh@juniper.net>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C2FD940E0277;
+	Tue,  8 Dec 2026 17:57:23 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id adjAlCJ_7f5m; Tue,  8 Dec 2026 17:57:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796752640; bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=cKAo3KxpaU/CkH66eEIwofcAwapJi2plsPJHPLn0tOibqDFYYSFogZrDeo9/vQbX4
+	 4CsJN84qZwuSujgGxarEMBm4Gsaa2vfpoG8eJ2IevYm7QG9rEHwHLJkGnxJdl5tX9m
+	 SQni57st36eOkh3dnkMsz90H2jipXq6JfgcXYTH4jo2o/FltFo21LomUOc5sSMWKSL
+	 62NEr7dCs5OVv7P2D6kA+d36H+xWy3Fatrduin6T4exUOjfbQAGXJq9Fkrs7LBO0HE
+	 Y5M1pKhJLFqFEmfqAclnDEflPrr3MXtv7RmTf0yVxGlv8WtpbBP2K/CUtJp99iXIO9
+	 KzOeMXUCJfPiqv6uKFZR5w9P3uz4fDVfEr1Lxye/ncR4hdLOocU40inSFyYNJKK2Av
+	 ulqry8BDQwKNHya1+v/GS+H/W7k/7zXjqaHR4OWI7/UpiaXtpyqJDHvNq0aTmTgNvG
+	 a2RHtNPnEsBsZhkzEcym6PAhSu5n4kT0EOBx8tKMvY6Qn9Qw8CTXMdMSVf2h90gLFd
+	 QMmnGPwc9rBMVYP/Ysi/b+EHByaRYXasemNL7wSdAOyRQlA9ybtDa4pBACXqbnK5V5
+	 nWvp9h1T852fi2WkP7EIEmrip6ZqKWO2DvPqn2s3uCNuvYNzyujXgoIZgYxcm76IUn
+	 7QNCpHfxdo4T/6URi82cvu5M=
+Received: from ehlo.thunderbird.net (mobile-166-171-251-17.mycingular.net [166.171.251.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 110FA40E0244;
+	Tue,  8 Dec 2026 17:56:54 +0000 (UTC)
+Date: Tue, 08 Dec 2026 17:56:51 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: Jason Gunthorpe <jgg@nvidia.com>, Tom Lendacky <thomas.lendacky@amd.com>
+CC: Michael Roth <michael.roth@amd.com>, Alexey Kardashevskiy <aik@amd.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+ kvm@vger.kernel.org, linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
+ Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261208173750.GE139675@nvidia.com>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local> <20261201130704.GE114472@nvidia.com> <20261208155029.GA945960@nvidia.com> <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com> <20261208173750.GE139675@nvidia.com>
+Message-ID: <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,39 +90,57 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202012744.2802478-3-dghosh@juniper.net>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xazQt-00000001ACC-0X4W
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:44728
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 48
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfP9wSpUSCVAWAiHs67QgQt0OP9lo4E5+9Ax2wo7PxN7ZBMMU3CbdrZAg0mMQKx4rDiH7bn6fhJD5JT7PuKNxykjFwVEEs8OddrCLMROBZtT0EpCnO5+2
- IQbVIKunn/OXvDfcDQDVqN7wYMwDI+YvWf+nGmTin4RL7xeoDY0vaSGyjtEo9NRGE7Xl3hZFulYGIA6bp1O/H1dwliy5RCTOQWnINJyrf70WdkjTm8uNBabm
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 05:27:43PM -0800, Debjit Ghosh wrote:
-> From: Debjit Ghosh <debjit.ghosh@hpe.com>
-> 
-> Add OF device ID table and module alias information to instantiate
-> devices through device tree entries.
-> 
-> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
+On December 8, 2026 5:37:50 PM UTC, Jason Gunthorpe <jgg@nvidia=2Ecom> wrot=
+e:
+>On Tue, Dec 08, 2026 at 11:33:16AM -0600, Tom Lendacky wrote:
+>> On 12/8/26 09:50, Jason Gunthorpe wrote:
+>> > On Tue, Dec 01, 2026 at 09:07:04AM -0400, Jason Gunthorpe wrote:
+>> >> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
+>> >>> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
+>> >>>> sev-guest=2Ec is the driver for the Root of Trust inside the PSP a=
+ccessed
+>> >>>> by confidential VMs=2E
+>> >>>
+>> >>> "The driver provides userspace interface to communicate with the PS=
+P to
+>> >>> request the attestation report and more=2E"
+>> >>>
+>> >>> So "and more" is no more?
+>> >>
+>> >> What do you mean? The weird misc device is still there, but other th=
+an
+>> >> the symmetric key derivation it is already all absorbed into
+>> >> tsm_report and should be obsoleted=2E
+>> >>
+>> >> Is there some other "and more" I missed?
+>> >=20
+>> > Are we good on this now, I'd like to pick up this series=2E
+>>=20
+>> Sashiko has some good points [1]
+>>=20
+>> The Kconfig option name changes from CONFIG_SEV_GUEST to
+>> CONFIG_ATTESTATION_AMD_SEV_GUEST (which is a pain for distros) as well =
+as
+>> the default for that option=2E
+>
+>kconfigs are not ABI we can change them=2E Distros will follow along=2E
+>=20
+>> And the module name changes from sev-guest to attestation_amd_sev_guest=
+=2E
+>
+>module names get to be ABI if someone cares=2E
+>
+>AMD should have never created modules parameters for something dynamic
+>like this for exactly this reason, BTW=2E
 
-Applied,
+No, AMD should've used its crystal ball to figure out that Jason will want=
+ to move that driver at some point and then code for the future=2E
 
-Thanks,
-Guenter
+Stop the bullsh*t!
+
+--=20
+Small device=2E Typos and formatting crap
