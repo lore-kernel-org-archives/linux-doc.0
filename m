@@ -1,132 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733934;
-	b=cO6nJK6lxYx7xTLwL0QBgZJ7bG9zLYK2OZsqnQwyVTvTGR1n8jgq6pMO97Y1RHMlwJNz
-	 8qF8X8zSftOG/+I351nuwXqEkN5tOUm8hzKdV8yPNhoeAxTOawEQ0xEWUnS7kC66pJ54F
-	 EiRcMM3YGV98JEwuF5IRp3iWBI9e4Vfq0ZJIT7pssYwZ1w2julYqq7T2X31Tum4XsND7H
-	 hSqYvSBLrXxA4QLjvr3wneR5kfOmHbXDa6hDPit0eQ9Ue3yzHwpQMUeNXeFuUjG8JeKcr
-	 kaxYaaXhyxI/ZF2kQ6NzgQ/2yTqM3aSH2hQtIRD/H8PVot6dg2YgZurSZjeyiBYistg==
+	t=1796734616;
+	b=KHAGCNmqZFeEE7yXNk+hXWRQQA026vqGukmDPkf0uggOrAUN24omkPNAGmA9UWUiEx4s
+	 eOM0ojPrmzWSh3UaBRzOMNi5/bWZYtHNBgFUk2jfNCLzMElFLJv5F6n3PWwQer1iQHsaU
+	 kxEbwkpS4C44uEBNc+wC4YuLvrK7qUBgfhNslWHUrSPPi9zVObszYDqHVXX/S8sjUbFzN
+	 PCFAICwTBeh8BY/zkeXduBA2JFZ/S7QFTr86rUApL6k09b6fNZqiip2UnZBuUFfB+DE6k
+	 slwVJBtoz711Qhtdt307pIiBENP7/6AKFZ0AbEC2+EGMXPqWuna4xsRYHrRxwpGVlIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733934;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3SqLSeIbgKR9o1zg=;
-	b=2u1wAAXPN+4rQ/xK9I24ogPT1ejWhqhuEOc0Msfkj2aOokTSQFgp6+7oMWiwiNgUPSer
-	 duWpU0VdNVDyoM8oAmqQD2t9CtJOYmX1rJpDmaMynweU13sAXm8mkGdFHeJ/8tA7F/1DB
-	 ZWVCiJJvg75X+hrAMXdUtX+XcbK06gLbLoFr+YwUtDu8MJLi6qUXOtSW0FLWu97S7zJ2L
-	 hn5+3sha80JmUvfraQNdZj5Nh9jZq+NbAkUP/pzt7nVaalR/I2EB5y+jzHWXlefilcIDP
-	 v03aq/JgnvuhHbPfQF6AIGXRle1aKyfhbpDD4yqOvWGKC7ZxJR7ZG3rFgnqEFS5fkaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734616;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o4QfJFlaP67ljVQB8C3bUzK52+6nHHN/CNNlMwIigLc=;
+	b=XMjEcWr9AdtsIf/wPCozql6q6znw+kBr+CRC0it3qtdsHxPQxtKk/vmXML7nPLXYcW63
+	 co1vHkLalQuMjgVkapxV+Z1RicfUtk53s6g6Yqzdma5rj7byNGclyKqt1q665zRdR1Chv
+	 mRKyofPtZhCaORrJ7QlYE8snd48aZP3ozh0rkzsUggOqMh/GK3w0QW6pIQbManJ+4XU6h
+	 81lOyHa0D/VqAukBmVCJeU7b1cGvMVQMqBxCGF9GCOZ5zjs7nLkdVZUbCQybNieTZCiEK
+	 lWLaAvUG6V7mRNnlTlroElHngkpIbQdxUpx9OoZc3m8sxV2eM0xOPtCNXtFsMCRShKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=benboeckel.net;
-	spf=pass smtp.mailfrom=benboeckel.net;
-	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=LqWoRCCa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=m1jDqwJ4;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKflcKrP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E093B606A335
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 12:45:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E093B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89CA606A31D;
+	Tue,  8 Dec 2026 12:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=LqWoRCCa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=m1jDqwJ4
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id E5F6CEC0358
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 07:45:32 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 07:45:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796733932;
-	 x=1796820332; bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3SqLSeIbgKR9o1zg=; b=
-	LqWoRCCax26Ukj1ntm8TXiuurZThjrioYUFDJmiLTCMlcSCEzx0Lb79wZhhMoE7D
-	zidPRjUyhQF7HjC5NPHBfw/m+1grdWdaJEJr4vXwjezIfugJtHg6omAG690ZaKSa
-	lzZwAjLVSz/g5VE96OyZHkyNXIsMDEvdVIH3sGU43l36xitbMz+d9lYMaJILj+3Z
-	jTqpMDhLWLSXYHATxuIdNLnAfp8mfAkGlEagkYY/OA21qsitgp3uaFroNnXqK+fC
-	1/s4fsnKd+KqLlP+qByn89mDV/a77Y0dB0oeDTs6sT23/DJzo2+r8uWylJ7dojCO
-	ank6wzJcswUBZJKBe8bAiA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796733932; x=1796820332; bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3
-	SqLSeIbgKR9o1zg=; b=m1jDqwJ4SCfNokNPGfLeirxR9PAdy5FoR0ZtGROrh4p8
-	SRAiLg0++swZWl0Zh4JJcj+gsHPva8nIk3JsjtjZ77C+Iuo30eXjgWbt+r9aecXv
-	CYEeyRkuFkn/R+zJiy2IYv7MUJI5Qu/ngFFcBtPGNAy6uoYNCLLnfsu7L4NDd4Jv
-	wZfA4vkjt4OXfrNCz/k8ztDV3x0z6E9q5M2Cnd8+1yBgdQFeZRC29K7HLlCoZE7b
-	dJC0tqi6+L5Swk6TvLSfi6g4Pen5pN1kJ/9kHvjTIovKB5F2V9ToJ2RmZYPMlYDM
-	61HPpFaRGrDyQeiYHq8ximgT2oqJbEgCjqSUV7jWqA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=benboeckel.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796733932; d=benboeckel.net;
-	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:GiLWBJkiqNIOVLmJEemRnvg0jnLMEHFSblLRX/PGhtt+GHl
-	WN4cSxof+Un+i/2zihy+equxPqRxJEFIy2m+iBMi0VsbfCst9rpMgXvMMyOM/qLK
-	fS+P73RxndUzWqxUay+uEmgA9cfRZY9PGLEW36qpn5HK8mzWW1Q+yOXT++ATXUoM
-	nv+AlJxyW7+50xCoSunFC93pBwEmoG0wOOYJZIrcnp6zqkYRAgqMFfnJfWZvkv1M
-	rpp3xPH+ynzOAMmsRUyOG8BcH/gzMmCkePjF7vBg2ihSKQzJ5PxjmnOBryYNX7TS
-	qOXwx2AhMpy6oV47LGTXIwq4dmTdX2Q039UiAgA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,reply-to,subject,
-	to,user-agent;
-Message-Instance: m=1; h=sha256:dXPkcijacJW9JkLS5tiNgem4Xhi4zuH9xcBNZh8MXx0=:uI4hbETbhUYVegvYKrWAO4oqyFoayPEpnxxyvpq32z0=;
-X-ME-Sender: <xms:6_sXayPzvV1u1wDc7k7hH_JT8Zp0iHKe3Vm4DaMmGKUB9byiGfXzPQ>
-    <xme:6_sXa-qwAYySv6xm0v-Nq4swLikVRzuYoeuUQy6yBgb1PTJgfBKKYIQu23NBQNgtZ
-    ZaIfQx36Ed_lJ9To6Kp1RyMMspKbdFECQkYo7xp66DPbip8FG7OfCk>
-X-ME-Received: <xmr:6_sXazsmvuWVsuTg-0eNURASlnKw8LZ3IjSTi99RMIgHiMNqfZhTBixzZg>
-X-ME-Proxy-Cause: dmFkZTGa6L28tMcZQOBtr5F0QRSx69h3uGmwoh+mSety4XcFUXByFFosiB/I8ObsPeMhxk
-    R90pDujCcIt5yqF++o6f4h7bXWMQOFa5OjZNaPl34UixsMosCT8NzZjZQDKZz+c5PjOQzW
-    1EsFkTKXrrt9sVWPbxpEfYCTdAqwFqHAnAiUzAsKTnilZVk0oh1DiXZw6PUtPEcWlKXA6F
-    NrJgJuCc5nseuEpD6xsgy2uh+gm2JyJWeGJdQEFpDHWuj2m+XpNQsJe6dUx8ZSt5/aVAZy
-    TSFSttvV/EK4FlUBlXhV4u3Rt6EwzLV1XiN9ZTweJlB+64dWKf7saSiMCNX51KsBMtBaFm
-    mE9dumHB0yO/f1sRz38cWs/bYzbVeDSpj8nw1zrrjVGxlBYoGAajLeAv/WMDvdoJXDp2VK
-    Tglra+pcGlwt9AUsTygR+4F5xSVmgEiBhJjlUt+NA+J9fOj5zSdI/yQtNJzTorEx+BoSXB
-    7NdTvt/g6W0ulSLLc/od4VFH5+Yqk6eNnWkORmwxJT+LQVaTFk1sw7LQb5BOTHwvUCJRr8
-    b37804b8H+Uu/ooNTSCVqDjbFUD4VxvJHSAauI4/6niENyzTf2okgk5YK1ek/9VpL8lPTk
-    AS6jR+j+jSljKj33h7Q3imRJ+4O2yPClMfNypLv/Voy1ihOe5rvC1yrt4yXg
-X-ME-Proxy: <xmx:6_sXa65qfRpsGvzVE24dZA9u9mPDrH-qYMtLZ9C7Q9x_Mj3Zj6yGOg>
-    <xmx:6_sXa0R0tfuBJQZ8BIhoKmJqwcLmbKoOAD39frH6mHAGXowqrCP40g>
-    <xmx:6_sXa6mmIdhSqkkEgetRuhMa9kZ8dbmCu7vSv1BkgKLuo1r7BkqoHg>
-    <xmx:6_sXazJ9rRFRjRjGIPSsuEJyyYBkMTOSHRrcx53_Rl65UQgHCqhcHQ>
-    <xmx:7PsXaztYuZNEkQ67AL9q2hOgvqtQIzRa87wCWX6tmgIXSquYk1LvlQ0Y>
-Feedback-ID: iffc1478b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 07:45:31 -0500 (EST)
-Date: Tue, 8 Dec 2026 07:45:28 -0500
-From: Ben Boeckel <me@benboeckel.net>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v8 04/15] Documentation/security/keys: fixup function name
-Message-ID: <axf76J5TOIG0qR0b@rotor.dev.benboeckel.internal>
-Reply-To: list.lkml.keyrings@me.benboeckel.net
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-4-78b559207d47@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKflcKrP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90D771F0092B;
+	Tue,  8 Dec 2026 12:56:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796734615;
+	bh=o4QfJFlaP67ljVQB8C3bUzK52+6nHHN/CNNlMwIigLc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZKflcKrPM9vVedbCjrvU8dcRbtY9NwYJ/qBL3V4q4u0XtIZYjXRaD7Ar1PjcceBaO
+	 N0xPKUndIJDShGBk1+qJwKo2Qkv6XdXyIrho/EnAHSffMh+ybLVa8SxFUmVYCKR2pW
+	 SeKwpckFAYQEd4EU0KPP/KA68s6ukKY79uHFtA919aFCcjFow0M+klaeB4ZOBYYTwD
+	 tRGeZDBe6KIBn733qQJruKP4bP0mclko0Yy7cpgYX1sz6A6bWrQjIMJTu13ya/ihjx
+	 +tfC7yohPMtd5sRBEsFE1cwFv72OHQ4d/21Hlu8M0Qlp/W33UpdiYsWz6C2qHP2/xi
+	 jaKqhdqLpz28A==
+Message-ID: <80809f66-dfdc-4bd1-a23f-bd80d72bfa5c@kernel.org>
+Date: Tue, 8 Dec 2026 13:56:29 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -136,33 +51,133 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-4-78b559207d47@kernel.org>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 21/35] hugetlbfs: don't skip private VMAs when
+ unmapping on truncation
+To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador
+ <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 13:21:06 +0100, Hannes Reinecke wrote:
-> The function is called 'key_validate()', not 'validate_key()'.
+On 12/3/26 12:37, David Hildenbrand (Arm) wrote:
+> When truncating a file or punching a hole, hugetlb_vmdelete_list() unmaps
+> the range from all VMAs that map the file. It skips VMAs whose VMA lock it
+> cannot trylock, which is fine for shared VMAs: remove_inode_hugepages()
+> unmaps their page cache folios later.
 > 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> However, private VMAs that own their reservations have a VMA lock as
+> well, so, for example, a concurrent page fault or MADV_DONTNEED in such a
+> VMA makes us skip that VMA, and nobody unmaps its anonymous folios or, on
+> truncation, its uffd-wp markers later.
+> 
+> Consequently, they stay mapped beyond EOF after a truncation, or inside a
+> punched hole.
+> 
+> We only need the VMA lock here for PMD table sharing, which synchronizes
+> on the shareable lock. We already hold the i_mmap lock in write mode.
+> 
+> Let's fix it like commit da48afefa78d ("hugetlbfs: fix unmapping folios
+> from private VMAs") did for hugetlb_unmap_file_folio(): only take the VMA
+> lock for VMAs with a shareable lock, and always unmap other VMAs only
+> under i_mmap lock.
+> 
+> This has low urgency, as it requires racing with e.g., a page
+> fault in the private VMA.
+> 
+> Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  Documentation/security/keys/core.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -1306,7 +1306,7 @@ payload contents" for more information.
->  
->   *  To check the validity of a key, this function can be called::
->  
-> -	int validate_key(struct key *key);
-> +	int key_validate(struct key *key);
->  
->      This checks that the key in question hasn't expired or and hasn't been
->      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
 
-Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
+Thinking about this, the better solution is likely to use the invalidate lock
+more ...
 
---Ben
+-- 
+Cheers,
+
+David
