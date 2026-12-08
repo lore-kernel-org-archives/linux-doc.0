@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718315;
-	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
-	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
-	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
-	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
-	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
+	t=1796718554;
+	b=po9VO+6Lxsa/yG3b3pNpml4NahvzQBSl5z9SXS1Ek+3xa8VNAg6RbWAf1DJowwvfXS05
+	 lI+YUJuWqzm+jBu0uC5RlrJkw8QiGnXvGdT9NSkVpSzw7DSzzO5i/hOt6aTfUHVAul3tI
+	 9Jowu0pxk1ZnorvB6hB/7bfk061l2ZmzUUBFerTRx1KCQlEn22cnVcfQ28EQRAXOfMwro
+	 O0o8lN7sPpfWyVOvVXITF0tyBnyqsrK97xCDLWT8Ydpouc7k7ihwY1wCkpCJfQi2+PFoR
+	 xEa6Xagxls+krK5k4wW1ErkhRBmJqadJMOf4/AtgmLLeR4znXauPmTVNveZLUOszviA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
-	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
-	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
-	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
-	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
-	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718554;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ridEPcQ8K5c0ZdAxUWB/EAg2J+w3+d4/3BlxUwOTBDs=;
+	b=dTVW42kYZWx3CTWUW8iZOd3Kod/pUEnSd5SakN585RY61E+5W2sJuv8vWRV0I2ayqDmS
+	 6sLeEEX1H408cUTzZ0FESqSK1v08qRYOTDC4OIYyOBqJKr9O5uNIIguB1NLdsC8zgQW5+
+	 j4NAeTtmq1fQT70alEKdmZfAcR0wyECXW0t2ptmGVNEJR8553Hq5gXRrPFnyp1LihMjz4
+	 muzch+7uDXOmkSXi1WmoJY5AO3GQv1Z1OhXCfq498gcLSXzs1AigZOv+jgsr+oIXCYnux
+	 EJ5UHjhPJfPg0xqHSdvNC9ATcAGTh34EjndWgnszLvXcBpvyfuXYiyBr6PUZcHJEElw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="g/DrMBOz";
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
-	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1E6606A31D;
+	Tue,  8 Dec 2026 08:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1E6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796718315; x=1828254315;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
-  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
-   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
-   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
-   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
-   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
-   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
-   A==;
-X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
-X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="233769"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
-X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
-X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14858960"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
-Date: Tue, 8 Dec 2026 10:25:07 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: rodrigo.alencar@analog.com
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=g/DrMBOz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ridEPcQ8K5c0ZdAxUWB/EAg2J+w3+d4/3BlxUwOTBDs=;
+	b=g/DrMBOzO7V8rho+Qy8MdEvXsoRXLNb4dUhQdJQKrsVQYYjH0IBDoqzjhA2tMxTmq0GPFUuQ7
+	Hrn3yxyg9sFXPx8RGQf16BK+vWQf3LJNND+MUE/JvTerkqFp9r5qywW68HhS+Uh3zPjahhba7fI
+	Mp7pDWEcvbevDCMgnQO/9tk=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jkBt35TmKz1prLJ;
+	Tue,  8 Dec 2026 16:27:39 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5590F4057D;
+	Tue,  8 Dec 2026 16:29:07 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 16:29:06 +0800
+Message-ID: <93d97e04-9ad2-4fe0-9566-d1e3ea2749d6@huawei.com>
+Date: Tue, 8 Dec 2026 16:29:05 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,66 +62,79 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 0/6] fs/resctrl: Fix some resctl bugs related to mpam
+To: Reinette Chatre <reinette.chatre@intel.com>, <tony.luck@intel.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<bp@alien8.de>, <tan.shaopeng@fujitsu.com>, <fenghuay@nvidia.com>,
+	<will@kernel.org>, <gshan@redhat.com>, <jic23@kernel.org>,
+	<ben.horgan@arm.com>, <zengheng4@huawei.com>, <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <20261126095038.2276975-1-ruanjinjie@huawei.com>
+ <c862ea1c-3e22-424d-830d-0778f078a9b6@intel.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <c862ea1c-3e22-424d-830d-0778f078a9b6@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
-> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-> with tunable filters and I/Q phase/offset trims, low and high band RF
-> chains with filters and attenuators, a temperature sensor, and two
-> lookup tables (LUTs) for fast switching of its settings.
 
-Why a brand new driver?
 
-> The channels follow the signal chain: the RF output (out_altvoltage0),
-> the LO input (in_altvoltage0) with I/Q children for the phase trims and
-> nulling offsets, the temperature sensor (in_temp0), and the complex IF
-> input (in_altvoltage1) with I/Q children for the IF attenuators. The
-> input is selected by the adi,input-mode property, and the IF channels
-> are left out with the baseband input. Existing ABI is used where it
-> fits: hardwaregain for the attenuators, calibphase and calibbias for
-> the LO trims, and filter_type, extended with "narrowband", for the LO
-> filters.
-> 
-> What is left custom, documented in generic terms in
-> sysfs-bus-iio-frequency-admv1355:
-> 
-> - band (low/high), on the RF output and the complex IF input: the
->   chains overlap in frequency, so the selection cannot be derived from
->   a frequency attribute.
-> - sideband (lower/upper), on the LO input: it depends on the IF
->   frequency plan, unknown to the driver.
-> - calibbias_calibration, on the LO input: runs the automatic LO
->   nulling. The temperature sensor shares its ADC, so the nulling runs
->   again after a temperature read.
-> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
->   datasheet gives no cutoff frequencies for the RF filters.
-> - filter_preset and hardwaregain_preset, for the LUT entries.
-> 
-> The LUT contents and configuration are loaded through the firmware
-> upload framework, as iio:deviceX:filter_lut and
-> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-> enables the LUT, and writing -1 disables it. While a LUT is enabled,
-> the settings it controls read back the applied values, and writing them
-> returns -EBUSY, except for the RF filters, whose bypass overrides the
-> LUT until the next filter preset.
-> 
-> The LO input clock is optional, as the LO source is not always a clock
-> provider. Without it, userspace writes the LO frequency, used to set the
-> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-> long clock rate, so the LO frequency has to be written there.
-> 
-> Documentation/iio/admv1355.rst describes all the attributes and the LUT
-> blob format. Feedback on the ABI is welcome, as I am not entirely happy
-> with it!
+在 2026/12/4 4:05, Reinette Chatre 写道:
+> Hi Jinjie,
 
--- 
-With Best Regards,
-Andy Shevchenko
+Hi Reinette,
 
+> 
+> On 11/26/26 1:50 AM, Jinjie Ruan wrote:
+>> Fix resctrl RMID allocation to report a retryable -EBUSY only when
+>> the target CLOSID actually has RMIDs in limbo.
+>>
+>> Split the domain-offline path out so it releases busy RMIDs without
+>> allocating a monitor context it never uses.
+>>
+>> Also unmount resctrl with the CDP state it was mounted with to fix
+>> another bug with mpam cdp.
+>>
+>> And do not allow monitor group move when the RMID index changes.
+> 
+> Looking at the series as a whole, I do not think most of it needs to go
+> to stable. The problems fixed by:
+> 	fs/resctrl: Clear the CDP state after the cleanup
+> 	fs/resctrl: Stop the limbo handler while resctrl is unmounted
+> 	fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
+> 
+> all need CDP on MPAM. Ben reminded me in his recent message
+> 	https://lore.kernel.org/all/eafea8c3-589a-444d-9a2f-24a882456fb7@arm.com/
+> that for MPAM CDP is under CONFIG_EXPERT and looks like MPAM already
+> prints a warning if a user attempts to enable it:
+> 
+> 	pr_warn("CDP is an expert feature and may cause MPAM to malfunction.\n");
+
+You are right, we can remove cc stable, and after fixing all these mapm
+cdp-related bugs, the CONFIG_EXPERT dependency can be removed.
+
+> 
+> "fs/resctrl: Do not allocate a monitor context when releasing limbo RMIDs" is good
+> to have as robustness but if I understand current MPAM design this needs a small
+> GFP_KERNEL allocation to fail in the domain offline path, which in practice does not.
+> 
+> The two that stand out to me as stable candidates are:
+> 	"fs/resctrl: Report a temporary RMID shortage per CLOSID"
+> 	"fs/resctrl: Disallow monitor group move when the RMID index changes"
+> 
+> Could this series be re-ordered to start with the above two patches and only
+> they have "Cc: stable"? The remaining patches can keep their "Fixes:" tags.
+
+That looks fine to me.
+
+Thanks,
+Jinjie
+
+> 
+> Thank you.
+> 
+> Reinette
 
