@@ -1,137 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715849;
-	b=zzrLqX1oN6rDBGtzzwPgYO9Ec8T8hNyOAyaADAkWrqNikt04OX1jOaBPeNtZL7doLbPC
-	 vNsWA2PySXj5c9sgIjOn6uN3gHgIyRKpwRkyV0iSVrEZ/lHHp+8PbU1KcUBdlkEIGrAZJ
-	 Ms19t+nRz+ptG6JeQ0IO5EALAgXfSqosW1Sv7k2egcph42r0eRsrcnRnd3SPzr0bjpNMW
-	 xgftC3eFSQfzt/vTufLpA3cvSb3eVSYK6XyokqhEBZ5yFlnfG1gy6mqwIkK50y5SxSY+B
-	 VjYQycoVT3DsfALkZjIO91gAwDDPMSR5glBzabb080TtjCfKCL71p53VuAlGZ+3Woeg==
+	t=1796718315;
+	b=KrZ8CpZMR7OVm21wrML/yRFPzJRy+U2B2E9ygkvdOap5Et0lHm3trlokdPz4iDRwt3IS
+	 OPzQ1WV3BA2k64USAQrOKl5L/FJKemOZZuxGsDnwwgY2m9B0OypETubHEOpEUDEVG6vSF
+	 qceQwT1NXLDIuq+0UmC2EU/lxn8QnqkleJu/Gq1Hy31BXKtCyQdRJ4XhZ1DafcltTIkqK
+	 7/MobAXk4O7AuZHM/jzS/WHGaIGm5f7yNQ+9R9q53B1sa0YNHZDSFDf1ohH7d9DAZLneT
+	 M5PZHwG2FtJ3O/17YpZe5E2qXFeLxMy9yas8AB66PD1pQG8y5E6EfR/mmYlNVRlo8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715849;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
-	b=o3Q/9wR89mXbrZxY589siNw2GmxYhkK1/5gURMPpRA1Ggju0ahvXj2URMYMyJIgzI3r5
-	 Zd/k7LOMEZ9LwFodfB+mMF0zyL4tnI2IjFEPzFbZ9r0iIQvZbvGEzyEJ2pYViJD6ZCEJL
-	 YfJUv+3SKObmf/dblxvmgC9PB813d4+sUH6jASP1USRq3UMwwBwMyi+1oOMur7FdRbMDe
-	 wFSjXR8VASKzkUd7CYdfeDE3UmqA2S5lHhm+cjR4F4PFF6fgFGwC3z+0fjwLsuIvGHT/V
-	 JhdJ3t3eK11WjLn5Cg7XXyl8zByfJxWSJduVNV75G2q5h7LrZrd8TPwlh7TlLv4wULg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718315;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4Cna1RHGA1vc5JW97cqUH12X6+vp/KXfuxFFWZHc5Bk=;
+	b=veBRTnhoFMS4JTndt0ltJlPUJxDarAMlAva5fmt5UKZcPRs+s8tpt//o62rzYZg8s0QS
+	 rD+x7cBBKKDKa+g3xcbxqFkp02WIV8CuT0A5SUs6+JKHFD9EAPcO1rkkqt+EONStYBbJq
+	 CIJRrLgktYHzx/SZWM3Pc4zwGU24z5I2mf0CowL4cEzeLWR4lcSfYxRDPSSlnP5dRMPLw
+	 uAcs/CKdRAiB/7GmHyim+Qn8s9SKKGfln3kBEpkGWKGxohL5iQm4J1uJghbNBcQrShaQe
+	 xo8MI9HC22mpNFR2kRFd34hHgQZy0Pzvvovz6bb23nPp4QGCIz3f0PB7St+PGXOTJDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D499E606A31D;
-	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EF606A334;
+	Tue,  8 Dec 2026 08:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
-	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796715849;
-	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
-	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
-	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
-	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
-	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
-	 bgfRSwAHHbyNg==
-Date: Tue, 8 Dec 2026 08:43:49 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gU9LClaS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796718315; x=1828254315;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dcrDL5jToVbIUJVXNhBAN+3lVVlxuLA9FTnJB2L+JsI=;
+  b=gU9LClaSuqBNqv5QG1fIUwD2MuaJ8iEGTzb0E6wtz/SaxGQTL8khzt7X
+   UCdVj+zda59xwtPUmqg9NTptOFpxrxEv2c7qm3cZN1tv+iEqjTzEXsuAd
+   Fq2RQ6DD3jcjZxNjD2upVpDA56DHjZmaQpJem/q6YBjTdE5BS6xOcw8vW
+   B9sIfAqUI8tIPUrpxmSo+ZduqqyEz9R7GpvA05t7LwPdrszxEZBcxdD8e
+   GV6UqYcW3gUQSZlpBz1v4bXxMQUFaz92H3Z7FM5W4QKgc02vlbV2OROmX
+   1SqdQVTM/W69j0bUd7+mb+a5f8kuF3+40E0zqiLmIZUf0n4L8AexQ8rcU
+   A==;
+X-CSE-ConnectionGUID: HTZ0zfFbS72dOG9VrcKQEw==
+X-CSE-MsgGUID: QnA3PQYfT0GlKjVSeTUwSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="233769"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="233769"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:14 -0800
+X-CSE-ConnectionGUID: WbvKs7IAQa6aHfvwdgm46A==
+X-CSE-MsgGUID: 1Q8T5mi5S2eNZ87m6C/1DA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14858960"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:25:09 -0800
+Date: Tue, 8 Dec 2026 10:25:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: rodrigo.alencar@analog.com
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
- vendor it instead
-Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
-Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
-	Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
- <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
- <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
+ upconverter
+Message-ID: <axe-4wL5EUjIg81y@ashevche-desk.local>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -141,74 +90,66 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Michal,
+On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
+> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
+> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
+> with tunable filters and I/Q phase/offset trims, low and high band RF
+> chains with filters and attenuators, a temperature sensor, and two
+> lookup tables (LUTs) for fast switching of its settings.
 
-On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
-> 
-> 
-> On 12/7/26 11:11, Gao Xiang wrote:
-> > Hi Juhyung,
-> > 
-> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
-> >> FYI,
-> >>
-> >> 1. The 'current' macro rename is merged upstream:
-> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
-> >>
-> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
-> >> I've been personally running latest LZ4 and encountered this recently while
-> >> working on Android.
-> >>
-> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
-> >> but not released as a tag yet.
-> >>
-> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
-> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
-> > 
-> > Yes, thanks for catching this.
-> > 
-> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
-> > this series lands into the kernel:
-> >   either this patchset merges the inplace LZ4 fix or
-> >   wait for another new LZ4 release tag.
-> > 
-> > Thanks,
-> > Gao Xiang
-> > 
-> >>
-> >> Thanks,
-> > 
-> 
-> Hi Gao, Juhyung,                                                                                                                                                                                                               
-> Thanks for looking. v3 already carries that fix as patch 11 sets
-> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
-> 
-> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
-> #2230 are all merged, so v4 will pick those upstream commits and drop
-> the override. I've also asked Yann for a release with them in previously
-> closed #2230 PR thread [1].
+Why a brand new driver?
 
-Thanks, but that is not a blocker for this series.
-
+> The channels follow the signal chain: the RF output (out_altvoltage0),
+> the LO input (in_altvoltage0) with I/Q children for the phase trims and
+> nulling offsets, the temperature sensor (in_temp0), and the complex IF
+> input (in_altvoltage1) with I/Q children for the IF attenuators. The
+> input is selected by the adi,input-mode property, and the IF channels
+> are left out with the baseband input. Existing ABI is used where it
+> fits: hardwaregain for the attenuators, calibphase and calibbias for
+> the LO trims, and filter_type, extended with "narrowband", for the LO
+> filters.
 > 
-> Gao, could you have a look at patch 11?
+> What is left custom, documented in generic terms in
+> sysfs-bus-iio-frequency-admv1355:
 > 
-> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
-
-Thanks for the explanation, yeah, I checked it,
-that is fine.
-
-It looks okay to me now.
-
-Thanks,
-Gao Xiang
-
+> - band (low/high), on the RF output and the complex IF input: the
+>   chains overlap in frequency, so the selection cannot be derived from
+>   a frequency attribute.
+> - sideband (lower/upper), on the LO input: it depends on the IF
+>   frequency plan, unknown to the driver.
+> - calibbias_calibration, on the LO input: runs the automatic LO
+>   nulling. The temperature sensor shares its ADC, so the nulling runs
+>   again after a temperature read.
+> - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
+>   datasheet gives no cutoff frequencies for the RF filters.
+> - filter_preset and hardwaregain_preset, for the LUT entries.
 > 
-> Best regards,
-> -- 
-> Michal Wilczynski <m.wilczynski@samsung.com>
+> The LUT contents and configuration are loaded through the firmware
+> upload framework, as iio:deviceX:filter_lut and
+> iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
+> filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
+> enables the LUT, and writing -1 disables it. While a LUT is enabled,
+> the settings it controls read back the applied values, and writing them
+> returns -EBUSY, except for the RF filters, whose bypass overrides the
+> LUT until the next filter preset.
 > 
+> The LO input clock is optional, as the LO source is not always a clock
+> provider. Without it, userspace writes the LO frequency, used to set the
+> LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
+> long clock rate, so the LO frequency has to be written there.
+> 
+> Documentation/iio/admv1355.rst describes all the attributes and the LUT
+> blob format. Feedback on the ABI is welcome, as I am not entirely happy
+> with it!
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
