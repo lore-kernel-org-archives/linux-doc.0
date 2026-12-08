@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744800;
-	b=Uig+QCWn6l+eYauVGdXLd8x5fKXfVoItl+c5zQcDCabGubXrvnMaj3Eom5bLabPZh7AR
-	 ePhZovgm1Wb1URrVfzNvP1LWN/KUC5+wJkr1eg+gBqQ8/m3+twKzsp+ixDzGJimkYihMI
-	 bbVF22wjLWrSzDCpShAFem/jsmRH6+ddHHZgawJy/nx39Agib+m0WqV9bgA+cgCQYyf0A
-	 pR2LT8glYNFu63CqKQx304D3SdhxsR7d8N+wseCr4wqgnFw22HIx9bUDs0PCOmyTtJ+zG
-	 1latkA9jST4DUOPm99sUqDgaUMvE8Je8gequSAIxeDb6wtit84EbmV5/VUJaquhBvZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744800;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=E8jJ/Q8nLMlr61e7nVEc9rNIYHnB9xJqueh/2oyt6Cw=;
-	b=GROI+r5Yw+2k4bfuD/pNgUJyViuUYT9dVpkNLT4mw5J+00HLak8kQbyq68/CwXlLGAwZ
-	 64SiBNJZKCPKsmW/gFT0rPQvre+5clM+Q4LNwPy7w3t4CtlPgpMvN592L5z4LFvHyTmKC
-	 A/EFtIBYF9XN4WV+cPWde9KS30oxtXEknJtzROYRJ516E7lMJSwMhc9rhzruKX8cSh6XX
-	 H/EWpiwRYBwXAmIcWYzVdS/44Oecx2gcE8y7cd5rRIbx5jMv2edPO2pX9A8+rSkomKUu2
-	 BOfhf7drPShrmV0V6ZMmd2tKAbhVb+tWnGOVjCLiudYPz3tdHIuw90gmdfky78NEadg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=TyBaQfpr;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796745055;
+	b=Wf6elt8GGGk4Sf5nXvNObLxH+Jc+tcY71C1nXarTVquaHFg61iPfkCKSGLzwFAID9FkI
+	 8xfSmU1kQjNH0/ohGk9jqFV3DnezioQbiziUnHDhywfNtde+ju+wdfd9KJRQnCPVKLBGr
+	 gituEHX8Op6zQMYixDdkTgN2UnOqZkxlqajtDMABUzrbxzcTB53apSSy7Ihv3USD6KYDW
+	 KO8AXMI4QdfPrjPCTFOw/db6FiwH5jOvKvbyTyQGLxB+mp3Z1VCW6srsSG3bSQp8FEoK4
+	 aYnLplKAcHHId/k1EShzGSvZES+L9yoEu42fWJA4wpBbd91LrVh9K2jVh8NUZJ5I9Tw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745055;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cNmfON7O5rbN/SgMSdv/l0GQFydLYwD92J/J8xUb7rw=;
+	b=u2bzxBcw+nUURvUIqWIJ3Nt3pIYse1QaP4QzKXGJEMyyXO/WU0afTAXtynAf8pAcMpSA
+	 3TRLr6HqeFNp5ZUmP542fcEsDnXV3DRv9H7hUPsynxhd5dSMRmVj/I6JujRmKUjdpqgC4
+	 Kvjabu4ZzlIildutv6kDLwxJtw03QxHIVEGg00wgQYEp2hggZlRzCjjg2G0N+DtEGOIqg
+	 GpRwi1iVa88uZDpPhHDja7i1lprYRBhtrchfOivKIZKzhhH1terZd+9sJAi79LE3RHjCH
+	 ctrUUdZSg46qzLElyObEGzmZVo3XFJmz80F+hn33IhG0AbwRxoi5g6xMnhIYYwrnKJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hHq4waVs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.63
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012063.outbound.protection.outlook.com [40.93.195.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEB2606A330
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 15:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BEB2606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05444606A32D;
+	Tue,  8 Dec 2026 15:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05444606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=TyBaQfpr
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 3ED1C4065D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796744799; bh=E8jJ/Q8nLMlr61e7nVEc9rNIYHnB9xJqueh/2oyt6Cw=;
-	h=From:To:Subject:In-Reply-To:References:Date:From;
-	b=TyBaQfprtjP0RC1Oek1DA2l7zA0nnRAdMw1grgA9ZDRwlCdeRiUGxp2rXpcCQuE80
-	 4Keeunqa4DAC2GoQ1g2t5wKgtnZ1yBcjMuPBd3oxPtaeuYN0djq1E9HDW+Qadh/GvH
-	 4Fj37kWpjGkxxJo8w0nK20DQIG96zxep5CVw0JMnCOXRqDLslbOGe75D7sB0qJ2WbA
-	 CU8KahU+Ge1GlJIKMkI7JZJUbC5Mo/dMD4m5aOqvWRsqialhTowdvKR23rDRtBypIs
-	 Xas1ULbaiw2qKwQFabRIi/Bg6VciiCqK8zR8DWtohdPEFAoG9aDf7rVbuZrEZugwzU
-	 HVyEdAxGJKyrA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 3ED1C4065D;
-	Tue,  8 Dec 2026 15:46:39 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: diaa.hanna@tutamail.com, Linux Doc <linux-doc@vger.kernel.org>
-Subject: Re: Proposal: Initiating an Arabic Translation of Linux Kernel
- Documentation
-In-Reply-To: <P8Hr5S5--F-9@tutamail.com>
-References: <P8Hr5S5--F-9@tutamail.com>
-Date: Tue, 08 Dec 2026 08:46:38 -0700
-Message-ID: <87ik1322sh.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hHq4waVs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FZzLj4cOhWQZxPHOQoDeNADi5lsboj8CkwcL0ILpMYtThjsDoMt2oNNnNvJZW0higznrWFrlXwrRFt7IODoFc/hEpXUkIzjh5dkLLm80oJTx+OWc59jCfMd8q0ezxBgaO93aZ11bcVnHDN7TbAmt8sV6LJ0o2OIkNUByzVo0nr6kOPyMVp+0J7i/Ugp89Lw1yOLugR61Uxm2bAhw6TvCattGJ88yFPuovYQzLHx9+uMzbxQeVb3hUvFVqbNMpZCZ3OHhdcLl2ClSwN0Mk7w5zHcLR/MM8/sCQQqbktkHYYnDF1Sf1M0B8FHKasUsuo9yBlR6TaQyh5PxTy4Z9/alcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cNmfON7O5rbN/SgMSdv/l0GQFydLYwD92J/J8xUb7rw=;
+ b=GNI8Ugt2A/wqtLSHEj1CzecvQ/0JAoXIsxf0k07OIu5WpMZJOgkD039tUEXvmZkMvYvwl1MzbRTbzIipZ2EcvadzI10zS0gu98xTmaCoeeQ5hg/71uZIrNVgdfb8XSoEDMgmR0wW3yuiNwN8KT16zl6X8W6/ApHekVUPda890hhpmUSihhipU9NE6zsfw/YEi/MrzBNYRqyxkPMuV2w8H9/rigPT0JPldn/vjDV8H/X5AJU2ueYhZlN7utYEQ6S9tUeAEyLtJmpzt3Rg+l+SsX9FooXRAkP8Q1evY2zYAQWjpgxt4YS+ygLv2UjUeWFu93/BLhGUAXeA/qyUJbdEHw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cNmfON7O5rbN/SgMSdv/l0GQFydLYwD92J/J8xUb7rw=;
+ b=hHq4waVsZ2LhAruccEvA8sFcT2/qX9C7zNQRu4Y1Z1QiWT0NnuMkHIkcXnc14BwKiqa4+KbMfOHBMfg+REGj4O0EHGbjXt93CHczXxQqypXIkHgk7IirVfqaae8phjxplTMHewQD+25QZ1sHvExNssUIS0pq3l6HYxD8U5OpaUBOyMOY8W+zh04/aI94doLZpskoK0Rici5hCiRS/t6OWP5fG3s5CBXhFk2dz9y8GwtglbkmGZ2WVBcrJ5+aGf9HSEd5LXl09o5KdtmilmhocSFyynkXy87HUhZUOT+WiL+7Kn+vkWea9ufaXzKaMQpnQjvokbN7kQBlUFIsN3I/mA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MN0PR12MB6317.namprd12.prod.outlook.com
+ (2603:10b6:208:3c2::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 15:50:31 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 15:50:30 +0000
+Date: Tue, 8 Dec 2026 11:50:29 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+Message-ID: <20261208155029.GA945960@nvidia.com>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
+ <20261201130704.GE114472@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201130704.GE114472@nvidia.com>
+X-ClientProxiedBy: YT4PR01CA0084.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:ff::9) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,38 +113,80 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MN0PR12MB6317:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1283dcbf-e5c3-41ec-5c6d-08df5542fcb0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|11063799006|4143699003|22082099003|18002099003|261026121527099003|56012099006|10067099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	7XDKKQIQ5SqSaTeyxf5+K+SXTuwAJU5wLkvvXUeCQY+c/o2HoRUbEGNIsBox6D9czuyk2xp9Z4aZOCvOFTG0ORSQfBwwYZ6wtIEGE8vHlzhtL8wIO+Kn2b2n6c9tKuRspJEMpaGP8lzqRk1UzvA73KZeKYKh9ii5JyK71pfbFEQ3cycW+f6ueQk3Na7uBLlG51yFvc6dYD8+swDVNnQc8x0GLCCAIvHh0hZKs1vqG4yHJHScnxPHjESfdTBsA5HW6scp+QC4LNu/5Faz2QZQDbK13vDKxkycj7Hl+H7Ml2v6qxGH/yN/2u8hVFaw4NYo75upnuNwEocxzy2os1yrjADqg5MnX6JiCDZuuFSm9q1lIluTCTYBzAyPSwB8rAf/TOavtPnEKY7TL1Q4ACTykjJdVn7qNxzDlij9uTZUcsImWh7h7VQryLcAz+y5ayM7B4FnweGwlN46NJKkHAnbPSP2CJ+S7iAdq1o9l6WOj/3lIeCG5mgtRV+rgrKUfnsUqlM0cuAI2367svtM5o8qhYKmBZXQUrY1sP4kLdciPqbijjOxXKnZnzjJPvvqDBcWwx46TQmb/PDKGwiNqME1qx9f4vC2ZfcWCY1ukPaXBt0IOZPqxa6edrGMFz28NvYp6POosBheiPvC/3ebbaiCU3w4w2jNyEBoPsAII3IM3aI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(11063799006)(4143699003)(22082099003)(18002099003)(261026121527099003)(56012099006)(10067099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?oNeqGKD7YypAxh41tyQpCKqCg0hq/+UBhzafge4sAwz5lYm0rzTiUQrVKh6n?=
+ =?us-ascii?Q?oS7JuFu0s+kqBd6XvED/gkCVnlk7qo+EzDk2iteqBQZPU+ULTksDVHJCn3Ty?=
+ =?us-ascii?Q?/n69UnYpgQFkxLGhiwDvXoAJUWkfQ6xBuBD0/BffxWIELTBbqtpccJopDBWn?=
+ =?us-ascii?Q?ftqQS46B2IMZX+dh3G7AMiAaNDPJeGK2QF5BM9vAlyIUc4etT4z4P3IY9BaB?=
+ =?us-ascii?Q?AglTxR27Nr5Zfl1pWaPXrCxphGAhueh5EtEu7K89L+sJlcwwUUvbKZR4KRyc?=
+ =?us-ascii?Q?t68Usc9ORNkP2yPT77c2ikEwbPWxFD3s9HUzk9lyBf7BDYxsiefTH/pJsFxt?=
+ =?us-ascii?Q?OOPKMILMi+7enqs0ZMQNmPLaIUuG3wHblDmr2Mmin540dk59zHbYVweccHNZ?=
+ =?us-ascii?Q?tJ2iq+xZoF8EmaBBl+nw9X5wq/u54O2tIw9DRWW83sGFWnDmYoDdT6GjJonm?=
+ =?us-ascii?Q?MW5BAhNcx0bxsuTzYiMZeiqgSjnQlSdPX17qZntaMZ8ek4JZIJAPG9WPQtfU?=
+ =?us-ascii?Q?3SHekddcmoxO9OocELZaNp0dQDajnIh5GhS39Jy/EySc6UbUAQ10Y/6WOrgp?=
+ =?us-ascii?Q?vP0VMWpERyn3yUiB5FfMoS8nSUelG3ljkCPw77voR6+6mN7oKt3GA4B24Kpi?=
+ =?us-ascii?Q?sP7As5zAOeyKJv1Zzo2TFGqZ+BPmHnWZNmNdsoUyxJIYJswweZ5KQKLukYzw?=
+ =?us-ascii?Q?tzOK9pPUAQC4PsvxSxrt40njAQT03kANfVkgtrutaymYjGVIzkT7efZcrow5?=
+ =?us-ascii?Q?czwlbvb285zmwrbIUdqtzi2NWwWzSBWsHzdOt7abJ98XdnYKE55hqayAsW2Y?=
+ =?us-ascii?Q?FtiFHR7qKJ036Lmre8ZnJgNZvS1uGUBvJrh0Qdjo7XqoiBY5Oqs75BgeDRnr?=
+ =?us-ascii?Q?xHjmCTv9jC9hynZmqiztECgpsRirz5Fxaa6fQquPuxbn/H4VcznxkuuJ0w5K?=
+ =?us-ascii?Q?VnvmlZFOYAqTMD+RKHaRcycPbYTFZ5sBkcC4sWXysla4hDlKaYujQrbpifXl?=
+ =?us-ascii?Q?Ac8bfmPD54tjDtWCMgauqw2P5NIw7o8PXEvF5Fqk02Q7eJwoqYkEp8eEUs59?=
+ =?us-ascii?Q?t08MNofTkzfe245XFG+1u6uBpiILyofGXe6PjFmdngdRn9ktiKYL9AKvUVNf?=
+ =?us-ascii?Q?CuuAPHHvWHBJAvJGGiy6FzzfBe932L54H9t3kG2d70XAfZEmbY/r300kPAOH?=
+ =?us-ascii?Q?yxk8Y/pS/yAYrcmMfRc/zX5Veatnh5lQMFEter2UeEe1slEwOnwbOTDTTcvc?=
+ =?us-ascii?Q?+zEP0w8BeVMAX+6b0+scI2qvCPDwa4I+cs40ecHYc9jd7AC3sLFlvDbUja2C?=
+ =?us-ascii?Q?ROBdG/T5pFRVzpSHZD/n0rngKVn9iBk9IyyLpwwP7PgEZxp2sGQzhRxVJK0x?=
+ =?us-ascii?Q?Pihxm28moyYF7neasx6A2zb0zFwR7Y14ilmVAaEnc7dfpHHqDkYnVq+YpKLV?=
+ =?us-ascii?Q?WzDEijwvbQxLoHN/5CKSE/s11mA+72Hnk7nkvWwz1j8pcizzuWyRYwVwFqDJ?=
+ =?us-ascii?Q?XfXhHJTk3Upa+JJuN9oIO+2ISWCSKO1TD+LmGV678UX008QVAZl9SvUU9P6E?=
+ =?us-ascii?Q?c9rCM39cXo6jodiYp8/buDy0eVFg6JRma5PYIbqCrsEHvL7vmA+YwcbXdqwt?=
+ =?us-ascii?Q?bJ9+wNXd5RIMUw/njxlkze1+FZx7MmDAbedtRljaD3isWJwdoszezyJt1b9a?=
+ =?us-ascii?Q?xozadNwXHdgflOGdRSjdLn4mh5ZULieOx8iX55YV9uAX99lr?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1283dcbf-e5c3-41ec-5c6d-08df5542fcb0
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:50:30.7512
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H4qQvkuh4Q1s/xZJQlh9oQ8pw/vGgOTmj6hbUaYokyDiXbIarxaNzy5BTkr226fC
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6317
 
-diaa.hanna@tutamail.com writes:
+On Tue, Dec 01, 2026 at 09:07:04AM -0400, Jason Gunthorpe wrote:
+> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
+> > On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
+> > > sev-guest.c is the driver for the Root of Trust inside the PSP accessed
+> > > by confidential VMs.
+> > 
+> > "The driver provides userspace interface to communicate with the PSP to
+> > request the attestation report and more."
+> > 
+> > So "and more" is no more?
+> 
+> What do you mean? The weird misc device is still there, but other than
+> the symmetric key derivation it is already all absorbed into
+> tsm_report and should be obsoleted.
+> 
+> Is there some other "and more" I missed?
 
-> My name is Diaa Hanna, and I am a recent Informatics Engineering graduate=
-.=C2=A0=C2=A0
->
-> A friend of mine, who is also an Informatics Engineer, and I are
-> interested in contributing to the Linux kernel documentation by
-> initiating an Arabic translation project.
+Are we good on this now, I'd like to pick up this series.
 
-I have to admit that I am somewhat skeptical of new translations at this
-point.  It is (relatively) easy to launch into a translation project;
-keeping it current in the long term is, however, a real grind.
+I think there is a good sketch here on how to do the pTPM items Tom is
+working on
 
-You mention the use of LLMs to help, which can be OK.  But we live in a
-world where anybody can already obtain a translation of the documents
-into whatever language they prefer.  An in-kernel translation needs to
-offer something more than that; it needs human effort to ensure that
-translations are consistent and accurate.  If a translation team is not
-willing to put in that effort, it is almost certainly better to just
-tell people to use their favorite translation service.
-
-Also needed is reviewers.  I am poorly equipped to review Arabic
-translations, so I would obviously need help in judging proposed
-changes.
-
-For further information, see our new documentation for translators:
-
-  https://docs.kernel.org/next/doc-guide/translations.html
-
-Thanks,
-
-jon
+Jason
