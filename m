@@ -1,86 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752647;
-	b=sgg8Rx/dLtJ+ckUHG3mouLg8kHvk/uEskSNZnt4+9GZCRGXG7L/vbOzgqHQj0Ormyvuu
-	 7yspzrZaerexmaGPIDTkUkRTXfExxVQqbpj5JzIajfIL5sq08NgzEOpt8LUIG947ln2MB
-	 tmFG63pJb6w43q8vSnn2QYvXzltFcZjr3AJ7Ldi4iIKpHak/BefWmY/Izp8oCR6ISIpNL
-	 1H1F+Hxfqa500gqJmr+b+hFqGZmpIt2Z/NwyMZ5mIosP0gotNg1ZiyucdY9hVXD7qisId
-	 IjwhS3M/I1PWLrYER/9PgytpubBE+csGBEqxPlQ0U09c/cVtfbTZDD/UOq4woX6bj8A==
+	t=1796752724;
+	b=IQisFRaNWL+dp673rAPRK6RxKJwqC4t3RwjPBkdmgHzVTft2xTVo6qC3mH3jUFzUVDT5
+	 vw0WQE7G88fk3v9VvERXBnWhtOhpSpkjuL78um6A8TmfI79RX4X8qdOOVjaHZTBclKMwc
+	 jdv6N17v8AkemTP/Y0jRhGkcoJKEowodgfoWLqJXFi/JY20Ym5jciYSHWybrx2qQlidgy
+	 3yxi1kH4gLEdJtLG0R99pcwE4KZm8ZOxEIp9c4/ZRmgc7tzHShho4YScXo0mKP87DxCr3
+	 8EkauckkK3O4P+EpW0Ovp+hgxrLPrpbCxWaPdKTM3cxyN1lEUqWntO9x5G9cc3+kx+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752647;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
-	b=0O7rKwD+ydlZWTmaus8ASQa0XKS0j0JSUCTcfDkqILxdxOSCUCuuwTF6HZ4Tg7btbJ9q
-	 fgewIqPoiw3Zy3TC05FjzKLz95O2RJo+eQkeXlRX2i0OHiXGRuVDrYHzJ1AR5MY4VmwG+
-	 5BKPSZbI5uWXBPyvKAKdl8ERGPBP27K6B9bkdY4rLCawnt2cefy/I/0wNxtumWfIp630y
-	 /aVvVsXhySJ5AVFhbaCQzVH8BliC9gCI8+Hr343WP0TNygY8O2Gv1rbqWxX3ZZeQoYF/R
-	 XlvwTjhaC0qLjColWphigrTPdtnUmeKlxD6cGeyf9clPHPV8KaDgI/mZi1C9VldXHGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752724;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=vFy24OcdYYXND712E/LFVSQFgmt9vM/7bS4PLPLVwyU=;
+	b=g2EuE43yf7gUtcCxdZEG1uvejcMflwR0FgKGm789baWCSE3oFfMpoPxjeYd2pkVipV0N
+	 7icUl4dYDXaWlMKyjIe8V2N8DZUBVVdnuhJIaXP5XDfCquGJWe/rVGrU9eUA7EXK1R8Gd
+	 YvLNIWyU+g+hSokRJ3/FZcA4LE88n5DNB7qBzkgBH9aSr52epnMAaABxYUbfZxraH0QNE
+	 wRVYlXfNeRxx5abebmiOZDDRZYp3umWa19yzMnkEuH0++hqRcBOfjXfm7ulYdNh044J7u
+	 JoAG6qTWjtwFd67yAAFhZU7MvrFL2bDEjrebqzKXkm9O5LI3yZ66+W1Me7KRTqlMwTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Rld7Q1Ed;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC86606A32D;
-	Tue,  8 Dec 2026 17:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC86606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAB660A2630
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 17:58:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAB660A2630
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C2FD940E0277;
-	Tue,  8 Dec 2026 17:57:23 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id adjAlCJ_7f5m; Tue,  8 Dec 2026 17:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796752640; bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=cKAo3KxpaU/CkH66eEIwofcAwapJi2plsPJHPLn0tOibqDFYYSFogZrDeo9/vQbX4
-	 4CsJN84qZwuSujgGxarEMBm4Gsaa2vfpoG8eJ2IevYm7QG9rEHwHLJkGnxJdl5tX9m
-	 SQni57st36eOkh3dnkMsz90H2jipXq6JfgcXYTH4jo2o/FltFo21LomUOc5sSMWKSL
-	 62NEr7dCs5OVv7P2D6kA+d36H+xWy3Fatrduin6T4exUOjfbQAGXJq9Fkrs7LBO0HE
-	 Y5M1pKhJLFqFEmfqAclnDEflPrr3MXtv7RmTf0yVxGlv8WtpbBP2K/CUtJp99iXIO9
-	 KzOeMXUCJfPiqv6uKFZR5w9P3uz4fDVfEr1Lxye/ncR4hdLOocU40inSFyYNJKK2Av
-	 ulqry8BDQwKNHya1+v/GS+H/W7k/7zXjqaHR4OWI7/UpiaXtpyqJDHvNq0aTmTgNvG
-	 a2RHtNPnEsBsZhkzEcym6PAhSu5n4kT0EOBx8tKMvY6Qn9Qw8CTXMdMSVf2h90gLFd
-	 QMmnGPwc9rBMVYP/Ysi/b+EHByaRYXasemNL7wSdAOyRQlA9ybtDa4pBACXqbnK5V5
-	 nWvp9h1T852fi2WkP7EIEmrip6ZqKWO2DvPqn2s3uCNuvYNzyujXgoIZgYxcm76IUn
-	 7QNCpHfxdo4T/6URi82cvu5M=
-Received: from ehlo.thunderbird.net (mobile-166-171-251-17.mycingular.net [166.171.251.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 110FA40E0244;
-	Tue,  8 Dec 2026 17:56:54 +0000 (UTC)
-Date: Tue, 08 Dec 2026 17:56:51 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: Jason Gunthorpe <jgg@nvidia.com>, Tom Lendacky <thomas.lendacky@amd.com>
-CC: Michael Roth <michael.roth@amd.com>, Alexey Kardashevskiy <aik@amd.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
- kvm@vger.kernel.org, linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
- Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
- Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261208173750.GE139675@nvidia.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local> <20261201130704.GE114472@nvidia.com> <20261208155029.GA945960@nvidia.com> <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com> <20261208173750.GE139675@nvidia.com>
-Message-ID: <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Rld7Q1Ed
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id atrXxUO4Qyb4YazSexwCNK; Tue, 08 Dec 2026 17:58:44 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id azSdxuhHMl0cZazSex4JmM; Tue, 08 Dec 2026 17:58:44 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b184554
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=l0hiEBf7AAAA:8
+ a=3OfnbWqpRXkE7MXKp-4A:9 a=CjuIK1q_8ugA:10 a=ynCB8LqupOr-u-Kv-6Up:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=vFy24OcdYYXND712E/LFVSQFgmt9vM/7bS4PLPLVwyU=; b=Rld7Q1EdpMS4k2NLy7CiQ28sxl
+	yBtPOfh2Fv7Ngw7jHLjVMlF/USQy3LwLWSoeiWk+y3kpM+6Atq6k3e++Ds09l47sYW61YMhhbYRHS
+	dk9Gu49ofUTzKMqjFYKe11I+6Llc9s14f1+RM/u+LsLbsvowzNuFZdeSTke1iJRx8t4NUCih/A+Lk
+	NDK5mmSHe/+cyMkAVkUYvi4GUSfJjTnoe/p3OL5pnWC0ZTaV+RTN4I6gRgd3CecEHedtjwiOY6t1G
+	xGIWOz0iV/pEjUMf/tn0UG+tr7C8SSzKZpT37w5cVQOg0Nydk180Uh3PCTsCTQ7eaJmLHT1ia+OOq
+	htjNN2sg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41196 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xazSG-00000001BBR-3OGB;
+	Tue, 08 Dec 2026 23:28:20 +0530
+Date: Tue, 8 Dec 2026 09:58:19 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: cy_huang@richtek.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Colin Huang <u8813345@gmail.com>, Vincent Jardin <vjardin@free.fr>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	Ziming Zhu <ziming.zhu@silergycorp.com>,
+	Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>,
+	Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, oliver_tai@richtek.com,
+	lucas_tsai@richtek.com, linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek
+ RTQ2886B
+Message-ID: <59892ac6-298c-41f4-aef0-ceb11fa3f676@roeck-us.net>
+References: <cover.1796191594.git.cy_huang@richtek.com>
+ <54aeb8c233f43c695394f38327c07dd8af462932.1796191596.git.cy_huang@richtek.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,57 +102,42 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <54aeb8c233f43c695394f38327c07dd8af462932.1796191596.git.cy_huang@richtek.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xazSG-00000001BBR-3OGB
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:41196
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 84
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBaMiHzImCrz1bbitHI2Jx6gYBelCpVJ5JKy+1D8f1BhfGNNmeUwjt++DgCCvHVeNhrTkC+vfwIhM0MlMGSg96iZqiLEg5tKjD97gcSM8iF0N3s5VrgY
+ 1LvsB1utDFTslbSW1KkmCqH6BGPGba7nIax3Mwl349wJQnhLQQMV2VxIEY8aCjRDFNNHDuqmpgfWfM58tXu4LzrjnajwlfOB5oMMSoDifm3uICXIQFJMj0bo
 
-On December 8, 2026 5:37:50 PM UTC, Jason Gunthorpe <jgg@nvidia=2Ecom> wrot=
-e:
->On Tue, Dec 08, 2026 at 11:33:16AM -0600, Tom Lendacky wrote:
->> On 12/8/26 09:50, Jason Gunthorpe wrote:
->> > On Tue, Dec 01, 2026 at 09:07:04AM -0400, Jason Gunthorpe wrote:
->> >> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
->> >>> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
->> >>>> sev-guest=2Ec is the driver for the Root of Trust inside the PSP a=
-ccessed
->> >>>> by confidential VMs=2E
->> >>>
->> >>> "The driver provides userspace interface to communicate with the PS=
-P to
->> >>> request the attestation report and more=2E"
->> >>>
->> >>> So "and more" is no more?
->> >>
->> >> What do you mean? The weird misc device is still there, but other th=
-an
->> >> the symmetric key derivation it is already all absorbed into
->> >> tsm_report and should be obsoleted=2E
->> >>
->> >> Is there some other "and more" I missed?
->> >=20
->> > Are we good on this now, I'd like to pick up this series=2E
->>=20
->> Sashiko has some good points [1]
->>=20
->> The Kconfig option name changes from CONFIG_SEV_GUEST to
->> CONFIG_ATTESTATION_AMD_SEV_GUEST (which is a pain for distros) as well =
-as
->> the default for that option=2E
->
->kconfigs are not ABI we can change them=2E Distros will follow along=2E
->=20
->> And the module name changes from sev-guest to attestation_amd_sev_guest=
-=2E
->
->module names get to be ABI if someone cares=2E
->
->AMD should have never created modules parameters for something dynamic
->like this for exactly this reason, BTW=2E
+On Wed, Dec 02, 2026 at 02:13:06PM +0800, cy_huang@richtek.com wrote:
+> From: ChiYuan Huang <cy_huang@richtek.com>
+> 
+> Add a PMBus driver for the Richtek RTQ2886B single-output
+> synchronous buck regulator.
+> 
+> The RTQ2880B and RTQ2882B are register-compatible derivatives of
+> the RTQ2886B and are supported by the same driver.
+> 
+> Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
 
-No, AMD should've used its crystal ball to figure out that Jason will want=
- to move that driver at some point and then code for the future=2E
+Applied.
 
-Stop the bullsh*t!
-
---=20
-Small device=2E Typos and formatting crap
+Thanks,
+Guenter
