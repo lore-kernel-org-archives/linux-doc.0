@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741661;
-	b=ZjFW9RrdWFTfoN903IKN6u1/tkcVI4plzH7w7ZFWRLbD+U28Ysx3Lcaq4soeOTcHj0b3
-	 8LjmldQe9zVTl5g8tLuqxrIWbw3C4Z3DfDuUDn91aTx/2UbOGT3mtR+cNwXruAFyUZfrt
-	 5UTeuAfW54sMDjq3tx7r73i91gbELip4N0ASzEq1yimC+hhpVFn5ZUEV2fFt3lRJ4704B
-	 jiJaOLRog6OLRShe+JbyACDLiRCzI5jzUl+sSWKr+cer4HHKLld0060MNo9Fpdowk5qVI
-	 ugA4VfBHHmb+248nvHQyNWZ4vmzfDly5oakgA7RYvXVurFkFHdHZfVztfPvka0+tjLw==
+	t=1796741671;
+	b=uqCQcNDvu4NqP9eVy5Fmoh+qWT/Mc5byoS8A/FknYwHJqf/Vg4rSE10pyLFAKMj0chZs
+	 vDwVhY+sCDpWVlxeILpPd3zuLTemMzNgnJokSFjdhjMO+ccJDSBTZtuNzX6ClUvb5PABR
+	 9HuAkS5Y5pHGtPAdtuMSpBT6IqtgVzmnTkR4QM5pEhCTVAsNnya9hopvWUp/RAO94cKPv
+	 2ioTOcv5Nc9xSUHFvgs4OZues+86iA939rRvZihL9FPhBrJc2fFBtWe0HIg9/gR91mYYb
+	 1B3SdFmxUC/2D8J0EQqYrKG4V+Xtj5a7HMzaAUvtOPJNgcUIUZ3UBPL7dndnTd0s8nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741661;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bVckLk8KPYXrZEr1ymhl+RmocRexTmEfcOv/asxFmLY=;
-	b=r2ewH24mv8pvcJ9iPafn8Hc9K61hVZ7DDJ8hMxyKf7jLVcd5Aj+D9Q+dwhkevPF9AtMW
-	 IVUI4ZavEWWJUqpauqStxgg6Bs+6HWzk/k7El8q2svAVJkQFlgr3LB5q3gKvi7HSymnYs
-	 dttYYPWl0YYS6MKh12f9FoDLvg2ollqCH8QxedlPPCpsUC2aGFybGvjnaNF931aaiZgqQ
-	 AlQaD1DD/zy8x3efkaA1lZQMGYPAPWqa1CxEJEnrXQwOhsnjv1bkcGdDQQ4z2HqkZrvu6
-	 sASWoBzlIPBvMuIE4a+fsfu+tjITNcIZaH5jKKk8C+qsXwF7zRHSmSNvI963gyjLc/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741671;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=7WoPmjPuB9g9WcVYei0nQfZ4nrF2KpblHBpC+DSkNAk=;
+	b=ohR8PXx3KKOK1XvvdXOXmeTIxADPBl0egzC4Y+Hicon5/vwGXdeeSxEvCgdVXSTGMY1O
+	 WfhzRb1gQVmGTXABXdumKqT5RgKwz50GCf+lDPx4mxocZDu7ZAifWY+TT8yuHYDl1HKVl
+	 pr+LrW0BUycOiu3imUv+Z5t50U69ca/gBC9r38+/OGsQrmNXVwxZO86hCjmCj3nW2wA+w
+	 Q0xFtISTO9PdWBccd+x963imAtFwlUHc+IXfzPrThhqStj2Oz2Tm1qeNS7Ul8/RcbEXHo
+	 NgtWCxuy43LRFdW+WLldlCvrhzSmHo3E2EwwSCQEoIwL0FFoKT6F0ds/t4Y/zt9fRdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA4m+UsD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=DGapFBdi;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EA0606A31D;
-	Tue,  8 Dec 2026 14:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0616606A69E;
+	Tue,  8 Dec 2026 14:54:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0616606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA4m+UsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A871F00A04;
-	Tue,  8 Dec 2026 14:54:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741660;
-	bh=bVckLk8KPYXrZEr1ymhl+RmocRexTmEfcOv/asxFmLY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=eA4m+UsD12RORtAvElNXSWsNJoHe3HrQ/PWCBktUn+wS90+wp70isCwDp0V/ESCai
-	 La82tfLD23qKrnlbEdrF4igS2SPhUREpLNncMaa7UZk4IIqERf8tWymWI5rtkeL1A7
-	 n8zvPytPk+7jefEcUV8tpVz4RpqUUfE8frUw2/CreSvAea8tDgSh+m+Uo8dhEamfo7
-	 d7HpUui1gtNCRB4RPvXsX8IYqb/qo2gKNpAAxGfo85gZeGTrt1c0GOOXYPYtgNme76
-	 7IfQUaZ45MEHZZDAtKy1vVIqoW0WlAOccZKx7Wyo7d6PDpqtz2eixkrmnqRG/zyLp/
-	 tUbpmP6g1eamg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:50:08 +0100
-Subject: [PATCH v3 16/33] hugetlbfs: don't overflow the pseudo VMA address
- in fallocate()
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=DGapFBdi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1796741668;
+	bh=VG24Wj9qWAcHjCMRnhVtFcfJII5fUz8Pm5TBKgOcryg=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=DGapFBdizKPZfyqPAIkI0b56HoL3rJv5+m1W6moEaxuYvDEkRwhHptVJerHZoa3ES
+	 cylRJ/XIA6S1k+Uxb6XJprudqEIrTcrqmII1LJn8VAIl5DLLNE1hCpqloXPxH6pB74
+	 gB0a2e1TuYFbxkOfUpmfmg0D/bxQEaFUlFeTrz0U=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 77BAD1C0421;
+	Tue, 08 Dec 2026 09:54:27 -0500 (EST)
+Message-ID: <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, rust-for-linux@vger.kernel.org, Alec
+ Brown <alec.r.brown@oracle.com>, Alexandre Courbot <acourbot@nvidia.com>,
+ Alice Ryhl	 <aliceryhl@google.com>, Andreas Hindborg
+ <a.hindborg@kernel.org>, Benno Lossin	 <lossin@kernel.org>,
+ =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Boqun Feng
+ <boqun@kernel.org>, Daniel Almeida	 <daniel.almeida@collabora.com>, "Daniel
+ P. Smith" <dpsmith@apertussolutions.com>,  Danilo Krummrich	
+ <dakr@kernel.org>, David Howells <dhowells@redhat.com>, Gary Guo	
+ <gary@garyguo.net>, James Morris <jmorris@namei.org>, Jason Gunthorpe	
+ <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda
+ <ojeda@kernel.org>,  Mimi Zohar <zohar@linux.ibm.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Paul Moore	
+ <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap	
+ <rdunlap@infradead.org>, Ross Philipson <ross.philipson@gmail.com>, "Serge
+ E. Hallyn" <serge@hallyn.com>, Shuah Khan <skhan@linuxfoundation.org>,
+ Tamir Duberstein	 <tamird@kernel.org>, Trevor Gross <tmgross@umich.edu>
+Date: Tue, 08 Dec 2026 09:54:26 -0500
+In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,126 +109,48 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2581; i=david@kernel.org;
- h=from:subject:message-id; bh=kIqiSvfXSMlJAjBZbMXdivfhyuuc+Zfv+cK8/JDsa7M=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJCVeK+9jdO0XseYIFl396imft6vlVl6b/JQ69sn7V
- p1qnrCso5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgImscWJkWOZmO+fz3HzTst8C
- XvXFe1tez3vPzWq7LYufodDB6qjxWob/Due+nP6k8izk0A2RCsbv0xcwuS2QDcnMnvR635fPzy/
- 0swAA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-at address 0 and file offset 0. It passes the file offset of the folio
-as the address. The reservation code then derives the reserve map index
-of the folio from that address. Confusing.
+On Mon, 2026-12-07 at 18:35 +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> Seal data in userspace and load it into the kernel as a trusted key.
+> The TPMKey blob carries the policy alongside the sealed object [1].
+> This lets the kernel open its own TPM session and unseal the data
+> when the policy is satisfied. The plaintext stays in the trusted key.
+>=20
+> By large all the implementation is derived using [2] as the reference
+> implementation, and cross-checking with [1] in order make sure that
+> all match.
 
-However, on 32-bit, that address overflows for file offsets at or above
-4 GiB, while we still add the folio to the page cache at the real index.
+It would have been nice to cover the history of this as well: Key
+policy was actually part of the original ASN.1 key handling patch back
+in 2019 (in a very rudimentary form) and the last policy implementation
+patch was posted in 2024:
 
-Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-consumes or restores the reservation at index 0, messing up the reservation
-accounting on truncation and eviction.
+https://lore.kernel.org/linux-integrity/20240524130459.21510-1-James.Bottom=
+ley@HansenPartnership.com/
 
-Let's fix it by setting the file offset of the folio in the pseudo VMA
-instead, and passing address 0.
+One of the benefits of looking at the history is that it shows the
+subtle regression that this series introduces: before this, a key could
+have any name algorithm the TPM allows; after this it must have a
+sha256 name algorithm or policy will fail.  The reason for this is that
+the hash algorithm for HMAC sessions doesn't depend on any property of
+the key, so it was fixed at sha256.  However, the hash algorithm for
+policy sessions has to match the name algorithm of the key for the
+policy to succeed.  The 2024 patch does this, but was based on the old
+shash forumulation which got replaced by the library based one by Eric
+Biggers.  However, the problem with the library implementation, as I
+noted at the time, is that it doesn't accept hash type as an input
+(hash is the function prefix), so, to fix this, you have to either to
+go back to shash for sessions or add the hash variable functions to
+lib.  I do have an updated patch that does the former, but I suspect
+the latter would be more acceptable to Eric.
 
-This has low urgency, as it only affects 32-bit kernels with hugetlb.
-No need to CC stable.
+The reason this all matters is that CNSA2.0 (the US NSA crypto
+requirements doc) doesn't allow sha256 so CNSA compliant TPM keys are
+going to have to use larger hashes for name algorithms and thus policy.
 
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- fs/hugetlbfs/inode.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Regards,
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 4290e88f23c5b..81c5a3efdc4dc 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 	struct hstate *h = hstate_inode(inode);
- 	struct vm_area_struct pseudo_vma;
- 	struct mm_struct *mm = current->mm;
--	loff_t hpage_size = huge_page_size(h);
- 	unsigned long hpage_shift = huge_page_shift(h);
- 	pgoff_t start, index, end;
- 	int error;
-@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 	for (index = start; index < end; index++) {
- 		/*
- 		 * This is supposed to be the vaddr where the page is being
--		 * faulted in, but we have no vaddr here.
-+		 * faulted in, but we have no vaddr here. Let the pseudo VMA
-+		 * map the folio at address 0 to avoid overflows.
- 		 */
-+		const unsigned long addr = 0;
- 		struct folio *folio;
--		unsigned long addr;
- 
- 		cond_resched();
- 
-@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
- 			break;
- 		}
- 
--		/* addr is the offset within the file (zero based) */
--		addr = index * hpage_size;
-+		pseudo_vma.vm_pgoff = index << huge_page_order(h);
- 
- 		/* mutex taken here, fault path and hole punch */
- 		hash = hugetlb_fault_mutex_hash(mapping, index);
-
--- 
-2.56.1
-
+James
