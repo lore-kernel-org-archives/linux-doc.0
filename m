@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737926;
-	b=URwEFUo7UN3H4fGJVwJtL51G7irwCXLCggiJzOXlMyVYOIpLz0icUkXTkW/3ywgpVZ49
-	 v/nJtYYzzvbICAlIp5fBq6SH2PitHa3KaQVSxsZV5L9V1LXfB8OnlabX5oEVyBo7AsoJ+
-	 0Rb7YvyTnk50GI/nF7c3ZITKIV8NqcDLoy5mVTf+3cBjENhpPWW1BA0ZZWfTSDGZrN9J9
-	 a4vVsV7OuP/g6B6znT9gplJGGSby7vSVEReW8+nJ5v3BGJ07ewydiPtSfNZfviaa4xVMx
-	 ZXDy3zORHWKU2IEanUqC8Wa4+oiz1waaMVV114+2nYsewoOLgNhBmDY4sfgHYbq5QfA==
+	t=1796738164;
+	b=uJ9FukFiQBxryuydDunvoLso0xBzTtgbcMX+AKwFMAWkiFcdM2icRUz3bnmK/zBMwock
+	 JZOtwVd4mE4TQGvIyQBoimkTzw725hXdoj7Q8m0vhE6qCeNaeb3YJGBJVIHhmGbB13gm4
+	 v0hSCvF7nQ+8SFVIKbdQGHd2rwtYsvCQ82PzWODNK7CLkwYG+ytIVdmnuVgMVf5HM8Zce
+	 iA4TQGrgMaLSpSeJiK7SoMYNq+Yjzlss6gVDAEhYW97GsztRcq1HrfS81GudIoQ2zsxUe
+	 NquMH2fWyYevVh9JfsBdgC2vQy/ySaGUElbWgFmWKnqFzKfJal5D4vWDgf75ArxR29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737926;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=ZWaLRTbQmeE3S21PS5DK9Lhpy2JIf5UHhaxjYMGIVLG9uVRIKQMzQO51H+/lIO8RXD2n
-	 Yy9pJQ2Zzn99oBsQVCf6AHNeP6ZS4KaTXGK41IquLOgMQdNJdkYxjgSbD+Czm0g8IafOX
-	 WlFWZesVFhJdKwzotQaDqBADEcPG8SHUa7j7XwIcQ9ZNEyC+x6xb2gJ0ObVLywFsyYvRT
-	 Vxh1mGno7G7Fs3Lgjmb/xKG/iMCSvrmjyiZr7GYDPsYgRpUfnZAenA8gEYN7KmgRwaoE3
-	 qY8urgySa+iDymdf69lkjlXXKtmEozuhPSZP/fEYY1aPfAnCR09GlTXjtHEcZlAmy+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+	b=x6VgiDKqxaEKro2+GYak9wLkudXCy8QG6JwVGyzQiKPRKVfQo3azJvXsYizvj4McCACO
+	 grsMXMrRZ5jTiIqnGan/+r3TdPuGKTBt3ihf8//KUw/wa8dLpzLNb4/gx6cMEzyX3l1jK
+	 6vORQzAkV0oFAVgk/1heFhHKsWO1oUf9UVAXaaxbhoLlXMgWYDpMbBb7iMv3JrXPMb1sO
+	 xj436mwg7UcsWa+Cbe05JM5w60917BIo43233OO0QeAGgMd4bP8K1DZ9pEvWyic0u2WoV
+	 lFaDJMNSeGnL62VlBtpB0h8mq9zXOn/PUPgQqvC3VXy45H6HsShSmTqxFOj2+pnuWUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="Vjq7B/Nc";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81380606A32D;
-	Tue,  8 Dec 2026 13:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36680606A32D
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 13:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36680606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954651F00A07;
-	Tue,  8 Dec 2026 13:52:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737926;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uwc+DESfh+1vgiCKjht/Y0mlwvzt8ipnhIYaGMtg6kr2vjv1kKVlFmgXotzibQWRP
-	 Yd6bTAfnE0XIYia2cam1sBZ7J43/Qt/q4/bP1EaFRhW3AtcLFrZcfKaERK+93JCKr2
-	 eR69QIUJGBmoXR0rAsl5DvZUP72sYG5XX9qGbmCUlyZsMqmono+lLDn1Eqo0fYlX+J
-	 LgYw4IBUElM3uNmpdwccr2VRKoeHP61UM2HwNsdGeXanXDKk2lamsFZtAVCqQGWe+r
-	 G6BSUIhXGLXrt7xLtVZXsaiVkt2IE5Zbi4HLcFBm+W/uqrNp5CvJd7Qm2qfQOJM6NT
-	 YDES1Z15roYiQ==
-From: netdev-bot+sinfo@kernel.org
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Subject: 
- Re: [PATCH net-next v24 00/15] net: pcs: Introduce support for fwnode PCS
-Date: Tue, 08 Dec 2026 13:52:04 +0000
-Message-ID: <179673792413.3307.17587946548136823666@kernel.org>
-In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
-References: <20261208134922.236684-1-ansuelsmth@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Vjq7B/Nc
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so35968315e9.0
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 05:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796738161; x=1797342961; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=Vjq7B/NceijlYRHzodXk3iiwhraBa4IVweWu8G94PcsB477FlfL6vTUihorxVycQah
+         syVXsfC5O18ZwHOqIN3I9LWTKBypF9KiBuSVZJAsOOKdFyLOJBERpqwSAvuboDwXjxRc
+         etGTMGvWbEmHm7vhWhfFKbiHZ9qM/MzAnQAdkvw04hh9/tRugA+4R2veRYxtWDGXvSKv
+         0zwTxFrDj2FeOMH5tDQGHIDp4uAtIQMnqvn7NeNUr6v/8QHyuZT3uqMpJUNlctOgPAZM
+         Pvdv+nMy9B1Bt3SMZDfo83xf4RB82NcVZ4ey5OHjA/V4JLN2yKeXk6AYZTNkg00vOmBC
+         ZSRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738161; x=1797342961;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=la1Ru2trOxD3gkgmiLelGASVWGMP+sIHcZ6FuO25QSDJ+vWjqbE+uvcAZ7hllP9LDA
+         uRPyyxOD4dh3HspNcRKbPhqUw4SAn6WPvI9IcJrcjgSC937SFycs9DmJqu7lV5ApTucC
+         LYt7kSUnl9I8TsvXvWV9HVlQ9P6ZRlyMU2oMo2VXi1V55vXVCiTTr9+7UCbATczCEYM5
+         ROeMpHfsKuOZKX3vfSg3kG7+m9EnrrFblclHRDSc1Kg1/EJLaLhjLhXCownu5ZLvvq66
+         NqrMR3VmJf1j6IhhMpO1CMvWPScgfbMO+EcuhOe44CvcuGMuDmDifbvOod3Jv5F5j8v5
+         t9jg==
+X-Forwarded-Encrypted: i=1; AL+hErHL8UHACe9mS66U5HHkjUZN3tCbNUaZOHP0s/PeReYaM0gB8p/z6GV4rtlPXKhoH867ObKp1bkA5DA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bV8PueUs/OuFAYakPEctgqMZQywBB8cHT1CTd3YRmKIRgiNvz
+	aCmi80GUp2s/U+nxYPGuBk3PXHwGiYILKQggg1/o/DaCZhdGO0xOdtk1wB0m0LecdsA=
+X-Gm-Gg: AZFdTZdxayZZblTXNn62ZqL4f0PTbrYLesqPCn2DMjlNw7Sc1lPj9ePRB2uq5drLknl
+	6tkA4Qqsmq0BQtge5s28QLv6Fm2ntId4CdeYH87s8otL8O8XDCqBlzNmN5bmaV5yFLBIMQcQe5L
+	wiPF8IYkgeAcXVEKhdeZGYMM7AzsZDgRzyngwhMEG2/QDfBCXiQpMYMsNPoJKx5kUkw0Ygd+qQ4
+	P2OCEaYwKu83pUWwJ+2H1MS2hrn2Xg+eFwRnwV+v24mfwwlmNePyzAQGlJ8+OJNpCIjVkbJkB9X
+	nPoKmkRvnkY3ep4kQwW+UITRn0oEtYBiFoNf8JHLzqxqSJF3YyQ5kI5FJrZXpEDGGGh86s1+qPr
+	g7/s1osta7AUJGViI7H2jTnHbbihHlIfyG+xUAvs6M/zYbSJS4Lg5mAxREFCerprwObxL6iYt8O
+	OmmuE99IaU/qrtVkDWC57ZPjk3hSqXiP9Ek9ZVdLsPcIKLXyOYNyLi0DPRQ5XrfliTUKwINDWT1
+	XTt61jZTssdc1yn01jHavMNwkDsrBVjO6nhIxk/4FVqxwowNC5Qdvcp019ZsCCbmOxaIB7sVSR0
+	ic4+LLJZjiDeicbl777Uw9yF3bNL0DbTcaVF5SQ=
+X-Received: by 2002:a05:600c:3acd:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bbeb8be3e7mr281764185e9.11.1796738161050;
+        Tue, 08 Dec 2026 05:56:01 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a2796sm30517325e9.0.2026.12.08.05.55.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:56:00 -0800 (PST)
+Date: Tue, 8 Dec 2026 14:55:55 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <axgK--TrFI3uaL-w@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <yq5awlpp1nre.fsf@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,26 +108,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5awlpp1nre.fsf@kernel.org>
 
-Hi!
+Fri, Dec 04, 2026 at 08:57:41AM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
+>> From: Jiri Pirko <jiri@nvidia.com>
+>>
+>> Add provider validation, instance registration and lifecycle management
+>> for the attestation family. Each instance is a device of the attestation
+>> class, with a node under /dev/attestation/, and embeds its CTLV
+>> instance and node.
+>>
+>> The provider descriptor is one immutable evidence and MR contract; MR
+>> state follows in the next patch. The core object can be compile-checked
+>> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>>
+>
+> [ ... 444 lines skipped ... ] 
+>
+>> +/**
+>> + * attestation_register - Make an allocated device reachable.
+>> + * @att: device from attestation_alloc()
+>> + *
+>> + * Return: 0, or a negative errno with @att still to be put.
+>> + */
+>> +int attestation_register(struct attestation_dev *att)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = attestation_registry_insert(att);
+>> +	if (ret)
+>> +		return ret;
+>> +	ctlv_publish(&att->ctlv);
+>> +	xa_lock(&attestation_instances);
+>> +	__xa_set_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+>> +	xa_unlock(&attestation_instances);
+>> +
+>> +	ret = ctlv_device_add(&att->node);
+>> +	if (ret)
+>> +		goto err_withdraw;
+>> +	return 0;
+>> +
+>> +err_withdraw:
+>> +	attestation_withdraw(att);
+>> +	ctlv_unpublish(&att->ctlv);
+>> +	attestation_registry_remove(att);
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_NS_GPL(attestation_register, "ATTESTATION");
+>>
+>
+>I ran into this while implementing SPDM attestation. We should keep
+>ctlv->registered false until all registration steps, including
+>ctlv_device_add(), have succeeded. Enabling callbacks should be the
+>final step in attestation_register().
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+It is the final step already, only not by that flag. A callback runs
+for an ioctl, an ioctl needs an open file and a file needs the node.
+The node is added by ctlv_device_add(), which is the last thing
+attestation_register() does, so no provider callback can run before
+everything else succeeded.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+The instance is published before the node is added on purpose. The
+node can be opened the moment cdev_device_add() returns, and it sends
+the uevent, so udev or a tool waiting for the device may open it right
+away. An open of an instance that is not published fails with -ENODEV.
+With the order swapped, there would be a window where the device is
+announced and every open of it fails.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+The order also keeps the error path simple. If ctlv_device_add()
+fails, what is unpublished is an instance nobody could reach. The
+other way around, a failure after the node was added would have to
+take back a node userspace may have opened already.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+What did you see running too early? If it is a callback that runs
+before attestation_register() returned to your driver, that can happen
+with either order, as callbacks become possible at the last step
+inside it. The driver has to be ready for its callbacks before it
+calls attestation_register().
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+The naming does not help here, I admit: ctlv_publish() sets a flag
+called "registered". I'm renaming that for RFCv3.
+
+[..]
