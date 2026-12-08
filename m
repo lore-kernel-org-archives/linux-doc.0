@@ -1,58 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738337;
-	b=bWaSzIkaHkjnngxc2hZoS1mAujOZ9RLY20TundxJ2lZd/h9J074fIhkzsyzq5+sY8u9T
-	 /Md6P6b4HcDrId9edGVFDOJFGdCZ12oQSSfh+nlPTiRI+TVWF/E0rOmFITHMd01cYrd+V
-	 Qt20qFf5lDmCFzgpdterriFLQx0n0tYDYEtZtoAgz1SHcLPra7JYkxYScOD/Zad5XmDGR
-	 ENSjYBH9tEda/QWLDfxnoJD3StxNX6U0AN8qAiVBNuEXe0NpPNX1Ecx+cHR4iFij2EOQh
-	 OamL3qTPvhS1tGypYh/R4tsqmUg+eChsXlwzGOESXhtZ4gco/x3K7j+o/ZDLGkb6xFA==
+	t=1796738534;
+	b=Gyytfyz8rqZen2HsWKh6g7XopNr9yCaU2Vhe9arqcsLVzh6C7mSPV79/f6BiHxV5X2+g
+	 yYp5yXfEkR8HjtrhUXDYswjU0jk+8k+A1NQsy9+Oeiupq36JdSdMZq9jH/fS5X50EfFaL
+	 O6tkXo2wF+Z463zDSPAT21S3JqFx1AkBcAgvWx+lvBDI5+JVF9GwhpuJxRSMeQHXYCCG2
+	 X2SPx3EpuEtXqvu72otlNqEB9zkXOWVPw1HcIRkP+pcPSX3Mdm3Q8iDOoe7dj75RtwJ3U
+	 LSGcPv2zuXPq/VrZASEqdf9qToo3EZYITTZak6LDbcYxmk7PxmtZGaB+Sj+vT8Ac1ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738337;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=f7QR7vgySx0sa4i+zGDXHaT95fouC9X4ex2r26glDCU=;
-	b=ip/RGqtgUqdWdOreNTxDPZjWYiffHo1v1aZOe83/5oPTErkA/O0GpofKDD84Uo8GyBOb
-	 owOf8hkdz7c9uhMuR62DbH+P1BusiyCvS2wH5h/cgQysdwcHd/6gsmXUlWW7skXrk9//z
-	 0Gj22i/At34bwibxqQXqOMqxxoO4ye/aeFwRSKjmwkVuVdArpY8fQy2LPwE5vzlHvBn5e
-	 mvZUVGU6nNNwSHo9QIn8UFqkwl+gDwNAmGCw2nyB9pfeTZYCHER+eoag3nTR8lFDbCgNM
-	 tkeZULdQpA9xVr0KH3MYP/bbAov7fwwAxHmpBkO9bMIjMr28F/IufBSHSYdGA78mKyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+	b=rKyovQqJkUoJ0CEUOy2YO4XpAoImlE9OhR8827LIsLzxOyvcna8fYObOwMCvnE3fDd+v
+	 NQnP2FM+PzX2rOKSN5L7E/fTfOgkmyOYu6WwhGQGEyoQ1JDoWYag4/9Visff2AYTCfh8V
+	 YdBDYgvyr+Hf63WVMAr28RE7315rhX9OtOPwxnuhGbOe+zSHN9sJkGPQKRZiV/scCjKh9
+	 mJlU5EQ9MSG2n553c+h81KpPZrRwZ7VdXOhZEFsV/ZE6ZK/w3j9M+TqM8Icmbp0fkk/Z/
+	 3BjSvOIEowXBMAXqmHPZEjQI7k5BdFc8Lrf3bYxXTD9EQ66GBjjhGEhEJjkx2Tg5M+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VTDnN2jr;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=JRJFeIXD;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0C606A31D;
-	Tue,  8 Dec 2026 13:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA0C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045EC606A698
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 14:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045EC606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VTDnN2jr
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=f7QR7vgySx0sa4i+zGDXHaT95fouC9X4ex2r26glDCU=;
-	b=VTDnN2jrGPOVCZcY/Nb2Kmc7CmFho6ryPdX5ZAlOzvxMkfim4Cq3aHkwN//ODj2FHq4dib0nL
-	Oe7NDhH5qBOKKVKt6suB6eS1Fa9i2GypuE0j5GkbexnKpe2BkWyCLTUJI/P2rQI4P4xmnLWfFQ3
-	1Ug1Ky7AsSLTnXmILSe+WTM=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkLBP34vKzRhRK;
-	Tue,  8 Dec 2026 21:57:17 +0800 (CST)
-Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
-	by mail.maildlp.com (Postfix) with ESMTPS id D72EB4056E;
-	Tue,  8 Dec 2026 21:58:45 +0800 (CST)
-Received: from [10.67.120.233] (10.67.120.233) by
- whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 21:58:43 +0800
-Message-ID: <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
-Date: Tue, 8 Dec 2026 21:58:42 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=JRJFeIXD
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so622931066b.1
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 06:02:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796738532; x=1797343332; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+        b=JRJFeIXDmSNMyd3vdaveJrufCZhmHTgFZEZen6crYMx3TJhGXjytmQ4E4NXwmSsBh7
+         +rJWrdq3Nc1I5lULa1AxafPW4B1LpbTw9ja1Q28kV6Zvpx/XSUJ+wu0AFQfhalVoadbI
+         CzYQKKuRFhI8sLfPj5yxVFmsPvMZAg/BI/lYsa5MNYmLCSVddC9mjoM8la6/MibOOITJ
+         /QQ4hBZNgLePS/GclZtPXJU8y7bKW08vwrzV7/Y8AQJC3hfqmRZuoEh9BUzhzCb1WWX/
+         L01PK0YeTOjDAH+llV1bw6R/KU9NsXM1NW1WHMpmS+Vwkbn/SD0gkG29gAx4qNfQ3afL
+         +YDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738532; x=1797343332;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+        b=MqgQSejmIA6VeDs9kXRBOiRPxH00cxUVDbB6J1mS7kXN0lOe0KNcPOOGgGu79vQ1bx
+         W+lUag6CbibgIOGqsj8sG3idy9Q0VRTmfoQOIrC47h1u02JmMnHhVfE9HA6xHoac8SIt
+         hqCxHOZQRgVY8XTSGrmCabMNeW7nrJgVf5vA49Aa+TlYE6ZHv2UOaJlCCMRHpFymqDhA
+         x6trwKnOeTuX9gM8/4eO0Rk3zj+/4NTP8i1R9aCmQglTJeSdYHfudPUze3jow/ieEr9w
+         cIlGCQX5WprKVfAbxsAXmnNgt5MiwGp84M68y5Aml2ZYdGzH7oOPe4l0mZXInNrtbMSU
+         AdxQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwNrJgl3h2vc/9m51mezZZDs6kCkV3oiKPfA66uEi1xuaY2cSOWJ6GW9hTcMlgvZqvd/eZ7PcxwQo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VmF0cNjpp7F2Rg7uk5y8z9L7xh3kYG8w1C+cqQM9NK9956nRT
+	dI1g3gtJy+ImqunOyFhiyYF7gxc+7g8Iy9HnFXyTivKreDu3Szh2zLWGOW3KEBXTKUQ=
+X-Gm-Gg: AZFdTZfoiQnw2eg1CtYVk6XV4OmE1++2dp/f6Mr2RvpXg6PlOjyR7rfQ5oveYpHTJoB
+	yOscnyct2/s+0kK5PQ0Fb2X+dlWWp+zyQutBO+GzTM7gmtXcYn92mKLQRjr0CtVlgaoxttAnhe8
+	Oj2u3iGEGMuC7l2EiRIDFdvRfGNq2bHz4XkSYgAtppxUsGFyqVL4EazmT5cPuQrStQEY4JGOlyh
+	IEQ0iFSC4h7g3EuPeHd2uoIVZ16b3azO9E01SaOhJ+G4sL3F9mtn0biMSLLIgQ5i4IwPLoQY8wS
+	yQx2Rdv2vnzprPn8t4iP8UVNkY1gATuvYmvvqYPwlLzcfNHh0nSKpSjjpgbEBFNWN++ER/inlqD
+	wXa5kFtNTan7Yf7ACOR5VNkd+6nnCk8guMHXytyAs0ieyA8jh+FkyvCvCWbK1o9dWF2I7QYr2zT
+	hk8vkx7tE+w6tNzyhC+cw1lUmJxyLL/vapYBKlp6dO09+NitfNPlZrfYYreZbi2KhK5Hd7Rsyzd
+	8nlmqx4uNIZQgUQmSdDn8/LafzhXWq5pnMXofDm4Y24YKexKB7vXd5nGkrcWNlaPHqldOlc2KLQ
+	9aw+qhonGIgtB4oPyvmV1n0pCSWTKKneZlJi+1PBorOzwrgmR/pAW74RHdjZQOT34WK7lpk=
+X-Received: by 2002:a17:907:3e20:b0:c55:8c17:377e with SMTP id a640c23a62f3a-c558c173d8dmr99183466b.6.1796738532157;
+        Tue, 08 Dec 2026 06:02:12 -0800 (PST)
+Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17340187dsm31304520f8f.27.2026.12.08.06.02.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:02:11 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:02:10 +0100
+From: Christoph =?utf-8?Q?B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+	Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+	kernel-tls-handshake@lists.linux.dev, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
+	nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-ID: <axgM71ja7qe_czQG@linbit.com>
+Mail-Followup-To: Jens Axboe <axboe@kernel.dk>, drbd-dev@lists.linux.dev, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Philipp Reisner <philipp.reisner@linbit.com>, Lars Ellenberg <lars.ellenberg@linbit.com>, 
+	Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	Donald Hunter <donald.hunter@gmail.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+ <179666322281.13885.3137418719651229732.b4-ty@b4>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,215 +119,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
-	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
-	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
-	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
-	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
-	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
-	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
-	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
-	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
- <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
- <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
- <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
-From: Sizhe Liu <liusizhe5@huawei.com>
-In-Reply-To: <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemo200004.china.huawei.com (7.152.184.18)
+In-Reply-To: <179666322281.13885.3137418719651229732.b4-ty@b4>
 
-
-On 2026/12/8 21:09, Suzuki K Poulose wrote:
-> On 05/12/2026 07:36, Sizhe Liu wrote:
->> On 2026/12/1 0:03, Suzuki K Poulose wrote:
->>> Hi Sizhe,
->>>
->>> On 11/09/2026 07:41, Sizhe Liu wrote:
->>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>>>>> The original hisi-ptt-decoder only prints raw hex values with
->>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>>>>> defined packet format.
->>>>>>
->>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
->>>>>> headers based on message type, and adds a versioning mechanism for
->>>>>> backward compatibility both in hisi_ptt driver and perf tool.
->>>>>
->>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->>>>> kernel and tools, I wouldn't have a problem if it was processed by whoever
->>>>> maintains the kernel part.
->>>>>
->>>>> - Arnaldo
->>>>>
->>>>
->>>> Hi Suzuki,
->>>>
->>>> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
->>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
->>>> reviewing the driver part and picking it up through your tree if it looks good?
->>>>
->>>> If there are any changes needed, please let me know.
->>>>
->>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
->>>
->>> I ran AI review and it came up with the following. Now, I am not an
->>> expert on the topic, so take it with a pinch of salt. Please could
->>> you take a look ?
->>>
->>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/ DW2/DW3"
->>>
->>>
->>> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
->>>
->>>       Tag<7:0> 56 Last DW BE a First DW BE 5
->>>
->>>       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
->>>       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
->>>
->> That's right, in non-flit mode, the mapping of ST[7:0] is different
->> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
->> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
->> in Memory Write Request Header; The ST[7:0] reuses the Byte7
->> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
->> Request Headers.
+On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
+>
+>On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
+>> As discussed in [0], this is the DRBD 9 rework series, for
+>> for-7.x/drbd and linux-next, and later the block tree.
 >>
->> I think it's ok for this patch series, because there is a more general
->> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
->> and fig 2-37.
-> 
-> 
-> For the record, the agent generated this patch as a fix. Do you think
-> this is reasonable ?
-> 
-> 
-> 
-> 
-> 
-> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
-> index 62b98d98b2e9..f65ae1df1884 100644
-> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
-> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
-> @@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct hisi_ptt_pkt_buf *pkt_buf,
->           FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
-> 
->       pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
-> +    pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
-> +               HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
->       pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
->   }
-> 
-> @@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct hisi_ptt_pkt_buf *pkt_buf)
->       pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
->   }
-> 
-> -static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
-> +static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf *pkt_buf,
-> +                      uint32_t dw)
->   {
-> +    enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
-> +    const char *tag_desc = pkt_buf->th && type == HISI_PTT_PKT_TYPE_MWR ?
-> +                   "ST<7:0>" : "Tag<7:0>";
-> +
->       color_fprintf(stdout, PERF_COLOR_BLUE,
-> -              "  %s %x %s %x %s %x %s %x\n",
-> +              "  %s %x %s %x",
->                 "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, dw),
-> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
-> -              "Last DW BE",
-> -              FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
-> -              "First DW BE",
-> -              FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
-> -}
-> +              tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
-> 
-> -static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
-> -{
-> -    color_fprintf(stdout, PERF_COLOR_BLUE,
-> -              "  %s %x %s %x %s %x %s %x\n",
-> -              "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
-> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
-> -              "Last DW BE",
-> -              FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
-> -              "First DW BE",
-> -              FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
-> +    if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
-> +               type == HISI_PTT_PKT_TYPE_DMWR ||
-> +               type == HISI_PTT_PKT_TYPE_ATOM)) {
-> +        color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
-> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
-> +    } else if (type == HISI_PTT_PKT_TYPE_ATOM) {
-> +        color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
+>> The in-tree driver is DRBD 8.4. Development has continued out of tree
+>> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+>> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+>> replication, a transport abstraction with a TCP transport, the new
+>> state machine and meta-data format, and an optional DRBD 8.4
+>> compatibility layer. The patches are grouped by topic. Some of them are
+>> large, because they replace most of a file.
+>>
+>> [...]
+>
+>Applied, thanks!
+>
 
-Nit: For consistency with the other print in this function, would it be better to use "%s %x\n" here?
+Thanks Jens!
 
-> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
-> +    } else {
-> +        color_fprintf(stdout, PERF_COLOR_BLUE,
-> +                  " Last DW BE %x First DW BE %x\n",
+Just to make sure we're on the same page on how to proceed: can I infer
+from the naming scheme (for-7.5/drbd) that you plan to include this in
+the 7.5 merge window? Originally, I think the plan was to only let these
+patches sit in -next for a while so they could get some exposure, but
+I'm obviously also fine with it landing in 7.5 ;)
 
-Same nit as above. In general, the patch looks good to me, so
+Second question that ties into the first point: do you want fixes as 
+follow-up patches with Fixes: tags for the above, or should I continue 
+to send respins (v6+) if any findings show up?
 
-Reviewed-by: Sizhe Liu <liusizhe5@huawei.com>
-
-Regards,
-Sizhe
-
-> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
-> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
-> +    }
->   }
-> 
->   static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
-> @@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct hisi_ptt_pkt_buf *pkt_buf,
->       case HISI_PTT_PKT_TYPE_DMWR:
->       case HISI_PTT_PKT_TYPE_ATOM:
->       case HISI_PTT_PKT_TYPE_IO:
-> -        if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
-> -            hisi_ptt_print_head1_ar64_fields(dw);
-> -        else
-> -            hisi_ptt_print_head1_ar32_fields(dw);
-> +        hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
->           break;
->       case HISI_PTT_PKT_TYPE_CFG:
->           hisi_ptt_print_head1_cfg_fields(dw);
-> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
-> index f17ee6b549ca..5a67975300b8 100644
-> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
-> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
-> @@ -76,6 +76,7 @@
->   #define HISI_PTT_HEAD1_AR64_TAG_7_0        GENMASK_U32(15, 8)
->   #define HISI_PTT_HEAD1_AR64_LAST_DW_BE        GENMASK_U32(7, 4)
->   #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE        GENMASK_U32(3, 0)
-> +#define HISI_PTT_HEAD1_AR_ST_7_0            GENMASK_U32(7, 0)
->   #define HISI_PTT_HEAD2_AR64_RSV2        BIT_U32(31)
->   #define HISI_PTT_HEAD2_AR64_REQ_SEG        GENMASK_U32(30, 23)
->   #define HISI_PTT_HEAD2_AR64_RSV1        BIT_U32(22)
-> @@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
->       size_t len;
->       enum hisi_ptt_pkt_type pkt_type;
->       enum hisi_ptt_pkt_msg_type pkt_msg_type;
-> +    bool th;
->       size_t proto_len;
->       size_t pattern;
->   };
-> 
-> ---
-> 
-> 
-> Cheers
-> Suzuki
-
+Thanks,
+Christoph
