@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756782;
-	b=vFEd67TC7llTm65lM1rk1d1F0J/+OQQu+RxUFfp8Y558BXS+exKq2xdGGHtZmTyIKmWk
-	 74PySKyrBZWoEcN92SkKskyW49rekdZ6dG+FwWEu9S+LZ2RMtJiBice5qA22hxquoKFFJ
-	 hkkLuMK9gYowLjdVb1NILiBSErvb97VIlaaDM2wY+hvhOnluc+Xf2N1mHC5xIjIr4+GDz
-	 XfSjN5K310nD/n+nfOk2sHeGQAQd5fgqMEb92D8VmkOShvCP/MroSimkWnsPZpWC05lPn
-	 hJZWnjBO4JTQ7G59G1tP4ANpyanq32hWcMjgH/cU6uJvVpVvuhiSt+Rgps3eXs+TETQ==
+	t=1796756962;
+	b=a1T/8ePgEppaEft/SHiACViNGZ56xGwV2etNZ0oFKNqWH4iD4i4WsdHT6d5JHs39c70l
+	 bnz7LtCXpFrWrF+uem4P5oqiWAPkqGv4KPohMqU0lPH7OLAhxKlQjXSDuXMsXz5ISU1Vu
+	 rT4F3nFuzvyqsYriiqm7uon83AJD2oohTAo7rK/DpkNcYDZaqC3vXvx/G88NSN8/BQxR+
+	 lMkbO4+ujnWStnjl0fcPekTo1PuzkzEh6sPuvHKjq7liGffyjVRnrKYtnEMV8FtnVDgI3
+	 yT+O5pNRGW6I8HSxIQo9GrJcU/rXVa8wKDnLKYDlJoRoCi9ToMyY1PJRgIoQ5XKz8tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756782;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	b=DWE2OhngCMHgMPjQTVNAl4i+uPyOE1z5KyXz9bZV6pYPkdY51g2dayRpJENdNia7pxBc
-	 P1VY7Su+n7uPnmB4wJYZOQBY5+cde9D9XBD9WB8af86qOvYS70WxGBG3ACXwLO7dgnn1d
-	 4b3Y8mTMOq62Kd1vzcqC+qV/BhtlaUarSWtue+7xNiIpouktVLySDAKNF9Yo+BTMrGnne
-	 s5/nk9NMYkQ+9U3oVdRWLx0dg51kvgKiCtObIPS6iyooOJyFrZQApYhg9eG3zAGR2sNjk
-	 ocBgGUAiW8oLmIozdVTHt/dkytC4LUXRCSxFRPao5yNSJpZXMEbk3tuuaRvbHjgim6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756962;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NjQgXjcfbR+DTIiGzUMHMsZXey/9LuTJGu/VRk8fsew=;
+	b=Gp012Y81lRG8IzLhzphXdjJXouOe5VhDvTQB2PXch4uHz7N9bjxkv9MGl5OckfWeV+Oz
+	 dgFoewdSNHYYBsHirS/tBXZwyI9r2nPaJoXk00fZfsMH3451oPfz9TVeNkj5zlXpB9eeR
+	 xXfq1ZvWQPU5Ohd6hBqTdImrUj9Ip+nX7Kj5YdaBastIKAr8kRCKkSlIUe2kvgnBHxs04
+	 83/OqFHtO/8C33s7UqqcBAQk7KFK5D9ApPpDLW/Rze0uwC6ZASQ0ujKGGHLhzfaHnkeQ/
+	 XN+A3tbnGaDUa7l2AuTWCaPzBubfsZpxvPLPwqx4vC3JEekv3EBSB9L8+0YvTGTCbmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F110606A680;
-	Tue,  8 Dec 2026 19:06:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F110606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sBv7miZ6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17653606A32D;
+	Tue,  8 Dec 2026 19:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17653606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796756740;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	h=From:To:Cc:Subject:Date;
-	b=mgLWo8tFPUQwe/7zyptFSeMsJd1ftKqqyumHM2UmkAoSURSgRY8i7YijrOS9lYVkx
-	 vRhhUlcrjg7pPLydEw9FMCT7hhxg0UMU1baRABBA1na2Acpu6wWmoNgAZdnvRBQH74
-	 qv2Q1MCT1cAMTUH7ezi6yBrOPkXcbteylQK5s8j8=
-Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awk012048
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 20:05:36 +0100 (CET)
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-Subject: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
-Date: Tue,  8 Dec 2026 20:05:27 +0100
-Message-ID: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sBv7miZ6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 318901476;
+	Tue,  8 Dec 2026 11:09:18 -0800 (PST)
+Received: from [10.57.32.231] (unknown [10.57.32.231])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BE9793F632;
+	Tue,  8 Dec 2026 11:09:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796756960; bh=vOfXkKguFje977BezRKoxCPzgWERfsXMGV+lRAnZ/0M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=sBv7miZ6n7RHZKSneI3GyjUOKQREVLmkkL5wvaQV6VF89qPbYSq36TYuNiJ0AymRe
+	 kiDbhxtYkulVWFzzT9o0jowq3DGKrZw6hIX2KineDODx7WZSmHhmBRCd4i0/uaC1Ug
+	 xwX+J+LGFzK+JdTRhZYqOSBj/jg+a6T4zK2v9xWU=
+Message-ID: <43490f77-8168-4675-9f5e-a7f9d7d56075@arm.com>
+Date: Tue, 8 Dec 2026 19:09:14 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,209 +53,249 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+Content-Language: en-GB
+To: Sizhe Liu <liusizhe5@huawei.com>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, bhelgaas@google.com,
+ yangyccccc@gmail.com, jic23@kernel.org, john.g.garry@oracle.com,
+ will@kernel.org, james.clark@linaro.org, mike.leach@arm.com,
+ leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com,
+ namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, wangyushan12@huawei.com, wuzongyu1@huawei.com,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-doc@vger.kernel.org, linuxarm@huawei.com, prime.zeng@hisilicon.com,
+ Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+ <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+ <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+ <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
+ <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-latency by dynamically limiting in-flight packets in the ptr_ring and
-moving buffering into the qdisc where AQM algorithms can act on it.
+On 08/12/2026 13:58, Sizhe Liu wrote:
+> 
+> On 2026/12/8 21:09, Suzuki K Poulose wrote:
+>> On 05/12/2026 07:36, Sizhe Liu wrote:
+>>> On 2026/12/1 0:03, Suzuki K Poulose wrote:
+>>>> Hi Sizhe,
+>>>>
+>>>> On 11/09/2026 07:41, Sizhe Liu wrote:
+>>>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>>>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>>>>>> The original hisi-ptt-decoder only prints raw hex values with
+>>>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>>>>>> defined packet format.
+>>>>>>>
+>>>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) 
+>>>>>>> packet
+>>>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>>>>>> headers based on message type, and adds a versioning mechanism for
+>>>>>>> backward compatibility both in hisi_ptt driver and perf tool.
+>>>>>>
+>>>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches 
+>>>>>> both
+>>>>>> kernel and tools, I wouldn't have a problem if it was processed by 
+>>>>>> whoever
+>>>>>> maintains the kernel part.
+>>>>>>
+>>>>>> - Arnaldo
+>>>>>>
+>>>>>
+>>>>> Hi Suzuki,
+>>>>>
+>>>>> The series is now Sashiko-clean and has Reviewed-by tags. It 
+>>>>> touches both
+>>>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
+>>>>> reviewing the driver part and picking it up through your tree if it 
+>>>>> looks good?
+>>>>>
+>>>>> If there are any changes needed, please let me know.
+>>>>>
+>>>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- 
+>>>>> liusizhe5@huawei.com/
+>>>>
+>>>> I ran AI review and it came up with the following. Now, I am not an
+>>>> expert on the topic, so take it with a pinch of salt. Please could
+>>>> you take a look ?
+>>>>
+>>>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/ 
+>>>> DW1/ DW2/DW3"
+>>>>
+>>>>
+>>>> Under the documented TLP layout, MRd requests with TH=1 carry a 
+>>>> steering tag in DW1’s low byte. Both new printers interpret this as 
+>>>> byte enables. A synthetic request with DW1=0x123456a5 produces:
+>>>>
+>>>>       Tag<7:0> 56 Last DW BE a First DW BE 5
+>>>>
+>>>>       It should report ST<7:0> a5. I reproduced this with both trace 
+>>>> formats. Related cases include MWr with TPH, where the tag field 
+>>>> carries ST, and AtomicOp requests, whose byte-enable fields are 
+>>>> reserved when TH is clear. The decoder needs to retain TH
+>>>>       and select the appropriate interpretation. See PCIe 6.0, 
+>>>> §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ 
+>>>> readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
+>>>>
+>>> That's right, in non-flit mode, the mapping of ST[7:0] is different
+>>> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
+>>> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
+>>> in Memory Write Request Header; The ST[7:0] reuses the Byte7
+>>> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
+>>> Request Headers.
+>>>
+>>> I think it's ok for this patch series, because there is a more general
+>>> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 
+>>> fig 2-36
+>>> and fig 2-37.
+>>
+>>
+>> For the record, the agent generated this patch as a fix. Do you think
+>> this is reasonable ?
+>>
+>>
+>>
+>>
+>>
+>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c 
+>> b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>> index 62b98d98b2e9..f65ae1df1884 100644
+>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>> @@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct 
+>> hisi_ptt_pkt_buf *pkt_buf,
+>>           FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
+>>
+>>       pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
+>> +    pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
+>> +               HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
+>>       pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
+>>   }
+>>
+>> @@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct 
+>> hisi_ptt_pkt_buf *pkt_buf)
+>>       pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
+>>   }
+>>
+>> -static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
+>> +static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf 
+>> *pkt_buf,
+>> +                      uint32_t dw)
+>>   {
+>> +    enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
+>> +    const char *tag_desc = pkt_buf->th && type == 
+>> HISI_PTT_PKT_TYPE_MWR ?
+>> +                   "ST<7:0>" : "Tag<7:0>";
+>> +
+>>       color_fprintf(stdout, PERF_COLOR_BLUE,
+>> -              "  %s %x %s %x %s %x %s %x\n",
+>> +              "  %s %x %s %x",
+>>                 "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, 
+>> dw),
+>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
+>> -              "Last DW BE",
+>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+>> -              "First DW BE",
+>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+>> -}
+>> +              tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
+>>
+>> -static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
+>> -{
+>> -    color_fprintf(stdout, PERF_COLOR_BLUE,
+>> -              "  %s %x %s %x %s %x %s %x\n",
+>> -              "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
+>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
+>> -              "Last DW BE",
+>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
+>> -              "First DW BE",
+>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
+>> +    if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
+>> +               type == HISI_PTT_PKT_TYPE_DMWR ||
+>> +               type == HISI_PTT_PKT_TYPE_ATOM)) {
+>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
+>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+>> +    } else if (type == HISI_PTT_PKT_TYPE_ATOM) {
+>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
+> 
+> Nit: For consistency with the other print in this function, would it be 
+> better to use "%s %x\n" here?
+> 
+>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+>> +    } else {
+>> +        color_fprintf(stdout, PERF_COLOR_BLUE,
+>> +                  " Last DW BE %x First DW BE %x\n",
+> 
+> Same nit as above. In general, the patch looks good to me, so
+> 
+> Reviewed-by: Sizhe Liu <liusizhe5@huawei.com>
 
-Problem: veth's 256-entry ptr_ring acts as a "dark buffer" invisible to
-the qdisc's AQM. Under load the ring fills, adding up to 256 packets of
-unmanaged latency before the qdisc sees congestion. Mike Freemon
-reported this at Cloudflare and showed that a ptr_ring of 30 entries
-made fq_codel work dramatically better, and Chris Arges wrote the
-reproducer. Jesper Dangaard Brouer wrote versions 1 to 7 of this series.
+Please could you spin this as a proper patch ? Or, even resend the 
+series with a similar fix folded ? I don't have the expertise in the
+area and don't want to author something that I don't understand ;-)
 
-Solution: BQL stops the queue before the ring fills, pushing excess
-packets into the qdisc where sojourn-based AQM can drop them. veth
-completes packets one at a time, and reporting every packet to DQL
-drives the limit down to two packets. So DQL gets completion coalescing
-for software interfaces: completions are collected for a per-queue
-window (byte_queue_limits/coal_usecs, 100 us by default on veth) before
-they are passed to dql_completed(). dql_completed() is unchanged, so
-hardware drivers are not affected.
-
-Outlook: tun and tap also complete packets one at a time, and BQL for
-them, using the same DQL coalescing, is planned as a follow-up.
-
-Results with fq_codel and threaded NAPI, in a VM on isolated host CPUs
-at a fixed frequency, over 20 alternating boots per kernel. iptables
-rules in the peer's netns slow down the consumer, and ping measures the
-RTT through the same qdisc:
-
-                                   unpatched           BQL
-                                   RTT avg  RTT p99    RTT avg  RTT p99
-  one 64 byte UDP stream,
-  3500 rules                       13.1 ms  13.5 ms    0.79 ms  1.02 ms
-  pktgen, 1000 rules               3.26 ms  3.72 ms    0.24 ms  0.29 ms
-  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
-  two UDP streams, 100 rules       0.61 ms  0.69 ms    0.30 ms  0.68 ms
-
-With rules, pktgen and the two streams lose at most 1.7% throughput.
-Without rules, pktgen loses up to 2.1% packets/s and iperf3 up to 2.7%
-throughput. Patch 4 has the details. The benchmark and the commands for
-these runs are at
-https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
-
-Patch overview:
-  1. net: dql: add completion coalescing for software interfaces
-  2. net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-  3. net: bql: provide support for dql coalescing for software interfaces
-  4. veth: implement Byte Queue Limits (BQL) for latency reduction
-
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Chris Arges <carges@cloudflare.com>
-Cc: Mike Freemon <mfreemon@cloudflare.com>
-Cc: Toke Høiland-Jørgensen <toke@toke.dk>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: kernel-team@cloudflare.com
-
----
-Changes since V7:
-  - Simon Schippers takes over the series from Jesper.
-  - Move completion coalescing from veth into the completion cache line
-    of struct dql, with the new dql_completed_batched() (patch 1) and
-    netdev_tx_completed_queue_batched() (patch 3), so hardware drivers
-    are unaffected. V7 patch 5 is folded into patch 4.
-  - Read the clock only when the completions cross a step of limit/16
-    to limit/8, instead of for every packet.
-  - Use BQL sysfs (byte_queue_limits/coal_usecs, per queue) instead of
-    ethtool tx-usecs, which fits better now that the window is in
-    struct dql. byte_queue_limits/limit is read-only on such devices.
-  - Add the missing smp_rmb() before completion. Without it, a weakly
-    ordered CPU could read a stale num_queued in dql_completed() and
-    hit its BUG_ON().
-  - Drop the watchdog patches (V7 patches 3 and 4), which Jesper will
-    post separately.
-  - Patch 2: mention lltx in the subject and kdoc, no functional change.
-  - Patch 4: at teardown, report the charges of the drained skbs
-    through netdev_tx_completed_queue_batched().
-  - Patches 1, 3 and 4: add Co-developed-by for Jesper Dangaard Brouer
-    and Jonas Köppeler.
-  - New benchmark results in the cover letter and patch 4.
-  - Rebase onto net-next with the recent veth fixes.
-
-Prior versions:
-  V7: https://lore.kernel.org/all/20260612083530.1650245-1-hawk@kernel.org/
-  V6: https://lore.kernel.org/all/20260527135418.1166665-1-hawk@kernel.org/
-  V5: https://lore.kernel.org/all/20260505132159.241305-1-hawk@kernel.org/
-  V4: https://lore.kernel.org/all/20260501071633.644353-1-hawk@kernel.org/
-  V3: https://lore.kernel.org/all/20260429172036.1028526-1-hawk@kernel.org/
-  V2: https://lore.kernel.org/all/20260413094442.1376022-1-hawk@kernel.org/
-  V1: https://lore.kernel.org/all/20260324174719.1224337-1-hawk@kernel.org/
-
-Changes since V6:
-  - Patch 2 (teardown): rework veth_napi_del_range() to drain the ptr_ring
-    and balance the peer txq's BQL/DQL by completing the outstanding charges
-    via netdev_tx_completed_queue(), instead of netdev_tx_reset_queue().
-    dql_reset() races with a concurrent producer, whereas completion is the
-    normal single-completer path and is safe once NAPI is gone
-    (synchronize_net()) and the producer has stopped charging BQL (it
-    observes rq->napi == NULL).  Fixes races reported by sashiko.  The
-    peer txq is still woken to clear any leaked DRV_XOFF.
-  - Patch 2: document the lltx/DQL locking model at the BQL charge site --
-    veth is lltx so the stack skips HARD_TX_LOCK; the ring producer_lock is
-    the single-producer lock for dql_queued() (1:1 with the peer txq) and
-    the peer NAPI in veth_xdp_rcv() is the single completer.
-  - Patch 3 (watchdog): add a VETH_WATCHDOG_TIMEOUT_MS #define for the
-    tx_timeout value instead of an inline magic number, and expand the
-    math behind the value (64-packet NAPI budget * 250 ms/pkt = 16 s)
-    in a comment (Paolo).
-  - Patches 2+5: add Co-developed-by for Jonas Koeppeler.
-  - Patch 5 (coalescing): flush when n_bql exceeds dql.limit to handle
-    BQL starvation.  Removes the empty-ring STACK_XOFF check (and its
-    smp_rmb) -- the dql.limit comparison handles it more directly.
-  - Patch 5: at teardown, also complete the coalesced bql_state.n_bql
-    pending from the last NAPI poll, on top of the patch 2 ring drain.
-  - Patch 5: mirror tx_coal_usecs onto the peer in veth_set_coalesce() so
-    a veth pair always coalesces symmetrically; the completion path reads
-    its own device's value.
-  - Patch 5: use WRITE_ONCE/READ_ONCE for tx_coal_usecs (Paolo).
-  - Patch 5: init bql_state before napi_enable() to avoid race (sashiko).
-  - Patch 5: tx-usecs=0 handled as normal path, no special case.
-  - Patch 5: n_bql type changed to uint; explicit if/++ instead of
-    implicit bool-to-int addition.
-  - Patch 5: call veth_bql_maybe_complete() on every iteration for
-    accurate completion intervals with mixed XDP/non-XDP packets.
-  - Patch 5: reject tx-usecs above half the tx_timeout watchdog in
-    veth_set_coalesce() (return -ERANGE) -- the coalescing window delays
-    BQL completions, so an over-large value could trip a false watchdog;
-    half the watchdog leaves a generous margin.
-
-Changes since V5:
-  - Drop patch 1 (OOB txq fix) -- applied to net tree by Paolo as
-    08f566e8f83b, already in net-next.
-  - New patch 5: time-based BQL completion coalescing via ethtool
-    tx-usecs (Simon Schippers).  Resolves the throughput regression
-    Paolo flagged on V5: per-packet completion forced DQL to limit=2,
-    causing cache-line bouncing between producer/consumer CPUs.
-    Coalescing batches completions on a configurable time threshold
-    (default 100 us), letting DQL discover a higher useful limit.
-  - Patch 2: use __ptr_ring_check_produce() instead of open-coded
-    ring-full check (Simon Schippers nit).
-
-Changes since V4:
-  - New patch 1: fix OOB txq access in veth_poll() when veth peers have
-    asymmetric RX/TX queue counts.  XDP redirect can deliver frames to
-    an RX queue index that exceeds the peer's TX queue count, causing
-    an out-of-bounds netdev_get_tx_queue() access.  Found by sashiko-bot.
-  - Patch 3 (veth BQL): wake stopped peer txqs in veth_napi_del_range()
-    to clear DRV_XOFF after NAPI teardown.  A concurrent veth_xmit()
-    can set DRV_XOFF between rcu_assign_pointer(napi, NULL) and
-    synchronize_net(); with NAPI gone, no veth_poll() clears it.
-    Guarded by netif_running() to skip during device close.
-
-Changes since V3:
-  - Drop selftest patch (patch 5 from V3) per maintainer request.
-  - Rebase on latest net-next.
-
-Changes since V2:
-  - Patch 2 (veth BQL): fix syzbot WARNING in veth_napi_del_range():
-    clamp BQL reset loop to peer's real_num_tx_queues.  The loop was
-    iterating dev->real_num_rx_queues but indexing peer's txq[], which
-    goes out of bounds when the peer has fewer TX queues (e.g. veth
-    enslaved to a bond with XDP attached).
-
-Changes since V1:
-  - Patch 1 (dev->bql flag): add kdoc entry for @bql in struct net_device.
-  - Patch 2 (veth BQL): charge fixed VETH_BQL_UNIT (1) per packet instead
-    of skb->len.  veth has no link speed; the ptr_ring is packet-indexed.
-    Byte-based charging lets small packets sneak many entries into the ring.
-    Testing: min-size packet flood causes 3.7x ping RTT degradation with
-    skb->len vs no change with fixed-unit charging.
-  - Patch 3 (tx_timeout watchdog): fix race with peer NAPI: replace
-    netdev_tx_reset_queue() with clear_bit(STACK_XOFF) + netif_tx_wake_queue()
-    to avoid dql_reset() racing with concurrent dql_completed().
-  - Cover letter: update CoDel fix reference to merged commit in net tree.
-
-Jesper Dangaard Brouer (1):
-  net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx
-    devices
-
-Simon Schippers (3):
-  net: dql: add completion coalescing for software interfaces
-  net: bql: provide support for dql coalescing for software interfaces
-  veth: implement Byte Queue Limits (BQL) for latency reduction
-
- .../ABI/testing/sysfs-class-net-queues        |  20 ++++
- .../networking/net_cachelines/net_device.rst  |   2 +
- drivers/net/veth.c                            | 103 +++++++++++++++---
- include/linux/dynamic_queue_limits.h          |  49 ++++++++-
- include/linux/netdevice.h                     |  64 +++++++++++
- lib/dynamic_queue_limits.c                    |  77 +++++++++++++
- net/core/net-sysfs.c                          |  66 ++++++++++-
- 7 files changed, 360 insertions(+), 21 deletions(-)
+Cheers
+Suzuki
 
 
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
--- 
-2.43.0
+> 
+> Regards,
+> Sizhe
+> 
+>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+>> +    }
+>>   }
+>>
+>>   static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
+>> @@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct 
+>> hisi_ptt_pkt_buf *pkt_buf,
+>>       case HISI_PTT_PKT_TYPE_DMWR:
+>>       case HISI_PTT_PKT_TYPE_ATOM:
+>>       case HISI_PTT_PKT_TYPE_IO:
+>> -        if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
+>> -            hisi_ptt_print_head1_ar64_fields(dw);
+>> -        else
+>> -            hisi_ptt_print_head1_ar32_fields(dw);
+>> +        hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
+>>           break;
+>>       case HISI_PTT_PKT_TYPE_CFG:
+>>           hisi_ptt_print_head1_cfg_fields(dw);
+>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h 
+>> b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>> index f17ee6b549ca..5a67975300b8 100644
+>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>> @@ -76,6 +76,7 @@
+>>   #define HISI_PTT_HEAD1_AR64_TAG_7_0        GENMASK_U32(15, 8)
+>>   #define HISI_PTT_HEAD1_AR64_LAST_DW_BE        GENMASK_U32(7, 4)
+>>   #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE        GENMASK_U32(3, 0)
+>> +#define HISI_PTT_HEAD1_AR_ST_7_0            GENMASK_U32(7, 0)
+>>   #define HISI_PTT_HEAD2_AR64_RSV2        BIT_U32(31)
+>>   #define HISI_PTT_HEAD2_AR64_REQ_SEG        GENMASK_U32(30, 23)
+>>   #define HISI_PTT_HEAD2_AR64_RSV1        BIT_U32(22)
+>> @@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
+>>       size_t len;
+>>       enum hisi_ptt_pkt_type pkt_type;
+>>       enum hisi_ptt_pkt_msg_type pkt_msg_type;
+>> +    bool th;
+>>       size_t proto_len;
+>>       size_t pattern;
+>>   };
+>>
+>> ---
+>>
+>>
+>> Cheers
+>> Suzuki
+> 
 
