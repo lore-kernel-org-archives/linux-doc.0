@@ -1,84 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761262;
-	b=w7W2PH6gvzN9Utx7Om7DQj/dHlmX4/vaTgK6RBgmOxO5Blef+0EUVbuL+ld/w7qwWOjm
-	 R21C/dcrrbHPzdV8i1wE1MvD2oGqMua7dNVHMPjoXS6k2u6ZsofakYbAp2mcy1XkzUq+/
-	 7FrVBspDtY+MHhjxmmYC2EUKWRJqfboJZxwnSnk3XX6w4OapewPOkW/GRf1E0HgWHW2Mr
-	 4kJkxX1GSWSaVg7ykm1YIvVHbH4XZgZYV0EfjH9cvUi0de5wifvulmtJJIlVpEcUNkplE
-	 MdVCQ9CbP8j7jJf1tdihAMXOH4Rb9nlks6MhgFFQmfCVvmUZaR0KTto1IY1E2Zfq1Iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761262;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=THMu05MBsahANcmSb1mp1+WOuMxw/jPz5MrWkANX+n4=;
-	b=XLY79HiO8AXfBoEDsJZu+bl5Y82j4h1hQ6ECmGT4VlNvmdfV7JB48ABAU5nfaWZrIED1
-	 ob7WJ/ySxgZEjv5ct1gAUGY7/zKIFFCpXLnuR4gypFlOgQobDpKHPv19Epo5fnh1zmlU2
-	 2+9b8ZlHTw4vj5SZn5eXgAKmVISw489z/KtJRA2Q6LBGtudOv3OG18eXdQ/yQ4aeW8gh4
-	 8yl1oCB7511Hn02yV608Vawd7dKMxgRyAaFRvpT+AuKhxQ2lYt94+kCMNOspTqqsVuAA8
-	 KwD4oO8LMmCEEjWMj/pOvGjDglV9SZdiyWOUEqK6LJKqU5M7Si36kf/j0sumi0vQbCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M9nLDqP0;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796761349;
+	b=TK/aEPYYPlwhLi2msQ4WltU7MLFa+J5b5HxDxfxFbOsxSTpLaRbQ4bz/c1yU4ISX7ISj
+	 rKGk47n87WBe5Lv0bRVXwlxzKUYHPLFcC7vxqJsDJp5M0Tz5+Ynm9dSurtjFYw7n8Tuk2
+	 xzE109fIcNqjmCvLwF0DtolE8TUO19dqguTiuNYA8lt2HablTdbQnhqMMRIi1GEY8ztlB
+	 IW43hg9BxBEyrE4pfYyQuathPEaTVnBHofjwopoV0p4oI3zOl5rkV56eJoLSZB4buYbZf
+	 4apxPYKZP4jT8hlzojUUmWqXekwh0gxP7qaN3cVMac0iLYh2mB0OvWEzddnqCL4riPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761349;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=djTnao19XRm824LjRTU+ZyLaSXb0HMFOukc3mHBAHJA=;
+	b=eMq9MCmZhzIfaDu0My51zhd2urwQZ6KNg0ff+AzOzZLqJshbkVBU9CYRCetrB/Oq8iPY
+	 qAW/MvHUuOCa3PvtQoOCtc5Hx67liDjNUz/LlOPTqkZqU72pARSC0KXDdyh6PHoCUDQ5I
+	 uMXPk+CfdcnPXliDQlmgax9sUlex9SAxX0IeSyw/79s+G3oWXBFQDD5LD0iNHQ/+nVgnF
+	 hz4XY9e7krH9qdDBOC25KqgjF9z3eAj2U2/jSDN9ivKDyP0B9qnohRA418zSCMMYFLZVC
+	 Gg6BclOBtKo0ZwpjLRFSWNAbtfzqQS7eUnZ1PECsXVQHEXnF8vLo/Edd8hcVdVsXTjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMZyefl6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E249606A32F
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 20:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E249606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3BD606A31D
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 20:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3BD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M9nLDqP0
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id ab1ixKH3RX1kwb1gMxsAQw; Tue, 08 Dec 2026 20:21:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id b1gLxGY3WZHbub1gLxRImI; Tue, 08 Dec 2026 20:21:02 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1866ae
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=QyXUC8HyAAAA:8
- a=J_uAHEruYwMJBbodZd8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=THMu05MBsahANcmSb1mp1+WOuMxw/jPz5MrWkANX+n4=; b=M9nLDqP0w2J8NG1oan2TvybtPO
-	dH1a6TZthfyqmDGHgY9SG527zXGxY8FSzcB2GrTlPke28QW48jOmOGIs1Z6GgOYnEIGCkRFGaXUuf
-	67l/me258wLjI3NDF9ooiUudYiltC5c0k6GcUAIWuThWW1vtUnEBMpiw8GNITd7G4zLHnKNibREa1
-	8sl5KrdO30Zq5QQXF9YikZ0MimY2ZfJYtl1ZHPds73zfBXDCO5nqDSJmrZK4OSa71OBMfd5tvbob6
-	UOAhOTpZvf79eFcv4cXXWXFkEQbk1w62ARRHVYKnMA4ivdHWJopY4mzQtxDzcKJ0bE2NnwkEseaDc
-	W86u5Jpg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35652 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xb1gK-00000002Nba-2Us1;
-	Wed, 09 Dec 2026 01:51:00 +0530
-Date: Tue, 8 Dec 2026 12:20:59 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Dawid Glazik <dawid.glazik@linux.intel.com>
-Cc: Cosmo Chou <chou.cosmo@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (pmbus/mp9945) Add support for MP9946
-Message-ID: <afd15339-8dcd-41a9-973f-8a13bd5b889e@roeck-us.net>
-References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
- <20261208154214.4116969-3-dawid.glazik@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMZyefl6
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so218844a12.1
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 12:22:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796761347; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fH/nbk142OUuOWoMZ2i3pxwQXW+dz76ZYt5GhjHmx/Rq609dVYFmRkF4FwKRCtTjA/
+         /fet3EWthk4k59Gqmb3ub3027zD1IGKwKJlXYQw0PgVNJ/gPJDlehYA7E7F+SW2zMnWk
+         l9LJX3npomOCUyvagtnQhuSMRiVrvWwDDGgu4R4vpayA8Sp3fKmNa+W3PGazY2aUVT14
+         fpQSZfTQfN8Fos+NtmWDiWW8FAnYmO1RML+kcOotLPP5+1r1pX14R+BfUBQoTJD5fUwZ
+         yvnzelw9O7PXauwWPSoqVolZ5qwAS2j7toeIRq8JTvZUjdNI2btZmLMB65aOHY3TJiAD
+         TIfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=djTnao19XRm824LjRTU+ZyLaSXb0HMFOukc3mHBAHJA=;
+        fh=ZbonjbzJJsFV/lWPP+WlMJ1nkxs7eEVT2jwfomzjfAY=;
+        b=K46lgTChSEl4ZiVhs7msNqeC5krelKiGShKoEXl20V/ZIROdZps5Q69JI1cRKn53fD
+         peZ/wgIoPoXmzo6/3jmox4o8eLrRMafgb426M6Ii2v1gatXuGVuZ+TDDVszIRpiDccAc
+         FZJJ9HCsjFRIJmPW4bxiV8solkux7w8IxK2ZOC0jerolGmuBYGf2PtYlbLvFlPyGyr5Z
+         S6UKJ4nIgtRZANMKzVikDIAM4+ptQkyqDUmxomv7A2uxMoLfjU63nLlAVsoE3MyHBzHy
+         hU6Q8eo+LChFPajMy+vd7XLffi02OmtwtEVZfxXvTPu5c7IiBTYzeVIUQS521AVkaQhu
+         2YFQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796761347; x=1797366147; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=djTnao19XRm824LjRTU+ZyLaSXb0HMFOukc3mHBAHJA=;
+        b=PMZyefl67od0ZQveW9ukypNrg/AMn4AIjqYP3Y/pvwCUYQBZZE/eOblvca3Kihn/+l
+         j1uTgo7HVfs9iAKAiE8Ix9XuGJ1gSlyDq5qhumJeUdGJmcoYJxZMfYOvRAgUFoeqGFTt
+         ecyiQ+iQKqCg87Hse4mKk+USlloTbLQAkmf7bJndxCNDD7IiuPMXKbM32RvNmsfJ4wyq
+         R4o7pObF2GqjmC/fMw73cl0DWD9s6uJw+WLh3tYrUrP7Fr0xRI0xNGLRm1iJuNG2veZ+
+         MAbkwKARK5wzYc0coD3CaPTQJdS8JN//co+Ln76gXC7oGlCoS3GOic26jgRkftXPxji6
+         6WLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796761347; x=1797366147;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=djTnao19XRm824LjRTU+ZyLaSXb0HMFOukc3mHBAHJA=;
+        b=Azly2l+qcwaEitH+WKeP8sFsKProyTb/LSEV468kMfx400BKkWEitK5uTp7r2hbxec
+         TuPt6gTudAAZx3dpEnsuf4ft4xRbEfG/Z4JoyLow0pLiKlWJ+mipBO4URq1zFwmgQVoZ
+         62/y3yQ6KLFGs4vCAxaiRKXnt5khcvs9I8KyKAAAu4xLM87q9DwUON6eNelnJhDmto9h
+         nWQq5xb1YLVZjVTmpU8eK35DELc5rkIkfrLQV5KAE5mn9XDaUj62P2iBKAYlQnzIHk8r
+         7HqK6FzacJLUrKLUrB1/bOG9+APtaJlW5KU04x+pUHcjU6nOaTSlOz0yi+6u1okD9dqo
+         JFqw==
+X-Gm-Message-State: AB4q+uH36DSZ9TA9c3cxdBB8/hhpvvyV/u+7yN6tiBETm/KEIg6gRXP0
+	RC2fuYsckhEmXKQIMylCVM3YoKtUmtuBu+S1E/0Zgr1rDlyhiIsNv6PM/Ur71v8cMVVR5kVZ/VM
+	3hsaBaoxHS7n5KlKWwXdmnx58VwC5adkFqHP3
+X-Gm-Gg: AZFdTZfM3YZPhG3qb0tV9m+rORz5cHlwatBH36wEjNBdtuj8d6jDA+M46hT7/AOa8S8
+	j4NBhzLmgLObdyUixm750LwJt8EI+XxxszSeLfQv1GMfpKB36hk7jfmpcBQohaJK0zwGHP6SRjH
+	84AS1TCPXFKTjRRAWGeV4+H4nxZI7/Bj8SnzZcKuOkf/pg5aaxddRZa2hFFcJk9ub1bYe7NbsDQ
+	XpG4rx8WPJIPEqOZ+vpSmP5BB/32/kotZGmmp6zUaaJeXFeCnKSLPKKwO7XAsP3ctkB5eqkhWda
+	JfEc/MSMEbfLopAFhAcbW9iNjre7reLSojRSjZXMwh5CeA/n6/gilGlID1xKFmigfIc+yTN9iNq
+	tS+8CGii7dGI9dmLNxsnlYFfCLwSCyBckLyc1/M9Go/A8zg8zWx55GHHAk7Z+hJew3Z7p
+X-Received: by 2002:a05:6402:1589:b0:6ba:88b9:71e6 with SMTP id
+ 4fb4d7f45d1cf-6be65f7c774mr190401a12.14.1796761347095; Tue, 08 Dec 2026
+ 12:22:27 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 12:22:26 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,40 +101,33 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208154214.4116969-3-dawid.glazik@linux.intel.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xb1gK-00000002Nba-2Us1
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35652
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIIb6wfWqvgYvgxgd3jrzjKTbGrxNAVd6FJnkwqOtvQql4rWplJikj26+aOizqxDW+xODI/91lVpekTZXi5967gioafMRT/ak8IqHa3q3q8CEyUqYEhH
- x79hTKi3/p2x6ZOjJOTf5eHWc0F/LIndA+stZleBPx+RUWwBinz+JPlzzcPvH/xXRXjO9ChuBFd1Y5NnjDaCBiISrgV47Sr1/k9TpXakAAw9Yky2SMzkUSaX
+From: alphanozcan@gmail.com
+Date: Tue, 8 Dec 2026 12:22:26 -0800
+X-Gm-Features: Aa3M54ryl5Cob43_wJRF1X_xovqIFHBitEa9n2U9AQfHblEyAX_VSJeMKvc9Nq4
+Message-ID: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
+Subject: Proposal: Turkish translation of kernel documentation
+To: linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 04:42:14PM +0100, Dawid Glazik wrote:
-> The MP9946 is a 20A single-phase digital step-down converter for
-> VR14.Cloud. It has the same PMBus register map as the 40A MP9945, so
-> the existing driver can be used as is.
-> 
-> Add it to the device ID tables and the documentation.
-> 
-> Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
+Hello,
 
-Applied.
+I would like to explore starting a Turkish (tr_TR) translation of the
+Linux kernel documentation.
+
+The current translation index does not list Turkish. My proposed
+starting point is a small series covering the translation index and a
+few introductory documents, rather than translating an entire
+subsystem at once.
+
+I would keep the English source authoritative, preserve
+reStructuredText markup and technical identifiers, and review the
+Turkish text against the original. I intend to use AI-assisted
+drafting where helpful, with human review before submitting any patch.
+
+Before starting, is there an existing Turkish translation effort I
+should coordinate with? Would a small initial series be welcome, and
+are there any preferred documents or maintenance expectations I should
+consider?
 
 Thanks,
-Guenter
+Alphan
