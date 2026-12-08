@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752274;
-	b=vOJdEpv0bd+hyaLDraOZLXqfILHxVf7nudnpbytwSQ9t48w4kLIRmbA8JRhrTsdJGyrE
-	 G7R2oMK/5d/tO7iSe0pn/0CdMD/QBZbxGj/j1/Xct8KsxK3JxPKNyKWecw1ZM31tob7WO
-	 mTLHnsmjbIxn50Jdca39C6m/Edu/o+C/kf5sAfzGPHwtYzIYXHYY50Ssk7xM4jm4ZNRwv
-	 A4PctavieTDQB6z+lid0PYrgU8VUAevY0yaA3tTohdZKbWdA62me2PpKnQr28468nSJLk
-	 WMZS+9HKiXBsBLs0bN4rgzUw11nEAyoT5tJ2SZACk6z4rZl7xK77eKlE/4W+p6zaqDQ==
+	t=1796752551;
+	b=CeatqAJ9Jfrwete61APp/Sc0xcAJMwW7nohOAUFtct09I030FYqQ0CY1bANmeUbbi8S6
+	 cFh6pMuRULqdccSg22U2VkLXgASROGZcY17uQiO4T33XA5pdKSE0TEiWb4WoguK4yago0
+	 fvfBA64fFX4H5M2fHnYyjJtutyu3jMClX73iQ7aN2b1FXH7VQ7WXqQf06bCPszkII2pZu
+	 uaNHU2HIa+x6CwIhbG+ml1wWvMMTREBne/NxEmniEbTYSjh4rhyzBqix5InPUEaq4cn0Y
+	 ecMjUA6IfrdHMAYh32WUMzlryk1mBXnYZmBkKYqz1kHdxe6Q9DTZx83sYvMVM2dITPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752274;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
-	b=qabQd4qmEpKe7KIhs2D8FGWTTCaxlzWbRgzYf+RxH31jAl+KD6r6jhnx5Aj3FyUCtksg
-	 zu9Wek6SqoAWV1WGnQvgT5eZonwwObKwRv0AIQhG2iUORt/osJXxJJPn1f0bQNKh+JduL
-	 efZLhepA4AkhRniHOTFowZSHvpAO6nEnSmJj+vCcY0fe8mrwuqAsf2rOmlrlv51kkDth4
-	 xhacuNOQM8l6FU20l6ZNl6F+YWHmz1ykJDvUcmNy8uvaycaPOkNrjhV8C0tBxyomX4Ydd
-	 cX32iYYYbDaAhAh/gaUxOYCsr/c5CYvHJZIxwlMgU4O7PhhBEsGH44S8cD6htpz1RoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752551;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=PV9qclBovqfGQIJzoVmLbCS9HspYd2a8LDLG5GHsSBA=;
+	b=2zg2M7W9/GAVnTN7UpQKykLwMklIKVO8HFGctIwpOL62sU4Yc2AVNe6FYEAYMQM+df2J
+	 xfQIxAFr6fohTuk57tuq7AcURGQCGNsq1caAg+gYd27RqIiznBxNElKWDd5ltlfLZzncO
+	 r6Krx6LinNpADNvviKIies/l3S/GkWfZ95tRGDBK8LMA41ILv5Qo3eO3gqBbSeXOFCXft
+	 gNcGMy98FL4ryMu6DdU+dp+1OS0XxIQMA9f30Jbora1ff4MQDOGMfUb+g+A/+xBCW6Bpq
+	 PSYzKeHI+F6V9pXLWBS0e158vst056M+263F/+IsX5le5uiQmCWnXaO9EQq/GLW9jZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lGX7dudC;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5FB606A330;
-	Tue,  8 Dec 2026 17:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4763E606A32D
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 17:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4763E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgEyYagR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D351F00A10;
-	Tue,  8 Dec 2026 17:51:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752274;
-	bh=0iqz2/t9/4gOcuRCVsYxe1Bjg+m0IVgsSXYsk0FrrpI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kgEyYagRnX08EvHWg8Zb1K8+Mmz7lHKdXh4Ko+IvzA8sl9HZd+luC5htUpCWGUhSw
-	 uyDSOG+z8SWQjRb5MfiwCslMcfy+djs47ERNlEsFwQnqdhCLH0BBTvPuZnK1bqzgRO
-	 BVw1TStnCXvpjUbVxdZb1m0+OpyYrtVu96+8US3WGqlo69/YznZvuud6zTKzlpJ3TT
-	 axT2WZptJRSxhVKlB+GtESsPU4jp0kxNojIsGESg/koTuuf+YWO0YsE2yE1XqTyMv0
-	 Jju6NVLJnYvUXeZlwPJNw2gkLm+WWJqNzRgOPPZUbVySP70PU5ZnQzyp+8a+L7QHK8
-	 jOb53Nwua4u6g==
-Date: Tue, 8 Dec 2026 17:51:12 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
-	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Andy Whitcroft <apw@canonical.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
-	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, 
-	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>, Hongbo Li <lihongbo22@huawei.com>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 32/33] mm/hugetlb_cgroup: charge faults to mm->owner
-Message-ID: <axhDBkyFMnas_mW5@thinkstation>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lGX7dudC
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id ab1nxKHKLX1kwazPqxqo7n; Tue, 08 Dec 2026 17:55:51 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id azPqx3Zh0DPUgazPqxwh95; Tue, 08 Dec 2026 17:55:50 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1844a6
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=MvuuwTCpAAAA:8
+ a=VwQbUJbxAAAA:8 a=pYUB3rPNxVkG2UVf4jEA:9 a=CjuIK1q_8ugA:10 a=rJZlOtsc8RcA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=PV9qclBovqfGQIJzoVmLbCS9HspYd2a8LDLG5GHsSBA=; b=lGX7dudCVGMwT4fzMm9011LsOx
+	pH7jzd2yV0vDGiq1XkM2CLFPT54mg4NWOzXeMmTcoJgw2/8Tb8Q1yUDObCeGcn9latpnkwoCWunsF
+	3y5t+3ChbJw1z2IdIZ664N8u3NGxfqXgx8phUkjIWx42yTWsysLp7DfUhDgRKdDAiq+uxH1Ms9X/G
+	kz+8Vz7cfJvTvTDuH1GNjyn6Onfo0uLkIoi7CtsTQyLX30Omikmtuek5ogw/6GVYMKb87eiwCNGmq
+	VASX+coG5kXCopIVWSkadkMuq4FBVOQUXkEx9Q4DvdtJxbTlu7zCvVME3DlVOh/l1F4ZmrsaOp3EN
+	qZ7e+wqQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40884 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xazPp-000000019cU-3M4t;
+	Tue, 08 Dec 2026 23:25:49 +0530
+Date: Tue, 8 Dec 2026 09:55:48 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Debjit Ghosh <dghosh@juniper.net>
+Cc: linux-hwmon@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, linux-doc@vger.kernel.org,
+	devicetree@vger.kernel.org, debjit.ghosh@hpe.com
+Subject: Re: [PATCH v3 3/3] dt-bindings: trivial-devices: add maxim,max20754
+ compatible
+Message-ID: <454495ba-f75d-48ba-90e2-a68162fddd4d@roeck-us.net>
+References: <20261202012744.2802478-1-dghosh@juniper.net>
+ <20261202012744.2802478-4-dghosh@juniper.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,69 +88,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-32-c58829b0625c@kernel.org>
+In-Reply-To: <20261202012744.2802478-4-dghosh@juniper.net>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xazPp-000000019cU-3M4t
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:40884
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 26
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfIlnDasApiUXP89EWeZlobEJ2JTOm3G3fqur7X+AzidnXvOEOcjP5c33FfLM2NErY2eikE5RKkIDvI0yWYHV/nWNYl6pMivtaw20YLiRmlu+HDr/t6kA
+ CEmjr06fVOtNBbXapeEDGc1Lp7oy5AaWw3impMT/Cf3ZFAdBwf47jeF5TReq92YXYdDRSCHxgfH3y3Ff6qdeaMuzWybhFekLkWuE2+YVGKzfOjOioCuXTIKc
 
-On Tue, Dec 08, 2026 at 03:50:24PM +0100, David Hildenbrand (Arm) wrote:
-> We can bypass hugetlb cgroup limits when a kernel thread faults in
-> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
-> charges the hugetlb cgroup of current, and kernel threads usually live
-> in the root cgroup, which has no limit.
+On Tue, Dec 01, 2026 at 05:27:44PM -0800, Debjit Ghosh wrote:
+> From: Debjit Ghosh <debjit.ghosh@hpe.com>
 > 
-> For example, a KVM's async page fault repeats a fault of a vCPU that
-> just failed at the limit in a kworker, which then charges the root
-> cgroup:
+> Add maxim,max20754 compatible to documentation.
 > 
->     vCPU thread                     kworker
->     ===========                     =======
->     __kvm_mmu_faultin_pfn()
->       hva_to_pfn(), FOLL_NOWAIT
->         hugetlb_alloc_folio()
->           charge fails
->         KVM_PFN_ERR_NEEDS_IO
->       kvm_setup_async_pf()
->                                     async_pf_execute()
->                                       get_user_pages_remote()
->                                         hugetlb_alloc_folio()
->                                           charges the root
-> 
-> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
-> allocate or reserve for an mm, like memcg does. If we don't allocate for
-> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
-> falls back to the root cgroup, we fail the charge if the mm has no owner
-> (anymore), as we would otherwise bypass the limits again. As mm->owner
-> depends on CONFIG_MEMCG, nothing changes without it.
-> 
-> This changes the charged hugetlb cgroup in these scenarios:
-> 
->  (1) Kernel threads that fault on a user mm, such as KVM async page
->      faults, kvm_xen_set_evtchn() in the irqfd work item and
->      iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
->      of the root cgroup.
->  (2) vhost kthread workers, which join the cgroups of the task that
->      created them, now charge the cgroup of mm->owner.
->  (3) With cgroup v1, threads of a process that are in different hugetlb
->      cgroups now all charge the cgroup of mm->owner.
->  (4) Processes that fault on the mm of another process, such as a
->      userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
->      /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
->      target's mm->owner instead of their own cgroup.
-> 
-> ... which should just be the right thing to do.
-> 
-> This has low urgency, as it only affects hugetlb cgroup limits. Let's
-> not CC stable, as this might not be particularly easy to backport.
-> 
-> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Looks good to me,
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+Applied.
 
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks,
+Guenter
