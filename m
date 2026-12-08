@@ -1,49 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741481;
-	b=qgzkeQu12B9Td5Nzs71C7g1sJ2H4Qkvozm0Rt55Y6ES6J5JualpAN9LN0UOLwet1XF/G
-	 9WG0HXQPFdeeCJOF4UGFI4k3Jaq9vSAQg2YbkQ6POeLqPRBP70f7VK++dx1d/NZ7WQMXV
-	 pRhTO31P/StnrxzHTB8ae4EPnMOY/qrEBWDLw0CPNNbJ8EhUK+Ymr33rGP1dYGe+RLmRJ
-	 Yzj0agfWixnunutTrHBsst5nDLERFwyEuE/NXsdJYUaLz0P3KLgwzTKMgM5KTjk0sFII3
-	 AH+hODfmfsirOp2aYqdt5MUq4mUPJ5AvgJxjufGvUL2/FS1AqlWbBxCUVodx8irkiog==
+	t=1796741475;
+	b=WdaJbVmk/nZ0liOX0CSo2G81IoGYA+K15EywbnkwZMhzhyYcjrxOp5itgDcrWWnZXJiQ
+	 n1dV7hU9YdEa/rvvnZVzS2jE5zkT8pKUWID6lQwCaLzu/dFFx/qlIm0EHFxD2SfsrjyaB
+	 YZv1yvMlMFmijkBZ6ETSIkEKtlwVVV3D9yvPXuF+mNISlPMHdlfCalDevs/xK/2lDqJu+
+	 TuYE9hOKqfL664y08YN+6MCqIGv92uofXeQOEVovV86iKi+qRiF6szkN8w+gSjKmGLQwy
+	 OOE/mLXycsLooyh3mIgidNb9UGEjDcbdEBlAzQBr2Tr6Rgb3HDVLYoauhbMHaUq+lAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741481;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mQbJ1/Y65h4xYAqXmBdQU2rp0YDS9d9/543/E7oSP/A=;
-	b=iJLYCWVqSb+GI8rKWkdH3iz7WLQpocltaJGwX1JtKYlVoR2WeEkrBd7gEh5ytc6w/crr
-	 QgRheWP3h0WMg+UdsttgWb2ENebQtruQtBpJOCP1H6iC/x3sdePG7KEtkdt530bHRFr8m
-	 TeLktMa32wmkEyKlsAVd0QkfGIiBvstPrTqXpyPDqM3kLHfVLj/QHWImKhzWGVlm+mTlh
-	 Q47mOdmry35iuzAlrX9VDTF79w15SloTqKBXn2FfHQHval655XJIavV8k33edTzbpcTL1
-	 rNgZzu0xOf0fSht4Lhisz+ClgqU74tgLwYVhlMAcMEPmxjDG0vuAFJer0fK4uottoaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741475;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mSvA3GbyVkeORJricJgRQY31Yag8cBTsT/8PwJog2tk=;
+	b=4HtB/dzlWlqfC7KFxWn0fQTrvzbAH2RYQ8m621ceLuMKqa7a/FVPNVJdOy19BCk4NVTw
+	 TBUNoPjfwoYI+Lobj0fugipfcVg22Ve+2XiRKzELorjOSjAJVsGRIpAVvRIhwui2/hmJZ
+	 7PhiwauUapXYoJM/TKnx8/4qTRh5RAnVDcP+LtujNX+MZ1Go43QZPdJqkO92TALB9Jnvk
+	 qIb+IDor3oLhVwY9EC8em9qngikkiZoYydLu3Hsog0OYUdRVfvLsLufH1q7L36XeOqAar
+	 K8QeI9/wagSUZOM4+E6FSBV8pIjZUEmzds+4ruHXOcZX790OKWHSAHiriWIOItUQchQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJueHnKn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KdOWGi17;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FF8606A32F;
-	Tue,  8 Dec 2026 14:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FF6606A33F;
+	Tue,  8 Dec 2026 14:51:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FF6606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJueHnKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF601F00A04;
-	Tue,  8 Dec 2026 14:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741480;
-	bh=mQbJ1/Y65h4xYAqXmBdQU2rp0YDS9d9/543/E7oSP/A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fJueHnKndYA/xZfZpEsldwPTWYiYNBgDzM7Mtqmuh5JHRILloGz3ImeFeCJQpLY2y
-	 mNy/hdW1b1/u3j/y22bewbw1hf/MEeP0QVbHn6oNyACs8RIIGuLyCjmEQOL1jsDtcZ
-	 5DQvtGjYWjs6isgASrqxeJg5bS16Y1Yw0prRzjMRXTJr8y+aI++gjw8CbkkSfw0NWP
-	 ka4NeNlOixYrnsv1HA/NRB2BOisMUdxJLc+jn4RVgT0cOeefyslignXupAzWCYLMa7
-	 qqp+pF0BOUtv+nmB5TPcVivwh0rJFDs7pinIjputBUj2uJaZW4NR7gcLOnMVQ83MMP
-	 pa+59g2f3kBlw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 08 Dec 2026 15:49:56 +0100
-Subject: [PATCH v3 04/33] mm/hugetlb: return the reservation to the subpool
- on error
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KdOWGi17
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796741475; x=1828277475;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=mSvA3GbyVkeORJricJgRQY31Yag8cBTsT/8PwJog2tk=;
+  b=KdOWGi17UFwnk3xuk5cwJf8XFmU85rpNff6Ewu5Gx7nexD17pExpI570
+   sqriO0tDnaZXOi+7LGt7QQDglXrcV0VDMCXHLbPKBirydjRk/QlV4VA2F
+   +q7xEP7NOLBh5BYf8WPccnj5j4IOtSYoF1zCbFSAdlipgwqbuQdHnJ/qw
+   JkmkVaRTs+vG/PpLHXy6/FA6I0tLhV69G0zTTcryjyn+Twle8xn/T7DxS
+   szg2AHVammJrFH2C/bF/cBqZeU65dnJswYkIchk70Hns3NY6xb6hBd/uu
+   NcNtkGxZGsdqgUrfB6aE1JmwgUYduZVjYcveXvznUviQqoHjcGP/aOL+f
+   A==;
+X-CSE-ConnectionGUID: F3zqNjJ5S0K4DQOu/Xr5cQ==
+X-CSE-MsgGUID: XCOqH7LgTkWiAmwge6rxyg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5706592"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5706592"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:51:01 -0800
+X-CSE-ConnectionGUID: CIOm2MXlRV+0MoUpH4N6rA==
+X-CSE-MsgGUID: haf/jZowRTi75b2DxRkpdg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15609107"
+Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 06:50:59 -0800
+From: Dawid Glazik <dawid.glazik@linux.intel.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Cosmo Chou <chou.cosmo@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dawid Glazik <dawid.glazik@linux.intel.com>
+Subject: [PATCH 2/2] hwmon: (pmbus/mp9945) Add support for MP9946
+Date: Tue,  8 Dec 2026 16:42:14 +0100
+Message-ID: <20261208154214.4116969-3-dawid.glazik@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
+References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,188 +90,98 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-hugetlb_fixes_2-v3-4-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5827; i=david@kernel.org;
- h=from:subject:message-id; bh=Ygfbj3sfG41LqSsOY4mVX46Sm5vRJP9i6IP0LWJgW5U=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIlJMVTUg/YGk9Xz+Uvzv2aep01bQvjzpk/pnjFXbHiv
- 5d6LOVzRykLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABM5ac7I8E0i697i56vypx1f
- sn9LAvfH6J3n5dQ0Hr31q7DuOBrGO5fhf0LO83OreDOfpP/Rr0/PDpf4uerilAn9bxnrWx2sUgN
- vcgIA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-When we fault in a folio in a shared hugetlb mapping at an index that is
-not reserved yet on a min_size= mount, alloc_hugetlb_folio() can take the
-reservation from the subpool minimum, and we perform the reservation for
-the folio's index in the reserve map.
+The MP9946 is a 20A single-phase digital step-down converter for
+VR14.Cloud. It has the same PMBus register map as the 40A MP9945, so
+the existing driver can be used as is.
 
-If something goes wrong before adding the folio to the page cache,
-restore_reserve_on_error() is supposed to undo the reservation in the
-reserve map, and free_huge_folio() is supposed to return the reservation
-to the subpool, like we do for CoW mappings already.
+Add it to the device ID tables and the documentation.
 
-However, as the folio consumed a global reservation, it has
-HPG_restore_reserve set. So restore_reserve_on_error() keeps the
-reservation in the reserve map, and free_huge_folio() restores the global
-reservation instead of returning it to the subpool.
-
-Consequently, the reservation from the subpool minimum is stuck at that
-index until truncation. As vma_commit_reservation() does not charge the
-hugetlb cgroup reservation, a later fault at that index will consume it
-without a cgroup charge.
-
-Reproduced with a failing UFFDIO_COPY on a min_size= mount, followed by
-a fault at the same index, inside a hugetlb cgroup:
-
-	hugetlb.2MB.rsvd.current: 0 instead of 2097152
-
-Let's fix it by clearing HPG_restore_reserve in shared mappings as well.
-On success, adding the folio to the page cache clears the flag.
-
-Note that we have to clear the flag before vma_commit_reservation()
-now, such that the race handling can set it again when we raced with
-another reservation.
-
-This has low urgency, as it only affects the subpool minimum and the
-hugetlb cgroup reservation accounting on min_size= mounts.
-
-Fixes: d85f69b0b533 ("mm/hugetlb: alloc_huge_page handle areas hole punched by fallocate")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
 ---
- Documentation/mm/hugetlbfs_reserv.rst |  4 ++--
- include/linux/hugetlb.h               |  4 ++--
- mm/hugetlb.c                          | 24 +++++++++++++++---------
- 3 files changed, 19 insertions(+), 13 deletions(-)
+ Documentation/hwmon/mp9945.rst | 6 +++++-
+ drivers/hwmon/pmbus/Kconfig    | 4 ++--
+ drivers/hwmon/pmbus/mp9945.c   | 7 +++++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/mm/hugetlbfs_reserv.rst b/Documentation/mm/hugetlbfs_reserv.rst
-index 4711029bd067d..7c13f79603eee 100644
---- a/Documentation/mm/hugetlbfs_reserv.rst
-+++ b/Documentation/mm/hugetlbfs_reserv.rst
-@@ -257,8 +257,8 @@ compensate.  See the section
- :ref:`Reservation Map Helper Routines <resv_map_helpers>` for more
- information on these routines.
+diff --git a/Documentation/hwmon/mp9945.rst b/Documentation/hwmon/mp9945.rst
+index f406f96ef..4e66cd78d 100644
+--- a/Documentation/hwmon/mp9945.rst
++++ b/Documentation/hwmon/mp9945.rst
+@@ -9,6 +9,10 @@ Supported chips:
  
--For CoW mappings, alloc_hugetlb_folio() calls
--folio_clear_hugetlb_restore_reserve() if the reservation came from the subpool.
-+alloc_hugetlb_folio() calls folio_clear_hugetlb_restore_reserve() if the
-+reservation came from the subpool.
- This makes free_huge_folio() return the reservation to the subpool on error.
+     Prefix: 'mp9945'
  
- 
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 0d5414392d870..050d5cdd0dc5e 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -590,8 +590,8 @@ hugetlb_get_unmapped_area(struct file *file, unsigned long addr,
-  * HPG_restore_reserve - Set when a hugetlb page consumes a reservation at
-  *	allocation time.  Cleared when page is fully instantiated.  Free
-  *	routine checks flag to restore a reservation on error paths.
-- *	Cleared when allocating for a CoW mapping using a subpool
-- *	reservation, which the free routine returns to the subpool.
-+ *	Cleared when allocating using a subpool reservation, which the
-+ *	free routine returns to the subpool.
-  *	Synchronization:  Examined or modified by code that knows it has
-  *	the only reference to page.  i.e. After allocation but before use
-  *	or when the page is being freed.
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index fbe79ae4c0f3c..025aae6d0b72e 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -2722,7 +2722,9 @@ static long vma_del_reservation(struct hstate *h,
-  * In case 2, simply undo reserve map modifications done by alloc_hugetlb_folio.
-  *
-  * For CoW mappings, allocations using a subpool reservation leave the
-- * flag clear and the reserve map unchanged.  free_huge_folio returns the
-+ * flag clear and the reserve map unchanged.  The same applies to shared
-+ * mappings, except that case 2 removes the reservation from the reserve map,
-+ * unless updating the reserve map fails.  free_huge_folio returns the
-  * reservation to the subpool.
-  */
- void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
-@@ -3200,6 +3202,18 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 
- 	hugetlb_set_folio_subpool(folio, spool);
- 
-+	/*
-+	 * On error, let folio freeing code return the reservation to the
-+	 * subpool, unless we consumed a reservation from the reserve map.
-+	 *
-+	 * In private mappings, the reserve map might not exist or already
-+	 * account for another folio at this index. In shared mappings,
-+	 * restore_reserve_on_error() will remove the reservation we are about
-+	 * to add to the reserve map, unless updating the reserve map fails.
-+	 */
-+	if (map_chg != MAP_CHG_REUSE)
-+		folio_clear_hugetlb_restore_reserve(folio);
++  * MPS mp9946
 +
- 	if (map_chg != MAP_CHG_ENFORCED) {
- 		/* commit() is only needed if the map_chg is not enforced */
- 		retval = vma_commit_reservation(h, vma, addr);
-@@ -3230,14 +3244,6 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 		}
- 	}
++    Prefix: 'mp9946'
++
+ Author:
  
--	/*
--	 * Return subpool reservations to the subpool on error. A CoW mapping
--	 * might not have a reserve map, or it might already account for
--	 * another folio at this index.
--	 */
--	if (map_chg != MAP_CHG_REUSE && vma_is_cow_mapping(vma))
--		folio_clear_hugetlb_restore_reserve(folio);
--
- 	return folio;
+ 	Cosmo Chou <chou.cosmo@gmail.com>
+@@ -17,7 +21,7 @@ Description
+ -----------
  
- out_subpool_put:
-
+ This driver implements support for Monolithic Power Systems, Inc. (MPS)
+-MP9945 Digital Single-phase Controller.
++MP9945 and MP9946 Digital Single-phase Controllers.
+ 
+ Device compliant with:
+ 
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index 391d49ecf..fbaba04ad 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -613,10 +613,10 @@ config SENSORS_MP9941
+ 	  be called mp9941.
+ 
+ config SENSORS_MP9945
+-	tristate "MPS MP9945"
++	tristate "MPS MP9945, MP9946"
+ 	help
+ 	  If you say yes here you get hardware monitoring support for MPS
+-	  MP9945.
++	  MP9945 and MP9946.
+ 
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called mp9945.
+diff --git a/drivers/hwmon/pmbus/mp9945.c b/drivers/hwmon/pmbus/mp9945.c
+index affed1187..f1c9907dc 100644
+--- a/drivers/hwmon/pmbus/mp9945.c
++++ b/drivers/hwmon/pmbus/mp9945.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ /*
+- * Hardware monitoring driver for MPS Single-phase Digital VR Controllers(MP9945)
++ * Hardware monitoring driver for MPS Single-phase Digital VR Controllers
++ * (MP9945, MP9946)
+  */
+ 
+ #include <linux/bitfield.h>
+@@ -216,12 +217,14 @@ static int mp9945_probe(struct i2c_client *client)
+ 
+ static const struct i2c_device_id mp9945_id[] = {
+ 	{ .name = "mp9945" },
++	{ .name = "mp9946" },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, mp9945_id);
+ 
+ static const struct of_device_id __maybe_unused mp9945_of_match[] = {
+ 	{.compatible = "mps,mp9945"},
++	{.compatible = "mps,mp9946"},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, mp9945_of_match);
+@@ -238,6 +241,6 @@ static struct i2c_driver mp9945_driver = {
+ module_i2c_driver(mp9945_driver);
+ 
+ MODULE_AUTHOR("Cosmo Chou <chou.cosmo@gmail.com>");
+-MODULE_DESCRIPTION("PMBus driver for MPS MP9945");
++MODULE_DESCRIPTION("PMBus driver for MPS MP9945 and MP9946");
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS("PMBUS");
 -- 
-2.56.1
+2.43.0
 
