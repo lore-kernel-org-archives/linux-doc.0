@@ -1,122 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687564;
-	b=1Ajxo6Kn7c/X/KJg6hfEK917nWUH9LPK0QVNNqitgYxkIZPXXAQOHXpZpLkERi2KEj1M
-	 CpOvavtpJfItup2eMKVTgCsKYbYyrm/tbsndxCPn43ceydiwUxyD2kK/jwCXJ7fO93HFh
-	 1jsB35WdTjHAjQHME1Q8BIRe3glW0R7etvHyPKWK4hHRSYE+u9hEzx7jwTDPUtcEd7amA
-	 RltM7tM85QE5mrcgWafIUdgHhTa/ihAC1f8laDo+Rj2RNrvbEljZD6ZQVtUaPtjr/4L6q
-	 WNJCHjZahMlrHvSixf8EjpJN6InHN0625xW1Xl8RWr3aQBybprYmcJhB5+pcArgvRYg==
+	t=1796689666;
+	b=ok6s6mI0GoxaV4Rq6Vh78SA0sRPJkA66S9qOnl2jQsxMqQyYZ47YxlAPINyNtULsZKEF
+	 uXV1SR6o69oS0RrRTkZJw/LRgtp5V6CvewUBpRTEnaEs3loVulqwYxsWxRj+egVWgQCfv
+	 wgfln1ZQVJd0aAA46sr7qqWuS1pLF3U8ameCAUxWAyDvw603kYLfh0AqKmsenAqpxC5+F
+	 tAm1JZf7GAe8mlWvZr2GQz5dsc7Eesix0g6gdDm5doxNP9v8UW5sIe+87ANcUG+T66sAO
+	 /Sn4t+7yeHHNQYHKuTF2cD0sitIo7PjTpS5asp4A2q6QrpPJ2WDJCzP8G9ruG5LZDVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wjNHjsN9H6QAlyCc3Ert7lUP0W6WlJXMaPDPCi4ypKE=;
-	b=yC4uVc64n8oG/8YdVwgwB4ZSNDliraO4o9Vgwq6K3alc3TqKdG+ufVW4s44qy1wbX+QR
-	 IWg4vLtu1BvAmN1aoRohmBCDDPjT7BAz8z+6IeDhPG8LAIvCfuDTYncL/jl3CyauwyJw+
-	 OXtJW2DIjCONZtCeWM+jaLGcI5iEsVfKlE4IFWFJu/xqT2kt3GD6KlvwxhBcLdaPapP9M
-	 cr4U/nliBUfB81dD8wavr1gXmbFXpHLSFEStEDvO0YguIYdfQvRBPIsxM929rKP9lDrNQ
-	 kZ0+Thf3k9J547Bgw86jbi3geutT69BpR+T6gtfLazeVgIqAU/Ho3Gxig9thOe1BvYg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
+	b=rgTgPfVrkMqOaPtu6Y0bHDxCZq8rVmZInMNx4nIe5pIQt58hVW1xHx+onylD8b4RPlx8
+	 RX7wbh95f2N+IRr3hINCBmCGCzbcmrd2GeTSZtka9njYAi+MEO2k/v8Jgz46cARAZhq5S
+	 tYccMMumD1e1ab2IEY38FCWrt/RObMNPpXm8mJE7lIVSBJbXVEtIPCdK0UG9w6/uHQGVl
+	 C8Aa5/+YFEcOUfl+C3D9r9wZ1roCDNmsNumvkNxLM4fgPoCH9BMWQ7LQ1KO5A4TrioOYv
+	 XtBdK08XUMqGhJNvQb5erWv5hVK5OI0rj05l8yNkRPK/Lvr7z2O/7lD8uEv0HsA4LJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=swROLwjs;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="pEvnl/Ye";
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589A360A2609
-	for <linux-doc@vger.kernel.org>; Mon,  7 Dec 2026 23:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589A360A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A123606A330
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 00:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A123606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=swROLwjs
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e47347279so2863626f8f.1
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 15:52:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEvnl/Ye
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4eddb5e483fso220209fac.2
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 16:27:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687562; x=1797292362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wjNHjsN9H6QAlyCc3Ert7lUP0W6WlJXMaPDPCi4ypKE=;
-        b=swROLwjs64O1mNN5ehOxS/EyTjIkr2u0mO/dOMAs4cyGeeQb7SGvk01jYnPC4/MJ7u
-         fl2fGYmbB79j3M9mjM1f1QjMnjoAYSyAaNkJq2IWCc2dJFVLxMGkeR4xClKoT0v0/Fcb
-         PBE5vmlJVXhFDjkayIE3QYhtmh9nfXWl6Bjt88IxuaYpAavKN1CLzR8VucCiwGgiaMgm
-         f4xA4ByA75zCvtcXNFF5o1oZiYJm/4W83/v0ypfEb+77CL1VhaCi4wY0XaI/yhyk/UjX
-         qebYhO5hD3nMHaU/31y1LNwdE2+JxQ77sJaA+kXLELapEn01HGx7FAtaPKhcw+K8JcW0
-         cDgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687562; x=1797292362;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1796689664; x=1797294464; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wjNHjsN9H6QAlyCc3Ert7lUP0W6WlJXMaPDPCi4ypKE=;
-        b=FKpF7sTtAZo+9Asmcy8h4zrvtUV5wJy16jKryUsZo+p7Qe62rj2Guy0jkzbfVFhtii
-         ipXI4nR3iqmPjPcRHBDEp418Emg75f/YtTkn2Wo7qXFEsNnDx65Uh5aKGvgs3idTPR3x
-         KqMTe1Z5uZv7M2oXfu7j6PNMGKgj7aRPteHwFGxTNtqykXlz48HlWoGu3/u2tqgrxazf
-         cfcW/Ji3upvztfyNgxW27FdIpIBzYXVQrfT5+ilwxtkuao4BR9/HPsz1TdKyzSYywXz4
-         WklJ/2SvMCo7+96Jh/caoNYMP+wKOf/GeMQ0X2PpM5TPtBDzvcnKKy2KeGQVzls9xMG3
-         jzfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEl28tMXTB+YRkvpoKpHKX4ywbzcAmZNPOapNizIpgOUi16PxqnvJKaqMOls+IyzjOCD5AHSHJeelY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy2VxY+tZSTWeBveKsun+Xfl/YlgKgo5R7j6vgY/jUOzxTIDRC
-	auBH5VzJ6npMS8dLASOll2JwksidkKvcRYDKypL1O7UjXjHh1d7dyYQK
-X-Gm-Gg: AZFdTZeEYEiGQLyAi+nvt7Tepr4PEcG1Ztv+PLx9zB/uHP600GyJeTMt7fyodk8YgVF
-	oZG+UbofaULPLD3uaGJzgIGIwVxbqjwvWyAhSAUNVg8OAdj19LZX9dHTaIEJT0/t8ygw0ic8p1T
-	sRdU6hQCqClqsto5GPN+LE6YAJatglPhLrglNjh0xPB1FVgH8FfDtLAaItgGK3Kk/KfmAfMlH+U
-	2/fND3XfjkA2N6HvtRQJKOUYtkYOnSik6sE5Y7K1aq8nANAut9aXuPFPrzasH1LGkGPZcxMIx1x
-	mKv6VHNWwUlYvyjLUWvDsfISaftVNyPj0vEyqW0DRGUYepdxxw7UBT2EKN4saMklS8Ld/5wfUY5
-	FW1Kpm6BgrACQC21eYkYsCru0YaAXnNI/Z8GnT0lEPfO4qpokbBtrIH2bDH7J56ADLs5Vej64iJ
-	sxbKtBkKrD6F7zPd3UCgcgDtmshqbZ7kr9i82Lb+yGDugYQgZXimaVfNF7xs10w4M4pMSC6/sIO
-	0vtn66tzkUC4KK5+Y5gXizb8SfOCrVkz3cE2S4exWEeUow+HeNLOGseE1yrxE42reol8PaCEcka
-	gsiOd5VbrHxRO1RHG0xGiphK
-X-Received: by 2002:a05:6000:4310:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4d1e909af5cmr25941357f8f.33.1796687561552;
-        Mon, 07 Dec 2026 15:52:41 -0800 (PST)
-Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm34475722f8f.9.2026.12.07.15.52.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 15:52:41 -0800 (PST)
-From: koraynilay <koray.fra@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	"Theodore Y . Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Dave Chinner <dgc@kernel.org>,
-	linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	ntfs@lists.linux.dev,
-	linux-nfs@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v6 12/12] docs: add fileattr API documentation
-Date: Tue,  8 Dec 2026 00:52:05 +0100
-Message-ID: <20261207235205.2180813-13-koray.fra@gmail.com>
-X-Mailer: git-send-email 2.56.1.dirty
-In-Reply-To: <20261207235205.2180813-1-koray.fra@gmail.com>
-References: <20261207235205.2180813-1-koray.fra@gmail.com>
+        bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
+        b=pEvnl/YeA2yCQgqAy3xaTsV6L4BNtND07LqeD9Od9wKYD69vPjUeT3HYuLqixYrL1p
+         irthkiCP7Opc1PsRIPt4mnPLjIpmEFAYhQOjHAsYMWu7ineCnDIEqssGuUfoPjtemy2Q
+         Hi9UuZ9BzTmNlLhJvVC5uPMtyDaY2je5/79ZpDmX/CKc65d7y9FEkLgBoTVhp8lXRDRn
+         lXCIHoCbRiQq8Xd2rWjpwaOIx+vN69e8oWPzh4QKlJdt5l3L+7Ax7ViNPtWx1mQKB/9R
+         6as6eknBF06f07MI0GxGi1tmyA92/zATs7Q1JJz5Nt4SyhDffGqdmlDwtwj1eyeuUei4
+         bwPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689664; x=1797294464;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kExFi0OEs06A+BY5B3lB9VhDRGb8UHz5lfLQOYb52go=;
+        b=v50qsIgvBJMu1fvkkIFHT7DAmtlr//eo/z02lgzqwEuzWtn9gsetS3t5j/5GXtAe45
+         yplmUy3nzFqRc3ARUdQifFZ0nSs+n8nRgUxlmsnvJiDyTFtXyPUqCCYoCuTtnNSNlrWJ
+         WSM8UNRYSO0rJ6tliLBHjo0UaPXOHGt7D9oOgRAnGacFW2KLuOKEp1yfslDFUZynAWdP
+         9IhQw1gWgM4drwP6O2xFVA4OUPPPbSjTZi96LvrqjQmCVGkMEiBQjD5s+w367PqhmVVF
+         j+cgX+EkqbPtHs9f/dbtRK0CrGvQGhJUPeqoApf4XSTzm4z0/3xAQPIHdkhtvbe1yDgK
+         L03A==
+X-Forwarded-Encrypted: i=1; AL+hErFKiR+3qUxnzQo84f0JysvYS+7E49p5ftrvceZV6YEA+vKOtnjp+dHn96y5+l2mYQmU1UhOBYbXtrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrz8cRlc0Aq1dlv8vBF4zk8iNAloA2xlJ9stjbLFdgGxvxzAkz
+	0fq5JmoiH99nDEqxMQanT3+2L1EHRQbQ+OFu2XeHItuzeLkPhhvKZeiL+LgaJD7IXoyXTlMy3sp
+	OxJoFD+cIuc5qfE6tvbPkj0aa/lZmQg==
+X-Received: from oapb10.prod.google.com ([2002:a05:6870:390a:b0:49d:ce0f:a25d])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6870:9f0e:b0:4a6:dc31:5301 with SMTP id 586e51a60fabf-4e3d5e2bf0cmr11003940fac.15.1796689663801;
+ Mon, 07 Dec 2026 16:27:43 -0800 (PST)
+Date: Tue,  8 Dec 2026 00:27:00 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -125,540 +75,386 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208002704.2542659-1-samagazaryan@google.com>
+Subject: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Jorge Marques <jorge.marques@analog.com>, 
+	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add documentation for the fileattr API.
+This series adds i3cdev, an I3C device driver that gives userspace
+access to selected I3C targets through character devices, along with
+documentation and a small test utility.
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: koraynilay <koray.fra@gmail.com>
----
-v6 changes:
-- rename first table column from "Flag" to "Attribute" and add "Value
-  field" column;
-- clarify get_only_masks wording (rw and/or ro).
+v6 reworks the binding as discussed on v5. i3cdev is now an ordinary
+struct i3c_driver that binds only to the device classes in its ID
+table, starting with OCP Secure Firmware Recovery targets (DCR 0xBD).
+It no longer attaches to unbound targets, and the bus notifier and
+v5's first two patches are gone.
 
- Documentation/filesystems/fileattr.rst | 465 +++++++++++++++++++++++++
- Documentation/filesystems/index.rst    |   1 +
- Documentation/filesystems/vfs.rst      |  19 +-
- 3 files changed, 477 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/filesystems/fileattr.rst
+Why userspace
+-------------
 
-diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/filesystems/fileattr.rst
-new file mode 100644
-index 000000000000..922441c0a078
---- /dev/null
-+++ b/Documentation/filesystems/fileattr.rst
-@@ -0,0 +1,465 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+============
-+Fileattr API
-+============
-+
-+Overview
-+========
-+
-+The fileattr API provides a modern way to query and modify file attributes and
-+it should be used instead of the older ``FS_IOC_[GS]ETFLAGS``
-+(:manpage:`fs_ioc_getflags(2const)` / :manpage:`fs_ioc_setflags(2const)`) and
-+``FS_IOC_FS[GS]ETXATTR`` (:manpage:`ioctl_xfs_fsgetxattr(2)` /
-+:manpage:`ioctl_xfs_fssetxattr(2)`) ioctls.
-+
-+The "file attributes" that this document refers to are an overlap of the ones
-+reported by :manpage:`statx(2)` in its ``stx_attributes`` field (e.g. immutable
-+or append-only). Not to be confused with "Extended attributes", which are
-+the ones managed by :manpage:`getxattr(2)` and :manpage:`setxattr(2)`.
-+
-+.. note::
-+    For usage by userspace, see :manpage:`file_getattr(2)`,
-+    :manpage:`file_setattr(2)` and :manpage:`file_attr(2type)`.
-+
-+Userspace API Summary
-+=====================
-+
-+struct file_attr is versioned by size:
-+
-+- ``VER0``: The base structure, equivalent to struct fsxattr.
-+- ``VER1``: Adds the ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask`` fields,
-+  see :ref:`Masks <masks>` for more details.
-+
-+.. kernel-doc:: include/uapi/linux/fs.h
-+   :identifiers: file_attr
-+
-+.. _fileattr_flags:
-+
-+Flag Reference
-+==============
-+
-+This is the full list of currently implemented ``FS_XFLAG_*`` and ``FS_*_FL``
-+flags.
-+
-+.. note::
-+   Each ``FLAG`` name in the Attribute column corresponds to a ``FS_XFLAG_FLAG``
-+   and/or ``FS_FLAG_FL`` macro in ``include/uapi/linux/fs.h``.
-+
-+   The ``Flag`` and ``XFlag`` columns show how each flag can be handled,
-+   respectively, through ``FS_IOC_[GS]ETFLAGS`` and
-+   ``FS_IOC_FS[GS]ETXATTR``/``file_[gs]etattr()``:
-+
-+   - ``RW``: Read-write.
-+   - ``RW/M``: Read-write only with :ref:`masks <masks>`.
-+   - ``RO``: Read-only.
-+   - ``-``: Not supported by that API.
-+
-+   Filesystem support may still vary.
-+
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| Attribute             | XFlag     | Flag | Value field         | Description and Constraints                      |
-++=======================+===========+======+=====================+==================================================+
-+| ``IMMUTABLE``         | RW        | RW   | \-                  | Inode cannot be modified. Requires               |
-+|                       |           |      |                     | ``CAP_LINUX_IMMUTABLE``.                         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``APPEND``            | RW        | RW   | \-                  | All writes append only. Requires                 |
-+|                       |           |      |                     | ``CAP_LINUX_IMMUTABLE``.                         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``SYNC``              | RW        | RW   | \-                  | File writes are synchronous.                     |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NOATIME``           | RW        | RW   | \-                  | Do not update inode access time (atime).         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NODUMP``            | RW        | RW   | \-                  | Exclude file from dump/backup utilities.         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``DAX``               | RW        | RW   | \-                  | Direct Access (DAX) I/O (regular files and       |
-+|                       |           |      |                     | directories only); mutually exclusive with       |
-+|                       |           |      |                     | ``FS_XFLAG_VERITY``.                             |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``VERITY``            | RO        | RO   | \-                  | fs-verity enabled, read-only (set via verity     |
-+|                       |           |      |                     | ioctl).                                          |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``CASEFOLD``          | RO        | RW   | \-                  | Case-insensitive lookups.                        |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``COMPR``             | RO        | RW   | \-                  | Compressed file flag.                            |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``ENCRYPT``           | RO        | RO   | \-                  | Encrypted file flag (fscrypt). Read-only.        |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``PROJINHERIT``       | RW        | RW   | \-                  | Inherit project ID on newly created files        |
-+|                       |           |      |                     | (directories only).                              |
-+|                       |           |      |                     | Updates require ``init_user_ns``.                |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``PROJID``            | RW/M [#r]_| \-   | ``fa_projid`` [#r]_ | Project ID value flag (``VER1``).                |
-+|                       |           |      |                     | Updates require ``init_user_ns``.                |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``REALTIME``          | RW        | \-   | \-                  | Realtime volume storage (XFS).                   |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``PREALLOC``          | RO        | \-   | \-                  | File has preallocated extents (XFS).             |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``RTINHERIT``         | RW        | \-   | \-                  | Inherit realtime bit on newly created files      |
-+|                       |           |      |                     | (directories only; XFS).                         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NOSYMLINKS``        | RW        | \-   | \-                  | Disallow creation of symlinks (directories       |
-+|                       |           |      |                     | only; XFS).                                      |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``EXTSIZE``           | RW        | \-   | ``fa_extsize``      | Extent size allocator hint (regular files only;  |
-+|                       |           |      |                     | XFS).                                            |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``EXTSZINHERIT``      | RW        | \-   | ``fa_extsize``      | Inherit extent size allocator hint               |
-+|                       |           |      |                     | (directories only; XFS).                         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NODEFRAG``          | RW        | \-   | \-                  | Disable filesystem defragmentation for file      |
-+|                       |           |      |                     | (XFS).                                           |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``FILESTREAM``        | RW        | \-   | \-                  | Enable filestream allocator (directories only;   |
-+|                       |           |      |                     | XFS).                                            |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``COWEXTSIZE``        | RW        | \-   | ``fa_cowextsize``   | Copy-on-Write extent size allocator hint         |
-+|                       |           |      |                     | (regular files and directories only; XFS).       |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``CASENONPRESERVING`` | RO        | \-   | \-                  | Case not preserved in directory lookups.         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``HASATTR``           | RO        | \-   | \-                  | Inode has extended attributes (XFS).             |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``SECRM``             | \-        | RW   | \-                  | Secure deletion.                                 |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``UNRM``              | \-        | RW   | \-                  | Undelete.                                        |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``DIRTY``             | \-        | RO   | \-                  | Dirty (reserved for compression).                |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``COMPRBLK``          | \-        | RO   | \-                  | One or more compressed clusters.                 |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NOCOMP``            | \-        | RW   | \-                  | Don't compress.                                  |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``BTREE`` /           | \-        | RO   | \-                  | Btree format / hash-indexed directory.           |
-+| ``INDEX``             |           |      |                     |                                                  |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``IMAGIC``            | \-        | RO   | \-                  | AFS directory.                                   |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``JOURNAL_DATA``      | \-        | RW   | \-                  | Journaled file data.                             |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NOTAIL``            | \-        | RW   | \-                  | File tail should not be merged.                  |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``DIRSYNC``           | \-        | RW   | \-                  | Dirsync behaviour (directories only).            |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``TOPDIR``            | \-        | RW   | \-                  | Top of directory hierarchies.                    |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``HUGE_FILE``         | \-        | RO   | \-                  | File size/blocks use huge-file accounting        |
-+|                       |           |      |                     | (ext4).                                          |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``EXTENT``            | \-        | RO   | \-                  | Inode uses extents (ext4).                       |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``EA_INODE``          | \-        | RO   | \-                  | Inode used for large EA (ext4).                  |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``NOCOW``             | \-        | RW   | \-                  | Do not CoW file.                                 |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+| ``INLINE_DATA``       | \-        | RO   | \-                  | File data is stored inline in the inode.         |
-++-----------------------+-----------+------+---------------------+--------------------------------------------------+
-+
-+.. [#r] The project ID can also be changed with ``FS_IOC_FS[GS]ETXATTR`` (or
-+   ``file_[gs]etattr()`` without masks), by passing a modified ``fa_projid``
-+   directly, because ``FS_XFLAG_PROJID`` was added in ``VER1``, while the
-+   ``fa_projid`` field was available before that.
-+
-+.. _masks:
-+
-+Masks
-+=====
-+
-+In ``VER1``, the fileattr API introduced the ``fa_xflags_rw_mask`` and
-+``fa_xflags_ro_mask`` fields, to enable its usage without needing a
-+Read-Modify-Write cycle like ``FS_IOC_SETFLAGS`` and ``FS_IOC_FSSETXATTR``
-+require.
-+
-+To use this feature ``AT_FILEATTR_MASKS`` needs to be set in the ``at_flags``
-+argument of file_getattr() / file_setattr(), otherwise the normal behaviour is kept.
-+
-+.. note::
-+   For filesystems that don't support masks (and for userspace without
-+   ``AT_FILEATTR_MASKS``), conversion between the two formats on set is handled
-+   by the VFS as described :ref:`below <conversion>`.
-+
-+On file_getattr()
-+-----------------
-+
-+- If the filesystem supports mask reporting, file_getattr() populates
-+  ``fa_xflags_rw_mask`` with all xflags it supports modifying on this inode,
-+  and ``fa_xflags_ro_mask`` with all read-only xflags it supports reporting.
-+- If the filesystem does not support masks, file_getattr() sets to ``0``
-+  both ``fa_xflags_rw_mask`` and ``fa_xflags_ro_mask``.
-+
-+.. caution::
-+
-+   Passing the result of file_getattr() directly into file_setattr()
-+   like this (e.g. in backup/sync workloads)::
-+
-+       file_getattr(file1, &fa, ..., AT_FILEATTR_MASKS);
-+       file_setattr(file2, &fa, ..., AT_FILEATTR_MASKS);
-+
-+   is a change of behaviour compared to the unmasked APIs, where unsupported
-+   flags were often silently dropped:
-+
-+   - on filesystems without mask support, file_getattr() returns
-+     ``fa_xflags_rw_mask = 0``, causing file_setattr() to fail with
-+     ``-EINVAL``;
-+   - on filesystems with mask support, file_getattr() returns all supported
-+     writable xflags in ``fa_xflags_rw_mask``, so file_setattr() tries to set
-+     all of them on ``file2`` and fails with ``-EOPNOTSUPP`` if ``file2``
-+     doesn't support all of them, instead of silently dropping them.
-+
-+   With masks, the program can inspect ``file2``'s masks first and decide how
-+   to handle unsupported flags.
-+
-+On file_setattr()
-+-----------------
-+
-+- Userspace populates ``fa_xflags_rw_mask`` with the xflags it wishes to
-+  change. If ``fa_xflags_rw_mask`` is ``0``, the request fails with
-+  ``-EINVAL``.
-+- Any valid flag outside ``fa_xflags_rw_mask`` is ignored and left unmodified.
-+- For boolean attributes:
-+
-+  - Setting the xflag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags``
-+    enables the feature.
-+  - Setting the xflag bit in ``fa_xflags_rw_mask`` and clearing the bit in
-+    ``fa_xflags`` disables the feature.
-+
-+- For value attributes (like ``FS_XFLAG_PROJID`` and ``FS_XFLAG_COWEXTSIZE``):
-+
-+  - Setting the flag bit in both ``fa_xflags_rw_mask`` and ``fa_xflags`` sets
-+    the attribute, taking the value from the corresponding field in the struct.
-+  - Setting the flag bit in ``fa_xflags_rw_mask``, clearing the bit in
-+    ``fa_xflags`` and setting the field value to ``0`` unsets/clears the
-+    attribute. If instead the field value is left non-zero, the request fails
-+    with ``-EINVAL``.
-+
-+- Validation:
-+
-+  - If the filesystem supports masks, requesting modification of any flag not
-+    advertised in the filesystem's writable mask fails with ``-EOPNOTSUPP``.
-+  - If the filesystem does not support masks, requesting modification of any
-+    flag outside ``FSX_FSXATTR_SET_MASK`` fails with ``-EOPNOTSUPP``.
-+
-+Usage Examples
-+--------------
-+
-+See :manpage:`file_setattr(2)` for examples.
-+
-+Behaviour without ``AT_FILEATTR_MASKS``
-+=======================================
-+
-+When not using ``AT_FILEATTR_MASKS``, file_getattr() and file_setattr() behave
-+in the same way as ``FS_IOC_FSGETXATTR`` and ``FS_IOC_FSSETXATTR``
-+respectively.
-+
-+In-Kernel Filesystem Interface
-+==============================
-+
-+Filesystem Operations
-+---------------------
-+
-+Filesystems wanting to implement this API, need to set the ``fileattr_get`` and
-+``fileattr_set`` functions in ``struct inode_operations``:
-+
-+.. code-block:: c
-+
-+    struct inode_operations {
-+        ...
-+        int (*fileattr_get)(struct dentry *dentry, struct file_kattr *fa);
-+        int (*fileattr_set)(const struct mnt_idmap *idmap, struct dentry *dentry,
-+                            struct file_kattr *fa);
-+        ...
-+    };
-+
-+Internal Structure: struct file_kattr
-+-------------------------------------
-+
-+Defined in ``<linux/fileattr.h>``:
-+
-+.. code-block:: c
-+
-+    struct file_kattr {
-+        u32  flags;              /* FS_*_FL legacy flags */
-+        u32  fsx_xflags;         /* FS_XFLAG_* modern flags */
-+        u32  fsx_xflags_rw_mask; /* Supported writable flags (get) / flags to set (set) */
-+        u32  fsx_xflags_ro_mask; /* Supported read-only flags (get) */
-+        u32  fsx_extsize;        /* Extent size hint */
-+        u32  fsx_nextents;       /* Extent count */
-+        u32  fsx_projid;         /* Project ID */
-+        u32  fsx_cowextsize;     /* CoW extent size hint */
-+        bool flags_valid:1;      /* Legacy flags valid */
-+        bool fsx_valid:1;        /* Modern xflags valid */
-+        bool has_masks:1;        /* Struct has valid masks */
-+        bool use_masks:1;        /* In-kernel callers need to set this to use masks (set) */
-+        bool get_only_masks:1;   /* Transitional: fs supports rw/ro masks on get, but wants an unmasked request on set */
-+    };
-+
-+Fields of struct file_kattr have the same semantics as their user-facing
-+counterparts in struct file_attr above.
-+In addition, struct file_kattr has:
-+
-+``flags``
-+    Bit mask of the ``FS_*_FL`` flags, used by ``FS_IOC_GETFLAGS`` and ``FS_IOC_SETFLAGS``.
-+
-+``flags_valid`` / ``fsx_valid``
-+    - get: hints from the caller indicating which attributes it intends
-+      to read, both may be ``true``.
-+    - set: indicates which attributes were filled by the caller (``flags`` vs.
-+      ``fsx_xflags``/``fsx_*``).  Syscalls/ioctls only set one, in-kernel
-+      callers reusing the result of a ``->fileattr_get()`` may pass both.
-+      Masked requests always have ``fsx_valid = true`` and
-+      ``flags_valid = false``.
-+
-+``has_masks``
-+    Indicates whether ``fsx_xflags_rw_mask`` and ``fsx_xflags_ro_mask`` contain
-+    valid masks.
-+
-+``use_masks``
-+    Indicates whether the set request uses mask semantics (the in-kernel
-+    equivalent of ``AT_FILEATTR_MASKS``).
-+
-+``get_only_masks``
-+    Transitional flag indicating that the filesystem supports reporting
-+    ``fsx_xflags_rw_mask`` and/or ``fsx_xflags_ro_mask`` on get, but still
-+    expects unmasked input in ``->fileattr_set()``.  If a filesystem wants to
-+    accept masks on set it **must** make sure all of its writable ``FS_*_FL``
-+    flags have ``FS_XFLAG_*`` counterparts, otherwise ``FS_IOC_SETFLAGS`` will
-+    fail when setting a flag without an xflag counterpart.
-+
-+Filesystem Contract for Masks
-+-----------------------------
-+
-+When a filesystem accepts masks on ``->fileattr_set()``:
-+
-+- ``fsx_xflags_rw_mask`` is validated by the VFS against the ``rw_mask``
-+  returned by ``->fileattr_get()``, and ``fsx_xflags`` is clamped to only
-+  contain bits within ``fsx_xflags_rw_mask``.
-+- For ``AT_FILEATTR_MASKS`` calls, ``fsx_*`` value fields are ``0`` unless
-+  enabled in ``fsx_xflags``; for unmasked calls converted by
-+  fileattr_set_to_masks(), unchanged ``fsx_*`` fields are preserved (except for
-+  ``FS_IOC_SETFLAGS``, where they remain ``0``, but in that case they also
-+  won't be in ``fsx_xflags_rw_mask``).
-+- After validation and (if necessary) conversion, the VFS passes the resulting
-+  struct file_kattr to ``->fileattr_set()`` with ``has_masks = true``,
-+  ``fsx_valid = true``, and ``flags_valid = false``.
-+- The filesystem should validate the request with fileattr_fsx_masks_ok()
-+  and must modify **only** the attributes selected in ``fsx_xflags_rw_mask``.
-+
-+VFS Helpers
-+-----------
-+
-+When implementing ``->fileattr_get()``, filesystems can populate struct
-+file_kattr using either fileattr_fill_xflags() or fileattr_fill_flags()::
-+
-+    void fileattr_fill_xflags(struct file_kattr *fa, u32 xflags);
-+
-+    void fileattr_fill_flags(struct file_kattr *fa, u32 flags);
-+
-+This way filesystems can handle flags internally either as ``FS_*_FL`` flags or
-+``FS_XFLAG_*`` xflags and let VFS translate the common ones (defined in
-+``FS_COMMON_FL`` / ``FSX_COMMON``).
-+
-+New and mask-aware drivers should use fileattr_fill_xflags() and set
-+``fa->has_masks = true`` along with their supported masks, while
-+``FS_*_FL``-only drivers use fileattr_fill_flags().
-+
-+Drivers that only support ``FS_*_FL`` flags can check for unsupported
-+xflags in ``->fileattr_set()`` using fileattr_has_fsx(). Drivers using
-+``FS_XFLAG_*`` can validate supported xflags and values with
-+fileattr_fsx_ok() or against allowed masks with fileattr_fsx_masks_ok()::
-+
-+    bool fileattr_has_fsx(const struct file_kattr *fa);
-+
-+    bool fileattr_fsx_ok(const struct file_kattr *fa, const u32 supported);
-+
-+    bool fileattr_fsx_masks_ok(const struct file_kattr *fa,
-+                               const u32 allowed_rw,
-+                               const u32 allowed_ro);
-+
-+See :ref:`Flag Reference <fileattr_flags>` for the ``FS_*_FL`` to
-+``FS_XFLAG_*`` translation mapping.
-+
-+.. _conversion:
-+
-+VFS Conversion Helpers
-+----------------------
-+
-+With fileattr_set_convert(), the VFS bridges differing caller and driver
-+capabilities automatically using the inode's current attributes retrieved via
-+vfs_fileattr_get():
-+
-+- fileattr_set_to_masks(): Converts non-masked requests (``FS_IOC_SETFLAGS``,
-+  ``FS_IOC_FSSETXATTR``, file_setattr() without ``AT_FILEATTR_MASKS``, or
-+  in-kernel callers with ``use_masks = false``) to a masked request when
-+  targeting a filesystem that accepts masks on set.
-+- fileattr_set_from_masks(): Converts masked requests (file_setattr() with
-+  ``AT_FILEATTR_MASKS``) to unmasked format when targeting a
-+  filesystem that doesn't accept masks on set.
-+- flags_to_xflags() / xflags_to_flags(): Convert between ``FS_XFLAG_*`` xflags
-+  and ``FS_*_FL`` flags.
-+
-+Adding New Flags
-+----------------
-+
-+When adding new xflags or value attributes:
-+
-+- New flags should target the ``VER1+`` syscall API (``FSX_FILEATTR_MASK``)
-+  only, keeping ``FSX_FSXATTR_MASK`` and ``FSX_RDONLY_MASK`` frozen except
-+  when exposing xflag counterparts for existing ``FS_*_FL`` flags.
-+- When adding a ``FS_XFLAG_*`` counterpart to a ``FS_*_FL`` flag, add it to
-+  ``FSX_COMMON`` / ``FS_COMMON_FL`` only if it has the same read-only /
-+  read-write behaviour across both ``FS_IOC_SETFLAGS`` and the xflags APIs
-+  [#excomm]_, add the counterpart to the :ref:`table above <fileattr_flags>`
-+  and move the line up so it's grouped with the other flags with counterparts.
-+- Filesystems that only want to report new read-only flags on get without
-+  converting ``->fileattr_set()`` to masks have to change their
-+  ``->fileattr_get()`` so that it:
-+
-+  - sets ``has_masks = true``,
-+  - sets ``get_only_masks = true``,
-+  - sets the xflag bit(s) they want to report as read-only in
-+    ``fsx_xflags_ro_mask``.
-+
-+.. [#excomm] For example ``FS_XFLAG_CASEFOLD`` and ``FS_XFLAG_COMPR``, which
-+   are writable via ``FS_IOC_SETFLAGS`` but read-only in xflags, must not be
-+   added to ``FSX_COMMON``.
-+
-+Mask-Aware Driver Example
-+-------------------------
-+
-+An example of a filesystem that supports masks can be found in ``fs/ntfs/file.c``.
-+
-+Locking
-+-------
-+
-+- vfs_fileattr_set() takes inode_lock(), so no external locking is required.
-+
-+Permissions
-+-----------
-+
-+- Inode ownership or ``CAP_FOWNER`` in the owning user namespace is required.
-+- Modifying ``FS_XFLAG_IMMUTABLE`` or ``FS_XFLAG_APPEND`` requires
-+  ``CAP_LINUX_IMMUTABLE`` in the initial user namespace.
-+- Modifying ``FS_XFLAG_PROJID`` (when ``fsx_projid`` changes) or
-+  ``FS_XFLAG_PROJINHERIT`` requires the caller to reside in the initial user
-+  namespace.
-+
-+Error Codes
-+===========
-+
-+``-EINVAL``
-+    Invalid structure size, ``AT_FILEATTR_MASKS`` passed with non-mask struct,
-+    ``AT_FILEATTR_MASKS`` passed to file_setattr() with ``fa_xflags_rw_mask = 0``,
-+    non-zero masks passed to file_setattr() without ``AT_FILEATTR_MASKS``,
-+    unknown flags in ``at_flags``, unknown bits in ``fa_xflags`` or
-+    ``fa_xflags_rw_mask``, invalid inode type for the specified xflags,
-+    incompatible attribute combinations (e.g. DAX on fs-verity), invalid
-+    project ID or changing ``FS_XFLAG_PROJID`` / ``FS_XFLAG_PROJINHERIT``
-+    outside the host namespace, specifying xflags added in or after ``VER1``
-+    without ``AT_FILEATTR_MASKS``, or clearing a value attribute with a
-+    non-zero field value.
-+
-+``-EOPNOTSUPP``
-+    The filesystem does not implement ``fileattr`` operations for this inode,
-+    or userspace requested modification of an attribute not writable by the
-+    filesystem.
-diff --git a/Documentation/filesystems/index.rst b/Documentation/filesystems/index.rst
-index a556084c8858..71a1ae852e5b 100644
---- a/Documentation/filesystems/index.rst
-+++ b/Documentation/filesystems/index.rst
-@@ -28,6 +28,7 @@ algorithms work.
-    dnotify
-    fiemap
-    files
-+   fileattr
-    locks
-    mmap_prepare
-    multigrain-ts
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 9ab182dbbd73..01fddb2dacf3 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -621,16 +621,19 @@ otherwise noted.
- 	the end.
- 
- ``fileattr_get``
--	called on ioctl(FS_IOC_GETFLAGS) and ioctl(FS_IOC_FSGETXATTR) to
--	retrieve miscellaneous file flags and attributes.  Also called
--	before the relevant SET operation to check what is being changed
--	(in this case with i_rwsem locked exclusive).  If unset, then
--	fall back to f_op->ioctl().
-+	called on ioctl(FS_IOC_GETFLAGS), ioctl(FS_IOC_FSGETXATTR) and
-+	file_getattr(2) to retrieve miscellaneous file flags and attributes
-+	(see Documentation/filesystems/fileattr.rst).  Also called before the
-+	relevant SET operation to check what is being changed (in this case
-+	with i_rwsem locked exclusive).  If unset, then fall back to
-+	f_op->ioctl().
- 
- ``fileattr_set``
--	called on ioctl(FS_IOC_SETFLAGS) and ioctl(FS_IOC_FSSETXATTR) to
--	change miscellaneous file flags and attributes.  Callers hold
--	i_rwsem exclusive.  If unset, then fall back to f_op->ioctl().
-+	called on ioctl(FS_IOC_SETFLAGS), ioctl(FS_IOC_FSSETXATTR) and
-+	file_setattr(2) to change miscellaneous file flags and attributes (see
-+	Documentation/filesystems/fileattr.rst).  Callers hold i_rwsem
-+	exclusive.  If unset, then fall back to f_op->ioctl().
-+
- ``get_offset_ctx``
- 	called to get the offset context for a directory inode. A
-         filesystem must define this operation to use
+OCP Secure Firmware Recovery [1] defines how a management controller,
+typically a BMC, recovers a device whose firmware is missing or
+corrupted. The device's ROM exposes a register interface over I3C,
+which must use DCR 0xBD, and a recovery agent drives it: it reads
+PROT_CAP, DEVICE_ID and DEVICE_STATUS, resets the device into recovery
+or flashless boot, pushes images through the indirect memory window or
+the FIFO, and activates them in one or more stages. Which of these an
+agent uses, when it triggers recovery and which image goes with each
+stage all vary by platform, and the BMC's userspace already makes those
+decisions. An in-kernel driver would need a new sysfs ABI that grows
+with the spec; v1.1 alone added multi-stage activation, flashless boot
+and the FIFO interface.
+
+Andy suggested building such a driver step by step. The same command
+set also runs over SMBus and USB, where recovery agents already use
+i2c-dev and usbfs, so an agent implements the protocol once for every
+transport. The images, and the vendor commands that go with them,
+differ per device, so a kernel driver would mostly relay opaque data.
+
+Other subsystems already split the work this way:
+
+- MCTP over I3C: mctp-i3c binds by DCR (0xCC) and provides the
+  transport as a network device. PLDM, SPDM and PLDM firmware update
+  run in userspace over AF_MCTP sockets.
+- NVMe: the nvme driver owns the controller and the I/O path. nvme-cli
+  downloads and commits firmware, and sends vendor commands, through
+  the admin passthrough ioctl.
+- fwupd updates many kinds of devices from userspace over generic
+  kernel interfaces such as hidraw, usbfs and drm_dp_aux_dev. The
+  kernel only provides the transport.
+
+In each case the kernel owns discovery and transport, and the
+device-specific protocol and policy live in userspace. i3cdev does the
+same for I3C: the kernel provides transfers to explicitly bound
+targets, and the recovery agent implements the protocol.
+
+OCP recovery is not the only user. Meagan Lloyd described accelerator
+cards that plug into different server SKUs, where the I3C hubs and
+devices on the bus differ per SKU, so the hub setup has to be
+discovered and programmed from userspace at runtime instead of being
+fixed in devicetree [2]. Supporting that would mean adding the
+relevant IDs to i3cdev's table, with their own justification.
+
+How it differs from i2c-dev
+---------------------------
+
+I3C targets identify themselves. During dynamic address assignment
+(DAA), each target reports a 48-bit Provisioned ID (PID), a Bus
+Characteristics Register (BCR) and a Device Characteristics Register
+(DCR), and the I3C core matches drivers on the DCR or the PID. i3cdev
+uses that model instead of exposing the bus:
+
+- It binds only to targets that match its ID table, so a node exists
+  only for device classes someone added on purpose.
+- Userspace never picks an address and cannot reach other targets, the
+  controller, CCCs or DAA.
+- Targets bound to other drivers are never touched. Drivers for other
+  device classes don't compete with i3cdev, so load order doesn't
+  matter (Frank asked about built-in vs module ordering on v4).
+- The module loads automatically through MODULE_DEVICE_TABLE when a
+  matching target appears.
+
+Andy asked for this to be a debug-only feature. Its main users are
+production recovery agents, which can't rely on debugfs, so v6
+instead limits what i3cdev can reach: only device classes in its ID
+table, and never the controller, CCCs or DAA. I haven't made
+CONFIG_I3CDEV depend on EXPERT, but I can if the maintainers prefer.
+
+Interface
+---------
+
+Each bound target gets /dev/bus/i3c/<bus>-<pid>, documented in
+Documentation/userspace-api/i3c/i3cdev.rst:
+
+- read() and write(): one private SDR transfer each.
+- I3C_IOC_XFER(N): N SDR or HDR transfers in one sequence, with
+  actual_len reported for reads. OCP recovery reads registers with a
+  write and a read separated by a repeated START.
+- I3C_IOC_GET_CAPS: Alexandre asked on v5 for a way to discover what
+  the interface supports. It fills in a size-prefixed, extensible
+  structure with i3cdev's features, the transfer modes usable with the
+  target, the limits of one I3C_IOC_XFER call (64 transfers, 64 KiB)
+  and the longest SDR write and read the target and its controller
+  allow: the target's MWL and MRL, which OCP recovery targets are
+  required to report, capped by the controller's buffers. Reporting
+  the limits lets them be raised later without an ABI change.
+
+The ioctls use magic 0x07 with numbers 0x40 and 0x41, registered in
+ioctl-number.rst. They differ on purpose from the out-of-tree
+I3C_IOC_PRIV_XFER, so binaries built for out-of-tree versions of this
+driver get -ENOTTY instead of having their transfers misread. Both
+are matched by number, so I3C_IOC_XFER(N) can carry N in its size
+field and struct i3c_ioc_caps can grow.
+
+Not in this series
+------------------
+
+- new_id: it can be added later if needed, as Alexandre agreed.
+- IBI delivery to userspace: not in this series. IBIs are per-target,
+  so they could be added later, but that needs a design discussion,
+  real use cases and the maintainers' view on handing IBIs to
+  userspace. Bus-wide events such as hot-join stay in the kernel.
+- CCCs: not exposed. The core owns bus management such as DAA and
+  SETMWL. Direct CCCs to a bound target could be discussed given a
+  concrete need.
+- HDR through read() and write(): Frank asked for it on v4, and I
+  suggested an I3C_IOC_SET_MODE ioctl. It is not added: read() and
+  write() stay SDR, and HDR transfers go through I3C_IOC_XFER's mode
+  field. It could be added later behind a GET_CAPS feature bit.
+- Tainting the kernel on use, which Armin Wolf suggested on Meagan's
+  series: not done. i3cdev binds only to device classes in its ID
+  table and is meant for production protocols such as OCP recovery,
+  not as a debug back door.
+- Exclusive open: not added. Programs that share a target can
+  coordinate with flock(2), as the documentation describes.
+
+Testing
+-------
+
+Runtime-tested in QEMU 11.1 on ast2600-evb, whose I3C controllers use
+the DesignWare driver, against QEMU's mock-i3c-target, with lockdep,
+KASAN, UBSAN and kmemleak enabled and i3cdev both built in and as a
+module. Covered: binding to a DCR 0xBD target and not to a DCR 0x00
+one, I3C_IOC_GET_CAPS, write-then-read with a repeated START, short
+reads reporting actual_len, the per-call limits, the read and write
+length limits, the documented error codes, removing the target with
+its node open, module load and unload, and four processes issuing
+transfers while the target was unbound and rebound. There were no
+lockdep, KASAN, UBSAN or kmemleak reports.
+
+Patch 1 was also tested on hardware: an AST2750 BMC (MIPI I3C HCI,
+DMA mode) running a 6.18-based vendor kernel with the patch
+backported, exchanging MCTP traffic with an I3C endpoint through
+mctp-i3c. The endpoint reports DCR 0x00, so it was bound with a local
+I3C_DEVICE() entry. All 4541 MCTP control and PLDM request/response
+exchanges completed. Each read was issued for the endpoint's MRL of
+255 bytes and ended early, at 11 to 126 bytes. rx_length_errors and
+rx_crc_errors stayed at zero, and the interface's rx_bytes equalled
+the sum of the read lengths, less the PEC byte, exactly.
+
+On an AST2600 BMC (DesignWare controller, 6.18-based vendor kernel),
+the DesignWare change was exercised through a downstream MCTP-over-I3C
+driver converted to actual_len, over six cold boots each with and
+without the patch. With the patch, about 550,000 reads were issued for
+256 bytes and all but one ended early, and steady-state MCTP traffic
+had no errors with either kernel.
+
+i3cdev itself has so far been tested only in QEMU. Testing against an
+OCP recovery target on hardware is in progress.
+
+Build-tested on arm64 (W=1, each patch) and 32-bit ARM (W=1), plus
+sparse, kernel-doc, UAPI header tests, htmldocs and tools/i3c.
+
+Tool use
+--------
+
+I used AI coding assistants (Claude and Gemini models) for parts of
+v6: the struct i3c_driver conversion, the GET_CAPS and transfer-limit
+code, the documentation, drafts of the commit messages and this cover
+letter, the QEMU test setup, reviewing the series, and running the
+checks listed above. I reviewed, edited and tested all of it, and I'm
+responsible for it. Issues sashiko-bot found in v4 and v5 are credited
+in the changelog below.
+
+Note to Vitor: the original i3ctransfer commit in i3c-tools has no
+Signed-off-by. If you're OK with it, could you reply with your
+Signed-off-by or Acked-by for patch 4?
+
+Changes in v6:
+- Rebased onto i3c/next (7e0cef0dcbe0: v7.4-rc1 plus 17 commits,
+  including Shubham Patil's transfer-limit helpers).
+- Dropped v5 patches 1/5 and 2/5 (exporting i3c_masterdev_type and
+  adding i3c_for_each_dev()), which i3cdev no longer needs.
+- Patch 1/4 "i3c: use actual_len for read transfers" (was 3/5):
+  - In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
+    and clamp it to len afterwards (Adrian Hunter asked for the clamp).
+  - Document actual_len as valid only if the transfer succeeded, and
+    have renesas set it only for reads that completed without an
+    error, since that driver returns 0 when a transfer fails.
+  - Count mctp-i3c rx_bytes from actual_len (sashiko-bot).
+  - Add a Fixes tag (Frank Li).
+  - Keep the mctp-i3c change in this patch, since it depends on the
+    controller changes (Adrian Hunter), and explain in the commit
+    message why i3cdev needs this patch (Jonathan Cameron asked the
+    same of Meagan's version).
+- Patch 2/4 "i3c: add i3cdev module to expose i3c dev in /dev" (was
+  4/5):
+  - Convert the bus notifier into a struct i3c_driver that binds only
+    to targets in its ID table, starting with the OCP recovery DCR
+    (0xBD), and autoloads through MODULE_DEVICE_TABLE. Nodes no longer
+    appear for every unbound target or on unbind, and the global device
+    list and attach lock are gone (Alexandre Belloni, Andy Shevchenko,
+    Frank Li, Greg Kroah-Hartman). The per-target state now lives in
+    drvdata, since i3cdev is the bound driver.
+  - Rename the SDR direction field from rnw to direction (Greg
+    Kroah-Hartman).
+  - Add I3C_IOC_GET_CAPS (Alexandre Belloni).
+  - Change the I3C_IOC_XFER number from 30, which collided with the
+    out-of-tree I3C_IOC_PRIV_XFER, to 0x40. Use 0x41 for
+    I3C_IOC_GET_CAPS, and register both in ioctl-number.rst.
+  - Limit one I3C_IOC_XFER call to 64 transfers and 64 KiB of data, as
+    Meagan Lloyd's series did. Reject SDR writes, and SDR reads in
+    I3C_IOC_XFER, that are longer than the target and its controller
+    allow, using Shubham Patil's i3c_device_get_max_write_xfer_bytes()
+    and i3c_device_get_max_read_xfer_bytes(). Meagan's series rejected
+    writes over the MWL. read() caps its request at the read limit,
+    since it may return fewer bytes anyway, and write() rejects more
+    than 65535 bytes instead of truncating. GET_CAPS reports the same
+    limits.
+  - Share enum i3c_xfer_mode between the kernel and the UAPI header,
+    replacing the I3C_XFER_MODE_* macros (Frank Li), and keep it in
+    the I3C driver API documentation.
+  - Validate the transfer mode before using it, don't touch user memory
+    while holding xfer_lock, rely on the core's new actual_len clamp
+    (patch 1) so copy_to_user() can't read past the buffer, and don't
+    mix goto with __free() cleanup (sashiko-bot).
+  - Declare __free() variables where they are allocated (Frank Li),
+    use unsigned loop indices, and include only the headers the driver
+    uses.
+  - Zero-length read() and write() return 0 without a transfer, and
+    the node is opened with stream_open(), so pread() and pwrite()
+    fail with ESPIPE.
+  - Name the class device after the target and create
+    /dev/bus/i3c/<bus>-<pid> from a devnode callback, instead of
+    putting '!' in the device name.
+  - Drop internals.h and use only the public device API. GET_CAPS
+    takes the transfer modes from i3c_device_get_supported_xfer_mode(),
+    so they follow the bus-mode restrictions added in 7.4.
+  - Rewrite the commit message and the Kconfig help text.
+- New patch 3/4 "docs: userspace-api: i3c: document the i3cdev
+  interface". v3 had one, and so did Meagan's series.
+- Patch 4/4 "tools: i3c: add i3ctransfer utility" (was 5/5):
+  - Follow the UAPI changes (rnw to direction, I3C_XFER_MODE_* to
+    enum i3c_xfer_mode) and add -C/--caps for I3C_IOC_GET_CAPS.
+  - Parse the mode per message, reject write blocks longer than 256
+    bytes instead of truncating them, and bound print_rx_data() by the
+    buffer length (sashiko-bot).
+  - Reject empty arguments and consecutive commas, use override CFLAGS
+    in tools/i3c/Makefile, add tools/i3c/.gitignore, and drop unused
+    headers.
+
+Changes in v5:
+- Updated Patch 2/5 ("i3c: master: add i3c_for_each_dev helper"):
+  - Dropped mutex_lock(&i3c_core_lock) around bus_for_each_dev() to
+    avoid lock inversion and deadlock with external callbacks
+    (sashiko-bot).
+- Added Patch 3/5 ("i3c: use actual_len for read transfers"):
+  - Clarified @actual_len kerneldoc in <linux/i3c/device.h>
+    (Adrian Hunter).
+  - Incorporated Meagan Lloyd's controller updates (adi, dw, cdns,
+    mipi-i3c-hci, renesas) so all I3C controller drivers populate
+    xfer->actual_len on reads without mutating xfer->len
+    (Adrian Hunter, Meagan Lloyd).
+  - Updated mctp-i3c to read xfer.actual_len instead of xfer.len
+    (Adrian Hunter).
+- Updated Patch 4/5 ("i3c: add i3cdev module to expose i3c dev in
+  /dev"):
+  - Unified the UAPI around struct i3c_ioc_xfer and I3C_IOC_XFER(N) in
+    <uapi/linux/i3c/i3cdev.h>, supporting both SDR and HDR modes via a
+    mode field and union { __u8 rnw; __u8 cmd; } (Frank Li).
+  - Added __u16 actual_len to struct i3c_ioc_xfer and updated
+    i3cdev_do_xfer() to copy actual_len bytes to userspace and write
+    actual_len back to userspace via put_user() on read transfers
+    (Adrian Hunter, Frank Li).
+  - Tracked active i3cdev instances in a private list (i3cdev_list)
+    instead of using i3cdev_set_drvdata()/i3cdev_get_drvdata() so i3cdev
+    never clobbers client drivers' dev->driver_data (Meagan Lloyd).
+  - Validated direction field and verified that reserved padding
+    pad[2] is zeroed (Greg KH).
+  - Clamped read()/write() byte count to type_max(xfers.len) (u16) to
+    prevent silent integer truncation and unbounded kernel allocations
+    (sashiko-bot).
+  - Used ida_alloc_max() capped to MINORMASK to prevent minor number
+    overflow (sashiko-bot).
+  - Added i3cdev_attach_lock mutex and idempotency check in
+    i3cdev_attach()/i3cdev_detach() to serialize concurrent
+    attach/detach calls (sashiko-bot).
+  - Updated bus notifier to handle BUS_NOTIFY_DRIVER_NOT_BOUND and
+    return NOTIFY_OK instead of raw errno values (sashiko-bot).
+- Added Patch 5/5 ("tools: i3c: add i3ctransfer utility"):
+  - Added tools/i3c/i3ctransfer.c (adapted from Vitor Soares's
+    i3c-tools) updated for struct i3c_ioc_xfer, supporting SDR and HDR
+    (-m, -c) modes and reporting actual_len bytes on reads
+    (Wolfram Sang).
+
+Changes in v4:
+- Dropped dev_open count tracking and used cdev_device_add/del with
+  mutex locking to prevent use-after-free on detach
+  (Greg KH, Wolfram Sang).
+- Fixed 32/64-bit UAPI alignment and added compat_ptr_ioctl.
+- Switched to dynamic minor allocation via IDA.
+
+[1] https://www.opencompute.org/documents/ocp-recovery-document-1p1-final-pdf
+[2] https://lore.kernel.org/linux-i3c/20260924-86692413bdae0e78a12c1425@linux.microsoft.com/
+
+v5: https://lore.kernel.org/linux-i3c/20260921230603.2518652-1-samagazaryan@google.com/
+v4: https://lore.kernel.org/linux-i3c/20260906202747.4041389-2-samagazaryan@google.com/
+v3: https://lore.kernel.org/all/cover.1582069402.git.vitor.soares@synopsys.com/
+RFC v2: https://lore.kernel.org/all/cover.1580299067.git.vitor.soares@synopsys.com/
+
+Sam Agazaryan (3):
+  i3c: use actual_len for read transfers
+  docs: userspace-api: i3c: document the i3cdev interface
+  tools: i3c: add i3ctransfer utility
+
+Vitor Soares (1):
+  i3c: add i3cdev module to expose i3c dev in /dev
+
+ .../driver-api/i3c/device-driver-api.rst      |   3 +
+ Documentation/userspace-api/i3c/i3cdev.rst    | 257 ++++++++
+ Documentation/userspace-api/i3c/index.rst     |  10 +
+ Documentation/userspace-api/index.rst         |   1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |   1 +
+ MAINTAINERS                                   |   3 +
+ drivers/i3c/Kconfig                           |  16 +
+ drivers/i3c/Makefile                          |   1 +
+ drivers/i3c/i3cdev.c                          | 550 ++++++++++++++++++
+ drivers/i3c/master.c                          |  16 +-
+ drivers/i3c/master/adi-i3c-master.c           |   5 +-
+ drivers/i3c/master/dw-i3c-master.c            |   2 +-
+ drivers/i3c/master/i3c-master-cdns.c          |   5 +-
+ drivers/i3c/master/mipi-i3c-hci/core.c        |   2 +-
+ drivers/i3c/master/renesas-i3c.c              |   3 +
+ drivers/net/mctp/mctp-i3c.c                   |  12 +-
+ include/linux/i3c/device.h                    |  21 +-
+ include/uapi/linux/i3c/i3cdev.h               | 112 ++++
+ tools/Makefile                                |  13 +-
+ tools/i3c/.gitignore                          |   3 +
+ tools/i3c/Build                               |   1 +
+ tools/i3c/Makefile                            |  58 ++
+ tools/i3c/i3ctransfer.c                       | 385 ++++++++++++
+ 23 files changed, 1446 insertions(+), 34 deletions(-)
+ create mode 100644 Documentation/userspace-api/i3c/i3cdev.rst
+ create mode 100644 Documentation/userspace-api/i3c/index.rst
+ create mode 100644 drivers/i3c/i3cdev.c
+ create mode 100644 include/uapi/linux/i3c/i3cdev.h
+ create mode 100644 tools/i3c/.gitignore
+ create mode 100644 tools/i3c/Build
+ create mode 100644 tools/i3c/Makefile
+ create mode 100644 tools/i3c/i3ctransfer.c
+
+
+base-commit: 7e0cef0dcbe0c561f09e8bbb950617ac36fb7dcb
 -- 
-2.56.1.dirty
+2.56.1.987.g2ec0ab4260-goog
 
