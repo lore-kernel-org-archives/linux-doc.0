@@ -1,86 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755467;
-	b=kwOW3Un8hcvMCSGpVQStX6qwXoDlpUgPb6A2qKdkVhD5QaMNFLTllJWQX++f1WpKqiv8
-	 Ke8+t2CciiGfD1cUxI4tPWvbYzFPA83fF4JZvs0W+JlbVKRMD2zoRqn/LO4IL0ivzIuEq
-	 Fzw1sR6wTbM2EG9ZnIFceCdRCpOLHrMKgRT3ZA+bJiAW9RqR6upWDwlyrJ9xmCO3m62cq
-	 2g6H0KnuzGHcRF+YLnBLIqAg/dvAHAOoJQMv8vEgaAmfAU9xw0Aw4DcuqaYTo92M0VH/Z
-	 8a8ynN5TBmiMGTIDxW+fYffUS9U7JVgvrmxNoelL3+WY36hjkwoG3XRKYKwG1ed/L1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755467;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cVGbkOUeqv1vdal9hFcoZjkYaUKQcf5xuFd9V2jEPfQ=;
-	b=Rxvks5kXtu0U9+V/FNDa0bri+hW09anlk9DjwahoFDLmvkFKouSOgikFAdRQIOMB++uc
-	 iqNI6MXD2doFBpb//U7k8xlAeU0VxOmir0p/vjlePZeyH2anGPA8DlBnHhOho/g3FUzRi
-	 2LdH2hFgHiji+fBz9zbg4oVULvc09llaoV56b4R10cvnfyBKzGake5Dm2NpWv9koDnA6C
-	 pcytJ/vcqaKhxMl5vr6pvRhzPxl/+/gXDufEjGFtcsJGKCslsAq3l1h7EoA2ON9nDKc2J
-	 tF8c38SahzsaP5OA0kOknFekNYPhyP5no2seh/XnIbXDflxJlD5OejKCgrmaMTHo8Mg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FjoUJ5Rt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755463;
+	b=cd4pgOGu+L226cyvW6xAVPPPhqx7guTk/B/otQaGzHSWlzLzact91UdX0FrA+8s1atmk
+	 /8dQvRTYVjraHlfYnOOrgA2Z/VNBdlxxKc9j63bSRFHHUSUxNiszFLgb4iCrQn+NL4DXj
+	 EG/Q31S0A8HJXs92ru7eAqbVXjJ4GeCDwhOEyLjbhm/4g5FtrS7psxKkZCwWqa2ylXcFw
+	 s66HphalmuRuiO8nTI51yTMOrM4M25jSLx+t02PujlZjnksZqaY5zQ7s3pDUD4xcPMU5g
+	 +SheFzRh5B7gkNuhQAzz8xGVdJ1YbEziTD+npTOA3bUehJw0Zs/8jcOmB2zpi6LbdAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755463;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=enWnt1DiPcyrdtxjHMcqNTBo1eTFiN66R10pQYQ38zQ=;
+	b=NJPTv230mqFZV8NpfVA5kxEWa/9MF0zeKMXqaby6qZwFUp4jO5TFZza10Tlt+jneTkcc
+	 6FFm/MruXH2GzBJNu6eBeN74KTlCh2aQLF+k89jFEY5CRQlNI/x/suOqIp6D0c7U/c6yT
+	 7c3OfxHW/u7jXzS5riEeUvDP8NTbNNFikuHgUGz+25xn+U24c5aAAB0Tg67g00dbPKV/C
+	 cGvsdHqUIPmWMN9tzsb1CLmNxdktMLL75tmp2f3kEsieLQfTwZSaafK0r/TJTbKwWHvK1
+	 pUF+RX8Noz0SAJP1hNQcqdA46pVbFWj74ZtFFKZYfqcNqboEQvRwgyllV0aE4z7oL/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Sc1xd3mX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.26
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010026.outbound.protection.outlook.com [52.101.193.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0269606A32F;
-	Tue,  8 Dec 2026 18:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89945606A31D;
+	Tue,  8 Dec 2026 18:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89945606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FjoUJ5Rt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5951F00936;
-	Tue,  8 Dec 2026 18:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796755466;
-	bh=cVGbkOUeqv1vdal9hFcoZjkYaUKQcf5xuFd9V2jEPfQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FjoUJ5RtoP39EGKfO2KpB3D/rzPzYZmBVuVg4CubaXS63p4Az5H0bi9yrtfD9F6ql
-	 IKJ0f18iHPoOkp3SwniC7qyw5ep4l1qCqRKnBM8i+FpIVr9YA+oS6gFyJTVzbDGXEW
-	 IIiuqmJD+47Rv2AiPfyVnZGImd8f3ap47CogcvBY=
-Date: Tue, 8 Dec 2026 10:44:24 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador
- <osalvador@kernel.org>, Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou
- <jinmengzhou22@gmail.com>, Mina Almasry <almasrymina@google.com>, Davidlohr
- Bueso <dave@stgolabs.net>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
- <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Vivek
- Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, Hugh
- Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, Andy
- Whitcroft <apw@canonical.com>, Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>, Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, Yang
- Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, Rik van
- Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Peter Xu
- <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau
- <kas@kernel.org>, Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, Hongbo Li
- <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, Zi Yan
- <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim
- <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, Matthew
- Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
- linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Johannes
- Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan
- <jiaqiyan@google.com>, Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- linuxppc-dev@lists.ozlabs.org, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>
-Subject: Re: [PATCH v3 00/33] mm/hugetlb: various fixes (2)
-Message-Id: <20261208104424.b4e51f61fe6b628c73a9b7a2@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Sc1xd3mX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DcmkXJwC3DXgoA/bz/4ckQZPX9cqnjWqafqOcga/N/DE7ELMR1FAscZ8ieQtK9nlQS/NGFro2+v0NPsmd3W07op0/urDw/4PgFTt6eLm7DuGGnn0jsIi+1kU7enDD2nG3FNPGCyC01OUViW64OSeYdRn4dVq6WDS4wUS47BLadzUtIGWXQzV3e9b08wlWP3s1JHsUoH0FGQvXyC8VKUn66OftoXC75+UNxGwnmEI59AUuCLnUUVE07K5AcDLFa4ao/HQKeytEnO49fsaajft6dxVi7KYZARpP6N34/PLPmyxEWpWpsVq3Gab2jLUGyWijTO4Q5vvibQ7PUc7dTY2wg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=enWnt1DiPcyrdtxjHMcqNTBo1eTFiN66R10pQYQ38zQ=;
+ b=E1IFQrRKogrK+JiBkvtfAhV3E2e2FsABo9z4He3pF7B1NuyKBBT5pNNyaDEyeCk4Lp2n2cGppaq7vsXGbKESEMpeXwShOYy8sbHI3c/PWpzNsmFKRv7f5ktHdCfU00kKYAti9Hfch9wkQsxAx7Btmk9K1OSMIROzH4N5Uw/GAIWLw0ESYhb2QabCswMAYF5b9zsgJNHrRZ5flUwHGI6aKidqE2woah8zuwbVQAfq03ZlSwNdN1N0uBftTQ/HdOoH4+EbtoZDAojJWASN30yNaSQndU5el/WvtwIko+VL9LWsGInS+NP5pjHDZ30eXoYud5w6jHFPrYjWAJtXG5WgHA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=enWnt1DiPcyrdtxjHMcqNTBo1eTFiN66R10pQYQ38zQ=;
+ b=Sc1xd3mXBVWBAaay+J62ly0H7ySyb7h+stP6HW5gJOuerTiGAvg+ydIO8njbwS2pA+OOOYqHCAbT5xXoLOb6oObICwh0mZui7KxhDvTvTjve4maVjlL0QxyvSujF7DjFYe5YkCVFdRb1Xw+hOaYm/c92KcnARlZYp3hcCjPigZCzpjqV7dJJopPH/7ey5EU6o3krMYy5aF0nq0C/jnknE2VVxJz5rnU7qWFFh8fOtRlSGFaFc8kax/0tJV/DbYyiNpUswIanbbC3VerBTMCMQgD1WoRpdhca2nHSEIkvK6VmWja4JJ18B1gNjyLQ0HsCoSfj8E9LB2p8fvIwWFPlTQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DM4PR12MB6109.namprd12.prod.outlook.com
+ (2603:10b6:8:ae::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 18:44:16 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 18:44:15 +0000
+Date: Tue, 8 Dec 2026 14:44:14 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+Message-ID: <20261208184414.GF139675@nvidia.com>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
+ <20261201130704.GE114472@nvidia.com>
+ <20261208155029.GA945960@nvidia.com>
+ <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com>
+ <20261208173750.GE139675@nvidia.com>
+ <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
+X-ClientProxiedBy: YT3PR01CA0070.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:84::18) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,226 +116,88 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DM4PR12MB6109:EE_
+X-MS-Office365-Filtering-Correlation-Id: ac12b831-8189-4898-ffeb-08df555b4287
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|366016|1800799024|23010399003|376014|261022105027099003|10067099003|56012099006|261021135927099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|22082099003|18002099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	yLZMbgdtqtFKLK6XuN8HtiTfvV4PMSHHlLs2CMSPzKp0V0NdzO7GTggDTmzb9efzerNIGi7M+5ebzFr6z+hHqOIl8V8YxE33Rq7Q8afvT3DEMxzyKv8hlNSJhWsOzU1ElvOcJpsPCpgy0KXv0gUcbmx+spWBB25YjvQVbiF97D8Sadzi6zMUcHrptmuvwvMfruZx0+l8h5p+Tf0TZ4XvSzKZd3W94gsDV0bqFFoy5kR71Hu1Yk7168ItF4aF3aNB+LwpI4aN3qUAJliyIZk8nvXDYpDWkqzXhAhW4b3DzXiMXKDgTSgk+b0HnSDuLRpSw2vcrYLy25liTuJI6+8td/yDisQXIciEnDnk3nA3W/m7FKI6usmcprKQJiOSWOuPcpBR9uBasHTw80T51M30GMBX6MrnlHWRi6MZbSpbhijHRB/om60SbhtOISGp/4qZgQ8Wtt3OgxrZp7M81a3tpeI61l+xDfgoU38NRg/ZkxXvUgqa4Jki2eukpjLAgjJGJOnVIi5Dxguck1t7MmHf0vw2IroYHAr2fxO35VOb1h4DE9qnTiPng990BloG22UCVkjcRouEq4YdMsMOuDHIdRs7XzTR+pHzPynj9+myfoHDLrVZECZMZ34pLFw+9w4PScr4wdw05/gPlXaf5nr9864bIqvhpXPZ3vI8ocIZttk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(1800799024)(23010399003)(376014)(261022105027099003)(10067099003)(56012099006)(261021135927099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(22082099003)(18002099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?8hN3Bw8FgOSOcOGOohUq0oH5+Pma5N1+1nPKqymDBqlSIS0gPvcOka7Waghx?=
+ =?us-ascii?Q?U7r7dxPw8I6zHatvoaYFlWPR38leMfg0jD/t9QfafWh+QHQpv1K3iVi+P/GX?=
+ =?us-ascii?Q?Tex5oiWbJnKPwNzxaK5V8cam6UhoOSLEUgmffCyQMSQEgdl2I6meA1LJ5DXU?=
+ =?us-ascii?Q?WgBCkfeNtnedqoodcRTlufYs1iAa6lu1BfZAdaH7u6uMprVMF5uh7GaE7Mn2?=
+ =?us-ascii?Q?fSykCUg1D6+yTD3Il0+CgkSglEfB0DOcuzsE0zcy4vGXgPX/onuIsuC0y10m?=
+ =?us-ascii?Q?ZeSUXq0dtDpbveXG5mLeZqE2VEfI+O+DAlfeV+rqUUBSzefJde0ltqjKgCgx?=
+ =?us-ascii?Q?IbgkCEbSC3+JUZyaNa8bEAbvUtHNZ3u3bDj/a4JT0lPGiCCT/Af6I/hqM0FI?=
+ =?us-ascii?Q?gkq+R733g49igfzDqxs54Fd6y+E4D01i90Fb+HTYlMdYnsbzwFoqpTKCLxVZ?=
+ =?us-ascii?Q?JAq2QNypUE0D58hWED7le7v+R4Qq3vRRGfLjpSYTeNti7YiBvG4RoHvslO0Q?=
+ =?us-ascii?Q?Md/IkAy3vgsagae+AsKvjhcqGAGJ51uKrhlHrM2jEYvH2zw+iLt9Xl1CPWFv?=
+ =?us-ascii?Q?eKii57Pe1eOHcmc0y+SKJIKkTrmhz23+7b6ceWTJwAyYddE+bkTslQZv0QV7?=
+ =?us-ascii?Q?JsBE5tUOrGrK0SBHxYEbKn1ZfnqJSo/6mQCiOhi5wuiS5eRMwElUH76ImbAL?=
+ =?us-ascii?Q?Re8uW3Tmhm/74ylJKoGsK1CByND1DDrrKQxA4yWDLamA1kiX4TwGIeM7Z/+T?=
+ =?us-ascii?Q?+yQi5EnctC9GN4ZLJbb1MAK4faqqKhNbqwVLRmLfudUc2j7XBR8xqbr4NocD?=
+ =?us-ascii?Q?0DbaDaWnlgsRDp5MA2Pwbq/DBJS8lGOzx5q1+kUt+3sz7YrPrRrC0xCOzFs3?=
+ =?us-ascii?Q?uuhYAaeynvxd7McXl1fIjmMQ8PTsTKexljRM+BX2UAxv1iIMGw/KQDRRHHhQ?=
+ =?us-ascii?Q?X7zu5vZs9cmJSQ2pkYOBgJTYmmI3sPClILE4EILJ1S2H0YtXNJVZyGpLWV91?=
+ =?us-ascii?Q?MYxAYCPoOs++H7P5FUbiUtJAhscYeo2cEZCyty+hag3zHDnC3KCzZz7KVJ2v?=
+ =?us-ascii?Q?NnZpKVJbBOLqLqujYML1Q6kKiqDKowkvF1h8uuCAGswJTlJpAGlEL3JEoy/k?=
+ =?us-ascii?Q?bz8k61WhzTE5OihkYldX8LTDIR+fy/ByxkJnAl1POdE8MBZrtNRT03wrRU3x?=
+ =?us-ascii?Q?HQb1EP+I6cTJoTAU+4hjx1u1xWYqqqBzteKalrBm8VnDCjrIve57hsDtVWeS?=
+ =?us-ascii?Q?eGrgzOmNfgd2h904hDMNx41lPWXscaw0YWcN7CLWtaPwIwxu62Z3YQ/u/Fpp?=
+ =?us-ascii?Q?2488uOD4FDcvCUTj7vIiXG53P/3C/wR4ZN1+ZZuatXvaSaTf5hjtSE6Ah5dC?=
+ =?us-ascii?Q?oEmAl6hLeu2KpiFwRvC5OCLAUAnG0Qr9Itzd8p2xMcTwVUQQeAJtqX+oXmdI?=
+ =?us-ascii?Q?aaYtRkcjKTNYNFDgTM1uudBLvZKeHrbgwu943S1sYPQnhycVL9jBxsuMS6DN?=
+ =?us-ascii?Q?wUH8cV5m6GvI5FHufV+IIwAXaMSrrLMkMfCvfHam9rQ3JhLaj+7J6xC0hLAl?=
+ =?us-ascii?Q?KDq+A7bYX9X7F1ClA65U9EEvuJam0yoYAr5VPTaato+F6VbuNIs80BmESUd/?=
+ =?us-ascii?Q?ASyMNZoTXsGD9WSi09efAWGyqRIdp4W8mwwGUF3zSM65pVulN5EP96IAxJk/?=
+ =?us-ascii?Q?tf3VJ5Vzday9cSzV1DKOfZu19BT3p5DlE8RY1lrW8c1/Elej?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac12b831-8189-4898-ffeb-08df555b4287
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:44:15.7413
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Jo/JQYGFJ2lWzdLt1r08xrDsmwlGH1XS9iX6R4U17bsVH2hDBgFmwXZMLV/RCB+/
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6109
 
-On Tue, 08 Dec 2026 15:49:52 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+On Tue, Dec 08, 2026 at 05:56:51PM +0000, Borislav Petkov wrote:
 
-> Hi,
+> >AMD should have never created modules parameters for something dynamic
+> >like this for exactly this reason, BTW.
 > 
-> this is a bunch of hugetlb fixes, which I didn't want to send separately
-> to not cause a mess on the list. Most of them are from Sashiko reports,
-> and some found while working on them. Chris reported quite some as well.
-> 
-> I was able to reproduce and test most of them.
-> 
-> Based on the same base as v1 and v2 for simplicity.
+> No, AMD should've used its crystal ball to figure out that Jason
+> will want to move that driver at some point and then code for the
+> future.
 
-Updated, thanks.
+AMD shouldn't have done this:
 
-> Changes in v3:
-> - Collected tags (thanks!).
-> - Dropped "mm/hugetlb: wait for deferred frees before failing an allocation".
->  - Shaky and not worth it.
-> - Dropped "hugetlbfs: don't skip private VMAs when unmapping on truncation"
->   and "mm/hugetlb: serialize private faults with truncation", I'll send
->   reworked versions separately.
-> - "mm/hugetlb: return the reservation to the subpool on error"
->   - Fixed the Fixes: tag.
->   - Updated the HPG_restore_reserve comment.
-> - "mm/hugetlb: free surplus folios of other nodes on free"
->   - Don't free surplus folios of other nodes when freeing hwpoisoned
->     folios or folios in isolated pageblocks.
-> - "hugetlbfs: don't overflow the end of the unmap range on 32-bit"
->   - Updated the comment above vma_offset_start().
-> - "mm/hugetlb: only check PMD table sharing for PMD-sized folios"
->   - Updated the folio_maybe_mapped_shared() documentation.
-> - Added "mm/hugetlb: don't unshare PMDs without PMD table sharing".
-> - Link to v2: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org
+ +Communication between an SEV guest and the SEV firmware in the AMD Secure
+ +Processor (ASP, aka PSP) is protected by a VM Platform Communication Key
+ +(VMPCK). By default, the sev-guest driver uses the VMPCK associated with the
+ +VM Privilege Level (VMPL) at which the guest is running. Should this key be
+ +wiped by the sev-guest driver (see the driver for reasons why a VMPCK can be
+ +wiped), a different key can be used by reloading the sev-guest driver and
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ +specifying the desired key using the vmpck_id module parameter.
 
-Here's how v3 altered mm.git:
+It is obviously insane to make a uAPI that says 'if the kernel had an
+error reload the module and increment this secret module parameter by
+one, but you only get to do it a few times!'
 
- fs/hugetlbfs/inode.c    |   16 +++++++---------
- include/linux/hugetlb.h |    4 ++--
- include/linux/mm.h      |    4 ++--
- mm/hugetlb.c            |   38 +++++++++++++++++++-------------------
- mm/rmap.c               |    2 +-
- 5 files changed, 31 insertions(+), 33 deletions(-)
+This is so completely unusable, I have a strong feeling this is just a
+debugging aide and we shouldn't be pretending it is stable uAPI.
 
---- a/fs/hugetlbfs/inode.c~b
-+++ a/fs/hugetlbfs/inode.c
-@@ -482,16 +482,10 @@ hugetlb_vmdelete_list(struct address_spa
- 	 */
- 	mapping_rmap_tree_foreach(vma, mapping, start,
- 				  end ? end - 1 : ULONG_MAX) {
--		const bool need_vma_lock = __vma_shareable_lock(vma);
- 		unsigned long v_start;
- 		unsigned long v_end;
- 
--		/*
--		 * We only need additional VMA locking here for PMD table
--		 * sharing, which synchronizes on the shareable lock. Other VMAs
--		 * never share PMD tables, so we can unmap them without it.
--		 */
--		if (need_vma_lock && !hugetlb_vma_trylock_write(vma))
-+		if (!hugetlb_vma_trylock_write(vma))
- 			continue;
- 
- 		v_start = vma_offset_start(vma, start);
-@@ -499,8 +493,12 @@ hugetlb_vmdelete_list(struct address_spa
- 
- 		unmap_hugepage_range(vma, v_start, v_end, NULL, zap_flags);
- 
--		if (need_vma_lock)
--			hugetlb_vma_unlock_write(vma);
-+		/*
-+		 * Note that vma lock only exists for shared/non-private
-+		 * vmas.  Therefore, lock is not held when calling
-+		 * unmap_hugepage_range for private vmas.
-+		 */
-+		hugetlb_vma_unlock_write(vma);
- 	}
- }
- 
---- a/include/linux/hugetlb.h~b
-+++ a/include/linux/hugetlb.h
-@@ -592,8 +592,8 @@ hugetlb_get_unmapped_area(struct file *f
-  * HPG_restore_reserve - Set when a hugetlb page consumes a reservation at
-  *	allocation time.  Cleared when page is fully instantiated.  Free
-  *	routine checks flag to restore a reservation on error paths.
-- *	Cleared when allocating for a CoW mapping using a subpool
-- *	reservation, which the free routine returns to the subpool.
-+ *	Cleared when allocating using a subpool reservation, which the
-+ *	free routine returns to the subpool.
-  *	Synchronization:  Examined or modified by code that knows it has
-  *	the only reference to page.  i.e. After allocation but before use
-  *	or when the page is being freed.
---- a/include/linux/mm.h~b
-+++ a/include/linux/mm.h
-@@ -3199,8 +3199,8 @@ static inline size_t folio_size(const st
-  *    #. If the folio might get mapped in the (near) future (e.g., swapcache,
-  *       pagecache, temporary unmapping for migration).
-  *    #. If the folio is mapped differently (VM_PFNMAP).
-- *    #. If hugetlb page table sharing applies. Callers might want to check
-- *       hugetlb_pmd_shared().
-+ *    #. If hugetlb page table sharing applies. Callers might want to use
-+ *       hugetlb_folio_maybe_mapped_shared().
-  *
-  * Return: Whether the folio is estimated to be mapped into more than one MM.
-  */
---- a/mm/hugetlb.c~b
-+++ a/mm/hugetlb.c
-@@ -1838,8 +1838,13 @@ void free_huge_folio(struct folio *folio
- 	 * folios on other nodes that are no longer required, as reservations
- 	 * are global and surplus folios are per node. So free another folio
- 	 * instead.
-+	 *
-+	 * Don't do that if this folio cannot be allocated, because it is
-+	 * hwpoisoned or in an isolated pageblock: we would replace a usable
-+	 * free folio by an unusable one.
- 	 */
--	if (h->surplus_huge_pages &&
-+	if (h->surplus_huge_pages && !folio_test_hwpoison(folio) &&
-+	    !is_migrate_isolate_page(&folio->page) &&
- 	    h->free_huge_pages > h->resv_huge_pages)
- 		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
- 							  /* acct_surplus= */ true);
-@@ -3220,9 +3225,6 @@ static struct folio *__alloc_hugetlb_fol
- 	};
- 
- 	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
--	/* Wait for deferred freeing and retry once before giving up. */
--	if (IS_ERR(folio) && flush_work(&free_hpage_work))
--		folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
- 
- 	mpol_cond_put(mpol);
- 
-@@ -5997,7 +5999,6 @@ static vm_fault_t hugetlb_no_page(struct
- 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
- 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
- 	bool folio_locked = true, new_anon_folio = false;
--	bool invalidate_locked = false;
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct mm_struct *mm = vma->vm_mm;
- 	struct hstate *h = hstate_vma(vma);
-@@ -6057,19 +6058,15 @@ static vm_fault_t hugetlb_no_page(struct
- 			ret = __vmf_anon_prepare(vmf);
- 			if (unlikely(ret))
- 				goto out;
--			ret = VM_FAULT_SIGBUS;
-+		} else {
-+			/* Recheck EOF before consuming an inode reservation. */
-+			filemap_invalidate_lock_shared(mapping);
-+			if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false)) {
-+				filemap_invalidate_unlock_shared(mapping);
-+				goto out;
-+			}
- 		}
- 
--		/*
--		 * Recheck EOF and keep truncation out until the folio is in the
--		 * page cache, or until we mapped the new anonymous folio:
--		 * truncation unmaps or removes it afterwards.
--		 */
--		filemap_invalidate_lock_shared(mapping);
--		invalidate_locked = true;
--		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
--			goto out;
--
- 		folio = alloc_hugetlb_folio(vma, vmf->address, false);
- 		if (IS_ERR(folio)) {
- 			/*
-@@ -6088,6 +6085,8 @@ static vm_fault_t hugetlb_no_page(struct
- 				ret = vmf_error(PTR_ERR(folio));
- 			else
- 				ret = 0;
-+			if (pagecache_folio)
-+				filemap_invalidate_unlock_shared(mapping);
- 			goto out;
- 		}
- 		folio_zero_user(folio, vmf->real_address);
-@@ -6108,10 +6107,10 @@ static vm_fault_t hugetlb_no_page(struct
- 							folio);
- 				folio_put(folio);
- 				ret = VM_FAULT_SIGBUS;
-+				filemap_invalidate_unlock_shared(mapping);
- 				goto out;
- 			}
- 			filemap_invalidate_unlock_shared(mapping);
--			invalidate_locked = false;
- 			folio_set_hugetlb_migratable(folio);
- 		} else {
- 			new_anon_folio = true;
-@@ -6210,8 +6209,6 @@ static vm_fault_t hugetlb_no_page(struct
- 	 */
- 	spin_unlock(vmf->ptl);
- out:
--	if (invalidate_locked)
--		filemap_invalidate_unlock_shared(mapping);
- 	hugetlb_vma_unlock_read(vma);
- 
- 	/*
-@@ -7714,6 +7711,9 @@ static void hugetlb_unshare_pmds(struct
- 	spinlock_t *ptl;
- 	pte_t *ptep;
- 
-+	if (!IS_ENABLED(CONFIG_HUGETLB_PMD_PAGE_TABLE_SHARING))
-+		return;
-+
- 	if (!(vma->vm_flags & VM_MAYSHARE))
- 		return;
- 
---- a/mm/rmap.c~b
-+++ a/mm/rmap.c
-@@ -48,7 +48,7 @@
-  * hugetlbfs PageHuge() take locks in this order:
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-- *       mapping->invalidate_lock (when allocating folios)
-+ *       mapping->invalidate_lock (when allocating page cache folios)
-  *         folio_lock
-  *           mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-  */
-_
+Hence the question.
 
+Jason
