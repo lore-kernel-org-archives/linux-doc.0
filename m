@@ -1,82 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713436;
-	b=QRl2CVTghgX3NXWYMFfCIYhBNWapPS58apMFWyB7ZGmDlF2B0FiIsSJIjHhqDqWRDlbv
-	 4RnR9PuEOQxottu914z61M/HEt3aj+JrtWDX0XoJiEzV7Zz7L8IelPmj3mPgxGaAnBc1+
-	 RKMf3VbcoGxsuJZbS2Fg9Hu6VM6Jy+agV9BH+rj29kkU0US8w1gDTY7tN7XQ4eQztBn09
-	 SXtRLq8dip7mAIJRwCmlGyt+3u7ijnEoMxo1t+FHkf+6CxPW4+qahSuKgEnctSNdP0RsL
-	 P1BMghWCr8vilkK2dXdl4vChXabiJEh5uCwYBlMAXd77ntMZT3FLQyjt6w9ELYGcIYA==
+	t=1796715849;
+	b=zzrLqX1oN6rDBGtzzwPgYO9Ec8T8hNyOAyaADAkWrqNikt04OX1jOaBPeNtZL7doLbPC
+	 vNsWA2PySXj5c9sgIjOn6uN3gHgIyRKpwRkyV0iSVrEZ/lHHp+8PbU1KcUBdlkEIGrAZJ
+	 Ms19t+nRz+ptG6JeQ0IO5EALAgXfSqosW1Sv7k2egcph42r0eRsrcnRnd3SPzr0bjpNMW
+	 xgftC3eFSQfzt/vTufLpA3cvSb3eVSYK6XyokqhEBZ5yFlnfG1gy6mqwIkK50y5SxSY+B
+	 VjYQycoVT3DsfALkZjIO91gAwDDPMSR5glBzabb080TtjCfKCL71p53VuAlGZ+3Woeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713436;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
-	b=5qeWSuLXlclOceQLGfVWWp5ZsdEz25UR9g3TYo/VFgo9w9ZQqWAquLVlV67MABrPF8ZJ
-	 m44zIXalNWf/iwRh95APuIsEQ3qO9HQ2WPXdfN6TG6ZGvXfJ2IyRE0Y6jSk+T4vX8VqMk
-	 KM+vJnWaFledJCih5LEX2cQwWKQREjjMtgMzd9UB7w/8VGNv6zdYjU2bPlWLWKVkq8CR0
-	 7nPvGEm/6H5nEPqpqIKEK4KNb1oG3JSWaVoPjeycCOK6qGLY816aNXkTH98Umf1jhkoET
-	 RLWhghNJwvKi5h/mcLuzIFFjT2b+HIi6RK1L44fk2aysF1KpurIO7u95ZuJ80J79lfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715849;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	b=o3Q/9wR89mXbrZxY589siNw2GmxYhkK1/5gURMPpRA1Ggju0ahvXj2URMYMyJIgzI3r5
+	 Zd/k7LOMEZ9LwFodfB+mMF0zyL4tnI2IjFEPzFbZ9r0iIQvZbvGEzyEJ2pYViJD6ZCEJL
+	 YfJUv+3SKObmf/dblxvmgC9PB813d4+sUH6jASP1USRq3UMwwBwMyi+1oOMur7FdRbMDe
+	 wFSjXR8VASKzkUd7CYdfeDE3UmqA2S5lHhm+cjR4F4PFF6fgFGwC3z+0fjwLsuIvGHT/V
+	 JhdJ3t3eK11WjLn5Cg7XXyl8zByfJxWSJduVNV75G2q5h7LrZrd8TPwlh7TlLv4wULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C1E606A33F;
-	Tue,  8 Dec 2026 07:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C1E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D499E606A31D;
+	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796713433;
-	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JHNjzgDkIJax1YThjDoIkw5hdxxuMO05GlNBxAa3rRpEfpEVZxYAkgjA4oJRNLz2c
-	 sqGSqnQGiApv1h9LLsmwAjTomor4RxThfYZwJhi3zOTS4lMXmEHU5uG3U/lQUUFEK3
-	 EehwnTKhpEr6w1Rm1Ntd3osU/mfnnvoY+HW90tKOaGgB3onZN9SFOYqyYt//ZjDTSi
-	 +R8MHNKpiDwoFqGIKIqLDCbhL5qeWe/IiV2mnViUUqVBclwapmwsN1rU0itX08bsQB
-	 aV2FVw9K4qtn7ochBkhkBYQ77jAbQeToT/BVxEH1p63MigAPx3B82Xu6vG4kkpioQ/
-	 1A9CUw4/7Yp8Q==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 56F056062B;
-	Tue,  8 Dec 2026 15:03:48 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- Matthew Wilcox <willy@infradead.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Dmitry Ilvokhin <d@ilvokhin.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
- linux-leds@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, linux-hardening@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, Miguel Ojeda <ojeda@kernel.org>
-In-Reply-To: <cover.1793027261.git.d@ilvokhin.com>
-References: <cover.1793027261.git.d@ilvokhin.com>
-Subject: Re: (subset) [PATCH 00/10] treewide: switch to __nonnull_args()
- macro
-Message-Id: <179671342830.3873934.8249177906384712025.b4-ty@b4>
-Date: Tue, 08 Dec 2026 17:33:48 +1030
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
+	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796715849;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
+	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
+	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
+	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
+	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
+	 bgfRSwAHHbyNg==
+Date: Tue, 8 Dec 2026 08:43:49 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+ <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+ <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,24 +141,74 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 
-On Wed, 28 Oct 2026 08:19:39 +0000, Dmitry Ilvokhin wrote:
-> Commit 22302af28d3f ("cleanup: Annotate guard constructors with
-> nonnull") added the __nonnull_args() macro to wrap the raw compiler
-> attribute, keeping the attribute's quirks in one place rather than
-> open-coded at every call site.
+Hi Michal,
+
+On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
 > 
-> This series replaces the remaining open-coded __attribute__((nonnull))
-> users with __nonnull_args() to standardize nonnull attribute usage
-> across the tree.
 > 
-> [...]
+> On 12/7/26 11:11, Gao Xiang wrote:
+> > Hi Juhyung,
+> > 
+> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> >> FYI,
+> >>
+> >> 1. The 'current' macro rename is merged upstream:
+> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+> >>
+> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> >> I've been personally running latest LZ4 and encountered this recently while
+> >> working on Android.
+> >>
+> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+> >> but not released as a tag yet.
+> >>
+> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
+> > 
+> > Yes, thanks for catching this.
+> > 
+> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> > this series lands into the kernel:
+> >   either this patchset merges the inplace LZ4 fix or
+> >   wait for another new LZ4 release tag.
+> > 
+> > Thanks,
+> > Gao Xiang
+> > 
+> >>
+> >> Thanks,
+> > 
+> 
+> Hi Gao, Juhyung,                                                                                                                                                                                                               
+> Thanks for looking. v3 already carries that fix as patch 11 sets
+> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
+> 
+> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+> #2230 are all merged, so v4 will pick those upstream commits and drop
+> the override. I've also asked Yann for a release with them in previously
+> closed #2230 PR thread [1].
 
-Thanks, I've applied this to the BMC tree.
+Thanks, but that is not a blocker for this series.
 
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
+> 
+> Gao, could you have a look at patch 11?
+> 
+> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
+Thanks for the explanation, yeah, I checked it,
+that is fine.
+
+It looks okay to me now.
+
+Thanks,
+Gao Xiang
+
+> 
+> Best regards,
+> -- 
+> Michal Wilczynski <m.wilczynski@samsung.com>
+> 
