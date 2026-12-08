@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.37
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796695694;
-	b=bxDeJkeAFNFT3CmPUrmnUJ6Gav4+md+gVvT+uVE7YVXa374VMrGCYM8dKFRMIXSjVxsO
-	 L3IoHwFRXFwQHSrpIZxj4tT7RsQooenUvOEGYMrmZNrbOQiKHHeqxCYXMR5EFytMJexf8
-	 MHY0L1Ml7HD06FJA8EtyZiedzWS/pyPiZ86tHt/I8rOrCAvqCoN+ppaWXKONQ7nM/XauX
-	 Sd1KcNuck66wkdHuRkxWYD7ICTvHFnfM/5roixzsg5OCZLZ8WM6vy9KZS8EOPFLEwo34V
-	 lsZUxeN6I3Lv33ZZJ/Z1FcJIUkJ+YNO7uPy0reIaj6kn90WQGGj6Kucio8JATTr5uKQ==
+	t=1796697498;
+	b=FlaY3xc7iKdDzYNIjWZ/2BDJwrUTLfkWvHhIPZL1yN6xPtwZgZNVtaJaFkXNHwfV5MZX
+	 scpU/eX2yqvTV4A9KvpF6ZMZssTR9cc8GxxKxYnhTHYBZsnSZ5ZTQly1IB25Jr2cDMGhn
+	 pzLZLafY/kOufTkf741E7IMnvUFdMaQgjvfiCl1iJ3H3wfqG7esmGExUUZyxxZvgQd6CK
+	 T8dbnA6dmEOxtqbFvDIpyABEDrtcZa5ewT0+8exqC4xZhFnlwqT+1Lc/p6x1PnIW3XPmN
+	 2nR2AWXNBPCVmzTWAu5ZLEVrp3w/zdi7RfPx8GD0mAbcXpQINsauAPSN2cX6cBjVz9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695694;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wLOF4RzG8iTb5Ht/4v8+17nPuD/I+oHQ3oKXq1Z3sMs=;
-	b=WclvP6qVb3is5zAqk1QXiuE5a0JvcXqdEdLOzxRo7Qi1/NE5d9jIaBG3SDV6lG2Ttiuw
-	 mCQvSQT2J1RWnpA0Xpu+H7Xgdtdjibecxhn217rrjYe+ZSMw2sC0elol9bsspK6Hr6zY1
-	 aYDH5XmUMQqFUxeUfXUeYsbhJvZbYBTHM9mdrCIsSTQ8EXmOCzWAhSL1rWEMmaudsBFuj
-	 TDMH2Si5YjVhcMp9d/5OqVFNlZUxq+IvksRQeSF0HTh/yJygi7lomgkI3DCEZs57XMqwq
-	 k/h9TfWMtHHRFmdMpgv3ZrnrPy1xXiSF/q9W6DemcXBpPW8tFPYQQjcXBZZw2ey7dSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697498;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
+	b=be69kALfdcAjRwACGBlBBqOiUZRl3U2E7UJzaQytOs1759Ovau19SjPw4qY3eoRVyTUL
+	 pvQ0W0O6QN5baTH3YjS6Ww3Q/EHMxxXBTqs3Yx0jdA0VM1aG8nsVbcNP7NErBh1h9Svlq
+	 xT90DbvYmBpLCXXf1EXZzsSYTJaRzQ5vP7M9sTr9BM54TMyfOgjxRhojsUVCNj/7uUl/0
+	 IkCMEQ1eTI3YICeDkokajw6o5lwGmsIGZfScCDKgqaTCHFTZrq6R856MwtP1JBYet71Th
+	 dWSHzBhUeHPbSP2zlUd9+OfVp7ENFhPmFEz/bJkimKVDxHT+1ntp3KQyF1vo8uYpviQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxeoEvwg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Z1724u3f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.37
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013037.outbound.protection.outlook.com [40.107.159.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2350860A381A;
-	Tue,  8 Dec 2026 02:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8380606A333;
+	Tue,  8 Dec 2026 02:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8380606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxeoEvwg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796695693;
-	b=TJBULDEZ0lmogrG2QwpWC/1ZmVhH18b4h6DDePHed+YvSqX2tMicxlBeAnvD8T7jB9x3
-	 rEIAG4lrLt80qaSv6gXNheV4MJ5yffMSUDt/Lyc/bD4g1fOBk/ymRoJ+qSk3nRMFpBdYT
-	 zwycQeQvI3kJUDMyLQWDZj/kZ3NzPYpHoECC67TYVA2mGgBi6Cp0qWTJQ4a1PGqwK/ig4
-	 Ux1laz/7R2aRtVcxIqm8EPzw0shRErbYmumcEhen6tNdykR2ui9gp1i2eK0UGH5FTWVvx
-	 d13Zp8MOdBQ9eZrqKHhMeZ19k/j4ciGY96XgKKCVBb/JHY85sO3Zuup7bgqPRtywHHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796695693;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wLOF4RzG8iTb5Ht/4v8+17nPuD/I+oHQ3oKXq1Z3sMs=;
-	b=eTF+GrJnKEE2VOE0Tzmqq2rFQaV+ZQjtjLowvvuIQLvykM0R/2JwazoXnKYzXjEnjMFR
-	 sZTbH0sSSDQplxkWfEsoZpXJcVyD3pwCkMVMNPAqCviIUrtYoleM6NTVngQa36MJoCRzp
-	 wQAiNORCYMuqEcd2GnlJ87TRG2Mwlrvw2rXCTbPOdquzIUoN36MSLEJsQAtrIVBsvT0/b
-	 juxTq995Tn2CYqMmT5TykVoCNZegAmVkngw4TB2Tp0LwYQut7FfiZmtytrJGp4wUibfn6
-	 FnU7d7X2PbGiU6mfh6X1JsC2i/o4thmisPgFcxgKNCqbuhBIEwfF7ASMCilCfpcQUSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4789D1F00936;
-	Tue,  8 Dec 2026 02:08:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695693;
-	bh=wLOF4RzG8iTb5Ht/4v8+17nPuD/I+oHQ3oKXq1Z3sMs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IxeoEvwg0cO+RJDOTTek7Hd6vFW/1pnApQX3o6YM6QwW8WsaUp870UAjGxwZF8E9s
-	 KaIC/Lp4QXAI/TJYirky3DmZrekC9BOpnAsz4xCU8Osm8N5yJvpe1/DC0k5AOzBVxs
-	 8BImB6gjAaeVX7uHbqvbp/DUm4beE9TpNpgVWwbaIfhiu2X+w7BFQzsrXJ08vbYteI
-	 ZfDTkj9CajPc9n2vc72gR8fl4fXYxbt5ZDZe7se9TTiOFU/iX6/8u3is7t33R9mnI/
-	 sA7eHvU3cBlyLHxdz/2pMa39VA5OJJMjDYkkCOuD/J2W0iv2+c65q/FCFaQ0MuijXd
-	 wr47oXBuQEGWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC076510B3;
-	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
-From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:07:23 -0600
-Subject: [PATCH 11/11] docs: iio: add documentation for the admv1355 driver
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Z1724u3f
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JY6crF/Q9dWIO5wmhdIRDjsgxqLyL14ii97h+JLtda6FgTCOtcPNBr6nuNOnFcjLi6tuBl5zGXVSMnz35MWK6WyRPfA7vaVh4D3NUafRKg6VgpytLTdLlC4KE98gTIM1NgbiAkJifwJwzf/5hxXYBzLTtdkopiHWbw3Aht9+f2QLt8ztALd0OZT7kmDk2joV2QUVohU5brIOYRfMO3EhqGwc7EC4AFJKD7VJwoJMT6ZFAtXLX4wXLogYmCCm3H/pw1RRJj/5z35jGEIGaoDVYCZGHwzwCFEKly9uQMMx4dmfnhGypC1jcu2fjk9kItA46rPVL1+1jlLhb6XN2KrNog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
+ b=J5UHPuJGnYEP7KMFEEg2Gf5beyiyRf8nZMeGPIwE0simiqywOn8px3ZXzyoGoBv/vqqkTrSbOuM0+8O6FNiWf8Pt2qYoIc3vKwxXj7nAMZvFLSEteTlhSd92rX/DhEjUQlh3Kw6qHYvJyVjoZe/+ZK3EOPieIQjVq1jfwSxcr1igISCuTjHMcYexWfYdmD6Ku2Kdp08jE2R4yDRSBNieHKJxGK9o9LIUwH7a6Rvk9LnfJKuF5tNNzMjwv599j2eqJV7nhSnXOYKXZ7HXySn+wPYa4py0eCJS2vkuCpmCmTCXCif3FViWMLiHluzZCfCOF6DbR24IewdP0y9QxNPkaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
+ b=Z1724u3f0GemU5FrMMk0d0Q0fEmr6QX/IftArWAqLreu9Lui2IXCGoa/s8excP6BKadY+EjH8N5s6t7XQeEJLi5SA7eSLhFSqGFOCHPtv2xnSmIO8UdQ7BtvufhyApAMfDLn8BdetOoYOyg91X1wCYdvZPcxwoa0hq7MsnZj+rAJRpU1xNg3E8FnXAvW0cBO1xeKgC9HOSCXE/hmv7jzE2vvPkkB7RGCnTEXEMoalg7WkVtuAn54JtN5Atgm7SlAs2Xyx909WLuqqwlYYGyIZUTG5HDuFew29wVWbmALOkiYstPbYcJLk7LDBHJKG0XSacO/tCY2NAACfIw8YFdtDg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AM8PR04MB7891.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 02:38:14 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 02:38:13 +0000
+Date: Tue, 8 Dec 2026 10:43:27 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Cristian Marussi <cristian.marussi@arm.com>
+Cc: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
+	Alberto Ruiz <aruizrui@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
+	Eric Chanudet <echanude@redhat.com>,
+	Enric Balletbo <eballetb@redhat.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
+ every clock at boot
+Message-ID: <axduz98/+xYxvP8p@shlinux89>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+ <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+ <axKlnR6Mz6wt-Edn@pluto>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKlnR6Mz6wt-Edn@pluto>
+X-ClientProxiedBy: SI2PR02CA0032.apcprd02.prod.outlook.com
+ (2603:1096:4:195::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,627 +107,163 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-admv1355-driver-v1-11-4d025b50725c@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
- linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org
-Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=20256;
- i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=5YAVw3Ogvn9U6IL6iVr4Tch2J/GvsH0cnFno+QVU9Bw=;
- b=hMPk8J8Z2frk5pyAnQ64BmVnB2E/re9dt14Hf+FVBajjYG3DmIEamzwYpBBxR/BO7xHZuoTHl
- tJpe3DXiQMsCK7f4slHIUJnHGgqgGrWI/Y2l1oAfzjwAcOEU+TZQWV9
-X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
- pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
-X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
- with auth_id=561
-X-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-Reply-To: rodrigo.alencar@analog.com
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM8PR04MB7891:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: bdfc7eb8-21b5-4e7e-8438-eee77d2c11bd
+request-id: d11414d5-ee23-41b0-e2d8-08df54d44e82
+X-MS-Office365-Filtering-Correlation-Id: d11414d5-ee23-41b0-e2d8-08df54d44e82
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|261022105027099003|56012099006|261102123227099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|22082099003|18002099003|5023799004|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+ 2U1w0yJfrOAutnEExWNFy6z75Pi/SxSEID5uRv1Ym+2GTZ7Ax1niCwhD4jXAgUmQQW9wrrkVCnHRoSmeF/B8gPAuWEtlpGTIa91dv0txBonNP1dpOWbjuNl/egmJEDAoRu9WVaj6kkiZzAPeZHyk9B3BMvy3ayuk31IrRYDQHqzH1KFRysjJuyXPksm+xS11dJI9T7hyYXAoyZqZsTA8wn4TGzmSDfz01ZxDowhFjqQ5Fslc2fV7YnGWdnQeEGjBqK9DYzjw61hjzk/ZTFDf7T9qoJvr6BR6rC6ex/eEW2zxfK1abHhOu4nbnsG59h0PJvrMip7pdEWnjua+qfi94tz2VvUrE3eC+YOiALXWJkOWjRIq2Ahf3LVURE8v805LE20Zs+z3ttWLt8cvW3cukZUwYwIo9jBVAE3lAMjYIZOqwcPE8Jc+Oo9tz42cghU6rWmhH7oqv5GPpwOcQhDmFX3BCPrWgoz6xYAOygMPyc70KxHDkNElK0vuFBspMZdwOdArf9cD8XzBLLXoufohy2o+v9jsZRUajoRGzSaNAUzqDj3oE7kU2MvX1MT984kLm0KzPdApwN81UKOFWSr8gN+V7QTas700sZMr6fIvRSUUvZ4vkpZoTZVWK5a1DZob
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(261022105027099003)(56012099006)(261102123227099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(22082099003)(18002099003)(5023799004)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?us-ascii?Q?Kafofx/WgCFeBLk4IMrK81r1urZsmXmTlKAQx4Ea/KLIzZ/968/lZXSkUJm8?=
+ =?us-ascii?Q?SUVlDaBRGul8Y2pr+2ThgbuXYrBpkTybiDK+H4SSrw1KpKJWSNs3Dzl6t9ci?=
+ =?us-ascii?Q?7gJA8lV09ZVv451HsFHDZF2ocDxqJua1FaURlHNfJzkwb76V1wcoWJa0Hic9?=
+ =?us-ascii?Q?0mkHQZGjcdjtPs5irmJJcmczRwFjvpYHcKkj6IYPaEuRYCtlCUhOt5pD4dE6?=
+ =?us-ascii?Q?H8+bFdrJzUT52exkiKdZLdIK3LnY573Ct2AtZ+UicXGc1WKyA19fEL7sgyBX?=
+ =?us-ascii?Q?oap/VcLHBhWZkdn10IHn1VHXZDJn68FIyANEnpoB9JBJADWKfWaJPVtFvlKf?=
+ =?us-ascii?Q?c/OUHeQ7ZKX5CcL7DUmS6X3nARHYidSnReBP478ElI1fP8NUi/fsMZb+EvK8?=
+ =?us-ascii?Q?f5YPIso97vZrP3K1Khb7QCGKwmwgeoVLg0VGT47fOJjo3ym3+n0jcIoB98wx?=
+ =?us-ascii?Q?LTXgk1sMrCQrJVNXiaM2TPjlRWB8EypSms/o1dOMeCAZccjnHTdJCr2eGTNN?=
+ =?us-ascii?Q?n3RrbSlzRkFCTsKKsTHWOnrXKLMtE+tMZGteOiUr8KgmHPtz4+3PoOWtnSmK?=
+ =?us-ascii?Q?m87AWbPIvfaIgHSyGj5oyjrgiAjIGgSzPD9ft+NTTDk03x/shSpiprccd7iP?=
+ =?us-ascii?Q?BFJQxzmHrf/cq0S8ujR73qbvRt6WE+JtxIb+j+v+6Rh4WiatGzLG8Ok1dffA?=
+ =?us-ascii?Q?K/IfWMw5CjgUsZhojI/0SPjeVrCWFNkzhKosxZDQfRitFxpkEI11/OK0m0Lg?=
+ =?us-ascii?Q?Oh4L4RT0nMpOchdKS6y+fYDYvYdNA0ir5RdD2vHqkgEDKZR5qIj557DJ5jck?=
+ =?us-ascii?Q?dP6h7k2ycFDj6IBHGxczl8Tap6EakXkQEPK4NUaIGgfMF0X6jVBwQhfnE1KN?=
+ =?us-ascii?Q?9K1XE0ZBwalwBvngIqDm2uXdubK0AbfGKcpF/16oNSSsZfri3K833anSM7k6?=
+ =?us-ascii?Q?17JeQjZ+BkVBxcDEklPmo0jTDqt4ZOcZPZ0WGWohut/f1I9veNitQUMi+U0/?=
+ =?us-ascii?Q?h4NAPYmfuQ1t7ykTh4T5NCLAS2PpLi99MzIwvH77nwpNwhQlW4h1LpnFbKg5?=
+ =?us-ascii?Q?EHMkSiC+zyEaHxhc/WSl7c0YlLUa959RaNLsWsikVl0TjqP/S+6pMHpSLFlY?=
+ =?us-ascii?Q?JsSK1a60EFqlEgzYSAwgxy52b17L8YlgnRAcQkeF5NI6jYFFdhau3mu9W4rh?=
+ =?us-ascii?Q?ePOOXoc1hCgraHJ9scsyXKpWsPi6rQiNhFvF3tKxXnWq9VA4eh8HbCGw0qy3?=
+ =?us-ascii?Q?hAmbw6UxPVOGxVumeaBteyjatrGM2ie36WDde+bGZyIC3lssa0cMyNpINzvL?=
+ =?us-ascii?Q?vLXbX8hXhfLsQ1nkxSVMWZD7QZqnJZA/jMM8tJOG/PDeGTwB9vYGF/Jl9e4Q?=
+ =?us-ascii?Q?agRHcBZw6tMdWSUxTClEdRJOeSIm9/9aZT4KEAQpjADoCNsKXLZtKXffNVi1?=
+ =?us-ascii?Q?UIuTy8eHd6IC9zbyq4kXa6dKCS798UT9DybzD28vO2Dygtv57rb74MOW8FV8?=
+ =?us-ascii?Q?DzteSh9cE9jkuRIMSrwTUv3XvmKneB5MWk4npz8Pkcrf4AEZvZynuyUdRXXt?=
+ =?us-ascii?Q?oreBfW5HFjxfNyLQNP1KtwM8ggRXyoC2bBpZlZL6py8vh47oZO69APv/+CQC?=
+ =?us-ascii?Q?bUbzf2GrVMhC1Y7rxLfzCM2fGqfnlBO9BCxMUU/Vtu/NyyNrIdXkQSXGjuWN?=
+ =?us-ascii?Q?4n7o5ltvI9x2SF3jraVvOAsCFBQQnom1HXTz8HGiQ5PD6ZBktNck2YwoZWBx?=
+ =?us-ascii?Q?hfpdBFWE1BfDJ1ANN5+P/RXfeOzcVuRsay/mcrXO5HbA/U9FgdYH?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d11414d5-ee23-41b0-e2d8-08df54d44e82
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:38:13.8314
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CfEGkS6URlb6GV5QJGQ4O8aNsuAlxcJ4lihMEg1jb8LpwSIt7zk0UJavKsK6Pjoq6XiS7nuKmID2g0kC9NHyb9YGi6UFiDHvN6odsruMmHSb7F7Xusxt52fl1NELZp7Z
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7891
 
-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-
-Document the ADMV1355 driver: the channels and their attributes for the
-inputs, the LO and mixer, and the RF output, and the lookup tables,
-including the firmware formats used to load them and usage examples.
-
-Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
----
- Documentation/iio/admv1355.rst | 547 +++++++++++++++++++++++++++++++++++++++++
- Documentation/iio/index.rst    |   1 +
- MAINTAINERS                    |   1 +
- 3 files changed, 549 insertions(+)
-
-diff --git a/Documentation/iio/admv1355.rst b/Documentation/iio/admv1355.rst
-new file mode 100644
-index 000000000000..1bc1dc3ad070
---- /dev/null
-+++ b/Documentation/iio/admv1355.rst
-@@ -0,0 +1,547 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+===============
-+ADMV1355 driver
-+===============
-+
-+Microwave upconverter driver for the Analog Devices Inc. ADMV1355.
-+The module name is ``admv1355``.
-+
-+* `ADMV1355 <https://www.analog.com/en/products/admv1355.html>`_
-+
-+The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-+controlled over SPI. An LO input from 8.85 GHz to 27.5 GHz is doubled and
-+filtered to drive an I/Q mixer, which is fed by one of three inputs: baseband
-+I/Q, complex IF or IF hybrid. The mixer output drives one of two RF output
-+chains, the low band (17.7 GHz to 34 GHz) or the high band (30 GHz to 55 GHz),
-+each with two attenuators and tunable filters.
-+
-+The driver exposes the signal chain as IIO channels, and supports filter and
-+gain lookup tables (LUTs) for fast switching of the device settings.
-+
-+
-+Channels
-+========
-+
-+Each channel is identified by a label, and child channels report their parent
-+channel through the ``parent`` attribute.
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Channel
-+     - Label
-+     - Parent
-+     - Description
-+
-+   * - ``out_altvoltage0``
-+     - ``rf``
-+     -
-+     - RF output: band, RF attenuators and RF filters. See `RF output`_.
-+
-+   * - ``in_altvoltage0``
-+     - ``lo``
-+     -
-+     - LO input. See `LO and mixer`_.
-+
-+   * - ``in_altvoltage0_i``, ``in_altvoltage0_q``
-+     - ``lo_i``, ``lo_q``
-+     - ``lo``
-+     - I and Q paths of the doubled LO driving the mixer.
-+
-+   * - ``in_altvoltage1``
-+     - ``if_complex``
-+     -
-+     - IF input signal chain. Not present with the baseband input. See
-+       `Inputs`_.
-+
-+   * - ``in_altvoltage1_i``, ``in_altvoltage1_q``
-+     - ``if_i``, ``if_q``
-+     - ``if_complex``
-+     - IF fine-adjust attenuators DSAI and DSAQ.
-+
-+   * - ``in_temp0``
-+     - ``temp``
-+     -
-+     - On-chip temperature sensor, ``input`` in milli degrees Celsius.
-+
-+
-+Inputs
-+======
-+
-+Only one input feeds the mixer, selected by the ``adi,input-mode`` devicetree
-+property, as it depends on how the board is wired:
-+
-+- ``baseband``: baseband I/Q inputs (BB_IP, BB_IN, BB_QP and BB_QN balls),
-+  which bypass the IF signal chain, so the ``if_complex`` channel and its
-+  children are not present.
-+- ``if-complex``: complex IF I/Q inputs.
-+- ``if-hybrid``: IF hybrid input (IF_HYB ball), whose 90 degree hybrid feeds
-+  the I/Q paths of the IF signal chain.
-+
-+The complex IF input has a low path (1 GHz to 4 GHz) and a high path (3 GHz to
-+12 GHz), selected by the ``band`` attribute of ``if_complex`` (``low`` or
-+``high``). With the IF hybrid input, ``band`` returns ``-EOPNOTSUPP``.
-+
-+The ``hardwaregain`` of ``if_i`` and ``if_q`` sets the IF fine-adjust
-+attenuators, from 0 dB to -1.5 dB in 0.1 dB steps, to correct the I/Q
-+amplitude imbalance, with both the complex IF and the IF hybrid inputs.
-+
-+When the baseband inputs are driven with a common-mode voltage of 0.5 V or
-+less, the mixer gate bias must be set manually. The voltage is given by the
-+``adi,baseband-vicm-microvolt`` devicetree property, only used with the
-+baseband input.
-+
-+
-+LO and mixer
-+============
-+
-+The LO input frequency is given by the ``frequency`` attribute of the ``lo``
-+channel, and the LO tunable filters are set from it:
-+
-+- with an LO input clock in the devicetree, the attribute reports the clock
-+  rate, and the filters are updated on clock rate changes. Writing the
-+  attribute returns ``-EBUSY``. The LO input clock is only supported on 64-bit
-+  platforms, as the LO rates do not fit the 32-bit clock rates.
-+- otherwise, the LO frequency is written to the attribute, from 8.85 GHz to
-+  27.5 GHz, which also updates the filters. Until it is written, reading it
-+  returns ``-ENODATA``, the filters keep their reset defaults, and the
-+  automatic LO nulling is not available.
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``in_altvoltage0_frequency``
-+     - LO input frequency in Hz, only writable without an LO input clock.
-+
-+   * - ``in_altvoltage0_sideband``
-+     - Mixer sideband: ``lower`` when the RF output is below twice the LO
-+       frequency, ``upper`` when above.
-+
-+   * - ``in_altvoltage0_filter_type``
-+     - LO tunable filter settings: ``narrowband`` (default), tuned for each LO
-+       frequency range to minimize spurious mixer products, or ``wideband``,
-+       for an LO frequency that changes continuously, at the expense of
-+       spurious products.
-+
-+   * - ``in_altvoltage0_calibbias_calibration``
-+     - Write 1 to run the automatic LO nulling, which minimizes the LO leakage
-+       at the RF output. Only with the complex IF or IF hybrid input
-+       (``-EOPNOTSUPP`` otherwise), and for an LO from 12.5 GHz (``-EINVAL``
-+       otherwise). A temperature read also runs the LO nulling loop, which
-+       loses the automatic offsets, so the driver runs the automatic LO
-+       nulling again after it, unless the manual offsets or the filter LUT
-+       are in use, or the automatic LO nulling is no longer supported.
-+
-+   * - ``in_altvoltage0_i_calibphase``, ``in_altvoltage0_q_calibphase``
-+     - LO I/Q phase adjustment, from 0 to 31 with a typical step of 0.6
-+       degrees, to correct the quadrature phase imbalance.
-+
-+   * - ``in_altvoltage0_i_calibbias``, ``in_altvoltage0_q_calibbias``
-+     - Manual LO nulling offsets, from -128 to 127. Writing either offset
-+       switches both paths from the automatic LO nulling to the manual offsets.
-+
-+The sideband rejection is optimized with the LO phase adjustments and the IF
-+fine-adjust attenuators, while measuring the image at the RF output.
-+
-+
-+RF output
-+=========
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``out_altvoltage0_band``
-+     - RF output chain: ``low`` (17.7 GHz to 34 GHz) or ``high`` (30 GHz to
-+       55 GHz). The mixer band follows the selection.
-+
-+   * - ``out_altvoltage0_hardwaregain``
-+     - Gain of the RF attenuators DSA1 and DSA2 combined, from 0 dB to -30 dB
-+       in 1 dB steps. Following the datasheet RF gain policy, the attenuation
-+       is applied with DSA1 first, from 0 dB to 15 dB, then DSA2, to optimize
-+       the output P1dB and IP3. For the best mixer performance, keep the gain
-+       at 0 dB.
-+
-+   * - ``out_altvoltage0_filter_low_pass_raw``
-+     - RF low-pass filter setting, from 0 to 15, in both RF bands. The higher
-+       the setting, the lower the cutoff frequency. Defaults to 0, the
-+       highest cutoff.
-+
-+   * - ``out_altvoltage0_filter_high_pass_raw``
-+     - RF high-pass filter setting, from 0 to 63, in the high band only. The
-+       higher the setting, the lower the cutoff frequency. Defaults to 63,
-+       the lowest cutoff.
-+
-+The datasheet does not characterize the cutoff frequency of each filter
-+setting, so the settings are unscaled.
-+
-+
-+Lookup tables
-+=============
-+
-+The device has two LUTs to switch its settings without SPI accesses:
-+
-+- the filter LUT, with two pages of 32 entries. Each entry sets the LO
-+  filters, RF band, mixer band and sideband, LO phase and nulling offsets,
-+  IF fine-adjust attenuators, RF filters and GPO_F0 to GPO_F5 outputs.
-+- the gain LUT, with 67 entries, each setting the DSA1 and DSA2 states and the
-+  GPO_G0 to GPO_G4 outputs.
-+
-+The LUT entry is selected by a pointer, from one of these sources, given by the
-+LUT configuration, see `Loading the LUTs`_:
-+
-+- the ADD_F0 to ADD_F4 (filter) or ADD_G0 to ADD_G5 (gain) balls.
-+- an SPI pointer, set through the preset attributes.
-+- a state machine, stepped by the ADD_F4 (filter) or ADD_G5 (gain) ball rising
-+  edges, and reset by the ADD_F3 (filter) or ADD_G4 (gain) ball.
-+
-+Optionally, the LUT outputs are applied on the LOAD ball rising edges only.
-+
-+Each LUT entry is a preset, applied through the preset attributes:
-+
-+.. flat-table::
-+   :header-rows: 1
-+
-+   * - Attribute
-+     - Description
-+
-+   * - ``filter_preset``
-+     - Filter LUT entry, from 0 to 63, where the entries 32 to 63 are those of
-+       page 1. It is a device attribute, as the filter LUT controls settings of
-+       all the channels.
-+
-+   * - ``out_altvoltage0_hardwaregain_preset``
-+     - Gain LUT entry, from 0 to 66.
-+
-+The ``_available`` attributes give the valid presets, ``[-1 1 63]`` and
-+``[-1 1 66]``, and the presets work as follows:
-+
-+- writing an entry selects it through the SPI pointer, along with the page for
-+  the filter LUT, then enables the LUT, which applies the LUT configuration and
-+  restarts the state machine. With the balls or the state machine as pointer
-+  source, the hardware selects the entry, within the written page for the
-+  filter LUT.
-+- while the LUT is enabled, writing an entry switches to it immediately, or on
-+  the next LOAD rising edge, without restarting the state machine.
-+- writing -1, or any negative value, disables the LUT.
-+- reading returns the entry being applied, whatever the pointer source, or -1
-+  while the LUT is disabled.
-+- writing an entry before the LUT is loaded returns ``-ENODATA``.
-+
-+While a LUT is enabled, the settings it controls follow the applied entry:
-+
-+- the gain LUT controls the RF gain.
-+- the filter LUT controls the RF band, RF filters, sideband, LO filter type,
-+  LO phase and nulling offsets, and IF fine-adjust attenuators.
-+
-+Reading the attributes of those settings returns the values applied by the LUT,
-+read back from the device, except for the LO filter type, which returns
-+``-EBUSY``, as the LUT entries hold raw LO filter settings. Writing them returns
-+``-EBUSY``, as does running the automatic LO nulling while the filter LUT is
-+enabled. Disabling the LUT takes the settings back to their last written
-+values.
-+
-+The RF filters are the exception, as they have a bypass after the LUT: writing
-+``out_altvoltage0_filter_low_pass_raw`` or
-+``out_altvoltage0_filter_high_pass_raw`` while the filter LUT is enabled
-+overrides the LUT setting of that filter, and reading it returns the written
-+value. Writing ``filter_preset`` again takes both filters back to the LUT.
-+
-+Loading the LUTs
-+----------------
-+
-+The LUTs are loaded through the firmware upload framework, named
-+``iio:deviceX:filter_lut`` and ``iio:deviceX:hardwaregain_lut``. Each blob has
-+a 20-byte header, with the LUT configuration, followed by all the LUT entries,
-+so the blobs have a fixed size: 852 bytes for the filter LUT, with the 32
-+entries of page 0 followed by the 32 entries of page 1, and 154 bytes for the
-+gain LUT. The multi-byte header fields are big-endian. Both filter LUT pages
-+share the LUT configuration.
-+
-+An upload writes the LUT entries and stores the LUT configuration, applied when
-+the LUT gets enabled through its preset. Uploading is rejected while the LUT is
-+enabled, with the ``busy`` upload error. If the upload fails, the LUT is left
-+unloaded.
-+
-+The ``crc`` field is the CRC-32 (IEEE 802.3, bit-reflected) of the data
-+following it, with a zero seed and no final inversion. In Python, it is
-+``zlib.crc32(data, 0xffffffff) ^ 0xffffffff``.
-+
-+.. flat-table:: Filter LUT header (20 bytes)
-+   :header-rows: 1
-+
-+   * - Offset
-+     - Size
-+     - Field
-+     - Description
-+
-+   * - 0
-+     - 4
-+     - ``magic``
-+     - ``0xAD1355F0``
-+
-+   * - 4
-+     - 4
-+     - ``crc``
-+     - CRC-32 of the data from offset 8
-+
-+   * - 8
-+     - 2
-+     - ``version``
-+     - ``0x0001``
-+
-+   * - 10
-+     - 1
-+     - ``mode``
-+     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
-+       state machine
-+
-+   * - 11
-+     - 1
-+     - ``load_en``
-+     - 1 to apply the LUT outputs on the LOAD ball rising edges
-+
-+   * - 12
-+     - 1
-+     - ``sm_step``
-+     - State machine step, two's complement, non-zero
-+
-+   * - 13
-+     - 1
-+     - ``sm_start``
-+     - State machine start, 0 to 31
-+
-+   * - 14
-+     - 1
-+     - ``sm_stop``
-+     - State machine stop, 0 to 31
-+
-+   * - 15
-+     - 1
-+     - ``sm_wrap``
-+     - State machine wrap setting, 0 or 1
-+
-+   * - 16
-+     - 1
-+     - ``gpo_oe``
-+     - Output enables of GPO_F0 to GPO_F5, bits 0 to 5
-+
-+   * - 17
-+     - 3
-+     - ``reserved``
-+     - Must be zero
-+
-+   * - 20
-+     - 13 x 64
-+     - ``entries``
-+     - Filter LUT entries, page 0 then page 1
-+
-+Each filter LUT entry is an image of Register 0x800 to Register 0x80C, with
-+the same fields:
-+
-+.. flat-table:: Filter LUT entry (13 bytes)
-+   :header-rows: 1
-+
-+   * - Byte
-+     - Fields
-+
-+   * - 0
-+     - LO x4 filter, bits [3:0]
-+   * - 1
-+     - LO x3 filter, bits [4:0]
-+   * - 2
-+     - LO x1 filter, bits [4:0]
-+   * - 3
-+     - GPO_F0 to GPO_F5 states, bits [5:0]
-+   * - 4
-+     - LO trap filter, bits [7:0]
-+   * - 5
-+     - RF band (bit 7), LO phase Q (bits [6:2]), LO trap filter bits [9:8]
-+       (bits [1:0])
-+   * - 6
-+     - LO band (bit 7), mixer band (bit 6), LO sideband (bit 5), LO phase I
-+       (bits [4:0])
-+   * - 7
-+     - Unused, not written
-+   * - 8
-+     - LO nulling offset I, two's complement
-+   * - 9
-+     - LO nulling offset Q, two's complement
-+   * - 10
-+     - DSAQ (bits [7:4]), DSAI (bits [3:0])
-+   * - 11
-+     - RF HPF (bits [7:4]), RF LPF (bits [3:0]). The HPF value is multiplied
-+       by 4, and the low band LPF value, limited to 0 to 7, by 2.
-+   * - 12
-+     - LO doubler band
-+
-+The RF band and mixer band must match, and the LO filter fields should follow
-+the datasheet recommended settings for the LO frequency of each entry.
-+
-+.. flat-table:: Gain LUT header (20 bytes)
-+   :header-rows: 1
-+
-+   * - Offset
-+     - Size
-+     - Field
-+     - Description
-+
-+   * - 0
-+     - 4
-+     - ``magic``
-+     - ``0xAD135560``
-+
-+   * - 4
-+     - 4
-+     - ``crc``
-+     - CRC-32 of the data from offset 8
-+
-+   * - 8
-+     - 2
-+     - ``version``
-+     - ``0x0001``
-+
-+   * - 10
-+     - 1
-+     - ``mode``
-+     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
-+       state machine
-+
-+   * - 11
-+     - 1
-+     - ``load_en``
-+     - 1 to apply the LUT outputs on the LOAD ball rising edges
-+
-+   * - 12
-+     - 1
-+     - ``sm_step``
-+     - State machine step, two's complement, non-zero
-+
-+   * - 13
-+     - 1
-+     - ``sm_offset``
-+     - State machine offset, two's complement
-+
-+   * - 14
-+     - 1
-+     - ``sm_stop``
-+     - State machine stop, 0 to 127
-+
-+   * - 15
-+     - 1
-+     - ``gpo_oe``
-+     - Output enables of GPO_G0 to GPO_G4, bits 0 to 4
-+
-+   * - 16
-+     - 4
-+     - ``reserved``
-+     - Must be zero
-+
-+   * - 20
-+     - 2 x 67
-+     - ``entries``
-+     - Gain LUT entries: DSA2 (bits [7:4]) and DSA1 (bits [3:0]) states,
-+       where each step is 1 dB of attenuation, then the GPO_G0 to GPO_G4
-+       states (bits [4:0])
-+
-+Usage examples
-+--------------
-+
-+Build a gain LUT blob stepping the RF attenuation from 0 dB to -30 dB with the
-+state machine, attenuating with DSA1 first, then DSA2:
-+
-+.. code-block:: python
-+
-+  import struct, zlib
-+
-+  def entry(att_db, gpo=0):
-+      dsa1 = min(att_db, 15)
-+      dsa2 = att_db - dsa1
-+      return bytes([dsa2 << 4 | dsa1, gpo])
-+
-+  # 31 entries, then the unused ones at zero
-+  entries = b"".join(entry(att) for att in range(31)).ljust(67 * 2, b"\0")
-+  # version, mode, load_en, sm_step, sm_offset, sm_stop, gpo_oe, reserved
-+  data = struct.pack(">H6B4x", 1, 2, 0, 1, 0, 30, 0) + entries
-+  crc = zlib.crc32(data, 0xffffffff) ^ 0xffffffff
-+
-+  with open("admv1355-gain.bin", "wb") as f:
-+      f.write(struct.pack(">II", 0xAD135560, crc) + data)
-+
-+Load it, then enable the gain LUT:
-+
-+.. code-block:: bash
-+
-+  echo 1 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-+  cat admv1355-gain.bin > /sys/class/firmware/iio\:device0\:hardwaregain_lut/data
-+  echo 0 > /sys/class/firmware/iio\:device0\:hardwaregain_lut/loading
-+  echo 0 > /sys/bus/iio/devices/iio\:device0/out_altvoltage0_hardwaregain_preset
-+
-+Write -1 to ``out_altvoltage0_hardwaregain_preset`` to disable the gain LUT,
-+before writing ``out_altvoltage0_hardwaregain``.
-+
-+Build a filter LUT blob, hopping across four LO frequencies of the high RF band
-+with the state machine, at the narrow-band LO filter settings of the datasheet
-+Table 17, with the upper sideband in page 0, and the lower sideband in page 1:
-+
-+.. code-block:: python
-+
-+  import struct, zlib
-+
-+  # LO MHz: LO x4, x3, x1, trap and doubler band filters (Table 17)
-+  lo_filters = {
-+      18500: (0x07, 0x04, 0x01, 0x1A7, 0x80),
-+      20000: (0x07, 0x03, 0x01, 0x1A7, 0x80),
-+      22500: (0x07, 0x02, 0x00, 0x1E7, 0x80),
-+      25000: (0x07, 0x00, 0x00, 0x1E7, 0xC0),
-+  }
-+
-+  def entry(lo_mhz, rf_high, upper, phase_i=0x10, phase_q=0x10,
-+            lon_i=0, lon_q=0, dsai=0, dsaq=0, lpf=0, hpf=15, gpo=0):
-+      x4, x3, x1, trap, dbl = lo_filters[lo_mhz]
-+      lo_band = lo_mhz >= 18000
-+      return bytes([
-+          x4, x3, x1, gpo,
-+          trap & 0xFF,
-+          rf_high << 7 | phase_q << 2 | trap >> 8,
-+          lo_band << 7 | rf_high << 6 | upper << 5 | phase_i,
-+          0x00,
-+          lon_i & 0xFF, lon_q & 0xFF,
-+          dsaq << 4 | dsai,
-+          hpf << 4 | lpf,
-+          dbl,
-+      ])
-+
-+  # 32 entries per page, the unused ones at zero
-+  def page(upper):
-+      return b"".join(entry(lo, rf_high=1, upper=upper)
-+                      for lo in lo_filters).ljust(32 * 13, b"\0")
-+
-+  # version, mode, load_en, sm_step, sm_start, sm_stop, sm_wrap, gpo_oe,
-+  # reserved
-+  data = struct.pack(">H7B3x", 1, 2, 0, 1, 0, len(lo_filters) - 1, 0, 0)
-+  data += page(upper=1) + page(upper=0)
-+  crc = zlib.crc32(data, 0xffffffff) ^ 0xffffffff
-+
-+  with open("admv1355-filter.bin", "wb") as f:
-+      f.write(struct.pack(">II", 0xAD1355F0, crc) + data)
-+
-+Each ADD_F4 rising edge steps to the next entry, from 0 to 3 and back to 0.
-+The RF filters are left at their widest settings.
-+
-+Load it, enable the filter LUT with the upper sideband entries of page 0, then
-+switch to the lower sideband entries of page 1:
-+
-+.. code-block:: bash
-+
-+  echo 1 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-+  cat admv1355-filter.bin > /sys/class/firmware/iio\:device0\:filter_lut/data
-+  echo 0 > /sys/class/firmware/iio\:device0\:filter_lut/loading
-+  echo 0 > /sys/bus/iio/devices/iio\:device0/filter_preset
-+  echo 32 > /sys/bus/iio/devices/iio\:device0/filter_preset
-diff --git a/Documentation/iio/index.rst b/Documentation/iio/index.rst
-index 8376c73c29f1..81eda9ae115e 100644
---- a/Documentation/iio/index.rst
-+++ b/Documentation/iio/index.rst
-@@ -38,6 +38,7 @@ Industrial I/O Kernel Drivers
-    adis16475
-    adis16480
-    adis16550
-+   admv1355
-    ads112c14
-    adxl313
-    adxl380
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 10ec4936a40d..4d66a5f0b67f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1933,6 +1933,7 @@ S:	Supported
- W:	https://ez.analog.com/linux-software-drivers
- F:	Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
- F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-+F:	Documentation/iio/admv1355.rst
- F:	drivers/iio/frequency/admv1355.c
- 
- ANALOG DEVICES INC ADMV8818 DRIVER
-
--- 
-2.43.0
+On Fri, Dec 04, 2026 at 11:35:57AM +0000, Cristian Marussi wrote:
+>On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
+>> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
+>> > Hi all,
+>> > 
+>> > At probe, the SCMI clock protocol and clk-scmi discover and register
+>> > every clock the platform reports, whether or not a Linux consumer
+>> > references it. On platforms that report hundreds of clocks, this can
+>> > add tens of milliseconds or more to every boot.
+>> > 
+>> > This is sent as RFC to get feedback on the direction before a final
+>> > version. The questions are listed at the end.
+>> > 
+>> > The problem
+>> > ===========
+>> > 
+>> > For each clock, probe sends a fixed number of messages:
+>> > 
+>> >   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
+>> >   - CLOCK_GET_PERMISSIONS, if the platform supports it
+>> >   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
+>> >   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
+>> >   - CLOCK_RATE_GET, from __clk_core_init() at registration
+>> > 
+>> > The total cost is about N_clocks x messages_per_clock x message_latency.
+>> > It grows with the number of clocks the platform reports, not with the
+>> > number of clocks Linux uses. Three properties make it worth addressing:
+>> > 
+>> > 1. It is paid on every boot. The result does not change between boots
+>> >    with the same firmware, but nothing is cached. Every cold boot, warm
+>> >    reboot or kexec pays it again, and so does every VM that has its own
+>> >    SCMI clock provider.
+>> > 
+>> > 2. It is on the critical path. scmi_clocks_probe() runs synchronously
+>> >    and registers the provider only at the end. Every consumer of an SCMI
+>> >    clock waits for the whole set to be discovered, and through fw_devlink
+>> >    so do the devices that depend on those consumers. A storage controller
+>> >    that needs one clock to mount the root filesystem waits for hundreds.
+>> > 
+>> > 3. Most of the work is for clocks Linux has no use for. SoCs that run
+>> >    several agents or partitions on one SCMI server often report the full
+>> >    clock space to every agent. An agent may have only a dozen clocks
+>> >    referenced in its device tree, and may not even be allowed to control
+>> >    the others, but it still discovers and registers all of them.
+>> > 
+>> > clk_disable_unused() adds to this. It walks every registered clock and,
+>> > for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
+>> > including clocks Linux can never disable.
+>> 
+>> Hi Sudeep, Cristian, Stephen, Brian,
+>> 
+>
+>Hi,
+>
+>this seems to me in general a good optimization for a known issue in
+>the scenario you described; the concern, and the source of never-ending
+>debate around this kind of SCMI issues, is usually WHY the FW is exposing
+>such a huge set of clock to the SCMI agent for no use ?
+>
+>Ideally the SCMI point of view is that a clock (or any other SCMI
+>resource in these regards...this has really been raised before for other
+>protocols) that is not supposed to be used at all in any capacity by a
+>specific agent should be hidden by the SCMI platform server from the view
+>of that agent, since the SCNI server is supposed to present a per-agent
+>view of strictly the resources needed by each agent....
+>....this has been usually ignored on a number of FW implentation to
+>ease the implementation itself, but is means basically that you are
+>presenting a set of non-contiguosly numbered IDs for such resources...
+>
+>...so if we are gonna allow programatically such partially out-of-spec
+>behaviour and employ this optimization, we have to reason about what
+>could go wrong while doing that, since most of the protocol enumeration
+>logic across all the SCMI stack has been originally written assuming a
+>set of contiguos resources...I am not saying that is necesarily broken
+>all over the place but it is worth considering...
 
 
+Geert Uytterhoeven is developing an platform layer for R-Car. I think
+that's what SCMI tries to avoid in the beginning.
+
+https://lore.kernel.org/arm-scmi/49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com/T/#m120a0fd5535238a28be669b035ebb3801b515f38
+Unfortunately we encountered several issues with this:
+  - The clock, reset, and power domain IDs are not stable by design,
+    causing DT incompatibilities.
+    SCMI requires that the ID space exposed to an agent (i.e. Linux)
+    starts at zero and is contiguous.  Hence any change in system
+    partitioning (Application CPU core vs. Realtime CPU core,
+    virtualization, ...) may mean a renumbering of all SCMI IDs,
+    implying a massive change to the DT.
+
+
+
+So, Linux should see a fixed ID list that survives different partition
+setup. Or pre-Linux loader should dynamically update DTB(not good).
+
+Regards
+Peng
+
+>
+>Thanks,
+>Cristian
+>
