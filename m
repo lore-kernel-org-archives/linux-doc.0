@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796689669;
-	b=UPqTscM2AwO9Iep6n5ZMcJmAmtUGrKLYRY5hfTDP49HQBn7nW5viYJGDdtZXJz7wC1ox
-	 ePIN1G47ZBbV1Q++RRoi1E4wzZPVB2X4dxfqtYNt/VePK7CSwgbRVQ65gj3fa3TiX41fr
-	 j4p2f6mBDUd9cbw/nP+Oq/4gCs6MVEKtYvcbf1d4QODqfhbyoe7Y8lyD7t1axy5sSq2Uh
-	 gIVEhLfgEv1qdXNFGvKuFZzfOoVUCuxS3IAK2G4ZzEziE+BPgfBodhkNVYmE6aZK0nIRz
-	 hO8XGAXTVJK3ZqlBb0efrPnbuV+HyDRcCYYqhvYcLewBFmjsaQ7nPPA2nQq3Is1MCBA==
+	b=3fXA/Rot5w0epY//bDZ7xXNlLVtw2YB+qp7Hd9SRUaHgmFisy0Qj2ZfEmkGakaVe+eMS
+	 Ui6XX7waS4aHi5jiKKXKlaOo9zs8Z5Zac4M0fy2Jf/oty8/Ih2PiSnQkI6TgqCovp1ERa
+	 uzTvAbW1laB7IaTuyBuYjAPERaNiFFOD+mhsLLc6uBzxutEGnizqZaf3FL80lTVSqLiFI
+	 J2LUEFjt5yzWDY2erotmmMEozS1TEOAYTaEwUOgayKFDAm+ErFMj2QDDBnZvwbD1SXsiJ
+	 oyO6NCpUZzZVc4ygoQZM4U/5fN4YFdmhHJvfapqXKZYQXhTBdXeTtoQsrwY1D21efPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796689669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=0iEwl/cWIQgOOJ2G+FZoDl56Ic6Rf+asp1CKBbZXEmU=;
-	b=nTipbYKDgYaUbOSrfeh7dq4rhbmapPetKjyX4fUpIYGGlknKb5aFk2EW86P+2+A3EzeQ
-	 FsfJkPpSjf+0k/vt6nCWR2JzZxqrsRnBF8CZ7DjeB5+gdEqN0shrlszXYlSqTFUFh6iDp
-	 cQMenXueaArujRZsPvoa4t2fKpo4IyqcYo35Rl32GvKdpSEBMKLxKtSkrWiuCEzGPPygy
-	 TnOoVmKd6hSjsGeKGni7TAMdCl0EnZti6bzMAkeT/9a7+Y9xZGjXDaM6K++7fkIhuLwih
-	 tY4ORTMw2bGFqZb+2c/zWqZ4/BgOYgUzrqBHX8t1aWGfIqt1d84SZ0PrWKJADhXA+lA==
+	bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
+	b=KwpGGAbjrjgtwyEFCSqAIzTNiPuRKXtLjtorlrV0q6gk8Y28T++GT8j4W5Q7RdNN9MXT
+	 WkaVwro+HtbLzFVSeBqefQ4Ba2Y974Rr1Mlo3HOjDaOTbV8C8XmlFHzfNO/4WHdIGCA+3
+	 7xdd80rZn3+s6Q596B4/iHqQCvz0U4phVk41lE6m6HBruvNZlBCACi3wILsXC5WWFUBl0
+	 8R1mTSnxEfcJldUBsLOjh/qI/3hjvMgXGsqH8QcOS4ARMQMVAFeXLJMndkvSj0OI5e7ac
+	 3Gp3W5tQ67r/z0x+N2tj43DhP2Q0D6qkf/oUsOb9aZjA+jmUBgq1Sb4xxBZk2ke6+aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AHSG916V;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="V2kGoDy/";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D8606A689
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 00:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1D8606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652C2606A6AC
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 00:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 652C2606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AHSG916V
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso413619eec.1
-        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 16:27:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V2kGoDy/
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38355b03cb8so2906137eec.0
+        for <linux-doc@vger.kernel.org>; Mon, 07 Dec 2026 16:27:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796689667; x=1797294467; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796689669; x=1797294469; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0iEwl/cWIQgOOJ2G+FZoDl56Ic6Rf+asp1CKBbZXEmU=;
-        b=AHSG916VOATPA90YfapOfe/QgxJSzKO6DhnDz0kfoSaCzTQB7cLM8cfUGfF4e3EJJa
-         RYdT3BB30yFGxPC+fWeQN8iCwOEWUImmGfkiBME6DfJA0q/w9F9EjJZhd24aBc1uZCoj
-         UnYllkwg4TU3bnX17U4cN4gMIdxLSoMmFvatLnBwPTMH36qy7xFeHCC1CS6yoebXQE3K
-         x5o0ppafkj2QFWKrM+1XDfm9fXzmYUI1TzFtBs8x34DvQJqPb3AkwTM580tov+9VYdFW
-         piE/fwDNOYLP10OVW9mDfWYAcqrNDMnQ0wY56n/HT64/xP21rB0fc2saC1BBf423Iyzx
-         F8oQ==
+        bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
+        b=V2kGoDy/f6mTNoONPcX80YRv8YtYbGddNWDZHc7v4dT+mWtEzSh3wDWOLNHlXTrWQO
+         P/T7q4ozD0GomuOrJLx7caVMAihTeG8apqrj2qDfOITTFxPsEneMAFAE67tXYxh2jeGH
+         G0aiAa43eqJRgUA0zFBqX7ymcuUeMEs7Kcaw4EpoSZYS60XNQFP9ApOWDljJG3c8cwwK
+         4Zd6ox2Wct4wTsg4Z65tbWlrd8AttL80U3UY6kOix95CT87+XVpQ+csSR4+FOp31P8sZ
+         kO0YegScfFM5vyo9cn4cRtqTUu34scKJ+j8y4T0ZvYAGazsoKHvCIXGAZPA84MczwN7K
+         85Iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689667; x=1797294467;
+        d=1e100.net; s=20260707; t=1796689669; x=1797294469;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0iEwl/cWIQgOOJ2G+FZoDl56Ic6Rf+asp1CKBbZXEmU=;
-        b=fSNEPMuIdR765oZXHcwB8UmSEFG4veP6cFu3p8MXq4Ssr0qvLetNKR6MqYalaAmDK0
-         q7ntLvMAZ5YJP6dpJEzVXmXgCDhhsFAMhxXTlYHch3A/UBwAY87b9QLevifWvccwkvpt
-         MiB5SrL2b6YaYkBJwoJi9Hb2aOP//nD+g3DhteCgAcm5ft0M88HFRkqBvIb55q8ye7k9
-         DiLOJ5j7mp5zeX0mFJBmu8UGKgqxvdXNgWMsAdM8Z2I9olOAHyF+zynt1mQs6hJUN6wW
-         c8Rorl9dRNN6rwXYFdM71R79gjBX9rIY+Rgk8G/ZXLKbTDF8LQz3j2gkA1eDty347QeV
-         FpDw==
-X-Forwarded-Encrypted: i=1; AL+hErGFmFteT2M7r0Ly9A37upP1qka3PxgO4Fh6c126nlvUdASdx9oOaQX9FZj2q/2++2tG3p1PYnZqBqk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiZ/6Oc8unEZeL51bR3HytpMm2gv2rY6u0FepBIE+wHOutHNsF
-	+Ti9Au9/LN+B0HVTw0Jo4NLpGRH6O62kQzPN2H79E30BOpnYJPz9BofaX0TBCk8dE3JVaxOOGkp
-	Z9YBQxv/JrETq8PC0ATlpxa2e0e/WbQ==
-X-Received: from dydd11.prod.google.com ([2002:a05:693c:61cb:b0:36a:209:2e4])
+        bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
+        b=aG0H0RCwXA0NNTgnFnDjrPqHOo8uLF+3gUK88HCgQvzKn4y2MiZaMkRF2eRq27Ax7K
+         LvT+uRNCNQmpb1sDxMGJYWaRIbwmmn1A/mRFcQRdO7gHRNI7igpSyo3hzc08k98T0aZx
+         wFUtOTf/oeT4QnhfhNqwQ2NDe2MQiyO+z35J3wsvqlHOBz8zifjK4twl+e0pyLzeopXM
+         JTtUs/+Lp5LKvlAQTxTvxMKJ0TBZo0OZMbpedqD4Tv2oCrqPBI7GC2bqV/ndX0IK5S2Q
+         65GPnGO80cSAAO3nyNoeFvS1AYtc8YcLF9dTKdhA6hm9+hrw715PlhqJQuIZI21hFIcG
+         kbdA==
+X-Forwarded-Encrypted: i=1; AL+hErEHgXgUzUxeqMlarTE3jhBcoRa8jdBzPamH7bwwXblSS4nfwf2tJlhW2vto5ASkqTPss4nY8W3+AM4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/louMyqf8WwU63z+zrfclFgYZlQt+D5QCIwrYMBN5zj7l7ob2f
+	49JO1MpcjtyCalk6coV18noEW8uGMxVlpPhEVP3xJXvKYzGrVlSBQGbEpMCxf+rZx5quSjSfdv9
+	ivtvway7fIcSNv+IQPzefGCsh+Tednw==
+X-Received: from dlev17-n2.prod.google.com ([2002:a05:701b:4651:20b0:1b5:9e8:8738])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:da85:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38751fc3beamr12710468eec.4.1796689667074;
- Mon, 07 Dec 2026 16:27:47 -0800 (PST)
-Date: Tue,  8 Dec 2026 00:27:03 +0000
+ 2002:a05:7022:ea55:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b5ed0cb45emr4318790c88.11.1796689668110;
+ Mon, 07 Dec 2026 16:27:48 -0800 (PST)
+Date: Tue,  8 Dec 2026 00:27:04 +0000
 In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208002704.2542659-1-samagazaryan@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208002704.2542659-4-samagazaryan@google.com>
-Subject: [PATCH v6 3/4] docs: userspace-api: i3c: document the i3cdev interface
+Message-ID: <20261208002704.2542659-5-samagazaryan@google.com>
+Subject: [PATCH v6 4/4] tools: i3c: add i3ctransfer utility
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
 Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
@@ -103,324 +103,581 @@ Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>,
 	linux-renesas-soc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Document the character device interface that i3cdev provides: which
-targets it binds to, how its device nodes are named, read() and write(),
-the I3C_IOC_GET_CAPS and I3C_IOC_XFER ioctls and their limits, the
-errors they return, and an example program.
+Add the i3ctransfer userspace utility to tools/i3c/ for testing and
+interacting with I3C target devices via /dev/bus/i3c/* character
+devices.
+
+Based on the i3ctransfer tool from i3c-tools by Vitor Soares, updated
+for the unified I3C_IOC_XFER UAPI (struct i3c_ioc_xfer) and
+I3C_IOC_GET_CAPS:
+  - Supports SDR and HDR (HDR-DDR, HDR-TSP, HDR-TSL) transfer modes
+    via -m/--mode and -c/--command options.
+  - Reports actual_len bytes received on read transfers.
+  - Queries and prints device capabilities via -C/--caps.
 
 Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
 ---
- Documentation/userspace-api/i3c/i3cdev.rst | 257 +++++++++++++++++++++
- Documentation/userspace-api/i3c/index.rst  |  10 +
- Documentation/userspace-api/index.rst      |   1 +
- MAINTAINERS                                |   1 +
- 4 files changed, 269 insertions(+)
- create mode 100644 Documentation/userspace-api/i3c/i3cdev.rst
- create mode 100644 Documentation/userspace-api/i3c/index.rst
+ MAINTAINERS             |   1 +
+ tools/Makefile          |  13 +-
+ tools/i3c/.gitignore    |   3 +
+ tools/i3c/Build         |   1 +
+ tools/i3c/Makefile      |  58 ++++++
+ tools/i3c/i3ctransfer.c | 385 ++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 455 insertions(+), 6 deletions(-)
+ create mode 100644 tools/i3c/.gitignore
+ create mode 100644 tools/i3c/Build
+ create mode 100644 tools/i3c/Makefile
+ create mode 100644 tools/i3c/i3ctransfer.c
 
-diff --git a/Documentation/userspace-api/i3c/i3cdev.rst b/Documentation/userspace-api/i3c/i3cdev.rst
-new file mode 100644
-index 000000000000..33abd0e0f150
---- /dev/null
-+++ b/Documentation/userspace-api/i3c/i3cdev.rst
-@@ -0,0 +1,257 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================
-+I3C device interface
-+====================
-+
-+The i3cdev driver (``CONFIG_I3CDEV``) gives userspace access to selected
-+I3C targets through character devices, so that a userspace program can
-+talk to a target that has no kernel driver of its own.
-+
-+Which targets are exposed
-+=========================
-+
-+i3cdev is a regular I3C device driver. It binds only to targets that match
-+its ID table, which currently covers OCP Secure Firmware Recovery targets
-+(DCR 0xBD). A target that matches no entry, or that is bound to another
-+driver, is not exposed. The I3C controller, CCCs and dynamic address
-+assignment are never exposed.
-+
-+Device nodes
-+============
-+
-+Each bound target gets a character device named after the target's device
-+in sysfs::
-+
-+  /dev/bus/i3c/<bus>-<pid>
-+
-+where ``<bus>`` is the bus number and ``<pid>`` is the target's 48-bit
-+Provisioned ID in hexadecimal, for example ``/dev/bus/i3c/0-4cc00000001``.
-+The device belongs to the ``i3cdev`` class, so udev rules can match on
-+``SUBSYSTEM=="i3cdev"`` to set permissions.
-+
-+If the target goes away while the node is open, further calls on it fail
-+with ``ENODEV``.
-+
-+read() and write()
-+==================
-+
-+``read()`` and ``write()`` each perform a single private SDR transfer to the
-+target. A call with a count of zero returns 0 without a transfer. Transfers
-+have no file position, so ``pread()`` and ``pwrite()`` fail with ``ESPIPE``.
-+
-+``read()`` transfers at most 65535 bytes and asks for at most
-+``max_read_len`` bytes, so a larger buffer is not an error. It returns the
-+number of bytes the target actually sent, which can be fewer than requested.
-+
-+``write()`` fails with ``EMSGSIZE`` if the data is longer than 65535 bytes
-+or longer than ``max_write_len``, rather than send a truncated message.
-+Both limits are described below.
-+
-+ioctl() commands
-+================
-+
-+The commands and structures are defined in ``<linux/i3c/i3cdev.h>``.
-+
-+I3C_IOC_GET_CAPS
-+----------------
-+
-+Reports what the interface supports for this target::
-+
-+  struct i3c_ioc_caps caps = { .size = sizeof(caps) };
-+
-+  ioctl(fd, I3C_IOC_GET_CAPS, &caps);
-+
-+Before the call, set ``size`` to the size of ``struct i3c_ioc_caps`` as the
-+program knows it. Values smaller than ``I3C_IOC_CAPS_SIZE_VER0`` fail with
-+``EINVAL``, and values larger than the page size fail with ``E2BIG``. The
-+kernel fills in at most ``size`` bytes, zeroes any trailing bytes it does not
-+know about, and sets ``size`` to the number of bytes it filled in. This lets
-+new fields be appended to the structure later.
-+
-+``xfer_modes``
-+  Bit N is set if ``I3C_IOC_XFER`` can use transfer mode N
-+  (``enum i3c_xfer_mode``) with this target. ``1U << I3C_SDR`` is always set.
-+  An HDR mode is set only if the target and its controller both support it
-+  and the bus configuration allows it.
-+
-+``features``
-+  Bitmask of ``I3C_CAP_*`` values. ``I3C_CAP_XFER`` means ``I3C_IOC_XFER``
-+  is supported.
-+
-+``max_xfers``
-+  Maximum number of transfers in one ``I3C_IOC_XFER`` call.
-+
-+``max_total_len``
-+  Maximum total length, in bytes, of the data buffers of all transfers in
-+  one ``I3C_IOC_XFER`` call.
-+
-+``max_write_len``
-+  Maximum length, in bytes, of one SDR write: the smaller of the target's
-+  maximum write length (MWL) and the controller's limit, or 0 if neither
-+  reports one. Longer SDR writes fail with ``EMSGSIZE``.
-+
-+``max_read_len``
-+  Maximum length, in bytes, of one SDR read: the smaller of the target's
-+  maximum read length (MRL) and the controller's limit, or 0 if neither
-+  reports one. Longer SDR reads in ``I3C_IOC_XFER`` fail with ``EMSGSIZE``,
-+  and ``read()`` asks for at most this many bytes. The target may still end
-+  a read early, so check ``actual_len``.
-+
-+``max_write_len`` and ``max_read_len`` apply to each transfer on its own, and
-+a value of 0 means no such limit is enforced. A controller may not be able to
-+handle several transfers in one ``I3C_IOC_XFER`` call even if each of them
-+fits, in which case it fails the call.
-+
-+I3C_IOC_XFER(N)
-+---------------
-+
-+Performs ``N`` transfers to the target as one sequence. In SDR mode there is
-+a repeated START between transfers and a STOP after the last one. For
-+example, a program can write a register address and then read the register
-+without releasing the bus::
-+
-+  struct i3c_ioc_xfer xfers[N];
-+
-+  ioctl(fd, I3C_IOC_XFER(N), xfers);
-+
-+One call can carry at most ``max_xfers`` transfers and at most
-+``max_total_len`` bytes of data in total, as reported by
-+``I3C_IOC_GET_CAPS``. More transfers fail with ``EINVAL``, and more data
-+fails with ``EMSGSIZE``. In SDR mode, writes longer than ``max_write_len``
-+and reads longer than ``max_read_len`` also fail with ``EMSGSIZE``.
-+
-+Each element of ``xfers`` describes one transfer:
-+
-+``data``
-+  Pointer to the transmit or receive buffer, cast to ``__u64``.
-+
-+``len``
-+  Length of the buffer, in bytes. Must not be zero.
-+
-+``actual_len``
-+  Set by the kernel after a read to the number of bytes actually received.
-+
-+``direction``
-+  In SDR mode, ``I3C_DEV_DIR_WRITE`` or ``I3C_DEV_DIR_READ``.
-+
-+``cmd``
-+  In HDR modes, the command code: ``0x00`` to ``0x7f`` for a write and
-+  ``0x80`` to ``0xff`` for a read. Shares storage with ``direction``.
-+
-+``mode``
-+  The transfer mode, one of ``enum i3c_xfer_mode``. All transfers in one
-+  call must use the same mode.
-+
-+``pad``
-+  Reserved, must be zero.
-+
-+Return values
-+=============
-+
-+On success, ``read()`` and ``write()`` return the number of bytes
-+transferred and the ioctl commands return 0. On failure, they return -1 and
-+set ``errno``:
-+
-+``EINVAL``
-+  Invalid arguments, for example an unknown or mixed transfer mode, a zero
-+  length, an invalid direction, non-zero ``pad``, more than ``max_xfers``
-+  transfers or a ``size`` that is too small.
-+
-+``EMSGSIZE``
-+  The transfers in one call carry more than ``max_total_len`` bytes in
-+  total, an SDR write is longer than ``max_write_len``, an SDR read in
-+  ``I3C_IOC_XFER`` is longer than ``max_read_len``, or ``write()`` was given
-+  more than 65535 bytes.
-+
-+``E2BIG``
-+  The ``size`` passed to ``I3C_IOC_GET_CAPS`` is too large.
-+
-+``EOPNOTSUPP``
-+  The requested HDR mode is not set in ``xfer_modes``, or the controller
-+  cannot handle that many transfers, or that much data, in one call.
-+
-+``ENODEV``
-+  The target is gone.
-+
-+``EFAULT``
-+  A userspace pointer is invalid.
-+
-+``ENOMEM``
-+  Out of memory.
-+
-+``EIO``, ``ETIMEDOUT``
-+  The transfer failed on the bus, for example because the target did not
-+  acknowledge it.
-+
-+``ENOTTY``
-+  Unknown ioctl command.
-+
-+``ESPIPE``
-+  ``pread()`` or ``pwrite()`` was used.
-+
-+Other errors reported by the controller driver are passed through, for
-+example ``ENXIO`` when a target does not acknowledge its address on some
-+controllers.
-+
-+Example
-+=======
-+
-+Write a one-byte register address to a target, then read two bytes back::
-+
-+  #include <fcntl.h>
-+  #include <stdint.h>
-+  #include <stdio.h>
-+  #include <sys/ioctl.h>
-+  #include <unistd.h>
-+  #include <linux/i3c/i3cdev.h>
-+
-+  int main(void)
-+  {
-+          uint8_t reg = 0x10, val[2];
-+          struct i3c_ioc_xfer xfers[2] = {
-+                  {
-+                          .data = (uintptr_t)&reg,
-+                          .len = sizeof(reg),
-+                          .direction = I3C_DEV_DIR_WRITE,
-+                          .mode = I3C_SDR,
-+                  },
-+                  {
-+                          .data = (uintptr_t)val,
-+                          .len = sizeof(val),
-+                          .direction = I3C_DEV_DIR_READ,
-+                          .mode = I3C_SDR,
-+                  },
-+          };
-+          unsigned int i;
-+          int fd;
-+
-+          fd = open("/dev/bus/i3c/0-4cc00000001", O_RDWR);
-+          if (fd < 0) {
-+                  perror("open");
-+                  return 1;
-+          }
-+
-+          if (ioctl(fd, I3C_IOC_XFER(2), xfers) < 0) {
-+                  perror("I3C_IOC_XFER");
-+                  close(fd);
-+                  return 1;
-+          }
-+
-+          /* The target may end the read early */
-+          printf("read %u bytes:", xfers[1].actual_len);
-+          for (i = 0; i < xfers[1].actual_len; i++)
-+                  printf(" %02x", val[i]);
-+          printf("\n");
-+          close(fd);
-+          return 0;
-+  }
-+
-+Sharing a target
-+================
-+
-+Several processes can open the same node. Each ``I3C_IOC_XFER`` call runs as
-+one sequence on the bus, but separate calls are not atomic with respect to
-+each other. Programs that share a target and depend on state kept in it
-+between calls must coordinate, for example with ``flock(2)`` on the device
-+node.
-diff --git a/Documentation/userspace-api/i3c/index.rst b/Documentation/userspace-api/i3c/index.rst
-new file mode 100644
-index 000000000000..22bf6e717e31
---- /dev/null
-+++ b/Documentation/userspace-api/i3c/index.rst
-@@ -0,0 +1,10 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+===
-+I3C
-+===
-+
-+.. toctree::
-+   :maxdepth: 1
-+
-+   i3cdev
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a8..eae4c3ac84ea 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -49,6 +49,7 @@ Devices and I/O
-    dma-buf-alloc-exchange
-    fwctl/index
-    gpio/index
-+   i3c/index
-    iommufd
-    media/index
-    dcdbas
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 536606d75df8..7eb9d7cd86d5 100644
+index 7eb9d7cd86d5..3305808521f5 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12721,6 +12721,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux.git
- F:	Documentation/ABI/testing/sysfs-bus-i3c
- F:	Documentation/devicetree/bindings/i3c/
- F:	Documentation/driver-api/i3c
-+F:	Documentation/userspace-api/i3c/
- F:	drivers/i3c/
+@@ -12726,6 +12726,7 @@ F:	drivers/i3c/
  F:	include/dt-bindings/i3c/
  F:	include/linux/i3c/
+ F:	include/uapi/linux/i3c/
++F:	tools/i3c/
+ 
+ IBM Operation Panel Input Driver
+ M:	Eddie James <eajames@linux.ibm.com>
+diff --git a/tools/Makefile b/tools/Makefile
+index cb40961a740f..7c17e7555fd7 100644
+--- a/tools/Makefile
++++ b/tools/Makefile
+@@ -20,6 +20,7 @@ help:
+ 	@echo '  freefall               - laptop accelerometer program for disk protection'
+ 	@echo '  gpio                   - GPIO tools'
+ 	@echo '  hv                     - tools used when in Hyper-V clients'
++	@echo '  i3c                    - I3C tools'
+ 	@echo '  iio                    - IIO tools'
+ 	@echo '  intel-speed-select     - Intel Speed Select tool'
+ 	@echo '  kvm_stat               - top-like utility for displaying kvm statistics'
+@@ -70,7 +71,7 @@ acpi: FORCE
+ cpupower: FORCE
+ 	$(call descend,power/$@)
+ 
+-counter dma firewire hv guest bootconfig spi usb virtio mm bpf iio gpio objtool leds wmi firmware debugging tracing: FORCE
++counter dma firewire hv guest bootconfig spi usb virtio mm bpf i3c iio gpio objtool leds wmi firmware debugging tracing: FORCE
+ 	$(call descend,$@)
+ 
+ bpf/%: FORCE
+@@ -126,7 +127,7 @@ ynl: FORCE
+ all: acpi counter cpupower dma gpio hv firewire \
+ 		perf selftests bootconfig spi turbostat usb \
+ 		virtio mm bpf x86_energy_perf_policy \
+-		tmon freefall iio objtool kvm_stat wmi \
++		tmon freefall i3c iio objtool kvm_stat wmi \
+ 		debugging tracing thermal thermometer thermal-engine ynl
+ 
+ acpi_install:
+@@ -135,7 +136,7 @@ acpi_install:
+ cpupower_install:
+ 	$(call descend,power/$(@:_install=),install)
+ 
+-counter_install dma_install firewire_install gpio_install hv_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
++counter_install dma_install firewire_install gpio_install hv_install i3c_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
+ 	$(call descend,$(@:_install=),install)
+ 
+ selftests_install:
+@@ -166,7 +167,7 @@ ynl_install:
+ 	$(call descend,net/$(@:_install=),install)
+ 
+ install: acpi_install counter_install cpupower_install dma_install gpio_install \
+-		hv_install firewire_install iio_install \
++		hv_install firewire_install i3c_install iio_install \
+ 		perf_install selftests_install turbostat_install usb_install \
+ 		virtio_install mm_install bpf_install x86_energy_perf_policy_install \
+ 		tmon_install freefall_install objtool_install kvm_stat_install \
+@@ -179,7 +180,7 @@ acpi_clean:
+ cpupower_clean:
+ 	$(call descend,power/cpupower,clean)
+ 
+-counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
++counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean i3c_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
+ 	$(call descend,$(@:_clean=),clean)
+ 
+ libapi_clean:
+@@ -227,7 +228,7 @@ ynl_clean:
+ 
+ clean: acpi_clean counter_clean cpupower_clean dma_clean hv_clean firewire_clean \
+ 		perf_clean selftests_clean turbostat_clean bootconfig_clean spi_clean usb_clean virtio_clean \
+-		mm_clean bpf_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
++		mm_clean bpf_clean i3c_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
+ 		freefall_clean build_clean libbpf_clean libsubcmd_clean \
+ 		gpio_clean objtool_clean leds_clean wmi_clean firmware_clean debugging_clean \
+ 		intel-speed-select_clean tracing_clean thermal_clean thermometer_clean thermal-engine_clean \
+diff --git a/tools/i3c/.gitignore b/tools/i3c/.gitignore
+new file mode 100644
+index 000000000000..c915c062a04b
+--- /dev/null
++++ b/tools/i3c/.gitignore
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++i3ctransfer
++include/
+diff --git a/tools/i3c/Build b/tools/i3c/Build
+new file mode 100644
+index 000000000000..6a22328ad983
+--- /dev/null
++++ b/tools/i3c/Build
+@@ -0,0 +1 @@
++i3ctransfer-y += i3ctransfer.o
+diff --git a/tools/i3c/Makefile b/tools/i3c/Makefile
+new file mode 100644
+index 000000000000..104119516c64
+--- /dev/null
++++ b/tools/i3c/Makefile
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: GPL-2.0-only
++include ../scripts/Makefile.include
++
++bindir ?= /usr/bin
++
++ifeq ($(srctree),)
++srctree := $(patsubst %/,%,$(dir $(CURDIR)))
++srctree := $(patsubst %/,%,$(dir $(srctree)))
++endif
++
++# Do not use make's built-in rules
++# (this improves performance and avoids hard-to-debug behaviour);
++MAKEFLAGS += -r
++
++override CFLAGS += -O2 -Wall -g -D_GNU_SOURCE -I$(OUTPUT)include
++
++ALL_TARGETS := i3ctransfer
++ALL_PROGRAMS := $(patsubst %,$(OUTPUT)%,$(ALL_TARGETS))
++
++all: $(ALL_PROGRAMS)
++
++export srctree OUTPUT CC LD CFLAGS
++include $(srctree)/tools/build/Makefile.include
++
++#
++# We need the following to be outside of kernel tree
++#
++$(OUTPUT)include/linux/i3c: ../../include/uapi/linux/i3c
++	mkdir -p $(OUTPUT)include/linux/i3c 2>&1 || true
++	ln -sf $(CURDIR)/../../include/uapi/linux/i3c/i3cdev.h $@
++
++prepare: $(OUTPUT)include/linux/i3c
++
++#
++# i3ctransfer
++#
++I3CTRANSFER_IN := $(OUTPUT)i3ctransfer-in.o
++$(I3CTRANSFER_IN): prepare FORCE
++	$(Q)$(MAKE) $(build)=i3ctransfer
++$(OUTPUT)i3ctransfer: $(I3CTRANSFER_IN)
++	$(QUIET_LINK)$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
++
++clean:
++	rm -f $(ALL_PROGRAMS)
++	rm -rf $(OUTPUT)include/
++	find $(or $(OUTPUT),.) -name '*.o' -delete
++	find $(or $(OUTPUT),.) -name '\.*.o.d' -delete
++	find $(or $(OUTPUT),.) -name '\.*.o.cmd' -delete
++
++install: $(ALL_PROGRAMS)
++	install -d -m 755 $(DESTDIR)$(bindir);		\
++	for program in $(ALL_PROGRAMS); do		\
++		install $$program $(DESTDIR)$(bindir);	\
++	done
++
++FORCE:
++
++.PHONY: all install clean FORCE prepare
+diff --git a/tools/i3c/i3ctransfer.c b/tools/i3c/i3ctransfer.c
+new file mode 100644
+index 000000000000..a98348d0a649
+--- /dev/null
++++ b/tools/i3c/i3ctransfer.c
+@@ -0,0 +1,385 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2019 Synopsys, Inc. and/or its affiliates.
++ * Copyright (c) 2026 Google LLC
++ *
++ * Author: Vitor Soares <vitor.soares@synopsys.com>
++ */
++
++#include <errno.h>
++#include <fcntl.h>
++#include <getopt.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++
++#include <linux/i3c/i3cdev.h>
++
++#define VERSION "0.2"
++
++static const char *sopts = "d:m:c:r:w:Cvh";
++static const struct option lopts[] = {
++	{"device",		required_argument,	NULL,	'd' },
++	{"mode",		required_argument,	NULL,	'm' },
++	{"command",		required_argument,	NULL,	'c' },
++	{"read",		required_argument,	NULL,	'r' },
++	{"write",		required_argument,	NULL,	'w' },
++	{"caps",		no_argument,		NULL,	'C' },
++	{"help",		no_argument,		NULL,	'h' },
++	{"version",		no_argument,		NULL,	'v' },
++	{0, 0, 0, 0}
++};
++
++static void print_usage(const char *name)
++{
++	fprintf(stderr, "usage: %s options...\n", name);
++	fprintf(stderr, "  options:\n");
++	fprintf(stderr, "    -d --device  <dev>    device to use.\n");
++	fprintf(stderr,
++		"    -m --mode    <mode>   sdr (default), hdr-ddr, hdr-tsp, hdr-tsl.\n");
++	fprintf(stderr,
++		"    -c --command <cmd>    HDR command byte (0x00-0x7f W, 0x80-0xff R).\n");
++	fprintf(stderr, "    -r --read    <len>    read data length in bytes.\n");
++	fprintf(stderr,
++		"    -w --write   <block>  write comma-separated bytes (e.g. 0x01,0x02).\n");
++	fprintf(stderr,
++		"    -C --caps             query and print device capabilities.\n");
++	fprintf(stderr, "    -h --help             output usage message and exit.\n");
++	fprintf(stderr, "    -v --version          output version number and exit.\n");
++}
++
++static int parse_mode(const char *arg, uint8_t *mode)
++{
++	char *endptr;
++	long val;
++
++	if (!strcmp(arg, "sdr")) {
++		*mode = I3C_SDR;
++		return 0;
++	}
++	if (!strcmp(arg, "hdr-ddr") || !strcmp(arg, "ddr")) {
++		*mode = I3C_HDR_DDR;
++		return 0;
++	}
++	if (!strcmp(arg, "hdr-tsp") || !strcmp(arg, "tsp")) {
++		*mode = I3C_HDR_TSP;
++		return 0;
++	}
++	if (!strcmp(arg, "hdr-tsl") || !strcmp(arg, "tsl")) {
++		*mode = I3C_HDR_TSL;
++		return 0;
++	}
++
++	val = strtol(arg, &endptr, 0);
++	if (endptr != arg && *endptr == '\0' &&
++	    (val == I3C_HDR_DDR ||
++	     val == I3C_HDR_TSP ||
++	     val == I3C_HDR_TSL ||
++	     val == I3C_SDR)) {
++		*mode = (uint8_t)val;
++		return 0;
++	}
++
++	fprintf(stderr, "Error: invalid transfer mode '%s'\n", arg);
++	return -1;
++}
++
++static int rx_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
++			   uint8_t mode, int cmd)
++{
++	char *endptr;
++	uint8_t *tmp;
++	long len;
++
++	len = strtol(arg, &endptr, 0);
++	if (endptr == arg || *endptr != '\0' || len <= 0 || len > UINT16_MAX) {
++		fprintf(stderr, "Error: invalid read length '%s'\n", arg);
++		return -1;
++	}
++
++	if (mode == I3C_SDR) {
++		xfer->direction = I3C_DEV_DIR_READ;
++	} else {
++		if (cmd < 0 || !(cmd & 0x80)) {
++			fprintf(stderr,
++				"Error: HDR read requires command (-c) in range 0x80..0xff\n");
++			return -1;
++		}
++		xfer->cmd = (uint8_t)cmd;
++	}
++
++	tmp = calloc(len, sizeof(uint8_t));
++	if (!tmp)
++		return -1;
++
++	xfer->mode = mode;
++	xfer->len = (uint16_t)len;
++	xfer->data = (uintptr_t)tmp;
++
++	return 0;
++}
++
++static int w_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
++			  uint8_t mode, int cmd)
++{
++	char *data_ptrs[256];
++	int len, i = 0;
++	char *p, *tok;
++	uint8_t *tmp;
++
++	if (mode == I3C_SDR) {
++		xfer->direction = I3C_DEV_DIR_WRITE;
++	} else {
++		if (cmd < 0 || (cmd & 0x80)) {
++			fprintf(stderr,
++				"Error: HDR write requires command (-c) in range 0x00..0x7f\n");
++			return -1;
++		}
++		xfer->cmd = (uint8_t)cmd;
++	}
++
++	if (!*arg) {
++		fprintf(stderr, "Error: empty write data block\n");
++		return -1;
++	}
++
++	p = arg;
++	while ((tok = strsep(&p, ",")) != NULL) {
++		if (i >= 256) {
++			fprintf(stderr,
++				"Error: write data block exceeds 256 bytes\n");
++			return -1;
++		}
++		data_ptrs[i++] = tok;
++	}
++
++	tmp = calloc(i, sizeof(uint8_t));
++	if (!tmp)
++		return -1;
++
++	for (len = 0; len < i; len++) {
++		char *endptr;
++		long val = strtol(data_ptrs[len], &endptr, 0);
++
++		if (endptr == data_ptrs[len] || *endptr != '\0' ||
++		    val < 0 || val > UINT8_MAX) {
++			fprintf(stderr, "Error: invalid byte value '%s'\n",
++				data_ptrs[len]);
++			free(tmp);
++			return -1;
++		}
++		tmp[len] = (uint8_t)val;
++	}
++
++	xfer->mode = mode;
++	xfer->len = (uint16_t)len;
++	xfer->data = (uintptr_t)tmp;
++
++	return 0;
++}
++
++static int print_caps(int file)
++{
++	static const struct {
++		unsigned int mode;
++		const char *name;
++	} modes[] = {
++		{ I3C_SDR,	"sdr" },
++		{ I3C_HDR_DDR,	"hdr-ddr" },
++		{ I3C_HDR_TSP,	"hdr-tsp" },
++		{ I3C_HDR_TSL,	"hdr-tsl" },
++		{ 0,		NULL },
++	};
++	struct i3c_ioc_caps caps = {
++		.size = sizeof(caps),
++	};
++	bool first = true;
++	size_t i;
++
++	if (ioctl(file, I3C_IOC_GET_CAPS, &caps) < 0) {
++		fprintf(stderr, "Error: failed to get capabilities: %s\n",
++			strerror(errno));
++		return -1;
++	}
++
++	fprintf(stdout, "capabilities:\n");
++	fprintf(stdout, "  xfer_modes:    0x%08x",
++		(unsigned int)caps.xfer_modes);
++	for (i = 0; modes[i].name; i++) {
++		if (!(caps.xfer_modes & (1U << modes[i].mode)))
++			continue;
++		fprintf(stdout, "%s%s", first ? " (" : " ", modes[i].name);
++		first = false;
++	}
++	fprintf(stdout, "%s\n", first ? "" : ")");
++	fprintf(stdout, "  features:      0x%llx%s\n",
++		(unsigned long long)caps.features,
++		(caps.features & I3C_CAP_XFER) ? " (xfer)" : "");
++	fprintf(stdout, "  max_xfers:     %u\n", (unsigned int)caps.max_xfers);
++	fprintf(stdout, "  max_total_len: %u\n",
++		(unsigned int)caps.max_total_len);
++	fprintf(stdout, "  max_write_len: %u\n",
++		(unsigned int)caps.max_write_len);
++	fprintf(stdout, "  max_read_len:  %u\n",
++		(unsigned int)caps.max_read_len);
++
++	return 0;
++}
++
++static void print_rx_data(const struct i3c_ioc_xfer *xfer)
++{
++	const uint8_t *tmp = (const uint8_t *)(uintptr_t)xfer->data;
++	uint16_t len = xfer->actual_len <= xfer->len ?
++		       xfer->actual_len : xfer->len;
++	int i;
++
++	fprintf(stdout, "  received data (%u bytes):\n", len);
++	for (i = 0; i < len; i++)
++		fprintf(stdout, "    0x%02x\n", tmp[i]);
++}
++
++int main(int argc, char *argv[])
++{
++	uint8_t mode = I3C_SDR;
++	struct i3c_ioc_xfer *xfers;
++	bool show_caps = false;
++	char *device = NULL;
++	int file, ret, opt, i;
++	int nxfers = 0;
++	int cmd = -1;
++
++	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
++		switch (opt) {
++		case 'h':
++			print_usage(argv[0]);
++			return EXIT_SUCCESS;
++		case 'v':
++			fprintf(stderr, "%s - %s\n", argv[0], VERSION);
++			return EXIT_SUCCESS;
++		case 'd':
++			device = optarg;
++			break;
++		case 'm':
++			if (parse_mode(optarg, &mode))
++				return EXIT_FAILURE;
++			break;
++		case 'c': {
++			char *endptr;
++			long val = strtol(optarg, &endptr, 0);
++
++			if (endptr == optarg || *endptr != '\0' ||
++			    val < 0 || val > UINT8_MAX) {
++				fprintf(stderr, "Error: invalid command '%s'\n",
++					optarg);
++				return EXIT_FAILURE;
++			}
++			cmd = (int)val;
++			break;
++		}
++		case 'C':
++			show_caps = true;
++			break;
++		case 'r':
++		case 'w':
++			nxfers++;
++			break;
++		default:
++			print_usage(argv[0]);
++			return EXIT_FAILURE;
++		}
++	}
++
++	if (!device || (!nxfers && !show_caps)) {
++		print_usage(argv[0]);
++		return EXIT_FAILURE;
++	}
++
++	file = open(device, O_RDWR);
++	if (file < 0) {
++		fprintf(stderr, "Error: failed to open %s: %s\n",
++			device, strerror(errno));
++		return EXIT_FAILURE;
++	}
++
++	if (show_caps) {
++		if (print_caps(file)) {
++			close(file);
++			return EXIT_FAILURE;
++		}
++		if (!nxfers) {
++			close(file);
++			return EXIT_SUCCESS;
++		}
++	}
++
++	xfers = calloc(nxfers, sizeof(*xfers));
++	if (!xfers) {
++		close(file);
++		return EXIT_FAILURE;
++	}
++
++	optind = 1;
++	nxfers = 0;
++	mode = I3C_SDR;
++	cmd = -1;
++
++	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
++		switch (opt) {
++		case 'h':
++		case 'v':
++		case 'd':
++		case 'C':
++			break;
++		case 'm':
++			parse_mode(optarg, &mode);
++			break;
++		case 'c':
++			cmd = (int)strtol(optarg, NULL, 0);
++			break;
++		case 'r':
++			if (rx_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
++				ret = EXIT_FAILURE;
++				goto err_free;
++			}
++			nxfers++;
++			break;
++		case 'w':
++			if (w_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
++				ret = EXIT_FAILURE;
++				goto err_free;
++			}
++			nxfers++;
++			break;
++		}
++	}
++
++	if (ioctl(file, I3C_IOC_XFER(nxfers), xfers) < 0) {
++		fprintf(stderr, "Error: transfer failed: %s\n", strerror(errno));
++		ret = EXIT_FAILURE;
++		goto err_free;
++	}
++
++	for (i = 0; i < nxfers; i++) {
++		bool is_read = (xfers[i].mode == I3C_SDR) ?
++			       (xfers[i].direction == I3C_DEV_DIR_READ) :
++			       (xfers[i].cmd & 0x80);
++
++		fprintf(stdout, "Success on message %d\n", i);
++		if (is_read)
++			print_rx_data(&xfers[i]);
++	}
++
++	ret = EXIT_SUCCESS;
++
++err_free:
++	for (i = 0; i < nxfers; i++)
++		free((void *)(uintptr_t)xfers[i].data);
++	free(xfers);
++	close(file);
++
++	return ret;
++}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
