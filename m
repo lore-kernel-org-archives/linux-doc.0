@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765900;
-	b=DV5UCczJh+RmWYFyr/MykCbIvjbcxEoxTl3L7iVEnIN7sx0/61R/KxRXzpi1+KHD1NCC
-	 YuCSJsDj6fgV2M8bDdWTWhqU72/TAEWMXSPP0XGS5XYG9Bo3eaybr2qUliDSnsooPSopg
-	 autV4HItytPW59X/NkZnXCZIymqzJVD7lZKBBpOnts1h8vixAZ0ra3Igjr8Say5PrJAHs
-	 DPwRMdfjhBrWm7RWSFVECtOYSY+T1FV8wZ5QK3Hw0JCaPtmCxro7UPOvfJIaLW+vkTTk7
-	 pbFrxxg/0UpmeDSWnnrORXACxRxbyCTeb3JJ+CGqUqAuHJ2/NgjA7cCIDbOOrdPhtMQ==
+	t=1796765902;
+	b=yUC8EqCFGBulKDDfB25GBCDGE6uf3txh9/NUKnYDxeugBeJCGRL6/iy2kn1+UrmAtGkX
+	 IdNgewgdTatcG4fRjA5XgsxSasSzPgXfmry/qZEPiXRGduf0JeSYaGYy3nSdDQRSWCUYa
+	 dY4jWSqZpeyExE62iF4ifaZ2+ZAKCarh6E1PKmK6hsfzD2s15ELFBqLFxXwtYWJ4WaT7/
+	 BS3MsiOH/PYNUPl8N++GboAygYc0TwPbuSgjpQb04v7hu5pStBmVlyXvq80kqXsYOxLCO
+	 Nx5U5q0K27xWq/2Of8obF45PpQDdoqYTMrF2pgsXVORfE305VSEfn/xMydd2JHSX4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-	b=Eq6R+eyyE5Ku6CK27IMjKqDk2ya4DDVj36sz+z1VIy43LZXF8jC/DBTlxqSHTT5+glOI
-	 4fJ1/49ZkSJyXuNhHSlo1J0pHMbYJOJajXz3We7h+b5XdPvnplcWCg5qMiQT0zLRRIxc2
-	 2N/RUtgudfK2nIzoS6WP2xHjtnoIGu6OpunEVbN79IbyWnfiHGRUV5QCFqYvDGG7HAaIe
-	 lhPmV4SaL4YYT9q8TbdVoEXnmxhCrESv6AGCCTBFbWbFqOzEWYSBqjzPojAIbhuuRvFGY
-	 vq8ndr3Of2Hu8CP+ZGeoUBAb3K+W2NHmKFs1qMZbg19PA3Jjex7eh3MA+FTLHjRk54w==
+	bh=8eSWFdkkaEOMnS7hznSne9EuMnnU7BEuOo6dOAXbWYc=;
+	b=JXsC0XITudvcR+WHIDay96HHJlPW7328U2HW3NepcE+FEvlKsfNhgdhdv5/VH+fdKFRm
+	 X+7MmoPybCsj0vAlRJ6Wp7LjZ2+UCNla50v55AThqUN/b6dN86+HiZq3nWUXI1IeeVpFC
+	 w0u+H5slmkCwEe/JDL2/RVw3iVo31R7Lvs3faFUqb4fdavwMJA1vNcIzgvh20fClusCBi
+	 Z5UKbc2LEMwGI6v4NHWi9m/HJe4s6kWl2iOYxhOaEAVnu9YDodW/PougPDAlCpSh2npHt
+	 PbvtBYKIXJruspag49gL+6QIDQSHk6QdlNLV6dn9a8V0oyC/ZN7QMcnwjISO8tILIkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OTeNS6da;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rY8hPYol;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F7C60A261C
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 21:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20F7C60A261C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1E6606A682
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 21:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E1E6606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OTeNS6da
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b10d24345dso667417b3.3
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 13:38:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rY8hPYol
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-679aeeddc6bso330294d50.2
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 13:38:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796765899; x=1797370699; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796765901; x=1797370701; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-        b=OTeNS6da9mPFkEz7/+qDpaAY6z+tUjTqDRV4+u7j7TJ4gQRKBZBUcaF1QBQgaJxtpv
-         ZASi9zhIjbqk5myRaI4qwHtHEUoD1U3abef9McAvw6tKYs9uyVS+9LwVcDWWqGvNED5m
-         kzyXm9dQeUu93/3xV7KjA9iab1h4xhRhYuueY=
+        bh=8eSWFdkkaEOMnS7hznSne9EuMnnU7BEuOo6dOAXbWYc=;
+        b=rY8hPYolt4rFpFZOo341xR2Z6pl3sikqVWsYAxICjEMMptKnjPV8LhaZ3/dK7+gRcD
+         6EZJYzVsgbpvGe5G/qBI7ai/2pqDW/hpttQJURvqFT8EVafZg26Ob+bYGBVOd4Vi/luK
+         4gFCtnczEA+Ok8WlGXIK2uAPMzOpqwCf/EWYQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765899; x=1797370699;
+        d=1e100.net; s=20260707; t=1796765901; x=1797370701;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cn+AaOdC1CPI91eOaD0bm3v+hzl2PiLeP7K1mOE7Me0=;
-        b=AA7GvgRBiJsu3124eK2EN0bA8NeZkSs3A/Nx3ynSaszysFPDTkUWJZ8P6a2f5n0Xi6
-         1UtOYiCH0cjsFFQSzYiLAMda7xrhk9LxYgZ81Xv0mqKhkjJ/ohsFDZScCjaS7gTtIqAl
-         BazmA2CoZ4UregAl9/grT6zOJnnK9TcXbDYeI4qYEsTWfOnwSO1/qpRVU3mE+yCJXdHt
-         YNRBVxGkEvszVWZWGtuizHvcUy4V0x1mNJ6Bqrc26IaYSqMaP1xsa0S1k6aB/YmwlcnQ
-         ONtX9AqdkLNcGe1E5qEDEdfhhNvt2PS1poQHg3g3LaKj3Snu3O41Zkb8bHaQZXEx+Mcd
-         wPQg==
-X-Forwarded-Encrypted: i=1; AL+hErHzjFPVp1pigZXInYjW4J3fmM3jaYUTjyslX8HMEoBaDl1NbzeZmhjTQJ8ZYv9xKIbROnHSlioMFnc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDs0RuSj+DJdsX5PWbChO49zJ9oOXm6i1a2jenupmq5otzrmtL
-	BdqbNxSKlHRxnuv3Ps2QUIltfAxRXaF3s1Asg//DQU+cy2AkX536pgBgwThz/r0Ke3A=
-X-Gm-Gg: AZFdTZdvav2VdCecH10yy6uahukJyJQpDd7jOkdczwD+JA7wW6OTm4OzyJ3y01ijVKE
-	cDDxyJL45ehGFWuFDzyYQGkXm6qNGmjzawe9qFC159O2CRGryMi0pIsJCXJcyGPKSF/r99ESwqA
-	Iqsh5GcTgaNJ6l0hs3HLPwxP12g3eC6l04y9CH40X/mUF3eB63gv2cn+NRmI3ruyPXkIBfUSjrz
-	nVrUjOWx0As2iQ7dZCjvSZFnn28zTMqPKoKRFxHDd1YEWu8o0XjT9uNiNV3elOi+9DyobuEGpBW
-	dohNH8mylKUMSy9o2IxQfYhB0g53pfOn4ihQ+Fn+d0Bq20z95/g2FmaM5Pux9Hv97HL1BoK7Jy9
-	2Zkh70Lrx4Knm2tNlN9FAPbm+s1UJokiVJxu/KvzsQQvdxuMq5j3RDM2unQ9sASIJRlVnToVmD9
-	JEYxZ76r2bOdmb3VPhOHcJ7p9A5cYx5qSj80y61irBYOVVsd2oOHBboUKFK6O2W9TYZnZzPNDyU
-	BcvviY/RSgsZC/i0Xvec8ALnrqvh8NUe3wzPMWr7KAfRKZEunO9XXJe/QQS/UdcJcjle9h7N9FJ
-	NNiVV2jz1Ze0h5VGN6g7FC5Oz11Iq4g3zDjkS6T86G9aNQQlraA7slQ1Y4kHbEDL2hnfsaeRhwV
-	Mj/uIbNQd0WxIISbM3cTYZ0XkuSLjTfao5ObEIIc8zaVDP37+8+Z/dIrUpkgWnK0A0W/U53yfBG
-	UFQ7QscXfXQQPC84Vumh8crzlfEfz1SsRzmEGX8nEl8gKR4peEC6ME1ZHUgpUxY5sqAfQVoAj1Z
-	BXyHS0ilpXj/xMtqDM=
-X-Received: by 2002:a05:690c:6d84:b0:8b3:500a:99e4 with SMTP id 00721157ae682-8b735a43981mr3527747b3.16.1796765899193;
-        Tue, 08 Dec 2026 13:38:19 -0800 (PST)
+        bh=8eSWFdkkaEOMnS7hznSne9EuMnnU7BEuOo6dOAXbWYc=;
+        b=sTxgH57qURNi0wG/v+nFO8p3yHHHLePfxV68867cYJsZ4cwdliN0SGMfQJDxLxIXAJ
+         sTeuNsFEulEX0W/KJr80xFalWOuz/iUiHZyvzFpJj2y0Z58LNbKetHxJvg9jmQf5JM0e
+         VbCGce0z4Pce66nq4auaf4Yyye337kr4ec9+AamV4L6Im+udKhY3NzEC4eXlxEKlTysp
+         0k3a7uzJb3wzTXPX3WXGm0pKJucIIqYBxvz1LdzCwP5RQLJ+rUTc8csOW4pFRxH1NK/8
+         rTu/9q0IcQc2r1vfojOztQBAqjxVOEShmROUyBLf0fR+o8up7dJHmTeVtUe2L4gYhmcD
+         06bw==
+X-Forwarded-Encrypted: i=1; AL+hErHogslj8RTIJN7EfDHYr3OYWgvFIXRLrHCZexk/SmwehGajwzGLW54rJy1hFghLcepOy8FifFNbEkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTEFo+FDjbzP7nEMQaxXiIeXiBF+fmDN1EQm8R5rYDnsNjqTpM
+	NJKswJVwbxaGRG9whgRIxnC5RM37BOJTfFBmd/Nb9QkNkpbEayLRNk6/2ptcCmNGvr4=
+X-Gm-Gg: AZFdTZetEBxln/vTBRLs8ysk8qh6nzwe+T76vhOwE+4Xc8cGIjdLlXpegAd7RoOA/NR
+	zRW/Idk+jUFEhKFyZdb7lj3TQFWC2akvmUP4hsmOZWX1kujdHFdzwlscpJz9TtWP4xo6fDL5Uf9
+	4ohwZp5XRV1RAADqNkatpwN4BrOPJ7UcyCYjqSd5X+AKeWJHGbWUl+FNj5oBgaY0/q7HMQkQ36l
+	/Fq07KzUoJno8XJ3RvvAQFnHJv3VuxfzDTuQwHOURKbzIzBZkaZkwxwGor8NJBnqI/DR9K4mDEG
+	eF+oDDdCW7+GxtjRbwNcpObvroqFwY6loLv50BaaDtiIUp5FQuzNU94+zUzre7XcXOo0a19Xvr7
+	eRBCV8Cdv1A4D/sjkkJJOAdvUNnU8vQrcgMXyrRNOeYo7W7H/pNEpTrpatQMQHagY/WWEOEHbJC
+	YiUJ0TLWh7xoj95rL08IXwKwFPFeGkXAd9vY0pKWYuAzcNY+ZVmgadgOzCWxwJdpTt4Qciw2jUu
+	ROL9hRb4UYiTW80dwYKlDyhDXFLKyCkfecd/SD6mOv8ffT1RgzDGsqFcfJa+X6M8hUkkhDL9y/1
+	46echHGC9diJ5nZz7wZQ8hcEShFY9v0XJYmLIHtJ4ZQkyzG+vyqT9vZN6px7Ahr3S6+LUkzsmNk
+	rDCP6ohebxwSJifmCoKOCmU/sxKAw6GmEV7h4G7da0G2+HmfTnBxfLmAbI/NCWphU/I2wBZyqBW
+	tDTtP2rx2JZJgcEJ1qA1qH7VngXxi2TezAvlu5pEVG6HlZFFDPk9jkTlC5/WNDGSD2RfVmo9EyH
+	BN2jhYzk2Dq0qw5YHY=
+X-Received: by 2002:a05:690e:484c:b0:67d:bbf9:11d6 with SMTP id 956f58d0204a3-6802dabb855mr111010d50.60.1796765900603;
+        Tue, 08 Dec 2026 13:38:20 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736675752sm1573417b3.16.2026.12.08.13.38.17
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb14e8csm385862d50.23.2026.12.08.13.38.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:38:17 -0800 (PST)
-Date: Tue, 08 Dec 2026 16:38:15 -0500
+        Tue, 08 Dec 2026 13:38:20 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:38:18 -0500
 From: Chris Down <chris@chrisdown.name>
 To: Baoquan He <baoquan.he@linux.dev>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -92,13 +92,13 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  "H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
  kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-In-Reply-To: <axddnIkRAqLNROH-@fedora>
+Subject: Re: [PATCH v2 2/3] crash: Don't report a misaligned crashkernel
+ offset as memory in use
+In-Reply-To: <axdes7eMVnwwV0kk@fedora>
 References: <cover.1796675686.git.chris@chrisdown.name>
- <6bb98c3aebf7c7fe676f688283f05a595ee3ebea.1796675686.git.chris@chrisdown.name>
- <axddnIkRAqLNROH-@fedora>
-Message-ID: <axh4x0v09kkbZT4C@chrisdown.name>
+ <aee3971352153a06f24f3c650a1d81d3c8ddec8d.1796675686.git.chris@chrisdown.name>
+ <axdes7eMVnwwV0kk@fedora>
+Message-ID: <axh4ym1h9uVJWh3q@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -112,38 +112,11 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi Baoquan,
-
 Baoquan He writes:
->Wondering if above paragraph should be put into cover letter or
->somewhere else.
+>Please also take care of non-native native english speaker, I am sure
+>they need look it up.
 
-Sure, I'll move it to the cover letter in v3.
-
->The patch is good though, it adds back a corner case of the fixed base
->behaviour. I am also thinking if only patch 2 is good enough to unify
->the behaviour on all ARCH-es, but not specialize one on x86_64. Anyway,
->I don't oppose patch 1, and will see if there's convincing reason added
->to make it necessary.
-
-The main reason is that it's a regression for x86 users. Up to v6.6,
-x86's reserve_crashkernel() asked memblock for 1M alignment when given an
-offset, and only used CRASH_ALIGN when it searched for a region itself.
-So a command line like crashkernel=256M@1000M that worked for years stops
-reserving anything once the machine moves past v6.6. With only patch 2
-they would at least be told why, but they'd still have to go and change
-their config.
-
-arm64, riscv and loongarch already used their CRASH_ALIGN for an explicit
-offset before they moved to the generic code, so x86 is the only one
-where the conversion changed which offsets are accepted. In that sense
-patch 1 keeps each architecture where it was, rather than giving x86
-something special. As far as I can see the 16M for an explicit offset
-wasn't discussed when x86 was converted, but please do tell me if there's
-context I'm missing here.
-
-I'll put this in the commit message for v3.
-
-Thanks!
+Fair enough :-) I'll use plain wording there in v3, and in the docs patch
+too. Thanks for the ack!
 
 Chris
