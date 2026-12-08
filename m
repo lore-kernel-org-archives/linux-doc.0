@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761489;
-	b=n0MZQtHBBwvy9I2qUznSb39vpfPwgBU3khdvvvlV+HVIoUPD7FgKQ83QNzL13hVJNGza
-	 2VW4WVfzZw7x5YsM6OpHxXEad58UxY0MCNgYQDEydomwvHmFVjB7WR+SeHbyLQbo2HTFB
-	 BXHFT5pXhGY2C2/uoXP6eJ+m+irTxzdEmtuuAoLMTM5SjauB5lG7D0UhwniVs+WZUJkIp
-	 LVCKgH0WbTUiQLYaGPAvujZf2JYO8RRAshw1hTfRRUFVIngWgZL5loU04z9/nasLsQwh8
-	 rfef0m2dqQpO+M06gPB5NiyLdptR+VMJ3WdWXVCTfkm7tbhEliCjq6+3gJU701erz1Q==
+	t=1796761484;
+	b=rHYP3LtfIywhMnTTL2F7DCwJMr1U2NL5w1YQmV9eFgSzr+v2phdksOuwlL9KeeLGO35n
+	 h7mEeD70fev61FGjYrxaV9ocV3//HrTkn5HTYPGhguQo+Lt57bp6ocSDASkrzQVYmS59c
+	 2VZ3hjSyyinRTG2xL/3QltvJQdWQqHc+TNoYSaKzg3nVZ0S0oCDFrnS9FtEoHmqe/k7TB
+	 CpW1ykAbNeYg+NlPcyXWCMWJs7kHIkXcWX5WffEtRZTDzpog69SuvqJ/0xmgxgaN+0SJC
+	 dxpP202cHpgXnjon0UnMQsdBNwl5KQR90kbHekiPVH1TjrY8HAm3R9ppW9LcStbgocQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761484;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
-	b=LJDtKAprBTzN8cHb1XhdngFJePsy/YARsDzwj66k/ayQK0kRBmHZ1XaBSj7gyBW/7Mvg
-	 6a4tV5GV0kL8TgpLnMjUR/4VkgX1PF+NH4u1cRZpPrBUs+KpAZkFE1S9AMEcO/+1TAfuz
-	 SvT+HQvmnkIZHJu3ogy8CWxrcGDmqBnY2F9LZ/gw8hJnXV7nDTI2ElGMD4/nhXn3A/wmI
-	 2SXCT3QZHUVim9liodur5tacUvgKGQ7j3gC4BobDmjWXq7HvMu8iVyhDUQ9YPkCmBRtYd
-	 e+zGdKWhVuTw4ZaTaDvoxJTgmkTfuDNyuMhea0QgG8ffclFVZXGdKMnwGPjXJrFKQaA==
+	bh=9u9aczKxk6kGEJbtqkhswtB8ovJ0b4Hq2Gdi0OR7ZyA=;
+	b=Q9b5auDffg0enPMhCSSaEe6A3fpZcVKHlhgeWiDkjFkC/C5YgcJIT1NfRi5yFJgn2Bay
+	 DO279pjYMDEozT/arRm3Anq9r6DqCOrqK/z0KUdHEydMAkbCwWtSPafwGKLNE4Wi15QzB
+	 6gKMSAgrc3P/peKCFN9XBb0fC+Oo35Vh27ByO2YI8BlarGDbX1v8q4k0qu5evjYMfRAc4
+	 CtGrYXacNREWpiGw9/aUV46i+HQ8L1or+lEqZVNc2AEl5kmeu/t30FVWRr/O3HEAK3MtW
+	 U2w0g+CcYbCiOucOv8FQM7sUroAipvu9liGWrwiBMlXjC24ad/UobarhaELnQ4mOXrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRW0CVpe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K4Wsz/35";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BDA606A682;
-	Tue,  8 Dec 2026 20:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5490B606A69A;
+	Tue,  8 Dec 2026 20:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRW0CVpe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4Wsz/35
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761489;
-	b=G8xiasQ7k30vSrzK+a7U78YCo9PDq6EsN1CL4Avjg7Tzh+1QEjwAHAX7LmWIVT/a910K
-	 9e9kcHqCJXjBqHWMYu/4zDL7ZL/bJkXUxYtdy71CJ9VaI4YjgJVPe4/DCgQ4M8jxgACtv
-	 NMnXm+eFVH7pNjL5C5u7pDc8MMghfWAKVMAAbZR6uMwqowX0DlVBUHFixs1PfiLF5dopB
-	 zXAuKd4yrHVrDoya5ks30AiYW5ESz6RAK6vltrnnPBxU5kth+oYgC8je+D9cqtcGDZ+yK
-	 qIAcWSPrRV6Sf/qJVnfGQsZhWIoc2wPCowQUAXlXLYdyLcsq7s4vvc5Rf4n8cGJHjXA==
+	t=1796761483;
+	b=DYBYF9gbupyoELWHUR0JZYuyzPHzlm3QaGWXb6rC0jAdb6TkVtWek7rm054qDxmG5RxU
+	 nTug7QaXiE/OoOh84+ejm4nzgLEAczcHzlLN7HlB++w9AkqmwcxPaYrLfCTtCh+px2S6N
+	 1p4ZrDrAN462yr3E8CENA9tDJl0ZKsaDXqLDCgp/oJkM6mlN+aPxAoLy8O23an5Xc20cQ
+	 TjcInOz66kHntZB7+DXYgBRKe0ydbaqe26L/HGqrcjYQ1AGUUg3Wk/n2fDjH+Ju9gaJ5N
+	 6IXTKJp1iojU5hLj50EL8X4kstOPksk3xND5+L5wz6DnB4eNanPY2eVwMVoyG8Sty1w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761489;
+	c=relaxed/relaxed; t=1796761483;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
-	b=fVveSiCdRAJpAFQv2r18eRy58LZI1ZAUsu3V4Niw2ZyWDBXTq5uy7w4Mh3yAcVUx2RJ1
-	 GWucRqoMH8qSz10AJkPdKdVHevdCcRMnpVqNjB21uuCFR2D9q417kr+XwCTlWQC5rK48G
-	 9OcxnJux7XwHSKeaaXbBZZeq4h9UbbmMzoVbO/UqNdNiOAAzt4aSyP8UgwGbdqNUf7wkk
-	 7oOpJUhEbbpQycnMDXKT8Oh3cjPPq+Yl3TN9rVboQiGPh83e9gkWQdzKRQoE4Xx1lpj6X
-	 P8SAWgIrqkZ1WfuD2o9TFzcdkhQgY7NnNAQn8+lEYrTqHI5OhtTMKnCHcnUqVlM0j5Q==
+	bh=9u9aczKxk6kGEJbtqkhswtB8ovJ0b4Hq2Gdi0OR7ZyA=;
+	b=zhbCkLnVYpc5SCh2WH3rm+2UhmZ6di8HfGihtbuI0LQ9hSiu5fr/qT8+Am1ZakJYvr4Z
+	 L8eiP9GZ2Qd1WtFxUhROWwLS2UKHaB3zuPsMWxZeNeyc/wUyl+Cv0GlHdQZi1tLW/R0tJ
+	 Vax/y1zNHcEi7pt8EUrk7bMb8YNZxplMutaWkzK+FrwC/GvCbs8L5n+SoAmft5Uof8x/j
+	 dwKVdxtSq8koARfGx8NYcZhKbFBXx7qQNSq+bei4QBxsJ93U9CFSuW1yqWUQClcdAlIFE
+	 iEavUSk6BLQRLMJV8tj32VKPHNULjH7wBfbOrASZQyutpWpt6V0oF6DF1SPnjZ3PWBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D64E71F00A15;
-	Tue,  8 Dec 2026 20:24:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761489;
-	bh=jDAdnW9W6NAR+kul9duaiRXtgYtHuxhsgWqF9bMA2p0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fRW0CVpeqRtd/nrFtxDBj8mmEMo+W6wcfnvUUEi6ks8oGiulMeEAoEfJ9cV3zMd4v
-	 /oMBmQTdWR3feytzt9wg2/B/DMFC2u6ZaR9rql3V+O7Bri8YusYCy+JFf3EROjRgFB
-	 MdRBS3qIM8mQ2EzE6/h/vENeOmQrE7VPdQfm3ky8nkCu00MZEBaSxbi7JlF0ovtfgI
-	 Thh10ye97kBju2CF6KD6eQM7FLlKa/8XM/ANQtGT2nCPTOCeP0HZtLSUvfCmV5WBk0
-	 BRBy7gZG9wyCP3NgSBN1WD9IUfujMvNqsLffhP2b4ip34P1IIIb7Eb8/uV3Mk+H2JB
-	 MImG+MiCXI25w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40CB651573;
+	by smtp.kernel.org (Postfix) with ESMTPS id BAAA21F00A18;
 	Tue,  8 Dec 2026 20:24:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761483;
+	bh=9u9aczKxk6kGEJbtqkhswtB8ovJ0b4Hq2Gdi0OR7ZyA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=K4Wsz/35cDgj8cKU0dqoZMqIPBSwjg1AEngSEkf0dNH3nxaCYrC6Gm50YBNOpDWX5
+	 CpRu7XnF6ILgUSSbwFihfnSnwRg1Q4VwgdKSQGx7bP5dT0osHsK+1+31uKWheODCGU
+	 yd+ymydz1KWIIT5jVnMis8cFtJJbv+Ji6IiUMgvYkDUDkEmHFS4Q0qzB7agpHJK9A+
+	 lfFPXVYP9U2P0NoktZk288+e8HKgbz83kTeeENFK1xi6h6lHaCxuGZrjgPvbN5Cx2E
+	 3D0y92+rMiakvK/nQN+verUIMnOQ56mqK9FUbdP9eGYTXPK9ibTF2VC6N8/JwWp01i
+	 avKL0ZuhMgjiw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B9FE451554;
+	Tue,  8 Dec 2026 20:24:38 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:41 +0800
-Subject: [PATCH v9 11/19] mm/mglru, smaps: convert to LRU refs based
- operations for MGLRU
+Date: Wed, 09 Dec 2026 04:24:33 +0800
+Subject: [PATCH v9 03/19] mm/memcg: add folio-based lruvec live helper
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-11-9a20fce0c70d@tencent.com>
+Message-Id: <20261209-mglru-fg-v9-3-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -116,13 +115,14 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
  Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, 
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
- Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=4214;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=5616;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=BSaVOcyfx9+TCk5iiUz/DOmtt5MWELs9CTjhkB5tb9w=;
- b=/VIWWys8AMTcB8tohxxMuiZkbW74dvkSUHTDBi5zFqPxD1801xAHWeBuEE5smMF91Yn1X/dvZ
- KGc1OGW3eqaC/DnFNtn18k81htwY5h+fgP0+33ES0r23dmCO0dIkyDA
+ bh=/0TJioq0tFOTt6mLpKrXyNpCY2YfiijRgAsfqMKv+lE=;
+ b=j3zkPXNncjgxyinBUUuNLJdgwUGv6UaCb6rdVwIOfnYa34c80tzuTgqWJuliyg/9175SSWJaT
+ ZFIfyTeQ/0nD17WAS3FwS1U2Dn/eA7fvnSJxj+2YFqP/e9LPdaD+LzF
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,119 +133,169 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-PG_referenced is only the lowest bit of the folio LRU refs count
-(LRU_REFS_FLAGS) now, and MGLRU never kept it stable: promotion used to
-clear it, and now it toggles as the count grows. But with the LRU
-referenced count as a stable API now, we can use two helpers to provide
-in-kernel users a stable and sane reading of the referenced status of
-an LRU managed folio.
+Add a helper that resolves a live lruvec for a folio under RCU
+without taking the lruvec lock.  It takes a folio directly so the
+lruvec lookup happens inside the RCU read-side critical section,
+which a lruvec-based interface cannot guarantee.  The first user is
+the lockless folio_inc_lru_refs() path later in the series.
 
-Add folio_test_lru_refs() and folio_clear_lru_refs(), which cover the
-PG_young page-idle hint and use the refs count when MGLRU is enabled and
-PG_referenced otherwise, and switch the smaps paths over to them.
+Factor the ancestor walk out of lruvec_live_lock_irq() into
+__lruvec_get_live(), so that both entry points share it, and spell
+out why the walk is enough while only the RCU read lock is held:
+reparenting of a memcg that starts dying waits for a grace period,
+so it cannot race with the caller until the lock is released.
 
-Convert smaps as the first user of them. MGLRU now reports every folio
-with a nonzero count, so the reading no longer flickers and clearing no
-longer results in an ambiguous status.
+Move memcg_is_dying() up in memcontrol.h, next to the other memcg state
+predicates, and use it for the walk rather than repeating the open coded
+css_is_dying() test a few definitions away from where it is explained.
 
-The classical LRU case is unchanged, and its internals keep using the
-raw PG_referenced helpers.
+No functional change for existing callers.
 
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- fs/proc/task_mmu.c        |  8 +++-----
- include/linux/mm_inline.h | 35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 38 insertions(+), 5 deletions(-)
+ include/linux/memcontrol.h | 71 ++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 56 insertions(+), 15 deletions(-)
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 4de6814b984f..1a3e04c4fd78 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -890,7 +890,7 @@ static void smaps_account(struct mem_size_stats *mss, struct page *page,
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 163f2ce061dc..72a2a385b357 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -571,6 +571,11 @@ static inline bool mem_cgroup_disabled(void)
+ 	return !cgroup_subsys_enabled(memory_cgrp_subsys);
+ }
  
- 	mss->resident += size;
- 	/* Accumulate the size in pages that have been accessed. */
--	if (young || folio_test_young(folio) || folio_test_referenced(folio))
-+	if (young || folio_test_lru_refs(folio))
- 		mss->referenced += size;
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return memcg ? css_is_dying(&memcg->css) : false;
++}
++
+ static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+ 					 const struct mem_cgroup *memcg,
+ 					 unsigned long *min,
+@@ -1350,6 +1355,11 @@ static inline bool mem_cgroup_online(struct mem_cgroup *memcg)
+ 	return true;
+ }
  
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return false;
++}
++
+ static inline
+ unsigned long mem_cgroup_get_zone_lru_size(const struct lruvec *lruvec,
+ 		enum lru_list lru, int zone_idx)
+@@ -1515,28 +1525,41 @@ static inline void lruvec_lock_irq(struct lruvec *lruvec)
+ 	spin_lock_irq(&lruvec->lru_lock);
+ }
+ 
+-static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++/*
++ * Reparenting moves a dying memcg's LRU state to its parent at any time,
++ * so anything added to that LRU afterwards would be lost.  This helper
++ * walks up to the nearest live ancestor while the caller must hold the
++ * RCU read lock: reparenting of a memcg that starts dying waits for a
++ * grace period, so it cannot race with the caller until the lock is
++ * released.
++ */
++static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
+ {
+ #ifdef CONFIG_MEMCG
+ 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+ 
+-	rcu_read_lock();
+-
  	/*
-@@ -1693,8 +1693,7 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
- 
- 		/* Clear accessed and referenced bits. */
- 		pmdp_test_and_clear_young(vma, addr, pmd);
--		folio_test_clear_young(folio);
--		folio_clear_referenced(folio);
-+		folio_clear_lru_refs(folio);
- out:
- 		spin_unlock(ptl);
- 		return 0;
-@@ -1722,8 +1721,7 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
- 
- 		/* Clear accessed and referenced bits. */
- 		ptep_test_and_clear_young(vma, addr, pte);
--		folio_test_clear_young(folio);
--		folio_clear_referenced(folio);
-+		folio_clear_lru_refs(folio);
+ 	 * The memcg can be NULL when the memory controller is disabled.
+ 	 * Otherwise, the caller keeps the memcg owning @lruvec alive.
+ 	 */
+-	while (unlikely(memcg && css_is_dying(&memcg->css))) {
++	while (unlikely(memcg_is_dying(memcg))) {
+ 		memcg = parent_mem_cgroup(memcg);
+ 		lruvec = mem_cgroup_lruvec(memcg, pgdat);
  	}
- 	pte_unmap_unlock(pte - 1, ptl);
- 	cond_resched();
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 7e3241e6cf74..f63999662f77 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -9,6 +9,7 @@
- #include <linux/string.h>
- #include <linux/userfaultfd_k.h>
- #include <linux/leafops.h>
-+#include <linux/page_idle.h>
++#endif
++	return lruvec;
++}
  
- /**
-  * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
-@@ -519,6 +520,40 @@ static inline void folio_inc_lru_refs_fast(struct folio *folio)
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
++static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	lruvec = __lruvec_get_live(lruvec);
+ 	spin_lock_irq(&lruvec->lru_lock);
+ #else
+ 	lruvec_lock_irq(lruvec);
+ #endif
+-
+ 	return lruvec;
+ }
+ 
+@@ -1566,6 +1589,34 @@ static inline bool folio_matches_lruvec(const struct folio *folio,
+ 	       lruvec_memcg(lruvec) == folio_memcg(folio);
  }
  
 +/**
-+ * folio_test_lru_refs - Test if an LRU managed folio has been referenced.
-+ * @folio: The folio to test.
++ * folio_lruvec_live_get - get a live lruvec for a folio under RCU
++ * @folio: the folio
 + *
-+ * Returns true if the MGLRU refs count is nonzero, or PG_referenced is set,
-+ * which is also correct for the non-MGLRU case, or if PG_young is set. Kept
-+ * as a separate helper, to avoid splattering the lru_gen_enabled() static key.
++ * Same as folio_lruvec(), except that a folio whose memcg is dying is
++ * accounted to the nearest live ancestor, which is where reparenting
++ * would put it anyway.
++ *
++ * Return: the live lruvec, with rcu_read_lock() held.  Pair it with
++ * folio_lruvec_live_put().
 + */
-+static inline bool folio_test_lru_refs(const struct folio *folio)
++static inline struct lruvec *folio_lruvec_live_get(const struct folio *folio)
 +{
-+	if (folio_test_young(folio))
-+		return true;
-+	if (lru_gen_enabled())
-+		return folio_lru_refs(folio) > 0;
-+	return folio_test_referenced(folio);
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	return __lruvec_get_live(folio_lruvec(folio));
++#else
++	return folio_lruvec(folio);
++#endif
 +}
 +
-+/**
-+ * folio_clear_lru_refs - Clear the referenced state of an LRU managed folio.
-+ * @folio: The folio to clear.
-+ *
-+ * Reset the MGLRU refs count to zero, or clear PG_referenced, leaving
-+ * PG_workingset alone for the non-MGLRU case, and clear PG_young. Kept as a
-+ * separate helper just like folio_test_lru_refs().
-+ */
-+static inline void folio_clear_lru_refs(struct folio *folio)
++static inline void folio_lruvec_live_put(const struct lruvec *lruvec)
 +{
-+	folio_test_clear_young(folio);
-+	if (lru_gen_enabled())
-+		folio_set_lru_refs(folio, 0);
-+	else
-+		folio_clear_referenced(folio);
++#ifdef CONFIG_MEMCG
++	rcu_read_unlock();
++#endif
 +}
 +
- static __always_inline
- void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
+ /* Don't lock again iff page's lruvec locked */
+ static inline struct lruvec *folio_lruvec_relock_irq(const struct folio *folio,
+ 		struct lruvec *locked_lruvec)
+@@ -1822,11 +1873,6 @@ void mem_cgroup_node_filter_allowed(struct mem_cgroup *memcg, nodemask_t *mask);
+ 
+ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg);
+ 
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return memcg ? css_is_dying(&memcg->css) : false;
+-}
+-
+ #else
+ static inline bool mem_cgroup_kmem_disabled(void)
  {
+@@ -1892,11 +1938,6 @@ static inline void mem_cgroup_node_filter_allowed(struct mem_cgroup *memcg,
+ static inline void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
+ {
+ }
+-
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return false;
+-}
+ #endif /* CONFIG_MEMCG */
+ 
+ #if defined(CONFIG_MEMCG) && defined(CONFIG_LRU_GEN)
 
 -- 
 2.56.1
