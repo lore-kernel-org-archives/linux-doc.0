@@ -1,115 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738534;
-	b=Gyytfyz8rqZen2HsWKh6g7XopNr9yCaU2Vhe9arqcsLVzh6C7mSPV79/f6BiHxV5X2+g
-	 yYp5yXfEkR8HjtrhUXDYswjU0jk+8k+A1NQsy9+Oeiupq36JdSdMZq9jH/fS5X50EfFaL
-	 O6tkXo2wF+Z463zDSPAT21S3JqFx1AkBcAgvWx+lvBDI5+JVF9GwhpuJxRSMeQHXYCCG2
-	 X2SPx3EpuEtXqvu72otlNqEB9zkXOWVPw1HcIRkP+pcPSX3Mdm3Q8iDOoe7dj75RtwJ3U
-	 LSGcPv2zuXPq/VrZASEqdf9qToo3EZYITTZak6LDbcYxmk7PxmtZGaB+Sj+vT8Ac1ow==
+	t=1796738677;
+	b=dWu8H44UJyFzllObZYSYPw1uClNxFqetwOLGXJNseFLW1qvLzMSLPO24adXYnAoxvzTs
+	 gwNGsGxM5m+OY0+qdmcMX/DKdh2Bqa5Vj4ewtEhD65oyNN54WC7dq1tWmVNos0vza1N7R
+	 9C8FN+SctIA+fNzMGxT7YMAAB4Nk+2x/RxiNP4x/OvbKemsp1MT4D4nlslP8nM0CSDJFA
+	 46OnJ/3o7mJqD4+pPJ9CEDbLtPXm76RXLGNwZmUSu+TRevWIDP3pjvYBplaJIKBx9Hj+a
+	 /V67VqjaOQVQj7e/iSEZkcOG/JhTRBaW7V/fadAGpVWSmZyuV1tub7zKDetyVZf9tUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
-	b=rKyovQqJkUoJ0CEUOy2YO4XpAoImlE9OhR8827LIsLzxOyvcna8fYObOwMCvnE3fDd+v
-	 NQnP2FM+PzX2rOKSN5L7E/fTfOgkmyOYu6WwhGQGEyoQ1JDoWYag4/9Visff2AYTCfh8V
-	 YdBDYgvyr+Hf63WVMAr28RE7315rhX9OtOPwxnuhGbOe+zSHN9sJkGPQKRZiV/scCjKh9
-	 mJlU5EQ9MSG2n553c+h81KpPZrRwZ7VdXOhZEFsV/ZE6ZK/w3j9M+TqM8Icmbp0fkk/Z/
-	 3BjSvOIEowXBMAXqmHPZEjQI7k5BdFc8Lrf3bYxXTD9EQ66GBjjhGEhEJjkx2Tg5M+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wvdfNpcQZa8Tbah4divghF/LgY79w/uHEPWOobiI+7k=;
+	b=CLrQoEof5MhmCblKJh/flzEtV5KEZQ5Xj4jlKFbJd2BONyUrAQI3qr6ud5gHUhYp5UiS
+	 wgvjBwqQGYA7EaAGaQsZq4sSixIPcIrFgzO5z0ttm5j1A3MZQPWkS+njPdTeLwCOKgPTV
+	 eu/iF6v2+45b6YYsND1AVhAcglKPw7CykfD+G5ley77s0qNHfU4N3NEEJP4MNx+XeoH0b
+	 Pnlbk+sMWaT3noL0IwXlnZazlMY0shEMX8lQMHXRZd3KSgIvvfW2oeN0rdbrpKjUXMcvj
+	 hmhESZxdahmSOqpiM3CBFt9lwSVxOe9yiQqIsG7CosS5HkR1XVHDJnSkzBowlC3k6pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=JRJFeIXD;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F9E606A333;
+	Tue,  8 Dec 2026 14:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F9E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045EC606A698
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 14:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045EC606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=JRJFeIXD
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so622931066b.1
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 06:02:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796738532; x=1797343332; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
-        b=JRJFeIXDmSNMyd3vdaveJrufCZhmHTgFZEZen6crYMx3TJhGXjytmQ4E4NXwmSsBh7
-         +rJWrdq3Nc1I5lULa1AxafPW4B1LpbTw9ja1Q28kV6Zvpx/XSUJ+wu0AFQfhalVoadbI
-         CzYQKKuRFhI8sLfPj5yxVFmsPvMZAg/BI/lYsa5MNYmLCSVddC9mjoM8la6/MibOOITJ
-         /QQ4hBZNgLePS/GclZtPXJU8y7bKW08vwrzV7/Y8AQJC3hfqmRZuoEh9BUzhzCb1WWX/
-         L01PK0YeTOjDAH+llV1bw6R/KU9NsXM1NW1WHMpmS+Vwkbn/SD0gkG29gAx4qNfQ3afL
-         +YDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738532; x=1797343332;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
-        b=MqgQSejmIA6VeDs9kXRBOiRPxH00cxUVDbB6J1mS7kXN0lOe0KNcPOOGgGu79vQ1bx
-         W+lUag6CbibgIOGqsj8sG3idy9Q0VRTmfoQOIrC47h1u02JmMnHhVfE9HA6xHoac8SIt
-         hqCxHOZQRgVY8XTSGrmCabMNeW7nrJgVf5vA49Aa+TlYE6ZHv2UOaJlCCMRHpFymqDhA
-         x6trwKnOeTuX9gM8/4eO0Rk3zj+/4NTP8i1R9aCmQglTJeSdYHfudPUze3jow/ieEr9w
-         cIlGCQX5WprKVfAbxsAXmnNgt5MiwGp84M68y5Aml2ZYdGzH7oOPe4l0mZXInNrtbMSU
-         AdxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGwNrJgl3h2vc/9m51mezZZDs6kCkV3oiKPfA66uEi1xuaY2cSOWJ6GW9hTcMlgvZqvd/eZ7PcxwQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VmF0cNjpp7F2Rg7uk5y8z9L7xh3kYG8w1C+cqQM9NK9956nRT
-	dI1g3gtJy+ImqunOyFhiyYF7gxc+7g8Iy9HnFXyTivKreDu3Szh2zLWGOW3KEBXTKUQ=
-X-Gm-Gg: AZFdTZfoiQnw2eg1CtYVk6XV4OmE1++2dp/f6Mr2RvpXg6PlOjyR7rfQ5oveYpHTJoB
-	yOscnyct2/s+0kK5PQ0Fb2X+dlWWp+zyQutBO+GzTM7gmtXcYn92mKLQRjr0CtVlgaoxttAnhe8
-	Oj2u3iGEGMuC7l2EiRIDFdvRfGNq2bHz4XkSYgAtppxUsGFyqVL4EazmT5cPuQrStQEY4JGOlyh
-	IEQ0iFSC4h7g3EuPeHd2uoIVZ16b3azO9E01SaOhJ+G4sL3F9mtn0biMSLLIgQ5i4IwPLoQY8wS
-	yQx2Rdv2vnzprPn8t4iP8UVNkY1gATuvYmvvqYPwlLzcfNHh0nSKpSjjpgbEBFNWN++ER/inlqD
-	wXa5kFtNTan7Yf7ACOR5VNkd+6nnCk8guMHXytyAs0ieyA8jh+FkyvCvCWbK1o9dWF2I7QYr2zT
-	hk8vkx7tE+w6tNzyhC+cw1lUmJxyLL/vapYBKlp6dO09+NitfNPlZrfYYreZbi2KhK5Hd7Rsyzd
-	8nlmqx4uNIZQgUQmSdDn8/LafzhXWq5pnMXofDm4Y24YKexKB7vXd5nGkrcWNlaPHqldOlc2KLQ
-	9aw+qhonGIgtB4oPyvmV1n0pCSWTKKneZlJi+1PBorOzwrgmR/pAW74RHdjZQOT34WK7lpk=
-X-Received: by 2002:a17:907:3e20:b0:c55:8c17:377e with SMTP id a640c23a62f3a-c558c173d8dmr99183466b.6.1796738532157;
-        Tue, 08 Dec 2026 06:02:12 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17340187dsm31304520f8f.27.2026.12.08.06.02.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:02:11 -0800 (PST)
-Date: Tue, 8 Dec 2026 15:02:10 +0100
-From: Christoph =?utf-8?Q?B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
-	Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
-	kernel-tls-handshake@lists.linux.dev, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
-	nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	Donald Hunter <donald.hunter@gmail.com>
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-Message-ID: <axgM71ja7qe_czQG@linbit.com>
-Mail-Followup-To: Jens Axboe <axboe@kernel.dk>, drbd-dev@lists.linux.dev, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Philipp Reisner <philipp.reisner@linbit.com>, Lars Ellenberg <lars.ellenberg@linbit.com>, 
-	Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
+	by mail.8bytes.org (Postfix) with ESMTPSA id DF31024633E;
+	Tue,  8 Dec 2026 15:04:28 +0100 (CET)
+From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Ninad Naik <ninadnaik07@gmail.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joro@8bytes.org
+Subject: [PATCH v5 1/7] KVM: SEV: Document SNP direct VMSA userspace ABI
+Date: Tue,  8 Dec 2026 15:04:14 +0100
+Message-ID: <20261208140420.2517613-2-joro@8bytes.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208140420.2517613-1-joro@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,41 +63,183 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <179666322281.13885.3137418719651229732.b4-ty@b4>
 
-On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
->
->On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
->> As discussed in [0], this is the DRBD 9 rework series, for
->> for-7.x/drbd and linux-next, and later the block tree.
->>
->> The in-tree driver is DRBD 8.4. Development has continued out of tree
->> as DRBD 9 [1] for more than ten years, and the two have diverged a long
->> way. This series brings the in-tree driver up to DRBD 9: multi-peer
->> replication, a transport abstraction with a TCP transport, the new
->> state machine and meta-data format, and an optional DRBD 8.4
->> compatibility layer. The patches are grouped by topic. Some of them are
->> large, because they replace most of a file.
->>
->> [...]
->
->Applied, thanks!
->
+From: Joerg Roedel <joerg.roedel@amd.com>
 
-Thanks Jens!
+Describe how to enable direct VMSAs and the guest APIC ID list, then
+measure VMSA pages before launch finish and associate them with protected
+vCPUs after launch finish succeeds.
 
-Just to make sure we're on the same page on how to proceed: can I infer
-from the naming scheme (for-7.5/drbd) that you plan to include this in
-the 7.5 merge window? Originally, I think the plan was to only let these
-patches sit in -next for a while so they could get some exposure, but
-I'm obviously also fine with it landing in 7.5 ;)
+Document the SNP vCPU state commands, their GPA and GHCB registration
+rules, and how guest_memfd lookup and guest entry validate VMSA backing.
 
-Second question that ties into the first point: do you want fixes as 
-follow-up patches with Fixes: tags for the above, or should I continue 
-to send respins (v6+) if any findings show up?
+Codex assisted with comparing the ABI documentation against the preceding
+patches and verified the updates with the KVM documentation build and
+checkpatch.
 
-Thanks,
-Christoph
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+---
+ .../virt/kvm/x86/amd-memory-encryption.rst    | 113 ++++++++++++++++--
+ 1 file changed, 102 insertions(+), 11 deletions(-)
+
+diff --git a/Documentation/virt/kvm/x86/amd-memory-encryption.rst b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
+index eeb0812cb10a..a38f5694de44 100644
+--- a/Documentation/virt/kvm/x86/amd-memory-encryption.rst
++++ b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
+@@ -49,13 +49,14 @@ defined in the CPUID 0x8000001f[ecx] field.
+ The KVM_MEMORY_ENCRYPT_OP ioctl
+ ===============================
+ 
+-The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP, which operates on
+-the VM file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP is NULL,
+-the ioctl returns 0 if SEV is enabled and ``ENOTTY`` if it is disabled
+-(on some older versions of Linux, the ioctl tries to run normally even
+-with a NULL argument, and therefore will likely return ``EFAULT`` instead
+-of zero if SEV is enabled).  If non-NULL, the argument to
+-KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
++The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP.  Most SEV commands
++operate on the VM file descriptor.  The SNP vCPU state commands operate on
++a vCPU file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP on the
++VM file descriptor is NULL, the ioctl returns 0 if SEV is enabled and
++``ENOTTY`` if it is disabled (on some older versions of Linux, the ioctl
++tries to run normally even with a NULL argument, and therefore will likely
++return ``EFAULT`` instead of zero if SEV is enabled).  If non-NULL, the
++argument to KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
+ 
+        struct kvm_sev_cmd {
+                __u32 id;
+@@ -70,8 +71,8 @@ another struct containing arguments specific to command.  The ``sev_fd``
+ should point to a file descriptor that is opened on the ``/dev/sev``
+ device, if needed (see individual commands).
+ 
+-On output, ``error`` is zero on success, or an error code.  Error codes
+-are defined in ``<linux/psp-dev.h>``.
++For commands that report firmware status, ``error`` is zero on success or
++contains an error code defined in ``<linux/psp-dev.h>``.
+ 
+ KVM implements the following commands to support common lifecycle events of SEV
+ guests, such as launching, running, snapshotting, migrating and decommissioning.
+@@ -542,6 +543,7 @@ Returns: 0 on success, < 0 on error, -EAGAIN if caller should retry
+ where the allowed values for page_type are #define'd as::
+ 
+         KVM_SEV_SNP_PAGE_TYPE_NORMAL
++        KVM_SEV_SNP_PAGE_TYPE_VMSA
+         KVM_SEV_SNP_PAGE_TYPE_ZERO
+         KVM_SEV_SNP_PAGE_TYPE_UNMEASURED
+         KVM_SEV_SNP_PAGE_TYPE_SECRETS
+@@ -550,12 +552,101 @@ where the allowed values for page_type are #define'd as::
+ See the SEV-SNP spec [snp-fw-abi]_ for further details on how each page type is
+ used/measured.
+ 
+-20. KVM_SEV_SNP_LAUNCH_FINISH
++``KVM_SEV_SNP_PAGE_TYPE_VMSA`` creates VMSA pages as part of the measured
++initial image and requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled.  Each
++request must contain exactly one 4 KiB VMSA page.  KVM requires VMPL 0 and a
++``sev_features`` value that matches the VM's configured VMSA features.
++Userspace can issue multiple requests before ``KVM_SEV_SNP_LAUNCH_FINISH``.
++After launch finish succeeds, use ``KVM_SEV_SNP_SET_VCPU_STATE`` on the
++intended vCPU file descriptor to associate a measured VMSA with that vCPU.
++
++20. KVM_SEV_SNP_GET_VCPU_STATE / KVM_SEV_SNP_SET_VCPU_STATE
++------------------------------------------------------------
++
++Issue ``KVM_MEMORY_ENCRYPT_OP`` on the target vCPU file descriptor and set
++``kvm_sev_cmd.data`` to point to the state structure.  Both commands are
++specific to SNP and require successful ``KVM_SEV_SNP_LAUNCH_FINISH``.  The
++``sev_fd`` and ``error`` fields of ``kvm_sev_cmd`` are unused.  Support for
++these commands is reported by ``KVM_CHECK_EXTENSION`` with
++``KVM_CAP_SNP_VCPU_STATE``.
++
++Parameters: struct kvm_sev_snp_vcpu_state (out for GET, in for SET)
++
++Returns: 0 on success, -negative on error
++
++::
++
++        #define KVM_SEV_SNP_VCPU_STATE_VMSA_VALID        _BITULL(0)
++        #define KVM_SEV_SNP_VCPU_STATE_GHCB_VALID        _BITULL(1)
++
++        struct kvm_sev_snp_vcpu_state {
++                __u64 valid_fields;
++                __u64 vmsa_gpa;
++                __u64 ghcb_gpa;
++                __u64 pad[5];           /* Must be zero */
++        };
++
++``KVM_SEV_SNP_GET_VCPU_STATE`` returns the tracked guest-owned VMSA GPA and
++the registered GHCB GPA, setting the corresponding bit in ``valid_fields``
++for each valid address.  An absent address and the reserved fields are
++returned as zero.  GET works in both direct and legacy VMSA modes.  It reports
++the tracked VMSA GPA even while its host mapping is pending reload.  SNP AP
++creation and destruction are reflected once KVM applies the request.
++
++``KVM_SEV_SNP_SET_VCPU_STATE`` sets addresses whose validity bits are set and
++clears the VMSA association or GHCB registration whose bit is clear.  SET
++requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled and the target vCPU to
++have been protected by launch finish.  Create the target vCPU before launch
++finish.  Reserved fields must be zero, and ``valid_fields`` may contain only
++the defined bits.
++
++A VMSA GPA must fit in the vCPU's guest physical address space, be 4 KiB
++aligned, and not be 2 MiB aligned.  SET resolves the GPA through a
++guest_memfd-backed memslot.  The lookup can fault in a backing page and
++assign it as ordinary private memory in the Reverse Map Table (RMP).  SET
++can return ``-EAGAIN`` if the backing is invalidated during the lookup.
++KVM re-resolves the tracked GPA before guest entry if the backing is later
++invalidated.
++
++To supply an initial VMSA, prepare the private page with
++``KVM_SEV_SNP_PAGE_TYPE_VMSA`` before launch finish.  Firmware marks launch
++VMSAs in the RMP, and the guest can mark runtime VMSAs with ``RMPADJUST``.
++The processor checks that the page is marked as a VMSA at guest entry.
++A successful SET can be followed by a guest-entry failure if the page is
++still ordinary data.
++
++The GHCB GPA represents the GHCB registration.  SET installs or clears the
++registration independently of the GHCB MSR, which carries reset and protocol
++values.  For the GHCB field, SET checks only that the GPA is nonzero, is
++4 KiB aligned, and fits in the vCPU's guest physical address space.
++
++``KVM_CAP_SNP_DIRECT_VMSA`` is a VM-scoped capability that selects direct-VMSA
++mode.  Userspace enables it with ``KVM_ENABLE_CAP`` on a ``KVM_X86_SNP_VM``
++before creating any vCPUs.  ``flags`` and all elements of ``args`` must be
++zero.  Enabling it also exposes the GHCB APIC ID List feature and enables
++the corresponding ``GET_AP_APIC_IDS`` event.  The list contains the IDs
++passed to ``KVM_CREATE_VCPU``, including for vCPUs without an installed VMSA.
++
++KVM creates direct-mode vCPUs without a VMSA.  Userspace supplies the initial
++VMSA pages and controls their contents, GPAs, and measurement order
++independently of the number of vCPUs created.  Only launch updates contribute
++VMSAs to the measurement in this mode.  A measured VMSA is part of the launch
++measurement regardless of whether it is later associated with a vCPU.
++
++21. KVM_SEV_SNP_LAUNCH_FINISH
+ -----------------------------
+ 
+ After completion of the SNP guest launch flow, the KVM_SEV_SNP_LAUNCH_FINISH
+ command can be issued to make the guest ready for execution.
+ 
++In direct-VMSA mode, launch finish validates all existing vCPUs before
++protecting them and enabling LBR virtualization.  It requires unprotected
++vCPUs, with guest debugging disabled and only the fixed-one bit permitted
++in DR7.  Before a direct-VMSA vCPU can enter the guest, it needs a VMSA
++installed by userspace with ``KVM_SEV_SNP_SET_VCPU_STATE`` after successful
++launch finish or by the guest through SNP AP creation.  In legacy VMSA mode,
++launch finish generates and measures a KVM-owned VMSA for each existing vCPU.
++
+ Parameters (in): struct kvm_sev_snp_launch_finish
+ 
+ Returns: 0 on success, -negative on error
+@@ -578,7 +669,7 @@ Returns: 0 on success, -negative on error
+ See SNP_LAUNCH_FINISH in the SEV-SNP specification [snp-fw-abi]_ for further
+ details on the input parameters in ``struct kvm_sev_snp_launch_finish``.
+ 
+-21. KVM_SEV_SNP_ENABLE_REQ_CERTS
++22. KVM_SEV_SNP_ENABLE_REQ_CERTS
+ --------------------------------
+ 
+ The KVM_SEV_SNP_ENABLE_REQ_CERTS command will configure KVM to exit to
+-- 
+2.53.0
+
