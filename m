@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796760972;
-	b=o0EvTnLXrN5FvrkjOeGc0TIlZ6fOiUOi9vqjaJbSTXJDu+/NHmJVRp+O9SMRoG9+cstu
-	 KVX6FqwTlaKmDzGMXLFUMMpSolxHWF3WSlCMjaMgc043kIHqi7Xm23RZreaOJlYl/Kbz2
-	 EvzxY9CCgLXcLhX1BsUkiLSIDmAepA3dCqG1oBYa18cyyXtezMXGjJt0Bl4Si5jDaJ8F1
-	 2Rtz0eW9XmzpsGR2aeR1BdrlVV4yvIJ/Jk3mmyfSCK6QhMAjhArqqMEAfRRFm57oLnomW
-	 nfq2zzvDEYEwLoHYuCSIxyugqI71UJCUSZIquYmypctPHG0Vn93vhN9nnRCqYSsXBIg==
+	t=1796760973;
+	b=AUMTBFHXVeN+YQXhJskThtvv+UEsSC//QeSzkd/RW+jzUMWRkbxS+gltzQj5sOcaFtLf
+	 wvcYyH0M2hrMMOzLmXnMGs8o+Oicrs+WvQFNx4HFqmE9+MWUnNiDJ2sqrp6oxuJZnJ9Wq
+	 LVIJUKT2li2bx1qlA3uKpLBMiBjbGSlMyDIZsUEQ95e7NJmhplHvKL99mRvaQYPqB6CxW
+	 +qJV+eL0YDzs38druygAI7x5vbgqLmYhGKxqaqQJcIymyfKx4zhrHFaLbOqrvqrNyGg9S
+	 LWDeX1MDYCCbimnoXYRQQ5SUORkAMpJSwsQLrf7X82mYrFYGbOLbRYDNn5ZpDuxz+uw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760973;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qTnhwqFUJzA8l28rG8u966YgnKB+qiud8GRc5HdmRn0=;
-	b=bxN9GDHzWWFhmoRV6+A9w1rJb5zAUAyyekQ1r7+q9/MQUfeYc5feS/FsjX++pvMXu7SC
-	 vJ2UJUzwJGErpQsytIq2XzKSWFrVkzmcH1zQZoJdoYCGE6PKoq9jE5lkiqVg5ik1pb9Y8
-	 K199O/IkbSgF9ZO4TjopDhORDp8/q2+Ypzwm60x9ePL+vwV7USvyxG4tkd2Hfh+4m8QEy
-	 n8cw73Y6RcLXdo4dYTO2BuUOxDu9W4nWY/HvOmvvHZQozNoaQ1xAtojXiM3EGsGjaWEi9
-	 ejLXghU0ojlJKQBo8CUQGfCskfJBXG09LJ2trsG/2QIs/CLdBilBY4LYyglb+S/gTZw==
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
+	b=yxxzgRfIJosNWWpgouE8hhsJl+fA23RJ6ZcV5ZChpx9CVL1xq1qYi8eV/VfrKqyWn8Gz
+	 PHoVM+ymiO2I4wZ4dQrkX390AOiQObJse8Iss36bGG9xA7JNfPqxR89j1dGFQQV3b0zOz
+	 QtOgU5t4GC2soWKIhoiFqK8D9NDcFj9I7HWGslO/dqaAUDd7nmcJqwqnc0SpTS0Q/5vuS
+	 gCkBS0HgeFN4r476fwzpFlv2OE1hx96GzIZcbHlaQva+1QPO3rghxQYIS780/1eUfB7VI
+	 Q35Ys6TT3A+I84MGgpy99IXgMC5P5lTLqC6rxS831YSWd8+NoDiVLZk/+NZDytYEwHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO5DYILO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+WyjWe3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49AC606A334;
-	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175C2606A33E;
+	Tue,  8 Dec 2026 20:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO5DYILO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+WyjWe3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796760972;
-	b=N7axwMLwgDDAkgAaSAGPSIndiTWkzi2tYBAcV+b7ULKzH7jqtIw1SnY+wW4FBmTrUYuz
-	 jMCzHAauVtRVhCyxHkKuqTtH3Bq9QbedM1oJuFCydKPsgv/KWPMeKGvy/sIVXyCtcV9jk
-	 PQ2zjcj/aWXaywbSNe2h4ldtKpaRIHGtI+KATq2Gp9lJ0zbgui3i5yjr9Lg0Me1J4D62v
-	 j6mig5cbEM8j7yfJaY7BfDKJx2TlPYDjoI0S2GZjNAzpU9L7QxskUrZQnNrRt91D2SPHc
-	 qDhTReSa2hYif/XvGlGqe5ZNiEgqrHev+8PrEbWzRKE0WKB5CEM25HWn4my31Of6JvQ==
+	b=3P+dCATbfS/T9Pp9y3G5dFLS8q/XVNCfEnEul732+HZ/6YuYy8RHNTqMMbG5J7CTSYxv
+	 hYNFyI1TcT7i7gZhxhlKJbu+HGpdcOa7Dz3fcRhf2fFN+eHDhT8PcL62/gK2Tk+D2wk/Y
+	 da0WQCgNkfYvAniwLSyebi/CPcVBx/OCDN3T8uMoYNjjLSXgdufA2trP9G1q4SQNP3ALF
+	 /lZX6vy8EGpcYam5wJCCjcObqH6JuvyXFy6gcGFjcU1rHZwnRDf2J7ZVSK0UZia0xmJuU
+	 gHKsDOhNCc7UgbQCZMm90+1Uwmsy42QVZ9/u9nYAE07lM4XRqIZkk3O0M04mg9qXpOw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796760972;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qTnhwqFUJzA8l28rG8u966YgnKB+qiud8GRc5HdmRn0=;
-	b=knflgXla6sAMU8R5ED+FGrzkfQBatvoDmwZAuPFY/znH4DD7F7kc/8xQ1w0EqIOFE61C
-	 ZcaJJ/lBGfwxofCy3oUZ8ikcyzVbMOTcomtPKqbkp5fgiwQAHq4xjzJTLfMuYgd8I7ens
-	 Hpt5Kin70UsZxTl8jh0PczdQQcFjkBdvOdNP/gNfp0xzOWbo9WOnJxMFbkwiiPQkFsc+8
-	 MFnNiVmCYr/sZz9Q4jZb+qjutkHNXbDneqZPUIlmNJS9YrfQIiOPEOsFvuBxpg1rHi2FU
-	 ZP28lbNLnDKxps3AWnB0lJSqKbCcnBisACq6gQsNtsZloK7MZ79UBWgIyufIHG/jFMg==
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
+	b=Dt40MR/ywagMbMQUsQyrsstLLFh0KNe5e3lMD8MhE20qzGPLS+OxeTud0A0Majz1r8pL
+	 D+s2+xst97gYIIaLdNRK90xGAbzPDVwLkfg8urwdWYIAal/lJViAiOKJIkJk5e+lAsCZz
+	 WaJT0AfR47t74QQK8b80VR4EUj0IF+CzuVqkLj8AvuMjSDP9ghDZgj380WffAgUrU/yrV
+	 TV/HHDsZBthmp4dIIb5xs6O1fSw8EsINtygfcG/0MBVIEC1L3KyK3nr5yN+SFLtT2p9Wo
+	 woGw1B7L24MVvI/BSpUXVDhL7s+DSOlBe5lgu45VB49ogdPgqP3Ojjl9N6eq5Oz/4Ig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9D2111F00936;
-	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 361951F00A07;
+	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796760972;
-	bh=qTnhwqFUJzA8l28rG8u966YgnKB+qiud8GRc5HdmRn0=;
+	bh=SMtboios5KLSKSAfuUOp4LLYyNtbxREsSUvgX00gwno=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dO5DYILOOPZVURVwCb4lSpwbWYhJ2axq/tEs37o1FNBRRSZUoDmBmXu+NO5mLhN+Z
-	 GWyYA5/n/YTZXBRiIgzvtjpJlvHcvokXe5m12RR86RItTr4sAtQbS3I1hyEvOXLu1J
-	 XpHeOyu4Kotkq7/I15ijJEgG7za2Gfm0rQRuwZ9kXAmks07VFUAjaV2O0fBEyenRq5
-	 /oWjBMtU1CL76RE5kxZMQLeuC8K6OnakOvhLvxknHEktk5crKH8sw6IHnjCsbrnac2
-	 BXCDrhqUO1rjBYbUy2/NMdWhfwl3G8E+xhNaehyMEDM4Vk8BWZs9XqYDZK6Uz/rQnH
-	 hPSfu6+A/9yqg==
+	b=O+WyjWe3M4xkTdK2Je9cdP2/RBroQPGEPNJcxf7pCSsCw4VnbYMUmfLZDe/95nZyk
+	 Zy0bsieM4MK5vOQskQfglzk0D8VVw3CA9o+fDE/t7/DJElR91oR2R1uzdoXyYGEAvh
+	 9RoR7mSplmAD3oXl0xJbEIDkatCxzqHlKwePtIDfODH6SXcIAIuWMc1BrUJCvteoIu
+	 2L5I3Duqc8cuDxcCM7kXgWJHYgqIxky3vkiTuErqcXHy7fQ4G+6+kpdpvG1yJI/pDl
+	 VsOWBDg8QvtRt/NKDsbsR5wue0ddqaFLOnInBa4jboP2AHaUInfm/LZGlCe4xCpLmV
+	 z/xzmbZ4Iw25A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2924B5152D;
+	by lkml.kernel.org (Postfix) with ESMTP id AC5965153F;
 	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 08 Dec 2026 20:16:08 +0000
-Subject: [PATCH net-next 1/4] net: bridge: mdb: notify switchdev only when
- a group is joined or left
+Date: Tue, 08 Dec 2026 20:16:11 +0000
+Subject: [PATCH net-next 4/4] net: dsa: count the MDB entries of user ports
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
+Message-Id: <20261208-mdb-pair-v1-4-eb19e70f21de@wizle.tech>
 References: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 In-Reply-To: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
 To: netdev@vger.kernel.org
@@ -100,214 +99,114 @@ Cc: "David S. Miller" <davem@davemloft.net>,
  bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=7771;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=3875;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=fc3UhokBraJyFV1n15Mo6pFKG5bFo9jCbuBfsvj9yHo=;
- b=nCpHamYANM7uYAMwSo9aduKLg6u7pRVJgY+0hdNSzhHdZ0vr98TjXDkj0yAJ53mq17ZEhMy9d
- tA9z0Z1zCXnCvO3Le0OegHCm83GUwdj0Gi0EyGw8cGtP7tE1mGASmBT
+ bh=NcaKYvBFxU+lFiH3fjD0jNSI3RiaTe1ALNRiLrg8fkM=;
+ b=lek4GAUCKkXH1byNJEZo1ZKzi/bDpKC2uURBMTkXGlhR/yxvlyJcjr95rJgAmo+PVOHMrW91H
+ LwuBT/wECzRAdv/Ey4Jf+YrvMipbB/+G/Ko6pJa/nrk0I3ARz8ia0Vz
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
  auth_id=1720
 X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
 Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 From: Anatoliy Oleinikov <admin@wizle.tech>
 
-The bridge notifies switchdev of a port group not only when it is created,
-but also when it changes: on a replace, when an IGMPv3 or MLDv2 report
-changes its sources or filter mode, when its group timer turns it to
-INCLUDE and when its (S, G) entry is blocked or unblocked. A host join
-that is replaced through netlink is notified again too. Each of these
-reaches the driver as one more addition of the same MAC address and VID,
-while the deletion comes once.
+IP groups that map to the same MAC address reach a port as additions of
+the same MDB entry, one for each group. DSA counts the entries of CPU and
+DSA ports, but passes those of user ports straight to the driver, so the
+deletion of one group removes the entry from the port while another
+group still needs it, and the switch stops forwarding that group there.
 
-So the additions and the deletions do not pair up, and nothing can count
-them. DSA counts the MDB entries of CPU and DSA ports, and an entry added
-more often than deleted stays there for good. A driver whose multicast
-entries are keyed by MAC address and VID cannot count either, and when
-two IP groups share a MAC address on a port, the deletion of one of them
-removes the port from the entry the other still needs.
+Count the entries of user ports too. The bridge notifies switchdev of
+each group joined and left, and replays them all when a port joins or
+leaves, so the additions and deletions pair up. An entry whose addition
+the driver refused is not counted, and its deletion on a user port
+returns -EOPNOTSUPP, as it is not offloaded there. An entry the driver
+fails to delete from a user port is dropped all the same: the bridge
+does not retry the deletion, and the entry kept would hide later
+additions from the driver.
 
-The MDB object has only the MAC address and the VID, so the changes do
-not concern switchdev. Notify it only when the host or a port joins or
-leaves a group, and send the changes to user space alone, as is already
-done for the offload flags. A replace does not add the entry again, so
-keep the offload flags it had: user space gets them with the replace, and
-an entry whose offload failed stays so until it is added anew.
-
-Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
 Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- net/bridge/br_mdb.c       | 35 ++++++++++++++++++++++++++---------
- net/bridge/br_multicast.c |  8 ++++----
- net/bridge/br_private.h   |  4 ++--
- net/bridge/br_switchdev.c |  2 +-
- 4 files changed, 33 insertions(+), 16 deletions(-)
+ Documentation/networking/dsa/dsa.rst |  4 +++-
+ net/dsa/switch.c                     | 27 +++++++++------------------
+ 2 files changed, 12 insertions(+), 19 deletions(-)
 
-diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
-index be65976c2..783551842 100644
---- a/net/bridge/br_mdb.c
-+++ b/net/bridge/br_mdb.c
-@@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
- 	__br_mdb_notify(dev, mp, pg, type, true);
- }
+diff --git a/Documentation/networking/dsa/dsa.rst b/Documentation/networking/dsa/dsa.rst
+index 7edfdd555..ab3462496 100644
+--- a/Documentation/networking/dsa/dsa.rst
++++ b/Documentation/networking/dsa/dsa.rst
+@@ -1013,7 +1013,9 @@ Bridge VLAN filtering
+ - ``port_mdb_add``: bridge layer function invoked when the bridge wants to install
+   a multicast database entry. The switch hardware should be programmed with the
+   specified address in the specified VLAN ID in the forwarding database
+-  associated with this VLAN ID.
++  associated with this VLAN ID. DSA counts the entries of every port, so that
++  IP groups which map to the same address install it once and remove it with
++  the last of them.
  
--void br_mdb_flag_change_notify(struct net_device *dev,
--			       struct net_bridge_mdb_entry *mp,
--			       struct net_bridge_port_group *pg)
-+/* Switchdev learns only that the host or a port joins or leaves a group, so
-+ * that its additions and deletions pair up: its MDB object has the MAC address
-+ * and the VID only. Other changes of an entry go to user space alone.
-+ */
-+void br_mdb_change_notify(struct net_device *dev,
-+			  struct net_bridge_mdb_entry *mp,
-+			  struct net_bridge_port_group *pg)
- {
- 	__br_mdb_notify(dev, mp, pg, RTM_NEWMDB, false);
- }
-@@ -736,6 +740,14 @@ __br_mdb_choose_context(struct net_bridge *br,
- 	return brmctx;
- }
+ - ``port_mdb_del``: bridge layer function invoked when the bridge wants to remove a
+   multicast database entry, the switch hardware should be programmed to delete
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index e9bef66fe..5e06150c6 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -173,14 +173,9 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
  
-+/* Switchdev is not told of a replace, so the result of its offload stands */
-+static void br_mdb_replace_pg_flags(struct net_bridge_port_group *pg,
-+				    unsigned char flags)
-+{
-+	pg->flags = flags | (pg->flags & (MDB_PG_FLAGS_OFFLOAD |
-+					  MDB_PG_FLAGS_OFFLOAD_FAILED));
-+}
-+
- static int br_mdb_replace_group_sg(const struct br_mdb_config *cfg,
- 				   struct net_bridge_mdb_entry *mp,
- 				   struct net_bridge_port_group *pg,
-@@ -744,7 +756,7 @@ static int br_mdb_replace_group_sg(const struct br_mdb_config *cfg,
- {
- 	unsigned long now = jiffies;
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_add(ds, port, mdb, db);
+-		trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
+-
+-		return err;
+-	}
+-
++	/* Counted on user ports too: IP groups that share a MAC address each
++	 * add it.
++	 */
+ 	mutex_lock(&dp->addr_lists_lock);
  
--	pg->flags = flags;
-+	br_mdb_replace_pg_flags(pg, flags);
- 	pg->rt_protocol = cfg->rt_protocol;
- 	if (!(flags & MDB_PG_FLAGS_PERMANENT) && !cfg->src_entry)
- 		mod_timer(&pg->timer,
-@@ -752,7 +764,7 @@ static int br_mdb_replace_group_sg(const struct br_mdb_config *cfg,
- 	else
- 		timer_delete(&pg->timer);
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+@@ -225,20 +220,13 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 	int port = dp->index;
+ 	int err = 0;
  
--	br_mdb_notify(cfg->br->dev, mp, pg, RTM_NEWMDB);
-+	br_mdb_change_notify(cfg->br->dev, mp, pg);
+-	/* No need to bother with refcounting for user ports */
+-	if (!(dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))) {
+-		err = ds->ops->port_mdb_del(ds, port, mdb, db);
+-		trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-
+-		return err;
+-	}
+-
+ 	mutex_lock(&dp->addr_lists_lock);
  
- 	return 0;
- }
-@@ -967,7 +979,7 @@ static int br_mdb_replace_group_star_g(const struct br_mdb_config *cfg,
- 	if (err)
- 		return err;
- 
--	pg->flags = flags;
-+	br_mdb_replace_pg_flags(pg, flags);
- 	pg->filter_mode = cfg->filter_mode;
- 	pg->rt_protocol = cfg->rt_protocol;
- 	if (!(flags & MDB_PG_FLAGS_PERMANENT) &&
-@@ -977,7 +989,7 @@ static int br_mdb_replace_group_star_g(const struct br_mdb_config *cfg,
- 	else
- 		timer_delete(&pg->timer);
- 
--	br_mdb_notify(cfg->br->dev, mp, pg, RTM_NEWMDB);
-+	br_mdb_change_notify(cfg->br->dev, mp, pg);
- 
- 	if (br_multicast_should_handle_mode(brmctx, cfg->group.proto))
- 		br_multicast_star_g_handle_mode(pg, cfg->filter_mode);
-@@ -1063,13 +1075,18 @@ static int br_mdb_add_group(const struct br_mdb_config *cfg,
- 
- 	/* host join */
- 	if (!port) {
--		if (mp->host_joined && !(cfg->nlflags & NLM_F_REPLACE)) {
-+		bool joined = mp->host_joined;
-+
-+		if (joined && !(cfg->nlflags & NLM_F_REPLACE)) {
- 			NL_SET_ERR_MSG_MOD(extack, "Group is already joined by host");
- 			return -EEXIST;
- 		}
- 
- 		br_multicast_host_join(brmctx, mp, false);
--		br_mdb_notify(br->dev, mp, NULL, RTM_NEWMDB);
-+		if (joined)
-+			br_mdb_change_notify(br->dev, mp, NULL);
-+		else
-+			br_mdb_notify(br->dev, mp, NULL, RTM_NEWMDB);
- 
- 		return 0;
+ 	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
+ 	if (!a) {
+ 		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
+-		err = -ENOENT;
++		/* The driver may have refused to offload it to a user port */
++		err = dsa_port_is_user(dp) ? -EOPNOTSUPP : -ENOENT;
+ 		goto out;
  	}
-diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
-index 907918b31..c1f089931 100644
---- a/net/bridge/br_multicast.c
-+++ b/net/bridge/br_multicast.c
-@@ -620,7 +620,7 @@ static void br_multicast_fwd_src_handle(struct net_bridge_group_src *src)
- 		sg_mp = br_mdb_ip_get(src->br, &sg_key.addr);
- 		if (!sg_mp)
- 			return;
--		br_mdb_notify(src->br->dev, sg_mp, sg, RTM_NEWMDB);
-+		br_mdb_change_notify(src->br->dev, sg_mp, sg);
- 	}
- }
  
-@@ -917,7 +917,7 @@ static void br_multicast_port_group_expired(struct timer_list *t)
+@@ -250,7 +238,10 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
  
- 		if (WARN_ON(!mp))
- 			goto out;
--		br_mdb_notify(br->dev, mp, pg, RTM_NEWMDB);
-+		br_mdb_change_notify(br->dev, mp, pg);
+ 	err = ds->ops->port_mdb_del(ds, port, mdb, db);
+ 	trace_dsa_mdb_del_hw(dp, mdb->addr, mdb->vid, &db, err);
+-	if (err) {
++	/* The bridge does not retry a deletion from a user port, and the entry
++	 * kept would hide its later additions from the driver.
++	 */
++	if (err && !dsa_port_is_user(dp)) {
+ 		refcount_set(&a->refcount, 1);
+ 		goto out;
  	}
- out:
- 	spin_unlock(&br->multicast_lock);
-@@ -3076,7 +3076,7 @@ static int br_ip4_multicast_igmp3_report(struct net_bridge_mcast *brmctx,
- 			break;
- 		}
- 		if (changed)
--			br_mdb_notify(brmctx->br->dev, mdst, pg, RTM_NEWMDB);
-+			br_mdb_change_notify(brmctx->br->dev, mdst, pg);
- unlock_continue:
- 		spin_unlock(&brmctx->br->multicast_lock);
- 	}
-@@ -3218,7 +3218,7 @@ static int br_ip6_multicast_mld2_report(struct net_bridge_mcast *brmctx,
- 			break;
- 		}
- 		if (changed)
--			br_mdb_notify(brmctx->br->dev, mdst, pg, RTM_NEWMDB);
-+			br_mdb_change_notify(brmctx->br->dev, mdst, pg);
- unlock_continue:
- 		spin_unlock(&brmctx->br->multicast_lock);
- 	}
-diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
-index 7b12ba946..75a2f7bb6 100644
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -1162,8 +1162,8 @@ int br_mdb_hash_init(struct net_bridge *br);
- void br_mdb_hash_fini(struct net_bridge *br);
- void br_mdb_notify(struct net_device *dev, struct net_bridge_mdb_entry *mp,
- 		   struct net_bridge_port_group *pg, int type);
--void br_mdb_flag_change_notify(struct net_device *dev, struct net_bridge_mdb_entry *mp,
--			       struct net_bridge_port_group *pg);
-+void br_mdb_change_notify(struct net_device *dev, struct net_bridge_mdb_entry *mp,
-+			  struct net_bridge_port_group *pg);
- void br_rtr_notify(struct net_device *dev, struct net_bridge_mcast_port *pmctx,
- 		   int type);
- void br_multicast_del_pg(struct net_bridge_mdb_entry *mp,
-diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 10f3aea6a..908f11c98 100644
---- a/net/bridge/br_switchdev.c
-+++ b/net/bridge/br_switchdev.c
-@@ -538,7 +538,7 @@ static void br_switchdev_mdb_complete(struct net_device *dev, int err, void *pri
- 		old_flags = p->flags;
- 		br_multicast_set_pg_offload_flags(p, !err);
- 		if (br_mdb_should_notify(br, old_flags ^ p->flags))
--			br_mdb_flag_change_notify(br->dev, mp, p);
-+			br_mdb_change_notify(br->dev, mp, p);
- 	}
- out:
- 	spin_unlock_bh(&br->multicast_lock);
 
 -- 
 2.39.5
