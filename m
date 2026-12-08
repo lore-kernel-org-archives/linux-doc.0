@@ -1,53 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739269;
-	b=4DRkOmj/YJaJxlmLL4FKtNqizdCwjY1tTX1Xs+kV196ycA7Hs/8eqYopyYh0MI1YlBEX
-	 ru/PCiw/m5EjTr/Ac4HbMs1J5JM383k7v13b9XKdzcxi3BnqpoBvOa5vhCQMR0W/SOeDo
-	 7DHqjildfXFGOZ8L2SGgWbhN+CBkgIh0NHvYokzRkhyBdsdOD0PrLGLvL1DjQj8qmjFqx
-	 eQBpUrbOboIa9L6XVfkx/nDR9rWVdhlqJclNg7uUPIfvUeves2laxkOBrU7kLjSt4mWLS
-	 Cf9CQh7C9S40CFK/uzXoLQ+kioMCJgk9f+Al9Jibp28E+Z0bL2hQgCyFMZkS2IkO59w==
+	t=1796740638;
+	b=Uui+HetnCQ1G/fWZSE1NwSz/9V5U6MoHQrRaPYneDC+Wp3tO2Gu7kWkWcygrEeO7shm5
+	 FGs8ULYjqVFHSAyRzeeO292u4EFHrSLUjQh+p75+lPSLW8ofi7D+R5ksbgVKEQ5+TxgFm
+	 kqfbuJDViXx3n28RSXZCaKJErWczcshMasBqpy3ng/SiYGHMNu1m4IdDPwjzuxOD7CyjS
+	 iGDbKY7UfJcjBBRh5NZGq9uFMs11VLeGqDMiQs81WelwsYL1M4DGPX9gHlc09WA4fuL2P
+	 /2Qs70mFgjfJ3LsgXlTVo0uIP9MILhM2ReORCkDKlAJbaKfIIwZbxNcsSZ9S8ckdnSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739269;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=4Zs/P8XXBrbIsoR8/vFR7ipWXPV+kWo5xK0roj6bm7g=;
-	b=5oCDvHU0ISMZA2argXvKmy9mPV/u3da1mk7tOn8VzINIGM0UclljZem0EVFvKHtUb3Kx
-	 VcrQl3nx4vjWrxovqEvpR5eX1itz03MS1mPgaRPVQJLltY7Z9tyaedqk6xZcf1xwfMY1p
-	 7iKnUx6CpethME/+uDSQWvFwEBltudHG4PQbKUQO6PBPajKZHQqAmILS9KXC+QWvSsYUG
-	 Q8zmV5nMIwipp1CAayj21xi5YzHkt3vAAwLmFuWI6P3wo6Kh9MiKVkEV9lPuYnL3v9HKZ
-	 efya7JO0vmtOOATf+Jc9rPMXJOxqsWva/ucqFdu3w6v4yR1nAcc1U6m/7MOFS4dZC8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	b=MCoq6yqsmtKtuJcFpxHN32mrLRGfhVZ487IoZZQ6cL1/eskeGFiEwrHIbm/YnWcwNG0j
+	 NedX+PZQvMViIak2tE8hZm45JwBD6hHSCrT4vAiTOVouqexTxDeESdsoWTXtpDdSrODx1
+	 UVmb14BKUrXiNmT4NaNA3db8gZb31e2ohIfsZKJIRTjvVlnorp4VgVugZFJN8fXGya354
+	 /NqzGFr1AAKtLh+kW38A96bCNXP4U67j/GuUdkPGh0A1CkQiQY2ZNMjYP4UCWCb/3y1T/
+	 UR9ne7ID7Z+jKQNwp17ylCIWcmEDsdww5dj18/hbusoLdN4C7KMKFIeY4HPbEkM6TGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B63E0606A687;
-	Tue,  8 Dec 2026 14:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63E0606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 30123244ACE;
-	Tue,  8 Dec 2026 15:14:27 +0100 (CET)
-Date: Tue, 8 Dec 2026 15:14:26 +0100
-From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-To: Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>
-Cc: Michael Roth <michael.roth@amd.com>, 
-	Liam Merwick <liam.merwick@oracle.com>, Vishal Annapurve <vannapurve@google.com>, 
-	Ninad Naik <ninadnaik07@gmail.com>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	kvm@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, coconut-svsm@lists.linux.dev
-Subject: Re: [PATCH v5 7/7] KVM: selftests: Test the SNP APIC-ID-list GHCB
- request
-Message-ID: <axgQdZX9d_TedhUZ@8bytes.org>
-References: <20261208140420.2517613-1-joro@8bytes.org>
- <20261208140420.2517613-8-joro@8bytes.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43124606A333;
+	Tue,  8 Dec 2026 14:37:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3B01F0092B;
+	Tue,  8 Dec 2026 14:37:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796740637;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Z9XVYyFY+zl7KAUH/MJ7JTiTK9R6W0HQTTx9hszgUtmFyw14fTERqJt8uIVm+2Vga
+	 TKUxDCr+r1IJjra3s3CGbED+QCmejqo3/3rn9FsGyf/zXPgrDaF1NTIc+ENChuJ/yz
+	 MmcdjhUTQMgB5KF/FHlawKIS6HSo2P88uM9D2OSU=
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -57,43 +46,106 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208140420.2517613-8-joro@8bytes.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] docs: coding-assistants: Tell assistants to search
+ the lists for an earlier fix
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, 
+ arighi@nvidia.com, rostedt@goodmis.org, tj@kernel.org, 
+ konstantin@linuxfoundation.org, ljs@kernel.org, 
+ laurent.pinchart@ideasonboard.com, kernel-team@meta.com
+In-Reply-To: <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+References: <cover.1796704776.git.chris@chrisdown.name>
+ <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+Date: Tue, 08 Dec 2026 14:37:09 +0000
+Message-Id: <179674062993.79773.12632156565287114476.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3696;
+ i=konstantin@linuxfoundation.org; h=from:subject:message-id;
+ bh=Tb1AhASkpiVzf8+HYtzma7IZalLTHp0Dfri1t2kNT2E=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIlxCQKknzXPzukFHTiCa/9zs2X924888F6/zv29SZHV
+ zR/W/hMtqOUhUGMi0FWTJGlbF/spqDChx5y6T2mMHNYmUCGMHBxCsBELoQx/C9M17r1/Q0fkzvv
+ V8WKjHe3vwQvMTxz35Wv5E4ZV9MqgX8M//S+3eaoPLh65zGBrcXHr1vJCF6xm/jFvK239VJRh01
+ BJQMA
+X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
+ fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-On Tue, Dec 08, 2026 at 03:04:20PM +0100, Jörg Rödel wrote:
-> From: Joerg Roedel <joerg.roedel@amd.com>
+> This would have helped recently with a sched_ext fix [0]. In that case,
+> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
+> fix, and the patch was applied shortly minutes after it was posted.
+> Unfortunately it then was backed out shortly afterwards because a fix
+> for the same bug had been on the list since May and was acked in June
+> [1].
 > 
-> Check feature discovery through both GHCB interfaces and verify that
-> legacy SNP guests cannot invoke the event. Measure the BSP VMSA and
-> associate it after launch finish succeeds, as required by the SNP
-> vCPU state ABI.
+> Obviously this isn't really deterministic, but in my tests with a few
+> existing pending patches that aren't in the tree, this does seem to
+> cause Claude Code to notice that it is doing work that's already on the
+> list.
 > 
-> Create vCPUs with sparse APIC IDs and check every descriptor entry and
-> the bytes beyond the descriptor. Verify that zero-page queries and
-> one-page requests at the 1024-vCPU boundary report the required size
-> without writing. Cover missing RAX and invalid buffers. Request eight
-> pages from a buffer with only one page mapped to verify that the request
-> succeeds when the descriptor fits and fails without writing when the
-> descriptor needs a second page.
-> 
-> Use GHCB protocol version 2 and a VMGEXIT memory clobber so the
-> compiler preserves access to the shared request and response. Use the
-> standard test-data allocator to keep GFN 0 out of the private launch
-> ranges, and pass the vCPU count as u64 to match vcpu_args_set().
-> 
-> Sashiko flagged the variadic type mismatch. Codex assisted with the
-> ABI review, test coverage and build verification. The test built with
-> GCC and Clang. Runtime testing requires an SNP host with /dev/kvm.
-> 
-> Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
+> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/process/coding-assistants.rst | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+>
+> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
+> index 562ebf3114da..95ee1d7a1a30 100644
+> --- a/Documentation/process/coding-assistants.rst
+> +++ b/Documentation/process/coding-assistants.rst
+> @@ -54,6 +54,15 @@ these steps:
+>     attempting to create a reproducer to demonstrate it. Lacking it may cause
+>     the report to be ignored, as many unverified bug reports sent to maintainers
+>     happen to be invalid. Stop here if it finally looks wrong.
+> +#. Before writing a fix, search the mailing list archives for an earlier
+> +   report or fix of the same bug. This is important, because patches that were
+> +   posted but not merged do not show in the git tree. You can use
+> +   ``lei q -I https://lore.kernel.org/all/`` to search for them, and use
+> +   ``b4 mbox`` to fetch a thread. Search for the names of the functions
 
-Actually this one also got:
+I think `lei` is unlikely to be installed locally, so I would replace
+`lei q` with a curl call:
 
-Tested-by: Liam Merwick <liam.merwick@oracle.com>
-Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
+    #. Before writing a fix, search the mailing list archives for an earlier
+       report or fix of the same bug. This is important, because patches that were
+       posted but not merged do not show in the git tree. You can use:
 
-on v4, not sure where this got lost... Sorry about that.
+       curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
+            --data-urlencode 'q=QUERY'
 
--Joerg
+       which returns a short list of matching messages. Keep the ``-A`` option:
+       lore.kernel.org may refuse search requests that use curl's default
+       User-Agent. Combine these search terms:
+
+       - ``dfn:path/to/file.c``: patches that touch a file
+       - ``dfhh:function_name``: patches that change a function
+       - ``abcdef123456*``: the start of the ID of the commit that introduced
+         the bug, as used in Fixes: tags (keep the ``*``, because tags may use
+         more than 12 characters)
+       - ``d:YYYYMMDD..``: skip messages older than this date
+
+We should also instruct the agent to use --minimize with the b4 call,
+because that will help significantly reduce the amount of the model
+context the mbox will consume:
+
+       To read a thread from the results, use ``b4 mbox --minimize -o- MESSAGE-ID``.
+       If b4 is not available, fetch the whole thread as an mbox directly::
+
+       curl -s -A 'coding-assistant/1.0' \
+            https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
+
+       or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
+       MESSAGE-ID is written without the angle brackets.
+
+       If an earlier report or fix exists, stop here and tell the user about
+       it. If the archives could not be searched, say so explicitly.
+
+-K
+
+-- 
+Konstantin Ryabitsev <konstantin@linuxfoundation.org>
