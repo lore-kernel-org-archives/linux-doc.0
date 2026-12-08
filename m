@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751015;
-	b=ZmvxIKi9tOPpWnCSwTOiEI98m4gtVsBqVK/POYcsDRbfk+tMD7qB6mLJmdtcLDx8iu8K
-	 39yM5jhdJ/POvfjkmCG49UPQu1Qn7QmvaXRBIwbqxZOvRoZ8Jcp7fv0Q1qyHiwqRqf6Up
-	 R46sj5V1rHLXmgITgijlOy8gvgUEa8w1WQAonRg9JcH5Wq+ek0bUnCy7MQ/efQfrmnVYX
-	 5KKrxKEADcxEOpWOmdCET0CFHGmXt8r35SL11yr/yARSSoFbBUrLXaSg3dA8aZU7XNZtf
-	 HY/Tqw5kf7Csgau8Ou001mhPnfcGNt+ZT0NlFKaqUdGV+xt8uyu+eV6LFDFbZCcfDmQ==
+	t=1796751106;
+	b=TKxX0HRMeO7eTogK79SMdMsvwfNpKQBTbZX7Cv+UNU8uZF57RFGBNKQ2CwKnB7am/Cr5
+	 80LqPGPu32Cd2cfU0DUMdV/jVToLEBVvtrsXg/VnqcRqCM+WHKO/yfbCjbPZlJCz5JYR7
+	 XqqZXsooeC0aBNU+R/DF3XjufdR8KgBEAKSfeUiSbgk7J+hWwlwxgF26z3d1IjhxIQuYh
+	 Lf3YxWlLhBY6x8wQC8rgamOoaDiT6mflSStwiKaaHsmlrW8DUXM0H4P2uTzP8hg8uf5yI
+	 QZkmp3zabjYrJonIKy9JGbhlljUcmLrx6LOYhGyuET6fIM7s1IwO63jUU4noi+7Rc5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751106;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
 	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
@@ -27,92 +27,92 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=jKAAdCDaBpbHZJ3/M7SsR7zivxpX5tqvvWffeFxE2eI=;
-	b=nC7opAsHKaBuSah73+RnXEXU/b3nDUSxTvFg97V11NmhjwfskXM44ILuI+bdex/FuG7I
-	 Fv5fzUko2e7dFzMARcwMuJNqWAItAvdUT9S7wX3eiSchyfxHdjkUGsmMVkKk6nTYNuBgw
-	 RCmerJcpZn9w3odjyWQYcvoqoGRQePaCZwvt9rl+TXJfb7ZSrFNt46BD39vPUbBljhOfN
-	 SyqySnc4b/hpjFQFasDquIqQqVqJUP0/Yljw9lFOx5ZyDPfcIOwOJiaUmQJsx5ixACBTI
-	 E7K9zygi+CD5VgHI3aVyUWhDdMttHsvGxfDaxugh0vpC2yVubGpsAPhK0g9tb2J03CQ==
+	bh=cZWl+EjjEievlfSLX+pv/RO8enW2L+o4gTVcGo6R/oQ=;
+	b=UH7vv74Th/0hWcL4YG41JZu3+UsrIpXTmWpVCcb5W/QNhTupq2air6bZKpTZe1Jxxyt6
+	 YkrT8e2FNjBVRFGv9om2qJuTa++WPIx8t4YVRsh1KNul3I7abtwxaCW7vcDBWqVM8V3Fl
+	 dii7jdX1fMTbl5yexZ1j4QVdpK3oF61u5WgRzk5N1KqdXzOngF51WKeZAqT+OeozazVry
+	 1Bi95YYOegnw4eA8FniFHXZn2eLZz9+qtZwg8QUR8dZUgqqIaHiCFRghNznn8oPRC3UPo
+	 cTuu3x5WDndUvPjbJj49HiOlcuLFEKZ52hmcRp/IFNwxB+TxbgYRtlT7tFwPLW4520Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Eg/ruXm6";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLmy0L3z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293E5606A32F;
-	Tue,  8 Dec 2026 17:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293E5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D26606A32D;
+	Tue,  8 Dec 2026 17:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D26606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Eg/ruXm6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLmy0L3z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796751015; x=1828287015;
+  t=1796751106; x=1828287106;
   h=message-id:date:subject:to:cc:references:from:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=jKAAdCDaBpbHZJ3/M7SsR7zivxpX5tqvvWffeFxE2eI=;
-  b=Eg/ruXm6Lk/c4/TkTGwT4jPtubqrEqI2aBhYPF3SEksLETn3Jrq1z3+j
-   aCSKPsTRBBKmiJFECY0NemPpXMA9URwzQKj/95dB95Q6M1u4ZpJldr99W
-   5nMiI9VjGWulIELd2SmAc6vZFoEoo/6FtYn4hmHcSyv6LCLuDjf9XwUk2
-   rrMwLqHM9fzOFKJlGDxJ9VLOIW10OACFxYdfoW0xY/z9vkEcptbVvQNBR
-   /Q6fl12vAvWjyjgLrcU45xrjdAkukBg4RuH/I9cXoGgRvc5p17s+5Tvra
-   QGMDr5BDA/B8X7gyem7XRopsMsrdcTQvC7ODYTcKGqqjgiz79gYpHrz5R
-   g==;
-X-CSE-ConnectionGUID: bxtgwWHGTXCSXjoQo2LPBQ==
-X-CSE-MsgGUID: qgyX3rGUTNe9NCC/hz60Nw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5601628"
+  bh=cZWl+EjjEievlfSLX+pv/RO8enW2L+o4gTVcGo6R/oQ=;
+  b=OLmy0L3zD921OGG6cZxE3HtTTtu7p/0W86/InLTjToOzUA1dLg9Tnvm4
+   hsByeA/yiXdO/fxkwuKIXFvfdii95BIAilaoT0hr9nKQNqelDm+jHxESm
+   19G3XISUhD81gy7EBsgd/Z9Z2PFCiLRjagfsXeSe+oyp/YEZAjSTH1CVG
+   i2H93FGdWVoxJQ1iJOVRLP0gybL8kteioZM3xuFlNhlxwuD6vVg1stFRI
+   HEgSoON7EM2oUVxd3ztqZEwOgkZHKV8yPlgB8LJxhTzqWrIYwPvbsgd+m
+   eRCfxh/ZeuSbx9g4Cc173miVkOSyJzc8J7N+ZsO8ls45lrfmaKg8I+aTw
+   w==;
+X-CSE-ConnectionGUID: MrPLGH8HTTuaBjncuUL3dQ==
+X-CSE-MsgGUID: LUqS2MWaTuWe2WPLhYlpYQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5620017"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5601628"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:30:12 -0800
-X-CSE-ConnectionGUID: C1fuO9weSJ+O0+frOGjuyg==
-X-CSE-MsgGUID: 6xzVt12WSpCh7ACAxcRHsw==
+   d="scan'208";a="5620017"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:31:45 -0800
+X-CSE-ConnectionGUID: bNnYB5LVRDmf2fAreK9TwQ==
+X-CSE-MsgGUID: WtHdGyvnRhKY/M+AQlhFvQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15439012"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:30:11 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+   d="scan'208";a="15530268"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 09:31:45 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:30:10 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Tue, 8 Dec 2026 09:31:44 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 09:30:10 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.59) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 09:31:44 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.60) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 09:30:10 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 09:31:44 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qEU5tAHRRSuC0hJb+wum3r/sZZwhSTYmnUjIDi/H7Zfatvi3J0MHe9LoFX3hW5hrEtFuiaNiNnRW1BKUKHICEx1Qw67voCRV8N7AO34mo+/WHbfDK0tbzAhgyzCARYF92s6Z8PG3V96FT/y27sDdq8qn6rUGZehT4Yw9Vfzl8pAzaaQ6Jf8y1kVEBz3uINgA1FsKS/toLxle33BZsJxOjxkfs0S8BDZhQVqxJi81VRJ0SCtfDp6XXv1HJrOVwpRcKAL1J9avGvHdMGXGXS8BaWsxLlZ++vMwcrIhfd8g3QfHFZ00Fzu/pqw1a0VFkYuobY8wdTnqlwlmnPdSoKBviQ==
+ b=ipk7uChFTlfzVnPWYKBQCdGt+QfvP2/stE566979IuiOwXN94/fHnZCtzHOa33u0hN9ddr4v4YPgwTKJmW8eroZONCAl8QcA5AdE94hCgMzWmLALoPzOV2rbHKpjARULpRbS9PfKY4StfUzq9l/5AoFsnBGF8dzdTPoSN4F7IRLlxomUm+N8EYKXWcKLDS/QVMTFOWxMP6HyayM60q4uE2y4QyCZvsVoTElcuT83DNP7P0o6dgZreRXCWeFX/DKaBLSyx9M/WjcxFzJ/KIl6kjQOwjGGmxiISzJpqRN9Id0+0T2VeBnnKf7zBQX7tWE8UvrAqJT2pHzgQzP4mmEkxA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jKAAdCDaBpbHZJ3/M7SsR7zivxpX5tqvvWffeFxE2eI=;
- b=c9oFgD5Wn2hUFByy401qppqitUjKnWPovuyS+ILgXXFKaOtS4e7RigwUdlj0F0M16f+zyAvmQSumMu3W2Yb9SGF/1hJblyOJARG3LZZfS9R8Npgh18cXTxvn4e0jjG9UL1UupYFqlaDORyhb/qWIrAoeBvC8buA9/rEmMQr5fOpJVnbEOtuQCyZ2iJYfJp0LBZxvh6O/Wk+L3iTh5pKor7yU0KpTGm1i8lj9Iq2QaMph5PDWjnohTP4cbB1e8AdCmUVXNOT5d4YaujdDqcLq9oYHTIuBEY0RRxkPgVnNl4pst1ShOw0jcSQbqF/bm+8PkcNE+TerPv07L2p6INsSLw==
+ bh=cZWl+EjjEievlfSLX+pv/RO8enW2L+o4gTVcGo6R/oQ=;
+ b=bIeK966sfQA9H6m4mKweG/nTi3ix8qK69QXwgFEGglg+hOIeXWmWr1drRJdgjh9WDdLnvVZONzadlh88kvn+YoUMidcZYqfvSqRtSpmGpWSzMoFdSVaLfJdJ/gk1gq76Z/A+EL5G0kntz3nPxv0O72aCuH3BXOmka83yrA6wYJB816VISlsYnM0N9FcZ0MnSocquMToXg/yxpT9FiDkjiLEohYO3D9idwXusEdb4BE1+DNFdOkUNYOI6beXGjaufYou2ZN1ygv5kxE2jcYbreGDG+Ax9E4OzS3/M+MWhFXxf8uJ3C52pTOKLzkLLRXz9BWFacpME5VBOkccys1zz3Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by FT1PR11MB618251.namprd11.prod.outlook.com (2603:10b6:170:34::7) with
+ by MN0PR11MB6111.namprd11.prod.outlook.com (2603:10b6:208:3cd::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:30:07 +0000
+ 2026 17:31:35 +0000
 Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
  ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
  ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:30:07 +0000
-Message-ID: <ec1efb17-c270-42da-b43c-b5745b97be4d@intel.com>
-Date: Tue, 8 Dec 2026 09:30:03 -0800
+ 17:31:34 +0000
+Message-ID: <31f73110-39ba-4069-bc2f-3ab1a352b28d@intel.com>
+Date: Tue, 8 Dec 2026 09:31:31 -0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 12/19] fs/resctrl: Introduce kmode_cpus/kmode_cpus_list
- per rdtgroup
+Subject: Re: [PATCH v7 14/19] fs/resctrl: Deactivate kernel mode when the
+ group is removed
 To: Babu Moger <babu.moger@amd.com>, <tony.luck@intel.com>,
 	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
 	<bp@alien8.de>
@@ -129,16 +129,16 @@ CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 References: <cover.1794437052.git.babu.moger@amd.com>
- <918bff3f72298c9f0925831498237b6ee975a71d.1794437052.git.babu.moger@amd.com>
- <5182827e-28e9-4241-a96f-eb42175ec6d3@intel.com>
- <afc1985e-c061-4b74-868f-13325ff61e28@amd.com>
-Content-Language: en-US
+ <6fd68005ba028de370e1bb68058823dab1a42867.1794437052.git.babu.moger@amd.com>
+ <1066de2a-d7af-432a-8b8d-c036a973668d@intel.com>
+ <8e2aff89-0223-4f7d-b05e-f5815c1c2c5e@amd.com>
 From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <afc1985e-c061-4b74-868f-13325ff61e28@amd.com>
+Content-Language: en-US
+In-Reply-To: <8e2aff89-0223-4f7d-b05e-f5815c1c2c5e@amd.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR03CA0173.namprd03.prod.outlook.com
- (2603:10b6:303:8d::28) To SJ2PR11MB8370.namprd11.prod.outlook.com
+X-ClientProxiedBy: MW4PR04CA0102.namprd04.prod.outlook.com
+ (2603:10b6:303:83::17) To SJ2PR11MB8370.namprd11.prod.outlook.com
  (2603:10b6:a03:540::20)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -150,130 +150,154 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|FT1PR11MB618251:EE_
-X-MS-Office365-Filtering-Correlation-Id: 147ddcd1-5daa-4e23-599f-08df5550e6c6
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|MN0PR11MB6111:EE_
+X-MS-Office365-Filtering-Correlation-Id: 89fa28c4-84d5-404b-38c3-08df55511b05
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: YBitnH9P/E4TBUitokr+xrf7MnwgdFi0WPVPIqIphyfH0SBIETmsN2YDO4rfM85yBL4sahdCkptrIo7WuDdU1wT0oQ4T0xxt26FENCHQMru+Bqo5c54Ogx03K6QjX4p+f/LDW1r2vS7BbD1S5TlMIM/VaIbY0vx9GaFgSZxkQyN8m1mvG7qbFtCjo5Id7/lXAMa85S7UC2eHoiW4CXIgWLxrk9lrg6PvR/9IKZk0bGLuPpmAvdbqBkhM/dBgTVQ512tzX/9iwtseDDzUdx6U7qo4wuWHOPHTiSTlsBzq3yXSfh1R5jbSEep7VSZy59T75iLO5BZp9o0T+BV+VVLfH4cnXd7dlmXCSMXMIUIEvrjEFgcs3soIcfU3EWhP9hLkFY6G7k7N/14/SSJQQANgbF7AB2mtmixuOql6xBr3aLhRYrL+z+umfq/kJBO9Qd8ASbU4tNDDZN6ALQvDYBwsPyPrIm+GwG77YloWWQ+olegasB7Hn82tSWhfUsts4JmkB2N2nXuNweFB9kKAvp6qxYWiZbxk7huqei2h3X+9i1vSmhNOvhC/0o+0HmzIvzKAryXVqnWrGZyDFykea37QoKX0TTGofCGttiV78KX/+3CXF8TTNSw3LqyMPbsaiX2b14yY8A0Yz7FFCMwlgWLahiBVIGh2RcOIIbTMC5fy6Ak=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261028144727099003|261021121427099003|56012099006|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261102123227099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: IRGwM+KTPb9KzOpgR4k1Ib8jRfraJjwRXVm/Pcvc6Y7OAEh7ycy9baaE4p8/wDZ3/gkXNJg8q+uVz+PtHbzrJiP4hCVKZKEmlH6hJTmlpWIUr8my5mvqi08SWUwu4NdK/dj+LIugqEP+ly/4fJ+Z4X8FFnUiVBF7/46RpPf2weKCEunisajHDIF7oWTuDW9oo6ZFldXh3YCV7K59QKIL01REjkMineESQKHwbiIhVs62E80/f+vxEiXgNKffgiGCFL957PkCw6zELVZLGDR+T6aMhqmatZTClqt1x8cOzI6000+LkvL03s2O+7EFtO1wOjH5mjJp07uJ5zf8tN5GVXYTLqMgAENTt2KXcDArWwctAowjCdDM8yRbqSKkiDgvvCQYkVLrp6+HbNHm8LsWos2f+lfDV4J8azaZpKECnXSkydEdsKnKadY+Y6i+CZa+pHlvYboAMoFHF1m1ySLt5n6m1FhQHq5qe3rBkVrg4NY1+Hc92FoUUS+q1WhRymdsjdVUG7Qy3GEW2Lq9OaK8C7Y+4pzu80n8d71Yq0lbWXH+10llskrmjLRnqjZT2llkCZY22DV0hDbTJlFvdnifswdNmn0PTF46p+3NoCnmExjAeO0iDnBwRssigBdwIwOW
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021121427099003)(56012099006)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261102123227099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V2FCYnhrQmlNUWhYcnljWmdFbS9MYURScVE0VUxrWEZES2x2NVdkVGdRWmZJ?=
- =?utf-8?B?SUcyWVhGWDFUZkg2VnAxQVM4Vml1cEMrbjBvSzdJZHJqL1JSZjNuemlOa2ZW?=
- =?utf-8?B?ZnF2Zllhc01BeENrbyt0b1YvK0lzSkRsKytJWVVHTTJwTVNTT3ZyQjlqd2tk?=
- =?utf-8?B?MHppczVEajdTUWFOY3huVm15S0JHWmtmTjVCM0xUd2oreE81dm84eTFyS3Vh?=
- =?utf-8?B?Sitrc0R6S2xXL2tWNGxFNVFTM0pubGtBU2lZWnR6dHBXcEcwalphNzhIOTZO?=
- =?utf-8?B?bEtVcWRVY2duK054WWh1OXExTlhGOHFFS1lEOXdOMEx2cXd1VERRWTd2eHZ1?=
- =?utf-8?B?TTdLcVJ1d0hDS3BZY1c0YjkreGR0eGpYL0wrZlAxZVZzazRUK3B6aG9WUHU1?=
- =?utf-8?B?ZUV5d2MrdmZXSlpTTTdXNzI4YUJ3blhnNUFRZVhvVFl1TE9HTWRPekhmQ2xx?=
- =?utf-8?B?RWVQMXZkN0lhUWw3VGlDUnhSb3RNdHJuR2IwUG1wL0JaTEsxUVAvcTVDcnlj?=
- =?utf-8?B?OHlBdmdhb2paRktaT3NJWDhuMVZvQnVjSWNtWVBpYitBN1dTQ0R6RE9pKzFt?=
- =?utf-8?B?SzkrUkIxeEJjU0Zsd21JWU11aWpNbmlKQkRQUWtwRVZiTlpmRjh3cCtEbjhr?=
- =?utf-8?B?aThUTkM1SlE1cFhYSkxzaXRLcS9DZDh2UzZEWjZKRitaU0x0WnZ3QjJTTWZs?=
- =?utf-8?B?eWtFYkxSeFNpZXNkaUNVSEh0dGVIL1AwaGpnMEROUUpMTVJ5N1pTVVoraVlX?=
- =?utf-8?B?TUIwU2thUHd1bEo3TWhyZWs4TXJvb0ZERTdMNzdHcUFRV1dpTGwvcTNwOFhE?=
- =?utf-8?B?L0hzSis4RFJKRFJ1SnIzWkkyNjkvMkpjOEJ6b0Voc2tRZkxyaHFoQXUwVXJn?=
- =?utf-8?B?UytMTnVnNDdNdEpGUU1WREhzRWZQWEFhSjJweWRxb3R2YUhlOHBpMmNvSHQr?=
- =?utf-8?B?QXE0WFd3bHVqbG5Eak02RWdqQ1dXbXREMzFDUzZneEgrRWVUT2d0allPT1I5?=
- =?utf-8?B?bzZWL3ZHUWlmdWVwQS9sbkNYZmlwdWYwQllFNXJhK0VRTU9WdzRZb25NL2Zy?=
- =?utf-8?B?RTc1TVJYZ0pLZHJtbVJ6UGRzeCtxcVJhb083SGxJYlB6MmtlVzIzRWlkTXI1?=
- =?utf-8?B?YkhrNEdhdkxiSFE1ZTVzckRWOWtOd1pnM0VjWVpmcnkwZmZOUS9tY0RFOE10?=
- =?utf-8?B?MFlmcS92bWhZaVoxSEcvNlJ6YU5BTjBmVnFSRUduNXBBVWw1L0ZaMWJUekQ1?=
- =?utf-8?B?dEQ2ZHQ4d3RwV2RiVElRMHJBcDYySzBpeGlQSTFYVDB1ZmwxbzdrWms5Zlc1?=
- =?utf-8?B?d0xsMjFtaFJ1WVlDUUZnbU9JQlNjUXc3dkxYYjlLdVdVd3Y0VTQzZjc1aDNP?=
- =?utf-8?B?MmVSVmptQVFsVFNzRXBEWjRobnQ0L0M3ckZVYkVmeVJQUWVJbklPV1c2czJJ?=
- =?utf-8?B?QlZnUVRWaWI0QS9WS2pZZnhuWWdxWlRyc2VXYUttd0ZKWUF5bENmNnE2d25O?=
- =?utf-8?B?bW1tNC9samJKVFJSbGp1U25IU3VQd1VKNmZ4Wms4YmJjaUNvNlNYMGNpNytw?=
- =?utf-8?B?MWQzUGRhVHFGbmtZYll0N2dsaUozM2VLb3RRV2ZSRUNaVkVmVGpRYXBMMUN1?=
- =?utf-8?B?T1FjV3BMYm9zVTkvcnZnTCs3OXJyM2ZvNVpJbzZmeFVNbThBVjVxc2N5T0dl?=
- =?utf-8?B?ckhoTGNoMExFZUJFdVpMUGJTYWdFeE9zM2h1Z2l0L1phaE9UOTgxSVFEN0pM?=
- =?utf-8?B?cTh6WWNmSTRKREVSTDEwRzQwYk5aV0JyanB6WkR3b2V6MG51YUxvcEphQ2ND?=
- =?utf-8?B?aEdaRHR3dUxWb1FhTjhGQS9LdkkzandnNDA2cXp2aGxrT3BZZXdYQzlRN2tx?=
- =?utf-8?B?NkdwbnM3V05VdFBIOURiZWdPWVhGM2g1eUdBUDV6dXYwdjlBSXRPazNZRlZw?=
- =?utf-8?B?SmxUYktKd2JMU1QxTmllWnN1aWh3SnVXRDNWbjRjMmZITTdhY1pmLzhtNUEx?=
- =?utf-8?B?bENRckdXaVdyOEgvU2dSZjFNdDFML0lNY1RVbjg0QXI3SWFEWS9kYWVMcTdN?=
- =?utf-8?B?SFBsN2dFcGRuSCtiTTdxSldVWjhuOFp5U2RDbUtVUW52ZFlGVHZtang4Unk2?=
- =?utf-8?B?TVNJRm5SV1V3dWQzejEvY1grOTZOUjBTU1RRL2E4WXdxUWNpTjlRUHdlWExn?=
- =?utf-8?B?UVczdE1XbkRzZDIzbDh6eTNKRE8wWkxLSUMzVnJlSlhCbG1Gb2xBWjVObWlX?=
- =?utf-8?B?QTdudDN3b2tjdDZpMGVkT3gveHg2U0U4SzIzTzJrOC9FOG1FT0tVZlRtM21J?=
- =?utf-8?B?aTg4dFNEUjRHaThoNDhEOE9HOHYrOG45dUhZZUkvTHJmOFlwd2ZmR2FmTitR?=
- =?utf-8?Q?t25gr0pmMRRb+p1Q=3D?=
-X-Exchange-RoutingPolicyChecked: J7YIlQ1xktUoJaWUyWSfycg8npyHwZu3lmcAWvxHnPlJaROAx1hoAUuIudjbWtpu3LiTDgPfLQDlim7eYgA9gWYOiDe4JtvJghIsi8UI0JNtGgCvd3FCAImDVJLsYdlrPDfnIje1K3S21IvP3GN5cl/JTu2WS0dgfcUYEZt7bc81t8SH1hDJPZyHbc/R+HIc7zF/LmSmEBajcmhKMVFzISD7uMf9wNF0yffYeWjxypCGFFR++SvxrbCk6bti7k/03NWIbv5EZKgtdiCvdgBa6dAOQRqYV+rDt8N4DSowSHIvtu2HwgbWFdwArr0b5GNVb3aVUbQJPX5UrKqnuVbSzg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 147ddcd1-5daa-4e23-599f-08df5550e6c6
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RVhINitSUnZVbE1nbldqbU5SeVV0SXBRSkZpKytBRlNnZFJHaXI5UmZxRDNy?=
+ =?utf-8?B?YzkyalZKVkFBaGZHZVdnb3BPZGdTUGRPZnhRczBwVWdZVEljeUhaQmxpcVFR?=
+ =?utf-8?B?dlVNY0grMDAxTEg3UUlyRFlIYUtKT1VvTTlRdXJuUWVzTlcrMDZ5c2pDU1BD?=
+ =?utf-8?B?SnlLY2YwcGN6MEZ6OWRCaERINWdZNUoxMDVPZDJhKzgva294MGVFRktVT3BN?=
+ =?utf-8?B?Nk0rQXZKTWs0ZGJMcXZDYnBvWlpGS2w2MWR6L2R6MDFDOEFvTEpSdWQzQkNG?=
+ =?utf-8?B?VUpPZDNFTVMrdTNZekhaSnhUVzdFOXRxTzM2aGNhSkFKUFhYMSsrK2grWHM0?=
+ =?utf-8?B?dStSekFMTkJPU2pMVlBTNnZNYVNMS25PcGNkQWFUUkM2cWZYaFZrajJEYWNI?=
+ =?utf-8?B?WlZUUjdHM1RnREFvRnoxNFFKWDA0TktOV1puQktPV2tXaTQrYzdabEFjcVZu?=
+ =?utf-8?B?bGxoTzJHTWkwVmtvM1ozeWhzQTJlWFpHSi9sRTl6MDg2MGd3d2F5dEJZeTV5?=
+ =?utf-8?B?bUVhOCtOZndHeWxjREpLSXBpOWVHeElJU3RiSk9SWHJlS01rZ3Q1RTZ5dGpt?=
+ =?utf-8?B?empxd05PMDZyK3FTamRWNUZvWk1aaVVUaWxSRXA3RStSNzV6dUhFMm81R1Rj?=
+ =?utf-8?B?UmlBMWl4ZXN4TFpKWFJxVjJYc0dzRGllSy90N2xtenNONmV2MW9EVEhYdzdj?=
+ =?utf-8?B?OXF4VGlXKythODgzczdIOFNNUGpBWlFRREE1dHhaTGtkYy8vOGpKakljYXFP?=
+ =?utf-8?B?WmswUFVRNHBVUEd2RGRYam5scFpXUFkzTEFGY2dBSVRkME56b0oyWkRLTFVD?=
+ =?utf-8?B?eHJWNEp0TDMweEVITnJnYXNTS0dHVkkxR1NVQ1cxWDhmVFBnTTc5YVE0eDlu?=
+ =?utf-8?B?ZTdObnVKajUxMHVOU0s4a1dMQ0JhcGdTc2hjQklyRUw2dGxpbEJVaFhJazA0?=
+ =?utf-8?B?eld0SmxqTFN3RWNqRG5XZnhhczhtM1pOU3pZVHYxQXFrU1NGTTZORVptdzk4?=
+ =?utf-8?B?YW5CdFg4ZWlaVDROTmNMRmxXQ3FTNzVEblJMUW1CZjRJK0F4K0tKcFg1bjFh?=
+ =?utf-8?B?bVBObjFvWDNGeGUwWExGVEdEeXpQbXhQTGJwMUIwTFhWL0hyRUxlWDh0NjRO?=
+ =?utf-8?B?cXBiMnl1bnRWSVZ6QzZFbFVPQVpRTVRWVjFsWnRCVnFsQTZ2OWNlNzJwQU13?=
+ =?utf-8?B?QWd6UWVJM2lTNGowZTBtM1NuRTYrS3BpWXZyVjhraDY1RFZOY29rd3k0cUdy?=
+ =?utf-8?B?NUFTaE9Ic1AyVTJXelBVamNXVVEzd2N2b2tHSHVUVEdaMDlLa0FoT3JoeWlS?=
+ =?utf-8?B?bHVLTjVhaldDaTJnSjdrV2dwQ3IzT2xOUXpiZ3BvZ3liWkNtdkpEeHp3Q0tO?=
+ =?utf-8?B?MnFUcS85QVVMS25haUVLek15RUFaKzR5TDZOek1oK1g0MUk5Z2FPUU45YU1y?=
+ =?utf-8?B?c3A4eU1vUllueXZBYXZ3bXFBR2xKckFuc3NIQzRjZEFvT0YranJWamM5dTR4?=
+ =?utf-8?B?dGZnQXYzWks3dnhRQUtWeXVxMEh5TzZERnlMU2V2U1J6UFNBU1N5K05RT2xM?=
+ =?utf-8?B?S0pOLzBmL0pldmFXQUdMclM2MWhXajNZZXIyNm11aW5iRm9COVRWOGI0YWlp?=
+ =?utf-8?B?T2tzQmxaY25LUHBaaGcwUlNpMlZUUWN1Q0Y1dTh3Mm1hR251QkRNM3RqNVdD?=
+ =?utf-8?B?Q2J4dk5uVk5sbExKZnpON1hpaFNidWx2MHlWdDVjZk9rUkpBaHNONnJaR2JK?=
+ =?utf-8?B?UzFGZDAza2pnRThVQzkyeUExbEppWGh2M05FdkVNNjdPZHl1dmNPY0tlMG1h?=
+ =?utf-8?B?Mk1SMThGR0NYbjIzeWpYcDYyTUVCTVkzMS83UUw1QU1YL0M0THV3TXlDbXpv?=
+ =?utf-8?B?bHdsbG1TMnEyWnFJQzBiaHk0Z05TRjBCMXlySVU3NGVyalAvc3puc244NEFi?=
+ =?utf-8?B?eDdvaDFtTTVPcnNRVnhrREVFMFBoVnRHS1BqVmliRytxMm1UdHVtRnh5WGFl?=
+ =?utf-8?B?Z3RMZzFjOUNoTzRjVE5FMGdFQUVuNXM0ZHdrc3V1cGlMTGxQeDZtTHZ0VUhy?=
+ =?utf-8?B?VE9xSWNQSm1hRWRSSXlwTXZ0Njh4Szhpai9BVVdHUnFkZm9mTi9mYkk1eTlW?=
+ =?utf-8?B?dFZYYmZRVmY1VGswcWpnbXRzYVRtWEZsQmJYSWRkUmxvcWZOMHg0SkdwQkta?=
+ =?utf-8?B?ZDJRQktsU2JGTHEwWVN0UzRyaURCejFudGtmbEsvZkZuNUFjZWRBd0JOME5v?=
+ =?utf-8?B?eFl5MDYvV2FIYmt0cU1HRHpuazdHRWhobUxFbzBwbHg1N01YRDF1SlhMN2Jq?=
+ =?utf-8?B?eW9KanNZT09DNGR6OWsrUTYvNmVycEdkTXl4amNLRGNhcmY0K1pKQmFEL0Ur?=
+ =?utf-8?Q?33m0rkzUHOEzLmYU=3D?=
+X-Exchange-RoutingPolicyChecked: cBaE5EfuLM1dL81uRTYBc3RWKwE0T2qqitMZKGSW6SQJkamHqU55IRTfq5nuglgdnWQ/r8zlZ75MZk70Qt1VmwS363gDBFsy6vbayP1wmtwDGW/F7wQDKjO3xKV3UkA0dnAtIfDbWdsdq0Z6Hlb/m8vsLe5UXJVH7XVrNpyHQJ9QBUO6rjjdMh/8P6w5j5N+HWgM5fHss6HaYM2pDuwTvZlR0xi4wpYbGvg/t3Dmo2y8e2C5MLmpKdMCvN4YzwJCyHYn/lfAV7h04QbBMZ8KnShshiXO/U8si+yAF9+ZuzZbynJvs4FDji9SfAmzugDl6CWieQ9DOEO2adgjp2D/dw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 89fa28c4-84d5-404b-38c3-08df55511b05
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:30:06.9518
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:31:34.6222
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /dwtYubPHgAJkmaPCN6Hg8rGhSYZ+3sd/aw/Zm9HQTBE3lytmDocWbt8BV4iGXshmpcOaL/VVqmHq6JA8Ctv71IG2bxUCS2RvAQJZN6c33A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB618251
+X-MS-Exchange-CrossTenant-UserPrincipalName: AIB7Glie1i5E3haGjaFOHBjORc4U9Ar5mz97ooIvGvig+NrVR7PjDYA1q+WxJvJr5KJzmVa0cf5v9KD8EH+6+rgXX+UH6Q7ndGdtRu6PRf8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6111
 X-OriginatorOrg: intel.com
 
 Hi Babu,
 
-On 12/7/26 9:48 AM, Babu Moger wrote:
-> On 12/1/26 23:00, Reinette Chatre wrote:
+On 12/8/26 8:30 AM, Babu Moger wrote:
+> On 12/1/26 23:03, Reinette Chatre wrote:
 >> On 11/11/26 2:44 PM, Babu Moger wrote:
->>> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode allows CPUs to use different
->>> CLOSID and/or RMID associations when transitioning from user mode to kernel
+
+>>> When the backing group is removed, the configured kernel mode settings are
+>>> no longer valid. Deactivate the kernel mode and restore it to
+>>> RESCTRL_INHERIT_USER, the default mode in which kernel work inherits the
+>>> user task's CLOSID and/or RMID.
 >>
->> (same comments as before)
-> 
-> Ack,
+>> I am not able to find the explanation you planned to add about *why* this
+>> behavior is different from other typical resctrl flows that move a removed
+>> resource group's assignment to the default resource group:
 >>
->>> mode. When active, it is enabled or disabled on a per-CPU basis through a
->>> backing resource group.
->>>
->>> Add kmode_cpus and kmode_cpus_list to display the CPUs in a resource group
->>> backing the active kernel mode.
+>>     https://lore.kernel.org/lkml/71285fd5-6094-4114-a0f0-7d55c049edd9@amd.com/
 >>
->> This does not sound right. Without this feature each resource group could
->> have CPUs assigned via the cpus/cpus_list files. "the CPUs in a
->> resource group" reads as though it refers to these CPUs?
->>
-> How about?
 > 
-> "fs/resctrl: Introduce kmode_cpus/kmode_cpus_list per rdtgroup
+> How about this?
 > 
-> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled per CPU. All kernel  work on the CPUs where it is enabled runs with the CLOSID and/or RMID of a  single resource group. The mode is enabled on all online CPUs by default.
-
-By default RESCTRL_GLOBAL_ENABLE_PER_CPU is not active.
-
+> "fs/resctrl: Deactivate kernel mode when the backing group is removed
 > 
-> Add kmode_cpus and kmode_cpus_list to the resource group backing the active kernel mode to display the CPUs on which the mode is enabled.
+> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work using
+> the CLOSID and/or RMID of its backing group on the CPUs where the mode
+> is enabled.
+> 
+> The backing group can be removed, and resctrl can be unmounted. The
+> mode can remain active only while it refers to a valid group. Once the
+> group is removed, kernel work must use the allocation and monitoring
+> settings of the user task, as it does with RESCTRL_INHERIT_USER.
 
-Above does not describe what this patch does.
+Missed opportunity here to highlight the contract: 
+"can remain active only while it refers to a valid group" leads straight
+to "so it must be deactivated", which by definition means RESCTRL_INHERIT_USER.
 
-Above describes the end result (with all patches of series) instead of what this
-patch does. Although, the new version you are preparing clearly does more and I do
-not have insight into that. What is missing is what this patch actually does: files
-are created hidden so nothing actually shows them (this comes later), and the CPU
-mask is not filled in.
+instead this is a vague "must use ... settings of the user task".
 
 > 
-> Only one resource group backs the mode at a time, so keep the CPU mask in struct resctrl_kmode_cfg instead of in every struct rdtgroup.
+> When the backing group is removed or resctrl is unmounted, reset the
 
-"keep" implies that the mask already exists somewhere.
+It can help to highlight why "unmounted" is the same case (since unmounting
+tears down resource groups).
 
-"keep" -> "store"?
+> configuration on all online CPUs to the default state. Resetting all
+> online CPUs is necessary to keep the kernel mode state consistent
+> across the system. Then make RESCTRL_INHERIT_USER the active mode with
 
-Consider example draft (please improve):
+"Resetting all online CPUs ..." is very vague. This can be specific to
+highlight the problem being solved here, which is that CPUs on which the mode
+was disabled through kmode_cpus still hold the removed group's CLOSID and RMID,
+and those IDs can be reused by a new group?
 
-  The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled per CPU. When
-  activated, all kernel work on the CPUs where it is enabled runs with the
-  CLOSID and/or RMID of a single resource group. Activating the mode enables
-  it on all online CPUs. User space needs to know on which CPUs the mode is
-  enabled.
+> the default group as its backing group.
 
-  Add kmode_cpus and kmode_cpus_list to display the CPUs on which the mode
-  is enabled. Create the files hidden in every resource group in preparation
-  for showing them only in the resource group backing the active kernel
-  mode.
+RESCTRL_INHERIT_USER has no backing group.
 
-  Only one resource group backs the mode at a time, so store the CPU mask
-  with the kernel mode configuration instead of in every resource group
+> 
+> The mode is not moved to the default group because the user selected
+
+Babu, please, imperative ... always.
+
+> the configuration for the removed group, not for the default group."
+
+Final paragraph just re-states the decision without actually motivating it.
+
+> 
+
+Example changelog, please improve:
+
+  The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
+  CLOSID and/or RMID of its backing resource group, and can thus only be
+  active while that group exists. The user can remove the backing group, and
+  unmounting resctrl tears down all resource groups. The mode must be
+  deactivated when its backing group is removed, which makes
+  RESCTRL_INHERIT_USER the active kernel mode.
+
+  Deactivate the RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode when its backing group
+  is removed or resctrl is unmounted, and restore the defaults of its parameters.
+  Reset the kernel mode on all online CPUs, including those on which the mode was
+  disabled, so that no CPU keeps the CLOSID or RMID of the removed group.
+
+  Do not assign the default resource group to the mode instead. A task must
+  belong to a resource group and is thus moved to the default group when its
+  group is removed, but kernel work does not need a resource group:
+  RESCTRL_INHERIT_USER is how kernel work runs without one, and is how the
+  system behaves before any kernel mode is activated. Assigning the default
+  group would make kernel work use allocations and monitoring that the user
+  never selected for it.
 
 Reinette
-
