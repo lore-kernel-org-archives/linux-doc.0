@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693419;
-	b=XMsnplbWqjN9D4KAkBcQwQfekvEXyLoULlgxjBmIrKmA+FsW8nyPdjlNH8Reu9Wk3Lbk
-	 prnyPsMsi4rcAVTI74+KT85jqtUKw/dnKptsE66sW0ElQiPHYDWJcNXxR077uYGog7okq
-	 RhfHl2Wf++GBrsVVKiuBUbGp1vYEoDA25M6TOxz7EhJg4Z389tUhWyXDIxqn31jvswAxo
-	 rf3sqynygdBRdwpW6iz/4EkTesxTMQxNGsOpXVqu+fp754f4l1ELj8A8YztP/D1hqHDh+
-	 5KGS0t2NQXSOTuJDy8qYCh5UVhzAtIh6tgvTsqffU1bMJ8q5TO47oQAfJwaHFbDsfpg==
+	t=1796693698;
+	b=c/pyo6y1GwcafpB59Q43AwTi5Q2QxCpDXLZn2avWq7jzSFSPViJjnL1PRTuM4BGYPxjU
+	 bvNGzaVmmvnhPlOqtoFoiIRToLcR02GSEmLrGPaBRJll8ekqoG/AiqR6vXgKKte937r/F
+	 M2/v9hpBLZV9UrErIQaopvFBi3aMd/k8JgipD3Ma0fHju9j5DOj++7n/KlX4+kxQ3sp2a
+	 l7UNWRODUC+eiTQ+1/x4NL5JFBd7kAGTxfC+dHmklkRPW07pdjqZ58ayUW+lfEmFRG0lU
+	 xhltvLYYesv3D1KtScDN+P4KhM4mfQxZQ1dyV/c8ddWHeA+9hdOed2epLZmcZEA8SSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693698;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jVDtkb7a4CVWGds35KhVWDQbJZxoHLBfrDtWEmsp4XE=;
-	b=G5J08t/aHXOHAfqdhyLYIOdtGYUo8RYvxDSju7gc6gTWckdgGBy7qXRRDrEYK1A54TOh
-	 3mjzVb50KfncbtuL07oLNMgDfOFz6cYi64H5CvlePXg44jODipCKXqyMGWNbPLtd98bXw
-	 S8Ze8pXh+UwuM5URS2Wonblb+ZPzpJ5EngPDppiyviJHDoYmf/InxwiA38GoUYOTpNvlw
-	 9goDM8vROv7bNFeK32BhqS8q4RchXF2uBO6IsPLDTrDPpFgG9gPo5Egmixpyao5P2XPQ/
-	 EYyHozer2a0kaP1sYIud09FTUiS5eyMsinm9biftpMrj6kEgIaw4+xJzTiouWcCMqnA==
+	bh=ADbJgkl7sR5SSc/jhceDdJqAxjIJCYsN42aRFZizgp8=;
+	b=AnRr6uS64ru/SPuAC5GbAabkv/pUU1nUrFj8K8A0cFzrhNMwLYA+QbS/jgDgRlDvVR+y
+	 kGkcfCOYJR2Owcgk46fLY/Uc3MH7uTN2qTkbxh6Q10M/p0S1vhkfoufyh6UzCJpAW5RfK
+	 A9CZ/gFWAtFI2NlU1rsgOB/Fe9opSfGsByryyvHcmNwX8hAOZRE/YvLBSkkBZwZXBkQTg
+	 gZ/Scm0oeYPMLSCtpevr+sQqzjaT5sHkFzBQIgUzUdyUXFHyVzMixPQ0fauP8yc7BOY1h
+	 ljsBDDSoPnl3JHIHwngmyaq7F44Gd3N1TMPuq5Bml6Kcyp/5k+51ROD8kGZArLHDHmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sLr0soQZ;
-	arc=none smtp.remote-ip=91.218.175.78
-Received: from mta0.migadu.com (out-78.mta0.migadu.com [91.218.175.78])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sBcurVI+;
+	arc=none smtp.remote-ip=95.215.58.57
+Received: from mta1.migadu.com (out-57.mta1.migadu.com [95.215.58.57])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF7B606A680
-	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 01:30:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF7B606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BF3606A31D
+	for <linux-doc@vger.kernel.org>; Tue,  8 Dec 2026 01:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BF3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sLr0soQZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sBcurVI+
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vY9m3de56X1Q9b3EuKq2NbiMai/An2BqlFZBYOQbHI0=;
+DKIM-Signature: a=rsa-sha256; bh=fMOW71Y3v6hSm7RCtI4owosD97fpsJaoFJ471FWV+O8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796693417; v=1; x=1797298217;
- b=sLr0soQZINBylSqguLYXlNWIOa2I/P3Ww6YrHBygq2fgvStY+gkdk/31hJZPRqr0RGB6qys5
- PMD9uOzG2705B+yy8jhwkhyZRnS8/STdDi8AzJzviORbGUP9eTtTO1tnJn2PPwPb0OgwODTOO3D
- YeFr/7FMagboKAt6gQ5tKmwg=
+ t=1796693696; v=1; x=1797298496;
+ b=sBcurVI+qhFYQTy3xHmm+i5GgscgqrXrM5FtrY7dUxrZLZVz0KRHJEDxFwUFGr5ulSMBA7aJ
+ /Fg/tjL7fJP1GIYEW+HG5gvzedc8dgjvlN1qBWP0cYiSxZew7Zt7MjgkqGZfkVhP1qyTW9vbq+u
+ 1b/Fnu67bpinOjSok7ThwnoI=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id c669eb61d81e7339;
-	Tue, 08 Dec 2026 01:30:15 +0000
-X-Mizu-Trace-ID: c669eb61d81e7339
+Received: by mta10.migadu.com with ESMTPS id 0cc29c44e3fe0f2c;
+	Tue, 08 Dec 2026 01:34:56 +0000
+X-Mizu-Trace-ID: 0cc29c44e3fe0f2c
 X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 09:30:04 +0800
+Date: Tue, 8 Dec 2026 09:34:43 +0800
 From: Baoquan He <baoquan.he@linux.dev>
 To: Chris Down <chris@chrisdown.name>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -61,11 +61,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
 	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
 	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-Message-ID: <axddnIkRAqLNROH-@fedora>
+Subject: Re: [PATCH v2 2/3] crash: Don't report a misaligned crashkernel
+ offset as memory in use
+Message-ID: <axdes7eMVnwwV0kk@fedora>
 References: <cover.1796675686.git.chris@chrisdown.name>
- <6bb98c3aebf7c7fe676f688283f05a595ee3ebea.1796675686.git.chris@chrisdown.name>
+ <aee3971352153a06f24f3c650a1d81d3c8ddec8d.1796675686.git.chris@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,111 +77,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6bb98c3aebf7c7fe676f688283f05a595ee3ebea.1796675686.git.chris@chrisdown.name>
+In-Reply-To: <aee3971352153a06f24f3c650a1d81d3c8ddec8d.1796675686.git.chris@chrisdown.name>
 
 On 12/07/26 at 12:35pm, Chris Down wrote:
-> Since x86 moved to the generic crashkernel reservation code in v6.7,
-> crashkernel=size@offset fails for any offset that isn't a multiple of
-> 16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-> easily have over 1G of free memory:
+> When the offset in crashkernel=size@offset isn't aligned the way the
+> architecture requires, reserve_crashkernel_generic() can't reserve
+> anything. Rather unhelpfully, it then prints the following:
 > 
->     crashkernel=256M@1000M
 >     crashkernel reservation failed - memory is in use.
 > 
->     crashkernel=256M@1024M
->     crashkernel reserved: 0x0000000040000000 - 0x0000000050000000 (256 MB)
-> 
-> As you can see, the messaging we give to users here is a bit janky too,
-> that's fixed in the next patch.
-> 
-> The bug likely went unnoticed since the usual offsets are multiples of
-> 16M, but nevertheless this means that a command line that worked up to
-> v6.6 may have silently stopped working.
-> 
-> For context, I ran into this in practice when testing kexec/KHO code,
-> and was rather bemused by the error given (which is also improved in the
-> following two patches).
+> But that is codswallop, the problem is that it's not aligned, not that
+              ~~~~~~~~~
+Please also take care of non-native native english speaker, I am sure
+they need look it up.
 
-Wondering if above paragraph should be put into cover letter or
-somewhere else.
-
-The patch is good though, it adds back a corner case of the fixed base
-behaviour. I am also thinking if only patch 2 is good enough to unify
-the behaviour on all ARCH-es, but not specialize one on x86_64. Anyway,
-I don't oppose patch 1, and will see if there's convincing reason added
-to make it necessary.
-
-Thanks for the fix.
-
+> the memory is in use.
 > 
-> To fix this, let's add CRASH_FIXED_BASE_ALIGN. This is the alignment
-> reserve_crashkernel_generic() asks for when the user gives an offset,
-> and it defaults to CRASH_ALIGN, so other architectures are unaffected.
-> x86 sets it to 1M, which restores the pre-v6.7 behaviour.
+> To fix this, let's check the offset's alignment before trying to
+> reserve anything, and tell the user what it must be aligned to. With
+> this applied, crashkernel=256M@1000500K on x86 gives:
 > 
-> Fixes: 9c08a2a139fe ("x86: kdump: use generic interface to simplify crashkernel reservation code")
-> Cc: stable@vger.kernel.org
+>     crashkernel reservation failed - offset 0x3d10d000 is not aligned to 0x100000.
+> 
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  arch/x86/include/asm/crash_reserve.h | 2 ++
->  include/linux/crash_reserve.h        | 3 +++
->  kernel/crash_reserve.c               | 4 +++-
->  3 files changed, 8 insertions(+), 1 deletion(-)
+>  kernel/crash_reserve.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
-> diff --git a/arch/x86/include/asm/crash_reserve.h b/arch/x86/include/asm/crash_reserve.h
-> index 047f638a766d..b5dafc771325 100644
-> --- a/arch/x86/include/asm/crash_reserve.h
-> +++ b/arch/x86/include/asm/crash_reserve.h
-> @@ -5,6 +5,8 @@
->  /* 16M alignment for crash kernel regions */
->  #define CRASH_ALIGN             SZ_16M
->  
-> +#define CRASH_FIXED_BASE_ALIGN  SZ_1M
-> +
->  /*
->   * Keep the crash kernel below this limit.
->   *
-> diff --git a/include/linux/crash_reserve.h b/include/linux/crash_reserve.h
-> index 30864d90d7f5..5c8cce363147 100644
-> --- a/include/linux/crash_reserve.h
-> +++ b/include/linux/crash_reserve.h
-> @@ -46,6 +46,9 @@ static inline bool arch_add_crash_res_to_iomem(void)
->  #ifndef CRASH_ALIGN
->  #define CRASH_ALIGN			SZ_2M
->  #endif
-> +#ifndef CRASH_FIXED_BASE_ALIGN
-> +#define CRASH_FIXED_BASE_ALIGN		CRASH_ALIGN
-> +#endif
->  #ifndef CRASH_ADDR_LOW_MAX
->  #define CRASH_ADDR_LOW_MAX		SZ_4G
->  #endif
 > diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> index eee37a11380c..d3364242e3a9 100644
+> index d3364242e3a9..817cfe6b7d93 100644
 > --- a/kernel/crash_reserve.c
 > +++ b/kernel/crash_reserve.c
-> @@ -393,11 +393,13 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  					bool high)
->  {
->  	unsigned long long search_end = CRASH_ADDR_LOW_MAX, search_base = 0;
-> +	unsigned long long align = CRASH_ALIGN;
->  	bool fixed_base = false;
->  
->  	/* User specifies base address explicitly. */
+> @@ -400,6 +400,11 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
 >  	if (crash_base) {
 >  		fixed_base = true;
-> +		align = CRASH_FIXED_BASE_ALIGN;
+>  		align = CRASH_FIXED_BASE_ALIGN;
+> +		if (!IS_ALIGNED(crash_base, align)) {
+> +			pr_warn("crashkernel reservation failed - offset 0x%llx is not aligned to 0x%llx.\n",
+> +				crash_base, align);
+> +			return;
+
+This is a good one to improve, thanks.
+
+Acked-by: Baoquan He <baoquan.he@linux.dev>
+
+> +		}
 >  		search_base = crash_base;
 >  		search_end = crash_base + crash_size;
 >  	} else if (high) {
-> @@ -406,7 +408,7 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  	}
->  
->  retry:
-> -	crash_base = memblock_phys_alloc_range(crash_size, CRASH_ALIGN,
-> +	crash_base = memblock_phys_alloc_range(crash_size, align,
->  					       search_base, search_end);
->  	if (!crash_base) {
->  		/*
 > -- 
 > 2.56.1
 > 
