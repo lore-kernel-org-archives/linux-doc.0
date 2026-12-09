@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811453;
-	b=Keyxl+hT7ULAnc3xiIZRvC9BwlDoWVxjBbzczLRI9sOlfMgmRaNjwNehrvJz53sN28ch
-	 p2mGGgMuDgKeQWRQZbm4Schl5qXfYBvldt4vZK5t1qjqCF8wW+kfsD1+nKDt+YuHxQKua
-	 UOLsd7m+C/PnSnkmFX6zFOkTCloALH8Tk4iRZpxph9HTI+q695IljI+nhWHpLeBiGXLKh
-	 OcVMHDWEDtxfQ/COGOtsL0dXL3NyGSVbzppCVboDwFanfDXVSIdOQ8al0xePq9RmSIaNX
-	 WuFhco+xQeZxH1N9Dic1BA4c95cZMkc+0BAh/8IgoIg1fqcxl04W4Bt09wC2ApwGkMA==
+	t=1796811539;
+	b=itHil1CqdLZ/y3fLa33DGjznZR8+m4Xn9ITR26HIY4bETETnoLgtgbg/75Fgh6UEqi33
+	 RQ/n6o+9B5pukwjOZ+ji2aypDS7CIRW4/c+KzZQPkANg1mAdCX2RWs/Gu61Poy2/GaeGv
+	 fgKQXoJ/Ahvi5CV+Hqoh6hEJoMyuq5hY7deMEVZ02BBNJONcGWcAfD+oXq+KFxIkKJx6i
+	 vllNeVMy1LbxZ0fgh/feP2QqLmc+1u3tZ1c/PbKQpYkS/+kzL+Vr+D9nLL3YBk2UXOTeA
+	 Rpixgt27AVXCb/zM1GYe1tO64kLqlJe4ikrOacRd9drkVYuMYzwXZRsTfzhJfsYkZlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811453;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
-	b=Exnu3mT9O2BnVy0Q0KmYboJqBKL3xfIN5LPiQfNTtKZOu4mWbuTAotucI2q51X/2grnA
-	 H5BSmpVDN4nPZ7mJz6YiZcNVrLvre053pl8rqBl6N++nzCOXuaKCCvw+5oQPlwHztuD3B
-	 kN6bRfFmbw2P6G2Nf0fpyKWN+9K+NtnV29NdJPGxsuxtDRGFWP4skfIUvrS5ycIvQvM5u
-	 M+PWl4A0bcXGvteXLyn2vTAgC0R3utqHIYFZeblsfmUDbMrbRWOhLmlcdbudgyge7DKSn
-	 tVSC5z9GO/WdtBQddUTRaaMjTfUfEbyKz3HS1Q1U4V+x5BOhjf93TIkCVHQ3Ta6/6cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811539;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=IBw53eAFoUiizq4piAtKJ2ziJMKoCeB4MhQiBvhzSkY=;
+	b=c5NCrMlfOKhxPg60QcHmOyynjmI+BX/m5rWFTmAEYi+/7cCto8rvNfkrdQ6645ammqVi
+	 SupNHUIoHC2aTDNgMqMUid8EMP966b3tltcevsOs/eZfjEz2bCQ/pHyCrdm6Zz7nnPcs9
+	 43n9Wc0HAEaYpvQ5hE9BTzDXYNm0c0WRePJvv5us29yj9Bwi+lr8sur5NFpKYyHru07gp
+	 Znzpu2s/QlHBSiJ5gbRfqhG3dsVtAcldQNK8zNm+zyuBXX6URiK3W/9j9ip3tZu4+zAB7
+	 9vOd4U4OfLirot3ZUQY/LsG3WuYXiNCFYfU9h2Z0R7Y2HrlN76NQT2eUMwh0o/Bna4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QKl6GMB2;
-	arc=none smtp.remote-ip=54.240.8.57
-Received: from a8-57.smtp-out.amazonses.com (a8-57.smtp-out.amazonses.com [54.240.8.57])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A14606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 10:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QKl6GMB2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796811452;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
-	b=QKl6GMB2Ns3Ygfz7QOoUsojpd5bjdRoD4ovY8t7w6+iCLHeuwuAP+S/tmvKRCpJS
-	XAGkoAnb/+dLAQhDL9Kz4attBWumbrTArgaH7830Za0Q6M+Y3TYMjXtC0BH/NkVmf0V
-	IJptWzcS2q++Z2DTJMOO2AU7lPaOBu/17GxpUvs0=
-From: Customer Billing <support@mslogicmx.net>
-To: linux-doc@vger.kernel.org
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86D97606A688;
+	Wed,  9 Dec 2026 10:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D97606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 0579DC9311; Wed,  9 Dec 2026 19:18:58 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v13 02/10] um: vector: trim skbs before verifying the
+ header
+Date: Wed, 09 Dec 2026 19:12:35 +0900
+Message-ID: <20261209.rfcv13.71530.2.zakinko@snowrabbit.org>
+In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,22 +70,68 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a4eef9a-84c58c31-a321-492a-b46c-56ccc015bfb0-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 10:17:32 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.57
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Michael S. Tsirkin <mst@redhat.com>
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-Please sign in to your AWS console to settle the balance:
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+Trim first, so the import sees the packet as it was received.
 
-Kind regards,
-Customer Billing Team=E2=80=8D=E2=80=8C
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on 7ea2308ccebc ("um: vector: Possible underflow and
+ races fixes"), which changed the conditions around the two calls]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 232e0006a1f7..4f0b84c99942 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -875,6 +875,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->rx_header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->rx_header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->rx_header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
+-- 
+2.54.0 (Apple Git-157)
+
