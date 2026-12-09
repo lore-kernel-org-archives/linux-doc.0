@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814204;
-	b=ioJMEhh/BcNC+CXdVqwe/iMzMnbHeWFcB0ifrF1zIfWpnajSegvxycrn8EEYdQm4Cg/u
-	 RjibaxgnUa+xLXUqQT8TXSgRYWevc2sDEmt1c5Y9RfHeUm006WU+4Rt8fcRaF/wWPRJBh
-	 VPjshmoUTX3MhUO2+wFLOTRCmL/tByR24ZuMtGjUxFqOzHTfgKG1fBCVRcv9QzXalDp2Q
-	 jD2EOSTTpGlIF7VLWEI4YHRlPGo4Vg1aUhyrTlJtQ9czWZ852riBGiocdT+wD8Ml9vHYn
-	 Sjm0Of25/EXZxgMncsdcc94ndk+9iYrXAai5S+Y4IIjRACbIeqEvmWXZ7w4uSnGHGOg==
+	t=1796814800;
+	b=wFJujrB511VPOvX1T4DGcv/ph100y8KaEqkjx8XVR7AI/rpz0ywLZEKpnrADXDeCD6I2
+	 zOou/bpyz443JjA/Xb6sPFglLchMoujjZJvxdS+Swm6wrTpk3CsO0GfCBXM1jbab0tPgG
+	 NbdF/M+3fwcRusez/kWjihlgOPk9LeHYBFCOhb1QLJKsBqD1IdyNx+6CnigeKyvdAUXZd
+	 lk27Y9uY1KgR6CVUOrHGtbpW9SAz3DyQ4NNdFKILCeyq+NjMafr5vEvppwZBRGJnNCoCe
+	 cUhfTCk2A14lYCvnhCpBHx1MnI2f42GjCa5f8r9+msJjXltAlf7xAHhT5UsOT0FXd7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814800;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-	b=gKSmIp+22mf+zs1EoV3uT6xGg6/+D86j7Tz/dodLojacOcPzaSvjl1OHNEMxll5okRZo
-	 /pRWDcLGmyCvRuWBdlol2tR7uBqsEif2jE++Dd6QZV61+YVGG1CqUw9U1iIDfO6UPNiZl
-	 k1ClyBhOVdODjq2O7wEPBbfW/hti8Di7qPTNYtLghXAvVer76lrJaZWJo6YDGC5rE89iL
-	 3WX7MFuNmShu9tf/v0mamKAPPb88Qh1itfBfVU6kvD812cuHgxX75lGp3O44AVh96lR7X
-	 sobZ3bYf1Z0zwdtprmKEmt51ixTVkcOv3YY5JpYDETuyL4GDqdP9mvwdfdlt6LsK7+Q==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:To:Cc:X-Mailer;
+	bh=NZCkT3QPCssoP75UH8gUTGSqdqvX1+5iVKl2qUY4uRo=;
+	b=XWLbdjt4g31XLlNSiqwZ78ZD3/Q8uoIUQ7in08yhYmtQRuUp5ZQ8eYQj52YBjLK/h75m
+	 kPDn8rca3zhHHWwPX8Sq+eSutveQqdChbQTqVyVUb49Oi8tgvE9ptjQtCt3ulIKWS+Gub
+	 faXEtd6HL3Nzntwq0LY2gjbjDtXBp3qOMCnT+XJ6Vx6kzSoZWvsifgEYX/VxZJ1X37yj8
+	 R+Nygxsa6C8fCi8hfWnu/N1lu1YY3ZnwLQEMFiIQOU6N75Ua4PtAdVDGKetvolCH5IV+H
+	 0w5aY/70fty04v68z8IZm8gP8ARZEQcu1kPu9DzdG3PoUTnpNIzZeS3tnTKoc55CvJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ffyfd40G;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E46606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 11:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E46606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA7A606A32D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 11:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA7A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso481304f8f.1
-        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 03:03:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ffyfd40G
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5587af3de8so124912166b.2
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 03:13:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814203; x=1797419003; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-        b=MZheD6Wsoy+mK9YNSJ6HL7qlKbpwpRP8GR+HCukD0X3AXthmAwjW3L8WLH46ORX/nP
-         fN0ohLr5QGCJpss0g2VKz7Q+623wuj6nDNwJq+p7DOCDyB5Rzogj3ldGsqeVj9OMm1D4
-         bwoAJe5c430KTrcgSefOvcXx1deU48x3lEqeNKjy9alq/DSQNOtGPeAXZGqMoLFDG06K
-         L68KZcXsy7m5D8NLclzsfvPxJAL2brQKXcOeB/Z0iAfxyrwaGGPOjV6VPuppeEb79xv/
-         KEwQNMxeRDcFjskwLlNlwrFj16xwW4gl8KgPBXAbFQrXXFRrpI7iFX/unCKLCFllicbi
-         moUg==
+        d=gmail.com; s=20260707; t=1796814798; x=1797419598; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NZCkT3QPCssoP75UH8gUTGSqdqvX1+5iVKl2qUY4uRo=;
+        b=Ffyfd40GiX8p5W1xI5hEznCwPYWnnqRBRblqBLdgAGkvCS5/N3BjMd7rW3ihXLfYGa
+         a4Pd7zswZhtRjxh6TWriqHi/wXv+DjyF0xlYNqMIVWzfxzwNT/Y5f+N7j5Satjft3uVW
+         jsGKym7q4o9r0eIOTZFct68mIRcgUPums0pnw7Tzpoe9QVWbucwInYr+Wvw8maoBKSae
+         Kt5A1ap2RmyDSw9TWOqVl3F+8eWEcBOL+7n0e9eN/1MceMQnsg/hFQ0YVd48itKcT/dX
+         M/JQaaPtMUSH51VO3u9/Y1tGYva6g4D6r2rGbHO7uzSI1Z31PJogrLftJ/O+c1Y/SNYM
+         5ekw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814203; x=1797419003;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
-        b=Vdb75D2enT9PUNsVC9K9Gi0F8HhqpM55bLXe/AQhCA5ZgqbpTjL8eBES6u0xAXnD2E
-         sGgcjeUAlWgrqnxpceYlxdMf1lz+dRDledpApY7SVrC1o8aiM0aFdPl0Yf7oUYZfeOk2
-         YVNvhTlmgI2N3poDvi1flGoVCQA/SLwvgbiEib6icaB0GZlvLM3gCXZbdFzB2AOoroU3
-         F8QsaLCxRFmS3/j+grXPJgs4xHhuWE+k+7zIJyBX73/EL4hKH86DIbUCrPM1b2h0uSpX
-         HP/TqQ9ezMF5eNjF0gokZRUlaYhX2W1nlH3B4MksjvjOXDD1keeHBZABexpA/b4t/PYj
-         FOhw==
-X-Forwarded-Encrypted: i=1; AL+hErEhHTelgxS46F2EzZFvu6iFqVQdNJCxZhbBh81VF0Jl2OXpDEP3qBsUCYAP2QZAlgUnmA+Opo7NPu0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WBKGKn+HrBf+h2sxRHdaScRd98HGt0rCNs6bFfAYfVV/6OhWX
-	5htf7tgoKpF4UXNfO42sI/df7a9Fo3AljX0CraL0dDWfQuFhlj6AS2GY
-X-Gm-Gg: AZFdTZflj31F2x5DporQ+H2J3/oWS41cqYSMtU+YiBO4Bpho0Vcu0WN7PbR8rKNxlf/
-	hMV3JTzMK977aJGsEq8QNxiY+4gfiOSwIMt5StvVMp3y3vTPCjUe9RTYR76XWWn2VrGq58muwWA
-	UIAvxhAaHkfC5xBPFobdxFxQpBIBcBgr+GReZoaRgeHzn6cvPS0fGtvDbs+F+vZU7w2WP7k25Nt
-	ElJnXBwr04p8M73Os3xINQpFvnFPLC1BUHhjtCySucSdiWmV29c+3W6MZsoysgDirAMBiEpuU99
-	IqYCO3GfPRlJUH4eAU4IHd2j55f/Uo9GmX7HHVgF7VRBIMDxQfRhWmbickaiIrofuBKlb9pCkk9
-	DwcfyoslR3CDGfY+FZGVNGkNN5UUlx7dgD9bJHnDgGjff3wVM93DPDnBilLwFA6T4VRa2Azoaks
-	GuJskps1Y33VtJ+xSG3O3BGm/b3slx6G3bw7HhqH4e8esQ/M+OZiUaJBbtqG+BHzqD6BaNmW6Rz
-	9NhlGJteei1lougJcIVC4D51UR+SnKtHiCwsgVdFBnKQ7TuyEgFMBbPbrxdz4wYdsqnwvgf7MiJ
-	+8P4zVV7kBDZeos94jzHg6IEWUBT1Aus77Ed1JvaKADlxQbUBQIJeW0ct9C8TIq5
-X-Received: by 2002:a05:600c:4f0c:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bc0ed14ab0mr53938515e9.11.1796814202471;
-        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1768ddsm31660955e9.3.2026.12.09.03.03.21
+        d=1e100.net; s=20260707; t=1796814798; x=1797419598;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NZCkT3QPCssoP75UH8gUTGSqdqvX1+5iVKl2qUY4uRo=;
+        b=clGbdakxUCROof8+S+ll/aAB0zECHEoccWLYVTas12KCPiq4BchMfCPHJM5aUEwHlb
+         Cbq/SvEgnLRGF2ACh7rQDxpyH3cnf3G4J53+XnRYK2j8t78reK7XPQHVnrSEE/O5kHYd
+         95d+cgHFGjIja1Z9DcFLqMcFdOGBUUgjbj46rjfsbewgxVH0829lVYZDke5SwZxG4wtX
+         m8jtvP10WnR2y4iPM3GamRpcbYbgVCI8EWKClnoF1/AuwmN+7p1k1B2pQ44GdfhzL0tv
+         I05tBiSf0S0DSqMqXyL+C5Fl+pZkjGgWJurYlhmuVPbve5cCzjxoCzbIuvls+4rKZcL+
+         Nx1Q==
+X-Forwarded-Encrypted: i=1; AL+hErF7Dp2N+v/IPszj4GICk30SBylGPQJskmLni/NxKhgdTo+J1ZX3Eq3KrmTNzOfjfDVcx1u/8srDRW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtYaQVXsjsCGQHpxYnQo9gTnAJPBuh/i46n76sUbA8QmAiY4Px
+	hMN14LG53F95+SiDLVvrxS0jS4Tsd1bRjvCybQAVphD38RSchVzAV6VD51X/RQ23
+X-Gm-Gg: AZFdTZchy3IoNeTqP+6vi/XT36CwCmMoCJBQfQV8SytA71z/u0rCu+RlGMBYJCkt0mD
+	7+117M6DXVpyVb+JQfYYX4WlBC2bd6ECTLEQLT/TgBayyfRBJC2mzdhJyviXZqajHBG1hugwIEj
+	mcbf2GTdof0BWxmAh6R0zHLUqLs5SHd12Stx/53eE/ThKL8UM27bXfVRNf//W1FhJyc1MkD3exx
+	eiy5ouYHC80qQNK/vPrDnikDGyipwxHGkYVrg9/+FsT26LQK1iPurNkVfACJjocpMY8qJxAja6a
+	zJ8e1L/hJkMI/4dYH9E3zdx8iPkByF60orWLfc47Mi5c+A5K76zxkChD9P5Sg0RiR8EfhH0PLgs
+	Nz2OrkNcLGo+JJrUbhCSskthninJpvPhMx8KBoTtXjdgOeKpFoY1Keb5v3VQyRol2vbj4YImcQi
+	4CJ6T2HH4/LNMzmB/Dc+R723ms3Wdxt0eYGlUaGMkg0QvLjdtDqy7VONhpblCKOuuq+NUS0QTLG
+	LkRmjUJ8q1sipGKg05EaF827s5ArMR18zZ9+Tplxr51DyKI1+aB2q/sOy/Qwlg7OVeibYueMjn9
+	J2edEMUuiTNAo1ohs+Bnnk+naFBm6qXHPRzHZt4/uIPulPn6eJwdD5G9EK7GfIc=
+X-Received: by 2002:a17:907:1610:b0:c51:37ec:380f with SMTP id a640c23a62f3a-c5595e02372mr194961666b.0.1796814797848;
+        Wed, 09 Dec 2026 03:13:17 -0800 (PST)
+Received: from [127.0.1.1] (89-65-152-218.dynamic.play.pl. [89.65.152.218])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c52d36sm69047966b.61.2026.12.09.03.13.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:03:20 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org,
- akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-Message-ID: <20261209110320.09c32dce@pumpkin>
-In-Reply-To: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-	<20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Wed, 09 Dec 2026 03:13:17 -0800 (PST)
+From: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+Date: Wed, 09 Dec 2026 12:13:06 +0100
+Subject: [PATCH RESEND v8] riscv: mm: Trace TLB flush requests
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,28 +90,525 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-tlb_tracepoint-v8-1-c724fb68536a@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Jisheng Zhang <jszhang@kernel.org>, 
+ =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@ventanamicro.com>, 
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+X-Mailer: b4 0.14.3
 
-On Tue,  8 Dec 2026 20:05:31 +0100
-Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
+Make RISC-V TLB flush requests observable together with the
+architecture-specific context available when the request reaches
+the RISC-V implementation.
 
-> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
-> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
-> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
-> 
-> BQL charges one unit per packet instead of skb->len, as veth takes about
-> the same time per packet regardless of its size. On veth, the limit,
-> limit_min, limit_max and inflight files in byte_queue_limits therefore
-> count packets.
+The generic tlb:tlb_flush event provides reason and page-count
+information. At the RISC-V implementation level, additional
+context is available, including the invalidation range and stride,
+ASID, target CPU mask, and invalidation scope.
 
-Why is that any different from making the 256 entry ring smaller?
+This context is useful for debugging and workload analysis. The
+target CPU mask shows the address-space CPU footprint involved in
+an invalidation, while range and stride distinguish requests at
+different mapping granularities. The ASID and scope help correlate
+requests with MM, scheduler, IPI, and firmware activity.
 
-Isn't it also likely that the packets will end up on a physical network?
-In which case it probably makes sense to count the bytes.
+Add riscv_tlb:riscv_tlb_flush_request in flush_tlb_all() and
+__flush_tlb_range(). Record start, size, stride, ASID (or the
+no-ASID sentinel), whether an mm is associated with the request,
+the target CPU mask and its weight, and the derived scope.
 
-If the BQL limit is configurable, then counting bytes would make it
-have a similar range to other interfaces.
+Record the complete target mask because CPU identity cannot be
+reconstructed from a count. Calculate its weight from the recorded
+bitmap so both fields agree even if mm_cpumask() changes during
+recording.
 
-David
+The event describes an invalidation request before dispatch. It
+does not report whether a remote flush uses SBI RFENCE or Linux
+cross-CPU coordination, since that choice is effectively established
+during initialization rather than made for each request.
+
+The address field (start) may contain kernel virtual addresses
+for flushes involving kernel mappings. Require perf tracepoint
+permissions even for counting-only events, since perf filters
+could otherwise reveal address information through event counts.
+
+Tested on QEMU virt with OpenSBI using local and shared-mm
+mprotect()/munmap() workloads, exercising single, range, and
+address-space invalidations. A MADV_PAGEOUT reclaim workload
+exercised global flushes. All four scope values were observed.
+
+Confirmed that trace-cmd records the event and that perf can count
+it with sufficient privileges. With perf_event_paranoid=0,
+unprivileged attempts to count the event using perf were denied,
+as intended.
+
+Document the event fields, request semantics, limitations, and
+usage through tracefs and userspace tracing tools.
+
+Tested local and shared-mm invalidations with
+CONFIG_UBSAN_ALIGNMENT=y on QEMU virt without tracepoint-related
+alignment warnings.
+
+Built with and without CONFIG_PERF_EVENTS.
+
+Built and verified the RISC-V HTML documentation.
+
+Signed-off-by: Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+---
+Add a RISC-V tracepoint for observing TLB invalidation requests
+before they are dispatched by the architecture-specific
+implementation.
+
+The generic tlb:tlb_flush event describes TLB flush activity using
+reason and page-count information. The RISC-V event records
+additional context, including the invalidation range and stride,
+ASID, target CPU mask and its weight, and derived request scope.
+
+This context helps correlate TLB invalidation activity with MM,
+scheduler, IPI, and firmware activity. The event describes the
+request rather than the execution backend. SBI RFENCE versus Linux
+cross-CPU coordination is effectively determined at initialization
+rather than selected independently for each request.
+
+The target CPU mask weight is derived from the recorded bitmap to
+keep both fields consistent under concurrent mm_cpumask() updates.
+Since the address field (start) may contain kernel virtual
+addresses, the event requires perf tracepoint permissions even
+for counting-only access.
+
+Tested on QEMU virt with OpenSBI using local and shared-mm
+mprotect()/munmap() workloads. A MADV_PAGEOUT reclaim workload
+on QEMU virt with APLIC+IMSIC exercised global flushes. All four
+scope values -- single, range, address-space, and all -- were
+observed.
+
+Confirmed trace-cmd recording and privileged perf counting.
+With perf_event_paranoid=0, unprivileged attempts to count the
+event using perf were denied, as intended. The kernel was built
+with and without CONFIG_PERF_EVENTS.
+
+Tested local and shared-mm invalidations with
+CONFIG_UBSAN_ALIGNMENT=y on QEMU virt without tracepoint-related
+alignment warnings.
+---
+Changes in v8:
+- Rebase on the current RISC-V for-next branch (c9b3feb61e61)
+- Add documentation describing the trace event fields, request
+  semantics, limitations, and usage.
+- Link to v7: https://lore.kernel.org/r/20261019-tlb_tracepoint-v7-1-4cc3e99d387a@gmail.com
+
+Changes in v7:
+- Rename the tracepoint header to asm/tlb_trace.h to make its
+  purpose explicit, as suggested by Steven Rostedt.
+- Link to v6: https://lore.kernel.org/r/20261018-tlb_tracepoint-v6-1-14476427870f@gmail.com
+
+Changes in v6:
+- Change the scope field from u8 to u32 to ensure the dynamic
+  CPU mask is properly aligned for bitmap operations.
+- Verify local and shared-mm TLB flush tracing with
+  CONFIG_UBSAN_ALIGNMENT=y on QEMU virt.
+- Link to v5: https://lore.kernel.org/r/20261017-tlb_tracepoint-v5-1-256fb5393a7f@gmail.com
+
+Changes in v5:
+- Move the architecture-specific trace event definition under
+  arch/riscv/, as requested by Steven Rostedt.
+- Calculate target_mask_weight from the recorded CPU mask to
+  keep both fields consistent under concurrent updates.
+- Require perf tracepoint permissions for counting-only access,
+  since the event may expose kernel virtual addresses.
+- Link to v4: https://lore.kernel.org/r/20261015-tlb_tracepoint-v4-1-f238a2bd8f7e@gmail.com
+
+Changes in v4:
+- Drop unrelated whitespace-only changes in arch/riscv/mm/tlbflush.c.
+- Link to v3: https://lore.kernel.org/all/20261015-tlb_tracepoint-v3-1-eef305a3bb63@gmail.com/
+
+Changes in v3:
+- Rebase on current RISC-V for-next.
+- Thanks to Jisheng Zhang for pointing out that SBI RFENCE versus Linux
+  cross-CPU coordination is effectively a system-wide choice established
+  during initialization rather than a per-request decision.
+- Drop the local/SBI RFENCE/cross-CPU path field.
+- Rename the event from riscv_tlb_flush_path to
+  riscv_tlb_flush_request and refocus it on the semantic TLB
+  invalidation request.
+- Emit one request event independently of the mechanism subsequently
+  used to perform the invalidation.
+- Address checkpatch.pl --strict alignment issues.
+- Link to v2: https://lore.kernel.org/r/20260830-tlb_tracepoint-v2-1-e3c88c24df5b@gmail.com
+
+Changes in v2:
+- Use trace_call__riscv_tlb_flush_path() after the explicit
+  trace_riscv_tlb_flush_path_enabled() check to avoid a second
+  tracepoint static-key test, as suggested by Steven Rostedt.
+- Link to v1: https://lore.kernel.org/r/20260829-tlb_tracepoint-v1-1-dfdaede7e741@gmail.com
+---
+ Documentation/arch/riscv/index.rst     |   1 +
+ Documentation/arch/riscv/tlb-trace.rst | 137 +++++++++++++++++++++++++++++++++
+ arch/riscv/include/asm/tlb_trace.h     | 103 +++++++++++++++++++++++++
+ arch/riscv/mm/tlbflush.c               |  45 ++++++++++-
+ 4 files changed, 282 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/arch/riscv/index.rst b/Documentation/arch/riscv/index.rst
+index ac535c52d509..a5450811e4af 100644
+--- a/Documentation/arch/riscv/index.rst
++++ b/Documentation/arch/riscv/index.rst
+@@ -9,6 +9,7 @@ RISC-V architecture
+     boot
+     boot-image-header
+     vm-layout
++    tlb-trace
+     hwprobe
+     patch-acceptance
+     uabi
+diff --git a/Documentation/arch/riscv/tlb-trace.rst b/Documentation/arch/riscv/tlb-trace.rst
+new file mode 100644
+index 000000000000..c664df20d7ef
+--- /dev/null
++++ b/Documentation/arch/riscv/tlb-trace.rst
+@@ -0,0 +1,137 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++========================
++RISC-V TLB Flush Tracing
++========================
++
++Overview
++========
++
++The RISC-V Linux kernel provides the
++``riscv_tlb:riscv_tlb_flush_request`` trace event to observe TLB
++invalidation requests at the architecture-specific implementation.
++The event records the virtual address range, stride, ASID, target CPU
++mask, and derived request scope.
++
++This information can help correlate TLB invalidation requests with
++memory management, scheduler, IPI, and firmware activity. The event
++reports the request before dispatch; it does not identify the mechanism
++used to carry it out or confirm that a particular hart invalidated its
++TLB. In particular, it does not distinguish SBI RFENCE from Linux
++cross-CPU coordination.
++
++Event fields
++============
++
++``start``
++    Starting virtual address supplied with the invalidation request.
++    It is not a meaningful range boundary for a full global flush.
++    Requests involving kernel mappings may contain kernel virtual
++    addresses.
++
++``size``
++    Size of the requested range in bytes. ``FLUSH_TLB_MAX_SIZE``
++    denotes a full-range invalidation.
++
++``stride``
++    Invalidation granularity supplied to the RISC-V implementation.
++    It may be zero for a full global flush.
++
++``asid``
++    Address-space identifier, or ``FLUSH_TLB_NO_ASID`` when no ASID
++    is specified. ASIDs can be reused and must not be treated as
++    persistent identifiers of address spaces.
++
++``has_mm``
++    Whether the request is associated with an ``mm_struct``.
++
++``target_cpus``
++    CPU mask associated with the request. For an mm-associated
++    request, it reflects the relevant address-space CPU mask;
++    for a global request, it reflects the online CPU mask supplied
++    at the tracepoint. It does not prove which CPUs or harts
++    actually performed an invalidation.
++
++``target_mask_weight``
++    Number of CPUs in the recorded ``target_cpus`` bitmap.
++
++``scope``
++    Derived invalidation scope:
++
++    * ``single``: a range no larger than one stride.
++    * ``range``: a range larger than one stride.
++    * ``address-space``: a full-range request with an associated
++      ``mm_struct``.
++    * ``all``: a full-range request without an associated
++      ``mm_struct``.
++
++Using the event
++===============
++
++The event is available through tracefs when kernel event tracing is
++configured. The commands below assume tracefs is mounted at
++``/sys/kernel/tracing`` and are run with sufficient privileges.
++
++Inspect the available event fields::
++
++    # cat /sys/kernel/tracing/events/riscv_tlb/riscv_tlb_flush_request/format
++
++To record requests, clear the current trace buffer and enable the event::
++
++    # cd /sys/kernel/tracing
++    # echo > trace
++    # echo 1 > events/riscv_tlb/riscv_tlb_flush_request/enable
++
++Run a workload that changes memory mappings or permissions, for example
++one using ``munmap()`` or ``mprotect()``. Then disable the event and
++read the buffer::
++
++    # echo 0 > events/riscv_tlb/riscv_tlb_flush_request/enable
++    # cat trace
++
++``trace_pipe`` can be used instead of ``trace`` to consume events as
++they occur. Clearing ``trace`` affects the current tracing instance;
++avoid doing so while another tracing session is using it.
++
++Example output
++==============
++
++The following lines were captured in separate QEMU ``virt`` test runs.
++Addresses, ASIDs, CPU masks, and timestamps depend on the workload and
++system configuration::
++
++    tlb_workload-ri-290 [000] ...5. 748.436198: riscv_tlb_flush_request: start=0xfffffffffff000 size=0x1000 stride=0x1000 asid=0x158 has_mm=1 target_mask_weight=1 target_cpus=00000000,00000001 scope=single
++    tlb_workload-ri-290 [000] ...1. 748.580051: riscv_tlb_flush_request: start=0x7fff891e2000 size=0x20000 stride=0x1000 asid=0x158 has_mm=1 target_mask_weight=2 target_cpus=00000000,00000003 scope=range
++    tlb_scope_all-r-309 [000] ...1. 986.214468: riscv_tlb_flush_request: start=0 size=0xffffffffffffffff stride=0x1000 asid=0xffffffffffffffff has_mm=0 target_mask_weight=3 target_cpus=0-2 scope=all
++
++The first request covers one 4 KiB stride. The second covers a 128 KiB
++range and records two target CPUs (mask ``0x3``). The last is an
++mm-independent full-range request; its target mask includes CPUs 0-2.
++The different CPU-mask representations reflect tracing output options.
++
++Userspace tools
++---------------
++
++The event may also be recorded with the external ``trace-cmd`` tool::
++
++    # trace-cmd record -e riscv_tlb:riscv_tlb_flush_request ./workload
++    # trace-cmd report
++
++It is also accessible to perf and other tools supporting kernel trace
++events, subject to access permissions. For general tracefs usage and
++event filtering, see ``Documentation/trace/events.rst``.
++
++Limitations
++===========
++
++This event describes a Linux TLB invalidation request, not hardware TLB
++state, the execution path within firmware, or completion of remote
++invalidation operations.
++
++The recorded CPU mask and its weight agree, but copying a concurrently
++changing mask does not provide an atomic snapshot of all CPU or
++address-space state.
++
++Since the event can contain kernel virtual addresses, access to its
++trace data must be appropriately restricted. Perf access permissions
++also apply to counting-only use of this event.
+diff --git a/arch/riscv/include/asm/tlb_trace.h b/arch/riscv/include/asm/tlb_trace.h
+new file mode 100644
+index 000000000000..60b48eb0d355
+--- /dev/null
++++ b/arch/riscv/include/asm/tlb_trace.h
+@@ -0,0 +1,103 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM riscv_tlb
++
++#if !defined(_TRACE_RISCV_TLB_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_RISCV_TLB_TRACE_H
++
++#include <linux/cpumask.h>
++#include <linux/tracepoint.h>
++#include <linux/perf_event.h>
++
++#ifndef _TRACE_RISCV_TLB_ENUMS
++#define _TRACE_RISCV_TLB_ENUMS
++
++enum riscv_tlb_flush_scope {
++	RISCV_TLB_FLUSH_SCOPE_SINGLE,
++	RISCV_TLB_FLUSH_SCOPE_RANGE,
++	RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE,
++	RISCV_TLB_FLUSH_SCOPE_ALL,
++};
++
++#endif /* _TRACE_RISCV_TLB_ENUMS */
++
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_SINGLE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_RANGE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE);
++TRACE_DEFINE_ENUM(RISCV_TLB_FLUSH_SCOPE_ALL);
++
++#define show_riscv_tlb_flush_scope(scope) \
++	__print_symbolic(scope, \
++		{ RISCV_TLB_FLUSH_SCOPE_SINGLE,        "single" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_RANGE,         "range" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE, "address-space" }, \
++		{ RISCV_TLB_FLUSH_SCOPE_ALL,           "all" })
++
++/*
++ * Record the invalidation request received by the RISC-V architecture code
++ *
++ * The target CPU mask represents the CPUs Linux intends to cover for the
++ * request. It can be correlated with per-CPU activity, but does not describe
++ * which harts ultimately performed an invalidation.
++ *
++ * The ASID is hardware-visible and may be reused. It must not be treated as a
++ * persistent identifier for an mm.
++ *
++ * The stride describes the invalidation granularity supplied to the RISC-V
++ * implementation.
++ *
++ * The event records the invalidation request before it is dispatched. It does
++ * not describe the mechanism used to execute the request.
++ *
++ */
++TRACE_EVENT(riscv_tlb_flush_request,
++	    TP_PROTO(unsigned long start, unsigned long size,
++		     unsigned long stride, unsigned long asid, bool has_mm,
++		     const struct cpumask *cmask,
++		     enum riscv_tlb_flush_scope scope),
++
++	TP_ARGS(start, size, stride, asid, has_mm, cmask, scope),
++
++	TP_STRUCT__entry(__field(unsigned long, start)
++		__field(unsigned long, size)
++		__field(unsigned long, stride)
++		__field(unsigned long, asid)
++		__field(bool, has_mm)
++		__field(unsigned int, target_mask_weight)
++		__cpumask(target_cpus)
++		__field(u32, scope)
++	),
++
++	TP_fast_assign(__entry->start = start;
++		__entry->size = size;
++		__entry->stride = stride;
++		__entry->asid = asid;
++		__entry->has_mm = has_mm;
++		__assign_cpumask(target_cpus, cpumask_bits(cmask));
++		__entry->target_mask_weight = cpumask_weight((const struct cpumask *)
++						     __get_cpumask(target_cpus));
++		__entry->scope = scope;
++	),
++
++	TP_printk("start=%#lx size=%#lx stride=%#lx asid=%#lx has_mm=%d target_mask_weight=%u target_cpus=%s scope=%s",
++		  __entry->start, __entry->size, __entry->stride,
++		  __entry->asid, __entry->has_mm,
++		  __entry->target_mask_weight, __get_cpumask(target_cpus),
++		  show_riscv_tlb_flush_scope(__entry->scope))
++);
++
++#ifdef CONFIG_PERF_EVENTS
++TRACE_EVENT_PERF_PERM(riscv_tlb_flush_request,
++		      perf_allow_tracepoint());
++#endif
++
++#endif /* _TRACE_RISCV_TLB_TRACE_H */
++
++#undef TRACE_INCLUDE_PATH
++#undef TRACE_INCLUDE_FILE
++
++#define TRACE_INCLUDE_PATH asm
++#define TRACE_INCLUDE_FILE tlb_trace
++
++/* This part must be outside protection. */
++#include <trace/define_trace.h>
+diff --git a/arch/riscv/mm/tlbflush.c b/arch/riscv/mm/tlbflush.c
+index a74a7d5258aa..815867c34e18 100644
+--- a/arch/riscv/mm/tlbflush.c
++++ b/arch/riscv/mm/tlbflush.c
+@@ -9,6 +9,9 @@
+ #include <asm/mmu_context.h>
+ #include <asm/cpufeature.h>
+ 
++#define CREATE_TRACE_POINTS
++#include <asm/tlb_trace.h>
++
+ #define has_svinval()	riscv_has_extension_unlikely(RISCV_ISA_EXT_SVINVAL)
+ 
+ /*
+@@ -63,6 +66,32 @@ void local_flush_tlb_kernel_range(unsigned long start, unsigned long end)
+ 	local_flush_tlb_range_asid(start, end - start, PAGE_SIZE, FLUSH_TLB_NO_ASID);
+ }
+ 
++static enum riscv_tlb_flush_scope
++riscv_tlb_get_flush_scope(unsigned long size, unsigned long stride, bool has_mm)
++{
++	if (size == FLUSH_TLB_MAX_SIZE)
++		return has_mm ? RISCV_TLB_FLUSH_SCOPE_ADDRESS_SPACE :
++			RISCV_TLB_FLUSH_SCOPE_ALL;
++
++	return size <= stride ? RISCV_TLB_FLUSH_SCOPE_SINGLE :
++		RISCV_TLB_FLUSH_SCOPE_RANGE;
++}
++
++static __always_inline void
++riscv_tlb_trace_flush_request(const struct cpumask *cmask, unsigned long start,
++			      unsigned long size, unsigned long stride,
++			      unsigned long asid, bool has_mm)
++{
++	enum riscv_tlb_flush_scope scope;
++
++	if (!trace_riscv_tlb_flush_request_enabled())
++		return;
++
++	scope = riscv_tlb_get_flush_scope(size, stride, has_mm);
++	trace_call__riscv_tlb_flush_request(start, size, stride, asid, has_mm,
++					    cmask, scope);
++}
++
+ static void __ipi_flush_tlb_all(void *info)
+ {
+ 	local_flush_tlb_all();
+@@ -70,12 +99,18 @@ static void __ipi_flush_tlb_all(void *info)
+ 
+ void flush_tlb_all(void)
+ {
+-	if (num_online_cpus() < 2)
++	riscv_tlb_trace_flush_request(cpu_online_mask, 0,
++				      FLUSH_TLB_MAX_SIZE, 0,
++				      FLUSH_TLB_NO_ASID, false);
++
++	if (num_online_cpus() < 2) {
+ 		local_flush_tlb_all();
+-	else if (riscv_use_sbi_for_rfence())
+-		sbi_remote_sfence_vma_asid(NULL, 0, FLUSH_TLB_MAX_SIZE, FLUSH_TLB_NO_ASID);
+-	else
++	} else if (riscv_use_sbi_for_rfence()) {
++		sbi_remote_sfence_vma_asid(NULL, 0, FLUSH_TLB_MAX_SIZE,
++					   FLUSH_TLB_NO_ASID);
++	} else {
+ 		on_each_cpu(__ipi_flush_tlb_all, NULL, 1);
++	}
+ }
+ 
+ struct flush_tlb_range_data {
+@@ -105,6 +140,8 @@ static void __flush_tlb_range(struct mm_struct *mm,
+ 
+ 	cpu = get_cpu();
+ 
++	riscv_tlb_trace_flush_request(cmask, start, size, stride, asid, !!mm);
++
+ 	/* Check if the TLB flush needs to be sent to other CPUs. */
+ 	if (cpumask_any_but(cmask, cpu) >= nr_cpu_ids) {
+ 		local_flush_tlb_range_asid(start, size, stride, asid);
+
+---
+base-commit: c9b3feb61e6134d61656e5ec2516de82ea0d0f27
+change-id: 20260829-tlb_tracepoint-844105ab5092
+
+Best regards,
+-- 
+Roman 'Hedin' Storozhenko <romeusmeister@gmail.com>
+
