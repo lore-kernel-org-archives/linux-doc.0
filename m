@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777928;
-	b=q7HpLjiFQn+NPuCgvCQQKfGGKuk1z93hsFmH3D6keyT075B8VFI6IZVGFPomx8U5Wf3a
-	 g0RNoq4adQCsFARBI5pwYIUH+JEzks4RGMvLvJY8ySZ+FyHKWFGxqVua4pba6NhpW7Ztm
-	 KHop+c4+wgLFMiW4CEZxOzMBg01hJnmg5OWtgTK1bIW0md/PAiVxM7cXFXi1RLh4bV57h
-	 TykMB1K7RWIdC5zzRAeYeB6YfMyaXSPCVb5OAB99hveIMRxkz1goylPDMDOzrYXggwM0V
-	 WPeNSo9W6Qr/nzpWl1g+eDgMZ5vW2z4gTHPFLktPu+wWEJ/Bo3KcsPJgeqvKaKIGk0A==
+	t=1796778037;
+	b=44fOYDAYrCTXh13wB3jU6JAPVgm7jMcv5dMeVrK9ZUljINz7v5n01lnRu1Y9TqNY8AYD
+	 mpuM1w2PGL+aaT4N9jdXO123HrgeINiVMDTaccqc95MAZAVEg4RZPlNcWMLyYyObsmKwZ
+	 mUGj3/h+2LKlhkT5A/+naWsVnx3H3SidwM348D0F5GdRoTjZZC2ocG1wwYmfyAoC0RBD+
+	 8dH9StTm9lJVGBYEBr+5gexNvtJVdzYLqDWZo39eVBAOu1EfcFUgrUNbmVV+WfvYZAC+z
+	 k98c7PCNS57aiLnqexTMA4Sd1ByaIcceZULpAOfVsvDor3vFvp2TPy5mXwUnBqvCA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777928;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=MEzjONOzvXJIGdZ7jpHtMz8qyb72wQOD8KBHizrZxB4=;
-	b=mwX3qWwss81YKs4lai70Z1KF74YktDfCB1yINJ/U2AtkTXosBSohr4C6vVcTcKHi1Zsy
-	 29iUWhSMeWmd8xzbr3z5mcuj7XJy1zC8Xj0bIRwMv9n7eihRzb9y9Sf4aMWMzQY8jPjY6
-	 M9lDA0y4yhfL4RhPrrtt+3JCWtaqcyx/ca+kCIc8GkAuo8lrXEym3W91UBIBlXhmNKg69
-	 1eiztCw7Jg5qaj5Qf1LR+nBBPDMHbeA9vTDNiuebL/Lbo3NHlQ4xKomuepE7LJpOfJwp9
-	 rku1RhrXIUZiKtChIOfE0I0j2lHXILrzYZOa/cWqQY1bKZBquYN+mk45hykBEVLmbxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778037;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
+	b=gecRw0g0wgTsZcQwl+c+9jhWuv1cMgmzzuTQAKL8k8F2AIfn6T/pbK92m4jNQhxe1SGl
+	 2pkWcV3E1FJ2ZP+ezqlxS4GLmaSWwYCked4kf3PEYt40vSySA/dclUkgUOiFiqAzbLbhS
+	 /OGGWHgPbajKlRMSMCKoKGrj46ozt/vcZonULkM4u1Lx7BvpDvTDSlv6JJaw+sX4nvy4F
+	 G6qlcX9dJdQISY/MS4Sq/D9HwS7EH4VEGRL0nHyQFhpyta45j9jAzOBYuoV1gXR6YEqKe
+	 NF4upoZPIQR84fhRZF63QhYLMfYQAAPk+AOLJdD8JiNTs6DfApxi5J+Qkusic2UBtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kdrjan8n;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DD9606A32F;
-	Wed,  9 Dec 2026 00:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DD9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3208C606A6BA;
+	Wed,  9 Dec 2026 01:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kdrjan8n
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=MEzjONOzvXJIGdZ7jpHtMz8qyb72wQOD8KBHizrZxB4=;
-	b=kdrjan8naIi5bvovbMx2PknW0qRj1PFacOy0bo65mSZ6VQd5wnGStZIL4ch5FUGOVMlulpsRj
-	NA9tNur0akAAorPQvJe2+F5igZsGWtzAq80V0QwJGel+Ke0pBH4AZJnqDSv+jYyz8fSwB1NIMLs
-	Ys0wrpNdalixUxSPMufghaw=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jkcqs0wMmz1prLb;
-	Wed,  9 Dec 2026 08:57:13 +0800 (CST)
-Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1F8814057F;
-	Wed,  9 Dec 2026 08:58:41 +0800 (CST)
-Received: from [10.67.120.233] (10.67.120.233) by
- whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 08:58:38 +0800
-Message-ID: <7d8ab1e4-2020-41b2-9f67-c50e4b3c264e@huawei.com>
-Date: Wed, 9 Dec 2026 08:58:37 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B90D1F00936;
+	Wed,  9 Dec 2026 01:00:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796778037;
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E4xKysJVb0ZZi0oEON5bh2M5hLk2sTRw13EMxhFE7/vsqE1EN8vMy7uHb+mtgOfYc
+	 16G0yGJ+hg/ByeLQM5XHpyDcBO69w+tlyBYH8iTcawulnNnSFfKE6uG2V19s8bezyq
+	 xOH2rTqKklIabjvPiKfLqpfQXfZSo4L7b1Wwp7/A4VU1KRLoKe9NOhJ4V2O+reo0Zb
+	 dJePHhaZ4CHIO142Itee9Qki22bGuPezJx2LhXERyclB48wZocMLrzjSTMxtbxyrR9
+	 kthYQWA1/2xmR4W3FZC9Pg4ij7+bYiK4BqtirUAvYkzV2rfFH4DoYocGtstHFt8GKY
+	 tf6mvPt4u1/8Q==
+Subject: Re: [PATCH net-next v6 1/3] xfrm: unclone the header before the
+ offload path sets SKB_GSO_ESP
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 01:00:33 +0000
+Message-ID: <179677803392.3148.17164928468226174562@kernel.org>
+In-Reply-To: <20261206165742.2696132-2-julius@bairaktaris.de>
+References: <20261206165742.2696132-2-julius@bairaktaris.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,234 +76,180 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
-	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
-	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
-	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
-	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
-	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
-	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
-	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
-	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
- <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
- <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
- <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
- <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
- <43490f77-8168-4675-9f5e-a7f9d7d56075@arm.com>
-From: Sizhe Liu <liusizhe5@huawei.com>
-In-Reply-To: <43490f77-8168-4675-9f5e-a7f9d7d56075@arm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemo200004.china.huawei.com (7.152.184.18)
 
-On 2026/12/9 3:09, Suzuki K Poulose wrote:
-> On 08/12/2026 13:58, Sizhe Liu wrote:
->>
->> On 2026/12/8 21:09, Suzuki K Poulose wrote:
->>> On 05/12/2026 07:36, Sizhe Liu wrote:
->>>> On 2026/12/1 0:03, Suzuki K Poulose wrote:
->>>>> Hi Sizhe,
->>>>>
->>>>> On 11/09/2026 07:41, Sizhe Liu wrote:
->>>>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->>>>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>>>>>>> The original hisi-ptt-decoder only prints raw hex values with
->>>>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>>>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>>>>>>> defined packet format.
->>>>>>>>
->>>>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>>>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
->>>>>>>> headers based on message type, and adds a versioning mechanism for
->>>>>>>> backward compatibility both in hisi_ptt driver and perf tool.
->>>>>>>
->>>>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->>>>>>> kernel and tools, I wouldn't have a problem if it was processed by whoever
->>>>>>> maintains the kernel part.
->>>>>>>
->>>>>>> - Arnaldo
->>>>>>>
->>>>>>
->>>>>> Hi Suzuki,
->>>>>>
->>>>>> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
->>>>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
->>>>>> reviewing the driver part and picking it up through your tree if it looks good?
->>>>>>
->>>>>> If there are any changes needed, please let me know.
->>>>>>
->>>>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
->>>>>
->>>>> I ran AI review and it came up with the following. Now, I am not an
->>>>> expert on the topic, so take it with a pinch of salt. Please could
->>>>> you take a look ?
->>>>>
->>>>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/ DW1/ DW2/DW3"
->>>>>
->>>>>
->>>>> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
->>>>>
->>>>>       Tag<7:0> 56 Last DW BE a First DW BE 5
->>>>>
->>>>>       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
->>>>>       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
->>>>>
->>>> That's right, in non-flit mode, the mapping of ST[7:0] is different
->>>> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
->>>> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
->>>> in Memory Write Request Header; The ST[7:0] reuses the Byte7
->>>> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
->>>> Request Headers.
->>>>
->>>> I think it's ok for this patch series, because there is a more general
->>>> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
->>>> and fig 2-37.
->>>
->>>
->>> For the record, the agent generated this patch as a fix. Do you think
->>> this is reasonable ?
->>>
->>>
->>>
->>>
->>>
->>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>> index 62b98d98b2e9..f65ae1df1884 100644
->>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>> @@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct hisi_ptt_pkt_buf *pkt_buf,
->>>           FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
->>>
->>>       pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
->>> +    pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
->>> +               HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
->>>       pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
->>>   }
->>>
->>> @@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct hisi_ptt_pkt_buf *pkt_buf)
->>>       pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
->>>   }
->>>
->>> -static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
->>> +static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf *pkt_buf,
->>> +                      uint32_t dw)
->>>   {
->>> +    enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
->>> +    const char *tag_desc = pkt_buf->th && type == HISI_PTT_PKT_TYPE_MWR ?
->>> +                   "ST<7:0>" : "Tag<7:0>";
->>> +
->>>       color_fprintf(stdout, PERF_COLOR_BLUE,
->>> -              "  %s %x %s %x %s %x %s %x\n",
->>> +              "  %s %x %s %x",
->>>                 "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, dw),
->>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
->>> -              "Last DW BE",
->>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
->>> -              "First DW BE",
->>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
->>> -}
->>> +              tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
->>>
->>> -static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
->>> -{
->>> -    color_fprintf(stdout, PERF_COLOR_BLUE,
->>> -              "  %s %x %s %x %s %x %s %x\n",
->>> -              "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
->>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
->>> -              "Last DW BE",
->>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
->>> -              "First DW BE",
->>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
->>> +    if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
->>> +               type == HISI_PTT_PKT_TYPE_DMWR ||
->>> +               type == HISI_PTT_PKT_TYPE_ATOM)) {
->>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
->>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
->>> +    } else if (type == HISI_PTT_PKT_TYPE_ATOM) {
->>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
->>
->> Nit: For consistency with the other print in this function, would it be better to use "%s %x\n" here?
->>
->>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
->>> +    } else {
->>> +        color_fprintf(stdout, PERF_COLOR_BLUE,
->>> +                  " Last DW BE %x First DW BE %x\n",
->>
->> Same nit as above. In general, the patch looks good to me, so
->>
->> Reviewed-by: Sizhe Liu <liusizhe5@huawei.com>
-> 
-> Please could you spin this as a proper patch ? Or, even resend the series with a similar fix folded ? I don't have the expertise in the
-> area and don't want to author something that I don't understand ;-)
-> 
-> Cheers
-> Suzuki
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-No problem, I am working on a new patch series.
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-Sizhe
-  
-> 
->>
->> Regards,
->> Sizhe
->>
->>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
->>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
->>> +    }
->>>   }
->>>
->>>   static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
->>> @@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct hisi_ptt_pkt_buf *pkt_buf,
->>>       case HISI_PTT_PKT_TYPE_DMWR:
->>>       case HISI_PTT_PKT_TYPE_ATOM:
->>>       case HISI_PTT_PKT_TYPE_IO:
->>> -        if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
->>> -            hisi_ptt_print_head1_ar64_fields(dw);
->>> -        else
->>> -            hisi_ptt_print_head1_ar32_fields(dw);
->>> +        hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
->>>           break;
->>>       case HISI_PTT_PKT_TYPE_CFG:
->>>           hisi_ptt_print_head1_cfg_fields(dw);
->>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
->>> index f17ee6b549ca..5a67975300b8 100644
->>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
->>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
->>> @@ -76,6 +76,7 @@
->>>   #define HISI_PTT_HEAD1_AR64_TAG_7_0        GENMASK_U32(15, 8)
->>>   #define HISI_PTT_HEAD1_AR64_LAST_DW_BE        GENMASK_U32(7, 4)
->>>   #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE        GENMASK_U32(3, 0)
->>> +#define HISI_PTT_HEAD1_AR_ST_7_0            GENMASK_U32(7, 0)
->>>   #define HISI_PTT_HEAD2_AR64_RSV2        BIT_U32(31)
->>>   #define HISI_PTT_HEAD2_AR64_REQ_SEG        GENMASK_U32(30, 23)
->>>   #define HISI_PTT_HEAD2_AR64_RSV1        BIT_U32(22)
->>> @@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
->>>       size_t len;
->>>       enum hisi_ptt_pkt_type pkt_type;
->>>       enum hisi_ptt_pkt_msg_type pkt_msg_type;
->>> +    bool th;
->>>       size_t proto_len;
->>>       size_t pattern;
->>>   };
->>>
->>> ---
->>>
->>>
->>> Cheers
->>> Suzuki
->>
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] The fix is incomplete.
+- [Low] The commit message names the origin of the bug in prose ("The
+  write goes back to commit d77e38e612a0 (\"xfrm: Add an IPsec hardware…
+- [Low] xfrm: premature skb_header_unclone() before xfrm_output_gso()
+  fallback
+
+--
+
+xfrm: unclone the header before the offload path sets SKB_GSO_ESP
+
+This patch makes xfrm_output() call skb_header_unclone() on GSO packets
+in the ESP crypto offload branch before SKB_GSO_ESP is ORed into the
+shared info. The goal is to keep a header-cloned skb from leaking the ESP
+flag into the clone. One example is a skb that dev_queue_xmit_nit() clones
+for a packet socket on an xfrm interface.
+
+> Unclone the header of a GSO packet first, as iptunnel_handle_offloads()
+> does before it changes gso_type. The write goes back to commit
+> d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API").
+
+[Severity: Low]
+This isn't a bug, but the origin is already named here. Should there also
+be a tag like this?
+
+Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
+
+That commit added the SKB_GSO_ESP write to xfrm_output() without an
+unclone. Without the tag, stable and backport tooling won't connect this
+fix to it.
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..f4419ff8dda03 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  	if (xfrm_dev_offload_ok(skb, x)) {
+>  		struct sec_path *sp;
+>  
+> +		/* SKB_GSO_ESP goes into the shared info */
+> +		if (skb_is_gso(skb)) {
+> +			err = skb_header_unclone(skb, GFP_ATOMIC);
+> +			if (err)
+> +				goto error;
+> +		}
+> +
+
+[Severity: Low]
+This isn't a correctness problem, but does the unclone happen earlier
+than it needs to?
+
+The only shared info write it protects is the SKB_GSO_ESP OR further
+down. An encapsulated GSO packet (skb->inner_protocol set) on a tunnel
+mode SA never reaches that write. It returns through xfrm_output_gso()
+instead, which calls skb_gso_segment() and then kfree_skb() on the
+original skb right away. skb_gso_segment() handles a cloned skb on its
+own, which is why the non-offload branch passes GSO packets to
+xfrm_output_gso() without any unclone.
+
+For a header-cloned packet on that path, skb_header_unclone() still
+does a GFP_ATOMIC pskb_expand_head(). That copies the linear header
+and skb_shared_info and takes frag references, and the new head is
+freed a few lines later. It also adds an -ENOMEM drop for a packet
+that would otherwise have been segmented in software.
+
+Could the unclone move into the existing skb_is_gso() block, right
+after the xfrm_output_gso() return and before the SKB_GSO_ESP write?
+That would also remove the second skb_is_gso() test. The error label
+already frees the skb, which releases the sec_path and the xfrm_state
+reference taken just above.
+
+A later patch in this series adds a SKB_GSO_TCP_FIXEDID_OUTER write.
+It only fires for non-encapsulated transport or BEET packets, and
+those never take the xfrm_output_gso() return. So that write could
+move next to the SKB_GSO_ESP write as well, under the same unclone.
+
+[Severity: High]
+Is this fix complete? The commit message says xfrmi_xmit2() hands
+xfrm_output() a skb that dev_queue_xmit_nit() has header-cloned. The
+unclone here only covers GSO packets in the offload branch.
+
+For non-GSO packets in transport or BEET mode, the same header-cloned skb
+still seems to get its head rewritten in place:
+
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_one()
+      xfrm_skb_check_space()
+      xfrm_outer_mode_output()
+        xfrm4_transport_output() / xfrm6_transport_output()
+
+xfrm_skb_check_space() calls pskb_expand_head() only when headroom or
+tailroom is short. It never checks skb_header_cloned(). After that:
+
+net/xfrm/xfrm_output.c:xfrm4_transport_output() {
+    ...
+	skb_set_network_header(skb, -x->props.header_len);
+    ...
+	__skb_pull(skb, ihl);
+	memmove(skb_network_header(skb), iph, ihl);
+}
+
+With AES-GCM or ChaCha20-Poly1305, the ESP transport header_len is 16,
+which is less than ihl. So the memmove overlaps the IP header that the nit
+clone points at. For IPv6, the 40 byte header always overlaps.
+
+On the offload branch, a non-GSO packet on a device with
+NETIF_F_HW_ESP_TX_CSUM takes the goto out and skips skb_checksum_help().
+esp4_gso_encap() then writes into the shared head as well:
+
+	esph->spi = x->id.spi;
+	esph->seq_no = htonl(XFRM_SKB_CB(skb)->seq.output.low);
+
+netdevsim sets NETIF_F_HW_ESP_TX_CSUM in NSIM_ESP_FEATURES.
+
+On the non-offload path, esp_output_head() does copy the head through
+skb_cow_data(), but only after the memmove has already happened.
+skb_checksum_help() only unclones CHECKSUM_PARTIAL packets.
+
+Two example triggers:
+
+  - An offloaded transport mode SA used through an xfrm interface,
+    carrying non-GSO TCP segments (SYN, pure ACKs, small writes). With
+    MAX_TCP_HEADER headroom, xfrm_skb_check_space() doesn't expand the
+    head.
+
+  - A non-offload transport mode SA with packets that are not
+    CHECKSUM_PARTIAL and have enough headroom. Examples are TCP after
+    "ethtool -K xfrm0 tx off", or forwarded packets.
+
+ICMP or UDP packets built by ip_append_data() with only LL_RESERVED_SPACE
+headroom seem to get uncloned only by chance, when xfrm_skb_check_space()
+expands the head.
+
+packet_rcv() queues the nit clone without copying the head. A recvmsg()
+on a non-ring ETH_P_ALL AF_PACKET socket bound to the xfrm interface would
+then read an IP header overwritten by the moved header and the ESP header.
+
+The other IP tunnel xmit paths call skb_cow_head() before writing, for
+example ip_tunnel_xmit(), ip6_tnl_xmit() and the ipgre xmit functions.
+xfrmi_xmit2() goes straight to dst_output():
+
+net/xfrm/xfrm_interface_core.c:xfrmi_xmit2() {
+    ...
+	skb_dst_set(skb, dst);
+	skb->dev = tdev;
+
+	err = dst_output(xi->net, skb_to_full_sk(skb), skb);
+    ...
+}
+
+Would an unclone or skb_cow_head() in xfrmi_xmit2() fit better here? A
+single unconditional unclone at the top of xfrm_output() would also work.
+Either one would replace this GSO-only unclone rather than add to it.
+
+There is one more effect for GSO packets in transport or BEET mode on the
+offload path. This unclone also keeps the memmove and the ESP header write
+from corrupting the clone's IP header.
+
+Could the commit message mention that too? Right now it only describes the
+SKB_GSO_ESP flag.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206165742.2696132-1-julius%40bairaktaris.de
