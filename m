@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819663;
-	b=WP/V+Uc0HTSnKzCnQlm7uG+5IslqTKroMCqOIU3lTTEBt0Lf1gDPPUrdZLzP1oSvv8dJ
-	 wgWfhHetmxNGE+u0Kr2P7vHHyVspex2QyJ/K7r+A9vXMxhmhH058pT+FuqxCtWVdfE/YT
-	 YIfWMr0GBYPItS0HlUiNavw4SHu1Aef7yExil4yQlRmJ0BG7kKZgVrjXec18zI0nanOth
-	 IdsdqUgw3fm6vJyhxkizyuJ0aVJOSLsirczXmFJyTTU/aIj9dphtX44140In13fjMcjVr
-	 wIlGIgnwMx6ijqw6gXNnQ1SXsCka/eMHouZpi6eQn4WrXwGNtkMX7mjiJZvK73ExUdA==
+	t=1796820062;
+	b=L00g7u/ydV50+/gfDGb5Tzxl7ZEomlThmUa7b+I2/+1pVEqELeNgAAGs7jbhDXhFOI05
+	 FuHwR5iXLQhM6aeLHgFE5yxNurbIFKBlQW7LYnha6fdyC1YVgiOxuF6NyKu5MugZvhnT7
+	 QXMxx4LAUS/M+CcdscJ9L8hKUrj2uthlaQplv/YsWzS2CWHiHt7iuXDitX+gsQfv6DxEd
+	 4MGYx8Ia6kj5fA9sXns7bhy1Ng3Ag4g7tqt1exdLMQPJeAj8mEKiVIkRgONFo7/v5vRkl
+	 1zVs+dFkbYZi3/o7LAmG32lOrBKqYXJjWTbiVcAmPgh88utApWS2Et8EPrFMQzde1Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819663;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8+/wE5+g+OjSpA38r5p5yRjvduiFI/8fOGjyYc//b4g=;
-	b=qc5LW37BAS1+3XEnUTocKVaflVjgsGkSj7SvWCvUymGloKB2ODgLa3BNgXOlrGW8PAji
-	 tRNpDaUWdopVwE5G37VD1OCM9ZBIXr/hIugTXPDji0FfrfhMxLpmTCiqLwn1846702X1c
-	 LnsspypgLDh0FkbrFiZlcOhk1GnHKFYyAwrD2VX9Dl1mxAq2OGen1iAN1JACqOVVIFxyL
-	 oflmWZh9MbA/sr2frO9Z6RJXHu/7Ip6GD6ULFTZM2K5WExOMFdsdo/E9AoE+gaeZayyT5
-	 86LkvhZaKrev5zjY/T4g0b2vyI+44AI6UqPGYJcwYNC6QZGin6WkYfbe/FBFxGDmvgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820062;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+	b=dg5mSWE8M0XXCAkUGr88Y8DU9vpqccuUhGhcxOYinvERVGcMmXoBCZki7oInvQJenG43
+	 j+VaiPTSTYEEuc7RjAsLhZi34uOpaSWoTC92Y0+K/b3Obh+9Yh9NELs290INK+YwGjJqv
+	 NVawsLFWzUI/t5Nr3ka9ySG1p8S1kww9OpW3/Y7IW5jiBNEK81u1nj02yCKG0PViij5uX
+	 o6TZX8Gi4ylBqf+xwgKyMOJT/bPXFRnLVVi5uMMeHj3zCCgkHMBB9HVXtClZMQHZVkOoE
+	 4bg97EDfwe6C4QMCJ3YIT5KzvybloTZRA0sz9XGHWleFxKwcH0mi29znT51oiAuNPTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyto9+j6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1369606A32D;
-	Wed,  9 Dec 2026 12:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0A4606A335;
+	Wed,  9 Dec 2026 12:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0A4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyto9+j6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CE31F0092B;
-	Wed,  9 Dec 2026 12:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819663;
-	bh=8+/wE5+g+OjSpA38r5p5yRjvduiFI/8fOGjyYc//b4g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Oyto9+j6sirtgxSB9sedecMz5Tp7OsQa86tNMn70xsDazrEeZWNVFEosXt/9gaq2g
-	 ZieDgHlkJFO8YG6OtVu7258vadADxVNxi4n85DpQpCqynSApLfczzpnVWw//eN2vSU
-	 zFJ040ekjrZNvslzvN0Dd5GyhTqSF4WE8jdXB196NswPloByfHX+VsfL7pY4URuFxy
-	 n3PtqsGZzxGlmVD18/Duwzt4mIBFQRZRvWy7ChPAiNpxwdT/LJ10hVFLh6c7Rv8FbK
-	 SPZd4zma7/+nUZneJ/MIBdZPoowpHrGxlqM69ChSBmhp5hLuB9pN124mhawZpAl7h3
-	 o60uM8HK7Wqdw==
-Date: Wed, 9 Dec 2026 12:34:17 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, arighi@nvidia.com, 
-	rostedt@goodmis.org, tj@kernel.org, konstantin@linuxfoundation.org, 
-	laurent.pinchart@ideasonboard.com, kernel-team@meta.com
-Subject: Re: [PATCH v2 0/2] docs: coding-assistants: Tell assistants to
- search the lists for an earlier fix
-Message-ID: <axlKqt4vRHvca-I7@gremlin>
-References: <cover.1796791543.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZVxeuf0f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796820062; x=1828356062;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=wlIdL9qVAD6YxgM8SjMw3d8egAbs8SrDtUAsVs+0iWM=;
+  b=ZVxeuf0fsfPrEOx73hweujLBbj1nH1usmW9cU7qqCRdOXuwGGvJSYSjY
+   3Krb62wR2UIZHGaIvKWEioZ5PR6g5eRyoaOIDtsMkAg2zSeDgdwWP2XTA
+   dZOl/cFUe2DKl0iny4CXrDoCErCv1SigU3KG3KU0S14XhNvmI6Z2RNiKf
+   LhO0OMyOgP9/D0CfznCAxG4mHjRbVS+V0+QrZn8uiJy9i3NpFlp1VAutu
+   N3G7GplNNJ+pDpvqtBEuYciMwb5GeHRnhdOj/QiPbk23BFV3iAsNYyXQG
+   sdvnMQ36I9iNtJsd4o9sw2TVfqzDWuBerh6N8S52vpFJ+LLTu6clEzi+x
+   g==;
+X-CSE-ConnectionGUID: DcKNKmSRTFyMX3dDLtA8og==
+X-CSE-MsgGUID: mBGqqAYoS4mDzvZDUEJBLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5712541"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5712541"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:41:01 -0800
+X-CSE-ConnectionGUID: HJ0cWzaJQAi+08XEKvVruA==
+X-CSE-MsgGUID: gxSQtPr/R6y1eW7rSDb2BQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15050715"
+Received: from aborzesz-mobl3.igk.intel.com ([10.237.140.18])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:40:59 -0800
+Message-ID: <dcac520d941e3771427efa6c7e65c1d92d3d2b84.camel@linux.intel.com>
+Subject: Re: [PATCH 0/3] net/9p: Add 9P transport over USB4STREAM
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Dominique Martinet <asmadeus@codewreck.org>, Mika Westerberg
+	 <mika.westerberg@linux.intel.com>
+Cc: ericvh@kernel.org, lucho@ionkov.net, andreas.noever@gmail.com, 
+	YehezkelShB@gmail.com, corbet@lwn.net, linux-usb@vger.kernel.org, 
+	v9fs@lists.linux.dev, linux-doc@vger.kernel.org, linux_oss@crudebyte.com
+Date: Wed, 09 Dec 2026 13:40:56 +0100
+In-Reply-To: <avMeVSDYT9p9PHz4@codewreck.org>
+References: <20260924162333.147033-1-alan.borzeszkowski@linux.intel.com>
+	 <auKzZIyFW2CTci1b@codewreck.org>
+	 <bc1ec916278d94116bd9b60e40b549612e3ff3a4.camel@linux.intel.com>
+	 <20261109165236.GW176724@black.igk.intel.com>
+	 <avMeVSDYT9p9PHz4@codewreck.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -60,16 +88,42 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796791543.git.chris@chrisdown.name>
 
-On Wed, Dec 09, 2026 at 01:26:22AM -0500, Chris Down wrote:
-> - Carry Lorenzo's Reviewed-by on both patches. Patch 2 changed quite a lot,
->   so Lorenzo, please say if you want to look again.
+Hi,
 
-No you're good, you can carry them as you address other people's feedback,
-unless it radically changes intent :)
+On Tue, 2026-11-10 at 22:38 +0900, Dominique Martinet wrote:
+> Mika Westerberg wrote on Mon, Nov 09, 2026 at 05:52:36PM +0100:
+> > > In case of one-shot backup, I think my drag&drop scenario from
+> > > cover-
+> > > letter fits it well. Assuming single thread copy, both transports
+> > > achieve similar results, but with busy-poll enabled,
+> > > trans=3Dthunderbolt
+> > > cuts about 1/3rd of copy time:
+> > > Copy from 9P client to a server, using trans=3Dfd, takes 22m29s
+> > > while
+> > > trans=3Dthunderbolt + busy-poll takes 14m50s (~1.5x faster).
+> > > Reverse direction, same improvement: reducing copy time from
+> > > 41m07s to
+> > > 26m56s. All done on default msize.
+> >=20
+> > That sounds like a good reason to include it IMHO. Also I like the
+> > simplicity - no need to run a separate descriptor feeding process
+> > :)
+>=20
+> I'm sorry but I'm just not convinced it's useful enough to warrant
+> the
+> effort to review this from my point of view given my lack of time for
+> linux work:
+> - most of the speed benefit comes from busy-poll, can't this be made
+> to
+> work for all fd consumers somehow? (it could be an ioctl before
+> passing
+> the fd to the mount call, or it could reuse e.g. the existing NAPI
+> config with network over usb4stream if that's more practical; in
+> particular I recall some drivers supporting a hybrid mode that'd
+> busy-poll for x ns/ms then fall back to waiting for the irq, that'd
+> get
+> you the best of both worlds as a sane default)
 
---
-Cheers, Lorenzo
+Point taken. I will work on another version that focuses on trans_fd
+only.
