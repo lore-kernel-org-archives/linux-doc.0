@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784752;
-	b=RxHH0i4nU8tRT/zYIPsH+2CEhBqBm1cjLPj5t8whCzwMVeQs4iZFyCtxGLJyEmZQZNOp
-	 jYsD1vQ9XyjvUYeDQPai/G76Zr2M3jN9ihGFRMTRbKf8KimWEN5P71m6mjwp/p6Z+S0A1
-	 E/S2bjCrnkPMLIMFJfkYxFzUdRRYRQ6aCnZ9OD4kq5OB+MH8FAsGIut26RVBf2OuaBNFZ
-	 I7ZGNCaExus+/Ss/p4NmQ9pbpw3fjyTxjCDefhM7XqAVYxp3w+mmvT9JQZbmlLqbX4cBW
-	 snoLN0cJrhxO0VhG95T7eN0yaxdUjHuMKxWp2Ym9CeTNF5mXFWQYHpuH5VWsuDB+V6A==
+	t=1796785112;
+	b=ww4pHcikYE50y/oXNa9ZccBq/Qz2DW2MaCn3noVyDKMU49tp1KSZEtHX97Mi5mc5brNF
+	 BuMHCfxcSpdwVIevh4pIaqEeNkwSMTnL1yY3Wvy3GtYE1pOtXcHx92jdxGDxQc6+pdwKJ
+	 ZST55/gSrpimHhIBTPWk+QO1QiJ58EMQ5ZBeTpnOr1lDTNxF62NYJgB5oX5Zh9XHhyIKS
+	 ryVU/cqtX8Ib2AnbdvLcxdaEOKLTJcrWBNGa7SiW9aUfx2+PPv7w+Chm3XSYa52Ql2n4n
+	 u512f6QyzHhDSY6ofTHoaikdIF+sF0xzPioXrsRx5PHIh1OsgKdhoEO7iwpruSUPLqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784752;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785112;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kUINwYduH7zLzeOrsnymXth5W4ctIFwpiO6skanrL+E=;
-	b=FmtvHrzAaqcyNt5W5QbX4nmOo3UJNBSuSQVpX9NAyq0hC8ls1+gfVnmVSlaf+LV8TPTN
-	 2vpWzqzf0ETX2/coZh82vq2yiQikJMDSed6KOAYgpOMT8xSVhXN60RpR+s/ope2kYCLjX
-	 Y9dN1ACPpWikc+xQZe+GDRhfo8TqxWeTx6UA83QsH8gxQdnKdIufSbEoMYHDo96N2kbjD
-	 /0lSw2kvQKNvz6SUMOHY9PbWNJrHNjpEiwlkjlZzOFxaJ3bkAS8Dj4yGVuBiMDejg2BkO
-	 G22equKRYPYrxp9vbRzcJ6y4pDsafnV6iFHNjng9HPSSX23Mlq9kJb7m+H/585mhjJQ==
+	bh=sSC8ci+rnSftdsqBcG7sbOgiB2zyePuhjwDAriBiJbs=;
+	b=VfGjd8XxjdDGKdeW8Ju/fZiT0UpT28U2bB0B571B2szHbLN0vqAlR3DTWingY/oWZ2eE
+	 izWM68NafBkfMhuOtSlyxY0yWDA9mCC24MhpJxmKO/gR+astSDzoGQPPlmGKHHPSSP6J1
+	 rbofH2Dp5poiaPXBb8FNoK3+pmuoSnEg87rkSN2hMyMszZV/SZpoDe1Dz2wtYxkdMnvvn
+	 NANh4YA4amBq8r+v9sqojHdiiB5Iv2Kocuib66D8NV35MZFVlCpOmRc/V2ou3E3JQSlMT
+	 j5BqHgxavj6s62SAa1o9Fu+t28NYXC9c3an51MtsO/D9NZylDq+GVg/c+0VXFKTzVtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="QhTwZw/+";
-	arc=none smtp.remote-ip=91.218.175.200
-Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdwOwgJg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B754B606A320
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 02:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B754B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D26A606A31D;
+	Wed,  9 Dec 2026 02:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=QhTwZw/+
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1v8+WzKiPWVHJlAoBnL+hqyhULYyDZVpvv7zXOAVWX8=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796784749; v=1; x=1797389549;
- b=QhTwZw/+t82P5hw8OUCGiYHOnCRCkvZOa2rYw0kTc7F5jaPTaba4Es2IIAt5n8wGrQ54G4+G
- Z9JxINH55jNPLtuRGa7YOVQFepwBbpPtGGwRcPX2fzzugEGLfBop5reUACNVNu4aexDv2gwKwOP
- pAG9INzvQLP5KPAH3rUgrJDnYjb1mVF+J74Klt5fuu4dO1tnZqnA4eFYX4ixvpydZMwpzYCxBdw
- MWXzLGiNmVtu+aUrfCZM24FWwxAGx9mCAQvDdZkJr72xwxyALCK8GZggBq0G3dZl0RlydSOf7vd
- df8oi8aDwhP5xP9wE4os06bNUt+rfgXcpwcSaldXbn6iw==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9f9332e0d2329022;
-	Wed, 09 Dec 2026 02:52:29 +0000
-X-Mizu-Trace-ID: 9f9332e0d2329022
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:52:23 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: alphanozcan@gmail.com
-Cc: linux-doc@vger.kernel.org
-Subject: Re: Proposal: Turkish translation of kernel documentation
-Message-ID: <axjCZ2BdEo1AnEBz@wyuan.org>
-References: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdwOwgJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96A71F0092B;
+	Wed,  9 Dec 2026 02:58:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796785112;
+	bh=sSC8ci+rnSftdsqBcG7sbOgiB2zyePuhjwDAriBiJbs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JdwOwgJgF1e1YKwGl37yoim/IHw/OAQ3cnEBEdfYtctLFIiDV5S4V6CL/yGynoxyL
+	 w5t3Tj4AMJgMX6MwvPhEPnlWUe2PVlOvAto1SLW72Otafqy6sdml4k8b5dL3TVRVvk
+	 yqJFoTd6y/pVddc6BwvMsqe2Ke4ANZV6m1l8yHr/ueRBOwWw4wjiCuzNEXcGEC2hXx
+	 5mts2ItmPWSqC5qkrsxb1KX4U324Gv2OCNV7m6bTm2bH9eL/6UHN5bYStG/cAHNyR0
+	 N9Zbrl9vzdWS+60jwagHzjy+LgeQvit3KWqaSIcnqEjBkx98agHHk0Wumt2G0/ZfJB
+	 +lXHJ3aeNgYrA==
+Date: Tue, 8 Dec 2026 18:58:29 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
+Message-ID: <20261209025829.GB2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,35 +76,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
+In-Reply-To: <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
 
-On Tue, Dec 08, 2026 at 12:22:26PM -0800, alphanozcan@gmail.com wrote:
-> Hello,
+On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
+> From: Roberto Sassu <roberto.sassu@huawei.com>
 > 
-> I would like to explore starting a Turkish (tr_TR) translation of the
-> Linux kernel documentation.
-> 
-> The current translation index does not list Turkish. My proposed
-> starting point is a small series covering the translation index and a
-> few introductory documents, rather than translating an entire
-> subsystem at once.
-> 
-> I would keep the English source authoritative, preserve
-> reStructuredText markup and technical identifiers, and review the
-> Turkish text against the original. I intend to use AI-assisted
-> drafting where helpful, with human review before submitting any patch.
-> 
-> Before starting, is there an existing Turkish translation effort I
-> should coordinate with? Would a small initial series be welcome, and
-> are there any preferred documents or maintenance expectations I should
-> consider?
+> Add a parser of a generic Type-Length-Value (TLV) format:
 
-Hi,
+Will this be another case like lib/digsig.c where something pretends to
+be generic library code when it's actually specific to IMA / EVM?
 
-Seems that you didn't cc maintainers and reviewers of linux-doc, so..
+The format also doesn't seem like a good choice for a security critical
+digest list.  A simple flat format would likely be much better.
 
-Maybe you could refer to the similar thread below for more info.
-
-https://lore.kernel.org/linux-doc/P8MJBJV--F-9@tutamail.com/T/#t
-
-Thanks.
+- Eric
