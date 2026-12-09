@@ -1,116 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796836236;
-	b=AAnE0MFmqHcnzGNCyEtPo1uxOv5042QHIq2UoTrinzAmRkOX8WAdbImp2T/RDZke8RVX
-	 tO6Tl1LabHjRWI6yLJwLM4tCmyVRBJ4P0/kdg4cMxVsBewV4vtR3++18f2Mm2vVrlmElH
-	 G4VDuGmGd4xHWbRxpUed1tZuz0L3p7KQMuyPBRw85FQDSqBMiasF1QdvXsLhsi92VMb6T
-	 DqYvcA432qSGgOL1aVZ0qpyHQ/SsV2qcM4OqjDVzDKZj5p6MR5+I80y0Q+PFyHa78k3z5
-	 SvoOGdGjpjU5IBqkvdJaorGvfLviMbP4r0Znri9/ffgFjxun76faiQUVmD6RPHdFIlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CdWp6/dVSXF2FXROoGw3AlG8diD/wkMYEjoMsqxiruo=;
-	b=UCTObEW38P5SuBBdvcEtrH/syzZc0GmDn9a/CYzmw6lY4PAt8PzGwBI3IW3kYwfQW8xu
-	 u7RaoX2DXLPgs9TXgZDi96S+bLgEm5HdbPFnSiVYKhKhDyJXJRcZu5HWlSD8a06S/N4QA
-	 X+VPUn6KOL6lcdru+SBVYtr9Z3SRpI6QP3QjWwPnEyP0jd42gKz1atOsqmC2RISTFFNan
-	 J7eQd64mFdTd3SY+7fACPohiYbciti/jsFpk8CnskxSmvp9QWDb+4EnIv1h5bcAXDaUXz
-	 v5K7AaCDtlRZ1LQEqWA+emcpeyIaQ/Wro+EkApFy3kD4htNRblDvrId0fBjDDn2gLew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=P8TZfPAH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.23
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011023.outbound.protection.outlook.com [40.107.130.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796836356;
+	b=ifC3A04keey+C4lydn5MMOv2N/kQQHyuufQLYkxKhwnJzqxQ9CMYnwLc6Cdo1l1x5AjI
+	 9gSDqbyrwY6T+NLAiLrLT2+8PSsVhUr3u0V2mPLchzwRb+LpDl2P8c9JWGcewux1Q7Har
+	 1qPDdKcJz7h4QoEOLh4ImRgWa3PnAX52t6Ou38sSLZGa6gs4LYWlZT9T6fGNcw1CA6DXm
+	 Rp82Gcfr0tHNiKJfDS7OfK4h8LkMZK2ngvXkcTI3Ec7GMkRmIJgzInInBSgRrrx4PRAKX
+	 j4uYB/j1N1WN9iMaoLxrqOsHXiUs1epbwsi67kHNa/jbpbW5Ea9egGZ6NgfQ7+h85JQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836356;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=1Ns0g2C3X6bIEsYXtd7906NJA79S6iS5vVBF9Ak8G88=;
+	b=glEky/lhg2zHqQBc82Btmx9c+ugEuKedH1/IzvsQw/ZDNWZDSbnzsmImnM2CiUT4zL+H
+	 hATTVzPFAbUYPF6Y0NT3whSpNTHC9Y8M3rHSQ/I24bSiYjrYO82fdE6q2Q8r4gKYXeb3O
+	 G/mxnHM3TSVuwZQI80etatNskbNTY+q+HKYNtFtLPzNn/mxfKp0sT84Whwco8b/qByGOa
+	 uPdwzzHIRFtLOn58P19SjE6wpBityklCnMOav6DA6ervUFEwXzx8pg5ndSS7CF/NljUM/
+	 csrs6VyMSlI3/emgUQBNg3p0qP8oXAMRt1bNneOxu3kIBaFNwkaQySxfsFIi7c37FWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=heN7g9sd;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BA6606A31D;
-	Wed,  9 Dec 2026 17:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52BA6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A9F606A68A
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 17:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A9F606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=P8TZfPAH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PWqCtrVV/E9fsdhqY2KEznOFGMQ+oy5LFNCIhwS+o6HhBba9pkyoBjIoeTo8cSTss4jm4pShGu8XeKKu7b2+PiPi/NjCNEJHzej8C7iXNG3pcB1tIR/fa0dx8VCgkXHDGrJn+f3XhEjEIEJofaKHWIvpdUty7KDbUTfP8CHsus9ADrS+9l4zCl0Bf/1YeosxKFLaVSUOOgl9XdknszsEz+6Z62LdM5Vmxak6gOBRAgW3iI5os5N/rO0f7bJQnWjopGmo8qshECLlesQdIurCdQITG9RtSzkgu/QVhOXzrWcLYD9LxiRum89RjhKQFZqJjkXTt8HgHYJ/5vxUCXPnVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CdWp6/dVSXF2FXROoGw3AlG8diD/wkMYEjoMsqxiruo=;
- b=M8gkJP25B3e9cs2EUhDE5M+W+1VeJczOvhZnpYxhkrNcpeod2TyI9FDUBHBLLbbkl+bdGj5rDKh0NrxeaktZoLbijtVtBtlsl0MlP2xanYjo/lgxATa2cLphgktMxPQC48vgRcZUXkigh5cXFK4KEQ112O2UFls6yCuqBT2cUfEt1VNJtXr32spLDEVPcFZn3vj5y8vEnZB9yGS2B7FM11oKD874bGaQhuIv0YMMQfdDoIwPqob3exJWefSUeUFP+lFiOgiJrmKLQQCaqbm1jDsOePNCrYx+y73HI71HJYSktnRoWdcFeOEX/AfRaUtJ+B4JAMxAZ0TfTSsbicxKow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CdWp6/dVSXF2FXROoGw3AlG8diD/wkMYEjoMsqxiruo=;
- b=P8TZfPAH4qfbbdHhxZrz1oCo/WmlauWrMwya/MhIMFwonfBi2eQ4sSu3hJDlCbo4evOZymAn5oWQczzhLOtFUxDXRIvoUF/wN/az+K4EX3O+RLdSGgQ6Q9LEPQlJxVzZY6YI8bSUjNxaNRmHzxeMsuRqE+/ptYS8+U39+n2W8/KdbwbrYnP0joqKCsJ6g1pk6TyCQYA/kRwyFwp9g/uT5ua47aj9mDTkTRUXjRx2Azi5LJ5YAtNSt22PEHAxIYR/fVBRoVcDpPZP+KIlGwYRVdZ4pi2Epid+tbFlJIYGxJaf3l/NfFf4Im6h2wpKVMQxIMQ9sZRHvPZ/AjPqIpqDxA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DB9PR04MB8431.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 17:10:23 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 17:10:23 +0000
-Date: Wed, 9 Dec 2026 12:10:11 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Sam Agazaryan <samagazaryan@google.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-i3c@lists.infradead.org,
-	Vitor Soares <vitor.soares@toradex.com>,
-	Frank Li <Frank.Li@nxp.com>,
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=heN7g9sd
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48dee593f18so1013374f8f.3
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 09:12:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796836354; x=1797441154; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Ns0g2C3X6bIEsYXtd7906NJA79S6iS5vVBF9Ak8G88=;
+        b=heN7g9sd1drKHBCc0tkTIoaQ07pOUAQ91Q3NWrPobzogiAo6ulP3yaiKPplslQntY8
+         l9JUyTjYO/kcQvIQoppD3cBfKty8IYF9q+2Vd9YSYCT6J0p/DO3tIvFZ9oi6OuG828Cc
+         50YsZnWSuGM6wmovbNm+C2Qil2D1wFM1ExAIpOh18Bk4Cv/vCQGVdCmIAC4pUsePQbu/
+         SqXf9as8E2biOr+/z4PPvXr/PBm6XTEP8TmebEJ6QQD2hpjYppcKSKpRYYObzZbscwSY
+         4OYTEWV8yoBfi8a7KH5JcbFE5D4niRVedumfdtDJumPBAWiXFKAHpdcWbU7ntziX0z3S
+         B8YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796836354; x=1797441154;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1Ns0g2C3X6bIEsYXtd7906NJA79S6iS5vVBF9Ak8G88=;
+        b=uHW3i/lSeLnrYL+o9zMDBCGK3dsyf9Bf7tAbYzN670uxXJ+bR953zgnhGuFNWpc9It
+         AtuaCKnjFmE9znKxgRqaceOETGPYe/rfj594YTDgUQFPhGpPCX/bDjHHQyUf+3wUAUOt
+         zXxu8GhjF07OM/PWGxzh1J2aMoja+UWhkRATysa196d644J7BlJxlK5f981vDrXGsaLd
+         5/ma3ffpnJgsRr24vXW0LCafkWbMsm+1+/c04FtA+cYZStrdkcJbMVVPc9k3UP2xnZDB
+         CUm6HaaqMyv8gRwkriQXwQ2YOgBabITpJH5B2zQVY+IYEG4DIVSxjeIE0Vn9+EBZsoxU
+         VhNg==
+X-Forwarded-Encrypted: i=1; AL+hErHx11fdssq6ApvUotXlN0Hlw8G0kCIKJfXkBccqbOAAgkKsDsX6lBqpM7dR5jNkZyyY9Ltwvbhzfjc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+C77XuPDsCjBJyILp6IXbG+oB0vmssjEgjw1UpnuCSVolRENC
+	JAVoKFcuaV84khtrlsOTSGhaonIYZFVGvM0GNJf7NetqQGXh0u/OXe6ZUxaN3bPqjA==
+X-Gm-Gg: AZFdTZfXdZKXqxgi6kg+vKoplWmW9X6J8KUPJdEcXm2IGJbhMGoQQVp0ujspquoklL3
+	12YDf79xh5w8lwajVRXKmeZ4fWM4+AQFW+/XVvs3bF5mJ4HSwFy6JLxyl7kBA4HFnkVXcBJ1FDZ
+	8LQ+JOFKKt4hsyS5tXlzxbrzRWmHxKfwfKpm59l06y/3XZMpnUTaTHK/FrvF7v3l0bZLpFmnPYY
+	Fcre7yQu1xmmRxpv1FNVeeD/JFT1SQeEWXXjE8NdDsxhoFQtPjk09IZH3QoAAte9FpgmqTYDus5
+	DdmZNFkJX84j0BbAtSZ1RAQaTyIQ2D3caphaWa8XrJgZn0hZwFTWotPMYDzxlNd77P8sJZ94GjI
+	FZ2E9fSg/owu1xCLUV0MTemxGUJDmdyEJbCNNA4hHB7O8henIU0ELKCH3GRvBFztkiIIyYHT3eN
+	tCmAebXrtOwsLm91BlmJD3rNiaaRah9oMbyLKIMHG4XfxFQX67zqC4FixqYSuwd1I34fDJmEcsj
+	FzyCMFoUyA8aNe9nnXLkth2fNTpinJfs9GTitDDtQTQ8LSvp8EXLSMqkXD1WjO81fKyf322lcG0
+	pAnk0IG0Xp0frSPXrpzJ/mvx4C+obZ8xh6USl6CmdUgYzZZLNDZRixJSnslWkbEs0msY5IpAzhN
+	LfvL7
+X-Received: by 2002:a05:600c:4eca:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bc0ed4beffmr69237065e9.34.1796836352936;
+        Wed, 09 Dec 2026 09:12:32 -0800 (PST)
+Received: from google.com ([2a00:79e0:288a:8:4f00:2eff:e10c:6fe7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f265dbdsm27433255e9.2.2026.12.09.09.12.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:12:32 -0800 (PST)
+Date: Wed, 9 Dec 2026 18:12:24 +0100
+From: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>
+To: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+Cc: Bryam Vargas <hexlabsecurity@proton.me>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Jorge Marques <jorge.marques@analog.com>,
-	=?utf-8?Q?Przemys=C5=82aw?= Gaj <pgaj@cadence.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jann Horn <jannh@google.com>, Jens Axboe <axboe@kernel.dk>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v6 2/4] i3c: add i3cdev module to expose i3c dev in /dev
-Message-ID: <axmLc_vtDOeFzthQ@lizhi-Precision-Tower-5810>
-References: <20261208002704.2542659-1-samagazaryan@google.com>
- <20261208002704.2542659-3-samagazaryan@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208002704.2542659-3-samagazaryan@google.com>
-X-ClientProxiedBy: PH7PR03CA0014.namprd03.prod.outlook.com
- (2603:10b6:510:339::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] landlock: Document the access-control threat model
+Message-ID: <axmL-Ko3KhNorOZ2@google.com>
+References: <20261207202349.2805999-1-mic@digikod.net>
+ <20261207202349.2805999-3-mic@digikod.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,219 +113,340 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB8431:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a23e3f74-33cd-4a60-a456-3d89f6aacf42
-request-id: aa84c1ff-0743-40d9-2203-08df56174fae
-X-MS-Office365-Filtering-Correlation-Id: aa84c1ff-0743-40d9-2203-08df56174fae
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|22082099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261022105027099003|261028144727099003|261022075727099003|261026121527099003|261022115727099003|10067099003|18002099003|4143699003|11063799006|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	YoZluBJ4aPGc8ZbqGu8Boe92JTzUd4vJMi5kSsP4vjixCAMOa/tcul1dVrgCHYdvQiJ0eYn+VX0Rco8SUJQOZRB+lrh9fS1i+Sc+0JV9Yul7qx/QBoKQqC3yI74rBO9QVjp+llR8DWMUZbI8ooaN0h5gBzXtHUmqj2ukaeDuZsczQ5V34/VHIvLw8ZJcNnMJiQA7NgoznZhSI+EqKCiKTpzUx8Uje5FaUW1ZuLxqIx6mS6UJRijKg+QnbNDisPpf99d40/glt44YOS8+XeHoUSWz2pUAAl1Yat+v6IVc93dafaCggCZBKem668mgeWjKxSjlohy5tdeDm4wJCTpMx+4rqmkn6WG9ID/BVJaTZf+GRYwxEIoTKHWUvPZrXMUwT1Gvjuf58v/2nPY05f4/MqLgKfg3UmG6MthVRqRcsQri4Q7aaE6OsOg0Ujq29k/7+nAvyUSROJ+Up3azbheVlpCog+OKRCYlD0PUg6fivJO02uaWT7/VQx5EixYwu6yKylvKZlzwpyYrPyaCB4FqUvqeoHguPuL8MvH0e6GuJzPv5mpB3Nf6WUNtOzIELcSPsvLU/qaWLZBLEfVroFhaM/GICh+3ye5Uqs3ayqBfj2mg5JxGeIISr3/+PDGTcAAIuVYuorSFYeDgWQ3KmigAYpmtNyxcmoO6NkGwZN2O/Lg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(22082099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026121527099003)(261022115727099003)(10067099003)(18002099003)(4143699003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?X5/yN9sNyjQXn9O3LKVaZ7KQ2biDJhXkHo3dkG1xMdhEYzNNrIgx3PBF5SyO?=
- =?us-ascii?Q?wddEXiJo5Xy4R7dfzz08tQHTwjZwW+NOE2OA0eA+Z2s8vhVnn8kIBMq56mM5?=
- =?us-ascii?Q?jP2IbD07y0vU7r87/mCDRcyeuDeuYc0Mgu45YhsbFJNrHL5xyvHH0vh/tSDR?=
- =?us-ascii?Q?wV6t/Lf9j96lHdx2C4wUiaziPl87bwu9xHOKBUc3noRb2gF7nVFMzNtkNyaQ?=
- =?us-ascii?Q?bR8HP06sux8mfD20HfCpMD241fk41C9p2lX6vqG9jDrp3HYWhGuoplsVhdHK?=
- =?us-ascii?Q?hVoSeBSPbJKR04uEhlZqwFBYNne5NmYTB6R7nFJI7OcP8oEWC+R69OVtwDbi?=
- =?us-ascii?Q?1IZkZ+bFy0vCiSh5aDsUTcdJUgujTgCDnopvdKwOsUTelrzJkWFLs1b1kQ6n?=
- =?us-ascii?Q?8aSysquzen9nw5583XPUJrxSrXo7xj8TtPQ4dy9ioIr8VufVf0ffghxDh2xb?=
- =?us-ascii?Q?LgePhIJQuO3AJnqwEsQtBGAzAi/cAcxW9PpKxe5bWHMk5kXlglkRQD7CATeU?=
- =?us-ascii?Q?xps7ZVeboKsUsvB2veyc02Ft7dHJtSDFQ69WBH1tGFy2IChHbK2aUhmntDiS?=
- =?us-ascii?Q?5PAxH96Jg3OtgVTz+Y8X8uAz9/pfTNmFrNSP6E7d8psDO3ryzrrBlIiOkT4y?=
- =?us-ascii?Q?nGr8BxL8aLDVG3goA01+fSTNO1HY56qjJJjNaVd9XO3b/jmQ123z1dUaWmZg?=
- =?us-ascii?Q?Xvuo63qcsUvnbyTBOm99/Jt6CynRYfVSbGDL0Bb0YeVAADzNdjIQLUuUkYUU?=
- =?us-ascii?Q?AzQLLfin5rfg/z18niOxT2vFzD/aatxSxxNeeAT+7Ew1MIEY8HgTWLkjd1IL?=
- =?us-ascii?Q?r+uGKPIIzswbrk1d6cxyC5oLcbKFR31KUuUmCOSoE1dYfvPcbE1pH+ZDzr4+?=
- =?us-ascii?Q?wtunmpr2BEQEqnWTkRDu4REk/iNarJur/QWEPCSdUOzppjCxmmVYG5K6Drco?=
- =?us-ascii?Q?ttL2RHG+ACSnObgOpHn0zNyheqJK49IkjVOEV2dKz1u2+JXNkddYSrGYorqB?=
- =?us-ascii?Q?FPawJ58hYCDOOkhMHsHEYfpiItFZ9DBgeXlu2WHPVW56ewDo1IvEhKucujhW?=
- =?us-ascii?Q?g6ACG7bH4hkSVcMWfC8aM4xv3n+MvYYJYhtjsd4epyGbS71dtjuAGE5K+N5V?=
- =?us-ascii?Q?TBDzAQ4wZd4gjxi2OR24BWkbcHigiWQcKFK/JI3hn7bUqeBKDttMkqLMMYRn?=
- =?us-ascii?Q?Pqq4klUGiE5H0+FvNaUnJ1SkY9rAOaMm5gox7XRHUaOJvtqIN1Y1Znk4IF/1?=
- =?us-ascii?Q?VcvWuk4sDoYr0mpDARCsZsqQc4a9+EDmONKUt6OEKYITILwhGMqAuHMJs95G?=
- =?us-ascii?Q?2uGcpvk4MG+kDkeglWzOAh0Xxqms1Vy6fJ8fYMtRovPEnIq0pQeO2kbpmd9j?=
- =?us-ascii?Q?Jbwk6nzhX01xRHDdu3Qy9TiwFMXu0+wx4vs0LgwRI86q4NC4U3yrhsaAyCk8?=
- =?us-ascii?Q?IDArynaIRcagPtmkBrNvXlflcW+zt03QOPZH06KgMMur0Wne8KE5RJ+5830n?=
- =?us-ascii?Q?fB3Fjh/DOGEGlbALBfIrHgYnbZoqR1xsSWYbwmURrqlAQV937+6AqQ9aD9hr?=
- =?us-ascii?Q?jSU5YkiDyht8yBoZbtAutOhUht0aI6KOHpsJjkGj0dbHf9a1VsSyB+iB0kKW?=
- =?us-ascii?Q?lT4F+PY559KF2GFk7pAxsN8E7ZNL3rogQKjJrlQ1wpnDYAwOD9Us00nm/Mom?=
- =?us-ascii?Q?6DrZL1cypdclUFbi6ak3+Gqxe8rM+Jg+NK3f8eh5dH7cM1U5ywV3Vfudi1vv?=
- =?us-ascii?Q?oXbeKNYulxjncjG++nx0El6OqyNxVVmouAbQvXTQci8mEXax3PD+?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aa84c1ff-0743-40d9-2203-08df56174fae
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:10:23.2185
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /7fJyIC3v106M7rnuFmwM+WESLqo86I5gxumNfUed6zsrAvtaIXv2eEojlhlEUsl6Eh2HMCR9ynlm+h9ISKvV3eyi7SWgGjhbWzEEFa5zdGB2YytExHyPTPHMFl8I2QL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8431
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207202349.2805999-3-mic@digikod.net>
 
-On Tue, Dec 08, 2026 at 12:27:02AM +0000, Sam Agazaryan wrote:
-> From: Vitor Soares <vitor.soares@toradex.com>
->
-> Add a character device interface that gives userspace access to
-> selected I3C targets. It is meant for targets whose protocol is best
-> handled in userspace, such as OCP Secure Firmware Recovery: the
-> recovery agent on the management controller decides when to recover a
-> device and which images to load, and it follows new revisions of the
-> spec without kernel changes.
->
-> I3C targets identify themselves, unlike I2C devices. During dynamic
-> address assignment (DAA), each target reports a 48-bit Provisioned ID
-> (PID), a Bus Characteristics Register (BCR) and a Device
-> Characteristics Register (DCR), and the I3C core matches drivers on the
-> DCR or the PID. i3cdev is an ordinary I3C device driver in that model:
-> it binds only to targets that match its ID table, which starts with the
-> DCR assigned to OCP recovery targets (0xBD), and creates one character
-> device per bound target. MODULE_DEVICE_TABLE lets the module load when
-> such a target appears. Where i2c-dev exposes a whole adapter and lets
-> userspace address any device on it, i3cdev never exposes the
-> controller, CCCs or DAA, and cannot reach targets bound to other
-> drivers.
->
-> Each bound target gets a /dev/bus/i3c/<bus>-<pid> node in the i3cdev
-> class, so udev rules can grant access per target. The node supports:
->
-> - read() and write(), each a single private SDR transfer.
-> - I3C_IOC_XFER(N), which issues N SDR or HDR transfers as one sequence,
->   with a repeated START between SDR transfers. OCP recovery needs this
->   to read a register: a write of the command code, then a read. Reads
->   report the number of bytes received in actual_len.
-> - I3C_IOC_GET_CAPS, which fills in a size-prefixed, extensible
->   structure with the supported features, the transfer modes usable
->   with the target, the limits of one I3C_IOC_XFER call and the
->   longest SDR write and read the target and its controller allow.
->
-> One I3C_IOC_XFER call can carry at most 64 transfers and 64 KiB of
-> data, which bounds the memory a call can allocate. SDR writes longer
-> than i3c_device_get_max_write_xfer_bytes() allows fail with -EMSGSIZE,
-> since the target is not required to accept writes longer than its MWL
-> and the controller cannot move more than its buffers hold. SDR reads
-> in I3C_IOC_XFER are checked the same way against
-> i3c_device_get_max_read_xfer_bytes(), while read() asks for at most
-> that many bytes, since it may return fewer than requested anyway.
-> write() also fails with -EMSGSIZE above 65535 bytes instead of
-> sending a truncated message. enum i3c_xfer_mode moves to the UAPI
-> header so the kernel and userspace share one definition.
->
-> When the target goes away, its node is removed and calls on file
-> descriptors that are still open fail with -ENODEV.
->
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-> Co-developed-by: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
-> Signed-off-by: Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>
-> Co-developed-by: Sam Agazaryan <samagazaryan@google.com>
-> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+Hello Mickaël!
+
+Awesome, thank you for the update to the threat model!  This is
+looking much better!  Still some comments, but mostly wording nits to
+make it as precise and unambiguous as possible.  I'm overall quite
+happy with this.
+
+On Mon, Dec 07, 2026 at 09:23:48PM +0100, Mickaël Salaün wrote:
+> Landlock restricts a task's ambient rights, as described in the original
+> submission [1].  An enforcement report needs to distinguish a missing
+> check from use of authority already granted or an operation that the
+> policy never restricted.  The general kernel threat model does not
+> describe that boundary for a Landlock domain.
+> 
+> TCP and MPTCP illustrate why this distinction matters.  The TCP rights
+> apply to TCP sockets, not MPTCP sockets, even when an MPTCP socket
+> communicates with a plain TCP peer.  Extending the TCP rights to MPTCP
+> could turn operations allowed under existing policies into denials.
+> Separate rights let Landlock extend coverage incrementally without
+> changing what those policies restrict.
+> 
+> Document how to identify the applicable restriction and subject.  A
+> missing check on one operation differs in impact from losing an
+> inherited domain, and other mechanisms may still deny the operation.
+> Link to the userspace guide for file descriptor rights and credential
+> selection.  Retitle the document to reflect its focus on Landlock's
+> security design.
+> 
+> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> Cc: Günther Noack <gnoack@google.com>
+> Cc: Jonathan Corbet <corbet@lwn.net>
+> Cc: Leon Romanovsky <leon@kernel.org>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Willy Tarreau <w@1wt.eu>
+> Link: https://lore.kernel.org/r/20210422154123.13086-1-mic@digikod.net [1]
+> Closes: https://github.com/landlock-lsm/linux/issues/64
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
 > ---
->  .../driver-api/i3c/device-driver-api.rst      |   3 +
->  .../userspace-api/ioctl/ioctl-number.rst      |   1 +
->  MAINTAINERS                                   |   1 +
->  drivers/i3c/Kconfig                           |  16 +
->  drivers/i3c/Makefile                          |   1 +
->  drivers/i3c/i3cdev.c                          | 550 ++++++++++++++++++
->  include/linux/i3c/device.h                    |  17 +-
->  include/uapi/linux/i3c/i3cdev.h               | 112 ++++
->  8 files changed, 685 insertions(+), 16 deletions(-)
->  create mode 100644 drivers/i3c/i3cdev.c
->  create mode 100644 include/uapi/linux/i3c/i3cdev.h
->
-> diff --git a/Documentation/driver-api/i3c/device-driver-api.rst b/Documentation/driver-api/i3c/device-driver-api.rst
-> index 85bc3381cd3e..4f0ab70e9a91 100644
-> --- a/Documentation/driver-api/i3c/device-driver-api.rst
-> +++ b/Documentation/driver-api/i3c/device-driver-api.rst
-> @@ -6,4 +6,7 @@ I3C device driver API
->
->  .. kernel-doc:: include/linux/i3c/device.h
->
-> +.. kernel-doc:: include/uapi/linux/i3c/i3cdev.h
-> +   :identifiers: i3c_xfer_mode
+> 
+> Changes since v1:
+> https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+> - Classify the documented operation rather than its effect alone, and
+>   cover loss of restrictions without an explicit domain transition
+>   (pointed out by Noack).  Distinguish intentional TSYNC policy
+>   replacement from such loss.
+> - Classify a missed check as under-enforcement even if another mechanism
+>   denies the operation.
+> - Describe per-category permissions alongside access rights and scopes.
+> - Make the TCP example hinge on the socket protocol, and explain why
+>   separate MPTCP rights would preserve existing TCP policies.
+> - Distinguish an open file from a new open relative to a directory FD
+>   (suggested by Noack).  Refer to the userspace guide for file
+>   descriptor rights and io_uring delegation.
+> - Clarify that userspace chooses best-effort fallback; the kernel
+>   rejects unknown handled rights.
+> - Keep impact brief and drop the sandbox-construction guidance and
+>   duplicated limitations and logging details.
+> ---
+>  Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
+>  Documentation/userspace-api/landlock.rst |  4 +
+>  2 files changed, 94 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/security/landlock.rst b/Documentation/security/landlock.rst
+> index 98c2e7139e8d..934bff3a6c21 100644
+> --- a/Documentation/security/landlock.rst
+> +++ b/Documentation/security/landlock.rst
+> @@ -3,12 +3,12 @@
+>  .. Copyright © 2019-2020 ANSSI
+>  .. Copyright © 2026 Cloudflare, Inc.
+>  
+> -==================================
+> -Landlock LSM: kernel documentation
+> -==================================
+> +=========================
+> +Landlock: Security design
+> +=========================
+>  
+>  :Author: Mickaël Salaün
+> -:Date: November 2026
+> +:Date: December 2026
+>  
+>  Landlock's goal is to create scoped access-control (i.e. sandboxing).  To
+>  harden a whole system, this feature should be available to any process,
+> @@ -29,6 +29,92 @@ constraints can be added.
+>  User space documentation can be found here:
+>  Documentation/userspace-api/landlock.rst.
+>  
+> +Threat model
+> +============
 > +
->  .. kernel-doc:: drivers/i3c/device.c
-...
+> +This section concerns policy enforcement.  Vulnerabilities in Landlock's
+> +implementation, like those in other kernel code, are also subject to
+> +Documentation/process/threat-model.rst.
 > +
-> +static int i3cdev_ioc_xfer(struct i3cdev_data *i3cdev, unsigned int cmd,
-> +			   struct i3c_ioc_xfer __user *u_xfers)
-> +{
-> +	unsigned int nxfers, i;
-> +	u8 **bufs;
-> +	int ret;
+> +What Landlock protects
+> +----------------------
 > +
-> +	if (_IOC_SIZE(cmd) % sizeof(*u_xfers))
-> +		return -EINVAL;
-> +
-> +	nxfers = _IOC_SIZE(cmd) / sizeof(*u_xfers);
-> +	if (!nxfers || nxfers > I3CDEV_MAX_XFERS)
-> +		return -EINVAL;
-> +
-> +	struct i3c_ioc_xfer *xfers __free(kfree) =
-> +		memdup_user(u_xfers, nxfers * sizeof(*u_xfers));
-> +	if (IS_ERR(xfers))
-> +		return PTR_ERR(xfers);
-> +
-> +	ret = i3cdev_check_xfers(xfers, nxfers);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Allocate the kernel transfers and their buffer pointers together */
-> +	struct i3c_xfer *k_xfers __free(kfree) =
-> +		kcalloc(nxfers, sizeof(*k_xfers) + sizeof(*bufs), GFP_KERNEL);
+> +A Landlock domain is the policy enforced on a thread.  It is attached to the
+> +thread's credentials, inherited by its children and preserved across
+> +:manpage:`execve(2)`.  Its restrictions come from the rulesets enforced in
+> +successive layers:
 
-Can use new struct, which embeded i3c_xfer, if need a addition pointer.
-And why need additional pointer, can you direct use k_xfers.data?
+Maybe add another bullet point here:
 
-> +	if (!k_xfers)
-> +		return -ENOMEM;
-> +
-> +	bufs = (u8 **)(k_xfers + nxfers);
-> +
-> +	ret = i3cdev_prep_xfers(xfers, k_xfers, bufs, nxfers);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = i3cdev_do_xfers(i3cdev, k_xfers, nxfers, xfers[0].mode);
-> +	if (!ret) {
-> +		for (i = 0; i < nxfers; i++) {
-> +			if (!i3cdev_xfer_is_read(&xfers[i]))
-> +				continue;
-> +
-> +			if (copy_to_user(u64_to_user_ptr(xfers[i].data),
-> +					 bufs[i], k_xfers[i].actual_len) ||
-> +			    put_user(k_xfers[i].actual_len,
-> +				     &u_xfers[i].actual_len)) {
-> +				ret = -EFAULT;
-> +				break;
-> +			}
-> +		}
-> +	}
-> +
-> +	i3cdev_free_bufs(bufs, nxfers);
-> +	return ret;
-> +}
-> +
+  * An attempted operation is allowed in a Landlock domain, if it is
+    allowed by each of its layers individually.  The enforcement of an
+    additional layer can never lift an existing Landlock-enforced
+    restriction.
 
-...
+(...to drive the point home that the checks done by the layers are
+independent of each other.  We've already had bugs where we've
+accidentally broken that invariant, like the recent "refer" bug.
 
-> -enum i3c_xfer_mode {
-> -	/* The below 3 value (I3C_HDR*) must match GETCAP1 Byte bit position */
-> -	I3C_HDR_DDR = 0,
-> -	I3C_HDR_TSP = 1,
-> -	I3C_HDR_TSL = 2,
-> -	/* Use for default SDR transfer mode */
-> -	I3C_SDR = 31,
-> -};
-> -
-
-Use prepare patch to do such movement
+I also rephrased this in terms of "when is a single attempted
+operation allowed"; the union/intersection wording sounds precise but
+feels a bit unclear without first defining what the sets are.)
 
 
-Frank
+> +* A layer declares the access rights or permissions it handles.  Its matching
+> +  rules grant exceptions to the restrictions, for example to open files beneath
+> +  a directory or to exercise a particular Linux capability.  For a given
+> +  access, the grants from matching rules in one layer form a union.
+
+* "Handling" is Landlock lingo, and not clear without explaining it, IMHO.
+* Rules match an attempted operation, not a layer; I'd drop the "matching".
+* "The grants form a union" is a bit unclear without explaining what
+  the set is; I assume the idea is that an attempted operation is
+  allowed if one or more rules match?
+* (Nit: I would set terminology in italic, since "handled" and
+  "permissions" can otherwise be understood in a more general sense.)
+
+Suggestion:
+
+  * A layer specifies the operations that it restricts by declaring
+    them as *handled access rights* or *permissions*.
+
+  * A layer's rules grant exceptions to these restrictions, for
+    example to open files beneath a directory or to exercise a
+    particular Linux capability.  An attempted operation is allowed
+    under a Landlock layer if and only if either the operation is
+    unrestricted, or one or more of the rules matched it.
+
+
+> +* A layer can scope an outgoing interaction.  For example, it can restrict
+> +  signals sent to other processes to recipients in the domain it creates or in
+> +  descendant domains.
+
+Optional suggestion:
+
+    "A layer can scope an outgoing interaction to stay within the
+    bounds of the newly created Landlock domain and its child
+    domains.  For example, ..."
+
+> +* Some restrictions are implicit.  For example, a sandboxed tracer thread can
+> +  only establish a tracing relationship with a target thread in the same or
+> +  a descendant domain, regardless of the rights its rulesets handle.
+> +
+> +The domain allows the intersection of the accesses allowed by its layers.  A
+> +thread cannot regain access by enforcing another ruleset on itself.
+
+(As mentioned above, I'd move that to the top of the bullet points
+above, so that it's clear why we are talking about layers
+individually.)
+
+> +Threads of
+> +one process share an address space and are not security boundaries.  A
+> +successful sys_landlock_restrict_self() call with
+> +``LANDLOCK_RESTRICT_SELF_TSYNC`` replaces the sibling threads' policies with
+> +the caller's resulting Landlock policy rather than adding a layer to theirs.
+
+Nit: Maybe use the manpage-link syntax for landlock_restrict_self(2).
+(Otherwise, sounds good - this is to the point.)
+
+> +
+> +Authority already held
+> +----------------------
+> +
+> +Adding a layer does not revoke rights already attached to an open file.
+> +Those rights stay with the open file when its descriptor is inherited or
+> +passed to another process, even one in a less restricted domain (see
+> +:ref:`landlock-fd-rights`).  In contrast, opening another file relative to a
+> +directory descriptor is a new access: the descriptor identifies where to
+> +start lookup, not which files the task may open.
+
+Nit: I would suggest a new paragraph before "In contrast", because
+it's a separate point.
+
+Maybe: s/In contrast,/However,/ ? -- It might be surprising to some
+readers, when seeing it through a "Capsicum" lens.
+
+"...is a new access" is a bit unclear; maybe say "...is checked solely
+against the calling thread's Landlock domain"?
+
+
+> +Landlock can restrict a caller's access to a service's socket, but work
+> +performed under the service's own credentials is subject to the service's
+> +policy, not the caller's.
+
+Nit: A "service's socket" can be both a server-side and client-side
+file.  Maybe say "Landlock can restrict outgoing connections to a
+service's socket" instead?
+
+
+> +For asynchronous work, the submitting thread and the credentials that govern
+> +the request can differ.  For example, an io_uring file open can use a
+> +registered personality's saved credentials (see
+> +:ref:`landlock-io-uring-credentials`).
+
+Nit: "credentials (including the Landlock domain)"?  It might not be
+clear otherwise why credentials are related to that.  Seccomp is
+managed outside of credentials as well, after all.
+
+
+> +Classifying a report
+> +--------------------
+> +
+> +Identify the documented operation and the Landlock restrictions that should
+> +have applied to it, including which credentials should have governed it.
+> +Consult :ref:`userspace-api/landlock:Kernel interface` for the scope of each
+> +control.  A Landlock restriction applies to the operation it covers regardless
+> +of which system call performs it.  For example, the TCP connect right covers
+> +connecting a TCP socket, even implicitly.  It does not cover connecting an
+> +MPTCP socket.
+
+I'm not sure what "even implicitly" alludes to?  After "regardless of
+which system call", I would have expected the example to be something
+like open(), openat(), openat2(), opens through io_uring?  (Should we
+maybe document the non-coverage of MPTCP with the TCP rights?)
+
+> +
+
+Above this list, maybe have a sentence leading into it, like
+
+    If possible, classify the bug into one of the following categories:
+
+> +* **Under-enforcement:** Landlock fails to enforce an applicable restriction,
+> +  even if another mechanism ultimately denies the operation.  Unexpected loss
+> +  of an inherited restriction is also a security bug, even without an explicit
+> +  domain transition.  The sibling synchronization described above is
+> +  intentional.  Holding a capability does not exempt a task from an applicable
+> +  Landlock restriction.
+
+"Loss of a restriction" feels almost like a double negation.  Why not
+phrase it in terms of an attempted operation, e.g.,
+
+  * **Under-enforcement:** An attempted operation is allowed where it
+      should be denied. [...]
+  * **Over-enforcement:** An attempted operation is denied where it
+      should be allowed. [...]  
+
+I feel that the circumstances captured in the "where it should be" are
+already sufficiently explained elsewhere, e.g. we do say above that
+restrictions can't be lifted by enforcing an additional layer, and
+that sibling TSYNC is on purpose.
+
+> +* **Over-enforcement:** Landlock denies more than its contract requires.  This
+> +  is a compatibility bug, not a bypass.  An intentional implicit denial is
+> +  not over-enforcement.
+> +* **Not restricted:** A policy can leave a covered operation unrestricted if
+> +  no explicit or implicit restriction applies.  An operation outside
+> +  Landlock's documented coverage for the running ABI and kernel configuration
+> +  is a coverage limitation.  Best-effort sandboxing is a userspace choice:
+> +  the kernel rejects unknown handled rights (see
+> +  :ref:`userspace-api/landlock:Compatibility`).
+
+Nit: Call the last section "Non-restrictable operations", maybe?
+These are the reports about "missing features", if I understand
+correctly?  (For example, the one where there was an IOCTL-like
+interface in io_uring that had operations which we otherwise
+restricted with the ioctl_dev right?)
+
+I do not follow what you mean in the first sentence by "a *covered*
+operation"; if this is referring to cases where people do not "handle"
+an access right and are then surprised that it is still allowed, I
+think that follows from the existing documentation, and I don't
+remember a report like that.  Maybe drop that sentence?
+
+(I generally think that boundaries between the first and last category
+are blurry; people who find a "Not restricted" case might perceive it
+as a "Under-enforcement".)
+
+
+> +For an enforcement bug, distinguish a missed check for one right from loss of
+> +an entire domain; other access controls, including DAC and other LSMs, still
+> +apply.  Follow Documentation/process/security-bugs.rst for security reports
+> +and Documentation/admin-guide/reporting-issues.rst for ordinary bugs.  For
+> +coverage requests, see :ref:`userspace-api/landlock:Current limitations` and
+> +the `Landlock issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
+
+Very good.
+
+Minor: Maybe be more explicit about looking at docs and issue tracker, e.g.,
+
+  Before filing a feature request, please check for duplicates in
+  :ref:`userspace-api/landlock:Current limitations` and the `Landlock
+  issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
+
+> +
+>  Guiding principles for safe access controls
+>  ===========================================
+>  
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> index 0fa4bfb4817e..d09d30d25ab0 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+> @@ -669,6 +669,8 @@ for writing, sidestepping the ``LANDLOCK_ACCESS_FS_TRUNCATE`` right.
+>  
+>  The truncate right is associated with the opened file (see below).
+>  
+> +.. _landlock-fd-rights:
+> +
+>  Rights associated with file descriptors
+>  ---------------------------------------
+>  
+> @@ -688,6 +690,8 @@ both before and after the enforcement.  It is also possible to pass such file
+>  descriptors between processes, keeping their Landlock properties, even when some
+>  of the involved processes do not have an enforced Landlock ruleset.
+>  
+> +.. _landlock-io-uring-credentials:
+> +
+>  Sharing io_uring rings
+>  ----------------------
+>  
+> -- 
+> 2.56.1
+> 
+
+Thank you for looking into this!  I think this is time well invested
+and will result in fewer mistaken bug reports.
+
+—Günther
