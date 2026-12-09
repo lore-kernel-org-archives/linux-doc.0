@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784581;
-	b=DUhWXi5/4CTIDt0eFvzzSJl6N9Tt/1EF4kQdel2s8dwKTQ734TfxYe6MG7t7K6mnJZ94
-	 Bjua3zatE26mFsiydy6OASjfGqEZ4fyxrbmls3RkPoegS6zhRDhKzyHgsfxR52XEJcvz8
-	 aVci0EYmF3tW1cdXJnr4oozN5n+9tM/9lsDx8/ly64NdfPPvvKmL+EmigDiygns0W+WBr
-	 1+5XeCKSg6XiPwvNOSE2x4eVAJfUhEccA8mupp4urAgcKK1kEqjtImE1rHYnDOaW/q2Jw
-	 pNAi8c1XKwHZ2z9OItIrWX3l0lsssvxTUf7u2Bi7SSdqedhs5dDH32Q1E2AFoz2fBsw==
+	t=1796784752;
+	b=RxHH0i4nU8tRT/zYIPsH+2CEhBqBm1cjLPj5t8whCzwMVeQs4iZFyCtxGLJyEmZQZNOp
+	 jYsD1vQ9XyjvUYeDQPai/G76Zr2M3jN9ihGFRMTRbKf8KimWEN5P71m6mjwp/p6Z+S0A1
+	 E/S2bjCrnkPMLIMFJfkYxFzUdRRYRQ6aCnZ9OD4kq5OB+MH8FAsGIut26RVBf2OuaBNFZ
+	 I7ZGNCaExus+/Ss/p4NmQ9pbpw3fjyTxjCDefhM7XqAVYxp3w+mmvT9JQZbmlLqbX4cBW
+	 snoLN0cJrhxO0VhG95T7eN0yaxdUjHuMKxWp2Ym9CeTNF5mXFWQYHpuH5VWsuDB+V6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784581;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784752;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
-	b=ehooxiqZ0Ih6hCN/+DsDn6+CsnDHFi8FwAa+JubdZNKkO+cOAD3tFCetBV6uxt2EMR+7
-	 Ku3WZwpDmNXKpnd2rZTeMidMCT+rMJu8Z0itZu1OAZBpnf5EP5iLOI98J1bUMdJHH4dnv
-	 RroNFNclAUI4J/Un9eFcuxNPKa3QIRGWXIt1F9R1cNq3cFFMbK1Fbh+pdDU/uvEW4nE+3
-	 RG4aGePkHbT/WEn5LyIISUJ2JdBEF3OKP6H9SOsb8n5mOqT3E1RUspF7w7wNCINNTiQsc
-	 XKwVDFTX4HfmOEuAENaEStncN/G0cZ/MxfbF/TYay0GjWnCWTgXcQpD2achh8vFNQ1Q==
+	bh=kUINwYduH7zLzeOrsnymXth5W4ctIFwpiO6skanrL+E=;
+	b=FmtvHrzAaqcyNt5W5QbX4nmOo3UJNBSuSQVpX9NAyq0hC8ls1+gfVnmVSlaf+LV8TPTN
+	 2vpWzqzf0ETX2/coZh82vq2yiQikJMDSed6KOAYgpOMT8xSVhXN60RpR+s/ope2kYCLjX
+	 Y9dN1ACPpWikc+xQZe+GDRhfo8TqxWeTx6UA83QsH8gxQdnKdIufSbEoMYHDo96N2kbjD
+	 /0lSw2kvQKNvz6SUMOHY9PbWNJrHNjpEiwlkjlZzOFxaJ3bkAS8Dj4yGVuBiMDejg2BkO
+	 G22equKRYPYrxp9vbRzcJ6y4pDsafnV6iFHNjng9HPSSX23Mlq9kJb7m+H/585mhjJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="QhTwZw/+";
+	arc=none smtp.remote-ip=91.218.175.200
+Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8C606A31D;
-	Wed,  9 Dec 2026 02:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B754B606A320
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 02:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B754B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8F51F0092B;
-	Wed,  9 Dec 2026 02:49:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784580;
-	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T7Hg1eyZcFtuk5SiMl4VokjquLtBBxsxVCQdXcmaVEKVmRkZ0tXsOj4T/eS8osh6e
-	 PyA000jNm45Q3Bx2DVrfZkMQilHSVuxS4Q+f3BCPcDQ19gk/4sWYVCyc5Hmeii5uah
-	 t8bFuE1s1a10InmGPhB0Wu6qBIpED+BBQZrxglz0OmjLlkb21Z2qBHwOzSjKs9JFBZ
-	 W7wz4wewZ7sDo32Kukhh5UodalYysESuQk5kmjjoT/+JviOOA1GAa07XmgPla/X5v7
-	 Ei1t9ps7dbdGhknU2hX91OimyYZoYtsCfta7WzIr/nxbZlbCee4XwPT54sjQfjQmr2
-	 LZ1uiR/6lrX+Q==
-Date: Tue, 8 Dec 2026 18:49:37 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest list
- parsers
-Message-ID: <20261209024937.GA2380@sol>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=QhTwZw/+
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1v8+WzKiPWVHJlAoBnL+hqyhULYyDZVpvv7zXOAVWX8=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796784749; v=1; x=1797389549;
+ b=QhTwZw/+t82P5hw8OUCGiYHOnCRCkvZOa2rYw0kTc7F5jaPTaba4Es2IIAt5n8wGrQ54G4+G
+ Z9JxINH55jNPLtuRGa7YOVQFepwBbpPtGGwRcPX2fzzugEGLfBop5reUACNVNu4aexDv2gwKwOP
+ pAG9INzvQLP5KPAH3rUgrJDnYjb1mVF+J74Klt5fuu4dO1tnZqnA4eFYX4ixvpydZMwpzYCxBdw
+ MWXzLGiNmVtu+aUrfCZM24FWwxAGx9mCAQvDdZkJr72xwxyALCK8GZggBq0G3dZl0RlydSOf7vd
+ df8oi8aDwhP5xP9wE4os06bNUt+rfgXcpwcSaldXbn6iw==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9f9332e0d2329022;
+	Wed, 09 Dec 2026 02:52:29 +0000
+X-Mizu-Trace-ID: 9f9332e0d2329022
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 10:52:23 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: alphanozcan@gmail.com
+Cc: linux-doc@vger.kernel.org
+Subject: Re: Proposal: Turkish translation of kernel documentation
+Message-ID: <axjCZ2BdEo1AnEBz@wyuan.org>
+References: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,24 +66,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
+In-Reply-To: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
 
-On Mon, Dec 07, 2026 at 03:53:11PM +0100, Roberto Sassu wrote:
-> +/**
-> + * load_parser - Load kernel module containing a parser
-> + * @name: Name of the parser to load
-> + * @name_len: Length of @name
-> + *
-> + * This function opens a kernel module file in
-> + * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
-> + * with the compress suffix and without), and executes ksys_finit_module() to
-> + * load the kernel module. After kernel module initialization, the parser
-> + * should be found in the linked list of parsers.
-> + *
-> + * Return: Zero if kernel module is loaded, a negative value otherwise.
-> + */
-> +static int load_parser(const char *name, size_t name_len)
+On Tue, Dec 08, 2026 at 12:22:26PM -0800, alphanozcan@gmail.com wrote:
+> Hello,
+> 
+> I would like to explore starting a Turkish (tr_TR) translation of the
+> Linux kernel documentation.
+> 
+> The current translation index does not list Turkish. My proposed
+> starting point is a small series covering the translation index and a
+> few introductory documents, rather than translating an entire
+> subsystem at once.
+> 
+> I would keep the English source authoritative, preserve
+> reStructuredText markup and technical identifiers, and review the
+> Turkish text against the original. I intend to use AI-assisted
+> drafting where helpful, with human review before submitting any patch.
+> 
+> Before starting, is there an existing Turkish translation effort I
+> should coordinate with? Would a small initial series be welcome, and
+> are there any preferred documents or maintenance expectations I should
+> consider?
 
-Why does the kernel have any business loading a module this way?
+Hi,
 
-- Eric
+Seems that you didn't cc maintainers and reviewers of linux-doc, so..
+
+Maybe you could refer to the similar thread below for more info.
+
+https://lore.kernel.org/linux-doc/P8MJBJV--F-9@tutamail.com/T/#t
+
+Thanks.
