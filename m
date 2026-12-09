@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796796094;
-	b=xSN3tpkmJRBEqIHH1AUOq3vwqtENyQKs9U31mc/dxE6ZwaSq/3hvDN6/JvBPt/vE/qpC
-	 f5KzOBrnPku67HBCjnxAbo/YRXEPQRDowFDEOchH621zmIxBeUmBS5sOPW8sh0B1ch4Ke
-	 6cNnssBelYdiwvLwz6VPrGF/X8Um7yfxvKKJ+ertRPHCTMPhROBPbkDQaEKZB/7Ii/ULm
-	 /RU6lX5dsKTsL91Pi4Zx2GQZvcgav+Fpp7bV6UufS3M1UjQeT2I4saQVlp79haMHtICi+
-	 X2QEzl8UqaEvMRIvbt9Gn5b8KI1r5mEPm8OwJAmuzP1fgBUrvcK+HOqDChnOTPv+GJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796094;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796797588;
+	b=PmDQS+X5Vd/4JGpoYsLj1LwJ3j37eyT0YGQanTcdPzwTs//9jE8jPrx+RUC1QmXelhn/
+	 W0u8Ft4sxqwUKtyE54vqG8qi1HsxCgblFqGvocFFCuj5DRoRvpR4mXnmE5H4W7q4GvcJJ
+	 bf7YNAynLpkKosIViBaQWzu8nM3y4pARRiHpaLv3Rv2fOcAqjLseo+PlGvUToF8g8nQTp
+	 36TKhtNMUYEGzq4uFKEugUFHW1FQXb9dOLa3qyDn0VcHjHB3Vljd85T1kx6vZnrjMUi0z
+	 b2v7EpQfvr3Qvl7KPR+aNgooSHMlsUQqAO3aKshrbhujpCofHUc9gY5s183CXr1coIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NmfZ+9aI7TvPZLG+67t5u76erAClDlM8VHfqfT5afPk=;
-	b=Clc0kvz6QgPPOEA2UxghQApz6c0OwVBrEGEL1Qsctr2nM8I6/BMCLQpGKcxt+FHZXGO8
-	 DCHR6jSHYuJs8A6mXMqKHThoVWguSYPHogCM6A5v2G11oV+4828zNFYCZSmPh6J0IxGBu
-	 7MORH4wEf2js7NC0CWTkbnLTFkFQvZ35eIYQO7eogUdx24e3Vn2oAZAkyd1Tmg76ti9hg
-	 AOA8IJLXxFkGltxxV4EcZ1hvGXl52oSdPuaL5YIsiiZ4Mx2g2fi8n48XzblvEkkdDHmZM
-	 2hfwJStAZd502Pwqn2hMp166lGsfnAFCNWTQQ6OedkxWBjEKA7e8nuXuSJsBHzsgbmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trHDouHQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
+	b=kQZzusYiM0QWjdy6Ttg6pYniLUBSJIbpOw8sQipb4fLYlnwEG47io461cTZLkI2CKx33
+	 ls8HcDiMnHw5K6T+ascePVLG4PLa8biEY2lZIYF2I40zVk1+WEKBdjdXFAg7rTSA/T7qJ
+	 VcPWHPNzp3KfE2KEPmZwC41hqcQE13ZUfkkxNJ1Ve/WyQPsFcM7/d9klfnE+5Z0LEwGxw
+	 s/RJ3yRkfEJML7g6xlZpJDjyGlgsmI9j4D1bkKwaCUrfspan2xvJHlEsDBHQF8Di7IZ01
+	 evHXSKuyVUIXMUQ+/yrP19Pn6HFv+pl1Js7EzYdRigGKrVcypniKQqTyWkVlVFDpdkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bCuf+uBg;
+	arc=none smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA0A606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 06:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA0A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D55606A32F
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 06:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D55606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trHDouHQ
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so664102a12.2
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 22:01:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796796092; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sX1mIttbc8aROhtaJPTGsfPvh7Xle6wCBqQtpMrF5/eYsQwXj10+4G5MNU+zN48t1+
-         wx333rwb2khLJ3kBrUmD3xR/0mVL6jvs2bglvde+XIixBWfaKdwSNmBWpFi1uxhEcJPZ
-         bxNPNPc4LTJagFSabsoa4p8kHLHPoUj/M/GDRNHP40WUIv1yq+gdMd9z4wTlDar7zBHy
-         ijbVSVCzdAGgWiQgo8NodXW0UbYlgUqH0ngVtsrZsjqmtPoTknN4K1i62R1CqBmXzaSi
-         JlUtxtTgYq1Uk7qDR9cQsqsxwdBBCcvshoOZpJrOJJ7dX59oqzZ0YcCtBnA+Es722DHp
-         /vpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NmfZ+9aI7TvPZLG+67t5u76erAClDlM8VHfqfT5afPk=;
-        fh=iO4BfqulENTXHAN2ta0rFE1TA3IVpEdNZjzvG0v2pvM=;
-        b=Kddfe1ZiQtS1xxP5IgsEY5hoqWkezFtkw6IJdrujzbogsBTcQ2ZNLo5ao41Eg5VUe8
-         KJt37EqSxOy5s5WLzdQo1lQMXXTNOHV04tZc+FgfmkpAR9sXl+gcyy0Orj8a6LhjVP3N
-         dMuhpBaRDbXcd8F31xRaAoMfcMyy73ScIvrnfVuNua6jV90ZqBaBUmDjuSapTTEqX4lM
-         an/HKf/aU5IJTM0iWRYXBzOVfquVXfCuaD6QhgsXCr6MomneBMx9+ewlzDujNyYRpFU1
-         eclQ+GvxE+hkdXKSgzi7D+8SvsiRorL8MIrFtihtA/8gm94dGj7qLlV2Wxrxf6L5Ef9a
-         lFvQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bCuf+uBg
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67db89857abso647945d50.0
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 22:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796796092; x=1797400892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NmfZ+9aI7TvPZLG+67t5u76erAClDlM8VHfqfT5afPk=;
-        b=trHDouHQZRouPzM9yk5N0cHtr+mgvH+lmazA5uA+BWYM983BlZ+SF9gUaDY6qFrykl
-         4t6d3NOgdqlJf9AY61+4ZmVUDYS7mZN2XOdXVwG4+ybM/6lFTua/xWwgEPAyHtRg9id4
-         BtC081iBDzmBWEXEm5NftFbd0UZHNNmQxq10UWbpcfuSZu/W4maKu45XmvCrXKa9qKX3
-         63xf3x0PPKbSxrVL8qjza2bXG6tMRQ1QLWBTnecVvmS5PJBOu2A1oG36DWIcYqPaCVvJ
-         WfgiReI3Oh1uoKBsIgPpVXXSHBjYhD4DuQCHBAAFEvVnYUJ8UoxUa/7bE+I4JBXkWisq
-         OfPg==
+        d=chrisdown.name; s=google; t=1796797587; x=1797402387; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
+        b=bCuf+uBgS+2EM/bpGPoqIvo9dFKdwP4oNnWF+gYRYAU6BYfghGyhMpVPecjdjwStiZ
+         6V9c7ZIwdfHH/1x/0eyxT4l9byBhPJBLB45QtmKl5Zu8h31/0rUnHYJMaEy5a+NLrV/H
+         vc/LNwFgrh2NlQjN5Bj6e9hzVcAn64IDhzrYA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796796092; x=1797400892;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NmfZ+9aI7TvPZLG+67t5u76erAClDlM8VHfqfT5afPk=;
-        b=zN1FdsaOo08avm43rwcQYaZ9REpkvIK6TU8RRJ7LdQ0KHyyqlIW1VOG7UtlAQ2Fuux
-         0SYQJpT5RqwuV+KoLzFtNB+DSCZBlAh3CZRMf+yf0Ck3dTGC4xXjyrUVyAT9K1Nc6pyk
-         oVvdFFWWqU7fsMgyccajbSIF3GPuxIfDdyYwNbUasR0mgwYvULSCn+ejtklVsDOU9N9t
-         XAm2lVkng2bp6za4P20YPPFUphpScYTC0PJ7OSkM3XBjLZMUWu0KhO5hureIxx+WgGKw
-         /ypu8GC4ul/IyjYCE/wRHc42Pc9T6NyAaTIu6y7gwrcdlMtFhLNvV6ufilqMaZNWo5L3
-         hfOw==
-X-Gm-Message-State: AB4q+uGoh9qn+1juzlY3SCoURIyj72iay6tkFwOUhLTHiyYu+v4j8UC1
-	5Kt4sAV/lp0xDMScj8Idlbf0knAbrZ3F2fPXfl3+DG1Ynt6OwLfAqRYt4M2cg7d9bc5R+mftFJ7
-	yBsG36exGCNPpmfGL4j7P75bvcaYqvNP3rknXZFM=
-X-Gm-Gg: AZFdTZcdmzBMI5TRwted+e207QjWLFKvqslY7wv/gmx/VgSRv0ovExh5YTZyGdvVOVw
-	YCT9COb9RPAsa9WS4kElpUF1gom4q67RMJt474rwVO/dMMebk7ySbvDJ2zaEG9lPcSB1gQgQMPj
-	2GrygzxVGSFZZpJrzL100PopbLtyff57y0cMKr9Ic9hRc33S7HHzmRBxnxOaIDP7oOfkqBJHDYn
-	4Qb8NOANaRaytbv2FPFPV8TB7HIQo36zqVMh3SoyfNxcmO2aOXte2oEeX8BHqHNaE+MxXnzSU8/
-	uH2rr93+o5WwMiaIMBOurdxnE6ai+oBBI7Mnn3IHyOZEughWMU6NRPkBlB4q7dv+3SZYYtNCwQb
-	/VBPffMWGTE4PtMYDyKkklQcrAMecPpA+b+4/hfZh9sabylD+NxVdfp0svdBUmjr6Mw==
-X-Received: by 2002:a05:6402:4148:b0:6bb:64cc:b96e with SMTP id
- 4fb4d7f45d1cf-6be65e2ae04mr876958a12.7.1796796092304; Tue, 08 Dec 2026
- 22:01:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796797587; x=1797402387;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
+        b=ua5lr1NmXGv2EHPLDFwzs959etmAIao8YAJapt1PgB5M0I/Eb4aRsLVv2shnM9KEGv
+         LAemiafhiukejYZUFzuh980lrIXtDXyutnXjD4prXvThfbGv8GjiWXurwICHyjZxfpTY
+         Kvz6G443OhkaKaskAwF4Pcq7ZM7xVqT8120WNCIeYh460VFhUWyemADoR88vlHhqyP7v
+         /9l/DMbIo0w5ov/tYEz9n5oXtsemOhw9XHpu/x1SIPUfJImh2JhX1qHDIbmzcaaRJmPY
+         Vslw+WgcDXiMd3Q7oCdJHMWOms2+j47XIXa5+1A5fiuJ9hDc/CcK7tEkZVMurrUjlgTU
+         Dx9w==
+X-Forwarded-Encrypted: i=1; AL+hErFlPBgqfndTl853xcMfbTJxz2xvO0x2F0EUycNAnuFdI/w6gR9iMDesZFKH+3CrnZykePrCm+anBq4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CmzIDDYds2sRj0DTkV4ZpAOu9zbcW3OqSzPs3JHsOgu8vwTEe
+	oVuW4F6xlO1gIeJrPKVRTJUcvaxkzH9JXG3rMNTf99v/ylHAqNVe4yUD2WIqNwDws40=
+X-Gm-Gg: AZFdTZfGxw/Lt92nP0S1CMkwQLbnCpRKEPZe8OI9OppChN6CCG2ULoTfezF+8GtZBjc
+	xBk86BHj6Oo45y4BMnCgGpaSr1+ORmJkPjXkTGlI53uiVUZQoB/ts3fIKX3yKFM7hL709wvrx3w
+	e5azn8QVRQx5fFZ0+8UP+UQkd2+o7ESb15Jh3pMtMh5JW1+yfn/thVmImBQxQqnCnijaoJ+lcva
+	xkq4jjVotdi1wd85mKTCfDrddMhH99P6uElsneL1n8rA1iBG7AzP9ITXtTRU8/IaXV4stFVcFLU
+	K2ytjgwLbJWoRVfDQO7ny4NOqUA+UCUwrG5qXdoPrkbd1vh3QPs/J5OO8ovj8MbP99eFot7968c
+	NnPMkNQbdkz8VY49HQ3Q+LEyJT0QDhePeuaLExcSWR55GjDdxa199AmdURuOg6KRlXxEFxJYvUw
+	WWxkzu+0eaqdVm22XAAlqYUoAoF5HNXUQm3kXyRuzg/6lEGwozcWzeCgonfkapytLo7Wp453Kl3
+	+3JqKG2Zjcdbm2pTeWx74d52co7LhizsBGkzDdOn4c06fnUuYB/it3Unt909LGuSI1RvpU0ZTOE
+	QuzP8nlhPjhII8LpeqQi3zit9fjer68kPqfFWRRQlCHF4Q4rLkpXWg+tw70eADigI5an9T2FEU3
+	S0ukWuVeKJPy1vKq+47fbCD9VOkKi6D/Ha1EIecufEDhTQdzo14sxiu83bwmaq6sG45Vmw3B56z
+	jDnSoTcr/B4fMYFiIemLIorUx0YLumnQTy+WnzhBi4qaI2vFtBrRtlhQhZ/HxRFvWj3crY5B81a
+	A8vdJtRyDAz9lZ0eWg=
+X-Received: by 2002:a05:690e:1909:b0:67d:b8a9:2569 with SMTP id 956f58d0204a3-6802daddb48mr656099d50.86.1796797587044;
+        Tue, 08 Dec 2026 22:26:27 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadb6a3sm910875d50.9.2026.12.08.22.26.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:26:25 -0800 (PST)
+Date: Wed, 09 Dec 2026 01:26:22 -0500
+Message-ID: <cover.1796791543.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/2] docs: coding-assistants: Tell assistants to search the
+ lists for an earlier fix
+To: Jonathan Corbet <corbet@lwn.net>,
+    workflows@vger.kernel.org
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    w@1wt.eu,
+    sashal@kernel.org,
+    arighi@nvidia.com,
+    rostedt@goodmis.org,
+    tj@kernel.org,
+    konstantin@linuxfoundation.org,
+    ljs@kernel.org,
+    laurent.pinchart@ideasonboard.com,
+    kernel-team@meta.com
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,67 +107,45 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
- <axjCZ2BdEo1AnEBz@wyuan.org>
-In-Reply-To: <axjCZ2BdEo1AnEBz@wyuan.org>
-From: =?UTF-8?Q?Alphan_=C3=96zcan?= <alphanozcan@gmail.com>
-Date: Wed, 9 Dec 2026 09:01:21 +0300
-X-Gm-Features: Aa3M54qoknEd-tAKJYksh2gYegB0I9jkDkT5nrOvyyWq553at8pY9dVnWiNEXx8
-Message-ID: <CAO3e+BhB1OhWvt1=WMrRnSjVCm7PCT6w80AeNZViFp3V_Y0FQA@mail.gmail.com>
-Subject: Re: Proposal: Turkish translation of kernel documentation
-To: linux-doc@vger.kernel.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hello,
+coding-assistants.rst currently does not tell an assistant to check whether
+a fix has already been posted, and thus an assistant that follows it can
+end up writing a fix that is already on the list. That happened recently
+with a sched_ext fix, which was applied and then had to be promptly backed
+out [0].
 
-Thank you for pointing this out and for the reference. I am adding the
-documentation maintainers and reviewers to the discussion.
+Patch 1 changes the procedure's steps to "#." so that Sphinx numbers them.
+Without it, adding a step means renumbering every step after it, which
+buries the actual change in the diff. The rendered page doesn't change.
 
-I am interested in starting a small Turkish (tr_TR) translation series
-for the kernel documentation, beginning with the translation index and
-a few introductory documents. Before preparing patches, I would like
-to check whether there is an existing effort to coordinate with and
-whether such an initial series would be welcome.
+Patch 2 is the real patch to tell the assistant to check for prior art.
 
-I plan to preserve technical identifiers and reStructuredText markup
-and review the translations against the English originals. I would
-appreciate any guidance on the preferred starting documents and
-maintenance expectations.
+v2:
+- Use curl against lore.kernel.org instead of lei, which is unlikely to be
+  installed, and document the useful search prefixes (Konstantin).
+- Use b4 mbox --minimize to keep the thread small in the model's context,
+  with a curl fallback if b4 is missing (Konstantin).
+- Fix a typo in the patch 1 commit message.
+- Carry Lorenzo's Reviewed-by on both patches. Patch 2 changed quite a lot,
+  so Lorenzo, please say if you want to look again.
 
-Thanks,
-Alphan =C3=96zcan
+v1: https://lore.kernel.org/r/cover.1796704776.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home
+
+Chris Down (2):
+  docs: coding-assistants: Let Sphinx number the bug procedure's steps
+  docs: coding-assistants: Tell assistants to search the lists for an
+    earlier fix
+
+ Documentation/process/coding-assistants.rst | 48 +++++++++++++++++----
+ 1 file changed, 39 insertions(+), 9 deletions(-)
 
 
-On Wed, 9 Dec 2026 10:52:23 +0800, Weijie Yuan <wy@wyuan.org> wrote:
-> On Tue, Dec 08, 2026 at 12:22:26PM -0800, alphanozcan@gmail.com wrote:
-> > Hello,
-> >
-> > I would like to explore starting a Turkish (tr_TR) translation of the
-> > Linux kernel documentation.
-> >
-> > The current translation index does not list Turkish. My proposed
-> > starting point is a small series covering the translation index and a
-> > few introductory documents, rather than translating an entire
-> > subsystem at once.
-> >
-> > I would keep the English source authoritative, preserve
-> > reStructuredText markup and technical identifiers, and review the
-> > Turkish text against the original. I intend to use AI-assisted
-> > drafting where helpful, with human review before submitting any patch.
-> >
-> > Before starting, is there an existing Turkish translation effort I
-> > should coordinate with? Would a small initial series be welcome, and
-> > are there any preferred documents or maintenance expectations I should
-> > consider?
->
-> Hi,
->
-> Seems that you didn't cc maintainers and reviewers of linux-doc, so..
->
-> Maybe you could refer to the similar thread below for more info.
->
-> https://lore.kernel.org/linux-doc/P8MJBJV--F-9@tutamail.com/T/#t
->
-> Thanks.
+base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+-- 
+2.56.1
+
