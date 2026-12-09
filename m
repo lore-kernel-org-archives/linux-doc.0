@@ -1,103 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796810007;
-	b=qBH1aJwswzUnbmm02rIO6+Fq5Ii4l8OfWvKGVkCwJDq5XI2Nbxmcu8HnhE0XLydzJmki
-	 bHcgwmr7WQT8nf8NxpZHuZycBUntMs8b/Mw3d5Z/h8kQjsAF5cQdRPKcIq8KVGkWWNh2Q
-	 ykDdqoNCGy9/W0/QpAKGU8kYyO2eUvErfAReCQfkEvuK7RQHSHCiQcGgwthnoUyk4StfD
-	 4b55jgQvllvAUZgXqRiT6NOwf98ISAjtUPho39gI4Z+pGOuPjjvCYx8H90LxUif2mKH3R
-	 LhrJMvzaP+PvojkbMEApn3aeIizcJMMskVvO407dYSLgf/2wmwh/46X7PJQMZuXGplg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810007;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zxa3yemQYSZ+dwmkRpKkIQeH72FKGaIQkKgGVzQzWus=;
-	b=JVwZGXqjerQS5mjw/m5JM2QBf1TNYbME4H6qDcS6AvzalUXC2s06QEyBMBpaTL2Z0uoT
-	 +QLyh1mVwsI85P+YKwnhcBYmx4o6e2szAvT5bRUM0zq0OKVp5RHrpnaGQPiRRrUypuBbZ
-	 lH3kIl7M1n7dHjaGPuATNZOzBui/d8a/5Fs4AhTx4e9FUe7BYgPiwjmi/gMrEnv1pMaMX
-	 qQVt/yPEUwmPD+7IxL0c8loZYk0DysuTNMYr/URlNZt6mZacBADo4fMhdhe+KvSbrphbY
-	 EjJ+V/v4sm2on/JUuW3Z7Y3AMihsTY2KuEDgzK0mrOOMlAlp0eI0TSNOhLN/+5mFD5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mobileye.com;
-	spf=pass smtp.mailfrom=mobileye.com;
-	dkim=pass header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=mPkjEpS1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.40
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013040.outbound.protection.outlook.com [40.107.162.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796810294;
+	b=GCkTir8KoxYxjnZAZQ/lZa+qhPJ5rswCrtHE7Zsi6xGBwRbR7nlEjLTgsISg/pAU9Ks4
+	 UQdIz3bcclfVkihZHq6hUKeU9QU4ZMsfnvvKcJnAjF9lew4jtiA7Pf9FpjNeQ+NiLGosn
+	 t584A2qSj3B1t85u4y8lraxNpJs3yGJQWiI7/UcnVqWGVhRAbA8msVV6xizvm6NO8/JTM
+	 pacF5xX4ND38i4GVus3+X5MGVuXy9OkAsjilSW/0zhZhUY4eScbkVATi4IyWH4KsZVBTC
+	 Hgk9T57Ox8voqmqihSMFVBA5Rx+GuX7I75TMg5njz/Ia69HpkQy69GHYIMr0JeRAwyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+	b=CJ1f88YSuh41mVPspnNQXdZKTdMuIF0ZBCB6W6BbvO9ZLfDpVT7uK3Ncopm/ib3hEfTP
+	 aa4ub64yeC1LMWe/sqH0IDD78+Q6P4KkW8B5pCbZuaY5HvTTPqGXhO2veqIRNLc7oxrLP
+	 8+2gkzMGPcR3LhzylCriYL0Dcl4yXtiIXi+jjfzsRrCyvmEQpjFpdnq9x6vDIetQm8fMx
+	 MCL74xPPK6UNe/Qyl6i6dLvx6fZ5yo8tFGBGX76qx5cKCXa9oyhwpOnMBhuPHGLposrVt
+	 nqOw/yx+3pL67bIKsGWx08U0NnI0rzh+L89WQrFnugvVfJmKN2bi9Q8IPhmQZ0JnCtQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A906606A31D;
-	Wed,  9 Dec 2026 09:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A906606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A88606A32F
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A88606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=mPkjEpS1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YzY+CENUA+nVpQeDFh2sNqoaAw+5JEkgbsAZyu4HSD1ukv/mJeXCL1BdWXg+1zuzYL/rvPYM0bfWLy1aoiHNLCZ5pXzFltixmmCyw+zojR5+ssMK7E3p4K3tBXscrhB/JdTkXqYvWKe/XNCoGbIc5B2tkzd5/NpILSZvE26hNC7BaNJLSZf0Q6lRxVu0sFVfFilh1o9+Wse4UIrnrlNYi7GwTgr96OCKX3NfbW7fRjFTa/7JKFLbrWdzffyEThFtqVigFsLGDSfkvFAaQoXNb5RCnLbQNZb0oCdJ8/kc/k8S1yKQxrHq4J1fZC6PaDpEtPjVvWOYgMPDfDmgft/8sQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zxa3yemQYSZ+dwmkRpKkIQeH72FKGaIQkKgGVzQzWus=;
- b=PdcDkif3RbD3n0qY8kjUxt85XMl1Froh4QTj6ONLB9fGkIjpwSr7+TECIfO6NJqG9z035t7yGOy2nFAPD+jn+G53F6PUvv3UKNOTT+FNtc+9ny7r0ZMl50VndfTZ3brMqL/sqemkRp7C7OjJR8jVVNQkevR5T+EqH/j95AF3AsgtgkbjKR7cVa8jrLRJzQOEjlzoHQKJdB18Z3QhBAixq66UPs97gYt/a9ywaX7E26g8an9M3Fv/LHslYQDCyVFbqB6y6OyAXOk9zqBpq1NzyGzUXcCFvVVxOJyJsC1J1TsQl4D+KrpNTKUlXUWsUbZbFUKqxDGdAolvVOXcZfOfQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mobileye.com; dmarc=pass action=none header.from=mobileye.com;
- dkim=pass header.d=mobileye.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mobileye.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zxa3yemQYSZ+dwmkRpKkIQeH72FKGaIQkKgGVzQzWus=;
- b=mPkjEpS1IPhLti3DhJpeBtvibamU4hharmeDkqui7/M6RzOOn6d2A72eViH/cffnzy3W/sQizm+AP+NzdM7+hynsc0CEuqKnMW7yt4lxTuqaghe8bCfNigPhFht/Snny/VgrtJFm+EJ+HxWK5yh8g6iuQ5oANuSltZuBl4yixwE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mobileye.com;
-Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
- (2603:10a6:910:e0::22) by AM0PR09MB3683.eurprd09.prod.outlook.com with HTTP
- via P2P; Wed, 9 Dec 2026 09:53:22 +0000
-Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
- ([fe80::9006:1164:b51f:23a2]) by ZR6PR09MB889505.eurprd09.prod.outlook.com
- ([fe80::9006:1164:b51f:23a2%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 09:53:22 +0000
-Message-ID: <8e523f8c-584a-4f15-979c-29d9234d4668@mobileye.com>
-Date: Wed, 9 Dec 2026 11:53:19 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] dt-bindings: perf: Add Arteris FlexNoC interconnect
-To: Rob Herring <robh@kernel.org>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, =?UTF-8?Q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-mips@vger.kernel.org
-References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
- <20261130-flexnoc-pmu-v1-2-76c1ecf6f188@mobileye.com>
- <20261208151536.GA89448-robh@kernel.org>
-Content-Language: en-US
-From: Vladimir Kondratiev <Vladimir.Kondratiev@mobileye.com>
-In-Reply-To: <20261208151536.GA89448-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PA7P264CA0510.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:102:3da::13) To ZR6PR09MB889505.eurprd09.prod.outlook.com
- (2603:10a6:910:e0::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so328356f8f.3
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 01:58:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796810292; x=1797415092; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+        b=FYRL5CD6z0YC+3I0zvUT7vvgDMOLnB1/1VGay1Y9bYftYhzplm8rUca0HpQrF9I4CY
+         7rJxUvtjm7pXZ9JWd0y6nFm+jXzh+qKytKXGrjRvqbSlOznAn8SXXWAiGo8ddX/1wj30
+         aS6eTFr9u99lVbhs12ygLy8JMEvnHdg+ZPQvChZ3zWhSlnYjzMazpr7DE8YHpM3qOaYM
+         RLOWXpe4cpPl5Ku+o8Dqi13WraHXZpRUomRXaBeKE39ZVhRSYlB1pzVCuuB8wrtIk4l3
+         oCzSOzcG8M9HRQr+XcpfKFKh4awJhZumLxGsKxlKBZIlPV2s1M/WeZiYuj1wN+Y0QoXV
+         Cnwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810292; x=1797415092;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+        b=RZQJIUwjm+zjhSEBkkbp+jj4J/wzgSWdxPW+RLt1zafnNlmnZXCt1sP1Ux2NzlenEv
+         Ph9QL77toj6akFpDkqln5LPPP5bWPPZCSkb4JKc1Sn817GWOHQRo4pDfcr5+P57IBvE0
+         oYm5B2IXPK9/ifjR9shG3q9fzaxjW14eGCyAMvX9TYazk8+phKL3sg6ZSD9PlsZHV2HY
+         U0bTe2U85nlKnIPfHegGxXahDxdjCgS6MjCrLd8s+HeLS8mV26T5biW4wdGE7jYuXRUj
+         zmDDdp+GDmHiwU4vydo0zXwutARgKPSgG7W6lsDzsRQFjq8GCYlG32azGESvIVJmBr4y
+         eETQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZhRjsnjFJs9CJ3q0r5qRmXAT1d+Y3Mtil8TQ8AKN1qnj6Haf4RJg0iGD6+EGlq7yB1Ybfi2LmU0Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxIWVfBnE+W8Q4DyRIwKbD6RSgAjhWX406bqZ86gfF2yfQexcn
+	ZsNjt/H6yt2Q4K4OJfFE9fQw98uRpPNUAx59eAZs63RrNCt5wq1HQdSP
+X-Gm-Gg: AZFdTZcHo8ShgaD7V4yBChDBZxMU3JYbTAZMZ58lPQpBi0aLip6r1Skt3qnWuOo92BA
+	BpratzgyV0OyeLKTtdZ908TN6N7BBRAxOpvhSBRMGuv5lccJKT78CFmaDlNHx7/D8W6Lxqtm9/G
+	fmQI3txnTMyJeCe0PuBCbVd8dwpjPGLeU2t+SYAR4wM5PMwhQZyltA4QpUck9QagQkd0Vxgv/t8
+	GizbqS8oY1WLVt+9h7tQ8+N0YLae+J8Q6qLQjLLnLxIYDJe4foFUiERAZ2k02IM5vaWFPiAnEmi
+	ZItoikGBwt70gMQYB1TAzInH48XH/9iYPm06KmuCPygg1Yob0uwqhQsLQfPKyjLeCCkHzx4jl1e
+	dmew4Nx7MKlDQUT1ZhLcjAhKP1iIRK95QJTntUd7ZfRUCHRR5ogkvzy+xfVHhz61hRnwrZ3b78m
+	dpgRzuIFnQj8Xo+clOvUKCjByp2hY4Aa1k6TiHi5RZoQ0+0nsf0FkX6hB3e1pjANbUXmHhizJzG
+	WFqnGV24tDHlWidV8NLaSPzjoxKMqAzDSlnbCnf+gqGuKjlEQTVHPdlERXcA+9yJaXFdo1xdJwf
+	U4+XhqfokQ0vkkv8rzanNHALqi5dhIhRJwfxTZlCzV/5CsDgHMmG
+X-Received: by 2002:a05:6000:2997:10b0:4a6:4f91:284c with SMTP id ffacd0b85a97d-4e049abfbc8mr3141521f8f.51.1796810292102;
+        Wed, 09 Dec 2026 01:58:12 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0290061b6sm5003014f8f.34.2026.12.09.01.58.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:58:11 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:58:06 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>, Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] landlock: Document the risks of sharing io_uring
+ rings
+Message-ID: <20261209.e363682beece@gnoack.org>
+References: <20261207202349.2805999-1-mic@digikod.net>
+ <20261207202349.2805999-2-mic@digikod.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -107,82 +114,151 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: ZR6PR09MB889505:EE_|AM0PR09MB3683:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f1e77769-ea09-4cd1-adc1-2a83fae34093
-request-id: 896afa55-b470-4686-4450-08df55da42ca
-X-MS-Office365-Filtering-Correlation-Id: 896afa55-b470-4686-4450-08df55da42ca
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|261022075727099003|261026121527099003|10067099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	evVfG1++lZubsPg2CBo8CwJI1VAVQrQAKW5BBHh+fQtWnJPq/2QxqoVkBvAhw0bYrEukMgSV+2J4wcuaJTFP5RQckph6I1x9Ug0a4ETx0fSzz8Zg9THDnCLOHSqz5jgntpM1bsQVuzRfsK4nNpNlhiwlJSHSzCIUzoMB4z4fiFA+bGz9o6ukMVqoUOUzEyaYMMU6Yhhu8h796PVH89Mk6DOMP7KgYPUIhGuVrVwWcRlQx949tUzClrRNv5xKo4VJepnwOrPWA0ofOU3/zYMPPluIOl5c261llFirShAcdwczQB9WUbVc1oRHpf9z25ddpJi5eN7GexjkWqe6lR9OFqk6x43GDa+zrlCUAANlt1ki+6g5+1JSFqJJ2eA/jjtEsr1wl/1V18MO8A2Xysh1iynhaN/gBitr5yy9+Vm2yOL67AdokjmU88EuyDB/cvq0NuaiR2a5FQD+eh+F5BPnfZOTvRRgPdUzGYJtLOAI9plF6QaNYKtUWHnWKsE0IKk6luVmFPPUToIqJ7FVqaUaodeMevR68FEdIBShvQFJRj2CjDqXcSbvOUU3553Fp73IgaZudo/waqyYXviKb61Il8ngLOoFrj+rAETAXKwf5sr091Pp5d6EyOIAEIiwIlc+4WcQj1VhsxtfnttoXu3k3+3LgE9lc+Mxbcw/krsPS/Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(10067099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aUNjcEJLTk5PVDdBdU1hSVQwSGw4OWE2T3p2bC8xeEM1TTREeStGWEgwcURL?=
- =?utf-8?B?KzQ0SkZpSTZtVTZRK2FQL1lCaVNtemNzNjZlZ29tN1dGSmlqQWs0dmhmZUQ2?=
- =?utf-8?B?VkVlMkY1MjBneXdTbVl6eTlMOGU0TjYvdWF3MXhZN3AwS1M5UnZQSjRhbzVV?=
- =?utf-8?B?aXpldFIwSUxHbFEvcjc4UFBJUjdidDd5MWJzMGZLRXBLWTlsK3R0VlRUVmdw?=
- =?utf-8?B?U2JCNWZ6Q0ZML1EwVldwMXRjblZ2L3dBTVpBa013Qno3SThteHc3WHRTV1Aw?=
- =?utf-8?B?WTRlcEFxR0VPOFVCKzVzOGltSkRZdDEvcWk3L2pQaGR5UmUrK0ltRDdKZVdK?=
- =?utf-8?B?THRPYWhZSnplVDdyeHpsdFNrVmZWazJ3ZWorcHdVUFJvMUhDa1o2R2tSTGpI?=
- =?utf-8?B?UFhqdThFVlN3QVJxVXJZd25xWnlBK29tcjdxd3NuUGdqT3JWajUxSlBFVHhW?=
- =?utf-8?B?UFN0MGRWd2dsSG9YM2dMOVR5VGxQeWZEd0tOY3laNCtOT0dHclE3VG82Yndl?=
- =?utf-8?B?bVRCOHZEaDdHOUE0dkwxcE50K011bmhaSnVzWWVXNkUvUVM2aUFFU2VYblJ0?=
- =?utf-8?B?WXYwSmlTRXllbzdaZlB1ZTQwdW44Rm5NWVExczdDbjJQbHAzSmdibzRCZDFG?=
- =?utf-8?B?dXM5WUhTdWJ3MUpxSXMvU3ZDMGZDRUJxdkQ2Skx2Y2VlVCsrVTdHV1o3T0ZX?=
- =?utf-8?B?SXppY0FMMnBBNzJ5eDgwdStCQjBYNHhMdUREbzJwbXhQVVJMOVJaM3dQR3VB?=
- =?utf-8?B?MU14aHk1Ulhqc3JNbkdqeUI3TlcybFVIanhIVUs2TnUxMlY3Mjd1aE5US2ww?=
- =?utf-8?B?OFhmSXhvNGdmRXh6NjdWcWl2ZTkyUnRldEVyZUdTcFhJNGowVFZEL1hkcEph?=
- =?utf-8?B?Umd4T20zRUZXY3JlY1lNMm5BT2ZET1NEYitaNWtkdEpQakdrMHRVcGxvMWIr?=
- =?utf-8?B?WFBKblFzcEdDWGhaWnlpR2dwU2kyamNsZGUvQlNKOFpjVVVtRkZyY3IwdmNN?=
- =?utf-8?B?RS9Qd0xJNHdPcXRGcjlTTEZBYml1eWNlZXBXckZkRVExR1Flb0RLZXFIQUI5?=
- =?utf-8?B?RVE0b0JLS0JIVkhTblFRdUYzS2VuTEJSQzRjSXBLQ3ZsdlFRelg3YTBVNzFF?=
- =?utf-8?B?ZE5sWFZrYnR3VXV2NmhNZE5hdTZ3SE5scTNvaXR1aFpEYitWZHZwRTNaUUtR?=
- =?utf-8?B?MVZ5eWJJREZvSlF1MnlCWndCK0MzVUMrRGpQSXFVK3Rrd29vbmhOMnRzVS9J?=
- =?utf-8?B?LzZkeS95NkRFV1VRbEs2V0xjRGI4Y2JNWXB3M2pJTEJYVFJPZzltNWhDMlUv?=
- =?utf-8?B?NC9Kb0JEVVZuZzhmYTVZdjZoY2FtSEloQ2RUUjFONUxNZndXVTZmMTlGS2s3?=
- =?utf-8?B?MEJ5Z2pYUTg4Z0Iwb2lUejhWWkZkZStFditMZ0h6UnFrQ2lxbmw4Mk8yMWpq?=
- =?utf-8?B?UVFxOTd0UkMrbndhUmVhSUpYaHBWUG5RRUpmM1o5cTJvR1ErdFJxaHc4MXdK?=
- =?utf-8?B?SW9tcXpPbEhjMTF6cHllbEFmR3U2ZkEzbThhY1F2Z1VrdWFVK2grWE1BVXp6?=
- =?utf-8?B?QXppL3lwcE1XeHVrL2NLVWFwazJZTkVzazVNaHEyNXpZWkpQMi9sMURuQTVD?=
- =?utf-8?B?c1prV3lrZW5yMXBzR01mZ1ZhOEYrS2FoRXFtbDJaQTRjZUhFeHV1T0daVEZw?=
- =?utf-8?B?Q1NFNWZ5RjZZR2pTY2o4S01WYkU2UnhXeFB1c3FrSnhDMWhMYXIzeW1aQkpE?=
- =?utf-8?B?MG5hdlRKY2JVUW9BVFB0Y0tYYUsvOThFRVBUd2dJcnM3b3YrU1dETXlwR28r?=
- =?utf-8?B?bzFhMTRpNEdsWTFlKzNrVkwyNThPWnZJSG5SVFZPazFjdXZGTjVKZFlkTjVw?=
- =?utf-8?B?YUxVYWl2UWZnSGdvK01wZjI2ZXV4UG1Fd3pWM0tVVWRmT0FPS052UUk4dStj?=
- =?utf-8?B?TGJjZ2tianpvcEszM0pOSkx4OU5PNHIyUngvMndHVzZqTGM2d01qVWlXLy9i?=
- =?utf-8?B?bVh2d0x5ZUs0bGZ3aHlLbHVNc3dBVWdiL2k4Sm1oMm9STG1vdktZZG9SSFBn?=
- =?utf-8?B?MWJnMlJmSDFNR3J2ZmNBKzJUdTRWUEloanFCSnpxOVhYRXF4dHFNRGh4dzNv?=
- =?utf-8?B?NTF1aEhhcnBLUGRvQlk2eXhmSThvUlk2SnhkK0pqT0FIVG14S1BZTlNZZFRP?=
- =?utf-8?B?UHRKczJLTldQRzlLZDgxUmRaMExhdE5JQ0RGYWUwdTl5UDJ5M1FyZlVRdHNH?=
- =?utf-8?B?SkFGVVBCQ2h4c01vbTduSVQydHdyQ3h2TTA0cUhzQlVrL0tSa2JVQjhKZVFq?=
- =?utf-8?B?OEhOZGxsd3Z4VlBhcXVWa1FnOW5zTTJ0cFVNVnp1aW1hZzRuMm5yUT09?=
-X-OriginatorOrg: mobileye.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 896afa55-b470-4686-4450-08df55da42ca
-X-MS-Exchange-CrossTenant-AuthSource: ZR6PR09MB889505.eurprd09.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:53:22.3000
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f85ba13-6953-46a6-9c5b-7599fd80e9aa
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0cC8xQfKVDeEYRmtXhnHlYHaN8f88efRXjl/Dq/btzLZiLNR9e9eHl5vEzF4mbBmnaPs+HqKGbln7BdFo4qy2A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR09MB3683
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207202349.2805999-2-mic@digikod.net>
 
-On 12/8/26 17:15, Rob Herring wrote:
->> +properties:
->> +  compatible:
->> +    oneOf:
->> +      - items:
->> +          - enum:
->> +              - mobileye,eyeq6h-flexnoc
->> +          - const: arteris,flexnoc
->> +      - const: arteris,flexnoc
-> Drop the single compatible.
-Done, scheduled for the next version
+(Adding Jens to the To: line -- could you please have a brief look at
+my reasoning about io_uring below and confirm whether that is
+correct?)
 
-Thanks, Vladimir
+On Mon, Dec 07, 2026 at 09:23:47PM +0100, Mickaël Salaün wrote:
+> Sharing an io_uring can expose saved credentials to other submitters
+> without changing their Landlock domains.  Warn sandbox authors about
+> sharing submission access and explain when to enforce policy so it is
+> reflected in credentials saved by personality registration or SQPOLL
+> setup.
+> 
+> Document the warning next to file descriptor rights to distinguish
+> sharing submission access from passing an already-open file.  Use a
+> file-open example to show how a selected personality can deliberately
+> delegate authority under its saved Landlock domain.
+> 
+> This follows up on the standalone documentation patch by Noack [1] and
+> the discussion of delegation [2].
+> 
+> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> ---
+> 
+> Changes since v2:
+> https://patch.msgid.link/20261207171850.2666336-2-mic@digikod.net
+> - Warn that sharing submission access can delegate authority through
+>   registered personalities or SQPOLL setup credentials.
+> - Explain when to enforce the policy for both credential sources.
+> 
+> Changes since the standalone io_uring patch:
+> - Narrow the credential discussion to explicit personality selection for
+>   a delegated file open and explain why registration order matters.
+> - Place the subsection after "Rights associated with file descriptors"
+>   rather than under "Current limitations".
+> ---
+>  Documentation/userspace-api/landlock.rst | 26 +++++++++++++++++++++++-
+>  1 file changed, 25 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> index 7cc5fde48262..0fa4bfb4817e 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+> @@ -8,7 +8,7 @@ Landlock: unprivileged access control
+>  =====================================
+>  
+>  :Author: Mickaël Salaün
+> -:Date: November 2026
+> +:Date: December 2026
+>  
+>  The goal of Landlock is to enable restriction of ambient rights (e.g. global
+>  filesystem or network access) for a set of processes.  Because Landlock
+> @@ -688,6 +688,30 @@ both before and after the enforcement.  It is also possible to pass such file
+>  descriptors between processes, keeping their Landlock properties, even when some
+>  of the involved processes do not have an enforced Landlock ruleset.
+>  
+> +Sharing io_uring rings
+> +----------------------
+> +
+> +Sharing submission access to an :manpage:`io_uring(7)` ring can let
+> +another thread submit new requests that would be denied under its own
+> +Landlock policy.  This does not change that thread's Landlock domain.
+
+Phrasing nit: Replace "...can let another thread submit new requests
+that would be denied under its own Landlock policy" with "...can let
+another thread submit new requests on behalf of the thread that
+created the io_uring"?  (I assume that this is what would happen here,
+and it might be a bit more specific to say it like that.)
+
+> +Share submission access only if you intend to delegate that authority.
+
+I was under the impression that "sharing submission access" is not an
+explicit step for io_uring, nor is it an enforcable security boundary,
+because write access to the ring's memory region is all that's needed
+to insert new submission queue entries?  Am I overlooking something?
+
+Yes, the *idea* is that most rings are used by a single thread, using
+IORING_SETUP_SINGLE_ISSUER (see io_uring_setup(2)), but that is only a
+performance optimization, not a security guarantee.  In my
+understanding, the kernel-side io_uring rejects io_uring_enter(2) for
+such rings, when the call comes from the wrong thread.  But that
+system call is only a nudge to the kernel to initiate processing and
+such -- the placement of submission queue entries happens entirely in
+memory beforehand, I believe?
+
+
+> +``IORING_REGISTER_PERSONALITY`` saves the registering thread's
+> +credentials as a personality on the ring.  Threads submitting to the
+> +ring can select a registered personality in the submission queue entry.
+> +With ``IORING_SETUP_SQPOLL``, the polling thread uses the credentials
+> +saved at ring creation when submitting requests, even if no personality
+> +is selected.
+
+Since IORING_REGISTER_PERSONALITY is a separate topic to the previous
+paragraph, maybe set these apart with a suitable paragraph lead-in here?
+
+Or just rewrite it in terms of bullet points, e.g.,
+
+  Operations submitted through io_uring might execute under different
+  credentials (and thus, under a different Landlock policy) than those
+  of the submitting thread.  Known cases include:
+  
+  * Cross-thread SQE submissions to an io_uring.  These will be
+    executed with the credentials of the io_uring creator (SQPOLL
+    case), or the credentials of the io_uring_enter(2) caller.
+  * Explicit credential management on io_uring using the io_uring
+    *personalities* feature.
+
+Maybe that would be enough?
+
+> +
+> +If saved credentials should reflect a Landlock policy, enforce it on
+> +the thread creating the SQPOLL ring or registering the personality
+> +before it does so.  Later restrictions do not update the saved
+> +credentials.
+
+Is it a guarantee that a SQPOLL uring won't execute SQE's on behalf of
+a thread calling io_uring_enter()?
+
+This paragraph feels like it is "advice for users", and as such, we
+could maybe word it more strongly:
+
+  If operations issued through an io_uring should reflect a Landlock
+  policy, it is suggested to enforce the policy across all existing
+  threads *before* setting up the io_uring.
+
+(This is a bit stricter than what is actually required.  Technically,
+the user could also do the enforcement single-threaded only, but that
+is in itself already something that we shouldn't encourage.)
+
+
+> +For example, a sandboxed thread can register a personality to let
+> +another thread open a file on its behalf.  For that delegated open,
+> +any applicable Landlock checks use the domain saved at registration.
+> +
+>  Compatibility
+>  =============
+>  
+> -- 
+> 2.56.1
+> 
+
+–Günther
