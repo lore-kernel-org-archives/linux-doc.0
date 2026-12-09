@@ -1,112 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808599;
-	b=ia7+2U7oPBIbPWb30G8g1Z+wamoDlM0CI8pxGr76vf3LvTMoHHCBCdc7fYAGdEz0wwKH
-	 tm2gGT49zPNaaMZDa3mFGmUrzqlreK5v3cFfOf4HAQu52VTl8fQ1JsDc3NKxrPvaYitMv
-	 wW1dycPN8yA5LzeQxSLldrzHqvMCL3hZ6ztAs+c7SedLIzKtlcj9YxtAkNHi5lIDaFKKK
-	 lnE8Kz7GCaCXGoS/Pr3jsZcDWwItZtqfn3r7voJtZemvvh9mYnkhujnxv9aOhLZ3A2k7w
-	 DyMqNqrjvESsi1bzRqNXf05FzwoDmQS042v6InZSnd3wMJla8HA6COEwkxFjD3ZIbfw==
+	t=1796808826;
+	b=NHnv6N44YU/wn6YicIOpxbC/uNiOeC59/NKk39EEgmqqjuO/esR6zAEynArGCveliZQo
+	 nxdFlwAlgIprHjMI9Ow0uZUDALdFsAfvTpmR6GAfu5faoMatyOTURKSm/lqs2OZJpqjGz
+	 4i4wziBLS9wb8k4UxQSfffEPeRD1P2LyksD20dBNS/TkeSXCxZqgCkVUzRpFaPp5hTpg1
+	 qrFyxlj5PEoji3IfxCO69AM4jT3UsbIEPcPj6ErJUQeSqXvKvCIZ+xXc1dax9B0Btznmr
+	 cNxEn3Bk+AUIdY3+VHRH369B1liBSNXoSgg/x4Fm0eAmspAp7QBGMxTYUMHy/PcN/Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808599;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=gSIDAMQV5nrTf5mPsqV3eApiEfL+NUHm2F/sktA98NY=;
-	b=E2iaP47L8bs5YYPUPE9epNIFBpG4KMJbj8lPKq/FNvl/Fp0gyt7yVVTyXHrbxeOFYEs7
-	 +JFWhE4FAfpR5u11Nc4OUIITCFD/2FdwDopIJhegQz35bRIyi8yeb6k2dxWzXw25FMRTE
-	 sjbI6Tp3rP4drqBOexpoCbSEY/lPXd2gIV5x3JFM00sq9aBWFOe5PEh1ZUIuQuslrtgO3
-	 aPeRedGP3fEIKP/bSfWyHWrUkLyXzd7q7hMRk430obkfVrS8+YSUgZzhUvMf3VJ4kXzAz
-	 R62GkV13/3gbv6W30Q4vI7Ve3qs0Q0Vtl1IPVIADEykf626E+FEPowZ0kJNbE6cIFaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
+	b=TaY4j/3jbr4B/44neYoYwxiJSHf80loa4HpNLfItfAxSwLsGESAelaMUpoQ2QdBTjyHK
+	 xF/lbvkVLTAtOUeBKzQJaMGIdw2zybRF4TLvc5XB/UiRMRvK1lyLgYW/8KjDZ3sw+1qf+
+	 EaMOIfnaoF7mUH08UHxGTJHz5VZw+Va8RVxMAcNHXK6re/rG4tVUa65XapHOhspANz2A/
+	 dB7K9ziHArCY56+t/zqBjiqJ14QEbXeoWlFnJffVTXY9zyAFAiZBrOnuvbhyomlb72eqG
+	 7Ud/+/KCUAxern8dnrixE2hxZEQH7I4kjbgWfQKGLAPJZ3Q2F5azqql5gKIY4oOviYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fQwgmlMP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=blUppKun;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=DVU73Z1d;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB0F606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A08B606A335
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A08B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fQwgmlMP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=blUppKun
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97ZpRO1929003
-	for <linux-doc@vger.kernel.org>; Wed, 9 Dec 2026 09:29:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	gSIDAMQV5nrTf5mPsqV3eApiEfL+NUHm2F/sktA98NY=; b=fQwgmlMPHEk2bKGn
-	GGhEACyKMCnJqmcCH0u/dWRJAieKJraUxensDvwUN/sy+N28VS4A2nyiXJbzSW03
-	0DpZ/W7AMxoUaRXQ+PNa9VbJevFERwxOFigXv+BNYoO4Y5g7028W6o7x6XRiQ0nd
-	E+942T+rREDIxvNTGRrAAs9xbDZeCHtzLTeoA/CHw9w/niA1542N+u34SoOejCnC
-	xQzG2HtGd2p0ata60/tfF2hvYF1D0Mkk0fSrhOq/Vyg+nyCw9lSgZpylLT+n48gc
-	yZ/ydJWAqS/9P++M8c61AJ77UMMvrL1dPm5Uq0N0XV6LJs/e197H274jzh5G3Hc/
-	vkL+VQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amgh86-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 09:29:58 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f398eed127so8384075ad.1
-        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 01:29:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=DVU73Z1d
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so360309e87.2
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 01:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796808598; x=1797413398; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gSIDAMQV5nrTf5mPsqV3eApiEfL+NUHm2F/sktA98NY=;
-        b=blUppKunIfJovyMVw4OR9gevQkRp6wSso6rDYppwL4kJ/pkFvz95QDabu4RFrT66cP
-         82xEnHkhFL5SzEbEXiZR4gcDaSgy/Wm2UNXf9MZHuSmdG+6OJqQTE/oai4kzY6DSZF7W
-         DkZ9Qc/lcwy0Mua0F5/ffrVnILQTy20R6HTJN1FCS3NL0jafRYlYT31Q65Uiu8d6h4Yc
-         H3JftJZ2B9QpkFKtCpuJ3TkHBiomvpBPjgmMWugAYTYQnFjn80gxCWrg4oF2hUkszBUw
-         AX6DOX6I/uqEVZJSao0nt+jzrMknGnFigeM4oCmeMm+KRChUZKNoFn4BZ8od3Z/btvIC
-         glKQ==
+        d=resnulli.us; s=google; t=1796808823; x=1797413623; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
+        b=DVU73Z1dfZ1Sa7MaWKrPnZMN63uPgQk03wbkFVvOKI9TE5QAZ0811mPK5ubXatMv0S
+         Zuo8C87EebiLJiaJN7GqqPBKaMptfmBD5To180M3S61SLF+PcK8+8C+eyMExC4n2DYGC
+         hwkw+uToU3ws/mvNYD0/2Jx70tqNa3JYFinsbsWh5f4IsUQ1GPCp/vmzwP2oNiyO+LGM
+         Gn6jwZKmDwdcWStxroB7EQkz1uXZBm6dS1aat5JUjMt9qslHFmQYCdXbj5T28a6Ae2HU
+         uHMtgkfL1vSOVGi12JgTVu4ktr6RX/YzSW/7vqqbI2YtwbRisg5Q/i+FUc08zh8dqOd7
+         UyFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808598; x=1797413398;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796808823; x=1797413623;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gSIDAMQV5nrTf5mPsqV3eApiEfL+NUHm2F/sktA98NY=;
-        b=Ue3zWbm8tgr/4cWfyzIfEfkILK4cw8ulfGOmpvxfzILwgsw9a/Qrvn1Uv0HCTOSUUv
-         hfU6gutX1PV0EVr/ChkXGZEqZpYWJU2W0eJjIQLxMEdGpZfatL/OyWSlJ+Hk+VYRSQNs
-         hTROMvVGyFDznUvd/ZjWteRZvqB+dxvFjSvf3ppezsl+Ez40zm6PxNo9D2NsdaLrTJ1k
-         ZgGoOc/Y8FvC0lqxWTYS7pwGlewA7Q/V71jXVIPOt2f5ac00JzzgCu96aq5UYNmItO7I
-         8frRqv5ww8awDn0rXgmd55TO0ic0Kcd3cgGlLnI4n5Bf30cz7YGIKWNxQXAgMpySex9I
-         gsrA==
-X-Forwarded-Encrypted: i=1; AL+hErEOK2M68hXAnaIWZ1XPgCnD9gyv4BHlj4JaiPjEBMsvmOkc8PtyqQlKe1khb334sxObrRR8Kg2rFqg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMXRDP47LdMjsLS9Szoin46Qkj5cRieuo94BYj9V0dfEFOQAcf
-	NGus6jkkyOw0J7xzL6sQ34NA85h2rI9kOhz5cAp8/XR16KIt1TD9/EXBFRzezA2tHd70kRjgpB7
-	T0Bi0FUyQflkm/PZS79AG4acx97jtoeSvZxsm2GJYYdz7WWOPEL4N3ym86hYa/kU=
-X-Gm-Gg: AZFdTZe04EMw8wO5e6qKwEb8Ukh0ZdY9rdE5ZeQm7Wrp8KRvN1cmhvUkhr+73ouTxfM
-	XJeaUOIfLDhmq33YsAUUZ8wJJyXu47E1zZ4yitGVZqTTth6N4uvhgIZowH1Prq9z6Rv2NeK8AsH
-	P3MkQuRdHGFmM7RLiP+jgEWsgH3TEP5SDKkzUw3k9HDmy4BYAs8ZVs0c9OvGXVwsUGsMi0CnSOP
-	2nvLn64BljK7ZBA7qdC5mJlfDjI1AVoCUDQAcHfWURRy5k2wFLQiIxWc0TbMCgRzLYVA9S8OCln
-	MiWyxmYvlqYlQjg/PA4P0ybv56TZ1rVu7RjPZIc8w6CSn8zohg3YBRp2oM2JxsLquy8pcsG0YdY
-	WWoa92MR6J6kQVUykgu6Uzg0SsSvOaJCXNhQxG1IlWpqikbdgoDrKJs9dtAQFRt8+J2WmvTqKoY
-	BwR5I=
-X-Received: by 2002:a17:903:1986:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f42c34f117mr24204245ad.3.1796808598233;
-        Wed, 09 Dec 2026 01:29:58 -0800 (PST)
-X-Received: by 2002:a17:903:1986:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f42c34f117mr24203985ad.3.1796808597763;
-        Wed, 09 Dec 2026 01:29:57 -0800 (PST)
-Received: from hu-gkohli-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.51
+        bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
+        b=yYZ8nNjgq7iSnRgiRfo/2v4sq0yrTdjfpYOn6yl3I1lSQpXpf29PQEN2DPm2Slv3me
+         U7melOHq4KY+mG75DjWkOiGd16R3NEa0a7iKOBfErY2z6elleH5Y88s9k29GjjzXckSo
+         V1ETKGFo3ZxpegfCr/9Jr9P3fepfNhGLghohF/0+IvAWSOvbgmYJzBDf+aBr3v8z+aLh
+         +/WgLSaqocopbb1xbfwMt9UbuD6fV2Rn+I8kVk0oUpa+9js4I4HV11bbs/XL8UiAKOsH
+         ULNg5/nMZqr+Ztbco612H+RP+KKRnrskKNLVnX6qG2+CyhmgrTaK6azDsdrWuUcClIsn
+         4QQw==
+X-Forwarded-Encrypted: i=1; AL+hErFjFcmdutYtrtk9MQPq42FM43N9E3G60RlS2CaTqqMhxeMs98H+T/uEpesiCg+WwEMYa6Co3V9MKdU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFP7pvM6V9Tt8naQ0IBo+MGlMfv9rou/wYmF64CyFU3zMjB4FN
+	tTfkUSO50Y5AW2d87LJEnxAibiY5htNW7dotFZ0JfFZ3CldQD8nLr+vECHOVJzQtWUQ=
+X-Gm-Gg: AZFdTZeq/tXUHxnnoPB28gErJ/2KwtDSnPYWvvC3S/7+IZtKBdS65vkkOtUUU4tAJyi
+	80zWF4ld+tLbwtmz6ridmFrD2rBnJYDrEg0+mEE8ag5+mupcqvuHh/PlJNjldj9nOF7jQiRES2t
+	hMyMHQ28fM0s87nbjdlJuGcsSm88gcR8gGPEu4KkpRZeYOwZLC4/aUy/ioSnBnIal8nI7T2QQoG
+	XkD2evW6gU72azfJdqbq1h2buTMTSBXs6FQpJOjZqdN/ql7rGp8cU++NClIRAXiTdLBHFwy/9il
+	Qh9/fF5xAdlFF0e4HHEDHpRT8RL+//IwXN31OvK7lW/DaEqr3U7oSzOPJc1oEY7k68PQhOJB6H9
+	Xjn0IS2vIqduMnUhocF1ItMTpi8I7W/swIkH5JzA9Xcyczg2wnowTzXhRVOszU1WYZdbkaRFsnF
+	28WK5lm1yRrzd5f8p5PGl5CfDl7WyXiVHgTx4hB7OfmfOgeAaLl1d9fvjggp2NHXvprMIT7mXCv
+	YuXRgQ0qDFlT3Tkvz/BZmGlBAX/fuLEsBaEHkuzKwTAz6thQbLbc05XHosVqed8KQMO4Yn8RwUT
+	AuImQm52IXB6Nwe4Q8SxC4A8ozuRBlfutfT/kg==
+X-Received: by 2002:a05:6512:2528:b0:5c1:4e18:39d7 with SMTP id 2adb3069b0e04-5c3b4bc648emr581619e87.12.1796808823355;
+        Wed, 09 Dec 2026 01:33:43 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462d1d5sm418736e87.84.2026.12.09.01.33.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:29:57 -0800 (PST)
-From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 14:57:35 +0530
-Subject: [PATCH v4 6/6] arm64: dts: qcom: hamoa: add thermal hw-bin support
+        Wed, 09 Dec 2026 01:33:42 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:33:38 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axkgGDTgQJ40Y-BH@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axat0UH0kEm5JNpL@FV6GYCPJ69>
+ <axkDeGQRmONSOvmj@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -116,498 +109,33 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-thermal_bin-v4-6-5edbbcddbca1@oss.qualcomm.com>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
-In-Reply-To: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>, Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>,
-        Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808553; l=9277;
- i=gaurav.kohli@oss.qualcomm.com; s=20260302; h=from:subject:message-id;
- bh=f6efmIxf8DYbcQ7eUBZLr8x5shspsUmZ5PlUWEkmACA=;
- b=1hMinD+0bTL12mFYBIw3BUPWBDwcPTWyeNzPYxAOPRNj9Ou9ddUzPKFh9otfUsweGhA9a/WEu
- TM685O6d942AFTpRk5yAc6FtwyKyk7dPfOUuBv8BVmaM6G5tLloVrkY
-X-Developer-Key: i=gaurav.kohli@oss.qualcomm.com; a=ed25519;
- pk=IdNsqe8rWsF6dbpGHfwPEH9zM0nbOdRH72HxUT9qPak=
-X-Proofpoint-ORIG-GUID: XNt8D6e6OjxJiBEh6PUOJTLkoFoegx1J
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXxSWpgzFHKbs8
- H/YLhrWgs1v2aONWoHQ0pxR2zFsQVSi/jVnthRlrETPy1odtdUJ8Pch3XHLziFegQ321hXoneJl
- a+7Yx3C8zvPt9ZbxYjfpgSd4lw1zCfxrMXkhJXbZ2F3VzotxK8ozwd55rvSkPpFNp+ccP/l1YOa
- N8yk+v79Kwm+mqybkq+Up7tyMpPds95RLDHAMbyK27i75TlDFksBCmB6rp0A4kjg9aSxj1QtSzM
- CSPj1n5DL92sMfXWYDxtFnIT0DD/DG+MdbGo2lFgUvEvw4SRV/ClqUgStn05QeFLmXTKV+BdlAj
- mHUIHcmkpoxh6ncM2jVbArt9W9SZKTjCaN7qfdm9NUrd0o1Xrt/WHUGsI+gVXZBtoDOInpzHrvN
- HvuKDBSw2/iSqwJzDwOte/1IfsymP6nqlRhwuUmvYpdDLtaRWPPh9aFVBHWDzfGC+QsUCgeZg4M
- OQC9M8es6iC/G26kp7w==
-X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b191f96 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=UVWJ4RdeRN2yxVP6ZJ4A:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: XNt8D6e6OjxJiBEh6PUOJTLkoFoegx1J
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX/Vfd7UJXnAE2
- WfM+xNIo9m+2jzkBc3mIN3/uY9Xo2vv57YqXfXcS/XhWxtLPx5FtEQ52qxu+GEyHUyCgSoU82dn
- +Rjq8UVRkp91/0xagFHCh7/bqs29SrE=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090034
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axkDeGQRmONSOvmj@kernel.org>
 
-From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+Wed, Dec 09, 2026 at 08:30:00AM +0100, jarkko@kernel.org wrote:
+>On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
+>> >Measurement registers
+>> >=====================
+>> >
+>> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+>> >when the current locality is not allowed to extend a register.
+>> 
+>> Did you think about NV indexes measurements (TPM2_NV_Extend and
+>> TPM2_NV_Read)?
+>
+>I thought about this. Yes, but they are an expensive resource.
+>
+>Side-effects are numerous such as the loss atomicity for doing quotes,
+>evidence bloat and slow as hell roundtrip time ;-)
 
-hamoa-based SoCs expose their manufacturing bin in a single i-temp bit
-of a qfprom fuse. Add the i-temp nvmem cell to the qfprom node
-and wire the tsens controllers to it so the tsens driver can feed
-the bin to the thermal core.
+mr-selection field is used during query by userspace to explicitly
+obtain atomic result for selected mr. TPM2 provider could check-refuse
+that for NV-index-based mrs.
 
-Use that bin for the GPU passive trip points so industrial-temp
-parts keep the higher 105C threshold without a board-specific
-override.
 
-Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-Co-developed-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
----
- .../boot/dts/qcom/hamoa-advantech-som-db5830.dts   | 66 ----------------------
- arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts         | 66 ----------------------
- arch/arm64/boot/dts/qcom/hamoa-som-db5830.dts      | 66 ----------------------
- arch/arm64/boot/dts/qcom/hamoa.dtsi                | 42 +++++++++++---
- arch/arm64/boot/dts/qcom/purwa-iot-evk.dts         | 32 -----------
- 5 files changed, 34 insertions(+), 238 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts b/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-index e2c2a162c999..ea29ccbcb0df 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-+++ b/arch/arm64/boot/dts/qcom/hamoa-advantech-som-db5830.dts
-@@ -95,72 +95,6 @@ &pcie6a_port0 {
- 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
- };
- 
--&thermal_zones {
--	gpuss-0-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-1-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-2-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-3-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-4-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-5-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-6-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-7-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--};
--
- &tlmm {
- 	usb0_dp_hpd_default: usb0-dp-hpd-default-state {
- 		pins = "gpio122";
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts b/arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts
-index 561d16b64213..7cb30861b5c0 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/hamoa-iot-evk.dts
-@@ -1482,72 +1482,6 @@ &usb_mp_hsphy1 {
- 	phys = <&eusb6_repeater>;
- };
- 
--&thermal_zones {
--	gpuss-0-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-1-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-2-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-3-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-4-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-5-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-6-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-7-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--};
--
- &nsp0_alert0 {
- 	temperature = <105000>;
- };
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-som-db5830.dts b/arch/arm64/boot/dts/qcom/hamoa-som-db5830.dts
-index 1697e908fc39..9e018ee0e503 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-som-db5830.dts
-+++ b/arch/arm64/boot/dts/qcom/hamoa-som-db5830.dts
-@@ -46,72 +46,6 @@ &pcie6a_port0 {
- 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
- };
- 
--&thermal_zones {
--	gpuss-0-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-1-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-2-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-3-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-4-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-5-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-6-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--
--	gpuss-7-thermal {
--		trips {
--			trip-point0 {
--				temperature = <105000>;
--			};
--		};
--	};
--};
--
- &uart21 {
- 	compatible = "qcom,geni-debug-uart";
- 
-diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-index 7d540e839452..1d01f8edc701 100644
---- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
-+++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-@@ -2762,6 +2762,9 @@ tsens0: thermal-sensor@c271000 {
- 			interrupt-names = "uplow",
- 					  "critical";
- 
-+			nvmem-cells = <&i_temp>;
-+			nvmem-cell-names = "i-temp";
-+
- 			#qcom,sensors = <16>;
- 
- 			#thermal-sensor-cells = <1>;
-@@ -2777,6 +2780,9 @@ tsens1: thermal-sensor@c272000 {
- 			interrupt-names = "uplow",
- 					  "critical";
- 
-+			nvmem-cells = <&i_temp>;
-+			nvmem-cell-names = "i-temp";
-+
- 			#qcom,sensors = <16>;
- 
- 			#thermal-sensor-cells = <1>;
-@@ -2792,6 +2798,9 @@ tsens2: thermal-sensor@c273000 {
- 			interrupt-names = "uplow",
- 					  "critical";
- 
-+			nvmem-cells = <&i_temp>;
-+			nvmem-cell-names = "i-temp";
-+
- 			#qcom,sensors = <16>;
- 
- 			#thermal-sensor-cells = <1>;
-@@ -2807,6 +2816,9 @@ tsens3: thermal-sensor@c274000 {
- 			interrupt-names = "uplow",
- 					  "critical";
- 
-+			nvmem-cells = <&i_temp>;
-+			nvmem-cell-names = "i-temp";
-+
- 			#qcom,sensors = <16>;
- 
- 			#thermal-sensor-cells = <1>;
-@@ -9026,6 +9038,12 @@ gpu_speed_bin: gpu-speed-bin@119 {
- 				reg = <0x119 0x2>;
- 				bits = <7 8>;
- 			};
-+
-+			i_temp: i-temp@180 {
-+				reg = <0x180 0x4>;
-+				/* bits = <offset width>: 1 bit at offset 0 */
-+				bits = <0 1>;
-+			};
- 		};
- 
- 		pmu@24091000 {
-@@ -9948,7 +9966,8 @@ map0 {
- 
- 			trips {
- 				gpuss0_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -9975,7 +9994,8 @@ map0 {
- 
- 			trips {
- 				gpuss1_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10002,7 +10022,8 @@ map0 {
- 
- 			trips {
- 				gpuss2_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10029,7 +10050,8 @@ map0 {
- 
- 			trips {
- 				gpuss3_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10056,7 +10078,8 @@ map0 {
- 
- 			trips {
- 				gpuss4_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10083,7 +10106,8 @@ map0 {
- 
- 			trips {
- 				gpuss5_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10110,7 +10134,8 @@ map0 {
- 
- 			trips {
- 				gpuss6_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-@@ -10137,7 +10162,8 @@ map0 {
- 
- 			trips {
- 				gpuss7_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <1000>;
- 					type = "passive";
- 				};
-diff --git a/arch/arm64/boot/dts/qcom/purwa-iot-evk.dts b/arch/arm64/boot/dts/qcom/purwa-iot-evk.dts
-index 2465d35f1b17..8ca8187b36e0 100644
---- a/arch/arm64/boot/dts/qcom/purwa-iot-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/purwa-iot-evk.dts
-@@ -1236,38 +1236,6 @@ right_tweeter: speaker@0,1 {
- 	};
- };
- 
--&thermal_gpuss_0 {
--	trips {
--		trip-point0 {
--			temperature = <105000>;
--		};
--	};
--};
--
--&thermal_gpuss_1 {
--	trips {
--		trip-point0 {
--			temperature = <105000>;
--		};
--	};
--};
--
--&thermal_gpuss_2 {
--	trips {
--		trip-point0 {
--			temperature = <105000>;
--		};
--	};
--};
--
--&thermal_gpuss_3 {
--	trips {
--		trip-point0 {
--			temperature = <105000>;
--		};
--	};
--};
--
- &tlmm {
- 	eusb3_reset_n: eusb3-reset-n-state {
- 		pins = "gpio6";
-
--- 
-2.34.1
-
+>
+>If they are used, I'd have a some kind safety explanation "why this
+>ought to work" somehwere, and write all down.
+>
+>Br, Jarkko
