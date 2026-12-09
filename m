@@ -1,113 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799699;
-	b=2EOb02o5pTkSsXHoM5rg2jimK/bYrcBVycCYDSAqhRrBjsSiKqbWyhORTAq+i9HWd2Bx
-	 /nSwmviyGJqN4UofZzrT4paD6vJq7GwzpdaRzXQuWvuKtGAEUDbFOTecHcghMGlYbwSWz
-	 Yhtzc8rGA2QmQ+7oQXmyqp7UvB7EVg4Y/mP7fz1W9JtkaVGliw51gimZLsrCx4+4xYcDm
-	 t5rW7kMDgfC0Enf5PbfqYcfLO/HGoq46YObPc2xyrpRfHOgvfv3V9Br+Hjm45lPI2grBU
-	 Yujfto/eKd9IAYZGlGnYEvybFGx72u8DogjVQSEJLn6+Pac25mgzidQxjoLx43NIkhA==
+	t=1796800447;
+	b=TTT3KYdximPAD3dEYNcLfoBmgqOih5GtLZoZxt6Tw4q15O1WI3vlZrgGBovF7jxPIxfc
+	 taUkRR5yCW5lGmbjPwAeL7YIKlrg192vNPTgz1+5DOaz2ahRe//uUTOimR3ZdlbQ4Fiup
+	 ur0nyN6CMpcAhQ781NApnyzjaFeXrrPrYkFWRWkWl0HQB/o7d2S8W1gZL+kncNPmvyt+b
+	 e5Au2WTFfzidU/W4lLfP8QUKTjhW1dKzC03SpwZPVDtSZm9unhD+pY1H/hZ053WPrCeLf
+	 NqFRXBiVf0gbErlgnwnmy6JUipw0ECtSEGlA78F5VqHm+rkHq7Mhcj1NHWXiX/PnYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799699;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cdWfpy2tGaYuQJSuyqZrq1FShAA4Bb4QNUUD/HGDKMQ=;
-	b=eNUteZk413VtwgDXYr+49ePiCz5rULTXRvUKPViKT+t8xxBrCj3wfw8S/d6BCml1A7mI
-	 8E/0fz7RXklV3sKAvTsW7sG5k9JA7srhMdEwHgMJCOsLZy3B/DedT2li1S/xslU3USZH6
-	 8RfSPXoB7SmBkkeIhQAnLrB30MC9W4bPNWQPguBBP0i7CzofTZIbhQhWfwdfetWncbJ/4
-	 ZG6LlyGqUv5/quJ3XR/P15jkVt75GnIWi3MuwdYiK/DIJSAQ+huAEHQdR+VP99W0kAWxk
-	 CpTZLLhbhSLh4eQKw0BTqba7iQ339niaQr0CYg2rOkgIpXCkbZL4XrHK1ABWPYmemXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800447;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Uld9mGWHW4n/lPo6+Cs9aZu/izQSEJXih72VwYc/fbk=;
+	b=IdCJN+PRIW7moiy9M2FYGar06+7fUQFuzb6+LjpkNPjlYrZWMFbvVzbm67GmJHX0/q/8
+	 5UBvymhbU6vH86e9tl+dCaJ9l/pZrc03OcDLmzqs0YoWYGeVqC33H9NRiqnjpl3tUn5dz
+	 Ig97O/EBL/1hvTPTtXgmFqoOczybnRgQ/NDemdlvB1mme7CVvtYa0ASaeJ28pvcQiIP5K
+	 RmF2TQRSeACYIjKL7SXuM79QnRPd3NxVv2Zf4hVOZztIlmaWKO7IJYxjD0f+R5t7ux52z
+	 BAKxTgImtgcMN/Q3oN0TECBGg8kfU3eQ+fvvpJ1FMGsTHgsPJunF40Xc1pkf5SE/tqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlUAlUex;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ablWcjPe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E0F5606A31D;
-	Wed,  9 Dec 2026 07:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5589606A32D;
+	Wed,  9 Dec 2026 07:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlUAlUex
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55B071F0092B;
-	Wed,  9 Dec 2026 07:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799699;
-	bh=cdWfpy2tGaYuQJSuyqZrq1FShAA4Bb4QNUUD/HGDKMQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AlUAlUexzV3OnTUescLvM6W++tHB+pPp8SyymijXwoau+1jllCWO4UGIMEn15M1/7
-	 p37mBEZc5ZjJlTs4//dcj90MBPj3n/PpcfNDxcSzo0xIiiKSUNYakI0sKBWBZFF0b1
-	 hodG+rzRj0cLa9GVZhvmokD4wmD+UPIUUD9+B6FqPcEcP+VhmvNddxkQT+ZqaUiYXu
-	 JGPYqM+zVyE1MqqS7c3YytJ9mWoluVzP+BcyZTIkdwN4utudhzbgbGOyreUGWGHD/p
-	 UDVMPpOeY2aQZxgL19fGXRWPZ7/jaIVGUEvi1IM4riL9OzbxgIg7hbBuu27WzLKqid
-	 sISsieEOxKcFQ==
-Date: Wed, 9 Dec 2026 09:01:34 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 14/30] runfd: Add core infrastructure
-Message-ID: <axj8zmW30QV7K2DE@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-15-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ablWcjPe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B1A1F0092B;
+	Wed,  9 Dec 2026 07:14:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796800447;
+	bh=Uld9mGWHW4n/lPo6+Cs9aZu/izQSEJXih72VwYc/fbk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ablWcjPe9K/UqQJp5X8O5b2PQjxq0nMNuzpFPQmhDtgsznsQuPMKd4qZnG7ik+wYn
+	 VZ0FOYwjjbZ0F4bnI2Oz6V2UHJ81wGSuG20Nab9xXPerUm6QF8LUHdZmp/0HzLQhMW
+	 FPCUEOjgfRM/CPILYygg6dmnNQ+uNU4paBHuiNjQ=
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,68 +46,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208144501.1176622-15-jarkko@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/2] docs: coding-assistants: Tell assistants to
+ search the lists for an earlier fix
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, 
+ arighi@nvidia.com, rostedt@goodmis.org, tj@kernel.org, 
+ konstantin@linuxfoundation.org, ljs@kernel.org, 
+ laurent.pinchart@ideasonboard.com, kernel-team@meta.com
+In-Reply-To: <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
+References: <cover.1796791543.git.chris@chrisdown.name>
+ <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
+Date: Wed, 09 Dec 2026 07:14:03 +0000
+Message-Id: <179680044314.1798211.6902165268888980152.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=598;
+ i=konstantin@linuxfoundation.org; h=from:subject:message-id;
+ bh=iChsatrgwnhDEPAdXO0vNNqxQZ1EyABre3Vufn+ml/0=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIl/u9ZuSFA4Kl2fXWeho348UmbSm+de2WS8OzgtUm8B
+ kYJ2sZVHaUsDGJcDLJiiixl+2I3BRU+9JBL7zGFmcPKBDKEgYtTACbC9pqR4YboM9meaQ7Tf8m/
+ 2/cuyCmmu9xhTezKiT9v/TkkeOqMuR8jw5Tja6ceLDvPeWixbDjrqsj66w4GNwW4cgSLrue6PMy
+ 3YQQA
+X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
+ fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-On Tue, Dec 08, 2026 at 04:44:44PM +0200, Jarkko Sakkinen wrote:
-> Linux namespaces can be created and entered individually, but userspace
-> orchestrators lack a single control object that binds a full detached
-> namespace set and an init process lifecycle behind a pollable file
-> descriptor. Because this object manages process lifecycle, wait and
-> signal delivery, VFS mount delegation, and LSM state rather than
-> representing an nsfs namespace entity, model it as a distinct run
-> abstraction.
+On Wed, 09 Dec 2026 01:26:28 -0500, Chris Down <chris@chrisdown.name> wrote:
+> This would have helped recently with a sched_ext fix [0]. In that case,
+> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
+> fix, and the patch was applied shortly minutes after it was posted.
+> Unfortunately it then was backed out shortly afterwards because a fix
+> for the same bug had been on the list since May and was acked in June
+> [1].
 > 
-> Add struct run, its lifecycle states, reference counting, uAPI
-> flags, and anonymous inode file operations under CONFIG_RUNFD. Drop
-> active and passive namespace references on final release, send SIGKILL
-> to the run init thread group on final file release when
-> RUNFD_AUTOKILL is set, and report POLLHUP from poll() once the run reaches
-> RUNFD_DEAD.
-> 
-> Make the existing clone3() architecture opt-out visible to Kconfig.
-> Do not offer RUNFD on architectures that cannot start its init.
-> 
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> [...]
 
-This needs +1 state:
+Reviewed-by: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
 
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index f2e0670d87ca..33aa1b599570 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -63,20 +63,23 @@
-  *			``RUNFD_GET_NSFD(CLONE_NEWPID)`` and
-  *			``pidfd_send_signal()`` are enabled, and
-  *			``RUNFD_SHARE_NSFD`` returns ``-EBUSY``.
-+ * @RUNFD_EXITING:	PID 1 is tearing down its PID namespace. New joins,
-+ *			PID namespace lookups and run-wide signals are rejected.
-  * @RUNFD_DEAD:	Terminal phase entered after PID 1 exits and the PID
-  *			namespace has killed and reaped all member processes.
-  *			``poll()`` reports ``POLLHUP`` and
-  *			``RUNFD_GET_EXIT_STATUS`` reports PID 1's exit status.
-  *
-- * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING and
-- * %RUNFD_RUNNING to %RUNFD_DEAD, reverting from %RUNFD_STARTING to
-- * %RUNFD_NEW only if the initial bootstrap fork fails.
-+ * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING,
-+ * %RUNFD_RUNNING and %RUNFD_EXITING to %RUNFD_DEAD. Only a failed
-+ * bootstrap fork reverts %RUNFD_STARTING to %RUNFD_NEW.
-  */
- enum runfd_state {
- 	RUNFD_NEW	= 0,
- 	RUNFD_STARTING	= 1,
- 	RUNFD_RUNNING	= 2,
--	RUNFD_DEAD	= 3,
-+	RUNFD_EXITING	= 3,
-+	RUNFD_DEAD	= 4,
- };
-
-This exposes also a majorcoverage gap in kselftest. It should have
-multiple artificial run happening concurrently, and probably with
-randomized start times.
-
-Br, Jarkko
+-- 
+Konstantin Ryabitsev <konstantin@linuxfoundation.org>
