@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808247;
-	b=m0kfaOidY5YHtwYUEsYWJCjJN+LpKgzJAmxg17S4Q7utTN2zaYfggJkRPKKBTySDGZ6N
-	 DJ4O+l7CLzb7XJ2QS8Dm5mR+ZIR7fqDUxeqUdUpJnQu+WoDaMIpyArN3jc9ttGQu4E5TZ
-	 bBanFRj3uQxGLNvy+XXxYaGnszIUm/P26ubNDUzW7++A7HEfwG9Ln2b3wjdIQapxMn27V
-	 ZmNxEKNf2SSNbK8cdlea6cIYTy1CkOlj/u2hjVV/TBbOUWSEQpaWn+0xuA89LgYdv6nBI
-	 4+MpGSOpFsSe+e22dm3gaRoyB5eUeAwLmFDgZY+Qi2sRYYtFdUREsFD9nAgqfUmb6xQ==
+	t=1796808270;
+	b=4mGJFvGfy8ubk0EHJY3QCbsE4TTMBH6r5mqZoXt8r+Gy/ix4ilVnvqI9lMZcMEjmab5i
+	 7lE8vGvApdumskOqRxIXTsliidxueRYALoZXgT4mKp4aNdWAs1kIBvHIIYNRCXdl7w0mo
+	 U8Zq3I/JyAMKVCaqy254x0KN91vdKOIH86sOLsMvIQ94ejL1LfNyzGELRY66uofFnorkY
+	 PWKdtKpXfG00wW9Sc8HJy+wuUW7jZsCZi/NwBUGmQUWx+ZUEv2RJGlFqKABCqv/WsoJ4W
+	 A6jpBtzzsoheWyRoMXTCT85Acq2hnyNAzoWtk0Y1c+xMQWj8quthRSkTt4wYbmzYN9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-	b=SE09DFNtk6NEyZW4YJFoZJcWxldwNadgHfJB9V1UjBGx4Dcz+tigz2fnHF0tQdkwQKVl
-	 bEWjwXa7165LrqjgC9SDjfZycEXUSVMHnITPaWlZR7zV5CbDng+rozPDwTdn2U0rfSAWm
-	 L4Q9ZSPdk1wnjoBuYl3vnwtjayonXJLgmL54nykeyBEb5C4uLYYqPzfuf3QjGbvakEX2E
-	 DPFabJ25Uf+3LeIBDeOW63Sltjy6qmrgjp0r+0Z53I9oUYlFD74196LMH1ol4RsdZsFSa
-	 ZslbypC1wl41MS6/lizu51YInBV4MveV8HFPuTEnZJ47qwP9qJY1YebOJaNjlex8PVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808270;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/4yPgLCVcwPhm66xKOQJ17xzYxzrkdLNZzMIba7GO8g=;
+	b=O9Mi6XVSKSCYPZ8RVxfwWNBjXzyIQRJ3YxfqX3HDpqzPzzPRo+OhOY1V1wtdozw3shQ1
+	 Txms5/E4gBRzlTiDQDIApn1hVo7qLax7WkM4vJem8IPuMfSTPxBgx1zQcSMlOT0mhzXx8
+	 pzZ5YCntcV2nF41Svm8zpGTz6pXVN/LF2hFAwQlhluEaNNp58V2lFn+qczXN4c68gyf0N
+	 wZiZGksLl3ULUB6/Cw3DxP0j3AiWEkbnE+QoG5BiV+nqJGOhE3dD5I3uD0XX1BO691lGq
+	 exWkY4OEILPX2J/nNQqxifwt59bn7oRhRzXbDehkK4S+0yWxvjSkJrtfzgmwWDDZ8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hkseM6Ed;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aMvxliTB;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8940606A334
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8940606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D626606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:24:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D626606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hkseM6Ed
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so6486525e9.1
-        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 01:24:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796808245; x=1797413045; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-        b=hkseM6Ed96IGScKgGEwspqww3CeBJGH5BZjfmBRb5mGJsUF3SPer1wFAVLQkZdYAqh
-         0Y91uiDMn1eGK0S05rEC5MgJuU+M3lLWChKNysuSYsFSD5piirzao6SD7nt+a6ex7gVS
-         Liy3rIGgN5wsX9U/DwoTooYK63s9s2ROq6EpvX2HFF5tNa3k4wpEmk0kQMW285B1hQpR
-         QGkBvUWVdvs4cHqsn02ck+mgvJ30A1G5qd5hQ4TN/bJz0pjpmt5C1WV7zYYHsvBtznah
-         JoOA1j3WS4z9bKheuAOU0YVxyoomAUv9BrKDH1yKr/2wJk6KdgqbebwaePL75tYVVTQI
-         E+rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808245; x=1797413045;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=475GpAh8Vf/GzPh8q/tpkd5RgH8GSo0mDbOW9O+6uwk=;
-        b=HvDLULoy+85SVKBa3Ci61hhfNAdPL91aKD0p40dvVrHmdEogMtMuJsAGSqC2cu3DQV
-         qLGoFEwI9evvW7hlR32HJ6WV4bCnxu5rm1BWsi2EuhBOt+cXjxXEyCeTSizMVfOSmUVC
-         c1QQvefWAhTQGVOKMrOB+YKjUIKt17W1qkpsLyU0oX+hN5etyziDIDND6l4D2lBP5nMF
-         rM/7Y497dcf+m5LUCK8lAP5TDjQ1ZHqWfHNjaL2Wy9VVpaiIbBZn2DQp/nQdV7qF9yk7
-         ACl8Fts0QlZovCrODpYnimjbZmNNY4BTRZHLCl4yWG0rKfiGDIqX+j2pysUnRGH1Pz6p
-         mhsw==
-X-Forwarded-Encrypted: i=1; AL+hErEPdJDHbzeQrEmyFVzbth7Iij7W4gkMaoBX2NFo7o2ZXOJuYd+TFv/0gqc288uH9Pgrak7cO1ALILk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hg0nQb/eMN8YD8z1IG8oM65s4i29fwT8Tzq4MLAYvfagas/26
-	/Si9IftlzPy75wVh3pfwmg6L8bcl0rmhC0aLhu7SzShVi3Th5OVHJpSe
-X-Gm-Gg: AZFdTZfaczq6Uc4DrN0c+FCAlsYBdwX2kuIcFhdR8pLO3IIXnoJ/WZsSXNRWgV1gLPD
-	X/eCxZmOg/QZS+uETP8pY6UknI8qtfIExzaT7Vr/8bY0LZtIRYWcCm7Z/9W4aF/81SqwbDPiTh3
-	VMu7DGrLL+ZWXWs4jFeUtQorWigaok8NCOAtVR1h6wFgbdWhS4i73zgONxiDfzOroep6yfaHUUQ
-	URXiOXHNrRD7CNL6ww+jkNxyw5HH8UtSVb6AAq2Mug12QGThY3DaeRmIc+6dmS9tTsyycPqWgsT
-	/rJh9wyiCcqu4iojOPnWuCES94DIY3dBb0LA29pQ0hx7ffRLf01JVC6pWn1FKKELO+dsdyPOzY+
-	+JEc+a1bRKGJrYaV7K77SmXnRxeE2S22noEuxe0mjpb51vnfCOYLp7CdWTOHzKBcYIAdPnHZ92d
-	e4hlX+8MBmHH0QBLOsBLTOg/8WyIbTI8IUsjN8wjIrmK7roKRWdncqXzpkjaX2OOg1a9n3bC2fA
-	s+DgNtemyLrXKlwDmIuRikC44Vy/1oigrjyGyw2fBI08WF2GZZjRdIE+rdbSGeE6zwF/7Qc0VlD
-	85MaCPYKAKPpnabXlk2CUVEofsdO/2uPxqWeTliYVrMhtXZ8G2q3DBxz248RvCrAt1p4MZj2haV
-	F
-X-Received: by 2002:a05:600c:198a:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc0ed0dd74mr34720085e9.3.1796808245012;
-        Wed, 09 Dec 2026 01:24:05 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0edc66a1sm32988415e9.2.2026.12.09.01.24.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:24:04 -0800 (PST)
-Message-ID: <6c69d72c-9dd5-48a9-8b68-09f37c95eaaa@gmail.com>
-Date: Wed, 9 Dec 2026 10:24:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aMvxliTB
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796808258; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=/4yPgLCVcwPhm66xKOQJ17xzYxzrkdLNZzMIba7GO8g=;
+	b=aMvxliTB1IVEuM6o4Mt6bKixOnkMo/ffJ3wLZGd3ZKt2b5XOmBSmPzt6NyBhSZaXJO1SDqwyPrR1x8f+9D1beLYKWkFzIVqKXqZkA1g73fEULr9KH3n8utZQh5HDQcbE4jonPX0ZmuSzLpgkjQ+kGcanNhVcF0/ahgXKykh/e6g=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtHO5x_1796808257;
+Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtHO5x_1796808257 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 17:24:18 +0800
+Message-ID: <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 17:24:17 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,91 +54,60 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
- sharing
+Subject: Re: [PATCH] Docs/admin-guide/mm: fix shmem THP policy count
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+ Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Zi Yan <ziy@nvidia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org
+References: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
+ <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 3:50 PM, David Hildenbrand (Arm) wrote:
-> When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
-> between vma_prepare() and vma_complete(), and hugetlb_split() unshares
-> PMD tables in the PUD_SIZE interval surrounding the split address. When
-> we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
-> unshares PMD tables in all PUD_SIZE intervals that the VMA fully covers.
-> 
-> However, on ARM and PA-RISC, vma_prepare() takes flush_dcache_mmap_lock(),
-> which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
-> mmu_notifier_invalidate_range_start(), which might sleep. On s390, user
-> space can make ALIGN(vma->vm_start, PUD_SIZE) in hugetlb_unshare_all_pmds()
-> overflow to 0.
-> 
-> None of these architectures supports PMD table sharing, so there is
-> nothing to unshare in the first place.
-> 
-> Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
-> might sleep in atomic context, and registering a hugetlb VMA in the
-> topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
-> time with locks held. It doesn't make any sense to try unsharing.
-> 
-> Let's fix it by returning early from hugetlb_unshare_pmds() if PMD table
-> sharing is not supported.
-> 
-> This has medium urgency, as unprivileged user space can stall the system
-> for a long time on s390x.
-> 
-> Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA split, not before")
-> Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing mode")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-LGTM:
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+On 12/9/26 5:13 PM, David Hildenbrand (Arm) wrote:
+> On 12/9/26 08:53, Zhao Zhengzhuo wrote:
+>> The paragraph says there are seven valid policies for
+>> transparent_hugepage_shmem, but lists six, and shmem_parse_huge()
+>> accepts exactly those six (always, within_size, advise, never, deny,
+>> force).  Fix the count.
+>>
+>> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+>> ---
+>>   Documentation/admin-guide/mm/transhuge.rst | 2 +-
+>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+>> index b187d618452f..fd427d44f822 100644
+>> --- a/Documentation/admin-guide/mm/transhuge.rst
+>> +++ b/Documentation/admin-guide/mm/transhuge.rst
+>> @@ -389,7 +389,7 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>>   Similarly to ``transparent_hugepage``, you can control the hugepage
+>>   allocation policy for the internal shmem mount by using the kernel parameter
+>>   ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+>> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+>> +six valid policies for shmem (``always``, ``within_size``, ``advise``,
+>>   ``never``, ``deny``, and ``force``).
+>>   
+>>   Similarly to ``transparent_hugepage_shmem``, you can control the default
+> 
+> 
+> Yeah, why not
+> 
+> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> I'll pick this
 
--- 
-cheers,
-jose a. p-a
+Sorry, please drop this patch. As I discussed with Lorenzo before, we 
+agree that the 'deny' and 'force' testing options shouldn't be exposed 
+via the shmem kernel command line.
+
+I sent a patch previously [1]. If you want this patch, I can resend it 
+with addressing Barry's comments.
+
+[1] 
+https://lore.kernel.org/all/eeb806b057f2097a4d8d2edcb9ccf850aad8f38d.1789701677.git.baolin.wang@linux.alibaba.com/
