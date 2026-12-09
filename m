@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797588;
-	b=PmDQS+X5Vd/4JGpoYsLj1LwJ3j37eyT0YGQanTcdPzwTs//9jE8jPrx+RUC1QmXelhn/
-	 W0u8Ft4sxqwUKtyE54vqG8qi1HsxCgblFqGvocFFCuj5DRoRvpR4mXnmE5H4W7q4GvcJJ
-	 bf7YNAynLpkKosIViBaQWzu8nM3y4pARRiHpaLv3Rv2fOcAqjLseo+PlGvUToF8g8nQTp
-	 36TKhtNMUYEGzq4uFKEugUFHW1FQXb9dOLa3qyDn0VcHjHB3Vljd85T1kx6vZnrjMUi0z
-	 b2v7EpQfvr3Qvl7KPR+aNgooSHMlsUQqAO3aKshrbhujpCofHUc9gY5s183CXr1coIg==
+	t=1796797591;
+	b=2pAfdMKbwBMdgUtyADANhqhhMxZU5HPewX1JjXjlFGnLjq5//qiq4Z9IOqwKqpu/Nhlb
+	 b6e3pX1ZqKTJEzFsH2nDyuYYOXpewLsKevua1WQYY82j8AO9a0pHISVvSOXSw1Z5ReTQ8
+	 Heod0ChaD/XP/gZ/QOAzb7U3qAzxWksx14zS0scagXsPPsSU7TOLhxt5pqZXSzt4Ajj/K
+	 RxNNtTA6ygvVbazPt8XiPXSsqEq/cS7qMWFK4nmxJZRoSYhapbq8/ySoA+EMr8zG+oAKM
+	 oPyXqhNfHbnVtbDceZdL0G3DJ2fA5vgrBaJVr7Onfkyd6WW+gNA4xQa1XKb6S1pjybQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797591;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
-	b=kQZzusYiM0QWjdy6Ttg6pYniLUBSJIbpOw8sQipb4fLYlnwEG47io461cTZLkI2CKx33
-	 ls8HcDiMnHw5K6T+ascePVLG4PLa8biEY2lZIYF2I40zVk1+WEKBdjdXFAg7rTSA/T7qJ
-	 VcPWHPNzp3KfE2KEPmZwC41hqcQE13ZUfkkxNJ1Ve/WyQPsFcM7/d9klfnE+5Z0LEwGxw
-	 s/RJ3yRkfEJML7g6xlZpJDjyGlgsmI9j4D1bkKwaCUrfspan2xvJHlEsDBHQF8Di7IZ01
-	 evHXSKuyVUIXMUQ+/yrP19Pn6HFv+pl1Js7EzYdRigGKrVcypniKQqTyWkVlVFDpdkQ==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=m1kxCdVJcOBiQXzEkCn0Ua1f5Nx2isYqOkSgIlWqfww=;
+	b=QpGCT8+9wiB/sv6ppWL08cnkUfIdfc10utpredTL6kV2OUZtxhK90YhYpxA+gC8dXrZ2
+	 F9rPgECFXKmOoER8IjBQYftiWJv4ZlO0dCqSFvE/knAyFv/qi7XFHQGMFhDKRvEFJlb3u
+	 LZs7vIy4l7HYteBRmwRwobBY7C4oKLKFSzrLNACz/SggMZtM02nACfDT1Oo63etB0bS2t
+	 QdHLLtdGIJKSrXhZ7Pq0Mj6kHO6lq4ZDQ1fcjpOc+ElTIBv7OVID+D99IY212rjHPMzCy
+	 awGkZrRTWeA6t7jMeczaxOkHKmiGdsURcaPaCjlVbDv9E5r5DkSUusvtYDKfM1yEYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bCuf+uBg;
-	arc=none smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tRFCk+GV;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D55606A32F
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 06:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D55606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011B7606A33B
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 06:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 011B7606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bCuf+uBg
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67db89857abso647945d50.0
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 22:26:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tRFCk+GV
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4e04eda5aso4658937b3.1
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 22:26:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796797587; x=1797402387; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796797590; x=1797402390; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
-        b=bCuf+uBgS+2EM/bpGPoqIvo9dFKdwP4oNnWF+gYRYAU6BYfghGyhMpVPecjdjwStiZ
-         6V9c7ZIwdfHH/1x/0eyxT4l9byBhPJBLB45QtmKl5Zu8h31/0rUnHYJMaEy5a+NLrV/H
-         vc/LNwFgrh2NlQjN5Bj6e9hzVcAn64IDhzrYA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796797587; x=1797402387;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=FZufmeG2DjNQRPk1pFVKmf5e130g84t8WDFEbdWHV7w=;
-        b=ua5lr1NmXGv2EHPLDFwzs959etmAIao8YAJapt1PgB5M0I/Eb4aRsLVv2shnM9KEGv
-         LAemiafhiukejYZUFzuh980lrIXtDXyutnXjD4prXvThfbGv8GjiWXurwICHyjZxfpTY
-         Kvz6G443OhkaKaskAwF4Pcq7ZM7xVqT8120WNCIeYh460VFhUWyemADoR88vlHhqyP7v
-         /9l/DMbIo0w5ov/tYEz9n5oXtsemOhw9XHpu/x1SIPUfJImh2JhX1qHDIbmzcaaRJmPY
-         Vslw+WgcDXiMd3Q7oCdJHMWOms2+j47XIXa5+1A5fiuJ9hDc/CcK7tEkZVMurrUjlgTU
-         Dx9w==
-X-Forwarded-Encrypted: i=1; AL+hErFlPBgqfndTl853xcMfbTJxz2xvO0x2F0EUycNAnuFdI/w6gR9iMDesZFKH+3CrnZykePrCm+anBq4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/CmzIDDYds2sRj0DTkV4ZpAOu9zbcW3OqSzPs3JHsOgu8vwTEe
-	oVuW4F6xlO1gIeJrPKVRTJUcvaxkzH9JXG3rMNTf99v/ylHAqNVe4yUD2WIqNwDws40=
-X-Gm-Gg: AZFdTZfGxw/Lt92nP0S1CMkwQLbnCpRKEPZe8OI9OppChN6CCG2ULoTfezF+8GtZBjc
-	xBk86BHj6Oo45y4BMnCgGpaSr1+ORmJkPjXkTGlI53uiVUZQoB/ts3fIKX3yKFM7hL709wvrx3w
-	e5azn8QVRQx5fFZ0+8UP+UQkd2+o7ESb15Jh3pMtMh5JW1+yfn/thVmImBQxQqnCnijaoJ+lcva
-	xkq4jjVotdi1wd85mKTCfDrddMhH99P6uElsneL1n8rA1iBG7AzP9ITXtTRU8/IaXV4stFVcFLU
-	K2ytjgwLbJWoRVfDQO7ny4NOqUA+UCUwrG5qXdoPrkbd1vh3QPs/J5OO8ovj8MbP99eFot7968c
-	NnPMkNQbdkz8VY49HQ3Q+LEyJT0QDhePeuaLExcSWR55GjDdxa199AmdURuOg6KRlXxEFxJYvUw
-	WWxkzu+0eaqdVm22XAAlqYUoAoF5HNXUQm3kXyRuzg/6lEGwozcWzeCgonfkapytLo7Wp453Kl3
-	+3JqKG2Zjcdbm2pTeWx74d52co7LhizsBGkzDdOn4c06fnUuYB/it3Unt909LGuSI1RvpU0ZTOE
-	QuzP8nlhPjhII8LpeqQi3zit9fjer68kPqfFWRRQlCHF4Q4rLkpXWg+tw70eADigI5an9T2FEU3
-	S0ukWuVeKJPy1vKq+47fbCD9VOkKi6D/Ha1EIecufEDhTQdzo14sxiu83bwmaq6sG45Vmw3B56z
-	jDnSoTcr/B4fMYFiIemLIorUx0YLumnQTy+WnzhBi4qaI2vFtBrRtlhQhZ/HxRFvWj3crY5B81a
-	A8vdJtRyDAz9lZ0eWg=
-X-Received: by 2002:a05:690e:1909:b0:67d:b8a9:2569 with SMTP id 956f58d0204a3-6802daddb48mr656099d50.86.1796797587044;
-        Tue, 08 Dec 2026 22:26:27 -0800 (PST)
+        bh=m1kxCdVJcOBiQXzEkCn0Ua1f5Nx2isYqOkSgIlWqfww=;
+        b=tRFCk+GVCiVTl4Jl6xgda5DfGx/mZywBj/QLRgYphEpGIzBvXnsWiPtOhL6IjugjCp
+         Xu2KeKaM62Cpavx7nsXViFiPnCrk03UaGVHinybmdGkDsX3rTaXTBsWwzCOSwjpp6vBn
+         yAWWuVeaCTwqPG9TVTAho0HimDwszSM4L52fo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797590; x=1797402390;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m1kxCdVJcOBiQXzEkCn0Ua1f5Nx2isYqOkSgIlWqfww=;
+        b=IgCfU2GZdmGFei1vUwoi7VFwBX4kN7010qrtWsokM6JsiS5tcIzmpmpitrcm1MTb5u
+         cHCoPk9X667OGt8KVqB6KSFm36G1haKK7KI6jlRm/37hp7A88SQ/kVjimoIJoqFPbLHy
+         W3hUBmag3vn7n0EPUyApSvkRykGQe6kTlkzdIA9klfwugehz0lEFnk/VDLh9z/lIpgvv
+         fBk09EWvCbJxLJRu4xYqpC7+yd7ez6Xois2Fwb5ufIP54tQjUH0e40WJD+YTmaiqWvnC
+         Wb5zihFRxfUMAfuW2rTIukfDzilH+h+ifDLB+vO0VxuEPUp8GIyyaVwIHYxhhde8nf/j
+         2jmw==
+X-Forwarded-Encrypted: i=1; AL+hErFYbphHnhMZLu8EGcQ0bZmu3CgdtvaEdGXlCHvphjSTmuws/o8JOgqX+AxJglHTCcaMVi4ag/fWZBw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gQKWnXGPQO0MvXK9WiJ2NOG/4lYznJtzKcDPndRtdxjrX4hfX
+	n5qiCZ3ChcyuhzTswLuzX33VNjB3oWz+wqEYDMKT5IrnMTzApKvzaFLnCXmfmK8859y1Ic9gO8j
+	vVJ4tyFca6vXK
+X-Gm-Gg: AZFdTZdAfWI9h/WQDlnBT3jY5lp53x3V60yuRNiP1nB1mXCiDtTVk/1frggmiReJCDb
+	8lnw7WeQNsG3mNFbRs5XnL5/S89M7WJz7KrI7M7gzBnEPIpu8lOpv+9XL6Ldr6wh1L1hLFvHSp7
+	syq703nfWjn3Bh95wI29f5VzlV6o0R6/YFz+/hNld8cb+SuNbH4AbxRiwQmP715bLv7yzpENJ1E
+	grVdNdkwzzKFMsGGLPi78MAkfbVmOXjofWUfq9F9ytvTYlv7qORT/2c/FiAjeE986k2aocvKyWA
+	7W9jq4zueflE7uwoLkxTfPat9Yxc5E7torOupgNmNV5L2QRQ3g2hMkb13xnS8SkSZqmlwdJ7NLt
+	dzaVJZcO8LtpIHs0Rlj2stC0GjDOcpir3foYsNYFgrNJ1h/j7Q4OagXbsEHUpnl7I+GQRv9tn92
+	MrQ/mVW5mbteiwKw9gmERGM6ootFN2xJ7qpYf8hK/JXjD7OnrlyXUdNJnVmiiAXpxDVuONNssO0
+	ZUaHsf5G9bAixfCIBQvUcL3x4oCIzWSRPAL0+HNkbInjuRKNXDF+yk7P6mIu6FxiNFZ6HJBcEcb
+	L+FPbTe+LuP4vnS/1DplS2dTu061Zy7fIpohiKTcYIipRTsX6XZPNeXfl156BlI3GuJhIsefWtn
+	/PG4dqsu9ytQdNn/2t3Y0WTYU+qJOH0719lKHT5LJyzaHQgGliqZsHRQEs3kQIZExZsbmvMS7SZ
+	xsvOai2tRC+jmSPscqRchGnl3sSYytzSEYColI6F52CM3nxAiqK0+3DeU0XV7szyOA3Gqe6vq3Q
+	9ydG+gMNHLGVjon0ew=
+X-Received: by 2002:a05:690c:fd0:b0:8b4:da4e:ef09 with SMTP id 00721157ae682-8b7358b3899mr8890067b3.1.1796797589925;
+        Tue, 08 Dec 2026 22:26:29 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadb6a3sm910875d50.9.2026.12.08.22.26.24
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d40esm6000767b3.7.2026.12.08.22.26.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:26:25 -0800 (PST)
-Date: Wed, 09 Dec 2026 01:26:22 -0500
-Message-ID: <cover.1796791543.git.chris@chrisdown.name>
+        Tue, 08 Dec 2026 22:26:28 -0800 (PST)
+Date: Wed, 09 Dec 2026 01:26:25 -0500
+Message-ID: <c3f97d489b8f14c88cd9e8bf15b7f85ef9b4406c.1796791543.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796791543.git.chris@chrisdown.name>
+References: <cover.1796791543.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 0/2] docs: coding-assistants: Tell assistants to search the
- lists for an earlier fix
+Subject: [PATCH v2 1/2] docs: coding-assistants: Let Sphinx number the bug
+ procedure's steps
 To: Jonathan Corbet <corbet@lwn.net>,
     workflows@vger.kernel.org
 Cc: Shuah Khan <skhan@linuxfoundation.org>,
@@ -111,41 +115,61 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-coding-assistants.rst currently does not tell an assistant to check whether
-a fix has already been posted, and thus an assistant that follows it can
-end up writing a fix that is already on the list. That happened recently
-with a sched_ext fix, which was applied and then had to be promptly backed
-out [0].
+Right now adding or removing a step means renumbering every step after
+it. Let's use "#." so that Sphinx numbers the steps instead and we keep
+diffs small and relevant.
 
-Patch 1 changes the procedure's steps to "#." so that Sphinx numbers them.
-Without it, adding a step means renumbering every step after it, which
-buries the actual change in the diff. The rendered page doesn't change.
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+ Documentation/process/coding-assistants.rst | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Patch 2 is the real patch to tell the assistant to check for prior art.
-
-v2:
-- Use curl against lore.kernel.org instead of lei, which is unlikely to be
-  installed, and document the useful search prefixes (Konstantin).
-- Use b4 mbox --minimize to keep the thread small in the model's context,
-  with a curl fallback if b4 is missing (Konstantin).
-- Fix a typo in the patch 1 commit message.
-- Carry Lorenzo's Reviewed-by on both patches. Patch 2 changed quite a lot,
-  so Lorenzo, please say if you want to look again.
-
-v1: https://lore.kernel.org/r/cover.1796704776.git.chris@chrisdown.name
-
-[0]: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home
-
-Chris Down (2):
-  docs: coding-assistants: Let Sphinx number the bug procedure's steps
-  docs: coding-assistants: Tell assistants to search the lists for an
-    earlier fix
-
- Documentation/process/coding-assistants.rst | 48 +++++++++++++++++----
- 1 file changed, 39 insertions(+), 9 deletions(-)
-
-
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
+index 509dbf23a099..562ebf3114da 100644
+--- a/Documentation/process/coding-assistants.rst
++++ b/Documentation/process/coding-assistants.rst
+@@ -46,31 +46,31 @@ Procedure for finding and fixing bugs
+ When an AI assistant is used to find and fix bugs, it **MUST** follow at least
+ these steps:
+ 
+-1. Before starting, read the whole process documentation listed above, as well
++#. Before starting, read the whole process documentation listed above, as well
+    as any other document mentioned in the request. Do not rely on isolated
+    parts found by keyword search.
+-2. Note the commit ID and Locate a bug as instructed.
+-3. For any bug found that is not trivial, verify that it looks real by
++#. Note the commit ID and Locate a bug as instructed.
++#. For any bug found that is not trivial, verify that it looks real by
+    attempting to create a reproducer to demonstrate it. Lacking it may cause
+    the report to be ignored, as many unverified bug reports sent to maintainers
+    happen to be invalid. Stop here if it finally looks wrong.
+-4. Write a fix for the bug. This part is not optional: except in a few very
++#. Write a fix for the bug. This part is not optional: except in a few very
+    rare cases, an AI assistant able to find a bug is able to fix it. Note that
+    fixes written in the same session as used to find the bug will generally
+    lead to better and more accurate fixes as the LLM's reasoning context
+    remains present.
+-5. Build and verify that the fix works either using the reproducer or by
++#. Build and verify that the fix works either using the reproducer or by
+    re-running a complete analysis; drop any fix that doesn't work and try
+    another one. The fix must not add build warnings and must pass the
+    checkpatch.pl checks (see submitting-patches.rst).
+-6. Commit the working fix with a detailed message describing the problem, the
++#. Commit the working fix with a detailed message describing the problem, the
+    solution and a Fixes tag. Do not add a Signed-off-by tag.
+-7. Identify the maintainers and lists using scripts/get_maintainer.pl.
++#. Identify the maintainers and lists using scripts/get_maintainer.pl.
+    Documentation/process/security-bugs.rst shows how to do that.
+-8. Indicate what could not be done. If the fix could not be built or tested, or
++#. Indicate what could not be done. If the fix could not be built or tested, or
+    if no reproducer could be produced, say so explicitly: maintainers currently
+    waste too much time analyzing unverified reports and untested fixes.
+-9. Read Documentation/process/threat-model.rst to determine whether the bug is
++#. Read Documentation/process/threat-model.rst to determine whether the bug is
+    a vulnerability or a regular bug, and leave the result to the reporter for
+    review (the assistant must never send anything itself). Regular bugs are
+    submitted as described in Documentation/process/submitting-patches.rst,
 -- 
 2.56.1
 
