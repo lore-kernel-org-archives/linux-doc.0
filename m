@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808270;
-	b=4mGJFvGfy8ubk0EHJY3QCbsE4TTMBH6r5mqZoXt8r+Gy/ix4ilVnvqI9lMZcMEjmab5i
-	 7lE8vGvApdumskOqRxIXTsliidxueRYALoZXgT4mKp4aNdWAs1kIBvHIIYNRCXdl7w0mo
-	 U8Zq3I/JyAMKVCaqy254x0KN91vdKOIH86sOLsMvIQ94ejL1LfNyzGELRY66uofFnorkY
-	 PWKdtKpXfG00wW9Sc8HJy+wuUW7jZsCZi/NwBUGmQUWx+ZUEv2RJGlFqKABCqv/WsoJ4W
-	 A6jpBtzzsoheWyRoMXTCT85Acq2hnyNAzoWtk0Y1c+xMQWj8quthRSkTt4wYbmzYN9g==
+	t=1796808348;
+	b=vX52fT4Kz3INBnSEarPXiKBIPKpVD4vvPuTfzrpuSVfks/AQUDluaaNGCQAE8BGZSrII
+	 +75ffmiFfsGCj2R74Mvqu2r8W0UKLz5AnI/Qm/+55htbdnF+XvUIBxpeW22iKNq5/p5DG
+	 ZJOJA6HJBZxkni0kbZlOHpagc1GYy5gAQF/P3RM7k7PkjawtTnWootvjEL+rNTj7lDaTw
+	 GAs258hm+CoKB7ZBwdjl7euQlsQ51lbZHPVEeAhoYyPwFLRDhelMv7/iUexrUbLOTxShs
+	 yO0b/nltxzswT9ru+8Xo4D/zlkF7a8xpVd5djy1k0fEx2gYJVsyRh8rsYWulgoLYs6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808270;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/4yPgLCVcwPhm66xKOQJ17xzYxzrkdLNZzMIba7GO8g=;
-	b=O9Mi6XVSKSCYPZ8RVxfwWNBjXzyIQRJ3YxfqX3HDpqzPzzPRo+OhOY1V1wtdozw3shQ1
-	 Txms5/E4gBRzlTiDQDIApn1hVo7qLax7WkM4vJem8IPuMfSTPxBgx1zQcSMlOT0mhzXx8
-	 pzZ5YCntcV2nF41Svm8zpGTz6pXVN/LF2hFAwQlhluEaNNp58V2lFn+qczXN4c68gyf0N
-	 wZiZGksLl3ULUB6/Cw3DxP0j3AiWEkbnE+QoG5BiV+nqJGOhE3dD5I3uD0XX1BO691lGq
-	 exWkY4OEILPX2J/nNQqxifwt59bn7oRhRzXbDehkK4S+0yWxvjSkJrtfzgmwWDDZ8jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808348;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
+	b=iUwtA7jl/B5cvgicd+mNfQXOC6eznx+LzWnQxi7X3z3v1ZA56DkBSzVMBPHE9HOSBVOx
+	 vjAZJ/eqS/9BluCV+VNgj9kFnCEAiw8iq8KpaBOqhvgTwGwfQWUXrXwkMa4q0np8ekI4Y
+	 hy6MSesmvPKCzQV12AI9GjPSOt3LF3/iD/qXR0vSYKFba/PumlQPLaGKen/+tMn2nPbCL
+	 2Q+q13xmcy3vdjkjq0kkuHezi1wm4QULzNZps0DtQ2NxtG0ILjbjMKGLOovRoyC797+Ao
+	 8/gCQa4ZMIYI9jat7BbH0xl/e9VNPz8y8q5jeNd83qK3+50R07t4+tam25cs+c1OLUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aMvxliTB;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW;
+	arc=none smtp.remote-ip=91.218.175.211
+Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D626606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D626606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB6606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13BB6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aMvxliTB
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796808258; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=/4yPgLCVcwPhm66xKOQJ17xzYxzrkdLNZzMIba7GO8g=;
-	b=aMvxliTB1IVEuM6o4Mt6bKixOnkMo/ffJ3wLZGd3ZKt2b5XOmBSmPzt6NyBhSZaXJO1SDqwyPrR1x8f+9D1beLYKWkFzIVqKXqZkA1g73fEULr9KH3n8utZQh5HDQcbE4jonPX0ZmuSzLpgkjQ+kGcanNhVcF0/ahgXKykh/e6g=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtHO5x_1796808257;
-Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtHO5x_1796808257 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 17:24:18 +0800
-Message-ID: <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 17:24:17 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796808345; v=1; x=1797413145;
+ b=qnP0fjzWw5Fjg9oHVkOPN3bm/PMW+JiEosZ8lz3YPKFy7GwnqZjFRRMBLLJKkBrBWo9NZnWY
+ 0nG7L7AJt3A6LZ/MrvamLqBlpcx2+5VSUnZ/WF+BODv9ocCzVZSv2FL4FyGZIS5kzMDSI8UD0++
+ PCk9/b1ci0bCtL5U8MBmXxi8=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9a26bf6d2d43963d;
+	Wed, 09 Dec 2026 09:25:21 +0000
+X-Mizu-Trace-ID: 9a26bf6d2d43963d
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -52,62 +57,131 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Docs/admin-guide/mm: fix shmem THP policy count
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
- linux-doc@vger.kernel.org
-References: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
- <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
+ sharing
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+Date: Wed, 9 Dec 2026 17:24:57 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <B1413AE6-4B7E-4670-A565-B7366352D9B3@linux.dev>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-On 12/9/26 5:13 PM, David Hildenbrand (Arm) wrote:
-> On 12/9/26 08:53, Zhao Zhengzhuo wrote:
->> The paragraph says there are seven valid policies for
->> transparent_hugepage_shmem, but lists six, and shmem_parse_huge()
->> accepts exactly those six (always, within_size, advise, never, deny,
->> force).  Fix the count.
->>
->> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
->> ---
->>   Documentation/admin-guide/mm/transhuge.rst | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
->> index b187d618452f..fd427d44f822 100644
->> --- a/Documentation/admin-guide/mm/transhuge.rst
->> +++ b/Documentation/admin-guide/mm/transhuge.rst
->> @@ -389,7 +389,7 @@ is not defined within a valid ``thp_anon``, its policy will default to
->>   Similarly to ``transparent_hugepage``, you can control the hugepage
->>   allocation policy for the internal shmem mount by using the kernel parameter
->>   ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
->> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
->> +six valid policies for shmem (``always``, ``within_size``, ``advise``,
->>   ``never``, ``deny``, and ``force``).
->>   
->>   Similarly to ``transparent_hugepage_shmem``, you can control the default
-> 
-> 
-> Yeah, why not
-> 
-> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> I'll pick this
+> On Dec 8, 2026, at 22:50, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
+> between vma_prepare() and vma_complete(), and hugetlb_split() unshares
+> PMD tables in the PUD_SIZE interval surrounding the split address. =
+When
+> we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
+> unshares PMD tables in all PUD_SIZE intervals that the VMA fully =
+covers.
+>=20
+> However, on ARM and PA-RISC, vma_prepare() takes =
+flush_dcache_mmap_lock(),
+> which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
+> mmu_notifier_invalidate_range_start(), which might sleep. On s390, =
+user
+> space can make ALIGN(vma->vm_start, PUD_SIZE) in =
+hugetlb_unshare_all_pmds()
+> overflow to 0.
+>=20
+> None of these architectures supports PMD table sharing, so there is
+> nothing to unshare in the first place.
+>=20
+> Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
+> might sleep in atomic context, and registering a hugetlb VMA in the
+> topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
+> time with locks held. It doesn't make any sense to try unsharing.
+>=20
+> Let's fix it by returning early from hugetlb_unshare_pmds() if PMD =
+table
+> sharing is not supported.
+>=20
+> This has medium urgency, as unprivileged user space can stall the =
+system
+> for a long time on s390x.
+>=20
+> Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA =
+split, not before")
+> Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing =
+mode")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Sorry, please drop this patch. As I discussed with Lorenzo before, we 
-agree that the 'deny' and 'force' testing options shouldn't be exposed 
-via the shmem kernel command line.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-I sent a patch previously [1]. If you want this patch, I can resend it 
-with addressing Barry's comments.
+Thanks.
 
-[1] 
-https://lore.kernel.org/all/eeb806b057f2097a4d8d2edcb9ccf850aad8f38d.1789701677.git.baolin.wang@linux.alibaba.com/
