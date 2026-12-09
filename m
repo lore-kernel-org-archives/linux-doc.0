@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825862;
-	b=petJZ7cVzqI4Oc8CYY6ZCu7p6uVHMaf1ypiWpA3YPPkoqxqHX3y49k/tLFtWjKRgyCI3
-	 v4/Qmy+v+EqyJ8tYc3tOILBFGwuizBAlsmSnYOnk/a8yfhoyYUtRAbu4/LZXxg2d1g1hV
-	 gTjyHzbATib3KwuqbpDelk5l/qOzmbdPyXvuNWBUMkTjO/qQ4qfRRF0+BpGzBqdgFHe04
-	 CFcypizKM2TWiWtgEL0fFJHFzwTny7qDn6DumPsuADEioH1NcOEy/b1tzF9rHfSSTCbFb
-	 JhN+iWlWsqPq0ZBDltYJ3c6Gj/jyjZUH7feoqNaG0dgTvuZ9HexARfsOHV+ZlINFK2Q==
+	t=1796825942;
+	b=iZ0VT7IWwzc7Q1F8I/IUfG43M5rhUd8y5lSOqoCf5XaRyK8HfBqnrwp3MqwppMRc8ou5
+	 jnrjW8gB4i/TXR1TN30nuEDZXhMhkz/feSxWKLkWBxGBgO2+BwkUsWdv8tFrHRu/0ZfxR
+	 uxmZP9OxHAHMel6aWA1pQC/0iQo4LHGd5OxBjK0UsA2D1fy3HeV0kw4Ctu600bXGfjDg4
+	 dejy/AxSK5A6ZSgd0KqaHNteAkIAob8veUI1uQPu+90ppmwqFQYyaG/pwu+Xo4cFQq6Jv
+	 5JijsZKJ04VlAkS9forheB++DMw4KMSF1dmrCfGIv25TWo6wFjBTXVKLkazbHAAKVVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825862;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EzF2zJRytLC3IecIqU/wzlJiOzfyDlArtzkbfiNTepc=;
-	b=RUghUnPY+KEu02CWFhyHXdsmZQsLjz1OrL4JRpm/rW6A8xP1XosAt3SzBt9eU2f+n120
-	 i2UoRixX2fHuLBPVoYSbVtKV8Za2x0gIRueISp7j/FE34QmCCk0wCPxJ0ok+urBMkXyBd
-	 aJlAIrluwd/1+ONakPoAGaso6P+SjleOGSG4ze5/dZSnlGaRHkZIVDLs8qVhOTc2tT6YP
-	 zbDH3BzsHCWrK3QWtqv0Be9m7+f2l9GiS8MtK6C0tB6RVc7LIwkdv6llGIAEtsvePBBQF
-	 ps/r4WjswZC9C4XuIl8+LlYQVZlZfuA3AnYKhNXc5Amda4j8NDyfQ07z3ccycv5qjUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825942;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=QiR9WVwXO/Pr3SpJx/+343LvqMMNKrmnOAJjDFa5QP4=;
+	b=M59kBIdUdZ7zj3U8pasld4JuBby6yCn9oUtgTh9Lp2m8SbHtbvJIlUhBzSwU+EKrNENO
+	 USuQ27DndZQlqdBBA3VY7js6l4xz4eWj1SvS/2JIR4ESyifkMdIPo+DzTrBcG8PabGPFR
+	 itNq1IFtUjG8gSau5dkvLqz1plD5i8T85koZN2UEZqk6n0xNAkbMC9NmE6wAw9v/0SNXh
+	 J+tBH+NqKyFS7mJZY4KsEkQuPJoJMqShvahBHLIv0RaAqtj37CHnoMwslUk3O41bAOW+n
+	 4qAF7Li73x86tKdAn6I6IWRKTKnB9cDXjj7LweszPCiqiwoqi3aoRK+q+VDEo+hZ67g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvYMUaLQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=qZGmqKJV;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5FBDB606A31D;
-	Wed,  9 Dec 2026 14:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E320606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 14:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E320606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvYMUaLQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BCF91F0092B;
-	Wed,  9 Dec 2026 14:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825862;
-	bh=EzF2zJRytLC3IecIqU/wzlJiOzfyDlArtzkbfiNTepc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hvYMUaLQkmbb7hE0nCmAtNmuysaxIOq2eNofCXPyqAKS68ISi+zAHy7SQhK+Xbfok
-	 Yb03TGiE7aKO7lJkFf3828pZfU8e35r8DSXXINmyapjOiaxh9Aqi+e/2QJsq/yLKse
-	 8rRWS79Xrp+qwU4sqa5+ijYo6mXWfM84xSbbFwogzzPj3Ia0cOJswxgxFwL97NyrBp
-	 JTqRtReawR1rmUz3/yrWt+Ahb55OYJF4hwoH12cAbe1fCSlIDIXvwMErFH4W/g/ROe
-	 V2BpI/C2W9VEOygOoExvqC8QWYZtSuSPAE7PmCatq6ox/mo8ITlATcbSUUx9tVOz+A
-	 3qIXAMFXgJHlA==
-Date: Wed, 9 Dec 2026 16:17:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axljAjeGA6Fywarm@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
- <axkDeGQRmONSOvmj@kernel.org>
- <axkgGDTgQJ40Y-BH@FV6GYCPJ69>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=qZGmqKJV
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 9F83D40661
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796825934; bh=QiR9WVwXO/Pr3SpJx/+343LvqMMNKrmnOAJjDFa5QP4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=qZGmqKJVw7Yk8As2R1XEVKB96m0IqceJcfK/QBrMLOdjdw1tzKqK3FuqYUXxX3YBf
+	 qZPS8PkIvBYDxfQ79iKdvKUdLK5ADyBqMMEwUrUCCxxW73H62yjXlP75+alvWL65bN
+	 Lb1zgjtuLAt9uIYsDsPpjwRHgdpLHt/igUy+DrBiEXJ1N7+RIyGhIE+E7zBokt97hT
+	 pO9GUeYugdvxwXmLi3K38ZRcbq1toqQP8jOMjYuYjC/65Gb+avpY6BErWDzt8+n6nO
+	 plLU+gpQI4D0MNZ9JNOzGM+Boax9Yl60fEulrDO7SCZtf3wE5ReaGCbDVrAFtbKTAA
+	 SkimDqkWKMkeg==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 9F83D40661;
+	Wed,  9 Dec 2026 14:18:54 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Weijie Yuan <wy@wyuan.org>, Alphan =?utf-8?Q?=C3=96zcan?=
+ <alphanozcan@gmail.com>
+Cc: linux-doc@vger.kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org
+Subject: Re: Proposal: Turkish translation of kernel documentation
+In-Reply-To: <axkXUcmUixeP_CZy@wyuan.org>
+References: <CAO3e+BhNpHmsuB-EJOcDOiQBLodK+GWKtN5M6VrAwVJymXJg2A@mail.gmail.com>
+ <axjCZ2BdEo1AnEBz@wyuan.org>
+ <CAO3e+BhB1OhWvt1=WMrRnSjVCm7PCT6w80AeNZViFp3V_Y0FQA@mail.gmail.com>
+ <axkXUcmUixeP_CZy@wyuan.org>
+Date: Wed, 09 Dec 2026 07:18:53 -0700
+Message-ID: <87o6auzgdu.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,41 +69,19 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axkgGDTgQJ40Y-BH@FV6GYCPJ69>
+Content-Type: text/plain
 
-On Wed, Dec 09, 2026 at 10:33:38AM +0100, Jiri Pirko wrote:
-> Wed, Dec 09, 2026 at 08:30:00AM +0100, jarkko@kernel.org wrote:
-> >On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
-> >> >Measurement registers
-> >> >=====================
-> >> >
-> >> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-> >> >when the current locality is not allowed to extend a register.
-> >> 
-> >> Did you think about NV indexes measurements (TPM2_NV_Extend and
-> >> TPM2_NV_Read)?
-> >
-> >I thought about this. Yes, but they are an expensive resource.
-> >
-> >Side-effects are numerous such as the loss atomicity for doing quotes,
-> >evidence bloat and slow as hell roundtrip time ;-)
-> 
-> mr-selection field is used during query by userspace to explicitly
-> obtain atomic result for selected mr. TPM2 provider could check-refuse
-> that for NV-index-based mrs.
+Weijie Yuan <wy@wyuan.org> writes:
 
-I have a hunch that code sharing will be happening between this, mjg59's
-lockdown-hibernate and possibly TPMKey policy blob unsealing, which will
-come by some time next year. Matthew is also doing NV-filtering.
+> P.S. Why have there been submissions about three new languages all at
+>      once these past few days? Have there been any related activities
+>      recently, I'm curious.
 
-> 
-> 
-> >
-> >If they are used, I'd have a some kind safety explanation "why this
-> >ought to work" somehwere, and write all down.
-> >
-> >Br, Jarkko
+I think people have discovered they can use their favorite LLM to crank
+out translations by the megabyte.  Clearly we're going to have to think
+about what the policy should be here, but any new translations must
+offer something clearly better than what anybody can get from a machine.
 
-Br, Jarkko
+Thanks,
+
+jon
