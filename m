@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808348;
-	b=vX52fT4Kz3INBnSEarPXiKBIPKpVD4vvPuTfzrpuSVfks/AQUDluaaNGCQAE8BGZSrII
-	 +75ffmiFfsGCj2R74Mvqu2r8W0UKLz5AnI/Qm/+55htbdnF+XvUIBxpeW22iKNq5/p5DG
-	 ZJOJA6HJBZxkni0kbZlOHpagc1GYy5gAQF/P3RM7k7PkjawtTnWootvjEL+rNTj7lDaTw
-	 GAs258hm+CoKB7ZBwdjl7euQlsQ51lbZHPVEeAhoYyPwFLRDhelMv7/iUexrUbLOTxShs
-	 yO0b/nltxzswT9ru+8Xo4D/zlkF7a8xpVd5djy1k0fEx2gYJVsyRh8rsYWulgoLYs6A==
+	t=1796808395;
+	b=OhFS8tbWWggo6kKavV0wXFdsT8OzzhiNQ6/1HbPLpkr2MtOJ33T2GycAB4/dm9qYdqF2
+	 hOR9Dif8j1HW9O0RX1xUSvFq4tS4kaMHhbArbRqcG0WdKhFGQsSMUnPvnR7+tsegvSDdr
+	 V6HEIg/rRM+kZ/ItWXRTP1hqmOFWip1kQLfToEWrHuw6w1dGpYK+QamJJ2JKRya8Pe7ld
+	 7ZQDISdsMInDEx+qJjlJ5mjUyMv1JpSyABdDHdmWPWeJAKO8huOcdYZn8+1tZHEYTYXVz
+	 PIe0NIIiOH39foud/DXqBRhI8GecxAoQuSDcN62YdeM1fpdxkhKoZFj2vw+pMAdenWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808348;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
-	b=iUwtA7jl/B5cvgicd+mNfQXOC6eznx+LzWnQxi7X3z3v1ZA56DkBSzVMBPHE9HOSBVOx
-	 vjAZJ/eqS/9BluCV+VNgj9kFnCEAiw8iq8KpaBOqhvgTwGwfQWUXrXwkMa4q0np8ekI4Y
-	 hy6MSesmvPKCzQV12AI9GjPSOt3LF3/iD/qXR0vSYKFba/PumlQPLaGKen/+tMn2nPbCL
-	 2Q+q13xmcy3vdjkjq0kkuHezi1wm4QULzNZps0DtQ2NxtG0ILjbjMKGLOovRoyC797+Ao
-	 8/gCQa4ZMIYI9jat7BbH0xl/e9VNPz8y8q5jeNd83qK3+50R07t4+tam25cs+c1OLUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808395;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4+DEsyaWuaK0toL6bqd5NemLbiPdyFMX5q5ACxCZCH4=;
+	b=Z8ejZoWqK2RFpI6DBaDPYc5dFGzNqaSKBj2YI8C17000CLrJ3cieMa3+RzfGf3OorKHA
+	 yCB64gO48aDaTwlZ+6tFe2itNOtG3nA3zVVBEnbPLvTyqSWjR47UkgY1dbDLXla2Se8vt
+	 /8lQ4AGonc5+oHHKuF9Mr4l/pFNincTBAzUZRQOJjsfJBs34BdG0qyJGnfLXBj850LVds
+	 8P42GBJsu30A9l5mrn4PqIARr6fyOfqeaS20YgpfoHcgrR22FkNOYK34iR5jETOa86uPX
+	 jQwJokagA5Hv2la00O3r52lKbt6cQIDyE5fbiIzVZoBRyMiJzSFYMNZXcGoC2Y8eepw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW;
-	arc=none smtp.remote-ip=91.218.175.211
-Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9mqAZHN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB6606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13BB6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F345D606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 09:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qnP0fjzW
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=T3jA0htmcoQ4ZB/Guv78m2blILphSrTgFhPriemnBPM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796808345; v=1; x=1797413145;
- b=qnP0fjzWw5Fjg9oHVkOPN3bm/PMW+JiEosZ8lz3YPKFy7GwnqZjFRRMBLLJKkBrBWo9NZnWY
- 0nG7L7AJt3A6LZ/MrvamLqBlpcx2+5VSUnZ/WF+BODv9ocCzVZSv2FL4FyGZIS5kzMDSI8UD0++
- PCk9/b1ci0bCtL5U8MBmXxi8=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9a26bf6d2d43963d;
-	Wed, 09 Dec 2026 09:25:21 +0000
-X-Mizu-Trace-ID: 9a26bf6d2d43963d
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9mqAZHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5E51F0092B;
+	Wed,  9 Dec 2026 09:26:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808394;
+	bh=4+DEsyaWuaK0toL6bqd5NemLbiPdyFMX5q5ACxCZCH4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Z9mqAZHN6waPI9s3759JB9m/BOTeY0DOzoBEZV4QdrzQUKBKTH+4rtpzP/V7dT24e
+	 E4GjR1lPKTy32HWJb/kA8qs/BsTyJ6ShWtLw0tx21utgwmDGsWUyxrOmBxkk1hTtI+
+	 dB7veqOCI5k4UITATAfXp/Wq7VdxwaNfDUOgmq0wpBrN4AZr13aPL8qfly/fX0ELIF
+	 W7TDxxCj81G78MpXQyGAU1c5QYmTf9JH1U8AwHWw4NiabQdNIqwGE8LsP81W8IeliI
+	 HNRtHrYSs3YMEA4OOnW+av1A36Dl6ihFgcs3K+nqZeLfEwsA4EtX8VROaQcEpVjnW1
+	 2KdEwSvPiVvfA==
+Message-ID: <31faf348-7b3e-4539-b01a-b7acbe51b3d6@kernel.org>
+Date: Wed, 9 Dec 2026 10:26:29 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -57,131 +50,116 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 27/33] mm/hugetlb: don't unshare PMDs without PMD table
- sharing
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-Date: Wed, 9 Dec 2026 17:24:57 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <B1413AE6-4B7E-4670-A565-B7366352D9B3@linux.dev>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Docs/admin-guide/mm: fix shmem THP policy count
+To: Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Zi Yan <ziy@nvidia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org
+References: <06AECC7186CC8C70+20261209075345.1319618-1-zhaozhengzhuo@uniontech.com>
+ <fbdc7b8e-f132-431a-b69e-e47114883c2a@kernel.org>
+ <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <68d2faee-30fa-4060-8da6-4ba2a9757a3a@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/9/26 10:24, Baolin Wang wrote:
+> 
+> 
+> On 12/9/26 5:13 PM, David Hildenbrand (Arm) wrote:
+>> On 12/9/26 08:53, Zhao Zhengzhuo wrote:
+>>> The paragraph says there are seven valid policies for
+>>> transparent_hugepage_shmem, but lists six, and shmem_parse_huge()
+>>> accepts exactly those six (always, within_size, advise, never, deny,
+>>> force).  Fix the count.
+>>>
+>>> Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+>>> ---
+>>>   Documentation/admin-guide/mm/transhuge.rst | 2 +-
+>>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>>
+>>> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+>>> index b187d618452f..fd427d44f822 100644
+>>> --- a/Documentation/admin-guide/mm/transhuge.rst
+>>> +++ b/Documentation/admin-guide/mm/transhuge.rst
+>>> @@ -389,7 +389,7 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>>>   Similarly to ``transparent_hugepage``, you can control the hugepage
+>>>   allocation policy for the internal shmem mount by using the kernel parameter
+>>>   ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+>>> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+>>> +six valid policies for shmem (``always``, ``within_size``, ``advise``,
+>>>   ``never``, ``deny``, and ``force``).
+>>>   
+>>>   Similarly to ``transparent_hugepage_shmem``, you can control the default
+>>
+>>
+>> Yeah, why not
+>>
+>> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+>>
+>> I'll pick this
+> 
+> Sorry, please drop this patch. 
 
+The six vs. seven is a correct independent fix, no?
 
-> On Dec 8, 2026, at 22:50, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
-> between vma_prepare() and vma_complete(), and hugetlb_split() unshares
-> PMD tables in the PUD_SIZE interval surrounding the split address. =
-When
-> we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
-> unshares PMD tables in all PUD_SIZE intervals that the VMA fully =
-covers.
->=20
-> However, on ARM and PA-RISC, vma_prepare() takes =
-flush_dcache_mmap_lock(),
-> which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
-> mmu_notifier_invalidate_range_start(), which might sleep. On s390, =
-user
-> space can make ALIGN(vma->vm_start, PUD_SIZE) in =
-hugetlb_unshare_all_pmds()
-> overflow to 0.
->=20
-> None of these architectures supports PMD table sharing, so there is
-> nothing to unshare in the first place.
->=20
-> Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
-> might sleep in atomic context, and registering a hugetlb VMA in the
-> topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
-> time with locks held. It doesn't make any sense to try unsharing.
->=20
-> Let's fix it by returning early from hugetlb_unshare_pmds() if PMD =
-table
-> sharing is not supported.
->=20
-> This has medium urgency, as unprivileged user space can stall the =
-system
-> for a long time on s390x.
->=20
-> Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA =
-split, not before")
-> Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing =
-mode")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+As I discussed with Lorenzo before, we
+> agree that the 'deny' and 'force' testing options shouldn't be exposed 
+> via the shmem kernel command line.
+> 
+> I sent a patch previously [1]. If you want this patch, I can resend it 
+> with addressing Barry's comments.
+Then do that, please. I'll not queue this here for now.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+-- 
+Cheers,
 
-Thanks.
-
+David
