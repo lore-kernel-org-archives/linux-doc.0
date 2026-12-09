@@ -1,79 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826412;
-	b=YvogfYyVV3mys6QzEu4W0Dz5wmUePObSA6fSUyhe2GjXq2Cfvjc5Mm5Lrlc18IDkXV37
-	 PyYEbHGFCVLvY9UAj++uWQ9X/t6vJIuzt+EqcL0n32/21ssakaY6xUFXGV9ErOJ0fpupN
-	 fVw0+nSN3/Od56glywPFT7DzDpVO+vQ8HeNn/tJXkQC1xYVGhG6bmT7IaZmBLTG03F1Io
-	 AMHoqVDD5jlxr8KyQtrOxou0mzr4gZPcRluLF37UZLsQzRel19OrW4gPjkERZT0q8XSD3
-	 V/4X7PQU4rL9AWjx5Nsf0QqCz/ZGvNkopFzU7xeIYYOvtidLd9wVBvt/3PZmQP0w5fg==
+	t=1796826681;
+	b=cpyXCHf6sSnSMoKRMnEzLVISraEhBCfVPSO5pHWE+Vl1gI/1E4/9TOaScJOMBWN/vTX6
+	 O1omxkDUcB7qRkpCOSgNMZLEBORIByYhZbch7Q/kEupM4eOt3d8F8zmm6fUO0AO1C09/B
+	 CS7KymZYe8rBaUUa9fpOZC6qmTRna7tiY0FE0XzGj2rr2/7GjrIbRX+8Gc8tSZ0B3gC6l
+	 s5zluWs5xAcP6f6BSQlkzXrtN6Xvs+IzMOR7pFaotAwY1aPOc0RWVW8ygBPwZZNbHTL2J
+	 KZ82D4Up9cUaY0LgLp5sfaEh84a0ob7A6ghJZe1tIR4S5DMbAGQ771XBCUfsT1+K/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826412;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ExKComYvJJH7jJ8Yfb1gOOdaAcpp7EqrTTjbz3p6Zdo=;
-	b=IxHpsloXxAQP7Z+mNynPSDRCK37YsJh1DYiThP4+EF5wgVeT62uol98NX9DNNOE8vNN0
-	 2Dg6wvU86FR5iWtpI2AoKzBAkAGPbXlQ1h3wBw99m8pkSkOw8eb9Bx7/8LvbHbeP53fpV
-	 T0zkreC5EgHpkMDssCLuJH4OO2SoyRiAG5eCmrwMq9J/ZrZntdPigxMcxcWuEawMFYJ/3
-	 jxJAFZe0fw0vBM9H/pvJplzYWEJXYli5+LbFTwiuktTPw6JxrFM1TNkbJD8IWkZBfbhk+
-	 CQnQCClaYi0ziktr6nVXtAMREqs/zcTQ7C83lskZq6VLxW9pe/LQi4fBw0gXOZc8Jtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826681;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	b=qDGSIOPesTeG1kxLMf2Vfa1gtNHmVOJn9J09Bx/evdbgjFdgBf4yF7krp0MKgJIYIu9H
+	 5DNoYo7JdKorCJdPjpc4xafOXRkeourKrPFmpY4hW8wHybSuhdsmik068HRIGwbHPNZaT
+	 qa34oRlpQZfoqh+wsyqZc0eT/tDBWg+7tvq1znNQxrOMh7X4rVOrcIK0ysSMBjeW9xn7P
+	 TF9NovChnpEjS/662zHvSC28sqi50vomjPy27x/f0+YxTsKvtrZXD6fYNf/pNjZ7UCjJl
+	 JzVpwP1Wh09uu2r5abrgLMo/1zSRnz5dtP90CPrJGBRMxk3OyuZyvG3g+N3b0b2I+0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nKb151S/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLIoRKPx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D69CD606A31D;
-	Wed,  9 Dec 2026 14:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D11606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 14:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKb151S/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2F8F71F0092B;
-	Wed,  9 Dec 2026 14:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLIoRKPx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C34261F00A06;
+	Wed,  9 Dec 2026 14:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826412;
-	bh=ExKComYvJJH7jJ8Yfb1gOOdaAcpp7EqrTTjbz3p6Zdo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nKb151S//MFuJv/wkAHfc24sMFYEWGrWj/aEczhHZ+0oYJWF8z9aunf6t6s1KEDes
-	 rjE85prP881k/kEF6uV99kkcpjVao+G4DMb0fIJkO21TOIwyCVFHuUARVzMQZcaBfq
-	 JNZ9GLgBmzCmg7YvnNWIY1QTw2xahFF3XVxMm5Qm5sbhKK0ZHzarmid/W/i+tH72yy
-	 3T6kAiaS73LU5s2Q37XcDGT/imRmbxwVl8O13yH8REZHxpnLCAhk6FYRkWAkhp+9Ha
-	 AerH2iDbTovsx//1OVnHcyG5wMzAgF0YoT4NjiYMWmrfrcxem7SYU5TlmIOc3SjcFo
-	 VxMvypM4FvHZQ==
-Date: Wed, 9 Dec 2026 16:26:49 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: James Bottomley <James.Bottomley@hansenpartnership.com>,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <axllKaDsl5ZsktTk@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
- <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
- <20261209055715.GG2380@sol>
+	s=k20260515; t=1796826680;
+	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=XLIoRKPxBBaWYPdmz/xBoR42SHFcEOV7dbsif7xnvszbt9xnEOKXrdPl1w3gZkdKo
+	 pcAfty5oq1uzx73LuUMwmeVxLzllTVLzJijJ/pnsSVmpZGqp3m69xbrzzoqN0D7Edu
+	 LDXvnGrZIISRUYBmaE47uWbr4XGsS4sApyzY2lRwdW/RojiFRD4+WjkMaUcX4G1RgW
+	 9/jM5uLrZnSHfMG9o75iVzhOz89kVV3iyPA80edGxy7stib9nrIdf4jGjr+sXxJTXs
+	 rvNZY2SzEeCvv7rWr0oj/WeoV2JHFsRhzzygtNH26pLFvfWACKgWrxl9nZatgwcIAj
+	 5cDVH7KV6Bh6g==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 33D5278006B;
+	Wed,  9 Dec 2026 09:31:20 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 09:31:20 -0500
+X-ME-Sender: <xms:OGYZa2rOA-2slzg9jtTDKyz7dzkggsGvIazudwECVIULIUCKHtCOCA>
+    <xme:OGYZa_fyWGeJlAbYHGof-mZbV3mFpxFh7-sQIvFdS-JYKcy3de9nOUvFrxj5maKm4
+    pRqhEL1Zc6u-oVVQoslDjDAJMxZV6VUoL6RcDrBqjFpUxQV_CuhuHku>
+X-ME-Proxy-Cause: dmFkZTGmm0GzSz5/5njXvJUQ2iZVErq+BawYnmjPb/XbwB7LJa4q2yPAY+EXDURn65fdHZ
+    74RRq9UNuw3exUfVWhTIpcUHSTbLdMXIKIxqiTotOzP9q8EBJGcM64jXM1YmZze/yZfyKs
+    xR8oou2eF9/wzTYkO1CC9gri1JA6Rx6npdu1SLOKgXQeJhPPVv4o6AFUCsbE5y/9Ld6GnQ
+    wzHFHvfu3Pf+5ROdrmDpyogVVy5YqMNda3/K7ixrM81JJhVte77JPHFqdVGqqOUuhQfTDq
+    SfQ3S7wilJzGDY3BdvmB4L8ZP7iMWxR7t7kuhZYKSMN1wQVNuaPdybUQwX6ucx5dnNzcOw
+    f5dzAQQa3C5DM/LamY81SYFsyOe2N1S7tT6mF9JqlPMe6zndxbrcmwHNOce3isNhV7oIdq
+    CKILOaFiqXd9wzTpdKIA8s/t4Qf0PrbQ/2SvcF023twmCqhxmjiVRuyr9Ln9oDc/26VoqN
+    6kkmTgr3QJZ06xCy2Gusr4SQbm8WnKpNQJ328npyFqCXJPDFgR0/SmmbYNuTcQtYKucPAt
+    xkn8NMse5cx12INgl6anK3sC2gNa0rfPL0eaYnIKtBAHvOj6z9yn8Tjunph2+P6iZHO9FM
+    yA+BiA9mGfrcBLsiNNSXhME4TEqhS7q3gOOsA8KF0J2DO5AUT+skNznORaOw
+X-ME-Proxy: <xmx:OGYZaxQUgIncq-uK41sWVSbR4nobcuGu4Qbw6DuF7_rcedlC0nQ1Bg>
+    <xmx:OGYZaw6JMRPYOks1D16PZ3fS39MavtkPukJBWRWYLbcegJDSF_Zb9w>
+    <xmx:OGYZa8aW3dRDPvrjqmWSXLAVFJ8Dp8bPhxOCkLGvPcxek829HWMtEg>
+    <xmx:OGYZa8azfLAybEbLdG1VfmzcO7y6YdVPxJQ55xHEfbbwfupRPL6rjA>
+    <xmx:OGYZa302kbh9fvhW3ALiwb4GeW7Sy86hqPDFRMehf8hxsf9evW9JY4aK>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E98ACF60088; Wed,  9 Dec 2026 09:31:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,50 +77,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209055715.GG2380@sol>
+X-ThreadId: AYdJPS_l6_-o
+Date: Wed, 09 Dec 2026 09:30:59 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Rishikesh Jethwani" <rjethwani@purestorage.com>
+Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
+ "Sabrina Dubroca" <sd@queasysnail.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
+ "Alice Mikityanska" <alice.kernel@fastmail.im>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <1796814038.1.18709.0@kernel.org>
+In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
+References: <20261209030310.1207320-1-rjethwani@purestorage.com>
+ <20261209030310.1207320-2-rjethwani@purestorage.com>
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
+ own output
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 09:57:15PM -0800, Eric Biggers wrote:
-> On Tue, Dec 08, 2026 at 09:54:26AM -0500, James Bottomley wrote:
-> > One of the benefits of looking at the history is that it shows the
-> > subtle regression that this series introduces: before this, a key could
-> > have any name algorithm the TPM allows; after this it must have a
-> > sha256 name algorithm or policy will fail.  The reason for this is that
-> > the hash algorithm for HMAC sessions doesn't depend on any property of
-> > the key, so it was fixed at sha256.  However, the hash algorithm for
-> > policy sessions has to match the name algorithm of the key for the
-> > policy to succeed.  The 2024 patch does this, but was based on the old
-> > shash forumulation which got replaced by the library based one by Eric
-> > Biggers.  However, the problem with the library implementation, as I
-> > noted at the time, is that it doesn't accept hash type as an input
-> > (hash is the function prefix), so, to fix this, you have to either to
-> > go back to shash for sessions or add the hash variable functions to
-> > lib.  I do have an updated patch that does the former, but I suspect
-> > the latter would be more acceptable to Eric.
-> 
-> drivers/char/tpm/tpm2-sessions.c has always used the SHA-256 library.
-> 
-> Originally it had an open-coded HMAC layer on top because the
-> crypto_shash HMAC implementation was too hard to use.  I made it use the
-> HMAC-SHA256 library instead.  That may be what you're referring to, but
-> at no point has it used crypto_shash.
-> 
-> If you really need to support multiple algorithms, it can be done
-> straightforwardly by adding some helper functions to tpm2-sessions.c
-> that switch on an enum to dispatch to the different functions.  Unless
-> you need a large number of algorithms (which you really shouldn't; you
-> should carefully choose what you are supporting) it still tends to be
-> simpler than using crypto_shash.
-> 
-> Note also that all the HMAC values are computed over short messages.
-> Re-expressing those as one-shot operations rather than incremental ones
-> would make that a bit easier and slightly more efficient as well.
+On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
+> Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
+> skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
+> fragment decrypted skbs") first: otherwise fragments of offload
+> plaintext can also arrive unmarked.
 
-Note taken, thanks.
+Hi everyone,
 
+This intersected with some TLS fixes claude was making and it flagged
+the patch.   The bots claim they made a reproducer, but I'm not sure if
+the race they mention below is expected.
 
-> 
-> - Eric
+[ ... ]
 
-Br, Jarkko
+> +	/* Pre-offload data or tls_sw_fallback() output */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
+
+It looks like TLS data can also be in an unmarked skb, and this lets it out in
+the clear.
+
+If one thread enables TLS while another one is still in send(), the data from
+that send() goes into a new, unmarked skb.  The next TLS record is then added
+to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
+
+The bots tested this with a module that makes veth claim TLS offload.  With
+patches 1-3, the TLS data was readable on the wire.  Without them, these
+connections hang instead.
+
+The same race can also trigger the new warning in patch 3.
+
+With the change below on top, the peer gets all the data, and the TLS part is
+encrypted.
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef..63b91b8403e4f 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 
+ 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
+ 
++		/* TLS offload data needs an skb of its own. PSP marks its skbs
++		 * without the flag.
++		 */
+ 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+-		    unlikely(skb_frags_readable(skb) != !binding)) {
++		    unlikely(skb_frags_readable(skb) != !binding) ||
++		    unlikely(skb_is_decrypted(skb) !=
++			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
++			     !psp_sk_assoc(sk))) {
+ 			bool first_skb;
+ 
+ new_segment:
+
+-chris
