@@ -1,113 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804607;
-	b=Ibuyg7so1RXBnbrI6M8XCnpbE52Gsw9PUCchgYcZxs8Q09qoV/T5KTNizsKF7hVNQiQv
-	 RiFYQv8UMpNCZXcxBNk/9kt/24gaxg03dreibKFXjoKebUhdSUjFi9jpwH5Y6HUFvFRdh
-	 8Bi4X8UNUarEH2J6tium228lljKDQuNizCKHRBNo/iKiUqOzdPZ41I8UrmhcBbPzYvlu6
-	 a7GuKNGDkAAThr/RPptqn6ZFmkJxBeWnOHTO3U5E85Du+mNEKAE8C9jRb/bw1Td8PRlo4
-	 U5IhOCNQYCofwc+A9AxOeP92cS6fKETE6g8nYoGzxZrKP105QhgAkDabVs3ES+6WoGQ==
+	t=1796806107;
+	b=oOk0NAFmD4YFZdLvlWwF82ms41WWLI9KaooTSx6ZffiWb2IM3f1mppfI1QwCwmlm2K9l
+	 8J4FtvrR0DeCbg6NyHV1pf132x9iTpb/yC5uJ9oWg3WUOyt7Vys1EHIBbJwTxw/6u5f0k
+	 Y4Sne/reCO0WLkzKjMsPTDGioKnT2aPDIsDU+ehcHe8IfaWbytIEQoGr8rC5U4qEZxROy
+	 HplPxvbExevbrFpBIb0NSuRld/VBgQEF3wzBHHdBkCgIr6seuUvCPBsk6OesPnQrSteXd
+	 SRSiQO1rR6LDt1UBc0KdvzYK9GVms+YSyTKaXI1ARJ203HxczLCa9wiVzXnCxjY5+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804607;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=2hLOd8WP0QPhJkiTULSE7S5BVfRydZLMy8k/Hi6lt6A=;
-	b=2XlDMivbfBjrqAjSLizYBwYkiY+XswOtkggFTTai2nyMtX9Hd7kVSgCE5t6u5eKCE8QX
-	 J5c/ghmUPx6AdzwjC7gtwawloRCYywu7EikbWZ61AkRMtyUkcr4BwBEHtOfSK/tpAaatu
-	 JMm6M2NZ2eiMQ0rGOiOQINqNzgL6cHqjqksf/3pXPmnggEH/TqIhYPThx/GmykJf8p3lB
-	 6L31c41OZap0TEB0HU2RxwEIyfWDDxGAHUdE6WBegTuW8QBsytq3AM+e8WpQOIPcVJ4ar
-	 AedeBuVANSF3O+UI86x3Gq0LJBWpMHUrX0R1GG4FIT1jXkFPVVdi689yKT/MaT7C9xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806107;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ea8KBTOwmn8HILFDQZtHatrZvmDp13dRtVftJmoE8t0=;
+	b=cwXMI80Mmbrm3n9bnzXEnWp1bL55I+BgFXGUv/sdcfqQYa+ZLnDBJ+3BwOh3G/bbsfbO
+	 0qudY+80Qnf5IRKAJGgBj39htupBwRPZ2K/oVoVPMdo32/6s8XeXAH0uLOEKWlnACamia
+	 dvSDa1K4sqRyzPhyjJZxGbRWEx4dai1yfS5qNzWQ/VX73+mNMoJrgKkSaRsa74eniXRYP
+	 5JPn2lpDfzYXgtrZxeGeJr5dQ4Rvb9eVDhASrAz65moqXFzw99tZLcXf8MwPy9/gYdLP/
+	 hdqBkCpNPE7NBGTLbVsCBs8adqjX1yIQVOYvrW8vAh8jzN0z2YkhgY7axIZ2gJNt6gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TYSQr9tb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7LwolAj9;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TYSQr9tb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7LwolAj9;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z3alHXRW;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33753606A32F;
-	Wed,  9 Dec 2026 08:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33753606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9214C606A339;
+	Wed,  9 Dec 2026 08:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9214C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TYSQr9tb;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7LwolAj9;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=TYSQr9tb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7LwolAj9
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3E847222BE;
-	Wed,  9 Dec 2026 08:23:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796804605; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2hLOd8WP0QPhJkiTULSE7S5BVfRydZLMy8k/Hi6lt6A=;
-	b=TYSQr9tboZ0Km72J+HbspN8umwVuEDzc+XWhYZwD7SeFXGQHSUOh8CQTM8Kpj3oUE3pZuk
-	t9UCn9PPjIFany281E1eijXYaFGYOpdvjM6mbX4U7IgSwZ0ms3UmRvApqg92wpv/oOiP2x
-	z/vK8w1cJfKUeXJnqIIVMZ6eRORGzao=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796804605;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2hLOd8WP0QPhJkiTULSE7S5BVfRydZLMy8k/Hi6lt6A=;
-	b=7LwolAj9PIR/RqcxZDN2+TCXK4ZROfThryjVeYbrQxHpkwjJkSOMiDjfLubBcsdAQnZloo
-	D19uv7fBjYOhNsDA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=TYSQr9tb;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7LwolAj9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796804605; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2hLOd8WP0QPhJkiTULSE7S5BVfRydZLMy8k/Hi6lt6A=;
-	b=TYSQr9tboZ0Km72J+HbspN8umwVuEDzc+XWhYZwD7SeFXGQHSUOh8CQTM8Kpj3oUE3pZuk
-	t9UCn9PPjIFany281E1eijXYaFGYOpdvjM6mbX4U7IgSwZ0ms3UmRvApqg92wpv/oOiP2x
-	z/vK8w1cJfKUeXJnqIIVMZ6eRORGzao=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796804605;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2hLOd8WP0QPhJkiTULSE7S5BVfRydZLMy8k/Hi6lt6A=;
-	b=7LwolAj9PIR/RqcxZDN2+TCXK4ZROfThryjVeYbrQxHpkwjJkSOMiDjfLubBcsdAQnZloo
-	D19uv7fBjYOhNsDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D2BE0134AB;
-	Wed,  9 Dec 2026 08:23:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id bFIGKfwPGWvjCwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 08:23:24 +0000
-Date: Wed, 09 Dec 2026 09:23:24 +0100
-Message-ID: <87se06c16r.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-sound@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] docs: sound: fix typo in utimers.rst
-In-Reply-To: <20261208154202.48812-1-matvey.poloskov.dev@gmail.com>
-References: <20261208154202.48812-1-matvey.poloskov.dev@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z3alHXRW
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ea8KBTOwmn8HILFDQZtHatrZvmDp13dRtVftJmoE8t0=;
+	b=Z3alHXRWPCgxeVx35omNXFgc3QYVymdCCxoLirFFQeQD7PLKqON8aGpE4N0vGtTOh7hVQ/UKn
+	0emSDrKu+WzGN/G7M9TkPnbXdY6XLTe2C77/WAP8CPn/DERrLQTcQeUZem74MvSBZLb4iOfkzUj
+	C3dulLP8C4YXs/JiuAPrCDo=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jkqFm4DvhzRhrZ;
+	Wed,  9 Dec 2026 16:46:52 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 81A302011D;
+	Wed,  9 Dec 2026 16:48:21 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 9 Dec
+ 2026 16:48:20 +0800
+Message-ID: <471bf2a2-02b9-4ea4-8b35-3922708d523c@huawei.com>
+Date: Wed, 9 Dec 2026 16:48:20 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -116,52 +61,80 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[99.99%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3E847222BE
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 6/8] fs/resctrl: Allocate the RMID LRU list after the
+ CLOSIDs are set up
+To: Reinette Chatre <reinette.chatre@intel.com>, <tony.luck@intel.com>,
+	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <bp@alien8.de>,
+	<tan.shaopeng@fujitsu.com>, <gshan@redhat.com>, <jic23@kernel.org>,
+	<fenghuay@nvidia.com>, <will@kernel.org>, <zengheng4@huawei.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
+ <20261208120853.4042454-7-ruanjinjie@huawei.com>
+ <8c25dfeb-f4d8-4e38-a5b8-24c0cb20e925@intel.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <8c25dfeb-f4d8-4e38-a5b8-24c0cb20e925@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Tue, 08 Dec 2026 16:42:02 +0100,
-Matvey Poloskov wrote:
+
+
+在 2026/12/9 9:11, Reinette Chatre 写道:
+> Hi Jinjie,
+
+Hi Reinette,
+
 > 
-> Fix a grammatical typo ('binded' -> 'bound') in the code comment example.
+> On 12/8/26 4:08 AM, Jinjie Ruan wrote:
+>> setup_rmid_lru_list() runs before rdt_enable_ctx() and closid_init(), so
+>> the CDP state the mount enables and the number of CLOSIDs in use are not
+>> known when it builds the list. Nothing between its current call site and
+>> closid_init() uses rmid_ptrs[] or the free list.
+>>
+>> Move the call after closid_init(), so that both are known when the list
+>> is built.
 > 
-> Signed-off-by: Matvey Poloskov <matvey.poloskov.dev@gmail.com>
+> The changelog reads as if this is a bugfix. setup_rmid_lru_list() does not
+> need the CDP state or the number of CLOSIDs yet. It also only builds the list
 
-Applied to for-next branch.  Thanks.
+Yes
 
+> on the first mount, so "Allocate" in the subject and "when the list is built"
+> do not describe the later mounts, which are the ones the next patches care about.
 
-Takashi
+Yes.
+
+> 
+> tip requires changelogs to have clear context, problem, and solution
+> ( see Documentation/process/maintainer-tip.rst)
+> 
+> Consider below example, please improve:
+
+Ok.
+
+> 
+>     fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting
+> 
+>     Every mount calls setup_rmid_lru_list() before it applies the mount
+>     options and sets up the CLOSIDs. The first mount allocates the RMIDs
+>     there and later mounts reuse them.
+> 
+>     On MPAM the counter of an RMID is selected by the CLOSID it was
+>     allocated with, and the CDP state decides which counter a CLOSID
+>     selects. Checking the RMIDs against the CDP state of a mount thus
+>     needs that CDP state and the number of CLOSIDs the mount can
+>     allocate. Neither is known when setup_rmid_lru_list() runs.
+> 
+>     Set up the RMIDs after the CLOSIDs, in preparation for putting every
+>     RMID in limbo when a mount changes the CDP state. Nothing in between
+>     uses the RMIDs.
+> 
+> The patch looks good to me.
+> 
+> Reinette
+
