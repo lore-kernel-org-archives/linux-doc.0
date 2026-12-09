@@ -1,70 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811794;
-	b=0Y5Bs07kW7s3I/bjKMty6YUyxlUEmqJFJH3nD5v5QOsxD8zyGqV683KlsYp4zjuCz9cC
-	 dt9uH2b1utGy8ASXe6XlWL6lIVBbXLIjx4CWC07asHSonB2gg5OyYG+ZejR3cIniCi87+
-	 FNr6uNAFFfrbSiiQOreGFCK9Y18O8lSDp21Cfny8BrrVDLzEXuKKpuH6yB8CviJvz5jqx
-	 m92SPDC77lYbtE9Psr8PzY3ThBE1rOj5vERcN2qULkcH3jhdgTlmXR/Ce9G866yAa15eH
-	 6m9KlkbmxovpFUDDA0H/2vzLG6KUNEBveVXFd5Qy8wfKZB7AZeT2UGnJXPixwxwRpaQ==
+	t=1796814204;
+	b=ioJMEhh/BcNC+CXdVqwe/iMzMnbHeWFcB0ifrF1zIfWpnajSegvxycrn8EEYdQm4Cg/u
+	 RjibaxgnUa+xLXUqQT8TXSgRYWevc2sDEmt1c5Y9RfHeUm006WU+4Rt8fcRaF/wWPRJBh
+	 VPjshmoUTX3MhUO2+wFLOTRCmL/tByR24ZuMtGjUxFqOzHTfgKG1fBCVRcv9QzXalDp2Q
+	 jD2EOSTTpGlIF7VLWEI4YHRlPGo4Vg1aUhyrTlJtQ9czWZ852riBGiocdT+wD8Ml9vHYn
+	 Sjm0Of25/EXZxgMncsdcc94ndk+9iYrXAai5S+Y4IIjRACbIeqEvmWXZ7w4uSnGHGOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811794;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=sPDBZpXyNTSwPsY5+gqLOAlNPRKJci6vraZAFP8lFDA3I3k44BSzuAs6Kf9q8w7qf7o/
-	 tyNJFjAKEVLvcXOtRzj0xxDaXuAi24NE+dp6LyuLSPV9jxRD+gSej8xfPmJ+hfUbN1VxU
-	 vVhmr4z7wHIZU1dr2qkQnlvd7rUEogrc/mTxwdD3dghrz6jJMdHRwKaGWrlDBKQNbWoNU
-	 o0KbwLVDrjVFykfFLFtC81cO7lVm6AKXPKrME054IV8gckW/pUHd/8cBF8Yf4nuD1YgoP
-	 guiDEP5Qyyx41+GNdaUVWfHMEOp2pSlBoDklTyawSMJWQeQFeckaabDasP8vVdAJP+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+	b=gKSmIp+22mf+zs1EoV3uT6xGg6/+D86j7Tz/dodLojacOcPzaSvjl1OHNEMxll5okRZo
+	 /pRWDcLGmyCvRuWBdlol2tR7uBqsEif2jE++Dd6QZV61+YVGG1CqUw9U1iIDfO6UPNiZl
+	 k1ClyBhOVdODjq2O7wEPBbfW/hti8Di7qPTNYtLghXAvVer76lrJaZWJo6YDGC5rE89iL
+	 3WX7MFuNmShu9tf/v0mamKAPPb88Qh1itfBfVU6kvD812cuHgxX75lGp3O44AVh96lR7X
+	 sobZ3bYf1Z0zwdtprmKEmt51ixTVkcOv3YY5JpYDETuyL4GDqdP9mvwdfdlt6LsK7+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkblhN19;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A479606A32D;
-	Wed,  9 Dec 2026 10:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E46606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 11:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkblhN19
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21E451F0092B;
-	Wed,  9 Dec 2026 10:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811794;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WkblhN19wMCj3Or+6RBuiGkJsqLYY6HahLiwJ4OWVG+4/jy5TkbAeq2CMWSRXh9VT
-	 Wuf0R8vXVkA6EsEq7voInt8fLL2npq78Cte556YG+BJ+h0nRRus8qk3i9XtHoH3Cu2
-	 rXnAObPf+n0lESSRIcxWsOJsZjLeJgO64MhDolzKupm1yPq7LWHT6ocE/A52wtby9C
-	 Itqr1G0wKMvfDKZFXBxO35Zq0OgEMvN/6ittlnIaaeucTgu+q4XNAdfhMxJO/N7yWE
-	 u6REZu29cf1tEwe7CEd9XEM1jtbYP9wzhyl3KmQCZ8rtN+wHLN7OynmdC6q+Veeen2
-	 f4mVoIgd/OiGg==
-From: netdev-bot+sinfo@kernel.org
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>,
- Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Richard Weinberger <richard@nod.at>,
- Anton Ivanov <anton.ivanov@cambridgegreys.com>,
- Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Chris Arges <carges@cloudflare.com>, Paulos Yibelo <habte.yibelo@gmail.com>,
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>,
- Jiri Pirko <jiri@resnulli.us>, virtualization@lists.linux.dev,
- linux-um@lists.infradead.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
-Date: Wed, 09 Dec 2026 10:23:12 +0000
-Message-ID: <179681179264.3307.3490057953987648970@kernel.org>
-In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZheD6Ws
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso481304f8f.1
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 03:03:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796814203; x=1797419003; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+        b=MZheD6Wsoy+mK9YNSJ6HL7qlKbpwpRP8GR+HCukD0X3AXthmAwjW3L8WLH46ORX/nP
+         fN0ohLr5QGCJpss0g2VKz7Q+623wuj6nDNwJq+p7DOCDyB5Rzogj3ldGsqeVj9OMm1D4
+         bwoAJe5c430KTrcgSefOvcXx1deU48x3lEqeNKjy9alq/DSQNOtGPeAXZGqMoLFDG06K
+         L68KZcXsy7m5D8NLclzsfvPxJAL2brQKXcOeB/Z0iAfxyrwaGGPOjV6VPuppeEb79xv/
+         KEwQNMxeRDcFjskwLlNlwrFj16xwW4gl8KgPBXAbFQrXXFRrpI7iFX/unCKLCFllicbi
+         moUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796814203; x=1797419003;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kkve26vELYKsxOf0v7jva/1G8AgnnNI+VFVXAB+cFIA=;
+        b=Vdb75D2enT9PUNsVC9K9Gi0F8HhqpM55bLXe/AQhCA5ZgqbpTjL8eBES6u0xAXnD2E
+         sGgcjeUAlWgrqnxpceYlxdMf1lz+dRDledpApY7SVrC1o8aiM0aFdPl0Yf7oUYZfeOk2
+         YVNvhTlmgI2N3poDvi1flGoVCQA/SLwvgbiEib6icaB0GZlvLM3gCXZbdFzB2AOoroU3
+         F8QsaLCxRFmS3/j+grXPJgs4xHhuWE+k+7zIJyBX73/EL4hKH86DIbUCrPM1b2h0uSpX
+         HP/TqQ9ezMF5eNjF0gokZRUlaYhX2W1nlH3B4MksjvjOXDD1keeHBZABexpA/b4t/PYj
+         FOhw==
+X-Forwarded-Encrypted: i=1; AL+hErEhHTelgxS46F2EzZFvu6iFqVQdNJCxZhbBh81VF0Jl2OXpDEP3qBsUCYAP2QZAlgUnmA+Opo7NPu0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WBKGKn+HrBf+h2sxRHdaScRd98HGt0rCNs6bFfAYfVV/6OhWX
+	5htf7tgoKpF4UXNfO42sI/df7a9Fo3AljX0CraL0dDWfQuFhlj6AS2GY
+X-Gm-Gg: AZFdTZflj31F2x5DporQ+H2J3/oWS41cqYSMtU+YiBO4Bpho0Vcu0WN7PbR8rKNxlf/
+	hMV3JTzMK977aJGsEq8QNxiY+4gfiOSwIMt5StvVMp3y3vTPCjUe9RTYR76XWWn2VrGq58muwWA
+	UIAvxhAaHkfC5xBPFobdxFxQpBIBcBgr+GReZoaRgeHzn6cvPS0fGtvDbs+F+vZU7w2WP7k25Nt
+	ElJnXBwr04p8M73Os3xINQpFvnFPLC1BUHhjtCySucSdiWmV29c+3W6MZsoysgDirAMBiEpuU99
+	IqYCO3GfPRlJUH4eAU4IHd2j55f/Uo9GmX7HHVgF7VRBIMDxQfRhWmbickaiIrofuBKlb9pCkk9
+	DwcfyoslR3CDGfY+FZGVNGkNN5UUlx7dgD9bJHnDgGjff3wVM93DPDnBilLwFA6T4VRa2Azoaks
+	GuJskps1Y33VtJ+xSG3O3BGm/b3slx6G3bw7HhqH4e8esQ/M+OZiUaJBbtqG+BHzqD6BaNmW6Rz
+	9NhlGJteei1lougJcIVC4D51UR+SnKtHiCwsgVdFBnKQ7TuyEgFMBbPbrxdz4wYdsqnwvgf7MiJ
+	+8P4zVV7kBDZeos94jzHg6IEWUBT1Aus77Ed1JvaKADlxQbUBQIJeW0ct9C8TIq5
+X-Received: by 2002:a05:600c:4f0c:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bc0ed14ab0mr53938515e9.11.1796814202471;
+        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1768ddsm31660955e9.3.2026.12.09.03.03.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:03:22 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:03:20 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Simon Schippers <simon.schippers@tu-dortmund.de>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org,
+ akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+Message-ID: <20261209110320.09c32dce@pumpkin>
+In-Reply-To: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
+References: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
+	<20261208190531.72492-5-simon.schippers@tu-dortmund.de>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,22 +106,28 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On Tue,  8 Dec 2026 20:05:31 +0100
+Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+> ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
+> once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
+> in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
+> 
+> BQL charges one unit per packet instead of skb->len, as veth takes about
+> the same time per packet regardless of its size. On veth, the limit,
+> limit_min, limit_max and inflight files in byte_queue_limits therefore
+> count packets.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Why is that any different from making the 256 entry ring smaller?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Isn't it also likely that the packets will end up on a physical network?
+In which case it probably makes sense to count the bytes.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+If the BQL limit is configurable, then counting bytes would make it
+have a similar range to other interfaces.
+
+David
