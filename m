@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798221;
-	b=KrzasABUePrj40mYv2SfjYH40DLRKQpXQGpWyp+0Jbm3hFM3k8OftNNGDIgWcC6bxN1T
-	 i+Gn2fg34qf76qf9Fn66rO7UOK1GeGA+KdrlIi6iLSkVAqWuahcNdcj/IypsTUZBK4hiX
-	 f5nRlSayk6rnjuB09ky1w0itl/LvMma5SRiD830xJ0TC1Q32pHh+Rm4UGWDyWEWcpGJam
-	 g4nV/l+h7N/q6MJbjNq+o/QDro08L7EN0o0zsFFqO+lfllKHsR/PTrz9jG/VDTwvDoPA/
-	 UkI65fVp7/m8a3KxZwP889uXjtaf3UkhQn0yFnOl24UugaujKD1bOSZ2VHU3FfnEmNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=hgLxpH3LEm6Qly6PZhos0Gifa/hrNOwM+ajMDoFp79c=;
-	b=bzJXKarZgLQjWHncUtiGfzIAMVxCugKId5JIMK52NyNYzIuuoBMxRf3mnghHnF3QeeHI
-	 qmjpfxamN3VslMn0Srm3RbsJzbI/OXxitj1qZ373pH+EvvVIO06eNx+ZcLxOc627X37tb
-	 C/JQZuLD4j4niZ6gfqZEgSy8vyfpR0hr/uaPMT5GN1Xuu0V7cwAKCis+efTDxXpBwmSsL
-	 NkfTJOux2othTXL6phzGNudmEdMbQKjrakKYIHkbK6XZBQBLULK/8eg4pxJIVKnRhuyUw
-	 VLoSH4IdG4RhS0b6FeyPzk+DUSg9eAm/RpLmT+IUz3MoKlGGweUX8qPB8Qgn+pmrbyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kEhw4tV4;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796799111;
+	b=cvSkloogpJhb+afzcVoAElwWbbJpK9p/sN7bhZxwQEX/pB9hNTZpBM+QhNtwGOyXC4SG
+	 /D8YpTPDesQBvseWZcxTaZAeJ9dUfSy4gnDdR4hXu1pmjY0P/bVLqgVPxDS6YSXe4nI3X
+	 E8f4rqL8Q7sXx97QqR9WCUZ524bzTPpmb1L+WgHz/OwxvvKldwfIE+vb9CFuoBWDJeFH8
+	 89EZjHJYtLu9pNJjrPZZJ5sQaR1FLhBemUNNUHt1XFD8+BczjKpi1QmaUd4ArL4YV2A3o
+	 MlcPAe247T9W93Otbb9Pzo7oB1Dw78rUYMj5J+RYcRw/h0K8Fg5ksozUnKXOmx3ZXWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799111;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dIBu8BCOlzmjecETkXAEKZEptyuGlLkOMQKqs6tVqDE=;
+	b=wUEUT73n68kaSdWQJrp9BklvjmJeYhXqbw4p3r77g9yg1qyu/dH91xU5qyCev0/MlVO4
+	 V3crgMwZhLWvD9uaISO5XVf59IKyhAbuTVfo1FZwM5vwDyouGy0XkNTHCqQVphAfpPSlb
+	 NMAqgXcPDEEGDR2LAgXHXcXD9gdqVqAgNzCsSPr0TbKu6RHqqTOjoAmzSt/RHZpyVrcy5
+	 eakl45h910qitx6VDNg76Gxb4mPJeUHHiFpwn+G8AC/O7nLw1xa7BCp0C0d0FdIdEEXSv
+	 iwXVjskbBVk+jYeL+KeaynrvEkJGFzaosSukubR+QDMhofrwpaPS/pEPuqf2IUHa5gw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UOLhmE+7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.10
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012010.outbound.protection.outlook.com [52.101.43.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FD1606A339
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 06:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FD1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15EE606A31D;
+	Wed,  9 Dec 2026 06:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kEhw4tV4
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo391251f8f.0
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 22:37:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796798220; x=1797403020; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hgLxpH3LEm6Qly6PZhos0Gifa/hrNOwM+ajMDoFp79c=;
-        b=kEhw4tV4mipjC1WUd50QjaWvgFU9lyI4BKm9uVA4FdVVaj3yu4wxuXL5JSLR1vyAQf
-         s6GOdb2pdyUTo6NcfPmkm+lXi+Srt48ZRyGuSAUrixvMx2Vq6cA9bC8KicZelJJGDMjg
-         QRMGqMA5itZIy+TNRH2qaJTfRS4g/ADdtbWH9sfKq1nMJrTqm5wZoMjkn/YU0EKPiXeI
-         8DwY6u1EzErARWf9MRxoWq6tJOD24xyoDba5p77nRNgIRneosOiqCwx1N2yggMOr9wYa
-         U4caNLvbs3OIctigA3x9d1PlYnU+810ENZSE/aARTD46RvfraCmKuq2Cpo0Sy9k9ywxe
-         JMGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798220; x=1797403020;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hgLxpH3LEm6Qly6PZhos0Gifa/hrNOwM+ajMDoFp79c=;
-        b=Sx8hVy1OjeundBGrTTgnNhRcxAIJxeUYOHqoNilUmldE/bhPemNaAUv0lgxi6mKs2L
-         1b7G1xLH79s2dDzOtx08vwjGhNPQAe/IY70GGrBdz8ggXGC+j2iG008kwWJCIos/Rh9u
-         qViO+sntQd87pKEhs3oslkEz+Y2yjvYoQdgYVRz8S4LrV8Yvd42zZe8rDpv57dsTxuMv
-         2/Un+Loaoz7VBktNsTGVcftPbOdUlkcLn3d1A1lD1/xhg8Mm+05T3JaOopfynxTqfoXF
-         I5LqpCmdBxnYVqGJ47DB5GDcBGt6qV4PSOxtJnjE2nbZZiRJ9HHeV+GgtyPV11tbNue7
-         ONHg==
-X-Forwarded-Encrypted: i=1; AL+hErGOErXVOtGXzanuVFr45nbt4Kfy8CqRge5WsdWqH9vZNSYYWttZ2Uv093sdwvUNxCG2tCDgCPmh9Ys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyJQ8CEpPBlTYOrOCfLSlCNJAqymjpdDzoCZOJMF4O9iDVst2R
-	p5A0mTGgda4zsNgwwV2ExVlY3251HJzGzkRBwHAqhx0f1aPGcLYNUGwrTs3/mpX+2Q8=
-X-Gm-Gg: AZFdTZdpPtj1xop6Xi2pdyfVKd10f1oiRlppiekoHD94RTmghsw7ImuHd4okB/ftJgw
-	6jWB+GLLnTNowHe0Y7M4I7TdNTcqWw5Ar4wOcKd00X101jcv8Mp+WQAX2S0yvAwgLzb/fHH+wns
-	croLLNdtsgaQppWSpGGmQU8Bi+J2qJtpuMiLlxP0VT6bJHIlyEQ2PITTym47DHXBVGxSvc4rBE6
-	PzuNqLJ4bKcnMwVO9NTSGp5hKkZaWNAq5ySopGa5Cw4ALUmngS+TXzlfIRkFuDjyZ94vU57DbSH
-	WOBEYZDxrpj30qRTISWcxqQH8HKue4kiSSfBfIoCkOLqkh413Yit5Dy/mYlNlqkoW38KTYvg9Ys
-	/0I5O19egTrOoZrEtjfbuCwrT7UQ9jctNr7VtoblYYRTA3ckN45KODodBTPbzBhwr7HT4HQnfxH
-	QMmsfKk3o/JFpV7zFJFJratnmD0JYDBfIT3Pw6pspFI7guLNU6OysNduW1tL0Lt++tjTSkB3Pby
-	Krnl2nhSlNblSRvee7z+SJ/lrX3Vliw2FQo5NrMvF9kYIrg+w5kOMbLlPJGLgSriO551bAjNiJ/
-	oA03cCLqL9I2ez0dOKykx9dNbqZsI7ZJuJct8g==
-X-Received: by 2002:a05:6000:2306:b0:48e:6651:5956 with SMTP id ffacd0b85a97d-4dd725e1ffamr11579968f8f.0.1796798219662;
-        Tue, 08 Dec 2026 22:36:59 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm4133837f8f.52.2026.12.08.22.36.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:36:59 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Wed, 09 Dec 2026 07:36:38 +0100
-Subject: [PATCH RESEND v4 2/2] drm/vkms: queue the composer work under the
- output lock
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UOLhmE+7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jcGgR1c2AuLS7/ibbwtVJKiTCHXGnMgRG8Sw4rrtrGoZHOg/A6GRkhlIuj+GRxuOj/N9OtX/sSaZzjtaX5EfKXhJJ/WFZjP1M9flM59DEqIBWzSnU7B+4CjfTnmQIgPw18JQceAAN9M8suDrO4GUKZTXB7q/bKbjTOvrfUJWIQ6pZb5JPVQpL7W3Gh5HMaekc98CuAOU2/pyZ/E9TaxchsE5VVa01jYn8jbYAfToT+l50+UNbpvGd5CDOd8MzxKL0H19YjSgr1FYBJYTzj7n3KjCbHvt2Gjg9ruhwDVbbVXQMUTR9CfunEHHOYwAllgZl5HD8HkPgbgqnLSk7uPMUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dIBu8BCOlzmjecETkXAEKZEptyuGlLkOMQKqs6tVqDE=;
+ b=QaC9RcAsg/GBoapW/jZ5wDrBK+Nv4O+8Sbiu7w4SlAZ2rIaYvNv39vVC8SBL1prKuqkHV7aLl/O4aTYM08vcOZlZKb83SaZK/08RKoWFr4iN/naGAwn0DJiwntO+n8do0WtssDf1ApLBESrcY553ODqst2LXrIcxdt5wUSTurgotSewSGg4cRUsKrqMnAUPDXg1nGmzHFGUpoOmh1bka8NS5zliJBCH0rYpH99waH8MMjxBdanEe18PJNugkAwaSX6bE5kNbwNBDvnKH43rEkljiLjoS0SXkig9tER5ZAufJtHhuAHsXwpkrjLpdDdxn6h1Le8zZbCSAHKrI+L2ACw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dIBu8BCOlzmjecETkXAEKZEptyuGlLkOMQKqs6tVqDE=;
+ b=UOLhmE+7w6q76y++LybdhKR/39OjSsxlcKHQRYcHPyS1AwcI98AXiEk5WXTZnxWtQKNxiIhOPPizSeuBUUzZQQyxvp9flGETvPLJaTxTYaF9cryd/vUZT6HChh8fpEnYXRN/19yKDePDOaNcHhCWXK1sZWFioUC6NDPh2+fztv6AXtBYFJ3ygrYio3Nfb1jepaADR+VBN6s6GHdzPVqyC0Qjg0okK7rlpchYIwj5fI5FnNsHYuWWGMlQ/btoVvgi1T8Hgt7wuj1ApnOacP9m0ccY54vnEAXDGqE46eKEhiRNFz4GBAzTDOPM+ogokyOM3RnUhhz49OtUKs2J9Rwakw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by DS7PR12MB8370.namprd12.prod.outlook.com (2603:10b6:8:eb::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 06:51:46 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 06:51:45 +0000
+Date: Wed, 9 Dec 2026 07:51:34 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org,
+	rostedt@goodmis.org, tj@kernel.org, konstantin@linuxfoundation.org,
+	ljs@kernel.org, laurent.pinchart@ideasonboard.com,
+	kernel-team@meta.com
+Subject: Re: [PATCH v2 2/2] docs: coding-assistants: Tell assistants to
+ search the lists for an earlier fix
+Message-ID: <axj6dhTYcwJt1NvX@gpd4>
+References: <cover.1796791543.git.chris@chrisdown.name>
+ <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
+X-ClientProxiedBy: MI1PEPF000008CA.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::435) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,81 +102,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-composer-v4-2-ca5df3773e80@gmail.com>
-References: <20261209-composer-v4-0-ca5df3773e80@gmail.com>
-In-Reply-To: <20261209-composer-v4-0-ca5df3773e80@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Liviu Dudau <liviu.dudau@arm.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS7PR12MB8370:EE_
+X-MS-Office365-Filtering-Correlation-Id: 70c948d8-c0ac-4d06-7ef4-08df55c0e3b9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|18002099003|22082099003|10067099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261021130227099003|261021135927099003|261021133027099003|261026135527099003|261022115727099003|261022075727099003|261022113327099003|261026121527099003|261026140227099003|261026130827099003|4143699003|11063799006|56012099006|261028144727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	Tp4FrwK5+/0tWrjfm/FLww6gW90zRPD4tERO7AUn3oEK5CBg7X56dZEa5lbc+iHGcF4ITnflbSMmr7bKmEygcMMfdBIn5tUh6Ch9SMF4CZAau5dqS1mB8kviYv6yVBLKq6xHm8RwE8CDUQDrcShXXVOH5Zhx96Q6lhuZ8Cqj0nEHhs2jP8oPPmCyRt4DBY8wuLw3bnnxirSJw62KvXLbsBhUZ55eL/vw6K31Mm0kVHgppq/fwHAg8HVboFY4Pl6Tb0Qh6Lf4vmp+SiMSEdEz76wd9Y73W74iTjp5H+tGc6Q9CfMD4PVMPeowOFoo0RMNvkyANHhSCMCXlfAD5DmnyHdqqGfsjqioVL/qaRUBlPuNCrE0aWYwi8yyKLJY97Eqoj6gKTIx6CyjKer8pbHWAkC+XBtfVecUCzvqwuEeJvCBtpEkq2dezftdnWJpx3xJDMjp2EGbCKdm+zhOohKR9osEvL0YzM6VLkIY7D/ufFEVCUoBt4uf083JdyAvX5wxxvvPzMYMzqeWhIavQ0ZpVSAyFXapVClGspz2qd2LwLPcPLzTR+qL6MWXVqTJ9311FAILwz+mW7unurP3gtTJrJjUSvBWdBoppZTbkIUBIbMixmq9OvaU64G+q8Qe9hGzEeLAZRFDFDj8dVKKTKS+dHpwrAP8q5eC/4XT+L6KrwY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261021130227099003)(261021135927099003)(261021133027099003)(261026135527099003)(261022115727099003)(261022075727099003)(261022113327099003)(261026121527099003)(261026140227099003)(261026130827099003)(4143699003)(11063799006)(56012099006)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?o5t5n13On/osdcEkek8rv3kIMhlgZQhn59Lj/eo7jnN+YF8giAmfsHbkKpmo?=
+ =?us-ascii?Q?rJmcT2OnXJyuykVvuQNVl8SBrKKBZ76v344MbL+VyLaknduPA22QOgQV1XmV?=
+ =?us-ascii?Q?WGnOr3TfYetKFLirIMxzmbqypjnTa1T+iKVs6tzUzB2emu3D7lKMK37QVKf0?=
+ =?us-ascii?Q?Vvn8VGm0Os4U2fzBfTqpZ69/mOD1BOguMrX99FUa17q29nNbYVH9PIMjXL9i?=
+ =?us-ascii?Q?Kf7Np5KesCfjddIeRYaHre41NNlRml6thw3D+m46bwcRRRBn9jfWoTcqR6OR?=
+ =?us-ascii?Q?7+cJGg7w3gV1pRF+MAuHRBlAqfvkJq02TLKsJrCi4npIqASIG0TOATAms0Ww?=
+ =?us-ascii?Q?Ec8duBEticC3JDQltsdnTpz4FCL7/Ei0kt57urgXNASUPou+CVM4P4ERxCB1?=
+ =?us-ascii?Q?IX+OqfLFUZCuEyaLemDVw2vVDF0tx+EziNW3wuaCOnkLeweozjeoRc/CziWo?=
+ =?us-ascii?Q?Q3Yo5T52Le0/8GVvmPG3VPL6PGjuKAveUWfSCJbKYLYdfbMNyBfNA+po5UJZ?=
+ =?us-ascii?Q?TqTmLddHUAVUPvIlO06W5RIocN/392js7Im8AgBa5sM3mg8EkbM2q4s7wAIw?=
+ =?us-ascii?Q?RUniduQ8WDQfvV+zIQsQRusNNewcKbUs1B+aO7yWPMKF7ONg+q8tgsC5cneu?=
+ =?us-ascii?Q?wQCrnS+Xfm/EJxsbqtpKcrAOtu/EErEYVMlcvuWVLr97xUgwIVHgahyYJ8ka?=
+ =?us-ascii?Q?0KBAJVW5YqWAeWEKf9olQ5jI4LMRKRkbqXsQEOsHJPFVirXCjuCMCByzf4ds?=
+ =?us-ascii?Q?1KgpFbzfGLusZiefsKZH4rPCxDr1W4D7jSugO6yiLRIiFLfoTwKdT1zd0XXa?=
+ =?us-ascii?Q?oxUl6sXJoJ04ebCF/4K7rbLGXijMmFcdcO7MzgVN9yxc9fxY0JMA+0ITQfN/?=
+ =?us-ascii?Q?dSClR3+nph9HiQhfH6h0wx00gCXJvfkJaI7tq7TIb99OdlN35DP2ucX433as?=
+ =?us-ascii?Q?iNlaOEvWF5ei9SDwWccCelNCEFrZBbq6q/DoTfpoSIE01725qWREvRnNeKEp?=
+ =?us-ascii?Q?3f9DWlJvS11s2wv2joEbXnhIrwJkqYqnHFppH6rLPz5jPJ03v729B74rZbGP?=
+ =?us-ascii?Q?wBKJeRhyx/FCan8a0egcniVG337x8cK3AVjhOdAbaXTLm+ym0O1GigI4tyLg?=
+ =?us-ascii?Q?PpDQiruNd13y9F05OBfaiOwpO17CQX76Ih3+GsxUO3/1w+RfT3IEHUmX78wg?=
+ =?us-ascii?Q?EUJs74w/7l/w/EPdF8sKkuPPB1Z7FAIsDnQUWS6nMTWZYvCCcmQ5bfuBaQ/H?=
+ =?us-ascii?Q?9nCjEeojVGQUxvbLcfrrm2lyKSM//gnSpGisjSSe4cx5Gw/95dj5HR1atz6G?=
+ =?us-ascii?Q?UA5snB/SyPe07nt06kG16ho6rBRFM1WUnkoXPLOyE2LQKwbtVz9qtEtGIl4e?=
+ =?us-ascii?Q?v8w4BI7MqKZPRQLpwx6ogjikcfnX+Ah7oDHKSig5EbXDpzhi8vmCzXeK10Q+?=
+ =?us-ascii?Q?rD+StDJ2OS2vGl7GC85IdqcT8pGmNqgGf2iC1/k88x1Vy9V23cNcOG9Lauyj?=
+ =?us-ascii?Q?AdYeHUIcpZmr/AVwSx/gm0Sqk4CVLN0K6xZuV2RGgYvwan3LwPt9BiWa/Fab?=
+ =?us-ascii?Q?sc+VYMH1yqa0moMGDpHB3ANpWWqUysxJcGsvmSwdJgMdVZu2dxWCL6NWSDp7?=
+ =?us-ascii?Q?zQi5BDLHS09uMON5LyD2+m07OTQoAigeOIBvOx8fziuxWvV1beDfIvHJWJy4?=
+ =?us-ascii?Q?YfnmHDFNCpFqI38FluQroHAgP0gzaLMExIxTrbmy4g9XsUk0cEhs4/OeP4Oj?=
+ =?us-ascii?Q?dbSCH2lerw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70c948d8-c0ac-4d06-7ef4-08df55c0e3b9
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 06:51:45.4314
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HYtZg6wvy1XUhjb4fL8wyDhut8wkLNN1dWK128IIKYn1WLLmUDNjLgjeJnkVUgSM8ADTouTYyTU2P1RWpAyTzA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8370
 
-vkms_crtc_handle_vblank_timeout() reads output->composer_state under
-output->lock, then drops the lock and queues a work item that lives inside
-that state.  The commit that retires the state frees it after flush_work(),
-which does not wait for a work item that has not been queued yet, so the
-queue can land on freed memory.  A legacy cursor update and a CRTC disable
-both complete flip_done without waiting for a vblank, which is what makes
-the window reachable.
+Hi Chris,
 
-Hold the lock across the frame accounting - including
-drm_crtc_accurate_vblank_count() - and the queue, so the state that was
-read is still the state that gets queued.
+On Wed, Dec 09, 2026 at 01:26:28AM -0500, Chris Down wrote:
+> This would have helped recently with a sched_ext fix [0]. In that case,
+> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
+> fix, and the patch was applied shortly minutes after it was posted.
+> Unfortunately it then was backed out shortly afterwards because a fix
+> for the same bug had been on the list since May and was acked in June
+> [1].
+> 
+> Obviously this isn't really deterministic, but in my tests with a few
+> existing pending patches that aren't in the tree, this does seem to
+> cause Claude Code to notice that it is doing work that's already on the
+> list.
+> 
+> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
+> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  Documentation/process/coding-assistants.rst | 30 +++++++++++++++++++++
+>  1 file changed, 30 insertions(+)
+> 
+> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
+> index 562ebf3114da..53d669f6581a 100644
+> --- a/Documentation/process/coding-assistants.rst
+> +++ b/Documentation/process/coding-assistants.rst
+> @@ -54,6 +54,36 @@ these steps:
+>     attempting to create a reproducer to demonstrate it. Lacking it may cause
+>     the report to be ignored, as many unverified bug reports sent to maintainers
+>     happen to be invalid. Stop here if it finally looks wrong.
+> +#. Before writing a fix, search the mailing list archives for an earlier
+> +   report or fix of the same bug. This is important, because patches that were
+> +   posted but not merged do not show in the git tree. You can use::
+> +
+> +     curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
+> +          --data-urlencode 'q=QUERY'
+> +
+> +   which returns a short list of matching messages. Keep the ``-A`` option:
+> +   lore.kernel.org may refuse search requests that use curl's default
+> +   User-Agent. Combine these search terms:
+> +
+> +   - ``dfn:path/to/file.c``: patches that touch a file
+> +   - ``dfhh:function_name``: patches that change a function
+> +   - ``abcdef123456*``: the start of the ID of the commit that introduced the
+> +     bug, as used in Fixes: tags (keep the ``*``, because tags may use more
+> +     than 12 characters)
+> +   - ``d:YYYYMMDD..``: skip messages older than this date
+> +
+> +   To read a thread from the results, use
+> +   ``b4 mbox --minimize -o- MESSAGE-ID``. If b4 is not available, fetch the
+> +   whole thread as an mbox directly::
+> +
+> +     curl -s -A 'coding-assistant/1.0' \
+> +          https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
+> +
+> +   or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
+> +   MESSAGE-ID is written without the angle brackets.
+> +
+> +   If an earlier report or fix exists, stop here and tell the user about it.
+> +   If the archives could not be searched, say so explicitly.
 
-Fixes: 88ad7f3a5660 ("drm/vkms: Reduce critical section in vblank_simulate")
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
----
- drivers/gpu/drm/vkms/vkms_crtc.c | 5 ++---
- drivers/gpu/drm/vkms/vkms_drv.h  | 3 +--
- 2 files changed, 3 insertions(+), 5 deletions(-)
+This seems to tell the agent to stop from writing a fix even when the
+earlier report has no pending fix. How about rephrasing it this way?
 
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index 4e15abfd92a0..d2c6ffbad07c 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -27,9 +27,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- 		DRM_ERROR("vkms failure on handling vblank");
- 
- 	state = output->composer_state;
--	spin_unlock(&output->lock);
--
--	if (state && READ_ONCE(output->composer_users)) {
-+	if (state && output->composer_users) {
- 		u64 frame = drm_crtc_accurate_vblank_count(crtc);
- 
- 		/* update frame_start only if a queued vkms_composer_worker()
-@@ -49,6 +47,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- 		if (!ret)
- 			DRM_DEBUG_DRIVER("Composer worker already queued\n");
- 	}
-+	spin_unlock(&output->lock);
- 
- 	dma_fence_end_signalling(fence_cookie);
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 4f9f1614281a..290eeb988498 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -213,8 +213,7 @@ struct vkms_crtc_state {
-  * @composer_workq: Ordered workqueue for @composer_state.composer_work.
-  * @lock: Lock used to protect concurrent access to the composer
-  * @composer_users: Number of users that currently hold a composer reference; the composer
-- *		    is active only while it is non-zero. Updated under @lock and read with
-- *		    READ_ONCE() from the vblank timeout.
-+ *		    is active only while it is non-zero.  Updated and read under @lock.
-  * @composer_state: Protected by @lock, current state of this VKMS output
-  * @composer_lock: Lock used internally to protect @composer_state members
-  */
+ If an earlier report exists, share it with the user. Check whether a
+ pending or merged patch addresses the bug in the affected tree. If so,
+ link to the patch, explain what was verified, and skip writing a
+ duplicate. Otherwise, write a fix and verify it. If the archives could
+ not be searched, say so explicitly.
 
--- 
-2.56.1
-
+Thanks,
+-Andrea
