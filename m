@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811545;
-	b=vcz5TenQySVpS1FrTc0vU9Qme1ADxfm1NZ03fQ59268zRzM3O+Q9gh2VxuVVziT0S0IS
-	 IWdmBtZc/S/kehgLpIllvS0czxiBbs9fUb5UE4W0VPQ4kRH+7cREqIzWntntroBXgf2VF
-	 VtErdoRDAAlbqwLmuAbuFhaKIRAKzeGutMbL5cGHXnoXhVUecchxmO64t3GENIMnKqr4H
-	 qDkxYqBc6dAxBzwo5d6clW04+X8AL6JGKDZHYmzM3KORM9t9arI0RZSpenDoKSKHKmXYN
-	 9tlGg5DaaLQP6rcOC+QEq2FsXW/UwyHQAIq0u7/ZTXJSE2uWzPeydGsV7qZ2AIDDXjQ==
+	t=1796811536;
+	b=RcC3qw8ALUs+6+3tEvIvTEzodOhixgLsDG78rSnLbZWE5nvtiMQQgIWAJOSZqzcdSFCq
+	 2I3Q4s9zpvpGPVByd2IDR8uQKx+5DLdAIg+59x081H1+bEy5a11bCpfB7GvOYJAYjNyCh
+	 tkwdyfQOHZB4/5BbEQkJfp10PRjqLrLUpc9R5szNJH049Jyvb1G9Fu+JCJfPnG9m5WRll
+	 8gEpXccYnTsDXfZOyW+wOEDNMGwQmSKLWi6TDDx1f0nAILSM+uQheWcbqu0jdYJSWgcZK
+	 4aiDmAtviSq5XqZwB0J8zE+UVA6eIW9VZvDn2Bqoe7uQI4Q0SFyWvlna/4uxd9K9u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811545;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gh6ezY/v1MVzth8bU1xwDQtIM1bNRCJ/tRlEpjSu4dM=;
-	b=eg9+tDxrrX8grWBJsQM5CJRaAsuCWzIavle/wviZwKo1M32lfwVDGo7Wnw/4H2xHbf11
-	 FrPAVZCQy343jXVNNStY+aJGMBtt4W/uXxWO8FGBGYDW5Ww0DFurWDh6VG6pb8wLg4h3s
-	 cgFBuv9CCBcP7q0MCtPOK7FwRNwJvvl96Tbdj3x72BIwA+yiVZFtdHe84RaDYr0IXVAes
-	 /967P79/k50zrM2mYhu4oxk2Od0jcAWLDi15Jq5r1q/h3KBZYAU3Jop64/ZvzmXxm+/Wz
-	 IMvIxuyoQir69ziG4Cs9Zw8KhYnElbOn7fOoI5DdQ4d+FCYnWd4KsOttTyAaFnq4xUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811536;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ozHpYUpADPfJXWkWDtZg8CJ8xD61uH5ptWONf0Ajxq4=;
+	b=wyT3qi4i8rLWOx7xM6XZLPGteVVh6jsUuUf+nLaOiuEBjFErIE/PSTM0q0a8qG8A95Oh
+	 N9l1uu6jhzXuLuhxp5gLwgYuicY7o4ygDTw7+C52ApXq3X4KANyD+5m/byvKh6ttZ3O4r
+	 SfVogPLQjyXucLOq5Nv7QpnBqttjdgfknCWAFjRXHPr0lLl4f+52FvCFSarXK0Lc7tQeC
+	 YL6UrGdjKpCIkuEW14jaRdLiJ6hfa5LB04o1jS5frOfddrSru0loMsmRcz6tkGCYuwvkq
+	 IlVcV8OOEf2zuomqh7FBv8Fd+fk30zV1U2vqtqnVissfAJrvbhvOHHkAG6nUaWoUFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6FBB606A336;
-	Wed,  9 Dec 2026 10:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FBB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C937606A339;
+	Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C937606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 47D56C9361; Wed,  9 Dec 2026 19:19:04 +0900 (JST)
+	id CFD2DC92FC; Wed,  9 Dec 2026 19:18:53 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -55,12 +55,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v13 05/10] team: wait for senders when the device type
- changes
+Subject: [PATCH RFC net v13 00/10] more virtio-net csum hardening
 Date: Wed, 09 Dec 2026 19:12:35 +0900
-Message-ID: <20261209.rfcv13.71530.5.zakinko@snowrabbit.org>
-In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+Message-ID: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,79 +70,89 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-A team device changes its type, header_ops and hard_header_len to
-those of the first port added to it, while it stays up.  af_packet
-decides from them how to validate the virtio net header of a frame,
-without a lock: a frame validated as Ethernet could then be sent
-through a port of another type that was just added, with its
-checksum offsets never checked against what that port parses.
+Michael's series again, now v13. Patches 1-4 and 7 are his; the others
+are mine. The changes come from Sashiko's review of v12, and from one
+mistake of mine in v12.
 
-Write the fields with WRITE_ONCE() for the lockless readers, and
-synchronize_net() after the change, before the port is enabled.
-af_packet holds the RCU read lock from validation until the frame is
-queued, so no sender that saw the old type transmits through the new
-port.  A bond closes the device across the change, which waits for
-senders already.
+Changes since v12:
+- Patch 1: vector_legacy_rx() no longer frees the skb a second time.
+- Patch 4: the length check compares skb->len rather than pulling two
+  bytes past the checksum field. The transport header is unset when
+  validation fails. has_eth also needs hard_header_len >= ETH_HLEN, and
+  a device without header_ops is validated only when the network header
+  is at offset 0, so bond or team over an IFF_TUN device and SOCK_RAW on
+  ppp or teql get their checksum completed as before. tun counts
+  rx_csum_sw per CPU.
+- Patch 5 is new. A team device takes the type of its first port while
+  it is up; it now waits for senders before the port is enabled, and
+  af_packet holds the RCU read lock from validation until the frame is
+  queued.
+- Patch 6: when the inner checksum has to be completed, the helper says
+  so and skb->encapsulation is cleared. The outer headers are walked
+  once. A packet with two Routing headers that both have segments left
+  is dropped (RFC 8200, 4.1).
+- Patch 7: the sysctl is read-only in a network namespace owned by
+  another user namespace. With v12, root in a user namespace could open
+  it for writing and pass the fd to root in the initial namespace.
+  Whether validation is off is checked once, at the entry points.
+- Patch 8: NSH is skipped only for the checksum check, no longer for the
+  tunnel GSO checks.
+- Patch 9 is new and is a proposal for the first issue Michael listed as
+  open: on the IANA ports of VXLAN and GENEVE, inner_nh_offset is
+  checked against the tunnel header in the packet. Other ports are left
+  as they are.
+- Patch 10 is new and fixes my mistake. A guest with HW_CSUM but no
+  tunnel offload sends IPIP, GRE, VXLAN or GENEVE packets with
+  csum_start at the inner transport header. v12 took these for a
+  mismatch and completed every such checksum at ingress. For packets
+  that are not GSO, one level of encapsulation is now followed.
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/net/team/team_core.c | 18 +++++++++++++-----
- net/packet/af_packet.c       |  4 ++--
- 2 files changed, 15 insertions(+), 7 deletions(-)
+Patches 9 and 10 are separate so that either can be dropped. Without
+patch 10, overlay traffic from such guests costs a software checksum per
+packet on the host.
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index 65ac25e97ae3..277c7146ece5 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
- {
- 	struct team *team = netdev_priv(dev);
- 
-+	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
- 	if (port_dev->type == ARPHRD_ETHER)
--		dev->header_ops	= team->header_ops_cache;
-+		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
- 	else
--		dev->header_ops	= port_dev->header_ops ?
--				  &team_header_ops : NULL;
--	dev->type = port_dev->type;
--	dev->hard_header_len = port_dev->hard_header_len;
-+		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
-+					    &team_header_ops : NULL);
-+	WRITE_ONCE(dev->type, port_dev->type);
-+	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
- 	dev->needed_headroom = port_dev->needed_headroom;
- 	dev->addr_len = port_dev->addr_len;
- 	dev->mtu = port_dev->mtu;
-@@ -2364,6 +2365,13 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	dev_uc_flush(dev);
- 	dev_mc_flush(dev);
- 	team_setup_by_port(dev, port_dev);
-+	/* The device stays up across the change, unlike a bond, which
-+	 * closes it.  af_packet decides how to validate a frame from the
-+	 * device type and keeps the RCU read lock until the frame is
-+	 * queued: wait for such senders before the port is enabled, so
-+	 * that none that saw the old type transmits through it.
-+	 */
-+	synchronize_net();
- 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
- 	return 0;
- }
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 329fdcc7e4d1..1f4f03cd60a0 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -2794,8 +2794,8 @@ static int packet_vnet_hdr_to_skb(struct sk_buff *skb,
- 				  const struct virtio_net_hdr *vnet_hdr)
- {
- 	const struct net_device *dev = skb->dev;
--	/* Neither RTNL nor RCU is held and team changes both on a live
--	 * device: read each once.
-+	/* RTNL is not held, and team changes these on a live device
-+	 * (team_setup_by_port()): read each once.
- 	 */
- 	const struct header_ops *ops = READ_ONCE(dev->header_ops);
- 	unsigned short type = READ_ONCE(dev->type);
+The second open issue, completing the checksum at input under nf/BPF
+programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
+
+I ran the checks from v9 to v12 and the new ones on the base, on v12 and
+on v13, in an arm64 VM. The only differences are the ones listed above.
+For the team change, I changed the type of a team 100 times while
+sending frames through it, and saw no failures and no warnings. Each
+patch builds with W=1 and no new warnings; the um vector driver I built
+but did not run.
+
+Michael S. Tsirkin (5):
+  net: account for ingress-resolved virtio net hdr state
+  um: vector: trim skbs before verifying the header
+  virtio_net: parse tunnel csum_start little-endian
+  net: resolve uncommon partial checksums at ingress
+  net: add a sysctl to opt out of virtio net hdr checksum validation
+
+Showta Ishizaki (5):
+  team: wait for senders when the device type changes
+  net: virtio: compute the outer checksum of non-GSO tunnel packets
+  virtio_net: validate checksum metadata behind NSH headers
+  virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
+  virtio_net: accept the inner checksum of plain encapsulated packets
+
+ Documentation/admin-guide/sysctl/net.rst |  19 +
+ arch/um/drivers/vector_kern.c            |   7 +-
+ arch/um/drivers/vector_transports.c      |   4 +-
+ drivers/net/tap.c                        |   4 +-
+ drivers/net/team/team_core.c             |  18 +-
+ drivers/net/tun.c                        |  57 ++-
+ drivers/net/tun_vnet.h                   |   4 +-
+ drivers/net/virtio_net.c                 |   2 +-
+ include/linux/virtio_net.h               | 615 ++++++++++++++++++++++-
+ include/net/netns/core.h                 |   1 +
+ net/core/dev.c                           |   7 +
+ net/core/net_namespace.c                 |   1 +
+ net/core/sysctl_net_core.c               |  60 +++
+ net/packet/af_packet.c                   |  80 ++-
+ 14 files changed, 838 insertions(+), 41 deletions(-)
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
 2.54.0 (Apple Git-157)
 
