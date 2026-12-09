@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847511;
-	b=JTas3sjQgP50z6Y/x3frt9A8sFuCjT9Wv2kpB7HP7LodojchsfrfRe6LoAuV/1kJg8+i
-	 Pl29aE3p6mydQ2JII7OuW79vCz2m7acXrlhbNGEe4SywdcjBazU7pYzUnxtjFHkg23YRp
-	 CpwoC644CkGPTMsWv3uDJZ/BMvlR09mvWn/DCDiZ8tfkS+vqFDZQcxGlTrnsA/msijqvr
-	 gKoz8H/PvZNKsykjm03APWkwZJhOy/Fr2BS+Wq9WileqclinypprWHgd8FGcMEhPW3ttC
-	 fT6vI6vtAJtYHxwqCfFRnBBMNY1flhk6iqjJ8MbNzpNaoKqVhCA1+TtN8NvW4FT5DNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847511;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
-	b=Y7x3QHLR414a8SA5sPIJ0yxIQoaiUpTx/CYTY3UnPWe+zuhbtUADAnm47fAd6r0GpYZP
-	 rAlfbnkzHvfoBGfrkpQgnemlbw5c+eNwXaCnBpFOZxojQVdL77kxeHDx/WqfZV2vbVLYh
-	 nlyZt9C2dWWCqwwnKDBrLdZhnTInn+Zwd/hUwRfyd1Vyr0ncml6ie9dw3wiKolDajhB2e
-	 vXmHw6jAdr9baWUqKxaF2NDyqh7qEZQXZZvKav80vFm2gECxEHuxdigdM4bInKK2gqznV
-	 1IfiyZzIh5VlNOdc8pTw3v6P6zRcGpctwr2z6UhRppDeinH8acwgOfqPa0RmaWQZ+NA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796848149;
+	b=huOuyEf8FV9HA7Zs/xkYpIFkCh2UDXjT8jhpw01iOQsFgEJ+HJHOrtgSoLstXSMAruCa
+	 oD9FfwEty8Zs8QtW3bxzmbwQ2nF6UyjAl4wdNrh7HEjWiWSYQC/vK9qBpZQwvdJ8q6tKj
+	 CtiK5ic2bWLeVkNe8Y0XawqNu08edMkCxoy0vbLvwRRQfQl0l88SI9g5Kg2UxNX/uBbuv
+	 sSH6U+jkUrQAyuX5uVvHMW2DIqq2SnRSpf0t31hNND5xET1KxR5ziiZ3PGiVb9LR8LzUC
+	 Jx/WmimOwVwPt2tIxz8aAuDh8B5luD23rgDBJmOpmTnmuhFkVUjnvDZsjWCKO1ki0wg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848149;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
+	b=cIpPl34A4vhjmRjUTdulkEBc6lKOMglQgG0Qdo40VzHaRpZTD5VmvsMD1LkAcBm7x+nE
+	 QiOOycicWZqlUmsp9QarfRVQlovlcHOfZqV1hwUJ3ROo+VaiEhYbIP+GAutf8aJVxH7sv
+	 V8WoJtYwIzWztQT2/iuHCUlApa13Ep3vJQkko01g5FXC3YUhvj0Q+WJzRfzqrjMXiloQx
+	 eHPO2J9G3FwLfXAWqvr3U6qQKgVY0CiB9qyuymbUMUcWyLe9463PzxjeyDI0SQV64k2X9
+	 B0b5vNmPzanx0wWQWYfxrIX3mVIIVa8Mmzbvh2nF/jgZX72TUocVktABiir0Y6PmyMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.68
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010068.outbound.protection.outlook.com [40.93.198.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F17606A31A;
-	Wed,  9 Dec 2026 20:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F1B606A682;
+	Wed,  9 Dec 2026 20:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F1B606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53191F0092B;
-	Wed,  9 Dec 2026 20:18:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796847511;
-	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iIJAgWoP03aKivF8AIve0JvrEarQk49sPK1vif/reS9kFGU1IrKSgpXQ0zAqifcqa
-	 1gIti6a9o8NItokGO1U0nLGzWBQyifFRVO5DLl5PO+nAe7q5VA+TOsHj+Qf+GXhWTt
-	 CGB12cYZ0V+nrqBTJsqSJKgkrM3r1df7yCqxcDr86QM6xgwX+VTjwXU2Zt7/q1aKon
-	 QpqKUKTD1wOBaF4s+rT8Z6KxOEdwPVP7sVkrW9ioWzuyKuBk+4/AeqvRfIIUAiqmAW
-	 7NqwN5UCgu+BctSZGJ/OFhg9qhgZyAJeq9zhcPiFZoxb/2ikvdS8Xx4Wz3Ud8aumlP
-	 QqDxCFrn0fvLQ==
-Message-ID: <1c1729d4-a281-4294-986a-eaf79308ffaf@kernel.org>
-Date: Wed, 9 Dec 2026 20:18:21 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=inaSLSoqwZgL6rbT+358bAKXNjYT7ldBk4PQjxmwdX23qMP+qHgBFjriegtwrCPqU3SA7JCc0LUsMRvk7OytZdrh3E8ByP/O7edbJ5n3W6ZbXWnutpaTKY3w98eaJIvEgmo9G30HmN9KExbjElyLm6MRkQRd518O6fImaqRp00D42J/jh5FPlwywb/YNWFCfZ1rukgTEwttE2OVk7bSi9iH4KW749gaOu/gKF7duhzGipCL3xVuPM/kuiQd7IS2pkMalrWFCnmHhen37fHHEn9pdNltwEoE3Ytoutp8eL7yrHe4QK1XLZ/dUDF1Wsw4jJ7CWOLuftWBlMVlPrR3D7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
+ b=l5/yLLu9GV6D43AW3Irg0k2LvwHNq5xg4CO93UmzhdZAB9dJcsDpZmqV6CoOoFzyxe/mgXZyV+hiy/UzhjbWFtlI+ftp/Wg3KBdOiN2p0JgVB1xxr9JhFm9WjHGvC0K2jyOTXjNxdggWPvpmOVVI4D7VnVAaklwX6rCiFI6sBKQ/SAPClwiytVXYD822ejlfhMP0Of34zoQnNkuxxyIu6IM+XlbGLPmbJCQl7J81yIPQ29CebdBUbIhsNUzkWPzr0z0vEDjdmLgTb2gPgH7cef17q+tNSQzRAINwCtXNob5zxZ8dW45nrlrs+VDnocFVwZ0tSLrzagmi0Vpvvb6KAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
+ b=hubp0tJY26vSMJKcmQvhe2eaWZi1oM0zNhufjXXXfuueLMuV4v6GNM6SzQj927spG02YW2k0V29R+zdB9g5D9mOrcRw7fJnCHIVX1x7BI6NudweP8Nq6H4QPrHIftr7a39wp5zdfbN3pzIYUjSFl8BamRUhbroV1EZVt3dWRiKg67U3CJPbidMHHUWHOelzf85yyPPzWhhvz6A8tHNGo/bA9DN63Kf8l48CGeQfvAP4ZZlu3kaL/8J6s06b4a+ERiGpkusj/ujBplwy0dz0NKvw2rzuhZWkn64eQ9ITqypmAVrPbEi6oWE9166i3SDhsOQDheY3qw6YJ1ZRvLNmN5A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by LV1PR12MB999305.namprd12.prod.outlook.com
+ (2603:10b6:408:3f8::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 20:29:05 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 20:29:05 +0000
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>,
+	Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	x86@kernel.org
+Cc: Jiri Pirko <jiri@nvidia.com>,
+	patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: [PATCH tsm v2 0/4] Start building drivers/attestation
+Date: Wed,  9 Dec 2026 16:28:59 -0400
+Message-ID: <0-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: YT2PR01CA0015.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:38::20) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,212 +112,165 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-To: Stephen Brennan <stephen.s.brennan@oracle.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
- <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <87pkvb4pz7.fsf@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <87pkvb4pz7.fsf@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|LV1PR12MB999305:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|6133799003|18002099003|921020|261022105027099003|10067099003|261022075727099003|56012099006|261022113327099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	EjU5xFLo0QxC7/EnDkHOCUmXOG+MaA8v9FXW4oG6f/52BH+JiS5DKUEZOJUS0Q5yY2OsfwcmiW3pmPvpdeA7tORz4GdcTaODlM0ymftR3ZYcmMhL9Sg5dxm6p6r5ed4DmVY/QimxqQzv5aBdbOOIlslAeMcN3pgD9gWPYlOUaucwqjzbG7SV7Ki1wMF4M27JCn4TIXDcg8pSulUQ6jDZgG00ffWb9gdRW45TlOt/0mED1nWNz79aiJdjbJOXlBSaaZP41NpzLJm9l/QG9soU1BeBzPqNdmJ36pRG/VzuG+6n1FLpblDX9iQVX141GWb/KEqY1ua8IBCriN9VUL1AZtWZfaPzwnrRXqU5ixOTbTAtQ9DxO9D+aZ9Bmxm9bpaheyTN3ogQ0CW45rxAkKgfoXQOY3Nad+6UFBTJ1rE909UnmH20/nMWD92ujHri48G7L/2WVB8tEmwu5Nt5cGcux3bjP204lWNpRn3tjcg8kVupyOUv1ZU+WS10jwcYsBFVCzxhqP0YglRbDBF+oNe+A8vouDagBrOtNPCMTBGqWX8icnrW/JwuR5aAU9014d8cnOVjdPB0MlRYU3l8yLenuilwt7me2WmxEVYkx/vIcNW/aSSu8hoOh2sPZ1JfeUbxpHckTo49AE2An601eforuka4NTY6Hz9eqQ5WK3/1cPQ/fq40Wn5MTu0Nvyr558r+K8rfz8D0CcmH+ta6pYnHFg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(6133799003)(18002099003)(921020)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?h0ghnCgJv6xLJNtxYNePUmdAzO+p+3DItPNx3lcZh73/dFSPjmHpGqmayDUO?=
+ =?us-ascii?Q?6rJy1ifIRHYsJgmeclXcvbekZiMXz3F8cz9Zv/LHIwppFWT4C0sSIjj4//lm?=
+ =?us-ascii?Q?SDMHNVWz5+HduA7dDmTAw2oCwC1lsV5qMcqQLLpi/zC+nzlHsouGHzxYFFxn?=
+ =?us-ascii?Q?N1YbPKx2AdWsP+zYTKwA6t7ku2naXZ8po7oxTKB05mLMdMFP2Y63KegzCNk4?=
+ =?us-ascii?Q?lSjNlJ4+6dQZLLnf8ZCy0iJ6MpxHV5xPJqaAfmAqGRsob6HfRxudbd0AxFuY?=
+ =?us-ascii?Q?RaHCQb+/iebiXmTkEaFEWoCItXUsT1ZxjxuvSTsB9O/SUwMQklnBUSKQiU4k?=
+ =?us-ascii?Q?pLYCJNEtUJKEKfz23cqU1QI4tMUhZLm7mopRu65fhEMULd0uwUmJcjEr0rg3?=
+ =?us-ascii?Q?RiN7b8cDhao8i7oDMpTMD6+DYqIlqWMyAP0ukKQY47J0yNyzCiwNXbBda2pu?=
+ =?us-ascii?Q?3gjHt9aunJ05N6dgQwqhx2o90i3EOJxu5gg03/fK8ekyCFhq1JHxuZCcMvna?=
+ =?us-ascii?Q?rMZ4g6STbGZ5i0MS/WQIwFbmsUzBquqerIbP6s4lMR3PHYs2BkM1Y9kgSCFo?=
+ =?us-ascii?Q?Cd+YzPLv74wu8Z4mLuIXZUCyqgc8a7tFLzW/3YEh23lGfTxFxL5iWYZTP5sC?=
+ =?us-ascii?Q?5f20hIpoBI1QiNUFaNGb5GtkJ6SF8AXRv96dFzEF+PpjhyXffKrWnAUZszH4?=
+ =?us-ascii?Q?xCbellZiUhHBnW5Dr4UBDw7yP9pIWCeqsxjNaH84F1UIW4zVR4UFaTN4HNUy?=
+ =?us-ascii?Q?mIMl5x09v6t0usCKtzBSIP6vsH0wSmWtdZNjuGBXtZ27BWMHSCTGM6f8Bn4P?=
+ =?us-ascii?Q?pCMJLfLeaa0pKKFhphEIl9SwglQm7bg/WOrN9vaVumouu9xRpmP6ZA6ZE6VA?=
+ =?us-ascii?Q?PH0dnbwcZK+63mRFlSf/uJICdBsLd7JoKcigYtO6qdiTCU9g1NuS6hQCnhY5?=
+ =?us-ascii?Q?5mtiLd9SijuZCGAzSIFTGY3/gUz04upcwjsL3qkiTMqUTyU6LsNt4TVtIiZ8?=
+ =?us-ascii?Q?p5PfpJ6wfaxMwprvLZxwu2QMp7iae6LLajHPUZddbyCZFw4CJ+1DaZ4sMn9x?=
+ =?us-ascii?Q?Vx4cqKJTOpQhfNFvpSe9uAmwvi1BFXcDMCvPyNLShfeTyZ2ukQWIodmyVECH?=
+ =?us-ascii?Q?sAg6v5/AOEFIKKVisaMqlygyqNhV7gAGm3/sLUIIESxLnbvjZugQSfmsdCBZ?=
+ =?us-ascii?Q?ah3VMnCqehIFt60FFcToYI0PGp+Kq6a8dGEyDLxwQ0UhZAiVb7Mdsl4dwMrU?=
+ =?us-ascii?Q?1NPOxlX6dAEd+PbH/L3faqhRDuLuOs4PYjiE3PfxU9N4QUDrg9sEEwMSLVwc?=
+ =?us-ascii?Q?TcyVI8Lr9WHDE6O5ab1QfxD4f4IFHmPKWfEvNeJ6m86Agt5nDqeczs91BqNf?=
+ =?us-ascii?Q?X4TxcXQgCJGoe5iMekfYr+O9yzz+4xzFyuatl6Y+V1Nov3j2s0Xlken6RKav?=
+ =?us-ascii?Q?1rkECSyTLuVaDQwf4dVp5h6KC79QqkWkjfOtW0CQ5smd9ku1IX9AMqVeRWMV?=
+ =?us-ascii?Q?wk2xDQs9o84+g39cEdoYPhic4Hx92341FscBQNVj6QoO9kYBtSGa2TyC0Lpd?=
+ =?us-ascii?Q?yjtZ6JGc4NqH1W6SqpLJoOnlCRNK72UiOoYzSaoQX6rQ/Wc33NmBXVRgrXtP?=
+ =?us-ascii?Q?3AfFAMo8wmou99HbGnlX1uYudDE7TnZduLU0FcOryNvbVN7oPQsO72sf580+?=
+ =?us-ascii?Q?DRM8H9S5a31jqnzEoUOpBvMc+qWebo2lFSEe1GycpEu9gyz6?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:29:04.2352
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Hf3Z/PjsyHJ8m3t7bgeKk63Yr4AYhPlurPtZq2Hmohx5PyYnTXWFZIoe2Pw+aul4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999305
 
-On 12/8/26 5:55 PM, Stephen Brennan wrote:
-> Hi Alexei,
-> Thanks for taking a look so quickly.
-> 
-> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
->> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
->>> Since this extra BTF data is not expected to be frequently used, we need
->>> a way to have it enabled without costing much system memory. We use the
->>> same tristate approach as was introduced for BTF inline call site info:
->>> a new "vmlinux.global" sysfs file is created. The data itself can be
->>> built-in, or built as a module which is loaded on demand.
->>
->> Let's put the VARs into .BTF.inline instead.
->> vmlinux.inline is loaded on demand already.
->> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
->> The kernel code doesn't change, and the next kind of debug info can go
->> there too.
-> 
-> That seems reasonable. I agree there's a cost to adding each new sysfs
-> file (especially per-module).
-> 
-> It is disappointing to lump it in with the vmlinux.inline data, since
-> users lose out on the fine-grained control over which data they keep in
-> memory. Put bluntly, it's a harder sell to dedicate 13 MiB than it is 2
-> MiB.
-> 
+Move tsm_report and tsm_mr, along with all their drivers, into
+drivers/attestation. There are no functional changes, but some modules
+are renamed to consistent attestation_* names.
 
-Would it be doable I wonder to keep variable info in the .BTF.global section
-that is associated with the vmlinux inline .ko? (we could rename the module
-without affecting the user-visible sysfs representation if needed). Then
-it would just operate as parallel split BTF relative to vmlinux BTF and users
-would just have to read the 2Mb of variable-related info without having to
-parse the full 10Mb of inline data.
+This largely just moves drivers/virt/coco/* stuff to drivers/attestation
+and makes some adjustments to have per-arch subdirectories to hold all the
+stuff. virt/coco was OK when this was only going to be used inside
+confidential VMs, but with the new coming needs for bare metal and host
+support under the same umbrella it isn't a good place to build an entire
+subsystem.
 
-We'd need to add a BTF_GLOBAL_LINK and second --btf_link specifying
-.BTF.global.link:<carrier>:vmlinux.BTF.global to ensure we record the
-size+SHA (to allow us to create the sysfs representation prior to loading
-the module), but seems possible.
+The attestation subsystem is intended to support drivers for all Roots of
+Trust (ROTs), both local to the CPU and on-device ROTs accessed through
+SPDM. A well-known example of a ROT is a Trusted Platform Module, though
+many different specifications for much simpler ROTs now exist.
 
-Downside vs a separate module is that we incur the load size including inline
-info too, but upside is it's a single module containing vmlinux extra BTF
-info. 
+The existing drivers are all for the ROTs integrated into confidential
+VMs. AMD, Intel and ARM each have an attestation ROT linked to their
+respective implementations.
 
-> But so long distros are willing to set it to =m, then I suppose that's
-> fine. Drgn can even load the data from the module file on-disk to avoid
-> consuming the memory. Incidentially, in testing I noticed that Fedora
-> rawhide enabled DEBUG_INFO_BTF_INLINE=y, which surprised me. I wonder if
-> they will keep it that way?
-> 
->> Also drop DATASECs. kallsyms has the addresses.
->> Without the offsets there is nothing to dedup, nothing overlaps, and
->> kallsyms can stay where it is.
-> 
-> This is what CTF does in Oracle UEK: it maps variable name to type, but
-> not memory location. We use kallsyms to lookup the location.  It's...
-> totally workable, and I'd be happy enough if that was the way forward.
-> For a debugger, it's ugly and a hack. But then again, debugging with
-> BTF, kallsyms, and ORC was already an ugly hack!
-> 
-> I chose to implement DATASECs because they did add some value:
-> 
-> * They provide a mechanism to distinguish between multiple same-named
->   variables (e.g. from different CUs). Even if a two same-name VARs are
->   both in ".data", their btf_var_secinfo entries distinguish which type
->   applies to which memory location. This ensures that the debugger never
->   confuses the two variables' types. (Though without a mechanism to
->   associate one definition with a CU filename... users don't really see
->   much benefit, because they can't specify WHICH variable by that name
->   they want.)
-> 
-> * Knowing the datasec for certain variables helps understand how to
->   handle them. EG percpu variables, initdata. In practice, this isn't
->   really a huge deal though.
-> 
-> That said, the trade-off of that small value vs the added complexity is
-> not worth it, you're right. And I don't think I had considered that we
-> could just filter out the DATASECs in resolve_btfids, so this change
-> wouldn't even require a pahole update.
-> 
->> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
->> The name .inline doesn't fit then. It's new in 7.4, so it can still be
->> renamed. The diff doesn't do that.
-> 
-> I can come back with a pared down version of the series according to
-> your feedback. It shouldn't take long. The main complexity will be in
-> updating my drgn code to handle the different BTF data.
-> 
-> Thanks,
-> Stephen
-> 
->> It replaces the whole series:
->>
->> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
->> index 1d35a99..caad9e7 100644
->> --- a/lib/Kconfig.debug
->> +++ b/lib/Kconfig.debug
->> @@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
->>  	  Generate compact split BTF type information for kernel modules.
->>  
->>  config DEBUG_INFO_BTF_INLINE
->> -	tristate "Provide information about inline sites in BTF"
->> +	tristate "Provide information about inline sites and variables in BTF"
->>  	default n
->>  	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
->>  	select DEBUG_INFO_BTF_MODULES if MODULES
->> @@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
->>  	  These sections contain split BTF relative to the kernel or module BTF
->>  	  and are made available in /sys/kernel/btf with a ".inline" suffix.
->>  	  The information describes inline locations and how to retrieve their
->> -	  associated parameters.
->> +	  associated parameters. It also has the types of global variables.
->>  
->>  config MODULE_ALLOW_BTF_MISMATCH
->>  	bool "Allow loading modules with non-matching BTF type info"
->> diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
->> index 8cd8c88..7c2513a 100644
->> --- a/scripts/Makefile.btf
->> +++ b/scripts/Makefile.btf
->> @@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
->>  
->>  btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
->>  ifneq ($(btf-inline),)
->> -btf-inline-feat := inline
->> +btf-inline-feat := inline,global_var
->>  pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
->>  endif
->>  
->> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
->> index 5d307d7..5f61d27 100644
->> --- a/tools/bpf/resolve_btfids/btf_colors.c
->> +++ b/tools/bpf/resolve_btfids/btf_colors.c
->> @@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
->>  	for (i = start_id; i < type_cnt; i++) {
->>  		if (colors[i] != BTF_COLOR_LOC)
->>  			continue;
->> +		/* VARs are enough, kallsyms has the addresses */
->> +		if (btf_is_datasec(btf__type_by_id(src, i)))
->> +			continue;
->>  		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
->>  		if (err < 0)
->>  			goto out;
->> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
->> index 919b301..1ea5671 100644
->> --- a/tools/bpf/resolve_btfids/main.c
->> +++ b/tools/bpf/resolve_btfids/main.c
->> @@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
->>  	case BTF_KIND_LOC_PARAM:
->>  	case BTF_KIND_LOC_PROTO:
->>  	case BTF_KIND_LOCSEC:
->> +	case BTF_KIND_VAR:
->>  		return false;
->> +	case BTF_KIND_DATASEC:
->> +		/* The verifier needs percpu variables only */
->> +		name = btf__name_by_offset(obj->btf, t->name_off);
->> +		return !strcmp(name, ".data..percpu");
->>  	default:
->>  		/*
->>  		 * Ordinary types stay in base btf even if only inline records use them.
->> @@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
->>  	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
->>  	if (!worklist)
->>  		return -ENOMEM;
->> -	/* First, mark all types reachable from LOC BTF entries. */
->> +	/* First, mark all types reachable from LOC BTF entries and variables. */
->>  	for (i = start_id; i < type_cnt; i++) {
->>  		const struct btf_type *t = btf__type_by_id(btf, i);
->>  
->> -		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
->> +		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
->> +		    !btf_is_var(t) && !btf_is_datasec(t))
->>  			continue;
->>  		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
->>  	}
->>
->> pw-bot: cr
-> 
+A following set of drivers, like ARM FIRME, will start to bring in non-TPM
+ROTs on bare metal systems. The kernel SPDM implementation will also live
+here and use the upcoming enhanced uAPI.
+
+Eventually we hope to provide a kernel multiplexer so that in-kernel
+users, like IMA, can access any attestation measurement register instead
+of being hardwired to use only the TPM.
+
+Several reorganization and cleanup passes will be needed after this to
+turn it into a well-formed subsystem.
+
+v2:
+ - Update TDX kconfig text
+ - Preserve sev-guest.ko module name in the unlikely case case someone is
+   using vmpck_id
+v1: https://patch.msgid.link/r/0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com
+
+Jason Gunthorpe (4):
+  attestation: Start the new subsystem using tsm_report and mr
+  attestation: Move the ARM Realm Token tsm_report driver
+  attestation: Move Intel TDX Guest tsm_report and mr driver
+  attestation: Move AMD SEV Guest tsm_report driver
+
+ .../sysfs-devices-virtual-misc-tdx_guest      |  2 +-
+ Documentation/driver-api/attestation.rst      | 36 +++++++++++++++++++
+ Documentation/driver-api/coco/index.rst       | 10 ------
+ .../driver-api/coco/measurement-registers.rst | 12 -------
+ Documentation/driver-api/index.rst            |  2 +-
+ MAINTAINERS                                   |  5 ++-
+ arch/x86/coco/tdx/tdx.c                       |  8 ++---
+ drivers/Kconfig                               |  2 ++
+ drivers/Makefile                              |  2 ++
+ drivers/attestation/Kconfig                   | 23 ++++++++++++
+ drivers/attestation/Makefile                  |  9 +++++
+ drivers/attestation/amd/Kconfig               | 15 ++++++++
+ drivers/attestation/amd/Makefile              |  2 ++
+ .../sev-guest => attestation/amd}/sev-guest.c |  2 +-
+ drivers/attestation/arm/Kconfig               | 12 +++++++
+ drivers/attestation/arm/Makefile              |  4 +++
+ .../main.c => attestation/arm/cca-guest.c}    |  2 +-
+ drivers/attestation/intel/Kconfig             | 13 +++++++
+ drivers/attestation/intel/Makefile            |  4 +++
+ .../intel}/tdx-guest.c                        |  4 +--
+ .../{virt/coco/guest => attestation}/tsm-mr.c |  0
+ .../report.c => attestation/tsm-report.c}     |  0
+ drivers/virt/coco/Kconfig                     |  8 -----
+ drivers/virt/coco/Makefile                    |  4 ---
+ drivers/virt/coco/arm-cca-guest/Kconfig       | 11 ------
+ drivers/virt/coco/arm-cca-guest/Makefile      |  4 ---
+ drivers/virt/coco/guest/Kconfig               | 16 ---------
+ drivers/virt/coco/guest/Makefile              |  4 ---
+ drivers/virt/coco/sev-guest/Kconfig           | 13 -------
+ drivers/virt/coco/sev-guest/Makefile          |  2 --
+ drivers/virt/coco/tdx-guest/Kconfig           | 12 -------
+ drivers/virt/coco/tdx-guest/Makefile          |  2 --
+ samples/Kconfig                               |  3 +-
+ tools/testing/selftests/tdx/config            |  2 +-
+ 34 files changed, 136 insertions(+), 114 deletions(-)
+ create mode 100644 Documentation/driver-api/attestation.rst
+ delete mode 100644 Documentation/driver-api/coco/index.rst
+ delete mode 100644 Documentation/driver-api/coco/measurement-registers.rst
+ create mode 100644 drivers/attestation/Kconfig
+ create mode 100644 drivers/attestation/Makefile
+ create mode 100644 drivers/attestation/amd/Kconfig
+ create mode 100644 drivers/attestation/amd/Makefile
+ rename drivers/{virt/coco/sev-guest => attestation/amd}/sev-guest.c (99%)
+ create mode 100644 drivers/attestation/arm/Kconfig
+ create mode 100644 drivers/attestation/arm/Makefile
+ rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
+ create mode 100644 drivers/attestation/intel/Kconfig
+ create mode 100644 drivers/attestation/intel/Makefile
+ rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
+ rename drivers/{virt/coco/guest => attestation}/tsm-mr.c (100%)
+ rename drivers/{virt/coco/guest/report.c => attestation/tsm-report.c} (100%)
+ delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
+ delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
+ delete mode 100644 drivers/virt/coco/guest/Kconfig
+ delete mode 100644 drivers/virt/coco/guest/Makefile
+ delete mode 100644 drivers/virt/coco/sev-guest/Kconfig
+ delete mode 100644 drivers/virt/coco/sev-guest/Makefile
+ delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
+ delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
+
+
+base-commit: 08b2d931027c237d749c934bcad406a79818123b
+-- 
+2.43.0
 
