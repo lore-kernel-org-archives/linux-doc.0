@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802104;
-	b=beG8yybdqE0brSWZAlbHEb160zIfz+j7sgS7XuTMV0vu8T0RdYtow2dnviDk6mPRp4LT
-	 QKBJTCEgNi/2stsSzLD8qO4JxNt4URFU2DmC/k4ILTg6Ik/1SBEyrb4iNZ6mBEng8/iLv
-	 xNYVo02WV22192eXbME/cvf4B2HPGnfXzCD0p9GkmmKjsUj0S+SjnxgMlSehHKsTSg5lO
-	 gaveBYF6/w9WSbQqbDq3xzS3+9sF4yluos1/Bpx58RUDgoVP9q173zZZsVCraLezfCOiI
-	 eRq0+Q6vRJ+FAB4UuLMwpyHib/1G0xu4wHhDdtZpU4lxs8jlM6TFP3rXcALFrYazSFQ==
+	t=1796802318;
+	b=BEJLe0s5+xyfalssmntxIFWog17HMw8TPj+Qcq+WQIvOpxeTxUktXt1DhWFoXakowWGP
+	 JMeiagIvNBTBr/d1SU3uuwRbyedkeQxR6uEMVyy0lLeg0O9yDCBbgksLIUptZcxd5Uc3w
+	 ufk7yZ67CpjYiQSsBCXd4v6K34DUtKp5j9XK/5Skh9bjPiCkYRAEsfEYHTClbpC1GBH2B
+	 8NJb17itbZwcYiQx8EUV4IYJHTXoZhmNT+BSdgOkuaq9NgFaueY0TnN2oDvVP6tf2eCDt
+	 pKvpa7R95HVKTezWLTSYk7vBulSanA+mubGMKLAeOTZbv6t34N9xy04eclD9K4c+7UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
-	b=vcmCGq8R/Sn/Yc2OSKXr/CBm+24DCwRpHaiwYg3bs2BNs3AJh6qGQuemxLGTLuO7GM1y
-	 dQ9wBu5ksqavyVl4/NQH7zIM3mfr9C93pfepTEysCOHynro5jdLOlJl7aW2Go7l0eORpO
-	 ywJ86vPYZfw7feVJ/7gPYpYCzCFDF5EYHuiDaPzAdim0N9NYKW5crj/qfLPD5wbEmkjR0
-	 laEFDgOW2b3I73vQI1vWlzBApirgw+2mHXYAPKnSSGLaJdTNAfE+vfczMHaBPDnsA9lAx
-	 rs9SFa4/KNU+FQnAPAhx9ctbiVg6tI2KxKyyZ6Xxs7Awj2QgB8uOlcK038FVdAsF2hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802318;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:CC:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
+	b=Ls57UOhakDOw9AoFAHpWyhL6E7W1VD2NdCjAr0P87PI6e9mF+U1UNmVxENuR3dt1I1kQ
+	 b3GrOKs6RFyFEIkmmuEFbERqJhNBWxTEC0kS+Kud1qQu4s+WOw0LHoXmPYeW+bykpZhCK
+	 6LlVF5zLlBmraV4zw9tC0+7VMU70t0qdOG5GIru/J1nfFmxSQ4pItgfCSSzIKQ0Ivhtct
+	 UxE/BahKWcfHa1c2ZPGdMndlVwxhG9le0wG0b0CgDQit5HZOnkc5TVd15RBBoaHTrlO9q
+	 9J5+JeJqAI+xHnz7j5rEwNtqS9yjaFPRZjT+pZa2brG/Cdgl/muCv9Dq9yi94BJgJHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=T5QXYQpw;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97F8606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 07:41:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C2A606A336;
+	Wed,  9 Dec 2026 07:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C2A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=T5QXYQpw
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d07494b0so17951667b3.0
-        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 23:41:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796802103; x=1797406903; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
-        b=T5QXYQpwF8AnvcmNsjILvlMjwjOwJ6Q/YzneoU+PSZrFZG1BW149mHrBj1+xokEQqL
-         wnjqYplvj0xzPQLKx7TaVULQAO3Grox3TNNkdeHmu0gTUWU4o/P3zl0vSFynSgUNVX/p
-         k9tMhSYtsPNSkReKdU4x45zwtM+CycGk75sZw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796802103; x=1797406903;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
-        b=2Yw0qHPki6vh6g7z/qeIN/6iNOfiky9YPQT/9wA7TUgdAOe7OvghMO6g5cfFQ/o/qq
-         mXEP02EE6GgphHHogc0MZ/2LvBnx2TOkxRt5wa24cZzICi2YTIYcm+1GCmh4+J9Ttp/b
-         wVbt8ySauSLkNbKSaynDjfpikX4WWlqNb+6WoghLz0AVQJQ8Xw+oBF5pE0jISTPn7o+V
-         1qh7dJOCExuqrEIaURBvl3hNev7wOAy/lw9yVUDl4JewQEpKgL9wxIyc9dPGdwwqJWXc
-         OlluXn+QNEG+WOzkxGkih1sdc9ShQFC7LjodqCGpNgpsHdk3rcLFZI8teSJ/Dyor1Zdp
-         pblw==
-X-Forwarded-Encrypted: i=1; AL+hErH/JgoetS5CSmoDyTQDkyOAZt2zosmjxmVz560MV2KkGrAwoVu9MtKMm0gC7+MIagYPv/1gN9uRaBA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KIg5hsNcmZoHimaDuBXu64acsgNKQWwB8XWlvCxw8jrAaCntm
-	uY347HTm51Qyl17eQWXUDjx0Lkb9VTGlOCMHRgzm7BMUSXpmNndN1D8YQa5fkBYXYLI=
-X-Gm-Gg: AZFdTZe13uXvlcLd4qxDTH6BHGV5hJU7gNW0mWkey21qwnEW3QOmrhRWMSaXnEbL8Ab
-	B3ic1PwpqASsi0QzJJd/SjQY6llS19MDTG03bNLHK9H7TIiDjHjtynXe0ECD9VAx22VLlMlVZVH
-	1+/M0crAtR915uFaSbHRLwsE02nXWXSyNCOp+f0u3LW5NoDNGgvAzH+dx0mf93HOp4dKSxFUBk8
-	LqesXXP4/Z8Vd0x9zkoB6m+310PLofJsnqxg/UpsxK0p+sR6Sjqy62QBldfgRMMAcTppBArhcUH
-	zq6h93d2agTP12XH89kjx7hgM0hwcc6jzli+y0GBUNnzfgw+EBez4THdMzrFpR6wun/D5AmiH30
-	C3QYFErhMREgVZBULoN+ZeOiKem1eFDvubA2A9nKbEXq+1Q27ZBC7aeqMtkSNgT2YJBf3VWxTJ1
-	V2muWjT8uBhI+oL90cj8t6fa1siBPMK1dvfGVZUU0ruwA9rCrkrYaIi+z8jIEv9v7D9ZsZB/SgU
-	sbqbKzuBr1L47u3J0Ayyc6tQkcNrQQckKFW4I/HNpfuMyuI0i2+d8xeHP9LlkzP6/j6ECIuzhFY
-	fLiMrkjpK/IErg43WdvGgGmX7Aw8AMgTWqD+vYrQuOcihNqL/Nbv6U5Law8Ve+SJgK7/bSFvtc6
-	1im4IMc2E9mNWy2v9H3HkqaqWq+XNFluAZEDQyPi74TIDbSSx50TwwTSbV3gm+cll7DrceH7825
-	MMFe6mlFIFv7sNS1bUxu9N1YADGkDhvNrsZe3i/6JSZIByJqonuilb6rDP0tRHXTt1FnFP/Wl1Y
-	7hVKoFk20QvnBAtCrA=
-X-Received: by 2002:a05:690c:fca:b0:8b5:3360:f29f with SMTP id 00721157ae682-8b724e0397fmr26221957b3.14.1796802102849;
-        Tue, 08 Dec 2026 23:41:42 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ed8b1sm6704347b3.38.2026.12.08.23.41.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:41:41 -0800 (PST)
-Date: Wed, 09 Dec 2026 02:41:37 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, w@1wt.eu,
- sashal@kernel.org, rostedt@goodmis.org, tj@kernel.org,
- konstantin@linuxfoundation.org, ljs@kernel.org,
- laurent.pinchart@ideasonboard.com, kernel-team@meta.com
-Subject: Re: [PATCH v2 2/2] docs: coding-assistants: Tell assistants to search
- the lists for an earlier fix
-In-Reply-To: <axj6dhTYcwJt1NvX@gpd4>
-References: <cover.1796791543.git.chris@chrisdown.name>
- <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
- <axj6dhTYcwJt1NvX@gpd4>
-Message-ID: <axkGMTSEjFALAj1i@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SQwBF6PX
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=MlE4388vofqhtRTlKZmACUqx3A2hCBKUFfV08WQTcdk=;
+	b=SQwBF6PXYkPIDA1AFVz6dUC49M5a+7frXspV338HhjaSuv+vqRHxBPYaKWMN4obH1BCNoJS4w
+	HaG//Ihiw4Z0VTo2AOJvoaGJVX43oey8Cgy0iKMgTPvp90l2SS3HE85/2dvCpo1+VJIBlHQu/tq
+	kTmMVEl5DwtqNkxB4MOYdoE=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jknrv17FyzRhQX;
+	Wed,  9 Dec 2026 15:43:43 +0800 (CST)
+Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0D7274056E;
+	Wed,  9 Dec 2026 15:45:12 +0800 (CST)
+Received: from [10.174.176.104] (10.174.176.104) by
+ whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 15:45:10 +0800
+Message-ID: <a61d06d7-7493-43a6-95d5-29af5cfbcedb@huawei.com>
+Date: Wed, 9 Dec 2026 15:45:09 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,29 +62,110 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+User-Agent: Mozilla Thunderbird
+From: "liwei (GF)" <liwei391@huawei.com>
+Subject: Re: [PATCH 1/6] rv: Mark diverged child reactors with a star
+To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
+CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+References: <CY8PR19MB70098BF493A3B67418C7B9ABB7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <CY8PR19MB700998CE5DB06F45985926E8B7682@CY8PR19MB7009.namprd19.prod.outlook.com>
+ <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+Content-Language: en-US
+In-Reply-To: <7715326a01e3cd906829bde394663d449241f17e.camel@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemk100006.china.huawei.com (7.152.185.214)
 
-Hi Andrea,
+Hi Gabriele,
 
-Andrea Righi writes:
->> +   If an earlier report or fix exists, stop here and tell the user about it.
->> +   If the archives could not be searched, say so explicitly.
+Thanks for the review and sorry for the long delay, I just got back from vacation.
+
+在 2026/11/23 16:03, Gabriele Monaco 写道:
+> On Wed, 2026-11-04 at 17:21 +0800, Wei Li wrote:
+>> From: Wei Li <liwei391@huawei.com>
+>>
+>> Each nested monitor carries its own reactor pointer. Writing a reactor
+>> to a single nested monitor leaves the container view unchanged. The user
+>> cannot see the divergence.
+>>
+>> Print a "*" after the selected reactor of a container when a nested
+>> monitor uses a different one.
+>>
+>> Signed-off-by: Wei Li <liwei391@huawei.com>
+>> ---
+> 
+> This type of notation is new right?
+> It's a fine addition, but I wonder if the reactor in a container monitor when
+> "dirty" means anything: for all we know, all nested monitors could have a
+> different reactor.
 >
->This seems to tell the agent to stop from writing a fix even when the
->earlier report has no pending fix. How about rephrasing it this way?
->
-> If an earlier report exists, share it with the user. Check whether a
-> pending or merged patch addresses the bug in the affected tree. If so,
-> link to the patch, explain what was verified, and skip writing a
-> duplicate. Otherwise, write a fix and verify it. If the archives could
-> not be searched, say so explicitly.
+> Wouldn't it be clearer to use something like a new line with [mixed] (or any
+> other notation already used elsewhere)?
 
-It temporarily stops it, but that's on purpose, no? Or that is, it stops
-and tells the user, so the user is the one who decides whether to go ahead.
+It is indeed somewhat confusing here — the "*" annotation simply indicates that
+the nest monitor's reactor has been changed. However, changing it to [mixed] doesn't
+seem to convey much additional information; rather, it may raise the question of
+whether "mixed" itself is also a kind of reactor.
 
-My worry with the rewording is that "share it with the user" followed by
-"Otherwise, write a fix" reads as that the agent should leave a note in the
-output on the way to the next step. But more than likely the user will not
-see that in the vast swathes of text flying by.
+If appropriate, perhaps we could consider marking all enabled reactors with "[]"?
+which might make things clearer and more intuitive.
+
+
+Thanks，
+Wei
+
+> 
+> Thanks,
+> Gabriele
+> 
+>>  kernel/trace/rv/rv_reactors.c | 20 +++++++++++++++++++-
+>>  1 file changed, 19 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
+>> index 8e57a95d446b..ea52f50e6453 100644
+>> --- a/kernel/trace/rv/rv_reactors.c
+>> +++ b/kernel/trace/rv/rv_reactors.c
+>> @@ -134,6 +134,21 @@ static const struct file_operations
+>> available_reactors_ops = {
+>>  	.release = seq_release
+>>  };
+>>  
+>> +static bool monitor_reactor_is_dirty(struct rv_monitor *mon)
+>> +{
+>> +	struct rv_monitor *p = mon;
+>> +
+>> +	if (rv_is_container_monitor(mon))
+>> +		list_for_each_entry_continue(p, &rv_monitors_list, list) {
+>> +			if (p->parent != mon)
+>> +				break;
+>> +			if (p->reactor != mon->reactor)
+>> +				return true;
+>> +		}
+>> +
+>> +	return false;
+>> +}
+>> +
+>>  /*
+>>   * Monitor's reactor file.
+>>   */
+>> @@ -143,7 +158,10 @@ static int monitor_reactor_show(struct seq_file *m, void
+>> *p)
+>>  	struct rv_reactor *reactor = container_of(p, struct rv_reactor,
+>> list);
+>>  
+>>  	if (mon->reactor == reactor)
+>> -		seq_printf(m, "[%s]\n", reactor->name);
+>> +		if (monitor_reactor_is_dirty(mon))
+>> +			seq_printf(m, "[%s]*\n", reactor->name);
+>> +		else
+>> +			seq_printf(m, "[%s]\n", reactor->name);
+>>  	else
+>>  		seq_printf(m, "%s\n", reactor->name);
+>>  	return 0;
+> 
+> 
