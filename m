@@ -1,136 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859128;
-	b=OpqgQ0Q6Xgycb24EZlo9jU2QryPKXp+bAtJvqUYFgTaoJ5lkFobPq3ezlMA/5vJRjcUd
-	 aN6JsKCbko++v0J7Rr+HzDSYyuR/J9kczj434FFgN07aqND/5+/3gW9VG853K97P//kUd
-	 JMHLDzEHBGx23PthnJ/JJeK90ypEEQTGKvwbiw7Bgprikd13qP86UC36B54gj/NScqcVV
-	 5QZ1E8/J+jpoMHvtMZpMryukYK/flW2kLKiiBWQAI8j0f28Q+pAwcWrF2NbV0ev8kX6xP
-	 1N2ZXS53NG/L1RDiOy+W+FnKvFFY85xBSJI0LEhug1TbDB6CtIVV51B6uiAZoryvdcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859128;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Reason:X-Proofpoint-Spam-Details;
-	bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
-	b=fIfJiS5rpzCUMBZtZ6Rs3gdODIOacxos9nKM0mxJGWSs06xY1+VrG+7+dKoWklum9D9R
-	 5WRI5zXxC0XU31JjAoX+U3BWuXYA7LKH1Gr258lVZhMBqYNlYyNKjVM4JIR8GjYuMqghP
-	 jan8/IGNvRL1OI8Q6Y3IF8kfzneHHxb+upXZh21za3sYPgUFVlmtDwFV3BTPsnSw3wR5S
-	 dcIBp2t8GjiK7hpiqt/J1+DXjIPSPpvA+BtGexwawQ7LIH2iyw3wntR7f10cF3npxsLqu
-	 5T1E49K2H9/sgFyeEJpZLz26vjtdNGPbRI8ornP0gyEfXi5+38J1/afGTBXlWbwCYhw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=juniper.net;
-	spf=pass smtp.mailfrom=juniper.net;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
-Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.220.120.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796859238;
+	b=FXsJXsC4hXaCClJwrPRLAIxIzCCx9I1fhUqf2irUv5TgOKzMTbqba1+hWThpb1cp2aRI
+	 fMnQggGg6i0sM7vQs1FCmHxK4165dY7xfuoQ0V6jZN1Ggcn5YFWHHDIc823AAFlWzJuvG
+	 wwBD52cA88EvszWxhOeq19A01Ga4XmxjKAha0asLzS3WS/zdR2ZKrJVcD/DwyY47n3y3z
+	 DUrpF7DZLWJJRHgc9+u809a+ERbwwzOZWQfy/HoS5kF/7Q7GqKv712PFwvYITCFB2mm9g
+	 S4uKQORvxxc1nhYVfngrq8QimAMIppgIgWsEuV5N5eBdcJGXnMsL21NaE+HUFJZCPpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859238;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=az4DY6ozO2HLahL37IobW4a3qNs+Hfux1n2b5TZslFU=;
+	b=TJjUjcPM1rgSRZA+WJNjpLKFE85hxt9vkdGWkhJwjik+wEhXBdcKM8w6q94fq5aGwbTb
+	 pYCRy07ZlQ8LSt4MmuBT1/rr8eIH4q2jt6JYruUGgBng79dhJb+moTdGSFTEBd5ldL4mY
+	 ej/4xb4PQ+FEgBTt4FYSAej1rks3KSkVE+Kbws6+7sVkSRFYjkvk2ntIEqyGFxeUN2ncx
+	 R2zyho/tQAt/3vhOzOVPgcFu/TxcHyRfaZPqGzkE5lsUqbrEObyZRt/WhuwAlKTtg1x0d
+	 dYG5RB87XQjRFZou9w4TfZjI13QABniJZNNubH2UDesJ6fQqwBu/e09fuxgPG/HE9EQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=grapheneos.org;
+	spf=pass smtp.mailfrom=grapheneos.org;
+	dkim=pass header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b=TFCtsTeb;
+	arc=none smtp.remote-ip=206.220.120.4
+Received: from mail.grapheneos.org (mail.grapheneos.org [206.220.120.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE071606A334;
-	Wed,  9 Dec 2026 23:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE071606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=juniper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=juniper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40564606A31D;
+	Wed,  9 Dec 2026 23:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40564606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=grapheneos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grapheneos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
-	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw
-Received: from pps.filterd (m0148664.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LrDip3870463;
-	Wed, 9 Dec 2026 23:31:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=jnprhpepp0429; bh=k3IpFeCQr3UTez7BbI
-	Lbonmg1mi/oWDNnEbCZB/ILM4=; b=IPHqiFct+7nz7nT77HdrgbdWt7x9O93TcZ
-	R7o0VlnuhJYXHAPze0jPsojvZ38BrvkmWudDtUGx3O+kTN8xqMEkZJNh6oIkZf2R
-	oz79963DO76xl3uOoWZb1sMmedhvdFVAbj9mS+8kzR5MFSBs8031ZA4m8STAkkQL
-	5gQGQrXkjU6f0HW14O75dwBKmfnkb+DhqHlOekFmYdM9cXFMMrrcvdOz//pWhsha
-	KY27TrV5W3tqac4oFVOHtr9fses0s1nY9V6ZltwRrd+SQPygr1WenB2ySg0+RVon
-	hupaqKoDrkJTJ9YGP4gLDBwH4IMHMBGql6dKVne5B7GijUuH3Giw==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012033.outbound.protection.outlook.com [52.101.48.33])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jfawb5cvj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 23:31:19 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Bw9dkL9pas4MR1IFrGSraiOmJpi7ZKdmh1EY8owxVNo1POe+CmKqr+WZNS7/krGJo4c7cIwOjFzptUY4WIExHoHouugogctmgXgj3601uFrBlcIV75UaIK3Vi6RwAMzKIPbGfDGViKrExTyxr9MuThPL9YN3o2HABhl7wQbkCC1UTCh/2xqIbU2KCFdDQ2LXCUV7AFjtLHfU4Xm8LZZrY4SEW0Rplz/mZiUAYhnATZJuCvjAgJwsMAPPXaPYxugtogShSjenHnrP4SohBUnAzM/ijHlTkTYGINkNrm+5/NQ8xhHAjww3UbWKZlsRkuLsTMaV8NoY87NsWX/61eK+Gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
- b=jQYMlsF8MRz/gpF8t8SpkmySgBO/W7RApogKmlYohb8NXR+0a1jqpSAwVgZYn5HsTeUxaBUg3ik55UNoald059RcWFzw/DVqUPdwt6LjQ9bEB817gGuVGA7hZquuxdfoQyxn0t9abqLDYjDbLX1KZxshcDjtAX4KdF5zKKwYkGAOL12sBGt7bMcCcjsPXpHWtI4qZqctw7ouATaeeiQTL8Sdl+BrPhgYP7PSycp2V9qpbiRVdZz6k5HLfmsrAb1W+xNf9fOw81a0x+8XxVb5ELT1jQ0GMlCPpA954V0rCyQiTbEdSIITMn+p45QDX5R1uwG86tmPUCeca/SZYN8Pnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 66.129.239.19) smtp.rcpttodomain=roeck-us.net smtp.mailfrom=juniper.net;
- dmarc=fail (p=reject sp=reject pct=100) action=oreject
- header.from=juniper.net; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
- b=PKtNEstwUOK7i3tqp4WPQ73lkN3LT12MAZC5NB8e8x1b7tgCiMY9kW9GHeSpExglVADjtaZxX+0JrxxUeLXAvW+iw1oknHEEOffWudFFBbQird+1Ytmzzd4190vEfUdHL/aA4oLWkrFUG16Hrkt/mXQulXAKLDUwKRAgrWx3l0ELI5yq76q0ofj6KlzoXXKZpinRIJO1LJpkBLciXpLz4rBmvwajZl/tu3M1JGtucwObvV+gghnbBzNWCs1UQ2mniZt5nHnkNiH3rnEfZsfh9EugH1TjFq2OwK6/yQcs6bB6xg/FAoEc8ec9IRY6MY5+AQy9UoJtvpRYw/rlshwhhQ==
-Received: from PH7PR17CA0063.namprd17.prod.outlook.com (2603:10b6:510:325::27)
- by DS0PR05MB11257.namprd05.prod.outlook.com (2603:10b6:8:28e::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
- 2026 23:31:13 +0000
-Received: from CY6PEPF0000004B.namprd03.prod.outlook.com
- (2603:10b6:510:325:cafe::6b) by PH7PR17CA0063.outlook.office365.com
- (2603:10b6:510:325::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 23:31:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 66.129.239.19) smtp.mailfrom=juniper.net; dkim=none (message not signed)
- header.d=none;dmarc=fail action=oreject header.from=juniper.net;
-Received-SPF: Fail (protection.outlook.com: domain of juniper.net does not
- designate 66.129.239.19 as permitted sender) receiver=protection.outlook.com;
- client-ip=66.129.239.19; helo=juniper.net;
-Received: from juniper.net (66.129.239.19) by
- CY6PEPF0000004B.mail.protection.outlook.com (10.167.247.136) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 23:31:12 +0000
-Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
- p-exchfe-eqx-04.jnpr.net (10.104.9.52) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
-Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
- p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
-Received: from buildcontainer.juniper.net (10.104.20.6) by
- p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37 via Frontend Transport; Wed, 9 Dec 2026 15:31:08 -0800
-From: Debjit Ghosh <dghosh@juniper.net>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-        "Charles Hsu" <ythsu0511@gmail.com>, <linux-hwmon@vger.kernel.org>
-CC: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Krzysztof Kozlowski
-	<krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, <linux-doc@vger.kernel.org>,
-        <devicetree@vger.kernel.org>, Debjit Ghosh
-	<debjit.ghosh@hpe.com>
-Subject: [PATCH 0/2] hwmon: Add support for pmbus mpq8645 device
-Date: Wed, 9 Dec 2026 15:30:11 -0800
-Message-ID: <20261209233013.3461244-1-dghosh@juniper.net>
-X-Mailer: git-send-email 2.25.4
+	dkim=pass (2048-bit key) header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b=TFCtsTeb
+Received: by mail.grapheneos.org (Postfix) id 44D343C08EEA0;
+	Wed, 09 Dec 2026 23:33:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=grapheneos.org;
+	s=default; t=1796859237;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=az4DY6ozO2HLahL37IobW4a3qNs+Hfux1n2b5TZslFU=;
+	b=TFCtsTebeGJl/XAkc8wph4L9T2BASgOrTa4DJowWC8ni9oLqVJAI3b57mFN3uXhgSFQ3C/
+	nbO2cJ9MhbeIsBy/U2ivTRhE8rp2A56O+4Bs/eAU1XK+8X0Z4md5HEZHPINh7hLlDB3jF6
+	SYSlY+ej7ewoEDBYV3/71gUmrkVa3pGGDYOcOIwtno+faFxDAq5p0AqeoxSKZ9576bPnbU
+	PXqeVFJ3lh9vNIEg2K66rvNZreuWSpYos+XiM2BzTiz/9zVU71Nq3ww0S4mBDSu30sUbS8
+	1Yoee9xk5fK0y1UzegZfbrBt0/3al+DgtlV0sl5NCIsyWTwYw6kpZtZ4Ri4J3g==
+From: liamsmith827 <liamsmith827@grapheneos.org>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	liamsmith827@grapheneos.org,
+	Liam Smith <liamsmith827@proton.me>
+Subject: [PATCH net-next 1/2] ipv4: add net.ipv4.fib_output_require_lookup
+Date: Wed,  9 Dec 2026 23:33:30 +0000
+Message-ID: <20261209233331.76979-2-liamsmith827@grapheneos.org>
+In-Reply-To: <20261209233331.76979-1-liamsmith827@grapheneos.org>
+References: <20261209233331.76979-1-liamsmith827@grapheneos.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -141,86 +79,199 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|DS0PR05MB11257:EE_
-X-MS-Office365-Filtering-Correlation-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
-X-LD-Processed: bea78b3c-4cdb-4130-854a-1d193232e5f4,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|10067099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	WTymBQx3v3h9jnR5Z9KAxVuRxD1roB4LThfQrABHpF0KargaMe3E77NjUCG0Xt88zEtuagbpTD7RVFkP9zU43CYo8lWbVD1CyRdXf/E/4FGrhZbClSZd9Hyf972U2IK76qV3K1aema9E3HH+oLnYgIgwUOnE0RTFPmHywObI9MNLAB2GQ3P6dtjw9fcZKiC+wCmlA8h/EzpemZtEfJ4G1LXZs4jgUF1Np60XDkJ5DS+kOvNLgXdq9QCR8/974X5ZGBD05dtMgkCt/f68963LQdiGJS+mHIXS61WrMFqW/78fE3PF7XiyyvW36fJ0cTyUPBwwl3GHNDDaZqV7ldUrc8D+P/sZnps4ll/ss8BcdgtWtqHJez1SmJCxOxgFZo76jFsOh51K0zblNKcpwHfUfYLbsz0npaBcQJ/sYQeqnrhPERWIKGOlMgaKFgySlo/IGsRdn2XYi9BbGDyv5FAdG9HIEJgDF/GGS5r+XuQ2wWek8Il2KKR/AcpmnlarJSSk2CmN0OTLnCW3HpnWHx2qmHuF6QGXSbIvGS2Va30n5xgJNQAdNdUNYHHR8VZwpvSUJ6gGwCY1/g7aOXAc2etD5IdDBRH9U2w+76ZfODQXLuNDrfjpsF58velBTkTMoBuJ72Vewmw0vkW303flk9NtGQ==
-X-Forefront-Antispam-Report:
-	CIP:66.129.239.19;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:juniper.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	+yxEQaz4ZWPQ12ADN6Fv14M/En0fQB72zAMhl6fiYUf24AzALOB/UqiA4soujBPF6PIsDbgV1EPWNQ3txH8X3xdmyw4nXXcWK/JjV76CI1fToxrl6mr2rqDI9Wwm5y/G8EvenRgsOj4E5v/6CiDPcOUdNJnFHVUIgivo9t4P/amkCpFHlh+HrqS7S22hsYbH1AamdDI+wCczhcVFRxRYbr2wfVso1bFggfctVLIyA2aKrj982kbOimVbL87ctov3v/lwcrQHf15IW+hlOgU29DxTifHqHj52xE30SAYOF5w9gkDxxqtkhwyMqGPRe7nzerGJOz/UASZ2tw7JKxpXpG++YTwE2848MmK905PWvM2JfXoyaVARpqu3xmryqAOi47gQs4M27yNyYTf9LbOx4Ao1H3aYv3W6tA+xIgLEI6FChFfvtmTmmQJp3kW9iOdD
-X-Exchange-RoutingPolicyChecked:
-	O50VfXuPUT4KpWJfkfuBq1dtJY9RX/5aA+nYBe2cGgtcjt7tidzEbzlFxfeg5ajToUM5hj7jIgx95418QIQcZJJ4uUgzyR/v/UWDtIjKrztAn8BzMqKzh4op1MTbW1sR77zyrcKKnrED//1KSfL/H7bAT4Oeu/nmPCblv2bTqyKkhppcSs5McNTxThjaYeTxq58ZbWaKDOU9AdARsLdhnnHvE82/HsoahBjobndUuLkPMuIuJ0MmAN2l4GTWNF4lU5adLGxNfvWT4+WYH2O4e+edysgnN19gYTNcha79cE+YotSEzUwBqvCJctxeZlYzljB9Cv96N2FDZAkVFgg9SA==
-X-OriginatorOrg: juniper.net
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:31:12.6223
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
-X-MS-Exchange-CrossTenant-Id: bea78b3c-4cdb-4130-854a-1d193232e5f4
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bea78b3c-4cdb-4130-854a-1d193232e5f4;Ip=[66.129.239.19];Helo=[juniper.net]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY6PEPF0000004B.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11257
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfX9YjcIDaQ0P9j
- Hi2tkAIX/DO2wdjV4c8+srxjDIntcnQN94ZhmpobAOlBWItJ/rLFxwiAHnWctFzbvTyzP79KfOL
- QvNINbTQmpZw4bz2f7rG0GW3/VWmw2I=
-X-Proofpoint-GUID: 6-wfSuyZn--3D5DS9fHh_7wRFB8Z1h4Z
-X-Authority-Analysis: v=2.4 cv=SZRi5fRu c=1 sm=1 tr=0 ts=6b19e4c7 cx=c_pps
- a=Pvk2fBMKoGc+EtVHRePnOw==:117 a=SKdRtqzh2DBFgDMvUaaGnA==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=rhJc5-LppCAA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=NCWKwCw8Xy9Og0ibBRsL:22 a=oOyOvuMWAAAA:8 a=MvuuwTCpAAAA:8
- a=l4vcwWV4_aonDr0aqowA:9 a=G8TaXjCCXnGpTNG3tzU6:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfXxUc+9RD2M14i
- AsgHj3CKlRMtuiZ9qx5BdauYANF6tAzcifxLypoJp+vPMv/q6Q1sBXOY5jyk/1McqdPYKIXrCTM
- XTRsRc9B81yfUmdMnynHzsB49wIbuaEcwDyeY7u5blgP4/n9vrC/Z4DY7tZiGQrfFPRAS+dgvyg
- BXcO8Pluw0PQH3C1MptwePRhWNQmG8SjS1AAi2aWbCa53q+DcTYnCQo35RYrwxseeHjUdon71o7
- 8vnWozZc8t+kGp/H46jEeI/0owWTv5R5I7ixV5w23GmTtt7BCmhiuEFL3qOfaPWdZSEIud/80Kc
- NKfOBgjUgmIT1vg4KrU5G1Kj+xS/OKENKFG28R5NsZukhP+4B138cnEEkYUJ26+GUoMWRiH8m6X
- wNUAGpM4IiJi+n0R4poE4vMOy28WUCdqyotfqdMzEJgpM9fdrmGCWzmyFLvXYvGgbz2i/UVEPwE
- MRXU4ZNXMAazNKL7HBg==
-X-Proofpoint-ORIG-GUID: aomvrIx2tVKDCmn2oA6v6at3hwJuLWdN
-X-HPE-SCL: -1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Reason: orgsafe
-X-Proofpoint-Spam-Details: rule=outbound_safe policy=outbound score=0
- clxscore=1011 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- impostorscore=0 malwarescore=0 priorityscore=1501 phishscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=orgsafe scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090089
 
-From: Debjit Ghosh <debjit.ghosh@hpe.com>
+From: Liam Smith <liamsmith827@proton.me>
 
-This series add support for MPS mpq8645 device supporting upto 30A
-output current per phase. The 'P' variant is PMBus (1.3) complaint.
-The datasheet can be found here:
+ip_route_output_key_hash_rcu() builds some output routes without
+consulting the FIB, or ignores lookup errors:
 
-https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ8645P/document_id/4944
+1. With an oif, traffic to 224.0.0.0/24 or 255.255.255.255, and all
+   IGMP, is sent straight through the oif without a lookup.
+2. Without an oif, multicast and limited broadcast with a local
+   source address are sent through the device that owns the address,
+   without a lookup.
+3. With an oif, multicast outside 224.0.0.0/24 is looked up, but any
+   lookup error (prohibit, unreachable, blackhole or miss) is ignored
+   and the packet is sent on-link through the oif.
 
-Debjit Ghosh (2):
-  hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
-  dt-bindings: hwmon: Add mps,mpq8645p compatible
+This is a problem for Android, which implements its VPN "kill switch"
+using prohibit rules, with the expectation that all outgoing packets
+traverse the rules, and that prohibit is enforced when it is
+encountered. Unprivileged applications can choose the oif
+(IP_MULTICAST_IF, IP_UNICAST_IF, IP_PKTINFO, etc.) or bind() to an
+interface's address and trivially bypass the VPN.
 
- .../devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml       | 2 ++
- Documentation/hwmon/mpq8785.rst                            | 7 +++++++
- drivers/hwmon/pmbus/Kconfig                                | 5 +++--
- drivers/hwmon/pmbus/mpq8785.c                              | 6 +++++-
- 4 files changed, 17 insertions(+), 3 deletions(-)
+For non-VRF IPv6 aside from MLD and NDP, there are no such shortcuts.
+Output routes come from fib6_rule_lookup(), and per-device ff00::/8
+routes in the local table keep multicast reachable.
 
+Solve this by adding the per-netns fib_output_require_lookup sysctl
+which mandates that IPv4 output routing consults the rules and routes
+for these destinations, and that restrictions (prohibit, unreachable,
+blackhole) are honored [1]. The sysctl limits the on-link fallback to
+lookup misses for interface-bound sends outside a VRF.
+
+For consistency with kernel-generated IPv6 MLD, interface-bound IGMP can
+still use the selected output interface directly. This applies to both
+kernel-generated IGMP and userspace raw IGMP sockets.
+
+This was originally observed on an Android device, by way of packet
+capture.
+
+Tested fib_tests.sh in UML.
+
+Signed-off-by: Liam Smith <liamsmith827@proton.me>
+---
+ Documentation/networking/ip-sysctl.rst        | 23 +++++++++++++++++++
+ .../net_cachelines/netns_ipv4_sysctl.rst      |  1 +
+ include/net/netns/ipv4.h                      |  2 ++
+ net/ipv4/route.c                              | 20 ++++++++++++----
+ net/ipv4/sysctl_net_ipv4.c                    |  9 ++++++++
+ 5 files changed, 50 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index 671011c74e14..5358e1c2afdc 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -280,6 +280,29 @@ fib_notify_on_flag_change - INTEGER
+         - 1 - Emit notifications.
+         - 2 - Emit notifications only for RTM_F_OFFLOAD_FAILED flag change.
+ 
++fib_output_require_lookup - BOOLEAN
++	Controls whether IPv4 output routing requires a FIB lookup for all
++	multicast and limited broadcast (255.255.255.255) in this network
++	namespace.
++
++	When disabled, multicast and limited broadcast can sometimes be sent
++	directly on an interface without consulting the FIB. In cases where a
++	lookup is performed, bound multicast falls back to on-link delivery
++	after any error, including rejection by a rule or route. The
++	combination of these prevents the FIB from being able to reliably
++	restrict traffic.
++
++	When enabled, output routing consults the rules and routes for these
++	destinations, and restrictions (prohibit, unreachable, blackhole)
++	are honored. The on-link fallback is limited to lookup misses for
++	interface-bound sends outside a VRF.
++
++	Interface-bound IGMP can still use the selected output interface
++	directly. This applies to both kernel-generated IGMP and userspace
++	raw IGMP sockets.
++
++	Default: 0 (disabled)
++
+ IP Fragmentation:
+ 
+ ipfrag_high_thresh - LONG INTEGER
+diff --git a/Documentation/networking/net_cachelines/netns_ipv4_sysctl.rst b/Documentation/networking/net_cachelines/netns_ipv4_sysctl.rst
+index 2833ce6cba1d..56c11b52c037 100644
+--- a/Documentation/networking/net_cachelines/netns_ipv4_sysctl.rst
++++ b/Documentation/networking/net_cachelines/netns_ipv4_sysctl.rst
+@@ -59,6 +59,7 @@ u8                              sysctl_raw_l3mdev_accept
+ u8                              sysctl_tcp_early_demux                                           read_mostly         ip(6)_rcv_finish_core
+ u8                              sysctl_udp_early_demux
+ u8                              sysctl_nexthop_compat_mode
++u8                              sysctl_fib_output_require_lookup                                                     ip_route_output_key_hash_rcu
+ u8                              sysctl_fwmark_reflect
+ u8                              sysctl_tcp_fwmark_accept
+ u8                              sysctl_tcp_l3mdev_accept                                         read_mostly         __inet6_lookup_established/inet_request_bound_dev_if
+diff --git a/include/net/netns/ipv4.h b/include/net/netns/ipv4.h
+index 3efbc7f4b4f7..84937ed066d4 100644
+--- a/include/net/netns/ipv4.h
++++ b/include/net/netns/ipv4.h
+@@ -175,6 +175,8 @@ struct netns_ipv4 {
+ 
+ 	u8 sysctl_nexthop_compat_mode;
+ 
++	u8 sysctl_fib_output_require_lookup;
++
+ 	u8 sysctl_fwmark_reflect;
+ 	u8 sysctl_tcp_fwmark_accept;
+ 	u8 sysctl_tcp_mtu_probing;
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index 02f043e67b71..fcea627000c0 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -2772,6 +2772,10 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 	unsigned int flags = 0;
+ 	struct rtable *rth;
+ 	int err;
++	bool require_lookup = false;
++
++	if (ipv4_is_multicast(fl4->daddr) || ipv4_is_lbcast(fl4->daddr))
++		require_lookup = READ_ONCE(net->ipv4.sysctl_fib_output_require_lookup);
+ 
+ 	if (fl4->saddr) {
+ 		if (ipv4_is_multicast(fl4->saddr) ||
+@@ -2814,6 +2818,8 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			 */
+ 
+ 			fl4->flowi4_oif = dev_out->ifindex;
++			if (require_lookup)
++				goto lookup;
+ 			goto make_route;
+ 		}
+ 
+@@ -2842,6 +2848,8 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			if (!fl4->saddr)
+ 				fl4->saddr = inet_select_addr(dev_out, 0,
+ 							      RT_SCOPE_LINK);
++			if (require_lookup && fl4->flowi4_proto != IPPROTO_IGMP)
++				goto lookup;
+ 			goto make_route;
+ 		}
+ 		if (!fl4->saddr) {
+@@ -2865,12 +2873,13 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 		goto make_route;
+ 	}
+ 
++lookup:
+ 	err = fib_lookup(net, fl4, res, FIB_LOOKUP_REPORT_MISS);
+ 	if (err) {
+ 		res->fi = NULL;
+ 		res->table = NULL;
+ 		if (fl4->flowi4_oif &&
+-		    (ipv4_is_multicast(fl4->daddr) ||
++		    ((!require_lookup && ipv4_is_multicast(fl4->daddr)) ||
+ 		     (!fl4->flowi4_l3mdev && err == -ESRCH))) {
+ 			/* When oif is specified, fib_lookup() is called
+ 			 * primarily to determine if the destination is
+@@ -2879,10 +2888,11 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+ 			 * (blackhole, prohibit, unreachable), or if there's a
+ 			 * routing lookup miss.
+ 			 *
+-			 * Multicast is sent regardless of restriction or miss.
+-			 * Non-vrf unicast honors restrictions but allows
+-			 * oif-bound sends even when oif has no routes. In both
+-			 * cases the destination is assumed on-link.
++			 * With require_lookup false, bound multicast bypasses
++			 * FIB in multiple cases already, so send it here for
++			 * consistency. Non-vrf traffic honors restrictions but
++			 * allows oif-bound sends even when oif has no routes.
++			 * In both cases the destination is assumed on-link.
+ 			 */
+ 			if (fl4->saddr == 0)
+ 				fl4->saddr = inet_select_addr(dev_out, 0,
+diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
+index fb0f3124836d..9963ca748fab 100644
+--- a/net/ipv4/sysctl_net_ipv4.c
++++ b/net/ipv4/sysctl_net_ipv4.c
+@@ -1657,6 +1657,15 @@ static const struct ctl_table ipv4_net_table[] = {
+ 		.extra1		= SYSCTL_ONE_THOUSAND,
+ 		.extra2		= &tcp_rto_max_max,
+ 	},
++	{
++		.procname	= "fib_output_require_lookup",
++		.data		= &init_net.ipv4.sysctl_fib_output_require_lookup,
++		.maxlen		= sizeof(u8),
++		.mode		= 0644,
++		.proc_handler	= proc_dou8vec_minmax,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_ONE,
++	},
+ };
+ 
+ static const struct ctl_table *ipv4_net_table_dup(struct net *net)
 -- 
-2.25.1
+2.47.3
 
