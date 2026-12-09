@@ -1,71 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782318;
-	b=Z3cvjLwl1qABuOg/NO78oGavsBBrAYD4V61P0T5HPexF+3tJL26KEPbjtGTa61wjjTJb
-	 XhWlnc3LmUEvEVKAsHgZKUCvzoXGmOVUO//YP6IPXg5L8tR/Vbfju9Xuktn8fAU2VdmxB
-	 iyV1/455mwzWPZA4fSYCA+Czs3jy3pp+UE7xgc3E+9DOYMKmshykdsJnzGCuDykw+uI7w
-	 CFC/ytja3DR35D4cMHPcceMycCaRH9uS2yJujkv0O9o2lyVdkpirs3Znh/wVydhXak3Us
-	 EK5Ui/XP2wmkv3V7NtC1Cyt04QhJ+0nhVgYfO8UHF/fyzglT16/11B1iCC4sflDBNRA==
+	t=1796784581;
+	b=DUhWXi5/4CTIDt0eFvzzSJl6N9Tt/1EF4kQdel2s8dwKTQ734TfxYe6MG7t7K6mnJZ94
+	 Bjua3zatE26mFsiydy6OASjfGqEZ4fyxrbmls3RkPoegS6zhRDhKzyHgsfxR52XEJcvz8
+	 aVci0EYmF3tW1cdXJnr4oozN5n+9tM/9lsDx8/ly64NdfPPvvKmL+EmigDiygns0W+WBr
+	 1+5XeCKSg6XiPwvNOSE2x4eVAJfUhEccA8mupp4urAgcKK1kEqjtImE1rHYnDOaW/q2Jw
+	 pNAi8c1XKwHZ2z9OItIrWX3l0lsssvxTUf7u2Bi7SSdqedhs5dDH32Q1E2AFoz2fBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782318;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pnz0Uzm7I6trT/hpNinlGUI/rnyv8x6XqRcFvq+UnzY=;
-	b=K0UNgSwRjll5t7QJY/Ely7xWF2i7ika4u89pFoOj74gUKyp3KJQPv84eEJXSbHKq0KvL
-	 wLcsZL6QqpVDEfcIWgLrda8T8qbqDS7V2GmoNOQhj96ooDAfZ4wu7OU8BGgpXiqNb/NVM
-	 C5x7m1Td/fcvCA3cF7+Qv9ibgBsy8pyDOO7ZuEUMsXdVNmQKGvvH71QIFV8hADeJb4xmh
-	 ykUUQ+oRumRskmZwftA6lmm/mqnIVgG8rBZjOUhZ5SpBBG85NDUm6AErqTjWggVWNjEGr
-	 FVOFUYeg/w2j4K9O5X7LHi7nLkTu9RxjCDyDtqkdp2Ye9BMk+kFKpE0kPh+EhsFKqWQ==
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	b=ehooxiqZ0Ih6hCN/+DsDn6+CsnDHFi8FwAa+JubdZNKkO+cOAD3tFCetBV6uxt2EMR+7
+	 Ku3WZwpDmNXKpnd2rZTeMidMCT+rMJu8Z0itZu1OAZBpnf5EP5iLOI98J1bUMdJHH4dnv
+	 RroNFNclAUI4J/Un9eFcuxNPKa3QIRGWXIt1F9R1cNq3cFFMbK1Fbh+pdDU/uvEW4nE+3
+	 RG4aGePkHbT/WEn5LyIISUJ2JdBEF3OKP6H9SOsb8n5mOqT3E1RUspF7w7wNCINNTiQsc
+	 XKwVDFTX4HfmOEuAENaEStncN/G0cZ/MxfbF/TYay0GjWnCWTgXcQpD2achh8vFNQ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="rL/OslcP";
-	arc=none smtp.remote-ip=91.218.175.108
-Received: from mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4DE606A320
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 02:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4DE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8C606A31D;
+	Wed,  9 Dec 2026 02:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rL/OslcP
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NCdgK89cC/C2bUzXDsi8IxumAPuoUVw7fc4Is3ttwH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796782315; v=1; x=1797387115;
- b=rL/OslcPXiQhXt/KriFtvk0N8D8w1YzMhSUpFa6Q9fNqnZez/85EqndsUHvScop/YP5ZgeCx
- GwECEE3Px7nx38jQ9Dws3riPdeV5QCJppGtIKMFhE40z6yJirUL8GuWXz90kJngzxX/XMLwKaAm
- etyXfZZGBtHir2rknR1BMOWg=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 90cb6096d1921f42;
-	Wed, 09 Dec 2026 02:11:55 +0000
-X-Mizu-Trace-ID: 90cb6096d1921f42
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:11:51 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] Documentation: kdump: Mention that the
- crashkernel offset must be aligned
-Message-ID: <axi45_JXhFJUebL6@fedora>
-References: <cover.1796764253.git.chris@chrisdown.name>
- <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8F51F0092B;
+	Wed,  9 Dec 2026 02:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784580;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T7Hg1eyZcFtuk5SiMl4VokjquLtBBxsxVCQdXcmaVEKVmRkZ0tXsOj4T/eS8osh6e
+	 PyA000jNm45Q3Bx2DVrfZkMQilHSVuxS4Q+f3BCPcDQ19gk/4sWYVCyc5Hmeii5uah
+	 t8bFuE1s1a10InmGPhB0Wu6qBIpED+BBQZrxglz0OmjLlkb21Z2qBHwOzSjKs9JFBZ
+	 W7wz4wewZ7sDo32Kukhh5UodalYysESuQk5kmjjoT/+JviOOA1GAa07XmgPla/X5v7
+	 Ei1t9ps7dbdGhknU2hX91OimyYZoYtsCfta7WzIr/nxbZlbCee4XwPT54sjQfjQmr2
+	 LZ1uiR/6lrX+Q==
+Date: Tue, 8 Dec 2026 18:49:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest list
+ parsers
+Message-ID: <20261209024937.GA2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,83 +78,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
+In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 
-On 12/08/26 at 04:38pm, Chris Down wrote:
-> kdump.rst says that if the start address in crashkernel=size@offset
-> isn't aligned to the architecture's alignment, the space below the
-> alignment point is wasted. That isn't quite true even for s390, which
-> rounds the start address up, since the reservation then just starts at
-> the next aligned address and the memory below it stays usable. But x86,
-> arm64, riscv and loongarch pass the offset unchanged to
-> reserve_crashkernel_generic(), which actually has different behaviour.
-> It, instead, simply reserves nothing at all, which is quite different
-> from what the docs say.
-> 
-> So, let's document the rules here to avoid confusion and a missing
-> kdump when it's needed.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
->  Documentation/admin-guide/kernel-parameters.txt |  4 +++-
->  2 files changed, 13 insertions(+), 6 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/kdump/kdump.rst b/Documentation/admin-guide/kdump/kdump.rst
-> index 7587caadbae1..b0c270ba66e6 100644
-> --- a/Documentation/admin-guide/kdump/kdump.rst
-> +++ b/Documentation/admin-guide/kdump/kdump.rst
-> @@ -264,10 +264,14 @@ crashkernel syntax
->  
->           crashkernel=256M
->  
-> -   If the start address is specified, note that the start address of the
-> -   kernel will be aligned to a value (which is Arch dependent), so if the
-> -   start address is not then any space below the alignment point will be
-> -   wasted.
-> +   If the start address is specified, it has to be aligned to a value which
-> +   is arch dependent. For example, it is 1MiB on x86, and 2MiB on arm64,
-> +   loongarch, and 64-bit riscv. If it is not aligned properly, nothing will
-> +   be reserved.
-> +
-> +   However, note well that on some architectures like s390, unaligned start
-> +   addresses are rounded up instead, and the reservation starts at the next
-> +   aligned address.
+On Mon, Dec 07, 2026 at 03:53:11PM +0100, Roberto Sassu wrote:
+> +/**
+> + * load_parser - Load kernel module containing a parser
+> + * @name: Name of the parser to load
+> + * @name_len: Length of @name
+> + *
+> + * This function opens a kernel module file in
+> + * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
+> + * with the compress suffix and without), and executes ksys_finit_module() to
+> + * load the kernel module. After kernel module initialization, the parser
+> + * should be found in the linked list of parsers.
+> + *
+> + * Return: Zero if kernel module is loaded, a negative value otherwise.
+> + */
+> +static int load_parser(const char *name, size_t name_len)
 
-Then it sounds like s390 isn't doing a right thing. crashkernel=x@y is
-supposed to be an expert command, means you know very clearly the memory
-layout and occupation of the current system, and you want to reserve the
-memory region exactly as you see. Rounding up will obviously break the
-semantics. Anyway, it's up to s390 dev.
+Why does the kernel have any business loading a module this way?
 
->  
->  2) range1:size1[,range2:size2,...][@offset]
->  
-> @@ -341,7 +345,8 @@ Boot into System Kernel
->  
->     On x86 and x86_64, use "crashkernel=Y[@X]". Most of the time, the
->     start address 'X' is not necessary, kernel will search a suitable
-> -   area. Unless an explicit start address is expected.
-> +   area. Unless an explicit start address is expected. Note that X, if
-> +   explicitly specified, must be aligned to 1MiB (0x100000).
->  
->     On ppc64, use "crashkernel=128M@32M".
->  
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..91592d86e998 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -1061,7 +1061,9 @@ Kernel parameters
->  			upon panic. This parameter reserves the physical
->  			memory region [offset, offset + size] for that kernel
->  			image. If '@offset' is omitted, then a suitable offset
-> -			is selected automatically.
-> +			is selected automatically. Some architectures require
-> +			offset to be aligned, and will fail to reserve anything
-> +			if it is not properly aligned.
->  			[KNL, X86-64, ARM64, RISCV, LoongArch] Select a region
->  			under 4G first, and fall back to reserve region above
->  			4G when '@offset' hasn't been specified.
-> -- 
-> 2.56.1
-> 
+- Eric
