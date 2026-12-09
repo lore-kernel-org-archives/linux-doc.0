@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846246;
-	b=McmMXqstS27HaE3lPPyc4Uq6/1gHr47AJy2+Xo0lRYoNGkrU8+G2dK9cEdELzLRT/TKw
-	 QY87YoPkVwv3ZKNWiXj8pKUAQ0yorVA2qaJ4PbTijutQEyUiV1/ZuMXtkhHBILackczb0
-	 Sp98TBhQxxrHd0kRsFRCYCc1RG0g7PZ0zJaVPwvgugvh4gjsQLV+x4IfYljDfK8niYukW
-	 a9L1coDzahHXeqg9OjwQ5NdtTTYxnn/7Rviffcp1TlIrCGiAKZjGRrxS7Ht3JfNx0hZzM
-	 r74ioqO9N3kgtvz6sDOfiZt8Q+UAWchiU4zpZkcsoaLjlqqpRXxW25szR+m9YLZpLng==
+	t=1796847511;
+	b=JTas3sjQgP50z6Y/x3frt9A8sFuCjT9Wv2kpB7HP7LodojchsfrfRe6LoAuV/1kJg8+i
+	 Pl29aE3p6mydQ2JII7OuW79vCz2m7acXrlhbNGEe4SywdcjBazU7pYzUnxtjFHkg23YRp
+	 CpwoC644CkGPTMsWv3uDJZ/BMvlR09mvWn/DCDiZ8tfkS+vqFDZQcxGlTrnsA/msijqvr
+	 gKoz8H/PvZNKsykjm03APWkwZJhOy/Fr2BS+Wq9WileqclinypprWHgd8FGcMEhPW3ttC
+	 fT6vI6vtAJtYHxwqCfFRnBBMNY1flhk6iqjJ8MbNzpNaoKqVhCA1+TtN8NvW4FT5DNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847511;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=D/IrIaC/BoXzTU5k5L0HybthAkC6DYVzDw5PUo9iJKw=;
-	b=TMRQEyUp1PvTYrChb6EZc6OnF/QDIqStk8uUShypHHd0QLl++CfrOV0ejFoknBX/oWgr
-	 vMCNa1wIp+/JMah8RFBroILabBB7RjkMHscAYFdP2Sb0kqFw0Bn4Wok436WjnWWXifu1o
-	 QIWz2NispO9NQp6MwI9oOd+bJB1u4vcyOJ7sGzPFn/219QofhqRkZdlPJCO2GNuqj4oWS
-	 n/h+nuGEDbgSCq3muDrhLJpBwW6ZaFo3YSfOSP80ppQ84Xs6I400J9VBMe6sEfXpgCBLL
-	 bxM2yZMq66vjOh1reE7rKa+9OZ8N6f/zdsEegtDNux6kUVkZ1GN/NosAil+py/Wu8tw==
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
+	b=Y7x3QHLR414a8SA5sPIJ0yxIQoaiUpTx/CYTY3UnPWe+zuhbtUADAnm47fAd6r0GpYZP
+	 rAlfbnkzHvfoBGfrkpQgnemlbw5c+eNwXaCnBpFOZxojQVdL77kxeHDx/WqfZV2vbVLYh
+	 nlyZt9C2dWWCqwwnKDBrLdZhnTInn+Zwd/hUwRfyd1Vyr0ncml6ie9dw3wiKolDajhB2e
+	 vXmHw6jAdr9baWUqKxaF2NDyqh7qEZQXZZvKav80vFm2gECxEHuxdigdM4bInKK2gqznV
+	 1IfiyZzIh5VlNOdc8pTw3v6P6zRcGpctwr2z6UhRppDeinH8acwgOfqPa0RmaWQZ+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2sfj5I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06422606A325;
-	Wed,  9 Dec 2026 19:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F17606A31A;
+	Wed,  9 Dec 2026 20:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2sfj5I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9EE1F0092B;
-	Wed,  9 Dec 2026 19:57:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIJAgWoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53191F0092B;
+	Wed,  9 Dec 2026 20:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846245;
-	bh=D/IrIaC/BoXzTU5k5L0HybthAkC6DYVzDw5PUo9iJKw=;
+	s=k20260515; t=1796847511;
+	bh=eDKjkOqFPH0ltj0ammVMLyLki3DMa0VEgheYuXe/00c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OT2sfj5IQKSqtxVBkm3HBkkFURxb5TAwAZnOCof8cTojExkv8e0hwwPbHWuagnC8e
-	 pLMkN1iy6gwc8B4I/S/c11oW+wxAiuoBzYgJcwxahV2EW1JW/1YyuEJNKyijzldRDg
-	 3zjgOuQ3WVtejqUAbevQOp65c5lZhb8BWwXDzW3zDqDoCpWzqHggVhaqYOhHnaXmmr
-	 RJTST4RhzWr16xcj1iHZ2KjptUSGP6uFx8jO76Hl7SwCSmtSVIronT8retoB61hdii
-	 +5p7etAMB5vJK3c8bugaW7zOfL254jxe4hjhLTEtHiOkKCysO7I3SLo6HTIKw4c+Wg
-	 8rRpJ75p2fZlw==
-Message-ID: <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
-Date: Wed, 9 Dec 2026 20:57:13 +0100
+	b=iIJAgWoP03aKivF8AIve0JvrEarQk49sPK1vif/reS9kFGU1IrKSgpXQ0zAqifcqa
+	 1gIti6a9o8NItokGO1U0nLGzWBQyifFRVO5DLl5PO+nAe7q5VA+TOsHj+Qf+GXhWTt
+	 CGB12cYZ0V+nrqBTJsqSJKgkrM3r1df7yCqxcDr86QM6xgwX+VTjwXU2Zt7/q1aKon
+	 QpqKUKTD1wOBaF4s+rT8Z6KxOEdwPVP7sVkrW9ioWzuyKuBk+4/AeqvRfIIUAiqmAW
+	 7NqwN5UCgu+BctSZGJ/OFhg9qhgZyAJeq9zhcPiFZoxb/2ikvdS8Xx4Wz3Ud8aumlP
+	 QqDxCFrn0fvLQ==
+Message-ID: <1c1729d4-a281-4294-986a-eaf79308ffaf@kernel.org>
+Date: Wed, 9 Dec 2026 20:18:21 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,123 +51,212 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-Content-Language: fr
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Stephen Brennan <stephen.s.brennan@oracle.com>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <87pkvb4pz7.fsf@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <87pkvb4pz7.fsf@oracle.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+On 12/8/26 5:55 PM, Stephen Brennan wrote:
+> Hi Alexei,
+> Thanks for taking a look so quickly.
+> 
+> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
+>> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+>>> Since this extra BTF data is not expected to be frequently used, we need
+>>> a way to have it enabled without costing much system memory. We use the
+>>> same tristate approach as was introduced for BTF inline call site info:
+>>> a new "vmlinux.global" sysfs file is created. The data itself can be
+>>> built-in, or built as a module which is loaded on demand.
+>>
+>> Let's put the VARs into .BTF.inline instead.
+>> vmlinux.inline is loaded on demand already.
+>> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+>> The kernel code doesn't change, and the next kind of debug info can go
+>> there too.
+> 
+> That seems reasonable. I agree there's a cost to adding each new sysfs
+> file (especially per-module).
+> 
+> It is disappointing to lump it in with the vmlinux.inline data, since
+> users lose out on the fine-grained control over which data they keep in
+> memory. Put bluntly, it's a harder sell to dedicate 13 MiB than it is 2
+> MiB.
+> 
 
-On 09/12/2026 17:09, Alexandre Cassen wrote:
-> RSS cant spread GTP-U traffic between a few endpoints. The outer headers
-> barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
-> not scale.
-> 
-> Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
-> NIC flows with skbedit queue_mapping. One rule then steers a block of
-> TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
-> session placement. In a 5G mobile network, the UPF can place a session on
-> a CPU by allocating its TEID from the right block [1]. Any scheduling
-> algorithm can then pick that block.
-> 
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->       ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
->       action skbedit queue_mapping 1 skip_sw
-> 
-> The TEID key reads the packet as received, and software matches it
-> too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
-> later series will add the same kind of key for the VXLAN and GENEVE VNI
-> and for the GRE key. This series builds on an earlier GTP-U work [2].
-> 
-> Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
-> TEID key to the flow dissector and flower, with its test. Patch 5 offloads
-> it on mlx5e NIC flows. Patch 6 documents the result.
-> 
-> Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
-> flex parser profile 3. The selftest passes under QEMU and skips on a
-> kernel or a tc without the TEID key.
-> 
-> Multiple AI tools were used to test this feature.
-> 
-> The iproute2 support is posted separately as v2.
+Would it be doable I wonder to keep variable info in the .BTF.global section
+that is associated with the vmlinux inline .ko? (we could rename the module
+without affecting the user-visible sysfs representation if needed). Then
+it would just operate as parallel split BTF relative to vmlinux BTF and users
+would just have to read the 2Mb of variable-related info without having to
+parse the full 10Mb of inline data.
 
-Just applied on the CI side. But in between, the CI validated this
-series with a non-patched IPRoute2 version and drop it, so:
+We'd need to add a BTF_GLOBAL_LINK and second --btf_link specifying
+.BTF.global.link:<carrier>:vmlinux.BTF.global to ensure we record the
+size+SHA (to allow us to create the sysfs representation prior to loading
+the module), but seems possible.
 
-pw-bot: new
+Downside vs a separate module is that we incur the load size including inline
+info too, but upside is it's a single module containing vmlinux extra BTF
+info. 
 
-(Please next time, in such situation, share a link to these patches, and
-ping us first so someone can update IPRoute2 before the CI tries to
-validate something broken on the kernel side. And ideally share a link
-to a repo where your patches are on top of Todd's ones not for us to
-resolve all conflicts ;) )
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+> But so long distros are willing to set it to =m, then I suppose that's
+> fine. Drgn can even load the data from the module file on-disk to avoid
+> consuming the memory. Incidentially, in testing I noticed that Fedora
+> rawhide enabled DEBUG_INFO_BTF_INLINE=y, which surprised me. I wonder if
+> they will keep it that way?
+> 
+>> Also drop DATASECs. kallsyms has the addresses.
+>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>> kallsyms can stay where it is.
+> 
+> This is what CTF does in Oracle UEK: it maps variable name to type, but
+> not memory location. We use kallsyms to lookup the location.  It's...
+> totally workable, and I'd be happy enough if that was the way forward.
+> For a debugger, it's ugly and a hack. But then again, debugging with
+> BTF, kallsyms, and ORC was already an ugly hack!
+> 
+> I chose to implement DATASECs because they did add some value:
+> 
+> * They provide a mechanism to distinguish between multiple same-named
+>   variables (e.g. from different CUs). Even if a two same-name VARs are
+>   both in ".data", their btf_var_secinfo entries distinguish which type
+>   applies to which memory location. This ensures that the debugger never
+>   confuses the two variables' types. (Though without a mechanism to
+>   associate one definition with a CU filename... users don't really see
+>   much benefit, because they can't specify WHICH variable by that name
+>   they want.)
+> 
+> * Knowing the datasec for certain variables helps understand how to
+>   handle them. EG percpu variables, initdata. In practice, this isn't
+>   really a huge deal though.
+> 
+> That said, the trade-off of that small value vs the added complexity is
+> not worth it, you're right. And I don't think I had considered that we
+> could just filter out the DATASECs in resolve_btfids, so this change
+> wouldn't even require a pahole update.
+> 
+>> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+>> The name .inline doesn't fit then. It's new in 7.4, so it can still be
+>> renamed. The diff doesn't do that.
+> 
+> I can come back with a pared down version of the series according to
+> your feedback. It shouldn't take long. The main complexity will be in
+> updating my drgn code to handle the different BTF data.
+> 
+> Thanks,
+> Stephen
+> 
+>> It replaces the whole series:
+>>
+>> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+>> index 1d35a99..caad9e7 100644
+>> --- a/lib/Kconfig.debug
+>> +++ b/lib/Kconfig.debug
+>> @@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
+>>  	  Generate compact split BTF type information for kernel modules.
+>>  
+>>  config DEBUG_INFO_BTF_INLINE
+>> -	tristate "Provide information about inline sites in BTF"
+>> +	tristate "Provide information about inline sites and variables in BTF"
+>>  	default n
+>>  	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+>>  	select DEBUG_INFO_BTF_MODULES if MODULES
+>> @@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
+>>  	  These sections contain split BTF relative to the kernel or module BTF
+>>  	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+>>  	  The information describes inline locations and how to retrieve their
+>> -	  associated parameters.
+>> +	  associated parameters. It also has the types of global variables.
+>>  
+>>  config MODULE_ALLOW_BTF_MISMATCH
+>>  	bool "Allow loading modules with non-matching BTF type info"
+>> diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+>> index 8cd8c88..7c2513a 100644
+>> --- a/scripts/Makefile.btf
+>> +++ b/scripts/Makefile.btf
+>> @@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
+>>  
+>>  btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
+>>  ifneq ($(btf-inline),)
+>> -btf-inline-feat := inline
+>> +btf-inline-feat := inline,global_var
+>>  pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
+>>  endif
+>>  
+>> diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+>> index 5d307d7..5f61d27 100644
+>> --- a/tools/bpf/resolve_btfids/btf_colors.c
+>> +++ b/tools/bpf/resolve_btfids/btf_colors.c
+>> @@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+>>  	for (i = start_id; i < type_cnt; i++) {
+>>  		if (colors[i] != BTF_COLOR_LOC)
+>>  			continue;
+>> +		/* VARs are enough, kallsyms has the addresses */
+>> +		if (btf_is_datasec(btf__type_by_id(src, i)))
+>> +			continue;
+>>  		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
+>>  		if (err < 0)
+>>  			goto out;
+>> diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+>> index 919b301..1ea5671 100644
+>> --- a/tools/bpf/resolve_btfids/main.c
+>> +++ b/tools/bpf/resolve_btfids/main.c
+>> @@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
+>>  	case BTF_KIND_LOC_PARAM:
+>>  	case BTF_KIND_LOC_PROTO:
+>>  	case BTF_KIND_LOCSEC:
+>> +	case BTF_KIND_VAR:
+>>  		return false;
+>> +	case BTF_KIND_DATASEC:
+>> +		/* The verifier needs percpu variables only */
+>> +		name = btf__name_by_offset(obj->btf, t->name_off);
+>> +		return !strcmp(name, ".data..percpu");
+>>  	default:
+>>  		/*
+>>  		 * Ordinary types stay in base btf even if only inline records use them.
+>> @@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
+>>  	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
+>>  	if (!worklist)
+>>  		return -ENOMEM;
+>> -	/* First, mark all types reachable from LOC BTF entries. */
+>> +	/* First, mark all types reachable from LOC BTF entries and variables. */
+>>  	for (i = start_id; i < type_cnt; i++) {
+>>  		const struct btf_type *t = btf__type_by_id(btf, i);
+>>  
+>> -		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
+>> +		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
+>> +		    !btf_is_var(t) && !btf_is_datasec(t))
+>>  			continue;
+>>  		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
+>>  	}
+>>
+>> pw-bot: cr
+> 
 
