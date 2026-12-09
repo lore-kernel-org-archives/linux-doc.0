@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853601;
-	b=SmpxJYO6EgO2ubtC46v9ecOEPdSKx+7LWypMMvStRTzJWa9G9VYoTXRDXFKmld7ZcTEj
-	 e/PbkKX8eqTLauX7hDIfevHrP7MYA+zhQgFvmX5vuS97ZLq0pTe1Z8Xo0E+MDG9woESfv
-	 /02EKEO4cKMkzuqLm5oBbejbxoc+57QEO2EqlJzx/JuUgHhbZjRiIybk9Kkl2arBS22F/
-	 T2Vb5FrjtNVJM3EVyeujPQB/rbAhT0898Icf5wWYqhE8JjqLx0Jka7/Ypqy1BMrLAFWjS
-	 YZHs8qKaueeFRg/pC2huQMFKndfrw7mnuLsrH0r11m3c0Xte042YVtCcFjGKiXD8g/g==
+	t=1796853804;
+	b=1vibq431GIeA6UsQ+LepQcDLRoQC1v46IWHPxYvUbhKVH6G1PGALJAK96lZ9ZJSdsYKA
+	 Ivp3LODi0JNKCDhNkuRxIzcwi7GL8JQgslrt0Lum7kLzQyk/obI9chpqff1D5obxsMnZr
+	 OzSk5emLgcgY9FdZ+YCntdmn3VSI+f+UvDQuxrS1Au+vTDrVRAbD3txKJa2OtfSMTzqAP
+	 JIOKTU6P2id8W6vnKaZ/iIJ2QtoRMRvJyB/jIo8cSn2MOehT8Jnrc+0pEJPhxQh+WGKEX
+	 54L0d0ighxeuBz4cOa+TuiSCwHVSMEko6WmqfVcwzPEoe35dwgm71FCXGXALHHN11Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853601;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=gvsz0GsI25OGJG0QgAlC9+yrweaOVIdoKEuutcKItn4=;
-	b=zhNhj40ms0tA6XSXF+FxM8EExx/l/LwDTqmpFZBoprGZjmU+UMbygAp1ujxN/jg0X4l2
-	 dVuOWKUt8J86KzDXLvTzpWLqHv9ISbjRkqgCkyl+czxn8KNPPJqNioMVyTcb/rMaNLYK/
-	 bpjpsZGHgczEuhr2ttR9yIi6PeArH4eOKgRTD0Krr/UVXze1facZHhncEc+S7InuGMEJ+
-	 FPxLIHQxvM/iSQieSLCFI46l8UJr7eOvaVbZ2rgPJH3Ddcd7VsG5D1pgJ4vKdpeL9T2kK
-	 8TeyYfKDTiriNq3KwKE4/cLE2cMN/gg4u+URXy/LUppz6WSlwazvq6JqVkcbQ37jbMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853804;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2BRMtgq91BMchAepGNHtgWIRSBE5Fn+GDMGatC1FR3k=;
+	b=eYLDm9ibCmJPsHSdVw8CPmjvMwBBPb3tRGHO4C8i+SkaAd7N7z+BdoAwvtnTEpwOhnhf
+	 3uq80dbmL1k+N9Moz26ch9mK+h/rCekQ+SXQR16rluyvEfTUw6qhiZ3i6eb1iCcK0PBtf
+	 wKNU8pPiCHzNvyB80Macv3u/v7GRlPQMJWd3RYJs7f2r4K1koueTRFxveZBFtGE2bNkj3
+	 5iiBt+YCcxErx1EjGE6Pi/5gyGUTHO5NyIptBcfT4B9vMOEve4Kf368qdk49eiZSqBPM0
+	 oeHQA5a3P6/F7kmzo6d8w4f+cjYHjJfuvuTpuGVCJvNTVdQfto0Xpm+ed2+LTL3H1Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehRTnHvJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exqs6C67;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D8A606A32E
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 22:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391EB606A31D;
+	Wed,  9 Dec 2026 22:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehRTnHvJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE021F00A04;
-	Wed,  9 Dec 2026 22:00:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Exqs6C67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0E961F00936;
+	Wed,  9 Dec 2026 22:03:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853600;
-	bh=gvsz0GsI25OGJG0QgAlC9+yrweaOVIdoKEuutcKItn4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ehRTnHvJgzrLQ34JwZl4bXJN+C6tHfQpIQt9ay9FNHAVNW48k5pQu8sRGvkbggjLb
-	 v4hW+Jm5jMFQbL85+L3Bag0zxAOXutsGfVfmSyeZ8TlGYil1kFelNFysXJwRgRyOLx
-	 Z4vOZiR8NJBBnGzJXxx7KjwwbwJ0CVGU0Z0cxe8gQbkAVgRIh1VTq/WIyRg7TVK4R9
-	 0truX9UqZPqILDnbYKlwMj8yhVF/lAfngu0Ow3iiwh5o11YshNUiBhvs+UpmD6e0gp
-	 Uz+j5/V3wKvhC63ycUCTx6hGClRP2uEKOJvQAde6tATKzzA4clwprpYJLDFUAL5Ktx
-	 3dlOmWnGikhdQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 83DCE780043;
-	Wed,  9 Dec 2026 16:59:59 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 16:59:59 -0500
-X-ME-Sender: <xms:X88Za3onCxKud3z4kQBUI2L8D0Qz5tKuo9K_gZK1LoiwBUPB2hTD8w>
-    <xme:X88Za8c-PsDV8uQt7bvNPNWoOVi6EN67hppt9PgOK4sI4Xfxy1QNBXTFbzGr3BOKq
-    QWHdOJGqFoVfPLh85E2AD8DxucGZRJZb3nrU4h-qQvq8KL7Yk1U5IRL>
-X-ME-Proxy-Cause: dmFkZTFgITzZ8nfYORVIEbo43jn08OFv16O3rwTqToIjYYyYTssOYgFLiUUiyOpajgq1ev
-    y8SLdfN2Si4tU5KR5poKW7AbQYhnZ+OsiQ8w3854l/q4CNRHdPzqkE9THsVIjP43tyX1ji
-    PHNd5KOIz2ZZL44JS0EgBny7WVv+Kt+fZpqOfgt2M2JLoGYZ8zDACSZHEIGuntv3V1KOJx
-    KOdF/9ms+cIKh3OW/ZLllTNZLEKags2J6xyoCbwzf1Lo9mMifMmajsWhg44TxT1WwYjDNi
-    3hNgckkLqpDJZDYPR+y/92wH5ulfIhFJY7ocRwmCquOwHeNjauDRF+N9JB/DGxyalUewQ4
-    Znn3kxrXvKe5493H2nPjsgtiBR6q6Nl3cuC69kl0K1nm1SKhXDz0702cc0lhDKUAsGGOEf
-    /whCeKgLmTcSngIsIYC/IQptqLfZlp430D7nR//vyITB3rhFOoX3AzKbe2LAePrheJDMSU
-    7xHliC0anYEKDcPRVI4xdRcLamqaYZxpKEnC3UUDb2FQvth6tCsBM5PrUv6lbylZwN3RI7
-    YOVYISYSJLW6wslu0spOoEgc8M1TZephi5rQuNQYAQPjua+uOvXVIblf4aijNjiDjXyzF1
-    wxdy6zghWV9sdWV4b9OFt8ZU27ZVrYT7lDuf1hFNRydGam90Go/uJ9+JZQHQ
-X-ME-Proxy: <xmx:X88Za-SpaXvXRBEWiPEqGprbKvzVs7eFyCL5PsSDqYwBjqv45kLopw>
-    <xmx:X88Za54y_2sosVZUd2IKO-t36mJIaEZjVfiFRXZdvCmNBw4loaNIpg>
-    <xmx:X88ZaxYphpsbHUJgM24BA-NwFv5GkJ0xp6EMB2xfrAI91XC1xHAV4w>
-    <xmx:X88Za9bfdvszdDTTO7AP3y57i1k_XJs1bL9Ncyf48GX4ITs-jnknTA>
-    <xmx:X88Za01ZbOc05G2ZdfuhAAZavUJgFpE0vVbKfzLQ3LQOsq_aSw41nOKx>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 2FA79F60088; Wed,  9 Dec 2026 16:59:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796853803;
+	bh=2BRMtgq91BMchAepGNHtgWIRSBE5Fn+GDMGatC1FR3k=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Exqs6C67vTrugjf8lfcZPAEO25QZ6q81M6VtkeDlNzeI5FFMywo/Dl9Ahje3Nj0yE
+	 41IfVW/t02ms4M3PLDDg4phubLNBQSAE0v31whUg4dVhVpI1CmIjzkKdugoVI35As2
+	 ngsAnWRRRwLkfZwETJSNNXqYCikOH4NIyBXLcUx5F7phYI5WQmE74OsbscNZHG8i9R
+	 fAxQk/mVUjb8mNARe6UVdr26uP0qesjPPVsBSmnq7HJWoJWgHfs4fO4Id93i5/cq1Z
+	 WKginUoUAavpoMyieQEd5907KifOhInq2DjkKETtKuzjlaeMWeRGpq5FAkeZmvKlXQ
+	 U2aVXu22S+CjQ==
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,54 +49,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYdJPS_l6_-o
-Date: Wed, 09 Dec 2026 16:59:38 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Rishikesh Jethwani" <rjethwani@everpuredata.com>
-Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
- "Alice Mikityanska" <alice.kernel@fastmail.im>,
- "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <6bc7bede-4103-48ee-8b3e-8cac40751d42@app.fastmail.com>
-In-Reply-To: 
- <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
- <20261209030310.1207320-2-rjethwani@purestorage.com>
- <1796814038.1.18709.0@kernel.org>
- <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
-Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
- own output
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] regulator: dt-bindings: Add Maxim MAX17135
+From: Mark Brown <broonie@kernel.org>
+To: Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>, 
+ Pablo Mazzini <pmazzini@gmail.com>
+In-Reply-To: <20261209-max17135-v2-1-83c7d4e04dba@gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-1-83c7d4e04dba@gmail.com>
+Date: Wed, 09 Dec 2026 22:03:18 +0000
+Message-Id: <179685379813.65207.1340494861916028450.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=492; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Z1JWxBkCNFqlLrhCiU08MOv4/66ZZex6lmqLsy7MtW8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlL6gJ/599vmPak7T8ZbfYXlXIpG4Jd+BpXuD48/FH1
+ dKiP3LPO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARTg6Gf+buxW7msyzjjokH
+ Tzhgsb3cM/C7nHVFBuNNvpKlUZ68mxn+h6yssxa+dqfo18qPXMw526IevOgROjFfekHnLJmqeoa
+ 3rAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, Dec 9, 2026, at 4:49 PM, Rishikesh Jethwani wrote:
->
-> Hi Chris,
->
-> Thanks, the race is real. The application's own racing send() going
-> out in the clear is defensible, but TLS record data must not.
->
-> tcp_write_collapse_fence() only fences the tail at setsockopt() time,
-> and tcp_skb_can_collapse_to() checks only eor, so the next record lands
-> in the racing sender's unmarked skb. A TLS-side fence can't fix it: the
-> TLS push itself can sleep in wait_for_space partway through, so the
-> check has to be in the tcp_sendmsg_locked() loop, as in your change.
->
-> For v5 I'll put your patch first, with Fixes: e8f69799810c ("net/tls:
-> Add generic NIC offload infrastructure") and Cc stable, and reword
-> patch 3's commit message, which assumed the fence was enough. May I
-> post it under your authorship with your Signed-off-by, or would you
-> prefer Suggested-by?
+> The MAX17135 is a power management IC for E-paper displays. It provides
+> the source and gate driver rails, a VCOM amplifier with a non-volatile
+> preset and a temperature sensor.
 
-I'm good with everything, but if the fixes fit into an existing patch of yours,
-you're welcome to just steal them.
+> +  vin-supply:
+> +    description:
+> +      Supply of the IN and INN pins (2.7 V to 5.5 V).
 
--chris
+The datasheet shows two pins, IN and INN:
+
+  https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
+
+which don't appear tied together.
+
+-- 
+Mark Brown <broonie@kernel.org>
