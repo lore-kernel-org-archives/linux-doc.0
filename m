@@ -1,65 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777405;
-	b=Jhxvx0W1AyIHKF3U+wS1HLUfzqPUaAeCdCgYd5D9KrAGbK3IIoFGGHJfTNoxkeCylrjl
-	 mw3/79TG9hSSbtmD+BXvSSIf12nf84aXvg7VN98+RsGHqpsEjrK4bZlP6DokJXh50DCQw
-	 RtCfVXT6CFmZO7v9CY8esr938ly5DwRzGWz/tOnOJm+te9Jx3m4bG9I8ZBnaUup1uEgAZ
-	 Qz6GcKLX1IsB4/nIit/WFv30n65yAZbHz4Y/d88tw+ZLgptycOJsMIcUqZqRDvwCPqZaz
-	 N/YAT/xYCT3ILBI1cirVjhiNR2mImUvDA31s81zmxtRakUESzVrQxnqDdPxis4M0o5g==
+	t=1796777441;
+	b=1U6lHCCCnn504K8rH1hrhTjovwqOvi1n2MIg1P41aqpwJiNLyTJAj20qasPxpuMVlTo1
+	 gf6YwR8s9yTXXCe/IVwUqDodR1TdRRif/GjMFbO0baQihj3gE5/AupD1TuKCUW1NmkeKF
+	 Ogg5ew3iXAfmeqTW0C6FtTQMauYmhPNaDsoXMa+0QzeR3KydKIieKA2DCL3IhzynVxRzO
+	 QuWsittGWSyctRX2/APfRRU7f+1itbg5wbRJeu4fhlZQsP0kd0UVsSum5riKmcyuf3KYs
+	 4Oxl5hN/t14ETRIBJsMgU9Vb3mxgO34RSes50Ytksm3BrBkbD0AG3sC6hGL3qJhaBlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777405;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2R5r7Qx70Q6zSQ55a+kJP0cf+mQe01UH0h/hfNXwOMQ=;
-	b=shsaZeUlMO2HybLtGOG9CmNC5sOgQ5edp21edUdCQ4ojDjI2RfBZ4LaU9f9rhXs0whXi
-	 ZKtQ9Vm0Hkx3/HMK2i9W4w5ohulsGCthWO3G7maPd3Ko8J/FPSxzahbxqbKiUfFLWlaVF
-	 6bpRVAepvTcT6A62X3CCnFCuFneGlR3QBrb/Pw2EYJsl4bqtmoJeJCMsnQIOQQYoC8nSD
-	 cSpYHZs55OqysfQxCr52tHxQkcWgzrztudAkojtD01hojvEPhyP5OM6GPe64zHsdzlrdt
-	 AAH0YL2UEnpxmLpEA5e4JMZToHl+nmSVJEXg0bUbVCy3qVr1m33wru6rZu+dXnn7q9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+	b=SapBLoc9D/K+crwEge8fRc9CDTGFIfL9N8hlouzC2GIR5cxqvqW1Jbzht4rQZlcECHJ0
+	 ffZGQuF71npfj39dNe1x5TRM9yJxMq8hdjJE4aQ11KuVVxouM638fvp4RLg2clkpY4gMY
+	 kseoYDlPTMhUUq8ALmvUD3UVp1vlLMIVa3a17weIEVajBQ/eMCn/w19EoC/QSbdX7AoRb
+	 UgMKvBAegQ8+JTFdvpXgybt8TZ/qwln0OzVxzmX+mZLbjDtJWPrifn0RPdqGdioubFbNK
+	 ghk6NalGQef4i8Gj2vh5mlAuiS59LPBvMFvn9sSF5aqz3YRVOhUyx6TcmTLuBcYm7zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7VtQWJH;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222DA606A31D;
-	Wed,  9 Dec 2026 00:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 222DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6466C606A320
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 00:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6466C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7VtQWJH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=2R5r7Qx70Q6zSQ55a+kJP0cf+mQe01UH0h/hfNXwOMQ=; b=m7VtQWJHNA0fBLc0WYCZDLOcjj
-	IvhPy36zRhSTXLy514MD3/Ygr0YudQ88KKagLHrLR/S4xh8XgUTQxjLo3CwpztZKgKCH1dkA92nW4
-	7i8MyytDw2/CDRtaZ1qXWux8EuBaQ+YQVqZFTo0Mt+uKhpHrOAO1zSGPULrnNF/fBdxu3T86Nrz9u
-	f2Rma4c8NSGDzY2DO6OqyNc75cj9+CxtmRjAEFDftgmuE4sc5PLBggykMMPgw07CMLwOaLvFcOo3J
-	wY1sXpkQnTKUhW3RpxWn5yhW+EG3ifD6IvoN4jVKvPqFdCnDuRy39tT68kRTnMR+8pVp+yvnm1S0/
-	4kH6cZ2w==;
-Received: from [50.53.43.113] (helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb5sh-0000000Adze-1shf;
-	Wed, 09 Dec 2026 00:50:03 +0000
-From: Randy Dunlap <rdunlap@infradead.org>
-To: linux-doc@vger.kernel.org
-Cc: patches@lists.linux.dev,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH] docs: filesystems: api-summary: add more source files & reorganize
-Date: Tue,  8 Dec 2026 16:50:02 -0800
-Message-ID: <20261209005002.2819969-1-rdunlap@infradead.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a37bdbae0so72501785a.0
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 16:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796777440; x=1797382240; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=UUiffB2fu99gacbmIfFpi6TLwWVCNu4VFZy49xfGV/MYKSQxUP7M8A6MgQ51E4a+Fc
+         GXdxpbR3eYCU01fpFt0g+EXmq4Q4otIeOvvmOO4Vd0Z331/OvPMxMq+i6FJePS/r4btf
+         VMzQFCok+lzlPXoeUoZjPfpB6/LMcFERnCS71/N6gmIf2qq10K8DdYt0mvgvT2O6U/f2
+         HgVMhrBEzeR/+2JI9G/6z0yfg2qkDQt7pBJbcYDbUaHM3KSRQ7t0DstH00vi1fkgDGZb
+         j0KEjL4ZMWMd4DRIpsR+lkoA+YlpIrEzrhpkIGZJ8YnFav+JcFCRXqgN3iiiigLiunjD
+         +ong==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777440; x=1797382240;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=ZJgUzk5qcx2QaN+1oFkk+B8ep1r9EC0pauh47HMFGl/s0cKzGpwSRwiFJBPF7seBdj
+         WiiXnUkpYiwhUzb30F2VTo15KBOsn+J4kudDmzXgx86H44ku62Il3oRRF825ET2xzSLX
+         TCfMkXlf2rU/AW3OFwkmgi+08fsyxvbJcmAStgAWca3b3CmdcjQUioI6787U79/qpHL/
+         DPd5OiQQWL2c3tqZIPkVN/cT9+EYIzeB02MVtrBB3oaMork7WepVxC3MhCaqW2EbyIMl
+         w73T89CulNeeF461bgLaQppDmD1Dg5xB/42/EqZXTW0srBSlmWViv8CC3ig5oTsLYf+2
+         JKUw==
+X-Forwarded-Encrypted: i=1; AL+hErFVIFIJe54Z0QDJ0TOIXUrv6OZwVPaj9C9ciVpdHd9u4GPXupsCZCOG+TMlzzBKRaXW27EeG4D81mQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Jfd1xyzLTUYq1upPJWDsN1AhL8g4/GTBxsJDtcNj5vkVOx+0e
+	PvSU7JL/DYG018L5KtcDD75n/E9JtumK3nG8vxqNRgbI5UPTu/hx81/P55/DXGXJI169WF+/Pt4
+	v0N5S/svE8A==
+X-Received: from qvpr1.prod.google.com ([2002:ad4:4041:0:b0:920:ffe1:3a6b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:710d:b0:93f:1936:b1fc
+ with SMTP id af79cd13be357-94ac2ebf28emr202589685a.78.1796777440075; Tue, 08
+ Dec 2026 16:50:40 -0800 (PST)
+Date: Tue, 08 Dec 2026 19:50:39 -0500
+In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,112 +77,85 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+Message-ID: <willemb.1e312eb5c5e68@google.com>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+From: Willem de Bruijn <willemb@google.com>
+To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
+	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
+	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Alexandre Cassen <acassen@corp.free.fr>
+Content-Type: text/plain; charset="utf-8"
 
-Pull in kernel-doc from more source files and reorganize the sections.
+Todd Freed wrote:
+> PSP associations today are bound to a TCP socket when created. Traffic
+> on that socket is encapsulated in transport mode PSP, and encrypted.
+> 
+> This series adds PSP which isn't bound to a socket, which allows PSP
+> encapsulation and encryption to be applied to forwarded traffic. You can
+> use this to transparently apply PSP to flows, with help from userspace
+> to manage the tc rules and orchestrate key exchange.
+> 
+> Socket-less PSP is managed over the PSP netlink family. Tx associations
+> hold the peer's key in the device, and are addressable by ID, for the tc
+> psp encap action. Rx does not have any kernel state.
+> 
+> Since the kernel keeps no Rx state, it doesn't enforce key rotation for
+> socket-less Rx. Userspace must remove the decap rules of an SPI before a
+> second rotation lets the device allocate the same SPI again. The
+> documentation patch describes this, with ways to use tc to keep track of
+> the rules.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
----
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
+A few high level architecture questions, especially with the follow-up
+series in mind:
 
- Documentation/filesystems/api-summary.rst |   44 ++++++++++++++------
- 1 file changed, 31 insertions(+), 13 deletions(-)
+In general, tc offload mirrors a software path so software and hardware
+behave the same way (e.g., for exception packets and netdevsim testing).
+This series adds a fair bit of core stack support to handle egress
+transport mode in software, yet the planned switchdev modes (ingress
+encap and tunnel mode) would be offload-only. Is the sw path here
+expected to be actually exercised, or just for testing / tc rules.
 
---- linux-next-20261207.orig/Documentation/filesystems/api-summary.rst
-+++ linux-next-20261207/Documentation/filesystems/api-summary.rst
-@@ -32,6 +32,9 @@ Inode Handling
- .. kernel-doc:: fs/bad_inode.c
-    :export:
- 
-+.. kernel-doc:: fs/anon_inodes.c
-+   :export:
-+
- Registration and Superblocks
- ----------------------------
- 
-@@ -47,9 +50,30 @@ File Locks
- .. kernel-doc:: fs/locks.c
-    :internal:
- 
-+File Attribute & ACL Functions
-+------------------------------
-+
-+.. kernel-doc:: fs/file_attr.c
-+   :export:
-+
-+.. kernel-doc:: fs/attr.c
-+   :export:
-+
-+.. kernel-doc:: fs/xattr.c
-+   :export:
-+
-+.. kernel-doc:: fs/posix_acl.c
-+   :export:
-+
-+.. kernel-doc:: fs/stat.c
-+   :export:
-+
- Other Functions
- ---------------
- 
-+.. kernel-doc:: fs/ioctl.c
-+   :export:
-+
- .. kernel-doc:: fs/mpage.c
-    :export:
- 
-@@ -59,6 +83,9 @@ Other Functions
- .. kernel-doc:: fs/open.c
-    :export:
- 
-+.. kernel-doc:: fs/fs_dirent.c
-+   :export:
-+
- .. kernel-doc:: block/bio.c
-    :export:
- 
-@@ -71,12 +98,6 @@ Other Functions
- .. kernel-doc:: fs/fs-writeback.c
-    :export:
- 
--.. kernel-doc:: fs/anon_inodes.c
--   :export:
--
--.. kernel-doc:: fs/attr.c
--   :export:
--
- .. kernel-doc:: fs/d_path.c
-    :export:
- 
-@@ -86,21 +107,18 @@ Other Functions
- .. kernel-doc:: fs/libfs.c
-    :export:
- 
--.. kernel-doc:: fs/posix_acl.c
--   :export:
--
--.. kernel-doc:: fs/stat.c
--   :export:
--
- .. kernel-doc:: fs/sync.c
-    :export:
- 
--.. kernel-doc:: fs/xattr.c
-+.. kernel-doc:: fs/mnt_idmapping.c
-    :export:
- 
- .. kernel-doc:: fs/namespace.c
-    :export:
- 
-+.. kernel-doc:: fs/fs_parser.c
-+   :export:
-+
- The proc filesystem
- ===================
- 
+On ingress encap specifically: in switchdev, a VM's transmit arrives on
+its representor's ingress, so the tx rule is encap on ingress followed
+by mirred egress redirect to the uplink. Patch 6 notes that software
+drops encap on ingress because IP routing would overwrite the dst
+carrying the PSP association, but mirred redirect bypasses IP routing
+(similar to act_tunnel_key set + mirred redirect). Could software allow
+ingress encap for that redirected path, and only drop if a packet
+continues past tc ingress into the local stack, rather than making
+ingress encap offload-only? (which also breaks the sw/hw parity which
+questions the reason for implementing sw egress support).
+
+On tunnel mode: skipping a virtual netdev makes sense for transport mode
+only. Once tunnel mode is added, though, there may be outer headers,
+routing and neighbor lookups, fragmentation, and MTU to handle (unless
+always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+tunnel netdev with tc for this rather than doing tunnel encap in an
+offload-only tc action. How do you see tunnel mode fitting into this tc
+action, and would it make sense to work that out before settling on the
+uAPI?
+
+
+
