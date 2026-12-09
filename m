@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810966;
-	b=zW2RR0dU0kXFu7VvtlY0cxvU3IH3Uvotn4RaU9W7Y0LZ8eDe5Jr5zy6rnlp+gOc9EahM
-	 YvuwvZTDzBX/0ppnESAtkgPi3HDJpOoFsUYiAWC+k4j2wX/1ptWGAo60YHanCy8t65+CW
-	 gQuqvZyleAS7yOkYEBc7fmdF6OvWrvoJO3S89GFT3i1q6tK/WDbcpElCjUB1NcJ9ggbV2
-	 nYnyIoqjsjG6YV16xPNxU59l2UBW5pvxNfIQgOS/yd09u06nHdAa/NQSzE/MFoiMHRYpJ
-	 EAAqUxtlIt9BqZJkHMtgrxci2/h/ef3xuRpIV3gcq6Wlan3WvAniP4Q7usBhFOvO9fQ==
+	t=1796811453;
+	b=Keyxl+hT7ULAnc3xiIZRvC9BwlDoWVxjBbzczLRI9sOlfMgmRaNjwNehrvJz53sN28ch
+	 p2mGGgMuDgKeQWRQZbm4Schl5qXfYBvldt4vZK5t1qjqCF8wW+kfsD1+nKDt+YuHxQKua
+	 UOLsd7m+C/PnSnkmFX6zFOkTCloALH8Tk4iRZpxph9HTI+q695IljI+nhWHpLeBiGXLKh
+	 OcVMHDWEDtxfQ/COGOtsL0dXL3NyGSVbzppCVboDwFanfDXVSIdOQ8al0xePq9RmSIaNX
+	 WuFhco+xQeZxH1N9Dic1BA4c95cZMkc+0BAh/8IgoIg1fqcxl04W4Bt09wC2ApwGkMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810966;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UhVQd4802s0PggaJf0WPdsE2OlWUcGcRuKRhJki0Cr4=;
-	b=YfnYmhXmPtfFVUJ4WtYivedOT/+0Piyu0Csc77aY5o7i4LsrRNTHFPMrjjl7znFyyq54
-	 jLLT/Oti3dWGKfN6I6o+qee2pHz64Wkb8576UbcwvYFxfrHSuwhYwcPasWxq/p3NwQ9dp
-	 SuTq1Eylx1ecQWgJgZy1d/fv5mW6Bnb8l6FJpsz2kVssyx3Pa8b1jtcuMm3a+CptcM6OJ
-	 0lNPGDngZMkvU9qlC4wzslo4AT46GLTJ26bTqG+jmNO6Oa4TNU1686fjrM+t5zTnDp1+z
-	 Cp7gZNek/1rTrdLTXceZyYdl8eSnXh8+woyUN6ui5UCVVZQCLzY8+C7w98f2YcFGFmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811453;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
+	b=Exnu3mT9O2BnVy0Q0KmYboJqBKL3xfIN5LPiQfNTtKZOu4mWbuTAotucI2q51X/2grnA
+	 H5BSmpVDN4nPZ7mJz6YiZcNVrLvre053pl8rqBl6N++nzCOXuaKCCvw+5oQPlwHztuD3B
+	 kN6bRfFmbw2P6G2Nf0fpyKWN+9K+NtnV29NdJPGxsuxtDRGFWP4skfIUvrS5ycIvQvM5u
+	 M+PWl4A0bcXGvteXLyn2vTAgC0R3utqHIYFZeblsfmUDbMrbRWOhLmlcdbudgyge7DKSn
+	 tVSC5z9GO/WdtBQddUTRaaMjTfUfEbyKz3HS1Q1U4V+x5BOhjf93TIkCVHQ3Ta6/6cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3AC5606A32F;
-	Wed,  9 Dec 2026 10:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AC5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B84BBC92FE; Wed,  9 Dec 2026 19:09:18 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Michael S. Tsirkin <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	David S. Miller <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v12 0/7] more virtio-net csum hardening
-Date: Wed, 09 Dec 2026 19:09:05 +0900
-Message-ID: <20261209.rfcv12-plain-encap.zakinko@snowrabbit.org>
-In-Reply-To: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
-References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QKl6GMB2;
+	arc=none smtp.remote-ip=54.240.8.57
+Received: from a8-57.smtp-out.amazonses.com (a8-57.smtp-out.amazonses.com [54.240.8.57])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A14606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 10:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A14606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QKl6GMB2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796811452;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=6ySAKuXgBzIt6qj9kBNL2M2tWrx5eaPVgLCTbAnu0TE=;
+	b=QKl6GMB2Ns3Ygfz7QOoUsojpd5bjdRoD4ovY8t7w6+iCLHeuwuAP+S/tmvKRCpJS
+	XAGkoAnb/+dLAQhDL9Kz4attBWumbrTArgaH7830Za0Q6M+Y3TYMjXtC0BH/NkVmf0V
+	IJptWzcS2q++Z2DTJMOO2AU7lPaOBu/17GxpUvs0=
+From: Customer Billing <support@mslogicmx.net>
+To: linux-doc@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,37 +53,22 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a4eef9a-84c58c31-a321-492a-b46c-56ccc015bfb0-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 10:17:32 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.57
 
-While testing v12 I found a case it gets wrong, so I wanted to report it
-before anyone runs into it.
+Hello,
 
-A guest whose virtio_net has NETIF_F_HW_CSUM but no UDP tunnel offload
-sends IPIP, GRE, VXLAN and GENEVE packets with the inner TCP or UDP
-checksum left partial: no tunnel GSO type, and csum_start at the inner
-transport header. virtio_net_csum_partial_ok() only compares csum_start
-with the outer transport header, so these well-formed packets are taken
-as a mismatch and their checksum is completed at ingress. Nothing is
-corrupted, but an overlay network inside such a guest then pays a
-software checksum for every packet. I checked this on an arm64 VM with a
-tap and a bridge: the base kernel keeps them CHECKSUM_PARTIAL, while v12
-completes all of them.
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-I have a patch for v13. For packets that are not GSO, when the outer
-header does not match, it looks one encapsulation deep: IPIP,
-IPv6-in-IP, GRE (parsed the way gre_parse_header() does), and VXLAN and
-GENEVE on their IANA ports. The inner header is worked out from the
-headers in the packet, so csum_start is still matched against a header
-the packet really has. VXLAN on other ports, such as 8472, stays
-completed as in v12.
+Please sign in to your AWS console to settle the balance:
 
-The same tunnel-header parsing could also address the first open item in
-Michael's v7 cover letter, where an inner packet with a valid-looking L3
-header at inner_nh_offset passes the checks. For the IANA ports of VXLAN
-and GENEVE, the patch checks inner_nh_offset against the tunnel header.
-In my tests, packets with a fake inner_nh were completed when small and
-rejected when GSO, while honest ones went through unchanged. Other ports
-cannot be told apart this way, so they are left as they are.
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-Both will be in v13, as separate patches.
+Kind regards,
+Customer Billing Team=E2=80=8D=E2=80=8C
