@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781909;
-	b=VNLt/t0yuCjGANNoSkXvEAH4V+2k5S0WerYthESIWPsK/pzDZO5kPlHNl1R8t5S1xLpP
-	 Jq9bDy0vb+7HeM1Hct8+ihObsmKdzhrDuYJDonbkUBFZPYqj+PIBuFebrWBW+l1uPJBoQ
-	 cf67+RRsmjFpF/EDnyMsqa0jyk4sKndR/6lOoyM+OpoZSmzvNS9Zz5td0Px4U3y1p8biC
-	 DlfsJ6WBvhsZzUqensSnGEss2t51Nt5qDzzyy4irNCLh1haj8tIiT0oQExxTvYBq70wjo
-	 P7e+xzaLBQQ2E0QK9gY+UVBElXIVPnluPMbmeRQK8QxTjEqp4wyfuPc5dHGix6+NQ8w==
+	t=1796782318;
+	b=Z3cvjLwl1qABuOg/NO78oGavsBBrAYD4V61P0T5HPexF+3tJL26KEPbjtGTa61wjjTJb
+	 XhWlnc3LmUEvEVKAsHgZKUCvzoXGmOVUO//YP6IPXg5L8tR/Vbfju9Xuktn8fAU2VdmxB
+	 iyV1/455mwzWPZA4fSYCA+Czs3jy3pp+UE7xgc3E+9DOYMKmshykdsJnzGCuDykw+uI7w
+	 CFC/ytja3DR35D4cMHPcceMycCaRH9uS2yJujkv0O9o2lyVdkpirs3Znh/wVydhXak3Us
+	 EK5Ui/XP2wmkv3V7NtC1Cyt04QhJ+0nhVgYfO8UHF/fyzglT16/11B1iCC4sflDBNRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782318;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pq+dJ3dFm8KrhFVAwDzaxsTaeyA8ja/l1OTYKZNRC0s=;
-	b=gcvg4yWOxfu0qp0WiXvOAXx0wqQ9V+Pou78m7JiV/3uVhKj0Yu0R0i9DAJum1rilp35w
-	 niVevmp8EpAippvCKnnC8zmLq36Q6Q1/CaMyDj2rqz8RSAuaSkjG6hyGAb/w6hwpzC/E+
-	 zoWIZAo8zkapISBZr2ej2OpU2Q06UFXm04LfKb6KneoML3OTMRzoSZz+v088bAVzOYXsZ
-	 qBqD9K42sLbI4WyCosBhFiVU7XbCEMiMEMdYrFNIxRqjjCindxtpdi1EPVg1ezj7ktl2N
-	 JGZPC7aTbkBtYt7ZiGTXCgO7aLDhI1f83TfZHNIn2qDHTfFPie1KxqPFVmh27zludRQ==
+	bh=Pnz0Uzm7I6trT/hpNinlGUI/rnyv8x6XqRcFvq+UnzY=;
+	b=K0UNgSwRjll5t7QJY/Ely7xWF2i7ika4u89pFoOj74gUKyp3KJQPv84eEJXSbHKq0KvL
+	 wLcsZL6QqpVDEfcIWgLrda8T8qbqDS7V2GmoNOQhj96ooDAfZ4wu7OU8BGgpXiqNb/NVM
+	 C5x7m1Td/fcvCA3cF7+Qv9ibgBsy8pyDOO7ZuEUMsXdVNmQKGvvH71QIFV8hADeJb4xmh
+	 ykUUQ+oRumRskmZwftA6lmm/mqnIVgG8rBZjOUhZ5SpBBG85NDUm6AErqTjWggVWNjEGr
+	 FVOFUYeg/w2j4K9O5X7LHi7nLkTu9RxjCDyDtqkdp2Ye9BMk+kFKpE0kPh+EhsFKqWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LcJON8e4;
-	arc=none smtp.remote-ip=95.215.58.91
-Received: from mta1.migadu.com (out-91.mta1.migadu.com [95.215.58.91])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="rL/OslcP";
+	arc=none smtp.remote-ip=91.218.175.108
+Received: from mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91A0606A320
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 02:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D91A0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4DE606A320
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 02:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4DE606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LcJON8e4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rL/OslcP
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=583jNNzPWxrbNoEW29OYPwxvhHxtPFX1FHJ6E0K2Fcg=;
+DKIM-Signature: a=rsa-sha256; bh=NCdgK89cC/C2bUzXDsi8IxumAPuoUVw7fc4Is3ttwH4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796781906; v=1; x=1797386706;
- b=LcJON8e4o00MEsz9ys4HyzoAIbi8tAPVIW4RBeiRDuVivnUpH1grP3JzHU6feS7Gj7UOz8rG
- +2AINXtPuWQLNx4K/A/vNEYtmp1vASVg8rcZqBdw7eRrN2ER1HNGT53ly+cl0RgqU51h+SdIaUo
- Dy2GczMji/DL0XUiK1bui6Ck=
+ t=1796782315; v=1; x=1797387115;
+ b=rL/OslcPXiQhXt/KriFtvk0N8D8w1YzMhSUpFa6Q9fNqnZez/85EqndsUHvScop/YP5ZgeCx
+ GwECEE3Px7nx38jQ9Dws3riPdeV5QCJppGtIKMFhE40z6yJirUL8GuWXz90kJngzxX/XMLwKaAm
+ etyXfZZGBtHir2rknR1BMOWg=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 5db3bee392f70d7c;
-	Wed, 09 Dec 2026 02:05:04 +0000
-X-Mizu-Trace-ID: 5db3bee392f70d7c
+Received: by mta12.migadu.com with ESMTPS id 90cb6096d1921f42;
+	Wed, 09 Dec 2026 02:11:55 +0000
+X-Mizu-Trace-ID: 90cb6096d1921f42
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:04:59 +0800
+Date: Wed, 9 Dec 2026 10:11:51 +0800
 From: Baoquan He <baoquan.he@linux.dev>
 To: Chris Down <chris@chrisdown.name>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -61,11 +61,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
 	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
 	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-Message-ID: <axi3S2eSPGRh5D4J@fedora>
+Subject: Re: [PATCH v3 3/3] Documentation: kdump: Mention that the
+ crashkernel offset must be aligned
+Message-ID: <axi45_JXhFJUebL6@fedora>
 References: <cover.1796764253.git.chris@chrisdown.name>
- <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+ <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,104 +77,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+In-Reply-To: <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
 
 On 12/08/26 at 04:38pm, Chris Down wrote:
-> Since x86 moved to the generic crashkernel reservation code in v6.7,
-> crashkernel=size@offset fails for any offset that isn't a multiple of
-> 16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-> easily have over 1G of free memory:
+> kdump.rst says that if the start address in crashkernel=size@offset
+> isn't aligned to the architecture's alignment, the space below the
+> alignment point is wasted. That isn't quite true even for s390, which
+> rounds the start address up, since the reservation then just starts at
+> the next aligned address and the memory below it stays usable. But x86,
+> arm64, riscv and loongarch pass the offset unchanged to
+> reserve_crashkernel_generic(), which actually has different behaviour.
+> It, instead, simply reserves nothing at all, which is quite different
+> from what the docs say.
 > 
->     crashkernel=256M@1000M
->     crashkernel reservation failed - memory is in use.
+> So, let's document the rules here to avoid confusion and a missing
+> kdump when it's needed.
 > 
->     crashkernel=256M@1024M
->     crashkernel reserved: 0x0000000040000000 - 0x0000000050000000 (256 MB)
-> 
-> As you can see, the messaging we give to users here is a bit janky too,
-> that's fixed in the next patch.
-> 
-> The bug likely went unnoticed since the usual offsets are multiples of
-> 16M, but nevertheless this means that a command line that worked up to
-> v6.6 may have silently stopped working.
-> 
-> Before the conversion, x86's reserve_crashkernel() only used CRASH_ALIGN
-> when it searched for a region itself, and asked memblock for 1M
-> alignment when the user gave an offset. arm64, riscv and loongarch
-> already used their CRASH_ALIGN for both, so x86 is the only architecture
-> whose accepted offsets changed.
-> 
-> To fix this, let's add CRASH_FIXED_BASE_ALIGN. This is the alignment
-> reserve_crashkernel_generic() asks for when the user gives an offset,
-> and it defaults to CRASH_ALIGN, so other architectures are unaffected.
-> x86 sets it to 1M, which restores the pre-v6.7 behaviour.
-> 
-> Fixes: 9c08a2a139fe ("x86: kdump: use generic interface to simplify crashkernel reservation code")
-> Cc: stable@vger.kernel.org
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  arch/x86/include/asm/crash_reserve.h | 2 ++
->  include/linux/crash_reserve.h        | 3 +++
->  kernel/crash_reserve.c               | 4 +++-
->  3 files changed, 8 insertions(+), 1 deletion(-)
-
-Acked-by: Baoquan He <baoquan.he@linux.dev>
-
+>  Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
+>  Documentation/admin-guide/kernel-parameters.txt |  4 +++-
+>  2 files changed, 13 insertions(+), 6 deletions(-)
 > 
-> diff --git a/arch/x86/include/asm/crash_reserve.h b/arch/x86/include/asm/crash_reserve.h
-> index 047f638a766d..b5dafc771325 100644
-> --- a/arch/x86/include/asm/crash_reserve.h
-> +++ b/arch/x86/include/asm/crash_reserve.h
-> @@ -5,6 +5,8 @@
->  /* 16M alignment for crash kernel regions */
->  #define CRASH_ALIGN             SZ_16M
+> diff --git a/Documentation/admin-guide/kdump/kdump.rst b/Documentation/admin-guide/kdump/kdump.rst
+> index 7587caadbae1..b0c270ba66e6 100644
+> --- a/Documentation/admin-guide/kdump/kdump.rst
+> +++ b/Documentation/admin-guide/kdump/kdump.rst
+> @@ -264,10 +264,14 @@ crashkernel syntax
 >  
-> +#define CRASH_FIXED_BASE_ALIGN  SZ_1M
+>           crashkernel=256M
+>  
+> -   If the start address is specified, note that the start address of the
+> -   kernel will be aligned to a value (which is Arch dependent), so if the
+> -   start address is not then any space below the alignment point will be
+> -   wasted.
+> +   If the start address is specified, it has to be aligned to a value which
+> +   is arch dependent. For example, it is 1MiB on x86, and 2MiB on arm64,
+> +   loongarch, and 64-bit riscv. If it is not aligned properly, nothing will
+> +   be reserved.
 > +
->  /*
->   * Keep the crash kernel below this limit.
->   *
-> diff --git a/include/linux/crash_reserve.h b/include/linux/crash_reserve.h
-> index 30864d90d7f5..5c8cce363147 100644
-> --- a/include/linux/crash_reserve.h
-> +++ b/include/linux/crash_reserve.h
-> @@ -46,6 +46,9 @@ static inline bool arch_add_crash_res_to_iomem(void)
->  #ifndef CRASH_ALIGN
->  #define CRASH_ALIGN			SZ_2M
->  #endif
-> +#ifndef CRASH_FIXED_BASE_ALIGN
-> +#define CRASH_FIXED_BASE_ALIGN		CRASH_ALIGN
-> +#endif
->  #ifndef CRASH_ADDR_LOW_MAX
->  #define CRASH_ADDR_LOW_MAX		SZ_4G
->  #endif
-> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> index eee37a11380c..d3364242e3a9 100644
-> --- a/kernel/crash_reserve.c
-> +++ b/kernel/crash_reserve.c
-> @@ -393,11 +393,13 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  					bool high)
->  {
->  	unsigned long long search_end = CRASH_ADDR_LOW_MAX, search_base = 0;
-> +	unsigned long long align = CRASH_ALIGN;
->  	bool fixed_base = false;
+> +   However, note well that on some architectures like s390, unaligned start
+> +   addresses are rounded up instead, and the reservation starts at the next
+> +   aligned address.
+
+Then it sounds like s390 isn't doing a right thing. crashkernel=x@y is
+supposed to be an expert command, means you know very clearly the memory
+layout and occupation of the current system, and you want to reserve the
+memory region exactly as you see. Rounding up will obviously break the
+semantics. Anyway, it's up to s390 dev.
+
 >  
->  	/* User specifies base address explicitly. */
->  	if (crash_base) {
->  		fixed_base = true;
-> +		align = CRASH_FIXED_BASE_ALIGN;
->  		search_base = crash_base;
->  		search_end = crash_base + crash_size;
->  	} else if (high) {
-> @@ -406,7 +408,7 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  	}
+>  2) range1:size1[,range2:size2,...][@offset]
 >  
->  retry:
-> -	crash_base = memblock_phys_alloc_range(crash_size, CRASH_ALIGN,
-> +	crash_base = memblock_phys_alloc_range(crash_size, align,
->  					       search_base, search_end);
->  	if (!crash_base) {
->  		/*
+> @@ -341,7 +345,8 @@ Boot into System Kernel
+>  
+>     On x86 and x86_64, use "crashkernel=Y[@X]". Most of the time, the
+>     start address 'X' is not necessary, kernel will search a suitable
+> -   area. Unless an explicit start address is expected.
+> +   area. Unless an explicit start address is expected. Note that X, if
+> +   explicitly specified, must be aligned to 1MiB (0x100000).
+>  
+>     On ppc64, use "crashkernel=128M@32M".
+>  
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..91592d86e998 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -1061,7 +1061,9 @@ Kernel parameters
+>  			upon panic. This parameter reserves the physical
+>  			memory region [offset, offset + size] for that kernel
+>  			image. If '@offset' is omitted, then a suitable offset
+> -			is selected automatically.
+> +			is selected automatically. Some architectures require
+> +			offset to be aligned, and will fail to reserve anything
+> +			if it is not properly aligned.
+>  			[KNL, X86-64, ARM64, RISCV, LoongArch] Select a region
+>  			under 4G first, and fall back to reserve region above
+>  			4G when '@offset' hasn't been specified.
 > -- 
 > 2.56.1
 > 
