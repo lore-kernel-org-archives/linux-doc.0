@@ -1,76 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859712;
-	b=sSrpOqqQkW3auTmsNdAXL8XbB4vNMHSu2iRtEX2DlM2A46Gk6umP32UWExiEPw4wqwH8
-	 25SHA8KYd15QEJZZX6BBhm0y4PjWvO4LSWK1JJMs4TM6dsR18c/hWncBiX9JYqbqAdUK5
-	 a3VDYCx7UqqJifEi1FZhAnCXTtthu7ITFxdR3G75AOn2crD7UM+1hAi/LYcpDAod4KJ4G
-	 PHemTSHRlGVD5JCiclOdKhJUhSIe0ZXzz9zZC3Zwo9S/vqqr/p7ZRmR6IIUFmpcDKdZXM
-	 1l+NFdvC1DtGnfr5Lzmi6KhFWav8S8bboiZP8Y0VxoUU/B86rxjhjiRZT3SfCwtBROw==
+	t=1796859853;
+	b=p0r3cc2c+8eE0jJ3e4kWFwHBPLWVG3T/sPvOkYFBu+wbDJXkQ88dGCoSRc9b2z8yC+sk
+	 KCuv7vjRcufkorI7lo0GnvgCdsgUqCat2HGGSXGzVYp8GBb3DQVkW3ijeLDHByXCphtA/
+	 A05j72s7i2mvG5AnC+v/PC/uU1uY7t7hHlmSs65WjT7m1TvKYyG8MUBLTJWADworeaS1v
+	 uIMrsNkM9qNzS0ZN7GdcgW2NdDtuKJ9mPoK60P7nrhXwtsJGK77PuPq+CR6r7WjvkpZZ6
+	 zLSZdxqzsHt4dQRH8FdV/VokNnm7CzKkD5PtIynoAyORNdpTlaiTo+H93/A834zCQWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859712;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3njpXDHkzxULFnZwndeUHJDZrM1l3HR1Wuc4JSZSV0E=;
-	b=WwV1wa2CwHytfWlKZmJD+wMrJRQcbZJWZY59Hp5RZ0dWgrmTHx1IlkJOnuXA9KgbR10V
-	 UVtmM7VjjoVQ+H+aa+dDTZJdPXYMi4VrqltqV8BONOZ7WZMbjArFNlQQJUky90ordctST
-	 4l46sQwuoEJAy9n/LKtj/KMibHgmy7/fRO3GP7DfqOuqO54WEmcWH3NXbtqBpLca7zaty
-	 JZkFWNSCVrMGgmyrFTmOxeszvA41PS4fcVkI4GGi7KzDPd6KCV6uY8h6F3m1dz7QA3z/p
-	 LIF2RvZTX+4zzZOVZFgp3Np05mXH1NJ9rsvG7llPHlCv6lj4WvG6o0j/BALOCZmpqRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859853;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=VZ1IJV7YyRA9DbOpj/HTo9GHxzkvjks6w9cu74NaSlg=;
+	b=QZnKCRphC0eGH+RUe3Hep15iMG57cdtNjEBrOFLaXtC3Out0KdtKc6+0bVIsurgv3mex
+	 aMaWafAWJGeRNrY9kpgiVjoas2RTW5s3jakTwhDR+nzn2E6UT+btr/9XuNvF0Vx3+RWWP
+	 jE2A9j8Sg2hldCmKvMwG1CGvfKS89a1P9eKyazqGO2nrzzTqRrrjEKShTI39MdVG+Plt/
+	 UCeeVaJlPnHX6uAZXVfqokaByffHpXge0bHB/f1mMmc92lht7T87RvtDvHlXUJLAK8V/p
+	 gN4lSTnEgHuRpta/w5pDN3Fs2OH7Z/WUNMn6NTBpB3X45EPWp02lWFQxOaBnHuMgLIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftuCdSvp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Is84ldPT;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F468606A31A;
-	Wed,  9 Dec 2026 23:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F083606A323
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 23:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F083606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftuCdSvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FAD1F0092B;
-	Wed,  9 Dec 2026 23:41:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796859711;
-	bh=3njpXDHkzxULFnZwndeUHJDZrM1l3HR1Wuc4JSZSV0E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ftuCdSvp4Dj/wizq1PDmuKfr1/kxB3P7o34lOx+BxEe4CnwK2SA8Quopa5bQ1LmC9
-	 LDiQj+skoDCU0n69TILjEeEQKJbDrWgCq45fl1PYeVSKErbwWpchk8h5iar0k2pbJU
-	 kHkJlyTTVcFY97rGL3bmCuTB1UivOZeSmFXDEr3Vw9yvASIBUqWwdFRTv01hV1X07z
-	 YsV5LTSz/Hq71EXH8krXZ9E78cWILP2CvbS+4Mz0QaDRQQZL81KxHwE9oN4MjM+Y7S
-	 Ghiux8rFDwbtljrOXJX3iZ9c5ZfoTOaW+APfvE10BoeXcaNt2I84aNQrVZiLlHpS0q
-	 wKnSw199X0mUA==
-Date: Wed, 9 Dec 2026 23:41:39 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 02/22] EDAC: ghes: avoid traversing the GHES device
- list
-Message-ID: <20261209234139.32273b8a@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Is84ldPT
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id bL1QxbDF2yb4YbRKWx92Uv; Wed, 09 Dec 2026 23:44:12 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bRKVxwOSthDA5bRKWxdO5v; Wed, 09 Dec 2026 23:44:12 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b19e7cc
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=gAnH3GRIAAAA:8
+ a=SNi14skqmYyHskzzYrAA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=VZ1IJV7YyRA9DbOpj/HTo9GHxzkvjks6w9cu74NaSlg=; b=Is84ldPTW0Wc
+	Kaf6K4YZUc0SCzltYu8iCszONa+jyhWF9yt5N8jiHxa4c0mtbZ9lrBT1OyMyXc6FssHMKWOHHJ+oK
+	UwXiabQ+b1xX+FfrYkRnZ4HG7VQ23ouEBNkb6xHxLAjOI0tuo5TA8U4aEEVOkMsmE1yjmrwg2Gyc4
+	YUVnsk78U33r8jVQcmRP0gz++pb+1DciHQw33l9n98xaPfnsZ5jSnq+DSzUuuPkMbDPgBc5H0TgvB
+	H+NMFMTYgqyv4+dxDRRZSFIz+fW0tMk71IlajKFay4i20d0goMvqtvBMGgYa8Nm6D1VxuB9+dBxfT
+	wfsOztSDBG4cBRlvhtWY6g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38190)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbRKU-00000002yV0-2pLP;
+	Thu, 10 Dec 2026 05:14:10 +0530
+Message-ID: <12e39121-24ec-47c5-aef4-7d7f8fefb838@roeck-us.net>
+Date: Wed, 9 Dec 2026 15:44:08 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,127 +75,163 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
+To: Mark Brown <broonie@kernel.org>,
+ Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Andreas Kemnade <andreas@kemnade.info>,
+ Pablo Mazzini <pmazzini@gmail.com>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
+ <179685379814.65207.2456386783788588697.b4-review@b4>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <179685379814.65207.2456386783788588697.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbRKU-00000002yV0-2pLP
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38190
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 7
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMy2JIiHxVpvpIDQUErb5Btk4IllvEarIqcjKDqwSte6+lswszW3nxRuL3A93GjMcMcm0QfBdN5Sg4xOal1kDeArR9Y4bdzqrGfxOeDxFtgeCoARF0KO
+ T9SmiXTFfOmA7Y7rKXt1HCwhgc5Rm3xdzx0Enmfdx6xZK84kXswh5yV91A61p9mTa4DkY/gVr+k7YOAOjBVXVh3Uc3YF+4KadKbKINi/Dkb5cRbylYjDP1Qy
 
-On Thu, 03 Dec 2026 13:40:07 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
-
-> ghes_edac_init() and ghes_edac_exit() walk the global GHES device list
-> without the mutex used by GHES probe and removal. Concurrent device
-> removal can therefore invalidate an entry while EDAC is traversing it.
+On 12/9/26 14:03, Mark Brown wrote:
+>> Add a driver for the MAX17135 E-paper display PMIC.
+>>
+>> The display rails POS, NEG, GVDD and GVEE share one enable and one power
+>> good signal, so implement them as a single regulator, vposneg. VCOM is a
+>> second regulator, supplied by vposneg.
 > 
-> GHES EDAC exposes one logical memory controller and receives reports
-> through the global GHES notifier chain, so it only needs one GHES device
-> as the parent of the controller. Find a device bound to the built-in
-> GHES driver through the driver core and retain the device reference until
-> module exit. This removes the EDAC dependency on the lifetime of struct
-> ghes and the associated list entry.
+>> @@ -0,0 +1,646 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Maxim MAX17135 power management IC for E-paper displays
+>> + *
+>> + * Copyright (C) 2026 Michiel van Beers
+>> + *
+>> + * Datasheet:
+>> + * https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
+>> + */
 > 
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
-> Fixes: 802e7f1dfed7 ("EDAC/ghes: Make ghes_edac a proper module")
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-
-This is using some very rarely required paths.  I'm not really a fan
-of creative solutions. There is a lot of history behind these drivers,
-but my immediate gut reaction is this very odd use of the device model.
-Can we not spin an device up and follow normal driver bindings rather
-than poking around within the driver core?
-
-> ---
->  drivers/edac/ghes_edac.c | 38 +++++++++++++++++++++-----------------
->  1 file changed, 21 insertions(+), 17 deletions(-)
+> Please keep the entire comment block C++ so it looks consistent.
 > 
-> diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
-> index d80c88818691..df36b3b9d8dd 100644
-> --- a/drivers/edac/ghes_edac.c
-> +++ b/drivers/edac/ghes_edac.c
-> @@ -15,6 +15,8 @@
->  #include "edac_module.h"
->  #include <ras/ras_event.h>
->  #include <linux/notifier.h>
-> +#include <linux/device/driver.h>
-> +#include <linux/platform_device.h>
->  #include <linux/string.h>
->  
->  #define OTHER_DETAIL_LEN	400
-> @@ -57,7 +59,7 @@ static DEFINE_SPINLOCK(ghes_lock);
->  
->  static bool system_scanned;
->  
-> -static struct list_head *ghes_devs;
-> +static struct device *ghes_dev;
->  
->  /* Memory Device - Type 17 of SMBIOS spec */
->  struct memdev_dmi_entry {
-> @@ -505,7 +507,7 @@ static int ghes_edac_register(struct device *dev)
->  	return rc;
->  }
->  
-> -static void ghes_edac_unregister(struct ghes *ghes)
-> +static void ghes_edac_unregister(void)
->  {
->  	struct mem_ctl_info *mci;
->  	unsigned long flags;
-> @@ -541,32 +543,34 @@ static void ghes_edac_unregister(struct ghes *ghes)
->  
->  static int __init ghes_edac_init(void)
->  {
-> -	struct ghes *g, *g_tmp;
-> +	struct device_driver *drv;
-> +	int ret;
->  
-> -	ghes_devs = ghes_get_devices();
-> -	if (!ghes_devs)
-> +	if (!ghes_get_devices())
->  		return -ENODEV;
-
-Why do we still need this check?  I'd have though the
-driver_find_next_device() below would fail anyway in that case.
-
-That would mean throwing of a suitable virtual device (maybe auxbus) in
-ghes_probe(), having init just register a driver, and finally
-add a probe / remove to do what you currently kind of have in init.
-
-
->  
-> -	if (list_empty(ghes_devs)) {
-> -		pr_info("GHES probing device list is empty\n");
-> +	/* GHES is built in, so the driver cannot be unloaded. */
-> +	drv = driver_find("GHES", &platform_bus_type);
-> +	if (!drv)
->  		return -ENODEV;
-> -	}
->  
-> -	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
-> -		ghes_edac_register(g->dev);
-> -	}
-> +	/* All GHES sources share one logical EDAC controller. */
-> +	ghes_dev = driver_find_next_device(drv, NULL);
-> +	if (!ghes_dev)
-> +		return -ENODEV;
->  
-> -	return 0;
-> +	ret = ghes_edac_register(ghes_dev);
-> +	if (ret)
-> +		put_device(ghes_dev);
-> +
-> +	return ret;
->  }
->  module_init(ghes_edac_init);
->  
->  static void __exit ghes_edac_exit(void)
->  {
-> -	struct ghes *g, *g_tmp;
-> -
-> -	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
-> -		ghes_edac_unregister(g);
-> -	}
-> +	ghes_edac_unregister();
-> +	put_device(ghes_dev);
->  }
->  module_exit(ghes_edac_exit);
->  
+>> +static int max17135_vcom_enable(struct regulator_dev *rdev)
+>> +{
+>> +	struct max17135 *ddata = rdev_get_drvdata(rdev);
+>> +
+>> +	/* VCOM is panel specific; a default value is not calibrated. */
+>> +	if (!ddata->vcom_programmed && !ddata->vcom_calibrated) {
+>> +		dev_err(ddata->dev, "VCOM is not calibrated\n");
+>> +		return -EINVAL;
 > 
+> Should be -ENODATA (see set_machine_constraints()).
+> 
+>> +	ddata->pok_gpio = devm_gpiod_get(dev, "pwr-good", GPIOD_IN);
+>> +	if (IS_ERR(ddata->pok_gpio))
+>> +		return dev_err_probe(dev, PTR_ERR(ddata->pok_gpio),
+>> +				     "failed to get pwr-good gpio\n");
+> 
+> This suggests that there should be a dependency on GPIOLIB (with an ||
+> COMPILE_TEST for coverage).
+> 
+>> +	/* Start with everything off, also after a warm reboot. */
+>> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_ENABLE,
+>> +				 MAX17135_ENABLE_EN | MAX17135_ENABLE_CEN, 0);
+> 
+> The regulator API rule is to leave the hardware untouched unless given
+> explicit permission to change it by machine constraints, why are we
+> deviating here?
+> 
+>> +static int max17135_resume(struct device *dev)
+>> +{
+>> +	struct max17135 *ddata = dev_get_drvdata(dev);
+>> +	int ret;
+>> +
+>> +	/* The chip reloads its NVM presets if it lost power. */
+>> +	ret = max17135_write_delays(ddata);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = regmap_update_bits(ddata->regmap, MAX17135_REG_DVR, 0xff,
+>> +				 ddata->vcom_sel);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return regmap_clear_bits(ddata->regmap, MAX17135_REG_CONFIG,
+>> +				 MAX17135_CONFIG_SHUTDOWN);
+>> +}
+> 
+> I see that we do not have a register cache or otherwise restore most of
+> the state (eg, enable).  This will go badly if the device lost power
+> over suspend, we'll have software state out of sync with hardware state.
+> 
+
+Sashiko pointed this out for patch 3/3 since MAX17135_CONFIG_SHUTDOWN
+affects the thermal sensor (which is also not enabled in the probe function).
+
+Guenter
 
