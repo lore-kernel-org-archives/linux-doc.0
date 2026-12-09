@@ -1,114 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780584;
-	b=xV9moC1DNw44TBX5ZS08rJk5vcbPnC8KwXY7WcSpZOpaROOefOrhjeriOA0WV4LVeayG
-	 pKoZUS+b9AWY2ysAZZLwQlFYQK0OJsJKuzxkbYPTFf+Us3AuyKImjm5ebakvFLQIQHKXN
-	 fZzO08wXkhAEPoJyXelHybwZWx5Y0mByjY0zFNIZxlrh2ICftEsrIAUlyHUf6WSnFK7I+
-	 05FLmhz880cy6sQ7qXPRt3X2VJRvoIV0fKQaXAOO+AipLxzQaPy4GIZWPzahq+YfP1uBf
-	 h9LN/K6Abbu0AAug23/LA7Pjxcze0lrQYMmAoYRvM76qpYnRQRE0xgF/Kze52oewgKg==
+	t=1796781058;
+	b=2UhvUArlEx5SAYAhwZkN8g1PeaesPOJdEY1uEjEk/ZcXqbB052KYQ9wSS7bhN4DuZU4Y
+	 le2t+Zn852weHjjiiiHmKz0X5RpFRUX6tbj1pvM+kdHS3gK78EgLG+EZTmkUQhVjQLc9n
+	 H05z338HI7giPB81g3KnAzY90yWlT2SejehjeIsposhXNEC6cjrAxgrBooy4tG5lX7FUi
+	 19rX2lvpg6WQwTL0NT8c/hQS9ljg3eDxCan52nvXtvLevJarUB2Xbg2C0Ar1AyljhJGvX
+	 oGbJwXwYqIa90GyEYFCeIoc5fxcfJypJmlEUyuOZiJtt7DrUIW5kpNU5aAH2Z3fA9zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	b=ULcL8jedhaOiEUs2yBpy4v2c58+SOpVXXXzpq/Cx6o14SMeEFg++YI810zmnuElavp99
-	 p6H0r6CDz+DDBS6nbkzgd0KXd0sMVCNm1GW9wl1PLJDETKkgwdu5a1NU42180WxXu9U0C
-	 gZzoQ/+JxCkGuSGtPy6KGn/UAaU8Qr2o0E9XlFeHm+U6hlMdjkbCfNUGN+VQI8v4iUk+h
-	 MX+ruLUsQ/ZvPjj2KqPXR2Wj5i0C3rvs8YRxmNC0ydsydVwe5jT7KmvSxDLM+26GfXjj1
-	 h4Mk0kDiTngHZn++07EYWXPg5YOjNkFp7hvXjv+svGmj+N0wPRxI61n5Hqi31QqgZRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781058;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=HWEkDhQ4QyxAHsUXjz9S4QyB6eZ4nRnfNeF48nR2l0M=;
+	b=ET2hFy0Voo/JADfDBpyr+zh3xqA7FSO0uOCOYDvxY1X2rOvhXnn36GWiQ6pY/dDw6qwJ
+	 VHnSYk5JJ3eQIByk+9Bm8zeGeretBBQdNHuB0VarTOCn4qUK4qwdr1PXJlF0mwgLKKP6a
+	 nRa0QucGACLK+Tb022B0DI5OZhEVDG2i50VfGT8UyM8NNPeQ1uzpOQM4gdzN/nrD665Va
+	 Yp88PAo9bbq7wR6baYx1gTQUGEuMxWv6ZS4lfhYfLJxHXVFiuhOeRQl5EkBgE1HMp5lt9
+	 YbG84MadDT+XIWYh1AynghNzh7Mh7q8QLU3aydggu6HoMYGeAtu9oP7BBC9tQ11kNUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=okL+9OeC;
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3D164606A31D;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B697E606A33F
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 01:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B697E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780583;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
-	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
-	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
-	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
-	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
-	 94Hf7tTVkcz6A==
-Date: Wed, 9 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiyJGxQSObSNuj7@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=okL+9OeC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796780977;
+	bh=HWEkDhQ4QyxAHsUXjz9S4QyB6eZ4nRnfNeF48nR2l0M=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=okL+9OeCPoeMTPAlzgDjEbdw7G7jlfO/sypRC6+hqEOdnv0/KfA0hTQ+wvkWy2RT7
+	 NeDeb/EjG78U7AuhgHKwofuKmra/0pBWKKMTSplqgNt0o4/yTBsokCQi2crrMDF5yC
+	 TBWUD43+zml2fjARSTJmubirx31u+a5mte2rIuxE=
+X-QQ-mid: zesmtpsz1t1796780960t43178562
+X-QQ-Originating-IP: kw2VlWoH8RPuUptc/qFPiMYB0k66dL10k9vFShJ2EvU=
+Received: from PECI3347 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 09 Dec 2026 09:49:14 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 17596036031563781263
+EX-QQ-RecipientCnt: 8
+From: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+To: Alex Shi <alexs@kernel.org>,
+	Yanteng Si <si.yanteng@linux.dev>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Weijie Yuan <wy@wyuan.org>,
+	linux-doc@vger.kernel.org,
+	linux-mm@kvack.org,
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+Subject: [PATCH v2] zh_CN/mm: fix a typo in memory-model.rst
+Date: Wed,  9 Dec 2026 09:49:12 +0800
+Message-ID: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,70 +72,55 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: MILDwNfFwYfBX/okIgyIr4TpgAQ7OYlSw/wdoUfBvMJIPNke4FXT5a6g
+	TJM5MCIfE80wdzOkKXc1DPMMSFAabFcY5EiiIuR2pV1sSN7BPZ+pBNfi4zr0tCWybFnrgMT
+	OEyLbeNvYmVojCaZ7Ml2WhWkkZY9cW7KRjP0izVYruZZKNHWEhm9U5UxxtdW6wUc/8BJKxc
+	7XpudAVPvabbf7mTeJndNyPqNNn6jBRNooB1R04tP8gEew9Y+FXl7Zlk9hiywa069rY+IQR
+	M3fzJYJj7zyfzTyJbXWX2JBxuTJEBqcvGaOtp2HFF2b14TYP/wPUORciNP6Qq6CVxUJ2OnM
+	aLmRZ6X2HB7mi6j4NS7xKf2ry3wAfB6yhl+le4BxSnkt0jagkjeDkZutkYH/2uzaLL1nvmw
+	alCu7cM8orhYxYTS37djMxvkK4AV/krObVmolxcxNRu6ahU7UAYl8Rvl3okCDPBEAfCJHJN
+	j05ufaKiP47owYA9M3mbxlnAXO5C9qjzHy01so85+VGwRhQ7s4LL0nWJBgpg7hSPCqPTSLO
+	O9vqi672wLjRHPlDf7O2nzfvenxQWhnoIsL7KSCYsIZ3EhGOWR09pdOwPC/MicaiK4LkawK
+	u4nVum61u+GMeOpMz1cf4pycCohBVeQnsEPePAzRj0UYFIQ42Sm3Tvo2ZOWq6lIvYDnakj4
+	ngZnB8BGUoIrsJpwiT/U0XgpuvjkFWaDcRoBH2isHv4JkH8b2WI4WkdTJA9QrlqhkwFopwd
+	esDC4shw5GEwqncZSkXxfMrMDV7qYbRlqCUBSO/CIPts+UmggjxBb+ZFv6/4dBhrpDMkn6X
+	ta3atq2zm8ne533JybmygF0xVFJBc1FkjDG9SVsJHbgfkxKwOnjvSCIFZRdGPfTC5UXw4ff
+	23/djM0ZNQK+hmYablzhnZP0723OGbOOstXNDPVpB9TiiUjqZUkAoDpSENn1WCBiRdm2Xv5
+	WFLXTByM5Wgy2Q7Xs7EJ68lkbqabuPJww5jSCX9vQSrTypoCpCFE+vdV4r/M5EC/nsz6F8g
+	SllcG33MKIdA94GZkIS7b6mppNuJ4LxgCUNn7nudHvhtr22m2y
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> > > This is an outcome of my own analysis, which I'm quite happy about after
-> > > all this, as I could understand the role of Cells finaly, and harmonize
-> > > the architecture accordingly. My personal take is that the sum is better
-> > > than its parts.
-> > > 
-> > > This is a pretty good ending for this season. I think, despite the mayhem,
-> > > it was good that I took this to the end up to this point. I would never
-> > > have been able to understand Cells as well as I do now, and get is
-> > > value, if I had not gone through the rabbit hole. I'll just leave it
-> > > there.
-> > > 
-> > > Hope this provides some insight, regardless of standing point on this
-> > > matter. The definition of Cells can be freely corrected as I just wrote
-> > > down my informal understanding of it.
-> > > 
-> > > Thank you.
-> > 
-> > I can promise to provide 8 month window for as critical issues as this.
-> > This was the max wait-window.
-> > 
-> > To have longer windows I would have to stop thinking or reading about
-> > anything. For me this was more like a frustrating itch than anything
-> > else.
-> > 
-> > I would assume that it is very common sense to think kernel having two
-> > tracks for process containment:
-> > 
-> > 1. A faster track to provide tools that are considered but do not
-> >    require anything massive for kernel that it already dos not have.
-> > 2. A slower track focused on making the management of containers better
-> >    and more secure. The faster track should aim not to cause any
-> >    bottelenecks over here.
-> > 
-> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> > time I've looked Chromium's source code was 2011. Trace derived
-> > sequence diagrams for anything I put this on hard to not get in
-> > balance. They look boringly same.
-> > 
-> > This tells me that give it to bot and they can mass patch like hell.
-> 
-> Try it with an agent harness. If you do use my tree over patch set for
-> up to date version, which is just bug fixes because uAPI is good.
+The config symbol is CONFIG_SPARSEMEM_EXTREME.  The translation is
+missing "EM" from "SPARSEMEM", so it refers to a nonexistent symbol,
+while the same paragraph already uses the correct spelling below.
 
-Cells is neither enforced to use this. My Cells example was to
-only so what is imaginable rather than what I think it should
-be.
+Signed-off-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+---
+Changes in v2:
+- Use the full name in From:/Signed-off-by: (Zhao Zhengzhuo).
+- Shorten the subject as suggested.
 
-There are two possible futures here:
+ Documentation/translations/zh_CN/mm/memory-model.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-A. Cells would use runs.
-B. Calls would not use runs.
+diff --git a/Documentation/translations/zh_CN/mm/memory-model.rst b/Documentation/translations/zh_CN/mm/memory-model.rst
+index c0c5d8ecd880..2f3627bc3dca 100644
+--- a/Documentation/translations/zh_CN/mm/memory-model.rst
++++ b/Documentation/translations/zh_CN/mm/memory-model.rst
+@@ -75,7 +75,7 @@ SPARSEMEM模型将物理内存显示为一个部分的集合。一个区段用me
+    NR\_MEM\_SECTIONS = 2 ^ {(MAX\_PHYSMEM\_BITS - SECTION\_SIZE\_BITS)}
+ 
+ `mem_section` 对象被安排在一个叫做 `mem_sections` 的二维数组中。这个数组的
+-大小和位置取决于 `CONFIG_SPARSEM_EXTREME` 和可能的最大段数:
++大小和位置取决于 `CONFIG_SPARSEMEM_EXTREME` 和可能的最大段数:
+ 
+ * 当 `CONFIG_SPARSEMEM_EXTREME` 被禁用时， `mem_sections` 数组是静态的，有
+   `NR_MEM_SECTIONS` 行。每一行持有一个 `mem_section` 对象。
+-- 
+2.50.1
 
-In the future B, it would be quite likely that Cells ought to be
-for more data center centric use cases and fbrun() at the other
-end. Nothing wrong in that.
-
-Cells is not designed for what fbrun() is good at, and that goes
-in the both ways.
-
-Br, Jarkko
