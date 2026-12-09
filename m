@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827263;
-	b=IfRmi3w++k3kiC3COL8RIrjW400kxyxK/cSo4wvwD40+sPSpxS50cjWjf/5ZvKiVi3/a
-	 lro/DTZI26vN+K8au6JUbD4u+jeizf73SjbDw0DwIKVyw3r7fY3zWNspkv00Qzv+8JqQh
-	 LZvzR4j0FN6rmZ/OcmRUyByeI5fbl2HXEARk6A0ErDIG0AFYL4JZuICBgj5qtq9rMht/A
-	 V5lj5gGk1cGx2ou40ByWqtR/rL86ysE4NlhfnH1beMZF3YTuCnyqQmfjWoZV8SreXcVNf
-	 ReUGHGhuBNG2wtHP2tQjDnobNPYUc+xDUjyX8WXoN73e0Q7P7ANf/lK9vl5IYYKBUcQ==
+	t=1796827705;
+	b=uyJYzwFOcUNEOuXTr1Et1Oo1P4+FsmYuFWWgoyLRwweyW3lpXmdQWrQjJl1rRktc8Hrf
+	 z0TEF7jwAS+jLgR8yZqOJFP8gudZBSpjsN0yU2Vl2KJqwF3HG6zbs+2g1mOtaHoq9/jm8
+	 H71GitR7Ap+KlpkG0gm9rIVK6tzmy3fBQYByjj3ZA1biMr09noRu0KgfZurbH7mkTfYoF
+	 gF2zK9IuuBvSR12Gkisr7+ncrHd2MkqgSwTC/2ZjjX8Ejqpo0zMvjDPxfwmqBRHTB2SYw
+	 4Y/S3XR38ifBvwipefWnbk3ndqnyOMcRvPhMWj2pEB1saqTx+J5qbeUnW9OitkDHQgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827263;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xhVuo21L9B85NdLgxKbMcKhWn6pmpd/QnrGtU33NZOk=;
-	b=J4GqubGruuoUZ30K1zdpMEcqLxVmhFe/LKE9MhkueDTMawMceSa0nZ+DJ1wXTabXJi9l
-	 c1DIoeuaOOCE4r1MrudRyebki6lEtS8kyvr6ZLg2u3G/XLuy529CqAH1ZZdowGMe2qiV5
-	 uEUGDhvimO3aizjSMhvwa9eyaM64caDJ15ryRtmEYsDcltj9Y9B4sptKDDua5HK+IQfXq
-	 XZ57zXr82H7qL5rq2m7zY3en1+e/76+4nqmN7Htz/APi/+6sM4pUwN8q1oawXm4Q1T653
-	 Z5LO6RVmwo9AYED/VtC71m4fcf7SzirNn3cYq0J/RaAk5Ens/W+IYu5QhOovBRjj58w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827705;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=v/EieJ28wE9X187Xb5xJGdR+u1d9w1gaSMvgOC9/adw=;
+	b=uWtxOlRnrpK3dKFogCKVCpMZqfr0G3wnPnhvm5bStcbigvmy2rVY/BNC7qSc6Ko1e/b6
+	 /lNFb0BxP1KewH3GBvxrKVPRXJTO9XBFeyJFiUagBX4OpyZ5/K5OpMb/u1NxBZj2o3V3S
+	 QOpuF0tesxRImBEw4ZwqcqCaGR9wxnuoGAYW421e/726zG4KYN7YQc3iJ6CHw5DsY0mCO
+	 7jBuojSUpKw33fEgN3oQD4o+df4PPQp5ex9HmwXbKKQblD0sGNEzh5+USS/ShJkv3W1F4
+	 uZ3eZzzv4MNm1Uv0iM6UVAKsXWED8vbbe3jNBDyCux8lkeZ5nS8IBC9xkp9R3tyig5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXMjaGr0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=L1RD0hCV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuBgBxDQ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=L1RD0hCV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuBgBxDQ;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4679D606A31D;
-	Wed,  9 Dec 2026 14:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE4B606A31D;
+	Wed,  9 Dec 2026 14:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXMjaGr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C4A1F00A06;
-	Wed,  9 Dec 2026 14:40:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827263;
-	bh=xhVuo21L9B85NdLgxKbMcKhWn6pmpd/QnrGtU33NZOk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SXMjaGr0vGuX+v2ywhjWq13mFPpWtBQ+HAMKplB/DJOXkPu41xk7RrylNBLbx08cR
-	 UgdJT7aOSbXoObICFNhppUCbrfk1wXp2zmskrFNwe7cfnxDUn5fswE42aH9sKiHNPS
-	 z6VRhvQ1XGnegc3+ewUnbr/z2EL6r2tuUArtKC9CZ/jeXyfleZFNio64oNBlx7+y3D
-	 Ise0rVtGunl2fcG1uoZ2zcAWGrNik8zbSynkLhrz+vWKWXNC6/KNsr2PmJxxG1RF+i
-	 9t6g+2AjOifa9HhgdRT8/Q2s4JYeQgf+X65DxkJO8YnxoiReyCqd54q3UoA4jpWvQ3
-	 BxixGyYOIuMNw==
-Date: Wed, 9 Dec 2026 14:40:56 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Jing Zhang <jingzhangos@google.com>, 
-	Karl Mehltretter <kmehltretter@gmail.com>, Fuad Tabba <tabba@google.com>, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 02/10] KVM: arm64: nv: Don't WARN on an invalid
- VTCR_EL2
-Message-ID: <axlmAlb8ILqZKDph@gremlin>
-References: <20260928152507.2116110-1-fuad.tabba@linux.dev>
- <20260928152507.2116110-3-fuad.tabba@linux.dev>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=L1RD0hCV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuBgBxDQ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=L1RD0hCV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KuBgBxDQ
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2ADB2222AC;
+	Wed,  9 Dec 2026 14:48:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796827698; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v/EieJ28wE9X187Xb5xJGdR+u1d9w1gaSMvgOC9/adw=;
+	b=L1RD0hCVFE4Fe3Mz5zwpeyAJPsYRkOtOCXm8LtojLa8IxNSRVP1xz4aemY/mqIAwFGbXV0
+	E/OuRjjwU6VLoSRgSiycD6lLeEZl/NkAw+ozYLG/j3i3DPm4S+YeuNvW4Uq+AL2hCqcJqj
+	PjBf95bDBPOCp0CUF/uhjIdoGNK+bb0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796827698;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v/EieJ28wE9X187Xb5xJGdR+u1d9w1gaSMvgOC9/adw=;
+	b=KuBgBxDQ5fdFiL/1yx8IPqpa9z3AVy3KpQsBVpSQ7AiRDTsRIGBR7wMqh4rPMy/JUU0vpe
+	S3HhE31cSHBxhqDQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796827698; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v/EieJ28wE9X187Xb5xJGdR+u1d9w1gaSMvgOC9/adw=;
+	b=L1RD0hCVFE4Fe3Mz5zwpeyAJPsYRkOtOCXm8LtojLa8IxNSRVP1xz4aemY/mqIAwFGbXV0
+	E/OuRjjwU6VLoSRgSiycD6lLeEZl/NkAw+ozYLG/j3i3DPm4S+YeuNvW4Uq+AL2hCqcJqj
+	PjBf95bDBPOCp0CUF/uhjIdoGNK+bb0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796827698;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v/EieJ28wE9X187Xb5xJGdR+u1d9w1gaSMvgOC9/adw=;
+	b=KuBgBxDQ5fdFiL/1yx8IPqpa9z3AVy3KpQsBVpSQ7AiRDTsRIGBR7wMqh4rPMy/JUU0vpe
+	S3HhE31cSHBxhqDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A4060134AB;
+	Wed,  9 Dec 2026 14:48:17 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id uZVXHjFqGWvWVAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 14:48:17 +0000
+Date: Wed, 09 Dec 2026 15:48:17 +0100
+Message-ID: <87qzfqa4su.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
+ <rdunlap@infradead.org>,	Hemanth Selam <hemanth.selam@gmail.com>,	Takashi
+ Iwai <tiwai@suse.de>,	=?ISO-8859-1?Q?=22Uwe_Kleine-K=F6nig_=28The_Capable?=
+ =?ISO-8859-1?Q?_Hub=29=22?= <u.kleine-koenig@baylibre.com>,	Runyu Xiao
+ <runyu.xiao@seu.edu.cn>,	Evgenii Burenchev <evg28bur@yandex.ru>,
+	linux-sound@vger.kernel.org,	linux-doc@vger.kernel.org,	Jaroslav Kysela
+ <perex@perex.cz>,	Takashi Iwai <tiwai@suse.com>,	Jonathan Corbet
+ <corbet@lwn.net>
+Subject: Re: [PATCH] ALSA: remove dummy module parameters for compatibility with ancient drivers
+In-Reply-To: <20261209053230.41867-1-enelsonmoore@gmail.com>
+References: <20261209053230.41867-1-enelsonmoore@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,69 +114,53 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260928152507.2116110-3-fuad.tabba@linux.dev>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,yandex.ru];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[13];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[linuxfoundation.org,infradead.org,gmail.com,suse.de,baylibre.com,seu.edu.cn,yandex.ru,vger.kernel.org,perex.cz,suse.com,lwn.net];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Mon, Sep 28, 2026 at 04:24:59PM +0100, Fuad Tabba wrote:
-> Before walking an L1 guest's stage-2 tables, KVM checks the starting
-> level in VTCR_EL2.SL0 and the IPA size from T0SZ against the granule
-> and PA size, and sets a stage-2 level 0 Translation fault when either
-> is invalid. The check also WARNs, so an L1 guest that programs an
-> invalid VTCR_EL2 triggers the WARN on every walk.
->
-> Drop the WARN.
->
-> Fixes: 61e30b9eef7ff ("KVM: arm64: nv: Implement nested Stage-2 page table walk logic")
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+On Wed, 09 Dec 2026 06:32:05 +0100,
+Ethan Nelson-Moore wrote:
+> 
+> Several ALSA drivers have module parameters "enable" and/or "joystick"
+> which have no effect. They appear to be intended for backward
+> compatibility with other ancient sound drivers that provide these
+> parameters. Such a use case has not been relevant for decades, and
+> having the parameters present but nonfunctional is confusing. Remove
+> them. (They were commented out in opti92x-ad1848; remove them there
+> anyway.)
+> 
+> Also adjust a related section in
+> Documentation/sound/alsa-configuration.rst and fix its grammar.
+> 
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-Hey Fuad,
+Applied to for-next branch now.  Thanks.
 
-I can trigger this WARN_ON() locally on my M2 mac by running local test code
-which, in a nested guest, writes to its VNCR-virtualised VTCR_EL2 with TG0 =
-0b00 (4K), SL0 = 0b10 (level 0), T0SZ = 16, on a host with pa_max 36, then runs
-a guest of its own.
 
-On the first S2 fault this makes check_base_s2_limits() fail which triggers
-the warning.
-
-Since this is guest-controlled, it shouldn't be producing a host kernel
-warning.
-
-I think Mark said he wanted you to split this up, but since this is easily
-repro, could you possibly prioritise this one and send it out separately as
-a single fixup at least to address this since it's quite easily repro?
-
-Feel free to add:
-
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-To it.
-
-Thanks!
-
-> ---
->  arch/arm64/kvm/nested.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 3c4fc566eafc6..98c1f8c193319 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -279,7 +279,7 @@ static int walk_nested_s2_pgd(struct kvm_vcpu *vcpu, phys_addr_t ipa,
->  		return -EFAULT;
->
->  	ret = check_base_s2_limits(vcpu, wi, level, input_size, stride);
-> -	if (WARN_ON(ret)) {
-> +	if (ret) {
->  		out->esr = compute_fsc(0, ESR_ELx_FSC_FAULT);
->  		return ret;
->  	}
-> --
-> 2.39.5
->
->
-
---
-Cheers, Lorenzo
+Takashi
