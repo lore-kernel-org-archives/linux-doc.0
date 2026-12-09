@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801532;
-	b=R3vBN9F50GUm5MJ4SZ1Epw5l2aiH4SCINbzCFPHJiabgHdVY8Ruc+3QiGfMhnNR40JyT
-	 EH8kMdWOESH388Mry6FFkCpkj/zXz9N/W4+qzco54ZKWdadFW8+s5QpXBRNcNINTjzqYl
-	 1/mdxhRskK+HKID/YzEVFy9BFdoTmwwPYAhhMVDB2GByMjkRTrZkkJWSIk2Gc0PBS6LhC
-	 DCKdimNXSiptkE+X0U5f2eIXmcei6Ubguc7MqA323Wf5oZIUlHULIxjew63arFb5EmuAs
-	 /dD9PV11QkmM7mjlBIgapCDxx0ezryZbbAHgf0l5vbazhIl2DWO5nhxhVklZyloAYkQ==
+	t=1796802104;
+	b=beG8yybdqE0brSWZAlbHEb160zIfz+j7sgS7XuTMV0vu8T0RdYtow2dnviDk6mPRp4LT
+	 QKBJTCEgNi/2stsSzLD8qO4JxNt4URFU2DmC/k4ILTg6Ik/1SBEyrb4iNZ6mBEng8/iLv
+	 xNYVo02WV22192eXbME/cvf4B2HPGnfXzCD0p9GkmmKjsUj0S+SjnxgMlSehHKsTSg5lO
+	 gaveBYF6/w9WSbQqbDq3xzS3+9sF4yluos1/Bpx58RUDgoVP9q173zZZsVCraLezfCOiI
+	 eRq0+Q6vRJ+FAB4UuLMwpyHib/1G0xu4wHhDdtZpU4lxs8jlM6TFP3rXcALFrYazSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801532;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ddm+KplMtgYwtlwoqXxpbv4LPLcHTh+rSWSO2+clG+8=;
-	b=HWEa1U9Ip09KNv3uzUl/mhGMNZN2zZucC8JyNg0Xusnrs5nvfzpUstI+rQo0k5KyLWop
-	 Jlwv26EMfF1dr3d3qY00IljUG/M21lQIei3giLxOUlPMReB5TPHoEClq2ZpYX8CAs+V3B
-	 DKhfHuRKb43fkRDAKnQNxedkDhoQ11+zvtHnibodJ5p69WW31hgd6y2rukpmkpqMfDixw
-	 uMLtlTUqqp2aU8Zl+P9NUubtfPHGiHxm3tbNlk4f+2YIiFog0QeqWlFkw2u1OEa1e4mrt
-	 ZtyMcq5EjmQIAiQv61/+qmGC1XGSNWTszFnu8o5fPjcsHrIr3+zs5gwtqJ7ocKxApJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
+	b=vcmCGq8R/Sn/Yc2OSKXr/CBm+24DCwRpHaiwYg3bs2BNs3AJh6qGQuemxLGTLuO7GM1y
+	 dQ9wBu5ksqavyVl4/NQH7zIM3mfr9C93pfepTEysCOHynro5jdLOlJl7aW2Go7l0eORpO
+	 ywJ86vPYZfw7feVJ/7gPYpYCzCFDF5EYHuiDaPzAdim0N9NYKW5crj/qfLPD5wbEmkjR0
+	 laEFDgOW2b3I73vQI1vWlzBApirgw+2mHXYAPKnSSGLaJdTNAfE+vfczMHaBPDnsA9lAx
+	 rs9SFa4/KNU+FQnAPAhx9ctbiVg6tI2KxKyyZ6Xxs7Awj2QgB8uOlcK038FVdAsF2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqO0A+v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=T5QXYQpw;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B1A84606A31D;
-	Wed,  9 Dec 2026 07:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97F8606A31D
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 07:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97F8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqO0A+v
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7C5CE1F0092B;
-	Wed,  9 Dec 2026 07:32:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801532;
-	bh=Ddm+KplMtgYwtlwoqXxpbv4LPLcHTh+rSWSO2+clG+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bJqO0A+vaatBoNVjZ4FzlLmI2bQvpHGyUS+YHXfHtqDVt2yxy3DY0xwzTCmWhHE7d
-	 SgUbhNd02X7bB6uAiAqR99y+jH6u0lykyNzzrsBiNb0GDURcK/IttLT+lZve1h8CX+
-	 3gOqkq1asyeDjeaxAsfsJfY+UJ3SJaMiB3ybgGelBPtZMA4yDJAuyMpytLiStRLiYf
-	 olPDFuVVwYLNgBJrFKGj5rZelzwsnYzbqJ8aAw9RNqhcsSR1TJTRI14iIe7RTdRvpk
-	 1UMxFI8fLEL4JBndUkJmKtrLeOZv1nAPjZxAAZEq0t4rcbOk6rXd28HmX0fhpSQ/fC
-	 sBp+CcbNG66GQ==
-Date: Wed, 9 Dec 2026 09:32:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axkD-AZkVchr28dT@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
- <axkDeGQRmONSOvmj@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=T5QXYQpw
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d07494b0so17951667b3.0
+        for <linux-doc@vger.kernel.org>; Tue, 08 Dec 2026 23:41:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796802103; x=1797406903; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
+        b=T5QXYQpwF8AnvcmNsjILvlMjwjOwJ6Q/YzneoU+PSZrFZG1BW149mHrBj1+xokEQqL
+         wnjqYplvj0xzPQLKx7TaVULQAO3Grox3TNNkdeHmu0gTUWU4o/P3zl0vSFynSgUNVX/p
+         k9tMhSYtsPNSkReKdU4x45zwtM+CycGk75sZw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802103; x=1797406903;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LXKJWSEFb+ZDCyvtt4T3OsfR5qjkZiafEkNewPQiLJY=;
+        b=2Yw0qHPki6vh6g7z/qeIN/6iNOfiky9YPQT/9wA7TUgdAOe7OvghMO6g5cfFQ/o/qq
+         mXEP02EE6GgphHHogc0MZ/2LvBnx2TOkxRt5wa24cZzICi2YTIYcm+1GCmh4+J9Ttp/b
+         wVbt8ySauSLkNbKSaynDjfpikX4WWlqNb+6WoghLz0AVQJQ8Xw+oBF5pE0jISTPn7o+V
+         1qh7dJOCExuqrEIaURBvl3hNev7wOAy/lw9yVUDl4JewQEpKgL9wxIyc9dPGdwwqJWXc
+         OlluXn+QNEG+WOzkxGkih1sdc9ShQFC7LjodqCGpNgpsHdk3rcLFZI8teSJ/Dyor1Zdp
+         pblw==
+X-Forwarded-Encrypted: i=1; AL+hErH/JgoetS5CSmoDyTQDkyOAZt2zosmjxmVz560MV2KkGrAwoVu9MtKMm0gC7+MIagYPv/1gN9uRaBA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KIg5hsNcmZoHimaDuBXu64acsgNKQWwB8XWlvCxw8jrAaCntm
+	uY347HTm51Qyl17eQWXUDjx0Lkb9VTGlOCMHRgzm7BMUSXpmNndN1D8YQa5fkBYXYLI=
+X-Gm-Gg: AZFdTZe13uXvlcLd4qxDTH6BHGV5hJU7gNW0mWkey21qwnEW3QOmrhRWMSaXnEbL8Ab
+	B3ic1PwpqASsi0QzJJd/SjQY6llS19MDTG03bNLHK9H7TIiDjHjtynXe0ECD9VAx22VLlMlVZVH
+	1+/M0crAtR915uFaSbHRLwsE02nXWXSyNCOp+f0u3LW5NoDNGgvAzH+dx0mf93HOp4dKSxFUBk8
+	LqesXXP4/Z8Vd0x9zkoB6m+310PLofJsnqxg/UpsxK0p+sR6Sjqy62QBldfgRMMAcTppBArhcUH
+	zq6h93d2agTP12XH89kjx7hgM0hwcc6jzli+y0GBUNnzfgw+EBez4THdMzrFpR6wun/D5AmiH30
+	C3QYFErhMREgVZBULoN+ZeOiKem1eFDvubA2A9nKbEXq+1Q27ZBC7aeqMtkSNgT2YJBf3VWxTJ1
+	V2muWjT8uBhI+oL90cj8t6fa1siBPMK1dvfGVZUU0ruwA9rCrkrYaIi+z8jIEv9v7D9ZsZB/SgU
+	sbqbKzuBr1L47u3J0Ayyc6tQkcNrQQckKFW4I/HNpfuMyuI0i2+d8xeHP9LlkzP6/j6ECIuzhFY
+	fLiMrkjpK/IErg43WdvGgGmX7Aw8AMgTWqD+vYrQuOcihNqL/Nbv6U5Law8Ve+SJgK7/bSFvtc6
+	1im4IMc2E9mNWy2v9H3HkqaqWq+XNFluAZEDQyPi74TIDbSSx50TwwTSbV3gm+cll7DrceH7825
+	MMFe6mlFIFv7sNS1bUxu9N1YADGkDhvNrsZe3i/6JSZIByJqonuilb6rDP0tRHXTt1FnFP/Wl1Y
+	7hVKoFk20QvnBAtCrA=
+X-Received: by 2002:a05:690c:fca:b0:8b5:3360:f29f with SMTP id 00721157ae682-8b724e0397fmr26221957b3.14.1796802102849;
+        Tue, 08 Dec 2026 23:41:42 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ed8b1sm6704347b3.38.2026.12.08.23.41.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:41:41 -0800 (PST)
+Date: Wed, 09 Dec 2026 02:41:37 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, w@1wt.eu,
+ sashal@kernel.org, rostedt@goodmis.org, tj@kernel.org,
+ konstantin@linuxfoundation.org, ljs@kernel.org,
+ laurent.pinchart@ideasonboard.com, kernel-team@meta.com
+Subject: Re: [PATCH v2 2/2] docs: coding-assistants: Tell assistants to search
+ the lists for an earlier fix
+In-Reply-To: <axj6dhTYcwJt1NvX@gpd4>
+References: <cover.1796791543.git.chris@chrisdown.name>
+ <cbfafb59e6bbc9a272cf03df5d227502f929ea0a.1796791543.git.chris@chrisdown.name>
+ <axj6dhTYcwJt1NvX@gpd4>
+Message-ID: <axkGMTSEjFALAj1i@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,28 +106,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axkDeGQRmONSOvmj@kernel.org>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, Dec 09, 2026 at 09:30:04AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
-> > >Measurement registers
-> > >=====================
-> > >
-> > >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-> > >when the current locality is not allowed to extend a register.
-> > 
-> > Did you think about NV indexes measurements (TPM2_NV_Extend and
-> > TPM2_NV_Read)?
-> 
-> I thought about this. Yes, but they are an expensive resource.
-> 
-> Side-effects are numerous such as the loss atomicity for doing quotes,
-> evidence bloat and slow as hell roundtrip time ;-)
-> 
-> If they are used, I'd have a some kind safety explanation "why this
-> ought to work" somehwere, and write all down.
+Hi Andrea,
 
-Quote is TPM2_Quote + n * TPM2_NV_Certify, and this why atomicity
-breaks.
+Andrea Righi writes:
+>> +   If an earlier report or fix exists, stop here and tell the user about it.
+>> +   If the archives could not be searched, say so explicitly.
+>
+>This seems to tell the agent to stop from writing a fix even when the
+>earlier report has no pending fix. How about rephrasing it this way?
+>
+> If an earlier report exists, share it with the user. Check whether a
+> pending or merged patch addresses the bug in the affected tree. If so,
+> link to the patch, explain what was verified, and skip writing a
+> duplicate. Otherwise, write a fix and verify it. If the archives could
+> not be searched, say so explicitly.
 
-Br, Jarkko
+It temporarily stops it, but that's on purpose, no? Or that is, it stops
+and tells the user, so the user is the one who decides whether to go ahead.
+
+My worry with the rewording is that "share it with the user" followed by
+"Otherwise, write a fix" reads as that the agent should leave a note in the
+output on the way to the next step. But more than likely the user will not
+see that in the vast swathes of text flying by.
