@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851612;
-	b=qTn2DrAlCH3fOHQXC6/E6+0ohxXjDWgRB/VeqAqcCuX/D2A2tuPKv2Q2VF3u9ZSViAGY
-	 US+tpWty+jGjTTlo0qK6X5tkthGsWwBDHHa/zc0DUa8Xhcd3ZGdixrcPy4FtiKhgj1gGZ
-	 knbZ8rJx+9z6MVwS0xwzNxjRqSNsn7cOeIUATbR3zpC+Ezuz55fXagk0gfujpdoGJdqrO
-	 +YylZavo/nJUpgls9UU1Xkk7ZRcv/VnjI9kKXqxxIZqJ6fWnCm91rFEcHRzIMfxd441eK
-	 T0EbzH1t4wkFjEmyg+uaTYG0SW0AVHXrUV8VGsN2+kFjeeQs+EncXf46l5c9mbU/tEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851612;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852995;
+	b=Ir/JnwpCOytk7hcZd/YF2ZIXAwC2MltwxpOotvIgDu1frgLwF5eR1G59YJEBqhwyFtlA
+	 HaiaVDcDrSUPmJm6g0lR9y0fe4PCY/oQfljO15KQE2D+1Pv+IaFI0ZmIewUs+Tvzpbf6T
+	 XkzB0DgKsf1B8hQfnbcwOHofBKyUHk+s5WsKg57KZMYcLIzAhB/VvsYStyCqRNWoZkrMs
+	 mEawcWc9yoxxa5XZEBqXsyLxvf15XhriWBtma3wtWjG0RhiZnAbYvrkpJ5GetkkEhQ5wn
+	 yk78p0JmyTO5VHmNMIAErUnYm2unbZVyEVy58lhC+gVj4PdStDVbo0mn3pu4PlA3ueA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=0D3uvmwfSuLbCyr+bWZTO7wYJbUYkXf32mHdBzjJuGs=;
-	b=mXVP0nfuGKT6oJtP/iql46eIhlN3/lzhTtE0YycBX3y7anDVsk+a/eZ3AO77WLAeF2Em
-	 pLnbm9BUkDbfeGJ1V3K8q6wmikEENKKYQ6s4QZsoUMIKU6iT6btKG66gkm9uZtF65m4Ik
-	 NSxAT6NO8x1kBXDU7ogcdp8ddr2ythwzasV4nDspVRxmdrrREJchifv515vbXifaKZcR9
-	 a7rZZIIRAxOh2WIrsMHjYNfAleuCOvgm/O8oEoZUilnvGi55oEqYKzu3Mfx2UzzZYvlJ9
-	 pDBWoyRJadJ5406Caix1oUcYyUy+vHMoU6yyDPFzyHZ37ZC7+IU/DVJhQ3XA9xlamuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c+qLVruz;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
+	b=RbVKBJv0ScMBBTmGW9uBE1JDfHFHr62kxrnlcswPDlLgjNbMBvQliXjzL/aN+lQMmlSh
+	 1rh3Dc65XWdI1IJ5aUS14c/4NNFuWLGT2HEoyj75/Tz8+rTiI8LE/S6P6kl+pbVsLkrkO
+	 /vKY6CpMYBF15iMhTxSU/4zw1sJpiHLLJxtD0ueGxSeHUzmg2szQqfKtsPhZZTP6sbHNq
+	 c3/OCcJtIuCPj4LrJ9pH3Wn/m7mN0qYYzw56xLi1SnZPLal95J8Rsf59xmhKWjRmj3gdK
+	 j8VyZR+pnhax7LBcM9ifSNS9QrIbwFbs3s5MxIGwPR5+8P1Y21SRNNlJVndFH/kvy+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=JOGfCDVA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9D3606A31D
-	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 21:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C9D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604DF606A325
+	for <linux-doc@vger.kernel.org>; Wed,  9 Dec 2026 21:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 604DF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c+qLVruz
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4d86f5328so13300687b3.0
-        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 13:26:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=JOGfCDVA
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99f22e15866so896309241.1
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 13:49:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796852993; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tbf+CECiCSl17dgNl7G191VaKgY0oJEFZ39TSJDrEvWfOH0oNE7GWbWGMFBoOzoer2
+         qhIICBXxUjXM/FiYUNFsRm6rxt+McSePXvF8D6L/CRDvPvKfe+1n0UbFNe9E5ryqFFqQ
+         RVaNUH+g3uAtDPNJ9N8BvOEq5cShaKDLyibiU5GgzNer38aVCm3HDPUg4TJaOMe2LX7Y
+         HQZZo8R6aDHlqXBXrhZqX5Yjo1AzFurVDTdRT6UoT8xv9oI4vOGv5GlAzFAKnU5+TrVy
+         tOTWyEyn5BEYLGageD7MYwqdlL2aJPr1/xEVEjVFj8CJliU6F7kjvdlT1AwqOVZH1aj6
+         cWpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
+        fh=Co7PAjgX2fmcHWHI+qtuekkmBdhbD8HfGB03LX+cQ5o=;
+        b=YjW3pcv4PuaLHvzt9SyTZRpXWTYzbDGohdnYKjdb1CWfld9bQhFZhbiWgVrBGaKqY1
+         1f7x0RtTGuydYWnCC4SEe57x7Wjm+w9NfSyK1+owPSTrtJCPqiMLNHxsRuz3Z8vR9DJA
+         lJjWtqpfeg1D+5T4VS6MtFonFzsMg1k3QLRL7OS+3ajeqUT1FOwIVkEXbSfibNowU7tz
+         EpSmE2piU8Fg2z3zpSvdBzdTEz6gfGG1KJC3EHs5ezXkywM5fp4zF71JJmfMuOXU9WCc
+         qUInYChk6MqR9UFWIvdrp8QXnfGzShllPYullr/kS51SOxfk36CK6LrIkWBrOwUIUqj5
+         lxpg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796851610; x=1797456410; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0D3uvmwfSuLbCyr+bWZTO7wYJbUYkXf32mHdBzjJuGs=;
-        b=c+qLVruzN7zrqh3fNk5EsVVhkDe2P7D9jtuO2Qk2E4ZuI6weyhMX3Ccr3fbnS4Iie+
-         cOX99hbcum0w2ciiA/nnzNZMPnoRfblVGi45WJtJJivtuf9ohtw2frXlccBRww3exNWX
-         zlGpMMKpp6WnCGgSFJjNKc9Bp0KPL0TmwweEM=
+        d=everpuredata.com; s=google; t=1796852993; x=1797457793; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
+        b=JOGfCDVACZBq5vdiy836Zi9vJMq44+t95I1IRSnzBN/j7Yh6tSZQ+Q41hzioy9glcs
+         f/iYHLLl9B1I5GiA87xKRCv8h0gssQ3VcxABlYh0pgLpaRSi+CDkUWLPgo8USdb3Ky6V
+         rK0NKe1MoZDpswq/dFge/G75nf7wt55nHfIPYt7IfdeAqqYvtEwBDjOJSByIUXvCcBEE
+         jzzdI2PE7sihZBJwd/aVbMTInP4dw5pqzDb2Abp2HIF3bE2HHnoKjbfQK9cxTVQ6fmcm
+         cv2cgOKgP7sXlHC/2J6e2LBO4gRf5tUfg/ub/tnnt51hRGcmLuhcXDK4h9CWzLns5I8Z
+         JoTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851610; x=1797456410;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0D3uvmwfSuLbCyr+bWZTO7wYJbUYkXf32mHdBzjJuGs=;
-        b=IsB3MzP2nj/GLZ+qSCOOMkW7SfkHb+o8J7XC7HrwOIITdVmQPw7zNGXD74LNdcAIbB
-         maIDWps/4Z/xHU3NP1oEGC4Lelu53eYi8+6vYTyy+NLlWQ/Yn9c1VZ5nT5yyCLT7AQXx
-         169WuoSz7Qz549QiBwHNgtiMBOpoUaBaAVU4S8J72CskYA5M5AvoMxzdzVynPRfOKZS1
-         aFISkIN2BqmFg/6g3YQy3Hsz4dATGhdAd3zzWAXN1Z+nqTaj30plwu8eGI9+UH0gEvk5
-         xnsN98e4cthHbSmUbuUdlUS6H0ZHvh65vH/OU+mTVyKnBhdqE8dlZYTsDZM/poEwNLI1
-         aarw==
-X-Forwarded-Encrypted: i=1; AL+hErHC2tSQxlr9iqiRTghQFju4SYKJtKzKkQhIf1gkWHxxZ+KOtWiYpWpqtJPZl/9f+FOn4FtsFNkRvg0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oK3NH6FRsftRp9J9NIPX1DQqEjqSfmKUufbETUCRddmFszzXX
-	dqrx8eT+87DB1vkZ0x0OdoAkg5Xs/1Rv3gHuanl6SnkKaleWST06qZIfOzpSe4w3Xp4=
-X-Gm-Gg: AZFdTZcS0r7ASiFUctz07G0WeL3t1T6CMGgFTQdPP3a6djCUHP1AOny/NEVorIXn5OA
-	bxvTUJGN1NViiusrQR6W5oQ1pgFhExFZPYYtdDp3I3PDa8NAIGtrk7g90f1/0CnBoa3PDNUu+Ig
-	teJTsX0fuvHXqkOQj832uGv4pq/wWWqt7oScBXgATSit5xrNuNfE6Non6942btg/3lxtSbzLmGg
-	T5CBIEqvIqUxlZDP52OzDms08GHpkPnePiEWoS5/G7pIQg5airYfbhpK9Xbtnx43r3FtTh5kV7x
-	NAlXqkiYqhPWCgq7RG1puAkGvTtZfk2u7f2d/6yufMlKwcPuAbYpH5jLBVAN2OCfNrPuEEIREwn
-	ED/W3KO4SHGPCVHM93ZzjSihKxNnN/TLLq/uzu9MTMXfaIgVk1d5RoR4UiMDD402QhgxzxxvQfB
-	35Qu7m9RVJvy4RUAR0A3mV7BwChBxW411oXNLNgCQL22FJO5oJEh9nojxqm3P584EjoSnCL2NIF
-	tAIIY7bjG18KZ3ouPzJbJdaaydhDh0yOQMjbFnqZIhr3qqgdYd78D0BaWXdUFmqx+4UAz9sbDRR
-	47xDX/BeoT3wJCbp8rmnJHFt91AIQABgSv/lURc8z72xzuXx5Fs3Zv65Pu62CKwenm8CWKU51m5
-	JAalQ8DLeSv2CtCPxd8p7l5yqm5C83d2MyLe8At0W0pFuAbr1Bg+uWv8WKhgm/Ye4JEqPz3yoOh
-	LUBnYcxcu8U8qivEIdAvCOntddGmpDXe73Eh6XNxrpnHS/Mk30yb5w0+IPEu0koAInP7emIuDzg
-	raFkHehk+NwC3X28Rwk
-X-Received: by 2002:a05:690c:92:b0:8b4:d584:6182 with SMTP id 00721157ae682-8b735b7a6d4mr21740897b3.41.1796851610369;
-        Wed, 09 Dec 2026 13:26:50 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366bfbd7sm15472897b3.29.2026.12.09.13.26.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:26:49 -0800 (PST)
-Date: Wed, 09 Dec 2026 16:26:48 -0500
-Message-ID: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-doc@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-fsdevel@vger.kernel.org,
-    Petr Mladek <pmladek@suse.com>,
-    John Ogness <john.ogness@linutronix.de>,
-    printk@lists.linux.dev,
-    kernel-team@meta.com
+        d=1e100.net; s=20260707; t=1796852993; x=1797457793;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KXSB4PeTBM6vBV0D3QdntZWBojv/mBAaVnpaAgbbF6c=;
+        b=ZTEXqoHhlDwrPYhYvOnmPpi1cTP2nFYHdVYpgBZeNc4jT8H+XM1M3D9W6VpO+DwrkU
+         7mnoZjIbe3XFPoQrszKYvMjospzw2I+cQDk8etmy+MEtlh4nGrTdpS2p0JXOfWas6C1v
+         MZzhtcgOMMR9Ww8FI+Vqz93ZU+byUcTtn4OOgS22/sAkNXvwGeNN+njenIVU/ifENAjD
+         8NCPI1eLUCCuB+VEQKJQbioSX2vGmQZh/7y4FEqSsOjk55JV5PZL1NjdxmKD5WYcKtMx
+         tcprPsdLPgNaDYGKmcUjlZHcx5aDlVapLa0RuPLpH7DrzDaM59lzpORH6igHX4m10mOS
+         JjYg==
+X-Forwarded-Encrypted: i=1; AL+hErGZNarcYj5gbcGJ2YTzzw5CrBZfGEDYY4R/NXPeaB+aTvopfClf4ZIkoHNDUq3dK9je3dVYa8np+mk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmelhHm+4x2XvnZQHtRFE1LmE2rjmeHa01pYXtEtQiHiRANyWk
+	fPyNvz2YkIhm/wdRcegjkJCQ4xNWs9dUGgSOg9UqvDSY3AUzjvXrTjp695l89RceWamapu9nyVB
+	5qfoIL6lQjNxGYgOjte+a6jCdopI/kU5tym+uN9JVjw==
+X-Gm-Gg: AZFdTZeOiA/M0BAThC9D4TJ3i+02A/gxVWkH5bdQFeKybVnp7+ns1PrbxgMitePfmMQ
+	2hIHef7vP8XfBrG9kgBw2dxQHwfv4tjYRgqQi5T17DSXMsGSPZQ6/C8g71bV62Cw5w6OPVw1ubP
+	MeB3u96IKzJlcm2XdSyG8GRUbkyxQ3MnhcwORGUEWkoTNQVyhqX6AeSr2WojkodM7ca48vEv6ZZ
+	esEeIMSzvHl2FnTvLONogdN2u5AnQYeZIxdV40ARwipHXFtRoMAJ7H6NS8yP2PMtewlwMPIwPr7
+	enPO72QajOeEz+jr328/HnIx+Rq/UvXulTDj0L9VOr/7K885GafXTkKCw570zCFuuOHaaOMgLf7
+	Q0k7YSVqgmA4wx/2Y9WA+7WSGOCN98Uxnci5sb+onZnvsY3y+dFeQ6PwUM9GlT9SrN/Kn0TvqRU
+	le6Fyv57QU/DlfkeujJhuuQYIVD65ADHXF7HPwsQ0VW00i+4c+O9PIB6/nY69riwHt4tv6MnFTO
+	k0q+6e92/NZBO7A7k3tcdfuCzMhB4k3mInURLCp0SayLVg=
+X-Received: by 2002:a05:6102:2d0e:b0:7d2:c903:515d with SMTP id
+ ada2fe7eead31-7db48eaebd3mr2171589137.7.1796852993278; Wed, 09 Dec 2026
+ 13:49:53 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,44 +106,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+References: <20261209030310.1207320-1-rjethwani@purestorage.com>
+ <20261209030310.1207320-2-rjethwani@purestorage.com> <1796814038.1.18709.0@kernel.org>
+In-Reply-To: <1796814038.1.18709.0@kernel.org>
+From: Rishikesh Jethwani <rjethwani@everpuredata.com>
+Date: Wed, 9 Dec 2026 13:49:42 -0800
+X-Gm-Features: Aa3M54pNeLK5f7wsbMebrr5jaZShyFad9VHDehSqyrclwSMr9DObxOKEaRS1hmw
+Message-ID: <CAKaoeS1Z0tC8Z7YFC-UrmMdR_taGLLXG-rNAe5ykavFxUmCh4g@mail.gmail.com>
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from
+ encrypting its own output
+To: Chris Mason <mason@kernel.org>
+Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+	Sabrina Dubroca <sd@queasysnail.net>, John Fastabend <john.fastabend@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Willem de Bruijn <willemb@google.com>, 
+	Tariq Toukan <tariqt@nvidia.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>, 
+	Alice Mikityanska <alice.kernel@fastmail.im>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Since commit c83a20662dd0 ("proc: Add nbcon support for
-/proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-console, but the table in proc.rst was never updated. Let's do so.
+On Wed, Dec 9, 2026 at 6:31=E2=80=AFAM Chris Mason <mason@kernel.org> wrote=
+:
+>
+> On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
+> > Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
+> > skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
+> > fragment decrypted skbs") first: otherwise fragments of offload
+> > plaintext can also arrive unmarked.
+>
+> Hi everyone,
+>
+> This intersected with some TLS fixes claude was making and it flagged
+> the patch.   The bots claim they made a reproducer, but I'm not sure if
+> the race they mention below is expected.
+>
+> [ ... ]
+>
+> > +     /* Pre-offload data or tls_sw_fallback() output */
+> > +     if (!skb_is_decrypted(skb))
+> > +             return skb;
+>
+> It looks like TLS data can also be in an unmarked skb, and this lets it o=
+ut in
+> the clear.
+>
+> If one thread enables TLS while another one is still in send(), the data =
+from
+> that send() goes into a new, unmarked skb.  The next TLS record is then a=
+dded
+> to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
+>
+> The bots tested this with a module that makes veth claim TLS offload.  Wi=
+th
+> patches 1-3, the TLS data was readable on the wire.  Without them, these
+> connections hang instead.
+>
+> The same race can also trigger the new warning in patch 3.
+>
+> With the change below on top, the peer gets all the data, and the TLS par=
+t is
+> encrypted.
+>
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef..63b91b8403e4f 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msg=
+hdr *msg, size_t size)
+>
+>                 trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
+>
+> +               /* TLS offload data needs an skb of its own. PSP marks it=
+s skbs
+> +                * without the flag.
+> +                */
+>                 if (copy <=3D 0 || !tcp_skb_can_collapse_to(skb) ||
+> -                   unlikely(skb_frags_readable(skb) !=3D !binding)) {
+> +                   unlikely(skb_frags_readable(skb) !=3D !binding) ||
+> +                   unlikely(skb_is_decrypted(skb) !=3D
+> +                            !!(flags & MSG_SENDPAGE_DECRYPTED) &&
+> +                            !psp_sk_assoc(sk))) {
+>                         bool first_skb;
+>
+>  new_segment:
+>
+> -chris
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/filesystems/proc.rst | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Hi Chris,
 
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..7286f02369e4 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
- /dev/console, you may simply look into the file /proc/consoles::
- 
-   > cat /proc/consoles
--  tty0                 -WU (ECp)       4:7
--  ttyS0                -W- (Ep)        4:64
-+  ttyS0                -W- (EC N  a)    4:64
-+  tty0                 -WU (E   p  )    4:1
- 
- The columns are:
- 
-@@ -1685,6 +1685,7 @@ The columns are:
- | flags              | * E = it is enabled                                   |
- |                    | * C = it is preferred console                         |
- |                    | * B = it is primary boot console                      |
-+|                    | * N = it is an nbcon console                          |
- |                    | * p = it is used for printk buffer                    |
- |                    | * b = it is not a TTY but a Braille device            |
- |                    | * a = it is safe to use when cpu is offline           |
+Thanks, the race is real. The application's own racing send() going
+out in the clear is defensible, but TLS record data must not.
 
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
--- 
-2.56.1
+tcp_write_collapse_fence() only fences the tail at setsockopt() time,
+and tcp_skb_can_collapse_to() checks only eor, so the next record lands
+in the racing sender's unmarked skb. A TLS-side fence can't fix it: the
+TLS push itself can sleep in wait_for_space partway through, so the
+check has to be in the tcp_sendmsg_locked() loop, as in your change.
 
+For v5 I'll put your patch first, with Fixes: e8f69799810c ("net/tls:
+Add generic NIC offload infrastructure") and Cc stable, and reword
+patch 3's commit message, which assumed the fence was enough. May I
+post it under your authorship with your Signed-off-by, or would you
+prefer Suggested-by?
