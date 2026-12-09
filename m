@@ -1,82 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832571;
-	b=3sBbPNy9mwuIUSBNzPGpJ9rBlec8fHcUaokkWFdYkO4NA2kSbqHb+kzwT42131f7xDYg
-	 vbG59cOSRd0KjDTGiAL/xHl66tnI4+QcftyJohYpFUHP6V13vmHfLoxYmhnezwPvb3k+H
-	 WN+DdOeaNJxNuKJ7Q6M7LbQnEdspvxQ7ZEeVUrgH6c04maBo0FabwIwF986/ySYLgP+b2
-	 5SRw5DOgQhIeeRvfwLFSsJfKFbRa1X5prRxgzTmHH45PpOU6edbhK5vAYJpnROWItwILR
-	 Fufx8qXoSFJmX1rjXZW8afhORDOa/4IUfw7N34A4bzw3Dy26OH13acsdEakHJ21EW3w==
+	t=1796832685;
+	b=C9eEHforrON+K7uw7LjoYqDy3mORqqGowlGS7f7U8S1qksMi+M/eSv+s/Qae5PvO7Rfh
+	 am97yN6jMTmE3tI0oZZ+NZohyN1KQ432UFaSMMr+g59pK8aR1EYbgofhzJ216ypW1sdTT
+	 pBiStS/HAzsNm+C1a1coYkjL8diousvvIXwB4+wh5ARYAXKwPGvjPNuW82oVBQ7Hk6z+v
+	 KV3R+gj7xtX5vUTx/vy+Wr/TPdj11O0SnxWRQVySN7Uz0nSXtwnYfp/EkRebboahxysMS
+	 vBInkc9ckMki1ONs3LIuhjfHIB/MCt+h9KS7lw5q1ZHLKg4kKiOF5N04/94eqmkSSXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=O83WSpoMbuc9ANPt/lKaWTTfUkkHGMkxEVdQPMxan70=;
-	b=OOuMfGlUQY4+lnEbncoS76h0lhgOLj/2hHh+1rZhg0MqJxD93Xxm6XPQqkl4aO3v8rhD
-	 KhX6e76/8LFWhhOLZp7/kkAHeBl+q1syh9JRzuYCN0l3Paoz2S8TaEt08f8P3XCllEMnC
-	 wrJstJaPTUXpvFx6H51dgSdIWhE+0tc27FuSHtlbj/xOnfE6QVKPjdslPg34+Cf2AmZBg
-	 ZIkWPVmh8RAmiN4cLJvmEioNTbobFSKCvbczd9qL9Xt4m60UOn1tQfoQRuJ+0KGL2wJdf
-	 N6bSsgId3FeNGrw6gs35HifttP/I2mWPBoRksw5OsBmGceJRY+sPjPxdJzJkgUSkDfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832685;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=QpTPWIFDJWHZLEJ6IzbuJnmTyg9Ukz4kGe7HPA+9CPQ=;
+	b=0wyNbi9FimSufnn3xp5fPQ24qFoG+ad0LRkXaoM8V1L5WmTpKkSHdAEYRVBgd/s/Zmig
+	 EeHxlFf+u1+Xy9oAm/QPGhBn0o8U6TJtBdzBHlfKYheG96Wio4pYWV0Cm+gwZcRFQR0mU
+	 mYR50JAkB/dMPoIRDLPPlU2MP31JNbjDbQ51KwHdG7cUTdR0hxooznaenNKw97kz+/GLJ
+	 lSHoJV9k8EOtgD20KjyI7n0B7J1aHvHVHYD6AuUcQxVWwsRbXR9CAD7ECKD3SO9U83pHt
+	 18tc+DXzBWyNrzrxMcyj908pR8mg8wWlNFXKMw3QMSJS5iXJpvY/WF5JD40IO/Clu+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGimnaaF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA7E606A68F;
-	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA7E606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28979606A334;
+	Wed,  9 Dec 2026 16:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=MNzeLWwi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832569; bh=XdoL08BYedpKukVaojZiQBEAS27ym3CBIS5kRl6M63Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MNzeLWwiWQkCpCetzB3Jaa88FXyzb4pPrEuvgXpgMyh/jK7S8cHznUw0ZuTEozIZP
-	 bNq967ZeYUrGaKd1vANvEc8I8oVzQxzgffDZQRzaqA46w5bQ9d7UpM65dJG5WHwVCw
-	 dpi/FEnO247kG9I6K+nL7WeQ/pK6bjs3i1cx/XOBGOhls4UUFVxmGGZoBE0brmNhGE
-	 rCwpKQxkt8gfYxVMx2EUMSVsqS3gmHDpYuW5FwDJW0ahFMJU5bqhAg5b1dX66WMmth
-	 6JUr3tOvE2YklILDavwGdleNOqtS1jR1zhVHtfZXcaOVBO+rGqvgfhQTYnpxjOpikF
-	 cPPKqRe5VaYIQ==
-Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id EFA1944C00DD;
-	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 4/6] selftests: forwarding: tc_flower: test the GTP-U TEID key
-Date: Wed,  9 Dec 2026 17:09:17 +0100
-Message-ID: <20261209160921.274900-5-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGimnaaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BD21F00A10;
+	Wed,  9 Dec 2026 16:11:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796832684;
+	bh=QpTPWIFDJWHZLEJ6IzbuJnmTyg9Ukz4kGe7HPA+9CPQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=dGimnaaFBlXQNZ26rYLgOqpb8oml3pPZMilv+ECCALvuCp9NtN+oNaRdtbQ81muyi
+	 IOva9i760lGgriP0H6YagIbG2gSQAliMT5FFNFY8VCa/UQz4iM9Dsa4MQR0uOlznsx
+	 4P5XVDhixvT561Aed5GSmYmxXXspsxJIjNjuXw2EWQiyLXw9xN/7x2KvaUaFq8pCdW
+	 lo4S2K9vMXIWcQUCx7kVDzc105WGL4rZxHnT8s5YQpDQMov9ojYL0e1ps29cet7f1r
+	 uOHSutsgRklZYwkGmkIwKZ2UuYbcQniY3YIeD287CtbjG6XdXJjxXe3hyLxF4Bf9If
+	 u48MdCyMZ351A==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 97ABEF40066;
+	Wed,  9 Dec 2026 11:11:23 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 11:11:23 -0500
+X-ME-Sender: <xms:q30ZawvNJix6mimeodHRcy-F9XPInlf4rKXb2EagKIKcWoWCp1lcGg>
+    <xme:q30Za4QDcBRs7XYiFVpfIgbzP5aJ0n7wT9gwMORKgQfP1jZSGX_mu42IAsj594G00
+    UzfsntHfjeFMXTcAw_FvOgzTP2DTb-KNajNb-EmNhO0ebvt1z8RRqHA>
+X-ME-Proxy-Cause: dmFkZTEDXVzBLVIniK4WlftlQjb/sn2iWYEIJmmeHwxTMeGiRa3pJCniOnTx0GoG3UN05o
+    veJxT7bcetReTNRbWhGFOK+ZbTaeCKUnqTblRDZSc8mF1a78sx1xgFVFZOtubrw2v7o17V
+    RZdDWoaOnxFUBBbjCUssFAem3D5GtTXYVJuEAO005aN1HBsDOJaMT2nalaBz0IJPWVROOD
+    K4ZHJHhHbn5TrZHb3fiaMQ2y4XSOKnmomgAbrmOHYCOEN2XkWx22zL5KMKHEqYCLU4bklq
+    gW0LgRsFOl2Gqdh+INSyjM5/AWASfrtbrNXvYBsX5FqGNkoQ2wS2dgvmN2BjTVe8Wvo/RU
+    TvvvuE4Sm4X7bqQO3IGpF+WOBy2XX7yAj2RBpB6q/cdUaCWv7JSseyXuRPMs4cpHtroCvh
+    qfBUit8uKcbcLO/27h/D5w25O1dASNzPacHkrY8FiO3jWCZIBly5hmFUFyYZvZjL0F8obX
+    pi0cGZkBJapcZS9iH5D7f9lk5v9vPeiBOBR1fjcX7M5jyobhDKEIcBPWeOpVaRSJVjM3uB
+    xf9J2ueoSbvVOtrnWOFAflTXuLaQczqTwJTXryXXByzQ4Yn3bGs2ssqb/5SqNxQABbcpP9
+    aCk6Cgb+TjiWPCKjcamhNIaGjSiMCLMakRBio5lLH1aoOM4pRGXfHan0V1WQ
+X-ME-Proxy: <xmx:q30Za6s4qAL6fWa_wX6WkCDwgO5yNX2OtjZGdpJoSmY3JMi5XGeBEQ>
+    <xmx:q30ZayZZu6mOE_J3xyO3y0qMAm3OCl0so1m7khXBJVipl1XdlslFOQ>
+    <xmx:q30Za5_k5tG0kRPKYC2B_KG-OabgwTK8c3fEDe8kLq7Tj65RGb4UDQ>
+    <xmx:q30Zaya1-pS00cWA4DqBrdBCjbQFnvlz3vqJNcph5qbWFdQpWE-y9g>
+    <xmx:q30Za3StdQMOS0PbnzaLKKzpGVIJLlzl1NK0BAb3mmOn--unr7ct9UR1>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6510B780070; Wed,  9 Dec 2026 11:11:23 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,98 +77,237 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A9LewrdhW5Ro
+Date: Wed, 09 Dec 2026 11:11:03 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: koraynilay <koray.fra@gmail.com>, "Namjae Jeon" <linkinjeon@kernel.org>,
+ "Hyunchul Lee" <hyc.lee@gmail.com>, "Paulo Alcantara" <pc@manguebit.org>,
+ "Jonathan Corbet" <corbet@lwn.net>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>
+Cc: "Eric Biggers" <ebiggers@kernel.org>, "Theodore Tso" <tytso@mit.edu>,
+ "Jaegeuk Kim" <jaegeuk@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Jeff Layton" <jlayton@kernel.org>,
+ "Jan Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>,
+ "Darrick J. Wong" <djwong@kernel.org>,
+ "Andrey Albershteyn" <aalbersh@kernel.org>,
+ =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ "Lauri Gates" <lauri.gates@gmail.com>,
+ "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org,
+ linux-cifs@vger.kernel.org
+Message-Id: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
+In-Reply-To: <20261209143951.211723-1-koray.fra@gmail.com>
+References: <20261209143951.211723-1-koray.fra@gmail.com>
+Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-A filter on a block of TEIDs must match a TEID inside the block and no
-TEID outside it. A second filter proves that the frame outside the block
-reaches the device. A TEID without UDP destination port 2152 must be
-refused.
 
-A probe filter must dump the key first. An old tc refuses the key and an
-old kernel drops it. The test then only logs this. The test only needs the
-software match and does not run in the skip_sw pass.
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- .../selftests/net/forwarding/tc_flower.sh     | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
+On Wed, Dec 9, 2026, at 9:39 AM, koraynilay wrote:
 
-diff --git a/tools/testing/selftests/net/forwarding/tc_flower.sh b/tools/testing/selftests/net/forwarding/tc_flower.sh
-index b58909a93112..9fbfb8b29deb 100755
---- a/tools/testing/selftests/net/forwarding/tc_flower.sh
-+++ b/tools/testing/selftests/net/forwarding/tc_flower.sh
-@@ -3,6 +3,7 @@
- 
- ALL_TESTS="match_dst_mac_test match_src_mac_test match_dst_ip_test \
- 	match_src_ip_test match_ip_flags_test match_pcp_test match_vlan_test \
-+	match_gtpu_teid_test \
- 	match_ip_tos_test match_indev_test match_ip_ttl_test
- 	match_mpls_label_test \
- 	match_mpls_tc_test match_mpls_bos_test match_mpls_ttl_test \
-@@ -280,6 +281,63 @@ match_vlan_test()
- 	log_test "VLAN match ($tcflags)"
- }
- 
-+match_gtpu_teid_test()
-+{
-+	local ret
-+
-+	RET=0
-+
-+	# The test only needs the software match
-+	if [[ $tcflags == "skip_sw" ]]; then
-+		return 0
-+	fi
-+
-+	# An old tc refuses the key and an old kernel drops it
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
-+		action drop 2> /dev/null
-+	tc filter show dev $h2 ingress pref 1 | grep -q "gtpu_teid 256/0xf00"
-+	ret=$?
-+	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		2> /dev/null
-+	if [[ $ret -ne 0 ]]; then
-+		echo "SKIP: tc or the kernel lacks the GTP-U TEID key"
-+		return 0
-+	fi
-+
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp gtpu_teid 300 action drop 2> /dev/null
-+	check_fail $? "Accepted a TEID without UDP destination port 2152"
-+
-+	tc filter add dev $h2 ingress protocol ip pref 1 handle 101 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 \
-+		action drop
-+	tc filter add dev $h2 ingress protocol ip pref 2 handle 102 flower \
-+		$tcflags ip_proto udp dst_port 2152 gtpu_teid 600 action drop
-+
-+	# G-PDU header with TEID 300
-+	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
-+		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:01:2c" -q
-+
-+	tc_check_packets "dev $h2 ingress" 101 1
-+	check_err $? "Did not match a TEID inside the mask"
-+
-+	# G-PDU header with TEID 600
-+	$MZ $h1 -c 1 -a $h1mac -b $h2mac -A 192.0.2.1 -B 192.0.2.2 \
-+		-t udp "sp=2152,dp=2152,p=30:ff:00:00:00:00:02:58" -q
-+
-+	tc_check_packets "dev $h2 ingress" 102 1
-+	check_err $? "Did not receive the TEID outside the mask"
-+
-+	tc_check_packets "dev $h2 ingress" 101 1
-+	check_err $? "Matched a TEID outside the mask"
-+
-+	tc filter del dev $h2 ingress protocol ip pref 2 handle 102 flower
-+	tc filter del dev $h2 ingress protocol ip pref 1 handle 101 flower
-+
-+	log_test "GTP-U TEID match ($tcflags)"
-+}
-+
- match_ip_tos_test()
- {
- 	RET=0
+> (NOTE: the v8 and v7 changes are just copy-pasted from the individual
+> patches, so please read them there)
+>
+> v8 changes:
+> - use ~mask instead of ~FSX_FILEATTR_MASK in file_attr_to_fileattr() to
+>   so it's masked against 64 bits intead of 32.
+> - flag table: 
+>   - improve legend, add RO/M which will be used for the future MAYSHARE
+>     xflag;
+>   - make legend normal text instead of a note;
+>   - add note that any xflag may be writable when using masks, according
+>     to filesystem capabilities;
+>   - improve language and clarity of flag descriptions;
+>   - re-order *INHERIT flags to be right above their normal counterparts,
+>     mirroring PROJID;
+> - improve language of [#rw0] note;
+> - add nested bullet point list for what to do when adding xflag counterparts
+>   of flags and mention also updating the fill_* helpers;
+> - change "host namespace" to "initial user namespace" in -EINVAL cases;
+> - punctuation fixes.
+>
+> v7 changes (fix sashiko reported issues [10]):
+> - fix ecryptfs in the same way as overlayfs to avoid returning -EINVAL
+>   on RMW no-ops. See v7 changes of the filesystem contract in the docs
+>   commit for details.
+> - allow VER0 < VER1 usizes, to match older behaviour that allowed VER0 <
+>   PAGE_SIZE usizes (and VER1 < PAGE_SIZE);
+> - fail on 0 rw_mask from userspace in file_attr_to_fileattr() instead of
+>   later to avoid taking useless locks.
+> - fix regression from v5 that would make masks filesystems clear PROJID
+>   on converted RMW operations.
+> - add FS_XFLAG_COMPR to cifs_fileattr_get();
+> - correct commit message for fa->flags ntfs fix.
+> - correct FILESTREAM description (it's settable also on files);
+> - correct FS_EXTENT_FL ro/rw status for SETFLAGS;
+> - improve PROJID note to also include fsx_projid, since that's the name
+>   of the field for fsxattr;
+> - add get_only_masks note on file_getattr() description;
+> - improve wording and add flag table reference in description of how
+>   filesystems can handle flags (the sentence under the fill_* helper
+>   signatures);
+> - improve locking description;
+> - add detail of how file_[gs]etattr behave on missing ->fileattr_[gs]et();
+> - add note to specify rw_mask == 0 behaviour in file_setattr() summary;
+> - update filesystem contract to explain that ->fileattr_set() can
+>   receive rw_mask == 0 because of RMW no-op, i.e. setting the flags
+>   exactly as they are already set on the inode. (this is the change
+>   related to the ecryptfs fix, because ecryptfs' vfs_fileattr_get returns
+>   masks when running on masks filesystems, but a chattr -d on a file
+>   without d (no-op) makes vfs set rw_mask == 0 during conversion, which
+>   gets passed to ecryptfs' fileattr_set and then rejected by the inner
+>   vfs_fileattr_set);
+> - drop RVBs because of the changes.
+>
+> v6 changes (some also reported in each relevant patch for review
+> convenience):
+> - drop ",overlayfs" / ",ntfs" prefixes from patch subjects and change
+>   "initial" to "VFS" in the vfs implementation patch subject;
+> - move size macros move to the UAPI patch instead of the set_preserve()
+>   patch;
+> - put set_prepare() patch before set_preserve();
+> - add set_preserve() explanatory comment;
+> - move FSX_FSXATTR_SET_MASK addition from the projid patch to the vfs
+>   implementation patch;
+> - clean set_convert()'s first if;
+> - restore fscrypt flags usage and add TODO to switch it to xflags;
+> - move xflags_to_flags addition from the set_prepare() patch to the vfs
+>   implementation patch;
+> - move file_attr_to_fileattr call back to before path lookup in
+>   file_setattr;
+> - change `fa->fsx_projid > 0` to `fa->fsx_projid` in the projid patch;
+> - clear masks in ovl_fileattr_get() in the vfs implementation patch,
+>   reword get_only_masks commit message (as per [5]) and make the
+>   get_only_masks comment clearer;
+> - use fileattr_fsx_ok() in fileattr_has_fsx();
+> - add comment to fileattr_has_fsx() on who should use it;
+> - add value field column in flags table in docs and rename the attribute
+>   column name from "Flag" to "Attribute";
+> - improve some more doc language;
+> - add Amir's Reviewed-by tags after the requested changes (thanks again!);
+> - remove overlayfs bug report from cover letter (*should* be stale now);
+> - review the xfstests.
+>
+> v5 changes:
+> - split the v4 masks patch (3/7) into smaller patches, and separate
+>   get_only_masks into the overlayfs fix patch;
+> - move FSX_COMMON / FSX_RDONLY_MASK comments into the rename patch;
+> - add FSX_EXTSIZE_MASK to the rename patch to avoid having to always OR
+>   the two extsize macros in the later patches;
+> - simplify file_attr_to_fileattr() with an early return when !use_masks;
+> - fix mid-series ntfs regression by guarding the COMPR/ENCRYPT check
+>   with fa->flags_valid (kept in xflags conversion patch, removed in the
+>   masks conversion patch);
+> - move NTFS_{RO,RW}_XFLAGS macros into the xflags conversion patch;
+> - replace open-coded extsize/projid/cowextsize check with
+>   fileattr_fsx_ok(), rename fileattr_has_invalid_fsx_masks() to
+>   fileattr_fsx_masks_ok(), and build it on top of fileattr_fsx_ok() in the
+>   masks conversion patch;
+> - docs: merge the two flag tables (ordered BOTH, XFLAGS-only,
+>   FLAGS-only, drop RESERVED/EOFBLOCKS, add single-fs notes and
+>   descriptions);
+> - docs: clarify {flags,fsx}_valid for get vs set;
+> - docs: document get_only_masks's writable-counterpart requirement;
+> - docs: add the Filesystem Contract for Masks section;
+> - add patch comments for 2/12, 8/12, 9/12 and 10/12.
+>
+> v4 changes:
+> - add patch 2/7 to shorten internal xflag macro names (FSX_*) and document
+>   FSX_COMMON / FSX_RDONLY_MASK;
+> - split ntfs conversion into flags->xflags (5/7) and masks support (6/7);
+> - add use_masks and get_only_masks selectors to struct file_kattr, and clamp
+>   FS_IOC_SETFLAGS in fileattr_set_convert() (as discussed in [9]);
+> - rename fileattr_set_{rmw_to_mask,mask_to_rmw}() to
+>   fileattr_set_{to,from}_masks();
+> - reject rw_mask == 0 and clearing value attributes with non-zero values
+>   with -EINVAL;
+> - add FSX_FSXATTR_SET_MASK and clamp unmasked new_xflags in
+>   fileattr_set_from_masks();
+> - add fileattr_has_invalid_fsx_masks() and use it in ntfs_fileattr_set();
+> - update docs per v3 review (focus on internals, reference man-pages,
+>   VER0/VER1 phrasing);
+> - dropped all Assisted-by tags and add LLM-usage explanation above.
+>
+> v3 changes:
+> - refactor the big if/else in vfs_fileattr_set() to a
+>   fileattr_set_convert() helper and simplify (hopefully?) its code;
+> - drop fscrypt flags -> xflags patch and just use xflags_to_flags() in
+>   vfs;
+> - add FS_XFLAG_COMPR/ENCRYPT in a separate patch instead of in the ntfs
+>   one ([6]);
+> - move FILE_ATTR_SIZE_VER* variables from the uapi header to the
+>   internal header ([7]);
+> - rename AT_FILE_ATTR_MASKS to AT_FILEATTR_MASKS ([8]);
+> - change "legacy" references to "rmw" references in both comments and
+>   helper names ([8]);
+> - add docs.
+>
+> v2 changes:
+> - make fa_xflags_{rw,ro}_mask in struct file_attr __u64;
+> - add AT_FILE_ATTR_MASKS to opt in to mask semantics instead of needing
+>   unreliable heuristics on usize and mask values;
+> - reject intermediate sizes between VER0 and VER1;
+> - reject non-zero masks on SET without AT_FILE_ATTR_MASKS;
+> - add patch 2/4 for fscrypt_prepare_setflags;
+> - add xflags_to_flags() / flags_to_xflags() and
+>   fileattr_set_{legacy_to_mask,mask_to_legacy}() to translate between
+>   legacy RMW callers/filesystems and _mask callers/filesystems;
+> - clamp fa->fsx_xflags to rw_user_mask in file_attr_to_fileattr();
+> - update fileattr_set_prepare() to validate capabilities and projid
+>   changes against rw_user_mask / xflags;
+> - move the rw_mask == 0 early-return no-op from file_setattr() into
+>   vfs_fileattr_set();
+> - put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
+>   in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
+> - update ntfs_fileattr_set() to apply only bits selected in
+>   fsx_xflags_rw_mask;
+
+These posts are getting to be a nuisance.
+
+The size of the change logs above suggest this series is not
+ready to be merged, let alone reviewed.
+
+
+> 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
+> 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
+> 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
+> 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
+
+We have a standing policy on linux-nfs@ that states new series
+versions should be posted at least 24 hours after the previous
+version to avoid overloading our reviewers.
+
+Each time your series is posted, it triggers a bunch of LLM
+reviewing agents that consume tokens someone has to pay for.
+
+
+> Documentation/filesystems/fileattr.rst | 496 +++++++++++++++++++++++++
+> Documentation/filesystems/index.rst    |   1 +
+> Documentation/filesystems/vfs.rst      |  20 +-
+> fs/ecryptfs/inode.c                    |  13 +-
+> fs/file_attr.c                         | 392 ++++++++++++++++---
+> fs/ntfs/file.c                         |  98 ++---
+> fs/overlayfs/copy_up.c                 |   2 +-
+> fs/overlayfs/inode.c                   |   7 +-
+> fs/smb/client/cifsfs.c                 |   4 +-
+> include/linux/fileattr.h               | 136 ++++++-
+> include/uapi/linux/fcntl.h             |   6 +
+> include/uapi/linux/fs.h                |  38 +-
+> 12 files changed, 1090 insertions(+), 123 deletions(-)
+> create mode 100644 Documentation/filesystems/fileattr.rst
+
+It's not clear to me why linux-nfs@ is Cc'd on this series. I
+encourage you to trim your To: and Cc: list to include only
+those who truly need to review the proposed changes.
+
+Please be courteous.
+
+
 -- 
-2.43.0
-
+Chuck Lever
