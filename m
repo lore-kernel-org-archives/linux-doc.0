@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888301;
-	b=ehLnQ7b3oyJ9iIzK0OwYu5lKYQ24akgnMr1fW3pMwM2s25SPRvxn4pl5w12HcX5cLRFE
-	 KDbA36XEEUgkD1tzYFV6sqdske/I490qPVmt1G80H21hsXSqMDMs0oLtsnmFOHREsXilv
-	 rVGTQh61tYaYLM1UgW+Y/Z5/wM1fWU4Fh+qsAV9gYS2yZv5GPnNe09mqb8aNTg/Ir+1Yd
-	 yN/PnelvUj/O8RyUOq+l10yuD5F5NZJg8EZ3zfqUVoqtNDDwFra7Hiu46UJDj3czvPtKy
-	 8rI1ZAVgQm5Dg7n0106nHwK7D9KqOOyrEjkWSZ5ngj9rfwjQC05wPUuP7V6xIkcPp6Q==
+	t=1796891026;
+	b=dPyNzhOtmf1pPNBKqMmlv4mqG/8/6GpA94QLPJ0RJSt8y1XOZSVLwS4oBgf3P14JJ8Kr
+	 lIgdD3OooD21oO71fzA/DZiMoymgOHfSSASE1uhJF5PyksbC0uIoib84HWeilH9w4dvPD
+	 f0gukQxTV8mMjPN92KHJ0OabZ+Ntdn1Dqo0fQOMC3dmuC3fgikjTYrGLTAIh9JYtoAIG9
+	 CtvYrGiPhVdJMLTQRYtO338jaiakA9DoG83nb7DOsq1Gwr0hQ8QJakrY/m5P5/eWgYebn
+	 y3anensrwk139N91ybulIz3lVc8Iz09BJ+h5ROcUu1csmI70GOK74Vx+Kpx2LLidPZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888301;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=aiZ+vPdQsPcHHk+FlBcWiVYUoxjBoQua/CdMHMUd5RQ=;
-	b=GACCyLGF/+hS8CVduh/cqqX21IaNHZvGGJMEtiMl8K9dcqqSqyP/3hyHiYAAbxcFVIbs
-	 ySKxF2YDe7CPi45j6qz6LukteiRMsbp+Yz7cRp/XQVWuBDXsg/0iRGrHQvhsppStELdCn
-	 XkMstSpidBkMZ9YNwwae0sMQYpz+T13nnkiv9uzW3waQ688OFfnWDX9fORyF1dzjpwNlq
-	 zdIud5iqvsHZLdAUx/nmdmSXuizjpqS9q/rLi30ZUyW0IFwp5jtrZYlnBEUQJNg2x5fBx
-	 ooDN1Y3LeGdoHA/v8vY0tos0qnzeTUbEtFYc+C+ti6fEZKASUo5H8J6abXpMyMAreEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891026;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=2srgLKsECohQjzSw5AgvOm3LYUELdmxDTm/4gdfixUw=;
+	b=1SgZ80SU2SwKakO9ad19HSi2mmKGO+2tFQ5hiFtXPL7itLEbmNkccrQDNfHOfUiXu4xr
+	 zz3vIuUGXEgLQOJqyS+WxUfPhCkZW/0rESK16I6nFdGbCpLlc1NZfMjS9mbsXhDVgQodW
+	 DrJiF0gPFrAW/STI8PjHj1GXjaQqiVae1mMftmWlM4mMvGKyUp0hu51gMFUvcn4QPBMLU
+	 BFSJ8ICvAuX4Wk4BnS2Fcsn7L475mwNOi2gnKVLaspn+9UBrkPNnRx+KabTlTR9EmF3Eb
+	 8MVcpAnW/xC45MseQ2TqbppukM4eHmhFi9FPQrInc2zwVfqjOaY1TSimjKunaXUC1eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Yq29cbQI;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sMl02Wn0;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE96606A32D;
-	Thu, 10 Dec 2026 07:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE96606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0879606A31A;
+	Thu, 10 Dec 2026 08:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0879606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Yq29cbQI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796888195;
-	bh=aiZ+vPdQsPcHHk+FlBcWiVYUoxjBoQua/CdMHMUd5RQ=;
-	h=Message-ID:Date:MIME-Version:Subject:To:From;
-	b=Yq29cbQIDb4TQoF+fYi/F8gnooRe7UdajwQoPF0VIa+K+Dd0kKKhfHvi+ESAoaKMN
-	 UTDfLBk+xEDwgHdMa2qhsU0uIO/w5MONx+CTvZ8vawjMQ/YW0lg+mLWu2yIVrslF57
-	 9AXQokMUMhXbEvW45irgZHLW4VyFew/i34jXaL6Q=
-X-QQ-mid: zesmtpgz6t1796888192tce70ee1f
-X-QQ-Originating-IP: UNYUEd3bGwpniSkB9JPVgrbUJGh17kj/9T8oX6jQ0cw=
-Received: from [192.168.50.153] ( [221.232.8.29])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 10 Dec 2026 15:36:31 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 18400642800539975875
-Message-ID: <3DCD681626A69AC2+ac488412-21c4-44b4-ad1b-4d6604d269a9@uniontech.com>
-Date: Thu, 10 Dec 2026 15:36:30 +0800
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sMl02Wn0
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DB5D5270;
+	Thu, 10 Dec 2026 09:20:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796890858;
+	bh=UIYWMFZMfn57e56slOee7SUwYx3byzEGsg9bIkIFPrw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sMl02Wn0HF7Sn+IbvJ9ohGW6MnAO82RrnDRhuAM6QhLfXNdfCUsKrH5wbNSREH0vw
+	 CdC/PYoJGhPXReUjVp9HQiQBgP8Sgr+7agIRh6rWQORWaSzoJlDZT+9PgHABhvtFvZ
+	 QN9FyKKLf3iMN7T5W7je/hD6JYGt8DARrCf4iiw4=
+Date: Thu, 10 Dec 2026 17:23:38 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Hans Zhang <18255117159@163.com>
+Cc: dwaipayanray1@gmail.com, lukas.bulwahn@gmail.com, corbet@lwn.net,
+	joe@perches.com, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org,
+	Nianlei Jiang <nl@viewing.cc>
+Subject: Re: [PATCH] checkpatch: fix documented location of the BIT() macro
+Message-ID: <20261210082338.GA1656552@killaraus.ideasonboard.com>
+References: <20261210063256.1832615-1-18255117159@163.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -60,86 +62,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] hwmon: (gpd-fan) Register both fans on the GPD Win
- 5
-To: Alexei Solcanu <alexei.solcanu@pm.me>,
- Antheas Kapenekakis <lkml@antheas.dev>
-Cc: Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20260926-gpd-fan-duo-auto-v2-0-0a2ea41ee3b5@pm.me>
- <20260926-gpd-fan-duo-auto-v2-2-0a2ea41ee3b5@pm.me>
- <CAGwozwG51ZAWEbhmwAfbU1RNu2QCJ-cnQhXcuKQb8e7bWKVeDQ@mail.gmail.com>
- <1BPT38hSheXA0fiDcjiUhe40l_nA8P9jiPQG4TfQCki6CMVZJr0V2DjfbEvQl1gD1UdajSdRKAlJwAVUWgODbxDTML6hk5lLxkaQeKN0e48=@pm.me>
-Content-Language: en-US
-From: Cryolitia PukNgae <cryolitia@uniontech.com>
-In-Reply-To: <1BPT38hSheXA0fiDcjiUhe40l_nA8P9jiPQG4TfQCki6CMVZJr0V2DjfbEvQl1gD1UdajSdRKAlJwAVUWgODbxDTML6hk5lLxkaQeKN0e48=@pm.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-1
-X-QQ-XMAILINFO: MDqtQ4jGWXAGI0bUoE0xDcE/9e6SvXPasTEbvluQyaEAzFuR3pJmm6bF
-	DS9HuM6ZUyQmLQBUm87zd7JzgapopemXSaNMSEnylEGZ4Wn+wAO+ZFv+nEKuT0o9h6RfzK4
-	so2vBmlhnIIrohezu3+Jweu8CJC1zZ5TkyVsQ3sUCklQqUOQglryhUM5A5T5NI4jm1e8JJk
-	vJwfkZOrRcdVzn/hAfMx8dHRsLjHVZSNkxkas08V5m25PyXspgdCPLBWjM8jZqKjHyJ6pGl
-	tO2UH+NUPKmjkpT5n1pO0dkcfRYpu1JD0ZMol2l9u3tQlEPFAiB2A3MYFxP/CzuLMNo3Ghg
-	xlJH9oKFUD501yElBwVKFt1TjZ3qvsdP1DZB0OJmnw6bqXVaEhfwdXaAb/nQGJLR/9UvmpA
-	vitAFSirETJxcTIdSzSKaNaIj32uSjIIHc0/kWonlhT9OP/tIKj9K6PVPWj0igbXns/2vmQ
-	WqQOgGITiMCZcNYIJ9Bzswk11eky6KanHU5GBU4xKELVVOslNLRpSjfx5ac/ZDmNA0YgmI1
-	22tWbriltji41w2fycnnac9FKUrYkvf4/dmzWXLMoV4OaSCR5ZTZOoNQUHC8QmQHGpxYvkc
-	N0WXEYJR+oGbMbckA2FLdo2dwdDpI1y/c2lzZMtE/EwE1LLhpK7vP0LCoG6XX8Bl2pJGsDf
-	O4GrWzQPAW8Qg5MPvVfmmGujz4hZtXDos/JoWZGJfVymlaazW3o99mwyPPJqQ6krS/9vqgc
-	BJBa6JCfEtZQI9FdZfJWQDS8Ey6yTSTVOermpk7vyo6FEy0C1RK8Lg+yXPezk3Wn876OuA5
-	ket79MvUsvXDslvRKPH6Bra7d1plQ4Q+nkX7Ea8a7G3UODmP+8N4mtIQ8CgH6b+lJbqfnM2
-	cBYuvf/AKYFSrUw/5O4+P9e8dGjgJQKFwns9zIqguTk7Zt+mwGOQa8gjYrUlwA/FXx1KYxy
-	+HuL5VRGl0nFjiYgA12RpU9dkcKQmTFYQCt8CjRCsib7E239FMaCvo6CPdpkMqRCTyTALW6
-	go3Cn2VQ==
-X-QQ-XMRINFO: OD9hHCdaPRBwDuIEX4BIm2L8WHmvdW1ZlQ==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210063256.1832615-1-18255117159@163.com>
 
+On Thu, Dec 10, 2026 at 02:32:56PM +0800, Hans Zhang wrote:
+> Since commit 3945ff37d2f48 ("linux/bits.h: Extract common header for
+> vDSO"), the BIT() macro is defined in include/vdso/bits.h rather than
+> include/linux/bits.h, and its definition uses UL(1) instead of 1UL.
+> 
+> Update the BIT_MACRO entry in checkpatch.rst to reference the correct
+> header and the current definition.
+> 
+> Co-developed-by: Nianlei Jiang <nl@viewing.cc>
+> Signed-off-by: Nianlei Jiang <nl@viewing.cc>
+> Signed-off-by: Hans Zhang <18255117159@163.com>
+> ---
+>  Documentation/dev-tools/checkpatch.rst | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/dev-tools/checkpatch.rst b/Documentation/dev-tools/checkpatch.rst
+> index 6139a08c34cd8..f8813ba7dbbf3 100644
+> --- a/Documentation/dev-tools/checkpatch.rst
+> +++ b/Documentation/dev-tools/checkpatch.rst
+> @@ -794,9 +794,9 @@ Macros, Attributes and Symbols
+>  
+>    **BIT_MACRO**
+>      Defines like: 1 << <digit> could be BIT(digit).
+> -    The BIT() macro is defined via include/linux/bits.h::
+> +    The BIT() macro is defined via include/vdso/bits.h::
 
+That doesn't seem like a good idea.
 
-在 2026/9/27 05:36, Alexei Solcanu 写道:
-> On Sat, 26 Sept 2026 at 22:32, Antheas Kapenekakis <lkml@antheas.dev> wrote:
->> in my view adding all these functions is unneeded complexity. There
->> should be some simpler ternary way.
-> 
-> Ok, I'll inline them as ternaries in v3.
-> 
->> Are you sure the correct number of fans are populated for each device
->> because of the visible entry? If yes, it is fine for this hunk. If no,
->> needs dynamic population for the struct in probe.
-> 
-> Yes. The hwmon core only creates the attributes for which is_visible()
-> returns non-zero. On the Win 5 both channels show up and work
-> independently. Loading the driver on it with gpd_fan_board=win_mini
-> works as expected: only fan1_input, pwm1 and pwm1_enable are created.
-> 
->> You also add a board match for win5, but doesnt the duo have two fans?
-> [...]
->> Verify which duo-like devices implement two fans, it should be all of
->> them. I think Cryolitia has a Duo. Win Max 3 according to my GPD
->> contact has a duo layout. Unfortunately, I have no users so no DMI. So
->> it is at least Duo, Win Max 3, and Win5. Then make it so only these 3
->> devices (which should need no separation) report two fans and two fan
->> speeds throughout the driver.
-> 
-> Agreed. In v3 I'll drop the separate win5 board and give the duo board
-> data two channels instead, so the Duo and the Win 5 share it.
-> 
-> I don't have a Win Max 3, so I can't add its DMI string, but I'll add
-> the duo board data to gpd_module_drvdata, so gpd_fan_board=duo can be
-> used on it until it has a DMI entry.
-> 
-> I only have a Win 5, so I can't verify the Duo. On the Win 5 the
-> second fan's RPM is at 0x0476/0x0477. Cryolitia, could you confirm
-> that the Duo uses the same register?
+>  
+> -      #define BIT(nr)         (1UL << (nr))
+> +      #define BIT(nr)         (UL(1) << (nr))
+>  
+>    **CONST_READ_MOSTLY**
+>      When a variable is tagged with the __read_mostly annotation, it is a
 
-As I recall, when I visited the GPD office, they mentioned that the Duo
-lacks an interface to read the rotational speed of the second fan.
-Furthermore, the two fans are not symmetrical; the speed of the second
-fan should be 70% of the speed of the first. I have just performed some
-reverse engineering on the official GPD Tool, and the findings support
-the first conclusion.
+-- 
+Regards,
+
+Laurent Pinchart
