@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796928529;
-	b=qyGQVVVN9o42PLLywIuHv/Rb8dM2L/GKsnFDihzVt7/5um2BZATV49Ab4Ico8R1K91SK
-	 v2gK3rxqcrMi4u3GHjTSegWbFvuijCoVew0X9G6iKBe4scoCH9ibkPnzG3Fml/kOn5z/z
-	 VrrbERIgGOh6W6w2UxgRITd91xioWqIR3jEICP3aLdXQE7uGKNZV5MaM24vgXCT9EqMcO
-	 pbelkiZaXGmTgJ4qjUX+RZI9fH+65PdQ/+GkH0D2/g3Mx8sWfsGBE+2F6RY54YNFDDWFr
-	 X4diXp2BvfS5VbWqPVd3BovM5v0tcHEIDPx6DQzvr/MkL86N0ZD8eRkL/Jh3l5FfQbQ==
+	b=QWWpr9JqItI2uZ+T9xX8qV7H8h4ejWaUAzPM/yejXowxgK+PeSGuUzPIvRyy7bTnBJkU
+	 F8/uX1qCNKOHjeWmVAMOKA8xlo/6xL4DidG7kFTJNfh6nVZxcKlGQf+A6nbsfqPWU5Ja2
+	 IubkEyjRLdn5RzTeGIxx88XbWXUKyqA2Be3QWFk+qq7xv1+0e0psfmq4qRdJC/LKzsyeL
+	 ykf0p5+t+rO6ZHdJypxIwgfN2wGcD1Mdia0dIS0AZf0dCqGC4K3aIONWQcUcU76jgjxI0
+	 z4Saq+t3NupJbuODVSepT+Q5ki+yLdC8envGBf8OnR+dWdtZGMhtBiwuZeztDJJbXhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796928529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,76 +13,76 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4Lmo6Mk8skZXVCNmt6z3wk3y83XqLwwJv9Wp9EP3mx4=;
-	b=4IhqEE7GgxaMLZeQcvzQJQ1cgs6f1dv19Ck8TGqysJRdJep9KsYe6qWTi3ROEN6E38Qy
-	 RhhE72vQpBHIVWKHJDoShK+u09v2LhVHaQthXmwdBBWY7lzkqpKkKTmAYKF2P5lOwlHTx
-	 oluDwVKXthEwlVcW3V5Bv3cpa1SxRuTNJ/L7eOujB6NbCFFyws6ISxES4GxEqU7fxxTon
-	 LJwdn0/YANQXoq5fcvXPPA1dTl3FZNjkcCrDimGFCW7yIh1vl9KDzXpACWlPDYcmGPPXJ
-	 ftC5MJlCjHIkPYrPPlx0fZBH9XWXmBwf5BFTH3FJPZOyahVvtl1B/7odO5XspqwUd2A==
+	bh=sZQOZmz2P80XDIi9naSQa3sQuEJZr7dF06Eh1Zh6VZY=;
+	b=BthliFuFhswwsNJDTTIzIk3e7ThRJEjNaDhyokdl8P3vNPUrnlxGIAserPrWoOd94uAw
+	 AoTR/S/KTUXlEXdAwiuH4jp+Ukxk37NMTWEYknrIaQ2d5BE88dPSypDbzv8b+px1WF0hk
+	 K6+8gqym+rWXiJI/NzYDUDtxthGdlKeYNstyKJyxk9HM3c23cEB81C2tzC7wXGqD+F5Mx
+	 kCCWfVpzwC8Td6MJZdQRXadyDKdBBeXausY4LI4zLnDzMLI0ai1EFr3spk92q7U4b6zHa
+	 5f66hkIg+wPuRbV+RNQmLcS2SM7EcUmuq9y8i5QDXkkAk05kMAIZiS4Q3FS0Zy7OiVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="gcRBOE/G";
-	arc=none smtp.remote-ip=209.85.214.227
-Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=Iqoxj4MP;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030C0606A68D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 18:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030C0606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9277E606A331
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 18:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9277E606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=gcRBOE/G
-Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f02f04a426so278895ad.1
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 10:48:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=Iqoxj4MP
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso48336a91.3
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 10:48:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796928528; x=1797533328; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1796928529; x=1797533329; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4Lmo6Mk8skZXVCNmt6z3wk3y83XqLwwJv9Wp9EP3mx4=;
-        b=gcRBOE/G5jL6DT18w0dN65QCrxTOLeQ9v8J0XtQ/cpN0kEjGDYxAqScxKxRBosAAZd
-         IpHOGSSR7fAqa7MVprHxYA09AeQrX9Uww2I909o2mRR7KlNzE1SruHUkVR7CsZFrSzyY
-         TG3gX/uXxL3T0hvHnHZ0zA8VItDjPQX7/0Jw8eqksmUlItj5AN/EfPv3L7JrSj1C2Z9p
-         1ml0SfEKIdN4vU9wqebiO8bBLCDT5GKeA4LwpITvtbsLztMT1tH6Lo4Xk+SB4oUwyuMq
-         HlL4wpvhtBJ95zcdRKp1Y61ItzqktNcY5oZsKt9GAiwb1JcDyQIDjrWm/MDy5gE+Y3mx
-         dRSQ==
+        bh=sZQOZmz2P80XDIi9naSQa3sQuEJZr7dF06Eh1Zh6VZY=;
+        b=Iqoxj4MPVmcOHALzxConDqA+6MebBGt/PhilpJjyUBUQ7Tmv4uZYdOofPvc0SXO7Pj
+         oVz0UKPJUAxh5afodCbLFUVaHnzKuj7ieOfxqpvqJ4zXGlA6GEJVqKsp4nq/d1T2EQ5b
+         gnDOBlmbfG7jW7/irvx0tL57C/t0yop1Kj+KRnAuuKGcvYaVaTi0jmZHq9H3rSrQrdOl
+         cmT4Ic+tmCeWKXqVnlfc417uQpEk6020ludCu8OcOZpVKe0CMCK+J2gODl9fgE2EKlUq
+         cjEyVctROytqWO6PYohlV1FVFo+moJQSIyXWCBoxcLoxvwDtzljUhGMTUzBYAJthxQQW
+         5o5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928528; x=1797533328;
+        d=1e100.net; s=20260707; t=1796928529; x=1797533329;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4Lmo6Mk8skZXVCNmt6z3wk3y83XqLwwJv9Wp9EP3mx4=;
-        b=scP1jcs9qSoEIRoebaYTp7sknMVtjqqVeTQvgbhIJ4vf6Cxo4KUx/EbpJ5gYo2miIc
-         24KD5tmAd8RGudFCYmdxNECbeOtHnUq33o7b8dPoQdJWFyvawUSc4h9Hrfao9gDqz8cl
-         7X/RzzSp/P73e4dd+69MOcSTdNOt/CtrjJArvB5yHKAStF/TbbzAXpoBqbxMhaBuWzIu
-         410iTu4mwmE2hiPgM9cSHBNOts6CWC0rZJA4BJK3IDkiVgsgh6nuIx8Mn/ESN9aonP7m
-         xBO0hlBMlGYAnTZKsPa0vO58Ig1BW1sPu4GqPkOPeycfsynX/YlmD4J9V5TXAb6aog4J
-         Yh9g==
-X-Forwarded-Encrypted: i=1; AL+hErH20VKkfQgiums8BK3leBRCgIQg/Vwc230QeapY1Yq0t914w3ko0SFW/RZEgZ3Y6Iua8BTG/OkeBSE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbtaMp53WBTuyr6gGOwbmrOb+AAM6HNUQAhCjzeEqdNHhqwJp1
-	lyreEn5IWWJCDS6bLbc6IOcvaGRGplBTC6ztFbMtRerUN3KMn6iI7HOU1tKPK7sDnWxl7yLWjJ8
-	KfvJRmyAFZlBwoYKUHBb3XRg7zwocS6Sk0Y9l
-X-Gm-Gg: AZFdTZcGxadLbAZM8+Ckay8TluCY6hGFKDPCpywphqF4Z6/OX2hjK9Fv+zCoeixDvZ4
-	0L5egnUDsjv5S6bRCJ0UJb9QwIABJOdZlbKToYOKyAQmEYQB7kmIc0MIr6oFdou/TBdLhlzOFov
-	aTPBTontg0ROaaFc76kl0E+wB7aWr6YhxwOw+wCX5bge0E/euXiW7PGlaKV5Bmk6oAKG39hNeQk
-	k+NHND/Z9bYUd42cSrnerEYdbvRfGexfPGrPvxZrYS2v14ma0S2Q+YCd6UyYpL55s8lWnbUIvN2
-	9bEORnwqDyPWZTP4b1BTcv3WWQTXvtFdxvWOIeWOKOYgdAFI5CvdrKFlQhbi8EJRxjCDo1k6qsH
-	EKovMVec7vl+pYqwvVLrGVMp+6SsV8Oz5OHw=
-X-Received: by 2002:a17:903:1a4d:b0:2f0:96e5:1850 with SMTP id d9443c01a7336-2f47bc323d5mr2640305ad.58.1796928527818;
-        Thu, 10 Dec 2026 10:48:47 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.128])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f42c3e0c58sm2189265ad.35.2026.12.10.10.48.47
+        bh=sZQOZmz2P80XDIi9naSQa3sQuEJZr7dF06Eh1Zh6VZY=;
+        b=Hhgm8uiz8K+Z2OvZqQJfc3kjQgprVbTfUCZlNEWXuEB/2tfBAYa9pQFzqgbYJSXeM+
+         xjHBEzblhWTTsGJ1elfn0GFSwq1FGwiXCPAU/+d1bTwJJ10dVPCIlQLuZ45PXA9p2j8G
+         zGaJbcnikS2q7PgU/Nt7ocu5hpaDoufI1Y+takGAe+UmpOjQ5Yo9eyGdtq5S+lRO8ZRa
+         k83cp0O6IslE4YDLdC5c6AmxO+WV2cx0TH0VhP1eIBSDdRs6FvcusP6T0SS1H87YSZdZ
+         a6VoK6HMCJbV4CMtTKv9Tj2dMGRNtklyXqlrYT9FQov6+2v0KuFsN2pgYCLt0npykeT0
+         zpbA==
+X-Forwarded-Encrypted: i=1; AL+hErHTFnaIsfKjsAaEs0SqJUnaxGkhsrDAj9rWlDI0gn3MD7XrmQqiaonXVqaMyWpGIrFtrCUmEOaExJk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz3bYJfXxZiU/0AC8M2TGqN59O18TZxb8NQyFS4be+7X4zBpA8
+	pnEjT0NEnlFyfOiKkfKeGW9WoOFQsYAtmquJuTV1H05wYxWcSE2iba8UL8Nwh1BYnLYRWegSuW/
+	kQnz6WRbuZ0l3gs7Q/g3klLSnfLSiHzHpHTG9mRdq6xOMJoKlLQql
+X-Gm-Gg: AZFdTZfcDOJ0DlqYABxQQMwE53sOT6lTXXPl14XCKby7ck6HREHtLduv+R4M8Vnhm9v
+	Qk9g6uwE8EbwQAe7nE5lLdl2eYibIMAP9B4v/h2ExMfdoh0CDOa6iKzscJ7Ga5vMn20Xstlsf9L
+	n0MwFjpaKSnpajsUmn8wQnNduPtAh2+45AVN5kTMd4rjeKc3nnoXAx08KMKsGInKEMy2BPtZHBq
+	mUC3FrFGY52Dit3YjoRIkIn3HRBRp3ofsawDuTCGj84Vt59VOG+qlQvQh+977HtxA1rL3gQZGdo
+	dV/RSWUUmpanI9hnvq1EBw6fa/o0pATLICE3gOBHOiJFPIvMirt0nPlRkRdqZm29jjj0lwTuBCV
+	7JAeg2vFDSQTPVDOw8t0=
+X-Received: by 2002:a17:90b:53c7:b0:3ae:6fda:78b1 with SMTP id 98e67ed59e1d1-3b86f72739fmr6573664a91.43.1796928528959;
+        Thu, 10 Dec 2026 10:48:48 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b9630c51sm62483a91.2.2026.12.10.10.48.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:48:47 -0800 (PST)
+        Thu, 10 Dec 2026 10:48:48 -0800 (PST)
 X-Relaying-Domain: purestorage.com
 Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 2F358400B7;
-	Thu, 10 Dec 2026 11:48:47 -0700 (MST)
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 5430D400B7;
+	Thu, 10 Dec 2026 11:48:48 -0700 (MST)
 Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 2BDE1DCE176; Thu, 10 Dec 2026 11:48:47 -0700 (MST)
+	id 514D1DCE176; Thu, 10 Dec 2026 11:48:48 -0700 (MST)
 From: Rishikesh Jethwani <rjethwani@purestorage.com>
 To: netdev@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -104,16 +104,10 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Aviad Yehezkel <aviadye@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>
-Subject: [PATCH net v5 1/8] tcp: don't add TLS offload data to an unmarked skb
-Date: Thu, 10 Dec 2026 11:46:50 -0700
-Message-ID: <20261210184843.1791918-2-rjethwani@purestorage.com>
+	stable@vger.kernel.org
+Subject: [PATCH net v5 2/8] tls: device: keep tls_sw_fallback() from encrypting its own output
+Date: Thu, 10 Dec 2026 11:46:51 -0700
+Message-ID: <20261210184843.1791918-3-rjethwani@purestorage.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210184843.1791918-1-rjethwani@purestorage.com>
 References: <20261210184843.1791918-1-rjethwani@purestorage.com>
@@ -128,50 +122,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A plaintext send() racing with TLS_TX setup can queue an unmarked skb
-past the write-queue fence if it waits for the socket lock or drops it
-to wait for memory. TCP can then append TLS records to that skb, even
-midway through a TLS push, and the records may leave unencrypted.
+When a TLS device goes down, both the bond and its slave can run
+software fallback on the same skb. Encrypting it twice can expose
+plaintext. Pass unmarked skbs through and clear skb->decrypted on
+fallback output.
 
-Start a new skb when MSG_SENDPAGE_DECRYPTED and the tail skb's
-decrypted mark disagree. Exempt PSP sockets: PSP sets the mark without
-the flag.
+Backport "tcp: don't add TLS offload data to an unmarked skb" and
+commit 7a4b2f431908 ("net: don't fragment decrypted skbs") first. Both
+are needed to keep offload plaintext marked.
 
-Chris Mason's review bots reproduced the race with a module that made
-veth advertise TLS offload. On two mlx5 hosts (TLS 1.2 AES-GCM-128),
-22 of 30 individual send-race attempts failed without this fix; all
-25 passed with the series.
+Found by inspection. On two mlx5 hosts (TLS 1.2 AES-GCM-128), the
+idle bond bounce corrupted the echo and the in-flight bounce returned
+EBADMSG. Both tests passed with the series.
 
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Closes: https://lore.kernel.org/netdev/1796814038.1.18709.0@kernel.org/#t
-Suggested-by: Chris Mason <mason@kernel.org>
+Fixes: c55dcdd435aa ("net/tls: Fix use-after-free after the TLS device goes down and up")
+Cc: <stable@vger.kernel.org> # 5.10.x: 7a4b2f431908: net: don't fragment decrypted skbs
+Cc: <stable@vger.kernel.org> # 5.10.x: fc6d80eb5044: tcp: prevent collapsing skbs across boundary in rtx queue
 Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- net/ipv4/tcp.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/tls/tls_device_fallback.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2e..63b91b8403e4 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+index b547027cc879..80732be9a6ba 100644
+--- a/net/tls/tls_device_fallback.c
++++ b/net/tls/tls_device_fallback.c
+@@ -192,6 +192,8 @@ static void complete_skb(struct sk_buff *nskb, struct sk_buff *skb, int headln)
+ 	skb->destructor = NULL;
+ 	skb->sk = NULL;
  
- 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
++	nskb->decrypted = 0;
++
+ 	update_chksum(nskb, headln);
  
-+		/* TLS offload data needs an skb of its own. PSP marks its skbs
-+		 * without the flag.
-+		 */
- 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
--		    unlikely(skb_frags_readable(skb) != !binding)) {
-+		    unlikely(skb_frags_readable(skb) != !binding) ||
-+		    unlikely(skb_is_decrypted(skb) !=
-+			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
-+			     !psp_sk_assoc(sk))) {
- 			bool first_skb;
+ 	/* sock_efree means skb must gone through skb_orphan_partial() */
+@@ -371,6 +373,10 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+ 	s32 sync_size = 0;
+ 	u64 rcd_sn;
  
- new_segment:
++	/* Pre-offload data and fallback ciphertext need no encryption. */
++	if (!skb_is_decrypted(skb))
++		return skb;
++
+ 	/* worst case is:
+ 	 * MAX_SKB_FRAGS in tls_record_info
+ 	 * MAX_SKB_FRAGS + 1 in SKB head and frags.
 -- 
 2.50.1
 
