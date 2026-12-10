@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917893;
-	b=j/T8l8v5vUVHx9/2UBq7KKbt8FdJDebWRdbz6V4E9g6ppW0XahtAXChuGuGCmJM1rb3y
-	 qUhgbYNCWsI/XozzbUpjuSsCpgN6lvfL5+phynyCi2BgJ3oxWRSbITfr6Z/0fkrKoYGUW
-	 snly7VSnQCVzfYLTknYCYlb3nqoJ2dA91KTQFHUgBvSfl97M34zO9hAeLPbqFWs6i0LdA
-	 sbwTrF9jszKfz+RymSjCFur8tErgit/PZJVUaIbkwxtVLj/Ajg2ERiDIPWFcS+UKfEQLX
-	 QbLYEki7pghP+nmnMD6ogpetPlkTuwDi5Mfg8Yub9xdjDkWs1T541wUCa8t/Us1KAug==
+	t=1796918111;
+	b=ZEHLyW45dG94ZcsNQDX3IByhtg2FKgXfU9KV7y9ZEe/PHnPRdI5xoM63ee2G7QgxOihP
+	 Sluq+wj9q1WI/XeSFUcNXvNhTFvY/ZS6reM1eIKUCCQWr61XUZ1P0aWPDwKF07iGV/mfY
+	 oysbc9RMoJe8LPtKDA8h6AuyDosqGcUpitx2XeOuIlMei4eTBLOov3nf3da264K9viXh3
+	 c9w1ToqafUvLy52lqld+B2V6aQ7IV1AZIvqqz4e23mi2KOpR1HRXUsKZiBhfO7WLSd7Py
+	 KewQ68jrvKmsXVL1ClDTQMOXhdT6OmMv/WpHUREnYmGiaSM0ulF47VNfuk4uKqJRzMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917893;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vXxXYQYkiAwWd31rpVP6mNiSC44+P8a/wuba1T5nmBI=;
-	b=aov5bMOeVRr06vS5MIyhPQvl4J1L5+5UwjlGg7uLBQ/TTJBoLiRcgtUiWlya4gNB8AQX
-	 TE5o5kXcxvbHOxeE6cIupBSq/a/qUPowVeuiKc7ytPKGU3pWJ11cN10ZDu2upJMsRKogQ
-	 fJsPZWwFqve2wim3NxIuH5Rv6TFQMXi5Od611fTbsvXvCU8rJ5Hh6HuoBodZM3+7hI29V
-	 cvP/F2D3hTScOqAYWOd1WS3dKnESdftbNz7+OZmZ/Y80BKcLZ5gAJM+Mvhs8t7OYLolcc
-	 co00+jR6gEj0hdW2K0kjNvL1fMGDU0yIlit3/Zhki6h2wPrKXdzQYhbZR6DNY806dfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918111;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FQIpZgFtxBhrB74lINu/w9g2E28n68A/gZAgzg45B9U=;
+	b=tYVax9x7YiGBdWd+8jBao2/HxHf9GdtXVaC2o5iHNjFeTkjjt6x2j98RgMhmTolDgQlj
+	 CnXkoojV1+dsTDWHeycxC61vEI8j+Gu3p9RkJBlzPKxbNNPu9vhAX2w/R4ogGc4/fd3Tb
+	 nZX1aQCjBnZDwlXF/dXTzMAz3xOb1kevYYuw61jllO7OMxM97Sw6c0TwNAAAaToEI2GAt
+	 Xghf24UVHPTLRN6e4eZFjqYJ7maTnk/PUUNjTOwiMOaQAKEmk2NSwB81rZbX8SQLvztS3
+	 zjn44yFQs/7IFAu/k7dTe32M61Ozz3LB57fkulq7bR98puz3ZFAd5ZTuq1rnEFUtzFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpnJ0ZN2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EB4606A31D;
-	Thu, 10 Dec 2026 15:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE31606A31D;
+	Thu, 10 Dec 2026 15:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CE31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpnJ0ZN2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B631F0092B;
-	Thu, 10 Dec 2026 15:51:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917893;
-	bh=vXxXYQYkiAwWd31rpVP6mNiSC44+P8a/wuba1T5nmBI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KpnJ0ZN2sEYSiRSPhZlf+cM+0pe0amByJ7bne7BpT6BFyeEsu9/oz3ZPDn36gsJBj
-	 JzNMObR8Lyv7TzzBtp8YsyhEohV8DdUockVvHwmzS6KSXib2mjhXs9/RscBaBeUa/u
-	 EwRkOCmQVduwpxhorcpbQhfxsM5TuHzR6l8AdSI6uHDLa/0eUn24yQqQrGnDa3btaU
-	 yYqXVo1PsECnfJBSgMP9HGzgIhDLbJkLBYOV+jnW+DSMV5l+iHLe/0ZYGdjyyPIYjp
-	 7fEeJ7G3fFg3uENEv+3U6+83DMB5J23g1lkOsQpiF3Kz3ooKI6tI/jX6wZ87b1s2I5
-	 nIXdH4HEazYbw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xbgQc-00000008zJC-3wxl;
-	Thu, 10 Dec 2026 16:51:30 +0100
-Date: Thu, 10 Dec 2026 16:51:30 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, security@kernel.org,
-	Willy Tarreau <w@1wt.eu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] docs: security-bugs: add key points section
-Message-ID: <axrKglRxEK0Hw5At@hovoldconsulting.com>
-References: <20261210101755.2043272-1-johan@kernel.org>
- <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=M6jiC65X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796918102; bh=C/RQ09cHtRsSzY7BqrmPa76+1s5wlphRg/iR4mJY9nY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=M6jiC65XINtDEKDGOBGHvR8x9Erh87H+WMHBoPek2Mg09hCaPTfUt63jC0D7Lx5/Q
+	 6IRPuAFs8Ay4Y5PFPGiTPClgeQBKh0m0d5DsWlvKsQCwHW0a/Y/tqHKBhpQInzV0Qj
+	 nQtA/KvL4G+oT1yTy4aY7sfHc17UtYVyhIixNiH78hITQf3I4RAJhFHVs1FBgpvMKe
+	 47qW3z6tz8s6pNRF65Hl4G6fkINc5RMIV1Xscn+9XMq1Gs+Jf0VVhQJCEcK588RpG7
+	 8vFmSs46z3zl8ECC55vO/ylh18BrwKasjItSCBkld3OrywiZCSBQXxgFyKoPruGmBc
+	 sBhz2l9yf8EAw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 5279B44C0278;
+	Thu, 10 Dec 2026 16:55:00 +0100 (CET)
+Message-ID: <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+Date: Thu, 10 Dec 2026 16:54:59 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,22 +56,71 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+ <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 11:26:48AM +0100, Geert Uytterhoeven wrote:
-> On Thu, 10 Dec 2026 at 11:19, Johan Hovold <johan@kernel.org> wrote:
+Hello Matt,
 
-> > Add an introductory key points (tl;dr) section to highlight some
-> > important but commonly overlooked instructions when reporting potential
-> > security issues.
-
-> > +Key points (tl;dr)
+On 12/10/26 10:03, Matthieu Baerts wrote:
+> ============================== 8< ==============================
+> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
+> + tc filter show dev veth1 ingress pref 1
+> filter protocol ip flower chain 0
+> filter protocol ip flower chain 0 handle 0x65
+>    eth_type ipv4
+>    ip_proto udp
+>    dst_port 2152
+>    skip_hw
+>    not_in_hw
+>          action order 1: gact action drop
+>           random type none pass val 0
+>           index 1 ref 1 bind 1
+> ============================== 8< ==============================
 > 
-> Upper-case "TL;DR" is more common.
+> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
+> matching "gtpu_teid 256/0xf00"
 
-I didn't scan the whole internet, but wikipedia and a couple of
-well-known dictionaries list both forms.
+I think the test skips because the CI kernel does not have Todd's 
+patchset, while the CI tc has it. PSP v4 is in changes-requested, and 
+all the CI branches with my v4 were built without it, up to 
+net-next-2026-12-10--09-00.
 
-Johan
+Here is a repo with both sets of iproute2 patches, conflicts resolved:
+
+Just created a repo with both sets of iproute2 patches with conflicts 
+resolved:
+
+https://github.com/acassen/iproute2-next/tree/flower-gtpu-teid-v2-psp
+
+
+my patches alone are here:
+
+https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
+
+Tell me if I can do something else.
+
+Alex
