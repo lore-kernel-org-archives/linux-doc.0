@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796887124;
-	b=gA75df7gpLAhFN6leDilro1939YdI4xOdhRvxITBxQ41L2FtiMqnxUTzZNAjlsQHzG1X
-	 6okapbgRQzOf7u0e7Bt/WVQDJDw7YJZyI6CKRlSvodjE0fIxmUAvFQ9Mn1wOs4tbgV0NG
-	 00m3A7i2v66mJeg7yZya9TYel/r7OcHr2Jo635LGJaIVC7d5okHScfno8OeSiLZDP8w7z
-	 BjkLGX4MQfEhbMY2JLwKSMh4fvjm4138z3PqrR1iNRIk2Xxa3to/+cnAgxkrVPDZMOWLB
-	 uYDXahPFmTm8ugiPmud6ym3ACbNMVwi+WorVwYC1IxxgGbT4eIdEL2Qz1/2yxbmcElQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887124;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KL5o5HNXyTrQ6BE/+NGX8ndpiQMNtnnF7S2ABKjqsV4=;
-	b=jYtrWB/AqDydeERhcgHfEHXA6hjPT0FjvBpSv2Xdb7OSQYtezdM49uACbVCdMmjNljoa
-	 gKMTpo+Z6QSP8yJcGBdFa6EG/dHQYRO2yLnP+YcRXfo1rQE3nGq9YC8HyL2JU3ZaPasB4
-	 /7WWQi74DEASfM5tdiMkFw8QTiy8sC+G2O9F8M0VikYGpM0s0WfKTFtuQeFLHEu/nZDIV
-	 WA8xKFzm9eyYNrF7bJ3/1vW0LENgTOoanREFUQ+PRFvZ4k6aeJx1IeSmoEVrM7hTcJncA
-	 oGYzhqE5mju9cOMTO2ixXB7D2z0804+xw9U6Wb9W/uM5yFfIQsTyCqX9a0jCiA6jLBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQBwToo2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796888301;
+	b=ehLnQ7b3oyJ9iIzK0OwYu5lKYQ24akgnMr1fW3pMwM2s25SPRvxn4pl5w12HcX5cLRFE
+	 KDbA36XEEUgkD1tzYFV6sqdske/I490qPVmt1G80H21hsXSqMDMs0oLtsnmFOHREsXilv
+	 rVGTQh61tYaYLM1UgW+Y/Z5/wM1fWU4Fh+qsAV9gYS2yZv5GPnNe09mqb8aNTg/Ir+1Yd
+	 yN/PnelvUj/O8RyUOq+l10yuD5F5NZJg8EZ3zfqUVoqtNDDwFra7Hiu46UJDj3czvPtKy
+	 8rI1ZAVgQm5Dg7n0106nHwK7D9KqOOyrEjkWSZ5ngj9rfwjQC05wPUuP7V6xIkcPp6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888301;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=aiZ+vPdQsPcHHk+FlBcWiVYUoxjBoQua/CdMHMUd5RQ=;
+	b=GACCyLGF/+hS8CVduh/cqqX21IaNHZvGGJMEtiMl8K9dcqqSqyP/3hyHiYAAbxcFVIbs
+	 ySKxF2YDe7CPi45j6qz6LukteiRMsbp+Yz7cRp/XQVWuBDXsg/0iRGrHQvhsppStELdCn
+	 XkMstSpidBkMZ9YNwwae0sMQYpz+T13nnkiv9uzW3waQ688OFfnWDX9fORyF1dzjpwNlq
+	 zdIud5iqvsHZLdAUx/nmdmSXuizjpqS9q/rLi30ZUyW0IFwp5jtrZYlnBEUQJNg2x5fBx
+	 ooDN1Y3LeGdoHA/v8vY0tos0qnzeTUbEtFYc+C+ti6fEZKASUo5H8J6abXpMyMAreEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Yq29cbQI;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB25606A325;
-	Thu, 10 Dec 2026 07:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE96606A32D;
+	Thu, 10 Dec 2026 07:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CE96606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQBwToo2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796887124;
-	b=aDLFeYytbEirgpU0t82AGCQXCEW0eDCB7BjQx0YhfS/pEzbaWIlvYhyt/OlEbKwXukOx
-	 pnI0ejVEkzbw/tk6SskjoIW9y/NqnYfYMgMaCI5K59DjYdH6xN1ckJlhTZU3R9+Fr0bQg
-	 ysvTHNnLPbquWl6F2wnVdhHLZafDQUdgMvqCfR7send6KbP3E2EhuGlmheHUrnD7EKwKb
-	 P0JM2yqzUQeTKOgcgWMvWv8xlE3HgSr/ajsQbzvOqMCdKX4tMqnh8/jH2l7//8MFecyMJ
-	 5Osi5+IFh+IynF0NYOqGDzHxhtfP6vRpQMODGHU2OFtbYdM3uA4Taof5d0wd1N+3lLg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796887124;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KL5o5HNXyTrQ6BE/+NGX8ndpiQMNtnnF7S2ABKjqsV4=;
-	b=hHGn/hIwdrqC2YMZ3Z3FMkYaupmP3Wjl3iH99dSEnkZTo0586azhijWH2BRKvyko4UWi
-	 s6zWCTxNBpal7BiwWnoikpy5nevhEeL3DQptO3exJEILvWixvPpeTAh0ewHFww1Lg6M13
-	 VbvRV1ap5QxmgOaBoo+CpaJGYqqpNyKRnVqi72i9B1joTJW7bqI6LFtB5dgG7OHS7+Vx7
-	 9qmmYJulnlMNNIdvA6oFnYLpDtbKVlXabuimLm0ynHnFoHb7Xc+19CMR3UuL77DGaUdfb
-	 T8m5hYExa8KUA/zwSmqp7kKSce5sdA3evBm/Lp1INJLVQmvCeWTrdSAaX/IyTV0hmUg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0DFB51F00936;
-	Thu, 10 Dec 2026 07:18:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796887124;
-	bh=KL5o5HNXyTrQ6BE/+NGX8ndpiQMNtnnF7S2ABKjqsV4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hQBwToo21WeO3V3TEAMVpsK0fBcp0w/XODOIgi8HaFoTAdsUmEuL/917ZAQ+RwLdi
-	 ncYmAk2m0CKv9XhEJZfgX5REJcHNAocKj3njhxAmtuCEcrNcqj0RbNEUTdpnMRN1Vo
-	 Hhzrc8Xr+KxH8LPlW25r3ZI0zG37gHLRKU0OvFK0BNcmTciehWnd74QxeiabHHT7RZ
-	 FYTQaB1lwWpgu6LUe2WS+pb2C38lo3pRwIxbNV1xHHpUVTqeRPznxXeKLnjTdnsf62
-	 OdoT9AoEx7JeBKYiXp1toDayQrYsvkGWCjE6gr1zw5LI3qVRgA25q2euo6TUVJVhau
-	 U2ZtW6wch/IDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90E2C51E3B;
-	Thu, 10 Dec 2026 07:18:43 +0000 (UTC)
-From: Cryolitia PukNgae via B4 Relay <devnull+cryolitia.uniontech.com@kernel.org>
-Date: Thu, 10 Dec 2026 15:18:41 +0800
-Subject: [PATCH 1/2] hwmon: (gpd-fan) Allow forcing the Duo board quirk
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Yq29cbQI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796888195;
+	bh=aiZ+vPdQsPcHHk+FlBcWiVYUoxjBoQua/CdMHMUd5RQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:From;
+	b=Yq29cbQIDb4TQoF+fYi/F8gnooRe7UdajwQoPF0VIa+K+Dd0kKKhfHvi+ESAoaKMN
+	 UTDfLBk+xEDwgHdMa2qhsU0uIO/w5MONx+CTvZ8vawjMQ/YW0lg+mLWu2yIVrslF57
+	 9AXQokMUMhXbEvW45irgZHLW4VyFew/i34jXaL6Q=
+X-QQ-mid: zesmtpgz6t1796888192tce70ee1f
+X-QQ-Originating-IP: UNYUEd3bGwpniSkB9JPVgrbUJGh17kj/9T8oX6jQ0cw=
+Received: from [192.168.50.153] ( [221.232.8.29])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 10 Dec 2026 15:36:31 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 18400642800539975875
+Message-ID: <3DCD681626A69AC2+ac488412-21c4-44b4-ad1b-4d6604d269a9@uniontech.com>
+Date: Thu, 10 Dec 2026 15:36:30 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,63 +60,86 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-gpd-v1-1-299f1027eeec@uniontech.com>
-References: <20261210-gpd-v1-0-299f1027eeec@uniontech.com>
-In-Reply-To: <20261210-gpd-v1-0-299f1027eeec@uniontech.com>
-To: Cryolitia PukNgae <cryolitia@uniontech.com>, 
- Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Antheas Kapenekakis <lkml@antheas.dev>, 
- Alexei Solcanu <alexei.solcanu@pm.me>, Pei Xiao <xiaopei01@kylinos.cn>, 
- Dom Rodriguez <shymega@shymega.org.uk>, zhanjun@uniontech.com, 
- kernel@uniontech.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887122; l=995;
- i=cryolitia@uniontech.com; s=20260401; h=from:subject:message-id;
- bh=r3RzHgBatEHHy60wsivNSC8QynoA8cfwiHLZOcwPCaM=;
- b=GnkStaLk9JwJ819y4P2EjOApr17IwO0VJThhGjMdTtxmpYoimhunYoqXqP5Jy4nCR6a5NLDJh
- rYrASHrJBNuAiJg0Cvft9iGIcFqSArt74QuNXFR2WXBGmdqT4ZIlwMd
-X-Developer-Key: i=cryolitia@uniontech.com; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia@uniontech.com/20260401 with
- auth_id=710
-X-Original-From: Cryolitia PukNgae <cryolitia@uniontech.com>
-Reply-To: cryolitia@uniontech.com
-Content-Transfer-Encoding: 7bit
-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] hwmon: (gpd-fan) Register both fans on the GPD Win
+ 5
+To: Alexei Solcanu <alexei.solcanu@pm.me>,
+ Antheas Kapenekakis <lkml@antheas.dev>
+Cc: Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+References: <20260926-gpd-fan-duo-auto-v2-0-0a2ea41ee3b5@pm.me>
+ <20260926-gpd-fan-duo-auto-v2-2-0a2ea41ee3b5@pm.me>
+ <CAGwozwG51ZAWEbhmwAfbU1RNu2QCJ-cnQhXcuKQb8e7bWKVeDQ@mail.gmail.com>
+ <1BPT38hSheXA0fiDcjiUhe40l_nA8P9jiPQG4TfQCki6CMVZJr0V2DjfbEvQl1gD1UdajSdRKAlJwAVUWgODbxDTML6hk5lLxkaQeKN0e48=@pm.me>
+Content-Language: en-US
 From: Cryolitia PukNgae <cryolitia@uniontech.com>
-
-The GPD Duo board data is not listed in gpd_module_drvdata, so the
-gpd_fan_board parameter cannot select its quirk explicitly.
-
-Add the missing entry.
-
-Reported-by: Dom Rodriguez <shymega@shymega.org.uk>
-Link: https://github.com/Cryolitia/gpd-fan-driver/issues/27
-Signed-off-by: Cryolitia PukNgae <cryolitia@uniontech.com>
----
- drivers/hwmon/gpd-fan.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/gpd-fan.c b/drivers/hwmon/gpd-fan.c
-index 547d6d0bff54..ea9b51a053b6 100644
---- a/drivers/hwmon/gpd-fan.c
-+++ b/drivers/hwmon/gpd-fan.c
-@@ -244,7 +244,8 @@ static const struct dmi_system_id dmi_table[] = {
- };
- 
- static const struct gpd_fan_drvdata *gpd_module_drvdata[] = {
--	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata, &gpd_mpc2_drvdata, NULL
-+	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata,
-+	&gpd_mpc2_drvdata, &gpd_duo_drvdata, NULL
- };
- 
- // Helper functions to handle EC read/write
-
--- 
-2.56.1
+In-Reply-To: <1BPT38hSheXA0fiDcjiUhe40l_nA8P9jiPQG4TfQCki6CMVZJr0V2DjfbEvQl1gD1UdajSdRKAlJwAVUWgODbxDTML6hk5lLxkaQeKN0e48=@pm.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: MDqtQ4jGWXAGI0bUoE0xDcE/9e6SvXPasTEbvluQyaEAzFuR3pJmm6bF
+	DS9HuM6ZUyQmLQBUm87zd7JzgapopemXSaNMSEnylEGZ4Wn+wAO+ZFv+nEKuT0o9h6RfzK4
+	so2vBmlhnIIrohezu3+Jweu8CJC1zZ5TkyVsQ3sUCklQqUOQglryhUM5A5T5NI4jm1e8JJk
+	vJwfkZOrRcdVzn/hAfMx8dHRsLjHVZSNkxkas08V5m25PyXspgdCPLBWjM8jZqKjHyJ6pGl
+	tO2UH+NUPKmjkpT5n1pO0dkcfRYpu1JD0ZMol2l9u3tQlEPFAiB2A3MYFxP/CzuLMNo3Ghg
+	xlJH9oKFUD501yElBwVKFt1TjZ3qvsdP1DZB0OJmnw6bqXVaEhfwdXaAb/nQGJLR/9UvmpA
+	vitAFSirETJxcTIdSzSKaNaIj32uSjIIHc0/kWonlhT9OP/tIKj9K6PVPWj0igbXns/2vmQ
+	WqQOgGITiMCZcNYIJ9Bzswk11eky6KanHU5GBU4xKELVVOslNLRpSjfx5ac/ZDmNA0YgmI1
+	22tWbriltji41w2fycnnac9FKUrYkvf4/dmzWXLMoV4OaSCR5ZTZOoNQUHC8QmQHGpxYvkc
+	N0WXEYJR+oGbMbckA2FLdo2dwdDpI1y/c2lzZMtE/EwE1LLhpK7vP0LCoG6XX8Bl2pJGsDf
+	O4GrWzQPAW8Qg5MPvVfmmGujz4hZtXDos/JoWZGJfVymlaazW3o99mwyPPJqQ6krS/9vqgc
+	BJBa6JCfEtZQI9FdZfJWQDS8Ey6yTSTVOermpk7vyo6FEy0C1RK8Lg+yXPezk3Wn876OuA5
+	ket79MvUsvXDslvRKPH6Bra7d1plQ4Q+nkX7Ea8a7G3UODmP+8N4mtIQ8CgH6b+lJbqfnM2
+	cBYuvf/AKYFSrUw/5O4+P9e8dGjgJQKFwns9zIqguTk7Zt+mwGOQa8gjYrUlwA/FXx1KYxy
+	+HuL5VRGl0nFjiYgA12RpU9dkcKQmTFYQCt8CjRCsib7E239FMaCvo6CPdpkMqRCTyTALW6
+	go3Cn2VQ==
+X-QQ-XMRINFO: OD9hHCdaPRBwDuIEX4BIm2L8WHmvdW1ZlQ==
+X-QQ-RECHKSPAM: 0
 
 
+
+在 2026/9/27 05:36, Alexei Solcanu 写道:
+> On Sat, 26 Sept 2026 at 22:32, Antheas Kapenekakis <lkml@antheas.dev> wrote:
+>> in my view adding all these functions is unneeded complexity. There
+>> should be some simpler ternary way.
+> 
+> Ok, I'll inline them as ternaries in v3.
+> 
+>> Are you sure the correct number of fans are populated for each device
+>> because of the visible entry? If yes, it is fine for this hunk. If no,
+>> needs dynamic population for the struct in probe.
+> 
+> Yes. The hwmon core only creates the attributes for which is_visible()
+> returns non-zero. On the Win 5 both channels show up and work
+> independently. Loading the driver on it with gpd_fan_board=win_mini
+> works as expected: only fan1_input, pwm1 and pwm1_enable are created.
+> 
+>> You also add a board match for win5, but doesnt the duo have two fans?
+> [...]
+>> Verify which duo-like devices implement two fans, it should be all of
+>> them. I think Cryolitia has a Duo. Win Max 3 according to my GPD
+>> contact has a duo layout. Unfortunately, I have no users so no DMI. So
+>> it is at least Duo, Win Max 3, and Win5. Then make it so only these 3
+>> devices (which should need no separation) report two fans and two fan
+>> speeds throughout the driver.
+> 
+> Agreed. In v3 I'll drop the separate win5 board and give the duo board
+> data two channels instead, so the Duo and the Win 5 share it.
+> 
+> I don't have a Win Max 3, so I can't add its DMI string, but I'll add
+> the duo board data to gpd_module_drvdata, so gpd_fan_board=duo can be
+> used on it until it has a DMI entry.
+> 
+> I only have a Win 5, so I can't verify the Duo. On the Win 5 the
+> second fan's RPM is at 0x0476/0x0477. Cryolitia, could you confirm
+> that the Duo uses the same register?
+
+As I recall, when I visited the GPD office, they mentioned that the Duo
+lacks an interface to read the rotational speed of the second fan.
+Furthermore, the two fans are not symmetrical; the speed of the second
+fan should be 70% of the speed of the first. I have just performed some
+reverse engineering on the official GPD Tool, and the findings support
+the first conclusion.
