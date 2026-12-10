@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796874465;
-	b=OPWbKSTQYUDSvqmfmQz/DnKczfYHHaruYxS2pja/OoimjeUF4Hgw+Ys5ceznIiiqHMiV
-	 9Eea/ySlTE9bdQ8agvWJL8oTV3qdYlPTs7L0wRg7fh0fb2uWti8I6NRXY8Nc0GVg+o9DK
-	 ZB/iYwcqic1PRGpedd8xoyJW74ZMPs9gkQtTmV+nikJkLNgiCR7k04sJC5UTA0oMjfl23
-	 51lGexLXfb4pFe6TTEhhqTOiOGAmvh2LPNiI1v1ui6klT9xyZjHD7PehCtbOtrFuc1MBX
-	 hJzAMF+hlxAHrvALY/aVuDtMa5XF3HaH28RMp0CCBtdfer4P8948LgfFSN41gKVXKzA==
+	b=vP2JQ3makyizoWAe29/WxUZAB9xT56mt6xEjM0n++P8lR+KGc+6UvV20Lo2zDot2wgIO
+	 cP9WLAesAfzQwAtZQVS+lR8BMMdekrYOi8q7i+c86BH2L95kEdnoS+tcoim43/ke7881u
+	 4+5rWQa58ug2SHWQEgCt4VeT4sIg4tGHxF0N+qdL6rvHE7ScT4Pt2/zHd/xl9H5715LPq
+	 tffsScGlq/sUg8Td3pmftrWg1eECVJBQwGl7eABFL+Jwkec4VYc6nUOCzk6Fn8NDgnqup
+	 4p3+M8rGBe4cNeqdeltLGh17kFLxvnuoBxKOGhzmGZaAw68rjs6t2QM+1sLbd/uDnSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796874465;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=+zFhUeTSxjCFc3i5yFp1tHtTiV0kR9VDWHKHuH1zxiU=;
-	b=o1x2MZ3gwVBFDGtel+cwSk+9NZw8cx/b1Hz/Sp1syBIaJP+5AB1Nj4EK+LG++STBLuoU
-	 HY9yc5wOsZrBuxwOmzwALmN2sLmfzLVjJ2KqOQP9ei6MkX0Va99yCe5Oj6+47EmXVaENr
-	 Ax8KUjBMt9whYU8IvHyL05ukyFA1Tw/rM0lZWIpipM5u9MDgUyBeSJFEM+z7ePNexmwvj
-	 AOXykQyDxIZEjfkrjHYG5M9DMfL7Jyaf8j5e7j8EF4O4k04iz/XsfcU1EZX4Cwe7+GHsa
-	 UN8dk1ioG3AA3cZx8QwnQLY7ffnWarN4fhkIzBVD+8bY+NoU818y9GpgxjTNoPaKp8w==
+	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
+	b=ZMyL/uYpCpbKSmNSHPya6hWfiMc3L7N4vRZHM3PSgpEl/fOB2eNJrggwtmh6aDvxQWC2
+	 kGNYtcrQeGKSpu7VWRJ55Iba3azpzx9jbEnDpf3+0RRTgHtpLN3y+56cnve1uhHvb8apS
+	 ZxQzAmCI87HxZNPnUx1ls9duw9h963NBdnKw8zhQ3Q+YsZey2GdWeN59J7Afs1gPkQqj1
+	 WhGWQ29DW80+ubHLLlBdt+/sDZA4tv8Y60TfJSIYjVYcgE/K48zjqd2Hp6DBq/JcSvJ77
+	 q9ubUklDp3jIeGBJzBo/BWJd4uyBg1aJz0JVTKFA+hCV1X9IBxawAXysnSN6H/O+LeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=r8N9UX4T;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84155606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADC1606A32F;
 	Thu, 10 Dec 2026 03:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84155606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADC1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=r8N9UX4T
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=+zFhUeTSxjCFc3i5yFp1tHtTiV0kR9VDWHKHuH1zxiU=;
-	b=r8N9UX4TkxUvxxUUGhN2PLIdbs9O3rqCDqSxhg7NKM70DU8q146R28GCnnA6a4Sx7JY3XxlHC
-	VusgaBXCteDMSXZXJa36k9LKcM4jkwa5nvyL81aH3Z/Y2LpWtRz1/LB4pSxEb2NGXlNGyFOSarr
-	qiBCrb9dmMK2LBuJYW4xXsg=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXF6v8wz1prKb;
-	Thu, 10 Dec 2026 11:46:05 +0800 (CST)
+	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
+	b=LeQwdDz5FC7reOl3E5A+VCrAvCrm6r6kS7YbtcZvRikfjbgL23DDKhueaEb/7PED16xVJQNls
+	+eI/NdgPShHGmhae07DmIPsb6VBndEr476tnU034sRfYbzhEtF3rEIGpkh9IgJ5+K0/8fgFz5GA
+	ZVSRCMSHXopwyUyE8NX8ogw=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXC3p6Bz1K96w;
+	Thu, 10 Dec 2026 11:46:03 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9C7D920333;
-	Thu, 10 Dec 2026 11:47:34 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id F36964057C;
+	Thu, 10 Dec 2026 11:47:31 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:33 +0800
+ 2026 11:47:31 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,12 +60,10 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 5/8] fs/resctrl: Serialize mount and unmount
-Date: Thu, 10 Dec 2026 11:47:35 +0800
-Message-ID: <20261210034738.4151622-6-ruanjinjie@huawei.com>
+Subject: [PATCH v9 0/8] fs/resctrl: Fix some resctl bugs related to mpam
+Date: Thu, 10 Dec 2026 11:47:30 +0800
+Message-ID: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
-References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,95 +78,104 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-resctrl serializes mount and unmount only using rdtgroup_mutex, which
-the unmount drops before it returns. Anything an unmount has to do
-after that, such as waiting for a worker that takes rdtgroup_mutex,
-can then race with a new mount.
+Fix resctrl RMID allocation to report a retryable -EBUSY only when
+the target CLOSID actually has RMIDs in limbo.
 
-Add resctrl_mount_lock, held across the whole of resctrl_unmount() and
-across rdt_get_tree() up to kernfs_get_tree(). The lock is dropped
-before kernfs_get_tree() because its failure path calls
-resctrl_unmount(). The lock nests outside cpus_read_lock and
-rdtgroup_mutex. resctrl_mounted is now updated while holding both this
-lock and rdtgroup_mutex.
+Split the domain-offline path out so it releases busy RMIDs without
+allocating a monitor context it never uses.
 
-Link: https://lore.kernel.org/all/20261019205031.16977-19-tony.luck@intel.com/
-Suggested-by: Tony Luck <tony.luck@intel.com>
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
-- This is the lock part of Tony Luck's "arm,x86,fs/resctrl: Enumerate
-  AET on every resctrl mount", without the AET hooks.
----
- fs/resctrl/rdtgroup.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Also unmount resctrl with the CDP state it was mounted with to fix
+another bug with mpam cdp.
 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index be009576d1c9..da66b9415679 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -33,6 +33,9 @@
- /* Mutex to protect rdtgroup access. */
- DEFINE_MUTEX(rdtgroup_mutex);
- 
-+/* Mutex to serialize mount and unmount. */
-+static DEFINE_MUTEX(resctrl_mount_lock);
-+
- static struct kernfs_root *rdt_root;
- 
- struct rdtgroup rdtgroup_default;
-@@ -48,7 +51,10 @@ LIST_HEAD(resctrl_schema_all);
-  */
- static LIST_HEAD(mon_data_kn_priv_list);
- 
--/* The filesystem can only be mounted once. */
-+/*
-+ * The filesystem can only be mounted once. Can only be updated
-+ * while holding both resctrl_mount_lock and rdtgroup_mutex.
-+ */
- bool resctrl_mounted;
- 
- /* Kernel fs node for "info" directory under root */
-@@ -3147,6 +3153,7 @@ static void resctrl_unmount(void)
- {
- 	struct rdt_resource *r;
- 
-+	mutex_lock(&resctrl_mount_lock);
- 	cpus_read_lock();
- 	mutex_lock(&rdtgroup_mutex);
- 
-@@ -3170,6 +3177,7 @@ static void resctrl_unmount(void)
- 	resctrl_mounted = false;
- 	mutex_unlock(&rdtgroup_mutex);
- 	cpus_read_unlock();
-+	mutex_unlock(&resctrl_mount_lock);
- }
- 
- static int rdt_get_tree(struct fs_context *fc)
-@@ -3183,6 +3191,7 @@ static int rdt_get_tree(struct fs_context *fc)
- 
- 	DO_ONCE_SLEEPABLE(resctrl_arch_pre_mount);
- 
-+	mutex_lock(&resctrl_mount_lock);
- 	cpus_read_lock();
- 	mutex_lock(&rdtgroup_mutex);
- 	/*
-@@ -3288,6 +3297,7 @@ static int rdt_get_tree(struct fs_context *fc)
- 	rdt_last_cmd_clear();
- 	mutex_unlock(&rdtgroup_mutex);
- 	cpus_read_unlock();
-+	mutex_unlock(&resctrl_mount_lock);
- 
- 	ret = kernfs_get_tree(fc);
- 	/*
-@@ -3320,6 +3330,7 @@ static int rdt_get_tree(struct fs_context *fc)
- out:
- 	mutex_unlock(&rdtgroup_mutex);
- 	cpus_read_unlock();
-+	mutex_unlock(&resctrl_mount_lock);
- 	return ret;
- }
- 
+And do not allow monitor group move when the RMID index changes.
+
+These fixes are split out of the v10 Narrow-PARTID series below.
+        https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+
+Changes in v9:
+- Add "fs/resctrl: Serialize mount and unmount", so the unmount's drain
+  cannot cancel a worker a new mount has queued (Reinette).
+- Stop the limbo handler for the whole unmount: drain it at the end of
+  the unmount and do not queue it again until the next mount (Reinette).
+- Decide RMID rebuild from the CDP state the mount asks for, before it
+  is applied, so a mount that fails after enabling CDP is not missed
+  (Reinette).
+- Skip the rebuild without a monitor domain or the occupancy event, and
+  drop the leftover v7 comment (sashiko).
+- Drop "fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting";
+  the rebuild no longer runs from setup_rmid_lru_list().
+- Rebuild the dirty RMIDs from cqm_resume_limbo_handler(), before it
+  restarts the handler, so a mount that fails earlier leaves the request
+  for the next one.
+- Describe the cost of checking every RMID (Reinette).
+- Reword the subject and changelog of "Separate from arming the limbo
+  handler" (Reinette).
+- v8: https://lore.kernel.org/all/20261208120853.4042454-1-ruanjinjie@huawei.com/#t
+
+Changes in v8:
+- Allocate the RMID LRU list after the CLOSIDs are set up (Reinette).
+- Record the CDP state when the RMID LRU list is first built, and keep
+  it as a bool (Reinette).
+- Mark the RMIDs dirty without arming the limbo handler (Reinette).
+- Walk the free list instead of all RMID index (Reinette).
+- Cancel any limbo worker the unmount left queued on every domain (Reinette).
+- Drop unnecessary cc stable for mpam CDP related bugfix (Reinette).
+- Adjust the patch order to make cc stable patch first (Reinette).
+- Update the commit message and comment (Reinette).
+- v7: https://lore.kernel.org/all/20261126095038.2276975-1-ruanjinjie@huawei.com/
+
+Changes in v7:
+- State that the stale assignments have no visible effect for clear
+  the CDP state after the cleanup (Ben).
+- Remove unnecessary line break (Ben).
+- Recreate the dirty RMIDs when the CDP state changes (Ben, Reinette).
+- Add reviewed-bys.
+- v6: https://lore.kernel.org/all/20261119094858.813874-1-ruanjinjie@huawei.com/
+
+Changes in v6:
+- Drop the moveable_mon_group interface to be discussed widely.
+- Updated variable and function name, commit message, comments (Reinette).
+- Remove cdp hook and instead check whether all resource CDPs are
+  enabled and add a comment (Reinette, Ben).
+- Add reviewed-by.
+- v5 RESEND: https://lore.kernel.org/all/20261110133938.3768632-1-ruanjinjie@huawei.com/
+
+Changes in v5:
+- Update and split the patch as Reinette and Ben suggested.
+- Adjust the commit message.
+- Add Reviewed-by.
+- Link to v4:
+  - https://lore.kernel.org/all/20261105070934.2258613-1-ruanjinjie@huawei.com/
+  - https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
+
+Changes in v4:
+- Fix the unmount resctrl bug as Reinette suggested.
+- Adjust the commit message.
+- Add Reviewed-bys.
+- Link to v3:
+  - https://lore.kernel.org/all/20261031063634.1678345-1-ruanjinjie@huawei.com/
+  - https://lore.kernel.org/all/20261031094616.1691026-1-ruanjinjie@huawei.com/
+
+Jinjie Ruan (7):
+  fs/resctrl: Report a temporary RMID shortage per CLOSID
+  fs/resctrl: Do not allocate a monitor context when releasing limbo
+    RMIDs
+  fs/resctrl: Clear the CDP state after the cleanup
+  fs/resctrl: Serialize mount and unmount
+  fs/resctrl: Stop the limbo handler while resctrl is unmounted
+  fs/resctrl: Separate marking an RMID busy from arming the limbo
+    handler
+  fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
+
+Peter Newman (1):
+  fs/resctrl: Disallow monitor group move when the RMID index changes
+
+ Documentation/filesystems/resctrl.rst |   8 +-
+ fs/resctrl/internal.h                 |   8 +-
+ fs/resctrl/monitor.c                  | 267 ++++++++++++++++++++++----
+ fs/resctrl/rdtgroup.c                 |  47 ++++-
+ 4 files changed, 282 insertions(+), 48 deletions(-)
+
 -- 
 2.34.1
 
