@@ -1,114 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930313;
-	b=34tYomqKSTEP9ErNEFay3yCdCy5RiFEthDnNqbL/Zpkbc93DBRHacmt1O+3oGw7Ywv7D
-	 VnMUt/LP60Cx9eNTQJUrdGlnq1ixhBWDlTnnLQplzZ8/Wy+BVc/QG0IfeBM52tgb2PN2H
-	 mvM5bZszXlkB8fNBVnOnbJaZxfplyEvXTB6Zn1IBJdpucswz2R1dpVWVI5f/4woBSr2oR
-	 JrltrfyQ/UAVkzVGY14OvCYzVrBMTavRn4OKC8RLIECanlGy2Xhro0he9Qj5Y/7bMdF9U
-	 d2NssJHM5darhtXB8BfaxfelzPUekmXjyxeS7lknGtzeR5G8d5BcWIqsyeXEBuF+TgA==
+	t=1796931542;
+	b=Ldv3HVGbEMq2OxcWUAr1CdJKLVcv0pOJJeL9vSatyX2DlAEZAXHTZhf9GJ/IIy23kspK
+	 SfE9vP9FDm8qtN34+buKLvPjN1j2p2TGbW/ZDQMA586GOp2cP9HCQJFZt0evmWGFkcd+/
+	 pQ+ReOHkaWVqAy33870iieYRLKBKGEf0g7xiB95bJxhtUSA65KrTcsN62Kw+h0anXS88J
+	 z4d6LHPt1Ls+irfoUDpIpV69fpU0BhYD6z7JpM+rF3YyZ/15kWPDYaq28denyBfxjcEBT
+	 quDoh88UX61CnTDDE6nf2CBwH8Ol3+YvUldz0lEInRxulLTzXoAPZpRrD1o/yJ5B34Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930313;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
-	b=NUr5Emep4fOwlIWEHQOPMMVYtV/4tyagEDGiMFr1n+4ykZScCWpxzCCXvIswMrGDmsx4
-	 TsBaBvimQTXLYwzy9PmBr4QkPN2d7Vl6kgJy+mGkCqNZXe1VViNNCxm0GQqbdgPuwwMa3
-	 UbW0kob/04sKrAY9sFKO+sGKBRRZ0u77p6Pp1crPQ0IfpLPuLxr+KEJq3hDCbtEIvC8E3
-	 9qV4iD2e6RIiN3QenwAjEcscyMfEX2x8OynUT30j1VRDfuXKwmdbXV/Do08dsQD1JrG0X
-	 MAyAV0Rm8i4ToSOK7o9IUtojFrl9D8LCCuQ1BhJnmXf1/fNzKpPF7uuGGVkAu+vQnZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931542;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=W1qLtHFyemO/lIFL6brqdlSnpYov4C0IXsqfHknr4u8=;
+	b=4otqSkNNbid4FYfVDa7Lx2q73+TSZmCQ1KN7DDLrfMYaxkBd/zr4fK1+o1tBA+9Dv8Y6
+	 AU8Vh8+f6anCngRMLUMtkDsyjuosyH5cYhAZ2YldZHIKYulj845rDS/Afu/934nHxs+3V
+	 Y/OX5NNXcMZ5E/d7O7+B/KEhyGnV703eq/RrLxDZCJADvmNpWOGyt2sRY4ce5YntUrBPw
+	 3LhTX0gJ6248ucWNR3aLpabHm6zf+CuhQcC0d3Ovs2ARoJi+rJQvO3BwKWDhg+qzkI5Nx
+	 Unc1r2wIuvSs19zP9vVYXyL5/EVFEV4Kb9GUZob0hW7bHqsRPYksM0UmP+GkdLlKBbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tk154.de;
+	spf=pass smtp.mailfrom=tk154.de;
+	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=FSXtmaGr;
+	arc=none smtp.remote-ip=85.220.189.104
+Received: from smtp9.goneo.de (smtp9.goneo.de [85.220.189.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2D500606A31A;
-	Thu, 10 Dec 2026 19:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9810F606A327;
+	Thu, 10 Dec 2026 19:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9810F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tk154.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tk154.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BCC11F0092B;
-	Thu, 10 Dec 2026 19:18:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796930313;
-	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FSW4pitHs3vMqdwhBW+BPUTtC/v+g1WQrrdiQ+uo71W9n2PqkSos5R0OdHCkpA9im
-	 0lSDSS/xHzBN6fjBmMP0TQL63ZfrxMr6Yw7v9SiRef5u5c1C1ToH0FsQZvABb33Pbj
-	 p1H6twlSJD+I9dakaLJuUyGIdgbQApVHytParAG2Y8LBae8/hAaOGMvn0WJ2Sih02J
-	 tnhIuMMpxemkmT4lJb/RKq4Ek6qFn1M98MV6aQqyON7e/qffKbtGmGJRbATKcTJsx1
-	 5z6czMjRaW5j53EPJO2TgzE2IdK9sW0OIH8u3dSv9e1mujtGfDJIkFz7JWsAEasYvH
-	 zfeYnazdDgt5g==
-Date: Thu, 10 Dec 2026 21:18:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=FSXtmaGr
+Received: from hub2.goneo.de (hub2.goneo.de [85.220.129.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by smtp9.goneo.de (Postfix) with ESMTPS id 1BEFF240510;
+	Thu, 10 Dec 2026 20:38:53 +0100 (CET)
+Received: from hub2.goneo.de (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPS id 560582400ED;
+	Thu, 10 Dec 2026 20:38:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tk154.de; s=DKIM001;
+	t=1796931531;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=W1qLtHFyemO/lIFL6brqdlSnpYov4C0IXsqfHknr4u8=;
+	b=FSXtmaGrQ7XK9CyXWo0beEdlQHdUa8IgcimmdcH0y6AD1fhv8/JdPqmRYrFRUfeObkMvoI
+	8fiWpQw7o9mVfNIU6IqIFU9L3YIMkeI5nC3eosi38iQd/R4jxWh4QMgmDWgkwltSao5oHH
+	9l2vWuDt1A5BabRLtqJNxoYG2zaWEZDuP4y9zzRmFI15HUwamatBHaXyHTmvhJFDx1ipu6
+	aYwFdou0vNZAVE7Qpj5ymrAwLsI/N9JFgPSIwOYQWr2W9hTUW97sAUmn9EvAYoGqPMczFT
+	ko20nkxPwfBTr85Gub3aSsiig5ydGTP/p+TaXFDEGnqLDqmb5WCtZ/6xS4yyKg==
+Received: from CASE (unknown [195.37.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPSA id 7A1A0240115;
+	Thu, 10 Dec 2026 20:38:50 +0100 (CET)
+From: Til Kaiser <mail@tk154.de>
+To: netdev@vger.kernel.org
+Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axr7BcCcQtp38e02@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
- <axr0NyxXtY4UpjH1@kernel.org>
- <axr1IIQ1PW3blocC@kernel.org>
+	Lei Wei <quic_leiwei@quicinc.com>,
+	Suruchi Agarwal <quic_suruchia@quicinc.com>,
+	Pavithra R <quic_pavir@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Til Kaiser <mail@tk154.de>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add IPQ5332 support
+Date: Thu, 10 Dec 2026 20:38:16 +0100
+Message-ID: <20261210193823.1419650-2-mail@tk154.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210193823.1419650-1-mail@tk154.de>
+References: <20261210193823.1419650-1-mail@tk154.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,55 +102,217 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axr1IIQ1PW3blocC@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-UID: 854b5f
+X-Rspamd-UID: d0ba4a
 
-On Thu, Dec 10, 2026 at 08:53:24PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 08:49:32PM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
-> > > And stop brain-storming solutions on-list.
-> > 
-> > Thanks for the response. I'll go this through and improve the test that
-> > I've been developing for artificial concurrent runs so that the state
-> > graph has chance to end up some of the conditions. By doing that the
-> > feature will improve along the way, or shows that it is not feasible.
-> > 
-> > I'll make the test itself run with mainline, with runfd, and later on
-> > with cells.  I can test runfd and cells even  with the same running
-> > kernel, which gives fourth test target.
-> > 
-> > Some of the issues in this patch set that you mentioned have been fixed
-> > but it is not the main focal point anymore. It can passively improve
-> > in the process.
-> > 
-> > I have a few possible bugs written down that I need recheck outside of
-> > this feature (or actually source is yet to be confirmed). One of more
-> > obvious looking I posted already yesterday for vdso/timens, which popped
-> > up by reading call traces of test, not through failing test. Sent it
-> > just in case, not 100% sure but at least Sashiko confirmed it.
-> 
-> Or browsing source code while going to through call graph of successful
-> runs to be exact. Not a merit of the test since I just by chance found
-> it but good reference point for improving the concurrent version, like
-> are all the remarks you made.
+IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
+panel ports instead of six and four interconnect paths instead of seven.
 
-It would require more time to fully agree or disagree on everything, and
-when I do that I use testing route rather than this route. The only part
-that I disagree without proper investigation at first is that no effort
-was done but it is not relevant and I'm fine for you think to have an
-opposite opinion on that. However, I don't think this is 100% true
-fact, that's all.
+Add the qcom,ipq5332-ppe compatible and constrain the interconnects
+and port nodes per SoC. Apply the port-count limit to both container
+and port naming forms.
 
-When trying out Chromium it was still nice to be able to easily reorder
-the initialization path so that the the end point for namespace
-configuration is clone3(). Something is definitely needed to make this
-possible. And it does not have to be runfd().
+IPQ5332 also needs the GCC IM sleep clock. Keep the shared EDMA sys
+and apb resets, and constrain the PPE clock counts per SoC.
 
-Also the myriad ways people use namespaces improperly is a large mass as
-a whole, which cannot be ignored given low cost of exploitation. I'm
-more interested on this mass, not proper use of OCI runtimes, and
-hopefully we'll get there. I'm not living inside data center, and
-at home most "smart" gadgets is part of this myriad category.
+IPQ5332 EDMA has 24 TX/completion rings, 16 RX descriptor rings and eight
+RX fill rings, so the full EDMA interrupt set comprises 49 interrupts.
+Constrain the interrupt counts and ring names per SoC as well.
 
-Br, Jarkko
+Signed-off-by: Til Kaiser <mail@tk154.de>
+---
+Changes since v2:
+- Dropped Krzysztof Kozlowski's Reviewed-by: the reviewed binding used
+  positional EDMA resets. This version uses the named sys and apb resets
+  already in net-next.
+
+  .../bindings/net/qcom,ipq9574-ppe.yaml        | 91 +++++++++++++++++--
+ 1 file changed, 83 insertions(+), 8 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+index 96e9b9420892..f3708a33ce47 100644
+--- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
++++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+@@ -74,6 +74,10 @@ description: |
+     +------->|             QCA8075 PHY             | | PHY4  | | PHY5  |
+      (clock) +-------------------------------------+ +-------+ +-------+
+ 
++  IPQ5332 uses the same PPE architecture with two front panel ports and two
++  UNIPHY (PCS) instances. Its Ethernet datapath has a CPU port (port0) and
++  two GMAC/XGMAC ports (port1 and port2).
++
+   The IPQ5424 PPE reuses the same switch core, but wires up only 3
+   front panel ports (GMAC0-2) and the single EDMA FIFO interface; it
+   has no EIP FIFO and no ports 4-6.
+@@ -81,6 +85,7 @@ description: |
+ properties:
+   compatible:
+     enum:
++      - qcom,ipq5332-ppe
+       - qcom,ipq5424-ppe
+       - qcom,ipq9574-ppe
+ 
+@@ -88,18 +93,22 @@ properties:
+     maxItems: 1
+ 
+   clocks:
++    minItems: 4
+     items:
+       - description: PPE core clock
+       - description: PPE APB (Advanced Peripheral Bus) clock
+       - description: PPE IPE (Ingress Process Engine) clock
+       - description: PPE BM, QM and scheduler clock
++      - description: PPE sleep clock from GCC
+ 
+   clock-names:
++    minItems: 4
+     items:
+       - const: ppe
+       - const: apb
+       - const: ipe
+       - const: btq
++      - const: sleep
+ 
+   resets:
+     maxItems: 1
+@@ -110,15 +119,15 @@ properties:
+     description: PPE switch miscellaneous interrupt
+ 
+   interconnects:
+-    minItems: 5
++    minItems: 4
+     maxItems: 7
+     description:
+-      The number of interconnect paths depends on compatible, 5 paths for
+-      qcom,ipq5424-ppe and 7 paths for qcom,ipq9574-ppe, enumerated in the
+-      allOf conditionals below.
++      The number of interconnect paths depends on compatible, 4 paths for
++      qcom,ipq5332-ppe, 5 paths for qcom,ipq5424-ppe and 7 paths for
++      qcom,ipq9574-ppe, enumerated in the allOf conditionals below.
+ 
+   interconnect-names:
+-    minItems: 5
++    minItems: 4
+     maxItems: 7
+ 
+   ethernet-dma:
+@@ -127,7 +136,9 @@ properties:
+     description:
+       EDMA (Ethernet DMA) is used to transmit packets between PPE and ARM
+       host CPU. There are 32 TX descriptor rings, 32 TX completion rings,
+-      24 RX descriptor rings and 8 RX fill rings supported.
++      24 RX descriptor rings and 8 RX fill rings supported on IPQ9574 and
++      IPQ5424. IPQ5332 supports 24 TX descriptor rings, 24 TX completion
++      rings, 16 RX descriptor rings and 8 RX fill rings.
+ 
+     properties:
+       clocks:
+@@ -151,11 +162,11 @@ properties:
+           - const: apb
+ 
+       interrupts:
+-        minItems: 65
++        minItems: 49
+         maxItems: 65
+ 
+       interrupt-names:
+-        minItems: 65
++        minItems: 49
+         maxItems: 65
+         items:
+           oneOf:
+@@ -168,6 +179,7 @@ properties:
+           Interrupts "rxfill_[0-7]" are the Ethernet DMA RX fill ring interrupts.
+           Interrupts "rxdesc_[0-23]" are the Ethernet DMA RX Descriptor ring interrupts.
+           Interrupt "misc" is the Ethernet DMA miscellaneous error interrupt.
++          On IPQ5332, only "txcmpl_[0-23]" and "rxdesc_[0-15]" are supported.
+ 
+     required:
+       - clocks
+@@ -233,6 +245,49 @@ required:
+ 
+ allOf:
+   - $ref: ethernet-switch.yaml
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,ipq5332-ppe
++    then:
++      properties:
++        clocks:
++          minItems: 5
++        clock-names:
++          minItems: 5
++        interconnects:
++          items:
++            - description: Bus interconnect path leading to PPE switch core function
++            - description: Bus interconnect path leading to PPE register access
++            - description: Bus interconnect path leading to QoS generation
++            - description: Bus interconnect path leading to timeout reference
++        interconnect-names:
++          items:
++            - const: ppe
++            - const: ppe_cfg
++            - const: qos_gen
++            - const: timeout_ref
++        ethernet-dma:
++          properties:
++            interrupts:
++              maxItems: 49
++            interrupt-names:
++              maxItems: 49
++              items:
++                oneOf:
++                  - pattern: '^txcmpl_(1?[0-9]|2[0-3])$'
++                  - pattern: '^rxfill_[0-7]$'
++                  - pattern: '^rxdesc_([0-9]|1[0-5])$'
++                  - const: misc
++      patternProperties:
++        "^(ethernet-)?ports$":
++          patternProperties:
++            "^(ethernet-)?port@[0-9a-f]+$":
++              properties:
++                reg:
++                  minimum: 1
++                  maximum: 2
+   - if:
+       properties:
+         compatible:
+@@ -240,6 +295,16 @@ allOf:
+             const: qcom,ipq9574-ppe
+     then:
+       properties:
++        clocks:
++          maxItems: 4
++        clock-names:
++          maxItems: 4
++        ethernet-dma:
++          properties:
++            interrupts:
++              minItems: 65
++            interrupt-names:
++              minItems: 65
+         interconnects:
+           items:
+             - description: Bus interconnect path leading to PPE switch core function
+@@ -266,6 +331,16 @@ allOf:
+             const: qcom,ipq5424-ppe
+     then:
+       properties:
++        clocks:
++          maxItems: 4
++        clock-names:
++          maxItems: 4
++        ethernet-dma:
++          properties:
++            interrupts:
++              minItems: 65
++            interrupt-names:
++              minItems: 65
+         interconnects:
+           items:
+             - description: Bus interconnect path leading to PPE switch core function
+-- 
+2.56.1
