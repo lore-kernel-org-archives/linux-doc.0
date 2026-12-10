@@ -1,72 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910117;
-	b=GpSXEneDerICEhTS52X3d7a1owLPMvLZvfVn49nhxwJrDhE6tvNKO4zkRCtHqR/n5Kbg
-	 4HAWWIB4VVbGPHejukCpBMu6riti43EsdvLk+qE25ea1IrPfjEojxOcc738GxYTWWhQU0
-	 SsDTm06nzDCSFcf4bAjlUCFOQ4cLwWoota5Ag5Sl/NCO/T24XEgnJxwIIw2ChKlT6ILOv
-	 YlMqoLpMwKu5CGMQp2Khcfv+BZgeNmeG30lvxyxNaCrCbbHIs7fqZzZaniA1qdUfQJ9/9
-	 5j6g4HNNvB803rn7xXa3HFmb5WYPvOusPAfInjMspyYv8jDsF2Nqr0iWEkpSF0mPn1A==
+	t=1796910192;
+	b=RZ8+Vhwn6IAUSiju0qgmk5Lgmxc4jlAF1+PbnKL+dcJscNOwjbMG1ymjZUMaIGEE/t/7
+	 ZA7MjQvNIoAbreLBHxizJd4s7Vke7mY+ooDTabxmcSYn0sivDUM2K6wWZotSqGzoPAj0A
+	 VQAuFcEorSricYa0k8TqtL17phTxuoX0fefhODPAsEZN7E3MZpuzJim1EdgQ0sTW29oPr
+	 oWFg5PNaWt+Lou2AhQ5OHSFepjp9a5sSkjhYYzJBO9mnyTR/WkaIcMGu8Kpj69vxak7zX
+	 YTO9LZkHLcX9j77+CGK7lNlTd7FZNafdHxlZ3a7z0bM87W6qnP7hYEsL5C1T1SOePBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910117;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
-	bh=Ds6Un9F5xAM/q2v+P41vbiOUhK6oHPYaIfeb+yz1/iw=;
-	b=RH6RDqy93qWosoJeA4Qv/Axh/DeMI2O5t6gw20XPUiMVYNW/tU0RMAwl0+mbKSBlFlge
-	 neD0ua7s9IwLQs5b0ckxs7d3QZnf3nrzAQfIrdwoyASfoSrFVi9Jqfi9v7taKLSwnETnW
-	 9IxephaytOucaKOhKNWQazzpKB49vUcgZMAqGOx/tihXwnC4azGRUTQQ29ZGe/pla62wM
-	 c9ucJA+A+WWbaKQ5eShwQfJ2dyNSW4ao99pJ+5HHe3ObfdrQAlRmfFWjaWK0dBEIhCLq6
-	 2ajSqR9WMvQO2JrKgr+oQ4BAop/Eu+HZwPblQvf5mAzskkyGd+YuF63/ygAyfXAT1iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910192;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:
+	 X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=HNZCIOu1P0mEosAQ3Ij0Utis0/9P5F33Aql4Hu6CKNXwtPxeT6fiqiAkLdO6uSsMacs6
+	 +vbhOHcM0TFDOIIgZeKukyCOrbOe6v02u4gj1EcS9ok0STo9TGFfCujbBEkL+8Rls9hk0
+	 dykC52sUTREcTDOw0AnxKpdOumA0YFR2yjwgxKzozkWcrFoIm3Q2IhYv2XWKRDjcS3dUQ
+	 ekfq1dhk/cJB3+LvlmbX4lscAIIPdfjAMjfYCjWykt9/ldRdDebrmiwpIUkbxHs9ZAtOw
+	 qJnfrlGotVgtVxEtO2YNFrgOeX1LIBQrjSV73m2TWIJTaNJzDxPhA646OUXz7Lxt6Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	arc=none smtp.remote-ip=185.136.65.227
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D2E606A33C
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 13:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D2E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612101341426ba546ce2000020737
-        for <linux-doc@vger.kernel.org>;
-        Thu, 10 Dec 2026 14:41:42 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=Ds6Un9F5xAM/q2v+P41vbiOUhK6oHPYaIfeb+yz1/iw=;
- b=ROPJ745hc+Zo8nhlxC05m1ohxr7oLK7M7wOi4OvZtPSx/UDf8r3LbIoYZEI+sSszD+C5jN
- sBdIa/ai4jqV2OqsSdI9+32m8K3R+mbza7rRpq8ptHycoavwAoS6XwbFRYG7BW5Tja3bDK6S
- DHmoR9NR+v/4nd/kCvxWMIlBwJkp1VaG4shipFH0NnHsXy9DUCQhRQ/M2tF5umXq6Q6oncsK
- pYXQtLOQlUwKo4U/Fyswq3sDVCDTmNlcDUolo/dNphgsdAcUGz6bPLyuwuTlrQ5v7W4TKVVo
- VmTw6Se5BZ9uc+H5YCs7Bp6Rn8cm5OS3SuVmQZFDM/G0k+U39nmbSbag==;
-Message-ID: <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
-Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
- runtime-isolated CPUs
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: Kris Pan <kris.pan@intel.com>, tglx@kernel.org, maz@kernel.org,
- 'Sebastian Andrzej Siewior' <bigeasy@linutronix.de>, John Ogness
- <john.ogness@linutronix.de>
-Cc: mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com,
- hpa@zytor.com, 	x86@kernel.org, peterz@infradead.org, frederic@kernel.org,
- juri.lelli@redhat.com, 	vincent.guittot@linaro.org, longman@redhat.com,
- tj@kernel.org, corbet@lwn.net, 	linux-doc@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, 	kuba@kernel.org,
- pabeni@redhat.com, netdev@vger.kernel.org, joro@8bytes.org, 
-	will@kernel.org, robin.murphy@arm.com, dwmw2@infradead.org, 
-	baolu.lu@linux.intel.com, vasant.hegde@amd.com,
- suravee.suthikulpanit@amd.com, 	iommu@lists.linux.dev,
- haiyangz@microsoft.com, wei.liu@kernel.org, 	decui@microsoft.com,
- linux-hyperv@vger.kernel.org, bhelgaas@google.com, 	lpieralisi@kernel.org,
- linux-pci@vger.kernel.org, steve.wahl@hpe.com, 	bigeasy@linutronix.de,
- clrkwllms@kernel.org, linux-rt-devel@lists.linux.dev, 	radu@rendec.net,
- linux-kernel@vger.kernel.org, Jan Kiszka <jan.kiszka@siemens.com>
-Date: Thu, 10 Dec 2026 14:41:40 +0100
-In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93862606A31A;
+	Thu, 10 Dec 2026 13:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93862606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2G6Y8AXY
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A626B1F7C3;
+	Thu, 10 Dec 2026 13:43:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796910189; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=1fOatb3GEsO42sPx3QsPFefKihfduHH4izvotptMQHbzkc511PW3K1k/VXZFTCtD4gWUXe
+	bAixrOdlpRCTuGxmVxLVohlXDHygnK4N3cbpcYYlbf4ouQyDqAry60IwgxHqTbNZWyzlXO
+	w0quxW86lgd/aliUmthiqLFmAAE1I1E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796910189;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=2G6Y8AXYqrkGt3R5Ph40UA2TNAOh5knEzE1filxAT+tu8K7ZhNwoV0+in2eXr6qZvEUECo
+	zmHvIh35o7h7QGBQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=1fOatb3G;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=2G6Y8AXY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796910189; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=1fOatb3GEsO42sPx3QsPFefKihfduHH4izvotptMQHbzkc511PW3K1k/VXZFTCtD4gWUXe
+	bAixrOdlpRCTuGxmVxLVohlXDHygnK4N3cbpcYYlbf4ouQyDqAry60IwgxHqTbNZWyzlXO
+	w0quxW86lgd/aliUmthiqLFmAAE1I1E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796910189;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Si2Lf92IP/+qoCZ1hNGYCfJxPxKyMcD3XKcyiH6qDpQ=;
+	b=2G6Y8AXYqrkGt3R5Ph40UA2TNAOh5knEzE1filxAT+tu8K7ZhNwoV0+in2eXr6qZvEUECo
+	zmHvIh35o7h7QGBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 16E6213527;
+	Thu, 10 Dec 2026 13:43:09 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id MKbfNWysGmtPRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 13:43:09 +0000
+Date: Thu, 10 Dec 2026 14:43:08 +0100
+Message-ID: <877bhh8d5f.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>,
+	zhanjun@uniontech.com,
+	kernel@uniontech.com
+Subject: Re: [PATCH RFC v2 2/4] ALSA: usb-audio: move fixed mixer range quirks into a table
+In-Reply-To: <20261210-sound-rfc-v2-2-945612822bbf@linux.dev>
+References: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
+	<20261210-sound-rfc-v2-2-945612822bbf@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,94 +120,130 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: A626B1F7C3
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,linux.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -12.51
 
-Hi John, Sebastian, Kris,
+On Thu, 10 Dec 2026 05:54:23 +0100,
+Cryolitia PukNgae wrote:
+> 
+> Many USB mixer range quirks in volume_control_quirks() match a device
+> and control name and assign fixed minimum, maximum or resolution
+> values. Adding another such quirk requires another branch.
+> 
+> Represent these corrections as a table of USB IDs, control name
+> patterns and range values. Use glob_match() so that plain names retain
+> exact matching and patterns surrounded by '*' retain the existing
+> substring matching. Keep the first-match order and use a bit mask to
+> specify which values to override.
+> 
+> Leave quirks that require conditions on the reported value in
+> volume_control_quirks(), along with the existing microphone resolution
+> quirk flags. Apply these before looking up the static table.
+> 
+> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+> ---
+>  sound/usb/Kconfig |   1 +
+>  sound/usb/mixer.c | 279 +++++++++++++++++++++++++++++++-----------------------
+>  2 files changed, 159 insertions(+), 121 deletions(-)
+> 
+> diff --git a/sound/usb/Kconfig b/sound/usb/Kconfig
+> index b4588915efa1..8e46bf822e31 100644
+> --- a/sound/usb/Kconfig
+> +++ b/sound/usb/Kconfig
+> @@ -17,6 +17,7 @@ config SND_USB_AUDIO
+>  	select SND_PCM
+>  	select SND_UMP if SND_USB_AUDIO_MIDI_V2
+>  	select BITREVERSE
+> +	select GLOB
+>  	select SND_USB_AUDIO_USE_MEDIA_CONTROLLER if MEDIA_CONTROLLER && (MEDIA_SUPPORT=y || MEDIA_SUPPORT=SND_USB_AUDIO)
+>  	help
+>  	  Say Y here to include support for USB audio and USB MIDI
+> diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
+> index cbc91746c619..05998d20a2be 100644
+> --- a/sound/usb/mixer.c
+> +++ b/sound/usb/mixer.c
+> @@ -28,6 +28,7 @@
+>   */
+>  
+>  #include <linux/bitops.h>
+> +#include <linux/glob.h>
+>  #include <linux/init.h>
+>  #include <linux/list.h>
+>  #include <linux/log2.h>
+> @@ -53,6 +54,128 @@
+>  #define MAX_ID_ELEMS	256
+>  #define MAX_UNIT_DEPTH	16
+>  
+> +enum {
+> +	USB_MIXER_RANGE_MIN = BIT(0),
+> +	USB_MIXER_RANGE_MAX = BIT(1),
+> +	USB_MIXER_RANGE_RES = BIT(2),
+> +};
+> +
+> +#define USB_MIXER_RANGE_ALL (USB_MIXER_RANGE_MIN | USB_MIXER_RANGE_MAX | USB_MIXER_RANGE_RES)
+> +
+> +struct usb_mixer_range {
+> +	const char *name;	/* ALSA control name pattern */
+> +	unsigned int flags;
+> +	int min, max, res;
+> +};
+> +
+> +struct usb_mixer_range_map {
+> +	u32 usb_id;
+> +	struct usb_mixer_range range;
+> +};
+> +
+> +static const struct usb_mixer_range_map mixer_range_quirks[] = {
+> +	/* M-Audio Fast Track C400 */
+> +	{ USB_ID(0x0763, 0x2030),
+> +	  { .name = "Effect Duration", .flags = USB_MIXER_RANGE_ALL,
+> +	    .min = 0x0000, .max = 0xffff, .res = 0x00e6 } },
+(snip)
 
-On Mon, 2026-11-30 at 11:36 +0800, Kris Pan wrote:
-> cpuset.cpus.partition=3Disolated removes CPUs from scheduler load
-> balancing and HK_TYPE_DOMAIN housekeeping at runtime, but genirq does
-> not consume that state.=C2=A0 Drivers requesting IRQs after container
-> start, reopening an interface, or resetting hardware can still route
-> unmanaged interrupts onto isolated CPUs.
->=20
->=20
+I'd rather factor out those device-specific stuff into another file,
+so that mixer.c becomes more agnostic and serves only for fundamental
+stuff.
 
-as it seems to me, this topic needs some alignment. Some discussions at
-LPC about IRQ isolation are mentioned below, but I'm not sure if that
-refers to my session and the discussions we had. Maybe there was another
-session that went into the same topic?
+My original plan was to move the code in mixer_quirks.c into
+quirks/*.c with split to each different one, and move
+volume_control_quirks() there, too.
 
-The RT project took care that this topic made it to the "2027 RTL
-Maintenance and Improvement Ranking Survey", where it was ranked quite
-prominently.
+(Maybe better with quirk/mixers/* instead of quirks/*, as I have
+ another plan to factor out other quirk code, too, not only about
+ mixer stuff.)
 
-Link to the series where I tried to showcase my problem - using the
-stmmac driver as example:
-https://lore.kernel.org/all/20260819-flo-net-7-2-make-stmmac-default-affini=
-ty-aware-v1-0-3f79a99cadaf@siemens.com/
-
-[snip]
-
->=20
-> =C2=A0 - Trigger policy vs. genirq mechanism (LPC 2026 cgroup IRQ isolati=
-on
-> =C2=A0=C2=A0=C2=A0 discussions): this RFC wires the filter directly to ru=
-ntime
-> =C2=A0=C2=A0=C2=A0 HK_TYPE_DOMAIN changes (DOMAIN_BOOT - DOMAIN) so exist=
-ing
-> =C2=A0=C2=A0=C2=A0 cpuset.cpus.partition=3Disolated users get unmanaged I=
-RQ eviction out
-> =C2=A0=C2=A0=C2=A0 of the box.=C2=A0 We are aware of the discussions arou=
-nd exposing a
-> =C2=A0=C2=A0=C2=A0 dedicated cgroup knob or a separate housekeeping type =
-for IRQ
-> =C2=A0=C2=A0=C2=A0 isolation, and of the subsystem-specific queue managem=
-ent for
-> =C2=A0=C2=A0=C2=A0 networking.=C2=A0 The genirq filtering and x86 vector =
-mechanics in
-> =C2=A0=C2=A0=C2=A0 patches 1 and 4-8 are intentionally decoupled from how=
- the isolated
-> =C2=A0=C2=A0=C2=A0 mask is configured, and can be switched to a dedicated=
- housekeeping
-> =C2=A0=C2=A0=C2=A0 mask or cgroup toggle with a contained change to
-> =C2=A0=C2=A0=C2=A0 housekeeping_runtime_isolated().
->=20
-
-If have not looked into the details of this series. But thanks for
-posting the RFC, that should help to get all interested entities
-together.
-
-Let me briefly summarize my findings again, so that Kris does not need
-to go through all the links:
-
-- The /proc/irq/<nr>/smp_affinity[_list] interface is populated *after*
-  request_irq(). That might be too late, especially when drivers set
-  affinity hints (see below).
-
-  I have a RFC patch pending for that, hopefully able to send it=C2=A0
-  out soon.
-
-- The IRQ core is somehow decoupled from the dynamic cgroups CPU
-  isolation features. APIs like irq_set_affinity_hint() allow the driver
-  to select any CPUs. isolation "state" ignored / bypassed.
-
-  Example: stmmac, but way more drivers do that.
-
-  We definitely have to eliminate those driver self-made balancing
-  implementations. How? TBD.
-
-- For devices that are part of the IO path of RT applications, the user
-  defined affinities have to be taken into account. All other device=C2=A0
-  IRQs might be spread over the "housekeeping" mask. But: The IRQ core
-  can not distinguish (at the moment) between RT related and non-RT
-  devices.
-
-  There is no "connection" between devices, the drivers using the IRQ
-  core and the cpusets.
+The idea to use struct usb_mixer_range looks good.  So it's rather
+about the question of the code organization.
 
 
-Best regards,
-Florian=20
+thanks,
+
+Takashi
