@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898423;
-	b=wI6UWTJ+I/B3Tu+Ow9gd1omjTGfEobYGTlyn96BUhVna+OUmFF4Nxx2estLyOoBgxvWw
-	 4OwxiR8Acf7m8fsoiSmTu8Tyke469ocMd01I3Pwr5B2HJJaaokASXl8dv56b6wlZHfg1W
-	 LzZAeJUJCHr6tN4vkYf8PBlmlbd9yTWOOwt5OVVp9HKbf3Mw2G/Fav5uyJC+CB0ChG3SM
-	 +bRqsKMQTdPU4CDYcjNhNVi8i867WYcub5376ONTcyrGbpPSkjLyz+W4NADgQlWMQNlJL
-	 7aHxdvzBi432EIvCYso6UsMQ+U52v9L1XtfQamIptpmY5Zklw5g5ZAeFwy1Yz+7DQDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898423;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=ZCzI+vBmybB2YrP/J1Wyjp+QI7BZiHcj9EYeo2RVaVs=;
-	b=38Kifw7u2gcNMwq0ISaGwOaiZ3vZhJrh+BUT6MEunvEdXsZu/kU8CgqfRO1qmBwbyKTG
-	 4EERtXZTFKWLn31t1bHtWyPbaayEtqR6Yi5u7o3dFkthWKf+sxWzrsAQbXUUuLbVosUpO
-	 w0pfbUJ0J24sGt+f0xhlBJHNiAOl/UrzZ3moo2GSaqYAc3xhfOGQqNhfX407qhOF29SaO
-	 KcqDCfnR+pG08x0ppCgl8DeAzMOv8crcm3x+PmMmSh2pWAVottpYgp+NpFQufSsjLJdZ5
-	 9dULIc9eb3hcSo86ikbly7AKQiBD5CsujLAY1l/JSLKGYvDcTziailrEoIcOeXCVE5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796898593;
+	b=R3tIH/zKo3sQKDz2m4cJRGkJCuqzInxXaw51el7bQ0RjXYadq6NoIhZUb/w0UeQ5uoxQ
+	 VKR4lTjb5K3BGMqpNBGWVUqUFnQ5Iy32VoAv70OqZgEwIHgJ7+zqfC8z56XJ4MLd3/VaT
+	 +EfwIjyPhxqY2wBH+mwMOi6/4TIt4jS2VbEf8c+eXa+j9jZRn0AbeYGqboorR+T0BKW5l
+	 MIMTeAnnUhMnYt1X+N8sC6DlGwmBMVCcBh/IG2r/1bEfOJMtyiDV7ZkaCbx+rEJeBR/1A
+	 bDKq8ZUxvZZkWR96wa/pwS3ZkdmWb68Tvmbp9W2iMFxIVbUYZ3z0FqZ0hCfXzRM5c8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+	b=vDkbD2HK0sGevQ/c1rztJo2EDu9qjKuENAXaz1VzZJQuXi8nFt/+99vdrlSwjtBsVf7q
+	 Lv5Um2cpok3IDdkNqTN5tEuj2819K2I0sRjLxp7et1VMZlVQdeOoVqqjiZOzPQaxXVZ8B
+	 VJA2w5FvgDmeJUWqn+vg77fQbinAJWIeNzqk72st0gjzJsiMH6uyxT0jSDjRI3Ipfp0sx
+	 vthirfaWkz4ak24dIdAXfy/eetJ2p2FCqhiBdAL8pBf5RRr/u/87MQMNV1YL6d1hahWn8
+	 ZR1R3SF+QN3wsj6VDgutdhg0mCBGqZLrbM8mLFMQunyqOv10njTw+lAH1sBNs/kAg3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=scylladb.com;
+	spf=pass smtp.mailfrom=scylladb.com;
+	dkim=pass header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=x3pP77o4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E35606A323
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 10:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E35606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f046d57d99so615575e0c.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 02:27:02 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B267B606A327
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 10:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B267B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=scylladb.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=x3pP77o4
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7d65662077cso292570137.3
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 02:29:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796898591; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hqg+Ke1b1o7hEh0vqr7ItSVRezy6m+fnzXwXGgmXdfFDBywgZbVHuXkoJtxpxqrP3w
+         HSgmE7cxv9C71Wd0X27Wsd59a/Sm4WWQqk68AF+dLwVQM2ZuygDaDjDLfTU/fuaER0P/
+         YjyWIOjS0RuNSQIFGSAVTwW4WkRJOP5wRJCIrcTB3gT+ga7Bar8zLekqPDLtfnC6NrPt
+         VCo8KtVw+xxOaSCJVoXaAZaknNXt5/VCz7cwJojK4Xf9KZ0XfvaL9xfGiPnmwgPWprYA
+         EqF4eCx0iu0OjDpDMl1W22w/26RM2FVOm5wMY1Ntr692YAExP2jwbE78x+Zx0w4NkAz3
+         REog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        fh=FqhCkqhjFxUEHM7+aBmVwAJSgYEeZlCy8BHv+Uo/IyQ=;
+        b=GgkZnu9YqsZhOQCAtfjl29xcU6oGVpz/csPdpHiCU0Ri7ZFG1utMosn4mnznI4TuKu
+         NEA7kp0miVnTwosvr0aoF5mwz6NmEfwADmbm7oSXd3hSthSzfjnsGgbud8mxzlpwC6NW
+         k6hwxtr3vhDnw6zBFQWsohINSWJtTeZpwJfRHvPbYGC7XP4yx5Ceup7JvoJWq1F0aF4t
+         DxQ67UjR8ugfsMhvs5N8zekXqJvA3op9N32NpoOlhXg++g5UjGWseAzsr/hHsVlWRUfa
+         ceSDvObjJmsDKG4EbGWgyTOQ5uxRupQgDiEHV3MfbvS3XHfSe2MBreqxEOicbYEHVDtU
+         7ZcQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=scylladb.com; s=google; t=1796898591; x=1797503391; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        b=x3pP77o4rp6nATuPJQdrj9Z70r2F/ViYu9sKzGYTelPcV5zS5+mwVpN++oDeFo83Ir
+         lWYn0f1J+68UeUX10aPLBfOcPjzhnovtBpgAFH85bfMql0lEzef4QmvRn5b5Is4VW/JK
+         LmIjZhm5Hjb3T6fwN187utEPgZTamMysidfVA5hsZBMrcjsLncxj3mHgdHTNFIS4FmpL
+         zw5LzQTN7zx96+SRVLNnx7XiRvLcLn9hqqo6Hu3uFwWcf+GoHhc9I08N52sm2OrTD5hQ
+         xR146W2xYI6uq+kDT5AaiVumOynVXnxyNoyhoP+SXN0Bv+fzz+C49Yasku4K4nUv3AJX
+         I7Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898422; x=1797503222;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZCzI+vBmybB2YrP/J1Wyjp+QI7BZiHcj9EYeo2RVaVs=;
-        b=FXc6qtpyTfSYFSE+BK41o8YjZlL30XKTU1ktX1XpElWGPJXLBtKVY+lUYLUwvWqY09
-         X6jyaAtzGjdd4DdtWH+SolxB5aoxD2JOii9VXCIUN1QXe194AlJp3g/ZEgqsR9HXGfZS
-         Qvg0dgzp7pMWXwNTxgQVs4HSdqLnT0ahftMiE5fw0Vtdv/nZPz98hFtsf0yJ7MEMIpWk
-         TC5WNvW6MtnokMFqYVL7nQ0sqY5ANDN0zFjc70TUvFFzuTU9X7vLAkL4jUxf2QDkNjEr
-         WZNjxmF233+g/TAofkJSLOxtMfk8rDas1vuchYJIfPiDV8bHctx7SGZL7+I9wOdaHf06
-         iEUQ==
-X-Forwarded-Encrypted: i=1; AL+hErGllIymnoYQXQ4NeZz1JLwKU/lGr5umZbW/YvsIFcF1kgqPZM8Z4sGdROw9IUq4+rMMDdtYhoN76Ss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfM/ZVtr+Ynm7/iE6hwwBh4IeLLlKAKMhLioEJBSWYgvPEoSh8
-	21mDNU39vugEQKHMCsmHamu1dfsuRxayI11CVM4Zx+yXztkism+GGCUsFzH8ixLp
-X-Gm-Gg: AZFdTZey7y+feR1pq6ivajWG79hVG+ZfSM4DCun3VyGudaqMUpCUTEEQfProTQLy82H
-	qZFS+ISfo3WyFk6AZyxwBM2ZamQasLRPOtaRlfDS11Iux28/n1N/betFg6i6KyvYblFqmHlgi+m
-	r5er1Vl10bQtit4YdmDG6s1n0m8ErVJ9K50GMgtQAFqYe32Xh7G6DWNXxbY0UrYDim9GAYw4a4j
-	rtR71NnM4ubq8kQL19eNOqdW078Ldpg2aq1DRpHx2vN02w2X+ZGHn6nI7Pm2KSt12Vybg5Qb3tf
-	LvLmStvpNn8UbzQS9dkpaFzNRkw9Dnv5pAgbHBOIiUBmHHqJuZYGoMJw44H0BJ8POMLHy594OxX
-	zlov4dVu9zCL3tyXS6oI7PZuZY63ENezbSVyFrYo0Dy8woMochmk76OtJXYsVukDmt0wbubC3Fg
-	WVr4jxLgdwoirwBZjEwv6JD9DeW65FLVxdmJF2Lbp7oQ8n6HhrLnSSMZWFs7TGeOmhXpWWTBFrf
-	c3cGucz0IW+2FSMW8R1Oil/5qGM53c5lRXuk34fKYiCednFxdQrIzE2ZgwYjHpTvRUHNGtLPrLI
-	pucrJa24XugLZp0b3dSZebOua47cFCGysM6OPLm+m+LxhfwND/4/zDe741eeviuASjs=
-X-Received: by 2002:a05:6122:e267:b0:5f0:4722:1432 with SMTP id 71dfb90a1353d-5f0532900f0mr2902985e0c.12.1796898421826;
-        Thu, 10 Dec 2026 02:27:01 -0800 (PST)
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com. [209.85.222.51])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a110244b53sm1620132241.3.2026.12.10.02.27.00
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:27:01 -0800 (PST)
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso637068241.3
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 02:27:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEncjIHvYG9Kl4N7MtxVK2tAn0GCWDMFxKdv+SdlVGUIBiRDTWVzXZaUALJsqmSLzJtaOU5A2w5PUM=@vger.kernel.org
-X-Received: by 2002:a05:6102:943:b0:7cc:2daa:90ee with SMTP id
- ada2fe7eead31-7db48ee0944mr3708124137.15.1796898420737; Thu, 10 Dec 2026
- 02:27:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796898591; x=1797503391;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tp4z/FBJL1jBI0bRGjBATp6D4ObAVVDRdJFNaTbqT30=;
+        b=qOl5SgBETG/+Oqv4zLnSTGg+zlH+m6UhSlRQrqyLxm7O2hU71kU45hWeZMXwdnv90t
+         4UpVed6RZVv6hW+YruM9fjfhVw4AcwRg8UsIKuJGDTWHEXzVmCyeMQ1kHkl6p9XnBDJQ
+         b/PCH3ezdZpo+BJa6hT7Oc/4b/jBQbyZWxuyfJfX7//FZo31P1OyeAPZeY9+DXghnnTC
+         54PTF2tZZNUB/PWQRJN4MVyd90TpViT3GzH40mryGQtmHnxvGv4mu4DrHHb3qV2ewiu5
+         A29wrr39YT0mKst7PAQRBHkT6u4uzWRNkXabX8lXDsqpNzE7wc/GKtR4ZUM0J4w8BTnn
+         lC3w==
+X-Forwarded-Encrypted: i=1; AL+hErHr0PRlUB2tlrHCJd2T+mJs+aMkDi6oiesB0WN3bXytIZHKyebAeofKyL/44w/gXAp+ywU6u6COlj0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsmKQQAWfSpUNJdQ8amP9DrbYj7YMA4Bkmoe+ygX4+JgzQQ0s2
+	CrVsa7YnFiZUMT0ds9qb4Pb+bw8hgKDA7YMH1jFobm1jKDttf5NHMTolQLSeRX9wsCU96nPZHWJ
+	Z7Ff2qvKliFB1m9lQMA1TlU6OtOdXejAIFgA6ak0ZOA==
+X-Gm-Gg: AZFdTZfN73bWBH79hDXXPGXvXy5p9dUTrPojrCBxcswVErhuV+PahnGdfc+KujOeqkp
+	0qmurB2RpoAokBW+vco5S7OL+MIG284d1A8ab7Kte16q0OhezN4NoXb0hZE8Tf7ZyE+MOkikKGj
+	t0XvsBIVzIPC7HkJPv8YUbFPDJN8zqir/utLzv0BU/NzOQKfNrF5OXuE4aRP4473fBVXmqxBnAD
+	V/Wxrd+uMzKRoCH347iZ+jNHSGkCyljfhJ1sBznA7csAyDLyd5xm9EwuIRNsG86KCBWLUrwIvnk
+	vHtLyJRvdXoyhwVjNhk1cp3Bg/YCa0LeqJtotobaOUgTDWZ2OqXNS6VkKZHWX4xlrxiaDmG+RZV
+	EsdHJ3ytoTjDCEhpOH2vaD3C3RowJVucPGRWsIGyNyodSYOaW6XcK7eKmRfeE8PeDmPGbAzTPa7
+	OcU2DhYfwFDA==
+X-Received: by 2002:a05:6102:604c:b0:79e:373e:8216 with SMTP id
+ ada2fe7eead31-7db488720cdmr2713409137.0.1796898591662; Thu, 10 Dec 2026
+ 02:29:51 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,66 +105,72 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210101755.2043272-1-johan@kernel.org>
-In-Reply-To: <20261210101755.2043272-1-johan@kernel.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Thu, 10 Dec 2026 11:26:48 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qbvGzhBtuXMYY9xNJzvqhwMeCuYFxt3ie0ZdyJ7v0kAIu4qu8reiSOxjo
-Message-ID: <CAMuHMdX-8SQqgJd-dM6C2H1qJsDHgek=JNWMkbfxPimi2QcnuQ@mail.gmail.com>
-Subject: Re: [PATCH] docs: security-bugs: add key points section
-To: Johan Hovold <johan@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, security@kernel.org, Willy Tarreau <w@1wt.eu>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
+ <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com> <axoQRC56lORtFIO3@chrisdown.name>
+In-Reply-To: <axoQRC56lORtFIO3@chrisdown.name>
+From: Avi Kivity <avi@scylladb.com>
+Date: Thu, 10 Dec 2026 12:29:40 +0200
+X-Gm-Features: Aa3M54qN3Tstp3qRunNy1hl6Ou61XqeUkKQNvxdJGbYF_NbjylcLgylRjAhf9Zc
+Message-ID: <CAF950WKMTpNP7avSL5atBUHw5civm0erp=viMsQCAzRkpXMX0A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] kho: allow disabling KHO at runtime
+To: Chris Down <chris@chrisdown.name>
+Cc: linux-mm@kvack.org, kexec@lists.infradead.org, 
+	Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Johan,
-
-On Thu, 10 Dec 2026 at 11:19, Johan Hovold <johan@kernel.org> wrote:
-> Add an introductory key points (tl;dr) section to highlight some
-> important but commonly overlooked instructions when reporting potential
-> security issues.
+On Thu, Dec 10, 2026 at 4:36=E2=80=AFAM Chris Down <chris@chrisdown.name> w=
+rote:
 >
-> Acked-by: Willy Tarreau <w@1wt.eu>
-> Signed-off-by: Johan Hovold <johan@kernel.org>
-
-Thanks for your patch!
-
-> --- a/Documentation/process/security-bugs.rst
-> +++ b/Documentation/process/security-bugs.rst
-> @@ -8,6 +8,17 @@ like to know when a security bug is found so that it can be fixed and
->  disclosed as quickly as possible. If you are a maintainer and received
->  a report, there is a section dedicated to you below.
+> Hi Avi,
 >
-> +Key points (tl;dr)
+> This doesn't apply to the liveupdate tree, since 19640f652acd ("kho: use
+> acronym for KHO .c files") renamed kexec_handover.c to kho_core.c there.
+> Could you rebase for v3?
+>
 
-Upper-case "TL;DR" is more common.
+Rebased.
 
-> +------------------
-> +* Always verify findings against Documentation/process/threat-model.rst
-> +* Always verify findings against mainline (or latest kernel.org stable)
-> +* Always include a properly formatted patch with LLM-assisted reports
+> Avi Kivity writes:
+> >+      for (i =3D 0; i < cnt; i++) {
+> >+              unsigned long start =3D PHYS_PFN(kho_bootmem[i].addr);
+> >+              unsigned long end =3D start + PHYS_PFN(kho_bootmem[i].siz=
+e);
+> >+
+> >+              release_cma_pageblocks(start, end);
+> >+      }
+>
+> 13bc8f5913b1 ("kho: count bootmem in CmaTotal") in that tree adds bootmem
+> to totalcma_pages, so this needs to take it back out.
 
-Shouldn't LLM-assisted reports be optional?
 
-> +* Always send reports in plain text
-> +* Always CC maintainers
-> +* Never send exploit information to a public list
-> +* Never CC the security team when sending messages to a public list
-> +* Make sure to read the rest of this document
-> +
->  What qualifies as a security bug
->  --------------------------------
 
-Gr{oetje,eeting}s,
+>
+> >+      if (is_kho_boot()) {
+> >+              err =3D -EOPNOTSUPP;
+> >+              goto out_unlock;
+> >+      }
+>
+> While KHO is on, kho_fill_kimage() gives every kexec_file_load() image
+> the KHO FDT, and kexec-tools uses kexec_file_load() by default. So after
+> any kexec reboot, this always fails.
+>
+> d5c7c18635fc ("kho: count bootmem in zoneinfo's cma after a KHO kexec")
+> already fixes the zone->cma_pages part. It looks like skipping the chunks
+> that intersect a CMA area would cover the rest, no?
 
-                        Geert
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Will be in v3.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+>
+> Thanks,
+>
+> Chris
