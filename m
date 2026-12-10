@@ -1,81 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916623;
-	b=KZbXMnMiez/dM440n2w43Tsj/jNH1Ta7H8y4VYunWr43Tzaxui/vCU+xeTyULUlakze0
-	 VYfwngjDoKwWhdtH53Bqp9g2iMpw39JqVVggLBmkOCn/s/uwGFPfUjmwjpwyQh2owpkTc
-	 mrhk5q+1sPu1CRc3B0qcOmpkVd05GHhhbik2Is6R/h9yVd9B7RfsD9ilhHtjO8gYV65tD
-	 3nNJK0cWEw/BMXILbc8u93X2d89hKlbbOE8IEJzOSYyFH+GK3Ee9sNB8wsUzdMKLX3v0T
-	 p3pE20HuXfcpcQObHCgk4QM7riZyTYxdecL3xCX9K5dxIRFS/erieYkl1zkeYQeZ1EA==
+	t=1796917168;
+	b=j45Ter+i5vSVkaxX2oWp/BNB2BLngkAAxyj/LkmSlzR8E3jFYNm9UTUMLGcozHp24IHH
+	 j/quaH2ibK84Wuy96oKlSF5IuqFpN1dwhTsJc/r2MPOiiaZiVE4h1k/BzHs8wqh6bFray
+	 PDcwjSkARp+UaQvNvZOfpV9ozmY2WvvD5KlPvAMPzDpaPuNvdEDKjRP1VVUCwUOqH7SyO
+	 UaK1dO/uvxmrQIWWCgNPui/MjqAbYo6r8ZqAIhykwpPxsldeg8dM27FuaQSY/yP2vp1XB
+	 9O90RI7AabB4rYsShpF8ZqXjgVnKmYdHWXqkuZt0gc4D62s0IbpJi/+oiAUnYdKI1Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	b=dlN3N2bEAdD9sENo5yyYiWq8/97+8U5sUQ3h2sC0QBEEsYyvTCol0CDwy87BMMHIyL4s
-	 A0vaWJwoToNfMEqeSP0VzknJZPJTkO/HsnJBd0UC/VOoD6Wx0HNJyp8rN7BEAO8JbijG1
-	 pF62BXtrRcdz2sC9hcFLFRbI6y251R1kRazkPc1TIpp1wJ5qr7vsp4Jcv2eJnCfBf73Eq
-	 CfEURQfvVQQgyrtnGhbzunbNfFhIyxGVKQZSB8+BY6JadtZgq6ob+ryjjJmghdCFzukGZ
-	 QfyJJHBfJ2Bcr21Vpk0tV+BJJd5g2lle/824YH7oNdqQ2u/ahZ/lEdFEgDftlxyuXgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917168;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
+	b=014I539nHeNMUlw0MXyZ0asz0Vioc0bJQPX5158e6mi2XwaL3sp9yPPftUkPWTJDt4O3
+	 AkXIuqVY/lazIv3cTX9iePYHSQcENK3+KAoAqd88jyz2aTLzJ47b7CPLyBb72BZJmamZ3
+	 sKVzR2BEIzTog7zMYZj/nNP19XV5JhZ9QHV2jhgH0Y6jnBbnhpbAM4cNGhJzeY0VU8N1e
+	 +4iVyzynvVNGxUiQSMWH6yZ6IH5nI2f6S59jO3BaUaHcgzKQDxEt1X+4fqrkx3yVHQ0r6
+	 DA49JZJm7CVp+2tZxQTF8ncTUTKPqK8SFWdnSpWLNOaMEkmai7JSDLLsEQ+4lJCpvYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9gu+42i;
+	arc=none smtp.remote-ip=74.125.224.139
+Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F183606A32F;
-	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DD460A2604
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 15:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DD460A2604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
-	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916623;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
-	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
-	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
-	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
-	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
-	 iW0MK8YJpvIhA==
-Date: Thu, 10 Dec 2026 15:30:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9gu+42i
+Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67da3aca3b8so1034560d50.1
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 07:39:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796917167; x=1797521967; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
+        b=o9gu+42i5jey9CKSCjggoaTjtdM2k0Oux9NoiAwzTqeOkwV+JREPumjWDa5O+TZ2wI
+         a+d+2xCQuWPXVXNhHlWYVcq0AA5Dd5LIL3VZCaMb9bbQhe72W6r0NXt/vu/SotGLpsjV
+         FTvvB/uZtr9zakzs7PwI1tMXwiWPk5q99jSSWeAJgGtMD4hTb607NqN+3rVwz+e9prrs
+         PzWhwIELS45NMZ2nfmB2OQDGgxZkmA/cimBXIylTt/TglEsyJnfuD6JmIFfen+N/QDcN
+         Mo5b5HT6TU1/PA6yZL32RYOgGIMy1z4Z7BG207OYtEntj+7P6ni+fpQJETCFY31FLQbq
+         RZ7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917167; x=1797521967;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
+        b=jh++TC6tOKmmfsx/u2vhqLcpNfHQ4o6ftErp6mE6vDDW6dOYylRHCMAE0lZn3qvAw9
+         kkyNSqUZB5zVdhGMcLeCdxwKUmplm0k74MRyPv8qNcqBoyyGs/ZJom1on8Z87muV/SiP
+         PkSOydcB3QLKYxdIUrf7Ok2nr3rUNMHvJAdY2leUIaf9EKeqcOJL49APIW8HgBYIglCy
+         HsIUcscBUlTFNVJkFTRx3w1na8+Gi1trGdGOwFnsBPmseLrtZkUUW0zlGh4INoAk462k
+         9apUDsgJ2Xy0oPQHP8E78dqI2VfG8kQfVSoui1I2l1f3Ta7P+Pv04aqjnstZ2ckJ+yht
+         8kMg==
+X-Forwarded-Encrypted: i=1; AL+hErEQfeFCvuqzH1j4q1UqLmn5y1B1lffIDxoy7EFPWd4YATOz9PYoM2/VJKjrTr3wk92hoSsLqBm6xVA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PhM/FDup5eQV5P3tmQnuaXVoJYjideTTem1Ok6i60YpXzh/sB
+	zNcI6x0GM5bjeQ/+U9IGLS4/KgBZLnOQJ2fkOEAqwP9dY5sR+pithpLC
+X-Gm-Gg: AZFdTZeW6DofOf7BbRU3gZwAUPksYkOl1VxpxEqr69s6Y0N7ga/cxZKLKYvcg7ee1hc
+	Rz52slYIrFuXU8R7/0Rjg3sxLDVHJHnhbiw/q+WrpRr+BDIUnefKXT6+nByKCe1YRDO5o3cR0+a
+	i2ipEDE4zPGW5Zd7vBoggGnsqQeRf4QaKHrRz4lUPH2kDSzFMhFBX+4ioXZxALRkN4ItIWzeqJY
+	6luwP7Do2HmyCUNvdU4BMRrXrj7Thkiwe//9M37lDLx7NV0kRXF6GU0kwV4G0nRIWxa+crSbMY1
+	etRF6RZVOl1s4qP6Da05M0d1521GU9c8t1ko1If+AVh6eKga+X5NmS5g/QRBMjFNiti0mCJ8BNM
+	NGEQfZTFWuGDazC6xA6nXsHTVpr/G0ITT7afsaaNXbeY+zsUe7j9XDLfMFI4ODSpa4/TTvtVZmh
+	Q3F6akyBNhmTEjgIrSsxGBoLNiumK5KItHtDbPsiKy3GAd/2Tgn7v2J4hfUh8d/qWe60gbUAzI7
+	TxO7wuOPGaOkqZ5kFd9gCAj1NFtWrnQNtix4ZVWySkXrs4nppHIVmas/D1ZVDy1YDIZc2+RLdQH
+	qYhIfeqx1+xUCpkT5TT0OygKJfV7fJv5YU4=
+X-Received: by 2002:a05:690e:1286:b0:67e:8104:676c with SMTP id 956f58d0204a3-6802db11579mr3509599d50.85.1796917166693;
+        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb12cebsm3011696d50.19.2026.12.10.07.39.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
+Message-ID: <49dfb23a-4f22-464b-84e3-849755d4171d@gmail.com>
+Date: Thu, 10 Dec 2026 10:39:25 -0500
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,139 +92,65 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 08/15] nvme: parse dhchap keys during option parsing
+To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-TL;DR - (IMO...) Boris is right. Steven is confused.
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> On Wed, 9 Dec 2026 17:59:21 -0800
-> Borislav Petkov <bp@alien8.de> wrote:
->
-> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > yeah, it does find a lot of sh*t but sometimes it is just way off.
->
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
 
-Since we're chatting on a series I'm maintainer for, let me be clear - no
-to this concept :)
+On 12/8/26 07:21, Hannes Reinecke wrote:
+> --- a/Documentation/ABI/stable/sysfs-nvme
+> +++ b/Documentation/ABI/stable/sysfs-nvme
+> @@ -166,7 +166,9 @@ Description:
+>  What:                /sys/class/nvme/nvmeX/dhchap_secret
+> +What:                /sys/class/nvme/nvmeX/dhchap_key
+>  What:                /sys/class/nvme/nvmeX/dhchap_ctrl_secret
+> +What:                /sys/class/nvme/nvmeX/dhchap_ctrl_key
+>  Date:                June 2022
+>  KernelVersion:       6.0
 
-Based on my experience (and I'm getting exasperated trying to talk on AI threads
-based on actual experience to what feels like a brick wall) this isn't the case.
+Hannes,
 
-People send total crap we don't want. They get a sashiko report. They respin
-it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-gets stuff right, they respin it using a crap solution.
+I would like to come back to the names of dhchap_key and
+dhchap_ctrl_key.
 
-And that can go on FOREVER by the way. And don't get me started on the 'not this
-patch but' stuff.
+They are new ABI, and the file is Documentation/ABI/stable. After the
+merge, the names cannot change any more. Before the merge, a rename
+costs nothing.
 
-Now you have 10x the amount of mail to get through/mark read/figure out,
-the code has expanded significantly and the whole thing is total nonsense
-anyway.
+I see two reasons to use kxchap_key and kxchap_ctrl_key:
 
-Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+- Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP. New attributes should
+  use the current name.
+- nvmet configfs already has dhchap_key and dhchap_ctrl_key, and there
+  they hold the secret itself. In host sysfs, the same names would
+  hold the key serial. The same name with two meanings will confuse
+  users.
 
->
-> >
-> > No matter what, the only thing that holds true is that a human needs to look
-> > over. So yeah, it sure does help with review but at the end, one needs to
-> > review the review. I am sorry but this is the experience I'm making in recent
-> > months.
->
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
+The existing dhchap_secret and dhchap_ctrl_secret attributes keep
+their names, of course.
 
-I mean I'm glad that works for you, as above absolutely the complete opposite in
-my experience.
+Also, the new attributes are added to the existing dhchap_secret
+entry. That entry has "Date: June 2022" and "KernelVersion: 6.0", so
+the documentation says that the new attributes exist since 6.0. A
+separate entry for the new attributes would give them the correct
+date and kernel version.
 
-You end up with MORE to review, MORE volume, and I find the people are more
-difficult to deal with because they just respan 7 times (or more likely
-their LLM did) for sashiko.
-
-My inbox is already a disaster and I dropped all my reviewerships over this
-AI flood (I simply don't have the bandwidth or sanity for that), and yet
-there is more and more.
-
->
-> >
-> > Because even if it says "all good", it still doesn't have the creative
-> > thinking to actually even question a patch and say: why are you even doing
-> > this?!? This is a totally stupid thing to do, you should do it this way
-> > instead, or, no, don't bother doing this at all, this is not going to happen.
->
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Honestly, your recent posts sound like you just woke up yesterday and
-noticed the AI slop problem.
-
-I would suggest listening to those of us who've been dealing with this for
-months and months and are somewhat at the end of our tether with it.
-
-And again, I'm glad that somehow works for you, but all my experience of
-this is the complete, diametric opposite.
-
-Sashiko is good at finding the bugs people don't notice. It serves a
-purpose. But that comes AFTER we decide whether or not we want the thing.
-
-We explicitly have an embargo in mm because of this.
-
->
-> >
-> > Unless we decide to relinquish control and we all can go shopping and let AI
-> > do everything. I pity the humans who would do that...
->
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place. I guess it could be taught not to do that, but for AI, duplicate
-> code is not an issue. But for us humans, if we make a change, we need to
-> know where those duplicates are. Having helper functions is much better.
-
-It's so much more than it is duplicative, in general it _can't write kernel
-code to save its life_.
-
-Not unless it's _entirely_ mechanical.
-
-BTW I don't know why you write this in a tone like you're trying to save
-the LLM's feelings though? 'But for us humans'? What?
-
-Either kernel code is upstreamable or it's not, end of discussion.
-
->
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-it's an algorithm??
-
-'It may not be best for adapting for later changes' IT ISN'T
-UPSTREAMABLE. It's crap.
-
-The human pass is critical, a human brain is critical.
-
-	AI + SKEPTICAL expert = force multiplier.
-	AI + anything else = complete f-ing disaster.
-
-I deal day-to-day with this crap, banging my head against the wall
-wondering why I'm having to put up with it.
-
-Then I try to give input to AI threads where I have to SHOUT to even be
-heard while people pontificate about AI this and AI that.
-
-And then I come to a thread on something I maintain here
-and... yeah. Really looking forward to some time off quite honestly.
-
---
-Cheers, Lorenzo
+Martin
