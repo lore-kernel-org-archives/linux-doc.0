@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897616;
-	b=tDILQXTN9XadLJGitewRumkf1D7D1YNFs9eOr83zk33tj+FlbFGySeNGhegoLstdKCIE
-	 /XV+/156dMPL0Bfqcgh7jGD5uArx713giKAXuj2CBFqO0tQn9IV+XpB7i+wll+CL0JzMI
-	 jJp7eKvRmuHH5PtJB/6mMOq4CKxq7doqdYF2VUbwChvArsfgWF/LBTOtIeom9wHLvk8as
-	 hiZ556RVCyFSBxxvJdzodX4+yKR+5nYJtLoXeNZwKXsDO8ypJBMJDzZ0f5vWUQEg3FHi3
-	 tLO+6pKZFiv5PsKo+37+ZVFgxFX62LMEJmhv6SHiypyemk21bYoLQ9uXI5uGM2aWLPA==
+	t=1796897916;
+	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
+	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
+	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
+	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
+	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897616;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=zgXrZcvg4cxj8XSDwPhs5n1Aq27u6WYwQjyoAJuoVwvB8BLE05Suuz3o6kmUOTeqmUvC
-	 5ynalCdk7kjJh5rTTBx3mJuLrzlBPMCqBKwdE9ydASPj+D9HsMzJcEhvTKewXSkWuT8bf
-	 tpa5Pi3eJw4n8U53r3qp1RnFcs+Mg2m+E4JdxK728blrEnV+8a1A2bo+2/TKawyeaZKm3
-	 BXl0pF3Sf8UnklEWfYMhK89vRZm/o7K7cHb4PSsu6J7DVEfe9LavkYlr/v6h5d05jUWjR
-	 T8R+oJxTTjHJVx7hUnfo2yLGe082i2beVJ+Ioturt1tP+OX+4YjynMuwVesLIjrEhiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
+	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
+	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
+	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
+	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mbA0lIn;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Xyvh1XuA;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AFC606A68E;
-	Thu, 10 Dec 2026 10:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02AFC606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
+	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mbA0lIn;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Xyvh1XuA
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796897612;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=1mbA0lInWehyX1Mr7HScSsS9fXilUSKGsmikYoD5auExnbw26qXUg9OHvgIICv9pWfIdLb
-	st36onlNdXnRPa9R98mLiUhqq7dN1MQSRT1mJS7lzKLQrlblj6Pajro1xx/AdtKaj5fWoL
-	MhCG4FPPWqJIg+6huVWdKqu/MRjSVvIW/b/7ai064JtrAOmXGovqc4O9kb9wFvu4h2P2fm
-	1i+QyOM2SRzz3eyCGrFPCu4FzOe8somBCF3RtRdVocNXKNcRVxsLATmI7Wco0PorSL9d+A
-	z8Gz8GILU0sIySCzvBT53NQtNgkjz4HDbc6lCkzFOrPHgZuuqS+z+o2PAFbaIw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796897612;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Igtyv3aj3YGw3SLliveXNEasElUKCVX1dJB3YwlNriI=;
-	b=Xyvh1XuA3WdQHjUYNdCNmQgBCJuKq5xeO/7KRKL3kZPmDzIlHX3oTkZm3XjnIP/jT8e5CO
-	DQsoLfwfnJ0ujtDQ==
-To: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Petr Mladek
- <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
-Date: Thu, 10 Dec 2026 11:19:31 +0106
-Message-ID: <871p7pzbn8.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
+	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796897916;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
+	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
+	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
+	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
+	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
+	 nI0YkPnXwvFkg==
+Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:26 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,47 +51,83 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-09, Chris Down <chris@chrisdown.name> wrote:
-> Since commit c83a20662dd0 ("proc: Add nbcon support for
-> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-> console, but the table in proc.rst was never updated. Let's do so.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/filesystems/proc.rst | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index fa7a468e8edf..7286f02369e4 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
->  /dev/console, you may simply look into the file /proc/consoles::
->  
->    > cat /proc/consoles
-> -  tty0                 -WU (ECp)       4:7
-> -  ttyS0                -W- (Ep)        4:64
-> +  ttyS0                -W- (EC N  a)    4:64
+On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+>>> Let's put the VARs into .BTF.inline instead.
+>>
+>> two different data sets for two different use cases, is it really a
+>> good idea to lump them together? I'm trying to understand what's the
+>> really disadvantage to separate vmlinux.global set of BTFs, and I
+>> don't see much. why not?
+> 
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+> 
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
+> 
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+> 
 
-What example are you using where CON_PRINTBUFFER (p) is no longer set?
+That works for me; probably best to do it soon before tooling
+starts to make use of it with current name. We'd need to do it
+for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
+>>> Also drop DATASECs. kallsyms has the addresses.
+>>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>>> kallsyms can stay where it is.
+>>
+>> for static globals name is not unique, so having offset/address would
+>> allow to disambiguate them, no?
+> 
+> idead of encoding file/CU in BTF makes sense to me.
+> 
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+> 
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
 
-> +  tty0                 -WU (E   p  )    4:1
->  
->  The columns are:
->  
-> @@ -1685,6 +1685,7 @@ The columns are:
->  | flags              | * E = it is enabled                                   |
->  |                    | * C = it is preferred console                         |
->  |                    | * B = it is primary boot console                      |
-> +|                    | * N = it is an nbcon console                          |
->  |                    | * p = it is used for printk buffer                    |
-
-And this description of p is pretty bad. It should be something like:
-
-   |                    | * p = it is replays printk backlog on registration
-
-But I suppose that should be in another patch?
-
-John Ogness
+macros would be great; especially great would be if we could
+convert numeric strings into numeric enum values and get CO-RE 
+support (as we have done manually in many cases).
