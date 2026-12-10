@@ -1,71 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874466;
-	b=bsTpItRasHQp27Bj0sLM3Z+gC/450+TQQZb/H7cYA+xnr8jZhh5rw2IJn81kUi7oa2V7
-	 PBfEHeZas13WDEcJLJwivxRIB5zd94amlKxejvkEDqsl2LeUwyDfWGeMbOGom5WCnoQsV
-	 /6QkJYlZeecCCSSKC5Zf1FbcWz6FDjbKOAeO7+qLvs9F+Lzxg1DuaBaR2JJJyEsH130Xz
-	 wFR9h967H2TWzI6jN7GEIWcSpLzh9EMyz2RCVWDs9mJ3ZPbINMqWsAa++/ngo15Upl06J
-	 5II6IV3iT0osoKmqId/ToEDlr3tD2iwTUYXa3a6PavBxf3qwgl/FWQgSrry6Svv2P7A==
+	t=1796877100;
+	b=eUlaEo2gBWqI+AwFqjwhsSHkvnWx4rgp2suhjrT8pYYL0bdkxBXdf5qxVSjCx4tMhMnU
+	 rcdczbzDrN/uz2wTGHmyw/LjCnjs1RPVlXF0SyKcRlT2koEEJsp689SIP4zuNgxsDzuvB
+	 rzGkc+POD3bdaM/td3bnirtuWyQyPxsy759/vLe8HyOzrB4OHwR1ks+bRYa1gXTwBGRbM
+	 laiDRRoEt/cLKYvCrDagayZeDxTVPlOAWfQCoyNrnas6RzOV85ThXBco6E5NFLp3TkMeG
+	 iiGMY4Sha0j4ruGaZpTu/QnelBn576NTolulG6x4E/58fVq0uueWNDRMUK97Dznvwcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874466;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
-	b=LrSJXhZqq+rCazykBO59flfc8NJpavyf7mQWV3TvOu3UXjBKCBZ7alGBaOCZS5JqW00p
-	 ywewwrjADEZnlIXu69TfINqSh5Lh4wO9rNtHCxYPDI3zwm0LQk3j7Lg32BqW2BogCGqjI
-	 4r0g3cbMssBWJVm+TCVrF2xMhEdYCnBOLDC78+smL98rqagrgJ+sPvUEmlxWp5jYn1cwL
-	 lfUBkkrt9vQ5rCxi6hGGewoMsW8kOHdsekJM8jLdPMD+neGXbrxTJxKGcTHrKyKrTT+bP
-	 Pq4dYdGThx+YYGdxUQxmikCzWimWYh08XF/mW0oUp6V5IGzUG+fKFFT11m9rfvePnPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
+	b=TezdXufGNU5XXNpB92ZuF6rTnw2YvPhTwnhdP21ItZYg+xANrxKeP9TJXvronH/pbOj6
+	 irPbk72//RsYh5hmm1O5CmOMfFrAiV+y4OP2gQUT+KNAtAGPpev03OT1l71DNoO25wLrF
+	 1sLN4XMEqJ25b+lgR+sS+ZA1SuR9z9FmFm9Le/1Q+I/7BG09xRBJuaCShjRY2gPiAuRkG
+	 HKO0JLh2Jq8hX1jw9G0bK4ZBdXzObD4g1QeU1+mW8nZNChFCqeACGERvIlqglInsolf69
+	 nKJkwXE9TMd/9OtJlB4bzg1NGQdBuYXtPC9eViKjkkQdiY6KOUr3/GE1iNs2K8M1K7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvniuMoZ;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8417E606A32D;
-	Thu, 10 Dec 2026 03:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8417E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8E3606A31D
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 04:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Z9MDRGP8
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=i+iZMUeeTgKmCqJuNox77DMPWDhKsAtw941O8wbg3pQ=;
-	b=Z9MDRGP80T4iHbBnmCiArQnAofOaKoys4W+gToVJi1yeTYU6eLiTRKW+wNF4NlrhCoifChtsz
-	EQ3fHTH6BcjmKOLcs+9NQD+FWbQefYkazCLEkxxDnTanIZxtVDqPWgIec8oV7ztDwBsoyGnVQOs
-	/d8gXCBapiWw91pxcFDsZ3U=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXD32XZz1prML;
-	Thu, 10 Dec 2026 11:46:04 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 15D7240561;
-	Thu, 10 Dec 2026 11:47:33 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:32 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
-	<jic23@kernel.org>, <zengheng4@huawei.com>, <gshan@redhat.com>,
-	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 2/8] fs/resctrl: Disallow monitor group move when the RMID index changes
-Date: Thu, 10 Dec 2026 11:47:32 +0800
-Message-ID: <20261210034738.4151622-3-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
-References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvniuMoZ
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so9199045ad.0
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 20:31:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796877099; x=1797481899; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
+        b=kvniuMoZByMWt0CH/XNU6xpPZa3eVaA+5K+5IC2Cd8oTo5/o5xMeu4RcBfkDRNBlNQ
+         NCHJLdiaf8nNeO8LFgS0Ig82Z9+SHAdotDkLX2JPh/JgDh4QEERbvESNAzCZn7WIrMlV
+         kk6tmoCn/uBHjyIraaUrHfoAeMj/KUXxdLpMKVRt1/JrnT5OQkLGf5Qw+zjOfoKrs+4E
+         wPbCYHNxsXWVN+rP6gibRyo3r1r9n8qYOjXu3+C9zGvS9vgdyYisJwdCyLjVpnhEYa2R
+         576nph59E475ETdv7RIEEOHnX0P0Fhuh5KLRXJxKiMadIIK2ePT7zS2AVW2+Ll5PYgay
+         1a7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796877099; x=1797481899;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
+        b=m9z77a36mNwWIqE1gR4RZ66nGGYrPXPTIGOLPjUc2kA7kP+P890am9YyViVVUVqLQQ
+         /bT+z7U1uzKy4w401hCzLlF6l6vocKGrpjw+BHD7bL1HHyJ0nAmHbDJILGmVz5LHBpLm
+         DYCwI6/CnGTorbzgxiygPs3uJNbYn99PqCSVG6C53R1cnELDhVHRntZJolRXQQgtImma
+         HG/HK6fHa5Y13E4s5pYaKqz/kz0gDTFVx7DR2vpuL7NHEXQEHzZE1GLBkNqZx13dd4zP
+         7ybRGRXu+l5YnEcoYY6EOAgBternWBq8hPN7wgxoHx+fjicalAkNs2yDSpaTgNfH36lQ
+         T4mA==
+X-Forwarded-Encrypted: i=1; AL+hErHOH7PiSyEAjd+q5IE4Abp7uMENZqHqbNleVtjO5t11cfPoX36j8EPG8ME3rmE8aAykg35gBp4VU7k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OVaFQ8ruDwpHGQNTbm+B+9PiFKtgNUAC+6n9jZr7CyaY+c5uu
+	93BDJfjrFgTp4XQlsiqBzsIj2DPVlOGh30K7qvUjpuOnblLY7+ngmmxE
+X-Gm-Gg: AZFdTZeiIChsL7nbO8kGm09QV0G9poXBee6E1vzEnLjn1uCHslwlHRCaMvmEgEvWfiw
+	JuUkJfePuRmAkKYewpXVJZNZLTWREI68JPkNsmZGQEYOzexM6u1F7AyOpTrvvx1/3YbGcAgtJYG
+	j9sHpYp5nvGHXviyenViUtR0qWh18Y5Jt9tOldZDEZPBPowodKk2UxKQru+qza8c9DXNa9jvP5S
+	Dig4WZvqjdtlUPHeS69I6CCKMKRohj9f5VTOtdemytXuQAXgtW3Q3qZ0Xyya1pLwEcU3rKZE7n3
+	gqMOrkDed/hXeXp9gZhVYXHE1nyDR8pGwGIM4pgnEcsanyLVBKg7bmYXA4Gtv3XFRC6fGYWqOIZ
+	UDfr7Ot6ck9pBP2ab+ij6fEYBucrWNrvHQJKmwlFB+YssEvQF9TFHN9sfF6kTiH2mZaIP6dbLwr
+	W0c3BgRcnagrnplEi5GvGfJo3Z66geFyb4Rj3RWSXPHuk42p0qG2nzIDUOc8YDVkhVs+Cc18j/g
+	5h4wx6HF4r84eZrrZcGtCStqQCxAaiDLSAGCBeH5D5Id1KuArrzB2IPVXdu51Ud6SKiDIzbrkvV
+	zai+JioY2Qw3BLmL47lnwIEtdrNe4k1NDMJYOmz/KqlvNy7C74n0K18cHHVsl/i6qTK38wrD5N+
+	GnduEtQpJ2pe+FvKUvKGEFF2atLXAJB5OdLaayc7g7WCriUUFfQ+HQOIXxahhPTw=
+X-Received: by 2002:a05:6a21:3511:b0:3fa:5900:6e44 with SMTP id adf61e73a8af0-41c5bfcd6c6mr5855674637.52.1796877099321;
+        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm2614645a12.13.2026.12.09.20.31.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,130 +89,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mm/damon/ops-common: make active filters follow MGLRU
+ accounting
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 10 Dec 2026 15:18:18 +1100
+Message-Id: <179687629864.60754.6217964265399275104.b4-reply@b4>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
+ Kairui Song <kasong@tencent.com>, Enze Li <lienze@kylinos.cn>, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Randy Dunlap <rdunlap@infradead.org>, sashiko-bot@kernel.org, 
+ sashiko-reviews@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>, 
+ Yu Zhao <yuzhao@google.com>
+In-Reply-To: <20261210023410.94530-1-sj@kernel.org>
+References: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
+ <20261210023410.94530-1-sj@kernel.org>
+X-Mailer: b4 0.16.0
 
-From: Peter Newman <peternewman@google.com>
+Hi SJ,
 
-A MON group can be moved into the mon_groups directory of another
-CTRL_MON group to move its tasks to that group's allocation while
-keeping their monitoring data. Where the RMID is only meaningful
-together with the CLOSID, as on arm64 MPAM where the RMID is a PMG that
-extends the PARTID, the move changes the RMID index of the group. The
-move succeeds, but:
+On Wed, 09 Dec 2026 18:34:09 -0800 SJ Park wrote:
 
-- The group's monitoring data is reset. Its counters are identified by
-  the CLOSID and RMID together, so after the move the group reads the
-  counters of the new CLOSID instead of the ones its tasks used.
+> I feel like this is bit too much open-code of MGLRU internal.  I'm not
+> sure if this is the best and recommended way, because I'm not familiar
+> to MGLRU.  I'd like to hear what MGLRU maintainers think.
 
-- The group uses an RMID index that was never allocated to it. When
-  the group is removed, free_rmid() puts an RMID index of the new CLOSID
-  into limbo without checking that the group owns it. If another group
-  of that CLOSID holds the index, the limbo handler tests and frees an
-  RMID that is still in use, while the RMID index allocated to the
-  moved group is never freed. If no other group holds it, the index is
-  in use while it is considered free for allocation.
+Makes sense. Sashiko also suggested moving the check into mm_inline.h
+as a common helper, so I'll wait for Kairui and Yu before sending v2.
 
-- The tasks are not moved. mongrp_reparent() sets the new parent and
-  CLOSID of the group before rdt_move_group_tasks() looks for the tasks
-  to update, and the search then matches on the new CLOSID, which none
-  of the tasks carries yet. The tasks keep the old CLOSID and the old
-  CTRL_MON group's allocation, and the group does not count them.
+> Any reason to not using the simple and useful folio_test_active()
+> helper for non-MGLRU case?  If there is no reason, can we check if
+> MGLRU is not being used first, and just return folio_test_anon()
+> output in the case?
 
-Fixing the task move does not make the move work. The RMID index is the
-hardware ID the counters count for, so a group whose CLOSID changes
-cannot keep its monitoring data, and it would need a new RMID index
-allocated for the new CLOSID, which fails when every RMID index of that
-CLOSID is in use. The documentation promises that a move keeps the
-monitoring data, so the move cannot be supported, as decided in the
-thread at the Link tag.
+Not a strong one. Reading flags once keeps LRU membership, generation
+and refs in one snapshot, so a runtime LRU switch can't mix the two
+representations (and isolated folios get skipped). Probably overkill
+for a filter though, so happy to just return folio_test_active() when
+MGLRU isn't in use :)
 
-Reject the move with -EOPNOTSUPP when it changes the RMID index of the
-group, and document that a move is not allowed when the monitoring data
-or assigned tasks would be impacted. Leave the move allowed where the
-RMID does not depend on the CLOSID, such as on x86, and leave renaming
-within the same CTRL_MON group allowed everywhere; neither changes the
-RMID index.
-
-Fixes: 3e9b35823aab ("arm_mpam: resctrl: Add rmid index helpers")
-Signed-off-by: Peter Newman <peternewman@google.com>
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
-Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-Cc: <stable@vger.kernel.org>
-Link: https://lore.kernel.org/lkml/3a637631-c8ec-4e26-a03c-5ac80d16fab3@arm.com/
----
-v6:
-- Describe the RMID index that is used while it is considered free, and
-  keep the last paragraph imperative (Reinette).
-v5:
-- Retitle as the RMID index changes, not the RMID, and a rename within
-  the same CTRL_MON group is still allowed.
-- Describe the RMID index that is freed without having been allocated,
-  and why the move cannot be fixed instead of being rejected.
-- Drop the parent and resctrl_arch_mon_capable() checks, which the RMID
-  index comparison and the MON group check already cover.
-- Use the resctrl.rst terms in the last_cmd_status message.
-- Drop the stable version range and the Link tags the changelog did not
-  refer to, and link the decision to reject the move instead.
-- Link to v2: https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
-v2:
-- Drop the Suggested-by tag.
-- Describe the systems by whether the RMID depends on the CLOSID rather
-  than by MPAM, in both the changelog and resctrl.rst.
-- Explain that moving a monitor group is already broken on these systems
-  because the tasks are not moved, so no existing user relies on it.
-- v1: https://lore.kernel.org/all/20261104101913.586595-1-ruanjinjie@huawei.com/
----
- Documentation/filesystems/resctrl.rst |  8 ++++----
- fs/resctrl/rdtgroup.c                 | 13 +++++++++++++
- 2 files changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70..5a4d62c55895 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -566,10 +566,10 @@ will automatically remove all MON groups below it.
- 
- Moving MON group directories to a new parent CTRL_MON group is supported
- for the purpose of changing the resource allocations of a MON group
--without impacting its monitoring data or assigned tasks. This operation
--is not allowed for MON groups which monitor CPUs. No other move
--operation is currently allowed other than simply renaming a CTRL_MON or
--MON group.
-+without impacting its monitoring data or assigned tasks. This operation is
-+not allowed for MON groups which monitor CPUs, or when the monitoring data
-+or assigned tasks would be impacted. No other move operation is currently
-+allowed other than simply renaming a CTRL_MON or MON group.
- 
- All groups contain the following files:
- 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 57ab090072c2..208382306bc6 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -4395,6 +4395,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
- 		goto out;
- 	}
- 
-+	/*
-+	 * Moving the group to another CTRL_MON group changes its CLOSID.
-+	 * Where the RMID is only meaningful together with the CLOSID, this
-+	 * changes the RMID index and the monitor state cannot follow the
-+	 * move. A rename within the same CTRL_MON group keeps the index.
-+	 */
-+	if (resctrl_arch_rmid_idx_encode(rdtgrp->closid, rdtgrp->mon.rmid) !=
-+	    resctrl_arch_rmid_idx_encode(new_prdtgrp->closid, rdtgrp->mon.rmid)) {
-+		rdt_last_cmd_puts("Moving a MON group to a new CTRL_MON group is not supported\n");
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	/*
- 	 * If the MON group is monitoring CPUs, the CPUs must be assigned to the
- 	 * current parent CTRL_MON group and therefore cannot be assigned to
--- 
-2.34.1
-
+Thanks,
+Aveline Noir
