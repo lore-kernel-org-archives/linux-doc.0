@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934642;
-	b=MkZvxe5wmiJ6A5xN7AQXX6b6iPWZUhr3PvVU6KBgkovXOUcm9wC10gJoCPIerc1a1XLV
-	 +SCDWzqbEhggtCWA+7C4bZy8GHH76soLKcIAWt5aV9R/L49vw5s9oReoEKE4TqXGvZ+JJ
-	 s+zHGwrHTwJ6OHKN0b3RR+U5503QgttG+SixMXKAH5ba8HAbCAGwiOf32E+xqUmB+NpSQ
-	 ClMqUIYfO+fx13xWD1/NQl9W246c9V5mF32e/Cc8/unt2tdMBl5Eym67rgMsJhz8Yb3CD
-	 5FMH0dnbeIICx55x0iaQ7dkAMlIieaUBLVu/0zH1FI1oRM82/B3jhCjijZEx1AS6BQg==
+	t=1796934647;
+	b=fHORmZHc6T8Ndb+B7nd+AQh3KBK6Urtplyz41vr5Pqp9pZ1UK0So9f0u3WPLZaC1l6Z7
+	 b+zeUVfjGtbv2+eb/ic7/Vij7np5dGvu+KGKjMBqiqNDOlOv9l9EjwmSEOCexRvpVTSN8
+	 hfqqCCh867Hqq1M1Zrz7y/pnqeD0UROnzf6uAG0sKt8Z5Un6+D4M6dBJShxyijCRd+FRb
+	 ws8mtkbhp/BcB0/j/zoUc8EoH0lYCkHuVTmsAYwxImq5kqkXp4B/+TLqOjLXJ9qJOhklx
+	 RauaDQPK3rI0879vpTo/kkXflCGZ72dSk56m/y26PHhjwQXK8DqMz390tQL2V/PthYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
-	b=sTwxhdJfzWHsaaulM7irp2aHW+SsgYyx3jk+ccRR9SrNtkLB/mJ3Msmj8AaLgx+COF39
-	 W0IrzWfC95L1Ru61d6znbu14Tm0aHzDVUzNtjU0ZCrBOXkETc6x2n2p9q5jYT2fV+6Z7/
-	 N+irTFqgkr9JFok4WmG9jsv8/BOEkSF917VGu4vw3VmHc8m4nJvdMHirBiwvoSsGMfs+I
-	 XE3LX81Ghxw+ngzfe5xeoqd09R0GXIg3Fk5bF7DVUrxSHQ9EA6jRI+DmmCoydbcEe6OT/
-	 KA9dcIfKkC5TfNoA+vw1DRsJDMd6oOq8ST/z6+SgXviHYhy842NJ+D++lE0mvsLdtgA==
+	bh=IaIxS8IrDV0dG1VjjD0z8Dl59FBMnpi3m2CwgalUkys=;
+	b=av4QJd/Irn5WxTaXDPvLPkbCFGPujTtVC31K98+O0hzc4xYAgxwnzlAdHjTSWKM0a1it
+	 hnOYZLKTEcqkVA8tR3ZVKATX6lMWyYE4FCOqL5VDY+9iHiIZXFQRjCxKE8GeM8/b/X3pk
+	 Ny/mpV0BTWOXDvfdHkq3zUKeMGB24edl1kkaiKoKj9Jqvot81iA9DsZ72BfW7oD5K9lJm
+	 OhgSaQ1VNJ/GTJmRZyRTfCfy4DCFpzl8OIKGIA4hvkmykhrEhTZnTROEzy7GHtnm0k1na
+	 444QclQ/Y7DywF3EFlIHsFitL3jo7wFrs2Xuychn+m/Ul0RAuGhc3KVV32TGJqe8rFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=UdlWM82L;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=AuGoVdC7;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69095606A327
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69095606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E28B606A31A
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E28B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=UdlWM82L
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso214367a12.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=AuGoVdC7
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso155881a12.2
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934640; x=1797539440; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934644; x=1797539444; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
-        b=UdlWM82Lgu+nUH4f992Nez8zLeFeWNALR+Gk1GCEyTwNL2x93MxM+37vLAtkZhHgVs
-         M8I5ZlE7839miwEAUjuxerYBC2lQjSvxyZxk95xmSQdjmGyUuzyt4VN7vqRA5s5d6QAt
-         vh56PAymvJjJMVWCTbJkUZtRR+EKeUBcYMkaTbA6o17IbN3sAFctQcadpfmoctu6IEud
-         KyodTc/YPpZPI3nUVw88pz/VCBllFhmYJT0rUHHyVVoxc7TXaPiIorDjDYxYcW6SwSS0
-         8lyuLgo7252unPcx7seamtevTDzkHBmIpc/xLuyzBVnj/wCW6UJtBpWeWw3HfQQl0i4r
-         0Vdw==
+        bh=IaIxS8IrDV0dG1VjjD0z8Dl59FBMnpi3m2CwgalUkys=;
+        b=AuGoVdC7fYnDo/rSzM8K3/5l6405xmzdoRiC5g2YFRFp15ZuyZro0tuazLUGUTLnG/
+         QFjFETjCwz4aybzUpWIS5PUTB1NLa5x1fogmGojBKGrGqeC7L5JfVQYUVOPcxd6EkpS1
+         kava8lVI35i+fA/aCnrpY3n6S2bLLvSKA2YFxm4ziuKPNSJdoIgsbTmnfyW1f0JDy0JP
+         rIl7W6BRnDEJouAfEB9+mQdyEqsqNbhUNjjq6bW2cy0d3PFqxdTuYum+XxE6a2rjN0Pf
+         4rr99DFkUNl1LhF7tGTTGHFYvEz4BFV4pkTGutst86XfuJaKulb4aTRBaTP7fvvNCE6F
+         x3GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934640; x=1797539440;
+        d=1e100.net; s=20260707; t=1796934644; x=1797539444;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
-        b=ZUMhmmuhjh7C9bDSdvcSHuH+qJEWuFk3hXtXh44Kjk3kYJ6ozI0I5WuOZLOnvwAUid
-         RqXYTVAaxGNhdW3J2SbnlVaPzkB9KJmazS+TrarCr1TYDpSErp2GeJvO+O02lALFmhCb
-         3Kx4SfYqJuiP5s1FdVNjN6+th7zJhllzVJXJ7BZZLMW9t6+bCiGc2Ws5VUXem78L4SEb
-         YEMLFF/wPK43Qj1M+CWO7k7IDvJgTQRh4HNlckSbGPVzusyJs9V81XembUzsDjwn72xQ
-         cHxebpFsTpLYk1NwR4b/I5h58bZKfROLHU2zvCJrbAsRHmIRJrvAAubRaWG6C8sJ0xEu
-         vJfg==
-X-Forwarded-Encrypted: i=1; AL+hErEqnZU21xvOL4OATfAks4g5/blRGcu+gEwqE+nw1TDgP2WkmLZgng+xO+hjMeNk1hoDIyt+yfEUj3o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgqrbTiMp9Maisltx0laEbdRuA2cuI9WJlTG4+2uMlt8tu9/FO
-	yBDued6ADq/txk5B5FDKpt9mY1BsBpjS1IUKz9rMROgZ4K7SGWep7lwzyM4dVJjf5YQ=
-X-Gm-Gg: AZFdTZdsJ/AvJWV3efKP7s9qZSGievHFj5Ir094ynUHy/tuXQMA2DHIVSb1jfaKRQa4
-	p/q9AevQKI/SC2zF94edKVB/EdXzLIUTQZODoM9OI5lfIjJodwhHAK469Qxtxv9xOuDWMFT6Sj5
-	6/FLh8bKRQiRXgHM4StA/KyX9luFuZ6EzoPfvhvswHvAazvIF9Wk8YgS179rnwkO/h5fTjmXdSz
-	cTdEG4gLf/W8cp/s9EEtQAiGVU9K66FCoQKFDwIi4hqLhfMWF78NOF0GZ+nJHItbHRVp5BQg1Fj
-	oSn9mAV1nbmmtWHScOfFjLqfMcqO+k9QnWfYJTYsfzIjrLNYt3iwDNFetqBjdUV4d8FJwOe2lS0
-	qtM15Zx11UpOGdHU2tY0sfn185iMsBD/m//kVVG9T7WPH38r7tMlYn3NlBW7leppo12G74EGoRz
-	lJhzrSyK+OrdFR6NZNjex2eWpYI4L9cPYxzeOYXqI59mwjH5Kn9y60iPT+RHfGpykk8cPE/zu01
-	OddO3L1V0HI2hyDBvTT7PdUsAQ6YqYdlcUUJXiLJgv9HDotcNUonHbmUC+7dDCbBV058sx/qpFb
-	JF6te492hJ1gl3jvsQfKTG1t589qunZzgUtfsLj8ij5ROsrr
-X-Received: by 2002:a05:6402:c9e3:b0:6b9:c43d:893 with SMTP id 4fb4d7f45d1cf-6c16d551ebdmr332733a12.35.1796934639786;
-        Thu, 10 Dec 2026 12:30:39 -0800 (PST)
+        bh=IaIxS8IrDV0dG1VjjD0z8Dl59FBMnpi3m2CwgalUkys=;
+        b=c+12KM43q/+vpSasCDoZEvz1VdQGe40SPR2YXKhNmvYkVX29WBZBvbtCGK290GMuJ+
+         w+XyTlwG0P0rGG15ssBBrg/ta5TsOPrV7OFE2ETTpoIJp9ldQMh/VP4xkhaFPEXcNtqr
+         yXq/5LFy/zDzX6BmrmUna6T5OT4g6B7C2krxierxWx7rLH+ks6WFSd3bRN7T4b5AH0ZC
+         U8T5sQ3Ucg1hc3tLSGYcvYT8FF67kq+NTcWfJUXwBsyQn6XGUeVIXM0GxANkhsbci4QN
+         lwt7zkdN+RTX6ACgnHuPT2gFdwo3Gg60bYZXa+vzrrHhzjzNusS1kIf62kVbo0w8U070
+         Dd2w==
+X-Forwarded-Encrypted: i=1; AL+hErEfPDaPTC9I0DtqVxCmPDKvhSPUVZqNUnIjcLJfXqUqqCpCPHvZQctHYc5lUMZGUCThti7laH8+e8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzO8w49sOWzLmpZUDXslMSkzqReim1fcGIWgEK1T64fIeswS17
+	sqegBbd8Xs1XKhFO2mzhdwfJCcFxzQ8Ap1ddOUDhJW5RdXM0Nnzk8J2/RD0R933BVs0=
+X-Gm-Gg: AZFdTZfoVx342U4LkI/q1w6fJMjiaxmFVI/CnIDN+ra6eFunC9ksXzt9yoHsoVjjv1f
+	/bc9xjM3FNtKriaNb0WyHB8JWGGxuqYXsE5hKq3E8jdFdFQrl5okTK3shp7qBv/YrgZArzvi3/h
+	4HNQ6oL7rZpYLjBe7TRWqhSLgt3OsPSGifPgi3bUGljo5iMlKda9DnuCNAFgQSS+sIjJ8hqfUvg
+	JnNH16kiY1I+VXgTTC+97OK+pR4+bS8FyOvy8DYxbeYsHj+nYly34gwYXVZc3sPoT+oa04M5sd3
+	lIbonsQ9BMXS3KCuHJ4LbwqF6W+1OQ2dTQIJepdRN/4WS8Ovcerf9g/GhD7fn3vVQX6c+WjYKOc
+	dEDV5uE07NE4IuhYzKJIpdbWy6yuzsU5Ai/Z8oHN6DL0FqOkZNZxeIPpC4CnKH31JiQZI7qEv6O
+	mvjLWbxWrh7rkLkeuqg0mE23QU77zrCWCH6RjGZFJFmxQG+AXyA5dPsvCJhAlR4n/AQO/j6Ov1t
+	D+oloeCovF7hCkoIbMcn+cGb/dtp9JXxueifKwK5L+aQpj9EI5PsEiuG+jMEdb0URGFw2Aw9/6x
+	/fYkYKBhlElPQjG9mwx81FhXZspeptZGkPW6bfNqDq9UWt4=
+X-Received: by 2002:aa7:db57:0:b0:6bb:7b37:2e66 with SMTP id 4fb4d7f45d1cf-6c16c3dd92cmr243674a12.28.1796934644248;
+        Thu, 10 Dec 2026 12:30:44 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.35
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.39
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:30:38 -0800 (PST)
+        Thu, 10 Dec 2026 12:30:42 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 04/13] selftests: net: add an option to send a frame in xdp_helper
-Date: Thu, 10 Dec 2026 20:30:07 +0000
-Message-ID: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 05/13] selftests: net: add test for XDP headroom on a veth or netkit peer
+Date: Thu, 10 Dec 2026 20:30:08 +0000
+Message-ID: <6a36b2b324244c0bd03e2a2a0aa9c4728dc4f9bb.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -167,195 +167,483 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xdp_helper only binds an XDP socket and waits. Tests in selftests/net
-have no way to send a frame through the AF_XDP TX path.
+Generic XDP copies an skb with less than XDP_PACKET_HEADROOM (256 bytes)
+of headroom. When XDP is attached to one end of a veth pair, the kernel
+now sets xdp_headroom of the other end. A locally generated packet
+then has enough headroom, and generic XDP no longer copies it.
 
-Add a -t option that takes one Ethernet frame in hex. With -t, the
-helper also creates a TX ring, sends the frame and exits. It returns 1
-if sendto() fails. Without -t, nothing changes.
+Test this for six senders. Each one allocates the skb in a different
+place: UDP over IPv4 and IPv6, raw sockets with IPPROTO_RAW over IPv4
+and IPv6, AF_PACKET and AF_XDP in copy mode. xdp_helper -t sends the
+AF_XDP frame. The peer runs xdp_dummy in generic mode.
 
-Parse the options with getopt(). They still follow ifindex and
-queue_id, so the callers in drivers/net do not change.
+tx_extra_headroom.bpf.c is a TC program. For the test packet it records
+needed_headroom, tx_extra_headroom and xdp_headroom of skb->dev in
+bytes, the headroom of the skb and skb->pp_recycle. For a frags program,
+generic XDP copies a packet into a page_pool page. At TC ingress of the
+peer, pp_recycle then shows whether the packet was copied. A packet
+socket for ETH_P_ALL on the sender holds a clone of the skb, which
+forces a copy. This checks that pp_recycle detects the copy.
 
-The test passes the whole frame in hex, so xdp_helper does not need to
-know about IP or UDP.
+netkit implements ndo_get_peer_dev too, so the same holds for a netkit
+pair. Test it once, with UDP over IPv4 and netkit in L2 mode.
 
--t binds the socket in copy mode. Copy mode sends the frame within
-sendto(), so the helper can exit right after it. In zerocopy mode,
-sendto() only wakes up the driver, which may send the frame after the
-helper has exited and closed the socket. Also, the extra headroom is
-added when copy mode allocates an skb for the frame in xsk_build_skb().
+test_detach attaches native or generic XDP to veth1. xdp_headroom of
+veth0 must then be XDP_PACKET_HEADROOM, and 0 after detach.
 
-send_frame() follows tools/testing/selftests/net/lib/xsk/xsk.c and
-tools/testing/selftests/bpf/prog_tests/xdp_metadata.c. XDP_PGOFF_TX_RING
-(0x80000000) does not fit in a 32-bit off_t. xsk.c also passes it to
-mmap() without _FILE_OFFSET_BITS, so xdp_helper does not define it
-either.
+test_bond adds veth1 to a bond and attaches native XDP to the bond,
+which propagates it to veth1. xdp_headroom of veth0 must again be
+XDP_PACKET_HEADROOM, and 0 after detach.
+
+test_bridge_vxlan attaches XDP to veth1 and records the headroom of a
+packet. Then it adds veth1 to a bridge with a vxlan port, which raises
+needed_headroom of both devices. XDP_PACKET_HEADROOM already covers
+needed_headroom, so the headroom of the next packet must be the same.
+
+The test does not check for netkit, bonding, bridge or vxlan, because
+the selftests/net config enables them.
+
+Mount bpffs on /sys/fs/bpf if needed, as bpf_offload.py does for
+debugfs.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
 v4:
-- Parse the options with getopt() (Willem).
+- Check xdp_headroom instead of tx_extra_headroom. Add the vxlan port
+  after the XDP attach, and check that the headroom does not change.
 
 v3:
-- Bind in copy mode with -t (Sashiko).
+- Mount bpffs on /sys/fs/bpf if needed (Paolo).
 
 v2:
-- Exit after sendto() and do not wait for the TX completion, as
-  xdp_metadata.c does.
-- Drop the _FILE_OFFSET_BITS define, as xsk.c does.
+- v1 4/8 tested IFLA_TX_EXTRA_HEADROOM and is dropped with it.
+- Built from v1 7/8. Attach XDP to the peer instead of setting
+  IFLA_TX_EXTRA_HEADROOM.
+- Detect the copy with skb->pp_recycle instead of comparing the
+  headroom before and after the attach.
+- Add the cloned, netkit, detach, bond and bridge cases.
 ---
- tools/testing/selftests/net/lib/xdp_helper.c | 102 +++++++++++++++++--
- 1 file changed, 93 insertions(+), 9 deletions(-)
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/lib/xdp_helper.c  |   2 +-
+ .../selftests/net/tx_extra_headroom.bpf.c     |  89 ++++++
+ .../selftests/net/tx_extra_headroom.py        | 287 ++++++++++++++++++
+ 4 files changed, 378 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/net/tx_extra_headroom.bpf.c
+ create mode 100755 tools/testing/selftests/net/tx_extra_headroom.py
 
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 4409ecaf0b5f..e01474d36d74 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -125,6 +125,7 @@ TEST_PROGS := \
+ 	test_vxlan_vnifiltering.sh \
+ 	tfo_passive.sh \
+ 	traceroute.sh \
++	tx_extra_headroom.py \
+ 	txtimestamp.sh \
+ 	udpgro.sh \
+ 	udpgro_bench.sh \
 diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing/selftests/net/lib/xdp_helper.c
-index eb025a9f35b1..87b45f0538ee 100644
+index 87b45f0538ee..002e8a8f0221 100644
 --- a/tools/testing/selftests/net/lib/xdp_helper.c
 +++ b/tools/testing/selftests/net/lib/xdp_helper.c
-@@ -19,15 +19,65 @@
- 
- static void print_usage(const char *bin)
- {
--	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
--		"where:\n\t-z: force zerocopy mode", bin);
-+	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
-+		"where:\n\t-z: force zerocopy mode\n"
-+		"\t-t: send one frame, given in hex, and exit\n", bin);
-+}
-+
-+static int parse_frame(unsigned char *buf, const char *hex)
-+{
-+	size_t len = strlen(hex) / 2;
-+	size_t i;
-+
-+	if (!len || len > 2048 || strlen(hex) % 2)
-+		return -1;
-+	for (i = 0; i < len; i++)
-+		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
-+			return -1;
-+	return len;
-+}
-+
-+static int send_frame(int sock_fd, __u32 len)
-+{
-+	struct xdp_mmap_offsets off;
-+	socklen_t optlen = sizeof(off);
-+	struct xdp_desc *desc;
-+	size_t tx_sz;
-+	int ret = 0;
-+	char *tx;
-+
-+	if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)) {
-+		perror("getsockopt failed");
-+		return 1;
-+	}
-+
-+	tx_sz = off.tx.desc + NUM_DESC * sizeof(*desc);
-+	tx = mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock_fd,
-+		  XDP_PGOFF_TX_RING);
-+	if (tx == MAP_FAILED) {
-+		perror("TX ring mmap failed");
-+		return 1;
-+	}
-+
-+	desc = (struct xdp_desc *)(tx + off.tx.desc);
-+	desc->addr = 0;
-+	desc->len = len;
-+	__atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_RELEASE);
-+
-+	if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
-+		perror("sendto failed");
-+		ret = 1;
-+	}
-+
-+	munmap(tx, tx_sz);
-+	return ret;
- }
- 
- /* this is a simple helper program that creates an XDP socket and does the
-  * minimum necessary to get bind() to succeed.
-  *
-- * this test program is not intended to actually process packets, but could be
-- * extended in the future if that is actually needed.
-+ * without -t it does not process packets. with -t it sends one frame
-+ * through the TX ring and exits.
+@@ -80,7 +80,7 @@ static int send_frame(int sock_fd, __u32 len)
+  * through the TX ring and exits.
   *
   * it is used by queues.py to ensure the xsk netlinux attribute is set
-  * correctly.
-@@ -37,13 +87,17 @@ int main(int argc, char **argv)
- 	struct xdp_umem_reg umem_reg = { 0 };
- 	struct sockaddr_xdp sxdp = { 0 };
- 	int num_desc = NUM_DESC;
-+	char *frame = NULL;
-+	int frame_len = 0;
- 	void *umem_area;
- 	int retry = 0;
- 	int ifindex;
- 	int sock_fd;
- 	int queue;
-+	int opt;
-+	int ret;
- 
--	if (argc != 3 && argc != 4) {
-+	if (argc < 3) {
- 		print_usage(argv[0]);
- 		return 1;
- 	}
-@@ -94,13 +148,37 @@ int main(int argc, char **argv)
- 	sxdp.sxdp_queue_id = queue;
- 	sxdp.sxdp_flags = 0;
- 
--	if (argc > 3) {
--		if (!strcmp(argv[3], "-z")) {
--			sxdp.sxdp_flags = XDP_ZEROCOPY;
--		} else {
-+	optind = 3; /* skip ifindex and queue_id */
-+	while ((opt = getopt(argc, argv, "zt:")) != -1) {
-+		switch (opt) {
-+		case 'z':
-+			sxdp.sxdp_flags |= XDP_ZEROCOPY;
-+			break;
-+		case 't':
-+			sxdp.sxdp_flags |= XDP_COPY;
-+			frame = optarg;
-+			break;
-+		default:
-+			print_usage(argv[0]);
-+			return 1;
-+		}
-+	}
-+	if (optind != argc) {
-+		print_usage(argv[0]);
-+		return 1;
+- * correctly.
++ * correctly, and by tx_extra_headroom.py to send a frame.
+  */
+ int main(int argc, char **argv)
+ {
+diff --git a/tools/testing/selftests/net/tx_extra_headroom.bpf.c b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
+new file mode 100644
+index 000000000000..b988f9300d9b
+--- /dev/null
++++ b/tools/testing/selftests/net/tx_extra_headroom.bpf.c
+@@ -0,0 +1,89 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Record the headroom fields of a test packet. */
++#include <stdbool.h>
++#include <linux/bpf.h>
++#include <linux/if_ether.h>
++#include <linux/in.h>
++#include <linux/ip.h>
++#include <linux/ipv6.h>
++#include <linux/udp.h>
++#include <bpf/bpf_core_read.h>
++#include <bpf/bpf_endian.h>
++#include <bpf/bpf_helpers.h>
++
++#define UDP_TEST_PORT 9999
++
++struct net_device {
++	unsigned short needed_headroom;
++	unsigned char tx_extra_headroom;
++	unsigned char xdp_headroom;
++} __attribute__((preserve_access_index));
++
++struct sk_buff {
++	struct net_device *dev;
++	unsigned char *head;
++	unsigned char *data;
++	__u8 pp_recycle:1;
++} __attribute__((preserve_access_index));
++
++void *bpf_cast_to_kern_ctx(void *obj) __ksym;
++
++__u32 count;
++__u32 needed_headroom;
++__u32 tx_extra_headroom;
++__u32 xdp_headroom;
++bool pp_recycle;
++__u32 headroom;
++
++static bool is_test_packet(struct __sk_buff *skb)
++{
++	struct ipv6hdr ip6h;
++	struct udphdr udph;
++	struct iphdr iph;
++	__u32 off;
++
++	if (skb->protocol == bpf_htons(ETH_P_IP)) {
++		if (bpf_skb_load_bytes(skb, ETH_HLEN, &iph, sizeof(iph)))
++			return false;
++		if (iph.protocol != IPPROTO_UDP)
++			return false;
++		off = ETH_HLEN + sizeof(iph);
++	} else if (skb->protocol == bpf_htons(ETH_P_IPV6)) {
++		if (bpf_skb_load_bytes(skb, ETH_HLEN, &ip6h, sizeof(ip6h)))
++			return false;
++		if (ip6h.nexthdr != IPPROTO_UDP)
++			return false;
++		off = ETH_HLEN + sizeof(ip6h);
++	} else {
++		return false;
 +	}
 +
-+	if (frame) {
-+		frame_len = parse_frame(umem_area, frame);
-+		if (frame_len < 0) {
- 			print_usage(argv[0]);
- 			return 1;
- 		}
-+		if (setsockopt(sock_fd, SOL_XDP, XDP_TX_RING, &num_desc,
-+			       sizeof(num_desc))) {
-+			perror("setsockopt XDP_TX_RING failed");
-+			return 1;
-+		}
- 	}
- 
- 	while (1) {
-@@ -119,6 +197,12 @@ int main(int argc, char **argv)
- 		}
- 	}
- 
-+	if (frame) {
-+		ret = send_frame(sock_fd, frame_len);
-+		close(sock_fd);
-+		return ret;
-+	}
++	if (bpf_skb_load_bytes(skb, off, &udph, sizeof(udph)))
++		return false;
 +
- 	ksft_ready();
- 	ksft_wait();
- 
++	return udph.dest == bpf_htons(UDP_TEST_PORT);
++}
++
++/* Attached at tcx ingress and at tcx egress. */
++SEC("tc")
++int record(struct __sk_buff *skb)
++{
++	struct sk_buff *kskb;
++
++	if (!is_test_packet(skb))
++		return TCX_NEXT;
++
++	kskb = bpf_cast_to_kern_ctx(skb);
++	needed_headroom = kskb->dev->needed_headroom;
++	/* Both fields are in units of 4 bytes. */
++	tx_extra_headroom = kskb->dev->tx_extra_headroom * 4;
++	xdp_headroom = kskb->dev->xdp_headroom * 4;
++	headroom = kskb->data - kskb->head;
++	/* Set when generic XDP copied the skb into a page_pool page. */
++	pp_recycle = BPF_CORE_READ_BITFIELD(kskb, pp_recycle);
++	count++;
++
++	return TCX_NEXT;
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/net/tx_extra_headroom.py b/tools/testing/selftests/net/tx_extra_headroom.py
+new file mode 100755
+index 000000000000..b8e7304bf933
+--- /dev/null
++++ b/tools/testing/selftests/net/tx_extra_headroom.py
+@@ -0,0 +1,287 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++
++"""Tests for tx_extra_headroom."""
++
++import socket
++import struct
++from pathlib import Path
++
++from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_gt
++from lib.py import KsftSkipEx, KsftFailEx
++from lib.py import ksft_busy_wait, ksft_variants, KsftNamedVariant
++from lib.py import cmd, defer, ip, bpftool, bpf_prog_map_ids
++from lib.py import NetNS, NetNSEnter
++
++BPF_OBJ = Path(__file__).parent / "tx_extra_headroom.bpf.o"
++XDP_OBJ = Path(__file__).parent / "lib/xdp_dummy.bpf.o"
++XDP_HELPER = Path(__file__).parent / "lib/xdp_helper"
++PIN_DIR = Path("/sys/fs/bpf/tx_extra_headroom")
++PORT = 9999  # UDP_TEST_PORT in tx_extra_headroom.bpf.c
++ETH_P_ALL = 0x0003
++XDP_PACKET_HEADROOM = 256
++
++
++def _setup_addrs(peer_ns, dev, peer):
++    """Add addresses to dev and to peer in peer_ns, and bring both up."""
++    ip(f"addr add 192.0.2.1/24 dev {dev}")
++    ip(f"addr add 2001:db8::1/64 dev {dev} nodad")
++    ip(f"link set {dev} up")
++    ip(f"addr add 192.0.2.2/24 dev {peer}", ns=peer_ns)
++    ip(f"addr add 2001:db8::2/64 dev {peer} nodad", ns=peer_ns)
++    ip(f"link set {peer} up", ns=peer_ns)
++    peer_mac = ip(f"link show dev {peer}", json=True, ns=peer_ns)[0]["address"]
++    for addr in ("192.0.2.2", "2001:db8::2"):
++        ip(f"neigh replace {addr} lladdr {peer_mac} dev {dev} nud permanent")
++
++
++def _setup_veth(peer_ns):
++    """Create veth0 in the current netns and its peer veth1 in peer_ns."""
++    ip("link add veth0 type veth peer name veth1")
++    ip(f"link set veth1 netns {peer_ns}")
++    _setup_addrs(peer_ns, "veth0", "veth1")
++
++
++def _attach_xdp(peer_ns, mode="xdpgeneric", dev="veth1"):
++    """Attach xdp_dummy to dev in peer_ns."""
++    # For a frags program, generic XDP copies into a page_pool page.
++    ip(f"link set dev {dev} {mode} obj {XDP_OBJ} sec xdp.frags", ns=peer_ns)
++
++
++def _load_progs():
++    """Load the programs of BPF_OBJ, return the id of their .bss map."""
++    cmd(f"rm -rf {PIN_DIR}", shell=True, fail=False)
++    bpftool(f"prog loadall {BPF_OBJ} {PIN_DIR}")
++    defer(cmd, f"rm -rf {PIN_DIR}", shell=True, fail=False)
++    prog_id = bpftool(f"prog show pinned {PIN_DIR}/record", json=True)["id"]
++    return next(map_id for name, map_id in bpf_prog_map_ids(prog_id).items()
++                if name.endswith(".bss"))
++
++
++def _attach_tcx(dev, direction, prog):
++    """Attach program prog to tcx ingress or egress of dev."""
++    bpftool(f"net attach tcx_{direction} pinned {PIN_DIR}/{prog} dev {dev}")
++
++
++def _read_bss(map_id):
++    """Return the global variables of the programs as a dict."""
++    dump = bpftool(f"map dump id {map_id}", json=True)[0]
++    return {name: val for var in dump["formatted"]["value"][".bss"]
++            for name, val in var.items()}
++
++
++def _send_udp4():
++    """Send one UDP packet from veth0 to veth1."""
++    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
++        s.sendto(b"x", ("192.0.2.2", PORT))
++
++
++def _send_udp6():
++    """Send one UDP packet from veth0 to veth1 over IPv6."""
++    with socket.socket(socket.AF_INET6, socket.SOCK_DGRAM) as s:
++        s.sendto(b"x", ("2001:db8::2", PORT))
++
++
++def _csum(data):
++    """Return the Internet checksum of data."""
++    data += b"\0" * (len(data) % 2)
++    return 0xffff - sum(struct.unpack(f"!{len(data) // 2}H", data)) % 0xffff
++
++
++def _ipv4_udp():
++    """Return an IPv4 UDP packet from veth0 to veth1."""
++    udp = struct.pack("!HHHH", PORT, PORT, 9, 0) + b"x"
++    iph = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 20 + len(udp), 0, 0, 64,
++                      socket.IPPROTO_UDP, 0, socket.inet_aton("192.0.2.1"),
++                      socket.inet_aton("192.0.2.2"))
++    return iph[:10] + struct.pack("!H", _csum(iph)) + iph[12:] + udp
++
++
++def _ipv6_udp():
++    """Return an IPv6 UDP packet from veth0 to veth1."""
++    src = socket.inet_pton(socket.AF_INET6, "2001:db8::1")
++    dst = socket.inet_pton(socket.AF_INET6, "2001:db8::2")
++    udp = struct.pack("!HHHH", PORT, PORT, 9, 0) + b"x"
++    pseudo = src + dst + struct.pack("!IxxxB", len(udp), socket.IPPROTO_UDP)
++    udp = udp[:6] + struct.pack("!H", _csum(pseudo + udp)) + udp[8:]
++    return (struct.pack("!IHBB", 6 << 28, len(udp), socket.IPPROTO_UDP, 64) +
++            src + dst + udp)
++
++
++def _eth_frame():
++    """Return an Ethernet frame with _ipv4_udp() from veth0 to veth1."""
++    src = ip("link show dev veth0", json=True)[0]["address"]
++    dst = ip("neigh show 192.0.2.2 dev veth0", json=True)[0]["lladdr"]
++    return bytes.fromhex((dst + src).replace(":", "") + "0800") + _ipv4_udp()
++
++
++def _send_raw4():
++    """Send one UDP packet from veth0 to veth1 with an IPv4 raw socket."""
++    with socket.socket(socket.AF_INET, socket.SOCK_RAW,
++                       socket.IPPROTO_RAW) as s:
++        s.sendto(_ipv4_udp(), ("192.0.2.2", 0))
++
++
++def _send_raw6():
++    """Send one UDP packet from veth0 to veth1 with an IPv6 raw socket."""
++    with socket.socket(socket.AF_INET6, socket.SOCK_RAW,
++                       socket.IPPROTO_RAW) as s:
++        s.sendto(_ipv6_udp(), ("2001:db8::2", 0))
++
++
++def _send_packet():
++    """Send one UDP packet from veth0 to veth1 with an AF_PACKET socket."""
++    # With protocol 0 the socket receives nothing, so the skb is not cloned.
++    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW) as s:
++        s.bind(("veth0", 0))
++        s.send(_eth_frame())
++
++
++def _send_xsk():
++    """Send one UDP packet from veth0 to veth1 with an AF_XDP socket."""
++    xdp = cmd(f"{XDP_HELPER} - -", fail=False)
++    if xdp.ret == 255:
++        raise KsftSkipEx("AF_XDP unsupported")
++    if xdp.ret > 0:
++        raise KsftFailEx("unable to create AF_XDP socket")
++    ifindex = socket.if_nametoindex("veth0")
++    cmd(f"{XDP_HELPER} {ifindex} 0 -t {_eth_frame().hex()}")
++
++
++@ksft_variants([
++    KsftNamedVariant("udp4", _send_udp4),
++    KsftNamedVariant("udp6", _send_udp6),
++    KsftNamedVariant("raw4", _send_raw4),
++    KsftNamedVariant("raw6", _send_raw6),
++    KsftNamedVariant("packet", _send_packet),
++    KsftNamedVariant("xsk", _send_xsk),
++])
++def test_peer_xdp(send) -> None:
++    """Check that generic XDP on the veth peer does not copy the skb.
++
++    Each sender allocates the skb in a different function.
++    """
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        _setup_veth(peer_ns)
++        map_id = _load_progs()
++        _attach_xdp(peer_ns)
++        with NetNSEnter(str(peer_ns)):
++            _attach_tcx("veth1", "ingress", "record")
++        send()
++        ksft_busy_wait(lambda: _read_bss(map_id)["count"] == 1)
++        bss = _read_bss(map_id)
++
++    ksft_eq(bss["pp_recycle"], False, "generic XDP copied the skb")
++
++
++def test_peer_xdp_cloned() -> None:
++    """Check that pp_recycle is set when generic XDP copies a cloned skb."""
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        _setup_veth(peer_ns)
++        map_id = _load_progs()
++        _attach_xdp(peer_ns)
++        with NetNSEnter(str(peer_ns)):
++            _attach_tcx("veth1", "ingress", "record")
++        # A packet socket for ETH_P_ALL holds a clone of the skb, so generic
++        # XDP copies it.
++        with socket.socket(socket.AF_PACKET, socket.SOCK_RAW,
++                           socket.htons(ETH_P_ALL)) as s:
++            s.bind(("veth0", 0))
++            _send_udp4()
++            ksft_busy_wait(lambda: _read_bss(map_id)["count"] == 1)
++        bss = _read_bss(map_id)
++
++    ksft_eq(bss["pp_recycle"], True, "generic XDP did not copy the skb")
++
++
++def test_peer_xdp_netkit() -> None:
++    """Check that generic XDP on the netkit peer does not copy the skb."""
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        # L2 mode has MAC addresses and ARP, as on veth.
++        ip(f"link add nk0 type netkit mode l2 peer name nk1 netns {peer_ns}")
++        _setup_addrs(peer_ns, "nk0", "nk1")
++        map_id = _load_progs()
++        _attach_xdp(peer_ns, dev="nk1")
++        with NetNSEnter(str(peer_ns)):
++            _attach_tcx("nk1", "ingress", "record")
++        _send_udp4()
++        ksft_busy_wait(lambda: _read_bss(map_id)["count"] == 1)
++        bss = _read_bss(map_id)
++
++    ksft_eq(bss["pp_recycle"], False, "generic XDP copied the skb")
++
++
++@ksft_variants([
++    KsftNamedVariant("generic", "xdpgeneric"),
++    KsftNamedVariant("native", "xdpdrv"),
++])
++def test_detach(mode) -> None:
++    """Check that XDP on the veth peer sets xdp_headroom until detach."""
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        _setup_veth(peer_ns)
++        map_id = _load_progs()
++        _attach_tcx("veth0", "egress", "record")
++        _attach_xdp(peer_ns, mode)
++        _send_udp4()
++        ksft_eq(_read_bss(map_id)["xdp_headroom"], XDP_PACKET_HEADROOM)
++        ip(f"link set dev veth1 {mode} off", ns=peer_ns)
++        _send_udp4()
++        ksft_eq(_read_bss(map_id)["xdp_headroom"], 0)
++
++
++def test_bond() -> None:
++    """Check that XDP that a bond propagates to the veth peer counts."""
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        _setup_veth(peer_ns)
++        map_id = _load_progs()
++        _attach_tcx("veth0", "egress", "record")
++        ip("link add bond0 type bond mode balance-rr", ns=peer_ns)
++        # A bond only enslaves a device that is down.
++        ip("link set dev veth1 down", ns=peer_ns)
++        ip("link set dev veth1 master bond0", ns=peer_ns)
++        _attach_xdp(peer_ns, "xdpdrv", "bond0")
++        _send_udp4()
++        ksft_eq(_read_bss(map_id)["xdp_headroom"], XDP_PACKET_HEADROOM)
++        ip("link set dev bond0 xdpdrv off", ns=peer_ns)
++        _send_udp4()
++        ksft_eq(_read_bss(map_id)["xdp_headroom"], 0)
++
++
++def test_bridge_vxlan() -> None:
++    """Check that the next packet uses a later change of needed_headroom."""
++    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
++        _setup_veth(peer_ns)
++        map_id = _load_progs()
++        _attach_tcx("veth0", "egress", "record")
++        _attach_xdp(peer_ns)
++        _send_udp4()
++        headroom = _read_bss(map_id)["headroom"]
++        ip("link add br0 type bridge", ns=peer_ns)
++        ip("link set dev veth1 master br0", ns=peer_ns)
++        # The bridge raises needed_headroom of veth1, and of veth0 with it.
++        ip("link add vxlan0 type vxlan id 1 dstport 4789", ns=peer_ns)
++        ip("link set dev vxlan0 master br0", ns=peer_ns)
++        _send_udp4()
++        bss = _read_bss(map_id)
++
++    ksft_gt(bss["needed_headroom"], 0,
++            "vxlan port did not raise needed_headroom")
++    # XDP_PACKET_HEADROOM covers needed_headroom, so nothing is added.
++    ksft_eq(bss["headroom"], headroom)
++
++
++def main() -> None:
++    """Run all test cases."""
++    if "/sys/fs/bpf type bpf" not in cmd("mount").stdout:
++        cmd("mount -t bpf bpffs /sys/fs/bpf")
++    ksft_run([test_peer_xdp,
++              test_peer_xdp_cloned,
++              test_peer_xdp_netkit,
++              test_detach,
++              test_bond,
++              test_bridge_vxlan])
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
 -- 
 2.56.0
 
