@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934638;
-	b=itAYOT455ZimcYVnoQSajb//eMO3fyJUo6E3S7rsXXS6iN6T1Vs+fcK6fjJXZWdWwVrn
-	 55qnAT5YMeyACA0hGrQteD0uPB/yfMUVDdO7sA203rnc6COzW3tn3s8JmzK6/io2KsBw8
-	 Uu6wkga9DKXVBxRvF3YAtiUsCb2IPK0gnoVSqdE22MrmJGDjG55jRJLXWyPsg7D5cRDXz
-	 LiivoCSsu3AXKaJYI9wIh4r8OJ2eiCe6wRcjqwFiaMp0Zj9w4HT248zS5d3Z77V9nYtsl
-	 rYXq5XxQkmXflUX+n8nZBBziyo034+/dzZgfE/w6u9L10GOeWAUA5mUVTf8kdZF9ejQ==
+	t=1796934642;
+	b=MkZvxe5wmiJ6A5xN7AQXX6b6iPWZUhr3PvVU6KBgkovXOUcm9wC10gJoCPIerc1a1XLV
+	 +SCDWzqbEhggtCWA+7C4bZy8GHH76soLKcIAWt5aV9R/L49vw5s9oReoEKE4TqXGvZ+JJ
+	 s+zHGwrHTwJ6OHKN0b3RR+U5503QgttG+SixMXKAH5ba8HAbCAGwiOf32E+xqUmB+NpSQ
+	 ClMqUIYfO+fx13xWD1/NQl9W246c9V5mF32e/Cc8/unt2tdMBl5Eym67rgMsJhz8Yb3CD
+	 5FMH0dnbeIICx55x0iaQ7dkAMlIieaUBLVu/0zH1FI1oRM82/B3jhCjijZEx1AS6BQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sqXoUoZlA16VLWsB/3Cj6YWIvGFMXra+CeLqkS2LRAQ=;
-	b=hOtc0wzov0MKH/U7HSuZTSe+3UQuVXd8zHU9vqswIkB2IlVjRo38/wT+JQ6BwIqQvyEa
-	 HT9//lRXMeC+XSndxOZzd2NTQRlATpfK2V36O5jOC4w2JOj2aL6LyyGpXwsUcBatvCHku
-	 CT5VsG0kz33LSl+fCyOe7BH8i1XW5BNI5PK+ooypFIBiDPvBOrW8ap4jrxFPIANBoiFm+
-	 AIxQB5pmY6H6+4vPDF6eWCqOEF/kJDqwTl9hkcLa9o0jvmMD3iYVHwqJowPANGcoWzlM3
-	 PSTrRov8LT6qTPtrRZBm1RIjmZYT46rtc/FxJuOMaIbvMp4uK3Vhw0jtb6QcKoahvWA==
+	bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
+	b=sTwxhdJfzWHsaaulM7irp2aHW+SsgYyx3jk+ccRR9SrNtkLB/mJ3Msmj8AaLgx+COF39
+	 W0IrzWfC95L1Ru61d6znbu14Tm0aHzDVUzNtjU0ZCrBOXkETc6x2n2p9q5jYT2fV+6Z7/
+	 N+irTFqgkr9JFok4WmG9jsv8/BOEkSF917VGu4vw3VmHc8m4nJvdMHirBiwvoSsGMfs+I
+	 XE3LX81Ghxw+ngzfe5xeoqd09R0GXIg3Fk5bF7DVUrxSHQ9EA6jRI+DmmCoydbcEe6OT/
+	 KA9dcIfKkC5TfNoA+vw1DRsJDMd6oOq8ST/z6+SgXviHYhy842NJ+D++lE0mvsLdtgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=MkdWgH4H;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=UdlWM82L;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DC6606A32D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DC6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69095606A327
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69095606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=MkdWgH4H
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so161844a12.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=UdlWM82L
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso214367a12.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934635; x=1797539435; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934640; x=1797539440; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sqXoUoZlA16VLWsB/3Cj6YWIvGFMXra+CeLqkS2LRAQ=;
-        b=MkdWgH4HS0Q8Pv2Ebx8yEO9FKUsf2BnuBq90ClGDwEDo8H9wn/UDDjvIIFd3FblhWy
-         TsgvyQEpHnKSVWzHBFaXfkYhh+Z0dCEEmJMLhG+IrvJ5UrnYugMVSCvgCzzyD7Mt4BHL
-         wCtFnnNU3nvise0qh8ivhucL+iVDRehOGpHx3a6wzqrBce22CQqhny7JbgldQzBTiiUv
-         9jfZCC8XTR6G697f3ZFExE1ern5byTCA6oXl+wTHZZhQFUtPJE+oR9w3az43frPuNUQY
-         KfiZm1rrJ340YCpOGn4LjxNcNNp4mKJDX+PjKlO/Wg1OKegVnN9pkGw87VvO1UYXxe1A
-         HYDw==
+        bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
+        b=UdlWM82Lgu+nUH4f992Nez8zLeFeWNALR+Gk1GCEyTwNL2x93MxM+37vLAtkZhHgVs
+         M8I5ZlE7839miwEAUjuxerYBC2lQjSvxyZxk95xmSQdjmGyUuzyt4VN7vqRA5s5d6QAt
+         vh56PAymvJjJMVWCTbJkUZtRR+EKeUBcYMkaTbA6o17IbN3sAFctQcadpfmoctu6IEud
+         KyodTc/YPpZPI3nUVw88pz/VCBllFhmYJT0rUHHyVVoxc7TXaPiIorDjDYxYcW6SwSS0
+         8lyuLgo7252unPcx7seamtevTDzkHBmIpc/xLuyzBVnj/wCW6UJtBpWeWw3HfQQl0i4r
+         0Vdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934635; x=1797539435;
+        d=1e100.net; s=20260707; t=1796934640; x=1797539440;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sqXoUoZlA16VLWsB/3Cj6YWIvGFMXra+CeLqkS2LRAQ=;
-        b=XwywLFNkbSsUpQt4+4tvS6w959kq4lcCNTb/l7BRr6IA3RmBYaFWPXgjYkMBm5k7p2
-         xa8dZzYypN4OtRKeoiX3go6yTUblGUIggHNYThOb5BOW6bnhIajToOPwfcbPXtqubpJ7
-         c54kZ8L6hq5sU65+9YXHDM3UpklpexYkbzUYea21B3PhYkWKCy66f73NUQP/gkQeyqHl
-         XL5FX0yi0wu9++j69f2Xm0ivzzU7ab9gEoxI42ME9TJZ2cMPHMVqb+OZ/ayuW4V6zan9
-         FQCRFQTt+AMcfnKkY7y4zKcpaATYwqIb8DRA6XsdDfxlvpn0HVeqddimjPuNdTng6kXo
-         iJzA==
-X-Forwarded-Encrypted: i=1; AL+hErGnsl/8cKQtp8jMna0rpHr8mrSLSvjvkM5VEjJbOI8rU3dK19XPwbfUAVyRZXoQl5wFNNhQFwACXKo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvjAlfjyK91QRDm3BpNC7CARzjrFk8pXToOfwi6rUQPFqgkGO6
-	8ymExTdeNirsYa/0H50nnbJBGvJKiUIn6zLe4X3a0VwnbD2QXTJEC8IHtGCLsuxgVEw=
-X-Gm-Gg: AZFdTZeQ9byjQV6+tIrB1i/HjHcXEsf0YFJLND12T80d11EPczL5Xy5GwZqJmn4/uVF
-	ojZYGWoAFEACQCsTy8xYR7PFN91y5Dc43jEcXUWNANlrjCkaxnTlstjiDAnIOpHdCQ/adkZTP/H
-	qO/CmcojNCcCWBRd8rtoZHRgWf81nv0jLJer064lwu/UXYlQYGwLt1Z1OWn7RASutYWBa+8/nvN
-	lhwN4r3KKAgsrfUvel1jWJ3d95WyuLUptmEZKBJkK+xnF72NFJDl4jQ5Jycop6eC3GR6zWDw3oh
-	q4T2POVMeWrG/pPxi1AkhMMYLocYyzhhXj0/FxoxeSwRN7ViNuRVakuVt8uMa7njGDjZVycwV4f
-	5PN8+CgdG7IREK2eHFhYaqd0HB+x1iVgcLXmrMJMZEPrDt/6a8MmPRBhE3PR9xTDMix8Kzlqhcx
-	HKK1zqGZ2vuxRMVZDxn7ncE+1RO9i9eVfZEyMhdiq9TnOn/+dAwvwIlf4VrEK6xh5a/J1X1+vuc
-	o4lrhzPjie9oc0TLnga1Nhsk9zllH5A9pvlxIMQCRBc+orqWp17RsL8GOapc1nL0S4SufgA2dtJ
-	l9Rmft1DDzBcvt0i/HJnirO25WBcSBwwaCam36NWu4+JFL2K
-X-Received: by 2002:a05:6402:42c4:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6c16de19360mr294552a12.43.1796934635316;
-        Thu, 10 Dec 2026 12:30:35 -0800 (PST)
+        bh=MI/XO/3Bh58eH9VtAlemFCYnw2YzKhnPtOIc8exIyXk=;
+        b=ZUMhmmuhjh7C9bDSdvcSHuH+qJEWuFk3hXtXh44Kjk3kYJ6ozI0I5WuOZLOnvwAUid
+         RqXYTVAaxGNhdW3J2SbnlVaPzkB9KJmazS+TrarCr1TYDpSErp2GeJvO+O02lALFmhCb
+         3Kx4SfYqJuiP5s1FdVNjN6+th7zJhllzVJXJ7BZZLMW9t6+bCiGc2Ws5VUXem78L4SEb
+         YEMLFF/wPK43Qj1M+CWO7k7IDvJgTQRh4HNlckSbGPVzusyJs9V81XembUzsDjwn72xQ
+         cHxebpFsTpLYk1NwR4b/I5h58bZKfROLHU2zvCJrbAsRHmIRJrvAAubRaWG6C8sJ0xEu
+         vJfg==
+X-Forwarded-Encrypted: i=1; AL+hErEqnZU21xvOL4OATfAks4g5/blRGcu+gEwqE+nw1TDgP2WkmLZgng+xO+hjMeNk1hoDIyt+yfEUj3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgqrbTiMp9Maisltx0laEbdRuA2cuI9WJlTG4+2uMlt8tu9/FO
+	yBDued6ADq/txk5B5FDKpt9mY1BsBpjS1IUKz9rMROgZ4K7SGWep7lwzyM4dVJjf5YQ=
+X-Gm-Gg: AZFdTZdsJ/AvJWV3efKP7s9qZSGievHFj5Ir094ynUHy/tuXQMA2DHIVSb1jfaKRQa4
+	p/q9AevQKI/SC2zF94edKVB/EdXzLIUTQZODoM9OI5lfIjJodwhHAK469Qxtxv9xOuDWMFT6Sj5
+	6/FLh8bKRQiRXgHM4StA/KyX9luFuZ6EzoPfvhvswHvAazvIF9Wk8YgS179rnwkO/h5fTjmXdSz
+	cTdEG4gLf/W8cp/s9EEtQAiGVU9K66FCoQKFDwIi4hqLhfMWF78NOF0GZ+nJHItbHRVp5BQg1Fj
+	oSn9mAV1nbmmtWHScOfFjLqfMcqO+k9QnWfYJTYsfzIjrLNYt3iwDNFetqBjdUV4d8FJwOe2lS0
+	qtM15Zx11UpOGdHU2tY0sfn185iMsBD/m//kVVG9T7WPH38r7tMlYn3NlBW7leppo12G74EGoRz
+	lJhzrSyK+OrdFR6NZNjex2eWpYI4L9cPYxzeOYXqI59mwjH5Kn9y60iPT+RHfGpykk8cPE/zu01
+	OddO3L1V0HI2hyDBvTT7PdUsAQ6YqYdlcUUJXiLJgv9HDotcNUonHbmUC+7dDCbBV058sx/qpFb
+	JF6te492hJ1gl3jvsQfKTG1t589qunZzgUtfsLj8ij5ROsrr
+X-Received: by 2002:a05:6402:c9e3:b0:6b9:c43d:893 with SMTP id 4fb4d7f45d1cf-6c16d551ebdmr332733a12.35.1796934639786;
+        Thu, 10 Dec 2026 12:30:39 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.31
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.35
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:30:33 -0800 (PST)
+        Thu, 10 Dec 2026 12:30:38 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 03/13] net: set xdp_headroom of the peer on XDP attach
-Date: Thu, 10 Dec 2026 20:30:06 +0000
-Message-ID: <5479a891cd715c147233b9013d84ddadf06f4fc5.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 04/13] selftests: net: add an option to send a frame in xdp_helper
+Date: Thu, 10 Dec 2026 20:30:07 +0000
+Message-ID: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -167,205 +167,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-XDP needs XDP_PACKET_HEADROOM (256 bytes), but locally generated packets
-only get needed_headroom. XDP on the peer of a veth or netkit device
-then copies every packet. Generic XDP copies it in
-netif_skb_check_for_xdp(), and native XDP on veth in
-veth_convert_skb_to_xdp_buff().
+xdp_helper only binds an XDP socket and waits. Tests in selftests/net
+have no way to send a frame through the AF_XDP TX path.
 
-XDP_PACKET_HEADROOM alone already brings packets close to a kmalloc
-size limit. On arm64, an IPv4 UDP packet with 1414 bytes of payload or
-more already moves from kmalloc-2048 to kmalloc-4096. Adding all of
-XDP_PACKET_HEADROOM on top of a needed_headroom of 64 moves this limit
-down to 1350 bytes. So the XDP part gets its own field, and only the
-part that needed_headroom does not cover is reserved, at most 512 bytes
-together with tx_extra_headroom. Raising needed_headroom instead can
-regress other paths.
+Add a -t option that takes one Ethernet frame in hex. With -t, the
+helper also creates a TX ring, sends the frame and exits. It returns 1
+if sendto() fails. Without -t, nothing changes.
 
-Jesper Dangaard Brouer suggested 192 bytes of headroom for generic XDP
-and veth [1]. With 192 bytes, every IPv4 UDP payload up to 1472 bytes
-stays in kmalloc-2048. That is a separate change, so this patch keeps
-XDP_PACKET_HEADROOM.
+Parse the options with getopt(). They still follow ifindex and
+queue_id, so the callers in drivers/net do not change.
 
-Add xdp_headroom to struct net_device, next to tx_extra_headroom and in
-the same units. Set it to XDP_PACKET_HEADROOM while the peer has an XDP
-program, also on bond ports through netif_xdp_propagate().
-dev_xdp_uninstall() does not reset it, as the peer device is soon
-unregistered together with it. netdev_get_tx_extra_headroom() now
-returns tx_extra_headroom plus the XDP part.
+The test passes the whole frame in hex, so xdp_helper does not need to
+know about IP or UDP.
 
-needed_headroom can change after the XDP program is attached, when a
-bridge or openvswitch calls netdev_set_rx_headroom() on the peer.
-openvswitch does it under ovs_mutex, without RTNL. There are three ways
-to follow such a change:
+-t binds the socket in copy mode. Copy mode sends the frame within
+sendto(), so the helper can exit right after it. In zerocopy mode,
+sendto() only wakes up the driver, which may send the frame after the
+helper has exited and closed the socket. Also, the extra headroom is
+added when copy mode allocates an skb for the frame in xsk_build_skb().
 
-- Recalculate the XDP part in netdev_set_rx_headroom(). This races with
-  XDP attach and detach, and can leave the XDP part at 0 while XDP is
-  attached.
-- Compute it only on XDP attach and detach. This misses later changes.
-- Compute it at each allocation. This patch does that, because it
-  needs no update.
-
-This removes the copy for generic XDP, unless the skb is cloned or
-nonlinear. Native XDP on veth still copies, because a locally generated
-packet has a kmalloc head, not a page fragment. There the XDP part only
-makes the head larger, and skb_pp_cow_data() frees this head right
-after the copy. The XDP part is set in native mode too, so that a
-follow-up veth patch can remove the copy for XDP_PASS and XDP_DROP
-without a change in the core. Slawomir Stepien and Maciej
-Fijalkowski's generic skb XDP handling for veth RFC [2] would also
-remove this copy.
-
-[1] https://lore.kernel.org/all/afe441ca-d616-4132-ae68-95d3ae5e111f@kernel.org/
-[2] https://lore.kernel.org/all/20261110101941.1059662-1-sst@poczta.fm/
+send_frame() follows tools/testing/selftests/net/lib/xsk/xsk.c and
+tools/testing/selftests/bpf/prog_tests/xdp_metadata.c. XDP_PGOFF_TX_RING
+(0x80000000) does not fit in a 32-bit off_t. xsk.c also passes it to
+mmap() without _FILE_OFFSET_BITS, so xdp_helper does not define it
+either.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
 v4:
-- Keep the XDP part in its own field and compute it at each allocation,
-  instead of recalculating tx_extra_headroom (Willem).
+- Parse the options with getopt() (Willem).
 
 v3:
-- Mention in the commit message and the documentation that native XDP
-  on veth still copies locally generated packets (Sashiko).
+- Bind in copy mode with -t (Sashiko).
 
 v2:
-- New patch, replaces IFLA_TX_EXTRA_HEADROOM for XDP on the peer
-  (Stephen).
+- Exit after sendto() and do not wait for the TX completion, as
+  xdp_metadata.c does.
+- Drop the _FILE_OFFSET_BITS define, as xsk.c does.
 ---
- .../networking/net_cachelines/net_device.rst  |  1 +
- Documentation/networking/netdevices.rst       | 11 +++++++++++
- include/linux/netdevice.h                     | 10 +++++++++-
- net/core/dev.c                                | 19 +++++++++++++++++++
- 4 files changed, 40 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/lib/xdp_helper.c | 102 +++++++++++++++++--
+ 1 file changed, 93 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
-index 1a56a79ebda8..32045ab8b7a5 100644
---- a/Documentation/networking/net_cachelines/net_device.rst
-+++ b/Documentation/networking/net_cachelines/net_device.rst
-@@ -36,6 +36,7 @@ unsigned_short                      hard_header_len             read_mostly
- unsigned_int                        mtu                         read_mostly                             ip_finish_output2
- unsigned_short                      needed_headroom             read_mostly                             LL_RESERVED_SPACE/ip_finish_output2
- unsigned_char                       tx_extra_headroom           read_mostly                             netdev_get_alloc_headroom/__ip_append_data
-+unsigned_char                       xdp_headroom                read_mostly                             netdev_get_alloc_headroom/__ip_append_data
- unsigned_short                      needed_tailroom
- netdev_features_t                   features                    read_mostly         read_mostly         HARD_TX_LOCK,netif_skb_features,sk_setup_caps(tx);netif_elide_gro(rx)
- netdev_features_t                   hw_features
-diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-index d728d26076c6..ce4212812822 100644
---- a/Documentation/networking/netdevices.rst
-+++ b/Documentation/networking/netdevices.rst
-@@ -458,6 +458,17 @@ Packets built by ``__ip_append_data()`` or ``__ip6_append_data()``, raw
- packets with ``IP_HDRINCL``, AF_PACKET and AF_XDP copy-mode packets reserve
- ``tx_extra_headroom``.
+diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing/selftests/net/lib/xdp_helper.c
+index eb025a9f35b1..87b45f0538ee 100644
+--- a/tools/testing/selftests/net/lib/xdp_helper.c
++++ b/tools/testing/selftests/net/lib/xdp_helper.c
+@@ -19,15 +19,65 @@
  
-+When the peer of a veth or netkit device has an XDP program, these
-+packets also reserve the part of ``XDP_PACKET_HEADROOM`` (256 bytes) that
-+``needed_headroom`` does not cover. The kernel sets ``xdp_headroom`` of the
-+device to ``XDP_PACKET_HEADROOM`` when an XDP program is attached to the
-+peer, and to 0 when it is detached. Stacked devices do not inherit
-+``xdp_headroom`` either. This part is computed at each allocation, so
-+after a bridge or openvswitch changes ``needed_headroom``, the next
-+allocation uses the new value. Together with ``tx_extra_headroom``, this
-+part is at most 512 bytes. Native XDP on veth still copies locally
-+generated packets, because their head is not a page fragment.
-+
- NETDEV_INTERNAL symbol namespace
- ================================
- 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 084fb1d28259..8669b01e38d6 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -1934,6 +1934,7 @@ enum netdev_reg_state {
-  *	@tx_extra_headroom: Extra headroom for locally generated packets, for
-  *			    headers pushed after the allocation, in units
-  *			    of 4 bytes
-+ *	@xdp_headroom: Headroom that XDP on the peer needs, in units of 4 bytes
-  *	@needed_tailroom: Extra tailroom the hardware may need, but not in all
-  *			  cases can this be guaranteed. Some cases also use
-  *			  LL_MAX_HEADER instead to allocate the skb
-@@ -2198,6 +2199,7 @@ struct net_device {
- 	unsigned short		needed_headroom;
- #define NETDEV_TX_EXTRA_HEADROOM_MAX	512
- 	unsigned char		tx_extra_headroom;
-+	unsigned char		xdp_headroom;
- 	struct netdev_tc_txq	tc_to_txq[TC_MAX_QUEUE];
- #ifdef CONFIG_XPS
- 	struct xps_dev_maps __rcu *xps_maps[XPS_MAPS_MAX];
-@@ -2783,7 +2785,13 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
- static inline unsigned int
- netdev_get_tx_extra_headroom(const struct net_device *dev)
+ static void print_usage(const char *bin)
  {
--	return READ_ONCE(dev->tx_extra_headroom) * 4;
-+	unsigned int needed_headroom = READ_ONCE(dev->needed_headroom);
-+	unsigned int xdp_headroom = READ_ONCE(dev->xdp_headroom) * 4;
-+	unsigned int headroom = READ_ONCE(dev->tx_extra_headroom) * 4;
-+
-+	if (needed_headroom < xdp_headroom)
-+		headroom += xdp_headroom - needed_headroom;
-+	return min(headroom, NETDEV_TX_EXTRA_HEADROOM_MAX);
- }
- 
- /* Headroom to reserve when allocating a locally generated packet for dev.
-diff --git a/net/core/dev.c b/net/core/dev.c
-index d44e7a24c1ac..d984d8abb9a2 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -10638,6 +10638,21 @@ static void dev_xdp_set_prog(struct net_device *dev, enum bpf_xdp_mode mode,
- 	dev->xdp_state[mode].prog = prog;
- }
- 
-+static void dev_xdp_set_peer_headroom(struct net_device *dev)
-+{
-+	struct net_device *peer;
-+
-+	if (!dev->netdev_ops->ndo_get_peer_dev)
-+		return;
-+
-+	rcu_read_lock();
-+	peer = dev->netdev_ops->ndo_get_peer_dev(dev);
-+	if (peer)
-+		WRITE_ONCE(peer->xdp_headroom, dev_xdp_prog_count(dev) ?
-+			   XDP_PACKET_HEADROOM / 4 : 0);
-+	rcu_read_unlock();
+-	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
+-		"where:\n\t-z: force zerocopy mode", bin);
++	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
++		"where:\n\t-z: force zerocopy mode\n"
++		"\t-t: send one frame, given in hex, and exit\n", bin);
 +}
 +
- int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf)
- {
- 	struct bpf_prog *old_prog;
-@@ -10692,6 +10707,7 @@ int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf)
- 	if (old_prog)
- 		bpf_prog_put(old_prog);
- 
-+	dev_xdp_set_peer_headroom(dev);
- 	return 0;
++static int parse_frame(unsigned char *buf, const char *hex)
++{
++	size_t len = strlen(hex) / 2;
++	size_t i;
++
++	if (!len || len > 2048 || strlen(hex) % 2)
++		return -1;
++	for (i = 0; i < len; i++)
++		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
++			return -1;
++	return len;
++}
++
++static int send_frame(int sock_fd, __u32 len)
++{
++	struct xdp_mmap_offsets off;
++	socklen_t optlen = sizeof(off);
++	struct xdp_desc *desc;
++	size_t tx_sz;
++	int ret = 0;
++	char *tx;
++
++	if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)) {
++		perror("getsockopt failed");
++		return 1;
++	}
++
++	tx_sz = off.tx.desc + NUM_DESC * sizeof(*desc);
++	tx = mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock_fd,
++		  XDP_PGOFF_TX_RING);
++	if (tx == MAP_FAILED) {
++		perror("TX ring mmap failed");
++		return 1;
++	}
++
++	desc = (struct xdp_desc *)(tx + off.tx.desc);
++	desc->addr = 0;
++	desc->len = len;
++	__atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_RELEASE);
++
++	if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
++		perror("sendto failed");
++		ret = 1;
++	}
++
++	munmap(tx, tx_sz);
++	return ret;
  }
- EXPORT_SYMBOL_GPL(netif_xdp_propagate);
-@@ -10919,6 +10935,7 @@ static int dev_xdp_attach(struct net_device *dev, struct netlink_ext_ack *extack
- 	if (cur_prog)
- 		bpf_prog_put(cur_prog);
  
-+	dev_xdp_set_peer_headroom(dev);
- 	return 0;
- }
+ /* this is a simple helper program that creates an XDP socket and does the
+  * minimum necessary to get bind() to succeed.
+  *
+- * this test program is not intended to actually process packets, but could be
+- * extended in the future if that is actually needed.
++ * without -t it does not process packets. with -t it sends one frame
++ * through the TX ring and exits.
+  *
+  * it is used by queues.py to ensure the xsk netlinux attribute is set
+  * correctly.
+@@ -37,13 +87,17 @@ int main(int argc, char **argv)
+ 	struct xdp_umem_reg umem_reg = { 0 };
+ 	struct sockaddr_xdp sxdp = { 0 };
+ 	int num_desc = NUM_DESC;
++	char *frame = NULL;
++	int frame_len = 0;
+ 	void *umem_area;
+ 	int retry = 0;
+ 	int ifindex;
+ 	int sock_fd;
+ 	int queue;
++	int opt;
++	int ret;
  
-@@ -10945,6 +10962,7 @@ static int dev_xdp_detach_link(struct net_device *dev,
- 	bpf_op = dev_xdp_bpf_op(dev, mode);
- 	WARN_ON(dev_xdp_install(dev, mode, bpf_op, NULL, 0, NULL));
- 	dev_xdp_set_link(dev, mode, NULL);
-+	dev_xdp_set_peer_headroom(dev);
- 	return 0;
- }
+-	if (argc != 3 && argc != 4) {
++	if (argc < 3) {
+ 		print_usage(argv[0]);
+ 		return 1;
+ 	}
+@@ -94,13 +148,37 @@ int main(int argc, char **argv)
+ 	sxdp.sxdp_queue_id = queue;
+ 	sxdp.sxdp_flags = 0;
  
-@@ -13725,6 +13743,7 @@ static void __init net_dev_struct_check(void)
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, mtu);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, needed_headroom);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, tx_extra_headroom);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, xdp_headroom);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, tc_to_txq);
- #ifdef CONFIG_XPS
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, xps_maps);
+-	if (argc > 3) {
+-		if (!strcmp(argv[3], "-z")) {
+-			sxdp.sxdp_flags = XDP_ZEROCOPY;
+-		} else {
++	optind = 3; /* skip ifindex and queue_id */
++	while ((opt = getopt(argc, argv, "zt:")) != -1) {
++		switch (opt) {
++		case 'z':
++			sxdp.sxdp_flags |= XDP_ZEROCOPY;
++			break;
++		case 't':
++			sxdp.sxdp_flags |= XDP_COPY;
++			frame = optarg;
++			break;
++		default:
++			print_usage(argv[0]);
++			return 1;
++		}
++	}
++	if (optind != argc) {
++		print_usage(argv[0]);
++		return 1;
++	}
++
++	if (frame) {
++		frame_len = parse_frame(umem_area, frame);
++		if (frame_len < 0) {
+ 			print_usage(argv[0]);
+ 			return 1;
+ 		}
++		if (setsockopt(sock_fd, SOL_XDP, XDP_TX_RING, &num_desc,
++			       sizeof(num_desc))) {
++			perror("setsockopt XDP_TX_RING failed");
++			return 1;
++		}
+ 	}
+ 
+ 	while (1) {
+@@ -119,6 +197,12 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
++	if (frame) {
++		ret = send_frame(sock_fd, frame_len);
++		close(sock_fd);
++		return ret;
++	}
++
+ 	ksft_ready();
+ 	ksft_wait();
+ 
 -- 
 2.56.0
 
