@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915278;
-	b=gVL2iAlBTWyqKDyVseGGwvLktumin3s3YWmEDN2piH4nNuw8daGCp0s/EZk6HQ2BFwib
-	 8FjlfyepPP79hFOf8iHuy2lp73UiYtPv/66K7rZL8UKFPqJhnEPw5iwh8j33Ney3vxh4Z
-	 vT7TYIUMPTzV8A9Wmv4DCAvkPujc3WDPB9k8Ipj0hI9HeprjzGD2KGEob15UHGNgo4Uqi
-	 ylVFoglj6NBbjS9i4rO4bsSimZP+RqyUPoF0ayE53fAPfvdqGr5DPkJBW62Iz8fJn6J44
-	 +CpLmNLyMPF/7kVjskPXwmy7HLQbun1OqaZOnUpou7hMyyv2nhdqrPDInwjiBybDdBA==
+	t=1796915701;
+	b=fjwX2LgYEIfzgxpS4G1tTassvPaHF8QNJIWdHgZ0BuRhgrg/+FBnERkY2qtvm4kiQ8rz
+	 yU71LWol8+xjBqSUd1RAbHZqt8xFGXRkcA+fdWpSzmT1f6T31FRtq/cYbNgMGAuMH3ttq
+	 voSJeBeIWM0xFG+dbV0JwKT9RNDtCOkQiTPQkOh6qMWqD0qiOQX/VgMzT/9cII+jsP3V/
+	 I2Gp1T1YNqJpYbEnUVVYkbDTf3si3i8WZBMH9w624lCcUPoXQ/GjXkKaOgS5UwIvHDNYf
+	 lrYbb0mSdMeOxMVYDaLzC6ELirVjTnna0f8TVqlysXugEnM6wc1TQ+6at/TjRk5uIeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915278;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=8o2w5tQyOTRIXsWvgo7mD6hsJ/4+/xaZb1WjMI59+0E=;
-	b=L8S8mtgI6j6i8D2z2kvulZGT1T6bCchp4z6bU1WpaJ7yrjEV0zBx8+i+25/iv7COAQJN
-	 U2gW1h1NFkjhYX/EJZIYXN5+Hk4YqDqL7kyWivdDnq/FHDpSe8A+H6n7KgIB/GDYbeOm4
-	 isQoWdpYZypNzYidjKa4qFFtcrFMv1yF7typrdURoeW6hdJnftJOWRl2dgrqhg3ahwBNu
-	 lqu+Z5ZVjeNf5dPV0Sd3STse/So55pR3lM7EABnXl/BVlNQe9VOkWQnLijqPfpyTMb/iZ
-	 SCzr2AEmt9P37voqJXV8SKtEf54csq2M4NNzJBdJFD1bN6X+ng7n434hml7xeUiZgDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915701;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
+	b=0kceL3ikc08guR6AqIc6vlRrfOenG42htH+QdrSYJ+DnvN4/GJWNYyFUBo5RWmuFBx4Z
+	 f5/p/DKDk4YkHawYAV6BvWodidqAUu8p3MG2BojjQtrgE1Aio4UhgU6BrXG20b2CEEwJ2
+	 2eJ2S+L9+KRorNgk/iDg7sfQwrrgTvT3xmlhW8zphd6CBZj+oYfKdbD4egFD7yCeMD3pd
+	 gcPSzEAdRw8QAQaC/d9wInToOmAYq+fa2Hv/NnX6zcL4/bS5yjsRefj5xorXGQ3lJpp5g
+	 WU34stRP0IiaTanc+MjYM5GdFsdBV/LjjX17T/gtT1/YHcmZYWHED+M6IujwX9TgXQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wiXsNPbK;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="FPS/IHv7";
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C93F606A31A
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 15:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C93F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985B6606A32D
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 15:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985B6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wiXsNPbK
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id bfgaxoW4AAR1ibfkNxwbq5; Thu, 10 Dec 2026 15:07:51 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bfkFxGS8xqJ31bfkGx7xbC; Thu, 10 Dec 2026 15:07:44 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b1ac047
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=eXrsnO4_jb6nlXyqYFgA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=8o2w5tQyOTRIXsWvgo7mD6hsJ/4+/xaZb1WjMI59+0E=; b=wiXsNPbKnTXSml3oYQTO7Q7EGP
-	wAZIV8kqZIB5hfGgvRJLoQ/XVX/D6GwbR4BzDTXw7OrNxlLY9BQUPr9PU2YQ7cQR7q9Lg2ICeYJvV
-	Zp/RvwWZhwqIfl8FHAsFhMc1lAHEf/DJ+cbhQDGAoW8YgGnDD4AwNO9R4jAc0EazTEXznVPaSDXaI
-	P19RK2FaNZHrNHIUgz91NugQ9nYF+7AQygvSST5+6gCnVEiYlCsawkPFnidnC1NwzFNnpl62kSZQD
-	MyoZvHwAD3+czGR4CaCr0x9CYwb0r0JtmZOm0AN6H5+hf/tGBH7FNtlH2NLni8roCUTFIildXjq47
-	KcGIQzqQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60700 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbfkF-00000002vIj-1w5H;
-	Thu, 10 Dec 2026 20:37:43 +0530
-Date: Thu, 10 Dec 2026 07:07:42 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: hsyemail2@gmail.com, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Subject: Re: [PATCH v1 1/2] dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
-Message-ID: <ba927de2-b672-4814-b3c1-2342fbcc830d@roeck-us.net>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
- <20261203084635.5694-2-syhuang3@nuvoton.com>
- <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FPS/IHv7
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1844474c88.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 07:15:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796915700; x=1797520500; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
+        b=FPS/IHv7I5SGbolSCzUWlMeTIeSnwDWagZSO7Ib0MLzwCcUGLQf4MgQ1vsY7n3Ch5Z
+         Qtdjfn0ey8XuiVgOBFuUibJsGrtWNzp17V4a0FSgu9H+EGz5fyXoZlXQZV/MVB9o0OQ0
+         BGjWjTPHKwVMN5yg7n7WfGAzpeFeEwhAIQFTEHCETgOMpHYZEafPlwAm2QslobszE9AE
+         ZfcIJnDRchSA3IG3SI5zvvlIxyWFgZ6FTnxINdHOyOXuiUmtMF7EFrDs+NYLHZUsbgHQ
+         qdiuFauipl6nDDnYBT3pL0HWOk0xq4H6I0dg8H82zuXpX5yDKC3ZcoM3aooirAAyeFnw
+         V3uQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796915700; x=1797520500;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGtyjevCA3w6GRUA7a4jodAyioHl1y2GvuEMcruzt9o=;
+        b=qXCDetLpkK/Ir8wONrAzwXIcIeHsfyqGTspJTpL1O8lD9Qu9+Jp7ULKmLP+lU6If9R
+         g3mdQMjJttddSHrZ0PUfCz6vbsvdMIQt7wP8bKC97UooMHoenjeNxGJ3ijmwmDjnce9t
+         YLUoN4yldwRtb8Ud3hfQVo5i/LG4TLV9vrKWa8hjNUfCNRJRTTKh8GaFTdzLDX7SuEBi
+         dBtzYixRwjHP/dvWr2y1LnPbGZv5UT5cav3W0LPfd6livyiX0VwUiNXADIS5KLgYUqrH
+         +q/D9yFJtUevzdfBnlFwq79Kn3LEf5WrpJ0K0Mjs1PSnAvx5BmeM4Lq255RM93eOUwAl
+         NL8g==
+X-Forwarded-Encrypted: i=1; AL+hErEFgQxqIl7AnUkxr557Yim527uZBCb/mpit4ZzElGEmVDOf62IIHiK+CrCb802zoc/lh8rHXfeZAa4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jl4QkasCBhwLUCUtHcyADEc03e8qx/zosCZ1P8oyD5oN/tM49
+	wj5e8vj054FI0enH76zZYSJr5+ndeZZwR/zSAnX8RYftShZR+rhp0XNVD7niX5W3WQ==
+X-Gm-Gg: AZFdTZfgnJ+TPOgn5aNRYBqd+07YqYXhf6R9ljy4/NfVatO0hlDBKSHSdcGPsotqQX3
+	6Tt9+XEf0LBVVUXwqZSppzm0YhYaAv1izuTumHey9dm/FRqVynCR8FAlkNHWOxk9g8ExiShk7uL
+	kcPNbCs0NBBSE/dqQASZ6B0OqhbV30nFhgFh14oUtk3Ds8FyYz1keiY50IfxFm8eHh0K9v8VE16
+	FCMBf50fbf0NG8XHl2RSV85POF+3tuml7DxY8ttbIejw//TtNbRIY5wvvK2v4nL9R6CBwWAWahB
+	5VL/aaRhPE6A+Pb/FlIhZMOJ7LLQJR5yu4GY5tAWSwnPBtCwsGwcS7P/+0uhY2PE3z0VM8EGew3
+	eQGNDOrxKzCM7vRCpoLfEcF8ZEMQOUN4Mh/rXUHvN282EktNvNKAc8/w4RvNQU6fEfCs5NW5/Ly
+	awXEW1YuZ2XIk+iK3ATJDOxoUBaX9cctLdj7TJ/1/HYcBVRdgYHox/TShsJxAiW//nDL+2h05Pz
+	cwhU8UsOz+rrXblDHUupKdKYtnmd/YO8vufHQiBjNba433gRNjdoG+M6huDw1Ugglq9PImXylau
+	JdW7Uu5auUHYaNAUVK2wEOhHTG+qj3SkNWFKQObg9c2E6bgZzFZovJTFxJQOqHJIij3pIA==
+X-Received: by 2002:a05:701b:4246:20b0:15d:fb47:4268 with SMTP id a92af1059eb24-1b5fe8a361emr5260446c88.21.1796915699610;
+        Thu, 10 Dec 2026 07:14:59 -0800 (PST)
+Received: from smtpclient.apple ([76.14.8.147])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66c8ffsm18680157c88.6.2026.12.10.07.14.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:14:58 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,54 +90,52 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbfkF-00000002vIj-1w5H
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60700
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfO2PAUv8q7UhVRW01zVLQvy+iLB7GdMGObdEC+Dk5S9Iu0jto0sRS73OlXkz/akZGt06MGQrp6Ayg6wIKPMW6rLxdpcUxTehHEOvRnQ4vcqWigZuE9jH
- Dl8tlmUuvXYOtPn2ILCXkqL//bm6gTDL+kL81YVV0flHPPe46Q9wGxr9+sJcTk2lGYVm7SkX3SWQ+S1h4EvcVTWwJ27BN8RsdGjOiFtSDOU6QqgXvp2YHZUy
+Mime-Version: 1.0 (1.0)
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Thu, 10 Dec 2026 07:14:46 -0800
+Message-Id: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+Cc: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>,
+ Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>,
+ Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+ LSM List <linux-security-module@vger.kernel.org>,
+ Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+ keyrings@vger.kernel.org,
+ "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+ linux-kselftest@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+To: Christian Brauner <brauner@kernel.org>
+X-Mailer: iPhone Mail (24B156)
 
-On Thu, Dec 10, 2026 at 10:29:18AM +0100, Krzysztof Kozlowski wrote:
-> On Thu, Dec 03, 2026 at 04:46:34PM +0800, hsyemail2@gmail.com wrote:
-> >  required:
-> >    - compatible
-> >    - reg
-> > @@ -105,3 +118,13 @@ examples:
-> >          ti,beta-compensation = <0x7>;
-> >        };
-> >      };
-> > +  - |
-> > +    i2c {
-> > +      #address-cells = <1>;
-> > +      #size-cells = <0>;
-> > +
-> > +      sensor@4d {
-> > +        compatible = "nuvoton,nct7719w";
-> 
-> No need for new example. Also, Sashiko comments were not answered so
-> dropping from DT patchwork.
-> 
-FWIW, I have not made up my mind if this should be a new driver (and DT
-file) or if the existing driver (or some other driver) should be extended
-to support it.
 
-Thanks,
-Guenter
+
+> On Dec 10, 2026, at 6:27=E2=80=AFAM, Christian Brauner <brauner@kernel.org=
+> wrote:
+>=20
+> =EF=BB=BFOn Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
+>> I'm thinking that this isn't a problem (except with LSMs, and I have
+>> that covered).  So I actually suggest relaxing the rule so that
+>> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+>> allowed, mostly for consistency.  (I'm less comfortable with it
+>> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+>> least the way I've structured it.)
+>>=20
+>> What do you think?
+>=20
+> Yeah, that sounds totally fine. The caller owns the new user namespace.
+> Which means they have CAP_KILL over everything. So they can already
+> kill(2) whatever autokill would kill.
+
+I feel silly :)  I came up with a far more elaborate argument that the calle=
+r could still kill the target, but yours is much more straightforward.  I=E2=
+=80=99ll update the comments and such and send it out.
+
