@@ -1,119 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937215;
-	b=see2sGL4mU/ETDKxozMJfxwiq2XpPgxk/B7wVLb+eTF9DNHBU336JdX9NxRLIBDQPBAc
-	 05oR75pVhxig7Np6m0kvWxVTSywEm5muOAL/4H86vkjy0xC5dHcjInPagCUskHDkm6Esb
-	 LdYyWznge9xs+U9F2ftKpNgaLDwZcw9G8ktP/j3IfpUP6kzsDtLzYFf5juBOhbuHsQ/JZ
-	 wUUlZWIjRQ/BggwCea/Rkul4k4/lAtGqPfsatU4vYvqlwE16ds9N4Ep9xownmJq20bwtn
-	 O5kMgEBIzwwgyF7ZXiMsalvBWUfPPMijy9fm5r8h23ZPJbPsPyoD8/etQmb2DLB4C2g==
+	t=1796937214;
+	b=5Y1gpelbUpoEp9Fo4pcC3+MW2f9d+KvsB3m/GRtWnfp9ivh0Q/nwa855MnN2lIxQfnUS
+	 Hu16MCPsLvlWZUfT6OZaVOA3sjRDKWdiPUVndG+0dwgsw0J8aEBHW2TW+bUiXDhTztaGQ
+	 FEjev2U3+2298CjHOSN7dRSrB0KPgJ/Pk+qD3GRNrzAiwuheAMFLi1M27k/4jB3s7/hMr
+	 zjv0x8pcTPkFhj1OkYPBwM5jZGSs0WvYK0P9HwrpLQJ0aAXaKoXhU/ZOXxzLlt8jIqfMf
+	 SvKTYNwdnsvDX5e5v7w5FIpaC/tFpZbq0dfzs+3mYDj/iwsiUqYmfjASf2T9rH9S5iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937215;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kRQBU7u3VD27TikzddbbLTC6dgIE86N+JrMR4B+8XKk=;
-	b=diPNVC7VFKLm9U0v1aeMRMSZri5OE2kQgAjC4PgPh5Fv4TqrxAbA6YlEnbfu3i0+/Ur/
-	 9RiaKdUvDXA4ChOySthcspI+GlerJFQfreiMcQa8mjxxx47iklJLSSoa9ZlGjVC6tgTkt
-	 ia3bky4l97mxGisq3Jqz3ddUOYXn4HXgkJfOxUDJ/q6QsVzYncLQiIABpNrweLJbbIV5C
-	 gCvmynAtjGlzuu+t0iPW3SsSNucsm4tI+bTPH8pnV4WcsM6wbfOlFRHTlQyup3jaufjTv
-	 bXIWeJjy0nbIs4kt50CMe+gOgy5G8ZmJBndldhHyc53/0kwvqhZtGhmHfftdJtHUv+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937214;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
+	b=bvzqCg2St7CrggwWJLjgn3dRgJZ+C6OKzeWDRw9pCTV/7HXXneEZvI3ZrTOjqBTMFgGy
+	 41sta/G+V5jwMDmaN3yTWJAkblZIZC6cWFK2MLVSmZF1cnmteFxFw7UnCuDCPmuzfLRDE
+	 fIZXBzJqwfnSb4RJ6c7clYro5RzPbSnQQAj6Eh0N7WO0q+TF2ilxSHz6GgpMgZX5LVDxZ
+	 79N+aXhW1TBUrpEIwF2gettRdw2GJXTCOsjtXEDWdHAoHk6cfwEWqtG7mrRHox/D8+agG
+	 YEpVZGirSUNXbcJk2m315gYPk7qEgyoiqAvgmOcppPtmNPjHC9FCcZjfWZ9WkO6yWsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=mxLQBfbD;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=kwK9yOTe;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lMAHYhp/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108E5606A331;
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20C3A606A31A;
 	Thu, 10 Dec 2026 21:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108E5606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=mxLQBfbD;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=kwK9yOTe
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=kRQBU7u3VD27TikzddbbLTC
-	6dgIE86N+JrMR4B+8XKk=; b=mxLQBfbDYLR4ndVegTrIf8dzEOWSD+Sx7cuSB05GFQ6ctRWHWa
-	VuU05sy+KbiatDFfTaDZBjjHaeW38bVAQPBA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=kRQBU7u3VD27TikzddbbLTC
-	6dgIE86N+JrMR4B+8XKk=; b=kwK9yOTeTA9ESpCmEXCsFNuxsUnZo6q1SwGFx5tdWv2H+p0Mks
-	+8Uttl7NVXDO9i3nZSX2FU5K+cYEST3Nb+5BAHButljETMOQQ6AZsCJRQpPc2pikxme4swZUrYr
-	j0WkNZSxUVg9Nw42558FmQxUiqDb7NvmbwZGGzFXgBqDM6rWygXdRWOtf6ofL2fqnMPw/MlRKpT
-	L0O+6hCSQEM3eSk1GUn0lD+pxi57obAlyMbg3rMrFXoqdnwPzN3+bDiyo8mtSSpO/CmP6kTnpuo
-	7i+hYKPYy6mRs8VREYiDxhlQ3kekUharOvfSSJKFTkJ/hWshYdvdyW43idGcdX3uK9A==;
-Message-Instance: m=1; h=sha256:tued2WEJw7SFUiWW52wQOQLKMPsRK8lPikbm0SsR
-	jGA=:LGy/XTp3HUmBEKJ7CfKLvlNHYwOdYbcr5R+n8JSmrgQ=;
-DKIM2-Signature: i=1; m=1; t=1796937191; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
-	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
-	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
-	b3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHJpY2hh
-	cmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
-	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtl
-	cm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	v2-ed25519-20261206:ed25519-sha256:nDtifc/jRvaTYYjtPjDqglRgzXZ3mficLrjJSq1J
-	k0Xo3dfd1lX7DJIqXCQNWw6NGbokl0f3HU8VE+1JdVJwCQ==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:iC4aWS1X04oQFD3FTh8x6CZTXEG+ZTSGWBrYPkR2wCz+OFr0
-	j7JK2mZGfoZv4U+IdzK1KfPwEcpXc8FeBjtH+YWqd5spKco9okZkSGjDRfHLXJqFwNdMYbbO
-	RYIYpn+anhdGOoL9bcjDHZh7x3cfXefkOFc0jwStHDvOydVibIG5rTStAl6FeDFj0XLWZi+B
-	vbmRG8zT7p96BuGEqEVjmXgS+B1P5mUJdmnWusgwmRCnGL41CkJhPlTo+9P+9t8Cixz8nxha
-	pvj/7GWPcNYTB6OgiqHGHiTL+f3yH0XvJt8EtAyXAYG2C80i0upqnQ54WwTNZF3RsmJQimP5
-	a2qenQ==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:13:07 +0300
-Subject: [PATCH v3 2/3] mtd: nand: qpic: use the bam_dma control-word
- preparation flag
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMAHYhp/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 68BDA1F0092B;
+	Thu, 10 Dec 2026 21:13:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937214;
+	bh=U7hUubkb+Isq4apwtH2pghpCqcOVkwW8O7fcgS995gY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lMAHYhp/0szzjSKJizRXjEFVdlCxa/JOQivVofWZ2ZokCalgic7qtUPLiizlRtwdR
+	 P+BOF+38h/ilo8n5GzSgyXVujfEjRfBtiO5DmIXl0sNam1Cm+5kpjCYTCu+CU+V4ks
+	 YphBzCnu2l8ZGaw/4IGi2EyuX5a/99lh31zKX5z8Vddk9mm/ae9Wf8fzvsaNOrAYeJ
+	 FeJy9cFu7KjWA03ES2bsPZsPuAUc2fZwTrIzNT+DTrQR498G2g6K7SOodu8mv2zYYL
+	 LU4wzhuTRFUqbBq44xIvHJWFBn7R4wkLUjnnX+pPbJZrvjmZTgAHAV7n/sQC5AnqJW
+	 Z1S2BqW8fXdBQ==
+Date: Thu, 10 Dec 2026 23:13:30 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <axsV-kT6Ggosm0H8@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <axsPuMCr1taQ_5Ga@kernel.org>
+ <axsSDzQ4B-dpXqIm@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,63 +82,69 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-bam-dma-immediate-v3-2-16e37f15a672@mainlining.org>
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
-In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937189; l=1290;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=LGy/XTp3HUmBEKJ7CfKLvlNHYwOdYbcr5R+n8JSmrgQ=;
- b=xuQaa4h4Fg0URFqDn48LTUnSUUcliP+daqnP4xVk/B5twcsCb+3X+jqS0U1LqxCBPq+BA4aAB
- LP8bblHdTegCj/FsKKx/dpBwC6mRHhydkTGFnZ3tweDq7NJsGvlJlWo
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axsSDzQ4B-dpXqIm@kernel.org>
 
-Switch the qpic NAND driver from the generic DMA_PREP_CMD flag to
-BAM_DMA_PREP_CMD, the driver-private flag bam_dma defines for its
-control words.  The flag is passed through dmaengine_prep_slave_sg()
-unchanged and is interpreted by the bam_dma driver only.
+On Thu, Dec 10, 2026 at 10:56:51PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 10:46:52PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> > > OVERVIEW
+> > > ========
+> > > 
+> > > Seal data in userspace and load it into the kernel as a trusted key. The
+> > > TPMKey blob carries the policy alongside the sealed object [1]. This lets
+> > > the kernel open its own TPM session and unseal the data when the policy
+> > > is satisfied. The plaintext stays in the trusted key.
+> > > 
+> > > By large all the implementation is derived using [2] as the reference
+> > > implementation, and cross-checking with [1] in order make sure that
+> > > all match.
+> > > 
+> > > This not an RFC patch set because it completes an incomplete feature
+> > > i.e., there is no existential question on merging it.
+> > 
+> > There was numerous great remarks from James and Eric; and they will
+> > require a lot of unpurging. I have only one to add.
+> > 
+> > I think that if kernel ends up having an agreed way to load policy
+> > blobs, it would make sense at that point to do a small spec update,
+> > and errata entry that remarks this change.
+> > 
+> > I get that the spec and e.g. the software that James in maintaining
+> > is "out-of-sync" ATM because it is not kernel locked-in yet, making
+> > it not a spec bug per se but instead ambiguous decision that is yet
+> > to be made.
+> 
+> And also it looks to me that it makes sense to make the coverage of the
+> spec reasonably wide in the implementation because that will as a
+> side-effect help move James' spec forward; as it becomes more anchored.
+> 
+> I did not check if it is still just a draft, or is it already moving
+> forward in the process, but this makes at least making it official
+> standard more feasible.
+> 
+> And fast-forward from that, even if it turns out in production use
+> that "TPMKey 1.0" has some problems, having an anchored spec gives
+> opportunity to do "TPMKey 1.1", or a breaking "TPMKey 2.0", if
+> ever wanted.
+> 
+> I think this "no official spec" is the actual spec regression; i.e.
+> not the nitpicking part.
 
-No functional change.
+An alternative possible way to present policy in a blob could be
+perhaps taken from executables. It's very unconsidered and untested
+approach but if only for the sake of reflection, I'm interested
+what you think.
 
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
- drivers/mtd/nand/qpic_common.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A hypothetical executable derived option (ELF, PE/COFF, ...):
 
-diff --git a/drivers/mtd/nand/qpic_common.c b/drivers/mtd/nand/qpic_common.c
-index e97043b866d2..c7f02fbc6bfa 100644
---- a/drivers/mtd/nand/qpic_common.c
-+++ b/drivers/mtd/nand/qpic_common.c
-@@ -279,7 +279,7 @@ int qcom_prep_bam_dma_desc_cmd(struct qcom_nand_controller *nandc, bool read,
- 
- 		if (flags & NAND_BAM_NWD) {
- 			ret = qcom_prepare_bam_async_desc(nandc, nandc->cmd_chan,
--							  DMA_PREP_FENCE | DMA_PREP_CMD);
-+							  DMA_PREP_FENCE | BAM_DMA_PREP_CMD);
- 			if (ret)
- 				return ret;
- 		}
-@@ -574,7 +574,7 @@ int qcom_submit_descs(struct qcom_nand_controller *nandc)
- 
- 		if (bam_txn->cmd_sgl_pos > bam_txn->cmd_sgl_start) {
- 			ret = qcom_prepare_bam_async_desc(nandc, nandc->cmd_chan,
--							  DMA_PREP_CMD);
-+							  BAM_DMA_PREP_CMD);
- 			if (ret)
- 				goto err_unmap_free_desc;
- 		}
+- Have a singular blob with the full policy command sequence
+  with relocation entries where needed.
+- Have a few different relocation types.
+- Have a relocation table offsetting to the blob.
 
--- 
-2.56.1
+A loader would read the blob and prepare the command for
+trasnmit with a relocation pass.
 
+Br, Jarkko
