@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861460;
-	b=S9irk3zrSRsBCpQDAWzqXBrxt9iGc/08H8ZzileqBI+txCerYdD51WwPWQN/G7OtcPnL
-	 qJ3zausxx7be5VjwKstMBXEF6jTS6LZdQecASXuYXDnLrdU8vCLRkRkYv8raPPxUZ9Ii/
-	 Si0XPP6/vCtUWOezYBCm5g07xPGH6Stl1t5lgnXtYYBe4Gc7JogNQFamBpenZ1TqQeiuW
-	 PAqfl4wK9dZs+RrIGDMX0+U1yu1QVKBeSqxxSkUYKnKXowQpK9NcOr6ZwxYCr+UFBwJxY
-	 qev7w0ipoZG+EzLVVNDgBiGqT/32jUeDtjCpocNBnuuM97VnZv0RzcIPCUKYp4ZM/xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861460;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
-	b=SGUSxBNS+N72Tjpo5aTQ8+HJxAOVZkQAGFwv7MuU+yedL6f7LOt/8a9zs7DMAMd2mEuE
-	 5SkYKgm468TcBMfqmndo6bSNvanUq5N+NZqOM+/U02V4ZDlO+p0q4Mo/RzEZcD5GYbtci
-	 HGaAHQVnxv5tujrIqRcUKO9rVpR63nq8wg74G1X4Sfl40oN+N5f0gC3WAmh2MByHW0fAZ
-	 3dgOiZvfgo2Qd7OzvIQiknrxbZj5PwCXUUVfKwYJT8jtZql/Q+aEaZqj91QNUU1tS00L7
-	 D7pRByY+2EgNXVK/HQf4QiwUGHcjkGhfBiViC6Mdh788C00tDObJlOgKYY9nII8SV/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796862034;
+	b=E0Y+w+zQ3Cf57XhgQO7yOD61ee2nmNsI6vIOfczKZXDdnvRCvltiOW4Bh4oUkQPVbVPH
+	 e3I7WBbYhkUYSLaa4g/JMebyyPoD5ajX6uO9PkBaD0rYT1qWgtnLZ78a342Qp2EMcN/Er
+	 CZibUcZlnUVeQLYt/hMwsE27kkeksVEXLteZYQ3hUfsGb8/C4605IWwj41SoLiiLPDbMS
+	 jb4tvrzlLga/9dqrNKqcl/Zwstce3J7BRWeyCVzL4kVv37qkLjeu5psWruPB6bWYIjq2f
+	 UDqFKPvPUMw+PVRjN5XsI0UGm0etgqAZDUBJK6U8DWN2m9VKdP/CWBR0TFQJhfYIjnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862034;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PLD5Jzhd8z3czxa3T3Chu+aNEdvRVOGQZlJD2t5F8mg=;
+	b=e4o2LVG74huInQYtVI47/Q7I87/OFXhfZxRgbU012/uSaCHHJLJX/LprKtDzthxOIFvZ
+	 DexPtEMwZenUjhtCR00nEZdEZ3eOToaXp5w+7j88O5nJcqcxSPbwtByl3ZGNQ1PI0K817
+	 q5KFSfnquEzea1UE0VEb1X46njnatQVZ94RWIdDQEMutT8B48fAqd31ck1cDcwZaYzKYB
+	 S7J0qamwd2HsrCJkALRtmMsIPTf2JzN334Cy/Utz6OU221llZ7m/0UhDWP9z57tf1u7C3
+	 kfXsh1/7Vg8zBdEyYugScJfJA1IHY/Y1tzDoCbqVkN5C0tL3r/Mn2vYXoFmQBZgDS4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Gdwj5/Yl";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2AC606A323;
-	Thu, 10 Dec 2026 00:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FF7606A31A
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 00:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FF7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1141F00936;
-	Thu, 10 Dec 2026 00:10:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861460;
-	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EcSF+K1LjN3/VvQ4zZCewoSWs/EU7yNOPHATKxDeUxoMKnQLmzSw7DdmKr5V3y1DN
-	 8WxdPB2q1ZxYJrZ1R0LWDR0+FspibQt7tRhJJDFOPljTKKZArJI9lPAaV0FM7aP+s+
-	 BeZoeYWTlXhBoCcII+GUE0hFTxSZ6ubuVBph/tznK68dBu/rIaSOl1QRZYT57oao1W
-	 oftxViijjdNMcBbuXm5ifeiBig00Yb16VjHGnsq5+ZwKEB5MyWpg0a36FpwNxG1erf
-	 ZBpZNN6N23bZWpCWUj5xNAelu4fa8ovtv9qgAgr1j3qEBq58Vch6Rz7tOlCG1TbK42
-	 21yOxVsDrqS8w==
-Subject: Re: [PATCH net-next v7 06/14] selftests: dpll: add pin state tests
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- shuah@kernel.org, rdunlap@infradead.org, jani.nikula@intel.com,
- vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
- ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:10:58 +0000
-Message-ID: <179686145873.3148.6023661554619537306@kernel.org>
-In-Reply-To: <20261207120849.1074905-7-poros@redhat.com>
-References: <20261207120849.1074905-7-poros@redhat.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gdwj5/Yl
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c553eed3da8so189512866b.1
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 16:20:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796862032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=llTjfIckIzBHUorj1YKhhKoo069fRO39Tzo39q4XtmU4iH2O5Nyg7iB4FDz3l27D2U
+         0hVrMWT2A/3iYljO7CXlABbu0OOd71xP/8w4wBOdC8Mno6NroqLqnqfKwQmDCrwivbSX
+         /ymsZbUNI5XyqKqQJgQLFmJF9AcxZ4u0etT3yYmnghlsEdMWOUMMMbCa31az4pg4ieX0
+         GcplR3bJEmlGdc52W9BqLy8zWG32ZZTnbMIv0qvUw7yLRXZkOGf1RyxYapNW8fxFvzBz
+         hiZjjxbuA5mJo1PaDv2iKugz8G9IHIkX+fumRbiGMnCnXgcyfUt8eOqWiDogmoZy+Dmt
+         xYDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=PLD5Jzhd8z3czxa3T3Chu+aNEdvRVOGQZlJD2t5F8mg=;
+        fh=ZbonjbzJJsFV/lWPP+WlMJ1nkxs7eEVT2jwfomzjfAY=;
+        b=S32nEb45LDI4vn4dMLq/BFXLxg+FusLh+ijSn5AWvpE87STXksYeBXSJHvQxqUcsI/
+         93pp39HR/zpySVy9otXXo4HDH+t3tGodVDTvb5f7GHb16gfnM0809NDVCMOTixdS5vmd
+         hC+QsaBllaY8vYXRu6S1+B0hqhdmMKSrxIpoFJWB4hawcJRK6wrOAHdUAN9LijDpyI9U
+         TPLN8+KUAyjRhx/ks0au1xQI2y4GK9HaDd4YrUpsdA4xDTrsARODGjlzo5GD791YacPD
+         rpoQ3j8J8U7skRqqtbIvdpu/gbz+Lcp+wi35jl8AwbNChDNr/7hIl9e+HJrILxDnxmT1
+         Fsrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796862032; x=1797466832; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PLD5Jzhd8z3czxa3T3Chu+aNEdvRVOGQZlJD2t5F8mg=;
+        b=Gdwj5/YlSWy06PzMm8O/+zhtiMQIsAi1q2+AsD906rLhkOD6BNkVaBgTStna+zdEuK
+         WW5Ak24z5ntMwzFEafTqMey/aqvcfrGSc88H/HdXkg+UyvMPJbWirvMd+liz0GOecso9
+         YtAF0X5TD/32x6LDWri0fDPPpXfiPXTWc5sTnXz80mvnTmm5nE87wHVXgV4/8aFnJtaP
+         /19VZjuQqvXlJnPhRfUAl6h04LgH9WigQqkrThOzeXAFq9e4sZuXttn/J6IpYXdYJAw6
+         CZRKfiGpIGU6I8951SIbpigEEcZNdbJ0JDWyfLPrClZyskBY0ZYjvUMSBtOLCGVu8Tyn
+         /bww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796862032; x=1797466832;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PLD5Jzhd8z3czxa3T3Chu+aNEdvRVOGQZlJD2t5F8mg=;
+        b=Z5hGrBo4u29u+SF6cvS6FDNLeYiRx18XYTpZ32CSSN33dzq0JTv2C16mG60p7PjTIO
+         OoAvXUDas0WwIwyqNte13i8jIL62HZ2ICNe54PIchGqlPY8YISG7iQ7+X4XSMken5pSr
+         woXmeh0/0m1/stAhBE9joBSyoCBGoWNCkqBxonPmlF4b4qou87rqy43aQ/ltphwpVAbb
+         dk4/hchwYT5X0n/5kh+Bn8clLXJfn4CRY7amUE05PmL2XC7VbJqT+bMXUl+J7abypsp+
+         Wt/SdW01lsELJY1MDiAgotCnv12GA+xqJf7/GPjV0eFiwKkhYKqoS8VepK966rJandcA
+         3RZg==
+X-Gm-Message-State: AB4q+uHVUhfeKqbmeJk/gvcxBa60oKrztAC0JvY7qQBrWFOUHYCs0y8n
+	9ubK6dExD0O97MbhJ0RwcoZupouJcbff52EGFVnzfuZWWvG5ngGHxD91W8Mkz4yhAC3yVYl4483
+	J/dfOZqtoSsB8f/u3pnfddAdZySF/ksOsxg==
+X-Gm-Gg: AZFdTZeS3S/QMsOSUpusm8RWUiHbJP9m0ByzexukFNf3Ncmw+kKiTiVco31ocgc7FTh
+	0Pats1FFmI812duXy8VHWQaA4ukxkEvSE6JUV1o725eiWzWeWf/5Q8hiJRJ+O7V0WaiJDHTHuoX
+	yfVWSa1e3PY745ayOzkc3kgwJpciGOmOoj8/B3DNgHnk4Pb7dCidw6OcZZDOXTRIuhG/JhtWgmj
+	oxPZ2aaTKquXols988IsKFBxfGnkYmV+lThEgDBkX+ZDV0gTguV8G4hfCP2RejHxGGL3UsYR2uW
+	J+9XzwCrqb2LPQlxCjim+l3Ozp2ujIxpGWy0+cUJZaa6Za3ITUv4jloAzgol84p5+d/Bm9mmLNo
+	x0UaFwqpvCQfGJV5bK6j9zR2lvBdsEsp08G0=
+X-Received: by 2002:a17:907:2d2c:b0:c33:923b:ad51 with SMTP id
+ a640c23a62f3a-c55966f0c34mr298978766b.45.1796862032370; Wed, 09 Dec 2026
+ 16:20:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 9 Dec 2026 19:20:31 -0500
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,155 +104,31 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: spathjonas@gmail.com
+Date: Wed, 9 Dec 2026 19:20:31 -0500
+X-Gm-Features: Aa3M54oBuEKk45kFTIP4CJqyuZm8aV2iKUoGcHBWrOqbdhWdiiP3U2Xv_bkTYOk
+Message-ID: <CAA4DDzcEYcSKFGgBv8zUBe1PG08Db-0Z7wepyepzcN1=+E3LgQ@mail.gmail.com>
+Subject: Wrong source directory in the kernel README
+To: linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi,
 
-Low priority / nit picks for your consideration:
+I noticed a mismatch in the =E2=80=9CInstalling the kernel source=E2=80=9D =
+section of
+`Documentation/admin-guide/README.rst`:
+https://docs.kernel.org/next/admin-guide/README.html#installing-the-kernel-=
+source
 
-- [Low] In tools/testing/selftests/drivers/dpll/dpll_lib.sh, the comment
-  above dpll_restore() says "The status of the setter is returned as…
-- [Low] pin_is_spare() and pin_ranks_below_refs() in dpll_features.sh end
-  their jq calls with `jq -e ... &> /dev/null || return 1`.
+The instructions show how to unpack a `linux-6.x.tar.xz` release
+archive, but the cleanup example later says to run `cd linux` before
+`make mrproper`. A release archive such as `linux-6.18.tar.xz`
+extracts to `linux-6.18/`, so `cd linux` does not take the reader into
+the extracted source tree.
 
---
+Could the example use `cd linux-6.x` and clarify that `6.x` should
+match the version they unpacked?
 
-selftests: dpll: add pin state tests
-
-This adds dpll_features.sh. It picks a spare input pin, moves it between
-disconnected and selectable over netlink, checks the readback and then
-restores the original state. The stress script gains a pin state flooding
-test, and dpll_lib.sh gains a state setter, mode and operstate getters, a
-capability check and a helper for deferred restores.
-
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> new file mode 100755
-> index 0000000000000..29d520ad41225
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-
-[ ... ]
-
-> +# Return 0 when the pin ranks below the reference on every device it is
-> +# registered on, a lower value ranks higher, so that offering it to the
-> +# automatic selection cannot make any of them switch to it. A device
-> +# that shows no reference counts against the pin, an unlocked one would
-> +# lock to it. Return 1 otherwise and 2 when the pins could not be dumped.
-> +# $1: pin id
-> +pin_ranks_below_refs()
-> +{
-> +	local out
-> +
-> +	out=$(dpll pin show -j 2>/dev/null) || return 2
-> +	jq -e --argjson id "$1" '
-
-[ ... ]
-
-> +			all($refs[]; type == "number" and . < $mine.prio))' \
-> +		<<< "$out" &> /dev/null || return 1
-> +}
-
-[Severity: Low]
-Should this tell a jq error apart from a false result?
-
-With jq -e, status 1 means the expression evaluated to false or null. jq
-also exits 2 when it cannot parse its input and 5 on a runtime error. The
-"|| return 1" turns all of these into "does not rank below the
-reference". pin_is_spare() further down ends its jq call the same way.
-
-If the dpll tool exits 0 but prints output that jq rejects, the callers
-read the result as a property of the hardware, not as a failed query:
-
-test_pin_state_transitions():
-		pin_ranks_below_refs "$PIN_TUNE_ID"
-		case $? in
-		...
-		1)
-			log_test_skip "DPLL pin state transitions" \
-			    "the spare input pin could be selected"
-
-pick_tune_pin():
-		pin_is_spare "$DPLL_DEV_ID" "$pin_id"
-		case $? in
-		...
-		1)
-			continue
-
-In that case pick_tune_pin() leaves PIN_TUNE_ID empty and the test logs
-"no spare input pin". pin_tune_spare() logs "the input pin is not spare
-any more". On a device given through DPLL_DEV_ID or DPLL_DRIVER, both of
-these are skips.
-
-The commit message says "A pin that cannot be queried is a failure, not a
-pin that is in use or lacks a capability". dpll_pin_has_capability() in
-this same patch already maps any jq status other than 0 or 1 to 2:
-
-	case $? in
-	0)
-		return 0
-		;;
-	1)
-		return 1
-		;;
-	*)
-		return 2
-		;;
-	esac
-
-Could pin_is_spare() and pin_ranks_below_refs() handle the jq status the
-same way?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> index b6633e3a4af1c..8473499281baf 100644
-> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-
-[ ... ]
-
-> +# Run a setter that puts a pin back and log when it fails. The scripts
-> +# defer their restores through this, defer reports nothing about what
-> +# it runs and a pin left changed would go unnoticed. A failed restore
-> +# fails the run, since the test that deferred it has logged its result
-> +# already and defer drops the status. The status of the setter is
-> +# returned as well, DEFER_PAUSE_ON_FAIL stops on a failed restore.
-> +# $1...: setter and its arguments
-> +dpll_restore()
-> +{
-> +	local reason
-> +
-> +	"$@" && return 0
-> +	reason=${DPLL_LAST_ERR%%$'\n'*}
-> +	log_info "restore failed: $*${reason:+, $reason}"
-> +	EXIT_STATUS=$(ksft_exit_status_merge "$EXIT_STATUS" "$ksft_fail")
-> +	return 1
-> +}
-
-[Severity: Low]
-This isn't a bug, but the comment says "The status of the setter is
-returned as well", and the commit message says dpll_restore "returns its
-status". On failure the function returns a fixed 1 instead.
-
-dpll_pin_set_state() returns the exit status of the dpll tool. If the
-tool exits with anything other than 1, __defer__run() in
-net/lib/sh/defer.sh prints the wrong value under DEFER_PAUSE_ON_FAIL=yes:
-
-	echo "... ended with an exit status of $ret"
-
-The pause still happens, because __defer__run() only checks for a
-non-zero status.
-
-Would saving the status right after the setter fails match the comment?
-For example:
-
-	"$@" && return 0
-	ret=$?
-	...
-	return $ret
-
-Or the comment could be changed to say the function returns 1.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
+Thanks,
+Jonas Spath
