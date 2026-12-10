@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874465;
-	b=vP2JQ3makyizoWAe29/WxUZAB9xT56mt6xEjM0n++P8lR+KGc+6UvV20Lo2zDot2wgIO
-	 cP9WLAesAfzQwAtZQVS+lR8BMMdekrYOi8q7i+c86BH2L95kEdnoS+tcoim43/ke7881u
-	 4+5rWQa58ug2SHWQEgCt4VeT4sIg4tGHxF0N+qdL6rvHE7ScT4Pt2/zHd/xl9H5715LPq
-	 tffsScGlq/sUg8Td3pmftrWg1eECVJBQwGl7eABFL+Jwkec4VYc6nUOCzk6Fn8NDgnqup
-	 4p3+M8rGBe4cNeqdeltLGh17kFLxvnuoBxKOGhzmGZaAw68rjs6t2QM+1sLbd/uDnSA==
+	t=1796874466;
+	b=VIwiXVayyNHlQUdQ5sbTMNVwAnLjif5qGNf4G/UJfz6qj29KmKRydhUU+gQjkj5KaBAl
+	 GoSLpHSwSfMGW7O3KEYxzOwtoirLHE+6QsEdMue5QuscDnt7WXCLmXY4glM5Qe0Vc7DdR
+	 CocBiMYQ2pCRyrW9uYyY2zHbIZx/ZWONOeb4Cog/TLQMxrWeLCYveNYfW77daa9I0CmxC
+	 hL6IPuC0I+jkzrXf+GXCaYGd75O87qEzDqbjQlHJsXWIAwWKFIbtctOc4GGIn7p/siv1w
+	 R36JGWBpYByifSBvHD8uK/sfRvXen72REvAV2IgaAKilfsWQYL+SYRIOFDcnOlphA7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874466;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
-	b=ZMyL/uYpCpbKSmNSHPya6hWfiMc3L7N4vRZHM3PSgpEl/fOB2eNJrggwtmh6aDvxQWC2
-	 kGNYtcrQeGKSpu7VWRJ55Iba3azpzx9jbEnDpf3+0RRTgHtpLN3y+56cnve1uhHvb8apS
-	 ZxQzAmCI87HxZNPnUx1ls9duw9h963NBdnKw8zhQ3Q+YsZey2GdWeN59J7Afs1gPkQqj1
-	 WhGWQ29DW80+ubHLLlBdt+/sDZA4tv8Y60TfJSIYjVYcgE/K48zjqd2Hp6DBq/JcSvJ77
-	 q9ubUklDp3jIeGBJzBo/BWJd4uyBg1aJz0JVTKFA+hCV1X9IBxawAXysnSN6H/O+LeQ==
+	bh=inb5Qmgzr3k4BotOvpMNbneUbot3u8VopK5mfGmeJIE=;
+	b=jKkVnxHzcF5cdPIBohk0yv+wRpEO17NnzObIyPGT1bgF/Akg/OdHWxWtd9ro7fQJTPwd
+	 KGCPC7DQv6tCBbyDWi8cgJImI9Vcd88rAzXhyFgWqxvS3xhud65n6PMaq+1qIIrrCBob+
+	 F6C1w4pii5dmCsC/pg7+bcnE3LJZYluVIHaVYEpA/YCwsj8PixJd5ogS1zQrt+z4VcvhU
+	 XFDJz0xDYdJ10+CJ0f43LgccYsHkJBLBJj5T0XYz258ZmbGr3Mx9H6ErPezIihZ5uBUF5
+	 uul6aUEYeYDRcrNiNpofMggePD7SkJsDBFWxK5Po+pi68qRCzO1rOKRGvFeVFCM5MDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="20GENtz/";
 	arc=none smtp.remote-ip=113.46.200.225
 Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADC1606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD8C606A325;
 	Thu, 10 Dec 2026 03:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADC1606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD8C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LeQwdDz5
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=20GENtz/
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=s7Hf4NkOos6L8KZotbzb2qlCh00Tvibipi27YjyKPMY=;
-	b=LeQwdDz5FC7reOl3E5A+VCrAvCrm6r6kS7YbtcZvRikfjbgL23DDKhueaEb/7PED16xVJQNls
-	+eI/NdgPShHGmhae07DmIPsb6VBndEr476tnU034sRfYbzhEtF3rEIGpkh9IgJ5+K0/8fgFz5GA
-	ZVSRCMSHXopwyUyE8NX8ogw=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXC3p6Bz1K96w;
-	Thu, 10 Dec 2026 11:46:03 +0800 (CST)
+	bh=inb5Qmgzr3k4BotOvpMNbneUbot3u8VopK5mfGmeJIE=;
+	b=20GENtz/19DMIHWjgEXgRr88dJTYcb/E/8CXvFd+sBQg/zIDddPuImQMgeFh5jegbleGrrdst
+	V0EYoBpmPPEtKeHJxFnAHEBs8iba6MPORDBRlZl535J7xGKDItH0QSEXPOCcZJj/dZ5KWwevsKO
+	UWptcQreIwyR7t0J+53aLP0=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXH6CNjz1K9b3;
+	Thu, 10 Dec 2026 11:46:07 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id F36964057C;
-	Thu, 10 Dec 2026 11:47:31 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 4FD634055B;
+	Thu, 10 Dec 2026 11:47:36 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:31 +0800
+ 2026 11:47:35 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,10 +60,12 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 0/8] fs/resctrl: Fix some resctl bugs related to mpam
-Date: Thu, 10 Dec 2026 11:47:30 +0800
-Message-ID: <20261210034738.4151622-1-ruanjinjie@huawei.com>
+Subject: [PATCH v9 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
+Date: Thu, 10 Dec 2026 11:47:38 +0800
+Message-ID: <20261210034738.4151622-9-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
+References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,104 +80,232 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-Fix resctrl RMID allocation to report a retryable -EBUSY only when
-the target CLOSID actually has RMIDs in limbo.
+On MPAM an RMID is read through the PARTIDs of its CLOSID: CLOSID c is
+PARTID c without CDP, and PARTIDs 2c and 2c+1 with CDP. A mount that
+changes the CDP state changes how every RMID is read, but the RMIDs keep
+the dirty state they had under the previous CDP state.
 
-Split the domain-offline path out so it releases busy RMIDs without
-allocating a monitor context it never uses.
+With 5 PARTIDs:
 
-Also unmount resctrl with the CDP state it was mounted with to fix
-another bug with mpam cdp.
+  mount                  CDP off, CLOSID c -> PARTID c
+  mkdir g1..g4           CLOSIDs 1..4
+  umount                 RMIDs enter limbo with CLOSIDs 1..4
+  mount -o cdp           CDP on, CLOSID c -> PARTIDs 2c, 2c+1
+  limbo handler          reads CLOSID 2 as PARTID 5 > PARTID_MAX 4
 
-And do not allow monitor group move when the RMID index changes.
+  mpam:__mpam_irq_handler: error irq from msc:1 'MSMONCFG_ID_RANGE', partid:5, pmg: 0, ris: 0
+  mpam:mpam_disable: MPAM disabled due to hardware error interrupt
 
-These fixes are split out of the v10 Narrow-PARTID series below.
-        https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+The other direction fails silently, and the free RMIDs are affected too.
+With CDP the default group's code accesses tag cache lines with PARTID 1.
+Mounted again without CDP, a new group given CLOSID 1 and RMID 0 starts
+out counting those lines, although that RMID was never in limbo.
 
-Changes in v9:
-- Add "fs/resctrl: Serialize mount and unmount", so the unmount's drain
-  cannot cancel a worker a new mount has queued (Reinette).
-- Stop the limbo handler for the whole unmount: drain it at the end of
-  the unmount and do not queue it again until the next mount (Reinette).
-- Decide RMID rebuild from the CDP state the mount asks for, before it
-  is applied, so a mount that fails after enabling CDP is not missed
-  (Reinette).
-- Skip the rebuild without a monitor domain or the occupancy event, and
-  drop the leftover v7 comment (sashiko).
-- Drop "fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting";
-  the rebuild no longer runs from setup_rmid_lru_list().
-- Rebuild the dirty RMIDs from cqm_resume_limbo_handler(), before it
-  restarts the handler, so a mount that fails earlier leaves the request
-  for the next one.
+When a mount changes the CDP state, put every RMID that can be allocated
+in limbo, so that each one is checked as it is now read before it is
+reused. Until then, creating a group may fail with -EBUSY. The RMIDs of
+a CLOSID that is out of range under the new CDP state can neither be
+read nor allocated, and stay free. Compare the CDP state of every
+resource, since CDP on any resource changes how every CLOSID is
+monitored. Leave the limbo handling unchanged where the RMID does not
+depend on the CLOSID, as on x86.
+
+Checking every RMID takes as long as the MPAM implementation needs to
+read each counter, which can be slow where a read programs a monitor or
+sleeps. The limbo handler holds rdtgroup_mutex for the whole pass, so
+resctrl operations wait for the check as well.
+
+Record the request to check the RMIDs from the CDP state a mount asks
+for, before it applies anything. A mount that fails after enabling CDP
+has already made the CPUs tag cache lines, so it must leave the request
+for the next mount. Check the RMIDs from cqm_resume_limbo_handler()
+before it restarts the handler, at the end of the mount, once the CDP
+state and the number of CLOSIDs are known. A mount that fails earlier
+leaves the request in place, so the RMIDs are never recorded as checked
+without a worker queued to check them.
+
+Fixes: 6789fb99282c ("arm_mpam: resctrl: Add CDP emulation")
+Suggested-by: Ben Horgan <ben.horgan@arm.com>
+Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+v9:
+- Decide the check from the CDP state the mount asks for, before it is
+  applied, and keep the request until the check has run, so that a mount
+  that fails after enabling CDP is not missed (Reinette).
+- Check the RMIDs from cqm_resume_limbo_handler(), before it restarts
+  the handler, so a mount that fails earlier leaves the request for the
+  next one and the RMIDs are never recorded as checked without a worker.
+- Skip the check without a monitor domain, where the RMIDs would be
+  marked busy in no domain and never released, and without the occupancy
+  event (sashiko).
 - Describe the cost of checking every RMID (Reinette).
-- Reword the subject and changelog of "Separate from arming the limbo
-  handler" (Reinette).
-- v8: https://lore.kernel.org/all/20261208120853.4042454-1-ruanjinjie@huawei.com/#t
-
-Changes in v8:
-- Allocate the RMID LRU list after the CLOSIDs are set up (Reinette).
+- Drop the leftover comment about the default RMID.
+v8:
 - Record the CDP state when the RMID LRU list is first built, and keep
-  it as a bool (Reinette).
-- Mark the RMIDs dirty without arming the limbo handler (Reinette).
-- Walk the free list instead of all RMID index (Reinette).
-- Cancel any limbo worker the unmount left queued on every domain (Reinette).
-- Drop unnecessary cc stable for mpam CDP related bugfix (Reinette).
-- Adjust the patch order to make cc stable patch first (Reinette).
-- Update the commit message and comment (Reinette).
-- v7: https://lore.kernel.org/all/20261126095038.2276975-1-ruanjinjie@huawei.com/
+  it as a bool now that the list is set up after closid_init().
+- Mark the RMIDs dirty without arming the limbo handler, using the new
+  limbo_add_entry().
+- Walk the free list instead of every RMID index.
+- Link to v7: <v7-link>
+---
+ fs/resctrl/internal.h |  2 +
+ fs/resctrl/monitor.c  | 90 ++++++++++++++++++++++++++++++++++++++++++-
+ fs/resctrl/rdtgroup.c |  3 ++
+ 3 files changed, 93 insertions(+), 2 deletions(-)
 
-Changes in v7:
-- State that the stale assignments have no visible effect for clear
-  the CDP state after the cleanup (Ben).
-- Remove unnecessary line break (Ben).
-- Recreate the dirty RMIDs when the CDP state changes (Ben, Reinette).
-- Add reviewed-bys.
-- v6: https://lore.kernel.org/all/20261119094858.813874-1-ruanjinjie@huawei.com/
-
-Changes in v6:
-- Drop the moveable_mon_group interface to be discussed widely.
-- Updated variable and function name, commit message, comments (Reinette).
-- Remove cdp hook and instead check whether all resource CDPs are
-  enabled and add a comment (Reinette, Ben).
-- Add reviewed-by.
-- v5 RESEND: https://lore.kernel.org/all/20261110133938.3768632-1-ruanjinjie@huawei.com/
-
-Changes in v5:
-- Update and split the patch as Reinette and Ben suggested.
-- Adjust the commit message.
-- Add Reviewed-by.
-- Link to v4:
-  - https://lore.kernel.org/all/20261105070934.2258613-1-ruanjinjie@huawei.com/
-  - https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
-
-Changes in v4:
-- Fix the unmount resctrl bug as Reinette suggested.
-- Adjust the commit message.
-- Add Reviewed-bys.
-- Link to v3:
-  - https://lore.kernel.org/all/20261031063634.1678345-1-ruanjinjie@huawei.com/
-  - https://lore.kernel.org/all/20261031094616.1691026-1-ruanjinjie@huawei.com/
-
-Jinjie Ruan (7):
-  fs/resctrl: Report a temporary RMID shortage per CLOSID
-  fs/resctrl: Do not allocate a monitor context when releasing limbo
-    RMIDs
-  fs/resctrl: Clear the CDP state after the cleanup
-  fs/resctrl: Serialize mount and unmount
-  fs/resctrl: Stop the limbo handler while resctrl is unmounted
-  fs/resctrl: Separate marking an RMID busy from arming the limbo
-    handler
-  fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
-
-Peter Newman (1):
-  fs/resctrl: Disallow monitor group move when the RMID index changes
-
- Documentation/filesystems/resctrl.rst |   8 +-
- fs/resctrl/internal.h                 |   8 +-
- fs/resctrl/monitor.c                  | 267 ++++++++++++++++++++++----
- fs/resctrl/rdtgroup.c                 |  47 ++++-
- 4 files changed, 282 insertions(+), 48 deletions(-)
-
+diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
+index 2887cc58c219..31ceb72ae82a 100644
+--- a/fs/resctrl/internal.h
++++ b/fs/resctrl/internal.h
+@@ -405,6 +405,8 @@ void cqm_resume_limbo_handler(void);
+ 
+ void cqm_drain_limbo_handler(void);
+ 
++void cqm_request_cdp_rebuild(bool cdp_enabled);
++
+ void cqm_handle_limbo(struct work_struct *work);
+ 
+ bool has_busy_rmid(struct rdt_l3_mon_domain *d);
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index dcc6e8db4e85..85f0b9d9f26b 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -70,6 +70,15 @@ static u32 *closid_num_dirty_rmid;
+  */
+ static unsigned int rmid_limbo_count;
+ 
++/*
++ * Only used when CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID is defined.
++ *
++ * @limbo_cdp_enabled - The CDP state the RMIDs were last checked under.
++ * @limbo_cdp_rebuild - True if the mount asked for a different CDP state.
++ */
++static bool limbo_cdp_enabled;
++static bool limbo_cdp_rebuild;
++
+ /*
+  * @rmid_entry - The entry in the limbo and free lists.
+  */
+@@ -1039,6 +1048,59 @@ void mbm_setup_overflow_handler(struct rdt_l3_mon_domain *dom, unsigned long del
+ 		schedule_delayed_work_on(cpu, &dom->mbm_over, delay);
+ }
+ 
++/*
++ * A change of the CDP state changes how every RMID is read, so any RMID, free
++ * or in limbo, may now count cache lines left by another. Put every RMID that
++ * can be allocated in limbo. The others can neither be read nor allocated
++ * until the CDP state changes back. Without a resource that can allocate, only
++ * the default CLOSID is used.
++ */
++static void limbo_redirty_all(void)
++{
++	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
++	u32 num_closid = resctrl_arch_alloc_capable() ? closids_supported() : 1;
++	struct rmid_entry *entry, *tmp;
++	struct rdt_l3_mon_domain *d;
++
++	lockdep_assert_cpus_held();
++	lockdep_assert_held(&rdtgroup_mutex);
++
++	if (!resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID) ||
++	    list_empty(&r->mon_domains))
++		return;
++
++	/* Only the default group exists, so this frees every other RMID. */
++	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held())
++		release_limbo_rmids(d);
++
++	/* The walk below relies on every RMID being on the free list. */
++	WARN_ON_ONCE(rmid_limbo_count);
++
++	list_for_each_entry_safe(entry, tmp, &rmid_free_lru, list) {
++		if (entry->closid >= num_closid)
++			continue;
++
++		list_del(&entry->list);
++		limbo_add_entry(entry);
++	}
++}
++
++/**
++ * cqm_request_cdp_rebuild() - Record that the RMIDs may need a rebuild.
++ * @cdp_enabled: True if the mount asks for CDP on any resource.
++ *
++ * The rebuild runs at the end of the mount, so a mount that fails before it
++ * leaves the request in place for the next one.
++ */
++void cqm_request_cdp_rebuild(bool cdp_enabled)
++{
++	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
++		return;
++
++	if (cdp_enabled != limbo_cdp_enabled)
++		limbo_cdp_rebuild = true;
++}
++
+ int setup_rmid_lru_list(void)
+ {
+ 	struct rmid_entry *entry = NULL;
+@@ -1084,11 +1146,33 @@ int setup_rmid_lru_list(void)
+ 	return 0;
+ }
+ 
++/**
++ * cqm_rebuild_rmids() - Rebuild the dirty RMIDs for the mount's CDP state.
++ *
++ * Called from cqm_resume_limbo_handler() before it restarts the handler.
++ */
++static void cqm_rebuild_rmids(void)
++{
++	struct rdt_resource *res;
++
++	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID) ||
++	    !limbo_cdp_rebuild)
++		return;
++
++	limbo_redirty_all();
++
++	limbo_cdp_enabled = false;
++	for_each_rdt_resource(res)
++		limbo_cdp_enabled |= resctrl_arch_get_cdp_enabled(res->rid);
++	limbo_cdp_rebuild = false;
++}
++
+ /**
+  * cqm_resume_limbo_handler() - Restart the limbo handler after a mount.
+  *
+- * The limbo handler stops while resctrl is unmounted. Restart it on every
+- * domain that still has RMIDs in limbo.
++ * The limbo handler stops while resctrl is unmounted. Rebuild the dirty
++ * RMIDs if the mount changed how they are read, then restart the handler
++ * on every domain that still has RMIDs in limbo.
+  */
+ void cqm_resume_limbo_handler(void)
+ {
+@@ -1101,6 +1185,8 @@ void cqm_resume_limbo_handler(void)
+ 	if (!r->mon_capable || !resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID))
+ 		return;
+ 
++	cqm_rebuild_rmids();
++
+ 	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
+ 		if (has_busy_rmid(d))
+ 			cqm_setup_limbo_handler(d, 0, RESCTRL_PICK_ANY_CPU);
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index 4fad4ef15897..6051b60b6355 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -3220,6 +3220,9 @@ static int rdt_get_tree(struct fs_context *fc)
+ 	if (ret)
+ 		goto out;
+ 
++	/* Record the requested state before rdt_enable_ctx() applies it. */
++	cqm_request_cdp_rebuild(ctx->enable_cdpl2 || ctx->enable_cdpl3);
++
+ 	ret = rdt_enable_ctx(ctx);
+ 	if (ret)
+ 		goto out_root;
 -- 
 2.34.1
 
