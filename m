@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934665;
-	b=dMAx0P/JMLmFKazZVxBjZ8ud8zoIaiyHI5W+Xo5wZ5B6h8S1uuOrPoMOyMKeNHzdTYzf
-	 0ZQglsaC9eiI7OSmgKRuWxV7zUeW/SH+axOZPHaGVPbQ2OrhAc1IfqT7ujb2fDT9yCQ2W
-	 5OI4//pQkPeaimBCCU5oMNUgx2CzI7w2j9SUeY2u7TpWEgYS81RnBCDlU8j1315r7KGD/
-	 Ig/nYso3TldbePBpaNnzGCMFZCdWGy2MhWMY0yclkZgjAachyKWbN1T5tdQHTCEua8wW9
-	 mChw2OpN70PVaYfn890vjcLsMriKLjJyFdJVfRqazr00YVl0qUAa8iXC1dzwwQCsxBA==
+	t=1796934669;
+	b=DpAEsYAI2HvmpgcyTL3wIQ4QZPQNmdMH566UHyjfAeI6I1D/sUIg9Cj9Jh8h7bK1y3r7
+	 CwRW/inLWneIRTUoXnQ0UqkllbwdyPYibEyLQ24GQquM2nv3E8t4qJzy27/w2jg/1R0W1
+	 aCe7a6Cr7y4WBOmSk2DENHqchO5b8ZzUc4aG3vbHMa8GNU4um4hezKbo+fUIFSIMxpgyx
+	 yTFJC71tS/8EyFYWdug3xD28TW1u1NIXXhzIMNBwMC8inlVum4PIqV8KV2nuc/Z5eGpcJ
+	 xD29La7Ip3GKQrhw5e2EWOFMfBIJjmWYF13gBj+81Mtg9njdNe8nLjBDakNkUxmm7Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
-	b=jUv6AF3wnG83Z/zlMBGe0/VsLKBQS75Z7QW+oN3Ykf95CuGldBmtYphpxh6I9Sut6XrU
-	 m8PHLNFowPvfWpCycE0h8iaVqYkRXcJRMBPdb48UsA9lqlUEWe9WocG12NTJMF6VDgtmU
-	 mifORRm3tE0cfWe1aAk1W+uS68hYM/3kHaUel/XAylYrN46yWeWMBlUu7p3mTWQ4I/x/k
-	 FP7jyMCsQWki+Y8eGY3wkXy/P6I6+hojVhJL+3kaOmjkrGI8irnC+kwqcEghmSIxTye0C
-	 zQIswtStSfbZYhoC5srrONC48oX7G9JyWPV7+pJxHhxAUhA2lwqhqA52foBRlLDp+CQ==
+	bh=uaTj/IgjFnkwmASVrKkLUw8romAE2cVY2R2st4Lr99E=;
+	b=AwtMCrCPEo9VD6eOFI9oZHQ1QzQfM6naCP/0iu8h0SDo648J3FtauscDi3q3t6ZectO1
+	 JPIvy++87EzrtKiIFHgN0LhMGbyGFECdPcSip/7wGA4N/x+dAuQgkTSvv/ArLo39zlBVE
+	 CQoSlVrbDPntm3kNAk0JvDf/2ecV5JMbuOXyoFv08TiAOHIpPSx4m3g73w/CuhswiQWI9
+	 ztTheNfK6XVsmv5pBnnlT3FaF9xt5INsZS6PaWsG6P7YeIJv7Ka3c2wQPG/aUK9yvghZ9
+	 HgYpUsUo6Hojjw7t72dbJjUrkMx6HqA/glH2bnDZdch5uZTP2Brw9vJAvZHw3hOpBWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EJuqlnFR;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NXNs4b+e;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79309606A338
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79309606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41349606A327
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41349606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EJuqlnFR
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so151863a12.3
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:31:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NXNs4b+e
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so154860a12.1
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934664; x=1797539464; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934667; x=1797539467; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
-        b=EJuqlnFRQosaIiqYZzr0xYhqZ9ZUwGsha4Ylc3Ke14sxSbegVmgfzuVqnBSYv2BL+V
-         EOXAF9a0v9+f3OHNr22Wv82RdbUtSNhQlHEti+puRtM3lCqaeqsTwBpdjPhydO2M9Wca
-         CtAjLzCH4ZO+GYqmuNc/XMYbkh1R5SfcuFP7dTF8hzdMQ7+vzG/Jz6fzz46co0MdjtQo
-         111r41nqjN6KDBCGuIBOKsjNNx9DXprSE1bEmZDW0VwPS1dkA6yuivbyNUZtWJI/1zjk
-         hrxQMFP1ajojhJzqms6FVf/rEVjFdAA1iObWrBrIlYfaMulVHpcly16JbpTmL5yaNB4C
-         avqQ==
+        bh=uaTj/IgjFnkwmASVrKkLUw8romAE2cVY2R2st4Lr99E=;
+        b=NXNs4b+etd4prQs9P883nveiwnw3cwv4T2Ewpjcb/PJV9nkldHKNGInyjelgpQ2aSS
+         /hLb7/OK8J3gWh9x9pBxTPbcJJ8lhf9kpybY5lTUqWnAFDGnc/9IKUJR0BUs5tJVK0R8
+         Semq3q1CbtCTDq4ou66PF8vy2/1wPynhI2o0+ZRziN5gUvxsssIjtU9MA/+zequISDps
+         xpoXXW7kNgGB67sHd5JqZgsCtwFQJQy4gIx4Vp3hgARAP6mSL9KbHMO9AMbOCEKf4xSb
+         H1FLIe67vBeTs6afF0TzjeWtBqybOBDexlJpQskuB1v6TktdWaYuPmtCrPdv2JQIzIGx
+         O/tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934664; x=1797539464;
+        d=1e100.net; s=20260707; t=1796934667; x=1797539467;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3oe+5I1KbEeirwUA+bl2ctaA2R+3F4aOEEgsaNQrCZQ=;
-        b=ECGusBAMtvbwflQEYiEVCf6p5E8vf8UZQx3nEo9TZhOyHNF4SxngGR0HLubXMDs2iR
-         8kEnp5erhPJHLwTu1pPmB1/QBEHRZgjecU9xPUtGdenNOWENaTXubqaAQxRSVRSKIcZt
-         LBqt/pGIB38pA1JCwoko3QcX4ZkAHzfVtHBH2B0raZjCXB58C27p9HhMU2wbQqdrZt11
-         8mu1y3kdYzC2xVDtfakvTLfxqV6L4+la0dHhQuz1Il1grj/QPZbe7ZbFwvLeuUr33Hoc
-         j/NsjdOUl7A4/CelXKdeCW+VM6ra0weK5mcLHtX6xzEkUVTGeXoJdWmNLj38aOIkreGi
-         Hfvg==
-X-Forwarded-Encrypted: i=1; AL+hErGsRRUZtB4e/k4axiQIYQgUmogyM3f436X+V+MsvpW4Gyge9zyERS5Wx5L8gOH588NnqWPEPjyglr0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpdCLUmdIm5mKqCW21P++MdPdXzInAFCyWMVVhB95kFOu9PE1c
-	NkwhrZMDeVidGd1n0w+ULzKXZnYoyGKPSt0kLkYr1A7b3Wi4l7CzPyhaFWGClRSNzM4=
-X-Gm-Gg: AZFdTZd4DhAo9ihek9y5NMgzytYmsV1unTRAGXN9aqQNfsB+vFd1KO+CaVBFqUbLNJI
-	c6y/yx2FNcEMm7tJt9la2U0WMJpl9LlKaGCC5dAPeTiIET5yl8Al8TOg6ilTnFC1ryYah0VjYE2
-	IS1V679cIQreWIZoRNHEO+5BZxdo6EWdz5KJa7LSdSEHsbECHdTklemEro5yH1uFzbSotAzuWSo
-	hi8mWB5L6dE0wOTd9+95KKbkpog5Ygsra6xZqV8aX6HYKr6fnQflUrjenok1V+3B4mqUWvUnFCc
-	6h53ynDJpzMK3YnA8tLn8G7RnmacMxhMUDEDEffcn7Io9+mjZEfe0eBAq3eOkM4ZGSNrMNZQnxk
-	zhNFVa3CaR+1/sNyw9g9CrZx0VTLmnQkQ2VBD3WrYPMMT7C7/QAiRLwGUyt9fxJjK5kIzpHMaUi
-	k9te0Mqx6iVgozoV3X21CwNcIvRRvNy7MKIx0yOU7Ow/bNg2hXOKnlsF6IrwgF86gYNwDtBFULd
-	EVUV5zI5Ew2dPFIF3/w0ao++IkALtjSh6nB++bOpnOqB3QOfiknugYM8UZtWcZMEo9QE1iqkkon
-	CG5H91Si/os4HJG/mqCe4N2Ay88U6ADbUx1wSpxyNF+6/jY=
-X-Received: by 2002:a05:6402:13d3:b0:6bc:df72:a55a with SMTP id 4fb4d7f45d1cf-6c16ed9866amr302050a12.42.1796934663869;
-        Thu, 10 Dec 2026 12:31:03 -0800 (PST)
+        bh=uaTj/IgjFnkwmASVrKkLUw8romAE2cVY2R2st4Lr99E=;
+        b=zVdHLk/9ABewwyB8yjSTNsBnN1xfOFMoZe0p6aLpU7M8TMYGsMvN10NHuZJwkk0cot
+         hhNirH1+OwIVXA9VzuTMOclLjxXqIh97gDCeqXRR0KzyHyLhpHAi1aoi8Xk6t/wFty0o
+         xcmOlpjYxJx2R04ih3+JxMA7ekbczzF1vzew+NKzDlvDrHj2kFtniJbNEc2V113laTap
+         q0ApXrPu235ljpkySknVCHjS5MNZ+ZJzYzxz5WIQz1ZnLGEPYwPWJqv86eImGnt41MuX
+         fDjJZ0AvE0N7gUxRkIZqzdYLaWeG8dekYX9gqR/it4VybSTdX1LRNw+KG1pPNUdQzGdM
+         afgQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHaMzn7lkL1uHjrRuCWs4FC/ZbZR6gEDluf2iWQVsPGopsmFD6BAIs9Pq53fveev1cfrOTWK2MDeo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU2KH2948tEsxNrPNH6qvZkTZT/pljDTYBJfvQG9ihaTLZU2JM
+	CStylmC0/OinL50DRE1zlzuhJxzKB0cCH6M1dX++I5Hvpk8q/hQxV+pUkfLBaf/JZhQ=
+X-Gm-Gg: AZFdTZfUfES72IJunylpdZqGe8MC7qsgs/kx4FkW0Y1Sj0IBzJiypmv5VWFDrOxYmRr
+	6TEHTCH7s07BmUybseKITUot2QPULB22Pb8UwyTm68v+suVQqtR7hcf1OBP4Td+muN12KmpSZWy
+	uPt32/g6j8fvIcdCWynEw7mWlFroR1QXmf8uiwTuiqeuebYfPeEgYCHdrMhsitA0inuh+A8JwVx
+	iBdlBdDVuRRpttPCY8agFQCb53N0ItK3NsKs5XkxMLeBci5GgDEdnjux4gySLukkXOPTR5MC0Yh
+	mliKCovTyT8bC6Vg1SPKbU2SYUVihbIgsw+tsy3Fs4jnR5WId8SIlh88Rz8RKbO4nZgfrR9ccXc
+	FnDQAbwkM4nzwk+As56nh5a2HKed//nFIcEMHGfhI5JoJBUQED6ADrTo4cz1np47Z58Mg0uCSaY
+	qHh8XXdA2kG5UzCv6bga9cASZQ6wKOuOMANR3pCDbPcG60igECA08tQ/gWp3PxecX+l3ZR6JLf4
+	VQJOFEuFYGZZF8oMpKPq8n2sNoDz/vFjNI47/qBrkrHSNiEzmjParQP8clIbax6MvrleEllWxug
+	BjN6afCX5CmTylvx7DCil7d7riIFCDfH7Eca8q6b0LCSfyVKekMzU5A1vU3rdcympb40
+X-Received: by 2002:a05:6402:c882:20b0:6ba:a79a:348 with SMTP id 4fb4d7f45d1cf-6c16d268e3dmr230773a12.28.1796934666708;
+        Thu, 10 Dec 2026 12:31:06 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.31.01
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.31.04
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:31:03 -0800 (PST)
+        Thu, 10 Dec 2026 12:31:06 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 10/13] veth: add VETH_INFO_TX_EXTRA_HEADROOM
-Date: Thu, 10 Dec 2026 20:30:13 +0000
-Message-ID: <9d915100ffdd2dd6b5eebdedb1d4ba03382d8c7a.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 11/13] netlink: specs: rt-link: add veth attributes
+Date: Thu, 10 Dec 2026 20:30:14 +0000
+Message-ID: <6d7e103a5f9818cb42c227a0317481ff3d43d3af.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -167,178 +167,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Packets that a namespace sends through a veth pair can be encapsulated
-on another device, for example by a program at TC egress of the host
-uplink. The veth device cannot see this, so the packets are reallocated
-on the uplink.
+Describe the veth attributes in rt-link.yaml, so that YNL can set and
+read them. The next patch uses them to test VETH_INFO_TX_EXTRA_HEADROOM.
 
-Add VETH_INFO_TX_EXTRA_HEADROOM, so that the CNI plugin can set the
-headroom for both devices when it creates the pair. It cannot be changed
-later, like IFLA_NETKIT_HEADROOM.
-
-Write the value to tx_extra_headroom of both devices before they are
-registered, so no program at tcx egress is attached yet. Also keep it in
-struct veth_priv to report it. The value is rounded up to the 4-byte
-unit of tx_extra_headroom, and the rounded value is reported.
-
-IFLA_NETKIT_HEADROOM, added by commit b9ed315d3c4c ("netkit: Allow for
-configuring needed_{head,tail}room"), sets needed_headroom of a netkit
-device. VETH_INFO_TX_EXTRA_HEADROOM sets tx_extra_headroom instead, so
-it does not change the headroom of TCP or forwarded packets. It is a
-uint and not a u16, as commit 374d345d9b5e ("netlink: add
-variable-length / auto integers") recommends.
+YNL includes linux/veth.h from the source tree with get_hdr_inc, which
+needs the source header guard to differ from the installed one. Prefix
+the guard with _UAPI, as commit 8066e388be48 ("net: add UAPI to the
+header guard in various network headers") did for other network
+headers. headers_install strips the prefix, so the installed header does
+not change.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
-The iproute2 patch for VETH_INFO_TX_EXTRA_HEADROOM will be posted after
-this series is accepted.
-
-v4:
-- Write the value to tx_extra_headroom, and drop
-  ndo_get_tx_extra_headroom (Willem). The patch no longer changes core
-  code.
-- Keep the value in struct veth_priv as a byte in units of 4 bytes
-  (Willem).
+v3:
+- Add the maximum of tx-extra-headroom (Sashiko).
 
 v2:
-- New patch, replaces IFLA_TX_EXTRA_HEADROOM for headers pushed on
-  another device (Willem, Stephen).
+- New patch.
 ---
- Documentation/networking/netdevices.rst |  6 ++++
- drivers/net/veth.c                      | 38 +++++++++++++++++++++++++
- include/uapi/linux/veth.h               |  1 +
- 3 files changed, 45 insertions(+)
+ Documentation/netlink/specs/rt-link.yaml | 16 ++++++++++++++++
+ include/uapi/linux/veth.h                |  4 ++--
+ tools/net/ynl/Makefile.deps              |  3 ++-
+ 3 files changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-index 2c886d5d4393..add02b23cce8 100644
---- a/Documentation/networking/netdevices.rst
-+++ b/Documentation/networking/netdevices.rst
-@@ -474,6 +474,7 @@ values, each rounded up to a multiple of 4 bytes:
+diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
+index 81b58633911d..c7967a9b3cc6 100644
+--- a/Documentation/netlink/specs/rt-link.yaml
++++ b/Documentation/netlink/specs/rt-link.yaml
+@@ -2368,6 +2368,19 @@ attribute-sets:
+         name: mode
+         type: u8
+         enum: ovpn-mode
++  -
++    name: linkinfo-veth-attrs
++    name-prefix: veth-info-
++    header: linux/veth.h
++    attributes:
++      -
++        name: peer
++        type: binary
++      -
++        name: tx-extra-headroom
++        type: uint
++        checks:
++          max: 512
  
- * the headroom that each program at tcx egress of the device declares,
-   added up
-+* ``VETH_INFO_TX_EXTRA_HEADROOM`` of a veth device
- 
- The headroom of the tcx programs is limited so that the sum stays at
- most 512 bytes.
-@@ -497,6 +498,11 @@ tail call targets, freplace programs and programs at tcx ingress are
- ignored. Loading a program whose tag is above 512 or does not parse fails
- with ``-EINVAL``. Loading a program with two tags fails with ``-EEXIST``.
- 
-+``VETH_INFO_TX_EXTRA_HEADROOM`` is for headers that are pushed on another
-+device, for example at TC egress of the uplink. It is set for both
-+devices of a veth pair when the pair is created. The kernel reports the
-+value rounded up to a multiple of 4 bytes.
-+
- NETDEV_INTERNAL symbol namespace
- ================================
- 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 911da9893e82..627e948528e1 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -82,6 +82,7 @@ struct veth_priv {
- 	struct bpf_prog		*_xdp_prog;
- 	struct veth_rq		*rq;
- 	unsigned int		requested_headroom;
-+	u8			tx_extra_headroom; /* in units of 4 bytes */
- 	netdevice_tracker	peer_tracker;
- };
- 
-@@ -1836,6 +1837,7 @@ static int veth_newlink(struct net_device *dev,
- 	struct net *peer_net = rtnl_newlink_peer_net(params);
- 	struct nlattr **data = params->data;
- 	struct nlattr **tb = params->tb;
-+	u8 tx_extra_headroom = 0;
- 	int err;
- 	struct net_device *peer;
- 	struct veth_priv *priv;
-@@ -1858,6 +1860,12 @@ static int veth_newlink(struct net_device *dev,
- 		tbp = tb;
- 	}
- 
-+	if (data && data[VETH_INFO_TX_EXTRA_HEADROOM]) {
-+		u32 headroom = nla_get_uint(data[VETH_INFO_TX_EXTRA_HEADROOM]);
-+
-+		tx_extra_headroom = DIV_ROUND_UP(headroom, 4);
-+	}
-+
- 	if (ifmp && tbp[IFLA_IFNAME]) {
- 		nla_strscpy(ifname, tbp[IFLA_IFNAME], IFNAMSIZ);
- 		name_assign_type = NET_NAME_USER;
-@@ -1879,6 +1887,10 @@ static int veth_newlink(struct net_device *dev,
- 
- 	netif_inherit_tso_max(peer, dev);
- 
-+	priv = netdev_priv(peer);
-+	priv->tx_extra_headroom = tx_extra_headroom;
-+	peer->tx_extra_headroom = tx_extra_headroom;
-+
- 	err = veth_init_queues(peer, tbp);
- 	if (err)
- 		goto err_register_peer;
-@@ -1912,6 +1924,10 @@ static int veth_newlink(struct net_device *dev,
- 	else
- 		snprintf(dev->name, IFNAMSIZ, DRV_NAME "%%d");
- 
-+	priv = netdev_priv(dev);
-+	priv->tx_extra_headroom = tx_extra_headroom;
-+	dev->tx_extra_headroom = tx_extra_headroom;
-+
- 	err = veth_init_queues(dev, tb);
- 	if (err)
- 		goto err_register_dev;
-@@ -1976,9 +1992,29 @@ static void veth_dellink(struct net_device *dev, struct list_head *head)
- }
- 
- static const struct nla_policy veth_policy[VETH_INFO_MAX + 1] = {
-+	[VETH_INFO_UNSPEC]	= { .strict_start_type =
-+				  VETH_INFO_TX_EXTRA_HEADROOM },
- 	[VETH_INFO_PEER]	= { .len = sizeof(struct ifinfomsg) },
-+	[VETH_INFO_TX_EXTRA_HEADROOM] =
-+		NLA_POLICY_MAX(NLA_UINT, NETDEV_TX_EXTRA_HEADROOM_MAX),
- };
- 
-+static size_t veth_get_size(const struct net_device *dev)
-+{
-+	return nla_total_size(sizeof(u64)); /* VETH_INFO_TX_EXTRA_HEADROOM */
-+}
-+
-+static int veth_fill_info(struct sk_buff *skb, const struct net_device *dev)
-+{
-+	const struct veth_priv *priv = netdev_priv(dev);
-+
-+	if (nla_put_uint(skb, VETH_INFO_TX_EXTRA_HEADROOM,
-+			 priv->tx_extra_headroom * 4))
-+		return -EMSGSIZE;
-+
-+	return 0;
-+}
-+
- static struct net *veth_get_link_net(const struct net_device *dev)
- {
- 	struct veth_priv *priv = netdev_priv(dev);
-@@ -2007,6 +2043,8 @@ static struct rtnl_link_ops veth_link_ops = {
- 	.policy		= veth_policy,
- 	.peer_type	= VETH_INFO_PEER,
- 	.maxtype	= VETH_INFO_MAX,
-+	.get_size	= veth_get_size,
-+	.fill_info	= veth_fill_info,
- 	.get_link_net	= veth_get_link_net,
- 	.get_num_tx_queues	= veth_get_num_queues,
- 	.get_num_rx_queues	= veth_get_num_queues,
+ sub-messages:
+   -
+@@ -2427,6 +2440,9 @@ sub-messages:
+       -
+         value: ovpn
+         attribute-set: linkinfo-ovpn-attrs
++      -
++        value: veth
++        attribute-set: linkinfo-veth-attrs
+   -
+     name: linkinfo-member-data-msg
+     formats:
 diff --git a/include/uapi/linux/veth.h b/include/uapi/linux/veth.h
-index 52b58e587e23..04cb408e5b3a 100644
+index 04cb408e5b3a..d22a29b1bbb2 100644
 --- a/include/uapi/linux/veth.h
 +++ b/include/uapi/linux/veth.h
-@@ -5,6 +5,7 @@
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-#ifndef __NET_VETH_H_
+-#define __NET_VETH_H_
++#ifndef _UAPI__NET_VETH_H_
++#define _UAPI__NET_VETH_H_
+ 
  enum {
  	VETH_INFO_UNSPEC,
- 	VETH_INFO_PEER,
-+	VETH_INFO_TX_EXTRA_HEADROOM,
- 
- 	__VETH_INFO_MAX
- #define VETH_INFO_MAX	(__VETH_INFO_MAX - 1)
+diff --git a/tools/net/ynl/Makefile.deps b/tools/net/ynl/Makefile.deps
+index f8850444d240..39abd83c014f 100644
+--- a/tools/net/ynl/Makefile.deps
++++ b/tools/net/ynl/Makefile.deps
+@@ -43,7 +43,8 @@ CFLAGS_psp:=$(call get_hdr_inc,_LINUX_PSP_H,psp.h)
+ CFLAGS_rt-addr:=$(call get_hdr_inc,__LINUX_RTNETLINK_H,rtnetlink.h) \
+ 	$(call get_hdr_inc,__LINUX_IF_ADDR_H,if_addr.h)
+ CFLAGS_rt-link:=$(call get_hdr_inc,__LINUX_RTNETLINK_H,rtnetlink.h) \
+-	$(call get_hdr_inc,_LINUX_IF_LINK_H,if_link.h)
++	$(call get_hdr_inc,_LINUX_IF_LINK_H,if_link.h) \
++	$(call get_hdr_inc,__NET_VETH_H_,veth.h)
+ CFLAGS_rt-neigh:=$(call get_hdr_inc,__LINUX_RTNETLINK_H,rtnetlink.h) \
+ 	$(call get_hdr_inc,__LINUX_NEIGHBOUR_H,neighbour.h)
+ CFLAGS_rt-nexthop:=$(call get_hdr_inc,__LINUX_RTNETLINK_H,rtnetlink.h) \
 -- 
 2.56.0
 
