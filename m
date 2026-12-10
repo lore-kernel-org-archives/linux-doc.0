@@ -1,85 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877100;
-	b=eUlaEo2gBWqI+AwFqjwhsSHkvnWx4rgp2suhjrT8pYYL0bdkxBXdf5qxVSjCx4tMhMnU
-	 rcdczbzDrN/uz2wTGHmyw/LjCnjs1RPVlXF0SyKcRlT2koEEJsp689SIP4zuNgxsDzuvB
-	 rzGkc+POD3bdaM/td3bnirtuWyQyPxsy759/vLe8HyOzrB4OHwR1ks+bRYa1gXTwBGRbM
-	 laiDRRoEt/cLKYvCrDagayZeDxTVPlOAWfQCoyNrnas6RzOV85ThXBco6E5NFLp3TkMeG
-	 iiGMY4Sha0j4ruGaZpTu/QnelBn576NTolulG6x4E/58fVq0uueWNDRMUK97Dznvwcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-	b=TezdXufGNU5XXNpB92ZuF6rTnw2YvPhTwnhdP21ItZYg+xANrxKeP9TJXvronH/pbOj6
-	 irPbk72//RsYh5hmm1O5CmOMfFrAiV+y4OP2gQUT+KNAtAGPpev03OT1l71DNoO25wLrF
-	 1sLN4XMEqJ25b+lgR+sS+ZA1SuR9z9FmFm9Le/1Q+I/7BG09xRBJuaCShjRY2gPiAuRkG
-	 HKO0JLh2Jq8hX1jw9G0bK4ZBdXzObD4g1QeU1+mW8nZNChFCqeACGERvIlqglInsolf69
-	 nKJkwXE9TMd/9OtJlB4bzg1NGQdBuYXtPC9eViKjkkQdiY6KOUr3/GE1iNs2K8M1K7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvniuMoZ;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796878475;
+	b=P3TAs8tBpkQcrELVriQCiEEQQXScltXnAmghykckYKRATGMhysufKXcNlHRsCS8U5y/E
+	 o5XXaJryluY6801JJamg6HJIw0NvfzZAYTT1HeJEeh0u7PIcqIa/NDH02InmUnDT3wXCL
+	 GeXkGHWUQVLslr6zhVukE9lV/mbGCAvPaBG5D8jI+AnZ4qM1xLdisryiY+jQqUE+d0/ZD
+	 5QHidMp8y46NXeGKFxjIo+gHFsCMNtvNSP78w/QFnXoleehR4QzVxpc1ZbUbj+djUvCvM
+	 LzQBmvGBcqWAxlMp48uwe53LC0Zb3U1T54JLtsxX9s+SaDE9Z166FSr4gyduoHEyXxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878475;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=cEmCDLe1N5R06daRmoZetqhz/nSwVxat9w6SivDHdrc=;
+	b=OziGkE2mblkBJGSZzB24wHOuSaNqTgiwqwtgMtDVg4ujR77wjy3+ygZs6mfgdNuylzI3
+	 URFrrd/5x4fHDBxZlniiww9ZpHHjFSkqG/6dnx3VWu2Ub4Os9HkN2RtSKDiLE1jWUCQiK
+	 2vPYKU8wyo1kd1S0uohQO652HpgkRyoa0UBnNrq7awgYrZ6zWGmUTSF5x2bvGnvLxsNKR
+	 nCzVO0SX9W7b14Vv4ZICnehjMxcMBQ+uamqgTh6rjkJTwsnB8Q+nJ/znxS6V6/uBHzE7O
+	 qHlWpGdrZe0utxbod1PLAtL16WzNzP/1WJe3MfWJaXdABbUhpC90qiZxzJt/rCEeUww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b="PN/GiGss";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE182606A325;
+	Thu, 10 Dec 2026 04:54:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=PN/GiGss
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796878475;
+	b=ej6YFBfxe+w8bCAp4btsWN8i/E9b2e71LkNXlubMJ+Jkm37qvtffOLwpuHAs7ds25+CA
+	 QRRATNVA+2et02V1psOUJ2DJPeM2PGPtBODieidQ7wASi0NrSanrh349WZ941e+jA0eK/
+	 9gCZ8SSXOl1xx/0DTmTqTg2guOjwrwFNXz6rBXtj7b4HcbG5W2hC4ub7YQkvKRVx3hx6n
+	 FleFU2w/2mjSjvgmiP9Mil7BKZIf10qpO/+MFPEeqMVNb0GUeKwfBcYpwppFQWMFGW9rI
+	 LkXenl4QJKNK/Ew7qG/QMMaYxFRARARVGItcJ4GPnKOff/XJth0y/sptMJET+V358aA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796878475;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=cEmCDLe1N5R06daRmoZetqhz/nSwVxat9w6SivDHdrc=;
+	b=e9/VcAhSPxqaD4uRQCltIReZP6OXSXJE3EVse6mU47rzoEqSAech3MC+Wx/x0xySPYaD
+	 GY6GMV1DEBWU/VlFacv27CMh7Z3YvkU8RejW5zuojuTN2c6XFeGCxwU+LR+XHEHRxeo3c
+	 A17T1YoT9zkJNXsM0oYhWbfXgF/pLVuXJbBetVFbq2qk6S9TGlIRNIIZa/CGi1xMMqAfi
+	 UYy5ZSCveeFsznYfucFjYn/lw7drQvIxypMwvMh1284hLB+xfawcY4ajC4p6I0PYb00lg
+	 RH6F85XyWuGQPJVXbNYTj6rlBK5Iyy1tvbfK1XNibigNgUeF/JeUIYVXTnqqiWGSw0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8E3606A31D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 04:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvniuMoZ
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so9199045ad.0
-        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 20:31:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796877099; x=1797481899; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-        b=kvniuMoZByMWt0CH/XNU6xpPZa3eVaA+5K+5IC2Cd8oTo5/o5xMeu4RcBfkDRNBlNQ
-         NCHJLdiaf8nNeO8LFgS0Ig82Z9+SHAdotDkLX2JPh/JgDh4QEERbvESNAzCZn7WIrMlV
-         kk6tmoCn/uBHjyIraaUrHfoAeMj/KUXxdLpMKVRt1/JrnT5OQkLGf5Qw+zjOfoKrs+4E
-         wPbCYHNxsXWVN+rP6gibRyo3r1r9n8qYOjXu3+C9zGvS9vgdyYisJwdCyLjVpnhEYa2R
-         576nph59E475ETdv7RIEEOHnX0P0Fhuh5KLRXJxKiMadIIK2ePT7zS2AVW2+Ll5PYgay
-         1a7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796877099; x=1797481899;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-        b=m9z77a36mNwWIqE1gR4RZ66nGGYrPXPTIGOLPjUc2kA7kP+P890am9YyViVVUVqLQQ
-         /bT+z7U1uzKy4w401hCzLlF6l6vocKGrpjw+BHD7bL1HHyJ0nAmHbDJILGmVz5LHBpLm
-         DYCwI6/CnGTorbzgxiygPs3uJNbYn99PqCSVG6C53R1cnELDhVHRntZJolRXQQgtImma
-         HG/HK6fHa5Y13E4s5pYaKqz/kz0gDTFVx7DR2vpuL7NHEXQEHzZE1GLBkNqZx13dd4zP
-         7ybRGRXu+l5YnEcoYY6EOAgBternWBq8hPN7wgxoHx+fjicalAkNs2yDSpaTgNfH36lQ
-         T4mA==
-X-Forwarded-Encrypted: i=1; AL+hErHOH7PiSyEAjd+q5IE4Abp7uMENZqHqbNleVtjO5t11cfPoX36j8EPG8ME3rmE8aAykg35gBp4VU7k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OVaFQ8ruDwpHGQNTbm+B+9PiFKtgNUAC+6n9jZr7CyaY+c5uu
-	93BDJfjrFgTp4XQlsiqBzsIj2DPVlOGh30K7qvUjpuOnblLY7+ngmmxE
-X-Gm-Gg: AZFdTZeiIChsL7nbO8kGm09QV0G9poXBee6E1vzEnLjn1uCHslwlHRCaMvmEgEvWfiw
-	JuUkJfePuRmAkKYewpXVJZNZLTWREI68JPkNsmZGQEYOzexM6u1F7AyOpTrvvx1/3YbGcAgtJYG
-	j9sHpYp5nvGHXviyenViUtR0qWh18Y5Jt9tOldZDEZPBPowodKk2UxKQru+qza8c9DXNa9jvP5S
-	Dig4WZvqjdtlUPHeS69I6CCKMKRohj9f5VTOtdemytXuQAXgtW3Q3qZ0Xyya1pLwEcU3rKZE7n3
-	gqMOrkDed/hXeXp9gZhVYXHE1nyDR8pGwGIM4pgnEcsanyLVBKg7bmYXA4Gtv3XFRC6fGYWqOIZ
-	UDfr7Ot6ck9pBP2ab+ij6fEYBucrWNrvHQJKmwlFB+YssEvQF9TFHN9sfF6kTiH2mZaIP6dbLwr
-	W0c3BgRcnagrnplEi5GvGfJo3Z66geFyb4Rj3RWSXPHuk42p0qG2nzIDUOc8YDVkhVs+Cc18j/g
-	5h4wx6HF4r84eZrrZcGtCStqQCxAaiDLSAGCBeH5D5Id1KuArrzB2IPVXdu51Ud6SKiDIzbrkvV
-	zai+JioY2Qw3BLmL47lnwIEtdrNe4k1NDMJYOmz/KqlvNy7C74n0K18cHHVsl/i6qTK38wrD5N+
-	GnduEtQpJ2pe+FvKUvKGEFF2atLXAJB5OdLaayc7g7WCriUUFfQ+HQOIXxahhPTw=
-X-Received: by 2002:a05:6a21:3511:b0:3fa:5900:6e44 with SMTP id adf61e73a8af0-41c5bfcd6c6mr5855674637.52.1796877099321;
-        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm2614645a12.13.2026.12.09.20.31.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8649F1F00936;
+	Thu, 10 Dec 2026 04:54:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1796878475; bh=cEmCDLe1N5R06daRmoZetqhz/nSwVxat9w6SivDHdrc=;
+	h=From:Subject:Date:To:Cc;
+	b=PN/GiGss6DmkxOUpmMQyTADKjkOx07VQq54BJEppPlFH95zbdSWzduvuVXC216ItX
+	 +AkgPbThWwwFp1rapRQ4bckG75993Zfg5P1/B6Tl5w1hRTFnQ6KkOrmYdH5uEBY2bk
+	 p8oAaOe8JTxwEilqqQxkfRgGQteq/bYONU74fpy8=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CDFE151DAB;
+	Thu, 10 Dec 2026 04:54:33 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Subject: [PATCH RFC v2 0/4] ALSA: usb-audio: allow user-defined mixer
+ volume ranges
+Date: Thu, 10 Dec 2026 12:54:21 +0800
+Message-Id: <20261210-sound-rfc-v2-0-945612822bbf@linux.dev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -91,45 +82,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm/damon/ops-common: make active filters follow MGLRU
- accounting
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 10 Dec 2026 15:18:18 +1100
-Message-Id: <179687629864.60754.6217964265399275104.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
- Kairui Song <kasong@tencent.com>, Enze Li <lienze@kylinos.cn>, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Randy Dunlap <rdunlap@infradead.org>, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>, 
- Yu Zhao <yuzhao@google.com>
-In-Reply-To: <20261210023410.94530-1-sj@kernel.org>
-References: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
- <20261210023410.94530-1-sj@kernel.org>
-X-Mailer: b4 0.16.0
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU0ZqEFXJiYewK1hAe0gY0xrW
+ tpgCHcXcOvy/by8P0EgzxTglE3gKXFgZxfAXQa6b+yDBJuFASUecpRHEVy0RvhOC4VYdVoWrSo
+ lLP7bU8fj1rrD7XqB+jeG2D5JD2tl1XoOg/Of7THlm/wnnnIhhWkqpKpE0xTq/GIbx72hBPU8z
+ 1/SkRp4uQAAAA==
+X-Change-ID: 20261209-sound-rfc-5228fc03b540
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Chris Chiu <chris.chiu@canonical.com>, 
+ zhanjun@uniontech.com, kernel@uniontech.com, 
+ Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796878472; l=4378;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=3F4QRBFOMpZmRN+K9X76fSZTAj9YwmA+++zLREMMEAQ=;
+ b=Rkaw/Kn0BjmSeuf4eG/LnGEv2wrB+JS5l5l03Stj8o/D3kVg3IE3Sp5ibYlUu2W+UeyiwQEAw
+ uHkrp+CHOQEDgAXVXbljT5VzGJDfFFkdqvNKrQaKMW9c3pDyEBS9Hi+
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-Hi SJ,
+As discussed during the submission of the ECHO-A quirk [1], some USB
+audio devices mute the output over part of their reported volume range.
+A module parameter would allow affected users to test corrected ranges
+without rebuilding the kernel or disabling hardware volume control
+altogether.
 
-On Wed, 09 Dec 2026 18:34:09 -0800 SJ Park wrote:
+This series proposes a read-only mixer_range string parameter accepting
+a comma-separated list of entries in the following format:
 
-> I feel like this is bit too much open-code of MGLRU internal.  I'm not
-> sure if this is the best and recommended way, because I'm not familiar
-> to MGLRU.  I'd like to hear what MGLRU maintainers think.
+    VID:PID:IFACE:UNIT:min=VALUE
 
-Makes sense. Sashiko also suggested moving the check into mm_inline.h
-as a common helper, so I'll wait for Kairui and Yu before sending v2.
+For example:
 
-> Any reason to not using the simple and useful folio_test_active()
-> helper for non-MGLRU case?  If there is no reason, can we check if
-> MGLRU is not being used first, and just return folio_test_anon()
-> output in the case?
+    snd_usb_audio.mixer_range=3302:12c5:0:16:min=-14464
 
-Not a strong one. Reading flags once keeps LRU membership, generation
-and refs in one snapshot, so a runtime LRU switch can't mix the two
-representations (and isolated folios get skipped). Probably overkill
-for a filter though, so happy to just return folio_test_active() when
-MGLRU isn't in use :)
+Matching by USB ID, AudioControl interface and Feature Unit ID avoids
+depending on the device probe order or the generated ALSA control names.
+The parameter is parsed when creating the mixer; malformed entries are
+ignored with a warning. The first patch exposes the mixer resolution in
+the usbmixer proc file to help users determine the correct values.
 
-Thanks,
-Aveline Noir
+The static table replaces the fixed range corrections matched by USB
+ID and control name. It uses glob_match() to retain both exact and
+substring matching and supports setting the minimum, maximum and
+resolution independently. The conditional UDA1321/N101 quirk remains
+in volume_control_quirks(). The ESS Technology Asus USB DAC (0495:3042)
+now uses a fixed minimum of -90 based on the -23040 reported in
+commit 4020d1ccbe55; confirmation for other firmware would be welcome.
+
+As an example of a rule obtained from a user report, the ECHO-A quirk
+can match the exact interface and Feature Unit ID, with the legacy
+name match retained as a fallback. Special quirks are applied first,
+followed by the static table and then a valid user rule. User overrides
+are limited to ordinary Feature Unit volumes with standard dB reporting
+and a range available at probe; device-specific dB/TLV and minimum-mute
+quirks are left unchanged.
+
+Only the minimum user override is implemented for now. The key=value
+syntax and the static range rule fields allow extending the option to
+max and res without changing how the device and control are selected.
+
+Feedback on whether this parameter format is sufficiently generic and
+readable would be appreciated.
+
+Codex (GPT-6.2) was used to draft the implementation and documentation,
+prepare commit messages and the offline test harness, and revise the
+implementation based on Sashiko's review and maintainer feedback.
+
+[1] https://lore.kernel.org/all/20261208-sound-v1-1-07249d6ccc40@linux.dev/
+
+Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+---
+Changes in v2:
+- Hold the mixer mutex while dumping controls in procfs.
+- Use a string module parameter and parse it when creating the mixer.
+- Require four-digit VID and PID fields with optional 0x prefixes.
+- Restrict the override to Feature Unit controls explicitly.
+- Convert fixed range corrections into a static table using glob name
+  patterns, leaving the conditional quirk in volume_control_quirks().
+- Add ID-based range matching and show it with the ECHO-A quirk.
+- Apply special quirks before the static table and user rules; limit
+  user overrides to standard dB controls with ranges available at probe.
+- Describe tool usage in the cover letter instead of using Assisted-by
+  trailers.
+- Link to v1: https://patch.msgid.link/20261209-sound-rfc-v1-0-da82e842da35@linux.dev
+
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+
+---
+Cryolitia PukNgae (4):
+      ALSA: usb-audio: report mixer resolution in procfs
+      ALSA: usb-audio: move fixed mixer range quirks into a table
+      ALSA: usb-audio: allow overriding mixer volume minima
+      ALSA: docs: document the mixer_range USB audio parameter
+
+ Documentation/sound/alsa-configuration.rst |  32 ++
+ sound/usb/Kconfig                          |   1 +
+ sound/usb/mixer.c                          | 599 ++++++++++++++++++++++-------
+ sound/usb/mixer.h                          |   6 +
+ 4 files changed, 498 insertions(+), 140 deletions(-)
+---
+base-commit: e5f6eae012fbc6139c1919eaa0451c12347597ee
+change-id: 20261209-sound-rfc-5228fc03b540
+
+Best regards,
+--  
+Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+
+
