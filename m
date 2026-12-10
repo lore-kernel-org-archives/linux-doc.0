@@ -1,119 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937244;
-	b=fAupfFPX1OqPzBCbEc4/rh1wI0CJ7tlsaGsV88U6rec064/w8ObqZaiRa1khTvPfPD7i
-	 lqMw29YjAGI1AYfhBpODfva8c93Ebb8CBhrDETq+rnaLHwDcRE9f+TpY3Ssaq4vjFl+rT
-	 0cum7bf31VXBMCaPfjXBYaFDq23SaGm51bQ65rNXB4PdI6CA30hZFrh94Jjg8ldS5iIZa
-	 vGq7Va8z10jMPuZr+CDAr2Tk7+ZkhezxGaUaAVFw8hTDeR8Q2keCyJ6/TAw6Aj2h4VyW+
-	 dsUTQpXs97l7DmtzrT7O/V/fh6QciFfzhNuIDiVomDCqEPTNzVJi3/Te+OFmstfqQJA==
+	t=1796938671;
+	b=p8K/zePAwLRjSKJoiGYF6BsKOcTkryfVzjaulqx7ic5/7FI02PILBUcNnSl44k9Ie8Q7
+	 R8UOxT2Q+s9+S2rPRaed0/+kZzRc3uyNpfoPpxqT7x8fCvQUH4UyuEwbekdM/ssZp4325
+	 dLQlnSqVaL5Ib6ZF2jQTOVQazLu76jUt6LlHlkOyJzSV/ZJ3Vi1+O1bRcpg29GkiMs6ul
+	 qCzB3yIKuICfwZnzXgPhHdFYxW+nL644AT5cU0j9gXB+7nFQQV7QzwNRXNghPnceGm68i
+	 Nl5Jq7HFX4in3fQMPqB5tpQzKAe6RxlMckaZ14eWSMb2oScO8ZDwCJB7WF6/olNTeKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937244;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=WvrdbEdRJNRS2pY0kOlYbW+do9vV46lMA1sx20+bFSg=;
-	b=Uy2zrtj94Kd85q3Qlz/HZh5fg2zzRukhexAWgH6mSc41PZa4uHpWv8cHSbTac8+QGIwZ
-	 AEJmknLf2HoPJXxOF/yLDC9dErjTok94eRrIKJ0Md4f0i3GrGMJRgBsVHn4l6VojVsYC2
-	 eWYZp3+LD+u6oDj381MvysBnuU1Tr+ZHWxF0MSg1FBVAWv9fmLHsPqVXwuzrnawgiP4jX
-	 qKSuLWtC6Z/yJWkVuCziN24hr7LFGSmsfXd2ybWmBAyZ/F7GFtJgStaYc+NrXghkQfJq7
-	 U9zhfsjSA2txZbgc4ZJlnbl+ge8GcxLT9x6GUWT+Dykjb1IxvMLLIBXjO1bWS7LDxAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938671;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
+	b=5WeNj+ItzTYbt98glRwPJ0bgD2CVB33RLJqB7E1cBzBOf5iaahH0QEA/b4uheJ5d7ALz
+	 vNNK30EIcdlPOi/44pXH68dqiy/Kzh43ypzVW4Itt5mBFGWrS3i8oq8y2I9q8FC345HJA
+	 eG/Dx91EcyctR9ef9LH302EBSB1MqQJa1IZK6JvisaouIUrZD1E8YbD259/07l0Hd0EL+
+	 874GljeSSX4I+SjZ+j39jPtG2I8kGJRCv/3HZTpXV984lNlRLFvp8Kg9NbJZ/Uc/sj3xR
+	 wjN9BPGM143n+YlIfgFhZHi0vwplh9dJe+vaXVA1J0soWw+TUfngaNetQRuS507INZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="HL/Tiace";
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="eg/rykVV";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B641606A31A;
-	Thu, 10 Dec 2026 21:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B641606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C809F606A329
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 21:37:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C809F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=HL/Tiace
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
-	do9vV46lMA1sx20+bFSg=; b=ejvuoxwTgVcZfSoSPgHmiMAukxTnV7Q6IR+i4w+aDpGdMFqjRe
-	SmXgkcsDXKc2v5LdG33rX8RsRh1CAkdTr2BA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
-	do9vV46lMA1sx20+bFSg=; b=HL/TiaceFOBUXIm7aLRmnfd+j+B8eHPzyg6IoZ5xa9YkLZKnCT
-	G0aRDw0ujnSvSpLODQsxnHeO6YxCoS1dM1Z/N+6azOsVazsUJJlwCwMnyU45EWs1ZdFqFXpuVOu
-	mkfuK0aKKsE/6jq69wmFEFsqUz/TA1qFvWNbZp7iR1p/Be4fUvrbBM4bWlf3mcSYhYLR9ikp+P3
-	oIOW1AMTicqxZizycwkfhTyTltzOqcb2CUNIl1lHqC6719/UEFgHrQlNpSROuxHdSRjna/2NTij
-	Vyg5LMR5eR3RcR1K17AcqaktNt8m7lD92469zvqZT1xSzpoOJ3KiCcdogfCrUCqwZ+Q==;
-Message-Instance: m=1; h=sha256:6Wf05uiWLrLIGkzPVDJwItbshrzMhWHJVtGCnQlB
-	lt0=:CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
-DKIM2-Signature: i=1; m=1; t=1796937191; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
-	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
-	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
-	b3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PHJpY2hh
-	cmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
-	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtl
-	cm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	v2-ed25519-20261206:ed25519-sha256:INcN2Q3++LdJ3r0jbq0jpVLcAsJvyp5SmHAHWSZ5
-	nUJ4fTAST8lJlzoZCS9M66CmjTnk08wiGOa8q9RM3QXaDw==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:LGzLkPVh9mFrXAXPWP+coJQopHzWFzkDxNhhEwk3UXiu0LRv
-	viPCZvtxMh/+wxh44RNkwB6zpaJ/LyV/u+/8xE2TZMnbgCzs70Ms0oTwd3S1oD5LQ3i4/cRs
-	cGFWK9eZEwDfr/jEc2/QZRgf1onJd6FmL8zhjvVyv4xo8c2serOKecQX3+pY5cMtRJoih998
-	vVHDyep5TgJEJDz+dVhW43shmMKLYCQGzsGyqqhmQpExjGuadKSjNshAF197meCdBAoaCfc2
-	dtlzs3k5oH6yxdYxzgJPrgMe1numOX9OnciM+i8VIpebMiO7Vtnj4iVBPTq3u/C7K9yvE+0M
-	WCuihw==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:13:06 +0300
-Subject: [PATCH v3 1/3] dmaengine: bam_dma: move the control-word flag into
- a vendor range
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eg/rykVV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796938669;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ch81eroVHDv4n9hD84pZXaIYabgwtRJgg6BMn/gz+Qo=;
+	b=eg/rykVVif7RasOQ+QabNciLyGTdYvrtnT11ie4ufFe9+r0tW0nUeJRxcPvabf3XwxEjnN
+	+CxKnVqbVUHKoubkkTNnrg9aZxgUQv6+kqxMAA2oOwnjz8LQEC/rGhX5F4c14hhTMIeZCR
+	v/DzRxwsjMMx6E6XY14CfroZflXmeb8=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-571-rP-B1DXBPZWv62PtpbwPqg-1; Thu,
+ 10 Dec 2026 21:37:44 +0000
+X-MC-Unique: rP-B1DXBPZWv62PtpbwPqg-1
+X-Mimecast-MFC-AGG-ID: rP-B1DXBPZWv62PtpbwPqg_1796938661
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 86FFF180035E;
+	Thu, 10 Dec 2026 21:37:40 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5059030002D3;
+	Thu, 10 Dec 2026 21:37:39 +0000 (UTC)
+Date: Thu, 10 Dec 2026 16:37:38 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Stjepan Poljak <stjepan.poljak@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, bpf@vger.kernel.org,
+	netdev@vger.kernel.org, virtualization@lists.linux.dev,
+	kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
+ guest
+Message-ID: <20261210213738.GC401640@shajnocz.csb>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,132 +97,197 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-bam-dma-immediate-v3-1-16e37f15a672@mainlining.org>
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
-In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937189; l=4250;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
- b=sCfa70TRPWrIeKGKNmskG1lc6KJAfOdN+PINxg6T1Hej59KvEKJRohMpf9LwK/X5FKKLqTlg8
- WOJpNmMdXwaBJjJQFpPfLQMe2l4xpXlGZyULLKahUlhekrdWVJ98GU7
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-The bam_dma driver takes preparation flags telling it that the buffers
-passed to the DMA engine API carry control words - BAM command elements
-used for register reads and writes - instead of data to move.  This is
-currently signalled with the generic DMA_PREP_CMD flag, which has a
-single user in the tree (the qpic NAND driver), forcing the whole
-dmaengine API to be aware of a Qualcomm-specific concept.
+On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
+> This series lets a VMM trace a guest kernel with BPF from the host. The
+> host sends bpf() commands over vsock, a loader built into the guest
+> kernel runs them, and the host reads the programs' ring buffers
+> straight from guest memory. Nothing runs in guest userspace, and events
+> cost the guest no exits and no copies.
+> 
+> At boot, after the late initcalls, and if the command line has
+> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+> 191 and answers requests in turn: run a bpf() command through
+> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+> or close an fd a command returned. The protocol is in
+> include/uapi/linux/vsock_bpf.h.
+> 
+> For example, to load an empty fentry program, Hearth sends a le32
+> length of 164, then this request:
+> 
+>    off  field                     value
+>      0  op                        1    VSOCK_BPF_OP_BPF
+>      4  arg                       5    BPF_PROG_LOAD
+>      8  attr_size                 112
+>     12  nr_bufs                   2
+>     16  bufs[0].attr_off, .len    8, 16    insns
+>     24  bufs[1].attr_off, .len    16, 4    license
+>     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+>           insn_cnt                2
+>           insns, license          0    filled in by the guest
+>           expected_attach_type    24   BPF_TRACE_FENTRY
+>           attach_btf_id           the BTF ID of the traced function
+>    144  buffer 0                  r0 = 0; exit
+>    160  buffer 1                  "GPL"
+> 
+> The loader copies the attr into a zeroed union bpf_attr, points insns
+> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+> reads as zeroes, and a longer one is taken if its tail is zero, as with
+> bpf().
+> 
+> A whole session, for one tp_btf program that writes each exec's comm
+> to a ring buffer:
+> 
+>   host (VMM)                              guest
+>                                           kthread: connect(2, 191)
+>             <---- vsock REQUEST ---------
+>             ----- vsock RESPONSE ------->
+>   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+>             <---- map_fd ----------------
+>   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+>                                            keeps a map reference
+>             <---- 18 page addresses -----
+>   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+>             <---- prog_fd ---------------
+>   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+>             <---- link_fd ---------------
+> 
+>                     events: no messages, no exits
+>                                           exec -> program runs,
+>                                           record in the ring buffer
+>   reads the producer position,
+>   the record, and writes the
+>   consumer position, all in
+>   guest memory
+> 
+>   OP_CLOSE link_fd  -------------------->  close_fd(): detached
+>             <---- 0 ---------------------
+>   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+>             <---- 0 ---------------------
+> 
+> Each request and reply is a le32 length and the struct, one at a time.
+> The ring buffer's pages stay allocated, for later programs too, until
+> the host closes map_fd.
+> 
+> Patch 1 adds map_get_pages, a map operation that gives the struct pages
+> mmap() would map, in the same order; ring buffers implement it. Patch 2
+> is the loader.
+> 
+> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+> vsock device is the host end:
+> 
+>  - tp_btf, fentry and fexit programs, several at once, sharing a ring
+>    buffer;
+>  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+>  - loading, attaching, detaching and unloading programs while the
+>    guest runs, from Hearth's QMP monitor; a reload is the new programs
+>    loaded and attached, then the old ones unloaded, and a load the
+>    verifier rejects leaves the running ones as they were;
+>  - cost per event in the guest, against a 671 ns getppid(): an empty
+>    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+> 
+> Prior work: Leonardi et al. [3] inject BPF programs from the host
+> through a guest agent on virtio-serial, which forwards their events;
+> virtio-trace [4] spliced ftrace pages to the host through a guest
+> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+> the guest for paravirtualised scheduling [5]. I found no loader in the
+> guest kernel.
+> 
+> Why not an agent, then? It needs no kernel change, but needs a working
+> guest userspace, starts only after init, can be killed, and copies
+> every event out. Nor is the guest's userspace always the host's to
+> change, as Joel Fernandes noted for Android guests [6]. Here the guest
+> kernel cooperates once, by building the loader in.
 
-Add DMA_PREP_VENDOR to enum dma_ctrl_flags to mark the start of the bit
-range reserved for vendor-specific preparation flags, and define the bam
-flag there as BAM_DMA_PREP_CMD in the driver-private header
-include/linux/dma/qcom_bam_dma.h, following the approach used by mxs-dma
-(see include/linux/dma/mxs-dma.h): private control flags are passed
-through dmaengine_prep_slave_sg(), which forwards them unchanged, and
-are interpreted by the controller driver only.
+Someone who can use this feature has a great deal of knowledge and
+control over the guest. I think this should be done in guest userspace.
+Production kernels probably won't build in this feature for security
+reasons either way.
 
-Accept both DMA_PREP_CMD and BAM_DMA_PREP_CMD for now: the qpic NAND
-driver is switched to the new flag next, and the generic flag is dropped
-after that.
+> Questions:
+> 
+>  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+>     works the same, but needs a device ID and VMMs that implement it.
 
-No functional change.
+A protocol that runs over vsock makes sense to me since it is much
+simpler than adding a new virtio device type and there is no need to
+interface with a kernel driver subsystem here (e.g. net, audio, block,
+etc).
 
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
- drivers/dma/qcom/bam_dma.c       |  3 ++-
- include/linux/dma/qcom_bam_dma.h | 13 +++++++++++++
- include/linux/dmaengine.h        |  7 +++++++
- 3 files changed, 22 insertions(+), 1 deletion(-)
+>  2. The guest runs what whoever listens on the host's port 191 sends.
+>     The loader is built in but off unless the command line enables it,
+>     and its port, settable with bpf_loader.port, stays in the reserved
+>     range, which with vhost-vsock only a privileged host process can
+>     bind. Is that enough or should it refuse to run in confidential
+>     guests (TDX, SEV-SNP)? I haven't explored this topic deeper.
 
-diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index e62e411dc8f8..470a6c1e555f 100644
---- a/drivers/dma/qcom/bam_dma.c
-+++ b/drivers/dma/qcom/bam_dma.c
-@@ -28,6 +28,7 @@
- #include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/dma-mapping.h>
-+#include <linux/dma/qcom_bam_dma.h>
- #include <linux/dmaengine.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
-@@ -712,7 +713,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
- 		unsigned int curr_offset = 0;
- 
- 		do {
--			if (flags & DMA_PREP_CMD)
-+			if (flags & (DMA_PREP_CMD | BAM_DMA_PREP_CMD))
- 				desc->flags |= cpu_to_le16(DESC_FLAG_CMD);
- 
- 			desc->addr = cpu_to_le32(sg_dma_address(sg) +
-diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
-index d9d07a9ab313..97e136a8d59a 100644
---- a/include/linux/dma/qcom_bam_dma.h
-+++ b/include/linux/dma/qcom_bam_dma.h
-@@ -7,6 +7,8 @@
- #define _QCOM_BAM_DMA_H
- 
- #include <asm/byteorder.h>
-+#include <linux/bits.h>
-+#include <linux/dmaengine.h>
- 
- /*
-  * This data type corresponds to the native Command Element
-@@ -79,4 +81,15 @@ bam_prep_ce(struct bam_cmd_element *bam_ce, u32 addr,
- {
- 	bam_prep_ce_le32(bam_ce, addr, cmd, cpu_to_le32(data));
- }
-+
-+/*
-+ * The BAM DMA engine, like the mxs DMA engine (see include/linux/dma/
-+ * mxs-dma.h), can pass control words to a peripheral instead of moving
-+ * data.  These control-word preparation flags are private to the bam_dma
-+ * driver: clients pass them to dmaengine_prep_slave_sg(), which forwards
-+ * them unchanged, and only the bam_dma driver interprets them.  They are
-+ * defined starting from DMA_PREP_VENDOR, the bit at which the generic API
-+ * reserves space for controller-specific preparation flags.
-+ */
-+#define BAM_DMA_PREP_CMD	DMA_PREP_VENDOR
- #endif
-diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
-index 805668fbe437..74166a8bb289 100644
---- a/include/linux/dmaengine.h
-+++ b/include/linux/dmaengine.h
-@@ -200,6 +200,11 @@ struct dma_vec {
-  *  transaction is marked with DMA_PREP_REPEAT will cause the new transaction
-  *  to never be processed and stay in the issued queue forever. The flag is
-  *  ignored if the previous transaction is not a repeated transaction.
-+ * @DMA_PREP_VENDOR: marks the start of the bit range reserved for
-+ *  vendor-specific preparation flags.  A controller driver that needs
-+ *  flags interpreted only by itself should define them in its own header,
-+ *  starting from this bit; they are passed through
-+ *  dmaengine_prep_slave_sg() and friends like the generic flags.
-  */
- enum dma_ctrl_flags {
- 	DMA_PREP_INTERRUPT = (1 << 0),
-@@ -212,6 +217,8 @@ enum dma_ctrl_flags {
- 	DMA_PREP_CMD = (1 << 7),
- 	DMA_PREP_REPEAT = (1 << 8),
- 	DMA_PREP_LOAD_EOT = (1 << 9),
-+
-+	DMA_PREP_VENDOR = (1 << 24),
- };
- 
- /**
+Confidential guest memory is mostly encrypted, so the host won't be able
+to communicate via memory unless additional steps are taken to make the
+shared pages accessible to the host.
 
--- 
-2.56.1
+It wouldn't hurt to refuse to start the vsock listener in certain
+situations (e.g. confidential guests, kernel lockdown?) just as an
+additional layer of defense in case someone accidentially enables it
+(this applies also if this feature is implemented as a guest userspace
+process).
+
+>  3. Is map_get_pages the right interface? I have gone through several
+>     iterations here and I may be a bit out of my depth with all the
+>     solutions, so I kept this one as a fair compromise. A scatterlist
+>     sounds natural here, but would suit a dedicated virtio device
+>     (question 1) better than vsock.
+> 
+> Limitations: built in only, as kern_sys_bpf() is in the BPF_INTERNAL
+> namespace; fds inside a bpf() attr are not checked against those the
+> loader created; one connection, with no reconnect, so programs do not
+> survive live migration; the verifier log is not returned, as it is
+> written with copy_to_user().
+> 
+> The code and changelogs were written with an AI coding assistant
+> (Claude Opus 5.5, in Claude Code), from my design and directions; I
+> have reviewed the code line-by-line and made several improvements from
+> the original. I know vsock and virtio well, but had not worked with
+> BPF's kernel internals before, so there I relied on the assistant more
+> than I would like: map_get_pages, the use of kern_sys_bpf(), and the
+> handling of the attr and the fds deserve a closer look from BPF
+> reviewers. The idea for this came over a weekend when I was thinking
+> of a solution to more easily trace Hearth guests (something I do often
+> for my technical writing).
+> 
+> Above all, I would like to know whether there is interest in having
+> something like this upstream, before I invest more time in it.
+> 
+> [1] https://github.com/StjepanPoljak/Hearth/tree/vsock-bpf
+> [2] https://github.com/StjepanPoljak/linux-virtio-bpf/compare/v7.4-rc1...virtio-bpf-fentry
+> [3] https://doi.org/10.3390/fi18100555
+> [4] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+> [5] https://lore.kernel.org/all/CAEXW_YR5weKdRD3DfJCUPr4eyXtj=HgTqw0=oV_0Kh2VDVhDdg@mail.gmail.com/
+> [6] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
+> 
+> Stjepan Poljak (2):
+>   bpf: Add a map_get_pages map operation
+>   vsock: Add an experimental BPF loader for the host
+> 
+>  .../admin-guide/kernel-parameters.txt         |  16 +
+>  include/linux/bpf.h                           |  10 +
+>  include/uapi/linux/vsock_bpf.h                |  78 +++++
+>  kernel/bpf/ringbuf.c                          |  16 +
+>  kernel/bpf/syscall.c                          |  12 +
+>  net/vmw_vsock/Kconfig                         |  11 +
+>  net/vmw_vsock/Makefile                        |   1 +
+>  net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
+>  8 files changed, 452 insertions(+)
+>  create mode 100644 include/uapi/linux/vsock_bpf.h
+>  create mode 100644 net/vmw_vsock/bpf_loader.c
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.53.0
+> 
+> 
 
