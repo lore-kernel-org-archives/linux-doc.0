@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874457;
-	b=qL1hxp+OaIpN+lsPPkUFqy2j+T9to0m6CuQMxQBBlKwH9FR7CCC1PWqGh6IPnXRASXPy
-	 M1Vmb0b9I2XhUQHkadcJc6JVsWZqtZ0Lnu8zcZn5dL2fV5c9cxeEDqOJXI6/z+C/GxmFW
-	 1gCl4L7KFMRRVPZGCDkgs+gicGRLwkJO92lZL/WpHkc0Cp1onVSWzQZYqThIyrc+hxD82
-	 XVUsI5zGCjFwDwULYLEeMRmnqiAPdBNQB7XdGfTqM1YgitkhWu22XM+CWuceH+NMizt44
-	 lK7j1MxCc+Gm+Bn0+oD+SXsWzI7aVut6GvYpUw5eFiF6x6hW/0pVMffsST3KzXkg9Ig==
+	t=1796874459;
+	b=AcGeiDw8BzzzRnqBAWe9oD8GSObzXrVEBSGN6EbIuibq6D2+FlO8EfJRfmEAeYpoBMOw
+	 STeoJ/DxEFWJ6Yz5PGoQ3Vgj6Yh7mBzi/RA8xiQCgLKHhKcbTr6sxdGpHtH6X8iWogPs7
+	 bxoyYnKVAfVNb6JaY3v6PDY89Kfjo11bUWHC/dHxpjueEut5UwmtCJhtsrwQ2oZ0vJ+Dh
+	 1zq+omFt9dv9lW74lTHLBlTT+6qPTUlqHs0XeTSuTfqtZzdSfvaOrvOe33SwXEj2adDsY
+	 K6X8GpylMbwBlpg3DN1Dv5wt9bCx5nsms5PA6SS5swJo5WJBD5KHxWhbysgnHOmnLaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874459;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
-	b=t+X9FvpVStRbyiWDH3GFtpn4GU3TDC/2k55k3GCWTyTg7nhTD6Ac7WqgBJ6W2kPCpdkr
-	 b2y2QhCslWruid8MO/f1NfQyki1zFFElzN42n+KbNEkSZIefBewG6N1cW7eIa9qmZyM1B
-	 /l5La2VUM+XsuGD5SWTNPolekPS2T3gc24HcPSGvgel2EvCtclpWa6A72VQagvUok6KVP
-	 9/NCdFxWMCKqxSRkn7G+S1c5arwWSA1Am7Y1Z0XO2FtsCP8gOwv7fHiaU7sAhpfFOFHRL
-	 V3Y3qsgL7aWQjpbH7RAdxjZZYFZQ/gqgNGOMd9faxX7yJ6rR2JHkcHiOzeQQ6SwLGeQ==
+	bh=6/rnzJH5AEGdjn6rvp7bIKy0+h7NW6C0XhlRTm2dRhg=;
+	b=rjkoGZsQYv4zCOMRJuEfLytuy5EH61vwa2kX+gGDur1oLXeQlxwEITTc+/Lx62Wixeob
+	 3D6A6FL69KclsgTYQ2ebJ9u7KyjUZb1XAZzAu5QjXMprNtVEVwsdSYESi5kuoJueLD+Dx
+	 TJblgLsnFssHoe3DUztDyGwhQ7P26/X7h57RwewSYRtGoWNtfee1Sz1YHqR3xW4sbd0Cu
+	 B7GdIadN6sIqISvVPuawwzuhv8OS5aaifNx2xewMLFxyHqo5mJ2DTqb5oj67wx/kLgByd
+	 T5PUuLrmnNdJfh5MaD8hAl0DpXnl1wsdDK9/cmifDEjp8HzQvob4fXURVpM7K4WRoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="4z/8SY9j";
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F9E606A32F;
-	Thu, 10 Dec 2026 03:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F9E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26281606A335;
+	Thu, 10 Dec 2026 03:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26281606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PT+3tlvl
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4z/8SY9j
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=fpgOPM1QxntGhH/DB8QPnXJy7etCIK6vRVeny1RVaIg=;
-	b=PT+3tlvl+D2OFGA4Wk2lXNoQlzivvuhwHXbOoE4xB0P+8mNEOIztqetBYbf2eJS3FOz0cn2HB
-	0TOGf8GYV7NQjosL7iSMp+CYktfau3LkZFpjGHVwWmtLylidHKjk1GWJPTkZJ6jdoAvVUIzI9qD
-	MUYtRZr85LB/4cDc/LKcuH4=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlJXC5G4FzKm6m;
-	Thu, 10 Dec 2026 11:46:03 +0800 (CST)
+	bh=6/rnzJH5AEGdjn6rvp7bIKy0+h7NW6C0XhlRTm2dRhg=;
+	b=4z/8SY9jQ4nRIRGAQ0AqV5qEkRqURGm7Dz4AKPy/ylfv4ZXyX/9oeUJWcLX7sT9DwHFmX87iw
+	GDocGre+KCv1Jcmgpoyc3U3PmBs0itcwwDaCdPGx9snxZkFItVT3RK0IUjLtp5XYmBHYqdjkVPJ
+	AOgkkLZEBjKmBY4JGqu8GGk=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jlJX82GsYzmVCs;
+	Thu, 10 Dec 2026 11:46:00 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 97B0F40561;
-	Thu, 10 Dec 2026 11:47:33 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B2D7D4055B;
+	Thu, 10 Dec 2026 11:47:35 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 10 Dec
- 2026 11:47:32 +0800
+ 2026 11:47:34 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -60,9 +60,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<fenghuay@nvidia.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v9 3/8] fs/resctrl: Do not allocate a monitor context when releasing limbo RMIDs
-Date: Thu, 10 Dec 2026 11:47:33 +0800
-Message-ID: <20261210034738.4151622-4-ruanjinjie@huawei.com>
+Subject: [PATCH v9 7/8] fs/resctrl: Separate marking an RMID busy from arming the limbo handler
+Date: Thu, 10 Dec 2026 11:47:37 +0800
+Message-ID: <20261210034738.4151622-8-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210034738.4151622-1-ruanjinjie@huawei.com>
 References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
@@ -80,180 +80,90 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-Busy RMIDs of a monitor domain are normally released by the limbo
-handler once their cache occupancy drops below the threshold. When a
-domain goes offline, its busy RMIDs are released without checking
-occupancy, since the domain is going away and the RMIDs would otherwise
-never return to the free list.
+add_rmid_to_limbo() puts a freed RMID in limbo by marking it busy in
+every monitor domain. It also starts the limbo handler a second later
+on each domain that had no RMID in limbo yet to give the occupancy of
+a freshly freed RMID time to drop.
 
-On the monitor domain offline path, __check_limbo() allocates the
-monitor context that an occupancy check needs before it scans the busy
-RMIDs, but without using it, and returns early when that allocation
-fails. Then the caller destroys the domain's monitoring state, including
-the bitmap that records which RMIDs are busy, so nothing can clear those
-bits afterwards and the busy counts never reach zero. Those RMIDs never
-return to the free list and, where the RMID depends on the CLOSID, the
-dirty count of their CLOSID never decreases. The allocation can also
-wait for a monitor to become free, which stalls the CPU offline path on
-a context that is not going to be used.
+Putting many RMIDs in limbo at once, such as every RMID when a mount
+changes the CDP state, needs them marked busy without starting the
+limbo handler for each one. When they are all in place the handler can
+be started once, without that delay. add_rmid_to_limbo() always does
+both.
 
-Only MPAM systems are affected. An architecture that can always read an
-RMID allocates nothing for the monitor context, so the allocation can
-neither fail nor wait there.
+Split marking an RMID busy out of add_rmid_to_limbo() into
+limbo_add_entry(), in preparation for that. Leave starting the handler
+in add_rmid_to_limbo() so that freeing an RMID behaves as before.
 
-Move the release of busy RMIDs into a separate function that does not
-take a monitor context and leave the occupancy check to __check_limbo().
-
-Fixes: e557999f80a5 ("x86/resctrl: Allow arch to allocate memory needed in resctrl_arch_rmid_read()")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
-Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-Cc: James Morse <james.morse@arm.com>
-Cc: Reinette Chatre <reinette.chatre@intel.com>
 ---
- fs/resctrl/internal.h |  2 +-
- fs/resctrl/monitor.c  | 72 ++++++++++++++++++++++++++++---------------
- fs/resctrl/rdtgroup.c |  2 +-
- 3 files changed, 49 insertions(+), 27 deletions(-)
+v9:
+- Reword the subject and the changelog: the helper marks an RMID busy
+  but is not symmetric with limbo_release_entry(), and the change is
+  preparation for batching rather than something "a later change"
+  needs (Reinette).
+---
+ fs/resctrl/monitor.c | 33 +++++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index e62a277dee85..1c85e06f09bf 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -405,7 +405,7 @@ void cqm_handle_limbo(struct work_struct *work);
- 
- bool has_busy_rmid(struct rdt_l3_mon_domain *d);
- 
--void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free);
-+void release_limbo_rmids(struct rdt_l3_mon_domain *d);
- 
- void resctrl_file_fflags_init(const char *config, unsigned long fflags);
- 
 diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 7fe0e32a916f..0aac9bf3647c 100644
+index 23621a7a01e6..dcc6e8db4e85 100644
 --- a/fs/resctrl/monitor.c
 +++ b/fs/resctrl/monitor.c
-@@ -124,21 +124,45 @@ static void limbo_release_entry(struct rmid_entry *entry)
- 		closid_num_dirty_rmid[entry->closid]--;
+@@ -324,7 +324,8 @@ int alloc_rmid(u32 closid)
+ 	return entry->rmid;
  }
  
-+/*
-+ * Release the RMIDs that are marked as busy for this domain without
-+ * checking their LLC occupancy. Cache lines may still be tagged with
-+ * these RMIDs and will be accounted to the next user of each RMID.
-+ */
-+void release_limbo_rmids(struct rdt_l3_mon_domain *d)
-+{
-+	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
-+	struct rmid_entry *entry;
-+	u32 idx, cur_idx = 1;
-+
-+	for (;;) {
-+		idx = find_next_bit(d->rmid_busy_llc, idx_limit, cur_idx);
-+		if (idx >= idx_limit)
-+			break;
-+
-+		entry = __rmid_entry(idx);
-+		clear_bit(idx, d->rmid_busy_llc);
-+		if (!--entry->busy)
-+			limbo_release_entry(entry);
-+		cur_idx = idx + 1;
-+	}
-+}
-+
- /*
-  * Check the RMIDs that are marked as busy for this domain. If the
-  * reported LLC occupancy is below the threshold clear the busy bit and
-  * decrement the count. If the busy count gets to zero on an RMID, we
-  * free the RMID
-  */
--void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
-+static void __check_limbo(struct rdt_l3_mon_domain *d)
+-static void add_rmid_to_limbo(struct rmid_entry *entry)
++/* Mark an RMID dirty in every domain, without arming the limbo handler. */
++static void limbo_add_entry(struct rmid_entry *entry)
  {
  	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
- 	u32 idx_limit = resctrl_arch_system_num_rmid_idx();
- 	struct rmid_entry *entry;
--	bool rmid_dirty = true;
- 	u32 idx, cur_idx = 1;
- 	void *arch_mon_ctx;
- 	void *arch_priv;
-+	bool rmid_dirty;
- 	u64 val = 0;
+ 	struct rdt_l3_mon_domain *d;
+@@ -339,13 +340,6 @@ static void add_rmid_to_limbo(struct rmid_entry *entry)
  
- 	arch_priv = mon_event_all[QOS_L3_OCCUP_EVENT_ID].arch_priv;
-@@ -161,30 +185,28 @@ void __check_limbo(struct rdt_l3_mon_domain *d, bool force_free)
- 			break;
- 
- 		entry = __rmid_entry(idx);
--		if (!force_free) {
--			if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
--						   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
--						   arch_priv, &val, arch_mon_ctx)) {
--				rmid_dirty = true;
--			} else {
--				rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
--
--				/*
--				 * x86's CLOSID and RMID are independent numbers,
--				 * so the entry's CLOSID is an empty CLOSID
--				 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
--				 * (PMG) extends the CLOSID (PARTID) space with
--				 * bits that aren't used to select the configuration.
--				 * It is thus necessary to track both CLOSID and
--				 * RMID because there may be dependencies between
--				 * them on some architectures.
--				 */
--				trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
--							      d->hdr.id, val);
--			}
-+		if (resctrl_arch_rmid_read(r, &d->hdr, entry->closid,
-+					   entry->rmid, QOS_L3_OCCUP_EVENT_ID,
-+					   arch_priv, &val, arch_mon_ctx)) {
-+			rmid_dirty = true;
-+		} else {
-+			rmid_dirty = (val >= resctrl_rmid_realloc_threshold);
-+
-+			/*
-+			 * x86's CLOSID and RMID are independent numbers,
-+			 * so the entry's CLOSID is an empty CLOSID
-+			 * (X86_RESCTRL_EMPTY_CLOSID). On Arm the RMID
-+			 * (PMG) extends the CLOSID (PARTID) space with
-+			 * bits that aren't used to select the configuration.
-+			 * It is thus necessary to track both CLOSID and
-+			 * RMID because there may be dependencies between
-+			 * them on some architectures.
-+			 */
-+			trace_mon_llc_occupancy_limbo(entry->closid, entry->rmid,
-+						      d->hdr.id, val);
- 		}
- 
--		if (force_free || !rmid_dirty) {
-+		if (!rmid_dirty) {
- 			clear_bit(idx, d->rmid_busy_llc);
- 			if (!--entry->busy)
- 				limbo_release_entry(entry);
-@@ -843,7 +865,7 @@ void cqm_handle_limbo(struct work_struct *work)
- 	if (cpumask_empty(&d->hdr.cpu_mask))
- 		goto out_unlock;
- 
--	__check_limbo(d, false);
-+	__check_limbo(d);
- 
- 	if (has_busy_rmid(d)) {
- 		d->cqm_work_cpu = cpumask_any_housekeeping(&d->hdr.cpu_mask,
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 208382306bc6..0d80f9d97d96 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -4603,7 +4603,7 @@ void resctrl_offline_mon_domain(struct rdt_resource *r, struct rdt_domain_hdr *h
- 		 * the RMID as busy creates RMID leaks if the
- 		 * package never comes back.
- 		 */
--		__check_limbo(d, true);
-+		release_limbo_rmids(d);
+ 	entry->busy = 0;
+ 	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
+-		/*
+-		 * For the first limbo RMID in the domain,
+-		 * setup up the limbo worker.
+-		 */
+-		if (!has_busy_rmid(d))
+-			cqm_setup_limbo_handler(d, CQM_LIMBOCHECK_INTERVAL,
+-						RESCTRL_PICK_ANY_CPU);
+ 		set_bit(idx, d->rmid_busy_llc);
+ 		entry->busy++;
  	}
+@@ -355,6 +349,29 @@ static void add_rmid_to_limbo(struct rmid_entry *entry)
+ 		closid_num_dirty_rmid[entry->closid]++;
+ }
  
- 	domain_destroy_l3_mon_state(d);
++static void add_rmid_to_limbo(struct rmid_entry *entry)
++{
++	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
++	struct rdt_l3_mon_domain *d;
++
++	lockdep_assert_held(&rdtgroup_mutex);
++
++	/* Walking r->domains, ensure it can't race with cpuhp */
++	lockdep_assert_cpus_held();
++
++	/*
++	 * For the first limbo RMID in the domain, set up the limbo worker.
++	 * This has to happen before limbo_add_entry() sets the busy bits.
++	 */
++	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
++		if (!has_busy_rmid(d))
++			cqm_setup_limbo_handler(d, CQM_LIMBOCHECK_INTERVAL,
++						RESCTRL_PICK_ANY_CPU);
++	}
++
++	limbo_add_entry(entry);
++}
++
+ void free_rmid(u32 closid, u32 rmid)
+ {
+ 	u32 idx = resctrl_arch_rmid_idx_encode(closid, rmid);
 -- 
 2.34.1
 
