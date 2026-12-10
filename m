@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891859;
-	b=CVcMt+tk9J/Ew9iActrnbLUpTzjOif3/dMW0dPqEkZu9MC3d9aUFGgvck6U0QVLl5Rq6
-	 BtQ6LXqKHzQT2Kq8BsInN8iND/u53M282NMNumXyNRoauH7ceXot0xdckzfLi+TYBBLMX
-	 m16kuwtC440jluqkXkmE/wUgJm5kDXIoGLFR23VMsHug30BpaSTWu0WigX93De74vBnzH
-	 FC8KUn8aexb919W+9iZzRxtfDuFaU7xfpAPSC3s0oLvYUfsgHnh7IS4IJlDt7UiG2UpiP
-	 UlY4o97XmxcJ/B+f1d6XV79P8JCiOVZL+BGPfmQYCuKh77Grv53KZYCxEXDvWROV4xw==
+	t=1796891873;
+	b=bNz8jOuwlc+puLcGDux2DAuB2u6qILwoVUp3mo2Nv3juKU/AB0QGCk3eREYamvEw3bBc
+	 8zSQzusj+MtT8Uz4PV3DHk4s5D0IWKqintK2TswjYsdnQIPMHHl++/A+27v65x9wF1FmT
+	 0OQ9wggiJZSQ6Zpx/vDMpWwmILduR0+Db8sUl0UQlgIvy82/D7p9o2U/EFW1uqx79Kx04
+	 o8ZuzjUemXOOIWoEsmQEO0xIiw4CjC+jzbFdLfvf4IUa3zwFKVdLQuO0TyZOCnF/N+8Or
+	 F4rwymtw4lilnmJoK/DPFg+VXJBZYClNb0O1r4JmwD3X3V/bOyD2fP7FVHBT0AX/7Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
-	b=x1EkAaisz8DzNNDV61ZP5wRa+3Rm1TSqQFXvyaoY8iWdgOA15EgAJlKkrYqxCfRbPesl
-	 xV8uH7VbEJuMLtIkhkhU4rZBM+AhpU/XLQIG2ZEXq2ywRP0QSpBb1Bp60Jzz5t2NQ2JJp
-	 9/Y95sCVRR7etYsWCrIC9I4OrsdmQOIRIJEUW6EDgWkc/01EjZoCcuhSD8QG9q5Ov9K2g
-	 vk3fhmaRaVik2Lt6bz0o+WrlN2h3KTAG9l9EetwzfNTmz+1+qT9obBgUv2myoWaK+z84E
-	 BvlyzXmghm4ZyP74/zVtDT2n1n2RmRzL/lbHUf5M62xcsc1a1gfx+GsHrLL8MoietQw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HytrLDcBbdzeEbxbMbc2UcMA/0ajYeKQ5GYKVPmj/h4=;
+	b=ILRsetbDolYlhlItDEKpO8sbeBfxd/amRgrTAMVqgZ/rDWHlvXEBBintKN29WbDf+bt1
+	 wGv0ClxMprUtS32L2vFPN4hjZyu1YBj4b5VquvtcQaR079oXB3b2Ea0y2tXv3DKnfj+/l
+	 v3pi/OQyiuofC560JooVG3fwvFfvTD2MxLv1bZmcckFQIFeNV97oqkcnNQHAtgUGcwS3j
+	 Ft1lu3eX+aCD5ijSdg8zno5V5T98HyAt4ef8QVW1kFS0z12BJ2UTP5Twjuk6Dx1aRehvl
+	 XEyZgQvH+YamRKQLScuygcj/YXCp+4IShXy8wTcGauAbMNreXgdHHzXjYs85Pp2hcog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ+XEdiX;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwFd7l44;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA73606A31D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 08:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA73606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD028606A334
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 08:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD028606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ+XEdiX
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so1180848a12.1
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 00:37:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwFd7l44
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1525052a1so860967a12.2
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 00:37:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796891858; x=1797496658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
-        b=fJ+XEdiXJVjzOihtL4/Zman4R1YA8zJqy/kxpgcLSPRqRFIqmQs59PorwRXF0D8ifY
-         PWdXbXe7j/36FLV/6r1ACF++ofsXro+4w/sTotm4VUSsOUxxe7ZxlowRQ5sFSeLUA/Vg
-         jdL3DuBF3O2LHQ9gLNLfIYseT/vBi3H159YC1cCjj+CSC21WKPQVckkclbcOT7jyT0E4
-         LgOcQXMVuH1RhFRkbXGJ3HC+tX8JfDcPELT0oIgdGhebabRww2Q8nPDkRZvEmwKlhcL3
-         rebLYkhPt9RtPSyfQNGsilKs+GzDHi7aPUyj1+4nrAPqYOYoRNJoNIDTD58qF0Lt0/n2
-         Z89g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891858; x=1797496658;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796891872; x=1797496672; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
-        b=D1JHQDuva4A4wWAIq37cWhx7kgNPca9QOq56o1qvGLZhlC1ZDdPL03LGuFJ8jd9g6H
-         Ji5ArKolHTtz9U2bUlcA6KnmsbK79RaOtt1a9MsDX1dH7ZpDULKJMcuZpy+RiezkSupd
-         C5j2IApgt/vD5SqrMnHg1h1c5POaL1XhC5kGyPzDgVk7OqMshDa0zzDgmKHVC91Y+/qm
-         KL1/LqnOH8EgSUHO8sqWNHAF+YlrG1/UkNWtmW05tnt3zUxjavQlPDPuB8mrC9bwJPH+
-         /kktRlyHUlmnsVHcv52cMD39+rrav8BfKTYfh04TrnN4wO8eNxg1c4tYzYjw5mJZ1L/L
-         mkEw==
-X-Forwarded-Encrypted: i=1; AL+hErHdOa12uaqVSYHOXGjj/JFoV1Kv//ZPEPaGUpnI8s2oeWvIOtQMwGsRU2wFDuAF+uFewp4bBjckMrw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HRn/pL7k8jR6KjmXPcZngvjLVvOZXVLqL5CiV1HGzMwOC2Vz/
-	a6FRslGiWJin1z+mW89n3zGr8+GvxbnHzntIVkX+V/kXmD6YFLxHnQUC++8am1Gfmyriig==
-X-Gm-Gg: AZFdTZfKXar20nbbJRPGhxf1F/VOW5aYk97cdCk8GRPryvISUbHHmCQGgLHGJ7Oq4O6
-	jOIfGV6pN+0l5GbGy+03u7nICacbgL36o7m0bPFQhhnAcnTQ0aFPZfxPclMJa97gYts0GEEkTBG
-	7LUSEHd8Q3iqvRzw4MBfKvyKCTx+uGkU6kxb1CiLKhnmFnhFRtLXcJs6P2TcUPMFMXVLcG6A4nx
-	+cRQP5Kios9na9rH1rjrOA3xiRIyZeeeiDigQ4jtmHFW0Z8C9ErZo9nvWBpQZtrBpAus4GJBihM
-	+eAxhbIPKuxXF7JlxUmOc2L934B1z+PAHQVHmJ2YVwhyZDSWkobtFrFJGz+zu9R3iEXuBIVoIY5
-	O3O7NvVsAfu6sRHOmPDMvG6qdUtvB8pq4BY0NADW2LY26H+okhXVRYz2beDSYT/wY4XSvRSKxfq
-	GWzv8L5MuFdxFqx8e5ZxfViTmkIr+5/3WiaDmKCX1tTb97pvaZCZ+Vh1nSMZJNAzmjbxzWh+Ymc
-	gcCVT1ptSD/G9j5QA0t0LfTTlTiTFomtcZ4J5kSfpqS9B8qC9B5aioylX8eYIPWtIF3XU8A0ZtF
-	s0301BXAQtFduWV/m7TQ/sZ64Agshv2ZJg==
-X-Received: by 2002:a05:6a21:497:b0:3e1:549d:eedb with SMTP id adf61e73a8af0-41c536cd643mr5925361637.0.1796891858359;
-        Thu, 10 Dec 2026 00:37:38 -0800 (PST)
+        bh=HytrLDcBbdzeEbxbMbc2UcMA/0ajYeKQ5GYKVPmj/h4=;
+        b=IwFd7l44d7g2sBdWCnIp+GMkOqOyLK/sJRHiIr4dA5PJq0BMs39h4qhqsx63W2FY2q
+         gkZnsVlDKeYHOvfR/D+ZHqyge7ruRY2Lu47HAwseSoG0UVJ8EjNytBoBhlhxsQevTNJ5
+         xrFrRfceSxl6rdtABVFBfy3e4blxl/6YxavykTXuTdmOFSPG5MmqVg+m84Lz+e/kDhsr
+         v5LNQlMl9eogwNkQp6ZaWIi6Sg03XzyYqS3Kkd5mA/Rbi6KM588HwlnJFQEnI4QyJ1Jw
+         Wcs0Rq/KbIYc0e+c6s6fj8PSAe+eNM4rFI5b/jcseaP4NceCZYJ7LIIp5M0abEuGQsuH
+         l8uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796891872; x=1797496672;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HytrLDcBbdzeEbxbMbc2UcMA/0ajYeKQ5GYKVPmj/h4=;
+        b=QTI+ytVjS9Fn5y2NfJHvYU5lfKrNBSnB2HGd6QqCzsCBJyfCf9ZBJnFPSg1GvPBim2
+         9oOwEx7ZjuuD/h0z+22RUGC0LBeTxxKTnuAosRuKTiDTVqXGaaRVWvp/U1Q2czsRVqwP
+         PDfxnJI+YsIAmzfE3o4JGK2v198K38vj3Bv+NfaPogB0I7HipY23HT/AmCTBZWBRYOaT
+         v5xCwQ9hQoxkhqeQbC/AK97qZNXmk0Tw8e1bIw3HIKCJXXJD3lpPPSgFF7ECvh+mGHu0
+         fSKorOTnzjr0nXkPqIxaw8tM1/OWSAwC5ajVRixqprVuvHle4eA+k0meLDljKfKOC9NV
+         wodA==
+X-Forwarded-Encrypted: i=1; AL+hErFNz2ZAyxCi/nQA+sFf0zVLiKA77KyjEFTOEC0At+APHEA/GcwYbOAf3mmp9Q+AkDjkqdFbRIzOGiA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oRxIOEI99ueOzc2Fut/HuZjcaw/lHCKi72/R+0gkeQFiRPBVD
+	Y0R4ad2ILtBQ4Fz8qN0xVUko4Z2lURUYAIuPS+wbMm6NdUmisdFYJbB/
+X-Gm-Gg: AZFdTZeLdX8fVsvATL7eKJ7l3CNFc568XhGuZ2EbeloqQX13o8uVkQRuYyw4e3cK1Rh
+	Ge0vf4DJAXPjSss8NQCPmJnqJq0OvjM1SfnzoXSEnvr6YCM/7abnuLHYRkeHpcEblIkdqRBhqQO
+	rN8XZcZ/PMJY9ZdPBg9EpI1u3Sung/oqj9Sgz7GKFzP3ONtQE9h5MwHw0mlG+Ygo4DyHtzIS/nd
+	0hBtzzjx+cWPoHYc2I0dGsTBYjFTAxVofpxD+XxKJ03GWUewNflzj1FUd3wanoQR5OvyevhoBl+
+	TX/KjRkqXMEyLbQNMTGHPmPbenGm41rQjbCGfIT6pZNCK9kOc1gpODO96vCjHwJhEMdeMVvaoWO
+	0o5Pa2+F3s4yPeQRuedCo0tVDrwXKC7BtYPChYtLDLrjSUKiDB7kBXakTVwes7Rm7ZlJbnR6o6o
+	6+ixpH2AXhTHdE5001xtDbRbolZXJMOYpl/EcrVceXj0fhMPBVGNyDPwIJFmC6DvDnSZ3qDoS/5
+	qgG8pBVVGo+WTVbiaU4IPxHgUTH56v/2SRio2lVNhvkkXEhR3C8G/fG/aZJH+M61A9ZybR35izy
+	VB934Fr9a3U9TTQ4VObLL+DZcv5dd4Y5cnM=
+X-Received: by 2002:a05:6a21:e01a:b0:41c:2370:1961 with SMTP id adf61e73a8af0-41c5c0c5eb8mr4309410637.75.1796891871915;
+        Thu, 10 Dec 2026 00:37:51 -0800 (PST)
 Received: from dreamer-R7000P ([52.141.46.75])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473f884sm3034572a12.20.2026.12.10.00.37.31
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473f884sm3034572a12.20.2026.12.10.00.37.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:37:37 -0800 (PST)
+        Thu, 10 Dec 2026 00:37:51 -0800 (PST)
 From: Haowen Deng <denghaowen59@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,10 +96,12 @@ Cc: ast@kernel.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v3 0/2] libbpf: Fix CO-RE integer type matching
-Date: Thu, 10 Dec 2026 16:37:22 +0800
-Message-ID: <20261210083724.1489-1-denghaowen59@gmail.com>
+Subject: [PATCH bpf-next v3 1/2] libbpf: Fix integer matching in CO-RE relocations
+Date: Thu, 10 Dec 2026 16:37:23 +0800
+Message-ID: <20261210083724.1489-2-denghaowen59@gmail.com>
 X-Mailer: git-send-email 2.56.0.windows.4
+In-Reply-To: <20261210083724.1489-1-denghaowen59@gmail.com>
+References: <20261210083724.1489-1-denghaowen59@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,44 +113,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series lets CO-RE match equal-sized integer types with the same
-signedness across compiler spelling differences. For plain char, whose
-signedness can vary with compiler flags, it requires equal sizes and
-plain char on both sides.
+Clang and GCC can give the same integer type different BTF names. For
+example, an unsigned short parameter can appear as "short unsigned int"
+in GCC BTF and "unsigned short" in Clang BTF. Matching the names before
+checking the integer representation rejects these equivalent types.
 
-Changes since v2:
-- Handle integers before the general type name check, as Andrii
-  suggested.
-- Limit the signedness exception to plain char. Plain char matches
-  neither signed char nor unsigned char.
-- Extend the kernel CO-RE selftest to check both explicit char types
-  against task_struct::comm.
-- Rebase onto bpf-next.
+Match integers before the general name check. Require equal sizes, then
+compare signedness unless either type is plain char. The kernel builds
+with -funsigned-char while BPF programs can encode plain char as signed,
+so allow two plain char types to match regardless of signedness. Keep
+signed char and unsigned char distinct from plain char.
 
-Tested in an x86-64 QEMU guest with Clang/LLVM 20:
+Codex assisted with implementing the proposed matching rule and
+validating it with the CO-RE selftests.
 
-  ./test_progs -t core_reloc,core_reloc_btfgen
+Fixes: ec6209c8d42f ("bpf, libbpf: Add type match support")
+Closes: https://github.com/libbpf/libbpf/issues/995
+Closes: https://github.com/libbpf/libbpf/issues/996
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Suggested-by: Andrii Nakryiko <andrii@kernel.org>
+Signed-off-by: Haowen Deng <denghaowen59@gmail.com>
+---
+ Documentation/bpf/llvm_reloc.rst |  4 ++-
+ tools/lib/bpf/relo_core.c        | 42 ++++++++++++++++++++------------
+ 2 files changed, 29 insertions(+), 17 deletions(-)
 
-With the v2 matcher and the v3 tests, core_reloc/kernel failed because
-unsigned char matched the kernel's plain char. With the v3 matcher,
-3 tests and 158 subtests passed, 16 were skipped, and none failed.
-
-Codex assisted with implementing the proposed matching rule, extending
-the kernel selftest, and running the regression checks.
-
-v2: https://lore.kernel.org/bpf/20261204065906.1256-1-denghaowen59@gmail.com/
-v2 discussion: https://lore.kernel.org/bpf/CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP%2BQ%40mail.gmail.com/
-
-Haowen Deng (2):
-  libbpf: Fix integer matching in CO-RE relocations
-  selftests/bpf: Cover CO-RE integer type differences
-
- Documentation/bpf/llvm_reloc.rst              |  4 +-
- tools/lib/bpf/relo_core.c                     | 42 ++++++++++++-------
- .../selftests/bpf/prog_tests/core_reloc.c     |  2 +
- .../selftests/bpf/progs/core_reloc_types.h    |  4 +-
- .../bpf/progs/test_core_reloc_kernel.c        | 15 +++++++
- 5 files changed, 49 insertions(+), 18 deletions(-)
-
-
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
+diff --git a/Documentation/bpf/llvm_reloc.rst b/Documentation/bpf/llvm_reloc.rst
+index 44188e219..d83669029 100644
+--- a/Documentation/bpf/llvm_reloc.rst
++++ b/Documentation/bpf/llvm_reloc.rst
+@@ -323,7 +323,9 @@ Notes:
+ * The ``BPF_CORE_TYPE_MATCHES`` queries matching relation, defined as
+   follows:
+ 
+-  * for integers: types match if size and signedness match;
++  * for integers: sizes must match. Plain ``char`` only matches plain
++    ``char``, regardless of signedness. All other integer types match
++    if their signedness matches;
+   * for arrays & pointers: target types are recursively matched;
+   * for structs & unions:
+ 
+diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
+index b54227faf..166aaf221 100644
+--- a/tools/lib/bpf/relo_core.c
++++ b/tools/lib/bpf/relo_core.c
+@@ -1550,7 +1550,9 @@ static int bpf_core_composites_match(const struct btf *local_btf, const struct b
+  *     enum64 (see below)
+  * Then, depending on type:
+  * - integers:
+- *   - match if size and signedness match
++ *   - sizes must match
++ *   - if either type is plain char, both must be plain char
++ *   - otherwise signedness must match
+  * - arrays & pointers:
+  *   - target types are recursively matched
+  * - structs & unions:
+@@ -1585,6 +1587,29 @@ int __bpf_core_types_match(const struct btf *local_btf, __u32 local_id, const st
+ 	if (!local_t || !targ_t)
+ 		return -EINVAL;
+ 
++	local_k = btf_kind(local_t);
++	targ_k = btf_kind(targ_t);
++
++	if (local_k == BTF_KIND_INT) {
++		const char *local_name, *targ_name;
++		bool local_char, targ_char;
++
++		if (targ_k != BTF_KIND_INT || local_t->size != targ_t->size)
++			return 0;
++
++		local_name = btf__name_by_offset(local_btf, local_t->name_off);
++		targ_name = btf__name_by_offset(targ_btf, targ_t->name_off);
++		local_char = local_name && strcmp(local_name, "char") == 0;
++		targ_char = targ_name && strcmp(targ_name, "char") == 0;
++
++		/* The signedness of plain char depends on compiler flags. */
++		if (local_char || targ_char)
++			return local_char && targ_char;
++
++		return (btf_int_encoding(local_t) & BTF_INT_SIGNED) ==
++		       (btf_int_encoding(targ_t) & BTF_INT_SIGNED);
++	}
++
+ 	/* While the name check happens after typedefs are skipped, root-level
+ 	 * typedefs would still be name-matched as that's the contract with
+ 	 * callers.
+@@ -1592,9 +1617,6 @@ int __bpf_core_types_match(const struct btf *local_btf, __u32 local_id, const st
+ 	if (!bpf_core_names_match(local_btf, local_t->name_off, targ_btf, targ_t->name_off))
+ 		return 0;
+ 
+-	local_k = btf_kind(local_t);
+-	targ_k = btf_kind(targ_t);
+-
+ 	switch (local_k) {
+ 	case BTF_KIND_UNKN:
+ 		return local_k == targ_k;
+@@ -1643,18 +1665,6 @@ int __bpf_core_types_match(const struct btf *local_btf, __u32 local_id, const st
+ 			return bpf_core_composites_match(local_btf, local_t, targ_btf, targ_t,
+ 							 behind_ptr, level);
+ 		}
+-	case BTF_KIND_INT: {
+-		__u8 local_sgn;
+-		__u8 targ_sgn;
+-
+-		if (local_k != targ_k)
+-			return 0;
+-
+-		local_sgn = btf_int_encoding(local_t) & BTF_INT_SIGNED;
+-		targ_sgn = btf_int_encoding(targ_t) & BTF_INT_SIGNED;
+-
+-		return local_t->size == targ_t->size && local_sgn == targ_sgn;
+-	}
+ 	case BTF_KIND_PTR:
+ 		if (local_k != targ_k)
+ 			return 0;
