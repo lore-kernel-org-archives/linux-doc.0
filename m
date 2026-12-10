@@ -1,78 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924165;
-	b=Hwe9v3BUMPTQKv1+a8FAm7wjsb/i49zB5fh2Zp+rojbhNcerCDCF1zjrbmfGzKxCCqK1
-	 uryHk4p91nxzIR6Fp7cHmOitL7tMmAfKsQXrG1KRLSBSpjlgpdNuEKR+urlSSbANJvu1c
-	 DwZZOJvwYp9CKDN9Yoz6SowCwtKhJ8p47HSKjIVOojMTlZuOEVmRlzTGm3GIVFJs1emTQ
-	 ihp4XVpXVMFluYx/y6XOQpvUnLAKLjoIQAbiad8it+jRxX5Cgxo+6Qwbqs36lfYqQ2vz/
-	 PEet0dppxN2XpVys41fcvni4LmaIcxVoJP9UCf2X3qGyf+DySp7ZLBqGl01oRqiMymw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
-	b=m5wNNz96ev++JWp+8ClCRsMZJkmYhvSbFYGNwO+ZkMya3NRUH+Ur5lp+0qY8S/IoAc4f
-	 GrxjbkkjC7NcxkA6tV0YgSUbQyIj6TaT5gxne6JO+nHIk0N9hzbTlipp4iU95neqxAQO6
-	 4t1CzpC6O/V4r1kh8ofN44yu9A7D24WqbHg6xrStAlTDix+GpJr9/x1UERw1zy3BxYk4l
-	 ePDZOOoCg360crticqqEtaFnqDqLqVnlnwhpHzSXp4ga3RDt8J1Ez8HLkne1gQXtrA2h+
-	 1tQsxvZWU85p5R6LPb8v9BKOWWWbeDoX5KtzZHPJ1JLj2DfPfP+4FHLcQWLxcdUFKWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796924267;
+	b=S4tB3QtdBRzYGCqTzjsoyZ/SQ3aMa08sYwszG5ZIBY9ppvnZgTKJ0HVpUxB/vKyxy+xK
+	 dKCGyGEDbRCr4guYDXClDSeWP/SND+tUsfygAeuiFrueqZdgq3IrLK+FOcKbONHX3z2gj
+	 zLooWXptzt6C6yuVY4LRE0J+6zIAIhSO39vl3QC0j0IPS3n3LSLUhAv+aeUFsyQxoSk66
+	 ZwQozgHDGvGkSa2qFAfkF6RvmyROFPI4JYrdVRhiJ0TmoM21R/G/XATIDS7qNVJT9FVtM
+	 NzPCig+Eh6L0HsdQQNfSzPliWWEEXDinN3hTNydIizRYpWrQXaKhho5ALywO5LyXmAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924267;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=r2ZkkUrJPdu7FCS6brd0IIahFUXCdGbbf2Fb7SYM+V0=;
+	b=GtK4gO8Gm/0dgIXP4JwHjq4OwD0lPIBmcAgtB+ooAm+PIOA/DFvE9JuWIAPf42Qwevby
+	 shmyvDg3OW9NaI/Olp9PhmHa7iZ9c4v9sN0uXduT02yU4FUge3KUL7hBjO+3vNLpeUnFh
+	 FdSAhyn4YwDo3a8ZOFOp6fo44Ye4BDm7p7g9FYzUO+ri0Z99dviunnUVNiirMGTmRW3ii
+	 4ISj6ufbglasf2SghmhwGxDlrnr1hf5jAUR85+qi6GCuie/BgaHgUTI5oAEIyxTY2T52n
+	 bzRQ6Zdj/yCOMDJZ6kGLbWZBqN8qm/Tll3KQC4i3aUQPu0xMfrWsuSO9ajlR3FnIU1g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsYDnGhd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A73606A31A;
-	Thu, 10 Dec 2026 17:36:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B6C606A31D;
+	Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B6C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A141F0092B;
-	Thu, 10 Dec 2026 17:35:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924164;
-	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e96mk1pj4zt5W8v18nY88jX6z5N3QcMhiPf5TF/GSTZQIUudnkcsCuieyXacuEXox
-	 LeQNdZ4bExJMM8xQMv80Z6OXSUBcSzB6CML5Z/ayI+eKWBdfNEYieQN8KRt5oY2wIV
-	 xJXtRzpGVJYixZB2j4Z4J611I4FVphm3ccjkDg93pXJEIohFAAWdZ6pl/A+D/ZVfqN
-	 g9FBKXTCtFsYQvmKo0HFRneyZUaDmrDfx4yPjKNktmglG78XFuKz8cPFt1XzYlktuU
-	 kY5U4LI8+8z51M/oWSpaH31f6g+/iZuwzm3REMFmlMJNCuZRdjI5HjR/y+vJ6jyAE3
-	 vSyWAQgsS0e9g==
-Date: Thu, 10 Dec 2026 17:35:43 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
- __install_special_mapping()
-Message-ID: <axrVWOMUjMfyyoLi@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsYDnGhd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796924266; x=1828460266;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=r2ZkkUrJPdu7FCS6brd0IIahFUXCdGbbf2Fb7SYM+V0=;
+  b=bsYDnGhdJA95QQ3s9l/95c4ThOU1z9KGOEU2vPCmo7dOfY8PsmV0gyei
+   Q6rAUv7YVvOhxLClZD/xZnj4gd/9eiapVLJKCi3pFNqKYf2kszIjjKo+B
+   zkTu2xqgxJ/OBoVKIkuO7LtG6CGhTFWbp2c/GRcSFWL22K1HM826xbhQG
+   YUrzInHGkP/iURSBYmdicJ26nhyIfqc5rYbXsSUoy+5RXvtoC5rPtGuQL
+   xzQiu+GZAOI5K2psxM/TDwCaRNZuiR208eE+LFY/63VHpHV5C/rAPh/SA
+   BlL1buVOi4T7nH51/tfHDFVYlYgNZIvGu1b9x3chPQSYRkA2Qs3k75cK4
+   A==;
+X-CSE-ConnectionGUID: HLjLc+7sQt61bCjXSO1aZw==
+X-CSE-MsgGUID: Z9xW7DG9TmKs4VXeE4jcFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5937187"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5937187"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 09:37:36 -0800
+X-CSE-ConnectionGUID: mjjD3B2iSA6Xqma/i6LvwA==
+X-CSE-MsgGUID: MgIqLpqwQeqgc3UgQBiAig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="16051200"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 09:37:36 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 09:37:35 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 09:37:35 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.13) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 09:37:35 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zc41NSkaIQlEUrdSGCqGAy2XfrZQywSoGE8AeYnjQlmBexxibcV6bOWIsoC+lSI6M4oG46c8X2Adx46bnLDS12v3QxokJVRhHm8+0vrPQb6oK4HPinxmfhk2SKd4kHgDJpS1xHr2LqYnY6zB3nZ3MHTQ3wsdHAEEzRkzpeQJLj54nLtxfobwwda9oRoXfH/nglCYXpk8KBwEAS/bECkixukHugc7n3OPnE0O9egiVqad3u6Q1njYk9BXK56+QSQE/rwGkjkxKTZeCS7kiMOnlbm6S21pG9V/isn+c5yBKg6OnnPCN+wmX9mlM3BuNx/ZEKK91Uj/uM2saeCDvZh3RQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=r2ZkkUrJPdu7FCS6brd0IIahFUXCdGbbf2Fb7SYM+V0=;
+ b=D09NWgkcWxC9lX7/wLDO6I08qdVzBO/Ki7M/If5yokrx/KzuPeFMzGuqLmXExFDAHJt2mlO6BhPsb2X9sdMsqR9ltLPM+TXKsdger+CGt8xr17Ab3LhX2i7r2aGJxt32z6k3bmAWzp9Ihis7X3OJiRk4fAo3rT+yaThYIJO2+YcU687gJ+BEL43OlwM4QYp8w433Nl34PNQ/JPq1Q6+0yAGp7TR/CWhMRIg4kkTvubsO63PereGq5EKoqDwKhf3uSrCFqabYnd5wIashalwU28bOkYnJuKmHBqFYuGM95Mb7sb778iIxiFOVVzp0SexG03WxISx2KeYCxslCPdIdqw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by IA1PR11MB9494.namprd11.prod.outlook.com (2603:10b6:208:59c::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 17:37:33 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 17:37:33 +0000
+Message-ID: <6bd8fd5f-5a49-41a1-8ade-2fac5248a634@intel.com>
+Date: Thu, 10 Dec 2026 09:37:30 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 1/2] i40e: move ATR sample rate from ring to
+ PF level
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<edumazet@kernel.org>, <andrew+netdev@lunn.ch>, <willemb@google.com>,
+	<netdev@vger.kernel.org>, <mheib@redhat.com>, <przemyslaw.kitszel@intel.com>,
+	<jiri@resnulli.us>, <horms@kernel.org>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<linux-doc@vger.kernel.org>
+References: <20261204213811.3397760-2-anthony.l.nguyen@intel.com>
+ <179650974303.3148.5822901378203970251@kernel.org>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <179650974303.3148.5822901378203970251@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4PR04CA0109.namprd04.prod.outlook.com
+ (2603:10b6:303:83::24) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,192 +139,97 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
-
-On Wed, Dec 09, 2026 at 07:32:55PM -0500, Chris Down wrote:
-> VM_SEALED_SYSMAP isn't really a VMA flag, it's an alias for VM_SEALED or
-> VM_NONE depending on CONFIG_MSEAL_SYSTEM_MAPPINGS. Every caller of
-> _install_special_mapping() on an architecture which supports sealing
-> system mappings has to remember to pass it, and it keeps those callers
-> on the legacy vm_flags_t API.
-
-Well, _install_special_mapping() always passes the vm_flags_t parameter,
-until I convert that this bit continues to be so.
-
-Maybe worth saying instead that VM_SEALED_SYSMAP uses the legacy flags API
-and this patch avoid sthat?
-
->
-> Let's instead have __install_special_mapping() seal the mapping itself
-> when mseal_system_mappings() says so. The callers still pass
-> VM_SEALED_SYSMAP, which no longer changes anything, so the next patch
-> removes it.
->
-> The only special mapping on these architectures which didn't already
-> pass VM_SEALED_SYSMAP is the x86 uprobe trampoline, which is now sealed
-> as well. The previous patch makes sure that's safe.
->
-> Since this seals all special mappings, the architecture opt-in now
-> requires that none of them are moved or unmapped.
->
-> Reviewed-by: Jeff Xu <jeffxu@google.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-
-Much cleaner in general, but there are some structural problems with this, see below
-
-> ---
->  Documentation/userspace-api/mseal.rst | 3 ++-
->  init/Kconfig                          | 5 ++---
->  mm/vma.c                              | 2 ++
->  mm/vma.h                              | 5 +++++
->  security/Kconfig                      | 3 ++-
-
-As noted on the cover letter, let's please not keep this here.
-
->  5 files changed, 13 insertions(+), 5 deletions(-)
->
-> diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-> index c039d782f9f5..060c9829306b 100644
-> --- a/Documentation/userspace-api/mseal.rst
-> +++ b/Documentation/userspace-api/mseal.rst
-> @@ -133,7 +133,8 @@ Use cases
->
->  - System mappings:
->    The system mappings are created by the kernel and include vdso, vvar,
-> -  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
-> +  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
-> +  uprobe trampolines (x86).
->
->    Those system mappings are readonly only or execute only, memory sealing can
->    protect them from ever changing to writable or unmapped/remapped as different
-> diff --git a/init/Kconfig b/init/Kconfig
-> index c8a7cfa60a6e..833b7f6c44ee 100644
-> --- a/init/Kconfig
-> +++ b/init/Kconfig
-> @@ -1956,9 +1956,8 @@ config ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
->  	  A 64-bit kernel is required for the memory sealing feature.
->  	  No specific hardware features from the CPU are needed.
->
-> -	  To enable this feature, the architecture needs to update their
-> -	  special mappings calls to include the sealing flag and confirm
-> -	  that it doesn't unmap/remap system mappings during the life
-> +	  To enable this feature, the architecture needs to confirm that it
-> +	  doesn't unmap/remap any of its special mappings during the life
-
- This isn't true for x86 or s390. And already wasn't:
-
-arch/x86/entry/vdso/vma.c:
-
-static int map_vdso(const struct vdso_image *image, unsigned long addr)
-{
-	...
-	vma = vdso_install_vvar_mapping(mm, addr);
-	if (IS_ERR(vma)) {
-		ret = PTR_ERR(vma);
-		do_munmap(mm, text_start, image->size, NULL);
-		goto up_fail;
-	}
-
-	vma = _install_special_mapping(mm,
-				       VDSO_VCLOCK_PAGES_START(addr),
-				       VDSO_NR_VCLOCK_PAGES * PAGE_SIZE,
-				       VM_READ|VM_MAYREAD|VM_IO|VM_DONTDUMP|
-				       VM_PFNMAP|VM_SEALED_SYSMAP,
-				       &vvar_vclock_mapping);
-
-	if (IS_ERR(vma)) {
-		ret = PTR_ERR(vma);
-		do_munmap(mm, text_start, image->size, NULL);
-		do_munmap(mm, addr, VDSO_NR_PAGES * PAGE_SIZE, NULL);
-		goto up_fail;
-	}
-	...
-}
-
-s390:
-
-static int map_vdso(unsigned long addr, unsigned long vdso_mapping_len)
-{
-	...
-	vma = _install_special_mapping(mm, vdso_text_start, vdso_text_len,
-				       VM_READ|VM_EXEC|VM_SEALED_SYSMAP|
-				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
-				       &vdso_mapping);
-	if (IS_ERR(vma)) {
-		do_munmap(mm, vvar_start, PAGE_SIZE, NULL);
-		rc = PTR_ERR(vma);
-	} ...
-	...
-}
-
-All the unmaps silently fail.
-
-HOWEVER in practice, the load_elf_binary() -> map_vdso() code path will
-SIGSEGV the process right after doing this.
-
-For x86 though,your series changes things, it removes the
-!CONFIG_CHECKPOINT_RESTORE conditional, which then makes this reachable
-dynamically via map_vdso_once(), and then you do have a problem.
-
-So you need to figure something out for this or reinstate the
-!CHECKPOINT_RESTORE requirement.
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|IA1PR11MB9494:EE_
+X-MS-Office365-Filtering-Correlation-Id: 11626142-f64d-44db-aea5-08df56e445c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|10067099003|261009223027099003|261026140227099003|261022105027099003|261028144727099003|18002099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: H5pUaQf3Na8zwr+8Up4u9UjkRHr/T33C1plvWcEf3xrx90yvx1KqciFvlfWneLli1ggIoKsRlXi4mYIIutWklgI1dfZzO4CpJFRq5cOCMZaEYUw3UsW4Q4D/10FyP/oY52z10ZwXOwhgRAduILnZ6z6CI0kWymaQOxuD6MGAK/MhnXWSUTmULNqwMjKvrGvqmgO0+SitXZOL+cMEDg7aXTDm3ze0YBKZf/JsDDgn5bZK0Jib1IgLY7JQMRCvnuGJ862xwfGSpwqBJpPXAmD2MvsZv9AXQvZ3K4+c1xvaWO/XtQURAiC7i7nnJCUS3VPGSiQ2J4JHhFwxgbFgvT9KdrjrH61Zm0YrkC80zK/mo6c3zEYYtfmqhKosPfm7KGUWv6u60Cc6ZRHexMTY/MutGmwBluZ0va3MFtZmVL5z4JYYb5YelUOl81bS3hEczgWWJpQArrPBGKM4CrLqHonbyAdznrds1l74rGGjoTV+FK62RTuJVyh/qyx/VdlmyPKQ3Et+RtntbxSrJd0L1gzlV/k6Ybja5PfiFrhmvaOZS7OaTIKdpK555ghVdi8Wq5WAEU3l8dvZkJ72d+iOZShtVQDICJulA7GI8JK5ARx6tNTxjh7SKNse5yg4JEn/aWCIbc7TTXmDXq1iMcOxrD7R0Xfvh4yoXZC3GpZAP4WzahU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(10067099003)(261009223027099003)(261026140227099003)(261022105027099003)(261028144727099003)(18002099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dkZHYzEwWjB0dUVMSG1SbnlkQWlmVWlWZXplUkc2QXlIcHNhcHc2cGx0YnJB?=
+ =?utf-8?B?Ynl1U1VuTzNzRU93bWhLQ0JNMlhtd2dVSnNWS0hsMDlPZ0s5M1hBcGhKTnkv?=
+ =?utf-8?B?ai8va1VySkl4WExOSTZXNlgwRVV5TC8rZTloZW9hSEhzVU1hbXVNTlNycjUw?=
+ =?utf-8?B?a1cwc2hXL081SW5Qek41NkVvWW53YXNQcnQxb01PUWdjbkcvZjRhWmo0K3Rl?=
+ =?utf-8?B?WEtiUVFxbjUzeGZOaHMvOE9kc1cxRTdsTDYvbkRBSXE3bkNiOXZUSWZka1hX?=
+ =?utf-8?B?ZVMvMHNROXlLdjRxL0syYUM1UW1IRjhIdlpDamI3STM1cCt2TitNRDdpVmFS?=
+ =?utf-8?B?L3pzMVFDZGoyQXl2Wi9TU1JJd05veHRvMy94dzhsZDB3R1hlQnNKYkRPYm9E?=
+ =?utf-8?B?M2dhL2hXUTc1MHFmZU1JT3BSQ1VCd21FZitRU04vaFAzUFRmUlFVK3A4VXNO?=
+ =?utf-8?B?SGJob0l6K3ZRYzBOdytvdXJwVjZQYlU2bGFFZjFjZzgwblo5dGt2anVIV0No?=
+ =?utf-8?B?c0l5UWxjQnd5R25EbXJqT0VqdFozbW9kVEZrWU1YT3ZMU01rL2hMaXVrbGJB?=
+ =?utf-8?B?b2lMS2pTbENGTWNQZXBFNzJGc0xQNUdsYjAwTUo5NUxZdFRkREpjVWU5SnlP?=
+ =?utf-8?B?YXNYQlJ5a1FmZWsxeVRySFVZQkNwSklwc1dKWDB2cGllMldLT0dDQ3hhVlFM?=
+ =?utf-8?B?U05CbWsvaE5xSkwzMk9mOFpBMXYzNmRJZ0YrL2FTN3RDcm1KOWlsOUMydVA3?=
+ =?utf-8?B?c0c1M3ErZnR5cEZrVFMxRU0zZnd1V1A0S3A3MHdCMkQvYjM2ejlmSTFNWjJj?=
+ =?utf-8?B?UVYrSVo5WmptcThFLzNTdkw1TVpQNmU1YzZWQkUrSDNEWS9remFIb05VckUr?=
+ =?utf-8?B?dWFaNGwvTU44bFN0VDNpc0w1OFJTcFpNaWlRZ2RiRFBiRGh4ZHdjbWpVMHdn?=
+ =?utf-8?B?NC9ZSU4xUkZGQXVxL2ZpMUNqekxxQUFMdU9lMzV4bnlycFBuK0lWczBOZUpW?=
+ =?utf-8?B?L3JNbU03bDdCSFRMaG5iRjJrd3NCc3dWd2cxOW5iRk9vejVVR2VLT2Y2RHMv?=
+ =?utf-8?B?dmdjaVJUUFo3cTJ2QlVYY0dLQnVvL1Izbml4L252WTAwd1lPampDZ1NSem4v?=
+ =?utf-8?B?QmswMW1ZTUhFV2NMYW5HNGllUHozZ1dQMW9NWHVKYUlkQ1dJQVJrYU1OaEIx?=
+ =?utf-8?B?YnVTZEFWclpXdU94eFFyWjdNRlF3VG0rRnlPbzdWSllydEFWSHhmZWpmekNF?=
+ =?utf-8?B?THNTdC9aY3A3TmdOWkt2M3E5R2NkeG9pWmtzc0NxaUFCeWk5RXk1V0t0aDEv?=
+ =?utf-8?B?SHdxclpKaEdtUGhMNm9uaU93VmwwMDVkUXRBKzh4cWg5QVY4dnhWZk8vQXk0?=
+ =?utf-8?B?bVdyc1lQcS9uOHoxbzlLbUNIWWpyVVNyNXkrSWNmcmpWYUJ0dGNxcXZNNXRX?=
+ =?utf-8?B?c24weFIxL2lFRCszaVJINnZBcmF5b3ptVzVVTlNaMGFBcGhjdTdJUFZhaGxi?=
+ =?utf-8?B?bFdNSUZQcVZpMlZ5UUl5ZHl1ZmV2RWRLN0dad3c5UU15YktUcnlaQ2l1VTRZ?=
+ =?utf-8?B?U0N6RVJCN3Q1Q2tHem5nQURoU29PM0hQMUZocEN6bTBlVzBUOVBPR1FxWEJO?=
+ =?utf-8?B?eTQ1OHhyM1ZNeCs0VEh5c0hUZnVyald0V0d1Vm1IdFdTQ3FuK1VLYk8rQXl3?=
+ =?utf-8?B?aGw2MEcrUG5jTUNqUFY5TzlJZDZKQ2JCb0ljNGtaZCtwaGE1c0Y4NlBzSThP?=
+ =?utf-8?B?aTd6YXU1K2RPc2dROHFPdHU3VGkwTnFOUWg5dTRtaFdZYVUwbGJvQlV6Zk03?=
+ =?utf-8?B?WDc4ekdkcytyaW0wNXhjUlM0Qy9rRG5tZE1zTjhDNmVaOGdGTGNrSzMvamN3?=
+ =?utf-8?B?SjR2cHhqaTBScmhRUjZaK2VOdVRwRHN2S0t0Z1NzaC9tTVFybjVjOTdCeXR1?=
+ =?utf-8?B?NGVsYkkvY1RxSGJ2WmpCREowSVlwWmkxbVBiZVFxakp1Rm56enNsRGMxUFM0?=
+ =?utf-8?B?YjVkMU1RUkdmcXN6cEIrQjZObWJoUnFSK09zL3NTYzc1UFU1SFYvYmtlNnZC?=
+ =?utf-8?B?RnU3ZktVUDdpQzA2MmRtMzBybzdEWFo4Q1dhRWtsdUV4ajgwR1VpVHBPelFj?=
+ =?utf-8?B?NXVUNnhjaDVOMm54RUlVVEQ3YTRIZ0ZOWVlaSUxLZW9wbk00ODhTTE9XS1hY?=
+ =?utf-8?B?ZEw5Qnh5ejZxL1dkNk1Md090MGRUQjBCbWNHVWVtZ21FRjEvUmVFcys1VkM5?=
+ =?utf-8?B?WG1zY1ZpZXZqRnRieFhRMXVGL0tzNVBYQXNGMHdtU0g2RkZpaFRvakMyQUJi?=
+ =?utf-8?B?TXhDdzF3YXU5UWtrYWJLT3habk1OYjkyT0xONXBLVTBrdUZQanlCVEFURFZI?=
+ =?utf-8?Q?Sar53v3nNSPVXh/g=3D?=
+X-Exchange-RoutingPolicyChecked: mzNsv23wQk2is1s+MQmgZQeQkr+G2Zlxa3wXEauMyczD4+2wEQEeFNurTK/+bsNhTDMCC/Qu3A7Ziz24UEAnyqV+yM32c/BTSHSGqenAQmiJkpSN9zy9VPvXtTImaOwewN2prhVNqIsIaF3ItH8qsjR1/uYdgQnNBTP+oS253wuQVfYuQoDMy5XMDR262U/4/yGsz6bdQXNy9Wbt1i/ClGdW4FmVNLsX9WkMieMSR/IxhjeeUhATzyQTmB+H7W0NGQhcWI/R1uLRzL9Z9df+7cxkub4c29qPBFNS1DsucDSOQsI7eFoJeltwqimz3cEYFeDQF/7288+IzEv36Dzy/Q==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11626142-f64d-44db-aea5-08df56e445c5
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 17:37:33.5476
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: o8FrCqAy89qNfwuIccIuwllLf/vHTUbhf06URQOeaQ7BEiHdUpY2Gt4i6N/SuFtsSWdzPmhWEjGzSl1sTU7aMDJ0RIWbUmAopZzfLLLim98=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB9494
+X-OriginatorOrg: intel.com
 
 
->  	  time of the process. The existence of this flag for an architecture
->  	  implies that it does not require the remapping of the system
->  	  mappings during process lifetime, so sealing these mappings is safe
-> diff --git a/mm/vma.c b/mm/vma.c
-> index da7f3b077007..c72567c5d087 100644
-> --- a/mm/vma.c
-> +++ b/mm/vma.c
-> @@ -3718,6 +3718,8 @@ struct vm_area_struct *__install_special_mapping(
->
->  	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
->  	vma_flags_set(&vma_flags, VMA_DONTEXPAND_BIT);
-> +	if (mseal_system_mappings())
-> +		vma_flags_set(&vma_flags, VMA_SEALED_BIT);
->  	if (pgtable_supports_soft_dirty())
->  		vma_flags_set(&vma_flags, VMA_SOFTDIRTY_BIT);
->  	vma_flags_clear_mask(&vma_flags, VMA_LOCKED_MASK);
-> diff --git a/mm/vma.h b/mm/vma.h
-> index 0dacecb7ba27..5107c29e92e8 100644
-> --- a/mm/vma.h
-> +++ b/mm/vma.h
-> @@ -799,6 +799,11 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
->  }
->  #endif
->
-> +static inline bool mseal_system_mappings(void)
-> +{
-> +	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-> +}
-> +
->  #if defined(CONFIG_STACK_GROWSUP)
->  int expand_upwards(struct vm_area_struct *vma, unsigned long address);
->  #endif
-> diff --git a/security/Kconfig b/security/Kconfig
-> index f7bf6cdc6229..a773985726a3 100644
-> --- a/security/Kconfig
-> +++ b/security/Kconfig
-> @@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
->  	help
->  	  Apply mseal on system mappings.
->  	  The system mappings includes vdso, vvar, vvar_vclock,
-> -	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
-> +	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
-> +	  uprobe trampolines (x86).
 
-As per cover letter, can we just move this to mm/ as part of the series
-please?
+On 12/5/2026 2:29 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 
->
->  	  A 64-bit kernel is required for the memory sealing feature.
->  	  No specific hardware features from the CPU are needed.
-> --
-> 2.56.1
->
+I spoke with Mohammad and there are legitimate issues reported. He will 
+be sending a new version.
 
---
-Cheers, Lorenzo
+Thanks,
+Tony
+
+pw-bot: cr
+
+> - [Medium] The new 'reset_needed |= BIT(__I40E_PF_RESET_REQUESTED)' for
+>    ATR re-enable can be combined with I40E_PF_RESET_AND_REBUILD_FLAG,…
+> - [Medium] The patch removes the per-ring gate that kept ATR descriptors
+>    off TX queues whose HMC context had fd_ena=0.
+> - [Low] The patch changes the LLDP EEXIST branch of i40e_set_priv_flags()
+>    from 'reset_needed = 0' to 'reset_needed &=…
+> - [Low] Missing Fixes: tag (baseline decision: not a valid finding).
+
+
+
