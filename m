@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863655;
-	b=tt3FoH8rBcece1gOKhCtq9rEVXpiDpQ3j7XkvfKZp4d/X4MuuKPFi2MLC1pFR0qa8Zaq
-	 Siag4s8ohxjKUbw5pC8AwLt9XVjbnf8RHdKMFX2nbOEJtPx2rYO4UEcE9MnnwpRijYpwb
-	 adTQnVsUtZ4H0F4CgrSSdbR6mKI0mJif4RqNi3D7mMLALChZ2ZXsrVzaMIwrDvE/+fhQ3
-	 zZpwkWGI5ySKEqN2xvZTfRg3uDFybM4w5cdOBf8TMYQ71bSYS1krwF2ADpgcreOqiXGkc
-	 Er+FtJSDwHiaT8dUT4A1Jk20HJuwQNPcPAw5mkEQEw4Cx5jd+kui5IIbrQmEOH2wvHA==
+	t=1796863820;
+	b=IdjZUvmcBLsi5CcyujrdWejFiamijKQdtpvf0PnO8JfewYFI2WIgf4IVGHq0ue+XMUED
+	 5UOvjkq1OWCSBRCHvd8qYRLwGhXd/YzquDiIasIheVWcKUSQMP9FPtBHC+ix8bzJYbekp
+	 YEjGLiL6L1zxvXAeaB7pTeCm6nZExzwNPoRQ1zh13tCAaJ1NezN+FGExpdYczL/Ul+gFv
+	 blYSBt5C9+2mKVyiUL5CyOXjAukxnyaiRPQXkDPG2ImjpxCjjNVts486G7J3n8IpaZl6y
+	 yllnJTIUVAwEHGidScpod0aVLH5tao0SvwPsmIrh3sZN/dNJbud8fBJIoLYU5OG883g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863655;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=32r0KVg3yvnkWyyfXyGiMGNfCgpksdzQ8przn1vmvlI=;
-	b=q7BWUoQ2cYpSyBBNc90cyyeeKCsZA+9ZSFGvaPPzm3MM7jCq3hFcT0gRbdRPsgCMnFrc
-	 WLXQ4dZkTZeOpfV+v4dDblLvyZpu5YQBmikcwETUe0VtK0Y1YAlEmrsMIiHSCGlhjPRpm
-	 ZzNEKz9tdfO3tq+blGR9C/1RcNjAPMudIv5yHXdAB87GRpJQCroWgHnLvi8OiY+DqE/AJ
-	 79/UsWnNSGvlpLDaRY91QDDkIL5iNNyruKs2+OXcJ/JwlI3Uc8gNdwl5D6Gflxrg8q+MM
-	 I0er3wHCoZeQ8VH7nPeYO+z0bGybpY1JTRklfeVKbymVkaaJ9folFQ2H7tO+ZHgx8cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
+	b=zACU6PaUvRAvnjE8ywrHptChYZrNuFiLOKH3Ffc1tahb1QqHftnnl/VjNUfpAbv4LE4Y
+	 ColvaNs9WyRtb2PtSawPPND9raiyVB+g2euDw8qLg/hY+TeTGwnPHxgg8VTNafWLGM2nr
+	 IDZJkfUB6sa9mk7YqUI1yBTDx7MaGz6Ngxq1rjRM0Q02j21sqskgmuQH8hH+2KhxzVAfr
+	 ZF6jqhe2S6SAlueJKHgvgO9PExBUogn4eLmS8UjYXA+Do9w+V1lPB/waCE8uARt5Vp7FL
+	 +ys5gfkQiNOhmS2V9zVMuTFOvO10azPaptfxg3Y6Q/pcfj3lsHQr84t3Rb8YdO3s6KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=iuTNGxZs;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0665606A31A;
-	Thu, 10 Dec 2026 00:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0665606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38CD606A697;
+	Thu, 10 Dec 2026 00:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=iuTNGxZs
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3A26440E026E;
-	Thu, 10 Dec 2026 00:47:27 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id FLnEwM_E2Zx7; Thu, 10 Dec 2026 00:47:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796863645; bh=32r0KVg3yvnkWyyfXyGiMGNfCgpksdzQ8przn1vmvlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iuTNGxZsEkXY/Ir8WYSxWFdh8/vKxlo0v5qL42KqTzijm92CqS6HTaDtgR631qwup
-	 dZgkcS1SWHXXHevREyvhopOBiOAAV2SxO25/+SaQJgrGKy39bmIDudz852uE0FU4Su
-	 5ZQ1LoWFQt5LFWz2vZCrenRj7F9NhKETucX7DKObdGodG14ICivrxa9xGVSqL1aGvF
-	 j1igv4SmWh/aLR+Rh2VLVr3zjNrZO9IZaJBtyOEb7AZjNv4/woPr5ChyZ5QO/HqgMk
-	 nVKvruA3QnyRju+rk/Vai/q/6qtsNEoy9uQqXs+pXca3Xc3APw8LLmL5ooqILL4tw9
-	 lEf2X1XXV12IDLIJjkRZKeSDDJlV27MI/ZWxSwDoYwsU8Q7VkA3t367sIjtamxv3+i
-	 iYYnJikxVdj+C1cdVesFIhtkxJX9h5YnNPvOzSPbukqiQwXH1dzz/g6XGehXkJp6w4
-	 YS3MkWwyp22kYEb1+ey2HdUiOHC99CwYYjKiieHx3vKqNsYJpFwzDwBwBAtZ+8Q1oz
-	 3Ex/iEXjTcxK+TAu+DwTzdQDlGAbmVuPOucPCqsIiN/Ui/248gbPq4rjHnuGrsFNbz
-	 SZZNz+IQkAG/0YCJ/qKBGkDTM6cMk8zDHu7EailNfZAIycCP/U8kSSbA9wnoQ3FUyW
-	 GR2v8h2c2dTWNlOZWl2v64Jk=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 0E62040E0244;
-	Thu, 10 Dec 2026 00:46:24 +0000 (UTC)
-Date: Wed, 9 Dec 2026 16:46:20 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60E1F00A10;
+	Thu, 10 Dec 2026 00:50:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796863819;
+	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZSDFthXVcfkSlW5eHM5OU8GGRp3WBDLDnx0ozD1nU9mQwgI7FF2hB2euthTvVGa3a
+	 /v4dsiz4XpxLKfKu4n3P5QaESHxpTD17uquYVssaPxBKskmwq+c8zHTICcGk6i0AfG
+	 aqH1rZ4oqTkWAU4UhUSoVoOQR8Bnx5MrHzHpkVij0fD/e289dJeeTyc8TjrxRTyKFU
+	 q1bIbHzRGJnIg+78gKww5uBKAWODfy6pixpb3txr3wAyqUuVZgGirqWjr19WMILd4z
+	 6LbvZPjOU0rVHDBELowDDh4kJhz7hDaFffTeHLHM32+j9DFJy/YNKbZxSsDIo+baBP
+	 PttL9rKHsFSeg==
+Date: Thu, 10 Dec 2026 00:50:08 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 06/22] ACPI: APEI: GHES: revalidate the error status
+ length after copying
+Message-ID: <20261210005008.1ffd8f84@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,43 +80,61 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 07:32:52PM -0500, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
+On Thu, 03 Dec 2026 13:40:11 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-Nov 03 Chris Down [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at boot
-Dec 07 Chris Down [PATCH v3 0/4] mseal sysmap: Choose system mapping sealing at boot
-Dec 09 Chris Down [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at boot
+> GHES first reads an error status header to validate its length and size the
+> destination buffer, then copies the complete status block. Firmware can
+> change the header between those operations. If the second header reports a
+> larger length, cper_estatus_check() can walk beyond the copied buffer.
+> 
+> Recalculate the length after the full copy and reject records that are
+> shorter than the status header or larger than the supplied buffer.
 
-Please stop spamming!
+Similar to earlier, I'm not convinced that defending against malicious firmware
+is really a problem we want to solve.  But if we do I'd check for a precise match
+not a 'did it fit.
 
-From: Documentation/process/submitting-patches.rst
 
-Don't get discouraged - or impatient
-------------------------------------
 
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
 
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
+> 
+> Fixes: e00a6e3392cb ("ACPI / APEI: Split ghes_read_estatus() to allow a peek at the CPER length")
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> ---
+>  drivers/acpi/apei/ghes.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index 6344bfc15a50..d4ddf3c79216 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -421,7 +421,21 @@ static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
+>  			       u64 buf_paddr, enum fixed_addresses fixmap_idx,
+>  			       size_t buf_len)
+>  {
+> +	u32 len;
+> +
+>  	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
+> +
+> +	len = cper_estatus_len(estatus);
+> +	if (len < sizeof(*estatus)) {
+> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
+> +		return -EIO;
+> +	}
+> +
+> +	if (len > buf_len) {
+> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
+> +		return -EIO;
+> +	}
+> +
+>  	if (cper_estatus_check(estatus)) {
+>  		pr_warn_ratelimited(FW_WARN GHES_PFX
+>  				    "Failed to read error status block!\n");
+> 
 
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
