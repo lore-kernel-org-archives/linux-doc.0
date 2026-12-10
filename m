@@ -1,73 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924958;
-	b=hz7kEBOiNAb/nedh+3S810hlWRHTIMt6mjFGB/6TgHqEvt6pJ5rdOZpAZR5J/nuAeq1G
-	 zXNCj+FpvVl3KdVV/lGFGRzFx1WCxZIXjqyGuuduGciYfVdxquK8Isu099y0Y9KwgfRy0
-	 4xCK1xp+8/1qb9RpsVuMoEzjp6YSFYW6niLRUKR43YgeXYGnzhOtTukO0BdxcbiVNWdIn
-	 Y28g/TjqNQ5CrNiiGPLZkW2FkJvHRITMo6Gpnp9DnDeJLuTl5iQ/qc2yamVuOgtgtrKeZ
-	 aw+a2vD1qCcIXIqL5Ll13VjkCjAoSqRyJ2eoPWbmZMq4dChevowXLCJIajlbtfreMQA==
+	t=1796925122;
+	b=kJ/X8BG4tlzB4R144WHSJOQ78J8Jy/KgjsbY2ujHuxqPRBp3ZG+9vBkuSq6FrmZrdio5
+	 GILBTKgDOhxFw11dA9gg/9NnY/j5qJvsohs5DHuzGaCaOESDhqfX8Dhy9drr3pTUlpgMv
+	 0sfgB+SunRmc3Et9a7Z8ntIZeRLcftmpRCaOR+WjifS6ImNpdnlfdHGZtfBQ8twyhPwdJ
+	 Q9b/np7mqYiQ6sgZp3XIwoOyZLoX7ZDNGenPK3iaKgV8U6Kw8Sq7BPkseE43ERYl8dFwI
+	 BHrwInLBOZbXCb0CfMKp7xUZ9mzAwaJd4JW+sJhLppmXExjP8wB8TsrPz5znWGe18Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924958;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=CUAxGy3GmWuRjvnOP8zIlCanNFVzprRHuSPTDOebn7Y=;
-	b=bKAuT8mQGtQHppGDK74d+dpWiu1Z1I+l4WTxARQxE9M/B4idXfAwaFy7SxAJKX6A/6vG
-	 XLHur0iLAZXpE0baGfnGn+F/7H1aZeDmPeUEj+OCNC+UNeK48jQ60N2DxDXirdedVuWat
-	 Tf5dwFbzorADjxIGhGgS6gpDiaydIqT9O/EmObbSnuLJjnl7T0gNfF5y9+dGBMg75AQOJ
-	 RaJgN4yMZQ8n62EbDd1oE4BjveQg7Lg5Rb/6WmRAGdLQy9Kfb2yY9SJfC4K2qa8rsvrIM
-	 tf9Kw+XaLHUaVmKWZ2yhf+5k371bg2BsxZ539RLy1ZaTNYEwUpB0hD+jgm8zeSvHZrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925122;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c2vmSnLGVn/DMuNk9HNU+Q8BBHW5g305Mq2PtRFJav8=;
+	b=gB4OJaJGTel1PsvOa1XslpkjdUXlwIGoyFiwZHXF2UIwlvTPlr5I6y5ZJv1gTr+8QZoC
+	 iPXyzdkD/OVRmxZ0BK/y8vBxLGYvN3EhOusFa/f0jZtAr1sIdpC2bH1MjQn8lF69QkGGY
+	 EyLnJjJyiaogsUJ6Oa5NPos5gwgICsfHS31hcUVJVGbPpcEe05M98HDJhzqlwjABgVjKl
+	 aBYXx4jxrv3iZgZ1jiNujzUmY1/3J3ooiPnus2oOuvAl+yrSbIAcfyPq8ptk3bnPxUDTs
+	 yYCyHOHNyQ8ZLIIpiGKraj3liWtY8vAB8ip308CtQN1wL/WNdZkByS5LHQX89t0xMjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZETuEvP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMGqkl8p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3528F606A32D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B79606A31A;
+	Thu, 10 Dec 2026 17:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZETuEvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A92781F00936;
-	Thu, 10 Dec 2026 17:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMGqkl8p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B009E1F0092B;
+	Thu, 10 Dec 2026 17:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924957;
-	bh=CUAxGy3GmWuRjvnOP8zIlCanNFVzprRHuSPTDOebn7Y=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=bZETuEvPLNQaqVszyhGr1OKucvf5PqhXCZ5HnSDKw7Z0aUdM7aqWnFxzhmfmLwlXX
-	 goW6ZMbCObrJGlJWYBR4JesOz5p46EH0S+skmcnc3vlnMiU3BwSjjll3QyJqygBMxZ
-	 40kaD1tVRfTueZtpv399O60Icjux1SSsmkadcL5qgsn5ktfXs8J89Gzpop3CQVUbxh
-	 J6CnD4jR3CEu8IPPgcjJEyb7+AHSpI9T1crEEiXEqDpNEwDzhmOvHEGwLpLN5kRlaE
-	 WDflsS8+hoAlN9fU6/EhAHKrYpPCwwfCXQ2vptTpPC5pxo0C3dqxaMMRXMvEo7uqQ1
-	 5vXC4i8UrhvsQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 07F54198003A;
-	Thu, 10 Dec 2026 12:49:15 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:49:15 -0500
-X-ME-Sender: <xms:F-Yaa-ZduZG9aqereVWo_QFEw2ozoAUVWfE4Yr02i636RXw5Tu01KQ>
-    <xme:F-Yaa8Ny4HW6JDLz4eTH9znFUaKX1HPjlIk4D6eUqCCzmJrsRJQtYVuFZVqAUu7Tq
-    naZ89SRsBT_6f35dSnRb3LMd3PWHx42uvUG5bM5rP05mMu1WsIVZJdd>
-X-ME-Proxy-Cause: dmFkZTFKhrSy0KXMwYHOLritgXjHYRTwI5jOcNxfifSgHghk188Re3IIff62WwRkj0SCMa
-    QbIO7EtvOq5G76UeIjxJRlepQnFWnh1RZNcGZKkwnueHTZPLpLMNo1oWsbe+ezISnT1JB6
-    JtNBcXhrMIMvkrFPc/Lwemp8fknKHhOpjtktEhgCrW6US/vsRVPnA+NgN9M/nfWY8F1Loq
-    GsCDKWC7JEdrl+zQsYuegtDy445Q7od3ps4UWpi/ADkL91ZBLU5RSyTCXOZcQLPnM1EZeP
-    X/e7ag8w0Nlg2HsVuBqRsS6jBeqieBLjfeY7xYnJgP1RwOZFLPuk5PWqZPfnYRklpSDoCG
-    jgscHWre5poBypR/B8Q7VUkjLK2Q9NNaSoMspenTxmXEiKocb0igySTPNE2RzOVXVv9MbD
-    Fs7ZZ6qF5rmoMKNlhoHPenahfrWgbqM2hACAA/aFCY0YfXnRhwQ3qhX6msLLKjdJtn0Pe4
-    teXfWhHMR0X6uPmbvqvIq7vyhCnuG8RE40K3nLykMyN8Ow/Ou0kWIweltXvQyZErsRUYtk
-    TiXi70WqlEeVrbd4Sou0Zl2aD2zrrgCuPHVOro+slyLQ0h2W0DtbHfT5LDHq06IMjW5vkd
-    Hctf45t99rPMh4XAz+Vz3SYCLSaEAuoMmmCZ8i/r6vlGOGAe4dzlIIGm6zxw
-X-ME-Proxy: <xmx:GuYaa_7cA5koZRVzRAR3XEYHAH9KZBUr6NNwM0jotx_wnNtBEtYMiA>
-    <xmx:G-YaawybXHn6Kc7CYliyEb6GiAQh1n1x_2JjHK2FgJlU13OBfWoYlA>
-    <xmx:G-Yaax-z3j_iouo6NjUk-IUKJNF6RFpbqdQGIzlL5T-uxT_g2QrJMA>
-    <xmx:G-Yaa0EIx5zvzdmZOv7McmKrDc_LwHuLoZ7au-8XrHBwAlxyK4dPFA>
-    <xmx:G-Yaa7CigAfAsSO4UFdKGDSH_9SZ0dWZiJaGqNvTy66ZlNsIA3qM4y39>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 76202F80093; Thu, 10 Dec 2026 12:49:11 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796925121;
+	bh=c2vmSnLGVn/DMuNk9HNU+Q8BBHW5g305Mq2PtRFJav8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=mMGqkl8ps4ap4LSnaa+dv80IWLvGluqbgoRr3+xgtttIjNnouSLXwzlIukxnH23el
+	 XR6LLRDPYlvGRWWg62i3yYJrz3FdzBbtbWbHKdGqIqfGL0hlruloVM+HJdjHISCRDZ
+	 sfuVeJGuTBI+SLIe59SIJTGK/9Axr8jRO4KC5fv20KrUATYN8XQ77cLEoArO1a7VxW
+	 fD5W6bF9Fo15/OZiV6pfoqvuyasE9C6vNhGbnlrYhhg7GMiLdmAidNmRaS4ouPFxrA
+	 Nn2zDaIm37slMl1lqT98MKg4BTPj7/DTL1l885nxDxs+Hzm4OoRRhVZtGBfOzkxhvu
+	 GWrBgpdpRj+wQ==
+Date: Thu, 10 Dec 2026 11:52:00 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Prarit Bhargava <prarit@redhat.com>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	Terry Bowman <terry.bowman@amd.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>
+Subject: Re: [PATCH v2 0/2] PCI/AER: Fix and document aer_inject's
+ aer_mask_override
+Message-ID: <20261210175200.GA1748121@bhelgaas>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,47 +65,36 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:48:50 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>,
- "Javier Martinez Canillas" <javierm@redhat.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Peter Jones" <pjones@redhat.com>,
- "Helge Deller" <deller@gmx.de>, "Hans de Goede" <hansg@kernel.org>,
- "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-doc@vger.kernel.org
-Message-Id: <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
-In-Reply-To: <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on aperture
- ackquisition
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-fix-aer-mask-override-v2-0-fb5931dc9462@google.com>
 
+On Wed, Nov 25, 2026 at 05:50:18AM +0000, Priyank Rathod wrote:
+> aer_inject's aer_mask_override=1 module parameter is supposed to allow
+> injecting errors that the device masks in PCI_ERR_COR_MASK or
+> PCI_ERR_UNCOR_MASK, but the hardware masks are corrupted with "&= !"
+> and restored before the AER interrupt handler reads them.  Fix
+> aer_mask_override by emulating it in config space accesses instead of
+> writing the hardware Mask registers, and document it in the AER HOWTO.
+> 
+> Changes in v2:
+> - Shorten Patch 1/2 commit description and add a blank line after
+>   aer_inj_read() in aer_inj_read_config() (Bjorn Helgaas)
+> - Use Internal Errors instead of Poisoned TLP Egress Blocked in the
+>   Patch 2/2 documentation example (Daniel Pereira)
+> - Link to v1: https://lore.kernel.org/r/20261012-fix-aer-mask-override-v1-0-49a0d7aeaea0@google.com
+> 
+> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+> ---
+> Priyank Rathod (2):
+>       PCI/AER: Make aer_mask_override effective for injected errors
+>       Documentation: PCI: Document aer_inject's aer_mask_override parameter
+> 
+>  Documentation/PCI/pcieaer-howto.rst | 23 ++++++++++++
+>  drivers/pci/pcie/aer_inject.c       | 74 +++++++++++++++++++++++++------------
+>  2 files changed, 74 insertions(+), 23 deletions(-)
+> ---
+> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+> change-id: 20261012-fix-aer-mask-override-6b7d416c3d7c
 
-
-On Thu, 10 Dec 2026, at 18:41, Mikhail Rudenko wrote:
-> With keep_bootcon, EFI earlycon can keep writing to the firmware
-> framebuffer while a graphics driver takes over. Add a handoff option
-> that unregisters it after framebuffer/drm device successfully acquires
-> its aperture or when a conflicting-device removal helper is
-> called. The option opt-in, default behavior is preserved.
->
-> When handoff option is effective, unregister the EFI earlycon when a
-> graphics device driver ackquires aperture (unless it was unregistered
-> earlier).
->
-
-Why would we ever want non-handoff behavior? Shouldn't we just do this
-by default?
-
-(note that this is a question, not an invitation to respin the series
-with that change without any discussion whatsoever)
-
+Applied to pci/aer for v7.5, thanks!
