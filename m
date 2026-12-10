@@ -1,113 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928804;
-	b=cd2Jmr8ezJ/40NYY/prH/yfFIxMWyKs1W6Z6eU97Jj9ccgc+1VGEcmcbL+2T+AoEnvlS
-	 Q4T4Qkn+sujSF0dxVYWP4sAW6iDuTA7ZdeFPXbs9gprnep71fAQKVGIDZRQ4eIGaubbVD
-	 M3Jkk4o7J5v6XWG2l/xIjvW8EUjcUtgMpsDShTHao//hel5cZ6BqNnfsZoWuyD/SWDhk1
-	 +pkV20t1qj+WmOHYnFy+SBpULlj75jpitP9Ic9lp6nJxXPUL6l5O4K3jyx/P7nCnZqw+9
-	 S8YPfbuJpKQEbrcGlALgGef7XJ1Nb7wUXyAn/Q3QxEmak0GH3aWnNlDKrlKTXXKRXPg==
+	t=1796929210;
+	b=sYbsPiZ+7uqteDFz4yIrJCBmQkn4jtqeOQ09yVSMlqMCyro84VQbXt7MAG8vNhqJ/qRP
+	 BvmmiPBwHGcQsPb46izjHnV0/ofBKHsJAka2CQJmg5Nt4HOiWyJdwnBrFxdQds/8H78tl
+	 fpoXgdHZFiCDBP/UgigUBV3Ef2eYJueHDyV9E97QTbyrD305QjfESYi12oW2mRqErzgR7
+	 j1IRvMkOYjCRQZG32GPei+i2vu70IzLFK971CEOe3CmQedVJXyPufPFoFeCoAM4iNDGxF
+	 vNG+Iz4heXxp8xOOx+9Qb7yamFEkdWXU8pP7jfopfMhXmBZnc+HpC6mUiyodOt/SsqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929210;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kPNgLC6w3BmUdiEEg7ovT64cIsHO9aoR4lWi+liqa68=;
-	b=qcXzyy0z9bPwsWwKQNzDIAWsvUAqzfI16Ot0BKnAorAovRG8okKbdydZDZWJmyXxTlCS
-	 koGs3ssVOI0QSpz/tWYAqL38IAF8ylXs2wX9eA9Sp06FKFYl++BoVoW7o4S/3Q9Rvpq+1
-	 WDMaijeRgtTCIc0g0n5LQ1I6R5+zR8ZacbeM/+4iWzbakHvcJmwL9pDasGX9bLRLeCjFa
-	 H+06kyRoSlcxjArYAqo/Ct+s6uKEQWglxToRTZ9l85yumepBjfGWAJoaHPcfIX7RJSl3L
-	 A+IFA9GCm4up5BzU1RH8oBTex2/C9SIH8tV6lzGmFR95+NtYF68zuw9NXTbDQBh1fvA==
+	bh=n4Z3uPqY6AipnEEMMh4kilpgiegKd7pommK0tGC5CE4=;
+	b=yoDsW64vwMHkHSxdbt9M6FAr73dbiBfOaFqNEC8H3ynyU/YIaU0YIje24R+7/81jZ1kE
+	 UaDBT5ckG2hFxN+f6UJqemkDT1aj4pqTnty5JQpxD//Kv3W6VtLMJ6GgvDXpfVvfLvWqn
+	 Ji/l/onPkkJwlEbuyIGI1Z6K2vMXKTWqDWhrKhmfRVYpHZ/RjxORTrysyoeAiGHZuExyn
+	 XCY4RFxOfwhB9NH8VnA3igKTaAx9t29WK3nGiQf9xm1anhPCYLq6RGFmUPA6HLNfzFJrf
+	 Zbnfzp3lD4CTZSRUE/radOMgkr7cUgIP1loJit4+Ru0V+COZiIa5FRmIM7mniPV7ULA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NakbgmiB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWSLXxvw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 102B8606A325;
-	Thu, 10 Dec 2026 18:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6678606A31A;
+	Thu, 10 Dec 2026 19:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NakbgmiB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 01B4A1F00936;
-	Thu, 10 Dec 2026 18:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWSLXxvw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C5B1F0092B;
+	Thu, 10 Dec 2026 19:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928803;
-	bh=kPNgLC6w3BmUdiEEg7ovT64cIsHO9aoR4lWi+liqa68=;
+	s=k20260515; t=1796929210;
+	bh=n4Z3uPqY6AipnEEMMh4kilpgiegKd7pommK0tGC5CE4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NakbgmiBA9JzUzUphikJxzd7COGxX2CcQIGgqJIF4IQeFmvgtHnu2t5Q5CoOsyojG
-	 OrC8t5nl/Ck2PJlEK9NoRxxmBwqr+QLMtb+SadtCl8xa/8j07GRYuXDTK4ea092w3L
-	 g8WOtgAPsnorthGkBSSdmFZUlYz5NQuotXdkA16gTf+x61cALkCmP+hJ/Kzxc/pgWJ
-	 ELo7BDIGyt1I0GvXnry5QYtajZLT+fspvdV8/b3rPLSRlFldFeLgcIZyjmkisNiEF0
-	 QGG0qbJz0hmtZAW2LW/lSVplJVMfv0y/qXN6VrLDRS3RZJV/8se0b5E4kEYbAVnpOI
-	 TVM88pDWFPsQg==
-Date: Thu, 10 Dec 2026 20:53:20 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
+	b=nWSLXxvw+wpfIzchkf7FLRjgvzKk97t0EdvkFD3ZzjdfEpnIa2r+rMZhslPoIPx+6
+	 7yMCPx3JrLQf4hecl6AwYiLpJ3Kh/Xoq9s4+I3u7gie7ZDd4bXOlXKi28DODKAjFbp
+	 GwFmIWaMh7bNRL8CzfRw+5mnWh/tlKaynzHnX2UcIHKn1sD+wPrZbxwKDacDsOcmlU
+	 YFfH85HOvhDS6tZu00664MrH9xIiNqdsyRA5eKqeQZM6ZZXUI7oEh2H/U9sEiiXp61
+	 Fr0wYwSXlbuTlOrj7W/Rk6uOS24OHmAgDELmV53iFhMZqmb8W0CXgXiUz269+tvGdZ
+	 /na9V1h/h9xCg==
+Date: Thu, 10 Dec 2026 19:00:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Debjit Ghosh <dghosh@juniper.net>
+Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Charles Hsu <ythsu0511@gmail.com>, linux-hwmon@vger.kernel.org,
 	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axr1IIQ1PW3blocC@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
- <axr0NyxXtY4UpjH1@kernel.org>
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-doc@vger.kernel.org,
+	devicetree@vger.kernel.org, Debjit Ghosh <debjit.ghosh@hpe.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: hwmon: Add mps,mpq8645p compatible
+Message-ID: <20261210-sliver-pager-7b4bfb8d8d76@spud>
+References: <20261210004134.3463111-1-dghosh@juniper.net>
+ <20261210004134.3463111-2-dghosh@juniper.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,36 +63,70 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="/VYOULMlkylwTuPo"
+Content-Disposition: inline
+In-Reply-To: <20261210004134.3463111-2-dghosh@juniper.net>
+
+--/VYOULMlkylwTuPo
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axr0NyxXtY4UpjH1@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 08:49:32PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
-> > And stop brain-storming solutions on-list.
-> 
-> Thanks for the response. I'll go this through and improve the test that
-> I've been developing for artificial concurrent runs so that the state
-> graph has chance to end up some of the conditions. By doing that the
-> feature will improve along the way, or shows that it is not feasible.
-> 
-> I'll make the test itself run with mainline, with runfd, and later on
-> with cells.  I can test runfd and cells even  with the same running
-> kernel, which gives fourth test target.
-> 
-> Some of the issues in this patch set that you mentioned have been fixed
-> but it is not the main focal point anymore. It can passively improve
-> in the process.
-> 
-> I have a few possible bugs written down that I need recheck outside of
-> this feature (or actually source is yet to be confirmed). One of more
-> obvious looking I posted already yesterday for vdso/timens, which popped
-> up by reading call traces of test, not through failing test. Sent it
-> just in case, not 100% sure but at least Sashiko confirmed it.
+On Wed, Dec 09, 2026 at 04:41:33PM -0800, Debjit Ghosh wrote:
+> From: Debjit Ghosh <debjit.ghosh@hpe.com>
+>=20
+> Add mps,mpq8645p compatible to documentation.
 
-Or browsing source code while going to through call graph of successful
-runs to be exact. Not a merit of the test since I just by chance found
-it but good reference point for improving the concurrent version, like
-are all the remarks you made.
+Please either note why a fallback cannot be used or use one.
+pw-bot: changes-requested
 
-Br, Jarkko
+Thanks,
+Conor.
+
+>=20
+> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
+> ---
+> Changes in v2:
+> - no change
+>=20
+>  Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.ya=
+ml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> index 6257a8030e53..e592d556ada0 100644
+> --- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> +++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> @@ -18,6 +18,7 @@ properties:
+>        - mps,mpm3695
+>        - mps,mpm3695-25
+>        - mps,mpm82504
+> +      - mps,mpq8645p
+>        - mps,mpq8646
+>        - mps,mpq8785
+> =20
+> @@ -48,6 +49,7 @@ allOf:
+>            enum:
+>              - mps,mpm3695
+>              - mps,mpm82504
+> +            - mps,mpq8645p
+>      then:
+>        properties:
+>          mps,vout-fb-divider-ratio-permille:
+> --=20
+> 2.25.1
+>=20
+
+--/VYOULMlkylwTuPo
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr2tQAKCRB4tDGHoIJi
+0o9SAPwLMPj0LYBZsSVZ8zi3tmtulkhLdwk9/+CkoTo2V3q7jQD/QMUs378+xShm
+dgv/97tjzN7fIK5k/LQZ23EWu9BpWg0=
+=6J3S
+-----END PGP SIGNATURE-----
+
+--/VYOULMlkylwTuPo--
