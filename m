@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904409;
-	b=cf5SVTqW6IyPeYpsIPOgBMXOIGVWtEpI8/F6NkZ5IFcULGH7X0v3mPdzKnmB99kTq2Lr
-	 V9DNAc65QDOaKDtNG7GRR22Clu0fSfG5WBXk5KYCWled8dDTSXne2jaubQmvZeihvdL3e
-	 ond3N7JuoHMMuhYYeg/QC4k573FBNM56fUeD34+Wt2jQ3C/k++FDeiS91ngwUWhdLAdnh
-	 NcXff2UAGhNsz+QqnaIs0dmAbu+L4feoPTxqUJqHV4C3fWjImZmj4hqzgKaSbNierGi0k
-	 6PEfNUMeF3zFFjitk2lFvn5dDXKaqiBlcCf4164OVLJi8owoCkzl7dlQksCA+Sb/5fg==
+	t=1796904563;
+	b=h+LKZlNnEYzwBQWzsUQAYPad80DyRczO7glC59jRCJlrWB8uF8f1CL+byi12RECkCy0J
+	 D8v2GS1MBUPCLO91zftl5+XniSi3XPPEQVopl2RlBkoRlBKAcIvPv01QqhDhCbPo7Hphy
+	 Xz1WEJcq8b9W3540UdLJDAsNqZhoUKcBp80Q6pUZRoAXzOyNH7iCuwcpnGAOrceCDTw4Q
+	 eWu5hZTi2bZfgfE4pBjpKZNr4OLlNft8LWJFyxs0kGi6HElXCj4xvvDjDzAIIRq7Msyen
+	 XSK2eRWlkWug2d5lV32PQ7hQqSgQRENEw10Q7ni3UUCWiUbcxi2kz5WRTTxXJoL9f/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-	b=ML8kS6hBPLqda/g8RCDg0aLG7LSF1G2pXnUylg6t1/ZqggEJr3NYXa970WPhFAgqv21b
-	 NjKBIPZW+b3UXY0DuOBbmquresddYS1hY+ysndoRkgiTw7KrhV1HuXIZ+5DX63n26pj8Y
-	 tsbYJJn1rjHhvggAft9hxnN4ZtwA7voilxl0QsEJVFioxBLJXmzZox4qIX4KuNiGHglHh
-	 n/m6FHKzP4FU6/3n4voXsffl8u6sHMDfLf38w0V965SU2+YxjK2KH22svShuzsmepWppX
-	 rbmOLgCz7JrVMLB3ae/anJ3SRU89+xlb5iTG0pMlS3lYFr9NZMrjRix1w4pFCv/c1DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904563;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CHJPkaOUqd6MKxC0xLmHyHvV3adk3ALohIrt1Yioyrk=;
+	b=Ho+LcFqcmMOqOL4fiP+G/M2X9MA7gGqv4WBhKV4/c0kkYR7aNmBWasmCFH4zYu3B8aAV
+	 QCujvTtzVhCNK453m4qrI4jTuzwr9T86K8hYEIQ7CmJgpGCgewHfPeBGZKgkOPPktt9Ck
+	 vG5Ckts2dCtWBCZ6VTazvY0Fgfe+4vO2TRBABxJc9EoKyR79iXEL+JCXja4Av4PxUy55L
+	 oDXFHCjsqCfFQ192OoadX/wOvI2h6yd4uyAqel4U5zOJ0uoOdTTUn5wLKlzkrmULF13J1
+	 116HNz/WsCy1kKL7hwACfx5QJJHkEkVTHa5qvJt7xX5dkdSyQsxgHaNuc93rSXwP9ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLqWNZEY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A97606A32D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A97606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542E4606A329;
+	Thu, 10 Dec 2026 12:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so468523b3a.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 04:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796904408; x=1797509208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-        b=M8pDlIwJlB0eMEwJ5+uqpRqzqj3dGiEgPSVGZMPkt0ixNgYErBCHT91xLkpP5sf07v
-         dxBG1xbDCElIE7pq5ICEjVniwTrueXu9RZVQpnrBBnaPgTvpYVce2Wiox2/+7lQ9On1Y
-         QFgLLA+L6F7WW9C7XnY9hnJtLrcuEuUHqetePDaB4ee9NtIFZkZWPXjSvSGXabvEMUOi
-         E4KuZqey2ZOke630ilnUF0TJW18kcm9aSbyDOFww4dh43rc5exnZxs7YeZElnk4W+ujY
-         Knv50Qtx37BpX0NrU4PTGY4MceXXsyS7Uupatdv/21RJhtHAUy91tpTWbd1BqiNIMsBX
-         vgow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904408; x=1797509208;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
-        b=EVokH7aQex3l4jGi1uDSUcbFtbjIA7tRpK7KMNZL0/MIgKYvWOjnludenswXl7ZgOF
-         rb8PGPEjwu4CreYT0CR02CjYIbdVArubspu2MeG2x4DR83/9IOGdvpBLLNlPkxY+lUYy
-         LmgoInZvAn8oIjartZlMxC66gMS15IKgi20M2IwkZl0n3bmMXIruNjn5ujKy0UvPXMp0
-         u/+V0cViBcPIjvXXyE5lFR5xDc8Cgubvk1nyjgq1DZ0GJxXGpi7dIqZSORGhb2MhH8Oc
-         iHnqCmlElqpKL6Wzj0VFv0YrNfa2YF1sk+bX38nwws8YBdSRNbAY+mXZO1l1NB+UWGqt
-         nvuQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3nV3L4zXkjjegono4J8BQIxzRmxEpCxd1EBoct3OQGJ0l2IyMcQvrcBcSWi0iaqoKCoP2wDkffmI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeQh9wZjEQHKGOXcxIEeG3YhY4slYhgzUWQgJo+5gqsSndITmw
-	ga+HahtRb4sUdcnl/uOtuFmKHUdTiZfMgQUrWtsew1zcaiWb9bwDpzBI
-X-Gm-Gg: AZFdTZfdSI4vGdaOlct4NyOcmuv+EqMGvAx1M0brWwfnRC+1htPv8e9eGIti06ccHvB
-	NTtAk6dbbUBhI1+4u5oMAA/s5ybyeOII6GNkTbFo8MZuFn9+0YpLkreGUgII+fTQAqfCMUHbUST
-	aNy0VIrI6N/ttVDLD3mSzSztXRgfbECKMVMqSQjId7Gr0E6E7OB1ZKJsiqWW0vqIdpaOw3/ws6W
-	lKzZB7yRcl49v/yBdITzueZVeIMzl781BCVm1AdpVzUZsj9Bt6n84MFbSODx2R8Cq9S2c70aAuC
-	s3Wz57Z/LjKsEOb7KtME+H02iREJtmH/Sqs6IqDQ46BZ7KgZ3HcfprlhZnJmGJQXqBiK2D/h4Ph
-	5EzvVcIaXDTtG4zbT2JwoY3uDdmezGw3zYkBRcL25uz5E7lijkSXYZINTaoCpaW3qFiTRqHGCg3
-	9rtvmsJCC0ukg8UV+D2hzXtI9OA+DvV3t9enDmqzLxth3+Rd81wIyMY7kO4ShvPzaj2m1x/cIHj
-	ORZoaqTsKGpjgPAzwbBC+zPAyQiOqVhUd0V7eDRqhSc1wRRg/A8KVkalnNn4jrUWtgQ5IoU9xgn
-	4wlxrQS+JSfhYFtUooa5otMmRyyk6rJPRUQPLdQLNJVWM33aR7fZT02kDoTXQr++gegYDGzFIL/
-	egLjZSozX+4iTKomKVBy3Bb3hfWLYPuSgy14g+eiW955Lp5gVr3cE
-X-Received: by 2002:a05:6a00:2ea7:b0:8e3:8df6:2d86 with SMTP id d2e1a72fcca58-8e4fb4c04e0mr6372036b3a.6.1796904408129;
-        Thu, 10 Dec 2026 04:06:48 -0800 (PST)
-Received: from [192.168.10.194] (M014010134098.v4.enabler.ne.jp. [14.10.134.98])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e653220303sm1832968b3a.17.2026.12.10.04.06.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:06:47 -0800 (PST)
-Message-ID: <acd10066-fc1c-4095-838d-f31f5b74eb9e@gmail.com>
-Date: Thu, 10 Dec 2026 21:06:42 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLqWNZEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5E491F0092B;
+	Thu, 10 Dec 2026 12:09:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904563;
+	bh=CHJPkaOUqd6MKxC0xLmHyHvV3adk3ALohIrt1Yioyrk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fLqWNZEY2kXctPwxtowWR0ow5lqlICXTQAazEoPCeyr/1n7P3OTaFem4PNRvAq5um
+	 O/H994sJmdCjmlIogs6ReKtejG5zjRtjw3NZRbLefltbBcT1OYV+PqUMngfqOw9Ulm
+	 Q6NF36eLAe1jbgwN4yfGVfUtVOl0dpGA+7IQKaAE8BWtBv4oBNXdCO5VNk8efi3Ovw
+	 tTJj6StvXDC8wTE0PQNTM1Lg7dLchNOJsaRN7Mdg86yx1KPaEjrMGV/JIYXic68PNx
+	 3aWR3jFxOQQSFPb/QwpkbxyDpcyliGtvRwUwHRAM9b32dGGWT+QmySwaBr5LOraCaQ
+	 blJAMb1f0eWtg==
+Message-ID: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+Date: Thu, 10 Dec 2026 13:08:59 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,174 +52,161 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v3 10/13] mmc: sdhci-at550: add SiRF AT550
- programmed-I/O host driver
-To: Adrian Hunter <adrian.hunter@intel.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Arnd Bergmann <arnd@arndb.de>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
-References: <20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com>
- <20261127-at550-rfc-v1-v3-10-f2221008912b@gmail.com>
- <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+To: Jarkko Sakkinen <jarkko@kernel.org>, fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+ linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+ linux-security-module@vger.kernel.org, Aleksa Sarai <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alex@amutable.com>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Alexei Starovoitov
+ <ast@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Andy Lutomirski <luto@amacapital.net>,
+ Arnd Bergmann <arnd@arndb.de>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Ben Segall <bsegall@google.com>, Christian Brauner <brauner@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, David Howells <dhowells@redhat.com>,
+ David Woodhouse <dwmw2@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Eric Biggers <ebiggers@kernel.org>,
+ Georgia Garcia <georgia.garcia@canonical.com>,
+ Giuseppe Scrivano <giuseppe@scrivano.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack@google.com>, Hugh Dickins <hughd@google.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Ingo Molnar <mingo@redhat.com>,
+ James Morris <jmorris@namei.org>, Jan Kara <jack@suse.cz>,
+ Jason Gunthorpe <jgg@nvidia.com>, Jeff Layton <jlayton@kernel.org>,
+ Jiri Olsa <jolsa@kernel.org>, John Johansen <john.johansen@canonical.com>,
+ Jonathan Corbet <corbet@lwn.net>, Josef Bacik <josef@toxicpanda.com>,
+ Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, KP Singh <kpsingh@kernel.org>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Lennart Poettering <lennart@poettering.net>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Matt Bobrowski
+ <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+ Michal Hocko <mhocko@suse.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
+ <mic@digikod.net>, Mike Rapoport <rppt@kernel.org>,
+ Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+ Paul Moore <paul@paul-moore.com>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Peter Zijlstra <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Serge Hallyn <sergeh@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Valentin Schneider <vschneid@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Yonghong Song <yonghong.song@linux.dev>,
+ Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <axirN3FwHMSZ1AYN@kernel.org> <axit_jH7TaDSkzkE@kernel.org>
+ <axiyJGxQSObSNuj7@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Yogo Yoneda <yogo.0917.sabu@gmail.com>
-In-Reply-To: <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axiyJGxQSObSNuj7@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Adrian,
-
-thanks for the review.
-
-On 03/12/2026 ..., Adrian Hunter wrote:
- >> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address 
-equivalence. */
- >
- > What has it got to do with PCI?
-
-Nothing, the comment was wrong. For v4 I've rewritten it to say only why
-DMA is not used: I have not verified yet at which addresses the
-controller sees system memory, so the driver uses PIO for now.
-
- >> +    .quirks2 = SDHCI_QUIRK2_NO_1_8_V,
- >
- > But you are already using "no-1-8-v" property
-
-Right, sdhci_get_property() already turns that into
-SDHCI_QUIRK2_NO_1_8_V. As whether the IO lines can do 1.8 V is a board
-property, I've dropped the quirk from the driver and kept no-1-8-v in the
-board devicetree.
-
-Thanks,
-Yuugo
-
-On 2026/12/03 17:16, Adrian Hunter wrote:
-> On 27/11/2026 12:13, Yuugo Yoneda via B4 Relay wrote:
->> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+On 12/9/26 02:43, Jarkko Sakkinen wrote:
+> On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+>> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+>>>
+>>> I can promise to provide 8 month window for as critical issues as this.
+>>> This was the max wait-window.
+>>>
+>>> To have longer windows I would have to stop thinking or reading about
+>>> anything. For me this was more like a frustrating itch than anything
+>>> else.
+>>>
+>>> I would assume that it is very common sense to think kernel having two
+>>> tracks for process containment:
+>>>
+>>> 1. A faster track to provide tools that are considered but do not
+>>>    require anything massive for kernel that it already dos not have.
+>>> 2. A slower track focused on making the management of containers better
+>>>    and more secure. The faster track should aim not to cause any
+>>>    bottelenecks over here.
+>>>
+>>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
+>>> time I've looked Chromium's source code was 2011. Trace derived
+>>> sequence diagrams for anything I put this on hard to not get in
+>>> balance. They look boringly same.
+>>>
+>>> This tells me that give it to bot and they can mass patch like hell.
 >>
->> Add a platform SDHCI host driver for the SiRF AT550 using programmed
->> I/O, as CPU-to-controller DMA address translation is not yet validated.
->>
->> Use sdhci_pltfm_init() with default platform ops and
->> sdhci_pltfm_remove(), leaving bus width, clock limits, and
->> card-discovery constraints to the device tree.
->>
->> Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
->> ---
->>   MAINTAINERS                    |  1 +
->>   drivers/mmc/host/Kconfig       | 10 +++++++++
->>   drivers/mmc/host/Makefile      |  2 ++
->>   drivers/mmc/host/sdhci-at550.c | 50 ++++++++++++++++++++++++++++++++++++++++++
->>   4 files changed, 63 insertions(+)
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 1164152dc..9d02a79a2 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -25858,6 +25858,7 @@ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
->>   F:	drivers/clocksource/timer-at550.c
->>   F:	drivers/input/touchscreen/at550-ts.c
->>   F:	drivers/irqchip/irq-at550.c
->> +F:	drivers/mmc/host/sdhci-at550.c
->>   
->>   SIS 190 ETHERNET DRIVER
->>   M:	Francois Romieu <romieu@fr.zoreil.com>
->> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
->> index 79bfc425e..72e7c279a 100644
->> --- a/drivers/mmc/host/Kconfig
->> +++ b/drivers/mmc/host/Kconfig
->> @@ -1125,3 +1125,13 @@ config MMC_LITEX
->>   	  module will be called litex_mmc.
->>   
->>   	  If unsure, say N.
->> +
->> +config MMC_SDHCI_AT550
->> +	tristate "SiRF AT550 SDHCI host"
->> +	depends on MMC_SDHCI_PLTFM && OF
->> +	help
->> +	  Say Y to enable the AT550 removable SD host using programmed I/O.
->> +	  Firmware must configure the peripheral clock and pin multiplexing.
->> +	  DMA address translation is not supported by this initial driver.
->> +	  Card discovery and bus frequency are configured by the device tree.
->> +	  To build as a module, choose M; it will be called sdhci-at550.
->> diff --git a/drivers/mmc/host/Makefile b/drivers/mmc/host/Makefile
->> index fd043afab..6f7b0dd14 100644
->> --- a/drivers/mmc/host/Makefile
->> +++ b/drivers/mmc/host/Makefile
->> @@ -115,3 +115,5 @@ endif
->>   
->>   obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
->>   sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
->> +
->> +obj-$(CONFIG_MMC_SDHCI_AT550) += sdhci-at550.o
->> diff --git a/drivers/mmc/host/sdhci-at550.c b/drivers/mmc/host/sdhci-at550.c
->> new file mode 100644
->> index 000000000..c1f7399ad
->> --- /dev/null
->> +++ b/drivers/mmc/host/sdhci-at550.c
->> @@ -0,0 +1,50 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address equivalence. */
-> What has it got to do with PCI?
->
->> +#include <linux/mmc/host.h>
->> +#include <linux/module.h>
->> +#include <linux/platform_device.h>
->> +
->> +#include "sdhci-pltfm.h"
->> +
->> +static const struct sdhci_pltfm_data at550_sdhci_data = {
->> +	.quirks = SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
->> +	.quirks2 = SDHCI_QUIRK2_NO_1_8_V,
-> But you are already using "no-1-8-v" property
->
->> +};
->> +
->> +static int at550_sdhci_probe(struct platform_device *pdev)
->> +{
->> +	struct sdhci_host *host;
->> +	int ret;
->> +
->> +	host = sdhci_pltfm_init(pdev, &at550_sdhci_data, 0);
->> +	if (IS_ERR(host))
->> +		return PTR_ERR(host);
->> +
->> +	ret = mmc_of_parse(host->mmc);
->> +	if (ret)
->> +		return ret;
->> +
->> +	sdhci_get_property(pdev);
->> +
->> +	return sdhci_add_host(host);
->> +}
->> +
->> +static const struct of_device_id at550_sdhci_of_match[] = {
->> +	{ .compatible = "sirf,at550-sdhci" },
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(of, at550_sdhci_of_match);
->> +
->> +static struct platform_driver at550_sdhci_driver = {
->> +	.probe = at550_sdhci_probe,
->> +	.remove = sdhci_pltfm_remove,
->> +	.driver = {
->> +		.name = "sdhci-at550",
->> +		.of_match_table = at550_sdhci_of_match,
->> +		.pm = &sdhci_pltfm_pmops,
->> +	},
->> +};
->> +module_platform_driver(at550_sdhci_driver);
->> +
->> +MODULE_DESCRIPTION("SiRF AT550 SDHCI PIO host");
->> +MODULE_LICENSE("GPL");
->>
+>> Try it with an agent harness. If you do use my tree over patch set for
+>> up to date version, which is just bug fixes because uAPI is good.
+> 
+> Cells is neither enforced to use this. My Cells example was to
+> only so what is imaginable rather than what I think it should
+> be.
+> 
+> There are two possible futures here:
+> 
+> A. Cells would use runs.
+> B. Calls would not use runs.
+> 
+> In the future B, it would be quite likely that Cells ought to be
+> for more data center centric use cases and fbrun() at the other
+> end. Nothing wrong in that.
+> 
+> Cells is not designed for what fbrun() is good at, and that goes
+> in the both ways.
+
+I suggest to stop talking to yourself on the mailing list.
+
+It annoys people.
+
+To the point that I will put you on my spamlist if this continues.
+
+-- 
+Cheers,
+
+David
