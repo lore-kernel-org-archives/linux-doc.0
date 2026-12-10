@@ -1,109 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796932793;
-	b=sWDDaCeaH5xhhZSs/wzTP8m2NXE8W5X+mZcjAaZITnASTYMx4a3r1htXczx0ETpYuRGI
-	 9vtbxYAE8xbId+B7Qa7VLRkU7HCCDLftDLUCIbbwxxm2lDH9g9FkYBp/RVYkxRsL6UYlh
-	 kGnk+xTB/ipd8orc2PhkdhdGtfw0qlx+zxy1STa4RUNhxc9xdAARfmcbiOFp0E48f1vCy
-	 TFDeyC4J9IZzh3Vggq0oaHLBJ4bD0FOhUcE1qAeEYBTZ1iLlefwnq97QuWWFYnT4rE1+6
-	 5XumKw5AT4xFXSVo1t2LaEotmBoLQA6S7iXWXAEfi5hrSB5nstJEBWlCBoLwEr02b2Q==
+	t=1796933454;
+	b=rfQinzH9dUi7/iurFXVMCtHkwA2laQcf9IZvnjwML6gr6UUOHOpgt7N3GxWkB9AnsB8c
+	 DZYsLMNd8b5s0E9GvfLWYHWmXlQlnOTB82KJVfD5ceqhPsF+9YJQPLAXMqXxeROxZ34Bu
+	 c1axqixbjjFS/MzejP3k60mRMF58E4M6af16D7vORLKEaM3Bg9ZeKmaScLqLerlqhFXQd
+	 8N5dcrinZCbus4cPwAqwzbRKLTXFMVqnB5cSu/yr1a51iOgA2qPzdhsxPup/kXYZ2oBEH
+	 6G+igbNx+T4sje8kWRPCb938FO48AjVHlTul26WmH4QT6KWGA+/2vAb0G0SSjeIoL6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932793;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YIO7ClUoEWsu3C5Lj/NV3pJODmfxiCWl1XmNjrw5vxY=;
-	b=sTH4QcBVzPNTbmZsZumE4hHOV5R6MksNXI7MqPLYpUglS3e/roKk0inPJRn1i4CeI6Nv
-	 8XSa6Hhw2FRNbLoho42PrU32BuG4pon8p1MY8eWwNA7QtVCIvQzhQSn/hnJArKCupzxN8
-	 jgTGIjX1lDBHSTbOovCKrO2nxkY0N43U4C1mLbUUKR68yqgug2nIAast34JZeWXsYkQLR
-	 Np7Exgv2OY1X4S4rI/eR7k5vigxFveb+Ci10c5VxHTdBmyxIOnVeOVd8iNBMU2KP2iq+W
-	 CEoQjLjpt4UIsj8x/thzdA+5h+KFVM72/mC3T0f28DOnQNEjf1g2+GFXZgNzJCARx1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+	b=U85dgXnn1H1Hx6jB5szqzv/GRJ6bOqrE2T6iF0OEFV5LogSZcVDBZfqJ4ljgB4ccBjTb
+	 1BlYGzJT+U4NYVN0LV6dU3QYVmDxJtsOiGxZVRZ9OwQCj+HcOuLHQeY1bTSyrvq0FrZn0
+	 RGEKhfzIFPf49f3KF/7vyYUBcmEBobW5dhJ8/xg5JIVlHkL7CPDz7IvprquPprj64rv4R
+	 eIw64veXx3ybbr0WheFMToFmCGtBcG1p6exHKSXQRK7dRoXxzVt7DWW8gs97wA6/EJvJ3
+	 l+rJ4yFtNpGbY0m+gW3bnNIhwKS+ezSktNE80s/odw73InEc0omyxusMAXRECgFTQcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=spKs4ID2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.15
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012015.outbound.protection.outlook.com [52.101.48.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC71C606A33B;
-	Thu, 10 Dec 2026 19:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC71C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F491606A31A
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F491606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=spKs4ID2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XK18IDjsb0nbcL7+KZIp+kXeJfSpz4S+cGhPq4VcP2IIwkMkVmfEK+Vqm/V3rrV/d+RJJ2ShuDnAQjWz7ooBrOVZm8M+lLm7j0PlELYfo1/bv7XWea5rX209fbj5xsEsKQ7I8FrTzhwx6m/KC7RE9IQBvf7cfNxGjLiypyvfU/XAQLXMaaFA6uUT6YNsDtDcUS5G56UBFdGDrN2psPtZ/IKaYqdiqHaoCg07crzIfX8z06XfZABciCNrJD6FSjswb9vOHyQmhZH0MQ4ZrteCELKUjZ8Pho1xogmrno7Yo+Z3YuvePpyuGOe7DgJWnv9JtkuLsXd833tPFvHVBpA2qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YIO7ClUoEWsu3C5Lj/NV3pJODmfxiCWl1XmNjrw5vxY=;
- b=ngbRD8pxLmaT/+gLdOTIwE260B6mGKPv8126vHosK3hS+XZU/HlAzBzGvkbpmqR2UHvACepW5VZq4ybkSh99v4lo7fjPnOJ/sqb2D/fibhp201IOgJH1PFn2cyTlJ57bTfEAQeyQtgeqWzO62BnLSr/DQQzTMoqG1YJEqYwdIPaIP8OQSfUp/F+h+sou41WacmxPUb1HrMacmUHvYqVx/xl62F5ccbh8QMN7m+m8mAC8qcqT+/zf7S3G22/9bthhT1071vqPdItrCKPn6e7k9kEZSqXk/++WujdnrVyUPNWKQU8YQ5mH+kGVHwdPvLExBBrc9OBOO/Ek9XkI+nYhEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YIO7ClUoEWsu3C5Lj/NV3pJODmfxiCWl1XmNjrw5vxY=;
- b=spKs4ID2aLiRZo29HxMW8BMFEGNoXsx636xk+uZrrkFsNIjNgjMBPd8xylK0SIOZSXSoxY99th2j0VPRBuVAA2FctQOJNdGhUN2ldSVKF25ZxBIvhG6HZMoQFoQoyCtrA78KSsLwU6fs5v8nIJl5FqrtKxQvpzD51LOmrpVes/U=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by PH7PR12MB8155.namprd12.prod.outlook.com (2603:10b6:510:2b2::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 19:59:39 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 19:59:37 +0000
-Message-ID: <9a2187e6-d544-4246-b19a-5c00062466c4@amd.com>
-Date: Thu, 10 Dec 2026 13:59:33 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 12/19] fs/resctrl: Introduce kmode_cpus/kmode_cpus_list
- per rdtgroup
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <918bff3f72298c9f0925831498237b6ee975a71d.1794437052.git.babu.moger@amd.com>
- <5182827e-28e9-4241-a96f-eb42175ec6d3@intel.com>
- <afc1985e-c061-4b74-868f-13325ff61e28@amd.com>
- <ec1efb17-c270-42da-b43c-b5745b97be4d@intel.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <ec1efb17-c270-42da-b43c-b5745b97be4d@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SN7PR04CA0119.namprd04.prod.outlook.com
- (2603:10b6:806:122::34) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so196a12.1
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:10:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796933453; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dtl39QM4JxKmK3LsgmhmePIxson1J/cYWEayd7F3v6PI23CmcE6KnoLGgouRvx0qHw
+         ViQIfkUK5jgq7t9SWIM/Vssh91hj4QgUtJX1lgmsg7BSJ/Cng51CJC2SIR9J9xD+wUsX
+         NQ2K0zZoZPNoKtRetN5r40UhCpU04XdJOrIDWNWQe79w7E5Oqb8k3DRmEb5wkroIsBZD
+         PrMSxklF1me1R+VfuEjGeXb4nxzhRNzlVn/7loTD2PsomThqImxQcWdVchlYglUg+3mP
+         Cd5vU8K7BAHgRAavZ1VLgkjU5vzpZD8bovsA88AztHsIjfI2RYcqjDUIg1QAurfoDRfT
+         22NA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        fh=Zn8evC9rCwsH5n54Y4yy+gGCdpLlw9ABvK9nCvwJpEA=;
+        b=qS/juJW+gLD8oOJ4I34RDbxj/a6M9S125ABb5B5La1gnDPTIXO6hYedzmKOI6YM66E
+         iwVhbQKbZBWt2CkaZebSVf/ttUPEVuhATODf2QchzUgl6qTyj8EJ0Zpg8ETjUmt2chG4
+         5Fttqs5KlIxHkt/K3nnv/F28Qba9C2+8JMO0Qr8kc52Qk/dltO4W/OAzVAdpM4zGhhk/
+         /wEEulh5fU341NNF6XRHpgfATkdQfJmgYfa6L8VZp+wAlJkQkGJpK7aCVD0Kz8zS1Oe3
+         mjGmIojca9D/WN0YsZN61BTNdjnzsTCTNK/gEMk3GgLePYlMVGCiwDYSHNUg99nys+7x
+         KC5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796933453; x=1797538253; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=Z+dslCaRO+SnC4hBJPnWio8otwv5kdlHGyZ/PkIzKqBncGZIYHEM2obJqYMrMvzsz9
+         qsEh2ZqI/9kmd6juwcWD3JsCtb1DbcTjYlCrchJtUM94afd3/CHTPabhIU3jc/Bvb3uy
+         XMQbjdvDLdvM9TyM/3ih+FWQ0QHGOVIOADpB2Pw8E+e84vBvfEzheHjAKRWJh8vrt0yG
+         RWNv5VrNPjHPV4UTzFqq4eJWsdi+IOwaKbd28BhJYvGqe+Dtzy2bBrkmqDpz+x8ABhHv
+         hyS4LswH1eHYqYMHIyZc5HNbgSa+3GMPTPy6ACzZf74XtdjAvkfYcelp+twBjx4UP8b8
+         CRIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796933453; x=1797538253;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=kwyYn5IM96QLAzanMFp4nE+QTgAtIZStJGn86bhRChGJMWQlpctV5hRTvFm/MOrZ5a
+         kMBmgbcc/PkndLaammjX4zN41o/O7RvVzYdM6e9eYr4t8E1ATVmAPxbl6pxuPdD5Mgk8
+         yVEiFJ21Aqz0XdgFaCSMnU0k8Iy6DTuK8ZwSf+EEQ0Lj6cYfUDgsqD3I4PUZIH+riOrR
+         kaObSvdDymt1YY6liJ5O8vwosBH4OmKnKIheQ5HVLigM6aWaVVowFDWHycbX4lSGQG3R
+         KMeLNL9pMJK/XWbqhJ/WJVy8gdJ89DL7Fnsq4ikKEm+Dcal/I+FQQa+oRh4YM4OMpJhI
+         dw9g==
+X-Forwarded-Encrypted: i=1; AL+hErHjjGpzABgsIS34X8IFFIyb8aMA3ciXsCG/3HBb0EhwnyJrdUhmTtta58AeywgOaLgM3MPvJZ9Kjm4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8VEHFR6KMtJvSx5v7ZFjKf8WM6lFoLruZpytWjSM6Y1yVlUl8
+	U9uXwbfoTWPNQgRlxRbuHGTAHf0xxY40miypNXBwptvtj+yzs96JRzY5LlmtGFAxdd1H9BfH2Cl
+	P0imFwFULgOZcqGBJCrVmxQ+JipnRI7IItLkce3EJ
+X-Gm-Gg: AZFdTZfSC7lFdnF/W7G4ykCcMZdLAIwatsgw4NzvTbhQ/gJ8KCcwEn8RqnO0yBIfZcI
+	fQVT3JqYRNADBSWSDwJS5sPgxZ1wzHJrdiM/1ybsi7V0kq0lzYtoU0fvBWM2ljxS/tgvswPt0/h
+	TKXeFzent588RjoTWjNPoNNjfHu29iAmqnw67vF4caPYRJ9N2/ro2kUslJCGiD37ce+IN0Ccl/d
+	y1oF0MiNBDVbQ17oby+uXBJv31jQ1vPF0L68an6ICkkIOSiUlSL0aDDYqtx4bv55bpK9/+ZwOzP
+	I2Fm5MlMuEiY4H9nR5E8Pj6DsKgVmZTVFY3tMgTyUZ9JxA0VfDJD3i2KOalf3FGeElWdM2LLBBW
+	+ahJDKHpy2vZss6xObVEUSG0MgqRBZ2bY8165tbprBAAoKlhhwKkSFFJVMzrzRmRGe2VXicBW1J
+	VzsjPKmnxbkI0LtWUJsomBpanewDkVAgYfsibhbvdjotiyQRXdTOfUzEsg/28fJHRBKZlNBrOa6
+	Mx4J0K+7p9WBx6rtr4=
+X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
+ 4fb4d7f45d1cf-6c17baaf704mr6691a12.11.1796933452366; Thu, 10 Dec 2026
+ 12:10:52 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -113,147 +106,199 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH7PR12MB8155:EE_
-X-MS-Office365-Filtering-Correlation-Id: e751add5-3a02-4d40-2ced-08df56f81e65
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261009223027099003|4143699003|11063799006|5023799004|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	f5O4T+GX3UYUekWdiZNMXT6anjTNbKnm6y02tD6IA0scZ0WPPumNipZyiqb1yoPqB48letlmGnAcWSSIHShQ5g8RY+fctgc8SnCRyRnNH6HS2xdpD4a8pY/SdDmkbvQOawSA6H7RfR/pG2sfVS101aZtepcREt1h9F7/pZWI/HBFFmfP/Wa2kQq6nG1RVnR1+JUNhRmnCGdJZ5UqDnShrdHjnVg7f73WUuuUVIdgosOEULwBc7z+nnxw1NkTYFVtaL90lKGIPdE9ZcaOaPE3CPFqEmhrXBzDluTgpn66a9s5lBiFPwYLAFPo/4KFWG8Y7uU5Gu9fmx8+DUVoz16ZbKdzR+waqRLJh27Yo0KuLAzrXJF2V3KNiQffwsNKZujqPV2mK/zNKYJoCoGIjAlYTwko3PVzTc9aAVxQFmPjREggaDY8x0Ta09ozGRIgwHRPflNZg5WvTV/Mnt1dGOpimhJbNrTyq73Y8qJSybqngXAbxw5Rv9C7wwofM0fbnn9LftbGTXJy8aieb7IJ9KjMVIEVrVGM/byLq3xOQmlC0i1zSAlQBWbr0/OkCMwudSJaaS5UFNbK9UzAN4eN+aNolrflGSIlLiuWkBZH6C1ilKrB9qqWBvLSVTUuc6pGcLqlPEq+oNYUYOF3jLl3+DDKvGqpHl0u7jl3ztOIkNzXScY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UnkyOXQzVHlEM2lFbVQxa3pRQ0VrL245d00zY21jYWVKbGJpVm56TUJiaTdx?=
- =?utf-8?B?RGFBYWpKZVRmY2pqS3FxbjN4OEN2UXh4eHBEbkljWTNvL2ZIN0JaMXU5VEth?=
- =?utf-8?B?MEFGTG54TTVMQjNmK291alZVd3dhakplc1pqdVdNT2VqdzVHdjJub0ZtbGhZ?=
- =?utf-8?B?aHRYREtoSWM4UU1LM2NmaTVYY3VDeUFJRDdwdklXeGtjZTVNdzlsZTNnR1RP?=
- =?utf-8?B?czNxQnYzUk9EQTVhdHhwL3pES2RQd24vS1dRZ1JRYVJUbFlqbFp5anJ1OXVq?=
- =?utf-8?B?cXlsNWE2TktvaWl4TEpySFRzamVYNm10eDNCMmF4R0VLdVhTQ1ZYV3BlZ1lx?=
- =?utf-8?B?cTloMHFwU2xocXV3dE5BSFJySHpTMHlFRzhXc25BczRMdVQ3TEZsNVVKbTRW?=
- =?utf-8?B?Y0RVclYyNE1GUDdOdVFFODEvYS9GcWo4VXY2SktybHB0dnNiTzJXc2lydzF0?=
- =?utf-8?B?d0xJc0d3Wko1QWQ4aDJMUkwyUUJGY0kvT3JSSjJGQy9EVDE2eGUxKzFnSHFX?=
- =?utf-8?B?U1ZIMnpVZXJuMlVQRkQwZXZlKzVXSjNhcjROdHUvUVl2MWkzSUQ1MTd6SGNH?=
- =?utf-8?B?Ym1TY0hLeGpZM3Q3Z1FCcVd4YlZpUHYvU2gzVVRZcDZ2SEo0NkZyQ1IrNHNG?=
- =?utf-8?B?NjRja2xScVBJeW9Kc0w4c2d3a2dEdzNqZ0JQK2dzdER6SUd1d2d2eXBJZWVx?=
- =?utf-8?B?NFJuV3R5WmZYRVllcFR0VFU1QWNJbFZ1cEE1QjNUM2JQZktNSm9RZzNnSFV3?=
- =?utf-8?B?S0wxRjFrSVo5QmMrV21hZDZRWkNSd2FoaXI1ZkV3VGx2aUJObENrcFRiciti?=
- =?utf-8?B?Ulo1cFA2MElxN3ZaTGljM2lQaXczeFBIcHVHMElST1o1RElZb2RaVFB1ZkZO?=
- =?utf-8?B?ek9RSXBnVHZmV2hVQzBOVGw0cDZGQ0t3aHJCMTBhbDFOUzNjSVlucjBlM1Vs?=
- =?utf-8?B?My9tT3pqdjlhVUJVOWZhaGlNK3JUYnRCSXVDL1RrWFZiV0NKVGw3MTNLYTZw?=
- =?utf-8?B?R1NBOHJ4M0grb2U4QmRLZDl5M1dzd2VnZFBTYXRWTEttSHNtTmx3Z2tNSm5R?=
- =?utf-8?B?alFqZUNNRVJSOUFsMlhNZWpzM01hU1h3L0J4VHh1cEkzbkZmUXVGeEhpeEtX?=
- =?utf-8?B?S05TZ2xZcE1ydVJEcXdZeXZranZxb0JGTU9pTGFoQ0NGYU5RcWlMS2srakw2?=
- =?utf-8?B?VURGWCtZRDRBM0FiSzAybkE5SWMrOENLTDM4WXVNNkUyRnJWbkl5U2s3V1gz?=
- =?utf-8?B?RTlKaUwvbzhCaDdOVWRlYWVsNmJQbGhkN3hsMkxITEV6bmUya0RBbVZpQjcr?=
- =?utf-8?B?Z2FBQy9hdGpzMHkvSnRQRDlpcnFjTU5tZkNIUi9hcC9KTWJIZjAwSUFJRVhx?=
- =?utf-8?B?RnhXeVl5RVNVYTdMdFhVT1NiMXpyUWNyRnR0eFMzTC8xV0RYUUt4Tlh2cFB2?=
- =?utf-8?B?QkpxM1NCY1pyYnFRL2FFYVR3ZE1DazQybVV2dEdtdmRmTUlveVpQR09MS2lj?=
- =?utf-8?B?RkN2YmlJcFFCc3NTd3ArbS9yOUpGS0JickRVdE9JNm8yTXRUTGM2Z29sdjBP?=
- =?utf-8?B?di9udUFSUmsrTmxyN29wc2RUaSt6WDJYdVpOTk85WklTODRoYlladFUyQXAv?=
- =?utf-8?B?cGNlR1NNM0RLNlBQcytDMU1BQ2IxQWREQllHTldvN0NqMXlPM2tqZy9nMU4z?=
- =?utf-8?B?SURoRGQ0UWNpUEFrdmkrS29YTDFqaUVyRStOd3VWajFVR0ZEYW9zem51alhX?=
- =?utf-8?B?SUZ2QzlSV2oyWGpYZEhFWkdtR253MkN1aFJ0MEZHZ0s0YW8xQWVYaGQ4dmU1?=
- =?utf-8?B?aUJCdWNmQUdyMVZIS2dXM0dXa29Lb3kycTlPTU5sQWJOYXhwY0RuUEtLYmk4?=
- =?utf-8?B?NTFMN1FyRnd2WC9JSjFYNkR6NUxiSFFTTG16MU1kMCtSeFVtRVRjQ3hIaGl0?=
- =?utf-8?B?am9KSGhway9CUzlJT1p3MlpNd2oxTlpHck1tQmNDbUdrSzZhd2NOZ0tzdHBR?=
- =?utf-8?B?RmxEd3dPd05MK3NTcXN5RDJMSktEam0wUEpXOGNTYk1Lb0IzcUpMWi9nRDBq?=
- =?utf-8?B?OW02cEw2TDFseTJzdGU5dUZBUXhmOU1OUGk0WVFJQjlHbEJzenp5ZkZtMFNC?=
- =?utf-8?B?MEdSdHkwUGt5YzNRQWd4bWZmLys4d0Nha3A5dkxzZTZYcWFZaTZ1T2MyZUti?=
- =?utf-8?B?NGhCZ25lSVdMN0lzSVlvRndYRUtDeGJGRThZT3hoR0hUNlFZTm5ndFdXWkcy?=
- =?utf-8?B?MkF5N3ZrSHI5YzgrSEtvb3lxRnUyU3RuRTU0Mk8rRE5BVTBSbUJ6cnVnbHlB?=
- =?utf-8?Q?PFjscHbqDgH9LYJfHI?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e751add5-3a02-4d40-2ced-08df56f81e65
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:59:37.3766
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TGjm+BNmAbtSNSsZvy4jNq4H0h1xyHkUNckenPn5JI8GQ3goPYS/Fkuy6j0I15Lf
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8155
+References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-3-bjorn@kernel.org>
+In-Reply-To: <20261204162723.755897-3-bjorn@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 12:10:40 -0800
+X-Gm-Features: Aa3M54qGn2FioqVew3S8HiwIFg6P946DxYptaOZDKeRwEBPwsmXih3j2Qd1KvYw
+Message-ID: <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 02/15] net: Add memory providers that only
+ feed XDP
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Reinette,
+On Fri, Dec 4, 2026 at 8:28=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
+org> wrote:
+>
+> So far, the core requires header split for memory providers and
+> refuses native XDP next to them, as they serve payload to the stack.
+> The AF_XDP provider later in this series feeds only XDP.
+>
+> Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
+> both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
+> install fails on others.
+>
+> The provider takes no lock. With the flag, the driver lets one context
+> at a time use the queue's buffers, its NAPI or an operation that runs
+> only while that NAPI cannot use the rings. It runs that NAPI once
+> after the queue starts, so that a queue that starts with FILL empty
+> asks for a wakeup, and passes the buffers only to the queue's AF_XDP
+> socket.
+>
+> Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
+> its page pools exist.
+>
+> Until now, classic zero copy could not bind next to any provider of
+> the device. Refuse it only next to providers that block native XDP.
+>
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>
+> Notes (v2changes):
+>     Changes in v2:
+>     - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
+>       call before the page pools of a queue exist.
+>     - Refuse classic zero copy, also through netkit, only next to
+>       providers that block native XDP, so that it binds next to an
+>       XDP-only provider on another queue of the device, in either order
+>       (Sashiko).
+>     - Say that the private data of such a provider starts with its
+>       net_iov area, and that a driver that sets the flag lets one context
+>       at a time use the buffers of the queue and runs its NAPI once after
+>       a start, as the provider takes no lock.
+>     - Say in a comment that the core counts an XDP-only provider as
+>       unreadable.
+>
+>  drivers/net/netkit.c                    |  2 +-
+>  include/linux/netdevice.h               |  1 +
+>  include/net/netdev_queues.h             |  1 +
+>  include/net/page_pool/helpers.h         |  4 +-
+>  include/net/page_pool/memory_provider.h | 19 +++++++++
+>  include/net/page_pool/types.h           | 23 ++++++++++-
+>  net/core/dev.c                          | 21 +++++++++-
+>  net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
+>  net/core/page_pool.c                    | 16 ++++++--
+>  net/ethtool/rings.c                     |  5 ++-
+>  net/xdp/xsk_buff_pool.c                 |  2 +-
+>  11 files changed, 126 insertions(+), 19 deletions(-)
+>
+> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+> index 82e608e733d9..b1f8e3b9292a 100644
+> --- a/drivers/net/netkit.c
+> +++ b/drivers/net/netkit.c
+> @@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct =
+netdev_bpf *xdp)
+>                 ret =3D -EOPNOTSUPP;
+>                 goto out;
+>         }
+> -       if (!create || !dev_get_min_mp_channel_count(phys))
+> +       if (!create || !dev_mp_blocks_xdp(phys))
+>                 ret =3D phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
+>  out:
+>         netdev_unlock(phys);
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 694b6d29f680..9e542d793df7 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
+>  u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
+>
+>  u32 dev_get_min_mp_channel_count(const struct net_device *dev);
+> +bool dev_mp_blocks_xdp(const struct net_device *dev);
+>
+>  int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+>  int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+> diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
+> index c5335e935b7d..813388778797 100644
+> --- a/include/net/netdev_queues.h
+> +++ b/include/net/netdev_queues.h
+> @@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int =
+rxq,
+>                          struct netdev_queue_config *qcfg);
+>
+>  bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rx=
+q_idx);
+> +bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_=
+idx);
+>
+>  /**
+>   * DOC: Lockless queue stopping / waking helpers.
+> diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/help=
+ers.h
+> index 28635ce9454e..e3cca0a8efa1 100644
+> --- a/include/net/page_pool/helpers.h
+> +++ b/include/net/page_pool/helpers.h
+> @@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page_=
+pool *pool, int new_nid)
+>   * kernel. This will only be the case if user space bound a memory provi=
+der (mp)
+>   * which returns unreadable memory to the queue served by the page pool.
+>   * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
+> - * this helper will return false. See also netif_rxq_has_unreadable_mp()=
+.
+> + * this helper will return false. An XDP-only mp is unreadable here too,
+> + * though netif_rxq_has_unreadable_mp() leaves it out, as its queue need=
+s
+> + * no header split.
+>   *
+>   * Return: true if memory allocated by the page pool may be unreadable
+>   */
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_p=
+ool/memory_provider.h
+> index bceb5f7740e2..ae300f9504d0 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -19,6 +19,24 @@ struct sk_buff;
+>   * Per-provider custom logic must be delegated to memory_provider_ops ra=
+ther
+>   * than handled directly in page_pool core code.
+>   */
+> +
+> +/**
+> + * enum mp_flags - how a memory provider differs from the default
+> + * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the sta=
+ck.
+> + *     They back the RX page pools of the queue that set
+> + *     %PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, an=
+d
+> + *     native XDP may run next to them.
+> + *     XDP may read them, but userspace may write them at any time,
+> + *     so the kernel must keep its own data out of them.
+> + *     The core finds the &net_iov_area of such a provider at the start
+> + *     of &page_pool.mp_priv, which must point to a struct that begins
+> + *     with one. The driver uses the buffers of the queue from one
+> + *     context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
+> + */
+> +enum mp_flags {
+> +       MP_XDP_ONLY             =3D BIT(0),
+> +};
+> +
 
-On 12/8/2026 11:30 AM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 12/7/26 9:48 AM, Babu Moger wrote:
->> On 12/1/26 23:00, Reinette Chatre wrote:
->>> On 11/11/26 2:44 PM, Babu Moger wrote:
->>>> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode allows CPUs to use different
->>>> CLOSID and/or RMID associations when transitioning from user mode to kernel
->>>
->>> (same comments as before)
->>
->> Ack,
->>>
->>>> mode. When active, it is enabled or disabled on a per-CPU basis through a
->>>> backing resource group.
->>>>
->>>> Add kmode_cpus and kmode_cpus_list to display the CPUs in a resource group
->>>> backing the active kernel mode.
->>>
->>> This does not sound right. Without this feature each resource group could
->>> have CPUs assigned via the cpus/cpus_list files. "the CPUs in a
->>> resource group" reads as though it refers to these CPUs?
->>>
->> How about?
->>
->> "fs/resctrl: Introduce kmode_cpus/kmode_cpus_list per rdtgroup
->>
->> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled per CPU. All kernel  work on the CPUs where it is enabled runs with the CLOSID and/or RMID of a  single resource group. The mode is enabled on all online CPUs by default.
-> 
-> By default RESCTRL_GLOBAL_ENABLE_PER_CPU is not active.
+My gut feeling is that this is a bad violation of layering and
+separation of concerns. mp's are meant to be (and should be) dumb
+memory providers. Even the pp - a higher level allocator - never puts
+restrictions on where the mem allocated from it goes :(
 
-ack.
+And what does 'they never reach the stack' concretely mean? Will these
+net-iovs never be part of an sk_buff? How are we going to make sure
+that never happens in posterity? Add checks to every callsite that
+adds a frag to an skb that it's one that can be added? Or is there an
+easily-maintainable way to do this I'm not aware of?
 
-> 
->>
->> Add kmode_cpus and kmode_cpus_list to the resource group backing the active kernel mode to display the CPUs on which the mode is enabled.
-> 
-> Above does not describe what this patch does.
-> 
-> Above describes the end result (with all patches of series) instead of what this
-> patch does. Although, the new version you are preparing clearly does more and I do
-> not have insight into that. What is missing is what this patch actually does: files
-> are created hidden so nothing actually shows them (this comes later), and the CPU
-> mask is not filled in.
 
-Sure.
 
-> 
->>
->> Only one resource group backs the mode at a time, so keep the CPU mask in struct resctrl_kmode_cfg instead of in every struct rdtgroup.
-> 
-> "keep" implies that the mask already exists somewhere.
-> 
-> "keep" -> "store"?
-
-Sure.
-
-> 
-> Consider example draft (please improve):
-> 
->    The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode is enabled per CPU. When
->    activated, all kernel work on the CPUs where it is enabled runs with the
->    CLOSID and/or RMID of a single resource group. Activating the mode enables
->    it on all online CPUs. User space needs to know on which CPUs the mode is
->    enabled.
-> 
->    Add kmode_cpus and kmode_cpus_list to display the CPUs on which the mode
->    is enabled. Create the files hidden in every resource group in preparation
->    for showing them only in the resource group backing the active kernel
->    mode.
-> 
->    Only one resource group backs the mode at a time, so store the CPU mask
->    with the kernel mode configuration instead of in every resource group
-> 
-
-Looks good.
-Thank you.
-Babu
+--=20
+Thanks,
+Mina
