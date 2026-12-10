@@ -1,72 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911766;
-	b=nO78tMKzArS0DcqkqVg+tZ2OP0q410guLCmdtXz0VYai+KVbOy+ZX07kybWuUsbdr4j+
-	 4FPMK0wuh9oKRAL9HqbdgTWp5z0pi87ulUttASgXZHC7wID6rF/xZJGZeoFwyyWDGnN7b
-	 bukKmQmdQkZAuJmHITE4+3+flepx30Q0i6+M6DL8a3KqPRGM7JwYy/G59H2chBr0skc0u
-	 c+EPQbhetxdtXeSttJJJ56v/sXs6LPnjBqqH4qHaueVJiE3H7DYrKhVRKSuRr2hVR634g
-	 cmHCUcQvqeuziUSwCl+RSYyWKAtcWDB2aTcBFQR6plLVtDDxma0/0neJkC8YdDOus4A==
+	t=1796912021;
+	b=gHR0uxY1R4PAuoEcN4QTjitQIxeeCHpim6HZ/ZiW2b48+rjoVHBq/MJWrqO+3dmNnzWQ
+	 Q5c4ThTE+VYGrlpy8vmUL7cUOCrjDpt7IQy1dlgmGhGJJ/GeTHOTGgirSXzPTlYC7fM+u
+	 2f1kO3jJ239Bmo+tPQ41E7J6+ABNcpce0KPxi9d2LAP4/r3mRqxSJ4oF+qDQC6yvYl0IS
+	 9J1aKmYAckyQb3l2Vui5j/uyYCCoHHC4KrVwVwQi8VX1R0+cv8a14ijPCMvPgBaaAjxQC
+	 cqHvEGJejXHa+Vpp9/rqC0Ow+XigYNcScLhSwEoFc7iSeduoMQAOTZXiG4yWn9H1sCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911766;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=ZroJI0XjM3Lnj+cmIAtR7avNt3/0zDMuttu/w8mxlXm0I9Sdd2UieRRWHTgjvc+gbiFr
-	 6IG1MBl0VitPjD3bJ+zVHyNsPD3Td21KNPLdKX2JA8J6t7bP37dv5GlFCnv/DKS886YSb
-	 SiXwDtZEw9hjtAFqPdHQDuoDJoKCjzu2HUCXNeZj4jXom+4v5wQXVxNfs333dZLYqbB8Q
-	 F1RUv6y/KAlopveJCuNzLoaRb0K6jmyNWBxpTq/aTPhDOd6zog1EbnJroM0BOEr7Jdhq8
-	 5oaG5d9AovOoRbv/AsFT3HEMW0C6s/nAJnSZoqvDCX1ySg5bXpobN6R6e9TsTd0mMxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+	b=yA77Rh9GiCPSMxVv/TgM25k9658yGJm6I9o93Or/l1chOJIZobU/0sDPcNHiWGUVzsG7
+	 5j1LW02Nw2w6KnWvrPRLw7Y6N60SsyHN9h9ocDjZuyT876/1L0s4aEI/vLmLnb4CfcGTI
+	 I6/RgijHfv69hjIqYPk6Pjv6qJsupnOxW4EM2fXwmh4Ao8ayLq+YAxo0tT7ZOgE2oU9bN
+	 IBbdi03fxKtecFcPcAR3UaB6SCJ/Vdn3BsQCffQiCsAlV4G4RiWSoXuu+ExhVVULD3a5Z
+	 lAyu6Uso0yi8YuCdhWrVERHPYg3rXm36P5Ye0rqTl22p+InvgY7s9HvTEvpM8HQWtEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b18Vr4UV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Edr7R4Dl;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE74606A329;
-	Thu, 10 Dec 2026 14:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F32606A31A
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 14:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F32606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b18Vr4UV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735E31F0092B;
-	Thu, 10 Dec 2026 14:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911765;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b18Vr4UVC6Y9+apaAr6+XFGszpm32gnCl69njhzCOxc5DTLM54GJ/Q9RGOAesYyGA
-	 SjwJI+ZGwl3Bb81eBibC7wHPVAp8nUoj8RaHkkPpwRIXZ7EflcdfLhZuK/jjBnq12B
-	 z6L/gJLsPLbMg2v/yNYuBZ5pazxfTAC20yqYwZ75EFKHq4Q7zdGTHb/QQN/jja647Y
-	 2TqiGASbYmJak2m2/cB4QDeDUYmMTYW7YSwyKovsEOmlyssTTHu3Pgb+uOCJyWcXM+
-	 Swk0EYM+iec7Z1ywMsMkg8bTmJzo/CZrm0CcmJIKvR4+ExxoB4OIhOsd3wtgR6gPtA
-	 ZA1VVOKwp2aKg==
-From: netdev-bot+sinfo@kernel.org
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Daniel Golle <daniel@makrotopia.org>,
- Zhengping Zhang <zhengping.zhang@airoha.com>
-Subject: 
- Re: [PATCH net-next v26 00/15] net: pcs: Introduce support for fwnode PCS
-Date: Thu, 10 Dec 2026 14:09:23 +0000
-Message-ID: <179691176399.3307.15082558715906523796@kernel.org>
-In-Reply-To: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
-References: <20261210-phylink-generic-pcs-v26-0-5d6de3c16e33@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Edr7R4Dl
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so16763135e9.2
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 06:13:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796912019; x=1797516819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+        b=Edr7R4DlD1JWujiA77dsOWU3AerU0bBA9ls0cON1iAFuhjC0NeRcQAukAzpTHP0P91
+         o23DE1K/YZf1AGcU5oCGW2nPurIHlqdkUB4LhSa6n9jxX/n8yGc68pwWnoWbt7xizvp7
+         KquCrYt6696Z+uiMGLeN9UGykkeuFFdXauERgglkAczSEwbZbk+/eQlUHGvbnZ1zqoOE
+         kcGXEFid/o2Abfw1/JHYKB3BjaF8hwjG/3VKKF+KIXbC+8WxmSEMc3mhWr9bf9OJKFKh
+         yojDfTsd47Bod30vML24pK4h8ygy3rc4YrkHDo18HZ/sXSRBWXA7XirjUeBlb+BSdBPu
+         jTeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912019; x=1797516819;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+        b=MIEZp260rVh+33BBc47+0QOsyFVoQNmiIcM/vWSeS+r9HRyApfuMNmzULZKBTgKYAA
+         kX37E2sFKEXgT9k1GUjmVYTTDZ9UY+1zFAx19bRXp50JatdUWwk1j3oUcWMXmkbCabpT
+         /xKZ5HcsKs2T2QjO3vzcfXe18CWZpApQKcwx+bAqyPHbgG3jJzU/f/VJm1kt4bTulcAA
+         AZM5zPoQ4ygrKPj1q5b7ToURejD3Hd0PgSHu40sl+ePlKWUsElxH0YTuBqiAw1Dg2PUn
+         bq8aRfQGcTvO7q5hY3kwyUopFC46MdwTFr8Y5XvYd1zTULRFOuwusdAmrgeA7Xr8JJ3j
+         2QRQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVEcznjo01VX1HflFfTXhWRlGgotuxHkXUaTR74Sr0J663cdWmmZ5gY/tLAJldSVYZhzACAAwmrO4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DMrUvaG2+8Z96uhDzwBsNrggxjM+o06lWWyXm+vWU9tEb6dk1
+	Rmksgbescn2YCNMJC2YwGCJWF62PI3/VgvXoWw2b9WcYM5/vRRZeq5Sr
+X-Gm-Gg: AZFdTZcob5PBqSgxinbsi6lGE78hVbF0oUmEO+8dQWCGa0y5vEWeNzMWIY+a2VokkvP
+	eQ/w5yeWX8NJAvXxmB0dXwGWbSc3QwXbZuoVqZHHbJfjyMUfcBnWiTno4O2OXT4GPa727wwuxdH
+	oh/1GtSuAJElCUFqJqbYqvjV4k4zJdN582/6pEHKAbaHOGfTT4Hk0LSIazwZBBgbnlIcAZbF3U+
+	1lXh6AJikAOi2VP8Giz8zOf5V+HcbvbdT2bgAMFThfIaOtlj7xlXZcZYDMItp9REs/tsP1ewsQo
+	Bs+oDDSoZtad0XOkRPDGzDMWKH5iCRjMBT9JDkBmpEXYSPK9n249U20xWYhFzcYmwav1hMeNzdw
+	rWdHAlBLSEkQeqWvq4m44ty30ZmSBY9C6AmScyx9bpNLX7DL5SSTQrWT31VtstKIStLSgt8unNg
+	Kz44JhiTxN7AJYFxGKKrBv1WlxyKzoUKTXRjp6S54xnhaoNKo+fjY+9KxjMJAfyBjhMsbc8yOhT
+	Tk14DMlmN7Eln20eQSMAd68fiD+YppbnJ+DAZ/RsC5c0RAwWtucxRWy6hvWlU2sBYqOF28/mU6A
+	tCBvbulM04w+7ZAAgkiSgpmK5TUJa+XUc8A90kj1LvOAI2JRlj9Uh/MAQZuq82NZ73h+uhXpI05
+	/oAhySENnqDNpz7nZIyGlyRsmadC4
+X-Received: by 2002:a05:600c:17d5:b0:4bb:665c:a078 with SMTP id 5b1f17b1804b1-4bc0ed373ffmr81204545e9.28.1796912018769;
+        Thu, 10 Dec 2026 06:13:38 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([223.123.15.109])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm26137395e9.3.2026.12.10.06.13.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:13:38 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: maz@kernel.org,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Thu, 10 Dec 2026 19:13:23 +0500
+Message-ID: <cover.1796901286.git.haseeb.ashraf@siemens.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,26 +114,120 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+AmpereOne AC04 and AC04_1 r0p0 (Ampere erratum AC04_CPU_14) can invert
+the timer condition when the compare value is 2^63 or more counts away
+from the counter. A guest that enables its virtual timer with CVAL set
+to all ones, which some guests (QNX) do to leave a timer unused, then
+gets an interrupt that never goes away. The guest writes the hardware
+registers directly, so KVM cannot correct this when it restores the
+timer state. Ampere's workaround is for software to keep the programmed
+CVAL within 2^63 counts of the counter.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On affected CPUs that have FEAT_ECV, patch 2 makes KVM the only writer
+of the hardware timer registers:
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+ - CNT{P,V}_{CTL,CVAL,TVAL}_EL0 are trapped in all contexts, and the
+   guest's CVAL is kept in the vcpu. Guests read back what they wrote;
+   ISTATUS is worked out from the guest's CVAL and counter.
+ - The hardware is programmed with timer_hw_cval(): the guest's CVAL if
+   it is at most 2^63 - 1 counts ahead of the counter, else the counter
+   plus 2^63 - 1, and the counter itself for an expired timer.
+ - The value is derived again on every vcpu load and trapped access.
+   It stays valid for 2^63 - 1 counts, but not across a counter wrap.
+   The hardware cannot evaluate such a timer.
+ - CNTPOFF_EL2 is not used on affected CPUs.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Without FEAT_ECV the virtual timer registers cannot be trapped. KVM
+then prints a warning and the guest timers remain affected.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Patch 1 is needed by a vcpu that blocks with such a deadline: the
+cycles to nanoseconds conversion of its background timer overflows for
+a deadline like UINT64_MAX. It is a fix on its own. Patch 3 adds KUnit
+tests for it and for timer_hw_cval(). Patches 4 and 5 add KVM selftests
+for far away deadlines, and for the virtual timer offset and an L2
+timer in a guest hypervisor. These test patches (3-5) are optional;
+patches 1 and 2 provide the fix and workaround.
+
+Testing
+
+The series is posted against v7.4-rc6. None of the runtime testing
+below was done on that base: it used 6.18.29 with commit 49930b1b557c ("KVM: arm64: timers: Compute an offset-applied CVAL from the current count") backported,
+which this series relies on. That commit is already in the base.
+
+Build, on the posted base:
+
+ - An arm64 kernel with KVM and the timer KUnit tests was cross-built.
+   Both KUnit cases passed under QEMU.
+
+Runtime, on AmpereOne with 6.18.29 and the backport above:
+
+QNX was chosen for correctness testing because it programs CVAL to
+all ones, triggering the erratum.
+
+ - A bare-metal L2 test that enables the virtual timer with an all-ones
+   CVAL stalled without the workaround. With the 2^63 - 1 limit it
+   passed 10/10 runs, using the QNX hypervisor as L1. In the same setup
+   an L2 QNX guest passed 20 rounds of sleep, periodic timer and
+   timeout tests on each vCPU. The originally reported QNX failures at
+   L1 and L2 were also reported resolved. Timer checks passed again on
+   an existing two-vCPU L2 QNX guest. A further L2 probe checked all-ones
+   and deadlines around 2^63, including reads bracketing the crossing:
+   CVAL read back and ISTATUS remained clear.
+ - hello_el2 and arch_timer_edge_cases, built from the running
+   6.18.29+5 kernel's source package, passed.
+
+Performance
+
+Xen as L1 with Linux Dom0 and DomU as L2 guests was chosen to measure
+the workaround's impact on normal Linux workloads, which do not
+normally program CVAL to all ones.
+
+The A/B runs below used an earlier revision, believed to limit the
+distance to 2^62 counts on both sides; the compiled limit was not
+checked. Host: AmpereOne with KVM nested virtualization (VHE+NV2), Xen
+as L1, and Linux Dom0 and DomU, both L2 from KVM's point of view. The
+workload was a synthetic 1 kHz clock_nanosleep loop, plus idle and
+CPU-bound controls. There were three runs per kernel.
+
+ - Median wakeup latency: +8.2 us (+5.7%) in Dom0 and +8.9 us (+7.2%)
+   in DomU. The 99th percentile: +5.2% and +6.2%. No wakeup took longer
+   than 1 ms.
+ - CPU-bound throughput: -0.14% and -0.12%. Idle CPU use was low.
+ - VM-wide exits per second, counted in separate instrumented runs,
+   rose by 20% to 38% (33,060 to 44,099 per second in the Dom0 1 kHz
+   run). The counter covers all vCPUs of the L0 VM, so it is not
+   specific to timer accesses or to one guest. An increase is expected
+   from the added trapping.
+
+Haseeb Ashraf (5):
+  KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+  KVM: arm64: timer: Work around AmpereOne AC04_CPU_14
+  KVM: arm64: timer: Add KUnit tests for timer helpers
+  KVM: selftests: arm64: Test far away timer deadlines
+  KVM: selftests: arm64: Test the nested vtimer offset and an L2 timer
+
+ Documentation/arch/arm64/silicon-errata.rst   |   2 +
+ arch/arm64/Kconfig                            |  21 +++
+ arch/arm64/include/asm/sysreg.h               |   3 +
+ arch/arm64/kernel/cpu_errata.c                |  15 ++
+ arch/arm64/kvm/Kconfig                        |  12 ++
+ arch/arm64/kvm/arch_timer.c                   | 157 +++++++++++++++--
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c            |   3 +
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c            |   4 +
+ arch/arm64/kvm/hyp/vhe/switch.c               |  11 ++
+ arch/arm64/kvm/sys_regs.c                     |   6 +
+ arch/arm64/tools/cpucaps                      |   1 +
+ include/kvm/arm_arch_timer.h                  |  37 +++-
+ .../kvm/arm64/arch_timer_edge_cases.c         |  99 +++++++++++
+ tools/testing/selftests/kvm/arm64/hello_el2.c | 160 +++++++++++++++++-
+ 14 files changed, 513 insertions(+), 18 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
