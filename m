@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892864;
-	b=garmaAVzdPirqH13XmvdBslxmAKEix1ThNsbU8IoeDnr2kKY+bhwB4SRrNX3l+49z1ZQ
-	 9Gejbo48088dwhk+X5apqN2VC+VCinPbrP5W1boxYLQvELRzYDFqCbLsiOZRrRECZVrVj
-	 y3qQ7vTq9CNKAF7bs+mB7aICDio9LVD7BVaugw3qIO4+oPhse7v8cK1sAO7ROdxUxD7A4
-	 CqwyvmR00ZbBuOxy4QIVNndiS109F3x/G5+B69G7OjY4PaiRk63RoSyCodM3XQv3h4/Nk
-	 naOe3pzRsDo5xmTYOuNAkszR2CYko4Sxmae+aC7hxsOF7j+KT72dbmaj3Sjv0HKWrwA==
+	t=1796893045;
+	b=t8ATKOwb1DUkMD/7fRvo2FvYORbRQHRhATOQe2uNmCYke8djaSOnb/Uaj0HGuntrgUDM
+	 gJOhtEwKGHBrGRyXzozAte5ULENEB3iMSDyK3BbfKOQbTpECiu1gwI6B3Rtg6DUoetvGU
+	 eL9JvWMzAZjsagtXYEBDgrN8z1YgQH1AQoCartVnyCrCUYMBjsbA0LsTxp1dFREW7bNZQ
+	 EQwUMnH8v01boch9SZyf2Lvv7jQ30I7UBft8yq4M7upCBneWR7MMNp98NmUt+jhnTWqhr
+	 /+p5QMNe29baWNMIXtxaYOusd8lrY1mX8aljVJ7EL+TjkCak9Offeo1okqKFG58ZSLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892864;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=N+h6njREZfbwY1nS/Axy+amayKM26ktFdbwFCMYUoLI=;
-	b=luW+ve212ubGlZKYTvMgZyY8WxZJtF3hiV62tH5tF6L4XZLH8INIlNhZ3FxZncn1zI/P
-	 QATBCPtBa6lXQJu2EXLRbD8SQYoWb4KeLUZ2FgD1KXp+6ELi9LIqAylGjl4d5+PKm0orx
-	 6M8kxoj8vBF4wHYR8u/dPz23LmY1TlDNyw3vku4HHO+RPb3J2xGhujQu79l+PZP+AtQ4n
-	 KYV8SV0hFqRq1eR2u4LQ6zvywtXGZ9nsv0Hr5dZKL5QXyoSaTfWqjpKrgqlY2eY20LBWm
-	 V+K3PHbDujiOuHlDEP5h3AKqtbGCiJFm1ZuEONrIL49J9vuK2bSWZrA8xooelKOtX7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893045;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=awLneXUf/VHBp3+0ELeZnZyPfwGcAiRaTBwhweAsc7U=;
+	b=4KIwegB3qv09sq4+8p7SwvLQgcLQziuC4Lftsc3RA8aHZ+s/7L7bAMM36t5e794NB0tc
+	 SkKMcGEoJr17p4EIalopAR8QOYKAX1tSlkLtRlriOATUxFvVd7W0aaWiqm/an8ggzZxMW
+	 32BtqqSGDAs9HpfiVXlDNUlUIxqdP6XrAQAaUb8OTiP3dLwCDSD2zO16vbW6h6s58MQtw
+	 +fYGyqOCoD4l1J5cZWSHxkjjhn5j7ahmw9GXQS3Tl7Zr4CrIcmxmRfNGAUtoPHL16IqTZ
+	 a+eNzFfKeK84n1WN3w7/GGjpyoVCwsVFYsfoUvilOER4uIKdovhvNQy3Sbu26UtGHBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=XIbENwip;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zp17nUIO;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7DB606A6A0;
-	Thu, 10 Dec 2026 08:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7DB606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B935606A31A;
+	Thu, 10 Dec 2026 08:57:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B935606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=XIbENwip
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 1DCEE270;
-	Thu, 10 Dec 2026 09:51:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796892697;
-	bh=By9IsiR04GQLnTBjiF96QzE+LgCrT/9mbcv8gCJb/Qg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XIbENwipuZ/ZY39Kw8Rp0e9vHLzGyy1F5K3D+Zscd9klLaAY5oECxqLrN1F2ocyq3
-	 AdKjYHGTwVR/Esxjjz8kVibblFMaNBVEOrlI47uRkdu3Kr/R/YJqLRmjSERxB0WSXI
-	 qJJ6UIILw5hPRn0aW0lU+KrMrg28sTrcEjkqII9A=
-Date: Thu, 10 Dec 2026 17:54:18 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Hans Zhang <18255117159@163.com>
-Cc: dwaipayanray1@gmail.com, lukas.bulwahn@gmail.com, corbet@lwn.net,
-	joe@perches.com, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nianlei Jiang <nl@viewing.cc>
-Subject: Re: [PATCH] checkpatch: fix documented location of the BIT() macro
-Message-ID: <20261210085418.GB1523100@killaraus.ideasonboard.com>
-References: <20261210063256.1832615-1-18255117159@163.com>
- <20261210082338.GA1656552@killaraus.ideasonboard.com>
- <6f499121-d5ac-4e4e-b34d-aa0fe6aa4461@163.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zp17nUIO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3B2001A1A0A;
+	Thu, 10 Dec 2026 08:57:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1023C604ED;
+	Thu, 10 Dec 2026 08:57:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4B1E511ED056A;
+	Thu, 10 Dec 2026 09:57:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796893042; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=awLneXUf/VHBp3+0ELeZnZyPfwGcAiRaTBwhweAsc7U=;
+	b=zp17nUIONwktkVT1aYbkfrtKwcKhRUX2oVTbtwATt9kADiCuf9NXq3/l8D8jmrgzppUyJo
+	YPXg4hh+XOqIuFtBmhW79qF1pM0lBSjZyDl3PmD1hrRA8zvY8Ii9C4Rjikeoed1qzWM6i8
+	RlPpltAnldYFXnu4lPEEeug9Y7awxkICtr9g7RKmLslHzfxBxIhI5l2hNv6SZYMahwnp7b
+	0g10fI937AzeXANEMIwD4Fhtb48oDd/Kr/KPPYqPmR17h80n/insQw8pnTTj7By0hKIKd6
+	F8xYvS7zGv5C2/3uneFBAUQYCCEexwXn6c7wiU12/GvELczcmRI7H3JkS8fugg==
+From: Paul Louvel <paul.louvel@bootlin.com>
+Date: Thu, 10 Dec 2026 09:56:40 +0100
+Subject: [PATCH] reset: remove incorrect reset_control_reset restriction in
+ doc
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,80 +63,103 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6f499121-d5ac-4e4e-b34d-aa0fe6aa4461@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-shared-reset-doc-issue-v1-1-8107a445b1ad@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrDuQBAzYq0gXafKr04XKjJaCe
+ PfGdvkt3jvIoAKje3OQ4i0my1zhbw3lKc0jWEo1BReiD96xTUlRWGHYuCyZxWwHd6kFYofofKI
+ ar4pBPr9x//jb9ucLebtudJ5fN5wwp3oAAAA=
+X-Change-ID: 20261210-shared-reset-doc-issue-9a5ee69e601a
+To: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Ralph Siemsen <ralph.siemsen@linaro.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ "Paul Louvel (Schneider Electric)" <paul.louvel@bootlin.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796893038; l=3338;
+ i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
+ bh=CRkUWdGPqj8QVGqUr59Y0h5+TuPPhk+OA+4J0CpQHf8=;
+ b=CAICU/5nw/nZ0h61wtBW4xVWc5dMIJyTpYANTpKNxNXeffHqH/0VnNPn4tG0UVHIB8LmOpZRi
+ 0b7Bs56vOaNDK1gZsQFYzihSgObcYfbO7xIyYe9d+w/JBboGu9rCHIM
+X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
+ pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 10, 2026 at 04:47:31PM +0800, Hans Zhang wrote:
-> On 12/10/26 16:23, Laurent Pinchart wrote:
-> > On Thu, Dec 10, 2026 at 02:32:56PM +0800, Hans Zhang wrote:
-> >> Since commit 3945ff37d2f48 ("linux/bits.h: Extract common header for
-> >> vDSO"), the BIT() macro is defined in include/vdso/bits.h rather than
-> >> include/linux/bits.h, and its definition uses UL(1) instead of 1UL.
-> >>
-> >> Update the BIT_MACRO entry in checkpatch.rst to reference the correct
-> >> header and the current definition.
-> >>
-> >> Co-developed-by: Nianlei Jiang <nl@viewing.cc>
-> >> Signed-off-by: Nianlei Jiang <nl@viewing.cc>
-> >> Signed-off-by: Hans Zhang <18255117159@163.com>
-> >> ---
-> >>   Documentation/dev-tools/checkpatch.rst | 4 ++--
-> >>   1 file changed, 2 insertions(+), 2 deletions(-)
-> >>
-> >> diff --git a/Documentation/dev-tools/checkpatch.rst b/Documentation/dev-tools/checkpatch.rst
-> >> index 6139a08c34cd8..f8813ba7dbbf3 100644
-> >> --- a/Documentation/dev-tools/checkpatch.rst
-> >> +++ b/Documentation/dev-tools/checkpatch.rst
-> >> @@ -794,9 +794,9 @@ Macros, Attributes and Symbols
-> >>   
-> >>     **BIT_MACRO**
-> >>       Defines like: 1 << <digit> could be BIT(digit).
-> >> -    The BIT() macro is defined via include/linux/bits.h::
-> >> +    The BIT() macro is defined via include/vdso/bits.h::
-> > 
-> > That doesn't seem like a good idea.
-> 
-> Hello Laurent,
-> 
-> Thanks for the review.
-> 
-> You're right — include/linux/bits.h is the header kernel code should
-> include; include/vdso/bits.h is only an internal detail of the vDSO
-> split and shouldn't be included directly. I'll keep the documentation
-> pointing at include/linux/bits.h and only fix the stale macro body
-> (1UL -> UL(1)) in v2.
-> 
-> 
-> I wonder if this is okay?
-> 
-> diff --git a/Documentation/dev-tools/checkpatch.rst 
-> b/Documentation/dev-tools/checkpatch.rst
-> index 6139a08c34cd8..99cb6fa0d90f6 100644
-> --- a/Documentation/dev-tools/checkpatch.rst
-> +++ b/Documentation/dev-tools/checkpatch.rst
-> @@ -796,7 +796,7 @@ Macros, Attributes and Symbols
->       Defines like: 1 << <digit> could be BIT(digit).
->       The BIT() macro is defined via include/linux/bits.h::
-> 
-> -      #define BIT(nr)         (1UL << (nr))
-> +      #define BIT(nr)         (UL(1) << (nr))
+The kerneldoc for reset_control_get_shared() and its of_* variants says
+that reset_control_reset() is not allowed on a shared reset control.
+This has been wrong since commit 7da33a37b48f ("reset: allow using
+reset_control_reset with shared reset").
 
-It's not worth the time of reviewers or maintainers. This is exactly the
-kind of LLM-generated patch that can get @viewing.cc on my blocklist.
+Remove the sentence from kerneldoc, and also update the main reset
+documentation to remove any ambiguity.
 
->     **CONST_READ_MOSTLY**
->       When a variable is tagged with the __read_mostly annotation, it is a
-> 
-> >>   
-> >> -      #define BIT(nr)         (1UL << (nr))
-> >> +      #define BIT(nr)         (UL(1) << (nr))
-> >>   
-> >>     **CONST_READ_MOSTLY**
-> >>       When a variable is tagged with the __read_mostly annotation, it is a
+Fixes: 7da33a37b48f ("reset: allow using reset_control_reset with shared reset")
+Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
+---
+ Documentation/driver-api/reset.rst | 3 ---
+ include/linux/reset.h              | 9 +++------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
--- 
-Regards,
+diff --git a/Documentation/driver-api/reset.rst b/Documentation/driver-api/reset.rst
+index 932699c57d1e..9020d78141e8 100644
+--- a/Documentation/driver-api/reset.rst
++++ b/Documentation/driver-api/reset.rst
+@@ -108,9 +108,6 @@ Triggering
+ 
+ Consumer drivers use reset_control_reset() to trigger a reset pulse on a
+ self-deasserting reset control.
+-In general, these resets can not be shared between multiple consumers, since
+-requesting a pulse from any consumer driver will reset all connected
+-peripherals.
+ 
+ The reset controller API allows requesting self-deasserting reset controls as
+ shared, but for those only the first trigger request causes an actual pulse to
+diff --git a/include/linux/reset.h b/include/linux/reset.h
+index 9c391cf0c822..51066448cf90 100644
+--- a/include/linux/reset.h
++++ b/include/linux/reset.h
+@@ -388,8 +388,7 @@ reset_control_bulk_get_optional_exclusive_released(struct device *dev, int num_r
+  * about shared reset-controls in the reset_control_assert docs.
+  *
+  * Calling reset_control_assert without first calling reset_control_deassert
+- * is not allowed on a shared reset control. Calling reset_control_reset is
+- * also not allowed on a shared reset control.
++ * is not allowed on a shared reset control.
+  *
+  * Use of id names is optional.
+  */
+@@ -541,8 +540,7 @@ static inline struct reset_control *of_reset_control_get_optional_exclusive(
+  * about shared reset-controls in the reset_control_assert docs.
+  *
+  * Calling reset_control_assert without first calling reset_control_deassert
+- * is not allowed on a shared reset control. Calling reset_control_reset is
+- * also not allowed on a shared reset control.
++ * is not allowed on a shared reset control.
+  * Returns a struct reset_control or IS_ERR() condition containing errno.
+  *
+  * Use of id names is optional.
+@@ -586,8 +584,7 @@ static inline struct reset_control *of_reset_control_get_exclusive_by_index(
+  * about shared reset-controls in the reset_control_assert docs.
+  *
+  * Calling reset_control_assert without first calling reset_control_deassert
+- * is not allowed on a shared reset control. Calling reset_control_reset is
+- * also not allowed on a shared reset control.
++ * is not allowed on a shared reset control.
+  * Returns a struct reset_control or IS_ERR() condition containing errno.
+  *
+  * This is to be used to perform a list of resets for a device or power domain
 
-Laurent Pinchart
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261210-shared-reset-doc-issue-9a5ee69e601a
+
+Best regards,
+--  
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
