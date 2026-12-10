@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935534;
-	b=wRE7sKHT902BRNjEH0HjDZ0wmXBLWOyKAxcX8IDfMGdy3JT9qtx6nxvZ3A5H+P3CrMAc
-	 00BeVvOuheNFy/29dExUKFqW/5ftgUcDjTKl2+F4DEILcIt4zqyB3OEKa1SSmOEtqIyT7
-	 OaPw0XjQcwglKjLOTpNgbfJYVtJIhOm049h1ZS7kBP9OR1al2xufZDTgxrdnz7BOBBExY
-	 LLxtT+wGck3ADUEBn2+itMr8/AOxRtvrIPHXw77Tu17uFDvJn2hZ7mLhofkdxHsCsj2B9
-	 QuEXSjgHwxJDjr00Xi4jW1rCFmVNI7r0dn/rInw4u/3cxSkSTjtPj+Aa8gc2p7kvBsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935534;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796935611;
+	b=fIQiyqIEBh3q8zlk14TEvBTotiG4LWsC9mFLvUKwQ9M1kXWhyEz7UIh8/aU0lNKTcaSy
+	 ZQryHRU2X7IspxurUrDE8LRB0vLs3TpFbrEFSOwg85dpQa1e49p4Vlil2LyrnRbzpfN6X
+	 cbfY6qSK4HtaEaIdzE4LtoaA73LGX+hFH71DhO0T5SCWM8yHykuryNYeBvh42DLwm6a/3
+	 oIMj/PLW7vjnk3y2LSN9JU2x7LbEczNI6cYiGbt+n5F/UiQDn17xo5VU6jn1rzlKcc7BV
+	 OH5yLH/Gqk/wIkSWvXWCfAXkW0to46oX+ryrDUz4Au3SwLnPd4xI/vTPjuSkvNHEx5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935611;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Z7OQsP2nTGtPB0YeQuzOvrlu6UvkW+y70JOQyuKBT70=;
-	b=zDnLBoOGuYO/U1mbezWcVDZL3kBoMrqNmrYncvsUaBN2kBktR28BBDXfqCBiOBUUgTKe
-	 qaPurbfc58lOLgtO2Stsy6YT99Ym7gwno/swS16QdoFlzubruZV8W8SP1wEELMaS+8yd6
-	 FHfeWrcFf401dpOey6+dGPyOfZZ02NymjvKTG9KGSAVozmf4YWJnn9QIUNi/qZHuuFwEE
-	 2LHRyDYbTj9vQ4quFgyGMeLzIxCbvcTJPabArwgSF4HhauLgIAvMdNlHo8FkVoGQxL/lj
-	 jiJJM76SwfCeeCUQ8HxG5b3Aq8wvt7nkq5TObj0JDZN7V1C258t+NVTreY1Qoy7GbZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.46
-Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tknb7karMjx9Uc+vQflcIizloxVmZD8gFlHLy++td58=;
+	b=h/S8uk40OQAJGhubheNjLiesme144LtSEq2uvZW8mZD/JjjaJaYOfETDKBe9QGYx0nLg
+	 Wy+cfo9D15LwCqHy64xeDnwl0f7wXyFROk4azs5KY5J6ej113a2mBkMsMblTkDtMBqKq7
+	 90gv1jVtkylnxLxb5tdHREjOqVtD6+f78yafVnCQVQKEzLTbv9n1LptQQv0Zi0pjf5WKW
+	 O4PpU5LLjM9gtlgphDZfCXQluNJcv3zrCbV+vbtd9+abaoOEsT6Y0zBHgfM+RL/t6YSBn
+	 6540dreEFI3RQ5J4drukvrF/9PM+1W9+DD66ey1SBA/IAMpAk1QBu6MMzjlxuDGeFNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bZnYCbkE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.62
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012062.outbound.protection.outlook.com [52.101.43.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7698606A32E;
-	Thu, 10 Dec 2026 20:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7698606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jll780C5HzpTr0;
-	Fri, 11 Dec 2026 04:44:20 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 1ABFB40009;
-	Fri, 11 Dec 2026 04:45:24 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0D2lGRLDxtrXi4MAA--.5795S2;
-	Thu, 10 Dec 2026 21:45:23 +0100 (CET)
-Message-ID: <7ef62a73-f365-4e8a-a626-54d59dd3f530@huaweicloud.com>
-Date: Thu, 10 Dec 2026 21:44:56 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1CF606A31A;
+	Thu, 10 Dec 2026 20:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C1CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bZnYCbkE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v1KPFfDcmiKVWyDGQPpQ8hTH4hoGkFbmxySbmOkM63Dk3jc7Z6n0IglZAAHtepNg09aHFrf7XQMyxn6GdEPpUnzxsnwV+CIVRNF1NPP128g6AQFn6enfmhxxQaEb0OPI32Ws/cLjtCjJQ9v3g2iWFIzzBp3ei0CMUSRA+96X7appXDgWGUUaZI2/I49V9wmLbJ8K+iut2Hyl5yA7esDYHa9ArqyK54lEphUmW9ZuP3FNIseMdUy1lzyCp0zn909cZ6J5z/u0sO5zd97VWMB1fPeC9Ij13ubXN965iT8Y95xNRhIZ3plOx20NgZ1lWne6Pzvc7uy/4ijRt43x8CnZrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tknb7karMjx9Uc+vQflcIizloxVmZD8gFlHLy++td58=;
+ b=RyrMyfGhXmJgO9AH+YdwrVCiF9jUfsq7REols8yySIjqXIGEWcKgJ70z9B5HDtFV4/W3HEAAKwTdf6fFatvszNb8QNjk2YcST7R6kViP+Q5BREfANCL1eFtI44tWq17xVIeKp5V47m/W6RewF1iXzZ1vaTyS+tp5AW0EtZCQytafq+v6o+KjuBdRRaUstQJi/oUIOiJzBzJsPAe0oLdNdcDQebfUxyxlx1sCsNLNZ8bvNp78zjFIVn+nDdJoEGJR+gDZCwRojIacRYDiEOZ0WWJ829L9DGVa9eBGHWVDXnhzod4hsrxgl47Iqx38w1/udyX7YNVkQYcbp8pU42THrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tknb7karMjx9Uc+vQflcIizloxVmZD8gFlHLy++td58=;
+ b=bZnYCbkENSiJ4N9xFHCehe7sW9qtLMwsu+mLLuoKqEd7JDvwq2i9YfSe80RcmOpoNDwTTz5p1xcNWplMDTz3ouzUwb82F4DPDntpbyKAkHeFiWnSAnXwkIrMLc4TLnwMpFKfeTKdg5SmFI5ZDHj9t+e/1Q+H4WZlHwT8KlQYIyg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by BL3PR12MB6571.namprd12.prod.outlook.com (2603:10b6:208:38e::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 20:46:32 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 20:46:31 +0000
+Message-ID: <ba280cc4-c465-4196-b144-cf9c6b08ced6@amd.com>
+Date: Thu, 10 Dec 2026 14:46:28 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 14/19] fs/resctrl: Deactivate kernel mode when the
+ group is removed
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
+ Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <6fd68005ba028de370e1bb68058823dab1a42867.1794437052.git.babu.moger@amd.com>
+ <1066de2a-d7af-432a-8b8d-c036a973668d@intel.com>
+ <8e2aff89-0223-4f7d-b05e-f5815c1c2c5e@amd.com>
+ <31f73110-39ba-4069-bc2f-3ab1a352b28d@intel.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <31f73110-39ba-4069-bc2f-3ab1a352b28d@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SA9PR13CA0065.namprd13.prod.outlook.com
+ (2603:10b6:806:23::10) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,86 +113,180 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-To: Christoph Hellwig <hch@lst.de>
-Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, viro@zeniv.linux.org.uk,
- brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com,
- da.gomez@kernel.org, samitolvanen@google.com, atomlin@atomlin.com,
- akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
- jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
- omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
- linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, zohar@linux.ibm.com,
- dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
- linux-integrity@vger.kernel.org, pbrobinson@gmail.com, zbyszek@in.waw.pl,
- mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
- dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
- petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
- linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210144535.GA6070@lst.de>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261210144535.GA6070@lst.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:2hC2B0D2lGRLDxtrXi4MAA--.5795S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Kw4DXw1UAw1xCrykZrb_yoW8XrWDpF
-	WfKr1rJw4Dtr40yan7Aa18ta1YgwsayrWaqF95JrySywn8urn2yr1xZrW29asrCr4kGa1j
-	g3WrXr1UKayqyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
-	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
-	xUVZ2-UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAJDWsaHnx1iQABsr
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|BL3PR12MB6571:EE_
+X-MS-Office365-Filtering-Correlation-Id: c47d02e0-2378-44c9-fd77-08df56feabe3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|261102123227099003|56012099006|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	qqPES07mLa8bVt0AppNXRljk4N+6fZaqGywHykWyvw00ScWEgOk3ttUgdIqawRjEBrpEvUXxdjMvdbPfwmQd32Nlr5eHMzKlXUGSVI7/RzKn4B+7gR5pY6i5cLgfph32vPFY9EKUs49RQ7HxovKvKE07oU/ermWaTyTBooBIvCeFWKue8Oj7KnKZyLZVDJhDhylIiNADdgHZjRruU77Oc8YQFhSxBKQyIke09e6LjqrT8P+z9ClBnqbYavqIOaoeiGMkZ7spmCt9y7IPBwmW3YvuUJjZCY5Q0/OI8EC8CjlFFt3tB/k31MtE85ezT1N2F62usDnREIsl9qxyacaCNEoT7xFZgVG9m5Ki/LD36l1YScyn0sMBnnNnWp48QLCSHFZy+OgFBqloJKLRCJvHrqzcBozSOlQNTCV72Z7FygNa1udCBy/CUeNALIuV6QH6id7ZTQLDl5T9CFn15gGMiz/a58uPncfxGyB7D3HLYRSkkwX4z8f1mXZa/w83ZfsjxCk0i6XnvLcu0lClCgBDLW+AwND/Ype9WV57HIEWdcf9bgtmDNGws8LJJJZKmkVADssxdJlln6u+uhiI8AB3z+nVqIQlS+YqUyuo70CeXFyHcZpU/YJpWcNS9tx3SdJi
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261102123227099003)(56012099006)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?K1JQYTlvTjZ0QkFMTEYxNDJ4TVJrUE5aRS9mSXdKR3REZGR3U3BkM2d1aDdk?=
+ =?utf-8?B?WCt4aWEyNVRCQVQwbjViS3VqNlBXRWs4M05ITUtDMWRkSDJLMEcxR002L1hi?=
+ =?utf-8?B?UVc4UVVzdlZ0bGRLR3krZUZKbVE5UmNLTFlmek9DaFlRR1ltTDkyV1JtNTdO?=
+ =?utf-8?B?OUxTK1gwWko5d2dxZjJ1WFZMMSt5TUZnTi9QKzRwWlVkR2RxblZBTDhGMXVG?=
+ =?utf-8?B?Vm9KSDlqN1ErM1diL2ROYnl3WEc0aHV0ZFI0Ny9YTk5pOGUvaWdNaCtNd1RH?=
+ =?utf-8?B?c1RjMUx3aTlYWkVtUk9KZkV5UmtERENLUXhxUDNVU3Y0TDRqU09PdkRwbUE0?=
+ =?utf-8?B?VDNsUEcyQVlpNksrREhHVUVSNXdueUZIV2J3VVh5RzBzT3ZuZmVVRTA5Njdp?=
+ =?utf-8?B?Z3YzUGQ0aFdLNk5FdGk5MEFtd1dDbUlybDR5ZkxBVWs5SzhKOFc2TkI0L1c3?=
+ =?utf-8?B?ZHFzek5NMG9meXV6SVU4bzlsRFdOS0RuSWlja1lxRUg4T3dsU2ZPL1AwdkZG?=
+ =?utf-8?B?WC93Rm1ueWxEcUlEaEUvam9sZ2VabFlVOUlzdzZCVjE0ZFJsYlhnUHB5UlRZ?=
+ =?utf-8?B?Z0hyWXNNSjBEbitseTZNc1hHUXl6TUxURis3czJXYVNyVEE3YmRwYS9sdi9S?=
+ =?utf-8?B?QjVwN1Z2L2lCcTJnclpFeUVBOVJCd21JZmlQRUNWeTlUd0xSOGFjdVc1cmxn?=
+ =?utf-8?B?c1RHeGpadm5hSTM4VTZxRnV1aWlCSE1GRmJNNElIb2prMTE0aDFvTFNIK3Qw?=
+ =?utf-8?B?WGZhSy9DN2NrM2pGd0hRYk9KamxNRDF6bzhKVCtRQmhhMlJ1RDgwU01BUk4z?=
+ =?utf-8?B?ei95MVlCSW1QT0d5S2RBcC9SNUtzZUNFSW1wTTFwYWVGZTVNL3JQZmtLZTkv?=
+ =?utf-8?B?aW13TmFaNysvZVRIQmt5dk9aaU5kYlBlcVRTU0ltdStWQXNkRURIVDJuSUEw?=
+ =?utf-8?B?dlNRemdWQkE2Y1VjY1M4YWVFbFl1T3hFVTBGR01QY012YnZ6dHFVSlR2MUZ3?=
+ =?utf-8?B?anlQL2tJa2thWTV4UTdXTUdhTktyTnBVV0RGQVNQN3dkTmUvWE5DdlpsTXNK?=
+ =?utf-8?B?d2FuWm0rOEx3NGI0TzIzaHBPSmFOSEhXQ0dXb09hUnp0Vm5vbG1JM3BidzZE?=
+ =?utf-8?B?Uk5oQlJXb2V5TWxxOFU5VGdFYURudnpNWE9sdjlQQ3RZbnpadVE4b2FFK0pR?=
+ =?utf-8?B?ZmhoVk9OS3J0c1U2d2o2SXZ3VXhnVllMdGEyVWNXVEJSSk1Va0x4RnNVVVZI?=
+ =?utf-8?B?b2lBajduNXg3SXJmR092Q3JLYTJpY0k0MTJ6TEQrRm1SaW5QVUwrZjNNRDdw?=
+ =?utf-8?B?Qis0ZTI2ZzZkMDZjM3pZRWFsdVlBRkYydXlPWFNTSzQzZ2V0TEFLZTJPREIz?=
+ =?utf-8?B?UnJmcEtMaVovU2Zxdk03VG0wVHorNmxuNUJVamZjU3YvL1pUVW5va3Y2Q09r?=
+ =?utf-8?B?OFc2Q0RTZlRiRzRNVytWTmRzREkvNThJNk1zWjlUSVF4ZGFkR1BCQTRpVCtq?=
+ =?utf-8?B?R21nS29YdjZGaXlFQmJ2TElGdlBDbW1rQUtKVWo3ZjBsdUcxdkdaWGtyZ3ZW?=
+ =?utf-8?B?UWpOZStXajNvWENqWlA0bDVia3V3L2wxSVNqN3NMT25vUnJvQ2NLajJjTTVI?=
+ =?utf-8?B?c3NsOWRPZ2ZsSHJRRGt5cUdYaXozNUtCYWE0YVNrNUJ1WUFvQWY0WmFiZURV?=
+ =?utf-8?B?ZmhidngxUzVCdTVJWmlaUTdiZUNIQllSZE5ybEs0ZVAwalV6RDhQM1NNZk9k?=
+ =?utf-8?B?eUt4UGFCcXFHUG54T1I3UHQxOXFXd0p0aXNNU2J4VjZtT1hsWjlib2wrR092?=
+ =?utf-8?B?cVp1VnVpUUJFcUtEaFVLdlR1WmYvRGdqWUtDcjQvUm00UmxnbDBTM1VBWEsr?=
+ =?utf-8?B?d1h2MnVPV3A4UGpQT2wzaFJLVnZyOEpBa2p6UzJURUEwKzJBVmxVcUNBYS9i?=
+ =?utf-8?B?SXRRdGpDeFNuUkJCOVdld3h1MmYzVE55LzFjSXVPTTJhalJEOUQ2WkdCMUcz?=
+ =?utf-8?B?YnQ4bDRER01OTmNjTlA4Uld0dTNMSU0ybFEzK1pEYjBGZlcvdDlWNno5aXM1?=
+ =?utf-8?B?Ylc2UnlrZEdVZ1ZMSldaVkt4NGwzZ281Q3NlazNBeEpQWVRJbEV1TWs1VUpy?=
+ =?utf-8?B?YzcvQ2pmYU1NU2RRSG00cU5jWkVHMFRVdWl5Umt3R2V0V0puQXhBTHpmSS9L?=
+ =?utf-8?B?UjZmcU1GRmFJckZrL09YaEZ6diswWkUyckJVZ3o5RW9MNWF0eFk1dlhMdVRM?=
+ =?utf-8?B?RzlhZTJqbythVU83Q2tjMTI3U1RyM0s0cWVLTzBEZ2RxSWNOcE1XWGFqYXZY?=
+ =?utf-8?Q?SSNBnJt8/2OYUBwlNW?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c47d02e0-2378-44c9-fd77-08df56feabe3
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 20:46:31.6971
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hMbjLZenJzsc/S3Hv5EArCZ5GyEgH9uLvwrQHoZFXJ7Nda1UBUVYuobniM4e/1ho
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6571
 
-On 12/10/2026 3:45 PM, Christoph Hellwig wrote:
-> On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
->> It would have been great to build all the required parsers into the
->> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
->> why I left the rpm parser [2] out, and allowed it to be loaded from a
->> separate kernel module, so that Linux distributions can keep their existing
->> RPM headers.
+Hi Reinette,
+
+On 12/8/2026 11:31 AM, Reinette Chatre wrote:
+> Hi Babu,
 > 
-> Adding in-tree hooks for out of tree modules is an instant NAK.
-> Don't do that.
+> On 12/8/26 8:30 AM, Babu Moger wrote:
+>> On 12/1/26 23:03, Reinette Chatre wrote:
+>>> On 11/11/26 2:44 PM, Babu Moger wrote:
+> 
+>>>> When the backing group is removed, the configured kernel mode settings are
+>>>> no longer valid. Deactivate the kernel mode and restore it to
+>>>> RESCTRL_INHERIT_USER, the default mode in which kernel work inherits the
+>>>> user task's CLOSID and/or RMID.
+>>>
+>>> I am not able to find the explanation you planned to add about *why* this
+>>> behavior is different from other typical resctrl flows that move a removed
+>>> resource group's assignment to the default resource group:
+>>>
+>>>      https://lore.kernel.org/lkml/71285fd5-6094-4114-a0f0-7d55c049edd9@amd.com/
+>>>
+>>
+>> How about this?
+>>
+>> "fs/resctrl: Deactivate kernel mode when the backing group is removed
+>>
+>> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work using
+>> the CLOSID and/or RMID of its backing group on the CPUs where the mode
+>> is enabled.
+>>
+>> The backing group can be removed, and resctrl can be unmounted. The
+>> mode can remain active only while it refers to a valid group. Once the
+>> group is removed, kernel work must use the allocation and monitoring
+>> settings of the user task, as it does with RESCTRL_INHERIT_USER.
+> 
+> Missed opportunity here to highlight the contract:
+> "can remain active only while it refers to a valid group" leads straight
+> to "so it must be deactivated", which by definition means RESCTRL_INHERIT_USER.
+> 
+> instead this is a vague "must use ... settings of the user task".
 
-When I introduced the parser framework, I did have the rpm parser in 
-mind, because giving appraisal access to the signed file checksums that 
-Linux distributions already ship, at no cost for the vendors, seems to 
-me a very compelling argument (I know what it takes to inject a digest 
-list with the native kernel format in each RPM, because I did it, and 
-believe me, it is not nice).
+Ack.
 
-I didn't think of the parser framework as an exception, since 
-filesystems work the same way: parsers call 
-digest_cache_register_parser() from their module init function, as 
-filesystems call register_filesystem().
+> 
+>>
+>> When the backing group is removed or resctrl is unmounted, reset the
+> 
+> It can help to highlight why "unmounted" is the same case (since unmounting
+> tears down resource groups).
 
-The first user of the framework is the in-tree TLV parser (patch 10). An 
-additional benefit of the framework is that in-tree parsers can be 
-selected individually and built as kernel modules. So, I could submit 
-the rpm parser for inclusion, and whoever does not want it can simply 
-not select it. Or, if the problem really cannot be solved, I'm fine with 
-leaving it aside for now.
+Ack.
 
-Thanks
+> 
+>> configuration on all online CPUs to the default state. Resetting all
+>> online CPUs is necessary to keep the kernel mode state consistent
+>> across the system. Then make RESCTRL_INHERIT_USER the active mode with
+> 
+> "Resetting all online CPUs ..." is very vague. This can be specific to
+> highlight the problem being solved here, which is that CPUs on which the mode
+> was disabled through kmode_cpus still hold the removed group's CLOSID and RMID,
+> and those IDs can be reused by a new group?
 
-Roberto
+Yes.
 
+> 
+>> the default group as its backing group.
+> 
+> RESCTRL_INHERIT_USER has no backing group.
+> 
+
+Ack.
+
+>>
+>> The mode is not moved to the default group because the user selected
+> 
+> Babu, please, imperative ... always.
+
+My bad again :)
+
+> 
+>> the configuration for the removed group, not for the default group."
+> 
+> Final paragraph just re-states the decision without actually motivating it.
+> 
+
+Ack.
+
+>>
+> 
+> Example changelog, please improve:
+> 
+>    The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
+>    CLOSID and/or RMID of its backing resource group, and can thus only be
+>    active while that group exists. The user can remove the backing group, and
+>    unmounting resctrl tears down all resource groups. The mode must be
+>    deactivated when its backing group is removed, which makes
+>    RESCTRL_INHERIT_USER the active kernel mode.
+> 
+>    Deactivate the RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode when its backing group
+>    is removed or resctrl is unmounted, and restore the defaults of its parameters.
+>    Reset the kernel mode on all online CPUs, including those on which the mode was
+>    disabled, so that no CPU keeps the CLOSID or RMID of the removed group.
+> 
+>    Do not assign the default resource group to the mode instead. A task must
+>    belong to a resource group and is thus moved to the default group when its
+>    group is removed, but kernel work does not need a resource group:
+>    RESCTRL_INHERIT_USER is how kernel work runs without one, and is how the
+>    system behaves before any kernel mode is activated. Assigning the default
+>    group would make kernel work use allocations and monitoring that the user
+>    never selected for it.
+> 
+
+Thank you.
+Babu
