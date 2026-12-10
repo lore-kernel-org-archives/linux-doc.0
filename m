@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934630;
-	b=vFvdfRkgAXLwJTuLiISqke8fdfOFKFcW/Yc3wqYSry3KRtgGW/dS0L5sLdrHbm8F0TJ5
-	 J2rhY89o0025QPN52+a/erCPLMuG7h0FDTQ2VPJ4x8mc3lBwRx2VUZf9pID+QTV+96NNe
-	 8p9HDQnKC/hZkTnp9pw/FKtVhAEnphfUBfVU9mkxqoHT8z3hCjY0jxL4bnU1XY7pb7ojn
-	 uD6v6fobpK0vr1ji6fwAh4pzoJ/Muq12Z2H4a4EEshlYMeItULtjSlzGKpAq+Mu7L6jDg
-	 CBMBkDmXznoLNm7FiZyG92Jw4Z9WNkZtOi64TnOMhGVynLvtcwdurvBEQCFo4xyBJ6A==
+	t=1796934633;
+	b=Ynd+XJDce1lHEZmlsy60enoUueH9WFcm7BEGFQ1hf4bjca2zrCHeDaUJV+FVp+o2D2Wa
+	 0AvzyUsynplCXaEskjDOl7BcolzH+VV9Wv2WrAyszZbDS7TK2x9WWvxt3GjXro2e3IESC
+	 +WHKXt9BjZO89JvWWLtQVheiQXrGLBk+eSivRCRNcjDGXqrjgck/MKtXlzuIkifmo3uBh
+	 Fx96Qe4ZeTg7SJRO75tle3gu637eXL2qjLXOpK857yDz7iPkyPVGLZejnA3PuR/3uxlac
+	 znGpgonBHBRsUvNsMzs2vDBbjsrKBiYUG4n/hT0gokM8+utSAJJlfMdoFcW5uyCCTEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934633;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3RoWxd9ArK2/DmhHIvXgtz7pfH6B7A6bky4j7QKNOo4=;
-	b=PRRBsDe84uzVvOi53I0c3bA/s5zzw7j5igoNHlBrDy1GRS4jewJyogZruy6gxDnDYTEA
-	 WW9r71QpaocLVbI8+oTLsfMy28qTrNhJQK+1JNd/Ts/8WSRDTt+QQuI92g884WtV/naTV
-	 rq5UW9Lc//MsxANbpVjW9wNFoiGjEvs2SNOyf1RAo/75wRWIj21qEvw7EqPEsRHRxKgjX
-	 j4KtrPmQLb77D8kEP7uFOdN9N4jxLqCSQRLKoZJYo+NcalSmCHwfaa6TbUgr6o0/a+LSJ
-	 Bu2uavigvwgBEUcaVsWle9LDjDMNa56W5BkhKXNRk3nV+oNVM0z7fynT6pLsfiPhB0g==
+	bh=ekvChlwJfvnrj8N5lBi9KfTtPsuP7P1LY/uCVnT2G04=;
+	b=yEJECIIXJNbERbDDgmwdo2ZkX3pFJdGEd44TvHD8JMdPYDCKsyqIrS2LFWGdFgmEUM3Q
+	 inkgHLboOCZxfKLcnfsltyuN5BAZmF5jkX0B3PSyeD+Zu7Q5GzGjapO4oNwsDVRGdWoG+
+	 lfnniPAimIywBYCPF9AAuJ5T4jrHR4pIHZdrFU8VlLxunxstllTL/Vu8eZrfmZCovJKnI
+	 Efx3ATdYLq5zu8NwZVZ/iI5RBfZsPleQa8kF5iz/Qj46WfrAALtHfrXqfqcUlUrvcD1O8
+	 cHTQJs2/IsQeYiwWeOrcGpSeoroCDqoY5QYhIuAjltdYw8MIvOaQ2yMvLqwEnOu0lBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=Xy9inTRg;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RXQRGaN3;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E994606A31D
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E994606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA67C606A32D
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA67C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=Xy9inTRg
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so141502a12.2
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=RXQRGaN3
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so161759a12.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:30:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796934627; x=1797539427; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796934631; x=1797539431; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3RoWxd9ArK2/DmhHIvXgtz7pfH6B7A6bky4j7QKNOo4=;
-        b=Xy9inTRgyyI96IIywtCxv8pM4yPBUbENMCKgEJ7kT2JFAeSTnwFVeNebYHi+iSY8qF
-         kru6+I77LCBaSRtxgTgadTgBTQrI1y7Oec9DGEpCI16N01s/gUsB5BElW7rW0NjjEYW4
-         M3fs1Qvad8c5hPx7wqEidfNoZCdI0klPBAOB+lFHDaasqEeLHGPThSk/VdHG2jsjQgEw
-         0IAsC/ZaLykaTnTowuCjnCnmKavl6klBzy6oIRgfaXlJu3DbG2qJPcdyAi2ra2qEpQsA
-         bDuc3RItDyjcH5WsO2zUEEjIKpLK/zmMZwrpaJ1ufWfBNT9lhxcawxWYem8wIOQ9+owo
-         pZBg==
+        bh=ekvChlwJfvnrj8N5lBi9KfTtPsuP7P1LY/uCVnT2G04=;
+        b=RXQRGaN3UyhW3n1dIcuLQyE2ViIWxLeJ24u84uZvi/wtr5Zo+MV/ttRPqanxmCccrY
+         l171aEdtVJ9FH+E/uZD6KYDbeNE1DUQxtrNFbCo2BPYAp1Cj9Fb4CS0LGyYXd/rM6Czg
+         8GAey+XH6oVziOojdXpuYuoe26tYnZ7G1cdX1etDlQGCxohBBTlyB7byjdwg2s0CIcfo
+         twVLERDKGt7n/QNBf0ycAuKZBWe+wc8DiG43O1wP1vHoZD1n4k+MERpc4n81cRI1IkXI
+         LXdiVxB51h+ZPqajp5xlGtrcCZt1I+NdECIA2mZqSigoZqTLQg4IBmgRRgl246eW2Sfn
+         bzKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796934627; x=1797539427;
+        d=1e100.net; s=20260707; t=1796934631; x=1797539431;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3RoWxd9ArK2/DmhHIvXgtz7pfH6B7A6bky4j7QKNOo4=;
-        b=iZM3+vEHGxwMKf8am7CN8m4bSPEGmfJpidcVwCSQNO5NRnSYmxU+D3rvdPZxNuORUH
-         nQzDchJARh7Wf7ULZgGrc3sPq17FP1/59OzpBXkvOztBlmPi12TN2LsEbKmCRKK51PCT
-         awi1BkXQ1BucRJCHaYsGsPaDB3txRUgayJ7pna5eUdAR7478sUwqZVn1VO2BwIpYAtzp
-         2597gSxnkQwipgml6nGV7pyYgcO+/3s4Ajewsqq7GY9WFhGXKVbyzNj1WRn4LUOx3LNW
-         J/tii/n0cd4XGcAb+OOf6B+qAX9rGiWSF6wHvaB1fJGxNIGMpgvLXy4Ge7pQehtKbTEQ
-         g/ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrriqa6wupXkoKaQA2bVEoJ7g1mFzkqnfYQsV58Hjfn6Ymk+QkLWPoRIdRBNaUDF3Ve74Kgs/7y7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGK4lVt3ZfC4b6YZSPuIPAFwJvGYkkW8mR3pHwxaAiJqj7Lc59Z
-	17njI/h2fqCei+vjuUp6pp+XVlLS64vWZo1gp6HOAX2nZp7A47OXRBt7gL9D9H7WNvQ=
-X-Gm-Gg: AZFdTZcEWNCeJVjfo9JXitwx8Ejk2Wkoh7G+qN9MiSM+UfxAddMqCmr7p3/SjkGwk/A
-	Fc5vgFPFbfBQPb4LjXXz7fbMqYRJ8BEBR6dqv0TdIXfwjaUb/xFivMoKmWdO1LN0QNo9FbrY88l
-	lArqrDM+I6ik664qW0jL9bdmvQ7KVeJ46gyyR+furCKcoRgPdFX2XF7oc1vZDbyH+NycrmGFznf
-	QNTMqhTU5DLPOOc9nO/b1/Kx4taQhF67dtJpDx/lzQ3cgdf6IP+gKeEFiG79rGZQqilOS4NCF6m
-	HkdOsUufSDIlKwpQKUMiPewGKWfbeCgipI3X2DJyRVmBCfDCYoe7sc/jgjPJt+q3t7Y8kHyA1uP
-	tnIvf/Dujk0JIPv+g1kNw7zdx76hRjQ1sTYCBX0YTp4eEAscWbY6t3PbyQ2V0/swNxO94tAKllV
-	WmoIpZP9iXd6sELQX8+n2PRqRwDWbISPXQMF9a5L7ZV7ZDqg5OyexXav4s4kbDPA2y0tXKFx8qs
-	n+ETHU65ih7J7wGMzst8hbqTZLezaZrmhDakirdxZ/Y+ufRA8QCrHjoEZ9BxumdAAsnqYs4Gftl
-	3kSraM437kJnl9EmhlZ33Wm5WCE/DUDts4IJMYBlwZ0Z/kY=
-X-Received: by 2002:a05:6402:a6d1:10b0:6b8:7769:ffec with SMTP id 4fb4d7f45d1cf-6c16cf7e853mr225075a12.29.1796934627496;
-        Thu, 10 Dec 2026 12:30:27 -0800 (PST)
+        bh=ekvChlwJfvnrj8N5lBi9KfTtPsuP7P1LY/uCVnT2G04=;
+        b=eSiCJClQNR+u+vikKBnm+fZn86HE56yaYmsp5hWSWYwMGq/9uLioC748alAb+tocKW
+         r9KJTfLIae1RiC65hyLuW6Y3m5xSDLrcg2BSlMDjGD9JA0tFHosmfx5h8lZTbkO5nRaJ
+         isULmVdPNmMwmR7pRbt6kL9sm6qEp1ADpGpqUmTOqTq+UG1oCBHknzDsAheDw/5i8Dbw
+         28SBrXjhmZOPmRU0Q89Pj7NYqSXFxr9emfTkS4+rThGDW3diKTgp0HfLR+GUhrqqGBLI
+         wNcuxiaz3grMguyJtt2Kb7nBfOt8N4x3ZXjdAYny1NfsSw70AMbrvZo/g0Y26nHEeziO
+         4TpQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSC0wgPgaUyoCuFtiJsM5tBDqeD2tozA4OjvvFN2+NOCVV0Shi8Er6G0k6V88gOzbDgYM0llEsfJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuTJzdPXLOmjgPsBSKSwCXLTnh6zgnZpIblB/uFCHCufG7pljH
+	FyixFHxEI5eKiRI5Xe53l+9qPbCi+wg3jNYpPCYtgmDzE+NNhjlAi9wnYij8cQlwkLQ=
+X-Gm-Gg: AZFdTZcR6h3j6e6aB8iyADdJKYhkqKXmoV6NaGfuR0qGfLDb/h92LLrsEBkruP+CJXO
+	+HNl6sXFe4ShZ6bcXd+K27shK7Cs6CZnEPN140DA8guDxFyaOyRzzjYshxB+jPEBsQFbfhmTquS
+	ED/eCFUfgvaDERxvj9n9pjcO62Ttt2VUAgLx5JyCsvLZHmUXRRNMshVzq2oRvNUt+sKv/FiOlra
+	Sr5LJJOcL7R999J5kEV6C9GOmCiQw4SGaokp7zLvneqooIJC8dYmYQqIA3VZkelynW2Pqd69Fls
+	Vh3G3Ez0aWiB9oX/55MXG8FMnPyZvhT7+dg3w23eSlIWHlSO39/P5PZhd5Qa/H1QwnaV3tKrRQF
+	aqpccggwcXL4nLk1F1IyNGEfkajXshmyUPX2HhA+Vv706zO021dK5scjMzateGPVEe3GQNtrxUP
+	/94fklqdpXF/5w+p8CiecWKLM4exfC3JDmwfkVQQeh82yxRqubKlw+qR8IU2gY1z/r6cQuJKgWB
+	Y1fUkAQVDomZgwfllSJQM6IddjShdO7evfyXem/3AqpehuU1ev+JUaqKQSnjaigEEZ5Hx+qtRq/
+	y7JBVMRb5wIql1ChjDlFfrU789F2xw3lwinBf8Wz5fzlYho=
+X-Received: by 2002:a05:6402:4283:b0:6bc:a904:b39f with SMTP id 4fb4d7f45d1cf-6c1659dbf94mr404159a12.0.1796934630989;
+        Thu, 10 Dec 2026 12:30:30 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:2])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.24
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5591sm155984a12.2.2026.12.10.12.30.27
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 12:30:26 -0800 (PST)
+        Thu, 10 Dec 2026 12:30:29 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -150,9 +150,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Jeff Layton <jlayton@kernel.org>,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [PATCH net-next v4 01/13] net: add tx_extra_headroom and netdev_get_alloc_headroom()
-Date: Thu, 10 Dec 2026 20:30:04 +0000
-Message-ID: <d3277142bf717b463242b7416f8ad4bc583aac8b.1796916434.git.tianyi@cloudflare.com>
+Subject: [PATCH net-next v4 02/13] net: reserve extra TX headroom for local egress
+Date: Thu, 10 Dec 2026 20:30:05 +0000
+Message-ID: <09fe7ed045866211a272bc3cd028e5b77ece90ed.1796916434.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
 References: <cover.1796916434.git.tianyi@cloudflare.com>
@@ -169,191 +169,188 @@ Content-Transfer-Encoding: 8bit
 
 From: David Keogh <dkeogh@amazon.com>
 
-Programs attached at TC egress commonly push additional headers onto a
-packet, for example to encapsulate it. When the packet does not carry
-enough headroom the BPF helpers reallocate the head, which costs an
-allocation and a copy per packet.
+Use netdev_get_alloc_headroom() and netdev_get_alloc_headroom_hlen()
+instead of LL_RESERVED_SPACE() and LL_RESERVED_SPACE_EX() where the
+stack allocates packets on behalf of a local sender and sizes them for
+the output device:
 
-Locally generated UDP, raw and AF_PACKET traffic is allocated with
-exactly LL_RESERVED_SPACE() of headroom, which only covers the
-link-layer header and the driver's needed_headroom.
+ - __ip_append_data() and __ip6_append_data(), covering UDP, ICMP,
+   ping and raw sockets without IP_HDRINCL;
+ - raw_send_hdrinc() and rawv6_send_hdrinc();
+ - the three AF_PACKET transmit paths;
+ - AF_XDP copy mode, which open-codes its own calculation from
+   needed_headroom and now uses netdev_get_alloc_needed_headroom().
 
-Add a tx_extra_headroom field to struct net_device for that purpose,
-together with netdev_get_alloc_headroom() and
-netdev_get_alloc_headroom_hlen(). These add the extra reservation to the
-header length before the HH_DATA_MOD alignment, so the alignment of the
-link-layer header does not change. netdev_get_alloc_needed_headroom()
-returns needed_headroom plus the extra reservation, for callers that do
-their own alignment.
+These are the main paths where a packet's headroom is decided by the
+device's advertised requirement and nothing else. Adding the extra
+reservation here means such packets reach the TC egress hook with room
+for additional headers already in place.
 
-The new functions are intended only for sites that allocate new packets.
-LL_RESERVED_SPACE() keeps its current meaning and remains the threshold
-used when checking whether an existing packet must be expanded, so the
-extra reservation never forces a reallocation on its own: packets that
-already have enough room for the headers being pushed, such as TCP
-segments built with MAX_TCP_HEADER, are left alone.
+AF_XDP and AF_PACKET with PACKET_QDISC_BYPASS skip TC egress, so they
+do not use the headroom of tcx programs. They reserve it anyway, so that
+the reservation depends only on the device. needed_headroom does the
+same, for example when a bridge sets the largest value of its ports on
+every port. This wastes up to 512 bytes per packet on these paths.
 
-Keep the extra reservation separate from needed_headroom so that driver
-updates of their own requirement do not clobber it. Place the field in
-the padding that follows needed_headroom, which keeps it in the TX
-read-mostly cacheline group. The field is a byte in units of 4 bytes,
-and netdev_get_tx_extra_headroom() returns it in bytes.
+Paths that check an existing packet against LL_RESERVED_SPACE() and
+expand it on demand, such as ip_finish_output2() and the tunnel
+transmit functions, are deliberately left alone. Using the larger value
+there would force a reallocation of every packet that lacks the full
+extra reservation, including TCP segments that already have enough
+room for the headers an egress program actually pushes.
 
-The field is not set anywhere yet. Later patches set it from TC egress
-programs and from a veth attribute.
-
-Also remove LL_RESERVED_SPACE_EXTRA(). It has had no user since
-commit 6d5431555de0 ("caif: remove CAIF NETWORK LAYER"). It could add
-the extra headroom, but it reads dev->hard_header_len itself. AF_PACKET
-must use the value that it read once, see commit 03390aa32e66 ("packet:
-use consistent hard_header_len in non-ring send paths").
-netdev_get_alloc_headroom_hlen() takes the header length as an argument
-instead.
+ip_do_fragment() and ip6_fragment() are also left alone. They use the
+same value to check the headroom of existing fragments and to size new
+ones. A larger value would send more packets to the slow path, which
+copies them. A local sender's fragments normally come from
+__ip_append_data() or __ip6_append_data().
 
 Signed-off-by: David Keogh <dkeogh@amazon.com>
 Co-developed-by: Tianyi Gao <tianyi@cloudflare.com>
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
 v4:
-- Make tx_extra_headroom a byte in units of 4 bytes, and add
-  netdev_get_tx_extra_headroom() (Willem).
+- Explain why AF_XDP and AF_PACKET with PACKET_QDISC_BYPASS still
+  reserve the extra headroom.
+
+v3:
+- Document which packets get tx_extra_headroom (Sashiko).
 
 v2:
-- Turn LL_ALLOC_SPACE() and LL_ALLOC_SPACE_EX() into the static inline
-  functions netdev_get_alloc_headroom() and
-  netdev_get_alloc_headroom_hlen(), and rename
-  netdev_tx_alloc_headroom() to netdev_get_alloc_needed_headroom()
-  (Willem).
-- Move the netdevices.rst section here from v1 3/8, without the IFLA
-  part.
+- Follow the renames in patch 1 (Willem).
 ---
- .../networking/net_cachelines/net_device.rst  |  1 +
- Documentation/networking/netdevices.rst       | 13 ++++++
- include/linux/netdevice.h                     | 41 +++++++++++++++++--
- net/core/dev.c                                |  1 +
- 4 files changed, 53 insertions(+), 3 deletions(-)
+ Documentation/networking/netdevices.rst | 4 ++++
+ net/ipv4/ip_output.c                    | 2 +-
+ net/ipv4/raw.c                          | 2 +-
+ net/ipv6/ip6_output.c                   | 2 +-
+ net/ipv6/raw.c                          | 2 +-
+ net/packet/af_packet.c                  | 7 ++++---
+ net/xdp/xsk.c                           | 6 ++++--
+ 7 files changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
-index 7620d3fcb8dc..1a56a79ebda8 100644
---- a/Documentation/networking/net_cachelines/net_device.rst
-+++ b/Documentation/networking/net_cachelines/net_device.rst
-@@ -35,6 +35,7 @@ unsigned_short                      gflags
- unsigned_short                      hard_header_len             read_mostly         read_mostly         ip6_xmit(tx);gro_list_prepare(rx)
- unsigned_int                        mtu                         read_mostly                             ip_finish_output2
- unsigned_short                      needed_headroom             read_mostly                             LL_RESERVED_SPACE/ip_finish_output2
-+unsigned_char                       tx_extra_headroom           read_mostly                             netdev_get_alloc_headroom/__ip_append_data
- unsigned_short                      needed_tailroom
- netdev_features_t                   features                    read_mostly         read_mostly         HARD_TX_LOCK,netif_skb_features,sk_setup_caps(tx);netif_elide_gro(rx)
- netdev_features_t                   hw_features
 diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-index 6a87f09e7015..f593b242da9c 100644
+index f593b242da9c..d728d26076c6 100644
 --- a/Documentation/networking/netdevices.rst
 +++ b/Documentation/networking/netdevices.rst
-@@ -441,6 +441,19 @@ from a notifier.
+@@ -454,6 +454,10 @@ devices do not inherit it. It is not part of ``LL_RESERVED_SPACE()``, so a
+ packet that reaches the device with less headroom, such as a forwarded
+ packet, is not reallocated because of it.
  
- Drivers **must not** generate nested notifications of the ops-locked types.
- 
-+TX headroom reservation
-+=======================
-+
-+``tx_extra_headroom`` is extra headroom for locally generated packets. The
-+stack adds it when it allocates such a packet for the device, so that
-+headers pushed later, for example at TC egress, fit without a
-+reallocation. It is at most 512 bytes.
-+
-+Unlike ``needed_headroom``, it is not a driver requirement and stacked
-+devices do not inherit it. It is not part of ``LL_RESERVED_SPACE()``, so a
-+packet that reaches the device with less headroom, such as a forwarded
-+packet, is not reallocated because of it.
++Packets built by ``__ip_append_data()`` or ``__ip6_append_data()``, raw
++packets with ``IP_HDRINCL``, AF_PACKET and AF_XDP copy-mode packets reserve
++``tx_extra_headroom``.
 +
  NETDEV_INTERNAL symbol namespace
  ================================
  
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 694b6d29f680..084fb1d28259 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -311,9 +311,6 @@ struct hh_cache {
- 	  & ~(HH_DATA_MOD - 1)) + HH_DATA_MOD)
- #define LL_RESERVED_SPACE(dev) \
- 	LL_RESERVED_SPACE_EX(dev, (dev)->hard_header_len)
--#define LL_RESERVED_SPACE_EXTRA(dev,extra) \
--	((((dev)->hard_header_len + READ_ONCE((dev)->needed_headroom) + (extra)) \
--	  & ~(HH_DATA_MOD - 1)) + HH_DATA_MOD)
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index 5d6f5f5fc0ed..dedea01c6adc 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -988,7 +988,7 @@ static int __ip_append_data(struct sock *sk,
+ 	mtu = cork->gso_size ? IP_MAX_MTU : cork->fragsize;
+ 	paged = !!cork->gso_size;
  
- struct header_ops {
- 	int	(*create) (struct sk_buff *skb, struct net_device *dev,
-@@ -1934,6 +1931,9 @@ enum netdev_reg_state {
-  *
-  *	@needed_headroom: Extra headroom the hardware may need, but not in all
-  *			  cases can this be guaranteed
-+ *	@tx_extra_headroom: Extra headroom for locally generated packets, for
-+ *			    headers pushed after the allocation, in units
-+ *			    of 4 bytes
-  *	@needed_tailroom: Extra tailroom the hardware may need, but not in all
-  *			  cases can this be guaranteed. Some cases also use
-  *			  LL_MAX_HEADER instead to allocate the skb
-@@ -2196,6 +2196,8 @@ struct net_device {
- 	 */
- 	unsigned int		mtu;
- 	unsigned short		needed_headroom;
-+#define NETDEV_TX_EXTRA_HEADROOM_MAX	512
-+	unsigned char		tx_extra_headroom;
- 	struct netdev_tc_txq	tc_to_txq[TC_MAX_QUEUE];
- #ifdef CONFIG_XPS
- 	struct xps_dev_maps __rcu *xps_maps[XPS_MAPS_MAX];
-@@ -2778,6 +2780,39 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
- 					 struct sk_buff *skb,
- 					 struct net_device *sb_dev);
+-	hh_len = LL_RESERVED_SPACE(rt->dst.dev);
++	hh_len = netdev_get_alloc_headroom(rt->dst.dev);
  
-+static inline unsigned int
-+netdev_get_tx_extra_headroom(const struct net_device *dev)
-+{
-+	return READ_ONCE(dev->tx_extra_headroom) * 4;
-+}
-+
-+/* Headroom to reserve when allocating a locally generated packet for dev.
-+ * Code that checks the headroom of an existing packet keeps using
-+ * LL_RESERVED_SPACE(), so tx_extra_headroom never forces a reallocation.
-+ */
-+static inline unsigned int
-+netdev_get_alloc_headroom_hlen(const struct net_device *dev, unsigned int hlen)
-+{
-+	return LL_RESERVED_SPACE_EX(dev,
-+				    hlen + netdev_get_tx_extra_headroom(dev));
-+}
-+
-+static inline unsigned int
-+netdev_get_alloc_headroom(const struct net_device *dev)
-+{
-+	return netdev_get_alloc_headroom_hlen(dev, dev->hard_header_len);
-+}
-+
-+/* Same as netdev_get_alloc_headroom() without hard_header_len and alignment,
-+ * for callers that size the headroom themselves.
-+ */
-+static inline unsigned int
-+netdev_get_alloc_needed_headroom(const struct net_device *dev)
-+{
-+	return READ_ONCE(dev->needed_headroom) +
-+	       netdev_get_tx_extra_headroom(dev);
-+}
-+
- /* returns the headroom that the master device needs to take in account
-  * when forwarding to this dev
-  */
-diff --git a/net/core/dev.c b/net/core/dev.c
-index b7757f91fdf9..d44e7a24c1ac 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -13724,6 +13724,7 @@ static void __init net_dev_struct_check(void)
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, num_tc);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, mtu);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, needed_headroom);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, tx_extra_headroom);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, tc_to_txq);
- #ifdef CONFIG_XPS
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct net_device, net_device_read_tx, xps_maps);
+ 	fragheaderlen = sizeof(struct iphdr) + (opt ? opt->optlen : 0);
+ 	maxfraglen = ((mtu - fragheaderlen) & ~7) + fragheaderlen;
+diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
+index f33a9dfc5309..85e2178f36d6 100644
+--- a/net/ipv4/raw.c
++++ b/net/ipv4/raw.c
+@@ -356,7 +356,7 @@ static int raw_send_hdrinc(struct sock *sk, struct flowi4 *fl4,
+ 	if (flags&MSG_PROBE)
+ 		goto out;
+ 
+-	hlen = LL_RESERVED_SPACE(rt->dst.dev);
++	hlen = netdev_get_alloc_headroom(rt->dst.dev);
+ 	tlen = rt->dst.dev->needed_tailroom;
+ 	skb = sock_alloc_send_skb(sk,
+ 				  length + hlen + tlen + 15,
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 7c21fe21e63f..f78e3ac6c730 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1493,7 +1493,7 @@ static int __ip6_append_data(struct sock *sk,
+ 	mtu = cork->gso_size ? IP6_MAX_MTU : cork->fragsize;
+ 	orig_mtu = mtu;
+ 
+-	hh_len = LL_RESERVED_SPACE(rt->dst.dev);
++	hh_len = netdev_get_alloc_headroom(rt->dst.dev);
+ 
+ 	fragheaderlen = sizeof(struct ipv6hdr) + rt->rt6i_nfheader_len +
+ 			(opt ? opt->opt_nflen : 0);
+diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
+index 00d832c7cdae..00cf7475462e 100644
+--- a/net/ipv6/raw.c
++++ b/net/ipv6/raw.c
+@@ -602,7 +602,7 @@ static int rawv6_send_hdrinc(struct sock *sk, struct msghdr *msg, int length,
+ 	struct sk_buff *skb;
+ 	int err;
+ 	struct rt6_info *rt = dst_rt6_info(*dstp);
+-	int hlen = LL_RESERVED_SPACE(rt->dst.dev);
++	int hlen = netdev_get_alloc_headroom(rt->dst.dev);
+ 	int tlen = rt->dst.dev->needed_tailroom;
+ 
+ 	if (length > rt->dst.dev->mtu) {
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 037b4e55ca3d..30e07ce73cba 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2052,7 +2052,8 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
+ 		goto out_unlock;
+ 
+ 	if (!skb) {
+-		size_t reserved = LL_RESERVED_SPACE_EX(dev, hard_header_len);
++		size_t reserved =
++			netdev_get_alloc_headroom_hlen(dev, hard_header_len);
+ 		int tlen = dev->needed_tailroom;
+ 		unsigned int hhlen = dev->header_ops ? hard_header_len : 0;
+ 
+@@ -2880,7 +2881,7 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 			goto tpacket_error;
+ 
+ 		status = TP_STATUS_SEND_REQUEST;
+-		hlen = LL_RESERVED_SPACE_EX(dev, hard_header_len);
++		hlen = netdev_get_alloc_headroom_hlen(dev, hard_header_len);
+ 		tlen = dev->needed_tailroom;
+ 		if (vnet_hdr_sz) {
+ 			data += vnet_hdr_sz;
+@@ -3107,7 +3108,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 		goto out_unlock;
+ 
+ 	err = -ENOBUFS;
+-	hlen = LL_RESERVED_SPACE_EX(dev, hard_header_len);
++	hlen = netdev_get_alloc_headroom_hlen(dev, hard_header_len);
+ 	tlen = dev->needed_tailroom;
+ 	linear = __virtio16_to_cpu(vio_le(), vnet_hdr.hdr_len);
+ 	linear = max(linear, min_t(int, len, hard_header_len));
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 48a835e53518..c01cc1ab89a7 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -1033,7 +1033,8 @@ static struct sk_buff *xsk_build_skb_zerocopy(struct xdp_sock *xs,
+ 	buffer = xsk_buff_raw_get_data(pool, addr);
+ 
+ 	if (!skb) {
+-		hr = max(NET_SKB_PAD, L1_CACHE_ALIGN(xs->dev->needed_headroom));
++		hr = netdev_get_alloc_needed_headroom(xs->dev);
++		hr = max(NET_SKB_PAD, L1_CACHE_ALIGN(hr));
+ 
+ 		skb = sock_alloc_send_skb(&xs->sk, hr, 1, &err);
+ 		if (unlikely(!skb))
+@@ -1116,7 +1117,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
+ 		len = desc->len;
+ 
+ 		if (!skb) {
+-			hr = max(NET_SKB_PAD, L1_CACHE_ALIGN(dev->needed_headroom));
++			hr = netdev_get_alloc_needed_headroom(dev);
++			hr = max(NET_SKB_PAD, L1_CACHE_ALIGN(hr));
+ 			tr = dev->needed_tailroom;
+ 			skb = sock_alloc_send_skb(&xs->sk, hr + len + tr, 1, &err);
+ 			if (unlikely(!skb))
 -- 
 2.56.0
 
