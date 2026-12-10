@@ -1,76 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864545;
-	b=iO8JehkOSrN6drH1TXs7iTmz2/H/Q5gSqUhkv0Gh6o5iDkmOp+Ssayj0OQicRIm6t9Iz
-	 6rbKcIVCdlhHqAdxNQpERR2xgGPr5xT15/jh320pT7XADpyVU9SaOu5he4dpWNYpo0Xw8
-	 qLAxU4nm6QJwHi6+POzd3TaQPX5auloqZOAcz+ACHX9VG/zWk/FR+1bzX9cbzU8U33DAO
-	 0PKI/3fMeqXLC2HO1wIo7BGjEjUtX4f5fSi2VNd6z9m41kzunwq3uRiUl/t7hYoCwn+Lf
-	 QlXsONjjcVkGdVzRBsVMib0LoNvf7A+q1tmQdXU4ezlBlDgOluDurAlif4H8JUVvp2w==
+	t=1796864809;
+	b=iDx+jpYBfHdCU+WivqyZRd4IsaoUHU3OVG+Fgybf+fVZ2JZWarFXwAodD7uEZQN1jcLl
+	 XZuMDQTyGITbN44JTxtrLP9rKU2ZJvnH5KWM3VnLnSBqqct9SKp5oE14ZiMa90slbaJI5
+	 Jtoa6JhbJtoI6CBLrKbjyBZeL5X9O0wqR7tlmM1tuUSYmU9SIEn9oQKruO8aNGJjDDv+h
+	 56Ek8DBsRgqPjhg9VgQzgl4TdDjBSLbUCwjHmPNNXgH4FUk04OwQS7A2W3oisgH/w8kcF
+	 a9mFM8vY3uLB4Avu8cSym8PJuuvfLgZQtPZiHo8FkwXH1CINKQJXnZV/iGYVZXD4g/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864545;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
-	b=Rb6wA1LMciKG11DpT6wx+rVnci487/RidIQRiPSEj/kBbnH21hkDgzSmzSdDhpjZtfGt
-	 4Q7xMt8ibWVsHKCx35HvMo83tB+mlsyIoC6hWqNYSiF/BMzf/ubjrkV7Q3Ig+f+910oM+
-	 tlEfK/XCijGip28KpM+eFgLhbw5mObowopyM300RpSUQaRBoKk9xMSIfb+hy/6uMjJ+uG
-	 Gak0WHX+2cUCZgQXXuPlURNJn52abyEIkWkYslhMXuMwGw3mHLVBN4LV8RTHQc8Ny3SdN
-	 IdbzWEOCeFn9N1fPScc/2NXaVj8QvSjEibo8ygxQnzVFnU9i6sayByrPGCnHSivX0eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+	b=TmGcPY+ormkW75MWbjtlvpLccPnD77bmhG62a/qTppFG8gWKGK1v0IJu1Ja48b/oznTq
+	 QkdKZ/T62lHspXE0uhSAjZTYj+uKpu4nOranCsYqQ8oBiwIGs0SoOOLG4VbLmRuZBjb9a
+	 qWhr9y1+Ift0ae/AifXpJYBqAPLnwQIzkpCbzIAYwsEgfIZcljMPXnUJUyUOgCX4acEmT
+	 u5aarcwFGAlnJ4NjAcfM606fqM9m4RZKtcCE4Prt0HnULSG8ojMpsqIm/0Nm9AE6g62LI
+	 khauFrR0NotJZzmf+QQboy8evTnjENcZKTKpncpYBKRirohpJeahVhXd6zeZ+0Uf1JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hf0tY6OY;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D01606A31D;
-	Thu, 10 Dec 2026 01:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35C4606A32E
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 01:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35C4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56521F0092B;
-	Thu, 10 Dec 2026 01:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864545;
-	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dFbf53Bm37CvS4EIY21ElMXiVXaVtVZraVdHMSYp0prgCt3COG2119TOkgCPX4UXu
-	 7iq1rfbtzuOrgr2OUhrcBm4eRo5XUWyNS7g3EubaPD92fDpvS9hiHN3ZHO/fCEmxL3
-	 MMDpoM0V0wAkWI2Hi7Nnf1iNzf4fz3I4opCvGT/CQsYNxSyhrZ8mbApkDf4/3knbTq
-	 eox0C2LxXjZfuU3OVKd+aHZpRQZ0BLzGPeqYNu0Xa+2l+ztS5gyZdvgg8L4TP9EOrc
-	 A/RuCcAwNPBsDA1FSFS3xdSkAqG03rSFDJDwXw5PTn8Kij7yHXgg3qhGMlFD9xKsxT
-	 jM5d22Uh/XD5Q==
-Date: Thu, 10 Dec 2026 01:02:11 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/22] ACPI: APEI: GHES: keep task work valid through
- error reporting
-Message-ID: <20261210010211.192a8272@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hf0tY6OY
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dabd38cdfso1631519d50.2
+        for <linux-doc@vger.kernel.org>; Wed, 09 Dec 2026 17:06:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796864808; x=1797469608; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+        b=hf0tY6OY7P9od2Qi0C1L0DPtT0SQOcccBCNawD2CUhwqpON6W/uXJWy+qrLu3AdSsx
+         F2WubRSiu66liaqNNI+dccFMNl6NlqpEdLyKw/8LF7lEKST4z0KFcsUhR4U8vEeQFstq
+         Hs0njz29EhkgMcLpGPvE15TxxcW5rqW62wcu8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796864808; x=1797469608;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+        b=t973qdCLH2v8tUUBXGO8Z+EXMr8HIzQw+2HqbgxxQpMEKhCMAyre+Uh86frUjYZgES
+         tTBYil1qjmEjxfZD9VsDf6FcWSWuJn/eXBF02ZUh1hydPgx4uS9D1HsLJL7ZokWLFCSO
+         NuyxpPJSNkhzKXWoj8VqoD5muWYU3WVAkultCQU4kw9aLuye8jzGmZN/Ji3lZiWrsDfO
+         3vY0ApmHl/z+P/2pjzL/H4QTZpM+IfcnF4yApx8ZMQ/gflhzo7xT9eKLpUhaX+/sVntG
+         TZe5P9iGtIaXJYfHmOWwWzqxRPr81vCwja0wg07wUZf6hBYhauvObQPpB6lNjm883SzN
+         uSfQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+OFT5Iz7QACXosQZvzMjUaz8IUm/XVZSfOs1hb3+R4ZyFMs2BOFqjngbIxATp5lsU8yknXPv8PdU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+265SyiseQet2s9lRpEFdzZSuRvM8uQZ/VXm33PaV+ilpULJU
+	dDxXKYRD0k/R4pf88HGj0ZsoXPtJkb7UutXROYMIZmZkTLpXhNxg/GAJyoXBM0alNmE=
+X-Gm-Gg: AZFdTZfOFhqiTNj4pAbeH8m7XtfI0atUthYdPt9CiAi599Zby3eso5NjW6w0aKfj+fu
+	6nK8vEabtazj7MyS6XsK0yXR+zW9hGO0gboW4JsRxqxx4bM5D2AuzN8dcWeLsZso242E0wz7N/r
+	SwvyF+tSunGArqmu5i3/XGJjw90PgzmuTyLQMkAcVhO+ba2J9VwHjVWJpZuK61C34qJIn/2OdEH
+	GLgXozt2RUCzxMS3f2Cc8l/2KSkxIQ++6+iKpYy/WW66ABEdQvmIpj57UmPmVesVo/JMZ5BtjAF
+	53k36zMlvaRNETSvRAJB7yi7rmKRc0CXRmJQi8JbFVtGt6ysGWBK4NQlD8UOPVz8I98+zmTtl8H
+	/vo/ol429YAJ5AHOCicUaS1t5D0BSs14xSXFRJlZ35+CI5EOkvwHz/vxg3ES/+kbfDsZTy8TKLF
+	LZVfm4kos49YR0KrdvfjHd64yhe9WJ6nIYkthtyi6soAkhjMJavFx+dwu0VOaSFP1w06rlmip8h
+	KE4HTRbQJmcDaWyMFh+cfY2XEFewleYGVt4JSJM9FNL453ogorpWmnjhECpyaeNfrylqnjMvJlM
+	Pe8WW5lWb4RweHALTx3dtWrvo4spEm6feYAy0CTCnF8UYDoWuP3fTMsnC3Me0yV/uO2I8/poW+T
+	yzOGbns1bmJWPtZXQSofnKbSIivete+nltRrnCBMjZanFozfrUtpZNFQCJDZNN5rTaK1AO4rvRQ
+	oTcgnJlcpATlYrM39h038NE3HVRw5Sfxeu8nB/5RkMofY5+c4OZ2VkoZz/Swvtc+8zxsnv6e52G
+	gWhqclcD1EuPBCcKACM2GO+IFsOKbK5EJOlZUNg
+X-Received: by 2002:a05:690e:408b:b0:67d:d7ec:57f with SMTP id 956f58d0204a3-6802d926e7emr2251137d50.6.1796864807646;
+        Wed, 09 Dec 2026 17:06:47 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736674a9dsm17392557b3.17.2026.12.09.17.06.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:06:46 -0800 (PST)
+Date: Wed, 09 Dec 2026 20:06:45 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+In-Reply-To: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+Message-ID: <axn7JSK4riZF-vUz@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,27 +130,21 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu, 03 Dec 2026 13:40:15 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+Hi Boris,
 
-> memory_failure_cb() returns its task-work allocation to
-> ghes_estatus_pool before handling the result from memory_failure(). When
-> memory_failure() returns an unhandled error, the diagnostic path reads
-> twcb->pfn after the allocation has been returned to the pool and may have
-> been reused.
-> 
-> Keep the task-work allocation valid until result handling and diagnostic
-> reporting have completed. Return it to the pool through a common cleanup
-> path after its final use.
-> 
-> Fixes: c1f1fda14137 ("ACPI: APEI: handle synchronous exceptions in task work")
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-Fixes at start of series.
+Borislav Petkov writes:
+>Please stop spamming!
 
-Otherwise LGTM
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Fair enough, sorry about that. v4 only changed one line in patch 1 after
+Oleg's review, and I should have held it back until v3 had been out for
+a week instead of resending two days later.
+
+I'll leave v4 alone now and won't send anything else for this series
+until it has had at least a week of review.
+
+Thanks,
+Chris
