@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945999;
-	b=Jxr/fNI5XlEwxXXbQPs9SiHGPppjc8xJi7AkoaARcu3XVk88+7VnPAFBkNxM3eZdCCo7
-	 oqELa2gn03ud80oYj0Jmy6jAZbaH4n7pVIjwyQWiTkJH3h0LAlsZR5cX5WTY/usWGkQIX
-	 19KVCi2rpYvbo7RYnEQSMQ4FTg8f1HUr6QPRG9H0dpxB8NyC/lNqcNaF+g5RbZR3Y0472
-	 8J7thbA9O6XjhGlVvTejU5dOtnEZMrTk/Wu7XrNKgO+E059IwNkS/l3pIMvlQFRS6SYZ9
-	 5HNOBpkorjb4MFpXVkyQD22oqARy33HktY1hjQVsieSa3vlJ8vjthplv8R+duMTun2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945999;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WiHcRmN6at929tFZbfGItr1zCBmg3AqkRtBdLF622rI=;
-	b=wLrGnUZeZDnDww3Nsvl5m0A/Loo72J13d3RECn2ZbIIcoXTwbDa2v54nVsUonE8PbZSl
-	 uAmA1M/xOHShkP0Al9eBdDyep9ZPYTnmiKxrspK7SIOfzDkNRflP2pigk66qvIeEzet+X
-	 xaTlAVptPmm7pqLK83wDVOCHWt2Yw2+2tmosKKGmxNoBvtfDfOixb35oKO3rOlgUN+3yy
-	 S1SEU99+GEsyOAIb2B+F8ykJLme9/iX/kd7uW0YsA+ObBvQP+BSFmQfd3OYTWuebAYGsn
-	 5QPhbwkpLTvam+/5H+kywVMrwf2jRBSyQNOlj1MoLLvMc29DIzn/IJYL2vtSmsUndKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFj2gR7X;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796946096;
+	b=ck0hifTniFaUcEu5BtACkJgZjENb8zE2nGLQUaViSyuUy5eobgYu1Rbx8QAgqzAUEb4p
+	 tiepY0Y8YXiTtjWLQFzpRO8LsmD8C3nfY3Er1JhjbOIZzcEPcjjy37oswQUpxI9U5aGPm
+	 vhyjwvfbTgN2/d7NWUdmTnb5yWkGxSxP+rjjs/9cHmqgTN2q8XzMwFMZ61/jLQonTBmVm
+	 KZ1a14TC+MHznWXr/BTFaaKzGni4NEHLsgYHSdllNW7dKBqV3ZAiIpOkYzxG7AZ4Zi5W1
+	 5Bt4rPRGc4uKuvEOQajn0I1GZtdQiJz07bChqQtkk3QDiJxfgODtWSYiqcf2e4Enl2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946096;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCMEZY6a0SafeKdx3wljvGFY8IWfdegmeAm+xB2YLy4=;
+	b=tHHINZX5mqUNX0CDAPC1YCAPGJYmW/zCuUMg+PrzmGBMzf7LItjzqveVQTlauvWPLPS5
+	 GytPBTmv+Y/zEIAHUvM99kylnzPYNh6wKzBcMFX2N2Y7X0S2vf9Cpb5bw9moaMsrmVSQf
+	 dzgU3peHGyuRJtaY71MCTNDJ/FQDOHM/kP45qmXvV+7C1xo9dyw8M0DgXHGeuipzEVQQZ
+	 3OvgjIaqdwjP1VrSwnvy6t8+Q8FaKAcGGAyDq/FOLHV4seta59zNiaPFT1/UyAnrMOIGM
+	 aYZqXhUbn9N/nl+ehXgQ2hDcwU2eqGwa/MyQ6DTYEcHAk5KfOfWjaislkny3QElNZLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EILQ9ZWB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064B9606A685
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 23:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2429A606A336;
+	Thu, 10 Dec 2026 23:41:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFj2gR7X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83BA1F0092B
-	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 23:39:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EILQ9ZWB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796946095;
+	b=tWrPEpzfiK24JZVxp83ti8Zx+0Bs+1YoaqiHHQaEt9Kew1n260s4NzCeXQj1xGsW2Exu
+	 eIK06VTLi/bCeFckUxVTfok/wF5BBh9tj4AZJbkFXq8KUKsH35U8O5e1sI8NJYdZgAkcM
+	 eO+5KFGoOIpIrZPKAETYErXd9MEws7pDe8N9Rwk2j8zqIb3quiZaGyppr/j8NbeIKjDxv
+	 flwlBEDlGphDwyEI42D1sRk0iQTDPaxro4NhFosIcV4GwcZYSftGzrDHYdztU2CfThJ7W
+	 G2XxIAcKb5Dg8ErtcCbGDu9y2FRvsdENYqaAzLYdV5WGzwXNvt/zgvPOqmc8pCAJMqA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796946095;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCMEZY6a0SafeKdx3wljvGFY8IWfdegmeAm+xB2YLy4=;
+	b=pRFuSgZABq72jbAdEnn3TI1ZrOAGmDaxUVs3uR3V/Bj7FlWFGwQCwUFR7F3uPQeH85WR
+	 +z8O3FZI9q7pMsEflV8Z60VDK3bW1aF3UZH5FN95zrDWFKvOzRlQABhWcd4NnVa5jINnC
+	 grTP+NZUeXmIZdWIRfyOhM8fKGk72BQ0vNISsbP/2L9RSmwezoxtaA5KjZ9tju9bsYaf9
+	 6MUDSKZMh7K9QNqg6oJOjKQAsPOoJwx1yE705gRFU+bONJjOm45GANjl86LLvzB4ig0VJ
+	 StWeu5ocXBkz9ijfEYYINmw5pKvj7JYnSsRuMFDBfJkgCAeUMJpwQV+3WDYsGG+lbSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 980831F00A10;
+	Thu, 10 Dec 2026 23:41:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796945998;
-	bh=WiHcRmN6at929tFZbfGItr1zCBmg3AqkRtBdLF622rI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FFj2gR7XtI7uJPefHuopYB/2PRMMHSmSaDx6x7KUl+ELEvwNWY/+r60kbyfAyTRbD
-	 O9H2zJBG+4BsmdFk2bb3BpCVWRlZWnVvF/44oEaK174hpf9RAcFi1tiAYghY4mNkFQ
-	 l0I3pCSIbIma302hDqS9qfttP4qrIedz19ytnoWfzwYhkADJMWnulADgSpCMFlkVSz
-	 0s5R93/tMrryOb3YBuql5JyUbW1AjLFjJmTLUjtjPhmiJNInG6m7rWVhhicXSojPEg
-	 JkI9Letnv3yJIdx3uMyI3cFlPdU1jXXRJTrBgEIcHt+26htQ5KLo4Cofq+TKC4jdxw
-	 kejIKBPkgsJ8Q==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be4fea434bso30536e87.1
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 15:39:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHRqE1jUs2PShZEzeTb8Zi/k8+1x7GfvZzmdcRrc9wO4l/SASlK3P/A0r0AiA6m6cIEYu5UztBQGOM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTwPdUIvm+9knCnxDYvEBBK9v6ISuXOIxa8A81F8SJ3nK3ah3Q
-	B4hF5+HLSte/LNUdQGE9EPp2oh+0wsB4dyC6bvfjDD51GzKvQdR/T9WlR0ioXNxkjGlRAbfktpf
-	yhG4yM/+3jgw/wkelS9RPYBkEFyuUUtw=
-X-Received: by 2002:a05:6512:3b10:b0:5c1:4ede:6fcb with SMTP id
- 2adb3069b0e04-5c50739eeabmr33414e87.8.1796945997265; Thu, 10 Dec 2026
- 15:39:57 -0800 (PST)
+	s=k20260515; t=1796946095;
+	bh=NCMEZY6a0SafeKdx3wljvGFY8IWfdegmeAm+xB2YLy4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EILQ9ZWB3h2X/8NbBuMOVWQB5pKd8ruQWcaNY20ByPleB7+lNZ8y11eeoKONeZfRE
+	 0G9Dyqq+AxnGtcM8WnA99VUr+L6BOaDm4OS2q9/HV4Z+2ZcSeSS8MamIX8olUFvE3+
+	 tX6ACBCu+7HKWei4Ollwc8KZIN76sZafKdvNuxWsN1Q16QyFU9dlVkDmmDwS3HWed7
+	 d3pxOa6me2+6sS4pE6E7asXrGv0/hMzmh9n09KlgeDJ6SY6I3Oe6aW/2MMhdoAUQ+y
+	 ngD1gT1n+mb3iEGQszV4CoXhjLU5Za0k+EGCviUXsgQujgCScIuZsmLbdDhro7uHoH
+	 WHlAEATEeGJQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1E74A52381;
+	Thu, 10 Dec 2026 23:41:34 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Date: Fri, 11 Dec 2026 00:41:08 +0100
+Subject: [PATCH net-next v4 2/5] netlink: specs: rt-link: add the lisp link
+ type
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,83 +83,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261015142552.4128028-1-ryan.roberts@arm.com>
- <20261015142552.4128028-10-ryan.roberts@arm.com> <CAD++jLmnVpGm9pG_g777yz6XvbyAgTBCM5moYy=gAeenhjQSEg@mail.gmail.com>
-In-Reply-To: <CAD++jLmnVpGm9pG_g777yz6XvbyAgTBCM5moYy=gAeenhjQSEg@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 00:39:42 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnsUEHK4b8+5X4tHru7xdBr30rLSc0OrWeo+7do-ceR_Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rsBAhZzji6oE0mr7LwxAtlLUiatNS9rPyMPmQ_GR14ZOs1Z6JbAoOwfBQ
-Message-ID: <CAD++jLnsUEHK4b8+5X4tHru7xdBr30rLSc0OrWeo+7do-ceR_Q@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 09/15] misc/arm-cla: Add userspace interface
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	Alex Williamson <alex@shazbot.org>, Jason Gunthorpe <jgg@nvidia.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jean-Philippe Brucker <jpb@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, kvm@vger.kernel.org, devicetree@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	morten.rasmussen@arm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-for-upstream-lisp-v1-v4-2-41c75021efae@free.fr>
+References: <20261211-for-upstream-lisp-v1-v4-0-41c75021efae@free.fr>
+In-Reply-To: <20261211-for-upstream-lisp-v1-v4-0-41c75021efae@free.fr>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Danielle Ratson <danieller@nvidia.com>, 
+ Willem de Bruijn <willemb@google.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796946092; l=2193;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=ttlhr9gCOde03wB/BV64/lb/uU4R3QmPBnKz5Ex3DHA=;
+ b=IvX8w6u8um/HBrFVrwgwenXC0pQvPS4b5+fsIZ/I0aIN086kc1FEC4omDNmOOcojWzak/NY+0
+ ot/BVcqzYFWCQ1sCAiurAKGZmMtrxiu0ktJylCR0HAAngVsCQeqyHFH
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
+Content-Transfer-Encoding: 7bit
 
-Hi Ryan,
+From: Vincent Jardin <vjardin@free.fr>
 
-following up on this because I thought about it some and
-have something to add.
+Describe the attributes of the LISP devices.
 
-On Tue, Nov 24, 2026 at 10:40=E2=80=AFPM Linus Walleij <linusw@kernel.org> =
-wrote:
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+---
+ Documentation/netlink/specs/rt-link.yaml | 43 ++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
-> As you mention that this absolutely will not work unless the process
-> (task) is tied to the current CPU, this should be verified and enforced.
->
-> Obviously the task is running on the CPU it is running on when it
-> gets here. What we need to ascertain is that it absolutely cannot migrate=
-.
->
-> Essentially it needs to execute as a userspace version of a
-> CPU-local workqueue or other CPU-bound kernel daemon
-> that uses kthread_bind().
->
-> You *can* of course pin a process/task to a CPU with
-> sched_setaffinity() in userspace and at a minimum this
-> chardev should not be allowed to be opened unless the
-> process has already done this and the affinity is set to the
-> current CPU and the current CPU only.
->
-> You want this to be enforced, but userspace does not provide
-> a way to irrevocably bind a task to a certain CPU. Interestingly
-> the kernel does, PF_NO_SETAFFINITY which is used in
-> kthread.c. The only thing (I think) that can affect a task with
-> PF_NO_SETAFFINITY is CPU hotplug.
->
-> So I suggest that you might want to pursue some syscall
-> extention to sched_setaffinity() such that PF_NO_SETAFFINITY
-> is set on the process inside the kernel after creation, and then
-> cla_file_open() should verify that the affinity is set to the
-> current CPU only, and that PF_NO_SETAFFINITY is set.
+diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
+index 81b58633911d..543555bb17bd 100644
+--- a/Documentation/netlink/specs/rt-link.yaml
++++ b/Documentation/netlink/specs/rt-link.yaml
+@@ -2368,6 +2368,46 @@ attribute-sets:
+         name: mode
+         type: u8
+         enum: ovpn-mode
++  -
++    name: linkinfo-lisp-attrs
++    name-prefix: ifla-lisp-
++    attributes:
++      -
++        name: id
++        type: u32
++        checks:
++          max: 16777215
++        doc: |
++          Instance ID of the packets that the device sends and receives,
++          24 bits. Either this attribute or collect-metadata is required,
++          not both.
++      -
++        name: collect-metadata
++        type: flag
++        doc: |
++          The device takes the instance ID of the packets that it sends
++          from their tunnel metadata. It receives the instance IDs that
++          have no device, and provides the instance ID as tunnel metadata.
++          Either this attribute or id is required, not both.
++      -
++        name: local
++        type: u32
++        byte-order: big-endian
++        display-hint: ipv4
++        doc: |
++          Source address of the packets sent to an IPv4 RLOC, when the
++          tunnel metadata do not give it. A unicast address of global
++          scope.
++      -
++        name: local6
++        type: binary
++        display-hint: ipv6
++        checks:
++          exact-len: 16
++        doc: |
++          Source address of the packets sent to an IPv6 RLOC, when the
++          tunnel metadata do not give it. A unicast address of global
++          scope.
+ 
+ sub-messages:
+   -
+@@ -2427,6 +2467,9 @@ sub-messages:
+       -
+         value: ovpn
+         attribute-set: linkinfo-ovpn-attrs
++      -
++        value: lisp
++        attribute-set: linkinfo-lisp-attrs
+   -
+     name: linkinfo-member-data-msg
+     formats:
 
-I realized I have another instance of a similar problem on my
-desk: it is apparently perfectly legal to have Cortex-A7 SMP
-systems where only one CPU supports hwfpe. The Broadcom
-BCM6846 has this.
+-- 
+2.43.0
 
-Now that is a low-end ARM32 system, but it has the same
-very issue: if you start an APP using hwfpe on CPU0 it
-absolutely must not be migrated to CPU1.
 
-In this case that should be hammered down by the ELF loader
-perhaps. But it requires the same very strict pinning mechanism
-as you need for your patch series.
-
-Since there exist hardware-dictated usecases that need
-"very strict pinning" of tasks, this is something that the kernel
-should support and we need to talk to the scheduler people
-about this.
-
-Yours,
-Linus Walleij
