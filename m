@@ -1,69 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934938;
-	b=3+icV7P2vfxBBGzMlbIA+Kx1BAXWIaX2kH7xPhT3ddVewwnllZ4cXEwxli/UxoHOqQc2
-	 LQFy8A0GzRDTsxOMCK3jyeaJo/YLEHkpnIL+CEjiWnfQ6dlAetqEgBCByQFDeTR0lEx+A
-	 2ZKAsa+Hshkq6ftMQQc/Eoi6m4ownLcouNIfYmcClrv3R+ErSfZK81qX+uaYHMqj16GkD
-	 tLGrQnALB1+l/iLJ0wgMOzBMHsk1mvBJHHq+F8L6DST7pW45J+U5UgwOrW3B9G3SA74mN
-	 RWfFWcLBRAoq0n0kdX9aGfszV3gLdrpExyE13E7AiEFGgJHnweqkHnq85VJTiBoVpTw==
+	t=1796935031;
+	b=3jihq6AYMKQiBx8/7aiP1Skig5K3n6LKCpNJQDL1nv/DpJTxy+6egEFUlrXuf3u3sEB2
+	 z0AtL3E2XMeR3Megl7v8lF5XAwb/buI9EfYa4xvZptl1zV6zwW8rQrPuV3OREaKwHUfrr
+	 C9qqBar0jA/R4PyxQBF80grQG7T7jg19nFFrB5NUdRnDXF8ISFRTGCf8YBgKMEJCqRbRa
+	 IdXjKmxSkJb/KLBKXFPlKoS8binmAaw0tlYH6Yx6AG4mgoXCSxQDQjKzs43yZpZDf7+/X
+	 B3W2SN+pOxMcTmmZtdmbN8ZzZaAowd+YMIOtc7oyJAHFdonCuVAlnNTMoazZ1PQN4TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934938;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=jjQbhUoGyEhxbT0g1bk5zJavR/4wiyIBJqiq5uBTKQI=;
-	b=A7xf9Hl26mfngYEvMty/V3DtKlEv0LrF++EIlnwg6LzL7FGSQygq16ZPOsQdFcjoIUpT
-	 S+N+pfnpwa938SLZQISMjyMMEApl0CNtTaGNoFpVmQCT5d4Z29okKXUy4HwGDYewbdQTU
-	 sdylOo02FnRG592p76i56tI9n56hGZdVdM5buWTkZEPHxMJSSIRN5ShKGoowWJjjeFk6a
-	 9cS/FZlz6SljmAfTgzNdgch5SrkK+d1ojnyJn8zkFFyZJOb36p5s/AYyAoZtmIdrIjite
-	 dEtCriBcxOvCflKfhv565leW6/++5m8McudwgBbFvQWMzAc2TyQWR9tUfQV8jpPyayw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935031;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
+	b=V07FGUeEtTofE1MsNMZm6qYoPFeigttzaPUjIEXeR8q3wZVIEQ3xL4PE0euTqDd9KMAQ
+	 WmWgQy39rvVrJledy5AsUOjqW8p1enoBFBAPyIWRXiiuzvqBxyYfwbGObm9ansgG9bvxF
+	 SnkHs0P2EdFZvRL6981SbS5wWBCRFrbm3qJy5GNJ9sn79qqXNd5wiR0JzlU/jyvcMCuHh
+	 Eg9hgcORQ2/gvyQSfafvz6uGxD0Gm3qkhXIqVZZC/FaANALb/zwev8kd97FXa2ixg82nl
+	 Dq43IaEI4P5RuB/JgBViFbHDrkijmYLPsWFNLlIUUJS1N4QOg9xFjlkHKj/eHNCAjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkQqlKNk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="FvPGK/IG";
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28255606A31A;
-	Thu, 10 Dec 2026 20:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3020B606A693
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3020B606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkQqlKNk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093321F0092B;
-	Thu, 10 Dec 2026 20:35:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934937;
-	bh=jjQbhUoGyEhxbT0g1bk5zJavR/4wiyIBJqiq5uBTKQI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=LkQqlKNkBQRBH7g7G9imLW7PogEe3AdyCSTMydC2Upz07Rkci+QWKwCdJblHb7tub
-	 YccnM9IMSqZoR4HiBPoKJsqn59cEqPAq91yehnTlgRQvxEx+NhYK2ARlyw6aCctzHS
-	 Mu0nl1dibBe2Uu/Gl2YU1gZpK4P9YgL2Jt3zCiX/h/k+F5Z92CtTY+Zo/PoLL7xS5h
-	 99ACInRzp3btQVFt92ayk/zR2pVkCfyWqLeVn31esgb5T8GA5WTz5vqn0OIkvWTWkj
-	 3eKAtvJCWR77mDh8ZKYaKUJDFf6J6jhELj1eo0V/cO3z0TXEvUy6GyGWrr+4xjMlwG
-	 XbS6aAKo6OKGg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Zxyan Zhu
- <zxyan0222@gmail.com>, Richard Cochran <richardcochran@gmail.com>, John
- Stultz <jstultz@google.com>, Jonathan Corbet <corbet@lwn.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Maxime Chevallier
- <maxime.chevallier@bootlin.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Stephen
- Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Russell King <rmk+kernel@armlinux.org.uk>,
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Huacai Chen
- <chenhuacai@kernel.org>
-Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via
- shared-memory mmap
-In-Reply-To: <3db9f205-0036-4904-8607-ef42dbeab75b@linux.dev>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
- <3db9f205-0036-4904-8607-ef42dbeab75b@linux.dev>
-Date: Thu, 10 Dec 2026 21:35:34 +0100
-Message-ID: <87jylgho15.ffs@fw13>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=FvPGK/IG
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b2d14968c9so2051427b3.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 12:37:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796935030; x=1797539830; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
+        b=FvPGK/IG1lk+OW5801H3LhKhtfx59q6fEMWzPen4v++Hxj8cMyUcps9n2KSNMSIre8
+         KEwchRPMOp7ifLhxVSVcaLcL2vfaXhJsYgU333dAVAB3q8a74dgBZdnflBBAP8qxBZC0
+         lnCD4bIasIFo5rBaQhW5QyUQ3wWOlhB1bw4bA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796935030; x=1797539830;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OYBtjLeozlF4KpHleuImxHU73nkkxKUSU3jzuCQowv0=;
+        b=zhf0PlPSRQxq40N9QCudBv4qzoAkbNZ8epwwGtV7gcyHFc9eJ/Fg6BltgpRkDXfn9d
+         JUvA7t0NAHCRkzOtW6oFF3QMfprVIzYVfY4QYez1P13eD1VWCUHbkL2BwpYZefdXYAAk
+         vF06EqXJBYPHGvV016uHfL3eVT8xqikrtCRo6L3tOgPtTa23uAzdy9OM+pSLi77ByUoS
+         k5bEbidqFRJmJ1p+WJLfz4Xa4RXmflrq7ZL7KQefpZTgmyFLToy0qr98F4OpYn/uJk3B
+         qAZfq1IjNHHBjgW4IENPWhvxcqsSWloHABJmNwdT3GhGYVD4jwrkkLh3I5BWRz/9kRt0
+         95gQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBy4Se2n30IfeViHgYtQNExKl5yIvVqiy4hvFYlXKf+X3IfUbKZUqmNad7TPFSEFsabXUDFyaBlF0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kwfIRHfhesRSqDsDsBtahbIdDaqJ3RMl0o49pr31XPrFLxlGn
+	8gyHFdAcTjvohptE1E6+eNpimroBa5bRcEkYflGmNC1Ve8/GSwZqWZ0K9H/8K60lQUM=
+X-Gm-Gg: AZFdTZfl8olL57C5/ZiwW6NvbGOzxCm1SId+BE6uncEsQo1fk+dy2D0BQWBYH73G1DQ
+	DdIXe2RzvcQ4JUJC2YKHOQCVMhnnf+lG4qeSLCrVu68jty5hMiVHw30lYvq6oy6fAcvyN6tmrzC
+	oQVaPwizSPJfesYaf5ZFn0mRY9zLgHlzRltcXhNF/QGJ0j/mMMdY34JZbtun80kmdlMPGpAa1jP
+	BJmxi4rfZVowgrYwILkh1TuHJHMo0s3mLc4Bu1S1eNCH82Di5X0WyMQBfXiRSEFvrp/7q+ypLa4
+	fWoO0GzwJEbmZoHOAfSfRd+lN/g0ou/qd5udCz+7q8Ik3jOd+pEgbW7GULQNWLxSnY4qndomRuG
+	WJ+wtnTTK9Y9RnRUFbPx+j1dHc5WJMwFT/3ogNJuV3hCwNknVj/a83O1oO08hbbLMHRLWbKK7ed
+	kpn+slouXuEH4Zd8vJRz+lbsXrCqILVRo5FnmX/+siC7Qvhc3h3hCXcLi79D1DbJUeK1RYUspje
+	kIvxIL3GU1LWwwjy7Lpa09gvt28NUep3VWGSbcwybV1QAcWc97tkyiA1lTt8VQhmu469RKvOe/T
+	9wr1DWsm5Ij7/BFXwNvpSoZwew8BhcsI0ycIEOSQ1KvgZOUmuzzD8FEPp+iCLjHx0dve0O8B9Pw
+	uZe7DMvL42gdYnGpJqVJBDlC8qwEgWohXqvF4owrIYQJ7M/nRonwn2j4AzSkleU99d6fwh9DIg0
+	FgWhSEOwCf/palHAYUVeh53YTUvuoqTLcTaQbaw7T6JoULp6FzdtYz+fpUqvnuKieujmzKTDKmC
+	doSTWwxzrywvDWgpA0=
+X-Received: by 2002:a05:690c:e154:b0:8b4:ce75:d141 with SMTP id 00721157ae682-8b75eb16cacmr730227b3.57.1796935029914;
+        Thu, 10 Dec 2026 12:37:09 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebc71adsm948337b3.29.2026.12.10.12.37.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:37:08 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:37:07 -0500
+Message-ID: <c290893412df36aae1ce31d2abc0e9cbefaf0f1e.1796934988.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] kho: docs: note that early allocations use memory without
+ preservations
+To: Jonathan Corbet <corbet@lwn.net>,
+    Mike Rapoport <rppt@kernel.org>,
+    Pasha Tatashin <tatashin@kernel.org>,
+    Pratyush Yadav <pratyush@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    Alexander Graf <graf@amazon.com>,
+    linux-doc@vger.kernel.org,
+    kexec@lists.infradead.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,37 +104,68 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu, Dec 10 2026 at 12:59, Vadim Fedorenko wrote:
+The boot memory regions section says that after kexec the new kernel
+only allocates from bootmem until the page allocator is up. That stopped
+being true with commit 14773e2aa4c5 ("kho: extend scratch"). Once
+kho_discover_noprsrv() has marked each 1 GiB block with no preserved
+memory MEMBLOCK_KHO_NOPRSRV, memblock allocates from those blocks as
+well as from bootmem. HugeTLB pages that memblock allocates at boot are
+kept out of bootmem altogether, and since commit fdd843f2be1a ("kho:
+exclude hugetlb memory from scratch size calculation") they are not
+counted when sizing it.
 
-> On 10/12/2026 12:34, Zxyan Zhu wrote:
->> Reading a physical PTP hardware clock (PHC) today needs a system call:
->> the PTP_SYS_OFFSET_PRECISE ioctl.  For code that timestamps every
->> packet, that syscall dominates the cost; on an arm64 board we measure
->> ~576 ns per read, ~1.68M reads/s.
->> 
->> This series adds a generic PTP-core facility that publishes the PHC
->> time on a read-only shared page.  A process maps /dev/ptp_mmapN once
->> and reads the time with no system call, interpolating the last
->> kernel-refreshed counter/time pair via the system counter (cntvct_el0
->> on arm64, TSC on x86) under the same seqlock scheme the in-kernel
->> vmclock device already uses for virtual clocks.  Measured ~21 ns per
->> read, ~47.5M reads/s, i.e. ~27x lower latency.
-> Why do we have to put this ABI into kernel? Why user-space application
-> cannot run a thread reading the PTP_SYS_OFFSET_PRECISE ioctl data every
-> ~10ms and full fill the same structure for other threads?
->
-> system_device_crosststamp structure already has sys_monoraw field which
-> is backed by TSC or cntvct_el0 counters, and can be used to extrapolate
-> PHC value. We have to have strong reason to have another ABI exposed
-> from kernel.
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+This is based on the liveupdate tree's next branch, since it needs
+8bf088cb4aa5 ("kho: docs: update description of bootmem regions") from
+liveupdate-7.5, which mainline doesn't have yet.
 
-Amen to that.
+ Documentation/core-api/kho/index.rst | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Also the ioctl provides access to the advanced functions, which snapshot
-the system clock (TSC...) simultaneous with the PCH clock in hardware.
-So this adhoc ABI is just providing the lowest common denominator of
-access.
+diff --git a/Documentation/core-api/kho/index.rst b/Documentation/core-api/kho/index.rst
+index b09547e10ba2..92860ed1bdd2 100644
+--- a/Documentation/core-api/kho/index.rst
++++ b/Documentation/core-api/kho/index.rst
+@@ -47,8 +47,8 @@ Boot Memory Regions
+ 
+ To boot into kexec, we need to have a physically contiguous memory range that
+ contains no handed over memory. Kexec then places the target kernel and initrd
+-into that region. The new kernel exclusively uses this region for memory
+-allocations before during boot up to the initialization of the page allocator.
++into that region. The new kernel uses this region for memory allocations
++during boot up to the initialization of the page allocator.
+ 
+ We guarantee that we always have such regions through the boot memory regions:
+ On first boot KHO allocates several physically contiguous memory regions. Since
+@@ -63,9 +63,19 @@ Regions that would be empty are not allocated. For example, there is no low
+ memory region when ``ARCH_LOW_ADDRESS_LIMIT`` covers all memory, and there is
+ no global region when ``CONFIG_NUMA`` is disabled.
+ 
++The boot memory regions are not the only memory that early allocations can use
++after kexec. Right after ``setup_arch()``, the new kernel finds every 1 GiB
++block that holds no preserved memory and marks it ``MEMBLOCK_KHO_NOPRSRV``.
++From then on, memblock allocates from these blocks as well as from the boot
++memory regions. HugeTLB pages that memblock allocates during boot only come from
++these blocks and never from the boot memory regions, because they can be
++preserved. Allocations made from ``setup_arch()``, such as the area reserved for
++``cma=``, happen before this and can only use the boot memory regions.
++
+ By default, the size of the boot memory regions is calculated based on the
+-amount of memory allocated during boot. The ``kho_bootmem`` kernel command line
+-option may be used to explicitly define the size of the boot memory regions.
++amount of memory allocated during boot, not counting those HugeTLB pages. The
++``kho_bootmem`` kernel command line option may be used to explicitly define the
++size of the boot memory regions.
+ 
+ The boot memory regions are declared as CMA when the page allocator is
+ initialized so that their memory can be used during system lifetime. CMA gives
 
-All of this can be solved in user space.
+base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
+-- 
+2.56.1
+
