@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972765;
-	b=F9Yre9MVXWfBw4wciYLjYUJu6F/bvwofZn5PbTwCxeEi+uNNx1oOWN/I4TJo3hu/2BOw
-	 pFpdfoOFMnDBZdnJTkTtgtEeD68ryILFp3QpeOhOUKeWH/yiOoI8g+4HhfzlQbJUJOzDs
-	 rh/S43Z2YW92JFeU+5NkQHDNx+z7CQN2EVKkDeLfxAws2oQMR/YKxSY990k6yybwYLvbO
-	 2MPE0OYu0LB0LslmrLK8Dj/briBU0qT7EIrS/ZG34h7alo+sjShbKUrSxUsHbo91sO/nj
-	 czau1tH9C6tqnWEmtgl4BFPcCqqllwtV4BzANLPh/O7MvYn7OVi0T+74v+eTFEkvNAw==
+	t=1796972751;
+	b=uo1cRZNCPFyD1Am8qMzFdFIFwTEeROOQkAdOM5fk+gHfKEx0Eg1+x0onCJm2I2Wsvskk
+	 WgC0hSh9rTpnJwfJb+7Y03JsavYArwnenv3brIDtjOhrsTiONsuIrVenOLi2xDGE8MTlI
+	 48spMFkLji9fqHVue4z4xUTlbLSWRu157Jw4XuU8hcGmaCiZl64c7Lc/+VOY8dIsOHb0o
+	 NMgcAqAftoHGCLZIXitdQftLnWrJBCoDGHFMRT8Kj+7ElQ5QdijOwW7i876zoDhonOgbp
+	 wRZvDaNCMNkHQD7wa1HfIaXnr+UUnNbvHClswaQ93TpMT8wFoBHXpqDP4+DzuroDWGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972751;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=KzUzovYFHnt0v7OI/kmz2ORXpATCMYvB/ZsG3oAQfvcQj+a4lkmDg013edzkfyq2iGUH
-	 2a+TpowgHrhMdHIlHOXhf5siUtrdbKFqQ3IVfFQFQuPBRU6bT6u7w3a4gnhjjHEzy9Ehb
-	 OB2I+gzc0VPIMTPhdKoF0KfIsOPi3NGVPRvmwfhQnlIiqx99P1j4aeUwrChNjm/wPLGpN
-	 GCFa2mUYkxCNQnervDqYSvS9v0PPdbQtYEY+bC7dTa8rx92wfQ3qNYrYnYE3AN0AT5FTP
-	 NO/+OYUDqOsmx8IvitD4SCQ7qAu6og6k7SLIwhRXioEY47A/fOKrtMPGGuMgmPft38w==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bTqOHw8YS/8YYVtif5bdC1GEi1cSgf8UtUhAk65pk94=;
+	b=GTYxDWxSySWM87+l7qfdPGzYvpWCnKEMwmc6PASRKzvsaPCWl/kOkvgLf3FPRJXtYNmr
+	 TN7pr8cczvSiUxTHLqPG8yiOLyUFBQ9jwB6W3oaOyREWb4DudbVhLrChk6Dj8pkyRl06s
+	 5TKHuKkzPK/JkkpZsx4BfPaDItnSAMC/RCTqgEyjtUOUr4Jz5aW0fit87kdQO/FAJmYLk
+	 GPg1EJhHlSRfvQlJ6KL1ciyiHr0g2lGyF306cB6B10ct+aB5JfzBgsJbF+l8/29o4hlZ0
+	 WC0zLBRdf64L8NVElf8gMYwF2oej4N8SEF+UIrJMft2yYnNatWOSR2EaSrRtoa0SG/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2NV72J6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29106071291;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE78606A329;
+	Fri, 11 Dec 2026 07:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POTKDhAf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2NV72J6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=Bht2ILYHLtn5JCvzanYZ5mFhSZQFMqVqDuo+CFamtTLOi1WN4p23jNw00q5f1C4gCt9U
-	 BQqkSsOZnzAnCL0gELyaw3zi3dVRfpoFvXu9EoOi5UyI1b4rVekCbnVgWdU3PTvVjXQIQ
-	 maGW9Gi9s+4hS9FWsVwkVXRGgDbNcf/nyDW1VOw0mYuPGeyFmPD6JQa3OYfpfg1BiYzj1
-	 K1AVLhRGEe4UllYlkxFQviIaA2Mo2/lH+rzZezRI07mr11DoP8M5JtdpQVDOb92yOIMGa
-	 UmDuACBxvWlZ0jBdqw51d4CHEPfd4ODGmYfnZ3USrThvsP9HjdVYik6OSTV6q4Ep3rg==
+	t=1796972750;
+	b=Z6CIaEN5uUECz33WFrkhF+fzD4jHQzKJNgFttOQGl9DR808vRGKTPnna4web7TMDoZZ7
+	 Z9mm56XQP77fGbt1VXPNiRhVAJW2Zp0QxxKGHB9+uJkdW1m6+FoFnJAW0+p0U/LpErq9N
+	 NL7IKilUvyniGc4pvD+ExvboYYyRMo0aBirkzweT3vmTEwOb35AJyxZWukdJgOH1P6Zz0
+	 QCfE4IlYdlv4PYqTjBvGuXbGQV3G2Zs6x9fC4oMrYbm/ApLBfCaJ+mvbouvZINVYaxPcK
+	 QA9slN9rXWFN+3qb/e5niO64uMEWJ7pd+1gkYD5ddMdFnr3BJyI10oDYWeA1XleeVBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972750;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
-	b=D8aTwCgVzP94CIA5CUHZcb6Il+QWqjyfzCebyuAfFMOcDzZPLH4zuNvXQntXTMZ89njX
-	 Dxg/m6+G7XFXj7LacADUpdg4WrYwoCo8UZ0RmcpLbGPiR1flX/eq9lHIchSMQPnTIUabr
-	 NjNid4sB8Qr74ZvvmwZx5QFhXwCUmVss4Scb2t0XEJ3XnH9mXEeh4mazBmoB5AbxGNQSN
-	 kkzs5JHAgiNxNlqH7q2nB58+dy1Nybo9BeKeGAJ7oQ05cUBf0wv9YjGrdjT+HeBNIiZsI
-	 QkDPsyF3r/eMh7x6kusIq7yok5CtfORAKF+r/qgb3rOZ6Oj5w43vnsN3hxuKSjPD+Qw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bTqOHw8YS/8YYVtif5bdC1GEi1cSgf8UtUhAk65pk94=;
+	b=xXJg+PyupdXpDdEIByIyoHDCmM1umWWH5skJvu7Ax1pCnE30+XHHRs0etrYzlUK3otaj
+	 5HBukE31m0RI9qs073IqS2ToO1/nSwz+LBbhWvbC1I0jcUxEyNLY1Vgo33UUJU9sAKsr3
+	 FBUTkET/3Q4nTJilg3i4haUw96aPHORkS5Xy7OpLuLBrRWTqLljckRLeKHYrNHLnOddGc
+	 PV+nPkP92Ef26pDDqojdF2ZYGAvuNGitRAX5GWFNmqOxjGVT4n1OjCau8VaH2XntUV1v9
+	 xpW4q0Domz0UJmQAqs6tHXLfd1Mtx5LCWhEqdmLLgk43jGkgNyObR65zhswwpgKkYyg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 27B541F00A13;
-	Fri, 11 Dec 2026 07:06:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C6B41F02813;
+	Fri, 11 Dec 2026 07:05:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=veXK37Zsd/XtzZzKICzgTN8BNB7CXw5Lms5e1uMm9Hk=;
+	s=k20260515; t=1796972750;
+	bh=bTqOHw8YS/8YYVtif5bdC1GEi1cSgf8UtUhAk65pk94=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=POTKDhAfERYaJWhISd39IS/9jwvznnw54o1xpBakzV771d2N81131kHYii1/GKBTg
-	 gRAdrgGzMdy2bkUS5VMAPIyajsE0dYXDO+IcrUrZllzGzNWTTG3+ImmtVmTSKUdKyr
-	 tphfeOjy+CK9o7kyEA2sUUOQdcHkhrMUEuQN22NTP02mNJ6H3j9PaF0QQZbVhfU6AS
-	 nu/wjuIPLTOHho84uX4PaUfSvzLCuuq46PBifJaxweSYzMdsl9ATJugJOuZ1PQGAeY
-	 AN4abCeWvkT7+Z7+oS0Kc8T7bm02viK0DY+TanXuEJ+3FY2dOmQfUqXWKcX4j0sm4h
-	 YNvlqubtzrzlw==
+	b=T2NV72J6NNbfN2kyFO8JsYGZ4Goq4Wl2LNIbMWhgixRDjjglmRi0DkdJuSS0mSLzB
+	 R3Wdxl6i/EprDM+UFBJlVyjTt7jjkWVB9YnUb84B3E5kzV4oOiiDWJn8AbxaS9TyZM
+	 FeOXJIRxIb9iNxqUWdw39imI0t+kjPJbI9FMr9gYh8FeyaZa/6+HRAEwjl3NnrLWrb
+	 /cR6bFK69P35XRG4IhHM1OBTpnKCzQDq/OY9jFducTHY5sCLgfs66POjCNgkWRsJDW
+	 kIKg3b/P/a3s8pbaeunYRyo0GiNSfuxwxZ9ktTpYeBDzglvLwk4ZSkbYgb3xWOeM/b
+	 OtP4EfuFC/GgA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5111A52681;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 206C152634;
+	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:30 -0500
-Subject: [PATCH v7 44/65] mm/page_alloc: add an alloc_flags-aware folio
- allocator
+Date: Fri, 11 Dec 2026 02:05:10 -0500
+Subject: [PATCH v7 24/65] mm/madvise: restrict reclaim advice to common
+ memory
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,8 +84,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-private-numa-nodes-v7-44-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-24-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,84 +143,80 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  driver-core@lists.linux.dev, damon@lists.linux.dev, 
  linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, 
- Brendan Jackman <brendan.jackman@google.com>
+ linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2353;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1781;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=BaCTAMqzNZpBActCglRN9bRwKA+E6RTKET2NkMMYyYE=;
- b=0VaHmVaQDZfIsF0A8ikGQA2eAo2t4+1QwUeGrmHvPxqEAryiJB28JEa0pW4yWWJWVQELDgmPg
- F4ZBCOh5YecAtzYo3ebQrXOlCEhFpireKf2p0364zh73704lWMRL7AY
+ bh=5hE5qMc5nnQNzeXRVq/fbwczJjAJHKNXnZgSy6PYQDY=;
+ b=6lVHauqHexKwBd75jVzN2UpxbUQP6ZXszKRvFMHDfvy/DrkCKsjTiZZlGdDVTjcwQt9lUytpA
+ aiUo5ueAndhBLkLwrqj6WExyOpeVEyq8ma+AZFrB/3TMI+mj3Mlw26O
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
  auth_id=1586
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
+Content-Transfer-Encoding: 7bit
 
-From: Brendan Jackman <brendan.jackman@google.com>
+From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-The low-level page allocator accepts explicit allocator behavior flags,
-but the folio helper hard-codes ALLOC_DEFAULT.
+MADV_COLD and MADV_PAGEOUT age or reclaim the folios a caller names,
+and MADV_FREE marks them lazyfree, whatever node they are on.
 
-Add an MM-internal folio allocator that accepts alloc_flags. Keep the
-exported __folio_alloc_noprof() interface as an ALLOC_DEFAULT wrapper.
+Restrict them to common memory: convert their ZONE_DEVICE checks,
+including the one in madvise_free_huge_pmd(), to
+folio_is_common_memory().
 
-No functional change intended.
-
-Signed-off-by: Brendan Jackman <brendan.jackman@google.com>
-Signed-off-by: Gregory Price <gourry@gourry.net>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 14 +++++++++++---
- mm/page_alloc.h |  6 ++++++
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ mm/huge_memory.c | 2 +-
+ mm/madvise.c     | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 927059cdcffc..7d8ece0132ed 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5642,13 +5642,21 @@ struct page *alloc_pages_node_noprof(int nid, gfp_t gfp_mask, unsigned int order
- }
- EXPORT_SYMBOL(alloc_pages_node_noprof);
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 15acb509d3e4..6f58bd00de16 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2455,7 +2455,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
  
--struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order, int preferred_nid,
--		nodemask_t *nodemask)
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags)
- {
- 	struct page *page = __alloc_pages_noprof(gfp | __GFP_COMP, order,
--					preferred_nid, nodemask, ALLOC_DEFAULT);
-+					preferred_nid, nodemask, alloc_flags);
- 	return page_rmappable_folio(page);
- }
-+
-+struct folio *__folio_alloc_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask)
-+{
-+	return __folio_alloc_flags_noprof(gfp, order, preferred_nid, nodemask,
-+					 ALLOC_DEFAULT);
-+}
- EXPORT_SYMBOL(__folio_alloc_noprof);
+ 	folio = pmd_folio(orig_pmd);
  
- /*
-diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-index 3dd73ce641b5..dd031f5f4b41 100644
---- a/mm/page_alloc.h
-+++ b/mm/page_alloc.h
-@@ -279,6 +279,12 @@ struct page *__alloc_pages_noprof(gfp_t gfp, unsigned int order, int preferred_n
- 		nodemask_t *nodemask, unsigned int alloc_flags);
- #define __alloc_pages(...)			alloc_hooks(__alloc_pages_noprof(__VA_ARGS__))
+-	if (folio_is_zone_device(folio))
++	if (!folio_is_common_memory(folio))
+ 		goto out;
  
-+struct folio *__folio_alloc_flags_noprof(gfp_t gfp, unsigned int order,
-+		int preferred_nid, nodemask_t *nodemask,
-+		unsigned int alloc_flags);
-+#define __folio_alloc_flags(...) \
-+	alloc_hooks(__folio_alloc_flags_noprof(__VA_ARGS__))
-+
- extern void zone_pcp_reset(struct zone *zone);
- extern void zone_pcp_disable(struct zone *zone);
- extern void zone_pcp_enable(struct zone *zone);
+ 	/*
+diff --git a/mm/madvise.c b/mm/madvise.c
+index ff6486573e83..fca470f8467b 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -444,7 +444,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 		if (!folio)
+ 			goto huge_unlock;
+ 
+-		if (folio_is_zone_device(folio))
++		if (!folio_is_common_memory(folio))
+ 			goto huge_unlock;
+ 
+ 		/* Do not interfere with other mappings of this folio */
+@@ -523,7 +523,7 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 			continue;
+ 
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || folio_is_zone_device(folio))
++		if (!folio || !folio_is_common_memory(folio))
+ 			continue;
+ 
+ 		/*
+@@ -778,7 +778,7 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
+ 		}
+ 
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || folio_is_zone_device(folio))
++		if (!folio || !folio_is_common_memory(folio))
+ 			continue;
+ 
+ 		/*
 
 -- 
 2.56.1
