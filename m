@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011517;
-	b=M9WuPPovyPkqirfAWm7+5LUlg8dRVZaMoHmhOi18CPz5DWxg0WJT/C3GFkDp8L2qdTJY
-	 OYNvBoZ4gwPTcu1FXiJTsAmv8292EEYyEYs1FTtwoCsLePg1zYu0pbp2/O+CENWvYd0X3
-	 PhvSBWnpNhBNi25zGUbXD/X8r4fRjLPPwtRAlZdvst5jrsokbMDzKaqLeTZBG8QtSV6+o
-	 c7k7dabtXK8Tn2amY9GvA60p154T2wOID2V5UQuYtsvvrusJXw+nD2a61dxyt0sIytO4C
-	 0RFO7iIbiV6lLxtVN+PugCP7z0wS1g6DXo/VK4DV/2r1DeDTOBOmiZPfu2z1Am4n7gQ==
+	t=1797011534;
+	b=jZbDH3ntz/w1BA3BD+LEbQp5oTZXlPsStoGzBXIPDQX8rniJfZzM17OJy7vZB0IWNlAm
+	 S1AOOjpDQJ6xfKzlYI5frlJaVytzEILLtnNZfIK/y5vI+oJZ19IFRT+fIA+AuWa+p2OgX
+	 N53Cy4k8fMxzt3azi8qGgEYXGO6ovOH4Qe+yYSNbzeLyl88egUPohbo4Zm7eNP6biDhf8
+	 ZdeY4VZQFi9NTgg3pCko0ilv/EIqy3v1xhRMJP9c5e9hrghVJI/z9u25SBVpZwCE8EEfm
+	 tblVeMBkkCr60pJgL/yfnYOrC8QGDxvcOMWMMAVTr1fhXAcMEGiOdNXEgKCiFHit8dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-	b=bPepx1SND4TdJRF7YSzV1bzUnWvsK4KzlY7r0aHQyw4eCHIBRXZyl5/kPrWmOWgbiAG3
-	 u//ga8xUGiQpUMKmaBWsVu69fO8tI3czp7OP2jPCAsNoeqRGcZen9c0Rd8s941CdyyJoa
-	 5xjErRvtMjk3L6fYtVd0gNV8Wt7NBwI+ouNH3tb+xl7UXXprl9QgZyyvssHTKAPTekjzY
-	 wFUKW3H4BWsN3+ZSp5OfldqTsOz04svvCtl8OzZfHxiaDLmHyjpl0PtMMlsmgV9G/UFcD
-	 gKqnM26dRIAg/iMkO0Y2ZwJ9OL8jBa1PnylLA482qNMjdEw/Y0SC2p9G1YlJRBRVPiA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iidC4oU10IPqVXmvKzANagqjywpJEX5MXgv5m1Q55SA=;
+	b=lyu56sCliIlIRhFEpLryPDrLNW+NX3BzXhkASU+QxrwZEeAdj9xYst8OY80vkgDkPHRA
+	 orI4WXct1FKtjDv5K8F97Wk0F5OZMr2B0ctXsObGGq9QWCop5V8W31YtogJirynWux/1m
+	 eqvwTPlH9JmV1Dlt7s8ismjT3AuQr2IDkiAj8H/Iam7w0GtYyCMnwdfYCXTE0TrsScqMs
+	 goppwiT6mn+fBL/XroMeB64JwhsVR5hA9U6L4AlqxNJ+yQmnPunfhJQcFwFFT4DxUi4aH
+	 RrR+kH6csx5Y4PC2RqqP3mbFI12D1Xb2G1trnGjoRQezq8mGMbpqwq5ZubxLZPmsfnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BSbOdFAL;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="oVeR/NFw";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00480606A329
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 17:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00480606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF3B606A6AE
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 17:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EF3B606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BSbOdFAL
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2d6c2339so7002845e9.3
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:51:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=oVeR/NFw
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso594008f8f.1
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:52:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797011515; x=1797616315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-        b=BSbOdFALLuQURo7P0IaWKGTOjUzZl6t4kr7FKqGGah9lg+qtE1tEgyE6Z8Qq6ragcc
-         yAVrL26NJ0KJHIyFKa+4MdSGaawYX7FU71zgXiHWsmunNKBeUkGgUH1XNeZ4V+/dpSS+
-         g1cQ+aC90OU94UItf6w1wg+dveeNNsRKOZrXsJrkZ2ArHxQxTrAl8QirY8JEhJj5fMAw
-         qYBv2mCQVPCZOSwgG5gX8oevEtCx+u+comOGnRZZFR7OJKtP84Sqs9YnV3TZembqWKgH
-         UpkXzdG9IyjRgnpUjj38BytiZgje+eNIgHbpNMP41giRFe3kVDPciQjG+u3IfDjx9dQ1
-         rzjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011515; x=1797616315;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=linbit.com; s=google; t=1797011533; x=1797616333; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4O+u31eVBBEH/d3HXVsr/GwGGwZb0GOlgyhZfO4oZEc=;
-        b=Wa2W/R5IsDUmFHag5hI1UWRdmBiewNjlacJVbb+NehW6PiZUer0nevSGeSpyv6qvDm
-         qEE9lKXcHyP/kMTRbQfDLOghDweEIlyj8cHbv4Y3Re6d3mxR8LzTmUp+uAelOYO4WpBf
-         pv1Ij94C7tES3QGQNMGTQXfHwNsjedlPvWoqJREXOETIVYYxj0bg03fBjKYL1K0uJcxj
-         6aH2GCxv3SJvBrlvhJgUMWi8m0F8BXMind/cy2UA3oPW+x2cmBcvpp6b3ROMUJm14H0H
-         44R5Ma1ZCgd1pbbeqHt3x98SEwsVQvj6BT5v0sfRkNIx3LmXfp/QJe70eD7IGgydh/n5
-         Ve9w==
-X-Forwarded-Encrypted: i=1; AL+hErE/N83bmRsIZKVbJ8aHGTQ5Vr9QZwiWF5GeR6hMLdfEYLuAt/8TQ2cPGgRATes61c8ZC3mEiYJk8nw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85lfOHgZLe3MddrZzaRoCv8xhIpIwWngh6xYb46HBZqXbQZri7
-	y1LnelqRYALqQuedBDDG1Vr+fJNH3gPIIegs+HAOEKd7pb9w4nUzIlWaw5aIKpQpRGo=
-X-Gm-Gg: AZFdTZfRyINC5OUv/oFCMgixrRfH0PDIOGUcKF1ZgFgP4umHsNcttja1OZtGNEKGV1a
-	bC2WzVAOBck8pLOnQE20ZdgOpKhQ8q5tm2pW6pKs7KhVQjgyDFoHlOqLw/bsDh3MGs2ZDFPqalQ
-	INpkGrJ10d/tlaLEgvgy0vzaaBuQAs/H+p9TNmhPxjFq3KQtyTe75PQTo5d+hFD497c0HJWxp2I
-	96Fk0Jjve8BhLMKmLCeQAyWALDII3xxcTNshcrGfQSsz6PFcHe5PIQ4simIS3szDWzVkg/uNmiw
-	TMQ4/K26PF2O6ID+2d5Zc8djwih2p5L4tKhKcdQKL8lA6zFKpj67dtHbTVmlnQ4l4bvHulFFg+H
-	NmKFMN0E8KgS7hJ6KthDbkuMBKtibf04z7ll+LXCLZeRLUohr8Vp7G+wGdPYUY589jhOwKARmye
-	j+pkzPrQI5VlUnpJFH1ZzIaLTjDOLTbpedhPVtXyTTHbD7gPxgqUiIQ9Z+Il9FjTbhqHd7A+ffd
-	P+KlKb1JqTURCM19kuMz/QgrztXvx3hsZNIn6NuM2j3fuUngTzRHIHuziIFMjdnSWbDZAxINyO7
-	wOhykqjf33uYTN9hN5sGKhPHs4ggRa93RpJW+KNnaLZ4c1i1nzpX9JEzuX+rPeVZfmhLikzSEA=
-	=
-X-Received: by 2002:a05:600c:1da2:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bc277f0498mr76406465e9.0.1797011515321;
-        Fri, 11 Dec 2026 09:51:55 -0800 (PST)
+        bh=iidC4oU10IPqVXmvKzANagqjywpJEX5MXgv5m1Q55SA=;
+        b=oVeR/NFwssYg9sUJIJqumVuP8+EN7s0DSqqek4A8auMOu5U1AORKM2vu4w5pvkk96G
+         VQYUm8aoHXnK0iRnFvnAj6SjozKnjvbP/50EwY3A8ClVA8ssXYGMEJQeLBDU8IBR5xSc
+         dBzfm8S0zqmEqBWW4M48uZ0JeTQqxfM/D50GXlcmSXSnaz7R0s7EF3FS25Ft+XxxbUFh
+         txrB8oG/4Giat/Y9C+nN2wB7ETRJ0Ebq9CIwragH0EQaXaq1JFmjI0lggcbEoJHRhbtp
+         fuaJmS5o6aryIDo99/wLSxyCEIByczTyFVMEO5YEYyYFP6pM5Ub1RxcVbdoU32LsCaG3
+         rbjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011533; x=1797616333;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iidC4oU10IPqVXmvKzANagqjywpJEX5MXgv5m1Q55SA=;
+        b=jd4RMXnK5jnzVpcVSy02CPF137cBVEz72RYppGJfGdYqy5f58PUsBJ3E7xE7F2Tzc2
+         neFh8NgBMDO4DUNJ4wBmGzKBlxEN4M9DEJKEaMBDLiiZHo6lbev1mxtTeBDoSfaL3IwC
+         bp7uoJ1pEZS0xl0AE4oC0w2a9bnJ6x/mpSxsvLT2UUAtM8VkktjpPa8YHFgh3iG3NgDw
+         h76SE8oSdFlBSsbkXqVzZ20PPQfXgPAGD31cmc1bxrn2mGSUlKThrqsQEGUA+gdbsKK6
+         edsgda/X3xQPEyNCb0HPswliUqNH0A9Skp17plAR0mrjCcuegV1jMF5/oHF2RAMcCIfR
+         63cg==
+X-Forwarded-Encrypted: i=1; AL+hErGlLKMMjL4UdClMNE2+CUR7625fRApeSDzha8scTUAB7E5000Jr0jXHgDNGKitQpt/MGOq31oQ2L4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B5jEJmzID8BRkcgpmgYwKVjHiHvPzVBbUGnkoMVEb5xs1ikhi
+	4eJaQMJUFdlW/XBsqDsiGh32KiY5IxarKfy9yZsgoTlfBTbjDAQljdEcpFAfj6h0OSQ=
+X-Gm-Gg: AZFdTZcC9M3jV8ebg40EWR2QBP1ksirBnwNW767WVksQbUbXJL5seKVrf9opZEyAk8z
+	Me6thyUxgCcsA1P1Qvddqk4X8tAamSZLNJtv8mOggV9ADBNIu8aZwHnIeoGegRgNhlCiMqsAlVm
+	BAbKe3NySD21mPinVcSh6a4oHfR1gePtLGwjcmr1gjv5BXTD/jhosLEdbmwPnFdA1AgFfZukdis
+	P0+/Z6z7Yo1PFQyf6wRnPeQNv1daClzB2YPkrTFDan1X67RKngF9K0QtRVuyXyv7e5PiwneNmJR
+	SiCeimyUvC+dWwWmkqLKvgdvkFESq+6RD108xJGrc4yJXQufUaMgC7lWPaFQxdqLSf+Ombn4Btv
+	70eDitmgdZkqUn34vCvNTgeA4iiox+fbdPcViKEOOA4W3eriZFqIMURJ78YEFUgxEhb6KPbJr8F
+	9udXB1nAo01LCZD9p376X+dlCQZKy8GQjweCTd/Vv+GFRA7y//38yjR4RHbPfI6WHRwOKvf/BbD
+	RYSZylTTrHgZ3WYkRQID1a602TpVPZIVSVuzed6k7tluEXPtDFvXV4KHJtdj+gca2WbtSGsHphq
+	84ALbjqOcb902yFX44Y03GIUdIayAXxrcJr0VsYVStLbDJNel5s3VXk47a+7gfBtM2GOwLjuTZP
+	h3aZ1h6A5FFSV1YzYIt0=
+X-Received: by 2002:a05:600d:6512:10b0:4bb:deec:8369 with SMTP id 5b1f17b1804b1-4bc279a18d9mr44948005e9.1.1797011532630;
+        Fri, 11 Dec 2026 09:52:12 -0800 (PST)
 Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.51.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.52.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:51:54 -0800 (PST)
+        Fri, 11 Dec 2026 09:52:12 -0800 (PST)
 From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev,
@@ -87,28 +88,17 @@ Cc: drbd-dev@lists.linux.dev,
 	Philipp Reisner <philipp.reisner@linbit.com>,
 	Lars Ellenberg <lars.ellenberg@linbit.com>,
 	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Chuck Lever <cel@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	nvdimm@lists.linux.dev,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
-	Donald Hunter <donald.hunter@gmail.com>
-Subject: [PATCH v6 00/21] drbd: DRBD 9 rework
-Date: Fri, 11 Dec 2026 18:51:25 +0100
-Message-ID: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+	Joel Colledge <joel.colledge@linbit.com>
+Subject: [PATCH v6 09/21] drbd: add application/resync IO synchronization documentation
+Date: Fri, 11 Dec 2026 18:51:34 +0100
+Message-ID: <20261211175147.688458-10-christoph.boehmwalder@linbit.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -121,196 +111,246 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in [0], this is the DRBD 9 rework series, for
-for-7.x/drbd and linux-next, and later the block tree.
+Add documentation describing how DRBD synchronizes application and
+resync IO, including the dagtag-based locking scheme introduced with
+the DRBD_FF_RESYNC_DAGTAG feature flag.
 
-The in-tree driver is DRBD 8.4. Development has continued out of tree
-as DRBD 9 [1] for more than ten years, and the two have diverged a long
-way. This series brings the in-tree driver up to DRBD 9: multi-peer
-replication, a transport abstraction with a TCP transport, the new
-state machine and meta-data format, and an optional DRBD 8.4
-compatibility layer. The patches are grouped by topic. Some of them are
-large, because they replace most of a file.
-
-Existing userspace keeps working. The "drbd" generic netlink family is
-still served at version 1, with its serialization and UAPI header
-unchanged, so every released drbd-utils works with this driver. DRBD 9
-utilities use a new family, "drbd2", specified in YNL under
-Documentation/netlink/specs/. Both families map onto the same core:
-version-1 clients see single-peer semantics, and drbd2 exposes the
-multi-peer model.
-
-Most of this code has shipped in DRBD 9 releases for years, so
-automated reviews such as sashiko also report findings in it. We fix
-those out of tree first, where each fix can get a proper review instead
-of being rushed into the next revision, and they reach this series with
-a later sync. Findings in code that is new with this series are fixed
-here directly.
-
-The RDMA and load-balancing TCP transports will follow as separate
-series.
-
-The series is based on for-7.5/block.
-
-Thanks,
-Christoph
-
-[0] https://lore.kernel.org/linux-next/899e0337-9642-4ca6-9050-aeab14fa22ef@kernel.dk/
-[1] https://github.com/LINBIT/drbd
-[2] https://lore.kernel.org/linux-block/20261111083505.3998706-1-christoph.boehmwalder@linbit.com/
-[3] https://lore.kernel.org/linux-block/20261126145257.592085-1-christoph.boehmwalder@linbit.com/
-
-v5: https://lore.kernel.org/linux-block/20261206233942.344522-1-christoph.boehmwalder@linbit.com/
-v4: https://lore.kernel.org/linux-block/20261125153511.3060599-1-christoph.boehmwalder@linbit.com/
-v3: https://lore.kernel.org/linux-block/20261110162646.3028472-1-christoph.boehmwalder@linbit.com/
-v2: https://lore.kernel.org/linux-block/20261006154607.3936501-1-christoph.boehmwalder@linbit.com/
-
-Changes since v5:
-- Rebased onto the current for-7.5/block, which now has five more
-  in-tree DRBD fixes [4]. This series replaces the code they fix. Three
-  of the bugs do not exist in DRBD 9; the other two (the compressed
-  bitmap bounds check and the timers of a deleted volume) are fixed in
-  the DRBD 9 code here as well
-- Folded in the four follow-up fixes that were applied on top of v5 [5]
-- Fixed an RCU use-after-free of the resync plan when c-plan-ahead is
-  changed during a resync, the DRBD 9 version of a bug reported against
-  the in-tree driver [6]
-
-[4] https://lore.kernel.org/linux-block/20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com/
-[5] https://lore.kernel.org/linux-block/20261209113331.1837009-1-christoph.boehmwalder@linbit.com/
-[6] https://lore.kernel.org/linux-block/20260922150104.156635-1-18983559317@163.com/
-
-Changes since v4:
-- Fixed the warnings the kernel test robot reported for v4, and the
-  problems the sashiko review found in code that is new with this
-  series; sparse and smatch now report nothing for drivers/block/drbd/
-- Rebased onto the current for-7.5/block. It now has four in-tree DRBD
-  fixes [3], which this series replaces: DRBD 9 does not have the bugs
-  they fix
-- Synced with the current out-of-tree state
-
-Changes since v3:
-- Fixed the problems that the kernel test robot and the sashiko review
-  found in v3 in code that is new with this series, mostly in the
-  version-1 netlink compatibility layer and the drbd2 family: among
-  others, string attributes longer than their buffer, the 8.4 peer slot
-  and history UUIDs in 8.4 meta-data, the peer commands before the
-  first connect, the resource-name filter of the drbd2 resource dump,
-  and the notification error paths
-- Fixed the link failures with NET_HANDSHAKE=n and with BLK_DEV_DRBD=y
-  and DEV_DAX_PMEM=m: TLS for the TCP transport is now its own option,
-  BLK_DEV_DRBD_TCP_TLS, which a new patch allows to enable
-  NET_HANDSHAKE; the DAX meta-data code now depends on FS_DAX instead
-  of the device-dax driver
-- The link failure with CRYPTO=n is in the current in-tree DRBD as
-  well; it is fixed by a separate patch [2]. This series applies with
-  and without it
-- Dropped drbd_transport_template.c, which did not compile and was not
-  built
-- Removed the userspace branches of the #ifdef __KERNEL__ blocks in
-  the protocol and meta-data headers
-- Fixed kernel-doc warnings
-- Synced with the current out-of-tree state
-
-Changes since v2:
-- Rebased onto for-7.5/block; v2 no longer applied
-- Kept the in-tree DRBD changes that went into v7.4: the explicit
-  linux/umh.h include and the conversion to sk_set_nospace()
-- Synced with the current out-of-tree state
-
-
-Christoph Böhmwalder (21):
-  drbd: mark as BROKEN during DRBD 9 rework
-  drbd: extend wire protocol definitions for DRBD 9
-  drbd: introduce DRBD 9 on-disk metadata format
-  drbd: add transport layer abstraction
-  drbd: add TCP transport implementation
-  net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-  drbd: add DAX/PMEM support for metadata access
-  drbd: add optional compatibility layer for DRBD 8.4
-  drbd: add application/resync IO synchronization documentation
-  drbd: rework sender for DRBD 9 multi-peer
-  drbd: replace per-device state model with multi-peer data structures
-  drbd: rewrite state machine for DRBD 9 multi-peer clusters
-  drbd: rework activity log and bitmap for multi-peer replication
-  drbd: rework request processing for DRBD 9 multi-peer IO
-  drbd: rework module core for DRBD 9 transport and multi-peer
-  drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-  drbd: rework the netlink core for DRBD 9
-  drbd: serve the "drbd" genl family at version 1 for existing userspace
-  drbd: add the "drbd2" genl family
-  drbd: update monitoring interfaces for multi-peer topology
-  drbd: remove BROKEN for DRBD
-
- .../application-resync-synchronization.rst    |   208 +
- .../admin-guide/blockdev/drbd/index.rst       |     1 +
- Documentation/netlink/specs/drbd2.yaml        |  2605 +++
- drivers/block/drbd/Kconfig                    |    63 +
- drivers/block/drbd/Makefile                   |     9 +-
- drivers/block/drbd/drbd2_nl_gen.c             |   811 +
- drivers/block/drbd/drbd2_nl_gen.h             |   113 +
- drivers/block/drbd/drbd_actlog.c              |  1515 +-
- drivers/block/drbd/drbd_bitmap.c              |  2144 +-
- drivers/block/drbd/drbd_config.h              |    46 +-
- drivers/block/drbd/drbd_dax_pmem.c            |   175 +
- drivers/block/drbd/drbd_dax_pmem.h            |    43 +
- drivers/block/drbd/drbd_debugfs.c             |  1767 +-
- drivers/block/drbd/drbd_debugfs.h             |     2 +
- drivers/block/drbd/drbd_int.h                 |  4111 +++-
- drivers/block/drbd/drbd_interval.c            |    39 +-
- drivers/block/drbd/drbd_interval.h            |   130 +-
- drivers/block/drbd/drbd_legacy_84.c           |   653 +
- drivers/block/drbd/drbd_legacy_84.h           |   129 +
- drivers/block/drbd/drbd_main.c                |  7244 +++++--
- drivers/block/drbd/drbd_meta_data.h           |   163 +
- drivers/block/drbd/drbd_nl.c                  | 10455 ++++++---
- drivers/block/drbd/drbd_nl.h                  |   416 +
- drivers/block/drbd/drbd_nl_84.c               |  4066 ++++
- drivers/block/drbd/drbd_nl_defaults.c         |   168 +
- drivers/block/drbd/drbd_nl_drbd2.c            |  2675 +++
- drivers/block/drbd/drbd_nl_types.h            |   402 +
- drivers/block/drbd/drbd_polymorph_printk.h    |    42 +-
- drivers/block/drbd/drbd_proc.c                |   327 +-
- drivers/block/drbd/drbd_protocol.h            |   621 +-
- drivers/block/drbd/drbd_receiver.c            | 18012 ++++++++++++----
- drivers/block/drbd/drbd_req.c                 |  3248 ++-
- drivers/block/drbd/drbd_req.h                 |   343 +-
- drivers/block/drbd/drbd_sender.c              |  4664 +++-
- drivers/block/drbd/drbd_state.c               |  9262 ++++++--
- drivers/block/drbd/drbd_state.h               |   338 +-
- drivers/block/drbd/drbd_state_change.h        |    80 +-
- drivers/block/drbd/drbd_strings.c             |   103 +-
- drivers/block/drbd/drbd_strings.h             |     4 +-
- drivers/block/drbd/drbd_transport.c           |   550 +
- drivers/block/drbd/drbd_transport.h           |   447 +
- drivers/block/drbd/drbd_transport_tcp.c       |  1828 ++
- drivers/block/drbd/drbd_vli.h                 |     6 +-
- include/uapi/linux/drbd.h                     |   305 +-
- include/uapi/linux/drbd2.h                    |  1039 +
- include/uapi/linux/drbd_limits.h              |   138 +-
- net/Kconfig                                   |     2 +-
- 47 files changed, 64256 insertions(+), 17256 deletions(-)
+Co-developed-by: Joel Colledge <joel.colledge@linbit.com>
+Signed-off-by: Joel Colledge <joel.colledge@linbit.com>
+Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+Link: https://patch.msgid.link/20261206233942.344522-10-christoph.boehmwalder@linbit.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ .../application-resync-synchronization.rst    | 208 ++++++++++++++++++
+ .../admin-guide/blockdev/drbd/index.rst       |   1 +
+ 2 files changed, 209 insertions(+)
  create mode 100644 Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
- create mode 100644 Documentation/netlink/specs/drbd2.yaml
- create mode 100644 drivers/block/drbd/drbd2_nl_gen.c
- create mode 100644 drivers/block/drbd/drbd2_nl_gen.h
- create mode 100644 drivers/block/drbd/drbd_dax_pmem.c
- create mode 100644 drivers/block/drbd/drbd_dax_pmem.h
- create mode 100644 drivers/block/drbd/drbd_legacy_84.c
- create mode 100644 drivers/block/drbd/drbd_legacy_84.h
- create mode 100644 drivers/block/drbd/drbd_meta_data.h
- create mode 100644 drivers/block/drbd/drbd_nl.h
- create mode 100644 drivers/block/drbd/drbd_nl_84.c
- create mode 100644 drivers/block/drbd/drbd_nl_defaults.c
- create mode 100644 drivers/block/drbd/drbd_nl_drbd2.c
- create mode 100644 drivers/block/drbd/drbd_nl_types.h
- create mode 100644 drivers/block/drbd/drbd_transport.c
- create mode 100644 drivers/block/drbd/drbd_transport.h
- create mode 100644 drivers/block/drbd/drbd_transport_tcp.c
- create mode 100644 include/uapi/linux/drbd2.h
 
-
-base-commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+diff --git a/Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst b/Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
+new file mode 100644
+index 000000000000..895312453229
+--- /dev/null
++++ b/Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
+@@ -0,0 +1,208 @@
++=========================================
++Application and Resync IO Synchronization
++=========================================
++
++This summary describes one aspect of the Distributed Replicated Block Device
++(DRBD) protocol. For a full definition of the protocol see the DRBD code.
++
++IO operations to the DRBD backing device can originate from 2 sources. Normal
++operations from a filesystem or other user of DRBD are called application IO.
++Resync operations in DRBD also perform reads and writes. These operations must
++be synchronized to ensure that the data on the backing device is correct.
++
++For instance, the following must be prevented:
++
++* Resync read obtains block version v1 on some node
++* Application writes block version v2 on all nodes
++* Resync write overwrites block version v2 with version v1
++
++In addition, care must be taken to ensure that bitmap bits are only cleared
++when this block is genuinely in sync between these nodes.
++
++Synchronization with resync extents
++===================================
++
++Older versions of DRBD without the feature flag ``DRBD_FF_RESYNC_DAGTAG``
++perform synchronization using "resync extents". These are also known as "bitmap
++extents". They are stored in an LRU cache. These extents are exclusive with the
++activity log extents.
++
++Synchronization with data generation tags
++=========================================
++
++When the feature flag ``DRBD_FF_RESYNC_DAGTAG`` is present, DRBD synchronizes
++resync and application IO using the concept of the "data generation tag"
++(dagtag). This is coupled with fine-grained locking of the request intervals,
++implemented internally using an interval tree.
++
++For a given node, the dagtag is the number of sectors written by the
++application on that node. The dagtag is used to determine which node has newer
++data in certain scenarios. DRBD keeps track of the dagtags of its peers.
++
++Whenever a resync request is made, the ``L_SYNC_TARGET`` node making the
++request sends the dagtag from the current Primary node, if any. The
++``L_SYNC_SOURCE`` node must wait until it has received the data corresponding
++to this dagtag before responding to the resync request. This is important for
++preventing the resync from writing older data over newer data.
++
++In addition, the request intervals are locked according to the following
++scheme:
++
++* Primary: The application IO interval is locked while the data is being
++  written to the backing disk. In addition, conflicting application IO is
++  prevented until the epoch containing the request is complete. However, this
++  is effectively a separate lock. Resync IO is not blocked while this lock is
++  held.
++* Secondary: The application IO interval is locked while the data is being
++  written to the backing disk.
++* Sync target: The ``P_RS_DATA_REQUEST`` interval is locked. The lock is taken
++  in two phases. Before sending the request, the interval is locked for
++  conflicts with other peers. Then the dagtag is recorded and the request is
++  sent. When the reply is received, the interval is additionally locked for
++  conflicts with ongoing IO, in particular writes from the same peer. The lock
++  is released when the reply has been received and the data written to the
++  backing disk.
++* Sync source: The ``P_RS_DATA_REQUEST`` interval is locked. The lock is taken
++  when the dagtag for the request is reached. It is released when the
++  ``P_RS_WRITE_ACK`` is received. This lock is a read lock; it is exclusive
++  with write locks, but not with other read locks.
++* Verify source: The online verify interval is marked but does not block any
++  other requests. The mark is set then the dagtag is recorded and the request
++  is sent. The mark is removed when the ``P_OV_REPLY`` has been received, the
++  dagtag from the reply has been reached and the data read. If any conflicting
++  writes occur while the mark is set, the sectors are skipped.
++* Verify target: The online verify interval is marked but does not block any
++  other requests. The mark is set when the dagtag for the request has been
++  reached. It is removed after reading the data. The latest dagtag received by
++  this node is sent with the ``P_OV_REPLY``. If any conflicting writes occur
++  while the mark is set, the sectors are skipped.
++* Sending ``P_PEERS_IN_SYNC``: Intervals are briefly locked while sending
++  ``P_PEERS_IN_SYNC`` to ensure that the bits remain in sync until the packet
++  has been sent.
++
++If a conflict occurs when an interval should be locked, the request is delayed
++until the conflict resolves. Internally this is implemented by storing the
++interval in the tree in an unlocked form. When an interval is removed from the
++tree, the tree is searched for any intervals which can now be released.
++
++Application IO defers to resync IO. That is, application IO is blocked by
++resync IO even when that resync IO has not yet obtained the lock for its
++interval. This is important for ensuring progress. In the normal case, resyncs
++only make one pass through the data. Hence they will eventually terminate.
++Application IO, on the other hand, can keep a given region busy for an
++arbitrary length of time. So resync IO must not wait indefinitely for
++application IO.
++
++Correctness of data
++-------------------
++
++We only consider the synchronization between application and resync IO here.
++
++The locking scheme prevents any writes from other peers to the resync request
++interval from when the request is initiated until the received data is written.
++After the lock is taken on the target, the dagtag is recorded and the request
++is sent to the source. The source then waits until it has reached this dagtag
++before reading. This ensures that the resync data is at least as new as the
++data on the target when the request was made.
++
++Conflicting application writes that reach the target while the resync request
++is in progress are held until the resync data has been written. Hence they
++overwrite the resync data. In the case where the source had already received
++this application write when it performed the resync read, the application write
++will overwrite the resync write on the target with identical data. This is
++harmless.
++
++Resync requests sent from the target are not exclusive with application writes
++from the same peer. However, since the resync and application data originate
++from the same node, they are transmitted in the correct order in the data
++stream. Application IO defers to received resync IO, ensuring that a resync
++write received before an application write is also submitted first.
++
++Correctness of bitmap bits
++--------------------------
++
++DRBD guarantees that bitmap bits are set, or the corresponding activity log
++extent is active, on at least one peer whenever 2 nodes are out of sync with
++each other. A resync is called "stable" when the target is a neighbor of the
++Primary node, if there is one. After a stable resync, all bitmap bits should be
++clear. In other situations, DRBD makes a best effort attempt to clear bits when
++appropriate.
++
++Hence we need to ensure that:
++
++1. Bits are set when out of sync
++2. Bits are only cleared when in sync
++3. Bits are cleared in a stable resync
++
++We are only considering the synchronization of application and resync IO here,
++so we only need to consider interactions between the 2 types. Requirement (1)
++holds due to the general design for how writes work in DRBD. Requirement (3)
++holds because there is no operation that sets bits in a stable resync. The
++potential issues with these interactions arise with requirement (2). We need to
++ensure that bits are never cleared that have become out of sync during the
++operation.
++
++On a Primary node, writes cause bits to be set and cleared when the
++corresponding ``P_BARRIER_ACK`` packets are received. On a Secondary node,
++writes cause bits to be set and cleared when the corresponding ``P_PEER_ACK``
++is received. On a sync target, bits are cleared when the resync data has been
++written. On a sync source, bits are cleared when ``P_RS_WRITE_ACK`` is
++received.
++
++The bits cleared by writes must always be in sync because the corresponding
++nodes have received the write. As demonstrated in the section "correctness of
++data", they cannot lose this data due to a resync.
++
++For a stable resync, bits will not become out of sync for the peer device on
++either side during the resync operation because both peers receive the
++application writes.
++
++On a sync target for an unstable resync, no application writes are received, so
++there will be no bits set that could be incorrectly cleared.
++
++On a sync source for an unstable resync, the interval is locked until
++``P_RS_WRITE_ACK`` is received. Hence, when the bit is cleared, the target has
++the same data for the interval as the source. That is, they are still in sync.
++
++For ``P_PEERS_IN_SYNC`` we consider only the 3 node case. There is only one
++configuration with an unstable resync with 3 nodes. That is a chain
++A - B - C with A being Primary and a sync from B to C. The only
++``P_PEERS_IN_SYNC`` packets that have an effect in this configuration are those
++from B to A indicating that C is in sync for some interval. B only sends this
++packet when no bitmap bits are set towards C for the interval. In addition,
++B must ensure that no application write causes bits to be incorrectly cleared
++on A towards C. This could occur when B has sent ``P_BARRIER_ACK`` for a write
++which is not yet represented in its bitmap towards C. So B must not send
++``P_PEERS_IN_SYNC`` for an interval where this may be the case. To do this, it
++checks that there is no activity in the activity log that overlaps with this
++interval. To ensure that no writes occur between this check and sending
++``P_PEERS_IN_SYNC``, it locks the interval temporarily.
++
++Deadlock safety
++---------------
++
++We can ignore the locking of application IO until the containing epoch is
++complete. No other lock acquisition depends on it. To put it another way, it
++operates on a level above the rest of the locking.
++
++The locking on Primary and Secondary while application IO is being written to
++the backing disk does not depend on any other lock acquisition. So it is
++guaranteed that a locked interval of this type will eventually be unlocked.
++
++Online verify does not block any other operations, so cannot be involved in
++causing a deadlock.
++
++Sending ``P_PEERS_IN_SYNC`` also cannot be involved in causing a deadlock
++because it does not depend on any other lock acquisition.
++
++Resync requests depend on the corresponding peer. If the connection is lost,
++the operation is aborted, so no deadlock will occur as a result of
++non-responsive peers.
++
++A node cannot be both sync source and sync target simultaneously. Hence there
++are no locks in the scheme which can block sync source reads indefinitely. So
++a resync request from a sync target will always eventually receive a reply,
++which allows it to perform the write and unlock its interval. This in turn
++guarantees that the sync source will receive an ack and unlock its interval.
++
++Hence the locking scheme itself is free from distributed deadlocks.
+diff --git a/Documentation/admin-guide/blockdev/drbd/index.rst b/Documentation/admin-guide/blockdev/drbd/index.rst
+index 561fd1e35917..5d8d6707e4f4 100644
+--- a/Documentation/admin-guide/blockdev/drbd/index.rst
++++ b/Documentation/admin-guide/blockdev/drbd/index.rst
+@@ -15,5 +15,6 @@ Description
+ .. toctree::
+    :maxdepth: 1
+ 
++   application-resync-synchronization
+    data-structure-v9
+    figures
 -- 
 2.56.0
 
