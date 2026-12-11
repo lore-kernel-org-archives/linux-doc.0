@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003423;
-	b=4jesosRKbKyvM3EkrHrfUlUJch28TJppiHawoasg1teM5CKjqPS/PjN1luDxzp5KshvY
-	 wtOYQSvgCmmUGVP2vc35LmZQMmaQoyEbLgP0x/UcEQ0L0V5AsGRmIxZaJjr0HhSo3yuCJ
-	 HJVjIRpwtXTAGbmLd1A4IDdWiiSddbXlNwYek7t72PO+o0e5Y10mschhwSx9jYLu1b/0P
-	 YPq5ogTYGCnZh7UJ+aw62rE39wkIvt0L+GyaWaMmBzhSI8jhUfaaTkosVK5DXWTmtr3Rv
-	 Y1RvDw+WkkRIbJSK7R8lPKfibEV/Cfq6myABfHdR7FEXO0+7F27k6CQUaVKKVKm0fGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003423;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
-	b=weOCyti9i1N5vNLPXa0g2vPd5s1Wa//Aw0kmHkrbr9RbjsmN9ZkNU6FedHPdxPCjmBse
-	 xiw0VdO7curvu7VLwUyj+MlduKIAUC/D/sfVWEG0yVi9HNYoai5C7gfoMoteRMgy7YLkK
-	 bMagWeuWdjITUBng4hz5/DyaQETvkKULvH37FbO0nJTSvE2PmeKEoFQOVfjp7a7K1W4F0
-	 +ngUD88pUgQeWM9543QCCBeFn8JXtt2F9qAPWAVLZUeRTqQyoBF9QI63gPSFXXAbA9F6U
-	 GnMvyLxBDsHWwqKSuLQ37oRHb5sOp8+YFuWPJyDfzBtD+RsN1OtjOiaw4KmnpEVZKZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010031.outbound.protection.outlook.com [52.101.201.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797003732;
+	b=SShzadNsIYVab4ygln5e+TeCL4nZOmv0bFhJ/uFGOwh6W8bUxXq1mq2WJGSnPby++zB9
+	 CKib9djlYMY4QFVT67iJVuMIiJWbInx1sXh3q3Q5IBDzakjW67gWmjrrhlTFsZ/z7inhX
+	 M9j+DVDQDte6QNz7zPpd9OFJFrWUxrETohJKAZpZ+YrzXA+WtGHqYDydaAqGZMrzljJaq
+	 a6GBQy1PJOKvfJNw0vvS3sZZuimes4SthkAmkdQ7D3I2uXKesCoOD5mfQPA5deStnKpU4
+	 Uc5y1dk+JYRLq+yhysPXPr9slNdCo5xzSMAlxZPuN82F0pUa1Ctpo2p5tUzOkG9kV0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003732;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9NR4g+FkzAby6rOfrY3F3hybT4X1HrOLIfsZrthzMWw=;
+	b=4pEtg7vyxGB7JGtzBX6mYytGCjqUW66k39Sci1FgOKLrxXi2jho6DAtxykuGxPhO4wP6
+	 2P6htkWoSelunxwi7DnVZjwhW44+iodZr82ujLQEnWtQk4EOd0dML/jFigbKyTJ2gBMjI
+	 NxvNVS2TmeJ9WWA1f+eG4FmX9nC81zG6hhHpGE2S7Ud6LZV575UZlJ9UXeTm/C1RWKX/A
+	 mvqufZq4qmdeozc3zWYKYy4mO83beJtRXr90szfDnxIe4JYmUSqAcUgvwGKToEVjx5rrb
+	 i8lvDbOshXh0A/g4uE18KliGB47z0PIAjMDzM/3Adl8EYEDYmBHzCTOdeUBtC0jKI+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7OAQVod;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCF0606A338;
-	Fri, 11 Dec 2026 15:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCF0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414D7606A31A;
+	Fri, 11 Dec 2026 15:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EybhEqbHADGgPBIi0UUv9g5MSrQrA6KDzppxnYwqaAEzbmPKm/mHOdKUPeejvDVTfBZ8fK3cAzwqu2Z3Gtw88uHdEOQu4qpeVqqVlQLajIGhHzuEjaqOSDVVZqMuvCFLCwXf7KjKKkvWeu2eDhE9StY49+quc8E5/99mYLxa3tfEXRdT68yqaQK/1aqKPy6QrH5ws9uiiWK3NyamKbvm6JnWfMbpsVHZJi6Mh1tsOn+ovxtW8Zz4jg+7hQj73WnbM2YjIjwdeCugG59J7TEYaVVGmRdULwUZ8ha1QBaUEEdBGaV4WuZOwAkvludjsFbnoVwR879SM7iESJvnUV7q1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
- b=sfRTg09w2mjneRsJPycFD0KvD+i2URSX2se3Gn6Ay5co6CI+kAXD2dMNVytrBIOt8z7yEHp6Igs3z4GP0hvCh0vzRh5ZUGSEF8Lzgj8uR9iIGIR1Nn3yLgB4HBIVPPL+XON4IM1AO8h1cvgt+/4i5tlT8irHhwxWhB1CE5HJ605REgOw1fpCg2S66SpN3J/R4UP0cdfhJZa6ESl96hsylyy33ykMS8gsXED6ZB2NkKMlnB1baSsONL6mQYizqIVx2jBHuA3ptaEY5hcPzHdmym+YPWiJNJmjMDy5TLmIpOfSuSGL6B5oACcDvoULEqt4xG0SnJmw859Qny1tWTUQXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
- b=JTIeo9NDicWKt6e55Hf/IPODERSZ7/omDped7Zjn+GLk8WBdmEF3Ygl4dtutygvVSUZLdxGXuDfYuaW7gLoC5NLizptxSiQ6fRYAgoYB6PIogCCEWcTt59z/yPH39lOEPHVedqg198QkGupbonzOxQD5JuPZVAzcci9/dfXIEFrO3Ux1uUmqUXfHAlmR7bMov6b/4UMjP1mQPBBGQtCfKV3IaHHmL8FPeuGEHiF6Zsa596ZPzjWhGomn/lPjW+D2Hj2vuX2PtQ9oI6bT84MzYynK1N6p2XqQYg9H7tWdECN0FWmtZRxcUbpqAduRYr3Oe8Q0w+mGpvmqafNz3P9Q0Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MW5PR12MB5623.namprd12.prod.outlook.com
- (2603:10b6:303:199::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Fri, 11 Dec
- 2026 15:36:57 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Fri, 11 Dec 2026
- 15:36:57 +0000
-Date: Fri, 11 Dec 2026 11:36:55 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@nvidia.com>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm v2 4/4] attestation: Move AMD SEV Guest tsm_report
- driver
-Message-ID: <20261211153655.GA3036521@nvidia.com>
-References: <4-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
- <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
-X-ClientProxiedBy: YT4PR01CA0401.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:108::25) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7OAQVod
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8DF71F01562;
+	Fri, 11 Dec 2026 15:42:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003731;
+	bh=9NR4g+FkzAby6rOfrY3F3hybT4X1HrOLIfsZrthzMWw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I7OAQVodgXEdrikgNyWtua/aWpkY3ZNquGZTEIUOrZjNTsADkAEsjPNhBvudnSMf+
+	 L4ZcGv24wkutn4OKtM0PLWLawPpK3N/tPHGbfAgO5GAEzxSW3dHfg6wEcVwl3qSfYF
+	 cJVaCgjySCzP1S+/KoVmjsI+T/33bxVMF+jBUMtLqQjplhAfK+7pev6VkW6wt2CGX3
+	 W5ETVV6cYppEniNVtwXzhZgc/cWuiDOGDAfKJR7DrRXCH6NZSeK+/C3+ACS6uLfQMR
+	 lMzQK0gIZB+tth9hjIBkl6QY6clFB/fxiVFVe9qhmM+IJF8FTh2WuyRNQP4K7GXuFN
+	 FmkzmBfRleZsw==
+Date: Fri, 11 Dec 2026 15:42:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org, 
+	nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
+	lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm: shmem: don't expose 'deny' and 'force' via the
+ kernel command line
+Message-ID: <axwZecJ1HHEPAuLs@gremlin>
+References: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,148 +59,172 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW5PR12MB5623:EE_
-X-MS-Office365-Filtering-Correlation-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261026121527099003|261022113327099003|261022075727099003|261022115727099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	EpyNEDC5ftG8tJ8olcbed8nARM9TNLvWeiAOv7BuS/XIxIc6RkRY7LVFqfnE8dPwHwY9FIw5W2rSSLTtovbYt2OKclXTyNrFGRI0iNzCV1fpJwTeL/lEc2AeRn/qeAYTZmFNm+NuRhCd7u6dVfKuuDfJkPToFRVIFdKPsuGp7/ujpPv47CGkg+I0RKoSyC6eawuFSU1AiI9kaCSHealgc3WUr2LJ0VQ+WORKxFF2dZp4vRKBTxS/4ZkhMfToyNgUfvJhYfEMUij6bQHfjVY0amm2xz9YuC3w0yjxKUl4ZaRkGAC74iPj4JjAJOCx7Un6zjpVmhMGHN46fTYsrtkwVfHK1m7wRxY6B8K+SYjH26exaM0nEQ9Bc6rkwmjQ7WCVH8qCrh4C+hEfBaF/MJzwthvoNjetJzaeaIG1U0iiTvRFxLraZ6+7Js1Qe2UElXMgy/mQppa+h+RQCwA65J0auw8QAs6jlDZomGPrIZxpIVbYSRPF8ma/jgjmmWGljPKXLnxpR4t96WyFxtb911LXIt3Ehr6JGM2sL8xCKUOfUp331jG9Wy2mQq4aUpg2YptO3VE7BckaCJwsnuMIRXM9YqbwYzGnZYnFiUyS3C8R+fTPtF4Ho0RkRAsUaJ9lk5e1iL7Pe/2c9eYVnlWwIfPqn23BJSonHUGn7ioPoSVvmzA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022113327099003)(261022075727099003)(261022115727099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Op820anbvRmb8l8MTl/Wqzf7Zvf3+deGgDq3B1CgLM/3aTFFcDo7tvZQVymE?=
- =?us-ascii?Q?UJgumAurQ19RqHsooz2F8aW8ef2apx7p6d8CZXGEffvOkz5r5/CyNfm1XPza?=
- =?us-ascii?Q?GjMxbdK/jx3YXA48pPVqnn+uKKaxu56nwphxjoUKDQLcR39fbWqIYhzCOrEb?=
- =?us-ascii?Q?QCe2uNEN1ZgZn3dkbMYPhKYIZKUSNKN01nUncY76plRRnIou6UdKEfuY2iul?=
- =?us-ascii?Q?qbYI/JH5i+5Vnz4GRcPnJlUWkItCMxewfW8/w8ZAhhQd+CNmvTOZFCJCX+8B?=
- =?us-ascii?Q?weNglDM9Fpw019QR0sth9SHM8I0f8JdHHeTJHENW10QDu6xrBwakJO8nRjhz?=
- =?us-ascii?Q?jBd9LnO8aC6aUYlIBHWdUvB4bkP94+V79KVB6CfN+R3RTLprjrcQm8Km2wEG?=
- =?us-ascii?Q?LcrNr+hQir+SMmc5ctX0OH8i2Mp5MSnIyb7QscpWb5WwNqiBmyIZSONgILbz?=
- =?us-ascii?Q?HAeOeX1y4RIEZ8Soc1B8zpREp+yZfUb9r3+TC5tzFJdtvS5ty1mzJxWKCyJM?=
- =?us-ascii?Q?VenrWnj6FcjFd04Bbs46KeA0ecmD7p/9TPhML9vua9IMrZqDA132Rhcop0sG?=
- =?us-ascii?Q?otKu2asQaiHj2IbixPv22cTD27CR8vbTOtaiX7mLP/VPnGUFyJzcoszoayn3?=
- =?us-ascii?Q?ANRQdf78oD06CjkKHzfHv6cycTyq5VaZ/yIR3yCFtI4D2Hy8sJq9PdXY/+wT?=
- =?us-ascii?Q?n+n1X17PENjA1gkUI92n3dhqsVDWtrhj2wwP/m5Dry8rhO/IHuri4o85w+He?=
- =?us-ascii?Q?J1n4CJh6ERA9aYoM4skaJb5QN0PR2NTf7En0XkBBPksvc7ZfHPII9SdQQKW+?=
- =?us-ascii?Q?/it86BdifI6l3AguTm2IIgEds1tYKoAM8IZthYRSrVHHJe3h4Yw59uhsWvfr?=
- =?us-ascii?Q?BWu4xhhKYtdGGMzV13KywbNRrsa2S9xsNnuBaapIgAFDwCY4338OLy40qvfo?=
- =?us-ascii?Q?J13cPJVAcj0a7VWY5ZfYLzsHoVqqkaHst2y70G7JrNrbYW0g/VwGcjGjdCYn?=
- =?us-ascii?Q?ukxPrycFeZTfSlXYLGlEH1Zui7dpxiZxlNlzWwqZdKlUPbZjgS4XVO3GO84Q?=
- =?us-ascii?Q?1UU8HMIWP1chyQtN7YaqHpwIdRZt1yqoA5aAlk/h7fTm/QGs+2qVOIQLIYSI?=
- =?us-ascii?Q?La2G9dr69VusgFUzv1DGFZ8ugzwrCDPBAD2PbHfsokceUqWtKCHuuqOyn5cM?=
- =?us-ascii?Q?udzfrQi2ZChvqjBKM8DVhrl1B1DAz18fq6WbqIxBKAWBGP3gg6Il8P18RTuK?=
- =?us-ascii?Q?ia8VwBsAlR7uzzCj+dRfoPhuWkAe+23+QPTnXLT0t/iALojd56w0KnrOUo04?=
- =?us-ascii?Q?zbvoYwTIr8PIsiL8VaohjarwYwPFhIVp+shLqS2cDHyzT+FTrGLJbLGKc8nj?=
- =?us-ascii?Q?AFnGiOmOGL1vVBAAggsQT7NMCNghU8dEYqHT8xqmzkUjjT3WJ/66gKtzwOGS?=
- =?us-ascii?Q?9ia7P/22NzROcD39+2q0wnzJL4/HlvtA35Mkdmf2v4reRrjd5eIXyYKMu3N1?=
- =?us-ascii?Q?pKWByZmTYs6n6YIezZRFfTV23B4q90tbBLJuFnoG7smbqIuToqAfPhbWY0Vf?=
- =?us-ascii?Q?SSe1ztNQih1vq9M4+OQnPCWsKstIz5UdvHwu7tjYalrzWZfeY/jjEnfiZqDA?=
- =?us-ascii?Q?vbbjbgCYgU/SycZQxlgw8IQ2SiJ8yUw6HsLhyVru7PpUTBTcQ1IZmckBn7bE?=
- =?us-ascii?Q?p7zuxKRZDRYBOrcrkAX6/vzZHz81JtfVJETDhxHydISm0wbP?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:36:56.9930
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +fg7Nnw7VJ7O9D4m2ncG+mtjJrDfQr96P+iIjf0qEckpxQqeCgNdm/AqAAiUtYbN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR12MB5623
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <786656ca9f7d56905c1fd5c959c511fe27394d8e.1796980847.git.baolin.wang@linux.alibaba.com>
 
-On Fri, Dec 11, 2026 at 01:27:10PM +1100, Alexey Kardashevskiy wrote:
-> On 10/12/26 07:29, Jason Gunthorpe wrote:
-> > sev-guest.c is the driver for the Root of Trust inside the PSP accessed
-> > by confidential VMs.
-> > 
-> > It supports a direct access path and one that first goes through the
-> > Secure VM Service Module (SVSM) running at VM Privilege Level 0 (VMPL0).
-> > This allows the SVSM to mix its own data into the challenge, for instance
-> > to bind the vTPM's EK. It also supports both a new and an old report
-> > format.
-> > 
-> > Move it into drivers/attestation/amd/sev-guest.c.
-> > 
-> > Module autoloading still uses the platform_driver created by the arch
-> > code.
-> > 
-> > The module name is left unchanged because of the MODULE_PARAM
-> > vmpck_id. Hopefully this can be removed later so the module name can be
-> > consistent. See:
-> >   https://lore.kernel.org/r/bedfbb77-f133-4321-b697-b18ea0286fea@amd.com
-> > 
-> > Cc: Tom Lendacky <thomas.lendacky@amd.com>~
-> > Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-> > Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
-> > ---
-> >   drivers/attestation/Kconfig                       |  1 +
-> >   drivers/attestation/Makefile                      |  1 +
-> >   drivers/attestation/amd/Kconfig                   | 15 +++++++++++++++
-> >   drivers/attestation/amd/Makefile                  |  2 ++
-> >   .../sev-guest => attestation/amd}/sev-guest.c     |  2 +-
-> 
-> 
-> There are also going to be TSM drivers for host and guest which I keep for now in host/guest folders in my working tree:
+On Fri, Dec 11, 2026 at 05:24:07PM +0800, Baolin Wang wrote:
+> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+> options are testing-only configurations and shouldn't be exposed via the
+> shmem kernel command line.
+>
+> Additionally, these boot-time settings were already broken: 'deny' was
+> reset to 'never' by shmem_init(), while 'force' normally failed validation
+> because huge_shmem_orders_inherit had not yet been initialized.
+>
+> So drop these debug options from the shmem kernel command line and update
+> the documentation accordingly. They remain available through the
+> top-level 'shmem_enabled' interface.
+>
+> On parsing failure, fall back to 'never' rather than the configured
+> default, so rejecting 'deny' does not unexpectedly enable huge pages.
+> Update the documentation to reflect this fallback behavior.
+>
+> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-> ./amd/Makefile
-> ./amd/Kconfig
-> ./amd/sev-guest.c
-> ./amd/guest
-> ./amd/guest/Makefile
-> ./amd/guest/tio.c
-> ./amd/guest/Kconfig
+Great, thanks for this, LGTM and:
 
-I would just call this amd/sev-guest-tio.c, or guest-spdm is probably
-more consistent with other arches?
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Fundamentally it is the guest spdm driver for attestation subsystem
-connected to AMD's VMM interface (which I have yet to see a spec for?)
+> ---
+> Changes from v1:
+>  - Fall back to 'never' instead of the default if parsing fails, per Lorenzo.
+>  - Add reviewed tag from Barry. Thanks.
+>
+> Note that this patch was split from a previous patchset [1], and renames
+> the parameter per Barry's suggestion.
+>
+> [1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
+> ---
+>  .../admin-guide/kernel-parameters.txt          |  8 +++++---
+>  Documentation/admin-guide/mm/transhuge.rst     |  8 +++++---
+>  mm/shmem.c                                     | 18 ++++++++++--------
+>  3 files changed, 20 insertions(+), 14 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..325c43198157 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -7901,16 +7901,18 @@ Kernel parameters
+>  			for more details.
+>
+>  	transparent_hugepage_shmem= [KNL]
+> -			Format: [always|within_size|advise|never|deny|force]
+> +			Format: [always|within_size|advise|never]
+>  			Can be used to control the hugepage allocation policy for
+> -			the internal shmem mount.
+> +			the internal shmem mount. An invalid value falls back to
+> +			never, regardless of the configured default.
+>  			See Documentation/admin-guide/mm/transhuge.rst
+>  			for more details.
+>
+>  	transparent_hugepage_tmpfs= [KNL]
+>  			Format: [always|within_size|advise|never]
+>  			Can be used to control the default hugepage allocation policy
+> -			for the tmpfs mount.
+> +			for the tmpfs mount. An invalid value falls back to never,
+> +			regardless of the configured default.
+>  			See Documentation/admin-guide/mm/transhuge.rst
+>  			for more details.
+>
+> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+> index b187d618452f..e3e27ddaeade 100644
+> --- a/Documentation/admin-guide/mm/transhuge.rst
+> +++ b/Documentation/admin-guide/mm/transhuge.rst
+> @@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
+>  Similarly to ``transparent_hugepage``, you can control the hugepage
+>  allocation policy for the internal shmem mount by using the kernel parameter
+>  ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+> -``never``, ``deny``, and ``force``).
+> +four valid policies for shmem (``always``, ``within_size``, ``advise``,
+> +``never``).
+>
+>  Similarly to ``transparent_hugepage_shmem``, you can control the default
+>  hugepage allocation policy for the tmpfs mount by using the kernel parameter
+> @@ -401,7 +401,9 @@ four valid policies for tmpfs (``always``, ``within_size``, ``advise``,
+>  Additionally, Kconfig options are available to set the default hugepage
+>  policies for shmem (``CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_*``) and tmpfs
+>  (``CONFIG_TRANSPARENT_HUGEPAGE_TMPFS_HUGE_*``) at build time. Refer to the
+> -Kconfig help for more details.
+> +Kconfig help for more details. If either ``transparent_hugepage_shmem`` or
+> +``transparent_hugepage_tmpfs`` cannot be parsed, its policy falls back to
+> +``never`` rather than the configured default.
+>
+>  In the same manner as ``thp_anon`` controls each supported anonymous THP
+>  size, ``thp_shmem`` controls each supported shmem THP size. ``thp_shmem``
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index 61e95d32b769..91564c38a69e 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
+>  	}
+>  }
+>
+> -static int shmem_parse_huge(const char *str)
+> +static int shmem_parse_huge(const char *str, bool allow_deny_force)
+>  {
+>  	int huge;
+>
+> @@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
+>  		huge = SHMEM_HUGE_WITHIN_SIZE;
+>  	else if (!strcmp(str, "advise"))
+>  		huge = SHMEM_HUGE_ADVISE;
+> -	else if (!strcmp(str, "deny"))
+> +	else if (!strcmp(str, "deny") && allow_deny_force)
+>  		huge = SHMEM_HUGE_DENY;
+> -	else if (!strcmp(str, "force"))
+> +	else if (!strcmp(str, "force") && allow_deny_force)
+>  		huge = SHMEM_HUGE_FORCE;
+>  	else
+>  		return -EINVAL;
+> @@ -5931,7 +5931,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
+>  	if (count && tmp[count - 1] == '\n')
+>  		tmp[count - 1] = '\0';
+>
+> -	huge = shmem_parse_huge(tmp);
+> +	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
+>  	if (huge == -EINVAL)
+>  		return huge;
+>
+> @@ -6058,9 +6058,10 @@ static int __init setup_transparent_hugepage_shmem(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge == -EINVAL) {
+> -		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
+> +		shmem_huge = SHMEM_HUGE_NEVER;
+> +		pr_warn("transparent_hugepage_shmem= cannot parse, fallback to never\n");
 
-I didn't think we needed further subdirs for such few files?
+Great, I think this makes most sense!
 
-> ./amd/host
-> ./amd/host/sev-dev-tio.h
-> ./amd/host/sev-dev-tio-dbg.h
-> ./amd/host/Makefile
-> ./amd/host/sev-dev-tio.c
-> ./amd/host/Kconfig
-> ./amd/host/sev-dev-tsm.c
+>  		return huge;
+>  	}
+>
+> @@ -6073,9 +6074,10 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
+>  {
+>  	int huge;
+>
+> -	huge = shmem_parse_huge(str);
+> +	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+>  	if (huge < 0) {
+> -		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
+> +		tmpfs_huge = SHMEM_HUGE_NEVER;
+> +		pr_warn("transparent_hugepage_tmpfs= cannot parse, fallback to never\n");
 
-dev-tsm should be moved to someplace else eventualyl
+Similar here of course! Cheers!
 
-So this could just be amd/sev-host-spdm.c?
+>  		return huge;
+>  	}
+>
+> --
+> 2.47.3
+>
 
-Does it need another file for dbg? Maybe that is tsm-dbg not spdm-dbg?
-
-> and now sev-guest.c sticks out in the root of all amd stuff, looks a bit weird to me.
-
-It does, so we should decide if we want the sub directories or not
-right now
-
-I had guessed we'd do
-
-amd/sev-guest.c        # VM token
-amd/sev-guest-spdm.c   # Created by TSM connect for TIO
-amd/sev-host-spdm.c    # Created by TSM connect for TIO
-
-Then imagine:
-drivers/firmware/tsm/amd/sev-guest.c 
-drivers/firmware/tsm/amd/sev-host.c
-
-For the TSM driver part.
-
-ARM would be something like:
-arm/cca-guest.c      # VM token
-arm/cca-host-spdm.c  # RMIs for PDEVICE for SPDM
-arm/cca-guest-spdm.c # RSIs and RHIs for TIO
-arm/firme.c          # Baremetal token
-
-It is not so many files so I didn't think we needed more dirs?
-
-Thanks,
-Jason
+--
+Cheers, Lorenzo
