@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009483;
-	b=qP1h5G/4sBvsb9ggaTDJBAulJD/6mj5ureDoNSIhznt7o5FEK6ad+4R7ZNN70ovImkib
-	 +dyteb78fRZ7iD6wULB/ZwBUYuHY0auyVF8VZbGrw8sw19248pM8w8mUEgqQVOSCf+dJZ
-	 A7WnhoVX3ug7hLx/BqcxezWf1+zsGk6xp9MYF43YPwclRFbgxVaHoAFabQfQPUOT/j2YP
-	 2mK2sYZf+26MCb87Bu0TA6Xo4s6FOO5Ntl6OmjIeNC7AJGWd9+F669nfkHyB4GWwzzrMP
-	 Hh6sxnHqhu+DK5Y8ZkOm88FW0x27a/n1IDHWZx7o0jwlWRt5XUaimMK1Bl9ACTUSohA==
+	t=1797009505;
+	b=HN6LqrTvb9nrCO3fv7hGBG0Fjq+it6GYwsCQ0i7A9PdLmL7m/Ekx/ODeQ8YZ6PFvCC0o
+	 GHr1iN4puVDmIAgsB0Akvg4hvlVRwlZaCFpEYvIVi59v5o2ZD0CAUYUnnKWIqH1u4vUIN
+	 +JiJOmzLbzjNm+frxaHYcz5dBCzeBDXci3O7tivxFZDfbnuz5lvqAyT3SCsy55eq1gEPm
+	 7K3I+eb1sipYPH938yrqTApjAlytWhAgVJtq8RFsP9aJAPPBnS8/3SPXfE09ke5kTSbvj
+	 gbQm3I1k6IVIXZCaWB3jy68X/uq05GiTzhPevEQvCOsPpbnZDjdzU5g/UPtjGKlvLUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009483;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Mqh93woKFOMJcody3kA6JTWOHbe7LAyYTIHghdKFcRE=;
-	b=ameJ6nAEnnQS9bxQhuZkQHJkCCucDCVeEQxew1Og2ieGN95YS2yAIYUPf+rH+jmjt/2F
-	 DpKTuRGYEWdkh2ARUApMSHKXl2gIgXvb6f20RoOrEY8b++FK6JV6ocxrrejB4tRpxcFqh
-	 hgzJCnFireA4H+TPtr67mLP7ZzcrDF+JsTUEzBSsZOY4oOU7omVjbJpx/nFCWNv2vgLCs
-	 xXoD39m6pug4nBBvWW9Y3uc95F+OJMzQNpKLpk0XThcUQyqgHMthZQPtWcaY9F4kqI+ff
-	 ghhqzyFx/3bf9ssT5qWnj2WW9fGKXp2OIyc6I4hFYetSQA1dctv71tPcstS1FLkmqgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009505;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rwM1YiTzrz4hjgRUNV8r+8Meaaw1EMNZfXRkzdZq028=;
+	b=3pd5wDjw/Fuxj5Y/vX9hAnoS74nMrdf+xFiQcY/2YLnSIoFoBFHlVil8OjiziEeYOQZk
+	 5p2KE/PkDLB+qE+lF4Il8PrplmM5rsAWkO/IrtSw2aQYWH/zfb6L6pW189nQA23cWxWuu
+	 KAsgb4xT3q28pmolVdspkNDS5AVReOs+Ndjrk8Ny+A/ItzcI11vlLRxtSv2ngrTopHGSJ
+	 nEt7I2sfISRGkMTerpfYycP6o7tb79wd7444X5vCxBo3PWqg+ZQ0CClJ57aQsR+7MhhEr
+	 dzL3c7XjW5hxdbg6HXNQ23pPNwOJ9iIZfFsJddGYdCE9jooo9DfDKpxG6odoRvr5aLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zIZ3dpbA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012035.outbound.protection.outlook.com [52.101.53.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEgncLe8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FC3606A338;
-	Fri, 11 Dec 2026 17:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FC3606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DEA606A336;
+	Fri, 11 Dec 2026 17:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zIZ3dpbA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oCy0HIGGRrrsCsofqCHYiteE+P6is0K18vjq+FImVJzsMIWGqAGOR8Gig9HOGQs6IexMz247vD6S+S02xPQnTvfTop9Pgvt93CQz1uWJFk9o3P0Oc3a+D127Yh7vPLFPGkyPMGMD3HrI6iuVOgNmyFatm0c+Rr49iWxyddPxl99KVLZu8jOpon88A7btl3iR+nlclgNJiAOrkC6Y8IWi18m9WR5Nqc0/2LRWn0FvtRdKJeYA7i0iWC2CkfzXWsMBoGf7BmVjjS0zKE4VtYkayf1Ksu0PQVCoprHwPIe6Ys2QzZJtpkRqxRw5uOb9geyFZ6CIPK0i7Y14X/8bdMqK9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Mqh93woKFOMJcody3kA6JTWOHbe7LAyYTIHghdKFcRE=;
- b=cSBDIWMWgjzWyM7EdwKb1vcFN0rYxR+FNcpg02gaF191meLzn9CAU5W2ghkZ6ASjnLmMZdDMuofdp3Rrw8S3qf+rnTP5jmi9VxqDIXw8fN8IVjJdEdAAOZe142x+E31fwULNDrhT+ZjfVar0iwGd+r+esGZt5QkpsURLgwHsSXetzk2u/03qxUiRcAljj/1PpfWpKzleL/XtF1f7E7SwkAyCoVyvFmrPE0SSaM0nR8hR/pzW7ATyNSQ4F6VRcuMabM5bmq7ZM0N1QkGIx5PtuMAQGpR8MVrOKVfSTHzpuk6KNCjAEscnAlZGHScPvHb3KRQ4qEttBcnS40gVcFI2OQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Mqh93woKFOMJcody3kA6JTWOHbe7LAyYTIHghdKFcRE=;
- b=zIZ3dpbAnEQDf2D+NR4U3OpGGmpOHPBfwCTTUo7X5bLun3fnaWOkA8QfHcvuagRybC+z+cEyGgXilNQ+So18E550iZiH3u4qfescrPlhcP8HUZCTS4Kyyq4CSdAo9yOGaWeXBGBRL8s5SgbRx6uUDGjEgM6x37Bl5N41G0hLFtk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by SA1PR12MB7126.namprd12.prod.outlook.com (2603:10b6:806:2b0::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 11 Dec
- 2026 17:17:50 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:17:48 +0000
-Message-ID: <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com>
-Date: Fri, 11 Dec 2026 11:17:44 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
- (e.g., PLZA) support to the resctrl subsystem
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
-Content-Language: en-US
-From: Babu Moger <babu.moger@amd.com>
-In-Reply-To: <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH0PR13CA0015.namprd13.prod.outlook.com
- (2603:10b6:610:b1::20) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEgncLe8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797009504;
+	b=REjSgAv8ealpIUVrPqBbUCqre+IJ225dqOKe4tUuli19HbINH5pjXAZvOik1GdhsfH2m
+	 H5XwvzeHoBq+M030uENa+PymDmhl8OXC/yZZW2iYkufFFKKkkmWQiFRg+RLXvPN25d9Dq
+	 mYyo5pQQnAVhP+/kwss5sqUKWdv4tdiwuvI5mCpulkTpKKl3iyBgKOlxCzt3nIc9PlGet
+	 SX6ZPEf1qzBGxyEqNYSFEhaI3jZribvZGmnP6Eun+t6vi9Cvrqe9XTloCQsyQPu49GJAi
+	 j94OV3WDNl7tNaAW2drwy0KYtnjmbAdK05R4Wlrt5XI39o0CWZNdHoAdMohDcwS/wSw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797009504;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rwM1YiTzrz4hjgRUNV8r+8Meaaw1EMNZfXRkzdZq028=;
+	b=z1TYLvmycYcfReQkv6wax+sFyXHv5GfGTYyH0J90BzIVN6n6TFA+aHGyqyqACLZ1RgjJ
+	 a2AZ2lEvvB9dGojR67o1rlU5iDCy4Monf2v1Yl9x/dxu02KQ/hW9bXP80YMH5+4t0Dxw5
+	 3smIwC+OdLbit78VLV2/JsMGz/ah8PB0WeDLLFfVF42mkdaVK++POoRnBc8bJgve6uU5n
+	 gd8ChDgBvSxAjHXGRhX2cFBfOjl85kC3Zi/jIrp3jNt5cgVCTlHR1B75izclAytlpa3sr
+	 W7vfv5eKs1YFBfunzIDYIx2SZcYBrWimHawkkvCwrJykON2UaB7yLeTMsxyG0ksXeww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E4A541F01566;
+	Fri, 11 Dec 2026 17:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009504;
+	bh=rwM1YiTzrz4hjgRUNV8r+8Meaaw1EMNZfXRkzdZq028=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XEgncLe8P3+/jEX92NkgYbHA7mrb8srNwdrDqDpRlVq3mgrxR1edHX8iS56SebJ8F
+	 j41g1GsZcd0zULzENt/xtK5IsM5v3SjLGu89U8XNt3qGDqT4PI+rQY8SykUKHAZ0vn
+	 9LNyJGQF3FT5QmgKWZfeamhewN+71xZiutTfv76f0reOSF/7pBrfVwRp86HKlLc61g
+	 HH2fCsjXXiq1jTbCfuIal4CWEOl7TmLYGpfmONv/sI/fYOZRwtWr54O89fw+AbYYsV
+	 Qd9V3N2fiWqQb098wFnCoaflhSV88/DsQbc6bnzOi/FYuLAzhbWQ9g/SheozVBllS7
+	 Im2qNt1B1wzSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D8175294B;
+	Fri, 11 Dec 2026 17:18:23 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Fri, 11 Dec 2026 17:18:22 +0000
+Subject: [PATCH net-next v2 2/3] net: bridge: switchdev: replay the whole
+ MDB of a port
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,132 +83,81 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SA1PR12MB7126:EE_
-X-MS-Office365-Filtering-Correlation-Id: d7f851d4-ab23-440d-100f-08df57aaad8f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|7416014|22082099003|18002099003|261102123227099003|56012099006|10067099003|261102124527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261026121527099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	+UT7ke+Hl7h10kilkG8KrbbTEE5IeokAXNYKUlIZ9lQHvv/DZvIm3AbHWnXCqFtuF0W9CiM0bFcKcaCyYX3PFuyxcHmTs0JRJLXV8bD30XNl6mFTgvb3Q3YQQ2zFDGIbTpcVTsiwmhT3ZFfIe6bJIhqlwzCK7O5YmcpDxvQLLa27qCKMaKf3Kk/PAFAYSMn7KZkj7bX1yXw+57Y9bnY65yLqeo5NkY0RZrYniiT3PNC06c6g6jv9BiWqedpVjUYjZm4TfOISBcJ8Zyln4iPALRDtMVB7DI42Sn8SJWVtrIFkvk1lUcSeBzPFfkckw3wzDiga0mMBk8ZOo03E/M9yUkONPbob2DAVXTy9DETSsBKOhnCTwGi8hJUEWPCY5uDqYYK7w7//Z7wasllBDUdkmjRWLnnGpG8C4o0DTvCdEmXYAIaH1XykeWjzi3V5U4sdB3Z0Q3tZNCc2hBq352bGumfjDTKgqN6txpgo1uvc3nPqKDta9VnYGDKX1iOcIPSpQ0PEkDjivIWiN1wzydnTeNFiqo6argF00g3vAGLGmPn06ZlvGmx4mGXLl94UIzw0UcsVNJCA6X5ugwXcSKsE0U7sUnIGYcloRp/86H+x7gy/VOjcuHs1Umg9fBiNOuUQ
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(7416014)(22082099003)(18002099003)(261102123227099003)(56012099006)(10067099003)(261102124527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MGllQ3dpRlllSlFtMkpjay92N3NabHd0VVBhWEZJSTA1N00vMnhDM3VOdXY4?=
- =?utf-8?B?QVR5dytFSVFQRmo2NHZBWjBMZmt6VGtRNlU4Vm83aExPVjFib050eXAyZXd3?=
- =?utf-8?B?amZvL2c1RU9lQlpMbHFiaEVQQVR3dGRlRnRIc1k0K1h3UlVWS1lLQmk5cHQr?=
- =?utf-8?B?OVNIdTZEUlM3TUpBbUwxOTZldjJ5TGdxd0R0bHBUdFluMnpnNXphQ2QxUm9S?=
- =?utf-8?B?NWYvdllUQU5oZ0lrVUZORkorcXN0MmI4cmkvdDlaWitDS3BZUExFU1Z3Snhs?=
- =?utf-8?B?SlBjRG02OGVVdjFKc1hvbUZEZlAwWHdnMHVzVXM5RG00anBrTXBaTExwbWFh?=
- =?utf-8?B?V1lidlBxNmg2SGRCZVl0Wm0wWEVUbkhWMmFueldaWENTamx5K0NhZk1YckJM?=
- =?utf-8?B?VXIyS2JXNGdGdXJ6MW9jWGpqV1MyMGlGc3c1YWQ4RG5temxad25GMmtRMi9n?=
- =?utf-8?B?OWJkaXQwbS9pZzZMYXRBL2QxdTFuQnVYbUQ0dk1HTHdUWGQyWnNzc3lDcDUx?=
- =?utf-8?B?dUVVWUtzSUJTMlM0RmVDWG44WW9zcG03OHFjNDBjMEdINURQYUJ5V2ZIK2VB?=
- =?utf-8?B?L2tiWDBGYlhuSEQrb0kwSzAvY2FWZlBhaXlPTmo5S2YxWGVNOVNxNUt4bzhB?=
- =?utf-8?B?NXVMVUZxb0tGeEVab2ZhcEpTL3B3V2o1Z0l6RkJ3RUhaQ2w2WnFqQXJqQnM2?=
- =?utf-8?B?NURud0tXL3dya0htNHJvaE1rWE5vc3BuZnNBYW5MYzNpbCtHak9SSnNaZUx3?=
- =?utf-8?B?WWlXeENicmEvK0dGdEJXd016ZE1ia203SjdMa3MzM3JSWVJVNk01dDJxb0dF?=
- =?utf-8?B?OGJwZlBDQmp2WjVUb0VOcmhOQklOV0RzVCtvS1N4N1N0cXY4NFUxTEJhMGhB?=
- =?utf-8?B?VWlaeGZ0VG5sd3ArcWhIbnFUYTk0OUhSbzFnay9zU3VjUHBxc2NZL0pqbVlH?=
- =?utf-8?B?Q0NpTWlTbkMvdmNBUEJKMDhndEV2bmJWQmdZTDl1Mk91dS9PU3Z2NWxydHcr?=
- =?utf-8?B?dnpsUGRONURvb2YxdmRNOFU2RzVaRXFLWHphTFhxalB0Tnl2NEtmQ2kzdDNC?=
- =?utf-8?B?ZTEvMFQ2S0JUbXJCZ2YzRlFac3h0Y0xTMU5YNjZkYlZydkZBclN4MEJpU3lP?=
- =?utf-8?B?d0lUZDFqeDNOdFBtMmFwdThQelZHTXpIOWZCbWhWV05JT0dTbzBlRHl2dE1L?=
- =?utf-8?B?ekdPSmNHcW5pd3Vnb1Z3Tjk3eTc3ZG92cDc2Tjh5U0FMT1JjQ3JrNEU2dEpI?=
- =?utf-8?B?OEFMYkNCcWRPUlFhR2xaTVBOZ3ZJZWVWdjRGMSt5TWdZL0lLLzhHSHcrMFpa?=
- =?utf-8?B?eG8yeUk0alNTQ1lPVGw0Vnp3cjNFVXlNWkJMY1dUeFRsN2p1cGd3S0FCZVpX?=
- =?utf-8?B?NlVRTnczdmRmUDE3L1Vja2lTcEtYSUhXUmV6T0ovbGhJZERyYnIyZEFjWDlh?=
- =?utf-8?B?Y2FtWWZYdkxQVktGblZITE1tVWtHRVBKeFBPT0N1aHFDSnc4M3hrMUk5UFVo?=
- =?utf-8?B?QU1jTEtaazM2WGYxMSt6QVFrYmNMMU9sb3lTN1FRL2s0RGxka3h1VktBVk5j?=
- =?utf-8?B?NFg3dHdObVZSd044MUppRzVJV0N1YlJGZU9ZTm50OWJrbUY1MWtOQUw1TlZw?=
- =?utf-8?B?Qk54V1VGdGxKY2d2Qlg3bTA2RWFGWFZReDNrSXlBWVFFc1BIZ0hRVnBSa1Q2?=
- =?utf-8?B?cWdSdHVaMm9MLzRkbytaeGlLMlMyS25YZlUrcW1uejFSZTg3ZHVyUks2U1hW?=
- =?utf-8?B?ODBpb0V1S1Mrek92UzNZZlhZWGEyTDh3SUk1OHRIRXRQMGh4cXNLYmt0eFRS?=
- =?utf-8?B?SXp5cDdJTHgvSjlyaEFYeVpsRjIyQkZoTlFIRjRpeWl0cjJtUU44WGUyaHlk?=
- =?utf-8?B?ZWpBSW9iQVFodDNFVTh5elJoTXFRVWJtYTYwUEg0bTJVTHF6UVN3MXUyY3Qr?=
- =?utf-8?B?bDAvV3RKeElJbXBHOEpiVGE4cmZGeU4xeWRUckEzMCtPS0ovQ1B1d2EwMFd2?=
- =?utf-8?B?RlRsMzJuVzh5cWZxS051Q1NEaC82ZjNucUl6WjdhTlpMbUcwM2NCa2laWGsz?=
- =?utf-8?B?OG5oUDYrMFFWbUlrM043MXJuM3NOdnJwdVZwVVpDdEx2bVI0WDJvVmFEaXBE?=
- =?utf-8?B?eWd4ODI3eDJuNDh2UHV5a0ZNZjNMaWRMWnJmcUN0cWZVNkpMT0htK25KYUZW?=
- =?utf-8?B?UWFrcDh3aG1lclAvTkplL005UDlGZS95dWN3OFZQcmI0Nm1HMGJVeGROMUZl?=
- =?utf-8?B?UkI4Ym13MklBbGNzNmFaV05FWlh4WTU5RGdPSjNMRlRjR2hCeE9ud3RYamRX?=
- =?utf-8?Q?wbE90qEphSJ+iiJqgr?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d7f851d4-ab23-440d-100f-08df57aaad8f
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:17:48.1177
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RqRqy2aQANXplauTNLmaqZEWZ8D4R57mI+EaOoR3QAkaLwpriGCTSFynqsoZP393
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7126
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+References: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+In-Reply-To: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797009502; l=1643;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=w11uDYMF8olUsdhG87ErvbteFy+/9kb5De1dqktaktQ=;
+ b=1nCTu+drST8RJtI6NkGPzTEczoT17cOYefJMfIbgH1gp2Tv7JGhYQTucRiAqB4vxyNHaHco4u
+ HRDFbKuiQJyC4eZVw0/VB+8GLaLIHlA/2yVIv4d5vrasEU4glHLFJZD
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-Hi Yunhui,
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
+The replay of the MDB of a port that starts or stops offloading the
+bridge does not run while multicast snooping is disabled, and the replay
+of the deletions stops at the first one that fails. Disabling snooping
+deletes the port groups that are not permanent, but leaves the permanent
+ones and the host joins in switchdev, and a host leave later reaches all
+ports of the bridge. So a port that joins with snooping disabled misses
+additions, and a port that leaves keeps entries that its driver was
+given.
 
-On 11/26/26 06:33, yunhui cui wrote:
-> Hi Babu,
-> 
-> On Thu, Nov 12, 2026 at 6:56 AM Babu Moger <babu.moger@amd.com> wrote:
->>
->>
->> Hi All,
->>
->> This series adds support for AMD's Privilege-Level Zero Association (PLZA),
->> which allows the CPU to use a different CLOSID and/or RMID association
->> while executing in kernel mode than it does in user mode.
->>
->> The implementation is integrated through a generic kernel mode ("kmode")
->> framework in fs/resctrl, enabling future architectures to support similar
->> functionality without requiring changes to the core resctrl code. The
->> intent is to provide a common infrastructure that architecture-specific
->> implementations can hook into, minimizing future resctrl core
->> modifications.
->>
->> The features are documented in:
->>
->>     AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
->>     Publication # 69193 Revision 1.00, Issue Date March 2026
->>
->> available at https://bugzilla.kernel.org/show_bug.cgi?id=206537
->>
->> The patches are based on top of commit (tip/master):
->>
->>    c6279551a44c Merge branch into tip/master: 'x86/sev'
->>
->> Any feedback is appreciated.
->>
->> Background
->> ==========
->>
->> When memory bandwidth associated with a CLOSID is aggressively throttled,
->> and a task with that CLOSID moves into kernel mode, the kernel operations
->> are also aggressively throttled. This can stall forward progress and
->> eventually degrade overall system performance.
->>
->> Privilege-Level Zero Association (PLZA) allows the user to specify a CLOSID
->> and/or RMID for execution at Privilege Level Zero. When PLZA is enabled on
->> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
->> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR_ASSOC.
-> 
-> Could you please share any available performance data on the benefits
-> of enabling PLZA on your platform?
+Replay the MDB also with snooping disabled. There is nothing to roll
+back on a deletion, so go on past the ones that fail.
 
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+---
+ net/bridge/br_switchdev.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-This feature helps prevent priority inversions in certain cases.
+diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+index 908f11c98a36..b9f653173a02 100644
+--- a/net/bridge/br_switchdev.c
++++ b/net/bridge/br_switchdev.c
+@@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 
+ 	br = netdev_priv(br_dev);
+ 
+-	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+-		return 0;
+-
+ 	if (adding)
+ 		action = SWITCHDEV_PORT_OBJ_ADD;
+ 	else
+@@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+ 		err = br_switchdev_mdb_replay_one(nb, dev,
+ 						  SWITCHDEV_OBJ_PORT_MDB(obj),
+ 						  action, ctx, extack);
+-		if (err == -EOPNOTSUPP)
++		/* A deletion has nothing to roll back, so go on with the others */
++		if (err == -EOPNOTSUPP || !adding)
+ 			err = 0;
+ 		if (err)
+ 			goto out_free_mdb;
 
-Here is the text from PATCH 1.
-"When memory bandwidth associated with a CLOSID is aggressively 
-throttled, and a task with that CLOSID moves into kernel mode, the 
-kernel operations are also aggressively throttled. This can stall 
-forward progress and eventually degrade overall system performance."
+-- 
+2.39.5
 
-Sorry, I don't have any performance data for this feature.
-
-Thanks
-Babu
 
