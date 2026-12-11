@@ -1,85 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015979;
-	b=cib+C+ZdJiBTnuElpL9PjCNQALP6BZ2CFZJ+mtE6JdOigt2fxZ9Gt/NXzMK8cIQcfN4q
-	 cb1khQuD2qrUx7dmK+mFLQ0zuqZRHMEqJKn+O3HV3gABxUFNlmDOKIN+yCcBqN+7CHxIo
-	 yKIRfokIUlDlZ4DframUrmi1alZJzaosuidL7XLYrkrD/+/PsQ10lB4oUtEF1qpUkHeNq
-	 z1NXx3ki/A32M0/9YLFK30ZYtzypYjaDG0xaTM32rCZ0WzlpFgWz6nBOeDwPFHnivwa2E
-	 5RR6DUqm+oi85f2o535+ky9EIMjXQte7fP8nqnpVi1FuIs05Eqwp4jfTTADXKpvWTTg==
+	t=1797016049;
+	b=GYnxyHq+ECk0YKFQTsajTu2zVlWStRBcwbB4GeJRakZ/oh5MYg5OTYUbckDaeo/d83dP
+	 VKTPDf/2OI+DgUrDJ45Wq5yoKrqNcBP22FKPPDqDLNDLTDPowfvL0r5vtFrb1h0LZBga+
+	 nnJ5nwV/enWZMDilZr16B2RACt8YR8Bt77ePKBCaS3LyScdeJxlHfxqiJ7ILDZrSeFa87
+	 PYY02Q+02uk9BlPmv12stqSzYYw7OI3EAzwM+1krwMW2F9//tVjpMW5YCQdTiH7DgP476
+	 eG7b+C/XsdRJ6RgRyfMncry4vjTz/Xo+5yOVZq+vmqR9Mb0i8vjJwaEUbTLyDfBaNpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015979;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
-	b=ZSHnvnIcxBWyUW7c/zswXK8VIZVSFfEeESq5zlyw/kmA6vvS9ZyPvKqM5E6nM0zuBqG1
-	 r1l6ZZmw1d7XZqiOpNCQ8SnaTd+GsoJcU5Mf1EcE6ZpXETZ7lLnWlyJ5UlG7fuGrn02kE
-	 4eJiWqYc4N/xaAnRZoN2uKhAiEExtI0/wdFFGGLfllZQyCwPI4bzP9S3V1pgpPIB+I4k+
-	 AoNJqv4eR2VFhS+n96BQyi1uNd7CcqhVR5QqzcksA4WRNzHtjKGTobsbQ7zGw/98gDICP
-	 n24bFbp/5kUy/mkmM1I88/Y58CODbnak9hg1OVWvAJ9hd/YZ2211ao4VJfbdfUUinLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016049;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=;
+	b=ro7JDIMZzkN1WOeE9Ho5OLeYOgPHkxQr7l1rICUrOfennRdnEjVj9t5DhdV+zL98u/sj
+	 FgNnqwFgtYDeIfz47Y/EgwDcO+vb/ujwAnfGEt1TkqfoF8luoHS0MDqXaKvnrV2T0XSUy
+	 LDJfDtY9+BzoqALw0yZmZ2MwH8xdA8jkaMEscNRNTXDMK6mYq9lB2Mng+B7iwDBoiE3A1
+	 NISsgUKmqGb28Om7N+v5AsMeHdq1NqI9UU2+W+Pbta45jexY6i94gz5BmI05c1iJQ79Aj
+	 SWLHnMYB68qRnUltNh8z1Hy7V5drf7TsFLe0b0J4QC/et+CcreRO0nrgr/a7CoyufVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU31C7xL;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88978606A32E
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 19:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88978606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37C0606A31A;
+	Fri, 11 Dec 2026 19:07:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D37C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU31C7xL
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so813138a91.3
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:06:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797015979; x=1797620779; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
-        b=XU31C7xLyzftPfCV5SVYu24dtTBNcvoA8knWxryOqSV0r17YS7Djcwn/nT3UkzNpsN
-         Lyo7r8O/Zuwzx16FvCSGOvaIatKALQ1DessAQUPSBsqL+3CkcxXWC76SV6BHWdADWI3r
-         yhhDz6795qvXMEaVq+sJAMXON172aRRHMLjy+obBtmWB/e3w5PzYr/zKsgV+M73izdJS
-         DTV0duneV55T3XW//ZQV6GiH7jbHQqbNwVGZqOvp/4850G6P89Cq8lZusCB2cv/7E933
-         7INv4q82tk6RTr+vkVqKVEN0unDbwIT42PnsemYMoEdf6WQAXwI2+kFBap6Ma4JjzHbg
-         8wkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015979; x=1797620779;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wMjkPrIJCWSdriHNXFEqql8NyOqBbeXOHXRik6zXWco=;
-        b=TCnoBZn4Mfb3fdm92qPpk9QOXzeCQCoiD3uL9g06MdWvbvq18OOzWHovbxx5i7/EiX
-         IgI0fqVyUcPk+76fwlGcSj/3ZqhCAan3RSLiwnZ6jdZ0VvI7vfAdOHzrtXbX+ouDt0N8
-         n8HfkOZRMdEh40Rhz8+bIIOfYxicR3Alsl3Rnr35VNijzf4nMh3g5ck6+870L0jwDehE
-         ba8XB7ezYIa24MQqw+VQUn7X1nitoDZTdL0anGsyF2Tj6fRN7MWTNztuAvdl15GAyEno
-         TLVcvnFLo+egkn6LGRzhkx0XVhb/i4ZK3deRgUAfeMOH8lESXwHFYLcJ37vZkB4xI+kE
-         2ovw==
-X-Forwarded-Encrypted: i=1; AL+hErHXEbE1R44E8AzInjxQig2CKA0Ltk6ETaJ6XDMEDN+EomrCrecN5iM7hA358EazFu/9Nbcx9rmVEgo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEy26jkl7OMcBVu2U4FA7w2oAPhNk9Jq7zQA+EqyZNYa31kUL+H
-	eFr5CLCm3Xv3G8/JX9YmPvGvy7E6lWL7nkNWYSaX2/2Najmorjt60vRSoBpA1AWWAg==
-X-Gm-Gg: AZFdTZdwqlZI0t2T7oDRP5E14AcY5b79JBrzw1OMjJuYhPufFoMzfhocEBggBAgN9gr
-	htLhE2cLbJzdNAdX6a/rtazBvdMFP+6AgvlUw7tLdXNboVWxA94zOmSqvqdnJ6p4kfra0yh7Qqx
-	sWoENtdahhefu64fKC6RpGRkCn3ZWozefY+awwBRTDJdPpV3RtmcEGk14elbr8Ho3HSRpfklxnK
-	7wF39kV1Xhy7qOq+RgF9RQD2h3goNGq0mzXFShdqZlUzgz3jIXfDqHzgwRnMqMhiwdRocwO6QS0
-	yI/wMzq8tKVK2e0COTJxmyJwrBVlbUqdypgbzjVv7CQ2vRBKawVe44VSqWSk+A3GAOIPoRAtdL3
-	cHS8Vi0BtYSfQxqn86m+ziSHW+T1pio+/1uhN1ANwAiClsnE+8rIXTZWYj00Eg+rJB/W/cyBzvw
-	Xs1RldcSiKb4aNNLLI3hu6GcFHLiZHZvEhhcW4Flgb8Us+04j87zNEMKUqDq0/J1UNj0qtun1Pi
-	qxH05COcyAviwerjgewg6Sczl9RxoqfxcMZwsg6+VK+2MuBqvtdiRSjXgP+kWIL1D4GcP0/bHQQ
-	MMAzJpgG4NtWeOtC4tK1RkqbgiwF2f6RG8KTsc8DjcoLIGm0o4sOfSb3ttuujf8icxaBg8y41Ac
-	JT7YqDgobTA==
-X-Received: by 2002:a17:90b:35c7:b0:3b8:7038:f234 with SMTP id 98e67ed59e1d1-3b8ba1c734dmr2801764a91.2.1797015978399;
-        Fri, 11 Dec 2026 11:06:18 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm4899854a91.10.2026.12.11.11.06.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 11:06:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Jwl4BPB7
+Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 92D82A8893;
+	Fri, 11 Dec 2026 19:07:26 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 5D9F718;
+	Fri, 11 Dec 2026 19:07:06 +0000 (UTC)
+Date: Fri, 11 Dec 2026 14:07:04 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
+ <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
+ <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
+ Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
+ <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
+ <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+ <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+ <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
+ <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
+ Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+ <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
+ Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261211140704.755b7980@gandalf.local.home>
+In-Reply-To: <axw2Y8yWLYpODdz-@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+	<20261209203133.6942f991@robin>
+	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+	<20261210092313.78d1a4a0@gandalf.local.home>
+	<axq_lF4hftlq50IK@gremlin>
+	<20261211114524.5ce24fe2@gandalf.local.home>
+	<axw2Y8yWLYpODdz-@gremlin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,51 +95,56 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 11:06:17 -0800
-Message-Id: <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Alex Williamson" <alex@shazbot.org>,
- "Josh Hilke" <jrhilke@google.com>, "Keith Busch" <kbusch@kernel.org>, "Sagi
- Grimberg" <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>,
- <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-From: "David Matlack" <dmatlack@google.com>
-To: "Jens Axboe" <axboe@kernel.dk>, "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
- <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-In-Reply-To: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 5D9F718
+X-Stat-Signature: squz6719pzgj1u3pqa4xjkam5j91bzcf
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+0fGlMXllk5FM2E1NuNzdbQ2Nn2uxi9Ec=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=c0WQAzZA9Bq4G2vjilRnU6wG1Y3riqgfLry96ijZqW8=; b=Jwl4BPB7tey2/9tEPttqPN5yWyiBepJvtdpgwctqaYQ7vSWGvhYgWyoUHKcBM+xh4P0YDWgvUo63IShpH3skMTmkwScGlH5svl2qChjpBWNkyDLkUoZdCkMo3kn0QfKjDOIAhd1628f0MuGmqO/sZyIM/2c52J8toTbpDBwwzZQ=
+X-HE-Tag: 1797016026-25317
+X-HE-Meta: U2FsdGVkX19gg7caFpWiDwEH1V8yn1RU7vHh6umHvunRRRVh5tQJC+r0BKBlhge6rq4kxErsg3aaI8uKnPzC6Cug2H92m57J0C9aa91j8rDjGoG0I0Gua8VDI423yDPfdV/gZ/nuxaRQ2izLpfjvblharhJ5/Agh1oT2E4EtVe1ilM7sfQ1E4rbRBdIukhdxSNR++V/KBZfkH6FzF/Xd3ocsmfFqrgbX0NoAI7a1ulSXmFEbjcNyZ3nHklUGLdH+GLoVXAHLxdTuJxJ5e5ULQW9nMEyH3y/acsHLl5GV9zd+zo619h7BcFAOa/VxCEU0qN0ESzRy7eqNI5hDQnL+TetR2QGm8qYd
 
-On Fri Dec 11, 2026 at 10:38 AM PST, Jens Axboe wrote:
-> Going to agree with Christoph on this one, what's the point of this? I
-> checked the commit message, that also doesn't explain WHY this is useful
-> at all. That's where I'd expect to see it. Also puzzled why networking
-> has added a bunch of those, but don't see that at all as a reason to
-> proliferate that.
+On Fri, 11 Dec 2026 18:19:26 +0000
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-That's fair, the commit message could do a better job explaining why
-this is needed.
+> > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> > been a very good reviewer on those. Because what happens is that the bug
+> > fix being sent to me can cause another bug, and Sashiko usually catches
+> > that.  
+> 
+> Yeah that might explain some of the difference in experience
+> here. Obviously get plenty of those too in mm, but also feature series as
+> well.
 
-The goal of VFIO selftests is to test VFIO, IOMMUFD, IOMMU drivers
-(Intel VT-d, AMD-Vi, ARM SMMUv3), interrupt remapping, and interactions
-with KVM. Basic tests (config space, resets, mapping/unmapping) work
-with any PCI device, but PCI has no generic way to trigger DMA or
-interrupts. To actually test DMA, IOMMU page tables/IOTLB invalidation,
-DMA faults, and MSI-X delivery, we need a minimal device-specific driver
-to program the device to issue DMA and raise an interrupt. The reason
-we've been adding more drivers in general is to enable more developers
-and CI systems to run these tests on the hardware they have, rather than
-limiting to a specific NIC or accelerator [1].
+mm is also a much bigger subsystem than tracing is so I can imagine you see
+a lot more crap than I do. I've been very lucky as it's basically 3 to 1
+signal to noise for me with the AI patches. The bugs they find are
+legitimate bugs. That's probably because there's a lot of rarely used
+tracing features that have a lot of bugs in them when used excessively.
+Specifically the histogram and synthetic events (which really need a full
+rewrite, and I may even use AI to do that! ;-)
 
-NVMe is a standard PCIe device that is present on almost every modern
-server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
-Without it, most bare-metal machines, especially AMD and ARM64 hosts
-without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
-or KVM's irq_test at all.
+I usually send Linus fixes in two or maybe three release candidates. Now I'm
+sending a list of fixes *every* rc release! That has never been the case
+before.
 
-[1] https://www.kernel.org/doc/html/latest/driver-api/vfio-selftests.html
+It does make my workload higher, but I actually like the fact that bugs are
+being fixed. Even if they are for rarely used features. I'm working on making
+them more known and using them more.
+
+
+> > Please take some time off and relax. You deserve it. It really sounds like
+> > this is taking a toll on you and I do care about how *you* feel.  
+> 
+> Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+> irate, but at the schloppers more than anything/anybody else...
+
+Hey no problem, I fully understand your frustration.
+
+BTW, completely off topic, but I did order your book and received the
+digital copy of it, but when am I supposed to get the hard copy?
+
+-- Steve
