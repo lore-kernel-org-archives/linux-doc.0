@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014477;
-	b=3puHuBe6RbqGR/bI6DJHkIi2NmCy/DrHFPiLemiuIqa8gVwWP9Jfr47bEEY1hJToq2Ol
-	 /VrZ0mSYAVIjz1zftKbyWntAOThr9cQfFSLjqzsAkPAFbGUrnFvZCwb9Iqxoiu2Zyfc29
-	 xQti77HaoTqGeAvs/gFjFMGWh6ol5MdXx0YL28h9kd+SF58rRSjFE46ina7WUJn6k5F8I
-	 iN/ZVBY2V4AI127TjnmzJGGquz+O9MqeDXgVCKUA/yhoayKqZ+ZI1Fuv/zXNClc4nO91c
-	 dh9K8C046pDdU8/jA50/1bV/7Zc1nf9g+cx9RtsmjVBBPyhWyKCF1pem3LY0BEY3myQ==
+	t=1797014481;
+	b=B53xCffbOS7br7pwEUUN9rd5ocMJNmrfL1jS41NFbmpuXLVhOK67rOGi5g4frfXdrL+X
+	 Jo2Z3Dz1hZpWDDaVV/Bt1zYBCLIEMwkYZMoXNnmV6bE3VuxYNKKCa8uin+jfNfUZyUewp
+	 svU+KFzA2FArahW41k2sKtJ2SFUQyehOMzM2DPnilZSDP1WlXy+QT5udNHCAgPk1WXi6b
+	 1FG97h6FWG18SuU8khWZwZDJrhU31162G0d/7lwv7Co3K3Lct0NVNXRoOXT3UtSmu3g3/
+	 2uTgW+b87IoSwMHeCLxs97d/l9IRPgYzFMMqOSEWj1mXpsEif1oM2n6X/xbNdcw93Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014481;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
-	b=ZmQ84U3Bq+ve3dU/DZs0781+7bMwBsTwA2tlAXsUqtnOpWWegeJ1P3W2zAL+BynhYDP4
-	 8QBcvO28hUJcrGUtkXqfs6CSftffCIcbZbcbpPSczPkqXJgeTrFVoV/BZ6wlViKI9EBD5
-	 vQMhrrpeAGbaDnBVGLy9f5iFr+Knoao9zgDpHUP4s2bPwATsk4yaS11lScbeZml2Csq4U
-	 YPxOvizevS2b2BquRVswBcJEPEs2pAdNir+dMXFGD6ROyHEkW8dIY/DPRK2jvJCqAvVR+
-	 7G0lMJ7mzT5iNdbr5Or8nYdHIz4cb3sJZoVBi5Pz4KPlHtIRBWIfM0rLJBe0RFKgwXw==
+	bh=xOucZuGYpy8OYOMovg45CEwrLSUahQUNdNAq1Zm++MI=;
+	b=jrBGD0nqzRyxmMUVM5SfKeLxjMKsqQvIyjGHxmkShrukc6o+xLEPYBS1bjl4XRYoDRTa
+	 r1M1qu1dSpy7XjkWmlWfXGnVhvb1asB2G0RN28mqMoQMuaTIZTFS7FCK+mj+5a48wDZYz
+	 fvH5eUW7A6f1RUTqY/D7TBRssuWfDKOHoCvEW86HHqKEk7ulTUByoUW9iSkMxyLdIuMiE
+	 iik0H0xTMD5aSo2AMyWVohGkAN4BWQwk9TCFPkE1Hlc9IpFFPfBYaqI6AI5GiSkUAyGAd
+	 j3jZspLbjJIOM4ZP9FMyipoo21tuW1kfvaJ2HRSjVM/8m+vRFASLJGzhesk4w/cCRSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=DqW8IwTh;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C735606A31D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C735606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4096606A686
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4096606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-86448194350so709586a34.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=DqW8IwTh
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862b3a39d0dso702197a34.3
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:41:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797014476; x=1797619276; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1797014480; x=1797619280; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
-        b=iPCLC1CK2uxq/WWiw02Y+i3Zoz+xz78nLyBqjstyqTuTanLqvJ5KQaaYe+HNIZYGhu
-         YSSYBjr5+vGAZfWd2Qrk+Vn1XWES0RvgNCHuvBk12W0Aenhhlnpx/Vz42jKCooAWd46U
-         MDTapwOhu2KGemq7c1HbDBE2nPFaX1vnmF5XZKB9FAZKaQQ80Feh2LyZs2MEzgMG2hLf
-         Azrfj1I33ug14Xg0whh1fJRqkSHb7EGzsZ6AAvv68wcMZdaXOeNvedrSbOyax0EFZO2s
-         QYs6l3kBPMDh+EcGOnLaiK7cKa2QMfqz4vrDhUANcp/6itS9FE8qa7BNtF70PM5wdtxq
-         DtPg==
+        bh=xOucZuGYpy8OYOMovg45CEwrLSUahQUNdNAq1Zm++MI=;
+        b=DqW8IwTh4pv89g3fqQj1qOV2qTL8o4nrBVrDsGseqUuYSE6uqDPPM3R0usuKqvvVc1
+         +IIfdHOpog+UVRd3AK113+lXQDPqbq0AwSIvldNAXYaW/MGC/ksoIH9wF24oYhSUBxYK
+         DbAbqVW+Qsn1vha4xNHKrFgLWbcF651luNUVuUrFgnKPwGSNOVIZAWyghzA08x7K2m/o
+         AmCI5IkuyifkirNdnWYvxv8w7UR+mKYQ2k0uAUK03tj+JLeIRzjUyMLOm2Hjy/yugbrX
+         9vAGP0lry/jcrDlWZrc1/zfshUu+uP17ui5Un/3aMSZXCLneI/Hq7tf/no46NBvZvW+p
+         LtDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014476; x=1797619276;
+        d=1e100.net; s=20260707; t=1797014480; x=1797619280;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
-        b=a1BgOBpJurc9/bq5c5nmqrBLQ3n88txW3QQUOaWEAUHdKJPhFdnnJU6ZPDEodlsm/T
-         LTqOw/9m2qLkiWFFEYWx86985DBdA8CWgxXGrOvQj5P6cSSTpSz2/19mhjFrfEmFMwX5
-         lKiKuYJ0wN7MbqtcWweqpT6/PXLNfK1UJxzH8fu6COrLc3t64BUzYyJoUb6vxlUxsZ8z
-         pDYEUk6coPV+RELaUiBQLtBmLb9jn/nAbnkX/Vps47giMsebGR3dyRtMYUbZ9zVtPp2m
-         BTr2tAzXgecA83tEeM36hif51hkUgDmUIX2OFaNaC4DSBzSqGn9eYljWAC/EaavLGp3r
-         wmjQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtC/B7jFyM6BCpaYgFf5AjsLzQNjEYIbwyxhIOGhmbjQ6xgLEoKUM8I+tbJrYqposGP0qyp4I1KVk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YMAQf5bxDyaCCphI8LNyDhj/JlEeI6BSu3WbhTsP66Lw0HFTY
-	xKIuLca2GxiX7FDYBI3rGBu3hxAEeATbfSDv6UMUBDNF4LJx0XQlNg+/NZn1lGyWH7g=
-X-Gm-Gg: AZFdTZeA/ihGM+SVUjFBTBGDuOqp0HPPW+WngPkra62jUikuGplHM/kulDHhIR9PuGr
-	kFDN5BDg20Mmal9uPj1pjeMcbaaSCNYNXyqxHYhrPr+lYG9eImHsuy36Rysv+zwtfUt5Zz+oQe7
-	//3Ryp6t5l+zgUy3OZZIH6rJGMqLtBc1yRm/nFWo9e9cNoowrcfaj8AcJ/QU81dIM00wCFH/n+e
-	qgZ/mDccLGLHyQ03Ug013kBWKEPlb9P4xyPQMLc0eh8VSbyrV6ze/+dRL+SeB4Jj6KPpJfqCbAR
-	SsA57Ci5GkGrqbhqilp9T2B5x1QjxnCNQ3XA20zkfw5Ns6UD7hrLHSDGF7U3UzMKrE9Q8Fblvw9
-	cUcH82yDBMIdPG5vekoHfNoj4sIqnsp6YOwAjhfKN5rt7zoBbli/UVXD3H0InKsZDpZ25pwwQQQ
-	8MqlGI34wvbh6Gn7mVVqA2vNB0Vqt62Jigeux5wuEv8JxC0O+OLnDGlYqIbJ/+CCZb1Ln5IEaaF
-	M/mGiO1vXvhYvt5KWGqLvNpSPmFSkEL9LnRcMMgxR/VTbvEy2OWP6NwtXJyBaHVnC6ry9hYDHwN
-	F3fXlY2UWcRCjGnqFHNjm+kXP8BdPZNZ
-X-Received: by 2002:a05:6830:441f:b0:863:f069:4b91 with SMTP id 46e09a7af769-8645bf03f0cmr3907287a34.11.1797014476107;
-        Fri, 11 Dec 2026 10:41:16 -0800 (PST)
+        bh=xOucZuGYpy8OYOMovg45CEwrLSUahQUNdNAq1Zm++MI=;
+        b=NWY2eIM3G+H+M8WcVh7TKLIY8O5G8HNrF9y1OOVkwjJO83ZyjBk4Jx6PMUirm18qxv
+         SUzTzARR3uDfNtthBTWGh7i5WrVwoYcVMnu0A5DQibAsiizrlWHgrUF197xO5h3JbjxQ
+         Ih4Q9ATZk5350YNiA3OMeHlAXkOHQHHdDODBJg5voEFgl0tyvYnBIn4+JZnUDmjHMxb+
+         7swkzsU5+hKbNHMlEBYEF9gKqCrEL28GNqh/u78yXSmWYD6EZqo6Jse1LHO8WGZfyOfD
+         nY4M8d8VW/osjHgYGPIQEa8kRnibqnGFdLaUpKF9LWYk95LsD8D7L85nPxjg1+ReOsRM
+         7XfA==
+X-Forwarded-Encrypted: i=1; AL+hErHrjgQnHsCiY/lUzNDjs1SZ8GJ0HCSQFl0MKH/7VF4JCs9zTtQsVQ8i4PjS3t5hIH+ZFW9BMbtscfg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r9RLWSQw8rVHNEgUS69fgz7c8CSe1rw3hih+mZxZX27xj9JhK
+	kqcteisSV+c3z4RhxDuBmzUyvKhUOvNTDtVCkZnaFl8Ip+wpKZJT5lR577EtQNlpIvA=
+X-Gm-Gg: AZFdTZczAavDgZNrU98FvZEScTr0g4brfZGL68N0kKPqliveWzYBZzbRsQlhkGUdOW6
+	3pXKvhPObNSDN3hOBmJtHtJTKFO4D2TZKn1Zs5fntOIrJm2HwF2WAcyg7gJ8eKaakiVQe4UlHOi
+	EKLjYHKH7Dz8c4GZJAvpAiznTZBZ7ySuP+WXtZXTmQK841/In28WM9BB6CaK0o2uQZhLuwPvahd
+	FP8bfFFoPzrbN2qX6X+I8OK7nWhStP3osLNjWluIC7/Y/h+K/qYVoin5kXMu/eUFGCBdIFcn7D8
+	cwjif3ofyySemvYTOM7yPnTWJxkZN4QhpnU+De50pvCmYRak3hPhB3Hn93EtVMouCs2o8YysP8k
+	f3DcCDZ6FPPjYHXU+fA/t6lbkBF3O4E8UeK0N1Bdp0jdUoTLyRdSP/onlMVcQOWEm2BbJW1c/fv
+	UUaQLwhW+99JgxqP0f5bLRp+5OuOhmTQFDyRO7BHjnI23MrBAk1iAPyF8+6nyfXNqLQN3zH2OyG
+	pj5TPIXtTxJamjf97rvIzkmjYXOjxG+X0zqvIym4Mh0fAJospc06FeVM7tck3esDPF7STU60xDu
+	xKDMEDYcuO43PhbVe14JBgCDPrx57ioP
+X-Received: by 2002:a05:6830:411e:b0:862:bb04:b557 with SMTP id 46e09a7af769-8645bf02cf9mr3934136a34.8.1797014479804;
+        Fri, 11 Dec 2026 10:41:19 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.14
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:41:15 -0800 (PST)
-Message-ID: <c7875df7-7dfb-44d0-aa2d-dd04d13d7a72@riscstar.com>
-Date: Fri, 11 Dec 2026 12:41:14 -0600
+        Fri, 11 Dec 2026 10:41:19 -0800 (PST)
+Message-ID: <7f623110-6f8b-4387-8edd-9a92f52f0892@riscstar.com>
+Date: Fri, 11 Dec 2026 12:41:18 -0600
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,8 +93,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [patch 1/5] genirq: Prevent chained handler installation on
- redirect interrupts
+Subject: Re: [patch 2/5] genirq/irqdomain: Provide
+ irq_domain_info::store_domain
 To: Thomas Gleixner <tglx@kernel.org>, LKML <linux-kernel@vger.kernel.org>
 Cc: Marc Zyngier <maz@kernel.org>,
  Gregory Clement <gregory.clement@bootlin.com>, Radu Rendec
@@ -107,146 +107,81 @@ Cc: Marc Zyngier <maz@kernel.org>,
  Jiri Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org,
  Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
 References: <20261211162752.390735087@kernel.org>
- <20261211163655.790324886@kernel.org>
+ <20261211163655.830278959@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <20261211163655.790324886@kernel.org>
+In-Reply-To: <20261211163655.830278959@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/11/26 10:38 AM, Thomas Gleixner wrote:
-> Demultiplexed interrupts with affinity (redirect) support are executed
-> asynchronously and therefore can run into a situation where the first event
-> executes the handler on CPU A and in case of a new event (edge allows that)
-> a second instance is redirected to CPU B due to an affinity change. That
-> causes concurrent execution because chained handler lack re-entrancy
-> protection.
+> Interrupt domains must be completely set up before publishing. This creates
+> a hen and egg problem if the domain requires that the domain pointer is
+> stored in a domain specific data structure before publishing, so that
+> e.g. interrupt chips can access the domain.
 > 
-> Regular interrupts do not have that issue because the flow handlers are
-> re-entrancy protected.
+> But that's impossible because the domain pointer is returned to the caller
+> after the domain has been published.
+> 
+> To avoid that drivers have to provide a irq_domain_info::init() callback,
 
-You don't say what the patch is actually doing, but what I see is:
-- You define a new function irq_setup_valid() to encapsulate checks
-   done for __irq_do_set_handler().  It ensures a chained handler has
-   a chip and does *not* allow an irq_pre_redirect callback.
-- For non-chained handlers, the new function ensures the handler or
-   (if there's hierarchical support) an ancestor has a chip defined.
-- You change the type to bool of the is_chained argument
-   to __irq_do_set_handler()
+This is confusing.  I'd end the above line with a period, and then
+start below text differently; something more like:
 
-I have one more comment below.  This change looks OK to me,
-but I'll leave it to others to provide a proper Reviewed-by
-tag.
+   Instead, allow them to provide the address of a pointer within
+   their domain-specific data structure, which will be filled with
+   the domain pointer by irq_domain_instantiate() before publishing
+   the domain.
 
-					-Alex
+> allow them to provide a pointer to their data in struct irq_domain_info.
+> If the pointer is set then irq_domain_instantiate() stores the domain
+> pointer there before publishing the domain.
 > 
 > Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 > ---
->   kernel/irq/chip.c |   74 +++++++++++++++++++++++++++++-------------------------
->   1 file changed, 41 insertions(+), 33 deletions(-)
+>   include/linux/irqdomain.h |    3 +++
+>   kernel/irq/irqdomain.c    |    8 ++++++++
+>   2 files changed, 11 insertions(+)
 > 
-> --- a/kernel/irq/chip.c
-> +++ b/kernel/irq/chip.c
-> @@ -943,39 +943,47 @@ void handle_percpu_devid_irq(struct irq_
->   		chip->irq_eoi(&desc->irq_data);
->   }
+> --- a/include/linux/irqdomain.h
+> +++ b/include/linux/irqdomain.h
+> @@ -334,6 +334,8 @@ struct irq_domain_chip_generic_info;
+>    * @dev:		Device which creates the domain
+>    * @dgc_info:		Geneneric chip information structure pointer used to
+>    *			create generic chips for the domain if not NULL.
+> + * @store_domain:	Optional pointer to store the domain pointer before
+> + *			publishing the domain.
+>    * @init:		Function called when the domain is created.
+>    *			Allow to do some additional domain initialisation.
+>    * @exit:		Function called when the domain is destroyed.
+> @@ -360,6 +362,7 @@ struct irq_domain_info {
+>   	struct irq_domain			*parent;
+>   #endif
+>   	struct irq_domain_chip_generic_info	*dgc_info;
+> +	struct irq_domain			**store_domain;
+>   	int					(*init)(struct irq_domain *d);
+>   	void					(*exit)(struct irq_domain *d);
+>   };
+> --- a/kernel/irq/irqdomain.c
+> +++ b/kernel/irq/irqdomain.c
+> @@ -356,6 +356,14 @@ static struct irq_domain *__irq_domain_i
 >   
-> -static void
-> -__irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
-> -		     int is_chained, const char *name)
-> +/*
-> + * Validate that there is a valid interrupt chip installed.
-> + *
-> + * Chained handlers require that the outermost chip is set up when the handler
-> + * is installed because the interrupt is immediately started up.
-> + *
-> + * This is critical for hierarchical domains because the outermost chip is the
-> + * last to be installed. This catches the case where a domain in the inner
-> + * hierarchy tries to install a chained handler.
-> + *
-> + * It also ensures that the outermost chip is not supporting interrupt
-> + * redirection for affinity management when a chained handler is installed,
-> + * because chained handlers lack re-entrancy protection.
-> + */
-> +static bool irq_setup_valid(struct irq_data *irqd, bool is_chained)
->   {
-> -	if (!handle) {
-> -		handle = handle_bad_irq;
-> -	} else {
-> -		struct irq_data *irq_data = &desc->irq_data;
-> -#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-> -		/*
-> -		 * With hierarchical domains we might run into a
-> -		 * situation where the outermost chip is not yet set
-> -		 * up, but the inner chips are there.  Instead of
-> -		 * bailing we install the handler, but obviously we
-> -		 * cannot enable/startup the interrupt at this point.
-> -		 */
-> -		while (irq_data) {
-> -			if (irq_data->chip != &no_irq_chip)
-> -				break;
-> -			/*
-> -			 * Bail out if the outer chip is not set up
-> -			 * and the interrupt supposed to be started
-> -			 * right away.
-> -			 */
-> -			if (WARN_ON(is_chained))
-> -				return;
-> -			/* Try the parent */
-> -			irq_data = irq_data->parent_data;
-> -		}
-> -#endif
-> -		if (WARN_ON(!irq_data || irq_data->chip == &no_irq_chip))
-> -			return;
-> +	struct irq_chip *chip = irqd->chip;
-> +
+>   	/* The temporary data may live on the caller's stack. */
+>   	domain->init_data = NULL;
 > +	/*
-> +	 * Chained handlers require the outermost chip to be there and not
-> +	 * redirect enabled
+> +	 * If the caller provided storage for the domain pointer to ensure that
+> +	 * domain->host_data contains the domain pointer before publishing,
+> +	 * then store it now as the last step.
 > +	 */
-> +	if (is_chained)
-> +		return chip && chip != &no_irq_chip && !chip->irq_pre_redirect;
+> +	if (info->store_domain)
+> +		*(info->store_domain) = domain;
+
+Parentheses not technically needed here.
+
+					-Alex
+
 > +
-> +	/* At least one valid chip must be available independent of @is_chained. */
-
-s/ independent of @is_chained//
-
-Nice that there's no need for the #ifdef.
-
-> +	for (; irqd; irqd = irqd_get_parent_data(irqd)) {
-> +		chip = irqd->chip;
-> +		if (chip && chip != &no_irq_chip)
-> +			return true;
->   	}
-> +	return false;
-> +}
-> +
-> +static void __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
-> +				bool is_chained, const char *name)
-> +{
-> +	if (!handle)
-> +		handle = handle_bad_irq;
-> +	else if (WARN_ON(!irq_setup_valid(&desc->irq_data, is_chained)))
-> +		return;
+>   	__irq_domain_publish(domain);
 >   
->   	/* Uninstall? */
->   	if (handle == handle_bad_irq) {
-> @@ -1021,7 +1029,7 @@ void __irq_set_handler(unsigned int irq,
->   		       const char *name)
->   {
->   	scoped_irqdesc_get_and_buslock(irq, 0)
-> -		__irq_do_set_handler(scoped_irqdesc, handle, is_chained, name);
-> +		__irq_do_set_handler(scoped_irqdesc, handle, !!is_chained, name);
->   }
->   EXPORT_SYMBOL_GPL(__irq_set_handler);
->   
-> @@ -1032,7 +1040,7 @@ void irq_set_chained_handler_and_data(un
->   		struct irq_desc *desc = scoped_irqdesc;
->   
->   		desc->irq_common_data.handler_data = data;
-> -		__irq_do_set_handler(desc, handle, 1, NULL);
-> +		__irq_do_set_handler(desc, handle, true, NULL);
->   	}
->   }
->   EXPORT_SYMBOL_GPL(irq_set_chained_handler_and_data);
+>   	if (cond_alloc_descs && info->virq_base > 0)
 
