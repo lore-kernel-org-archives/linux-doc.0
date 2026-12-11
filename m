@@ -1,116 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796973784;
-	b=kPZkaKnCi6JG1I/+C99JdDHh4+2v+e11n3JO0XFmtIDYOAap0ql5f6V2eNf1WaFaUNnP
-	 sxdiLrzqpO/xwOrKAzeOGEVZUpc7z1YWarcSfmlK5qEboLE9tjUfn4AKMMor3U5OcNoof
-	 M4EQLa8/gBWFmRLEKRZ03hn29tWbxcPzd2ETYwZkvKCzB1VjIgjLkztBGhTic6sQgvLfw
-	 891uIVM5GIxDpJTU8qmVb8juLyojgo8l00bIYj/PEFLnJl0OFHbVRUKg29ZXoAgIPK7XM
-	 I/RvpuME9iHvTypdmbg/PAX8cNwlxpS4eMKG+TLZDB1P9vTMzZnPUucBYL1fxPckHGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973784;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Iew3YXJGTqTfVe706NAqO36lXLRxFf9X09h69DCeQoM=;
-	b=Pg8qoFKQjhibRSNAvT9GgVFd9Y4SqI6y3REp6mYCU/CMtIlihj3EM4Apw6Ef12SacNKt
-	 cyG5B+U+7dt3ysSxBfjWB1VnaHpezFeRD5OPqS61KBdzv6gSTRdibOwCS4r+YsXSxW0fL
-	 iKioBWvtHl18o5/+mJKIbt2Rr28tMFicPzT9hLAdSeEY2Bm2YfhFlvtzOroVms+ecIHSY
-	 G7ZiAf+01a8sGMBHFBNXG1oa35X5gP7gEkmy9NSj5+e24W2kGKl7SZvk1jw8t9JYBLSjE
-	 bU7q2gaNys33vQFxNvjiBpkqg6jrQN5+WLpysGoN9dzJVkSIgrKnwR/P+jPGlkKvyJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="ZM/+ZHCs";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.24
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013024.outbound.protection.outlook.com [40.93.201.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796974537;
+	b=n9UAQWzMpa9WCckmxOT7+v+DT6YB1QqYlmiP5pBmX1AAbSN3uHz0kDmhfzskm7fkIb/1
+	 fvSiSVhcPmltANIXgWHtIt9zsju4IW+Re/UFnDMdqaX6HxaIigwsxVuV55Ufjk5CL+dSd
+	 oWXeYE6iZq0ygiwwaHFTr98H6eLdEcyijuYgAy3/NnJfQCWk4MLfgy1WU0LEmuCl+JHRh
+	 1u/qkJdXheIiezIkw6UeTCe0vDTTHQRSjptuPgxsaWD3G8L4U5y/TMomW9Qz8avgYpZnf
+	 XtuGf/Zs3lwG+EEF8WN2OiHdCsGugjqFjaFt/3hpIJk+j48jncAlSOb7pDeHs0oAQrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974537;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=IoQRMsErM3LJCcykN1orDDu2J/GANn0MIdxg9V5dDXxVYHQfh86adcGuFnDXgqnVXciu
+	 AvGgC5yqkRH/G3L/AhKarOhOONUV5ELt3DrxILttrD4CpI2/Tvh+2cswVBiksoxY7nrWD
+	 DMXPaEwmiIrFOvHPhj4n4kKo2rDU48kfg6zzPm8SazLxevnXWrkzI2EP/ft3om+ypd4qh
+	 vnhsBGFWGPS3MSkonqdrZ2Wi3gpeStYYnm4LmRzbOE0OtLt61SgZ8fn0tNvSXmhA8bslv
+	 gUJlk91DHRLfSXFStnTKx1Awo4k73BRtnQR81iVC78+JaGj+aqPW4f2obzxpz9hGdSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E98606A327;
-	Fri, 11 Dec 2026 07:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E98606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF09606A31D;
+	Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZM/+ZHCs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EWT3bnKP3CGt7U25OHkAH/JZ4SRRRhn0VJ/y2+7zK0xEutLLi1Pc/iZJT6aHlksGS/XLzNK6DJnWkzxZvHuCcV7MA420kAsqGdjZwpEPXdixmOWstQ8lJLKznRpl3Q+k0sOs4CwQJd+QksVm7P7SYu3aGsPJ4gCgw3feCABd9rYJvcIgmsxjH2kcrcZv+UQPcBk+xt8BVGAPZ/I9hgq9MdOtq/MmBrnNPcAzy8e/++A9y6TLFyKgdbUWAKpfKQNV5wPE6hJkAcjQ4T26SuzXnQmjd94R3W+1OghMAlbXkAvssi62IvgGeRCbdCg6E+ej9Iiv5ESbUiPtF3MwF/hmOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Iew3YXJGTqTfVe706NAqO36lXLRxFf9X09h69DCeQoM=;
- b=XYfMiTpqY5Ar9rZAOQH9QdvP7+3VqIpfDfV7yYqP0vqth6uKtPPtHVMhYTl90iJCLqKTMYjaN2pdqNA78fD7OMcTtDYRCaAknWMxks/lQm6UK743/lityYEZFDKBZboZxIXYU08BBBXD5mDzTvtCet6Ct8Udpy+CIDntYFCGiZcLfsf2Gg43iNAwUYJ8g3J/Z18KlDGJVSDqPn28QfvGgJI5j8K5bCztNhi/7NsXhRppyMPkVhsVKrLF1fULWnXdYwIaSyheeTjNCugTJ7deSN07+VzkmOYN3S2McaImco8u8rNhfO4phXFoWjfZJBiycOiOA1UR22474uypcmNBkA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Iew3YXJGTqTfVe706NAqO36lXLRxFf9X09h69DCeQoM=;
- b=ZM/+ZHCsLJMvFwRoe1bcOtqR8uEjnSlkAii73FufXc2JwH8EjhPOPUqE50XIpOYsufq4LYeraqOSKI9/Bhk1yNdYjl0M9RPDLIg1HniOv22VePVpQ+nJKRslhPOt4S9l0MFgXmSDWsTQEk6u9RFebwffRy78NORew9GtIRMP3/s=
-Received: from CYZPR17CA0004.namprd17.prod.outlook.com (2603:10b6:930:8c::19)
- by AT6PR12MB472492.namprd12.prod.outlook.com (2603:10b6:170:115::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 07:22:58 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:930:8c:cafe::71) by CYZPR17CA0004.outlook.office365.com
- (2603:10b6:930:8c::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 07:22:58 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 07:22:58 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 01:22:48 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 01:22:48 -0600
-Received: from xhdsivadur40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 01:22:42 -0600
-From: Ajay Neeli <ajay.neeli@amd.com>
-To: <mkp@kernel.org>, <James.Bottomley@HansenPartnership.com>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <alim.akhtar@samsung.com>, <bvanassche@acm.org>, <beanhuo@micron.com>,
-	<stanleyjhu@google.com>, <peter.wang@mediatek.com>,
-	<can.guo@oss.qualcomm.com>, <sai.krishna.potthuri@amd.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<linux-scsi@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <git@amd.com>, <michal.simek@amd.com>,
-	<srinivas.goud@amd.com>, <radhey.shyam.pandey@amd.com>, Ajay Neeli
-	<ajay.neeli@amd.com>
-Subject: [PATCH v5 2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference clock
-Date: Fri, 11 Dec 2026 12:52:23 +0530
-Message-ID: <20261211072223.657495-3-ajay.neeli@amd.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261211072223.657495-1-ajay.neeli@amd.com>
-References: <20261211072223.657495-1-ajay.neeli@amd.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4
+Date: Fri, 11 Dec 2026 08:35:32 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=fn8Qmcm2qVsArY9Q0eDHjpZfun6kE1/GkyiuTbdRhO3GzOmyoEW20iwfL6SjbZopj6Z4/e
+	d8Svyz7Merpd+FkleCHg8fj2vX8DxNkydUS+NvKdZagl4uSEUB2HGF6SHl0Cp3/CJtgklP
+	pX+QxPzHrlqRG7v6RC6uDqgrg4jJRSSgDu86SOa+PKgCYGkjMWLgr/E/QIJXoy3VwzPpze
+	5mOqe415shQ/E+mfnlVHqgviqin91miu5q5fDuSRY59KT7v/jcyRMmoOF2qZc502FaKZpG
+	m2Frd3QNIA4hc0n/2xnYNGD21jdmyP2XA6tqOdO9ZNwI8FIgxIuuLeYTw1bK0A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=VhtsQyE4BWE+ZJOf8Q3yhkgq3SJRqYbYcq6yL2R4BM4xAY23XbDfcNwQHB7x1qGS/SrHuY
+	c5yDM/hOjY41hRAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Kris Pan <kris.pan@intel.com>
+Cc: florian.bezdeka@siemens.com, baolu.lu@linux.intel.com,
+	bhelgaas@google.com, bp@alien8.de, clrkwllms@kernel.org,
+	corbet@lwn.net, dave.hansen@linux.intel.com, davem@davemloft.net,
+	decui@microsoft.com, dwmw2@infradead.org, edumazet@kernel.org,
+	frederic@kernel.org, haiyangz@microsoft.com, hpa@zytor.com,
+	iommu@lists.linux.dev, jan.kiszka@siemens.com,
+	john.ogness@linutronix.de, joro@8bytes.org, juri.lelli@redhat.com,
+	kuba@kernel.org, linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	longman@redhat.com, lpieralisi@kernel.org, maz@kernel.org,
+	mingo@redhat.com, netdev@vger.kernel.org, pabeni@redhat.com,
+	peterz@infradead.org, radu@rendec.net, robin.murphy@arm.com,
+	steve.wahl@hpe.com, suravee.suthikulpanit@amd.com, tglx@kernel.org,
+	tj@kernel.org, vasant.hegde@amd.com, vincent.guittot@linaro.org,
+	wei.liu@kernel.org, will@kernel.org, x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
+ runtime-isolated CPUs
+Message-ID: <20261211073532.KVnfCLxJ@linutronix.de>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
+ <20261211022149.3041103-1-kris.pan@intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,92 +88,35 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|AT6PR12MB472492:EE_
-X-MS-Office365-Filtering-Correlation-Id: b46bfd38-c99f-4180-5238-08df575794ee
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|376014|7416014|23010399003|11063799006|56012099006|6133799003|22082099003|18002099003|261021123027099003|261026121527099003|261026140227099003|261022075727099003|10067099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	0SC6gF+3qewI0n2VcRV5PV6vW7GlbSyj0Ulbiq8cIocHyhtCSDRCgvVYh4qm6Tq7829ly/sCirVX79gZy8kbeJ1YSRDm9EBbW9dEogSSkqxyiEKGooMnlZ5CAzsoNzutUOH45U3B9H0u5RGBJXcEqEjNuXAWt/wPgMXSgfYUhBV9LZJy9obEcy1TN7OjUV/T5FyX2GIdwBUbmFEl9y7JJD6Q+MP++YYum9FfETYncgE9VhVjeu1vXMrRRTxx4Ux6Bmio8EXgfzhQopGdED+6g62e7f9WYOs1I+fqtqhKYu4J2lUzlnA5d5JYg/SBf4RNwf5irNxuFIYCrD3CZE9KAzUHm3tEtxA+73mItSnO+gNnxtbIwX240q3FWVOifROSBzLLUdh48qoQIqczrMBiXaH0KpcctayrP6BC95qyfqCdh0WKqGqmzlXCGZlsPjq3SGO6Ji4Fw1FVj+/CHGUPfTpXinheKq82WPRbrPSv9lyeH5TSA3IPPR2jBIShV2GmkhBW9NY0tEyi4s3WqaBMEpUKOAJMkDAf6ngYdVn/mmfCBq1O39JBSPFi89ZulL6UgCszGkrHGyy3w79v9RaMVnLIzBKpqQM4UBR3BZ8REtQdzWM9ua/b0LxsK6GuddsAypT2WRdOi1Jh+0BYJSSJ/mU4wih7AUnE2FJGnrpgozDp4IC0cBf6dS4k/Ykw41Nrzt0arGWH7v7sCZ+jNh+VlQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(376014)(7416014)(23010399003)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022075727099003)(10067099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	WD0ZdddG09oZmOLuYrSDuhFEmKDOx8U2VvpR9E60xwHxSrcqo1OlDxBa/axY7pnuyVRBi51mwqXEJCYvn3tui9rEvk0DH3S8XktGAXGV38qM6tF6FOHTDVtlKXNm6/yHjocib89O5+LiN/mWIDaX02+/PdjAioKP6R0DGlEXFl++CWzFhsUHuiE4i2qbUBTiLnX2zkpXoeu0bun53VtyNqA8BnuMz7vURbUL2KhPNUyJJYSIAATtJ9sZL3S6teuI4ldHZGzbzQQuII40qLrDSrRQl/i8HaldP4AnfLQXaPAFcFGtFn8h8Cx+UfsA6fh/oOyhToxZVrvmj3mtUgPO/EfpEDnuzP/wz6EaNsQUaN9XPNFt7HrokfzsaQ30PHEc0mOMknBJRfgonzj4R2hNFiwRNXtas+rWfKyYp099HzaRDHm3FwGp/6Oxg+L4HKE8
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:22:58.1412
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b46bfd38-c99f-4180-5238-08df575794ee
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB472492
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211022149.3041103-1-kris.pan@intel.com>
 
-Add the reference clock supplied to the UFS device.
+On 2026-12-11 10:21:49 [+0800], Kris Pan wrote:
+> Hi Florian,
+Hi Kris,
 
-The AMD Versal2 UFS controller supplies a 26 MHz reference clock to the
-UFS device. The device bRefClkFreq attribute must match this frequency.
-UFS 3.x devices default to 26 MHz, but UFS 4.0 and later devices default
-to 52 MHz. A mismatch causes timing violations and link instability.
+> Thanks for the LPC / RTL summary and the stmmac pointer!
+> 
+> Just a quick heads-up: this [00/10] thread was an accidental WIP
+> posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
+> this week [1] (sorry for missing you, John, and Sebastian on Cc), and
+> Thomas just outlined a 9-step plan to rework the genirq / vector
+> foundation from scratch [2], which should address initial placement and
+> driver affinity hints centrally in the core.
 
-Describe the reference clock in devicetree so that the UFS driver can
-obtain its frequency and program the device bRefClkFreq attribute
-accordingly during initialization.
+Thanks for the update.
 
-The reference clock is optional, as the binding previously described
-only the core clock.
+> I am reworking the series along [2] now and will make sure the three of
+> you are Cc'd on the next posting -- and please feel free to Cc me on
+> your /proc/irq timing RFC as well.
 
-Signed-off-by: Ajay Neeli <ajay.neeli@amd.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Bean Huo <beanhuo@micron.com>
----
- .../devicetree/bindings/ufs/amd,versal2-ufs.yaml    | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Oki.
 
-diff --git a/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml b/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-index c00ec342d574..655cd7fa287a 100644
---- a/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-+++ b/Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
-@@ -20,11 +20,16 @@ properties:
-     maxItems: 1
- 
-   clocks:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: UFS core clock
-+      - description: UFS reference clock
- 
-   clock-names:
-+    minItems: 1
-     items:
-       - const: core
-+      - const: ref
- 
-   power-domains:
-     maxItems: 1
-@@ -52,10 +57,10 @@ examples:
-     ufs@f10b0000 {
-         compatible = "amd,versal2-ufs";
-         reg = <0xf10b0000 0x1000>;
--        clocks = <&ufs_core_clk>;
--        clock-names = "core";
-+        clocks = <&ufs_core_clk>, <&ufs_ref_clk>;
-+        clock-names = "core", "ref";
-         resets = <&scmi_reset 4>, <&scmi_reset 35>;
-         reset-names = "host", "phy";
-         interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_HIGH>;
--        freq-table-hz = <0 0>;
-+        freq-table-hz = <0 0>, <0 0>;
-     };
--- 
-2.43.7
+> [1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
+> [2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
+> 
+> Thanks,
+> Kris
 
+Sebastian
