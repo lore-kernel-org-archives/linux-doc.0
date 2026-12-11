@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982233;
-	b=sssz07xAShPbuQLp0og3uOSbenRahARaFHiuVVdgLDEOiSF//ERWiRP4qRsA6PdHGZF0
-	 kaV8xvORz0h8a8K3glSVQw32W5tDGvCOHmwX4EKgp0PT69LGG15EaLDc8QLGsOs9ZW1Ay
-	 A6+btkuY0VATvM0INyT/O9BrdTnE7goGkgV51JTnAKesPk9a4chxuaOqJ18Mw5kfrjbFD
-	 VB9p+EyZ+doc7koVK7Mnp6+VamSiBMEQTiyjbXL1WrvpK5qmOcBoKwKak7fp/dd/XlGaD
-	 jNmACbRnagsjIOhHaDibMvYqhQPZ4+aukHs6W1/ycXo/DVL3YGcQhLZ/LxPJS9/NyGQ==
+	t=1796982235;
+	b=kuiU3U1ckyUNhZX09WNSwdQ87fnECqbQEQ4A8onaW4Y2d4gxnnVcJxTrxE3xentSC75j
+	 eQnqJNwr+6BRVVA6VAANXnfMq7adelKEgJ7QbIl0DqFauC/Ld3vSESJkDJgYlb8IZsIln
+	 am8xrpMCzy47a7yA36dfkTM9iTImvd8FiQeZNFNWBSKi+eD9JVvO/JLrSNzVtOFJNocJ1
+	 8DygOwOcIcEVsjeapx0TczEVOFeSb5a+whwcK+SNfXZpUzLmH6cvYYskpbLZQoV3Pw+Y4
+	 NWejSn6xWQCIcDmULJkZvcyAUMP+gQo79QXk0NR8VxBCY673h6NkBolyyjq+ZImTwbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796982235;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UK+BT8n3o+1M2Z02wtviOWa1L5TwZGSHGqvg9bgvXXg=;
-	b=BkvVt4SPdxJiWmBH00Bvt0N9w9mddP3JwvqybqyAi35vAYpENM92rTg+U/vEd045KgKU
-	 MQqn9iBBB1t5ZRVbJ2YUwtmVKHaGYdmsRn+SR7KEYbuVmhOfmTjL6RimsxCjzV3bJSdtm
-	 laKGRR0lip2vnXTcS+donIJapqJs+L7oOjk6Xgh0V7UTxVnZOXca8pxuU+eG6zrIFzojL
-	 2vLbK1uyc3CxC68tHT1khF64F+vAZFM7ufcD0/CTt2OrFQvhL4H6+yXpg6ZZtT2UMOLgD
-	 q5ZOuLxz3dnOOdcz8wgUnML0NPtQ/sh+SMQijjXmxhYO3zhbpXnE7jSXMNvXDUrLxtA==
+	bh=DkQE9EHMNOXXKliOd/htPbWVuvf4qC0jQgydSgIcKbY=;
+	b=4uBHyXVS/KtkJfMzqInbL9ojqIBGdj2MZU+oagtdFInUxrJEp1UKub/MlDWhBg3M9aqs
+	 frZOWfvByhqVV/JZxR/zq4DX86cZly/WMGDKF1dibNsK4JYGCvjsC+LvWmiSzcWyv2Qvi
+	 54Y+aHmVLyKgvwesPmeypW7BHU0yw8wUlY6fyaQzhXcyrWqsZqmKJ1ESoLcTvfeadi178
+	 prj7blF9MfbqjoIf2i59tbj/Wql8wN9NQNP7Y4rO9L/dNEo4UoBzUUDX0eb7ls/RhPa8K
+	 DnUK5wiNr3RqakifiSHLiJAA2ZLNLvnOgfGDvoB8EzYdumDQcuBZ8lBhewkKiQyM43w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8HQoRTL;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHmEQp8;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2324C606A69A
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2324C606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDF4606A6AB
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDF4606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U8HQoRTL
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b402824d07so494279a91.1
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:43:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHmEQp8
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so674602a91.1
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:43:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796982228; x=1797587028; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796982232; x=1797587032; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UK+BT8n3o+1M2Z02wtviOWa1L5TwZGSHGqvg9bgvXXg=;
-        b=U8HQoRTLi9vrgZKt1S8qjs8qjgQDGZdRCRcmT8doaB3MZParr6cdyf1q3ekIaxzIXx
-         Z5WdxvOF+yJGjRPJHntLaAkg9PLcHxkgEn4unKhBEA3amtmovXSrcnogj9J+xPsMFW2A
-         FOlCXjWTGeFGrx+yTrsZBXWJgh+FaSt5mfb2HVFE7MWIalpqkucK//4opGoXIfB5r529
-         D6CMF6Fqc45memzo6kloPeT1VW/Sy3XY38rdagrWYj+1igyPvCDrUECwReadrTKy9Orr
-         AtSxdmDw9qddtEZL3ng7p+2btHhgfL69LhhPDMe1Z7ttvpOD5JTX10et+4pZ8lducWjV
-         jvFQ==
+        bh=DkQE9EHMNOXXKliOd/htPbWVuvf4qC0jQgydSgIcKbY=;
+        b=LhHmEQp89sWCY/gEIbZ/dDeyplOE3KWLa1VBMaCVVZ8TG6CxU4tOWdZKbzVVEH9rbQ
+         nGTJY/Qs9Byvx42lmmgdbs7deFx3g+7Jcg0GCqmZMk74UZM1x/lYPShbLQzfNokr/Zu8
+         dI2jrRQYEBG9Y0t1mHEhp6DrLOKz2LmI/ZlhoVg/CCJ/kHc0XZdNqH48yZNBN4Nxqg4X
+         TvxfaeCXj9KHIZRADHEgejyqtM38sbwPu+EFQ7XsyqWl2eGyOVD0nC9gytiTYjBTsDeF
+         yACsi5SojswGKywf1hPn1EX+w6dekTwOQwHPPSXafGnh5RoPNq9/UuDmSqCHw89IuWQE
+         E9jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982228; x=1797587028;
+        d=1e100.net; s=20260707; t=1796982232; x=1797587032;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UK+BT8n3o+1M2Z02wtviOWa1L5TwZGSHGqvg9bgvXXg=;
-        b=d2D4islwrSxwS4/II0u+XLyzy7de1hcQv6WB/T0EvKQ6sCWShZRlx9F87l3OLsIgyz
-         fr92GhJJoSQkB8RcMp2UGxL6pIDIDQ0thjBKSVhjRcDmH3hM22a7hr5aaHsDOIZJw79r
-         sExqVqUBy+zaW74IlTt0OoAkA3acP/uQ6j9eUq5W2FR+v3YEzepf+67KmTmLmgRw+No5
-         0RJNjEzoxmdYOuvLfrKZ+pbfIr4T9nzyHq+HuJlj/u5d/Z+zjJog5R8KwWDGG3s/HdBA
-         axAlvd45oMPn5gKUlwS7oF5tOLvS/uL0CxDkhR4HQy2L3FBt1TLWjWFZQtDUdGKRSG8l
-         b0fQ==
-X-Gm-Message-State: AB4q+uHvfuu+ZuQCMmXGg+rMx93KIKB3MrsFrmFNJUdBfPVtM8ou2pPV
-	PPkEqyU+BnPkVBb2dD/AcVSbbMWLbDHPMDvHq1s4HmSdskms1uM7h9ERcQFJ5/XzmL8=
-X-Gm-Gg: AZFdTZdGYpLctkkd9K1NsvNKEZRqGOe3rrYEX9MuI7nS/AKxNY+3ypQbPgcZD9MBfmA
-	ui/NQZb3+lIdfkz2E9eaEoGTM/ctD7uQtl7ls83CwnrQy84QeB4Jg7U00+9VA4vSckXicZjyTzq
-	GPM+wZEwmz7lfLxi/XFVwUY+PgXTT6PZJbaK/e55IsjJCQGTTaDleQfVancE1VVTJHSnqngFp1i
-	0A3KUmV3/nBrFgdRhTwaZIA0QA4kt/cq0TYfxWEOJ6lBv0hkxOMhvzhheaFjSr40YYt9+0QmRAq
-	FlEVShWrnN5RW8okx7FsHL4Q+2dVRFNAe0uV3IzGu9Eih8/Uf47mbId/vdNnWkbBloTdyK7/Odz
-	DjgSq9+SMhKCzelfVy/9kSiTBSpgTyaB7Yx62KFszhqV7PPePM1PD+DEttwquY1Lta8tk39hGSD
-	9m/EbwwYaL1qg+mxINveLdgwrFmUP9P1ubbHh45+xFrk8yTvJP1Zjg8d+HekvrVVCZlp2dFrG0F
-	0hDxWdSWjkaonNRhPRXS6TJB9Imz9cwZmAj2obBPP9s9xMSVdwANra+56KPn/UK8OudWCSrn0cj
-	lPvihkblHqT+kbrdJuYGe4BkGgZFoComYtONeF1r5tF5OoSTUUB7QaaoChy65z9W/YpEmA/6BWc
-	bSWpAnev6MJ8v/r0OpSG0Q0CuM6buKikXt5g=
-X-Received: by 2002:a17:90b:2d04:b0:3b4:127a:2bb9 with SMTP id 98e67ed59e1d1-3b8ba6c4e1emr1784156a91.13.1796982228447;
-        Fri, 11 Dec 2026 01:43:48 -0800 (PST)
+        bh=DkQE9EHMNOXXKliOd/htPbWVuvf4qC0jQgydSgIcKbY=;
+        b=v6WnCTkZt26lYk5kNOFjX7qjntdyi8HNzS3DOnnnHgw23NS5p+B/Vayl+QiW+E8WmZ
+         PWkI5fBU84vTC4Xjgwcy3q/6jLFgTvcmAStMnrRL8X/5IQ4br6m0JkgEVLRSJ7YzC05a
+         RbeDBsL38Zws3nxiIGvfX4isH/lcV4s4CgoTH4sgyKZaW+btNXSvmIRNEuyUJ+Pm3xde
+         CxigG5JMp5Zv25QFMeLbSOf+Oq+99TBwfSCuNoYekw5BXBcAOOS8bt2NHjBl12gl0zsC
+         +OqbvR4ZT21f9RinDFu4GYsdgSnkXz46oLEJQ82GwsiXRtePLy/5ozldQmoinJLjl4p+
+         qR9A==
+X-Gm-Message-State: AB4q+uEOmlcgJf0Kh8pWOSiidjcamT+mlzMhUzFb0NCOmjXS0Dq/t7kZ
+	6p1YR38iVEr/VRiJfH8tLxIQI9VI58piu+JONbGivfUU2w6zcibpi8ecXIdAiQc7Yuo=
+X-Gm-Gg: AZFdTZfElkI2K/2sSPbjPeAGNBI8W4bhNgnocrPnZzwfYnOd+7gkWldjXaqz5eUMyJ2
+	GktXPzV8jkbLAS8YR5ntzBJ+hgeboE+4czTBfsIChWKZZhGAKitIqrhBC2tuvX7yk5oSp6a39GL
+	APovmRyRDkTjbbJUdD6gT6ryGTqnhadE348015hVjMiB5bEJdYzkQoVt/xujz2Q/Uj/hbgXEfSy
+	BZGiS7s/+QJ7lMuyMeczCYAWQzdhIr91XQja2OqT23PD7bmXX/YRJGSPEOPsIKkQSzerZuB0Pvu
+	jjwLkh2IjZDBBJEfEO78cXSJI5DCRlWcuiYuC5AqWOxmfZHKh3X47LtwD2M/c9I6WI7yvzt6ued
+	sRCvoJD4Rv701Zv8mJ3KtbRjt5NzAD97AYhEwZLMuQS+pmRqqwkM8INfwXvv6n3wxNK+X8UxrZf
+	VCTqV8juDIQbi/sXp6sifUip+Svvj+BeSZ6qTuTeXsxCpfcpsVpwHtXlBe3mPTBOqdrasaGvWd5
+	ZtmxnARY2oDnFFwRXnNXsV0IYPZlpdLZqqVe6++BioDnHX6UaCuPkMLNCTAJlrTQmbceNK205Dr
+	ZqNeb8YznsOXra+y1GZW5Sx1hmbuiBrWWrvpNSs6E2D930rIkOoNACYsBI8B8zaoTKxoLITRiGH
+	R5BnWV2lznYDVyYpitXOelu2jT53CvEUbn6A=
+X-Received: by 2002:a17:90b:41:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b8c2f27092mr671336a91.14.1796982231477;
+        Fri, 11 Dec 2026 01:43:51 -0800 (PST)
 Received: from codespaces-0b46bb.ktkhmpmw22vebpok31ngjx2qsb.ix.internal.cloudapp.net ([23.97.62.117])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf488d69sm2722140a91.6.2026.12.11.01.43.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf488d69sm2722140a91.6.2026.12.11.01.43.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:43:48 -0800 (PST)
+        Fri, 11 Dec 2026 01:43:50 -0800 (PST)
 From: =?UTF-8?q?L=C3=AA=20=C4=90=C3=ACnh=20Qu=E1=BB=91c=20H=C6=B0ng?= <bobitanoshi2014@gmail.com>
 To: linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
@@ -86,9 +86,9 @@ To: linux-doc@vger.kernel.org,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>
-Subject: [PATCH v2 04/10] docs/translations/vi_VN: fix submit-checklist title markup
-Date: Fri, 11 Dec 2026 09:43:10 +0000
-Message-ID: <20261211094327.45605-4-bobitanoshi2014@gmail.com>
+Subject: [PATCH v2 05/10] docs/translations/vi_VN: add maintainer and MAINTAINERS entry
+Date: Fri, 11 Dec 2026 09:43:11 +0000
+Message-ID: <20261211094327.45605-5-bobitanoshi2014@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261211094327.45605-1-bobitanoshi2014@gmail.com>
 References: <20261211094327.45605-1-bobitanoshi2014@gmail.com>
@@ -106,33 +106,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Claude <noreply@anthropic.com>
 
-Restore the section title that was overwritten by the previous
-commit and make the over/underline match its length.
-
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CY6mfC1JEHRmRrfMEH1SAH
 Signed-off-by: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
 ---
- Documentation/translations/vi_VN/process/submit-checklist.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/translations/vi_VN/index.rst | 8 +++-----
+ MAINTAINERS                                | 6 ++++++
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/translations/vi_VN/process/submit-checklist.rst b/Documentation/translations/vi_VN/process/submit-checklist.rst
-index 9a309be795a..83208056ba5 100644
---- a/Documentation/translations/vi_VN/process/submit-checklist.rst
-+++ b/Documentation/translations/vi_VN/process/submit-checklist.rst
-@@ -1,10 +1,10 @@
- .. SPDX-License-Identifier: GPL-2.0
+diff --git a/Documentation/translations/vi_VN/index.rst b/Documentation/translations/vi_VN/index.rst
+index 626061b968a..9d7b6801dea 100644
+--- a/Documentation/translations/vi_VN/index.rst
++++ b/Documentation/translations/vi_VN/index.rst
+@@ -10,7 +10,7 @@ Tài liệu nhân Linux bằng tiếng Việt
  
- .. _vi_VN_submitchecklist:
+ 	\kerneldocCJKoff
+ 
+-:người duy trì: (chưa có; xem mục "Đóng góp" bên dưới)
++:người duy trì: bobbyshop-vui <akirasumeragi699@gmail.com>
+ 
+ Đây là trang gốc của tài liệu nhân Linux bằng tiếng Việt. Bản dịch hiện còn ở
+ giai đoạn đầu và chưa đầy đủ. Các mục chưa được dịch sẽ được bổ sung dần.
+@@ -56,10 +56,8 @@ Anh, bạn có thể nhờ người duy trì bản dịch giúp đỡ.
+ Đóng góp
+ ========
+ 
+-Bản dịch tiếng Việt đang tìm người duy trì. Nếu bạn muốn nhận vai trò này,
+-hãy bổ sung tên và địa chỉ thư điện tử vào trường ``:người duy trì:`` ở đầu
+-tệp này, đồng thời thêm một mục tương ứng vào tệp MAINTAINERS ở thư mục gốc
+-của mã nguồn.
++Mọi đóng góp cho bản dịch tiếng Việt (bản dịch mới, cập nhật, sửa lỗi) xin gửi
++tới người duy trì ở trên, đồng gửi danh sách thư linux-doc@vger.kernel.org.
+ 
+ Làm việc với cộng đồng phát triển
+ =================================
+diff --git a/MAINTAINERS b/MAINTAINERS
+index adb803905de..c5af93e1c7f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29566,6 +29566,12 @@ W:	https://linuxtv.org
+ T:	git git://linuxtv.org/media.git
+ F:	drivers/media/test-drivers/vidtv/*
+ 
++VIETNAMESE TRANSLATION
++M:	bobbyshop-vui <akirasumeragi699@gmail.com>
++L:	linux-doc@vger.kernel.org
++S:	Maintained
++F:	Documentation/translations/vi_VN/
 +
- ========================================================
--=====================================================
-+Danh sách kiểm tra khi gửi bản vá (patch) cho nhân Linux
- ========================================================
--=====================================================
- 
- Dưới đây là một số việc cơ bản mà nhà phát triển nên làm nếu muốn bản vá nhân
- của mình được chấp nhận nhanh hơn.
+ VIMC VIRTUAL MEDIA CONTROLLER DRIVER
+ M:	Shuah Khan <skhan@linuxfoundation.org>
+ R:	Kieran Bingham <kieran.bingham@ideasonboard.com>
 -- 
 2.56.0
 
