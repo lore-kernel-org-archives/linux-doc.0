@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017562;
-	b=2BkYIIY5jI/LOR45RpG6PScydthZ/9ZBSgZrfNHZu4zJ+6gxC/ks4TYQHRNxDcV5vui7
-	 rKxDbpSk7EBzaFR2N5zCzFj+IJil1wI0ofJ7g2YP6KcLgViJoUGxtFqhplJbs0DUvngZw
-	 UcFsH2i0VEc9zenm6YZa7I14uLW3RdDhDbKaxGhvRInkt2RRpSLkI0mxW4VLawGexgE7H
-	 GdBxdgVbs86s5w7bYEtPpf5b9qVf3dwz5qXQWvmjSHgSmODeD8lap2j9AWwZadTzD52I5
-	 XpMdTmKGlmvRPNkQD3+bFfVyMRDCFvCLi7UPii+O2GHuVFa2wTCVWK07uGqL6jEE5Mg==
+	t=1797018143;
+	b=Mm/nkGEHQ5TeIGeCYuQM7mYA3h/m8gwdD3/evhQlmZr2gegRLUTB7AkyCmwpxczXSzsW
+	 /JStXGgAZFMai9JLVbEMPbJFeNN4lH0JfF0AIde4QZo+CdmN/ep+/2oCoiOBSCSrIM0Fn
+	 nMzRYviBXPzoNtS433UGb3YS+M7xGHOIf04KeCdGDsfvn66Ua9NzfrFznzKE9Docl9iz5
+	 kTzslvlpiKYtAlLQSace9xgpgn0roT3OHG0DRHPNp1YnLEXC7koSHREMz52QcJ2/WS2xp
+	 5UuWLQ3vYXnp9/vYpqXbHmc4YO67Ue4qhIV+8nARrTEKZpqxnTNj0qCeOP9D1qld7ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017562;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=N2FESM4kCD4NOEHIQiC0ieeC+zlub8ZmnNdM1+oHwiQ=;
-	b=IlHiy8QKBPG0CeVwiB9ZX/CXZXwl61ivmd6iZfqMR2kKcW6073+Rml91cuzqt3BpumSk
-	 s12h0kzzdIQJw6LirBsXYSVjlhu9kIsVRs3RJC4RrH8SwuJ4MLv9I7TaiQNYBokICDw8m
-	 3K78z883chHsX/0cCVOZ46gJmSmFKrO48jiDhl/H1+AH18enzXoyBJsh+1yv7dbKs2ogD
-	 lKqvX383XP50yV+BY/1J70TpuLHOiFpNODYWmZ3u4s7n8hR+4P/CAtLrhqUB5L/bZYi2C
-	 9KXTzi7ZitJNeRd/sPn8/hQK1V9s6xK6AFWPtoUFYz+XnC72joS6vw0mMXGJqIR+qQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+	b=ZETSvWWPBZI6FjdYAR02KVat021L65lFi6AazKi+0YuXk0JyWq+mpQw2OTO2522Bi8+B
+	 R61lXqlpT6kmwzxNm/oViFSqpD5jfKZJaWWpj4Q8kbs7gtOLCqpGhsXFZV/W0E0kkKEla
+	 oSAQAR/tC1me+4sgEg5pDGpsBz09mqpXVTZxukqksTLq+LbDTNeHGTbOgLr31OIZiYh+G
+	 kIcgQnjWRpP6S8XkR9k53r7HYs/btcYvNKAbMG8IcO9UxdIzvujZKaQLS3uxkCVhKD/fJ
+	 dOGZcdbG1RwOdOO+pCHy2ibgi1hcB/b24SbRqKB77eD0+lhN+xMg6dqZK0Sjxu5Z4Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=EetbTi4+;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W6l68SI/";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C52606A31D;
-	Fri, 11 Dec 2026 19:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C52606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30E0606A327
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30E0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=EetbTi4+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797017560;
-	bh=uAwGQXs9312Y94ZFxaljgUlBSVjYD7PEFCoP/Nlpmno=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=EetbTi4+JbR/Nf4F1gYc9adfcgGcEz4qk5JHmvK/4MJw6jYKm7Kq1eA4IzIaGQFon
-	 BZC9D4Hhnf4XzM8j6IQrOW1xEfj1+qFFVjeZSjNLUUsr5HGo6m/ejR4Can2wh5830r
-	 vqEAVzu/0PAAlUu63c5BuQGxBAOl/Kz5u91P0rbE=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id C079C1C05EA;
-	Fri, 11 Dec 2026 14:32:39 -0500 (EST)
-Message-ID: <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Eric Biggers <ebiggers@kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- 	keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Alec Brown <alec.r.brown@oracle.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- Andreas Hindborg <a.hindborg@kernel.org>,  Benno Lossin
- <lossin@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Boqun Feng	 <boqun@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, "Daniel P. Smith"
- <dpsmith@apertussolutions.com>, Danilo Krummrich <dakr@kernel.org>, David
- Howells	 <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>, James Morris	
- <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda	
- <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>, Paul Moore
- <paul@paul-moore.com>, Peter Huewe	 <peterhuewe@gmx.de>, Randy Dunlap
- <rdunlap@infradead.org>, Ross Philipson	 <ross.philipson@gmail.com>, "Serge
- E. Hallyn" <serge@hallyn.com>, Shuah Khan	 <skhan@linuxfoundation.org>,
- Tamir Duberstein <tamird@kernel.org>, Trevor Gross	 <tmgross@umich.edu>
-Date: Fri, 11 Dec 2026 14:32:39 -0500
-In-Reply-To: <20261211192856.GG2497031@ziepe.ca>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
-	 <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
-	 <20261209055715.GG2380@sol>
-	 <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
-	 <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
-	 <20261211192856.GG2497031@ziepe.ca>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W6l68SI/
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1012845f8f.0
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=W6l68SI/otdYpwcV43isxXV7bLKrYtldSB45xZ6MJpSWVNBGcwqCVWPt3LftghMWLT
+         J+bWcFBg4s3fqkOzbjjAa9xW4/Y05t0/JmTr/pO2l1lNJZHyBTFYYaR8QPCFwRTqo0ob
+         FVKxGZBMN+xF1VWShbWR2xvDIiVzoKhzJJx311EHflLlLt+ekOX9kIY06E+2BvGknLYw
+         h6XNNXB7kwapMZEgHFqBvYCDyAwKIi0axglFvGdSWn9JEQa+Z8QKLoTX8CZiXaxts/Nd
+         yj4RZQ6OU09Djmv0IlKWna1H9OImmOnBJyXve7zRQ8l3bPC61etd/GsTueCDPxZkmnEf
+         XDpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=UlPEaz5n2fDL0Czh1WSkTXmVF5DTgGliAr4a/jQ0+Sc3LXhmcGkf7BgvdZNTK5ZYIS
+         909jYu/0PYh8kINTvvY9/2WsdQeSG4ascQIy19eUwLd4ZXu93IgMr31Ye2PTM27n8vKm
+         zDA9fog6OVu0BcQr/IXZYpsZMt7LTGjwtegm/6Tv93ZkiAhXV/3XlvY4GwG0Q0t7VU40
+         6KpVFY1gt8bzHv0jzSIJ9vG5b+oZLEbytWX+XFuWuP4Q+eg5WuEeS1rOqvGuacxg2zWD
+         k2YpfKakpWXo+psevPVfk8uUHCy2qnnH/r9pWSL1iuPFUNb0EwunfTsRxoHBMkubcJSn
+         ApOw==
+X-Forwarded-Encrypted: i=1; AL+hErG1heo3S+oeZqCYGwarUomgGX93EXF4Cvxrl15K+ZBfRrNLGhDVpvyyCWJt7misf3NiAZWHmVX1SAM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcFZs6BPSGNx4mlON1lx/HtBf1zgQiYzhYsig+eJreoO+dzXdP
+	sfbW62x0XBUtnpdezJFbcL3vAeJ0JgNcwPX3F8XWcrgpc5T6eLqMM7AT
+X-Gm-Gg: AZFdTZdQ/43aKiCWLZYTjZ8E1qhsd/INxDzWofWbRDJonhTOrCVHYXeLIlnsL8kfVzZ
+	Za9RJWITqB1E6xNbTEOOXfPdry6b7s84bdeecJ6zuf2qtHD3y2d03lVAGnm7SC1anDCazB9/bdq
+	ifFWDupVxLu8v8x87kIgZ4b+Z4emDLFt6YHm+JpmLUypoEtLWHZH7PJSWCrd2bkI6PscBFQbbyb
+	RxdvcoyZlgt6B5o7OtBcdAVBfJdS5Nw3YN4bwNp9qbvsjk86lpBIKb1PS6irXTjgPz0zSgmeSXQ
+	rKIusAa1WOEymjKjCxpbZSFrXQSCLAt7QRQoOpPwEMPysbvvaHS1fjgs10J2uvy8xgdAtOS7h9Z
+	oGQ00b0+jhPnlQIfUfCVwlMCYwwMXtGoFYppJ23etd7pKjb/ZPjMTw+y4ysWFFqkY7/kZtkpiK3
+	24gJC5wFOjZKqgdci65raCPom4nXVoHQnWXSeOmWmm6NMjHKP4UAuQ9s45exXqAfE7GgO261NOb
+	FUnK4FwE5SrqOU/mNqbvBnL4AOqkt42DbfbkqPRSk0mWYS+KPZLIYd0/r0qSKQyqq03/uCFLu3G
+	E3saWRj+rXgF1oTemNUQDfpO+MxY1YbHyUBcA+gyoRco8KLhFbRamGjnOkxBrgL+bg5Y9/QdD0q
+	EEQ9u6dmJRjj+7voaiyyUBLCgd0PjYyXVnq79uBtI4D/SpiEJg74amhR2RV9hJHmScomunKfwDS
+	+BebTdSJ3M7ocneovOrCqvy0J1ok0FHQWTy2zRCxUq4lBnEQajt/8XJNHePYJc0HkNkQ==
+X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
+        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
+ connection watermark
+Date: Fri, 11 Dec 2026 20:40:06 +0100
+Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,42 +94,128 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
+ MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
+X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-doc@vger.kernel.org, 
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
+ virtio-fs@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-On Fri, 2026-12-11 at 15:28 -0400, Jason Gunthorpe wrote:
-> On Fri, Dec 11, 2026 at 02:17:37PM -0500, James Bottomley wrote:
-> > On Wed, 2026-12-09 at 10:55 -0500, James Bottomley wrote:
-> > > On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
-> > [...]
-> > > > Note also that all the HMAC values are computed over short
-> > > > messages. Re-expressing those as one-shot operations rather
-> > > > than incremental ones would make that a bit easier and slightly
-> > > > more efficient as well.
-> > >=20
-> > > So basically allocate a fixed message buffer of max size and copy
-> > > into it before doing a one shot HMAC over it and freeing?=C2=A0 Yes,
-> > > we can do that because our longest HMAC sequence is roughly 4x
-> > > the hash size (so a 256 byte buffer for sha512).
-> >=20
-> > There turned out to be no efficiency gain with this, and we compute
-> > hashes over the entire command body anyway, so it's easier to
-> > verify as a drop in replacement if the current form is kept without
-> > allocating and cleaning up a consolidated buffer.=C2=A0 The way it work=
-s
-> > is that a new tpm_hash.h is doing the switches and with a constant
-> > hash and code unit proximity, the compiler seems to do a good
-> > optimization job at reducing unnecessary conditional branching.=C2=A0
-> > This could all be moved into lib, but keeping it in tpm allows us
-> > to use the TPM algorithm number as the switch rather than having to
-> > flip back and forward between crypto and TPM algorithm numbers.
->=20
-> There a couple places coming that need to use the TCG defined hash
-> numbers for hashing, it would be nice if there was some way to not
-> have it tied to tpm2??
+Hi,
 
-Well the TCG defined hash numbers are the ones the TPM2 uses ... or did
-you just want a more generic function prefix?  I mean it's doable, but
-the algorithms all have a TPM2_ prefix as well ...
+A virtiofs backend can hold a host file open for each node ID until the
+guest drops its lookup references with FUSE_FORGET. These files hold
+vnode references on macOS. In the Virtualization framework setups that
+motivated this work, the VM retained descriptors after guest activity
+ended and applications outside the VM reported ENFILE. The guest can
+still have plenty of memory.
 
-Regards,
+A host-side fix could release those resources earlier. Apple supplies
+the affected backend as part of its Virtualization framework. FUSE
+supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
+request queues and a high-priority queue, with no receive queue for
+that notification. A guest-set watermark can initiate ordinary eviction
+on this transport.
 
-James
+FUSE counts live guest inode objects. Above a nonzero watermark it asks
+VFS to scan unused cache entries, aiming for an eighth below the
+watermark. It backs off when the count stays high. Objects in use can
+keep the count above the target. Zero disables budget-driven reclaim.
+A later lookup of a reclaimed inode can cost another server request.
+
+VFS keeps the memory-cgroup walk and checks the remaining demand between
+nodes and cgroups. Each request is limited to the usual superblock scan
+batch. The helper is exported to fuse only. Virtiofs exposes two device
+attributes, inodes and inode_budget. A device-local mutex protects the
+mounted connection while a sysfs callback uses it.
+
+In software-emulated guests with memory cgroups and lock dependency
+checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
+arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
+With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
+inodes. One policy write setting the watermark to 8 brought the count
+to 6 in all three guests.
+Files remained readable. A held submount retained the same connection
+setting after the original mount detached. Final unmount withdrew it.
+
+All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
+Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
+The emulated guests ran the same three patches on v7.4-rc1.
+
+  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
+            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
+  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
+            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
+  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
+            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
+            a 32-bit Arm guest with -cpu cortex-a15.
+
+On this tree, a 20,000-lookup workload gave the following increases in
+open descriptors above each run's baseline.
+
+  Host measurement                              Off  Watermark 4,096
+  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
+  macOS, VM process, after the walk          20,101            3,925
+
+With 5,000 files held open on KVM and a watermark of 1,000, the guest
+counted 5,005 inodes after the walk and 1,002 at the first sample after
+release. In one run per setting, the first walk took 21 and 16 guest
+system ticks with the watermark and 4 and 14 with the policy off.
+
+Open questions
+
+- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
+- Under software emulation an idle guest stayed above its watermark for
+  30 seconds. A further pass reclaimed entries in a traced run. Should
+  the worker recheck when inodes become unused after backoff?
+- Should inode accounting be limited to transports that expose a budget?
+- Are a connection-wide setting and a live guest inode count the right ABI?
+
+The host observations are discussed in Apple Feedback FB25936171 and
+the linked reports.
+
+https://developer.apple.com/forums/thread/741572
+https://github.com/docker/desktop-feedback/issues/218
+
+Claude opus 5.5 & fable 5.2 assisted with the original implementation
+and measurement tools.
+Codex astra 6.2 assisted with the revision, code review, builds and
+guest checks.
+I've reviewed to the best of my ability.
+
+---
+Lachlan MacKenzie (3):
+      fuse: reclaim unused inodes above a connection watermark
+      virtiofs: expose an inode budget for the mounted connection
+      Documentation: virtiofs: describe the connection inode watermark
+
+ Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
+ Documentation/filesystems/virtiofs.rst      |  27 ++++++
+ fs/fuse/fuse_i.h                            |  24 ++++++
+ fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
+ fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
+ fs/super.c                                  |  68 +++++++++++++--
+ include/linux/fs.h                          |   2 +
+ 7 files changed, 362 insertions(+), 7 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-inode-budget-send-82647fe5b59c
+
+Best regards,
+--  
+Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+
