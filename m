@@ -1,80 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946501;
-	b=FGDTY1x5r4lVGw8ejOhFllR2Viysl/5gvdm+gI7D7kp6cfHE0k/XcTjjW+RJpel73vRL
-	 Z5QctQ6FYduA7dQHk1nnQ4XAAW9jI7Kz8XTcewGhSUX1EkmTZ6v2/ODRzqU6AH8qfCgv0
-	 CLYJy8HnVbXhna/egsoJwgZbN6YwjiEwSZ5kA2NtcvqTLlL5s8JjASamHVd9S/9DF2h4a
-	 nmTjk/aSyot8zrxTCxPB22Cnc+naeAz9sTiggAsx28MRIp00AP2bnvrNCf0+7e8d1t0q2
-	 MRc1rdYUK4vPi92rjr3Qmw9OyJXSWd1P7hnLKxCGPUGw0ud2C4U3bdOA0IBbiROLfdw==
+	t=1796948902;
+	b=0mwMoayR5oouC06JK6ZYZ6mJQjxRdKz3m/MpQfr+77pR07kYKDwfkZi5jJ3lvVzuc6bI
+	 oumpr334GmFN6Jp768hYPXmSMJplaHP9r6nqYLGTvuJ7vLOkaeBh8xXXXf/hy84m8FbHI
+	 DnRghSyRS7mNTwj2WEHi8PFehcWQU36jQu1lPtSV3zjFBWp29aMIiqSjq0t58tF2KWXdg
+	 3xE6k30RUeilU5FhfchuM/R/uV/LKnv4+aTi5UzFvqRrxkAWk7X6RwKLiPzitn+e1tUhp
+	 Gw+ekddqJL8MWbAcCps2lOp366qNr/wm5TejsCgFZ2NHf7vzdPfQ8sS5FDrVmve7kNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	b=Koy0dGvsda6eWkPEocYHEdsBaVdgkx76fOZbM5R7zdcsyyz9PQtEtYFHyDuiJiJgzL3i
-	 8f4Q6dDibOEZZRxofhXl7zpm1r9O0reJwhcg0RF5uBkVXR4+gjBMzAX7iXnmtFEix7r2I
-	 pYmcfEpr6XoMsSd05NnU3DDDQTzc/QJCgov2jq9EOT1IIYviiHPsmHnI3Crz6DjexBmfg
-	 Ui9ED5wTVPCrkB3Ju19so7gtEbwveMt+SaofYHvZ868alXezvOxAewHNv2VdV1WwULpl/
-	 um6KIM/dcluQOiJCnLrQSUq/lWi1/ZeB1M6o27QgZxrRPimks/hHhmw0lSuhaPyUtrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948902;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gL+LvAFLbxKnHHegAiHKyxRLQMXKSH4+xX842Zoiyc4=;
+	b=oeA1K67t6E7QhuMmEbYCD+K0FrdKEoUKcLdR5YlkbvtfJzdsvuX/3l//w3XTT/EAQojt
+	 r29ngpbMqnRPPpRCjA7P9bILi4qdc3XFhjtU5TJqDu/ZBvYB2ZqagZA4KRD40dPR8FeIj
+	 t4w8Wo73+Nnoba/jGY+YYK/QuOfVx029ARxkf2IGZdhyRM3hikZ/23JJFRUSrX5wPf/GX
+	 TLrmDfkErMWz2NnxvnUniFajeLZOB4hGknBK9PWVUQx87p7hE3SHephbtvx3uOIYR4NyZ
+	 7jX9RFzr7advA2rHOIPIVB9sjvFbAU96xJwaeagX0PBww2T2o+dkMq8AF6nW/qASxpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cv85/ATZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02822606A325;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F0B606A31A;
+	Fri, 11 Dec 2026 00:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0970A1F00936;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv85/ATZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02291F0092B;
+	Fri, 11 Dec 2026 00:28:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946500;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l72D+TwtPcBKlWU4kpQy6OnMJzKjFvMBCL7x4X/sNUUZZdtwftHKr5LR+ullyYIIh
-	 iL/YLBCuq2pqaGRecFcCYGk6qqsK0yquMcmpuJZR8NkAk33QW5yV/r7zqFUxqP55LU
-	 ELV8thK6i0V9eyt+d6mgnDTZDEiGHZhCfJB+JD1BiYT4SqgnXkh5hNnQEjsWSoDaD7
-	 kRzL8G7sgACge8Y35DEvRANNkdltEQl/XLZum6WGESENLBb4/1sv0MfRZVwjj4OZJO
-	 XDleJfK4tYpr2ijrxcanztcQa0fRiQDnqADUewMV/tMGf7EuqO8KaMTkHadte31uqN
-	 N7VnnNlOz8Q6w==
-Date: Fri, 11 Dec 2026 01:48:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axs6QXVIPI0ufxoC@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
+	s=k20260515; t=1796948901;
+	bh=gL+LvAFLbxKnHHegAiHKyxRLQMXKSH4+xX842Zoiyc4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Cv85/ATZiX7Hz2/sK8ZfwmJnNg4zYzBgnJoB+blxfsfuSDhJjgo2h09iDatlf6weq
+	 JxBJlVTNt4Vud+V3I2D++xfJMiigYG2SefMbKHoe8anaElyOPmAgirNrpmnMmGrrDs
+	 8s0DgtIGEtioECZGiTr9FuNctoZXmHysr+S2CDgBEo3ElA4tQJxj7U665R88t+Jpe7
+	 mjor1wVVUS24oeqWDulIwwEktJ8JN9Z/y6KjYGbIsAsBKeKLHVrh9PMBN8KERLS2G3
+	 TL0BkR52dzU/ChzbZMIZMDz2gvrLo6CruL37kLXwcZiCqH1YsS3K3FSgoDU8gxvYrF
+	 61LxbnqEy5cuQ==
+Subject: Re: [PATCH net-next 1/2] ipv4: add net.ipv4.fib_output_require_lookup
+From: netdev-bot+sashiko@kernel.org
+To: liamsmith827@grapheneos.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ dsahern@kernel.org, idosch@nvidia.com, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, liamsmith827@proton.me
+Date: Fri, 11 Dec 2026 00:28:20 +0000
+Message-ID: <179694890013.3148.8912663962798772443@kernel.org>
+In-Reply-To: <20261209233331.76979-2-liamsmith827@grapheneos.org>
+References: <20261209233331.76979-2-liamsmith827@grapheneos.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,67 +64,258 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127055602.2357884-1-jarkko@kernel.org>
 
-On Fri, Nov 27, 2026 at 07:55:45AM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> (OID_TPMLoadableKey, 2.23.133.10.1.3) and expose keyctl pkey-operations
-> directly on key_type_trusted. In addition there are some TPMKey
-> interoperability fixes.
-> 
-> I.e. this my old series with a twist: instead of introducing a separate
-> subtype for asymmetric keys, factor out pkey-operations into a separate
-> CONFIG_KEYCTL_PKEY-feature, and wire asymmetric operations to
-> key_type_trusted.
-> 
-> This work was originally derived from [3], is direct offspring of [2],
-> and folds in the prerequisite tpm2-sessions and tpm-buf cleanups from
-> [4].
-> 
-> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-This is on halt for the time being, unless there is rationale to pivot
-it somewhere because:
+Critical: 0 · High: 0 · Medium: 4 · Low: 1
 
-1. I agree with Eric that there is not enough evidence of momentum.
-   E.g., iwd alone is a bit too limited scope evidence.
-2. It is more fruitful to refine TPMKey policies as it extends
-   coverage of an already existing features, and there's a
-   patch set exploring this area available.
-3. James' spec will benefit the most from anchoring any possible
-   disperancies, and resolving policies has the biggest impact
-   on that.
-4. TPM2 asymmetric operations are slow and thus it makes sense
-   to limit their use only to the critical use case. I.e, to
-   the use cases where we are enforced to the use them, given
-   the conditions.
-5. Also, trusted keys should have very selective scope in use cases,
-   which are platform anchoring, block device encryption. In these use
-   cases, symmetric keys are across the board better, and are
-   not as quantum-exposed. And through policies they can be
-   also platform-unlocked. Optimizing this area progressively
-   further is to add more to their momentum.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Just wanted to write these down so that I remember them after the
-holidays.
+- [Medium] The documentation and commit message overstate what the sysctl
+  guarantees.
+- [Medium] Turning on net.ipv4.fib_output_require_lookup does not
+  invalidate IPv4 routes that are already cached.
+- [Medium] The documentation and commit message say the interface-bound
+  IGMP exemption 'applies to both kernel-generated IGMP and userspace…
+- [Medium] In the new require-lookup mode, the IPPROTO_IGMP exemption
+  still lets an unprivileged app make the kernel send packets whose…
+- [Low] Enabling the sysctl has a consequence that is not documented.
 
-The code is still re-usable, and well tested, at least these are
-worthwhile mentions:
+--
 
-1. ECDSA related boilerplate.
-2. The whole shebang of signers for the RSA and ECDSA range of keys.
+ipv4: add net.ipv4.fib_output_require_lookup
 
-I think this was good round for asymmetric keys because it pivoted
-trusted keys, and maybe even the spec, to a better direction.
+This adds a per-netns sysctl. When it is enabled, IPv4 output routing for
+multicast and limited broadcast goes through fib_lookup() instead of the
+make_route shortcuts in ip_route_output_key_hash_rcu(), and lookup errors
+for bound multicast are no longer ignored. Interface-bound IGMP stays
+exempt, and the on-link fallback is kept only for lookup misses on
+interface-bound sends outside a VRF.
 
-Eric, I can send the PKEY patch separately, if you want.
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..5358e1c2afdc7 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -280,6 +280,29 @@ fib_notify_on_flag_change - INTEGER
 
-Br, Jarkko
+[ ... ]
+
+> +	When enabled, output routing consults the rules and routes for these
+> +	destinations, and restrictions (prohibit, unreachable, blackhole)
+> +	are honored. The on-link fallback is limited to lookup misses for
+> +	interface-bound sends outside a VRF.
+
+[Severity: Low]
+When the knob is enabled, interface-bound non-IGMP sends to 224.0.0.0/24
+and 255.255.255.255 now go to the lookup label instead of make_route.
+
+Inside a VRF, l3mdev_update_flow() sets flowi4_l3mdev from the enslaved
+oif. That means a lookup miss is no longer covered by the fallback in
+ip_route_output_key_hash_rcu():
+
+    if (fl4->flowi4_oif &&
+        ((!require_lookup && ipv4_is_multicast(fl4->daddr)) ||
+         (!fl4->flowi4_l3mdev && err == -ESRCH))) {
+
+The usual VRF "unreachable default" route also turns the miss into an
+error.
+
+Would OSPF and VRRP hellos, RIP, mDNS and limited broadcast sent from a
+VRF slave then fail unless explicit 224.0.0.0/4 or 255.255.255.255 routes
+are added to the VRF table? The same applies outside a VRF when the rule
+chain ends in an unreachable or prohibit catch-all.
+
+Could the documentation spell out this consequence?
+
+IPv6 also differs here. vrf_link_scope_lookup() forces link-scope and
+multicast output into the VRF table with RT6_LOOKUP_F_IFACE, and the
+automatic per-device ff00::/8 routes keep that traffic reachable.
+
+> +
+> +	Interface-bound IGMP can still use the selected output interface
+> +	directly. This applies to both kernel-generated IGMP and userspace
+> +	raw IGMP sockets.
+
+[Severity: Medium]
+Does this hold for raw sockets that use IP_HDRINCL? The exemption in
+ip_route_output_key_hash_rcu() checks only flowi4_proto:
+
+    if (require_lookup && fl4->flowi4_proto != IPPROTO_IGMP)
+        goto lookup;
+
+raw_sendmsg() in net/ipv4/raw.c sets ipc.protocol = IPPROTO_RAW when
+hdrincl is set. Unless an IP_PROTOCOL cmsg overrides it, the flow is then
+built with:
+
+    hdrincl ? ipc.protocol : sk->sk_protocol,
+
+So a socket(AF_INET, SOCK_RAW, IPPROTO_IGMP) with IP_HDRINCL, or an
+IPPROTO_RAW socket sending IGMP, ends up with flowi4_proto 255 and goes
+through the FIB. Multicast routing daemons often build their own IP header
+on the IGMP socket this way. Their IGMP could then be rejected by policy or
+fail in a VRF.
+
+Also, the exemption exists only in the explicit-oif branch. A raw IGMP send
+whose oif comes from its local source address (the flowi4_oif == 0 branch
+that uses __ip_dev_find()) always goes to lookup.
+
+Should the documentation and the commit message narrow this claim, or
+should the code cover these cases?
+
+[ ... ]
+
+> diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+> index 02f043e67b719..fcea627000c08 100644
+> --- a/net/ipv4/route.c
+> +++ b/net/ipv4/route.c
+
+[ ... ]
+
+> @@ -2842,6 +2848,8 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+>  			if (!fl4->saddr)
+>  				fl4->saddr = inet_select_addr(dev_out, 0,
+>  							      RT_SCOPE_LINK);
+> +			if (require_lookup && fl4->flowi4_proto != IPPROTO_IGMP)
+> +				goto lookup;
+>  			goto make_route;
+>  		}
+
+[Severity: Medium]
+With require_lookup set, the IPPROTO_IGMP exemption still lets kernel IGMP
+reports skip the FIB on an interface that the application chooses.
+
+An unprivileged application can call IP_ADD_MEMBERSHIP or
+MCAST_JOIN_GROUP with an explicit imr_ifindex. It can also add source
+filters with IP_ADD_SOURCE_MEMBERSHIP or MCAST_MSFILTER. This leads to:
+
+igmp_send_report() / igmpv3_newpack()
+    ip_route_output_ports(..., IPPROTO_IGMP, 0, dev->ifindex)
+        ip_route_output_key_hash_rcu()
+            goto make_route
+
+As a result, prohibit rules and routes are never consulted for these
+reports. The reports carry the group address the application chose (for
+IGMPv2 this is also the IP destination). For IGMPv3 they also carry up to
+igmp_max_msf source addresses per group, again chosen by the application.
+
+While the kill switch is on, does this leave a covert channel out of the
+non-VPN interface, visible to anyone on that link? It would also show that
+the device is active there. Each join, leave or filter change produces a
+new report.
+
+The commit describes the exemption as intentional, for parity with IPv6
+MLD. Should the documentation at least mention that unprivileged
+applications can trigger these reports with contents they control?
+
+> @@ -2865,12 +2873,13 @@ struct rtable *ip_route_output_key_hash_rcu(struct net *net, struct flowi4 *fl4,
+>  		goto make_route;
+>  	}
+>  
+> +lookup:
+>  	err = fib_lookup(net, fl4, res, FIB_LOOKUP_REPORT_MISS);
+>  	if (err) {
+>  		res->fi = NULL;
+>  		res->table = NULL;
+>  		if (fl4->flowi4_oif &&
+> -		    (ipv4_is_multicast(fl4->daddr) ||
+> +		    ((!require_lookup && ipv4_is_multicast(fl4->daddr)) ||
+>  		     (!fl4->flowi4_l3mdev && err == -ESRCH))) {
+
+[Severity: Medium]
+Can route-based restrictions still be bypassed here when the flow uses
+link scope?
+
+An unprivileged sender gets RT_SCOPE_LINK through MSG_DONTROUTE,
+SO_DONTROUTE or a strict source route option. See ip_sendmsg_scope() in
+include/net/ip.h:
+
+    if (sock_flag(&inet->sk, SOCK_LOCALROUTE) ||
+        msg->msg_flags & MSG_DONTROUTE ||
+        (ipc->opt && ipc->opt->opt.is_strictroute))
+        return RT_SCOPE_LINK;
+
+In fib_table_lookup(), the scope filter runs before the reject-type error
+is set:
+
+    if (fa->fa_info->fib_scope < flp->flowi4_scope)
+        continue;
+    fib_alias_accessed(fa);
+    err = fib_props[fa->fa_type].error;
+
+iproute2 adds prohibit, unreachable and blackhole routes at
+RT_SCOPE_UNIVERSE. They are skipped, and the lookup ends in -ESRCH.
+
+For an interface-bound send outside a VRF, the
+!fl4->flowi4_l3mdev && err == -ESRCH part of this condition still matches,
+and the packet goes out on-link. The oif can come from IP_MULTICAST_IF,
+IP_UNICAST_IF or IP_PKTINFO. It can also come from __ip_dev_find(saddr) in
+the bind()-to-address branch, which now jumps to lookup with flowi4_oif
+set.
+
+FIB rule actions are honored regardless of scope. The Android setup in the
+commit message is therefore not affected, but a policy built from routes,
+such as "prohibit default" in a policy table, would be.
+
+The documentation and the commit message say that with the knob enabled
+"restrictions (prohibit, unreachable, blackhole) are honored". Should that
+wording be limited to rule actions, or should the fallback handle this
+case?
+
+[ ... ]
+
+> diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
+> index fb0f3124836dd..9963ca748fabe 100644
+> --- a/net/ipv4/sysctl_net_ipv4.c
+> +++ b/net/ipv4/sysctl_net_ipv4.c
+> @@ -1657,6 +1657,15 @@ static const struct ctl_table ipv4_net_table[] = {
+>  		.extra1		= SYSCTL_ONE_THOUSAND,
+>  		.extra2		= &tcp_rto_max_max,
+>  	},
+> +	{
+> +		.procname	= "fib_output_require_lookup",
+> +		.data		= &init_net.ipv4.sysctl_fib_output_require_lookup,
+> +		.maxlen		= sizeof(u8),
+> +		.mode		= 0644,
+> +		.proc_handler	= proc_dou8vec_minmax,
+
+[Severity: Medium]
+Should enabling this sysctl invalidate routes that are already cached?
+
+proc_dou8vec_minmax never calls rt_cache_flush() or bumps the route genid.
+The value is only read when ip_route_output_key_hash_rcu() builds a new
+route.
+
+Cached socket dsts are re-checked by ipv4_dst_check(), which rejects them
+only when they are obsolete or the genid does not match:
+
+    if (READ_ONCE(dst->obsolete) != DST_OBSOLETE_FORCE_CHK ||
+        rt_is_expired(rt))
+        return NULL;
+    return dst;
+
+Take a UDP socket with SO_BROADCAST that is connected to 255.255.255.255,
+with SO_BINDTODEVICE, IP_UNICAST_IF or a source chosen by bind(). It got
+its dst through the make_route shortcut. udp_sendmsg() keeps connected set
+for limited broadcast, so after the knob is turned on it keeps reusing the
+cached dst:
+
+    if (connected)
+        rt = dst_rtable(sk_dst_check(sk, 0));
+
+This continues until something unrelated flushes the cache. Adding rules
+or routes does flush it. So if the policy is installed first and the knob
+is enabled afterwards, these old routes stay in use.
+
+Other routing-policy knobs, such as devinet_conf_proc() and
+ipv4_sysctl_rtcache_flush(), call rt_cache_flush() (and fnhe_genid_bump())
+when they change. Should this handler do the same?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209233331.76979-1-liamsmith827%40grapheneos.org
