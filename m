@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010001;
-	b=YYvyjT9PM8B/rVzqM5KPIejsgXht/iJ7v6F6KjxfDGhj3oyEqb1hhyxUnGCuTm7GM1+W
-	 cveZ06cREGVRoU8ozY8j+838maQfd5ANmLXevgDmMSA3nPGM6wbMuUaeKqJf5+T0owgMK
-	 pPHJ3vizozSqGtrFz5NtFedB0I1/A5fPqIv7w0UzqO+h5KIpHDTv+VCNLaFjpzJXItiTp
-	 ycmb3ARgy2r1j33Yjus/7RIqDWTl+d4k3rV7qRGZdep9tq2fU/Be+GdSJ8l2u6YXPYelC
-	 tqaLcttFauVvp/7HqeGvNY1uR1v2g2SSBIoL7ARQ4quI/WoJzYDxQ0h+UlQnf6ufNIg==
+	t=1797011501;
+	b=jU+emQG9aAiLeksYaGc0ca1hashz1TShdAAnlC0XUMI5HTWrbS0jgxAxyShPAQAf8P0z
+	 BTwizkobH+FEcHjmjltSkbpUgmeD49yWeyK4NdTrQlDisn0HyLnxDCmmgK8ljefD5CXp9
+	 fCcotYReXn/SRDru6F+wDT9QlwIA3gCPvF7QU5khxwRhruY+AL4mRUjDiNrIddX8YlKbF
+	 ADkGIRtvtKtbPw6uIODyGHnQRL90JGNmFy/5BqdetbXqXNe5gbedmK94ljGNyrcME3Vrw
+	 w6szcZJg0Vkjc/usALy2kGBh2gPdX55A/u2I1A1/isSgWr4R1pj0YThlzKw1psa5BAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-	b=opfLoK0FMaffNEnBBvqxl7+drEUoe6qC7uTjoSrDKFoIJSlm/GrsgjebHtZXt5u4Q2Vm
-	 yhAUlWmedbT7NltaDbk8o5ZluaXAEoS1zltONPCLzR0VKyMmbQsX3tqUBeIjj2YxMmZtb
-	 q7Dm8Nr2APBtDch1dwbEICq+B3bNyZBdijccSH1BU3M6wnwVZeh56xScbnddv78cwL0xv
-	 PYSizP6M0Orheqkf4pB4qix5A0IzNBYTBwLCrxIkYflRR+TP1DG9RkinR2BpYgsNbUi/T
-	 HRkOalGW5Pa90ErgOzjxsmK3VfxP8AHBQADc62lsEsz5++Qvy5c+LTX93yl6uw9ek+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011501;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding;
+	bh=gEi2pKNXgicDqPUADtHdvjfyT1SqpSZXz7SMttKgFfc=;
+	b=XpJB8KaxuPusVnVizAWw+Q+Cljdv/mkJNgQhsDJQf/dkCF7rO6/3tsvalBHxQJAIMzj1
+	 kwEIu705gCvfHz6sZPxfpJ0C28JC17DceKRTcxgTXcU/Duoq7iRYRzkB5oRJnQaUqh0g9
+	 n2poDJTUSyRzbVWDIGWqaIeMMCt0h48tHGLuf5WeJaYs0y0xlu2FOa4axz00805nXbEIL
+	 ZmPVZRx0YkDzWcJz2a78ZAcyRlsI04XveuIQ9h4ToH+pepHryzQuIz+aILqL6AHAp+zPo
+	 iysDFUxPDwtgB9d+IHV1XjZmUWwlzD9sV/FfXUy8G2ZCDu0N13YC+2kSueGHvclMoZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Va4vp+rN;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=z0zIV5ft;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ycxi8Wol;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26131606A327
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 17:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26131606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120FD606A31A;
+	Fri, 11 Dec 2026 17:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Va4vp+rN
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd762487so32026996d6.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:26:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797010000; x=1797614800; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-        b=Va4vp+rN0d5wauJKwIGFq70OlJYwPeAJjP+9fRZjS73r2Xyzbf9+dO33X04X9Lk4AL
-         +JfwALxvnyTfSUPYLYlBN/b63p+SQvUlADODUlJBrDnBJ/YiRyU1ErFPeFVgMjKpCslz
-         aMw48mZ/6R7cPb0PAKM0mVkzPhRxjJLvEjluPUbUdXemol1pxl0qoRIGWaFHhCrjcoPg
-         YfXtVh9EcirQsSOkkX0HcYdqPdIZb0vRhp3nTorHbJz0AX89kp9J2YRhFtDwlqjJFSmM
-         OTOYY4NjzSP8W71f48RoWH+YTNA/CL0ucwbu/yUQRoFc0IhLrUYeVpwsIzhEQO/GAyyI
-         IVZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010000; x=1797614800;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-        b=VAaokaXHzJqs0B+Y/A7IxTv79PY5k9SlkbVFY5908uxmY1DGclgyrovKOZcdexKcdx
-         VZNIO8tRIXUn7epk76/wttdP0dHmE5/epzqDE6+1bq7AALM1gvi+pPHhkQOkJSgItnHW
-         aPAL7d00DNPcJ6AI0Y7qZLJ4hXmm8WCJ2sJdCTwSEctXINYBsoMwQa3wHnFmav5npGDF
-         pql4ajuZp3q1/gi+WDFyo3AxD48CvQzPTlPf3mL6DRc2Yb8+L1ZFOhctAKf3sMjnKA08
-         zInzUw7/WHO6C1IVRs9m8Q+eMtDiWMUNAki9vpnkfPWLo9IfR53sGlltj1lxB3OOelem
-         20hg==
-X-Forwarded-Encrypted: i=1; AL+hErGNQ08sNk4VPvcZY8998FefCH1nO0q2wiRUMdcFdR0JirJ3qghcIRQ916OasWyjYi8Y/nHwgO7BcNM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eIWd7tXYbaFjC6my0ofaXfuifcxeV0eP1Yj1t3q6uHg7Cdsld
-	CwlTQNV3FCpY7C9hdPfS5U9O7/FVQbwqzgthkxzOazCRwqOYEp2kNU9MZE8NvgKuKb9qmoZ6ckS
-	L7Sp8pXpCJw==
-X-Received: from qkfv4.prod.google.com ([2002:ae9:e304:0:b0:947:82e7:f23b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3192:b0:94a:d07d:24e4
- with SMTP id af79cd13be357-94ae6cc1a42mr512424285a.26.1797009999689; Fri, 11
- Dec 2026 09:26:39 -0800 (PST)
-Date: Fri, 11 Dec 2026 12:26:39 -0500
-In-Reply-To: <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=z0zIV5ft;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ycxi8Wol
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797011498;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gEi2pKNXgicDqPUADtHdvjfyT1SqpSZXz7SMttKgFfc=;
+	b=z0zIV5ftfXZIukwB6RJTMKH/Imr71CrLx8EBopCbJNCFLVcRvkbsXY8vLPnt7zmGWrqfDs
+	FLXocWiVmMkoQUdf9IoFNYMCYuZ7P9krUv+1K/4lm5L8cNI6k3oQfDFYS+vfAL2M/CxLtV
+	YfPToFzXyBjmJO+wm25Pi2B+w/6HPZtBnxAQhaDirdK122fLPSiM544oEU9TzSxuHgn78y
+	I3XXVhF28SjbP93ezCwpNr007Bn0xrue7vxZqXo37H3pmAOqBzBwaaBGF1jlDiXnMlFgmA
+	arC286yzkYC+86pEeEeNErEzagaOmSHLHiFHUW00YuaxFzkAcsRir9wMpbDQkg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797011498;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gEi2pKNXgicDqPUADtHdvjfyT1SqpSZXz7SMttKgFfc=;
+	b=Ycxi8WolHLjVCJDsTzJ/+JBTgT4mizMy028wJqFE6wMHqE6+MshSdwuie4ykYI5oiIV0Uf
+	MqzRthyAaj/G4YBg==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of documentation
+Date: Fri, 11 Dec 2026 18:51:29 +0100
+Message-ID: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,90 +103,165 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.1aa76eaa374e4@google.com> <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.25acf6a5fafd@google.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, Willem de Bruijn <willemb@google.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
+Content-Transfer-Encoding: quoted-printable
 
-Selvamani Rajagopal wrote:
-> Willem,
-> 
-> Thank for your comments. First, let me acknowledge that SPI issue need not be
-> major or permanent failure. There can be transient errors. 
-> 
-> And this issue has been raised pretty much consistently during the past few submissions. 
-> I think we have given the same answer to push back. If SPI read/write fails, how do we 
-> recover? How many time we want to try to recover? Should we re-try once? How about 
-> for other SPI read/write calls elsewhere in the driver. These are the questions we 
-> contemplated before pushing back.  
-> 
-> Hope this is ok. If not, certainly we can re-submit with the changes you suggested.
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
-Can you review this part in particular:
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
 
-Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-driver lan865x_set_hw_macaddr() already does)
+- Moved DL usage of sched_rt_runtime_us to
+    /sys/kernel/sched/dl_period_us
+    /sys/kernel/sched/dl_runtime_us
 
-If that shows an easy path to resolving this, it is preferable as more
-robust.
+  This keeps the _us semantic that we used to have /proc. It _could_ be
+  changed to ns instead.
+  The updates to the proc interface are mirrored to the /sys interface
+  and back. A write to proc will produce a warning without
+CONFIG_RT_GROUP_SCHED enabled.
 
-If not, fine to leave imho.
+- rcutorture is not touched anymore. Joel Fernandes is working on it.
+  The rcutorture can be fixed independently since the sysctl variables
+  are no longer removed.
 
-> Sincerely
-> Selva
-> 
-> > -----Original Message-----
-> > From: Willem de Bruijn <willemb@google.com>
-> > Sent: Thursday, December 10, 2026 6:23 PM
-> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>; netdev-
-> > bot+sashiko@kernel.org
-> > Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
-> > support for S2500
-> > 
-> > >
-> > > The error is returned to the caller. Recovery requires further SPI transactions,
-> > > which may also fail, so we would prefer to keep the current implementation..
-> > 
-> > Not sure if too paranoid, but seemingly easy mitigation:
-> > 
-> > This holds only if the SPI bus has permanently failed, not for the
-> > transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
-> > is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
-> > s2500_set_mac_filter() disables slot 0 before issuing four separate writes
-> > in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
-> > disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
-> > Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
-> > RX stays dead even across ifdown/ifup.
-> > 
-> > Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-> > driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
-> > s2500_open() is a few lines and cleanly handles transient SPI errors. Note
-> > also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
-> > adjacent registers (16 and 17) and slot 0's mask never changes after
-> > s2500_init(), so the live update doesn't even need four writes.
-> 
+- Adds sysfs interface under /sys/kernel/sched/cpuX to represent the
+  runqueues. The only knob for now is fair_server_{period|runtime}_ns
+  representing the fair_server parameters. If all goes well, debugfs
+  could be removed. The ext server could be moved, too.
 
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
+
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
+
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
+
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
+
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
+
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
+
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
+
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
+
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
+
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+---
+Sebastian Andrzej Siewior (7):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Move DL's admission control to sysfs
+      sched: Add sysfs files for the per-CPU fair_server knobs
+      sched: Issue a warning for sysctl sched_rt_{period|runtime}_us on !RT=
+_GROUP_SCHED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/ABI: Add sysfs-kernel-sched
+
+ Documentation/ABI/testing/sysfs-kernel-sched  |  43 ++++
+ Documentation/arch/arm64/asymmetric-32bit.rst |   2 +-
+ Documentation/scheduler/sched-deadline.rst    | 196 ++++++++-------
+ Documentation/scheduler/sched-rt-group.rst    |   7 +-
+ init/Kconfig                                  |   2 +-
+ kernel/sched/deadline.c                       | 328 ++++++++++++++++++++++=
++++-
+ kernel/sched/debug.c                          |  65 +----
+ kernel/sched/features.h                       |   2 +
+ kernel/sched/rt.c                             | 148 +++++++-----
+ kernel/sched/sched.h                          |  75 +++---
+ 10 files changed, 608 insertions(+), 260 deletions(-)
+---
+base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
