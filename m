@@ -1,49 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030607;
-	b=19T0xusSGwG0+nuAd064WAnKIfBSYfAKycjkfkXexpny80xbzrFdreT6KuZlmVMDnxAf
-	 c5Lutj/Tx9xFu8zb4hwTeraQGnTSUslsWQSwm8fleOAEfORrr4nWGUaVstB4fz/Jvs99/
-	 lej4OJkntQ1GtcUzc3FFix1P/J16wi9lcSWUHT6VKdnuKVKildyJaAKtd276OoFWSJjw3
-	 yZjFm74bnnJbNRKHql858y1HO1camiaE6PdJjByHk3be+tXCJon/3iS/KvKZ7IOV3QrQT
-	 LpgyDdzaN/nrYgI5ATWHO/6DvX+5X0z5T+QEWsKdPqDRc1i/gN5MuMUsxJpSVsHsjJA==
+	t=1797030830;
+	b=YXv+v5LSbu7PuTJlQbR2jDo40lKswq54qlyoyx4WYWLPF6cXPXT07THkpcFISTZG5XBv
+	 QOEe9qa4YAnHt5d1yDDDQ1t2GAY1dMRv2ErSmwGGmpekhlD/j4ToUgAGaLY3sp0KEdxxc
+	 L/U1rN9VSKT2FJvUR9ETwWDKziqXcH2+9YfdcW902UUR7Bnvh5QWqN8nyQQagoHeUQD3K
+	 b9TRHtQIFX4WYUyvu9pptmUoRI2xtPBNsb8azrTd3R3ayPS1lJHNDObnWlgdWwqQoFe/q
+	 uhBPFQ9jtq/M+Q1kuLVQEtlD+pdeNdqd6/aXJ08N2HsBCDPfZSyOTB60lBA34bJcbxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Z372anCw7onU27mf/mf7+bX0lz/W913KCnjNh7wStKE=;
-	b=Jx30baXMCAadZ/PISvQoByBHYD0aB0VywJN8nWV9lvM4Aq7ee5Gh4pj4J1FRM2Pstfd/
-	 ArM6IKuR2RELpuknPMLFeTrhodkoeWimMsakY47VddB1xrjbY0VkK6sbQEKLX4CKOxdQz
-	 OrLbpDrCTXelLjnI1EkatfL8ceEvr6zJqKrJ5Q+oYhZ6nkn3z0VB4OpO9+y6LrWU1HUFM
-	 AUb0mhdW/HE0DLGLXmzmfZXh2ETn/MeM+DyvfpOqMxc9au6ghHUMi2KW9tjtxTsx0H4X+
-	 aREIfhganuYI3KN+IVEBzQlDjAnwv1aKkQTv+4+K4S9M/LQGpVQykr+gEpI74zK58Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030830;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OOzZdJurZNTV/eU7bloMmPni3IDIMuOV8UhOdMYf1kA=;
+	b=3vfs8+SPRCrzLFQrcS+Y31W5D50lK7ZtcaeUKVmBLvCyC4Aykcpg2Hbp1cQi/AviQJjc
+	 62fxqW2eeoVAaTbQxYkCVxkR0Zz0tGdAbzVhJV+K7BKq8NMHI9G8avKwNY/iuMNhPaPBV
+	 8V5vtgdxEcmFnZeMDnvdHrL/cUBM9CbGddBvhEi4rUdmNKkOC5LVmf1i7dZOklNQiEL9e
+	 +N1072NF0YGvNUQYcCGe57hy0HMypDjlTnxARblzDOLiya/oRwYbjEjAoC+cH0NULqtbr
+	 CaMGVak0DUT9L2NTw7roX/IztAHvvD3VGYoCxBsfBxYrwsSTbydpyFIuF4UckLNRiYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHBKrhyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZICsm/E";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C751A606A31A;
-	Fri, 11 Dec 2026 23:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46EC606A31A;
+	Fri, 11 Dec 2026 23:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHBKrhyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DE81F01562;
-	Fri, 11 Dec 2026 23:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZICsm/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8F61F01562;
+	Fri, 11 Dec 2026 23:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797030607;
-	bh=Z372anCw7onU27mf/mf7+bX0lz/W913KCnjNh7wStKE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nHBKrhyHLuVhaX511sQ2QdwR3TdjXOzW8xDfiHY66AvEmdIbrVgedoU+fRRX14391
-	 Sw45+FD9D+4GTgtT9dVCWGi6DQ59eljs59jtKXXdCZcwcg7ll1IEDZ7vGn+xr6463x
-	 yH9Ldjg8a8j5593z9n3GytikAB9yQMQBF5vAZ3k+F7oqKZcap1cY7q4xuKHHn31zy2
-	 KfboMxuEC2z8KJWqQYnLVTXN3BwcI5UBjtSVXs6qLYviX8U4g5YXnqUlBbe+55P8wX
-	 I7/HxhuHlQay25jWi8dnhlIX9GZXOViPmSDALrgDY90pMVZ+VzRwGtvlgBt2hyGwiy
-	 Ppr+JlJXM3yPA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BAB3808236;
-	Fri, 11 Dec 2026 23:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797030830;
+	bh=OOzZdJurZNTV/eU7bloMmPni3IDIMuOV8UhOdMYf1kA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BZICsm/EJQxRq6W5DMUHlh3AxEntpK/W4UTXLPc5Q/nwc0h7PAp/iXehKo7YR+BMs
+	 taIALv/OFajAPOm+uNXCam9Pm8WlCQ+c5jQopeI8Sso/3jbUzs5GKVisKkg9VoA+Jr
+	 39vGofSw4+smi/0G+uoMSRkUXJ7AWP4mYviOCnpkUN0X8knJ3Thuzh9yOVDr4t0b8L
+	 zFb0MBwzykLg0uXA3AlbDrnDbRIqr1IXyaPZnhfaOrgwAkXDcAjRZ50uhv38Fr2Cxc
+	 ATeb5N4V9AuqI33EJKGLVMd7S7CVe/za/EW19TNtzH9aGjn08+Mn+4rYozm7isdUEU
+	 uGtvIXl/nyYlQ==
+Date: Fri, 11 Dec 2026 23:13:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261211231336.776e20c6@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,53 +79,178 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v3 0/2] libbpf: Fix CO-RE integer type matching
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179703060615.1006208.923601113131053742.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 23:10:06 +0000
-References: <20261210083724.1489-1-denghaowen59@gmail.com>
-In-Reply-To: <20261210083724.1489-1-denghaowen59@gmail.com>
-To: Haowen Deng <denghaowen59@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Thu, 03 Dec 2026 13:40:27 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-This series was applied to bpf/bpf-next.git (master)
-by Andrii Nakryiko <andrii@kernel.org>:
-
-On Thu, 10 Dec 2026 16:37:22 +0800 you wrote:
-> This series lets CO-RE match equal-sized integer types with the same
-> signedness across compiler spelling differences. For plain char, whose
-> signedness can vary with compiler flags, it requires equal sizes and
-> plain char on both sides.
+> Add a firmware-first CPER provider that reuses the shared
+> GHES helpers, wire it into the RAS Kconfig/Makefile and
+> document it in the admin guide.
 > 
-> Changes since v2:
-> - Handle integers before the general type name check, as Andrii
->   suggested.
-> - Limit the signedness exception to plain char. Plain char matches
->   neither signed char nor unsigned char.
-> - Extend the kernel CO-RE selftest to check both explicit char types
->   against task_struct::comm.
-> - Rebase onto bpf-next.
+> Update MAINTAINERS now that the driver exists.
 > 
-> [...]
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+A few things inline. + I fully agree with Bjorn that there is stuff
+in here that looks like it would be better as precursor patches.
 
-Here is the summary with links:
-  - [bpf-next,v3,1/2] libbpf: Fix integer matching in CO-RE relocations
-    https://git.kernel.org/bpf/bpf-next/c/e68173096e9d
-  - [bpf-next,v3,2/2] selftests/bpf: Cover CO-RE integer type differences
-    https://git.kernel.org/bpf/bpf-next/c/552516b40240
+Thanks
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Jonathan
+
+
+> diff --git a/drivers/ras/cper-esource.c b/drivers/ras/cper-esource.c
+> new file mode 100644
+> index 000000000000..221b5f97e335
+> --- /dev/null
+> +++ b/drivers/ras/cper-esource.c
+> @@ -0,0 +1,356 @@
+
+
+> +static int cper_esource_init_pool(void)
+> +{
+> +	struct device_node *np;
+> +	unsigned int count = 0;
+> +	int rc = 0;
+> +
+> +	mutex_lock(&cper_esource_pool_lock);
+
+guard()() and return directly on error.
+
+> +	if (cper_esource_pool_ready)
+> +		goto out_unlock;
+> +
+> +	for_each_compatible_node(np, NULL, "arm,ras-cper")
+> +		if (of_device_is_available(np))
+> +			count++;
+> +
+> +	rc = ghes_estatus_pool_init(count ?: 1);
+> +	if (!rc)
+> +		cper_esource_pool_ready = true;
+> +
+> +out_unlock:
+> +	mutex_unlock(&cper_esource_pool_lock);
+> +	return rc;
+> +}
+>
+> +
+> +static void cper_esource_ack(struct cper_esource *ctx)
+> +{
+> +	u32 val;
+> +
+> +	if (!ctx->ack.present)
+> +		return;
+> +
+> +	val = readl(ctx->ack.addr);
+> +	writel(val | BIT(0), ctx->ack.addr);
+
+Why that bit? Probably wants a define to give it a fancy name
++ a spec reference next to that to tell us why BIT(0) is magic.
+
+> +}
+
+> +
+> +static int cper_esource_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct cper_esource *ctx;
+> +	resource_size_t status_start;
+> +	size_t size;
+> +	int source_id;
+> +	int rc;
+> +
+> +	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
+
+	ctx = dev_kzalloc_obj(dev, *ctx);
+Whole tree moved to this style recently.
+
+
+> +	if (!ctx)
+> +		return -ENOMEM;
+> +
+> +	ctx->dev = dev;
+> +
+> +	ctx->status = cper_esource_map_region(dev, 0, &size, &status_start);
+> +	if (IS_ERR(ctx->status))
+> +		return PTR_ERR(ctx->status);
+> +
+> +	if (!IS_ALIGNED(status_start, sizeof(ctx->estatus->block_status)))
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "status resource is not naturally aligned\n");
+> +
+> +	ctx->status_len = min_t(size_t, size, GHES_ESTATUS_MAX_SIZE);
+
+Why do you need to force the type here?  min() is almost always the right choice
+unless something odd is going on.
+
+> +	if (size > ctx->status_len)
+> +		dev_warn(dev, "using the first %zu bytes of the status region\n",
+> +			 ctx->status_len);
+
+Warning should probably indicate why that is bad.
+
+> +	if (ctx->status_len < sizeof(*ctx->estatus))
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "status region is smaller than a CPER header\n");
+> +
+> +	rc = cper_esource_init_ack(ctx);
+> +	if (rc)
+> +		return rc;
+> +
+> +	rc = cper_esource_init_pool();
+> +	if (rc)
+> +		return rc;
+> +
+> +	ctx->estatus = devm_kzalloc(dev, ctx->status_len, GFP_KERNEL);
+> +	if (!ctx->estatus)
+> +		return -ENOMEM;
+> +
+> +	/* Keep source_id 0 unused so a zeroed header is never treated as valid. */
+> +	source_id = ida_alloc_min(&cper_esource_source_ids, 1, GFP_KERNEL);
+> +	if (source_id < 0)
+> +		return source_id;
+> +	if (source_id > U16_MAX) {
+
+ida_alloc_range() and clamp it to between 1 and U16_MAX.  
+
+
+> +		ida_free(&cper_esource_source_ids, source_id);
+> +		return -ENOSPC;
+> +	}
+> +
+> +	ctx->generic.header.type = ACPI_HEST_TYPE_GENERIC_ERROR;
+> +	ctx->generic.header.source_id = source_id;
+> +
+> +	rc = devm_add_action_or_reset(dev, cper_esource_release_source_id,
+> +				      ctx);
+> +	if (rc)
+> +		return rc;
+> +
+> +	ctx->generic.notify.type = ACPI_HEST_NOTIFY_EXTERNAL;
+> +	ctx->generic.error_block_length = ctx->status_len;
+> +
+> +	ctx->irq = platform_get_irq(pdev, 0);
+> +	if (ctx->irq < 0)
+> +		return ctx->irq;
+> +
+> +	rc = devm_request_irq(dev, ctx->irq, cper_esource_irq, 0,
+> +			      dev_name(dev), ctx);
+> +	if (rc)
+> +		return dev_err_probe(dev, rc, "failed to request interrupt\n");
+> +
+> +	disable_irq(ctx->irq);
+
+IRQF_NO_AUTOEN as flag to the request and can drop this disable call.
+However I would like a comment on why it is necessary to disable it before
+calling cper_esource_process but you couldn't just do that before requesting
+the irq.
+
+
+> +	cper_esource_process(ctx);
+> +	enable_irq(ctx->irq);
+> +
+> +	return 0;
+> +}
 
 
