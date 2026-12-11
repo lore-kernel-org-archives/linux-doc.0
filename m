@@ -1,88 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987298;
-	b=r7iQcqy++v8935420E+WyARrN0m84S/NrJEv0FnJn8rvZi+HdeYoqPPe7J5flCGKfAtz
-	 iCFjmkY7YYByL+qDXzMIY9YDP5g+WxqtvccxEmvY6+hohUVYdD+7qPHKXGvH7OJOkU8Y4
-	 7v+L1a2enwtRlnhfjW9sIffQXUgCfho+v/BgZJO4hL0LaEWpBquCeQ8UZgwMoLwlo1nY2
-	 pAsSQ6R4STTLiIKYZjMpHSINQtDTsFIP489XcIu/Fnme6ufzB4xkRrE3ERj4dpi45hL4m
-	 1aqYjbMt8DeYWlQ/hZMlo1BoQoDBJ+nFAuAiKHQDdEmFlDRF4wV+Xg1nByA6NpBhdoA==
+	t=1796987872;
+	b=CumyUeucsuPB1fLl3LgQYDx4zsEVkHSx+VKIz0BqyqK/UKqJBbdIT3q1BNx06+kUWDP5
+	 qPOaBTdYAwKG5r+sG2rcIZFYC5/pHpvSW7nk24UzrkrKDg8gTQhUFbvBfWXOQKdrZ5hyM
+	 +eO81CRwUG6EaDn5O2w28oFjrA/oWbW3RGrdxfK1eyDtIjTr/AGZtX/o6lbUxk9nqIofN
+	 SSsl3xcwyJfjoLrwNYkDWS/6PBHgs4qBXDFLdH+A5damQCxc0c+2kNYFVkAItoAk83GQf
+	 OG9zgLJGg/DAADda8DGuNPFfEzdTsbBakrk8UXrrpgu/6Dyg0AkhoIk09AteRw3lWdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
-	b=sHStcD5mcdz09XKAOJy/12sRBwtrG5JulW4MTek7OH2abTPJhOrmA7+3jbYKwuXtrI7P
-	 rg7/bpUTYgMDnZFX2WoDWMDGR0KmYQgjDCjw8+y6qFeh0CXCrBlrs6ZMomjjt/N3A4FlK
-	 UZQTwLf+xnMB/W7UeTMd0Zv1ebcnYJ8mJ6J9lOMSFOs12xvYcGPgGlovmlmNH0gruQNd7
-	 tofzQcCst86aTjDi7m5lhpgb5wxuoexzFfRt0anIlLbkOeDK+UXessgshkSC0qlJ2Ec7W
-	 q2VnQh8/k+ceP/ImqEDUgUY/BFYbJcps6qwFbLgjQdThlabXcvX/cw4TpBbDDaWkiGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987872;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
+	b=Njl+/aupgjcayJUGQ536+B1qTeWghfTP7hL1uc5ZTTs1Sx1XTv5lM0eHbm9zRocUyGRz
+	 VU9js4hCXBR2T/US0q67Tbi6OUT6hLMir/WcAtxcEoaHrhhI9FivQpy0QZd6my/ic8ppW
+	 0DrYQ6zd6ttcgA8r/x/uKhERRE+0/96wGKuqOyQZiXzOqJgrXXF3OQbPc4p53DDTadE84
+	 5owyFdZv1TsA3CmbrFJU6nmw4T/L3d2zhmVIyqiz8G/dPlJIHYd53gX6YvabXWrNBWjNm
+	 DVRmJlsoBJITRm1SGj+xB60esB0gaXUBIWLpYw8+UUdWNKDGgqWkdMU2Mbr5aA7RZ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A4C606A33B
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A4C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E159606A31A;
+	Fri, 11 Dec 2026 11:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC
-Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67de22b31edso324813d50.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 03:08:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796987297; x=1797592097; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
-        b=bD97FMBCV0ZyJTwk9otxTFne/1QvjAzHDvzO9qVXqcLL+vHH4V6w8bc/gF+ta3yzlv
-         trM/KFTrdwCto7W9XOHBLuah2qioe7A9BvY2i37hrXW3+RZo3ghqIOdu3uFdYR/LgET/
-         P4dLg/Fym/O0F+WJs+bsa9OBVHb8Pfwl1S1uzsZbb1DG/URvkDbwhBbTirWU6Sa8sOGX
-         t7iGK3d1LLz7TaEIYtomABAWzW+HzR7Ql5ReoT1agTErjFnJMXDVe/znYpn5cZ/V2gY4
-         oGTOCydFFy+ABx/vfIkd45LcriuOffWMSr5dzi5RRerKL1ALjtLgGNxaBfG9T9PnNDJ2
-         gwQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796987297; x=1797592097;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
-        b=BkcE1CoyKz5vReKcNooq2Y3LYfCxeSivllzlPNlro6jK/uQgsNwuXA6NSp2/8zGeUW
-         UOXRGMODlhOZFIcKG8kwi2cBv4JDjVHUHY/sGml/QQsbLmTJD7fGXYl6u+yNZkzevyRV
-         ZsJjb/pPUJgEW0OxOk7Ad635p2JcRtR0dsyserP4AdIq0GP/XeGh0CkhQsjTaIfK1t0j
-         ORUNqdmAkFJm1oMliwfbjwPV3Uxen/ot2PZcKRXBo0T9+udhB2olOY0fUG4oZiGHYA0n
-         EWHALTAJ1JvlePgD6y0z31PVzq0g4hSCBee608XLQvt3dFBiEhuMiIcW5PlCZ1XCJZDl
-         RsLw==
-X-Forwarded-Encrypted: i=1; AL+hErHOjoQvPcMlHIYYpwVdLQYA9Smixf/nM1aIMo0HWOVZvkAXVq1cUBqmJ69I7CsVxaGCiizZ3N9FD5c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9I/gF5zK/WfdmWjoP7V1V0bdJ05PjIJb3Ptrz1I0FYSh152amv
-	V4uNb7JaAxtGSW213Vk4OqSr0CrNtnWHpg7s/8oXb/gVp34ghJDgUfvY
-X-Gm-Gg: AZFdTZeOPRgh6aQgxVzvtLTeYBENUpXAJ7R35PliWWFv1tjqWCi+XwYwYLpXYHEkN3d
-	jc2SG3urc2FaS1Q4mpHIafHXuV4Gl6B84cgd+xAAtlVKtp/o0a6+YIoVX0qODBeohvQRnskoUzZ
-	YsMLT64iKuMpC49Lv6yT7GgzSU0ha6M3Os4cWb3OqiMVpuyUcl/DrDGFdbXw9uo6rEiHJFCeEXd
-	bJncZrg18A1WrV7qqiHrFF/2pyz26Zenc0hqlm98H/yOhpmgn/iZxkVNTqVn9VOrA8gl2boKc78
-	CusydKQgkShiGvKvqfg6xve/CnfSSyN6ur1ubg9EC6SvJxagNEos14Qlnu42yRXrQVuuBe2ULZ+
-	heGSCU5e1PPf0ptve6hBW3HCpQJP/9XE3k/GNHnrxH74MwH5NSdvsaeR4nJCQpipTVXygo4w04T
-	djcw/dpeyrFzI7t4GL/RhIamTTa4dIrV26PVf7d+9UNt5KVkNnlnSR9mWVlSOMHmdr1C1YwaiIh
-	vsnjvAyxuTAqjWCL/HqMC0qfUCoWjmLk9ys9lfJJ5PoG+1iERFxOC/qs7mWG6m6Ldy9s8RsBGfT
-	aU4vbeCZjAa94ZeG2v9f2bVhnTOMCLRKIy0=
-X-Received: by 2002:a05:690e:43d3:b0:67d:a6fc:6ba9 with SMTP id 956f58d0204a3-680501f7f35mr813154d50.106.1796987297116;
-        Fri, 11 Dec 2026 03:08:17 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050aec61esm1072184d50.10.2026.12.11.03.08.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 03:08:16 -0800 (PST)
-Message-ID: <0cb6c36f-90cb-4bd2-a302-d12af9761b4d@gmail.com>
-Date: Fri, 11 Dec 2026 06:08:16 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU7NMoMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA191F0092B;
+	Fri, 11 Dec 2026 11:17:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796987872;
+	bh=bHZ9ixCmmehNAHJH7hdZA74pcrFja3LRxkpmF8fEt3Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RU7NMoMyuRZITblFB3jzoqkytCd1m5EEYsjjfWfQwJnCkBMEiNUoGyiEsHJewOhdN
+	 u2+d/lKJF93s6oyV2lDjbBhYf+Uerx3Un9mK1I1QAJqmAv/Zbsrz4PUyziaJ4Ut5rP
+	 xTzP11+celDH6yXCBmaw3CTVHmcBdBa6iDGquS4NOczAYQN0+9CyvzyH9T4QJmKT34
+	 a9Yr7z6hoh6VvLMQ+WxVzgRhKcJqT+UgRej5gn2T60en+BXMPVSPtEFTJnrms664nD
+	 r/xm2betzVCOFfX/rWHmxbayvXtL7fJhG+vAu/PncCF86tVPO31eJUXFqu4XW+c81+
+	 lGH0ZxaN9Ro4g==
+Subject: Re: [PATCH net-next 1/4] net: bridge: mdb: notify switchdev only when
+ a group is joined or left
+From: netdev-bot+sashiko@kernel.org
+To: admin@wizle.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
+ idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+Date: Fri, 11 Dec 2026 11:17:50 +0000
+Message-ID: <179698787079.3148.15080100016215654298@kernel.org>
+In-Reply-To: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
+References: <20261208-mdb-pair-v1-1-eb19e70f21de@wizle.tech>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,71 +66,159 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@suse.de>
-Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
- <20261211022427.GA2514083@google.com>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261211022427.GA2514083@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-On 12/10/26 21:24, Eric Biggers wrote:
-> - For external rotation on the host, userspace can scan sysfs for
->   controllers matching the rotated key and write the key serial.
-[...]
->   The only case where keyctl update avoids touching sysfs is if you
->   wait for controllers to reconnect on their own.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-That case is the main one for us. A path failure or a target reboot
-makes controllers reconnect, and each reconnect authenticates again.
-If the kernel holds the key, a rotated key reaches every controller at
-its next authentication, without any action from userspace.
+- [High] This patch's stated aim is that switchdev additions and
+  deletions pair up.
+- [Low] The commit message describes a user-visible defect: MDB entries
+  on DSA CPU/DSA ports stay forever, because change events are sent to…
 
-nvme-keysd does not know which controllers use a key, by design. It
-only loads keys into the keyring. nvme-discoverd creates connections
-at any time, so a sysfs scan by nvme-keysd races with new connects, as
-you wrote. Holding 'struct key' avoids that race.
+--
 
-So I would prefer that the kernel keeps the 'struct key' reference,
-as Hannes proposes.
+net: bridge: mdb: notify switchdev only when a group is joined or left
 
-> - ".nvme" key description lookup should be dropped.  Userspace can
->   resolve descriptions to serials.
-[...]
-> - Overloading the host's dhchap_secret and the target's dhchap_key with
->   serials, descriptions, and raw secrets creates parsing ambiguities.
->   Separate key-serial options like tls_key=%d would be much cleaner.
+This patch stops passing MDB changes to switchdev, so switchdev is only
+told when the host or a port joins or leaves a group. Changes to an
+entry, such as a replace, IGMPv3/MLDv2 source or filter mode changes,
+group expiry to INCLUDE and (S, G) block/unblock, are now reported to
+user space only. A replace keeps the offload flags the entry already had.
 
-Both are fine for us. libnvme will resolve the key name to a serial
-and pass it in the new option. The new option also lets libnvme detect
-kernel support.
+Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
 
-> - "dhchap" keys should be write-only, with no ->read method.
+> Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 
-Fine for keys loaded by nvme-keysd. nvme-keysd never reads them back.
+[Severity: Low]
+The commit message describes a defect users can see: "an entry added more
+often than deleted stays there for good". Should it carry a Fixes: tag,
+and possibly a stable Cc?
 
-> - Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
->   permission checks aren't bypassed.
+Before this patch, every call site changed here sent
+br_switchdev_mdb_notify(RTM_NEWMDB):
 
-Agreed. nvme-keysd will then add search permission for the key owner
-(KEY_USR_SEARCH). By default only a possessor of the key has search
-permission, and the connecting process does not possess a key that is
-linked only into ".nvme".
+  - the IGMPv3/MLDv2 changed path
+  - (S, G) block/unblock
+  - port group expiry
+  - netlink replace
+  - host join replace
 
-Martin
+Could the tag name the commits that started sending these events to
+switchdev, such as the MDB replace support and the IGMPv3/MLDv2 source
+and filter mode notifications?
+
+> diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
+> index be65976c2f32f..783551842abec 100644
+> --- a/net/bridge/br_mdb.c
+> +++ b/net/bridge/br_mdb.c
+> @@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
+>  	__br_mdb_notify(dev, mp, pg, type, true);
+>  }
+>  
+> -void br_mdb_flag_change_notify(struct net_device *dev,
+> -			       struct net_bridge_mdb_entry *mp,
+> -			       struct net_bridge_port_group *pg)
+> +/* Switchdev learns only that the host or a port joins or leaves a group, so
+> + * that its additions and deletions pair up: its MDB object has the MAC address
+> + * and the VID only. Other changes of an entry go to user space alone.
+> + */
+> +void br_mdb_change_notify(struct net_device *dev,
+> +			  struct net_bridge_mdb_entry *mp,
+> +			  struct net_bridge_port_group *pg)
+
+[Severity: High]
+Do host MDB additions and deletions really pair up after this change?
+
+An (S, G) entry can inherit host_joined from its (*, G) entry. None of
+the paths that set or clear the inherited flag notify switchdev:
+
+net/bridge/br_multicast.c:br_multicast_sg_host_state() {
+    ...
+	sg_mp = br_mdb_ip_get(star_mp->br, &sg->key.addr);
+	if (!sg_mp)
+		return;
+	sg_mp->host_joined = true;
+}
+
+net/bridge/br_multicast.c:br_multicast_star_g_host_state() {
+    ...
+			sg_mp->host_joined = star_mp->host_joined;
+    ...
+}
+
+br_multicast_sg_del_exclude_ports() also sets sgmp->host_joined = false
+without notifying.
+
+br_switchdev_mdb_populate() drops the source. So any HOST_MDB event for an
+(S, G) entry carries the same MAC/VID as the (*, G) host entry.
+
+Some paths send a deletion that has no matching addition. The "Groups
+with sources cannot be manually host joined" check is only in
+br_mdb_add(). For a request like "bridge mdb del dev br0 port br0 grp G
+src S", __br_mdb_del() acts on the inherited flag:
+
+net/bridge/br_mdb.c:__br_mdb_del() {
+    ...
+	if (entry->ifindex == mp->br->dev->ifindex && mp->host_joined) {
+		br_multicast_host_leave(mp, false);
+		err = 0;
+		br_mdb_notify(br->dev, mp, NULL, RTM_DELMDB);
+    ...
+}
+
+Won't this drop the CPU port entry that DSA added once for the (*, G)
+host join, while (*, G) is still host joined? A later host join of (*, G)
+sends nothing, because host_joined is already set. So the entry is not
+restored.
+
+br_mdb_flush_host() looks affected in the same way.
+br_multicast_new_group() adds entries with hlist_add_head_rcu(), so the
+(S, G) entries created after their (*, G) are walked first. They still
+carry the inherited flag, and each br_multicast_host_leave(mp, true) on
+them sends one more deletion for the shared MAC/VID.
+
+In the other direction, some additions are never deleted.
+br_switchdev_mdb_replay() queues a HOST_MDB for every entry with
+host_joined set:
+
+net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+    ...
+		if (mp->host_joined) {
+			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+							 SWITCHDEV_OBJ_ID_HOST_MDB,
+							 mp, br_dev);
+    ...
+}
+
+With N installed (S, G) entries, a replay adds the same MAC/VID 1+N times.
+At runtime the (*, G) host leave sends one deletion.
+br_multicast_star_g_host_state() then clears the (S, G) flags without
+notifying, so N references stay on the CPU port.
+
+This is the same "an entry added more often than deleted stays there for
+good" symptom the commit message sets out to fix. The later patches in
+the series do not touch this (S, G) host_joined handling. The later patch
+"net: dsa: count the MDB entries of user ports" also seems to depend on
+complete pairing.
+
+Should the inherited (S, G) host_joined state be kept out of switchdev
+notifications and the replay?
+
+>  {
+>  	__br_mdb_notify(dev, mp, pg, RTM_NEWMDB, false);
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-mdb-pair-v1-0-eb19e70f21de%40wizle.tech
