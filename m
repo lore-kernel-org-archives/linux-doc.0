@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977315;
-	b=0lUZK1nBOnxg8TW+FvWKYUjJ98zq4lWw4NL1Qh8NVAY3ucfBEpugBfy0N+eV7VamBvJm
-	 BPj19LtsG7uYtZbcT9VqVW4d2vV56UGPlvnmuGK5hZT0hi2Ord5ZJLMSp0x7ML6fXVJ+P
-	 lbBZIePpqhEVRdqi2ZiR71187/yzA+CjLcaQZMNiO1Sl6OugxOa03zqX76IEgsgm+SP/x
-	 fe7fKG87kDsb8n7tI3z+fh9Zv5d/kI0Ypie0wWwdvyiM+XnLKkPZm8/gq+Gvq8QDZwhvl
-	 +6UBHTziI8TolsJUNcC5fgp71nXcGp2zSaq1PwFraZ4w2byaIPNpBvZSs10872WLFnQ==
+	t=1796977331;
+	b=puIJCVMgUIt5SPWa/+rOZyy/mRX7LzjU3FKoS1t4rQrnig/Wg0+qFdug8MlIHA3V8GHa
+	 iV3fJVhOwwbsZkkdpRbV0RSsdXq3Tk0D+R4Bf9mLRKsU5g4sInHKILkvMyYlS9X9pYnHW
+	 GH5QkFPNfIwV2zV6pyaEn6bMYmAWk8W5bpNvb52zKvkRzVKSgrbw5uDLXeBo09KXa4yFT
+	 t46Mg5P6zt24pvRngfbyYcHwV+HpVJVvTl7ZyW9+hiJ907RTAzRuzM2MoY87VCcD61jvi
+	 5DJVbWXeydjbSYK6COYVsoTiEhMfNy3I+H7TF9MMjhOM0ectngKdQKoViAzbO13iyqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977315;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
-	b=Z5jA2fLzVoB3NqP50j43q3Jt9ujlhXso4PR3k78FKTjhe56xIefHemQbMDJOOmgfNB0E
-	 d8c8lCYiZcAlA6cfjZMlG1Q9yGMSeLFG3+IO9a4+BawYPK90qEl2fiPx/IjajukSSxJd7
-	 EuYSIDgf7/M/IojszxLi7Z33GJHMmzU5yRlvtnm8ESEFbJ+Mh7cyfgsGr2sa2FYk01zhy
-	 qtb40cDhZLfimRlBeB4bbzKokAS+cFaCx6GRhFPlWxRwxJrilJLmCwFyMgaFjw6byJaDf
-	 vlz+ER+HNLzW8iUe1Nqf76EVzcGpsNJPCQCc9mgeaXmB0N+I7iurQoh92h+HKp9AqyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977331;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=;
+	b=DgoSJ80lp00ENxTrUHAcrWHfAr9fzb+OvoDicOURADnbRf+94hnu88XU9OnHAmjnzuu6
+	 Ngt5MIXMVPpEmMRtLeioyC7CPDtFVAWApAJ7VONgQoDY8ZfxjLp8rOUfepNmqYa3eLXSc
+	 v4UiIdMkMxDZOZtTmHcvw4yObg0yrzcOXuA28CSPouaNjaoNk1wW5+6sN5Eb31IZRTTlw
+	 RKGjvEl+mAbigOGhA1MLzpGVwR8q+brpPk9ExgGPGdWtH9E+dfExAdcCHIOmVyOD0TR0i
+	 MGBoLh6LcfxtSBiknGhxkQHRh9b2bfxiyWV8IbX6gtr+VXRNfUhlyzijRuCq3h+YZHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B459B60A383C;
-	Fri, 11 Dec 2026 08:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B459B60A383C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2833606A329;
+	Fri, 11 Dec 2026 08:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2833606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FgMTi3BF
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=XEkLZeHBBQgmMU1fvHEfxMe860DCQzh8wpF3PkfWzyo=;
-	b=FgMTi3BFllFknfvGbr1rbzRkVkLtMdHT85qfqR8VXKSelffnI8aLuXFVnjKQkoTYMrsmdlzvz
-	hbeUZBpVfxf9vVSOdqNKVBfUoR9A9T777k2ZrfP70wwp3IdHm/DBz2cJMeAXLWGRDgpfsx2mTyE
-	50xtI103JqGLJtm9dVz5hPE=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jm2Z371RxzcZyV;
-	Fri, 11 Dec 2026 16:20:11 +0800 (CST)
-Received: from dggpemr100005.china.huawei.com (unknown [7.185.36.162])
-	by mail.maildlp.com (Postfix) with ESMTPS id DBDB640575;
-	Fri, 11 Dec 2026 16:21:46 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100005.china.huawei.com (7.185.36.162) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:46 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 16:21:44 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
-	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
- Fedorenko" <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v21 4/4] hinic3: Add ethtool pause param ops
-Date: Fri, 11 Dec 2026 16:21:29 +0800
-Message-ID: <374e19dec39adf7cb9674a5bd213bef3c03998c7.1796977631.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1796977631.git.gongfan1@huawei.com>
-References: <cover.1796977631.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Bk7ASD5Q
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id F206E13803E6;
+	Fri, 11 Dec 2026 03:22:04 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 03:22:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796977324; x=
+	1796980924; bh=xvMhuowrtTVTcWOQtAG4T4YVrD23AmXpjCBkSJLfZrA=; b=B
+	k7ASD5Q1pbz/zWpwUl8EzAeduYB8qPYqb/OHGyY4jiBS582wiSlUjUJhF2sAY/Qm
+	6M2rAmdWmRvh+B2+V8PXYre+8OexftOlX1vSuBjwfj9Lq33oaYViptRhID+nj12M
+	vo1HccSshZh4c2le7PQe574GiG2SNlQIcTAWULD+Xt/NEnJKVcDo9gSm6m7o6v5F
+	L9uksLZyCTN1oYhMkP9BA+HQy7XZxJbc1yIwsF0IJ4/hKX2YM6XQVmFl31CjIBVJ
+	zK+XM6AGqY3cLBnAF1oyBPSF3u/BIHDS3bVGVyIc8EojUWjMK1/9kpwMf5aZ7dF9
+	Z4mX085lwcL7sDa5UuxuA==
+X-ME-Sender: <xms:mrIbawXJ8F990Il8GrsxfbxXsuh1LWaT0ReKCJGHzyIPHL42OSQUrg>
+    <xme:mrIba_boSrBqcuZgVcRwU4WnFrdhQmuZ-8X7oUUAKqyEDUhUrhv1KhEzVtwC8G3Us
+    LV5vMA5FemXxB4QOX8YAyrF80nEKidkoplXIVyCfa2XN6ZsFzy2Y01m>
+X-ME-Proxy-Cause: dmFkZTFrS5VG+TRruEgIbA2tTILTHn9EfbZ9VTpYCYFQhKGnb2z/+ra/ZqkGIgYdhBp7LH
+    vDaPsfGOhQ0pf/FYr0VJOWF4IhXbLpK9VF45N9ahij7ekYO4Yw3ckvKkvcPIW4eus5QMT8
+    VIhbcAnPN08uvkLLj5iAhHwaEXgiwDkxS6R5UgCi+NLcNVi05GHSeUnxc1Deuyl9u34a9u
+    RYQLVql7vViwNXE22y/udekFQDG3N1mqqWAuV5SwwvJvq0z3IjHm/rKEn4al8TBUhc/Jjv
+    PuKru3R8biiZoKuQqo3A3h1kquYWIjzUPXDBKtF2fUZuS34evo6fgvm0/mjmrNdyc3s+HP
+    vuhHphKITibevF+9qgCu1k5TTROeCYKtsL85eMjO7kKZ2sK3f0EiywwwatHiY+Y/19mVbS
+    Xkz+NIQN1M9yNYb3YkFlkLVh4o3lOGLAGLJmRqr28okqvQlDGUVUEqzqcV1W0hgKDBpCIk
+    +Z3oD46NQkeFNP7hdvWGbXdhhBRiA1K0XzeLJW+GF6Vn/htmvkVWbddN4D9alHhk9JpKTQ
+    d7aCXBQCL2Au8esZYi13NOsetPcKUcgjId7+zhDSVinkwA0MBahvhZ9rcaWKObFgPHbVy4
+    3cslUjlFdCqb9XLHuaoTOW+COcrllmhw/eXhIFoqI49Qpi+orM3XYZSO7vXQ
+X-ME-Proxy: <xmx:orIba66yJzY2DxxRTffWH4X1SiRTsBbJMvKhwLO4y7ees7_PfprICQ>
+    <xmx:orIba_BYvsxSwtGmRwYkP2I-IOnWAZutkvOcmVQugZqhYREw9H85nQ>
+    <xmx:orIbazyupyXM4c-NTCJG0nenaHA6jfpYjqxkM9k7jeoBHReoyDhmRA>
+    <xmx:orIbazsPCPVdeCex1Y6m3b101dYfimNNUTQyZnkz9Vavzkl_E_xZiQ>
+    <xmx:rLIbaz6sqR7Mzmn1h5ujZK3JeVa1N3BItvtI8zicW3qxKhpVURdDA8Eh>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C8446F8009C; Fri, 11 Dec 2026 03:21:46 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,248 +83,150 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AxgH15-eQlSk
+Date: Fri, 11 Dec 2026 09:21:26 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Qingfang Deng" <qingfang.deng@linux.dev>
+Cc: "Paul Mackerras" <paulus@ozlabs.org>, "Jaco Kroon" <jaco@uls.co.za>,
+ "James Carlson" <carlsonj@workingcode.com>,
+ =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ "Guillaume Nault" <gnault@redhat.com>,
+ "Julius Bairaktaris" <julius@bairaktaris.de>,
+ "Roman Smirnov" <r.smirnov@omp.ru>, "Sergey Shtylyov" <s.shtylyov@omp.ru>,
+ "Linux Verification Center" <lvc-project@linuxtesting.org>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Russell King" <linux@armlinux.org.uk>,
+ "Aaro Koskinen" <aaro.koskinen@iki.fi>,
+ "Janusz Krzysztofik" <jmkrzyszt@gmail.com>,
+ "Tony Lindgren" <tony@atomide.com>, "Andreas Kemnade" <andreas@kemnade.info>,
+ "Kevin Hilman" <khilman@baylibre.com>, "Roger Quadros" <rogerq@kernel.org>,
+ "Huacai Chen" <chenhuacai@kernel.org>, "WANG Xuerui" <kernel@xen0n.name>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Helge Deller" <deller@gmx.de>, "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Michael Ellerman" <mpe@ellerman.id.au>,
+ "Nicholas Piggin" <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ "Shrikanth Hegde" <sshegde@linux.ibm.com>,
+ "Heiko Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>,
+ "Alexander Gordeev" <agordeev@linux.ibm.com>,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>,
+ "Yoshinori Sato" <ysato@users.sourceforge.jp>,
+ "Rich Felker" <dalias@libc.org>,
+ "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>,
+ "Andreas Larsson" <andreas@gaisler.com>,
+ "Andrew Lunn" <andrew+netdev@lunn.ch>, "Linus Walleij" <linusw@kernel.org>,
+ "Arnd Bergmann" <arnd@arndb.de>,
+ "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ "Alexander Sverdlin" <alexander.sverdlin@siemens.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
+ "Nicolas Ferre" <nicolas.ferre@microchip.com>,
+ "Eric Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ "Nicolai Buchwitz" <nb@tipi-net.de>,
+ "Birger Koblitz" <mail@birger-koblitz.de>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Ryota Sakamoto" <sakamo.ryota@gmail.com>, "Kir Chou" <note351@hotmail.com>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Fernando Fernandez Mancera" <fmancera@suse.de>,
+ "Paolo Pisati" <p.pisati@gmail.com>,
+ "Carlos Bilbao" <carlos.bilbao@kernel.org>,
+ "Catalin Iacob" <iacobcatalin@gmail.com>,
+ "Stephen Hemminger" <stephen@networkplumber.org>, "Jan Kara" <jack@suse.cz>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jes Sorensen" <jes@trained-monkey.org>,
+ "Mingyu Wang" <25181214217@stu.xidian.edu.cn>,
+ "Nikolay Aleksandrov" <razor@blackwall.org>,
+ "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ "Ard Biesheuvel" <ardb@kernel.org>,
+ "Niklas Schnelle" <schnelle@linux.ibm.com>,
+ "Halil Pasic" <pasic@linux.ibm.com>, "Mete Durlu" <meted@linux.ibm.com>,
+ "Sabrina Dubroca" <sd@queasysnail.net>,
+ "Julian Braha" <julianbraha@gmail.com>, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <5823b925-52ef-462c-b0ab-d5673c2e9e42@app.fastmail.com>
+In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
+References: <20261211040148.10675-1-qingfang.deng@linux.dev>
+Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
 Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Transfer-Encoding: 7bit
 
-Add .get_pauseparam and .set_pauseparam callbacks to support reading and
-configuring port pause parameters.
+On Fri, Dec 11, 2026, at 05:01, Qingfang Deng wrote:
+> On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
+> compressed packet with DECOMP_FATALERROR. pppd logs
+> "Lost compression sync: disabling compression" and the link continues
+> uncompressed.
+>
+> The decoder extracts each LZW code with accm >> (32 - n_bits), then
+> shifts accm left by n_bits to discard it. On 64-bit kernels the
+> unsigned long accumulator retains the consumed bits above bit 31 and
+> the next extraction reads them back. With a fresh dictionary, the 9-bit
+> literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
+> valid range.
+>
+> bsd_compress() stores and compares the full BSD_KEY() value in f.fcode,
+> an unsigned long with the prefix and suffix in its low 24 bits. On
+> big-endian 64-bit kernels the four-byte f.hs member of the same union
+> overlays the zero upper half of f.fcode. When bsd_decompress() expands
+> a dictionary code, it reads zero for both fields.
+>
+> The core decoder has been unchanged since Linux 1.3.33 and the encoder
+> since Linux 2.1.67. A 2024 review of a related sign-extension problem
+> suggested making accm an unsigned int.
+>
+> Retire the unmaintained codec on all architectures and remove its build,
+> configuration and documentation references. Keep the UAPI option
+> definitions and compressor registration interface for out-of-tree modules.
+>
+> pppd prefers Deflate when both methods are available. With the
+> BSD-Compress module absent, PPPIOCSCOMPRESS returns -EINVAL for that
+> method and pppd omits it from negotiation.
+>
+> OpenAI Codex assisted with the commit message, cleanup, and reproduction.
+>
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
 
-Cache the last configured pause state in struct hinic3_nic_cfg and
-protect it with cfg_mutex.  The getter reports the firmware values
-until an explicit set has happened or pause autoneg is off, and then
-uses the cached configured state so a partial "ethtool -A" does not
-write a firmware value for the unchanged direction.  The setter
-compares the requested autoneg with the link autoneg state, writes that
-state to firmware, and rejects an explicit mismatch with -EOPNOTSUPP.
+Thanks for your patch!
 
-The initial PF pause query runs during hinic3_sw_init(); an error there
-is logged and the cache stays zeroed.  VFs skip the query.
+>  arch/m68k/configs/amiga_defconfig            |    1 -
+>  arch/m68k/configs/apollo_defconfig           |    1 -
+>  arch/m68k/configs/atari_defconfig            |    1 -
+>  arch/m68k/configs/bvme6000_defconfig         |    1 -
+>  arch/m68k/configs/hp300_defconfig            |    1 -
+>  arch/m68k/configs/mac_defconfig              |    1 -
+>  arch/m68k/configs/multi_defconfig            |    1 -
+>  arch/m68k/configs/mvme147_defconfig          |    1 -
+>  arch/m68k/configs/mvme16x_defconfig          |    1 -
+>  arch/m68k/configs/q40_defconfig              |    1 -
+>  arch/m68k/configs/sun3_defconfig             |    1 -
+>  arch/m68k/configs/sun3x_defconfig            |    1 -
 
-Mailbox errors are propagated and a non-zero firmware status is
-reported as -EIO instead of -EFAULT.
+Acked-by: Geert Uytterhoeven <geert@linux-m68k.org> # m68k
 
-The patch also keeps struct hinic3_nic_cfg with only the cached pause
-state and pause_set, and drops the unused pfc fields.
+Gr{oetje,eeting}s,
 
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
----
- .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 71 +++++++++++++++++++
- .../net/ethernet/huawei/hinic3/hinic3_main.c  |  9 +++
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   | 17 ++++-
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   | 10 ++-
- .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |  3 +
- 5 files changed, 102 insertions(+), 8 deletions(-)
+                                                Geert
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-index 7d877eedb556..6cfab7096b81 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-@@ -812,6 +812,75 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
- 	pause_stats->rx_pause_frames = le64_to_cpu(ps->mac_rx_pause_pkts);
- }
- 
-+static void hinic3_get_pauseparam(struct net_device *netdev,
-+				  struct ethtool_pauseparam *pause)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	int err;
-+
-+	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-+	err = hinic3_get_pause_info(nic_dev, &nic_pause);
-+	if (!err) {
-+		if (nic_dev->nic_cfg.pause_set || !nic_pause.auto_neg) {
-+			pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
-+			pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-+			pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-+		} else {
-+			nic_dev->nic_cfg.nic_pause = nic_pause;
-+			pause->autoneg  = !!nic_pause.auto_neg;
-+			pause->rx_pause = nic_pause.rx_pause;
-+			pause->tx_pause = nic_pause.tx_pause;
-+		}
-+	} else {
-+		pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
-+		pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-+		pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-+	}
-+	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+}
-+
-+static int hinic3_set_pauseparam(struct net_device *netdev,
-+				 struct ethtool_pauseparam *pause)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	struct hinic3_nic_port_info port_info = {};
-+	bool link_autoneg;
-+	int err;
-+
-+	nic_pause.rx_pause = !!pause->rx_pause;
-+	nic_pause.tx_pause = !!pause->tx_pause;
-+
-+	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-+
-+	err = hinic3_get_port_info(nic_dev->hwdev, &port_info);
-+	if (err)
-+		goto out_unlock;
-+
-+	link_autoneg = port_info.autoneg_state == PORT_CFG_AN_ON;
-+	/* Pause autoneg follows the link autoneg state.  Reject an
-+	 * explicit mismatch instead of silently ignoring it.
-+	 */
-+	if (!!pause->autoneg != link_autoneg) {
-+		err = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	nic_pause.auto_neg = link_autoneg;
-+	err = hinic3_set_pause_info(nic_dev, &nic_pause);
-+	if (err) {
-+		netdev_err_once(netdev, "Failed to set pauseparam\n");
-+	} else {
-+		nic_dev->nic_cfg.nic_pause = nic_pause;
-+		nic_dev->nic_cfg.pause_set = true;
-+	}
-+
-+out_unlock:
-+	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+	return err;
-+}
-+
- static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
- 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
-@@ -828,6 +897,8 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
- 	.get_rmon_stats                 = hinic3_get_rmon_stats,
- 	.get_pause_stats                = hinic3_get_pause_stats,
-+	.get_pauseparam                 = hinic3_get_pauseparam,
-+	.set_pauseparam                 = hinic3_set_pauseparam,
- };
- 
- static const struct ethtool_ops hinic3vf_ethtool_ops = {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-index a288957a9412..e0d7e59d246f 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-@@ -240,10 +240,19 @@ static int hinic3_sw_init(struct net_device *netdev)
- 	int err;
- 
- 	mutex_init(&nic_dev->port_state_mutex);
-+	mutex_init(&nic_dev->nic_cfg.cfg_mutex);
- 
- 	nic_dev->q_params.sq_depth = HINIC3_SQ_DEPTH;
- 	nic_dev->q_params.rq_depth = HINIC3_RQ_DEPTH;
- 
-+	if (!HINIC3_IS_VF(hwdev)) {
-+		err = hinic3_get_pause_info(nic_dev,
-+					    &nic_dev->nic_cfg.nic_pause);
-+		if (err)
-+			dev_warn(hwdev->dev,
-+				 "Failed to get pause info, using defaults\n");
-+	}
-+
- 	hinic3_try_to_enable_rss(netdev);
- 
- 	if (HINIC3_IS_VF(hwdev)) {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-index e4a3fa6fb8db..27ee7eee2561 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-@@ -716,11 +716,17 @@ static int hinic3_cfg_hw_pause(struct hinic3_hwdev *hwdev, u8 opcode,
- 	err = hinic3_send_mbox_to_mgmt(hwdev, MGMT_MOD_L2NIC,
- 				       L2NIC_CMD_CFG_PAUSE_INFO, &msg_params);
- 
--	if (err || pause_info.msg_head.status) {
-+	if (err) {
- 		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
- 			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
- 			err, pause_info.msg_head.status);
--		return -EFAULT;
-+		return err;
-+	}
-+	if (pause_info.msg_head.status) {
-+		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
-+			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
-+			err, pause_info.msg_head.status);
-+		return -EIO;
- 	}
- 
- 	if (opcode == MGMT_MSG_CMD_OP_GET) {
-@@ -739,6 +745,13 @@ int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 				   nic_pause);
- }
- 
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause)
-+{
-+	return hinic3_cfg_hw_pause(nic_dev->hwdev, MGMT_MSG_CMD_OP_SET,
-+				   nic_pause);
-+}
-+
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats)
- {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-index bcfdc8c7367d..e1cbdd8c54f4 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-@@ -268,14 +268,10 @@ struct hinic3_nic_pause_config {
- };
- 
- struct hinic3_nic_cfg {
--	/* Valid when pfc is disabled */
-+	/* protects the cached pause state and serializes pause updates */
-+	struct mutex                   cfg_mutex;
- 	bool                           pause_set;
- 	struct hinic3_nic_pause_config nic_pause;
--
--	u8                             pfc_en;
--	u8                             pfc_bitmap;
--
--	struct hinic3_nic_port_info    port_info;
- };
- 
- int hinic3_get_nic_feature_from_hw(struct hinic3_nic_dev *nic_dev);
-@@ -318,6 +314,8 @@ int hinic3_del_vlan(struct hinic3_hwdev *hwdev, u16 vlan_id, u16 func_id);
- 
- int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 			  struct hinic3_nic_pause_config *nic_pause);
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause);
- 
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats);
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-index 5d6710f13b2c..55bad30cc34f 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-@@ -10,6 +10,7 @@
- #include "hinic3_hw_cfg.h"
- #include "hinic3_hwdev.h"
- #include "hinic3_mgmt_interface.h"
-+#include "hinic3_nic_cfg.h"
- 
- #define HINIC3_VLAN_BITMAP_BYTE_SIZE(nic_dev)  (sizeof(*(nic_dev)->vlan_bitmap))
- #define HINIC3_VLAN_BITMAP_SIZE(nic_dev)  \
-@@ -141,6 +142,8 @@ struct hinic3_nic_dev {
- 	/* flag bits defined by hinic3_event_work_flags */
- 	unsigned long                   event_flag;
- 	bool                            link_status_up;
-+
-+	struct hinic3_nic_cfg           nic_cfg;
- };
- 
- void hinic3_set_netdev_ops(struct net_device *netdev);
--- 
-2.43.0
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
