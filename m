@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978394;
-	b=NBpM6EeKwmF+0OYYU8IeeYrqoYdgkWXTABB3EhLsB4lReDxOfyb5I1k2S2Q6h9Z8A9LN
-	 8bCmJ9dpwvyFaF4o9eaYizWv3N4sLQNLgWLXCqxkbwql9MP8SE/hic6kdMgNtfQ+qtbkP
-	 p4Nu1xH9XkyXKB3RD4zPzl+8EbPU9hrHkp5hdEDkITzWUqpexLlTPmO53xmbLpMyF+YMt
-	 3i25AgFv71nllXg3mm8Q3KFxBgbTyMozFdE3codCFVU/dxfJxZU/Imj3jPS/svdhS4zmI
-	 CQ3vVlQUMa2IYyn0E4IkCQxiOt0Jvf5qe2GkYserFH8nHfCXNfbAAhjQTNCy+napkyQ==
+	t=1796978399;
+	b=T0v09CurI21D2Ax2Nzg0eBWPCurf7D3k2RR2clqN26Ylb+01RbYAWYJtu8DRAutjIHV8
+	 3alIqZ1xIXyi+kM9BSLrh7eaNRY/Alu/dLAm07iuWtPSIW2qOWrZalZpUz7uQj4ofjlQE
+	 3abnsijQ9bIvfd0Cf5rq3yKdYuwpOayljg/+uy2x5O13QWwYz5HjyVvgA7Z5dlj2ntlL/
+	 rQhlVKZTVBp3u0N6FyLFziPdFwEFV9aufeOUgqsEj66cZ4bmLHZ/8CGm070fSS8u5ObYU
+	 8IQyEuOe+l2jphYg9WI0g9sf631jIKSRxJYKbBtuImgHrWsUNnlEK3+doSO1x/ngaaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-	b=tierQ/DocrXjXQfyXcVEG3Sqtv/YinWxVnjrm6NTK6QowLHP1CIZl/tWGt43cD9B/NNy
-	 RHgIBYDCxgvecH4fbOBpF6B6KF4KYKcOFVOySyIiflqi+JiVJWO0ClOYUTby7m7xThloK
-	 BZOzfF/ou9v3GmKQIFlHnYs8JjLtHhd36+SY3+oODstHV2pa98T2mehoW8Ldrp7Tj2qeK
-	 0OX2g3LkbXmnJVuenA50P5pNTRaSjR75YoMCa2jSfvVE045zK6GWh2yaWiaqrlDyzoAfo
-	 +h07umV8EOj2ZU2pkuQXngSY13ylgBQya8zUZffmHCpKrCGYEVuPmhT+B9m0Jr5/oxQ==
+	bh=RoKvEXaFsML5AqCrUNNZepCfyXwuAbNU5TPzoDFsLss=;
+	b=KCtnsCQVKfTga7fNFV+Hvq6/4AFOpxDPW1kvhrwvuRu/CwSgjiwbrPBoV5YOW5KQGSch
+	 +OuleaW92hjfAVc+LCrUBaOf9jIiSZIVbpa2LsuWdyVD0xvHTN9wh/HUIl4kUBxhiKhzg
+	 NVZI6WN/WijdOuOG2vpPSkGx+QVWHl8Gm6J/cFck3nrc1tPyku4GIvscQ/krcIG2ARZ+B
+	 ypaiEi4/S7U2/j4OKm0mEraegRujYfFATDCt3Tldy0xS7XtIFqKl3dZ0jUE01byf7Flg6
+	 gZw2PvWAIzgrDi445CFreesbEfAPNqNr0JM33FEq7rkRpuHItYwIHqc0w4TFzYn3dKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="mu/YR8wq";
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=V2vUuSIk;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06A2606A6AC
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 08:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06A2606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98FF606A6A8
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 08:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E98FF606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=mu/YR8wq
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so6589965e9.1
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 00:39:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=V2vUuSIk
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so2940315e9.1
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 00:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796978390; x=1797583190; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-        b=mu/YR8wq6JkqGlpjGRaL7ETLz7lSS3NyFKeUS58PeZaqYRlrIWsMtgWg8dt/QH+R+e
-         iWFW3yfv5dLPGLXeccvg4oqsiw5N4qXN8heRn8lZLITUmDdREP0w4WS2FYXbRq2ZYu6P
-         889loCUBrkfajsLqVKgnutc1N16jLiGAisg4tx7r2U2igf+NuW4U10pvkzoz5d1AeE0M
-         M7RzVCfFaNagBK/e+nng6Vx/wNJAmNWO9HUpc1XIJIdFVGzInIV1WhbPuhGci4NP/wIM
-         7bD1wDATj/jVI3NnLqRujJ6lxD+aZm0qP/vd7oBN5SX+df/APPA/fCB4c6itVwJ5iH7F
-         Qedg==
+        d=flipper.net; s=google; t=1796978392; x=1797583192; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RoKvEXaFsML5AqCrUNNZepCfyXwuAbNU5TPzoDFsLss=;
+        b=V2vUuSIk251tE++nt6EBUxNAiwyjW2MMoAPhWlZxPzn6I0JDzhhig6ZXTJIJ1JpSab
+         26BYNc+kQq76ZEYflm/pUy+Q6jg8XfCOYJ5xls1KTb9S+nxxuWMsVzvYmkcb32thiF5b
+         sv/RW5O1IyFrLjK2ONl2EIBlK7binDlU4d7o4VrwBg/eEfm5WxX/djvKcYwuvIaUd8fS
+         OzJgrLAEASvmwHIemx3VCo530kScpe0XNKKeW8i73373Rx9ZSIOx8uACa3PLpr2wzZfw
+         OJqsmfdp6fd5QjdRn4IfVTNDviB3hby8XV+FqPp9sLLN8gTJDEY+PpU4nIFA4B1jtqQD
+         iaow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796978390; x=1797583190;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uym3XhprduX/VNZKUU7qJZ/QBP8ThqwbGKO5yMMuvpU=;
-        b=LCVJcxk0KVmNYbpI1yG3shS2akRpCJ6LJZuGf9xwLtMAAQGg4vbQkGpe+UDq2o/6Rg
-         wXgb83wBCymBoKjGL/7s5q5PozNLU6OIbZUwG9GYGVvdNFOGMkiDjMUsmBa/NpFBOnIE
-         D6DVlbHOaEpJHJRgNvX+CtwW39P7MbCFpxZSOgMfzP9sFL1RaEHxEKUjwNR+g9ry3rvd
-         nFA8IolEkmi5P4dAVHl0eCZZIRlYJ427K7tj3wuZPsi/XiDE6aiDr6u+sxAUer+74Ilp
-         B5dZ1z1v/Ubpk57fVMSagqfk0vLydDjjvV6yg9GqTsbcoSAiUmdvJ1xHeGkenzwbfQm4
-         TT0A==
-X-Forwarded-Encrypted: i=1; AL+hErFlQpTXZq0uLMxKAs1fBeFBDW5bQGpc9upn8A9HoP4YS8aEY7WDLMVlvqrfYZskR3+6rnwEGnMtX4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89tEgxe1FOQgG70XpifShhsSk1kpB4OxR/RgBC8tuacb7wGuub
-	sklq3NBGmeY54MuQ4UiSpvjvRd7+4kJ6bf4yDzNZLxHvhtw9NRSP0CnakRBzzSX9WAc=
-X-Gm-Gg: AZFdTZfFIVmn+Gm1sSdflj+o6sw5yTXemKDcHfRsiLRXrjtaqWTY9371CML5ohD++C2
-	gQeMseEfJM8fNjlupDC0m80PqWwn+wFu3XmzDD6xe/KlipI3rtisWOT5eb8KNpywtDtp9oM13KL
-	B0H0zpyyMeUNW3OXjTTFFUHyt365CzpGHwBsXX8/IUhzGQ+QBRLaZ1ZaVl7N582jAfqXho5qEei
-	ymChkBQQkD6Fvbua46RFLFO9ZjJHjamhRy6PCniZHRh/BXHgq/e6zhzHplLAPNBoZlycJWKXfIA
-	nDQh21w1w923WyMB5LT0URh40ZP34mfQzVwp00lEPcLfccN+rjeO7VQ1CMY45yQkADwTFwYujB5
-	bnu6akC5QveXxH9HqZMVX3EBy63cRDCZtOznR2e3rspaqtz/FG6xvh10gofK+ncznSjv0k551Y/
-	AHqxlcAXfJN6TBkvJwQyfFl3kKkWkZElIwnijHUKj1ZlTe7Vu1j7Yks/4DNCpixy97K69GvZBdY
-	AWdpIKRa5Mthl2zEIcyBPSmPP52s/NmcLJnaNpeZWuCSIsKJtEUUCn0Qf3O89RBh2vxSldSqRW4
-	P1l5yOcnqsgSnHoXtGbTAf3Hfqt/p33R4R3+bHTr+i1jrzeUV+38b6Pk3hLd/IQsVMBD8v/nfrv
-	2VNF3kTFpNfuiegCf2CP0qXMd2umdmSM=
-X-Received: by 2002:a05:600c:a013:b0:4bc:2e1b:ba05 with SMTP id 5b1f17b1804b1-4bc2e1bbc23mr10560685e9.20.1796978389602;
-        Fri, 11 Dec 2026 00:39:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796978392; x=1797583192;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RoKvEXaFsML5AqCrUNNZepCfyXwuAbNU5TPzoDFsLss=;
+        b=hPnu/HMKMLGaAtTnLqXebLwYx0B7vAD8cQo9iy/PjAfN9cr4W41qcFtFEUGhGBLDxD
+         QknsY9YVOBGs0WBly9w+hcDh9mO6QEEVPeb4E2dQTTp4Y9ZlKu7w+x7UQAp0ii2NfnAJ
+         lD2IjpQnyIUadBNLl6SeV+BNn7h9hBXNV91RfdRpKdB2NpW+imHn3g7a9Se0gBw5LrdU
+         AP2A/SN+jIjeeQ8ZC8sCZ/FGUhL3yQLpeXI14fltlswYVMkXpx5NvkO0CamLiOMWS0fN
+         LY+13W7XHEm0dTZZcsou1udkWzcVGW8D1wQS+iOm1yS5FIXWjiNqIuMNGOZz5l22evnk
+         Bavw==
+X-Forwarded-Encrypted: i=1; AL+hErF5A7k+Jer2xaYY+9tsTsKw3VyQ4xhrMvFERuJJsFg86O97m29obpW400g1JIMme9GFQ86Zu4mmkx0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cquLoh9jqvSDpC73iCCnP990xG0vQpfO2yaMu0Ds/VG2cCh8t
+	JecKFpsFEj+ZPysNrertaXVgoFPJqXllmnKgJGiUn3DeD4y2fp7g4VZCoYUFUfhqcFw=
+X-Gm-Gg: AZFdTZeZI0+AO6azYHLGZwcFHAHg8j/Tlt3tB7VT4RW8JP1PmzwpGUKb+6CqthTxoRk
+	/qdgQfMBDX6lZBa5FET7a6wiksRiPwPv2DFgD0rLXXYLJYHwaL5iRfNaE575Ao40CmTjaIVyy9S
+	ultEzT8MvmrOUKP3OTZVDziHk+5notRHpzKMxJyFhPGKjw/HfV5UfFa+jzcrWOBDAkoIz4ZY7sX
+	YQ8LVuKHHh55bPT0IXLACc9s3AV3CW2WBTHCo0G56RikWsl5BFzuYWUa64C3XZ9+d/sJJlvgb1+
+	TqOpX/9xWQGO8HRYFkEi37gzK33uTY96JBc+Zc5DrVOFtF532MGpi7BA4dxQpYj1G6fnbAZ9tt+
+	9SO+VwxcAmpZophxdCFfB1koUkpxOdNuKnGeAPgrQkWcx7AjMr+Auc3Z0HY+61kTvOn8Zi9SOYK
+	6E8Pkh3zhj0mz2fKUzMKA0dgP9uglu8Lltp5ba+tZdaDjHcbWPVXQh12ZztzEYnhziDC3pP4nKU
+	NTPHO6Bfy6gKxQ6ZBz+tybF5oCnJdvM7d/KOeiblevK0xI/q9DJWJvuRgMFTz/VMW6yKtxERa+b
+	gK5FHFquoGbPfexw2rbErCWf/ZHyUUw3iN1hFgraRNjzcIdkKUnYCdQMCv/g9u6/PM7i64FEx7y
+	Y4Icen/iMKsVbifqNLqE9bDHIhcXhrdc=
+X-Received: by 2002:a05:600c:5487:b0:4bc:1b81:ef5d with SMTP id 5b1f17b1804b1-4bc27a3f109mr32664535e9.31.1796978392295;
+        Fri, 11 Dec 2026 00:39:52 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c80sm34949955e9.0.2026.12.11.00.39.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c80sm34949955e9.0.2026.12.11.00.39.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:39:49 -0800 (PST)
+        Fri, 11 Dec 2026 00:39:52 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered interrupts
- that stay active
-Date: Fri, 11 Dec 2026 12:39:31 +0400
-Message-Id: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+Date: Fri, 11 Dec 2026 12:39:32 +0400
+Subject: [PATCH v3 1/6] gpio: pca953x: Don't wait for the IRQ thread under
+ i2c_lock
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -96,11 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBQFf4V07TV9EurK/zAuSrlITYNNiw2G8
- O/yWBgXLCc5Z2YiCaPDRC7FRCJml9yrX0CcCmI70z8QXLMw4ZSXjDIFwRqtxAgeM3qIiL2pPYJ
- BY6pSIFeqJss5RGzduIlv953Tu36iHVbbuuhcGl7xs5UzW3d7hAl6FMkMGBhd6YYrqhojr613I
- WA89ziQNZP5T8SpPhRxoGAtlYLVWlbS/ovmef4CeNGJEBkBAAA=
-X-Change-ID: 20261015-pca953x-level-reenable-aeaa863e255b
+Message-Id: <20261211-pca953x-level-reenable-v3-1-5faa8dccbddb@flipper.net>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+In-Reply-To: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
 To: Linus Walleij <linusw@kernel.org>, 
  Bartosz Golaszewski <brgl@kernel.org>, 
  Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
@@ -112,121 +110,94 @@ To: Linus Walleij <linusw@kernel.org>,
 Cc: linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, 
  Alexey Charkov <alchark@flipper.net>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5700; i=alchark@flipper.net;
- h=from:subject:message-id; bh=s8Ugx8bHl+aN5+qKSjmC05Z4LXpF/txrmEufl8cGZSs=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLbztTGyr6NOSmldDLxzsWSm/ybi26d4vf+CWz39zVc
- vYB6SezOiayMIhxMViKKbLM/bbEdqoR36xdHh5fYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyMdYx0jBi5OAZhqYT5Ghk/Rs7ZcKPzEsu7/7ku1G9RyFjXLus24PmN/bGiDxBnV1bMYGe42Sa1
- t+vrMQsJsx1/LPM4bxYU/bi6t+segmN97NXhbMisA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2650; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=RG/J/S2XUDgNJ4s+aXsbtJiL/Ay8P5N1dLNu5jSL3uI=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLb7sqy8i5NyTPXlfe8GbDM3kjI5Mk+c3H5zLPXFTg+
+ XZBguifjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKb6tw8jw5IkR7edOuGH33vUM3U8TXHk2b0lb96uPZJz1u5VdU1mFWZk2NBuZeU
+ /8ZSS8aV7q4wn2S96zMjxYdVHJUauDRx3lQosmAE=
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-The pca953x-family expanders only interrupt when an input changes, so
-the driver's emulation of level-triggered interrupts misses a level that
-is still active once its handler has run, or once its consumer enables
-it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-USB PD controller goes through a TCA6416, this loses messages in most
-USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-thread [1], the driver stops getting interrupts altogether after a burst
-of USB PD messages.
+pca953x_save_context(), and pca953x_restore_context() when the register
+sync fails, call disable_irq() with i2c_lock held. disable_irq() waits for
+the interrupt thread, which takes i2c_lock to read the inputs, so an
+interrupt that comes in between the two deadlocks suspend, or a resume
+that fails to sync the registers.
 
-Patch 1 fixes a deadlock that is already there: suspend calls
-disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-which made it far easier to hit, and the rest of the series relies on
-the fix.
+Disable the interrupt before taking i2c_lock on suspend instead, and
+enable it on resume only once the registers are synced, so that a failed
+sync leaves it disabled rather than disabling it again. It still stays
+off for as long as the regmap is cache-only, and a still-asserted
+interrupt cannot keep the thread spinning on unreadable inputs before a
+failed resume disables it.
 
-Patch 2 splits the IRQ handler and bus sync into helpers to make the
-following fixes more digestible. Patches 3-5 are the fixes themselves, all
-candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
-what the emulated level-triggered interrupt logic can and cannot do on
-these chips.
-
-Note that the rescan in patch 3 is deliberately uncapped. A consumer that
-returns IRQ_HANDLED with its line still active storms on any
-level-sensitive interrupt controller as well, and a cap would drop a level
-that is still active, with nothing to retry it for an expander nested
-behind another one.
-
-Deliberate limitations worth mentioning:
-If an expander resumes while another one sharing its parent interrupt
-still keeps it disabled, it handles its active levels once, and leaves
-one still active after that to its next interrupt. A level-triggered
-wakeup interrupt that its consumer enables only after the expander has
-suspended does not abort the suspend, and is re-checked on resume. Of
-the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
-level-triggered interrupt (from an Ethernet PHY) on an expander sharing
-its parent interrupt, and a PHY clears its interrupt in its handler.
-Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
-nothing there takes an interrupt from a nested one.
-
-Tested on a Flipper One with the FUSB302 interrupt going through a
-TCA6416: Ping floods from another board at either power role, suspend
-to RAM woken by a single Ping and under a Ping flood, and USB PD
-negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-nested handler to widen the window, v1 hangs in suspend under a Ping
-flood, and v2 and v3 do not.
-
-[1] https://lore.kernel.org/r/20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net
-
+Fixes: 3e38f946062b ("gpio: pca953x: fix IRQ storm on system wake up")
+Fixes: d233087c19f6 ("gpio: pca953x: fix cache_only and IRQ state on restore_context() failure")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
-Changes in v3:
-- Refactored for clarity into several smaller fixes, each with a shorter
-  commit message (Andy)
-- New patch 6 documenting the emulation of level-triggered interrupts
-  and its limits (Andy)
-- Place the new bools in struct pca953x_chip next to wakeup_path, where
-  they take up existing padding (Andy)
-- Patch 1: enable the interrupt on resume only once the registers are
-  synced, rather than disable it again after a failed sync, which left
-  the IRQ thread a window to spin on unreadable inputs (Sashiko)
-- Patches 3 and 4: have the IRQ thread clear a pending recheck as it
-  reads the inputs, and not read them while the registers are
-  cache-only, so that a recheck racing with suspend is no longer lost
-  (Sashiko)
-- Patch 4: hold off a recheck only while the expander itself is
-  suspended, not while its interrupt is disabled, which another
-  expander sharing it may do (Sashiko)
-- Patch 4: wake the IRQ thread only after dropping i2c_lock (Sashiko)
-- Patch 3: check a nested interrupt's descriptor under RCU before
-  reading its state (Sashiko)
-- Patch 5: abort a suspend only for levels that a last read finds still
-  active, and forget them on the next suspend (Sashiko)
-- Patch 5: check for active levels on suspend only, not on hibernation
-- Note the limitations Sashiko raised on v2 that remain, and why
-- Link to v2: https://patch.msgid.link/20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net
+ drivers/gpio/gpio-pca953x.c | 34 +++++++++++++++-------------------
+ 1 file changed, 15 insertions(+), 19 deletions(-)
 
-Changes in v2:
-- New patch 1, fixing a deadlock between suspend and the IRQ thread,
-  which v1 made easier to hit (Sashiko)
-- Patch 2: read the inputs again in the handler itself rather than wake
-  the IRQ thread, which would deadlock with suspend (Sashiko) and does
-  nothing for an expander nested behind another one
-- Patch 2: do not re-check a line switched to level triggering while
-  it is disabled, as enabling it re-checks anyway (Sashiko)
-- Patch 2: re-check on resume the lines enabled or left active over
-  suspend, and abort the suspend for a wakeup line left active
-- Rebased onto next-20261208
-- Link to v1: https://patch.msgid.link/20261130-pca953x-level-reenable-v1-1-a989d2505da4@flipper.net
+diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+index 270cea8b4b49..1af8af80dc90 100644
+--- a/drivers/gpio/gpio-pca953x.c
++++ b/drivers/gpio/gpio-pca953x.c
+@@ -1386,37 +1386,33 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
+ {
+ 	int ret;
+ 
+-	guard(mutex)(&chip->i2c_lock);
++	scoped_guard(mutex, &chip->i2c_lock) {
++		regcache_cache_only(chip->regmap, false);
++		regcache_mark_dirty(chip->regmap);
++		ret = pca953x_regcache_sync(chip);
++		if (!ret)
++			ret = regcache_sync(chip->regmap);
++		if (ret) {
++			regcache_cache_only(chip->regmap, true);
++			return ret;
++		}
++	}
+ 
++	/* Only once the IRQ thread can read the inputs */
+ 	if (chip->client->irq > 0)
+ 		enable_irq(chip->client->irq);
+-	regcache_cache_only(chip->regmap, false);
+-	regcache_mark_dirty(chip->regmap);
+-	ret = pca953x_regcache_sync(chip);
+-	if (ret)
+-		goto err;
+-
+-	ret = regcache_sync(chip->regmap);
+-	if (ret)
+-		goto err;
+ 
+ 	return 0;
+-
+-err:
+-	if (chip->client->irq > 0)
+-		disable_irq(chip->client->irq);
+-	regcache_cache_only(chip->regmap, true);
+-
+-	return ret;
+ }
+ 
+ static void pca953x_save_context(struct pca953x_chip *chip)
+ {
+-	guard(mutex)(&chip->i2c_lock);
+-
+ 	/* Disable IRQ to prevent early triggering while regmap "cache only" is on */
+ 	if (chip->client->irq > 0)
+ 		disable_irq(chip->client->irq);
++
++	/* Only now: disable_irq() waits for the IRQ thread, which takes it */
++	guard(mutex)(&chip->i2c_lock);
+ 	regcache_cache_only(chip->regmap, true);
+ }
+ 
 
----
-Alexey Charkov (6):
-      gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
-      gpio: pca953x: Split the IRQ handler and bus sync into helpers
-      gpio: pca953x: Re-check level-triggered lines after their handlers
-      gpio: pca953x: Re-check level-triggered lines when enabled
-      gpio: pca953x: Abort suspend for an active level-triggered wakeup line
-      Documentation: gpio: pca953x: Describe level-triggered interrupts
-
- Documentation/driver-api/gpio/pca953x.rst |  23 +++
- drivers/gpio/gpio-pca953x.c               | 248 +++++++++++++++++++++++++-----
- 2 files changed, 229 insertions(+), 42 deletions(-)
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20261015-pca953x-level-reenable-aeaa863e255b
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+-- 
+2.56.1
 
