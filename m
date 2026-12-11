@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014327;
-	b=wlu3jzr14padgIrTyHNzBHs22RuRp43RKVnTRSbwC9v7EVW0hTfBzk9u35htRjyw0dYM
-	 KqBXbhUTWlLPgsIwDdbUcfj00KFcZnDfWSm9DGLga2P6uAsqczsO9KAUSrHLjFzS7efa5
-	 btCoEiLZN2qkeThZqVeKlXwnEA2kBcY0SA838PWAjqQJNvdgGUSec/SlwrPchwDEV4MrY
-	 hJ8ly5geKdR/N0OQwVwTjhNamfF3U/GFTW+Ciq1SKvq3M3J/oDCHfL+BwDVTMDuDzgcJK
-	 xEH58HW5+BiVoDwP21FCUKVpb4kQRALONM1pY0nJhqz59Fc1JzWBqquKTlt0z0S7Mpg==
+	t=1797014477;
+	b=3puHuBe6RbqGR/bI6DJHkIi2NmCy/DrHFPiLemiuIqa8gVwWP9Jfr47bEEY1hJToq2Ol
+	 /VrZ0mSYAVIjz1zftKbyWntAOThr9cQfFSLjqzsAkPAFbGUrnFvZCwb9Iqxoiu2Zyfc29
+	 xQti77HaoTqGeAvs/gFjFMGWh6ol5MdXx0YL28h9kd+SF58rRSjFE46ina7WUJn6k5F8I
+	 iN/ZVBY2V4AI127TjnmzJGGquz+O9MqeDXgVCKUA/yhoayKqZ+ZI1Fuv/zXNClc4nO91c
+	 dh9K8C046pDdU8/jA50/1bV/7Zc1nf9g+cx9RtsmjVBBPyhWyKCF1pem3LY0BEY3myQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-	b=ye9PzZ8dXfBp2s0/6mNioMXVkVPTGsfPP2ZJeqffheaSq1GPzM04DZOxUy0Mq/KoISLC
-	 ZGcT55cjvq1ena36sqmnlxhJmkmPcev7GvQh7ZfQIU2GSYsMGOxMliYrdEw9Atx7lIs+8
-	 zst+QHPSmjUeQ58zLcQH2BAyg6ZBn7b16uaEJaWYY2ZRC9mvI3AjtONmtgDkuYq+7Hdzt
-	 /IWitR6X3v4nXjAVZCmPKKlZxRML0aSemhRc49KRahdCvsBeDhee8wMWhl/KTifurvkXo
-	 cRImmb7wxeQuHqnTBtW6O4Nv/S9qEE9C5qJdkbpAtMqmPwDN+gAwzQhSQL/Um4TyIaQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+	b=ZmQ84U3Bq+ve3dU/DZs0781+7bMwBsTwA2tlAXsUqtnOpWWegeJ1P3W2zAL+BynhYDP4
+	 8QBcvO28hUJcrGUtkXqfs6CSftffCIcbZbcbpPSczPkqXJgeTrFVoV/BZ6wlViKI9EBD5
+	 vQMhrrpeAGbaDnBVGLy9f5iFr+Knoao9zgDpHUP4s2bPwATsk4yaS11lScbeZml2Csq4U
+	 YPxOvizevS2b2BquRVswBcJEPEs2pAdNir+dMXFGD6ROyHEkW8dIY/DPRK2jvJCqAvVR+
+	 7G0lMJ7mzT5iNdbr5Or8nYdHIz4cb3sJZoVBi5Pz4KPlHtIRBWIfM0rLJBe0RFKgwXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK;
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776CB606A325
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776CB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C735606A31D
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C735606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0414c1062so6602545ad.2
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iPCLC1CK
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-86448194350so709586a34.0
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:41:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=jP2MUx6lBh7TXW8uciuReV2Ot0RZYZv7XOI+76+fH1K0OM1V9Rq6E8TMZdFCXgwA4L
-         df6wY2YXGdK+yaEZUxoDYta81x7Tie4lZUV+Uytto4NpnFCDP/dTEDi72etXX9eluRmh
-         bCFWOFV7lb+b4aRf0VAJmfDLOkZsLZPedVOObvv6q25zIav3J+Fc8utbDc112ZGR4LtF
-         hFA3q2Ycuvfayj5kG4qoN3z/RGgogqHgeAPMz/uCgmK8Mt+1GoHdlxbXjHiHwt6BTuCp
-         jcXoH7h5oj4uxRXJP3p2QQHa0Dlc67bXhFRBs+MNWgvASI1gd1raCC465VAE9OXAIkCs
-         Zaag==
+        d=riscstar.com; s=google; t=1797014476; x=1797619276; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+        b=iPCLC1CK2uxq/WWiw02Y+i3Zoz+xz78nLyBqjstyqTuTanLqvJ5KQaaYe+HNIZYGhu
+         YSSYBjr5+vGAZfWd2Qrk+Vn1XWES0RvgNCHuvBk12W0Aenhhlnpx/Vz42jKCooAWd46U
+         MDTapwOhu2KGemq7c1HbDBE2nPFaX1vnmF5XZKB9FAZKaQQ80Feh2LyZs2MEzgMG2hLf
+         Azrfj1I33ug14Xg0whh1fJRqkSHb7EGzsZ6AAvv68wcMZdaXOeNvedrSbOyax0EFZO2s
+         QYs6l3kBPMDh+EcGOnLaiK7cKa2QMfqz4vrDhUANcp/6itS9FE8qa7BNtF70PM5wdtxq
+         DtPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797014476; x=1797619276;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=ZWwhSeg+55uv/ROMdfDQmxFFNbTIRr1f2nh1bZQq054jkSnAO5CSKuFDZZzMiVVPsc
-         FfeLbjwXd+w8LJAf1+EQdW8DOwHP9LwKE+AvdkdY8lVoZ465Qmw6gPU28d+2bTPV00eT
-         Bo6uThaoroqGFIB3sODB3aQonrP4+DuNYvYGoU2dnfQpE4QCjOGE4/vrbZRDm9M4IJJe
-         6xegEM4XXhBZIVbQoqIeFfSeNqEV9/HGwSA5Td1iuAiATGHMWOVHeIyxLT6/Vf7i80Tq
-         CNmHYimnbtUQOQB2MJ/zB46S5xOahndWhzjCpiozPqjzV87WhmyAgCkF0kQpHMH0qOVu
-         H5SA==
-X-Forwarded-Encrypted: i=1; AL+hErHU1K1LUK2dND79W5pTQtd92ZAuZ+kKP3rJVZGvahNfj9VU7sKrMYDs74prEixhWepeJ1lwNrjxEds=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIdKSunlLGIDmtaaf9+FjgU7UKg1qjfmWJx8ks9H5CtcysLjLJ
-	UpyjJ7Iah8zvWOBhhEgEgz+gokqb33Z3sd32O1clvrLl+0OZe+d0zry+eAPe5/dUZQwePSu9YgP
-	VTeqsn+A=
-X-Gm-Gg: AZFdTZe3U9niSIdUjDJE59dmVrN1UK475wFUHG6V7TV0/A1e8ZC6cOlcRJPxJYXO8Jd
-	Lv16ZIZ9VzcuyLAFSoRF+3AeKJJiTAiTjhbujqXyocXhUDKTspwEePdFzJwIOIN2J4/gLxu1fdR
-	OszrTGl/5hcQQjmh72CN4Np9RwfIMlQY51PtOEPZRBieG8C+/+LtH+kEEt9Agwp86ha4wU8H66L
-	dBcp9dyz36gcnoWYTQZVCesuBI5WWShzjWgyC5hJw5Ik3a38mqUu/XYS2wwf+xGdN4nIP5eD2kh
-	HJZbeK0yeNVL/eARmq/Pz1bLzncaTBYT6t3XiRR2cNZ4tdu3G76lFCm1IVHw5zHqOtG+pbob4RC
-	WsDsJGVWg5EMR2D2yYbkqzfbFE6tn/UJ19vlXbZOpqTdTXx4vIqTdjGCbkdraU+9HSHaZI7TJHI
-	NGwppollQu8OVxtkVeAivITmTxY2JMZ7nqgKTUOr/Mq2t1mHpX/2dZrRWtRauLR/uQQ9OO1pB9k
-	xZZ0jfvEC8n/WXYaTxDYhmbcbyTXoLcWRPHW3IKnCwWA0VVJzo2ZWRdrfbo6bAfoqVQPugbCSkn
-	WTa/HtZaxKQL63qyLxTOS7MZof74Ynhqu2LLmK1qUc9t1Cf0y7lDcsCq0XHGz1k5JE9z5m/HqKW
-	L9L9NhGLgBXOU0FWmVa4U0FTozZXQdYe3k6z+9Gx8TGv9ov3K
-X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
+        bh=GcU6hvaMdXBYJBHW+mNrf0vExhFOZ+DPFlYRCn/ev4A=;
+        b=a1BgOBpJurc9/bq5c5nmqrBLQ3n88txW3QQUOaWEAUHdKJPhFdnnJU6ZPDEodlsm/T
+         LTqOw/9m2qLkiWFFEYWx86985DBdA8CWgxXGrOvQj5P6cSSTpSz2/19mhjFrfEmFMwX5
+         lKiKuYJ0wN7MbqtcWweqpT6/PXLNfK1UJxzH8fu6COrLc3t64BUzYyJoUb6vxlUxsZ8z
+         pDYEUk6coPV+RELaUiBQLtBmLb9jn/nAbnkX/Vps47giMsebGR3dyRtMYUbZ9zVtPp2m
+         BTr2tAzXgecA83tEeM36hif51hkUgDmUIX2OFaNaC4DSBzSqGn9eYljWAC/EaavLGp3r
+         wmjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtC/B7jFyM6BCpaYgFf5AjsLzQNjEYIbwyxhIOGhmbjQ6xgLEoKUM8I+tbJrYqposGP0qyp4I1KVk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YMAQf5bxDyaCCphI8LNyDhj/JlEeI6BSu3WbhTsP66Lw0HFTY
+	xKIuLca2GxiX7FDYBI3rGBu3hxAEeATbfSDv6UMUBDNF4LJx0XQlNg+/NZn1lGyWH7g=
+X-Gm-Gg: AZFdTZeA/ihGM+SVUjFBTBGDuOqp0HPPW+WngPkra62jUikuGplHM/kulDHhIR9PuGr
+	kFDN5BDg20Mmal9uPj1pjeMcbaaSCNYNXyqxHYhrPr+lYG9eImHsuy36Rysv+zwtfUt5Zz+oQe7
+	//3Ryp6t5l+zgUy3OZZIH6rJGMqLtBc1yRm/nFWo9e9cNoowrcfaj8AcJ/QU81dIM00wCFH/n+e
+	qgZ/mDccLGLHyQ03Ug013kBWKEPlb9P4xyPQMLc0eh8VSbyrV6ze/+dRL+SeB4Jj6KPpJfqCbAR
+	SsA57Ci5GkGrqbhqilp9T2B5x1QjxnCNQ3XA20zkfw5Ns6UD7hrLHSDGF7U3UzMKrE9Q8Fblvw9
+	cUcH82yDBMIdPG5vekoHfNoj4sIqnsp6YOwAjhfKN5rt7zoBbli/UVXD3H0InKsZDpZ25pwwQQQ
+	8MqlGI34wvbh6Gn7mVVqA2vNB0Vqt62Jigeux5wuEv8JxC0O+OLnDGlYqIbJ/+CCZb1Ln5IEaaF
+	M/mGiO1vXvhYvt5KWGqLvNpSPmFSkEL9LnRcMMgxR/VTbvEy2OWP6NwtXJyBaHVnC6ry9hYDHwN
+	F3fXlY2UWcRCjGnqFHNjm+kXP8BdPZNZ
+X-Received: by 2002:a05:6830:441f:b0:863:f069:4b91 with SMTP id 46e09a7af769-8645bf03f0cmr3907287a34.11.1797014476107;
+        Fri, 11 Dec 2026 10:41:16 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf91f81sm50048a34.14.2026.12.11.10.41.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-Date: Fri, 11 Dec 2026 11:38:45 -0700
+        Fri, 11 Dec 2026 10:41:15 -0800 (PST)
+Message-ID: <c7875df7-7dfb-44d0-aa2d-dd04d13d7a72@riscstar.com>
+Date: Fri, 11 Dec 2026 12:41:14 -0600
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,80 +93,160 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
- Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
- Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
+Subject: Re: [patch 1/5] genirq: Prevent chained handler installation on
+ redirect interrupts
+To: Thomas Gleixner <tglx@kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>,
+ Fil Dunsky <filipp.dunsky@gmail.com>,
+ Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+ Mark Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Talel Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Herve Codina <herve.codina@bootlin.com>, Johan Hovold <johan@kernel.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-arch@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+References: <20261211162752.390735087@kernel.org>
+ <20261211163655.790324886@kernel.org>
 Content-Language: en-US
-In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Type: text/plain; charset=UTF-8
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <20261211163655.790324886@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
->
-> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
-> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
-> >> This is a device specific selftest driver, not a general purpose
-> >> userspace NVMe driver.  We're implementing low-level tests around
-> >> DMA memory copies and interrupt generation.  NVMe is an interesting
-> >> device for this as it has the potential to support p2p DMA and
-> >> migration.  It's also ubiquitous.
-> >
-> > As have others using spdk.  I'm not going to force you to use
-> > any particular infrastructure, but please do not add a user level
-> > nvme driver to the kernel tree.
->
-> I'd prefer not to depend on SPDK for two reasons:
->
-> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
->    isn't generally available in distros, CI environments, or
->    cross-compilation sysroots. kselftests need to be self-contained in
->    the kernel tree so developers and CI can build and run them without
->    external dependencies, across multiple architectures.
->
-> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
->    which is the exact layer VFIO selftests are testing. Our tests open
->    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
->    specific backing memory types, intentional DMA to unmapped IOVAs,
->    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
->    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
->    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
->    specific MSI-X vector.
->
-> For context, tools/testing/selftests/vfio/lib/drivers/ already has
-> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
-> NICs, and NV GPUs. None of them are general-purpose drivers; they just
-> implement the bare minimum needed to kick off DMA and fire an MSI from a
-> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
-> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
-> tests themselves stay device-agnostic and can run on whatever supported
-> PCI device a developer or CI machine happens to have.
->
-> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
-> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
-> were aware of that dependency. If you have any concern that symlinking
-> include/linux/nvme.h creates a maintenance burden for NVMe, we can
-> easily drop the symlink and keep the small set of NVMe spec definitions
-> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
-> nv_falcon does), so there is no maintenance impact for NVMe.
->
-> If your objection is something else, could you elaborate on what harm
-> you see in having this under tools/testing/selftests/vfio/?
+On 12/11/26 10:38 AM, Thomas Gleixner wrote:
+> Demultiplexed interrupts with affinity (redirect) support are executed
+> asynchronously and therefore can run into a situation where the first event
+> executes the handler on CPU A and in case of a new event (edge allows that)
+> a second instance is redirected to CPU B due to an affinity change. That
+> causes concurrent execution because chained handler lack re-entrancy
+> protection.
+> 
+> Regular interrupts do not have that issue because the flow handlers are
+> re-entrancy protected.
 
-Going to agree with Christoph on this one, what's the point of this? I
-checked the commit message, that also doesn't explain WHY this is useful
-at all. That's where I'd expect to see it. Also puzzled why networking
-has added a bunch of those, but don't see that at all as a reason to
-proliferate that.
+You don't say what the patch is actually doing, but what I see is:
+- You define a new function irq_setup_valid() to encapsulate checks
+   done for __irq_do_set_handler().  It ensures a chained handler has
+   a chip and does *not* allow an irq_pre_redirect callback.
+- For non-chained handlers, the new function ensures the handler or
+   (if there's hierarchical support) an ancestor has a chip defined.
+- You change the type to bool of the is_chained argument
+   to __irq_do_set_handler()
 
--- 
-Jens Axboe
+I have one more comment below.  This change looks OK to me,
+but I'll leave it to others to provide a proper Reviewed-by
+tag.
+
+					-Alex
+> 
+> Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+> ---
+>   kernel/irq/chip.c |   74 +++++++++++++++++++++++++++++-------------------------
+>   1 file changed, 41 insertions(+), 33 deletions(-)
+> 
+> --- a/kernel/irq/chip.c
+> +++ b/kernel/irq/chip.c
+> @@ -943,39 +943,47 @@ void handle_percpu_devid_irq(struct irq_
+>   		chip->irq_eoi(&desc->irq_data);
+>   }
+>   
+> -static void
+> -__irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
+> -		     int is_chained, const char *name)
+> +/*
+> + * Validate that there is a valid interrupt chip installed.
+> + *
+> + * Chained handlers require that the outermost chip is set up when the handler
+> + * is installed because the interrupt is immediately started up.
+> + *
+> + * This is critical for hierarchical domains because the outermost chip is the
+> + * last to be installed. This catches the case where a domain in the inner
+> + * hierarchy tries to install a chained handler.
+> + *
+> + * It also ensures that the outermost chip is not supporting interrupt
+> + * redirection for affinity management when a chained handler is installed,
+> + * because chained handlers lack re-entrancy protection.
+> + */
+> +static bool irq_setup_valid(struct irq_data *irqd, bool is_chained)
+>   {
+> -	if (!handle) {
+> -		handle = handle_bad_irq;
+> -	} else {
+> -		struct irq_data *irq_data = &desc->irq_data;
+> -#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+> -		/*
+> -		 * With hierarchical domains we might run into a
+> -		 * situation where the outermost chip is not yet set
+> -		 * up, but the inner chips are there.  Instead of
+> -		 * bailing we install the handler, but obviously we
+> -		 * cannot enable/startup the interrupt at this point.
+> -		 */
+> -		while (irq_data) {
+> -			if (irq_data->chip != &no_irq_chip)
+> -				break;
+> -			/*
+> -			 * Bail out if the outer chip is not set up
+> -			 * and the interrupt supposed to be started
+> -			 * right away.
+> -			 */
+> -			if (WARN_ON(is_chained))
+> -				return;
+> -			/* Try the parent */
+> -			irq_data = irq_data->parent_data;
+> -		}
+> -#endif
+> -		if (WARN_ON(!irq_data || irq_data->chip == &no_irq_chip))
+> -			return;
+> +	struct irq_chip *chip = irqd->chip;
+> +
+> +	/*
+> +	 * Chained handlers require the outermost chip to be there and not
+> +	 * redirect enabled
+> +	 */
+> +	if (is_chained)
+> +		return chip && chip != &no_irq_chip && !chip->irq_pre_redirect;
+> +
+> +	/* At least one valid chip must be available independent of @is_chained. */
+
+s/ independent of @is_chained//
+
+Nice that there's no need for the #ifdef.
+
+> +	for (; irqd; irqd = irqd_get_parent_data(irqd)) {
+> +		chip = irqd->chip;
+> +		if (chip && chip != &no_irq_chip)
+> +			return true;
+>   	}
+> +	return false;
+> +}
+> +
+> +static void __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
+> +				bool is_chained, const char *name)
+> +{
+> +	if (!handle)
+> +		handle = handle_bad_irq;
+> +	else if (WARN_ON(!irq_setup_valid(&desc->irq_data, is_chained)))
+> +		return;
+>   
+>   	/* Uninstall? */
+>   	if (handle == handle_bad_irq) {
+> @@ -1021,7 +1029,7 @@ void __irq_set_handler(unsigned int irq,
+>   		       const char *name)
+>   {
+>   	scoped_irqdesc_get_and_buslock(irq, 0)
+> -		__irq_do_set_handler(scoped_irqdesc, handle, is_chained, name);
+> +		__irq_do_set_handler(scoped_irqdesc, handle, !!is_chained, name);
+>   }
+>   EXPORT_SYMBOL_GPL(__irq_set_handler);
+>   
+> @@ -1032,7 +1040,7 @@ void irq_set_chained_handler_and_data(un
+>   		struct irq_desc *desc = scoped_irqdesc;
+>   
+>   		desc->irq_common_data.handler_data = data;
+> -		__irq_do_set_handler(desc, handle, 1, NULL);
+> +		__irq_do_set_handler(desc, handle, true, NULL);
+>   	}
+>   }
+>   EXPORT_SYMBOL_GPL(irq_set_chained_handler_and_data);
 
