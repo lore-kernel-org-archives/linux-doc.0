@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952862;
-	b=G1r+vFZkItiGnqt6PZ1nWFaIEv4s8DxxuHRzndAbOmEpRuCz670fgugAgpPb6CWIV8ka
-	 TNsgR1b2/fB3Cx/UxMtfO9e76C04lesHLpsS5O9BzSvT6jdICKMimOBY9bYMtzECA2gGL
-	 U+IXuaJzXNA+BAAYPn3FQO9Sj2CwqQ83FxOR2e2oH8YBG9tTJcX21jtT9tOvLREK+uPlP
-	 ftPgjs6EW4KBgVIQ47Enw7qE44rNVv1gXjjlYEHHn2VEWcReatFFExvcj/drt43hsHt2W
-	 w1jtPeLlTBqfz2HQxYqkW6ocN7P/TdrI9dlHhKWWGOaiZ4EBZCfBA7O2/p8JI3eeHsw==
+	t=1796953580;
+	b=Zukk5NO6/vonkGbO9f0Di+AArmwMHS0LQ46IO1TKZdEBxN5D91pJ7wUS+Lcn7PKW5eoW
+	 8zIjrrGzTwGm/7r+leswq8p3ouF7pzBMT9KwF53Z5jM9AAYqpE9YJY//KceodXruZ7aAs
+	 obk3bQ0OurROFRtRSDSu/91ovdaWyJkHMg94yibpJx7JBkZwrhMsZfyQqNtl3S/cUAxy1
+	 /IeUlIu9PSxtACTacHUetLIns49mTrOIhltdTra53WC/fI7kr0IEQQtn2RP20+xV5ZUWn
+	 0P/E8FD4GabJCCUha/4FwrhdRMpzfj7XSwGK6B3CUGSHOOGrmk9rhAOG2PSrM0rxUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-	b=iWcXcUfFlSA2lGCLdqu22MTcBkHFp3V8Lk1AxDrQ9fPN5M1yCjUttlYduX8uqSYXE2Y1
-	 I7V5n1qdVFvDJOZZVqBKVXCTMjr4dj5ypam8Hcqen0/Ov59R0xvav8ZdNtwuzYM7+0S/o
-	 s5JMFMEy8dAt7S2sr+u+7Yd/1sXszPAwAC82YImOg8b2V7yrxBxtp0os9M0X9gS2V1zKK
-	 y05o9N/fr/lfsUn8GTjyyzq5Zgq5oe8S+d7V75gHNdT02vMXe91SuYF/0w4q+AtQH3bho
-	 7GY29CJ3AIWVL9eMF0S4ciIqJv61o84e7ahWd1mQQo7YfSFRyqFRM2Pc1A0SxQ+zPPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953580;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Date:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=Xks+LROJbiU/GEmRzu9FkfrnUKx8jNpzQCivRaKPUTg=;
+	b=z+FVloy2N7yU/UDPMY6Xfj3TVEgX2ZCKjyNtoSykOi57VCNiGWhXhujT/BJjWICDJxAt
+	 dYMCTrRirWC0OtkugAWNvwdunaerMcLXIV48M78eTdZRRxqmT8Cn74la4t34Xv51/dDvO
+	 L+2YvzqQuOdjK6vwggCH01jmtHi4I0BRUjVRQmX1JwuJEo6EaJmc34qLZCPiymurB+gmP
+	 ycq7MzX08VTtHjHDFgqNeY5abSKijz3w7Wc7l5p4gDm2Z5CTmOH6H+nfggXoxdOyVnzoy
+	 CSxhappNHQ+CZ6Y5u0Ed4cVwKXVFCocybIjtWH3QMUApz3Iwa6OC2ghpTHOdHF93yHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLnE7S5+;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ktxHXm+e;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4963D606A329
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4963D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E853606A31D
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E853606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLnE7S5+
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f48795so1535429c88.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:34:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952861; x=1797557661; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-        b=FLnE7S5+cDTn2Ul2DMyR3MmXY7hGWkXjvosVHx0Fj0468EZysiQ5T55eMdivliy4nJ
-         KL3mJLY5w8TNm4LcEJ7+5P3hDMZmJ7oLiA1PVgHZ2pG+uuZmzVHBx6C/a41Cm8pZq2fI
-         OwIlijpCIimf07AHEujsAFRBETx4/IXUKFa5eqQizy4NbVZchOy1idQluO7LhRT501SL
-         CqI00A6274L3gCeFpFiu8HOvvzJe8k0YJYza8ZQ8kMsJaJw+bI4MFpPOrE/S2jkMgvwH
-         HXadzBNsg0PLzyQ4w7ztnT7TLQSqKiKaqv9utSBiboz/Iz9L8daa5hZGcN/SBLNKJb2+
-         uN6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952861; x=1797557661;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-        b=uukX79pmELFUN+q6UAz9wbedCWB5w4EE6QCssv3ia+H/VYdgFeBZUJ1GRl+uuPzAG8
-         hZdoBm1CNgvRvo3S2OkbjN7gR0j5hgzHZxEDqxYB+iozKxWjGoqPmy/kvcuTknDXeUlI
-         NOpJu7Gya40+OpjHIIANVMmvLQfr7MDHHtkwHFppcoX1TTuo/bgMsHhlZBGKF8j1tlwZ
-         NlZDhoX/lLnhHjmwiv15P+g9Js946NLp2OQYQWR48ySDaTvfDeF2gP5Zfx3VzZf+ykhG
-         9YYseGTG2xGcBcV5skgnGkNCJqrg7tDjz8/dfW4ZGaTXehKW6hlhrP8H6zZMmn0Y2Yhm
-         FkoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFzcVXbZi8SNbXA7zVqgbDhevJ1BtNAzHOl2OV9IYuLRjCbu6I4HCRn14kUxugP31IOLdfGJiiAhHM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TGOeoCNbuACSFZ6qV4vMuowptI6MedaShLqK8uKrLxrrpS+OW
-	HCaNsqjIJccl62ELdDRo8RRZwYnVZlwZsvSxp6dkW92r065pl0fg+1QdyuCPuIPZo7PNBMokM84
-	ckyS2Squ06htqSw==
-X-Received: from dldyr14-n2.prod.google.com ([2002:a05:701b:450e:20b0:1b5:9bda:4c97])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:cc55:10b0:1b6:15cc:b7ef with SMTP id a92af1059eb24-1b615ccbe27mr648547c88.25.1796952860308;
- Thu, 10 Dec 2026 17:34:20 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:20 -0800
-In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ktxHXm+e
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHnpE81229376
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:46:19 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=Xks+LROJbiU/GEmRzu9FkfrnUKx8jNpzQCivR
+	aKPUTg=; b=ktxHXm+eB2uaiXy6GKu0yqTOgaF7s1OvipmndrFWWwghqSMWZYDxM
+	w+PqxYPGrc7F92dhKoSYjJxspbT1o3h0U5ciDxiMUg5RJd4lK9A0ddcHezD522a+
+	juB7f3k9H6vToUfq/hKPd/hIeKwRM++U4Sl3F5S3z526B/oXmXZQdwk3aqOoIDex
+	RZT5xwVjBd1khjfpq8x7L2R4tH/+x2TH60MIoQzoRLw+uvO3HoUs+TqdIROGjR+T
+	86LQAe+eLKiuhmlR2j4d3dmMl5aCB4vRHmAr08a746m6ee7jF229DVv3ZzMp0VAU
+	R2T57CWn8SgEXo/iLUc6lPqrahBJ2RjPw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfr376mxr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:46:19 -0800 (PST)
+Received: from twshared108295.02.prn6.facebook.com (2620:10d:c085:208::f) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 11 Dec 2026 01:46:18 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id 0A00A3176920B; Thu, 10 Dec 2026 17:46:10 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: Ian Bridges <icb@fastmail.org>
+CC: <mike.michalo@gmail.com>, <linkinjeon@kernel.org>,
+        <senozhatsky@chromium.org>, <tom@talpey.com>,
+        <chenxiaosong@chenxiaosong.com>, <ematsumiya@suse.de>,
+        <linux-cifs@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] ksmbd: add AES-GMAC signing support
+Message-ID: <20261210155853.54c49c62af02@meta.com>
+In-Reply-To: <20261103171742.18816-1-icb@fastmail.org>
+References: <20261103111453.84804-1-mike.michalo@gmail.com>
+	<20261103111453.84804-3-mike.michalo@gmail.com>
+	<20261103171742.18816-1-icb@fastmail.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,322 +81,45 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211013215.2443888-10-wusamuel@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-18-wusamuel@google.com>
-Subject: [PATCH v5 8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
-From: Samuel Wu <wusamuel@google.com>
-To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Dec 2026 17:46:10 -0800
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAwNiBTYWx0ZWRfXzOAmAP1EGlVl
+ oi9uU3y5wnwVDDLOnAiWnVWxCJPfSpryEEnbqX4EttfzMm+gYj6X6P0gu0pEHMACumi3phEs1SN
+ OeXAmY7ksa2jdWYH4vDJHawOvY+B84PP23bxkFUT9j4A1ufr5Z8CHS9Nh39VuJBjHrnhGS7isor
+ 7Dovf9SqxU+IsjDMk74GkmegcDRS21Xrxo61wwqoc8TKL3XtqC6XxE/35qc6w6esKTFqbpCnBy/
+ KeJyCad42udAT1R61lokrMJLkH5Anf9rI2G5SS/PSIPutMFjB2MmSIDYyaLQ5HT/X9r9Wng+EKE
+ lTWSNxzGpWrMBBSwboGbxehGvvhrudqsRNUJ2p/rYRKvsAj/SePE3/3u+aRnLzz7JBZuJec5jeH
+ WL4zMxBBBbmeYp7csriX8USeF5HOaNK4Oq6FFBreb2gD+5K9a/Z3zoBWK7NrLd9U9zSSbNFNE8d
+ D8ExgurO7BsxvMAW+wQ==
+X-Proofpoint-GUID: JjDaVRAeFR1_IZYpQDGOtzp7ThSLSTT-
+X-Proofpoint-ORIG-GUID: JjDaVRAeFR1_IZYpQDGOtzp7ThSLSTT-
+X-Authority-Analysis: v=2.4 cv=f5bdl+yM c=1 sm=1 tr=0 ts=6b1b55eb cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=hGzw-44bAAAA:8
+ a=FMa-wb9QxI8EZPyzGBEA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=zZCYzV9kfG8A:10 a=HvKuF1_PTVFglORKqfwH:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAwNiBTYWx0ZWRfX5utSzjw9YZnR
+ vsuPQDs9np7Io627tNAHLJlf1JHdvaN8i0eBmXBRcSFMKKUenR8yrxSs0UuRn1mBXpOBQegZcIE
+ X1coOg/aPfoJza2HkZd7FTqNPj+KmvQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-Test KALLSYMS_QUERY_BY_NAME and KALLSYMS_QUERY_BY_ADDR against the
-/proc/kallsyms text: exact and prefix names, iteration with pos and
-retry after -ENAMETOOLONG, query_module, vmlinux and module symbols,
-struct size extension, and invalid input. Skip if the ioctls are
-missing or addresses are hidden.
+Hi Ian,
 
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Signed-off-by: Samuel Wu <wusamuel@google.com>
----
- tools/testing/selftests/proc/.gitignore       |   1 +
- tools/testing/selftests/proc/Makefile         |   1 +
- .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++++++++
- 3 files changed, 250 insertions(+)
- create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
+Samba's 10 December 2026 advisory for CVE-2026-126983,
+https://www.samba.org/samba/security/CVE-2026-126983.html, describes
+the same two problems: signed error responses to unverified binds, and
+nonce reuse across multichannel binds because the bound connections
+share one signing key and restart MessageIds. It states that the bind
+case cannot be fixed without a protocol change, and Samba removed
+AES-128-GMAC from both client and server. If ksmbd adds GMAC, it should
+land only after the verify-before-sign series and with the bind-reuse
+problem acknowledged, or not at all until the protocol gets a
+per-channel nonce.
 
-diff --git a/tools/testing/selftests/proc/.gitignore b/tools/testing/selftests/proc/.gitignore
-index 0f0f025efcee..15407446073c 100644
---- a/tools/testing/selftests/proc/.gitignore
-+++ b/tools/testing/selftests/proc/.gitignore
-@@ -4,6 +4,7 @@
- /fd-003-kthread
- /proc-2-is-kthread
- /proc-fsconfig-hidepid
-+/proc-kallsyms-query
- /proc-loadavg-001
- /proc-maps-race
- /proc-multiple-procfs
-diff --git a/tools/testing/selftests/proc/Makefile b/tools/testing/selftests/proc/Makefile
-index baaf517e18b9..24f153ca0598 100644
---- a/tools/testing/selftests/proc/Makefile
-+++ b/tools/testing/selftests/proc/Makefile
-@@ -32,6 +32,7 @@ TEST_GEN_PROGS += proc-multiple-procfs
- TEST_GEN_PROGS += proc-fsconfig-hidepid
- TEST_GEN_PROGS += proc-remove-polled
- TEST_GEN_PROGS += proc-sysctl-readdir-churn
-+TEST_GEN_PROGS += proc-kallsyms-query
- TEST_GEN_PROGS += proc-pidns
- TEST_GEN_PROGS += proc-remove-slow-sysctl
- TEST_GEN_PROGS += proc-remove-slow-config-reader
-diff --git a/tools/testing/selftests/proc/proc-kallsyms-query.c b/tools/testing/selftests/proc/proc-kallsyms-query.c
-new file mode 100644
-index 000000000000..10c75a8ec457
---- /dev/null
-+++ b/tools/testing/selftests/proc/proc-kallsyms-query.c
-@@ -0,0 +1,248 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Tests for the KALLSYMS_QUERY_* ioctls on /proc/kallsyms */
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <unistd.h>
-+#include <linux/fs.h>
-+
-+#include "kselftest.h"
-+
-+#define PTR(p) ((__u64)(uintptr_t)(p))
-+#define PREFIX "vfs_"
-+
-+static char name_buf[512];
-+static char mod_buf[64];
-+
-+/* Expected values, from the /proc/kallsyms text */
-+static struct {
-+	unsigned long long vfs_read_addr;
-+	bool vfs_read_found;
-+	unsigned int prefix_cnt;	/* vmlinux names with PREFIX */
-+	unsigned long long mod_addr;	/* module text symbol, or 0 */
-+	char mod[64];
-+} ref;
-+
-+static void scan_text(void)
-+{
-+	FILE *f = fopen("/proc/kallsyms", "r");
-+	unsigned long long addr;
-+	char line[1024];
-+	bool plain_name;
-+	char name[513];
-+	char mod[64];
-+	bool vmlinux;
-+	bool module;
-+	bool text;
-+	char type;
-+	int n;
-+
-+	assert(f);
-+	while (fgets(line, sizeof(line), f)) {
-+		/* 3 fields for vmlinux, 4 if the line ends with [module] */
-+		n = sscanf(line, "%llx %c %512s [%63[^]]]",
-+			   &addr, &type, name, mod);
-+		/* A longer name would be cut and parsed as vmlinux */
-+		assert(n >= 3 && strlen(name) < sizeof(name) - 1);
-+		vmlinux = n == 3;
-+		module = n == 4 && strcmp(mod, "bpf") &&
-+			 strncmp(mod, "__builtin__", strlen("__builtin__"));
-+		text = type == 't' || type == 'T';
-+		plain_name = name[0] != '.' && name[0] != '$';
-+
-+		if (vmlinux) {
-+			if (!strncmp(name, PREFIX, strlen(PREFIX)))
-+				ref.prefix_cnt++;
-+			if (!ref.vfs_read_found && !strcmp(name, "vfs_read")) {
-+				ref.vfs_read_addr = addr;
-+				ref.vfs_read_found = true;
-+			}
-+		} else if (module && text && plain_name && !ref.mod_addr) {
-+			ref.mod_addr = addr;
-+			strcpy(ref.mod, mod);
-+		}
-+	}
-+	fclose(f);
-+}
-+
-+static struct kallsyms_query_sym bufs(size_t name_len, size_t mod_len)
-+{
-+	return (struct kallsyms_query_sym){
-+		.sym_name = name_len ? PTR(name_buf) : 0,
-+		.sym_name_len = name_len,
-+		.sym_module = mod_len ? PTR(mod_buf) : 0,
-+		.sym_module_len = mod_len,
-+	};
-+}
-+
-+static struct kallsyms_query_by_name name_q(const char *name, const char *mod,
-+					    struct kallsyms_query_sym *sym)
-+{
-+	return (struct kallsyms_query_by_name){
-+		.size = sizeof(struct kallsyms_query_by_name),
-+		.query_name = PTR(name),
-+		.query_module = PTR(mod),
-+		.sym = PTR(sym),
-+		.sym_len = sizeof(*sym),
-+	};
-+}
-+
-+static struct kallsyms_query_by_addr addr_q(unsigned long long addr,
-+					    struct kallsyms_query_sym *sym)
-+{
-+	return (struct kallsyms_query_by_addr){
-+		.size = sizeof(struct kallsyms_query_by_addr),
-+		.query_addr = addr,
-+		.sym = PTR(sym),
-+		.sym_len = sizeof(*sym),
-+	};
-+}
-+
-+static int by_name(int fd, void *q)
-+{
-+	return ioctl(fd, KALLSYMS_QUERY_BY_NAME, q) ? -errno : 0;
-+}
-+
-+static int by_addr(int fd, void *q)
-+{
-+	return ioctl(fd, KALLSYMS_QUERY_BY_ADDR, q) ? -errno : 0;
-+}
-+
-+int main(void)
-+{
-+	struct {
-+		struct kallsyms_query_by_name q;
-+		__u64 extra;
-+	} qx = {};
-+	struct {
-+		struct kallsyms_query_sym s;
-+		__u64 extra;
-+	} sx = {};
-+	struct kallsyms_query_by_addr qa;
-+	struct kallsyms_query_by_name q;
-+	struct kallsyms_query_sym sym;
-+	unsigned int cnt = 0;
-+	__u64 first_pos = 0;
-+	char name[512];
-+	__u64 size;
-+	__u64 len;
-+	int err;
-+	int fd;
-+
-+	fd = open("/proc/kallsyms", O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		ksft_exit_skip("open(/proc/kallsyms): %s\n", strerror(errno));
-+	scan_text();
-+	if (!ref.vfs_read_found)
-+		ksft_exit_skip("vfs_read is not in /proc/kallsyms\n");
-+
-+	/* Exact name in vmlinux, with name and module buffers */
-+	sym = bufs(sizeof(name_buf), sizeof(mod_buf));
-+	q = name_q("vfs_read", "vmlinux", &sym);
-+	err = by_name(fd, &q);
-+	if (err == -ENOTTY)
-+		ksft_exit_skip("KALLSYMS_QUERY_BY_NAME is not supported\n");
-+	if (!ref.vfs_read_addr) {
-+		qa = addr_q(0, &sym);
-+		assert(err == -EPERM && by_addr(fd, &qa) == -EPERM);
-+		ksft_exit_skip("kallsyms addresses are hidden\n");
-+	}
-+	assert(!err);
-+	assert(sym.sym_addr == ref.vfs_read_addr && sym.sym_size > 0);
-+	assert(!strcmp(name_buf, "vfs_read"));
-+	assert(sym.sym_name_len == sizeof("vfs_read"));
-+	assert(!mod_buf[0] && sym.sym_module_len == 1);
-+	size = sym.sym_size;
-+
-+	/* Prefix: one match per call with pos + 1, until -ENOENT */
-+	q = name_q(PREFIX, "vmlinux", &sym);
-+	q.query_flags = KALLSYMS_QUERY_NAME_PREFIX;
-+	sym = bufs(sizeof(name_buf), 0);
-+	while (!(err = by_name(fd, &q))) {
-+		assert(!strncmp(name_buf, PREFIX, strlen(PREFIX)));
-+		if (!cnt++)
-+			first_pos = q.pos;
-+		sym = bufs(sizeof(name_buf), 0);
-+		q.pos++;
-+	}
-+	assert(err == -ENOENT && cnt == ref.prefix_cnt);
-+
-+	/* -ENAMETOOLONG sets pos and both sizes; a retry succeeds */
-+	sym = bufs(1, 2);
-+	q.pos = 0;
-+	assert(by_name(fd, &q) == -ENAMETOOLONG && q.pos == first_pos);
-+	assert(sym.sym_module_len == 1);
-+	len = sym.sym_name_len;
-+	sym.sym_name_len = sizeof(name_buf);
-+	assert(by_name(fd, &q) == 0 && q.pos == first_pos);
-+	assert(sym.sym_name_len == len && strlen(name_buf) + 1 == len);
-+
-+	/* No match */
-+	sym = bufs(0, 0);
-+	q = name_q("__no_such_symbol__", NULL, &sym);
-+	assert(by_name(fd, &q) == -ENOENT);
-+
-+	/* BY_ADDR inside vfs_read */
-+	sym = bufs(sizeof(name_buf), 0);
-+	qa = addr_q(ref.vfs_read_addr + 1, &sym);
-+	assert(by_addr(fd, &qa) == 0 && !strcmp(name_buf, "vfs_read"));
-+	assert(sym.sym_addr == ref.vfs_read_addr && sym.sym_size == size);
-+
-+	sym = bufs(0, 0);
-+	qa = addr_q(~0ULL, &sym);
-+	assert(by_addr(fd, &qa) == -ENOENT);
-+
-+	/* Module symbol: BY_ADDR and BY_NAME with query_module agree */
-+	if (ref.mod_addr) {
-+		bool found = false;
-+
-+		sym = bufs(sizeof(name_buf), sizeof(mod_buf));
-+		qa = addr_q(ref.mod_addr, &sym);
-+		assert(by_addr(fd, &qa) == 0 && sym.sym_addr == ref.mod_addr);
-+		assert(!strcmp(mod_buf, ref.mod));
-+		strcpy(name, name_buf);
-+		size = sym.sym_size;
-+
-+		q = name_q(name, ref.mod, &sym);
-+		sym = bufs(0, sizeof(mod_buf));
-+		while (!(err = by_name(fd, &q))) {
-+			assert(!strcmp(mod_buf, ref.mod));
-+			if (sym.sym_addr == ref.mod_addr) {
-+				assert(sym.sym_size == size);
-+				found = true;
-+			}
-+			sym = bufs(0, sizeof(mod_buf));
-+			q.pos++;
-+		}
-+		assert(err == -ENOENT && found);
-+	}
-+
-+	/* Larger structs with a zero tail are accepted */
-+	qx.q = name_q("vfs_read", NULL, &sx.s);
-+	qx.q.size = sizeof(qx);
-+	qx.q.sym_len = sizeof(sx);
-+	assert(by_name(fd, &qx) == 0 && sx.s.sym_addr == ref.vfs_read_addr);
-+
-+	/* Unknown flags and mismatched buffer pointer/length */
-+	sym = bufs(0, 0);
-+	q = name_q("vfs_read", NULL, &sym);
-+	q.query_flags = 1ULL << 63;
-+	assert(by_name(fd, &q) == -EINVAL);
-+	qa = addr_q(ref.vfs_read_addr, &sym);
-+	qa.query_flags = 1;
-+	assert(by_addr(fd, &qa) == -EINVAL);
-+	sym = (struct kallsyms_query_sym){ .sym_name = PTR(name_buf) };
-+	q = name_q("vfs_read", NULL, &sym);
-+	assert(by_name(fd, &q) == -EINVAL);
-+	sym = (struct kallsyms_query_sym){ .sym_module_len = sizeof(mod_buf) };
-+	assert(by_name(fd, &q) == -EINVAL);
-+
-+	close(fd);
-+	return 0;
-+}
--- 
-2.56.1.987.g2ec0ab4260-goog
+James
 
