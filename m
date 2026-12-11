@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974858;
-	b=ILjnnmEtBSdxII3SZuFto0FayBxCoIe9A6Ot+eYnrCM1G3Qi7CIE7V39YC71f4m3eUQg
-	 NToo8ssD02JljAOJYA/7fL1iA5BBLPpBeAQ2UsZo0sBI9mePS6LFUOqj4ZyMwd8THjJm6
-	 rxZ7JUcXoM5KQjR6ivoYUxZB7j0LMr2+6JbTRYx5aww2B8+32wfrrzllpEBmkQ5okyAdl
-	 osB92NvFkHk6X3Kqh5MGTAYaYxdzEElhLQJQXkv+JG0VdrB/W0RcOSHf35bo0LRxIuD9t
-	 OX6mS+wrP6Rjg2QDZPsiFxxzQg127xQqKku03B2BfLhWQxzI9w2oUWmMtCqjuPS7wQg==
+	t=1796974861;
+	b=NZ8uH7SYh4/g2SgM5/7LzW2JLFUL17lRnrYF2RLptBTZ+uaxprrKJUJAfnsltOe6AVxJ
+	 Hccbv80VFhCb18i2/C4DmQmnEFBusWcERyk12cJyac3iOypyZjQ1aWE8DYk9R3uPtyR8/
+	 K0Zx3EBfze/AZTObZLKyMOd0OY2+QRvo0u/yuD2As4uNyFDB6r7Obvyuu6DlFdS/uqlH8
+	 ZjWIxrrTmTKyjV0Dz1UL6CUItkMxtAMvNtHnKojbvDhrj7MIQAxGwu90WvJtoJwdHnnVW
+	 7HryNyn1wECM+GhGTZaYen4FBoK0RkqOhbFcw6uqc6h3K7aRy5LWTwg5P9DZ1kCTbfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4/TWFBwde96/qrfSG9Ush2t6WNHxSoPuuVbTLITKNPg=;
-	b=VGnVVvEhWM0tVNMgfs+E0yZt0Njp3SuxhtllF982FgD+RO+m409vXBGPf7Wx16mpdXxs
-	 3SPXHtLgySRdst6QQtrt7DmxOxQ3x/XU/8oD5NFsDxSDNFPyF4+JOx2Syl/4BlVQXOGUu
-	 yqy915fA4kFnSF/OGkuk0ItxoI5r7ubtP22tJurtAAH3ZCycpRad3E5eudoGsKEXJ66qL
-	 QL2Vf2yrbtT+4uTCH35o6s6VS+SKjhAToF9KQ+D90pged5xuBuschEuy8d/iPjKwh6nl4
-	 hGAWvIUez256VghRk+Bp3b3vZpUg8DRN8ERLUsr4bSq3I4q3dGrb+nmISvcM66OcYuQ==
+	bh=tl0oQl6xxiwLuvtpM/4YT4NrJpQCWTMcB1GgvQlJ7/E=;
+	b=moX+Hi+vJf2yT3DztNicaz/B6D6t23WTyvllSof+zcg/T5SpOPowyHvl7FTa7hm1ZOIQ
+	 BZJgWzcd0XmtWK9XssHuVggq8PjdLqruOJBAbOCryIZHNUAvg7exA6zm1bduMuUTz5/qk
+	 tY0rSAlFuJJrVzRVev+wUP9ebXFnXMqPS45d+KgQ2h4JWN6Q8UuFji9G8xUgw8w0+7wIL
+	 OCo8wJ7wUF+JYG5Qg/IBtyMFZnMKDyEH+l4hTwTSznWHBS5d6V7P019INjHnika/p+s+E
+	 2q2Zx39Lo6C99FnvIUD2Ys1tOIVbJ3P+9wrAdKHmSsI1p+XhCG6ZKr0W2+2lUk9SXmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kyFqe+1N;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxNmLivv;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEF5606A69E
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 07:40:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEF5606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D39606A686
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 07:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D39606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kyFqe+1N
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso357734f8f.0
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 23:40:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxNmLivv
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso2932845e9.2
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 23:41:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796974856; x=1797579656; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796974860; x=1797579660; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4/TWFBwde96/qrfSG9Ush2t6WNHxSoPuuVbTLITKNPg=;
-        b=kyFqe+1N24GwjsrxakM2WyJvAKbvtD5H5dRbpdza7DS+/4kva7EAheD6If0ZX/LN7/
-         j0vc2XVkelnaugOPFU6deM47lIaJXUfU4ersJgDb1sPO2HeVYmsi+DPDnJf2bssnZIVo
-         uGaqUhpRsc8w6HTE6m9nF3AvTer7J9FBfN7V7vnf+gpTmxIurmbA7UMEfMcLXqcCzR7R
-         cc07yGBDzvEbi99notIOdtsKUdNWtfX6NpnbrDjHozcrDbqjN+JRH7PiP9FsZMUOgX14
-         pEwNVGzEXqfR93yVFixDkFHastrNGiRMaZXZYFqPpLpDsRqVvdBBIOuVAAxr92Ci87sd
-         bKbg==
+        bh=tl0oQl6xxiwLuvtpM/4YT4NrJpQCWTMcB1GgvQlJ7/E=;
+        b=dxNmLivvf8Rl+Bn9MMZbR0Tr6EqOBiUqFy6ZppgCiDk6XvnAPtXeA7QQwDJcCL7Ey3
+         n3Tj5OB3YQH/OpZ4jmJcTaGWRmGSs3xVBgQ0zx4ed5jH27MaEHk8nqI0kcQwsRazuBEq
+         U4ejPSL9Z4JoO3dHct38Xy7nEePi1v8+3fQs3n3TwfFnSe7w6UKzjjaM1luuhfz93YxD
+         DuC6fZzGgAbIRgoIOPZgiPLqDZIMA/AgKtuIDzxjWnVs/E3V/gRcTGi9ekf8HNCAxTHj
+         jKOr1i26bX2K7EpOzDf45Gbn0w43CKNhcpVA7Dc6GXd8EGLBHQveAIbm0Y8hh2hfVmam
+         1SuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974856; x=1797579656;
+        d=1e100.net; s=20260707; t=1796974860; x=1797579660;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4/TWFBwde96/qrfSG9Ush2t6WNHxSoPuuVbTLITKNPg=;
-        b=WxV/1gKqEhePth3Qr3RyQe1Z0IemZaW2/I9O0qegFuI5pV5zFc8bzc5xQAfp55bRFR
-         U9ohgQVrKXxkpya1DqLNCBp2E2em51Uj+M3RD3yDVfaYxqBg+fNAQ25ZJVS3+VBEwOdW
-         /OKrq3+MCbJOshUEVKs2qzQCNcegyMgUSK19JyywH9G/YVa6WzM8wr3OOzOkWjQJTRpd
-         PFekAOgknHZsV5Oe9jfT/Jis9eeEfsxBDDQdPGMSBq0X77HNP4VdXq/Tu17xzN0j6OpB
-         hKZ6BkxKGKKlGAYxvxI+42u/Lv0tLhem2ui5egMzkRPWUFZOBRJ/TpdJKaU/Vimd/x5g
-         zSkg==
-X-Forwarded-Encrypted: i=1; AL+hErEBFGMBanDyiLzubgM8+FvS3TDG1axZ4LW1jFGWkYJI695pngAYCPBixDS0Q0fh3reBSJENGzjwBpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxPvl2vOPFAYYX5NPMa4Fsh2dhJf4RJtcKB3YN7P2ZhBJsPHxm
-	rlOoY5tDSZ1OK3ayEQfHTeXrm9nrSALCRivAz2fy21IWGqvCoA6dFg+t
-X-Gm-Gg: AZFdTZfOgU2mO9uwSsb6j0LSKpWtF7j7LKkJH+qNSbBvsgkriROovorZmmxtzVEJiGV
-	+wCwoNJdRHgIQWgJ4jASsPkdKUFGqJL4sivBwo2tI/ROyLt0a/VVuyhez1ql3H0b0bFZ7oxRPY8
-	K0GKZCXMBwsmD7t7jsWdVhlUvQH/Qbi0Ei+ZubzKpCorUxmVR17Rz3fGuS5dXe3+EUA3NCz4IZ2
-	dcnD2LKXQDa6mIhecTvADRJuZYCEWRcEL2VH7xxtQaZ2BNrEWExWDa5JoI+lDP2lVlBbcj8dOku
-	boeW/QS/GN+ptLwh/U6j3V9luyFBJROUJwWf3eQ25to0riY+m4QRT3KIjXdjxL+WtaAn9suXTN1
-	tnaiBGRop34gYuZjyuOu2G/eFyFuPwDUSwkE0G5o0jc86DnnE7QJnhJON8fxLGdsQV/lfnOPVVo
-	70X9r7byvFlYEGp77HFnglubTCfNJ4mBDcIwlY5gWcqxFNDe0T987uNFTef26iT15JykYY2UqXn
-	MR7YmxX3ScMSOcL1rC6Cn94mUEZAVpEonc2nbL6SRCNzTagLeA/CuZM9yS9Ro+07rp6NN44wwSs
-	Vf8DUja6aFVYxebBsjUBAmurAwkD39YyXxDWz4rb/Yw0LFadqMtXvCSAWEI=
-X-Received: by 2002:a05:6000:4518:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4e33f6ef4d3mr1486030f8f.33.1796974856296;
-        Thu, 10 Dec 2026 23:40:56 -0800 (PST)
+        bh=tl0oQl6xxiwLuvtpM/4YT4NrJpQCWTMcB1GgvQlJ7/E=;
+        b=hrmDjVFgaD3e/ksgWLxnlbo8CzWJc2WLFlPEvMXkssaoAdlSH/PR2tm2ow1JaAEfN4
+         kprLesh9OicBWpU2n1CaJGr4hHfhM7jk1kygEUtg+LQjzQ0L6t6PKM0y3T0vaM4qxVfA
+         hDBRP/qTUqRCZfylHIaQHNc8ce/bN5J7BE3e3p/06AqoY+yoa1a3ib/KzFhiH1XyqK02
+         HB6iC1l0tv7MU8B8m8rO+W1kPr5jL4HHQn2g4/OL8ZsVhlxFwc7Ihm0235dvNjnYy66e
+         IxF/H1vlmqsosaGdF1XqQhzSyY7nfOD5C/DqTI++n5NU/OxNHyQTabFdurUC6LToNump
+         mihw==
+X-Forwarded-Encrypted: i=1; AL+hErFDSpARv2c8Qm1j25VAztIdLAHJvF6swrGkzihP87QcNnBCwfhCwIbf8EODM75YIS50He4NEyi1YMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1qZmbICQgFiF9oec1EIKUYr0UCHcEUXf/ygttwTCwkTSL255L
+	2Zlo/QzhTR6ulZdBd0MgVRvsQJYz20ogWvxJYJ5R7FFSlqk5Jda23Bx0
+X-Gm-Gg: AZFdTZeQT1kWHVkCvSXtAZzjrHnTiTIEp/A5W4/pWIt6rsn2MyNCvG8rX/LcuRg/umz
+	N/fHP+WNfsOgwdY4bT0LdGbpwxLnB+vy7kQQvV6ArCJOMaTX8SRA09YpA7dIS51yH2PyRnHsGyx
+	VCWlKgf6AsjosiwvVES5SK3mwkjq2fMN2WnLiMNnWJujU1yZBJ6uB8QCEtNA2LB8uZGe4L798Nu
+	5Vu8X0Kfsx31MgWlphezkMSC34wqNfCc1bkzXkIffRD3pKXeMhG/8AMJ5esyr26NV88pYTR+eF7
+	hp1uYlCUdneClgBzeywPnHDk8La8XYHNY02medpQOtBg+rypgtsDJDsuDA4PLVRZPB1Hkk685ll
+	WGE/hjUHsU62X6jpWn2n34VxvYUlUVxxsQ6pb70IJhdzaEgTmDP7AxbEwuX3DXSEyUnUucUkksD
+	OBeWSXiSxPmxVPyRElwAcKo2Kjlnn8x4arruufW69FtAMp665el18ASlvD5tilI6gRWaf3HIH02
+	36mYG/S+buVDO8P56RrgJN9KTLQuC7MORGoG16IEzTPR7u/zGKyi/oLHjgNXSmWZs44D+Rk6xae
+	357tSQd7LGhqninPGy1dXCdq5V1I3vVuQVmd5QmXYfY5+LG0DOhcW7g5v50=
+X-Received: by 2002:a05:600c:19cf:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bc27a58b05mr28895945e9.14.1796974859845;
+        Thu, 10 Dec 2026 23:40:59 -0800 (PST)
 Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm3678172f8f.11.2026.12.10.23.40.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm3678172f8f.11.2026.12.10.23.40.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:40:55 -0800 (PST)
+        Thu, 10 Dec 2026 23:40:59 -0800 (PST)
 From: Michele Dionisio <michele.dionisio@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Sowmini Varadhan <sowmini.varadhan@oracle.com>,
@@ -95,10 +95,10 @@ Cc: Sowmini Varadhan <sowmini.varadhan@oracle.com>,
 	David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC net-next 2/4] net: arp: add sysctl to broadcast replies for link-local addresses
-Date: Fri, 11 Dec 2026 08:40:44 +0100
-Message-ID: <20261211074049.10123-3-michele.dionisio@gmail.com>
+	linux-kselftest@vger.kernel.org
+Subject: [RFC net-next 4/4] net: arp: add arp_link_answer_broadcast=2 to also reply unicast
+Date: Fri, 11 Dec 2026 08:40:46 +0100
+Message-ID: <20261211074049.10123-5-michele.dionisio@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211074049.10123-1-michele.dionisio@gmail.com>
 References: <20261211074049.10123-1-michele.dionisio@gmail.com>
@@ -113,202 +113,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RFC 3927 section 2.5 requires that all ARP packets, replies as well as
-requests, that carry a link-local sender IP address are sent using
-link-layer broadcast instead of link-layer unicast.  This lets every
-host on the link see the claim on the address, which is needed to detect
-conflicts after a partition of the link has healed.
+Before "net: arp: let broadcast replies to our requests confirm
+reachability", a Linux host did not take a broadcast ARP reply as a
+confirmation of reachability.  When it talks to a device that broadcasts
+its replies for a link-local address, its neighbour entry never becomes
+REACHABLE from ARP and is periodically probed, then resolved again.
 
-Linux broadcasts the ARP requests it sends to resolve a neighbour, but
-it always sends the ARP reply for one of its own addresses unicast to
-the requester.  (The unicast probes sent to revalidate an existing
-neighbour entry are not changed by this patch either.)
+Devices that run IPv4LL have to talk to such hosts for a long time.  Add
+the value 2 to arp_link_answer_broadcast: send the reply as link-layer
+broadcast, for conflict detection, and also unicast to the requester, so
+that an older requester gets a confirmation.  The unicast reply goes
+first, so that the requester gets its answer as fast as before; when the
+broadcast copy arrives, an older requester sets NUD_STALE with an
+unchanged lladdr, which neigh_update() ignores for a valid entry.
 
-Broadcasting every reply would generate unnecessary traffic on networks
-that do not use IPv4LL, so add a new per-interface sysctl,
-arp_link_answer_broadcast, default 0, to keep the existing behaviour
-unless explicitly enabled.  When it is set (conf/all or conf/<iface>,
-OR semantics like arp_filter), the reply to an ARP request is sent to
-the link-layer broadcast address if the address being answered for is
-configured on the receiving interface with scope link.  Addresses of
-any other scope are not affected, so the additional traffic is limited
-to the addresses that IPv4LL daemons (systemd-networkd, avahi-autoipd,
-...) configure with scope link in 169.254.0.0/16.  Proxy ARP replies
-are not affected.
+The unicast copy is not what RFC 3927 section 2.5 asks for, and it
+doubles the replies, so it is a separate value.  The sysctl now uses the
+max of conf/all and conf/<iface>, which is the same as the logical OR for
+the values 0 and 1.
 
-The scope is used instead of the 169.254.0.0/16 prefix
-(ipv4_is_linklocal_169()) because the prefix alone does not tell an
-address claimed by IPv4LL from a static address that happens to be in
-that range.  The scope is also what arp_ignore=3 already uses to decide
-whether to answer, so no new per-address state is required and no
-userspace tool needs to change.
+Extend the selftest to check that both replies are sent.
 
-Both the reply to a normal request and the reply to an RFC 5227 style
-probe (sender IP 0) use the same helper.
-
-Assisted-by: Claude:claude-sonnet-5-5
+Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Michele Dionisio <michele.dionisio@gmail.com>
 ---
- Documentation/networking/ip-sysctl.rst | 20 ++++++++++
- include/linux/inetdevice.h             |  2 +
- include/uapi/linux/ip.h                |  1 +
- net/ipv4/arp.c                         | 53 +++++++++++++++++++++++---
- net/ipv4/devinet.c                     |  4 ++
- 5 files changed, 74 insertions(+), 6 deletions(-)
+ Documentation/networking/ip-sysctl.rst        | 11 +++--
+ include/linux/inetdevice.h                    |  2 +-
+ net/ipv4/arp.c                                | 43 +++++++++++--------
+ net/ipv4/devinet.c                            |  2 +-
+ .../net/arp_link_answer_broadcast.sh          | 26 +++++++++++
+ 5 files changed, 60 insertions(+), 24 deletions(-)
 
 diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index 0c48c29fbeeb7..0518276972e53 100644
+index 0518276972e53..4b3f7ca867705 100644
 --- a/Documentation/networking/ip-sysctl.rst
 +++ b/Documentation/networking/ip-sysctl.rst
-@@ -2189,6 +2189,26 @@ arp_ignore - INTEGER
+@@ -2189,7 +2189,7 @@ arp_ignore - INTEGER
  	The max value from conf/{all,interface}/arp_ignore is used
  	when ARP request is received on the {interface}
  
-+arp_link_answer_broadcast - BOOLEAN
-+	RFC 3927 section 2.5 requires ARP packets carrying a link-local
-+	(169.254.0.0/16) sender address to be sent as link-layer broadcast,
-+	including ARP replies.  By default Linux answers ARP requests with a
-+	unicast reply addressed to the requester.
-+
-+	 ==  ==========================================================
-+	  0  (default): reply unicast to the requester
-+	  1  Send the ARP reply as link-layer broadcast when the address
-+	     being answered for is configured on the receiving interface
-+	     with scope link (as set by IPv4LL daemons for
-+	     169.254.0.0/16).  Replies for addresses with any other
-+	     scope are not affected.
-+	 ==  ==========================================================
-+
-+	Proxy ARP replies are not affected.
-+
-+	conf/{all,interface}/arp_link_answer_broadcast is used (logical OR)
-+	when an ARP request is received on {interface}.
-+
+-arp_link_answer_broadcast - BOOLEAN
++arp_link_answer_broadcast - INTEGER
+ 	RFC 3927 section 2.5 requires ARP packets carrying a link-local
+ 	(169.254.0.0/16) sender address to be sent as link-layer broadcast,
+ 	including ARP replies.  By default Linux answers ARP requests with a
+@@ -2202,12 +2202,17 @@ arp_link_answer_broadcast - BOOLEAN
+ 	     with scope link (as set by IPv4LL daemons for
+ 	     169.254.0.0/16).  Replies for addresses with any other
+ 	     scope are not affected.
++	  2  As 1, and send also the unicast reply to the requester.
++	     Requesters that do not take a broadcast reply as a
++	     confirmation of reachability, as Linux did before, get one
++	     from the unicast reply.  The unicast copy is not what
++	     RFC 3927 asks for, and it doubles the replies.
+ 	 ==  ==========================================================
+ 
+ 	Proxy ARP replies are not affected.
+ 
+-	conf/{all,interface}/arp_link_answer_broadcast is used (logical OR)
+-	when an ARP request is received on {interface}.
++	The max value from conf/{all,interface}/arp_link_answer_broadcast
++	is used when an ARP request is received on {interface}.
+ 
  arp_notify - BOOLEAN
  	Define mode for notification of address and device changes.
- 
 diff --git a/include/linux/inetdevice.h b/include/linux/inetdevice.h
-index 6032eea2539a6..381ef174cc5de 100644
+index 381ef174cc5de..ad4754e8e5e58 100644
 --- a/include/linux/inetdevice.h
 +++ b/include/linux/inetdevice.h
-@@ -139,6 +139,8 @@ static inline void ipv4_devconf_setall(struct in_device *in_dev)
- #define IN_DEV_ARP_NOTIFY(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_NOTIFY)
+@@ -140,7 +140,7 @@ static inline void ipv4_devconf_setall(struct in_device *in_dev)
  #define IN_DEV_ARP_EVICT_NOCARRIER(in_dev) IN_DEV_ANDCONF((in_dev), \
  							  ARP_EVICT_NOCARRIER)
-+#define IN_DEV_ARP_LINK_ANSWER_BROADCAST(in_dev) \
-+	IN_DEV_ORCONF((in_dev), ARP_LINK_ANSWER_BROADCAST)
+ #define IN_DEV_ARP_LINK_ANSWER_BROADCAST(in_dev) \
+-	IN_DEV_ORCONF((in_dev), ARP_LINK_ANSWER_BROADCAST)
++	IN_DEV_MAXCONF((in_dev), ARP_LINK_ANSWER_BROADCAST)
  
  struct in_ifaddr {
  	struct hlist_node	addr_lst;
-diff --git a/include/uapi/linux/ip.h b/include/uapi/linux/ip.h
-index 5bd7ce934d746..4ca9878ca7eda 100644
---- a/include/uapi/linux/ip.h
-+++ b/include/uapi/linux/ip.h
-@@ -189,6 +189,7 @@ enum
- 	IPV4_DEVCONF_DROP_GRATUITOUS_ARP,
- 	IPV4_DEVCONF_BC_FORWARDING,
- 	IPV4_DEVCONF_ARP_EVICT_NOCARRIER,
-+	IPV4_DEVCONF_ARP_LINK_ANSWER_BROADCAST,
- 	__IPV4_DEVCONF_MAX
- };
- 
 diff --git a/net/ipv4/arp.c b/net/ipv4/arp.c
-index 26f6c2b3b7f3e..61f694a151dc4 100644
+index 61f694a151dc4..d5d4b44bd8844 100644
 --- a/net/ipv4/arp.c
 +++ b/net/ipv4/arp.c
-@@ -714,6 +714,50 @@ static bool arp_bcast_reply_for_dev(const struct net_device *dev,
- 	       !memcmp(tha, dev->dev_addr, dev->addr_len);
+@@ -715,27 +715,29 @@ static bool arp_bcast_reply_for_dev(const struct net_device *dev,
  }
  
-+/*
-+ * Whether the ARP reply for one of our own addresses must be sent as
-+ * link-layer broadcast: arp_link_answer_broadcast is enabled and the
-+ * address being answered for is configured on this device with scope
-+ * link, which is how IPv4LL daemons configure 169.254/16.
-+ */
-+static bool arp_link_answer_broadcast(const struct net_device *dev,
-+				      const struct in_device *in_dev,
-+				      __be32 tip)
-+{
-+	const struct in_ifaddr *ifa;
-+
-+	if (!IN_DEV_ARP_LINK_ANSWER_BROADCAST(in_dev) ||
-+	    !(dev->flags & IFF_BROADCAST))
-+		return false;
-+
-+	in_dev_for_each_ifa_rcu(ifa, in_dev) {
-+		if (ifa->ifa_local == tip)
-+			return ifa->ifa_scope == RT_SCOPE_LINK;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Send the ARP reply for one of our own addresses.  RFC 3927 section 2.5
-+ * requires ARP replies carrying a link-local sender address to be sent as
-+ * link-layer broadcast.  Linux historically replies unicast to the
-+ * requester; keep that unless arp_link_answer_broadcast() says otherwise.
-+ */
-+static void arp_send_reply(struct net_device *dev,
-+			   const struct in_device *in_dev,
-+			   __be32 sip, __be32 tip, const unsigned char *sha,
-+			   struct dst_entry *reply_dst)
-+{
-+	const unsigned char *dest_hw = sha;
-+
-+	if (arp_link_answer_broadcast(dev, in_dev, tip))
-+		dest_hw = dev->broadcast;
-+
-+	arp_send_dst(ARPOP_REPLY, ETH_P_ARP, sip, dev, tip, dest_hw,
-+		     dev->dev_addr, sha, reply_dst);
-+}
-+
  /*
-  *	Process an arp request.
+- * Whether the ARP reply for one of our own addresses must be sent as
+- * link-layer broadcast: arp_link_answer_broadcast is enabled and the
+- * address being answered for is configured on this device with scope
+- * link, which is how IPv4LL daemons configure 169.254/16.
++ * How the ARP reply for one of our own addresses is sent: 0 unicast to
++ * the requester only, 1 link-layer broadcast only, 2 both.  It is not
++ * unicast only when arp_link_answer_broadcast is enabled and the address
++ * being answered for is configured on this device with scope link, which
++ * is how IPv4LL daemons configure 169.254/16.
   */
-@@ -851,8 +895,7 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 		if (arp->ar_op == htons(ARPOP_REQUEST) &&
- 		    inet_addr_type_dev_table(net, dev, tip) == RTN_LOCAL &&
- 		    !arp_ignore(in_dev, sip, tip))
--			arp_send_dst(ARPOP_REPLY, ETH_P_ARP, sip, dev, tip,
--				     sha, dev->dev_addr, sha, reply_dst);
-+			arp_send_reply(dev, in_dev, sip, tip, sha, reply_dst);
- 		goto out_consume_skb;
+-static bool arp_link_answer_broadcast(const struct net_device *dev,
+-				      const struct in_device *in_dev,
+-				      __be32 tip)
++static int arp_link_answer_broadcast(const struct net_device *dev,
++				     const struct in_device *in_dev,
++				     __be32 tip)
+ {
+ 	const struct in_ifaddr *ifa;
++	int mode;
+ 
+-	if (!IN_DEV_ARP_LINK_ANSWER_BROADCAST(in_dev) ||
+-	    !(dev->flags & IFF_BROADCAST))
+-		return false;
++	mode = clamp(IN_DEV_ARP_LINK_ANSWER_BROADCAST(in_dev), 0, 2);
++	if (!mode || !(dev->flags & IFF_BROADCAST))
++		return 0;
+ 
+ 	in_dev_for_each_ifa_rcu(ifa, in_dev) {
+ 		if (ifa->ifa_local == tip)
+-			return ifa->ifa_scope == RT_SCOPE_LINK;
++			return ifa->ifa_scope == RT_SCOPE_LINK ? mode : 0;
  	}
  
-@@ -871,10 +914,8 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
- 			if (!dont_send) {
- 				n = neigh_event_ns(tbl, sha, &sip, dev);
- 				if (n) {
--					arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
--						     sip, dev, tip, sha,
--						     dev->dev_addr, sha,
--						     reply_dst);
-+					arp_send_reply(dev, in_dev, sip, tip,
-+						       sha, reply_dst);
- 					neigh_release(n);
- 				}
- 			}
+-	return false;
++	return 0;
+ }
+ 
+ /*
+@@ -743,19 +745,22 @@ static bool arp_link_answer_broadcast(const struct net_device *dev,
+  * requires ARP replies carrying a link-local sender address to be sent as
+  * link-layer broadcast.  Linux historically replies unicast to the
+  * requester; keep that unless arp_link_answer_broadcast() says otherwise.
++ * When both are sent, the unicast reply goes first, so that the requester
++ * gets its answer as fast as before.
+  */
+ static void arp_send_reply(struct net_device *dev,
+ 			   const struct in_device *in_dev,
+ 			   __be32 sip, __be32 tip, const unsigned char *sha,
+ 			   struct dst_entry *reply_dst)
+ {
+-	const unsigned char *dest_hw = sha;
+-
+-	if (arp_link_answer_broadcast(dev, in_dev, tip))
+-		dest_hw = dev->broadcast;
+-
+-	arp_send_dst(ARPOP_REPLY, ETH_P_ARP, sip, dev, tip, dest_hw,
+-		     dev->dev_addr, sha, reply_dst);
++	int mode = arp_link_answer_broadcast(dev, in_dev, tip);
++
++	if (mode != 1)
++		arp_send_dst(ARPOP_REPLY, ETH_P_ARP, sip, dev, tip, sha,
++			     dev->dev_addr, sha, reply_dst);
++	if (mode)
++		arp_send_dst(ARPOP_REPLY, ETH_P_ARP, sip, dev, tip,
++			     dev->broadcast, dev->dev_addr, sha, reply_dst);
+ }
+ 
+ /*
 diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
-index 1e9d988849c9e..ebed0b5de8f8e 100644
+index ebed0b5de8f8e..53b6dbf608672 100644
 --- a/net/ipv4/devinet.c
 +++ b/net/ipv4/devinet.c
-@@ -2089,6 +2089,8 @@ static const struct nla_policy inet_devconf_policy[IPV4_DEVCONF_MAX + 1] = {
- 		NLA_POLICY_RANGE(NLA_U32, 0, 1),
+@@ -2090,7 +2090,7 @@ static const struct nla_policy inet_devconf_policy[IPV4_DEVCONF_MAX + 1] = {
  	[IPV4_DEVCONF_DROP_GRATUITOUS_ARP] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
  	[IPV4_DEVCONF_ARP_EVICT_NOCARRIER] = NLA_POLICY_RANGE(NLA_U32, 0, 1),
-+	[IPV4_DEVCONF_ARP_LINK_ANSWER_BROADCAST] =
-+		NLA_POLICY_RANGE(NLA_U32, 0, 1),
+ 	[IPV4_DEVCONF_ARP_LINK_ANSWER_BROADCAST] =
+-		NLA_POLICY_RANGE(NLA_U32, 0, 1),
++		NLA_POLICY_RANGE(NLA_U32, 0, 2),
  };
  
  static int inet_validate_link_af(const struct net_device *dev,
-@@ -2690,6 +2692,8 @@ static struct devinet_sysctl_table {
- 		DEVINET_SYSCTL_RW_ENTRY(ARP_NOTIFY, "arp_notify"),
- 		DEVINET_SYSCTL_RW_ENTRY(ARP_EVICT_NOCARRIER,
- 					"arp_evict_nocarrier"),
-+		DEVINET_SYSCTL_RW_ENTRY(ARP_LINK_ANSWER_BROADCAST,
-+					"arp_link_answer_broadcast"),
- 		DEVINET_SYSCTL_RW_ENTRY(PROXY_ARP_PVLAN, "proxy_arp_pvlan"),
- 		DEVINET_SYSCTL_RW_ENTRY(FORCE_IGMP_VERSION,
- 					"force_igmp_version"),
+diff --git a/tools/testing/selftests/net/arp_link_answer_broadcast.sh b/tools/testing/selftests/net/arp_link_answer_broadcast.sh
+index 620d01e062bd8..3c04b0ee4415f 100755
+--- a/tools/testing/selftests/net/arp_link_answer_broadcast.sh
++++ b/tools/testing/selftests/net/arp_link_answer_broadcast.sh
+@@ -13,6 +13,8 @@
+ #                                sent to the broadcast address (RFC 3927
+ #                                section 2.5), the reply for the global
+ #                                address is still unicast
++#   arp_link_answer_broadcast=2: the reply for the scope link address is
++#                                sent both unicast and broadcast
+ #
+ # The peer must also take a broadcast reply to its own request as a
+ # confirmation of reachability: its neighbour entry for the DUT must be
+@@ -26,6 +28,7 @@ ALL_TESTS="
+ 	test_enabled_global_unicast
+ 	test_enabled_via_all
+ 	test_bcast_reply_confirms_reachability
++	test_both_unicast_and_broadcast
+ "
+ 
+ DUT_IF=veth-dut
+@@ -200,6 +203,29 @@ test_bcast_reply_confirms_reachability()
+ 	log_test "broadcast reply to our request confirms reachability"
+ }
+ 
++test_both_unicast_and_broadcast()
++{
++	local peer_mac dsts expect
++
++	RET=0
++
++	dut_sysctl "$DUT_IF" 2
++	dut_sysctl all 0
++
++	peer_mac=$(ip -n "$PEER_NS" link show dev "$PEER_IF" | \
++		   awk '/link\/ether/ { print $2 }')
++	expect=$(printf '%s\n' "$BCAST_MAC" "$peer_mac" | sort | xargs)
++
++	dsts=$(arp_reply_dst_macs "$DUT_LL_ADDR" 2)
++	check_err $? "two ARP replies not captured for $DUT_LL_ADDR"
++	dsts=$(echo "$dsts" | sort | xargs)
++
++	[[ "$dsts" == "$expect" ]]
++	check_err $? "ARP replies for $DUT_LL_ADDR sent to '$dsts', expected '$expect'"
++
++	log_test "arp_link_answer_broadcast=2: link-local reply is unicast and broadcast"
++}
++
+ require_command tcpdump
+ 
+ if [[ ! -e /proc/sys/net/ipv4/conf/all/arp_link_answer_broadcast ]]; then
