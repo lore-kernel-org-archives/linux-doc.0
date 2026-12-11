@@ -1,118 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979888;
-	b=Ymrr4yc4ic2llV1f0ZRwmlyP6mfR93LBACSLrwcYAechRwmoKQHPbx2RpbFstyuUPZhu
-	 NSbuQh7/NXObqIQUZUa3bPRuGLkF1mX9tKorcNMHYTyZnttwTy1wFyiJh/Mw/Ryr7Eoyf
-	 1RPziGSi+RiSRWgTE+azOcqx2mQV96LuHfJ1cirzuVGYZmhk5Qiz3dzpTn/Bd13+EJCGp
-	 gAdxZBYkKNxjzG3tfPDOORTjCeNSI3+JSlp3Z9WYen64q0sTrsGPcDPVm8o58fxlzPWfz
-	 XNl9se7n7BEjhHE9qWY5VhJVUg1anxqmclL9PI4ahwl74TekVmI4c6XKiixVsnPXUGg==
+	t=1796980653;
+	b=vZaCttAaKTx2wu8DeGZN49HZbqk/+l6Y3QAxUbUqochDf2JMH9d9w7d9G1gJg1shNiWV
+	 gwRdxJCjoRXfuH0CrjdeycojSISpHlk1TLt/WtPxWBWJUPiW/HFyiUtVvYgChoTzx/J8R
+	 2QZ/idiIyeOXno2rihoDwFL0bZGA4nMjV7ntTelcTusr7iRgQTSsjovNy9SDDB0SXNGnK
+	 re4DJ6VxPLJeypyM2SLULVMkaj2XK2iuzdXowsiXr5JGoDWS0YkbSen32e5tBSVK7DdRl
+	 LmlpnYTqCGSArgiRDqI7d9f0Z2p87Ujs5FyU4rJhGl+0rgPqPYfaDyyEK+mZ7JnCFwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979888;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-	b=HxrjDxaotxiyqeGDyuiqjrJtLzBTEqZNefRhEeTPCfdbeiNyjntSa8VjscKsFLiC83dN
-	 2ePzyqPCZ9YsWipCJlxryEXf5MwPpXi/47HY8hzwBovIoD8X6ajh4ts3tpFanvcX4LK4O
-	 XewkencmXpBYItAPRYLcDww2s2A7Mf6udFuCW2lsQj2vQvBpCMtYSMVFQkxgdffWdet0f
-	 d/oq17k+Gyw+u9EBsOF6RaJ3uwFImrKBl0NKm1fmT58mEMwuGwop1TDKdHkD2fyAjvKE1
-	 LtH+32Cme7WY2jRKlfnqH+gJY2byEu6U5kIBEJGWDda26ljV8fg8Odv5GaDQGGwT10Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980653;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=p4+JapIEVLM/192DANkrKkLUwz85yGOI1LtuO4CU+LQ=;
+	b=q6PC4/GWfQBwXxBL7/hHURCdz6lJ5b5xEL3WZjJvSZ3dKKb4D0OI/Cq3fUOji6cRc29y
+	 ZH/3HPeLigL1vkjNGxkM4DtopiiF1HRWOrmozfl5QMTNCvCtIKDw4v2h7j2gOx0MWDl95
+	 2wcuXR3/Spep2hDuHpp93LPW92/dTNFrCg9a4tOZbqc4WWm3fIzeofoM8fmjCKe/lXdPH
+	 UnFpY55+CJc9VOIEIS4EPrCn1T+TpEhCJ20I95+oPxn1syIkEaLAM/wQYLmazsI8k/yD9
+	 +eKI+mFp0YkKO9j5noTqunJpYLWrV3BkoXTutqULB8PbvLx0jFbpLx4QT19VhGoTSVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJuKYGqF;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WKXfmETS;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC60606A688
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 09:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC60606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29E2606A31A;
+	Fri, 11 Dec 2026 09:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJuKYGqF
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso7114975e9.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:04:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979887; x=1797584687; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-        b=FJuKYGqFONjdoGawpofWUS2Nh0+u9KY11ntTD2nkISujL6RIseDlJdlKid5a1hB82x
-         47OT8KnTGfNbir4zGzWSW1MGeUHzmWOOoEylA6j5rA/hZCv6jAz/c6o4O2/Wke54g1UX
-         HTlBCpwcEyFabPoRjt9VFCh3LJqh7H7mXIiA3SZi87sxXqcIMaQthvsFio82Cwr7ZJDL
-         CeSSff2gfpCSc/AcHw+r48Efakj5fozWylAXblpOEA+JcRWQg0rNkjOCsJPYk5gum3cZ
-         bpVZfYDULuADOjYPE4GIs5znvUj+Cb0u7rB0HNUWf2lqrHutVlDz4M2qC2krzbX9VPJR
-         aYeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979887; x=1797584687;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-        b=W729Bn+LTs0u+6L623l0j5I121AVJyo9t5OEH45VpECwnuGYwV3CzggcFEDE/KWRDC
-         DYTCJiy+ttESfQnx4WkGWYgUrINZ7ixuAZ8VVrWt8oLaWwOuHt85rxLqe0fIy0tytWPs
-         ITDf2kvw04KyaEyRWru2oAyljHurxmul1iz5WB7CfduKk/z+76CnSzrG9YOBfWVPt/zP
-         qHOaYyOgUtcQ7zhLAkAJkA4mS6wb2ePeclgaDyZCaqGhI41IH2gfrYdQvamk82BPQlRg
-         YWN6Ucx0HBEz45wgEG6vpw7/H5Mjt+zAlxnnkP5gPr58LVHLmQAdt8JyrI4JB5qjoFNu
-         K64w==
-X-Forwarded-Encrypted: i=1; AL+hErHbBiVu7f5c71M5tGAA/wp7hR6KfRxR8bUcBVt4AzmnrAiSC9HdoXIEAAhHIKIluhnB8wlEZU/1zDw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8epM+ZZQvF4lwWkandlkCEvCBBqBon12KlMxKnTKEWCOq+0py
-	gupDBVigPNGlM6bteVsYygJFqEQcgneV4pdjEWVjNWufkY7z6jM8wnrA
-X-Gm-Gg: AZFdTZfKpIVluGA4l7N72nYB43G9E06F4gtY129nFqP3dVGQ5+OXfnvQBoVMtdzRG1u
-	iBJb2YThOZFMhS7uOsPTtsUhmSW7LOPHrIlUwgGUhzKk6su4mrYjL87WQKPs3FnTWdRhD6BeGRd
-	biTdil++AUMfVwx7XdSgpIbrlMl0721p2v8EhDVWe69AMlx5fIvUNJjXzD0tEK4fDtoiop5YKH0
-	u5aQL/vHjnxmMlwjdj2nDCzDxyT1UOgjHxqZzSHLaqxAKl6HaEzq7a4GPuR212AVGl1tdNFJRB2
-	4iLLyg/SnnpptulmeYcvqalilLwQ95ibre0m48EIpBmSShshRUun7ypIsB8K6mtFWTNjK2CzfVB
-	1y4/un+w6LuWs14tBlYZ6ERwShRrESkWv/VprPa+J5yPIRtzFU3TO5eZzpzgeptj+yYyDs+dw4b
-	XmS6BEgAqBp+L/HqqdXwd/L9NygLBFpKQcOBJ/H1bAcKh6hnuDe9oUFev0O4ONwe9dfmmbIYPyS
-	53qHI2KrHsrJfazFFK1X69y+DcYFEJD699LJu9gd+cKKkIKBXeH6Ch1G6D8KYOPRJtt2iCz2Aiw
-	8+OFcdysbucXIAd47ghxPWswGU4AJOgkm4VpLr1eLeeEPeDwlVv63Cg6
-X-Received: by 2002:a05:600d:2397:b0:4bc:2675:3733 with SMTP id 5b1f17b1804b1-4bc27a12dbbmr23853975e9.15.1796979886727;
-        Fri, 11 Dec 2026 01:04:46 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:58ac:63c1:646f:5db9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm26129675e9.11.2026.12.11.01.04.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:04:46 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
-Date: Fri, 11 Dec 2026 10:04:39 +0100
-Message-ID: <20261211090439.591118-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WKXfmETS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=p4+JapIEVLM/192DANkrKkLUwz85yGOI1LtuO4CU+LQ=; b=WKXfmETSkQ5ilzx5SQXSLN1Xub
+	Vjjx7gF5LFtORuEvVsZF4gZzu8XrbL5cUg6QT/L/a/FkqKuzSIrvrxOzyc7scD0rhAwVkqVcO/ngo
+	v2Hcor34RTQSg8mhgtg+0AN/+zfm/crH7kcUV1agwe0vQ+r7Rnd+9Zw7w2OW/uTLO6vJ8SvDJSgup
+	qmOy26TUfZPH6HlyP9keefnTSA+J3zvtufOXSDUeWQGa7BFPctT8nPjjzS8CcXXBc246zrqc3u3C7
+	rCgMo6QrxU8Tdl83T6dMjUMYcGOXOQQQKpUrU1yUIY56tb1asbkq9qwHcJzdmaV2GWkF0+dZHaQ5j
+	w67w1NYQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbwkn-001DAU-1X;
+	Fri, 11 Dec 2026 09:17:26 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+	Xinpeng Sun <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v12 0/6] HID: intel-thc-hid: intel-ipts: support THC IPTS ports
+Date: Fri, 11 Dec 2026 17:17:06 +0800
+Message-ID: <cover.1796968819.git.emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,40 +71,120 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On Thu, Dec 10, 2026 at 09:03 PM, Alexei Starovoitov wrote:
-> Agree. We're not going to expose kern_sys_bpf() to the host.
->
-> No need for map_get_pages either.
-> Andrea is working on sharing arena pages between host and guest:
-> https://lore.kernel.org/bpf/20261205100518.687948-1-arighi@nvidia.com/
-> With that the prog can write events into pages that the VMM maps.
-> The agent only loads the prog. It doesn't have to copy events.
+The THC ports on Tiger Lake, Lakefield, Alder Lake and Raptor Lake can
+run in IPTS mode: plain SPI with a private framing instead of the HIDSPI
+framing intel-thc-hid uses today. This adds a backend for them next to
+intel-quickspi and intel-quicki2c, on top of the same core.
 
-Thank you both and thanks for the pointer to Andrea's series. I will
-take a better look into it.
+ 1/6: add the two core APIs IPTS mode needs
+ 2/6: add the IPTS driver framework and bring the port up
+ 3/6: receive reports
+ 4/6: add the HID device
+ 5/6: handle system sleep
+ 6/6: document the IPTS mode
 
-I should have been clearer in the cover letter: copying events is not
-the main reason for preferring a kernel-side solution, it was avoiding
-the userspace modification altogether. Joel, you raised the same problem
-for Android guests [1]; is it still one you would like solved?
+The hardware facts this driver relies on - port IDs, the configuration
+block layout, frame codes and header sizes - were confirmed on a Surface
+Pro 8 with a 045e:0c37 controller.
 
-Two questions, so there are no misunderstandings:
+---
 
-1. Is the objection to kern_sys_bpf() being reachable from the host,
-   or to the host loading BPF programs into the guest kernel at all?
-   If the former, would a narrower interface acting as an intermediary
-   between kern_sys_bpf() and the host be worth discussing?
+Changes in v12:
 
-2. Or would something without BPF be more acceptable: the host
-   enabling tracepoints or kprobes in the guest, ftrace-style and
-   reading the trace buffers over vsock, as virtio-trace did [2], but
-   without a guest agent?
+ - 1/6 is titled "Add two APIs for IPTS mode" now; both functions carry
+   full kernel-doc, and the reset function documents the 1 ms release delay
+   and the context of the call.
+   The APIs follow the naming suggestion from the v10 review:
+   thc_supported() for the THC port capability, thc_tic_reset() for the
+   touch IC reset, and the IPTS entry points drop the redundant "port"
+   (thc_ipts_start() and thc_ipts_stop()).
+ - The messages of 2/6 and 4/6 are rewritten to cover why, what and
+   impact, and the two function comments Even flagged are now full
+   kernel-doc.
+ - ipts.h is split: it keeps the PCI IDs and the device state,
+   ipts-protocol.h takes the configuration block, the frames and the SPI
+   settings, and ipts-hid.h the HID interface. The documentation follows.
+ - The frame buffers are allocated once, with kmalloc, from the
+   configuration block read during bring-up, and freed in remove(); the
+   resize path is gone, so a start after a resume reuses them. A start that
+   reports larger sizes, which is not expected, replaces them.
+ - The device side moves out of ipts-protocol.c into pci-ipts.c: the DMA
+   engines, the interrupt handlers, the recovery work item, the ring
+   read and the buffers. ipts-protocol.c keeps the protocol.
+ - The HID device is registered once, from probe and after the port is
+   up, and destroyed in remove(). port_start() and port_stop() no longer
+   add and remove it, so it is not torn down across system sleep and the
+   hidraw node survives.
+ - Declarations are sorted longest first, and comments that fit on one line
+   are kept to one line.
+ - A start that fails before the controller is taken out of reset no longer
+   quiesces or resets it; one that fails later still parks it in reset. A
+   recovery work item that finds a teardown in progress leaves the engine
+   alone.
+ - The interrupt tail no longer reopens the line while a reset is queued:
+   only a write waiting for its completion keeps it open, and the hardirq
+   masks the line and reports it handled while a reset runs, so an overrun
+   can neither spin the IRQ thread nor trip the spurious interrupt
+   detector.
 
-Stefan: the confidential guest and lockdown check makes sense whichever
-way this goes, thanks.
+v11: https://lore.kernel.org/linux-input/cover.1796215044.git.emfox@debian.org/
+v10: https://lore.kernel.org/linux-input/cover.1795794049.git.emfox@debian.org/
 
-In any case thank you again for your feedback.
+Emfox Zhou (6):
+  HID: intel-thc-hid: intel-thc: Add two APIs for IPTS mode
+  HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
+  HID: intel-thc-hid: intel-ipts: Receive reports
+  HID: intel-thc-hid: intel-ipts: Add the HID device
+  HID: intel-thc-hid: intel-ipts: Handle system sleep
+  HID: intel-thc-hid: intel-ipts: Document the IPTS mode
 
-[1] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
-[2] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+ Documentation/hid/intel-thc-hid.rst           | 146 ++++-
+ drivers/hid/intel-thc-hid/Kconfig             |  13 +
+ drivers/hid/intel-thc-hid/Makefile            |   5 +
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 287 +++++++++
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.h   |  10 +
+ .../intel-thc-hid/intel-ipts/ipts-protocol.c  | 435 +++++++++++++
+ .../intel-thc-hid/intel-ipts/ipts-protocol.h  | 122 ++++
+ drivers/hid/intel-thc-hid/intel-ipts/ipts.h   | 108 ++++
+ .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 577 ++++++++++++++++++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.c   |  55 ++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.h   |   2 +
+ 11 files changed, 1762 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+
+This applies on top of the base below with three prerequisites, in this
+order:
+
+  [PATCH v3 0/5] HID: intel-thc-hid: intel-thc: DMA lifetime fixes
+  https://lore.kernel.org/linux-input/cover.1795791500.git.emfox@debian.org/
+
+  [PATCH v8] HID: intel-thc-hid: intel-thc: restore PRD table capacity
+  https://lore.kernel.org/linux-input/20261127234500.424242-1-emfox@debian.org/
+
+  [PATCH] HID: intel-thc-hid: intel-thc: raw spinlocks for registers
+  https://lore.kernel.org/linux-input/20261119091311.471920-1-emfox@debian.org/
+
+The first gives the DMA engines a lifetime, the second keeps a PRD table
+from overrunning after a reset, and the last makes the port regmap safe to
+write from the hardirq handler under PREEMPT_RT. The receive path relies on
+the first two, and the hardirq handler on the last.
+
+The base-commit below is the tree those prerequisites apply to. The six
+patches here apply on top of them, not to the base alone: 1/6 extends the
+core file the first series rewrites.
+
+base-commit: 4f048c56c2697000105a75c28b918ae76f11fcef
+prerequisite-patch-id: 1921888f4500ace81255e73142f40b89e4a75fd2
+prerequisite-patch-id: e87bd84cb62f9d122e80b0636ec02103ee4eef96
+prerequisite-patch-id: 682e6eeea6eb7792c7b2f00b14226cb9a3d1c56c
+prerequisite-patch-id: efd51e0ca2778c5028ba030ddfaee6da5a82622d
+prerequisite-patch-id: 1fa0e32622986734adb7ce7040400f169bc26f2b
+prerequisite-patch-id: 06a128cb2c3db1f80116b314d11d69cda0d4dce0
+prerequisite-patch-id: 43d98d6a21a1de0fe554e408e6657f6d90f0fcb7
