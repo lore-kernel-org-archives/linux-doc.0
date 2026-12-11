@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983684;
-	b=ROceKG3iUrqtk4ZHYQzn9+4+LqNQSPEfFgtGnUMunqae9SIO3JKIaEupL07uH4aVGFhI
-	 fJzLscYJcyOtMJnmQgRlGxF+ihlcedJRsjWjjswaz7Iev9wmDZ8clIIjI/Kng7hiL6nOs
-	 kmIYbxfW3sIaHfUQv5XE31wsxd/DBqQRXskC6zvdoME45ux49BtlSVj+eQWjL7+0ENDKP
-	 n7JJFUU5bhypbyM2Ehh2Mk4YnTVndtuHKi/4PULkl+3WFMppIp94S+yornS1jn5J0fCNA
-	 M92yeRlmrbdAaxzOQZ0mcpYkSbh4S/C1dRso72/SBCwR5OqrX9x3GjsJekfXJARhcUw==
+	t=1796987298;
+	b=r7iQcqy++v8935420E+WyARrN0m84S/NrJEv0FnJn8rvZi+HdeYoqPPe7J5flCGKfAtz
+	 iCFjmkY7YYByL+qDXzMIY9YDP5g+WxqtvccxEmvY6+hohUVYdD+7qPHKXGvH7OJOkU8Y4
+	 7v+L1a2enwtRlnhfjW9sIffQXUgCfho+v/BgZJO4hL0LaEWpBquCeQ8UZgwMoLwlo1nY2
+	 pAsSQ6R4STTLiIKYZjMpHSINQtDTsFIP489XcIu/Fnme6ufzB4xkRrE3ERj4dpi45hL4m
+	 1aqYjbMt8DeYWlQ/hZMlo1BoQoDBJ+nFAuAiKHQDdEmFlDRF4wV+Xg1nByA6NpBhdoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983684;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-	b=SO8hOEMg1AckMyrkyhKfQkCGJ5WJVM4fcoNK08slqgmD3HPImlJ5EiWCICQALAtN2UtP
-	 mm61mjR3DfINQCpqem7sH0V39Wnp5RhC9gBD9mMtunz6B3aOw//oUl3NIci1wMtBTGb4i
-	 vEJJWrS0qIbbVG1IA8/fNWmmsui8OHJhQazJq5YJKr0PKEiAlEnDvlvNOY9+jhUo1ICQD
-	 d5RxPNk7T7GffJX6rZ0JBkrC+CFwm/kSpEz9vWGn2+qOARM4yWivQtVVG2FbigtfgXvsI
-	 qIPTa+LclCk5VNnjq5/pu6hR+YeHwrKBhDxIX7wt6SjMrBhqlvbxhNamU49HYjXlFmg==
+	 Content-Transfer-Encoding;
+	bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+	b=sHStcD5mcdz09XKAOJy/12sRBwtrG5JulW4MTek7OH2abTPJhOrmA7+3jbYKwuXtrI7P
+	 rg7/bpUTYgMDnZFX2WoDWMDGR0KmYQgjDCjw8+y6qFeh0CXCrBlrs6ZMomjjt/N3A4FlK
+	 UZQTwLf+xnMB/W7UeTMd0Zv1ebcnYJ8mJ6J9lOMSFOs12xvYcGPgGlovmlmNH0gruQNd7
+	 tofzQcCst86aTjDi7m5lhpgb5wxuoexzFfRt0anIlLbkOeDK+UXessgshkSC0qlJ2Ec7W
+	 q2VnQh8/k+ceP/ImqEDUgUY/BFYbJcps6qwFbLgjQdThlabXcvX/cw4TpBbDDaWkiGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=muIC+0Z+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ELSsu91h;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9C0606A32D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B9C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A4C606A33B
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A4C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=muIC+0Z+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ELSsu91h
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pZoF2019775
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:08:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=; b=muIC+0Z+tA9YmbmX
-	fwzYns8mdS/wPpYcCyXJ9IcfbI2nVorXo+AlUPq/19Mxrsz1615/3cT40+3wnR1v
-	i+YPQ2Wyb8SGsPm194SgDbJbDfj4SIVNdqu9kfwgqT9BOcjHnMS/cpI/0repRidk
-	t5ohlJ/oe7B9DL1i3MpbVoBaDY+qQEQIAdBZHumzuzdTc8ndJGNL3DcoK5t3PICQ
-	20ACTLauEUVbI1eN+VZRiEJgac14pcsy6mnlI+HEtuuOlROc9mkDoCTqAgY9bUut
-	JLC03Xv5jnW2Nmz7K/qKDjbGYEbS2ixn8aptesshHz2Afi7tKf7QlWM4d1Bkgm3P
-	Ww9Ejw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2h1tuhd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:08:02 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so13233485ad.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 02:08:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC
+Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67de22b31edso324813d50.0
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 03:08:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796983682; x=1797588482; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796987297; x=1797592097; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-        b=ELSsu91hICJYXRPSXnS0slHB+v+EUBBFltwS7fIrb4/x42TEunnrhdRZKdKaQK8/F/
-         X41rn0zmXzjHiPpQN7EdmBfsjnTANaqzgce5VS1KNqUkRHiWQIpc0jeJlwzFiJM0PM7+
-         hlvf5Oq+41ZJnsRMG2HoNBTwoP6Mpe148X1HrDaNZgeyY2xQ8330Ze331OiDCFK11lCG
-         SLugPXJRiqrucv1SgObQS0aBPCMgxFQdQaGPBHtNdA74qdJyIFy19jzPtVeJGE/tEY2m
-         PxddPPNv2GkKCMYf2XCFULF60NUfno60PSQd28PXdFEwY5aehBVkXoZ7897M1iOSu/Tp
-         tPFA==
+        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+        b=bD97FMBCV0ZyJTwk9otxTFne/1QvjAzHDvzO9qVXqcLL+vHH4V6w8bc/gF+ta3yzlv
+         trM/KFTrdwCto7W9XOHBLuah2qioe7A9BvY2i37hrXW3+RZo3ghqIOdu3uFdYR/LgET/
+         P4dLg/Fym/O0F+WJs+bsa9OBVHb8Pfwl1S1uzsZbb1DG/URvkDbwhBbTirWU6Sa8sOGX
+         t7iGK3d1LLz7TaEIYtomABAWzW+HzR7Ql5ReoT1agTErjFnJMXDVe/znYpn5cZ/V2gY4
+         oGTOCydFFy+ABx/vfIkd45LcriuOffWMSr5dzi5RRerKL1ALjtLgGNxaBfG9T9PnNDJ2
+         gwQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796983682; x=1797588482;
+        d=1e100.net; s=20260707; t=1796987297; x=1797592097;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/leDKMRkU5308iXgwGGQxDkWjPpo3ACY74Xc5FbVDew=;
-        b=WUfoFacbo+OZqdf7lTgXTP79vlKkAw8oOjuh8dUNqLKe1S+gMP93lFqzbw9uCOp2KO
-         sYzlOQj/Ly0YRVK6/LSc066U+fzqJvpIbho7pUJHBwml84HHX1ZWcTSVCde6xw9G59Mq
-         9x8NjWkv+tAr06eyD7sALmupIDb8zqpNslNoOWB6mPm/kb+8In9aC3Ts/G1KxRTBTu3p
-         FoqQV8+ztSqsJFOktqvqYK3VzHguujAS/BjXNzgTq4Uo0nftlTEfTP7Tbny8g3rR0Iwg
-         IgIb7ITB//ZhEVRoKhfhRfNmqYTqHTThYT/WN4UC41IyOy1W3W/jTk6GfvpjTnY4S+j7
-         /dwg==
-X-Forwarded-Encrypted: i=1; AL+hErGftxjvxdAr1Up4HhXje6zA0GtPZnZHW6hZQa3ZY8k5n1pqMSgEiFHSXnBEkUoMMVFj6Gm8FYDHp5M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJXd3jYtu/oNn6Hjc4NmgPKH+BR6qVFRMmbSVZWGnb4jX3NNpb
-	Fty4AeOWz38vRpihjXkQLOo+X8x1nr77SRovDQFMPFqKKuRtByft/YDottLa9bUJ/Vj3CY4iqKN
-	0q22nBPQv3UXy5D7KJKBJPI/qZxtFEjYpBECNHmASZfluwQpy82etn25ZdrCug08=
-X-Gm-Gg: AZFdTZfauo1f67jv/ZoNwdO6q0tdJ7s8JFI2O944Xt6eYRXb8AvzWLOndODhVuq2JQU
-	E/IPJ8YzCsZ1cL5e9+ij6bkBkg4hTf0FDQOX4zgfajNSoF7T4eGaE7FKT6R9vhs+gN6T9rpevl8
-	CqzIpyi5GYAtQrmw5/eHF7W4YuVNxDQyiRDwR0aX+bbI50gIrYfwWUJsCfvACTv9F0flOGkcp8a
-	ZDg6Bp/P2RhxiA/jUhunpZ46dImdqIfs2vAL/vUXec5dm07FXdrRT9WeW3zPXBbFJ1B3Nt+SRgY
-	DY78dMlQHliWAH88HPkUsp+7Gh3mJc4QwZYjEaxMH875kR3hhUlgFpDUcIrZzOfWV4fShSIxMLG
-	1fX9PpezLmbTol4ypqqzQJHtvWdpbfTMKZzZ8uro0UwuoNT0tYXELdr1Y5GnFZ2K987cnL05/g/
-	bm08FXEXk0aLIT8tOtRFlyzbBMPd888CaQaJ5L
-X-Received: by 2002:a17:902:ce8f:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f47bb3b80dmr24420985ad.55.1796983682017;
-        Fri, 11 Dec 2026 02:08:02 -0800 (PST)
-X-Received: by 2002:a17:902:ce8f:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f47bb3b80dmr24420555ad.55.1796983681479;
-        Fri, 11 Dec 2026 02:08:01 -0800 (PST)
-Received: from [10.133.33.51] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b670fsm13746505ad.70.2026.12.11.02.07.56
+        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+        b=BkcE1CoyKz5vReKcNooq2Y3LYfCxeSivllzlPNlro6jK/uQgsNwuXA6NSp2/8zGeUW
+         UOXRGMODlhOZFIcKG8kwi2cBv4JDjVHUHY/sGml/QQsbLmTJD7fGXYl6u+yNZkzevyRV
+         ZsJjb/pPUJgEW0OxOk7Ad635p2JcRtR0dsyserP4AdIq0GP/XeGh0CkhQsjTaIfK1t0j
+         ORUNqdmAkFJm1oMliwfbjwPV3Uxen/ot2PZcKRXBo0T9+udhB2olOY0fUG4oZiGHYA0n
+         EWHALTAJ1JvlePgD6y0z31PVzq0g4hSCBee608XLQvt3dFBiEhuMiIcW5PlCZ1XCJZDl
+         RsLw==
+X-Forwarded-Encrypted: i=1; AL+hErHOjoQvPcMlHIYYpwVdLQYA9Smixf/nM1aIMo0HWOVZvkAXVq1cUBqmJ69I7CsVxaGCiizZ3N9FD5c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9I/gF5zK/WfdmWjoP7V1V0bdJ05PjIJb3Ptrz1I0FYSh152amv
+	V4uNb7JaAxtGSW213Vk4OqSr0CrNtnWHpg7s/8oXb/gVp34ghJDgUfvY
+X-Gm-Gg: AZFdTZeOPRgh6aQgxVzvtLTeYBENUpXAJ7R35PliWWFv1tjqWCi+XwYwYLpXYHEkN3d
+	jc2SG3urc2FaS1Q4mpHIafHXuV4Gl6B84cgd+xAAtlVKtp/o0a6+YIoVX0qODBeohvQRnskoUzZ
+	YsMLT64iKuMpC49Lv6yT7GgzSU0ha6M3Os4cWb3OqiMVpuyUcl/DrDGFdbXw9uo6rEiHJFCeEXd
+	bJncZrg18A1WrV7qqiHrFF/2pyz26Zenc0hqlm98H/yOhpmgn/iZxkVNTqVn9VOrA8gl2boKc78
+	CusydKQgkShiGvKvqfg6xve/CnfSSyN6ur1ubg9EC6SvJxagNEos14Qlnu42yRXrQVuuBe2ULZ+
+	heGSCU5e1PPf0ptve6hBW3HCpQJP/9XE3k/GNHnrxH74MwH5NSdvsaeR4nJCQpipTVXygo4w04T
+	djcw/dpeyrFzI7t4GL/RhIamTTa4dIrV26PVf7d+9UNt5KVkNnlnSR9mWVlSOMHmdr1C1YwaiIh
+	vsnjvAyxuTAqjWCL/HqMC0qfUCoWjmLk9ys9lfJJ5PoG+1iERFxOC/qs7mWG6m6Ldy9s8RsBGfT
+	aU4vbeCZjAa94ZeG2v9f2bVhnTOMCLRKIy0=
+X-Received: by 2002:a05:690e:43d3:b0:67d:a6fc:6ba9 with SMTP id 956f58d0204a3-680501f7f35mr813154d50.106.1796987297116;
+        Fri, 11 Dec 2026 03:08:17 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050aec61esm1072184d50.10.2026.12.11.03.08.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 02:08:01 -0800 (PST)
-Message-ID: <b9ce6f49-02f4-4f45-978b-bd2a28ec4b4e@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 18:07:55 +0800
+        Fri, 11 Dec 2026 03:08:16 -0800 (PST)
+Message-ID: <0cb6c36f-90cb-4bd2-a302-d12af9761b4d@gmail.com>
+Date: Fri, 11 Dec 2026 06:08:16 -0500
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,133 +93,70 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add
- IPQ5332 support
-To: Til Kaiser <mail@tk154.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Lei Wei <quic_leiwei@quicinc.com>,
-        Suruchi Agarwal <quic_suruchia@quicinc.com>,
-        Pavithra R <quic_pavir@quicinc.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261210193823.1419650-1-mail@tk154.de>
- <20261210193823.1419650-2-mail@tk154.de>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+To: Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@suse.de>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <20261211022427.GA2514083@google.com>
 Content-Language: en-US
-From: Jie Luo <jie.luo@oss.qualcomm.com>
-In-Reply-To: <20261210193823.1419650-2-mail@tk154.de>
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <20261211022427.GA2514083@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX1OJbwbsjGre+
- qUXJP56oKhDnP1jE6W+jKDaLfmn7iMtOenJ12HH4tlmVUTVWeGK166vXt0wh0AdfgvEqOoGC5rV
- 2ttma5EGCyxjty/DxHtsrkr9Sf5irMVKlJhyIJ7xxe58jLEBM8hcSP8sPO87xOJMEHTbBDXIVVd
- tbP0rUXwsP26uM51GRXKl0UPePz3vs8nDsjUQJfWnwHmlfU2haFS6RiSe1R0QuXsdNvvWJj1V33
- oBzgTYvM6mTIIm1TkkyQKSotctnn3Jy8xbFFs7+WIe/ECoeheMCxTteUa4UC6NHVKERK0CbCUza
- l62COidp0nbLClingSs/7EV0vAl4us0dkL5tlP30hxvX3kfCAUi3LgB0e1PPrmMa5LpCa1tspqp
- +7lvrI12MloeLRR/zlu87XVh3b+FVrI/CnTRY7aowBQSEbXokxttw2AELFT3WzvuP9HWnoLWnzR
- fl32jz/cUYeN81ME9VQ==
-X-Proofpoint-GUID: DcugL23yUa_0nIxpi8C37tbX1ICbRI9R
-X-Proofpoint-ORIG-GUID: DcugL23yUa_0nIxpi8C37tbX1ICbRI9R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MCBTYWx0ZWRfX3MaIbYXA0xl/
- XaulrZfGEGYq8msQL/QxCXwkaoutf6iuvSyuQvvkyWbx+/XnKqWr4n7Tvy9SCfeJbR3Ld4KVkt+
- QqX29JLhpO9kWh4+t9n/ZbEJJSROvLs=
-X-Authority-Analysis: v=2.4 cv=MoLHeGae c=1 sm=1 tr=0 ts=6b1bcb82 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=nSWylTmFGROYY2x7j-oA:9 a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110040
 
 
 
-On 12/11/2026 3:38 AM, Til Kaiser wrote:
-> IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
-> panel ports instead of six and four interconnect paths instead of seven.
-> 
-> Add the qcom,ipq5332-ppe compatible and constrain the interconnects
-> and port nodes per SoC. Apply the port-count limit to both container
-> and port naming forms.
-> 
-> IPQ5332 also needs the GCC IM sleep clock. Keep the shared EDMA sys
-> and apb resets, and constrain the PPE clock counts per SoC.
-> 
-> IPQ5332 EDMA has 24 TX/completion rings, 16 RX descriptor rings and eight
-> RX fill rings, so the full EDMA interrupt set comprises 49 interrupts.
-> Constrain the interrupt counts and ring names per SoC as well.
-> 
-> Signed-off-by: Til Kaiser <mail@tk154.de>
-> ---
-> Changes since v2:
-> - Dropped Krzysztof Kozlowski's Reviewed-by: the reviewed binding used
->   positional EDMA resets. This version uses the named sys and apb resets
->   already in net-next.
-> 
->   .../bindings/net/qcom,ipq9574-ppe.yaml        | 91 +++++++++++++++++--
->  1 file changed, 83 insertions(+), 8 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> index 96e9b9420892..f3708a33ce47 100644
-> --- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> +++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
-> @@ -74,6 +74,10 @@ description: |
->      +------->|             QCA8075 PHY             | | PHY4  | | PHY5  |
->       (clock) +-------------------------------------+ +-------+ +-------+
->  
-> +  IPQ5332 uses the same PPE architecture with two front panel ports and two
-> +  UNIPHY (PCS) instances. Its Ethernet datapath has a CPU port (port0) and
-> +  two GMAC/XGMAC ports (port1 and port2).
-> +
->    The IPQ5424 PPE reuses the same switch core, but wires up only 3
->    front panel ports (GMAC0-2) and the single EDMA FIFO interface; it
->    has no EIP FIFO and no ports 4-6.
-> @@ -81,6 +85,7 @@ description: |
->  properties:
->    compatible:
->      enum:
-> +      - qcom,ipq5332-ppe
->        - qcom,ipq5424-ppe
->        - qcom,ipq9574-ppe
->  
-> @@ -88,18 +93,22 @@ properties:
->      maxItems: 1
->  
->    clocks:
-> +    minItems: 4
->      items:
->        - description: PPE core clock
->        - description: PPE APB (Advanced Peripheral Bus) clock
->        - description: PPE IPE (Ingress Process Engine) clock
->        - description: PPE BM, QM and scheduler clock
-> +      - description: PPE sleep clock from GCC
->  
+On 12/10/26 21:24, Eric Biggers wrote:
+> - For external rotation on the host, userspace can scan sysfs for
+>   controllers matching the rotated key and write the key serial.
+[...]
+>   The only case where keyctl update avoids touching sysfs is if you
+>   wait for controllers to reconnect on their own.
 
-The GCC IM sleep clock is not for PPE, so it should not be listed in
-the PPE clocks, please remove it.
+That case is the main one for us. A path failure or a target reboot
+makes controllers reconnect, and each reconnect authenticates again.
+If the kernel holds the key, a rotated key reaches every controller at
+its next authentication, without any action from userspace.
 
->    clock-names:
-> +    minItems: 4
->      items:
->        - const: ppe
->        - const: apb
->        - const: ipe
->        - const: btq
-> +      - const: sleep
+nvme-keysd does not know which controllers use a key, by design. It
+only loads keys into the keyring. nvme-discoverd creates connections
+at any time, so a sysfs scan by nvme-keysd races with new connects, as
+you wrote. Holding 'struct key' avoids that race.
 
-Same here.
+So I would prefer that the kernel keeps the 'struct key' reference,
+as Hannes proposes.
+
+> - ".nvme" key description lookup should be dropped.  Userspace can
+>   resolve descriptions to serials.
+[...]
+> - Overloading the host's dhchap_secret and the target's dhchap_key with
+>   serials, descriptions, and raw secrets creates parsing ambiguities.
+>   Separate key-serial options like tls_key=%d would be much cleaner.
+
+Both are fine for us. libnvme will resolve the key name to a serial
+and pass it in the new option. The new option also lets libnvme detect
+kernel support.
+
+> - "dhchap" keys should be write-only, with no ->read method.
+
+Fine for keys loaded by nvme-keysd. nvme-keysd never reads them back.
+
+> - Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+>   permission checks aren't bypassed.
+
+Agreed. nvme-keysd will then add search permission for the key owner
+(KEY_USR_SEARCH). By default only a possessor of the key has search
+permission, and the connecting process does not possess a key that is
+linked only into ".nvme".
+
+Martin
