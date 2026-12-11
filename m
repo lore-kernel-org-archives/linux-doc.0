@@ -1,83 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002643;
-	b=FiqM1lYRfG/29xButNagnqz3beoTt0LEgMrKiZ7eOINjuGd8Q6VrZoNk6fbD1GWf+9x2
-	 5H14beVdpNUfyoJLmL9hk8RQfVHCygskseQq4zlIAjOyUIeKuKINZpHJaaHcurvnb4YBx
-	 Ziec9kS4xl6hYZq5wl9WML90itAJP+mr1YRXnTndi7CcEtv35FlyNgAJN2GGMACxgafVA
-	 cF9XxqpiWWlKLVLbk4rLoGvagmRWEfPxB5S+DVxsxtZxS+M8J+ZyHsd7Ta1uys2S0hiwd
-	 ztczFwKKgyLn6YTw7hp4iIvmlc9dn/3qcR87u2VPhFhqGf8kY4E+gpI3gU+Yyk2wvzg==
+	t=1797002644;
+	b=kdviQZAX4UM8FElQbALUoybS6YZ1ekZKgiuc02le25PQbPkXGynNAd85YJPQW6+O3cry
+	 2QbNwWpilwl4vXUt5fDS3MAPLj6yYw4+Js769gL/oNZsQeTxttOLG5ohKQwkqwDIElvW3
+	 tmHo4+uCgDh16lOpDe09/dD95sQc99ty1zMNM4EA+09q2MP3yndbT92X4Aa9z43cLprMW
+	 73/nRHsZRAJpgtDEwqd9nWFTpfcqlU5QRvIERHtkw8Jzf4LFHqPq/mXrBdWpXvhdq7mL6
+	 oOueWMTWpiwJnCYPnSFwNX24+rBy+y9/Xhx8E7HspyY8hZkIXVSRv3iPUaeyTP++E0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
-	b=HFENgbS8v9Hc0Jn2kKtJhNlsgFpoR369Jh73y4EYlKzm02Cdey/T5czQUOJoRsiB39hT
-	 /P7rX2EYRrZWsccZ0O7YDyobOuPDaXJOGsEMnfjMQMzserN27iNZDPHr6WcZvz3+RP9gj
-	 Z/A6zBuI2PNnqpfqdLH86heNY0SA86qnYoKijRkPft18ahk4rp5DoPFbn8n2QNZdenPph
-	 /Wku4hVFWjho5noKXTyTiV5nPt/VrHacjUFUcKUSZILy4S2rOq4q0z8UvJTMUzM5HBUOe
-	 liJgCdmmDxQhIX4Y1gzDs78863Hcht52Y7wKRDooEjRLAtRJ8EgwcNFTvtoNMzcvfMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002644;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=3Dsw1YqymAozQsokCMR9nlrgapmQnq4UpgZ7eyO7yK4=;
+	b=boQzIaUdraj5SwejV57kuSHnTBwS4XDA0H86yIIsmMiYxiNg2GSMnxeRHjCuo+9SyMAZ
+	 8BfSAOLBBbrshAm4PL0BS42yAYcbdBTvVHFTAzs6HbsvhoX8KMJXaX6VfhT6nhz/tKJOM
+	 STSVVs829Tl1a0RzXtnBPM1NrqorIkP4GgFE1VzMpjPkMCSn/KU/0kNWZcDUZ1l6sYVaA
+	 XEtQkdsQns16OGIJgnTL0KvfLAMlL5sbfGbD6Zrm4R2wkw/PGxOdtLIh8MJUp1FZ0F6vd
+	 Q6bIh9t6WyUn80SEStmCJDRjNVocPqho2fmVYfKOQhewyLWsS7FsRCMYsY40zTyT0SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="lcgijZS/";
+	arc=none smtp.remote-ip=91.218.175.211
+Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD349606A31D;
-	Fri, 11 Dec 2026 15:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD349606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0F1606A327
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 15:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A0F1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002643; x=1828538643;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
-  b=ldrHpu5J7bcoqwz9V9SyRw8yFq+WqFKnhYa2MiNv+vsVX0OHKt0o/vYd
-   j6p4aKhRRSuM0t2K8I6s/Wrcf4VUTPodj8ha38ks50IrdWsS7myTs7Z9M
-   rPd3t5/KK2KlKTS2abA6AiEDuMaXwj6XF0wH8H7Q1pRO9Pqgb6pokIw8Q
-   4ja0FdxW+a0L+lrMicns2k73o647sIAzFlkF3ttOOJGZJ4aSFZUoAPWhy
-   ioAUDW+mn5v692XU1OXPP5dVq7ptY5DHw+otvcTVE+hMovh9kDwbzBDII
-   kZIAj1+dS63FPI+gv4cSvr3iQrqB/zF1t9JFlP2zlxXdb2dORIKmOrAE5
-   A==;
-X-CSE-ConnectionGUID: y75yUlTmS96RKgkIUu6DfA==
-X-CSE-MsgGUID: Ld4GurKpRJSxOZHehKXT6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900410"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5900410"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:24:02 -0800
-X-CSE-ConnectionGUID: iAz9Us2FRrGTrzl/vqp//g==
-X-CSE-MsgGUID: bRXOD4owT9aL/ZB5vOzHUA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15938816"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:23:59 -0800
-Date: Fri, 11 Dec 2026 17:23:56 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Potin Lai <potin.lai.pt@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=lcgijZS/
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=TQYNkOB63AKAZdpXDCQ1jar/r8gtDNAZGX6PBjP2ZLM=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797002641; v=1; x=1797607441;
+ b=lcgijZS/M3ToZdO1aa79QnPWGxDMvfE9IPBaQo0KVto03xghlFlco8NPvI2kdG8syQFa0Nns
+ /q3aXPXmsK6u4US4iBB1m5wBwHnbfiqKXtZz96N7RWVeKyECTABEIjcKJJ2+wB+YliNdJteeXhN
+ xOlBygZ8cwx98YnHRhNwQ89BrSz6rP1V5w18ZnDavRP4Ghs0GuVREjaxlA8qiy6EBxtxydqeltB
+ uX6N6AVpgzMih2nQBBsImyUB4aRJS+MU/WWqzelSHYV/USZ87EQQyzJj0CqeD86CsPwDLfgPdwj
+ 0Rq6JVwJOsNzj5Q56iCbEjFcsvML/llYTNcudpXKHIXbw==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d7d8a0e1d32617fd;
+	Fri, 11 Dec 2026 15:24:01 +0000
+X-Mizu-Trace-ID: d7d8a0e1d32617fd
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 23:23:57 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: =?utf-8?B?TMOqIMSQw6xuaCBRdeG7kWMgSMawbmc=?= <bobitanoshi2014@gmail.com>,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered
- interrupts that stay active
-Message-ID: <axwVjG6b-BKj4qwj@ashevche-desk.local>
-References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?utf-8?B?TMOqIMSQw6xuaCBRdeG7kWMgSMawbmc=?= <akirasumeragi699@gmail.com>
+Subject: Re: [PATCH v2 01/10] docs/translations: add vi_VN skeleton
+Message-ID: <axwVjYjOSVn1pEg6@wyuan.org>
+References: <20261211095342.53762-1-bobitanoshi2014@gmail.com>
+ <871p7nx3ru.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -87,64 +71,37 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <871p7nx3ru.fsf@trenco.lwn.net>
 
-On Fri, Dec 11, 2026 at 12:39:31PM +0400, Alexey Charkov wrote:
-> The pca953x-family expanders only interrupt when an input changes, so
-> the driver's emulation of level-triggered interrupts misses a level that
-> is still active once its handler has run, or once its consumer enables
-> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-> USB PD controller goes through a TCA6416, this loses messages in most
-> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-> thread [1], the driver stops getting interrupts altogether after a burst
-> of USB PD messages.
+On Fri, Dec 11, 2026 at 07:58:45AM -0700, Jonathan Corbet wrote:
+> Lê Đình Quốc Hưng <bobitanoshi2014@gmail.com> writes:
 > 
-> Patch 1 fixes a deadlock that is already there: suspend calls
-> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-> which made it far easier to hit, and the rest of the series relies on
-> the fix.
-> 
-> Patch 2 splits the IRQ handler and bus sync into helpers to make the
-> following fixes more digestible. Patches 3-5 are the fixes themselves, all
-> candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
-> what the emulated level-triggered interrupt logic can and cannot do on
-> these chips.
-> 
-> Note that the rescan in patch 3 is deliberately uncapped. A consumer that
-> returns IRQ_HANDLED with its line still active storms on any
-> level-sensitive interrupt controller as well, and a cap would drop a level
-> that is still active, with nothing to retry it for an expander nested
-> behind another one.
-> 
-> Deliberate limitations worth mentioning:
-> If an expander resumes while another one sharing its parent interrupt
-> still keeps it disabled, it handles its active levels once, and leaves
-> one still active after that to its next interrupt. A level-triggered
-> wakeup interrupt that its consumer enables only after the expander has
-> suspended does not abort the suspend, and is re-checked on resume. Of
-> the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
-> level-triggered interrupt (from an Ethernet PHY) on an expander sharing
-> its parent interrupt, and a PHY clears its interrupt in its handler.
-> Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
-> nothing there takes an interrupt from a nested one.
-> 
-> Tested on a Flipper One with the FUSB302 interrupt going through a
-> TCA6416: Ping floods from another board at either power role, suspend
-> to RAM woken by a single Ping and under a Ping flood, and USB PD
-> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-> nested handler to widen the window, v1 hangs in suspend under a Ping
-> flood, and v2 and v3 do not.
+> > From: Lê Đình Quốc Hưng <bobitanoshihung20140502@proton.me>
+> >
+> > Register Vietnamese as a new translation language: add the vi_VN
+> > index and disclaimer, link it from the translations index and add it
+> > to the language list used by the Sphinx translations extension.
+> >
+> > No documents are translated yet; the maintainer field is left empty
+> > until a maintainer volunteers.
 
-It still looks much too much of AI slop per patches 2, 3, and 5. Can you
-rethink the design and try to make the approach cleaner, please?
+> Why would I accept a new translation that lacks a maintainer?  Even
+> *with* a maintainer I have some real concerns, mind you, but without
+> it's not even worth considering.
 
--- 
-With Best Regards,
-Andy Shevchenko
+I find the logic of this changelog is very suspicious. (Okay, apparently)
+Feel like this is more like the muttering of an LLM: "Okay, here I
+haven't started yet, and so does the maintainer field. Let me mark the
+status here and I'll update it in 05/10", and he *still* uses pseudonym
+in the maintainer file. I can't think of any circumstances where a
+changelog would be written like this.
 
+Sigh, Lê Đình Quốc Hưng, could you please just normally reply to our
+emails first, rather than rolling out v2?
 
+Or, are we just talking to an AI agent? It's very likely to be so.
+
+Thanks.
