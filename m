@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998346;
-	b=U0YW7P4WlxRt/99dPHrm5PKZGXPD9t/NyR2k4hKTfc68bJ0HjFP+Dbzs4kQx0zUpmvB5
-	 LZOi39i+1aQuiOyAVVfE6GqWKjK+n2mnVB8eJsmp6T7fmZDQEiFbBIGw96I86iqVfaTB4
-	 7tub7T+pWFAeuo1+2MkpHJqlAfRPuQ1Ze1w8+NkjcfKI9qYWpdRW45vjL9lcUZwe5SPKD
-	 HvW2pL0DZqN1HJ/LZDXfPibNc+bucWn4ZLLd9Ib8K7zrPG5Q5/P3hXs3oCeEHa/Nn1I3V
-	 uOHwmsC5VYsOI6mgyJSain3nFZQTViTXid1HAuLOL5chRtbt2dpj9Ky9Dr6Gx8edWJQ==
+	t=1796998560;
+	b=BUERkh38Sr+7aeumrkhwC2PRmw40Nus9sAVfdrUKH/VvqM+GokqWOTbuCUdm8ekmX3Bb
+	 ulRroY5K081tZ9Q5zK4+s/NiMDk1P5nl5lepmKivOei1XBFjJrSFQTpBNrwoCm2hVManr
+	 YcYEoL18NpR1cacc6M95900YpqDV/WmodTILhSCDxyw1toW6HtnjS5kx90p60FejOcS9S
+	 5fHA5E2GrYMl42L+aa6UVzGeyd1wK3qzQFUM65bSUrl4AxXhP3+Xp4CvHagmEcFMZih4F
+	 +Zd3PzxbB/yTxJtDsY0UO4BV3C8WPACPGTrJBRCwTlAbC4H1sMscfCAXLT7I7DqBMlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	b=L09i8l4VGAwvyTxlqx1B701XrBXb82cfAYGLi3G6GmzsZCN1Va7tYWMl/9fjDGO0Y7tn
-	 OykxJECh7NbGAE0e9sSctf1muc+RVK5PpQF9w8B2aur0NLM+3ufi/shO9JixsfdqKnpTa
-	 mTA2uFW4ex5p4jU1nq1riS3M/KQgj0ipefs7rTI+KMjD8ykSpCeLlvjYV9AIYpwqDdby+
-	 Ajj6tqarDKepKNpYpuc26/qL+/yxGlwi7v3iJU9fuCyqA24IbMBDYDcD4d52dn1f5dgL4
-	 EjkbGWHXw66x/8aPEEUbbzDt4qnT+LMt7h6VhTSbTdwW8FLSNyx7dmHsLhdJRQFgGYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8E6yiamp5aatbYW+S6sl7nIQK/8Z9rLXDJ7QiPKvQbk=;
+	b=S6II/Fp0E4xjNrdMPGAc3yG5td0wZW2S+dNx+VWdNHsNKRi4N+uPSfYGarnjvdV0CavQ
+	 pds8ZNQ5Tgt1AvFzS87sAOwoPykiIQsplkNQCBAUDA5AuivTqZ7KwUP9wvPfIZ0LUTXN/
+	 fw2vRqompKLQt9OlpYsAsp2oN3GaTOqKOqhWjlhf1q25VUDV2UCkvX+gpb6IsuUv3guiw
+	 XgUcXNUS45At17ediiMgsCGE/VlljjBd2OaIuGAcCmppie1e1RwL2lSu4evkOGsuzbNf1
+	 JHxQUcGD5oTj2+Cx8AZpVHqJ6vksSav7o1lhcYEtOahSJcT21Wz++kyTXJiP26hCEhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTq0uLNg;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
-	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD5D606A325
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 14:16:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD5D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
-	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998346;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
-	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
-	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
-	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
-	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
-	 LwCtQoc4fDIjQ==
-Date: Fri, 11 Dec 2026 14:12:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTq0uLNg
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so5902675e9.3
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 06:16:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796998559; x=1797603359; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8E6yiamp5aatbYW+S6sl7nIQK/8Z9rLXDJ7QiPKvQbk=;
+        b=XTq0uLNgd7OpXFZMEy4AUKwpvoc/a1rhv0IOydM0YsL3FLAVr2dX1a5i3wLbT8Sj3r
+         baBVzOfmE95tx1B72hJNxJidohpDp0bqIKu6V/djtbLjm3s/tmANOvNBtSm8Gn47Ekya
+         10z+ozAG5nsKrKSrWsCsbtm09uavXYSp1OvYTx80H5KaN3meDLYkbtuxsFCAi+h+Y2xo
+         cRFB0z0kvmdjD4APDuJKYjxAHhBllGL2NvCndDvJmx49XfeNX6i9IZ7O7/bJfE3UKBYE
+         aKC5CfU0W2kmOc9/1etbzgis3xe5Em7sNrjIS+4qrgDkUS5n2wa7xH22/E9ocUw/sKq1
+         KIbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998559; x=1797603359;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8E6yiamp5aatbYW+S6sl7nIQK/8Z9rLXDJ7QiPKvQbk=;
+        b=EW3oja/VzCn66cg8aKL6FRTmIzKL55+Gi8LXkjIdAQ6GAV7+sAL+J69dfs6KA8Ue44
+         M/D3E6lc0fNTtGMSJ1X9LSX6r8Bmxh4Vwm5jpGsQYG4B2jibY42861dQRYNMXTZi3xAm
+         N2oqYfRYxAYUR2Q15c0+HWUGdeVCIAsOmIPX1owef8lMyDLP7+XsFP5ujnX3wWKlGK82
+         /N+mUW6+/DEKVCVAhpmEaJsNvKazRiTiLeUR6YD/mUJtb5q+NTzcX3RtHJEoLFhu0tes
+         PbzHPh5PSta2c8KWyVhLhIxQ80rPLXAhPiZdniPxWs24OKmgB16NbIKE8/dAvFIQjpFa
+         RFSw==
+X-Forwarded-Encrypted: i=1; AL+hErGqMiH8S+lqQ+z3Vb5oEu33A72V9QwQqwZeHjH++ckikz53B07WkbokDV907ObWRxdBNU/oVYxllyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KfTUxo8gY0j+v8kynbUvHbhqeGeGfxmMhOo3CLMtbqdNw0fM6
+	NR9sRLN/9Kuc2z50mI4Tc1UexQKFSRKaghsBKsl5KyE8h0Rcq1juYUwc
+X-Gm-Gg: AZFdTZdtPQWwfxXQKYJqvzBLiJ4np9MUrZyi+2IBbtjSqy3GU7xEdjuqiXPL5DyJS7G
+	JwJMdFJxnqpG9AawDKSoXO1DuNrOZWjpfXZkNqVcFXlgUQtM6gO4lYu1B8skmBFTt0uCLEwW+uc
+	AlnhJ0n3ZFcTxgCiDz+OIR6Pgl2CyTrUj2cCNFY6Vu3WQrAmbF0MpKguTIWnuKRjCEHvFAh7D6h
+	PtRhispM1Fu9BDkj0m7Wsl7Z2fP3KNTjfsvbSqLYVp8rq76bRBDsy8uFrr4OsOYXspLn3uP4iX6
+	yXlJTvmRf2JPUm4uG4Y4UJn+Kwt2C+smUWjyjbYzx1L5ESuIae9eeEKEZIGe+EntFoTWB36g7T8
+	cWK4NUx4QfZnlKhCAYdTjET3rUxrXPzTYtePXo1mrabYvdB2i0O2r36YNQ8KFUFUcpX1q1yHSlv
+	YKJt+dZb62qX86Tp3BL9+1szXYNE7ScFkgCMiplygNE3t4HViCCSKgBGGI8Y9mVhiEYZkx4oSpS
+	1YDAgwB5QVOm98j20yJyJMhLXII8cqKolWbKwkos7JwUmh5mr4kaMLEDYL3A/Im30n7Ru5ocDam
+	HsSXv6MbXT3wD57lIX/mdPl8OzycXYceoB2HBH0TJ6ePhkYg/lr2ghSv4RV2C/mnx2GBOoIH5bD
+	j127BzmvQgANACdZQdPwXfGcNLSYpuTL1wu6+bKMzv66D6OuGpHMtOJHgeDNTrw==
+X-Received: by 2002:a05:600d:d:b0:4bc:4e6:6a6a with SMTP id 5b1f17b1804b1-4bc279c5cffmr48599145e9.3.1796998558560;
+        Fri, 11 Dec 2026 06:15:58 -0800 (PST)
+Received: from dev.tailad3858.ts.net ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm51928705e9.0.2026.12.11.06.15.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:15:58 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <hansg@kernel.org>
+Cc: Rong Zhang <i@rong.moe>,
+	"Derek J . Clark" <derekjohn.clark@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Armin Wolf <W_Armin@gmx.de>,
+	platform-driver-x86@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Subject: [PATCH] platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
+Date: Fri, 11 Dec 2026 15:15:53 +0100
+Message-ID: <20261211141553.762523-1-karpenkovladyslav227@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,51 +102,216 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
-Content-Disposition: inline
-In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-X-Cookie: Never trust an operating system.
+Content-Transfer-Encoding: 8bit
 
+Currently lwmi_om_hwmon_add() hides every fan channel that lacks
+min_rpm/max_rpm from LENOVO_FAN_TEST_DATA unless expose_all_fans=1 is
+passed. This hides dummy fans on devices that provide Fan Test Data
+and broken fan entries on devices where GetFeatureValue() fails, but it
+also hides working read-only fan RPM telemetry on laptops without
+usable Fan Test Data.
 
---4qABrX7afTOc4xD7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+For example, on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW),
+LENOVO_CAPABILITY_DATA_00 advertises fan RPM attributes 0x04030001 and
+0x04030002 with capability 0x07 (VALID|GET|SET), and GetFeatureValue()
+returns live RPM values (EC0.FA1S * 100 and EC0.FA2S * 100). However,
+capdata00 does not advertise Fan Test (0x04050000), the
+LENOVO_FAN_TEST_DATA GUID is absent, and SetFeatureValue() for those
+attributes is a no-op returning 0. As a result, fan monitoring is
+hidden by default and the driver logs:
 
-On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
+  fan reporting/tuning is unsupported on this device
 
-> We have an internal Sashiko instance which lets people talk to it and do
-> a back'n'forth with it until the patches are ready for human review. I'd =
-like
-> to have that for LKML too so that we don't need to pay attention to early
-> submissions, where the silly stuff still needs cleaning up.
+Track whether a non-empty Fan Test Data list was delivered. When it is
+present, keep hiding channels absent from it so dummy fans remain
+hidden. When no usable Fan Test Data list is available and
+expose_all_fans is not set, probe readable channels via
+GetFeatureValue():
+- Also treat U32_MAX (0xFFFFFFFF) in lwmi_om_fan_get_set() as -EIO,
+  since some Lenovo firmware signals unavailable fan RPM with all-ones.
+- If the probe fails, hide the channel as before.
+- If the probe succeeds, clear LWMI_SUPP_SET and expose the channel
+  read-only (fanX_input and fanX_div only). Clearing LWMI_SUPP_SET
+  preserves the existing module parameter contract so that
+  relax_fan_constraint=1 alone cannot expose an unverified or stubbed
+  fanX_target without expose_all_fans=1.
 
-This probably varies with the typical contributor profile for each
-subsystem but I do find we often need a design gate early on in the
-process.  You see submitters wasting huge amounts of time polishing
-something that's going in completely the wrong direction which is
-frustrating for all concerned once there is actually human review. =20
+Note that the GetFeatureValue() probe only filters WMI/ACPI evaluation
+errors and U32_MAX sentinel responses; it cannot distinguish a firmware
+returning 0 as a stub from a legitimately stopped fan, so this relies
+on capdata00 GET capability when Fan Test Data is unavailable.
 
-I do also see issues with people spending time addressing bogus Sashiko
-stuff, usually understandably so due to lack of familiarity with the
-area in one way or another.  Sometimes it's issues in the "valid but
-nobody cares" bucket (one case was polishing the UI on a debug tool like
-it was and end user tool) and people get reasosnably frustrated.
+Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+---
+Notes:
+- Independent of the zero-valued firmware_attributes patch (both apply in
+  either order on pdx86/review-ilpo-next f5982feac39a; this patch also
+  applies cleanly to for-next).
+- Live-tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW, capdata00 has
+  0x04030001/0x04030002 = 0x07, no 0x04050000, no FAN_TEST_DATA GUID) with
+  an equivalent v7.3.6 backport across all parameter combinations:
+    * default: RO fan{1,2}_{div,input} (live 1900->2900 RPM), no warnings
+    * relax_fan_constraint=1: RO only, no fanX_target (only the expected
+      unconditional "fan RPM constraint relaxed" warning)
+    * expose_all_fans=1: RO + "fan tuning disabled due to missing RPM
+      constraint" warning
+    * expose_all_fans=1 relax_fan_constraint=1: fan{1,2}_target (0644)
+      exposed (note: SetFeatureValue is a no-op returning 0 on this BIOS)
+    * sysfs unbind/bind cycle of DC2A8805-...-25: clean re-registration
+  Compile-tested with W=1 on review-ilpo-next.
+- Question for Rong Zhang / Derek J. Clark: are there known models without
+  LENOVO_FAN_TEST_DATA whose capdata00 advertises dummy fan channels that
+  return 0 on GetFeatureValue()? If so, happy to narrow this fallback
+  (e.g. DMI allowlist) instead.
+ .../wmi/devices/lenovo-wmi-other.rst          |  5 ++
 
---4qABrX7afTOc4xD7
-Content-Type: application/pgp-signature; name="signature.asc"
+ drivers/platform/x86/lenovo/wmi-other.c       | 69 ++++++++++++++++---
+ 2 files changed, 65 insertions(+), 9 deletions(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
+index 011054d64..d39bfae3d 100644
+--- a/Documentation/wmi/devices/lenovo-wmi-other.rst
++++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
+@@ -46,6 +46,11 @@ The following HWMON attributes are implemented:
+  - fanX_input: current RPM
+  - fanX_target: target RPM (tunable, 0=auto)
+ 
++When LENOVO_FAN_TEST_DATA is unavailable or provides no usable data,
++readable fan channels are exposed read-only (fanX_div and fanX_input)
++by default; fanX_target remains hidden unless both expose_all_fans and
++relax_fan_constraint are set.
++
+ Due to the internal RPM divisor, the current/target RPMs are rounded down to
+ its nearest multiple. The divisor itself is not necessary to be a power of two.
+ 
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index 60c8a03f6..32562d70a 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -202,6 +202,7 @@ struct lwmi_om_priv {
+ 	struct {
+ 		bool capdata00_collected : 1;
+ 		bool capdata_fan_collected : 1;
++		bool has_fan_test_data : 1;
+ 	} fan_flags;
+ 
+ 	enum power_supply_charge_behaviour charge_behaviour;
+@@ -211,19 +212,25 @@ struct lwmi_om_priv {
+ };
+ 
+ /*
+- * Visibility of fan channels:
++ * Visibility of fan channels (assuming required GET/SET capability bits):
+  *
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * |                   | default | +expose_all_fans | +relax_fan_constraint | +both      |
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * | canonical         | RW      | RW               | RW+relaxed            | RW+relaxed |
+- * +-------------------+---------+------------------+-----------------------+------------+
+- * | -capdata_fan[idx] | N       | RO               | N                     | RW+relaxed |
+- * +-------------------+---------+------------------+-----------------------+------------+
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * |                         | default | +expose_all_fans | +relax_fan_constraint | +both      |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | canonical               | RW      | RW               | RW+relaxed            | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | -capdata_fan (RO probe) | RO      | RO               | RO                    | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
++ * | -capdata_fan[idx] / err | N       | RO               | N                     | RW+relaxed |
++ * +-------------------------+---------+------------------+-----------------------+------------+
+  *
+  * Note:
+  * 1. LWMI_ATTR_ID_FAN_RPM[idx].supported is always checked before exposing a channel.
+- * 2. -capdata_fan implies -capdata_fan[idx].
++ * 2. When no usable Fan Test Data list is delivered, readable channels that pass a
++ *    GetFeatureValue() probe are exposed read-only by default (LWMI_SUPP_SET cleared).
++ * 3. When a Fan Test Data list is delivered, channels absent from it are treated as
++ *    dummy fans and hidden unless expose_all_fans is set.
++ * 4. expose_all_fans bypasses the GetFeatureValue() probe.
+  */
+ static bool expose_all_fans;
+ module_param(expose_all_fans, bool, 0444);
+@@ -279,6 +286,8 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
+ 		return err;
+ 
+ 	if (!set) {
++		if (retval == U32_MAX)
++			return -EIO;
+ 		*val = retval;
+ 		return 0;
+ 	}
+@@ -488,6 +497,39 @@ static const struct hwmon_chip_info lwmi_om_hwmon_chip_info = {
+ 	.info = lwmi_om_hwmon_info,
+ };
+ 
++/**
++ * lwmi_om_fan_probe_ro() - Probe a fan channel for read-only reporting
++ * @priv: Driver private data
++ * @channel: Fan channel index (0-based)
++ *
++ * When no usable Fan Test Data list is available, verify that reading the
++ * channel via GetFeatureValue() succeeds before exposing it read-only.
++ * Note that this filters WMI/ACPI evaluation errors and U32_MAX sentinel
++ * values, but cannot distinguish a firmware returning 0 as a stub from a
++ * stopped fan.
++ *
++ * Return: true if the channel can be exposed read-only, false otherwise.
++ */
++static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
++{
++	u32 rpm;
++	int err;
++
++	if (!(priv->fan_info[channel].supported & LWMI_SUPP_GET))
++		return false;
++
++	err = lwmi_om_fan_get_set(priv, channel, &rpm, false);
++	if (err) {
++		dev_dbg(&priv->wdev->dev, "fan%d read probe failed (%d)\n",
++			LWMI_FAN_ID(channel), err);
++		return false;
++	}
++
++	dev_dbg(&priv->wdev->dev, "fan%d read probe succeeded (%u RPM), exposing read-only\n",
++		LWMI_FAN_ID(channel), rpm);
++	return true;
++}
++
+ /**
+  * lwmi_om_hwmon_add() - Register HWMON device if all info is collected
+  * @priv: Driver private data
+@@ -521,6 +563,12 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+ 
+ 		if (!expose_all_fans &&
+ 		    (priv->fan_info[i].min_rpm < 0 || priv->fan_info[i].max_rpm < 0)) {
++			if (!priv->fan_flags.has_fan_test_data &&
++			    lwmi_om_fan_probe_ro(priv, i)) {
++				priv->fan_info[i].supported &= ~LWMI_SUPP_SET;
++				continue;
++			}
++
+ 			dev_dbg(&priv->wdev->dev, "missing RPM constraint for fan%d, hiding\n",
+ 				LWMI_FAN_ID(i));
+ 			priv->fan_info[i].supported = 0;
+@@ -592,6 +640,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv *priv)
+ 
+ 	priv->fan_flags.capdata00_collected = false;
+ 	priv->fan_flags.capdata_fan_collected = false;
++	priv->fan_flags.has_fan_test_data = false;
+ }
+ 
+ /**
+@@ -630,6 +679,8 @@ static void lwmi_om_fan_info_collect_cd_fan(struct device *dev, struct cd_list *
+ 	if (!cd_fan_list)
+ 		goto out;
+ 
++	priv->fan_flags.has_fan_test_data = true;
++
+ 	for (i = 0; i < LWMI_FAN_NR; i++) {
+ 		err = lwmi_cd_fan_get_data(cd_fan_list, LWMI_FAN_ID(i), &capdata_fan);
+ 		if (err)
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
-h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
-c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
-sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
-oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
-2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
-1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
-=FMFO
------END PGP SIGNATURE-----
+base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
+-- 
+2.56.1
 
---4qABrX7afTOc4xD7--
