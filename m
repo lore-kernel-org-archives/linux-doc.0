@@ -1,110 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988114;
-	b=KP5yp70Shz0t2S3ypvhIQvjiHfiREEIYmiKroFBmivN2M41H/MRn6ZWXd2Cbn3pTH5E0
-	 6gfKr/dANHOXlONbABfr8N29h5VqCBSFe++GgOSwoBSoiGNO/gg5CqhqvV/HKpJ88XJC5
-	 8jWtX/pkE3YAA9HKjEz0zpmqfonKDVa4lQzB70Y44A26MgBOKhAD1xOclPDmhkPo8cz08
-	 5JbW0kaDh3/zO8MZGQy8m02bFP7wJUJ5SwKiXruaSQO4uRr5xRT/IJ8ZFYbsTWNVyVMO0
-	 6/pbiGkNAbXMZkVdDjepTBRlVdm6XVuQCHv7UAbShkiYvX+m/ABtIGBPLLm/EENdlDw==
+	t=1796988460;
+	b=C6NR4aDSHAisM859q+gzG/uplwPygp+E1A1lbjMGD8j5KBWpEMbvZV+biGpvtnE3q8m2
+	 YTk9fuT/BGtpEg+xHuWhT2/aPf7Psu6nGmco1LnUMxYR0Hg45m9Lq5++jPzux5XLsNnMo
+	 CDg3yjfwnSyNIGvFH6QYCEHAfiXreFMYSHtlQNgZhEYKZ7Kgl6sRtpyMoiLX+iVV1CJzK
+	 MPnmjoE44Li266GGTcxS2FqjMhF2WjH0SFE/rr+2xqUiKJfSlKXm900h/VylN/PZ1qbM+
+	 EYWivlP1EsQIWB9fhF0akRTLNsJ2kEReqaMdFI+ad2TIjeE7p0XKRCzUWfR323/ojoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988114;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=80kAeY+KCuNDfbnfBdLJOkjb3i9lImvkdOtJBXUPpMc=;
-	b=BYzOOludDnLs6JmXOtSpTb5ABqQfdnt5qVnnVHtJLsDFjo11/5UwTW9KZ0vH2G758L1p
-	 kqyTej+iaUFrKdPuwn/U/y//NAvm/0yEG9sNnBycrFbw2bOqhaheNXWxFzzd6T+WxEGm8
-	 dbHIEpYw9jKSnRQmm5GLwmhCgsTPorA8bXVF02K5Ing1V0N/Ri4DY8nFb/dm6Z/f1n4Cr
-	 qk9sT8wByaUcTwZCAv/uashDOKKZ6NzaIs1w75Sv8783jZaf2fzQZpDGqrJQFUD08Jl9V
-	 66TZ9hvXhDUo35O+ZEhyRJdBK/gqHIQRcLBZHOn6WNls+1E9g7DzMjBHA9f1pN4/LJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988460;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+	b=gBhuTOHWgGRtmNvradcHRxeZj2KcrdqIFaEFsAmebgaJUvFhxPg2vQaiJ3aLWibLX85B
+	 jV6i/EeRo+/HF7mz0tZfwpi6gqj2jxXzcx44NB/+eMMtawJ1XUPYmBijM4YQ6Fs1cVJ3e
+	 G5K24BzfWIwYYR30rF5XaZuxD64t3h4iDHfbRXlH2HcHMGupAexuyd65CP48/WL5WOvHk
+	 xx8nHJW0+xw6/rQ3aw4wnBAu1QSojkmITDdj0VJkbWMGVOTV2hJkRLOTpf/pnP7zqYrhu
+	 2zP7SR+QTU8+YnQLZjC6CrJgX6cqzULBmNf8VDccYeLzESaJgx3Xk9qzF9DGwiU1xWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ecLCgC7c;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ouwchxum;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="h2T/3foX";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="Jg7gf/NE";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E15606A31D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E15606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9D2606A329
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B9D2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ecLCgC7c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ouwchxum
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pCLs074233
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:21:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	80kAeY+KCuNDfbnfBdLJOkjb3i9lImvkdOtJBXUPpMc=; b=ecLCgC7cF58s2qCq
-	s1NfWDb2AF2VHa5p63iBX8NWEamSKlGG33MYEupnqNLv736LzUjEDhaag0e3u8nA
-	uYqLeCjrOAaohY2lQdjuRFfYp5yykmwZWtbaPKaGhtakk0FrkOWulJBNI5T/PYuj
-	1E1sR7fXWmxR6AtjGsMRxXkM7RR/SF+bWIqlGapawDKoDzX4lM34vVjJqkn0bEww
-	0bwf0+7UNSV6iif83lEmKRvzHlfSzEwdBKfX8VUB940RmeNhsVonN4iI9X4LyJNt
-	IGJ/R6vPp9fAUH39ZQ61sDlN8J0BLKIrjyhnSJyDm/3wHKzbUe76qmx3VH6HX4hF
-	+Uklyg==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91368-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 11:21:52 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d53d0bd3dso8709631cf.1
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 03:21:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=h2T/3foX;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jg7gf/NE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796988459;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+	b=h2T/3foX/Mj5B5FnlYQdhhpaW/GtIBHJRvrLJz6sFjZOgmBp/5qRAjwfKhKKtqvLvzgAtx
+	BAJpu3FgphCTJ803Os7CV4rxl85ElXs3nYcXHU52z3wUQp1/JLLRUqCzX+kBq/t6m1vbPs
+	P/JjMEsWAqM2pQ6SnPy9zTWMv78hTtI=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-517-JHM6EdUkOKGl4pQKckWp0w-1; Fri, 11 Dec 2026 11:27:37 +0000
+X-MC-Unique: JHM6EdUkOKGl4pQKckWp0w-1
+X-Mimecast-MFC-AGG-ID: JHM6EdUkOKGl4pQKckWp0w_1796988456
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4deca7972c7so388528f8f.1
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 03:27:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796988112; x=1797592912; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=80kAeY+KCuNDfbnfBdLJOkjb3i9lImvkdOtJBXUPpMc=;
-        b=Ouwchxum3GQHcxN1UC6NH1d8IKY521B7yygUgwUONskQp/AhGnKopRCFWiiw5VrnlQ
-         sIz1KMbCaxGGA+qwdjGIBCyO0iNu6++DrGCYg0nqSWu2fy2tEiARTvvEoLHiaPmCdgBW
-         bJm2UpCeVfXY5q/j/5v2jVvhcALuGf2lVyqJc0ioxeVOTh0u9OIGvJMT4zsqC/w8k2Nq
-         AezGfBb7WXtdG8Wuh4pTu+ncAKqnCYvdbFxfvYe3R3P58JNa9EdWxOcvI+2J1avy2G8w
-         FdVEBGecq76X0eNP6fCX1CsJnTfwqBCdb9olZaWnuNUHfTysn48aQV1dGmVzUpVNU+g0
-         Ucvg==
+        d=redhat.com; s=google; t=1796988456; x=1797593256; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+        b=Jg7gf/NE4LDJWS/qAGZ8+7tQDo+obHFv4JbyLn2A3e17Fzln30Vac65/yvb6MewIMI
+         xPzYpdtHSrqMGbyAJ7P+g1TlH4SuovaGOB7NdANiXZITLinUfzmfFYi6hckFjQwS323X
+         Ci3YzfV/sjIue2Bw+B1cb5/2arKzASgMlH7iJ1ju4G+ytMZ8Z+z2wV1pT/0+usKnpaJj
+         hVS7Q1e02tpdLMVGPQHiiQETEo12oq4LkmhHUPTxFq5kciDtxgOWALkv//d6jIHghR1t
+         NZ8YNitvRnO+IKAFPSeGqSamKP+J0utpckW8hSdovvahX0uKj0c2q/ymQZMyVG4kBlHH
+         gCww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988112; x=1797592912;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=80kAeY+KCuNDfbnfBdLJOkjb3i9lImvkdOtJBXUPpMc=;
-        b=jbIdrKCKctdhxjU4+FXW5rPlmdbCk+HdlGSaPnOHGzGhzjYi4D9gvcJtVTACNAaXp3
-         UdvB3hxmjcaTm2aV1Wx2FCWYHBDvzRDzFvKnlURnDW6D8QDDxz7e1pFUBJOJzZvXv6RV
-         vM9pXFKFt/Sy+r5EnrJ0pSSFIuetjf6lB35QrNc1NwTYmR7Zq8kp88lLXAo0V0Mh5Y+s
-         a2BG/HmEhSKa8tZ05igW51KGZsY0XBkc3A54VjXQt0h4j6z5/YWSSbBRq+ZRUrajWNZ8
-         +QGhP3xXCQTNrtclhB/Yp+g/ORNQKuID1FR46stTbzIeQHdCxvvZOW0gfAmdP04FhPL+
-         NOmQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmkPZR1IJo/5wpUKQrrEtpui/tO/iomMyJRz/NNckzFN/e8ZXCg5pHgdmzABo6iZEjl2Q5xhPi+Jw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+s/bhKDlpPM0g3e5MhOSics0vGxOLW4O75+Z1hpTU42xATXWz5
-	c9i9Cl0SQmgFRkhr7yRY1NmiRy9CI3l0AnerYMi+zypxSvYoWZQj8ah1KJXOu2dVE/Kfc9vuTjY
-	Tu0JNg4ewaiPTj6kXiN1zmFo8ncOwnRTncNTf5DkS0NE/cyUG+7B9vi0lCwPxNSE=
-X-Gm-Gg: AZFdTZdiDwrIhzHBSbXWbRQByVkX6VqlOmtfimUeeFy+CDxcL90T9xt8mioDS7zALp1
-	1T5yrob9TzxoV/FibKMUV/HvOxWS1K+MEI97Zzp7z1XWJfRSV0SXHvXlXB7dqDPUuVStTMT0vtV
-	VEQz8eOHAh3gDB8fLWSQvM+kFbZ7cVEFqtariMP7go/P+TIjloT2TVnsqfmyG4y2PYee+WdotZI
-	T6tuPgVHFRVN3YBn+qp9qmOW4OelHImP1bqcIJ6Ch1IlxQ1cCf3ZXHSM+hmavKo9Ymay4ER0VmL
-	9uq7Si0mz1czm6gLuAtwqk1m6rjxInKM8WU6hOsSdpl0NY014PcvQkwuQBQ0409PFH0WCKU0lxC
-	mWIl81EZj4Pd6BwSOllgYf5+fMT+OaQZzDQC6QxX5SGU3mXGJoMg/h6SzPEQbZa2wWgcW0zMhxS
-	eLQw==
-X-Received: by 2002:a05:622a:1389:b0:55e:8625:4870 with SMTP id d75a77b69052e-55e9d4f3132mr16511491cf.5.1796988112172;
-        Fri, 11 Dec 2026 03:21:52 -0800 (PST)
-X-Received: by 2002:a05:622a:1389:b0:55e:8625:4870 with SMTP id d75a77b69052e-55e9d4f3132mr16511251cf.5.1796988111781;
-        Fri, 11 Dec 2026 03:21:51 -0800 (PST)
-Received: from [192.168.68.120] ([5.133.47.210])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm5292129f8f.55.2026.12.11.03.21.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 03:21:51 -0800 (PST)
-Message-ID: <cf80422e-d6cd-41ba-b97e-aadb99accfcb@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:21:50 +0000
+        d=1e100.net; s=20260707; t=1796988456; x=1797593256;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
+        b=Udd69va24Ki6qFkB51AwDpV+XkQfEcFwjIAYkALxF3ec691eBqL5bDNRCC5mUs8leP
+         8ShHwzodExad5Lfbk7hMmNq5fLxUe7UWntFqjm9DvfHTGCzJ3HK6I+FArebioAImXVrM
+         vAUGd6tmJPr5LOcsVmXuub0i/WtEsrLOKHOp+2sGouGeBY7KoIpnbFgDkknudfv6a0hB
+         AlqQdZ3sn0zx+i4Zmv54+Un2sJLou/UKBQsQK9EGkS2Z70lUN83Mh04Js/irp2v+icVA
+         lp3fY6uUtTeG77I7IfFagw86HO1DzN+E2jJWwSfQ5d+5ved/0Khry3DLVd6WAx7c2/6Q
+         WE1A==
+X-Forwarded-Encrypted: i=1; AL+hErG0bbW2ca0OLahtg/sU9siGxp5hAL0ZmWF8Wfk5wcP0CsskBfkQv9gqb4n4aOnK1/51TVL6HhFI/Ik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83q9zxxStSzrbr9vrY4ROyghrxcra+Sj+OU0JOD7/G16Xgja3E
+	aljJd5u2H3ndfdClYLJHCR48+pLKCPxVo9GeqJ1iHy/PnQRVRpXmm3/Tk5scapRKsbXfAQAvi6K
+	vUKKuysfNDp0l0JD0fdUCUKntmO0CT48+3uGTJNvc8Lyyl5aEa60prgSp1wqNuQ==
+X-Gm-Gg: AZFdTZf7MHTi4QuO4olAoJ9GVfRb88FSIj1zqe8jgimP4CN89ycTxKNRi9jH+ZWwqsI
+	JzFGuo+uycvIZeEY3fbuYpwcC1011QrNGH8BgGu9CBX3hqxoG5eAAZrMeAWh7gwUibODA8oxepP
+	1itq8w5qyMpSKsXgPUnib8YXbx7ykGAJRRJ2NtL7hGUw5ZdMAlgIVf1+OlZi4Xve8oAJHki+cpL
+	DpZJ+bzhRZz2loS39a6TJfxVGJtGHjeHSvk7VdhAoged0VxQCogzfh9Tfa+d0K50xrpiem7wlEb
+	RQa15dbQ13ahSMUX/I3pHMoZwZp9zTjEXvIieLOdGLdr+g5ZIKL4OT+ZWFwPOxI9E3ZcIY4B5xp
+	6iwoI5lDfKsxjTmUM6yd1W6op/1Oq/hLk49XnH2VKXweUSrQ0xt7RHQ==
+X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43073465e9.32.1796988455954;
+        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
+X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43072715e9.32.1796988455422;
+        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
+Received: from sgarzare-redhat ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm43091955e9.6.2026.12.11.03.27.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:27:33 -0800 (PST)
+Date: Fri, 11 Dec 2026 12:27:27 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, bpf@vger.kernel.org, 
+	netdev@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
+ guest
+Message-ID: <axvdNjKUA4alMj0l@sgarzare-redhat>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+ <20261210213738.GC401640@shajnocz.csb>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,79 +127,134 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection
- for WSA88xx
-To: William Mantly <william@mantly.vip>
-Cc: abelvesa@kernel.org, alsa-devel@alsa-project.org, andersson@kernel.org,
-        broonie@kernel.org, conor+dt@kernel.org, corbet@lwn.net,
-        devicetree@vger.kernel.org, konradybcio@kernel.org, krzk+dt@kernel.org,
-        kuninori.morimoto.gx@renesas.com, lgirdwood@gmail.com,
-        linux-arm-msm@vger.kernel.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
-        perex@perex.cz, pierre-louis.bossart@linux.dev, rdunlap@infradead.org,
-        robh@kernel.org, skhan@linuxfoundation.org, tiwai@suse.com
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261210181618.29458-1-william@mantly.vip>
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261210181618.29458-1-william@mantly.vip>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX6VmEMKGzNGix
- 3u2pMH0+NTXwaVDJVXOfluyp3Jb3GcE7l4yFCrCRSG6MZE2v5cYrRRB+BBE52uVuyOGk6SbdDaH
- J5KaWNfK8Gp+hJUCBkSWTAF2/AoD3xM=
-X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1bdcd0 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=NEAV23lmAAAA:8 a=hoNXsKQCc_rKPoSDKJIA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-GUID: ZsumH3kCuuh0PcEdAmdYvWPEe4qHjuvG
-X-Proofpoint-ORIG-GUID: ZsumH3kCuuh0PcEdAmdYvWPEe4qHjuvG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX6H1wWEWkUaef
- KGYd42gkbHHhKcUSDNeskknVQKwApyXWtph9tRyl5iaKQKJBVC5oBHCeXmgL/tLAidvtT9GSwH7
- rBIjVzsjN8zeUcv66u6dEa5EsTk1j9mqqQlM3IqMJmko60aX8UBDyCuN9HcIrHp3hYYu415s2sg
- bnTge9ajGT/I6UQtnO1qVtrPClk6Ih6h7EDYqjLuv3pGfZJLcjWYRUgAzvzQ+PwnvGMWRrv3bYB
- iIR2W/QMyBSxRprYDNGtVbtZevorivZieMTXVKe/ViqF2bUTL9M4GOU8w23fK7OAkOf+P5elZoa
- L5jmMEMU7O95P6+q5Jl1tBTlUBb5pGxaYM0abrp/YKOE5xkGP2AgDouWVDTk35rFlUL8WRKmJt/
- EJkBCh+14RzLqqDIBl/WoRydR5r4YiLBCXh7brsQG5jNQynLWXHvVOY4s04EyiCDMbxnCcoWqMI
- fOcJY42MMMxpus4z8JQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
- priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110045
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261210213738.GC401640@shajnocz.csb>
 
-On 12/10/26 6:16 PM, William Mantly wrote:
-> Hi Srinivas,
-> 
-Thanks William for reaching out.
-> A data point from a retail Glymur machine: ASUS Zenbook A16 (UX3607OA),
-> 4x WSA8845 (woofer + tweeter per side), x1e80100 machine driver.
-> 
-> Without SP, the speaker digital volume limit of 81 (-3 dB) in the machine
-> driver is the loudness ceiling. Even with a host-side port of the Windows
-> Dolby tuning, the output stays well short of Windows. Raising
-> platform_max to 87 gets roughly to Windows level, but needs a software
-> bass limiter to avoid low-frequency over-excursion. That's exactly what
-> SP should handle properly.
-> 
-Exactly, I will be spinning a new v6 series hopefully today or early
-next week I can test full end-to-end on A16 including the full tplg
-changes and share it the details.
+On Thu, Dec 10, 2026 at 04:37:38PM -0500, Stefan Hajnoczi wrote:
+>On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
+>> This series lets a VMM trace a guest kernel with BPF from the host. The
+>> host sends bpf() commands over vsock, a loader built into the guest
+>> kernel runs them, and the host reads the programs' ring buffers
+>> straight from guest memory. Nothing runs in guest userspace, and events
+>> cost the guest no exits and no copies.
+>>
+>> At boot, after the late initcalls, and if the command line has
+>> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+>> 191 and answers requests in turn: run a bpf() command through
+>> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+>> or close an fd a command returned. The protocol is in
+>> include/uapi/linux/vsock_bpf.h.
+>>
+>> For example, to load an empty fentry program, Hearth sends a le32
+>> length of 164, then this request:
+>>
+>>    off  field                     value
+>>      0  op                        1    VSOCK_BPF_OP_BPF
+>>      4  arg                       5    BPF_PROG_LOAD
+>>      8  attr_size                 112
+>>     12  nr_bufs                   2
+>>     16  bufs[0].attr_off, .len    8, 16    insns
+>>     24  bufs[1].attr_off, .len    16, 4    license
+>>     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+>>           insn_cnt                2
+>>           insns, license          0    filled in by the guest
+>>           expected_attach_type    24   BPF_TRACE_FENTRY
+>>           attach_btf_id           the BTF ID of the traced function
+>>    144  buffer 0                  r0 = 0; exit
+>>    160  buffer 1                  "GPL"
+>>
+>> The loader copies the attr into a zeroed union bpf_attr, points insns
+>> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+>> reads as zeroes, and a longer one is taken if its tail is zero, as with
+>> bpf().
+>>
+>> A whole session, for one tp_btf program that writes each exec's comm
+>> to a ring buffer:
+>>
+>>   host (VMM)                              guest
+>>                                           kthread: connect(2, 191)
+>>             <---- vsock REQUEST ---------
+>>             ----- vsock RESPONSE ------->
+>>   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+>>             <---- map_fd ----------------
+>>   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+>>                                            keeps a map reference
+>>             <---- 18 page addresses -----
+>>   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+>>             <---- prog_fd ---------------
+>>   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+>>             <---- link_fd ---------------
+>>
+>>                     events: no messages, no exits
+>>                                           exec -> program runs,
+>>                                           record in the ring buffer
+>>   reads the producer position,
+>>   the record, and writes the
+>>   consumer position, all in
+>>   guest memory
+>>
+>>   OP_CLOSE link_fd  -------------------->  close_fd(): detached
+>>             <---- 0 ---------------------
+>>   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+>>             <---- 0 ---------------------
+>>
+>> Each request and reply is a le32 length and the struct, one at a time.
+>> The ring buffer's pages stay allocated, for later programs too, until
+>> the host closes map_fd.
+>>
+>> Patch 1 adds map_get_pages, a map operation that gives the struct pages
+>> mmap() would map, in the same order; ring buffers implement it. Patch 2
+>> is the loader.
+>>
+>> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+>> vsock device is the host end:
+>>
+>>  - tp_btf, fentry and fexit programs, several at once, sharing a ring
+>>    buffer;
+>>  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+>>  - loading, attaching, detaching and unloading programs while the
+>>    guest runs, from Hearth's QMP monitor; a reload is the new programs
+>>    loaded and attached, then the old ones unloaded, and a load the
+>>    verifier rejects leaves the running ones as they were;
+>>  - cost per event in the guest, against a 671 ns getppid(): an empty
+>>    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+>>
+>> Prior work: Leonardi et al. [3] inject BPF programs from the host
+>> through a guest agent on virtio-serial, which forwards their events;
+>> virtio-trace [4] spliced ftrace pages to the host through a guest
+>> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+>> the guest for paravirtualised scheduling [5]. I found no loader in the
+>> guest kernel.
+>>
+>> Why not an agent, then? It needs no kernel change, but needs a working
+>> guest userspace, starts only after init, can be killed, and copies
+>> every event out. Nor is the guest's userspace always the host's to
+>> change, as Joel Fernandes noted for Android guests [6]. Here the guest
+>> kernel cooperates once, by building the loader in.
+>
+>Someone who can use this feature has a great deal of knowledge and
+>control over the guest. I think this should be done in guest userspace.
+>Production kernels probably won't build in this feature for security
+>reasons either way.
 
---srini
-> I'm happy to test the series on this machine, including calibration. Is
-> the glymur branch of your linux / audioreach-topology / alsa-ucm-conf
-> trees the right base, and does a 4-speaker Glymur retail board need
-> anything beyond the CRD DT changes?
-> 
-> Notes and configs: https://github.com/wmantly/asus-zenbook-a16
-> 
-> Thanks,
-> William
+I agree on this. If you really want to avoid a guest agent, then maybe 
+it's better to have a dedicated virtio device where the guest owner has 
+more control to load it or not...
 
+>
+>> Questions:
+>>
+>>  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+>>     works the same, but needs a device ID and VMMs that implement it.
+>
+>A protocol that runs over vsock makes sense to me since it is much
+>simpler than adding a new virtio device type and there is no need to
+>interface with a kernel driver subsystem here (e.g. net, audio, block,
+>etc).
+
+... but yes, this is the price to be payed. So, I agree the vsock + 
+userspace agent sounds the best approach also to me.
+
+Thanks,
+Stefano
