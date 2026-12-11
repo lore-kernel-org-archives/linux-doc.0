@@ -1,105 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013109;
-	b=2YAUXJNVYd8tYGSG/vNC8czl+qgwqRfRxakgjPmBzGJFZxLarH0D9mn9Bw0x+prO205T
-	 f0Z3nEi3JYbqb1u4KEcsUqlOZ0ozLxQhCNuixV6GwvWPXj9pPz52NXcT/XJ9IRbNVOv54
-	 1rwBXDWZINpT6VfmVd4kudh+GQEsgrRlIpoIbSIwxdI6tIQOWB6LNBnaqDhOJhufgMTts
-	 5LZ1cz1BorEwEdPNJooJUdyMGtjYsJ0n+PpLVtJGhUzVZuLzND8R/g17StjdTne2XVx0P
-	 JmBcA/sa+3PvWsoZHy3E2XYh2iD58hUtcNhG+0gVRmphJskxeMzFiivc2iUrNox1fBg==
+	t=1797013184;
+	b=xQNq6iapWD+Mob2INwoFAAulRnhK/wfXG6dCLN9FIXuZh6LFM1OmkaF6q8LVxuhL3ldd
+	 sZ6DJcolzORuYZGyjiEV6S6mQ5rbThJUMeynSo69xP0oKLDiyDZygqat6hyRmz3wCQ5LB
+	 wczLzDqXsYRAwrr3fZ24mp8W6txHJMI220oNx/zrhhZngsWwxuHdjSoetOjaB03NGjtNd
+	 HZGvROyaxA1ih4WbsEJSqHVh5LIIzH0vZenpVvShJRfw3M/5vg7f0fl9PFj7wNJ78bf1n
+	 xTpRqkK/vK8xudxD0LIIVmFt9JsOuWeXPkL4hbcoMn1NuJWE+40yLaSt7HjjYNnyNXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013109;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
-	b=dpXIhKzmyOWtC7PzFr8l5t39PR95bilh7aemDPHgxfgykuRTUOMkJmQzGtpXm8btRqUz
-	 jKqAlDeHBMN6kAimYagtSu7PqgxXP9F2XR0XJg4Q14Sj/6FqCl9M87FtX2lhVQraitb8u
-	 qJJFhSebOAbzRQ5m6QH9Nalg+ynr9XKhv7e+z6QSiINsHuFSlDO+ZigaImEiJFuyMaW9S
-	 ZpXLiInmuWsIwa0MlvO8bHycWPZt6YT/OyAInT4j0GBKWCLn6oY8egDboILbjM0DRYT6w
-	 Ye5u28/Gyz+wiRoa+TcO6OPgTsVv+thiumagYXB5ysFXzxc+2BEOQEAYb6RxUNAVlmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013184;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
+	b=oP7HWhyEdgxbwnZnoK/UYoOlLdLWq6Vw/O+pBVF1zkMQ8ijETZUkXDTilnkNpF6DyGS/
+	 5g5wpeYpT1GtFu9ddqKJ4WxnvzheAdNaPTAQ7233rFtto7WRI4uN+BCTV4ojcdgCW5A/x
+	 9OC5GDT7Uqs/0SX5GeVzUlOHpTEd7Tnij5KoTKrtf9iK9xHRZeoqKqnCbdcae8cq/Y+D0
+	 FTjx6RAmhVkcNFhtYZ7PlWywOnebjCbw1avPSasG4gNfxIAfw4t97gbBFAc9ltyyLKv4w
+	 hydLOzNdBF9tKzpG8JQaIQzIoeMG2xeT+onQvyincABJf739i89YALru3HGs4cXAP+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iDvrLfnJ;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8754606A329
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8754606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85034606A31A;
+	Fri, 11 Dec 2026 18:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iDvrLfnJ
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8d1aec63541so741276b3a.3
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:18:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797013107; x=1797617907; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
-        b=iDvrLfnJrokjFSHZexz55/koiMhQAbY92Md/eKYSiy/WlagX1bOAb5IJXQ5cRtlVTI
-         hTcM6UONH1BqzENP8qmSiPFpgl0dPvziZ6d1Rweaf9BoYR4JCv32IxdB44jg4ZPXw49C
-         azMfEd3D/aWDr1VK7ZEAODtlvZDws2EzCfDT/AzjubRAmspqEGTY4YM/tAqjptCrPZ7F
-         HWQk5pjwRl14GeyefkvC/XfjohFXOWgQSfUd27q+f8RCAFeEx892Br0/NlONd1nJH/L+
-         sW2ZeNf0ny4lKWt3gx03ZOSXFTJ5t2+pMubdixX+rgon3oWqNFe0Vd7kGjn6X2sOqGEX
-         9KIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013107; x=1797617907;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
-        b=SITlWIVMWRdjj/ltizsLSsMmmY8+egfdcujiAINLiUOSihzHFYkd2H/UVmglwps+ax
-         dHm5c6ZIigOCVhGMvR0uB0mCJxN6twRbTw7Tjmsm7GopEKZHZCabP0ia/r8bR0Tkb3kD
-         VrzQ8sRfvy9R2N3eB/uglmEr5P5aOlP7++caoR0KyVxh/wfNniKfiuHBIfJbAJgK5Eww
-         QgVb+W7soWgMJB3eAvQwNjR61S4qKlV2u++NghIVGZGZbmGIYn67RLFN0nIs7dkVRcWF
-         dAN/4GG0MdTTIMOMyxasV3xDxHD2Jq+1jS48esta96wa+dMCpWnXNApR/CAn0vbH7211
-         C/vg==
-X-Forwarded-Encrypted: i=1; AL+hErGW7rnnvMF58S+qUtKcCnEuf4pQP8ee7QkIwJomKk8+NpWtSsP95/arJplhMfie7fTcHvSw/C5X+6Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3QUMnbjoIBVlPm6JQXElqwj/hlNAVYAuqrPx9LSjCk05VX3h3
-	0KVkelBk8VZqoRur0g81PlTQMrhMNXfSsoNnW+D+bp9cb2M9gjm4qXrasgFmvZykio0=
-X-Gm-Gg: AZFdTZchkJB8xwaOu7vK5YUt6qhucCHZRSiyPoBqAW+B53V+zcQjGE8tgKC2ub5Zmkx
-	9noaE4WLRW2lrNpst7VhDgL01kd0+AhmehPP2aw9eZEsfPB9nV+tDNOz/8KPfnUOFOhkS9Nsuc0
-	GS8NvnCQRqcnzpBggA9V85vEL72f1ADMzQWuPY77wiWxd7Q6HcmXkC1bScfA114GTr8XpDMRjny
-	n233wve7w4Ddq4Lyz9GVnx4psdcNkRF0/Qi3Es8Hsab47EJ4e2awsMREhfhEgQduA46IpzguuUA
-	kXc2GMKP07uuVJgIEMhsu3Jx5tdyeHyBucne4K/sDYcAYfTxjPeu/8vecqxH0iaWW7v2T1WBrj1
-	ajMz3rJh/bl+8+cuF2JdBgm+NRKlnI20wprIWbE9DhSqZXFBjrZ1Yl9FlDDcwzZQbO3AWzW36NT
-	QdNcVXc79Rz9P+A/Swkvjx5sSVRdlvgrYMgJRmp4to1KYLdkvx82Ihq/oYgQtJ4pwDxPxURzuTn
-	ULics+eOVQowQRhKsJV+QIGb35/nH8UH0zfVswtsES98oj8ZQNSP05bGm0J77aBcEop9i23woVM
-	lM7Jaz04++VjX5in56t7njSicyV5wiAncaGuypMTHQSArK8YABs0BrukLtv3CK2Ijyuwn+I7/r5
-	x996nPCbSgSAVujC3VCrX54cAUjIJhnceP3wB10CqV9DEROLS
-X-Received: by 2002:a17:90b:2d07:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b8ba834a49mr3024328a91.40.1797013107081;
-        Fri, 11 Dec 2026 10:18:27 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm2983203a91.2.2026.12.11.10.18.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:18:26 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
- kernel-tls-handshake@lists.linux.dev, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Donald Hunter <donald.hunter@gmail.com>
-In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
-References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH v6 00/21] drbd: DRBD 9 rework
-Message-Id: <179701310545.224513.4553994912975101578.b4-ty@b4>
-Date: Fri, 11 Dec 2026 11:18:25 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C391F01562;
+	Fri, 11 Dec 2026 18:19:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797013184;
+	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b1WKKwYZsbKBFLXuA2Oz8cADI5etH/eDiBmSggt+RJksKLlYPwJcPcsZcX5JTU+kw
+	 sBnpyWdDrfkozj071CTMGLrHltuQcGTR6eW53kfNxMMSLBNoYUmPIwLmLJQN9Tn+9+
+	 15WkyAgzQzEz+ozBVg7EBs/+SImZbqVyx91kF5oyWk4fFlkpKfJlXu42aXD51GmjwD
+	 foX5dtWO1SuKvyIS+YGdHUd8t4joEONZB/gOapPL2ohVyUUI4nV3frJA/0bp8hc9RF
+	 FExnSXRSR4cNf5ocqCocu+8UdOCUpJG62whi4xhzkvkUX+2G6ySlHscwy+QAO+u+uB
+	 +nKm7jAJOkaiw==
+Date: Fri, 11 Dec 2026 18:19:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axw2Y8yWLYpODdz-@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <axq_lF4hftlq50IK@gremlin>
+ <20261211114524.5ce24fe2@gandalf.local.home>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,73 +87,277 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
+
+On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
+> On Thu, 10 Dec 2026 15:30:00 +0000
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > TL;DR - (IMO...) Boris is right. Steven is confused.
+>
+> Funny, because I thought Boris and I are in agreement ;-)
+
+Well that's good then :). Sorry for being a bit... exasperated here.
+
+It's really aimed at the AI slop rather than you... :)
+
+Also needing a holiday ;) clearly...
+
+> > On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> > Since we're chatting on a series I'm maintainer for, let me be clear - no
+> > to this concept :)
+> >
+> > Based on my experience (and I'm getting exasperated trying to talk on AI threads
+> > based on actual experience to what feels like a brick wall) this isn't the case.
+>
+> I'm sure you and I probably have different experiences here. The above is
+> *my* workflow. I wasn't telling others what to do.
+
+Right, sure. And I'm not saying I have it somehow objectively right or
+something.
+
+> > Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+>
+> Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> been a very good reviewer on those. Because what happens is that the bug
+> fix being sent to me can cause another bug, and Sashiko usually catches
+> that.
+
+Yeah that might explain some of the difference in experience
+here. Obviously get plenty of those too in mm, but also feature series as
+well.
+
+>
+> I haven't received many (any?) patches for new features. Where I can see
+> this being a completely different story. If you are receiving AI patches
+
+Yeah they're... quite something :)
+
+> for new features, I'm sure you are getting crap you don't want. It's likely
+> a "this feature handles my specific situation" where a real change would be
+> something that should be much more broad. But people using AI likely don't
+> know to do that.
+>
+> Thus, for the onslaught of AI patches I'm getting, I like the full AI
+> review as I've had many more real bugs reported than "no that's not really
+> a bug".
+
+Well, the bug fixes have tended to be of very poor quality and thus increase
+workload by needing to be taken over + reworked.
+
+Have done several of those, some of which became unwanted rabbit holes :))
+
+I think those can best be dealt with by being triaged and deferred to a
+TODO queue.
+
+> I also use patchwork, and only look at patches that are in patchwork. I
+> ignore most the stuff in my INBOX. This makes it really nice for those that
+> send you 10 different versions in one day, because patchwork only shows you
+> the last version. All the other ones are marked "Superseded". You can look
+> at them if you want, but by default, they are hidden.
+
+Right, yeah. From next cycle VMA gets its own tree so myself + my
+co-maintainers can figure something out to help there :)
+
+>
+> >
+> > My inbox is already a disaster and I dropped all my reviewerships over this
+> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
+> > there is more and more.
+>
+> Hence why I use patchwork. I tell people, if they don't Cc'
+> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
+> go there, I still have my internal patchwork that reads my INBOX and it too
+> only shows me the last version.
+
+One can also (ironically) schloppen scripts for finding missed stuff via
+lei :)
+
+>
+> >
+> > >
+> > > >
+> > > > Because even if it says "all good", it still doesn't have the creative
+> > > > thinking to actually even question a patch and say: why are you even doing
+> > > > this?!? This is a totally stupid thing to do, you should do it this way
+> > > > instead, or, no, don't bother doing this at all, this is not going to happen.
+> > >
+> > > Agreed. But I have stopped having to tell people to fix the stupid things,
+> > > which AI has been good at telling them about. But at the end, it is a human
+> > > that makes the final decision.
+> >
+> > Honestly, your recent posts sound like you just woke up yesterday and
+> > noticed the AI slop problem.
+>
+> No, I've been talking about this all year too. I'm the one that first
+> brought up that we need a tag to notify maintainers that a submission was
+> created by AI. My recent post was about me for the first time using AI for
+> a patch and realizing that it really did all the work. It had nothing about
+> being on the receiving end but everything to do with being on the sending
+> end.
+
+Sorry for putting it so bluntly, but it sounded like you had almost only
+just encountered this stuff. Perhaps I'm just jealous of somebody in that
+position :)
+
+Maybe you not having used them on the other side + having fewer or no
+non-fix series (though the fix series are also pretty much hideous, sadly).
 
 
-On Fri, 11 Dec 2026 18:51:25 +0100, Christoph Böhmwalder wrote:
-> As discussed in [0], this is the DRBD 9 rework series, for
-> for-7.x/drbd and linux-next, and later the block tree.
-> 
-> The in-tree driver is DRBD 8.4. Development has continued out of tree
-> as DRBD 9 [1] for more than ten years, and the two have diverged a long
-> way. This series brings the in-tree driver up to DRBD 9: multi-peer
-> replication, a transport abstraction with a TCP transport, the new
-> state machine and meta-data format, and an optional DRBD 8.4
-> compatibility layer. The patches are grouped by topic. Some of them are
-> large, because they replace most of a file.
-> 
-> [...]
+>
+> >
+> > I would suggest listening to those of us who've been dealing with this for
+> > months and months and are somewhat at the end of our tether with it.
+> >
+> > And again, I'm glad that somehow works for you, but all my experience of
+> > this is the complete, diametric opposite.
+>
+> Perhaps its the tooling you are using. I've given up using my INBOX as a
+> patch receiver long ago. I'll still go through it and reply, but I skip a
+> lot unless I know the person sending the email. Which is why it hasn't
+> bothered me. Yeah, it's annoying going away from your desk and coming back
+> with over a 100 email patches. But I use claws-mail which has a quick
+> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
+> has similar features.
+>
+> Masami used AI to create his own custom email client that does all sorts of
+> shortcuts. I need to get that from him.
 
-Applied, thanks!
+I've done a lot of this, and it doesn't change the volume problem.
 
-[01/21] drbd: mark as BROKEN during DRBD 9 rework
-        commit: 894be69a45c91af298f126c713b9f61ba8ef3505
-[02/21] drbd: extend wire protocol definitions for DRBD 9
-        commit: 35ebcc2cdce61b940fb54a178f055fbdfe79a174
-[03/21] drbd: introduce DRBD 9 on-disk metadata format
-        commit: 6a6d50ffb66833017ba5cf7daad2977b7bb6841a
-[04/21] drbd: add transport layer abstraction
-        commit: b45a1a6de49aad806dbf91d81f74e89e13677dc1
-[05/21] drbd: add TCP transport implementation
-        commit: 51f6f616c5e0815adaf80949d063c9c62e63b984
-[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-        commit: a2a3e16f2b4298d2b33aa4ca64e30e3be84d82ca
-[07/21] drbd: add DAX/PMEM support for metadata access
-        commit: 4a24085dd66565ebdf65887cfb7e2486630eed4a
-[08/21] drbd: add optional compatibility layer for DRBD 8.4
-        commit: 1004a2b661ad003fadcae1578c3ecd988369043b
-[09/21] drbd: add application/resync IO synchronization documentation
-        commit: 3bca0312a83ba03c85b0a6e723d9a15047008be7
-[10/21] drbd: rework sender for DRBD 9 multi-peer
-        commit: 4412307386aeae6fdcc2f8246bad8021e9039a58
-[11/21] drbd: replace per-device state model with multi-peer data structures
-        commit: cd4fd315fbfa1b3918ab6e8aa4573a1cec9d646a
-[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
-        commit: 398e6c7c2c0ef7cd3a0afe3400ff43ceeb35e287
-[13/21] drbd: rework activity log and bitmap for multi-peer replication
-        commit: 466cdf600e8f687250cf0f0839839fa59f4528a3
-[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
-        commit: 84026f05c0515223f161d20891e8a655e3f223f4
-[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
-        commit: 0375d719bbc305ec56da236a3673dc6719f1b0a0
-[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-        commit: 51f1a95480b8f08c0f887bf02cef4a4be9d786cc
-[17/21] drbd: rework the netlink core for DRBD 9
-        commit: 4e54202c982ab38e927d14a2592dff07d364a2c8
-[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
-        commit: d4a205c7379a7da8af6571c5f62a5b6b6e7bbf0b
-[19/21] drbd: add the "drbd2" genl family
-        commit: 1af33f80c430fa50587dc9bd885a5f8ac49bfea2
-[20/21] drbd: update monitoring interfaces for multi-peer topology
-        commit: b973b4ece519a2754767d53ffbb288dd1ac30fbc
-[21/21] drbd: remove BROKEN for DRBD
-        commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+We're changing how we work in mm that'll make ignoring easier, at least.
 
-Best regards,
--- 
-Jens Axboe
+> Probably because mm gets many more patches that add enhancements than just
+> bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
+> thank eBPF  for that, as when people want custom tracing, they most likely
+> just create a eBPF program to do it for them and they don't need to modify
+> the tracing subsystem.
+
+I mean, the fix patches I see are still usually appalling, unless entirely
+mechanical, really.
+
+So really all the same stuff applies there, and also they tend to be more
+duplicative, and you also get 'fixes' which are not fixes at all.
+
+In a way I find they're worse, because you don't want to ignore actual bug
+reports...
 
 
+>
+> >
+> > >
+> > > >
+> > > > Unless we decide to relinquish control and we all can go shopping and let AI
+> > > > do everything. I pity the humans who would do that...
+> > >
+> > > One thing I've started noticing is the AI code tends to be harder to
+> > > maintain. One specific thing it loves to do is to duplicate code all over
+> > > the place. I guess it could be taught not to do that, but for AI, duplicate
+> > > code is not an issue. But for us humans, if we make a change, we need to
+> > > know where those duplicates are. Having helper functions is much better.
+> >
+> > It's so much more than it is duplicative, in general it _can't write kernel
+> > code to save its life_.
+> >
+> > Not unless it's _entirely_ mechanical.
+> >
+> > BTW I don't know why you write this in a tone like you're trying to save
+> > the LLM's feelings though? 'But for us humans'? What?
+>
+> Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
+> The point of the above is that AI can likely handle crappy design better
+> than humans can. But that's not an excuse to allow there to be crappy
+> design.
 
+Yeah sorry probably put it too bluntly, I mean to say 'for us humans' to me
+seems to be almost sympathetic, as if we should tolerate the LLM generating
+terrible code.
+
+>
+> >
+> > Either kernel code is upstreamable or it's not, end of discussion.
+>
+> My comment above did not in any way, shape, or form, disagree with the above
+> statement. So there's no discussion to be had. :-/
+>
+> My discussion was pointing out what AI can handle and what humans can. It
+> was not saying that the Linux kernel should allow this shit because AI can
+> handle it. Because what's in the kernel should most definitely be something
+> a human can read.
+
+Right OK, then agreed.
+
+>
+> >
+> > >
+> > > That is just one example. I'm sure there's more where AI's code generation
+> > > is great for the current environment, but it may not be best for adapting
+> > > for later changes (unless a human tells it to).
+> >
+> > Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+> > it's an algorithm??
+>
+> It's absolutely ludicrous that you think I'm talking about feelings! The
+> above is stating that AI can only learn when a *human* teaches it. I'm
+> using "human" to point out where humans are needed. It has nothing to do
+> with being *nice* to a bot. :-p
+
+:)) I mean I guess what I was saying was...
+
+>
+> >
+> > 'It may not be best for adapting for later changes' IT ISN'T
+> > UPSTREAMABLE. It's crap.
+>
+> Boy, you really are misreading what I'm talking about.
+
+... let's be blunt about the situation.
+
+The more constructive way to put it perhaps (sorry) is that this feels a
+little couched, letting this stuff off too lightly.
+
+So rather than saying 'well AI tends to do X, Y + Z' I rather we say 'it
+generates terrible code'. Of course, your experience might vary, but this
+is what I've found.
+
+I fear that being unclear risks kernel AI policy being itself unclear.
+
+>
+> >
+> > The human pass is critical, a human brain is critical.
+> >
+> > 	AI + SKEPTICAL expert = force multiplier.
+> > 	AI + anything else = complete f-ing disaster.
+> >
+> > I deal day-to-day with this crap, banging my head against the wall
+> > wondering why I'm having to put up with it.
+>
+> Unfortunately because it's here to stay. We need to come up with ways to
+> handle it. Banning it will only postpone the inevitable.
+
+I wasn't suggesting banning it :) I mean here I say AI + _skeptical_ expert
+= force multiplier.
+
+And yes I agree we have to deal with it, I've spent quite a bit of time
+engaging in AI threads with concrete proposals. I also (not sure if I said
+here but to repeat if I did) think we'll find our way through it, but it's
+going to be messy.
+
+>
+> >
+> > Then I try to give input to AI threads where I have to SHOUT to even be
+> > heard while people pontificate about AI this and AI that.
+> >
+> > And then I come to a thread on something I maintain here
+> > and... yeah. Really looking forward to some time off quite honestly.
+>
+> Please take some time off and relax. You deserve it. It really sounds like
+> this is taking a toll on you and I do care about how *you* feel.
+
+Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+irate, but at the schloppers more than anything/anybody else...
+
+--
+Cheers, Lorenzo
