@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797002739;
-	b=GHhAuplUHU11dBjh07KGmMrpaUZSRo3ayeu9bwYrouR44xbem+KGML5zf7EDWeRBFCdk
-	 ESdDK1hjAVUXdR0JeQ/5qWtEcI14ydLj0BJntWJ/16SeRJdDGsAC5bv1nAfb2I1+TDkc1
-	 qyHw05U2CvurIn0wJl0fBjVKXEozPxd2R0sO5LpapQjQA2qOjz5Wx8/qJs+m3LDBdSeXD
-	 L/HdK0GBB85KmpsF5ckmyrx1ZEY0ZjB11RDxose3pCKgGNGWnzeHVgoMLRN+YqGyDAwe2
-	 l7ZHH4Ys9cz0QtB4IERk2oDVGwkH8P9BtQRgQ+Ow4at726J5Nup73OkN9JUgqrRH57A==
+	t=1797003423;
+	b=4jesosRKbKyvM3EkrHrfUlUJch28TJppiHawoasg1teM5CKjqPS/PjN1luDxzp5KshvY
+	 wtOYQSvgCmmUGVP2vc35LmZQMmaQoyEbLgP0x/UcEQ0L0V5AsGRmIxZaJjr0HhSo3yuCJ
+	 HJVjIRpwtXTAGbmLd1A4IDdWiiSddbXlNwYek7t72PO+o0e5Y10mschhwSx9jYLu1b/0P
+	 YPq5ogTYGCnZh7UJ+aw62rE39wkIvt0L+GyaWaMmBzhSI8jhUfaaTkosVK5DXWTmtr3Rv
+	 Y1RvDw+WkkRIbJSK7R8lPKfibEV/Cfq6myABfHdR7FEXO0+7F27k6CQUaVKKVKm0fGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lSgSqdJS8qOQuau6po5xYSc/y+sAYl+je3bi7q8QdaA=;
-	b=dEj26HMN+JZ4GzyyDrFjwiZ8NL68YsxAxrCJmUkT9Jd6eQRuiBSmwsskZa5K2FI/iIx5
-	 zFhvecps7KhUNPvC+hYmPkaniaLzBCVAGn2xkiuCiM+twDfzpkZsGHSYbzzNPBQMqw/Ld
-	 EKbkKwtNn3YjKBG7hZuq2M/+mIsdTQrs5+VD7IigNdwNYSvgjZQIitiGaBXzZxry/ZyYm
-	 N6u+qkJWvhHUA7duEuB/6zViYwF9OjVMY1i8gT/Yk69Wv47LRxPWzr4PXt0OSMAMO1ucT
-	 s3h+V366GIv5TM2h96gJ8Wf+EWrNMjqFIwIQfEp3LYjfMrgFf0xqVQvzwXe7eqNBz6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003423;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
+	b=weOCyti9i1N5vNLPXa0g2vPd5s1Wa//Aw0kmHkrbr9RbjsmN9ZkNU6FedHPdxPCjmBse
+	 xiw0VdO7curvu7VLwUyj+MlduKIAUC/D/sfVWEG0yVi9HNYoai5C7gfoMoteRMgy7YLkK
+	 bMagWeuWdjITUBng4hz5/DyaQETvkKULvH37FbO0nJTSvE2PmeKEoFQOVfjp7a7K1W4F0
+	 +ngUD88pUgQeWM9543QCCBeFn8JXtt2F9qAPWAVLZUeRTqQyoBF9QI63gPSFXXAbA9F6U
+	 GnMvyLxBDsHWwqKSuLQ37oRHb5sOp8+YFuWPJyDfzBtD+RsN1OtjOiaw4KmnpEVZKZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q+d0qVMM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010031.outbound.protection.outlook.com [52.101.201.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726F0606A31D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 15:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 726F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCF0606A338;
+	Fri, 11 Dec 2026 15:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCF0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q+d0qVMM
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b589050416so1683289c88.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 07:25:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797002739; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sKy+pXGwHg/qsexNHNFwgQo4YueDUgleTVCbIBlADj9qTUEPd7o3ZeYns7NmAYCzh3
-         rgPG3V89jXSEsK8p2Lscy1atzvS1ivtzCFKu/vyALRkLsd0s3SCbCI04tDPI2xMtv2f2
-         0Y1/jDoimIqZnVXBZzxJPVRVhKqGSio13GBZpoDikDfg8sur5PGrnZ+/EKTzCABrRSym
-         ohSo5LKudPSlHYiJIdWzTfTjlUp5k6VQoIiQZPh9iYEQiS+W7wLXNJr32DYhB4xxzmck
-         uMU0yVhna/OQhHdK6t3Se4Nk1Erump7R/u6oU0VzhxMO1D7HL2949zScqjbZb74pd4kG
-         twxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lSgSqdJS8qOQuau6po5xYSc/y+sAYl+je3bi7q8QdaA=;
-        fh=EVj4vBjtahGhlhcLljcviIoFtFfK2Bcaj9FWFD+v9yE=;
-        b=oCr2jdzHBb/VvzDSvk7/S7bgkkSbHU8flB5b1RBDL/N6qvONoGTpbK71LRPIyR9fjS
-         vYZEN31VRxe86yvIUh7o3cTavrBoco+n9VDR7JZ1XC8nK60ULixrS+Xqu6JsP9nsClqX
-         Cd/pWp8wMdTBrmHBPewlq3SHMt8UKG6HptPtRU6I5ykfSkHrKI9Mvi/dcngVJCNa36c4
-         zLqG8BHOk3PN3IGtcFvr5/iUPWlKBtaj3ksDC3FcCmICut579pTQABzxzJCvQov5U2hB
-         8fewkiUXQLJy3aGTOcMr15KEXhGGUGc71PUKuyLAdCCe8D+xjn1WTVTykFixF5Owkbo5
-         u5IA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797002739; x=1797607539; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lSgSqdJS8qOQuau6po5xYSc/y+sAYl+je3bi7q8QdaA=;
-        b=Q+d0qVMMHoYdBYecGePPymb0FurY9go1DGLQWCDWnYLVuCblxDjMDAtHYVnpCjPCLg
-         0xYia8upsKumNYj992tQnEmXamEJOKJcSROGmaDmWJv97DdsdLDWh83HhlJvt6OkJGJP
-         FZyX+u68Xi98VUqdtDmUKgZXzxU2BQTATCtd9fah0ySr7S1Tgw2EhNlNLvF0H8xJyoCy
-         94d5jk/qUZllsG9MvBd/gLcLnvhojaO/3jdsYobEgFrLIt/AzT7NhlWIdEN+rTgOAP8V
-         aAuDW1Rhn6t46TFjdR8yUfALoyESA/3glVtRx4IA0D0NNDpO8dd075M+WbF0+b13UZ09
-         OkDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002739; x=1797607539;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lSgSqdJS8qOQuau6po5xYSc/y+sAYl+je3bi7q8QdaA=;
-        b=FZNZ5CyqIkIQnwzN+qU+H4svdgL7O5u1mdGwbpiQu0+Nm85AUYTB0IBX1YnpLxCJ0X
-         G2w2feFAoGD0jHzZTB0LlRIUkkSmNizmT84BvK2ikoHHGpTgRT4U56yRq7B8+cM4qdKr
-         6a4wzYCRj8UZK3at27/+37twAq0AOhCCywncGD1lCqPWvYAEBtfSmxg5MUhS7BtPg/OS
-         e0Ks4yfmhBiybET/G3S8WP7BAxktXQRM/RndYSa8qjCUAdDdg9uGgBVpjRRvamRkOGL8
-         ko8i13O63466yDJTeaGaFok5ERmT+SokzETGsRkM/nGlUCbyglc3ES2E3DTtnWucjG/C
-         qjog==
-X-Forwarded-Encrypted: i=1; AL+hErHens4kO4hFR/Sq1HY1XzLWbvRGf/KnGu52HOhhMGrGx+ig/KfwJqGRqrd19KSPkpNNfdNM1LDx6lg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p9DNao9+UJwHlzf1/fli7kn4IpJSnQZdlSJDSTptFzs3mHcsf
-	4RBksktsJll6hKSn+L3K7ZlHz9Uvbz/Npe3kFnM43NhNf5TXooyOuWgUMxvWdLcAR3hAzuHsGQj
-	IThgPtvpJtAVs4/FXQc/YSGk3aLhP3wvTSzeL6hcB
-X-Gm-Gg: AZFdTZdNpWy3/LBsLv5fM8Ul0Uk2NPljHpWfIPQCn5IE3gKi6RxhwQpKU9pEWpyqBTO
-	T9wGiASy/iR7XKXZy7BFrnCiXkEepXW/e+TpANaRu7lYk2S7cwOn9Bs+m8bf5B8NJEXlSGj5SAL
-	0a3WTdJ+ZUPkZoSyvlaZQiuUoOabDQfLZkhPXe945CJmwn9WhfFNfXpCT6HS2hlZGnfaThOGgau
-	tstpdJbLdccTo3o4IauQoZFE9r5XJBpNI0bulMD76MNyXJ51y2Ibwws8lxnak9DzeQYcuUIDSxd
-	LDE7FQsVBNGaxikKWPkfnKbT11A5lg9EWUVZhvzDQxMTkQXiT/XGz1h7qWJ0ZtyE2t1dm7JFHJd
-	OOBAyexTfMPYkL2iT9dfbtNU0SM8Z5WjC4iDafU+Mry9sIy/0QqkHuQFCSjoOYy9/dNI8OUirGO
-	WX8Jj3ZRrqr2IT
-X-Received: by 2002:a05:701b:451a:10b0:136:c443:80e5 with SMTP id
- a92af1059eb24-1b614e7e302mr2212167c88.6.1797002737816; Fri, 11 Dec 2026
- 07:25:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EybhEqbHADGgPBIi0UUv9g5MSrQrA6KDzppxnYwqaAEzbmPKm/mHOdKUPeejvDVTfBZ8fK3cAzwqu2Z3Gtw88uHdEOQu4qpeVqqVlQLajIGhHzuEjaqOSDVVZqMuvCFLCwXf7KjKKkvWeu2eDhE9StY49+quc8E5/99mYLxa3tfEXRdT68yqaQK/1aqKPy6QrH5ws9uiiWK3NyamKbvm6JnWfMbpsVHZJi6Mh1tsOn+ovxtW8Zz4jg+7hQj73WnbM2YjIjwdeCugG59J7TEYaVVGmRdULwUZ8ha1QBaUEEdBGaV4WuZOwAkvludjsFbnoVwR879SM7iESJvnUV7q1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
+ b=sfRTg09w2mjneRsJPycFD0KvD+i2URSX2se3Gn6Ay5co6CI+kAXD2dMNVytrBIOt8z7yEHp6Igs3z4GP0hvCh0vzRh5ZUGSEF8Lzgj8uR9iIGIR1Nn3yLgB4HBIVPPL+XON4IM1AO8h1cvgt+/4i5tlT8irHhwxWhB1CE5HJ605REgOw1fpCg2S66SpN3J/R4UP0cdfhJZa6ESl96hsylyy33ykMS8gsXED6ZB2NkKMlnB1baSsONL6mQYizqIVx2jBHuA3ptaEY5hcPzHdmym+YPWiJNJmjMDy5TLmIpOfSuSGL6B5oACcDvoULEqt4xG0SnJmw859Qny1tWTUQXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
+ b=JTIeo9NDicWKt6e55Hf/IPODERSZ7/omDped7Zjn+GLk8WBdmEF3Ygl4dtutygvVSUZLdxGXuDfYuaW7gLoC5NLizptxSiQ6fRYAgoYB6PIogCCEWcTt59z/yPH39lOEPHVedqg198QkGupbonzOxQD5JuPZVAzcci9/dfXIEFrO3Ux1uUmqUXfHAlmR7bMov6b/4UMjP1mQPBBGQtCfKV3IaHHmL8FPeuGEHiF6Zsa596ZPzjWhGomn/lPjW+D2Hj2vuX2PtQ9oI6bT84MzYynK1N6p2XqQYg9H7tWdECN0FWmtZRxcUbpqAduRYr3Oe8Q0w+mGpvmqafNz3P9Q0Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MW5PR12MB5623.namprd12.prod.outlook.com
+ (2603:10b6:303:199::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Fri, 11 Dec
+ 2026 15:36:57 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Fri, 11 Dec 2026
+ 15:36:57 +0000
+Date: Fri, 11 Dec 2026 11:36:55 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@nvidia.com>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm v2 4/4] attestation: Move AMD SEV Guest tsm_report
+ driver
+Message-ID: <20261211153655.GA3036521@nvidia.com>
+References: <4-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+ <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
+X-ClientProxiedBy: YT4PR01CA0401.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:108::25) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,82 +109,148 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065812.89959-1-songmuchun@bytedance.com>
-In-Reply-To: <20261119065812.89959-1-songmuchun@bytedance.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Fri, 11 Dec 2026 16:25:00 +0100
-X-Gm-Features: Aa3M54oXBOBV4WP_8gbKD2eM8GeO7D2k5DVxcSNaJpFjNmjP9qVGtdNKGM1Uosc
-Message-ID: <CAG_fn=V94+4RdrwOp5TzsLyd__0XVdwXHvaHkeVLq0QQLZ2t8g@mail.gmail.com>
-Subject: Re: [PATCH v3 0/7] KMSAN: Move per-page metadata out of struct page
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
-	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
-	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
-	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW5PR12MB5623:EE_
+X-MS-Office365-Filtering-Correlation-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261026121527099003|261022113327099003|261022075727099003|261022115727099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	EpyNEDC5ftG8tJ8olcbed8nARM9TNLvWeiAOv7BuS/XIxIc6RkRY7LVFqfnE8dPwHwY9FIw5W2rSSLTtovbYt2OKclXTyNrFGRI0iNzCV1fpJwTeL/lEc2AeRn/qeAYTZmFNm+NuRhCd7u6dVfKuuDfJkPToFRVIFdKPsuGp7/ujpPv47CGkg+I0RKoSyC6eawuFSU1AiI9kaCSHealgc3WUr2LJ0VQ+WORKxFF2dZp4vRKBTxS/4ZkhMfToyNgUfvJhYfEMUij6bQHfjVY0amm2xz9YuC3w0yjxKUl4ZaRkGAC74iPj4JjAJOCx7Un6zjpVmhMGHN46fTYsrtkwVfHK1m7wRxY6B8K+SYjH26exaM0nEQ9Bc6rkwmjQ7WCVH8qCrh4C+hEfBaF/MJzwthvoNjetJzaeaIG1U0iiTvRFxLraZ6+7Js1Qe2UElXMgy/mQppa+h+RQCwA65J0auw8QAs6jlDZomGPrIZxpIVbYSRPF8ma/jgjmmWGljPKXLnxpR4t96WyFxtb911LXIt3Ehr6JGM2sL8xCKUOfUp331jG9Wy2mQq4aUpg2YptO3VE7BckaCJwsnuMIRXM9YqbwYzGnZYnFiUyS3C8R+fTPtF4Ho0RkRAsUaJ9lk5e1iL7Pe/2c9eYVnlWwIfPqn23BJSonHUGn7ioPoSVvmzA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022113327099003)(261022075727099003)(261022115727099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Op820anbvRmb8l8MTl/Wqzf7Zvf3+deGgDq3B1CgLM/3aTFFcDo7tvZQVymE?=
+ =?us-ascii?Q?UJgumAurQ19RqHsooz2F8aW8ef2apx7p6d8CZXGEffvOkz5r5/CyNfm1XPza?=
+ =?us-ascii?Q?GjMxbdK/jx3YXA48pPVqnn+uKKaxu56nwphxjoUKDQLcR39fbWqIYhzCOrEb?=
+ =?us-ascii?Q?QCe2uNEN1ZgZn3dkbMYPhKYIZKUSNKN01nUncY76plRRnIou6UdKEfuY2iul?=
+ =?us-ascii?Q?qbYI/JH5i+5Vnz4GRcPnJlUWkItCMxewfW8/w8ZAhhQd+CNmvTOZFCJCX+8B?=
+ =?us-ascii?Q?weNglDM9Fpw019QR0sth9SHM8I0f8JdHHeTJHENW10QDu6xrBwakJO8nRjhz?=
+ =?us-ascii?Q?jBd9LnO8aC6aUYlIBHWdUvB4bkP94+V79KVB6CfN+R3RTLprjrcQm8Km2wEG?=
+ =?us-ascii?Q?LcrNr+hQir+SMmc5ctX0OH8i2Mp5MSnIyb7QscpWb5WwNqiBmyIZSONgILbz?=
+ =?us-ascii?Q?HAeOeX1y4RIEZ8Soc1B8zpREp+yZfUb9r3+TC5tzFJdtvS5ty1mzJxWKCyJM?=
+ =?us-ascii?Q?VenrWnj6FcjFd04Bbs46KeA0ecmD7p/9TPhML9vua9IMrZqDA132Rhcop0sG?=
+ =?us-ascii?Q?otKu2asQaiHj2IbixPv22cTD27CR8vbTOtaiX7mLP/VPnGUFyJzcoszoayn3?=
+ =?us-ascii?Q?ANRQdf78oD06CjkKHzfHv6cycTyq5VaZ/yIR3yCFtI4D2Hy8sJq9PdXY/+wT?=
+ =?us-ascii?Q?n+n1X17PENjA1gkUI92n3dhqsVDWtrhj2wwP/m5Dry8rhO/IHuri4o85w+He?=
+ =?us-ascii?Q?J1n4CJh6ERA9aYoM4skaJb5QN0PR2NTf7En0XkBBPksvc7ZfHPII9SdQQKW+?=
+ =?us-ascii?Q?/it86BdifI6l3AguTm2IIgEds1tYKoAM8IZthYRSrVHHJe3h4Yw59uhsWvfr?=
+ =?us-ascii?Q?BWu4xhhKYtdGGMzV13KywbNRrsa2S9xsNnuBaapIgAFDwCY4338OLy40qvfo?=
+ =?us-ascii?Q?J13cPJVAcj0a7VWY5ZfYLzsHoVqqkaHst2y70G7JrNrbYW0g/VwGcjGjdCYn?=
+ =?us-ascii?Q?ukxPrycFeZTfSlXYLGlEH1Zui7dpxiZxlNlzWwqZdKlUPbZjgS4XVO3GO84Q?=
+ =?us-ascii?Q?1UU8HMIWP1chyQtN7YaqHpwIdRZt1yqoA5aAlk/h7fTm/QGs+2qVOIQLIYSI?=
+ =?us-ascii?Q?La2G9dr69VusgFUzv1DGFZ8ugzwrCDPBAD2PbHfsokceUqWtKCHuuqOyn5cM?=
+ =?us-ascii?Q?udzfrQi2ZChvqjBKM8DVhrl1B1DAz18fq6WbqIxBKAWBGP3gg6Il8P18RTuK?=
+ =?us-ascii?Q?ia8VwBsAlR7uzzCj+dRfoPhuWkAe+23+QPTnXLT0t/iALojd56w0KnrOUo04?=
+ =?us-ascii?Q?zbvoYwTIr8PIsiL8VaohjarwYwPFhIVp+shLqS2cDHyzT+FTrGLJbLGKc8nj?=
+ =?us-ascii?Q?AFnGiOmOGL1vVBAAggsQT7NMCNghU8dEYqHT8xqmzkUjjT3WJ/66gKtzwOGS?=
+ =?us-ascii?Q?9ia7P/22NzROcD39+2q0wnzJL4/HlvtA35Mkdmf2v4reRrjd5eIXyYKMu3N1?=
+ =?us-ascii?Q?pKWByZmTYs6n6YIezZRFfTV23B4q90tbBLJuFnoG7smbqIuToqAfPhbWY0Vf?=
+ =?us-ascii?Q?SSe1ztNQih1vq9M4+OQnPCWsKstIz5UdvHwu7tjYalrzWZfeY/jjEnfiZqDA?=
+ =?us-ascii?Q?vbbjbgCYgU/SycZQxlgw8IQ2SiJ8yUw6HsLhyVru7PpUTBTcQ1IZmckBn7bE?=
+ =?us-ascii?Q?p7zuxKRZDRYBOrcrkAX6/vzZHz81JtfVJETDhxHydISm0wbP?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:36:56.9930
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +fg7Nnw7VJ7O9D4m2ncG+mtjJrDfQr96P+iIjf0qEckpxQqeCgNdm/AqAAiUtYbN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR12MB5623
 
-On Thu, Nov 19, 2026 at 7:59=E2=80=AFAM Muchun Song <songmuchun@bytedance.c=
-om> wrote:
->
-> This series fixes a KMSAN metadata-loss bug triggered when boot-time
-> gigantic HugeTLB pages reinitialize their page descriptors after
-> kmsan_init_shadow(). KMSAN currently stores each page's shadow and
-> origin pointers in struct page, so the later initialization drops the
-> metadata mappings and leaves their backing pages unreachable.
->
-> Preserving the pointers around the HugeTLB initialization would add
-> KMSAN-specific state handling to the memmap path. Moving
-> kmsan_init_shadow() later is not viable either, because it allocates
-> metadata from memblock while gigantic page descriptors are initialized
-> after memblock teardown.
->
-> Move the metadata pointers to page_ext instead. page_ext storage is
-> independent of struct page contents and is made available before
-> kmsan_init_shadow(), so later page-descriptor initialization cannot
-> erase the mappings.
->
-> The series first decouples KMSAN metadata access from its storage, then
-> makes page_ext safe and available during early boot, and finally moves
-> the metadata pointers. The move also shrinks struct page from 80 to 64
-> bytes on x86-64 KMSAN builds, allowing HugeTLB Vmemmap Optimization to
-> be used with KMSAN.
+On Fri, Dec 11, 2026 at 01:27:10PM +1100, Alexey Kardashevskiy wrote:
+> On 10/12/26 07:29, Jason Gunthorpe wrote:
+> > sev-guest.c is the driver for the Root of Trust inside the PSP accessed
+> > by confidential VMs.
+> > 
+> > It supports a direct access path and one that first goes through the
+> > Secure VM Service Module (SVSM) running at VM Privilege Level 0 (VMPL0).
+> > This allows the SVSM to mix its own data into the challenge, for instance
+> > to bind the vTPM's EK. It also supports both a new and an old report
+> > format.
+> > 
+> > Move it into drivers/attestation/amd/sev-guest.c.
+> > 
+> > Module autoloading still uses the platform_driver created by the arch
+> > code.
+> > 
+> > The module name is left unchanged because of the MODULE_PARAM
+> > vmpck_id. Hopefully this can be removed later so the module name can be
+> > consistent. See:
+> >   https://lore.kernel.org/r/bedfbb77-f133-4321-b697-b18ea0286fea@amd.com
+> > 
+> > Cc: Tom Lendacky <thomas.lendacky@amd.com>~
+> > Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+> > Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+> > ---
+> >   drivers/attestation/Kconfig                       |  1 +
+> >   drivers/attestation/Makefile                      |  1 +
+> >   drivers/attestation/amd/Kconfig                   | 15 +++++++++++++++
+> >   drivers/attestation/amd/Makefile                  |  2 ++
+> >   .../sev-guest => attestation/amd}/sev-guest.c     |  2 +-
+> 
+> 
+> There are also going to be TSM drivers for host and guest which I keep for now in host/guest folders in my working tree:
 
-FWIW, I asked my friendly LLM to run a quick set of in-kernel and
-userspace microbenchmarks under QEMU/KVM (4 vCPUs, 8 GiB RAM, KMSAN
-enabled, median of 5 runs, lower is faster) to check whether moving
-metadata to page_ext slows KMSAN down:
+> ./amd/Makefile
+> ./amd/Kconfig
+> ./amd/sev-guest.c
+> ./amd/guest
+> ./amd/guest/Makefile
+> ./amd/guest/tio.c
+> ./amd/guest/Kconfig
 
-Workload          base      after 1/7   after 7/7   7/7 vs 1/7   7/7 vs bas=
-e
-direct_seq        664.5 ms   579.6 ms    616.8 ms      +6.4%        -7.2%
-direct_rand      1021.5 ms   935.5 ms    893.7 ms      -4.5%       -12.5%
-kmalloc           435.9 ms   346.3 ms    375.2 ms      +8.4%       -13.9%
-alloc_free       6738.8 ms  5511.6 ms   5710.0 ms      +3.6%       -15.3%
-mmap_fault       1133.2 ms   952.1 ms    985.4 ms      +3.5%       -13.0%
-pipe              178.6 ms   159.0 ms    163.6 ms      +2.9%        -8.4%
-stat             8679.6 ms  7094.5 ms   7363.7 ms      +3.8%       -15.2%
-fork              967.6 ms   836.5 ms    899.2 ms      +7.5%        -7.1%
+I would just call this amd/sev-guest-tio.c, or guest-spdm is probably
+more consistent with other arches?
 
-(direct_seq: 16 MiB sequential x100; direct_rand: 64 MiB random, 2M ops;
-kmalloc: 4096x256 B x250; alloc_free: 100k order-0 alloc/free;
-mmap_fault: 64 MiB anon mmap+fault+munmap; pipe: 8192x4 KiB write+read;
-stat: 50k stat("/proc/self/stat"); fork: 200x fork+waitpid.)
+Fundamentally it is the guest spdm driver for attestation subsystem
+connected to AMD's VMM interface (which I have yet to see a spec for?)
 
-Moving to page_ext adds 3-8% on most workloads (and is 4.5% faster on
-scattered 64 MiB random accesses, likely due to better cacheline density of
-16-byte page_ext entries vs 80-byte struct page), while patch 1/7's single
-lookup speeds things up by 8-21%, so the full series is a net 7-15% win.
+I didn't think we needed further subdirs for such few files?
 
-Overall the series looks good; once the kmemleak and HVO issues in
-patches 5/7 and 7/7 are addressed I am happy to ack it.
+> ./amd/host
+> ./amd/host/sev-dev-tio.h
+> ./amd/host/sev-dev-tio-dbg.h
+> ./amd/host/Makefile
+> ./amd/host/sev-dev-tio.c
+> ./amd/host/Kconfig
+> ./amd/host/sev-dev-tsm.c
+
+dev-tsm should be moved to someplace else eventualyl
+
+So this could just be amd/sev-host-spdm.c?
+
+Does it need another file for dbg? Maybe that is tsm-dbg not spdm-dbg?
+
+> and now sev-guest.c sticks out in the root of all amd stuff, looks a bit weird to me.
+
+It does, so we should decide if we want the sub directories or not
+right now
+
+I had guessed we'd do
+
+amd/sev-guest.c        # VM token
+amd/sev-guest-spdm.c   # Created by TSM connect for TIO
+amd/sev-host-spdm.c    # Created by TSM connect for TIO
+
+Then imagine:
+drivers/firmware/tsm/amd/sev-guest.c 
+drivers/firmware/tsm/amd/sev-host.c
+
+For the TSM driver part.
+
+ARM would be something like:
+arm/cca-guest.c      # VM token
+arm/cca-host-spdm.c  # RMIs for PDEVICE for SPDM
+arm/cca-guest-spdm.c # RSIs and RHIs for TIO
+arm/firme.c          # Baremetal token
+
+It is not so many files so I didn't think we needed more dirs?
+
+Thanks,
+Jason
