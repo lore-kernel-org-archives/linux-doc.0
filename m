@@ -1,83 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013184;
-	b=xQNq6iapWD+Mob2INwoFAAulRnhK/wfXG6dCLN9FIXuZh6LFM1OmkaF6q8LVxuhL3ldd
-	 sZ6DJcolzORuYZGyjiEV6S6mQ5rbThJUMeynSo69xP0oKLDiyDZygqat6hyRmz3wCQ5LB
-	 wczLzDqXsYRAwrr3fZ24mp8W6txHJMI220oNx/zrhhZngsWwxuHdjSoetOjaB03NGjtNd
-	 HZGvROyaxA1ih4WbsEJSqHVh5LIIzH0vZenpVvShJRfw3M/5vg7f0fl9PFj7wNJ78bf1n
-	 xTpRqkK/vK8xudxD0LIIVmFt9JsOuWeXPkL4hbcoMn1NuJWE+40yLaSt7HjjYNnyNXw==
+	t=1797013362;
+	b=s1z9jsWJbSmbuIFmLRrDIld3lmneCCS3Vg+hbyq18qBNhlzOgvq/TwefSIMhUYiXHEFn
+	 mbkPrbCQqqJoNvZjKAUHyVQLO/ZE0WiwtIbCc1bqqmfsAsF7TXbud7wCQsqScEmrEcfds
+	 kdpRt9HAdhVUVQSvz+sV0cyKIK9sx3Zv0W7LZeMrwSlmA5K4X2wuCpPFmQsoguaAHKi4f
+	 uQ2UdnPwDl3d4VJfRGj6jNx8rZfMTTm806ILEXysQUtK1B4CyM0OJF5LUowk6fdRAw9PI
+	 b0//XYTvRBWh3S+W0q6jJRWOx4vYCXJAaqv0GXYZB4atUwl+PSRlEvJfIHIKYEZW4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013184;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
-	b=oP7HWhyEdgxbwnZnoK/UYoOlLdLWq6Vw/O+pBVF1zkMQ8ijETZUkXDTilnkNpF6DyGS/
-	 5g5wpeYpT1GtFu9ddqKJ4WxnvzheAdNaPTAQ7233rFtto7WRI4uN+BCTV4ojcdgCW5A/x
-	 9OC5GDT7Uqs/0SX5GeVzUlOHpTEd7Tnij5KoTKrtf9iK9xHRZeoqKqnCbdcae8cq/Y+D0
-	 FTjx6RAmhVkcNFhtYZ7PlWywOnebjCbw1avPSasG4gNfxIAfw4t97gbBFAc9ltyyLKv4w
-	 hydLOzNdBF9tKzpG8JQaIQzIoeMG2xeT+onQvyincABJf739i89YALru3HGs4cXAP+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+	b=XlMB03GB9si8tsP1qCiqrhlIfyTxno3grGdr1yXqlo1vhxY0NAooAZKoTIpG2zgCd1UW
+	 JaYn9ZIpIPD4rUlysjXfd3KS4yzdZqoyzAY/nnnrP6MBGnnaczv6Tx9tCK/+M1d5J66Iw
+	 ehR6KtTRi2xoGBDXCHd5P5duoefeoygK9UTesH43WpeC7aVuW1VkYcqm+NAxI18/DdI3x
+	 RzysmjtSj6MwBzQyxRaV1VsuXBiIc2hLDItHgMDpIs8U8B3UKr1I5fwsqWze87ffLM0UG
+	 sYiHVk61a/yTFxy3CULLXReNY75DXtqKu+OYiZpJ9CZs2u+2DqT1TfoTopXFq4FT6KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85034606A31A;
-	Fri, 11 Dec 2026 18:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244A4606A32D
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 18:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244A4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C391F01562;
-	Fri, 11 Dec 2026 18:19:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013184;
-	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b1WKKwYZsbKBFLXuA2Oz8cADI5etH/eDiBmSggt+RJksKLlYPwJcPcsZcX5JTU+kw
-	 sBnpyWdDrfkozj071CTMGLrHltuQcGTR6eW53kfNxMMSLBNoYUmPIwLmLJQN9Tn+9+
-	 15WkyAgzQzEz+ozBVg7EBs/+SImZbqVyx91kF5oyWk4fFlkpKfJlXu42aXD51GmjwD
-	 foX5dtWO1SuKvyIS+YGdHUd8t4joEONZB/gOapPL2ohVyUUI4nV3frJA/0bp8hc9RF
-	 FExnSXRSR4cNf5ocqCocu+8UdOCUpJG62whi4xhzkvkUX+2G6ySlHscwy+QAO+u+uB
-	 +nKm7jAJOkaiw==
-Date: Fri, 11 Dec 2026 18:19:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axw2Y8yWLYpODdz-@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <axq_lF4hftlq50IK@gremlin>
- <20261211114524.5ce24fe2@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4b37620eb73so1309397b6e.1
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 10:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797013360; x=1797618160; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=iJyaBwy554eAYA0BoP1W/rCjEfGv0CNmmqetm+0uyB1CXFgvWLi+fxCq+ER9OoZq9N
+         xU89rJpoCocwCsZLun4pNYm+A/HZAU8+vygINo/Muiew5hgp+1BmtdzmthONM3KkFpLq
+         ZgUANizD/IE5Cwr4nlkSqT2w0n1/dY74HzSBLlICEUIHoOUcovOIM/JbnNaZMN74Fnfn
+         v+90V1FwgmasdXRKxWokdmChNFDkYKhT0tO0yT1zFwa3mrRi4DLRmgHwGsvkwqQcin4Y
+         hq00gSsFEW0CljJU4VzW+JB71Wk9pR1G+YbbBbYKHwznsLcPPQDRlWUoxVh5CxR/UY3n
+         oQHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013360; x=1797618160;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=bvT7hJo+G18UTtKDufWiaI8I7HUUJCH+713LSPzaweecbRrJdlQH+NVyeU6Lf/g5M6
+         z4dmzQtBVqDhgx0CzasJX+X2uKvau3eUS/jtOk5F+hibNJ3KMwISC1Kv7uZRKImlEK6H
+         b9nB8JqNcujZ+Po7xw5DM6hJuA9nD1GuszON4rHtO94h9ruymqKLPLYWL5CQ8sIhCEpi
+         UYX9ntSyPXAsnyNVRuxwc+kWfP1hGiWPXMj17HMnSWkBd0/0RiP5iCKh87vNQD102MNF
+         pUm5947KwXir9pjuCVP9IXE7/jXZa5hZOCG+/LD08ABYa/iKfDmN0V6YrO9/kDnfIw82
+         wfBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCwe6d7+uxmV3/8DGNyCCF4Sbr8BKhWhjF/y3wGNP77aOktf4NhTw/nKKUrBmTB1yD3lQZlJORUCk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DZ/P3t2MNH91D1iFkLre03tlwpwKn/W9j37wpX6F5NSBhvX3s
+	EDp/Vph2QfQLxsmkzbDAWaWWTPzaFbJoKFnmFXxvpEK1C5w0T5WjOpcVpJkHH+4xfMokxA3tjl5
+	j3nxo9ZLm5QyJZHbRgOHa+1Qd3w==
+X-Received: from ilki12.prod.google.com ([2002:a05:6e02:ecc:b0:53b:f4ad:c50b])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1b94:b0:4f5:1cd4:d2be with SMTP id 5614622812f47-57fc5c97c65mr3949880b6e.0.1797013359826;
+ Fri, 11 Dec 2026 10:22:39 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:07 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,278 +75,201 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211182238.2460233-1-coltonlewis@google.com>
+Subject: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
-> On Thu, 10 Dec 2026 15:30:00 +0000
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > TL;DR - (IMO...) Boris is right. Steven is confused.
->
-> Funny, because I thought Boris and I are in agreement ;-)
+This series creates a new PMU scheme on ARM, a partitioned PMU that
+allows reserving a subset of counters for more direct guest access,
+significantly reducing overhead. More details, including performance
+benchmarks, can be read in the v1 cover letter linked below.
 
-Well that's good then :). Sorry for being a bit... exasperated here.
+PMU partitioning is controlled via the KVM API using
+`KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION` and
+`KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS` vCPU device attributes. When
+partitioning is enabled for a VM, userspace must explicitly configure a
+guest event counter count strictly less than the maximum general-purpose
+counters implemented by the PMU (leaving at least one general-purpose
+counter for the host) prior to calling `KVM_ARM_VCPU_PMU_V3_INIT`. The
+number of general-purpose counters implemented by each host PMU is
+exposed in sysfs at
+`/sys/bus/event_source/devices/<pmu>/caps/num_counters`. A QEMU patch
+demonstrating how to use the uAPI was sent separately alongside v10 [3].
 
-It's really aimed at the AI slop rather than you... :)
+An overview of what this series accomplishes was presented at KVM
+Forum 2025. Slides [1] and video [2] are linked below.
 
-Also needing a holiday ;) clearly...
+I recognize it may be a while before maintainers have time for this, so
+no rush and thanks for all your hard work.
 
-> > On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> > Since we're chatting on a series I'm maintainer for, let me be clear - no
-> > to this concept :)
-> >
-> > Based on my experience (and I'm getting exasperated trying to talk on AI threads
-> > based on actual experience to what feels like a brick wall) this isn't the case.
->
-> I'm sure you and I probably have different experiences here. The above is
-> *my* workflow. I wasn't telling others what to do.
+v11:
 
-Right, sure. And I'm not saying I have it somehow objectively right or
-something.
+* Rebase on top of v7.4-rc5 (0810bd27d7bbc).
 
-> > Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
->
-> Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> been a very good reviewer on those. Because what happens is that the bug
-> fix being sent to me can cause another bug, and Sashiko usually catches
-> that.
+* Drop atomic __vcpu_rmw_sys_reg() (v10 13/33) and accumulate guest
+  overflow flags from IRQ/pseudo-NMI context in an atomic64_t on
+  struct kvm_pmu, draining them into PMOVSSET_EL0 outside interrupt
+  context (Oliver Upton).
 
-Yeah that might explain some of the difference in experience
-here. Obviously get plenty of those too in mm, but also feature series as
-well.
+* Drop the local mdcr variable refactor in kvm_arm_setup_mdcr_el2()
+  (v10 15/33), as local_daif_save() already serializes updates to
+  vcpu->arch.mdcr_el2 (Oliver Upton).
 
->
-> I haven't received many (any?) patches for new features. Where I can see
-> this being a completely different story. If you are receiving AI patches
+* Clean up kvm_arm_setup_mdcr_el2() and kvm_nested_setup_mdcr_el2():
+  replace the guest counter bound branch with KVM_BUG_ON(), publish
+  per-CPU host PMU enablement state from armv8pmu_start()/stop() into
+  KVM instead of decoding hardware MDCR_EL2/PMCR_EL0, cache HAS_PMUV3P5
+  in kvm_init_host_debug_data() to avoid per-load read_pmuver() traps
+  under nested virt, and add comments explaining nested HPMN and
+  hyp-context PMUSERENR_EL0 trapping (Oliver Upton).
 
-Yeah they're... quite something :)
+* Clean up kvm_pmu_apply_single_event_filter(): turn the out-of-range
+  counter check into KVM_BUG_ON(), expose and reuse
+  kvm_pmc_counts_at_el{0,1,2}() (including MDCR_EL2_HCCD on the cycle
+  counter), and drop unlikely() on is_hyp_ctxt() (Oliver Upton).
 
-> for new features, I'm sure you are getting crap you don't want. It's likely
-> a "this feature handles my specific situation" where a real change would be
-> something that should be much more broad. But people using AI likely don't
-> know to do that.
->
-> Thus, for the onslaught of AI patches I'm getting, I like the full AI
-> review as I've had many more real bugs reported than "no that's not really
-> a bug".
+* Drop redundant hdfg{r,w}tr_masks.res0 and hdfg{r,w}tr2_masks.res1
+  masking in arch/arm64/kvm/config.c (Oliver Upton).
 
-Well, the bug fixes have tended to be of very poor quality and thus increase
-workload by needing to be taken over + reworked.
+* Replace vEL1/vEL0 with EL1/EL0 in commit messages (Oliver Upton).
 
-Have done several of those, some of which became unwanted rabbit holes :))
+* Collect Tested-by from James Clark across the series.
 
-I think those can best be dealt with by being triaged and deferred to a
-TODO queue.
+Tool-assisted development note (generated-content.rst):
+The v11 review revisions and cover letter text were drafted and verified
+with AI coding assistance (Gemini) and pre-reviewed with Sashiko AI
+Review. All patches were built (arm64, CONFIG_ARM_PMU=n, 32-bit arm) and
+tested across 3-level nested runs on bare-metal Neoverse V2 and
+AmpereOne hosts.
 
-> I also use patchwork, and only look at patches that are in patchwork. I
-> ignore most the stuff in my INBOX. This makes it really nice for those that
-> send you 10 different versions in one day, because patchwork only shows you
-> the last version. All the other ones are marked "Superseded". You can look
-> at them if you want, but by default, they are hidden.
+v10:
+https://lore.kernel.org/kvmarm/20261119185215.632334-1-coltonlewis@google.com/
 
-Right, yeah. From next cycle VMA gets its own tree so myself + my
-co-maintainers can figure something out to help there :)
+v9:
+https://lore.kernel.org/kvmarm/20260924172928.2110956-1-coltonlewis@google.com/
 
->
-> >
-> > My inbox is already a disaster and I dropped all my reviewerships over this
-> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
-> > there is more and more.
->
-> Hence why I use patchwork. I tell people, if they don't Cc'
-> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
-> go there, I still have my internal patchwork that reads my INBOX and it too
-> only shows me the last version.
+v8:
+https://lore.kernel.org/kvmarm/20260612192909.1153907-1-coltonlewis@google.com/
 
-One can also (ironically) schloppen scripts for finding missed stuff via
-lei :)
+v7:
+https://lore.kernel.org/kvmarm/20260504211813.1804997-1-coltonlewis@google.com/
 
->
-> >
-> > >
-> > > >
-> > > > Because even if it says "all good", it still doesn't have the creative
-> > > > thinking to actually even question a patch and say: why are you even doing
-> > > > this?!? This is a totally stupid thing to do, you should do it this way
-> > > > instead, or, no, don't bother doing this at all, this is not going to happen.
-> > >
-> > > Agreed. But I have stopped having to tell people to fix the stupid things,
-> > > which AI has been good at telling them about. But at the end, it is a human
-> > > that makes the final decision.
-> >
-> > Honestly, your recent posts sound like you just woke up yesterday and
-> > noticed the AI slop problem.
->
-> No, I've been talking about this all year too. I'm the one that first
-> brought up that we need a tag to notify maintainers that a submission was
-> created by AI. My recent post was about me for the first time using AI for
-> a patch and realizing that it really did all the work. It had nothing about
-> being on the receiving end but everything to do with being on the sending
-> end.
+v6:
+https://lore.kernel.org/kvmarm/20260209221414.2169465-1-coltonlewis@google.com/
 
-Sorry for putting it so bluntly, but it sounded like you had almost only
-just encountered this stuff. Perhaps I'm just jealous of somebody in that
-position :)
+v5:
+https://lore.kernel.org/kvmarm/20251209205121.1871534-1-coltonlewis@google.com/
 
-Maybe you not having used them on the other side + having fewer or no
-non-fix series (though the fix series are also pretty much hideous, sadly).
+v4:
+https://lore.kernel.org/kvmarm/20250714225917.1396543-1-coltonlewis@google.com/
+
+v3:
+https://lore.kernel.org/kvm/20250626200459.1153955-1-coltonlewis@google.com/
+
+v2:
+https://lore.kernel.org/kvm/20250620221326.1261128-1-coltonlewis@google.com/
+
+v1:
+https://lore.kernel.org/kvm/20250602192702.2125115-1-coltonlewis@google.com/
+
+[1] https://gitlab.com/qemu-project/kvm-forum/-/raw/main/_attachments/2025/Optimizing__itvHkhc.pdf
+[2] https://www.youtube.com/watch?v=YRzZ8jMIA6M&list=PLW3ep1uCIRfxwmllXTOA2txfDWN6vUOHp&index=9
+[3] https://lore.kernel.org/kvmarm/20261119185251.638036-1-coltonlewis@google.com/
+
+Colton Lewis (30):
+  arm64: cpufeature: Add cpucap for HPMN0
+  KVM: arm64: Reorganize PMU functions
+  KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+  KVM: arm64: Ignore HPMN for userspace PMU register access
+  perf: arm_pmuv3: Generalize counter bitmasks
+  perf: arm_pmuv3: Move counter allocation mask to per-CPU struct
+    pmu_hw_events
+  perf: arm_pmuv3: Check cntr_mask before using pmccntr
+  perf: arm_pmuv3: Allocate counter indices from high to low
+  perf: arm_pmuv3: Expose number of general-purpose counters in sysfs
+  KVM: arm64: Add initial scaffolding for Partitioned PMU
+  KVM: arm64: Set up FGT for Partitioned PMU
+  KVM: arm64: Add Partitioned PMU register trap handlers
+  KVM: arm64: Set up MDCR_EL2 to handle a Partitioned PMU
+  KVM: arm64: Context swap Partitioned PMU guest registers
+  KVM: arm64: Enforce PMU event filter at vcpu_load()
+  perf: Add perf_pmu_resched_update()
+  perf/core: Prioritize kernel-owned pinned events when scheduling
+    groups
+  KVM: arm64: Allow kvm_vcpu_pmu_resync_el0() to resync filters in
+    process context
+  KVM: arm64: Apply dynamic guest counter reservations
+  KVM: arm64: Implement lazy PMU context swaps
+  perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+  KVM: arm64: Detect overflows for the Partitioned PMU
+  KVM: arm64: Multiplex PMCR_EL0.E and MDCR_EL2.HPME for sub-partitioned
+    L1
+  KVM: arm64: Emulate mismatched LP and HLP overflow widths for
+    sub-partitioned L1
+  KVM: arm64: Emulate trapped PMSWINC_EL0 writes for Partitioned PMU
+  KVM: arm64: Forward FGT traps for PMXEVTYPER_EL0 and PMXEVCNTR_EL0
+  KVM: arm64: Support zero event counters on Partitioned PMU without
+    HPMN0
+  KVM: arm64: Add vCPU device attr to partition the PMU
+  KVM: selftests: Add find_bit to KVM library
+  KVM: arm64: selftests: Add test case for Partitioned PMU
+
+Marc Zyngier (1):
+  KVM: arm64: Reorganize PMU includes
+
+ Documentation/virt/kvm/devices/vcpu.rst       |   57 +-
+ arch/arm/include/asm/arm_pmuv3.h              |   13 +
+ arch/arm64/include/asm/arm_pmuv3.h            |    7 +-
+ arch/arm64/include/asm/kvm_host.h             |   20 +-
+ arch/arm64/include/asm/kvm_types.h            |    6 +-
+ arch/arm64/include/uapi/asm/kvm.h             |    2 +
+ arch/arm64/kernel/cpufeature.c                |   11 +-
+ arch/arm64/kvm/Makefile                       |    2 +-
+ arch/arm64/kvm/arm.c                          |    4 +-
+ arch/arm64/kvm/config.c                       |   76 +-
+ arch/arm64/kvm/debug.c                        |   62 +-
+ arch/arm64/kvm/emulate-nested.c               |   25 +-
+ arch/arm64/kvm/nested.c                       |   57 +-
+ arch/arm64/kvm/pmu-direct.c                   | 1296 +++++++++++++++++
+ arch/arm64/kvm/pmu-emul.c                     |  827 +----------
+ arch/arm64/kvm/pmu.c                          |  883 ++++++++++-
+ arch/arm64/kvm/sys_regs.c                     |  202 ++-
+ arch/arm64/tools/cpucaps                      |    1 +
+ arch/arm64/tools/sysreg                       |    6 +-
+ drivers/perf/arm_pmu.c                        |   18 +-
+ drivers/perf/arm_pmuv3.c                      |  123 +-
+ include/kvm/arm_pmu.h                         |  131 ++
+ include/linux/perf/arm_pmu.h                  |    2 +
+ include/linux/perf/arm_pmuv3.h                |   14 +-
+ include/linux/perf_event.h                    |    3 +
+ kernel/events/core.c                          |   79 +-
+ tools/include/perf/arm_pmuv3.h                |   12 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |    1 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c |  217 ++-
+ tools/testing/selftests/kvm/lib/find_bit.c    |    2 +
+ 30 files changed, 3165 insertions(+), 994 deletions(-)
+ create mode 100644 arch/arm64/kvm/pmu-direct.c
+ create mode 100644 tools/testing/selftests/kvm/lib/find_bit.c
 
 
->
-> >
-> > I would suggest listening to those of us who've been dealing with this for
-> > months and months and are somewhat at the end of our tether with it.
-> >
-> > And again, I'm glad that somehow works for you, but all my experience of
-> > this is the complete, diametric opposite.
->
-> Perhaps its the tooling you are using. I've given up using my INBOX as a
-> patch receiver long ago. I'll still go through it and reply, but I skip a
-> lot unless I know the person sending the email. Which is why it hasn't
-> bothered me. Yeah, it's annoying going away from your desk and coming back
-> with over a 100 email patches. But I use claws-mail which has a quick
-> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
-> has similar features.
->
-> Masami used AI to create his own custom email client that does all sorts of
-> shortcuts. I need to get that from him.
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-I've done a lot of this, and it doesn't change the volume problem.
-
-We're changing how we work in mm that'll make ignoring easier, at least.
-
-> Probably because mm gets many more patches that add enhancements than just
-> bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
-> thank eBPF  for that, as when people want custom tracing, they most likely
-> just create a eBPF program to do it for them and they don't need to modify
-> the tracing subsystem.
-
-I mean, the fix patches I see are still usually appalling, unless entirely
-mechanical, really.
-
-So really all the same stuff applies there, and also they tend to be more
-duplicative, and you also get 'fixes' which are not fixes at all.
-
-In a way I find they're worse, because you don't want to ignore actual bug
-reports...
-
-
->
-> >
-> > >
-> > > >
-> > > > Unless we decide to relinquish control and we all can go shopping and let AI
-> > > > do everything. I pity the humans who would do that...
-> > >
-> > > One thing I've started noticing is the AI code tends to be harder to
-> > > maintain. One specific thing it loves to do is to duplicate code all over
-> > > the place. I guess it could be taught not to do that, but for AI, duplicate
-> > > code is not an issue. But for us humans, if we make a change, we need to
-> > > know where those duplicates are. Having helper functions is much better.
-> >
-> > It's so much more than it is duplicative, in general it _can't write kernel
-> > code to save its life_.
-> >
-> > Not unless it's _entirely_ mechanical.
-> >
-> > BTW I don't know why you write this in a tone like you're trying to save
-> > the LLM's feelings though? 'But for us humans'? What?
->
-> Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
-> The point of the above is that AI can likely handle crappy design better
-> than humans can. But that's not an excuse to allow there to be crappy
-> design.
-
-Yeah sorry probably put it too bluntly, I mean to say 'for us humans' to me
-seems to be almost sympathetic, as if we should tolerate the LLM generating
-terrible code.
-
->
-> >
-> > Either kernel code is upstreamable or it's not, end of discussion.
->
-> My comment above did not in any way, shape, or form, disagree with the above
-> statement. So there's no discussion to be had. :-/
->
-> My discussion was pointing out what AI can handle and what humans can. It
-> was not saying that the Linux kernel should allow this shit because AI can
-> handle it. Because what's in the kernel should most definitely be something
-> a human can read.
-
-Right OK, then agreed.
-
->
-> >
-> > >
-> > > That is just one example. I'm sure there's more where AI's code generation
-> > > is great for the current environment, but it may not be best for adapting
-> > > for later changes (unless a human tells it to).
-> >
-> > Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-> > it's an algorithm??
->
-> It's absolutely ludicrous that you think I'm talking about feelings! The
-> above is stating that AI can only learn when a *human* teaches it. I'm
-> using "human" to point out where humans are needed. It has nothing to do
-> with being *nice* to a bot. :-p
-
-:)) I mean I guess what I was saying was...
-
->
-> >
-> > 'It may not be best for adapting for later changes' IT ISN'T
-> > UPSTREAMABLE. It's crap.
->
-> Boy, you really are misreading what I'm talking about.
-
-... let's be blunt about the situation.
-
-The more constructive way to put it perhaps (sorry) is that this feels a
-little couched, letting this stuff off too lightly.
-
-So rather than saying 'well AI tends to do X, Y + Z' I rather we say 'it
-generates terrible code'. Of course, your experience might vary, but this
-is what I've found.
-
-I fear that being unclear risks kernel AI policy being itself unclear.
-
->
-> >
-> > The human pass is critical, a human brain is critical.
-> >
-> > 	AI + SKEPTICAL expert = force multiplier.
-> > 	AI + anything else = complete f-ing disaster.
-> >
-> > I deal day-to-day with this crap, banging my head against the wall
-> > wondering why I'm having to put up with it.
->
-> Unfortunately because it's here to stay. We need to come up with ways to
-> handle it. Banning it will only postpone the inevitable.
-
-I wasn't suggesting banning it :) I mean here I say AI + _skeptical_ expert
-= force multiplier.
-
-And yes I agree we have to deal with it, I've spent quite a bit of time
-engaging in AI threads with concrete proposals. I also (not sure if I said
-here but to repeat if I did) think we'll find our way through it, but it's
-going to be messy.
-
->
-> >
-> > Then I try to give input to AI threads where I have to SHOUT to even be
-> > heard while people pontificate about AI this and AI that.
-> >
-> > And then I come to a thread on something I maintain here
-> > and... yeah. Really looking forward to some time off quite honestly.
->
-> Please take some time off and relax. You deserve it. It really sounds like
-> this is taking a toll on you and I do care about how *you* feel.
-
-Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-irate, but at the schloppers more than anything/anybody else...
-
---
-Cheers, Lorenzo
