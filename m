@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955653;
-	b=N2JcLDZx0x6om/65LW44J8w5C6IBhlajGkbcXeRXNDBjNOKBsvMTKlN2F621IzSA+scs
-	 Bhspa3gVGHQkFbklOnxNpe8dYqs4ezxOqIKQwe4yaAVw1uB47vDExLPP0ShqhOGrOt8LA
-	 bG3wpQLDfzKdHgyG12TA7AyhHaMpY0bdfqZsCkdT1fR+Nd+WreIwpWURgL82YtLQLBgLw
-	 ewERgOfYDdzTGLYE+Un2uf/KrZIP8oFC6oCk736AteyaDL27B7ji+ETWLOrnZJrRwsEdX
-	 jrO/gtuIAZQyppVsPrr7QNewuPlNXPdMMva4e12rOO+3A7vhWLkw3leCAOQEThcAvdA==
+	t=1796955791;
+	b=L18X+uPKvP75qrTE8+/JjzvClAkcL5bhZV/77522RvGhqNScPXc9cGLwFTJc7r7Uw/pa
+	 RcjKl4YLtvuSpXQmLW7SKJmt27Tg2RkHiGj2EBfQaacxfRmZNw3XubeKKUmR3/EPND0gx
+	 RtU1sDHbMUA9UgrIdqixrF6h9whC8+75nFEPr5XKr9DHC+9VAqxMPJ+9aFu0eGKU8aw16
+	 eBgUG+Fz19W9akAYKq9P12c60JPD3+5wqWGb26d9obUFcB/C6XJcubRniMVI4EKeV5bbp
+	 PXEwkq/NXBCLoesGfRPErzI0jleHmslzpAiKWl1XIK01rCfOHy1SsOxu2f/nw3jSFaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-	b=PZogMlMAKSVA9xu145nGeO+F6yW+6qvGomMjKWyWCWHZUz6+gOdzDp/11VnhSFS8jCPK
-	 1rA2r3LkZ0D+Nr4N94J6pfOELrzrW3Yl5Hp3+zgumig4nM09Cn/FTHXqjp6svEIr/gZo+
-	 Ti5lkqbkwgCv9s1Vj2vj9mpIHbGRc4VgpypRJL++658f0+fXw3JGJf+mkUuedcrj5c/gm
-	 /vn1FR8aDKEYTdWW65Amj3qt3LpvdTp2StFik42Z46chk1Ii+KtgiSyQciehWwE5uuzAy
-	 S8d8xFTvZORm19juz6gfWnzypVekq8XJak6uF0kYoSsSnwdswGPUrfiLegCaV0m7yAg==
+	bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+	b=Nc/hPs6HnoH6C5x6iNmZ4wtOD67rt6wjfn2TWtVSX28S21a59ib5eJAxoMl3/haW4opj
+	 ydGRoHvZHUM8pizoRN6JtRc9BVn/TCD9WHXqzun2JBNOSd2P8Ve9ndutlekB8c/CjBxVM
+	 JYF9EMdbgVdQ7BTvkTmINEMDrwPnY1pdVaUDxj5Xp9fDZcPeVg4YJX+Tb9E9xP4k67dBD
+	 97LI2hJKPtvfZo3gMjW3c6oJJAvTZDljKpU1ZTCUCTAKLSlEyTAKTIlKI1KbP4bookaqI
+	 GLEiCJnYMNchy0wDnTHx+kzdirVsJYo0px94EB7yCmpQdU2G40cfW9PO/N7x6Mfk6Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7338D606A31A
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 02:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7338D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30612606A325
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 02:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30612606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MG07JDxv
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921dd972129so3438286d6.3
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 18:20:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923c0d7e5edso3495866d6.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 18:23:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796955652; x=1797560452; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796955790; x=1797560590; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=MG07JDxvujsGXmzv78i7fSzYoGtbekgsvH4/3Zx5+PYQEoBCBPtH/qmMCekonf9Hfj
-         WMLlMFzoNKTj9qFfzWtV4IOj80mGX5uG9C1DoT07pSxy0PEihcap/p6wb8ffp1rx/Z4P
-         WJzrI7fQuCMsL6hRWzD+fDYCMEvW8p7hZ/6mUW/YNVioYzhTKSLw0/Pdp0rcOmGh8c3Z
-         l/Yw/i8jLlfXJ08c87Xuo3Pz7zIR/+yYdwC6FMJAijwgCGpXwF5qN2TorjXz2w6v/Kee
-         rc4DSyLMab/636uC0eOqT9l4R9yCfzGZBE454w82rB0QiZpz5CaRYEfuakMCxMsEjm9g
-         6VXA==
+        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+        b=cu7X0+xlKJ4ILbGR9RdnSNal3f1TvGJ73/xzS8rVjYyGm3y3VHF1VZIrC7b8Z5iZqp
+         dOrn0uwL/9hR6l8eBXVUNgnNEjdDK2xHcKGhigEIpYdMhDS848dXe0+HsxAdMoN/Gxzj
+         qckcZQv3C7iGiFF/HII0UNFiD4c3eTwHISl8Q+noFmOD+iQhsuKIU1dapSiT360uCFN0
+         W0+qkcURmklfyP4tPu+P5sLkNUIwC/vjo8XLD+4x45MHFAfm17GRv7Cpm2PA/L7mTQU1
+         P0Sk49zxYy77vwUpKVoy0qFPw0nTJPwT8aZ/jAj88vZhS5aQAouJfy6LRd/sm2W0rXOH
+         Cx6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955652; x=1797560452;
+        d=1e100.net; s=20260707; t=1796955790; x=1797560590;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fVksKjeNEpGDaLquzsu2wsQKqQ6H83VzPuojtUw51xw=;
-        b=dMC41FlNKz7vxorsfCR631DeTm97clfd20bTFfLuDBdF4NkiGkOtbnIiB08opHArOg
-         oDvUmuKTn2a6iKZsFDM/ds0OpTem/qofkxoqk5t1TF6GbNg+Yz7ZyOo5d3DMhkFKZx1t
-         sKdcjZy4gZ3UqaWIuJSzDGBIzQT+HN1mJ1FLG9nb56AfLdimoB26TjRXI+g8hVJZHG6c
-         6efJpjCgLHJbIcEIqSMFrFahiA5FFLxBZ4eNNf0XToKeATVmg209DFTAAKNoyT06yKnq
-         vjte0fyf6tXAgCKGtMsWP4S9YoXc2obEdUQGbmBmLcY9yBMlbAcwu7eUSgqQvoMpNWGX
-         takg==
-X-Forwarded-Encrypted: i=1; AL+hErEvCl6J1NcD/IJQ8iYFpf+inM9OiZEFBvyCRnQ1OWQLZRQ6Sjzc8johzCYMEFlUGBuojavrYFhH+3Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYZtt0ddVRxcnlSQkeGNeMDmTh4c3xzPcF12UCG7799ZSq41Kt
-	PHiUzPYhD1LfpaUt9nASkfzSMd7I3CEHZmH7UyBhcl8VSkIv+duKmol2LcvoRV2KmE5JQMlYDJM
-	vPTqp7rDeRA==
-X-Received: from qvbow10.prod.google.com ([2002:a05:6214:3f8a:b0:921:f066:62e1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:f02:b0:923:e239:911f
- with SMTP id 6a1803df08f44-923e5703b9amr17563296d6.35.1796955652192; Thu, 10
- Dec 2026 18:20:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:20:51 -0500
-In-Reply-To: <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
+        b=X+F0ZVLMaXycgGcSWmgvpgpJKeUrHinui8caPBiKrq+Wmo+Ut89c6078MK1e5dMn9c
+         4a1w6EStGPxcYRjDwW0J1lWeOm1ZVFOdoiWiPCrcq13c0/ox5LZJs+7YrkGRA6uIU2i/
+         MLXHAv1FCUiZfmqAzrRMXE6LcTy5F0liOpa8PgFZnYahYTrvRLAKzZ2NIz70nyUzOPhd
+         qMGq75O828k2MhMrAoeGFywcbodjUdsSt/hqzDrsdub7VhvKvS24drYz9w9dbllnQlty
+         N60+FL+vZjw7zZuObdAmMdqqGm4CnlkUWh7BOnJktqq9C1MOf1U4b/43ebQSOApneJED
+         TD7Q==
+X-Forwarded-Encrypted: i=1; AL+hErEJQwPgJAi0dr/7WWV1eV+Glf3FBRiu0NU0TqbUkHjFXuHtZ3gHB98y01r83j0eQQXWbm65T30cIOg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZtM7dInQWkHPUJpf/sdRc0O7sYn/T+Ao0li3X/9YtR0bemxgn
+	rlVXKuBUramGQno/2nOvfZUeeZ2bj/59J8w9PjbD9C/h2NLJ0zuBnS2BjS6H/921OMvUn0Y7qON
+	pjIA1EUxAvg==
+X-Received: from qknrk3.prod.google.com ([2002:a05:620a:9003:b0:947:82e7:f23b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3949:b0:93f:5ac:14a0
+ with SMTP id af79cd13be357-94ae6df54e4mr166529085a.67.1796955789996; Thu, 10
+ Dec 2026 18:23:09 -0800 (PST)
+Date: Thu, 10 Dec 2026 21:23:09 -0500
+In-Reply-To: <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,11 +78,11 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
- <179631999173.3146.3476539071105534145@kernel.org> <CH0PR02MB7867190646137BC9441D9B40834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.175d27d088f61@google.com>
-Subject: RE: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
+References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
+ <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+Message-ID: <willemb.1aa76eaa374e4@google.com>
+Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
+ driver support for S2500
 From: Willem de Bruijn <willemb@google.com>
 To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
 	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
@@ -105,74 +105,39 @@ Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <dave
 Content-Type: text/plain; charset="utf-8"
 
 Selvamani Rajagopal wrote:
-> 
 > > -----Original Message-----
 > > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
 > > Sent: Thursday, December 3, 2026 9:47 AM
-> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-> > Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for hardware
-> > timestamp
+> > Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
+> > support for S2500
 > > 
-> > 
-> > 
-> > > + tsc = tc6->ttsc_current_id;
-> > > + if ((tc6->ttsc_pending | tc6->ttsc_held) &
-> > > + BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-> > > + tc6->tx_hwtstamp_err++;
-> > > + return;
-> > > + }
+> > > +
+> > > + ret = s2500_set_mac_filter(ndev, addr->sa_data);
+> > > + if (ret)
+> > > + return ret;
 > > 
 > > [Severity: Medium]
-> > What frees a capture register if the MAC-PHY never reports the TTSCAx
-> > event for it?
-> > 
-> > Only oa_tc6_events_handle() clears ttsc_held, and only when a PTP clock
-> > is registered and STATUS0 has the matching bit set. On ifdown,
-> > oa_tc6_netdev_event()->oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) does:
-> > 
+> > What happens to unicast receive if one of the writes in
+> > s2500_write_filter() fails here?
 > 
 > 
-> Held bits prevent a late capture event from being attributed to the wrong skb.
-> We confirmed that this happened. That's why held bit mechanism was introduced.
-> 
-> Apart from SPI failures, which would have broader consequences, we have not seen 
-> any driver issue that would cause a missing event. Technically hardware issue could 
-> cause this, but we have no evidence of one. We would prefer to proceed with the current
-> implementation.
+> The error is returned to the caller. Recovery requires further SPI transactions, 
+> which may also fail, so we would prefer to keep the current implementation..
 
-Is that complete?
+Not sure if too paranoid, but seemingly easy mitigation:
 
-Missing TTSCAx events do not require an SPI failure or hardware
-defect. This series targets a half-duplex 10BASE-T1S MAC-PHY (S2500
-explicitly tracks FramesAbortedDueToXSColls and
-FramesLostDueToIntMACXmitError): any TSC-tagged frame aborted by the MAC
-after excessive collisions, TX underflow, or carrier/link loss never
-departs onto the wire and never produces a TTSCAx capture. Likewise, in
-netif_close_many(), ndo_stop runs before NETDEV_DOWN: s2500_stop() calls
-phy_stop() and clears S2500_MAC_CTRL_TXEN while a TSC-tagged frame may
-still sit in the MAC-PHY TX FIFO (the author's own observation of late
-captures across close confirms frames remain buffered at stop time). If
-clearing TXEN or stopping the PHY aborts that frame, no event ever arrives.
+This holds only if the SPI bus has permanently failed, not for the
+transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
+is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
+s2500_set_mac_filter() disables slot 0 before issuing four separate writes
+in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
+disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
+Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
+RX stays dead even across ifdown/ifup.
 
-Second, a single missed capture causes three compounding failures with no
-recovery short of unbinding the device:
-1) While the interface stays up, the skb sits on tc6->ttsc_skb_list
-   indefinitely with no timeout, pinning its socket's sk_wmem_alloc.
-2) oa_tc6_req_tx_hwtstamp() returns without advancing tc6->ttsc_current_id
-   when the current slot is busy, so one stuck register permanently blocks
-   all subsequent TX timestamp requests even while the other two registers
-   are free.
-3) On ifdown, oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) promotes
-   ttsc_pending into ttsc_held, and only oa_tc6_events_handle() receiving
-   the missing STATUS0 bit ever clears ttsc_held. Thus down/up cannot
-   recover a stuck slot, and oa_tc6_hwtstamp_req_process() blocks
-   HWTSTAMP_TX_OFF forever (-ETIMEDOUT from oa_tc6_hwtstamp_post()).
-
-Consider a TX tstamp expiry timeout (tracking submission/hold jiffies
-and reclaiming expired ttsc_skb_list entries as tx_hwtstamp_lost and
-expired ttsc_held bits after a bounded window, as standard across netdev
-PTP drivers), and let oa_tc6_req_tx_hwtstamp() search across all three
-capture slots instead of head-of-line blocking on ttsc_current_id.
-
-Optionally in a separate follow-up patch. This series is rather
-complete otherwise. But this is important enough to at least review.
+Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
+driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
+s2500_open() is a few lines and cleanly handles transient SPI errors. Note
+also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
+adjacent registers (16 and 17) and slot 0's mask never changes after
+s2500_init(), so the live update doesn't even need four writes.
