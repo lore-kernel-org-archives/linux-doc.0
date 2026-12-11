@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972724;
-	b=2Nh7DkffHTXTMRrZksRlRIf5W2pph09FQh985zJcxo7Rp60E0jctdq00rAM9Jw3ryoXh
-	 RNrKsZrvodoSIJBZsDEZ5l7+XxmfdIhxPJQkD4SZI6EZa5sqR62SckEXqDL3+66Tv4ZBz
-	 nuthd0h4jUHDjxgwqjxI/pXud783bfBpKV1W4JUmPJtKq5fpOf0SHRJQWGvnwH1aorQux
-	 qK+IUQoWMT4EbSepRolYs0VLeC/xkzFwuB2zSBr4ANuIkoGry53DfoRl/ZAaYi2oXVKot
-	 thY+VnF8Gcsug598JNNaVeRZTvHZgMbR3VVPq65L1aTaSTjxvcuVsdS0jOCi8WTIPOg==
+	t=1796972732;
+	b=v8Kc/zLc/xDekMwEEJgJo6LhYDRdwMIoThZWPzyVz9AKr1gjXSJ7c4oi4fKmI4KB/UQ/
+	 dICyVMHsyixZPBAjztzCqS9vg6sp2Jcia4UoiVGORb1M4gNYym/b33ud8r5+4OJvXEfN3
+	 Iqu9LpVpvIJ0ianpoHOne49MH719aGZw8o2SYjhlUFFPNB/zog6elI9PYa+IYSytIi+Z8
+	 0lAYZARDDVGzJKXkUfKo6fgQjMUmoM67W7dwYOdGveqhZBtDXTpqaWzca4My3zhCPMzlO
+	 /NY1ohe+06WbfDR5AAuWVTRgns1HegKPlVod+lLM0Krfply+f/HgRWrfp4THKJyXEdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972732;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
-	b=QkqmoGMHQFt6StYK1atjhuXroN0JAc3hyFvZKlWrIhqJW9PA1auk3Woh/qsC8VolQVrR
-	 LuJfHsm9QybVyyb4tG13T3+j8vhIYwLlqu4WhxfDVPVX+o+IdcxU+12J1WqgRqobSE28Q
-	 GPivcGstoP5c8J6O8v3x9JfYsiyYgncvZEUFietTx9ZhVqNZCopx7KGc0eNWi+xgjk1yn
-	 5zBd+WN2jukA80AcvAtSvxv2r2Ik9LfoDhSNUUzaM/3XPaP4CA6WrQ5aNAa5tiATGL935
-	 jWVZOO1a9od5TKkinZmsukhE97oAWcwrQ4FOlB9lI/T5T/EcDAIR/BxIwtqkCu//img==
+	bh=AeqmhIfrezJskZpyEpsniEXgp7kuuMY+eyZx/CetZmM=;
+	b=5cDzCd+H4bYAMg6QLlmEgUG8T0/xEezMYLSa73A4cysAap5iqHBjh2rD0wWr8zPKMJDE
+	 jdzV0yH5EJKhzlE5W5ef0kbwcVYmeIiF7WRueUxJb2QrH0L0HqlySnmbOstd/H2XMzCZ8
+	 hvRbQG0lxDAL2c+1S7GiB59X+2/A6zviYeOdUWlEtEDAJcevV32OGyMR3/xket5EJGppj
+	 n3FDbvxO6OsUKrEv9brI3NhJt2BOKGgRyI31IKizdxJB9o3LEcK+36nG4AfuVegIKTLLv
+	 r1m02f3QUBbfSUe6Q0HAKoYdrWp6c6q6VrLdJvBX8FKDU/GENqgNqjSeyK1R9x2Xr9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwBNa4is;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oe7C/yke";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52A7606A33E;
-	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396F960A2623;
+	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwBNa4is
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe7C/yke
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972724;
-	b=KdjZLtEJloeh+JH9/7TBTkGjQVKrbmt92ew5GCv2Hy4z6ylQLi7IlPWB4BYkv6LFXqN0
-	 1lhsXrBz4ioi+LQ5X5DEFwUWGEy4d503WdkCyI3Pbks1P05P9AoDkTGhKGTctjsVtH3X3
-	 IZ0aVUTNI0b2jXeXsqlvxedvz9gO+py+OXpPpS1CnJQbAKc6XTEUIqAv8afJBelmNo552
-	 qrCWyuO3qVl3x/5ITvbrEv/WumNoohiawL8pMaPB8B0K5xR7QurhJy3laJ4ZvKNbSUBqY
-	 I1ub5oqq24zFBLT/YOdS434/ILQ4v8cY7Q+g/GWfNNptCYCzg9oZuGFbB6OHxulWybA==
+	t=1796972732;
+	b=XIYEadvVtsqoLaDXesBXFaM+uzDo4uOoerrcsEgr58Bw3wTNPW6n8AwBLGxR9B3yBCWp
+	 NP2pf5OXfsGFLPdhoPiyPpmCTXiEbtRdt0EsZMZU4/5wQ6JSILwbhq/4lM46vucxWXFrR
+	 CiqRGbNP3EgNO+itglomRj3MZZUfD6vYi3OkU1l8yceTBe+8VpRdK9/La/dVe4p3yR158
+	 DWuJvYZy84thVlG0h2y/mQgtw9hcI0w38lxbX38Lxh5W02192WYX/sgvW1BWrDawTb2di
+	 ykAnSgImlEZ/GaCRIRNJtlD3JstIjIXB+w0Ya0oMLYKmTSEbvPfBYhWDMDl0vB2nYzw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972724;
+	c=relaxed/relaxed; t=1796972732;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
-	b=wkIRU+0obKlbO71i9F6TuADP75IxY/oHJm6rtRMECdLmsHuRx4mxfmFF1S02ibyLWfbG
-	 Sgs5BucY8deByywC1J7iT7Qt2NSs2Lv2zdLSRLz8W5f8YE0uxrwaBIYBLuHtQiLvymdrG
-	 0y3sWNyh875j065Ox4IW0iNY09Pp6FWI2MJX7dwVo29kHmJ9iZ2kPDlf8sVhuEqpLXed4
-	 RPKWOfa+4qRr4WY3F6dvzkHGRkdOuBd8v6HyX2vfxI5wS80s03U2du8laDkG6z8uBbFZO
-	 tFRwlrJQiQezyoOaBCPwetQkR+mV4j8OahOIJzHRiJBPvj/0dDtEaU0qaSOQ4oeRwsw==
+	bh=AeqmhIfrezJskZpyEpsniEXgp7kuuMY+eyZx/CetZmM=;
+	b=GNxfjrFTj8Ln6OgImLYDeu9AW7Vi3HBuucsSacd7nVSQnjX+lr2RTSfC4JetJxA9rBGR
+	 AesdBfcKrEskajo/k3w1ihX0ypn5/YNKUfMzOFqBWAFWESZtSi4JG876tDzntJbxBnL50
+	 LDMDEd898MZQpyvVg0XHF6gJKuwhK/bL/UC2noBFef/UcrMgopQdkSbzgy3Dekpofpgk5
+	 UL8tsiySM7Iem932tvgbu1IyT32xL5vv+S0vqnJr7/5uENVNXm44vT0Y0OmQinnVHMJQV
+	 w0Y07QnPArC/arnENae3LsXGoJnGx2D7/w8JsXGEbYRH+OF6EBEbZL5Q4PUdUjwIXsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C8B411F00A06;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D4B6C1F00A22;
+	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972724;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
+	s=k20260515; t=1796972732;
+	bh=AeqmhIfrezJskZpyEpsniEXgp7kuuMY+eyZx/CetZmM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dwBNa4ishcac1ztQgbCiRR3w2PdOz6w7Z2AjD53bCrRPJHG/KqTgDPdjnmRh9KwDA
-	 r3aXYEodG4JBU4zidqcLeq/JJWfog5RcBSNpEPk1quKCTLdzhU/yuk/uHI/sYULBrd
-	 RhzDaHp2/3lp0aypt/NMDcy7ZOfZyUmaVA4ty/hCgWOPzvGEwbgu1NukMJqbGJNtQt
-	 P3j5ilSqMtqGZVyaJbU6YQjUkqsxhnS5FiwU7rFBzYB7pHjjuAh01gvXpQNndwVt44
-	 AeUzEXfW5EnfdeCJKcPhuP0QZ402S8X4hXaf58zIeJQzkRkprYep4nYoLHT+n4u3MJ
-	 3SadsGKIE+s0Q==
+	b=oe7C/ykewlkzpGXL8XdCstls1vH8+k10QhnaXAQZ6GYUQ68MsnK+vpA+iqXLSYY8q
+	 Aq6E0RYHJ89lO2fD/KuI3oeVm2vdJ5OlapPUIq2RTQfeN/3LqQ57ivkP2Y5kptICAX
+	 OkHF6ewu4+l9o3i1HtfLiQb8612LVwKUVnoWvPfgWxH8qus13L6CJjg9cb0Ug0wooc
+	 w0lHtbil5euVZpRzXEl8zmd+hRTqxQ3jSGTglb2Dce75JdGyKQ4k3HNdNg2UPlBM60
+	 FtCD6wfTIEGqSmjF+CW16J23orUTJy5vzw2emJhbn4+7574pYzrQIA3x+48oCzo12z
+	 /ekIVAcmLgygg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E890525DF;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 557F2525EF;
+	Fri, 11 Dec 2026 07:05:22 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:47 -0500
-Subject: [PATCH v7 01/65] nodemask: add node-state iterators
+Date: Fri, 11 Dec 2026 02:04:52 -0500
+Subject: [PATCH v7 06/65] mm/memory_hotplug: migrate offlined pages to
+ common memory
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-6-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=2119;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=1800;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=G4ssD0bod7vgjZxwR56nCucNo1kgkEnObUnor5Z23Ok=;
- b=tYTjfTAY7pysLl4qdJvCsuMNwSrqXEQs5aN63wd2YevgTF3JF3OtfOpVKU+pV1nM+lmBG5JIn
- KxVGLbKnZ7aAZzvP5Rf5boOc9LKwL68CnM4Hc8XJ0qe4L0YWEcqMNhn
+ bh=FIX9jOgIOS+M+djtGOLs+6LNXa9knK7V7wV8euSZ3bg=;
+ b=mAgskFFgpXYSHL3hhLCC+E/SUD3DExp2HeMchNK3tTyDPcysoIvFLOPOZ+DqUov0LCNTkTJoX
+ QYYXyl69WrGAHMdRw2Eum6YuuqQUbezmK1a+aV1HDlQU3BDYGYa1xyF
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,60 +160,47 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add first_node_state() and next_node_state(), so callers can walk any
-node state the way first_memory_node and next_memory_node walk N_MEMORY.
+When offlining part of the only common node, migration may need to
+allocate elsewhere on that node. do_migrate_range() removes the source
+from its destination mask and adds it back if the mask is empty. An
+unreachable private node keeps the old N_MEMORY mask nonempty and
+prevents that fallback.
 
-Add for_each_node_mask_state(), which iterates a nodemask intersected
-with a node state using the bitmap intersection helpers, without a
-temporary nodemask.
+Start with N_MEMORY_COMMON so the destination mask reflects the nodes
+the allocator can reach. The source can still be used when offlining
+part of the only common node.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/nodemask.h | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ mm/memory_hotplug.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index 607373bd83ee..90bdcffa42ea 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -411,6 +411,11 @@ enum node_states {
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index e5cb770e4b09..1d3d1792074c 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -1926,7 +1926,7 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
+ 		folio_put(folio);
+ 	}
+ 	if (!list_empty(&source)) {
+-		nodemask_t nmask = node_states[N_MEMORY];
++		nodemask_t nmask = node_states[N_MEMORY_COMMON];
+ 		struct migration_target_control mtc = {
+ 			.nmask = &nmask,
+ 			.gfp_mask = GFP_KERNEL | __GFP_MOVABLE | __GFP_RETRY_MAYFAIL,
+@@ -1941,9 +1941,9 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
+ 		mtc.nid = folio_nid(list_first_entry(&source, struct folio, lru));
  
- extern nodemask_t node_states[NR_NODE_STATES];
- 
-+/* Iterate the nodes in a mask that also belong to the specified state. */
-+#define for_each_node_mask_state(node, mask, state)			\
-+	for_each_and_bit(node, nodes_addr(mask),			\
-+			 nodes_addr(node_states[state]), MAX_NUMNODES)
-+
- #if MAX_NUMNODES > 1
- static __always_inline int node_state(int node, enum node_states state)
- {
-@@ -435,6 +440,12 @@ static __always_inline int num_node_state(enum node_states state)
- #define for_each_node_state(__node, __state) \
- 	for_each_node_mask((__node), node_states[__state])
- 
-+#define first_node_state(state)	first_node(node_states[state])
-+static __always_inline unsigned int next_node_state(int nid, enum node_states state)
-+{
-+	return next_node(nid, node_states[state]);
-+}
-+
- #define first_online_node	first_node(node_states[N_ONLINE])
- #define first_memory_node	first_node(node_states[N_MEMORY])
- static __always_inline unsigned int next_online_node(int nid)
-@@ -481,6 +492,12 @@ static __always_inline int num_node_state(enum node_states state)
- #define for_each_node_state(node, __state) \
- 	for ( (node) = 0; (node) == 0; (node) = 1)
- 
-+#define first_node_state(state)	0
-+static __always_inline unsigned int next_node_state(int nid, enum node_states state)
-+{
-+	return MAX_NUMNODES;
-+}
-+
- #define first_online_node	0
- #define first_memory_node	0
- #define next_online_node(nid)	(MAX_NUMNODES)
+ 		/*
+-		 * try to allocate from a different node but reuse this node
+-		 * if there are no other online nodes to be used (e.g. we are
+-		 * offlining a part of the only existing node)
++		 * try to allocate from a different common node but reuse this
++		 * node if there are no other common nodes to be used (e.g. we
++		 * are offlining a part of the only common node)
+ 		 */
+ 		node_clear(mtc.nid, nmask);
+ 		if (nodes_empty(nmask))
 
 -- 
 2.56.1
