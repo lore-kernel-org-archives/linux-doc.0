@@ -1,171 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.151.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017488;
-	b=tQUgY3MfG5UeMBhQmq76S2E5xNgSflYXbG7Xyf+kbzTZ0RBz0tcsMNhUS93pkDcHrJx4
-	 6rl4B9feSKjHLVCTgwFPkikZp6zGu2+2A3LizQZL6atKxQHiNSuXtqGd2owMiNXxe/aqo
-	 tH+fqYLCJpiNia2uFzFESl1Nic+OuB5LT/4ArHX9mNKQd8uTMGVZLcWND8leuTJFwjAEz
-	 pNaq7EGSx675CM+gLhexJgTs47Ei4hFDfReJeVAj5a2/0osFYY8eu4LWoC9VZlL/y9y7B
-	 ZAIc7Ay1FvLD9WOiPtS4cIwrcNFkW5s58zD3Lcu1tzpPlCZiTTwTvffJ4tzPgXCvThQ==
+	t=1797017562;
+	b=2BkYIIY5jI/LOR45RpG6PScydthZ/9ZBSgZrfNHZu4zJ+6gxC/ks4TYQHRNxDcV5vui7
+	 rKxDbpSk7EBzaFR2N5zCzFj+IJil1wI0ofJ7g2YP6KcLgViJoUGxtFqhplJbs0DUvngZw
+	 UcFsH2i0VEc9zenm6YZa7I14uLW3RdDhDbKaxGhvRInkt2RRpSLkI0mxW4VLawGexgE7H
+	 GdBxdgVbs86s5w7bYEtPpf5b9qVf3dwz5qXQWvmjSHgSmODeD8lap2j9AWwZadTzD52I5
+	 XpMdTmKGlmvRPNkQD3+bFfVyMRDCFvCLi7UPii+O2GHuVFa2wTCVWK07uGqL6jEE5Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017488;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=XiLqPsJeWdDO2vKsd7QUwmAlIg4LHzE9csuDRRp0iCI=;
-	b=IVBu3w4at0QedeD0Xu6tC7wCGwlh0MD5c1JnRS0IGJQUS1YNEU+Ppv73v2dH/rZOFSeS
-	 mZ4aDfW7BVX+RkABOXslrqxBm67P0eLdRg2ju7V1J0r3tl4zG1pM7RJAvhuGvXhXtppTF
-	 APxqzW/FkpYdDRtwI634xNlDV2vutK/plFMRxPsIPpXLAAUhp7FJOWpCfanWpBEspM6Nn
-	 d1pybrKh0B+yEQhJUq2CEWznzTeoDjE4pXKhCY+/HLOfr0G4hkH5U/j0mlCfzPhIrrq4x
-	 zRd4whc1b3Qj2o2eJ4poneUBVi6k8HdGcowESckbcxGCCbpO5njniHAhqOWmvi8/lsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017562;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=N2FESM4kCD4NOEHIQiC0ieeC+zlub8ZmnNdM1+oHwiQ=;
+	b=IlHiy8QKBPG0CeVwiB9ZX/CXZXwl61ivmd6iZfqMR2kKcW6073+Rml91cuzqt3BpumSk
+	 s12h0kzzdIQJw6LirBsXYSVjlhu9kIsVRs3RJC4RrH8SwuJ4MLv9I7TaiQNYBokICDw8m
+	 3K78z883chHsX/0cCVOZ46gJmSmFKrO48jiDhl/H1+AH18enzXoyBJsh+1yv7dbKs2ogD
+	 lKqvX383XP50yV+BY/1J70TpuLHOiFpNODYWmZ3u4s7n8hR+4P/CAtLrhqUB5L/bZYi2C
+	 9KXTzi7ZitJNeRd/sPn8/hQK1V9s6xK6AFWPtoUFYz+XnC72joS6vw0mMXGJqIR+qQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onsemi.com;
-	spf=pass smtp.mailfrom=onsemi.com;
-	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FpEwStCe;
-	arc=none smtp.remote-ip=170.10.151.120
-Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.151.120])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=EetbTi4+;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC52E606A32D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 19:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC52E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C52606A31D;
+	Fri, 11 Dec 2026 19:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C52606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=FpEwStCe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
-	s=mimecast20250127; t=1797017487;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XiLqPsJeWdDO2vKsd7QUwmAlIg4LHzE9csuDRRp0iCI=;
-	b=FpEwStCeiSE/Fm8MdvT0r85PcVujpmMwCCWbc7SjRWe8slZ5313xvY7mB18kLhIKeIglDV
-	RFLayrteBG8q4P2d/iY/hnZC5xPbhIR/4DHC+VUSEmnRXoGTGuJD5L5fFFc/v4WBhROK6L
-	AbsFgmJX2vcr/NnnL5ImIClTo5A3aiDRCncAfzXcWyHzTIHDsshdvmoG6OKyidxyzldqYU
-	auLRQwmK/NCIVras7Ntm03XsX6KlOTFbbrNOE3bc2GpXWQ7/t6mFC9rmeS6tX7m1t0jO7O
-	2DGYGbfGGyB8Oc6Jc2/ov4D7RYzAfejqGm/w0/SUGgwEiEtqrglXAU986rQnDw==
-X-MC-Rep: binary re single
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010063.outbound.protection.outlook.com [52.101.201.63])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id usb-mta-43-WoYZLFpeOp-HWamy66CGxw-1; Fri,
- 11 Dec 2026 19:31:22 +0000
-X-MC-Unique: WoYZLFpeOp-HWamy66CGxw-1
-X-Mimecast-MFC-AGG-ID: WoYZLFpeOp-HWamy66CGxw_1797017474
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
- by DS0PR02MB11087.namprd02.prod.outlook.com (2603:10b6:8:296::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 19:31:09 +0000
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 19:31:09 +0000
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-To: Willem de Bruijn <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
-	<netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "parthiban.veerasooran@microchip.com"
-	<parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>,
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org"
-	<skhan@linuxfoundation.org>, "rdunlap@infradead.org" <rdunlap@infradead.org>,
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch"
-	<andrew@lunn.ch>, "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
-	<piergiorgio.beruto@gmail.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "jerry.ray@microchip.com"
-	<jerry.ray@microchip.com>, "ciprian.regus@analog.com"
-	<ciprian.regus@analog.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-Thread-Topic: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-Thread-Index: AQHdgoP75UdlzXV9IkyxPsP7M6ZhOrdLl3KAgAAL+/CAC4SrgIAAGM9QgADjoICAAB3FYA==
-Date: Fri, 11 Dec 2026 19:31:09 +0000
-Message-ID: <CH0PR02MB7867A80A17CCD032F059494083532@CH0PR02MB7867.namprd02.prod.outlook.com>
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org>
- <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.1aa76eaa374e4@google.com>
- <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.25acf6a5fafd@google.com>
-In-Reply-To: <willemb.25acf6a5fafd@google.com>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|DS0PR02MB11087:EE_
-x-ms-office365-filtering-correlation-id: 9fcff966-aae1-4f39-f72d-08df57bd4ec6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|4143699003|56012099006|11063799006
-x-microsoft-antispam-message-info: mI9g77wr4K9jBfNoFuWGWYUdZBSLvXoS/KdSzy/n4/+hjFklPbfBMqh6q1Q3RTWa/Muelc+QDyPMRn1TyRzh5A6mpX6ZgYo0ydq5rixjFIPzxv4o/tb5Bh6FzXTDdmdeAPux4SOUzTemSRhI7hM1Q34oEfhdQaw7Pu4sUP3bfWAep20vgxEPSDHCDzbkEehyENI7wQfPpyPXlpAX79T3VATOdrX7HH7OTX+dt+xNnQkBtnV7/ghBizg7SIO+HUVCZAvaFdK7EnWLu/enn+mlFEZVUJUv9O5wfDJYCLig/XdVg+gEGWS+/dyNOWc3hdPLl5QJY/ZvFTzj7vTq6F77kkpIHpM5LTc6+AGU8WB2vX+aRVNWRPHxdSzDH1Q0fe0VBPtnMTUY+AvyToQZz9bvtmeRd/nkenmZ0S2JQSsnJaLJU1m5e8nbdQIBtu1ay57ScWmWMQiTDu9Axl1pQOTk31VPiBWJcs1+YTdZ5l25AuMBPFPQLz2cHYo0A8G9en2ll67m9zyWQ+DumzNQIT2td0t896Ht32L3FGN0/8SfznE6a0tb3hQFvP7edi7YibgsTdiu1RN+kAwO59lrlTmohGJXhLXWZi7Mp8voSqDq1yW5U8mD5UiEOBTD9hBu4eD9OJtcAQIbkMHDFXc3YEMBNRma6frJ+k09oSpWNgqrtOSjhK+2h9ORwH7IZW76UHgrdF/zC0Ak0BYx0KQGMu6rgGir05lLrt/hYxEEEAtoe0k=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?dG9pZXQxUzAvUVpvcThQVHR6STNjWTJ5NW1JMTk4Z2NkRVVyekl3ckpnM0tN?=
- =?utf-8?B?WjBjQ3lBRjN2MWowckYwMVBqQmVmQ09nRjNhR2FXV3FBUSs0NHJvSU5USXZZ?=
- =?utf-8?B?TVV5c3dOdHJUNU55RldZS1lvaUZsZWtDU015bUlmcE1KcHc0YTlESVpYNHA0?=
- =?utf-8?B?WlBhYTdkdTZ5cXQ0YnFscjAyNEFpV3JBeHlpcDd6MlRLM2RRamxpek5uSmVr?=
- =?utf-8?B?bnhETURxd2tSSnFMRHBMME9RNE41NFgwRDRZbGNpWXZmRjJRZ05TN2ZReVB3?=
- =?utf-8?B?bU1YR0JWTjAwcFliOUFCZG5YTUUxenZrQWZzb0VYK2NFZjhKNi9UZ0o0dDdV?=
- =?utf-8?B?a0VOejIyY0NkenZBaHY1QWJldEFBMjhwcFhLOWdheFJNOGpYK09IZTJJRVIx?=
- =?utf-8?B?U2hmTUdoeTUzQkhadkxhd3NiY2YrSnkzcDNiTmQ0MEZVcGZxS3hjQU04c2Rx?=
- =?utf-8?B?aHVoOHg1NDJsQ0VsU1RreThVMnFURTlSOXZOTWpFRHZoN3R6S0NnbHJOUnZ1?=
- =?utf-8?B?c1YrY0VEQUJ4dmxEVEtjSkVFMWNXcm1UR3NMQ0orWnNYNjIrN2JtTlB1OGNj?=
- =?utf-8?B?MGxqRmxaZzBuVHhpNnVIMS9QcnVrMDVPR0w4SzRxQUh3ZUxreXlDREx6amp6?=
- =?utf-8?B?N2hzT2JyMnZwR2FXbTNiYlNtMmN4OWM2cEZFQWNkQTlZcUtSc2p1ZW1McE95?=
- =?utf-8?B?VTRwRlM4aDZyc3B5MUpCdFAyR3JVMTNaWXg1cWV2bW5NVVV0Q0ZOeFY4QnBG?=
- =?utf-8?B?d21MS0ZtU3g1OTkrck9INC9rWW1PeUJudWswNSsvWEFuR01PSmdDWnhjcktS?=
- =?utf-8?B?amNRVUxQVnBKdUJQWlZCcWFZODduenJpYTBtSThQeW02TFJUejc5M2RNbFl2?=
- =?utf-8?B?cnFWS1JEQ0FpMzNMc0c3SWtoWW5HbWVnT3VwSFhONkZLZi90NU5Ea2hPL0Fk?=
- =?utf-8?B?VitrdExvREZEZERadUNmZzNpZnBvbER6RjRRVXZoRjB3dDA5dTFxWitwdVhh?=
- =?utf-8?B?VHJaYUlSQ3dZRUloNndEUzlVYXVRVDd3ZXJhdGNScHVnNzg1SDdVekNqYVlV?=
- =?utf-8?B?clpzcnJKelo2QmgzMVZlb0tQOWRPdHdQNExXUW90RjZIVjd4S2RrRFBRQkNB?=
- =?utf-8?B?OGdmeWZHY2JaQjZxZzI1dFAvN21PTmw3dnY1Y0dTVWVoTXUvWlVJeE5ldWtz?=
- =?utf-8?B?Tk80QmRueE5IRytSTU5OblJmaEtqM0NwRytudGVQUHgrSENLNDBCRDNoUldI?=
- =?utf-8?B?R0FXSXFYZWkzOVVMejVjVlJ5Q2dxWUowU0dIN0xRaVZnSUNKd21pTE45cjRO?=
- =?utf-8?B?QmdFeStudFB0YWxpdWhpdEhiMVJmZzYxcGFQK2hpeVBLNnZucFcrTmxIWFd0?=
- =?utf-8?B?NEZFWWxTemxBcXdoS0JDY1VHV1BoZm04S0ZqeFZhMUlJaEFxUnNpbjJhRnpQ?=
- =?utf-8?B?aTBDMldqOWlZVEZFTStHUXlySjBpRFFxQ2gzTXk5b3llTnJOcTBVUkZHVldR?=
- =?utf-8?B?dFBIdTZ4NWVSSFA3blp3MGJMUVIvaHF2SHBCOHlLOEJHTFU3aS92bWY5bDZk?=
- =?utf-8?B?ZjdZTFk3NjJ5ajhxNjNOSnA1Tzg5cFN4WHZVUEdGaW1mMDgxYW1jdXhEbUJw?=
- =?utf-8?B?VXlqQzRVd1ZTcG9SRVdlbHFnL0R6QUNWNTBsYzlRRXZSTWtHWklqMWVSNFFm?=
- =?utf-8?B?eGNTYm9Tdzcwb05tNE5MU2drMkFkbFBOWGs4MmExcVJxTXRQTlA3cFZuN3pn?=
- =?utf-8?B?U0xjL0dkR1NzU1k4N3RFMGduRUZFNDNVSTZEU1V6WjY5NjFrWFdUdVpwTnh4?=
- =?utf-8?B?aTZpRlptYk5wQjRLSU5JS2ZMT01LUWZIc3Z2SG1sMnAvdGJ2aWhNdWhkL1FR?=
- =?utf-8?B?aHdtYVlEazlEVHpVa3RYZ202K0VraDRVU0p6TjR3MUNBcVpLaHZZTXVCcS9K?=
- =?utf-8?B?SjZtOEt1Q3drWEFPZ3pxL2wrR3FqY1lWaGRVb1I1K21RWjR5T2xMNEIyZUEy?=
- =?utf-8?B?c1lCVXlSTTlTTWFFWWllV3pwOTZYd1lXdmg1Y1g3eUhGUEdGWG90WGlra24z?=
- =?utf-8?B?c2I3bWdXcy9raVN6bCs4bkUvaEdwejREbU90QVZJYWQ5V1JYeUpJY0xGcFpI?=
- =?utf-8?B?WnFsRjNJM1F1TmVaS2wwWUUzdXl5eUVlWHBJV1o0bkd6VWZua2dvSzJxVG9p?=
- =?utf-8?B?ZGt4M2YrL3lYVXFvTjdBcFZMWWh6djJYMmV0cUVyaTI0SlRnMHBaTCs3azJn?=
- =?utf-8?B?Y2syQUo0Znh6NTFBQ2xnTFRPVXk5dnBnRUpRbmt6eGg1elczUEsrUkZyOWMv?=
- =?utf-8?B?LzZjbzcrZ3FJS3dwY0oxSm55QzhRQTJJaDA3K2krTGlkTTBpMHBnQT09?=
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=EetbTi4+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797017560;
+	bh=uAwGQXs9312Y94ZFxaljgUlBSVjYD7PEFCoP/Nlpmno=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=EetbTi4+JbR/Nf4F1gYc9adfcgGcEz4qk5JHmvK/4MJw6jYKm7Kq1eA4IzIaGQFon
+	 BZC9D4Hhnf4XzM8j6IQrOW1xEfj1+qFFVjeZSjNLUUsr5HGo6m/ejR4Can2wh5830r
+	 vqEAVzu/0PAAlUu63c5BuQGxBAOl/Kz5u91P0rbE=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id C079C1C05EA;
+	Fri, 11 Dec 2026 14:32:39 -0500 (EST)
+Message-ID: <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Eric Biggers <ebiggers@kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ 	keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Alec Brown <alec.r.brown@oracle.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
+ Andreas Hindborg <a.hindborg@kernel.org>,  Benno Lossin
+ <lossin@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Boqun Feng	 <boqun@kernel.org>, Daniel Almeida
+ <daniel.almeida@collabora.com>, "Daniel P. Smith"
+ <dpsmith@apertussolutions.com>, Danilo Krummrich <dakr@kernel.org>, David
+ Howells	 <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>, James Morris	
+ <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda	
+ <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>, Paul Moore
+ <paul@paul-moore.com>, Peter Huewe	 <peterhuewe@gmx.de>, Randy Dunlap
+ <rdunlap@infradead.org>, Ross Philipson	 <ross.philipson@gmail.com>, "Serge
+ E. Hallyn" <serge@hallyn.com>, Shuah Khan	 <skhan@linuxfoundation.org>,
+ Tamir Duberstein <tamird@kernel.org>, Trevor Gross	 <tmgross@umich.edu>
+Date: Fri, 11 Dec 2026 14:32:39 -0500
+In-Reply-To: <20261211192856.GG2497031@ziepe.ca>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+	 <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+	 <20261209055715.GG2380@sol>
+	 <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
+	 <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
+	 <20261211192856.GG2497031@ziepe.ca>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -175,38 +115,42 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Toz5jZx1LN8Dxedl/jgbmw9OOnSnoo2V+9A3pIAie3wEaX57uQ/5FmX0J7/X6o5kloHUNvcIlGRSB5sjPStBzcQHrT0TlqnDEqQ087jaWNzETA1+pNOcOYQix/4Uw3jOyHJ8pQ5qjWXRwwHL6K7WnOY5lEISAoplxJppGmt1WZEr2oLxt9+Vc72EtHIAXdeXFdsxBqX7rfJhZBWaQ7eYtvZSFCmFyvePa3tDCj7Vm4wdI1KU8diavKq7Q9rtNyXEtByYEOuI3sVSIBXDe9qt2D5ZUKW5S9NTcLmTChRHAsEaAOp4yOXXNJ1EczE5D2dhpaGDpbXlWH4qPHD7UQ93sA==
-X-OriginatorOrg: onsemi.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9fcff966-aae1-4f39-f72d-08df57bd4ec6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 19:31:09.1821
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WFZ/EW+oFa4YBlYVx6ruTlubUqYBGbHj3rX/wQQ12rUrKUfM/RA983/5k2zjWHui/fg1F65tt++Fdz78yTu4349NFp7AMYv5DgOP+zTx53E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR02MB11087
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Dl4D2n3He-JtbYgZ9kTPFWPTGbLbhnGOuIcUzwTVOAM_1797017474
-X-Mimecast-Originator: onsemi.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IFdpbGxlbSBkZSBCcnVpam4g
-PHdpbGxlbWJAZ29vZ2xlLmNvbT4NCj4gU2VudDogRnJpZGF5LCBEZWNlbWJlciAxMSwgMjAyNiA5
-OjI3IEFNDQo+IFRvOiBTZWx2YW1hbmkgUmFqYWdvcGFsIDxTZWx2YW1hbmkuUmFqYWdvcGFsQG9u
-c2VtaS5jb20+OyBXaWxsZW0gZGUgQnJ1aWpuDQo+IFN1YmplY3Q6IFJFOiBbUEFUQ0ggbmV0LW5l
-eHQgdjEzIDE1LzE1XSBuZXQ6IGV0aGVybmV0OiBvbnNlbWk6IHMyNTAwOiBBZGQgZHJpdmVyDQo+
-IHN1cHBvcnQgZm9yIFMyNTAwDQo+IA0KPiA+IEhvcGUgdGhpcyBpcyBvay4gSWYgbm90LCBjZXJ0
-YWlubHkgd2UgY2FuIHJlLXN1Ym1pdCB3aXRoIHRoZSBjaGFuZ2VzIHlvdSBzdWdnZXN0ZWQuDQo+
-IA0KPiBDYW4geW91IHJldmlldyB0aGlzIHBhcnQgaW4gcGFydGljdWxhcjoNCj4gDQo+IEF0dGVt
-cHRpbmcgYSBiZXN0LWVmZm9ydCByZXN0b3JlIG9mIG5kZXYtPmRldl9hZGRyIG9uIGZhaWx1cmUg
-KGFzIHNpYmxpbmcNCj4gZHJpdmVyIGxhbjg2NXhfc2V0X2h3X21hY2FkZHIoKSBhbHJlYWR5IGRv
-ZXMpDQoNCg0KDQpMb29rcyBsaWtlIHRoaXMgaXMgdGhlIHByZWZlcnJlZCBhcHByb2FjaC4gU3Vy
-ZS4gV2Ugd2lsbCBhZGQgdGhhdCByZXRyeS4NCg0KTGV0IHVzIGNoYW5nZSB0aGUgc2VyaWVzJyBz
-dGF0ZSB0byAiQ2hhbmdlcyBSZXF1ZXN0ZWQiLiBXaWxsIHJlc3VibWl0IHdoZW4gcmVhZHkuDQoN
-Cg0KPiANCj4gSWYgdGhhdCBzaG93cyBhbiBlYXN5IHBhdGggdG8gcmVzb2x2aW5nIHRoaXMsIGl0
-IGlzIHByZWZlcmFibGUgYXMgbW9yZQ0KPiByb2J1c3QuDQo+IA0KPiBJZiBub3QsIGZpbmUgdG8g
-bGVhdmUgaW1oby4NCj4gDQo+ID4gU2luY2VyZWx5DQo+ID4gU2VsdmENCj4gPg0KDQo=
+On Fri, 2026-12-11 at 15:28 -0400, Jason Gunthorpe wrote:
+> On Fri, Dec 11, 2026 at 02:17:37PM -0500, James Bottomley wrote:
+> > On Wed, 2026-12-09 at 10:55 -0500, James Bottomley wrote:
+> > > On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
+> > [...]
+> > > > Note also that all the HMAC values are computed over short
+> > > > messages. Re-expressing those as one-shot operations rather
+> > > > than incremental ones would make that a bit easier and slightly
+> > > > more efficient as well.
+> > >=20
+> > > So basically allocate a fixed message buffer of max size and copy
+> > > into it before doing a one shot HMAC over it and freeing?=C2=A0 Yes,
+> > > we can do that because our longest HMAC sequence is roughly 4x
+> > > the hash size (so a 256 byte buffer for sha512).
+> >=20
+> > There turned out to be no efficiency gain with this, and we compute
+> > hashes over the entire command body anyway, so it's easier to
+> > verify as a drop in replacement if the current form is kept without
+> > allocating and cleaning up a consolidated buffer.=C2=A0 The way it work=
+s
+> > is that a new tpm_hash.h is doing the switches and with a constant
+> > hash and code unit proximity, the compiler seems to do a good
+> > optimization job at reducing unnecessary conditional branching.=C2=A0
+> > This could all be moved into lib, but keeping it in tpm allows us
+> > to use the TPM algorithm number as the switch rather than having to
+> > flip back and forward between crypto and TPM algorithm numbers.
+>=20
+> There a couple places coming that need to use the TCG defined hash
+> numbers for hashing, it would be nice if there was some way to not
+> have it tied to tpm2??
+
+Well the TCG defined hash numbers are the ones the TPM2 uses ... or did
+you just want a more generic function prefix?  I mean it's doable, but
+the algorithms all have a TPM2_ prefix as well ...
+
+Regards,
+
+James
