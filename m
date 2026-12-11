@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796948903;
-	b=D8KhLXL6sE8v8abZVYcMuvq2Om1QO1eaJv9SPcSBosGhLbqsSlRqwJfrp1AnhCAZrJyD
-	 tH+Gd5P6sNEkYLTDVFeYIlO97ljo0ehF1CD5Km2pB1xgquMcjRXzm0+OpV0JYmbS5i9zk
-	 MvWf6TT4f25++XtPGQ4coaBVH7RakywY11rOCGDtM9QzbjD6KQbj6UOAeVo+SSnOscH0O
-	 tc1VPt4aT538hucFwnfI+8V0pqcnEppwZE5dclRFnoI5BkJUlmYTzf7QlKbKwdTknNWM2
-	 9EXmmdOxFCfT94CQDXGrvntmA0zHmj8FD/koV3iI5g8H4iBXQ4sZtmMyyJpei+ZxABA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796948903;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IQaiNUbn5y7mksaiyUB7HbWiI13WbBvSzOeZ/Y0PrXE=;
-	b=AFzhORfnX0j/6pn5DWNrO+AOfxryH7utN72HPMbi8b9fB3ViPEl1tvK3nyrQrfWiI4t3
-	 6dHhJh9X8zLT+IuTdjlj0C0M1/+tRBiXSdpuFR/BIa25EevXeO3KNE9QgAx97YPWa3cDl
-	 Fe8f0/I8CbvwdYCD7lBlRfpImoaRH/uC/eOqAlhp+D0ldSNALvKgjo91APnSt+uafG5uU
-	 ofM4GCkVBqInJEBDXUuWpooP9wDCnr0jppFVXb+k+596D/rhfyUscZepWetHWnjoXatKJ
-	 SIgL8p2x8dcnDSS0uApgmwyK1mBqkeOV6Os2eHcTc9gQ+rXY4Htv4/HhYbOadic8WcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/+OHy3L";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796951233;
+	b=S9nFHNkujGIrz+Pvpr/WI3cx/V+M7KS9ufSLUBAyGsHA/lIbdQ6C/bKC7kHHhukR463W
+	 0/y8+DbfA6cTkf70GcoWdbpUA8majfbUQ4cNPkPLDLdCvdyEacYMiOW15nidSGRaUZYgy
+	 +7kl66I8ug74s50elCoCmWijiej7+IF2JjS3SuvBx4YUCYc+t07YetcmCXrWB+0KYqYJx
+	 sxLQM5Aj8S2Mct5J0w/oEpAXD0Dw0yVy3LzYg+Zmi906km7jES89nEGXTgO4lv2vSgQC7
+	 4VTe4u340zBT09/dA76ctfU5uEQgRLbHqIOK+swxGKbWfHHGYayEC2j8/06tuFOnLAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951233;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
+	b=HAgp1zK0gSqvmDwGMMPJDWmTisRPwVA86ykM3PHVSOUI/qTfF5KuaDnFB/IEFV+ejQ7s
+	 C4UL5e3lwIMRRtV0IbT5mkeq2CEiNGp+2jOOPqUNi2V8KFHBdVnx3Il2PARd/oVGAmtJw
+	 nGTkaKc0S9cGzEDe93gzeBCWVGVjwwwNo761l/npPyHdOzjRD5AQZkeYpK2eMwRRSZGGK
+	 P2gbYYYdc17CkHbGX38x1dhDd178lsL1lzu4HjJ/95izCQh4C08mBQd1H/CIKXCnh9y+Z
+	 rdmic3y61vKW6EjNe0wIrDHNdMAiiBoOSurl4JqCBV1ibf/SH8usOQHdml1DVcs6Bmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhAsaZpn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C18606A338;
-	Fri, 11 Dec 2026 00:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D6B606A325
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:07:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D6B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/+OHy3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377741F0092B;
-	Fri, 11 Dec 2026 00:28:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796948903;
-	bh=IQaiNUbn5y7mksaiyUB7HbWiI13WbBvSzOeZ/Y0PrXE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q/+OHy3LhEuGthbLQA7xe5ut6Hi/D7CVJ/w1j6KwnJXacSSjPbx8S+7P7jQgYNecP
-	 UgwRjZF3PaH6iKIqUL8Sd7LUvkhSZixcKx5ppy0TpNExL5yaZFzCujXoUaj+CU+EHz
-	 VQ/y+g/7kqRZpH4WXR6MGmZ6hxO95IFb7e3DdD5sp5IldtU1hHp0zPENq9zHDeG5Q8
-	 UuzKene4ek7inVC7HCnW9n34nMSJDsZrivudC22nQPl8jPCxCqszBqsw1chCmTVOu0
-	 ntmJYA08D7DJUr7x5JEJJqtCR7OZ3HmzL2pyVoI5IsRIZxcYXv9nTBajZhB7SN5DKp
-	 8qksqGoV49V9A==
-Subject: Re: [PATCH net-next 2/2] selftests: net: test
- net.ipv4.fib_output_require_lookup
-From: netdev-bot+sashiko@kernel.org
-To: liamsmith827@grapheneos.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- dsahern@kernel.org, idosch@nvidia.com, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, liamsmith827@proton.me
-Date: Fri, 11 Dec 2026 00:28:21 +0000
-Message-ID: <179694890176.3148.7540862438087775291@kernel.org>
-In-Reply-To: <20261209233331.76979-3-liamsmith827@grapheneos.org>
-References: <20261209233331.76979-3-liamsmith827@grapheneos.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhAsaZpn
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so235947e87.0
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:07:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796951231; cv=none;
+        d=google.com; s=arc-20260327;
+        b=l6T15Yd/SW9+6MTPOVjJHZNN7WpcYTggcoza6OrgdhceAG1d88WCiUmt88MYZp5sL8
+         UaUYV8bc7HdS3Eh6S6MwB+9G6szmfqsAVhwXehn03PmkxXlLCz3AUbHuTie+xI8S2S4p
+         m1NfHwdNRJxx1JqiVZjRCrNWXM7+uK2XgwfrdakhWkmqWT6lzQUbK8mROzi15kJpTHQW
+         do+1M9V6kZxI+KcVegNzDCpyvkVEegdGfyLPxKRM3kDuwGudLR/rl3Gu8f4Z/rn0uFKP
+         JEChpfnLHBBuP+Y85lnUYrRqwbk3CDeyll3hizX48iDt7CkDWQ97Avj3ILPMR1JxUnSs
+         l67A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
+        fh=xX4bgRmz78wg98HWXeN9eWFKSWWI3CvBDHwa0NFW270=;
+        b=hRw5Bz1KVRqOI3eTDYrPh1gwqd3KhJAzAsHxwSx2kyxPb4fsNB/ANoVsqtNHeKQ7Td
+         dyqzl9JkuxymHuRtqHDNarIgA9gzB96QuA8wB29b3s1dene4V6DrVXXEKXPb8MiZAAiX
+         DaZvsfy/u3G1ehCPZ40BxzsgFibMoe4zOIHObLR62tiCGckbzVvFkBDj5RwJiqsVB4sT
+         ytcr4eNLr91DWEzyxs5Gnm+M0lfdH91xZ/Rxgbp7k0PJdlkzoNSxJrKwsLOzbG8Dab2f
+         bm7EDOgrVK5w2WXS9aQqtPOCaw1aitsL3GCqtRfe8WfPDNPFm2uFnKAn3geyvliiQFqq
+         DnYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796951231; x=1797556031; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
+        b=HhAsaZpnKtNmLc72K2eWPH6so4QSx7o9XC0o4GAIwEKS3BVJ5tdNXhfmNzg9hWPAJf
+         GFDxlWIxozKKpcV+nNAIfbdfvQ+JX1qTVxgc52+tj6FQA3Mrw6u4NWU7SFylW23UFyRY
+         S3Ak+158eUMewKRfATdpRjgdP39fhXuaa5/YrU1pGbGpL2UbOID4Qfk1uVPJbhmJze0Q
+         vVwT+4xH94Msg+bepH7LZo1ZJmZedHy51gm2EXnTpM7bVuv7lL64MOA0VMgHGfdt1PzI
+         CKjnCWP2OihZM2RlQYdWZXcxXYpp067xqs6L4uX3QQDRk48MBdPzw/fVSw2UvPPSOqkK
+         ptlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796951231; x=1797556031;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
+        b=wz89EofnuaMoxC8aHEU7oMoGYv1zocCdfso3ceSrR7w6ObFfTYatYftJPoh9Zkd6nY
+         4nU+8/S/EGuk0v87ohHE67FcvuA1y2/pEVNu7d1lo+oDWirF6CSw82AROBJzrToi9Bva
+         A3+NawMr5b5hX8O5WYtf4yA8WqvuMnCEQdvFQgrymJ88djEOl+lNXao+KhzkrVff5Q0/
+         YcnOZrHd5MIej9B37s9eiwhXSIASclgFM+59V6VaEYCX9M7mkkCLtD1Meq2hWnhvf6My
+         NQn/ibAR/CE6MBMatr4mQg1VGugeJ8t1yWpxnkK+q4qHRaEYo3L2PxsWKXuc1cMzmzXN
+         aZDQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2vuvgqb2S4uZj3SuKmjWXHjso6ddfbhDNQeQo9hpwwb48TPsWBowk+D0HiuYWHUSfYPdq2q+mbYE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGF0IB7dDmzo3Noqek0zna0NyU+6gKxv4kI7nbYJHYiggOsAkEr
+	MCbEt9c7h3XPb1dkudc2ruCQdMzgW6IhkSs17BWfWjSzipUrMWGgjjVj30HUkYKkdlR26naJEGX
+	mGWY3vlWbhu18ern4ChgN4tbJgyZ5ihE=
+X-Gm-Gg: AZFdTZc1Oq14b1WygsQgsLb663IXlX0Y2/YguINSsMrjgxXoGaVeEI5tM1wySGCEjNZ
+	STBf3sLofHqLlAoLwbhQiaQwfyDP779rtTowHQjAACPP+lrUMoc74pR4aDRpGfR/zWmpuNes7uG
+	kIla/S8h//r/6cJL8GyLs91KJatr8pF0C1515RGRlUBDKk1fv2/TczOB7TEpp4OO60UdCV4wTu2
+	+kEuQ0V+foKs7DvKaj2+4bt4ZgU4D0XvW+urPK+9+/Cl7d49MOKNaNh1cUlaXbJOEpK3gDJDwI6
+	nRQVPOgjjHa6Rj0vixv8P+DmqCtwLuYCaeCJ6qjiXu1rWvMSCBMoQwyR4fQYQPU2HKSLdh2Twbs
+	lRAqJCzGU90iUvJ/BvgH+JqD19Ne5bIyzgLO+lw==
+X-Received: by 2002:a05:6512:128e:b0:5c3:99ae:a5b5 with SMTP id
+ 2adb3069b0e04-5c5054e5f91mr217533e87.17.1796951230757; Thu, 10 Dec 2026
+ 17:07:10 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,134 +104,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261203084635.5694-1-syhuang3@nuvoton.com> <20261203084635.5694-2-syhuang3@nuvoton.com>
+ <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
+In-Reply-To: <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
+From: Sheng-Yuan Huang <hsyemail2@gmail.com>
+Date: Fri, 11 Dec 2026 09:06:59 +0800
+X-Gm-Features: Aa3M54pKUkbx4OnzCEqge24IB_ZPckNePaOiU7wT_8XJDIJr8TOU7ij2W-dzXTw
+Message-ID: <CACW=pY5WmvB7j4H2S=WvYVgPSUaYSX5VgKL5Nws+0p+CpZMoog@mail.gmail.com>
+Subject: Re: [PATCH v1 1/2] dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Sheng-Yuan Huang <syhuang3@nuvoton.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Krzysztof Kozlowski <krzk@kernel.org> =E6=96=BC 2026=E5=B9=B412=E6=9C=8810=
+=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:29=E5=AF=AB=E9=81=93=EF=BC=
+=9A
+>
+> On Thu, Dec 03, 2026 at 04:46:34PM +0800, hsyemail2@gmail.com wrote:
+> >  required:
+> >    - compatible
+> >    - reg
+> > @@ -105,3 +118,13 @@ examples:
+> >          ti,beta-compensation =3D <0x7>;
+> >        };
+> >      };
+> > +  - |
+> > +    i2c {
+> > +      #address-cells =3D <1>;
+> > +      #size-cells =3D <0>;
+> > +
+> > +      sensor@4d {
+> > +        compatible =3D "nuvoton,nct7719w";
+>
+> No need for new example. Also, Sashiko comments were not answered so
+> dropping from DT patchwork.
+>
 
-Low priority / nit picks for your consideration:
+Sorry for not responding to the Sashiko feedback earlier.
 
-- [Low] ipv4_output_require_lookup_test() in
-  tools/testing/selftests/net/fib_tests.sh leaves several behaviours of…
-- [Low] In ipv4_output_require_lookup_test()
-  (tools/testing/selftests/net/fib_tests.sh), the IGMP sub-test runs…
+As the driver direction is still under discussion, it has not yet been deci=
+ded
+whether this chip should be supported by a new driver or added to the
+existing tmp401 driver (tmp401.c). Since this decision may affect the DT
+binding, I held off on addressing the Sashiko feedback until the driver
+direction is clarified.
 
---
+I understand that I should have responded to the DT review in the
+meantime. I will follow up on the feedback once the driver direction is set=
+tled.
 
-selftests: net: test net.ipv4.fib_output_require_lookup
+Thank you for your understanding.
 
-This adds ipv4_output_require_lookup_test() to fib_tests.sh. The test
-installs a prohibit rule on dummy0, then runs ip route get for link-local
-multicast, limited broadcast and multicast flows with the sysctl off and
-on. It also checks that kernel IGMP reports bypass the FIB, and that bound
-multicast still falls back to on-link delivery on a route miss.
-
-> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-> index e211ea5a945ef..28c81474b845a 100755
-> --- a/tools/testing/selftests/net/fib_tests.sh
-> +++ b/tools/testing/selftests/net/fib_tests.sh
-
-[ ... ]
-
-> @@ -3272,6 +3273,69 @@ ipv6_saddr_vrf_test()
->  	cleanup
->  }
->  
-> +ipv4_output_require_lookup_test()
-> +{
-
-[ ... ]
-
-> +	if ! command -v jq >/dev/null; then
-> +		echo "SKIP: Bound IGMP test requires jq"
-> +	else
-> +		set -e
-> +		$IP link set dev dummy0 multicast on
-> +		tc_set_flower_counter "$ns1" 4 dummy0 "ip_proto 2"
-> +		$IP -4 addr add 239.1.2.4/32 dev dummy0 autojoin
-> +		set +e
-
-[Severity: Low]
-What happens here if tc, sch_prio, cls_flower or autojoin support is
-missing? jq is the only dependency checked before this block.
-
-tc_set_flower_counter() in lib.sh runs four tc commands that are not
-checked one by one: a prio qdisc, two pfifo qdiscs and a flower filter.
-sch_prio and cls_flower are both =m in the selftest config, so they can be
-missing on some systems.
-
-The main case statement calls ipv4_output_require_lookup_test() as a plain
-command, so errexit is active here. A failure in this block would exit the
-whole fib_tests.sh script. That skips three things:
-
-  the final "Bound multicast falls back on a route miss" case
-  any later tests selected with -t
-  the Tests passed/failed summary
-
-The existing callers, ipv4_mpath_balance_test() and
-ipv6_mpath_balance_test(), call tc_set_flower_counter() without set -e. A
-tc failure there only gives a failed log_test.
-
-Could this block do the same? Another option would be to extend the skip
-check to cover tc and flower.
-
-> +
-> +		slowwait 5 until_counter_is "> 0" \
-> +			tc_get_flower_counter "$ns1" dummy0 >/dev/null
-> +		log_test $? 0 "Bound IGMP bypasses FIB (require_lookup=1)"
-> +	fi
-> +
-> +	$IP -4 rule del pref 100
-> +	run_cmd "$IP -4 route get 239.1.2.3 oif dummy0 | grep -Fq 'dev dummy0 '"
-> +	log_test $? 0 "Bound multicast falls back on a route miss (require_lookup=1)"
-
-[Severity: Low]
-After the rule is deleted, this is the only check that runs with the
-sysctl at 1 and nothing blocking the flow. Does it cover the new goto
-lookup branches in ip_route_output_key_hash_rcu()?
-
-239.1.2.3 is neither link-local multicast nor limited broadcast. It
-reaches lookup: the same way it did before the sysctl existed.
-
-No check confirms that 224.0.0.9 or 255.255.255.255 still resolve to dev
-dummy0 through the -ESRCH fallback once the sysctl is on. This applies to
-both the "from 198.51.100.1" and "oif dummy0" forms. The loop above only
-shows that these flows can be blocked.
-
-Some other behaviour described for fib_output_require_lookup in
-ip-sysctl.rst also seems untested.
-
-The documentation says "restrictions (prohibit, unreachable, blackhole)
-are honored". The test only installs:
-
-	$IP -4 rule add pref 100 oif dummy0 prohibit
-
-and only greps for "RTNETLINK answers: Permission denied". The unreachable
-(-ENETUNREACH) and blackhole (-EINVAL) cases are never exercised.
-
-The IGMP exemption is documented to cover both kernel-generated IGMP and
-userspace raw IGMP sockets. Only the kernel IGMP report triggered by
-autojoin is checked. ip route get cannot cover the raw socket case,
-because rtm_getroute_parse_ip_proto() returns -EOPNOTSUPP for IGMP. That
-case would need a separate helper.
-
-With the sysctl on, the fallback condition in
-ip_route_output_key_hash_rcu() becomes:
-
-	(!fl4->flowi4_l3mdev && err == -ESRCH)
-
-so multicast bound to a VRF slave gets no fallback. fib_tests.sh already
-has VRF tests such as ipv4_mpath_oif_vrf, and the selftest config sets
-CONFIG_NET_VRF=y.
-
-Would it be possible to add positive-path checks for the link-local and
-broadcast flows, plus unreachable, blackhole and VRF cases?
-
-> +
-> +	cleanup
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209233331.76979-1-liamsmith827%40grapheneos.org
+> Best regards,
+> Krzysztof
+>
