@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001710;
-	b=2rUCL05Evf6eB7YLdnpnU6d/RKUQMzqbyaRD9I9B8zu74FxevFN1BixsqqecGrrTNcMx
-	 Hvn2vLsgpzApSB6KeKrf8BzH8uK4zlzsd7XMquuVOtHs5dtza/4wrg4SV20GAEKurrWl3
-	 nkdPMID136jfa1272Oxcinqg2YvLYgFKcnY/C2Sc3OIQ+Nh5PayfzPL4wr5bvtw+GJSky
-	 gvocie30fhxLPRkVqIa7PjyM5tnsv9ngVx8/6NrdJYSgl05kfkK8zoiXGqTwLeXn6Cnbx
-	 e3DhDAhgmYYqGu5yyjDKbiGOm/qNToAO0omvIAqxk9P4NuyRZ/yZ8mmMP7U9/558gqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
-	b=Itvuf4vr0sZXXRYKy67oQTa3hp08yrgPIdF+3ZGE6QjiLOMFKk56fhBNuZQXJ6c+HdgS
-	 WAir8uDnmqzUrXCMgHqNgzVG1pZqY1+e+T9ajh1mczGnOiweMA0L6x1Htdug1ycJ2ykCl
-	 VuvHomD8uKmscC8ZqgMnNHbMH3LLkBN/fRO4UZDh5je+CR1i06a0fokEbVw7WHBlk6X1s
-	 NaYR+95Ygxxq7GFJe6edhx4cKP3jO+fvLxws6v8BbhzvYpvJdCD04KBWYt2S1QwaebdjY
-	 PzvetGe8NAGSjIwJ4tRG1W2e5vhi5y2FMAB8l8qbYfbSveMr2d/wVU9l1MhN6Xg6X9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797002643;
+	b=FiqM1lYRfG/29xButNagnqz3beoTt0LEgMrKiZ7eOINjuGd8Q6VrZoNk6fbD1GWf+9x2
+	 5H14beVdpNUfyoJLmL9hk8RQfVHCygskseQq4zlIAjOyUIeKuKINZpHJaaHcurvnb4YBx
+	 Ziec9kS4xl6hYZq5wl9WML90itAJP+mr1YRXnTndi7CcEtv35FlyNgAJN2GGMACxgafVA
+	 cF9XxqpiWWlKLVLbk4rLoGvagmRWEfPxB5S+DVxsxtZxS+M8J+ZyHsd7Ta1uys2S0hiwd
+	 ztczFwKKgyLn6YTw7hp4iIvmlc9dn/3qcR87u2VPhFhqGf8kY4E+gpI3gU+Yyk2wvzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
+	b=HFENgbS8v9Hc0Jn2kKtJhNlsgFpoR369Jh73y4EYlKzm02Cdey/T5czQUOJoRsiB39hT
+	 /P7rX2EYRrZWsccZ0O7YDyobOuPDaXJOGsEMnfjMQMzserN27iNZDPHr6WcZvz3+RP9gj
+	 Z/A6zBuI2PNnqpfqdLH86heNY0SA86qnYoKijRkPft18ahk4rp5DoPFbn8n2QNZdenPph
+	 /Wku4hVFWjho5noKXTyTiV5nPt/VrHacjUFUcKUSZILy4S2rOq4q0z8UvJTMUzM5HBUOe
+	 liJgCdmmDxQhIX4Y1gzDs78863Hcht52Y7wKRDooEjRLAtRJ8EgwcNFTvtoNMzcvfMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC2E606A31A
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 15:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC2E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD349606A31D;
+	Fri, 11 Dec 2026 15:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD349606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so1661003c88.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 07:08:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001709; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YFcZnYARohclUMEAi10BtIOkGH1InjbN/qWZE+W86hP6soUP90Ie5Ic5DNIuR8+Exp
-         F79VrSIT6JGxOsfkGHj9W7M29EvuQaOH512nQmtqjZ9B0Ft7r/XR8dGEm3Vfbrkk2U9P
-         NHEzVllQwfvtD45Cd0K9mXYjqv11OR+fDtU6xp64LMj16E94+FQyl8/x9sBS1jY+PlwU
-         jg5BN+ljXPQAynvmF72o/rvLhoyYXP6PbS5gHICpqu0HSXRhr7YdblbVpircTTQkKtAT
-         QPt5PdePk8yLc6fGuFS3Xwwd8fyqwD+BB08Gb2nkNrPISFlqXF2g51Mve9/JkMQhzAc3
-         uuYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
-        fh=WkBDJFSj9Q250fUslXI683C3abarJHrg4rWsEA+X2X0=;
-        b=GzedCem8Sm2BBUsg3/1z1y5UiZTK7IOXMyDNXfeCWZvg/iJos7lJFN6HsQHvkHRZcW
-         PCKUQAr8E+1RvtL1S+b6La7KGz2bT8BENtUdFMKOniM4mUBvftvJldqZFqLzHgTwK1jT
-         KySUK22PHez2UsXdK/wyqFckyVKhKTYHIapZwxXEQRkVTpErO1LnwJqdZJ0BgUkQABG9
-         Pv6Br0pGeq0x0tRbkfkYpSb375GEPuRdyCOZ+WQdjqbdoLFxG28wtggeHqWnjoN79s6F
-         8WDbZuwBackXy6vFqg+MjNduDQ+DF6RuN7p+z4OGnQJLt47qVumTrtUk/uZQ8ZkrbT00
-         91Vw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ldrHpu5J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797001709; x=1797606509; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
-        b=MkAlORkPoKmDZ4C51K/oURutDv8F/v/7/bSFioSvgaWwlBjzbpaFFEUO42jyYbp9bF
-         AFxU/CFzdTduIMI77djpwsNcFCY9cQuacUOR8DIPskAsa9XiwPxcVvcmqtS4insQrZXs
-         twIGDPvQ2St+570z6jhCYgEE0vH0NzZ/sMmj2Prqz7wao9wD+peuGzsMk7UJZQtptZSm
-         eEw3bZ/H9Uv7uEmuK5AfRQjWanMu93OJGPeEmAVbSb8D6wnlwfK9/dEuMWwtGA8SitJl
-         TKo2aysODf4RBMRurVa3PdcyzB7P19TFyq58oh+taFGThdCZ5lBGpmeVYbgMlokTnxNc
-         xtZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001709; x=1797606509;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
-        b=LrW6MnEsORVcsm0RkuVwA/VP8MsiFZHGSF1DlIyRYEJiRIrAiLsLbs16OlKrF9dw3a
-         8Sc3KiQU8w0cCk9FZTsBe8xEZETlQt077a0HNs86TsFxoenyWW+rgXW76N18LT13ggz1
-         G4JaU2mYSvbFgqhciWeAs0drTEdlpY8eMDuKk+NZPKeXAmr9DxU27rEPDOlef8PaCN+z
-         0WP300wYl920wjdNAUIP1EPsdfncfaMre4xj3Sq5puF865uPanwai2H3Pq114i2NV/ya
-         CU6FTeN5JPui/3DnFFiJjiUn3LhrdiVRguuQ66vj6XREajpbtl7pLjo9VKZ7aKCwfNA/
-         6KJA==
-X-Forwarded-Encrypted: i=1; AL+hErFTxBnZgh6jFo5orUtZ+q+0+gWEgudNgbMCXUGNMzgpHEhTVf8qM8gBMg6a2E84wmZyBxXYoNIWX9Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Jd5B9CrFS2AQYD+g4P7mULMLR32xbmTAr6PFmFLiP/igHrjtP
-	vgom9+mR4DI8I3F3s+3v3lbSwM3KVCsEHRdc2aHMT1YOegsKmPi4EQc19ACWhXFlWMJY/2xJ2yF
-	56b5rUU7UYsuVUkA+g+tdFD2EQAhnr+LjjuKVnXoY
-X-Gm-Gg: AZFdTZdeEXYwR5IXvjvdGB4EXYNOM1aRAWB3RCA1JNwTi7VI3Z7M4k6HLhP4D1BOX/s
-	SGxttOOkWIkHcIle387qzSCAiMXOnw6W62VFu4JeiM5vjPoRx7FfHYXzJPaf9roi+aKswxCj26C
-	wSeEDBggptDVB9DjKxoyCwlfcZ3bG5tnbaYKV1iO1oJQs9KzE9bmRzrko9QTkSD99nue5VT6dIi
-	prw/aJew5n6wzXvBgeFkodg4X4BrwT0Lq4POmV2RpBhwe5HYfMk1qItlQ+ChcZ33aWnh1xa+1Ks
-	jQYx+8Xi1npmd9CiT40gwd2yEGc1JQxCgrI6OwydYfjuH9guv/UcGPgvFq85neAYHbs8JZ+Cm3Y
-	vK68r/4S3SQUtkWMf+Y8EirmdfF2i92RBlWS3vej+qNWWWSAgnHdegswHGmwbLf425gpvMdvocr
-	ov3ipa32zH8I4QHw==
-X-Received: by 2002:a05:701b:424f:20b0:189:d6bf:7eaa with SMTP id
- a92af1059eb24-1b614ea1e45mr2595603c88.16.1797001708596; Fri, 11 Dec 2026
- 07:08:28 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797002643; x=1828538643;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4C01cU8Eh5YdQKt2nam/f5VMC1gmNpKLJ8y5phsg5FU=;
+  b=ldrHpu5J7bcoqwz9V9SyRw8yFq+WqFKnhYa2MiNv+vsVX0OHKt0o/vYd
+   j6p4aKhRRSuM0t2K8I6s/Wrcf4VUTPodj8ha38ks50IrdWsS7myTs7Z9M
+   rPd3t5/KK2KlKTS2abA6AiEDuMaXwj6XF0wH8H7Q1pRO9Pqgb6pokIw8Q
+   4ja0FdxW+a0L+lrMicns2k73o647sIAzFlkF3ttOOJGZJ4aSFZUoAPWhy
+   ioAUDW+mn5v692XU1OXPP5dVq7ptY5DHw+otvcTVE+hMovh9kDwbzBDII
+   kZIAj1+dS63FPI+gv4cSvr3iQrqB/zF1t9JFlP2zlxXdb2dORIKmOrAE5
+   A==;
+X-CSE-ConnectionGUID: y75yUlTmS96RKgkIUu6DfA==
+X-CSE-MsgGUID: Ld4GurKpRJSxOZHehKXT6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900410"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5900410"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:24:02 -0800
+X-CSE-ConnectionGUID: iAz9Us2FRrGTrzl/vqp//g==
+X-CSE-MsgGUID: bRXOD4owT9aL/ZB5vOzHUA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15938816"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:23:59 -0800
+Date: Fri, 11 Dec 2026 17:23:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered
+ interrupts that stay active
+Message-ID: <axwVjG6b-BKj4qwj@ashevche-desk.local>
+References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,106 +87,64 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-8-songmuchun@bytedance.com>
-In-Reply-To: <20261119065812.89959-8-songmuchun@bytedance.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Fri, 11 Dec 2026 16:07:51 +0100
-X-Gm-Features: Aa3M54rZ_1OoxIk9tHfX8pE5_d8JKnLLWeVFzYDyfsWKTtI8JLoBKj5QoEkCVfQ
-Message-ID: <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
-Subject: Re: [PATCH v3 7/7] kmsan: fix metadata loss during HugeTLB struct
- page reinitialization
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
-	David Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Muchun Song <muchun.song@linux.dev>, Joerg Roedel <joerg.roedel@amd.com>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Pranjal Shrivastava <praan@google.com>, 
-	Ketan <ketan.kishore@oss.qualcomm.com>, Mostafa Saleh <smostafa@google.com>, 
-	Sang-Heon Jeon <ekffu200098@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Sashiko <sashiko-bot@kernel.org>, kasan-dev@googlegroups.com, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song <songmuchun@bytedance.c=
-om> wrote:
->
-> KMSAN stores each page's shadow and origin pointers in struct page.
-> Boot-time gigantic HugeTLB pages are reinitialized after
-> kmsan_init_shadow() installs these pointers, dropping the mappings and
-> leaving the allocated metadata pages unreachable.
->
-> Move the pointers to page_ext, whose boot-time storage is available
-> before kmsan_init_shadow() and survives struct page reinitialization.
-> Use the inline unchecked lookup under notrace preemption so metadata
-> lookup cannot recurse through instrumented hooks.
->
-> This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
-> making its size a power of two and allowing HugeTLB Vmemmap Optimization
-> with KMSAN.
+On Fri, Dec 11, 2026 at 12:39:31PM +0400, Alexey Charkov wrote:
+> The pca953x-family expanders only interrupt when an input changes, so
+> the driver's emulation of level-triggered interrupts misses a level that
+> is still active once its handler has run, or once its consumer enables
+> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+> USB PD controller goes through a TCA6416, this loses messages in most
+> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+> thread [1], the driver stops getting interrupts altogether after a burst
+> of USB PD messages.
+> 
+> Patch 1 fixes a deadlock that is already there: suspend calls
+> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+> which made it far easier to hit, and the rest of the series relies on
+> the fix.
+> 
+> Patch 2 splits the IRQ handler and bus sync into helpers to make the
+> following fixes more digestible. Patches 3-5 are the fixes themselves, all
+> candidates for stable as one batch. Patch 6 adds a brief doc paragraph on
+> what the emulated level-triggered interrupt logic can and cannot do on
+> these chips.
+> 
+> Note that the rescan in patch 3 is deliberately uncapped. A consumer that
+> returns IRQ_HANDLED with its line still active storms on any
+> level-sensitive interrupt controller as well, and a cap would drop a level
+> that is still active, with nothing to retry it for an expander nested
+> behind another one.
+> 
+> Deliberate limitations worth mentioning:
+> If an expander resumes while another one sharing its parent interrupt
+> still keeps it disabled, it handles its active levels once, and leaves
+> one still active after that to its next interrupt. A level-triggered
+> wakeup interrupt that its consumer enables only after the expander has
+> suspended does not abort the suspend, and is re-checked on resume. Of
+> the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
+> level-triggered interrupt (from an Ethernet PHY) on an expander sharing
+> its parent interrupt, and a PHY clears its interrupt in its handler.
+> Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
+> nothing there takes an interrupt from a nested one.
+> 
+> Tested on a Flipper One with the FUSB302 interrupt going through a
+> TCA6416: Ping floods from another board at either power role, suspend
+> to RAM woken by a single Ping and under a Ping flood, and USB PD
+> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+> nested handler to widen the window, v1 hangs in suspend under a Ping
+> flood, and v2 and v3 do not.
 
-I haven't managed to reproduce it yet, but enabling HVO might break KMSAN.
-KMSAN assumes that every block returned by alloc_pages(order) has
-contiguous shadow and origin: kmsan_alloc_page() only looks up
-metadata for the first page and memsets PAGE_SIZE << order bytes from
-there.
+It still looks much too much of AI slop per patches 2, 3, and 5. Can you
+rethink the design and try to make the approach cleaner, please?
 
-HVO frees memblock-allocated boot vmemmap pages into the buddy
-allocator via free_reserved_page(). Their metadata comes from
-kmsan_init_alloc_meta_for_range() and is separate from the metadata of
-neighboring free memory, so if those pages merge across a
-memblock-reserved/free boundary into a higher-order block, a
-subsequent high-order allocation can overwrite unrelated memory past
-the end of shadow/origin.
-
-Can you please keep HVO disabled under CONFIG_KMSAN (e.g.
-!IS_ENABLED(CONFIG_KMSAN) in vmemmap-optimization.h or "depends on
-!KMSAN" in Kconfig), and drop the HVO sentence from the changelog and
-cover letter? Making KMSAN and HVO play together can be done as a
-separate series.
-
->
-> Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic tail s=
-truct pages if freed by HVO")
-
-Will this work if other patches in the series do not have the Fixes: tag?
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-> diff --git a/Documentation/dev-tools/kmsan.rst b/Documentation/dev-tools/=
-kmsan.rst
-> index 0dc668b183f6..5330d21d141d 100644
-> --- a/Documentation/dev-tools/kmsan.rst
-> +++ b/Documentation/dev-tools/kmsan.rst
-> @@ -376,13 +376,11 @@ Metadata allocation
->
->  There are several places in the kernel for which the metadata is stored.
->
-> -1. Each ``struct page`` instance contains two pointers to its shadow and
-> -origin pages::
-> +1. Each page frame has a corresponding ``struct page_metadata`` entry co=
-ntaining
-> +two pointers to its shadow and origin pages::
-
-Please mention somewhere that page_metadata is stored in page_ext.
-
-
->         unsigned long *_pp =3D (void *)page;
->
-> -        /* Check that struct page is either 56, 64, 72, 80, 88 or 96 byt=
-es */
-> +       /* Check that struct page is either 56, 64, 72 or 80 bytes */
-
-Nit: Should this go to the patch description?
-
-
-> +struct page_ext_operations kmsan_ops =3D {
-> +       .size   =3D sizeof(struct page_metadata),
-> +       .need   =3D need_page_metadata,
-> +};
-
-Nit: perhaps name it page_kmsan_ops to match other page_ext clients?
