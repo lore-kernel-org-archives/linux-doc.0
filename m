@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952790;
-	b=bkHGn2j2baY0GFsQ84IwmHVNwPlsZPeEYFxyZyE68kQ8C0xIGrcFBbmEy6Ku4T3hcf/5
-	 8wmM4cCRi2ydhQzR3ukYfBCKz5CXx3XIOsqZSg5+auSW/yRVGQf+IkScmkyyGpFJWvYg7
-	 Soo6PAkdZX71pbvAecZ+H2U7leCA4ns+cJo1JXpOog1J9ks8ZoRfsOxItL5NSrEQeD7jw
-	 aL8Xt21LRjYZywZaIHEtDPI4/ihQdBDHiPL180X4TG2u6Iq922TxomFAD5kNLUwO8DvXQ
-	 i6zb9At6j/+eT3d1kbrvSOOLq9Qt2oip8TxSiZ0vkzFMMOSxov+jRyHEluPLnsJQuxg==
+	t=1796952822;
+	b=ewf2uMAS3zLmx1DDfpiMIO3CRr60TsJmAj+pibvSkSN8GxQdrgb0HVKMvrMsB5wFRBHl
+	 tE/s8nOM3rDwsP/j3A5F80DwOoeplIOS+pOy2c+U/IFMPymYTZC3M4uEtd5amXBQ9eyY0
+	 l8F9pCCFpKvtSGiqGQ/MTte1X+0K4PK6DKIx3ZST/AeqnrxzI/9er2tpaFNkuk0RMT4cE
+	 FT5CZDN7oaKT3QFLdWjxL3Yx20R48OKwChSyCoAWoGHFgFgu8MLhtXcqqr3pgZph0m0NS
+	 YB95Kq+5vNw9TrxoxeiM9kbXqcG1Mf14WvlnuHHenC7QqSaZ1a0/Iy1mS0cAaLPGkZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952822;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
-	b=JSj0O7yUUDS7a4IFDQfbGqQaNBPVcDhHd9OZfcS8TBlSQYtgzG8icHeadtIwZzg2lwn/
-	 xt2BtEcO46bW/wN9Av8SwjCgVCAbqP5PmI7OTUJxAGN7Az0hkmVP8f1Y8vap0lbjALwVa
-	 crfDS632PgAoiAY3M6PkAL4nhWoGo4bxkxHxewl9vEgVNxG5GnB2JO9716Ldi8brwqDBn
-	 W0VYdIBQxbAGZN2ZW+wZi11NbBNLyurCYbf57cVjoD2ItjM2ZqM/EC4g9jAUoAuZjSppp
-	 plZ33cx60A27zeGfd2u741wgCl+TA4clchxt6EteauE9V/55MAxuFE8yL5ninjZqtuw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=EDmLR4qbV9OvWwWS6a7HXv1xZ3EKXmasCphBRIV1cRU=;
+	b=16mVc2Oi5oD2PQEE+iQjNRwK0hLbKlMPzOffSUf+5TiMmVm9Cmipxb2rYCoDEFWBSw0t
+	 yQlJWRt457+D17hjvLWllLqw3kPJUD8bNEcP/RcBgdHoiM+p4SWJZAcRtSDXz46DD//r1
+	 d3doj70i7GAWb5k8U0QConVJ27GSWIN2S+u1uBHMX1B+DYVMx0HhyDQ7HHUinqOBS6lh5
+	 ghwrHn+WSjKK3qkOY8VfLd5kyULSO/sbUw5h/uuo73sEOURLmF6AJaSL42jt4UNZ9TPJj
+	 E+nxFohhhJKN9O0pwxNObqct/nPJnAkKUI2wwHT0pj6E0hJDWN7No9u9Gum3lpIMjPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nc5RYnIE;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gVwfyV75;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82906606A32D
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82906606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5868606A31D
+	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 01:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5868606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nc5RYnIE
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3846d5f54c1so385010eec.1
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:33:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gVwfyV75
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86444ed2eb4so311021a34.3
+        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 17:33:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952789; x=1797557589; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
-        b=Nc5RYnIEs9tp8Yu3pd9RhTSXJfqZaPGwukdSOxJgWLeMwdnxihqlNidPuMNsTTXPfU
-         0In0Igyxrb7DDSSBrOkT6qznGFttwuW9DY56VoK+kHqUPfmEVfGh0YhY2rbvNcyMVwdx
-         d7Eh+as1AiITmNjGlWSVX1UcJYbRYKp9m7/ZKvI0i4zhFzLIVIsxjm85CzhhC4Ekswso
-         HJ06fDYr5ZWvtPTLa6gAOJOfrFIK0qF2yBVntgZQD6BDWQ32HTjivHmgjS+lqFycOkWV
-         q0x9VSIvVCpRF481GQwInpD9DPmYmmz8eWms4u1s6SHB2AAUWfEYl0GRvsNV15avWfNp
-         y0Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952789; x=1797557589;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796952821; x=1797557621; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YOwZ+sVz7+b0r3M/b3KfBUMHhM0vkhQsVtw4Y4kQ9QM=;
-        b=siHkw9mvjB8oR9qNORna4xIxirECf12roHAQrigxP8os7z86e+xTKa04PsDpKdwJWd
-         tky61kxBVmz0ILT0pvyzNx6Sfoxa7Ae0DolY8HMJp/vHfMPybNd63Bh1P0yXamAllJXI
-         PBfIynHlH+2zyAqtEisNan3UmgEk50IHQyFBrv1U5hD0rVWvf+r+u8b0ctn329iEoKtH
-         5DRncp6tNdgJaag2m4AzJ5B9gjOrbcvRUhrz1pDp1gosiB08Z0a+Y4jHCmb6jtGGOHX8
-         vFMcfTDzuE9AzvA73hFlAmlOjKKRMDikbYvxX10maPB583jShRH3DtwNIP1LIXzMh/Jl
-         1c+A==
-X-Forwarded-Encrypted: i=1; AL+hErHU3hC8WwKvwa5q1kfWL5Bv4O66BoUz4InsSb/w4/vVpkZl4cZ0ZT/PntwKpSCQlc2Y++YG54Ln7nk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE387zdZjkgtAwY44kgLYQpF8rHbHI97ZUDMF5S6rBpq7rkLfFk
-	nTr3soFKp1Xl+QcPUe7IR7T7YRK9IhdTIf1jGUYon8/QzpxYuQaAJgtO8aH9obWpxtbmZkzDjE/
-	7B+t5ryHLC5Ss+w==
-X-Received: from dyblz41.prod.google.com ([2002:a05:7301:1629:b0:36a:209:2e4])
+        bh=EDmLR4qbV9OvWwWS6a7HXv1xZ3EKXmasCphBRIV1cRU=;
+        b=gVwfyV759yjniNvE8EpawJkwFJnTvdLUJnFdEKWN9HFrKlLWScuTxBBm87sD9w6DYZ
+         dHEgoGzNx2VR3OR/7NeKaEDVUEPJFDDEkRhMJSndbZ04uEz5rrPb8KIrpQUNynMhI5Hb
+         D7+FLtPEFk9sU5XenyuWGS65sZjSxVa/TzFVKBJ7llmhNTvCnK1/c8HbJGa+aSoWc/gH
+         llVNXuGizMfReZMm2x8iZ76sqwrOtNrGnSGOJ3Z/HbWIUGZV7MeIMWs+R6sc6lRaPIsd
+         NUt+ZhZqChygdpNFu3PT2JhZyvrtZdxyjcQPmYQmNtV7iRC3+hg/CLaoPgPu4lRjnYTT
+         BtlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796952821; x=1797557621;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EDmLR4qbV9OvWwWS6a7HXv1xZ3EKXmasCphBRIV1cRU=;
+        b=cf1zM1T9u0FFG9gg35wk36jKkCV0bSPS9ACSOmdwn5llLTJ59drW8vS4XDSUH5n8Qu
+         IDsANB3VHZCHqxmUOQo1BXJpE6aXoI1zaW2sjrXqZgate9EGp5P/fMkinFnsehANEH3C
+         aIDJ+7YXDPh+WyRQyxZRruHY/AfdWwP++JauBm/lNTsWTXbrr47lUnO9mQAb6pq/IFhu
+         RMmK5BAeAShnXi5panlW+XhB0J0frXw+1kenPe7Hl2ZPYxHtHHWD3dcJfzhDt+Av078h
+         19oFsAAcWunV7AjC8Rd86tQ7DdklEKWPu07Rtbej09OnJZsOInsv0/I6A/03aidB8MBc
+         HObA==
+X-Forwarded-Encrypted: i=1; AL+hErETdLaNVG6qL7nSTqChx5WcmZLYavZfmpx2xd/7NsKTXDaFpmkG83LoHc3ysQ/hl4gs2Q6m31ArBmQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uJpqWaUx9IrUfoAa0vK/Nj2hNbWq0oxEJA7MbLsM/MNcJZ2Ng
+	M/kwlFKbWzb12nCeNQfHp2chvdjY36l5HX1qY+UHvXd3tlCY2lnZwOtvi12X5TdObHg/k6sKKII
+	0clldPesV/f7U0w==
+X-Received: from oarb10-n1.prod.google.com ([2002:a05:6870:c04a:10b0:494:a4d4:8e0b])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:ca1:b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-389e3639548mr985784eec.23.1796952788215;
- Thu, 10 Dec 2026 17:33:08 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:12 -0800
+ 2002:a4a:e90e:0:b0:6f5:a96d:cbb with SMTP id 006d021491bc7-71c4cf2f912mr857988eaf.45.1796952820732;
+ Thu, 10 Dec 2026 17:33:40 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:32:13 -0800
+In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,146 +79,53 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261211013215.2443888-10-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-10-wusamuel@google.com>
-Subject: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
- KALLSYMS_QUERY_BY_ADDR ioctls
+Message-ID: <20261211013215.2443888-11-wusamuel@google.com>
+Subject: [PATCH v5 1/8] Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC
+ range 0x10-0x11
 From: Samuel Wu <wusamuel@google.com>
 To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
 	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
 	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	John Fastabend <john.fastabend@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
-	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
 Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
 	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-/proc/kallsyms is the primary interface for userspace to query the kernel
-symbol table. However, resolving even a handful of symbols or addresses
-requires reading and parsing the entire text file, which is often several
-megabytes and takes thousands of read() syscalls.
+PAGEMAP_SCAN (0x10) and PROCMAP_QUERY (0x11) use PROCFS_IOCTL_MAGIC.
+ext4 uses the same numbers on other files, so mark the row as a
+conflict.
 
-This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
-/proc/kallsyms:
-1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
-   KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
-   followed by modules, but userspace can specify a specific section with
-   the optional query_module. Each call returns one match along with the
-   match position, such that subsequent ioctl() calls can continue with a
-   (position + 1) call.
-2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
-   caller that needs an exact match can compare input, query_addr, with
-   the output, sym_addr.
+Suggested-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Signed-off-by: Samuel Wu <wusamuel@google.com>
+---
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
+ 1 file changed, 1 insertion(+)
 
-Both commands fill a shared struct kallsyms_query_sym, with fields:
-address, size, and optional name and module buffers. Buffer lengths are
-in/out; on -ENAMETOOLONG the required sizes are still returned. As with
-the text file, return values adhere to the same permissions (such as at
-open() time), otherwise the ioctls fails with -EPERM.
-
-For version compatibility, each struct carries its own size, so the
-command values do not change when the structs grow.
-
-1. libbpf typeless ksym (8CPU Cuttlefish VM, BPF):
-   Metric                      Text parse  KALLSYMS_QUERY   Change
-   --------------------------  ----------  ---------------  ------------
-   Resolve 11 typeless ksyms   152.6 ms    4.41 ms          ~35x
-
-2. Perfetto symbolization (8CPU x86-64 VM, 175k-line):
-   Metric                      Text parse  KALLSYMS_QUERY   Change
-   --------------------------  ----------  ---------------  -------
-   Init                        131.0 ms    0.04 ms          ~3000x
-   50k symbolizations          28.6 ms     3.5 ms           ~8x
-   traced_probes VmRSS         15.0 MB     4.5 MB           -70%
-   traced_probes VmHWM         23.7 MB     4.5 MB           -81%
-
-Patch overview:
-- Patch 1: register existing PROCFS_IOCTL range in ioctl-number.rst
-- Patch 2-3: Add linear scan for modules and BPF JIT symbols
-- Patch 4-5: Add ioctls to QUERY_BY_NAME and QUERY_BY_ADDR
-- Patch 6: Document new ioctls
-- Patch 7: Sync new ioctl UAPI definitions into tools
-- Patch 8: Add proc selftest for both ioctls
-
-Per Christian's suggestion, this v5 splits out kernel changes for rebasing
-onto vfs-7.5.procfs (includes dependency patch 7 to sync proc selftest
-in patch 8). The libbpf and selftests/bpf patches (patches 9-10 from v4)
-will be sent to bpf-next once this series lands.
-
-Changes in v5:
-- Split out patches 1-8 and rebased onto vfs-7.5.procfs (Christian)
-- Adapted patch 4 to /proc/kallsyms's new file_operations
-- Added Andrii's Acked-by to all 8 patches
-- Patches 9-10 (libbpf + selftests/bpf) deferred to bpf-next once the
-  VFS branch lands in mainline
-- v4 link: https://lore.kernel.org/all/20261202001344.2721429-12-wusamuel@google.com/
-
-Changes in v4:
-- Added linear scan in bpf_kallsyms_query_name() and cond_resched() in
-  ftrace/kprobe loop (per bpf-ci)
-- Renamed functions and variables for consistency with existing
-  conventions (per Andrii and Petr)
-- Preserved first error in kallsyms_copy_sym_to_user() (per Andrii)
-- v3 link: https://lore.kernel.org/all/20261113221248.3535369-11-wusamuel@google.com/
-
-Changes in v3:
-- Add new and missing ioctls in ioctl-number.rst (Randy)
-- Split into two ioctls() BY_NAME and BY_ADDR (Andrii, David)
-- Add shared struct for both commands (Andrii)
-- Add optional name and module inputs (Andrii)
-- Encode size 0 in commands and keep the sizes in structs (Andrii)
-- Add an optional module_filter (Andrii)
-- BY_NAME searches vmlinux, modules, ftrace, BPF JIT and kprobes (Andrii)
-- Add one-by-one pagination for BY_NAME (Andrii, David)
-- Add prefix matching (David)
-- Do not return hidden BPF JIT symbols (bpf-ci)
-- Added module_kallsyms_find_name() as a separate patch
-- Selftests: report skips with a reason (sashiko)
-- v2 link: https://lore.kernel.org/all/20261023001603.560210-8-wusamuel@google.com/
-
-Changes in v2:
-- Replaced the BPF syscall approach in libbpf with the more generalizable
-  KALLSYMS_QUERY ioctl() on /proc/kallsyms, per Andrii
-- Added KALLSYMS_QUERY_BY_ADDR for address-to-symbol lookup
-- Added proc and bpf selftests and procfs documentation
-- v1 link: https://lore.kernel.org/all/20261009130708.1370675-1-wusamuel@google.com/
-
-Samuel Wu (8):
-  Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
-  module: Add module_kallsyms_query_name()
-  bpf: Add bpf_kallsyms_query_name()
-  kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
-  kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
-  docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
-  tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
-  selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
-
- Documentation/filesystems/proc.rst            |   9 +
- .../userspace-api/ioctl/ioctl-number.rst      |   2 +
- include/linux/filter.h                        |  11 +
- include/linux/kallsyms.h                      |  10 +
- include/linux/module.h                        |  13 +
- include/uapi/linux/fs.h                       |  58 +++
- kernel/bpf/core.c                             |  25 ++
- kernel/kallsyms.c                             | 355 ++++++++++++++++++
- kernel/module/kallsyms.c                      |  57 +++
- tools/include/uapi/linux/fs.h                 |  58 +++
- tools/testing/selftests/proc/.gitignore       |   1 +
- tools/testing/selftests/proc/Makefile         |   1 +
- .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++
- 13 files changed, 848 insertions(+)
- create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
-
-
-base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..fbc3537fc9ee 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -248,6 +248,7 @@ Code  Seq#    Include File                                             Comments
+ 'f'   00-0F  fs/ext4/ext4.h                                            conflict!
+ 'f'   00-0F  linux/fs.h                                                conflict!
+ 'f'   00-0F  fs/ocfs2/ocfs2_fs.h                                       conflict!
++'f'   10-11  linux/fs.h                                                conflict! procfs ioctls (PROCFS_IOCTL_MAGIC)
+ 'f'   13-27  linux/fscrypt.h
+ 'f'   81-8F  linux/fsverity.h
+ 'g'   00-0F  linux/usb/gadgetfs.h
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
