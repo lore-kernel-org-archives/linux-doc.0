@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964307;
-	b=p6rkHe7I4zwHFMyj9mZ2085cwxvFbmB1shstijAP8kROdveE/rbBt/ofgMXrhNdP1pwK
-	 A2C8oF+ZxiryBL3y5935x9Q3/TGvL142VYsLCGWPCYxR+Xxx3yRXYA/kEbxCnrXFbNOFP
-	 Dynqhp3kNVOBnuDHlU9bR9l/D7yTjTUqDAMfc2L+QkNFQbalk3if3hcwd4O4jrPfZW4Mx
-	 gW2EUSEZysdW7e8B8LObr8XkFx/Cr/aa49HIXZGrKHXlvt6PZFHvvYXbq/PKiSh4uhi9J
-	 WG0OmK+DP1A8fvVMPvy0Kwa2yMfr5m4yFx+3W2pydHkkXhCtOB7yXbyOsAHXwJXR2RA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964307;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=YZQ5rcvT+uoWmO63phQOQ0Kv7oV1m56MColu6xwhABo=;
-	b=iyzJy8JA7zi2muhEpCeJ8J0jNoRoIyL+wM3Ai5MdLQ4Uwzzxi6RId1tBqxKT1YgNSPaz
-	 L+MN/JFQJLUINYDQaXDOL0KcV7ZjJ8zi4FiXrJPc11UXB2brjRSNl5Skr6M8Mm7O1MFuh
-	 CfDrUMe0Ocw6jcNg3jt30/SxYYnmLtcLG9ar/UlqXS3WqKqIPLaKZO848wOluzx12X9+N
-	 gAvjVTYlmikGCsMDLZMbAavVI5dxZNaQLIQbcqP0ErsWiz4RnJbLkw4OPxPKjMRMGTCGM
-	 QBaV530oacicG6iHHPI0W3TxKS8GFJIJT0LmsCJA83i5fKrEZtHq1BtYuX/qAjfOVtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXqtMjBG;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796965290;
+	b=mUVVRKaCfagZT7b7sPZxtx9q/sr4Q8Ai6XDkrVPn5ToARzMtrn9p2NXUk7hBsZDciSsH
+	 D4D4SPGEaR2ddI/W6voE77kUFEuQkpBaBEm85F7C0M8GD5UdCng+BdKTr5zkUGr/1Rcqi
+	 2UVfKV138CdjxQEU4Kvl4GDvaAxzjAAt2U7NoWgFfMha9+FBFA7V/z84hBKOjjpySTvs+
+	 zsMRdotYx0QRdmoRPfNSMFJrICgtH/Su8xQw7jWVUSptJ+qtyJc+irNM4Y0ACKBk75TiS
+	 wbxAW3oBeeZ6rM1IDiRQptC+NN5tM13odGqvzDb3C0qbpG0uU8hyX83rKzVL0hCBZlg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965290;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	b=W1KoxPGeIL5KzugZWGfLe4Le4CCUfeORbUoR1gDpU1lGbyrNXenHP0Qi8el7Vel4I+YV
+	 v1B3nrKdxJvpqzc2klaCOjUiG5uGijxoJiuptKch+svkY96CAsg2ZHyIMYxBpsUagUxNI
+	 nkiBJRkQfnMMVFCUdUrEJzMvUYWB3uCgAJMbET9UGkDxGicn3zBIUbBjx1H/5BntKb2Vp
+	 lxbojvtl71xFBdjF2yEMc6kM9a+F3kJ0TGHFJwNFUse9sDT6xaRx7qPkDvwlS9EIzzphI
+	 xwCoHykstd0USKikSgwzjpWgAaMJxx/lGYloJ2xREVI0GfRMTQFw6IzgJ3Kk0JkMj4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=KRvPErie;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FB4606A31D;
+	Fri, 11 Dec 2026 05:01:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=KRvPErie
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796965290;
+	b=TEBXbOYDjQSCB/m/kUBBpclA1WmbBwKkKdGLWOdoVONBDEnPsh5PS7Ph+OhmYDht0oft
+	 kg45oxxZqoxQ8R6iMH7uP/2pgUdTPP4kjnioZ2A5Wg4Jt2TZAhPCH67jTJY2NiTl05u10
+	 TSkV4YyM+wY+rkM1kExKDio+g6oY4gziuJBDFLJ3YAkb/rKP0LKdhm/3B+gltMynlJc1M
+	 koF00OO/WAGK0XJ3Op2tOIplqM2gH035cNoPx+myRwaZciR1ms7Szh8DRBvjEKYaC5wet
+	 sFbvW2xzl1cf0PZ5wZ4rvbnEjEVFx2nrzEmtZ2P8l2n/LK4WWx8ZORXACD2EmfLERPw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796965290;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	b=SVb0/GOMS7+bunrfnggLS9wZ8HdSSfh6pXOuh88123ZJbicEo++Ec+AFbodpIuuFhXZH
+	 agCPTbFcjiUBXzVEQYpVbEX1Nae8IwqZILEwL6fet6enWuwWN/5oBaP96ogql4mRQ88+u
+	 lEZ4iCk8TfWj2OP/kX2XUS01Y7E3T7ogR619UEzisuNZmsWKTML2NPs6nk5/T+N4tpW1X
+	 WO3L+0eVqxM00vxhEFgrku2nKnfENX6cxmPIzj8SR5sNRL9LWtjIWksi2KWWQ/+tMgxsJ
+	 1Ofy36lKFXa97ZRRUfIT4ro6oLlP6j22sH4W5S4H00o9ktAo8senQ8jxBBmlIXIIirw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A751606A32F
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 04:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A751606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXqtMjBG
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso140455a91.1
-        for <linux-doc@vger.kernel.org>; Thu, 10 Dec 2026 20:45:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796964306; x=1797569106; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YZQ5rcvT+uoWmO63phQOQ0Kv7oV1m56MColu6xwhABo=;
-        b=kXqtMjBGFQqxfzVmLel/SJsmPXRWCLwA8gPukHFUef9z7FI/VQ2falWFp+LOV9why8
-         6lYU+AmdO9h9qfal8V9OIH1/Lu2gMHiRbxSF4MrT6IAYsERUx0IuWrnOK0eWqs5lrTWu
-         0jnx2sBv3dFKi0kK8jHV5spdzC2C6wsAs6JA/R2Z+7/67KXR0BEt1QbIriKffNIdkNvs
-         SEdQQG6jc9cX+5kpVX86Cxe3B16eK5adFW4Jn4Pw/e6DQU4VOujC7SrFGq84BnNxRVaY
-         b8fOzJLRPSEpS1MUprDwbUCmV6a7vJi1o8W2gwZw/RM0HrW225EHoCqdKTCO6WNZjmI6
-         p8ZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796964306; x=1797569106;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YZQ5rcvT+uoWmO63phQOQ0Kv7oV1m56MColu6xwhABo=;
-        b=Ieu47E8WLbbirJfF0q+sXUlClTNtDEh/hZPuT8DrWl/ZKZwZo30uMeMeKRRDsGTBIB
-         A8Xp1WuO4Lt6P0LO4TqJL7rYEJZO0Qxvsl36NnadVfJsUutAhgzZWAk95EA7Ohc9gc0O
-         QYP0Raevk48xymNo44/8B6qkArkH/VrRiE48IUv/bSHLk2amG/xo4Y0LUE7FQO86+bnR
-         zsfGWuln9CHdYZM45AhUX2ndWtQhj3ubCMcdGIPTz7dTay0DAfc++OW5yzJPHXcs2mXd
-         O3EVl0khGVjBfA92bjCM9/RT5n6YpKtUl62eWSoNzjweZnzFqYJEZPhVJDSwQ6XfNq5A
-         46Jg==
-X-Forwarded-Encrypted: i=1; AL+hErHmrFQ1sB8Xts7Z/R3GXW35jrGhEhJb7zI7dD66cJoAcfY32+5Gevigi/qHNsPE+v5UglcAdBIstvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvKhQqMPqKOLIoP4ruyUZ9/j3eVkiG5Q32aDwp1ksP4ubk2RbM
-	J2hUaSpRikNcyQLo9R0YphRJe71/SK5nwhqVpMNklQ4/OE9q0dmIv6/E
-X-Gm-Gg: AZFdTZfyr9NwMRKW19AN3iiPHTngYaRok2Bs80BqC//ITufG6lTeq9oWjSwmqL8m0Fq
-	Fdq9oRVGmd+LHB2zeQEpyPtdoHobP6yBmy1Nm/7uzwXH+oX451RRCYgd2t/PmoY1qcckwB3J69L
-	ZTg4hs4azEKVc4lyNhQAZ93DWlA51Mfo+i55lFsOH9efvI/6SjqC/o5qpZJ2Pg7j3T5MaEZ1AeZ
-	kooWhqDTzKghWVw0YeKdEEaPAt3sv68ai6wQq42cM7h9NT2kyiG3e8O5GqUWMmnj82jmh2A1RFS
-	Y5l0kdLInQuvKCiXeHU3qpIZOJCKsbBG+20VMVQfuIcdHHkczfZMMS7RgXQxBONGIs1whSa6Imh
-	ILmxVp5I8OfK3U4xLFxW16FNu1bBPMEiT84zICG8EZTqP/TzAk2siXUorU2/J7k08Ytu/Pb77ZW
-	VKB/h4vogYNCLVXG84DCYtAbpJZXV3+hx4SdexK0QixCj4S3uqoSHaW+5VTaZdoNi5J4DSWISyF
-	BKANMBxLbnsFm/1bEWY6biAiVRGkmJxDYHO/eyVT38jPXitSHh5JTfl4zG9kSlSdXN3TubwZaH1
-	AcmB4nslsGNUh8Af1hhx7ut8b4cdL0PFDcZMAXfAxOdyvxUkuq00vSKo9NG+a5VcYOWAp4EPrNe
-	7QhMu1OKUKZ5SwijEKRTL7CMhRlahFTGNtg==
-X-Received: by 2002:a17:90a:d003:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3b8c2fc01a9mr273154a91.29.1796964306431;
-        Thu, 10 Dec 2026 20:45:06 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b685sm1322958a91.9.2026.12.10.20.45.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 20:45:06 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 04:45:05 +0000
-Message-Id: <DNHMOLKD6ALB.M4B51Z9P0V3P@gmail.com>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <martin.lau@linux.dev>, <song@kernel.org>,
- <yonghong.song@linux.dev>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
- <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 1/2] libbpf: Fix integer matching in CO-RE
- relocations
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Haowen Deng" <denghaowen59@gmail.com>, <bpf@vger.kernel.org>
-In-Reply-To: <20261210083724.1489-2-denghaowen59@gmail.com>
-References: <20261210083724.1489-1-denghaowen59@gmail.com> <20261210083724.1489-2-denghaowen59@gmail.com>
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B8B51F00A06;
+	Fri, 11 Dec 2026 05:01:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1796965290; bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KRvPErie1gSZN4947GsQc91hlmk4e/eM/rJHFPjExinI0EDPtBzEv0uwju6bz6pE1
+	 fVKd45ZkL34u+fxU37FV43DdA4IXc63vS5/F4Zkkc0M3G92ITUp6EyXlnENQ1UBXzy
+	 Ky37cByzEMhgYREW+iqdpEXCDxTBFzZE2LDOPU4I=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A8A6F52504;
+	Fri, 11 Dec 2026 05:01:28 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Fri, 11 Dec 2026 13:01:26 +0800
+Subject: [PATCH RFC 1/2] Input: introduce MSC_UNICODE character events
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,15 +77,113 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-input-v1-1-f241b15db982@linux.dev>
+References: <20261211-input-v1-0-f241b15db982@linux.dev>
+In-Reply-To: <20261211-input-v1-0-f241b15db982@linux.dev>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Dexuan Cui <decui@microsoft.com>, 
+ Harry Cutts <hcutts@chromium.org>, 
+ Peter Hutterer <peter.hutterer@who-t.net>, linux-input@vger.kernel.org, 
+ linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com, 
+ Qingyan Li <soragoto@soragoto.io>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796965287; l=3285;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=3ztd0gN49FVK1uU0w4koyfhTceAUuBpR2EePvD09z28=;
+ b=cr2oxZm8Ftg78/eWurY3oWWBAEIyTefAlj7qQ2r+FYTqZt4+BO73mRIvQXzxG7TS9Q56Qes+F
+ KdmGQaatYBhDattKE2Zrem7Lltz+tM7hfUOClBj2oe19BGa0TgNggJQ
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-On Thu, Dec 10, 2026 at 12:37 AM Haowen Deng <denghaowen59@gmail.com> wrote:
-> Match integers before the general name check. Require equal sizes, then
-> compare signedness unless either type is plain char. The kernel builds
-> with -funsigned-char while BPF programs can encode plain char as signed,
-> so allow two plain char types to match regardless of signedness. Keep
-> signed char and unsigned char distinct from plain char.
+A programmable input device can already have a resolved character,
+rather than a physical key. Translating it to a keycode would depend
+on the receiving system's keymap and modifier state.
 
-I'm assuming Andrii will take another look and land.
+Introduce an input-only EV_MSC event carrying a Unicode scalar value.
+Validate the range in the input core, drop invalid values, preserve
+duplicate events and bypass the device's output event callback.
 
-overall lgtm
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+Document the event semantics, including the distinction between the
+input event packet boundary and string submission.
+
+Suggested-by: Qingyan Li <soragoto@soragoto.io>
+---
+ Documentation/input/event-codes.rst    | 17 +++++++++++++++++
+ drivers/input/input.c                  | 10 +++++++++-
+ include/uapi/linux/input-event-codes.h |  1 +
+ 3 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/input/event-codes.rst b/Documentation/input/event-codes.rst
+index 77a6c9b3956d..31ede44acc0c 100644
+--- a/Documentation/input/event-codes.rst
++++ b/Documentation/input/event-codes.rst
+@@ -299,6 +299,23 @@ A few EV_MSC codes have special meaning:
+     unknown.  If the device does not provide this information, the driver must
+     not provide it to user space.
+ 
++* MSC_UNICODE:
++
++  - Reports the submission of one Unicode scalar value, in the range
++    U+0000 to U+10FFFF excluding U+D800 to U+DFFF (surrogate code points).
++    Negative and out-of-range values and surrogate code points are
++    discarded by the input core. NUL, control characters, unassigned
++    code points and noncharacters are not reserved by this interface.
++    The value is not an encoded UTF-8 byte, UTF-16 code unit or keycode.
++  - Each event represents a separate submission, even if the same value
++    is reported consecutively. There is no release or autorepeat state.
++    Consumers interpret the value without applying a keyboard layout or
++    modifier state. The events are delivered only to input handlers,
++    not to the device's event callback.
++  - A device advertises this capability using the MSC_UNICODE bit in
++    its EV_MSC capabilities. SYN_REPORT delimits input event packets as
++    usual; it does not provide atomic submission of a string.
++
+ EV_LED
+ ------
+ 
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index 4e732519d057..fe88c43c1f7c 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -271,8 +271,16 @@ static int input_get_disposition(struct input_dev *dev,
+ 		break;
+ 
+ 	case EV_MSC:
+-		if (is_event_supported(code, dev->mscbit, MSC_MAX))
++		if (!is_event_supported(code, dev->mscbit, MSC_MAX))
++			break;
++
++		if (code == MSC_UNICODE) {
++			if (value >= 0 && value <= 0x10ffff &&
++			    (value < 0xd800 || value > 0xdfff))
++				disposition = INPUT_PASS_TO_HANDLERS;
++		} else {
+ 			disposition = INPUT_PASS_TO_ALL;
++		}
+ 
+ 		break;
+ 
+diff --git a/include/uapi/linux/input-event-codes.h b/include/uapi/linux/input-event-codes.h
+index 4217950e5d16..9e090ee5f638 100644
+--- a/include/uapi/linux/input-event-codes.h
++++ b/include/uapi/linux/input-event-codes.h
+@@ -965,6 +965,7 @@
+ #define MSC_RAW			0x03
+ #define MSC_SCAN		0x04
+ #define MSC_TIMESTAMP		0x05
++#define MSC_UNICODE		0x06
+ #define MSC_MAX			0x07
+ #define MSC_CNT			(MSC_MAX+1)
+ 
+
+-- 
+2.56.1
+
+
