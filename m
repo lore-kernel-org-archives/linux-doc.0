@@ -1,116 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084134;
-	b=pcF+P9MmHMNtNQNz2J0Zz9l5/bJM7D7FFxG1h6egPX+WUBeXC2awlIRAsMD+bYV47i15
-	 GR1WC8yEWMa3I07KAF0CzcqoYDOwe02j1bJPBPtlqr5g+3dhh4vWEIDOPVU5ZLV3HbnTs
-	 z3tgWPasY7LFQBAuX+nvsHaJ3j3JAyLiqVYFUWjy1FihsbNpmRmYF0Rxafa0Z96aHjRYD
-	 yBHfj3Stvh7BENet689xtVQFXJb4x58hQ86+j0b2nHBPkzw7vc1ksGgVy9tG4wltZiKvz
-	 +vhB0CL0gcWqXGhTZvCHl3Q1AHAzp6vPOlVhsr/NKvrpsltkS9NlPG6wIlg7z6OcpPw==
+	t=1797085036;
+	b=m8sRD4flKA6rRG/1S3fl12JO7sQ1xZI7CXmNM+TiVDlr1eVOVPXp86hGY9Vsy+3+ZJfV
+	 jOUf4Y3DG8lmQBEyata8oR1yTmLbkczqdgAQqT8IuuCrQHNEZC3NFZAOO6t6Is16XD5xN
+	 Ypalr9MUogKVAbmhVODJWaMXRn4Ke3XNCtwUCt7adV6O6VZvESH3lo0ZRi+GwvNI7lsdd
+	 I+lTXpkbVLoklYOb685oKXNqov0N1lS49C1KZHHODtlK4P0ESA2hawzGuOx543/RBlT1W
+	 XRACXR3SYMMu3qGPFpFY/kgmQ/yO0Eh8NQMAQyfbOaVQRMJx1eKuKuhp83pP0pppEZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084134;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=Bsj9PpQ/Mmg9fZ+5cjoDcXuReTWQioEmzkE3H5ZX55ukzPKUDMwX5OutahTlmZ/uDwmu
-	 nNjqtKQXGzwgZg7EJPL1q5c9pZgHPEbzB6Sd81nB8V1NwawbnbCH0LYiBjc16YJ+eoMH4
-	 bLLLGwymV/XJRQCTjIl8w6IrShtZoMbOTL6v24YO87IH/4IK37byy9m0BfT6ELef2Gx10
-	 JwJKMLo1EgNm6XDS7ePqhP64vAPv8utmUOlFu8/mNdtNIxdI3rGLGEld15WO+kiH/2OKy
-	 yUFa8zf3Ugfw5rOZowRa7JRDFnUl1S3MGWOITGTkQ/N1SaPvsPLcQj6XeVwDPZ/470g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085036;
+	h=DMARC-Filter:Received:Received:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Spam-Score:X-Spam-Flag:
+	 X-Spamd-Result:X-Spam-Level:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Rspamd-Pre-Result;
+	bh=W+CfdDazqe8KvUaSF+pcfmnNxqD0GFX/8YQCBPP1fDg=;
+	b=VgTMNkqpa8pfBluLEjt6wiEVpx+fV9FQFGdcEM8wcPLo8ItHwTN7xVf93IaZKStniR+R
+	 /ae7vha+CQL4k6oK9Edgu6vOQWqxV0oKjUgdnpQEyCJq/pi7eKeuZfYCv1EZi83PjDVEl
+	 zDoaotNJC9Fdoicm9+PtKnI3S1F0+ghmCy4HkH/OnTu7P+hX31MTBvuJ7zDdAcT/2s3Wc
+	 XYdvyzO/j5G1+FkY6XeziSpeH3gTG3XqdFmHDC33eFTz/w4Nq1IDmqZu7+PkJSnRczOmd
+	 zxI6uk3+zcLNh3av+RwmwuZ7fAOnVyaKqtbEx7YrlQC7yIQbU0N45fgCoi28Q9hVq1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7C6606A331;
-	Sat, 12 Dec 2026 14:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF7C6606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06ED606A31D;
+	Sat, 12 Dec 2026 14:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06ED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 55F26220FF;
-	Sat, 12 Dec 2026 14:02:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
-	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
-	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797084130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
-	CP5jZy+j69NBUNCQ==
-Authentication-Results: smtp-out1.suse.de;
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 39BBA1F793;
+	Sat, 12 Dec 2026 14:17:07 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
 	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
-	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
-	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797084130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
-	CP5jZy+j69NBUNCQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 88F12134B1;
-	Sat, 12 Dec 2026 14:02:09 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CA5D9134B1;
+	Sat, 12 Dec 2026 14:17:05 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id tffHF+FTHWuJNwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:02:09 +0000
-Date: Sat, 12 Dec 2026 15:02:09 +0100
-Message-ID: <87h5giwqam.wl-tiwai@suse.de>
+	id NQ0uJmFXHWulRQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:17:05 +0000
+Date: Sat, 12 Dec 2026 15:17:05 +0100
+Message-ID: <87fqw2wplq.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
-To: mynameisjune111@gmail.com
-Cc: linux-sound@vger.kernel.org,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v35 01/16] ALSA: pcm: mark stop-threshold accesses for capture policy sampling
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-	<20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,	Randy Dunlap
+ <rdunlap@infradead.org>,	Michael Ellerman <mpe@ellerman.id.au>,	Nicholas
+ Piggin <npiggin@gmail.com>,	"Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>,	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,	Jonathan Corbet <corbet@lwn.net>,
+	Jakub Kicinski <kuba@kernel.org>,	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,	Vladimir Oltean
+ <vladimir.oltean@nxp.com>,	Luiz Augusto von Dentz
+ <luiz.von.dentz@intel.com>,	Simon Horman <horms@kernel.org>,	Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>,	=?ISO-8859-1?Q?=22Uwe_Kleine-?=
+ =?ISO-8859-1?Q?K=F6nig_=28The_Capable_Hub=29=22?=
+ <u.kleine-koenig@baylibre.com>,	Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>,	Pengpeng Hou <pengpeng@iscas.ac.cn>,	Takashi
+ Iwai <tiwai@suse.de>,	Len Bao <len.bao@gmx.us>,	Ruoyu Wang
+ <ruoyuw560@gmail.com>,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
+ <cassiogabrielcontato@gmail.com>,	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,	Zhao Dongdong
+ <zhaodongdong@kylinos.cn>,	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,	Runyu Xiao
+ <runyu.xiao@seu.edu.cn>,	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org,	linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org,	linuxppc-dev@lists.ozlabs.org,	cocci@inria.fr,
+	linux-parisc@vger.kernel.org,	Jaroslav Kysela <perex@perex.cz>,	Takashi
+ Iwai <tiwai@suse.com>,	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,	Julia Lawall
+ <Julia.Lawall@inria.fr>,	Nicolas Palix <nicolas.palix@imag.fr>,	Paolo Abeni
+ <pabeni@redhat.com>,	Vinod Koul <vkoul@kernel.org>,	Linus Walleij
+ <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -122,54 +98,60 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
+X-Spam-Score: -4.00
 X-Spam-Flag: NO
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[];
+	TAGGED_RCPT(0.00)[]
 X-Spam-Level: 
+X-Rspamd-Queue-Id: 39BBA1F793
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
 
-On Sat, 12 Dec 2026 14:42:10 +0100,
-Joonho Lee via B4 Relay wrote:
+On Sat, 12 Dec 2026 11:02:05 +0100,
+Ethan Nelson-Moore wrote:
 > 
-> From: Joonho Lee <mynameisjune111@gmail.com>
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 > 
-> The staged virtio-snd capture path needs to sample stop_threshold from
-> completion context to distinguish free-running capture from bounded
-> capture. Software parameters can update this field while capture runs.
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks. There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
 > 
-> Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
-> sw_params read with READ_ONCE. This pairs the assignments with the driver's
-> staged-capture policy sampling.
-> 
-> These annotations do not provide a transaction for the entire sw_params
-> update. The driver serializes its cached policy and accounting with its
-> own substream lock.
-> 
-> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-Well, there is no reason that only stop_threshold must be ordered, and
-ideally speaking all printed parameters should be.
-That said, you can take the stream lock, get the parameters snapshot,
-and print them out.
+I'm not much against such a removal, but the motivation here sounds a
+bit doubtful.
+
+Haven those stuff been ever so maintenance burden?
+I didn't know, at least for the sound drivers side, they were trivial
+and haven't been touched over years.
+
+Then, the only reason to drop is that those hardware are obsolete?
+But a bunch of PCI drivers are included in this series, and many of
+them are still known to be actively used by users.  That can't be
+justified blindly as obsolete.
+
+Again, I'm not against removal, but I'd like to know whether the
+action can be seen as significant benefit without regression.
+
+Last but not least, it's really late in the game for 7.5.  Such a
+change would be better done earlier.
+
 
 
 thanks,
