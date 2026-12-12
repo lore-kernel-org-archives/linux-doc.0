@@ -1,148 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091743;
-	b=hB0xNOFbNjXHeQK3ac8fa6AeywRqDKjYxwcR9JEjV/I8AHYSP+p3wS70VDbjRCcmwitA
-	 FP9+nla35FsqQoq4iGXc9cv9Fyz7e+nIHNDUYW8uSx7kHT8L/nucOIVMwVeLkQ2BAv+p2
-	 FIRjh3fMyQ+l4Wv7lUJ55j7NefgJAKwBjJeTzn6U1y/KhORigOmrvF9vrItLDQG1+0M6H
-	 anzd0ucULKsevFZdC0Rth9I+7U0dhMhGjBqYhTOWuWPAe78KrMTaTxzOlDspA8y1xn/y3
-	 KtK1QNeZXiaLSMW6R+eRSD6i/pC6E8qKsJjkp/uFRANOMxJlQkY1W+ne8TCt5v4DLuw==
+	t=1797092708;
+	b=bv/gcwQEvsl/ex5SDODbpHd49tMNv8FfNIvP8u6j3nYe4YS0nqELf3vWtbSQyqNSJ1We
+	 7lb19crp+FcfskoLeb8vtXDJMESuxYqkq2ButgRGivZjnyN9kX0o1H1sXdRzLQe2YIN/z
+	 4xtyTxFuXerlOnOq3eHHBeUPg5x9RJoXveeD4FZeEgAkxDIiyhnH7pLjDrixZ30fNboWm
+	 EIVAKBtUAbQpkY4MD6AIa7pZc3RfxQTOL0lDG8Hi/BIoVVbf12LC/lPEnxzTi6+kM0xXK
+	 6ko1sz01Htk78AHYsExxcrXS2VmNMVx8TunSZ7eeJrjdVuESeacTadMjwDW5PT7//Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091743;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=v0NRaIf1dAXFY4Wl4xcB3svW02oK9UUPtDwHBqPksr8=;
-	b=QJ3J2k3+bkTUiKPz127JI0k1z6dHD7YYTKWNM5lkm9PBuYQ1on74ltnR00WTPajK7Elv
-	 6on8FOQsMRUHitv1F0oGt/qRwcZWPoEzxsj+m1UN94AFyc373I2YBOCJaO3tiM5ToBDt8
-	 LESA5rfCEygnBYxujaBZGTOpkA117M25ntr/KWk93hzhx59dRGU0/L/D8K3OJXbivGvnM
-	 /RFIND7krrbS6MK+hgGJl51NZeg/0Tw0+5M1890ogTIQ+lo3oZ5l3RtYz7FpvJOW1LDVJ
-	 TtavDVg0tt5qDK+5Jh1cI06cYiBUU6o2fu5xrKZKSkjnhFmW5dNWYpC9ZwBm85sRLaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DVSKuvRT/rUlPi5nYz5ppXZpwY8O8HEEEbKrgrTtX7I=;
+	b=UuAqOtkjxVMXx3ZwyA1HxPGCupLvaW8bct+o+h2oJjic21LzRX7KOWUqmJwr4jzouSks
+	 o0Tiyy6t8oYI9/0uwSGlzCOR4uySlAbgvDGQbBzciKc1OTCzZmMswqt4KQrnJTBNnLCc2
+	 g3/NjaN78tQPh1nxWSWDMYZ2dUp/9L+6kqUZ3+KZxRueWqYgxe0M8elmnj9zeti8mVCHy
+	 1OuJ2aZCjj6ppqCXJIGu4eIAhG/2m8nfEE7ns4p+3CEV5VwZsYCdBU6YUWLEU4njx2Qgk
+	 AcDOh3MxVGxBjF4X36xAcyzkMuOWRlo4frRB0qdkkYONRTk+VVvoYougwttVnAA/HmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eu6PwZXE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hGHguTcP;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4618D606A31A;
-	Sat, 12 Dec 2026 16:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43541606A32C
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 16:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43541606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eu6PwZXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7DC1F00936;
-	Sat, 12 Dec 2026 16:08:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797091742;
-	bh=v0NRaIf1dAXFY4Wl4xcB3svW02oK9UUPtDwHBqPksr8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eu6PwZXEJiJdoG0e3ay3zmfxVtqUw2k4e+xf+tOowPgMUdJ38xRAWXE3yval0fAyp
-	 UqhOyiJnnr9nIO2WTlSkIFwswV6HS7JYKuXAtk7Qx+5oMvwrW1c+IynfYbWF+z+Izn
-	 8L45KNsX/jUvqaRkwuPLKmA9Mx31sOZuaPymrOWeDmXmXnSOO1Bjj/YTTSm0rYXNqw
-	 wS9dF/jeQieGmlmN8ONHxL/SA7bToBIirDhnH76V2qyNFWMwvhD2naiTudrWK1PFfk
-	 45Nv+MiAXRln05nOSFhdmZ/aAeog2uGLNNM4zDybfUO/swhyg/76pbDH3SJJGkdNJ1
-	 sud3/QP+mN56Q==
-Message-ID: <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
-Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a
- synchronous write
-From: Jeff Layton <jlayton@kernel.org>
-To: Ding Feng <dingf3ng@gmail.com>, linux-fsdevel@vger.kernel.org
-Cc: NeilBrown <neil@brown.name>, Christian Brauner <brauner@kernel.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Matthew
- Wilcox <willy@infradead.org>, Jens Axboe <axboe@kernel.dk>, Benjamin
- LaHaise <bcrl@kvack.org>, Trond Myklebust <trondmy@kernel.org>,  Anna
- Schumaker	 <anna@kernel.org>, Chuck Lever <cel@kernel.org>, Miklos Szeredi	
- <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, Tyler Hicks	
- <code@tyhicks.com>, Namjae Jeon <linkinjeon@kernel.org>, Jan Harkes	
- <jaharkes@cs.cmu.edu>, Dan Williams <djbw@kernel.org>, Vishal Verma	
- <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, Alison
- Schofield	 <alison.schofield@intel.com>, Andrew Morton
- <akpm@linux-foundation.org>,  Lorenzo Stoakes	 <ljs@kernel.org>, "Liam R .
- Howlett" <liam@infradead.org>, Suren Baghdasaryan	 <surenb@google.com>,
- linux-nfs@vger.kernel.org, linux-unionfs@vger.kernel.org, 
-	ecryptfs@vger.kernel.org, linux-cifs@vger.kernel.org,
- codalist@coda.cs.cmu.edu, 	linux-block@vger.kernel.org,
- io-uring@vger.kernel.org, linux-aio@kvack.org, 	linux-mm@kvack.org,
- nvdimm@lists.linux.dev, linux-doc@vger.kernel.org, 
-	linux-ext4@vger.kernel.org
-Date: Sat, 12 Dec 2026 11:08:54 -0500
-In-Reply-To: <20261212150819.32498-1-dingf3ng@gmail.com>
-References: <20261212150819.32498-1-dingf3ng@gmail.com>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hGHguTcP
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so3173467a12.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 08:25:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797092706; x=1797697506; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DVSKuvRT/rUlPi5nYz5ppXZpwY8O8HEEEbKrgrTtX7I=;
+        b=hGHguTcPM/YOfajpUavgugMhVCX/KFzdYMMt/DzW8LPeM1jivQOVK/z2f2THEcTQYQ
+         5sfhVDpOyHrp9GNpRM+pZpHvQGngCkDu6yQUCIioNZj4MvKJZPpB3CsaPtec1sxRCWAQ
+         h6/dHEvWuPfdRssW/jn5xiEenuxLjBzcFfD4Z7lm/wDhFmjcDZLfbn03L3BrvBIMmTWv
+         EXRSJ2xOqS12uFQphxWkVRcj27O8ppNPKIRQShL3nHTCf7iRW3T5+/xFf/8zkF4WE71s
+         dQF2/8Az5aNS1miYsBNgKsBosuyjH0vW131oaC1xi43bEawyOqVg01KP/CBWzMoRErQy
+         EAXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797092706; x=1797697506;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DVSKuvRT/rUlPi5nYz5ppXZpwY8O8HEEEbKrgrTtX7I=;
+        b=xSTKM6NUG9O+TX+0dgrprzhf/vMr8rRebgfSPvvtus2/9nT4OUVwB6dwRQSCTOq2BH
+         iJ/NbngjrmY22vH2Zzko7XJqy2T05b0cAy1y0t2fD1IO9qaTW5gwd26xqXqTEzNbk8dM
+         uLuf7OKc3VJzjqIHhEU4VhsVcTju6PwdOEvI/MinbyNx1R22pq/482ONiBHQcXb5E365
+         LszXPAuU+7q8Qdk26fSmo+lYRGAAgBtieFD9yY6rYyv3V62U8sUVT3CTMkTqdpi/k89B
+         UgBF1USZ6eFw9GB2CH4klnGXvYKM1U01FVP1SDp7ygSeKWROl5j/GfU5YWJWO9U/sM1t
+         1LSA==
+X-Forwarded-Encrypted: i=1; AL+hErEBkYaTseMcgWT5ynMIe2m7fOOJ39pFLVRoYcY00ncWXOQrUHMs/L6k9IwucLE8WU9p6BmaQGrLr+M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM0PPv1sPf1RwspiYgln8uZ1OHPfJ1oR+QzeRPr4QvxHrKO1iI
+	1hvh+r+hKtrD+CteMleC812xeEQ0gzalUo4LKYFamZNB9Cf+Ymn52FooVb4aA9m6Yw==
+X-Gm-Gg: AZFdTZeV/HkFPFD+DTvn8IpvA1u1H3B+/dT/AiMHVdz1gvAom6dws/AM/q+kcd1oKAV
+	+LCBkUbg7WWfvgPH7M/Xt51TFBuLnvCxKDNqoPH4eIrNKdV3lfDJKRizDG8FDzpW9bSw+LUJ7XN
+	SECsCmLZb6j8kQWYXNtdUGDtypBBxftmO8haToiMEGRtg5AupgfT36rHxYjC2u+xdM71/7KWv0n
+	CkY1gOdjMmDgeKC5o99OltLuwzcITJ7Ibl5hT7DZUYeFoH1lTK5KbHj9Y91ihnmFAZQjJkY0A0D
+	EE6+75ZfzhuuuHzvT6D3xiGT4lt4xsocKdJbdwzHGIe4SGiAb0UJLNE7vVMMJMs0Hmcz4bzEw58
+	Cw+27jHS2TvtFonx+EYBamgtu1Mrop1AEb1/vQ2blqPToeGPHA6oG0wdDl+tqlfuWFAurzVsRQz
+	IHP1sPX8hMgWJ8hSKhjGDL/Fj/g3+5lYRL2aIqS+hl9Rhgp5zUI4eiZL4DGv/UAZdbHsSi8XQzi
+	FJvg6i/ddoQfDpgyCd5iRFRTt78VR4K1f4r4ZrKtvouf1UpNKA4MZCTjnzKb3YsxmKAGX42p+u/
+	9OLDxH+UspIZyWgUU7gsPN0EJngN6paEvFOpqUsP+Qpq1x3ce31lQ87zxIRfgYScG8txItMuxLK
+	XbeYVV/RLNpIsA6TV9EhX/EnW0E7bIbRxJid0G0fjdJiVbEj+2Nnm36boLwrtN8fiVzFJdUjgCq
+	jfftF3+96MxT5oxPXqGUlXIYa/n9mbcPxXW0a+8CNa5Q0V3lYJ6NDrHCqWXD2WH3/tO0r0xy67b
+	DgkMmMm+paVvB14ViC3Hf7Vv1XdTnD1n2djtwlBbjSlQ9Xs7sWRJN33zLIyKK/I+17cJ2iu4pu/
+	GC9wObap5/M=
+X-Received: by 2002:a05:6402:4518:b0:6b5:74dd:37ec with SMTP id 4fb4d7f45d1cf-6c3698eb112mr1002633a12.1.1797092705541;
+        Sat, 12 Dec 2026 08:25:05 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e5d883esm233190a12.37.2026.12.12.08.25.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 08:25:04 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	nhudson@akamai.com,
+	mboone@akamai.com,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v7 0/3] net: keep the TCP fixed-ID flags on the header they describe
+Date: Sat, 12 Dec 2026 17:24:58 +0100
+Message-ID: <20261212162501.3576906-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -152,560 +145,157 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 2026-12-12 at 23:08 +0800, Ding Feng wrote:
-> A synchronous write (O_SYNC, O_DSYNC, RWF_SYNC, RWF_DSYNC, or any write o=
-n
-> a sync mount or file) ends in the filesystem's ->fsync(), which advances
-> file->f_wb_err. A later fsync() on the same open file then returns 0, eve=
-n
-> when the error belongs to an older write elsewhere in the file. The
-> application blames the synchronous write and is told by fsync() that all
-> data is safe, while the older data is lost.
->=20
-> write(2) promises that writeback errors "will be reported by a subsequent
-> fsync(2) (whether or not they were also reported by write())". Commit
-> e6005436f6cc ("NFS: Don't report ENOSPC write errors twice") states the
-> same rule for EIO.
->=20
-> Add a second errseq cursor, f_fsync_err: the value of f_wb_err that the
-> last file sync request reported. The next request returns the error if
-> f_wb_err has moved on since, whoever moved it. The requests are fsync,
-> fdatasync, msync, sync_file_range, and fsync through aio and io_uring.
-> vfs_fsync_range() returns the same as before to its in-kernel callers.
->=20
-> fsync() cannot tell whose data was lost, so it also fails once after a
-> synchronous write that failed and was then retried with success. Two
-> concurrent fsync() calls on one open file may both return the error.
->=20
-> An NFS client still does not repeat ENOSPC, EDQUOT and EFBIG in fsync()
-> after write() has reported them. As before, such an error can also hide a=
-n
-> EIO.
->=20
-> msync() on overlayfs and Coda syncs the underlying file directly, so thei=
-r
-> ->fsync() marks an error that it returns as reported on that file too.
->=20
-> Found with the help of our verification tool and the AI coding assistant
-> Claude. Claude was also used to write the patch, the tests and this text.
->=20
-> Link: https://lore.kernel.org/r/87fub75xxr.fsf@notabene.neil.brown.name
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> RFC because of the second cursor. In April 2017 [1] Jeff wrote "My feelin=
-g
-> here is that fsync should still report an error after a failed write, but
-> maybe that's wrong?". Neil found that a "well defined error-return point =
-in
-> fsync feels like a nice design", but saw two ways to get it: write() fail=
-s
-> until fsync() is called ("probably bad"), or two counters in struct file =
-("I
-> don't like that much"), and went back to "Once is enough". In September, =
-in
-> the thread in the Link, Jeff wrote that "write(2) should never advance yo=
-ur
-> errseq_t cursor, so only an fsync will 'clear' an earlier error", and Nei=
-l
-> wrote the text that is now in write(2). This patch is the two counters. I=
-f
-> once is enough after all, I can send a fix for write(2) instead.
->=20
-> No Fixes tag: before errseq_t, in v4.12, a synchronous write already clea=
-red
-> AS_EIO for the next fsync(). The promise in write(2) came with v4.13.
->=20
-> A flag set by generic_write_sync() would be smaller, but an fsync() that =
-runs
-> between the advance of f_wb_err and the setting of the flag would return =
-0.
->=20
-> struct file grows from 176 to 184 bytes in my x86_64 config, within the 1=
-92
-> bytes of its cache-aligned slab object.
->=20
-> Not fixed:
-> - fsync() on overlayfs: a synchronous write reports the error through the
->   real file, and ovl_fsync() cannot tell an fsync() from an nfsd COMMIT.
->   Only the first should repeat the error: when I let COMMIT repeat the er=
-ror
->   of a WRITE, the client dropped data that it now sends again. Should
->   overlayfs record the error in its own file when the write fails?
-> - fsync() on eCryptfs: a synchronous write ends in ecryptfs_fsync() too.
-> - fsync() on Coda, if its cache is on a sync mount.
-> - In-kernel servers that sync a write and later flush the same file: ksmb=
-d
->   and the nvmet and target file backends.
-> - Errors that are not in wb_err, such as a failed flush of the disk cache=
-, or
->   a failed FSYNC reply from a FUSE server.
->=20
-> Tested on v7.4-rc5 in QEMU. On ext4, blkdebug fails every write to the fi=
-rst
-> block of a 32 KiB file. After a plain write to that block, sync(), and an
-> RWF_DSYNC write to another block that returns EIO, the next call returns:
->=20
->                               before   after
->   fsync                       0        EIO
->   fdatasync                   0        EIO
->   msync                       0        EIO
->   sync_file_range             0        EIO
->   aio fsync                   0        EIO
->   io_uring fsync              0        EIO
->   fsync through overlayfs     0        0
->=20
-> and the call after that returns 0. A raw block device gives the same for
-> fsync. One thread repeating a write to the bad block and fsync(), against
-> another repeating RWF_DSYNC writes on the same descriptor: fsync() return=
-ed
-> 0 after hundreds of 3000 failed writes before, and after none with the pa=
-tch.
->=20
-> Unchanged on ext4: a healthy file, fsync() with no synchronous write, a
-> second open file, a file opened after the error was reported, and repeate=
-d
-> RWF_DSYNC writes with no fsync().
->=20
-> On NFSv3, 11 sequences of plain, synchronous and direct writes to a serve=
-r
-> with a bad block and a full disk, with default, write=3Deager, write=3Dwa=
-it and
-> sync mounts, 13 runs on each kernel. fsync() now also returns the error a=
-fter
-> write() returned EIO, unless ENOSPC hides it, and after a synchronous
-> O_DIRECT write, which returns success because nfs_file_direct_write() ign=
-ores
-> the error. No error that fsync() returned before is lost; with write=3Dea=
-ger,
-> timing decides on both kernels whether write() or fsync() returns ENOSPC,=
- and
-> whether ENOSPC hides an EIO. COMMIT after another client's failed stable
-> WRITE is unchanged, with ext4 and with overlayfs exported.
->=20
-> Also new:
-> - fsync() returns an error that was only reported to a loop device set up=
- on
->   the same open file.
-> - msync() on overlayfs returns EIO after a synchronous write that failed.=
- An
->   msync() after an fsync() that returned the error still returns 0.
-> - msync() over two files stops at the first one if it has such an error, =
-as
->   it does for any other error.
->=20
-> Not tested: other local filesystems, NFSv4 and DAX. Coda is only compiled=
-.
->=20
-> The patch applies to v7.4-rc6.
->=20
-> [1] https://groups.google.com/g/linux.kernel/c/VN0zMe8swlw
->=20
-> Reproducer, on two existing 32 KiB files whose first block cannot be
-> written. Before the patch it prints:
->=20
->   /tmp/bad-older-fsync: fsync: Input/output error
->   /tmp/bad-older-write: RWF_DSYNC write at 16384: Input/output error; fsy=
-nc: ok
->=20
->   #define _GNU_SOURCE
->   #include <errno.h>
->   #include <fcntl.h>
->   #include <stdio.h>
->   #include <string.h>
->   #include <sys/uio.h>
->   #include <unistd.h>
->=20
->   static void run(const char *path, int dsync_write)
->   {
->   =09struct iovec iov =3D { "BBBBBBBB", 8 };
->   =09int fd =3D open(path, O_RDWR);
->=20
->   =09pwrite(fd, "AAAAAAAA", 8, 0);=09/* the disk fails this block */
->   =09sync();
->   =09printf("%s:", path);
->   =09if (dsync_write)
->   =09=09printf(" RWF_DSYNC write at 16384: %s;",
->   =09=09       pwritev2(fd, &iov, 1, 16384, RWF_DSYNC) < 0 ?
->   =09=09       strerror(errno) : "ok");
->   =09printf(" fsync: %s\n", fsync(fd) < 0 ? strerror(errno) : "ok");
->   =09close(fd);
->   }
->=20
->   int main(void)
->   {
->   =09run("/tmp/bad-older-fsync", 0);
->   =09run("/tmp/bad-older-write", 1);
->   }
->=20
->  Documentation/filesystems/vfs.rst |  6 +++++
->  block/bdev.c                      |  1 +
->  drivers/dax/device.c              |  1 +
->  fs/aio.c                          |  3 ++-
->  fs/coda/file.c                    |  3 +++
->  fs/file_table.c                   |  2 ++
->  fs/nfs/file.c                     | 12 ++++++++-
->  fs/open.c                         |  1 +
->  fs/overlayfs/file.c               |  6 ++++-
->  fs/sync.c                         | 56 +++++++++++++++++++++++++++++++++=
-+++---
->  include/linux/fs.h                |  7 ++++-
->  io_uring/sync.c                   |  2 +-
->  mm/msync.c                        |  2 +-
->  13 files changed, 93 insertions(+), 9 deletions(-)
->=20
-> diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystem=
-s/vfs.rst
-> index 1824462..54f58a3 100644
-> --- a/Documentation/filesystems/vfs.rst
-> +++ b/Documentation/filesystems/vfs.rst
-> @@ -720,6 +720,12 @@ request, subsequent requests on the same file descri=
-ptor should return
->  0, unless further writeback errors have occurred since the previous file
->  synchronization.
-> =20
-> +A synchronous write (O_SYNC, O_DSYNC, RWF_SYNC, RWF_DSYNC, or any write =
-on a
-> +sync mount or file) may also report a writeback error, possibly one of a=
-n
-> +earlier write.  It is not a file sync request, so the next file sync req=
-uest
-> +should report the error again.
-> +fsync on a stacked filesystem does not do so yet.
-> +
->  Ideally, the kernel would report errors only on file descriptions on
->  which writes were done that subsequently failed to be written back.  The
->  generic pagecache infrastructure does not track the file descriptions
-> diff --git a/block/bdev.c b/block/bdev.c
-> index f20f91b..ab1fba7 100644
-> --- a/block/bdev.c
-> +++ b/block/bdev.c
-> @@ -1033,6 +1033,7 @@ int bdev_open(struct block_device *bdev, blk_mode_t=
- mode, void *holder,
->  =09=09bdev_file->f_mode |=3D FMODE_WRITE_RESTRICTED;
->  =09bdev_file->f_mapping =3D bdev->bd_mapping;
->  =09bdev_file->f_wb_err =3D filemap_sample_wb_err(bdev_file->f_mapping);
-> +=09bdev_file->f_fsync_err =3D bdev_file->f_wb_err;
->  =09bdev_file->private_data =3D holder;
-> =20
->  =09return 0;
-> diff --git a/drivers/dax/device.c b/drivers/dax/device.c
-> index e52f488..978fad5 100644
-> --- a/drivers/dax/device.c
-> +++ b/drivers/dax/device.c
-> @@ -343,6 +343,7 @@ static int dax_open(struct inode *inode, struct file =
-*filp)
->  =09filp->f_mapping =3D inode->i_mapping;
->  =09filp->f_wb_err =3D filemap_sample_wb_err(filp->f_mapping);
->  =09filp->f_sb_err =3D file_sample_sb_err(filp);
-> +=09filp->f_fsync_err =3D filp->f_wb_err;
->  =09filp->private_data =3D dev_dax;
->  =09inode->i_flags =3D S_DAX;
-> =20
-> diff --git a/fs/aio.c b/fs/aio.c
-> index 8cf0287..e73896f 100644
-> --- a/fs/aio.c
-> +++ b/fs/aio.c
-> @@ -1705,7 +1705,8 @@ static void aio_fsync_work(struct work_struct *work=
-)
->  =09struct aio_kiocb *iocb =3D container_of(work, struct aio_kiocb, fsync=
-.work);
-> =20
->  =09scoped_with_creds(iocb->fsync.creds)
-> -=09=09iocb->ki_res.res =3D vfs_fsync(iocb->fsync.file, iocb->fsync.datas=
-ync);
-> +=09=09iocb->ki_res.res =3D vfs_fsync_request(iocb->fsync.file, 0,
-> +=09=09=09=09=09=09     LLONG_MAX, iocb->fsync.datasync);
-> =20
->  =09put_cred(iocb->fsync.creds);
->  =09iocb_put(iocb);
-> diff --git a/fs/coda/file.c b/fs/coda/file.c
-> index c9fba41..786a081 100644
-> --- a/fs/coda/file.c
-> +++ b/fs/coda/file.c
-> @@ -313,6 +313,9 @@ int coda_fsync(struct file *coda_file, loff_t start, =
-loff_t end, int datasync)
->  =09host_file =3D cfi->cfi_container;
-> =20
->  =09err =3D vfs_fsync(host_file, datasync);
-> +=09/* msync() syncs host_file directly and must not repeat the error. */
-> +=09if (err)
-> +=09=09file_check_and_advance_fsync_err(host_file);
->  =09if (!err && !datasync)
->  =09=09err =3D venus_fsync(coda_inode->i_sb, coda_i2f(coda_inode));
->  =09inode_unlock(coda_inode);
-> diff --git a/fs/file_table.c b/fs/file_table.c
-> index 666104f..1e1841d 100644
-> --- a/fs/file_table.c
-> +++ b/fs/file_table.c
-> @@ -220,6 +220,7 @@ static int init_file(struct file *f, int flags, const=
- struct cred *cred)
->  =09f->f_pos=09=3D 0;
->  =09f->f_wb_err=09=3D 0;
->  =09f->f_sb_err=09=3D 0;
-> +=09f->f_fsync_err=09=3D 0;
-> =20
->  =09/*
->  =09 * We're SLAB_TYPESAFE_BY_RCU so initialize f_ref last. While
-> @@ -366,6 +367,7 @@ static void file_init_path(struct file *file, const s=
-truct path *path,
->  =09file->f_mapping =3D path->dentry->d_inode->i_mapping;
->  =09file->f_wb_err =3D filemap_sample_wb_err(file->f_mapping);
->  =09file->f_sb_err =3D file_sample_sb_err(file);
-> +=09file->f_fsync_err =3D file->f_wb_err;
->  =09if (fop->llseek)
->  =09=09file->f_mode |=3D FMODE_LSEEK;
->  =09if ((file->f_mode & FMODE_READ) &&
-> diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-> index 38f830a..3004c12 100644
-> --- a/fs/nfs/file.c
-> +++ b/fs/nfs/file.c
-> @@ -734,6 +734,13 @@ static const struct vm_operations_struct nfs_file_vm=
-_ops =3D {
->  =09.page_mkwrite =3D nfs_vm_page_mkwrite,
->  };
-> =20
-> +/* fsync() does not repeat these errors after write() has reported them.=
- */
-> +static void nfs_write_reported(struct file *file, int error)
-> +{
-> +=09if (error =3D=3D -EDQUOT || error =3D=3D -EFBIG || error =3D=3D -ENOS=
-PC)
-> +=09=09file_check_and_advance_fsync_err(file);
-> +}
-> +
->  ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
->  {
->  =09struct file *file =3D iocb->ki_filp;
-> @@ -801,8 +808,10 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct io=
-v_iter *from)
->  =09=09=09=09=09iocb->ki_pos - 1);
->  =09}
->  =09result =3D generic_write_sync(iocb, written);
-> -=09if (result < 0)
-> +=09if (result < 0) {
-> +=09=09nfs_write_reported(file, result);
->  =09=09return result;
-> +=09}
-> =20
->  out:
->  =09/* Return error values */
-> @@ -815,6 +824,7 @@ out:
->  =09case -ENOSPC:
->  =09=09nfs_wb_all(inode);
->  =09=09error =3D file_check_and_advance_wb_err(file);
-> +=09=09nfs_write_reported(file, error);
->  =09=09if (error < 0)
->  =09=09=09result =3D error;
->  =09}
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b0..c39aab6 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -947,6 +947,7 @@ static int do_dentry_open(struct file *f,
->  =09f->f_mapping =3D inode->i_mapping;
->  =09f->f_wb_err =3D filemap_sample_wb_err(f->f_mapping);
->  =09f->f_sb_err =3D file_sample_sb_err(f);
-> +=09f->f_fsync_err =3D f->f_wb_err;
-> =20
->  =09if (unlikely(f->f_flags & O_PATH)) {
->  =09=09f->f_mode =3D FMODE_PATH | FMODE_OPENED;
-> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-> index 7433220..4eb5f06 100644
-> --- a/fs/overlayfs/file.c
-> +++ b/fs/overlayfs/file.c
-> @@ -462,7 +462,11 @@ static int ovl_fsync(struct file *file, loff_t start=
-, loff_t end, int datasync)
->  =09=09return PTR_ERR(upperfile);
-> =20
->  =09with_ovl_creds(file_inode(file)->i_sb)
-> -=09=09return vfs_fsync_range(upperfile, start, end, datasync);
-> +=09=09ret =3D vfs_fsync_range(upperfile, start, end, datasync);
-> +=09/* msync() syncs upperfile directly and must not repeat the error. */
-> +=09if (ret)
-> +=09=09file_check_and_advance_fsync_err(upperfile);
-> +=09return ret;
->  }
-> =20
->  static int ovl_mmap(struct file *file, struct vm_area_struct *vma)
-> diff --git a/fs/sync.c b/fs/sync.c
-> index 4a84dd8..8931ac0 100644
-> --- a/fs/sync.c
-> +++ b/fs/sync.c
-> @@ -201,6 +201,49 @@ int vfs_fsync(struct file *file, int datasync)
->  }
->  EXPORT_SYMBOL(vfs_fsync);
-> =20
-> +/**
-> + * file_check_and_advance_fsync_err - get the error fsync still has to r=
-eport
-> + * @file:=09=09file to check
-> + *
-> + * A synchronous write reports writeback errors through @file too, and t=
-he
-> + * error may belong to an older write.  Find the error that was last rep=
-orted
-> + * through @file, and mark it as reported by a file sync request.
-> + *
-> + * Return: that error, or 0 if a file sync request has reported it befor=
-e.
-> + */
-> +int file_check_and_advance_fsync_err(struct file *file)
-> +{
-> +=09int err;
-> +
-> +=09if (READ_ONCE(file->f_fsync_err) =3D=3D READ_ONCE(file->f_wb_err))
-> +=09=09return 0;
-> +
-> +=09spin_lock(&file->f_lock);
-> +=09err =3D errseq_check(&file->f_wb_err, file->f_fsync_err);
-> +=09file->f_fsync_err =3D file->f_wb_err;
-> +=09spin_unlock(&file->f_lock);
-> +=09return err;
-> +}
-> +EXPORT_SYMBOL(file_check_and_advance_fsync_err);
-> +
-> +/**
-> + * vfs_fsync_request - vfs_fsync_range() for a file sync request of user=
- space
-> + * @file:=09=09file to sync
-> + * @start:=09=09offset in bytes of the beginning of data range to sync
-> + * @end:=09=09offset in bytes of the end of data range (inclusive)
-> + * @datasync:=09=09perform only datasync
-> + *
-> + * Return: a writeback error that no file sync request has reported yet,=
- or the
-> + * result of vfs_fsync_range().
-> + */
-> +int vfs_fsync_request(struct file *file, loff_t start, loff_t end, int d=
-atasync)
-> +{
-> +=09int ret =3D vfs_fsync_range(file, start, end, datasync);
-> +=09int err =3D file_check_and_advance_fsync_err(file);
-> +
-> +=09return err ? err : ret;
-> +}
-> +
->  static int do_fsync(unsigned int fd, int datasync)
->  {
->  =09CLASS(fd, f)(fd);
-> @@ -208,7 +251,7 @@ static int do_fsync(unsigned int fd, int datasync)
->  =09if (fd_empty(f))
->  =09=09return -EBADF;
-> =20
-> -=09return vfs_fsync(fd_file(f), datasync);
-> +=09return vfs_fsync_request(fd_file(f), 0, LLONG_MAX, datasync);
->  }
-> =20
->  SYSCALL_DEFINE1(fsync, unsigned int, fd)
-> @@ -274,7 +317,7 @@ int sync_file_range(struct file *file, loff_t offset,=
- loff_t nbytes,
->  =09if (flags & SYNC_FILE_RANGE_WAIT_BEFORE) {
->  =09=09ret =3D file_fdatawait_range(file, offset, endbyte);
->  =09=09if (ret < 0)
-> -=09=09=09goto out;
-> +=09=09=09goto report;
->  =09}
-> =20
->  =09if (flags & SYNC_FILE_RANGE_WRITE) {
-> @@ -285,12 +328,19 @@ int sync_file_range(struct file *file, loff_t offse=
-t, loff_t nbytes,
->  =09=09else
->  =09=09=09ret =3D filemap_flush_range(mapping, offset, endbyte);
->  =09=09if (ret < 0)
-> -=09=09=09goto out;
-> +=09=09=09goto report;
->  =09}
-> =20
->  =09if (flags & SYNC_FILE_RANGE_WAIT_AFTER)
->  =09=09ret =3D file_fdatawait_range(file, offset, endbyte);
-> =20
-> +report:
-> +=09if (flags & (SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WAIT_AFTER=
-)) {
-> +=09=09int err =3D file_check_and_advance_fsync_err(file);
-> +
-> +=09=09if (err)
-> +=09=09=09ret =3D err;
-> +=09}
->  out:
->  =09return ret;
->  }
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 5b3a100..1b3d79d 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -1246,8 +1246,9 @@ static inline int ra_has_index(struct file_ra_state=
- *ra, pgoff_t index)
->   * @f_pipe: specific to pipes
->   * @f_pos: file position
->   * @f_security: LSM security context of this file
-> - * @f_wb_err: writeback error
-> + * @f_wb_err: writeback error last reported through this file
->   * @f_sb_err: per sb writeback errors
-> + * @f_fsync_err: value of @f_wb_err last reported by a file sync request
->   * @f_ep: link of all epoll hooks for this file
->   * @f_task_work: task work entry point
->   * @f_llist: work queue entrypoint
-> @@ -1284,6 +1285,7 @@ struct file {
->  =09/* --- cacheline 2 boundary (128 bytes) --- */
->  =09errseq_t=09=09=09f_wb_err;
->  =09errseq_t=09=09=09f_sb_err;
-> +=09errseq_t=09=09=09f_fsync_err;
->  #ifdef CONFIG_EPOLL
->  =09struct hlist_head=09=09*f_ep;
->  #endif
-> @@ -2677,6 +2679,9 @@ static inline int file_write_and_wait(struct file *=
-file)
->  extern int vfs_fsync_range(struct file *file, loff_t start, loff_t end,
->  =09=09=09   int datasync);
->  extern int vfs_fsync(struct file *file, int datasync);
-> +int file_check_and_advance_fsync_err(struct file *file);
-> +int vfs_fsync_request(struct file *file, loff_t start, loff_t end,
-> +=09=09      int datasync);
-> =20
->  extern int sync_file_range(struct file *file, loff_t offset, loff_t nbyt=
-es,
->  =09=09=09=09unsigned int flags);
-> diff --git a/io_uring/sync.c b/io_uring/sync.c
-> index ab7fa1c..dd8034e 100644
-> --- a/io_uring/sync.c
-> +++ b/io_uring/sync.c
-> @@ -78,7 +78,7 @@ int io_fsync(struct io_kiocb *req, unsigned int issue_f=
-lags)
->  =09/* fsync always requires a blocking context */
->  =09WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
-> =20
-> -=09ret =3D vfs_fsync_range(req->file, sync->off, end > 0 ? end : LLONG_M=
-AX,
-> +=09ret =3D vfs_fsync_request(req->file, sync->off, end > 0 ? end : LLONG=
-_MAX,
->  =09=09=09=09sync->flags & IORING_FSYNC_DATASYNC);
->  =09io_req_set_res(req, ret, 0);
->  =09return IOU_COMPLETE;
-> diff --git a/mm/msync.c b/mm/msync.c
-> index 90b491a..775b18a 100644
-> --- a/mm/msync.c
-> +++ b/mm/msync.c
-> @@ -93,7 +93,7 @@ SYSCALL_DEFINE3(msync, unsigned long, start, size_t, le=
-n, int, flags)
->  =09=09=09=09(vma->vm_flags & VM_SHARED)) {
->  =09=09=09get_file(file);
->  =09=09=09mmap_read_unlock(mm);
-> -=09=09=09error =3D vfs_fsync_range(file, fstart, fend, 1);
-> +=09=09=09error =3D vfs_fsync_request(file, fstart, fend, 1);
->  =09=09=09fput(file);
->  =09=09=09if (error || start >=3D end)
->  =09=09=09=09goto out;
+GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+headers correctly") the flag describes the outermost header and
+SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+removes a header would have to move the flags. None does, and a TCP
+stream that GRO merged and that crosses a tunnel boundary is segmented
+with the fixed-ID state of the wrong header.
 
-I don't think you want a separate errseq_t for this.
+Patch 2 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
+replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
+suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
+encapsulation clear the outer flag when they add a header,
+iptunnel_pull_offloads() and bpf_skb_adjust_room() at the MAC layer when
+they remove one; at the network layer bpf_skb_adjust_room() keeps the
+outer header and hands its flag to SKB_GSO_TCP_FIXEDID once the packet is
+no longer encapsulated. ESP transport mode with crypto offload, which
+keeps the IPv4 header, copies the inner flag to the outer one. GRO
+of an IPv6 stream in an IPv4 tunnel sets the outer flag as it does for
+an IPv4 stream, and xfrm_output() no longer treats a decapsulated packet
+as an encapsulated one. Two flags cannot describe the middle header of a
+packet with three IPv4 headers: software segmentation uses
+SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER before,
+and geneve keeps that for the nested header its GRO hint decapsulation
+leaves outermost. Patch 3 adds a selftest.
 
-What we should do instead is just take a sample of the inode's errseq_t
-before doing the synchronous write and then check for errors vs. that
-sample after doing the writeback.
+Patch 1 makes the xfrm output path expand a header-cloned head before it
+writes to it: the mode and ESP outputs rewrote such a packet under its
+clone, which a packet socket on an xfrm interface then read, and the
+crypto offload path changes gso_type in the shared info, which it
+already did for SKB_GSO_ESP and which patch 2 does for the outer flag as
+well.
 
-The main difficulty is that the vfs_fsync_range() call in
-generic_write_sync needs a mechanism to tell the ->fsync() op not to
-check_and_advance because you plan to do it yourself for that case.
---=20
-Jeff Layton <jlayton@kernel.org>
+A host with GRO on its ingress device that forwards a TCP stream into or
+out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
+that repeat across the segments of a tunnel's outer header, or that
+change on a header whose IDs the sender kept fixed.
+
+The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
+packets" series reported the issue [1], its reviews of the later
+versions the IPv6, xfrm_output() and selftest points, and the selftest
+in patch 3 reproduces each.
+
+Tested in QEMU (KVM, netdevsim for ESP offload, no hardware), the
+selftest with 27 cases of 400 segments each:
+- net-next (d5cf954cebe4, run for v6), the ESP cases, 1 run: 7 of 8
+  fail; the ESP tunnel mode cases and the transport mode cases after
+  VXLAN decapsulation, with fixed inner IDs or fixed VXLAN outer IDs,
+  renumber 390 of 400 inner IDs, ESP tunnel mode after fraglist GRO
+  increments no outer ID, and ESP transport mode after fraglist GRO
+  loses 399 of 400 segments.
+- v6 with iptunnel_pull_offloads() left without the clear of the outer
+  flag, the ESP cases, 1 run: both new cases with fixed VXLAN
+  outer IDs fail (no outer ID increments in tunnel mode, 390 inner IDs
+  renumbered in transport mode), the rest pass.
+- this series, the whole selftest, 3 runs: every case passes.
+Two harnesses beside the selftest, on v6 rebased onto net-next
+82560a7ce5dd7 and on this series, 1 run each:
+- TCP SYNs forwarded into an xfrm interface with a BEET mode SA, read by
+  a packet socket on the interface: with v6, 5 of 10 IPv4 and 5 of 10
+  IPv6 headers start with the outer destination address and the ESP
+  header; with this series none.
+- An IPIP stream with fixed inner and incrementing outer IDs whose inner
+  header a tc BPF program removes with bpf_skb_adjust_room() at the
+  network layer, forwarded with software segmentation: with v6 the 400
+  segments carry 10 distinct IDs; with this series 400.
+
+Changes in v7:
+- Patch 1: expand a header-cloned head in xfrm_skb_check_space(), before
+  the mode and ESP outputs write to it, and unclone the GSO packet of the
+  crypto offload path after the xfrm_output_gso() return (Sashiko).
+- Patch 2: geneve copies SKB_GSO_TCP_FIXEDID to the outer flag instead of
+  setting it for every TCP GSO packet; bpf_skb_adjust_room() at the
+  network layer moves the outer flag to SKB_GSO_TCP_FIXEDID instead of
+  clearing it; the outer flag copy in xfrm_output() is for transport mode
+  only; the flowtable's tunnel pop is named in the message (Sashiko).
+- Patch 3: build and parse the headers without unaligned accesses; wait
+  for the receiver before writing a timeout message; skip the ESP cases
+  when the netdevsim ports cannot be linked; handle "none" in capture()
+  (Sashiko).
+- Rebased onto net-next 82560a7ce5dd7.
+- v6: https://lore.kernel.org/netdev/20261206165742.2696132-1-julius@bairaktaris.de/
+
+Changes in v6:
+- New patch 1: unclone the header of a GSO packet in the crypto offload
+  path of xfrm_output() before gso_type is changed (Sashiko).
+- Patch 2: its write of the outer flag in that path now comes after the
+  unclone; geneve sets the outer flag for the nested IPv4 header that
+  its GRO hint decapsulation leaves outermost.
+- Patch 3: compare each inner ID with the one the sender wrote for that
+  segment; add ESP cases with fixed IDs in the VXLAN header, which catch
+  a decapsulation that keeps the outer flag; give every skip its reason;
+  open the packet socket without a protocol and bind the receiver only
+  (Sashiko).
+- Rebased onto net-next 76c4fde24582.
+- v5: https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
+
+Changes in v5:
+- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
+  offload path for a packet that is not encapsulated, so that the tunnel
+  and transport mode outputs record its inner headers; after fraglist
+  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
+  (Sashiko, Willem).
+- Patch 2: check the 6in4 outer IDs against the values the sender wrote
+  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
+  and in transport mode.
+- Rebased onto net-next d5cf954cebe4.
+- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
+  state of the removed header, with and without this series (Sashiko);
+  that is a separate netfilter fix.
+- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
+- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (3):
+  xfrm: make the head private before the output path writes to it
+  net: keep the TCP fixed-ID flags on the header they describe
+  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+
+ .../networking/segmentation-offloads.rst      |   8 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
+ drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
+ drivers/net/geneve.c                          |   8 +
+ include/linux/netdevice.h                     |   2 +-
+ include/linux/skbuff.h                        |  15 +-
+ include/net/ip_tunnels.h                      |   1 +
+ include/uapi/linux/bpf.h                      |  10 +
+ net/core/filter.c                             |  26 +-
+ net/core/lwt_bpf.c                            |   2 +
+ net/ipv4/af_inet.c                            |   9 +-
+ net/ipv4/ip_tunnel_core.c                     |   2 +
+ net/ipv4/tcp_offload.c                        |   7 +-
+ net/ipv6/tcpv6_offload.c                      |   5 +-
+ net/xfrm/xfrm_output.c                        |  32 +-
+ tools/include/uapi/linux/bpf.h                |  10 +
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c     | 573 ++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh    | 530 ++++++++++++++++
+ 20 files changed, 1230 insertions(+), 33 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
+
+
+base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+-- 
+2.53.0
+
