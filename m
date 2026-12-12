@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069260;
-	b=BsgVxOjDA7ZXtqjeUufmG8yf0Yb2E/CFqCpVPWIw04raArNtzGW/jBODyo5cJxLksvu3
-	 8pfR26/9nGPhkeA5Bl05Js9nPczXGqyZMhdC0L9gM9gIXTJxMgnwogp5qsUj+InU9Fnys
-	 Pn+Z9TRxhqv0ioIcWWRrNnUKbDv/tPXPvWHLnoGpm4GnEkWvtb/8/FRzmf9braPUBdl2J
-	 KuScPyT3FbxeG5LXsQ1PsucoAFv5fl1yS/CaPxbKrj98QedI+smAugXXkgZFPlYsUjL0l
-	 ZU3bmpF1et0+2bGHJPqw6KkMAjUQk6uWFZMK0YztqEw30HsCGZN5VECiPNBKwFkiW4w==
+	t=1797069261;
+	b=yIbPeZLrJDbKNju14Oy+/ET3aDNmGzhd3+UexVnBwFAX0bUtRPfR/3XHWpNHrtinvNHW
+	 n5qX1RKP+CfMd2dpENFuF+MBt71E4diOw4WZco3t9feI8jRKK3o6fhlb3Blx/IpvXfjJp
+	 xBMtihXufhM1uskWcKJytXGwjaNQgNHpaGm/DGVUQMNPA6tnm2o3SLqlaimDeTUTjF5aa
+	 EFe35UCDec4/yEfMgHkNWzUYgq7jI4ISxLnjUAy6wW2BuxrHBPVil1I64nAP/derRD7RG
+	 qWbWO0D2ffWPzPU1pMhfTMKgjqXQkENGPldGIY0M4KT8BFKKd1qNBKl96ZnseZclgJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069261;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6jdjHC6uH3FAW8QNmZFU+JGowevW1o5AWB59GYrSo0k=;
-	b=PuARNFPQ0prLYJ+lpDX/C3ca+cMLL0yclPXdpnFMJgZfnO6DeKR8ggYqjLWs4B8ioFlt
-	 VDB9j7oWXgMGAAa4oo2tMMG5wEtoB03i93y/8rxfvFCEZxtsFjZVf3pOAjR+d9RLdrGTl
-	 pB9dJn9FsDQvoKuCb/iRlVwvEsrQ+HUGCFSQlP2YzlO23X7k+YXGR71iVpRT3Lxa0/d7Z
-	 oPcXKCVnJ5eCRhQFcJGo+HmUmQypr3emsSs4czsSFvpKfpoGy3f0tV+XMOV+MyM0zSluF
-	 uV+UOEWkhtnJ8DNsRf0WYDDrD+zIuKobYPZ1PTjGvmcHNWv8s+U7HBMB3zk0fgOD9fQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/qymGwMDcwN4SW+cdpK/5kWTrR0/t7YBGd3a86L+Buc=;
+	b=RvF6sTgeeZJj0exaLzdTnOctJo/0+K6lWsLSHWOLz8GG7uz3xB7B9UBiVX2vFQ6WdMQH
+	 8jLZL20OaCWOZwpFTAltbjJQ0nOZIDsU7fjIbFsrekhoiLLT6gC6NWvk8pcdOM1X85mVA
+	 bkPWXDhcFCdP5JA2MIDnfjOhXKWF0omfb99OV1rVJy/O8H+abxE+imC2G0mj5iJIqf9tW
+	 x3RUg5u3SlVJ1xRNdqNVLbTARYrT3fi5R8/bAkul27zUKJ9j9Wq8VxaZw57C50411zlBa
+	 GWGINkWURWfqIbcwysDn1sxg9nPSc4NLcKonzScmSV02aEVyboWVcBB5jgwWWuP0LLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JUIkUGiz;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MI4I9SwN;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E88606A32C
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E88606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E395606A32D
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E395606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JUIkUGiz
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso19062931fa.3
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 01:54:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MI4I9SwN
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso1231529e87.3
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 01:54:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069258; x=1797674058; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6jdjHC6uH3FAW8QNmZFU+JGowevW1o5AWB59GYrSo0k=;
-        b=JUIkUGizWIOAitAW9UEjSjNaxpUwMYiQeTb5/HlKW08AONL3kptCzOw+wKvNnFKkHT
-         V1Hbx6X0b/2zu0mR/HMt47f4N7tutbMFMjrPaCwTPN5Nh4qZsz+/piaIDhQpLRRfwinY
-         cSREQ3cEqSZ7EIiAr0d2ciVYX56TCYKorpRHSuM+5WrIALa6dZYNFuSaMjvsyO1TggzT
-         u8gnVyp7aK6EA95ifU5ZjobUbysub/fpB6Ag8G3gGj9iAxVPBLcBx+xNcMyF/AJ4GBRd
-         l/MBuHI2f6edFx2MjIcU9oYrh/uLCrkQurSB1hObYE2F1VwNfnX3Z8WdeReOvscj/DC7
-         HGSw==
+        d=gmail.com; s=20260707; t=1797069259; x=1797674059; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/qymGwMDcwN4SW+cdpK/5kWTrR0/t7YBGd3a86L+Buc=;
+        b=MI4I9SwNTa9om4KumDknikTRDrNpCiBqlDuuYNRLF6djyBpOqN9sNOFAVsv6oA54jy
+         ydKT84B4I6xck0z4JhAoDA49mPCYoEZECxhX+e1zR6i80mLHiKDBUeBxg3L2j2WGbyvl
+         0U0w4TT71PB4XeCU0e8ioZG5K+ACA+e5Yd5soc1hd/gxPknFMSsXCL7SlQOIZxF95gRE
+         UKWMhNcOlO+uSILbBSMnUlF83/dpNJSIB/TAw6dM2hPSsHj7UccPVU/aI3poWg7lEtku
+         6jSpwowS22l8kt7OPhkP1skgCHEVpzXrQvuym2iwCep9jnlCS3uNEdrtH0sIeCZqjYu8
+         /GWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069258; x=1797674058;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6jdjHC6uH3FAW8QNmZFU+JGowevW1o5AWB59GYrSo0k=;
-        b=heQnfGz/K3W9Y2Q0eNDQjvGJqADNGN6gEmibMJsModaLwciPGUn66iUm/Ox2JZVwO+
-         DYPxo1n9N4jRRsDm070c6bIjZm2WQcvXi24/diR3N8SlCnUWnajQ+dyR4jUNW9z5zUEN
-         sWQF95424jSKCukTkMvKYyls/D/uyKVSCiN7UyLZIqGTn/x2S8ZKV/+hRq8ssk+FY6lU
-         eetnZSc+NcyvbioFpe9bvcV53fb0Z5HGEBLK6EfUu0i3luPRlWDvP1Ynz49ksfyvaYEd
-         +wSCir63aWK8+8lKdkA+f4BcvQkkRYfKoTIljRXbRxF3RSVr0MWXrzx/1rFmwyGacTdL
-         EqmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsCyF99woVUkRfzRCT9UiCsNmy7Wm9FMq5t34EW4Fv8Sr0Npewuz3PN89V2b2xwjC9VtcN10WVg5M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm5Pl2A/0sr2lix3jb93qFPAThZfjM27vk/RHWaZr6TT6T3E04
-	PFEqGYHHv+OqYtyzEspPY67huZmU339sq30VB4t825dk99bGQaUCc0Ga
-X-Gm-Gg: AZFdTZcNPBFne0TlvxNBlK3nEnk5fayLFlrdpGbxzszkgLviYGz/02O1m/T3sIDSKmU
-	BEAclaw5zMdgGvxTh0k4xhDB/FU/+ezKWGszl/L/1iT0LDVyPz1J4sE800qT1acbK3kktF0lnjN
-	qL45MUHjX68IlfmyxTSwV7MugYpPH+n6gjLsjXE0Ek8cYOLy4Yu+ehSd27Q9CTAG+PXFypOZ3A3
-	yhKAL8WdcOVccax1fT+sh97Cl4tbYkWe/sYUcyxyxd+xZupT4Ve1N7jRElhA5O/6SQhxaA4Gb/K
-	fcfB6YinTcj/l6/fxDri/aai0lQmbjyoQxBVfIcYtP+2GryNw8dps4pTTQmwm1DVXK8o8/5c9yQ
-	qEiI6tj2j34XMqLN/FEugZF35Ov0lPpxw24i+4I3FfTJy005JyxF5dx0Mk3og6ty2cD4Kg2FTKs
-	P/XOgvfgRU0Qt5Y1mVTozgb1E/nrnXPsYAQx7qChsJnE5yf3KwwnkTRdE7aNm/eDRyRME3/WjH+
-	RTQhjJhKXtpSbQ+AdshZHe4+WHx01uZZtIkIun1YWRcxPMBtUt2nN206qsTAaYaaEtrLx9ONpKj
-	/FkdYnZ80oOqMwjo2FC6EdrBI+EIZCjKOPBtyESA8kXmu94rI98jHL4xQHBPMqi4wMsVnN10Wd4
-	du4bp12pR9fBVikqAXHhaBIMQvS9REZmIgy4bI5E=
-X-Received: by 2002:a05:6512:2310:b0:5c3:a802:4056 with SMTP id 2adb3069b0e04-5c5189209c8mr122112e87.35.1797069257753;
-        Sat, 12 Dec 2026 01:54:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797069259; x=1797674059;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/qymGwMDcwN4SW+cdpK/5kWTrR0/t7YBGd3a86L+Buc=;
+        b=Rr0Nc/bGURtoi4jYJ6NkUccU8rSgnB3Jg1OVpVVb2S/tLRRNxdPn0waoeu+o0p4IyL
+         g1HwxxUjbOYRilDB7sJk2hxpar62w+olOkCAFOXukVitESsh9aTjQs+EevlpZWwjVfUU
+         qgdfzLfnMM+u3ySUiWoWp83NCcwtapCyCxaf0Mm4R7wqlQqQ7xiSn1RtposBgudDR9nW
+         n91L362NrpBtpq2UO+qe6o3yGZdZ2JLV2EapPXJL0XlCspRpauSdDFEzFQ1bXAJqOp05
+         NghEijy3/Qnlo+TZCauOUpRmxRLBo/m4pmY7ULmXVH8ejJzRr/bAlXD67aQ9RHUy4TSz
+         grAg==
+X-Forwarded-Encrypted: i=1; AL+hErFoShGOz2/tfK7OZDa9FEVDOX0QblN7mGLJU7ayz8Rtc+V62rQolxhqQNvEe+OiCR2ArdF2GnIbBsc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHn5Yb9KwDRn1NaDaRt+lbAW2QMV+biccXt04bbPz+N5rZLtIHb
+	h3Ipp/RlKLV1JKB8n6Xj9w0n5UmeHzoTvMruR5OI1Gp/2bsjMglGc1bt
+X-Gm-Gg: AZFdTZc1WEczjlh9yTo5t9i4XWraCi3CUHP37zl9Ors2j3xYb0MNWEFl/yOqA+zd4Zr
+	QQXETy5qH/782MiS5KwXM41qNLWI7/qwwqKiVp1SAYKMVClmPdrpi26HY3bXSu6cw3ahE7yc98v
+	qev0ZbSx88J0+GiL6e1v10qu71JpqYH2VHXnuJpGKDQ2/SxQfPz5rTgi9iY29mC6Aha/ZfqtjzY
+	MY9rbd09xKlIrv4QniLviaksegNAApYehqz7oUD59IqaMKcfJoUoBGKdlJbJ89EYNeaGPf766FO
+	m8P1niCSE6dnnFt183qgTww1PQnWth9k+ZtQLFWj6mj2D2Gm540g7uOcxHZmYIivkIea56Pv0X+
+	ImcqSA4Cs5vdLPde3mZr3ImCPUMr3hCtnK94uOj4hV1lZQXoMdUiZwS/CMGjaboGCBZOc4gHQ1D
+	gJ4dLAwDUMmNpsf+pN8j2XGxVqX05+BSM+y43N3oR4rE/WWhER9ehIkLqtEioWeMPpoeikl+ecM
+	gERu2JvmJ1q3bYygDfPhjA7IZXSluXmjQGR0urDCnJWF85wTJZdmmVq+3g1T5b+TFNwz+MLfRFI
+	AIk7T1v4QAonypyzMZUjPy/oUbWkkd0I6ReU2LcmJqWH3J3WxeYzTfnbETsksX2DPTM8EeHsisR
+	lLL6Ren5RmirL/gOPTLwD6f6NqCNvQSjsLKmCw6E=
+X-Received: by 2002:a05:6512:3d1d:b0:5c3:abc3:305f with SMTP id 2adb3069b0e04-5c5183601b1mr142888e87.9.1797069258635;
+        Sat, 12 Dec 2026 01:54:18 -0800 (PST)
 Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
         by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b010f03sm1500e87.81.2026.12.12.01.54.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:54:17 -0800 (PST)
+        Sat, 12 Dec 2026 01:54:18 -0800 (PST)
 From: Rupesh Majhi <zoone.rupert@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Antoniu Miclaus <antoniu.miclaus@analog.com>,
@@ -97,10 +98,10 @@ Cc: linux@analog.com,
 	linux-doc@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	Rupesh Majhi <zoone.rupert@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v5 7/8] iio: pressure: dps310: mark FIFO_STS and RESET volatile
-Date: Sat, 12 Dec 2026 11:54:07 +0200
-Message-ID: <20261212095408.134360-8-zoone.rupert@gmail.com>
+	Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: [PATCH v5 8/8] iio: pressure: dps310: add debugfs register access
+Date: Sat, 12 Dec 2026 11:54:08 +0200
+Message-ID: <20261212095408.134360-9-zoone.rupert@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212095408.134360-1-zoone.rupert@gmail.com>
 References: <20261212095408.134360-1-zoone.rupert@gmail.com>
@@ -113,54 +114,36 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FIFO_STS follows the FIFO fill level and RESET is write-only, but
-neither is in the volatile list, so regmap answers reads of them from
-its cache: FIFO_STS with the first value read, RESET with the last
-value written.
+Expose the registers through direct_reg_access with the core regmap
+helper, so the configuration and status registers can be looked at
+through the driver's regmap instead of around it on the bus.
 
-The driver reads neither register, so this only shows in debugfs. Mark
-both volatile.
+The access is not serialised with the driver beyond the regmap lock.
+Reading INT_STS or a result register clears what the driver waits for,
+as it would on the bus.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261206100326.45569-1-zoone.rupert%40gmail.com
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
 ---
-readable_reg would not help with RESET: regmap answers a read from the
-cache before it checks readable_reg, and the driver's writes put RESET
-in the cache.
-
-Tested on a BeagleBone Black with patch 8, direct_reg_access against
-i2cget during a FIFO capture at 1 Hz. Before: FIFO_STS read 0x0 in all
-40 reads while the bus showed 0x01 in 17, RESET read 0x9 or 0x80.
-After: FIFO_STS matched the bus in 39 of 40, RESET read 0x00 as on the
-bus.
-
- drivers/iio/pressure/dps310.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/iio/pressure/dps310.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/iio/pressure/dps310.c b/drivers/iio/pressure/dps310.c
-index 74d4111b5e29..52d26413b3f3 100644
+index 52d26413b3f3..0fb96152e55c 100644
 --- a/drivers/iio/pressure/dps310.c
 +++ b/drivers/iio/pressure/dps310.c
-@@ -90,6 +90,7 @@
- #define DPS310_INT_STS		0x0a
- #define  DPS310_INT_STS_TMP	BIT(1)
- #define  DPS310_INT_STS_PRS	BIT(0)
-+#define DPS310_FIFO_STS		0x0b
- #define DPS310_RESET		0x0c
- #define  DPS310_FIFO_FLUSH	BIT(7)
- #define  DPS310_RESET_MAGIC	0x09
-@@ -734,6 +735,8 @@ static bool dps310_is_volatile_reg(struct device *dev, unsigned int reg)
- 	case DPS310_TMP_B2:
- 	case DPS310_MEAS_CFG:
- 	case DPS310_INT_STS:
-+	case DPS310_FIFO_STS:
-+	case DPS310_RESET:
- 	case 0x32:	/* No documentation available on this register */
- 		return true;
- 	default:
+@@ -1560,6 +1560,7 @@ static const struct iio_info dps310_info = {
+ 	.write_raw = dps310_write_raw,
+ 	.hwfifo_set_watermark = dps310_hwfifo_set_watermark,
+ 	.hwfifo_flush_to_buffer = dps310_hwfifo_flush,
++	.debugfs_reg_access = iio_access_debugfs_regmap_reg,
+ };
+ 
+ static int dps310_probe(struct i2c_client *client)
 -- 
 2.43.0
 
