@@ -1,130 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080545;
-	b=K5l1LXull6/r0uYAJekJpWShKLdZUU4+O52M9BgwQE6IOg/HzWsk/d7cCidjJXjrC6/n
-	 yEyoztD3iO7Wxd6+lsmhQk0k78GBZK4WbmuDGgBKWpkWxS+uJacwc7GUQ4iOo5anQJ40R
-	 DovZdjxnzhVgguLvAzN/Bw8cc5InhPIX3eJAQU7koK+jqSU69H+srOtkqtu83tQxtLMav
-	 3/rqhAgSht7mMlyRjS6O5tU767Q6+aysrZa2iKsZhN7ABB3reG5UOPphK1ajveLBw83hj
-	 5byiTlX9Cuw0QHu5Qowf32FK/h2oyHkpfZhTRT5y9lzidsuCuE0i4dEhaCdBJEuf8uQ==
+	t=1797081162;
+	b=dG1pEe/hd0Ko8VR2vwOjztkVSR0abhuR/Yp9zIMqZGZe0q49Hs6ntY6McscExgvsuDNP
+	 Yxqlrl4DDMFqTOvFdillJyt+Bn3QdsKuLUQypdIKXGxHJZ+LpaY98cenyIZdRPTSqlxRa
+	 9y1SB6lxpdG/lqQXdZs6bZ3cHPHg+y0G/qujw6qqzoXA1Y6ZjnLHBOCnN3cJNOe0z9bCC
+	 CE78uMbBYLjnF3zuzQwy9SX3bt/KF2mka86SlrGbfsE8Fj3pq3ZV/FQpHRPieBa48cSyQ
+	 oXRRmTU6e2QB2uOf6bDOPwmBl4PSe46R4j9X5xvBE1rCG8+kMzRU9nN+sNuo7rPJC4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
-	b=r51DQG8a5i9XTObTT92MSFMXfPc0z2XBIlOgqlvsSGz4/x9CVmC/vOYGgZNYrbrA0pnO
-	 E1kOXpc3wLk3nM3lK9LT4OqS2FM2lb/iohJaX2fHgqoK4/NSaQyYhPnbPOlIdQJNDylwV
-	 C6Rq1Fom1PoY90bNBLaBMddoGGaLPw1WS3t9VSIzUV/DhBXP4tyF10NanamTLClmj7KZG
-	 qfMaeyyDLwLWL56R+uKbWjisNO/Y0hSwlB7zIMO3rkw7413NoElqVJCPZ3G6hPVW5yfsX
-	 YacLQJ/tbT9jFhzm1DuyijzoT5VNzyPtDs809rEM9mWuGyDqKzTCEFbi8+buezTsPRQ==
+	bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+	b=uG6QNMF6zrr3gdiHH7ETLgUyKi1m25KSdgn2ZIx74V/ipdvQ1gC9Tdk6NpXuFiiR84DV
+	 FF7jvhBMnzI4U0rFBIaScOAJWsR90owzzBlL2anoVdaa2HV9qk0yBkErr8V1dn9wOsuug
+	 hOjuy4OfsX3ov/VuUcUJ4kepdzKsKli8BGgw2Lxx43rz25xrDyxDYSg08b+EOY0xUNB9n
+	 Q1Y+musRYjCDQHlOPVd9aYVVi7MYEENOo2h6d7heSMKq281LjeFkWoYCUmzFgn/QOIMXT
+	 W4rbE37qprOYwtSkgFjsOK6Q6s2Y2v9Y0zJZfmTVE0EpAo/3CvhuwRpGX/Y//QA+EEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=dnyXQTbv;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=aNWWHD18;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77906606A31D
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 13:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77906606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5593D606A325
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 13:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5593D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=dnyXQTbv
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so160015685a.2
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 05:02:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=aNWWHD18
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso1403742e87.2
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 05:12:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797080543; x=1797685343; darn=vger.kernel.org;
+        d=resnulli.us; s=google; t=1797081159; x=1797685959; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
-        b=dnyXQTbvTNP0/LIvdDBEAH/B2uY6LYN/ROQ5zD5CmD1R7CDtGo439ULACzb3Hl/MQF
-         J97kcunP35VQ7yYtEWU803eZ82uAhiZSLbBHpWPiXxrzB1ZLdBx3cjNCT4AtSOgS/+vN
-         Km1Np9p5fjnVDsvRo2YYP/D4VQb1SGMjRut4O52llC3XPgJTb2RM73yK9tBHS7e5yP9U
-         pq13YxMJGrHJg1d7f4UdO760YMEqd9lXbEZFXdas3fNbW3KgCSHZGDLZyVHyQ2o2VYy1
-         geyS8qwc2BPKxFX/MPvvbDgEg3r4JHYwlX39jKJd3quNLLcfnUL4lS4+yp8KVe7e7UcR
-         UCSA==
+        bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+        b=aNWWHD18KByeoGvPWLDwoWjZVq4FAyJLvKoa0ZbuIDJd9QXs0xoiHZaZkUVsAeVrCk
+         baPt54fjjdJMcGxgpD5upZASXmZczDPeBAC+zcWvakfvFXIt2cO8JN1zJLvxqCatAqx8
+         ojvSSUyizdpf5mtCjiCW+sFMWvWq13H6DhSwPlZaU2N2TgSREOWU5O8GVzXWKqbUHUWm
+         zPPV+YrDPenZT7k1RUNRi6HxhKGMtOYCmLHKSpS69bKgD14fAZwVI3o/iDcXCMDFrq9C
+         eIWOQ2zBnR1x1/9nZkStB8D9tkd31X1UaE2TFpxqFizOYHcVCyTpQ2DWMv71KXu9voML
+         LiVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797080543; x=1797685343;
+        d=1e100.net; s=20260707; t=1797081159; x=1797685959;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
-        b=Cn7bxbqqxGr6l9nBwpTw4zryivn24oI6ngwNH34npZNjWEyVAVkq9PUVGCH56+Cv0k
-         NJY1kkQPAXmcMX8W6MEdSsjHpi9y1njBd1UgKZpoQvxmQeDenMwJzDI/CP5kPT4OskrW
-         4BoCiAjfGau0UPWb+mJDNGAzELxwX7ndnyzbr44Ru278Slv5qlEXT/fV3vV7Pax8gr7y
-         cSI+puCabCVeEAtvUUEZbKKbOyhtAZPK9AEIARTc8Xju1C2n5t+seGgyp6Zaysuc94MG
-         HtYuFJZprWqvxZDomFmVri6Owxvd4yA+w4H2R5ChGCIpu+EYcbykZTTRvpwk6rxNP/cA
-         Yqzg==
-X-Forwarded-Encrypted: i=1; AL+hErFLOPSozTr98kmImcmxcuSk166EoTs76qwHQn9dzR9h90ovTyijXQ50gbNSgeH+DS1FztmyoQddsuU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UKwKpFoxECBkWcq44vtOAScYICmGujnnMqK+F8em0/4lGAFC/
-	UyjPu1egStME3+VYEdtdNfbtF7VPHvn7mWQZuO9HvA23kSrYDOzo85iKxiQ+sc8I4BY=
-X-Gm-Gg: AZFdTZf5fvMCdndF7JCTDGfYoQd/10V6N/qeL0Eu4B/0zDfQh/615eVdhbeDk1JQ1Hp
-	Eg+aGXL5HhXJsq+kqDCyv+MznIGRDf4UE7UIy/ijt5msY55dyVE1HTrMBLA+Aninf6XDyeL2JJA
-	g2M754MIFBujcy/9CZ53m09mEb6Py1ZX7WyBeNlDUpBz3fR/5LJa1MWvrIMKzDSNRE3Ve4FO4Hn
-	wImuPmF2IRj618DHink6SKQUNaRyNfB8wPMammvx6nQH5N8Loqa6D+TKPIX+apSPE6jaB+ni0Rn
-	x6ZnjRrnSdXgwkGcc4QXgC3pxa51fE9xXVY+YxVB0brDJKXqNDKge67wCiHHHkpXwYcK12yCOor
-	pwNH7BDaxTp+9jk09nhHqtuxew/6vf1vPmYV5tY6TzzdvvNjos/CwEZYbKt5lhEFXs4A+5oKdsS
-	vubDA4tVHOJSkgx69LP+nOx+9FC/gzDOnlLCtGSK0aQLjcskYm9CMi74fFG1gL+jnla30wWtkeT
-	uEozZoRzc8C8SDLT19aEdLLBa0QBGev1YVKqxtBWQIltSsi3kY05EmCSWl0CyJ28BYPuD6equ9q
-	jJgpMQopnBBXSZIdn6ItHUDc4WSrwNjx5NlYbR4GgicwrbsaLDZwmc0mDLLTOMBBwRxbFE59Tjt
-	RamsugRaUxxSknFcQtaqAJvkV5PD7c4A=
-X-Received: by 2002:a05:620a:3728:b0:949:7bb1:ac5d with SMTP id af79cd13be357-94afdea51efmr232965485a.38.1797080543244;
-        Sat, 12 Dec 2026 05:02:23 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be12besm457049585a.8.2026.12.12.05.02.22
+        bh=+8K9KKKNh+aSF7j6q8FK1f33Tu/m0cjPA3ON8bKEhBY=;
+        b=WANQc1dl19BQkq6ntvtIInRzadHyUM3Pc5uLYtm0cisXuopHFwbjl27PPZm1cAQQEo
+         r2uD03B/1EwfqJwlQq6O3HxwPtS3ewUWzDZYN2AfvgPFVSr3/Z2Pd7m808u2parApLa9
+         YwlOmOwPyd2zsSZ2wGSwWpOOGOBNf3r6QQZw9+Wtwsc3Ayp0eiiCzh1YLbWaFrjvbXJf
+         QFzKCfEoSikBiZOvgarSHxuSqlbTxOV1/IdVIL2styM2stCvmyc0LGsmGgg4hlCf8Ozg
+         HIeMXjF+bqvBJP0pPMBA9s9ZdCDO0TASKVAlsbGVwNah9onI8uHT2iRE7DYkKqqTKMqH
+         sHww==
+X-Forwarded-Encrypted: i=1; AL+hErE2VQD5Qq5eVmSbFR2HwzWPYifirMv8YMDDL/nR+ro3+nBB2lsM86QqsZSrWERe3U12kccY5iPbIA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxkdOW5HZp+nct2zyox9ZkGSNWlnBMttz5soRc8BgeG5iCScnF
+	Pbmq5AsKHhNSCS/NddPUi6ji4FF37twRWQoiZammjxbQHP0n1J4UiVDDsiuaFGK50po=
+X-Gm-Gg: AZFdTZdPaDOR2TsYKD2V1X2Mggo+UQRsgs9m4WiS4gmhPWvz2lJ6KdaiWx/VQhRSLJf
+	VpY7Y8HVMyU47PQX99OMw4/59Ky1BvUAOxrXsiGjQsCTt1v5ISi4jml4G0gK6av2pg3qgbY4Efd
+	oa7UFd0NxJsjdCXbl4cWYUNO/vfuk8M48ABG2MdvHQ7nhLsNxiW4hZWzkS5fn9qIyrIl/Z63odk
+	dfqrAp5QED/BUFoeeGofKA1pewZWiOp0w6plmIHAf8aghDuDICI35IAFjiR9pnYNDHS2lq38vye
+	DiwJADLcIw1yDnXFhmThQfW2wDZbVwnIcvOcbdu7H8VRHhr9sC79kgvpcJIPto1CYpnUR+gId1K
+	IgHKXG5MHcgMKMUM5c+mc3yEX4JX4tnkU2RLBLcPtetoVgWj5VCiSegbvJ7ATmsjQq4ZRKItt45
+	0SIIrA0SE0bvz05XY+KJMrPzckUXH77imyd05V8LUWriD+34wIuf5ICLROtwPQy+8LRuJmFNDI7
+	EDBPThoz9UP5ofXkdlPCq9OW77tddONt7MDL1ulgDL4Dy7qYeXL2JNZNxy/qyJg8xZrQCK0+U4u
+	4EMus1LmwtBXFW95RxXuTEaynhffGA60nUuUQlryHtNRXLC+1j37dN56Qn8=
+X-Received: by 2002:a05:6512:2c90:b0:5c3:9bb4:a30e with SMTP id 2adb3069b0e04-5c51897fae4mr254251e87.56.1797081159190;
+        Sat, 12 Dec 2026 05:12:39 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89fc1sm85925e87.22.2026.12.12.05.12.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 05:02:22 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xcMk1-0000000FWrj-3IgS;
-	Sat, 12 Dec 2026 09:02:21 -0400
-Date: Sat, 12 Dec 2026 09:02:21 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <20261212130221.GM2497031@ziepe.ca>
-References: <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
- <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
- <20261211192856.GG2497031@ziepe.ca>
- <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
- <20261211203132.GK2497031@ziepe.ca>
- <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
- <20261211203945.GL2497031@ziepe.ca>
- <axxgSiUbsQjiZsg5@kernel.org>
- <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
- <axxuXNwx3hGX8I5k@kernel.org>
+        Sat, 12 Dec 2026 05:12:38 -0800 (PST)
+Date: Sat, 12 Dec 2026 14:12:34 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+Message-ID: <ax1HvTr0trz-nl5X@FV6GYCPJ69>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+ <yq5azeul19kx.fsf@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -136,40 +109,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axxuXNwx3hGX8I5k@kernel.org>
+In-Reply-To: <yq5azeul19kx.fsf@kernel.org>
 
-On Fri, Dec 11, 2026 at 11:42:52PM +0200, Jarkko Sakkinen wrote:
-> > > > Oh, okay, that works for me. Maybe call it tcg hashes since they
-> > > > define the number space this is using and we can just ignore the
-> > > > poor name of the enum for now?
-> > > 
-> > > Just throw a proposal for the new enum name, and header that you
-> > > think it ought to be located.
-> > 
-> > Part of the problem is the TCG is schizophrenic over this as well.
-> > Their algorithm registry:
-> > 
-> > https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> > 
-> > does indeed have the values with a TCG_ instead of TPM_ prefix. 
-> > However, their TPM library definitions
-> > 
-> > https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification
-> > 
-> > In Part 2 Tables 8 and 9 has a subset of the values with a TPM_ prefix
-> > 
-> > My general though is that because we implement the library spec for the
-> > TPM, we should use the library style (TPM_ prefix) and for all things
-> > that have a TPM_ prefix we should handle them with tpm2_ prefixed
-> > functions.  We currently have no TCG_ prefixed defines in the kernel at
-> > all, but if we actually picked any up we could revisit this at that
-> > point.
-> 
-> Do we have *as of now* in the mainline anything using TCG algorithm
-> constants that isn't TPM?
+Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
 
-I hope my ARM drtm patches will be merged soon and they use
-them. There will be more as we need to compute hash functions in drtm
-land as well based on the TCG enum value.
+[..]
 
-Jason
+>Could we also add a helper here to select the child family's schema when
+>decoding a request extension record?
+
+[..]
+
+>When evidence-get selects the parameters record, its cursor still uses
+>the common attestation schema. That schema does not define the SPDM
+>fields inside the record.
+>
+>Reading those fields therefore triggers WARN_ON_ONCE() in
+>ctlv_message_input_slot()
+
+I checked this a bit more, the posted series only has the reply side.
+The request side is in the branch the cover letter links, in a patch
+that comes after both series:
+
+  ctlv: Add request-side extension reads
+  https://github.com/jpirko/linux_mlxsw/commit/73fc6f5754fbac15a5f782da5798ddbc5dfbdd5a
+
+It adds ctlv_ext_read(). The family that declares the point passes it
+the record it selected from the request, and each family that fills
+the point gets a generated _read() callback, next to _fill(), with the
+cursor rebound to its own fields. That is the schema selection you ask
+for.
+
+The test family in that branch has both ends. ctlv-test declares the
+point, and in drivers/ctlv/tests/ctlv_test.c does:
+
+    ctlv_test_echo_values_extension_get(&extension, request);
+    ctlv_ext_read(ctx, &extension);
+
+ctlv-test-child fills it, and reads its field in
+ctlv_test_child_extension_point_read() in ctlv_test_child.c:
+
+    if (!ctlv_test_child_extension_point_extra_present(record))
+        return;
+    [..] ctlv_test_child_extension_point_extra_get(record) [..]
+
+So for you, evidence-get calls ctlv_ext_read() on the parameters
+record, and the SPDM family reads device-session-id and slot in its
+evidence-parameters _read() callback.
+
+Both callbacks are generated for every point a family fills, so the
+one a point does not need is an empty function, as the TDX family's
+_read() is in that branch.
