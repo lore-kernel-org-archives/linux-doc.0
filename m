@@ -1,110 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072087;
-	b=ZeWnUd2vI5yrP7CxuWmf/7t3xt8YuFvKtUkrvuyQV8Yu0KO8GkdZdbMgpJS14APjL8D7
-	 IZnqyZlDtaeSaeTvW+kniP1qjmuoT1ABAdnHzpRrbrwoFtuLoBV5JIMkw7GYpsXBjGcsA
-	 587OJ8pOAHwGMjQ5PRP5ZeaS/HjbB7n/iMYZJcUns67NGU5suOETCjMKO5UEGnvrIkzVT
-	 xJ3gc+vOXwsPWexMbzTMgUhEe54Jh+lq7JBOzB45QAzEmJasOGl6qJWurVLab0Jcwj4MY
-	 gYkarefwcJbtWaDvqWVvh8uNtKD3MqfoTVXGgaMJE8yszOE10xBBkSDBuHQ6qTB9qXg==
+	t=1797072325;
+	b=XVOZZdwd4v/qSTL+v3i+eA3LKAW7FOxlQzGsxGemLdBd7V+aUyzURA6ZgOjvB7ve4NVA
+	 Wr2K+M0+mzDcAjtYh8WFSlEsLp7yXqAAmhAM5FXMxzD4hPEcAE9LWF4kN7kcJ3Z95HwEm
+	 OM11KyslHpKhbDV6IDyJkCtDAfGn0mVclJJeNJW5Y3eLxhlE1RdOEGJ0lYI+yIi3W1wLz
+	 VvlLa6mn4lwfcUzotd055SM7UP9FrYYVDcutLsoRd+zgxnbkT2LgjyUkjzAD5IEFeG2AY
+	 BUeWWGXgiAHgaU8OriB0w9DYqMTxebioBZZF+6xh2571FqRgGY9R7enssJhaxjnl+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072087;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-	b=rYwyO3d8Uz0a9nBu3NpdlKsGW9P6ot7H8k8DzU4u/q1/dV6mSDYC/5ZH1/DQuwRc3d9X
-	 2WimFGUNpIjE4gioijPpGfSZBozW6VMmP+jYxw0+m8HHQDeZ26+p/L+AlR0vL9nv80eUv
-	 JO5GQZKXm8DGDRCT6ZqQca3W/GPWNmp3XbvU1Yma/XmX3QJwFr81fRXVredN5F1yHgnCB
-	 rDXEXsa1CobC5Rr9W0ZjrAels86A2R7Vk7DxWB4I0cMEQQ8IvgnuqFkHeK3rBhVxSk9Mj
-	 nyq9FvWS3GPVDK5FJTmzphVmGvEjaZyaYv6+yg+tD+BbaLjD8i4OxCiAM+EA0n27RRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072325;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:CC:Subject:
+	 User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-SRS-Rewrite;
+	bh=tMGJZzw0OJkA0Lx8eGJZR4wrt2BgO4sZZtijE046PXM=;
+	b=BFDORdO4XLT4rqZ0+jzfE36ZwqeD4yfzIL0Qj4GdUGJhY3qtbxjAjHn8Lg07U+uwiCA1
+	 2E3nwaDv9av/o2quHa815Woi0hqMPs0kwC1dNHVTi+bs8GWbdxtllzG9xmcDM7/vPjW99
+	 1Zd1g489E6u+xw1snwBtfnwOFG0a+iJEFatBB39f76NH4R3b+XRUIaAcO39/2jeTMOwFD
+	 6pvQi0RNmhOOhCGnX3E53gVkI4oDkSqS7I7wYeUmN9q2PGZzcH+BNlVwfDzt/9qgX3Pn9
+	 2lF2mx9DVSUqSqbzCMAWUpRbYPzO/cBcfY4wDmrh0XLmGJ7jCOJ2tMGKL72j6hfUBMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=desiato.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=YIw6JtGN;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF56B606A31A;
-	Sat, 12 Dec 2026 10:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF56B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A982606A31A;
+	Sat, 12 Dec 2026 10:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A982606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=desiato.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797072086; x=1828608086;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
-  b=T9xyDMfApC5zgLH3RqxBc7/BVL/PzqMpM+fyLPfu9P6muVDIqXL9MN1y
-   tjzHIBZ8wgEXqoDcZZnZG4PT0FM4+h6ldQ56Hl8y1ykdmTx9DJ41dtZXv
-   sjTq7D0rPMVVGnQwqEaTcFwhXatUnsAXIfST3S4MLJePwBknGr4ZrvHbr
-   usbSgjQ/zh/+BSDdXBqnCri/WIBHuQhDs/ygG1XWIIX8oJh9POxlAZVWn
-   zHqF2V3yAGbdFxr5aNjBVacu9QS5YYe9e5aMw8VxxQI3s9n7rJPyh2Asi
-   eSggbheXuZYZBlqo3l0wCsZFRSJLu4wTfGCRdVgUd5YIV4PzWUJ0RpjmS
-   g==;
-X-CSE-ConnectionGUID: vOXh5j9cQhOmAsm1k3D0EQ==
-X-CSE-MsgGUID: eZWHmf2dRg2MGXzDFAITcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6100930"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6100930"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:24 -0800
-X-CSE-ConnectionGUID: 8Pvq2yxmRbyZiI3nrmpmag==
-X-CSE-MsgGUID: gBvwwCPOTs6rMhVmJOJOog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="18054595"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:16 -0800
-Date: Sat, 12 Dec 2026 12:41:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax0kyTI7xO0DvpnX@ashevche-desk.local>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=YIw6JtGN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:MIME-Version:Message-ID:References:In-Reply-To:Subject:CC:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=tMGJZzw0OJkA0Lx8eGJZR4wrt2BgO4sZZtijE046PXM=; b=YIw6JtGNPo5+ek2KEu9hiyG9KO
+	H+O8IYa6pPzIKuXZC4S2bTHSOI9R3WZDodJe69k7TNzQWhr65pMBFZAGx6n34evm+B01zTN3Ys+gF
+	djO9Ka6bcqzpdEPkNP3G3+C5mxun+iQJFst2Xt1eX3+R1hALfIuHBuiCUl1abdyiEQraaFFRD+BXr
+	F2u2QSKqeH2ZDRWSPXYUplOnt/LN+Lmupa12H+4ve4KSwVneBjcU6MK+EvQ8DiD8LhqlrjDfaA3VX
+	kKautrH5ceyzoYP0kK+kFwYfoSoNGPga57R4lkn2hezj0FfVjsgQruKd+c8VMYZ/1VjiLhzCssDZK
+	1SYeg15Q==;
+Received: from [2001:8b0:10b:5:9bf6:bb8e:70c7:4677] (helo=ehlo.thunderbird.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcKbO-00000003OyH-2hxx;
+	Sat, 12 Dec 2026 10:45:18 +0000
+Date: Sat, 12 Dec 2026 10:45:15 +0000
+From: David Woodhouse <dwmw2@infradead.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+CC: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+ xen-devel@lists.xenproject.org, x86@kernel.org,
+ Sean Christopherson <seanjc@google.com>, Paul Durrant <paul@xen.org>,
+ Vitaly Kuznetsov <vkuznets@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Juergen Gross <jgross@suse.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+ Jonathan Cameron <jic23@kernel.org>,
+ Sascha Bischoff <Sascha.Bischoff@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Joey Gouly <joey.gouly@arm.com>, Jack Allister <jalliste@amazon.com>,
+ Dongli Zhang <dongli.zhang@oracle.com>, joe.jin@oracle.com,
+ David Woodhouse <dwmw@amazon.co.uk>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v13_10/26=5D_KVM=3A_x86=3A_Re-s?=
+ =?US-ASCII?Q?ynchronize_TSC_after_KVM=5FSET=5FTSC=5FKHZ?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <20261212101506.1373079-1-pbonzini@redhat.com>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-11-dwmw2@infradead.org> <20261212101506.1373079-1-pbonzini@redhat.com>
+Message-ID: <7B7A6917-12E7-45B4-BB89-572D388B9135@infradead.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,38 +80,34 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
 
-On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
-> The gameport is an ISA-era analog controller/joystick port which last
-> appeared on sound cards in the early 2000s. Its analog nature causes
-> issues with accuracy and calibration which were bothersome even in its
-> heyday, and it is unlikely that many people are choosing to use it over
-> a modern controller. Furthermore, gameport to USB adapters are
-> available which do not require specialized drivers.
+On 12 December 2026 10:15:05 GMT, Paolo Bonzini <pbonzini@redhat=2Ecom> wro=
+te:
+>On Wed, 11 Nov 2026 10:09:06 -0800, David Woodhouse wrote:
+>> The arithmetic corners =E2=80=94 a tuple sampled just before a sibling =
+opens a
+>> newer generation, the wrap-safe matching window, the zero clamp for an
+>> unrun vCPU forced onto a younger generation =E2=80=94 are documented wh=
+ere
+>> they live, in __kvm_synchronize_tsc_at()=2E The virtual_tsc_mult/shift
+>> pair is still published non-atomically, exactly as it always was=2E A
+>> KVM_GET_CLOCK issued before the resulting masterclock update is
+>> serviced still returns the correct time: the masterclock snapshot is
+>> self-consistent, and the ns it yields is independent of the guest
+>> frequency it encodes=2E
+>
+>This is 1000% Claudish=2E
 
-Okay, let's be straight: we kill one more device for retro-computing.
+There's probably *some* Claudish in there yes, from the rebasing and sashi=
+ko feedback=2E Not everything is from 2023=2E And I'm probably a little bli=
+nd to it=2E
 
-> Numerous sound drivers contain gameport support code, and the kernel
-> also contains input drivers for many gameport joysticks. There are also
-> a few standalone gameport drivers that are not coupled to a sound
-> driver. This adds up to almost 10,000 lines of code that likely sees
-> almost no use in the real world.
-> 
-> Reduce future maintenance workload and eliminate this dead weight by
-> removing all gameport drivers, documentation, and support code from the
-> kernel.
-
-I'm not fan of this series, TBH, but I'm not one who has a burden on
-maintaining this and more important to be responsible for the above mentioned
-(and not only) users to make their lives miserable.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+And honestly, I read some of my original 2023 messages about kvmclock with=
+ today's brain and I'm still slightly lost=2E A lot of it is just hard to p=
+age back in either way=2E As I said, I'll do another pass on the messages=
+=2E
 
