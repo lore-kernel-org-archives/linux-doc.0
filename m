@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070523;
-	b=vq6hhfXQH1ery5AVsXC4GoAWWfya0LYrARFiJOQIwdhAWCkV+3YQwy0haRAQhCkPWMYK
-	 40Hg2bO+9PEHiYIB7HaWf82r5a29veJkCubFccLa6RXcE4POpJBhCP3BcD5/BTvCiE3/f
-	 TFNYtF8hJxU5B0iCgWWnucPDFajP4+AEP1DCdyrFyPSRORM85Txqzt0KCtLwLySlZrZhQ
-	 jpqWsZiM0iZUwNvsziJDn7sXWx0TxggMnVYYrnFXvYIBmRzPD2yGO2ze0FYvUlHlTbauH
-	 0qrlDtAw97e5PpoO2WZBL8fS82NWhwqH0ifWsVNu6FW1aGgFBPwHEmFNk2G2j03021Q==
+	t=1797072087;
+	b=ZeWnUd2vI5yrP7CxuWmf/7t3xt8YuFvKtUkrvuyQV8Yu0KO8GkdZdbMgpJS14APjL8D7
+	 IZnqyZlDtaeSaeTvW+kniP1qjmuoT1ABAdnHzpRrbrwoFtuLoBV5JIMkw7GYpsXBjGcsA
+	 587OJ8pOAHwGMjQ5PRP5ZeaS/HjbB7n/iMYZJcUns67NGU5suOETCjMKO5UEGnvrIkzVT
+	 xJ3gc+vOXwsPWexMbzTMgUhEe54Jh+lq7JBOzB45QAzEmJasOGl6qJWurVLab0Jcwj4MY
+	 gYkarefwcJbtWaDvqWVvh8uNtKD3MqfoTVXGgaMJE8yszOE10xBBkSDBuHQ6qTB9qXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070523;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=FyH/iywsG8yHO2py4IOY7bW3xzRTM0qyCngXVxA2B1Q=;
-	b=CG3Yp9xoiT/2R1afrvdJXpiiXiFyivDFUU7mkDLaHY3uV3ijLwfUm1OAtbxyR6Osalf/
-	 hc1XusgRZTw7DeMRWeMr4tKIr65d5DsPDT7+SB74ZPI263giCtJmvyHaVj/OJPYiskCWd
-	 EJ3LXq+jTbh1PTJcPeqU8btksMxlxon0+3DQXn2jpvhO9E1F4ouktVkjvPbDvQ5qkIz2f
-	 a+e09qqkbQKfQCv7iYodZZgyw48NLP7Znbp5FDdGiU8KdmyC0QkmEeJ97XkqfYi8rp6AA
-	 ZEyRAbPKTDsP1TTimPHDAgRxgtNYsUKiUmYGIR1hFzhmfyw+7dGm6VDfjRVH2V3qqXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072087;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
+	b=rYwyO3d8Uz0a9nBu3NpdlKsGW9P6ot7H8k8DzU4u/q1/dV6mSDYC/5ZH1/DQuwRc3d9X
+	 2WimFGUNpIjE4gioijPpGfSZBozW6VMmP+jYxw0+m8HHQDeZ26+p/L+AlR0vL9nv80eUv
+	 JO5GQZKXm8DGDRCT6ZqQca3W/GPWNmp3XbvU1Yma/XmX3QJwFr81fRXVredN5F1yHgnCB
+	 rDXEXsa1CobC5Rr9W0ZjrAels86A2R7Vk7DxWB4I0cMEQQ8IvgnuqFkHeK3rBhVxSk9Mj
+	 nyq9FvWS3GPVDK5FJTmzphVmGvEjaZyaYv6+yg+tD+BbaLjD8i4OxCiAM+EA0n27RRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fQjvi2SL;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD84B606A338
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD84B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF56B606A31A;
+	Sat, 12 Dec 2026 10:41:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF56B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fQjvi2SL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797070522;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FyH/iywsG8yHO2py4IOY7bW3xzRTM0qyCngXVxA2B1Q=;
-	b=fQjvi2SLv0o+ZdTISGIT4Xc+M17jiEt18bDR8g4bCpjcP5oEkU8iOih10Kznejm34sXgCc
-	viWLXkCHy59qXaT6HyLRCFfXTb4w721pKXumMkIuTJonOYpj/m68Cl1Cib3b+Mtir0gRsK
-	b2kO1nre/ULFXtRuRwXftPPY3/HuOKY=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-463-WGvzMWq2PVmOe-MLMSgDtA-1; Sat,
- 12 Dec 2026 10:15:18 +0000
-X-MC-Unique: WGvzMWq2PVmOe-MLMSgDtA-1
-X-Mimecast-MFC-AGG-ID: WGvzMWq2PVmOe-MLMSgDtA_1797070515
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A63F2195608E;
-	Sat, 12 Dec 2026 10:15:14 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EE498421;
-	Sat, 12 Dec 2026 10:15:07 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 10/26] KVM: x86: Re-synchronize TSC after KVM_SET_TSC_KHZ
-Date: Sat, 12 Dec 2026 11:15:05 +0100
-Message-ID: <20261212101506.1373079-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-11-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-11-dwmw2@infradead.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9xyDMfA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797072086; x=1828608086;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=i0IjAxEtC8T/YXQ1Z2vWIDD14ITVrrONyEKIxLb45LE=;
+  b=T9xyDMfApC5zgLH3RqxBc7/BVL/PzqMpM+fyLPfu9P6muVDIqXL9MN1y
+   tjzHIBZ8wgEXqoDcZZnZG4PT0FM4+h6ldQ56Hl8y1ykdmTx9DJ41dtZXv
+   sjTq7D0rPMVVGnQwqEaTcFwhXatUnsAXIfST3S4MLJePwBknGr4ZrvHbr
+   usbSgjQ/zh/+BSDdXBqnCri/WIBHuQhDs/ygG1XWIIX8oJh9POxlAZVWn
+   zHqF2V3yAGbdFxr5aNjBVacu9QS5YYe9e5aMw8VxxQI3s9n7rJPyh2Asi
+   eSggbheXuZYZBlqo3l0wCsZFRSJLu4wTfGCRdVgUd5YIV4PzWUJ0RpjmS
+   g==;
+X-CSE-ConnectionGUID: vOXh5j9cQhOmAsm1k3D0EQ==
+X-CSE-MsgGUID: eZWHmf2dRg2MGXzDFAITcg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6100930"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6100930"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:24 -0800
+X-CSE-ConnectionGUID: 8Pvq2yxmRbyZiI3nrmpmag==
+X-CSE-MsgGUID: gBvwwCPOTs6rMhVmJOJOog==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="18054595"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 02:41:16 -0800
+Date: Sat, 12 Dec 2026 12:41:13 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
+	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	cocci@inria.fr, linux-parisc@vger.kernel.org,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax0kyTI7xO0DvpnX@ashevche-desk.local>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,38 +114,38 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, 11 Nov 2026 10:09:06 -0800, David Woodhouse wrote:
-> The arithmetic corners — a tuple sampled just before a sibling opens a
-> newer generation, the wrap-safe matching window, the zero clamp for an
-> unrun vCPU forced onto a younger generation — are documented where
-> they live, in __kvm_synchronize_tsc_at(). The virtual_tsc_mult/shift
-> pair is still published non-atomically, exactly as it always was. A
-> KVM_GET_CLOCK issued before the resulting masterclock update is
-> serviced still returns the correct time: the masterclock snapshot is
-> self-consistent, and the ns it yields is independent of the guest
-> frequency it encodes.
+On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-This is 1000% Claudish.
+Okay, let's be straight: we kill one more device for retro-computing.
 
-+	/*
-+	 * Setting the current frequency again is a no-op, as documented
-+	 * — unconditionally, including a frequency the hardware could
-+	 * not honour at vCPU creation (which commits it regardless):
-+	 * re-running set_tsc_khz() would turn the documented no-op into
-+	 * -EINVAL.
-+	 */
-+	if (!init && !freq_changed)
-+		return 0;
-+
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks. There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-And this also makes me want to puke. :(  I cannot even parse it,
-sorry I can't be constructive here.  *When* could the frequency
-be such that the hardware could not honor it, and what does it
-mean to "commit" it?
+I'm not fan of this series, TBH, but I'm not one who has a burden on
+maintaining this and more important to be responsible for the above mentioned
+(and not only) users to make their lives miserable.
 
-Paolo
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
