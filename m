@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082954;
-	b=XLQ+98Zjnd94w+1DKXrScTm/83cyy4gNmqdxP4y65H1eksNXnrVgs3WRs83d7NVz/B4K
-	 b21FcNTp1nQfDMiE+cBoK8xim/StFul7//U40lBNz8O5R/9kvP5FpzPHI60PpcuPOQDr+
-	 nQgt2EjgzN8RX+jgGxJ0OMLhUjwVkW5AooAHyaztIEKwQYvmk8wPTYaNoGuvihsu/egnu
-	 7Lk0SR0qcgR6xm8g8IjEKaLebPyuhaIV2tB/ZQpC4n16WMqhQtg5vL9ijTgT6dP4/pBNU
-	 pDSIsogEXcbNWMx82V4gEexzFZTYQaA7dnNk3J4yS2jbXPaIh58SRT4X9Hwxo9pif1w==
+	t=1797082956;
+	b=Rv7QW9m6st+myOCR0x+IAvrJZcwFA0LH4o4ww0i0aO7LPe5cV6B6LECKmgvI1fCuEnex
+	 Yp+n1FVSLdI5kmQIMJ3nNaY0xuTdoT61iRwn7v18wa0uWWg9RMSwPgRbB5MRfMYMXFJOL
+	 VqLZPJHr3KaYpCxcjr4fgroXyaBZl5GDr3xPKh9bK5NKSxxed1ExhX8WY8Mb8VjuIinSC
+	 BHi+VB7ALMuiG+vg+CEmaAhWYsd1yaGeaIzmXJuW/eMy8lsRAKKe/oE3OuVBvWOShwEw2
+	 CglaahET9LwFwO7cKpHn+Pj45AC86lBOHRZiPsDIB7rR4miuxybSE+L8fcxO8dcX4Tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082956;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1D03oEefHjNfuGc7mXqyQ7kWh317ZcplZ/OtO9/uKks=;
-	b=4A1XzuuaJdBaU/A5IhgKgtwwgyrxkGhnEfoJ2FQq4hXOvzpDNQ7AYWQnwviMN9IzS1Sp
-	 z6kqtGFODsdiCBlhD9+Ii1kF2T83QO9Cy5ggd+qyngHY7fK3YDo2ZB0aN4vwbCefBm0y1
-	 IAHcyr1tvv6AKXO7eVBhYQr7AEmtQ5RkINiPvYQoo+GiOEXrkLp6jwqUgQMrG3eh/Nkok
-	 zc/e6JZko92byassczhg2s5Jb62KSRk7hNwAAGv8jid9KgIzniD30mNWeUBrL10tc1TZz
-	 EE0ZLSk+6hSYzVokENWJ4vGtZ6TWZy702vpAQq2QfjiIxO8QlBRjsC1V+5WfEuR3cEg==
+	bh=lZDXWHOpqm+tH3s3tg9Wl7CnQdmMt47kqAQ243eqmVM=;
+	b=0BEucoNIaa+hMgkVQ77LP8WCOrDUAXgdILRvW+Wr1vOBD8JxHlqiRTuO93l4viHcUeYe
+	 QfMMstgFRxx8mofPqaAmenXFc3mzAxK2nHvQJ6nM8bs7W27mmStAdE5hDjm3sjZeTHsce
+	 t1kyix73g44Jv4jpmSXgTlWv4IazUn79m6d5GBjcjUcYWeu+VfJQJdiasL7t9PM6PwKHE
+	 6Q2kJ1CHUTOCREtYJyrHaicjsE6RXnGnbUr/6fP2E4d6P2HcrOOVbe/Gtdr6sJqdjIUah
+	 Zwl8Fda3/W+WQgOiGRobmph3sqcL1kk2vm9rb1mhHjO3N1sN6phWEJS3a9jBikZ3EHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdDgZhK9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIgtNzDF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6B7606A692;
-	Sat, 12 Dec 2026 13:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83884606A688;
+	Sat, 12 Dec 2026 13:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdDgZhK9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIgtNzDF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082953;
-	b=26I1oUsoBWqSngENaHdOVnHA6ByK5TRwyEgHbRcLvbWnlUpgntR0g66q+KTFQBzT6a0H
-	 ztBe7ImD0Fn7w9ZstYViwJd3gkkXc9CWVVeG9JFa0UWr2/mSzOUmInnk548DjBTBwQWC+
-	 xxZol9ggb7YBvkh5oCUWPGS72XYm0ahmgOZshziaphKvYjWi84G7Gtcf3OgyYkhU29Jh5
-	 YMXuoLJT9lex/+uta7aXgrRlNHO0SSY1Z+pzzI1+c0VifxUK2YpO6StHnwSm/0wVMC9xS
-	 7yzspKsGGvJjcWszQT1HhGrQSYPqKBls4ve8+w+qDa7fDLNp3I5niqMiiKcZYzLNfzw==
+	t=1797082956;
+	b=pRlp8M7vaL/dxVpG39vBEiKS9VQI5V8tIjR7MoVgZOzU/o2eLJb75Z7LnQTsFUpOiyqG
+	 JFIvyfhNCjRIHtvwzTilf9txoroupRc1Z7G4vaJQw/9/Hg7lcSXvMnHnD3t7lP91SUVZD
+	 lx3G568U9rYYDNslV4YczSPvWq86I96FiSRiymBqVtsMmopmLDQXgmAXkaGwbntZ/+wCb
+	 +pCIdccWtbOXrDgP3JQjlai68gqMH9ayFOZUpLqlcVkhF/mXiU5STDf9p4XiulKasyr6+
+	 BCB+wVD3TVWpveTZfYykP/ck21sE40nrzgie6Ecdf56BrUsdQynvg9NiE3BpyfMZD4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082953;
+	c=relaxed/relaxed; t=1797082956;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1D03oEefHjNfuGc7mXqyQ7kWh317ZcplZ/OtO9/uKks=;
-	b=NPh017SMIKQ95mRODHJ0XVZIEaFHxdikOwMVaEnSiOQLJvmXYzvz7DPavrv4yS9L+WvE
-	 sMkV9uZAt9AtGRc48pMwyEBRGuXtkDq01/2CAB/4woRRZSTcde3F54yK3Zimci3N0PxNT
-	 fyFxcftlMDL5i45Yd/w00Zl1XGRUXAQOdclssrvR7w3V28eVHM/FQLlqNDYJqpOKf/gIK
-	 ADbCpb6GVFSNOPTasEZ5dYyIPcW/SpYy+dDXUQmW9g782/QAJgv16nud+O9PuVBFZE9LC
-	 RXvO5qWX4bWFv5y4rwzFnUgD/2nO4SQjxfJlwCmL3Bmi8K3aN1jHP/VjBBfAvtTfPsA==
+	bh=lZDXWHOpqm+tH3s3tg9Wl7CnQdmMt47kqAQ243eqmVM=;
+	b=gMqt2c9M6MuhDojgcMqEz8GB+saHnDNQCd7dZt4LXOgmBOzJmIf4sm6jBQTajvybBj2u
+	 DW/R+QT3ZZZHeKGSmVfZDMEbNg9kypECXgW5QozCjdU0M/lxTEOv11eW+zuY0NO67Ly9w
+	 TRuuJvU/pbD0coG5Ky+r9q+aOIsXA8DnYWZJHJStu/kWVrosOJSi/QVuptqqO3xx5hdG4
+	 J2bxhC+Ee1O9oQCix0VDLOzIgUhBTIxhbb8tCa/lIP/OPKh5lWdKLM+/336dcysHp0A5D
+	 2Wyncv0zlyvcmmw+a5SD040tU1Kk3rCjOVX44i/kt/NEBfyFBh64aO8li4ndZ0l1ccw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 45A221F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id EDB431F01562;
 	Sat, 12 Dec 2026 13:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082953;
-	bh=1D03oEefHjNfuGc7mXqyQ7kWh317ZcplZ/OtO9/uKks=;
+	s=k20260515; t=1797082956;
+	bh=lZDXWHOpqm+tH3s3tg9Wl7CnQdmMt47kqAQ243eqmVM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HdDgZhK9c6gR2F05RFmaEEznWxpa4nWK1oonrLmmtLGVd2j4Y2fXd0PI8Wdnqk7ey
-	 F5j18x+fFkd8jECsqQZRnKx6ZtZNI7+oQn8tWwk10cMOSjMJBLw2SdOaL7HEKClCqx
-	 yzuKe4pSTPplN2j+I28S7IxloS0CU8wMtcHKeCCLPLEQ/43f2rXJP+3Cr+AXTgIIAy
-	 rgWxKtAonhYRA5mAafpyweQTHbl5etLYI4sKF+a48izzln2BZ3II2WOuEeqGeV8cP1
-	 d0FbUAaR3GMqp6SUStk1E1Y1CusNUKx9Gdg4W3gpm0IhZX6U+3ThUke5CBKkjATCHV
-	 j/afSQlv9RuXw==
+	b=HIgtNzDFFQbdqL6I8xXnO268OFZDDE08e4uMcYV7nZUIpaEYdiqV8mIdArxlXPPe2
+	 IGPqbeHIx8ynb5IOJUhqC4RiYAzPFVs8ZRvZqTFvP1TIZsb5EnoIOr/Ubp1hJcsUJx
+	 pnN/mqoLC6PdAiCTcAlfPmfHNJYkzv45Slqx0FC33gVL+rVcNaXDdCFbxG87fKnESI
+	 ItVL7YNB6qOF/pZlhKlFeMhl7Ocjz2pxAgRdYQytlugqk4r2cpDBZyhCNJ6Bvhn1//
+	 vnfMM1fIcaqGaZ6wPkQInKBfXr7vTXSmhpLmsA5a/UJDpZi/ahA0+XvhhTF8nMeIi7
+	 ybUX7wsTymcCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C65FE52EAD;
-	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3250052EB5;
+	Sat, 12 Dec 2026 13:42:32 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 22:42:12 +0900
-Subject: [PATCH v35 03/16] ALSA: pcm: add an optional reset operation under
- the stream lock
+Date: Sat, 12 Dec 2026 22:42:14 +0900
+Subject: [PATCH v35 05/16] ALSA: virtio: Recover PCM state after a failed
+ start
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-3-01f61ec0cdbd@gmail.com>
+Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-5-01f61ec0cdbd@gmail.com>
 References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
 In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
 To: linux-sound@vger.kernel.org, 
@@ -96,11 +96,11 @@ Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com,
  linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
  Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=8488;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=12045;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=tNZzhLOF75O4Qm3WZrw7X+5Xdzs0n0H7dohbQ98TOmQ=;
- b=FzJxcgZ27moU809Tx2wt15ec1I4RH8x8CNq9mnMMlSLFnf514OqohwShdDPi7whTNd+JTkTU9
- 1QfkpNGHqeBBy8MNhM277smiYGLsY5wJX4RD3Z6NsP7zIY73NmFkUZC
+ bh=+mrEk/G3C4zz3fcWDgz7dwt8FkiIEDnPtnUww4w08EY=;
+ b=wJHsJQvHfFG5agG1G5SKt2nNAtOudMMLSCRIRgSPRHPHVAW34aqcd/AeHqqEtp9g62lARYGry
+ Ai4KalwWCynA59D8zpH1APCFtol0v/H5WDCLQC0EVCG1bluOo+PCQDV
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
@@ -111,219 +111,337 @@ Content-Transfer-Encoding: 7bit
 
 From: Joonho Lee <mynameisjune111@gmail.com>
 
-A driver may need to synchronize private capture accounting with the
-common RESET pointer observation and the core's position rebase.
+Capture trigger queues I/O messages before PCM_START. If the START
+message cannot be allocated or sent, transfers may remain queued, and
+ALSA does not invoke the action undo callback for the failed trigger.
 
-Add an optional reset operation called under the member's stream lock.
-Expose snd_pcm_lib_reset() so the callback can retain common pointer and
-time handling. On zero return the core completes that member's rebase
-before unlocking it. Drivers without the callback retain the ioctl path.
-The operation is also used after a successful prepare.
+Mark the stream stopped and disable transfers for every failed START
+path. Arm runtime->stop_operating so sync_stop releases pending I/O and
+prevents prepare, hw_params, or START retries until release succeeds.
 
-Zero permits the position rebase; it does not promise XRUN recovery. A
-negative return skips the core rebase, so a callback returning an error
-must leave coherent pointer state even after partial work.
+Latch a transfer XRUN in both playback and capture, and schedule the
+existing period worker so a running or draining core stream sees the
+pointer error. When playback START fails during drain, the driver marks
+pending messages for release. The ALSA core still determines the DRAIN
+return value and linked-start rollback.
 
-Linked RESET and prepare stop at the first error without rollback.
-Earlier callback members may already have completed. Legacy members keep
-the existing post_action policy. Applications must recover the group
-after partial failure before relying on shared positions.
+The stopped flag is shared with ACK callbacks that can run without the
+ALSA stream lock. Protect every stopped access with vss->lock. Read the
+pending message count under the same lock in open and hw_params. In
+sync_stop, decide whether RELEASE is needed and mark the stream stopped
+in one locked transition; leave it stopped when release or draining
+fails.
 
-This adds an internal kernel operation and no userspace ioctl or layout.
-Out-of-tree modules using snd_pcm_ops need to be rebuilt.
+Always cancel elapsed-period work in sync_stop, even when no RELEASE is
+needed.
 
-Rebase appl_ptr once under the stream lock in the reset path.
-Keep explicit RESET playback silence processing and
-leave prepare-time filling to the normal START path, preserving samples
-written and rewound after prepare.
+Record the RELEASE obligation after successful PREPARE and clear it as
+soon as RELEASE succeeds. If the subsequent RX wait fails, retry that
+wait without submitting RELEASE again.
 
+Fixes: da76e9f3e43a ("ALSA: virtio: PCM substream operators")
 Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- include/sound/pcm.h     | 20 ++++++++++++++++++
- sound/core/pcm_lib.c    | 30 ++++++++++++++++++++++-----
- sound/core/pcm_native.c | 54 ++++++++++++++++++++++++++++++++++++++++---------
- 3 files changed, 90 insertions(+), 14 deletions(-)
+ include/sound/pcm.h           |   2 +-
+ sound/core/pcm_native.c       |   9 ++--
+ sound/virtio/virtio_pcm.h     |   6 ++-
+ sound/virtio/virtio_pcm_ops.c | 111 ++++++++++++++++++++++++++++++++----------
+ 4 files changed, 93 insertions(+), 35 deletions(-)
 
 diff --git a/include/sound/pcm.h b/include/sound/pcm.h
-index bb54646b7..1f212c3e1 100644
+index 1f212c3e1..3f6e89ad3 100644
 --- a/include/sound/pcm.h
 +++ b/include/sound/pcm.h
-@@ -77,6 +77,25 @@ struct snd_pcm_ops {
- 			     unsigned long offset);
- 	int (*mmap)(struct snd_pcm_substream *substream, struct vm_area_struct *vma);
- 	int (*ack)(struct snd_pcm_substream *substream);
-+	/*
-+	 * Optional RESET operation, also used after a successful prepare.
-+	 * Called with this substream's PCM lock held; atomic streams must not
-+	 * sleep. Do not reacquire the PCM lock through snd_pcm_lib_ioctl().
-+	 * snd_pcm_lib_reset() provides the common pointer update under this
-+	 * lock. The core completes the position and appl_ptr rebase before
-+	 * unlocking a successful member.
-+	 *
-+	 * Return zero to let the core complete the position rebase. As with
-+	 * the legacy RESET ioctl, zero does not guarantee recovery from XRUN;
-+	 * callers must still handle the stream state and subsequent I/O errors.
-+	 * On a negative return the core does not finish the rebase, so the
-+	 * callback must leave coherent pointer state even after partial work.
-+	 *
-+	 * Linked RESET/prepare stops at the first error without rollback. Earlier callback members
-+	 * retain their completed reset; legacy members retain the existing
-+	 * post_action policy. An error does not guarantee unchanged state.
-+	 */
-+	int (*reset)(struct snd_pcm_substream *substream);
- };
+@@ -436,7 +436,7 @@ struct snd_pcm_runtime {
+ 	wait_queue_head_t tsleep;	/* transfer sleep */
+ 	struct snd_refcount refcnt;	/* refcount for draining, etc */
+ 	struct snd_fasync *fasync;
+-	bool stop_operating;		/* sync_stop will be called */
++	unsigned int stop_operating;		/* sync_stop will be called */
+ 	struct mutex buffer_mutex;	/* protect for buffer changes */
+ 	atomic_t buffer_accessing;	/* >0: in r/w operation, <0: blocked */
  
- /*
-@@ -1217,6 +1236,7 @@ static inline void snd_pcm_set_sync(struct snd_pcm_substream *substream)
- {
- 	substream->runtime->std_sync_id = true;
- }
-+int snd_pcm_lib_reset(struct snd_pcm_substream *substream);
- int snd_pcm_lib_ioctl(struct snd_pcm_substream *substream,
- 		      unsigned int cmd, void *arg);                      
- void snd_pcm_period_elapsed_under_stream_lock(struct snd_pcm_substream *substream);
-diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-index 1626dcc55..ef7649b02 100644
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -1768,14 +1768,26 @@ int snd_pcm_hw_params_bits(const struct snd_pcm_hw_params *p)
- }
- EXPORT_SYMBOL(snd_pcm_hw_params_bits);
- 
--static int snd_pcm_lib_ioctl_reset(struct snd_pcm_substream *substream,
--				   void *arg)
-+/**
-+ * snd_pcm_lib_reset - Reset the pointer while holding the PCM stream lock
-+ * @substream: PCM substream
-+ *
-+ * Context: PCM stream lock held. The caller must not hold driver locks
-+ * acquired by the pointer or XRUN callbacks.
-+ *
-+ * Update a running stream through the ordinary pointer path. Other states
-+ * start at zero. Pointer errors keep the existing RESET return semantics;
-+ * a zero return does not imply recovery from XRUN. For linked streams,
-+ * XRUN handling may drop and reacquire the PCM stream lock.
-+ * This helper does not update appl_ptr.
-+ *
-+ * Return: zero.
-+ */
-+int snd_pcm_lib_reset(struct snd_pcm_substream *substream)
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 
--	guard(pcm_stream_lock_irqsave)(substream);
--	if (snd_pcm_running(substream) &&
--	    snd_pcm_update_hw_ptr(substream) >= 0)
-+	if (snd_pcm_running(substream) && snd_pcm_update_hw_ptr(substream) >= 0)
- 		runtime->status->hw_ptr %= runtime->buffer_size;
- 	else {
- 		runtime->status->hw_ptr = 0;
-@@ -1783,6 +1795,14 @@ static int snd_pcm_lib_ioctl_reset(struct snd_pcm_substream *substream,
- 	}
- 	return 0;
- }
-+EXPORT_SYMBOL(snd_pcm_lib_reset);
-+
-+static int snd_pcm_lib_ioctl_reset(struct snd_pcm_substream *substream,
-+				   void *arg)
-+{
-+	guard(pcm_stream_lock_irqsave)(substream);
-+	return snd_pcm_lib_reset(substream);
-+}
- 
- static int snd_pcm_lib_ioctl_channel_info(struct snd_pcm_substream *substream,
- 					  void *arg)
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index e84207e7d..d91fad819 100644
+index d91fad819..11325e9a1 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -2017,26 +2017,60 @@ static int snd_pcm_pre_reset(struct snd_pcm_substream *substream,
+@@ -642,8 +642,7 @@ static inline void snd_pcm_timer_notify(struct snd_pcm_substream *substream,
+ 
+ void snd_pcm_sync_stop(struct snd_pcm_substream *substream, bool sync_irq)
+ {
+-	if (substream->runtime && substream->runtime->stop_operating) {
+-		substream->runtime->stop_operating = false;
++	if (substream->runtime && xchg(&substream->runtime->stop_operating, 0)) {
+ 		if (substream->ops && substream->ops->sync_stop)
+ 			substream->ops->sync_stop(substream);
+ 		else if (sync_irq && substream->pcm->card->sync_irq > 0)
+@@ -1577,7 +1576,7 @@ static void snd_pcm_undo_start(struct snd_pcm_substream *substream,
+ {
+ 	if (substream->runtime->trigger_master == substream) {
+ 		substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_STOP);
+-		substream->runtime->stop_operating = true;
++		snd_pcm_request_sync_stop(substream);
  	}
  }
  
--static int snd_pcm_do_reset(struct snd_pcm_substream *substream,
--			    snd_pcm_state_t state)
-+static void snd_pcm_rebase_reset(struct snd_pcm_runtime *runtime)
- {
--	struct snd_pcm_runtime *runtime = substream->runtime;
--	int err = snd_pcm_ops_ioctl(substream, SNDRV_PCM_IOCTL1_RESET, NULL);
--	if (err < 0)
--		return err;
--	guard(pcm_stream_lock_irq)(substream);
- 	runtime->hw_ptr_base = 0;
- 	runtime->hw_ptr_interrupt = runtime->status->hw_ptr -
- 		runtime->status->hw_ptr % runtime->period_size;
- 	runtime->silence_start = runtime->status->hw_ptr;
- 	runtime->silence_filled = 0;
+@@ -1642,7 +1641,7 @@ static int snd_pcm_do_stop(struct snd_pcm_substream *substream,
+ 	if (substream->runtime->trigger_master == substream &&
+ 	    snd_pcm_running(substream)) {
+ 		substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_STOP);
+-		substream->runtime->stop_operating = true;
++		snd_pcm_request_sync_stop(substream);
+ 	}
+ 	return 0; /* unconditionally stop all substreams */
+ }
+@@ -1828,7 +1827,7 @@ static int snd_pcm_do_suspend(struct snd_pcm_substream *substream,
+ 	if (! snd_pcm_running(substream))
+ 		return 0;
+ 	substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_SUSPEND);
+-	runtime->stop_operating = true;
++	snd_pcm_request_sync_stop(substream);
+ 	return 0; /* suspend unconditionally */
+ }
+ 
+diff --git a/sound/virtio/virtio_pcm.h b/sound/virtio/virtio_pcm.h
+index a45d1ef6b..be0004a3b 100644
+--- a/sound/virtio/virtio_pcm.h
++++ b/sound/virtio/virtio_pcm.h
+@@ -26,13 +26,13 @@ struct virtio_pcm_msg;
+  * @hw: Kernel ALSA substream hardware descriptor.
+  * @elapsed_period: Kernel work to handle the elapsed period state.
+  * @lock: Spinlock that protects fields shared by interrupt handlers and
+- *        substream operators.
++ *        substream operators, including @stopped.
+  * @buffer_bytes: Current buffer size in bytes.
+  * @hw_ptr: Substream hardware pointer value in bytes [0 ... buffer_bytes).
+  * @xfer_enabled: Data transfer state (0 - off, 1 - on).
+  * @xfer_xrun: Data underflow/overflow state (0 - no xrun, 1 - xrun).
+  * @stopped: True if the substream is stopped and must be released on the device
+- *           side.
++ *           side; protected by @lock.
+  * @prepared: Device PREPARE succeeded; protected by @lock.
+  * @preparing: ACK gate during driver prepare and teardown; protected by @lock.
+  * @suspended: True if the substream is suspended and must be reconfigured on
+@@ -60,6 +60,8 @@ struct virtio_pcm_substream {
+ 	bool stopped;
+ 	bool prepared;
+ 	bool preparing;
++	/* Successful PREPARE still needs RELEASE; protected by lock. */
++	bool release_required;
+ 	bool suspended;
+ 	struct virtio_pcm_msg **msgs;
+ 	unsigned int nmsgs;
+diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+index 83dd7ca78..3891cc543 100644
+--- a/sound/virtio/virtio_pcm_ops.c
++++ b/sound/virtio/virtio_pcm_ops.c
+@@ -116,6 +116,17 @@ static void virtsnd_pcm_close_ack(struct snd_pcm_substream *substream,
+ 	}
+ }
+ 
++static void virtsnd_pcm_start_failed(struct virtio_pcm_substream *vss)
++{
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		vss->xfer_enabled = false;
++		vss->stopped = true;
++		vss->xfer_xrun = true;
++	}
++	snd_pcm_request_sync_stop(vss->substream);
++	schedule_work(&vss->elapsed_period);
 +}
 +
-+static int snd_pcm_reset_substream(struct snd_pcm_substream *substream,
-+				   bool for_prepare)
-+{
-+	struct snd_pcm_runtime *runtime = substream->runtime;
-+	int err;
-+
-+	if (substream->ops->reset) {
-+		/*
-+		 * Complete this member before releasing its PCM lock. A later
-+		 * linked member may fail; RESET has no group rollback operation.
-+		 */
-+		guard(pcm_stream_lock_irq)(substream);
-+
-+		err = substream->ops->reset(substream);
-+		if (err < 0)
-+			return err;
-+		snd_pcm_rebase_reset(runtime);
-+		runtime->control->appl_ptr = runtime->status->hw_ptr;
-+		if (!for_prepare && substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+		    runtime->silence_size > 0)
-+			snd_pcm_playback_silence(substream, ULONG_MAX);
-+		return 0;
+ /* Keep completed RX data valid while RELEASE drains the device queue. */
+ static void virtsnd_pcm_block_ack(struct snd_pcm_substream *substream)
+ {
+@@ -148,7 +159,7 @@ static int virtsnd_pcm_open(struct snd_pcm_substream *substream)
+ 				      SNDRV_PCM_HW_PARAM_PERIODS);
+ 
+ 	scoped_guard(spinlock_irqsave, &vss->lock)
+-		vss->stopped = !!vss->msg_count;
++		vss->stopped |= !!vss->msg_count;
+ 	vss->suspended = false;
+ 
+ 	/*
+@@ -250,15 +261,28 @@ static int virtsnd_pcm_hw_params(struct snd_pcm_substream *substream,
+ {
+ 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
+ 	struct virtio_device *vdev = vss->snd->vdev;
++	unsigned int msg_count;
++	bool stopped;
+ 	int rc;
+ 
+ 	virtsnd_pcm_close_ack(substream, false);
+ 
+-	if (virtsnd_pcm_msg_pending_num(vss)) {
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		msg_count = vss->msg_count;
++		stopped = vss->stopped;
++	}
++	if (msg_count) {
+ 		dev_err(&vdev->dev, "SID %u: invalid I/O queue state\n",
+ 			vss->sid);
+ 		return -EBADFD;
+ 	}
++	if (stopped) {
++		dev_err(&vdev->dev, "SID %u: stream release failed\n",
++			vss->sid);
++		scoped_guard(pcm_stream_lock_irqsave, substream)
++			snd_pcm_request_sync_stop(substream);
++		return -EBADFD;
++	}
+ 
+ 	rc = virtsnd_pcm_dev_set_params(vss, params_buffer_bytes(hw_params),
+ 					params_period_bytes(hw_params),
+@@ -310,8 +334,19 @@ static int virtsnd_pcm_prepare_device(struct snd_pcm_substream *substream)
+ 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
+ 	struct virtio_device *vdev = vss->snd->vdev;
+ 	struct virtio_snd_msg *msg;
++	bool stopped;
+ 	int rc;
+ 
++	scoped_guard(spinlock_irqsave, &vss->lock)
++		stopped = vss->stopped;
++	if (stopped) {
++		dev_err(&vdev->dev, "SID %u: stream release failed\n",
++			vss->sid);
++		scoped_guard(pcm_stream_lock_irqsave, substream)
++			snd_pcm_request_sync_stop(substream);
++		return -EBADFD;
 +	}
 +
-+	err = snd_pcm_ops_ioctl(substream, SNDRV_PCM_IOCTL1_RESET, NULL);
-+	if (err < 0)
-+		return err;
-+	guard(pcm_stream_lock_irq)(substream);
-+	snd_pcm_rebase_reset(runtime);
+ 	if (!vss->suspended) {
+ 		if (virtsnd_pcm_msg_pending_num(vss)) {
+ 			dev_err(&vdev->dev, "SID %u: invalid I/O queue state\n",
+@@ -353,6 +388,7 @@ static int virtsnd_pcm_prepare_device(struct snd_pcm_substream *substream)
+ 
+ 	scoped_guard(spinlock_irqsave, &vss->lock) {
+ 		vss->xfer_xrun = false;
++		vss->release_required = true;
+ 	}
  	return 0;
  }
+@@ -397,33 +433,40 @@ static int virtsnd_pcm_trigger(struct snd_pcm_substream *substream, int command)
+ 			guard(spinlock)(&vss->lock);
+ 			if (vss->preparing || !vss->prepared)
+ 				return -EBADFD;
++			if (vss->stopped) {
++				snd_pcm_request_sync_stop(substream);
++				return -EBADFD;
++			}
+ 			if (vss->direction == SNDRV_PCM_STREAM_CAPTURE)
+ 				rc = virtsnd_pcm_msg_send(vss, 0, vss->buffer_bytes);
+-			if (rc)
+-				return rc;
+-			vss->xfer_enabled = true;
++			if (!rc)
++				vss->xfer_enabled = true;
++		}
++		if (rc) {
++			virtsnd_pcm_start_failed(vss);
++			return rc;
+ 		}
  
-+static int snd_pcm_do_reset(struct snd_pcm_substream *substream,
-+			    snd_pcm_state_t state)
-+{
-+	return snd_pcm_reset_substream(substream, false);
-+}
+ 		msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_START,
+ 						GFP_KERNEL);
+ 		if (!msg) {
+-			guard(spinlock_irqsave)(&vss->lock);
+-			vss->xfer_enabled = false;
+-
++			virtsnd_pcm_start_failed(vss);
+ 			return -ENOMEM;
+ 		}
+ 
+-		return virtsnd_ctl_msg_send_sync(snd, msg);
++		rc = virtsnd_ctl_msg_send_sync(snd, msg);
++		if (rc)
++			virtsnd_pcm_start_failed(vss);
 +
- static void snd_pcm_post_reset(struct snd_pcm_substream *substream,
- 			       snd_pcm_state_t state)
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
-+
-+	if (substream->ops->reset)
-+		return;
- 	guard(pcm_stream_lock_irq)(substream);
- 	runtime->control->appl_ptr = runtime->status->hw_ptr;
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-@@ -2086,14 +2120,16 @@ static int snd_pcm_do_prepare(struct snd_pcm_substream *substream,
- 	if (err < 0)
- 		return err;
- 	pcm_qos_req_update(substream, period_to_usecs(substream->runtime));
--	return snd_pcm_do_reset(substream, state);
-+	return snd_pcm_reset_substream(substream, true);
++		return rc;
+ 	case SNDRV_PCM_TRIGGER_SUSPEND:
+-		scoped_guard(spinlock_irqsave, &vss->lock)
+-			vss->suspended = true;
++		vss->suspended = true;
+ 		fallthrough;
+ 	case SNDRV_PCM_TRIGGER_STOP:
+-		scoped_guard(spinlock_irqsave, &vss->lock)
+-			vss->stopped = true;
+-		fallthrough;
+ 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+ 		scoped_guard(spinlock_irqsave, &vss->lock) {
++			if (command != SNDRV_PCM_TRIGGER_PAUSE_PUSH)
++				vss->stopped = true;
+ 			vss->xfer_enabled = false;
+ 		}
+ 
+@@ -454,26 +497,38 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream)
+ 	struct virtio_snd *snd = vss->snd;
+ 	struct virtio_snd_msg *msg;
+ 	unsigned int js = msecs_to_jiffies(virtsnd_msg_timeout_ms);
+-	bool stopped;
++	bool need_release;
+ 	int rc;
+ 
+ 	virtsnd_pcm_block_ack(substream);
+ 
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		vss->xfer_enabled = false;
++		need_release = vss->release_required;
++		if (need_release)
++			vss->stopped = true;
++	}
+ 	cancel_work_sync(&vss->elapsed_period);
+ 
+-	scoped_guard(spinlock_irqsave, &vss->lock)
+-		stopped = vss->stopped;
+-	if (!stopped)
+-		return 0;
++	if (need_release) {
++		msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_RELEASE,
++						GFP_KERNEL);
++		if (!msg) {
++			scoped_guard(pcm_stream_lock_irqsave, substream)
++				snd_pcm_request_sync_stop(substream);
++			return -ENOMEM;
++		}
+ 
+-	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_RELEASE,
+-					GFP_KERNEL);
+-	if (!msg)
+-		return -ENOMEM;
++		rc = virtsnd_ctl_msg_send_sync(snd, msg);
++		if (rc) {
++			scoped_guard(pcm_stream_lock_irqsave, substream)
++				snd_pcm_request_sync_stop(substream);
++			return rc;
++		}
+ 
+-	rc = virtsnd_ctl_msg_send_sync(snd, msg);
+-	if (rc)
+-		return rc;
++		scoped_guard(spinlock_irqsave, &vss->lock)
++			vss->release_required = false;
++	}
+ 
+ 	/*
+ 	 * The spec states that upon receipt of the RELEASE command "the device
+@@ -487,6 +542,8 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream)
+ 	if (rc <= 0) {
+ 		dev_warn(&snd->vdev->dev, "SID %u: failed to flush I/O queue\n",
+ 			 vss->sid);
++		scoped_guard(pcm_stream_lock_irqsave, substream)
++			snd_pcm_request_sync_stop(substream);
+ 
+ 		return !rc ? -ETIMEDOUT : rc;
+ 	}
+@@ -575,7 +632,7 @@ static void virtsnd_pcm_transfer_failed(struct virtio_pcm_substream *vss)
+ 	vss->xfer_enabled = false;
+ 	vss->stopped = true;
+ 	vss->xfer_xrun = true;
+-	vss->substream->runtime->stop_operating = true;
++	snd_pcm_request_sync_stop(vss->substream);
  }
  
- static void snd_pcm_post_prepare(struct snd_pcm_substream *substream,
- 				 snd_pcm_state_t state)
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
--	runtime->control->appl_ptr = runtime->status->hw_ptr;
-+	/* The reset callback path already completed this rebase under the lock. */
-+	if (!substream->ops->reset)
-+		runtime->control->appl_ptr = runtime->status->hw_ptr;
- 	snd_pcm_set_state(substream, SNDRV_PCM_STATE_PREPARED);
- }
- 
+ /* The caller holds the PCM lock, also used by DROP and state transitions. */
 
 -- 
 Git-157)
