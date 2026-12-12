@@ -1,90 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074882;
-	b=CLjLyOkpJZjZolS+e7N18tazWiqZsWvtgo++2Bhy/rcNmU6Obta2cljPojbbQykUs4jc
-	 p+OXcz2fLe3InzDFJgBOJhpyJETFFxeivyhKXQrjDzvKz3AjxG+p8NrsBDAacQNYQ3v9r
-	 YHF8tzdqGuTw2eIoya689ae257FQaotO16JY4bppjzFhSuHADW2MSiuGDy2K3r7i19D7Y
-	 eIPNyr8k6sg3DQAeXTnCJxaW4DdUJrBz+tHRy4IL/T1ac3+GUtB/Rvkkf3XoViPKv8Nht
-	 4YH2jLI9IrZCpX9buevBcLnWgnQVWHstDU8vbaaFHNt42tDL3xA4XTLqTmDaWPchgYg==
+	t=1797076520;
+	b=ufC7Mkr5Za5OAi1z8zUrqMP5U8Xz8EVjSV+PU/vtXJ0nx1sWw6SiXV4S1bSQrEilDDLR
+	 AqzVvgtUqYI/ou52KR+D7Bz8lLualU0pA8QqyIYORXQLjggtrXq5Tg8FZ4uOYjrDIkTDt
+	 rV8GXdO4K0Qe2MJrJStiCjfYQIZ1NzAik/pD53w7moJq2G198B7XoNchZM6ojc8n2Scgt
+	 DqSN3nTMKY5cXcybI3ZnMMQ6E1iSqjPpaUCtW3UWVtnELci0ync3ENXC7qQz4HdmgDrtY
+	 LwLQQ5bHM/YHsS0ugyT4epChAa3I0JZRvUZPhivNtVqmSdiF5dmeOtdDSTR8mwC+gPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074882;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
-	b=xHKDhZe0UxsSuXdi9/qX3lj/9MYBpFneo3TVctvXCH4zisZ+SHkPZCENySsTBmioMFAC
-	 Dsq/3w4O2j+2ljs3ZL+bxEk8YrF3YqwTwZsuc1CLIICh5+3qDIromxTuVTdHVGZA0qIMW
-	 tfGfwsz3BhCiRC9VdvptBBD9iG6G9PLYlYn9zuzExLpBeKUMhCY0ooZjsPed4Xs1MdukX
-	 MiCa+pFPjAt5vSyw2Z7FX5DeKf18/STHVwBhFu8Woe7G7FrdB1RjnMVetqxZCnl95Jkgt
-	 Q+IMdNAAP+SBfdiiCTKVL7q8jzpF9uizNJF0m/NIKXPK5pcCvCS3w9ccmHj0qzuUyXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Su0OQ3iDvcrGvokgZBxKf0t/0NIdkxUYTtfoHD3/M9Q=;
+	b=SHYzpvhJIuNPGlp/HDLSSmlc/JWdY/cQo/bQNKnCI9i9wgu8BTcrkmkZkA4IYXzNjWtX
+	 5J9UqRvTuflLOr6wCvmXXwOTwUTtuokRPyk/2MULaD3MseVXbI1dLOzIRkAwDcwn9JRel
+	 yiR0mcYakK2vrYWPXykh0P0pGsdHcld8CmdNbzGNgEvd8aLYc1KwJTtoNuKqf/Wc6yiHl
+	 dg+3zRDKS5BXp8dRzY+f2l869gtJsBDLvxGhd8gbV+rdf/7m7fnvx8ku4ReDONE2FkJey
+	 LWU7UpeK+ACqb5VR3ZHdm/rs8uJQztSErjSwkEbI8t7e8/x86NZtBgxLaA/dunVLqPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3BEYson;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCAC606A32D;
-	Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCAC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396C2606A31D
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 11:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3BEYson
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so2344399e87.1
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 03:55:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074882; x=1828610882;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
-  b=VgEXlk3YdJRQ/gKQvNdI0+tJXw1FSUrFQd3QnShqLw4s6jH4Lh6j3oKK
-   hZtbyoeQyM2k9BzrVQwil0a2VxxVO5F1PSR7BHDutDMGjTvS7qkAh8OEk
-   DKL++BEPj4cDU6EIjTNkYquB1CwelJkAguUdrf+VNDwQAKV8snsLKUJKD
-   HHGxCRJE4f1iypJPlk2vJEvp935bE9v1BhhhwUZS4CBzFLyd+Du9FwgOW
-   oSR1/8vk7sI1Cw2BXEinGJ/c3oukG/ZoPM91Qh7fpFNglAHtjUZPyDkys
-   iNwCnnq6WI4RXqjgp828N6DQvf9dp0wwVjtGrUnwOC3+SzbZr+r/D74ch
-   w==;
-X-CSE-ConnectionGUID: na2G7iBmTnmt6U/bqjJ2MA==
-X-CSE-MsgGUID: rz5qYE/HQSWKiCCfHvDV5A==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36655159"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:28:01 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21479]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 5194c375-c2c3-4732-b908-67209dd69632; Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
-X-Farcaster-Flow-ID: 5194c375-c2c3-4732-b908-67209dd69632
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:28:00 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:27:57 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 23/23] nitro_enclaves: Time the wait for the device to turn off by the clock
-Date: Sat, 12 Dec 2026 11:14:13 +0000
-Message-ID: <048b048e427f7c3885abe34ba0503ea6af7587a5.1797067714.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062400.git.graf@amazon.com>
-References: <cover.1797062400.git.graf@amazon.com>
+        d=gmail.com; s=20260707; t=1797076518; x=1797681318; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Su0OQ3iDvcrGvokgZBxKf0t/0NIdkxUYTtfoHD3/M9Q=;
+        b=Q3BEYsonWTEPEbFAng7wJ3sTWqOki8+UNJo2Fk68LwAhzakro23FPMGKtMJ0q9OiZZ
+         MPWiVnq2SHf3Ox98CQZEgAgBeEYa3GTrozbelAvSAZpdsoxaebjcU8ZwZvhkHS62t+y+
+         RP6CUU55DGSh1eispFI2C50nJE/cDq1Egev6bFq2m9x3ZUFugfktnJ4WZZILFmFjd2YN
+         adnJInvb9tymPi9RJ5noUGDe866K8lifMo74jaLu+eXV2/MSYgAOR2uO+yqgGzm8B6Fx
+         crtRjHyzvBxpeJoWIs9dWvXBsIutBy7NWRWFHzd9s8kIGSLovkiY1nv6SpPb68esYoCQ
+         Oh2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797076518; x=1797681318;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Su0OQ3iDvcrGvokgZBxKf0t/0NIdkxUYTtfoHD3/M9Q=;
+        b=mULJynqRLYycwAczIz/ezrcvJ+Na24QsfCC5hJ4DOELjg40PJWHIrF7E+38lJU0Xns
+         PpMFn+LhloWfDgvRCjgstUZ6D39DA6v+RefHXlPPjLmEmK5pCRxcTnAwBlK7L6qhGLJV
+         fYPuJPVNE230nEN53Emw9u+dWwQdWNtTGG6V0MJ4Js/KDlIN8MICBbLBjsWpCMwfJkdG
+         XqC5mrYIVbyZCO9Ofm7NHDGapd8FtbxAKrGuYmxepdjs5xKuptndR+bB05TCk4DHymMx
+         jq1jnjCc8oSYNpK7bI7LboXzgrUOaGYQ4mWTO5gspVHZCEu9CY8T48cjDhMzNK9Zm3+l
+         oYPw==
+X-Forwarded-Encrypted: i=1; AL+hErGsT9xwc4v5OQ4IkHshsOKnuhON6PD+YfMwzlWNcM1WZ56iz8rNhmw9gnE1Zl2TjGr2WE5NYXDagyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5r12G5eZF83q6npv0CjYbAaOvBIjh7vnEF9CYqiXcCLvGvRjS
+	wPHiai+wUfno3sQciOWaWVkDLjbHO4320FFeYUAXU1MHtSBQj3KnFn3B
+X-Gm-Gg: AZFdTZfUBj0cNONPmVdvWrYwsXInXYVGIA3bJJmvvYffyaCb4oA0qfQAH5SrEXip1Il
+	5G5xLFfoOBiCOUgJxaK7vLAhWxWFexSV6LN1jdUyltvGjs9EvxK+XmlDzyaEp1XxtBwO8KS65he
+	nrl4P3v3iYaMxF1ONTXgwEh9bDpt2Ow0qvYKBQpjhGcTA+xBic2u0Gkp0FwB4h7T06nlZM5Adxd
+	6jwftJ5qJVT8f9XHkJzKkl4qnjrVyfZsgp8o7eyrJF0a17uBK1SzVde3UWiaTVH0o1N9VzunDg0
+	UIPh+OnKIZStwoe2od0+qV3ViaR1KHynaM3YvH7pfPR/y7nOrTzTs6VsalCEsAwSSppP1Dwi4k+
+	Ec6Ht+aso3o8+zkOtlr07tBbFvq6soT96fqbqmQlr8mgrtr7beNCBalTmLKjF4pXEDOVY+MJJP2
+	QWjwyutq5fSHAOr8v5ViXc0xN3/5frNfcXcKXLpGBBcZsvFHxfUaUn/wKBYdSpuwqTtawHIgyGX
+	5TqPgIDqfumqVC32AtW5UsY9hcwNDLEkuGjX9cknzCZXnQStgd/Pze3oPu+wpPl1GwGwjixpo2Y
+	LzS2NBosp1TB/MQzW8nZtyNJmlPhwawqTj9z49q/1+XjdSMAEF7ZsgwKU3MDj4WoWeVoQmHnqWu
+	VsSg/RGP3J3Q8iO99El4lBq8zUCmCDWfXE6lFWFI=
+X-Received: by 2002:a05:6512:3411:b0:5c1:ae60:9b12 with SMTP id 2adb3069b0e04-5c518980588mr199425e87.60.1797076518145;
+        Sat, 12 Dec 2026 03:55:18 -0800 (PST)
+Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afabb1esm54801e87.41.2026.12.12.03.55.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 03:55:17 -0800 (PST)
+From: Rupesh Majhi <zoone.rupert@gmail.com>
+To: andriy.shevchenko@intel.com
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Eddie James <eajames@linux.ibm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Lucas Stankus <lucas.p.stankus@gmail.com>,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Petre Rodan <petre.rodan@subdimension.ro>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux@analog.com,
+	linux-doc@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	crofts@kernel.org
+Subject: Re: [PATCH v5 1/8] iio: core: move iio_get_debugfs_dentry() kernel-doc to the C file
+Date: Sat, 12 Dec 2026 13:55:14 +0200
+Message-ID: <20261212115514.163679-1-zoone.rupert@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ax0n1YxSozFGoDs1@ashevche-desk.local>
+References: <20261212095408.134360-1-zoone.rupert@gmail.com> <20261212095408.134360-2-zoone.rupert@gmail.com> <ax0n1YxSozFGoDs1@ashevche-desk.local>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,77 +114,19 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Unbind, shutdown and the next probe give the nitro_enclaves device
-NE_DEFAULT_TIMEOUT_MSECS, 120 s, to turn off. The device turns off only
-once it has stopped every enclave and scrubbed its memory, which can
-take as long as a single ENCLAVE_STOP. ne_pci_dev_disable() also counts
-the wait in 10 ms steps of msleep_interruptible(). At HZ=100 each step
-sleeps two jiffies, so the wait takes 240 s, and with a signal pending
-it does not sleep at all.
+On Sat, Dec 12, 2026 at 12:54:13PM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 12, 2026 at 11:54:01AM +0200, Rupesh Majhi wrote:
+> > + * Returns: The debugfs directory of the device, NULL if it has none, or an
+> > + * error pointer if debugfs is not available.
+>
+> Hmm... The last one you mean when CONFIG_DEBUG_FS=y and for some reason debugfs
+> is unavailable? Is it even possible situation?
 
-Allow the device NE_FREE_TIMEOUT_MSECS, 10 minutes, as for ENCLAVE_STOP,
-and poll the register with readx_poll_timeout(), which keeps a ktime
-deadline.
+Yes, with debugfs=off. debugfs_create_dir() then returns ERR_PTR(-EPERM)
+for the "iio" directory, iio_device_register_debugfs() only checks that
+for NULL, and the device directory ends up with the same error pointer.
 
-Kiro, an AI coding assistant, found this while timing an unbind on
-hardware.
+I'll reword it to "or an error pointer if it could not be created" in v6.
 
-Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 6cb0b11e217ba..2ccc1bb1bf40e 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/delay.h>
- #include <linux/device.h>
-+#include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -550,8 +551,7 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- {
- 	u8 dev_disable_reply = 0;
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
--	const unsigned int sleep_time = 10; /* 10 ms */
--	unsigned int sleep_time_count = 0;
-+	int rc;
- 
- 	iowrite8(NE_ENABLE_OFF, ne_pci_dev->iomem_base + NE_ENABLE);
- 
-@@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- 	 * state is not immediately set to disabled and going through a
- 	 * transitory state of disabling.
- 	 */
--	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
--		dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--		if (dev_disable_reply == NE_ENABLE_OFF)
--			return;
--
--		msleep_interruptible(sleep_time);
--		sleep_time_count += sleep_time;
--	}
--
--	dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--	if (dev_disable_reply != NE_ENABLE_OFF)
-+	rc = readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
-+				dev_disable_reply,
-+				dev_disable_reply == NE_ENABLE_OFF,
-+				10 * USEC_PER_MSEC,
-+				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
-+	if (rc < 0)
- 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
- }
- 
--- 
-2.47.1
-
+Rupesh
