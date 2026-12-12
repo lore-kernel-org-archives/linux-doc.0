@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111132;
-	b=V6RuGrkWREZH4tqL32aTwy4Xurx8s84CLARhbYEAkuuSJ8Bi3s0ePl3hM/tefiqtosUQ
-	 XsJSTL2v71Cfsq5cQTFXagcDJ5RZgeQmlrJaIdJChincgEumL2K8o8FgtulUjnHAtfQkg
-	 Tvfx15077Gezdy3JR0x0W8OC2uNe5GSnxUCBAvOK6MAXsVavsvHY2Nf81MVfjUTZ1aMiF
-	 NcAQPglTHBvlYZTyY5QIyC7g0OHwo5pBDENuZA3N3naA/gf9N870D0JL1PQB7E5buaFH7
-	 bwwp0UtiOFeG8b5QWoCFc4aKq067kKxAe6Pd3gQKhPONHDItLAa2noShonxME6dkWAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111132;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pnAhFd/CkKh4Ffqn07QTlRQ1e4ZHibDwfo275cslkP8=;
-	b=otlsuNYHyCSDjgBCMu/rRLRDW4HIZBJMM3EF6vB37ZBrk57GZ2uG7xkQRFCi6B05XcVH
-	 6J7J3qokKgKMxxEwqqhlvB1u1pwnyFlh7BfkIokW9ixnhrpaLqIYqAXth6yBq5cTqqdZY
-	 zYAN9/6hVKQuEQHDx2fPEF3JIoPwPx7EwpXgoe642oixJPGFERQUmPYRqzY4CsMMEm3ZT
-	 u3VIHC8L1ZJbq1cp+NtnHPrZck3msYXghtTyf0m53Qh056YZ2wj7rz17q8NqHRR2PZ9Qh
-	 7DH8K0qO/0qLgIydAWazpSIgY8OnBmLWkEUmjfwz6yfzrl4uU1slNOzcuYHf+46+KkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keqqRDmK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797114043;
+	b=UCggTn+5bebshpYuggqrBdpqOHUzPPZ71R9j83ZEkV0kx/5581Ih4+p7mLY5pTaxVh5Z
+	 V1t/s7Ou0tF8adUbYzeBxyBcJFBGvVH9qHbWoN9uFtLvOXBpsNvXK2ZcTo0AP0bqqdOSY
+	 RYMsrj0Bxta3gYzr8uULKAFuwwKjSJ3as9beFXjVSXa2tihF90vUvp8BIxnKE1tW6HGOo
+	 0yKElOxA8Ocz+LdG7bcZfNFO5LufAF1GkyA6YAlGHK0vfiHcgqTxKvT0/XfpY3YSGnFS7
+	 M7EIAkyXNo5X4qibfSr2FFSI+oOA1z3VwuVZeu1PDz7XoCTA75N/ijhgESmv+8Q9BQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hUg3QaBc4UBEdurYjTX4MP1hGgpzf9jP0y8NLr6+cTM=;
+	b=mcXKRxi8NSqaIU8l167VLPhg9Kixn+mcxrczgOzG6zgHMrPtPwKsnw8zpdiqK5Xqsa0D
+	 hp38CXBJQviV+yyn8S5sB6xcc2YHP+oxmO22R/+s8VvpkSqgj8n7eRmRYrXfS4ZDt6bc0
+	 aXPcIcp+uTs0h2CE/IK0+h8vx3AGwcEKAJTL1+XJp6O/h/nsSQ8X5fyH7180gPLeZ5hzw
+	 4sLpzEkiT3MTW4yfb4QzTsB2Y9A26teUQml+sjSPPsWB3SZPTNBhad1QumhKOLqRcx2c1
+	 4FwRnqPKCXqvVozlvdx8kHxQctQNrqG8pyxTSzsH/McaCoOOHyDoOo4Fy2+hPHylo7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiy0UmPr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B15606A687;
-	Sat, 12 Dec 2026 21:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F178606A31A
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 22:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F178606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keqqRDmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CADF1F00936;
-	Sat, 12 Dec 2026 21:32:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797111132;
-	bh=pnAhFd/CkKh4Ffqn07QTlRQ1e4ZHibDwfo275cslkP8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=keqqRDmKt5aP+CjsQVwDq4sY7WZyBlebgLMvduygwprvV1dLGKgG3afKepvWrbGVO
-	 AaAUUqFUVc9okpo6or4tYEBR0qjU8doFrptYnZGkp0HhOJV100DwZr5gKr9i5yy7Pn
-	 KBbIyij48rOXTaSBdzsl/bp73VsHVygW+r64bnYqDNC0AcCR6cnCZZYq8dt1hEJDLP
-	 SL+GH2JKgxpYOdQToWMGjsWFP4HqYyY4+Ta/pVj5O0eHfA1W3HdLvAfLOZZ83ykCig
-	 HD7FjiKyOEt05Do/1wjYCvurcn/2dBYZFz/tJeINTu1Qssq0f15HwI4ssmgTzb8O8x
-	 JYLG64WQqM7OQ==
-Subject: Re: [PATCH net-next v8 2/4] net: add dev->bql flag to allow BQL sysfs
- for IFF_NO_QUEUE/lltx devices
-From: netdev-bot+sashiko@kernel.org
-To: simon.schippers@tu-dortmund.de
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org
-Date: Sat, 12 Dec 2026 21:32:11 +0000
-Message-ID: <179711113106.3136.15092323523589870852@kernel.org>
-In-Reply-To: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uiy0UmPr
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921d59aa5d2so13493246d6.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 14:20:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797114042; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YQJhqdP8iTOH5YiFR5sTmTauxnBlmYD6+A2bnxSVYOgsGmJktxH3Yxsi9JOM8lTtWM
+         Xv+PMhCVVGLTQmXqBg0G9R4060QP4y7NU1HIZ5XbzD7s4FpWV0OWsiGPK2AYYTCmTUm1
+         7xd9sWcmRNvXxJm9ErX3oVslM3lRoyrbEen5ZdHFadIVArBNbnoJSIXIX1Xd2yk/d66p
+         WhenbGkAXhRHPtbRhCQuef/YMomWn4BkZ+VqME00wjCfuH7GP/D3ewALWFjQQXG5xz2K
+         q2F4S2L0a0xYXLnTqMcBm3MoPoFv3dSuWsbcXEdHs/rDZr+LQZpOCvKbKd3I4WEJvvVi
+         k4Uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hUg3QaBc4UBEdurYjTX4MP1hGgpzf9jP0y8NLr6+cTM=;
+        fh=yBwNHXqZ918/LkFRPcey5EOOYh4vFXIli3UCfU06myM=;
+        b=StNf7DSSDJpLD/bkxGGuzKmNfGY2cQItSRi8ZfaLbxBAthIqZBh7dmDSfW96OFgVWo
+         aVh9q+rHdeN8RMpwl6IIc86WxBniCJVKxUgS6CVVCXYLm7JS3IKWfjuvK/faHd2ZMEQo
+         BBEob+g9qjB0KouNjOIPdck8IhPAampZiFnJ9Q/Q7Kxbu1hKYlAtHU5XuqnyTiv10wBY
+         +dXDmtin2VYZnPbsqnQ+jI0osK/v8sDSUgWmngUBsCerjO81S/37SBIxUCv6YMlsNkko
+         SdbOJdLMRYq9fouYfn+VHr+MqP+swa+dEEi8DvQh1HcdEgEeebzlFK59bb62/VVjyQmt
+         aJ9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797114042; x=1797718842; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hUg3QaBc4UBEdurYjTX4MP1hGgpzf9jP0y8NLr6+cTM=;
+        b=uiy0UmPr/lnXtg1eUM3a9zahEqX3eKAUw0X/eThJ4qU4K2YRroaNXK8cJVTsXfDwJd
+         m1lsXcsU/5kCc4td2yibpAj+aEjNlh/u4eBVdHeuJJBKy9S03FKKPH8yrfnVJy/aR63f
+         PWCK68SBo8Lss4G4CaNWURc/J7MsXFsSZO/dUyAzzxc64NoKwjjGf24DpkkyZXQ9q+f3
+         VtJ/Apte5aYj/t1PLDnAEMLSIUL6LMHKQsjoTWT7HEvqEHAeKN8qpIfNS1BIREaMdsjF
+         GNY6McPgkWSeEV2ITHpKXXhpEabGrFncoLW25POrcPpTkkbTV5Vlv5sVLYbXKb7JOnGz
+         ny8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797114042; x=1797718842;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hUg3QaBc4UBEdurYjTX4MP1hGgpzf9jP0y8NLr6+cTM=;
+        b=uBbgfemnDGOptj4f9BvI7Ueij32NhdmJCPu59hqiop3Pb7PkIFHA7PzEt+JrpnT0Pb
+         ZKPQy2PTXMjPfKSLJJ6+SoaAdSY4LNJR1yhNSk+pRdeT/gHJ15Ayczv7tZrQOn6AluGU
+         DPcTC2/gkpcCDRVSAJNHTeazmEeCVazUrQRnWIwW2HRiYSr9MYc1hrRqDPT+cazuj0fL
+         G+klJYQ2G7KW/UgXdpbB1jUqQZA2WOswbKmtCssAGJkIFOV2zkACG2EF8AbF/XvdBzXu
+         aawmQtrKmzeT1rlOG+UEo/ulNoUxyRql2yAExq7RBPpn97sZ9k25ddJ61vvq4NN5R5l5
+         WWsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEUisHulDkalFIzzLmXi833APFELVyDAaU7dw+4bDwNGzuujWuvfbal8FiU1cHIbMpqCOfCBPzjAxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXnqfgGwFtOOTKM90SE+l2c4iBerItMpB2EcQTafegaWhw3rkD
+	2c6zNoOYVdx3DKEJswkyN9A+R9vAGQFFnxoWEN6B40/a/ByGQjBi36RiKELR306vgSZyQO1UGPn
+	7ouwc+7n8DfMs3BFmnN6snnLHbBqLF5Q=
+X-Gm-Gg: AZFdTZfyXZr9HrJcRhrvfH8e986nJaTK+C+mtTq8kXBeRJ1uC3iUexrCLSTmuN3MklQ
+	5hyI+xzpz7b387OJ+4dc69PiA/pNfpkJ2MDaoEn/CqZrpYfwfGGE8Ne2T18tXkFJbJI3Usn8Usg
+	PlTGegZm6iisnrd/N7ys1Wyc7dXcmgWa3MNSZSzVpOXnA6vGbWCaCSzuiH1p9Mmi2SYob0nvHng
+	mEIyXSbqWum3R6Dv+cBSo8ILIe1rDWimTO6jOWxhbwls6p2Xy5K1G94NP4rl8ZYHHdRehWrTvup
+	IwUSKG5OFig9qHsmGBfdR7g6ob74zSh0u3/yBikWdas2lP/q65k27p6ACPKvqJaiRABUjQn8fA3
+	o+tFLu1g+DssjEwN72PGCqg+ZvllzNcyGtelLHb1YHIWgxClXmWB8o0deUP1y8EVId9pA7dHW5p
+	SlmnPfaOj4WUVjUz2+RHF2WiyOv4qbnMAOohJMv7uI8QAVdpjUJNABTftIIq8UFEcEVRIwiWjNQ
+	fGMX+wbUND+foteQfp6ClzAXqurG6Z7gspRl4pWhVrudBdE3BOiQg==
+X-Received: by 2002:a05:6214:cc7:b0:923:b553:86f2 with SMTP id
+ 6a1803df08f44-923fc09b71cmr39878606d6.31.1797114042451; Sat, 12 Dec 2026
+ 14:20:42 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,115 +106,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261206060420.26543-1-alyssongleyson.dev@gmail.com>
+In-Reply-To: <20261206060420.26543-1-alyssongleyson.dev@gmail.com>
+From: Daniel Pereira <danielmaraboo@gmail.com>
+Date: Sat, 12 Dec 2026 19:20:31 -0300
+X-Gm-Features: Aa3M54r1vJY6b6oVIgTrbvHPxCJvKIHQcno_PAbwbzmM0VWeZRsGfO_nhIeGoZY
+Message-ID: <CAMAsx6ePF-KKCodEic+FybBfTovixfKn1X5h2tj4DPeuLzQ8yw@mail.gmail.com>
+Subject: Re: [PATCH v2] docs: pt_BR: process: debugging: Translate the kgdb.rst
+To: alyssongleyson.dev@gmail.com
+Cc: corbet@lwn.net, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sun, Dec 06, 2026 at 03:04:20AM -0300, =C3=81lysson Gleyson da Silva wro=
+te:
+> Translate Documentation/translations/pt_BR/process/debugging/kgdb.rst
+> into Brazilian Portuguese and add it to the debugging index.
 
-Low priority / nit picks for your consideration:
+This is still the path of the translation itself. The original is
+Documentation/process/debugging/kgdb.rst.
 
-- [Low] Concern: the new dev->bql flag has no writer in this commit, so
-  the override in netdev_uses_bql() (net/core/net-sysfs.c) is dead code.
-- [Low] Concern: netdev_uses_bql() is evaluated three separate times, in
-  netdev_queue_add_kobject(), tx_queue_change_owner() and…
-
---
-
-net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-
-This adds a bql bitfield to struct net_device. When it is set,
-netdev_uses_bql() skips the IFF_NO_QUEUE/lltx exclusion, so the
-byte_queue_limits sysfs group is created for those devices. The check
-is still gated on CONFIG_BQL.
-
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 694b6d29f6807..d59ed08e89891 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-
-[ ... ]
-
-> @@ -2537,6 +2538,7 @@ struct net_device {
->  	 *	upper and can't be replaced or removed through this device.
->  	 */
->  	unsigned long		xdp_from_upper:1;
-> +	unsigned long		bql:1;
-
-[Severity: Low]
-This isn't a bug, but nothing in this commit sets dev->bql. Until a
-driver sets it, the new override branch in netdev_uses_bql() can't be
-reached.
-
-Later in the series, "veth: implement Byte Queue Limits (BQL) for
-latency reduction" sets it in veth_setup():
-
-drivers/net/veth.c:veth_setup() {
-    ...
-	dev->lltx = true;
-	dev->bql = true;
-    ...
-}
-
-That gives the flag its user. Could the changelog mention that the veth
-patch is the intended consumer?
-
->  
->  	struct list_head	net_notifier_list;
->  
-> diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
-> index 5c0402389c6d1..33561b46b592c 100644
-> --- a/net/core/net-sysfs.c
-> +++ b/net/core/net-sysfs.c
-> @@ -1977,10 +1977,16 @@ static const struct kobj_type netdev_queue_ktype = {
->  
->  static bool netdev_uses_bql(const struct net_device *dev)
->  {
-> +	if (!IS_ENABLED(CONFIG_BQL))
-> +		return false;
+> +Uso::
 > +
-> +	if (dev->bql)
-> +		return true;
+> + kgdboc=3D[kms][[,]kbd][[,]serial_device][,baud]
 
-[Severity: Low]
-This isn't a bug with the current users, but netdev_uses_bql() is
-evaluated separately at three points, and it now depends on the
-writable dev->bql bit.
+The literal blocks are still not copied unchanged. This one and about
+20 others still have tab + 6 spaces or 8 spaces instead of the single
+tab in the original (the sysfs echo lines, "$3#33", "kgdb", etc.).
+Please copy them from the English file as they are.
 
-The group is created in netdev_queue_add_kobject():
+> + a menos que voc=C3=AA tenha um proxy que divida a sa=C3=ADda do console=
+ entre um
+> + programa de terminal. Um proxy de console possui uma porta TCP separada
 
-	if (netdev_uses_bql(dev)) {
-		error = sysfs_create_group(kobj, &dql_group);
+With "e o depurador" gone, "entre" has only one side. Maybe "um proxy
+que envie a sa=C3=ADda do console para um programa de terminal".
 
-Its ownership is changed in tx_queue_change_owner():
-
-	if (netdev_uses_bql(ndev))
-		error = sysfs_group_change_owner(kobj, &dql_group, kuid, kgid);
-
-And it is removed in netdev_queue_update_kobjects():
-
-		if (netdev_uses_bql(dev))
-			sysfs_remove_group(&queue->kobj, &dql_group);
-
-If a driver flipped dev->bql after the tx-<n> kobjects exist, these
-results could disagree. In that case sysfs_group_change_owner() could
-run on a dql_group that was never created, return -ENOENT, and trigger
-a WARN during a netns move.
-
-The only writer at the end of the series is veth_setup(). It runs from
-alloc_netdev_mqs() through setup(dev), before register_netdevice(), so
-none of the code in the series can hit this. dev->lltx and IFF_NO_QUEUE
-follow the same unwritten convention of being set in setup().
-
-Would it be worth noting in the @bql kernel-doc that the bit has to be
-set before register_netdevice()?
-
-> +
->  	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
->  		return false;
->  
-> -	return IS_ENABLED(CONFIG_BQL);
-> +	return true;
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208190531.72492-1-simon.schippers%40tu-dortmund.de
+Thanks,
+Daniel
