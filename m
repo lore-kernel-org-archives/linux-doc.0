@@ -1,85 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079646;
-	b=DemONVOMk+zR18BBaLfCUbt47Gu3IB+vg3qJ7o60gYH0dhcwtMRMmNO1n5xKK4i268zG
-	 3rV9oI+Cy+fCxIwsgNApBg+Pi6XBHqhAwq1jQ8KgXeUNCxb8romCH09vOgR4u0s2tkqtq
-	 krSBPS4bG47QBYMW3/jSxvsjdABcgm8XUNufjvu2l/ladvO4ORl25M8BYq1P2dpB/ri2E
-	 xq15VPQC7bT9om+jZ3WylEgcGFJ5aBbU0TLEhJM0+4QC1HvabhpdDcuYhkqgLZMpLgXSE
-	 fNsKgcfVxEyuHkoNKNJHpkrXBakjB1sv7dgaJI2rIj9OaxdtAbfI2RMnIL+zPxpWq1A==
+	t=1797080483;
+	b=Urbh3Ar/pbE4Z91dNkfsN3OLwaEC446MFfk+lxZ4R304I+GkArjSOsBDVRuF1BmAW0T0
+	 rSVCstAKRWdIz7tjZ6DWUSlnwc/G3zLJ4aTL2pruHYYhaNU8fUJt7TG1llGbPJhT1bHs8
+	 2K/eZwY7XVSb2wjYmv4j0zTVOEqz70IpICcBM3VgVGsSFG//5eIoA37hy4WyNdpTFNpo3
+	 I1yrjR694pA44UBJicbM0t8TVX7sAeXaWjmTbeZo/dowTT5RKtWH7HYcdqc4xtb0Zf+Uw
+	 DdPB5ayyfR5Ntl19EAwg1hVKXiNcxEE/IHz4/QmhQyCG4mscAXiWtJiUo/z/DsqjY3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079646;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Axv8pZXVAx7RHkud4/Ot86tBW6IxiPDfqVBZCfdQLMI=;
-	b=R34XY1dki3jPzAIagjoWmJROGiYp0hBBvrdi8uxad3q+i8HD7UVIkGeg6q7eMbi1sphg
-	 S8Y5ADGTcocuPOi4XEhfm1hkyE1kv330fk0cB8+NeKCEMEOrx5qUlpG2ajHupXaMKQ1LR
-	 Pa0WG4Dguw2kM3MmsvM0ZKqsXDsGaa0QD7t/UlGTm4Lm40ppONbWfIQOqF2gqBtlwRVnM
-	 /Ckz+6flvOMzulBhRW32rr5WzOv3msYy4umeumN6UMC2Cex6VTMSfLMX6hsqY+HqE0PTn
-	 xRxNPmDpI/5cyiZT5983nHzLoG655aEcmeYpkmnpzGZpqnFIcS9IHXiYKuoW8JElC7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080483;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4h02hGvv3nxPQXulVmgRWXIR1hafxJeMpaDYKnZW528=;
+	b=F924tv9DAF+5+ksQNJf2x0iPkL+zIjv6HuPUNmAe2P5pax7Owr0OVcMsLe3Qwn6sm+NV
+	 zfY85gpTyLUP392OSWJMN+ExozYTy1VzJyGWJSz3vOxvFjW1VE5PYrLbNSapMwa4V2riN
+	 Ui2RzxfHGIj1/tDrfvgpe6j2iTxckPESMzvR04AMwEcblGvzhDAwf3mTk9dQda6by14dp
+	 C+PEWc3JJVs0LucLSc9FkXECC6VXOGNYzK7lGBJhUVXCA4mwHlqQMmvUYqRljIzW/GkxV
+	 F9Y21imjhSzwDrZK6Rbf/jfXw4901MV5GUjVUxDY0TYiApzUGxPXuRyRPfIYtUBrNog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OetaukU3;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D6D860A2613;
-	Sat, 12 Dec 2026 12:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6D860A2613
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y;
+	arc=none smtp.remote-ip=91.218.175.252
+Received: from mta0.migadu.com (out-252.mta0.migadu.com [91.218.175.252])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90BD606A325
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 13:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90BD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OetaukU3
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 59C4720B716E; Sat, 12 Dec 2026 04:47:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 59C4720B716E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797079641;
-	bh=Axv8pZXVAx7RHkud4/Ot86tBW6IxiPDfqVBZCfdQLMI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OetaukU3vKho4AAnYe3wkD2PzNNMcPM4499yMck443jk/HaGuQ9Ebd2rPSp/YoFoY
-	 g1evMJwW/oOp+SwQb3JslYVNvABGtql4y3uxkiZ3NPjdKg5EGNQLnuBa36JJB2LYnU
-	 BDPT7DwqetwGRlWpcSK0FleTkdUrmei/U+O8saBc=
-From: Saurabh Sengar <ssengar@linux.microsoft.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pyAII15y
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=96O0zpayffDkNddjZCjNlVJFqpE1xg3BjsDFe7bVwWI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797080480; v=1; x=1797685280;
+ b=pyAII15yJ//Q1X6ZQYkgurZXDNf6o3nS+hYyhhRh9ZNdEedKPnOxvu1cBq/iI085LSwol05S
+ f1P1Dnv51BVBTPZu7CoiNEm1JBs+l6xzZvzgiE9LTFKptmr2R19QQt8zBmdHQiY9YnfW9HRvFxJ
+ Rp9MDWyCP2yXMyEm0QSoCxhw=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9f41784cdaa66026;
+	Sat, 12 Dec 2026 13:01:20 +0000
+X-Mizu-Trace-ID: 9f41784cdaa66026
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+	Waiman Long <longman@redhat.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	driver-core@lists.linux.dev,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Zefan Li <lizefan@huawei.com>,
+	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
 	linux-doc@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	ssengar@microsoft.com,
-	srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com,
-	dwmw2@infradead.org,
-	epetron@amazon.de,
-	will@kernel.org,
-	tatashin@kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [RFC PATCH 7/7] Drivers: hv: vmbus: Use cpuhp_setup_state_parallel()
-Date: Sat, 12 Dec 2026 04:46:15 -0800
-Message-ID: <20261212124607.1623011-16-ssengar@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
-References: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
+	linux-kernel@vger.kernel.org,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
+Date: Sat, 12 Dec 2026 21:00:49 +0800
+Message-Id: <20261212130049.185644-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,101 +73,173 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3435; h=from:subject; bh=x+8y/HK61vNlGcMTIvk2g7rtprwCJhtfXLaSDnOq60E=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlnaQtnvlIXOn+Elh9yMTJx+an2N01Kwpmyz1YG19SdSzu s+j8jlIWBjEOBlkxRZa+lVlnOmr/FwedmuUJM4eVCWQIAxenAEzkbhvD/3hZ/z11mStCtRgLD1Rck3 kgWJw4yXxmX6Zy5laWgLz5KowMPS8mTXXLKpESOs6+8QV/3v0r7Fq7snbo18lPmz4zKKSNCwA=
-X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
 Content-Transfer-Encoding: 8bit
 
-vmbus_alloc_synic_and_connect() initializes the SynIC on all online
-CPUs by queuing a work item on each CPU and then waiting for all of
-them. Commit 87c9741a38c4 ("Drivers: hv: vmbus: Optimize boot time by
-concurrent execution of hv_synic_init()") added this because doing it
-on one CPU after the other made hv_acpi_init() take about 3 seconds on
-a system with 1780 CPUs. The hotplug state for CPUs coming online later
-is then registered without invoking the callbacks.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-cpuhp_setup_state_parallel() now provides the same thing: it registers
-the hotplug state and invokes the startup callback at the same time on
-all online CPUs that have reached the state, which are the CPUs
-cpuhp_setup_state() would invoke it on. Use it instead of the
-open-coded version. hv_synic_init() now runs in the hotplug thread of
-each CPU, which is also where it runs when a CPU comes online later.
+The VMA mempolicies of a process are rebound and its pages are migrated
+only for the thread group leader, in cpuset_attach_task() when the
+process is moved to another cpuset and in cpuset_update_tasks_nodemask()
+when cpuset.mems is changed. Once the leader calls pthread_exit(), it
+becomes a zombie with no mm while the other threads keep running. The
+leader is not in the taskset of an attach as it is PF_EXITING, and
+get_task_mm() returns NULL for it in cpuset_update_tasks_nodemask(). The
+other threads are skipped as they are not the leader. So nothing handles
+the mm, and the pages stay on the nodes that are no longer allowed.
 
-This doesn't change the boot time. In a VM with 640 vCPUs and the VMBus
-driver built in, hv_acpi_init() takes about 13 ms before and about 14 ms
-after this change.
+This can be reproduced on a 2-node system with cgroup v2:
 
-The conversion also avoids leaving the SynIC enabled when registering
-the hotplug state fails. Previously, hv_synic_init() had already run on
-all online CPUs at that point, and hv_synic_free() freed the message and
-event pages while the SynIC still pointed at them. On arm64, the per-CPU
-VMBus IRQ was also left enabled when vmbus_bus_init() freed it, which
-triggers a WARN in free_percpu_irq(). cpuhp_setup_state_parallel()
-doesn't invoke the callbacks when it can't register the state.
+  - A process maps a 64MB anonymous region R1 with the default policy
+    and a 16MB region R2 bound to node 0 with mbind(MPOL_BIND), and
+    touches both in a cpuset with cpuset.mems set to 0. Its main thread
+    then calls pthread_exit(), and a worker thread keeps running.
+  - (A) Move the process to another cpuset with cpuset.mems set to 1,
+    or (B) change cpuset.mems of its cpuset to 1.
+  - Check /proc/<tgid>/task/<worker tid>/numa_maps.
 
-Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+In both cases, all the pages of R1 and R2 stay on node 0 and the policy
+of R2 is still bind:0, while the worker's Mems_allowed is 1. With the
+leader alive, all the pages are migrated to node 1 and the policy of R2
+becomes bind:1.
+
+Add task_is_mm_owner() to choose the thread that handles the mm, which
+is the leader if it is alive, or the first live thread with an mm in the
+thread group otherwise. The thread list is only walked when the leader
+has exited, so nothing changes when the leader is alive. Use it in
+cpuset_attach_task(), cpuset_update_tasks_nodemask() and for
+attach_ctx.old_cs in cpuset_can_attach(). mm->owner is not used as it
+only exists with CONFIG_MEMCG, and it may be a task of another process
+sharing the mm with CLONE_VM.
+
+The result is stable in the attach path, as PF_EXITING is set with the
+threadgroup rwsem held. cpuset_update_tasks_nodemask() may race with a
+thread exiting and handle the mm twice, which is fine as
+mpol_rebind_mm() is idempotent and the pages have already been migrated
+the first time.
+
+Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
+Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 ---
- drivers/hv/vmbus_drv.c | 39 ++++++---------------------------------
- 1 file changed, 6 insertions(+), 33 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst |  9 +++--
+ kernel/cgroup/cpuset.c                  | 50 ++++++++++++++++++-------
+ 2 files changed, 42 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index c8330fffb138..dceae9af8588 100644
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -1400,48 +1400,21 @@ static irqreturn_t vmbus_percpu_isr(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2c445829e24d..970694cb4706 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2623,11 +2623,12 @@ Cpuset Interface Files
+ 	be done frequently.
  
--static void vmbus_percpu_work(struct work_struct *work)
--{
--	unsigned int cpu = smp_processor_id();
--
--	hv_synic_init(cpu);
--}
--
- static int vmbus_alloc_synic_and_connect(void)
- {
--	int ret, cpu;
--	struct work_struct __percpu *works;
-+	int ret;
+ 	For a multithreaded process, the threadgroup leader is
+-	considered the owner of the group's memory. Memory policy
++	considered the owner of the group's memory, or the first live
++	thread if the threadgroup leader has exited. Memory policy
+ 	rebinding and migration will only happen with respect to the
+-	threadgroup leader. To avoid unexpected results, non-leading
+-	threads shouldn't be put into another cgroup whose "cpuset.mems"
+-	doesn't fully overlap that of the threadgroup leader.
++	owner. To avoid unexpected results, the other threads shouldn't
++	be put into another cgroup whose "cpuset.mems" doesn't fully
++	overlap that of the owner.
  
- 	ret = hv_synic_alloc();
- 	if (ret < 0)
- 		goto err_alloc;
+   cpuset.mems.effective
+ 	A read-only multiple values file which exists on all
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index aa82080dd1fa..1da36320a9c7 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -2749,6 +2749,30 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
  
--	works = alloc_percpu(struct work_struct);
--	if (!works) {
--		ret = -ENOMEM;
--		goto err_alloc;
--	}
--
+ static void *cpuset_being_rebound;
+ 
++/*
++ * The memory of a thread group is handled by its group leader, or by the
++ * first live thread if the group leader has exited. Without this, nothing
++ * handles the mm once the group leader becomes a zombie.
++ */
++static bool task_is_mm_owner(struct task_struct *task)
++{
++	struct task_struct *leader = task->group_leader;
++	struct task_struct *t;
++
++	if (task->flags & PF_EXITING)
++		return false;
++	/* Fast path: the group leader is alive and owns the mm */
++	if (!(leader->flags & PF_EXITING) && leader->mm)
++		return task == leader;
++
++	guard(rcu)();
++	for_each_thread(task, t) {
++		if (!(t->flags & PF_EXITING) && t->mm)
++			return t == task;
++	}
++	return false;
++}
++
+ /**
+  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
+  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
+@@ -2791,8 +2815,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
+ 
+ 		cpuset_change_task_nodemask(task, &newmems);
+ 
+-		/* Rebind and migrate mm only for thread group leader */
+-		if (!thread_group_leader(task))
++		/* Rebind and migrate mm only once for a thread group */
++		if (!task_is_mm_owner(task))
+ 			continue;
+ 
+ 		mm = get_task_mm(task);
+@@ -3217,13 +3241,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
+ 	 *    cpusets to the parent cpuset.
+ 	 *
+-	 * In the former case, it is the mm setting of the group leader that
+-	 * really matters. So attach_ctx.old_cs should track the oldcs of the
+-	 * group leader. It falls back to the oldcs of the first task if there
+-	 * is no group leader in the taskset. In the latter case, effective_mems
+-	 * of child cpusets must always be a subset of the parent. So no real
+-	 * page migration will be necessary no matter which child cpuset is
+-	 * selected as attach_ctx.old_cs.
++	 * In the former case, it is the mm setting of the mm owner, see
++	 * task_is_mm_owner(), that really matters. So attach_ctx.old_cs should
++	 * track the oldcs of the mm owner. It falls back to the oldcs of the
++	 * first task if there is no mm owner in the taskset. In the latter
++	 * case, effective_mems of child cpusets must always be a subset of the
++	 * parent. So no real page migration will be necessary no matter which
++	 * child cpuset is selected as attach_ctx.old_cs.
+ 	 *
+ 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
+ 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
+@@ -3255,8 +3279,8 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
+ 		if (ret)
+ 			goto out_unlock;
+ 
+-		/* Update attach_ctx.old_cs to the latest group leader */
+-		if (task == task->group_leader)
++		/* Update attach_ctx.old_cs to the latest mm owner */
++		if (task_is_mm_owner(task))
+ 			attach_ctx.old_cs = task_cs(task);
+ 
+ 		if (setsched_check) {
+@@ -3347,11 +3371,11 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
+ 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
+ 	cpuset1_update_task_spread_flags(cs, task);
+ 
+-	if ((task != task->group_leader) || !attach_ctx.mems_updated)
++	if (!attach_ctx.mems_updated || !task_is_mm_owner(task))
+ 		return;
+ 
  	/*
--	 * Initialize the per-cpu interrupt state and stimer state.
--	 * Then connect to the host.
-+	 * Initialize the SynIC on all online CPUs in parallel and register
-+	 * the callbacks for CPU online/offline. Then connect to the host.
+-	 * Change mm for threadgroup leader. This is expensive and may
++	 * Change mm once for a thread group. This is expensive and may
+ 	 * sleep and should be moved outside migration path proper.
  	 */
--	cpus_read_lock();
--	for_each_online_cpu(cpu) {
--		struct work_struct *work = per_cpu_ptr(works, cpu);
--
--		INIT_WORK(work, vmbus_percpu_work);
--		schedule_work_on(cpu, work);
--	}
--
--	for_each_online_cpu(cpu)
--		flush_work(per_cpu_ptr(works, cpu));
--
--	/* Register the callbacks for possible CPU online/offline'ing */
--	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN, "hyperv/vmbus:online",
--						   hv_synic_init, hv_synic_cleanup);
--	cpus_read_unlock();
--	free_percpu(works);
-+	ret = cpuhp_setup_state_parallel(CPUHP_AP_ONLINE_DYN,
-+					 "hyperv/vmbus:online",
-+					 hv_synic_init, hv_synic_cleanup, 0);
- 	if (ret < 0)
- 		goto err_alloc;
- 	hyperv_cpuhp_online = ret;
+ 	mm = get_task_mm(task);
+
+base-commit: 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe
 -- 
-2.43.0
+2.34.1
 
