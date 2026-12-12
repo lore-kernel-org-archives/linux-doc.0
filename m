@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058576;
-	b=WJc2JgLy5evgy+8qQ9ulY2QHh2ct7rwDQNE0K3wojXAdZxgzKmFSpWRH5aGsszM3Gg/d
-	 JDNSaPPzsBZpOGWbxBCAqnIgc6wnRLPQomvs1thLRcH4W8GLRdB/YDoi2vrmF2+i1VL2Z
-	 tTPVPNSsG5Yl3uGbbMyUXHFRkYSZCKgju61nKc67yzlmMz/FycQLMg98xCj5p9penAP+8
-	 xF/xELRVm1l/n+vyzxOhjn1vRPuUtCCnxCb/p1bfJxRIw8yoylFBCA3EcOHCHj+6sxQBu
-	 p0lCVz2BHbHwUO1aDSIHtKaZrORCSGkKUgTWU22ohIE9zH9Ihp7xy/lle0+OzE5m5Vg==
+	t=1797058964;
+	b=2Cjgl0Io9mCf5X5F4qsOPaaYo5uq97yD+nEhKiEGIy79u5kFRVeTW+sHXt95rJzNJxj9
+	 0OO1JVtRbj6innwEkMnIHb9Bk8omrtpOLfLc9WiviCqMDGKs0n/P5fXokVzNnG3qURpyM
+	 8HHBkZK8LOI7rBKGEEypvbZ49QcrSV3LDTi0i7hIwdqhgXUF8h+4enZ4zPpaTfsqmu4rK
+	 mxm7rCr6qx4q/UwXn2+8nQ75afzZCvE8j5XFTbUBwq11GxylEOn6X6jtQK4E/edoqW0dX
+	 HJWM8fPyIU5sSKVtcqMA1lnmpPysufrpZsz/+VC+MLDb3LIA4KRXdXgSIV4faG+9Tjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058576;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=lg135GLZDVhix4Lf8z3Z2vXVwmU7x45E6wV/ttqwaeE=;
-	b=nhaVdjzar5fUl465wLixuiA6tZFM4L4H+qySfuwTXEf7Xjh7NwS1tm28rkmV+AIURk9V
-	 /H3/NfMpc96aWSOPB6GTr1kQGoQL9P2oHPjkPGj+/Aw7Dhl4Hhdm/ELPM2lBu7rIFJDTH
-	 8oLXFgD3UTtUhZQ9vaj0Fpr/Vm8GLP25zTpy6f4olgXSm6RUuZ9MqWov1NW4x4+QhHVyr
-	 nnBvXI3xzulypY6EiSHn8LkzDGLEVDYGty/YFd3K4nc5gW4+iiRVi+tY/2eSKbx4JpPnN
-	 LlqsIdkS3ahaP1pLCIPxCvqNcvx/zVR28uXxnS6r7m2VJNsU3SPcLV6QxfzIY+m32eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058964;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=qYRZebfkYxPXz+grkyONmAjE3h2htl7qXNQqAZBUO7E=;
+	b=QEJKxeWbU7RQvRol88MAmZi2noctfgaf9HxtyAewo4JFI4h7Y5Sco979bb7FASpST2Lf
+	 TwmsNvzsdWZ8oAuAty2bie1w/JR+NvXvqocLyQ6aULd+RcPyOdaS7V2Knh87svNtFRGvm
+	 jyDZslcRr+/5vmUYOzCenlSduhLHsaEhlezTx9MUNCp4YiKyAF1pKEsYHESneq5xHLtJW
+	 m+GGX8USL3SkQ/tGL5qdn/+C5LAh5B8XVQMV2cNWOQYFOR+1GccNrA/S05CiYGvuI3YwY
+	 jzGwc3nirQiioefY5IjAhwBlIW7Hg3fcae25/3tM2sDrWbTCWg5iy2O8aj+dSonzrkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UALsBf1n;
-	arc=none smtp.remote-ip=91.218.175.184
-Received: from mta0.migadu.com (out-184.mta0.migadu.com [91.218.175.184])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EQzZ+YzS;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B363606A325
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 06:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B363606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7CA606A325
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 07:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC7CA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UALsBf1n
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GD++WwVGYw/+948jnZAJ+jUR10oikQlBzqqdprf8ZzI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797058573; v=1; x=1797663373;
- b=UALsBf1nPIc0yFka9QgZczN9Au1IbYOxu5gTbTm2AeHGeZxjV8ZSIkNmfoERRViji7eFKSGm
- Zt3wuuI2KfUVJoP6OWJEvXsu4OQnT8VkJCgVa4M4dIKDwRzDJUo2ZpANbIf73oPewuEQfHxdNKb
- W6BxlFpBS3Fq8Zximn+/Zt+o=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 409433ee95fdb656;
-	Sat, 12 Dec 2026 06:56:12 +0000
-X-Mizu-Trace-ID: 409433ee95fdb656
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EQzZ+YzS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797058965; x=1828594965;
+  h=date:from:to:cc:subject:message-id;
+  bh=qYRZebfkYxPXz+grkyONmAjE3h2htl7qXNQqAZBUO7E=;
+  b=EQzZ+YzSTtOOzt3hdsF51NbUw/nEXtwoDalfPLWXmh3oneI6DKGi2ZL/
+   GlU3QB4D1rC+4snGG8HK24AGC5yTNf7CSFroKubo4iLUh7MEyyDSA6lRl
+   rOGyDnF7gf03w2p7pTz82cTy1v3bL6laOvb6hpnXYm2ouaKWFiRCF+BuA
+   wdX3uKX03ADqWrRbv1jQLg5sYYm8R/EUZL7bJZxCSpk++9YfKSnOADrH6
+   tfDa0DdB7WfhagTUDp02vEfnmzHPiRtFvUH4G99+FX5V/n43k5uk7OzDe
+   zgSxUtrsWoxfROunMSRfYtow3bhIiwjIMhkJzTMvuIokn5f764F7bKpP1
+   w==;
+X-CSE-ConnectionGUID: BhlkZqMeRjaXnQSef2hojw==
+X-CSE-MsgGUID: 4xsXtPkiS9KSHKKoOMYJ0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5980153"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="5980153"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 23:02:44 -0800
+X-CSE-ConnectionGUID: 6PR0uuScSqWbL8iuU5Cqsw==
+X-CSE-MsgGUID: Wp00B3LYTT+jQ7GunUcTRA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="15856004"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 11 Dec 2026 23:02:43 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcH7v-0000000027U-3bc7;
+	Sat, 12 Dec 2026 07:02:39 +0000
+Date: Sat, 12 Dec 2026 08:02:06 +0100
+From: kernel test robot <lkp@intel.com>
+To: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+ Bjorn Andersson <andersson@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, linux-doc@vger.kernel.org
+Subject: [linux-next:master 14822/20321] make[3]: ***
+ [Documentation/devicetree/bindings/Makefile:26:
+ Documentation/devicetree/bindings/soc/qcom/qcom,eud.example.dts] Error 1
+Message-ID: <20261212075836.ZhUWW6Gd-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -57,139 +82,29 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 5/7] mm/page_ext: allocate page extensions early for
- SPARSEMEM
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
-Date: Sat, 12 Dec 2026 14:55:51 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>,
- Chris Down <chris@chrisdown.name>,
- David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>,
- Joerg Roedel <joerg.roedel@amd.com>,
- Lu Baolu <baolu.lu@linux.intel.com>,
- Pranjal Shrivastava <praan@google.com>,
- Ketan <ketan.kishore@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Sang-Heon Jeon <ekffu200098@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Sashiko <sashiko-bot@kernel.org>,
- kasan-dev@googlegroups.com,
- workflows@vger.kernel.org,
- linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <316CDD17-C6D8-4152-81D1-E892563A39A1@linux.dev>
-References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-6-songmuchun@bytedance.com>
- <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
-To: Alexander Potapenko <glider@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+commit: 931e632655ccd9737e76a51769c2b774145246be [14822/20321] dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing
+config: microblaze-allnoconfig (https://download.01.org/0day-ci/archive/20261212/20261212075836.ZhUWW6Gd-lkp@intel.com/config)
+compiler: microblaze-linux-gcc (GCC) 16.2.0
+dtschema: 2026.10.dev9+g7453fd0b0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261212/20261212075836.ZhUWW6Gd-lkp@intel.com/reproduce)
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261212075836.ZhUWW6Gd-lkp@intel.com/
 
-> On Dec 11, 2026, at 21:45, Alexander Potapenko <glider@google.com> =
-wrote:
->=20
->> --- a/mm/mm_init.c
->> +++ b/mm/mm_init.c
->> @@ -2705,10 +2705,6 @@ void __init mm_core_init(void)
->>        build_all_zonelists(NULL);
->>        page_alloc_init_cpuhp();
->>        alloc_tag_sec_init();
->> -       /*
->> -        * page_ext requires contiguous pages,
->> -        * bigger than MAX_PAGE_ORDER unless SPARSEMEM.
->> -        */
-> We probably need a comment here noting that page_ext_alloc() must run
-> before kmsan_init_shadow() and memblock_free_all()
-> Otherwise KMSAN will silently lose per-page metadata if someone
-> reorders this later.
+Note: the linux-next/master HEAD b9e6e52465c9671bf006314041a9f8fd5277f9b1 builds fine.
+      It may have been fixed somewhere.
 
-Will do.
+All errors (new ones prefixed by >>):
 
->=20
-> This patch also obsoletes some comments:
-> https://elixir.bootlin.com/linux/v7.3.4/source/mm/page_ext.c#L55
-> (boot-time SPARSEMEM page_ext is now allocated early, before
-> memblock_free_all())
-> =
-https://elixir.bootlin.com/linux/v7.3.4/source/include/linux/page_ext.h#L1=
-4
-> (@offset is now computed in page_ext_alloc())
-> https://elixir.bootlin.com/linux/v7.3.4/source/mm/mm_init.c#L2683
-> (page_ext_init() no longer allocates tables via vmalloc)
+>> make[3]: *** [Documentation/devicetree/bindings/Makefile:26: Documentation/devicetree/bindings/soc/qcom/qcom,eud.example.dts] Error 1
+   make[3]: *** Deleting file 'Documentation/devicetree/bindings/soc/qcom/qcom,eud.example.dts'
+   make[3]: Target 'dt_binding_check' not remade because of errors.
 
-I'll fix all the outdated comments here. Thanks for your report.
-
->=20
->=20
->>=20
->> -static void *__meminit alloc_page_ext(size_t size, int nid)
->> +static __ref void *alloc_page_ext(size_t size, int nid)
->> {
->>        void *addr;
->>=20
->> +       if (!slab_is_available()) {
->> +               addr =3D memblock_alloc_try_nid(size, PAGE_SIZE, =
-__pa(MAX_DMA_ADDRESS),
->> +                                             =
-MEMBLOCK_ALLOC_ACCESSIBLE, nid);
->=20
-> This now runs before kmemleak_init(), so MEMBLOCK_ALLOC_ACCESSIBLE
-> calls kmemleak_alloc_phys() for every 128 MiB section and takes an
-> entry from kmemleak's static mem_pool (default 16000 entries).
->=20
-> On a machine with ~2 TiB of RAM, that is enough to exhaust the pool
-> and disable kmemleak permanently.
-
-Make sense.
-
-> I think we should use MEMBLOCK_ALLOC_NOLEAKTRACE here (matching
-> memmap_alloc() in mm/mm_init.c) and drop kmemleak_free_part_phys() in
-> free_page_ext().
->=20
->=20
->> +               if (addr)
->> +                       memmap_boot_pages_add(DIV_ROUND_UP(size, =
-PAGE_SIZE));
->> +               return addr;
->> +       }
->> +
->>        addr =3D vzalloc_node(size, nid);
->>        if (addr)
->>                memmap_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
->> @@ -309,7 +305,7 @@ static int __meminit =
-init_section_page_ext(unsigned long pfn, int nid)
->>        if (section->page_ext)
->>                return 0;
->>=20
->> -       table_size =3D page_ext_size * PAGES_PER_SECTION;
->> +       table_size =3D PAGE_ALIGN(page_ext_size * PAGES_PER_SECTION);
->>        base =3D alloc_page_ext(table_size, nid);
->=20
-> We are unconditionally calling kmemleak_not_leak(base) right below.
-> If we go with MEMBLOCK_ALLOC_NOLEAKTRACE above, we won't need it for
-> `base` allocated in alloc_page_ext() on the memblock_alloc_try_nid()
-> path - only on the vzalloc_node() path.
-
-This could simplify the code a bit.
-
-Thanks,
-Muchun
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
