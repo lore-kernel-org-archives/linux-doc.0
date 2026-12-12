@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069989;
-	b=Ug7dhwFm6OUCFD0nxdCKvIvDG5CK3NpAmtLov4O27ZyL+BjAwztXlQQ51QP/O31EehG1
-	 Ahbepze3MKSeUeGsjnIels7u1OwYfW6GKuikHQsjVMpYneZNWT2KpDpF/WPbYLq41Rur2
-	 IXzZ2cB0Rxb7uJX4YmuKSHMIpRy0L3tsYyL4dMm6CjlHtMIt+tdkrOfReG1ataTtH3u4q
-	 dbD70rkFLH1W2kyJulq60hwCnt65j2Hm+R+Mq/Ug6+K38KTmyImGwBC/7p0/nNgi2Oz5m
-	 RwKZF/MIfbDr0sd1RhZ5FXwAvhXlz5QtvKRMaM1y7WyNvib9Lx8HziN01ZIPjaFhbUQ==
+	t=1797069997;
+	b=fz8l7hqMDGGsJWyIbibIkqO9nN/0ipgjxc9P1BBxthjPH0kgvD+k6Owo+W3paClJGPdi
+	 GrxI9A7oowiq3QZykpjHnOXlBpl0Lk871BBGQRSymVDJdVXoOFvO/3M5Ia1pUGYoQTbiX
+	 VN3LGlHHuxK12NrpwDXPDsfaR6BmiuVe0jwc1gMWCFw+1pNkReK7g9DHssCsid2m5M90U
+	 KtsJdz9KsRw3W/nYLdfGFlhR71IchRiF7j/IuOGN3A64ekHkFvLiajK8C0h0CG4X9aWX7
+	 1neXhKMcNGoRH1WB330SxM307te0ML7gQgOo7/4ZtgqmVkEVFnKESsRF0aO42GjXC1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069997;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lz14hqJuMdnv4Oc1tEBPjBPWbArVdAUiWUcZeMWtkdw=;
-	b=gDaQ9LSEBMM1Lb4ibfabOVB02Sm6f8Z9Qxp3L/FUkZ8OhTKrBdagl6N7NZuzgX1O2ltb
-	 08gRYMQeXpZzs8+wNnjJ/dlcmtUJnYjFFp2acRVAiDdMhyhdqCaELRQv8pFykTwdO3mac
-	 m4GUV5vCOMTWUf6u0KkK0q+dp5gMHk9Noy4zR+iZQyZrkMSBSgyQ+Suaup7j9S4BepsBb
-	 oKGJZwsIZw2mmze9JYLOq6E0GenSVmB02qMYuYAcmgtucMbCnVSA0mR5cp43wbtqcV7oO
-	 nqsCEl3EOeJ7rBM78D7m7GJao3TEDg4SWhtjhWu9Zgm1xDE9K1f29D7xlZ+pDUupXBQ==
+	bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
+	b=l9EnrPEU2u2FZQWUepRMxljkHa9dK2/ernzI0PxvBU029LfuToz9bkmGfNaEybvxFqJc
+	 qegd72AvfM/buJcv/Ldy1nenVvSI+82W3cdCZsgZwBq2JDNF970yGOpnvQl5yzklPkM6u
+	 SNGtL/E/24FD0Dslm7xT0Qj9IKNSuHr1rdK35dP8pNANmyEZjqkf2TPfq656lHAEIylAu
+	 QKNGRXfraS7tpDP4gVxtrs0fyk06gKAPYxQH+c9qJ//SQU1Jpc9hmGKr9UxxPIVsOZ+iN
+	 QsKvHOjD08/QfTmuvKyO6WWlZ06dTOofNbd3UT6gXCesmaBs0SYqB0+aQ3HIoe1gdyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hAcVvYOo;
-	arc=none smtp.remote-ip=74.125.229.134
-Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFWAl0J8;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C240606A327
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C240606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969AE606A32C
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 969AE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hAcVvYOo
-Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1b56ef9fef7so149796c88.0
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:06:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFWAl0J8
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389a8a5cb5bso133736eec.1
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:06:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069988; x=1797674788; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069996; x=1797674796; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lz14hqJuMdnv4Oc1tEBPjBPWbArVdAUiWUcZeMWtkdw=;
-        b=hAcVvYOoSEx70QVHNCcywzFYuteFmR4nhACNYwHMUtFp+OqlFV2ClFRYuSK+kkLOh/
-         axJuKrVU+Y7yP9VO48Y1zTCPM0rUEhfTeuxQ3z42sLoQi8a6Jecpe6tFBykFZz/9AahN
-         WyARad0kA2QnNmVwvBt/uS2a5uVg2NJ9o1aNrtZz7kQtz08SkzSJB8N8nPByiRshHmAG
-         GZYFmAVjZVEdRKOzwblf9XmEVQ9TNtFpbN5B7twVEX4u18O1hR7PMYJ/hTHg39r4MEa1
-         Fe4ju6m9xvO6zZs89NQHHGwMJkU5LSZs7oezyuN9RKAldciwNMW6R36Jbm7yTR9GGqCD
-         PXSA==
+        bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
+        b=KFWAl0J84QCjbm4m7HHUIhUq1qHESDgGyCz+wYB/Pqt3KH7sOoeuXhXy6oOA0dc02k
+         zzppvNbjuU66HkZQmcQMaqalKRCmUoPSc1GEC7wBniiY4QOdXHa9JjZ5k4s7Ll3xcLzB
+         jesGr36bfIZW4QXyA8ivlIoJb9JmkJR3turpb0LiSMrjLt+c40D7FIaOF44V4jyHgH5x
+         2Bw32o/dyNiNQZI5eIP+7xqDJBIXEfrfSzE2/y1cy1GYnQ0Leg6mMXaksyMiP9a9S0kM
+         tOWVRW7g7MYbEdQN+Z8OCggfiRwKnlh/HSvNwMAqvtyK5Y2FapjGj94iFqb3qDQY5388
+         MaCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069988; x=1797674788;
+        d=1e100.net; s=20260707; t=1797069996; x=1797674796;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lz14hqJuMdnv4Oc1tEBPjBPWbArVdAUiWUcZeMWtkdw=;
-        b=StLYHG9TimkNkaNxrvKk8/pU0SHmsPFtzyG0jv8fp7Errkdd8YFOA8aED+8e+SeaYy
-         zBg2tqaJtfGuhlAS/jtCB3t5YKToCQmSBsOgTT9vU9M+i8osCGvNF6KoVj6tz5ratDrW
-         iw8h5S8kMj+3rZ3a7yZ+prs2sCoZ1pAvoztmOzpq9VIEZHvHvr2h3b0MJQYCMF2TZAzu
-         hh8CvhdJ5mh0Pl/Nffq1G0mPy2w5rPNaja7mEaj4l0KNGnYmsBzcyn8uhOa07k31DZPV
-         vvC5J+y/MeLgRgArGBfVrXiRNdRhRZqI8DTR/VOo18590T53udDrvFBovucPeCR5/v18
-         rYfg==
-X-Forwarded-Encrypted: i=1; AL+hErEXsN1goXa0LTE+B/LELhnHEk4YVrBqVvGu07+C6wG5yOF8v1EBM2LsUwuY9ge7Uk0fYRbfDhhhaFE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/H6LdxIvLJEiRerowtVARXM0x4VzV+VKJQ8N/6XMWNwtyrWyKY
-	mHRGsv5sjMEZ0OBQawgVVjKeK4Rs3HmRNBxq04/S7Zdtet2OYmzYqzaT
-X-Gm-Gg: AZFdTZeD0qtOG5FTaWaxn4WgrlzG9c+O4gHmluubOPGQf8qjhfbHpufkon4HKaxx6dA
-	HYJ3oZVrSpZKCzjjF9UVjPQ7MplSKx+BgQ9KSbyG/0mKpwZIoKyV6suTIj1jxKBimh24pLJ7+Rl
-	vb0i/WpXyNM9aOT6o0xkmh5cu6VGZo0xixI6FsCoYb/emzSek3NiEYXeJtucnxYlLEdnLQiGrcy
-	DUYylggSdeHd9lmQX3Wfc9D3XSEQng9TnzqGZyhdUcth5xCPSuUfg+3chq1GbIvrvRNvhGV2rbY
-	k/EE0lQL8linEUHLjD3Kvw07YcgpgEOOYt2PgZQVTBh9GkNfMJ2B+RhS5dmnLaJ9t037/1D6DAw
-	gRJYJoYFvVGmBhGHOuyZkePkwqixIBg2kAzkFhtn4BotbtFINyBTdlladfrMollaAjSm+L+MI/H
-	YdusoAJXjimN2+0JNZ+BJlxqGDq+nnevQZzc3tCFSzcqV2OVeG5iEu7PofbeTe1XdYmwzoJ4uFQ
-	BiXwX1sFX894TCppgquw5PDWat8sb+boRAc61KbRQl1bccKJwlNnVeXovST8dnTHGaWJpQUeJ8S
-	9rG0CDByRI4WEqmjuu/cow4W1tbje0oN2zTJLhgyu4pux8KFALGpsancV17bcOkr7NFbN13p4eY
-	Eb18e94aVoLLQ4OepQS4L34OOjZdieBaWMTT3p4kKfVvUtTNtYGnfmmxPO0U7dwo1BdBBduBHFY
-	cVWSNyElvkKXs8QBw+x07fwPMzztkRjgVRHY1Ioa9c
-X-Received: by 2002:a05:701b:2041:10b0:1b6:1917:4c98 with SMTP id a92af1059eb24-1b62167cbefmr1175344c88.11.1797069988210;
-        Sat, 12 Dec 2026 02:06:28 -0800 (PST)
+        bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
+        b=W1yCL747GMhOwGv0jVeRP45+5ks1aDGOyvnh194eujQfggxpImVGlNMSplc7WGX5nd
+         5QuNm9CokN2GLn9/Z6KGlZczxorF0LPeTy8TBd4Qaw0qWxvmFS5cwrT+2kPy81kez96q
+         1OJgS8pLU3J3An7ar/ZgKCxJgFyxdRoHXhRsh7QNVlspN7y0mS5BZtU4ppTEMISxHy3s
+         LEpFtDRDU7z+AxaENS+HW5A4lKXs1Df0LRLL9QMg7ZjG7W8f0n7mHV/jux3fCK0p7mcc
+         +aVFmcQfO079zsvH2RrxNhH8djWmDEsdVtlp5k3ak5VVFKXt8RFnHV11EwrLHvXKbzaW
+         Sakw==
+X-Forwarded-Encrypted: i=1; AL+hErFcmKMPlzKkSP0iXr7raU9SfS3+I4/vVS72/kIq/g/orYHAGtwqh+uovGPJ9kLWgORC7TK7QPdfwa0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfRGwxwQjklDVDdVDB6CQaH69ojBVjMHwenDRmZO7/Qw+x7zoh
+	QFmN3yTtkAZC4V3ON9okcq1rWsFh2WaafE895Ba+Q4g91VpvSQJ3piP4
+X-Gm-Gg: AZFdTZdBUB0JI6u1bd0Mv4etcZ779M5iX1/pPTgh2S/ixlI2bMfp4EbcSWU9QKynHuW
+	EZpCk2SIi16XqlKc20fyrJ2XK1y6crHkBO5if2ND3tpRkRJXDTUm6LBUEMhw4oiAqbKPaWzzZzA
+	fbWg6cXza5l2v1XV1/9ay+tieKHdyaUlmNGOrvSjFfyK0XaOwavvx3GajH1XuDrHcmSqUpAfPt2
+	eq+KfVEqa66dS/1n1zeL/BsNqFFTqdV/atd6/KybBN1ox7GP4Wc+Kvd7nE65C3CanjqkBWYttiW
+	qQ207kHeVWAYmo38ai6xmBaTphdxYSKzPdZnN9Mfa2c1Cm9PLDcfN1QxCS6UK61VrfS7xriyOed
+	wKf3B2aOY4b0bPzJEElqXuVRQTM0wxui2612sUsaybagHMoISWRuW7c/eazYk8E1aaNq5V+HjCl
+	3etNs9RnZJI9nE8V/07t50NuSJdxgtgvPjrxBuOGQ0aNI7hKDfjhkll9WyDUWnDfEg90tvjaugH
+	mLa/H2E8z8/q6pPpH/AC081q2xftKJkvjP1Wq8epNVHEYhiWFXOJDT7ybqxqqbRsbcFYmhbTm4n
+	m8qDt/k4mEBdpPC3fdZOzm8cW69qRqf5P9nAXX5iKE0I6EiJ+6N7FFJdlNNlzExgzFob1D/X9eH
+	YBTggF3iyRiEw5FUNrXTfSo36UyG4i7R2OOJvfL5ujiYwssYZpBCOTVe5Z0d2ffRl6wWLfQt5cK
+	2h+9wp4V0V7QQiukX24Ns=
+X-Received: by 2002:a05:7300:b584:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389f6341b3bmr1525547eec.16.1797069995806;
+        Sat, 12 Dec 2026 02:06:35 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:06:27 -0800 (PST)
+        Sat, 12 Dec 2026 02:06:35 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 22/30] ALSA: sonicvibes: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:27 -0800
-Message-ID: <20261212100235.42454-23-enelsonmoore@gmail.com>
+Subject: [PATCH 23/30] ALSA: sscape: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:28 -0800
+Message-ID: <20261212100235.42454-24-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,129 +154,83 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the sonicvibes sound driver.
+it from the sscape sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- sound/pci/sonicvibes.c | 58 ------------------------------------------
- 1 file changed, 58 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  2 --
+ sound/isa/sscape.c                         | 10 +---------
+ 2 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/sound/pci/sonicvibes.c b/sound/pci/sonicvibes.c
-index b5bb20440c6e..0af96dd242ea 100644
---- a/sound/pci/sonicvibes.c
-+++ b/sound/pci/sonicvibes.c
-@@ -13,7 +13,6 @@
- #include <linux/interrupt.h>
- #include <linux/pci.h>
- #include <linux/slab.h>
--#include <linux/gameport.h>
- #include <linux/module.h>
- #include <linux/dma-mapping.h>
- #include <linux/io.h>
-@@ -30,10 +29,6 @@ MODULE_AUTHOR("Jaroslav Kysela <perex@perex.cz>");
- MODULE_DESCRIPTION("S3 SonicVibes PCI");
- MODULE_LICENSE("GPL");
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index a18f496a782f..920443d1cf2b 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2020,8 +2020,6 @@ dma
+     DMA # (PnP setup)
+ dma2
+     2nd DMA # (PnP setup, -1 to disable)
+-joystick
+-    Enable gameport - 0 = disable (default), 1 = enable
  
--#if IS_REACHABLE(CONFIG_GAMEPORT)
--#define SUPPORT_JOYSTICK 1
--#endif
--
- static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
- static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
- static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable this card */
-@@ -188,7 +183,6 @@ struct sonicvibes {
- 	unsigned long enh_port;
- 	unsigned long synth_port;
- 	unsigned long midi_port;
--	unsigned long game_port;
- 	unsigned int dmaa_port;
- 	struct resource *res_dmaa;
- 	unsigned int dmac_port;
-@@ -220,10 +214,6 @@ struct sonicvibes {
+ This module supports multiple cards.
  
- 	struct snd_kcontrol *master_mute;
- 	struct snd_kcontrol *master_volume;
+diff --git a/sound/isa/sscape.c b/sound/isa/sscape.c
+index 9b615b588cdf..500e1eecf9fb 100644
+--- a/sound/isa/sscape.c
++++ b/sound/isa/sscape.c
+@@ -41,7 +41,6 @@ static int irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
+ static int mpu_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
+ static int dma[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;
+ static int dma2[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;
+-static bool joystick[SNDRV_CARDS];
+ 
+ module_param_array(index, int, NULL, 0444);
+ MODULE_PARM_DESC(index, "Index number for SoundScape soundcard");
+@@ -67,9 +66,6 @@ MODULE_PARM_DESC(dma, "DMA # for SoundScape driver.");
+ module_param_hw_array(dma2, int, dma, NULL, 0444);
+ MODULE_PARM_DESC(dma2, "DMA2 # for SoundScape driver.");
+ 
+-module_param_array(joystick, bool, NULL, 0444);
+-MODULE_PARM_DESC(joystick, "Enable gameport.");
 -
--#ifdef SUPPORT_JOYSTICK
--	struct gameport *gameport;
--#endif
+ #ifdef CONFIG_PNP
+ static int isa_registered __ro_after_init;
+ static int pnp_registered __ro_after_init;
+@@ -143,7 +139,6 @@ struct soundscape {
+ 	struct snd_wss *chip;
+ 
+ 	unsigned char midi_vol;
+-	bool joystick;
+ 	bool midi_enabled;
+ 	struct device *dev;
  };
- 
- static const struct pci_device_id snd_sonic_ids[] = {
-@@ -1125,54 +1115,11 @@ static void snd_sonicvibes_proc_init(struct sonicvibes *sonic)
- 
-  */
- 
--#ifdef SUPPORT_JOYSTICK
--static const struct snd_kcontrol_new snd_sonicvibes_game_control =
--SONICVIBES_SINGLE("Joystick Speed", 0, SV_IREG_GAME_PORT, 1, 15, 0);
--
--static int snd_sonicvibes_create_gameport(struct sonicvibes *sonic)
--{
--	struct gameport *gp;
--	int err;
--
--	sonic->gameport = gp = gameport_allocate_port();
--	if (!gp) {
--		dev_err(sonic->card->dev,
--			"sonicvibes: cannot allocate memory for gameport\n");
--		return -ENOMEM;
--	}
--
--	gameport_set_name(gp, "SonicVibes Gameport");
--	gameport_set_phys(gp, "pci%s/gameport0", pci_name(sonic->pci));
--	gameport_set_dev_parent(gp, &sonic->pci->dev);
--	gp->io = sonic->game_port;
--
--	gameport_register_port(gp);
--
--	err = snd_ctl_add(sonic->card,
--		snd_ctl_new1(&snd_sonicvibes_game_control, sonic));
--	if (err < 0)
--		return err;
--
--	return 0;
--}
--
--static void snd_sonicvibes_free_gameport(struct sonicvibes *sonic)
--{
--	if (sonic->gameport) {
--		gameport_unregister_port(sonic->gameport);
--		sonic->gameport = NULL;
--	}
--}
--#else
--static inline int snd_sonicvibes_create_gameport(struct sonicvibes *sonic) { return -ENOSYS; }
--static inline void snd_sonicvibes_free_gameport(struct sonicvibes *sonic) { }
--#endif
- 
- static void snd_sonicvibes_free(struct snd_card *card)
- {
- 	struct sonicvibes *sonic = card->private_data;
- 
--	snd_sonicvibes_free_gameport(sonic);
- 	pci_write_config_dword(sonic->pci, 0x40, sonic->dmaa_port);
- 	pci_write_config_dword(sonic->pci, 0x48, sonic->dmac_port);
+@@ -168,7 +163,6 @@ static void sscape_store_settings(struct soundscape *sscape, int dev)
+ 	sscape->mpu_irq = mpu_irq[dev];
+ 	sscape->dma1 = dma[dev];
+ 	sscape->dma2 = dma2[dev];
+-	sscape->joystick = joystick[dev];
  }
-@@ -1210,7 +1157,6 @@ static int snd_sonicvibes_create(struct snd_card *card,
- 	sonic->enh_port = pci_resource_start(pci, 1);
- 	sonic->synth_port = pci_resource_start(pci, 2);
- 	sonic->midi_port = pci_resource_start(pci, 3);
--	sonic->game_port = pci_resource_start(pci, 4);
  
- 	if (devm_request_irq(&pci->dev, pci->irq, snd_sonicvibes_interrupt,
- 			     IRQF_SHARED, KBUILD_MODNAME, sonic)) {
-@@ -1421,10 +1367,6 @@ static int snd_sonic_probe(struct pci_dev *pci,
- 	if (err < 0)
- 		return err;
+ /*
+@@ -706,7 +700,7 @@ static unsigned get_irq_config(int sscape_type, int irq)
  
--	err = snd_sonicvibes_create_gameport(sonic);
--	if (err < 0)
--		return err;
--
- 	err = snd_card_register(card);
- 	if (err < 0)
- 		return err;
+ /*
+  * Program the SoundScape's board-specific routing and enable the
+- * codec path using the resolved IRQ, DMA and joystick settings.
++ * codec path using the resolved IRQ and DMA settings.
+  */
+ static int sscape_configure_board(struct soundscape *sscape)
+ {
+@@ -740,8 +734,6 @@ static int sscape_configure_board(struct soundscape *sscape)
+ 
+ 		mpu_irq_cfg |= mpu_irq_cfg << 2;
+ 		val = sscape_read_unsafe(sscape->io_base, GA_HMCTL_REG) & 0xf7;
+-		if (sscape->joystick)
+-			val |= 0x08;
+ 		sscape_write_unsafe(sscape->io_base, GA_HMCTL_REG, val | 0xd0);
+ 		sscape_write_unsafe(sscape->io_base, GA_INTCFG_REG,
+ 				    0xf0 | mpu_irq_cfg);
 -- 
 2.43.0
 
