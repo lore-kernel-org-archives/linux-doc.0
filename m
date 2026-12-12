@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069997;
-	b=fz8l7hqMDGGsJWyIbibIkqO9nN/0ipgjxc9P1BBxthjPH0kgvD+k6Owo+W3paClJGPdi
-	 GrxI9A7oowiq3QZykpjHnOXlBpl0Lk871BBGQRSymVDJdVXoOFvO/3M5Ia1pUGYoQTbiX
-	 VN3LGlHHuxK12NrpwDXPDsfaR6BmiuVe0jwc1gMWCFw+1pNkReK7g9DHssCsid2m5M90U
-	 KtsJdz9KsRw3W/nYLdfGFlhR71IchRiF7j/IuOGN3A64ekHkFvLiajK8C0h0CG4X9aWX7
-	 1neXhKMcNGoRH1WB330SxM307te0ML7gQgOo7/4ZtgqmVkEVFnKESsRF0aO42GjXC1A==
+	t=1797070004;
+	b=zybJLPECY8LhL4lNEmGEhPIUd1j2iPyLNftypB//7pO7eDSEgfU1U64BqIWP2CVy7MyM
+	 uWgqB17cyCgkmFqsjPcDi7qTDK8i3Nyd/iUEpGUi7oVb4FI1GNzbDmFg8fa2RjSyyM7si
+	 1K0cwNSS5mMq74r5hyfsBzu5h0kWBzBzBc6JCbjtBrtuXgyl7fDqPa+DC8EQD/oo3zNau
+	 a8ZOPxa6pWb83J6Mwy3pNYaadMJfXFQtFqcYk1RxKopXhGEmeg6sk3nY/XOKJlfnMWB/4
+	 TfzWuZlNf+b0/Dhs8u18guWMJBMkxIbdOtbEk4rr1PNFbpjqO4ALMtHk+lGchBakCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
-	b=l9EnrPEU2u2FZQWUepRMxljkHa9dK2/ernzI0PxvBU029LfuToz9bkmGfNaEybvxFqJc
-	 qegd72AvfM/buJcv/Ldy1nenVvSI+82W3cdCZsgZwBq2JDNF970yGOpnvQl5yzklPkM6u
-	 SNGtL/E/24FD0Dslm7xT0Qj9IKNSuHr1rdK35dP8pNANmyEZjqkf2TPfq656lHAEIylAu
-	 QKNGRXfraS7tpDP4gVxtrs0fyk06gKAPYxQH+c9qJ//SQU1Jpc9hmGKr9UxxPIVsOZ+iN
-	 QsKvHOjD08/QfTmuvKyO6WWlZ06dTOofNbd3UT6gXCesmaBs0SYqB0+aQ3HIoe1gdyQ==
+	bh=Rk6HWqrvrrUhV7gDXwkxEHROQon5Ol+wBFNHSS5m07Q=;
+	b=ZxPAiVmAZ1jaNR4RWs79b7o13I8ZphDF0l3EX0x5y7hz9tY/HaF6FnXrVVnVnvz8k8gt
+	 /EnL8ErutA3s3d8FuJ6YrLfm5bjyRXoVZ7dKlT3gsbACa7ybS7cnJypzokcnLh/wpuThM
+	 lYMx75zNsmSb2TWs+kH+gp3+N9Qu+1I86UkTc5VCitiRSAy3mmgTV1mC7niZG44+55Vr2
+	 /YBMMKxuwVf9QSGGXu52ytBDZWBZuxXhHFTqPszzRjGlald75kf/dMeH5J348W9kyf5cX
+	 FE7OzGv/QC0/gLhXfSOVyPwAEpRCJn2YnsroN3Fr3byMTBcJrKf9fRhGlWsODSq5E5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFWAl0J8;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfqbEv4O;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969AE606A32C
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 969AE606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1708F606A329
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1708F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFWAl0J8
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389a8a5cb5bso133736eec.1
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:06:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfqbEv4O
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so616080eec.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069996; x=1797674796; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797070003; x=1797674803; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
-        b=KFWAl0J84QCjbm4m7HHUIhUq1qHESDgGyCz+wYB/Pqt3KH7sOoeuXhXy6oOA0dc02k
-         zzppvNbjuU66HkZQmcQMaqalKRCmUoPSc1GEC7wBniiY4QOdXHa9JjZ5k4s7Ll3xcLzB
-         jesGr36bfIZW4QXyA8ivlIoJb9JmkJR3turpb0LiSMrjLt+c40D7FIaOF44V4jyHgH5x
-         2Bw32o/dyNiNQZI5eIP+7xqDJBIXEfrfSzE2/y1cy1GYnQ0Leg6mMXaksyMiP9a9S0kM
-         tOWVRW7g7MYbEdQN+Z8OCggfiRwKnlh/HSvNwMAqvtyK5Y2FapjGj94iFqb3qDQY5388
-         MaCw==
+        bh=Rk6HWqrvrrUhV7gDXwkxEHROQon5Ol+wBFNHSS5m07Q=;
+        b=yfqbEv4OJP/qJA+wmxbx9JQIagtg5DCsHckTqrfu/yela5rqyIFtwA3y9iINJTHLOV
+         yl4toSWV3ogUppO3ulFTkZPXjJjSR7Pcwt2fRHpAuJpVRVSNM6MPyNQGbb80t6W0xVkD
+         MYR9UaNGBFlYFgD+apkcWDR/C53WJyZGnbXJwRaB1nJ2pXFFXqS3euPTV3D3XLGEqE4k
+         3shWzzl/A0MkB/v78vII6EvBepVsgqyWN6q1b6Qn7iVmbfyEaqGa6Sc/erQSisHyxbBA
+         Diqh9GD2BOAeLY+DddfZXdztxz6aT27/Wrz32HRfWYLjtY0+zBu8j3a/wtFeT5e9zQIi
+         KQPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069996; x=1797674796;
+        d=1e100.net; s=20260707; t=1797070003; x=1797674803;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WxXAqrtOjis1BULD65V11X/e0bGsHctYar/6VByySrI=;
-        b=W1yCL747GMhOwGv0jVeRP45+5ks1aDGOyvnh194eujQfggxpImVGlNMSplc7WGX5nd
-         5QuNm9CokN2GLn9/Z6KGlZczxorF0LPeTy8TBd4Qaw0qWxvmFS5cwrT+2kPy81kez96q
-         1OJgS8pLU3J3An7ar/ZgKCxJgFyxdRoHXhRsh7QNVlspN7y0mS5BZtU4ppTEMISxHy3s
-         LEpFtDRDU7z+AxaENS+HW5A4lKXs1Df0LRLL9QMg7ZjG7W8f0n7mHV/jux3fCK0p7mcc
-         +aVFmcQfO079zsvH2RrxNhH8djWmDEsdVtlp5k3ak5VVFKXt8RFnHV11EwrLHvXKbzaW
-         Sakw==
-X-Forwarded-Encrypted: i=1; AL+hErFcmKMPlzKkSP0iXr7raU9SfS3+I4/vVS72/kIq/g/orYHAGtwqh+uovGPJ9kLWgORC7TK7QPdfwa0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfRGwxwQjklDVDdVDB6CQaH69ojBVjMHwenDRmZO7/Qw+x7zoh
-	QFmN3yTtkAZC4V3ON9okcq1rWsFh2WaafE895Ba+Q4g91VpvSQJ3piP4
-X-Gm-Gg: AZFdTZdBUB0JI6u1bd0Mv4etcZ779M5iX1/pPTgh2S/ixlI2bMfp4EbcSWU9QKynHuW
-	EZpCk2SIi16XqlKc20fyrJ2XK1y6crHkBO5if2ND3tpRkRJXDTUm6LBUEMhw4oiAqbKPaWzzZzA
-	fbWg6cXza5l2v1XV1/9ay+tieKHdyaUlmNGOrvSjFfyK0XaOwavvx3GajH1XuDrHcmSqUpAfPt2
-	eq+KfVEqa66dS/1n1zeL/BsNqFFTqdV/atd6/KybBN1ox7GP4Wc+Kvd7nE65C3CanjqkBWYttiW
-	qQ207kHeVWAYmo38ai6xmBaTphdxYSKzPdZnN9Mfa2c1Cm9PLDcfN1QxCS6UK61VrfS7xriyOed
-	wKf3B2aOY4b0bPzJEElqXuVRQTM0wxui2612sUsaybagHMoISWRuW7c/eazYk8E1aaNq5V+HjCl
-	3etNs9RnZJI9nE8V/07t50NuSJdxgtgvPjrxBuOGQ0aNI7hKDfjhkll9WyDUWnDfEg90tvjaugH
-	mLa/H2E8z8/q6pPpH/AC081q2xftKJkvjP1Wq8epNVHEYhiWFXOJDT7ybqxqqbRsbcFYmhbTm4n
-	m8qDt/k4mEBdpPC3fdZOzm8cW69qRqf5P9nAXX5iKE0I6EiJ+6N7FFJdlNNlzExgzFob1D/X9eH
-	YBTggF3iyRiEw5FUNrXTfSo36UyG4i7R2OOJvfL5ujiYwssYZpBCOTVe5Z0d2ffRl6wWLfQt5cK
-	2h+9wp4V0V7QQiukX24Ns=
-X-Received: by 2002:a05:7300:b584:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389f6341b3bmr1525547eec.16.1797069995806;
-        Sat, 12 Dec 2026 02:06:35 -0800 (PST)
+        bh=Rk6HWqrvrrUhV7gDXwkxEHROQon5Ol+wBFNHSS5m07Q=;
+        b=OMt+1oikY9yj+t//z8MrPjLJvQmjKY8JzU8ex/vpZkpCe7+cBiic7rNjsJS8C35qWk
+         b1pVDkcIWxye7FGvRToIsVvqhLEc5x9Cm7dF0blzovZvnOslcyx/9E9E90VOYpkPQhwe
+         6DL5TECZquOlKHeBYYCuEsuTEFavabv4Aij6ExOoEQyMbQ+IzgiReGGfyGSF91R+jbHj
+         J1hydpYkhugzNZH73TS/LWC2bV217EFNsJgcx06pOCclbmwiuZOlc/QSdhGwltOfbKxr
+         OnjKS0BZPVS+YXFqKE2RhEPKh0SwtXjQxozy2TMWoHFkcR6NkS8mIyPzIhJlu3NAlWmC
+         sZZg==
+X-Forwarded-Encrypted: i=1; AL+hErGP21jEtTFTsnPjLsax6YR9Tcf0yO5msYS1m7fCLcT7aAVDdv70+T8ZY4wclV3lML/UjZrQXxE4SvM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/H1OGHtvIbqzG3JE2iLVtf9xB98oPt+PhPL4/U/ns4Ve3+XZsG
+	aHg42ewpFA18C43tj3pFx9jugRYBV/PNwYHxk8bFR1fd0hsT5lSoTUsw
+X-Gm-Gg: AZFdTZeGLHVqlmDEhDnMkDHfOXD+3jxjBkHXVjrAx0ecC/bGR3s7E3cEg0fwIuiyLh1
+	fxa+4ig/tlHTWzXnZ1mU4AdYBKa+zHZngcbtWfYQTaiyCpviX94ZaUrTYTxVcKZaUNdPdfEw8Oj
+	hrwmjF7wS0XsVeMcUjS2RNO7UTY6vUDMwPcRkdrguSnq/FFYQ2ezKdB++kG188u3Cfk9wR+EKLm
+	hV7/3nIiMqHTusjaBzP747aRtkM3+MRJnhlIGhhd6BXrCrt7ad0ZWzETlISU7ZpYhTyYhABmoI1
+	tRbMkk94NtfgJRrHo4dagd7VqoCqsf5SgjaEl43Vn33jt7jecP11EeCNhmiyL0zQYjHjeqjDkJs
+	IAmf/B8fblrazIB1BnNIHqm6SJU9fjv6V7AZj6FEvXedSng838Z6UqiJXTZW5BWoIj7JOhQOUOL
+	eGMuIV5ymn96BEyTsKkVJ0tG7iDRid7EYoAayIDGYYD3tw2y8MtZjEhbhS7p43R/MgQVhKYxDot
+	/M1oI8RYEbnNWR7+MDpogZB9ih/8WLTauLDOX/HWDOoOSSLisYB6Y1keh13eYWr8KY46OCjX4K3
+	x0nlTIXVly5FduTEPbpu1LZvZHNOzwuHIpT6XBGfOgeyd6Qqu3M5jTR9vX6XPTtnns3sImUharg
+	sWsnI5zhiUwjVjndrntBJLOSkYCyWU0BJ5Zo/Cma51IxhJTne7ZPZY8lBK/1Gxavmbbt8wdPZy3
+	igtLPsQvU+2XHqIDrAzBg=
+X-Received: by 2002:a05:701a:6985:10b0:188:e51:e86a with SMTP id a92af1059eb24-1b6251617a1mr289187c88.2.1797070003036;
+        Sat, 12 Dec 2026 02:06:43 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.32
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:06:35 -0800 (PST)
+        Sat, 12 Dec 2026 02:06:42 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 23/30] ALSA: sscape: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:28 -0800
-Message-ID: <20261212100235.42454-24-enelsonmoore@gmail.com>
+Subject: [PATCH 24/30] ALSA: trident: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:29 -0800
+Message-ID: <20261212100235.42454-25-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,83 +154,177 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the sscape sound driver.
+it from the trident sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst |  2 --
- sound/isa/sscape.c                         | 10 +---------
- 2 files changed, 1 insertion(+), 11 deletions(-)
+ sound/pci/trident/trident.c      |   2 -
+ sound/pci/trident/trident.h      |   3 -
+ sound/pci/trident/trident_main.c | 103 -------------------------------
+ 3 files changed, 108 deletions(-)
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index a18f496a782f..920443d1cf2b 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2020,8 +2020,6 @@ dma
-     DMA # (PnP setup)
- dma2
-     2nd DMA # (PnP setup, -1 to disable)
--joystick
--    Enable gameport - 0 = disable (default), 1 = enable
+diff --git a/sound/pci/trident/trident.c b/sound/pci/trident/trident.c
+index 8dcbd022ca1f..e6611eeb06ff 100644
+--- a/sound/pci/trident/trident.c
++++ b/sound/pci/trident/trident.c
+@@ -128,8 +128,6 @@ static int snd_trident_probe(struct pci_dev *pci,
+ 			return err;
+ 	}
  
- This module supports multiple cards.
- 
-diff --git a/sound/isa/sscape.c b/sound/isa/sscape.c
-index 9b615b588cdf..500e1eecf9fb 100644
---- a/sound/isa/sscape.c
-+++ b/sound/isa/sscape.c
-@@ -41,7 +41,6 @@ static int irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
- static int mpu_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
- static int dma[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;
- static int dma2[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;
--static bool joystick[SNDRV_CARDS];
- 
- module_param_array(index, int, NULL, 0444);
- MODULE_PARM_DESC(index, "Index number for SoundScape soundcard");
-@@ -67,9 +66,6 @@ MODULE_PARM_DESC(dma, "DMA # for SoundScape driver.");
- module_param_hw_array(dma2, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma2, "DMA2 # for SoundScape driver.");
- 
--module_param_array(joystick, bool, NULL, 0444);
--MODULE_PARM_DESC(joystick, "Enable gameport.");
+-	snd_trident_create_gameport(trident);
 -
- #ifdef CONFIG_PNP
- static int isa_registered __ro_after_init;
- static int pnp_registered __ro_after_init;
-@@ -143,7 +139,6 @@ struct soundscape {
- 	struct snd_wss *chip;
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+ 		return err;
+diff --git a/sound/pci/trident/trident.h b/sound/pci/trident/trident.h
+index ed2d4eecc704..da91f8e2a6d0 100644
+--- a/sound/pci/trident/trident.h
++++ b/sound/pci/trident/trident.h
+@@ -392,8 +392,6 @@ struct snd_trident {
+ 	struct snd_kcontrol *ctl_cvol;	/* center volume */
  
- 	unsigned char midi_vol;
--	bool joystick;
- 	bool midi_enabled;
- 	struct device *dev;
+ 	spinlock_t reg_lock;
+-
+-	struct gameport *gameport;
  };
-@@ -168,7 +163,6 @@ static void sscape_store_settings(struct soundscape *sscape, int dev)
- 	sscape->mpu_irq = mpu_irq[dev];
- 	sscape->dma1 = dma[dev];
- 	sscape->dma2 = dma2[dev];
--	sscape->joystick = joystick[dev];
+ 
+ int snd_trident_create(struct snd_card *card,
+@@ -401,7 +399,6 @@ int snd_trident_create(struct snd_card *card,
+ 		       int pcm_streams,
+ 		       int pcm_spdif_device,
+ 		       int max_wavetable_size);
+-int snd_trident_create_gameport(struct snd_trident *trident);
+ 
+ int snd_trident_pcm(struct snd_trident *trident, int device);
+ int snd_trident_foldback_pcm(struct snd_trident *trident, int device);
+diff --git a/sound/pci/trident/trident_main.c b/sound/pci/trident/trident_main.c
+index fa8d7f271eaf..eaf2d5427dd5 100644
+--- a/sound/pci/trident/trident_main.c
++++ b/sound/pci/trident/trident_main.c
+@@ -19,7 +19,6 @@
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+-#include <linux/gameport.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/export.h>
+ #include <linux/io.h>
+@@ -3056,107 +3055,6 @@ static int snd_trident_mixer(struct snd_trident *trident, int pcm_spdif_device)
+ 	return err;
  }
  
+-/*
+- * gameport interface
+- */
+-
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
+-
+-static unsigned char snd_trident_gameport_read(struct gameport *gameport)
+-{
+-	struct snd_trident *chip = gameport_get_port_data(gameport);
+-
+-	if (snd_BUG_ON(!chip))
+-		return 0;
+-	return inb(TRID_REG(chip, GAMEPORT_LEGACY));
+-}
+-
+-static void snd_trident_gameport_trigger(struct gameport *gameport)
+-{
+-	struct snd_trident *chip = gameport_get_port_data(gameport);
+-
+-	if (snd_BUG_ON(!chip))
+-		return;
+-	outb(0xff, TRID_REG(chip, GAMEPORT_LEGACY));
+-}
+-
+-static int snd_trident_gameport_cooked_read(struct gameport *gameport, int *axes, int *buttons)
+-{
+-	struct snd_trident *chip = gameport_get_port_data(gameport);
+-	int i;
+-
+-	if (snd_BUG_ON(!chip))
+-		return 0;
+-
+-	*buttons = (~inb(TRID_REG(chip, GAMEPORT_LEGACY)) >> 4) & 0xf;
+-
+-	for (i = 0; i < 4; i++) {
+-		axes[i] = inw(TRID_REG(chip, GAMEPORT_AXES + i * 2));
+-		if (axes[i] == 0xffff) axes[i] = -1;
+-	}
+-        
+-        return 0;
+-}
+-
+-static int snd_trident_gameport_open(struct gameport *gameport, int mode)
+-{
+-	struct snd_trident *chip = gameport_get_port_data(gameport);
+-
+-	if (snd_BUG_ON(!chip))
+-		return 0;
+-
+-	switch (mode) {
+-		case GAMEPORT_MODE_COOKED:
+-			outb(GAMEPORT_MODE_ADC, TRID_REG(chip, GAMEPORT_GCR));
+-			msleep(20);
+-			return 0;
+-		case GAMEPORT_MODE_RAW:
+-			outb(0, TRID_REG(chip, GAMEPORT_GCR));
+-			return 0;
+-		default:
+-			return -1;
+-	}
+-}
+-
+-int snd_trident_create_gameport(struct snd_trident *chip)
+-{
+-	struct gameport *gp;
+-
+-	chip->gameport = gp = gameport_allocate_port();
+-	if (!gp) {
+-		dev_err(chip->card->dev,
+-			"cannot allocate memory for gameport\n");
+-		return -ENOMEM;
+-	}
+-
+-	gameport_set_name(gp, "Trident 4DWave");
+-	gameport_set_phys(gp, "pci%s/gameport0", pci_name(chip->pci));
+-	gameport_set_dev_parent(gp, &chip->pci->dev);
+-
+-	gameport_set_port_data(gp, chip);
+-	gp->fuzz = 64;
+-	gp->read = snd_trident_gameport_read;
+-	gp->trigger = snd_trident_gameport_trigger;
+-	gp->cooked_read = snd_trident_gameport_cooked_read;
+-	gp->open = snd_trident_gameport_open;
+-
+-	gameport_register_port(gp);
+-
+-	return 0;
+-}
+-
+-static inline void snd_trident_free_gameport(struct snd_trident *chip)
+-{
+-	if (chip->gameport) {
+-		gameport_unregister_port(chip->gameport);
+-		chip->gameport = NULL;
+-	}
+-}
+-#else
+-int snd_trident_create_gameport(struct snd_trident *chip) { return -ENOSYS; }
+-static inline void snd_trident_free_gameport(struct snd_trident *chip) { }
+-#endif /* CONFIG_GAMEPORT */
+-
  /*
-@@ -706,7 +700,7 @@ static unsigned get_irq_config(int sscape_type, int irq)
- 
- /*
-  * Program the SoundScape's board-specific routing and enable the
-- * codec path using the resolved IRQ, DMA and joystick settings.
-+ * codec path using the resolved IRQ and DMA settings.
+  * delay for 1 tick
   */
- static int sscape_configure_board(struct soundscape *sscape)
+@@ -3583,7 +3481,6 @@ static void snd_trident_free(struct snd_card *card)
  {
-@@ -740,8 +734,6 @@ static int sscape_configure_board(struct soundscape *sscape)
+ 	struct snd_trident *trident = card->private_data;
  
- 		mpu_irq_cfg |= mpu_irq_cfg << 2;
- 		val = sscape_read_unsafe(sscape->io_base, GA_HMCTL_REG) & 0xf7;
--		if (sscape->joystick)
--			val |= 0x08;
- 		sscape_write_unsafe(sscape->io_base, GA_HMCTL_REG, val | 0xd0);
- 		sscape_write_unsafe(sscape->io_base, GA_INTCFG_REG,
- 				    0xf0 | mpu_irq_cfg);
+-	snd_trident_free_gameport(trident);
+ 	snd_trident_disable_eso(trident);
+ 	// Disable S/PDIF out
+ 	if (trident->device == TRIDENT_DEVICE_ID_NX)
 -- 
 2.43.0
 
