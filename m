@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069945;
-	b=IuTVOjKB9Pnlw+WCk6ySJS7SXfFFoFp6XXKGvJWMVSMgRZgqNEdADDlIHpfyeVH6YRAM
-	 MtA//oTav3SgsFqfINyJWAQZibfY3a6PBNOTYQ4Th0obbSqLlpB/H5NXDpdq690xGQgL+
-	 LFFOMAHXJTGKtbor2PIXRXViSP7VsYWamA09JURz6hH2LZKsIjtRhjcdNxCn/ctlFHOev
-	 No7c8oL/FS5RmY7eyVNObK7T5sK8pBtAQ2lxadOajQQniabtsh+FCO9sYxV7j8sHe2F+T
-	 yj5PaFclNfxJZXVeyYQE8mvd4bhbNGk4FF1vySLcYgGte5cIxkVe9mo5AzZDYHrcznQ==
+	t=1797069958;
+	b=jV4aJTwuk3UzyBHoMWV0i5TedHZ8EySkPGpH9901UanIxrsBWYivY1Qfvy9CRTWmqVC7
+	 LE62lRDBUomrIOlWr9uSae69dMvuRU3OYXV9oeEtsWvbsJmdTqO3YqxavfnVaHyBEVXEC
+	 KSwmWUIYiIh8ni7bG02vrxvkWJjTQJ6xH5tkMWUlm9Kng76WbN2Jh9ZzkhVc6fH+cGBL9
+	 arlan9t7N0U0ajsjMVVH8bbwscGxT7+oUa03op3aA889XLRgq2RnnnGKb4h1mWtsP+iw+
+	 85BHZ7KwLNB8i3NXfBFLKicU2wvdT/nehIuEp0hSJNuBjF5dehiJ9IjdTAGy5otryTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2nBYz4sDOzt8eQjsgMp+SLOeuTrxJD3gOmHuiLSXWWs=;
-	b=45lYnotcpEMx3eTQBVXLGrKnOp2DEOEWR6PUYlAh9sjyRyi0pehVaoWr6qVBJfR+/u5j
-	 AJiFhhiw4+sSYcjjKB+gvjQXMkYVQDnmsfbcLkH+v00nZjN4Ih3jW7UtFHd4d/zdt4Oly
-	 hnzuzgbec/znWFCoQzF/bSJDYtzClyKtRv4GBE5v1v/fkToe3qzYpLX9jCWw132GPdbpY
-	 kHfTdVAIy4IMtdIoxFn8D8vVC9oM5OHZKmFSWQ6xyPkb99b9+HV7uj21YHU/2dN1OzkQW
-	 hu7kprTK0oW51WJ7Y+nXsesxGwKZx4RrQENlXz3wNKmPRsVe3N4zweEsFOYqFt6rrWg==
+	bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
+	b=TRmx+sfuW/lfae/rHa5hEkqQysW0w46Na945qLb4Ef0JtQJQh3f4/eRTHJLuNOY/ATGf
+	 C2CnVCLiMl1rZ4w7jm5OlPquf8yjXytwNJ7+koiROq1qouPVrjt9sHTVGQIlOLG771Zmu
+	 jhmLrNrN6Ov6Uu/jKgsAHzMidUwoSuuXJEDzo57aSpuwZ/vPQib+eVWjhqITH5GXmLDHa
+	 67zAWyoDr6K+MphYJmfyOR9BeQl3nJ3Xp7ywP6+kEH3bb9id/YuAYDHAPAMSvpiQ7L1lq
+	 IWrIkSS+lcwPlz7HKkFjHarrm/lD5GMODbVchJzBj9Uneo3dZH0SmdcGbu6LO9UgUAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pLE8nnxE;
-	arc=none smtp.remote-ip=74.125.229.136
-Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVAH0Spp;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9127606A327
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9127606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC61606A31D
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:05:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC61606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pLE8nnxE
-Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so604679c88.1
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:05:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVAH0Spp
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso1609107c88.1
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:05:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069944; x=1797674744; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069957; x=1797674757; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2nBYz4sDOzt8eQjsgMp+SLOeuTrxJD3gOmHuiLSXWWs=;
-        b=pLE8nnxEoSw8x1DgPjD6OOJShKGazjy9xQ7NFdm72Toye2YBNPUMptfQSbRcTmvH7i
-         DAGJLA5xl+BCsDQb40XDaSsXxR7AYz8ciVUaYfUturK0RX3RrA0L78hjBcsbN82IeXYs
-         ss1oHexhB7vtgjJ1YlpuJ78xabwCyBXqUAeTg3XV0H5sr7I8Kj7sPT2emO6V6QH2zxQz
-         UgSwaMcP1QTyC5gQqyB65z7ZGYzj8SfHrLDEMsQ7uB9fpPwy8bMGPLzy2BJRGJMZyZjP
-         Ok3zy8N/wm8CuyRU5PzVI78HsZ65DuyMUwQK2HpjHsGiv9ol6XlkU0Cp4CtFO7elNM7W
-         ig8A==
+        bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
+        b=bVAH0SppFhamwpwob5UTcD52zi6C9+5ZI8+w/giQdo8zH9RxeMurApquUcxbb3iXcO
+         BNtzAp33hJ/biZ6XGF6celAR/k/+2xOSvdzJqbzVrl1W6vZO68gITDhL8rpOeDo5gAYp
+         L0Q6Qj4adIHRoeqawoFyuPb5eD0SKkkg2fQTknToysUOEFtfz5pVlCT2j2d65bM/rxcY
+         jSkQfjNgkunrcaj4Df3QMygx+b8s8B34r/Mk0Jfc48fOa1dMCimXWOsabhHkQdYFszak
+         nKkuYUVZud2kWGl1YIf1S3fsO8EujoPYYmgjbBUkJZzcHdzd6JmyZUwKkM47gpMHVQUN
+         Uhcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069944; x=1797674744;
+        d=1e100.net; s=20260707; t=1797069957; x=1797674757;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2nBYz4sDOzt8eQjsgMp+SLOeuTrxJD3gOmHuiLSXWWs=;
-        b=IKwQY3gBnPLV/u90apqJS7WP6ZNHywTMoWfaAhPPmGwoXjM3aQjP+nD87hIBtRui7V
-         elGr5hSF2n9T9XUFzfxUxmT9xZ+c4uGZrgP67gHmx+ObgdBNvV+6MDVFAQ6c2djqw5v5
-         dGB3fG2t9gp6DIijrgKHD70Vwt0Y/7+vGCY9zXDzmxP1G1WQLKhQCZDkcWWb4fv7QoHP
-         X4j7lkrOhJpEHPSRwg2fdGB1TMOLOJ7guaOb32yHnKJ2PrShE89KXja9owH2AZi/hvcI
-         dOmR5epXQTjCoFilbVPhzS5akjO8KPEOP92AkZGuqp3dULj/hQEnXDtvsCX+50ZO1y7l
-         uA8Q==
-X-Forwarded-Encrypted: i=1; AL+hErHi5OjD1k/JkSZlh3MgE5bGNCarURpKijW6IFx5yslsMmpI1AULhweS45T0yWNnrfo8i1gwWtEMo6k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zyp2LpLSu/RpDK9hzIYEW9WtRew+og6owZOvgcPqnmENfGBbD
-	hNmCqPH5UceCABcxNFfdWn+5fTrhv3EXYj9g4BvGb/gjw/B6PJc8yDgT
-X-Gm-Gg: AZFdTZf08gicFyBnl2kQrRNmdeXNFGoQlxaYqvvU4GLfxBrsonjHGZLRUcA6PEThduo
-	K7AlNPplPKGL14j6oCTjJfbKwI2/Xm6GugPeizsLGSZqMRLW3OW4b/SGpoLsyHR+sgGWln5PquQ
-	8xj3WPu0FDCn6JDdglNnxYXXY835rtFKa6IFkPBsA1cC4A0ClAGw4T5dwPIOw4NuC6kzMOwh5mY
-	hmDm/T9fRs1IBY7n005hs22UCPVMZ2LVdzbgrtEbTdYPXPf52WkG6fDaWUl6kdIpVOzJMqxXVWm
-	m9JZTPFPLjPpU9GM7lLIzt2WkgCSTgtz7tquhbcNeGfqH8W1eYNxuyE6JtfI3OgqfVsDQVC7c5A
-	Ih1owD4tb0MDs7T0Gb0pizlsLuQWOGAIF4Vgm7pBPBjrmVXNHSERpGTsnk+obrJKLi+ZGP9gbqN
-	ubCT8orH8EVo9Xt+mLfCdlD4woK9syyQ7CWEKMe9K6Gh3YQHkg2iz9q4HYFk9F7pSw565JhTOts
-	2J5romshwIpmX2r159+BDpLmSlmxqriAq8vVwvOCkfv27on8PJNq9Zk7q7D7dqdfKnpHBoUsen6
-	SCbYSi+pLfWpBxw/0le760FGNi6GMwKX1p7KsAsPcOTg7ZOz1P4HhTFTKcf7bYBUZgyZxPHSIQP
-	11LHCpfCud3lLaTLSfg1NGa4C6sr4F5lR1WLIv0YJ7f/x7yjDlDKPZq/ag1mzusXzn92Ah3JuKq
-	DpCySatWhnsmo1Tne88/04QFDHpp9aFxdH6Nx1qTdp
-X-Received: by 2002:a05:7023:a47:10b0:1b2:43ac:d3a3 with SMTP id a92af1059eb24-1b6252bbb72mr263044c88.24.1797069943813;
-        Sat, 12 Dec 2026 02:05:43 -0800 (PST)
+        bh=Y+bTuGc8Geuc/JqQaPq/y/bmJa5/r5faCjAXgEjpUU0=;
+        b=L5qNDs7BEQa9wMluhATX47InaO6LcC4FZidO9gdSNB0u13V5bE2scZBfjMhTd9pYCf
+         V2YTOYw8OGxlFMF5dyeiGVPPKiTTehkxvUSHm6ua0ySFqjH6pDJF0RPIUj2TJ879jUeE
+         9QCZRsShcRLYGGcR8G6kB7CdFcCGrS0uXk9pHzwqhLktUMl/72yqEtY4mNTR2C6VW6G+
+         sUulg+ZNY+7VqxOMiS7nftsLnpAFyG02N3HKy7csim1WnxZDT1DfgPj8hcSB+ZwriW3G
+         ygbUi3S07ongJsj3nC6v/F/9uPtIlC4zwCPw1SWSkFwOFI3O0/OZQ3bvqFiWf4mB9MzU
+         yQQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvgLC2EvG7JCm7y8KVy6YDD0dDMH8tisfzEFUxhJINGLeveD8vK75liMd1g68Nt34erhCZdbtNZQ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RWzrggAPDHGV1+WGeFtoBXpBNMbjCmmhtoOxrl0LezBo6S2OE
+	GHByKNJWePAOfsxM03k0MiWziScjZX3qxoAVuo1FYLOfTCIrMKavl6nG
+X-Gm-Gg: AZFdTZeZ69CGkp57RQlIO3hZP8DxrC4X53pxNJ5YjGCrE4FBXHLeasfeeZLX0N9KDtj
+	wHJJgoftwZ2ey2aW9bdAb/JQLbgJY0zKwTa4i5N6Fa3MNKyTFLzFxWwZE8JUTPGzn3Kr9l1FcJo
+	ncmqQ1G3nCwEkMolvGMeCWCTI+sPouYg3Tb43I7k+hQquvo604YpfbBgzpVhuV9HYYIrRpPmBd7
+	Fnn3Hyo850m9kaxZOoFdNQJhN6libwOA56Ht5iKYl4Z2kA7qkmusYI3EOLp63n/STLNZBBloQ8h
+	hhU1oz6/RiFVSta/Bh7I02xykhJCh9WxwHB4zUdAxhsQArrBrAuY+s4MPaRCsugY30YCxOaaeok
+	s+j/UBMUQ0kEctlrkn0Vwfpeg9hy6qgJudJr4hte/snBREeWct5mJVIIxp2h29ReDRauQdO02ts
+	dv3KDXX8x+d44JYVU4Gvil0h4g00b+i3xAYtkPM7UfXNFfG6CjHceCnNCp2Wwqf58oi35Vl50RK
+	9Q4W8GPF/IwkoTWAXEPgdZ7moepyObNlnZbI/cE52n0a/m9yz1eupsX4utjdGGr1km5emVLcoBy
+	RiKTBKVvod8BXoq67Mh+F2xss2AYmTUY85KXm/A+y3xyox47oeOC8ROL7j998OjlYX74CyBMq10
+	uUBQMs30FYFBcmN7OJr8bTqst19iPHKr2ajRvghJ4h4PjvMho/GULrIEh577RLpxEkgxOeQKFJD
+	Ab19mPpAuwtlM5i9p7fOa/2MPsBFpWhCbspze4jzMN5Q==
+X-Received: by 2002:a05:701b:2214:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b621c0cf14mr934350c88.39.1797069956947;
+        Sat, 12 Dec 2026 02:05:56 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.41
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.05.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:05:43 -0800 (PST)
+        Sat, 12 Dec 2026 02:05:55 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 17/30] ALSA: gus: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:22 -0800
-Message-ID: <20261212100235.42454-18-enelsonmoore@gmail.com>
+Subject: [PATCH 18/30] ALSA: intel8x0: remove gameport reference from documentation
+Date: Sat, 12 Dec 2026 02:02:23 -0800
+Message-ID: <20261212100235.42454-19-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,292 +154,29 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the gus sound driver.
+a reference to it from the intel8x0 sound driver's documentation.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst | 10 -----
- include/sound/gus.h                        |  1 -
- sound/isa/gus/gus_main.c                   | 50 ----------------------
- sound/isa/gus/gus_reset.c                  | 10 ++++-
- sound/isa/gus/gusclassic.c                 |  6 ---
- sound/isa/gus/gusextreme.c                 |  6 ---
- sound/isa/gus/gusmax.c                     |  5 ---
- sound/isa/gus/interwave.c                  |  5 ---
- 8 files changed, 9 insertions(+), 84 deletions(-)
+ Documentation/sound/alsa-configuration.rst | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index b651f3c7318f..b4636e5199f4 100644
+index b4636e5199f4..1c075b89c208 100644
 --- a/Documentation/sound/alsa-configuration.rst
 +++ b/Documentation/sound/alsa-configuration.rst
-@@ -927,8 +927,6 @@ dma1
-     DMA # for GF1 chip (1,3,5,6,7)
- dma2
-     DMA # for GF1 chip (1,3,5,6,7,-1=disable)
--joystick_dac
--    0 to 31, (0.59V-4.52V or 0.389V-2.98V)
- voices
-     GF1 voices limit (14-32)
- pcm_voices
-@@ -957,8 +955,6 @@ dma8
-     DMA # for ES-1688 chip (0,1,3)
- dma1
-     DMA # for GF1 chip (1,3,5,6,7)
--joystick_dac
--    0 to 31, (0.59V-4.52V or 0.389V-2.98V)
- voices
-     GF1 voices limit (14-32)
- pcm_voices
-@@ -979,8 +975,6 @@ dma1
-     DMA # for GF1 chip (1,3,5,6,7)
- dma2
-     DMA # for GF1 chip (1,3,5,6,7,-1=disable)
--joystick_dac
--    0 to 31, (0.59V-4.52V or 0.389V-2.98V)
- voices
-     GF1 voices limit (14-32)
- pcm_voices
-@@ -1339,8 +1333,6 @@ Module snd-interwave
- Module for Gravis UltraSound PnP, Dynasonic 3-D/Pro, STB Sound Rage 32
- and other sound cards based on AMD InterWave (tm) chip.
+@@ -1300,9 +1300,8 @@ Note: the latest driver supports auto-detection of chip clock.
+ if you still encounter too fast playback, specify the clock
+ explicitly via the module option ``ac97_clock=41194``.
  
--joystick_dac
--    0 to 31, (0.59V-4.52V or 0.389V-2.98V)
- midi
-     1 = MIDI UART enable, 0 = MIDI UART disable (default)
- pcm_voices
-@@ -1370,8 +1362,6 @@ Module for UltraSound 32-Pro (sound card from STB used by Compaq)
- and other sound cards based on AMD InterWave (tm) chip with TEA6330T
- circuit for extended control of bass, treble and master volume.
+-Joystick/MIDI ports are not supported by this driver.  If your
+-motherboard has these devices, use the ns558 or snd-mpu401
+-modules, respectively.
++MIDI ports are not supported by this driver.  If your
++motherboard has one, use the snd-mpu401 module.
  
--joystick_dac
--    0 to 31, (0.59V-4.52V or 0.389V-2.98V)
- midi
-     1 = MIDI UART enable, 0 = MIDI UART disable (default)
- pcm_voices
-diff --git a/include/sound/gus.h b/include/sound/gus.h
-index 3feb42627de1..11a3732f04e4 100644
---- a/include/sound/gus.h
-+++ b/include/sound/gus.h
-@@ -406,7 +406,6 @@ struct snd_gus_card {
- 	unsigned short revision;	/* revision of chip */
- 	unsigned short max_cntrl_val;	/* GUS MAX control value */
- 	unsigned short mix_cntrl_reg;	/* mixer control register */
--	unsigned short joystick_dac;	/* joystick DAC level */
- 	int timer_dev;			/* timer device */
+ The power-management is supported.
  
- 	struct snd_gf1 gf1;	/* gf1 specific variables */
-diff --git a/sound/isa/gus/gus_main.c b/sound/isa/gus/gus_main.c
-index 6adf8b698e2b..b8b98f72c7bb 100644
---- a/sound/isa/gus/gus_main.c
-+++ b/sound/isa/gus/gus_main.c
-@@ -22,55 +22,6 @@ MODULE_LICENSE("GPL");
- 
- static int snd_gus_init_dma_irq(struct snd_gus_card * gus, int latches);
- 
--static int snd_gus_joystick_info(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_info *uinfo)
--{
--	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
--	uinfo->count = 1;
--	uinfo->value.integer.min = 0;
--	uinfo->value.integer.max = 31;
--	return 0;
--}
--
--static int snd_gus_joystick_get(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
--{
--	struct snd_gus_card *gus = snd_kcontrol_chip(kcontrol);
--	
--	ucontrol->value.integer.value[0] = gus->joystick_dac & 31;
--	return 0;
--}
--
--static int snd_gus_joystick_put(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
--{
--	struct snd_gus_card *gus = snd_kcontrol_chip(kcontrol);
--	int change;
--	unsigned char nval;
--	
--	nval = ucontrol->value.integer.value[0] & 31;
--	guard(spinlock_irqsave)(&gus->reg_lock);
--	change = gus->joystick_dac != nval;
--	gus->joystick_dac = nval;
--	snd_gf1_write8(gus, SNDRV_GF1_GB_JOYSTICK_DAC_LEVEL, gus->joystick_dac);
--	return change;
--}
--
--static const struct snd_kcontrol_new snd_gus_joystick_control = {
--	.iface = SNDRV_CTL_ELEM_IFACE_CARD,
--	.name = "Joystick Speed",
--	.info = snd_gus_joystick_info,
--	.get = snd_gus_joystick_get,
--	.put = snd_gus_joystick_put
--};
--
--static void snd_gus_init_control(struct snd_gus_card *gus)
--{
--	if (!gus->ace_flag)
--		snd_ctl_add(gus->card, snd_ctl_new1(&snd_gus_joystick_control, gus));
--}
--
--/*
-- *
-- */
--
- static int snd_gus_free(struct snd_gus_card *gus)
- {
- 	if (gus->gf1.res_port2 == NULL)
-@@ -378,7 +329,6 @@ static int snd_gus_check_version(struct snd_gus_card * gus)
- 	}
- 	strscpy(card->shortname, card->longname, sizeof(card->shortname));
- 	gus->uart_enable = 1;	/* standard GUSes doesn't have midi uart trouble */
--	snd_gus_init_control(gus);
- 	return 0;
- }
- 
-diff --git a/sound/isa/gus/gus_reset.c b/sound/isa/gus/gus_reset.c
-index 998fa245708c..3948f4955ac0 100644
---- a/sound/isa/gus/gus_reset.c
-+++ b/sound/isa/gus/gus_reset.c
-@@ -283,7 +283,15 @@ static void snd_gf1_hw_start(struct snd_gus_card *gus, bool initial)
- 	udelay(160);
- 	snd_gf1_i_write8(gus, SNDRV_GF1_GB_RESET, 1);	/* disable IRQ & DAC */
- 	udelay(160);
--	snd_gf1_i_write8(gus, SNDRV_GF1_GB_JOYSTICK_DAC_LEVEL, gus->joystick_dac);
-+
-+	/*
-+	 * This is a remnant of gameport support. All GUS drivers set this
-+	 * value to 29 by default and provided a module parameter to change it.
-+	 * Removing it would probably work, but since it could possibly also
-+	 * affect other functionality, keeping it is the safer option without
-+	 * access to this hardware to test the change.
-+	 */
-+	snd_gf1_i_write8(gus, SNDRV_GF1_GB_JOYSTICK_DAC_LEVEL, 29);
- 
- 	if (initial) {
- 		snd_gf1_init_software_state(gus);
-diff --git a/sound/isa/gus/gusclassic.c b/sound/isa/gus/gusclassic.c
-index 363c819ced89..7b555ac87429 100644
---- a/sound/isa/gus/gusclassic.c
-+++ b/sound/isa/gus/gusclassic.c
-@@ -31,8 +31,6 @@ static long port[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;	/* 0x220,0x230,0x240,0x250,0
- static int irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 3,5,9,11,12,15 */
- static int dma1[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 1,3,5,6,7 */
- static int dma2[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 1,3,5,6,7 */
--static int joystick_dac[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 29};
--				/* 0 to 31, (0.59V-4.52V or 0.389V-2.98V) */
- static int channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 24};
- static int pcm_channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
- 
-@@ -50,8 +48,6 @@ module_param_hw_array(dma1, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma1, "DMA1 # for " CRD_NAME " driver.");
- module_param_hw_array(dma2, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma2, "DMA2 # for " CRD_NAME " driver.");
--module_param_array(joystick_dac, int, NULL, 0444);
--MODULE_PARM_DESC(joystick_dac, "Joystick DAC level 0.59V-4.52V or 0.389V-2.98V for " CRD_NAME " driver.");
- module_param_array(channels, int, NULL, 0444);
- MODULE_PARM_DESC(channels, "GF1 channels for " CRD_NAME " driver.");
- module_param_array(pcm_channels, int, NULL, 0444);
-@@ -151,8 +147,6 @@ static int snd_gusclassic_probe(struct device *dev, unsigned int n)
- 	if (error < 0)
- 		return error;
- 
--	gus->joystick_dac = joystick_dac[n];
--
- 	error = snd_gus_initialize(gus);
- 	if (error < 0)
- 		return error;
-diff --git a/sound/isa/gus/gusextreme.c b/sound/isa/gus/gusextreme.c
-index 0984731740c4..299554840cf1 100644
---- a/sound/isa/gus/gusextreme.c
-+++ b/sound/isa/gus/gusextreme.c
-@@ -39,8 +39,6 @@ static int mpu_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 5,7,9,10 */
- static int gf1_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 2,3,5,9,11,12,15 */
- static int dma8[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 0,1,3 */
- static int dma1[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;
--static int joystick_dac[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 29};
--				/* 0 to 31, (0.59V-4.52V or 0.389V-2.98V) */
- static int channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 24};
- static int pcm_channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
- 
-@@ -71,8 +69,6 @@ module_param_hw_array(dma8, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma8, "8-bit DMA # for " CRD_NAME " driver.");
- module_param_hw_array(dma1, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma1, "GF1 DMA # for " CRD_NAME " driver.");
--module_param_array(joystick_dac, int, NULL, 0444);
--MODULE_PARM_DESC(joystick_dac, "Joystick DAC level 0.59V-4.52V or 0.389V-2.98V for " CRD_NAME " driver.");
- module_param_array(channels, int, NULL, 0444);
- MODULE_PARM_DESC(channels, "GF1 channels for " CRD_NAME " driver.");
- module_param_array(pcm_channels, int, NULL, 0444);
-@@ -268,8 +264,6 @@ static int snd_gusextreme_probe(struct device *dev, unsigned int n)
- 	if (error < 0)
- 		return error;
- 
--	gus->joystick_dac = joystick_dac[n];
--
- 	error = snd_gus_initialize(gus);
- 	if (error < 0)
- 		return error;
-diff --git a/sound/isa/gus/gusmax.c b/sound/isa/gus/gusmax.c
-index f1fd7ff2121d..c006a84cb4d2 100644
---- a/sound/isa/gus/gusmax.c
-+++ b/sound/isa/gus/gusmax.c
-@@ -29,8 +29,6 @@ static long port[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;	/* 0x220,0x230,0x240,0x250,0
- static int irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 2,3,5,9,11,12,15 */
- static int dma1[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 1,3,5,6,7 */
- static int dma2[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 1,3,5,6,7 */
--static int joystick_dac[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 29};
--				/* 0 to 31, (0.59V-4.52V or 0.389V-2.98V) */
- static int channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 24};
- static int pcm_channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
- 
-@@ -48,8 +46,6 @@ module_param_hw_array(dma1, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma1, "DMA1 # for GUS MAX driver.");
- module_param_hw_array(dma2, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma2, "DMA2 # for GUS MAX driver.");
--module_param_array(joystick_dac, int, NULL, 0444);
--MODULE_PARM_DESC(joystick_dac, "Joystick DAC level 0.59V-4.52V or 0.389V-2.98V for GUS MAX driver.");
- module_param_array(channels, int, NULL, 0444);
- MODULE_PARM_DESC(channels, "Used GF1 channels for GUS MAX driver.");
- module_param_array(pcm_channels, int, NULL, 0444);
-@@ -113,7 +109,6 @@ static void snd_gusmax_init(int dev, struct snd_card *card,
- {
- 	gus->equal_irq = 1;
- 	gus->codec_flag = 1;
--	gus->joystick_dac = joystick_dac[dev];
- 	/* init control register */
- 	gus->max_cntrl_val = (gus->gf1.port >> 4) & 0x0f;
- 	if (gus->gf1.dma1 > 3)
-diff --git a/sound/isa/gus/interwave.c b/sound/isa/gus/interwave.c
-index 115f900fa063..69fb3b1208fc 100644
---- a/sound/isa/gus/interwave.c
-+++ b/sound/isa/gus/interwave.c
-@@ -45,8 +45,6 @@ static long port_tc[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;	/* 0x350,0x360,0x370,0x38
- static int irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;	/* 2,3,5,9,11,12,15 */
- static int dma1[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 0,1,3,5,6,7 */
- static int dma2[SNDRV_CARDS] = SNDRV_DEFAULT_DMA;	/* 0,1,3,5,6,7 */
--static int joystick_dac[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 29};
--				/* 0 to 31, (0.59V-4.52V or 0.389V-2.98V) */
- static int midi[SNDRV_CARDS];
- static int pcm_channels[SNDRV_CARDS] = {[0 ... (SNDRV_CARDS - 1)] = 2};
- static int effect[SNDRV_CARDS];
-@@ -81,8 +79,6 @@ module_param_hw_array(dma1, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma1, "DMA1 # for InterWave driver.");
- module_param_hw_array(dma2, int, dma, NULL, 0444);
- MODULE_PARM_DESC(dma2, "DMA2 # for InterWave driver.");
--module_param_array(joystick_dac, int, NULL, 0444);
--MODULE_PARM_DESC(joystick_dac, "Joystick DAC level 0.59V-4.52V or 0.389V-2.98V for InterWave driver.");
- module_param_array(midi, int, NULL, 0444);
- MODULE_PARM_DESC(midi, "MIDI UART enable for InterWave driver.");
- module_param_array(pcm_channels, int, NULL, 0444);
-@@ -491,7 +487,6 @@ static void snd_interwave_init(int dev, struct snd_gus_card *gus)
- 	gus->codec_flag = 1;
- 	gus->interwave = 1;
- 	gus->max_flag = 1;
--	gus->joystick_dac = joystick_dac[dev];
- }
- 
- static const struct snd_kcontrol_new snd_interwave_controls[] = {
 -- 
 2.43.0
 
