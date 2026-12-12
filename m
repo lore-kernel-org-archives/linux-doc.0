@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096469;
-	b=0ENe4sLFS6DTxtgN4FNhT3x8Y/Pq6nfICQDpe+37u2ILMVwPXTmQD8YvN2WOKzKiX85x
-	 Cz3kx9u6875F8IayTVaDU7ZA1us0UOVux0Mg8kKsHdGLL0gN9aUbuYZ8uR2d+BLM8KWIR
-	 CIYZ4ISx4Gf7w22XIXXcRl7xmwXcQKUCa3p6gg271823NPD65ZVGUMsOK2SiSPSRVdqzJ
-	 5ORORJakj1sGIOOM6Cobm9sOBKgJZCGSHld+/19jIWF4Z3Dnk9eIHaivQI3gA6ZKyiJ/y
-	 PGFiGcEbpeKYbanY3oKPJoz/RL6fnZP6xy8ser04ImaOJg2hYguigc4kq/qw5+0FJPg==
+	t=1797106024;
+	b=4nqd0zGs3YRBdkUZOq6vfQKrOaIIIRjaY6WcwG+GQModmrR87aU4qMgYHjxS1wgcWpEI
+	 NkdfH+iaRaOVOC0103Q4EpuAF5qxuPNQdcwzfoicDL6Py2zkWv33WynZExTofOGMpUcLA
+	 8k82bBJYfQDcGibJ3xRo3nMDFcPGusbVTy4P9gQlo092Cgs3rDIUcj7uT6J8AXw8lpjF+
+	 j+9ylvGCdqKxz1YEgCI/amYnU/LiRf52x+YlNdH1y8mYt/l9/Urke62IghT1nn1gTEomf
+	 NXGtRp3Nv06gPTnWuZ2D6kMyHurHoBeqWq0vx+xMVByt3XnxuhNavdjYGjbpbrwiQtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096469;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XOue+YIHLbvrpao8o1Fdpid14ulKXHMxA7p7ruDtJ54=;
-	b=5sL1f3ThWpX8hWIb/tJ7KLLo/YEAdbNADn83i98DwmddDdAfzaRne9ZWf/zyHO7se7UG
-	 Y/BGzDSZkt3OroifLtnEG9g7tLoZPzdGG8hMIvzvIlpFhNRS0u/Fk6utmA4OjGjNS0U+I
-	 X3YmfGPE6aza4pR7dlebIo4Gh2WkOmDpXzNb9Y1BBcBzGKik1yWrTL6MeulXvsvMAYSWk
-	 W3SyQ2g2QP3X52cO6lx9K6XZSKsD7CX7Z24AKauNrzxUBTMJeNcwC77o17TcXeQsppRHv
-	 diGIYR1nCnJGsRjrLaNryP8uKwbOvbS+gE7vtZ8kWnhSGrmVUob5/xcrkfMRh6Zuw2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797106024;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=1kMJ9xJLm9p5SnDI6lbUwKfd5nHFM3tV9cY/VT+BpS8=;
+	b=F0LXK5bXKAluGjNenl6u0CdojnM+iT/ASM/ormBsvjUVp9knQ6RwHA8rappXEdQj3IfX
+	 dCMnGzJgqFy0qplLjep5NGBi7pfdlqxgCd9xoQF8p1UDHhDAekWFohC5nGe3GBL5GGxQf
+	 ta5FWBeJCHnzKxNHL6XiMBLN4iTZn0desZntDY8v0whR3lZ3jlsaztnHxbRKTIxt+CUFn
+	 uol0Kps0FyaN4JVM7WAuMYM7esUyLz90K3y17JuCfHg86xDIepCzo5GMvH0Xf7MOkiNrd
+	 88yG3jbyHkNrClPj9by78HdjTVoHQtIdru903HsV+Y4WTiQ9HcNJrEKgD92SZusBwHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=U20zLoci;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouveQIUL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BD7606A31D;
-	Sat, 12 Dec 2026 17:27:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BD7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D522A606A31A;
+	Sat, 12 Dec 2026 20:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=U20zLoci
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=XOue+YIHLbvrpao8o1Fdpid14ulKXHMxA7p7ruDtJ54=; t=1797096469; x=1798306069; 
-	b=U20zLoci3uvC4nBXDc0N+OFRY6AzEA+ue+JI2bZ01HzlmkQGmPGJqFTswSWF4jKDM2e4X/5Am0C
-	5YKZrFkLnYAarRKElA5/9/S+X352O10opvIr+YTY3/3t0wuGg0sI2WCmDHIQS3EFeVdwVresI3OCM
-	+6ImhCUhBuCJRHVf6U+sbiuXv3AY1CrqcPtntLD4hnOKMG5dzt0Yrsdecq7/vDf5NpjEjE4OVsebh
-	tiTU9omxMapxIRTEmXdON3g6Z1wgn9yCzplyqXnM6oEtB8EkQbAn6nLDSACEMEzSaAiEzWMlEYYcL
-	7waWmNFQkhf6qrE+sKD7BQFfVzfhwx11uLuw==;
-Date: Sat, 12 Dec 2026 18:27:23 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Michiel van Beers <michielvanbeers@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
-Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
-Message-ID: <20261212182723.10b9f120@kemnade.info>
-In-Reply-To: <CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com>
-References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
-	<20261209-max17135-v2-2-83c7d4e04dba@gmail.com>
-	<179685379814.65207.2456386783788588697.b4-review@b4>
-	<CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouveQIUL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8071F00936;
+	Sat, 12 Dec 2026 20:07:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797106024;
+	bh=1kMJ9xJLm9p5SnDI6lbUwKfd5nHFM3tV9cY/VT+BpS8=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=ouveQIULiF7CdpjpussurgMilKvGNIdnWYS9F2YpFCn7X3+6ct8WGNVWl5EcVusbS
+	 H0bmFN4Eh3OjLLLbeodiJM+1hL3MGt9Rz4CmhpSxBZCVU6+fsK30DoXeVb0F6LGnYa
+	 MXGpHL9nrF9keN5rv7NBxr9ksEgjk9DlEzpypjU88c7XV6FLL5piJ3lNDwJN0fgkys
+	 pZ2WRlQgkaBxmtvfQMo1NOSs6IZV138Sn6hsLusNt1n0PeIJTU82JyCw9SIXlGY3SN
+	 B9B912UtSClM6/hGxwPIuUoywYbljhoHQu16rKrL8kzAaMruiCTVtd5jBzcww5qeUN
+	 /+/xgUJZz6zmw==
+Date: Sat, 12 Dec 2026 13:07:02 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Guodong Xu <guodong.xu@oss.qualcomm.com>
+cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+    Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+    Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+    Randy Dunlap <rdunlap@infradead.org>, 
+    Radim Krcmar <rkrcmar@qti.qualcomm.com>, 
+    Florian Weimer <fweimer@redhat.com>, linux-doc@vger.kernel.org, 
+    Andy Chiu <tchiu@tenstorrent.com>, Mark Harris <mark.hsj@gmail.com>, 
+    linux-kernel@vger.kernel.org, Conor Dooley <conor@kernel.org>, 
+    Andrew Jones <andrew.jones@linux.dev>, linux-kselftest@vger.kernel.org, 
+    Paul Walmsley <paul.walmsley@sifive.com>, linux-riscv@lists.infradead.org, 
+    Peter Bergner <bergner@oss.tenstorrent.com>, 
+    Aurelien Jarno <aurelien@aurel32.net>, 
+    Zihong Yao <zihong.plct@isrc.iscas.ac.cn>
+Subject: Re: [PATCH v10 0/4] riscv: hwprobe: Expose RVA23U64 base behavior
+In-Reply-To: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
+Message-ID: <5de4e7a4-37c6-ce3e-c2d5-6fb82595fe4a@kernel.org>
+References: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,30 +69,57 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 16:06:10 +0100
-Michiel van Beers <michielvanbeers@gmail.com> wrote:
+On Thu, 26 Nov 2026, Guodong Xu wrote:
 
-> On Wed, Dec 9, 2026 at 11:03 PM Mark Brown <broonie@kernel.org> wrote:
-> > Please keep the entire comment block C++ so it looks consistent.  
+> This series builds on Andrew Jones's earlier RFC [1]. It lets userspace
+> check for RVA23U64 conformance in one call, instead of walking hwprobe +
+> prctl across every mandatory extension.
 > 
-> Will do, in both drivers.
+> The series adds a small framework that resolves profile-class bases
+> (currently RVA23U64) from the kernel's ISA extension bitmap at init time,
+> and surfaces the result, together with the IMA base, through
+> /proc/cpuinfo. hwprobe reports the same bases, derived from its own
+> extension keys, so that they follow what the kernel enables for user
+> mode. Later patches can add other bases, such as RVA20U64 or RVA23S64,
+> without changes to the surrounding code.
 > 
-> > > + if (!ddata->vcom_programmed && !ddata->vcom_calibrated) {
-> > > + dev_err(ddata->dev, "VCOM is not calibrated\n");
-> > > + return -EINVAL;  
-> >
-> > Should be -ENODATA (see set_machine_constraints()).  
+> One change since v9.
 > 
-> I suggest dropping the calibration check altogether in v3. I reviewed
-> how tps65185, fp9931 and sy7636a handle VCOM enable: none of them
-> checks, they enable VCOM with the value the chip holds. The MAX17135
-> datasheet also describes the factory value as an ordinary preset. The
-> driver would only warn at probe when DVR holds a default value.
+> >From Radim's review of v9 3/4 [3]:
+> - hwprobe no longer reads the isa_bases bitmap. RVA23U64 is reported
+>   when PMLEN=7 is selectable and all RVA23U64 mandatory extensions are
+>   reported in IMA_EXT_0 and IMA_EXT_1 (I, M and A are the IMA base, and
+>   Zicsr is implied by F). The bit therefore follows any fix to the
+>   extension keys, including the host-wide rules in Radim's series [4],
+>   with no second copy of those conditions in hwprobe.
 > 
-There are differences here, while FP9931 and SY7636a do not have
-calibrated values in nvmem. TPS65185 has.
+> Part of me is a little concerned about the hardcoded masks,
+> RVA23U64_EXT0 and RVA23U64_EXT1: they are an exhaustive list of the
+> RVA23U64 mandatory extensions, and another exhaustive list, as
+> __set_bit() calls on RISCV_ISA_EXT_* bits, already exists in
+> riscv_set_isa_bases() in cpufeature.c (patch 1). Merging the two into
+> one source is not straightforward. But as said, RVA23 is ratified and
+> no further change to the list is expected, so I tend to keep them as
+> they are in v10.
+> 
+> Unless someone has a different opinion; please speak up.
+> 
+> With that, series outline (v10):
+> 
+>    1:  cpufeature: per-hart and host-wide isa_bases bitmaps; RVA23U64
+>        detection for /proc/cpuinfo lives here.
+>    2:  /proc/cpuinfo: print "isa bases:" and "hart isa bases:", e.g.
+>        "rv64ima rva23u64".
+>    3:  hwprobe: expose RVA23U64 as RISCV_HWPROBE_BASE_BEHAVIOR_RVA23U64,
+>        derived from the IMA_EXT_0/IMA_EXT_1 bits and PMLEN.
+>    4:  hwprobe.rst: note on what "supported" means for a hwprobe bit.
+> 
+> Note: patch 4 states the rule for all hwprobe keys, but some keys only
+> follow it with Radim's series [4], such as the Zicbom/Zicboz keys.
 
-Regards,
-Andreas
+Thanks, queued for v7.5.
+
+
+
+- Paul
