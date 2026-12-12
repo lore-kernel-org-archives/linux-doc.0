@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031868;
-	b=fQI32SxYHfmQZkc63VxjSb/MoDmDV5E3E7qIXg2de5U7PKQBn9fESWX3WI8SqVE4PEg9
-	 7SnGG5QC0M6oQXhNrVqpKeTWltsalBzcnH3rRUNxXjEUh+BGusAevDVseyy4w/hvoVCGv
-	 xxvyXicOYgoMDAc0CoTdsjpfM0zeVo3lDwuA9U0d9gxVivCXFoePLh8xnWwGxsA3g5Zzi
-	 QEqTBXwYxZ5pMVEtT69K1m58y4UiiT3LXoloo4M6KcIgRp4jbvpvYhSrfvfnv51pZV+mo
-	 OMVEnDRAh+zOgJtCdUDe6F0tPDolz6gA1V0tiHKXVbtt3QkxfvjvZxNO5VUmE4Bt2ug==
+	t=1797034519;
+	b=yol68OBj0EVy2FPe9oaIbsVaihLOdLs/fWyhk7EKqQEdynLV/IJTi0NdhLPoCIEHmlNA
+	 TF97CZnPoC0ndjNrSDjoKOzkXSn9HS+LSTiL9rncPYYeTMUaAMSyFSM08m4FgzUg3COzq
+	 bD2JKBu3lTVylV8zePxW7/05EHzkpWIYKERGNWM+wzsUh7potb//uNLWDf2OihDPuMGEZ
+	 HjOV27oHj8Vdw1njQdasXizhZPxEkIyI3omPAsaqt7VjOEKktU5wvMgi1kFaA21++00/o
+	 /ycGXnqP97v9a9xT88NO0X3ACv7zPVmFpFnMP0OJa6P+Xqvxr5hR0Ugl1xHicYC0WlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031868;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=MF5VEBrtyys4dirljvZShaQ60fURSwsyGF5m6s+TD2A=;
-	b=5Awztsjuz/jjWJ+KIGj8Y52zxY+q4wDCS8FYSRTmj6zwHYg4tZB4nghr+UuYJYBZJ4Oc
-	 F6tPgJXGiI3sr+udl7F2b+EYzZYRS4+az7KpGZ0sD9gwweMixc/X6MCPMuO5dyavAgpwt
-	 iyixtZ53FRiW67UnSGddnKkEimnyV8wwckdiQkJE2DqZ3DBcmrCDngNSSGk7K8dXiDym2
-	 H74CTH7d4DKU2sqbGgKNiRoq6NbFsIHaZrLdkRTsHCFa3kbhEhOPUwwjnDBEqaRwr3Zz5
-	 JQULCcpj+rAfbHpHTD0DdxYVGISg986laoJ5YkeTiYxr8PrKjBa1Y+S9cYNjqxBJuDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
+	b=XAfKgzCxhqwIhanjTqPy1UWVyj4P0SEfaPokAwbtY+i64hsrxPP/PIsjotRiZU11NwX+
+	 MxzNzyjyjc4x+ujHdBUOFD2wMSi+xZOWXR4QWkQ1ZEfEN8B+Rz/iMN/L43Sy0vYXYQle6
+	 WAZ4OU5qiv5HoJstvrOsrXRf8tL1kCG757mvOGVHYf38+TGHzEOt81GR1MJ1nbSBsqsN+
+	 tdfa6lJgY3QTXEhqC0mFlqnUG6bRmRFMi7fC+Z82Shj2hPxx1/OzOCd0I34c0xAEsBfTd
+	 u9zHUbVDJFA8aAMrYbVVLXBZYhT/jbQ5w6B0OVY+gRHNFaXHK812eYYstZ25OZLBmZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ccyRaJCT;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrmCsdAJ;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2F0606A31A
-	for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 23:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963F606A31A
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 00:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D963F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ccyRaJCT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797031867;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MF5VEBrtyys4dirljvZShaQ60fURSwsyGF5m6s+TD2A=;
-	b=ccyRaJCTxtwqn0hmMiFTzRztqMHMIMAuL6Q+GTfppob7J9cq1bZokohcr3eyxGFduyaFa0
-	WwpHayyqqb8yn9seQuvWDJ5MMN7r4zGm8AMXbMCbcy0mK9j8zBXmS54MM2uxhPYxzaHBuY
-	TYP7w9rKbgEoF1z5QT3hVG1GiWiHXqU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-435-rYLfTpOlObK-jAkeerRSiA-1; Fri,
- 11 Dec 2026 23:31:02 +0000
-X-MC-Unique: rYLfTpOlObK-jAkeerRSiA-1
-X-Mimecast-MFC-AGG-ID: rYLfTpOlObK-jAkeerRSiA_1797031859
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 50850180034F;
-	Fri, 11 Dec 2026 23:30:58 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 81AEF1800447;
-	Fri, 11 Dec 2026 23:30:50 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrmCsdAJ
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38747f42472so2293801eec.0
+        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 16:15:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797034518; x=1797639318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
+        b=UrmCsdAJn86VlMGqVJQYWSrc7KBKZU3FtbVhDiDc/eH5GmPjcE5uUmBfxDd5IM5mks
+         tb6vEDDhMszZVs2TbhmPGtB6GPslkImtJsj6ST7keSwoS7/9yh7Vn5Zr49mDUVbcm8of
+         oR/wpse4dPznfy1gYUjDLBHFnVd5XpVjII5MWNNxMPTnysoHJWIfSqvzg2zysKk5hoEx
+         Nfr5fTsaxHmk7DPh6IW06JCHNOM084YE1xJ/06zLUrI/uZBNjK1+W6J5Gc0/XLzLZT7b
+         0pAep3TLG3Ppuxg0mJDY1V/mupF91Jy4lmMWSHFCdaKVLYcwjtRuxZTSdqoDVCDuxFE0
+         RBNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797034518; x=1797639318;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
+        b=OAxkng2a8D46TiC4CBNdcmHbHKehM7LOd2nlIWKPgmWawQx/07P8nqJD1jBLfgcXvk
+         saHBazkCAAaYy28Blu1LHqiHalTNrzUQylszlI78sMcOsGRA8Lq/et84aImDS0L22PlF
+         ue8cxBKD7Tlqi5A8+Smpa9ISOey2J6wZK5M5DjMGakah9EYAE5a0HMWIhazLlwR6YIii
+         h4USjBw/m2Ar5L61l3QjYGhMQp3nZXBk7Pu0F543l/NBmi7hPelVAfZl/DuQPIb+fi/k
+         xg4BD+lY9jZ8eaqTkQfs+/ZOaREkigtSPo2LtL+9d0l0M+lDa3594iV1En6HCfLfpimy
+         Ykfw==
+X-Forwarded-Encrypted: i=1; AL+hErFWTJeuioQ5NUMO1b6mSx2fIgQ6lOTLAPm52J79yVp8oAzPEAl/1gvMNXc3BsiXt5QW/Hqq+WnMVp4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVmA71S6v+rhMEZVg05nUjfNlU+jO9oe8jWURbAas2pw8o+lKQ
+	wFylyDheuZQFoVdXaLYmAXER0QmaA7M/JiUvHYOY8SKlLMWtLTpKZHY/
+X-Gm-Gg: AZFdTZdEh0gBv9dwHa5rVPt4//hpcYwRcLWHUCFAAkAGWxfOTPqMhroyyp4QB4fK1nd
+	mwMrH9APVpB6NVmsXiXes0s0a7uGhoYlx5sBo9mjVx/M3G8boublES1R+6RXL/XGuAwqEZjyckH
+	IJ00LWhe2WUAGrYgupiNncd4cbGDrfuYp+i6wV/p7EEg4ejqWW7oUXJcKyHjRdXdx7WKoo1QPOX
+	aTK81w0K7dJj8NexObzZkut1RQ/JD7HVmIFx8F/M26v3x+nc0OUlLBK5lTedruRMNQDgTpqJz3K
+	ay+cnhp1MyZvs8U+7ss4hF8+VWj5N4kphPOSssFHmcpPQUrf3gZGPju0LYwF1ovwXheTrQb9GIx
+	2KLx4WptIp512HbN/NUV4W1vbe/GrOIDdf8DOufTdhPYl4p5jBeccwZF3PElVn0ZAyVucHEDNDP
+	/lIEWe0x8GybU4qK74SS5zM4SkgpvgHve3EivDGGd5Wt296v6cCou0lma7y0+D47NV206ePH+aN
+	GiBhwfQ9mPJ98HEQmlYigoy/8/tbmct7ltSnAxuobXVrv9TrGqBwfD9vBjDd0x/euL8PNwGgJml
+	tZ2vUYU4cpTkDI++HLf4H6w27TX2FCR9EJe8zaRDn8nU6/nl4YahJ/zhiqWvD+R08bi6cXqKLCq
+	ygWc8a9rM5T1D
+X-Received: by 2002:a05:7300:8cac:b0:387:702a:f166 with SMTP id 5a478bee46e88-389e3615995mr4042027eec.18.1797034517610;
+        Fri, 11 Dec 2026 16:15:17 -0800 (PST)
+Received: from debian-t480.netbird.cloud ([177.37.149.88])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm736304eec.3.2026.12.11.16.15.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 16:15:16 -0800 (PST)
+From: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+To: Daniel Pereira <danielmaraboo@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Lucas Adryell Ramalho <lucasadramalho@gmail.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 00/26] KVM: x86: Cleaning up the KVM clock mess, part 2
-Date: Sat, 12 Dec 2026 00:30:46 +0100
-Message-ID: <20261211233048.1287415-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-1-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+Subject: [PATCH v3] docs: translations: pt_BR: translate stable-kernel-rules.rst
+Date: Fri, 11 Dec 2026 21:14:39 -0300
+Message-ID: <20261212001439.932415-1-ic.gabrielribeiro@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261020041340.447727-4-lucasadramalho@gmail.com>
+References: <20261020041340.447727-4-lucasadramalho@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,223 +106,294 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Wed, 11 Nov 2026 10:08:56 -0800, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->
-> This is the second half of the KVM clock series which has been churning
-> since about 2024. The first half¹ is upstream as of 7.4-rc1 (yay!).  This is
-> the remainder — the masterclock overhaul, and new API for fixing migration.
->
-> Sashiko is helping by finding lots of things which have been fairly hosed
-> in kvmclock since its inception, as well as things I've managed to screw
-> up for myself along the way.
->
-> As of v12, a guest can no longer force the KVM clock out of masterclock
-> mode at all. Even the old SYSTEM_TIME MSR (and that SUSE kernel from 2006)
-> is satisfied by updating the master clock when the MSR is rewritten.
->
-> Tree: https://git.infradead.org/users/dwmw2/linux.git/shortlog/refs/heads/kvmclock13
->
-> v13 follows one more on-list sashiko round, a second 0day report⁴, and
-> eleven rounds of review-and-fixup with sashiko locally. Two
-> pre-existing bugs the review flushed out are split out as standalone
-> fixes with Fixes: tags (new patches 7 and 9), so the series is now 26
-> patches. In detail:
+Translate the stable kernel rules documentation into Brazilian Portuguese
+and add the page to the pt_BR process index.
 
-I would say Reviewed-by, but honestly the amount of asinine comments in
-the code is preventing me from doing that.
+Signed-off-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+---
+Changes in v3:
+- Rebase onto current docs-next, dropping the rules removed by commit
+  202107dcc7 ("docs: stable-kernel-rules: drop rules the stable trees
+  do not apply").
+- Apply Daniel Pereira's wording fix to the regression example.
 
-Tell a friend of your friend (translation: a model from a different vendor)
-to go through them with a fine-toothed comb, and make sure that they are useful
-and grammatical.  And if it really wants em dashes they must be old school
-TeX "---", not Unicode crap that doesn't even look like an em dash.
+Link to v2: https://lore.kernel.org/r/20261020041340.447727-4-lucasadramalho@gmail.com/
 
-This is what I have:
+ .../translations/pt_BR/process/index.rst      |   1 +
+ .../pt_BR/process/stable-kernel-rules.rst     | 251 ++++++++++++++++++
+ 2 files changed, 252 insertions(+)
+ create mode 100644 Documentation/translations/pt_BR/process/stable-kernel-rules.rst
 
-======
-Write comments in plain technical English. Avoid "fortune cookie" aphorisms and
-excessively decorated prose.  In particular:
-
-- Don't personify code or data. Say what the code does.
-- Prefer imperative in inline comments.
-- Don't use "what" clauses as subjects. Bad: "What stands between two executions...";
-  good: "the time interval in which the process is idle...".
-- Use precise verbs and standard terms. Bad: "lands in", "carries", "says";
-  good: "is stored in", "contains", "means".
-- Be prudent when using figurative verbs, but keep the point that they
-  make. Bad: "the vm exits of its own accord"; good: "the vmexit comes
-  from a hypercall, not from an intercept or an event on the host".
-- Prefer direct, positive statements over negations and indirection. Bad:
-  "slots that are not there"; good: "empty slots", "an empty vector" [of slots].
-- One idea per sentence. Avoid long chains of clauses, em-dashes, and using
-  avoid colons to separate ideas.  At most one semicolon per sentence,
-  and with moderation.
-- Doc comments start with what the item is or does, then why.
-- Whenever the codebase invents a term, define it in a doc comment in the
-  item that introduces the concept, or at the root of the file if particularly
-  important.
-======
-
-Paolo
-
-> KVM_SET_TSC_KHZ:
->  • The {guest TSC, host clock} tuple could be sampled just before a sibling
->    opened a newer generation, wrapping the elapsed time — and the first
->    fix, clamping it to zero, inflated the matching error from |F1-F2|·Δt
->    to F1·Δt, spuriously splitting the generation when two vCPUs raced
->    through the ioctl.
->  • The 1ms matching window for exact kernel-internal samples was
->    unreachable unless userspace had already written a TSC.
->  • preempt_disable() did not actually make the fallback {TSC, ns} read
->    pair coherent; interrupts could still land between the two reads.
->  • A creation-time frequency the hardware cannot scale to left the vCPU
->    with virtual_tsc_khz == 0 for its whole life.
->  • An internal preserved sample of exactly zero took the userspace
->    zero-write path and was snapped onto the generation line.
->  • A forced synchronization of an unrun vCPU racing a sibling through
->    the ioctl could wrap its extrapolated TSC below zero, which an
->    unstable-TSC host then re-anchored the guest TSC to at vcpu_load.
->  • The 1ms window computation needed libgcc's __udivdi3 on i386 (kernel
->    test robot⁴).
->  • The fix for stale always-catchup state is now its own patch with a
->    Fixes: tag, since the bug predates this series (new patch 9), as is
->    the fix for the Hyper-V TSC page latching stale parameters from a
->    superseded snapshot (new patch 7).
->
-> The master clock:
->  • A scaled protected guest TSC (TDX, SNP Secure TSC) left the master
->    clock computing with the host's unscaled frequency.
->  • The first protected-TSC synchronization cleared the frequency match
->    for the life of the VM, since such vCPUs never reach
->    kvm_track_tsc_matching() to re-latch it — and the re-latch then had to
->    raise the masterclock update itself, or a refresh racing a second
->    vCPU's creation latched the master clock off forever.
->  • An aborted vCPU creation could clear matched state which a racing
->    host-initiated TSC write on the already-live fd had made correct, and
->    for a protected-TSC first vCPU it skipped the snapshot refresh forever.
->  • KVM_GET_CLOCK's no-vCPU staleness check compared two reads nothing
->    kept coherent, so a reader preempted for a second mid-ioctl served the
->    flag-less fallback from a healthy snapshot.
->  • Deduplicated masterclock updates removed the accidental heal for a
->    Hyper-V TSC page rewritten from a stale snapshot: a vCPU preempted
->    between its pvclock read and the page write consumed the HOST_CHANGED
->    mark against the old snapshot and set HV_TSC_PAGE_SET, permanently.
->    kvm_hv_setup_tsc_page() now revalidates the pvclock seqcount under
->    its own lock, and the updater re-marks the page once the new snapshot
->    is published.
->  • The CLOCK_UPDATE broadcast sat inside the pvclock seqcount write
->    section, growing the interrupts-off window with the vCPU count.
->  • A CPU hotplug runs the backwards-TSC compensation while vCPU threads
->    are live, and the unlocked consume of tsc_offset_adjustment in
->    vcpu_load could discard a delta the generation reference kept.
->  • kvm_vm_ioctl_set_clock()'s epoch-wrap guard left the anchor off
->    master_kernel_ns, wrapping system_time for a near-zero clock instead.
->  • Patch 12's subject and opening described an earlier patch's work; it
->    is now "Keep the master clock trustworthy while the VM has no vCPUs".
->
-> KVM_[GS]ET_CLOCK_GUEST:
->  • GET after a host suspend with the VM paused combined the post-resume
->    offset with the pre-suspend snapshot — frequencies still matched, so
->    the destination accepted garbage. GET now services the vCPU's pending
->    masterclock update first, and fails with -ENODATA.
->
-> Elsewhere:
->  • The TSC migration documentation's step 7b multiplication wraps a
->    signed 64-bit value after ~51 minutes of pause at 3GHz; it now carries
->    the same 128-bit note as step 2d, and the exemplar selftest does the
->    arithmetic in 128 bits.
->  • Selftests reported a loaded host as a kernel regression instead of a
->    TAP skip, printed no TAP output at all, carried a fourth private copy
->    of the pvclock arithmetic, and the divergent-offset correction check
->    could not fail against a silently ignored KVM_SET_CLOCK_GUEST.
->  • The CPUID timing test's ratio cross-check skip keyed off the very
->    ratio it exists to verify, and the first-write test's
->    frequency-change arm could pass on a buggy kernel under adverse
->    scheduling.
->  • The clock library helpers now also convert the pre-existing
->    open-coded call sites.
->  • Various comments and commit messages overclaimed ("invisible to any
->    correct guest", "definitely identical", "the only synchronization a
->    protected vCPU ever performs") and have been made honest.
->
-> ¹ https://lore.kernel.org/all/20260826213303.914988-1-seanjc@google.com
-> ² https://lore.kernel.org/all/20261105154955.2525419-1-dwmw2@infradead.org
-> ³ https://lore.kernel.org/all/20261109012112.3415328-1-dwmw2@infradead.org
-> ⁴ https://lore.kernel.org/all/202611091411.tSxUx2Bj-lkp@intel.com
->
->
-> David Woodhouse (23):
->   KVM: x86: Improve synchronization in kvm_synchronize_tsc()
->   KVM: x86: Kill last_tsc_{nsec,write,offset} fields
->   KVM: x86: Replace nr_vcpus_matched_tsc count with all_vcpus_matched_tsc bool
->   KVM: x86: Allow KVM master clock mode when TSCs are offset from each other
->   KVM: x86: Factor out kvm_use_master_clock()
->   KVM: x86: Avoid gratuitous global clock updates
->   KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
->   KVM: x86: Avoid redundant masterclock updates from multiple vCPUs
->   KVM: x86: Stop TSC catchup when a frequency change no longer needs it
->   KVM: x86: Re-synchronize TSC after KVM_SET_TSC_KHZ
->   KVM: x86: Cache host vclock_mode for masterclock eligibility checks
->   KVM: x86: Remove pvclock_gtod_data and private timekeeping code
->   KVM: x86: Keep the master clock trustworthy while the VM has no vCPUs
->   KVM: selftests: Use UAPI pvclock-abi.h in xen_shinfo_test
->   KVM: selftests: Add library helpers for clock and TSC-offset ioctls
->   KVM: x86: Add KVM_VCPU_TSC_SCALE and fix the documentation on TSC migration
->   KVM: selftests: Add master clock offset test
->   KVM: selftests: Add Xen/generic CPUID timing leaf test
->   KVM: selftests: Add Xen runstate migration test
->   KVM: selftests: Test that the first user TSC write is honoured exactly
->   KVM: x86/xen: Drop open-coded fallback clock read in kvm_xen_start_timer()
->   KVM: x86: Use a single time snapshot in kvm_vm_ioctl_set_clock()
->   KVM: x86: Keep master clock for guests using legacy MSR_KVM_SYSTEM_TIME
->
-> Jack Allister (3):
->   UAPI: x86: Move pvclock-abi to UAPI for x86 platforms
->   KVM: x86: Add KVM_[GS]ET_CLOCK_GUEST for accurate KVM clock migration
->   KVM: selftests: Add KVM/PV clock selftest to prove timer correction
->
->  Documentation/virt/kvm/api.rst                |   64 +
->  Documentation/virt/kvm/devices/vcpu.rst       |  144 +-
->  Documentation/virt/kvm/locking.rst            |    3 +-
->  MAINTAINERS                                   |    4 +-
->  arch/x86/include/asm/kvm_host.h               |   21 +-
->  arch/x86/include/uapi/asm/kvm.h               |    7 +
->  arch/x86/include/{ => uapi}/asm/pvclock-abi.h |   27 +-
->  arch/x86/kvm/hyperv.c                         |   20 +-
->  arch/x86/kvm/hyperv.h                         |   10 +-
->  arch/x86/kvm/msrs.c                           |   30 +-
->  arch/x86/kvm/trace.h                          |   12 +-
->  arch/x86/kvm/x86.c                            | 1275 ++++++++++++++---
->  arch/x86/kvm/x86.h                            |    2 +-
->  arch/x86/kvm/xen.c                            |   50 +-
->  include/uapi/linux/kvm.h                      |    4 +
->  scripts/xen-hypercalls.sh                     |    2 +-
->  tools/arch/x86/include/asm/pvclock-abi.h      |   48 -
->  tools/arch/x86/include/uapi/asm/kvm.h         |    6 +
->  tools/testing/selftests/kvm/Makefile.kvm      |    6 +
->  .../selftests/kvm/include/x86/processor.h     |   50 +
->  .../kvm/system_counter_offset_test.c          |    3 +-
->  .../testing/selftests/kvm/x86/hyperv_clock.c  |    2 +-
->  .../selftests/kvm/x86/kvm_clock_test.c        |    6 +-
->  .../kvm/x86/masterclock_offset_test.c         |  249 ++++
->  .../kvm/x86/pvclock_migration_test.c          |  503 +++++++
->  .../testing/selftests/kvm/x86/pvclock_test.c  |  525 +++++++
->  .../selftests/kvm/x86/tsc_user_set_test.c     |  193 +++
->  .../selftests/kvm/x86/xen_cpuid_timing_test.c |  293 ++++
->  .../selftests/kvm/x86/xen_migration_test.c    |  227 +++
->  .../selftests/kvm/x86/xen_shinfo_test.c       |   35 +-
->  30 files changed, 3454 insertions(+), 367 deletions(-)
->  rename arch/x86/include/{ => uapi}/asm/pvclock-abi.h (82%)
->  delete mode 100644 tools/arch/x86/include/asm/pvclock-abi.h
->  create mode 100644 tools/testing/selftests/kvm/x86/masterclock_offset_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/pvclock_migration_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/pvclock_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/tsc_user_set_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/xen_cpuid_timing_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/xen_migration_test.c
->
-> -- 
-> 2.43.0
+diff --git a/Documentation/translations/pt_BR/process/index.rst b/Documentation/translations/pt_BR/process/index.rst
+index cb9724b5f0..837939e9e3 100644
+--- a/Documentation/translations/pt_BR/process/index.rst
++++ b/Documentation/translations/pt_BR/process/index.rst
+@@ -65,6 +65,7 @@ Estas são as regras pelas quais tentamos viver na comunidade do kernel
+    Declaração de Aplicação do Kernel Linux <kernel-enforcement-statement>
+    Declaração sobre Drivers do Kernel <kernel-driver-statement>
+    A interface de drivers do kernel Linux <stable-api-nonsense>
++   Tudo o que você sempre quis saber sobre as versões estáveis do Linux <stable-kernel-rules>
+    Estilo de gerenciamento do kernel Linux <management-style>
+    Diretrizes para pesquisadores <researcher-guidelines>
+    Assistentes de código <coding-assistants>
+diff --git a/Documentation/translations/pt_BR/process/stable-kernel-rules.rst b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+new file mode 100644
+index 0000000000..08e6f6898e
+--- /dev/null
++++ b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+@@ -0,0 +1,251 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _pt_BR_stable_kernel_rules:
++
++Tudo o que você sempre quis saber sobre as versões estáveis do Linux
++====================================================================
++
++Regras sobre quais tipos de patches são aceitos e quais não são na árvore
++"-stable":
++
++- A correção, ou uma correção equivalente, já deve existir na linha principal
++  do Linux (upstream).
++- Deve estar correta e ter sido testada.
++- Deve seguir as regras de
++  :ref:`Documentation/translations/pt_BR/process/submitting-patches.rst
++  <pt_BR_submittingpatches>`.
++- Deve corrigir um erro real que afete as pessoas ou apenas adicionar um ID
++  de dispositivo. Sobre o primeiro caso:
++
++  - Corrigir um problema como um oops, um travamento, corrupção de dados,
++    um problema real de segurança, uma peculiaridade de hardware, um erro
++    de compilação (exceto em itens marcados com CONFIG_BROKEN) ou algum
++    problema do tipo "isso não é nada bom".
++  - Problemas graves relatados por usuários de um kernel de distribuição
++    também devem ser considerados se as correções resolverem um problema
++    notável de desempenho ou interatividade. Como essas correções não são
++    tão óbvias e apresentam maior risco de causar uma regressão sutil, elas
++    só devem ser enviadas pelo mantenedor do kernel da distribuição e
++    devem incluir um adendo com um link para uma entrada no bugzilla, se
++    houver, e informações adicionais sobre o impacto visível para o usuário.
++  - Não são aceitas correções "triviais" sem benefício para os usuários
++    (alterações ortográficas, limpeza de espaços em branco etc.).
++
++
++Procedimento para enviar patches à árvore -stable
++-------------------------------------------------
++
++.. note::
++
++   Correções de segurança não devem ser tratadas (exclusivamente) pelo
++   processo de revisão -stable, mas devem seguir os procedimentos em
++   :ref:`Documentation/translations/pt_BR/process/security-bugs.rst
++   <pt_BR_securitybugs>`.
++
++Há três opções para enviar uma alteração às árvores -stable:
++
++1. Adicionar uma "stable tag" à descrição de um patch que será enviado para
++   inclusão na linha principal.
++2. Pedir à equipe stable que inclua um patch já integrado à linha principal.
++3. Enviar à equipe stable um patch equivalente a uma alteração já integrada
++   à linha principal.
++
++As seções abaixo descrevem cada opção em mais detalhes.
++
++A :ref:`pt_BR_option_1` é **fortemente** preferida; é a opção mais fácil e
++mais comum.
++A :ref:`pt_BR_option_2` destina-se principalmente a alterações para as
++quais o backport não foi considerado no momento do envio.
++A :ref:`pt_BR_option_3` é uma alternativa às opções anteriores quando um
++patch integrado à linha principal precisa de ajustes para ser aplicado a
++séries mais antigas (por exemplo, devido a alterações na API).
++
++Ao usar a opção 2 ou 3, você pode pedir que sua alteração seja incluída em
++séries -stable específicas. Nesse caso, certifique-se de que a correção ou
++uma equivalente seja aplicável, tenha sido enviada ou já esteja presente em
++todas as árvores -stable mais recentes que ainda têm suporte. Isso tem o
++objetivo de evitar regressões que os usuários poderiam encontrar ao
++atualizar caso, por exemplo, uma correção integrada no 5.19-rc1 fosse
++portada para o 5.10.y, mas não para o 5.15.y.
++
++.. _pt_BR_option_1:
++
++Opção 1
++*******
++
++Para que um patch enviado para inclusão na linha principal seja selecionado
++automaticamente mais tarde pelas árvores -stable, adicione esta etiqueta à
++seção de sign-off::
++
++  Cc: stable@vger.kernel.org
++
++Use ``Cc: stable@kernel.org`` em vez disso ao corrigir vulnerabilidades
++ainda não divulgadas: isso reduz a chance de expor acidentalmente a
++correção ao público por meio do 'git send-email', pois as mensagens
++enviadas a esse endereço não são entregues em lugar algum.
++
++Depois que o patch for integrado à linha principal, ele será aplicado à
++árvore -stable sem que o autor ou o mantenedor do subsistema precise fazer
++mais nada.
++
++Para enviar instruções adicionais à equipe stable, use um comentário em
++linha no estilo do shell para passar observações arbitrárias ou
++predefinidas:
++
++* Especifique pré-requisitos adicionais para a seleção por cherry-pick::
++
++    Cc: <stable@vger.kernel.org> # 3.3.x: a1f84a3: sched: Check for idle
++    Cc: <stable@vger.kernel.org> # 3.3.x: 1b9508f: sched: Rate-limit newidle
++    Cc: <stable@vger.kernel.org> # 3.3.x: fd21073: sched: Fix affinity logic
++    Cc: <stable@vger.kernel.org> # 3.3.x
++    Signed-off-by: Ingo Molnar <mingo@elte.hu>
++
++  A sequência de etiquetas indica que se deve executar::
++
++    git cherry-pick a1f84a3
++    git cherry-pick 1b9508f
++    git cherry-pick fd21073
++    git cherry-pick <this commit>
++
++  Observe que, em uma série de patches, não é necessário listar como
++  pré-requisitos os patches que fazem parte da própria série. Por exemplo,
++  nesta série::
++
++    patch1
++    patch2
++
++  patch2 depende de patch1, mas não é necessário listar patch1 como
++  pré-requisito de patch2 se você já tiver marcado patch1 para inclusão na
++  árvore -stable.
++
++* Indique os pré-requisitos de versão do kernel::
++
++    Cc: <stable@vger.kernel.org> # 3.3.x
++
++  A etiqueta indica que se deve executar::
++
++    git cherry-pick <this commit>
++
++  em cada árvore -stable a partir da versão especificada.
++
++  Observe que essa etiqueta é desnecessária se a equipe stable puder
++  deduzir as versões apropriadas a partir das etiquetas Fixes:.
++
++* Adie a inclusão de patches::
++
++    Cc: <stable@vger.kernel.org> # after -rc3
++
++* Aponte problemas conhecidos::
++
++    Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.3
++
++Também há uma variante da etiqueta stable que pode ser usada para fazer com
++que as ferramentas de backport da equipe stable (por exemplo, AUTOSEL ou
++scripts que procuram commits com uma etiqueta 'Fixes:') ignorem uma
++alteração::
++
++     Cc: <stable+noautosel@kernel.org> # reason goes here, and must be present
++
++.. _pt_BR_option_2:
++
++Opção 2
++*******
++
++Se o patch já tiver sido integrado à linha principal, envie um e-mail para
++stable@vger.kernel.org com o assunto do patch, o ID do commit, o motivo
++pelo qual você acredita que ele deve ser aplicado e as versões do kernel
++às quais deve ser aplicado.
++
++.. _pt_BR_option_3:
++
++Opção 3
++*******
++
++Depois de verificar que o patch segue as regras acima, envie-o para
++stable@vger.kernel.org e indique as versões do kernel às quais deseja que
++ele seja aplicado. Nesse caso, você deve indicar o ID do commit upstream
++no registro de alterações do envio, em uma linha separada acima do texto
++do commit, assim::
++
++  commit <sha1> upstream.
++
++Ou, alternativamente::
++
++  [ Upstream commit <sha1> ]
++
++Se o patch enviado diferir do patch upstream original (por exemplo,
++porque precisou ser adaptado à API mais antiga), isso deve ser documentado
++e justificado com muita clareza na descrição do patch.
++
++
++Acompanhamento do envio
++-----------------------
++
++O remetente receberá um ACK quando o patch for aceito na fila, ou um NAK
++se for rejeitado. Essa resposta pode levar alguns dias, conforme a agenda
++dos membros da equipe stable.
++
++Se for aceito, o patch será adicionado à fila -stable para revisão por
++outros desenvolvedores e pelo mantenedor do subsistema relevante.
++
++
++Ciclo de revisão
++----------------
++
++- Quando os mantenedores -stable decidirem iniciar um ciclo de revisão, os
++  patches serão enviados ao comitê de revisão, ao mantenedor da área
++  afetada pelo patch (a menos que o remetente seja o mantenedor dessa
++  área) e em cópia (CC:) para a lista de discussão linux-kernel.
++- O comitê de revisão tem 48 horas para aprovar (ACK) ou rejeitar (NAK) o
++  patch.
++- Se um membro do comitê rejeitar o patch ou membros da lista linux-kernel
++  apresentarem objeções levantando problemas que os mantenedores e os
++  membros não perceberam, o patch será removido da fila.
++- Os patches aprovados serão publicados novamente como parte de uma
++  versão candidata (-rc), para serem testados por desenvolvedores e
++  testadores.
++- Geralmente é publicada apenas uma versão -rc. No entanto, se houver
++  problemas pendentes, alguns patches poderão ser modificados ou
++  removidos, ou outros poderão ser adicionados à fila. Nesse caso, versões
++  -rc adicionais serão publicadas e testadas até que nenhum problema seja
++  encontrado.
++- É possível responder às versões -rc na lista de discussão enviando um
++  e-mail "Tested-by:" com as informações de teste desejadas. As etiquetas
++  "Tested-by:" serão reunidas e adicionadas ao commit de lançamento.
++- Ao final do ciclo de revisão, a nova versão -stable será lançada com
++  todos os patches enfileirados e testados.
++- Patches de segurança serão aceitos diretamente na árvore -stable pela
++  equipe de segurança do kernel e não passarão pelo ciclo normal de
++  revisão. Entre em contato com a equipe de segurança do kernel para saber
++  mais sobre esse procedimento.
++
++
++Árvores
++-------
++
++- As filas de patches, tanto das versões concluídas quanto das versões em
++  andamento, podem ser encontradas em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git
++
++- As versões finalizadas e identificadas por tags de todos os kernels
++  -stable podem ser encontradas em ramificações separadas por versão em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
++
++- As versões candidatas de todas as versões do kernel -stable podem ser
++  encontradas em:
++
++    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/
++
++  .. warning::
++     A árvore -stable-rc é um instantâneo da árvore stable-queue e muda com
++     frequência; por isso, é rebaseada frequentemente. Ela deve ser usada
++     apenas para testes (por exemplo, por sistemas de integração contínua).
++
++
++Comitê de revisão
++-----------------
++
++- É formado por vários desenvolvedores do kernel que se voluntariaram para
++  essa tarefa e por alguns que não se voluntariaram.
+-- 
+2.47.3
 
