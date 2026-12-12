@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034519;
-	b=yol68OBj0EVy2FPe9oaIbsVaihLOdLs/fWyhk7EKqQEdynLV/IJTi0NdhLPoCIEHmlNA
-	 TF97CZnPoC0ndjNrSDjoKOzkXSn9HS+LSTiL9rncPYYeTMUaAMSyFSM08m4FgzUg3COzq
-	 bD2JKBu3lTVylV8zePxW7/05EHzkpWIYKERGNWM+wzsUh7potb//uNLWDf2OihDPuMGEZ
-	 HjOV27oHj8Vdw1njQdasXizhZPxEkIyI3omPAsaqt7VjOEKktU5wvMgi1kFaA21++00/o
-	 /ycGXnqP97v9a9xT88NO0X3ACv7zPVmFpFnMP0OJa6P+Xqvxr5hR0Ugl1xHicYC0WlA==
+	t=1797034675;
+	b=2mkCXCjUvFIeBu77QHdOsnwmmc1RGW49+AalDNXc1ZifhNa+tb7WSxl51MyFdi0Vpgo0
+	 gv4ixfmMO3/aNLxv8i7szeNioMROpEHIadCSLqioyQUVyg81sqYR3Gc0C6IUSSepfOshL
+	 WNdb0LNlLNHxDWbJflhLrus1dEILzfVviPR760+mInOJAOMBWw7CKljKOK56pNLOD4hNH
+	 1shEfYVP/IfRrS2U72UyLvMvLzAm+Hik4YXqB0ZUqbFAIrv6sMQfaGxeMp44SiCjnVOo4
+	 tvPVRDWACjZRi3tbcP3ZH+Qhy2hbT+so/XUVoNFynekjj6LvCBgi6deEXV8yX9q9ipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
-	b=XAfKgzCxhqwIhanjTqPy1UWVyj4P0SEfaPokAwbtY+i64hsrxPP/PIsjotRiZU11NwX+
-	 MxzNzyjyjc4x+ujHdBUOFD2wMSi+xZOWXR4QWkQ1ZEfEN8B+Rz/iMN/L43Sy0vYXYQle6
-	 WAZ4OU5qiv5HoJstvrOsrXRf8tL1kCG757mvOGVHYf38+TGHzEOt81GR1MJ1nbSBsqsN+
-	 tdfa6lJgY3QTXEhqC0mFlqnUG6bRmRFMi7fC+Z82Shj2hPxx1/OzOCd0I34c0xAEsBfTd
-	 u9zHUbVDJFA8aAMrYbVVLXBZYhT/jbQ5w6B0OVY+gRHNFaXHK812eYYstZ25OZLBmZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034675;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=xAKNFSq+wBGJ4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=;
+	b=LVcabgAaJKadcrWqlQ1/s17+1W8CfWf/uknLcqFEeCGP+czmFcrnG68PnQNcorhXM5/7
+	 chpI7KYvetaWs5wtkQvEp+nC5Tq32UO/wwRgyHw2ISGJsl/84N179L90o0V6r8QQK0MR/
+	 utXrERLYrbF4KmtXT4w4kysjIS4WsM6HV24E2M/RC4ASu5HyoPtkykjdFz8teY4sgamCI
+	 U8vLYPxuCA48kHvdXTJxu2cdvsxsXMM7/3YvYzQv1NnBlYAN0pEMbE6KW0Krx7iLa84Fl
+	 c+/1CSEzjRvXOb7p2waDwf9pbDYUJivdMn+U7+RlECSE/2tUhBWhLUeVEEoBsOYAt0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrmCsdAJ;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963F606A31A
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 00:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D963F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96396606A31A;
+	Sat, 12 Dec 2026 00:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96396606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrmCsdAJ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38747f42472so2293801eec.0
-        for <linux-doc@vger.kernel.org>; Fri, 11 Dec 2026 16:15:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797034518; x=1797639318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
-        b=UrmCsdAJn86VlMGqVJQYWSrc7KBKZU3FtbVhDiDc/eH5GmPjcE5uUmBfxDd5IM5mks
-         tb6vEDDhMszZVs2TbhmPGtB6GPslkImtJsj6ST7keSwoS7/9yh7Vn5Zr49mDUVbcm8of
-         oR/wpse4dPznfy1gYUjDLBHFnVd5XpVjII5MWNNxMPTnysoHJWIfSqvzg2zysKk5hoEx
-         Nfr5fTsaxHmk7DPh6IW06JCHNOM084YE1xJ/06zLUrI/uZBNjK1+W6J5Gc0/XLzLZT7b
-         0pAep3TLG3Ppuxg0mJDY1V/mupF91Jy4lmMWSHFCdaKVLYcwjtRuxZTSdqoDVCDuxFE0
-         RBNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034518; x=1797639318;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kw3bUULVy4+WnLYM3cev6wQQKV8u74DLcX1T9a4hKVA=;
-        b=OAxkng2a8D46TiC4CBNdcmHbHKehM7LOd2nlIWKPgmWawQx/07P8nqJD1jBLfgcXvk
-         saHBazkCAAaYy28Blu1LHqiHalTNrzUQylszlI78sMcOsGRA8Lq/et84aImDS0L22PlF
-         ue8cxBKD7Tlqi5A8+Smpa9ISOey2J6wZK5M5DjMGakah9EYAE5a0HMWIhazLlwR6YIii
-         h4USjBw/m2Ar5L61l3QjYGhMQp3nZXBk7Pu0F543l/NBmi7hPelVAfZl/DuQPIb+fi/k
-         xg4BD+lY9jZ8eaqTkQfs+/ZOaREkigtSPo2LtL+9d0l0M+lDa3594iV1En6HCfLfpimy
-         Ykfw==
-X-Forwarded-Encrypted: i=1; AL+hErFWTJeuioQ5NUMO1b6mSx2fIgQ6lOTLAPm52J79yVp8oAzPEAl/1gvMNXc3BsiXt5QW/Hqq+WnMVp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVmA71S6v+rhMEZVg05nUjfNlU+jO9oe8jWURbAas2pw8o+lKQ
-	wFylyDheuZQFoVdXaLYmAXER0QmaA7M/JiUvHYOY8SKlLMWtLTpKZHY/
-X-Gm-Gg: AZFdTZdEh0gBv9dwHa5rVPt4//hpcYwRcLWHUCFAAkAGWxfOTPqMhroyyp4QB4fK1nd
-	mwMrH9APVpB6NVmsXiXes0s0a7uGhoYlx5sBo9mjVx/M3G8boublES1R+6RXL/XGuAwqEZjyckH
-	IJ00LWhe2WUAGrYgupiNncd4cbGDrfuYp+i6wV/p7EEg4ejqWW7oUXJcKyHjRdXdx7WKoo1QPOX
-	aTK81w0K7dJj8NexObzZkut1RQ/JD7HVmIFx8F/M26v3x+nc0OUlLBK5lTedruRMNQDgTpqJz3K
-	ay+cnhp1MyZvs8U+7ss4hF8+VWj5N4kphPOSssFHmcpPQUrf3gZGPju0LYwF1ovwXheTrQb9GIx
-	2KLx4WptIp512HbN/NUV4W1vbe/GrOIDdf8DOufTdhPYl4p5jBeccwZF3PElVn0ZAyVucHEDNDP
-	/lIEWe0x8GybU4qK74SS5zM4SkgpvgHve3EivDGGd5Wt296v6cCou0lma7y0+D47NV206ePH+aN
-	GiBhwfQ9mPJ98HEQmlYigoy/8/tbmct7ltSnAxuobXVrv9TrGqBwfD9vBjDd0x/euL8PNwGgJml
-	tZ2vUYU4cpTkDI++HLf4H6w27TX2FCR9EJe8zaRDn8nU6/nl4YahJ/zhiqWvD+R08bi6cXqKLCq
-	ygWc8a9rM5T1D
-X-Received: by 2002:a05:7300:8cac:b0:387:702a:f166 with SMTP id 5a478bee46e88-389e3615995mr4042027eec.18.1797034517610;
-        Fri, 11 Dec 2026 16:15:17 -0800 (PST)
-Received: from debian-t480.netbird.cloud ([177.37.149.88])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm736304eec.3.2026.12.11.16.15.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:15:16 -0800 (PST)
-From: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
-To: Daniel Pereira <danielmaraboo@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>
-Cc: Lucas Adryell Ramalho <lucasadramalho@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
-Subject: [PATCH v3] docs: translations: pt_BR: translate stable-kernel-rules.rst
-Date: Fri, 11 Dec 2026 21:14:39 -0300
-Message-ID: <20261212001439.932415-1-ic.gabrielribeiro@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261020041340.447727-4-lucasadramalho@gmail.com>
-References: <20261020041340.447727-4-lucasadramalho@gmail.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC03slM004590;
+	Fri, 11 Dec 2026 16:17:31 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=xAKNFSq+wBG
+	J4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=; b=BhbE1c26Up32Ox5fyPP4PrZMcMr
+	1UloH+MP849JQTnb7uHSOV9E/O0Rj+12zMcgq62Xp/b8Nq6YxoE8t/CP2ij5uuM+
+	5RLu7chIUkeeGlrPPnRBCEIZc+QG40XcVVJanQgei0bFyOkFRGxBMk+URSQ4JPrN
+	edUYxFMtzYeRy4XWoDw5OY/V9Ow+eGAxOyZlG2Hor9ulg7j+tuUS7ZbseCIGvI12
+	v8M3fTVyuC5ZtMpezcjHUqCdyekjZUGx5yu23F0IcKRB3GJiLSv69e3v7t0n44KF
+	5ur4cBea5r1ML0CZBhd1n6ZVIPLrzzWoY4T1B+gkKgDVwJ75T3GlN09OlyQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfytbjmv9-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Fri, 11 Dec 2026 16:17:30 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sat, 12 Dec
+ 2026 00:17:30 +0000
+Date: Fri, 11 Dec 2026 16:17:28 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
+        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
+        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
+        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
+        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
+        <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <axySmOKxNlcgpXeD@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+ <179623843543.3146.15809986398511576502@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,296 +85,85 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <179623843543.3146.15809986398511576502@kernel.org>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX3WqjStOrdNAM
+ Rr82jJMiPn9mbPs3yYfbvGGl3SuoJ4z6dI1XfC61itgeR/Q8Th2YcRUCT7tZpTs27vutIN5dYb6
+ kaaN77kB/mAsOKODuuIkmO5Yre/ezyYo3FE64wm0XRIPvjCmcx5TpPKdkMGWZr3l238s6l3A/Ji
+ fRtc7kp78rmH7t49Q2PxHASATuoghkEJOHGWvk2IvgHiI9ggnYspfqjFJ0ssvLvXcUowFUFVJnn
+ f8gBOU3gio4rHP9MZJseWBZn9I//eMQM+4J59QPylDm7xVL711xtDfd5jeCUWtoRrdH0wH1W3yQ
+ T+vuZC3Jo7nnvEqjRZMcV7MwydvY3P9eCOAMVEjxsJfmZDdY+2S6LuKvvfCdIYKB9nC1ud2Bab7
+ PVIPRRMSrbX/m1mcGygQxsqJsiVXQ3n5TV2Uox3phdwrIgnRRg82OZNH6Q0xzMYZeJfvEeQl/5b
+ 7jKI7V9N+CYi7HSjlEg==
+X-Proofpoint-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX5SINTlpjEPCC
+ mkygYyZIgSGRbHzdY28nsHyuJS7jwP0WxbYCdF1EyBofWRXyUGW+5U0Ei/BM5H/j/8AFG13ZeZf
+ WHqTleisJwR4p+dWaC2bgQKCPJHlf/A=
+X-Proofpoint-ORIG-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
+X-Authority-Analysis: v=2.4 cv=O4esLx9W c=1 sm=1 tr=0 ts=6b1c929a cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=VwQbUJbxAAAA:8
+ a=SENv1gbSpHLHGuO4b7cA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-11_01,2025-10-01_01
 
-Translate the stable kernel rules documentation into Brazilian Portuguese
-and add the page to the pt_BR process index.
+On Wed, Dec 02, 2026 at 07:07:15PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Can the assign sweep land after this insert but before the thread in
+> vsock_connect() wakes up?
+> [ ... ]
+> virtio_vsock_reset_sock() already writes TCP_CLOSE the same way, but
+> only when the device itself resets. Here a netlink command on a live
+> device can hit exactly the handshake window that
+> vsock_maybe_set_connected() was added to close.
 
-Signed-off-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
----
-Changes in v3:
-- Rebase onto current docs-next, dropping the rules removed by commit
-  202107dcc7 ("docs: stable-kernel-rules: drop rules the stable trees
-  do not apply").
-- Apply Daniel Pereira's wording fix to the regression example.
+This window isn't new. virtio_vsock_reset_sock() does the same on device
+removal and transport reset (TCP_CLOSE and ECONNRESET without lock_sock(),
+vsk left in the connected table), so a connect() woken after it ends up in
+the same state today. The bug is in how those reset paths interact with
+connect(), not in the assign, so I'd rather fix them together in their own
+patch.
 
-Link to v2: https://lore.kernel.org/r/20261020041340.447727-4-lucasadramalho@gmail.com/
+> [Severity: Medium]
+> Can this tap packets into a namespace other than the one whose socket
+> produced them?
+> [ ... ]
 
- .../translations/pt_BR/process/index.rst      |   1 +
- .../pt_BR/process/stable-kernel-rules.rst     | 251 ++++++++++++++++++
- 2 files changed, 252 insertions(+)
- create mode 100644 Documentation/translations/pt_BR/process/stable-kernel-rules.rst
+The tap sticks with the device, so if already queued pkts land on the
+device after it moves into another namespace, I think that is a
+tolerable delay in enforcing the new namespace boundary.
 
-diff --git a/Documentation/translations/pt_BR/process/index.rst b/Documentation/translations/pt_BR/process/index.rst
-index cb9724b5f0..837939e9e3 100644
---- a/Documentation/translations/pt_BR/process/index.rst
-+++ b/Documentation/translations/pt_BR/process/index.rst
-@@ -65,6 +65,7 @@ Estas são as regras pelas quais tentamos viver na comunidade do kernel
-    Declaração de Aplicação do Kernel Linux <kernel-enforcement-statement>
-    Declaração sobre Drivers do Kernel <kernel-driver-statement>
-    A interface de drivers do kernel Linux <stable-api-nonsense>
-+   Tudo o que você sempre quis saber sobre as versões estáveis do Linux <stable-kernel-rules>
-    Estilo de gerenciamento do kernel Linux <management-style>
-    Diretrizes para pesquisadores <researcher-guidelines>
-    Assistentes de código <coding-assistants>
-diff --git a/Documentation/translations/pt_BR/process/stable-kernel-rules.rst b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
-new file mode 100644
-index 0000000000..08e6f6898e
---- /dev/null
-+++ b/Documentation/translations/pt_BR/process/stable-kernel-rules.rst
-@@ -0,0 +1,251 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+.. _pt_BR_stable_kernel_rules:
-+
-+Tudo o que você sempre quis saber sobre as versões estáveis do Linux
-+====================================================================
-+
-+Regras sobre quais tipos de patches são aceitos e quais não são na árvore
-+"-stable":
-+
-+- A correção, ou uma correção equivalente, já deve existir na linha principal
-+  do Linux (upstream).
-+- Deve estar correta e ter sido testada.
-+- Deve seguir as regras de
-+  :ref:`Documentation/translations/pt_BR/process/submitting-patches.rst
-+  <pt_BR_submittingpatches>`.
-+- Deve corrigir um erro real que afete as pessoas ou apenas adicionar um ID
-+  de dispositivo. Sobre o primeiro caso:
-+
-+  - Corrigir um problema como um oops, um travamento, corrupção de dados,
-+    um problema real de segurança, uma peculiaridade de hardware, um erro
-+    de compilação (exceto em itens marcados com CONFIG_BROKEN) ou algum
-+    problema do tipo "isso não é nada bom".
-+  - Problemas graves relatados por usuários de um kernel de distribuição
-+    também devem ser considerados se as correções resolverem um problema
-+    notável de desempenho ou interatividade. Como essas correções não são
-+    tão óbvias e apresentam maior risco de causar uma regressão sutil, elas
-+    só devem ser enviadas pelo mantenedor do kernel da distribuição e
-+    devem incluir um adendo com um link para uma entrada no bugzilla, se
-+    houver, e informações adicionais sobre o impacto visível para o usuário.
-+  - Não são aceitas correções "triviais" sem benefício para os usuários
-+    (alterações ortográficas, limpeza de espaços em branco etc.).
-+
-+
-+Procedimento para enviar patches à árvore -stable
-+-------------------------------------------------
-+
-+.. note::
-+
-+   Correções de segurança não devem ser tratadas (exclusivamente) pelo
-+   processo de revisão -stable, mas devem seguir os procedimentos em
-+   :ref:`Documentation/translations/pt_BR/process/security-bugs.rst
-+   <pt_BR_securitybugs>`.
-+
-+Há três opções para enviar uma alteração às árvores -stable:
-+
-+1. Adicionar uma "stable tag" à descrição de um patch que será enviado para
-+   inclusão na linha principal.
-+2. Pedir à equipe stable que inclua um patch já integrado à linha principal.
-+3. Enviar à equipe stable um patch equivalente a uma alteração já integrada
-+   à linha principal.
-+
-+As seções abaixo descrevem cada opção em mais detalhes.
-+
-+A :ref:`pt_BR_option_1` é **fortemente** preferida; é a opção mais fácil e
-+mais comum.
-+A :ref:`pt_BR_option_2` destina-se principalmente a alterações para as
-+quais o backport não foi considerado no momento do envio.
-+A :ref:`pt_BR_option_3` é uma alternativa às opções anteriores quando um
-+patch integrado à linha principal precisa de ajustes para ser aplicado a
-+séries mais antigas (por exemplo, devido a alterações na API).
-+
-+Ao usar a opção 2 ou 3, você pode pedir que sua alteração seja incluída em
-+séries -stable específicas. Nesse caso, certifique-se de que a correção ou
-+uma equivalente seja aplicável, tenha sido enviada ou já esteja presente em
-+todas as árvores -stable mais recentes que ainda têm suporte. Isso tem o
-+objetivo de evitar regressões que os usuários poderiam encontrar ao
-+atualizar caso, por exemplo, uma correção integrada no 5.19-rc1 fosse
-+portada para o 5.10.y, mas não para o 5.15.y.
-+
-+.. _pt_BR_option_1:
-+
-+Opção 1
-+*******
-+
-+Para que um patch enviado para inclusão na linha principal seja selecionado
-+automaticamente mais tarde pelas árvores -stable, adicione esta etiqueta à
-+seção de sign-off::
-+
-+  Cc: stable@vger.kernel.org
-+
-+Use ``Cc: stable@kernel.org`` em vez disso ao corrigir vulnerabilidades
-+ainda não divulgadas: isso reduz a chance de expor acidentalmente a
-+correção ao público por meio do 'git send-email', pois as mensagens
-+enviadas a esse endereço não são entregues em lugar algum.
-+
-+Depois que o patch for integrado à linha principal, ele será aplicado à
-+árvore -stable sem que o autor ou o mantenedor do subsistema precise fazer
-+mais nada.
-+
-+Para enviar instruções adicionais à equipe stable, use um comentário em
-+linha no estilo do shell para passar observações arbitrárias ou
-+predefinidas:
-+
-+* Especifique pré-requisitos adicionais para a seleção por cherry-pick::
-+
-+    Cc: <stable@vger.kernel.org> # 3.3.x: a1f84a3: sched: Check for idle
-+    Cc: <stable@vger.kernel.org> # 3.3.x: 1b9508f: sched: Rate-limit newidle
-+    Cc: <stable@vger.kernel.org> # 3.3.x: fd21073: sched: Fix affinity logic
-+    Cc: <stable@vger.kernel.org> # 3.3.x
-+    Signed-off-by: Ingo Molnar <mingo@elte.hu>
-+
-+  A sequência de etiquetas indica que se deve executar::
-+
-+    git cherry-pick a1f84a3
-+    git cherry-pick 1b9508f
-+    git cherry-pick fd21073
-+    git cherry-pick <this commit>
-+
-+  Observe que, em uma série de patches, não é necessário listar como
-+  pré-requisitos os patches que fazem parte da própria série. Por exemplo,
-+  nesta série::
-+
-+    patch1
-+    patch2
-+
-+  patch2 depende de patch1, mas não é necessário listar patch1 como
-+  pré-requisito de patch2 se você já tiver marcado patch1 para inclusão na
-+  árvore -stable.
-+
-+* Indique os pré-requisitos de versão do kernel::
-+
-+    Cc: <stable@vger.kernel.org> # 3.3.x
-+
-+  A etiqueta indica que se deve executar::
-+
-+    git cherry-pick <this commit>
-+
-+  em cada árvore -stable a partir da versão especificada.
-+
-+  Observe que essa etiqueta é desnecessária se a equipe stable puder
-+  deduzir as versões apropriadas a partir das etiquetas Fixes:.
-+
-+* Adie a inclusão de patches::
-+
-+    Cc: <stable@vger.kernel.org> # after -rc3
-+
-+* Aponte problemas conhecidos::
-+
-+    Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 6.3
-+
-+Também há uma variante da etiqueta stable que pode ser usada para fazer com
-+que as ferramentas de backport da equipe stable (por exemplo, AUTOSEL ou
-+scripts que procuram commits com uma etiqueta 'Fixes:') ignorem uma
-+alteração::
-+
-+     Cc: <stable+noautosel@kernel.org> # reason goes here, and must be present
-+
-+.. _pt_BR_option_2:
-+
-+Opção 2
-+*******
-+
-+Se o patch já tiver sido integrado à linha principal, envie um e-mail para
-+stable@vger.kernel.org com o assunto do patch, o ID do commit, o motivo
-+pelo qual você acredita que ele deve ser aplicado e as versões do kernel
-+às quais deve ser aplicado.
-+
-+.. _pt_BR_option_3:
-+
-+Opção 3
-+*******
-+
-+Depois de verificar que o patch segue as regras acima, envie-o para
-+stable@vger.kernel.org e indique as versões do kernel às quais deseja que
-+ele seja aplicado. Nesse caso, você deve indicar o ID do commit upstream
-+no registro de alterações do envio, em uma linha separada acima do texto
-+do commit, assim::
-+
-+  commit <sha1> upstream.
-+
-+Ou, alternativamente::
-+
-+  [ Upstream commit <sha1> ]
-+
-+Se o patch enviado diferir do patch upstream original (por exemplo,
-+porque precisou ser adaptado à API mais antiga), isso deve ser documentado
-+e justificado com muita clareza na descrição do patch.
-+
-+
-+Acompanhamento do envio
-+-----------------------
-+
-+O remetente receberá um ACK quando o patch for aceito na fila, ou um NAK
-+se for rejeitado. Essa resposta pode levar alguns dias, conforme a agenda
-+dos membros da equipe stable.
-+
-+Se for aceito, o patch será adicionado à fila -stable para revisão por
-+outros desenvolvedores e pelo mantenedor do subsistema relevante.
-+
-+
-+Ciclo de revisão
-+----------------
-+
-+- Quando os mantenedores -stable decidirem iniciar um ciclo de revisão, os
-+  patches serão enviados ao comitê de revisão, ao mantenedor da área
-+  afetada pelo patch (a menos que o remetente seja o mantenedor dessa
-+  área) e em cópia (CC:) para a lista de discussão linux-kernel.
-+- O comitê de revisão tem 48 horas para aprovar (ACK) ou rejeitar (NAK) o
-+  patch.
-+- Se um membro do comitê rejeitar o patch ou membros da lista linux-kernel
-+  apresentarem objeções levantando problemas que os mantenedores e os
-+  membros não perceberam, o patch será removido da fila.
-+- Os patches aprovados serão publicados novamente como parte de uma
-+  versão candidata (-rc), para serem testados por desenvolvedores e
-+  testadores.
-+- Geralmente é publicada apenas uma versão -rc. No entanto, se houver
-+  problemas pendentes, alguns patches poderão ser modificados ou
-+  removidos, ou outros poderão ser adicionados à fila. Nesse caso, versões
-+  -rc adicionais serão publicadas e testadas até que nenhum problema seja
-+  encontrado.
-+- É possível responder às versões -rc na lista de discussão enviando um
-+  e-mail "Tested-by:" com as informações de teste desejadas. As etiquetas
-+  "Tested-by:" serão reunidas e adicionadas ao commit de lançamento.
-+- Ao final do ciclo de revisão, a nova versão -stable será lançada com
-+  todos os patches enfileirados e testados.
-+- Patches de segurança serão aceitos diretamente na árvore -stable pela
-+  equipe de segurança do kernel e não passarão pelo ciclo normal de
-+  revisão. Entre em contato com a equipe de segurança do kernel para saber
-+  mais sobre esse procedimento.
-+
-+
-+Árvores
-+-------
-+
-+- As filas de patches, tanto das versões concluídas quanto das versões em
-+  andamento, podem ser encontradas em:
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git
-+
-+- As versões finalizadas e identificadas por tags de todos os kernels
-+  -stable podem ser encontradas em ramificações separadas por versão em:
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-+
-+- As versões candidatas de todas as versões do kernel -stable podem ser
-+  encontradas em:
-+
-+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/
-+
-+  .. warning::
-+     A árvore -stable-rc é um instantâneo da árvore stable-queue e muda com
-+     frequência; por isso, é rebaseada frequentemente. Ela deve ser usada
-+     apenas para testes (por exemplo, por sistemas de integração contínua).
-+
-+
-+Comitê de revisão
-+-----------------
-+
-+- É formado por vários desenvolvedores do kernel que se voluntariaram para
-+  essa tarefa e por alguns que não se voluntariaram.
--- 
-2.47.3
+> [Severity: Medium]
+> With this set, VSOCK_CMD_DEV_NETNS_SET can move a live device.
+> vsock_g2h_reset_unreachable_sk() then marks connected guest sockets
+> TCP_CLOSE with ECONNRESET. Is the host ever told that those connections
+> are gone?
+> [ ... ]
+> Should the sweep send an OP_RST to the device for each socket it resets?
 
+No. The peer will find out on its next send, just like in the case of
+device or transport removal.
+
+> [Severity: Medium]
+> Documentation/admin-guide/sysctl/net.rst says:
+>
+>   "A connection still being set up when the device moves is refused with
+>   a reset once the peer answers it."
+>
+> Does that hold in the common case?
+> [ ... ]
+> Should the sweep also reset SYN_SENT sockets in unreachable namespaces?
+> Otherwise, should the documentation describe the timeout behaviour?
+
+Yeah the doc is wrong here. I'll change it to say connect() fails with
+ETIMEDOUT.
+
+In case I forgot in the other thread...
+
+pw-bot: cr
+
+Best,
+Bobby
