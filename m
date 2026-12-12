@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069818;
-	b=QER/AfUZ5CaGVCgyoJ9vFvzUYVOGMTi8IlkaD8ruNu1n29m/GPKAu5+F/v+y+Oy1I1UJ
-	 nX/10PRY0sIBfjf4JQPaFw8n3ZDik9v3L2odx9ZGcNZNcr/jl+OABk/exTXAysz0dhcbX
-	 pxTfW1fpAZhiTcYm/wQOXn4Sl7JgT9VfWu8HkqaqjNHDcmjfhfMcPYwjJPWkjMsu9oZMK
-	 l/WG1/VfMqpvrFTqh/XW0Vd0p4zrycski8M2WngXDcvLpPHA8FunhMyR/ShfMG6xarGvw
-	 R0Q6C+aXUxYuEKNLSfA+52oCAD7aWyA3iEB/ZG+6gSl8wxSHDnaQp+0UlE7Ou3giXLg==
+	t=1797069824;
+	b=VCMr7MQq9ul8bMFAIa1Tf1/Ec7Cvz7fHKxLzCZkhvidDmSEsnFPiAoi03cJYbp4ZEeFd
+	 Rly67/gW5beyEKQFhy0ryXdGHla8Sje4WIwR6jtEpWBt5yrmOB1yavM+oRTZIleoFCU/N
+	 dH3FG0a291qmNhObbB4WUF40jXchPA+PgC0wNtyjFYSWkO9SOI0O1Wu8QtBBbJP/xClXu
+	 5SOsbix3LPhEL4IW29CxtSFbXD3amq/OiohD9NkjbdHPKu7v5RiscoH7LXHgoHtIBynvY
+	 Yrzse7uz1lAiCHtFlUOh5CIYDEX7AS/6yR8Q82/oMl2aMj9b21aN9QIKIIhE8jo0J0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uxzzEXMKUPFmgJoj2+J0dIQ6vUD/gADFW/mQVhf+o7Q=;
-	b=0kdNz55l0pFEBa2aY/kp4BP2M4d+r7u+fK+KMdnd5918kw9P+EOKCKmdV07ctD8FWPUp
-	 AEmOPHIQUGmn9IvNxhJ0JiY7GxvnWUk1PV3bjrrZ5hkZKepS5lpa83SJWqGq9vPjf+zVW
-	 NY9aTvOrUpnFyIn0uPJD79UIlDFyEKIbOYe8N3N+x5/lLSWpWVeZSWoC6+y0TcZ7MbDk7
-	 bXSPTUYaWAHQRI8XUcS+cqOZJhsGp7jB0zsPVMhRLHI90YuF5smTnG+lZdbFPhpbPJTQJ
-	 ENpr4fxx91GNfatTPTyVSiJTY1Guduw+jGLGsyjZmOQFYjwNy+emYb/2tJPpKxhhs6g==
+	bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
+	b=g+qTmNTsjoADr6v4UDSfnFrUrgSoklq9LBxtbBj+TNHhQMWM3TuFruTfA3mC3xbJJP5M
+	 q2fIGqR9PR9/7r3NCiZEf1OZ+vy7cFa1SKKiiEqErXjjSAiorvk7Gi8ST9qOJbkLb45XZ
+	 qBIB2LAlkenipGJ8eHaxZda1eDwba817vfcQjSt1q0UepYNYM15j8SqSUn96Xfi1Yy1Bf
+	 eTmbujbdDOJ9hfbSgMx6KhpkJKJk86tFwQFm1HAUNdpRGkoGb/vz3RukfubqxQl03kai5
+	 fMogWlQQDRKQR3sNHB5PlqPettUkeHlVG+TCCGPl00riHZTFA2e/SHzvRpCib4niVCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aj96E+7x;
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JMTL/q23";
+	arc=none smtp.remote-ip=74.125.82.65
+Received: from mail-dl1-f65.google.com (mail-dl1-f65.google.com [74.125.82.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C045C606A32C
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C045C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67751606A329
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67751606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aj96E+7x
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso1607830c88.1
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:03:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JMTL/q23
+Received: by mail-dl1-f65.google.com with SMTP id a92af1059eb24-18818daa3e7so526841c88.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:03:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069817; x=1797674617; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069823; x=1797674623; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uxzzEXMKUPFmgJoj2+J0dIQ6vUD/gADFW/mQVhf+o7Q=;
-        b=aj96E+7xe+mhLieUqO8UAGNrNOcVQoOdqHc0cInxvTVKt276L5+jtRFI9S9YZF2O7A
-         NsBzDqjbBoc+58mcJ2GXefAOm17LQ7ftyGoMS0yJEl9bHeG3ogqctcSLJULhy9cajOJ0
-         mshSp7H3SEmk0gLgb+aYgq7SYq50Xwn/Zo3fGL5CcnrOZ9bhKRPqonIKJnUA6NeUocMO
-         HVn/kUbGMf6a9NUKynjQRVOHEe3VQVbS2fdDr5PjU+FKo325xdoj360pe78amqDpiU+l
-         Ku0UD7vLK+YW8BWwtuvi/+PAnGnTbEmKkp50FdcNZUHwnPSalUxK7jFt2uSYHHHyI6M+
-         aDaw==
+        bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
+        b=JMTL/q233M+7V08T5YIMp6BPKZwq8a8ZL62HuE4EcOWuWlYb41dvhItIjTjM0K0aOY
+         Ph040Wj/NCtsHHtjUoyOihWdVHo9v1di8Iz+nN2N8uLsk3LnZsZMz4zuNmvRt1iSwV1+
+         BAc+SgdTFiE11FpAV8VBReEEJwFGFnKAn9uGCS/vXtqa5772AW+D0Alegzp/gxuHhQrQ
+         CbrHCkwSZXkRXbB/3O0GRg1ejpd0U501toNk3MWF5NDOMBmVwlGEghYO8xkT4mbR8vZp
+         jQt046KA68quMe94RA/lp2A4U/STZapp2fz7pHPrDXceRRthQgI7uNRwdY+ieLxIrCSk
+         E7uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069817; x=1797674617;
+        d=1e100.net; s=20260707; t=1797069823; x=1797674623;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uxzzEXMKUPFmgJoj2+J0dIQ6vUD/gADFW/mQVhf+o7Q=;
-        b=r8XIf6X0PFlrwQ85MtT+ZEQhsHfw01r4IAf1M1zHNzuuiOCxXEjkrhvRx9XKAX7Q+q
-         cFyr2D53ea/roBS6EmkI8nempwXa14G3KbgdI70b+i1CxvY7Mv2QDcorB7rE6FvPIf4V
-         cMGvPA5ok5Ej0LcAXrRwPg28P5OqT0coRZEBZKytVBndPKBBmOyXq7KRXEtCGlXL0Yoh
-         qXjGqXcu0VR/Zk2KsSCYdldr6QPteXjWyS/LO6dA2rNngQkt4lLj1M9LpPkvbm5VlRvq
-         PAS8TwmEKxgMrVHK6zMyNOdsEe4v0HjTZFuLv5XQZKi/a8oRzddaGwP/gNJyAxWZKBfu
-         NXGw==
-X-Forwarded-Encrypted: i=1; AL+hErFhCmrprvSeNOHo3DwPYx+8Gs4+aoHUeI/vV8BZUNnAHdxcX6ghG/EvSlwJm5PP2tJ2nmuH1jplQL8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Xfbvxls7YrX9T1TK3FW8PoWy+kDcoHDX+A7UpQ2ymPXsJ0bCI
-	TWfr3/K1Q85uRMKCBNC4py44qxEgcpE7Txr9qqF1LHTANlrEaXbUP+2r
-X-Gm-Gg: AZFdTZeLumx8wJaFpa7X838Im0aCYzfJN8ncJ3jGy9mv1to1xZsJ/75RmfnzZt/oXZM
-	WpIyGs05EQ7+y8wfAjwf496mJXT/OuW3R+0RuB1j+nkgK5eWIh/mjpnrI1xxd41VtMCXj2iojNb
-	awnY3InMbG9pmOkkE2wqh6egvjVf++VHD4OI+Nk3XUGTdEtsrv+3GGhJ0XokpSAkK9yDTuY1mO5
-	nzksX7KmW7VxbT3Wn9sZft+EyJ5ILool8BATF343BRTDPi9kXt4XPnI6C6gPvfwa+pErSdXjaEO
-	p1JuHj6vR2h+4Dyeu56CskuJeDZiFUGhUVcO5atdcBYJSo8wl795nyhC8dzyqZLzYUkMJGNwm4y
-	YvFtnFKL65GQ0dSDVk07PEiXqfCvfdXlOAaQv+UCmaNKAmAepoOMSYNL9aSQh/qNGmAwLRAJMti
-	mFwuSSPfmgdTHJo/HgY/+4XJjSFK3muxbSNgxr+p64iOw9pZjMEEuKmDRxV28pLJUAs5Wv6Bron
-	f8g8AApLgktCkyJD/bX4L+FWnsRmcXKQQqnehIsWoi36c9Shdj1OlOmSGZPkpBittnZ/SQlyv9v
-	DjL95DJoZTuBA9MtgFHkV+5eK8hBOvgWuLX7DpSp6yRPQGo0os0rxRFRsRXBngbdpzLk0ChnZIk
-	cv1tO9CKvaUPPGtzG9Q/iPNProiS84PenkemWzw2mrgbddifTYu9uBhnnjDl47uVaVgR6c1jRLn
-	HSycUrzAjCrRPTLtdyyJI=
-X-Received: by 2002:a05:701b:4515:20b0:1ab:de8b:5f0f with SMTP id a92af1059eb24-1b621c147acmr889782c88.40.1797069816748;
-        Sat, 12 Dec 2026 02:03:36 -0800 (PST)
+        bh=IaRgIAkfq2hoxnX+KJG0eXAB3YErflWOi2o9nJjNnYs=;
+        b=qEmivzCvWp7fYuHDDPIRA9wePdCncVTWKE8H1thYiZoxWiTZBaUBC9AjqEAjat+Wfn
+         k0zI99oqzvAzjcvzWRZHqYlGnKUKt9umjTCNRcMmtHr1lsLWa5BtwpUs/pIAH/OeQ3+a
+         A7PlonlO5GO2IJ02kvu26k77B4u6JP6ELB/ILjneTtGJUNHzf2a5OMoVMRl6crP77C3+
+         7NNJ85IKPfeuaBkYBVsvY7ZtF9B2rK1LSVFl1zRqvWJiVpoItfs4cRJCt6aWqZIO0RFJ
+         A/JqeXqr0oXEIqJZi5a1FGXPcmY/5/lc8B1zWlU8BNP84Em+yxm6M2szJ3Mflspw59D6
+         fy9w==
+X-Forwarded-Encrypted: i=1; AL+hErEHZrPVrVH4aELlg1ODu/bIlJqfNbaKt/TD/0NVvwXb9Oy5Bwwu47kcIILGfyZVG6jVS6JpZRscyPI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9FMeIK+Jhq4xWZa8+6Jr8sd91Gl3JeM28MTkf0JkF7hgpjfHLF
+	zKUBDCOXsj2DdwAy7pRIyaQXLxjcGJvltWhtLx010LWz0T0EOsCzN/Cg
+X-Gm-Gg: AZFdTZcK8fZuRUKRi1/n7N3JcVPRWQrSkNLvfzNnsAIW/l0m5kUknj3y3HEtNa8D3iY
+	5BXlqVVY2DKUGgibt7Kn1A9l/DlcgDwtQHsbnFwqNW1KExgl3FmfgajugQGzejaxaAXowEaAlX+
+	UpXJpUVews0EeX4Bwk2sWRpLcPMxzLb/pxavyU2FQL4IpR2aobXfJiRnqoYGwxpNydM6UyoEUGx
+	DQCFzlvUz/8/yTxWU7IFsanqoQ5aHi02gYt8CQU0IsziWXUFgtTe+oBlFj7vzgjc2kyre4BCdUY
+	SYXXVWodjernGRe1P4xjdpE0myyO1+icaWaP8I+PuV1ynW2B/bg/K1bG6fI05zn238UijXll+id
+	mvIwwbb4qeHLv2Q3QwMTst2no52XZV9ePEkEsI3yep6l2SvuHQfoE8EyLlSAM9wlHeUxWwKfZte
+	9KSnDOGuhMdVcJ3+xQmrNTJ1MqJIdhdX1n4d1aRpk+n9V7usZzrn1C/BppOxSa4qb8OplLoPhT3
+	tXGEXaODu3PbKZW/qihN3GPUVje1TbtTQIUvDmHMR/IlmI4RZ5+g8IiJQTtR4nBr4nXRv7LazSN
+	oEF9qQWVjzSpXFPopLoFJk2LdeFuZ+Jaq3+u7+InKLEMkryXXH4bDKxhqqZogxBbkNw6gLtj/XQ
+	vED+qDxIkp9PdUIio328RZ7/hz+mrCB7u9p79MFbUdKLqR9p2Q1b/41eVT5IlEd5GowpK8lkzB6
+	IsKnY8AEebjl44hibcLkA=
+X-Received: by 2002:a05:701b:450e:10b0:1b2:459d:331f with SMTP id a92af1059eb24-1b62115a45cmr1094629c88.16.1797069823362;
+        Sat, 12 Dec 2026 02:03:43 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:36 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:42 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 05/30] ALSA: azt3328: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:10 -0800
-Message-ID: <20261212100235.42454-6-enelsonmoore@gmail.com>
+Subject: [PATCH 06/30] ALSA: cmi8328: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:11 -0800
+Message-ID: <20261212100235.42454-7-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,413 +154,121 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the azt3328 sound driver.
+it from the cmi8328 sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst |   3 -
- sound/pci/Kconfig                          |   4 +-
- sound/pci/azt3328.c                        | 277 +--------------------
- 3 files changed, 4 insertions(+), 280 deletions(-)
+ sound/isa/cmi8328.c | 48 +--------------------------------------------
+ 1 file changed, 1 insertion(+), 47 deletions(-)
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 0e00458cff38..e9b2c62157f9 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -442,9 +442,6 @@ Module snd-azt3328
- 
- Module for sound cards based on Aztech AZF3328 PCI chip.
- 
--joystick
--    Enable joystick (default off)
--
- This module supports multiple cards.
- 
- Module snd-bt87x
-diff --git a/sound/pci/Kconfig b/sound/pci/Kconfig
-index 9c192d51ff44..45a7fdae583e 100644
---- a/sound/pci/Kconfig
-+++ b/sound/pci/Kconfig
-@@ -169,8 +169,8 @@ config SND_AZT3328
- 
- 	  Supported features: AC97-"conformant" mixer, MPU401/OPL3, analog I/O
- 	  (16bit/8bit, many sample rates [<= 66.2kHz], NO hardware mixing),
--	  Digital Enhanced Game Port, 1.024MHz multimedia sequencer timer,
--	  ext. codec (I2S port), onboard amp (4W/4Ohms/ch), suspend/resume.
-+	  1.024MHz multimedia sequencer timer, ext. codec (I2S port),
-+	  onboard amp (4W/4Ohms/ch), suspend/resume.
- 
- 	  To compile this driver as a module, choose M here: the module
- 	  will be called snd-azt3328.
-diff --git a/sound/pci/azt3328.c b/sound/pci/azt3328.c
-index 8cf94c41a54c..9dfc7da7a21b 100644
---- a/sound/pci/azt3328.c
-+++ b/sound/pci/azt3328.c
-@@ -62,7 +62,6 @@
-  *  - full duplex 16bit playback/record at independent sampling rate
-  *  - MPU401 (+ legacy address support, claimed by one official spec sheet)
-  *    FIXME: how to enable legacy addr??
-- *  - game port (legacy address support)
-  *  - builtin DirectInput support, helps reduce CPU overhead (interrupt-driven
-  *    features supported). - See common term "Digital Enhanced Game Port"...
-  *    (probably DirectInput 3.0 spec - confirm)
-@@ -142,9 +141,6 @@
-  *    (e.g. kmix, gamix) - unfortunately several are!!
-  *  - locking is not entirely clean, especially the audio stream activity
-  *    ints --> may be racy
-- *  - an _unconnected_ secondary joystick at the gameport will be reported
-- *    to be "active" (floating values, not precisely -1) due to the way we need
-- *    to read the Digital Enhanced Game Port. Not sure whether it is fixable.
-  *
-  * TODO
-  *  - use PCI_VDEVICE
-@@ -162,7 +158,7 @@
-  *  - figure out some cleverly evil scheme to possibly make ALSA AC97 code
-  *    fully accept our quite incompatible ""AC97"" mixer and thus save some
-  *    code (but I'm not too optimistic that doing this is possible at all)
-- *  - use MMIO (memory-mapped I/O)? Slightly faster access, e.g. for gameport.
-+ *  - use MMIO (memory-mapped I/O)? Slightly faster access.
-  */
- 
- #include <linux/io.h>
-@@ -171,7 +167,6 @@
- #include <linux/pci.h>
- #include <linux/delay.h>
- #include <linux/slab.h>
--#include <linux/gameport.h>
+diff --git a/sound/isa/cmi8328.c b/sound/isa/cmi8328.c
+index 4e6d823af103..fa569bdd4d27 100644
+--- a/sound/isa/cmi8328.c
++++ b/sound/isa/cmi8328.c
+@@ -12,7 +12,6 @@
+ #include <linux/init.h>
+ #include <linux/isa.h>
  #include <linux/module.h>
- #include <linux/dma-mapping.h>
+-#include <linux/gameport.h>
+ #include <asm/dma.h>
  #include <sound/core.h>
-@@ -197,10 +192,6 @@ MODULE_AUTHOR("Andreas Mohr <andi AT lisas.de>");
- MODULE_DESCRIPTION("Aztech AZF3328 (PCI168)");
+ #include <sound/wss.h>
+@@ -27,10 +26,6 @@ MODULE_AUTHOR("Ondrej Zary <linux@rainbow-software.org>");
+ MODULE_DESCRIPTION("C-Media CMI8328");
  MODULE_LICENSE("GPL");
  
--#if IS_REACHABLE(CONFIG_GAMEPORT)
--#define SUPPORT_GAMEPORT 1
+-#if IS_ENABLED(CONFIG_GAMEPORT)
+-#define SUPPORT_JOYSTICK 1
 -#endif
 -
- /* === Debug settings ===
-   Further diagnostic functionality than the settings below
-   does not need to be provided, since one can easily write a POSIX shell script
-@@ -281,11 +272,6 @@ struct snd_azf3328 {
+ /* I/O port is configured by jumpers on the card to one of these */
+ static const int cmi8328_ports[] = { 0x530, 0xe80, 0xf40, 0x604 };
+ #define CMI8328_MAX	ARRAY_SIZE(cmi8328_ports)
+@@ -43,9 +38,6 @@ static int dma1[CMI8328_MAX] =      {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_DMA};
+ static int dma2[CMI8328_MAX] =      {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_DMA};
+ static long mpuport[CMI8328_MAX] =  {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_PORT};
+ static int mpuirq[CMI8328_MAX] =    {[0 ... (CMI8328_MAX-1)] = SNDRV_AUTO_IRQ};
+-#ifdef SUPPORT_JOYSTICK
+-static bool gameport[CMI8328_MAX] = {[0 ... (CMI8328_MAX-1)] = true};
+-#endif
+ 
+ module_param_array(index, int, NULL, 0444);
+ MODULE_PARM_DESC(index, "Index value for CMI8328 soundcard.");
+@@ -65,10 +57,6 @@ module_param_hw_array(mpuport, long, ioport, NULL, 0444);
+ MODULE_PARM_DESC(mpuport, "MPU-401 port # for CMI8328 driver.");
+ module_param_hw_array(mpuirq, int, irq, NULL, 0444);
+ MODULE_PARM_DESC(mpuirq, "IRQ # for CMI8328 MPU-401 port.");
+-#ifdef SUPPORT_JOYSTICK
+-module_param_array(gameport, bool, NULL, 0444);
+-MODULE_PARM_DESC(gameport, "Enable gameport.");
+-#endif
+ 
+ struct snd_cmi8328 {
+ 	u16 port;
+@@ -76,9 +64,6 @@ struct snd_cmi8328 {
+ 	u8 wss_cfg;
  	struct snd_card *card;
- 	struct snd_rawmidi *rmidi;
- 
--#ifdef SUPPORT_GAMEPORT
+ 	struct snd_wss *wss;
+-#ifdef SUPPORT_JOYSTICK
 -	struct gameport *gameport;
--	u16 axes[4];
 -#endif
--
- 	struct pci_dev *pci;
- 	int irq;
+ };
  
-@@ -412,30 +398,6 @@ snd_azf3328_ctrl_outl(const struct snd_azf3328 *chip, unsigned reg, u32 value)
- 	outl(value, chip->ctrl_io + reg);
- }
+ /* CMI8328 configuration registers */
+@@ -220,9 +205,6 @@ static int snd_cmi8328_probe(struct device *pdev, unsigned int ndev)
+ 	struct snd_card *card;
+ 	struct snd_opl3 *opl3;
+ 	struct snd_cmi8328 *cmi;
+-#ifdef SUPPORT_JOYSTICK
+-	struct resource *res;
+-#endif
+ 	int err, pos;
+ 	static const long mpu_ports[] = { 0x330, 0x300, 0x310, 0x320, 0x332, 0x334,
+ 				   0x336, -1 };
+@@ -369,31 +351,7 @@ static int snd_cmi8328_probe(struct device *pdev, unsigned int ndev)
+ 		(dma2[ndev] >= 0) ? dma2[ndev] : dma1[ndev]);
  
--static inline void __maybe_unused
--snd_azf3328_game_outb(const struct snd_azf3328 *chip, unsigned reg, u8 value)
--{
--	outb(value, chip->game_io + reg);
--}
--
--static inline void __maybe_unused
--snd_azf3328_game_outw(const struct snd_azf3328 *chip, unsigned reg, u16 value)
--{
--	outw(value, chip->game_io + reg);
--}
--
--static inline u8 __maybe_unused
--snd_azf3328_game_inb(const struct snd_azf3328 *chip, unsigned reg)
--{
--	return inb(chip->game_io + reg);
--}
--
--static inline u16 __maybe_unused
--snd_azf3328_game_inw(const struct snd_azf3328 *chip, unsigned reg)
--{
--	return inw(chip->game_io + reg);
--}
--
- static inline void
- snd_azf3328_mixer_outw(const struct snd_azf3328 *chip, unsigned reg, u16 value)
- {
-@@ -1611,224 +1573,6 @@ snd_azf3328_pcm_pointer(struct snd_pcm_substream *substream
- 
- /******************************************************************/
- 
--#ifdef SUPPORT_GAMEPORT
--static inline void
--snd_azf3328_gameport_irq_enable(struct snd_azf3328 *chip,
--				bool enable
--)
--{
--	snd_azf3328_io_reg_setb(
--		chip->game_io+IDX_GAME_HWCONFIG,
--		GAME_HWCFG_IRQ_ENABLE,
--		enable
--	);
--}
--
--static inline void
--snd_azf3328_gameport_legacy_address_enable(struct snd_azf3328 *chip,
--					   bool enable
--)
--{
--	snd_azf3328_io_reg_setb(
--		chip->game_io+IDX_GAME_HWCONFIG,
--		GAME_HWCFG_LEGACY_ADDRESS_ENABLE,
--		enable
--	);
--}
--
--static void
--snd_azf3328_gameport_set_counter_frequency(struct snd_azf3328 *chip,
--					   unsigned int freq_cfg
--)
--{
--	snd_azf3328_io_reg_setb(
--		chip->game_io+IDX_GAME_HWCONFIG,
--		0x02,
--		(freq_cfg & 1) != 0
--	);
--	snd_azf3328_io_reg_setb(
--		chip->game_io+IDX_GAME_HWCONFIG,
--		0x04,
--		(freq_cfg & 2) != 0
--	);
--}
--
--static inline void
--snd_azf3328_gameport_axis_circuit_enable(struct snd_azf3328 *chip, bool enable)
--{
--	snd_azf3328_ctrl_reg_6AH_update(
--		chip, IO_6A_SOMETHING2_GAMEPORT, enable
--	);
--}
--
--static inline void
--snd_azf3328_gameport_interrupt(struct snd_azf3328 *chip)
--{
--	/*
--	 * skeleton handler only
--	 * (we do not want axis reading in interrupt handler - too much load!)
--	 */
--	dev_dbg(chip->card->dev, "gameport irq\n");
--
--	 /* this should ACK the gameport IRQ properly, hopefully. */
--	snd_azf3328_game_inw(chip, IDX_GAME_AXIS_VALUE);
--}
--
--static int
--snd_azf3328_gameport_open(struct gameport *gameport, int mode)
--{
--	struct snd_azf3328 *chip = gameport_get_port_data(gameport);
--	int res;
--
--	dev_dbg(chip->card->dev, "gameport_open, mode %d\n", mode);
--	switch (mode) {
--	case GAMEPORT_MODE_COOKED:
--	case GAMEPORT_MODE_RAW:
--		res = 0;
--		break;
--	default:
--		res = -1;
--		break;
--	}
--
--	snd_azf3328_gameport_set_counter_frequency(chip,
--				GAME_HWCFG_ADC_COUNTER_FREQ_STD);
--	snd_azf3328_gameport_axis_circuit_enable(chip, (res == 0));
--
--	return res;
--}
--
--static void
--snd_azf3328_gameport_close(struct gameport *gameport)
--{
--	struct snd_azf3328 *chip = gameport_get_port_data(gameport);
--
--	dev_dbg(chip->card->dev, "gameport_close\n");
--	snd_azf3328_gameport_set_counter_frequency(chip,
--				GAME_HWCFG_ADC_COUNTER_FREQ_1_200);
--	snd_azf3328_gameport_axis_circuit_enable(chip, 0);
--}
--
--static int
--snd_azf3328_gameport_cooked_read(struct gameport *gameport,
--				 int *axes,
--				 int *buttons
--)
--{
--	struct snd_azf3328 *chip = gameport_get_port_data(gameport);
--	int i;
--	u8 val;
--
--	if (snd_BUG_ON(!chip))
+ 	dev_set_drvdata(pdev, card);
+-	err = snd_card_register(card);
+-	if (err < 0)
+-		return err;
+-#ifdef SUPPORT_JOYSTICK
+-	if (!gameport[ndev])
 -		return 0;
--
--	guard(spinlock_irqsave)(&chip->reg_lock);
--	val = snd_azf3328_game_inb(chip, IDX_GAME_LEGACY_COMPATIBLE);
--	*buttons = (~(val) >> 4) & 0xf;
--
--	/* ok, this one is a bit dirty: cooked_read is being polled by a timer,
--	 * thus we're atomic and cannot actively wait in here
--	 * (which would be useful for us since it probably would be better
--	 * to trigger a measurement in here, then wait a short amount of
--	 * time until it's finished, then read values of _this_ measurement).
--	 *
--	 * Thus we simply resort to reading values if they're available already
--	 * and trigger the next measurement.
--	 */
--
--	val = snd_azf3328_game_inb(chip, IDX_GAME_AXES_CONFIG);
--	if (val & GAME_AXES_SAMPLING_READY) {
--		for (i = 0; i < ARRAY_SIZE(chip->axes); ++i) {
--			/* configure the axis to read */
--			val = (i << 4) | 0x0f;
--			snd_azf3328_game_outb(chip, IDX_GAME_AXES_CONFIG, val);
--
--			chip->axes[i] = snd_azf3328_game_inw(
--						chip, IDX_GAME_AXIS_VALUE
--					);
+-	/* gameport is hardwired to 0x200 */
+-	res = devm_request_region(pdev, 0x200, 8, "CMI8328 gameport");
+-	if (!res)
+-		dev_warn(pdev, "unable to allocate gameport I/O port\n");
+-	else {
+-		struct gameport *gp = cmi->gameport = gameport_allocate_port();
+-		if (cmi->gameport) {
+-			gameport_set_name(gp, "CMI8328 Gameport");
+-			gameport_set_phys(gp, "%s/gameport0", dev_name(pdev));
+-			gameport_set_dev_parent(gp, pdev);
+-			gp->io = 0x200;
+-			/* Enable gameport */
+-			snd_cmi8328_cfg_write(port, CFG1,
+-					CFG1_SB_DISABLE | CFG1_GAMEPORT);
+-			gameport_register_port(gp);
 -		}
 -	}
--
--	/* trigger next sampling of axes, to be evaluated the next time we
--	 * enter this function */
--
--	/* for some very, very strange reason we cannot enable
--	 * Measurement Ready monitoring for all axes here,
--	 * at least not when only one joystick connected */
--	val = 0x03; /* we're able to monitor axes 1 and 2 only */
--	snd_azf3328_game_outb(chip, IDX_GAME_AXES_CONFIG, val);
--
--	snd_azf3328_game_outw(chip, IDX_GAME_AXIS_VALUE, 0xffff);
--
--	for (i = 0; i < ARRAY_SIZE(chip->axes); i++) {
--		axes[i] = chip->axes[i];
--		if (axes[i] == 0xffff)
--			axes[i] = -1;
--	}
--
--	dev_dbg(chip->card->dev, "cooked_read: axes %d %d %d %d buttons %d\n",
--		axes[0], axes[1], axes[2], axes[3], *buttons);
--
+-#endif
 -	return 0;
--}
--
--static int
--snd_azf3328_gameport(struct snd_azf3328 *chip, int dev)
--{
--	struct gameport *gp;
--
--	chip->gameport = gp = gameport_allocate_port();
--	if (!gp) {
--		dev_err(chip->card->dev, "cannot alloc memory for gameport\n");
--		return -ENOMEM;
--	}
--
--	gameport_set_name(gp, "AZF3328 Gameport");
--	gameport_set_phys(gp, "pci%s/gameport0", pci_name(chip->pci));
--	gameport_set_dev_parent(gp, &chip->pci->dev);
--	gp->io = chip->game_io;
--	gameport_set_port_data(gp, chip);
--
--	gp->open = snd_azf3328_gameport_open;
--	gp->close = snd_azf3328_gameport_close;
--	gp->fuzz = 16; /* seems ok */
--	gp->cooked_read = snd_azf3328_gameport_cooked_read;
--
--	/* DISABLE legacy address: we don't need it! */
--	snd_azf3328_gameport_legacy_address_enable(chip, 0);
--
--	snd_azf3328_gameport_set_counter_frequency(chip,
--				GAME_HWCFG_ADC_COUNTER_FREQ_1_200);
--	snd_azf3328_gameport_axis_circuit_enable(chip, 0);
--
--	gameport_register_port(chip->gameport);
--
--	return 0;
--}
--
--static void
--snd_azf3328_gameport_free(struct snd_azf3328 *chip)
--{
--	if (chip->gameport) {
--		gameport_unregister_port(chip->gameport);
--		chip->gameport = NULL;
--	}
--	snd_azf3328_gameport_irq_enable(chip, 0);
--}
--#else
--static inline int
--snd_azf3328_gameport(struct snd_azf3328 *chip, int dev) { return -ENOSYS; }
--static inline void
--snd_azf3328_gameport_free(struct snd_azf3328 *chip) { }
--static inline void
--snd_azf3328_gameport_interrupt(struct snd_azf3328 *chip)
--{
--	dev_warn(chip->card->dev, "huh, game port IRQ occurred!?\n");
--}
--#endif /* SUPPORT_GAMEPORT */
--
--/******************************************************************/
--
- static inline void
- snd_azf3328_irq_log_unknown_type(struct snd_azf3328 *chip, u8 which)
- {
-@@ -1914,7 +1658,7 @@ snd_azf3328_interrupt(int irq, void *dev_id)
- 		snd_azf3328_pcm_interrupt(chip, chip->codecs, status);
- 
- 	if (status & IRQ_GAMEPORT)
--		snd_azf3328_gameport_interrupt(chip);
-+		dev_warn(chip->card->dev, "huh, game port IRQ occurred!?\n");
- 
- 	/* MPU401 has less critical IRQ requirements
- 	 * than timer and playback/recording, right? */
-@@ -2229,7 +1973,6 @@ snd_azf3328_free(struct snd_card *card)
- 	snd_azf3328_mixer_reset(chip);
- 
- 	snd_azf3328_timer_stop(chip->timer);
--	snd_azf3328_gameport_free(chip);
++	return snd_card_register(card);
  }
  
- #if 0
-@@ -2266,24 +2009,10 @@ snd_azf3328_debug_show_ports(const struct snd_azf3328 *chip)
- 		chip->ctrl_io, chip->game_io, chip->mpu_io,
- 		chip->opl3_io, chip->mixer_io, chip->irq);
+ static void snd_cmi8328_remove(struct device *pdev, unsigned int dev)
+@@ -401,10 +359,6 @@ static void snd_cmi8328_remove(struct device *pdev, unsigned int dev)
+ 	struct snd_card *card = dev_get_drvdata(pdev);
+ 	struct snd_cmi8328 *cmi = card->private_data;
  
--	dev_dbg(chip->card->dev,
--		"game %02x %02x %02x %02x %02x %02x\n",
--		snd_azf3328_game_inb(chip, 0),
--		snd_azf3328_game_inb(chip, 1),
--		snd_azf3328_game_inb(chip, 2),
--		snd_azf3328_game_inb(chip, 3),
--		snd_azf3328_game_inb(chip, 4),
--		snd_azf3328_game_inb(chip, 5));
--
- 	for (tmp = 0; tmp < 0x07; tmp += 1)
- 		dev_dbg(chip->card->dev,
- 			"mpu_io 0x%04x\n", inb(chip->mpu_io + tmp));
- 
--	for (tmp = 0; tmp <= 0x07; tmp += 1)
--		dev_dbg(chip->card->dev,
--			"0x%02x: game200 0x%04x, game208 0x%04x\n",
--			tmp, inb(0x200 + tmp), inb(0x208 + tmp));
--
- 	for (tmp = 0; tmp <= 0x01; tmp += 1)
- 		dev_dbg(chip->card->dev,
- 			"0x%02x: mpu300 0x%04x, mpu310 0x%04x, mpu320 0x%04x, "
-@@ -2489,8 +2218,6 @@ snd_azf3328_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
- 		 1024000 / seqtimer_scaling, seqtimer_scaling);
- #endif
- 
--	snd_azf3328_gameport(chip, dev);
--
- 	pci_set_drvdata(pci, card);
- 	card = NULL; /* probe succeeded, don't release as error */
- 	dev++;
+-#ifdef SUPPORT_JOYSTICK
+-	if (cmi->gameport)
+-		gameport_unregister_port(cmi->gameport);
+-#endif
+ 	/* disable everything */
+ 	snd_cmi8328_cfg_write(cmi->port, CFG1, CFG1_SB_DISABLE);
+ 	snd_cmi8328_cfg_write(cmi->port, CFG2, 0);
 -- 
 2.43.0
 
