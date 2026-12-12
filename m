@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069803;
-	b=5IZqGrNTyFdM/324ZCoUGa+f3sEmgsUOmNjeh7w7H/LKjHwABUYDP31zlD7+p+8BCXQH
-	 iT2xLACKkq4Jn0OvFz0x30dQRIMn+EBsZ7fYNnjB2vW8tG8AxQrzrEuNe/BhH0EviQIEs
-	 AQTmp+XXHHO5gb/zbUPIHULu+uAhpH1Q3Zb7NbqHWOtU8tYBIaTUtvMBQlirJUwXvjc/I
-	 d3Lc6CbBw7N5jlVkgYU+2jhBZaDslC3MacJq/My/21usV9p5jrfdqms2vqohi+oXsj09f
-	 KNlMdO9rN8ip4UO2fdkXihCPrWX7ahqIYuc0Obxb1GoluZCkmcHBHkqVcMAPtpd5jwQ==
+	t=1797069810;
+	b=4HvLdp7TpIhQNRCLZR2Pxy2EmEw/QDS3HZxwleMXkHS4yQSdDOKGBYBQmHpOF30vqGna
+	 pohAcg4LbdGMU8uiK9+6/T52fNjrkNwceZE12guvgZd5p3oUDgcsyglNOY77W555nLqHl
+	 cs6z7OyqXNxmJClG43giAl2F+J5CI+B/JRVIUKgDnq9wLc0Wc+sKTaGkzg9uWzUwhMskV
+	 zdgafT8+NN7rtu/aEykOiT6TIyvdgHR9NUHXioDsxxtKqzXIcI/xs+x1PqU3QsaRqO3t1
+	 wGE1mNDx4KeEwDUYxf0R/RzjIP1Q2fav5DMhfER0eBGkNhJXnKhTWmh+R+QoBi1mUaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069810;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
-	b=PctEbLy+2FHCUEUguY3wC9955SnOpvruJV49KXp5l8HwaNZJrzHgCAmCcPfoR10k0DLk
-	 GR/EyVch6OlVEeL/xGSJql4ILKYIDbgU8aY1FPrFlDd6Ef3FO6cmWl2leRLsQIkCNt7WC
-	 VOi3Op+wsSYV/2Vs7P9FJfrKnZQNXAeVnQQWgxGMcuO0bCYHmzFxa626fzTAJQyj3hDKw
-	 J9Xp5er9nIsJpdgZSbNdxeykzhbfjUQ09qfNu/GFo2+S2OnqRMaO8yHUQPh8x0lAd89Hy
-	 5/OKjghbXFd8Wki2HS/lhWl9z/W36dwd3L9LYxud6MDli2KdxHWUdA4W6ZUThvL213w==
+	bh=4MpyOyD70p0DUT5NEc1LBWcVMN8VBe9zQhH1rtt62lg=;
+	b=GgakzuwlQj7Rf/THWDhONmGecjhcgpKMnyy3tk1ZIgMyVx9Ix4zgwROsj0SH/5mzdYJq
+	 HfWItYg5797qV5g/xwDD4NjCp69cuYUSg/9JtnigI9s7f4QcLlpRwhlaIhvCPS4snkFNm
+	 PurV/M2+2huK2fmzsVUEHwvFXtdWC995A9qqLKiNNRMjTWB38y9acNPDDwNTDhzf+s9YP
+	 /gXcYA4TAXTln3CMGl9tFISvNzyDwWCp6JN/wU4QMVOAUBNaeWGA+MLitV6EnUi4rk199
+	 XY/qnA/TE9ykYBE6apN4O+mISqo7pRHIQDfS8micBH/m7LtKIhpOT2MCU+K1vWL+dtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DO6LkXoS;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWb4lRci;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C22606A32C
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C22606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152D2606A327
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 10:03:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 152D2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DO6LkXoS
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1397ad3d891so782120c88.0
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:03:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWb4lRci
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389ac2a1c91so457473eec.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 02:03:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069802; x=1797674602; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069809; x=1797674609; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
-        b=DO6LkXoSbRCm2RUw5dtL/qRIHJEAxeRqzBOq7bEQUU1/R6zkTuJmIHAqFUEfoBuu10
-         n81ip0Ky/YHdAolQ/Rf0jHHX31wVZ2V3tW8OQxOS3q1Y5nQBlzPMHgOikDe3CBI34U/M
-         92HLp2NeQCH5xqQg7diUYohLIVaAl/DZEGivE0B3kS0XmRWBbfA9/7sWGroqFGHkeCMf
-         BBZl8F7Y5MPEX15chuPYcD7oOTOg9Mdpvx3/iT0GpZ/8ULmXKN21Zvtzu1ZoTb54tTqD
-         mBFYUr2ACg//dm5Ovku3BrsIGO3KNxRbi0bsG81FHJQFVNhkI6dcKgmctWKX7Edv6MNq
-         wmqg==
+        bh=4MpyOyD70p0DUT5NEc1LBWcVMN8VBe9zQhH1rtt62lg=;
+        b=fWb4lRciDlUVswyflqny2eBEY0eHZem3rzRGw02hOunckwQj4LGN7pvEjZfnOjfdcE
+         1vAq7Yb0dwnYULzwhmcS79nd/xbHk6jr7/2+hjTVer38VfS+XABArDQ+9aOsDnQqPmCf
+         ozLJZ+fu+zrLviOVacGmwLC/acMdu8hy66abOCloql8amjjkoqJ1gzkF30kdZ5bNSLwj
+         htnzXct1s/WBNGsvYVEXfBRTiVZo9Njymc1OB7UImJqBt8LhO7zVMhszAUaZ5QZK75MM
+         NXrcG1OLR0ghhB6oy5SeUpJmuzJC8uAFyWESdFfEMuodpbviDR/rl0QD1+NAMSX5gJH/
+         XG2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069802; x=1797674602;
+        d=1e100.net; s=20260707; t=1797069809; x=1797674609;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eS+N1GPkBNxL1vxFwEFhEcyjzXvsgltwwB8wwvA5ISE=;
-        b=wDs17sHFaslm2K7PUDm/OH/cDieGtqBwC3l3nDZsfR8ZBsRkYd1DGlex2UckPQl3Kz
-         MmW6aXRncih2SHJJqRimpRmTj2W0/hgQj4mu1MXNmOZMDB3o2eng7UDM34G1wVZLtyRe
-         qe8cXhMae6XbPQ5yzA1p9aV5jijU2vnDSfdHNxKEFhp+ELqOTNMYCK7HhDqq8qF2NwYQ
-         nGh0XEPksTyeW39wyr69fZzl8Zd6qU1m2Gdl7TWxXnSe3CYmqDEVUqaLwtDCpS2AKSq3
-         MsvGBEtTlhZdytRUxj9nBGCWf/LRRKFJjUwwVCVUB35dZ1yDFdd/mwi3LA2tec2AndJD
-         3heQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzb6Gn4Ow7QIVqigsBLPzkmTLI0tL/SPeAuuT5ZHkpN8ZS0tzEr0wUCmZ0/3Mwtyz6zAyNxoImKxU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6ZmhD0riRTsV4/YsW6nS/1GmURUDJ+fxUNbYAPTJum13qDmGA
-	VYGKy+Kv46WGCc5A3RhQ/rMnufl6Xf8lj6tMZpZuSPHVy2SguPXLXlqF
-X-Gm-Gg: AZFdTZfzcGiXGICfJ1pdzrdjWnYmjZXsO27W+z0FxbfYVFfTay6Qjy7B812iGZPLRsI
-	xtdtVJBxXa9x0GajRYWxGUxmA0r9ItBOqGGn0ITI3tkmZZ2TY/l3qXDC+HEnsiezQdrKVbb3Lsj
-	tH8R3LjoTDDRvA0CamRGZeztqBa5xWGrwU/dY3Sxo58MH0cCWzL9flIMpJO+mLHwmL7ZIMpZyVk
-	JntlXFIJ+hFPjYArfrwxahnGwk5fVf4OfenA15K/mQdOFiImX9Hi2vuH+jJHvW5butR/ct5E7Lf
-	ebud/HUJFcabMbBraTYKdnJX8SFjIpuVwKv2GfDGrMWNCRcWbm31LQW2+zY60f89O1yHsbxeRPj
-	aNd7MEMKsa8p4VUdnV9Cyn+O0PA6y3i//6YEy5eiopPLbGyfDt0esjfdeHVZLVBcOA8kV8WPE+I
-	rJK22KYK9qyhpgxJAbDVvYaPintAUX9dlSwQbyeZ+7oWK8qohyt0o/SKmB8xRd1mNo78V7ZC2K3
-	K1w317ACDM37ekebaO6QsgJuRHKfnqSjb9s7sCyPqG5pdflxLq5Fx4q8FKKam0az8Yzn3lZUIvE
-	/I8Qfkq4o4Uiaq+jsoT4TDUY7ywPmZluVLBxLFAlmoXhnYVZytOn/q/Hw2KSTWpBGB1w4VpplZ8
-	VNvzojyF/G0xzv9V9YsFo4pfLenbASDhGcXfmoVEPCWnOOd+V3MBZc5CnDW8+dZNxpwDxsqk/UB
-	2zvu4zNy9F/z4wsbL+iFJKjs8yGzoZcct/oV2oPVoI
-X-Received: by 2002:a05:7022:b15f:20b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1b621a3958bmr886286c88.1.1797069802298;
-        Sat, 12 Dec 2026 02:03:22 -0800 (PST)
+        bh=4MpyOyD70p0DUT5NEc1LBWcVMN8VBe9zQhH1rtt62lg=;
+        b=yf4hLwli6KIRZ5ekGtuC5xZn25UVcnxKCMtGC2/YD8g6IADBybb3P4vakDK9VaCFXh
+         F1I6LcytCqjrEGT6hxKsXnVmy0kAXJPfstaWFfQ2DsSQLZxtj6mPbVOvG0ZStAOKZNK3
+         ZjTXLoI58H2dmII3oEwnLt2Vbhj7LuwfFnrPo/BOLNudfZnyRb+yBnjEislBGSbQdls8
+         sD3Puyd2Y+aPm4VpyTlsGWWZniAYnf7nxt7Pk7oUFhgJRUYnpYBW1gZm+duyeDfKkMQP
+         BpBqnAecR5rmCAeBE5ldKNwNiw4YMCcpg6m3qnZ85gupR3iHM5XRE2FK0LRSLpQ0dlbC
+         gmpg==
+X-Forwarded-Encrypted: i=1; AL+hErEjmo17fJduzASMC1X8mvowrMUs4WpKNJK+TC9NonYZCD3/BpyevivoWUGupnD43S53BO+Zre6nHlQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tOeJphyWkjEtJt+GNKRiuKUa1QQhhx6SSf0Jh5YaQ6jPZ/v6D
+	hBC4o237qYi8+RKXfV/vj8Vt+yKz9PNN7AmQyVVNjgVwW9dlE+JiUFR4
+X-Gm-Gg: AZFdTZf2vT9ZQt8Eyt1QXDb4xHe2TXUeWj1LiyBMxVGk4k0emhCuM54+aqmOy7M2VcT
+	L+wq3Ct1zU4gOrjjz1FKbjtmh6x6ChTcoKQGWBq4l3DSNL2y9ybn0hNWadf6s5xlJHULxtu1VJJ
+	3WvAT+TfZaMzio+5WMU+00UnSfF/T6XgBnRqUolAhkG/Iai7I1ZA++ZZh+xIFOdS/zGpxdHBxIM
+	ARShazNDE4/M7bTplbqOy/xmxhzNUS0pbqt5l/OgH1b8c4UlmXnbKH0oc7e7LjkEYYOQl5sWc1y
+	k1WTCSVVmdcHxMo5B35b4uTNlZocphHhledfcZYOLd6omTCo+a1eQOq+qZzQ4UTYa3ub8sJa0zV
+	hMvMdHZNlsMw2T4tmf8uYaHL4uDJB3JLaiL/S1eK3ILhMZIHV8n5oOD+9RLVl/fRhobxDQK62jz
+	07F8ntWLF4xqgfX53/ytCKHy1ak2gC7Dzi+QHhLAoeP3WJ6FSEGD0kZGh5btGiApPrVJjhRD8jY
+	99DlgCNi9JGbbbK8ma34TSq2I7wj8eLpJ+7r0In4o5o90AMVVH2pppbN1O9qhIqH6nHCj+fpyNq
+	UBs78QK4OfWdfgam70Fw32pY+GdbJBH7R9RFcyw9qVJcjC/DAlQZgeX+jPkyK+emWb9NqobSoJi
+	iOASqmQbRGJZSWNYz/cLe6vHbsF4ZUaphA5nGjpTtbXNK4Bu+O/nxbNe4Rd5k1KfrUmWTS4CCXT
+	8H6QbCKToIaCd4sl/0woU=
+X-Received: by 2002:a05:701b:2213:b0:1b6:2200:ad4a with SMTP id a92af1059eb24-1b62200b5f9mr834283c88.33.1797069809101;
+        Sat, 12 Dec 2026 02:03:29 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.20
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.03.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:03:21 -0800 (PST)
+        Sat, 12 Dec 2026 02:03:28 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 03/30] ALSA: als4000: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:08 -0800
-Message-ID: <20261212100235.42454-4-enelsonmoore@gmail.com>
+Subject: [PATCH 04/30] ALSA: au88x0: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:09 -0800
+Message-ID: <20261212100235.42454-5-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,211 +154,239 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the als4000 sound driver.
+it from the au88x0 sound drivers.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst |  4 -
- sound/pci/als4000.c                        | 93 +---------------------
- 2 files changed, 2 insertions(+), 95 deletions(-)
+ Documentation/sound/alsa-configuration.rst |   2 +-
+ sound/pci/au88x0/au8810.c                  |   1 -
+ sound/pci/au88x0/au8820.c                  |   1 -
+ sound/pci/au88x0/au8830.c                  |   1 -
+ sound/pci/au88x0/au88x0.c                  |   3 -
+ sound/pci/au88x0/au88x0.h                  |   5 -
+ sound/pci/au88x0/au88x0_game.c             | 121 ---------------------
+ 7 files changed, 1 insertion(+), 133 deletions(-)
+ delete mode 100644 sound/pci/au88x0/au88x0_game.c
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 6a0af5423e40..bcc93e77c696 100644
+index bcc93e77c696..0e00458cff38 100644
 --- a/Documentation/sound/alsa-configuration.rst
 +++ b/Documentation/sound/alsa-configuration.rst
-@@ -256,10 +256,6 @@ Module snd-als4000
+@@ -325,7 +325,7 @@ pcifix
+     255 = Autodetect what is required (default)
  
- Module for sound cards based on Avance Logic ALS4000 PCI chip.
- 
--joystick_port
--    port # for legacy joystick support;
--    0 = disabled (default), 1 = auto-detect
--    
- This module supports multiple cards, autoprobe and PnP.
- 
- The power-management is supported.
-diff --git a/sound/pci/als4000.c b/sound/pci/als4000.c
-index 12bb868fb9ce..6d3c5d75fe70 100644
---- a/sound/pci/als4000.c
-+++ b/sound/pci/als4000.c
-@@ -47,14 +47,12 @@
-  * - value -> some port 0x0c0d
-  *
-  * ToDo:
-- * - by default, don't enable legacy game and use PCI game I/O
-  * - power management? (card can do voice wakeup according to datasheet!!)
-  */
- 
- #include <linux/io.h>
- #include <linux/init.h>
- #include <linux/pci.h>
--#include <linux/gameport.h>
- #include <linux/module.h>
- #include <linux/dma-mapping.h>
- #include <sound/core.h>
-@@ -69,16 +67,9 @@ MODULE_AUTHOR("Bart Hartgers <bart@etpmod.phys.tue.nl>, Andreas Mohr");
- MODULE_DESCRIPTION("Avance Logic ALS4000");
- MODULE_LICENSE("GPL");
- 
--#if IS_REACHABLE(CONFIG_GAMEPORT)
--#define SUPPORT_JOYSTICK 1
--#endif
--
- static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;	/* Index 0-MAX */
- static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;	/* ID for this card */
- static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE_PNP;	/* Enable this card */
--#ifdef SUPPORT_JOYSTICK
--static int joystick_port[SNDRV_CARDS];
--#endif
- 
- module_param_array(index, int, NULL, 0444);
- MODULE_PARM_DESC(index, "Index value for ALS4000 soundcard.");
-@@ -86,19 +77,12 @@ module_param_array(id, charp, NULL, 0444);
- MODULE_PARM_DESC(id, "ID string for ALS4000 soundcard.");
- module_param_array(enable, bool, NULL, 0444);
- MODULE_PARM_DESC(enable, "Enable ALS4000 soundcard.");
--#ifdef SUPPORT_JOYSTICK
--module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
--MODULE_PARM_DESC(joystick_port, "Joystick port address for ALS4000 soundcard. (0 = disabled)");
--#endif
- 
- struct snd_card_als4000 {
- 	/* most frequent access first */
- 	unsigned long iobase;
- 	struct pci_dev *pci;
- 	struct snd_sb *chip;
--#ifdef SUPPORT_JOYSTICK
--	struct gameport *gameport;
--#endif
- };
- 
- static const struct pci_device_id snd_als4000_ids[] = {
-@@ -678,8 +662,7 @@ static int snd_als4000_pcm(struct snd_sb *chip, int device)
- static void snd_als4000_set_addr(unsigned long iobase,
- 					unsigned int sb_io,
- 					unsigned int mpu_io,
--					unsigned int opl_io,
--					unsigned int game_io)
-+					unsigned int opl_io)
+ This module supports all ADB PCM channels, ac97 mixer, SPDIF, hardware
+-EQ, mpu401, gameport. A3D and wavetable support are still in development.
++EQ, and mpu401. A3D and wavetable support are still in development.
+ Development and reverse engineering work is being coordinated at
+ https://savannah.nongnu.org/projects/openvortex/
+ SPDIF output has a copy of the AC97 codec output, unless you use the
+diff --git a/sound/pci/au88x0/au8810.c b/sound/pci/au88x0/au8810.c
+index f712e32d3370..61f3f74e3414 100644
+--- a/sound/pci/au88x0/au8810.c
++++ b/sound/pci/au88x0/au8810.c
+@@ -10,7 +10,6 @@ static const struct pci_device_id snd_vortex_ids[] = {
+ #include "au88x0_pcm.c"
+ #include "au88x0_mixer.c"
+ #include "au88x0_mpu401.c"
+-#include "au88x0_game.c"
+ #include "au88x0_eq.c"
+ #include "au88x0_a3d.c"
+ #include "au88x0_xtalk.c"
+diff --git a/sound/pci/au88x0/au8820.c b/sound/pci/au88x0/au8820.c
+index aa841b615182..603cf4bbf518 100644
+--- a/sound/pci/au88x0/au8820.c
++++ b/sound/pci/au88x0/au8820.c
+@@ -10,6 +10,5 @@ static const struct pci_device_id snd_vortex_ids[] = {
+ #include "au88x0_core.c"
+ #include "au88x0_pcm.c"
+ #include "au88x0_mpu401.c"
+-#include "au88x0_game.c"
+ #include "au88x0_mixer.c"
+ #include "au88x0.c"
+diff --git a/sound/pci/au88x0/au8830.c b/sound/pci/au88x0/au8830.c
+index aeb8d458c629..f7ea83bb3b1b 100644
+--- a/sound/pci/au88x0/au8830.c
++++ b/sound/pci/au88x0/au8830.c
+@@ -11,7 +11,6 @@ static const struct pci_device_id snd_vortex_ids[] = {
+ #include "au88x0_pcm.c"
+ #include "au88x0_mixer.c"
+ #include "au88x0_mpu401.c"
+-#include "au88x0_game.c"
+ #include "au88x0_eq.c"
+ #include "au88x0_a3d.c"
+ #include "au88x0_xtalk.c"
+diff --git a/sound/pci/au88x0/au88x0.c b/sound/pci/au88x0/au88x0.c
+index 87a24f0c86e7..3321ea7ae43f 100644
+--- a/sound/pci/au88x0/au88x0.c
++++ b/sound/pci/au88x0/au88x0.c
+@@ -127,7 +127,6 @@ static void snd_vortex_free(struct snd_card *card)
  {
- 	u32 cfg1 = 0;
- 	u32 cfg2 = 0;
-@@ -688,8 +671,6 @@ static void snd_als4000_set_addr(unsigned long iobase,
- 		cfg2 |= (mpu_io | 1) << 16;
- 	if (sb_io > 0)
- 		cfg2 |= (sb_io | 1);
--	if (game_io > 0)
--		cfg1 |= (game_io | 1) << 16;
- 	if (opl_io > 0)
- 		cfg1 |= (opl_io | 1);
- 	snd_als4k_gcr_write_addr(iobase, ALS4K_GCRA8_LEGACY_CFG1, cfg1);
-@@ -726,67 +707,6 @@ static void snd_als4000_configure(struct snd_sb *chip)
- 		(snd_als4k_gcr_read(chip, ALS4K_GCR99_DMA_EMULATION_CTRL) & ~0x07) | 0x04);
+ 	vortex_t *vortex = card->private_data;
+ 
+-	vortex_gameport_unregister(vortex);
+ 	vortex_core_shutdown(vortex);
  }
  
--#ifdef SUPPORT_JOYSTICK
--static int snd_als4000_create_gameport(struct snd_card_als4000 *acard, int dev)
+@@ -259,8 +258,6 @@ snd_vortex_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ 	if (err < 0)
+ 		return err;
+ 
+-	vortex_gameport_register(chip);
+-
+ #if 0
+ 	if (snd_seq_device_new(card, 1, SNDRV_SEQ_DEV_ID_VORTEX_SYNTH,
+ 			       sizeof(snd_vortex_synth_arg_t), &wave) < 0
+diff --git a/sound/pci/au88x0/au88x0.h b/sound/pci/au88x0/au88x0.h
+index f97a0303da3e..8ff72540b1de 100644
+--- a/sound/pci/au88x0/au88x0.h
++++ b/sound/pci/au88x0/au88x0.h
+@@ -166,9 +166,6 @@ struct snd_vortex {
+ 
+ 	int isquad;		/* cache of extended ID codec flag. */
+ 
+-	/* Gameport stuff. */
+-	struct gameport *gameport;
+-
+ 	/* PCI hardware resources */
+ 	unsigned long io;
+ 	void __iomem *mmio;
+@@ -268,8 +265,6 @@ static void vortex_Vort3D_InitializeSource(a3dsrc_t *a, int en, vortex_t *v);
+ #endif
+ 
+ /* Driver stuff. */
+-static int vortex_gameport_register(vortex_t * card);
+-static void vortex_gameport_unregister(vortex_t * card);
+ #ifndef CHIP_AU8820
+ static int vortex_eq_init(vortex_t * vortex);
+ static int vortex_eq_free(vortex_t * vortex);
+diff --git a/sound/pci/au88x0/au88x0_game.c b/sound/pci/au88x0/au88x0_game.c
+deleted file mode 100644
+index 51c154e34026..000000000000
+--- a/sound/pci/au88x0/au88x0_game.c
++++ /dev/null
+@@ -1,121 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  Manuel Jander.
+- *
+- *  Based on the work of:
+- *  Vojtech Pavlik
+- *  Raymond Ingles
+- *
+- * Should you need to contact me, the author, you can do so either by
+- * e-mail - mail your message to <vojtech@suse.cz>, or by paper mail:
+- * Vojtech Pavlik, Ucitelska 1576, Prague 8, 182 00 Czech Republic
+- *
+- * Based 90% on Vojtech Pavlik pcigame driver.
+- * Merged and modified by Manuel Jander, for the OpenVortex
+- * driver. (email: mjander@embedded.cl).
+- */
+-
+-#include <linux/time.h>
+-#include <linux/delay.h>
+-#include <linux/init.h>
+-#include <sound/core.h>
+-#include "au88x0.h"
+-#include <linux/gameport.h>
+-#include <linux/export.h>
+-
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
+-
+-#define VORTEX_GAME_DWAIT	20	/* 20 ms */
+-
+-static unsigned char vortex_game_read(struct gameport *gameport)
 -{
--	struct gameport *gp;
--	struct resource *r;
--	int io_port;
+-	vortex_t *vortex = gameport_get_port_data(gameport);
+-	return hwread(vortex->mmio, VORTEX_GAME_LEGACY);
+-}
 -
--	if (joystick_port[dev] == 0)
--		return -ENODEV;
+-static void vortex_game_trigger(struct gameport *gameport)
+-{
+-	vortex_t *vortex = gameport_get_port_data(gameport);
+-	hwwrite(vortex->mmio, VORTEX_GAME_LEGACY, 0xff);
+-}
 -
--	if (joystick_port[dev] == 1) { /* auto-detect */
--		for (io_port = 0x200; io_port <= 0x218; io_port += 8) {
--			r = devm_request_region(&acard->pci->dev, io_port, 8,
--						"ALS4000 gameport");
--			if (r)
--				break;
--		}
--	} else {
--		io_port = joystick_port[dev];
--		r = devm_request_region(&acard->pci->dev, io_port, 8,
--					"ALS4000 gameport");
+-static int
+-vortex_game_cooked_read(struct gameport *gameport, int *axes, int *buttons)
+-{
+-	vortex_t *vortex = gameport_get_port_data(gameport);
+-	int i;
+-
+-	*buttons = (~hwread(vortex->mmio, VORTEX_GAME_LEGACY) >> 4) & 0xf;
+-
+-	for (i = 0; i < 4; i++) {
+-		axes[i] =
+-		    hwread(vortex->mmio, VORTEX_GAME_AXIS + (i * AXIS_SIZE));
+-		if (axes[i] == AXIS_RANGE)
+-			axes[i] = -1;
 -	}
+-	return 0;
+-}
 -
--	if (!r) {
--		dev_warn(&acard->pci->dev, "cannot reserve joystick ports\n");
--		return -EBUSY;
+-static int vortex_game_open(struct gameport *gameport, int mode)
+-{
+-	vortex_t *vortex = gameport_get_port_data(gameport);
+-
+-	switch (mode) {
+-	case GAMEPORT_MODE_COOKED:
+-		hwwrite(vortex->mmio, VORTEX_CTRL2,
+-			hwread(vortex->mmio,
+-			       VORTEX_CTRL2) | CTRL2_GAME_ADCMODE);
+-		msleep(VORTEX_GAME_DWAIT);
+-		return 0;
+-	case GAMEPORT_MODE_RAW:
+-		hwwrite(vortex->mmio, VORTEX_CTRL2,
+-			hwread(vortex->mmio,
+-			       VORTEX_CTRL2) & ~CTRL2_GAME_ADCMODE);
+-		return 0;
+-	default:
+-		return -1;
 -	}
--
--	acard->gameport = gp = gameport_allocate_port();
--	if (!gp) {
--		dev_err(&acard->pci->dev, "cannot allocate memory for gameport\n");
--		return -ENOMEM;
--	}
--
--	gameport_set_name(gp, "ALS4000 Gameport");
--	gameport_set_phys(gp, "pci%s/gameport0", pci_name(acard->pci));
--	gameport_set_dev_parent(gp, &acard->pci->dev);
--	gp->io = io_port;
--
--	/* Enable legacy joystick port */
--	snd_als4000_set_addr(acard->iobase, 0, 0, 0, 1);
--
--	gameport_register_port(acard->gameport);
 -
 -	return 0;
 -}
 -
--static void snd_als4000_free_gameport(struct snd_card_als4000 *acard)
+-static int vortex_gameport_register(vortex_t *vortex)
 -{
--	if (acard->gameport) {
--		gameport_unregister_port(acard->gameport);
--		acard->gameport = NULL;
+-	struct gameport *gp;
 -
--		/* disable joystick */
--		snd_als4000_set_addr(acard->iobase, 0, 0, 0, 0);
+-	vortex->gameport = gp = gameport_allocate_port();
+-	if (!gp) {
+-		dev_err(vortex->card->dev,
+-			"cannot allocate memory for gameport\n");
+-		return -ENOMEM;
+-	}
+-
+-	gameport_set_name(gp, "AU88x0 Gameport");
+-	gameport_set_phys(gp, "pci%s/gameport0", pci_name(vortex->pci_dev));
+-	gameport_set_dev_parent(gp, &vortex->pci_dev->dev);
+-
+-	gp->read = vortex_game_read;
+-	gp->trigger = vortex_game_trigger;
+-	gp->cooked_read = vortex_game_cooked_read;
+-	gp->open = vortex_game_open;
+-
+-	gameport_set_port_data(gp, vortex);
+-	gp->fuzz = 64;
+-
+-	gameport_register_port(gp);
+-
+-	return 0;
+-}
+-
+-static void vortex_gameport_unregister(vortex_t * vortex)
+-{
+-	if (vortex->gameport) {
+-		gameport_unregister_port(vortex->gameport);
+-		vortex->gameport = NULL;
 -	}
 -}
+-
 -#else
--static inline int snd_als4000_create_gameport(struct snd_card_als4000 *acard, int dev) { return -ENOSYS; }
--static inline void snd_als4000_free_gameport(struct snd_card_als4000 *acard) { }
+-static inline int vortex_gameport_register(vortex_t * vortex) { return -ENOSYS; }
+-static inline void vortex_gameport_unregister(vortex_t * vortex) { }
 -#endif
- 
- static void snd_card_als4000_free( struct snd_card *card )
- {
-@@ -794,8 +714,6 @@ static void snd_card_als4000_free( struct snd_card *card )
- 
- 	/* make sure that interrupts are disabled */
- 	snd_als4k_gcr_write_addr(acard->iobase, ALS4K_GCR8C_MISC_CTRL, 0);
--	/* free resources */
--	snd_als4000_free_gameport(acard);
- }
- 
- static int snd_card_als4000_probe(struct pci_dev *pci,
-@@ -849,7 +767,7 @@ static int snd_card_als4000_probe(struct pci_dev *pci,
- 	card->private_free = snd_card_als4000_free;
- 
- 	/* disable all legacy ISA stuff */
--	snd_als4000_set_addr(acard->iobase, 0, 0, 0, 0);
-+	snd_als4000_set_addr(acard->iobase, 0, 0, 0);
- 
- 	err = snd_sbdsp_create(card,
- 			       iobase + ALS4K_IOB_10_ADLIB_ADDR0,
-@@ -911,8 +829,6 @@ static int snd_card_als4000_probe(struct pci_dev *pci,
- 			return err;
- 	}
- 
--	snd_als4000_create_gameport(acard, dev);
--
- 	err = snd_card_register(card);
- 	if (err < 0)
- 		return err;
-@@ -945,11 +861,6 @@ static int snd_als4000_resume(struct device *dev)
- 	snd_sbdsp_reset(chip);
- 	snd_sbmixer_resume(chip);
- 
--#ifdef SUPPORT_JOYSTICK
--	if (acard->gameport)
--		snd_als4000_set_addr(acard->iobase, 0, 0, 0, 1);
--#endif
--
- 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
- 	return 0;
- }
 -- 
 2.43.0
 
