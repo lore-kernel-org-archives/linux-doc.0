@@ -1,98 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797068388;
-	b=p75Y8FfO5cU8DwArNwRMlqBZvre35/+VPYLlvSrcHk5UkmCkS879NPHjWgemecdNSERA
-	 vpGCUk++Ky/8Suf5MaQLDqmxqy7W95igdSwcowd/OCTzoPum/CzOc1XF4yFZt2ZbtvrWO
-	 x2LbRZfvLbmXwPdkoZTK6Tf0frVG8AwTGtJSKUVQ/W6UiGC2gCXVEsdo9deCW14FKE1kT
-	 EXsc2BYqXkaoq7GctsuiVg+m8iHw26jWSbtg1jxtySZj8D7GcRJ+PrZNdbltGm8zZdQ64
-	 z9pXiycav1B7ub8yRq6U4ZaZ/Wofs12AX7pxWmtle4eg/hBfGdphh2h9rRjMqPC3K7g==
+	t=1797069254;
+	b=s9axE6pQyijxui4z2IZ6L2/8hhYR09NUDvF9HzZ0gJSrUvM1yFNKLFTbrZOrNhDvWrdd
+	 laUFrxO1g+4S9Lv6bmm///6WJgr0ee2/Mreqr1EUtsqm4JQ4+ipqLvkIj3KnLgdV4z1jC
+	 mWiwqKtpuYWe8sXG4g9Po4/9YhywQ8j3FXR2etvpwUanLTF0OCWuMIGJWkkJY0GHGo70C
+	 A4yw55LahGO95+707eQ0z6K5KygmDfyNkGKjJ+5Bd8yPEoZtl7loB/AnOxG0ZMUowRT5F
+	 qC75en/5aOYLGemT2JQ/MOGmIFDsAIX+Zyt/OGd2ne7c3W8NiuZPUw+TmuvfjRvDRug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068388;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=0Sme6R52d95kVcQ56lJU9yw4i3oGgzdlVLQ8Ig6xRMI=;
-	b=OJa5C9O7nmxnwYyPiC8YOymXgfjYFjXAa6uegCxSH25vBcU5haf9g+N3kfiFyXUfAJtH
-	 FYnlIggQUJSEmTcT+XCuqo7BChRuu3tkUEmoiVr9BtW5kS4g8GxLiRNie+X3BNWG0ex6s
-	 u8o41cbgYE9RnXnKZOOsGrHhE8REN2z7M/ccEBX9KARqBjl1cK7QQrH3/Ow1sufPIdV2h
-	 VhKaBXGgEwh6rjBGCvqgtZGy4ePQK+PdJO+viV3/0jmSijXEITkij8tXTS+V3xPuII8SI
-	 +3By0y8t+qSaUFLfblFM39YGKc4ybRkt1BIgok6mUUs/ObJ6xna6jHQQwD7+jpDkf0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZwSJow7v4f6Sos+anTQQTImacX/ic1+sBC4oSHnsjuo=;
+	b=VVQ7gWHDpZP4hZEAJiVpEdYDsaA50HsY8SV9YxfY5nasjBVhl9S5uiieBw+3LblhU81a
+	 3V3RDibSAn+iTdhLpO/RD0rXFp1vqN0FV+/RVGVzDnHy0GEA5/62N9bV38M8JcAMfkeRb
+	 k+u5hEOzPpzSIazcIZlXWHW9j1+5Tpl4lhbcUwsP8OCy8P/9rpUjTuXu2npinca1bdsGl
+	 eklkl0BWMObOcrW0YMwt/73+8mzMOV/CFotrrN7CE4SBA1Nnb9qmh28vUA0yq0B2IRuHS
+	 XAbizPDSQu4x1xcgOP8WkPghBuxIlfCfsh/7YbOOTJ/3bRJIeXz6xCXibpAEW6I23/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ku6hkX9D;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G8y38JK/";
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4717C606A31A
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:39:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4717C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A960F606A31A
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A960F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ku6hkX9D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797068388;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0Sme6R52d95kVcQ56lJU9yw4i3oGgzdlVLQ8Ig6xRMI=;
-	b=Ku6hkX9DghKiqdjvNmWKTQ5gI6im7xn60gPSP9IDEFw3igC/zFr/wPLpU+dm80dXUcsrQX
-	uLxnuLY19cXo0a5+0+ep/vNXgxkSXRCynkCN1Xej3NnBRM/+FkuEZZuQCLmcsLgccrNSxE
-	LkDEfX3qjKCQnGuf7ZtXjgfWFb8QLeI=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-280-xrWFAmJwP2SoTZOYIYx4-w-1; Sat,
- 12 Dec 2026 09:39:43 +0000
-X-MC-Unique: xrWFAmJwP2SoTZOYIYx4-w-1
-X-Mimecast-MFC-AGG-ID: xrWFAmJwP2SoTZOYIYx4-w_1797068380
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AF9021800354;
-	Sat, 12 Dec 2026 09:39:39 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 995801800447;
-	Sat, 12 Dec 2026 09:39:32 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G8y38JK/
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso1343963e87.2
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 01:54:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797069252; x=1797674052; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZwSJow7v4f6Sos+anTQQTImacX/ic1+sBC4oSHnsjuo=;
+        b=G8y38JK/PtXbhWSR8CREuIdw8PGtOIYvj8U1qv06Vf3ij23SCEagl++YZD4smrjFq8
+         VZ082efV1HRZh1hk+g7QrwYKMKYYN/WCh3TkuvosqdumUBuadnlIohxl5l47PbCbPW5x
+         OnYHPixGnB8h1Vxduuv8cUq60M7Ng0u98IEGfFnJe5fGz5hiTSSxfg5e777xNU+jMQEB
+         fh8ECCGyNxUHHw+J+zrgYnYIR78GH2VgMnpWHWUO27K6f94fpk8Pbs1YjZ9aqct9JJjS
+         cia+j4zd2Ql/+SBLAQu9jUly6i9HHWebprDcqQbZoQnrkc4sZ2cEzSJZbToY2rETnlFN
+         IxSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069252; x=1797674052;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZwSJow7v4f6Sos+anTQQTImacX/ic1+sBC4oSHnsjuo=;
+        b=0ONPPsHK6U7IXQR2g7zESbLmnvhqKAyMzv0IBKRjt3fVT9+32aUii7+VMeY0lB99wq
+         XozjtFOkC7xE2adsffwpbm8e+ATlNkV0xuR+U2Se4+xCcdQkz7uqoWH2O2iWLWGwYluO
+         vOoWNOxYq/K59jryl0gBAfvWj4gEXlCp/WWzA0Dl6srWGwikqzKdJggzdFOXe1JXxLjF
+         eCXrRpiVa/NU5sJN+MJor5M+iVSxn3cqYhoOudayVFWwQAPgAB2diDn4zAWoMmcgKOTY
+         TFpuIFvFUNW4sr7xc0E2l0UFX5ckYzOS4QEXN4f7kba492FWZvisgeiruZf7tJDLDyC5
+         CH9A==
+X-Forwarded-Encrypted: i=1; AL+hErFM1ij3Wwmi++oCmJlRc3Fzp/9gmPAPccA2Yafwe/57cSnMEFtREr34zzXWpUjCSvw9VORLVctl62g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0wGL7k1pxD9Vus8p0HHDN1yrCaMYl+Je7Qu3OEhiA8yO4ebPY
+	+zqSBujaQXjSU+ZV8jOHPLhFgDxrmjGzwW6aAGHZh12NJLCNxmImLt1f
+X-Gm-Gg: AZFdTZdIg9myhJkUctAkgJ1bduHfBnKtcsrpfxfrhj3tnufNph/4iR67wC1YUhIJXQ0
+	xM28l1P5vg/LembwHqeiojDqgKDsf7ftek3Y4BRlFHGyar7T14dDcWAiIZOGIFcZF98DX0Z1Ic1
+	jeGOaX/V1LX1MOuXoVqIl3lwundJMT4tuMWc4pTMrB+c6CGW1hOMo9RMarTAYGGR8GfX9L5Qnhv
+	glcWLT+SOkmpnQrPYu3H7/TGdNuf+YyKe9PZ+2+dnm9OxK6MhdX/JnYaR7zQmHbs86JZB+Hd441
+	z9RpmhoMli4zMcsWLetGW/Ib5NdL0mMYPCSa45JgUX2ydktuDWIJgjxkPmy+pUoEN9uSabrizO4
+	hbmPsTcSB1Mn0K7lc2jtlorOyZ9m5q7iHKUjCM4TC9t3H17XipBr3Bx2mVy8VT2MhkGzN+0R08m
+	0XMN2Eba+CQu2aglMCv3/zUoEJ402LgJBBoaQSVcEY4rsDtu7slz2hVs3mSDmDxerXnP6xN4ni3
+	e0IuZQK7mng5423lYquW2dTweaw3/QcdKl5XgZ0Yzl0jwXUhx4RsR+3mlC8tmChCj5zD6ijqwSP
+	yCOvb0/dAaTApow8GT7Pn6svCoMu+BCQOLD2gpq5/vl97u7dQ8VHbxNrNNjcLlRi0h0pk9fV8Lv
+	wlsENXTeKEvPBDjjVEwZ+U3A+jOtDrE/JAis6U/w=
+X-Received: by 2002:a05:6512:340a:b0:5c5:977:a11 with SMTP id 2adb3069b0e04-5c51891ed14mr146355e87.12.1797069251661;
+        Sat, 12 Dec 2026 01:54:11 -0800 (PST)
+Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b010f03sm1500e87.81.2026.12.12.01.54.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:54:11 -0800 (PST)
+From: Rupesh Majhi <zoone.rupert@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Eddie James <eajames@linux.ibm.com>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 03/26] KVM: x86: Replace nr_vcpus_matched_tsc count with all_vcpus_matched_tsc bool
-Date: Sat, 12 Dec 2026 10:39:29 +0100
-Message-ID: <20261212093931.1356460-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-4-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-4-dwmw2@infradead.org>
+	Jonathan Corbet <corbet@lwn.net>,
+	Lucas Stankus <lucas.p.stankus@gmail.com>,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Petre Rodan <petre.rodan@subdimension.ro>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux@analog.com,
+	linux-doc@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	Rupesh Majhi <zoone.rupert@gmail.com>,
+	crofts@kernel.org
+Subject: [PATCH v5 0/8] iio: debugfs register access through regmap in the core
+Date: Sat, 12 Dec 2026 11:54:00 +0200
+Message-ID: <20261212095408.134360-1-zoone.rupert@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,221 +113,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Wed, 11 Nov 2026 10:08:59 -0800, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->
-> Comparing nr_vcpus_matched_tsc against kvm->online_vcpus at read time
-> was always racy — a new vCPU can appear between the increment and its
-> first synchronization — and it made "all vCPUs matched" an accident of
-> arithmetic rather than a property with defined semantics. Replace it
-> with a boolean maintained at synchronization time under tsc_write_lock:
-> set in kvm_track_tsc_matching(), cleared when a new generation opens,
-> consumed by pvclock_update_vm_gtod_copy(). The count remains as the
-> input from which the flag is computed, and for the trace event.
->
-> The consistent interface is the point. The flag starts true at VM
-> creation, so a VM whose vCPUs never synchronize — a protected guest
-> TSC (TDX, SNP Secure TSC) returns early from __kvm_synchronize_tsc() —
-> is eligible for PVCLOCK_TSC_STABLE_BIT by design rather than by luck
-> of the read-time arithmetic, and use_master_clock is true from VM
-> creation on a TSC-clocksource host, before any vCPU exists; later
-> patches build on exactly that. The default scaling ratio must then be
-> initialized too (a zero ratio zeroes tsc_hz and turns the master clock
-> straight back off), and the khz/ratio bookkeeping recorded even for a
-> protected guest TSC: it is host-side state, which a scaled protected
-> guest must not leave at the host's unscaled frequency.
->
-> The cached state needs care at vCPU creation: the new vCPU is counted
-> in online_vcpus before it is synchronized, and userspace taking
-> vcpu->mutex first can hold that window open across a whole first
-> KVM_RUN. Clear the matched state up front in postcreate — the old
-> read-time comparison failed conservatively false throughout — and let
-> the synchronization (or a racing host-initiated TSC write on the
-> already-live fd) re-latch it; a postcreate aborted by a fatal signal
-> just propagates whatever the state then is with a masterclock update.
-> Only the instants between the online_vcpus increment and the clear
-> remain stale-true.
->
-> The explicit clear at new-generation start is currently overwritten by
-> the unconditional recompute in kvm_track_tsc_matching(); it is
-> preparation for later patches which consume the previous value.
->
-> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
-> ---
->  arch/x86/include/asm/kvm_host.h |  6 ++-
->  arch/x86/kvm/x86.c              | 76 +++++++++++++++++++++++++++------
->  2 files changed, 67 insertions(+), 15 deletions(-)
->
-> diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-> index ea48b1949316..18d7bb9fd8d2 100644
-> --- a/arch/x86/include/asm/kvm_host.h
-> +++ b/arch/x86/include/asm/kvm_host.h
-> @@ -1232,8 +1232,9 @@ struct kvm_arch {
->  	s64 kvmclock_offset;
->  
->  	/*
-> -	 * This also protects nr_vcpus_matched_tsc which is read from a
-> -	 * preemption-disabled region, so it must be a raw spinlock.
-> +	 * This also protects nr_vcpus_matched_tsc and
-> +	 * all_vcpus_matched_tsc, which are read from preemption-disabled
-> +	 * regions, so it must be a raw spinlock.
->  	 */
->  	raw_spinlock_t tsc_write_lock;
->  	u32 cur_tsc_khz;
-> @@ -1242,6 +1243,7 @@ struct kvm_arch {
->  	u64 cur_tsc_write;
->  	u64 cur_tsc_offset;
->  	u64 cur_tsc_generation;
-> +	bool all_vcpus_matched_tsc;
->  	int nr_vcpus_matched_tsc;
->  
->  	u32 default_tsc_khz;
-> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-> index 12f465040efc..1bb0136042a6 100644
-> --- a/arch/x86/kvm/x86.c
-> +++ b/arch/x86/kvm/x86.c
-> @@ -1125,8 +1125,10 @@ static void kvm_track_tsc_matching(struct kvm_vcpu *vcpu, bool new_generation)
->  	 * and all vCPUs must have matching TSCs.  Note, the count for matching
->  	 * vCPUs doesn't include the reference vCPU, hence "+1".
->  	 */
-> -	bool use_master_clock = (ka->nr_vcpus_matched_tsc + 1 ==
-> -				 atomic_read(&vcpu->kvm->online_vcpus)) &&
-> +	ka->all_vcpus_matched_tsc = (ka->nr_vcpus_matched_tsc + 1 ==
-> +				     atomic_read(&vcpu->kvm->online_vcpus));
-> +
-> +	bool use_master_clock = ka->all_vcpus_matched_tsc &&
->  				gtod_is_based_on_tsc(gtod->clock.vclock_mode);
->  
->  	/*
-> @@ -1327,20 +1329,23 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  
->  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
->  
-> -	if (vcpu->arch.guest_tsc_protected)
-> -		return;
-> -
-> -	if (user_set_tsc)
-> -		vcpu->kvm->arch.user_set_tsc = true;
-> -
->  	/*
-> -	 * Track the TSC frequency, scaling ratio, and offset for the current
-> +	 * Track the TSC frequency and scaling ratio for the current
->  	 * generation. These are used to detect matching TSC writes and to
-> -	 * compute the guest TSC from the host clock.
-> +	 * compute the guest TSC from the host clock. This is host-side
-> +	 * bookkeeping, recorded even for a protected guest TSC — a scaled
-> +	 * protected guest (TDX, SNP Secure TSC) must not leave the master
-> +	 * clock computing with the host's unscaled frequency.
->  	 */
->  	kvm->arch.cur_tsc_khz = vcpu->arch.virtual_tsc_khz;
->  	kvm->arch.cur_tsc_scaling_ratio = vcpu->arch.l1_tsc_scaling_ratio;
->  
-> +	if (vcpu->arch.guest_tsc_protected)
-> +		return;
-> +
-> +	if (user_set_tsc)
-> +		vcpu->kvm->arch.user_set_tsc = true;
-> +
->  	vcpu->arch.last_guest_tsc = tsc;
->  
->  	/*
-> @@ -1367,6 +1372,7 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  		kvm->arch.cur_tsc_write = tsc;
->  		kvm->arch.cur_tsc_offset = offset;
->  		kvm->arch.nr_vcpus_matched_tsc = 0;
-> +		kvm->arch.all_vcpus_matched_tsc = false;
->  	} else if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
->  		kvm->arch.nr_vcpus_matched_tsc++;
->  	}
-> @@ -1593,8 +1599,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  	bool host_tsc_clocksource, vcpus_matched;
->  
->  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
-> -	vcpus_matched = (ka->nr_vcpus_matched_tsc + 1 ==
-> -			atomic_read(&kvm->online_vcpus));
-> +	vcpus_matched = ka->all_vcpus_matched_tsc;
->  
->  	/*
->  	 * If the host uses TSC clock, then passthrough TSC as stable
-> @@ -9584,8 +9589,38 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
->  
->  void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
->  {
-> -	if (mutex_lock_killable(&vcpu->mutex))
-> +	struct kvm_arch *ka = &vcpu->kvm->arch;
-> +	unsigned long flags;
-> +
-> +	/*
-> +	 * The new vCPU is already counted in online_vcpus but has not
-> +	 * been synchronized. Clear the cached matched state before
-> +	 * trying the mutex: the old read-time comparison failed
-> +	 * conservatively false throughout this window, and userspace
-> +	 * can hold it open across a whole first KVM_RUN by taking
-> +	 * vcpu->mutex before we do. The synchronization below (or any
-> +	 * racing host-initiated TSC write on the already-live fd)
-> +	 * re-latches the flags. A protected guest TSC never
-> +	 * participates in offset matching, so for it there is nothing
-> +	 * to clear — and no later sync to re-latch.
-> +	 */
-> +	if (!vcpu->arch.guest_tsc_protected) {
-> +		raw_spin_lock_irqsave(&ka->tsc_write_lock, flags);
-> +		WRITE_ONCE(ka->all_vcpus_matched_tsc, false);
-> +		raw_spin_unlock_irqrestore(&ka->tsc_write_lock, flags);
-> +	}
-> +
-> +	if (mutex_lock_killable(&vcpu->mutex)) {
-> +		/*
-> +		 * Aborted by a fatal signal: the synchronization never
-> +		 * ran.
+More than 25 IIO drivers implement .debugfs_reg_access() with only a
+regmap_read() or regmap_write() on the regmap of the parent device.
+Patch 2 adds a core helper for that, patches 3 to 6 use it in four
+drivers and patch 8 adds register access to dps310 with it. The other
+drivers can follow in batches. Callbacks that take a lock or claim
+direct mode around the access are left alone.
 
-Sorry for the yak shaving, but let's just not drop mutex_unlock()
-before kvm_arch_vcpu_postcreate().  This was not possible before
-because kvm->lock was not taken and s390 took it in its own
-kvm_arch_vcpu_postcreate().  But that is not a problem anymore!
+Patch 1 moves the kernel-doc of iio_get_debugfs_dentry() to the C file,
+as asked on v3. Patch 7 is new: Sashiko found on v4 that two dps310
+registers are read from the regmap cache, which shows in debugfs.
 
-> +		 */
-> +		kvm_update_masterclock(vcpu->kvm);
->  		return;
-> +	}
->  	vcpu_load(vcpu);
->  	kvm_synchronize_tsc(vcpu, NULL);
->  	if (kvm_check_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu))
-> @@ -10061,6 +10096,21 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
->  	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
->  
-> +	/*
-> +	 * Start with all (zero) vCPUs considered matched, so that a VM whose
-> +	 * vCPUs never reach kvm_track_tsc_matching() — notably when the guest
-> +	 * TSC is protected (TDX, SNP Secure TSC) and __kvm_synchronize_tsc()
-> +	 * returns early — is still eligible for PVCLOCK_TSC_STABLE_BIT.
+Patches 7 and 8 are tested on a DPS310 on a BeagleBone Black. I don't
+have the other parts, so adxl313, adxl372, bma220 and ina226 were run
+on i2c-stub under QEMU: direct_reg_access gives the same results before
+and after.
 
-Ok. :)
+Based on iio togreg.
 
-> +	 * scaling ratio must then also be initialized: with vcpus_matched
-> +	 * now true here, pvclock_update_vm_gtod_copy() reaches the scaling
-> +	 * path, and a zero ratio would zero tsc_hz and turn the master
-> +	 * clock straight back off (permanently so for protected-TSC guests,
-> +	 * whose syncs return before kvm_track_tsc_matching() ever requests
-> +	 * the masterclock update that would recompute it).
+v5:
+- 1: add the Return section (Andy, Jonathan)
+- new patch 7: dps310 FIFO_STS and RESET volatile (Jonathan)
+- Reviewed-by from Andy on 1 and 2
 
-Maybe -ETOOMUCHINFO?  A zero ratio would simply be wrong: "a zero ratio
-would result in incorrect (zero) tsc_hz when scaling is supported."  The
-rest is just downhill consequences of the bug, and the more info you put
-the more it's likely to become stale  But fine I guess if you don't want
-to change it.
+v4: https://lore.kernel.org/linux-iio/20261206100326.45569-1-zoone.rupert@gmail.com/
+- new patch 1: kernel-doc of iio_get_debugfs_dentry() moves to
+  industrialio-debugfs.c (Andy, Jonathan)
+- 2: no change to that kernel-doc any more
+- 2: regmap lookup split from the declaration (Andy)
 
-Paolo
+v3: https://lore.kernel.org/linux-iio/20261204181105.150419-1-zoone.rupert@gmail.com/
+- rename to iio_access_debugfs_regmap_reg() (Andy)
+- 1: kernel-doc of iio_get_debugfs_dentry() moves inside the #if (Andy)
+- Reviewed-by from Andy on 2 to 6
 
-> +	 */
-> +	kvm->arch.all_vcpus_matched_tsc = true;
-> +	kvm->arch.cur_tsc_scaling_ratio = kvm_caps.default_tsc_scaling_ratio;
-> +
->  	raw_spin_lock_irqsave(&kvm->arch.tsc_write_lock, flags);
->  	pvclock_update_vm_gtod_copy(kvm);
->  	raw_spin_unlock_irqrestore(&kvm->arch.tsc_write_lock, flags);
-> -- 
-> 2.43.0
+v2: https://lore.kernel.org/linux-iio/20261128184025.87548-1-zoone.rupert@gmail.com/
+- 1: the helper moves to industrialio-debugfs.c and is NULL without
+  CONFIG_DEBUG_FS (Andy)
+- Reviewed-by from Nuno on all, Tested-by from Petre on 4
+
+v1: https://lore.kernel.org/linux-iio/20261124065016.185124-1-zoone.rupert@gmail.com/
+
+Cc: crofts@kernel.org
+
+Rupesh Majhi (8):
+  iio: core: move iio_get_debugfs_dentry() kernel-doc to the C file
+  iio: core: add iio_access_debugfs_regmap_reg()
+  iio: accel: adxl313: use iio_access_debugfs_regmap_reg()
+  iio: accel: adxl372: use iio_access_debugfs_regmap_reg()
+  iio: accel: bma220: use iio_access_debugfs_regmap_reg()
+  iio: adc: ina2xx-adc: use iio_access_debugfs_regmap_reg()
+  iio: pressure: dps310: mark FIFO_STS and RESET volatile
+  iio: pressure: dps310: add debugfs register access
+
+ Documentation/driver-api/iio/core.rst |  2 ++
+ drivers/iio/accel/adxl313_core.c      | 12 +--------
+ drivers/iio/accel/adxl372.c           | 15 +----------
+ drivers/iio/accel/bma220_core.c       | 12 +--------
+ drivers/iio/adc/ina2xx-adc.c          | 15 ++---------
+ drivers/iio/industrialio-debugfs.c    | 37 +++++++++++++++++++++++++++
+ drivers/iio/pressure/dps310.c         |  4 +++
+ include/linux/iio/iio.h               |  8 +++---
+ 8 files changed, 52 insertions(+), 53 deletions(-)
+
+
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+-- 
+2.43.0
 
