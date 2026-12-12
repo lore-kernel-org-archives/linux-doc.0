@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797069256;
-	b=SrFJZy43lN+fLcU/fBpEKCJQG1xHGBBnZqoUanWVwBujMBiwc44oWm2klRl/lcScEtZP
-	 ug6jIHxcR7Y8vsQEWwPL55rJ2sjezONMSw+XqAJfeUXQz0qP5RaRejF2vjJxDqVjdQbnp
-	 Ds9nvVqS44m1dfwuR1Qflt9xveZWj+etZ4g15DRC3RJA/JYx1wKBDorfgaCaY7HSkaWGw
-	 kNwLlUYt0Ch4KwOoRnpOf+iI0kd5fuZEeJjeqsr6kIzJXKq4vTrpwin/99W1J1lk/mobf
-	 p4yw9yuMwkQCFRN2KO2uqm26cXXOYKGsQ5Fhe56GbyH7/kK0S9XCI08YyTObQV43cKg==
+	b=WA5tL1nyW7f4Rj+edtY42EvafBaWLUdgu7uWJZuOspQiPaRrGAwIegzMajcLACUv6sHV
+	 8B1luwTL5C9cIVw15pG6E0iT2YmoL1M+VEfSl3BlK6MJY3EgCoDnS1Wzi6Zl2J54b7gEf
+	 O5VnR3cyJUx1MV3UAlGwmz1F/HYjBOKaJ36G6FXO1LAQdRM1vVwO9zYHbdW8+ozUFvKHV
+	 kBakhZQDfixzEAreZL2CCY3EVevQk77vknQ6/BWkT3gXyyZdsJw54LbLYFJmUUR/dbk2e
+	 SW3DGULTJ8ZXQqhwoq8W5yZIEItifSVUxieSqrw/Gl91X67zB3ZM4RpqTrIX7ITUDYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797069256;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=53teCMfpGTORTwyxdFxshmd8GU0pGt1QomD+4/oLTuY=;
-	b=3rEkxNhgq5Q9gWO3xexo77Szei0XzRQ4q0EQ+GTJQ2PKgg0gb72dyly/m/ggapwFK/ZU
-	 s+IdxDCBZv89i55C5v1XoIq+xgx1kFHvhWxLjhgTJsONP7XszJ3MQ83tKiB8d82jpumj5
-	 uTa/6tdUu9rdjsZT0gKkZAmgzxA1MDjWjAiZryRBqeh3TWoZlXDS5D50TWtEk7YF9nPIT
-	 C55zGIXS+IpbheRLnijtIGJWkVek/6O80c98Zr8QMZ0pi80tWl9D1mW22cVEBoSpNTDjQ
-	 8/GjUA98BRRzN0QobClHPLT1qBEQHkIyA5aQYV9eV6BW6pD1gjVhZiU6WAsXF7MiVWw==
+	bh=VUn670f7vEIKG2p8uuS9rHj5ise30PKMjarCjYc8P6g=;
+	b=pB81ps5fvTOEpu72v7cfb1+yGgz5Z0Sik2hzgN3l3NzXyUdk8aa4SdrYr+QD2tXzWczq
+	 +aHHdGEc6vKWiHXSIUrvZwcu7T98QpUfsnGZWjTsQ8vavO8UZHzFYM2fUh3o2UxN0dCOv
+	 rnyGCqyI6CuEvhWlcbn2bXR7netDEC9SWL7JMl2j+Udc+wFB9th7Bz63YMI0BAo1yrcq/
+	 Iw35TdZCUQPpTu5jQCCT17kHfEZyxQjti05H6XIq4mwER4BAZZUn2B6bDAlq6RaGq0zWU
+	 RcWIw5a4Qi7rJBIE2BA9XVI6EEAFNa2pwQwyH2gh4qTGWgyHslqn33Lc9KYLeChf86g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQo4fH12;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ORDYN0vt;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC78606A335
-	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC78606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4427B606A33A
+	for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 09:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4427B606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQo4fH12
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso14780831fa.2
-        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 01:54:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ORDYN0vt
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so1327614e87.3
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 01:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797069254; x=1797674054; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=53teCMfpGTORTwyxdFxshmd8GU0pGt1QomD+4/oLTuY=;
-        b=VQo4fH12PBQkmOtaCeYep62YVtvtDJFZszOpGp+AtEJ8Ropku4ba176kFVop7GnptX
-         rp8cxm0lGwBT5suVAhwFsjhBfkh6bthefl0F1l0aoWzmosaufgjqRPx7TQkEwiullh2L
-         Je99dEIgrZ9bt9JWz36FVuZP4hEWX9znSr1Q6dhGvB7zcFGwSG7zPVFrNJ8diOHRvYLT
-         jgsrY8k7k/lNI5pJr0QI6DOL/s4Z8hzq2goMyaFxYMAjWMxKeN889WOZ3socpWD087dS
-         EwdSUv3it9c/k+Ak/zNhetH+x63WxNHO3VyKXcs6WdQDe9dEGhMZvpJeVZv6IKebVsOI
-         glPw==
+        bh=VUn670f7vEIKG2p8uuS9rHj5ise30PKMjarCjYc8P6g=;
+        b=ORDYN0vtdOd36GxR8LjZ/tGpq7XzSWfoIA47Ef031vzX28Y4gK3uzjR6N4rf6jXbVm
+         7BUZ95+8/E9l0XkuxXR9B3wUQom3Sggml1SpQQ7jgKI7BLCPclpOd2+sljWteP8utfsx
+         2+4z3QM0QsWcWHr9KcAgX51/Awjxi+JW5FMc4j4Cp61jYTspZ4zCosaR43r2MDfqVJxt
+         LQ8oZ/1HKtggY4diPwWuFanKNRwALK+kGlA3AAAtAMUzAc+dBgaNONoArH8krDXrwHVF
+         gHEUHEaaCqDeMulpX1Nh8LibnA8ulM4jTP+zzMrXdLxsKs6LKCubiSyeSrOWMyHXhBSY
+         FNpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797069254; x=1797674054;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=53teCMfpGTORTwyxdFxshmd8GU0pGt1QomD+4/oLTuY=;
-        b=jy/daPQD9Cp0b24OlN8dRWmCMwEwdhJYl48M80X9CMCXMGALVGjG6I+scwyyHv6iR1
-         1x3yfeRabYEEPTfdbpqdKxan1MO6DGgfvSHwVOgBwK9D0GvonTAB19Tptio6U3+YvqV1
-         uQmYRPRC/7pgVB9HG7G5pDLrAW2sJcPgstoXPNdAb6Sf2WFFc27Wt7Ph/mWMuNiMIN7c
-         9feobPmA5eZjNIIatdnmOYi7xbc8vamHv0dcL9b0OjWzHffPZ2FTTevBY19mIr+gEW7z
-         Nx1m+008h44LROjeITEC+Dxs7pbuaMaaLCI3SE7bXVbwR8haV9typRmsgzalJIysaq0Z
-         XgGQ==
-X-Forwarded-Encrypted: i=1; AL+hErERLKuzwm0XsUimbFAIFoMUnfkTiL7GjWspi+KK4a8lAQ2tLpRSzT/gV+X/e8tPbh2jY0GDEfsnsMY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIK9my4hmxqz15Ap8Zh0bqt2YhlCWPdRugyfau188oORZoE3xj
-	auUOW8XN+MM8bOZoo8/baOf8++E8yv6XJHiJf7YB3JQIHVdWrPhXJwl7
-X-Gm-Gg: AZFdTZcENwr65iAzn6UKf3JTZXIy2nEToVxyf/ZkO0xjv00PO9BgGeayyjSWxWjzZq0
-	paf/Q0OPlGlmuCptWeRC0CO+HINFDafdi1lQPZZ6eDO/wyVSmGQImAsHBinoTs0fQxkGXzb4ChP
-	A286IQ5RdWPuDNmZ7pd4qukzj8sV0Ba485zb5ddvfY+8S0/IEf08xCW//DYJ7+AZAdv2jobzzny
-	88LG1rmRpFz9OIdR8HNzLBuP9pzTTHQusOeO19IF5r5Yy8695iGOg04IhOwfSeDt416QRmeZK1z
-	Wpi+vQLDZOCbu//rcp3Y3VCNWhG7JNVs9GZ3o8d0s1+qDgNsn3bOntOWF02Ipwt/lDTJYfj+MI7
-	Q1u+hYCjDkznMKI7Mj2ATWGr+Tv9QIQsb7m8AK0TCni7ioV5F9PdDjc50i3c5xNOHREh2opYrcw
-	vFJF0AJOfFYRaDqENb1n9FCUKT8AqBvu4Sxn+kK5bvWUZZ1hrR8zonFwubQdAmZo7zbDNpTM/m2
-	mCj+Ukfv0pZzieynWzsXnsweHXwIVIzHQDmpD86qN5iVecrihnvGPdQwConfukZwG0b78k8Sx6q
-	2tJC9TyNgKT+8xSVBctxFLhc3hOvAShajfOIl7WxPMam7nCX4/ykmkk78WiYpomlqibo2r6b4CM
-	2cuqTbc3p5aPMje2cmCOfK3l4Y8ryV3rahwHoiwo=
-X-Received: by 2002:a05:6512:1105:b0:5c3:9d54:65a9 with SMTP id 2adb3069b0e04-5c518815f76mr131746e87.13.1797069253446;
-        Sat, 12 Dec 2026 01:54:13 -0800 (PST)
+        bh=VUn670f7vEIKG2p8uuS9rHj5ise30PKMjarCjYc8P6g=;
+        b=xUbG8R6+H7mI/baSBacZ/okxX8DbKlpfFHK1q8wnDq8jUxfsUByG/r2TCbLN6DlSRE
+         OKkYch9xA9Tpxih9m/vBaniS6Ixrl/NRANoX2DClzmneOTyABdeOJx3DPQYgXkJEWIuu
+         nvuK8FcN0nHrnU2iteTpT4lE159/aiWXVoXeElwhqJzR480WLVCIG1hmfoaD/Gp6r5vU
+         CfDIw5fIM/n7q+YAMf0VUSucGozHggFE5ECJdju+6bXrMx/612WK2bP1zhnDHyfaYFCx
+         RLPM8bptp4IXmwN7NHvFthuHduJgtmoFkcSn1YzXQCxq162/6qiMO1hycJRNDUlEo3Rz
+         vGTw==
+X-Forwarded-Encrypted: i=1; AL+hErHELS5rVAwvpIP/GvvTpTZwSSphAyr7csVivlC1wKs51D7f7WViMOLNFV3vLIgMsCXywyJ1vKt3gW8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNnsvysvSszCIjfN4D090YaXMtrJMAFj+rF4DahXtPrBEk1STw
+	CySSIOF5G+oIpbvaJc8jnSWxipbKU6XHH+OCoDYmHr4KIcqXiQl/zg++
+X-Gm-Gg: AZFdTZd2/Yks1diQfYCth07qBpNtlhckAuNknsyfLK8pH5hAH/HeR3Xhl4Zhl0aaVSh
+	UD0/cygtzTEiWsfBdMB5y9HCvSnQv3/SR8//FFUkNYwNI0mQVVrbuCXQK8nvjPxVibd+0+L4Oxm
+	bL1gMgOQVOqF2lGoIIY8wf5+8JPRfDPpTsh97WFw76DlSvid40o1OZQp4hWYwJlahKl0486RFQU
+	makx0oaU+NGdHs8dj8brh2pmoDN0ldIQDILkzy/ika9/7ue0aH4LEDK7ogXxRhIOTHvhQBl+CsJ
+	9h0pNNhkBQArYDcXcTKUPaurDB780WHoqC5REyN1bZWqHcwoY0z9ztw30OYHHsA4V+/Wyb2ZhAu
+	8zk3p7NI6DRNhPBenkwcg9vbK0w8WvHym708gJTJGgTIZdXL59og1+YxqqDX0gS8Sm1al7iFfgK
+	MqwheinXn+26q7rcgIESXa2FnZXA2hI2b7DFg/QwJlQAl16KYF+gsLtcQ3urkwKSQ7jb7azFsI0
+	C6pWuESihBB2q5poao/zDWmjfZ/6iiwZD8ZKf4kDzMVtLOnPWnOOhqL+NsDYqnv6T6gub2QQmwQ
+	XUyQ4eCvoTZ4E6IWrrbTR7adiyJjSaGZtwbGozPOXxBYf0rAAGUKU+2DWGgyQ9B1OFWmIPPQVi5
+	zhgohAxIdNfRaTXOajhHXsva/N/q3b7uMDrBil8o=
+X-Received: by 2002:a05:6512:2252:b0:5c3:3a1b:68f9 with SMTP id 2adb3069b0e04-5c5189b21f8mr116591e87.64.1797069254363;
+        Sat, 12 Dec 2026 01:54:14 -0800 (PST)
 Received: from yantra.. (91-159-24-23.elisa-laajakaista.fi. [91.159.24.23])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b010f03sm1500e87.81.2026.12.12.01.54.12
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51b010f03sm1500e87.81.2026.12.12.01.54.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:54:13 -0800 (PST)
+        Sat, 12 Dec 2026 01:54:14 -0800 (PST)
 From: Rupesh Majhi <zoone.rupert@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Antoniu Miclaus <antoniu.miclaus@analog.com>,
@@ -98,11 +98,10 @@ Cc: linux@analog.com,
 	linux-doc@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	Rupesh Majhi <zoone.rupert@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	crofts@kernel.org
-Subject: [PATCH v5 2/8] iio: core: add iio_access_debugfs_regmap_reg()
-Date: Sat, 12 Dec 2026 11:54:02 +0200
-Message-ID: <20261212095408.134360-3-zoone.rupert@gmail.com>
+	Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: [PATCH v5 3/8] iio: accel: adxl313: use iio_access_debugfs_regmap_reg()
+Date: Sat, 12 Dec 2026 11:54:03 +0200
+Message-ID: <20261212095408.134360-4-zoone.rupert@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212095408.134360-1-zoone.rupert@gmail.com>
 References: <20261212095408.134360-1-zoone.rupert@gmail.com>
@@ -118,107 +117,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More than 25 drivers implement .debugfs_reg_access() with only a
-regmap_read() or regmap_write() on the regmap of the parent device.
-Add a helper that looks that regmap up with dev_get_regmap(), so these
-drivers can drop their own copy.
-
-Without CONFIG_DEBUG_FS the helper is defined as NULL, like
-adis_debugfs_reg_access(), so drivers can use it without ifdefs.
+The debugfs callback only reads or writes the regmap of the parent
+device, which is what the core helper does.
 
 Reviewed-by: Nuno Sá <nuno.sa@analog.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Rupesh Majhi <zoone.rupert@gmail.com>
 ---
-v4:
-- regmap lookup split from the declaration (Andy)
-- kernel-doc of iio_get_debugfs_dentry() left alone, patch 1 moves it
-- htmldocs: the helper is in driver-api/iio/core.html
+ drivers/iio/accel/adxl313_core.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-v3:
-- rename to iio_access_debugfs_regmap_reg() (Andy)
-- kernel-doc of iio_get_debugfs_dentry() moves inside the #if, so the
-  new prototype can share the block; kernel-doc output is unchanged (Andy)
-- callback written as .debugfs_reg_access() (Andy)
-
-v2:
-- move the helper to industrialio-debugfs.c (Andy)
-- NULL without CONFIG_DEBUG_FS, that file is not built then
-- Nuno's tag kept, given "With Andy split"
-
-Cc: crofts@kernel.org
-
- drivers/iio/industrialio-debugfs.c | 29 +++++++++++++++++++++++++++++
- include/linux/iio/iio.h            |  4 ++++
- 2 files changed, 33 insertions(+)
-
-diff --git a/drivers/iio/industrialio-debugfs.c b/drivers/iio/industrialio-debugfs.c
-index b3de1025ee91..25e4e7545b6a 100644
---- a/drivers/iio/industrialio-debugfs.c
-+++ b/drivers/iio/industrialio-debugfs.c
-@@ -10,6 +10,7 @@
- #include <linux/export.h>
- #include <linux/fs.h>
- #include <linux/init.h>
-+#include <linux/regmap.h>
- #include <linux/sprintf.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
-@@ -51,6 +52,34 @@ void __exit iio_debugfs_remove(void)
- 	debugfs_remove(iio_debugfs_dentry);
+diff --git a/drivers/iio/accel/adxl313_core.c b/drivers/iio/accel/adxl313_core.c
+index 6dc918c4ae17..4f4336a9dc11 100644
+--- a/drivers/iio/accel/adxl313_core.c
++++ b/drivers/iio/accel/adxl313_core.c
+@@ -1131,16 +1131,6 @@ static irqreturn_t adxl313_irq_handler(int irq, void *p)
+ 	return IRQ_HANDLED;
  }
  
-+/**
-+ * iio_access_debugfs_regmap_reg() - debugfs register access through regmap
-+ * @indio_dev: IIO device
-+ * @reg: register address
-+ * @writeval: value to write when @readval is NULL
-+ * @readval: where to store the value read, or NULL for a write
-+ *
-+ * For &iio_info.debugfs_reg_access when the parent device has one regmap.
-+ *
-+ * Returns: 0 on success, -ENODEV if the parent has no regmap, or the error
-+ * from regmap.
-+ */
-+int iio_access_debugfs_regmap_reg(struct iio_dev *indio_dev, unsigned int reg,
-+				  unsigned int writeval, unsigned int *readval)
-+{
-+	struct regmap *map;
-+
-+	map = dev_get_regmap(indio_dev->dev.parent, NULL);
-+	if (!map)
-+		return -ENODEV;
-+
-+	if (readval)
-+		return regmap_read(map, reg, readval);
-+
-+	return regmap_write(map, reg, writeval);
-+}
-+EXPORT_SYMBOL_GPL(iio_access_debugfs_regmap_reg);
-+
- static ssize_t iio_debugfs_read_reg(struct file *file, char __user *userbuf,
- 			      size_t count, loff_t *ppos)
- {
-diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-index 5104392cce38..d82db4c768bc 100644
---- a/include/linux/iio/iio.h
-+++ b/include/linux/iio/iio.h
-@@ -1002,11 +1002,15 @@ struct iio_trigger *__devm_iio_trigger_alloc(struct device *parent,
- 					     const char *fmt, ...);
- #if defined(CONFIG_DEBUG_FS)
- struct dentry *iio_get_debugfs_dentry(struct iio_dev *indio_dev);
-+int iio_access_debugfs_regmap_reg(struct iio_dev *indio_dev, unsigned int reg,
-+				  unsigned int writeval, unsigned int *readval);
- #else
- static inline struct dentry *iio_get_debugfs_dentry(struct iio_dev *indio_dev)
- {
- 	return NULL;
- }
-+
-+#define iio_access_debugfs_regmap_reg NULL
- #endif
+-static int adxl313_reg_access(struct iio_dev *indio_dev, unsigned int reg,
+-			      unsigned int writeval, unsigned int *readval)
+-{
+-	struct adxl313_data *data = iio_priv(indio_dev);
+-
+-	if (readval)
+-		return regmap_read(data->regmap, reg, readval);
+-	return regmap_write(data->regmap, reg, writeval);
+-}
+-
+ static const struct iio_info adxl313_info = {
+ 	.read_raw	= adxl313_read_raw,
+ 	.write_raw	= adxl313_write_raw,
+@@ -1150,7 +1140,7 @@ static const struct iio_info adxl313_info = {
+ 	.write_event_value = adxl313_write_event_value,
+ 	.read_avail	= adxl313_read_freq_avail,
+ 	.hwfifo_set_watermark = adxl313_set_watermark,
+-	.debugfs_reg_access = &adxl313_reg_access,
++	.debugfs_reg_access = iio_access_debugfs_regmap_reg,
+ };
  
- /**
+ static int adxl313_setup(struct device *dev, struct adxl313_data *data,
 -- 
 2.43.0
 
