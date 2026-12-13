@@ -1,61 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168207;
-	b=ChMotletPKoRPZPZfyrn1BRilZpUtMOOw3bhn8NXY/w5CEzt4aNzlYFvlKxUwgVP6Ytd
-	 bKK2xL/y7iaYRIQwtByaBTyMFGOk/k1OlkNaGvUPlRROQMlpE+D5SHZcE0Ap9U6Szg662
-	 J+wu5Vqh3DZ75xIVomP+ZWTBbj1ZI/x0dTP2gY0VzASyJErIiVul5ZGp4nuncME41lReA
-	 yp36tiXz7X8zB9HsEq44MmkUQqcfHCTQR7H6Pp5PQtyMbumUIK2NNHK/1RZDkomWzOrVA
-	 g9+qtx52ISv8q8kPTlGqSNy6alnJ80XEFnn8kiLxhHv72Z3inzguznicKBnDWsiq07g==
+	t=1797168228;
+	b=shdFUo0EBZ4BJYaAGSTqSDoXo1QEIAmfaKtS0FKnoIfcTC3GDzMTCpI9bY0By1nlkH/C
+	 00za9NaUfhhycyJqdepZ2l82Pm9i7hrF9zGk8A+RdAoeDYjDJ0+hyKuIbTWD0FLt8Nqy6
+	 sil/v2kHQHf/OzvlgyJNAcHRto8X66TT0WlCJLjxNhPFe3sWCtWWH1eVasVQTAW6Pfhm2
+	 UpPa1O8xpRDnGjMc+4mofgulKvwZGxBwmsNVttsqNpCHKico4JBUUdl2biVbKdF8ytxgu
+	 rojp1Z/ExeakHVYRb9bLD6bwRgsZfLKbY2R0LHiG7eLlNAesaiBOYHOKfowbDSeL7zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=moy80Buw9tFmFfm80TmIh4hCfydDMyj2wqj32S+NB+o=;
-	b=1ebDvHHqx8HYZLwsfs5BVZSbwXkmGmUD3swVJOBc51Z2/2QO6WqrZe+qcItK1phF5Si1
-	 1XMcZv+z1KXy69aOJJ3v3JOu9YKzrPqkWEPacM+5MJwyZFTTK97bbowo5sU4cidMNhtg9
-	 /FgEwLfYHH9RV9yJ/cvZO447apCVQTG3s5aQ32boLfPRsz50Dh97+wB3gLvkR8D1Hsdxq
-	 vVp8cUGxQYkI6hk4Givje4pfa+mQuFkwLaafH9XMeFYcNRsm98uYG2DULZV/Ve2eqreMg
-	 CALjTUYU8jdGyZX71wSUXBkBiPCrDtjJoTThz7+zs9uKVv0lFNWFVuG2iFVAbFayxOQ==
+	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
+	b=nPwNXghBd96bTVxjCcr7JVBCbx71PXXEe+z4I3llTWLq3aV0MgG8dZ+S78ogwXhosBW9
+	 zd+rKVWyz2E3f1CR0xQlQQdzu9nd8/OWvfgylxIFQXOEQ/51H/larM/gc6UZazYtqJNTv
+	 kCZEWX3AFDp9q3aHRQXDIl+IkdiYQ2s3i+20XkVxhppZpVSve9PuNvWNqdNbyegb+nsYU
+	 8K0Pt5jjTuw/obnieVJbta2y1ktIfUu4Peh5hyALWJP10jt8gCCNa69M9wyUG32oeiGvF
+	 xFMVlHLujoC3QDEmFxcMrcUJzLayO/Q9BXkAUOpJtrpY+XsuoEyEqdjzEXc5fFj40cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5KiiXEz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9D6606A327;
-	Sun, 13 Dec 2026 13:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD28606A699;
+	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5KiiXEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514D61F01569;
-	Sun, 13 Dec 2026 13:23:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C780B1F00936;
+	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168207;
-	bh=moy80Buw9tFmFfm80TmIh4hCfydDMyj2wqj32S+NB+o=;
+	s=k20260515; t=1797168228;
+	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D5KiiXEzlGJEECpcelzEzGcCHMgDvbH9pxvjBpc5QeqwhTsBNJrCXEfo/jPVoAUMQ
-	 i8MT9ha0wIbvtIcMtfkxcMAKBbOmQE2t5Q3w5v+BDQ4umjmsUG1bu/DESKQjEEZZq5
-	 VkwgKPkIiaDpOPiuA158r5a8C7wwIDKqrDYpDeXDyU4h9pbjPyrhdDHMbHIwo72BrU
-	 luPHTwCbeKTipPffYe3S15aG0d/iOHDSH7Xt4nwUwVBuRoUiXg/CXrdYB6eCkbaaAj
-	 NXuvSq9Fkq6fc5iS/BjxE36/4bEl9u24m/bgBg24inh44eUdhbdH1XVsuEE8rmwb4z
-	 bokHsGwLhecaQ==
+	b=FiNuzVEj3zwIbjjg949r1CyN0Oct4Fzel234TSCpyHNrcgJPxINCBw3boMdL77Oas
+	 TnbluMFwtmT1HsLpjF3q9qVsyTUJLuo7EObITBV50+ZswXwpuyJ/O/LHEzrCdCHR7H
+	 fL3xDTsT5OA+GpcBAB/5ts4ZbKl0h2a0IuZcc/hfIScfkdCfvV25B1fJOTN5MHXE4P
+	 uub1vmi/MLr/ABSu6TCoeidfCE9mJy+K4r3pN0v8CplhHlgIMplCM/kVK55hL3NLwN
+	 xmQr5vfV/u1ACzEnD/CoxsnnMmt1GG5mpgijh6BYuKtwLd4rOrMT2JtKaXzcO0UDxB
+	 D9tElq6DikSVw==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Kevin Brodsky <kevin.brodsky@arm.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	Mark Brown <broonie@kernel.org>,
+	=?UTF-8?q?Ricardo=20B=2E=20Marli=C3=A8re?= <rbm@suse.com>,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Add boot requirements for POE + cleanup booting.rst
-Date: Sun, 13 Dec 2026 13:22:41 +0000
-Message-ID: <179711367092.3165855.16463983729509982399.b4-ty@kernel.org>
+Subject: Re: [PATCH 0/7] selftests: report per-suite build results without failing the build
+Date: Sun, 13 Dec 2026 13:22:48 +0000
+Message-ID: <179710071553.2790638.16874321939438298354.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119-poe_booting_rst-v1-0-bbae0ab68498@arm.com>
-References: <20261119-poe_booting_rst-v1-0-bbae0ab68498@arm.com>
+In-Reply-To: <20261014200115.1363363-1-sashal@kernel.org>
+References: <20261014200115.1363363-1-sashal@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,23 +91,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 19 Nov 2026 18:02:41 +0000, Kevin Brodsky wrote:
-> Mark Brown pointed out [1] that my series enabling POE at EL1 does
-> not update booting.rst. Turns out, we don't even have the
-> requirements for using POE at EL0 in booting.rst - let's fix that.
-> 
-> While looking at booting.rst, I realised the formatting was broken
-> in many places. Patch 1 attempts to fix that, while patch 2 actually
-> adds POE boot requirements.
+On Wed, 14 Oct 2026 16:01:08 -0400, Sasha Levin wrote:
+> Building the selftests succeeds as long as one target builds, so that a
+> single broken suite does not cost CI systems the coverage of all the
+> others. Commit cad6f32665cb ("selftests: Deescalate error reporting")
+> restored that policy after commit 7e47389142b8 ("selftests: Preserve
+> subtarget failures in all/install") had made any failure fatal. The
+> other side of the policy is that make cannot say which suites failed,
+> and CI systems fall back to guessing from the installed files, which
+> misses suites that installed their scripts but failed to compile and
+> flags suites that legitimately install nothing.
 > 
 > [...]
 
-Applied to arm64 (for-next/docs), thanks!
+Applied the arm64 Makefile fix to arm64 (for-next/selftests), thanks!
 
-[1/2] docs: arm64: Fix RST formatting in booting.rst
-      https://git.kernel.org/arm64/c/ae3150801945
-[2/2] docs: arm64: Document booting requirements for POE at EL0
-      https://git.kernel.org/arm64/c/0380e1119860
+[4/7] kselftest/arm64: keep building and installing after a subdirectory fails
+      https://git.kernel.org/arm64/c/e2f9b1b9efc2
 
 Cheers,
 -- 
