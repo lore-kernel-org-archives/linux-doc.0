@@ -1,59 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157927;
-	b=jKuxGmdK/NhvBIKqQbl7q3RLSk5pgnTiO0tUO/S4E5dg/36EpyI1LproJBDnC7mAWO/o
-	 FSU3ptAfjE1m6R4+pPpTS9kOaroBMYidL/4/49Z2S1WwKFyFNxeS2v+l9xaQZ5jRVvUmC
-	 G/fiZE76ksR72xWbK7Z5GUuxj0JBeusAF5T1WCn0LEXeUWCcGGFoajWGlM1Kby4LQgPEC
-	 GZhXc5o8K0ZTm8ecw8wilhtEJXnhT/cWJCT1sAEJ1agX26aIq62THF8FCjZPgGhN38R8h
-	 85TMwlNKZZvGGs4kc6+uNlnVQRGMLPtzkDpRfATnjnOqx+mpjIl5hTcnnKKqM7tc3Gg==
+	t=1797158346;
+	b=viozhXlk7hi59n877biCZUO+XQJdm/xqk+YHrC3XB9AICG4n0ZUclfGkRTllnrSvNDGt
+	 hv8G82w7RIftVl0OIBLZubTIr7mjMcIodLKLPP4CXeeW9yNGTlwUBwkW3Xr2mMWUI5mxn
+	 PWjkBMOBEXTETN7PZtaFqEB9T2tLNY1MJlRV7q8QkeoY1l8v77Q0WfYEjjodDCZe2DfGO
+	 /G1/G6+2TUJuxIhD6598ep0Fgt8ii/0NeHHR6lKSID+Ma0feNXYX25wSi8UR8RHFQodbl
+	 fKzLV5UHcA0LTQ3PDLtohPpWuQhj5X94MyVIO2IZwvmKyhilc5ZjrceMefhZ40tNiAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157927;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gMfarwTf+hAJUdLw46hCabecdeapig0OXmoO8laIkCY=;
-	b=JHc8i8CAqMjI+UkZYtHJr7oeBxFK/pGzsw+CrAXmXwVuMeOjdqnuDbRtaRCELnlQYkNA
-	 vT3+afSaWPE3/p5UITXOvAPi0Gf21vuBbJG7DEsYP3VMwoPsXFN3oiy0MLWJAZzxQ/Lzz
-	 dH+Hgg85MLq0RzRw9qOvZO/MO9+ow4HcdOvtn+F0X3vAmiVIfy4hNzlZQvTemNSfi8gqE
-	 5xgdgRjFKLJbNsBLKJpsXXjJy2Xdxn//E6Mktsd6GZf1vmavF1kB+ZNRQaxdNQsqkFnus
-	 25r44FNbeUFzAz9DYZrwo6UajCtnhZggdMXJhZGglvqgvzVKdW1Y4mulxFdfz7eb57Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797158346;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=;
+	b=F+ZPybMDu8fLx9GIKMLH+ZmhvubHbQggrUzY3qBLS3KCCwntGDcAMs37UqscNN8mg1+W
+	 OcweTHr2NWiMzWh5DnNXTo03VOwa7sJZHBy4+E3E7A+jeDTzxy2mTGxb2xYStrhJL2nKA
+	 BG1f1bXjiuFXdFGIjn9kRTFOoVPwEV0y7xJeJVx6tTrZapO12vEWbBbztarmX2qXUJ8mg
+	 wg1jDXJw0lZ3aCS8paN0brsQFEBw7H2ldxMP86jt23r1pRJfNBFNsaBqfYU6RaDzpJNhh
+	 vBe3P+yHnDebZALzHNChR1vDNZjNQQE7nPu7uYoD0vVLnhg9P0WBj/i00IR0xRsPDyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoHXVxMi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A79606A32C;
-	Sun, 13 Dec 2026 10:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A79606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
-Received: from simon-Latitude-5450.cni.e-technik.tu-dortmund.de ([129.217.186.60])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BDAUwph017176
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 13 Dec 2026 11:30:59 +0100 (CET)
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
-        Simon Schippers <simon.schippers@tu-dortmund.de>,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-Subject: [PATCH net-next v9 0/4] veth: add Byte Queue Limits (BQL) support
-Date: Sun, 13 Dec 2026 11:30:47 +0100
-Message-ID: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09401606A31D;
+	Sun, 13 Dec 2026 10:39:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoHXVxMi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D202B1F00936;
+	Sun, 13 Dec 2026 10:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797158345;
+	bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KoHXVxMiJXqx9pB+f8RrfBbZOf7DQOYLT1d6KOmc8Xcvwkilvqe4FGI4JhJ5m0kFi
+	 XVMuXwgGEGB6Lqyg/o6jHF+IyYvc2yksXOk+hm5RmdYoLsKE5VOvcbBP2DvM0J7pTq
+	 NCAy05GmNRYz5jixK5gmFLyFiqMW0SUJPE5sQ76jwUoAx/u4YoFVHGOnRdQyRjToZV
+	 MNmYM9GkN/2qOtkEfYpdsESL1VLI/FJYaXtsuBt83onNcx3vn5KQZV5xIHvz6vJdkX
+	 k/P2C6s5IlwQ8GMJ+TsHoexOfPIR8bVPucJ5/cFSmEj0Y0ZYl6CRCsHMsl9Ba6CpTG
+	 ZOT1zlRIPnppA==
+From: Mike Rapoport <rppt@kernel.org>
+To: kexec@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH] kho: clarify that KHO is an expert feature
+Date: Sun, 13 Dec 2026 12:38:53 +0200
+Message-ID: <179715832013.737179.15516626057112553256.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+References: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,232 +67,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-latency by dynamically limiting in-flight packets in the ptr_ring and
-moving buffering into the qdisc where AQM algorithms can act on it.
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Problem: veth's 256-entry ptr_ring acts as a "dark buffer" invisible to
-the qdisc's AQM. Under load the ring fills, adding up to 256 packets of
-unmanaged latency before the qdisc sees congestion. Mike Freemon
-reported this at Cloudflare and showed that a ptr_ring of 30 entries
-made fq_codel work dramatically better, and Chris Arges wrote the
-reproducer. Jesper Dangaard Brouer wrote versions 1 to 7 of this series.
+On Thu, 10 Dec 2026 14:13:52 +0200, Mike Rapoport (Microsoft) wrote:
+> KHO can affect workloads even when no KHO kexec is performed, but the
+> documentation and Kconfig help do not warn against enabling it by default
+> on general-purpose systems.
+> 
+> Make it explicit that KHO is an expert feature for controlled environments
+> where its impact on the system and workloads is understood and tested.
+> 
+> [...]
 
-Solution: BQL stops the queue before the ring fills, pushing excess
-packets into the qdisc where sojourn-based AQM can drop them. veth
-completes packets one at a time, and reporting every packet to DQL
-drives the limit down to two packets. So DQL gets completion coalescing
-for software interfaces: completions are collected for a per-queue
-window (byte_queue_limits/coal_usecs, 100 us by default on veth) before
-they are passed to dql_completed(). dql_completed() is unchanged, so
-hardware drivers are not affected.
+Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
 
-Outlook: tun and tap also complete packets one at a time, and BQL for
-them, using the same DQL coalescing, is planned as a follow-up.
+[1/1] kho: clarify that KHO is an expert feature
+      commit: 65d11c668aa43cb4f0d4f336b39998ca2c365b75
 
-Results with fq_codel and threaded NAPI, in a VM on isolated host CPUs
-at a fixed frequency, over 20 alternating boots per kernel. iptables
-rules in the peer's netns slow down the consumer, and ping measures the
-RTT through the same qdisc:
+tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+branch: liveupdate-7.5
 
-                                   unpatched           BQL
-                                   RTT avg  RTT p99    RTT avg  RTT p99
-  one 64 byte UDP stream,
-  3500 rules                       13.1 ms  13.5 ms    0.79 ms  1.02 ms
-  pktgen, 1000 rules               3.26 ms  3.72 ms    0.24 ms  0.29 ms
-  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
-  two UDP streams, 100 rules       0.61 ms  0.69 ms    0.30 ms  0.68 ms
-
-With rules, pktgen and the two streams lose at most 1.7% throughput.
-Without rules, pktgen loses up to 2.1% packets/s and iperf3 up to 2.7%
-throughput. Patch 4 has the details. The benchmark and the commands for
-these runs are at
-https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
-
-Patch overview:
-  1. net: dql: add completion coalescing for software interfaces
-  2. net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-  3. net: bql: provide support for dql coalescing for software interfaces
-  4. veth: implement Byte Queue Limits (BQL) for latency reduction
-
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Chris Arges <carges@cloudflare.com>
-Cc: Mike Freemon <mfreemon@cloudflare.com>
-Cc: Toke Høiland-Jørgensen <toke@toke.dk>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: kernel-team@cloudflare.com
-
----
-Changes since V8:
-  All changes except the line wraps and the rebase are due to the
-  Sashiko reviews of V8.
-  - Patches 1 and 3: after a flush stores a larger step, re-read
-    coal_usecs and stall_thrs behind an smp_mb() that pairs with the
-    sysfs setters, so that a step reset by writing coal_usecs or
-    stall_thrs is not lost. Describe this in both commit messages.
-  - Patches 2 and 3: document that dev->bql must be set before
-    register_netdevice(), and that IFF_NO_QUEUE and lltx devices also
-    need it for the coalescing sysfs attributes. Name veth as the first
-    user of dev->bql in the patch 2 message.
-  - Patches 2 and 4: wrap two lines that exceeded 80 columns.
-  - Patch 3: also reject writes in the store of byte_queue_limits/limit
-    on devices with coalescing, as its 0444 mode can be changed with
-    chmod.
-  - Patch 4: document in the ABI that veth counts packets in
-    byte_queue_limits, and in the commit message that qdisc bulk
-    dequeue then takes no more packets than the limit allows.
-  - Rebase onto net-next, which now has commit ff60ff141a3c ("veth:
-    disable preemption between the NAPI mark and its wake-up").
-
-Changes since V7:
-  - Simon Schippers takes over the series from Jesper.
-  - Move completion coalescing from veth into the completion cache line
-    of struct dql, with the new dql_completed_batched() (patch 1) and
-    netdev_tx_completed_queue_batched() (patch 3), so hardware drivers
-    are unaffected. V7 patch 5 is folded into patch 4.
-  - Read the clock only when the completions cross a step of limit/16
-    to limit/8, instead of for every packet.
-  - Use BQL sysfs (byte_queue_limits/coal_usecs, per queue) instead of
-    ethtool tx-usecs, which fits better now that the window is in
-    struct dql. byte_queue_limits/limit is read-only on such devices.
-  - Add the missing smp_rmb() before completion. Without it, a weakly
-    ordered CPU could read a stale num_queued in dql_completed() and
-    hit its BUG_ON().
-  - Drop the watchdog patches (V7 patches 3 and 4), which Jesper will
-    post separately.
-  - Patch 2: mention lltx in the subject and kdoc, no functional change.
-  - Patch 4: at teardown, report the charges of the drained skbs
-    through netdev_tx_completed_queue_batched().
-  - Patches 1, 3 and 4: add Co-developed-by for Jesper Dangaard Brouer
-    and Jonas Köppeler.
-  - New benchmark results in the cover letter and patch 4.
-  - Rebase onto net-next with the recent veth fixes.
-
-Prior versions:
-  V8:
-https://lore.kernel.org/r/20261208190531.72492-1-simon.schippers@tu-dortmund.de
-  V7: https://lore.kernel.org/all/20260612083530.1650245-1-hawk@kernel.org/
-  V6: https://lore.kernel.org/all/20260527135418.1166665-1-hawk@kernel.org/
-  V5: https://lore.kernel.org/all/20260505132159.241305-1-hawk@kernel.org/
-  V4: https://lore.kernel.org/all/20260501071633.644353-1-hawk@kernel.org/
-  V3: https://lore.kernel.org/all/20260429172036.1028526-1-hawk@kernel.org/
-  V2: https://lore.kernel.org/all/20260413094442.1376022-1-hawk@kernel.org/
-  V1: https://lore.kernel.org/all/20260324174719.1224337-1-hawk@kernel.org/
-
-Changes since V6:
-  - Patch 2 (teardown): rework veth_napi_del_range() to drain the ptr_ring
-    and balance the peer txq's BQL/DQL by completing the outstanding charges
-    via netdev_tx_completed_queue(), instead of netdev_tx_reset_queue().
-    dql_reset() races with a concurrent producer, whereas completion is the
-    normal single-completer path and is safe once NAPI is gone
-    (synchronize_net()) and the producer has stopped charging BQL (it
-    observes rq->napi == NULL).  Fixes races reported by sashiko.  The
-    peer txq is still woken to clear any leaked DRV_XOFF.
-  - Patch 2: document the lltx/DQL locking model at the BQL charge site --
-    veth is lltx so the stack skips HARD_TX_LOCK; the ring producer_lock is
-    the single-producer lock for dql_queued() (1:1 with the peer txq) and
-    the peer NAPI in veth_xdp_rcv() is the single completer.
-  - Patch 3 (watchdog): add a VETH_WATCHDOG_TIMEOUT_MS #define for the
-    tx_timeout value instead of an inline magic number, and expand the
-    math behind the value (64-packet NAPI budget * 250 ms/pkt = 16 s)
-    in a comment (Paolo).
-  - Patches 2+5: add Co-developed-by for Jonas Koeppeler.
-  - Patch 5 (coalescing): flush when n_bql exceeds dql.limit to handle
-    BQL starvation.  Removes the empty-ring STACK_XOFF check (and its
-    smp_rmb) -- the dql.limit comparison handles it more directly.
-  - Patch 5: at teardown, also complete the coalesced bql_state.n_bql
-    pending from the last NAPI poll, on top of the patch 2 ring drain.
-  - Patch 5: mirror tx_coal_usecs onto the peer in veth_set_coalesce() so
-    a veth pair always coalesces symmetrically; the completion path reads
-    its own device's value.
-  - Patch 5: use WRITE_ONCE/READ_ONCE for tx_coal_usecs (Paolo).
-  - Patch 5: init bql_state before napi_enable() to avoid race (sashiko).
-  - Patch 5: tx-usecs=0 handled as normal path, no special case.
-  - Patch 5: n_bql type changed to uint; explicit if/++ instead of
-    implicit bool-to-int addition.
-  - Patch 5: call veth_bql_maybe_complete() on every iteration for
-    accurate completion intervals with mixed XDP/non-XDP packets.
-  - Patch 5: reject tx-usecs above half the tx_timeout watchdog in
-    veth_set_coalesce() (return -ERANGE) -- the coalescing window delays
-    BQL completions, so an over-large value could trip a false watchdog;
-    half the watchdog leaves a generous margin.
-
-Changes since V5:
-  - Drop patch 1 (OOB txq fix) -- applied to net tree by Paolo as
-    08f566e8f83b, already in net-next.
-  - New patch 5: time-based BQL completion coalescing via ethtool
-    tx-usecs (Simon Schippers).  Resolves the throughput regression
-    Paolo flagged on V5: per-packet completion forced DQL to limit=2,
-    causing cache-line bouncing between producer/consumer CPUs.
-    Coalescing batches completions on a configurable time threshold
-    (default 100 us), letting DQL discover a higher useful limit.
-  - Patch 2: use __ptr_ring_check_produce() instead of open-coded
-    ring-full check (Simon Schippers nit).
-
-Changes since V4:
-  - New patch 1: fix OOB txq access in veth_poll() when veth peers have
-    asymmetric RX/TX queue counts.  XDP redirect can deliver frames to
-    an RX queue index that exceeds the peer's TX queue count, causing
-    an out-of-bounds netdev_get_tx_queue() access.  Found by sashiko-bot.
-  - Patch 3 (veth BQL): wake stopped peer txqs in veth_napi_del_range()
-    to clear DRV_XOFF after NAPI teardown.  A concurrent veth_xmit()
-    can set DRV_XOFF between rcu_assign_pointer(napi, NULL) and
-    synchronize_net(); with NAPI gone, no veth_poll() clears it.
-    Guarded by netif_running() to skip during device close.
-
-Changes since V3:
-  - Drop selftest patch (patch 5 from V3) per maintainer request.
-  - Rebase on latest net-next.
-
-Changes since V2:
-  - Patch 2 (veth BQL): fix syzbot WARNING in veth_napi_del_range():
-    clamp BQL reset loop to peer's real_num_tx_queues.  The loop was
-    iterating dev->real_num_rx_queues but indexing peer's txq[], which
-    goes out of bounds when the peer has fewer TX queues (e.g. veth
-    enslaved to a bond with XDP attached).
-
-Changes since V1:
-  - Patch 1 (dev->bql flag): add kdoc entry for @bql in struct net_device.
-  - Patch 2 (veth BQL): charge fixed VETH_BQL_UNIT (1) per packet instead
-    of skb->len.  veth has no link speed; the ptr_ring is packet-indexed.
-    Byte-based charging lets small packets sneak many entries into the ring.
-    Testing: min-size packet flood causes 3.7x ping RTT degradation with
-    skb->len vs no change with fixed-unit charging.
-  - Patch 3 (tx_timeout watchdog): fix race with peer NAPI: replace
-    netdev_tx_reset_queue() with clear_bit(STACK_XOFF) + netif_tx_wake_queue()
-    to avoid dql_reset() racing with concurrent dql_completed().
-  - Cover letter: update CoDel fix reference to merged commit in net tree.
-
-Jesper Dangaard Brouer (1):
-  net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx
-    devices
-
-Simon Schippers (3):
-  net: dql: add completion coalescing for software interfaces
-  net: bql: provide support for dql coalescing for software interfaces
-  veth: implement Byte Queue Limits (BQL) for latency reduction
-
- .../ABI/testing/sysfs-class-net-queues        |  22 ++++
- .../networking/net_cachelines/net_device.rst  |   2 +
- drivers/net/veth.c                            | 104 +++++++++++++++---
- include/linux/dynamic_queue_limits.h          |  49 ++++++++-
- include/linux/netdevice.h                     |  66 +++++++++++
- lib/dynamic_queue_limits.c                    |  88 +++++++++++++++
- net/core/net-sysfs.c                          | 101 ++++++++++++++++-
- 7 files changed, 409 insertions(+), 23 deletions(-)
-
-
-base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc
--- 
-2.43.0
+--
+Sincerely yours,
+Mike.
 
