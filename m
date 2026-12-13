@@ -1,64 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162566;
-	b=rtgMl8MVpwAocB+L8s6VbiZ4pFNYbpeq+VkPcvLG+nxQ68X7tL9yx+77Abs3PK/yGZ5c
-	 GE8c5xiElQhBLrn4mKzFbInpjTRvkMWg2znH9gaMuF2c6xo5AgqcnA3rINiBP939D8jzV
-	 iNk9nbz3YVvfZNmg2yAg6VcIiNYPli9Z29vsWYnro0CCf5Vpcy+KodZxqGZTdarv6Jc5c
-	 NEhossqpW/+/mUpK8W7CFF77sTBu31aO4nuFmW1xmBWdzSkzPYQsUXZEujQ7ZMOQ73wI1
-	 jOXHkZy6jCPnWUuYqy1cXQdsTQlOLNsVk5X4ILjSrMlFRo/jwepoOm8rb6JX4qIKuAQ==
+	t=1797164048;
+	b=0Z2pyVKL38Yw1taCuRXZDrP0Y55bK95k99YObZnw6MgHlqrvzXutlGSrXpmH8w1RouIz
+	 5rPmg8VzWJfDJ4rBCsDu/o3ZUqwflgC2FXBqWO7oyvvWtiRXT8D4/jlKujWBEVNVV+cdT
+	 yvNjc9ZFdpT1zZYHVT6v147U/K8EpenJqek88vHoR1n3J/OOJPBZsH+Yk1wbhrVesw8q4
+	 VFkN0L/LQRn5ykYpMnEus2CPvV3zugVVmy67HvtZFwWd5Oq15G3sTruBEzXA1gcIxmcnR
+	 eCUlhJ2n/pblvd9qXwWtE3xYPrU4saW3KMPaw4S1FF17bw3jBUQ1f2+8yPYwpzYsKpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162566;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=;
-	b=b+Yfx1j3V2yY7mcOvtgRL6LZhzZ2q/cwMID6Ba8nwrRydT3gTsrEAmSq+df6vaF4/TyR
-	 pMoyIP1suEylJ7BDQ+0zdvq7B30EZhWY5tmxJjU0YDuNGghWgPf+isoUoy5l+KKjzlcQf
-	 UvechEMbH+oPwV2j+q0LvpjEIrxmeEw1XRBRU5nkxOHtkMnabMAu0KoI9eFJ1xssW4hob
-	 +wEQSPiDOizBis44eB/AomxDv1xbAWfiXZ1WWOqRl8sb+AKceCioHDrhEkKRH3IGX9Qz5
-	 TZze8sZPmq87cKZMNEcnvL/X4hmcGbkjExEyorUk8GNTNL8Yjshvi9q0fLxLWtvYI8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164048;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
+	b=JZAH/OJ2ZqjSSCaD5HIZbTkthI0GLdRg4x4MRrhsR6TFMjTD4Dw5J+KucG89pZYYaH/a
+	 Rxz4gm1GIovNTQl41GJ87SBbjYauXhyfioLxdc7IzGKiaMcIV0Rn4VvpZQ2PXY7jwO3LM
+	 qW0+NaWw8h/8xCpUWC83XvPrxt4Iadi68kKc4lhZfVua0kxTDWt64MRf48iUykJeCsxyB
+	 Prtcp25Gl8917X9f8pZLTn3fTDdmvFiDGJdCC7VV7fdJq6gHP2VQV7LwsrurvVCJm6wV4
+	 IMWoF3MdMcM6Y3kAIINRZYGmDV2HmHNQkIZhMdETP7VLwbM24Fb50iU8Gi6mCcSMpWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nX4IeXT0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2RP8iHY;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AD6606A32C;
-	Sun, 13 Dec 2026 11:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B9C606A31D
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 12:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B9C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nX4IeXT0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A24A1F00936;
-	Sun, 13 Dec 2026 11:49:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162566;
-	bh=F4UTLSnU9P0wZZ6Vk4U/HDDV0yHYzE0MTwx13KHY0qA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nX4IeXT0LQY9uApc6cOYomwihmDOXK94yKGjz/4jhm2vDdUqAqlS88+4XlwvjPR2U
-	 cL+l+glxrIqm9sIKHcpnFR0YL9AH14mdNcDhOIydiXiuNAtZoZsJnvaXSCdh5g7W+Q
-	 jgQkrlwrNX4CQ/xorMKorXSZ8QSKXqSQ/IF3S9tJVQDPEl0RfJgdtYKsXsMQ0S6e6d
-	 9yqIiYr2OW7wykQCu6LL5Bqi0X0ewboh3QTqoY9qCO08PSb3d48XsSnJCGu3HMpeFv
-	 CiECVVb39hBeBABOklM1V2fHNj8Xgwn1ruO0yME+7M+McBfYwlKoMCm0sYpkUa0nn2
-	 7RluWftrteHmQ==
-Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
-From: netdev-bot+sashiko@kernel.org
-To: jackbb_wu@compal.com
-Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
- johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
- shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
- edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-doc@vger.kernel.org
-Date: Sun, 13 Dec 2026 11:49:24 +0000
-Message-ID: <179716256474.3136.17620304443646719660@kernel.org>
-In-Reply-To: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
-References: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2RP8iHY
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f06ff94acfso11692665ad.0
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 04:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797164047; x=1797768847; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
+        b=F2RP8iHY8Tnac/nZ/di10z0Yv0WD+JURyxOZe0ZJILQ90PPB85rzzgIScKuc+1EfQF
+         Idpt9+9TjFOqPibpajfeCV2ukFEGeFBgNfwVJQPLixw+js1VLEOJA2ApQSInbKUY9Ziy
+         Gcnyz2QZhN1UQnBYhVmGG4EsUaReym3IRc//4O7gUATg74UgU0ZmMQj3WI83PPbh3XtV
+         RIXWjOGP0Pxa9b5MEo9rk1wUtaferTcHEUwIde4AG9etI/iQ5+ORo6/uoBxC7azj629Y
+         lTixkFrTa3Ww6LRWQbUdgjIqrUY1ClsWLJ8cmBuaJyh3fGkRnUpCcWh34Rx4vZwN9Mzf
+         Ki6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164047; x=1797768847;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PxaoK2/adpUB0fgOvDcH6PnQnIBKzA3F9hmg67aG7+Q=;
+        b=gVV/WAEYu2MFb4VP93qgP6ZsCZiBPWZ6l9PsVNb6hmUAkUtyMR0NDUHMkxrPYqcKIR
+         1gPSvWMPRc6sb89ybbd41uXZynsuqB9waFX+9h1JvE38Pb4vgGnS6+uHVSsPyI6ta3ql
+         hGu6saddLA4bOznbBVWzIrt+ala/xd7SdnR3cSRvZfSDKk8tTSiCgVDPzDzREqtJfndL
+         q2K4FILRO3Il3LaMga+ZyuUCoL4xExZZhVWY8iPNxcc/niypHjGSKZ6CvFqz3wnTR+CF
+         musZNk7QfQlzYbeALa/razgXmmCkp8Q61UmYtzIZCKAKNfqLeS8bA8mn6oIhnxK4Pf9h
+         1Q5w==
+X-Forwarded-Encrypted: i=1; AL+hErGDX9Nhx1Sv0ydUyrT6hI4wunRU/LlMYThw5QUPE5t5ivSmXl7JnzsJe2odupwxG/sbO9nq+XwGrIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEljMDpRjiaHWc9WxHWZMhCa9OZn6bRigCw20subB2QcjJZhrY/
+	HQVBdsvqwNq0rq2SUC0rvVONQiPRmDF6BrY+/C+TcvbhUDzfg0iqdKF+
+X-Gm-Gg: AZFdTZcT2U/Y3o2PImdXwxNetFKp5Aui29zcTaPQBrj/bpFB+msnnNo+n6t/z1il1WE
+	eWh7s7JtWRn/50UM/QT9XOtb+tPuCmTemAFDu13E9GVKRzmTx5qf8qnbzGxsg83ThVrIJ4OexTZ
+	wOaO6EN1ImEL/OEkMGhX8nhqLctEY89GyJPW8P/2Hu8tZcJ8pnTj0C0QDLkFwwjSFzURUbRHroD
+	7EryIE3wgck0wmim9KnTXMDNbpfijMA5ul7SOeMbM1gVvis7gROWaFNIko21aORAWl6IffNIELc
+	yioK3WK9S8UdL1+tCJk1hDWC39Z4tzpOZusufVlCv8tMo2oXYkk83ZbvTshnAwzmvlcuhmRBZFa
+	5tzjvPAQfYb2arUG8EsrN93l2jT/oTuFoORW4aoznyRxx4TXDXQfpFquNxKsbRqtOXxVYNoS63h
+	t7NvqppZRPVGbUaKhOii0L3fF4BbQ/tVrZOtxzzw65wsKD1IWeRtiRICCZ9g9MsjbZcRr0aVAHb
+	kz3WyuZGyMzLNtJsymAuuTuLhBo2cFhqurDLPIAcAh5H6FixjkDxsaBlcXXd9fmovnVWB5TYcOm
+	CEK07CihxAk0ThByw+LEv94=
+X-Received: by 2002:a17:903:fae:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f49f54f931mr30834375ad.41.1797164047417;
+        Sun, 13 Dec 2026 04:14:07 -0800 (PST)
+Received: from localhost ([2a13:edc0:18:16f::a])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b65fsm17552055ad.20.2026.12.13.04.14.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:14:06 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:14:02 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: tsubakui39@gmail.com
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform
+ profile on echoed GET
+Message-ID: <ax6LQPkMqt4zK7uH@qby-laptop>
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+ <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,227 +102,211 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The error-recovery paths unmask QUEUE_ERROR again without
-  clearing status latched while the source was masked.
-- [Low] mtk_fsm_startup_act() (drivers/net/wwan/t9xx/mtk_fsm.c) decides
-  READY from two fields that are not read as one snapshot.
-- [Low] Kept only because requires_validation is set; the baseline
-  decision is false.
-
---
-
-net: wwan: t9xx: Add FSM thread
-
-This adds an FSM kthread that processes device and OS events for the t9xx
-WWAN driver in order. It also wires the HS1/HS2/HS3 runtime feature
-handshake into the FSM. CLDMA bring-up and teardown are now driven by FSM
-state transitions, and CLDMA interrupt handling with queue error recovery
-through err_work is added.
-
-> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
-> new file mode 100644
-> index 0000000000000..0b4119ccb6e39
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
-> @@ -0,0 +1,1037 @@
-
-[ ... ]
-
-> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
-> +				     u32 dev_state, struct mtk_md_fsm *fsm)
+On 26/12/13 07:30PM, tsubaki39 via B4 Relay wrote:
+> From: tsubaki39 <tsubakui39@gmail.com>
+> 
+> On some laptops exposing the Bitland MIFS control GUID, such as the
+> TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
+> implemented and WMAA returns the 32-byte request buffer untouched.
+> Because bitland-mifs-wmi registers a platform_profile handler anyway,
+> reading the profile returns -EIO and gets in the way of another driver
+> providing platform profiles.
+> 
+> Factor out bitland_mifs_wmi_invoke() and check at probe time whether
+> GET 0x0800 is echoed back verbatim. If so, skip registering the
+> platform_profile device and AC notifier, and guard the profile
+> notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
+> bitland_notifier_callback() for events it does not handle.
+> 
+> Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
+> ---
+>  drivers/platform/x86/bitland-mifs-wmi.c | 102 ++++++++++++++++++++++----------
+>  1 file changed, 72 insertions(+), 30 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index e0f7911faad..a7d79925741 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/array_size.h>
+>  #include <linux/bits.h>
+> +#include <linux/cleanup.h>
+>  #include <linux/container_of.h>
+>  #include <linux/dev_printk.h>
+>  #include <linux/dmi.h>
+> @@ -24,10 +25,12 @@
+>  #include <linux/kernel.h>
+>  #include <linux/leds.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/notifier.h>
+>  #include <linux/platform_profile.h>
+>  #include <linux/pm.h>
+>  #include <linux/power_supply.h>
+> +#include <linux/slab.h>
+>  #include <linux/stddef.h>
+>  #include <linux/string.h>
+>  #include <linux/sysfs.h>
+> @@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
+>  	bool profile_saved;
+>  };
+>  
+> +static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
+> +				   const struct bitland_mifs_input *input,
+> +				   struct wmi_buffer *out)
 > +{
-> +	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
-> +	int hs_id;
+> +	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
 > +
-> +	if (dev_cfg == DEV_CFG_MD_ONLY)
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
-> +	else
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
-> +
-> +	/* Only an IDLE reached from an earlier stage starts a new boot's
-> +	 * handshake round; another report within IDLE queues nothing.
-> +	 */
-> +	if ((fsm->last_dev_state & REGION_BITMASK) != DEV_STAGE_IDLE) {
-> +		WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
-
-[ ... ]
-
-> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
-> +{
-
-[ ... ]
-
-> +	/* A side's HS2 counts only while the boot count recorded with its
-> +	 * last HS1 is the current one.  The count is read once: if READY
-> +	 * is entered below, a boot counted after this read is handled as
-> +	 * one that follows READY.
-> +	 */
-> +	boot_seq = READ_ONCE(fsm->boot_seq);
-> +	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
-> +		if (fsm->hs_info[hs_id].boot_seq != boot_seq)
-> +			fsm->fsm_flag &= ~fsm->hs_info[hs_id].fsm_flag_hs2;
-> +	}
-> +	hs_done_flag = READ_ONCE(fsm->hs_done_flag);
-> +	if ((fsm->fsm_flag & hs_done_flag) == hs_done_flag) {
-> +		to_state = FSM_STATE_READY;
-> +		mtk_fsm_switch_state(fsm, to_state, NULL);
-> +	}
-
-[Severity: Low]
-Can READY be entered here with a boot_seq from one boot and an
-hs_done_flag from the next?
-
-mtk_fsm_idle_evt_handler() runs from mtk_mhccif_isr_work() on
-system_highpri_wq and holds only mhccif_lock. It stores hs_done_flag first
-and boot_seq second. mtk_fsm_startup_act() loads them in the opposite
-order, and no lock or barrier covers both.
-
-Suppose boot N needs both sides and MD's HS2 has just been handled:
-
-FSM thread                          MHCCIF work
-boot_seq = READ_ONCE(boot_seq)
-  /* N, no HS2 flag cleared */
-                                    /* IDLE of boot N+1, MD-only */
-                                    WRITE_ONCE(hs_done_flag, MD only)
-                                    WRITE_ONCE(boot_seq, N + 1)
-hs_done_flag = READ_ONCE(hs_done_flag)
-  /* MD-only mask */
--> FSM_STATE_READY
-
-At that point fsm_flag already holds FSM_F_MD_HS_START and
-FSM_F_MD_HS2_DONE. READY is entered even though the SAP handshake of
-boot N never finished.
-
-After that, the HS1 of boot N+1 is refused because the state is neither ON
-nor BOOTUP. The modem then stays down until the device is rebound.
-
-The commit message says READY is decided "against a count read once
-there". In this case the count belongs to boot N and the requirement mask
-belongs to boot N+1. Would updating and reading both fields under one lock,
-or packing them into one word, close this?
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> index 9843c9776a0e7..8e6e9d22d6422 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-
-[ ... ]
-
-> @@ -461,20 +660,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
->  		if (txq) {
->  			spin_lock(&txq->ring_lock);
->  			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
-> -			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
-> -						   req->gpd_dma_addr);
-> -			if (READ_ONCE(txq->tx_started)) {
-> -				/* An XFER_DONE may have been lost in the reset;
-> -				 * without this free_idx never advances.
-> +			if (txq->is_stopping) {
-> +				/* Its stop failed: it gets no start address
-> +				 * and is not started; its requests are kept.
->  				 */
-
-[Severity: Low]
-After an instance reset, does anything re-check a TX queue that a failed
-stop in mtk_cldma_err_tx_one() left with is_stopping set?
-
-The reset comes from mtk_cldma_txq_free()/mtk_cldma_rxq_free() timing out
-on another queue, or from mtk_cldma_hw_recovery(). In
-mtk_cldma_rearm_queues() such a queue gets no start address and is not
-started. is_stopping stays set, and its HWO descriptors are not flushed.
-
-An RX queue with stop_failed set behaves the same way.
-mtk_cldma_rx_done_work() skips the restart that mtk_cldma_rearm_queues()
-requests:
-
-	if (!rxq->need_exit && !rxq->stop_failed) {
-
-The channel keeps returning -EPIPE until it is closed. Close stops the
-queue again and releases the ring.
-
-This looks intentional. The commit message says a TX queue "keeps its
-requests and refuses new ones" and an RX queue is "neither restarted nor
-resumed until its channel is closed". mtk_cldma_dev_exit() also notes that
-the reset is "Not guaranteed to stop the engine".
-
-Could mtk_cldma_stop_queue() be retried on these queues after the reset so
-they can recover? Or is staying down until close the intended behavior?
-
-> +			} else {
-
-[ ... ]
-
-> @@ -957,15 +1326,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
-
-[ ... ]
-
-> +static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-
-[ ... ]
-
-> +	spin_lock(&txq->ring_lock);
-> +	WRITE_ONCE(txq->tx_started, false);
-> +	spin_unlock(&txq->ring_lock);
-> +	mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
-> +
-> +	spin_lock(&txq->ring_lock);
-> +	txq->is_stopping = false;
-> +	spin_unlock(&txq->ring_lock);
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +	/* handled: re-arm what the ISR left masked */
-> +	mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
+> +	guard(mutex)(&data->lock);
+> +	return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
+> +				    sizeof(union bitland_mifs_output_buf));
 > +}
+> +
+>  static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+>  				 const struct bitland_mifs_input *input,
+>  				 struct bitland_mifs_output_head_rc *output)
+>  {
+> -	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
+> -	struct wmi_buffer out_buf = { 0 };
+> +	struct wmi_buffer out_buf;
+>  	const u8 *payload_data;
+>  	__le16 return_code;
+>  	__le16 function;
+>  	int ret;
+>  
+> -	guard(mutex)(&data->lock);
+> -
+> -	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
+> -				   sizeof(union bitland_mifs_output_buf));
+> +	ret = bitland_mifs_wmi_invoke(data, input, &out_buf);
+>  	if (ret)
+>  		return ret;
+>  
+> @@ -361,6 +371,24 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+>  	return 0;
+>  }
+>  
+> +/* Some firmware leaves the request buffer unchanged for unsupported queries. */
+> +static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *data,
+> +				      enum bitland_mifs_function function)
+> +{
+> +	struct bitland_mifs_input input = {
+> +		.operation = cpu_to_le16(WMI_METHOD_GET),
+> +		.function = cpu_to_le16(function),
+> +	};
+> +	struct wmi_buffer out;
+> +
+> +	if (bitland_mifs_wmi_invoke(data, &input, &out))
+> +		return false;
+> +
+> +	void *reply __free(kfree) = out.data;
+> +
+> +	return out.length == sizeof(input) && !memcmp(reply, &input, sizeof(input));
+> +}
+> +
+>  static int laptop_profile_get(struct device *dev,
+>  			      enum platform_profile_option *profile)
+>  {
+> @@ -923,23 +951,51 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+>  		brightness = data;
+>  		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+>  							  *brightness);
+> -		break;
+> +		return NOTIFY_OK;
+>  	case BITLAND_NOTIFY_PLATFORM_PROFILE:
+> +		if (!data_ctx->pp_dev)
+> +			return NOTIFY_DONE;
+> +
+>  		platform_profile_notify(data_ctx->pp_dev);
+> -		break;
+> +		return NOTIFY_OK;
+>  	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
+> -		if (data_ctx->pp_dev)
+> -			platform_profile_cycle();
+> -		break;
+> +		if (!data_ctx->pp_dev)
+> +			return NOTIFY_DONE;
+> +
+> +		platform_profile_cycle();
+> +		return NOTIFY_OK;
+>  	case BITLAND_NOTIFY_HWMON:
+>  		fan_info = data;
+>  
+>  		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+>  				   hwmon_fan_input, fan_info->channel);
+> -		break;
+> +		return NOTIFY_OK;
+> +	default:
+> +		return NOTIFY_DONE;
+>  	}
+> +}
+> +
+> +static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
+> +{
+> +	struct device *dev = &data->wdev->dev;
+> +	int ret;
+> +
+> +	if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
+> +		return 0;
+> +
+> +	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &laptop_profile_ops);
+> +	if (IS_ERR(data->pp_dev))
+> +		return PTR_ERR(data->pp_dev);
+> +
+> +	if (!bitland_has_battery_entries(data->quirks))
+> +		return 0;
+>  
+> -	return NOTIFY_OK;
+> +	data->ac_notifier.notifier_call = bitland_ac_notify;
+> +	ret = register_acpi_notifier(&data->ac_notifier);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_add_action_or_reset(dev, bitland_ac_notifier_unregister, &data->ac_notifier);
+>  }
+>  
+>  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+> @@ -996,23 +1052,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  	}
+>  
+>  	/* Register platform profile */
+> -	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+> -							  &laptop_profile_ops);
+> -	if (IS_ERR(drv_data->pp_dev))
+> -		return PTR_ERR(drv_data->pp_dev);
+> -
+> -	if (bitland_has_battery_entries(drv_data->quirks)) {
+> -		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+> -		ret = register_acpi_notifier(&drv_data->ac_notifier);
+> -		if (ret)
+> -			return ret;
+> -
+> -		ret = devm_add_action_or_reset(&wdev->dev,
+> -					       bitland_ac_notifier_unregister,
+> -					       &drv_data->ac_notifier);
+> -		if (ret)
+> -			return ret;
+> -	}
+> +	ret = bitland_mifs_register_profile(drv_data);
+> +	if (ret)
+> +		return ret;
+>  
+>  	/* Register hwmon */
+>  	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+> 
+> -- 
+> 2.56.1
+> 
+> 
+Hi, the code looks good overall.
+Just one problem: Please use your known identity for your contribution
+https://docs.kernel.org/process/submitting-patches.html#sign-your-work-the-developer-s-certificate-of-origin
 
-[Severity: Medium]
-Can a QUEUE_ERROR that latched behind the mask fire as soon as it is
-unmasked here?
+With that updated in v2, feel free to include the tag:
 
-mtk_cldma_isr() clears the queue's QUEUE_ERROR status and leaves it
-masked. Its comment says "a queue still in error would raise it again as
-soon as it is unmasked". The queue stays in error until the
-mtk_cldma_stop_queue() call in mtk_cldma_err_tx_one() returns. The comment
-in mtk_cldma_txq_alloc() states that "A masked source still latches its
-status".
-
-mtk_cldma_txq_alloc() checks and clears that status before it unmasks.
-This path does not, so an error latched during the stop would run
-mtk_cldma_err_tx_one() a second time.
-
-By then is_stopping is clear and rearm_lock has been dropped. The trb
-thread may already have gone through mtk_cldma_submit_tx() and
-mtk_cldma_start_xfer() and restarted the queue.
-
-The second pass stops the queue again. mtk_cldma_txq_flush(..., -EPIPE)
-then fails every new request still marked HWO, although the device
-reported no error for them.
-
-mtk_cldma_rxq_restart() has the same pattern:
-
-	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-	/* the ISR left it masked if an error is what asked for the restart */
-	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
-
-There a stale error would set need_restart, and a healthy queue would be
-stopped and restarted.
-
-This depends on the hardware latch behavior described in the patch's own
-comments. Should both paths clear the latched QUEUE_ERROR status before
-unmasking, as the alloc paths do?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-t9xx_driver_v1-v15-0-14d1ca382e75%40compal.com
+Reviewed-by: Mingyou Chen <qby140326@gmail.com>
