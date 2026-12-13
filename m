@@ -1,79 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797202916;
-	b=VBBqko8CWxUx1NY/7FjRcJB6dkgU3Vfd5N2Cfcuncar5zRWUJ3xxzSgBY5E0wKm8WDqo
-	 RIbcTZ4PN62CL4Kzpu0Ny9xg58TZfXHeoOTz1uUYOJLF8OHQpj73H9PrFzP476y5PE2To
-	 d1NLp+bRSuAiRLUh+CBmhSfPCJUdF9l7y2KXalQ07EODj4mAF6ab0+YHj9fVwUcK5DGrx
-	 vM3+GQ1VZEU87mmsLV6zkZA/d6pJvHGOwzOfhWQWIXIeTvFY7Cr5TJo0cxLpUQdy7m9pH
-	 0u27H9MjXLtVZhoF61IFVxJQu7njNWVqGNq5CqwtPVdUJI+76WjYzR/q8/5dIWpQtSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202916;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
-	b=VllZeMo4JK3w760ZmyPxWgN4lRui1umrya9oomzn2rp1NNRKMrx3anQqusATu3S50UhW
-	 C9zEX1NCpg5Jo/fLy0sdn/ZvS7fDKTwmC2uKyZnxcSRjJWM4dMEZxitnh/t3wFLumpz9D
-	 k9gIkPvaa0UnnID9jHsZsgyQcX6XvXlzWRBvSJ07VLhedyjzC8jHJXnztMR6JON4Iz88x
-	 fu+RZU5FcS+xPfS86pWzXiJEwjksVdKA/25unO4htTa/j0W+JhQjgxHs2yleL+goWzYwO
-	 7EPVjU7nFlzTVx9M/j2CRWxfKw8aoYIFfEHYQNBKkOCxbuPFPq31sXIyT+i11r1+ktQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4yTBj+t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ECD606A31D;
-	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4yTBj+t
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797202916;
-	b=uTJcaqbsp9beGVgvyGCjIBBzzCBBoFW6oxTCe+zNtzsGp5DTjLeR+NUdl+ptVijPZPm3
-	 1IvnuhZ3W3Wc4laKMjlQ+J0hxPvJY5mjDZa0p2rNGLaeYDy0kSyjKfmWjaw1AY3gHHHLK
-	 qpHvGjSBYhU0TogeL4mLOYD35XErwhGPHf2tKs0bkat26S5XJ0vtku4H6qWGebXt8g0IJ
-	 TR9uFx2XWBk+cnzwdMD0wWGb8mH+5XX9IRExFfN8npZWuqRM+zktc62aNJr4JN9MV80Jl
-	 FMWWVmlD/IDBXlWHNLz17NzKvKWJ5r103mCio6Zt50JPJganF9cp2fE1/EGIePXJmHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797202916;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
-	b=x3SIWHB7wjF82tzW/jiP1pqni/pHNoGV36Gkq0r9Ylab1IDGRUxLiLhAFleNj2SX8TG/
-	 Z9fWjU1GqAgrIYhN5oLLvoErswD/RAvTYznwb+9LuaDdykXlr84sZEgzW0HxHxf5pE3bz
-	 7U69lFKohjVdQ6Y6pG6JpRqFat2ZrrkShZysmKbXg6129Ah3cEEFQGr+edT3YMXbUIh4L
-	 z+aPvz5F0XQPDJtpkrdPWYysA/55QyiKEcBJgvTv1Cyp8ZJAC2mWOf/bIs1VAyFsTnyxc
-	 8JkUu3ceRyeGOee+rSMlfxWV5SbbvZJXayixFXcbH6Sc6ZqwGTaGcxghVLxNQrcvU1w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797203077;
+	b=x8T7VIcaSrIuwugOY1GPSVp3bwddu+2fcY3H6lXc1OntAsFkHKwx3dWC5SIWnbJgISg/
+	 Hp1Ze2BcwnZK85R+6V62H1dTF3HRy2O0PQxY9h7UCYiAfkqnUpLMBvIQYCqucskdYNflN
+	 wjokWlVhI9trcB1KB4Q6JqD+Jbmr1DnSpZV/HNtTKacqokeIw5YlEPZ4LaEzNdubmauZP
+	 0wKj0B+02qbJunlfEBGT219NG3MYF3jdZ/cEQDrkb8QcsmgtEsONkabe8ZIMAG0mvaBHF
+	 P75YBFk3Q595+90f5An5KlcCXc/72BZUZBWqHIealaIBb3tnW+zT7l+2EqyDP8irucg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+	b=eP+Ur6SiDQuTzdlGv1gsTRmcZLo9JoPLEOCx10BnzRjSgfeIMunAHm9D7iBCFR4miT8g
+	 OOSn1QHn4uW/DMR/q2rra4kN9/aoL2KYoeJeTllDUAWOjK37nmLc7iDNg7u1qtyFw0yr0
+	 DP6VeUWc1lVC9w6cRGZNaNQx8DjeakwgHSOsKzPCQMRJYOr4yxyabWDCz+MoNdanclHAn
+	 Z5WyYVgUNK+SS6hK9TXwQR3eP4b86C2/ReTrwqFNzFjcZpwePPXnuNkQWJ0OO//kzRCpc
+	 7zNfe9xq/af7x7cbkQ2Nq512egJ6l010f1/sPAxiA5glBsJDq5pn6XRPXH0MIEQRMug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cem9NVCG;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7C011F01562;
-	Sun, 13 Dec 2026 23:01:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202916;
-	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=G4yTBj+tmaNz44kdWm9mqNSK/i4jnl/eXLYVyvzpfmYfPPupCys2Gw4syknaX+A14
-	 qbS1T51ElukZlskSQmrhC9x0JdEcnv6098BJ3UYGUXPjcIpswX1iP/gE0FD2U2OsQ8
-	 QulJyoz/xvCdB2ykyTE582zKi3TGxCLZAOJ1mU1XItqvIy4q22oLb96XbJVD1dP92M
-	 utZcQc/1NZIB8jZzNLolDKXKI5TjbeTHInok+5sCsk4MgqOkw88W5OeVeIfqcaAT94
-	 UapROFG6eio8whscaEniSazM17STNJlwYIJcfcZFH5CqQlEkpKZOqJf1kAEBseY1MU
-	 Z75gyXl+fHH+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6481B53757;
-	Sun, 13 Dec 2026 23:01:55 +0000 (UTC)
-From: Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org>
-Subject: [PATCH 0/4] kasan: share shadow pages for sparse vmalloc areas
-Date: Sun, 13 Dec 2026 17:59:47 -0500
-Message-Id: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285B2606A32C
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 23:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285B2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cem9NVCG
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso19335275e9.2
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 15:04:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797203075; x=1797807875; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+        b=Cem9NVCGLWX03L+JlmMI7yTxuYmMjW1IkQmxaBb0ay4cElGZ86f2g6FBVDEEZaF6TV
+         cFtiec+EVnUAIL2KwXtKhaJoNQp0QxakqXtT4FVcGOnOLespljijMnBmoj4Cbj5sjH/L
+         OP8Xl3NIDx5Bc90sD+ke6wyv6UXqyROODlnI/mrtHLaPGc11vt19gXJBZ+0zybBQbcDR
+         7f8du1rV27hfN1/rZgzWXG5l/hq2UaXcRhYGtEcsRerviuH70bXnA1+k9SkChIBauKoQ
+         1KyzxWCgBHsZOhFslo4oZSJ876DSmsyOXLje5Sb4EVFfbg9fJrFtKT3bWIBAVXUWACkw
+         D+1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797203075; x=1797807875;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+        b=Vl0LIS/9farJAVDPLfaBbBhqSQ2BDHJLZVCpJz4rp4MUwP/zND09kxWV6JVK1DASUa
+         wmzFXqeHaLoxM+FWuqZiqGzBjEzQJHfLp79crTS6Yi2N4EsU+0SzTF/pDDGCauZYAzrg
+         5puzv1q9dUDaF/6c+MvrUwtOMU+xjMtJ+UQw9rGIQqJeUodUH8UAh2ko1R1HTWy+GgJ9
+         CVsG/E+fjCZcOYHDGnWDLL/qThN4GMUfNHd4vWyLkEOEznLQ63CQCq+V3M+sgxP2EbHG
+         9m7ZnOWVWBJdfC4DPHfou5Tvrcg1kUMsSMB/CzXv9JpFk44Sc33FBl1onj99OFnbbwhz
+         vyEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEVpMQFOE1QusEpDJXyP9ct2qR76LWHvFwg1pCx2+CUuBR1W003d+Jv5fCu6D1NLaRZ9rU6NBzdWY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+D494QiSKkAOceiMS9D88tClDHS/xPF2AhJWAW3chxKcdQEAlP
+	D/yt9tPPB9zwE3KbN5ygMj1acixDqoQprmgUjaYpMHqxSJOuFt33xG0G
+X-Gm-Gg: AZFdTZdmUqIafFVj7TcEYI1+sFu2gQNQAoJGM10xkT1GbSAhuI3fykRLe1Y4isCduoO
+	fNNWX9NYFaR5jmqAR6RubZHfpoI4tbuOCJ5WafOkSSyFes8XQzF89gWuWAvedHNvGeYf6xuqEtn
+	p+SR5pJhKB2azNJTM1FJOvNONZ3E0RxABaRrAhHA2vb2NVjyTyBJJN4dO6/lUL14nu7wfOwuQxc
+	X34BWrhG48njxSMGJiUsR6ExvlokpLV0Z+ekASMbmKLPP4+EtVLRXzRkQcXAWDZqdWO9Nb7+giW
+	/ZdABz1PUW8xVsiyqtC5UQOaqYC2xpa4jyYCo7pvxyJCbcIDExvyUOyCzneccVlxXGgVKHAYjbm
+	i7uy0IJVKxA+VDl4b1H4TuwuRuzMwXf11eXzW/Y4RnxhUM+ZpJ2G296SklfETqcHFqh7419xLnC
+	IiZ7eRRueO3bqzk5H8qSLu52zRREuxhQfRNk8s42QlkL680ZMPlQ3xAnAbX7EIpQUwDfANDObab
+	d/MrtZXyCfSvolUz6oaGVwcKTzIPayjPN/ccepDwFSxeXfeei0b8jgzgFI1lgY68FWKsYRpcnpn
+	dbiGDxPYEnFrKuP0d59NSi/8USllZTIjVly78nyw5Hit2hdBgTw34aFfisbz5XwH7vUFkYc=
+X-Received: by 2002:a05:600c:4e91:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bc34d25218mr87882735e9.16.1797203075264;
+        Sun, 13 Dec 2026 15:04:35 -0800 (PST)
+Received: from ?IPv6:2001:8a0:c4c6:f00:de41:3df6:1bb3:e360? ([2001:8a0:c4c6:f00:de41:3df6:1bb3:e360])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm264575385e9.1.2026.12.13.15.04.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:04:34 -0800 (PST)
+Message-ID: <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
+Subject: Re: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
+From: Vitor Soares <ivitro@gmail.com>
+To: Sam Agazaryan <samagazaryan@google.com>, Alexandre Belloni
+	 <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Cc: Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Wolfram Sang	 <wsa+renesas@sang-engineering.com>, Meagan Lloyd	
+ <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+ Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares
+ <vitor.soares@toradex.com>, Oleksandr Shulzhenko	
+ <oleksandr.shulzhenko.viktorovych@intel.com>, Bart Van Assche	
+ <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, Jorge
+ Marques	 <jorge.marques@analog.com>, =?UTF-8?Q?Przemys=C5=82aw?= Gaj
+ <pgaj@cadence.com>,  Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston	
+ <matt@codeconstruct.com.au>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, Jonathan
+ Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,  Randy
+ Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, 	netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+Date: Sun, 13 Dec 2026 23:04:32 +0000
+In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,119 +118,25 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrB0wCVTpVcTFxIw6LUTJ+FMQ7
- 960Lr/FeycoJ2GFZ3FC4l1U5phhygL6ieLIKCEbbGUfxhqHb1KKqAslZdSJwnygrw0NwXHjGgu
- 5XBIP8vlf2+62bv7F/fpbwXV9AVd232l3AAAA
-X-Change-ID: 20261213-kasan-sparse-shadow-b71afd3e8382
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
- Alexander Potapenko <glider@google.com>, 
- Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
- Randy Dunlap <rdunlap@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
-Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Enzo Venturi <rx@enzoventuri.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3324; i=rx@enzoventuri.com;
- h=from:subject:message-id;
- bh=zKkuc1QwpxJjUbxDIkkhff7XXFxohHN9ofAOrNzJupE=;
- b=owGbwMvMwCUWa2A3rdeuehnjabUkhmx55ckbEusZ8+Pzf5xhzfJLyWFce1z5H5fn92W2GZcVv
- 56IOMbbMZGFQYyLwVJMkeXz90Vus//kT+pteaQEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- Ahk6RgxcnAIw1TeaGRlePp+0+56gdq3n1rb3Xz+5ySxnlRY/0WWTLZgbm12ybeVLRoaDcy4siNA
- /udvtQtkfLh7rHepn1lQ6rk3LfCLHq7v4xhwmAA==
-X-Developer-Key: i=rx@enzoventuri.com; a=openpgp;
- fpr=6610CDB0C745DECA18C5BECAD65DC95183336518
-X-Endpoint-Received: by B4 Relay for rx@enzoventuri.com/default with
- auth_id=1866
-X-Original-From: Enzo Venturi <rx@enzoventuri.com>
-Reply-To: rx@enzoventuri.com
 
-VM_SPARSE (e6f798225a31) decoupled virtual address reservations from
-physical data backing. Generic KASAN, however, still allocates shadow
-for the entire reservation. For BPF arenas, this amounts to roughly
-512 MiB of physical shadow per arena, even when empty. The resulting
-memory pressure has required serializing arena selftests.
+Hi Sam,
 
-Share a single reservation-private shadow page across the interior of
-eligible sparse vmalloc areas, retaining ordinary writable shadow at
-the boundaries. Update the shared page in place during activation and
-removal, preserving poisoning without replacing PTEs or adding data
-TLB flushes.
+Thanks for picking this up and carrying it this far.
 
-Externally backed sparse areas must not require independent interior
-shadow updates. Existing callers in BPF and s390 fit this restriction.
-Areas requiring per-subrange shadow updates, including VM_SPARSE |
-VM_ALLOC, retain ordinary shadow.
+On Tue, 2026-12-08 at 00:27 +0000, Sam Agazaryan wrote:
+> Note to Vitor: the original i3ctransfer commit in i3c-tools has no
+> Signed-off-by. If you're OK with it, could you reply with your
+> Signed-off-by or Acked-by for patch 4?
+>=20
 
-No new public vmalloc flags or changes to existing callers are needed.
+Sure, for patch 4:
 
-Measured on x86-64 KVM (4 vCPUs, 4 KiB pages, Generic KASAN INLINE):
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
 
-    Metric                         Upstream       Patched
-
-    Leaf shadow per arena          512.1 MiB      8 KiB
-    Shadow page tables             1 MiB          1 MiB
-    Data page tables               8 MiB          8 MiB
-    sizeof(struct vmap_area)       72 B           72 B
-
-    16 arenas in 1.5 GiB guest     OOM            16/16
-    Arena creation (p50)           85.35 ms       23.47 ms
-
-    BPF allocation (p50)
-      bpf_alloc_cold               4.86 us        5.02 us
-      bpf_alloc_warm               3.62 us        3.54 us
-      bpf_alloc_sparse_512         4.94 us        4.88 us
-      bpf_alloc_dense_512          3.59 us        3.32 us
-
-    test_vmalloc (1M iterations)
-      fix_size_alloc_test          7.01-7.36 s    7.19-7.37 s
-      full_fit_alloc_test          7.71-7.93 s    7.66-7.80 s
-
-The patched guest retains about 1 GiB of free memory after creating
-16 arenas.
-
-Tested on x86-64 KVM with KASAN KUnit (lockdep enabled), BPF arena
-selftests, lib/test_vmalloc.ko, and allocation fault injection.
-Build-tested on x86-64, arm64, riscv, s390, arm and UML.
-
-Non-x86 runtime testing, sparse and smatch remain outstanding.
-
-Parts of the implementation, tests and validation scripts were drafted
-with an AI coding assistant and verified locally.
-
----
-Enzo Venturi (4):
-      kasan: support shared vmalloc shadow pages
-      mm/vmalloc: use shared shadow for sparse areas
-      kasan: test shared vmalloc shadow
-      selftests/bpf: test arenas with shared KASAN shadow
-
- Documentation/dev-tools/kasan.rst                  |  19 +
- include/linux/kasan.h                              |  66 ++++
- include/linux/vmalloc.h                            |  15 +-
- mm/kasan/kasan_test_c.c                            | 424 +++++++++++++++++++++
- mm/kasan/shadow.c                                  | 262 ++++++++++++-
- mm/vmalloc.c                                       |  61 ++-
- .../selftests/bpf/prog_tests/arena_shadow.c        | 118 ++++++
- tools/testing/selftests/bpf/progs/arena_shadow.c   |  66 ++++
- 8 files changed, 1019 insertions(+), 12 deletions(-)
----
-base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
-change-id: 20261213-kasan-sparse-shadow-b71afd3e8382
+On patch 2: v6 is a rework of what I posted in 2020 (new binding model,
+new UAPI, most of the code), and I have not reviewed this version. I
+think it should go out under your authorship (From:). Keeping my
+Co-developed-by and Signed-off-by is fine with me.
 
 Best regards,
---  
-Enzo Venturi <rx@enzoventuri.com>
-
-
+Vitor Soares
