@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177693;
-	b=0WxEJNQtfvB6zm3osda0Y2/AhMZhj89CKOo/fNFCJGsyu5xCH9GE/pzSEdvH1y4tQ6J9
-	 XAdJu1ZQBsaqGCoQuW0iMWf43aqqlIPhnt6ykMZBjVj1ZtDrU0KvVLGZ0pBVRuKe373L7
-	 m5TZtYJPmzz6Zvp3dqk1hVjJOgeMS78D6kSHV2iYoZHjyD6ACv/Tf39tpjdTdHv3HnUHZ
-	 7RMmRUxlagCDolu/0nDVHYDygZtUjazFxG6Zqp3ni8u+vrRT6KFNcL0mJDjmwcuX+DyUn
-	 XQHZLerqQKwLdGtUctH7JKJtKbxD+yhYoL+dEje9DkHLi6j5RDl/qNu/KKMyKmv4x4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177693;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=54Oz3Vas/4Rpf19I66dNJHju62wLjW8I+AdBsB/AwWE=;
-	b=Bz8PY6EZ6oCBvwzd+a84I/1pbRgS3f55y7bMLsYo3ePsmYCXb3M03AXnMNF+s7nmY6S4
-	 Ep6uQ9eixuMn/i3cK/6x0AhYRGjgyTmLGeSRwEEQf+BtLJpbsRgrftDquuJCjreYBdktU
-	 W/LdGfa3XARC+SR4H1XrCYlgheso5hPZBkC1zoJ8gspynWFZJO981wADlYgwrYnEUcHau
-	 S++/zP9nS9woqk10+JYKjTc84+teQnxzFqY7327hm0P4Coe6cbgBADQYF25SmeQpwhJ7A
-	 1maJY5EkVno24XnHoCA6mpI+3xS2rdMpoTMYQU9wznFpB5uwflKyqCQlfK/9d88tWbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RMw7tipT;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797178365;
+	b=sCJo/cgnYQfe3nP/g9CnW1sn5+ox3ZLAHx+ZEaf9arGp7VSmjD/9FDXUyIeKgd0EGwMp
+	 u02GqTBA/lIdwDkHCikfni/rxQBJ3ji7HzRu0em48Ia5y3hDczqY7KUVD715ZyVzY2f/u
+	 EtzN0Iq/rneV7d/yWZt8iNnpwFGxj6QuNm6EsTbhumxrVMnSZJaG8ukj8fgaCYQLqO1yo
+	 bK/nNBWQENFMRhZaBnZMHuUPdv8W64GRPRts8O1waOsONN7A5DTrJLrDEhog/XNLqHtxC
+	 tkRTQZjYl4dCVBn8XvNYRvzZTSbBRbrKsCEgJS3427klCT5Od2rMIOwCAmsOQmRABRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=HdjuUCsRdQP9uhVuu98VVEjzHKzAdmOIzAzOW0DbgfQ=;
+	b=tAL4wtJ5s/xJ3ZHWmD9kKszcavjQmtBGe/5pwH2zXVHcOXS7yo37livKqKy7edMKDnKf
+	 ioCnoL2w+NWPJjMtixSbB/daapLS5lLq1Xna1u/CA6VXzw4NDxccXaI4DqtfoIP0Wfmpz
+	 IGIHGl3bJO8mDU3vFAXKQCDgx4TmgLzLZerUZcXCtkulFl6rkbneItFfRPKi07DSkhC1Q
+	 iIpGnV3e70HXY5C5hryl1iHv/v1O/fbQmCGURy8SjPTmrPrVEdP5iG22PrvwDhVTGeQfC
+	 B48RwrYr1DgGL+8fCk8b5/Lgiqu4sj3HNJlWcE1WTqS5LealN1S4zv0S0FEU3zWtiZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=byp6jcQx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8F8606A32D
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 16:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8F8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6654606A327
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 16:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6654606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RMw7tipT
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id cgN9xgyLI4vCDcm0xxtfWy; Sun, 13 Dec 2026 16:01:31 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cm0wx0vCrqJ31cm0wxaLLs; Sun, 13 Dec 2026 16:01:31 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b1ec15b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=xNf9USuDAAAA:8 a=cioS2TkaAAAA:8 a=g1tRVodVyQJ8UQeqpegA:9 a=CjuIK1q_8ugA:10
- a=2yfT1j2rbgQkTN9aXmwY:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=54Oz3Vas/4Rpf19I66dNJHju62wLjW8I+AdBsB/AwWE=; b=RMw7tipTfm4aX2/irWRHkGJLem
-	2+HaZECTHXWAcGFSOn8LG4x9UWxCzGQT46Ui+aF/+G6CurAME0p+QcFbuRxMESRMANt/btnmXYHfb
-	+6SoGOqDBs9ZDCQ6TZ233lkzFS0HTMB//E8+xroi0+uyOpcdKZ5Qfi85bbuRy6won2MmNaovsMHQg
-	V30tWnVVreIpC+WrsrHqpT2D+Tnz1FH4pmvIb0vEwEONQClBl6FeLGgiETY1Mm045rrQUG0KwOMQt
-	IoL8Z7P3y8aIZuDqOfhwNKK/Kk3lGwRygjNX/yHx6ACi0FU8AHwpp9ZcqC3nn6Q9h2D4l3olkCizr
-	Lioj8DHA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34628 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcm0w-00000003UrX-1L8Q;
-	Sun, 13 Dec 2026 21:31:30 +0530
-Date: Sun, 13 Dec 2026 08:01:29 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-Message-ID: <daec4557-a10f-4d95-adaa-6a7bb811fa5d@roeck-us.net>
-References: <20261213155048.306862-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=byp6jcQx
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55fc7e8596fso4510481cf.0
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 08:12:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797178363; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Di/iUz9Ls5UzitroLVzXVUmtz8aHcHXU9UY6wDRvrXst5/h5pKXz3FNGkAGTZxy2Rd
+         lZp0oSa1YGTPlVeZpu6K76a90g8wQC1deFwASFbZU4ZpbbJg7fZDiekemxgn/Pr9FB7T
+         zVaGJGn8pOTRlDDSRpDgYJ7Iqc/xxs7BGNBSGy6HYMTMGfCv172V1cElnTz7agtQPGdr
+         RaaLaHXDADaWkeRW4xsKCcHru9lqaij5jS7bGEHmy2JGilY5mb9xox+0hO+ChlZknS4S
+         Vd+QQKWMWcgrFeEqB5Z2dqINTs6IJqk3sSzpCdoe6dfTWIDCBc6pwv2e8+8mEIjPPUjF
+         hPlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HdjuUCsRdQP9uhVuu98VVEjzHKzAdmOIzAzOW0DbgfQ=;
+        fh=JE3u8qrzThsA2ONJMxylLh+JKHNY8tfl1lHMsEg3uxo=;
+        b=F7I8YVQt30DrnDtiW3dUaQmBNdL4FNzBAu+iudHGAh37a1jIgfWjSOQfhefIsIwHRe
+         4j+mms+UcaITn0g1RuHTQfL2Q0OZVy+T70nmrpzRsC5vhOiUpv5f5Qojl2hla4rooNiB
+         hr1A7Zi5s9gtxk0GBc1SYxJCNrG1l8sd91+ntbpitQVuw2CrsyQ0Qh6iVgS7Q7hhQjD5
+         bAmKojvApK1m7XEFdFilkzlFqTOg2xyM1JQXpfCSbIPKIUbpCj2VE68AyaMI3YB/AV1z
+         QMuOmOAWp8Zhe+XGWqREI1YhONi6qAgLvld+RCHDdPFdk8CnsmBy19eTGylJTPovuEQa
+         jaYg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797178363; x=1797783163; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HdjuUCsRdQP9uhVuu98VVEjzHKzAdmOIzAzOW0DbgfQ=;
+        b=byp6jcQxQsJkRKTadYiUzudhUmWVkN45lTLBJomguhhTQjOWPbQhWwxQ9U5gLyHT4U
+         bmThLuIQxzSSX1/BFbyhk7PYN2Uh1BQKrGjCBR2rZOR9RYs6AGwPTQsCjpj6Hzu1rYWF
+         oEDfxsbjP+z91Wg5zfR6ZTyN20ESYbfis1apls5AjLEjNCHIplS2/pbAAML/4RHQamaP
+         /FxP049JCXusTWQukFifJltSHO0sEpwFRpKccL6jjR3aAPd4NHtgwQt131PKSE2fxUQu
+         mu1ROS03JojSl9QiQc+x3rRdFknuoA8GXY+cAriNA/n8t9xxYJ4fpzQqKuq7TsAvTyua
+         nKMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797178363; x=1797783163;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HdjuUCsRdQP9uhVuu98VVEjzHKzAdmOIzAzOW0DbgfQ=;
+        b=K30ZtVIWOUGXCIsEMXY3RdeGlRN0nfxeQMbUM3xXERurZVHlCsYCrGTersBuX1a1VD
+         S1zqIsfRyLHbc5uh9ZdC10nNvF9tyTeCXAEm7YIDVJiTlyF9iTSfIR5fuMnBcNGnQg/q
+         PSz7OhrhWwBPK+LMuhUzq4CzW2T9Ae9qQ5cVl1t9qEUf+kCuZNGKA+UR3djxpySBUG6K
+         ot2qO23lRLQLfSFnuwBagZ6dU+N5W97/9RyOIgcIPfPwl91uqRsdhHw1ObPK6D0jTlmt
+         cB9Jthv0zyGQg1sVhiD/+tCDCatMT3UMSuuCX82bKrsI4auAPg0GtuW+um2arHEFamcC
+         hA6w==
+X-Forwarded-Encrypted: i=1; AL+hErEbkixStgKiNGAkIpzFJ76XiIMKck+ugEpIRZuDhoG0e2+qJKlcF/31SvyY+xmRQJdZpKHjiRy0XCM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+wg8rEYDPZaD+8N7/wwG5kRANXRg43WVW1BaCprvaQk2zJI5lq
+	EXCBWNoN/+SHaC8neI0CCMfzE1ci9auJcZSodr+6ujhvn6w3EzBrXpSTfAC9396lYQlE9u4Oy7n
+	+31lMWtUwU5vhEM0KKPg0rg5/CGyp2datbZhS0cg03+2pORQ=
+X-Gm-Gg: AZFdTZcnd0dwXW1nQ9jpff7eb3A0j7BMG+VEpc+EZFSE6svZDxQo/eFVMQnxO1EjQoY
+	E//DzsSD0SyPstNUV2hUK3igD5kJGmlYXlQd2BQ84U2jVec1s87EHoPN1Y9Iy6CzoIxuZv0Rqd7
+	H8FvmKCkPJoyAej85qoEvkR0z2IB1ggBAtqnPNTkU4aAg5n3uGx/5x946rFA8WSw1yymkPokZjM
+	IA6HScpfzeApDV8Di0tYcmyJ2JH4jAdQ8W1z46Q3AHuSfGArNPiAhY03LEUVVi0WSW/HLOMBRZU
+	rBrUuXagiJiiHvy92bqMCVM5gCOf9rn8/gGVr2eNZvhkgEhIOHqj+QUmBaArs49Nt+sbhFRth5U
+	a1BRBKh/ncYn+si0tzY4786o6uTABPYhmx25YtKCN8Gc65rkbBJ6A
+X-Received: by 2002:a05:622a:514:b0:55d:3682:d238 with SMTP id
+ d75a77b69052e-55eab5831admr66041761cf.16.1797178363434; Sun, 13 Dec 2026
+ 08:12:43 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,199 +103,29 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213155048.306862-1-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcm0w-00000003UrX-1L8Q
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34628
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFrbPA8bgEE55E8k/fKDd3P7qY7Q0K2O2T547oiwakAPgRoRS/bjn59laV9DWJk5iXvPrt6VVLZ200x3Zo/T9almbm11e4+kv45jMJx8L4FctJ4ydhng
- 0XMTdUTViAY8Zaxdz1B20+zjK5BGo0d66kdwUUfJx/F9VKwL6rSrR+iNEMt/gkcbaOn/eB4/8jqzPZmryv19Xi/OXZTBS0bVF7ZJwCHjDK3bFymZU59BfTOg
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+ <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com> <ax6LQPkMqt4zK7uH@qby-laptop>
+ <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com> <ax6a0ngjf6o-lwEd@qby-laptop>
+In-Reply-To: <ax6a0ngjf6o-lwEd@qby-laptop>
+From: Miqi Zhang <tsubakui39@gmail.com>
+Date: Mon, 14 Dec 2026 00:12:33 +0800
+X-Gm-Features: Aa3M54pzmMENvWTvhc1EeuhHQUCWp_av5S3r7SgbWBm_M9LJH6h7eVeve75BrBc
+Message-ID: <CAA=we4_ZJHiLYqW6Jhdsxhq0KcA=aZ9JXFJAZXekO_GeK7rK8Q@mail.gmail.com>
+Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform profile
+ on echoed GET
+To: Mingyou Chen <qby140326@gmail.com>
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 13, 2026 at 11:50:48PM +0800, Emfox Zhou wrote:
-> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-> default.  Expose it as fan1_min, gated by the has_fan_min property
-> added by the platform/surface patch (Message-ID:
-> <20261213055006.1963587-1-emfox@debian.org>).
-> 
-> This is a floor, not a target: the EC keeps its own curve.  Reads
-> return the last value written; FAN 0x17 has no response on the tested
-> Surface Pro 8.  The payload is __le16; values outside 0..U16_MAX are
-> rejected.
-> 
-> The floor is cleared when the driver is unbound and re-applied after
-> resume or hibernation restore.  The Kconfig help now mentions the
-> control.
-> 
-> Tested on a Surface Pro 8: writing 3000 reads back 3000 and fan1_input
-> stays around 3000; writing 0 clears the request.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
-> 
-> Changes in v2:
-> - Re-apply the requested floor after resume or hibernation restore.
-> - Clear the floor through a devm action after the hwmon device is unregistered.
-> - Keep no suspend or shutdown callbacks.
-> - Serialize the resume restore with hwmon_lock().
-> - Simplify attribute validation and visibility.
-> - Update the Kconfig help and documentation.
-> Link: https://lore.kernel.org/all/20261213055423.2066831-1-emfox@debian.org/
-> Link: https://lore.kernel.org/all/sashiko-outbox-266333@kernel.org/
-> 
->  Documentation/hwmon/surface_fan.rst |  19 ++++-
->  drivers/hwmon/Kconfig               |   7 +-
->  drivers/hwmon/surface_fan.c         | 122 ++++++++++++++++++++++++++--
->  3 files changed, 138 insertions(+), 10 deletions(-)
-> 
-> diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
-> index 07942574c..fb2740dbb 100644
-> --- a/Documentation/hwmon/surface_fan.rst
-> +++ b/Documentation/hwmon/surface_fan.rst
-> @@ -5,7 +5,10 @@ Kernel driver surface_fan
->  
->  Supported Devices:
->  
-> +  * Microsoft Surface Pro 8
->    * Microsoft Surface Pro 9
-> +  * Microsoft Surface Pro 10
-> +  * Microsoft Surface Pro 11
->  
->  Author: Ivor Wanders <ivor@iwanders.net>
->  
-> @@ -13,7 +16,9 @@ Description
->  -----------
->  
->  This provides monitoring of the fan found in some Microsoft Surface Pro devices,
-> -like the Surface Pro 9. The fan is always controlled by the onboard controller.
-> +like the Surface Pro 9.  The fan is normally controlled by the onboard
-> +controller; on devices that support it, ``fan1_min`` can request a minimum
-> +speed floor through the EC.
->  
->  Sysfs interface
->  ---------------
-> @@ -22,4 +27,16 @@ Sysfs interface
->  Name                    Perm    Description
->  ======================= ======= =========================================
->  ``fan1_input``          RO      Current fan speed in RPM.
-> +``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
->  ======================= ======= =========================================
-> +
-> +``fan1_min`` is available only where the fan node advertises support
-> +for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
-> +restores the EC default.  Reading it returns the last value written by
-> +the driver.  The floor is cleared when the driver is unbound and
-> +re-applied after resume or hibernation restore; both are best effort.
-> +No ``fan1_min_alarm`` attribute is provided: this is a control
-> +setting, not an alarm threshold.
-> +
-> +The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
-> +only ``fan1_input`` is available.
-> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-> index 18c682e1a..066cef947 100644
-> --- a/drivers/hwmon/Kconfig
-> +++ b/drivers/hwmon/Kconfig
-> @@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
->  	  have a fan, like the Surface Pro 9.
->  
->  	  This makes the fan's current speed accessible through the hwmon
-> -	  system. It does not provide control over the fan, the firmware is
-> -	  responsible for that, this driver merely provides monitoring.
-> +	  system.  On devices that support it, fan1_min can request a minimum
-> +	  fan speed; the firmware still owns the fan curve.
->  
-> -	  Select M or Y here, if you want to be able to read the fan's speed.
-> +	  Select M or Y here, if you want to be able to read the fan's speed
-> +	  and, on supported devices, set its minimum speed.
->  
->  config SENSORS_SURFACE_TEMP
->  	tristate "Microsoft Surface Thermal Sensor Driver"
-> diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-> index aafb4ac92..96df9e901 100644
-> --- a/drivers/hwmon/surface_fan.c
-> +++ b/drivers/hwmon/surface_fan.c
-> @@ -9,6 +9,7 @@
->  #include <linux/hwmon.h>
->  #include <linux/kernel.h>
->  #include <linux/module.h>
-> +#include <linux/pm.h>
->  #include <linux/surface_aggregator/device.h>
->  #include <linux/types.h>
->  
-> @@ -18,15 +19,32 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
->  	.command_id      = 0x01,
->  });
->  
-> +SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-> +	.target_category = SSAM_SSH_TC_FAN,
-> +	.command_id      = 0x0b,
-> +});
-> +
-> +struct surface_fan {
-> +	struct ssam_device *sdev;
-> +	struct device *hdev;
-> +	u16 min_rpm;
-> +	bool has_fan_min;
-> +};
-> +
->  static int surface_fan_hwmon_read(struct device *dev,
->  				  enum hwmon_sensor_types type, u32 attr,
->  				  int channel, long *val)
->  {
-> -	struct ssam_device *sdev = dev_get_drvdata(dev);
-> +	struct surface_fan *fan = dev_get_drvdata(dev);
->  	int ret;
->  	__le16 value;
->  
-> -	ret = __ssam_fan_rpm_get(sdev, &value);
-> +	if (attr == hwmon_fan_min) {
-> +		*val = fan->min_rpm;
-> +		return 0;
-> +	}
-> +
-> +	ret = __ssam_fan_rpm_get(fan->sdev, &value);
->  	if (ret)
->  		return ret;
->  
-> @@ -35,14 +53,51 @@ static int surface_fan_hwmon_read(struct device *dev,
->  	return 0;
->  }
->  
-> +static int surface_fan_hwmon_write(struct device *dev,
-> +				   enum hwmon_sensor_types type, u32 attr,
-> +				   int channel, long val)
-> +{
-> +	struct surface_fan *fan = dev_get_drvdata(dev);
-> +	__le16 value;
-> +	int ret;
-> +
-> +	if (!fan->has_fan_min)
-> +		return -EOPNOTSUPP;
+> Yes, the kernel community doesn't accept anonymous or handle-based
+> contributions -- the Signed-off-by tag needs to use a standard personal name.
+>
+> Also, please avoid top-posting on the mailing list.
 
-This should be covered in is_visible(): The attribute should not be
-visible if not supported. Unless I am missing something this already
-happens, making this code unnecessary.
-
-> +
-> +	if (val < 0 || val > U16_MAX)
-> +		return -EINVAL;
-
-Subsystem preference is to clamp, not to return -EINVAL.
-
-Thanks,
-Guenter
+Got it, thanks. I'll fix both in v2.
