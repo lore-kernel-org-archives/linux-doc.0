@@ -1,68 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797194215;
-	b=aZFNhyfop8hZ+Y7ZvEiemCyGdMVLXHkZ0XMTVlBEMF3vtExn9uFGqXn7SfcVkVKeZhf4
-	 igg5PLbR5x/Lr54S1j2BZM5t8jMXpTJqsYJgnWose7vGJp/nE3zSplApTXAsKlctmMZFv
-	 tIEPaMbmzwodbLb/7XOpX3+SkhFbPLaT+1LJUp7eV51ZfDUSlBJHPJdBN8nH1JhcO9Rii
-	 nBypev/uh5yyvv3IGR0ComQ2O1Cj2ad3JF9pZRTw7nUXn6pt9nRHagym8Jihs0C/m3uMW
-	 rlh6bBEG9ctKoHkFpZIcurWthY5kB2DEwqEd4o5Y1pk4ycNg59AxBd7k68cXE+6o5WQ==
+	t=1797197094;
+	b=V6CYi9OkknOv2mIxfGB5vhvLT6162pRPwksADC6Y1YA9c3eVn/2V58RRxofDYLq/rq3i
+	 PvT4oGFJo5p0SDDEHsPoU4PSkZXooM4prvNprMNcChPBUArW/UYMbgfNHbiub8CiAveBl
+	 yWrbeVh1Ikb9EA5G4eLHWH6Uy3Y02G+y+tM0E5h9nEoo+9/7Q5tAqKgwPgtZd8EOXy18T
+	 uXFk+S/JmWBJr+EW7Na7XkBCW8Y6S1q0awmI4VWPWV+IZlRnWLXcJ3VpTZjV2Fr76fvMo
+	 gzG6krLujiRrDo1R973NuZ9R7FN6orj7Q6h8wzPoX1J9u2LiVZoJ8kWInJBIZ4WBfnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197094;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=F6xKsNoSRp7iUYYoUVNZM6S/0XFFaAZEJjyJMNdQBbM=;
-	b=A62YgowAf9dgWn8PUW8htUzCSDj2eSzb0Mb86sSRXbt3/JxVBmgid6O9qtcxgF1P0CHh
-	 aM//Xup3pH7noFt3W58aZxmMAZ37nPhSRz6VQqtSpx4FJBb5dI7gwCfcXwMjxTW5KaBA4
-	 uGy8uFYMqz4pvYcmKdlRn4sTSgNWEVVITP/IblUBIillQJbxRZ1aDusLyK512lXyWCCsS
-	 +ra1Vwcv7rpNchXPFWBhJ57uQQH2J09EUh9My/kqVVv7PmXFBRIuKnJBpQzBEFT5nw15t
-	 5U0MeKs7yskQjVW1SERyqFEQcXEsvkfMLkllTqiVyT2pxl4PE239UNF7KKOOzX1Z5Fg==
+	bh=j3cTRwBlrAJ44OR8XqAonLI9ND5oDRMHVBWHLYLFkr0=;
+	b=dljJOHtJdw+QN0w/3Ju8xW5gXn0CCBQtVF+uElMOdEmTcJKDioxa5AuTJyACtt6wMTww
+	 khq94lL0j0GPLXaYz1k+BN1Zt336Jw2+1BhJZ5V5Z0IP1o1bHsZuuJWMCaCmI5jpnxjWS
+	 g5/dXz9Mqa4YOGtUJ6ebbKn1HDY7G8Q9VaZT2yCrqHc7R4aucQrgKmyyswkxT3MQigjKl
+	 OdHBwvpE0frnYPG7cAIZgkl/99QGBmdTA8tf/YDn3mYD3Pnqgzj3EJwg13AFftzANn9Rw
+	 mHcEPEm2SAYf/aQzbuSSLVeGZ8qJtya/B4r9U1BNFTKTSOiFebBYjb9eRgyR9GVKxdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=muOnP0h0;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="o/wzDMVf";
 	arc=none smtp.remote-ip=80.241.56.151
 Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60C4606A31D;
-	Sun, 13 Dec 2026 20:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60C4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA49B606A31D;
+	Sun, 13 Dec 2026 21:24:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA49B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=muOnP0h0
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=o/wzDMVf
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jnZq65FMWz8scv;
-	Sun, 13 Dec 2026 21:36:50 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jnbtT4w3hz8v25;
+	Sun, 13 Dec 2026 22:24:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797194210;
+	t=1797197089;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=F6xKsNoSRp7iUYYoUVNZM6S/0XFFaAZEJjyJMNdQBbM=;
-	b=muOnP0h0e098YXTALJ9jaE0NlPBnfkwKlGyVszvZWYG2PiTRvkRj05YxNQyXJuwUuhygXX
-	mZG1xV+0ktAQz8Q3AAYS7JhmcqgOFqfWJWaUxOeYqijCzf7a1YSojZULyiFUclOjAQNF/v
-	hhGCKmMeJSeooRDhDbou1Jp6O5N6qq/oythuq7HkoCA3WBk6HB5LjAspBmX8T3KmPXVOYh
-	J/Zi4l8l3aj96y0xrHCAKP4HuV8e8hCva4MdktNJJGBYZz7kxtS/BFgPlzz19FMoat0D2v
-	YVSxbnPdY6gfQem+dB8C7iqbcrATaLFmVNdg3fyabV0ONVzWCKPg0UFO0vBn3A==
+	bh=j3cTRwBlrAJ44OR8XqAonLI9ND5oDRMHVBWHLYLFkr0=;
+	b=o/wzDMVfT8cEiPvpt62WU7GuFoLG6698HRkXGeexvLIqErR8yI5VSSzSOJM79C9y8nG0/S
+	B/zdbNuC0q5q5xfSZuNUHnrOyaGCsNzs9ebl75wr5S/5BCUsXUCSCRJ7eE3xy6k+i8FGr5
+	AfJPYTP2FTcj5j1fg8IU5eLgP+8cnhV7tHcvqII5xKHDW3p19YRD4qGTxuNBSi2/XkagaE
+	33kJNQCmNNAapMo8q5kTIDmmaCqYWtcYs+tfKlq5NzhRcdSmA9S16ffO5rcaoNxKwAEWZA
+	0Np22aIf0+1HcutbwzKGgS1aGq3hCS+jt3IMF1NbNNpEW90vihADOPGSgx8yrw==
 From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+To: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>
 Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	dmaengine@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] Documentation: dmaengine: remove needless dots
-Date: Sun, 13 Dec 2026 21:35:38 +0100
-Message-ID: <20261213203538.2756857-2-manuelebnerli@mailbox.org>
+Subject: [PATCH v4] docs: doc-guide: add hint to review patch
+Date: Sun, 13 Dec 2026 22:23:50 +0100
+Message-ID: <20261213212350.2761349-2-manuelebnerli@mailbox.org>
 X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -74,48 +71,49 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: 5jzu93rk3h64rxkjyeqqhipgaxk9zbt6
-X-MBO-RS-ID: eeec041f84e11c0abdc
+X-MBO-RS-META: o1pisrqxcushom14qd4nob34f8bku6ea
+X-MBO-RS-ID: c0a0c01a253afcf0913
 
-Remove '...' three times.
+For the case of a duplicate patch, review the other patch instead of
+sending own patch.
 
-Fixes: 179a214e9e98 ("dmaengine: doc: ReSTize dmatest doc")
 Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
 ---
- Documentation/driver-api/dmaengine/dmatest.rst | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[v4]
+ Extend the patch to make more sense
 
-diff --git a/Documentation/driver-api/dmaengine/dmatest.rst b/Documentation/driver-api/dmaengine/dmatest.rst
-index e2a63cefd7..847ae1ace5 100644
---- a/Documentation/driver-api/dmaengine/dmatest.rst
-+++ b/Documentation/driver-api/dmaengine/dmatest.rst
-@@ -42,7 +42,7 @@ Example of usage::
+[v3]
+ https://lore.kernel.org/all/20261125172345.1617191-1-manuelebnerli@mailbox.org/
+ I accidentally built [v2] on top of [v1]. Merge both into [v3]
+ shorten sentence (Jonathan Corbet)
+
+[v2]
+ https://lore.kernel.org/all/20261119055403.1294471-2-manuelebnerli@mailbox.org/
+ 'send review' -> 'review and send reviewed tag' (Jonathan Corbet)
+ 'applied ' +'to next'
+
+[v1]
+ https://lore.kernel.org/all/20261116082209.1100175-2-manuelebnerli@mailbox.org/
+---
+ Documentation/doc-guide/contributing.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/doc-guide/contributing.rst b/Documentation/doc-guide/contributing.rst
+index 46a44b39d6..e3dfdf3ea2 100644
+--- a/Documentation/doc-guide/contributing.rst
++++ b/Documentation/doc-guide/contributing.rst
+@@ -128,8 +128,9 @@ looked like this::
  
-     % modprobe dmatest timeout=2000 iterations=1 channel=dma0chan0 run=1
+ The entire process only took a few minutes.  Of course, I then found that
+ somebody else had fixed it in a separate tree, highlighting another lesson:
+-always check linux-next to see if a problem has been fixed before you dig
+-into it.
++always check lore.kernel.org to see if a problem has been fixed before you dig
++into it.  If the patch you found hasn't been applied to linux-next yet review it.
++This helps getting the patch applied, so your effort is not in vain after all.
  
--...or::
-+or::
- 
-     % modprobe dmatest
-     % echo 2000 > /sys/module/dmatest/parameters/timeout
-@@ -50,7 +50,7 @@ Example of usage::
-     % echo dma0chan0 > /sys/module/dmatest/parameters/channel
-     % echo 1 > /sys/module/dmatest/parameters/run
- 
--...or on the kernel command line::
-+or on the kernel command line::
- 
-     dmatest.timeout=2000 dmatest.iterations=1 dmatest.channel=dma0chan0 dmatest.run=1
- 
-@@ -102,7 +102,7 @@ Example::
-     % modprobe dmatest run=1 iterations=42 wait=1
-     % modprobe -r dmatest
- 
--...or::
-+or::
- 
-     % modprobe dmatest run=1 iterations=42
-     % cat /sys/module/dmatest/parameters/wait
+ Other fixes will take longer, especially those relating to structure
+ members or function parameters that lack documentation.  In such cases, it
 -- 
 2.56.0
 
