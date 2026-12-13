@@ -1,103 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152081;
-	b=grRPTiWFd+vDutztAEG+IUEqKTonsNaAEzj0BoE1pSAMSf/sB2L/9ffxi965qVH/4/26
-	 OasM37yVuJFOptHpQ2MYzLF5J4RqnkauPL3nxobzDqsuHRYcKvkZF9IWV0m+5XjdTbdO+
-	 w98xRwRJ3yWWN1BZZ/dxIQqKlxuPlryPKIcixOkaWFrlIi7boASKk6sYdZeXNpnyNqBLG
-	 GcYVmYI6jEfjEr9Jh7kWs41YrJoRP9ve5+doRlr6lvOaDsXVe63jDIDfS3o+fN/XzdPiI
-	 b83NC6vIh9U0I8AJtMRKYn+J51JwKzuGbG45JM7xmjZx1fUYRK2L1IQHKTV+hUfnQxQ==
+	t=1797157923;
+	b=cYoYCX6QzK5nYrKIfZr1X7clxCEk2BwnfNkSnR+yBeRUmC14hoHVidNDZUgkhDF+uBmM
+	 PJrfaMmlI7tmO6K7ZN/DkzPzSO+GmIPXInZyHKdmKa0c1iuS4tkHXlDUPl3Hg4d77dFJN
+	 XAfQEnnl9XZQQuffxxehRlGsvvCW7NlOu7+fGVkRZ4qM6Go/sm009tjNA34ht9m0O4Z9c
+	 piB+jLotCQHzkN9CIFls9vK4mMMgLaSyYoF1GaTrqklu9MzzWFDOezwnCSKMG/3vkYMHN
+	 E95Hs9pnQssX3kixtwg1YngHRVboa9CoXy/y+9h7YkVVVxLYjd+CjaASVgB6h/BfAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152081;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
-	b=nvoQyy2pcJZKRDSvhkRSTVplodVetor0h11x58xFgWMmv8eb4FDdvMfzGbsxIOcE2M/2
-	 IawY2Die5WzVe+m145DjNsy9hAEqzGFTbYwgM1b/7A3gigMI8FS/UZ03EZeEW2oSRP/gv
-	 fFRe4+ND5EbABqGAqkOASrweTJvkzh/Ofbd7wpTdqJR3NTff2DaLLdk/kL4hAv8R4Fnu2
-	 AahKrlZn6coWgXDwy33k9p8R+Km4se8nqtUiG/s6uxzcp4dKbQpi73IseDnSfCMCq76pF
-	 8WD3qj7qpa6LrQqHHkvwsHkX8erZOR8efNmKtgHvKOdoSGsCE72G7/0pv8dKjYMQDkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157923;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=icLgO28k5QAOBqIB3f6lY1fEgp9ttRtpfS7lSbRq634=;
+	b=FmIONzhPx0NinzZPqCoB0irN26IidEJlWlA0SvBitaSduLjBliDbs6TRvXThnkaze4K4
+	 T8WFF7P4Fs6aCy2R8ZbDlKXFn4pil6rKq0iKfR7IX1NB722iNrM+f3RnXpzhxVmXNt+AO
+	 Ab9w9O4fFp5hohfoKl2iJ9bzlDivpmhDg0Us0ggFxB+buvhE98UJQ3NsfP9JCVI1jNaBW
+	 hI1foeFZtNs9uKMFBE+rlSZDmDG/bXZpGXk3RSjb25cWbCVU2uzrmn6lMo5brCFIkJgkt
+	 4wBxMRf07mxn4a70oSp/HBZO3yj9ypn8/vnlhbuscBaohGv2qciU4I5P+bJSOhzdLVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bvFt7o9g;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DEE606A329
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 08:54:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09DEE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bvFt7o9g
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso966270a12.2
-        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 00:54:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797152079; x=1797756879; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
-        b=bvFt7o9g9SYWWVUOQE1Xo8CtKZL3R88YttmVnoR+djCyDXjwA886c+xTCeSljdH0A3
-         yelA6dgu3gjxyU4ZZcKwW1tUkL4Jz5UiLlZ6390cASGbhYzu8bZ71oFc1IwndR5YiG9j
-         BnYCwT32SmidrsyRu0PR7Q9mAvzKnGVSYV4moLvZfMWPFnpEok4cpP6r3r+ISp2dVxyt
-         CmgjEUpElE0Te6ui1ysIsCpcp0m1FVbgg1zb+JAz8MB0F7kf5M0YYBW1IbpRM5VzTPAZ
-         2qD/NPzRqno4AU38LjgBbqtvCzKAhSz8+P2EO5VWNLkTmi7Q6XKQdCQ4nmEIQ0bY7L3M
-         AE6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152079; x=1797756879;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
-        b=vbNPiUZfUgta1PW15+srbB5w2dlGak+fTGuwp9HNeHo0WKrj2/xtwz+b5v+wTz/JFv
-         b5NFuFxjRkgBYcnRyGYH9jT8qPZ4YZ/gu9ctdSYCYDAguej+wQhstoJeW+EOUVN/Hqme
-         EnMMf6tGytzhm543mzq3D0AFeYpjjYFFJlqbM9CBVXCm6ba+3mF3opSOufsqZjiVrL+r
-         Vau+PNPR4CGOoRo5lGPU444h5iRJ0Ykoq02Pa2oqUfTgAvQVqyL199ALGqHItz6k01LE
-         lJDJt/JQHVmjLRn3i1sgdAQelE2SDlOSxvqssG1miKGoSlzzfQDxOYco6XQpa19KWshB
-         Py+A==
-X-Forwarded-Encrypted: i=1; AL+hErF5Ilo09XEpTFHjolWQRs/yhLjq5MDbGuY7Rc3FFdcpFH0YVDso5qzFil3oFCxfa0BXfl2cwqWqWKY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87uDRMgS2ezAYJ9WB4Vs+NHEiItHV5XMUxIiVYJZbgawWxrr7v
-	UklaM8boVzO1AtzffrjGMxhb/qvcPTZ4wNJRT9xddxADmxfruKEMMlqBCIRFElWooeg=
-X-Gm-Gg: AZFdTZeX75hFGwl+dfcDpU3j9FmWQw7Tp1kHFcIUc+PuLYg8kK2Wp4x8wOa8+LhnYgy
-	5c4pUTGxXxIsXyXXFE6RH8c2Q8zWnTjwt0zoaTmAHaRmPrzjZDLMTFjuLQJR/mpt5WrNQTIaJy1
-	PIre0lOXmv4jYRXgr9Iw4y2QQR7O/xdw6ngmsZmYsVPwlRHdWjHte5fOWfi1ywaV4KaymIuLq2F
-	5ZTV7sWrDg5lMr36qE4aAL+Ed/zgMpKfvd7ZXj1g4bTfdmsnZRao4OCV7mi3UpMy74w5J8ftfqz
-	0xpd2FuByc6sSJ7IvKq9COynCNBg0fZv/xnsNE3XLTBh18l2KM5thq4xOqXeLP/wYg8dIUQNglx
-	yq105RunknUD+hXvATDv2QNZgmJeOcxzeAzz+5+FAu3Cv9vh1b33FbCG652Uzs4VaUZkqWJEE6V
-	1vRwe2WPC1ZmVo47aYmH3daW7Q/ufFx8jE20JKMWH/LYtkPotaEnb20TT1LElSjj0U0ajGVvh9d
-	o02yNVC+rjPYH/P3jTWMQ5SwmsOp15N7U5b2OTSuPEnji/i2BKTcngbWaIFgSmhJ6poiYVQ+TFB
-	cwiMULJawPi6mAbEfRbpvcSvUvjhTlR6T38Lb1QjuFdl80FchtUhHzCqmbQm
-X-Received: by 2002:a05:6a21:9198:b0:41e:a0c0:1235 with SMTP id adf61e73a8af0-42341a26191mr2332136637.49.1797152078991;
-        Sun, 13 Dec 2026 00:54:38 -0800 (PST)
-Received: from G6L4RL2QG9 ([2409:8a00:1832:bc00:ad4b:597b:c231:2a99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm704374a12.28.2026.12.13.00.54.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 00:54:38 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Hildenbrand <david@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 3/3] Documentation/mm: generalize vmemmap optimization documentation
-Date: Sun, 13 Dec 2026 16:54:01 +0800
-Message-ID: <20261213085404.18807-4-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261213085404.18807-1-songmuchun@bytedance.com>
-References: <20261213085404.18807-1-songmuchun@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56FF606A329;
+	Sun, 13 Dec 2026 10:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56FF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+Received: from simon-Latitude-5450.cni.e-technik.tu-dortmund.de ([129.217.186.60])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BDAUwpn017176
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 11:31:12 +0100 (CET)
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v9 3/4] net: bql: provide support for dql coalescing for software interfaces
+Date: Sun, 13 Dec 2026 11:30:50 +0100
+Message-ID: <20261213103051.48342-4-simon.schippers@tu-dortmund.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
+References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,703 +65,309 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hugepage Vmemmap Optimization (HVO) is no longer specific to HugeTLB. The
-same shared-vmemmap scheme is also used by device DAX for ZONE_DEVICE
-memory, and the implementation now provides two interfaces: section-based
-and folio-based. Documentation/mm/vmemmap_dedup.rst still describes the
-optimization from the HugeTLB point of view and does not cover this common
-framework.
+Make DQL completion coalescing usable by BQL.
 
-Replace it with Documentation/mm/vmemmap-optimization.rst. The new
-document covers the shared vmemmap layout, the optimization threshold,
-the restore path, both interfaces and their locking and TLB-flush rules,
-and the architecture and hardware requirements for enabling HVO. The
-interfaces and helpers are also documented with kernel-doc comments
-included through a reference section.
+netdev_tx_completed_queue_batched() is the counterpart of
+netdev_tx_completed_queue() for queues that complete one packet at a time.
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Drivers opt in by calling netif_set_bql_coalesce_usecs() before
+register_netdevice(). It sets the window on all TX queues and the new
+dev->bql_coal bit. Only then is byte_queue_limits/coal_usecs created,
+through which the window can be changed per queue. On such devices
+byte_queue_limits/limit is read-only, as a raised limit could keep a
+held-back batch from waking a stopped queue.
+
+Writing 0 to coal_usecs, or setting stall_thrs, also resets the step of
+dql_completed_batched() to 1, so that this takes effect with the next
+completion, not only after the next flush. An smp_mb() between the setting
+and the reset pairs with one in __dql_completed_batched(), so that a
+concurrent flush either sees the new setting or stores its step before the
+reset.
+
+Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 ---
-v2:
-- Rewrite the locking and deferred TLB flush rules for pteify,
-  optimize, and restore separately (suggested by Sashiko)
-- Drop the stale vm/vmemmap_dedup entry from Documentation/.renames.txt
-- Introduce the vmemmap concept in the introduction, add a reference to
-  memory-model.rst, and state that the optimization only applies to the
-  sparse vmemmap
-- Add kernel-doc comments and a reference section for the vmemmap
-  optimization interfaces
----
- Documentation/.renames.txt                |   1 -
- Documentation/mm/index.rst                |   2 +-
- Documentation/mm/vmemmap-optimization.rst | 268 ++++++++++++++++++++++
- Documentation/mm/vmemmap_dedup.rst        | 207 -----------------
- MAINTAINERS                               |   2 +-
- include/linux/vmemmap-optimization.h      |  33 ++-
- mm/hugetlb_vmemmap.c                      |   2 +-
- mm/vmemmap-optimization.c                 |  22 +-
- 8 files changed, 322 insertions(+), 215 deletions(-)
- create mode 100644 Documentation/mm/vmemmap-optimization.rst
- delete mode 100644 Documentation/mm/vmemmap_dedup.rst
+ .../ABI/testing/sysfs-class-net-queues        | 20 ++++
+ .../networking/net_cachelines/net_device.rst  |  1 +
+ include/linux/netdevice.h                     | 63 +++++++++++++
+ net/core/net-sysfs.c                          | 93 ++++++++++++++++++-
+ 4 files changed, 175 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/.renames.txt b/Documentation/.renames.txt
-index d729cea34a70..b01800f61a1a 100644
---- a/Documentation/.renames.txt
-+++ b/Documentation/.renames.txt
-@@ -1126,7 +1126,6 @@ vm/unevictable-lru mm/unevictable-lru
- vm/userfaultfd admin-guide/mm/userfaultfd
- vm/vmalloc mm/vmalloc
- vm/vmalloced-kernel-stacks mm/vmalloced-kernel-stacks
--vm/vmemmap_dedup mm/vmemmap_dedup
- vm/zsmalloc mm/zsmalloc
- vm/zswap admin-guide/mm/zswap
- watch_queue core-api/watch_queue
-diff --git a/Documentation/mm/index.rst b/Documentation/mm/index.rst
-index e9ae5cd82163..211fcdcbef6e 100644
---- a/Documentation/mm/index.rst
-+++ b/Documentation/mm/index.rst
-@@ -76,5 +76,5 @@ documentation, or deleted if it has served its purpose.
-    transhuge
-    unevictable-lru
-    vmalloced-kernel-stacks
--   vmemmap_dedup
-+   vmemmap-optimization
-    zsmalloc
-diff --git a/Documentation/mm/vmemmap-optimization.rst b/Documentation/mm/vmemmap-optimization.rst
-new file mode 100644
-index 000000000000..9c84412804b7
---- /dev/null
-+++ b/Documentation/mm/vmemmap-optimization.rst
-@@ -0,0 +1,268 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================
-+Vmemmap optimization
-+====================
-+
-+The ``struct page`` structures are used to describe physical base page frames.
-+By default, there is a one-to-one mapping from a page frame to its corresponding
-+``struct page``. See Documentation/mm/memory-model.rst for how the memory
-+models define this mapping.
-+
-+When the sparse vmemmap (``CONFIG_SPARSEMEM_VMEMMAP``) is used, the ``struct
-+page`` structures are arranged in a virtually contiguous array indexed by the
-+page frame number; this array is the vmemmap. Vmemmap optimization reduces the
-+memory used by this array: when several ``struct page`` structures describe
-+pages whose metadata is identical, the corresponding vmemmap entries can share
-+a single backing page instead of keeping a private copy for each of them. It
-+only applies to the sparse vmemmap, because it works by remapping the physical
-+pages backing the virtual array.
-+
-+This document describes the common vmemmap optimization framework. It currently
-+covers hugepage vmemmap optimization (HVO), the only implemented optimization
-+family.
-+
-+Hugepage Vmemmap Optimization (HVO)
-+===================================
-+
-+When huge pages, or large compound pages, are used, they consist of multiple
-+base-page-sized pages. For each base page, there is a corresponding
-+``struct page``. However, only a few ``struct page`` structures contain unique
-+information about the huge page.
-+
-+For the remaining tail ``struct page`` structures, the information that must be
-+preserved is limited to fields such as ``->compound_info`` and ``->flags``. The
-+former identifies the head page, while the latter carries information such as
-+the zone/node. For huge pages of the same order in the same zone, these tail
-+``struct page`` structures can be initialized identically.
-+
-+To save memory, HVO remaps redundant tail vmemmap entries for huge pages to a
-+shared backing page. This optimization is referred to as Hugepage Vmemmap
-+Optimization (HVO).
-+
-+HVO does not change the layout or contents of the huge page itself. It only
-+changes the physical pages backing the vmemmap area that describes the huge
-+page. The virtual addresses of the tail ``struct page`` objects still exist,
-+but they are backed by a shared page.
-+
-+The optimization is only applied when the size of ``struct page`` is a power of
-+two. In this case, ``compound_head()`` can derive the head page from a tail page
-+using ``->compound_info`` and the tail page address. This allows us to remap the
-+tail pages of the vmemmap to a shared page.
-+
-+The first vmemmap page of an optimized huge page stays private and writable.
-+It contains the ``struct page`` structures that hold the unique information
-+about the huge page. The remaining vmemmap pages describe tail pages only and
-+can be replaced by the shared page.
-+
-+The shared page is mapped writable by the runtime remapping path. A lockless
-+get of a page reference can read a non-zero refcount before the remap and
-+attempt its atomic update after it. The refcount of a tail page is zero, so the
-+update fails without changing the page. Nothing else may write to the shared
-+page: it is shared by all huge pages of the same size in the zone, and a stray
-+write would corrupt all of them.
-+
-+Mappings created by the section-based interface are read-only, to catch
-+illegal writes. For pages optimized at boot, nothing can do a lockless get on
-+them before they are handed to the huge page allocator.
-+
-+Before optimization
-+-------------------
-+
-+Let's take a system with a 2 MB huge page, a base page size of 4 KB, and a
-+64-byte ``struct page`` as an example. The 512 ``struct page`` structures for
-+the huge page occupy eight base pages of vmemmap. In the diagrams below, pages
-+0 to 7 in the vmemmap column are the base pages backing the vmemmap area, not
-+the base pages that form the huge page. Here is how things look before
-+optimization::
-+
-+ 2 MB huge page                 vmemmap pages (8 pages)      backing pages (8 pages)
-+ +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
-+ |           |                     |     0     | -------------> |     0     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     1     | -------------> |     1     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     2     | -------------> |     2     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     3     | -------------> |     3     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     4     | -------------> |     4     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     5     | -------------> |     5     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     6     | -------------> |     6     |
-+ |           |                     +-----------+                +-----------+
-+ |           |                     |     7     | -------------> |     7     |
-+ |           |                     +-----------+                +-----------+
-+ |           |
-+ |           |
-+ |           |
-+ +-----------+
-+
-+After optimization
-+------------------
-+
-+We remap the tail pages (page 1 to page 7) of the vmemmap to a shared page for
-+that zone and huge page order.
-+
-+Here is how things look after remapping::
-+
-+ 2 MB huge page                 vmemmap pages (8 pages)      private backing page
-+ +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
-+ |           |                     |     0     | -------------> |     0     |
-+ |           |                     +-----------+       RW       +-----------+
-+ |           |                     |     1     | ------┐
-+ |           |                     +-----------+       |
-+ |           |                     |     2     | ------┼
-+ |           |                     +-----------+       |
-+ |           |                     |     3     | ------┼        +----------------------+
-+ |           |                     +-----------+       |  RO    | A single page shared |
-+ |           |                     |     4     | ------┼------> | by same-zone huge    |
-+ |           |                     +-----------+       |        | pages of the same    |
-+ |           |                     |     5     | ------┼        | order.               |
-+ |           |                     +-----------+       |        +----------------------+
-+ |           |                     |     6     | ------┼
-+ |           |                     +-----------+       |
-+ |           |                     |     7     | ------┘
-+ |           |                     +-----------+
-+ |           |
-+ |           |
-+ |           |
-+ +-----------+
-+
-+The diagram shows a section-based mapping, where the shared page is read-only.
-+The runtime remapping path maps the shared page writable instead, as described
-+above.
-+
-+Optimization threshold
-+----------------------
-+
-+HVO must keep one vmemmap page private and writable for each optimized huge
-+page. A huge page is therefore potentially optimizable only when its ``struct
-+page`` array occupies at least two base pages of vmemmap space. If the whole
-+array fits in one vmemmap page, there is no extra vmemmap page that HVO can
-+remap. The kernel expresses this threshold as
-+``VMEMMAP_OPTIMIZATION_MIN_ORDER``.
-+
-+The threshold depends on the base page size and ``struct page`` size. In the
-+4 KB base-page and 64-byte ``struct page`` example above, one vmemmap page
-+contains 64 ``struct page`` structures and describes 64 base pages, or 256 KB
-+of memory. The first size at which HVO can remap any vmemmap backing page is
-+therefore 128 base pages, or 512 KB, because the corresponding ``struct page``
-+array occupies two 4 KB vmemmap pages.
-+
-+For huge pages above this threshold, the memory saved is roughly the number of
-+vmemmap pages used by the ``struct page`` array minus the one private page. In
-+the 2 MB example above, the 512 ``struct page`` structures occupy eight 4 KB
-+vmemmap pages, so HVO can remap seven vmemmap backing pages to the shared page.
-+
-+Whether such a huge page is actually optimized also depends on kernel
-+configuration, architecture support, runtime enablement, and whether the
-+vmemmap backing pages can be safely remapped.
-+
-+Restoring vmemmap
-+-----------------
-+
-+When an HVO-optimized huge page is returned to the buddy allocator, the full
-+vmemmap coverage has to be restored because the individual base pages may later
-+be used independently. This restoration requires allocating vmemmap backing
-+pages again, so HVO trades memory savings for additional work on some huge page
-+allocation and free paths.
-+
-+HVO interfaces
-+--------------
-+
-+HVO has two interfaces. They differ in when the vmemmap is remapped: while the
-+vmemmap is being populated, or at runtime on an existing folio. Both interfaces
-+establish the state reported by ``folio_test_vmemmap_optimized()``.
-+
-+Section-based vmemmap optimization
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Section-based optimization decides whether a memory section is optimizable
-+before its vmemmap is populated. The compound page order is recorded in
-+``struct mem_section`` (``compound_page_order``) and set with
-+``section_set_compound_order_range()``.
-+
-+Subsequent vmemmap population then maps the optimizable tail entries to the
-+per-zone shared page, so no private metadata is allocated for them.
-+
-+Folio-based vmemmap optimization
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+Folio-based optimization remaps the vmemmap of an existing folio at runtime.
-+
-+* ``vmemmap_optimize_folio()`` remaps the tail vmemmap entries of a folio to
-+  the shared page and returns the displaced backing pages to the caller for
-+  freeing.
-+* ``vmemmap_free_page_list()`` frees the vmemmap backing pages returned by
-+  ``vmemmap_optimize_folio()``.
-+* ``vmemmap_restore_folio()`` allocates private backing pages and remaps the
-+  shared tail entries back.
-+* ``vmemmap_pteify_folio()`` converts PMD mappings covering the folio's vmemmap
-+  into PTE mappings before a remap.
-+
-+Remap operations are serialized with ``vmemmap_remap_rwsem``. The locking
-+and deferred TLB flush rules differ between the interfaces:
-+
-+* ``vmemmap_pteify_folio()`` requires the write lock. With
-+  ``VMEMMAP_DEFER_TLB_FLUSH``, the caller must flush the TLB after all
-+  pteify operations are complete and before any remapping starts, while
-+  still holding the write lock.
-+
-+* ``vmemmap_optimize_folio()`` requires the lock to be held, either for
-+  read or write. With ``VMEMMAP_DEFER_TLB_FLUSH``, the lock must remain
-+  held until the TLB is flushed after the last optimize operation.
-+
-+* ``vmemmap_restore_folio()`` takes the lock internally for read. With
-+  ``VMEMMAP_DEFER_TLB_FLUSH``, the caller must flush the TLB after all
-+  restore operations are complete, without holding the lock.
-+
-+Code outside the vmemmap optimization code that modifies the ``struct page``
-+contents of a frozen folio with a zero refcount must serialize with these remaps
-+as well. It must hold ``vmemmap_remap_rwsem`` for write, for example with
-+``guard(vmemmap_remap)()``. ``vmemmap_optimize_folio()`` copies the vmemmap
-+page containing the head ``struct page`` of a folio whose refcount is zero, so
-+an unsynchronized write could be lost.
-+
-+Architecture support
-+--------------------
-+
-+An architecture enables HVO by:
-+
-+* Using the ``SPARSEMEM_VMEMMAP`` memory model. HVO requires the virtually
-+  mapped memmap because it remaps vmemmap pages.
-+* Selecting ``ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP`` to enable HVO for HugeTLB,
-+  and/or ``ARCH_WANT_OPTIMIZE_DAX_VMEMMAP`` to enable it for ZONE_DEVICE
-+  memory. These opt-ins enable ``CONFIG_VMEMMAP_OPTIMIZATION``, which provides
-+  the generic vmemmap remapping code.
-+* Implementing ``vmemmap_populate()`` on top of the generic
-+  ``vmemmap_populate_basepages()`` and ``vmemmap_populate_hugepages()``
-+  helpers.
-+* Calling ``section_vmemmap_optimization_disable()`` from a custom
-+  ``vmemmap_populate()`` path that cannot populate optimizable sections.
-+* Placing the vmemmap base so that ``pfn_to_page(0)`` is aligned to
-+  ``MAX_FOLIO_VMEMMAP_ALIGN``. Architectures that choose the vmemmap virtual
-+  address themselves can use ``MAX_FOLIO_VMEMMAP_ALIGN`` to align it.
-+
-+Section-based optimization has no special hardware requirement. It installs
-+the vmemmap PTEs while the vmemmap is being populated, before the section is
-+exposed to concurrent access.
-+
-+Folio-based optimization replaces a valid vmemmap page-table entry with another
-+valid entry at runtime, while the vmemmap may be accessed concurrently. The
-+hardware must allow such a direct replacement, including a changed output
-+address, without a break-before-make sequence. Architectures that require a
-+break-before-make sequence for such changes cannot use the folio-based interface,
-+because the vmemmap cannot be made temporarily invalid while it is in use.
-+
-+Consequently, ``ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP`` requires the direct
-+replacement capability, because HugeTLB uses the folio-based interface at
-+runtime. ``ARCH_WANT_OPTIMIZE_DAX_VMEMMAP`` only uses the section-based
-+interface and does not require it.
-+
-+Reference
-+---------
-+
-+.. kernel-doc:: mm/vmemmap-optimization.c
-+.. kernel-doc:: include/linux/vmemmap-optimization.h
-diff --git a/Documentation/mm/vmemmap_dedup.rst b/Documentation/mm/vmemmap_dedup.rst
-deleted file mode 100644
-index 55af722b3607..000000000000
---- a/Documentation/mm/vmemmap_dedup.rst
-+++ /dev/null
-@@ -1,207 +0,0 @@
--.. SPDX-License-Identifier: GPL-2.0
--
--=========================================
--A vmemmap diet for HugeTLB and Device DAX
--=========================================
--
--HugeTLB
--=======
--
--This section is to explain how Hugepage Vmemmap Optimization (HVO) for HugeTLB
--works.
--
--The ``struct page`` structures are used to describe a physical page frame. By
--default, there is a one-to-one mapping from a page frame to its corresponding
--``struct page``.
--
--HugeTLB pages consist of multiple base page size pages and is supported by many
--architectures. See Documentation/admin-guide/mm/hugetlbpage.rst for more
--details. On the x86-64 architecture, HugeTLB pages of size 2MB and 1GB are
--currently supported. Since the base page size on x86 is 4KB, a 2MB HugeTLB page
--consists of 512 base pages and a 1GB HugeTLB page consists of 262144 base pages.
--For each base page, there is a corresponding ``struct page``.
--
--Within the HugeTLB subsystem, only the first 4 ``struct page`` are used to
--contain unique information about a HugeTLB page. ``__NR_USED_SUBPAGE`` provides
--this upper limit. The only 'useful' information in the remaining ``struct page``
--is the compound_info field, and this field is the same for all tail pages.
--
--By removing redundant ``struct page`` for HugeTLB pages, memory can be returned
--to the buddy allocator for other uses.
--
--Different architectures support different HugeTLB pages. For example, the
--following table is the HugeTLB page size supported by x86 and arm64
--architectures. Because arm64 supports 4k, 16k, and 64k base pages and
--supports contiguous entries, so it supports many kinds of sizes of HugeTLB
--page.
--
--+--------------+-----------+-----------------------------------------------+
--| Architecture | Page Size |                HugeTLB Page Size              |
--+--------------+-----------+-----------+-----------+-----------+-----------+
--|    x86-64    |    4KB    |    2MB    |    1GB    |           |           |
--+--------------+-----------+-----------+-----------+-----------+-----------+
--|              |    4KB    |   64KB    |    2MB    |    32MB   |    1GB    |
--|              +-----------+-----------+-----------+-----------+-----------+
--|    arm64     |   16KB    |    2MB    |   32MB    |     1GB   |           |
--|              +-----------+-----------+-----------+-----------+-----------+
--|              |   64KB    |    2MB    |  512MB    |    16GB   |           |
--+--------------+-----------+-----------+-----------+-----------+-----------+
--
--When the system boot up, every HugeTLB page has more than one ``struct page``
--structs which size is (unit: pages)::
--
--   struct_size = HugeTLB_Size / PAGE_SIZE * sizeof(struct page) / PAGE_SIZE
--
--Where HugeTLB_Size is the size of the HugeTLB page. We know that the size
--of the HugeTLB page is always n times PAGE_SIZE. So we can get the following
--relationship::
--
--   HugeTLB_Size = n * PAGE_SIZE
--
--Then::
--
--   struct_size = n * PAGE_SIZE / PAGE_SIZE * sizeof(struct page) / PAGE_SIZE
--               = n * sizeof(struct page) / PAGE_SIZE
--
--We can use huge mapping at the pud/pmd level for the HugeTLB page.
--
--For the HugeTLB page of the pmd level mapping, then::
--
--   struct_size = n * sizeof(struct page) / PAGE_SIZE
--               = PAGE_SIZE / sizeof(pte_t) * sizeof(struct page) / PAGE_SIZE
--               = sizeof(struct page) / sizeof(pte_t)
--               = 64 / 8
--               = 8 (pages)
--
--Where n is how many pte entries which one page can contains. So the value of
--n is (PAGE_SIZE / sizeof(pte_t)).
--
--This optimization only supports 64-bit system, so the value of sizeof(pte_t)
--is 8. And this optimization also applicable only when the size of ``struct page``
--is a power of two. In most cases, the size of ``struct page`` is 64 bytes (e.g.
--x86-64 and arm64). So if we use pmd level mapping for a HugeTLB page, the
--size of ``struct page`` structs of it is 8 page frames which size depends on the
--size of the base page.
--
--For the HugeTLB page of the pud level mapping, then::
--
--   struct_size = PAGE_SIZE / sizeof(pmd_t) * struct_size(pmd)
--               = PAGE_SIZE / 8 * 8 (pages)
--               = PAGE_SIZE (pages)
--
--Where the struct_size(pmd) is the size of the ``struct page`` structs of a
--HugeTLB page of the pmd level mapping.
--
--E.g.: A 2MB HugeTLB page on x86_64 consists in 8 page frames while 1GB
--HugeTLB page consists in 4096.
--
--Next, we take the pmd level mapping of the HugeTLB page as an example to
--show the internal implementation of this optimization. There are 8 pages
--``struct page`` structs associated with a HugeTLB page which is pmd mapped.
--
--Here is how things look before optimization::
--
--    HugeTLB                  struct pages(8 pages)         page frame(8 pages)
-- +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
-- |           |                     |     0     | -------------> |     0     |
-- |           |                     +-----------+                +-----------+
-- |           |                     |     1     | -------------> |     1     |
-- |           |                     +-----------+                +-----------+
-- |           |                     |     2     | -------------> |     2     |
-- |           |                     +-----------+                +-----------+
-- |           |                     |     3     | -------------> |     3     |
-- |           |                     +-----------+                +-----------+
-- |           |                     |     4     | -------------> |     4     |
-- |    PMD    |                     +-----------+                +-----------+
-- |   level   |                     |     5     | -------------> |     5     |
-- |  mapping  |                     +-----------+                +-----------+
-- |           |                     |     6     | -------------> |     6     |
-- |           |                     +-----------+                +-----------+
-- |           |                     |     7     | -------------> |     7     |
-- |           |                     +-----------+                +-----------+
-- |           |
-- |           |
-- |           |
-- +-----------+
--
--The first page of ``struct page`` (page 0) associated with the HugeTLB page
--contains the 4 ``struct page`` necessary to describe the HugeTLB. The remaining
--pages of ``struct page`` (page 1 to page 7) are tail pages.
--
--The optimization is only applied when the size of the struct page is a power
--of 2. In this case, all tail pages of the same order are identical. See
--compound_head(). This allows us to remap the tail pages of the vmemmap to a
--shared page. The head page is also remapped to a new page. This allows the
--original vmemmap pages to be freed.
--
--The shared page is mapped writable. A lockless get of a page reference can
--read a non-zero refcount before the remap and attempt its atomic update
--after it. The refcount of a tail page is zero, so the update fails without
--changing the page. Nothing else may write to the shared page: it is shared
--by all HugeTLB pages of the same size in the zone, and a stray write would
--corrupt all of them.
--
--HugeTLB pages whose vmemmap is optimized when the memmap is first set up at
--boot keep a read-only mapping of the shared page. Nothing can do a lockless
--get on them before they are handed to HugeTLB.
--
--Here is how things look after remapping::
--
--    HugeTLB                  struct pages(8 pages)                 page frame (new)
-- +-----------+ ---virt_to_page---> +-----------+   mapping to   +----------------+
-- |           |                     |     0     | -------------> |       0        |
-- |           |                     +-----------+                +----------------+
-- |           |                     |     1     | ------┐
-- |           |                     +-----------+       |
-- |           |                     |     2     | ------┼        +----------------------------+
-- |           |                     +-----------+       |        | A single, per-zone page    |
-- |           |                     |     3     | ------┼------> | frame shared among all     |
-- |           |                     +-----------+       |        | hugepages of the same size |
-- |           |                     |     4     | ------┼        +----------------------------+
-- |           |                     +-----------+       |
-- |           |                     |     5     | ------┼
-- |    PMD    |                     +-----------+       |
-- |   level   |                     |     6     | ------┼
-- |  mapping  |                     +-----------+       |
-- |           |                     |     7     | ------┘
-- |           |                     +-----------+
-- |           |
-- |           |
-- |           |
-- +-----------+
--
--When a HugeTLB is freed to the buddy system, we should allocate 7 pages for
--vmemmap pages and restore the previous mapping relationship.
--
--For the HugeTLB page of the pud level mapping. It is similar to the former.
--We also can use this approach to free (PAGE_SIZE - 1) vmemmap pages.
--
--Apart from the HugeTLB page of the pmd/pud level mapping, some architectures
--(e.g. aarch64) provides a contiguous bit in the translation table entries
--that hints to the MMU to indicate that it is one of a contiguous set of
--entries that can be cached in a single TLB entry.
--
--The contiguous bit is used to increase the mapping size at the pmd and pte
--(last) level. So this type of HugeTLB page can be optimized only when its
--size of the ``struct page`` structs is greater than **1** page.
--
--Device DAX
--==========
--
--The device-dax interface uses the same tail deduplication technique explained
--in the previous chapter, except when used with the vmemmap in
--the device (altmap).
--
--The following page sizes are supported in DAX: PAGE_SIZE (4K on x86_64),
--PMD_SIZE (2M on x86_64) and PUD_SIZE (1G on x86_64).
--
--The differences with HugeTLB are relatively minor.
--
--It only use 3 ``struct page`` for storing all information as opposed
--to 4 on HugeTLB pages.
--
--There's no remapping of vmemmap given that device-dax memory is not part of
--System RAM ranges initialized at boot. Thus the tail page deduplication
--happens at a later stage when we populate the sections.
--
--The mapping layout is the same as HugeTLB.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ff2c2118be79..b40ae4f070d0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17622,7 +17622,7 @@ L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
- F:	Documentation/mm/memory-model.rst
--F:	Documentation/mm/vmemmap_dedup.rst
-+F:	Documentation/mm/vmemmap-optimization.rst
- F:	arch/*/include/asm/sparsemem.h
- F:	include/asm-generic/memory_model.h
- F:	include/linux/vmemmap-optimization.h
-diff --git a/include/linux/vmemmap-optimization.h b/include/linux/vmemmap-optimization.h
-index 4cbf8eba8a0c..30233e2fb776 100644
---- a/include/linux/vmemmap-optimization.h
-+++ b/include/linux/vmemmap-optimization.h
-@@ -30,9 +30,19 @@ static inline bool vmemmap_optimizable_order(unsigned int order)
- }
+diff --git a/Documentation/ABI/testing/sysfs-class-net-queues b/Documentation/ABI/testing/sysfs-class-net-queues
+index 84aa25e0d14d1..de0732fd9102f 100644
+--- a/Documentation/ABI/testing/sysfs-class-net-queues
++++ b/Documentation/ABI/testing/sysfs-class-net-queues
+@@ -78,6 +78,8 @@ Description:
+ 		Indicates the current limit of bytes allowed to be queued
+ 		on this network device transmit queue. This value is clamped
+ 		to be within the bounds defined by limit_max and limit_min.
++		Read-only if the driver supports completion coalescing, see
++		coal_usecs.
  
- #ifdef CONFIG_VMEMMAP_OPTIMIZATION
--/* Defer safely batchable TLB flushes to the caller. */
-+/**
-+ * define VMEMMAP_DEFER_TLB_FLUSH - defer TLB flushes to the caller
-+ *
-+ * Defer safely batchable TLB flushes to the caller.
-+ */
- #define VMEMMAP_DEFER_TLB_FLUSH			BIT(0)
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/limit_max
+ Date:		November 2011
+@@ -97,6 +99,24 @@ Description:
+ 		queued on this network device transmit queue. Default value is
+ 		0.
  
-+/**
-+ * var vmemmap_remap_rwsem - serializes vmemmap remapping
-+ *
-+ * Protects vmemmap remapping and modifications to the &struct page
-+ * contents of a frozen folio.
-+ */
- extern struct rw_semaphore vmemmap_remap_rwsem;
- 
- static inline unsigned int section_compound_order(const struct mem_section *section)
-@@ -51,6 +61,16 @@ static inline void section_set_compound_order(struct mem_section *section,
- 	section->compound_page_order = order;
- }
- 
-+/**
-+ * section_set_compound_order_range - record compound order for sections
-+ * @pfn:	start PFN of the range.
-+ * @nr_pages:	number of pages in the range.
-+ * @order:	compound page order to record, or %0 to clear it.
-+ *
-+ * Record @order in the section metadata for every section fully covered by
-+ * [@pfn, @pfn + @nr_pages). The range must be aligned to section boundaries;
-+ * partial sections are ignored.
-+ */
- static inline void section_set_compound_order_range(unsigned long pfn,
- 		unsigned long nr_pages, unsigned int order)
- {
-@@ -124,9 +144,12 @@ static inline void vmemmap_remap_write_lock(void)
- static inline void vmemmap_remap_write_unlock(void)
- {
- }
--
- #endif /* CONFIG_VMEMMAP_OPTIMIZATION */
- 
-+/*
-+ * Guard that holds vmemmap_remap_rwsem for write. Use guard(vmemmap_remap)()
-+ * to serialize with vmemmap remapping.
-+ */
- DEFINE_LOCK_GUARD_0(vmemmap_remap,
- 		    vmemmap_remap_write_lock(), vmemmap_remap_write_unlock())
- 
-@@ -140,6 +163,12 @@ static inline bool vmemmap_optimizable_pfn(unsigned long pfn, unsigned int order
- 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
- }
- 
-+/**
-+ * folio_test_vmemmap_optimized - test whether a folio's vmemmap is optimized
-+ * @folio:	folio to test.
-+ *
-+ * Return: true if the vmemmap of @folio has been optimized, false otherwise.
-+ */
- static inline bool folio_test_vmemmap_optimized(const struct folio *folio)
- {
- 	const struct page *page = folio_page(folio, VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 5cf9c1ed970e..c5cbb9c3c0f7 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -6,7 +6,7 @@
++What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/coal_usecs
++Date:		December 2026
++KernelVersion:	7.5
++Contact:	netdev@vger.kernel.org
++Description:
++		Completion coalescing window for this transmit queue, in
++		microseconds. While it is non-zero, completions reported to BQL
++		are accumulated and the queue limit is only recalculated once
++		the window has elapsed or the accumulated count exceeds limit.
++		This is meant for software interfaces without a hardware
++		completion interrupt, whose completion routine therefore runs
++		once per packet. Writing 0 disables coalescing and restores a
++		limit recalculation on every completion. Only present if the
++		driver supports completion coalescing, which also sets the
++		default window. Held-back completions still count in inflight.
++		While stall_thrs is set, every completion checks the window,
++		which reads the clock and makes completions slower.
++
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/stall_thrs
+ Date:		Jan 2024
+ KernelVersion:	6.9
+diff --git a/Documentation/networking/net_cachelines/net_device.rst b/Documentation/networking/net_cachelines/net_device.rst
+index f11a78d95e326..73c5f72c79936 100644
+--- a/Documentation/networking/net_cachelines/net_device.rst
++++ b/Documentation/networking/net_cachelines/net_device.rst
+@@ -171,6 +171,7 @@ unsigned_long:1                     netns_immutable
+ unsigned_long:1                     fcoe_mtu
+ unsigned_long:1                     xdp_from_upper
+ unsigned_long:1                     bql                                                                 netdev_uses_bql(net-sysfs.c)
++unsigned_long:1                     bql_coal                                                            dql_attr_is_visible(net-sysfs.c)
+ struct list_head                    net_notifier_list
+ struct macsec_ops*                  macsec_ops
+ struct udp_tunnel_nic_info*         udp_tunnel_nic_info
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 0121e389dee39..90f3ed13bade8 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -2121,6 +2121,8 @@ enum netdev_reg_state {
+  *	@fcoe_mtu:	device supports maximum FCoE MTU, 2158 bytes
+  *	@bql:		expose BQL sysfs although the device is IFF_NO_QUEUE or
+  *			lltx, must be set before register_netdevice()
++ *	@bql_coal:	BQL completions are coalesced on all TX queues, see
++ *			netif_set_bql_coalesce_usecs()
   *
-  *     Author: Muchun Song <songmuchun@bytedance.com>
-  *
-- * See Documentation/mm/vmemmap_dedup.rst
-+ * See Documentation/mm/vmemmap-optimization.rst
-  */
- #define pr_fmt(fmt)	"HugeTLB: " fmt
+  *	@net_notifier_list:	List of per-net netdev notifier block
+  *				that follow this device when it is moved
+@@ -2549,6 +2551,7 @@ struct net_device {
+ 	 */
+ 	unsigned long		xdp_from_upper:1;
+ 	unsigned long		bql:1;
++	unsigned long		bql_coal:1;
  
-diff --git a/mm/vmemmap-optimization.c b/mm/vmemmap-optimization.c
-index 7e9fae7707fc..5b9b3a3c58d3 100644
---- a/mm/vmemmap-optimization.c
-+++ b/mm/vmemmap-optimization.c
-@@ -4,7 +4,7 @@
-  *
-  * Author: Muchun Song <songmuchun@bytedance.com>
-  *
-- * See Documentation/mm/vmemmap_dedup.rst
-+ * See Documentation/mm/vmemmap-optimization.rst
-  */
- #include <linux/memblock.h>
- #include <linux/mmdebug.h>
-@@ -22,7 +22,7 @@
- #include "mm_init.h"
- #include "sparse.h"
+ 	struct list_head	net_notifier_list;
  
--/**
-+/*
-  * struct vmemmap_remap_walk - walk vmemmap page table
-  *
-  * @remap_pte:		called for each lowest-level entry (PTE).
-@@ -114,6 +114,18 @@ static __ref struct page *vmemmap_shared_tail_page(unsigned int order, struct zo
- 	return page;
+@@ -4083,6 +4086,38 @@ static inline void netdev_completed_queue(struct net_device *dev,
+ 	netdev_tx_completed_queue(netdev_get_tx_queue(dev, 0), pkts, bytes);
  }
  
 +/**
-+ * section_vmemmap_optimization_disable - disable optimization for a section
-+ * @start:	start address of the vmemmap range.
-+ * @end:	end address of the vmemmap range.
++ *	netdev_tx_completed_queue_batched - report TX completions per packet
++ *	@dev_queue: network device queue
++ *	@pkts: number of packets (currently ignored)
++ *	@bytes: number of bytes dequeued from the device queue
 + *
-+ * Clear the compound page order recorded for the section covering the range,
-+ * so its vmemmap is populated normally instead of being remapped to the shared
-+ * tail page.
-+ *
-+ * This is used by vmemmap population paths, that cannot support optimized
-+ * sections. The range must cover exactly one section.
++ *	Variant of netdev_tx_completed_queue() for software interfaces that
++ *	complete one packet at a time, which may call it per packet as DQL
++ *	batches the completions. The device must enable this with
++ *	netif_set_bql_coalesce_usecs() and then use it instead of
++ *	netdev_tx_completed_queue(). No barrier is needed after consuming a
++ *	packet, as DQL issues one before it applies a batch.
 + */
- void __meminit section_vmemmap_optimization_disable(unsigned long start,
- 		unsigned long end)
++static inline void
++netdev_tx_completed_queue_batched(struct netdev_queue *dev_queue,
++				  unsigned int pkts, unsigned int bytes)
++{
++#ifdef CONFIG_BQL
++	if (!dql_completed_batched(&dev_queue->dql, bytes))
++		return;
++
++	/* Same as in netdev_tx_completed_queue() */
++	smp_mb();
++
++	if (unlikely(dql_avail(&dev_queue->dql) < 0))
++		return;
++
++	if (test_and_clear_bit(__QUEUE_STATE_STACK_XOFF, &dev_queue->state))
++		netif_schedule_queue(dev_queue);
++#endif
++}
++
+ static inline void netdev_tx_reset_queue(struct netdev_queue *q)
  {
-@@ -311,6 +323,12 @@ static int vmemmap_remap_range(unsigned long start, unsigned long end,
- 	return 0;
+ #ifdef CONFIG_BQL
+@@ -4091,6 +4126,34 @@ static inline void netdev_tx_reset_queue(struct netdev_queue *q)
+ #endif
  }
  
 +/**
-+ * vmemmap_free_page_list - free the vmemmap backing pages on a list
-+ * @list:	list of pages to free.
++ * netif_set_bql_coalesce_usecs - set the BQL completion coalescing window
++ * @dev: network device
++ * @usecs: window in microseconds, 0 disables coalescing
 + *
-+ * Free the vmemmap backing pages left on @list by vmemmap_optimize_folio().
++ * Enable DQL completion coalescing on all TX queues of @dev, which must then
++ * report completions with netdev_tx_completed_queue_batched(). This also lets
++ * userspace change the window per queue through byte_queue_limits/coal_usecs,
++ * and makes byte_queue_limits/limit read-only. Must be called before
++ * register_netdevice(), as both sysfs attributes are set up at registration.
++ * IFF_NO_QUEUE and lltx devices also need dev->bql for both attributes.
++ * @usecs must not exceed DQL_COAL_MAX_USECS, larger values are clamped.
 + */
- void vmemmap_free_page_list(struct list_head *list)
- {
- 	struct page *page, *next;
++static inline void netif_set_bql_coalesce_usecs(struct net_device *dev,
++						unsigned int usecs)
++{
++#ifdef CONFIG_BQL
++	unsigned int i;
++
++	if (WARN_ON_ONCE(usecs > DQL_COAL_MAX_USECS))
++		usecs = DQL_COAL_MAX_USECS;
++
++	dev->bql_coal = 1;
++	for (i = 0; i < dev->num_tx_queues; i++)
++		WRITE_ONCE(netdev_get_tx_queue(dev, i)->dql.coal_usecs, usecs);
++#endif
++}
++
+ /**
+  * netdev_tx_reset_subqueue - reset the BQL stats and state of a netdev queue
+  * @dev: network device
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5a64f83aac7b2..8d107be0920ee 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1639,7 +1639,18 @@ static ssize_t bql_set_stall_thrs(struct kobject *kobj, struct attribute *attr,
+ 		dql->last_reap = jiffies;
+ 	/* Force last_reap to be live */
+ 	smp_wmb();
+-	dql->stall_thrs = value;
++	WRITE_ONCE(dql->stall_thrs, value);
++
++	/* Let every completion keep last_reap current from now on, see
++	 * dql_completed_batched()
++	 */
++	if (value) {
++		/* Pairs with the smp_mb() in __dql_completed_batched(), so
++		 * that it does not undo the reset
++		 */
++		smp_mb();
++		WRITE_ONCE(dql->coal_step_shift, 0);
++	}
+ 
+ 	return len;
+ }
+@@ -1706,10 +1717,68 @@ static struct netdev_queue_attribute bql_ ## NAME ## _attribute __ro_after_init
+ 	= __ATTR(NAME, 0644,				\
+ 		 bql_show_ ## NAME, bql_set_ ## NAME)
+ 
+-BQL_ATTR(limit, limit);
++static ssize_t bql_show_limit(struct kobject *kobj, struct attribute *attr,
++			      struct netdev_queue *queue, char *buf)
++{
++	return bql_show(buf, queue->dql.limit);
++}
++
++static ssize_t bql_set_limit(struct kobject *kobj, struct attribute *attr,
++			     struct netdev_queue *queue, const char *buf,
++			     size_t len)
++{
++	/* Read-only with coalescing, see dql_attr_is_visible(). The mode
++	 * alone does not enforce this, as it can be changed with chmod.
++	 */
++	if (queue->dev->bql_coal)
++		return -EOPNOTSUPP;
++
++	return bql_set(buf, len, &queue->dql.limit);
++}
++
++static struct netdev_queue_attribute bql_limit_attribute __ro_after_init =
++	__ATTR(limit, 0644, bql_show_limit, bql_set_limit);
++
+ BQL_ATTR(limit_max, max_limit);
+ BQL_ATTR(limit_min, min_limit);
+ 
++static ssize_t bql_show_coal_usecs(struct kobject *kobj, struct attribute *attr,
++				   struct netdev_queue *queue, char *buf)
++{
++	return sysfs_emit(buf, "%u\n", READ_ONCE(queue->dql.coal_usecs));
++}
++
++static ssize_t bql_set_coal_usecs(struct kobject *kobj, struct attribute *attr,
++				  struct netdev_queue *queue, const char *buf,
++				  size_t len)
++{
++	unsigned int value;
++	int err;
++
++	err = kstrtouint(buf, 10, &value);
++	if (err < 0)
++		return err;
++
++	if (value > DQL_COAL_MAX_USECS)
++		return -EINVAL;
++
++	WRITE_ONCE(queue->dql.coal_usecs, value);
++
++	/* Pass every completion on from now on, see dql_completed_batched() */
++	if (!value) {
++		/* Pairs with the smp_mb() in __dql_completed_batched(), so
++		 * that it does not undo the reset
++		 */
++		smp_mb();
++		WRITE_ONCE(queue->dql.coal_step_shift, 0);
++	}
++
++	return len;
++}
++
++static struct netdev_queue_attribute bql_coal_usecs_attribute __ro_after_init =
++	__ATTR(coal_usecs, 0644, bql_show_coal_usecs, bql_set_coal_usecs);
++
+ static struct attribute *dql_attrs[] __ro_after_init = {
+ 	&bql_limit_attribute.attr,
+ 	&bql_limit_max_attribute.attr,
+@@ -1719,12 +1788,32 @@ static struct attribute *dql_attrs[] __ro_after_init = {
+ 	&bql_stall_thrs_attribute.attr,
+ 	&bql_stall_cnt_attribute.attr,
+ 	&bql_stall_max_attribute.attr,
++	&bql_coal_usecs_attribute.attr,
+ 	NULL
+ };
+ 
++static umode_t dql_attr_is_visible(struct kobject *kobj,
++				   struct attribute *attr, int n)
++{
++	struct netdev_queue *queue = to_netdev_queue(kobj);
++
++	if (attr == &bql_coal_usecs_attribute.attr && !queue->dev->bql_coal)
++		return 0;
++
++	/* The starvation flush in dql_completed_batched() relies on ->limit
++	 * only being changed by DQL itself, or a held-back batch can keep the
++	 * queue stopped.
++	 */
++	if (attr == &bql_limit_attribute.attr && queue->dev->bql_coal)
++		return 0444;
++
++	return attr->mode;
++}
++
+ static const struct attribute_group dql_group = {
+ 	.name  = "byte_queue_limits",
+ 	.attrs  = dql_attrs,
++	.is_visible = dql_attr_is_visible,
+ };
+ #else
+ /* Fake declaration, all the code using it should be dead */
 -- 
-2.54.0
+2.43.0
 
