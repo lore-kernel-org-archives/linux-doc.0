@@ -1,60 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193002;
-	b=aWRQe5xzAoGp7x3LSycTD9Su3wGRTEPN9n4qZo8JlZWkSoeO+ulWapq3l/zhn1Bonwfj
-	 KyBVMy6rTW5j+suIwIZD0yPqTGONyyyFme+zJT+KS9qH8ixe5g/Nrpl2OluDE7pJBzQ7q
-	 bI9QsKN7WgW9GE3SHoKt6L5S5dWyGXVYIJLkqWePEEg4H30/RBFKcwJNmh9TWuk+2P6NM
-	 VgvPb9SjqmzfyTYWLsVi+mVI6bz5Y6pBe0oweHuKi4AjTLGdKkOUgDydNFF3Xpmv5GFk/
-	 wnDfu4KdJ7yIuuWpJiEzR7GFPatDWk7bex+w94CokY7TWquGtbUn3tdBoV1ddJnUt7w==
+	t=1797193026;
+	b=VXGpEU8R+4GWF9QS2qXkwDLzIJK4YCtO8wo7H0PP406AtUk+EFockU8bd33Y3vL2OJSk
+	 36rlPY5+OQaa5ftFprdgUNW0UY7+uc9VIJI8efq7G/EpKbdJX+BfeNSrwMOHQck4Qo2Xb
+	 jf9dimEGu+sVutwWTR5Xj90k723//7/mD33Llzd+a47R42/bdckmudRzvgFF/361OFI4d
+	 gtUltYii9En6j1zZQOLjILTk0w2k/Qf9rDiTa624J/jX4apijPUP0iU2mrQsMS2fJHsC3
+	 +KlDmzeAPGT8+BFAlz4BQzqiLyUuJlXWcbrq2CN54ssQv0yDnCYZG7qAukf/hxsi6og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sabkpglovQxAsNlDmNv9gcD5aqS8CaBWlP3NYQhdux4=;
-	b=2TGWS+gSE2Wfc7dpH1nJ59K3BD2O8mq/DWMew5hfgwMFqh3/QOiJA8LD6pHUmfK2o80n
-	 4bIEqa4FUyLncp80VTwjn3LXEU2A7TdHrh66wZnmtJI4SXtjK9MsnJjc6zJ9UyprJnF1l
-	 +FKytUkKVg3o3ghT0y7RCsNEsxOZz646WpFatYigLYwJUlIkgl9L+2qcFU2S61ualxmdg
-	 mAjwsjALkKTZenjIFp43kNjTZ1dj+J9uJyGETOWIKZtQmJ2Ztss34cxTO18c8lYqs4PmA
-	 wJRZEPSa4t65LLK8h6+5bNyRRfbDcaLwWKXdJIRAXEbaXDJe6cpc2jmWI6ntzKmFdkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193026;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
+	b=EKeVhFkAcFNVgKCs9buLBg6CJjj9YJWsko2SdHjU/WckJTxk3RIoFNoUDEaYiRNIZDkz
+	 6ogN0MeK8S3PdSBtIPLz6TjGcovZGtvAxo17Tcom7HYv668TFQ3phEL3oknw2n1GZn9SO
+	 +vQwKpIAcZyYz9Xbv6KxVU0aPhHShf17X4uHDHf1RWWqaZ5YGyDplkh83YJff/fND3zc5
+	 hi/5Nx9shJtP+4Z/0YdnSoQvW6J2AH1tbZTCmhN+i9US1vhs/vrcepwhx4fD1AAXb0Qr2
+	 4csyu4Sh4JvZ2dxKMoOGmctiofme11dZXetvS78za0pfDGB7Hh7xElbAcCNwkf5Nb8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJiNUJCG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7B6606A32C;
-	Sun, 13 Dec 2026 20:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58574606A32F;
+	Sun, 13 Dec 2026 20:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJiNUJCG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9508B1F01567;
-	Sun, 13 Dec 2026 20:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YniW2prZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B371F00936;
+	Sun, 13 Dec 2026 20:17:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193002;
-	bh=sabkpglovQxAsNlDmNv9gcD5aqS8CaBWlP3NYQhdux4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EJiNUJCGBdVdoQzc2IQvwz7adMGSo1UB/U0sURBJQyAfRI0UjCC+ikHuBJKSz0W8f
-	 nSWpJtN1gPNMVyC+h2IXHq16uyUvCR7WI7PgPmG2oRxxn0NCZefc0NHY292tlxc5PJ
-	 eb60NffBKOrLWRyws0qwapG8AfTouph2cdCFV64i3+zMoSlLfl1fW8jk4WhgFnRPfX
-	 Y3yn1YIGQ7F3uivhV9SagUd2iQyqMafuveS4fR0eW6f89nkw7RnBvOd/n+JPcdNO7v
-	 bDIBtINcjyLOg5UrFdrNLTqNixze49FMS/jL7s9NcWQhSXFYqifsRwk2Mltz4MQwGC
-	 AYCdwWmDNB0/g==
-Date: Sun, 13 Dec 2026 20:16:33 +0000
+	s=k20260515; t=1797193026;
+	bh=xyJwE8SmWYoKMgyxS6iYoDPZD6cIg5J5Vpy/CBei+bA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YniW2prZojv70UKBFFJAT8rtFaMYz/O360SNhGiCUxkc0qkMwWmo02xrKuyz+EflY
+	 bDf6pku09F3dK88ZgnjgmgF6476ku/TZpvU68I5F/VgtHby8ggnTubFQZMyYekvnZc
+	 lQOok+2F2taGR0y6iG7fVtfe268fpGlNRu8JZyQaFWCEyZtnZITtlZylTQkpX4Rn7Z
+	 eJRAexnjCDErw0xDYxOaLrOH6vo4/DbIXVI4OiY7CegBLmdo3TYxk8mmb5f0NdP9TM
+	 M9voul3KkzGEGYWvnMD7OpjJHGTNxvdKV8Pj2GOltfeoySLu0RlmuzLm/QFZtPcLa6
+	 VbjT3GrWo5y7Q==
 From: Will Deacon <will@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	james.morse@arm.com, rppt@kernel.org, arnd@arndb.de,
-	kmehltretter@gmail.com, dapeng1.mi@linux.intel.com,
-	elver@google.com, enelsonmoore@gmail.com, bp@alien8.de,
-	jlayton@kernel.org, catalin.marinas@arm.com, sean@starlabs.systems,
-	suzuki.poulose@arm.com, tzungbi@kernel.org, kas@kernel.org,
-	wenst@chromium.org, steven.price@arm.com, tzimmermann@suse.de,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, vladimir.murzin@arm.com
-Subject: Re: [PATCH v2] arm64: sdei: add sdei_nmi.disabled= to keep the GIC
- NMI path reachable
-Message-ID: <ax79IVtfs9Mt3UR8@willie-the-truck>
-References: <20261125080812.1225194-1-ruanjinjie@huawei.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: mark.rutland@arm.com,
+	kernel-team@android.com,
+	Will Deacon <will@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	James Clark <james.clark@linaro.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] arm64: perf: Drop the example the userspace counter section points at
+Date: Sun, 13 Dec 2026 20:15:49 +0000
+Message-ID: <179717210341.1162557.13528579365801891116.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261125100357.1937729-1-takano32@gmail.com>
+References: <20261111034432.2020955-1-takano32@gmail.com> <20261125100357.1937729-1-takano32@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,27 +70,33 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125080812.1225194-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 04:08:12PM +0800, Jinjie Ruan wrote:
-> While the SDEI cross-CPU NMI provider is active it claims every
-> cross-CPU backtrace, so on a platform whose firmware exposes SDEI
-> event 0 the irqchip NMI path can never be used.  There is no way to
-> opt out.
+On Wed, 25 Nov 2026 10:03:57 +0000, TAKANO Mitsuhiro wrote:
+> Documentation/arch/arm64/perf.rst points at
+> tools/perf/arch/arm64/tests/user-events.c, in the text and in the link
+> target, but that file is not in the tree and no commit in the history
+> leading to this base has added one.
 > 
-> Add a boot parameter "sdei_nmi.disabled".
+> The section already describes how to use the libperf helpers and points at
+> tools/lib/perf/tests/test-evsel.c as the example, so the sentence that
+> sends the reader elsewhere is redundant.  Remove it and the link target
+> rather than pointing at another test, and give the commands to build and
+> run that example in the How-to section, next to the reference it belongs
+> to.
+> 
+> [...]
 
-Do we have to have a cmdline option for this?
+Applied to arm64 (for-next/docs), thanks!
 
-The previous discussion that happened before we merged the SDEI backtrace
-support [1] indicated that FEAT_NMI is the better option here. So if we
-have FEAT_NMI, we should prefer that without relying on a cmdline option.
+[1/1] arm64: perf: Drop the example the userspace counter section points at
+      https://git.kernel.org/arm64/c/0cd91072f367
 
-If you want a cmdline option, it would be about forcing SDEI backtracing
-even when FEAT_NMI is available.
-
+Cheers,
+-- 
 Will
 
-[1] https://lore.kernel.org/all/amiDoZdszC1pB6Z2@willie-the-truck/
+https://fixes.arm64.dev
+https://next.arm64.dev
+https://will.arm64.dev
