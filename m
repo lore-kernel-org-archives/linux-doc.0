@@ -1,73 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192975;
-	b=MvQxo6y3h+kygGVhQFZDhiHjxyv5nKWhuCBSLJjPGYUBm84/nJI/D8zMM8S34IWIGw6O
-	 +M3W+uuNRpYckvseBKGKnkomgOAVFW+Slx69pI7Krl1ayKd0af1zk0QuHLnkjWPoBeUJW
-	 IUyp9tGkkK2OgOspoFzJ18RmRjpxBkwVq69fZ+gLtCPSenrPqMWT1QJtN60bun6ewnDDb
-	 KdslBVOcVMbsFz9zGqwRWlrRWncAXsWkN3FsrKk9vbCQu+A4nZ4j4WH8klzsQeGNY3oaS
-	 unkXttGvR1lDgI4c6nyeiXe0VTWEipUBwECrcieztpNiSEcXXYY6AaXH26lDX4ofB2Q==
+	t=1797193002;
+	b=aWRQe5xzAoGp7x3LSycTD9Su3wGRTEPN9n4qZo8JlZWkSoeO+ulWapq3l/zhn1Bonwfj
+	 KyBVMy6rTW5j+suIwIZD0yPqTGONyyyFme+zJT+KS9qH8ixe5g/Nrpl2OluDE7pJBzQ7q
+	 bI9QsKN7WgW9GE3SHoKt6L5S5dWyGXVYIJLkqWePEEg4H30/RBFKcwJNmh9TWuk+2P6NM
+	 VgvPb9SjqmzfyTYWLsVi+mVI6bz5Y6pBe0oweHuKi4AjTLGdKkOUgDydNFF3Xpmv5GFk/
+	 wnDfu4KdJ7yIuuWpJiEzR7GFPatDWk7bex+w94CokY7TWquGtbUn3tdBoV1ddJnUt7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192975;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
-	b=ffQaFEpo3ETfzhP5Pem8GLjrlAeF4nDbhQ9nb+2+NNgl7z9sZ7NOAvujYDChygyBdr79
-	 vSP6My3PZqMRY447Wi3ZyHiWmNyQdykFUaZnhw4E3Gy903bmyfhv+32ss7fC2CioFozxG
-	 wC/0mUKXshMAHbEUVYlY5b7SyBgcJl6aUJVjY3loy1b/c4Hi/voCmSUKEuaI6BfWUeTmL
-	 2Fjy4U0wkNi2quAeUaQVwHTEPLCAK5KkRaIUvGVmlxyKb+NTQDlfn4OFhBc4LTljZO8zx
-	 npwhowvCYyH5Mj1oR8gf88VoGgABaJjFSVsooeiCZRde/lPU3XytvrzBZjUVfP6ixVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sabkpglovQxAsNlDmNv9gcD5aqS8CaBWlP3NYQhdux4=;
+	b=2TGWS+gSE2Wfc7dpH1nJ59K3BD2O8mq/DWMew5hfgwMFqh3/QOiJA8LD6pHUmfK2o80n
+	 4bIEqa4FUyLncp80VTwjn3LXEU2A7TdHrh66wZnmtJI4SXtjK9MsnJjc6zJ9UyprJnF1l
+	 +FKytUkKVg3o3ghT0y7RCsNEsxOZz646WpFatYigLYwJUlIkgl9L+2qcFU2S61ualxmdg
+	 mAjwsjALkKTZenjIFp43kNjTZ1dj+J9uJyGETOWIKZtQmJ2Ztss34cxTO18c8lYqs4PmA
+	 wJRZEPSa4t65LLK8h6+5bNyRRfbDcaLwWKXdJIRAXEbaXDJe6cpc2jmWI6ntzKmFdkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJiNUJCG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A276606A339;
-	Sun, 13 Dec 2026 20:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7B6606A32C;
+	Sun, 13 Dec 2026 20:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJYFc2u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BA41F01562;
-	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJiNUJCG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9508B1F01567;
+	Sun, 13 Dec 2026 20:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192975;
-	bh=oEbvTadVb+ZDHU/slT5Oxxqscth7Speed7JQM9/YJ/8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iOJYFc2uMomrIMqG/htsk8+yKIKfdk/P8/9uxgUtKxnAHz419Q4NMj37WjWbxY3EB
-	 tpASgeWrGLs0bVEntB91I2G+bd/qxq9Mf7OjFwCr0etSR7xJjOmQJ0VbGddlr/vr9m
-	 ycnFYUsT0W68CTuNZUqjBfGbVpAbo79fjexyY2bw8PVRsCSPBEecn0n66mlGe6hMFk
-	 mdf7tqNlnP87ZLa3loyOl7iR7mIEWDOmhe80GeWkcNsXbvkQ5vAZxx6lP3rhLoAt3m
-	 77UUowwvsAhYjZHMsvZoNSJnEZVPdyjCJrJmhA++JQgOq+GOMZ8jeV8bYxE5w499OA
-	 YwIrT65HZ0OqQ==
+	s=k20260515; t=1797193002;
+	bh=sabkpglovQxAsNlDmNv9gcD5aqS8CaBWlP3NYQhdux4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EJiNUJCGBdVdoQzc2IQvwz7adMGSo1UB/U0sURBJQyAfRI0UjCC+ikHuBJKSz0W8f
+	 nSWpJtN1gPNMVyC+h2IXHq16uyUvCR7WI7PgPmG2oRxxn0NCZefc0NHY292tlxc5PJ
+	 eb60NffBKOrLWRyws0qwapG8AfTouph2cdCFV64i3+zMoSlLfl1fW8jk4WhgFnRPfX
+	 Y3yn1YIGQ7F3uivhV9SagUd2iQyqMafuveS4fR0eW6f89nkw7RnBvOd/n+JPcdNO7v
+	 bDIBtINcjyLOg5UrFdrNLTqNixze49FMS/jL7s9NcWQhSXFYqifsRwk2Mltz4MQwGC
+	 AYCdwWmDNB0/g==
+Date: Sun, 13 Dec 2026 20:16:33 +0000
 From: Will Deacon <will@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Hauke Mehrtens <hauke@hauke-m.de>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Besar Wicaksono <bwicaksono@nvidia.com>,
-	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
-Date: Sun, 13 Dec 2026 20:15:30 +0000
-Message-ID: <179717813087.1315691.7510570354150056155.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
-References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	james.morse@arm.com, rppt@kernel.org, arnd@arndb.de,
+	kmehltretter@gmail.com, dapeng1.mi@linux.intel.com,
+	elver@google.com, enelsonmoore@gmail.com, bp@alien8.de,
+	jlayton@kernel.org, catalin.marinas@arm.com, sean@starlabs.systems,
+	suzuki.poulose@arm.com, tzungbi@kernel.org, kas@kernel.org,
+	wenst@chromium.org, steven.price@arm.com, tzimmermann@suse.de,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, vladimir.murzin@arm.com
+Subject: Re: [PATCH v2] arm64: sdei: add sdei_nmi.disabled= to keep the GIC
+ NMI path reachable
+Message-ID: <ax79IVtfs9Mt3UR8@willie-the-truck>
+References: <20261125080812.1225194-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,31 +64,27 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125080812.1225194-1-ruanjinjie@huawei.com>
 
-On Tue, 27 Oct 2026 10:51:21 -0700, Florian Fainelli wrote:
-> This patch series adds support for the BCM5301x PMUs which are AXI trace
-> engines present in the chip.
+On Wed, Nov 25, 2026 at 04:08:12PM +0800, Jinjie Ruan wrote:
+> While the SDEI cross-CPU NMI provider is active it claims every
+> cross-CPU backtrace, so on a platform whose firmware exposes SDEI
+> event 0 the irqchip NMI path can never be used.  There is no way to
+> opt out.
 > 
-> Changes in v2:
-> 
-> - addressed Sashiko's review by adding the appropriate title length and
->   group validation
-> 
-> [...]
+> Add a boot parameter "sdei_nmi.disabled".
 
-Applied bindings and driver to arm64 (for-next/perf), thanks!
+Do we have to have a cmdline option for this?
 
-[1/3] dt-bindings: perf: Describe the Broadcom BCM5301X AXI PMU
-      https://git.kernel.org/arm64/c/246e76ff5257
-[2/3] perf: Add Broadcom BCM5301X AXI Trace Module counters
-      https://git.kernel.org/arm64/c/0cfc11c6c689
+The previous discussion that happened before we merged the SDEI backtrace
+support [1] indicated that FEAT_NMI is the better option here. So if we
+have FEAT_NMI, we should prefer that without relying on a cmdline option.
 
-Cheers,
--- 
+If you want a cmdline option, it would be about forcing SDEI backtracing
+even when FEAT_NMI is available.
+
 Will
 
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
+[1] https://lore.kernel.org/all/amiDoZdszC1pB6Z2@willie-the-truck/
