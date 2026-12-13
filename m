@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132436;
-	b=CdUC/cqWYL/yTXYlJEj+LzEcm7muTj9rO1vB1rnWosyS0/+qBycdw3U5nbNkk7KeFlyF
-	 8wk5BQ4MxW4eitWzzRCmI8KhqeoPowacD6uaLpJ7bMppL6Gk/vgvp40N1vwMp60nnRfa+
-	 6SXmDkk0x9rE96zLCM87Kzar3emFM+3DNJF79iSNolDczZYnbKH+Zd+ywtk2PC1/TZEHQ
-	 PgJ/NIsUXgqMgTs1WPal7/BFO9veAIg4kEs2gXAw3IgLXGrhQtDf/V6RdL9jyWaLY97tN
-	 sva24XFpXNkzzcSCMfakZ+7pk2kuZt2YY/tiVjWd12eid9bCNC404vSBQM91aUc3wnw==
+	t=1797133345;
+	b=BphQifSEsZPyOhVgH5ZPyWF9DghsVK5iaL5aAOsMnczFtqxtKveRymYS4OTAtm5PEXyx
+	 lstkSVOctP3qpfIW/fN7bJQ6yOXc/7a725W3JWiUwA8Ya61Vbw9yIdpEyqQvnKqN3svxR
+	 3UP0SBv7/Dtd+mzZ5bLtAX0I5MwwVI8Awqtc7uB4yHvyNJkK+gQNB+sboxXKRoUXsIcLK
+	 K0kgLy4b8B2eVUkKVyIwhmomyJMLuAgBbC1XSJwvqxCjs4xpu+9/KYXzrktKDevM5qS45
+	 7yFxMQ4kQbiYRS2PzKeGaLXsBKhhIRd+ufokcd+qJVG61i+R9eO8psT5pKDVy5E1REA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132436;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XSGAqPozSjkkYUb8cBJwFtZeKTJhIoHU/f0iwsIs4VM=;
-	b=QBvt/w8+Dc01OdquvNSLbyRmMK4d366Z8TtAP28lw17nK+Z6Y0QYv2IA67EdE5ySZUVl
-	 kovDUGDHXFpeV72VEKW3PqrzI85rl8gVE41NDL3PjWMHRifPaX9HSIQ4UA28sW48KEo8M
-	 Jnkim+evrRZMu/Nsqh+G3VarVTuWCARAdVFo9Cuss8I92QDkto8hSHGmIbKLhTqhV/lzX
-	 V2uOs2LhZ70DJ5VGv04kLfBJBqhHCc2swBB+maThtMivPLdqBkJFGpLjSYcAdM7v42ER8
-	 XBwvJfmLJJXdverXZxs4ys4M4Mr7lmy0R5jonwmNYsVgv1DijQtGcNSrvqI8ZlamKlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133345;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2RGtKlX9nP5T/OTGUhjJOrtUyx1hn4dVRlI0CUeJ7Fk=;
+	b=OTenrcZhZ/nCRk4gWs+ZH+LmNdMdztIuh16ioUWOpForOcsusmFnfJL+l84e8NedXT/w
+	 PnAPTbVIUS2a2xThTh9NX54LD8e9pKxbsZmpxJm6a9wjxfooLBFFtNUr2si+26q130tO/
+	 uCjhbEjd3AHUAYTP6aPN/D7UhaOAIhcnuTgfjgtgZDoPcKYob/4OQQBSnxnnGwhwDcJ4q
+	 0hOuwphNF0WbQWkciqg2E5t0sPmFRb9QAqYU9K7M7XvrKEKOL1klGj6C3Bk9nFraviSIa
+	 5OWlvYVRDWLWadzrQnj4ecxRD3mR74qoG975+4fWiC8ZQRJXT5nY49I983oOLvr8yyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l9/b7CT+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiWsntPB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44939606A31D;
-	Sun, 13 Dec 2026 03:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEAA606A31D;
+	Sun, 13 Dec 2026 03:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9/b7CT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67DBC1F00936;
-	Sun, 13 Dec 2026 03:27:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiWsntPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC061F01562;
+	Sun, 13 Dec 2026 03:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132435;
-	bh=XSGAqPozSjkkYUb8cBJwFtZeKTJhIoHU/f0iwsIs4VM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l9/b7CT+K7pxW59UQevgErKHgsKCeoFMpLFg7eT+Nl6NnD6LUIIh8dGb1zkxKrMeT
-	 U6+l9WvHxNKzLRO88gAAtD/At7bB3qRPbrg6mZ4Thz/aHL207vSweqxb90D624ltsj
-	 5r5QNZ6au45SB/wrIhZoNiDkBZ6AVAe//MsySEmE1rbWEcj1BK4e/VlQIoFOmzlNXH
-	 y72/WvOSNVfvkcuv0O6gzepVOinTbLZUpebHSdVIxcQnT/BRao4TwVTma7kldwghtZ
-	 VmuUmwcouKhdCDy4jPdW7vCgpmW0edXDjYMhFSkcsHYzOaqIcnApO+QoJbWFcExOVy
-	 34qK9hBMoheMw==
-Date: Sat, 12 Dec 2026 19:27:13 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH 2/2] tpm: Replace CONFIG_TCG_TPM2_HMAC with tpm.integrity
-Message-ID: <20261213032713.GA2120@sol>
-References: <20261213002951.116290-1-jarkko@kernel.org>
- <20261213002951.116290-3-jarkko@kernel.org>
+	s=k20260515; t=1797133344;
+	bh=2RGtKlX9nP5T/OTGUhjJOrtUyx1hn4dVRlI0CUeJ7Fk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fiWsntPBO1qZuvMKOI15GjgiyCQutOelAignUCHPB+Y+z6j9rURM6AJ42LDlpfaem
+	 Y/gPraqfpMZDs6596ggXzLhdvRyVjpCL3HmE23E5ZKx1+0gwUtQgS7vMI2S2DVl4G4
+	 YKKs2TgU21hndhR4FH5CcdwuuyR8c4L/mNA4NEmZHo6ZjbOZ514glKxZjFMUwXYOTj
+	 XbkXzkG8sbvx191EVnynJqisyBf5HJgiYRTxmWoc9RpdSY6vkjGohHXxNVtTtq21WE
+	 c5AMC/cG/vrGG0eef+Stj923a6ixm5Jobjg8X4W5IbfvvXY7I2YBXxBtlxTrQ8LPWv
+	 x8o15sCUvEamw==
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from
+ encrypting its own output
+From: netdev-bot+sashiko@kernel.org
+To: rjethwani@purestorage.com
+Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
+ john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org,
+ corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
+ rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, shuah@kernel.org
+Date: Sun, 13 Dec 2026 03:42:22 +0000
+Message-ID: <179713334298.3136.18171487453288627151@kernel.org>
+In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
+References: <20261209030310.1207320-2-rjethwani@purestorage.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,38 +67,135 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213002951.116290-3-jarkko@kernel.org>
 
-On Sun, Dec 13, 2026 at 02:29:51AM +0200, Jarkko Sakkinen wrote:
-> CONFIG_TCG_TPM2_HMAC enforces distributions to calculate the feature
-> cost by the whole spectrum of computer hardware.
-> 
-> Introduce a new kernel command-line option:
-> 
-> 	tpm.integrity=1
-> 
-> The default value is zero.
-> 
-> The already pre-existing tpm.disable_pcr_integrity is retained as an
-> override for TPM2_PCR_Extend.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The new command-line option is okay, but this patch also removes
-CONFIG_TCG_TPM2_HMAC.  Are you sure this feature should now be built
-into the kernel for everyone enabling TPM support?  From what I
-understand, it doesn't hold up against much of its threat model due to
-the unauthenticated key establishment and the additional attack surface
-(e.g. missing bounds checks) if the TPM responses were to actually be
-controlled by an attacker, most use of the TPM in Linux bypasses it
-anyway via /dev/tpmrm0, and it caused major performance issues during
-the brief time it was enabled by default.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-So even if left off by default, I feel there would be a lot of people
-who just want nothing to do with it, and do not want the bloat and
-pulling in CRYPTO_ECDH, CRYPTO_LIB_AESCFB, and CRYPTO_LIB_SHA256.  So
-the kconfig option still seems justified, unless I'm missing something.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- Eric
+- [High] tls: unmarked skb appended with TLS plaintext bypassed in
+  tls_sw_fallback()
+- [Low] The commit message understates what the bug is and where it comes
+  from.
+
+--
+
+tls: device: keep tls_sw_fallback() from encrypting its own output
+
+The patch makes tls_sw_fallback() return skbs that are not marked
+decrypted without changing them. It also clears nskb->decrypted in
+complete_skb(), so a second fallback pass doesn't encrypt the ciphertext
+again with the same keystream.
+
+> After the TLS device goes down, tls_validate_xmit_skb_sw() runs
+> tls_sw_fallback() at both the bond and its slave. The second pass
+> encrypts ciphertext with the same keystream and can expose plaintext.
+
+[ ... ]
+
+> Fixes: c55dcdd435aa ("net/tls: Fix use-after-free after the TLS device goes down and up")
+
+[Severity: Low]
+Is this description narrower than the bug the code change fixes?
+
+sk_validate_xmit_skb() in net/core/dev.c calls the socket's validate
+hook for each device the skb passes through. After device-down,
+tls_validate_xmit_skb_sw() calls the fallback with no device check:
+
+net/tls/tls_device_fallback.c:tls_validate_xmit_skb_sw() {
+	return tls_sw_fallback(sk, skb);
+}
+
+So any stacked device, such as a VLAN or macvlan, would get two passes,
+not only a bond and its slave.
+
+With offload still up, tls_validate_xmit_skb() exempts only ctx->netdev
+and bond masters:
+
+net/tls/tls_device_fallback.c:tls_validate_xmit_skb() {
+	if (dev == rcu_dereference_bh(tls_get_ctx(sk)->netdev) ||
+	    netif_is_bond_master(dev))
+		return skb;
+
+	return tls_sw_fallback(sk, skb);
+}
+
+A VLAN or macvlan on top of a physical device other than ctx->netdev
+would then get one fallback pass at the upper device and a second at the
+lower device. Before this patch, skb_copy_header() in complete_skb()
+copied decrypted=1 into nskb. The second pass's fill_sg_in() would find
+the record again and encrypt the ciphertext a second time.
+
+That device-up path appears to come from the original fallback design,
+not from c55dcdd435aa.
+
+The code change handles all of these cases, because the first pass now
+clears decrypted. Could the commit message and Fixes tag be updated to
+cover the non-bond stacked device cases and the device-up trigger? That
+would help stable backporters and anyone judging exposure on setups
+without bonds.
+
+[ ... ]
+
+> diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+> --- a/net/tls/tls_device_fallback.c
+> +++ b/net/tls/tls_device_fallback.c
+> @@ -371,6 +374,10 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+>  	s32 sync_size = 0;
+>  	u64 rcd_sn;
+>  
+> +	/* Pre-offload data or tls_sw_fallback() output */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
+> +
+>  	/* worst case is:
+>  	 * MAX_SKB_FRAGS in tls_record_info
+>  	 * MAX_SKB_FRAGS + 1 in SKB head and frags.
+
+[Severity: High]
+Can this early return send TLS record plaintext out in the clear?
+
+The check treats decrypted == 0 as proof that the skb holds no offload
+plaintext. That only holds if tcp_sendmsg_locked() never appends
+MSG_SENDPAGE_DECRYPTED data to an unmarked tail skb. Its reuse test
+does not compare the decrypted state:
+
+net/ipv4/tcp.c:tcp_sendmsg_locked() {
+		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+		    unlikely(skb_frags_readable(skb) != !binding)) {
+	...
+}
+
+A sendmsg() that races setsockopt(SOL_TLS, TLS_TX) on the same socket
+can create such an skb. inet_sendmsg() and inet6_sendmsg() read
+sk->sk_prot with READ_ONCE() before taking the socket lock. The sender
+can therefore resolve to tcp_sendmsg() and then block in lock_sock().
+Meanwhile tls_set_device_offload() sets start_marker_record->end_seq to
+tp->write_seq and calls tcp_write_collapse_fence() on the queue as it
+is at that moment. It then installs tls_validate_xmit_skb, and the
+socket's sendmsg is switched to tls_device_sendmsg().
+
+Once the first sender gets the lock, tcp_sendmsg_locked() queues a new
+skb at that write_seq with decrypted = 0 and eor = 0. With MSG_MORE,
+TCP_CORK, autocork or cwnd limits it can stay at tcp_write_queue_tail().
+The next tls_device_sendmsg() -> tls_push_data() -> tls_push_sg() then
+splices record plaintext into the same skb, and decrypted stays 0.
+
+Before this patch, fill_sg_in() looked up that skb's seq and got the
+first data record with a negative sync_size. It returned -EINVAL, and
+tls_sw_fallback() dropped the skb. Now the skb is returned unchanged,
+so the record bytes go out on the wire unencrypted.
+
+Would it be better to have tcp_sendmsg_locked() start a new skb when
+skb_is_decrypted(skb) doesn't match MSG_SENDPAGE_DECRYPTED? Then the
+decrypted bit could be trusted here. As far as I can tell, none of the
+later patches in this series adds such a check.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209030310.1207320-1-rjethwani%40purestorage.com
