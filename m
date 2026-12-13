@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797168232;
-	b=vO85l7hOg+L0T0Mwj7GoBY73+B3NdSTJlfFDOYTQ0QnavwiV64EbO+NXKvppA1tRNbbj
-	 QJx6GTwpXdsV99i/nCVmQqIifR3keLHmvi42JjFrVZbMz3VX/tMejvfJ/o0xD5UeZ4UVw
-	 UsHy5f2PMdoauLouMsJ2lmbDZ5Ynep6Rbrv+G3L7smtdcLMyY07XUR3VOzEWMCsOIhiYe
-	 h05qnOxAci/DaP5AdskPf2kaDixtp4zWcV2MxiRS8JIrpZY16Ny46tjNePCv+ixgYZf/M
-	 1PSbh0MBoB7LmX9CPE37i/kKYMZUlgPtUmc+J81M8yJ2drI3Ia0Q2A0PCeKUoxt/Xmg==
+	b=mh640w2ACztgoWU3FL7dvNt1mJ887pMpAb/8yOSvdzlZV3xNHARwbGctIcuJ5yFE5kEY
+	 +/1gAgIQJiO9a4qitZxfN2svWBOtpOaQy5PP3+AIc1ddHHCS+QMFkvROrYZxCNV5m8Hmu
+	 SpyokfPyHDbs5Ibdbz3eTk76C7os+GkRk8NeVP+9Un37frrQT3mMEfIgjq4N7Sws0XN3d
+	 mvQvF33PjBseY4fd7ZBmNtR9lEsb2uyIH5ZwHe8Cy1XnNYEO9Zp2/NqmViVipgMMl251f
+	 kWWJAlI6iFvJ/5FXjKZszEXOMaVat9BuvEJg3UFfRz8ro5220XK0o2Xo5n/wttCnbtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797168232;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yzXHfiC7JFKuPcl7rbqgkwUzEWj07BP02gsvQukN/7g=;
-	b=yOkx58c4ghgzugByftcHyrmJndm6QMs34C5qFcoCAnkS6N26yBS4I28mChxe8HF1ZKLM
-	 rqU5ZeLunWHtKCeLgX73pnyaiGiIGq/nWaTSDz5Shmf7G3j3ycMtsQh2UPzSnzqPrUxgK
-	 /WGk2VvwXlj0EuJBuNIxQ41zPLn4mXYXpA517QmDNLJGKblyYI7C6uvODFGnvI8WxRKMz
-	 xFk8qCz82aZ2XZY9qgdAaRwA9Ho2MGNCSbfzCt/XOmybgiXkK0U+9Fc5vZRi4xQ8s0Vsc
-	 DrmXbD7WMKni7yp5z2+DVVTA0mEvkhX35NYMJsWUnaXj93Hyk1AP4nEsEY4XDmfHKYA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
+	b=jTois+LR5hNqJazuL3/tP8AGAGoD2Mjhd380R/6UI/rAbN1JTR/o5BMzbSADfmoq9kLc
+	 Qx761XIEhGKrWM+7QqmsL4mfBgjdpP8X/ecLlZ/JVroXQuYScZPIb/KITeDMzvD5Yp5xU
+	 vwf3W5GeyQDP9CKWElEQADNG49hntSdxnfI6otiHv2IqjsllYaaMjy0j1vDgXVkj9FxTP
+	 hzywlmZfeYPHYZWC01dFTnZmwYF8fFRN0BwuTBVWIrh95eYbOJLyshdchE9jqtWP7gnXC
+	 i0SdBE6JNpqGKUeG3Idf6gh6FjakQ+NTxiwwpGdRUWmmAUpO+yrQtLJ3ZRBNNdSoz3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgTm5Yr0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dROQ8FPt;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08371606A31D;
-	Sun, 13 Dec 2026 13:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAC6606A6A0
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 13:23:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAC6606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgTm5Yr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207EB1F01579;
-	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168231;
-	bh=yzXHfiC7JFKuPcl7rbqgkwUzEWj07BP02gsvQukN/7g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VgTm5Yr0SbVLSVHHCKXi5s4iz0Z2ZLW0tAZ+yejVUJZRo9GxS6nWk0D4xAc3qJi9M
-	 VqbFsoDSkiNl3SHMZ3XYf23JoGxyJbgGlhu0LwaEQ8z9I6h2bUmFm1wqil5jSv3vrZ
-	 jSTjIuRxu7XTFxJKNiihlVIu7Hg47S2+wLDmPHyP0VKEb6dPpQQUJNyiA7E4BmUFei
-	 6oxuzqXIdSY5eDwm85IIXiklNdBSBVxxE8MPMTQpU+jbIg5CC+acJ2ym24vEkNWPQT
-	 G3OVovY2iXYWyYPwjWgZXoR86vYhUj7gg8jzkvZYAf/Vm6Ttk7+j17Rblw8J3L+6gr
-	 dy9Tg22Pqv8LA==
-From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] arm64: errata: Fix two Kconfig column entries
-Date: Sun, 13 Dec 2026 13:22:49 +0000
-Message-ID: <179711426813.3218299.10036357615788026606.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124154446.1094507-1-takano32@gmail.com>
-References: <20261124154446.1094507-1-takano32@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dROQ8FPt
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so3169904eec.0
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 05:23:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797168231; x=1797773031; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
+        b=dROQ8FPtgfbfUk1bqeSqKPdo2K9ZjBN7aV/Nj7nXXibg4+gQCdsw2/74VlTAFte7LX
+         bBAl5w3mHLtwTeTOcsvj8NBG/AImc0HW09oGjOKH9NvlM0zKdB0a+CWQzBV4Ixc7aZWt
+         Yaoa+kJ5MBrmTZNve+fpUnIuXi8AeSP6OIRNhvfY1aG95VKuSksMHGU4b5IA+4qcALZL
+         6kAIHJ1h5RKeIm8XbpbKdaSC2HRlubGd2oQ0lz/9VgJVL/tnqWJRVhslD5+QNGPaAiVN
+         vmmFjPOvrOJT2AhkjqAed4ndSSHas/SFMbht8U+jlNKiEsCinON4X+cKdxmxTYj1Kg/Z
+         hr9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797168231; x=1797773031;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nVKa0OsJZEwmfPYhCP3hsnXzM9V3HtHbQSjRfSb5PPo=;
+        b=08w0Sf+wgNWWftjYTZ8LDNrPTVpXjqzyaE5taUMB+hS3cw9h5hDGBV1ypZi23rbFEU
+         igkjhrfVl710GJz/Z8NxVXgVx0GdldGwCHHQec9dkTTDuN9tAsjdtRNL/8SV88dvM6mB
+         NqC5fB23BiTIW9ftf+qwphPdQ4EjXY1mp8Fzh1apR4Jr9XTm/bXo+eMrGQPHMNE749MA
+         sk3lWvSwqF88xEDWrl9pku9MLgfjzHPe5/uTynmJYmF+tqI/6YX1oeCYh5GUFX5PcEBR
+         JfYFwTWvSXK576OFngcmbayBQiLryuGbe1hbwYPXXhNiqJ29LABGhBnhJiV+d4gmJHJJ
+         krrg==
+X-Forwarded-Encrypted: i=1; AL+hErFWUeJHQMRuXq7wI8FIzvS3FxiOWTMD7BiHqRVafTYEspRuvfPWFqae6wu1Spvixny4MrFGXfgQb9Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSCGa49fVyrFMkITnB1ptFqBhReGZ0NvJoau3iQrdQfc7Pkt0u
+	q1ryALevDUB726xCcOl2ObIHdDTOJZFYbkLXJLEm3eH6Vc+4nDBfsLzl
+X-Gm-Gg: AZFdTZfYA/hqhXqRX/1BqaNzj29197fBHNSjraT8GQTRgjGo2KAN2T9TlDF5kZ3z7Qz
+	z8A3uLiVd8dl7XMvifyrz33tzHrKBJ7KyoUYB9BmX5LR/2wYGpdCDrkAO1p7FYYgDCA3P+tT2jg
+	N4YlSfJgDt2WVHUf24p8x27f2/8tarWmEBFM5XScEi9xLk8/XEVQAkhFfMv5SSgmQvfh0nCZP9j
+	MSj2zGE5Zf5pPaF+oEOL1XfLtAGobNQCFyhkXZgr4ot377JttcVTeCs0qahZaU5REFTjHET3QxM
+	R8vw+I35jYSajyt6s6uJsS4Qq4UI5zjUnUflxFQXMjMYNyOBV4FhxJEv67tB4Fd+ttzuWlHyBve
+	k9X01Mn35twgATXFj8hi8RvZ6WDnJnHx759YGekRbn0S0DbZTJNDRkKgCNbIFxmRLtgdhVLue6i
+	cDOeSHKY5k6EvW9Fg27WkJzo9ItYGT6yEDJG/gGIL/bXp5I09JXuzGuqj0UKhzC+NL1GzmI9pZn
+	FPVA4DKHUC9SWXrcR9Rad+4mEBaFoVLVU1b+Ycdb6YrYSSRXvh0aOvEHLhWI3Sp5RExnkP/m3F5
+	KfJRn7Ipru+vn2mhXzLqVNQ=
+X-Received: by 2002:a05:7300:6c2b:b0:384:df31:69fd with SMTP id 5a478bee46e88-389f6343d26mr5160893eec.14.1797168231172;
+        Sun, 13 Dec 2026 05:23:51 -0800 (PST)
+Received: from localhost ([2a13:edc0:18:16f::a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm17745257eec.5.2026.12.13.05.23.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 05:23:50 -0800 (PST)
+Date: Sun, 13 Dec 2026 21:23:43 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: =?utf-8?B?44OE44OQ44Kt?= <tsubakui39@gmail.com>
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/4] platform/x86: bitland-mifs-wmi: Skip platform
+ profile on echoed GET
+Message-ID: <ax6a0ngjf6o-lwEd@qby-laptop>
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+ <20261213-huaqin-hqwi-tm2127-v1-1-1b315d8dd4db@gmail.com>
+ <ax6LQPkMqt4zK7uH@qby-laptop>
+ <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,30 +105,19 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAA=we4_rDALH4BcPLq3N+puH3FYHKiPxn3jVpdzm-GiGfbPTwQ@mail.gmail.com>
 
-On Tue, 24 Nov 2026 15:44:44 +0000, TAKANO Mitsuhiro wrote:
-> Two rows in the arm64 silicon-errata table have a wrong Kconfig column:
-> one names a symbol that does not exist at all, the other misspells an
-> existing one.  Both changes are Documentation-only.
+On 26/12/13 08:58PM, ツバキ wrote:
+> Hi Mingyou,
 > 
-> The text was written with the help of an LLM assistant (Hermes Agent);
-> I reviewed it and am responsible for it.
-> 
-> [...]
+> Thanks for the review. I've seen others contribute without using their
+> real names, and "tsubaki39" is what I go by publicly. Does that work,
+> or would you still prefer a real name in v2?
 
-Applied to arm64 (for-next/docs), thanks!
+Yes, the kernel community doesn't accept anonymous or handle-based
+contributions -- the Signed-off-by tag needs to use a standard personal name.
 
-[1/2] arm64: errata: Set GIC-700 #2941627 Kconfig entry to N/A
-      https://git.kernel.org/arm64/c/bac6b5abb969
-[2/2] arm64: errata: Fix Falkor E1041 Kconfig name
-      https://git.kernel.org/arm64/c/ee4f025736b1
-
-Cheers,
--- 
-Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
+Also, please avoid top-posting on the mailing list.
