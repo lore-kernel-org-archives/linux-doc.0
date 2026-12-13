@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797186836;
-	b=gZjfq4W4Q4GEePVGHWJfsKB98Jex4ivsh3+D6P2NGzO1Y4Y0Cx2Yq5STOiAjf6qv6Joz
-	 KyTXF5qVp5XZf8bFlYhOqYKMe4+QMkglZ4OYNsKm7k6JK3usJQSi5oy1TzldPiGipylIB
-	 aRI1hW7Xn2DuJgSWlOKOgRkbmUOXbYlDQLNaHSL2mqHcXHAgu4mFXAdIEaxIsKf6f/lqx
-	 SUBL1oVU8h1Td/QX3vnozOkhrerpco81jITkOaCBIGfEzPr1RwQebfiMAaV7UP3D40Adj
-	 TlY0/q9iXRqhQJTKtVvpVE5hNjCn7hJTHYiZzIyrygefKcdad5nqYVoQsPsCjjsollg==
+	t=1797187230;
+	b=SxGpZqd9+KTnAflviYJAz+Dh81tM41R1ye5RY012rG3nhSJjfF0lkrMPbQF7wSA4wWSI
+	 uwb2x3Q0r/tn3A9kTrndJajmoAI1GpzXGZNlAe2DlLg8N+OcgAgbyxFZfH30OlgPbtWEt
+	 FNbxoR6PhjC3Z2bnvyIqwpLtp0O4J6uP0A9sIUUPu2xrJu/Y/pqORrL9l6dZIWfrmzB/i
+	 dyTrrNN83eEPxpXVXwImlPeOBBAlIQUjh22ZMTNnSzo/FnDOv+RGrtsQCtEDVBs1XoXXO
+	 hPBjzAKFoM/cQvxFCDgrqXySQzpb5Hg8q1Jnpd8ZgDiJMhl+taQ+B+WXH2QYkCej+cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797186836;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Feedback-ID;
-	bh=FnBQ8iMrkpbwEdiPOOLbeb81EzociNNAjsewaLK0Zos=;
-	b=AfwF2a5ErcnHw59mrX6AFVA1ICsy0nJUj6973LV8k4dqz15Ed4lZBITfRyVTQXzBPQzs
-	 t9toxAjQJNfHb3fNSOgjN2vY093jYuEBpv8qAwbkpR8U1xLsSAVlTZNvU1OkxBevtpgGW
-	 JajMJaeuaYm9UfwDZkIbFCXDeznUSAtu/GFcf5fCYJT3kFZjBK9qM3BAavW5lvp55rMX+
-	 uK0Vwca26dDlKPE0MUgz2qT33wHXQ+9Q9+y7qCPZEJxGBDEFuA/LCy9Ld7slbSwkEpgh6
-	 TUIloO7mANYdiBcw5f1OlJYFU9RsfSSp6nnbvp95ymEn1AgP+tnGi+Gj5iBop1FDU2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187230;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=ceRzfER3kLSz/dyKEdkIuimjxJQQbkuyQxMmafUuBSI=;
+	b=LW/mv2S9rASuW7A+N2hLmM+clvW6T7bXjZELtDS+4OdeFjlNN0nbeQjfMbzv+3wZgMfT
+	 ahsFKdM1pb36suBnQkcRF9bEGduIruuVWUlf/rLs3DsdWxzm1KKpFDJ9BAGgRJErpNrK9
+	 ns/DfvEZL+IWlO/caFv77u3+zrjz3T3hkV7ra3e7UOxkbUbPHLKx5fmlaafMbqryTKo7p
+	 6UxcursZqxs3eUZ4kkBQUTA547iTnljmeyCmsp6thSC87Z6SzezAWczgK4zTmZT4VHtPb
+	 CUqif4LWpfAbCiPW2RGIvGwQmP6liJDPUyQM9JDNb8NRqL4AefsqLiKKXQJ3YlhuPpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tutamail.com;
-	spf=pass smtp.mailfrom=tutamail.com;
-	dkim=pass header.d=tutamail.com header.i=@tutamail.com header.a=rsa-sha256 header.s=s1 header.b=EEzPbvbP;
-	arc=none smtp.remote-ip=185.205.69.213
-Received: from mail.w13.tutanota.de (mail.w13.tutanota.de [185.205.69.213])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=DJI6KuTx;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A325606A31D
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 18:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A325606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tutamail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tutamail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF6B606A327
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 18:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF6B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tutamail.com header.i=@tutamail.com header.a=rsa-sha256 header.s=s1 header.b=EEzPbvbP
-Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
-	by mail.w13.tutanota.de (Postfix) with ESMTP id C8DF11B88FEB0
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 19:33:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797186833;
-	s=s1; d=tutamail.com;
-	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:References:Sender:Feedback-ID;
-	bh=FnBQ8iMrkpbwEdiPOOLbeb81EzociNNAjsewaLK0Zos=;
-	b=EEzPbvbPDHmaZj+Kv2ikEM3h1fVUntKvO13oDV3EmtkZuLmKZbW+WP4LUai48qz/
-	KlpZdhXTwEtLDoaZSrBXcuSeEkdD1QxappD7INI55EjbE0Q/Yvl+P51+KiaUo6RBt/z
-	llaK2hVL6SI/6W15m051EepBzlVQbE2BYkmGqBkELnlZ4mTTjDxGrgPt/3wWnNywd1u
-	f2fsZMJc9wnCM0NgeyFgeFMZj4qfzw3f/wyfUJuGZOEANGLXMMsYpynEDfHbUKKyScN
-	4C55o/P/tbiw7JQo+Wsq9nwUhHFewx+mwivjTIsiBHAyDAaKgCnLLGjFMGHmvq+bi+W
-	5hVZ+7sB1A==
-Date: Sun, 13 Dec 2026 19:33:53 +0100 (CET)
-From: diaa.hanna@tutamail.com
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Jonathan Corbet <corbet@lwn.net>, Linux Doc <linux-doc@vger.kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Message-ID: <P8kfd-9--F-9@tutamail.com>
-In-Reply-To: <20261213163629.3947803-1-fuad.tabba@linux.dev>
-References: <P8Hr5S5--F-9@tutamail.com> <87ik1322sh.fsf@trenco.lwn.net> <P8MJBJV--F-9@tutamail.com> <20261213163629.3947803-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=DJI6KuTx
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 64D064065D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797187223; bh=ceRzfER3kLSz/dyKEdkIuimjxJQQbkuyQxMmafUuBSI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=DJI6KuTxFNEqlaCDS5SaDQDmgUml74dT35U2A3v/jgwfa6+QtxNLnCe+hTOS6HfsH
+	 Fbrn0zGEh4pYKaFh4n8qoUuNC6bnBvkQPHpQD0atgWVsNZqurStObmXdsEG+lJpue5
+	 6PewnyRoaj2GZpIJSZTct9g+jUogibdrAk/UzXng/cQnkWZcHMkmNrGZdHKoCdJlHZ
+	 z/pjPMSK4QA9LdbdWKny66PdZp6g2J4ayqMbj75brW7hAF/ljXkz6eRytGrH1jx0FW
+	 +W+/XLhs74ouOI7QkC2oZLwbPYfXbX/w25Z5OxwAvQ0l4271snRaRyeK7/nuUHbH2Y
+	 9vPzAqlYn6fsQ==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 64D064065D;
+	Sun, 13 Dec 2026 18:40:23 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: diaa.hanna@tutamail.com, Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Linux Doc <linux-doc@vger.kernel.org>, Mostafa Saleh
+ <smostafa@google.com>, Fuad Tabba <fuad.tabba@linux.dev>
 Subject: Re: Proposal: Initiating an Arabic Translation of Linux Kernel
  Documentation
+In-Reply-To: <P8kfd-9--F-9@tutamail.com>
+References: <P8Hr5S5--F-9@tutamail.com> <87ik1322sh.fsf@trenco.lwn.net>
+ <P8MJBJV--F-9@tutamail.com>
+ <20261213163629.3947803-1-fuad.tabba@linux.dev>
+ <P8kfd-9--F-9@tutamail.com>
+Date: Sun, 13 Dec 2026 11:40:22 -0700
+Message-ID: <87h5ghxbvt.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,27 +70,20 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Feedback-ID: 01cbfbe827ca15556467cfcd75a0ea11f8136bc24c270341993a336c35ba370df0453137136799997e8094fea70d7bf96a2349278b578bbf6f9b0ee8551dde550f:013720079d519a989e805fd4a68fa667fb38541cbedf83969bdb502c32739dedfdc676d739d3af4731031ec2346372c4a2:tutamail
+Content-Type: text/plain
 
-Hello!
+diaa.hanna@tutamail.com writes:
 
-Yes, please CC me. I would be happy to review it. Also, could you
-please CC Taim Kellizy (taimkellizy@gmail.com)? He is an excellent
-translator and the same friend I mentioned in my original email,
-whom I am currently working with.
+> Also, could you point me towards some resources where I can learn
+> more about the kernel development cycle? I understand that there are
+> specific times during the cycle when it is best to submit changes and
+> patches, but since I am new to the community, my knowledge is still
+> limited. I would love to learn more about it.
 
-Are you open to collaboration on the Arabic translation? I have been
-working on translating the eBPF documentation, as it is the area
-I am most familiar with, and therefore more comfortable with its
-terminology and translations.
+If you want to translate the kernel documentation, it's not a terrible
+idea to start by reading it.  In particular, Documentation/process has
+answers to questions like that.
 
-Also, could you point me towards some resources where I can learn
-more about the kernel development cycle? I understand that there are
-specific times during the cycle when it is best to submit changes and
-patches, but since I am new to the community, my knowledge is still
-limited. I would love to learn more about it.
+Thanks,
 
-Thanks.
-
+jon
