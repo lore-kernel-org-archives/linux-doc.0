@@ -1,64 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121370;
-	b=rLxwW9YfQjU4zT77lag9NVG6FIoKRanOH31S2YBAIunlQRQwaUTK3nu87KFj8l4DhdK0
-	 lSORO06F+eAXIZrPf9eGqB1WEz72iaNbwqaGoyPtt4LaprSREv8sONnE4hnizvtHBgKKY
-	 /8atxe79OFbIJITl75eTMxXgdIzidiy6hnOKi/5HBqt4wNRPtKAk3GBSwhrppPzQ62OUu
-	 VfCEWhHd9UegSV/J5Vh0pb1vBWHxDJlh0FyxWlj53WpQkwGVev1YJIxhm/0Yc9IBbWjYC
-	 m6v+0QzbKUtIqd4GEA/KnLANZY2Q2MCr+O7J5b4S3hhLt78jvKHzBBbCs5uMBQFVzWA==
+	t=1797121970;
+	b=d/nYcn6hq3Gv9ycj/3adAc/Ok/XBi/KvmS2I4knbf6vVt+QajreYtAjsebJwfEqIgdGS
+	 a/RMJmyAFTiMVSa0TqGuVODFV5RzqqrTugNL9emnwwqOAxSrCGvz0WSGF+hyUL/p1t2qW
+	 2znvoFv7XAk9dcVuDwumUSMuFku9NHoYgZ26CfntYNQDG+RMwPEyfQ/w8IUNxUloTcZHy
+	 /tMmW0GH7HKKPV+9N8V00QOqtW0hXb8w+Vs7rGhdQnPmq+uGfie8NW6ta6bUOlR43i8Ge
+	 50SB1PS2jr/dpDOnMeUKcQALeIOgYPuKTnRv3Q4p5Zj1IjzIMcvzemSxeue8D6rbTJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121370;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4LW6tYpbl5KHeTSMdRMVBmXasAHO8r225UIccp+6eoA=;
-	b=J/d2Bs1Ft2MRQt7lwPd5WzyOuBtIWqdiWx+gvW90LBbzw2/XDHvmSfZQKXJnyRcArJ9P
-	 v4zE4fCMxiYQsISiCccY85zFr2TiuhbTX0uKETLe52XUyzeauM+pfCSSnJVhNxHGjiNYu
-	 YvjXEm+eo/Q4bKcfEW4wLVJUBE2c01AdhpIHWTA/RIKxoK6eM8zls5GsFK+gqRsoCnW7q
-	 M5hBlqZ/AAfAegXpVCZBlxbUrjkCS+eZWSetGkLdyW6zcj8sNHa+XBOdw8WYDj7eNdz1Z
-	 JlSCYHhctYJHQR34rgPdrVkbVe15KvqwzCHj6j5fc6SKFkeQAEbaO0rQkzb2249ttnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121970;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ibf1htgxJmPuywNPq+FZyivAHxm6vFywSIwNWGm6P1Q=;
+	b=TJbX5xL8h2YzeTj8icEE9bYPaUe2RxE9z9mENFgs7ByFvQXSATmFGtIkUgcPydqOJDxv
+	 Ay9yRnMIBePFnfsM43w71hd3agfJkQ93/VkyN46BbU9Ium11lK2CfGFvOVOpyfDPkyAn1
+	 QVRcgxpDn2f6hf5aHjZmuiDtFz0pWl+2FpZYHw7LP9CAy5VZB1caY3s8ivmjcreSEgoPj
+	 Vwhol/no5J9rEFUIW0zsU4/6MRfsO618IvnfmZzWOaXyB8e4y+rQDKXY+w9ulH9GInDnl
+	 co7tmneli1p7wEahYokkGmbpsvRIupENgDPwryB8PSRBaWZcu29ycr6hQDwhMoBWvtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh9mUeRO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbq4SaCD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BA8606A32C;
-	Sun, 13 Dec 2026 00:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A784D606A31A;
+	Sun, 13 Dec 2026 00:32:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh9mUeRO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3AD1F0156B;
-	Sun, 13 Dec 2026 00:22:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbq4SaCD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C393C1F00936;
+	Sun, 13 Dec 2026 00:32:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121370;
-	bh=4LW6tYpbl5KHeTSMdRMVBmXasAHO8r225UIccp+6eoA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sh9mUeRODG5hglVSzlxbW11tnUKYhpnIGhFeDGzKfjzzr0L+Gl40ObzbuYA0QBuxm
-	 Jv9GCYRfL1j0xT3yySBq5tUrzv+IicxangsrvTdxyV7ko3OaddN/tBI3CcfD7BQfNA
-	 gWecEUdqhP6nBXSsvbCKIgp9+U24ISgsq1TEpjDX4z10M+ljoZwEhpva6MJdnHLrbF
-	 6aHPJ0zfj8OWbAuYXHo64yT32Ke3JFwdihJeIY/qehx3aCqsjg3W1XtCp55ndSVL7x
-	 QdhJ1o3VenP+E9/5b3adylylSeP93EsD2Bul5SEUDGnXPSuLGrmaByh1SB//Z5Ak8w
-	 WG6gpnKLGrh6Q==
-Date: Sat, 12 Dec 2026 16:22:48 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: aousherovitch@rambus.com
-Cc: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>,
-	Joel Wittenauer <Joel.Wittenauer@cryptography.com>,
-	Thi Nguyen <thin@rambus.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	s=k20260515; t=1797121970;
+	bh=ibf1htgxJmPuywNPq+FZyivAHxm6vFywSIwNWGm6P1Q=;
+	h=From:To:Cc:Subject:Date;
+	b=kbq4SaCDjxl5eidZs0LcQ64qWS+4uwhvrt8qzfw4uH5uDcv70QYIcbz+zJUOFBG2z
+	 YlvrexT3I+Tmiq66T/EozStOxqzmgofLOEJ8H/lKGWfjqFtFWwh4rPBJ+cxQiWu5l0
+	 hnh2K1g9v6VX7nhilfJSq3Ho5z3q+nuRwEcK+n/7W5XuAmllly0gF/dNRDipE2uFIu
+	 cIQge9BAFj7EbDAteUUgc58b4bIuyEO0BMP/kfx4OPoQDEda0cCjvpkQJocKldZaqS
+	 qFNPKNxOMuTv3+RcOQ4sCozPyjz36LVyE5j63xVRAXEIc7WY+Qsud51BA63N0HnMsw
+	 ZXezqoJVxUtvg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-crypto@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Message-ID: <20261213002248.GC114276@quark>
-References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH 0/2] tpm: Opt-in HMAC sessions with tpm.integrity
+Date: Sun, 13 Dec 2026 02:29:49 +0200
+Message-ID: <20261213002951.116290-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,60 +69,55 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 02:32:46PM -0800, Alex Ousherovitch via B4 Relay wrote:
-> The Rambus CryptoManager Hub (CMH) is a hardware cryptographic
-> accelerator accessed through a mailbox-based VCQ (Virtual Command Queue)
+With CONFIG_TCG_TPM2_HMAC, distributions have to decide at build time
+whether to use HMAC sessions on every system running the same kernel.
+This series moves that choice to the kernel command line.
 
-Is there any evidence showing this is actually useful, compared to just
-using the existing well-tested and supported CPU-based crypto code?
+HMAC sessions and parameter encryption remain disabled by default.
+Systems that currently use CONFIG_TCG_TPM2_HMAC=y need to boot with
+tpm.integrity=1 to retain that protection. The existing option
+tpm.disable_pcr_integrity=1 still excludes only TPM2_PCR_Extend.
 
-In almost every other case, offloading the kernel's symmetric crypto
-operations via drivers/crypto/ has been shown to not be worthwhile.
-Most in-kernel users of symmetric crypto do not use or support this
-obsolete style of offload at all, and the existing drivers in
-drivers/crypto/ should be considered legacy at this point.
+The first patch removes an unreachable branch in tpm2_unseal_cmd()
+before the second patch replaces the Kconfig option.
 
-Is there any demand for this patchset from actual users, along with
-benchmarking of it vs. the pre-existing code in a real use case?
+Cc: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
 
-Note that at least one of the claimed use cases (dm-crypt) does not
-actually work with this driver, so that must not have been tested.
-Earlier versions of this patchset also falsely claimed fscrypt as a
-user, showing that another claimed use case was never actually tested.
-Some of the proposed algorithms like "ecb(aes)" and "xts(aes)" are
-effectively dead code.  Two other users, SMB3 and Ceph, that could
-theoretically use this driver via "gcm(aes)" can pass messages > 1 MiB,
-which this driver actually fails to handle correctly, showing it was
-never tested with those.
+Jarkko Sakkinen (2):
+  KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+  tpm: Replace CONFIG_TCG_TPM2_HMAC with tpm.integrity
 
-The driver also has a lot of overhead, such as excessive memory
-allocations which can fail, global spinlocks, and global kthreads, in
-addition to the usual overhead of going off the CPU and then back again
-(DMA, interrupts, etc.).  So any hypothetical use cases like IPsec are
-likely to encounter issues too.
+ .../admin-guide/kernel-parameters.txt         | 20 ++++++----
+ Documentation/security/tpm/tpm-security.rst   | 12 ++++--
+ drivers/char/tpm/Kconfig                      | 19 ++--------
+ drivers/char/tpm/tpm-chip.c                   |  9 +----
+ drivers/char/tpm/tpm-sysfs.c                  | 14 +++++--
+ drivers/char/tpm/tpm.h                        |  8 +---
+ drivers/char/tpm/tpm2-cmd.c                   | 20 ++++++----
+ drivers/char/tpm/tpm2-sessions.c              | 31 +++++-----------
+ include/linux/tpm.h                           | 37 -------------------
+ security/keys/trusted-keys/trusted_tpm2.c     | 10 +----
+ 10 files changed, 61 insertions(+), 119 deletions(-)
 
-There's also an idle 200ms watchdog timer, so this driver keeps waking
-up the CPU and wasting energy too -- even if the driver is just loaded
-and then never used for any crypto operations.
 
-There are a lot of indications that this was never tested with *any*
-actual in-kernel user, besides maybe the crypto test suite.
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+--
+2.47.3
 
-There's also been no indication that this driver would work on any
-upstream SoC -- which is a requirement for upstreaming too.
-
-This hardware may be useful in other contexts (e.g., firmware, secure
-boot, or hardware-isolated key storage), but that does not mean it is
-useful to expose it through the Linux kernel crypto API.
-
-To be clear: I mentioned a few specific implementation issues above for
-completeness.  Please do not send a new version with just a few
-implementation tweaks or fixes, without addressing the core issues about
-whether in-kernel users actually benefit from this driver and whether
-the driver can be used on an upstream SoC.
-
-- Eric
