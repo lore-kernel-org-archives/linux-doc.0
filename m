@@ -1,116 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160949;
-	b=tpqnUAS9dJNKSeqGS4IwU3hJDh0/VWlOpFbPuqAMDlDN7uZ7m1edy9buqqojG9hKWIzB
-	 TBdWdKJyBVK9tkEujRTk3rk/V0IG8sjF+sH5qpNksT5tKQtlgbPSOZRlQ4PwxhVTFkkJD
-	 LfYjMrW8k5T4paXEVc3X9vbvMd8+63HZQqSc5Q4jlQh9zL+9AesMVPwCsVAGO6xI2wi85
-	 dW5f49wahwG/ZlzUWIMH6HMKqwoCB46mcaMorTkWq23Kd+Zc51ZXD9l7nBuvj2WkJIIZF
-	 lNJgqRSBRtCNZK+CdahrpVpRCOn3ut6qtutZHUWV+mR5Gg6Wv6ds3qftirZidIUAftQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-	b=yNH1kfhaa7Gmes3SWKaM5S/G7MqigDRu38D3N81G2ROcBbURqgqX2hUnDC+bDVuZLQ/x
-	 bybr4D+6RCcpBYbmLT/8m9/B86MVIKl1TABB/BmaLU/sisO2y0v5w6gRLOfUFVIFDiNI3
-	 SYIUDcLJsCRYtjSo4bfk5ahpUQUapuYuxelCB5DvnbQ7hTHC6GV7VVG/wEW6sSHSKfR+8
-	 CnHJftiWBL3mr+d/NNUQlWj7Ml6t6Zg7vRD4MDxDnBWCDEGLzu9rXNood+4OfSxjncbo7
-	 wDuFYvRSQJeUhiiYHv/IGApDVy4P5qF2YQ+BoGlTWah8t05pfnZEDhBODG5jA1oL9gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/Wubo/y";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797161466;
+	b=Ec+DNbRNVRj3AwyYi8XCQ+tPbMi79D45DdJqvz5Xkea7PqHMcxKSWprpahw/wqPEcM2Z
+	 u+cC04CFO8iNF63vEUMaMnsdJXwpBVKuxVqcnczb3Y5HFCe5SXTFRqGBbxlIzCW5TKyBE
+	 d6ZY7cYzN6NcPyRE7KDR4tuKVZ754tF4XvyCkyGHI18uQt1Rt9sTtxE5hrZvpVfUS3V9h
+	 bB7rvFIUHABNqA0v2GjxZO6ZPHWDJ5VM7KnqMNpESINQtPCCqkQr2wlEw89Dqn1IZ1pwY
+	 1E+eo5mPcipen/S56LzVsMWIl0l/u90mG8OlxagUX9X63CEDaVp/Rw8Nh8957GCkM2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161466;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	b=NZEny904jc7zissv1pKS3QpeG0yJ2P2CUor/0wKNZkZ1veOvT8N/2xggxCfpI1K3zxd0
+	 9BRenKbpoEPH/a2/MaIYNZx2etZlzL1uskPiJ7aHxAomhPQXElAr/47/pjJwlkccR5QgF
+	 9YIrgAus32OB1+Cc4VUN+SDiBYx6N1+QJxJn7k6RRBPfgwpjut3xeV2sM4g6ht8BKxyv6
+	 iuBKxMFVMaS76734lM9DX5LAGXVL6xzkiXHoyYMSKMgSJKUDXOMAdvuo5Z5qHXn9OsoU4
+	 2yQas6KoRfk/KJfrci8BeMpctEjGcPlyvJ/8tHrub9Tgmig28KJsyH4tS14KpoiZcJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6kgZNEi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967FA606A330;
+	Sun, 13 Dec 2026 11:31:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6kgZNEi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797161466;
+	b=00t/jHit4xxSy/ZLwnXoi5oabQ8ca9aIAgl81UCQhy31p5MXyOxD43oOHYunm8leNJP3
+	 okr1eBSxkY4xLOYF/tZT1A+6PdtGbaFsxssY3vh2gw5XltBGZnVWZ8ri7LKUOy3GH8eIA
+	 9GImfhNTgI0uLqXqYkuezgW7otsJgJ6Uj77QObG9+GQLJmtLOiCKJYpytRvFislwt67DZ
+	 HsCuodhJGzuqV8Md+mG3NzrPPb6bT8Q3lv+36VLEhGjtNIMZH7jBxbFqNC7XXpF0VtT7N
+	 45OFYthxbUd27jC/MlzqO+NrAwc2ZawvWGCUgDWr6z93lugKc/pMIchj+HHlXsachpg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797161466;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	b=WBclj/oLSJt29ZItYtLfXIoojtE/0R8pWir9KbmFt4kQqS6QcnKvKnLmWT/jUKf0ivui
+	 OuNs6uL6JL1HBQT1o6CLDlc8pbNmlubIgVcnEAaF4Qf8Xe+4Sq7POYevOWlvP6zqj1UTj
+	 9xNzX48F7Vg5pRtKtR/OSYYyiiQyTe4SmrNcvV63EM0SUqdTM8WGw2szuQ9H6+CwgQvtL
+	 3X9709D2BS5k6hmMtNZWntbdkPIOPWBSNvwj0JJdig9BaWBvuc2fK0FHHa6IKoPljxFfU
+	 YOSfu9CWkQqLHHjZN8d08iveFiANYa5kabVlxo1dAgrPVUM1su/OIO2fdF4+enMtjCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4559606A32C
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 11:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4559606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/Wubo/y
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b546061d58so5771428c88.1
-        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 03:22:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797160948; x=1797765748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=J/Wubo/yG2+h5WOcu0RURbCH+T9dnfcI5clBkhid4zowFRlJfiLXmDsHSKT6NM0DUJ
-         Ewx+oO8Ru/LWKyKVDvidutEQI39Wn+ONYHPv3U3zWR2dD0tw0otzyxVVT6RjUsm3ojdi
-         J1DL+z65t6fuGvRP4zqT/ipf7w5Ee0LysnFTgz+3Y7i2aSuwmxmJW4yO+iIWCcZuxwXZ
-         0F42Ss+LZjIUEJfBV9vSOfCxD3JZuUO1s+Z6qGhcoYLvOZUnv2aKwlLqQnYyzTMooo+Y
-         jKgQwGK0tcHPhNr9xy2d1VE/PUkqVjVjtmHo2ow2MRk0iLAdlyKJi5Mcuhb6uKUh3mAa
-         FEsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797160948; x=1797765748;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=YyLcF48xGAGQWsLN1KfDhPi4WY2hvJ2fRwfiI4Y/epywduXVHTnGUXptn205rXWgxI
-         nk8yMZ4ds+TlVCjF58qoC+n4VY6PJIxCgE6dQo8f6eP7qL5oH6bmGxgErmrbFahHL8j3
-         k+GDkXpXKacxdcEfpww1PvNK083iHR/A0P7TcPK2G2vaHFmYOhfjo25s9Tjv5hmSwoAW
-         jRkbPPN3dw0YrH/JKl1XVu2TUGeQQj9auSszYahacErN+EP0+EOI4AfoyhTDiKZCp9qT
-         oRhN9NeYy16wHtTAjbl8VAzLQ+IuywcVslh4Y3KjED+qDmmYlOnYiAw3a92DxWT1QhJ0
-         i76w==
-X-Forwarded-Encrypted: i=1; AL+hErFRbWrAEuFPCLK7NU8VW8xJZPFxxKk2vwN1K5Bl9+bqGyMlu80BBLe3rOhipTJGxqraTuGD1+2HAnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9PiOxpUzKIsM+QM/HxKvwVSkFNsc1YVezYE6CSr3tNdrIyiKtl
-	rp9NJ5glFEYMAW7aYu7FvCkKyNtVwIMc7DZOtnEIhA3qmoWANvGwhpbx
-X-Gm-Gg: AZFdTZdSryaPMO7glR9Hs6qaPz6ynf1eIbxv3TD5QhMJHBSu4M2C/0ZXrlpTyJ/AJVR
-	UZDyRkQwx1Rig6mhs1sKJiJ/Bexj5VWqEOtcpddbxVXWjynccCzpbav4+D12GGodyOO2myDNh+Z
-	tWVQGkkSEztils9sjxKuLTm8GZuR2pkQ85kJ2uHiweeNEZgsZpI0mW7muw03kIBV2yCm49gqTnN
-	mQ8KW/7M5ZCyH5H+KD4My/2pN58KKDghN3jElAd/XFn6IPF1TYxZpcTdZi2pB++dvgaVfsqHrJ4
-	a1/OjvbB2991xVERIFAe9jkx3YWteAzNcGe8B1ZiHHoBquF2hIW54nbUSPMUxaIyaC6Fvxf6ZPk
-	uMx76wWJ4y9SHwe9zuagow7ADLLNUBFgbdSEN+6LhzmKpK44dyp78qy+ImLT2e1d/kR37ctlOQy
-	j0qfxkMgyuZnA7zuUHBwcf/zbhbej0rb7WxJP6k9AMjoyhZvYdOoC9FdGjiMZooh1+SNsexTj8w
-	HkYGR2of5bXqz6USBfcuUobQ3N3e7JCbraRJfpXIVmJ6Nots/1F0vikg+2zkk+ZvLtjNUaTpkCY
-	FMPKbQLgI2ddVqUk6JY6o0RRbfaL2bxh8MsTP7HPvX2JQCg+KSYOUA==
-X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr2596606c88.3.1797160947629;
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-Received: from ubuntu24.lan ([2a10:8744:55b8:8f4a:ff78:50cb:64f7:daa9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm13976327c88.15.2026.12.13.03.22.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-From: Yiyang Chen <cyyzero16@gmail.com>
-To: zxyan0222@gmail.com
-Cc: alexandre.torgue@foss.st.com,
-	andrew+netdev@lunn.ch,
-	chenhuacai@kernel.org,
-	corbet@lwn.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jstultz@google.com,
-	kuba@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	maxime.chevallier@bootlin.com,
-	mcoquelin.stm32@gmail.com,
-	mlichvar@redhat.com,
-	mohd.anwar@oss.qualcomm.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	rdunlap@infradead.org,
-	richardcochran@gmail.com,
-	rmk+kernel@armlinux.org.uk,
-	sboyd@kernel.org,
-	skhan@linuxfoundation.org,
-	tglx@kernel.org
-Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via shared-memory mmap
-Date: Sun, 13 Dec 2026 19:22:20 +0800
-Message-ID: <20261213112220.533100-1-cyyzero16@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C1E6B1F01563;
+	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797161466;
+	bh=nK3F4pAcBykuiijTMax2K+SRW6DiiFM7RZ5z3m/KAw0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D6kgZNEiAUjkL04hFwvDPhlcZLcMyZ4R0FJtUKtB6AyTkuxwUXnPtvWl8W380Alds
+	 cdRbJcNRq0PbKEBmAesKlJW09cgJZTfuwoYcbvYVGfB7Zjr2wTrKii53AWv3kkH1CH
+	 kOvy4oXRizJB84fmc/tNo8qV71+9d3EeVoqMa9Xx1YL55kEdUpIXknB1qViUB6j2Ov
+	 7qJEkzJFcJ5Nd1/1QlVdwSMEkj4Qc3VjbtskG5l7Z+fuSGzw9jg03W5ciU2qSMQIRY
+	 +mqEDU24Zz5n4NNt7UCrAFKdxHT4QEQ9gNt15c5pLIFIi0+/ndpvnR7AON9vRQhzt6
+	 8HUucwqiKBIfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E87553462;
+	Sun, 13 Dec 2026 11:31:05 +0000 (UTC)
+From: tsubaki39 via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 19:30:38 +0800
+Subject: [PATCH 2/4] platform/x86: bitland-mifs-wmi: Skip echoed hwmon
+ queries
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,47 +83,143 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-huaqin-hqwi-tm2127-v1-2-1b315d8dd4db@gmail.com>
+References: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+In-Reply-To: <20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com>
+To: Mingyou Chen <qby140326@gmail.com>, 
+ Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, tsubaki39 <tsubakui39@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797161464; l=3598;
+ i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=VWTbbpaGgF6lKD794VpO+q5h31JpsBEXvIjkmMhUcCI=;
+ b=eTnXHL8KvUiROdusQ1mMxKZt5FFgLjnjXvYbD3znKxvOhLUK4YL8rtcqyAVhb4spPFGq9Pn9k
+ Wr5fR1dp0eRBvnUvsyPu94h+UdGwcFRvLG2TDY59mil3lV9qgQd7IaZ
+X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
+ pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
+X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
+ auth_id=1857
+X-Original-From: tsubaki39 <tsubakui39@gmail.com>
+Reply-To: tsubakui39@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Zxyan,
+From: tsubaki39 <tsubakui39@gmail.com>
 
-Interestingly, I have been exploring a very similar approach at
-work and ended up implementing a shared-memory-based solution
-for fast PHC reads.
+The same firmware also echoes GET requests for WMI_FN_FAN_SPEEDS
+(0x0d00) and WMI_FN_CPU_THERMOMETER (0x1600), leaving all hwmon
+attributes returning -EIO.
 
-> - Is the fixed 10 ms default refresh period sensible, or should it be
->   derived from the PHC/counter drift?
+Check both functions during probe with bitland_mifs_query_echoed(),
+only expose supported sensor types in laptop_hwmon_is_visible(), and
+skip registering the hwmon device when neither is supported. Guard
+hwmon_notify_event() when fan sensors are absent.
 
-One of the challenges I encountered was the relative frequency
-offset between the PHC and the system counter. While periodically
-refreshing the base timestamp helps limit the extrapolation error,
-it does not compensate for the frequency offset itself.
+Signed-off-by: tsubaki39 <tsubakui39@gmail.com>
+---
+ drivers/platform/x86/bitland-mifs-wmi.c | 46 +++++++++++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
-This may introduce time discontinuities when the base timestamp
-is refreshed, resulting in either forward or backward jumps even
-when the PHC itself advances continuously.
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index a7d79925741..4aa05b8b45b 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -306,6 +306,8 @@ struct bitland_mifs_wmi_data {
+ 	const struct bitland_mifs_quirks *quirks;
+ 	enum platform_profile_option saved_profile;
+ 	bool profile_saved;
++	bool has_fans;
++	bool has_temp;
+ };
+ 
+ static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
+@@ -630,6 +632,21 @@ static const char *const fan_labels[] = {
+ 	"SYS", /* 2 */
+ };
+ 
++static umode_t laptop_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_types type,
++				       u32 attr, int channel)
++{
++	const struct bitland_mifs_wmi_data *data = drvdata;
++
++	switch (type) {
++	case hwmon_temp:
++		return data->has_temp ? 0444 : 0;
++	case hwmon_fan:
++		return data->has_fans ? 0444 : 0;
++	default:
++		return 0;
++	}
++}
++
+ static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 			     u32 attr, int channel, long *val)
+ {
+@@ -693,7 +710,7 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+ };
+ 
+ static const struct hwmon_ops laptop_hwmon_ops = {
+-	.visible = 0444,
++	.is_visible = laptop_hwmon_is_visible,
+ 	.read = laptop_hwmon_read,
+ 	.read_string = laptop_hwmon_read_string,
+ };
+@@ -703,6 +720,20 @@ static const struct hwmon_chip_info laptop_chip_info = {
+ 	.info = laptop_hwmon_info,
+ };
+ 
++static int bitland_mifs_register_hwmon(struct bitland_mifs_wmi_data *data)
++{
++	struct device *dev = &data->wdev->dev;
++
++	data->has_fans = !bitland_mifs_query_echoed(data, WMI_FN_FAN_SPEEDS);
++	data->has_temp = !bitland_mifs_query_echoed(data, WMI_FN_CPU_THERMOMETER);
++	if (!data->has_fans && !data->has_temp)
++		return 0;
++
++	data->hwmon_dev = devm_hwmon_device_register_with_info(dev, "bitland_mifs", data,
++							       &laptop_chip_info, NULL);
++	return PTR_ERR_OR_ZERO(data->hwmon_dev);
++}
++
+ static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+ 			      enum led_brightness value)
+ {
+@@ -965,6 +996,9 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 		platform_profile_cycle();
+ 		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_HWMON:
++		if (!data_ctx->has_fans)
++			return NOTIFY_DONE;
++
+ 		fan_info = data;
+ 
+ 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+@@ -1057,13 +1091,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 		return ret;
+ 
+ 	/* Register hwmon */
+-	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+-								   "bitland_mifs",
+-								   drv_data,
+-								   &laptop_chip_info,
+-								   NULL);
+-	if (IS_ERR(drv_data->hwmon_dev))
+-		return PTR_ERR(drv_data->hwmon_dev);
++	ret = bitland_mifs_register_hwmon(drv_data);
++	if (ret)
++		return ret;
+ 
+ 	/* Register keyboard LED */
+ 	drv_data->kbd_led.max_brightness = 3;
 
-Similar to the current proposal, my implementation does not
-compensate for the relative frequency offset either, as the small
-discontinuities introduced by each refresh are acceptable for our
-internal use case. However, for a general-purpose interface in the
-Linux kernel, I think this is an issue that needs to be addressed.
+-- 
+2.56.1
 
-I suspect that addressing this properly would require some form of
-frequency estimation and clock discipline, which might introduce
-considerable complexity if implemented in the kernel.
 
-This made me wonder whether the existing auxiliary POSIX clock
-infrastructure in mainline could be a good fit for this use case.
-
-Auxiliary clocks provide independently adjustable software clocks
-with vDSO support for fast userspace reads. With the auxiliary clock
-support in phc2sys, an auxiliary clock could be synchronized to the
-PHC through both phase and frequency adjustments, while applications
-could read the synchronized clock without a syscall.
-
-It seems that this approach could achieve similar goals by reusing
-the existing timekeeping and clock synchronization infrastructure.
-
-Thanks,
-Yiyang
