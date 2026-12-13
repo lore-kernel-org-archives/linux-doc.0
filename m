@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166889;
-	b=qpNzs6muTEexdpL+PWP64oDEWtoy3FjV3gJ0B0i/uHZPr6BPntYAEdeleSSRgSJ8/EHE
-	 8RoTHLP2onQL/bzwMwA+yeE5Y7U5QHb05iLCEB2K9L568QgwUwE17hfXkyAV9BE01Qsk5
-	 3Q1FznuQbUIZXWI1egQB+Oq8muWPa8MQN7lrUQsWaxPGYE5uXrcgWF3x33x+gBfOVEQCx
-	 d/UNKmAUFLALIyJcBVup9JDBkA7LPeF2z4KZxJ8IJscth9+yTz+G424O9JVonjNirEN+J
-	 jcjOSiDTu8hp+UlT9TrZe4sKqMgRLTmcGtvU5ki3dPhEsJT4/4DmfNwS1hLchw2PrkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166889;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rsTQ+XfKneXf7kVpVPT9xGNe9+Qa0da+1VYJam1mSN0=;
-	b=I7Rl3SGLfewZrX6MubKbGjqqwBqNCh4WgJQPkm7PRvjPsYd91NiDAU2LAQ0d5Qksq3Ue
-	 Tgo6CiHlZeb8zfwkvj5jhwPbT5HEdFpYJNdTr0R6o/NmyGRGh73+ywQmwRi0bivsI1Ebh
-	 iF4jEc+CfwG1s/95Frznbumt/do9ctOvmkA7dBqubdSV0DpnG7yzBJryO2BJh5giSuKDH
-	 4qY0vvFHC2JtsLnKHXuREfLtB8TRzsnTGJ1cTNMFUq/sqVFZb9iDmftxkV7/7Z7bZAgl+
-	 Bjw6cP3Ce3ajF9MKoox3IP93W16lLmkXCSqmUr0o7RUgCW+zFhWIo9O20r0/mo9vyxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jkD5Pdra;
-	arc=none smtp.remote-ip=95.215.58.230
-Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797167076;
+	b=uLEhrk8P6W8K+t7+fTwpnwH2XO5uUcxcjW3VaIB2gE47wJ0SI/X1v9KwdHjD8da9PBCB
+	 t+Z2lnJlvcWgkgAX88jsUPPBh4w3bDwLnnnuPmWX68AIni4MoyiYEG8R8jheqi3ofC4yP
+	 rHXKJWgUlnb2DTdOdE5m4E6UjFdE6eP3tMiAf0VglBHAJt/m6GOQYfrHALIgRHDNg0TL9
+	 pW+3uCu1U5aHINzo6yebxsXljdYf9gdpqNFsc2Oi1jxOfXX3pySB5GtdtnS6P75y7j/Eh
+	 JOx4El3Bs9Q79lPG4KBVI3gJ4Ut95l4smUugohOiP/VrajoVaany/boeeBEANqtKZ9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797167076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PVIzk6kDACFCownTX1AsvmwIUIIAnsNV7RLMudvcUpQ=;
+	b=OThPi1Ad8wWhzIvOgygKfgP9KFVMkouqkYI3bb8SzVIFte1c7ixV1yyWhEO+OdY2TM84
+	 LA+vwlsTJS7XPX9AvsVuLtau/JZ4+lZbJ2GcfCNZ2DS09w8hp9o8h+3Mj3yr0cKVolkHT
+	 gBhgcVSg403U/mIG7VXHhv11M9j2ypf4bw3sxvTaGf3gD3dCuKXbfYxgjW7OPxn85+y9d
+	 F7IioWN3J07AKQu0UWHj2HS50OXPduGFUAILArDjyc0wXCK0OdS3ZHAYm1UtfzGDGL312
+	 vAeuZ0NHimLxDfOEgx8kMz6ao3SBSht3UAowVI8lyALMoU/BGaDL8mHoTQpGA45+nZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JctzkFdq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03516606A329
-	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 13:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03516606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F476606A31D
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 13:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F476606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jkD5Pdra
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZUaN2pAFH0rkyqnlRKDuFCJcBoenrhsnBlPW5sHE6h0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797166885; v=1; x=1797771685;
- b=jkD5PdratLfzyBNlp7AsF5s11jj17sCUdUddvArOSliR7QAXosSxNSfRkIYVItwME5iPRdna
- VTW3041JxNV6hVFNmA8DgrvPV01tbzJZBkhb1hAgUU93GJfHR5gn6qc36qwtUnJSgyaNSFG29k2
- 8AjdkABuzjuqP5+rdk7IP6Uw=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 69c0e78e286c8cc3;
-	Sun, 13 Dec 2026 13:01:25 +0000
-X-Mizu-Trace-ID: 69c0e78e286c8cc3
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <558cce8d-b884-47e1-8b28-0fcd0e335d69@linux.dev>
-Date: Sun, 13 Dec 2026 21:01:24 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JctzkFdq
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7db1ef651e3so1497161137.2
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 05:04:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797167075; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qsWVoHfIFe3XoV5Un1UBeuDaYkSI08xlKyfg1pmRL/pLY9yNJ/6KLdtAsn6Ala+9Bo
+         iYov7iLl5q37TjkfjPc5iWD1O5coFVZ5BUsasy7KGe08GTe3oc66wdBRIkeY7Jt9F+0w
+         bDC9YKpi6qQw5RYBzXrFJmWLGTXuCpLv9atY6UUI1buB7Jdej7XzPxbz6OV0pMGrrX7s
+         Jz//pIGVVr9T4QzyWr46QGWKg/yDDqScjgshsCDVqWk6LsHdgeXVqWY29byUCYCmMumo
+         fdAppDAUUDqFASEjLpMCmPZ3xrDJtMMcO85Rr8BExVRga4jBhYGs0nMxWXfM9nfcxrwX
+         qsww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PVIzk6kDACFCownTX1AsvmwIUIIAnsNV7RLMudvcUpQ=;
+        fh=iIzzmedarE/5Bxtbcyz9bjGJiHsbPzXvxP47EsZW3Eo=;
+        b=VN+1ZIqraU+HZSgIBpX7xrwjzZiMCi4o99fSWDnD7CqonHAXNQy1iLsHz1Uokz1hn4
+         cbS6e7I55o2Ldxnp9QHZVrThCBaBcPlPmy74lTAL8921e4bL6iMK4RJdbm/758exu3IH
+         2YZOZTmN89xBc89yHLke3+w7TQdYLAX9zSJh7u9ms23JBm+kypbYYkdCL4eoy4YJ7m2p
+         MxSFBUCkZAIUR20lt7vWKuJewlSHP/6zTNd2RESNPcsILHkHHoymXc7XZ8Gr70iQDWur
+         zWsJoGpmx4EFh8YSunLm6R9YmgN0BiMcZkFn7h2BJGv0G29QLcx9jWQznv0RFLNocfuT
+         ukIg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797167075; x=1797771875; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PVIzk6kDACFCownTX1AsvmwIUIIAnsNV7RLMudvcUpQ=;
+        b=JctzkFdqmxHEPqkAFVjBndSPstOg5f9nEmhKgWTC0A6FuUBFSwdbDF10NTNYUF1IFy
+         KouH67oUv2eJw0IxNTXB+WT8s9dx8w9v9Nj3NnQh1eVaKDbX4y7baMK2Gru0lqNJEVj+
+         rkq4sRn7TI/aVE/r3sSMGPODr3rcKNrbmAxf4kJYo/5+AoDVvJnLPnT0ke3zFwVqZVjC
+         +WnKzcZX6JdrpxNhkoEFTuF9Yvmq8sxVUYZC31s64d0P/VCIUNhBeiABetbnBf+SvoLa
+         V0Ld7dp3mCPJOuoVLFyeVJoP2jyptEZrGVH7Jrio3ZGhkIQ6mxViWRsIXJrjxXVOnvAk
+         Em6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797167075; x=1797771875;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PVIzk6kDACFCownTX1AsvmwIUIIAnsNV7RLMudvcUpQ=;
+        b=B6SNDpBs9SySEnX6UwMbjEyzuUc36eEh792F5XLap/nxqglF9a+OMZcfNtIgGppNfI
+         7FYlbzEEx0kIH8JXGRl8dtOEXJb90SPa3+elFDyf3EmURBprVoYqeq+Qf39weTJ5pUAJ
+         77p8LOJfD37RYeNQ+3t5Wq/AzEz42wUSMRzoQY7AZPTasGrpSTXTlILyFp/6qXQb3mb6
+         CO7AXcb5nKx6Emind/ecnosrUyc52nCGU8z+NN2IgpZE9qjTVJ/2rtiojb7OhyR6dJjy
+         AoBQcIXgN8U6NOFzF1bXi9i0IG9HRImmqPfsNTeHEBpq2lkBWFueA/Mmn7j1SK8nD7lD
+         jAXQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5tsA20J83AsJkIyW9ZxTygLdhVyJZzqu8sFwKJfRtIjSyyOj+JTPXeOAaFLbaOEync0V4hKzbu5c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+bsq4Od/YaqOyad0++e0v+iqiKW4yzhFSc17ZrD5GB7WmYZNd
+	2OVLwsp29qto/OxJOOrKgtKfXET6n18EELWlu62+ZQxK5g9u6TccPV4x+viRx6VCDMUtj7Wfw1q
+	bBzMPSPdQC8SXo11uZHevCCL1l0S4dtw=
+X-Gm-Gg: AZFdTZf4Q0i0Ys1nDw4iKGG4FXBmR/5J9MJytPLsTsAAdW8wR3nqEyPPwGA4VEWO/8T
+	AlQ1SdxeXXNj5RBH7oP08UaflF2LbB49rJyTANBg+Y1FpW6aJu3RQRmfaTfuY9Efxn3QCEjhyhf
+	1ps8XpxgmD1O2kqpWCRarWm1kQyFrHvwagNRmGW9Hfvjw+RhOGxQ76HZwJNksnf0CO69tOPFdgS
+	moeS2DB0vMlxBmZIqxCnkVhe3xWzroPjhiSzjOk62zgSEeaBGDlvwFtDNVAyXt2sNE1Z5kOFYP/
+	fPg+78HPbsYCMbETr4PJzJZ0ukGOQLhON3JmR3SlSkYx3SYytlTowPT6vqOBsTJWUHDtjv4NiQm
+	G2mfFxG666w+78OAWy6e/eDhq6vMACIzhtiCJyn1l3oBH1hMEp3uuU0rWKXMvcyru4ydMJsK0Bx
+	6y7dO4mX1CfbZWh46uzMumuO4Go0JXOQJqzErgUGj1jq28urkDcLnzSThh9Iga7bHtfxyWL0jMV
+	JBpRkMdwTEsjIBhZZ1tDCENo5z6dnesVDuQYkOZEHLTnJVMwg5vJAD952XqDwGPYMi2MRyLTsY=
+X-Received: by 2002:a05:6102:3593:b0:7cc:26a8:e726 with SMTP id
+ ada2fe7eead31-7db8e1906a5mr1971476137.26.1797167075045; Sun, 13 Dec 2026
+ 05:04:35 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,74 +106,54 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
- translation
-To: Weijie Yuan <wy@wyuan.org>
-Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
- boqun@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, paulmck@kernel.org, linux-doc@vger.kernel.org,
- rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208140348.8057-1-xiongwei.song@linux.dev>
- <20261208140348.8057-3-xiongwei.song@linux.dev>
- <eb400ef1-3151-4055-8b51-ebb9f8221cad@linux.dev> <axwQWXMzXkazjF1G@wyuan.org>
-From: Bruce Song <xiongwei.song@linux.dev>
-In-Reply-To: <axwQWXMzXkazjF1G@wyuan.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261020041340.447727-4-lucasadramalho@gmail.com> <20261212001439.932415-1-ic.gabrielribeiro@gmail.com>
+In-Reply-To: <20261212001439.932415-1-ic.gabrielribeiro@gmail.com>
+From: Daniel Pereira <danielmaraboo@gmail.com>
+Date: Sun, 13 Dec 2026 10:04:23 -0300
+X-Gm-Features: Aa3M54pdQTSePm2_CsloH90jlCDUcwjJkx6XrIcLSmdOST52sJ2IrVTTTty01hA
+Message-ID: <CAMAsx6e=vMib3u7oRk5596wAx3+7YzPCO4sBwnteczFVGapRqw@mail.gmail.com>
+Subject: Re: [PATCH v3] docs: translations: pt_BR: translate stable-kernel-rules.rst
+To: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Lucas Adryell Ramalho <lucasadramalho@gmail.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Em sex., 11 de dez. de 2026 =C3=A0s 21:15, Gabriel Ribeiro
+<ic.gabrielribeiro@gmail.com> escreveu:
 
+Hi Gabriel,
 
-On 12/11/2026 11:01 PM, Weijie Yuan wrote:
-> On Fri, Dec 11, 2026 at 09:06:13PM +0800, Bruce Song wrote:
->> Hi Dongliang, Weijie, Boqun,
->>
->> Any comments for this version?  Any input would be appreciated!
-> 
-> Hi Xiongwei,
-> 
-> I've noticed your reroll days ago, but sadly I'm not familiar with this
-> part so actually I don't think my comments would be useful, therefore
-> I'm also here to see comments from others.
-> 
-> Or please bear with my nitpicking about the trivial things then,
+Lucas told me he would be traveling and could not continue this
+translation, so thanks for picking it up. Since v1 and v2 are his work,
+please keep him as the author and add yourself as co-developer, like
+this:
 
-Any comments would be helpful for me.
+  From: Lucas Adryell Ramalho <lucasadramalho@gmail.com>
 
-> 
->> On 12/8/2026 10:03 PM, xiongwei.song@linux.dev wrote:
->>> From: Xiongwei Song <xiongwei.song@linux.dev>
->>>
->>> Translate .../RCU/whatisRCU.rst into Chinese.
->>>
->>> Update the translation through commit b3eb16109ae1
->>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
-> 
-> Sorry I didn't check here so carefully before, just take a closer look
-> now. Commit b3eb16109ae1 ("doc: Update stallwarn.rst based on RCU Tasks
-> Trace as SRCU") by Paul E. McKenney only touches RCU/stallwarn.rst, not
-> RCU/whatisRCU.rst. But you mark this commit here, so I'm afraid it will
-> make our script (tools/docs/checktransupdate.py) complain, or make
-> mistakes, since the script is not that robust.
+  Signed-off-by: Lucas Adryell Ramalho <lucasadramalho@gmail.com>
+  Co-developed-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
+  Signed-off-by: Gabriel Ribeiro <ic.gabrielribeiro@gmail.com>
 
-Thanks for the info. Yes, I used the head of Documentation/RCU here. If 
-it's not connect, I will change the commit into the head of 
-Documentation/RCU/whatisRCU.rst.
+Also, I could not apply this patch to docs-next:
 
-> 
-> For the other parts of this series, I'll try to go through them in
-> these two days, though I don't think I can give some good points.
+> @@ -65,6 +65,7 @@ Estas s=C3=A3o as regras pelas quais tentamos viver na =
+comunidade do kernel
+>     Declara=C3=A7=C3=A3o de Aplica=C3=A7=C3=A3o do Kernel Linux <kernel-e=
+nforcement-statement>
+>     Declara=C3=A7=C3=A3o sobre Drivers do Kernel <kernel-driver-statement=
+>
+>     A interface de drivers do kernel Linux <stable-api-nonsense>
+> +   Tudo o que voc=C3=AA sempre quis saber sobre as vers=C3=B5es est=C3=
+=A1veis do Linux <stable-kernel-rules>
 
-No problem.
+The pt_BR process index in docs-next now lists plain filenames only, so
+this hunk no longer applies. Please fetch the current docs-next from
+Jon's tree.
 
-> 
-> But please note that Chinese-doc-7.5 has been tagged and passed to the
-> upstream, so..
+rebase onto it, add just "stable-kernel-rules" after
+"stable-api-nonsense", and send v4 with --base.
 
-Ok, got it.
-
-Thank you for the help, Weijie. Looking forward to your comments.
-
-Regards,
-Xiongwei
-
+Thanks,
+Daniel
