@@ -1,66 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141274;
-	b=xSXsszODq/m/+agND/R5PTn4SbfWGQx2SPT6v7sWKYNwrI29nkXlb+cORVI2QVmA+n3V
-	 zaTagfyAXD4S9uQ0Ih1WiCKA8j0eKk6GfT0LrUUdOtgwsn9hRcVEwZwIo7/oG6aCR1Trk
-	 ifiRNofHJCQi1rBVx5mmviwsJGKbBY865KW2eJmlisjRmUdlT1FWEtVC/Ic93Z5mf/OFh
-	 GYvHXPk0e6dkcVAanIiY5j2CwACZSzAaosnHGOCoumXwxmjaqXp4+n3aQt7uP1Ik//Cin
-	 +C9TlNxLmNm4Ihdk6IRP7NxjOIsitdy1nk3eq+wUoAynvExbZ4HfAOFWHNU1s8SP3BA==
+	t=1797142266;
+	b=HOoJYAvMg5eJDKXjOPZ0IijzkNCWawKoZrjwblB6VsbHtvjKELAnqYdohY+68K1jSbAn
+	 MrxiUxbuhUlT0hxWr5SP1e+T+pSWoelmehfOIYFsU9geV/kri1oipzSfoZhydCzwmfFUq
+	 Mfa2gL4PTkaM/81/5WuMacnTMgAa4qSRElFICP+XplVUePfewg6k/Nhpf+ES943CGgFO4
+	 UPn1tGGcasSqUtN+PH7eZXB+P/XUB8A7bYl6988WauXegMi0r7WaAuflrX18WfXvwCvlU
+	 SfSPPTS5prgrVQs7MFvnCpgV/XUjIov3lP+sQHdU5br486J6i4IGBOPKzqfSXkgXmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141274;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=;
-	b=n1YNGLuhAp1Ka+mhvuXFp4TTrofIm8hvrT+jKrX5A+RFsaBSSoYLab8OCZVEYjeczoDS
-	 YSnEpNNzDnXFm7D+d82pVnZGA6NYPuQj3a43Max4buSjjqzv7GybECKbZJSbwyGMMnJbY
-	 egQPxMdLatRct/nfhXhCVfFVJ4nQkz6zxRQehWIKTyE9EKHYb87JpCUrwi1m0PkESDDkj
-	 ajRF7uOYisvJMGlh0u3RjTy1Kz2kHjp64XRJXyIZPCfruIR6jr/v2eMakVGAQETP79yfT
-	 Z4pNg+Bnb4o6dTWz5CVu9ubo6PdV7ibiaARUxz0zlhtirdzgrT/+MxGPBYt2Ojo4Abw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+	b=3YfyPbMtJn2VJOcnTwR7d4p4PzmZCCt0++nKHyeuTCKBY2dA/rebMQpoRb/oAZrx5Juj
+	 AW/XdkfLBRWn/dR6AStz3NEmdtFZLzmCqeDqz615o8WM9dYn0AoVaeIhy17B7ZG5M5tnp
+	 YhORgJpGeizO3dbaFKtYkOClC6axFm9ZUq6gZ86kMUexe/69zZjfYGCwmMaaC6I6u2GpM
+	 gEaR0nPI9rpZSv88sDXFeJLhax9bsDFLixtpTax2Oe1qjmKhuNSt36+4InQ3o1sBRM/43
+	 KUdqn7ZKiJmpAI52OqDEfXGTdhrrIHIdVkysjugWoaEX0hQitDITwlP/GPKOfZBVCkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D6606A31D;
-	Sun, 13 Dec 2026 05:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6020606A32D
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 06:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6020606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=; b=WaYVlRPHEVtg1WP1P4KPGjpiW2
-	thN0qzZWYTR1d66gbb5dFGZUe1kgqbhSMunf85d6Tpwy1CueuoHg3xwPizN7yVN2mwSaA8nK28zC6
-	UQGWXEjpr+VQPvPkbxAOV9P4MNpvB3AvyIV+GrKZkbP19pZqEpb7HsoweFBmWApd4CizBJR5e0/h4
-	tg6lBr9AB0onAc+BQO5N+WS+pAY0Q2HsRYjEO8D6q+3Qjxh0hbAkKllacH1/PxtHn1r+n1ivMVk09
-	IV9xJLCG+zajoARYo4YunrnLtMYDj0d5FegF3JNfrR7i2uIlXiaUcoG6SB4eB1e+35ecuxoStKE65
-	rckZwp9Q==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xccXV-002fNr-2E;
-	Sun, 13 Dec 2026 05:54:30 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
-Date: Sun, 13 Dec 2026 13:54:23 +0800
-Message-ID: <20261213055423.2066831-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso2415123eec.0
+        for <linux-doc@vger.kernel.org>; Sat, 12 Dec 2026 22:11:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797142265; x=1797747065; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=xBN3mMCpGh294+0X47Mdo0xONF+boqQbWBqg1xCOmiHdMUyLT5zGgGxC8jq8BsSLYo
+         YryeOvN2/DxndcfoSdzZeOZuuZ2dNnfe0pgGqEDNA+gvKi+t6t+Pp81uFcPhCZzmzvc7
+         sb29puQx7pCISFJwXUiVitTetNh7ZumGoj0fH7eQkPsVGpd1TbVNEPZkcgx4BK4UdVaQ
+         pDO0rVTVvFhDT8sYcfOiN+0XT6eD/hRtpZ5eWDst3a1V0ilHDXRa7er3heZOA7Ld+uiR
+         2/ueiZM6fA0OiM6Fbz8npUs/Hz8evOtZHCF4VztTHqhLfBEnH9xrf188ZtBdN04RvnzE
+         JxeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797142265; x=1797747065;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=DySe68diCpjp9j8jL7vVn7bFTQq89oHmJY2X6Fktza2Pwaf0sP7mFjA11+cOuHmgzf
+         CmB3/FIy+touSoGvneWkW3zss6nMONM5AlTurc2KZ2t/1+dHwILjkED9mhuyOHnMxS8Y
+         Pg5k88gEdkgbmIRaTfaW8Az2LrtS2CPkOnfj0SFjRgnMqbWji1U3J0C92nzsLhCkheVs
+         QATh0mzNuia45hX2njg1R4+SiEElosS1Os9+fFoYT5F7PbocHfFuAOvQO7dMEsIAthkA
+         /xPd7bCQtXlsfxJhQCCT3YHCmOXccUArBuCdPzyTqTwfkY2k1mfJ/COVdt03yYVV3smh
+         W3ew==
+X-Forwarded-Encrypted: i=1; AL+hErFyDDU+yBMXB2CGEcqJNrMZtOdOuiXcdJGJeoQzlfNFLVrJWPOtkthMHE8ylbpf6dnzJR4m8VOKLnM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uER5cAvveUOtaxomP45hCmIt+oyhRwtqYnDMvPHpZf2uZNN4jX5
+	60EMQNJWh75gTmjuSW8MvhnJrGxdf0+x0ti9GPvYeeFWdUsIjoIImAPl
+X-Gm-Gg: AZFdTZc7r7YiED/7dLiwGVBkSgoDIRrUyE15kN+H8Iw4wEp8NkoN2/SSaeObqhB7htY
+	O53++DVzlurWUkWk8UHk9U1TFBSqp84uI3QLQF/QRp97UEdrvt3biXmWiVBVXNwzRWK43PTi1QB
+	fwSUTPjUjk9XceDNZg9cw7T+fSnYX8iVeE/t9F+ZcuhAZkoNPHnXgUub3T8Dj1Ty0MfdzQDKpVm
+	cp/uDXYFQdmgFS6s1GZEtCvWR9C5TAhjplIJ3lXig7BmKNNaurKP4Xs26rgRRpeTD0LPc7VjPGl
+	zo3JSAHqEDaD8oH8fD/xm7FJn1kMkx9eH/73F8sFxTLGLJncDQ8c5ILari7I3+7TEchlGpi1Ndd
+	smssRP+iwqMvAtWNPZ6T2QnZp94LSrerfgsr/gHyI6uOkDFL/Z762ev9mTsZqEJQfdVnBqLeeX8
+	Ve0LmzFAHjZmHQ80OP4LhomLNoC2TZ1MK5RKc8op04PjtgeVX3+xGeCBUKXDbuktCkF76qFc+WP
+	oGr1yeirMjU+GCXBvhBlGIjdiIHButprMjD86cTR/IHKHMgEnIv7KHngPPZqFU4iNeh5B5CHqlb
+	+sfl9rZB3Zpu7jDbpxbODgdZR2hy3FEbgwP09g3a1IFkYVem9fOkRUT2gqjxqDgwNgEZo+U=
+X-Received: by 2002:a05:7300:2215:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-389fc98155amr3236643eec.31.1797142264730;
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm14592975eec.23.2026.12.12.22.11.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Date: Sat, 12 Dec 2026 22:11:00 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
+	=?utf-8?Q?C=C3=A1ssio?= Gabriel <cassiogabrielcontato@gmail.com>, Jude Gyimah <jude.gyimah87@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
+	Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
+	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax4xZnu0cN5CBRJk@google.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,197 +116,50 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 
-The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-default.  Expose it as fan1_min, gated by the has_fan_min property
-added by the platform/surface patch (Message-ID:
-<20261213055006.1963587-1-emfox@debian.org>).
+Hi Ethan,
 
-This is a floor, not a target: the EC keeps its own curve.  Reads
-return the last value written; FAN 0x17 has no response on the tested
-Surface Pro 8.  The payload is __le16; values outside 0..U16_MAX are
-rejected.
+On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-Tested on a Surface Pro 8: writing 3000 reads back 3000 and fan1_input
-stays around 3000; writing 0 clears the request.
+This is not about availability of converters, nobody is choosing an old
+ISA card for their modern computer. It is what is available in an old
+box that one might want to play with.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- Documentation/hwmon/surface_fan.rst | 18 +++++-
- drivers/hwmon/surface_fan.c         | 87 +++++++++++++++++++++++++++--
- 2 files changed, 99 insertions(+), 6 deletions(-)
+> 
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks.
 
-diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
-index 07942574c..05d5ab6ac 100644
---- a/Documentation/hwmon/surface_fan.rst
-+++ b/Documentation/hwmon/surface_fan.rst
-@@ -5,7 +5,11 @@ Kernel driver surface_fan
- 
- Supported Devices:
- 
-+  * Microsoft Surface Pro 8
-   * Microsoft Surface Pro 9
-+  * Microsoft Surface Pro 10
-+  * Microsoft Surface Pro 11
-+  * Microsoft Surface Pro 12 (Intel; same SSAM group, untested)
- 
- Author: Ivor Wanders <ivor@iwanders.net>
- 
-@@ -13,7 +17,9 @@ Description
- -----------
- 
- This provides monitoring of the fan found in some Microsoft Surface Pro devices,
--like the Surface Pro 9. The fan is always controlled by the onboard controller.
-+like the Surface Pro 9.  The fan is normally controlled by the onboard
-+controller; on devices that support it, ``fan1_min`` can request a minimum
-+speed floor through the EC.
- 
- Sysfs interface
- ---------------
-@@ -22,4 +28,14 @@ Sysfs interface
- Name                    Perm    Description
- ======================= ======= =========================================
- ``fan1_input``          RO      Current fan speed in RPM.
-+``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
- ======================= ======= =========================================
-+
-+``fan1_min`` is available only where the fan node advertises support
-+for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
-+restores the EC default.  Reading it returns the last value written by
-+the driver.  No ``fan1_min_alarm`` attribute is provided: this is a
-+control setting, not an alarm threshold.
-+
-+The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
-+only ``fan1_input`` is available.
-diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-index aafb4ac92..82fbbdc9e 100644
---- a/drivers/hwmon/surface_fan.c
-+++ b/drivers/hwmon/surface_fan.c
-@@ -18,15 +18,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
- 	.command_id      = 0x01,
- });
- 
-+SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-+	.target_category = SSAM_SSH_TC_FAN,
-+	.command_id      = 0x0b,
-+});
-+
-+struct surface_fan {
-+	struct ssam_device *sdev;
-+	u16 min_rpm;
-+	bool has_fan_min;
-+};
-+
- static int surface_fan_hwmon_read(struct device *dev,
- 				  enum hwmon_sensor_types type, u32 attr,
- 				  int channel, long *val)
- {
--	struct ssam_device *sdev = dev_get_drvdata(dev);
-+	struct surface_fan *fan = dev_get_drvdata(dev);
- 	int ret;
- 	__le16 value;
- 
--	ret = __ssam_fan_rpm_get(sdev, &value);
-+	if (type != hwmon_fan)
-+		return -EOPNOTSUPP;
-+
-+	if (channel != 0)
-+		return -EOPNOTSUPP;
-+
-+	if (attr != hwmon_fan_input && attr != hwmon_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (attr == hwmon_fan_min) {
-+		*val = fan->min_rpm;
-+		return 0;
-+	}
-+
-+	ret = __ssam_fan_rpm_get(fan->sdev, &value);
- 	if (ret)
- 		return ret;
- 
-@@ -35,14 +60,58 @@ static int surface_fan_hwmon_read(struct device *dev,
- 	return 0;
- }
- 
-+static int surface_fan_hwmon_write(struct device *dev,
-+				   enum hwmon_sensor_types type, u32 attr,
-+				   int channel, long val)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	if (type != hwmon_fan || channel != 0 || attr != hwmon_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (!fan->has_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (val < 0 || val > U16_MAX)
-+		return -EINVAL;
-+
-+	value = cpu_to_le16((u16)val);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (!ret)
-+		fan->min_rpm = val;
-+	return ret;
-+}
-+
-+static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
-+					    enum hwmon_sensor_types type,
-+					    u32 attr, int channel)
-+{
-+	if (channel != 0)
-+		return 0;
-+
-+	if (type != hwmon_fan)
-+		return 0;
-+
-+	if (attr == hwmon_fan_min) {
-+		const struct surface_fan *fan = drvdata;
-+
-+		return fan->has_fan_min ? 0644 : 0;
-+	}
-+
-+	return attr == hwmon_fan_input ? 0444 : 0;
-+}
-+
- static const struct hwmon_channel_info *const surface_fan_info[] = {
--	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
- 	NULL
- };
- 
- static const struct hwmon_ops surface_fan_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = surface_fan_hwmon_is_visible,
- 	.read = surface_fan_hwmon_read,
-+	.write = surface_fan_hwmon_write,
- };
- 
- static const struct hwmon_chip_info surface_fan_chip_info = {
-@@ -52,10 +121,18 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
- 
- static int surface_fan_probe(struct ssam_device *sdev)
- {
-+	struct surface_fan *fan;
- 	struct device *hdev;
- 
-+	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
-+	if (!fan)
-+		return -ENOMEM;
-+
-+	fan->sdev = sdev;
-+	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
-+
- 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
--						    "surface_fan", sdev,
-+						    "surface_fan", fan,
- 						    &surface_fan_chip_info,
- 						    NULL);
- 
+Unless you are removing sound drivers as well I do not see the reason to
+only remove gameport.
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
+
+That is likely true but we usually keep such old drivers anyways and
+remove them when either there were extremely limited number of devices
+or maintaining becomes significant burden.
+
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
+
+So far the maintenance was very minimal. Maybe we should tell the agents
+to avoid looking for security issues in those drivers and we can leave
+them alone for few more years.
+
+Thanks.
+
+-- 
+Dmitry
