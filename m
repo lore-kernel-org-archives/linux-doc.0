@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797182173;
-	b=Lq2+DZgvSHLl7hDYXt0vYtpdwj9jZ8+DfEqu3FTYeBTUAoxU/bfLC4K72/ns0kF4uwTv
-	 fpDls97cHyDLz7KC+KNz1wFL48mhT5CxQJzOHdNhs4ARb5MX3ul9g1167gQpV188bACIb
-	 A2y9T7pMnbRhitM1oL6GeJlqZyThfEMZFpCdip14nMcOq/ywx/5g6e9fiHcQw1wVHOKc9
-	 mvweP4TFH3RBZ8kywk+6ZqAtATHOKnr2NJfQLX0wtVmEIYs3Af0Nf/e2cz21vQM0nuXJP
-	 WoJNd7tsThqT2b1110ZbzOVPT0ZvGe1OUwyTD3pixAM1BLFQBGjbMsgJCYDM2SsCDgA==
+	t=1797183128;
+	b=CvO9s2TkfbThSMZThogpV8ff3gkJ5RXhc3RmCLQRIwuAl2aOToHcz3ofclRsTANR/mJk
+	 xtQXJw99wtRzRlWXvS3xergpiw/uXKAsggO4/4Hr3TAo62TQIpZ6G6V3Lr40pLUmetjrZ
+	 Tv6xF9vnhq9dXbrIrYliiSlA6Aa1l7XHstk/5svcqIlDN4em7Wfeax0Aezpror3Fnhub3
+	 ScAQvex5cVilh2AwH+JC9ICN6x29WuwDyz7b+47r2jqUN8QSJ3scwGxcxDkigIMOjtV7I
+	 TB+nlWaY+q0T35rY84VuFEl7Z08VlRKM70Xk23W0y4JtC76ZH7bbKkwHGrivSxDfgpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182173;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=;
-	b=xcwqKC61odbYUmSlYZ6dUMOyLLH7zCdWosCU8hdjdtvNHpA6zR922troFQNpHhak8g3G
-	 Vyg5kfQm3NYyXR6SBz//Ub1H0evEvoTAf/KNFsWycpHSU/YzFqZYr+3wJbJDFn9Fk8uH4
-	 vnXDGQrS8kZiuHscHxIszEwCmHibGYdBpG75jR2rIslPlHekfl36rGaSztkBHdr7KJE5T
-	 V5FCaQD/0gcbZkxSumDYaVEV3qwGTDb9ntptbDBHJhupJz+jd5kAK/rRk+HvMoPr1YSIA
-	 0kXWpDcG+xCoFZbiqTH5oewjfwBQavB0zeENTvIYW8t4lk68T8ySA00sUwnAJNMKdGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183128;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mImCIEXFbkjjtVQfy7WjYKMssRCIAVi4UXZWbPTE390=;
+	b=BqejHsIiMpSmIXi6YKQ0OPKoFWEwZDd0YKxe6NAbNN8MBSK3tUxwGsNv/WKnlfGhOtkP
+	 6b48h0AHsqme8m0ogWA098BcVXdMD5espuy4LFIKGCiw52S438bP6BDe92/YSsaCDW+J8
+	 /xMPBIOPYM/lNT4KoPB92ken91+YaqM1wAR1JvAH6cv2J6ZBbS2xwYBa9Zy9QTI4jY5+b
+	 PilKaglJPjxpyi6yDVsIcz9rOWVl4+HELSkcqaLzdXXr4rhHqvPbEqNJZsRXVxkMlJOG+
+	 c4cDaHeyQbkMp5RuGpi9za7LUQqv3It+3wMWXDw5LHzqzNJ77nLUi9pBXpi5IRN5rLQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=nvQRSHJM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XstxeZpz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F72606A32F;
+	Sun, 13 Dec 2026 17:32:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XstxeZpz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797183128;
+	b=sMfL5NzefG8C4SXlxOCtD6xewPDL40Qx+yq4jz6BnkNJC26bnSgshonvT7RXRRKg12Zl
+	 U+Osi4bsOQ0DkazpwfLDVjU399SY64Vcg3mjGZEO26nu4lxI2dUVrOxpwKtCpic0JnJPG
+	 PcfjMBYtsz89A6ggHkHBNVWjDtlrIZRWMAHx9E1wE8p8wsuAYLnXJsurFJKvX5Ye3jAga
+	 IqyFFDuxtxAF9w2zYQdrjs+GitVplWCzYPfDzyi6I0eUpul64qIsjkka4cnaCVCi+tMR8
+	 zzZ90FH/8ifpRl6fWgywsjt0refybZy7vky9VRw+16Wew4nGy0ATeHAovDF77NTmANA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797183128;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mImCIEXFbkjjtVQfy7WjYKMssRCIAVi4UXZWbPTE390=;
+	b=BN53WvvKy7kpBcBLnsL2K+PsA4nYAbSu/Xeuc4+QktsYhr/cfhkN6Z63WVUHHSPvp1uP
+	 jnQbkwTXh2vCumcrAM6pubum5FrzQzQ1a8ZhaYUIPf8Q5S76O/T3LbOMHG9I12AWHjSBw
+	 JLCnMTDjUzi/1xdWYCMiWuUT5+jUgBVA39E5G/MnOLlknd5PGMBrVs5bLw1CTewQQOdLO
+	 uZ/49TuCXhde1nw42GlvB9tOjU4sxjzNkNpEaoMk5kqyyhFxEYEiE/wsUoWMilYG7iyce
+	 +Lj+G7//d7nupDHBgNg68TpzaFjtY6KOhm/HHSJYG+5m+R9VcrUcLCTDfs5jLIvkiAQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B44606A6A4;
-	Sun, 13 Dec 2026 17:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B44606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=nvQRSHJM
-ARC-Seal: i=1; a=rsa-sha256; t=1797182037; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=nXWB0rPF7m/HDY5Hpaq4sRAABUj20qEsaCsn2gknlwQgxPIpG3UWLRhKb+gW/9UrrpD7dO2DT5CtcYh3HqYMDJXonFgy9BV5MjCfiYUZD+VfI/7nQ11rlGGW+qXSKnzaB7ZH/d0fdefbANJsCm5WTfbcIh0igI1iCGV6GJ5yTFU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797182037; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=; 
-	b=nZtUf0EYdyrFABo5aa8Gpkc6ZuywavW3d2zVTKexP3uhrJFRYIsrOzjToZ1/aOwS655Z4BiI6qOywFs53p2V3odTM6w2CA/dOmgX0yeoTXhFftiraukkpcYNAwNZTTeuoiG6nqHN3SKrDp1qBOQP0iUWCiQ1D8l+l6sOEBSD/vk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=nvQRSHJM53HinYlr5IzJbSQMuOu9Gw2cfTgJ4eHQbL759qr442gIOZFjO5JTrMjErGvg7vvsRb/9wws+efHSuxiCQ2Nmv2SRxCy8o4pKAEfnM023VXFcomFoUC3wEQ2yI8z9/TyMNjU1eG2AjIJrn9gBZOiN4FRfdMRNZGvyJm5dWxzDUEk4MeYtIbQ7sATTHm0W3mYFtotZs0Ow+apySM6sbI1dTR2qPctZXy6sEi0w+Sc9FQIa1MocW7i/lKwRFGP3l3Y6kRbo6WvRNG/T7VWUIsVjQ9hZOXpu61201SEz93Gg5X8aQlqaOKbhdcDNE2Chh+WkeO/FviqPuQcKSQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=ezVRTv5qep/YQQLqgE1YxChX/dzr0qRB+6MmlqJXFdE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797182035594102.47877511170384;
-	Sun, 13 Dec 2026 09:13:55 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Mon, 14 Dec 2026 01:12:56 +0800
-Subject: [PATCH 6/6] platform/x86: lenovo-wmi-other: Simulate HWMON PWM
- channels
+	by smtp.kernel.org (Postfix) with ESMTPS id A2A901F01562;
+	Sun, 13 Dec 2026 17:32:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797183128;
+	bh=mImCIEXFbkjjtVQfy7WjYKMssRCIAVi4UXZWbPTE390=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XstxeZpzQDLLmOfXkP29auptlmwg6J9eJ5z/El1PUUcYU1O0uJtKVs49aOW+JkIeG
+	 hrohMcIcXVATBJ8LTg8sIBIYQ8du0f5vFBuHj5sQ6nYoqwZsy1dX9wgiTESlUnO9Xs
+	 QbIb8suQxZceUQBY5EWV4v9xfbIY20pz5qYsF8+4pOJphddP0xkeAUXo3dEwFqcGo/
+	 L7xNYTgoyntccEM+sWklFsd0CKJnWZMbpVkbQEv2jLWqsDsFlCyHgVglXLUkZnjv0A
+	 vmDuQD7O6moQRqR9kAuUBsQ7WlQ9a1Mm7GEqK+uf+0IDj/s0Ev0qanZs+Nd4q6TZ90
+	 gY8PtRTchFdeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2F903535FA;
+	Sun, 13 Dec 2026 17:32:07 +0000 (UTC)
+From: Miqi Zhang via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 01:31:55 +0800
+Subject: [PATCH v2 1/4] platform/x86: bitland-mifs-wmi: Skip platform
+ profile on echoed GET
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,228 +84,226 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lwmi-fan-pwm-v1-6-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
+Message-Id: <20261214-huaqin-hqwi-tm2127-v2-1-54b6dd89a830@gmail.com>
+References: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
+In-Reply-To: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
+To: Mingyou Chen <qby140326@gmail.com>, 
+ Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
-Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
- Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Miqi Zhang <tsubakui39@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797183126; l=6257;
+ i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=gk+vuhJOd/LZe9H465JeKhVpVICfiGY4aNDR3YZ0uPo=;
+ b=79+VqHSrbRLxOMYTIgS18dO5iVI/8sGHx6qgRuz/W/FRcj50o+eqj7VdozuZAxPeITJP1eyvy
+ UcQeQFlvnkoC1MCGc6Bs0GYakOG3SWHVX3btwwm0LFkJ9JqR/x8WdHX
+X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
+ pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
+X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
+ auth_id=1857
+X-Original-From: Miqi Zhang <tsubakui39@gmail.com>
+Reply-To: tsubakui39@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Currently we only provide fanX_target channels for fan tuning. It's
-rarely supported by existing userspace tools, and the ABI is somewhat
-confusing: 0 means auto.
+From: Miqi Zhang <tsubakui39@gmail.com>
 
-Thankfully, we can make our fan tuning capabilities more useful by
-simulating pwmX channels with interpolate. Meanwhile, auto mode can be
-demultiplexed by providing pwmX_enable.
+On some laptops exposing the Bitland MIFS control GUID, such as the
+TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
+implemented and WMAA returns the 32-byte request buffer untouched.
+Because bitland-mifs-wmi registers a platform_profile handler anyway,
+reading the profile returns -EIO and conflicts with another
+platform_profile provider on the same machine.
 
-By default, pwmX maps 0-255 to fanX_min-fanX_max using fanX_input. When
-relax_fan_constraint is set, it maps to 1-25500 RPM. If fanX_input is
-unavailable, it uses fanX_target as long as it's not in auto mode.
+Factor out bitland_mifs_wmi_invoke() and check at probe time whether
+GET 0x0800 is echoed back verbatim. If so, skip registering the
+platform_profile device and AC notifier, and guard the profile
+notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
+bitland_notifier_callback() for events it does not handle.
 
-It is not required to configure pwmX_enable before using pwmX. Writing
-to pwmX automatically switches pwmX_enable to 1 (manual). Writing 1 to
-pwmX_enable pins the current fanX_input (or 50% mapped RPM when it's
-unavailable) if it's not currently in manual mode. Writing 2 to
-pwmX_enable resets the fan to auto mode. Writing 0 (no fan speed
-control) to pwmX_enable sets the fan to the maximum mapped RPM, but
-reading back in this case will return 1 (manual) because the full speed
-behavior is simulated using manual control.
-
-Reported-by: Gabriele <rocchiagabriele@proton.me>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347
-Signed-off-by: Rong Zhang <i@rong.moe>
+Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
 ---
- Documentation/wmi/devices/lenovo-wmi-other.rst | 14 ++++
- drivers/platform/x86/lenovo/wmi-other.c        | 89 ++++++++++++++++++++++++++
- 2 files changed, 103 insertions(+)
+ drivers/platform/x86/bitland-mifs-wmi.c | 102 ++++++++++++++++++++++----------
+ 1 file changed, 72 insertions(+), 30 deletions(-)
 
-diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
-index beb2a0bacad4..3e3723b19b4b 100644
---- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-+++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-@@ -45,6 +45,8 @@ The following HWMON attributes are implemented:
-  - fanX_div: internal RPM divisor
-  - fanX_input: current RPM
-  - fanX_target: target RPM (tunable, 0=auto)
-+ - pwmX: simulated PWM
-+ - pwmX_enable: fan speed control method
- 
- When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
- and fanX_input) are exposed by default; other attributes remain hidden unless
-@@ -53,6 +55,18 @@ both expose_all_fans and relax_fan_constraint are set.
- Due to the internal RPM divisor, the current/target RPMs are rounded down to
- its nearest multiple. The divisor itself is not necessary to be a power of two.
- 
-+By default, pwmX maps 0-255 to fanX_min-fanX_max (see LENOVO_FAN_TEST_DATA)
-+using fanX_input. When relax_fan_constraint is set, it maps to 1-25500 RPM. If
-+fanX_input is unavailable, it uses fanX_target as long as it's not in auto mode.
-+
-+It is not required to configure pwmX_enable before using pwmX. Writing to pwmX
-+automatically switches pwmX_enable to 1 (manual). Writing 1 to pwmX_enable pins
-+the current fanX_input (or 50% mapped RPM when it's unavailable) if it's not
-+currently in manual mode. Writing 2 to pwmX_enable resets the fan to auto mode.
-+Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
-+mapped RPM, but reading back in this case will return 1 (manual) because the
-+full speed behavior is simulated using manual control.
-+
- LENOVO_CAPABILITY_DATA_01
- -------------------------
- 
-diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-index 9f0fb9f84618..c8e6a46fc267 100644
---- a/drivers/platform/x86/lenovo/wmi-other.c
-+++ b/drivers/platform/x86/lenovo/wmi-other.c
-@@ -34,6 +34,7 @@
- #include <linux/device.h>
- #include <linux/export.h>
- #include <linux/firmware_attributes.h>
-+#include <linux/fixp-arith.h>
- #include <linux/gfp_types.h>
- #include <linux/hwmon.h>
- #include <linux/idr.h>
-@@ -101,6 +102,13 @@ enum lwmi_feature_id_psu {
- #define LWMI_FAN_RPM_MAX (U8_MAX * LWMI_FAN_DIV) /* 25500 */
- #define LWMI_FAN_RPM_AUTO 0
- 
-+#define LWMI_FAN_PWM_MIN		0
-+#define LWMI_FAN_PWM_MAX		U8_MAX
-+
-+#define LWMI_FAN_PWM_ENABLE_FULL	0
-+#define LWMI_FAN_PWM_ENABLE_MANUAL	1
-+#define LWMI_FAN_PWM_ENABLE_AUTO	2
-+
- #define LWMI_CHARGE_BEHAVIOR_DISCHARGE	0x00
- #define LWMI_CHARGE_BEHAVIOR_AUTO	0x01
- #define LWMI_CHARGE_TYPE_STANDARD	0x00
-@@ -324,6 +332,16 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
- 	struct lwmi_om_priv *priv = (struct lwmi_om_priv *)drvdata;
- 	bool visible = false;
- 
-+	if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+		case hwmon_pwm_enable:
-+			type = hwmon_fan;
-+			attr = hwmon_fan_target;
-+			break;
-+		}
-+	}
-+
- 	if (type == hwmon_fan) {
- 		if (!(priv->fan_info[channel].supported & LWMI_SUPP_VALID))
- 			return 0;
-@@ -394,6 +412,7 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			      u32 attr, int channel, long *val)
- {
- 	struct lwmi_om_priv *priv = dev_get_drvdata(dev);
-+	u32 min_rpm, max_rpm;
- 	u32 retval = 0;
- 	int err;
- 
-@@ -428,6 +447,30 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 			*val = priv->fan_info[channel].max_rpm;
- 			return 0;
- 		}
-+	} else if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			if (priv->fan_info[channel].supported & LWMI_SUPP_GET)
-+				err = lwmi_om_fan_get_set(priv, channel, &retval, false);
-+			else
-+				err = -ENODATA;
-+			if (err) {
-+				retval = priv->fan_info[channel].last_target;
-+				if (retval == LWMI_FAN_RPM_AUTO)
-+					return err;
-+			}
-+
-+			lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
-+
-+			*val = fixp_linear_interpolate(min_rpm, LWMI_FAN_PWM_MIN,
-+						       max_rpm, LWMI_FAN_PWM_MAX,
-+						       clamp_val(retval, min_rpm, max_rpm));
-+			return 0;
-+		case hwmon_pwm_enable:
-+			*val = priv->fan_info[channel].last_target == LWMI_FAN_RPM_AUTO
-+				? LWMI_FAN_PWM_ENABLE_AUTO : LWMI_FAN_PWM_ENABLE_MANUAL;
-+			return 0;
-+		}
- 	}
- 
- 	return -EOPNOTSUPP;
-@@ -454,6 +497,50 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
- 
- 	lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
- 
-+	if (type == hwmon_pwm) {
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			if (val < LWMI_FAN_PWM_MIN || val > LWMI_FAN_PWM_MAX)
-+				return -EINVAL;
-+
-+			val = fixp_linear_interpolate(LWMI_FAN_PWM_MIN, min_rpm,
-+						      LWMI_FAN_PWM_MAX, max_rpm,
-+						      val);
-+			break;
-+		case hwmon_pwm_enable:
-+			switch (val) {
-+			case LWMI_FAN_PWM_ENABLE_FULL:
-+				val = max_rpm;
-+				break;
-+			case LWMI_FAN_PWM_ENABLE_MANUAL:
-+				if (priv->fan_info[channel].last_target != LWMI_FAN_RPM_AUTO)
-+					return 0;
-+
-+				if (priv->fan_info[channel].supported & LWMI_SUPP_GET)
-+					err = lwmi_om_fan_get_set(priv, channel, &raw, false);
-+				else
-+					err = -ENODATA;
-+
-+				if (err)
-+					val = (min_rpm + max_rpm) / 2;
-+				else
-+					val = clamp_val(raw, min_rpm, max_rpm);
-+				break;
-+			case LWMI_FAN_PWM_ENABLE_AUTO:
-+				val = LWMI_FAN_RPM_AUTO;
-+				break;
-+			default:
-+				return -EINVAL;
-+			}
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+
-+		type = hwmon_fan;
-+		attr = hwmon_fan_target;
-+	}
-+
- 	if (type == hwmon_fan) {
- 		switch (attr) {
- 		case hwmon_fan_target:
-@@ -495,6 +582,8 @@ static const struct hwmon_channel_info * const lwmi_om_hwmon_info[] = {
- 	LWMI_FAN_CHANNEL_INFO(fan,
- 			      HWMON_F_INPUT | HWMON_F_TARGET | HWMON_F_DIV |
- 			      HWMON_F_MIN | HWMON_F_MAX),
-+	LWMI_FAN_CHANNEL_INFO(pwm,
-+			      HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
- 	NULL
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911faad..a7d79925741 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/array_size.h>
+ #include <linux/bits.h>
++#include <linux/cleanup.h>
+ #include <linux/container_of.h>
+ #include <linux/dev_printk.h>
+ #include <linux/dmi.h>
+@@ -24,10 +25,12 @@
+ #include <linux/kernel.h>
+ #include <linux/leds.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/notifier.h>
+ #include <linux/platform_profile.h>
+ #include <linux/pm.h>
+ #include <linux/power_supply.h>
++#include <linux/slab.h>
+ #include <linux/stddef.h>
+ #include <linux/string.h>
+ #include <linux/sysfs.h>
+@@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
+ 	bool profile_saved;
  };
  
++static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
++				   const struct bitland_mifs_input *input,
++				   struct wmi_buffer *out)
++{
++	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
++
++	guard(mutex)(&data->lock);
++	return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
++				    sizeof(union bitland_mifs_output_buf));
++}
++
+ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+ 				 const struct bitland_mifs_input *input,
+ 				 struct bitland_mifs_output_head_rc *output)
+ {
+-	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
+-	struct wmi_buffer out_buf = { 0 };
++	struct wmi_buffer out_buf;
+ 	const u8 *payload_data;
+ 	__le16 return_code;
+ 	__le16 function;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+-	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
+-				   sizeof(union bitland_mifs_output_buf));
++	ret = bitland_mifs_wmi_invoke(data, input, &out_buf);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -361,6 +371,24 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+ 	return 0;
+ }
+ 
++/* Some firmware leaves the request buffer unchanged for unsupported queries. */
++static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *data,
++				      enum bitland_mifs_function function)
++{
++	struct bitland_mifs_input input = {
++		.operation = cpu_to_le16(WMI_METHOD_GET),
++		.function = cpu_to_le16(function),
++	};
++	struct wmi_buffer out;
++
++	if (bitland_mifs_wmi_invoke(data, &input, &out))
++		return false;
++
++	void *reply __free(kfree) = out.data;
++
++	return out.length == sizeof(input) && !memcmp(reply, &input, sizeof(input));
++}
++
+ static int laptop_profile_get(struct device *dev,
+ 			      enum platform_profile_option *profile)
+ {
+@@ -923,23 +951,51 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 		brightness = data;
+ 		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+ 							  *brightness);
+-		break;
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE:
++		if (!data_ctx->pp_dev)
++			return NOTIFY_DONE;
++
+ 		platform_profile_notify(data_ctx->pp_dev);
+-		break;
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
+-		if (data_ctx->pp_dev)
+-			platform_profile_cycle();
+-		break;
++		if (!data_ctx->pp_dev)
++			return NOTIFY_DONE;
++
++		platform_profile_cycle();
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_HWMON:
+ 		fan_info = data;
+ 
+ 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+ 				   hwmon_fan_input, fan_info->channel);
+-		break;
++		return NOTIFY_OK;
++	default:
++		return NOTIFY_DONE;
+ 	}
++}
++
++static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
++{
++	struct device *dev = &data->wdev->dev;
++	int ret;
++
++	if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
++		return 0;
++
++	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &laptop_profile_ops);
++	if (IS_ERR(data->pp_dev))
++		return PTR_ERR(data->pp_dev);
++
++	if (!bitland_has_battery_entries(data->quirks))
++		return 0;
+ 
+-	return NOTIFY_OK;
++	data->ac_notifier.notifier_call = bitland_ac_notify;
++	ret = register_acpi_notifier(&data->ac_notifier);
++	if (ret)
++		return ret;
++
++	return devm_add_action_or_reset(dev, bitland_ac_notifier_unregister, &data->ac_notifier);
+ }
+ 
+ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+@@ -996,23 +1052,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	}
+ 
+ 	/* Register platform profile */
+-	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+-							  &laptop_profile_ops);
+-	if (IS_ERR(drv_data->pp_dev))
+-		return PTR_ERR(drv_data->pp_dev);
+-
+-	if (bitland_has_battery_entries(drv_data->quirks)) {
+-		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+-		ret = register_acpi_notifier(&drv_data->ac_notifier);
+-		if (ret)
+-			return ret;
+-
+-		ret = devm_add_action_or_reset(&wdev->dev,
+-					       bitland_ac_notifier_unregister,
+-					       &drv_data->ac_notifier);
+-		if (ret)
+-			return ret;
+-	}
++	ret = bitland_mifs_register_profile(drv_data);
++	if (ret)
++		return ret;
+ 
+ 	/* Register hwmon */
+ 	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
 
 -- 
-2.55.0
+2.56.1
+
 
