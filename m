@@ -1,80 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797183128;
-	b=bE/7WwRTVVWXrFTuYlCQXU+JU6V6Rn4O2CGDltyWiJs6eHrWvGrPkcZU3r0F9UNZtCbB
-	 B8aX7jjSuLHCK+X6EMi7weiYRVOXtgmMBn1q105qrIXjobSSnxJCSXvcRZQyOH1XI4Zzl
-	 UaotUzAASmsPMT0S5P8riUwLRvT59PtQiJz8IC0ewdtPyO3ozH2wz48W3aPe1ebRp4iQO
-	 iSneJkgdnVvLqM6H26gTKe0O4ZoIfqpF/NM2CPT9e8kAWHh1UaW9SSPitxWIkuzQDGu9m
-	 IxfkkJyf414r4ePfxQvzR1GMtR6HJsH7/13ETgc9ATFczua8hvlWE0IYMBR0551xxTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183128;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=yWTF4wA3OFYTByRCS+iBomtYgmIj/J3o9evZPosYc7s=;
-	b=ivJscNfyIkYNncfauNGN57GiruEM/zeECRHZvDQbS3uk1WtNaG91QlU4QplQEV4LwP4i
-	 bxLLIbZEoyqJDc4RNxqlOSiBG9AwGBGaRvKSHzG/kLW3ZGDTuTDeVp97s2Q1Nvcxi4r5x
-	 Qkqu16Xuq1AnHv6DOy69jDb7hlaU/5gmBEZIhgyEQ1AOguND/yUPkhBI8YBvD8V3i1Xmn
-	 ieDLzWwYIshe4JNsNy1sgsWg1PhdiP93GrgA4RIqp5r0qVo6/7xEGzfftcnow2/e0O1/3
-	 Bh9IpWQ72GwqvtjNC/pjuR78i3FVLXT3orf/jddN9Jl88rOK79vfzqO1jrBpm8rfhLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZcLmIFm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797183683;
+	b=Hfpm7x5fFqTcWiM1qfYkKNPekO5syL53OWEI4DbO73BCfvVkfUTTv43fVgpAE0Qu+QWQ
+	 Lt7iWck+XJ7ksJ6dr13Kozp6V2IldEzLWKJE3sWREMPfzJiUpcp3IDBJwDZ5LlgkbHnzv
+	 gSZp5iw2mpyRnvcXKyr7E1COYMdxyJF8wZLmJS/rievgjYpLQFPej5LtHW047G3RmBE6s
+	 IKWX/DyaYxttrGvnR218uhdHphTsLB5AYrOYDI2T37VeIyirsdhb3T+nJAmoiOaJSkdYZ
+	 IoAaioECzmFmMQ/NjQrGD3Jl3rhcONgiTVKHw9ZRe+OzOmL/9GfK3L25Aa3YTO21BHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183683;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	b=zwi6wEMdQ28kY4Wh073VHJhTFIoTlayJpv8raM2xhSdwDiobfm9yMSts8Oz07zZCRyIz
+	 deMp3i0Yd6HmAOi18TmtvVTY9ONzn92gH9Y6tFWo9QzcVw/vJBRNXNWdp1DrIe+sfT9f5
+	 srUSb5itGZNN/apke7WzY16vl4pI0mQsqW4txCRKLsNHtdFDW+OPpKtYT4/8vkiQSEnI7
+	 cR4CEVsdqpJ4sxSs6tfCCU5JPPNqV6XMFi4m0eeQAfMV70GXim2Xt57h18ne3XV5FGiAu
+	 VdQSf7LMmKiWkrzxxqU1j9MYC1zPdXqQr3Ivom1XV5/1GxC5TwF9ALVj/JhbRT7hIPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D2C606A31D;
-	Sun, 13 Dec 2026 17:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB56606A31D;
+	Sun, 13 Dec 2026 17:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZcLmIFm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797183127;
-	b=wyi/+qOWtfkGTQ5sr15ftlfQEc/m8dVGjvIInLqd+nfJn0BSnaaB9L64amjfBr+YemHn
-	 7gKgKhgKQsKhKdF1nmHrgkGYTNEdOV6NsL3JcOsS4R+qwXXCcZw0/ROJMA4h5JaZIsjl7
-	 ksKu3tUlHEvUC5ENRJWtEZ6ikkls6aXtBRPlLBbR+a2gVzaCSIkM9Auh5xDJl/Lr2+NyG
-	 tntVYskT879e3O1KVBwBBjvAdCZBMOFqHXNzpFAw5F/WhFSr01uTdxY8CpdZZQDzk/E33
-	 XsYCQ+fo2W9U0dVuHy1fUDkyOZZ7POwJpD2KasgqwA4okru32GSNhTvcn1BRBTV4Oyw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797183127;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=yWTF4wA3OFYTByRCS+iBomtYgmIj/J3o9evZPosYc7s=;
-	b=YVdgmv5a5thkhExPborQXxniYB9h3ORVhrv69maJ3dBEE9YjpB0W03KFXWwEvksHwtBl
-	 i3KMo6GtcRm6z15Cp9WFTEFU/ycYVKfnvsxZ8CSyIfql8tixIxT1C1dYSlJqqrJSP2C9l
-	 r0znHN/+E/SalDM898bzhb4/WuJG0XCVY92nIn68BFeojjRz76c5LNQG093tZYqzEsUSG
-	 iAZfyXZLWOhfNI7fEx4nKxm4AfE00Obb6yUIb81mnZRU/Zg4IkIY8b25j9SWAMB4QLcB/
-	 7yCOdKHTrOcYoDvQ2es0w0Z0cJ9GX0zX4+oES8uFvlUfHfKLOLVQplTpYvlXB2IGXSA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 05D7D1F00936;
-	Sun, 13 Dec 2026 17:32:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3401F01562;
+	Sun, 13 Dec 2026 17:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183127;
-	bh=yWTF4wA3OFYTByRCS+iBomtYgmIj/J3o9evZPosYc7s=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=FZcLmIFmRGagMRvvAAsagx2yy0H4T0FmghlHXQSYGSbRNr1om8vyvqA6AYOJvmA0+
-	 y8kmCKWU8MYIy7HGycg9VplYHZcOUiRVSNHqKMBikl6Jf7A1OrlDN79j9W1YozZPI9
-	 iDS6ZgrH4a7iYwAeh8N6Hxm/62fRdPt3uh1jdyzvyrKxNqTnHOHZwxz0Or0FXRmD4u
-	 YySVNRfZ9aFjWzIJFkiNbKY5303mLwaTnJ/maKcw0CH3ZsdJit53Q2qQtGaIBGK442
-	 4jpBTQ9d1rMP1+5WyitJmN8pLs26ABGEt72iHeUW9bcVEV7S41syZwq7PxfNsUgACq
-	 YHu2QUL/uffYw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77785535EF;
-	Sun, 13 Dec 2026 17:32:06 +0000 (UTC)
-From: Miqi Zhang via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
-Subject: [PATCH v2 0/4] platform/x86: Support platform profiles on TIMI
- A29R (TM2127)
-Date: Mon, 14 Dec 2026 01:31:54 +0800
-Message-Id: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
+	s=k20260515; t=1797183683;
+	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=en3B4FQTuFyGmmVS1GZa9RXu4zXaeuV/gdaNObY4LymES/esER4dldnNpGnSAQPjk
+	 1iwcqN2WGwRmx5W3fSBWRywZFGrhdtdSQsX3E+3qmETeRf84vUYpHWjEuldC85pGHw
+	 8gm6VSZ5XrOh2qVW3PiYnEUb3k26oht6qojvWLBui0V5rVpoGNkzcbe/qpORnuEzhK
+	 dn9Q9hcVcNGVSU+jSiA77ty4j4j6QU4B46fHfxcloFrmyxN6/Oi29/cTSEjDbu6jDH
+	 Vum9i9xLI0zpnKXm5f8k5mMYjXZx8gwviB8EvjOuWv2AHp1RycQrh7egW+czzXapG9
+	 yp8yQOh2f1Y7w==
+Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Sun, 13 Dec 2026 17:41:21 +0000
+Message-ID: <179718368185.3136.3779714325008982948@kernel.org>
+In-Reply-To: <20261209160921.274900-2-acassen@corp.free.fr>
+References: <20261209160921.274900-2-acassen@corp.free.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,84 +68,153 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RimgKIr72FYlHakYwSkBdQQ7
- i7g3uVL3n9/gsBeOMA5msDzKEHaZgG1i8A43VSMYhcGFasDKUrQDbqTBl33EuxrReqIWXoycWY
- 5N5phGT493+S9Ra/Fj8NQ3tn0a2k1nIS+9Z/tdaTV+3swEsZIZUKZza1NbXmpai2PvWlrKOZ5/
- gIdg0X5xgAAAA==
-X-Change-ID: 20261213-huaqin-hqwi-tm2127-549c05de8cae
-To: Mingyou Chen <qby140326@gmail.com>, 
- Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Miqi Zhang <tsubakui39@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797183126; l=2323;
- i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
- bh=M3PaLoCPZ56+LO7RaF3pl8I1FjMtQA0jVg0/h4SKfoM=;
- b=tO/rzvK3DdABIpUJcS4dH25BS9t9K2w+ikNbpvcFAoRfOs93lqWOWKgn3+go1qFSQNV9bgy3Q
- h/thsDzJprLBnOc0/IyTUAWwuxD3gwfmjynzYjFfvMadRzVJeu7R7Pj
-X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
- pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
-X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
- auth_id=1857
-X-Original-From: Miqi Zhang <tsubakui39@gmail.com>
-Reply-To: tsubakui39@gmail.com
 
-On the TIMI A29R (board TM2127, BIOS RMATG5B2P0606), bitland-mifs-wmi
-registers a broken platform_profile provider and non-working hwmon
-sensors because the firmware echoes unsupported MIFS GET queries back
-unchanged. Profile switching is handled instead by the Huaqin HQWI WMI
-interface (method 9) and EC method FUNR(0x16), while Fn+K notifications
-still come through the shared MIFS event device.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This series skips echoed profile and hwmon queries in bitland-mifs-wmi,
-exports its event notifier chain, and adds a huaqin-hqwi-wmi driver for
-the platform profile interface.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Tested on this laptop on both AC and battery, including profile reads
-and writes, Fn+K notifications, Fn+Esc hotkeys, and s2idle
-suspend/resume (the EC keeps the selected profile across suspend, so no
-PM callbacks are needed).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Parts of the initial analysis and drafting were done with AI tools;
-everything was reviewed and tested on hardware.
+- [Medium] The commit note says 'num_channels never exceeds the maximum
+  channel count.
+- [Low] tc_act_can_offload_rx_queue()
+  (drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c:42)…
 
----
-Changes in v2:
-- Use real name for author, MAINTAINERS, and Signed-off-by tags.
-- Drop the separate mifs-wmi-events module and export
-  devm_bitland_mifs_register_notifier() directly from bitland-mifs-wmi
-  instead, as suggested by Mingyou Chen.
-- Add Mingyou Chen's Reviewed-by tags to patches 1 and 2.
-- Link to v1: https://patch.msgid.link/20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com
+--
 
----
-Miqi Zhang (4):
-      platform/x86: bitland-mifs-wmi: Skip platform profile on echoed GET
-      platform/x86: bitland-mifs-wmi: Skip echoed hwmon queries
-      platform/x86: bitland-mifs-wmi: Export notifier registration
-      platform/x86: Add Huaqin HQWI platform profile driver
+net/mlx5e: TC, offload RX queue mapping in NIC flows
 
- Documentation/wmi/devices/huaqin-hqwi-wmi.rst |  76 ++++++++++
- MAINTAINERS                                   |   9 +-
- drivers/platform/x86/Kconfig                  |  14 ++
- drivers/platform/x86/Makefile                 |   1 +
- drivers/platform/x86/bitland-mifs-wmi.c       | 181 +++++++++++++++-------
- drivers/platform/x86/bitland-mifs-wmi.h       |  24 +++
- drivers/platform/x86/huaqin-hqwi-wmi.c        | 208 ++++++++++++++++++++++++++
- 7 files changed, 459 insertions(+), 54 deletions(-)
----
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261213-huaqin-hqwi-tm2127-549c05de8cae
+This patch adds offload of the tc skbedit queue_mapping action to mlx5e
+NIC flows. Matching traffic goes to the direct TIR of the selected
+channel, the same way ethtool steering rules do. The action must come last
+and cannot follow a terminating action.
 
-Best regards,
---  
-Miqi Zhang <tsubakui39@gmail.com>
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+> new file mode 100644
+> index 0000000000000..32598a2163009
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
 
+[ ... ]
 
+> +static bool
+> +tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
+> +			    const struct flow_action_entry *act,
+> +			    int act_index,
+> +			    struct mlx5_flow_attr *attr)
+> +{
+> +	struct flow_action *flow_action = parse_state->flow_action;
+> +	struct netlink_ext_ack *extack = parse_state->extack;
+> +	struct mlx5e_tc_flow *flow = parse_state->flow;
+> +
+
+[ ... ]
+
+> +	if (act->rx_queue >= flow->priv->channels.params.num_channels) {
+
+[Severity: Low]
+Is it safe to read flow->priv->channels.params.num_channels here without
+a lock?
+
+mlx5e_setup_tc() registers the flower block with
+f->unlocked_driver_cb = true, so this path does not run under rtnl. It
+does not take priv->state_lock either.
+
+The writer is mlx5e_switch_priv_channels(). It copies the whole struct
+under state_lock and can roll the copy back:
+
+	priv->channels = *new_chs;
+	...
+	if (preactivate) {
+		err = preactivate(priv, context);
+		if (err) {
+			priv->channels = *old_chs;
+			goto out;
+		}
+	}
+
+Apart from the KCSAN data race report, the check can accept a rule against
+a channel count that never gets committed. Say ethtool -L moves from 4 to
+16 channels and then rolls back to 4 because preactivate failed. A rule
+with queue_mapping 10 could pass the check during that window. It would
+then point at the direct TIR of an inactive channel.
+
+The commit message covers a channel change that races with the check. It
+doesn't cover a count that is never committed. rtnl serializes ethtool
+ntuple rules against set_channels, but that doesn't apply here, and
+mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+
+Would doing the check under priv->state_lock, or at least annotating the
+read, keep it consistent with the committed channel state?
+
+> +		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+> +static int
+> +tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
+> +		      const struct flow_action_entry *act,
+> +		      struct mlx5e_priv *priv,
+> +		      struct mlx5_flow_attr *attr)
+> +{
+> +	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
+> +							       act->rx_queue);
+
+[Severity: Medium]
+The notes below the commit message say:
+
+  num_channels never exceeds the maximum channel count. Any value read is
+  a valid bound for the direct TIRs.
+
+The commit message also says "The rule always points to a valid one."
+Does the code actually guarantee this?
+
+The range check in tc_act_can_offload_rx_queue() is the only bound on
+act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
+tcf_skbedit_offload_act_setup() passes it through unchanged.
+
+mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
+
+	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+
+and res->channels has only max_nch entries:
+
+	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
+
+The bound comes from a plain lockless load of a u16. The whole-struct copy
+in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
+compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
+write the two bytes of num_channels atomically.
+
+Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
+to 128 channels. A torn read could see 0x0180 (384).
+
+Could an rx_queue in the range 256 to 383 then pass the check? If so,
+tc_act_parse_rx_queue() would read past the end of res->channels[] and
+program a garbage TIR number as the rule destination.
+
+This depends on the compiler emitting a non-atomic write for
+num_channels. That hasn't been confirmed in generated code.
+
+Would it help to also bound act->rx_queue by
+mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
+check under priv->state_lock? Either would remove the reliance on a
+lockless read that is never torn.
+
+> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
