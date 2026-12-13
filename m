@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183689;
-	b=OxDWiPd5Cm5QFWPmWq3zMsYbex+ZkKL0Br1DXSfYThpClMINVZZ3QsxQDQM9UATEzLlQ
-	 MEFTKjWjV4Pj1hWUbEaTrOag43RJh2OLEbeLtDdqUcI086de2jX5RefEh4TVBVj6EG1mf
-	 REy1+7HP/LYnjo8ehvz6noTSvPJ4LdwsQpe1fdqiJHIAxQhyfjXvZg4X0H1EH165WFmVO
-	 SQvxH2+ioUZn5z9doKiJwHen+wquGDpVNvzCStp5G+YRK1ze0JHn50HTtQnfi6cYvUGe7
-	 GU1ehNTsjWUxAUBgrBP3RhVxcZCvepiMoS4LOSgc0wn28vrtJR1nY6WgoxD1jOTSd/Q==
+	t=1797184206;
+	b=nWVZ7E/fCYm8Y/cCf2IVpcOMes8dT3r/0aNm5KN0wa0IuHMT3YpLDdn6FsvuX6cHstOC
+	 vv0Q1lqdq2h4Pa7LwL1tUL6EhtK863Lllk+ttX9merztIUlQlVOBMCkL+Cmqf01cY2SJO
+	 CyT5jlnBYeNt1RDBOzsbpyM3rA8v7b1PsxX3el8/rYcHbiJVhabc50JEp1XqYtm1YNzhf
+	 QfOmdCFF2kLZH7UdBr2WJHmA1q3sbkdphVFML66J5DtKOije3nHKqVyZL/e5cHjXPzWq9
+	 lGD64TXGl2+8OqfLkAlH5SOUag80dfxMmz8lcNfmvxcJkdHJA3LZ5b12+TR9LkDlz5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183689;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
-	b=xL7WOys8gIVlNFSXWKMtxnVErTbIJWZxYZm7H0vMS8WjLtJJPq1IFcDQg1Svoj1iHaE4
-	 lUNyh1IYoWnLSWRobzNhwbaZOl8dmserIyIYJizm3oOLVCdolSa4ftaFu3sq5OP2D1FNe
-	 89Z/lB1yk3a2TYOJKjM/u3gw6LCqoxx8odPS8k+NUPB/LQzbgwvWmn5BbgdKpn+uXOGs0
-	 8mCfQF+hYk6rXFFSV5dhqRtW8kyb8sx79YixMV4MnZBG47i3iKxFrw9s+7uHAHH3LoZGV
-	 aNb9WpvE+itT1kKJesQhi561RRb+zRBfedaOSK68R4Qu4F7xugaFSGd5Ze5iMsvhyPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184206;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
+	b=Yh5ikyORzBagsJF8DfLDpn1XLTO3q2KyiUgpR13nZpZ37dm2hLLYGoCOTpkfZGogZRSx
+	 YGkdAGhGXi/mvqWkKQ/LdF9Gs2VLu3xz6KnOyukxWCwGPqBO3Xnb1BdQXDsEHYj4TtgUx
+	 lxfmDVQ7SNWfTf+gKyL6l/BiBAuKUYYr9052KOGXc4PLoOuAme4VE1ZIZdndCklE5OlTc
+	 Ih3msgPl6XcCEo5emPOQIFoW0jcXY7r3clDqOnY7lZyWfjnxXqu/wv6BEFdZLm9wGkIhX
+	 i5OyXRAIaJxhid/XuCZH261vf2UFuDP0YhcrEnv3tLDSHUzEH+zR1tknkkFPFJkYWYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKqsnluM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A32C;
-	Sun, 13 Dec 2026 17:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AB7606A32F
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8001F01568;
-	Sun, 13 Dec 2026 17:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKqsnluM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E87F1F01563
+	for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 17:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183689;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JR6qoVsUBAcXPmb/UfRUTdfz1M9rRdV+7Vsu736YQExx/g2kGYvLtEivDXlmHeEgC
-	 wwcNh4Odb0ve/2Y7rr+jxkIs3RrpnjwEV5Lr3JiWjNOB5LSwwm70M+y5xMXMwHUsVi
-	 5ad7d3bvahLxmernBxqoxu8SNKL63BHaSlZsE3b9b7uFY5Pfbkbtqho8N+Ph5zCCmv
-	 tc4w2XNvQET9RKEj5XB7yB+42G3Ftq2hx5VgS9dlSmUZ5B3lYFDOf6HztF9aLLjuvu
-	 VG5WpDV+qXPwmF9C/VwWfOuaH88cSKZbIh/TBLgIT7srLxP4+Ybd8KKfJMDZmPiuAw
-	 oVEEY3IsJT9xw==
-Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:27 +0000
-Message-ID: <179718368764.3136.5876449174719238814@kernel.org>
-In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
-References: <20261209160921.274900-7-acassen@corp.free.fr>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797184206;
+	bh=LwEDPpxKIVCbt+6e8x9Ifoo2SOvGHSMko+8QokA1GHo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bKqsnluMsGtmaaozT3Od1iygDYcMUiyuHeiIRSe5J1xfXUtDjDTLZBAhppYBBDhQi
+	 ENN2s1p2ohS3+Cx9/ZibcVAc4OaYd43dSdAo5gs4GgejWZAqiFOJz80E3O/NkKZNOr
+	 rTJqUes4ujubFppIZbPTCjLl/btPl/CFFnw/4TZOIt6Tc9JNjEPFcGgiJ2/cHo83Fp
+	 0HrSw4B8BenH5qYyAS/FZbA8lfJsHwslUp3+J2vSRYmupNu1k5tDSuc13yyvv7SCF+
+	 TfSIE0btSujzzr/IMbINxedy1yzP4XIR5VgzOqqNj8aA4suvekT0hhiVh7zd441Z/X
+	 hzSzBiE4PC+PA==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b4f6cc712fso7960501fa.0
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 09:50:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHC7MLxgBztMGOpHIcwVEqz9kWC2tE/vVj72TW20dbfV44VS7bUzOQKiepYBpGt68hRORDetVQ/oEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZthT/u+bIwuuG19HxzXPWY9R51Kp0UcwJhRrKno2MLuSvFOEv
+	P0v/HEmJoFA/OxOZomJAZ54TYufliSjiBNG2QJKFJ993W5CULaNGNZO4mKg/vapMvJrBev2SIuy
+	HnA+b68pqlM6HfosC32Gh4BK3aIb3pvw=
+X-Received: by 2002:a05:6512:3988:b0:5c4:fead:5f44 with SMTP id
+ 2adb3069b0e04-5c51897d2a9mr803417e87.57.1797184204701; Sun, 13 Dec 2026
+ 09:50:04 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,129 +59,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 13 Dec 2026 18:49:52 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+X-Gm-Features: Aa3M54pBdl9smWHiW3OlXOWjpjz4J6j3sfxL48ZyrOAjWYafW2owQfghjacFUYU
+Message-ID: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and framework
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Andrew Lunn <andrew@lunn.ch>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
+	=?UTF-8?Q?C=C3=A1ssio_Gabriel?= <cassiogabrielcontato@gmail.com>, 
+	Jude Gyimah <jude.gyimah87@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	"Borislav Petkov (AMD)" <bp@alien8.de>, Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
+	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, 
+	linux-doc@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sat, Dec 12, 2026 at 11:03=E2=80=AFAM Ethan Nelson-Moore
+<enelsonmoore@gmail.com> wrote:
 
-Low priority / nit picks for your consideration:
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-- [Low] The new section in Documentation/networking/tc-queue-filters.rst
-  (lines 39-51) is in a driver-neutral document, but it presents GTP-U…
-- [Low] The closing caveat in Documentation/networking/tc-queue-
-  filters.rst (lines 53-54) reads 'Reducing the number of channels below…
-- [Low] docs: networking: off-by-one channel count wording for 0-based RX
-  queues
+I have one of those USB adapters that I used with a Wingman Extreme
+joystick for MAME.
 
---
+It *still* requires very tiresome calibration every time I use it...
 
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
+So the above seems to give the impression that a USB adapter
+solves some problems related to "analog" joysticks, they don't
+really, the only problem they solve is to make it a HID USB
+device class problem.
 
-This adds a section to tc-queue-filters.rst on GTP-U TEID partitioning.
-A flower filter with a masked gtpu_teid key and an skbedit queue_mapping
-action steers blocks of sessions to RX queues. The section also notes the
-UDP port 2152 requirement and says mlx5 drops such a filter's traffic
-while the channel count is below its queue.
+But that is indeed nicer than trying to use a gameport.
 
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-> index 6b417092276f6..c664dda417546 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
->     devices, TC filter directing traffic to a queue have higher
->     priority over flow director filter assigning a queue. The hash
->     filter has lowest priority.
-> +
-> +GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-> +a mask on gtpu_teid steers a block to its own queue. This helps with
-> +traffic that RSS cannot spread because its hashed fields barely vary, such
-> +as GTP-U tunnels between a few endpoints. The user plane of a mobile
-> +network can then place a session on a queue by allocating its TEID from
-> +the block of that queue::
-> +
-> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-> +      action skbedit queue_mapping 1 skip_sw
-
-[Severity: Low]
-Should this section say which hardware the example works on?
-
-The document is driver neutral, and it already names Intel E810 for
-skbedit queue_mapping offload. ice, hns3 and octeontx2 also offload
-queue_mapping. As far as I can tell, though, only mlx5 handles
-FLOW_DISSECTOR_KEY_GTPU in this tree. The filter and the action are both
-skip_sw, so a user of one of those other drivers who copies this command
-gets an "Unsupported key used" rejection.
-
-On mlx5 there are two more limits in __parse_cls_flower() in
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:
-
-	if (mlx5e_is_eswitch_flow(flow)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is only supported in NIC flows");
-	...
-	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
-	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is not supported");
-
-The commit "net/mlx5e: TC, match the GTP-U TEID in NIC flows" states both
-limits: "Only NIC flows take the key" and "GTP-U needs flex parser profile
-3".
-
-Could the document mention them too? As written, users in switchdev mode
-or without flex parser profile 3 get errors the document doesn't explain.
-
-> +
-> +The gtpu_teid key requires UDP destination port 2152.
-> +
-> +Reducing the number of channels below the queue of a filter drops the
-> +traffic of that filter on mlx5 devices until the channel returns.
-
-[Severity: Low]
-Isn't this off by one?
-
-The sentence compares a channel count with a queue index. Channel counts
-start at 1, but the queue given to skbedit queue_mapping is a 0-based
-index. The mlx5 offload already treats it that way:
-tc_act_can_offload_rx_queue() rejects a rule when act->rx_queue >=
-channels.params.num_channels.
-
-The same boundary applies on a channel change. If the count drops,
-mlx5e_rx_res_channels_deactivate() points the direct RQTs at
-res->drop_rqn. mlx5e_rx_res_channels_activate() then reactivates only
-indices ix < nch. The direct RQT for ix == nch stays on the drop RQ.
-
-Take the example just above, with queue_mapping 1. Setting the channel
-count to 1 leaves only queue 0 active, so the filter's traffic is
-dropped. Read literally, "below the queue of a filter" means going to 0
-channels, and mlx5e_ethtool_set_channels() refuses that with -EINVAL.
-So the documented trigger can't happen for the documented example,
-while the case that does drop traffic isn't covered. A reader could
-reduce to 1 channel expecting queue 1 to keep working.
-
-Could this say "to or below the queue index of a filter" instead? Or
-more simply, "so that the queue of a filter no longer exists"?
-
-[Severity: Low]
-Is this caveat really specific to GTP-U filters?
-
-The commit message calls it "what happens to such a filter when its queue
-goes away", and it sits right after the GTP-U paragraph. But the behaviour
-seems to come from the mlx5 skbedit queue_mapping offload in "net/mlx5e:
-TC, offload RX queue mapping in NIC flows". There, the direct RQT of an
-inactive channel points to the drop RQ, and nothing tracks the queues of
-TC rules.
-
-That would make it apply to every mlx5 RX queue_mapping rule, whatever the
-rule matches on. Would it fit better under item 2 ("TC filter with action
-skbedit queue_mapping $rx_qid selects a receive queue")?
-
-That commit also describes a second case: "A channel change racing with
-the range check of a new rule has the same result." Should that case be
-documented here too? ethtool -L is not refused when TC rules exist, so the
-traffic loss is silent in both cases.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
+Yours,
+Linus Walleij
