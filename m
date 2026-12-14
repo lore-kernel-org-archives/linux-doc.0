@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797268361;
-	b=I3UXcxitz0+uhcXVDdtqZRHB6fSEEtgPymFK3fW5vgBjMpEanczJ7KmPtaoZbhE3x2LU
-	 RzKnDK7YkOiAFh7XlAb24mPSl/NxfIn8nHE7v5rCf6FDT74nH6SH8rx+Ej9HAc/YLiqRc
-	 a5DigqGEqBIwlQPZTY2JMRdeT4G5nDL+u1b+EAY4p2ZVsMNelvLpI5D4vQTUPAf95UI/3
-	 4POqSU8PJPv3VcEkFgL+jpc/eCE+E9KYDr5JVCGYrfz7iN3YthWnDqGMQ1HY3d9WZVYgz
-	 mQtri1oomtQSszIn0kgQ+7+o8UUdSwve//2em/WB6yNsZN9sR0XVmbwKeXkD4D0u9Yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LEFuKcHUSt96ctZv/g6mVBiEBa2EsEHz9a+TTEjSKEo=;
-	b=CHOtmKSGnIMeTovGiYFkunQKW+J71+OWfpbb8VvwkE5zidSMM5v5Qp6KGUNhafyGgU+s
-	 EuzDGfs//yMHlRT9ktFe+MkeDr5t5xCVfqg8oaBMqX4Eh2edcC9b7yqwp4i6Or6GBM/3s
-	 qb49YUPjDF/7FkTG8cCFu3Al5pT3H99Zx4N/ivf4HV2UymBxCCB44lrMkn8c/Zfx8W3/d
-	 hpmQY6HEabMZB24UmpAwXgjv7Bidmgknb5TfJziJlKKdgeKorlKzIEcz3GC0l4ri8yHEJ
-	 HuJAk/ixi02nojJVN5ijmsOglplJ1zBoFqaMg3OMiajE+yumvOUb5qmGLLdZzbJJBzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDoAHbEG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797268761;
+	b=kDt3Ndvhi5EBpMBi8WnSNuWCx/swuYZ3XEElXkKf/2D3upD5TkFHdo0clXD+BFk/D2nS
+	 Jl4wFolizCotyYA6ppkvBlRSpk7TvgM+wYsVnGuqA3Kz+ndWcgPvirXH80kR4mb0SNLN0
+	 WvtnEtK3csAYANgitPCt5fO0SyhK6DEAhVmv0s3gYQGzBC3LuNQc2oO9Qp+o/1Zh1C6zw
+	 Ht8fkZmHBRaEv5KVWMc49ar2R29oQlB+4xGhXp02KcN3SqZldyi+IaAEOSeK/XId5k+2Y
+	 AelmuzZVHHs5BXZTaufW40Tw/jl6GvjPFa8j0fxC4YBvFFQNHqZOY4mu8YGLwFm/CKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268761;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	b=xFEhaHFxzYcFEQGH0gLiFyFMl44b6Fhd34zIco4pX8FPM/F/1Nr95JNWvaxtWKJhck/S
+	 zjc2yDeS/rbHcBptcjR6wPXp1fSKJaO74LioWfEkOiqHoa8P0xlOt1rRtOz9IfZSlYQCO
+	 CEqeKB53GKEkt7BRn8nzdBTLSJNmIhqGIDe8TCOHyTwBmtEGM1/T2HpVhaquOty+ol/h3
+	 G43IiKYSkTcKhcGAuoLcTHPlASWgucj6+6WP8t6m8p2OKsBwiLzq5Wv54V3Y8I70SW7Pg
+	 P06CKKGAf/coevIH2ZuGdiDny3KOpWv+lLpytRg1aFTlkkUmaixN3UyB+TdYEC/OPkA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BC1606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 17:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29BC1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0D60A2605;
+	Mon, 14 Dec 2026 17:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0D60A2605
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDoAHbEG
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55df91cf1e0so33651cf.0
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 09:12:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797268359; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k0n58NuT9JvsUx+JH5mO2ff+lR4jISHRgiKERZOtRLH6sMbow60AqWnHH35snUnLdr
-         NRIlAUAFveQ0Gc/HXbso7iVqL6QlkjuTYuS+CvPWN3Fh/+JFsBUXZqnBURIZPJlB6jfk
-         kYjMEO+zpTBFAeJUStZn+3jDiOpKB/7Bt+MnAS4nCLzioML6cbLe/wQYOOWbIDcdNco3
-         Cjdhv4YIRxgvx6MKBheQtz/WvTrio01fLjROdhb1U6ivGkbiAARnsdprF/qf0MoKzFW5
-         S/uwXSKxn55Pso9utcqnALxKaW4ZUxLKMQwkuf1J9WeFi+TI/U1hy80MOicQK6W2+WrW
-         rXRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LEFuKcHUSt96ctZv/g6mVBiEBa2EsEHz9a+TTEjSKEo=;
-        fh=EeoZiTpWOnqQ5gJWiyvims2BhNTAuCPS7KUmgtI8njQ=;
-        b=GOIpc1RtvGTwJtt9P5wLj1ciItyo+RfAVEs5QanoaV8v/aP32SCqvdJBN4dExE+SMU
-         vHbVg7ZTQjbKOLUOJ0U60uEwU0uC8V0UcnEhIBktFT/sGGQkjjdaqGqdzJytf/6ROUeZ
-         D09EAr8DY/f3USxVBtdaLorE2bl5v9VX65HN04mg1i4QRNiTovVBPwuX5+O4+WTfBGIv
-         MyAZa3EwyhlNpFStESTtz3JmG8v7Qn3Ur3XpJg1UcudtVIOX1Z+DOBOpv6b/ukjKABC/
-         WqmevAgOU6nAi8Hx+8fpSQLZzSG9Bdz/uXPYhS8mpT9yPcFSLGP95AmlKFY0fXwi4Izl
-         SUCw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797268359; x=1797873159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LEFuKcHUSt96ctZv/g6mVBiEBa2EsEHz9a+TTEjSKEo=;
-        b=LDoAHbEGDxqKlZ/hO17O28mQPzW2MC8dFNoCW5/LpltwrEJ6F96WULe9HIYzOM6Qab
-         JQB9WcsuV2Ay+xo/Nb30ISYXHAjDxoOvW3Akww9am9I5ydNtrN/TEPuFUIR6pohZLuCG
-         ju13wBqOiQ0D6jp32nMi1cCc9dWdm3j+gERKP2zjXjkFZ29BlyQjCknuRrNq9xfHm/Vr
-         1LxxoXvR/n8ntIZBXkdcLaF284jsCAUOCLY674ruAruZPzrUbJhbyxp6cikSmp7U7uaS
-         oAHcaXYjJT7WRj/r4c884BK7rzUZDQKYlhPXtt01UwCXwFPuPYHPZmm1Upag6b6BDMX4
-         d0Sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268359; x=1797873159;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LEFuKcHUSt96ctZv/g6mVBiEBa2EsEHz9a+TTEjSKEo=;
-        b=xSqB2vM1D8aapPO4Kp8WjopuwhBHyj2iz9svc7Kh/cpDkQ10q+Jb1BelqAYSKLGAdd
-         qzETkuNgdhBuH/v8vaFQFBwt3tFsw4aGDtLMZ3nPuxGq7gYjomO0bCPtmc1FpxqndKVU
-         7PQm/x0QBvLXr/wzHj4TJeb9KrDctMcDDBilSDwpyEhlFYTK09yXm080LF1kSmZQhh9z
-         pFjMXD3Jb1//ZML03SU01/qtzI6KfBboy0Vu6XktZ7AYBMyK0awp7/2NJJCukpvm8IX2
-         DUUMk0wU8mYZXuVyWKEF/7+bxFu5p2XLf6NbMdIrbE0MGjcnKpHk2Ed/mpn9hN6k+vXW
-         a3tw==
-X-Forwarded-Encrypted: i=1; AL+hErH/3py+HkYM8dgzQOWhd9JIWdlX01PzI52Jlhd6u73aApcCR2sO4Ed7PxGeg2WFypvAARngB1ey5Xo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vxnnccIEogTTAgrI59axi8bCBTBg+AD1qdSr+D2IpqZFbua+t
-	5XzEE1YuLaLlED7T94d1JWfhlUGDrCLIbEdoUbCq9PVZ+ElsbkHFc/oWBkxMXm+9vyQCMO7f1RS
-	pT3a8hWzIepjpsea/UdjfYZudiWyoxq+p8f7oBSXu
-X-Gm-Gg: AZFdTZcg6DzWL4ZE1vh3tX+KhqqaD/KAJZvnbe9ynOqU8rhVB/xmZZmZk7YOr0VIti/
-	ZP9TRowpCvh1a8jz9zIpAjuSaFn8nUE0i5BP1L0PxHvbyT3ZmnBYnYXc19C18PcU9BykvS/UsKu
-	Jf7ErxFT8wezoq7jST3frv7t6u9m85OtnlZ/69YaIDABQsQkKhfNPcQaoc9k9dzYLCVOFfvCrGC
-	cnJlAs0ss+DMy4MC28bgrtNVWPDM/12HreX0fGgIXvppgwEBfRK65xXbBSW/TC/6ynUzLAbk+Ls
-	ZQ81EOSPKB5FvhphDfC00WLJssKZpYG7CS5u9pr0Nqj2L0saBcKGSPNmamuRqSASUu+jFWfaIx8
-	QZGgfhtr1C49oyLHOLjalvjC0h8jfxvHO7S7RfyLMUknDelTlDiTMa5UDQneULoBJIFN5IGV44a
-	LOk+NHK41Ifxh43ehs
-X-Received: by 2002:a05:622a:4c08:b0:55e:3713:54d6 with SMTP id
- d75a77b69052e-55ea6e3c5dbmr22898851cf.28.1797268358286; Mon, 14 Dec 2026
- 09:12:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797268759;
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=h1zZ+tVe9KI4BcrTXwBkF7c+zLbulSEUV960/EiLPrmVu8FNtK89dyIwXTbOJ8VwQ
+	 bOzvf0JzAx8EOne7Gv8f16UNo5kkoN1Re23j5gSbOSuVWCLUb56CwZaVk1LUH4VMey
+	 8U1J7MCagW/Ukoe5eGEBwvZlq6luKAVr4Cu5YMwM=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 741F71C01FE;
+	Mon, 14 Dec 2026 12:19:18 -0500 (EST)
+Message-ID: <32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 13/32] tpm2-sessions: Authenticate the session
+ attributes in the response
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 12:19:17 -0500
+In-Reply-To: <20261214021420.1799762-14-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-14-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,772 +107,16 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214022125.150073-1-surenb@google.com> <20261214022125.150073-5-surenb@google.com>
- <ax_nj1cPvx4MHd2E@gremlin>
-In-Reply-To: <ax_nj1cPvx4MHd2E@gremlin>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Mon, 14 Dec 2026 09:12:25 -0800
-X-Gm-Features: Aa3M54r7HZzl7F-bcC4vurNMYuCssWT1gNA3UPfiA5NuCQUC2JmYbQ62M6TaA7s
-Message-ID: <CAJuCfpHqPZ=_XkEo0aovvNPHJ+MKnTL7R-rTiUze-UjrSBov3A@mail.gmail.com>
-Subject: Re: [PATCH 4/4] mm/vma: add struct vma_read_ctx for VMA lock or
- mmap_lock readers
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 5:33=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> On Sun, Dec 13, 2026 at 06:21:25PM -0800, Suren Baghdasaryan wrote:
-> > Some readers prefer the VMA read lock but have to be able to operate
-> > under the mmap read lock instead, and so need to remember which of the
-> > two they ended up with in order to release the right one. Each of them
-> > has grown its own structure and helpers for that:
-> >
-> > - fs/proc/task_mmu.c has struct proc_maps_locking_ctx, consisting of th=
-e
-> >   mm, the read-locked VMA and a flag telling whether the mmap lock is
-> >   held, along with unlock_ctx_vma() and unlock_ctx_mm() and four copies
-> >   of the if/else picking between them.
-> >
-> > - The BPF stack map build ID code has struct stack_map_vma_lock with
-> >   stack_map_lock_vma() and stack_map_unlock_vma(), which open-code
-> >   vma_start_read_unlocked() with the mmap lock trylocked rather than
-> >   locked in the slow path, as the BPF program might be running in a
-> >   context which already holds it.
-> >
-> > Add struct vma_read_ctx and new VMA locking APIs:
-> >
-> > - vma_read_ctx_trylock(), which finds the VMA at an address and
-> >   read-locks it, using the mmap read lock to get past a writer only if
-> >   it can be taken without waiting. If the VMA cannot be read-locked eve=
-n
-> >   then, because of !CONFIG_MMU or because it has too many readers, the
-> >   mmap read lock is left held instead.
-> >
-> > - vma_read_ctx_unlock(), which releases whatever is held.
->
-> Doesn't uffd also use this? Or does it do it in such a bizarre-o way that
-> it couldn't be mapped on to?
+On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
+> The response HMAC covers the attributes returned by the TPM. Using
+> the command attributes instead assumes that the two bytes are always
+> identical. Use the byte read from the response for HMAC verification.
 
-Oh, you are referring to uffd_lock_vma()/uffd_move_lock()?
-I was focused on cases where we walk the VMA tree, so I didn't look
-into these but they might be able to use this too... Let me look into
-it.
+Actually, there's a security reason for the current behaviour: the TPM
+isn't allowed to change the attributes in a response, so if it tries
+the hmac should fail, which is why the command attributes are used.
 
->
-> >
-> > Use the new API in both places. The stack map code loses its private
-> > locking helpers. As a side effect it now resolves the build ID under
-> > the mmap lock in the very unlikely case of vm_refcnt overflow, where
-> > it used to give up. procfs keeps managing the context itself, as it
-> > iterates rather than looks up single addresses, but shares the
-> > structure and the unlock helper.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
->
-> In general, nice, but some detail stuff below.
+Regards,
 
-Thanks!
-
->
-> > ---
-> >  Documentation/mm/process_addrs.rst |  7 +++
-> >  fs/proc/internal.h                 |  8 +--
-> >  fs/proc/task_mmu.c                 | 68 ++++++++------------------
-> >  include/linux/mmap_lock.h          | 41 ++++++++++++++++
-> >  kernel/bpf/stackmap.c              | 78 +++++-------------------------
-> >  mm/mmap_lock.c                     | 60 +++++++++++++++++++++++
-> >  6 files changed, 142 insertions(+), 120 deletions(-)
-> >
-> > diff --git a/Documentation/mm/process_addrs.rst b/Documentation/mm/proc=
-ess_addrs.rst
-> > index e2f00cf3f12c..66990eba66be 100644
-> > --- a/Documentation/mm/process_addrs.rst
-> > +++ b/Documentation/mm/process_addrs.rst
-> > @@ -779,6 +779,13 @@ VMA read locks increment :c:member:`!vma.vm_refcnt=
-` reference counter for their
-> >  duration and the caller of :c:func:`!lock_vma_under_rcu` must drop it =
-via
-> >  :c:func:`!vma_end_read`.
-> >
-> > +Readers which have to be able to operate under the mmap read lock inst=
-ead, for
-> > +example because VMA locks are not available on the kernel configuratio=
-n at
-> > +hand, can use a :c:struct:`!struct vma_read_ctx`.
-> > +:c:func:`!vma_read_ctx_trylock` stabilises the VMA at an address with =
-a VMA
-> > +read lock if possible and with the mmap read lock otherwise, never wai=
-ting for
-> > +the latter, and :c:func:`!vma_read_ctx_unlock` releases whichever was =
-taken.
-> > +
-> >  VMA **write** locks are acquired via :c:func:`!vma_start_write` in ins=
-tances where a
-> >  VMA is about to be modified, unlike :c:func:`!vma_start_read` the lock=
- is always
-> >  acquired. An mmap write lock **must** be held for the duration of the =
-VMA write
-> > diff --git a/fs/proc/internal.h b/fs/proc/internal.h
-> > index 9af1f63258b7..8d98166e3ae3 100644
-> > --- a/fs/proc/internal.h
-> > +++ b/fs/proc/internal.h
-> > @@ -383,19 +383,13 @@ extern unsigned self_inum, thread_self_inum;
-> >   */
-> >  struct mem_size_stats;
-> >
-> > -struct proc_maps_locking_ctx {
-> > -     struct mm_struct *mm;
-> > -     bool mmap_locked;
-> > -     struct vm_area_struct *locked_vma;
-> > -};
-> > -
-> >  struct proc_maps_private {
-> >       struct inode *inode;
-> >       struct task_struct *task;
-> >       struct vma_iterator iter;
-> >       struct vma_rcu_iter rvmi;
-> >       loff_t last_pos;
-> > -     struct proc_maps_locking_ctx lock_ctx;
-> > +     struct vma_read_ctx lock_ctx;
-> >  #ifdef CONFIG_NUMA
-> >       struct mempolicy *task_mempolicy;
-> >  #endif
-> > diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-> > index c7394f80157e..c5c3e2e82fe0 100644
-> > --- a/fs/proc/task_mmu.c
-> > +++ b/fs/proc/task_mmu.c
-> > @@ -135,39 +135,25 @@ static void release_task_mempolicy(struct proc_ma=
-ps_private *priv)
-> >  }
-> >  #endif
-> >
-> > -static void unlock_ctx_mm(struct proc_maps_locking_ctx *lock_ctx)
-> > +static void reset_lock_ctx(struct vma_read_ctx *lock_ctx)
-> >  {
-> > -     mmap_read_unlock(lock_ctx->mm);
-> > -     lock_ctx->mmap_locked =3D false;
-> > -}
-> > -
-> > -static void unlock_ctx_vma(struct proc_maps_locking_ctx *lock_ctx)
-> > -{
-> > -     if (lock_ctx->locked_vma) {
-> > -             vma_end_read(lock_ctx->locked_vma);
-> > -             lock_ctx->locked_vma =3D NULL;
-> > -     }
-> > -}
-> > -
-> > -static void reset_lock_ctx(struct proc_maps_locking_ctx *lock_ctx)
-> > -{
-> > -     lock_ctx->locked_vma =3D NULL;
-> > +     lock_ctx->vma =3D NULL;
->
-> Little nasty to be open-coding the reset like this, kind of introducing a
-> data structure to abstract things, then fiddling about within it.
->
-> Isn't it an invariant that if lock_ctx->vma then you have a read-locked
-> VMA?
->
-> It'd be better not to manually override that, and rather use helpers
-> wrapping the new context type.
-
-Makes sense. IOW, you want this as part of API for the new
-vma_read_ctx type, right?
-
->
-> >       lock_ctx->mmap_locked =3D false;
-> >  }
-> >
-> >  static struct vm_area_struct *get_next_vma(struct proc_maps_private *p=
-riv,
-> >                                          loff_t last_pos)
-> >  {
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > +     struct vma_read_ctx *lock_ctx =3D &priv->lock_ctx;
-> >       struct vm_area_struct *vma;
-> >
-> >       if (lock_ctx->mmap_locked)
-> >               return vma_next(&priv->iter);
-> >
-> > -     unlock_ctx_vma(lock_ctx);
-> > +     vma_read_ctx_unlock(lock_ctx);
-> >       vma =3D lock_next_vma(&priv->rvmi, last_pos);
-> >       if (!IS_ERR_OR_NULL(vma))
-> > -             lock_ctx->locked_vma =3D vma;
-> > +             lock_ctx->vma =3D vma;
->
-> Hmm would be nicer to have a lock_next_vma() equivalent wrapper for the
-> vma_read_c[on]t[e]x[t] rather than open-coding here still?
-
-Ok, should be a simple wrapper.
-
->
-> >
-> >       return vma;
-> >  }
-> > @@ -175,7 +161,7 @@ static struct vm_area_struct *get_next_vma(struct p=
-roc_maps_private *priv,
-> >  static bool fallback_to_mmap_lock(struct proc_maps_private *priv,
-> >               loff_t pos)
-> >  {
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > +     struct vma_read_ctx *lock_ctx =3D &priv->lock_ctx;
-> >
-> >       if (lock_ctx->mmap_locked)
-> >               return false;
-> > @@ -205,7 +191,7 @@ static void reacquire_rcu(struct proc_maps_private =
-*priv)
-> >
-> >       rcu_read_lock();
-> >       /* Reinitialize the iterator. */
-> > -     vma_iter_set(&priv->iter, priv->lock_ctx.locked_vma->vm_end);
-> > +     vma_iter_set(&priv->iter, priv->lock_ctx.vma->vm_end);
-> >  }
-> >  #endif
-> >
-> > @@ -242,7 +228,7 @@ static struct vm_area_struct *proc_get_vma(struct s=
-eq_file *m, loff_t *ppos)
-> >  static void *m_start(struct seq_file *m, loff_t *ppos)
-> >  {
-> >       struct proc_maps_private *priv =3D m->private;
-> > -     struct proc_maps_locking_ctx *lock_ctx;
-> > +     struct vma_read_ctx *lock_ctx;
-> >       struct vm_area_struct *vma;
-> >       loff_t last_addr =3D *ppos;
-> >       struct mm_struct *mm;
-> > @@ -317,12 +303,9 @@ static void m_stop(struct seq_file *m, void *v)
-> >               return;
-> >
-> >       release_task_mempolicy(priv);
-> > -     if (priv->lock_ctx.mmap_locked) {
-> > -             unlock_ctx_mm(&priv->lock_ctx);
-> > -     } else {
-> > -             unlock_ctx_vma(&priv->lock_ctx);
-> > +     if (!priv->lock_ctx.mmap_locked)
-> >               rcu_read_unlock();
-> > -     }
-> > +     vma_read_ctx_unlock(&priv->lock_ctx);
-> >       mmput(mm);
-> >       put_task_struct(priv->task);
-> >       priv->task =3D NULL;
-> > @@ -515,7 +498,7 @@ static int pid_maps_open(struct inode *inode, struc=
-t file *file)
-> >               PROCMAP_QUERY_VMA_FLAGS                         \
-> >  )
-> >
-> > -static struct vm_area_struct *query_vma_find_by_addr(struct proc_maps_=
-locking_ctx *lock_ctx,
-> > +static struct vm_area_struct *query_vma_find_by_addr(struct vma_read_c=
-tx *lock_ctx,
-> >                                                    unsigned long addr)
-> >  {
-> >       struct mm_struct *mm =3D lock_ctx->mm;
-> > @@ -527,7 +510,7 @@ static struct vm_area_struct *query_vma_find_by_add=
-r(struct proc_maps_locking_ct
-> >               return find_vma(mm, addr);
-> >
-> >       /* Unlock previously locked VMA and find the next one under RCU *=
-/
-> > -     unlock_ctx_vma(lock_ctx);
-> > +     vma_read_ctx_unlock(lock_ctx);
-> >       rcu_read_lock();
-> >       vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-> >       vma =3D lock_next_vma(&rvmi, addr);
-> > @@ -537,7 +520,7 @@ static struct vm_area_struct *query_vma_find_by_add=
-r(struct proc_maps_locking_ct
-> >               return NULL;
-> >
-> >       if (!IS_ERR(vma)) {
-> > -             lock_ctx->locked_vma =3D vma;
-> > +             lock_ctx->vma =3D vma;
-> >               return vma;
-> >       }
-> >
-> > @@ -551,7 +534,7 @@ static struct vm_area_struct *query_vma_find_by_add=
-r(struct proc_maps_locking_ct
-> >       return vma;
-> >  }
-> >
-> > -static struct vm_area_struct *query_matching_vma(struct proc_maps_lock=
-ing_ctx *lock_ctx,
-> > +static struct vm_area_struct *query_matching_vma(struct vma_read_ctx *=
-lock_ctx,
-> >                                                unsigned long addr, u32 =
-flags)
-> >  {
-> >       struct vm_area_struct *vma;
-> > @@ -603,7 +586,7 @@ static struct vm_area_struct *query_matching_vma(st=
-ruct proc_maps_locking_ctx *l
-> >
-> >  static int do_procmap_query(struct mm_struct *mm, void __user *uarg)
-> >  {
-> > -     struct proc_maps_locking_ctx lock_ctx =3D { .mm =3D mm };
-> > +     struct vma_read_ctx lock_ctx =3D { .mm =3D mm };
-> >       struct procmap_query karg;
-> >       struct vm_area_struct *vma;
-> >       struct file *vm_file =3D NULL;
-> > @@ -710,10 +693,7 @@ static int do_procmap_query(struct mm_struct *mm, =
-void __user *uarg)
-> >               vm_file =3D get_file(vma->vm_file);
-> >
-> >       /* unlock vma or mmap_lock, and put mm_struct before copying data=
- to user */
-> > -     if (lock_ctx.mmap_locked)
-> > -             unlock_ctx_mm(&lock_ctx);
-> > -     else
-> > -             unlock_ctx_vma(&lock_ctx);
-> > +     vma_read_ctx_unlock(&lock_ctx);
-> >       mmput(mm);
-> >
-> >       if (karg.build_id_size) {
-> > @@ -754,10 +734,7 @@ static int do_procmap_query(struct mm_struct *mm, =
-void __user *uarg)
-> >       return 0;
-> >
-> >  out:
-> > -     if (lock_ctx.mmap_locked)
-> > -             unlock_ctx_mm(&lock_ctx);
-> > -     else
-> > -             unlock_ctx_vma(&lock_ctx);
-> > +     vma_read_ctx_unlock(&lock_ctx);
-> >       mmput(mm);
-> >  out_file:
-> >       if (vm_file)
-> > @@ -1408,7 +1385,7 @@ static int show_smap(struct seq_file *m, void *v)
-> >  static int show_smaps_rollup(struct seq_file *m, void *v)
-> >  {
-> >       struct proc_maps_private *priv =3D m->private;
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > +     struct vma_read_ctx *lock_ctx =3D &priv->lock_ctx;
-> >       struct mm_struct *mm =3D lock_ctx->mm;
-> >       struct mem_size_stats mss =3D {};
-> >       unsigned long last_vma_end =3D 0;
-> > @@ -1468,7 +1445,7 @@ static int show_smaps_rollup(struct seq_file *m, =
-void *v)
-> >                */
-> >               if (lock_ctx->mmap_locked &&
-> >                   mmap_lock_is_contended(lock_ctx->mm)) {
-> > -                     unlock_ctx_mm(lock_ctx);
-> > +                     vma_read_ctx_unlock(lock_ctx);
-> >                       /*
-> >                        * Even though we previously fell back to mmap lo=
-ck,
-> >                        * we try taking VMA lock for the next VMA, since=
- it
-> > @@ -1492,12 +1469,9 @@ static int show_smaps_rollup(struct seq_file *m,=
- void *v)
-> >       __show_smap(m, &mss, true);
-> >
-> >  out_unlock:
-> > -     if (lock_ctx->mmap_locked) {
-> > -             unlock_ctx_mm(lock_ctx);
-> > -     } else {
-> > -             unlock_ctx_vma(lock_ctx);
-> > +     if (!lock_ctx->mmap_locked)
-> >               rcu_read_unlock();
-> > -     }
-> > +     vma_read_ctx_unlock(lock_ctx);
-> >       release_task_mempolicy(priv);
-> >       mmput(mm);
-> >  out_put_task:
-> > diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> > index cd5cf930c457..a59eabb9fcd8 100644
-> > --- a/include/linux/mmap_lock.h
-> > +++ b/include/linux/mmap_lock.h
-> > @@ -276,6 +276,29 @@ static inline void vma_end_read(struct vm_area_str=
-uct *vma)
-> >       vma_refcount_put(vma);
-> >  }
-> >
-> > +/**
-> > + * struct vma_read_ctx - A VMA stabilised by whichever lock could be o=
-btained.
-> > + * @mm: The address space the VMA belongs to. Set by the user.
-> > + * @vma: The VMA which is read-locked, or NULL if no VMA read lock is =
-held.
-> > + * @mmap_locked: Whether the mmap read lock is held.
-> > + *
-> > + * For readers which want to use the VMA read lock, but have to be abl=
-e to make
-> > + * do with the mmap read lock: because VMA locks are not available
-> > + * (!CONFIG_MMU), because the VMA could not be read-locked, or because=
- they
-> > + * need to look at more than a single VMA at times.
->
-> I really hate that we continue to have to think about nommu...
-
-Part of the package :)
-
->
-> > + *
-> > + * A context is unlocked if @vma is NULL and @mmap_locked is false, wh=
-ich is
-> > + * how it must start out. vma_read_ctx_unlock() releases whatever is h=
-eld.
-> > + */
-> > +struct vma_read_ctx {
->
-> I hate to be picky (actually, wait, it's the kernel, so maybe not :P) but=
- I
-> don't love this abbreviation, 'context' is not that many more words :)
->
-> So 'vma_read_context' I think is better here.
-
-Ack.
-
->
-> > +     struct mm_struct *mm;
-> > +     struct vm_area_struct *vma;
->
-> It'd be nice to call this something like locked_vma to indicate that, if
-> this field is populated, then that VMA is read-locked.
-
-Ack.
-
->
-> It'd be good to add a comment to locked_vma or mmap_locked to indicate th=
-at
-> they're mutually exclusive also.  non-NULL
-
-Ack.
-
->
-> > +     bool mmap_locked;
-> > +};
-> > +
-> > +struct vm_area_struct *vma_read_ctx_trylock(struct vma_read_ctx *ctx,
-> > +                                         unsigned long address);
->
-> Nitty again, but we are generally trying to use 2-tab continuation lines =
-in mm.
-
-Ack.
-
->
-> > +
-> >  static inline unsigned int __vma_raw_mm_seqnum(const struct vm_area_st=
-ruct *vma)
-> >  {
-> >       const struct mm_struct *mm =3D vma->vm_mm;
-> > @@ -672,6 +695,24 @@ static inline void mmap_read_unlock(struct mm_stru=
-ct *mm)
-> >       up_read(&mm->mmap_lock);
-> >  }
-> >
-> > +/**
-> > + * vma_read_ctx_unlock() - Release the lock held by a VMA read context=
-, if any.
-> > + * @ctx: The context to unlock.
-> > + *
-> > + * The VMA must not be used afterwards.
-> > + */
-> > +static inline void vma_read_ctx_unlock(struct vma_read_ctx *ctx)
-> > +{
-> > +     if (ctx->vma) {
-> > +             vma_end_read(ctx->vma);
-> > +             ctx->vma =3D NULL;
-> > +     }
-> > +     if (ctx->mmap_locked) {
-> > +             mmap_read_unlock(ctx->mm);
-> > +             ctx->mmap_locked =3D false;
-> > +     }
->
-> Can it both be VMA locked _and_ mmap locked at the same time?
->
-> From looking at vma_read_ctx_trylock() it doesn't seem so?
-
-Correct. We end up with either VMA or MM locked.
-
->
->
-> static inline void vma_read_context_unlock(struct vma_read_context *conte=
-xt)
-> {
->         if (vma_read_context_is_mmap_locked(context))
-
-Ok, are you suggesting:
-
-if (vma_read_context_is_mmap_locked(context)) {
-             mmap_read_unlock(ctx->mm);
-             ctx->mmap_locked =3D false;
-} else {
-             vma_end_read(ctx->vma);
-             ctx->vma =3D NULL;
-}
-
-?
-
->
-> > +}
-> > +
-> >  DEFINE_GUARD(mmap_read_lock, struct mm_struct *,
-> >            mmap_read_lock(_T), mmap_read_unlock(_T))
-> >  DEFINE_GUARD_COND(mmap_read_lock, _try, mmap_read_trylock(_T))
-> > diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-> > index f25f5585e578..15c8c31819ae 100644
-> > --- a/kernel/bpf/stackmap.c
-> > +++ b/kernel/bpf/stackmap.c
-> > @@ -264,71 +264,10 @@ static void stack_map_build_id_cache_set_unresolv=
-ed(struct stack_map_build_id_ca
-> >       };
-> >  }
-> >
-> > -struct stack_map_vma_lock {
-> > -     struct vm_area_struct *vma;
-> > -     struct mm_struct *mm;
-> > -};
-> > -
-> > -/*
-> > - * Acquire a stable read-side reference on the VMA covering @ip.
-> > - *
-> > - * On NOMMU configurations, returns with the mmap_lock held.  If the M=
-MU
-> > - * is enabled, the per-VMA lock will be held instead.  The lock
-> > - * should be released with stack_map_unlock_vma() which will release t=
-he
-> > - * appropriate lock.  Once the lock is released, the VMA may be freed.
-> > - *
-> > - * Returns NULL on failure, in which case no lock is held.
-> > - */
-> > -static struct vm_area_struct *
-> > -stack_map_lock_vma(struct stack_map_vma_lock *lock, unsigned long ip)
-> > -{
-> > -     struct mm_struct *mm =3D lock->mm;
-> > -     struct vm_area_struct *vma;
-> > -
-> > -     vma =3D lock_vma_under_rcu(mm, ip);
-> > -     if (vma) {
-> > -             lock->vma =3D vma;
-> > -             return vma;
-> > -     }
-> > -
-> > -     /*
-> > -      * Taking mmap_read_lock() is unsafe here, because the caller BPF
-> > -      * program might already hold it, causing a deadlock.
-> > -      */
-> > -     if (!mmap_read_trylock(mm))
-> > -             return NULL;
-> > -
-> > -     vma =3D vma_lookup(mm, ip);
-> > -     if (!vma) {
-> > -             mmap_read_unlock(mm);
-> > -             return NULL;
-> > -     }
-> > -
-> > -#ifdef CONFIG_MMU
-> > -     if (!vma_start_read_locked(vma)) {
-> > -             mmap_read_unlock(mm);
-> > -             return NULL;
-> > -     }
-> > -     mmap_read_unlock(mm);
-> > -#endif
-> > -     lock->vma =3D vma;
-> > -     return vma;
-> > -}
-> > -
-> > -static void stack_map_unlock_vma(struct stack_map_vma_lock *lock)
-> > -{
-> > -#ifdef CONFIG_MMU
-> > -     vma_end_read(lock->vma);
-> > -#else
-> > -     mmap_read_unlock(lock->mm);
-> > -#endif
-> > -     lock->vma =3D NULL;
-> > -}
-> > -
->
-> This amount of red is nice :)
-
-Indeed, heartwarming!
-
->
-> >  static void stack_map_get_build_id_offset_sleepable(struct bpf_stack_b=
-uild_id *id_offs,
-> >                                                   u32 trace_nr)
-> >  {
-> > -     struct stack_map_vma_lock lock =3D { .mm =3D current->mm };
-> > +     struct vma_read_ctx lock =3D { .mm =3D current->mm };
-> >       struct stack_map_build_id_cache cache =3D {};
-> >       struct stack_map_cached_vma *res =3D &cache.resolved;
-> >       unsigned long vm_pgoff, vm_start, vm_end;
-> > @@ -343,7 +282,14 @@ static void stack_map_get_build_id_offset_sleepabl=
-e(struct bpf_stack_build_id *i
-> >               if (!stack_map_build_id_set_from_cache(&cache, &id_offs[i=
-], ip))
-> >                       continue;
-> >
-> > -             vma =3D stack_map_lock_vma(&lock, ip);
-> > +             /*
-> > +              * Stabilise the VMA covering ip with the per-VMA lock, o=
-r with
-> > +              * the mmap lock if that is not possible. Waiting for the=
- mmap
-> > +              * lock is unsafe here, because the caller BPF program mi=
-ght
-> > +              * already hold it, causing a deadlock, so it is only try=
-locked.
-> > +              * Once the lock is released, the VMA may be freed.
-> > +              */
-> > +             vma =3D vma_read_ctx_trylock(&lock, ip);
-> >               if (!vma) {
-> >                       stack_map_build_id_set_ip(&id_offs[i]);
-> >                       continue;
-> > @@ -354,7 +300,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >               vm_end =3D vma->vm_end;
-> >
-> >               if (vma_is_anonymous(vma) || !vma->vm_file) {
-> > -                     stack_map_unlock_vma(&lock);
-> > +                     vma_read_ctx_unlock(&lock);
-> >                       stack_map_build_id_set_ip(&id_offs[i]);
-> >                       stack_map_build_id_cache_set_unresolved(&cache, v=
-m_start, vm_end);
-> >                       continue;
-> > @@ -368,7 +314,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >                * of the same ELF binary): reuse its build_id without re=
--parsing.
-> >                */
-> >               if (file =3D=3D res->file) {
-> > -                     stack_map_unlock_vma(&lock);
-> > +                     vma_read_ctx_unlock(&lock);
-> >                       stack_map_build_id_set_valid(&id_offs[i], offset,=
- res->build_id);
-> >                       res->vm_start =3D vm_start;
-> >                       res->vm_end =3D vm_end;
-> > @@ -377,7 +323,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >               }
-> >
-> >               file =3D get_file(file);
-> > -             stack_map_unlock_vma(&lock);
-> > +             vma_read_ctx_unlock(&lock);
-> >
-> >               /* build_id_parse_file() may block on filesystem reads */
-> >               if (build_id_parse_file(file, id_offs[i].build_id, NULL))=
- {
-> > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> > index 259fa11d96b0..373cd74b69dd 100644
-> > --- a/mm/mmap_lock.c
-> > +++ b/mm/mmap_lock.c
-> > @@ -407,6 +407,66 @@ struct vm_area_struct *vma_start_read_unlocked(str=
-uct mm_struct *mm,
-> >       return vma;
-> >  }
-> >
-> > +/**
-> > + * vma_read_ctx_trylock() - Find the VMA covering 'address' and stabil=
-ise it for
-> > + * reading, without waiting for the mmap lock.
-> > + * @ctx: An unlocked VMA read context with &vma_read_ctx.mm set.
-> > + * @address: The address that the VMA should contain.
-> > + *
-> > + * Read-locks the VMA like vma_start_read_unlocked() does, except that=
-:
-> > + *
-> > + * - If the VMA cannot be read-locked right away, the mmap read lock i=
-s only
-> > + *   used if it can be taken without waiting. This is for callers whic=
-h must not
-> > + *   wait for the mmap lock, for example because they might be running=
- in a
-> > + *   context which already holds it.
-> > + *
-> > + * - If the VMA cannot be read-locked at all, because VMA locks are no=
-t
-> > + *   available (!CONFIG_MMU) or because it has too many readers, the m=
-map read
-> > + *   lock is left held instead to keep the VMA stable.
-> > + *
-> > + * Return: The VMA spanning @address, to be released with vma_read_ctx=
-_unlock(),
-> > + * or NULL if there is none or it could not be locked, in which case n=
-o lock is
-> > + * held.
-> > + */
-> > +struct vm_area_struct *vma_read_ctx_trylock(struct vma_read_ctx *ctx,
-> > +                                         unsigned long address)
->
-> (2 tabs)
-
-Ack.
-
->
-> > +{
-> > +     struct mm_struct *mm =3D ctx->mm;
-> > +     struct vm_area_struct *vma;
-> > +
-> > +     VM_WARN_ON_ONCE(ctx->vma || ctx->mmap_locked);
-> > +
-> > +     /* Fast path: the VMA read lock, without touching the mmap lock. =
-*/
-> > +     vma =3D lock_vma_under_rcu(mm, address);
-> > +     if (vma) {
-> > +             ctx->vma =3D vma;
-> > +             return vma;
-> > +     }
-> > +
-> > +     if (!mmap_read_trylock(mm))
-> > +             return NULL;
-> > +
-> > +     vma =3D vma_lookup(mm, address);
-> > +     if (!vma) {
-> > +             mmap_read_unlock(mm);
-> > +             return NULL;
-> > +     }
-> > +
-> > +     /*
-> > +      * Trade the mmap lock for the VMA read lock if we can. This cann=
-ot be
-> > +      * done without VMA locks or if the VMA has too many readers, in =
-which
-> > +      * case the mmap lock is what keeps the VMA stable for the caller=
-.
-> > +      */
-> > +     if (IS_ENABLED(CONFIG_MMU) && vma_start_read_locked(vma)) {
->
-> Do we really have to check for nommu here? What does
-> vma_start_read_locked() do if the arch is nommu?
-
-Huh, it would increment the refcount which does nothing... That's a
-problem. This CONFIG_MMU check should be incorporated into
-vma_start_read_locked()/vma_start_read_locked_nested(). They should
-return false if NOMMU and we won't have to check it here. I'll audit
-other public VMA locking APIs to check if they handle NOMMU correctly.
-
-Thanks for the review! I'll wait a day or so before sending the update.
-
->
-> > +             mmap_read_unlock(mm);
-> > +             ctx->vma =3D vma;
-> > +     } else {
-> > +             ctx->mmap_locked =3D true;
-> > +     }
-> > +
-> > +     return vma;
-> > +}
-> > +
-> >  static struct vm_area_struct *lock_next_vma_under_mmap_lock(struct mm_=
-struct *mm,
-> >                                                           struct vma_it=
-erator *vmi,
-> >                                                           unsigned long=
- from_addr)
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
->
-> --
-> Cheers, Lorenzo
+James
