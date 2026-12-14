@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234253;
-	b=WP4kcWjDLe3PgP3s8+i/2Kh9/1umYRZfGd4YzYYCrlZ02PI7/nGb/wJPQduX4v5hB/sD
-	 lug9jQAJkvO9xr8Q7tMyNlBfcZ4CnWKpKBHuzA5mTM2im9IDLZLdU7rHVRPct1LO3tU0y
-	 +1APIgEMMlg0CcbhLQYBdhkRiNmBmbdasO8+bzDn2b06f3xDx4oCgey354CbhTTxXsnop
-	 mbT7z70lpqI60wTzjpeKBTccxYcVSqywJl0nsQhj/5Fab73zBLNBAwKdls33YS+R/wK2d
-	 yxlUjROksCujGpD9vPjNipgu2fHeL4tWDKIX0dk5sSKA1mOU/XYoKFqOpQSfGu/9hbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234253;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797234506;
+	b=qGpXJCDhiwRmEPPkUI0ntVRE5es0ff5FThsvYM2ly4nHbExnMb1ioidzbsaV8cFZQ6Ks
+	 +FiMxjTxQn8trcvKnN4I2FYs4qBWFAlFQgPQyTIPvVb8/001o4KqFB6d1H1F1MvDXKW+M
+	 yZCcjaa8unXZYzdTDOW2Vak26hZdgFmxaabjtz7rGgBD4JfYkA6slPEbv7GAeATTHbqVd
+	 Btt2j4xue98Iu4qm1M8FHLC5zC0x/j3bSGYYzVBXrsmXmkUV5R2OUY9Baw2WI6PWOlfdI
+	 lkfEZToxUd+bLJQajf5SNce4fdb+6s1evXSrvPAqvvVo4qkcalZZKVH6vaF7BN5vyeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FwYPveZHaEeR4HHKL5/juNaPSRVtqSU/9HbZNmQMPMc=;
-	b=LSY/Sh4SKQj8MByVjHYNYpSP6HAd9w1Iv6oDHE2oBd93xLjoM8igf5zXofLyMnogjU7J
-	 1P50qOtndF5yb5xKtBi0HPBoISClx6St1ar6bRFJF+wLDcoQKuKJyRVkLKhZ47Tc4iFY+
-	 k2BnArgRKDWq5x2kwrT9XcDaWzkH+ZBfVfRnhyQRMBmGZ7JnFFUPOUdS5xF/k3N7mfJnQ
-	 h4vUsaCwKucEGeAbVPJW+ynikQD5DINwvBeNn0cx/SxGk5JTxgF5yLlSQnj3j6aOhRx9l
-	 XFNC/Q5jT+OT3YB4/ZmHdfHqBwCgKblft/EwtBCAWOjDxTnJpIbZxUlonMpJepzHJwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d7HooJdQ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="L54ww0N/";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+	b=UhIJmBCzCYXhoTVAxurwcx8JWdPxP8jqK2PmLSE+tRi+C8cUDByqmXBv9S+q9zW/2UZT
+	 MQ3cKSeRpK6pOfghUG7r7RF9c2czRYpJ8NJcc1WiNiBhnY4o/t6CPFS15k5oH1aHh0P6g
+	 QUpeRFbDg24L/uQfM+yhvMj+rqiDGVn8EjvI5xz4cTWiHpeNvtt42f3DOsT2h/pktB4cn
+	 nGM7TDSe3T35mGA20fBwL9qc4di4XtCwoF9/XiRU14AA0sAk4vjoFBbxmub1KvbxbIrf6
+	 6LOYST+clFTgSiofasEgPOdomia0cLfN+jlsT2b7BwVQjHimDjK3V93tGlhkrrOyzDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sweB05LU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D75606A339
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D75606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01ABF606A327
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01ABF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d7HooJdQ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=L54ww0N/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797234251;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FwYPveZHaEeR4HHKL5/juNaPSRVtqSU/9HbZNmQMPMc=;
-	b=d7HooJdQExfMSDv8IOuV58paFBrBwjpc1uO2jK/la5I8hTplu6xMnb7YMwa8EeYNvNYQYO
-	WnbiNSkIijsDreo0t1W/fdXdvV0NkSGgmeClRThURldKhGTfk0oycnSAr4M8IzZwBAAsjF
-	uwPzeXjKYY7iTP8L2jP9dalEgowwM7s=
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
- [209.85.210.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-248-BrCmUrxtMByJFeQMQr9pqw-1; Mon, 14 Dec 2026 07:44:09 +0000
-X-MC-Unique: BrCmUrxtMByJFeQMQr9pqw-1
-X-Mimecast-MFC-AGG-ID: BrCmUrxtMByJFeQMQr9pqw_1797234248
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso1756537b3a.2
-        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 23:44:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sweB05LU
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-923e1902276so23618746d6.1
+        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 23:48:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797234505; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Q5RsxT/xgJn67f9a2xDaV9WMd+bwMcgt82+DCNtW2jPk9LA6jCNAim/lt+TRtI5IKf
+         WFU4CmajyaNzbI3Jd+V6IfvglNhFKvpsFT5tdOpn6bx93jnzRX+tyemS6zaUMxfDMzSo
+         QCYMuBYKho5wOCBsKW2dZ32Lz9wIJEYZh8yDRCznTfIQ8unPqR2mUSe5dKIZ/jk70BXc
+         vrFJVpe+//Lf8EPG1hR5mk4wvOAHVCU04MKTRwIm/bIEVRMLllKvEny6LMedG6TpNcH5
+         +fVSSn4zOn+xkSq8SlYL/nO+zx6IYm9AIR/FhciAf1RxjaMmqk++VgfjuMoigkwVXEwt
+         eE1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        fh=IGbc3zSchRcGE7pljArfGW5ErYeWEw+WAkIezsM2oCs=;
+        b=m5zq2ovAcvVJ3Nv1lP1UrShXm4Lklh63E98xPN9Jd7R2oSuCs5tv+qxF1PPaun9QT5
+         K34c3S0SNZUzLJHBdCr805XZZRT66HSRT+2GLGrtZaQdXQkf3dMBTzqKQyIQ20aKowBB
+         LgKmOWghsQvr+IyAyQHcj/YvZKM6EiSwTlV2MUjx+KT8y465Ak6yqYgh4Yy15qtg0/CA
+         e2wWojT98WecvTCv1Y7l3KVDHYDBnaXyJfITu7UKAEw3LAESNLDzWvNU1h3+fewrKUVf
+         uwRrLTtCW2VLaLjl94LsTAFuhlmW/N0bpcWp1ysDJ7yC5V49ZNnWXe04whi2GlbncGRA
+         gqmw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797234248; x=1797839048; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FwYPveZHaEeR4HHKL5/juNaPSRVtqSU/9HbZNmQMPMc=;
-        b=L54ww0N/Sh2IQFTnG+ntg0IlhPewlJGwUyW2dgO4EBuabYoog/vvmdnKv/dXmWExPS
-         oTkFMBX5IKNzWkG8AKqzTnZym7LZHE2d+yKFniYuONv/+Z0FEeL/lBS+fyOHMbiEUr5W
-         H3dDwhGeoOREB+vnaQApY7ZQpb96vbNKvdCUAGzMGoEP/8QGnFwV1n+PP1rHValaeKqC
-         /BJ3gL85xGE8r7uETwffc9xYHlGOGs/IkeL6Idnf4sLq2CP2DSyl9XEbncs3/k9sKIh9
-         OBrDXNS6DmllEAF3sZ+SyEClLrbVoYVhbr4ZiPiF1+ITkFNfomZCwnvv85s78PZ/7LhY
-         X81Q==
+        d=gmail.com; s=20260707; t=1797234505; x=1797839305; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        b=sweB05LUoHMcI8bzcGw5r7Zj6dhRS1W1oV9oHhP+p/DtzR8psEfpCHkQlRN+vPOLix
+         taE1YclGEG6b79r816IyZUWRnUGpMecyUHoeyB5EB/AbHU6qS+YFOpQ1OzXi9gvXiG5Y
+         AGLEvZmn5HokHwdF336JZ0ol3ey6ubYIy2RADCFwXt51dk9QQbI1RkCskoBQSSS0Dxp4
+         Y5sev5JZjUveUzf+UK19YVicWv22DqdRr+6aHXzd68X46Dz7SKe+PnzkNwTUPXPoswHJ
+         hyJTJUMP8Bn+JM04yxBvZAqhCqFTtPWGiNn/KXqyjaKm10w9+JzJiYph6634WidoWyZb
+         tgzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234248; x=1797839048;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FwYPveZHaEeR4HHKL5/juNaPSRVtqSU/9HbZNmQMPMc=;
-        b=ZY9KPzhEBFylz6phjf9B6PcqyG1fdmwskOIw1xujUxL4KJ7KiuRR/cEHJgJVA+B+W7
-         G6GwSEPRLnn/IRrGls2d9rr6bPWx3u44OVVIE5NPBJICYLdiZ2K1oroMSBd4eNu9AtIo
-         dFQLA2WKqCtRyzUAwFxUww0zD1/f79BjwAg9l1VUoTkGXPXo9vYD/ggh7u5eFT28nQfc
-         guNdkJjk9h6+MDjsJEo3aNc5U5PNMlzsPfS03wxFR5PTPX06BIqiibIcfEofZOP3Li0C
-         JiL0q7yGrXEXx9LekzlNSzLLrPEOxvnbpYsTIFOh7Xifgo4zH+LPEplFCC/Jh+O4NU2g
-         c9zA==
-X-Forwarded-Encrypted: i=1; AL+hErEqRTxF5vdC3o12cay/CRuxaLvmcqMMRGWzgWlxCy6yRNzWKO7f++6gTKTG4AGEjovcoct6vCcj65M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8CmUud5U0Ovpg7knytyajK/tpgZZDQA36Lnrw76dTX9hdOy6R
-	OS+xvvenUupB5BuNIyELjwXVk4Dxz2arZ2sSlwj7L3afIiDfbTyZaxZcHtFD2AM32Sy9bndd9M3
-	k0K+93P6CR6M5ELHKwqF8vwRV7scwmxH1rl06sYb7zNfo8qXBnoXCDJr4J8i/MA==
-X-Gm-Gg: AZFdTZeJLlq29ceU+VgDM5dJxwmusk1fdsxZGx49bRx6+gOlb2zHMTgaqRKWwvpqP6M
-	qdZhyilgjTegSN0kEokD8s4C8pGu3Tjhv+oyLL5s03TeDqLIchCko0GPQ65s3fXITaDaUmGqF8w
-	C82dTB/Qjc5UYohzAHRbFqsPJ0kN77shc5IknNgk4HR/iTwdMDGjJhi3aVxqPMmanLu/o2SquwE
-	rBOI3OdFlt5Ut7oipAsWLEgWFxuEPEgKAwTyJ4ddvSP14lA7MaVLsb4SI3THfrMIgEStlMWoebg
-	ql7Ajshn+EaQqNNP6q0wc1W/LYt6MHI7Pr9PwDcmfhjlIvv5nG4VF0ptbeAGGqHgmz/MkW/66Wm
-	XtJ41p7zkJ+gkeMjpoavZsM/X8kwbtgv0HLSs1wgZY2aP4DjVEd389FBiD7JWhzuEdggn
-X-Received: by 2002:a05:6a00:92a6:b0:8e2:3cd6:4243 with SMTP id d2e1a72fcca58-8e9ea9c6c82mr4068594b3a.22.1797234247949;
-        Sun, 13 Dec 2026 23:44:07 -0800 (PST)
-X-Received: by 2002:a05:6a00:92a6:b0:8e2:3cd6:4243 with SMTP id d2e1a72fcca58-8e9ea9c6c82mr4068579b3a.22.1797234247527;
-        Sun, 13 Dec 2026 23:44:07 -0800 (PST)
-Received: from [10.76.99.122] ([115.110.236.142])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4574d37dsm2853189b3a.54.2026.12.13.23.44.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 23:44:07 -0800 (PST)
-Message-ID: <9dd39e1a-e440-4846-9894-08dc56ad141b@redhat.com>
-Date: Mon, 14 Dec 2026 13:13:59 +0530
+        d=1e100.net; s=20260707; t=1797234505; x=1797839305;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        b=GrPUPHH9+/OgQxR+YkpM1YRzKRrYTo3HdMMn38OHmhnXRVgIbgeVDFi7a8g+eduEz1
+         x14UwOkqn7Crfz+d3kJcQXE2TAsVtzZS0bF6zs4rGzxj09L2Bth8x6+xi8SE+9aRfzQi
+         wYKhHD3oiSsOM8gqEisAb+5qqDXphroP49Sa09iB7n3FqiK4bZZKIrciUK/6j8gUk91C
+         +OsyMYbYp015Xyk9rqUx419S6VGpQ9nN67EJEKGkp5eFI1v/06Z5ziu+QRhgjHhALYZP
+         N/oGnK2ay2QseQvlI/1NxUXMU7QwUsYOoPPNl2j3NOgorjw5N56W9MhWrTrWi6b+Xh81
+         sr0A==
+X-Forwarded-Encrypted: i=1; AL+hErGRV+fyl662jClzgZIK8Yxbe0qh9a7G1RkVXR8DF3t1+qJkdSkuF0igMwiafkLYyc7RqxuY5Jt9w08=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBMiOsdZ+7a39w7crSKTtjww32ELIZ9kB9YYlbwrF/z1KRMSiu
+	eo64PEHS6DysazlfB5WdDGi+AKCS+OBiVdefMPqPQxiwN919qhu3n3fBQg4A+vfFEO0LOHUVd9T
+	BLAR+RIlWZ9w+QK4Ys71mJSSORB9hmmk=
+X-Gm-Gg: AZFdTZfwm+vPXeUW8VfUt9Le9eL06AancTGqZtk3GaTLz2xXiv9H1WXHrPJQEkLjei0
+	Pcx0lhtj1SRwVIpxDsvlW7owJcB+svOb/5nKKoUVHYlvPcYqc8wJnoHZyiz3YjUW+T/MI3pvb9J
+	UL8mJQ6T7YQolXTCF5SqxQq0u/O+L0yF0DRgF+oeQwyaK1bSEjbcb6HS+AI6TWT9W9PvR9d+h3g
+	hvPtBkszw57K93BoeykKLat3fctTaI3idgBTekZyJwqHljAPo9hEuZdaZ3Trw1MFXJ/3TgCpHaG
+	nYuAgZ2Rqa0F58/urA793t/c12PHxr99MHS34BBvdlnSLSMToeRzZBbBmoKz1n2870txq7SolIH
+	RvGReXyO5Pa/Jgtzg916AD27UlY8a6NPUzGv3kVzE8Z4XPObgqfejhyPOQg==
+X-Received: by 2002:ad4:4eaf:0:b0:921:d6f3:2a91 with SMTP id
+ 6a1803df08f44-923f5d15c94mr112988006d6.6.1797234504725; Sun, 13 Dec 2026
+ 23:48:24 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -111,111 +104,98 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] arm64: kexec_file: load EFI zboot images directly
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Baoquan He
- <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
- Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
- Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Chris Down <chris@chrisdown.name>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org, linux-doc@vger.kernel.org
-References: <20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261210123421.2340826-1-zxyan0222@gmail.com> <20261213112220.533100-1-cyyzero16@gmail.com>
+In-Reply-To: <20261213112220.533100-1-cyyzero16@gmail.com>
+From: zhu xin <zxyan0222@gmail.com>
+Date: Mon, 14 Dec 2026 15:48:14 +0800
+X-Gm-Features: Aa3M54oguiG3gEeJhs-cQ7zrWpd0tmsPrkFK7Zq7ejWoCMarnyeSNIq29k4325U
+Message-ID: <CAP7veTJmm+sB-K1FMiUmmNgK3jea4oVFg6qHE_rs7qFiTDfxOA@mail.gmail.com>
+Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via
+ shared-memory mmap
+To: Yiyang Chen <cyyzero16@gmail.com>
+Cc: alexandre.torgue@foss.st.com, andrew+netdev@lunn.ch, chenhuacai@kernel.org, 
+	corbet@lwn.net, davem@davemloft.net, edumazet@kernel.org, jstultz@google.com, 
+	kuba@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com, mlichvar@redhat.com, 
+	mohd.anwar@oss.qualcomm.com, netdev@vger.kernel.org, pabeni@redhat.com, 
+	rdunlap@infradead.org, richardcochran@gmail.com, rmk+kernel@armlinux.org.uk, 
+	sboyd@kernel.org, skhan@linuxfoundation.org, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Chris,
+ Hi Yiyang,
 
-On 10/12/26 6:29 pm, Mukesh Pilaniya wrote:
-> On arm64 with CONFIG_EFI_ZBOOT, the kernel a distribution installs as
-> /boot/vmlinuz is an EFI zboot image: a PE/COFF wrapper around a compressed
-> bare Image, with only the outer PE signed for Secure Boot. kexec_file_load()
-> has no loader for that format -- arm64 only understands the bare Image -- so a
-> zboot kernel is rejected at probe with -ENOEXEC and cannot be loaded. Under
-> Secure Boot, where kexec_file_load() is the only interface that verifies the
-> signature, this leaves kdump with no crash kernel.
-> 
-> This series adds a kexec_file loader for zboot: verify the PE signature
-> over the whole file, decompress the payload in the kernel, and load the
-> resulting Image through the existing arm64 Image loader. Both formats
-> Makefile.zboot can emit are supported: gzip (default) and zstd
-> (CONFIG_KERNEL_ZSTD).
-> 
->   Patch 1 adds the loader and the CONFIG_KEXEC_ZBOOT option (gzip only).
->   Patch 2 registers it in the arm64 kexec_file loader list.
->   Patch 3 adds zstd support.
-> 
-> Testing (QEMU, aarch64):
->   - gzip zboot with signature enforcement (lockdown on): the signed image
->     loads, unsigned and tampered images are rejected, and a crash kernel
->     stages (kexec_crash_loaded=1).
->   - zstd zboot: the image loads and a crash kernel stages; the signature
->     path is shared with gzip and unchanged
-> 
-> Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
-> ---
-> Changes in v2:
-> - Patch 1: fix Kconfig placement; fix header (load_size/static_assert/MAGIC/PE checks); harden gzip; add memsz overflow guard
-Thank you very much for your earlier review and testing, I really
-appreciate it.
+Thanks for the detailed and very helpful feedback.
 
-I haven't carried your Reviewed-by and Tested-by tags in this revision,
-only because the code has changed significantly in v2 since your review,
-and I did not want to assume your tags still apply without your
-re-confirmation.
+> One of the challenges I encountered was the relative frequency
+> offset between the PHC and the system counter.
 
-If you have a chance to take another look or test at your convenience, I
-would be grateful to restore the tags with your ack.
+You are absolutely right.  The mmap scheme interpolates assuming the
+PHC and the system counter advance at the same rate, which is not
+true.
 
-> - Patch 3: fix zstd size discovery (FCS + legacy fallback) and help text ( Chris Down suggestion)
-> - Link to v1: https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
-> 
-> To: Catalin Marinas <catalin.marinas@arm.com>
-> To: Will Deacon <will@kernel.org>
-> To: Mark Rutland <mark.rutland@arm.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: Baoquan He <baoquan.he@linux.dev>
-> To: Mike Rapoport <rppt@kernel.org>
-> To: Pasha Tatashin <tatashin@kernel.org>
-> To: Pratyush Yadav <pratyush@kernel.org>
-> To: Nick Terrell <terrelln@fb.com>
-> To: David Sterba <dsterba@suse.com>
-> To: Jonathan Corbet <corbet@lwn.net>
-> To: Shuah Khan <skhan@linuxfoundation.org>
-> To: Randy Dunlap <rdunlap@infradead.org>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: kexec@lists.infradead.org
-> Cc: linux-doc@vger.kernel.org
-> 
-> ---
-> Mukesh Pilaniya (3):
->       arm64: kexec_file: add EFI zboot image loader
->       arm64: kexec_file: register the EFI zboot loader
->       arm64: kexec_file: support zstd zboot images
-> 
->  arch/arm64/Kconfig                     |   1 +
->  arch/arm64/include/asm/kexec.h         |   3 +
->  arch/arm64/kernel/Makefile             |   1 +
->  arch/arm64/kernel/kexec_zboot.c        | 351 +++++++++++++++++++++++++++++++++
->  arch/arm64/kernel/machine_kexec_file.c |   3 +
->  kernel/Kconfig.kexec                   |  20 ++
->  6 files changed, 379 insertions(+)
-> ---
-> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-> change-id: 20261209-zboot-loader-e039e58b60c0
-> 
-> Best regards,
-> --  
-> Mukesh Pilaniya <mpilaniy@redhat.com>
+> Whether the existing auxiliary POSIX clock infrastructure in
+> mainline could be a good fit for this use case.
 
--- 
+I agree it is the right approach.  It reuses the existing timekeeping
+and clock_adjtime() infrastructure, phc2sys can steer it to the PHC
+with both phase and frequency correction (no discontinuity), and
+applications read it via vDSO with no syscall.  I verified this on an
+arm64 board: CLOCK_AUX0 reads at ~44 ns via vDSO, and clock_adjtime()
+with ADJ_FREQUENCY / ADJ_OFFSET / ADJ_SETOFFSET all work.
+
+So the shared-memory mmap ABI proposed in this RFC is not needed and
+I will not pursue it further.
+
+Thanks again for pointing me in the right direction.
+
 Regards,
-Mukesh Pilaniya
+Zxyan
 
+On Sun, Dec 13, 2026 at 7:22=E2=80=AFPM Yiyang Chen <cyyzero16@gmail.com> w=
+rote:
+>
+> Hi Zxyan,
+>
+> Interestingly, I have been exploring a very similar approach at
+> work and ended up implementing a shared-memory-based solution
+> for fast PHC reads.
+>
+> > - Is the fixed 10 ms default refresh period sensible, or should it be
+> >   derived from the PHC/counter drift?
+>
+> One of the challenges I encountered was the relative frequency
+> offset between the PHC and the system counter. While periodically
+> refreshing the base timestamp helps limit the extrapolation error,
+> it does not compensate for the frequency offset itself.
+>
+> This may introduce time discontinuities when the base timestamp
+> is refreshed, resulting in either forward or backward jumps even
+> when the PHC itself advances continuously.
+>
+> Similar to the current proposal, my implementation does not
+> compensate for the relative frequency offset either, as the small
+> discontinuities introduced by each refresh are acceptable for our
+> internal use case. However, for a general-purpose interface in the
+> Linux kernel, I think this is an issue that needs to be addressed.
+>
+> I suspect that addressing this properly would require some form of
+> frequency estimation and clock discipline, which might introduce
+> considerable complexity if implemented in the kernel.
+>
+> This made me wonder whether the existing auxiliary POSIX clock
+> infrastructure in mainline could be a good fit for this use case.
+>
+> Auxiliary clocks provide independently adjustable software clocks
+> with vDSO support for fast userspace reads. With the auxiliary clock
+> support in phc2sys, an auxiliary clock could be synchronized to the
+> PHC through both phase and frequency adjustments, while applications
+> could read the synchronized clock without a syscall.
+>
+> It seems that this approach could achieve similar goals by reusing
+> the existing timekeeping and clock synchronization infrastructure.
+>
+> Thanks,
+> Yiyang
