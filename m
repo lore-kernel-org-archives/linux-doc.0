@@ -1,121 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248959;
-	b=A7XxOrMeQVF3FHKq88+A6sUj79t4KyageVwgXmMafoLbHt05gK4jxV1rAfqf+JXxYzzG
-	 DOuaesdOdnp8H/6JuNQKLjI/hE9+nn3BvRdVwNFNLgoGUtXddD058ek8DDwCRSKG+A85W
-	 KQmfjFasU9NpY1Vi5cIDwkYfIRCZkja+IfVjwmuhP4YEVzIg5FkjXadtZVKmRn1HsOqkL
-	 fadImvjiX16FYbsuGaervsJhmniRRLoScNvQLWpzR7kJGYDtF9xeqvVNdh6nwdztTXykj
-	 FHex9O2VLh009lUp5s4Svf1Knqn0OlCbEKaavJBZxh6Ybu8kQHqwIENhSr3/wtEyZVg==
+	t=1797249269;
+	b=neCnhIr8MaEJ7kz0pXEkerb4koplMxCCBcK6sKX3d2ymJJjni/4NO+3EzaExk/oIAUhQ
+	 pTSmDqXgtfZJ1yN/pfUrwwbvLFsZBI1Sc3gEe4GkPqGZxCZRBw2jHxWAJBvoGhZNLBgi1
+	 3FOPStnn+AbRsBrmJrf+gGJx77QWgglPSOFIFgw15ncJeT+LlH7aLMgtwurGRgGR5rEVP
+	 RYx+4/5AZBQ0qF5ltEhleT9A/toP7aiY/PVNfLdxwc/NS9gkjFEL5hTtQksUTRxuBDBAL
+	 Augx9oaANHG2wX5qmXooKInq0yAgTo/P+tFzQX0mDU79WBxDP3AGa+1njOlcRuplb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249269;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
 	 Message-ID:MIME-Version:Content-Type;
-	bh=R9CntHveFQ4fL9xosook14aaW7TmVIj2KsnsMUHfWz8=;
-	b=M83dLCBTHmg3LRazshj+MHoNfJAq+PvpMabOEk2j4vCKjOv3u+7O5Gg86IW46rSHI0RF
-	 SGWS6/oSdbf7hw0kJZuvUDZH7XDkRGO4PdfZ+0a9q7VHx6cfNM549l2yJFQiMPsfU7vK3
-	 nGgLLJYktSqvto31RI7C1Z0wvjyhgUhAI50xCmx/Y0a7CJ2frUl1WRlo8EUbLQCgBuBob
-	 HswzwCzR5Z2jXuXWRGJlQTh09IkoYYQhX/ju5HIMCRFN9LclVkx8L4/ozxthp/NqoUbeg
-	 gHfa6LRSy3/ASQHhGeIIqZR2SzeYiNvITsfOLuTdqaqJDbXdmq5CF5S5q+ZiOhbLReA==
+	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
+	b=kTXdQxb9fx7ASMp09FtiVbTs9G3LUsUW1Mg5ANVht+gZHW7KdeD5r84bg7+9mLKAf/4o
+	 dtxsMHRltoyLLVQeoMQni+h/SWaTryAuo+vErwSTPZydDL/4Uj07rIZgLne5Y1pVOo8FW
+	 26dnSTqDJk+Wp7m0oq++/Z8Hp02ETz9DgWblvzapfur7IR5FQW4jw84wnK2tf5x1yO5/x
+	 GwHClWHwks4XsYCo7G2BBKY2gZ4rZS6n6S5JJjbbmpE4x7C2N2k4wtGp5d+EFgF8q1uec
+	 mgzJKCHP5MHfQ8m8JnbNVLz4pssDOqP67NScDvfmuQICtUCtOq1yCgP5ajmNg2+7qfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="UnJ/kt7M";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rBIGP+Dj;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GWVpj8pu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF71606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF71606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED30606A32F
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED30606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UnJ/kt7M;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rBIGP+Dj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GWVpj8pu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797248958;
+	s=mimecast20190719; t=1797249267;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=R9CntHveFQ4fL9xosook14aaW7TmVIj2KsnsMUHfWz8=;
-	b=UnJ/kt7MI4MTi3HeHm87yB044vCHpXzOgL8yx5eZwbEP2jP9eDtgTGa9BLqQwOtUFr1szb
-	98pv8PYYWOrlTWkamqk+lFtDKbctTUD0yMHkNrpFtEofP9QqMtvPUH2vMFxwgr1hRheKUS
-	8E8e5GxWeTtCTYvfzHuGwHB9pdKzbPg=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
+	b=GWVpj8purBLxc0aeMn9QMxHNjsGBRq7FlzL1Y1l07vDAs6fv371AAKxuXgo37dLp/C2LQk
+	bBmo8A6dmXuGfMWWaAGwKpL/Son9rIFIFU3p+trDxxKN8kjmkCeVqaEF465cCzIdIGKzU4
+	yjfyYqyt8ZFJSt1jk63uNm4qG+RN/N0=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-640-i8qbssYkOjiAr9sXtrtlkw-1; Mon, 14 Dec 2026 11:49:16 +0000
-X-MC-Unique: i8qbssYkOjiAr9sXtrtlkw-1
-X-Mimecast-MFC-AGG-ID: i8qbssYkOjiAr9sXtrtlkw_1797248955
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc2ca01c9dso19995935e9.2
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:49:15 -0800 (PST)
+ us-mta-679-iwbjRu6rMHWIXy97qpcZRw-1; Mon, 14 Dec 2026 11:54:24 +0000
+X-MC-Unique: iwbjRu6rMHWIXy97qpcZRw-1
+X-Mimecast-MFC-AGG-ID: iwbjRu6rMHWIXy97qpcZRw_1797249263
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc2a904758so27847755e9.2
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:54:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797248955; x=1797853755; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797249263; x=1797854063; darn=vger.kernel.org;
         h=content-type:mime-version:message-id:date:references:in-reply-to
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R9CntHveFQ4fL9xosook14aaW7TmVIj2KsnsMUHfWz8=;
-        b=rBIGP+Djk2fukIV0xd5l2sjrWua4f2DdpFg2V5PAmsuHovSzbykYAQSDNTh8XVtFg3
-         oAF6Exyyh0hBCorW3DCap1Hj7Pouw98duC0Alhlt5guRLsW7+4toOF5cMDooG/i0friO
-         xxfNrKIMU/lxFeVaCgp92atzt0s46r8D//kox3zuWRuxip7zmNkG+gJlTQJnAHg9UHgx
-         JX/6/UbxNUBsMMQTTNcaEkIOWHyebxGw3UOhhclsPoDnaKHcoBawFEjBfy5OJkTKmTI/
-         xAIwhLIKLY0GmHMd6BDnygU1LbTVhsTc0Gm2V7WBR6gkAVKaSsTfQWMG1viBmq7dbNzK
-         ca4A==
+        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
+        b=kCBKMU8c9hNfqgTRxZgcVdi9VBQZ4iZ76vKBwf7+Dao5I5lvrvi0NzmrSz9/K3wsSV
+         myI261g1lixM0P/nSSatwc4N2aHZ6h3VheRBVNL3QQaaxh4tcgmmtyslbKQHxAtzKX8j
+         zIBFtuamVtR+GFtFMLb9INwoU3apsQajmxhEcsedqr93zJGlIqxsVutKAmM+395uQ7E7
+         mV1B7DHSGrXjdSl8lXm6sWhokF9rdRZU5HC2ySnpRxssS6OhHibkpVBSu20a3TejE+qg
+         HXtXk0b4orvcxP4WnE3rAZKeinHqGaNHJ5v4UAcmEsdIlAhmcEFMUu1YghTp3iA9Xzzi
+         8A5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248955; x=1797853755;
+        d=1e100.net; s=20260707; t=1797249263; x=1797854063;
         h=content-type:mime-version:message-id:date:references:in-reply-to
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=R9CntHveFQ4fL9xosook14aaW7TmVIj2KsnsMUHfWz8=;
-        b=tP7Aie8WWZOv/PrIxnoNFZNhcsb62iYFfW0Pl4VPjH52KTrK5xyGW3jLrHcVE5Ajcv
-         JFPyMrDOL+SprnrNIGLO70daq3oRdmy72p7pTbCkpmLy+U2oAgjgdMQA9/ka7QbWE68I
-         9Ok5wJDNaSxQkqH8xXqbaZ3wWS027a+5aE86E+xX+f7v64/U2+fKw5LOO6bEqwAVbsx9
-         0DRrLxuwRbQrZ59qPQ9FQky/2EIm1WLP8BM3nQj8adKjIVDtZxdWN4N4xo1CsHkkzNa7
-         t4fyOC9cYmTkXz90rHP189HGZVo++W6X9TeT73E3/YpHYf8VjVOMlXrQqdCdz4dRmns7
-         LmEg==
-X-Forwarded-Encrypted: i=1; AL+hErHR3eeYf4TcZDMtO0E97f0uCgGjpIzSh7DTXXljak9+Yt/CquVIlrt6Me77XSqbG1Uob29kQg02+tU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Vf63E1MBRTCTjQWikWcuI9fCIXOrqbUM/H/B4oRxAiEGtgdG6
-	2IpdSzgxhlqmww7tBdA8uTOFbXvuYCjaev6FjkExSNPZbBOsfqpVt1E8dC6RjE+isuCM9kVRnIP
-	ks082n+Oz2CtYq9dOQ/RUxGr2VDmTMIMhbf4b9GfMI9YqTrzXd9Lml2uecRul/g==
-X-Gm-Gg: AZFdTZec8RPpaGYCSUaZHpMyssCwGe88YrcGHonMRvQpT/tND5w3uSGIgjxLpDF4O96
-	SnbIMX6UpCNyrgbnQp3Rkjyc4kuGKqFe+XWizp493cnLYe5zwQXpbeRhl5cw/zt3J5w2jDSZcDL
-	f3r/7kUM3S6oKYkTjolWtadG7n3f2CCHPj0vsu3AZsEg0Nr/OUh5H67VyUvUzIerY6P6BHQMGuG
-	R4E4iOB061PHQi+RyvO1twRoPpE7coCtBNWw/+jVFp0M9WYAk9ImIU6aSTVzozwpntgtpV3JRs8
-	Ih4y+za98MxriaowSFFT5IunC7LwuUAStN5qFgY7YmCC426OfYo/JSiJUnpZ+sLTXn7IfQUvt0t
-	nBUL+fr8ia5lTcAtrlTkExABPBu9isWdn5pxhAZ8GJ6NBnK6VZpYaTj7WjgbeRJifWy3dqpoUio
-	UbeOjCxwdVGKeRp/KMXGb7Ngm2F0OEHx6KEB+Xndk=
-X-Received: by 2002:a05:600c:1c06:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bcc059a604mr69594925e9.9.1797248954768;
-        Mon, 14 Dec 2026 03:49:14 -0800 (PST)
-X-Received: by 2002:a05:600c:1c06:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bcc059a604mr69594385e9.9.1797248954192;
-        Mon, 14 Dec 2026 03:49:14 -0800 (PST)
+        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
+        b=iWd7E8GRU3xotoTuBNMVlki1bbE9qI/IAPM6Daw/qbhyY1A8MBFDwM0IwkWIVaIgeo
+         BXujUZ/n3mw0DJIABd7Xnk/doXVw2hEvJOjZUNbfQDTTvWBoVl8h3Kg+opkpU7lvHdAu
+         vhn/vv7J5bM7ltr6UNXdQ2obkeoX8BUUIDNtRRRq/81u1BDYn9LJU6jH5FU4Yp/WvUYE
+         qqQB9waVA1f/IfvYKui2mZRtmN9RFIqyQ4AB40YhVaOCdzM1CKrowDhjV3PHSbfpZ0hX
+         XsNqwvFJnD4fbxQqKPQFR1pXZk5Pq/SGdNWeVP76uqXqhaCakpZ+G9r5hDyhpFidARhP
+         k+bA==
+X-Forwarded-Encrypted: i=1; AL+hErGQvgcc2pUoS5c023h7pmme5g8r/uu8fEA78U+GN9P3Df14tthAWPA/MB6xqc30cPZjBFOzcrxoB0Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cyv4cP73sPQlLy+kpmxXA0hSeKw7FW8Ny5ZH1MaRBUs9zMmKS
+	wznWrG86rN5EKFEGQ7myjpthqCG4XuNjFL4JaEYLTm4kHLsjCqSHdxCL/E85MM03J4r1zU3psNH
+	HTmdS/HUWwLortQNVclafQVAVQjAap5+EQh1N+kaerhu2hLRl0KCca7T8iUx7/w==
+X-Gm-Gg: AZFdTZcaciG1Ft2QfQlGcnkBBb0Y4AR7QcMnJ+KoOwNSRlj1nshGLouJkbUhKxnFgnc
+	VA1ng1fMVxJsFOsNoN6ywK/vxw98KdRIN6MN5UnW2PBzGoDkDvihUVMQfZKwR8DwisPw57gm2gH
+	jeuhWqksTgwWUhHcUacmukIY97NAUf8TfAYcC8CXuBsmbVmMJEJ3yCQHQKNh1NJoB3FnDvarbex
+	LPpUUag8yjBECXLbBsayz3JKW/KFn2gIIU+0OB9vCg58hGgAvLPMljkfmT8zzgTsDErfhYQ/hEA
+	MYOHl4F0EmwISQoRc3foy8x2iED6zw10CMbK0+ScLxqYSMB53zSWKb7JAi6DGMdrNPLnbVzJDEY
+	PCLXnVWjp/6LWVAtCT4YEoPJhVxHDIUif2Ln4CIQQnMXj/feKjW+vdjeNIhxNGWNtpfCY2M5Pg4
+	Nke48Av0k35u+SIRkVV9irn8yjl8T4xmmKSv4e1KU=
+X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358685e9.34.1797249263001;
+        Mon, 14 Dec 2026 03:54:23 -0800 (PST)
+X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358175e9.34.1797249262487;
+        Mon, 14 Dec 2026 03:54:22 -0800 (PST)
 Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd84d3c197sm41756935e9.9.2026.12.14.03.49.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm10289425f8f.46.2026.12.14.03.54.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:49:13 -0800 (PST)
+        Mon, 14 Dec 2026 03:54:21 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
- <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas
- Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on
- aperture ackquisition
-In-Reply-To: <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
+To: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
+ <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
+ before mapping
+In-Reply-To: <86pkv484q5.fsf@yandex-team.ru>
 References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
-Date: Mon, 14 Dec 2026 12:49:12 +0100
-Message-ID: <xlv1tskgnkuf.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
+ <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+ <86pkv484q5.fsf@yandex-team.ru>
+Date: Mon, 14 Dec 2026 12:54:21 +0100
+Message-ID: <xlv1qzfknklu.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,70 +131,27 @@ Content-Type: text/plain
 
 Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
 
-> With keep_bootcon, EFI earlycon can keep writing to the firmware
-> framebuffer while a graphics driver takes over. Add a handoff option
-> that unregisters it after framebuffer/drm device successfully acquires
-> its aperture or when a conflicting-device removal helper is
-> called. The option opt-in, default behavior is preserved.
+> On 2026-12-14 at 12:01 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
+>
+>> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+>>
+>>> efifb and simplefb acquire their framebuffer apertures after mapping the
+>>> framebuffer. Move acquisition ahead of mapping, so each driver claims
+>>> the range before accessing it.
+>>>
+>>> Also check the framebuffer size against the memory resource before
+>>> simpledrm acquires the aperture.
+>>>
+>>
+>> I think is better if you split the simpledrm change as a separate patch.
+>> Usually Helge merge the fbdev patches and the simpledrm change will go
+>> through drm-misc.
+>
+> Yes, will do it in v4 soon. Should I keep your Acked-by on both resulting
+> patches (that will be simple mechanical split, no functional change)?
 >
 
-I think you meant "The option is opt-in" here?
-
-> When handoff option is effective, unregister the EFI earlycon when a
-> graphics device driver ackquires aperture (unless it was unregistered
-
-Is acquires. You have typos here and in the subject line.
-
-> earlier).
->
-> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
-> ---
-
-I think all this makes sense.
-
-[...]
-
-> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
->  					      resource_size_t base,
->  					      resource_size_t size)
->  {
-> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-> +	int ret;
-> +
-> +	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-> +	if (!ret)
-> +		efi_earlycon_unregister();
-> +
-
-The only thing I don't like that much is to have calls to EFI earlycon
-specific helpers here. I know that efifb is the only framebuffer-based
-earlycon but what if in the future a DT based or something is added ?
-
-Maybe instead the aperture helpers could track an earlycon console and
-provide a aperture_set_earlycon() or similar helper to allow earlycon
-drivers to set a console that needs to be unregistered ?
-
-Then efi_earlycon_setup() can do something like:
-
-        if (fb_handoff)
-                aperture_set_earlycon(device->con);
-
-
-and then the aperture helpers just call to aperture_retire_earlycon()
-that will have the logic to unregister the earlycon set:
-
-static void aperture_retire_earlycon(void)
-{
-       if (aperture_earlycon && console_is_registered(aperture_earlycon))
-               unregister_console(aperture_earlycon);
-}
-
-Or maybe I'm making this more complicated that it should be and we could
-refactor if we ever have another framebuffer earlycon besides efifb...
-
-Anyway, I agree is a good idea regardless of how is made.
-
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Sure, fine by me.
 
 -- 
 Best regards,
