@@ -1,57 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258952;
-	b=qvO0rKSZi7fcDOY6melHUk1PeU7LENQkIo+OfjEVhZ3yjEcRCDKCZ5qewx+n0kgHMHeS
-	 pzcjgLF1G2lCkruJvRWpDDqOidjetMqC3ENZ3wdNWYxRT5KIeLTCEe8+hN5JjmkfPCfT7
-	 87KFwnmUGt3C1Q0ZpRsf6Z+4srp0teB3yMkSsjsTCisbfX+swTtPb2lQs/rYKKmrQPRnC
-	 ZKmKvQgznM5JsjnCZ3J9nT5TcQlGh5TMeT1sQs5aGdl+a5VyfTzFY/l3DEnwM4a5HXTPG
-	 fMYwmd+mXyHgr4bmoHRaHq448K6vb+gCNqX1H1fgw0QQ678TviatjzbVWE/qbQDbVQA==
+	t=1797258956;
+	b=RQ67RjL50OFyy+v2PJFtCV9B5mhWHoMFHnv63tXcbvCkm2/f7Ls1TassL02KpsBWLGu7
+	 qAQ4U1MB6QkKdncUtlCn3PK/ZWydU1nT7mwbi5L4tG+1TjDJtFAK7gl0KTVICM5Vlxx4u
+	 Sd91SCD2NbhgMiTwpvJO/yLFdtE4e+9xxb34WFQNAfFidTvp5VlMiW4oYGVgsXm9sBfqF
+	 uRAb57B1n8QV0MBEENwH2kJS5gZf/s3u223hO9B3xes1kHkoA6B1h6CY0laCStOgdHTny
+	 EpSY4RNNjHxy2TmNNsDLLlj7F9w+bRdn1nwhleqi5Lluokr97nloAUxJ1x4cArTVm2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258952;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=5wE7+BCla0A0dONhiMKQJudKykHrsfF+6n9GMnIOlsU=;
-	b=L8DbhqBVsdCMY7LGG2jgpwApn62ipYTxHLk82rro/v4lmpckvYpT21XFp0nSomV/clkz
-	 4XtK+Ciu8G7nftoVGjVtR2J4VuGRoHfYjDBFFhg89mtW7v44XqjwdRljGSGNQw/Ae9rUJ
-	 cpRRjwjtOskbGYEGAEWiY6HUVhh+dF2sUxPiWPOS9zKay5lRRpHLT1SyVNWqf762IKbZk
-	 feyUO7SG2tDs8HcpitAEbMOYJIxX3c2UIj7EaQNljt1HrKlTTHx6QrJUYwfn2tEoaN1s9
-	 QJ5c8ZY3RHb3gNAwhKAdiSNc9vmugoT9fuhQSW4Vtptr76W/zAkykBXwcsGKLJNlVPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:Date;
+	bh=rIE0KvOoUFZ5AQ1xIAATsugRYPenMiKvtnwqymEoxAI=;
+	b=H5RNIcR49V0Z6y8vIrmlB+r0eYzHixHidvfluLGIQiVaECnjaUSNzux889Emsb+rK6iy
+	 5USKIrSuu72vHErZPSXfeFor0h2SBttw65xUi7y0x7e8CHyZo84pY0UuM/5mCkAdr0TaT
+	 9d5oeJ0djboJwHTyZ1pzNBOhul7eqtXVp3eBcdxpxG/jWDrgveUnjGLYSCwxAOe/BoOt2
+	 PKcn7gNOHX1f0qsJhyyf1TJm583Hnc0NJe8lTYYzTY1MTWW6d3HByCi/ZxAVtf+GCE+aE
+	 lbHaSrir/zE2ISghVL9O+S9qJzjCyPsVVMSHaToeQO4tVBNpDQCl9JedgAPIDiG5zWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=LO6PRLhZ;
-	arc=none smtp.remote-ip=178.154.239.207
-Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6428606A32F;
-	Mon, 14 Dec 2026 14:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6428606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=LO6PRLhZ
-Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 32D0A80726;
-	Mon, 14 Dec 2026 17:35:50 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-zfm99UZJ;
-	Mon, 14 Dec 2026 17:35:49 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797258949;
-	bh=5wE7+BCla0A0dONhiMKQJudKykHrsfF+6n9GMnIOlsU=;
-	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=LO6PRLhZRo5cc42QpqmBo/yLKXj9KPhfpTOlli4l6O3Y4JkmDM7ehHFFHft/t2oxj
-	 dXFik5//JT1zRhFL39GTSVI0BuIisYo+UMOG0cogOg7VmaHfLOiI04ws/GFEJnzOW9
-	 yyEu/CWKhFz8/56ZoBPxxHfQ/U8vm7y2p/Kj0DK0=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Mon, 14 Dec 2026 17:34:14 +0300
-Subject: [PATCH v4 3/4] drm/simpledrm: validate framebuffer size before
- acquiring aperture
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D5F8606A693;
+	Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5F8606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id CD04FC92FA; Mon, 14 Dec 2026 23:35:54 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+    linux-fsdevel@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH 0/2] fs/ntfs3: symlinks to a full path on a drive
+Message-ID: <20261214-ntfs3-symlink-0@snowrabbit.org>
+Date: Mon, 14 Dec 2026 23:35:54 +0900 (JST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -60,97 +45,41 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-efi-earlycon-v4-3-b4b2bb62a6e4@yandex-team.ru>
-References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
-In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
- Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
 
-Check the framebuffer size against the memory resource before
-simpledrm acquires the aperture.
+A symlink that Windows made to a full path, T:\dir, reads back as
+T:/dir on ntfs3 and cannot be followed.  The second patch adds
+native_symlink=rel, the option fs/ntfs has for the same thing, and
+leaves the default as it is.  The first narrows what ntfs3 itself
+stores as an absolute link to the same shape fs/ntfs uses, a drive
+letter, ':' and a separator.
 
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
----
- drivers/gpu/drm/sysfb/simpledrm.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+They go on top of two patches that are still on the list:
 
-diff --git a/drivers/gpu/drm/sysfb/simpledrm.c b/drivers/gpu/drm/sysfb/simpledrm.c
-index 21ddf4502ecc8..af4ce286fd6c8 100644
---- a/drivers/gpu/drm/sysfb/simpledrm.c
-+++ b/drivers/gpu/drm/sysfb/simpledrm.c
-@@ -747,6 +747,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 	if (mem) {
- 		void *screen_base;
- 
-+		if (size > resource_size(mem)) {
-+			drm_err(dev,
-+				"framebuffer size of %llu exceeds memory range %pr\n",
-+				size, mem);
-+			return ERR_PTR(-EINVAL);
-+		}
-+
- 		ret = devm_aperture_acquire_for_platform_device(pdev, mem->start,
- 								resource_size(mem));
- 		if (ret) {
-@@ -756,13 +763,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 
- 		drm_dbg(dev, "using system memory framebuffer at %pr\n", mem);
- 
--		if (size > resource_size(mem)) {
--			drm_err(dev,
--				"framebuffer size of %llu exceeds memory range %pr\n",
--				size, mem);
--			return ERR_PTR(-EINVAL);
--		}
--
- 		screen_base = devm_memremap(dev->dev, mem->start, resource_size(mem), MEMREMAP_WC);
- 		if (IS_ERR(screen_base))
- 			return screen_base;
-@@ -775,6 +775,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 		if (!res)
- 			return ERR_PTR(-EINVAL);
- 
-+		if (size > resource_size(res)) {
-+			drm_err(dev,
-+				"framebuffer size of %llu exceeds memory range %pr\n",
-+				size, res);
-+			return ERR_PTR(-EINVAL);
-+		}
-+
- 		ret = devm_aperture_acquire_for_platform_device(pdev, res->start,
- 								resource_size(res));
- 		if (ret) {
-@@ -796,13 +803,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 			mem = res;
- 		}
- 
--		if (size > resource_size(mem)) {
--			drm_err(dev,
--				"framebuffer size of %llu exceeds memory range %pr\n",
--				size, mem);
--			return ERR_PTR(-EINVAL);
--		}
--
- 		screen_base = devm_ioremap_wc(&pdev->dev, mem->start, resource_size(mem));
- 		if (!screen_base)
- 			return ERR_PTR(-ENOMEM);
+  fs/ntfs3: fall back to the substitute name of a junction
+  https://lore.kernel.org/all/20261125-ntfs3-01a-v1@snowrabbit.org/
 
+  fs/ntfs3: preserve colons in symlink targets (Hungyu Lin)
+  https://lore.kernel.org/all/20261029203457.59990-1-dennylin0707@gmail.com/
+
+The first adds the helpers that the read side here extends, and
+without the second a target such as C:/dir is cut at the ':' before
+either patch sees it.  The series is made against the ntfs3 master
+(6ad211033e3e) with those two in place.  On 7.4-rc7 it applies as
+well, with the second patch landing a few lines higher in inode.c.
+
+I checked the result on both trees with KASAN, reading the links back
+on Linux and on Windows Server 2025; the details are in each patch.
+
+Showta Ishizaki (2):
+  fs/ntfs3: mark a new symlink absolute only for a full path on a drive
+  fs/ntfs3: add native_symlink=rel to follow absolute symlinks
+
+ Documentation/filesystems/ntfs3.rst |  8 ++++++
+ fs/ntfs3/inode.c                    | 49 ++++++++++++++++++++++++++++++++++---
+ fs/ntfs3/ntfs_fs.h                  |  1 +
+ fs/ntfs3/super.c                    | 19 ++++++++++++++
+ 4 files changed, 73 insertions(+), 4 deletions(-)
+
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
 -- 
-2.56.1
-
+2.54.0 (Apple Git-157)
