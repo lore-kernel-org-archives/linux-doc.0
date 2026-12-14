@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270435;
-	b=tsTy+TGYVjOzO1BNWMFVBbYiILz9UPRqcSvttOm7+U/4/8CfmP8oRM/GI72XIrgaTJL8
-	 DBX4gaWp6rQy7YbAH9cHyoBLlRmX6Po9QfV04cqeSuH5X+ajE07fFcWeu1tO9ZpyakikK
-	 BviHJooq2rbH+PusC8u8e0Kc8kRIaLU6710z2mMYZvLYz3jN7gOEWyYmWI09bp8BEpQeG
-	 /1XrdpMHJj4+BNBNE719YBWhng4H6c/S3Ar32LcNYYq+Kpi10ZTtyv5FW9qnB/Fzflyco
-	 ffrI4KGTl9escPW2crdZLncDZg9ME9LnpPdHqpofY7Xsy4gU90xnrMj6+K1h21IbWpQ==
+	t=1797271316;
+	b=won5s8wMZ4wNolSyKB97nvm6DEOXU+3IiFnlm7UGgyXJ9PWXCgjoi8wpoVNyvoqzNPxl
+	 8EExS+Vh5Kzs664UQykeqUw3Okk0ioPfBc5G7JSbyKua/xIgdmHgAyts+0z0zpAlDl287
+	 jhattE482VsQuiVCWrNO6iJtDqXcLMxrVC1x7Edx5q41afrqH1eulc5rDuI8dnTb4itb+
+	 2b/l8nE+Cr2HHdDNcON9sxbDGXI0pLB/9x4Yvn5ImGAMtwdB48XwMYLk4Zecz4rmII65U
+	 7zasW+k3jC0P8ircCqu1Fvv4TcRniWwDHTrTnH8gx3kSxxT1jIB8fokkt9fXn7J21KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270435;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-Authenticated-Id;
-	bh=QjSxc5CyaPbJjUuxW6yqamIdnvfE7xvn7jCEa7KD6cc=;
-	b=5Xpn4zMCX2vxfrRb3siNPMOiHJTeg4E3Y7cJc7N9oKV+91cYwPl46f2+uYOZoaNXg63C
-	 mSq1Bfr6uU4Cpy+sRmCA0c4ZetWKPoC98nNqYnZ2ziaxQxOSMhcdgrv/rbNs4ADlQuq54
-	 rHRd+SR5Ti/TZBTSkb9lluCkU9t/fFRcoRHLzAle+Zuup3PRFXOjEO5wHQ2n0Nwp2B15M
-	 huJ6XM3Buki//VixplyHW2bTx5XZVPoAQgGqwCWJDpAwaJsur4HBa4RHb0PYGX54UR9YI
-	 BmsVXd7Tfisll4g/DKRlQYuOlazHYEtzXhgKeaRGUWwZuSBL1fQj44Dnf8q7CtX6Z4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271316;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yOT+17r2C6DAULVOVvTLFrzbR7Nbv0EXxNRgukiz2dU=;
+	b=P+pHR+f5kFzlF67GSpMPryMemEf5xXXSsO7LlN8Qiojrz0OszNPrHAYb7hZf1v0XrL0Z
+	 QqIEa539UFhFlQGZ8/x+1ViOiQ76AgiECCG1hi6NrxrCnzY1VAvNVsqX1Qp+HbWKkKiMk
+	 t2QZXtNya80Ko0w0m3ZTo7rj7PPh0tiEri4AKPh8zwS3+D8lzziCxJIcf4Xqr/UQzP2wj
+	 L9ODqSTO0+LalSqbPRN+Dk5VdJghAt4oOHF1c4VV45Vvs8rQgIp6fUqOryHxYAIbJQGtO
+	 63zAAhO1/PwsKt8N9xPleOOypuWFjDmrbOE0uygtKvc08eDA5ZR0Iyve1+MlFQ3etNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wii.dev;
-	spf=pass smtp.mailfrom=wii.dev;
-	dkim=pass header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=gGhJAgHE;
-	arc=none smtp.remote-ip=136.175.108.169
-Received: from mail-108-mta169.mxroute.com (mail-108-mta169.mxroute.com [136.175.108.169])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=p7137sUI;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C24606A32F
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 17:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C24606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=wii.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wii.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B9E606A31F;
+	Mon, 14 Dec 2026 18:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B9E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=gGhJAgHE
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta169.mxroute.com (ZoneMTA) with ESMTPSA id 1a275aa41db000d084.02a
- for <linux-doc@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 17:47:01 +0000
-X-Zone-Loop: 312d4d44a05f3896d8b02d2b09c13a19979fdc630b03
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
-	s=x; h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=QjSxc5CyaPbJjUuxW6yqamIdnvfE7xvn7jCEa7KD6cc=; b=gGhJAg
-	HEgrAR9Mu3pM82W+G+kT99tfI4I5T6IEtN8J4VT+oryFJ69QBbvoQ2/lf29bP50ibvIFMgdEVwZ0h
-	C5MGt0I48TNEdYLQ91Tz4UCEFo2WcJKvZ+UjLWw9BexyayNjC8kEq9VtuohkiUk93lWmPjo1Up3FS
-	pdP6RP2pYcRtqSpds1+KoIE1k5O3X52dpm/Nq/nOViTDoQYsBae0SWmbnH4eujRmv3W28D0B5jm7y
-	pItQMwdfZz3OjoJ9GzVgppBg/ww8wKENkRdvTp7gs5XnW+5QZeMeJe1W3lQiVZj+6/T9D2ZqCZq0g
-	2QtrjipJjQihHYApobKw5+NodrrQ==;
-Date: Mon, 14 Dec 2026 17:46:35 +0000
-From: Richard Patel <ripatel@wii.dev>
-To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=p7137sUI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797271312; bh=CglbqYQ8ReI+rYma54+XgccaLPac8E4NJz1vTFudH8s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=p7137sUIXA7UAr/osItdkwi4Qj3sGrkaE81bkp3bE3oq4NCW6bJvbbLBJgOeM5eA+
+	 +aCpp/4UUIBzQ6HNF4CAdAh304622fxbhqR2fG01JjobrxYkJJGUx/J0+Jahd1TaEa
+	 AbK2tFmqyEqUfiMr99WLrhNyH5DwlUx1lYP1VpLG6h30gk1sxol0wX3A6+re4V/GsL
+	 CBjfjNNteiSdPHwoAVG70DYx3PUvkNDY0yGt3NJknlnnLBvqT1SXpErzBBi0A3foiD
+	 E2oNR8hGYxantdhZMIBx/A187EZZeDkFDq6SKd/+FLYi7Hl4uMcfdIF9LKBfmPDg/y
+	 zThO75ISkZSgw==
+Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 0795F44C6E42;
+	Mon, 14 Dec 2026 19:01:52 +0100 (CET)
+From: Alexandre Cassen <acassen@corp.free.fr>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
 	Donald Hunter <donald.hunter@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org,
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
-Message-ID: <ayAreyBHhk0UDj3O@wii.dev>
-References: <20261204162723.755897-1-bjorn@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
+Subject: [PATCH net-next v5 0/6] tc flower: tunnel key partitioning for RX queue steering
+Date: Mon, 14 Dec 2026 19:01:36 +0100
+Message-ID: <20261214180145.1290933-1-acassen@corp.free.fr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,32 +84,134 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
-X-Authenticated-Id: ripatel@wii.dev
 
-On Fri, Dec 04, 2026 at 05:27:05PM +0100, Björn Töpel wrote:
-> This series transmits in copy mode; the full branch, with bnxt,
-> zero-copy TX and the follow-up optimizations, and its numbers are at
-> https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
+RSS cant spread GTP-U traffic between a few endpoints. The outer headers
+barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
+not scale.
 
-Awesome, tested this on bnxt and mlx5 last week.
+Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
+NIC flows with skbedit queue_mapping. One rule then steers a block of
+TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
+session placement. In a 5G mobile network, the UPF can place a session on
+a CPU by allocating its TEID from the right block [1]. Any scheduling
+algorithm can then pick that block.
 
-Sadly, the BCM57414 bnxt NIC does not support zero-copy on your branch
-because the P4 chip does not support bnxt_queue_mgmt_ops
-(BNXT_SUPPORTS_QUEUE_API requires CFA_RFS_RING_TBL_IDX_V3 which my P4
-doesn't have.)
+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+      action skbedit queue_mapping 1 skip_sw
 
-It should be pretty easy to add support for the older bnxt NIC too.
-Unless you want to do this, maybe I can submit it after your series
-lands?
+The TEID key reads the packet as received, and software matches it
+too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
+later series will add the same kind of key for the VXLAN and GENEVE VNI
+and for the GRE key. This series builds on an earlier GTP-U work [2].
 
-Funnily, the legacy copy path sped up a ton (25% faster, -25% p50
-latency) for me because I was running bnxt in a KVM guest with PCIe
-passthru. The "net: Keep the busy-poll timer armed" massively reduces
-VMEXITs on Intel when busy polling (VMEXIT happens every time
-napi_timer_start() is called on my host)
+Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
+TEID key to the flow dissector and flower, with its test. Patch 5 offloads
+it on mlx5e NIC flows. Patch 6 documents the result.
 
-- Richard
+Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+flex parser profile 3. The selftest passes under QEMU and skips on a
+kernel or a tc without the TEID key.
+
+Multiple AI tools were used to test this feature.
+
+The iproute2 support is posted separately as v2 [9].
+
+v5:
+- mlx5: check the queue of a rule against real_num_rx_queues. The
+  lockless read of num_channels could be torn.
+- flow_dissector: ignore a header with another GTP version. Patch 5
+  notes that ConnectX-7 does not check it.
+- selftest: send a GTP version 2 header. Report a skip on an old tc or
+  kernel and fail on a refused filter. The negative check uses its own
+  handle and removes its filter.
+- docs: say where mlx5 offloads the key. Move the channel note under the
+  queue_mapping item and fix its off by one.
+- mlx5: patch 1 notes that a rule skips the VLAN and MAC filters, like
+  an ethtool rule.
+- mlx5: move the GTPU key after CVLAN, away from the tunnel keys. This
+  series and the net fix [8] then apply in any order.
+The first four follow the netdev Sashiko review of v4 [10].
+
+v4:
+- Reduce the scope of the series to the GTP-U TEID only.
+- Replace enc_key_id without a tunnel device by a GTP-U TEID key that
+  software matches too, as Jianbo suggested [6]. Patches 2 to 5
+  replace patch 10 of v3.
+- Drop the enc_key_id mask. The TEID key has its own mask, and RX queue
+  steering no longer needs it. Patches 1 and 5 to 7 of v3 go with it.
+  Patches 2 to 4 of v3 still fix a key wider than the VNI and go in a
+  separate series [7].
+- Patch 9 of v3 fixes a bug of its own and goes to net alone [8].
+- mlx5: keep the TEID match to NIC flows, as Jianbo suggested [6]. The
+  eswitch part and its min inline check are gone.
+- Rebase on net-next.
+
+v3:
+- cxgb4: add the Reviewed-by from Potnuri.
+- selftest: skip when tc or the kernel drops the mask.
+- mlx5: new patch 9 refuses the tunnel keys that mlx5e used to ignore
+  without a tunnel device. Patch 10 now only lets enc_key_id through.
+- mlx5 outer key: refuse a VXLAN or GENEVE mask that leaves no VNI bit,
+  like cxgb4. In v2 the firmware refused such a NIC flow and tc got
+  EINVAL without a message.
+The selftest and patch 9 changes follow the Sashiko review of v2 [4]. The
+sashiko.dev review of v2 found the VNI mask one [5].
+
+v2:
+- cxgb4: also refuse a mask that leaves no VNI bit.
+- cxgb4, nfp and mlx5: add Fixes tags.
+- selftest: run the enc_key_id mask test in software only.
+- mlx5 queue mapping: refuse it after any terminating action.
+- mlx5 outer key: refuse other tunnel keys and representors that need
+  inlining.
+- docs: drop a wrong sentence about skip_sw and name the tunnel ports.
+- nfp and selftest: wrap two lines over 80 columns.
+The first six follow the Sashiko review of v1 [3].
+
+v4: https://lore.kernel.org/netdev/20261209160921.274900-1-acassen@corp.free.fr/
+v3: https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+v2: https://lore.kernel.org/netdev/20261117092915.255194-1-acassen@corp.free.fr/
+v1: https://lore.kernel.org/netdev/20261109131039.959438-1-acassen@corp.free.fr/
+[1] https://gtp-guard.org/articles/5g-upf-pump-up-the-volume/#benefits-of-range-partitioning
+[2] https://github.com/acassen/research/tree/main/UPF-flow-steering
+[3] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261109131039.959438-1-acassen%40corp.free.fr
+[4] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117092915.255194-1-acassen%40corp.free.fr
+[5] https://lore.kernel.org/r/sashiko-outbox-220570@kernel.org/
+[6] https://lore.kernel.org/netdev/e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com/
+[7] https://lore.kernel.org/netdev/20261211072315.1733689-1-acassen@corp.free.fr/
+[8] https://lore.kernel.org/netdev/20261211071934.1730398-1-acassen@corp.free.fr/
+[9] https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
+[10] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
+
+Alexandre Cassen (6):
+  net/mlx5e: TC, offload RX queue mapping in NIC flows
+  net: flow_dissector: add a GTP-U TEID key
+  net/sched: cls_flower: match the GTP-U TEID
+  selftests: forwarding: tc_flower: test the GTP-U TEID key
+  net/mlx5e: TC, match the GTP-U TEID in NIC flows
+  docs: networking: describe GTP-U TEID partitioning in TC queue
+    filtering
+
+ Documentation/netlink/specs/tc.yaml           |  8 +++
+ Documentation/networking/tc-queue-filters.rst | 18 +++++
+ .../net/ethernet/mellanox/mlx5/core/Makefile  |  3 +-
+ .../mellanox/mlx5/core/en/tc/act/act.c        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/act.h        |  1 +
+ .../mellanox/mlx5/core/en/tc/act/rx_queue.c   | 67 +++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 27 ++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  1 +
+ include/net/flow_dissector.h                  |  9 +++
+ include/net/flow_offload.h                    |  6 ++
+ include/uapi/linux/pkt_cls.h                  |  3 +
+ net/core/flow_dissector.c                     | 33 +++++++++
+ net/core/flow_offload.c                       |  7 ++
+ net/sched/cls_flower.c                        | 35 ++++++++++
+ .../selftests/net/forwarding/tc_flower.sh     | 67 +++++++++++++++++++
+ 15 files changed, 285 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+
+-- 
+2.43.0
+
