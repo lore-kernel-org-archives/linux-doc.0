@@ -1,123 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249269;
-	b=neCnhIr8MaEJ7kz0pXEkerb4koplMxCCBcK6sKX3d2ymJJjni/4NO+3EzaExk/oIAUhQ
-	 pTSmDqXgtfZJ1yN/pfUrwwbvLFsZBI1Sc3gEe4GkPqGZxCZRBw2jHxWAJBvoGhZNLBgi1
-	 3FOPStnn+AbRsBrmJrf+gGJx77QWgglPSOFIFgw15ncJeT+LlH7aLMgtwurGRgGR5rEVP
-	 RYx+4/5AZBQ0qF5ltEhleT9A/toP7aiY/PVNfLdxwc/NS9gkjFEL5hTtQksUTRxuBDBAL
-	 Augx9oaANHG2wX5qmXooKInq0yAgTo/P+tFzQX0mDU79WBxDP3AGa+1njOlcRuplb5Q==
+	t=1797250892;
+	b=OdXZrdxEeI2ARx6F2FXepi8SgitaY/LTUngjwZnWmMOP6alPK9vkuIsJAkhM0+ssQNTP
+	 BHCcbmvMdkzNOVl51IkW9NH7XyPLt/VOVUrC8FVLMe1l5n58JYpaxooEl1LLyMek8QAGG
+	 Bqp7qju9G5dV2BOM8rQpFFkkVRwSvgfS50Rt3RnkCS7Ci1y7623ELY1Yq0EUWUQSx8742
+	 Kr/fmKlRTjgCnQ7d1vvS2AERWJBr92MgUc7tu9wIPRW4Y1QVoqsDpwQSJZgyBkSsKILDF
+	 4tR8HK387am0AhB5Lb/rpxylr6fPyj+kJkSXRuUCSAFoAEl9ALms9eJrq9n6TP6MRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249269;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-	b=kTXdQxb9fx7ASMp09FtiVbTs9G3LUsUW1Mg5ANVht+gZHW7KdeD5r84bg7+9mLKAf/4o
-	 dtxsMHRltoyLLVQeoMQni+h/SWaTryAuo+vErwSTPZydDL/4Uj07rIZgLne5Y1pVOo8FW
-	 26dnSTqDJk+Wp7m0oq++/Z8Hp02ETz9DgWblvzapfur7IR5FQW4jw84wnK2tf5x1yO5/x
-	 GwHClWHwks4XsYCo7G2BBKY2gZ4rZS6n6S5JJjbbmpE4x7C2N2k4wtGp5d+EFgF8q1uec
-	 mgzJKCHP5MHfQ8m8JnbNVLz4pssDOqP67NScDvfmuQICtUCtOq1yCgP5ajmNg2+7qfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250892;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	b=CgbSt320L0Pc0aNAWKlZiLOHAhWfWTPqbHKT73B6pEJN1DO9P+x+hy+dVcPWxICCinPF
+	 nQHoCbY8ksN8Ad64VReiMgXfOHgJtmxtX8XCoIcV/wnc2chZuQk5ibD2QeCP6M7hFo8fV
+	 1fDJD+DfQSth6UJu/m/9YKcu17bsclHcQhCDKhhTmImabKrJIbITGYv8LB7hyd4lUeEnv
+	 eS4kKvdgzGbWAHpm6l8HJwd/9CsWobrEbUhFt5+1L09Vy6SuM4tuRjVNKDDPVCTRQfp2n
+	 fChUKXtTRPR18ZdvQVmE3Xo5zAK6tgX2nvV0+vbOoqsi0o7H5N5hZgpliQ9j6QOUojw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GWVpj8pu;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED30606A32F
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED30606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A862F606A31D;
+	Mon, 14 Dec 2026 12:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GWVpj8pu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kCBKMU8c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797249267;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-	b=GWVpj8purBLxc0aeMn9QMxHNjsGBRq7FlzL1Y1l07vDAs6fv371AAKxuXgo37dLp/C2LQk
-	bBmo8A6dmXuGfMWWaAGwKpL/Son9rIFIFU3p+trDxxKN8kjmkCeVqaEF465cCzIdIGKzU4
-	yjfyYqyt8ZFJSt1jk63uNm4qG+RN/N0=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-679-iwbjRu6rMHWIXy97qpcZRw-1; Mon, 14 Dec 2026 11:54:24 +0000
-X-MC-Unique: iwbjRu6rMHWIXy97qpcZRw-1
-X-Mimecast-MFC-AGG-ID: iwbjRu6rMHWIXy97qpcZRw_1797249263
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc2a904758so27847755e9.2
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:54:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797249263; x=1797854063; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-        b=kCBKMU8c9hNfqgTRxZgcVdi9VBQZ4iZ76vKBwf7+Dao5I5lvrvi0NzmrSz9/K3wsSV
-         myI261g1lixM0P/nSSatwc4N2aHZ6h3VheRBVNL3QQaaxh4tcgmmtyslbKQHxAtzKX8j
-         zIBFtuamVtR+GFtFMLb9INwoU3apsQajmxhEcsedqr93zJGlIqxsVutKAmM+395uQ7E7
-         mV1B7DHSGrXjdSl8lXm6sWhokF9rdRZU5HC2ySnpRxssS6OhHibkpVBSu20a3TejE+qg
-         HXtXk0b4orvcxP4WnE3rAZKeinHqGaNHJ5v4UAcmEsdIlAhmcEFMUu1YghTp3iA9Xzzi
-         8A5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249263; x=1797854063;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+yPf/JDD3MhekljUuIyCb3AEKEFvtkPO5HqxLxWwwEk=;
-        b=iWd7E8GRU3xotoTuBNMVlki1bbE9qI/IAPM6Daw/qbhyY1A8MBFDwM0IwkWIVaIgeo
-         BXujUZ/n3mw0DJIABd7Xnk/doXVw2hEvJOjZUNbfQDTTvWBoVl8h3Kg+opkpU7lvHdAu
-         vhn/vv7J5bM7ltr6UNXdQ2obkeoX8BUUIDNtRRRq/81u1BDYn9LJU6jH5FU4Yp/WvUYE
-         qqQB9waVA1f/IfvYKui2mZRtmN9RFIqyQ4AB40YhVaOCdzM1CKrowDhjV3PHSbfpZ0hX
-         XsNqwvFJnD4fbxQqKPQFR1pXZk5Pq/SGdNWeVP76uqXqhaCakpZ+G9r5hDyhpFidARhP
-         k+bA==
-X-Forwarded-Encrypted: i=1; AL+hErGQvgcc2pUoS5c023h7pmme5g8r/uu8fEA78U+GN9P3Df14tthAWPA/MB6xqc30cPZjBFOzcrxoB0Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cyv4cP73sPQlLy+kpmxXA0hSeKw7FW8Ny5ZH1MaRBUs9zMmKS
-	wznWrG86rN5EKFEGQ7myjpthqCG4XuNjFL4JaEYLTm4kHLsjCqSHdxCL/E85MM03J4r1zU3psNH
-	HTmdS/HUWwLortQNVclafQVAVQjAap5+EQh1N+kaerhu2hLRl0KCca7T8iUx7/w==
-X-Gm-Gg: AZFdTZcaciG1Ft2QfQlGcnkBBb0Y4AR7QcMnJ+KoOwNSRlj1nshGLouJkbUhKxnFgnc
-	VA1ng1fMVxJsFOsNoN6ywK/vxw98KdRIN6MN5UnW2PBzGoDkDvihUVMQfZKwR8DwisPw57gm2gH
-	jeuhWqksTgwWUhHcUacmukIY97NAUf8TfAYcC8CXuBsmbVmMJEJ3yCQHQKNh1NJoB3FnDvarbex
-	LPpUUag8yjBECXLbBsayz3JKW/KFn2gIIU+0OB9vCg58hGgAvLPMljkfmT8zzgTsDErfhYQ/hEA
-	MYOHl4F0EmwISQoRc3foy8x2iED6zw10CMbK0+ScLxqYSMB53zSWKb7JAi6DGMdrNPLnbVzJDEY
-	PCLXnVWjp/6LWVAtCT4YEoPJhVxHDIUif2Ln4CIQQnMXj/feKjW+vdjeNIhxNGWNtpfCY2M5Pg4
-	Nke48Av0k35u+SIRkVV9irn8yjl8T4xmmKSv4e1KU=
-X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358685e9.34.1797249263001;
-        Mon, 14 Dec 2026 03:54:23 -0800 (PST)
-X-Received: by 2002:a05:600c:540e:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc34d95d1amr117358175e9.34.1797249262487;
-        Mon, 14 Dec 2026 03:54:22 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm10289425f8f.46.2026.12.14.03.54.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:54:21 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
- <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
- before mapping
-In-Reply-To: <86pkv484q5.fsf@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
- <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
- <86pkv484q5.fsf@yandex-team.ru>
-Date: Mon, 14 Dec 2026 12:54:21 +0100
-Message-ID: <xlv1qzfknklu.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C391F00936;
+	Mon, 14 Dec 2026 12:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250892;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aBWb4kSJuuHtIEIsfkQxSk3ES5KmQ5p+kNvNn9B9MidMI19pV2DhShMMHpNQdqPEU
+	 KjoxB2ED0Jh2aK3ys4aJw27ds44BHG0hS0mjV0a10YSRs8Cry7+3cG3dn83ouA7Z3O
+	 J31Yb5hjTZaJRy5fKEt1ADm4Pryv5B/Ry/ecuNPsTq6P9ZBO8DvdQDkb61voVOFFwC
+	 A2ElbE64CMZlQxLKM4OF29SPUzjd9Ru9Um8+CheTsY+cov2KLOO7rJcRZ8xdNUX0Be
+	 r1V8PmQSpdT/coc7+ovR6aofDcB/eMulOU5Zc5/4sTUFKIytlLLGxZDhcSrrl2DLW0
+	 w6HwZs8g0iCkA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>,
+	Nitesh Shetty <nj.shetty@samsung.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Dan Williams <djbw@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Pavel Begunkov <asml.silence@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	gost.dev@samsung.com,
+	nitheshshetty@gmail.com,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Mon, 14 Dec 2026 13:21:16 +0100
+Message-ID: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com> <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -127,35 +91,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1777; i=brauner@kernel.org; h=from:subject:message-id; bh=JFq/46Yu3rYZUjpMVqSJjY/UJJVdnhyTwnyMP6b7uxo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9891YE6wcFnURSdmcYAEieS+D/4lGy3Rbrp5 0oLgUPeLg+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/fPQAKCRCOsFbVPuyx LfcKD/9VJlPKbBANiWVETvK3ijhBFTQfWmG65wQ3RFCRpxooZioPhC9QSsH5PWUm4Bn5fo0Vac3 ZhH1BW/n4nqXof462plaoaY8lmFb1qR/FPiUZ3rmz+QoI6Lkzmn72Uv337eO7KIWN5N4sOdfJsZ 2j2k6dzOwSpDhtNtt9AOnJmspKjaG+L5ch+CYzbqXtkWV6dG52Q6n+td6oq2ycNOtf0mXqZg3X/ Bk5g4TyTpi8LurjrvheeYvZGRlXMqbJvmIEkyD9MlUXHe39oNIExMo+D/NOUvFEej3Yex049/ak 0IFQyQtF3fk65++mMzh3bXAR7nqSHsIo/bcaqCAub+F3k1snzaxzoWDmLPHf3mYZ8jVbHxehABn vGJ08btXmPNGABpMfVg9Rs91bF6cx74R4fnKtUrruS1pDVL5KzdO89QXw8gb+uBqbtitTOhD8hv HW+mj+5DUhtoF7z7I1epJQrxI6+DWoAIGJvChfR9tNNmgae7cmK18k8RZZvjhqcwCUuu/pdtYgh /+aZUnyxCpLuThgx7ZW0ShU6KrQzmVx5aNUPPECdHCzYdOARIcWlFecTGqlsAhWNQKZWLgnSa3E yQQmCN98J3cniNHK803teYd57MLZNsUWGZwCbwkNaRrfi6cwoKWpjm8c8KG5R4oK2fEp6Rc12KQ xELScRlum+
+ vCcMA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+> A new dma_buf_io_tag() file operation returns a tag for the device a
+> file does I/O to, or 0 if it can't do dma-buf I/O.
+> One registration serves all files with the same tag.
 
-> On 2026-12-14 at 12:01 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
->
->> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
->>
->>> efifb and simplefb acquire their framebuffer apertures after mapping the
->>> framebuffer. Move acquisition ahead of mapping, so each driver claims
->>> the range before accessing it.
->>>
->>> Also check the framebuffer size against the memory resource before
->>> simpledrm acquires the aperture.
->>>
->>
->> I think is better if you split the simpledrm change as a separate patch.
->> Usually Helge merge the fbdev patches and the simpledrm change will go
->> through drm-misc.
->
-> Yes, will do it in v4 soon. Should I keep your Acked-by on both resulting
-> patches (that will be simple mechanical split, no functional change)?
->
+No, please stop piling on ever more file operations just for dmabuf. I
+granted one which seemingly also got merged last cycle without an
+explicit ack from any VFS people. This is annoying enough already and
+next time I'll revert this.
 
-Sure, fine by me.
+Now you keep piling on. First taking a rare FMODE_* bit and that got
+dropped thankfully. Now a second file operation. What's up for next
+cycle? Three more file operations and a couple more FMODE_* bits?
 
--- 
-Best regards,
+You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+whether the file's data is still on the device the buffer was registered
+for.
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+But that can be answered where the bio is built? iomap knows the device
+for each extent and the block layer can simply refuse a dma-buf bio for
+a disk the buffer wasn't registered on.
+
+That was even part of the first XFS RFC. Then a registration can be
+used with any file whose I/O ends up on that disk and you don't need a
+tag at all. Why is that not a design that's acceptable?
+
+And whether a file can do dma-buf I/O at all is answered by it
+implementing ->init_dma_buf_io_ctx().
+
+So ->init_dma_buf_io_ctx() stays the one and only method. No second
+method, no FMODE bit and nothing in struct file unless there are
+convincing arguments why this doesn't work.
+
+And even then, at least have the decency to do something like:
+
+int (*dma_buf_io)(struct file *file, struct dma_buf_io_ctx *ctx,
+                  enum dma_flags_t);  /* DMA_BUF_IO_INIT, DMA_BUF_IO_CHECK */
+
+and stop bloating file operations.
