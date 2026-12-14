@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797210604;
-	b=FHB1xpFWMxb/XmzuNEKlt9CaJXh5w1/nVpocI9Ntl83SigWvwLCN2hFlHZ8R7u/y7ZyD
-	 ch718IhCX1CaRovFZnSuyDbCYuNAuUcpStI5cjDMwRFxytlkAQ1lFBekZ5BeEikHiCIsS
-	 lqIy8qfXWWaUvP0kCBs4aUT3jkmjIEQJgDICG+vsWLHKc/ttUSHqW2FPgOsHuUjPKPOFK
-	 ZUsmHjv0RTS8QNqT8ydPmmI4oBNKqJCIdwQBrbsXHWAxXS1+EpNepP1xnHCenW7U+BPyH
-	 gdoHP1iRCPXAzGO2s+uzlPJ39nUWZUjsqakUUefUgDzqqZRaxm5129c85rLQwu+a+0A==
+	t=1797210829;
+	b=bLIVJPL5nwIBmP5jBr9Wt6Mve63R8paxDbc8nKhFb7OJO/kL3iXIhZ3N7HV6WSD0kRq6
+	 XsBfi6INF0Zy79sZuLNVXLgVqrwjySKza84yd2jCDT/+I0t6BMD13jvRTASK7SWY1oKtX
+	 pyP9NXBBXAaAGDgkLMTrf1MdjBP0/FQgy55Pmj0z/N1wUAgeELRfpZXA0S1d1k9o1NlWr
+	 YaP0FbWVxITFz/LrRsLmYcpZIg3tGLpYmmIVE2BxMmZfYNAPRSlT0uXtU/TgYJV+S/lKu
+	 +YVoSFkhtTqWUTaF3F+GLkA3xAVR7f4mCrSN9w8YaYzlcledwY0NO3AUaLWbg16Rz1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210604;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
-	b=YJpcwy1i8hcBRf4v1PrxmK9NRHxafOpTQ3mdncFmHCWzVknPBbdfSnVxVRbu2TJMwWm6
-	 H6XVhBuoRbOiTJZnAusEGMCaIiRdIGwVSqys6GN/p+vsarI/poaSaoFBypkes9bvJwCGZ
-	 wWm5ZE/Qw7IvscgxAyQoTDgK5N74+0HK2lWMqiLQx6RgIkhExwAzsGKGhFNdSke0sB/n2
-	 mzq0DMSax/nSbDhGzbG7H++5Kpd/bPZBJLR7IaUOEY7j2OliiwvwYlOK8L4vPvZD5gB+L
-	 ObMttarFrqL1JX2bV+FX4u86fQzr6+bRd2TAGd79vUG0CwUzeDtBFXNf0sWHWkWicAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210829;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=K0t68+dNzezR26rwWiL7eeiyOnBC+zXvvFaZOZAizjM=;
+	b=x90UsHvCUyZD3Rb+pTkb6s/U82uVC2NCjeux1i7UNuyfHelhnzBQWUGgRuec3DnTDSBS
+	 pKOLDHxMUEtJK7pV17nl5iUlRjnXNSw1sdpDyasHITuqeFZeVZLCOm7oaMQj9DSiEaLcS
+	 qaBiACy+4ZSwqC1Q92ryxPk40RHHLWjZyXRC2mhYUKwPf/2+/2Frri3hKkHr7rLQ48Mjt
+	 saIuGwWAtQbpPjl0T1D1p+ZEdiXIzjxoW1XOVxmEvTIBRpxleuORJ+8q58hyWKs67YApP
+	 bDKpkcFD75ZrEUkC87AfcAYfvEfYcykzkBT1avgqCNnoGYbPMLJ6Lvem8oS/5n3t1hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=GpkSvqb6;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A85606A327;
-	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00684606A327;
+	Mon, 14 Dec 2026 01:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00684606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CBC1F00936;
-	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797210603;
-	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UceL+pKk5Nmr4JZhE2175eVqsFva9hZKJR5jG5MuWuEWV/N0/kWAIStD4uL00QcRF
-	 yUL4pe+Rv5349mMel7X7mH0T2RD483oXG4/HrUx+RUrSKelzI9W0wmqLg+dGikyK4p
-	 b3pBhte1Qo4oMGcQert+ehR37A42I/oiOhIYj1cFvvUQYnSWfW5xVZJWCI3CrDc12f
-	 FJYAM7Y6ySguTLOedoDNVhlBLg9Fi35j7QRYKuDuvYAu0GykWQWyd7+AJdPVTP6cSB
-	 gJJCc5PXmpjt0MiH/lQ5si+mcdr2r7yrQbN+Rc8G/TflvtIX7KzA0p+aBeugN22w0l
-	 XEJbDelucgdbw==
-Date: Sun, 13 Dec 2026 17:10:02 -0800
-From: Wei Liu <wei.liu@kernel.org>
-To: Naman Jain <namjain@linux.microsoft.com>
-Cc: mhklinux@outlook.com, haiyangz@microsoft.com, wei.liu@kernel.org,
-	decui@microsoft.com, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, linux-kernel@vger.kernel.org,
-	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v2 1/1] Documentation: hyperv: Update docs for PCI
- pass-thru device support
-Message-ID: <20261214011002.GB2764453@liuwe-devbox-debian-v2.local>
-References: <20261105180922.69256-1-mhklinux@outlook.com>
- <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=GpkSvqb6
+Received: from email.seznam.cz
+	by smtpc-mxd-6df5d499bc-nvfvc
+	(smtpc-mxd-6df5d499bc-nvfvc [2a02:598:128:8a00::1000:a0f])
+	id 2fe217649f94253429f52739;
+	Mon, 14 Dec 2026 02:13:20 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1797210800; bh=K0t68+dNzezR26rwWiL7eeiyOnBC+zXvvFaZOZAizjM=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=GpkSvqb6VcoosLqbcdsQDdGLqU4kVn3kdmU/+pgVRTgQx6JfmlveH+JvUgwkshZO6
+	 G7Qqv15NxrMZpyj81HJK140zBeNRyB2SqjUU5mzhm7RvbTQsBgXaWZs1sTom2SmoMJ
+	 lPARl09HBUWTByT5Tfp+G0COEqN8o1hicjVl0u6pvPcreY4BREnP5OvPF8bne2twXF
+	 kgcI/MLAvGGh8xIGvJ3e6AhWw/wvt8eTj4cBQxD1V5MD213+uX5Zivfb1BWK+W7i7f
+	 z0wuidBbo8j+APHOtUrBKcxXhlGjBRBdhi+TmhnykfIk6BcopExDPE5MMBIno/83aw
+	 N/6Ok/52wg/lQ==
+Received: from NETHERITE-LOPATA ([5.104.23.254])
+	by smtpd-relay-d844dc688-9jx8f (szn-email-smtpd/2.1.8) with ESMTPA
+	id dc28ddc6-90e7-4d06-9186-eafdffa27abf;
+	Mon, 14 Dec 2026 02:13:06 +0100
+From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Michal Pecio <michal.pecio@gmail.com>,
+	Nikhil Solanke <nikhilsolanke5@gmail.com>,
+	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-usb@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH 0/2] USB: read strings before config descriptors for ShanWan pads
+Date: Mon, 14 Dec 2026 02:12:19 +0100
+Message-ID: <20261214011221.850592-1-tomas.prochazka1884@seznam.cz>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -60,39 +76,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 06, 2026 at 11:11:20AM +0530, Naman Jain wrote:
-> 
-> 
-> On 11/5/2026 11:39 PM, Michael Kelley wrote:
-> > Add a section to the documentation describing the IRQ domain and IRQ chip
-> > hierarchy that is created for virtual PCI devices, including the
-> > differences on x86 and arm64, and the reasons for those differences.
-> > 
-> > In the context of the IRQ domain and chip hierarchies, describe how the
-> > CPU selected for effective affinity is spread across CPUs in the affinity
-> > masks. Again, account for the differences in x86 and arm64.
-> > 
-> > Finally, rework existing text on how MSI messages are composed. Provide
-> > an expanded section on the overall approach that Hyper-V takes to MSI
-> > messages. The section provides more context on the handling of MSI messages
-> > in the Hyper-V vPCI driver, and why it is structured the way it is.
-> > 
-> > Signed-off-by: Michael Kelley <mhklinux@outlook.com>
-> > ---
-> > This doc update assumes that the patch to implement effective
-> > affinity spreading for arm64 SPIs [1] is accepted.
-> > 
-> > [1] https://lore.kernel.org/linux-hyperv/20261101021928.52649-1-mhklinux@outlook.com/
-> > 
-> 
-> Subject to above patch going in first.
-> Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
+Certain ShanWan gamepads have multiple modes, each imitating a different
+kind of controller. Experimentation shows that they decide which mode to
+switch to based on how the OS interacts with them. Specifically, when
+plugged into Linux, the controller currently ends up in Android mode
+(2563:0526, where rumble does not work) and when plugged into Windows 11,
+it ends up in Xbox 360 mode (045e:028e, where rumble does work).
 
-There is a pending comment on the prerequisite patch so I'm holding off
-applying this.
+USB traffic captured on Windows 11 shows several differences from Linux.
+Testing shows that the relevant one is the order of the descriptor
+requests: Linux reads the string descriptors last, right before
+SET_CONFIGURATION, while Windows reads the device and configuration
+descriptors again after the strings. The rule appears to be that if a
+string descriptor is the last descriptor read before SET_CONFIGURATION,
+the controller falls back to Android mode.
 
-Wei
+I initially thought, based on USBPcap, that Windows 11 does not read any
+strings before SET_CONFIGURATION, and delaying the string reads until
+after SET_CONFIGURATION did make the controller switch into the right
+mode. However, capturing Windows 11 in QEMU showed that, at least once
+the controller has switched to 045e:028e, Windows does read the product
+string before SET_CONFIGURATION, but also reads the device and
+configuration descriptors again afterwards, still before
+SET_CONFIGURATION. USBPcap does not show all of enumeration (see also
+commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial config
+read")). The host enumerates the controller before passing it to the VM,
+so the 2563:0575 stage could not be captured this way. More detailed
+testing with a custom kernel build confirmed this: the controller falls
+back to Android mode with only one of the standard strings read between
+the configuration descriptors and SET_CONFIGURATION, with the strings in
+the same order as Windows reads them, and with GET_STATUS sent before
+SET_CONFIGURATION. It ends up in Xbox 360 mode if the configuration
+descriptor is read again after the strings, or if the strings are read
+before it. Thus, I chose to add a quirk that reads the strings before
+the configuration descriptors, which is the simpler option: it only
+changes the order of the requests and does not add any extra ones.
+
+This series adds a new quirk, USB_QUIRK_STRINGS_BEFORE_CONFIG, which
+reads the string descriptors before the configuration descriptors
+instead of after them, and enables it for both IDs the controller uses
+on its way to Xbox 360 mode: 2563:0575, which it initially enumerates
+as, and 045e:028e. 2563:0575 already has
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE from commit f3988e68fc08 ("usb:
+quirks: Add ShanWan gamepad to quirk list").
+
+Tested on a CachyOS 7.3.8 kernel with this series applied, using one
+controller (ZD-V+ Wired Gaming Controller), which ended up in Xbox 360
+mode in 20 out of 20 attempts. On usb-next the series is only
+build-tested.
+
+Occasionally, the controller gets stuck in its initial mode (2563:0575)
+and has to be re-plugged. This happened in 3 out of 161 attempts during
+testing, across different variants of this series that send different
+requests. Each time, the controller had sent a corrupted HID report
+descriptor, which hid-generic either failed to parse or parsed into a
+wrong report layout. A corrupted descriptor also showed up once in an
+attempt that worked normally. Where the corruption was visible in the
+captures, some bytes were replaced by a copy of the preceding byte,
+which suggests a bug in the controller itself.
+
+Ishaan, this also changes the quirks for your dongle (2563:0575). Could
+you please check that it still works with my changes?
+
+I used Claude to analyze the captures and to write the code and the test
+kernels. Parts of this cover letter are Claude's suggestions that I
+adjusted; the rest of it and the commit messages are my own, based on
+Claude's points and objections. I have reviewed everything and tested it
+on the hardware myself.
+
+Tomáš Procházka (2):
+  USB: core: add USB_QUIRK_STRINGS_BEFORE_CONFIG
+  USB: quirks: read strings first for ShanWan pads and Xbox 360 clones
+
+ .../admin-guide/kernel-parameters.txt         |  4 ++++
+ drivers/usb/core/hub.c                        | 20 ++++++++++++++-----
+ drivers/usb/core/quirks.c                     | 11 +++++++++-
+ include/linux/usb/quirks.h                    |  7 +++++++
+ 4 files changed, 36 insertions(+), 6 deletions(-)
+
+
+base-commit: 07c25043b233834ee0c407f41875161f4fea1bb6
+-- 
+2.56.1
+
