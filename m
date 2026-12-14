@@ -1,92 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242947;
-	b=f4PqiCm1hJnKYq4MQh9aGFHB2r+84AjOsVc/aGoJkJREGZ4gW78/3FAGTZg0vCanFP7n
-	 88CY7WQh6jBFRg73ufslNWCdxA4NqOmuhC19wkkZgV2chHUJVuTxcWRT177tFi/J8L+R0
-	 mkxrL7WiFrr0OfK3220wcsdL8jGVO9bfVJcnveb2wjEJEfKZP7lR/7AbrCK8Twl+CgVwy
-	 2wW8IlshtBlOgr3hIclwUIQQwtxomfauxS3EbqRDErUER/Rz1CNxt26Np3AcDpTbKaRaE
-	 V0GT2nyuQ4NTkO/lvOAM+Yh7ACs9u1kahS9NaJmW/Ke85zqs6L4VJ2B3Y238kxT3ApA==
+	t=1797243495;
+	b=McL5ZYTcb9QqBxCCSZth5H/UFXOo8ApxWRClwu/FTHwOuWTnqIgGLWy9tilJM4b5iYZ3
+	 F+2Rq2w0xYLsHO4l6+R9BnjMK+sqUNxC2A+Pf3k1zndUuLhCzOU2qsoO+TKJki3sRUjOR
+	 4anQ7xP6C7t1XBuxjaeJXbWdRT/mJwJyUmZmH1M4cK1op/LiscVjjSVJKcKMJgzM8yBsM
+	 kXlP1CyG8A7vkZhgXaI2gvIm2kM9Q+X/Ts//nGyx2f1Xgy27FniufoqOroogy27MRZen5
+	 54poJS/0VFcOKd+N2nmd2K3y7yowRNb6iUCT6G3CAjIR8gVXrFvTi2KB3NUwlaDnfXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242947;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
-	b=bwobEBpi73Bq8zD4Hv68XrWuRBx8zflVHr4xwZptPIxxFje1IMNukRGb/dhCvOdC1nYT
-	 k2gejmrj6f/CxJQ9IsbRIaEbRA6A8iEIIXyI3fJC67+YsgXcPNsKTLXDP/khEgEJg4+DB
-	 F7HTcxSjyrakvs7JWAinpOxXuwJ+gre1ssL4WP2jt7Cs0Y61dpjl/Uucfv3V/eZriFukl
-	 CIWLJcqafzOwKmTOEng8nljN3xgXylKFVrLR6IDIcDW31KWLQ72A34wO9ePtDSa2W37YS
-	 YcLywJjpP1mCIrKcAsfw+iadfMh/pTASu0bAxoGRjWOTZHBqC2tQY95CQNm3apZxhHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+	b=NH4lxaqMJXvEweY0A6qQxsrRGDJWUE1VTpPoCRnXuxYw89cyrM3om9RdbIN0uOh9Cu2U
+	 GHbgb9bYvco4gK6FJLvdiUG5oMhN18C/JRIoqxBUweFmIjYjuUsSkb9An2ZFGke5Tmgcp
+	 deOFuWs6JUnbP1kBTV9bofhfga00rPfPcVJLAtozquy3uKYcdyQdtNqUMWIO9yQ2qm4lS
+	 q0J/UvhAGYwuyG766wc5XVYTUtGqbkHL1EYL4E90LvMxshvLza2IN2QFrX/X69nkBz9fi
+	 V5Swa4vbvkVYiSLNliXYJ0G04GyVaPNz+Rf1nm4m0Q6KULOfxxaeb9b9VyrjfyuQdqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eWYyTksO;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=kEUWmF8r;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435A7606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 10:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F876606A31D
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 10:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F876606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eWYyTksO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797242947;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
-	b=eWYyTksOVldJtwlz9tAaFeYWzOFxkkp9K/CQsmBmg0y7XjwXV804pDyB+ItLdLegKDn4bb
-	8vVUffxUVmIvVZN6tDOC3k86bmI2+IfVSjFo6hN5/BjPq/l9o/TRI+YoHCKT1qs2RceqOG
-	BRCI3tLimhlGC5akwLnK5CBfwJe+MdQ=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-590-a52rHjdEPfa8YnuEd-3SRg-1; Mon,
- 14 Dec 2026 10:09:02 +0000
-X-MC-Unique: a52rHjdEPfa8YnuEd-3SRg-1
-X-Mimecast-MFC-AGG-ID: a52rHjdEPfa8YnuEd-3SRg_1797242939
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CEDC419560B3;
-	Mon, 14 Dec 2026 10:08:58 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE2141800257;
-	Mon, 14 Dec 2026 10:08:52 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jon Kohler <jon@nutanix.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Chao Gao <chao.gao@intel.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Panayotis Katsaloulis <panayotis@panayotis.com>
-Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
-Date: Mon, 14 Dec 2026 11:08:49 +0100
-Message-ID: <20261214100850.34619-1-pbonzini@redhat.com>
-In-Reply-To: <20261214070831.115-1-dennis@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com> <20261214070831.115-1-dennis@reusswig.codes>
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=kEUWmF8r
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2411074f8f.0
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 02:18:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797243493; x=1797848293; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+        b=kEUWmF8rodK4gGOFfMVX8QlRhYbBfhUHL9tkNj7ZM4rdWXfOv09DVtPjFF2XchCb2l
+         EMG5L0FXYyykUj7FMIzf8iU7wCiwV+wqEZgXCbWbJ7tJt0YJ+6NFtsHaq+fgxrxrODWR
+         0QhwpauH6YqbhfgT2rjeJywXtRZI/sXAdmE1OCtao3tWo+TsgerF2jPACv3Vdi4x5UBd
+         Wf/tHHIwb2Zn3xqRfm+fqxRsJVZvA1JwVHccpcJLQFO9TewY+HXgCjjaSxPc0nv7BX9f
+         daXBb0GcQzK6iLsW0zQ/0exgVFbdlpv91S8jdTcb+DYuSR/djbBTrZFDNIE3DQEUy1s9
+         qBqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243493; x=1797848293;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+        b=PrDjcifJZMdALaxxRwwau/1ws6B8cPD0zSyXQ9dnH/uqsfS1rFoINuI4vjwddQ5+/x
+         W1MVoqAG5YCxCbbtwVfhaQ8kKvnJ564JfTX5fq4e40T73W7O5uxuKTWEJJ1aChDTg2Oi
+         t+WITHLAwt5VWZ6MeCAV+Lv13x54OYQ9QmOeR384/2BJnTdRRMap36PrydTqE6jOFlmV
+         bAYBDo7Z914ID5Mz7YEGz5SKTdztAAqjfko19mx3wXHDibrPW7gg135oz4eCzF9ukuvM
+         KuX+/CGawOifoxUUx8VEEY32BoOnlEx/M0h7jcSzmyqr6tntaY5t0FAL8w91XWIOZSxc
+         UMIg==
+X-Forwarded-Encrypted: i=1; AL+hErEkj9HdxSoY4s9btbK+Nso7aPLRo29e8dLk6ABU+8Di78PUEJBYZw7sPh1qK3AzXRWqbToKfuOZzx0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZmJwRWhy3l7mSdqFMD050zQrIXZWaJiQ3S7gDNy/xKG9zsvUA
+	Uz7MHbhIDuPrJUSnmnv7pqO+3Bp10FC5AJcUckBWRL7Yj6LQCTyzpKzefhpIpkdKUQI=
+X-Gm-Gg: AZFdTZc62NUhegEJKxWkJLP15P8MUtEwqyhgomdk38zPtNfTcbqqZDIrXEfj1gdWEbJ
+	OQcFm+u9IoS+Ry6Itdkmh/cu2TYa0kBvxKOGX20BppVntbkOsuglh/4iHoItMS3hiF8uXeXns7M
+	p/R0DpEQZGjhPEbVtG7F9SZQfLi99Ei9WE/gclPwhLUfyd407BgD4JQ82gueRpBiamepK+4LZqv
+	SH/E8ePzdf5Rhu+W1mbcz4TVNlV5Cd+8tT3xmLkwkt3DdcamKDM5IQ5Meb8mz/KtZQadc24WV2z
+	TKrq0FByOQPIPpaYt4IliVSJcTkM19s/L+EYBBYiBf0ZaoV9Em0Z99oBLTLhTnzWwouz2i27FFK
+	v9Hj+JHp18EFoxzYCU1cfQ66Z637TefR5HmRtMJL3wDbuSkjWGQcewSQ5EBzNL9U9EugR1t8t3K
+	3tw+bKorvCaHipbdhPwFBgCJGzDE61km1roXmUM9RLC+aUj2XQXklw8OCmHANFF/N4dkcFdHHUo
+	8DEwU2QGljtl5WWvG7GpWoUftR0rWtW0Bn3Ueyau96L5+K/yp3yzWIbfofq8ADYkS9O45Nqbfhe
+	iuuk4LwOfEUup567BrTVldMFM2rveT1i5Xu5oSkbfI1xvOVUv1IZEQilRPo=
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr8641607f8f.35.1797243493272;
+        Mon, 14 Dec 2026 02:18:13 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093e1sm8500751f8f.20.2026.12.14.02.18.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:18:12 -0800 (PST)
+Message-ID: <a93fe25a-e455-4a31-af17-cee167cad4a8@blackwall.org>
+Date: Mon, 14 Dec 2026 12:18:11 +0200
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -96,77 +91,80 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 1/3] net: bridge: mdb: notify switchdev only
+ when a group is joined or left
+Content-Language: en-US, bg
+To: admin@wizle.tech, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+References: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+ <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Mon, 14 Dec 2026 08:08:31 +0100, Dennis Reußwig wrote:
->> If so, perhaps you can start by simplifying protect_clean_gpte's gross
->> bit manipulation and inlining it:
->
-> Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
-> call protect_clean_gpte() too.  Those two will share a small helper for
-> the access of a leaf gPTE in a shadow page.
+On 11/12/2026 19:18, Anatoliy Oleinikov via B4 Relay wrote:
+> From: Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> The bridge notifies switchdev of a port group not only when it is created,
+> but also when it changes: on a replace, when an IGMPv3 or MLDv2 report
+> changes its sources or filter mode, when its group timer turns it to
+> INCLUDE and when its (S, G) entry is blocked or unblocked. A host join
+> that is replaced through netlink is notified again too. Each of these
+> reaches the driver as one more addition of the same MAC address and VID,
+> while the deletion comes once.
+> 
+> So the additions and the deletions do not pair up, and nothing can count
+> them. DSA counts the MDB entries of CPU and DSA ports, and an entry added
+> more often than deleted stays there for good. A driver whose multicast
+> entries are keyed by MAC address and VID cannot count either, and when
+> two IP groups share a MAC address on a port, the deletion of one of them
+> removes the port from the entry the other still needs.
+> 
+> The MDB object has only the MAC address and the VID, so the changes do
+> not concern switchdev. Notify it only when the host or a port joins or
+> leaves a group, and send the changes to user space alone, as is already
+> done for the offload flags. A replace does not add the entry again, so
+> keep the offload flags it had: user space gets them with the replace, and
+> an entry whose offload failed stays so until it is added anew.
+> 
+> Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+>   net/bridge/br_mdb.c       | 35 ++++++++++++++++++++++++++---------
+>   net/bridge/br_multicast.c |  8 ++++----
+>   net/bridge/br_private.h   |  4 ++--
+>   net/bridge/br_switchdev.c |  2 +-
+>   4 files changed, 33 insertions(+), 16 deletions(-)
+> 
+[snip]
 
-Sure.
+Separating membership notifications from state updates makes sense.
+mlxsw already refcounts per-port memberships by mac/fid so duplicate
+ADDs matter there too.
+Can we keep explicit REPLACE as an offload retry? For example, add a
+permanent MDB entry before adding its VLAN to an mlxsw port.
+mlxsw_sp_port_mdb_add returns success without programming the entry,
+and adding the VLAN doesn't replay it. Today REPLACE after the VLAN
+add installs the entry. With this patch REPLACE only notifies
+userspace. Retrying only entries marked OFFLOAD_FAILED misses this
+case because the first ADD returned success. A retry should reuse the
+existing membership without taking another reference.
 
->> In general, it would be better if possible to drop walker->sss_access and
->> gpte_sss_access().
->
-> Agreed.  For v3:
->
-> - permission_fault() and update_permission_bitmask() use the KVM_PF_*
->   index, first as a patch without functional change.  fmt->permissions
->   becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
-> - ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
->   walker->sss_access and gpte_sss_access() go away.
->
-> Two details will differ from the sketch:
->
-> Bit 60 is only defined in the leaf, so it cannot come from the
-> accumulated pte_access that the walker passes to gpte_access().  A
-> leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
-> set ACC_SSS_MASK instead, for the walker, sync_spte() and
-> prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
-> 60, and are handled like writable SPTEs, if L1 enabled the control.
+Input from other swdev folks would be helpful.
 
-If you have to pass ept_sss, you might as well pass the whole worker as
-in FNAME(is_present_gpte).  Whether to put it in paging_tmpl.h is up to
-you, but if you do so the PTTYPE != PTTYPE_EPT case might enjoy some
-dead code elimination?
+Cheers,
+  Nik
 
-> A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
-> the write bit of the leaf does not matter.  leaf_gpte_access() only
-> sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
-> indexes sssf will replace wf:
->
-> 	sssf = ~sss | ~r;
-> 	wf = 0;
->
-> Does that match what you had in mind?
-
-Yeah, I obviously glossed onto most of the details.  Thanks for filling
-those out.
-
-> On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
-> of personal assistant.  I know the VMX and SVM side well, but I am
-> completely new to KVM and to the Linux kernel.  So I used it to guide
-> me around, to find where everything is and to see how things interact
-> with one another.
-
-That was indeed my guess as well!  I will review v3 once it's ready.
-
-Regards,
-
-Paolo
-
-> I wrote most of the code myself, and the AI then corrected, formatted
-> or moved it.  The same goes for the patch descriptions.  I tried to
-> keep my first submission as human-made as makes sense in the day and
-> age we live in.
->
-> As a side note, when I went over your review points with Claude Fable
-> 5.2, it agreed that this is how it should have been done from the
-> beginning.  It only said so after it had seen your review though, so
-> the bastion still stands. :)
 
