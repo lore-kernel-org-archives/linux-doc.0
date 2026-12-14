@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217468;
-	b=2nnpAIck7iNUWF5NbiXWLN/gcWtWDC8CvQZflqRGe3z473XN8NptCOjog4scD3t2AM9+
-	 B6W6jnspK3JPtUTV6N9C69agC8MG/zXB/rkTGF4QZIDNDrlN5+ILVkhS1H/nqvLgH3Yst
-	 dTm9k86EoZ986t9BPU/8zgV2Na2bx91CdSzhGvciw3SnHmORv2lboWh/mLeQhOAfokn2d
-	 uimcQyS9rUFLH4rNuVC9StTYQanfZHhj4vlIk7T+Ia6THhO3hRIP7btmkaedTCSfuYsUC
-	 AEsZzUjTAZfiwZbMaMdWnsAhGfqgMlyDkwPONeq92aCYGAS3RMT4jVGL/0P9R6zd5wA==
+	t=1797218158;
+	b=qyinhmssWwZm3sZpOV0KKWGcW3FmFHdnim/1cX0Ry3tfcNeQ4VPOUnS0WeYt/79J2hKy
+	 f2BteHyGklWrKagj7FV10gbzw6jZuv6oBfijNKIx9VHxwQDebbVKjiskGPTqmo4Vs70tL
+	 1rvGE30AmBDF1Y/o5KrD9cs4DjTXFbjI3nOUksdFoKYY9xP51Q1KRKycPvmHycsV0upuG
+	 1MdPy63Yjtdsi96uM3jHma8p9+BS9Nz+2V7g0jL0BXqLAUFqH6qJmqQOlXmgNce8gcWTg
+	 DNwpEhDgFTv/DPUcdm8VcmJRg5WiITtJQwx/b8CYu4sjtc/1tAQsgRMWpcP8x14lroA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217468;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bGt3w+98suaqslsH64WR3UDMkGJZAsM53cB3RK3T7b8=;
-	b=T5xdeOSYc4XMOKFkZxeDgDto9SP/+2NKOZ1bakhllA8Au+sPouMPmAQGc9xdnMmsbFwW
-	 7Qsempf5NbT2lM99jOj0qWgtbLwC5Yf/uev/iQHIlLdHiQ4iyZ7h5PtdBdCysc3vDI9em
-	 FaOy7FJtvMBO66Q6VqRtTSTXy2QyxOLPeH2Gfahjv5fTQ89jIBKQxQYhiRfb4r90TxlV0
-	 yFJq8D5ZOM6gBXjKuLCYSmbI2pFhTQLUUU3lYzBhrChYbiymBt7chOASY9gCgGOHPrfG1
-	 xxRDnjHzE13taLTVU6bNmJ0Yeu66g4m3R9Db+TqwEsTSYAXY4H+WymWU+finNlX3PtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218158;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=;
+	b=HSksOHXxzz4MVGNdhU+Otzgc7QWk1zz9rVRyaLQbRkpgDYOsc5KNpC+a8KGwNZpnKLrZ
+	 NCw4kL9JRxC2ffuYTIjlOvkHccY8zJ/oAeORD6XOe9pKh01sd+CfUJEsaPLGFo6kATlze
+	 4dfSdJmrjDrRVYdwac7ZGBPQnA2LbVowGU+8EWPTt6Atj0UFtyHr48O3SlP4wMJ7y+JlT
+	 L1AgDVjv1a9YYN+7mH/P3vL9Jr47GwfYYzu6oIVsTJHGOP4sxOA/N9nK2UMlKE1U21NML
+	 NMRzU0BwQNr/OZylGjIR8iK0Nw9MDeK+MgdAM7UJZ4UI1QyYoYKMoFmWEC4q4MIibRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUeCq7c3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 153BD606A31D;
-	Mon, 14 Dec 2026 03:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0C7606A32C
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0C7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUeCq7c3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6B5421F01565;
-	Mon, 14 Dec 2026 03:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797217467;
-	bh=bGt3w+98suaqslsH64WR3UDMkGJZAsM53cB3RK3T7b8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LUeCq7c3TLG8XvtrNIO1BOHaCAGAkw6PkmLyscM1NkkY5niP3q8HUBj/GHmDP3B/v
-	 cueHkbdEb9Jh0S0sZfno3B+Ge3Przu8h6EOSrQtxUgo90wGri9atGVidV/sszhXDee
-	 afzHxiq4OzoxpoZIZGd9TZ6Vousb2vCek//Ncle75u1przm75PTPv8cF+oepHJcwzu
-	 caqIgbWrMSZ8WqfstzXLGCYNIn80Bv5ivdPvK/uWu4z5oQjkTckRnyXmIzO1XQJVv7
-	 DHyIwzmaeBf2BHkt7w0jXOAB7JGr8tdbCe5j2dcdo6huFMHF1dWlZzyr5m7yWcz821
-	 KdijBCiTLuRjQ==
-Date: Mon, 14 Dec 2026 05:02:31 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v2 00/32] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ax9cR6WILgsqPPAD@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id cjBMxguGBV16IcwXcxaPVg; Mon, 14 Dec 2026 03:15:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cwXcxjhdUkya2cwXcxpnbU; Mon, 14 Dec 2026 03:15:56 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1f5f6c
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=Ez5zhwj1nUogmxwm9jkA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=; b=FAsUBcrk6wcQ
+	C67nZ1Y9e81Gds3wp/cm8kooe2q78U6WUTx6iAdXgxeoUQpVihWj3a3f0jPbK7hJA6YgiPXflajvV
+	CB8/OXOLzK/w9CPxEQYtE8HIJpjug0eQOTGulo0r7B6JWfFB4mwE1b8jijd2Tos4muGVI2MFkLqPP
+	raY6u7cHHOIUzu3Qd7vqCzYyT29tQDe/QHQekLQOKJqAct7yR8wm4pnZWtv/Lccu8KcnlVaCwl8EX
+	fU663HfnvL9s4S6eEJxjCx5zIDdL/0yxZTFYglY3EuYoUQnM0iotLEhUwVwAfVKcr1r81FfoHoEm9
+	0HITyRgHFyD4JpNX1Yrz2A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40902)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcwXb-000000003NK-3POT;
+	Mon, 14 Dec 2026 08:45:55 +0530
+Message-ID: <1fe5866b-4718-4ac5-9626-d853503fb99d@roeck-us.net>
+Date: Sun, 13 Dec 2026 19:15:54 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,291 +75,113 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders
+ <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev
+References: <20261213163100.1193405-1-emfox@debian.org>
+ <sashiko-outbox-266975@kernel.org>
+ <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
+ <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
+ <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcwXb-000000003NK-3POT
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40902
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfArT+AT4ANVrspbkE0Mphjey9CM0aYZXxqKI1RdS1+fC0YWpAT0ouwPJtTGu+R0zrDC4amlsCGvNgkQVQQ7iFPMjn5T340/gcbkrZ44Y/S5Ruk+3ZIe7
+ UlUcvQ9BVURMP3jd3UQBp2C6uZmtIQR1iIMD5tUL+swTEflK3Qxk9F1rkmfXr+h/FzMmmvhKSV18sXbcFyzhkxkMFMPdPWhbeH5XV0jHCPxFA18FFXo9WHuH
 
-On Mon, Dec 14, 2026 at 04:13:47AM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
+On 12/13/26 18:59, Emfox Zhou wrote:
+> On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
+>> I didn't look into the code, but does that mean that min_rpm is
+>> 0 until it is set by a write into a sysfs attribute ? That would be,
+>> at the very least, undesirable. I guess it can't be helped if there
+>> is no means to extract it from the EC. If it can't be extracted,
+>> I don't think there is a reason to use has_fan_min. Instead, just
+>> document that min_rpm can't be retrieved from the EC (or that it is
+>> unknown how to do it), and that the limit can and should only be
+>> updated if set from userspace. Checking for has_fan_min would be
+>> unnecessary / pointless in this case because min_rpm != 0 would imply
+>> has_fan_min.
 > 
-> To unlock a disk with a PCR-bound trusted key, the initramfs currently
-> sets up a TPM policy session and passes its handle to the kernel with
-> policyhandle=. This series lets the initramfs load a TPMKey file [1]
-> containing both the sealed disk key and the policy commands. The kernel
-> checks the policy digest against authPolicy in the object's public
-> area and replays the commands in its own session.
+> After reading the code again, you are right: min_rpm is only updated
+> after a successful FAN 0x0b write, so it stays zero on devices that do
+> not support the command.  clear_floor and resume only need to check
+> min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
+> is_visible().
 > 
-> My goal is to help standardize TPMKey. I deliberately implemented a
-> broad subset of the draft, including hierarchy parents, four hash
-> algorithms and nested PolicyOR branches. Loading files produced by
-> independent implementations gives us a way to find ambiguities in the
-> draft before we commit to a common format.
-> 
-> POLICY ENCODING
-> ===============
-> 
-> Section 4.1.2 of the draft [1] defines commandPolicy as a "fully
-> marshalled, TPM ordered, command body". For PolicyPCR the order on the
-> wire differs from the order used to calculate the policy digest:
-> 
->     TPM command:    size || pcrDigest || pcrs
->     Policy hash:    pcrs || pcrDigest
-> 
-> I chose policy hash order for commandPolicy to match Ken Goldman's
-> tsspolicymaker in ibmtss [2] and files written by openssl_tpm2_engine
-> [3]. This lets the kernel hash the PCR selection and digest as stored.
-> It also accepts the wire encoding used by tpm2sh 1.2.7.
-> 
-> For PolicyCounterTimer, tsspolicymaker hashes operandB || offset ||
-> operation and uses that hash to extend the policy digest. The kernel
-> reads those three fields from commandPolicy and adds the size prefix
-> for operandB when it sends the command to the TPM.
-> 
-> I propose documenting these two exceptions in section 4.2 of the draft.
-> 
-> EXAMPLES
-> ========
-> 
-> These examples use tpm2sh 1.3.0 [4] and an empty owner authorization.
-> The parent handle 40000001 tells tpm2sh and the kernel to create the
-> same TCG H-2 storage primary under the owner hierarchy.
-> 
-> 1. Unlock a disk from the initramfs
-> 
-> Take a plain dm-crypt volume on /dev/vdc with a 64-byte AES-XTS key
-> backed up offline as volume.key. On a system using systemd-stub, PCR 7
-> measures the Secure Boot policy and PCR 11 covers the unified kernel
-> image and boot phases. Seal the key at the point in the initramfs
-> where the disk will be unlocked:
-> 
->     tpm2sh seal 40000001 sha256 -I volume.key \
->         --policy 'pcr(sha256:7,11)' -O volume.pem
-> 
-> On subsequent boots, load volume.pem and refer to the trusted key by
-> name in the dm-crypt table:
-> 
->     id=$(tpm2sh load --kernel volume -I volume.pem 40000001)
->     sectors=$(blockdev --getsz /dev/vdc)
->     dmsetup create data --table \
->         "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc 0"
->     keyctl unlink "$id" @u
-> 
-> dm-crypt copies the key when it loads the table, so /dev/mapper/data
-> remains usable after the initramfs unlinks the key.
-> 
-> 2. Allow a recovery image to unlock the same disk
-> 
-> Boot the recovery image and save the digest of PCRs 7 and 11 at the
-> disk unlock step. Carry recovery.sum back to the normal image on
-> trusted media:
-> 
->     bank=/sys/class/tpm/tpm0/pcr-sha256
->     cat "$bank/7" "$bank/11" | xxd -r -p | sha384sum > recovery.sum
-> 
-> Back in the normal image, seal the same volume key once for both boot
-> paths. The first branch uses the current PCR values. The second uses
-> the SHA-384 digest of the two saved SHA-256 PCR values:
-> 
->     recovery=$(cut -d ' ' -f1 recovery.sum)
->     tpm2sh seal 40000001 sha384 -I volume.key \
->         --policy "pcr(sha256:7,11) or pcr(sha256:7,11:$recovery)" \
->         -O dual.pem
-> 
-> Replace the tpm2sh load command in example 1 with the following lines
-> in both images. Use keyctl to pass the hex-encoded DER directly since
-> tpm2sh 1.3.0's kernel loader only handles SHA-256 and omits PolicyOR:
-> 
->     blob=$(sed '/^-----/d' dual.pem | base64 -d | xxd -p | tr -d '\n')
->     id=$(keyctl add trusted volume "load $blob" @u)
-> 
-> On a recovery boot PCR 11 differs, so the first PolicyPCR fails. The
-> kernel issues PolicyRestart and checks the recovery measurements. Both
-> images use the same volume key and dm-crypt table.
-> 
-> 3. Protect the EVM key across boots
-> 
-> EVM needs the same HMAC key on each boot to verify file metadata.
-> Seal a master key to the boot measurements and use it to wrap the
-> kernel-generated EVM key:
-> 
->     head -c 32 /dev/urandom | tpm2sh seal 40000001 sha256 \
->         --policy 'pcr(sha256:7,11)' -O master.pem
->     tpm2sh load --kernel master -I master.pem 40000001
->     evm=$(keyctl add encrypted evm-key 'new trusted:master 32' @u)
->     keyctl pipe "$evm" > evm.blob
-> 
-> On subsequent boots, restore the two keys before enabling EVM:
-> 
->     tpm2sh load --kernel master -I master.pem 40000001
->     keyctl add encrypted evm-key "load $(cat evm.blob)" @u
-> 
-> THE FIRST REVIEW
-> ================
-> 
-> James Bottomley included policy support in his 2019 ASN.1 work and
-> posted a sealed key series in 2024 [5]. I started from James Prestwood's
-> asymmetric TPM key series [6] and used tpm2-tpmkey and
-> tpm2-policy-language [4] as references for the decoder and compiler.
-> 
-> James Bottomley pointed out that the policy session must use the
-> object's name algorithm. In the recovery example v1 would have used
-> SHA-256 where the TPM expects SHA-384. James contributed the hash and
-> HMAC helpers and the changes to KDFa and policy sessions. Following
-> review by Eric Biggers and Jason Gunthorpe, the helpers use the crypto
-> library in a shared TCG header to avoid a dependency on tpm.ko.
-> 
-> BREAKDOWN
-> =========
-> 
->   01-03  Share TCG algorithm identifiers and hash helpers.
->   04-13  Prepare the TPM command paths, resolve handle names up front
->          and make TPM buffer reads fallible.
->   14-19  Accept short payloads, decode optional TPMKey fields and
->          resolve hierarchy parents.
->   20-23  Add policy sessions and select the session hash.
->   24-29  Verify and replay embedded policies, including alternatives.
->   30-32  Document the TPMKey format and policy commands.
-> 
-> REFERENCES
-> ==========
-> 
-> [1] ASN.1 Specification for TPM 2.0 Key Files, sections 3.1.8 and 4.1.2
->     https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.1.2
-> [2] IBM TSS policy maker
->     https://github.com/kgoldman/ibmtss/blob/master/utils/policymaker.c
-> [3] James Bottomley on policy hash order
->     https://lore.kernel.org/all/c63f807675e92ee291b9b4eff7f47658b24db654.camel@HansenPartnership.com/
-> [4] tpm2-library and tpm2sh
->     https://github.com/jarkkojs/tpm2-library
-> [5] James Bottomley's sealed key series
->     https://lore.kernel.org/all/20240524130459.21510-1-James.Bottomley@HansenPartnership.com/
-> [6] James Prestwood's asymmetric key series
->     https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> 
-> CHANGES
-> =======
-> 
-> v2:
-> - Use the object's name algorithm for policy verification and replay
->   (SHA-1, SHA-256, SHA-384 or SHA-512). Handle partial KDFa blocks.
-> - Split the HMAC changes out of the policy session patch. Keep salting
->   and parameter encryption conditional on CONFIG_TCG_TPM2_HMAC.
-> - Follow the policy digest order for PolicyPCR and PolicyCounterTimer.
->   Also accept the TPM wire encoding of PolicyPCR used by tpm2sh 1.2.7.
-> - Support nested PolicyOR branches with PolicyRestart. Raise the limits
->   to 24 commands and 2048 bytes to fit eight SHA-512 PCR branches.
-> - Decode and verify the blob before acquiring the TPM. Check the primary
->   name, response session attributes and unseal parameter size.
-> - Split up the preparatory changes and expand the TPMKey documentation.
-> 
-> VERSIONS
-> ========
-> 
-> [v1] https://lore.kernel.org/r/20261207163555.1045690-1-jarkko@kernel.org
-> 
-> Cc: keyrings@vger.kernel.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-integrity@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: Alec Brown <alec.r.brown@oracle.com>
-> Cc: Ard Biesheuvel <ardb@kernel.org>
-> Cc: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-> Cc: Eric Snowberg <eric.snowberg@oracle.com>
-> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> Cc: Jonathan McDowell <noodles@meta.com>
-> Cc: Justin Stitt <justinstitt@google.com>
-> Cc: Mimi Zohar <zohar@linux.ibm.com>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Peter Huewe <peterhuewe@gmx.de>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: Roberto Sassu <roberto.sassu@huawei.com>
-> Cc: Ross Philipson <ross.philipson@gmail.com>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> 
-> James Bottomley (3):
->   tcg: Add hash and HMAC helpers for TCG algorithm identifiers
->   tpm2-sessions: Handle partial output blocks in tpm2_kdfa()
->   tpm2-sessions: Use the object name algorithm for policy sessions
-> 
-> Jarkko Sakkinen (29):
->   tcg: Move algorithm identifiers to linux/tcg.h
->   MAINTAINERS: Add an entry for the TCG headers
->   tpm: Use a static template in tpm2_create_primary()
->   KEYS: trusted: Validate public_len before reading key attributes
->   tpm2-sessions: Drop TPM2_NAME_SIZE
->   KEYS: trusted: Open code tpm2_buf_append_auth()
->   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
->   tpm2-sessions: Sequence offset updates in tpm2_read_public()
->   tpm2-sessions: Export tpm2_read_public()
->   tpm2-sessions: Resolve handle names before building commands
->   tpm-buf: Make tpm_buf_read*() fallible
->   tpm2-sessions: Authenticate the session attributes in the response
->   KEYS: trusted: Accept short TPMKey unseal payloads
->   tpm: Export tpm2_create_primary()
->   tpm: Validate the primary before returning its handle
->   tpm: Allow persistent hierarchies in tpm2_create_primary()
->   KEYS: trusted: Recognize optional TPMKey fields
->   KEYS: trusted: Resolve TPMKey hierarchy parents
->   tpm2-sessions: Decouple session HMACs from bus encryption
->   tpm2-sessions: Add SHA-256 policy sessions
->   KEYS: trusted: Verify embedded TPMKey policies
->   KEYS: trusted: Decode TPMKey blobs before taking TPM operations
->   KEYS: trusted: Validate the TPM2_Unseal response parameter area
->   KEYS: trusted: Replay embedded TPMKey policies on unseal
->   KEYS: trusted: Make room for larger TPMKey policies
->   KEYS: trusted: Support TPMKey PolicyOR branches
->   docs: trusted-encrypted: Correct the TPMKey field descriptions
->   docs: trusted-encrypted: Document TPMKey fields and hierarchy parents
->   docs: trusted-encrypted: Describe embedded TPMKey policies
-> 
->  .../security/keys/trusted-encrypted.rst       |  103 +-
->  MAINTAINERS                                   |    9 +
->  drivers/char/tpm/Kconfig                      |    6 +-
->  drivers/char/tpm/tpm-buf.c                    |   56 +-
->  drivers/char/tpm/tpm-chip.c                   |    2 -
->  drivers/char/tpm/tpm-sysfs.c                  |   26 +-
->  drivers/char/tpm/tpm1-cmd.c                   |    2 +-
->  drivers/char/tpm/tpm2-cmd.c                   |   19 +-
->  drivers/char/tpm/tpm2-sessions.c              | 1079 +++++++++--------
->  include/keys/trusted-type.h                   |    6 +-
->  include/linux/tcg.h                           |   21 +
->  include/linux/tcg_hash.h                      |  156 +++
->  include/linux/tpm.h                           |   47 +-
->  include/linux/tpm_buf.h                       |    6 +-
->  include/linux/tpm_command.h                   |   35 +-
->  security/integrity/ima/ima_crypto.c           |    4 +-
->  security/keys/trusted-keys/tpm2key.asn1       |   15 +
->  security/keys/trusted-keys/trusted_core.c     |    2 +
->  security/keys/trusted-keys/trusted_tpm2.c     |  731 +++++++++--
->  19 files changed, 1541 insertions(+), 784 deletions(-)
->  create mode 100644 include/linux/tcg.h
->  create mode 100644 include/linux/tcg_hash.h
-> 
-> 
-> base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
-> --
-> 2.47.3
-> 
+> I will send a v4 that only updates the documentation to say that the EC
+> cannot read the floor back, and that the cached value is the last value
+> successfully written through the attribute.
 
-This all inherits from tpm2-protocol Rust crate and tpm2sh cli.
+Also please comment in the code itself.
 
-I did the user space first in order to test the reliability of the
-algorithms, and let it mature for some time, and get some real-world 3rd
-party use.
+Thanks,
+Guenter
 
-Doing the kernel implementation was really just following the known good
-patterns then.
-
-I think low amount of Sashiko (trivial) issues reflects that this was
-a good path despite expansion.
-
-Br, Jarkko
