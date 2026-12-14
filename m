@@ -1,75 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275189;
-	b=w206t3N9elg+pMbEN63oK+w6G3PP6E7zPN7N8qXUP26XSe4azmtHfnD5qxeQra7ghEa/
-	 77FMrWci5yKzLSeIJD7YjuOf/fQkj3eixBYUnApfSdMKxIvR1ymXcfJhMjvie84ONkFtn
-	 p3ISzm+5qMhcOhsdwfBwLyupmUvhOyVX1jtBwrNd8ROXYeGrX9lwTg3PKGJusf7Vjul4i
-	 aFqiyTay/0UP8HN836rJZHlFduYQaI3H6ABHB0eKBAMGVHnt6VPibhqN+j7QZO6N1uZuS
-	 Nl1caa+7uSEqxMUg8xQUPm5iRlMpe21Z9sTLln+uCTzCRUbidkUr3bQqKRBuhfedx+A==
+	t=1797275288;
+	b=JMQuJS/L2nnmdIfboyHWn61LRWXzg1W5bX9QGqc+z+pYdHEEEEkdPeHAuqCZCtL3Ktng
+	 /YYTjBty04yMl/Ao7hFEgMqluXCM9ALZ6MIORz0pCkjFMmGHdjiqN+SL1x1FUBclATc8B
+	 FgZ/pZDh3uefLfTXY7SO1FAoMJj/6K3lxGqDJ/tJamcNh9o8mopbE/7dEvegiLcrQ0iTD
+	 BGOL+WYsQiSjJLeT+pj0lORIKdrc4j523+YbAe9T2JcmjPDw1UuLfi2Ev5WquhMnUoeqt
+	 Lsm4mtk/TI27kD+OYVykGKJJygJ0yFnPqyFJzqemGZVqHK0wv2JinfYtlcdy9SkqCaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275189;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
-	b=d0CS0sgby0moLC6NHgf4sppBCk04o9VGbhyEAK34iEQ2YeDht5KkaASVxQ8QansIG1Hi
-	 aipAKc0mtN8bQChhnZb6rzwXVhbAVZZyV8OCDeULk9ctjIM/uQGxMmnakxpPnQzK3EuJj
-	 /Zd92EyoDBO4+h08cGxL4aCW2kxQ1RvlID/bnN8y9POkFVAYql+LBML7gDzNA1s3+mU1x
-	 tLqPhcncVj3uUjXlJu52tbsl8eimnpKawOldRMf98XAQEp+tHBGzfBPCWoXipo0jNUjJ5
-	 cdmzqRh7XOyyI9dRwX2UjDPwkD/e3rlc03BBqhUlVcYgbU3D017wNx6tdndJuobbLlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275288;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2axBCToJnnplnBfjXSu2EnuLf0Li0Jsy3RfZXskCz1I=;
+	b=2IxOVGK67qSDiVBAv5LB8ulUU6j3KI5j7D0zPG9ngisyL8LxsB836vMti7a2DwMsAmhi
+	 NLNy3aQvqB7TEHyEo6K7zPhu9nyQKdAVZSkChfnSbEWWqFcdYMo5w2SUnh0z6mT6YTYfy
+	 4DGIHFYixvLONihHq/1XvsFZADLOJc8rktiWkE/yfaizMNtSrQicHWqHxKtP+3irPIFSl
+	 9B2bJnD17waJsUEaV1bjsqLqhGLa40bleKUv6v9bRtZyQVeasaFsuXR83anVTImUwcEV7
+	 2c85vt1iN0jJwRmI3UkvnhZ3Z8VpveY074tEtrxzEMuFcmCR1EkSG9I0wLyoLxCVY7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oCBGg3RF;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H4KIjapI;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457F7606A697
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 19:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 457F7606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A9E606A31D;
+	Mon, 14 Dec 2026 19:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A9E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oCBGg3RF
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71b270fa756so1866eaf.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:06:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797275188; x=1797879988; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
-        b=oCBGg3RFftZizfqvHYKtOyi+6jUo0kmaIx3BrYWo67YvBHWmz6P/65jjXRu4kZl62b
-         0gOoWVIk6Eaxq+KSqcumWIeEvFHRS56soEmMEdMjWfzxeupjTcjOEGVjbiBOIWT6ClXa
-         nCiCsUtfsk58EcX3sR/uAEz7XZQ1w70WT+zbu4/LlALfOYoIb/4mhlCrO9ORo+zMSwiY
-         jGS4HtQqduD57X52MMBvWCPP0G9JhNKddPNLlWJM7JFp2hFbRpeoQmk/i1vlLjwclxFj
-         xg1KVZTO7zUu5R15ZGijr7qQFci2JYR+ne8BTA0gR/2y9Pyt1jo3gyuTGRDQxnfH1+HP
-         Mr4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275188; x=1797879988;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
-        b=GvqoKNMvxuQFh48EVHP/6KWlNEqG7KsG3CY4eUyyRC5AGF1MmAn7+9SlDkGRCGpWZ5
-         ku8B8svSoriLDG9VsXaN8rBqQtxcPiuxlslpA1ypoZtJ/qtZ0UI+koQXp/lizPWc0joh
-         P0cltbRoVC1JPMNDqtlR2fypOQJkxS6wasD7JPQGrUHu/HfRdGTgKwDbC9rEKeAPPutL
-         fof/MjoBSzqmuwNZ4VZgQQhnk9DHiz61Ncabtq/KqM7c9JXvt9LAvNwaDRqbez/y5pol
-         hpxHgF8zi8viz9Il9FlrwuJMbOwcnFZr0lJcnT4MiOqpPMMV4IhZ9QrLpCGOYPL+9r6W
-         ldcA==
-X-Forwarded-Encrypted: i=1; AL+hErGMTGFHAj681edSrs2IivxQpxJCrz5wANRTkbVaonoBFamaPAlLtOxASQI9zJ9n2LWqBtSaRDj6KvM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+IMVgM4Bq+oZpKvauhToIhmyUVcEn/2Xxi5z0dgi7ugpJHZiod
-	JqC1qTzIECWd2r5O5vzBnJ/2Lc1C/hW0FgRnfEeoiYQZ3zEjIcVE1y7RjlDPmu10PtHimr8KsdI
-	LQaKZjR7rOw==
-X-Received: from iokk11-n2.prod.google.com ([2002:a05:6602:830b:20b0:9c4:1f4b:e117])
- (user=vipinsh job=prod-delivery.src-stubby-dispatcher) by 2002:a4a:e70b:0:b0:71b:cf7c:6062
- with SMTP id 006d021491bc7-71c6b61545emr3637294eaf.69.1797275188017; Mon, 14
- Dec 2026 11:06:28 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:06:12 -0800
-In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=H4KIjapI
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5BA0840E023B;
+	Mon, 14 Dec 2026 19:08:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id u_fIhx3u48Gb; Mon, 14 Dec 2026 19:08:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797275281; bh=2axBCToJnnplnBfjXSu2EnuLf0Li0Jsy3RfZXskCz1I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=H4KIjapIqFGXCwZR5oQppQJnAL+Rr483L5yiLjrrn/jClVUfhP7mcZftrKFqL/Zzh
+	 eyyTdM58VxhYYWsX8P87MV6JnigOi/+/HIjYOMh7JIQN63Z+IBenHHxfYJVAWTFtk/
+	 t8V+aPQCLHnghzEKVEnGw0aRPVHNTX+sJuONrvUszRQdgG/0aPLSBVE2QBAvxFpbng
+	 h7raiA+WbQHdjEct75MP7aEWDHc/RTzjH1DYAhsqnpOJHYz5eTLoId1SjYWD5Hy4o5
+	 Anh4S7qWxXvI+ar5YowtqFQvQRmeCqfw9BPkxbs9B2sIrng9xhZKeYeYvc7yPba/Lf
+	 clOaJKf4JxUDuY0i3Ch6uW0DIt82maT90WN1a07ib4m1QX1phExFn8UI/MwcVkPSLO
+	 l5gbCD2qN2br2bDpOQy3snwi42/wEMSQUWNXInp1JiTcS3NLEjcmHoc0LHK1hHdEAk
+	 /FhYNSeQoQkAOzjMIvlkMKLjSVWzEmAzdvjsB0yjDqxOm3ts2//NzxYm+fvRJXs+rr
+	 NexXz3+FIyTFZYuxxxjRRrXXs4ksioNxlphBhJCxES/g1ncIcShgbHK5SLDUe+ZjDt
+	 7JNdAM3SzCJ+g+l8PeHVgmi6MXPxusfCWNE9eQ5cQtOWP6p9/PVWOhpGj/gAHXurQr
+	 VPu6yPuPGkfZ1UWfuFkmtPIY=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5C37F40E0284;
+	Mon, 14 Dec 2026 19:07:24 +0000 (UTC)
+Date: Mon, 14 Dec 2026 11:07:21 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Shiju Jose <shijujose2008@gmail.com>
+Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
+	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
+	Yazen.Ghannam@amd.com, mchehab@kernel.org,
+	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
+	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
+	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
+	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
+	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
+	gthelen@google.com, wschwartz@amperecomputing.com,
+	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
+	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
+	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
+	wanghuiqiang@huawei.com
+Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
+Message-ID: <20261214190721.GBayA-aZFdxZeTvuRi@fat_crate.local>
+References: <20260726212812.89266-1-shijujose2008@gmail.com>
+ <20260726212812.89266-3-shijujose2008@gmail.com>
+ <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
+ <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+ <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,64 +95,32 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261214-vfio-selftests-config-v1-2-bab31945668e@google.com>
-Subject: [PATCH 2/2] vfio: selftests: Document kernel configuration fragments
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
 
-Documentation/driver-api/vfio-selftests.rst describes how to pick and set
-up devices and run the suite, but does not mention how to configure a
-kernel with the required VFIO and IOMMU options.
+On Fri, Dec 04, 2026 at 02:04:46PM -0800, Borislav Petkov wrote:
+> Sounds overengineered and not really necessary. Lemme take a stab at
+> simplifying it.
 
-Add a "Kernel Configuration" subsection under "Running Tests" documenting
-tools/testing/selftests/vfio/config and the architecture-specific
-fragments, along with how to merge them via scripts/kconfig/merge_config.sh
-or "make kselftest-merge".
+Ok, first question:
 
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
----
- Documentation/driver-api/vfio-selftests.rst | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+both background and demand scrubbing are initiated from userspace, AFAICT,
+either manually or with tools writing into the respective sysfs nodes.
 
-diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
-index 06e1e70f4416..936babeb84fa 100644
---- a/Documentation/driver-api/vfio-selftests.rst
-+++ b/Documentation/driver-api/vfio-selftests.rst
-@@ -24,6 +24,24 @@ Running VFIO selftests requires a device bound to the ``vfio-pci`` driver.
- There are scripts in ``tools/testing/selftests/vfio/scripts/`` to help with
- setting one up.
- 
-+Kernel Configuration
-+--------------------
-+
-+The kernel configuration options required to run VFIO selftests are listed in
-+``tools/testing/selftests/vfio/config`` along with architecture-specific
-+fragments (``config.x86_64``, ``config.aarch64``).
-+
-+To merge them into an existing ``.config``, run:
-+
-+.. code-block:: sh
-+
-+    scripts/kconfig/merge_config.sh .config \
-+        tools/testing/selftests/vfio/config \
-+        tools/testing/selftests/vfio/config.$(uname -m)
-+
-+Alternatively, ``make kselftest-merge`` merges the config fragments for all
-+selftest targets, including VFIO.
-+
- Picking a Device
- ----------------
- 
+So, how about I rip out that scrubbing monitor thread and all that silly logic
+around it and let userspace handle that? Userspace can poll the sysfs nodes,
+it will know when demand scrubbing is done and when that is the case, it can
+restart background scrubbing. The kernel driver is simply executing commands
+and reports status - nothing else.
+
+Any arguments against that but for keeping the ugly logic in the kernel?
+
+Thx.
 
 -- 
-2.56.1.987.g2ec0ab4260-goog
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
