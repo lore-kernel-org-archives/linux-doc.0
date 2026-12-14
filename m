@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219400;
-	b=2ByXqOHHS2jcAtHSKEgjR2qzcvdj7ugDgDi0+VcnY+MRCox5l7mKVuIBQt+hiBpMYDTV
-	 jgbnFmdYLbspqvkWHK7RFnNoyse8H3jh6iTuk8Ii0ok2FC+aLywlKDsf+05ihEt8zR4IW
-	 ie+DJxM489UxSY7PJuUqc+0d3Gdb2E2LOO8z+OeKpFLK81fg0WPSlZYskhJbmuajmmIx6
-	 3+dZBamDyMSjZa13SQt85h9d+n6gd7e1nrUJ87RqrctF0uDIgksarg1sIiGEZfG/cinSV
-	 UhsbZKlcPthHsxGbmFxZZq8X2G0iRUx/7oiBHkeVYoEkMXBeNC/4xbAvQAqH0j6CSqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219400;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
-	b=V4lORr9tanzmAaZabTmD5yVfy+wVIzYo7oMAnufpayXI04gCYwSs8/b0e73vYDK8LsKS
-	 nQV1asTDuH8OGNEG8YeUN9P5kDpRlkWf9sYEjZa4a3DGl0s6L3B8GYUj5E+zA/CKzUlfu
-	 i4nym7sUSGMipZMrVID9wIfzXjjnlvvnVmqjDwtePKw1ZS2e4Obe081JXPRZucRUM2Kdv
-	 1GrtRPPTimod4t2GygLrOWm9KJFsAZX/8GDUwI3GUNwXRbNE4gL2llJcNhlVfFf9L2YVS
-	 d2VummJL+z0ACsU3DU43obyEwJCbgtFyiaNmqeEIPqHrkJY9tn+aiNfaU9h2DmLck+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797219457;
+	b=jVZwxlNnbdUUB5w4Bk0UK6qQT+snykI7jav2GZeSGHcsku+xDDhKWWRVVepQvNdMjrAM
+	 tAeH33tEP7WaeqkHHmYInFL1YY8FGh27RDC2dpWVLlCoFZcUUURn9v/3sPi7YTJ0ZFqeZ
+	 VtldOXv+qmxlAN8+jCuxylZNSOhpiNg8ckSJV9uGksJURiPft9jhr/DlxCcPT1R8Fyzz2
+	 4Jy0LbFbYhjgBSYLvWxgwD/sQQd6CLbsPXl64BV8uLykQb+Y7kDbNth0tYa0xovnDFIx+
+	 oax7QcyLkiiB7sVNzTljFWYfHXKFEYlBpgkf9XRwmc6vpZKGeaxaqxY2KoURdIcC2xQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219457;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
+	b=hqxUQwl8UiCY2NTqCQ1y3++0q0fbRtMh9XcaKMILlUV6oXXaxJf9lnCAhqGdcuDKLtRc
+	 yWnDfqTgvyceQrI+GSRzRo3BXLwmdEuqbUBifmWyAjMGF28kLIYI2/LP31Rn3gFJowKss
+	 VozQA66Jcbtzk4ssKnycU4tRYnO8DPWiXY77FaB95aEHOMX+XQUYI46znTFRnwhJd/s3E
+	 ZbJv/s9p5yDCQg5pq5x5wdh6XkZpOZZ8dLDgeW6FE6eeQvUzvGfFjN7YOA91n44y6tJ+z
+	 IwbFlNMr7vN8FEUyFtkYNxmgdgLXVSrOu7sLuWJ2eqO50kkNmZ4CSqqNz6Bp0vO4G3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b="2bg7HbG/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3B5606A32E;
+	Mon, 14 Dec 2026 03:37:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=2bg7HbG/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797219457;
+	b=q0knCoOOYclDe1zIJSNtIaLod+24SUWYe3cvESw/vXJDXXOiniS4g8d0SNiCuBlIE1Vm
+	 xliKjRVGpgcMrm3fZ2HHLarPdiya8EOoJBCfLyq/TfS2Hq/zNxnLunWqeUZ7KdR2cHLiA
+	 8ywOdNuu2oSNzgziprBHogW0JfQhmWX4BImqtvTrsO67rxf3Z5S+0SYeeJqVHe2Fyx/0D
+	 qU0azqhu8Mf50943lzUuOL9TdbcqAcm5PHk0ByNkjYSlkf/dVxMPVvz5G01VweO/6hDJW
+	 3WEGERlPESKShFDCLCdDfGCKht1eOb3bidNa6tE2YM2LTAKlWPTiKi1YvQQd5tQuDWg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797219457;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
+	b=pgMI8xYV/fPX2cq/IC3pKeGlnTZVbL9UQWy6/h5FilDrkfTrcDcVEPF1qQoYHs27ykFm
+	 Xl3V7tzCDa30u+UgZbQsNLJJY4noDEhgVb7Rd08KKwH4WzRuyS7iR19ulpstbw7e/wi2M
+	 c85EGHeco2+XJ3dAyP3FqJhx93F6znLYD3VaU/iNoiL6I75D3eTDQwG1sPUtTMgYpFuqE
+	 csm4rutc3Hj954eBe8/RVLhK8zhRb8Iex2/CHxafq++mq2JmD9JesdXBwFdNIhrds+P+O
+	 W7C7lYmli6Z0u1mb9CuZlWHCW92BFDdePOrSZ53K0cgWlR8oBfrCUHVthzVa7iDeExA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0868606A32C
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0868606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so6280899eec.1
-        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 19:36:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219398; x=1797824198; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
-        b=vl2kbs5ZPoDVdo7tuagLcuG/wtObxJTuEK/pdF8m0wEzTdRlyFeT2M1yfGgu7GRm2K
-         ck9NmJ2u/wCjOCGHZUqtGqErBm6GM2Hsr4TNUH1JHd53dtmq+TwQaujDh5ygvnFbEvnK
-         dNqOT76eH2KISJUet7HSlx5UDAmiW41hQE1Hk+2YDEwG6zQneOnkEF1kLPn4tu7yFQ0o
-         /+OBdfRmEZzfFcreMD8IKj9vtwjr2P9lUAYVeZjcIwoJ3E7uq0+bafoya65f1osKfsp6
-         yiXDFFak7z5R5ZCOJXU5txiimnRfcOLRIII2/u+Kl5xGt27XRb0erCC/PvgbEvSsykts
-         XuHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219398; x=1797824198;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
-        b=z4qrUcGGPPftIB2ceqTEHzhfhPTFBWu/rd8PiW+0amNLHPpUwxuHhbx8v62gi1+dk3
-         rF6MBcqhRF+LgUWqWZ9OKJHSScmNtDMGdp121XofCnTxaMrPFOnZOrS49+tbfoTpW10i
-         Bs0fXB4yG+08/OKS4A3dHEnVurx0sw/GI6oreqHeEiu05WieoHmGkwjbCYLYElqeJJGi
-         FAGJp5FXPlxYuUxuq1eiNoy6KfNwFn+s5J3ZUp/zLYTMrNlMzNp3uIiXIqZW6R+a+0jV
-         ljKbWbsuKI0+/zYgghiSKdw1bj76f2Au6WVDfQ77/S1x2SeZB+OV8olPb6jBqyA7b1Co
-         8Qyg==
-X-Forwarded-Encrypted: i=1; AL+hErF98PVvOCN5YhXqfW7rgCZMDeGc55hASn6dsFC3vie9k1G2Dlco3fJ2Hlh97Y6LyDYvMoA2W5BaWws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88QDI29evd648ouwrdYvOj/eZa0NyudbGL8jkexBWJdD2ZElr/
-	3fw7NQLiQrltkQVTjGYOz27YbEcxAeuXPY/m+EC/NsqTL4bfFnar/Jrj
-X-Gm-Gg: AZFdTZeeLlHhmqVjb/EAw53mjhN+SztZuL3mY/VexhBS5eozeZlZ4AZ92WoL/qkBLXd
-	5pdEEQuElfTxdn9ZAJ3RRQTHPLu3UiBEVGBcdNuoYRNmgM/NPg8OjF3ApY6epJOGX10faAqPjsU
-	T7zdTYWAeyieEG3hxyFy3gWVCdzcMMtI6DgXdLIYI+1LdmVY64a+dkNBdbsgg7MoJkTP6Gc9l63
-	aQm/BUe3UIMqqsQdMxWdklDE6Lsa48uRXG9cxsxLmB8LJi+7bZJOd214PSssEth8NmPRyW9DV77
-	td5wXFinkRg2w12z8W5rGkeBGc7wLt5zn9gAFteu+ktyoBhOJUaIlUG121NS9zSpP4aBTAz8K0Y
-	51EBZc+jlJsw/SjjfSsUV2k3wd7c93UaMTUTY01yj+iKEZX07UruJzF4PduCE5mYXEFqOPftXdj
-	3BsWbbXmqlDrZ0Xe3anowIsh2++mh7qT/XRoFtKm1cdjRhRoB7osSVC/+Bt1Gs9AMckKqw3aWiv
-	oN58TRy2ScInCpbBDhnqWLkDRNPGmrGFmtH15PQDSvIovAR3RGtsmpIfGPcs1lPLzT9FdD9vZup
-	9+dS06B0asXGjX6eMjIZaDU=
-X-Received: by 2002:a05:7300:72cf:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389fc953580mr6486467eec.29.1797219398193;
-        Sun, 13 Dec 2026 19:36:38 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dc8e5sm22250430eec.21.2026.12.13.19.36.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:36:37 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:36:33 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: tsubakui39@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] platform/x86: bitland-mifs-wmi: Export notifier
- registration
-Message-ID: <ax9hyuteZftNCEZs@qby-laptop>
-References: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
- <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D8A681F01566;
+	Mon, 14 Dec 2026 03:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1797219457; bh=qCNr8TbbvI8SJ1V+yOyz0j/IE8y/1OwUbsJFVqVyA1w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=2bg7HbG/YBC1kiF6P9B0HwUhscL55sqEP4SCQf6wAKEXKq8N6W00Z1vrS9cDgnRzY
+	 TCqDVOAXxsbQYCTUaU8dEScHHCzFWajUvizSvKj56+u6ysJzsSmwy38s/I9hfpGFDe
+	 OZy/QpBi6NRofCCKuk1tsIV42XVpdVv4QTyUrOgI=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 60E9F53905;
+	Mon, 14 Dec 2026 03:37:36 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Mon, 14 Dec 2026 11:37:34 +0800
+Subject: [PATCH v4 4/4] ALSA: docs: document the mixer_range USB audio
+ parameter
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,159 +78,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-sound-rfc-v4-4-80db4d88122d@linux.dev>
+References: <20261214-sound-rfc-v4-0-80db4d88122d@linux.dev>
+In-Reply-To: <20261214-sound-rfc-v4-0-80db4d88122d@linux.dev>
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Chris Chiu <chris.chiu@canonical.com>, 
+ zhanjun@uniontech.com, kernel@uniontech.com, 
+ =?utf-8?q?=C3=89tienne_Robert?= <etiennerobert33@gmail.com>, 
+ Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797219453; l=2848;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=HfSD7Sqglv64XXRFRlSPgGHmf76/qTnA6r/xM6C+NeY=;
+ b=JIla+bGG6XkG1qtfera9hZPq1TeLXW+1apz06L3xBdBo/pJdh/hbeW51Ds8u3WwtoHet6uVFX
+ xECcyMHPBsICt/48mTK+Uk2cqGAYIiKQvsB785jOZaE57zyua5frxIQ
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-On 26/12/14 01:31AM, Miqi Zhang via B4 Relay wrote:
-> From: Miqi Zhang <tsubakui39@gmail.com>
-> 
-> The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
-> used on laptops that control platform profiles through a separate WMI
-> interface. bitland-mifs-wmi already handles the event device
-> independently of the control interface.
-> 
-> Move the notifier action types into bitland-mifs-wmi.h and export
-> devm_bitland_mifs_register_notifier() under the BITLAND_MIFS_WMI
-> namespace so other drivers can subscribe to events directly.
-> 
-> Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
-> ---
->  MAINTAINERS                             |  2 +-
->  drivers/platform/x86/bitland-mifs-wmi.c | 33 ++++++++++++++++++---------------
->  drivers/platform/x86/bitland-mifs-wmi.h | 24 ++++++++++++++++++++++++
->  3 files changed, 43 insertions(+), 16 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba7650cb86b..87a84141d7f 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23697,7 +23697,7 @@ M:	Mingyou Chen <qby140326@gmail.com>
->  M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
->  L:	platform-driver-x86@vger.kernel.org
->  S:	Maintained
-> -F:	drivers/platform/x86/bitland-mifs-wmi.c
-> +F:	drivers/platform/x86/bitland-mifs-wmi.[ch]
->  
->  REDPINE WIRELESS DRIVER
->  L:	linux-wireless@vger.kernel.org
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index 4aa05b8b45b..f42a3b37f57 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -17,6 +17,7 @@
->  #include <linux/device.h>
->  #include <linux/device/devres.h>
->  #include <linux/err.h>
-> +#include <linux/export.h>
->  #include <linux/hwmon.h>
->  #include <linux/init.h>
->  #include <linux/input-event-codes.h>
-> @@ -39,6 +40,8 @@
->  #include <linux/units.h>
->  #include <linux/wmi.h>
->  
-> +#include "bitland-mifs-wmi.h"
-> +
->  #define BI_HOTKEY_CODE(id, low, high) \
->  	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
->  
-> @@ -281,18 +284,6 @@ struct bitland_mifs_event {
->  
->  static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
->  
-> -enum bitland_notifier_actions {
-> -	BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> -	BITLAND_NOTIFY_HWMON,
-> -};
-> -
-> -struct bitland_fan_notify_data {
-> -	int channel; /* 0 = CPU, 1 = GPU */
-> -	u16 speed;
-> -};
-> -
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
->  	struct mutex lock;		/* Protects WMI calls */
-> @@ -969,6 +960,20 @@ static const struct key_entry bitland_mifs_wmi_keymap[] = {
->  	{ KE_END }
->  };
->  
-> +/**
-> + * devm_bitland_mifs_register_notifier() - Subscribe to Bitland MIFS events
-> + * @dev: Device for resource management
-> + * @nb: Notifier block for the events
-> + *
-> + * Context: Process context. May sleep.
-> + * Return: %0 on success or a negative error code on failure.
-> + */
-> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb)
-> +{
-> +	return devm_blocking_notifier_chain_register(dev, &bitland_notifier_list, nb);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(devm_bitland_mifs_register_notifier, "BITLAND_MIFS_WMI");
-> +
->  static int bitland_notifier_callback(struct notifier_block *nb,
->  				     unsigned long action, void *data)
->  {
-> @@ -1108,9 +1113,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		return ret;
->  
->  	drv_data->notifier.notifier_call = bitland_notifier_callback;
-> -	return devm_blocking_notifier_chain_register(&wdev->dev,
-> -						     &bitland_notifier_list,
-> -						     &drv_data->notifier);
-> +	return devm_bitland_mifs_register_notifier(&wdev->dev, &drv_data->notifier);
->  }
->  
->  static bool bitland_is_ai_key_scancode(unsigned int code)
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.h b/drivers/platform/x86/bitland-mifs-wmi.h
-> new file mode 100644
-> index 00000000000..5220d1c3fce
-> --- /dev/null
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +#ifndef _BITLAND_MIFS_WMI_H_
-> +#define _BITLAND_MIFS_WMI_H_
-> +
-> +#include <linux/types.h>
-> +
-> +struct device;
-> +struct notifier_block;
-> +
-> +enum bitland_notifier_actions {
-> +	BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> +	BITLAND_NOTIFY_PLATFORM_PROFILE,
-> +	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> +	BITLAND_NOTIFY_HWMON,
-> +};
-> +
-> +struct bitland_fan_notify_data {
-> +	int channel; /* 0 = CPU, 1 = GPU */
-> +	u16 speed;
-> +};
-> +
-> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
-How about add a stub implementation to avoid the undefined reference
-error?
+Describe the rule format, control matching and USB volume units of the
+mixer_range module parameter. Provide an example and explain how the
+override interacts with the built-in range and minimum-mute quirks.
+
+Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+---
+ Documentation/sound/alsa-configuration.rst | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index 689eccf6a592..c6bb702a5c4d 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2296,6 +2296,38 @@ skip_validation
+     The option is used to ignore the validation errors with the hexdump
+     of the unit descriptor instead of a driver probe error, so that we
+     can check its details.
++mixer_range
++    Override the raw mixer volume range of a USB Audio Feature Unit.
++    This can be used for devices whose reported volume range includes
++    settings that mute the output instead of attenuating it.
++
++    The option accepts a comma-separated list of entries in the format
++    ``VID:PID:IFACE:UNIT:min=VALUE``.  The vendor and product IDs are
++    four-digit hexadecimal numbers with an optional ``0x`` or ``0X`` prefix;
++    the AudioControl interface number, Feature Unit ID and value are decimal
++    numbers.  The IDs can be obtained from ``/proc/asound/card*/usbmixer``.
++    The value is in USB Audio volume units (1/256 dB), not ALSA mixer steps
++    or percentages.
++
++    For example, ``mixer_range=3302:12c5:0:16:min=-14464`` sets the
++    minimum volume of Feature Unit 16 on AudioControl interface 0 of the
++    device 3302:12c5 to -56.5 dB.  It applies to the master and/or
++    per-channel volume controls of that unit, but not to other controls.
++
++    Overrides are applied after the built-in quirks.  The last matching
++    minimum override takes precedence over earlier entries.  The requested
++    minimum must be at least the reported minimum, below both the reported
++    and effective maximums, and aligned with the mixer resolution.
++    An invalid minimum is ignored with a warning.  Malformed entries are
++    ignored with a warning when the mixer is created.
++
++    Overrides are only supported for ordinary volume controls with
++    standard dB reporting and a range read during device initialization.
++    Controls with device-specific dB mappings or minimum-mute quirks
++    are left unchanged.
++
++    This option can only be set when loading the module or with
++    ``snd_usb_audio.mixer_range=...`` on the kernel command line.
+ quirk_flags
+     The option provides a refined and flexible control for applying quirk
+     flags.  It allows to specify the quirk flags for each device, and can
+
+-- 
+2.56.1
 
 
-#if IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI)
-int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
-#else
-static inline int devm_bitland_mifs_register_notifier(struct device *dev,
-						      struct notifier_block *nb)
-{
-	return 0;
-}
-#endif
-> +
-> +#endif
-> 
-> -- 
-> 2.56.1
-> 
-> 
