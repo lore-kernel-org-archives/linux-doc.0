@@ -1,64 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224267;
-	b=A0CCtSlwi6BpHyHA3nxdY6e8wW6DEacTMPMw42LOFjuXkuuw9QSIN01unynFK3yxxhci
-	 TcisAgqAQI7jcVCF7Hy66BjfQXbEUARWNha3DN/X8tirxjcz5YUp7sl8q9rte/mIFfz60
-	 Q6WTzjTFJhAtLXXeLqewHim08nZraZLVSx0gEQ0PVAIzbcc+osr95QSNOZcYiWCnxzhR5
-	 yb3y8StZl/bDPMpJxH5C7GO1eG/FLa0R4tjs+yKHi3Z/x+vEGqEodoVubf0317EgCXV5s
-	 TyImedduQY+YdAx8MQN2OPVNhbz5QX8j7LEBLZPPpSPOjS0cRln8MTVwRx+uvF0MISA==
+	t=1797224747;
+	b=h1v/ULM+mnr/dIRZ9PlEadBYkSGyAX/kIjr0vHpT+gH+PMLllvnkZ0E2TuvHjJLaY53M
+	 O8j3zHiSOG+cbdyPmAlL2tmT1Lkv4NwdjmjJHPyJtlTrINvjDL1P6/DAtOwpw6RXXp7Gx
+	 zTnGXGSNGmwJC6CFOo+hTMGEga3kVnIrGCLOJ/Qd0M+QN0/snPels/JHirib8kJuXZZPZ
+	 v0/AbK2NW2TGZhScIAlGTDB18O1yuRC0tKZYkE5D/knJqrngutthxs/C1mEsN0pe7lR+b
+	 nGxc3PQm19yYNhTBpYFpYhDLz2uSN7TXf9YGmxc03ibQcX72FHcAdbBPrNALRhR31XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224267;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=33zBTni1WwzuxPgDSyJso9bPK5Fk1O7/3weacTqbt30=;
-	b=0ZtNJ8H3CzpjrNBUc5BhXgJ7rI45ENVqezroaVg6MXirUbv1ho1hZCwdwf7r8ICDAXbU
-	 IBGCe3unT/X8LZzh7LloaorWn2OszUMKrVKMuo6D3Sf4WDH+rP0tBmNlBJPru+MuGGd9p
-	 GqFTZn+NjB0JoFHyrfEBD71bV35y22MRB5wFjjLVfMpZiCvziYMK7QijxAKE619xqvyR0
-	 I4/ob+rOvzJhkAn0oVZ621zzSUaFAcwqejDsKRQlNw/YStUv3L+5t4fHCykNQatapYawI
-	 nuEHeGzns2LMSf+gtyMaLzaML3PtJBr/TanIG3GhVKdaPnzjy/VgZmbij4YaIqjJkhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224747;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=;
+	b=zKvcybcrph/LemjGg2fIIG6FdE/+eAVu4r1L20X+3BmYnGAJCWcPsULBkEdZTj23paE2
+	 dwjWub5edIiMayzpjjX11qpYkjVdplS05fdodfvsQ0xiNEOwgpqP8pEYKYZHDSwytd0ZC
+	 OtFf+ZIsfSGWgcPgNTzZ+5UWjKSkF2tRWx1oX3pRvPb//RLzGdWuajK1RGGSyUd7v/uRl
+	 Dp45WSD3Kx7+pEZe9K5PQd1qD5Xhr/IQj0wJwxjalgMhT7pHYhvcViuHJirD36rMnXNn7
+	 UHUXqioQj6xAhc2jt3HscFA/b+Cy8CRPDGOmC9vK/aYwXvCvaSe8zJryrMqbFdjEO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hfO7I+UL;
-	arc=none smtp.remote-ip=91.218.175.147
-Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B9F606A327
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 04:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76B9F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E9F606A31D;
+	Mon, 14 Dec 2026 05:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=hfO7I+UL
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fAAEyGPMY10Qs6Z4UDDs1Q1BOXW7GyV21XGuoammpBk=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797224263; v=1; x=1797829063;
- b=hfO7I+ULJq6YXtIez3SX0AgVUdP7uUWi0vcPYEmb0nEKodGIgsxKe2WS3KVUiBCUND9B+LaA
- gkufA/XSYQgTqHiX+43pxyV2+ilGghC0MHtfSCelI9Pu2zayFO/lJrsswfgXFN1z9yPLQeLvv/5
- ipzH6bUcUQUAykQp9eUv7fDt0cK+OHYXCLL/5rlZnZF7nAvp0n06+qA7EW+yz9WGy7oFdHYL6Fm
- ake3a8eq378WrNimLH4YXpUzIDPtA+Hr7Z+y3P0cXj58veKcszwhebGV7K6YhvAmlWyndc1zGm2
- 1n1z3vJcVro1t9CJcG89T5Qt8fdZKQD+Yd4qTgwCFoP3g==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 743551d9e13678bf;
-	Mon, 14 Dec 2026 04:57:43 +0000
-X-Mizu-Trace-ID: 743551d9e13678bf
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 12:57:33 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
- documents
-Message-ID: <ax93PbuIcWfS9Y0C@wyuan.org>
-References: <20261123110637.172045-1-chenyou910331@gmail.com>
- <axFX9FWlnpyuoXUd@wyuan.org>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=pTag8zBQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=JGItmy9Lgq5tys2fL63N+XnzgzKwUlFeXO48E5Dnok0=; b=pTag8zBQw52sOQhlDznwCYB07Y
+	VuRonNejuuUOzfW2kLSGXN6LtrrlRIA3PXa1YVwtuBgggpUx/p5AjfRQYmF187gctsVbYGzL98EVD
+	RTad8OSdiACmePzaNA7/rEYJwRfk+D8TmEQFctT2t10RvWdLjjMPzzeSFxpr/ndvFJg6xPfdx2ccA
+	U6btLmhOye3pF9VULk9EouNVKJz4x2PnEv9G8aJ0hatiFvdquGUn+HFrTKtH2c2s7/BZmNfTw9als
+	FuPd5kHyEuMZFCIRl0gYBZWQg6nkUYu0v0XyZfUmzekUP6W4/xf/rk9CPnMCHnIFuVMddviP5CD/B
+	VzdwDa/w==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcyFq-003RUj-0S;
+	Mon, 14 Dec 2026 05:05:43 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+Date: Mon, 14 Dec 2026 13:05:26 +0800
+Message-ID: <20261214050526.924043-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,71 +71,286 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axFX9FWlnpyuoXUd@wyuan.org>
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On Thu, Dec 03, 2026 at 07:52:25PM +0800, Weijie Yuan wrote:
-> On Mon, Nov 23, 2026 at 07:06:23PM +0800, Chen-Yu Yeh wrote:
-> > I previously promised Jon that if no contributors stepped forward
-> > within two months, the maintainers would have to produce some results
-> > ourselves.
-> > 
-> > This series adds zh_TW translations for 13 process/ documents that had
-> > no Traditional Chinese version, and moves each one from the TODOList
-> > into the toctree of process/index.rst.
-> > 
-> > It is independent of the "resync translations with the English
-> > originals" series sent alongside it, and applies on its own.
-> > 
-> > Terminology follows the decisions in that series; whole-file
-> > terminology unification and the glossary.rst update will follow
-> > separately.
-> > 
-> > The series is based on the docs-next branch of
-> > https://github.com/kernel-zh/linux-zh_TW.
-> > 
-> > Changes in v2:
-> >  - Drop the seven labels that nothing refers to (Dongliang)
-> >  - handling-regressions.rst: display the zh_TW path in the :ref:s that
-> >    point at zh_TW labels, so the text matches where the link goes
-> >    (Weijie)
-> >  - maintainer-handbooks.rst: link to the zh_TW development-process.rst
-> >    instead of the English one
-> >  - Collect Weijie's Reviewed-by on 01, 03, 04 and 13
-> > 
-> > v1: https://lore.kernel.org/all/20261106113545.708896-1-chenyou910331@gmail.com/
-> > 
-> > Chen-Yu Yeh (13):
-> >   docs/zh_TW: process: add researcher-guidelines.rst translation
-> >   docs/zh_TW: process: add cve.rst translation
-> >   docs/zh_TW: process: add applying-patches.rst translation
-> >   docs/zh_TW: process: add maintainer-pgp-guide.rst translation
-> >   docs/zh_TW: process: add changes.rst translation
-> >   docs/zh_TW: process: add handling-regressions.rst translation
-> >   docs/zh_TW: process: add deprecated.rst translation
-> >   docs/zh_TW: process: add kernel-docs.rst translation
-> >   docs/zh_TW: process: add maintainer-handbooks.rst translation
-> >   docs/zh_TW: process: add contribution-maturity-model.rst translation
-> >   docs/zh_TW: process: add conclave.rst translation
-> >   docs/zh_TW: process: add threat-model.rst translation
-> >   docs/zh_TW: process: add maintainers.rst translation
-> 
-> To avoid excessive noise, I just leave my Review-by for the whole
-> series here,
-> 
-> Reviewed-by: Weijie Yuan <wy@wyuan.org>
-> 
-> And a few comments (nitpicks) later in each patch.
-> 
-> By the way, I'm planning to combine this series with the previous one
-> [*] for Jon to bring into 7.4-final, so I will also manually add my
-> trailer.
+The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+default.  Expose it as fan1_min, gated by the has_fan_min property
+added by the platform/surface patch (Message-ID:
+<20261213055006.1963587-1-emfox@debian.org>).
 
-If nothing else happens, I will send the merged version of these two
-series to Jon by Wednesday at the latest, to avoid getting too close to
-the merge window.
+The EC keeps its own curve; reads return the last value written.
+FAN 0x17 has no response on the tested Surface Pro 8.  Values are
+clamped to 0..U16_MAX.
 
-> Thanks.
-> 
-> [*] https://lore.kernel.org/all/20261123110637.172045-1-chenyou910331@gmail.com/
+The EC cannot read the floor back; fan1_min returns the last value
+successfully written through the attribute, and is 0 until then.  The
+floor is cleared when the driver is unbound and re-applied after resume
+or hibernation restore.
+
+Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
+clears the request.
+
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+---
+
+Changes in v4:
+- Document that the EC cannot read the floor back, in both the documentation and the code.
+Link: https://lore.kernel.org/all/20261213163100.1193405-1-emfox@debian.org/
+
+ Documentation/hwmon/surface_fan.rst |  22 ++++-
+ drivers/hwmon/Kconfig               |   7 +-
+ drivers/hwmon/surface_fan.c         | 122 ++++++++++++++++++++++++++--
+ 3 files changed, 141 insertions(+), 10 deletions(-)
+
+diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
+index 07942574c..c75c83679 100644
+--- a/Documentation/hwmon/surface_fan.rst
++++ b/Documentation/hwmon/surface_fan.rst
+@@ -5,7 +5,10 @@ Kernel driver surface_fan
+ 
+ Supported Devices:
+ 
++  * Microsoft Surface Pro 8
+   * Microsoft Surface Pro 9
++  * Microsoft Surface Pro 10
++  * Microsoft Surface Pro 11
+ 
+ Author: Ivor Wanders <ivor@iwanders.net>
+ 
+@@ -13,7 +16,9 @@ Description
+ -----------
+ 
+ This provides monitoring of the fan found in some Microsoft Surface Pro devices,
+-like the Surface Pro 9. The fan is always controlled by the onboard controller.
++like the Surface Pro 9.  The fan is normally controlled by the onboard
++controller; on devices that support it, ``fan1_min`` can request a minimum
++speed floor through the EC.
+ 
+ Sysfs interface
+ ---------------
+@@ -22,4 +27,19 @@ Sysfs interface
+ Name                    Perm    Description
+ ======================= ======= =========================================
+ ``fan1_input``          RO      Current fan speed in RPM.
++``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
+ ======================= ======= =========================================
++
++``fan1_min`` is available only where the fan node advertises support
++for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
++restores the EC default.  The EC has no command to read the floor back,
++so reading it returns the last value successfully written through this
++attribute by the driver (0 after probe or driver reload), not the EC's
++actual floor.  A floor set through this attribute is cleared when the
++driver is unbound and re-applied after resume or hibernation restore;
++both are best effort.
++No ``fan1_min_alarm`` attribute is provided: this is a control
++setting, not an alarm threshold.
++
++The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
++only ``fan1_input`` is available.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..066cef947 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
+ 	  have a fan, like the Surface Pro 9.
+ 
+ 	  This makes the fan's current speed accessible through the hwmon
+-	  system. It does not provide control over the fan, the firmware is
+-	  responsible for that, this driver merely provides monitoring.
++	  system.  On devices that support it, fan1_min can request a minimum
++	  fan speed; the firmware still owns the fan curve.
+ 
+-	  Select M or Y here, if you want to be able to read the fan's speed.
++	  Select M or Y here, if you want to be able to read the fan's speed
++	  and, on supported devices, set its minimum speed.
+ 
+ config SENSORS_SURFACE_TEMP
+ 	tristate "Microsoft Surface Thermal Sensor Driver"
+diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+index aafb4ac92..a974c7fed 100644
+--- a/drivers/hwmon/surface_fan.c
++++ b/drivers/hwmon/surface_fan.c
+@@ -9,6 +9,7 @@
+ #include <linux/hwmon.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
+ #include <linux/surface_aggregator/device.h>
+ #include <linux/types.h>
+ 
+@@ -18,15 +19,37 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
+ 	.command_id      = 0x01,
+ });
+ 
++SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
++	.target_category = SSAM_SSH_TC_FAN,
++	.command_id      = 0x0b,
++});
++
++struct surface_fan {
++	struct ssam_device *sdev;
++	struct device *hdev;
++	/*
++	 * Last value successfully written through fan1_min.  The EC has no way
++	 * to read the floor back; zero means no floor was requested through
++	 * this attribute.
++	 */
++	u16 min_rpm;
++	bool has_fan_min;
++};
++
+ static int surface_fan_hwmon_read(struct device *dev,
+ 				  enum hwmon_sensor_types type, u32 attr,
+ 				  int channel, long *val)
+ {
+-	struct ssam_device *sdev = dev_get_drvdata(dev);
++	struct surface_fan *fan = dev_get_drvdata(dev);
+ 	int ret;
+ 	__le16 value;
+ 
+-	ret = __ssam_fan_rpm_get(sdev, &value);
++	if (attr == hwmon_fan_min) {
++		*val = fan->min_rpm;
++		return 0;
++	}
++
++	ret = __ssam_fan_rpm_get(fan->sdev, &value);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -35,14 +58,46 @@ static int surface_fan_hwmon_read(struct device *dev,
+ 	return 0;
+ }
+ 
++static int surface_fan_hwmon_write(struct device *dev,
++				   enum hwmon_sensor_types type, u32 attr,
++				   int channel, long val)
++{
++	struct surface_fan *fan = dev_get_drvdata(dev);
++	__le16 value;
++	int ret;
++
++	val = clamp_val(val, 0, U16_MAX);
++	value = cpu_to_le16((u16)val);
++	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
++	if (!ret)
++		fan->min_rpm = (u16)val;
++	return ret;
++}
++
++static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
++					    enum hwmon_sensor_types type,
++					    u32 attr, int channel)
++{
++	const struct surface_fan *fan = drvdata;
++
++	if (type != hwmon_fan || channel != 0)
++		return 0;
++
++	if (attr == hwmon_fan_min)
++		return fan->has_fan_min ? 0644 : 0;
++
++	return attr == hwmon_fan_input ? 0444 : 0;
++}
++
+ static const struct hwmon_channel_info *const surface_fan_info[] = {
+-	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
+ 	NULL
+ };
+ 
+ static const struct hwmon_ops surface_fan_hwmon_ops = {
+-	.visible = 0444,
++	.is_visible = surface_fan_hwmon_is_visible,
+ 	.read = surface_fan_hwmon_read,
++	.write = surface_fan_hwmon_write,
+ };
+ 
+ static const struct hwmon_chip_info surface_fan_chip_info = {
+@@ -50,18 +105,72 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
+ 	.info = surface_fan_info,
+ };
+ 
++static void surface_fan_clear_floor(void *data)
++{
++	struct surface_fan *fan = data;
++	__le16 zero = 0;
++
++	if (fan->min_rpm) {
++		int ret = __ssam_fan_min_rpm_set(fan->sdev, &zero);
++
++		if (ret)
++			dev_warn(&fan->sdev->dev, "failed to clear fan floor: %d\n", ret);
++	}
++}
++
+ static int surface_fan_probe(struct ssam_device *sdev)
+ {
++	struct surface_fan *fan;
+ 	struct device *hdev;
++	int ret;
++
++	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
++	if (!fan)
++		return -ENOMEM;
++
++	fan->sdev = sdev;
++	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
++	ssam_device_set_drvdata(sdev, fan);
++
++	/*
++	 * Register before the hwmon device so that devres runs this after
++	 * hwmon_device_unregister(): no sysfs write can re-arm the floor.
++	 */
++	ret = devm_add_action_or_reset(&sdev->dev, surface_fan_clear_floor, fan);
++	if (ret)
++		return ret;
+ 
+ 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
+-						    "surface_fan", sdev,
++						    "surface_fan", fan,
+ 						    &surface_fan_chip_info,
+ 						    NULL);
++	if (IS_ERR(hdev))
++		return PTR_ERR(hdev);
+ 
+-	return PTR_ERR_OR_ZERO(hdev);
++	fan->hdev = hdev;
++	return 0;
+ }
+ 
++static int surface_fan_resume(struct device *dev)
++{
++	struct surface_fan *fan = dev_get_drvdata(dev);
++	__le16 value;
++	int ret;
++
++	guard(hwmon_lock)(fan->hdev);
++	if (!fan->min_rpm)
++		return 0;
++
++	value = cpu_to_le16(fan->min_rpm);
++	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
++	if (ret)
++		dev_warn(dev, "failed to restore fan floor: %d\n", ret);
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(surface_fan_pm_ops, NULL, surface_fan_resume);
++
+ static const struct ssam_device_id ssam_fan_match[] = {
+ 	{ SSAM_SDEV(FAN, SAM, 0x01, 0x01) },
+ 	{},
+@@ -74,6 +183,7 @@ static struct ssam_device_driver surface_fan = {
+ 	.driver = {
+ 		.name = "surface_fan",
+ 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++		.pm = pm_sleep_ptr(&surface_fan_pm_ops),
+ 	},
+ };
+ module_ssam_device_driver(surface_fan);
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
