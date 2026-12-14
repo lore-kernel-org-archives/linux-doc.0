@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218158;
-	b=qyinhmssWwZm3sZpOV0KKWGcW3FmFHdnim/1cX0Ry3tfcNeQ4VPOUnS0WeYt/79J2hKy
-	 f2BteHyGklWrKagj7FV10gbzw6jZuv6oBfijNKIx9VHxwQDebbVKjiskGPTqmo4Vs70tL
-	 1rvGE30AmBDF1Y/o5KrD9cs4DjTXFbjI3nOUksdFoKYY9xP51Q1KRKycPvmHycsV0upuG
-	 1MdPy63Yjtdsi96uM3jHma8p9+BS9Nz+2V7g0jL0BXqLAUFqH6qJmqQOlXmgNce8gcWTg
-	 DNwpEhDgFTv/DPUcdm8VcmJRg5WiITtJQwx/b8CYu4sjtc/1tAQsgRMWpcP8x14lroA==
+	t=1797218268;
+	b=IWTuPyQwdAxeJEoSK+ZQqqD6u8IncgIB9bBuOv40ZoZPH40ISxmuIEuqxNHP3ebYDjwm
+	 Ik+xlDJhpR/+KBBb8cVmPwUwszvuTHDmrWTfkAoAeG+QIUotQdWr597bapO3R1pkfdNCi
+	 FfzlpYTMLN8WPwlBwoD12FL4qj1bz5x94FQZMwCUZF4OH4oQidiF/RobQho5ARcnm4hk1
+	 +aYXohYMaII0MolnLf0XJSx6T+HFDw4TkEEWz60LxXXCZ/sF/jYB8ii4Eo9FkxksOABNA
+	 OG+oGNbilL+tp89o79hJIyuyG/S43v/ZA3o76L8iW7L45H8bj0W/NeGrMAI5JEYUAyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218268;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=;
-	b=HSksOHXxzz4MVGNdhU+Otzgc7QWk1zz9rVRyaLQbRkpgDYOsc5KNpC+a8KGwNZpnKLrZ
-	 NCw4kL9JRxC2ffuYTIjlOvkHccY8zJ/oAeORD6XOe9pKh01sd+CfUJEsaPLGFo6kATlze
-	 4dfSdJmrjDrRVYdwac7ZGBPQnA2LbVowGU+8EWPTt6Atj0UFtyHr48O3SlP4wMJ7y+JlT
-	 L1AgDVjv1a9YYN+7mH/P3vL9Jr47GwfYYzu6oIVsTJHGOP4sxOA/N9nK2UMlKE1U21NML
-	 NMRzU0BwQNr/OZylGjIR8iK0Nw9MDeK+MgdAM7UJZ4UI1QyYoYKMoFmWEC4q4MIibRA==
+	bh=skzSwew1/iwMCon/hJkVNsBHj4dBnJcpLzgWCviKmT8=;
+	b=lAAsuWmIN1P7mFD1UDQPcVi7iRLYYE31giNOm9IPp41QpgSceYcm9+Q8zaf9+Gd7x1ln
+	 UMVRCieyW08fCx+nDcS51MqBwFs8urzWXVOHslcd1WMMrRXrNoM/xQ9jxlHmrNnXOfVZj
+	 FtHRsu8MvI7IsYHDorbPwghls04YSZTEwdWnAGJaQxuEjEBdAfMMYjsCTKAxsg8VHXXGX
+	 unW/gwWdH1k2RW28aKAN4QOfP/Qwk22S/76rpfjUDdpTX4BsiIjbT/M7WboyIHsdHNwZT
+	 ECCtV9l944bSrv/3aA2O1XwustCcZADGWk59u/cpeUEvQEpHuPxlmjPgP/w9BkCe8iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=P3PNpW9q;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0C7606A32C
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0C7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65154606A31D
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65154606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=P3PNpW9q
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
 	by cmsmtp with ESMTPS
-	id cjBMxguGBV16IcwXcxaPVg; Mon, 14 Dec 2026 03:15:56 +0000
+	id cPVzxxVs1AR1icwZQxJYMM; Mon, 14 Dec 2026 03:17:48 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cwXcxjhdUkya2cwXcxpnbU; Mon, 14 Dec 2026 03:15:56 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1f5f6c
+	id cwZPxfYj0ZHbucwZPx9UNg; Mon, 14 Dec 2026 03:17:48 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1f5fdc
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Ez5zhwj1nUogmxwm9jkA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=_jlGtV7tAAAA:8 a=XeeZtBIlBdv8ciqBIZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=; b=FAsUBcrk6wcQ
-	C67nZ1Y9e81Gds3wp/cm8kooe2q78U6WUTx6iAdXgxeoUQpVihWj3a3f0jPbK7hJA6YgiPXflajvV
-	CB8/OXOLzK/w9CPxEQYtE8HIJpjug0eQOTGulo0r7B6JWfFB4mwE1b8jijd2Tos4muGVI2MFkLqPP
-	raY6u7cHHOIUzu3Qd7vqCzYyT29tQDe/QHQekLQOKJqAct7yR8wm4pnZWtv/Lccu8KcnlVaCwl8EX
-	fU663HfnvL9s4S6eEJxjCx5zIDdL/0yxZTFYglY3EuYoUQnM0iotLEhUwVwAfVKcr1r81FfoHoEm9
-	0HITyRgHFyD4JpNX1Yrz2A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40902)
+	List-Archive; bh=skzSwew1/iwMCon/hJkVNsBHj4dBnJcpLzgWCviKmT8=; b=P3PNpW9qqPsM
+	+gjkhcbyOFKCxNOfsK+XzbsSU6iUkuCAFviR/tfTHC4k6khAJucotKII1fhD6t09vMsbXnWwPxll7
+	0k+sIxswxDWc8Dmj+QGC41pe17DCH08SHznmDKQ/pzadrLP6pLX3xxjYZcE6b1dHyFa8VakXKbicw
+	xnZcr8rCs60HiQMatcsNgFjyQfgJ7vzBYXTVarYiHM1xpG4acrKpjS+019XdiMV2kB2o2PKtSrOlm
+	INv2lq/2lbLWVU/RbR63PwIEtUfrflKXcNEUNmCgg6phYhMdZaHkJd32nlUeNuiFfWxOXC9mssj6U
+	38Nhxte+22fBK3o5AfvTfA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36744)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcwXb-000000003NK-3POT;
-	Mon, 14 Dec 2026 08:45:55 +0530
-Message-ID: <1fe5866b-4718-4ac5-9626-d853503fb99d@roeck-us.net>
-Date: Sun, 13 Dec 2026 19:15:54 -0800
+	id 1xcwZP-0000000043n-0rs9;
+	Mon, 14 Dec 2026 08:47:47 +0530
+Message-ID: <2af16b1e-5439-47bb-9afd-cecc08590018@roeck-us.net>
+Date: Sun, 13 Dec 2026 19:17:45 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,18 +77,18 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders
- <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <20261213163100.1193405-1-emfox@debian.org>
- <sashiko-outbox-266975@kernel.org>
- <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
- <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
- <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Subject: Re: [PATCH v4 2/2] hwmon: Add Bitland EC fan driver for Lenovo
+ ThinkBook 16p Gen 2
+To: =?UTF-8?Q?Luis_Felipe_Dom=C3=ADnguez_Vega?= <ldominguezvega@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261213145730.1770845-1-ldominguezvega@gmail.com>
+ <cover.1797215076.git.ldominguezvega@gmail.com>
+ <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -133,9 +134,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+In-Reply-To: <148ea82940cfbdbedb064eb32b60956c75c26bcb.1797215076.git.ldominguezvega@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -144,43 +145,61 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcwXb-000000003NK-3POT
+X-Exim-ID: 1xcwZP-0000000043n-0rs9
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40902
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36744
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 10
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfArT+AT4ANVrspbkE0Mphjey9CM0aYZXxqKI1RdS1+fC0YWpAT0ouwPJtTGu+R0zrDC4amlsCGvNgkQVQQ7iFPMjn5T340/gcbkrZ44Y/S5Ruk+3ZIe7
- UlUcvQ9BVURMP3jd3UQBp2C6uZmtIQR1iIMD5tUL+swTEflK3Qxk9F1rkmfXr+h/FzMmmvhKSV18sXbcFyzhkxkMFMPdPWhbeH5XV0jHCPxFA18FFXo9WHuH
+X-CMAE-Envelope: MS4xfG18w/e+CprvNipoQSYAnIRoG68jafMP0JqCt0EpryRLjR1mEiScjzM61wsz87CGzS0xhyqUJupIe0YIgu1jZb/35HxOg3TTy6r+tdItK0WGidfZZToT
+ 8ZYXCIa63ODViJOsP6KK0iqFIjnPoHohG1MsyCGsR6DA+kdgk+su/gT9e4HvPpl8S16wfgfb3Fxj/DdamjeMdV1nr4s27Di92t97JcYepjMNFPIWhoS+E97Y
 
-On 12/13/26 18:59, Emfox Zhou wrote:
-> On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
->> I didn't look into the code, but does that mean that min_rpm is
->> 0 until it is set by a write into a sysfs attribute ? That would be,
->> at the very least, undesirable. I guess it can't be helped if there
->> is no means to extract it from the EC. If it can't be extracted,
->> I don't think there is a reason to use has_fan_min. Instead, just
->> document that min_rpm can't be retrieved from the EC (or that it is
->> unknown how to do it), and that the limit can and should only be
->> updated if set from userspace. Checking for has_fan_min would be
->> unnecessary / pointless in this case because min_rpm != 0 would imply
->> has_fan_min.
+On 12/13/26 18:25, Luis Felipe Domínguez Vega wrote:
+> Add a hwmon driver for the two fans of the Bitland embedded controller
+> on the Lenovo ThinkBook 16p Gen 2 (AMD). It binds to the bitland_ec.fan
+> auxiliary device that the bitland-ec platform driver creates only on the
+> BIOS and EC firmware release whose EC firmware was analysed, and uses
+> the EC RAM helpers from <linux/platform_data/x86/bitland-ec.h>:
 > 
-> After reading the code again, you are right: min_rpm is only updated
-> after a successful FAN 0x0b write, so it stays zero on devices that do
-> not support the command.  clear_floor and resume only need to check
-> min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
-> is_visible().
+>   - fan[1-2]_input reports the fan speed in RPM (EC RAM 0x8830/0x8832,
+>     big-endian, clamped at 4000 by the firmware). The EC updates the two
+>     bytes separately, so the reading is retried until the high byte is
+>     stable.
+>   - pwm[1-2] reports the current duty (0x1805/0x1804) scaled by the PWM
+>     cycle (0x1841) to 0-255.
+>   - pwm[1-2]_enable switches each fan between the EC fan curve (2) and
+>     full speed (0) through the duty overrides at 0x883E/0x883F. A lower
+>     manual duty is deliberately not offered: once an override is set,
+>     the EC firmware has no thermal fallback and only sleep or power-off
+>     clears it. Suspend, shutdown and unbinding return both fans to the
+>     EC curve; from shutdown onwards further writes are refused under the
+>     hwmon lock, so a racing write cannot leave a fan at full speed across
+>     a reboot.
 > 
-> I will send a v4 that only updates the documentation to say that the EC
-> cannot read the floor back, and that the cached value is the last value
-> successfully written through the attribute.
+> Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
+> fan to full speed raises its duty to 255 and its reading to the
+> firmware's 4000 RPM cap, and switching back returns it to the EC curve;
+> values other than 0 and 2 are rejected; unloading this driver, or the
+> platform driver while this one is bound, returns a fan at full speed to
+> the EC curve, and the driver rebinds when the platform driver is loaded
+> again. The suspend and shutdown fan reset was not tested on hardware.
+> Built with W=1 and checked with sparse and checkpatch --strict.
+> 
+> Tool use: this driver and changelog were produced by an AI coding
+> assistant, Claude Opus 5.5 through Claude Code, working interactively
+> with the submitter, who directed the work, ran every hardware test
+> above, reviewed the code and is responsible for it. Its code was moved
+> out of the platform driver of earlier versions, which Claude Fable 5.2
+> reviewed for correctness and security (its findings on suspend and
+> shutdown handling are addressed here).
+> 
+> Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
 
-Also please comment in the code itself.
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
 Thanks,
 Guenter
