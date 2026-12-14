@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797278073;
-	b=IpUryZGnTQlt52YdVLgMSAAQGgNLfULC+iLaRvJEEUb+gUynzqd+vpMUBtbFIH8Ba2Q2
-	 n2Y/TiDwPJbTtqw98n5Li7AwI47F7HS1Nbx+yNRhVMKcifMRMQAfTtyRKjdmRjkNSNbBc
-	 /hzh4dnP2f2qrk99UfsaKt4qEOgY1KHrHVW7H/mXMx04O3kbPyQRa4Vpp9uVWSqUOWJo3
-	 BlGMUnTX+X6dfhkMuUTJK1IIoQ8a9raYYGY2yxVUUx+nwZtFyj/mmRAkETUPGFnODyR3H
-	 4/sFyMMySHdMBctXAvk6jTZ8XUJatnBBc4mvbK2WZxP0cRLmvy/AzVsp/bYTmGYqmMw==
+	b=5lx4YuBoHKN4tsu5mtQZze2eDOWvgRRm1nAdMB6iJfst4xupQGzsouuXK40oBY+WfxS9
+	 aAoPNqJf9nhjTBb+c8l9D1Y8pQmXBQtsqUvuWd1O73ToKWUjnyyfR3FmqMOHvthYf+3Gd
+	 WUEP30lOZCgYarkGD1OOoGKIayz1SpxFDsi3D0WRFFFeQcHpbP1cfNDQ9LjAo8ThkEuva
+	 XRduFiV0NSNgwUJxHskmVf1Fo/kPDMgMyK2YxybIwY7XiaeAaIpDXzoSrYL+TkBwfS3jT
+	 M6Ze/kG6radwnx56bReNdnRmiYJln9gc1V6q3wTqabWC/pSxAKUGJ1HsftRQkx0EsnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797278073;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nxCVokC4ngwHvPh0R6fbJJ7ZGugniCCOip+Znyo3VsM=;
-	b=pacXOzGZnCC0QUfPq7zs/kSjqRRsFfeJBZwL2SiUTG1eLVCTXRVd/8R9AtszEET0T6wI
-	 FlJ+NF0K0lH/966VbSXD0+8fAhM6zd8TVzHQkpB/UHviMGt6ErkpFaF7CzjeKPXrYw7BU
-	 oG0UNkYOAC7TZWPptCW9AGil/Z1SZtP1kHj2LKwho/E2QqjcVbieW6ix5FUpf5gaQuf51
-	 JeNfaKFqLSgIZvsN+l+pgIaDSoN3Kf9l/QnQL5W7AVMaEXsA+99PMcU8njovAzMWiQTa1
-	 7qxNaXjFQA9txd5iUPpRiLBT8n+WD77FdCwn6RPjoX/aWpVpGKj+2lWJYO2P7nWWFoQ==
+	bh=ZPZYvfxEsAObiyT9+AaFL5ohInrjtu9sD3+5HeGV2qI=;
+	b=GUY9L2BpDovsgI2FkgBkYWY9iUckNMF1hkVGCGCmM8JbswmLZZWxLqv1gawM2Fyk1RvX
+	 UCP1I5VIauDrnyYnKvHn66+QNYffbVgaKgzDN6vAI+pTMzJedcONpwti+hw6KGY+Ns5B+
+	 5MmdPxWh+YbUtNm1tf+P+xvXw7n/2EMln7Eu+FpQ++mSs94pChB+Xw9UpCapo3UnEciMh
+	 IuVMbhyO6GB6ml8MJYb9F9F0DeIV6uqTwI8xod9linxG5s71wL0oXv/oXtC0UBiH34U4f
+	 kMyItmBrwYonkNhZlVPqRJ2162VI059OXiJbq4bK6BUgl+94vaSWMq/Xowj5AvrxUxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b="n+M+/meJ";
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aZpU3ZMh;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48ABF606A32D;
-	Mon, 14 Dec 2026 19:54:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48ABF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1FD606A337;
+	Mon, 14 Dec 2026 19:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1FD606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=n+M+/meJ
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aZpU3ZMh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797278070; bh=y9MHJJYSQrDOiOhcycfdSvCihfyvYlvTyKALaOxuqX8=;
+	t=1797278071; bh=e6fSlXtT/Fy2/v+Wx7Wn6mvKeHGClVYP3reE/rmUha8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=n+M+/meJhTDgEF3nppG5sGQ/8RrvDaCMQwHu8RR5CbC/DZKVmNfZf+IQwsaRMlgf5
-	 45uSbKejBgRlKNmncfwoudHJsbGpXSxXbrtFzf2fSVYZsiMexok4Z+r24ow3t5pp78
-	 xUUhcmBunmDMh1TzxxnG8qbvzNHYsRo35r5PDfp4Jf4bv/Lvf83ztGOznAQMS1A0+L
-	 /aPhivhuGNJObzK8suwbb9mZGXnwzQQG9Yzf4j00Y87mRB+S65i8nRDtnorhM6bvWp
-	 +ljdAFRPGexsE9biSetZQTtGMBJomwxu0UImbviYH4Ec7S/jg0ZNLbUduAa8TPiDDr
-	 ULc4PhIERn6rA==
+	b=aZpU3ZMhH1477pWfNBY2hEtN42BtfDbhGDueSGM3eWC6F2jvVnFMF0HwpBi6ZkOPH
+	 a5mwCr1hN8MSW+Yg3veQWfDpPS9jFd30Yz0kYXELeJO20v7hmNFTQS0QCY6xD11BLF
+	 IRqCyZ4Ajig+rNyt9HUsCsgrILGuqVd1MlsmOb/6LLFdaRFjBmuSg76I7VHLEFE1RF
+	 VQe4NM5/hual+xt9YuMn6bO+LSw6Z9A8Qrty9nx7XP7tgoU1U9hs0Ahl5/itcVFUEf
+	 U6CZKBGJLwj4gnFoPxzyK7V4D8JmqzrtNAQ9Fom6ci6QYpwekj7pQ4keD80l//IUwK
+	 1tmoC1Z660MVA==
 Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 62BB544C07B1;
-	Mon, 14 Dec 2026 20:54:30 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id 53AA244C0848;
+	Mon, 14 Dec 2026 20:54:31 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -69,9 +69,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 2/4] net/mlx5e: TC, match IPsec decrypted packets in postdecrypt_chain
-Date: Mon, 14 Dec 2026 20:54:16 +0100
-Message-ID: <20261214195423.1399212-3-acassen@corp.free.fr>
+Subject: [PATCH net-next 4/4] net/mlx5e: TC, allow postdecrypt_chain with IPsec packet offload
+Date: Mon, 14 Dec 2026 20:54:18 +0100
+Message-ID: <20261214195423.1399212-5-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214195423.1399212-1-acassen@corp.free.fr>
 References: <20261214195423.1399212-1-acassen@corp.free.fr>
@@ -86,233 +86,316 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Offload an ingress filter to the chain for IPsec decrypted packets when
-its chain index equals postdecrypt_chain. This does not depend on
-skip_sw. The chain supports neither the goto action nor connection
-tracking.
+TC offload and IPsec offload are mutually exclusive on a netdev. A TC
+rule and an IPsec RX rule each write the whole flow_tag. The order of
+TC and IPsec is also not aligned between SW and HW.
 
-In software, a filter of this chain is only reached through a goto
-action. In HW, decrypted packets enter the chain without one.
+A filter of postdecrypt_chain matches after IPsec decryption and keeps
+the IPsec marker in the flow_tag. The devlink param makes this order
+explicit. Let these filters coexist with the IPsec packet offload
+SA and policies.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- Documentation/networking/devlink/mlx5.rst     |  7 +-
- .../mellanox/mlx5/core/en/tc/act/ct.c         |  6 ++
- .../mellanox/mlx5/core/en/tc/act/goto.c       |  8 +++
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 72 +++++++++++++++++--
- .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  2 +
- 5 files changed, 90 insertions(+), 5 deletions(-)
+ Documentation/networking/devlink/mlx5.rst     |  6 ++--
+ .../mellanox/mlx5/core/en_accel/en_accel.h    | 34 +++++++++++++++----
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 26 ++++++++++----
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 33 +++++++++++++-----
+ include/linux/mlx5/driver.h                   | 11 ++++--
+ 5 files changed, 85 insertions(+), 25 deletions(-)
 
 diff --git a/Documentation/networking/devlink/mlx5.rst b/Documentation/networking/devlink/mlx5.rst
-index 2d96a05fbbb2..79b3217e259d 100644
+index 79b3217e259d..614f79429310 100644
 --- a/Documentation/networking/devlink/mlx5.rst
 +++ b/Documentation/networking/devlink/mlx5.rst
-@@ -164,9 +164,14 @@ parameters.
+@@ -164,8 +164,10 @@ parameters.
       - u32
       - driverinit
       - Index of the TC chain for IPsec decrypted packets in NIC mode. The
--       parameter has no effect in switchdev mode.
-+       parameter has no effect in switchdev mode. The chain supports
-+       neither the ``goto`` action nor connection tracking.
-+
-+       In software, a filter of this chain is only reached through a
-+       ``goto`` action.
+-       parameter has no effect in switchdev mode. The chain supports
+-       neither the ``goto`` action nor connection tracking.
++       parameter has no effect in switchdev mode. An ingress filter of this
++       chain matches the packets that IPsec packet offload has decrypted.
++       It can be offloaded with IPsec packet offload SA and policies. The
++       chain supports neither the ``goto`` action nor connection tracking.
  
-        The driver logs a warning when the device cannot provide the chain.
-+       It then refuses to offload the filters of this chain.
- 
-        Default value: 0 (no chain).
-    * - ``pcie_cong_inbound_high``
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/ct.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/ct.c
-index b6cabe829f19..c7ea7a6fee67 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/ct.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/ct.c
-@@ -11,6 +11,12 @@ tc_act_can_offload_ct(struct mlx5e_tc_act_parse_state *parse_state,
- 		      int act_index,
- 		      struct mlx5_flow_attr *attr)
- {
-+	if (attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT) {
-+		NL_SET_ERR_MSG_MOD(parse_state->extack,
-+				   "ct action is not supported in postdecrypt_chain");
-+		return false;
-+	}
-+
- 	return !((act->ct.action & TCA_CT_ACT_COMMIT) &&
- 		 flow_action_is_last_entry(parse_state->flow_action, act));
+        In software, a filter of this chain is only reached through a
+        ``goto`` action.
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+index 799e67d746a3..8c652dab6985 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
+@@ -225,28 +225,50 @@ mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
+ 	       mlx5e_ktls_shampo_can_merge(skb, cqe);
  }
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/goto.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/goto.c
-index 0923e6db2d0a..a6ac23972b03 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/goto.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/goto.c
-@@ -33,6 +33,14 @@ validate_goto_chain(struct mlx5e_priv *priv,
- 		return -EOPNOTSUPP;
- 	}
  
-+	/* A goto would skip IPsec decryption or go back before it */
-+	if ((attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT) ||
-+	    mlx5e_tc_is_postdecrypt_chain(tc, dest_chain)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Goto is not supported with postdecrypt_chain");
-+		return -EOPNOTSUPP;
-+	}
+-static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
++static inline bool mlx5e_offload_blocked(const u64 *num_block,
++					 enum mlx5_offload_class class)
++{
++	return num_block[MLX5_OFFLOAD_EXCL] ||
++	       (class != MLX5_OFFLOAD_POSTDECRYPT &&
++		num_block[MLX5_OFFLOAD_POSTDECRYPT]);
++}
 +
- 	if (!mlx5_chains_backwards_supported(chains) &&
- 	    dest_chain <= attr->chain) {
- 		NL_SET_ERR_MSG_MOD(extack, "Goto lower numbered chain isn't supported");
++static inline int
++__mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev,
++			       enum mlx5_offload_class class)
+ {
+ 	int ret = 0;
+ 
+ 	spin_lock_bh(&mdev->offload_block.lock);
+-	if (mdev->offload_block.num_block_accel)
++	if (mlx5e_offload_blocked(mdev->offload_block.num_block_accel, class))
+ 		ret = -EBUSY;
+ 	else
+-		mdev->offload_block.num_block_tc++;
++		mdev->offload_block.num_block_tc[class]++;
+ 	spin_unlock_bh(&mdev->offload_block.lock);
+ 
+ 	return ret;
+ }
+ 
+-static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
++static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
++{
++	return __mlx5e_accel_block_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
++}
++
++static inline void
++__mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev,
++				 enum mlx5_offload_class class)
+ {
+ 	spin_lock_bh(&mdev->offload_block.lock);
+-	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc))
+-		mdev->offload_block.num_block_tc--;
++	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc[class]))
++		mdev->offload_block.num_block_tc[class]--;
+ 	spin_unlock_bh(&mdev->offload_block.lock);
+ }
+ 
++static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
++{
++	__mlx5e_accel_unblock_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
++}
++
+ static inline int mlx5e_accel_init_rx(struct mlx5e_priv *priv)
+ {
+ 	return mlx5e_ktls_init_rx(priv);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index 9fdaece133d9..4af46b814afa 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -2589,13 +2589,23 @@ static bool accel_ipsec_should_block_tc(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 		sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN;
+ }
+ 
++/* Crypto offload leaves the ESP header on the decrypted packet */
++static enum mlx5_offload_class
++accel_ipsec_offload_class(struct mlx5e_ipsec_sa_entry *sa_entry)
++{
++	return sa_entry->attrs.type == XFRM_DEV_OFFLOAD_PACKET ?
++	       MLX5_OFFLOAD_POSTDECRYPT : MLX5_OFFLOAD_EXCL;
++}
++
+ int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ {
++	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
+ 	bool block_tc = accel_ipsec_should_block_tc(sa_entry);
+ 	int err;
+ 
+ 	if (block_tc) {
+-		err = mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev);
++		err = __mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev,
++						     class);
+ 		if (err)
+ 			return err;
+ 	}
+@@ -2612,12 +2622,13 @@ int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 
+ err_out:
+ 	if (block_tc)
+-		mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev);
++		__mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev, class);
+ 	return err;
+ }
+ 
+ void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ {
++	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
+ 	struct mlx5e_ipsec_rule *ipsec_rule = &sa_entry->ipsec_rule;
+ 	struct mlx5_core_dev *mdev = mlx5e_ipsec_sa2dev(sa_entry);
+ 
+@@ -2626,7 +2637,7 @@ void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 		mlx5_packet_reformat_dealloc(mdev, ipsec_rule->pkt_reformat);
+ 
+ 	if (accel_ipsec_should_block_tc(sa_entry))
+-		mlx5e_accel_unblock_tc_offload(mdev);
++		__mlx5e_accel_unblock_tc_offload(mdev, class);
+ 
+ 	if (sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_OUT) {
+ 		tx_ft_put(sa_entry->ipsec, sa_entry->attrs.type);
+@@ -2683,7 +2694,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
+ {
+ 	int err;
+ 
+-	err = mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev);
++	err = __mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev,
++					     MLX5_OFFLOAD_POSTDECRYPT);
+ 	if (err)
+ 		return err;
+ 
+@@ -2698,7 +2710,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
+ 	return 0;
+ 
+ err_out:
+-	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
++	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
++					 MLX5_OFFLOAD_POSTDECRYPT);
+ 	return err;
+ }
+ 
+@@ -2709,7 +2722,8 @@ void mlx5e_accel_ipsec_fs_del_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
+ 
+ 	mlx5_del_flow_rules(ipsec_rule->rule);
+ 
+-	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
++	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
++					 MLX5_OFFLOAD_POSTDECRYPT);
+ 
+ 	if (pol_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN) {
+ 		rx_ft_put_policy(pol_entry->ipsec,
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 06aaf15a6f91..395702bb751f 100644
+index ea808987e097..2683f6bc0215 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -254,6 +254,56 @@ mlx5e_tc_postdecrypt_get_ft(struct mlx5e_flow_steering *fs)
- 	return tc ? tc->postdecrypt.t : NULL;
+@@ -46,6 +46,7 @@
+ #include <net/dst_metadata.h>
+ #include "devlink.h"
+ #include "en.h"
++#include "en_accel/en_accel.h"
+ #include "en_accel/ipsec.h"
+ #include "en/tc/post_act.h"
+ #include "en/tc/act_stats.h"
+@@ -4985,6 +4986,8 @@ static bool is_flow_rule_duplicate_allowed(struct net_device *dev,
+  * same interface.
+  * Additionally, as IPsec and TC order is not aligned between software and
+  * hardware-offload, only one is allowed for a specific interface.
++ * A filter of postdecrypt_chain coexists with IPsec packet offload. It matches
++ * after IPsec decryption and keeps the IPsec marker in the flow_tag.
+  */
+ static bool is_tc_accel_check_needed(struct net_device *filter,
+ 				     struct mlx5e_priv *priv)
+@@ -4998,9 +5001,18 @@ static bool is_tc_accel_check_needed(struct net_device *filter,
+ 	return true;
  }
  
-+bool mlx5e_tc_is_postdecrypt_chain(struct mlx5e_tc_table *tc, u32 chain)
++static enum mlx5_offload_class
++mlx5e_tc_offload_class(struct mlx5e_priv *priv, struct flow_cls_offload *f)
 +{
-+	return tc && tc->postdecrypt.index && chain == tc->postdecrypt.index;
++	return is_postdecrypt_chain_filter(priv, f) ?
++	       MLX5_OFFLOAD_POSTDECRYPT : MLX5_OFFLOAD_EXCL;
 +}
 +
-+static bool is_postdecrypt_chain_filter(struct mlx5e_priv *priv,
+ static int mlx5e_tc_block_accel_offload(struct net_device *filter,
+-					struct mlx5e_priv *priv)
++					struct mlx5e_priv *priv,
 +					struct flow_cls_offload *f)
-+{
-+	return mlx5e_tc_is_postdecrypt_chain(mlx5e_fs_get_tc(priv->fs),
-+					     f->common.chain_index);
-+}
-+
-+static int mlx5e_tc_postdecrypt_attr_init(struct mlx5e_priv *priv,
-+					  struct flow_cls_offload *f,
-+					  struct mlx5_flow_attr *attr)
-+{
-+	struct mlx5e_tc_table *tc = mlx5e_fs_get_tc(priv->fs);
-+
-+	if (!is_postdecrypt_chain_filter(priv, f))
-+		return 0;
-+
-+	if (!tc->postdecrypt.chains) {
-+		NL_SET_ERR_MSG_MOD(f->common.extack,
-+				   "postdecrypt_chain is not available");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* IPsec RX rules write the CT zone and state register */
-+	if (flow_rule_match_key(flow_cls_offload_flow_rule(f),
-+				FLOW_DISSECTOR_KEY_CT)) {
-+		NL_SET_ERR_MSG_MOD(f->common.extack,
-+				   "ct matching is not supported in postdecrypt_chain");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* postdecrypt_chain is chain 0 of its own chains instance */
-+	attr->flags |= MLX5_ATTR_FLAG_POSTDECRYPT;
-+	attr->chain = 0;
-+	return 0;
-+}
-+
-+static struct mlx5_fs_chains *
-+mlx5e_nic_attr_chains(struct mlx5e_tc_table *tc, struct mlx5_flow_attr *attr)
-+{
-+	if (attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT)
-+		return tc->postdecrypt.chains;
-+
-+	return tc->chains;
-+}
-+
- /* To avoid false lock dependency warning set the tc_ht lock
-  * class different than the lock class of the ht being used when deleting
-  * last flow from a group and then deleting a group, we get into del_sw_flow_group()
-@@ -1331,7 +1381,7 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 	struct mlx5e_tc_table *tc = mlx5e_fs_get_tc(priv->fs);
- 	struct mlx5_nic_flow_attr *nic_attr = attr->nic_attr;
- 	struct mlx5_flow_destination dest[2] = {};
--	struct mlx5_fs_chains *nic_chains;
-+	struct mlx5_fs_chains *nic_chains, *attr_chains;
- 	struct mlx5_flow_act flow_act = {
- 		.action = attr->action,
- 		.flags    = FLOW_ACT_NO_APPEND,
-@@ -1341,8 +1391,14 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 	int dest_ix = 0;
+ {
++	enum mlx5_offload_class class = mlx5e_tc_offload_class(priv, f);
+ 	struct mlx5_core_dev *mdev = priv->mdev;
+ 	int ret = 0;
  
- 	nic_chains = mlx5e_nic_chains(tc);
-+	attr_chains = mlx5e_nic_attr_chains(tc, attr);
- 	flow_context->flags |= FLOW_CONTEXT_HAS_TAG;
- 	flow_context->flow_tag = nic_attr->flow_tag;
-+	/* A rule writes the whole flow_tag. Keep the IPsec marker. */
-+	if (attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT)
-+		flow_context->flow_tag |=
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+				   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
+@@ -5008,24 +5020,27 @@ static int mlx5e_tc_block_accel_offload(struct net_device *filter,
+ 		return 0;
  
- 	if (attr->dest_ft) {
- 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-@@ -1364,6 +1420,9 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 								 MLX5E_TC_FT_LEVEL);
- 			if (IS_ERR(dest[dest_ix].ft))
- 				return ERR_CAST(dest[dest_ix].ft);
-+		} else if (attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT) {
-+			dest[dest_ix].ft =
-+				mlx5_chains_get_tc_end_ft(attr_chains);
- 		} else {
- 			dest[dest_ix].ft = mlx5e_vlan_get_flowtable(vlan);
- 		}
-@@ -1400,7 +1459,7 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 	mutex_unlock(&tc->t_lock);
- 
- 	if (attr->chain || attr->prio)
--		ft = mlx5_chains_get_table(nic_chains,
-+		ft = mlx5_chains_get_table(attr_chains,
- 					   attr->chain, attr->prio,
- 					   MLX5E_TC_FT_LEVEL);
+ 	spin_lock_bh(&mdev->offload_block.lock);
+-	if (mdev->offload_block.num_block_tc)
++	if (mlx5e_offload_blocked(mdev->offload_block.num_block_tc, class))
+ 		ret = -EBUSY;
  	else
-@@ -1423,7 +1482,7 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+-		mdev->offload_block.num_block_accel++;
++		mdev->offload_block.num_block_accel[class]++;
+ 	spin_unlock_bh(&mdev->offload_block.lock);
  
- err_rule:
- 	if (attr->chain || attr->prio)
--		mlx5_chains_put_table(nic_chains,
-+		mlx5_chains_put_table(attr_chains,
- 				      attr->chain, attr->prio,
- 				      MLX5E_TC_FT_LEVEL);
- err_ft_get:
-@@ -1495,7 +1554,8 @@ void mlx5e_del_offloaded_nic_rule(struct mlx5e_priv *priv,
- 	mlx5_del_flow_rules(rule);
+ 	return ret;
+ }
  
- 	if (attr->chain || attr->prio)
--		mlx5_chains_put_table(nic_chains, attr->chain, attr->prio,
-+		mlx5_chains_put_table(mlx5e_nic_attr_chains(tc, attr),
-+				      attr->chain, attr->prio,
- 				      MLX5E_TC_FT_LEVEL);
- 
- 	if (attr->dest_chain)
-@@ -4849,6 +4909,10 @@ mlx5e_add_nic_flow(struct mlx5e_priv *priv,
- 	parse_attr->filter_dev = filter_dev;
- 	mlx5e_flow_attr_init(flow->attr, parse_attr, f);
- 
-+	err = mlx5e_tc_postdecrypt_attr_init(priv, f, flow->attr);
-+	if (err)
-+		goto err_free;
+ static void mlx5e_tc_unblock_accel_offload(struct net_device *filter,
+-					   struct mlx5e_priv *priv)
++					   struct mlx5e_priv *priv,
++					   struct flow_cls_offload *f)
+ {
++	enum mlx5_offload_class class = mlx5e_tc_offload_class(priv, f);
 +
- 	err = parse_cls_flower(flow->priv, flow, &parse_attr->spec,
- 			       f, filter_dev);
+ 	if (!is_tc_accel_check_needed(filter, priv))
+ 		return;
+ 
+ 	spin_lock_bh(&priv->mdev->offload_block.lock);
+-	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel))
+-		priv->mdev->offload_block.num_block_accel--;
++	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel[class]))
++		priv->mdev->offload_block.num_block_accel[class]--;
+ 	spin_unlock_bh(&priv->mdev->offload_block.lock);
+ }
+ 
+@@ -5041,7 +5056,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ 	if (!mlx5_esw_hold(priv->mdev))
+ 		return -EBUSY;
+ 
+-	err = mlx5e_tc_block_accel_offload(dev, priv);
++	err = mlx5e_tc_block_accel_offload(dev, priv, f);
  	if (err)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-index 3413e646d9ae..d10ba2c9bc9d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-@@ -56,6 +56,7 @@
- 			    NIC_FLOW_ATTR_SZ)
+ 		goto esw_release;
  
- struct mlx5_fs_chains *mlx5e_nic_chains(struct mlx5e_tc_table *tc);
-+bool mlx5e_tc_is_postdecrypt_chain(struct mlx5e_tc_table *tc, u32 chain);
- int mlx5e_tc_num_filters(struct mlx5e_priv *priv, unsigned long flags);
+@@ -5090,7 +5105,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ err_free:
+ 	mlx5e_flow_put(priv, flow);
+ out:
+-	mlx5e_tc_unblock_accel_offload(dev, priv);
++	mlx5e_tc_unblock_accel_offload(dev, priv, f);
+ 	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
+ esw_release:
+ 	mlx5_esw_release(priv->mdev);
+@@ -5133,7 +5148,7 @@ int mlx5e_delete_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ 	trace_mlx5e_delete_flower(f);
+ 	mlx5e_flow_put(priv, flow);
  
- struct mlx5e_tc_update_priv {
-@@ -117,6 +118,7 @@ enum {
- 	MLX5_ATTR_FLAG_CT            = BIT(6),
- 	MLX5_ATTR_FLAG_TERMINATING   = BIT(7),
- 	MLX5_ATTR_FLAG_MTU           = BIT(8),
-+	MLX5_ATTR_FLAG_POSTDECRYPT   = BIT(9),
+-	mlx5e_tc_unblock_accel_offload(dev, priv);
++	mlx5e_tc_unblock_accel_offload(dev, priv, f);
+ 	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
+ 	return 0;
+ 
+diff --git a/include/linux/mlx5/driver.h b/include/linux/mlx5/driver.h
+index 5e934ac18cc0..7964afb69f11 100644
+--- a/include/linux/mlx5/driver.h
++++ b/include/linux/mlx5/driver.h
+@@ -737,6 +737,13 @@ enum mlx5_wc_state {
+ 	MLX5_WC_STATE_SUPPORTED,
  };
  
- /* Returns true if any of the flags that require skipping further TC/NF processing are set. */
++/* Only IPsec packet offload and TC flows on decrypted packets coexist */
++enum mlx5_offload_class {
++	MLX5_OFFLOAD_EXCL,
++	MLX5_OFFLOAD_POSTDECRYPT,
++	MLX5_OFFLOAD_CLASS_NUM,
++};
++
+ struct mlx5_core_dev {
+ 	struct device *device;
+ 	enum mlx5_coredev_type coredev_type;
+@@ -791,9 +798,9 @@ struct mlx5_core_dev {
+ 		/* Protects the fields below. */
+ 		spinlock_t lock;
+ 		/* Counts accel users/rules which block TC. */
+-		u64 num_block_tc;
++		u64 num_block_tc[MLX5_OFFLOAD_CLASS_NUM];
+ 		/* Counts TC flows which block accel protocols. */
+-		u64 num_block_accel;
++		u64 num_block_accel[MLX5_OFFLOAD_CLASS_NUM];
+ 	} offload_block;
+ #ifdef CONFIG_MLX5_MACSEC
+ 	struct mlx5_macsec_fs *macsec_fs;
 -- 
 2.43.0
 
