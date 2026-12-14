@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797212299;
-	b=qw2Ri8m8NhHuhsxIZ+JnmpKPBTfiUVGOnEkG4nu48ETr2LN3XpQDPJWNwBTKhnBxz/jc
-	 vNScoPTi+I5xS9XoC6ac3KIvzMnL01tZrMLKL9A3l0jNJHbGw6rcTgC4NBqkmyQRHQYaC
-	 mYe8IL78mu+EqDfGf5SXvOWuJAM9ZObP1Ky8cX54QUUzT6QN9HuoYCGkj/RWwcFaSwwis
-	 zCsAhxM3ksxoUtiP6O9X09YeiZIY7rA7o/S5uYuxVZqPWtajmXVdgLD9+scf7ircMeBZV
-	 J8HtwHa67OD01Qz2ywgLu/tAhnTu8D09yGcVvTxguVq3oAIhE112gbLqgRulQMcFE5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
-	b=nuPgZOOizJREGEFC9K+GjrDPpxhv9V90Z4gkSJRz6rSDhuB2iki6W3ddzxDWHswZAdEz
-	 dJgNwdRqXkPWCOUIhwq3hxt0FMD6EHTE4pbqft7tSe0xtJUBI1qDdWTLBAVnDQrzwPQb7
-	 oRN5gZXerlf4QkizWFKYIa7MlUWHpCuZjpCjIHFmSpqvSYaXKHQ9oE6HeAF56Uk0gXqgj
-	 TqrVzL9QdW1IQIwnuix0znSj7B1Sr2GCZn+1v/yYbZpnuGcXDsJseeIJ81Zwh++XqQklh
-	 y+AorSycRHHLKaYkNcgeKEdkPyvOcf8j+jPAFYFwPtJSllwfOH78or9HhTt3UMhY/UA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cUEW+j8z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797212598;
+	b=CQKGcfi108Evz6pOjHINfElOXo3ooaWixH48sloID6gcl5jt7dL3itSYQDsXXi/+s6VA
+	 i+KsjvZmTv6mcrIsPzyNKoEJSysptfISQrWT6Ulu0aSAQz7m98gNr6zy/UY087HtOt+8O
+	 NEvwTUGsiYN4If1MpmYb4oP9Fjx4EpnK+0ghZ3bn/m9F5XKbdpibvMY9gi69JG4X0XYFW
+	 +lmMoQpNst9mdKjZP7Gb1RfRYDIN2PTOLGlSpY6kyy7U6EGedOpbvhCpEEfhsP9Zf/2Vc
+	 9qzCWlu1QMyLgZWPuMLqERv5ySXmYOIHpMOfdfO/qaZCe7iKh/LP7P3FK44YuGlJcfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212598;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:X-Debian-User;
+	bh=uVOclV2Se90bfVbt6E5jKhZVjN2898ITI9TYuwcOVbk=;
+	b=FHtLNCiqX1DDdp9sqbKKtwflaDIdsZ9PJvHVYovDcFlbkGGNWapeQyGvl08XNjksaSw9
+	 GZeaAo4NxgFYmOOROHNKY7SxgfDJHin4rTgwGSZpdRJvKyiiFcTeaLV8/btOKNUu0YtJY
+	 7AbvzZrkK/9PsIfva5uDwoXRuMvQoD/JCGXQKoby+/kMoqJdj0c3JD/eaUJl0u81TCRfQ
+	 UCt35b4r1GVJK4WCIUo+m+iQyV7oY5XoWbYRu7WbEq207cAnLb+taytWLccN0iJaZrkKT
+	 32WwmjvVOS+9ef5GAdNUGKjION7LhXcBUea9L5WfKDPZ+rt18Y9Cjqgz1sQw2uMaUow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=NHw2gpDf;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF79606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 01:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF79606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3DF606A31D;
+	Mon, 14 Dec 2026 01:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D3DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cUEW+j8z
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55df91cf1e0so236781cf.0
-        for <linux-doc@vger.kernel.org>; Sun, 13 Dec 2026 17:38:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797212298; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fl3cpIQ67eFA0GrosFdyUyYGqc6S19+0lrr69ZmCXbF4uFuKo4bMU0w877IS1L1VHX
-         vi8uTebeAwyggEVlqZJKmMqi0FqNCxNhT7ZhL0lkKsFzEqSvVGj5ULKUpXinR3vGNPNI
-         JxWqgT5KHTI9cqGqUQ+LUcC9FOEPfmnmwQOWwSZTMAZ9faxTsAWvsBCezqL/Cubzlj8t
-         7uEFT7cCvfmB6NvAEq+hBKdPNKoIbVCpktJ9DqmaPFaAQUqxjUDRjImVAjQfbFOLqBcf
-         mLXkpMA04jl2YmbfM9PunecBdT/s33VOzr2jb7ftfzL/KslD7LjIrruXGswZ4Acyev55
-         2Zhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
-        fh=Aw/8wLZbhDsubKBeEAxjslQcnhrLuzA9AAxVD4n63TE=;
-        b=l5k4bevbAt8fdH9EvU+P9AeAzWoZonHsLbuj7AvqXB31ISV4yRdI7Z9JP29ZocjVKg
-         r9fWV3wIROZuGvMInDBeIzi0YFeNOqS3rSC/bu/gid0nSbDWpomlCrj1vO0J7d56Eqzm
-         ZVbF+neA4cvUuHV65acarV5VM4w1zwbLRCi/nFroxtwiaeTeG83MG9uE62Tewt8pIznb
-         w/iYVKJhS3wIilP2xPuuUxgUVy5J3HR/X52FeCY7Let6hhSjee35qoGVg3m7edZ5+sAp
-         ZPTtmatIISagWNJljTe0NvDYQUC5JSSCMJ6kvLO/stRkPlqQnziiiM4bThMt6mYuZDKw
-         7alQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797212298; x=1797817098; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
-        b=cUEW+j8zgvPiURkTKCIuzDqdmrTq3J9qRm89kVZkRcgxxX4/4OlXIItidDhZ7yLIeW
-         DxQn0atbc1t0yRtXtMvr9FOZ4+QiNnM5Z0YsHUo0djUNfJhZyYEndhB3AJJvMMmAMLAO
-         mZ1vUxVt1TXULMEzY05siYxeT5LsbXZHnclW1x9Qgbqv8XmoLubakERmIjvUs8kvgDbB
-         FSnqStr5yJTsxt/qRXjiorTeiFS3ZnterclqClFuGWjHue6FOcNlmTGbeZdQqLKVUG3z
-         uk1nYZgdTuVvwi2FkV0ewYrwKpGznt5ynLkei6Zt8w7bnOYa1dvhDPpOyspgiAiLrdFL
-         Qftg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797212298; x=1797817098;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=99t1PJQXsUEIDvNYlu+9dLeOV7kcbrp8gr1DjYwvj9I=;
-        b=2WBbL2r6NTjVEPQ3HJvV96IptRF3+KxUlV+3L6i+fCHURQzN3rxLPHjW47tTJ7wpGV
-         kJfekVJEFO42Ugx5fIEJwoC9DiNFc3JgUBZXAtxduf6tyoP6YkL5TkNaWER5Hzz9QEpA
-         JvWPcOJVx4RefmaxA7MgvFp1IfcGKyucWML3ZESj9A3zEgBNTnM9vXKerneXmDmi/YDe
-         8p3hPIwgSkKs8Egl/dWf0h4YFpxAfNOjDc8NPMe4PznSYeE9aLiolAnP41OXATC88zg0
-         uTPEQAM5NcfrMxv0TR5J3Gt+pq+BYrphwXlSnH7TosJ9n7JVkOjdk/HCr/bNmSNGKeTH
-         FZhA==
-X-Forwarded-Encrypted: i=1; AL+hErGJ4vxHqefX4A8h2kAH7hsOTGejyxf500M/Y78QotKQ6qvyImra2d7QZYuj+vt2mroHGu05KOmWcVQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87hk6eE0mMg1dXlQeJLlCY6yyNlRArcU6K/1Pzr5mzw/tAwdsf
-	Ng2ii/0a3bawx55V27UmLM+UFfl8t+ceP/tN3/Kiiky38FUvKJWIM7kI0rTFStmw0dj6tqiCr87
-	x+9fDXg9bYpUMewGVf7l0PENGFjnpqQYpd++C1VUJ
-X-Gm-Gg: AZFdTZfDrIqg9LfUrVbfMObDtoNH8I+YrHzGa+Z4CLDUI/ErKyVzxoC67epmTfkgntf
-	g88zdP5lcWGRi6Z1b/KVfLZUHc7C8OvLZ/cXwvUdZSTSZ0c/cEa0gk09AP7TS/qjBN4R9P0aGYo
-	g7BCvFldxa30TZFJlBOIjMJytbGIoODSb8ngULIGyxaj9gXz8od9j3qUL6XZ5AnF/EKRgwtUFGf
-	h4fiqSAG5cIa7q91eVoTDhUh72byUMkIBHRstY8iUFUUBuxsOGmpouB08NE9BsKHVn9jzpdeGzt
-	lxWileJh/S1kFxg8g6EDe/4Gun7jscWnIKyMK8CePL+se5PngDeN8XJrgRAnL3slWsq7sIXTM+/
-	tb52A/79jGBBsud+tiDj+Lgpj7BLZUMZ2Bbg3eXY95lgRCNLCKf8guqBAYKkQuPZu0s5MFAyhQO
-	rjJtE=
-X-Received: by 2002:a05:622a:1b24:b0:55e:36f3:8152 with SMTP id
- d75a77b69052e-55ea6d32195mr13386251cf.24.1797212297340; Sun, 13 Dec 2026
- 17:38:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=NHw2gpDf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:References:In-Reply-To:Subject:Cc:To:
+	From:Message-ID:Date:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=uVOclV2Se90bfVbt6E5jKhZVjN2898ITI9TYuwcOVbk=; b=NHw2gpDf/GMTbGkyH1D85Zj9ax
+	qENZUFG86CVUM+2V4Iox0SbHf7C+bT7BMWMmmCeTdOHuBR6g87ndMQZdzXDM2hqF/A7ACwN/GMWsD
+	LJgovPUg5lEXDKWEYeuMxD8Ffq8ImeRSBsmxk9Ve7mw8krMSSy4kxjxUjcYZS1q4byGWaEJLWCXFZ
+	vZFYn1gwulSr3BO05pWmxtRkvc5Le9GkkE9pkQzviIEBPcVHUSvnJ0D5s4iAzzDmHKVjls4DaO1yi
+	wC2+NdNoeg4ssMrfUY00omGyLpeeYiSaKYGmUZhNLqD+wUbkLQh7vxcwY0xPKBqPe/lBELQyPBfPM
+	hzUmv15A==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcv5r-003Kk7-2i;
+	Mon, 14 Dec 2026 01:43:12 +0000
+Date: Mon, 14 Dec 2026 09:43:05 +0800
+Message-ID: <6731e34c56e9e2c42682f4daf9b9f90d@debian.org>
+From: Emfox Zhou <emfox@debian.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+In-Reply-To: <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
+References: <20261213163100.1193405-1-emfox@debian.org> <sashiko-outbox-266975@kernel.org> <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
+X-Debian-User: emfox
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,59 +65,11 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261109080126.417161-1-irogers@google.com>
-In-Reply-To: <20261109080126.417161-1-irogers@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Sun, 13 Dec 2026 17:38:06 -0800
-X-Gm-Features: Aa3M54p_3x2lLWLch5P5DUE4ObeCzw6LOUMj0Iq51DSTQfguks3dA9Jbq2q7gG0
-Message-ID: <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
-Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
-To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Dom Cobley <popcornmix@gmail.com>, Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 9, 2026 at 12:01=E2=80=AFAM Ian Rogers <irogers@google.com> wro=
-te:
->
-> Motivation & Background
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> Currently, Linux lacks a standard perf-API compatible driver for the
-> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
-> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
-> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventing
-> integration with standard Linux perf tooling (`perf stat`, `perf list`,
-> etc.).
+I would gate both on has_fan_min && min_rpm: has_fan_min is the EC
+capability, min_rpm is whether this driver has set a floor.  Gating on
+has_fan_min alone would send FAN 0x0b with 0 on every unbind and system
+resume even when no floor was set, and can clear a floor set outside the
+driver.  The write path stays as-is, left to the core fix.
 
-Hi,
-
-Friendly ping on this v19 series after five weeks:
-https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-irogers@go=
-ogle.com/
-
-Current status:
-- Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
-- All three patches passed Sashiko review with no issues.
-- Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
-  BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
-  and another contributor independently reproduced the v18 multiplexing
-  timer starvation on BCM2712 D0 and verified the v19 fix restores the
-  100 ms polling cadence:
-  https://github.com/raspberrypi/linux/pull/7671
-
-One note: looking at the list archives, Patch 2/3 (145 KB) did not make
-it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
-message limit), though it is archived on linux-perf-users/devicetree:
-https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-irogers@go=
-ogle.com/
-
-Thanks,
-Ian
+I will send v4 unless you prefer a different guard.
