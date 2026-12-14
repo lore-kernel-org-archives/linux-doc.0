@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248010;
-	b=uECA8APZCPzCeGv7aCVYw8r3VmwU5h8HoYXqXQqiCtqPMyICDWusCgJoeWRahf8kA2X8
-	 5gi6EJK8CMZERb+jkx+zC9JVpCUsQUbOnLymJQudnECYWSJmLvqQnRt3wpPSmlXbv3n6X
-	 HbUPUEPMQV746SV6WhDRvM1Ul+vLxZRPTvPOx6r0d/P64gKusjS/1jMWkNu5elOd96fU0
-	 kJakk2uFjXmpkFwOJpL079rizi6LTohDuZxmkCYKHayjMFaxdE4CWolMZ08Y0NSPfFGOs
-	 v4VIbkgiKU6MgGIibkFdiZSYYBVpyqFRQggih1AQxSnIxkSwzBWKMMGpxwKBPmecxsg==
+	t=1797248805;
+	b=oMZneJMZhJB8dA+mVAi85rimN2tNlgWm7Ut9SHNvn55a4BBwi5Y07zgGebx0T1tr9CVf
+	 sBBuXQ8biX2Hmbt1SclgoqnsGnV4/NDQE09yIU5YsBnnwF25exTjYkaiS2xQlwDQ6fm/R
+	 vfPG3riZNya03XBdNvfjfciBMl8CVcIErMD2Y4nOf++upPCBs/g4rFapv2CVixnJtqP9R
+	 AtnguthGNKwE7/OjUHurgxrdcZ4YzVK0t8GkKS5Qrb/LnekQNvG6AtzsUxJ/OFRDYTeYg
+	 V4TEXsZQRARSH67MflC+rWHV+FbuKFEyhjZoA9XbpDc7nb+sYNhuSOriyKImU/jRCzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248010;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p3eaH5bWHWtwguC/YfSG3yLqTQV9V7Xc6RSamF+A6V4=;
-	b=UerrdpkZtp3HTPNxsx9+9LgV13R4utoEAUSh/lyVPWiZ9BvVSALO36mmC9gB6SzsS4Z/
-	 oCVhX+izZum6oxSLWmkl8PLZ+yCBbC+oGcDGu4Cb6HucH9tIJcAwMh3sNX/HEOKUfP4CJ
-	 kmJW4mNnlkyVoMmsS9z6pgcSpgz6J1Rl5O2w8V2hl8iCjEhHKUHCtrGJqtQriJM0JUa5z
-	 BAREplXSMvjwWwyFsSY7rlRvJlXRsHoVdXdzwzm15KpyogThDwUahoBIMrj4qlQmIa91p
-	 cJiN6JiOTRBm3Y2QsY/Q3z2gl6LtDqlxqJdpKt9qqBFrg6HJ0Wtx3pGuPIRR1EarPBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248805;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=00/3aUe8l34w9U4oXOMZZpc43cAzITB7K1DNRCvdm1I=;
+	b=GhYqS3GY25+ccVE0V4NPsGvha9HZSEFz84C9ffexCrS8mro2twOSNRVteFnOYV4V2Km8
+	 7qLAD5MNFOZI3ElDAoFp7giiZ6xLpEYDt3ap2UR54SWAmytoSJrIfFAm0IHZ18OvkoLqm
+	 T/babzNEjefJUtMuYXvd+yhYNl9cPIfVz3rm2QGctMGUtN6GaSuiFOgjB9Eoq94a5Y7FK
+	 25r0E/LcQje1Z49xnym/AvrEjk0mDyViKWaS2q+s3MFr73AfX1lS36OZmWyNzB0pmeNYA
+	 ePXe/PxV+MZfUPupXfKlAr6gwttZMKdZ1FdvFnOa+of0QGJ2WxPcDl0XmYtPs4twe5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGA96+36;
-	arc=none smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=mJA8OsVJ;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E556606A697
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E556606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEB8606A32F;
+	Mon, 14 Dec 2026 11:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEB8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGA96+36
-Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b74ecc7ac7so3640937b3.0
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:33:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797248009; x=1797852809; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p3eaH5bWHWtwguC/YfSG3yLqTQV9V7Xc6RSamF+A6V4=;
-        b=wGA96+36Pz0lXITvWOiG2fZ15l1/dimv8RcUzIPdVxF0qEFaQ4Ho6qg8sKOpK7GXYR
-         0Wl2VvPNKvg6eDBO3F4KOvrPn61cUH8WyV3oMf50GyTC6kux6DXGQ90sJmBxYWNM9iTA
-         kdRnumkwUMXWDMHVRiEzKXMbJfbSztx9677VAUmXbTHAfdJbu+3KetnDgcHJP2Bl5EF6
-         c9ChHKSIiebyaUTL8jVYiznGFsXtvYYPnDAKtjZIONtJ+mt26j1lORK9h5zNU33TX2aE
-         qLrmU5svS5bKN3sbhvxQ/eCfSaCjknNg8A/twB3YShAEhtlkVXLXICEw949NQ6ljJJCL
-         1LnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248009; x=1797852809;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p3eaH5bWHWtwguC/YfSG3yLqTQV9V7Xc6RSamF+A6V4=;
-        b=vrV0lbTcg40KTkiATuNORqsu6TRjxWX+odtlB3DtbSwexDOt78ppaGAFRQ026mZWKX
-         4jc5euD+HfyqtYsqGcYUt/aNF8/Q7GkvbHYy53NSc+scX4Z2fkwl1XKjZEWsriSMK85d
-         JG2FlP4oHS9HEH+x4FElJuMUdiPJGfMxB9YHXTvsnnmVIkyEXBdFDrZhupgd/kA9hJg+
-         ySsNvUm1UMDKSKh8eXPa4gv5YVQR3HOXD6pMeCGjsLQ8KdnZ4RCx181CEHnkHgxNqTGY
-         bLraWdIk1GQgK3c1sxaFo0NAVxp8A3AlPQHiubRgUlT4mEcCASG3MajST6weVR8hmmcE
-         ZgbA==
-X-Forwarded-Encrypted: i=1; AL+hErFAOtZMkgwO/sGH+A0GPw0Q6Kqn91CcucDmSpf9lJZO+SF2+WfJ9+/+jUu0XtNE5rsBW4/B09Ov7a4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjZEwJzftDSyApCgGotfPVdsCbaMAXAhuvkArMVqPb6vIzfAmd
-	PvdQ7WFLahn0sqrSZPubw1AJhKNhhULjUDRs+b6LgccRSI1KAoPmbEtC
-X-Gm-Gg: AZFdTZeGHLo//Pq1r4/Iu+Ogqndkl9kCFRMrUTZ4XuQBOkitF0nnSLvXSyVfZiaXaEd
-	5B8rNZaCyumsUPyq48rDXDR5z45uj+966DW8+rFbk33oCRLdt4hebtkXypCOqXh20eDg32oB+9q
-	yFAL03RP6Miql+n5P65nNDeoloWxvmxSeQI//lob3Uj8JlOiMqXWaRZf89YvbCbUUPIJyipIYX8
-	hpoAossmKdjPHrtZVrp1woqoMTVBMBBqweIwmf+FJIWimLsGcwYXqT76kv70A0iCE3Ei/POtC2n
-	AUd9isDSQYNmso9HCJk6IUE3LM+Q6TMlwyMa7fJhuU/szaqrUkmrgNCfEWi6fyyrOcexATIYDzy
-	k1y4Q4MZq1nDKPYxmToxw1H4nv/f64xV8E0l9JTSxjPmAE0HQslgGwxYRCpEJ+PtZV5mNVgeOkr
-	7jCPgbkBaSf9BhoXN6pxd1aM09PDbGHcKGb0Cy3JaWMs6CCjX9w2+d1Mwa99Rr3p0DSR/6fxLJ4
-	qX5eEA8HSLkHPuunS+JbuKqVLJxKxsLTLQE//a6cqhO91m2SmNL493OHGRzeFNbjX9ijM5XNBgL
-	SsJ2MWgh8/9lrbli9ZT0UkV1aCx5eEIu+TsHN908QmR/+XoybJRRmPka
-X-Received: by 2002:a05:690e:47c7:10b0:678:fc00:8b60 with SMTP id 956f58d0204a3-68067e2c732mr1365671d50.144.1797248008393;
-        Mon, 14 Dec 2026 03:33:28 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b813533sm23614277b3.18.2026.12.14.03.33.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:33:27 -0800 (PST)
-Message-ID: <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
-Date: Mon, 14 Dec 2026 06:33:26 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=mJA8OsVJ
+Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 3ADDD800E1;
+	Mon, 14 Dec 2026 14:46:35 +0300 (MSK)
+Received: from i115078296
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id UkVcRt0aUuQ0-9hXCk6EC;
+	Mon, 14 Dec 2026 14:46:34 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797248794;
+	bh=00/3aUe8l34w9U4oXOMZZpc43cAzITB7K1DNRCvdm1I=;
+	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
+	b=mJA8OsVJWBt1nyrtHVA0TRmoG8lE+gHrw80YcuAwG081cH1C+BOMlXR5SnmToW1YC
+	 fdrz/qJngISUqv4yUjDh6CMA4rLPwd/r9IN7qmWCavnZGzupiwP3PPKaHOUMTduHnW
+	 ltNasGpNRbDu+GBkS/4YfFZj5Ca2M84fwqommgmE=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
+References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
+ <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
+ <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+User-agent: mu4e 1.10.9; emacs 31.1
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Thomas  Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Peter  Jones <pjones@redhat.com>, Helge Deller
+ <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
+ before mapping
+Date: Mon, 14 Dec 2026 14:43:08 +0300
+In-reply-to: <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+Message-ID: <86pkv484q5.fsf@yandex-team.ru>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,80 +78,34 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
- <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
- <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
 
+On 2026-12-14 at 12:01 +01, Javier Martinez Canillas <javierm@redhat.com> wrote:
 
-On 12/14/26 03:33, Hannes Reinecke wrote:
+> Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+>
+>> efifb and simplefb acquire their framebuffer apertures after mapping the
+>> framebuffer. Move acquisition ahead of mapping, so each driver claims
+>> the range before accessing it.
+>>
+>> Also check the framebuffer size against the memory resource before
+>> simpledrm acquires the aperture.
+>>
+>
+> I think is better if you split the simpledrm change as a separate patch.
+> Usually Helge merge the fbdev patches and the simpledrm change will go
+> through drm-misc.
 
-> Well, yes. But what I meant here was: we only need access to the key
-> material during DH-HMAC-CHAP runs. So in the controller structure
-> _any_ reference to the key will do, be it a 'struct key' or a key
-> serial. When using the key serial the key has a completely independent
-> lifetime from the DH-HMAC-CHAP usage; whether that's good or bad
-> depends on the use case and the current policy, I guess.
-> 
-> But I'll be reworking the key handling mechanism anyway; Eric Biggers
-> pointed out some issues with the current handling.
-> So current plan is to 'duplicate' keys for controllers (ie not just
-> keep a reference to the key but an actual copy). That allow us to
-> work on abstract keys (ie keys without a keyring), and each key
-> can then be revoked/invalidated when the controller is reset.
+Yes, will do it in v4 soon. Should I keep your Acked-by on both resulting
+patches (that will be simple mechanical split, no functional change)?
 
-Hannes,
+>> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+>> ---
+>
+> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Let me describe a use case, to see how you think it should work.
 
-A user keeps all secrets and keys (KX-HMAC-CHAP and TLS) in an
-external KMS. All hosts and storage arrays get their secrets from
-this KMS. The user changes the configuration in one place only: the
-KMS.
-
-On the host, nvme-keysd reacts to a change in the KMS. It fetches
-the new secret and updates the key in the keyring (keyctl update).
-nvme-keysd does not know which controllers use the key.
-
-When should the new secret take effect on the host?
-
-I think it should take effect at the next authentication of each
-controller that uses the key, e.g. at the next reconnect. This is
-how TLS PSKs work today: nvme-tcp looks up the PSK at each connect
-of a queue.
-
-With a copy per controller, it depends on when the copy is taken.
-If it is taken once at connect, a reconnect uses the old secret. If
-it is taken at the start of each authentication, a reconnect uses
-the new secret. Which one do you plan?
-
-Martin
-
-> 
-> But the actual details are still being worked out.
-> Will be in the next round.
-> 
-> Cheers,
-> 
-> Hannes
-
+--
+Best regards,
+Mikhail Rudenko
