@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282132;
-	b=PTOPyPsY9eWu/Omta6cNIHOuRNAaVnMkpq6PTnBj/EompRKJ/wz+I7E00R8k1UwXnr5m
-	 gSgEM0kNkVWZTbSk2XR2uZkxnIJqaDD3XE7bQClGH5DYKFsvDwLPDiskARNF27FxiGFl6
-	 w3RigysJ8YELPeyaU1T3Ohj1vg+pHkhttSNdXDL88AfM4Ww49bMurKS5f8Zo7HK4qvb2t
-	 3CdX2ncd1o4KZSqkJ9pXtPIvkGKGiRtaxpzZoP7Kvm/01veuRXVpekQN3dFHsYzGKvUnL
-	 bAaa2kenis+k0fg6XscuibeO8Fi4tCMelTa4RAUS3TAi3kHmYQYKnYHspfWDoxDht0g==
+	t=1797282134;
+	b=5L5ukPFV7zUNNaV7FxpZfxCYkzV+sFD7WKSHgeLGjp/9oDUD/HT6RMDAGgtlkxpWO8/c
+	 MqMiQ8NMZrP1eTsAxi6fGwxfnAf/yhZ+46GdHku7daZqDwCB7b2U7FLcnmoAZYzhrdM4Y
+	 cEdb/2s/VtIoV1slvaOfnuAsf96FmfYfq1rk5KcM03Drcf4aOC7Ec3t7pDNmO0Lt/Y37M
+	 tIUGabk7SsqHlw/A00cRQJs8lfRRPJ9RBQKVLM9RMeoiv0RoNslGO97f3o9z3iKv2byCs
+	 p6FGDOkDu0saNmUYvdF5IjKekiHKSwQhuTSGz3+pA2gr+eSYJYWiB+o7aJNDYMSxU3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8r5vWrjvwIy677TeZswnv1N/4k9M6NXJTjVcvRqHYso=;
-	b=A3zJfRSVod9orHhe50+kAtKhbLkcI5tPByfGTwhn1kQBFBTDT9gikZNYWoZ2BK5lesCY
-	 lvjiqixQyKuuJbZfoLs2gtavHSl6ArbsmfOO3ncemGlRJrQaSERQP73lx+zdI35OjlvSS
-	 F0kIS9YPW+1kdYFqkzv741T3AjwoaDhFJ7JziCN322FzP+QDS2cfdzHhLkUJiXVBiO6CZ
-	 R2cdNKzV1X34/LbfBlRPprICFrFROgRxFSrWT9cGuv/G1qtALPV3GoBqlX5+hzOP5YbIG
-	 IW4m3mOkpVyUPhMIXrCJfJE7XDTHqsjfzHc2m7hhbl20tyeb6yCSwaH+j/AKuSt64Tw==
+	bh=0hmwfXEA6AUnJauQdxXZwlf2fyINYmXOwMEeG9BpAA4=;
+	b=TdegirbUSyJbjYuMnNS2wiRNVUxfplj0aKsS+xXXjQx4o3FUBsu9G6XVpFVO8HeeMiom
+	 RHOrBUlGsFwTQAKY0SaJl0tHNACOg6KY3njpx8zevHdnDLteEZUhBqLc3H1XLxoyOSB2w
+	 8A/oqnnHkczpChCS1qDkab6Bh67SaOtdFfw4+gGSNF+8E0ATx6usnpdKzaME7Lk2+Ctl8
+	 RgWcJvPmxmyKhdsbP7os3+OAbcx6EgCNQT9IPmRflVtxpB7Qs0nmr4ccADWBsmSqW+F0C
+	 6PTV9qOa2AWy9kHJfCDXs0O5xree34zycJd2l1hwgzFhp325N1Kzzpz24XaI49BIxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=dp1Kof2Z;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Iw2YJoix;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DAA606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DAA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2821B606A321
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2821B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=dp1Kof2Z
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f020d0169eso701365ad.0
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:02:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Iw2YJoix
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so2578204a12.0
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:02:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797282131; x=1797886931; darn=vger.kernel.org;
+        d=everpuredata.com; s=google; t=1797282133; x=1797886933; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8r5vWrjvwIy677TeZswnv1N/4k9M6NXJTjVcvRqHYso=;
-        b=dp1Kof2ZqmVRdZJ8wHXzrUbtEyhOLgP6f0RLjzegcFlcvPBvW5+cziC6fTXdLebxv0
-         KAId0T2OzycwcIU8s/ykFvT1UkODjHrdgsaUkqzYrFEVGqAmiHhFs6UxwNlDqGtY+vrW
-         +sKYC7W9XA9syf+fVYelg7waYHzXa8GID7YfsJd0AfZc0G8vZaGzNhsn18O/GPJG6zY1
-         haEmyOMXbsq62nQ+M5WgeoepNS923UsTKfITo+v5IXqfOXMJuLXlWGIIZ8bDxBwex35M
-         ZrNA9rLXzUQpmfWW4JUsggrKcyU/GD6tzLt+08xECrNKOxBL7Wlw8cmTU4iigpsGDjs+
-         n73A==
+        bh=0hmwfXEA6AUnJauQdxXZwlf2fyINYmXOwMEeG9BpAA4=;
+        b=Iw2YJoixMkYKVy9a0+cOgsP+fd+teZVK7V0INBLRXgcvVp0SVs3BPGUHTwUp7aX0HV
+         APx5N9GYR/tvj9lPxVP15AaDjq9BgfUZf727EUR10P8LYtk4kePnzOO7cPw6OLIaRuGo
+         2YiZusY6QQXiVrB7RcjVkuAKIvc1SuvrZDpOKTePZCFjK995LFmBNxpO8Zecr/SWu65G
+         gqhUPHBWnDk4US85LrjFq/JsvpOR/RTKBk2BMGD8q9bc2hOmtowE77upopl42cA3dEFw
+         +oVI+I8B+/yc+2uRn/3/i0okIOJuMqlIE9Zlt58w4jnc/ON3vUl7ImSXICkBN77HH2oy
+         fT7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282131; x=1797886931;
+        d=1e100.net; s=20260707; t=1797282133; x=1797886933;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8r5vWrjvwIy677TeZswnv1N/4k9M6NXJTjVcvRqHYso=;
-        b=LW6R8EHMa1+uMpbl4XiyP2sxn7iXuvzpoL3sGiOOT+qEBof3yMcLLOnW8/In7BysQA
-         sF73fBRsgoHDOsqdLJtAdUbvYOIEuKrBlnYxr7p968YsIbdbm55NGHVc/SSuMeIZW3eg
-         mxVqyoni8MClBoOnUXhqeAMx7P3Y7Ll+pmRCKCkfZD7ddm5fII4XCkcIfnN1iqnAZUYf
-         6zl6WGj+l7KZEyQ8yszCw7PRILwciAfPptwpEEk3kOt9B3SyypAbWgeUbK7uaj0G7iaX
-         Qf8DLuNN8YkGboYlVduBzGPNU6MvnBNhb3JF+TBHEwp5+OXadmTcl2F9Y2v7z6TwZ18T
-         kt2A==
-X-Forwarded-Encrypted: i=1; AL+hErG73exEpFML6Za6qZxPUUqx8oUKKesEBZAmnn4Nr8pu6+jUq3WJXbL5XvHVBPsbiPe0iPntw+CMs7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMgXHx+fCpU2vsgwUe3fKWaS1Lwz2VsGWas+3Ws7wkDpmY2Ppb
-	PiUisnY4RwDjTbiJFJzrvaiEkhjhaOFs7qUHjSpxHRvonlE4UZ/EvDFzdjs2hxi8n1BUZ44beKl
-	wiplU3J2wo7CUUhWwq+Z/O0WiWLh6NOYxNSuS
-X-Gm-Gg: AZFdTZcyddVL8o5jJJVtEPSOyYApNYHC6QfuNSGWGjxyBonqhnIHj2mvkr8KEyNf6xG
-	ZwXIcruciEYLCnekThpFo2v8YoOv2e6+45SApZCnCMJFkVx/5Un0yD+V8JNtrofDqHgK794jPA9
-	CJdS6DVy3Ip41b3dDbhMWfXPbP8z+KCQJ8gJYXsRGIPd0mEmHVXFe7+cqY6O1K5FLGIwSeJFNFJ
-	n1RESpSq/RJz4LUY+8NlUK+MCv5jQxDTrB8svbnHqRZ1MQA4qNAcot2APB87/cH0zM3Dy55I/vF
-	txPGxS0A9Ue0tZbcRMOAs5Xw1yRXH3a7WiLJyIo3WBVWfcIQ8gLbhQGf5KFQAYtoRHrmQU31tLU
-	1g5wrmGpdsfj3bBpC/cF7jNyj6PnEhP1i9zdT5Fw=
-X-Received: by 2002:a17:902:fd8f:b0:2e2:dfe4:adab with SMTP id d9443c01a7336-2f4a929a35bmr60300965ad.10.1797282131082;
-        Mon, 14 Dec 2026 13:02:11 -0800 (PST)
+        bh=0hmwfXEA6AUnJauQdxXZwlf2fyINYmXOwMEeG9BpAA4=;
+        b=oWotMK0gnDo8Zrv8+RAUAn1ZwwlyWReUFB2a3jufBiOEeSwzEbINoVUZ50sLCkwJTn
+         +lmyOHPfxqNv/23HJKLMcP6ytzV7dWZmTOsn/ORMc8mFV8Ib2zXJUhI1PgkLU9NX3qcj
+         4g5QDctzGbzTKCAZXkjH2+EoEfnC52ObmZ9V7xsteoYAnDIfmwvgsJuoT4HJh/eBg/Ec
+         lQdm23lowMs+UeYVvCC56Zgb/HbEaHxox8DodSVu6q+AwBQzBGt9skrbhC1vmKhn600h
+         xe6AUummapLgVZaC33lT5JJTqkvd89/MIHQdko9eDcZ3wPoaTUtouOD241uCp7+q+BNo
+         +MiQ==
+X-Forwarded-Encrypted: i=1; AL+hErEurtPcOq4HmkO+PkrOPwIFfGYgmGREL2CGs5IElh71DeUsYOztmUBoGsbc2I13bJQGJW6zrQJpvUg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGz3igYoeRSVEEnuD1E9tTGCEy209VQOIMnhClQH2icEzexiYo
+	XlxXd14P23Jh4izRZ/zZMai6WE8BIRhSTababl+0INiiTlELe/+ZOS2w03XjzsEVXH3UMPcppV5
+	gzHhQa9k6cKyK56uTXPRvKfvm8hG+WRW952No
+X-Gm-Gg: AZFdTZdoXBd5Nk7VL5X1jsFB6jfatPzGIoFkBVE+0/z9P68IPqWDOzDMVD+pKjxe/F3
+	5TrI4YDsncX9KjVV9jlv+9Bc6OnxYIE7Ssjnl5A7i88UvpbxrYKPxrSwhGzkx95COZYvhNMJqQI
+	U0He/PNEh3swKAlPdK8KEm5GT11WQgwB8FOvdOLG6WeSHkVYzz107Azi8169nY0VVRV+GkTn9eP
+	BcRp+v67D8PdHrlGl5M7dPIHPjDcfN2VrHiajhvavK/92A0/E+fVHLC2Jtwft8QvzodG7P9opSK
+	tT1rAb+d6FkxdDrE3BUzX4kZz/x0NcslbNwKDads9Irft88T3mt2xXJMDFEuWWcs46/NLtWl1Iw
+	y92M/4ki0PAXTK2UVBADo+JeMwxlk5PPHRmCEUmo=
+X-Received: by 2002:a17:90b:4a46:b0:3b0:abb7:3fdc with SMTP id 98e67ed59e1d1-3b8ea01166emr5989036a91.60.1797282133304;
+        Mon, 14 Dec 2026 13:02:13 -0800 (PST)
 Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f4b3cb0336sm3185905ad.54.2026.12.14.13.02.09
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5b61acsm409234a91.1.2026.12.14.13.02.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:02:11 -0800 (PST)
+        Mon, 14 Dec 2026 13:02:13 -0800 (PST)
 X-Relaying-Domain: everpuredata.com
 Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 10CAC340ACC;
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 35BB03417A7;
 	Mon, 14 Dec 2026 13:01:39 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -93,8 +93,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 04/23] NFS: fall back to RPC when LOCALIO can't
- start an I/O
+Subject: Re: [PATCH v2 17/23] NFS: count an inode's requests by close
+ generation
 From: Tim Menninger <tmenninger@everpuredata.com>
 To: Jeff Layton <jlayton@kernel.org>
 Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -103,25 +103,28 @@ Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
  Randy Dunlap <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, 
  Sagi Grimberg <sagi@grimberg.me>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
-In-Reply-To: <20261211-nfs-write-congestion-v2-4-decc926ca54e@kernel.org>
+In-Reply-To: <20261211-nfs-write-congestion-v2-17-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
- <20261211-nfs-write-congestion-v2-4-decc926ca54e@kernel.org>
+ <20261211-nfs-write-congestion-v2-17-decc926ca54e@kernel.org>
 Date: Mon, 14 Dec 2026 21:01:31 +0000
-Message-Id: <179728209129.3021263.4195359232601788042.b4-review@b4>
+Message-Id: <179728209132.3021263.14181561222570164278.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=452;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=675;
  i=tmenninger@everpuredata.com; s=20261125; h=from:subject:message-id;
- bh=JTdMVLN7Z60cBqlieRvBSO27uE/RsyO7rLs9SGLQTuU=;
- b=GTlxQzQHM/i6gfg9N3rfyLIwIxDDWTT980qKLe4zrG1J4w7aqb6h/w2N/YhAx7FGclEOtyZr4
- hobqUWyYSPSA5hvpJqjvGvN+rt2iyJk7xPuNv4oEB8bypEHIum+El2Y
+ bh=y1wOa6GrhFxKzRodUbjG2tGh8VHovisJutRkFCDw6TA=;
+ b=xMDJ8x6E8OxVC0I9sqh2xJDBl/uCk7ZMJo95yHxsS2MrWP26AAoskb3WS7hPfcSS2OFR1aCXJ
+ 4lO5QQW6MWJCCeEXqaNuukOS5RwkiwcOxQsVHdeJizra4pOIwtRl9hV
 X-Developer-Key: i=tmenninger@everpuredata.com; a=ed25519;
  pk=nZPlfTnkwWNTqraxDCv+eNh7JBZRFxAoLY1xeLR6zXI=
 
-> When nfs_local_iocb_init() fails, nfs_local_doio() returns the error
-> without completing the header or putting the nfsd_file. Since commit
-> e43e9a3a3d66 ("nfs/localio: refactor iocb initialization"), that
-> happens on a GFP_NOIO allocation failure for a WRITE, or when the local
-> file has no read_iter or write_iter.
+On Fri, 11 Dec 2026 09:06:23 -0500, Jeff Layton <jlayton@kernel.org> wrote:
+> A later patch makes the return of a write delegation wait until the data
+> written before the last close() under the delegation is on the server,
+> since close-to-open consistency covers that data. The client keeps that
+> data cached past the close(), so to know when it is on the server, count
+> the requests that an inode holds, which nrequests counts, in two parts as
+> well: those made before the last close() under a write delegation, and
+> those made since.
 > 
 > [...]
 
