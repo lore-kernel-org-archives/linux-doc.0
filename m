@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281297;
-	b=KLmdnim9u4Owjv3DMW1ASlGq61T9VVssfgNAOw/vaOejR1zapHAgMWLwb+cVVCNi3JIJ
-	 GVMqW+/lkUrWHMP2hYO5QfU5Owwqgq0XQacT61RsulgNf1hwEm6F1JT3xkADduDQ5KDez
-	 mcZSj56YRSKrYtbkIJILJc87d3kRV50dZSS9lmiVWEWyPGQ7xjIV5ymAfEB9eFI3WEheJ
-	 K9eFtQUvGA+M7mhAKxbUdw5yzvEW7EBR+RjZ4hg+O7X8n9eOEzGZMBvoeLHQvjO+imrow
-	 e/Fu4l+1tD8NqviKwPHgQMxZ5nzavSmanH2dKo3SwtVwClfCIsU2ogQRfs6kEHMSMrA==
+	t=1797281368;
+	b=S7+h/UPEoTMaqdHyJOMRBxaJHMICKgQKum/KsFe1vMp99AKj/GwFYeD3/SJesJ2Pk2f+
+	 eInTT86c/cbWXVNlZJWeNmUp2Y4tYnucr44UbwU9G9HcIPZpzItfOhT+vqUeGsZ41IVMa
+	 fPewpI4p2DhaHThWmODyqKVcAZ+jR+ouFXgF+65xCMFxjLzaqFhGL4m0lIiZk/zLUkhfg
+	 dFgsp+dhEBsDd/c192505kHaV/aNW5+xizHWt3d3vqRHyErWfO1wr9tVL6xeWv7m9G3jx
+	 dzJoL+NTIJ+tq4ZRlihfKDVNa7mRnSanBWkLxvLSGJMPou/0/IKWy6aOxG/jU0QiTZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281297;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4YKCJtI0Gkm43ixam/yNSk8ptMd0E93lJxhXM5kzWbc=;
-	b=NdZww55bbHPPI2uFBEqAyxOlGxNw7B9WWbJeHtv8c1ajbwHUM2mbMB2GS4FCfFJLICGO
-	 YGmbEhB1+uTldWWeemCwkmcJsyzfD1zd2fZ8dO1h7ypxzYffidhfUIahhhQ67agxVUu4b
-	 ytHM8pLOYRWdneaVHylx39irBS7crejRxlTtjEGrTk6Yb+b5iYAR3Rpev7398+/QpCnZ9
-	 854u4hNVuGqEDWOTuM3O7w0EEuvvQikWlP4ytKwPDhmV4yebflKxKPYzWvzOf1U9WSCEl
-	 M1g5jcTJSerKyUxbPOkYbkNSDrarHxjISNzmLxYTscYQxyCtcdX/AoKyzM3nrNWuUSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281368;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lIfUeZ0kig//qrpLVIB4pLyvTiL27krmy4Hvrv+jehA=;
+	b=qVUQLqdjFEiFkw/OBs/p4EgSSg9+7bDnQm8CKyYQBo/vrbcduOUng1mxwfOnyLArrxaH
+	 MGmICkLYb3VPMshZZ0AWP7bPP+wk/MOrZAxNjyaxY//3iFp/VgBpcacUYd+n6DbxDzLiH
+	 u0ds5SRy09SE+eLy5WBQLARTeoi8cPFtSPNROGXNOicC3R9d5DCc9oXS2kC25x488kh4f
+	 F9+SdNdUOI5MjgbEfaFExuInuUmg9f/2qZDt3usa4v88lbanYkYAD+gZYqzEUXWuTTYa8
+	 lNyohgns8eYYybYHJxPYcw13H4gfi5htuqcYuU2HzxdZO750wShXn/d5Ag+VV/bsvxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYao1fGy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFlDgRkn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4AC606A33E
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 20:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E59B606A33B;
+	Mon, 14 Dec 2026 20:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYao1fGy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711551F0156B
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 20:48:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFlDgRkn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260F31F00936;
+	Mon, 14 Dec 2026 20:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281297;
-	bh=4YKCJtI0Gkm43ixam/yNSk8ptMd0E93lJxhXM5kzWbc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TYao1fGyDDhXxj94SF6XQES2xp+Ah3HPWlHU5PBYUIPKET8mWtkLNNIkemiWtX9Qk
-	 3H0fZnLR1wpSycRYtcl5DvqlNWygpRfBk1fTVYfLgVBlQwnvn3mOMkwLk62lvi12Uu
-	 VTW8T55dnRztLBuIYSufSNlIaELzeWnacldyCDxjhrWj1QFLc1Jb9F8e9bx86xT4v5
-	 Wqdby1m0zBlw82LIb72ZkicyG84J4audlzaELUG4nSN5LBHMMgoLB7+3ajcArqku+E
-	 fDAVWMZCQuEm8v8xG3745J0bLFNQEiseCLwGMc4nB1wRWcbUbMRkiDyiW/bcmOxjSo
-	 rHZo8dEIb/VEg==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a5476ed9so3137041e87.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 12:48:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEP/yAwf4NIFRUYcqHTCQE5fJ5erIb0WdAzE1d0+SjKEVsgwXMMfUdhewQfoJx5ZLT4t8MU9opuqTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEE1r+2hfYJZNRe8P1cCuqzyvxW8BQ6xHmEBl/95ptOXZXKitmz
-	/Kefm6SusuqnuI61diViQ5YfSOvkdYY3C1ONbZyfN2LWt23r4NrCUs9Psf5reXRTzdoPY7uf4FA
-	94dxrtE0tmzqdn6id4tgMdgZTS08nBmY=
-X-Received: by 2002:a05:6512:10d2:b0:5bf:b144:fcbd with SMTP id
- 2adb3069b0e04-5c518968a4cmr2314424e87.42.1797281296260; Mon, 14 Dec 2026
- 12:48:16 -0800 (PST)
+	s=k20260515; t=1797281367;
+	bh=lIfUeZ0kig//qrpLVIB4pLyvTiL27krmy4Hvrv+jehA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WFlDgRknUUUn+Oid/IxO6U32mVFKOHOGvbQ8HWOLJNn0BNqj/hKMBjUElFOWstEVN
+	 LEQYsGOtNm3nXpaJq3yG8LmEliLtSAUkmnon6ZZ/Tdm/bb+A5wblvl2mKSxVXEVzpC
+	 xF8BNkvkkPaGjfDUnTlgcABvuBM2ILI/WO7ypQCKiEp6ZaqyqakXvdQel4/aUqL6xt
+	 SEIjGzxx5Wa0CsQq7lBX6hmVfzaA/XyU1MLpy3hNmM7pK7qUudLaU6rhZ8uYw9vBCv
+	 AvqpI0Rl1j6VIsgwmHkVrYohDnDUTmePRkCnjOmnrip/ckzepldRsUguuKB0pixRxt
+	 pdVodMSmgd1dw==
+Subject: Re: [PATCH net-next] docs: net: fix claim about ndo_features_check
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ linux-doc@vger.kernel.org
+Date: Mon, 14 Dec 2026 20:49:26 +0000
+Message-ID: <179728136665.3136.2686020293356216816@kernel.org>
+In-Reply-To: <20261210204719.1097647-1-mmyangfl@gmail.com>
+References: <20261210204719.1097647-1-mmyangfl@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,44 +63,94 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-cs75xx-gpio-parent-irq-v1-0-3df4e9476594@gmail.com> <20261213-cs75xx-gpio-parent-irq-v1-1-3df4e9476594@gmail.com>
-In-Reply-To: <20261213-cs75xx-gpio-parent-irq-v1-1-3df4e9476594@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 14 Dec 2026 21:48:01 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmgt+Eh+rsN8U2O37vZHDK=ppfsrb9L6VzHOram4nM+jw@mail.gmail.com>
-X-Gm-Features: Aa3M54qixfFgPOSkGyEGcNJfcp4wyxUDbjxnCUu2Z9pvsT38cTCLxMt__ZOKS4g
-Message-ID: <CAD++jLmgt+Eh+rsN8U2O37vZHDK=ppfsrb9L6VzHOram4nM+jw@mail.gmail.com>
-Subject: Re: [PATCH RFC 1/2] gpio: Allow gpiolib to request a dedicated
- cascade IRQ
-To: filipp.dunsky@gmail.com
-Cc: Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Fil,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-thanks for your patch!
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On Sun, Dec 13, 2026 at 8:42=E2=80=AFPM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> +       if (gc->can_sleep || girq->threaded || girq->parent_handler ||
-> +           girq->per_parent_data || girq->parent_handler_data ||
-> +           girq->num_parents !=3D 1 || !girq->parents || !girq->parents[=
-0] ||
-> +           girq->first || gpiochip_hierarchy_is_hierarchical(gc) ||
-> +           !(girq->chip->flags & IRQCHIP_IMMUTABLE))
-> +               return ERR_PTR(-EINVAL);
+- [Medium] The new paragraph in Documentation/networking/netdev-
+  features.rst says "direct transmitters such as pktgen and netpoll…
 
-All other things aside this if-clause is completely unreadable, create a st=
-atic
-bool helper function that check all conditions one at a time, with
-explanations about each bail-out criteria.
+--
 
-This code is supposed to be read by humans and this isn't human-readable.
+docs: net: fix claim about ndo_features_check
 
-Yours,
-Linus Walleij
+This patch rewords the netdev-features documentation so it no longer says
+ndo_features_check is called for each skb before ndo_start_xmit. It adds a
+paragraph saying drivers must enforce hardware limits in ndo_start_xmit,
+because direct transmitters and software GSO output can skip the check.
+
+> diff --git a/Documentation/networking/netdev-features.rst b/Documentation/networking/netdev-features.rst
+> index f9e1f3921f537..46491fae13757 100644
+> --- a/Documentation/networking/netdev-features.rst
+> +++ b/Documentation/networking/netdev-features.rst
+> @@ -83,11 +83,17 @@ bit in ``ethtool_ops::op_needs_rtnl``. The ethtool core then keeps
+
+[ ... ]
+
+> +ndo_start_xmit must enforce hardware limits itself: direct transmitters
+> +such as pktgen and netpoll bypass ndo_features_check, and skbs produced
+> +by software GSO segmentation are not checked again. Driver must handle any
+
+[Severity: Medium]
+Is the part about netpoll accurate? netpoll does seem to call
+ndo_features_check. What it skips is acting on the result.
+
+net/core/netpoll.c:netpoll_start_xmit() {
+    ...
+	features = netif_skb_features(skb);
+
+	if (skb_vlan_tag_present(skb) &&
+	    !vlan_hw_offload_capable(features, skb->vlan_proto)) {
+		skb = __vlan_hwaccel_push_inside(skb);
+		...
+	}
+
+	status = netdev_start_xmit(skb, dev, txq, false);
+    ...
+}
+
+netif_skb_features() is a wrapper around __netif_skb_features(skb, true).
+That function always calls the driver's callback when one is provided:
+
+net/core/dev.c:__netif_skb_features() {
+    ...
+	if (dev->netdev_ops->ndo_features_check)
+		features &= dev->netdev_ops->ndo_features_check(skb, dev,
+								features);
+    ...
+}
+
+So the callback runs on every netpoll skb. The result is only used to
+decide on software VLAN tag insertion. None of the GSO, checksum or
+linearization fallbacks from validate_xmit_skb() are applied, so a TSO or
+HW_CSUM bit that the driver withdraws is ignored.
+
+The pktgen claim is also only partly true. In start_xmit mode,
+pktgen_xmit() calls netdev_start_xmit() directly. In queue_xmit mode it
+calls dev_queue_xmit(pkt_dev->skb), which goes through validate_xmit_skb()
+and ndo_features_check.
+
+The commit message is accurate when it says these paths skip
+validate_xmit_skb(). The new documentation text makes the stronger claim
+that they bypass ndo_features_check.
+
+Could the paragraph say instead that netpoll calls ndo_features_check but
+ignores its result except for VLAN tag insertion? It could also say that
+pktgen in start_xmit mode bypasses the core validation path.
+
+> +skb that reaches ndo_start_xmit, either by falling back to software
+> +processing or by dropping it safely.
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210204719.1097647-1-mmyangfl%40gmail.com
