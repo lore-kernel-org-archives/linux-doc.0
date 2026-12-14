@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205251;
-	b=WhPR/oWVXDOajIf3q+fOZURDEL1kWv2GU/9fsMSbtysYYOOCzib09zTxsGgtJQghf/Xn
-	 7PMCNyuJwTEdbZlaEsvNKupkgcFPvzamgRU41Ik0sJO+d8n6uPIk2fUAskxzmd8yTJDM+
-	 yFB+wSDMZKvrQcSz9u73uCGzuJkT5rwJaeymMGDFI/p3olBfItsUV8GW4f9jEN8WxUMyG
-	 xr38qWvC8h7C1wn8gi3J/psbyDiBj6pshzToY0nTjG7TEcMAsHZC2kJUoWzfYUPPAbfwd
-	 yhyloGxLAF/yxE3xhRosRMRwxJ1l9eKJ7tCPyLCB2kiHoFzLxJNSmhr+zt4kUsNu1Pg==
+	t=1797210604;
+	b=FHB1xpFWMxb/XmzuNEKlt9CaJXh5w1/nVpocI9Ntl83SigWvwLCN2hFlHZ8R7u/y7ZyD
+	 ch718IhCX1CaRovFZnSuyDbCYuNAuUcpStI5cjDMwRFxytlkAQ1lFBekZ5BeEikHiCIsS
+	 lqIy8qfXWWaUvP0kCBs4aUT3jkmjIEQJgDICG+vsWLHKc/ttUSHqW2FPgOsHuUjPKPOFK
+	 ZUsmHjv0RTS8QNqT8ydPmmI4oBNKqJCIdwQBrbsXHWAxXS1+EpNepP1xnHCenW7U+BPyH
+	 gdoHP1iRCPXAzGO2s+uzlPJ39nUWZUjsqakUUefUgDzqqZRaxm5129c85rLQwu+a+0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205251;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	b=QNhrACqc8PE3ja47HPdXMXrC+BVKDA4LN0X3cYkLcNnosw96GvVKuiBWHkppFumSL2uY
-	 cjAb6JIT6VgmcTW/K187WdsjrGc74blPlUGtpBYQDRU2LbEdEOqqyciTZxKr4RXLmEFVP
-	 3qQST5rbK6R+VmDUC4uWIhR61Lo/d6YF62htAQmRbTWWEUyQDsb6T+B6naHGch/lthTbI
-	 MvxmdFhAqjbLFjKsPI5lLDuoj0Y/mAin9k8RylEiJzXYCc0aROPzLr4IZBs731ew2X1wP
-	 5dyTBuqF0hU88neEn4w16z4uPrxGjlmhmFf0NXiqWVhlZBp4L5ZYBOcNkcV9OZaPwzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210604;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
+	b=YJpcwy1i8hcBRf4v1PrxmK9NRHxafOpTQ3mdncFmHCWzVknPBbdfSnVxVRbu2TJMwWm6
+	 H6XVhBuoRbOiTJZnAusEGMCaIiRdIGwVSqys6GN/p+vsarI/poaSaoFBypkes9bvJwCGZ
+	 wWm5ZE/Qw7IvscgxAyQoTDgK5N74+0HK2lWMqiLQx6RgIkhExwAzsGKGhFNdSke0sB/n2
+	 mzq0DMSax/nSbDhGzbG7H++5Kpd/bPZBJLR7IaUOEY7j2OliiwvwYlOK8L4vPvZD5gB+L
+	 ObMttarFrqL1JX2bV+FX4u86fQzr6+bRd2TAGd79vUG0CwUzeDtBFXNf0sWHWkWicAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE750606A334;
-	Sun, 13 Dec 2026 23:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A85606A327;
+	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648A1F00936;
-	Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CBC1F00936;
+	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205251;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=JFN+3sm45zRwqQY80LGuKgzhadh1pXQaJ4BjXUhYqT++HZjpVln+oJUG4mJgOmexm
-	 b4JKyIwUxTyzhzFohhjVo34mvDpbT4pRnE8hcuILUxuNRdegj+ILCuu7BcM3y7jkub
-	 uRKVp1zKXaadl34sRTm+J9Gdf1paI301KDLdozHZvWNmSEdTAe1unCADj6GP5mNtJZ
-	 zClv5Xy3ziZlW8/iXRoplxiAXs9yyAd/Wl8Cs1H/5X9DyyTPr1Bw2QVHa7sJJv79JH
-	 tevivdU7lLEln1y+JDUmIJKdwJHQmBuIPVoesGKkNOLqwSEscc8Y2TkvKtHjz+SD5l
-	 8oCTAxUYO1vNQ==
-Content-Type: multipart/mixed; boundary="===============5999653936722224670=="
+	s=k20260515; t=1797210603;
+	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UceL+pKk5Nmr4JZhE2175eVqsFva9hZKJR5jG5MuWuEWV/N0/kWAIStD4uL00QcRF
+	 yUL4pe+Rv5349mMel7X7mH0T2RD483oXG4/HrUx+RUrSKelzI9W0wmqLg+dGikyK4p
+	 b3pBhte1Qo4oMGcQert+ehR37A42I/oiOhIYj1cFvvUQYnSWfW5xVZJWCI3CrDc12f
+	 FJYAM7Y6ySguTLOedoDNVhlBLg9Fi35j7QRYKuDuvYAu0GykWQWyd7+AJdPVTP6cSB
+	 gJJCc5PXmpjt0MiH/lQ5si+mcdr2r7yrQbN+Rc8G/TflvtIX7KzA0p+aBeugN22w0l
+	 XEJbDelucgdbw==
+Date: Sun, 13 Dec 2026 17:10:02 -0800
+From: Wei Liu <wei.liu@kernel.org>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: mhklinux@outlook.com, haiyangz@microsoft.com, wei.liu@kernel.org,
+	decui@microsoft.com, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, linux-kernel@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2 1/1] Documentation: hyperv: Update docs for PCI
+ pass-thru device support
+Message-ID: <20261214011002.GB2764453@liuwe-devbox-debian-v2.local>
+References: <20261105180922.69256-1-mhklinux@outlook.com>
+ <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -49,71 +60,39 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <353ba4914f38e41d37154dfc248dd13af47dc81a53aae8c43a515584613fe92f@mail.kernel.org>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
-From: bot+bpf-ci@kernel.org
-To: rx@enzoventuri.com,ryabinin.a.a@gmail.com,glider@google.com,andreyknvl@gmail.com,dvyukov@google.com,vincenzo.frascino@arm.com,akpm@linux-foundation.org,corbet@lwn.net,rdunlap@infradead.org,urezki@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org
-Cc: kasan-dev@googlegroups.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,rx@enzoventuri.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
 
---===============5999653936722224670==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, Nov 06, 2026 at 11:11:20AM +0530, Naman Jain wrote:
+> 
+> 
+> On 11/5/2026 11:39 PM, Michael Kelley wrote:
+> > Add a section to the documentation describing the IRQ domain and IRQ chip
+> > hierarchy that is created for virtual PCI devices, including the
+> > differences on x86 and arm64, and the reasons for those differences.
+> > 
+> > In the context of the IRQ domain and chip hierarchies, describe how the
+> > CPU selected for effective affinity is spread across CPUs in the affinity
+> > masks. Again, account for the differences in x86 and arm64.
+> > 
+> > Finally, rework existing text on how MSI messages are composed. Provide
+> > an expanded section on the overall approach that Hyper-V takes to MSI
+> > messages. The section provides more context on the handling of MSI messages
+> > in the Hyper-V vPCI driver, and why it is structured the way it is.
+> > 
+> > Signed-off-by: Michael Kelley <mhklinux@outlook.com>
+> > ---
+> > This doc update assumes that the patch to implement effective
+> > affinity spreading for arm64 SPIs [1] is accepted.
+> > 
+> > [1] https://lore.kernel.org/linux-hyperv/20261101021928.52649-1-mhklinux@outlook.com/
+> > 
+> 
+> Subject to above patch going in first.
+> Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
 
-> kasan: support shared vmalloc shadow pages
+There is a pending comment on the prerequisite patch so I'm holding off
+applying this.
 
-TL;DR: Nit only: the address-wrap checks in kasan_vmalloc_shared_interior()
-may be unnecessary for vmalloc/module addresses, along with the unused 'end'
-variable; they could possibly be removed.
-
-> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
-> index d286e0a04543..d2781e540591 100644
-> --- a/mm/kasan/shadow.c
-> +++ b/mm/kasan/shadow.c
-
-[ ... ]
-
-> @@ -480,14 +487,198 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
-
-[ ... ]
-
-> +static bool kasan_vmalloc_shared_interior(unsigned long addr,
-> +					  unsigned long size,
-> +					  unsigned long requested_size,
-> +					  unsigned long *shared_start,
-> +					  unsigned long *shared_end)
-> +{
-> +	unsigned long end, req_end, start;
-> +
-> +	if (!requested_size || requested_size > size)
-> +		return false;
-> +
-> +	if (check_add_overflow(addr, size, &end))
-> +		return false;
-> +
-> +	req_end = addr + requested_size;
-> +	start = ALIGN(addr, KASAN_MEMORY_PER_SHADOW_PAGE);
-> +	if (start < addr)
-> +		return false;
-
-This isn't a bug, but can these two wrap checks fail for a vmalloc or
-module address?
-
-All three callers run is_vmalloc_or_module_addr() on addr first, and the
-sizes come from alloc_vmap_area() or the vm_struct.  The neighbouring
-__kasan_populate_vmalloc() and __kasan_release_vmalloc() do the same
-addr + size and ALIGN() arithmetic without wrap checks.
-
-If they cannot fail, could they go, along with the 'end' variable that
-is never read after check_add_overflow()?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49177752880
---===============5999653936722224670==--
+Wei
