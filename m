@@ -1,42 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258956;
-	b=RQ67RjL50OFyy+v2PJFtCV9B5mhWHoMFHnv63tXcbvCkm2/f7Ls1TassL02KpsBWLGu7
-	 qAQ4U1MB6QkKdncUtlCn3PK/ZWydU1nT7mwbi5L4tG+1TjDJtFAK7gl0KTVICM5Vlxx4u
-	 Sd91SCD2NbhgMiTwpvJO/yLFdtE4e+9xxb34WFQNAfFidTvp5VlMiW4oYGVgsXm9sBfqF
-	 uRAb57B1n8QV0MBEENwH2kJS5gZf/s3u223hO9B3xes1kHkoA6B1h6CY0laCStOgdHTny
-	 EpSY4RNNjHxy2TmNNsDLLlj7F9w+bRdn1nwhleqi5Lluokr97nloAUxJ1x4cArTVm2Q==
+	t=1797258952;
+	b=AqNt+rQU/2/YMK0rsfyCtY+CRLLLGg1aJV6/5QPJH3wE3n8fE8rYsAU/aM7gAgtl4UnE
+	 a/I121bJnM3en3vGPNboad4B0LyS0bfCyqy4+6NZGDaROYweUZWVTjckbMQUei5Bw7U86
+	 iqNU2TCdgVvkMn09P477u7OgyRxbPHG02uAli3Q/5iFNfH1PwAAP+KJv/RrJToXitYHih
+	 nhAc+Y0XW16vFBlDw3zTR5XKwwR1XyZSXSLerlxH+CwjGKn1ePSDmneEChWCPdd3JgsTl
+	 ZYaSdvzpV3Q81Klukg1r2dWr/cyC8tdWzqwDixPlEJqG2oQBgOk80HMzYMtewDEdTig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:Date;
-	bh=rIE0KvOoUFZ5AQ1xIAATsugRYPenMiKvtnwqymEoxAI=;
-	b=H5RNIcR49V0Z6y8vIrmlB+r0eYzHixHidvfluLGIQiVaECnjaUSNzux889Emsb+rK6iy
-	 5USKIrSuu72vHErZPSXfeFor0h2SBttw65xUi7y0x7e8CHyZo84pY0UuM/5mCkAdr0TaT
-	 9d5oeJ0djboJwHTyZ1pzNBOhul7eqtXVp3eBcdxpxG/jWDrgveUnjGLYSCwxAOe/BoOt2
-	 PKcn7gNOHX1f0qsJhyyf1TJm583Hnc0NJe8lTYYzTY1MTWW6d3HByCi/ZxAVtf+GCE+aE
-	 lbHaSrir/zE2ISghVL9O+S9qJzjCyPsVVMSHaToeQO4tVBNpDQCl9JedgAPIDiG5zWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258952;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=X9k24CQRvn3BopdZS2o3rNTZqZW02QxJPjC6uxZqHto=;
+	b=XO52+ZS7eLEJyxyzTJaZMxP1Zai5IBpw/yeFfAj2qK0LtE6NxgPoXsamdeRcALhB2GdH
+	 n6uTtMFp9JU2vcxVrrwaaXRwviD7ZlMo520Lwp5RFR0Op4U5vfvA+mOchyl8uLFvxlNXn
+	 HyPLNFh2TkAn6ix1vuuD5mvgoWzQcdZ3Zow97JL8sMb+MDkiuMrl3rHxd4M+KPz7ESXWY
+	 /gIAP8z3NNTUuhEqjeB7BdfFYhtJLkTgwTmf23IfJLKvvl9Ind+TuIX6xuHDaYbuDTFun
+	 YsqSuWRH7wz2M1RRjreDQNbU34U2LmDSb/DeZsLS6DRYn++M85KH8kA/ltFJh/4ElQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D5F8606A693;
-	Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5F8606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CD04FC92FA; Mon, 14 Dec 2026 23:35:54 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 0/2] fs/ntfs3: symlinks to a full path on a drive
-Message-ID: <20261214-ntfs3-symlink-0@snowrabbit.org>
-Date: Mon, 14 Dec 2026 23:35:54 +0900 (JST)
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Z3Wtehcz;
+	arc=none smtp.remote-ip=178.154.239.200
+Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842D5606A327;
+	Mon, 14 Dec 2026 14:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842D5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Z3Wtehcz
+Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 23B33805EB;
+	Mon, 14 Dec 2026 17:35:48 +0300 (MSK)
+Received: from [127.0.1.1]
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id hZYi4M1aca60-5NkWY6xy;
+	Mon, 14 Dec 2026 17:35:47 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797258947;
+	bh=X9k24CQRvn3BopdZS2o3rNTZqZW02QxJPjC6uxZqHto=;
+	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
+	b=Z3WtehczAMQP/d/qOYkVGy8bWAZgCKQu5DxIUabC6Qk9cXC90qv2jDDdDk+bPUCUL
+	 sk7KTBY/bVUZOx2tlcmfkOZ/O6jen2Q30YRtHCAs34u/jyElJ7e5UxqLoaXtUaUlNf
+	 QJyvtRKCavheGx2q5HqqeccfLS5NyotId3fuug/U=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Date: Mon, 14 Dec 2026 17:34:12 +0300
+Subject: [PATCH v4 1/4] efi: earlycon: unmap framebuffer when the console
+ is unregistered
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -45,41 +60,73 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-efi-earlycon-v4-1-b4b2bb62a6e4@yandex-team.ru>
+References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+In-Reply-To: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+To: Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
+ Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
+X-Mailer: b4 0.15.2
 
-A symlink that Windows made to a full path, T:\dir, reads back as
-T:/dir on ntfs3 and cannot be followed.  The second patch adds
-native_symlink=rel, the option fs/ntfs has for the same thing, and
-leaves the default as it is.  The first narrows what ntfs3 itself
-stores as an absolute link to the same shape fs/ntfs uses, a drive
-letter, ':' and a separator.
+EFI earlycon currently unmaps its framebuffer at a late initcall only if
+the boot console has already been unregistered. With keep_bootcon, the
+console is still registered at that point, so the mapping is retained.
 
-They go on top of two patches that are still on the list:
+Move the unmap to the console exit callback. This ties the mapping's
+lifetime to the console's lifetime and releases it after console writers
+have stopped.
 
-  fs/ntfs3: fall back to the substitute name of a junction
-  https://lore.kernel.org/all/20261125-ntfs3-01a-v1@snowrabbit.org/
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+---
+ drivers/firmware/efi/earlycon.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-  fs/ntfs3: preserve colons in symlink targets (Hungyu Lin)
-  https://lore.kernel.org/all/20261029203457.59990-1-dennylin0707@gmail.com/
+diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
+index 997f69ce46cbf..4ff21ee4a0526 100644
+--- a/drivers/firmware/efi/earlycon.c
++++ b/drivers/firmware/efi/earlycon.c
+@@ -44,14 +44,14 @@ static int __init efi_earlycon_remap_fb(void)
+ }
+ early_initcall(efi_earlycon_remap_fb);
+ 
+-static int __init efi_earlycon_unmap_fb(void)
++static int efi_earlycon_exit(struct console *con)
+ {
+-	/* unmap the bootconsole fb unless keep_bootcon left it registered */
+-	if (efi_fb && !console_is_registered(earlycon_console))
++	if (efi_fb) {
+ 		memunmap(efi_fb);
++		efi_fb = NULL;
++	}
+ 	return 0;
+ }
+-late_initcall(efi_earlycon_unmap_fb);
+ 
+ static __ref void *efi_earlycon_map(unsigned long start, unsigned long len)
+ {
+@@ -259,6 +259,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
+ 		efi_earlycon_scroll_up(si);
+ 
+ 	device->con->write = efi_earlycon_write;
++	device->con->exit = efi_earlycon_exit;
+ 	earlycon_console = device->con;
+ 	return 0;
+ }
 
-The first adds the helpers that the read side here extends, and
-without the second a target such as C:/dir is cut at the ':' before
-either patch sees it.  The series is made against the ntfs3 master
-(6ad211033e3e) with those two in place.  On 7.4-rc7 it applies as
-well, with the second patch landing a few lines higher in inode.c.
-
-I checked the result on both trees with KASAN, reading the links back
-on Linux and on Windows Server 2025; the details are in each patch.
-
-Showta Ishizaki (2):
-  fs/ntfs3: mark a new symlink absolute only for a full path on a drive
-  fs/ntfs3: add native_symlink=rel to follow absolute symlinks
-
- Documentation/filesystems/ntfs3.rst |  8 ++++++
- fs/ntfs3/inode.c                    | 49 ++++++++++++++++++++++++++++++++++---
- fs/ntfs3/ntfs_fs.h                  |  1 +
- fs/ntfs3/super.c                    | 19 ++++++++++++++
- 4 files changed, 73 insertions(+), 4 deletions(-)
-
-base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
+
