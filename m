@@ -1,121 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246083;
-	b=aeFH6I8P0XQtZlev3cm8f4WP5wqB0/6hjlENISN6QekACSTUpOSUPnC2o0mRvyX2X0hx
-	 LJ5N7glxgUOjjzBvmgtFtoJul9cg2H36AUow4kOK1sMiGtbpxRzmVNY1gmtckQHzIeWuE
-	 OtDsEbKSK50X0+3grrVwPLMaF4xymwMcyip56dlmHLcQF+Ej3xGwEwGnWEBC7KOvQ9wJt
-	 Cqlk7i9LHMgGGKavG371gzuMdoy8ztHBHWAV7EQZm5PiaTXePb93hfP5DtmYkLrUDUe4g
-	 +/QuY7+SMz+qWQ8NAwnqUGiQHxFABu6mbl6i8jurUn/dlV204mn+3+g4lbXHOlHbPuA==
+	t=1797246571;
+	b=ePP9DS0BniJ1+o6gsCQE0ua+wSkfF3NYFlg9N+/5/0QuSZ/Va5l/j5S+FZnvAvwf3rla
+	 y2wHB53WlLXskUsPxsnNHeJ/oHBIJndftTo5WZqHcnzOCUtw/cJbiOX/k8bWpjBhT8LkH
+	 lZ7Z2/2JlvH5CBE8lPPs9WBuuHUUUk1dQH7VlVETajvBEwMGJf2L5J1j075wX8vjH4mrW
+	 CNVO5ZEkV1/JLT1nNLmNvCCD7/7m/a6D8Au2TFSXbpg7fAkSvYguT6TFEExo7BWPOWddv
+	 chRAPxofNK5TBPt4agw8nMCy4y18oMppC5Biu+mBDZLwjp7leRCA14dEmNRy4hdCChA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246083;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
-	b=5tom1Gpyi9w019fS/azk38zbHy9KjqZdMLtuXj/t+2zpdKzmLwq5zLCN9NvKBxJjcGtu
-	 svWfO+uRb0fWOWwsYPpxng/KkW1F4Wg94afJwj4TWIrV2E+gq/kNGQccsSTiIoDQHmLqd
-	 8sDnW7A6PmFqwHXXF/jCSFtfSPsIQb4sTJSFrtl6Hfy88bS/8BaSuvJyEr2myrIYET9Ft
-	 x6SLy7vKwTEFip0K+2SZdLedsYzv9clYBiav1zlsdS6q+gczLHdcluY1pyu6StFvPhsia
-	 aEUMxQX3WrbqOmPh0quJ662X28goOp2ovStgIFL2WxOQkennK0leZWT623lL/PZz08A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246571;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
+	b=ZDpNDa4/EkfSgEtKqnTmpjzRbUdIo66FhHdCC9hQFpOwRxA6ppaJK+m9PiDs9C/LJGBe
+	 3Iz60mN2nvmNFvT3mx2BxYGFGI5sLBRmnXPY7GssBRnCcYRwX9k6NPW4yT565HCxzu3+V
+	 D7wj3+Lr9ExSBvJfzTkkoCkUTFp38AYiivtO3AV8DoRYUWmnxbQA7C1X2TYJHms0Tev/0
+	 MD3FjX5IhibdZPHTdlZT4wOZwRZGW96vbXkfPzsnLhR2maWH+blFzsm7R3ilT2NMZDPH7
+	 j/98AHexzOzH8yF1U84tNcxQ9TNibunPH+YhXDh76zSIVROugkGTTDIIVVX+VAX4Zig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YRXXol1d;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PBOt9aZn;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A37E606A32F
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A37E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECF2606A6B6;
+	Mon, 14 Dec 2026 11:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECF2606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YRXXol1d;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PBOt9aZn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797246082;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
-	b=YRXXol1dOocnZxmbKjBB3cdEFKGPB82x/HGQgn7ApiXDtm1FRnhnOvv5EHIdT+guLhYBD9
-	1/2nkEh8XLKqLnOPa7VFrNFS9CdDb4pwbdlF8yWGNP/H5HDhGemT5XOceKN70/z7mt8MYo
-	iJANYCNVtLjoNsmYnD3UrbBhFSCvwfQ=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-274-XWL6eo3zOi2NlBZfkHsVRA-1; Mon, 14 Dec 2026 11:01:19 +0000
-X-MC-Unique: XWL6eo3zOi2NlBZfkHsVRA-1
-X-Mimecast-MFC-AGG-ID: XWL6eo3zOi2NlBZfkHsVRA_1797246078
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so19319915e9.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 03:01:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797246078; x=1797850878; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
-        b=PBOt9aZnKj/08UzZNJgXchXLyd1LHXKyiaIizZU7dlW5Xj7fcCwfdqdq/fTEYOGX8z
-         +d+geV39Dz2jlvC+drKxgntnXidU+ok5FlCowpIflcPgEoAwF7XEC6UxqIB26/5tIYk1
-         WBrqW4BTbTy8W/yeY9UDyXL4VFg4GuJrFqKtTXAQBP6BmewE91jM/tNS5sdwrB+N4qaC
-         0NJw23ibuxiA7Dhmm2b0qfT1c639vbMtw5zOf7nR/WsOkrwOUXj6gtgMMG95gcNWd8Fn
-         MJBBRoSsI3N8qyfY4JcGMfk2l0MZpZ3MtFUlfJqwj8VkGkEg6jiEyYffEhe7axZaFfdH
-         A3MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246078; x=1797850878;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LbjqvYj0w9lx3cCk2MDSd2v9nPwbC1K3DVefjd/Qif0=;
-        b=qwcf1MLOF0kuX+WRLVWPJhL0OYVC/+nzm2RAgQxbLln1IjUHrdegiqCVB2AXSXS21q
-         xnDvYKY/1C5QX/Q8UZRoCyhFNn88cb9jbboXeG2iJCtmZ3ph4PWQIG5aiLdQ/64wnE4t
-         bI8hcKtI+SN8KXRzXxYvWTbqdsAXemQW81wu8ET7zd9DwuuLixjAmuFi8ZTK0QH5e+SI
-         7pGgDIXt6Q34x51IW7y5z20SSPn9LjmcRsEF4VxC4AJL4W4g4V9JMEGckPz3wnaTq5Ty
-         XYMYs9HJpuknYsqZ/1+wWgJaQj4odSn+biMO9i3j/mPGlyHKD3aFeg+TL3WW+tpC7yYn
-         FEyg==
-X-Forwarded-Encrypted: i=1; AL+hErEiVkCG/mDOgGWQ+XoZpfJIHfPGKUAUDhRezhzQKBSZpKhGSUdrhU8pTRKLH/wRYyQ9N3DPQ+5hGS4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xLdp39ry65bvFBR/Esq1D+HDB4THdC//E5P/iXZ1xpiK2IzTu
-	8GfNyvZDZA4WLoRAjG81dxL1kRJi8GZx2SiW3uEsnImrPSDuJ1rzItYW1R1+MbYD2SGjHJgqBHo
-	ohUdEoutVY/qMeBQK9WcYquVXa22ckNzEVOJljWoU/+tyyvLfSIjpvXcuHWUegw==
-X-Gm-Gg: AZFdTZcucaYG2vs+tvEU+DT/hFaY0KjECDHy4j9I2eaGcYF1Q5ECrTq4JWcCl4R0ArO
-	jyPnIMy0h+sK0clCnNgSgf7tYHKgUA88OTH53BhFIf6jfZsDQeI7jVhm5hUDexUvocT7YHAfIxi
-	iizuBcn6Qnog1Mk2G435TUgi+Qd/AjLnHSG+sqN1+IeJ1RLdsFuaOqN3br0kzDqtOwilWI7RDQS
-	pwCFRH6DLtMJrR8Zl2WbhbmGlwjeo0l+IEnnURAYrg8gXyLjCid4aK7lRwIi82BmAkvuaXqJ9w2
-	ZpxgPP0qFtiqSz8yEKcTPp7yVSGBGdTZ+xf8FdBwvVJNIIzF2yrpLBxEVvlR+42rkhoYdTuNLsB
-	wiUikQA9f3u8sh2GxLaikSMYC0YB1vgf46yghHTyO4D5o8R8RGhcMaEwXm255o8QJHip8Mbvha2
-	ccm+B/Tt0+ykwxOYLxylA2IUxuGm1OMosjSllLRQw=
-X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd7fd6e387mr64761325e9.4.1797246077786;
-        Mon, 14 Dec 2026 03:01:17 -0800 (PST)
-X-Received: by 2002:a05:600c:c4a7:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd7fd6e387mr64760755e9.4.1797246077101;
-        Mon, 14 Dec 2026 03:01:17 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc393c6576sm83056045e9.0.2026.12.14.03.01.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:01:15 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>, Ard Biesheuvel
- <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas
- Zimmermann <tzimmermann@suse.de>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-Subject: Re: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
- before mapping
-In-Reply-To: <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
-Date: Mon, 14 Dec 2026 12:01:14 +0100
-Message-ID: <xlv1wlpcnn2d.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797246571; x=1828782571;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
+  b=O9FPc2bVQ8pZ5Bg6tkkPP3SKJ5OnYuDxyMsQuN12iYf9Grii7MTVyICi
+   TYo0wsfinwMyrfkwepBSbzg+UXZzZjXdaHkFJqsiWAw7ZfT+4hBep8W4E
+   2ayvD38mDY08B2JEpJWmepFzo7AdekZCmm381h4nyP+WEH8xTIX5Kf3Ch
+   vWm5o38ZwvmgmpjnQLVJoOKNygSRo82jxhUibQ8R5YJrn2QL5orfPymXD
+   sCQEdLeGYpCx6Em1xC/Gn3yphcfAvnWJxL8+xRXR4oHMn5GgNObZm6Bib
+   GvdSzdNwgEO0/adg9NCt8ITx/NfY5mJIfsIqcykNfMOCzTi8NruzgOqaa
+   A==;
+X-CSE-ConnectionGUID: ajmpJmFNSXSYPz3dSLrimA==
+X-CSE-MsgGUID: KAFnZGzIRAG54wwUmOOrQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282609"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6282609"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:29 -0800
+X-CSE-ConnectionGUID: IezxYk9wSvmrZwoAS63rAw==
+X-CSE-MsgGUID: qzhyNcHaQiapFZJsDfMcKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18332901"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:20 -0800
+Date: Mon, 14 Dec 2026 13:09:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Andrew Lunn <andrew@lunn.ch>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
+	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	cocci@inria.fr, linux-parisc@vger.kernel.org,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Julia Lawall <Julia.Lawall@inria.fr>,
+	Nicolas Palix <nicolas.palix@imag.fr>,
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax_OXWKbQ1Shu9C6@ashevche-desk.local>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
+ <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -125,30 +116,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Mikhail Rudenko <xyzzy@yandex-team.ru> writes:
+On Sun, Dec 13, 2026 at 06:49:52PM +0100, Linus Walleij wrote:
+> On Sat, Dec 12, 2026 at 11:03 AM Ethan Nelson-Moore
+> <enelsonmoore@gmail.com> wrote:
+> 
+> > The gameport is an ISA-era analog controller/joystick port which last
+> > appeared on sound cards in the early 2000s. Its analog nature causes
+> > issues with accuracy and calibration which were bothersome even in its
+> > heyday, and it is unlikely that many people are choosing to use it over
+> > a modern controller. Furthermore, gameport to USB adapters are
+> > available which do not require specialized drivers.
+> 
+> I have one of those USB adapters that I used with a Wingman Extreme
+> joystick for MAME.
+> 
+> It *still* requires very tiresome calibration every time I use it...
+> 
+> So the above seems to give the impression that a USB adapter
+> solves some problems related to "analog" joysticks, they don't
+> really, the only problem they solve is to make it a HID USB
+> device class problem.
+> 
+> But that is indeed nicer than trying to use a gameport.
 
-> efifb and simplefb acquire their framebuffer apertures after mapping the
-> framebuffer. Move acquisition ahead of mapping, so each driver claims
-> the range before accessing it.
->
-> Also check the framebuffer size against the memory resource before
-> simpledrm acquires the aperture.
->
-
-I think is better if you split the simpledrm change as a separate patch.
-Usually Helge merge the fbdev patches and the simpledrm change will go
-through drm-misc.
-
-> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
-> ---
-
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+FWIW, I have under my table my nice Intel HX Pentium-I Dual CPU machine which
+has among others floppy drive and game port :-) And yes, I just was lucky to
+buy 256Mb of RAM before the AI rush started, so I'm able to boot a new kernels
+on it.
 
 -- 
-Best regards,
+With Best Regards,
+Andy Shevchenko
 
-Javier Martinez Canillas
-Core Platforms
-Red Hat
+
