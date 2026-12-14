@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256418;
-	b=xWtsuY0fMaotcAT+o1bURtpsyyY5dFdR9YjdKT2sr2xM6zlMNZwy5aQJRepUwyc8jYkQ
-	 OxQ89HbXbbfCZaAmZamde5JDjWF/iNr++tKMwOSs5hold4paRQKt0OloXvP8GP5Ppmrfx
-	 Ub8/L5z6Q/ND3BqpI1YkCOUBU5+9VbnBJf6rkfljhUfvhqWktoftO15Eulg/MA81vch6e
-	 JgHXEKKtIzgvJVGG6CqlLz7BQzpcnmvI076NMLc1CDSWs0CmR4npX57qo3WRaQisqO3Pz
-	 J6dhazkEx30FIzUqz5MMSfS3UXI59tJMVi2EcFmt1GxQqFfjMzdPZliq+Rwl3dZigUg==
+	t=1797257413;
+	b=Dg/lAvs3L4S5VCdCghwF5bw/lEq3GIXcPuBkqf4DeYTX282ZxWizzGtIibwMrh/JlKu+
+	 CakPSNxphU/zvUZGAzv53E3NRTmfvdPeTg1KiGwcOnKaYhpRE7GgPCYiZ+ycQ1z5YwZCl
+	 8LOd/lkbOORBVmBJe6CazXxtTKhtwnNdq3JeyM9aQfsDixXAaxtWX/3G3FRWlHXUJLsZ3
+	 hpbRQjZ5zaQZLaFNFDDiKsNwZhbqHc1eh67yC9sW/Y34zrLf1oxUcCX0sl6oBywUtQanc
+	 /Db8bi7hPGrT7W61mFo2lVg7ywe/FWKwpfOlxGFbghqX8ClxKhiPeoowmxQDnwp+ZaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257413;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Xc5sIa2wxDee2tN0cXNp1dvAvcThmVAW/lRSjPGzVcE=;
-	b=Bv4eOHmk6pYXtRUy7/BJoUBe6LNu4TPy84TGt9zthlo9XPPIbsGld86UjTYlYyFnkkbt
-	 4GvmUv7kD/uvF8jwrcggsY1B/WGbZtrhXN7W5lZtjna3jDKd29YDaPNQ17pkkchXqJPz8
-	 aigGLrkJJUN9XEmhEBzDqMVhfNkpBetGytasNqf1vJSJ2YSQthYinBAunq829AhyRYrmK
-	 ZtcJTX61x/hg5qVc7NZRseGedHSppoZdBTR46SvNeKBvGp1hnnnXPlL6jNm2aDzDvKaJH
-	 a4aG9oJDvPshnD1Brgg0DgbDQMyyEKCoOcyRIALCY5VnJ8OhQb6CG0rL2frZ3bpZNTg==
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MhT8SZTEsSLAeGVsKIMCpBUuDX2rrRH1ZDEHi54DwG8=;
+	b=Y1XJR7QsVHDke8QVJolHld35E14yg9tO9KHY+GaNhnrqWoGMdK15R7VzYViS+hkaOgzx
+	 b6gih+ymFAdG23uQ/sQYV5sxylz3PL2RIgKmEjnwgHhqLsP24FkTukFKxT7B0F1+sf8Dc
+	 deSRka5Sk7iPpVE8F0xCp7jNE3CKb+comK8hnrN9u2vxQVmcumBdXyBmFGXAM3H72DK9c
+	 EIdtf1RFfL8QJOnVqXfIe0IZmRgqGAOksF5F5AIYD1EKqFnrBgZIvWollYWq9WROEKrqO
+	 LqeX+12YXhJW9SH8/tLFuTl1QVYuNzq3x3HC7qU6HY/tjMhhu90mMSJv/wxvfQRMN4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wjJUhjDI;
-	arc=none smtp.remote-ip=95.215.58.165
-Received: from mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX;
+	arc=none smtp.remote-ip=95.215.58.24
+Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8E1606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8E1606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8D6606A31D
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8D6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wjJUhjDI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VrOxyY2B7WhgpXiObvzw1d72W6irtGCWVNLOxuWd4yY=;
+DKIM-Signature: a=rsa-sha256; bh=zme3kbbzNi7l0HPD55gE/ILlxcKyMX0GAHgaQ751l58=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797256415; v=1; x=1797861215;
- b=wjJUhjDIOq33z0VzpyrOt+4S4ZhdqYHhtZB1RU/HSsnK0ukwE3Lp7Uiergpq+xWwIiBehXwR
- aWqPITM6fkaJIdS9OnR96UGRWspFQtf2GjSqgUV0UfTkeYwj985NRbMzRGq+A+7Jt70FpfiCHZG
- ShoiFZohiYmnezK5gWcTkeBU=
+ t=1797257410; v=1; x=1797862210;
+ b=sX3K07kXXPGOleyiLasdSL2wxRnQGRh0ftb1i4G51koGmFfdSXf3h5odDrQYRzcDmUBSXqlg
+ DoeZ32x4D7v9HABoZNVqVr1vyI4Xqv3weYIGHzGSv1Wq+6/r6p8g9OA2Ks8ZFxTHCqoV3UwnSj2
+ yjUy7p8tvCo8Sp41VRqbsMMs=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5402331b5605297d;
-	Mon, 14 Dec 2026 13:53:34 +0000
-X-Mizu-Trace-ID: 5402331b5605297d
+Received: by smtp.migadu.com with ESMTPS id 13aec5c0f9fc6f07;
+	Mon, 14 Dec 2026 14:10:08 +0000
+X-Mizu-Trace-ID: 13aec5c0f9fc6f07
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <49ede6c0-3969-4d62-9d71-e7bee27e572b@linux.dev>
-Date: Mon, 14 Dec 2026 13:53:33 +0000
+Message-ID: <d378379b-02ed-40db-b4e3-fcfc5311e2e0@linux.dev>
+Date: Mon, 14 Dec 2026 22:10:01 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,115 +59,66 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] ptp: ocp: add support for the ADVA TimeCard
- X2
-To: Sagi Maimon <maimon.sagi@gmail.com>, netdev@vger.kernel.org
-Cc: richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org,
+Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Dongliang Mu <dzm91@hust.edu.cn>, alexs@kernel.org, si.yanteng@linux.dev,
+ wy@wyuan.org, boqun@kernel.org
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261210145804.58126-1-maimon.sagi@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210145804.58126-1-maimon.sagi@gmail.com>
+References: <20261208140348.8057-1-xiongwei.song@linux.dev>
+ <20261208140348.8057-3-xiongwei.song@linux.dev>
+ <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-
-On 10/12/2026 14:58, Sagi Maimon wrote:
-> The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
-> I2C controller with the board EEPROMs and the TAP CPLD of the X1, and
-> adds an NMEA serial port.  It has no signal generators or frequency
-> counters, its firmware rather than the host keeps the clock's time of
-> day on GNSS, its FPGA image is not updated from the host, and its two
-> SMA connectors are internal to the card, out of the user's reach.
-> 
-> Add a resource table for it on top of ptp_ocp_adva_board_init(), with:
-> 
->   - no TOD block, since the firmware sets the time of day;
->   - no SMA op, since there are no connectors to configure;
->   - no SPI flash, since there is no FPGA image to write;
->   - a reduced attribute group: serial number, GNSS sync and CPLD status;
->   - has_cpld set, so the CPLD is identified and can be flashed through
->     devlink as on the X1.
->   - osa_version set: the image version register follows the layout of
->     the card's OSA software instead of the X1's - bit 31 marks the
->     loader and bits 15:0 hold the build - and devlink reports it as
->     4.<build>, the fixed tag 4 marking the new board.
-> 
-> The X2 is the first board whose init path calls ptp_ocp_tod_init()
-> without a TOD block, and the first without SMA ops or an SPI flash, so
-> allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
-> unconditionally; it now returns early when there is no TOD block.  When
-> sma_op is unset, ptp_ocp_adva_board_init() sets up no PTP pins and no
-> SMA state, probe registers the dpll device without pins, and the
-> debugfs summary neither prints SMA lines nor decodes the PPS1 source:
-> the X2 maps the gpio_reg window only for the CPLD I2C bus handshake.
-> 
-> ptp_ocp_adva_board_init() also derives the signal and frequency
-> capabilities from signals_nr and freq_in_nr instead of setting them
-> unconditionally, and a board without signal generators registers its
-> PTP clock with no periodic outputs, so the X2 advertises neither.
-> 
-> When there is no SPI flash, a devlink flash update without a component
-> fails with -EOPNOTSUPP, rather than letting ptp_ocp_find_flash() walk
-> the children of an invalid pointer derived from the NULL spi_flash.
-> The same check covers existing boards whose probe was granted too few
-> interrupt vectors to register the SPI controller, which crashed the
-> same way.  The CPLD component is unaffected.  Boards that have a TOD
-> block, SMA ops and an SPI flash behave as before.
-> 
-> Update the documentation to match: the CPLD versions, the fw.cpld
-> component and the cpld_status attribute now apply to the X2 as well, a
-> flash update without a component is not supported there, and the fw
-> version is 4.<build>.
-> 
-> The card also carries an AXI Ethernet MAC, which is added separately.
-> 
-> Tested on an ADVA TimeCard X2 with FPGA image 136.1089: the card
-> probes, devlink reports the board, firmware and CPLD versions, read
-> from the EEPROMs and the CPLD, and phc2sys tracks its PTP clock.
-> 
-> Assisted-by: LLM sparse
-> Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
-> ---
-> 
-> Notes:
->      The hardware test in the commit message was run on v1; the v2 and v3
->      changes are build-tested only (W=1). A retest on the X2 will follow.
->      
->      v3:
->       - Commit message: the NMEA port is new on the X2 (the X1 has none);
->         the X2 is the first board to reach ptp_ocp_tod_init() without a TOD
->         block (ART has none but never calls it); the missing-SPI-flash check
->         also covers existing boards whose SPI controller was skipped for
->         lack of interrupt vectors. (Sashiko)
->       - Use a neutral extack, "No FPGA flash to update", since it also
->         applies to boards that have a flash but did not register it.
->         (Sashiko)
->       - Register the PTP clock with no periodic outputs on boards without
->         signal generators. (Sashiko)
->       - Decode the PPS1 source in the debugfs summary only on boards with
->         SMA ops; the X2 maps the gpio_reg window only for the CPLD bus
->         handshake. (Sashiko)
->       - Update the stale X1-only CPLD comments and the cpld_status ABI
->         entry to cover the X2. (Sashiko)
->       - Rebased on net-next.
->      
->      v2: https://lore.kernel.org/netdev/20261203122416.425770-1-maimon.sagi@gmail.com/
->       - Keep fw_tag static: 4 for the X2, so devlink reports 4.<build>.
->         (Vadim)
->       - Advertise OCP_CAP_SIGNAL and OCP_CAP_FREQ only when the board has
->         signal generators and frequency inputs. (Vadim)
->       - Check sma_op once before the SMA loops, and move the dpll pin
->         registration into ptp_ocp_dpll_pins_register(). (Vadim)
->      
->      v1: https://lore.kernel.org/netdev/20261130143150.326311-1-maimon.sagi@gmail.com/
-> 
->   Documentation/ABI/testing/sysfs-timecard     |   4 +-
->   Documentation/networking/devlink/ptp_ocp.rst |  30 ++-
->   drivers/ptp/ptp_ocp.c                        | 264 +++++++++++++++----
->   3 files changed, 232 insertions(+), 66 deletions(-)
+Content-Transfer-Encoding: 8bit
 
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+
+
+>> +
+>> +c.    需要-rt补丁集吗？如果读端需要在非-rt内核中阻塞，那么选择SRCU。
+>> +    如果读端在-rt内核中获取自旋锁的时候需要阻塞，但是在一个非-rt
+>> +    内核中不需要，那么就不要选择SRCU。（-rt补丁集转换自旋锁为休眠
+>> +    锁，因此会有这个不同。）
+> 
+> The original says that SRCU is not necessary in this case, but `就不要选 
+> 择 SRCU` tells readers not to choose it.
+> 
+> Please consider `那么就不需要使用 SRCU` to preserve the original meaning.
+
+Ok, I will change it.
+
+> 
+> 
+>> +
+>> +d.    你需要将NMI处理程序、硬中断处理程序以及关抢占（通过
+>> +    preempt_disable(), local_irq_save(), local_bh_disable()或者其
+>> +    他机制）的代码片段视为显示的RCU读端吗？如果是，RCU-sched读端
+>> +    是唯一的选择，但是大约从v4.20版本开始，您可以在更新端使用原始
+>> +    的RCU更新原语。
+>> +
+>> +e.    你需要面对软中断独占一个或多个CPU时RCU宽限期也需要结束的情况吗?
+>> +    例如，你的代码容易遭受基于网络的拒绝服务攻击吗？如果是这种情况，
+>> +    你应该在执行读端临界区时禁止软中断，例如，调用rcu_read_lock_bh()
+>> +    。大约从v4.20 版本开始，您可以在更新端使用原始的 RCU 更新原语。
+>> +
+>> +f.    你的工作负载场景对于正常RCU的过于频繁的更新十分敏感，但是也没有
+>> +    其他合适的同步机制吗？如果是这种场景，考虑一下
+>> +    SLAB_TYPESAFE_BY_RCU（原来是SLAB_DESTROY_BY_RCU）。但是请小心使
+>> +    用。
+> 
+> The original asks whether the workload is too update-intensive for 
+> normal RCU, but the translation asks whether the workload is sensitive 
+> to frequent RCU updates.
+> 
+> Please consider |”你的工作负载是否因更新过于频繁而不适合普通 RCU|” to 
+> preserve the original meaning.
+
+Yes, my translation is not correct. I will improve it as you suggested.
+
+Regards,
+Xiongwei
+
+
