@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277135;
-	b=uHpwpqjAOSBTdNEoWIBOP7b0tbTZQDM6G348MLFTTIroDV2s99inpjXTYuqZNO5NKxg+
-	 LIfnhLg60hRvlcDZ/cESRgVQwDa1NFdMOsIuRsiGXkK787luUVQiqjQ7m0PVGQA6CQzPP
-	 BIWbLedzXyZp8CdpstVLv9gtPdKwvpTgcH/cEEINl16KCIRXNoVCC/ybTH2F+JAIxTQWZ
-	 9dwRhaHnaingsIQ53wST+iWpC/LXG9fkX8i9QMlh3A62LRMweyEZeaB3ETkG2F1LcunNL
-	 Zj+oScawWqeVUo2be/dNhSw62eX/c7u60iQIT2mo6+0k3kE3dTy1TVxzxmCXd6sz4VQ==
+	t=1797277141;
+	b=XrwtC3VL/9L94T5oBqMcYbtgwMVIfUfo/tPV/Ke0A9PDf+cNhBwrL0u0cFeRbYJCQ3g0
+	 pWIqe3NMZrSMNeqLkVcMPSDHWO0nhWvuCHFNjzoLgVQnO6xIiHxYmQQEI6HhZxl41X7Or
+	 7PoOSF3NZiCr7tnS3LMkVm1E0TiTOrsgz0wkkauaT2BjTKWzc4XTKE9sVt7smq4lLkzax
+	 0/SYK2Em/Tr2hGQYygJgu+vGBCSwdWrY7IJhVDsrLEHfzkiFGowTt8OeRtL1xniBaRm1Q
+	 PxL9vtx+EsIG6+Q9yONEL2Hl4Lut5EzYeQ0LGqPoUhEalJm77QJjlLgeAXzNC226Yiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277141;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wpOC5Uf5AztEMLCav/GW8qvEudLcbctku6QaZX9UdbY=;
-	b=DMhNE+Kq6vLPNHSUrPEt4PiDhuiDpK7wRH8D4S5AflrBJGfdVb6G01nijc9MxVtcbx63
-	 LPNI7f8RgitY1sDejRAqSK/JJm2X2wgWWKd2+d2GXtCMRrWZ+qgobhutKeEpZGxgLrKy7
-	 +af1EaMjPrUOqVoaMTPpLf4p4PKc2o7eo/RE85CmSPaglaRTiQHTyY68qpA2IhpBPQjnt
-	 2WNxjveFOp162ATzZ9h0ZKSYwJTb2YYAvDAI70UAx/SZaukgtxX1Y4Tk10tBgbf/Ien5j
-	 YnXdmfDwK/MkGVuHZGmz1+ttcOHWc47nqAyoEZB2awSGH7uvd8d4VETeg0tUDgMoAuA==
+	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
+	b=mwKigg1rULdf7av9DZXUc5VbuT25Qkm8gTRkbMlZ2EWQG0ABgGqKC22MWHkH6CuBRWBI
+	 q64bVQm6eYSAZcAsUloucUOj+rrkzmJVp/RRYzjVFmrzZyvBGqfU3pDygz6wyIjK753Uj
+	 bNP/SRRWqIK5e3ABAs6DB38TKQ8gT9qKMQtNJxoyuA10L8GiE0iuGC9bmgDqnQNvpjohj
+	 xRR+x5koAh5RDuX3EsWsL91o5cNaVUdAOoJWrduLSwQG766AC8xY+/EvdDGuDKLcgLIHL
+	 SSqTlX7la8YyLt+CR2isJDdt1Bey26Eja2das65tHFNGvPwZ8iHDCNoObS8+I2Mnzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfOztdbu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78499606A69A;
-	Mon, 14 Dec 2026 19:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D2E606A69A;
+	Mon, 14 Dec 2026 19:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfOztdbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8081F0156F;
-	Mon, 14 Dec 2026 19:38:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C891F01573;
+	Mon, 14 Dec 2026 19:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277135;
-	bh=wpOC5Uf5AztEMLCav/GW8qvEudLcbctku6QaZX9UdbY=;
+	s=k20260515; t=1797277140;
+	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TfOztdbuNjMu5IKaj6olRaJDfs7csD+FwLC5APl7Trp/rG2CsMCa95ORkzbguSY5c
-	 r1wzjxzpWpV2OG5obWebVsSBtQDKQV+HMsSqbXWut4OWYOxs4lf3t43yZwF65vaYpW
-	 HsWr8/eYlUE5glOHzQ+8hTcDU/Go5UEJE5ET9AYSkl/zKrmKE20EE4v85TKyAKGN1H
-	 HC4wK2Fo20hByom5Fjlb8+o8XOjFqcmLPIbkz+mDv4fVvlflh8+XRcVdy0wojYJmzQ
-	 7lrUECUoG7iCs/omWVbX4vuUczLKa14/ae7xYUGMYERE8cK2ySvsjo/WzP6y7NQ3y6
-	 AOHp7X+s8G9aw==
-Subject: Re: [PATCH net v5 3/8] tls: device: don't let the NIC encrypt
- fallback output again
+	b=hK8tnm2doE5K489cgHX5lpck5hHQWxuPv+OVZWSgPCXDGS+Bj10eemY3jwZYxFbWK
+	 xgQsbMWqaSSzSu0+KJ3yADjMVCR3zyNvNg1/CsDlx5bu/w7k5U2rJVhh9J/HIpARrq
+	 yCDMoRwgkXJhIi91wfLh5baU6qdA/IzjLqvNMGUo90UNYG/Bzu5DOtYhUIYIldbuxp
+	 /BU+LKapI4v9meoWB3mGCR1iDrQBdrf39eM7+KaDdI5YGT0jT/DPSLeI7GjnmaG+sA
+	 bHz113yyOyq+coP3dy4+qRJinHjftVTQJLdU2dHxmu1co5iLtu+SQeP4mAl7qvOWG1
+	 Snh9chZQK3BtQ==
+Subject: Re: [PATCH net v5 7/8] selftests: net: test TLS fallback after
+ rerouting to an upper device
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Mon, 14 Dec 2026 19:38:53 +0000
-Message-ID: <179727713389.3136.7102682377466809800@kernel.org>
-In-Reply-To: <20261210184843.1791918-4-rjethwani@purestorage.com>
-References: <20261210184843.1791918-4-rjethwani@purestorage.com>
-X-sashiko-severity: Low
+Date: Mon, 14 Dec 2026 19:38:58 +0000
+Message-ID: <179727713891.3136.8615397109344516442@kernel.org>
+In-Reply-To: <20261210184843.1791918-8-rjethwani@purestorage.com>
+References: <20261210184843.1791918-8-rjethwani@purestorage.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -68,155 +68,163 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] Since this patch, tls_is_skb_tx_device_offloaded() in
-  include/net/tls.h returns true only when skb_is_decrypted(skb) is set.
-- [Low] Bonding and cxgb4 used to steer all packets of an offloaded
-  socket the same way.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] test_tls_offload_upper_reroute() in
+  tools/testing/selftests/drivers/net/hw/tls_hw_offload.py assumes the…
+- [Low] selftests: net: setup_macvlan() sets arp_ignore to 1 instead of 8
 
 --
 
-tls: device: don't let the NIC encrypt fallback output again
+selftests: net: test TLS fallback after rerouting to an upper device
 
-This commit adds a skb_is_decrypted() check to
-tls_is_skb_tx_device_offloaded(). With it, drivers no longer apply TLS
-offload to software fallback output or to pre-offload data on an
-offloaded socket. The tls-offload documentation and the comment in
-tls_set_device_offload() are updated to match.
+This adds test_tls_offload_upper_reroute() to tls_hw_offload.py. Partway
+through the stream, the test reroutes an offloaded TLS connection through
+a macvlan on the same NIC. The socket stays offloaded, so the NIC has to
+send the software fallback output unchanged. The test then checks that
+the echo matches and that the resumed echo went through the macvlan.
 
-> diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-> index cf0e599c06a12..1c4becb6d3ea3 100644
-> --- a/Documentation/networking/tls-offload.rst
-> +++ b/Documentation/networking/tls-offload.rst
-> @@ -138,6 +138,10 @@ through the driver and which belong to the offloaded socket will be after
->  the expected sequence number and will have kernel record information.
->  In particular, already encrypted data may have been queued to the socket
->  before installing the connection state in the kernel.
-> +Such segments do not have ``skb->decrypted`` set, and
-> +``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-> +the output of the software fallback. Drivers must not apply TLS offload to
-> +them.
-
-[Severity: Low]
-
-tls_is_skb_tx_device_offloaded() now requires skb_is_decrypted(). Can the
-driver branches that were written for these non-decrypted segments still
-be reached?
-
-In mlx5, mlx5e_accel_tx_begin() calls mlx5e_ktls_handle_tx_skb() only when
-the helper returns true. The SKIP_NO_DATA case there does:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c:mlx5e_ktls_handle_tx_skb() {
-    ...
-		case MLX5E_KTLS_SYNC_SKIP_NO_DATA:
-			stats->tls_skip_no_sync_data++;
-			if (likely(!skb->decrypted))
-				goto out;
-			WARN_ON_ONCE(1);
-			goto err_out;
-    ...
-}
-
-The likely() path now looks dead. Any skb that still hits SKIP_NO_DATA
-would take the WARN_ON_ONCE() and be dropped.
-
-chcr_ktls_xmit() is reached through the same helper from the cxgb4 sge.c
-path. Its start marker branch was written to send pre-offload bytes as
-plaintext:
-
-drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c:chcr_ktls_xmit() {
-    ...
-		if (unlikely(tls_record_is_start_marker(record))) {
-			atomic64_inc(&port_stats->ktls_tx_skip_no_sync_data);
-    ...
-}
-
-A decrypted skb should always start at or after the offload start
-sequence, so this branch also appears to be dead now.
-
-The statistics section of tls-offload.rst still describes the counter
-like this:
-
- * ``tx_tls_skip_no_sync_data`` - number of TX packets which were part of
-   a TLS stream and arrived out-of-order, but skipped the HW offload routine
-   and went to the regular transmit flow as they were retransmissions of the
-   connection handshake.
-
-The mlx5 counters.rst description of tx[i]_tls_skip_no_sync_data is
-similar. These packets no longer reach the driver. Won't the counter then
-stay at 0 for exactly the case it documents?
-
-Should the statistics documentation and these mlx5 and chcr branches be
-updated to match the new contract described in this hunk?
+> diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> index 9f3f299937a58..75e269effe791 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 
 [ ... ]
 
-> diff --git a/include/net/tls.h b/include/net/tls.h
-> index 0b001b8ab1c3b..9998b55820919 100644
-> --- a/include/net/tls.h
-> +++ b/include/net/tls.h
-> @@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
->  
->  	return sk && sk_fullsock(sk) &&
->  	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
-> -	       &tls_validate_xmit_skb);
-> +	       &tls_validate_xmit_skb) &&
-> +	       skb_is_decrypted(skb);
+> +def setup_macvlan(cfg):
+> +    """Keep peers from learning the temporary macvlan's MAC for the DUT.
+> +
+> +    A static neighbour and arp_ignore suppress ARP on the macvlan. Replies
+> +    still arrive on the lower NIC, which needs loose reverse-path filtering.
+> +    """
+> +    ip(f"link add {MACVLAN_IFNAME} link {cfg.ifname} type macvlan "
+> +       "mode bridge")
+
+[Severity: Medium]
+Will the rerouted traffic reach the peer on NICs that filter TX frames by
+source MAC?
+
+No address is passed here, so macvlan_common_newlink() gives tlsmv0 a
+random MAC:
+
+drivers/net/macvlan.c:macvlan_common_newlink() {
+    ...
+	if (!tb[IFLA_ADDRESS])
+		eth_hw_addr_random(dev);
+    ...
+}
+
+After reroute_macvlan() installs the /32 route, every segment of the
+resumed echo leaves the lower NIC with that random source MAC. Some
+setups only allow the assigned MAC. Examples are a VF with spoofchk on
+(such as the mlx5 legacy e-switch ingress ACL), a vNIC or vport limited
+to its assigned MAC, and switch port security. Wouldn't those setups
+silently drop these frames?
+
+Neither reroute_macvlan() nor the final check would catch this.
+reroute_macvlan() only looks at the "ip route get" result. The ksft_ge()
+check reads the macvlan's software tx_bytes counter, and
+macvlan_start_xmit() increments that counter as soon as the frame is
+queued:
+
+drivers/net/macvlan.c:macvlan_start_xmit() {
+    ...
+	ret = macvlan_queue_xmit(skb, dev);
+
+	if (likely(ret == NET_XMIT_SUCCESS || ret == NET_XMIT_CN)) {
+		...
+		u64_stats_add(&pcpu_stats->tx_bytes, len);
+    ...
+}
+
+In that case the connection stalls until the helper's PAUSE_IO_TIMEOUT_S
+(about 72 seconds) or the bkg() budget runs out. The case is then
+reported as FAIL rather than SKIP, which looks the same as a broken TLS
+fallback or a second encryption by the NIC.
+
+Neither the commit message nor the README says that the NIC must accept
+a second source MAC.
+
+Could an L2-mode ipvlan be used instead? It is still an upper device that
+triggers the fallback, but it transmits with the lower device's MAC.
+
+Another option is to send a probe through the new route and raise
+KsftSkipEx if no reply arrives.
+
+> +    defer(ip, f"link del {MACVLAN_IFNAME}")
+> +    with open(f"/proc/sys/net/ipv4/conf/{MACVLAN_IFNAME}/arp_ignore", "w",
+> +              encoding="utf-8") as fp:
+> +        fp.write("1")
 
 [Severity: Low]
+Does writing 1 here keep tlsmv0 quiet on every host?
 
-Bonding and cxgb4 use this helper to pick a slave or a queue. Now that the
-check is per skb instead of per socket, can one TCP connection be split
-across two links or two queue classes?
+The per-device value does not override the global one.
+IN_DEV_ARP_IGNORE() is built on IN_DEV_MAXCONF(), so arp_ignore() in
+net/ipv4/arp.c switches on the larger of conf/all/arp_ignore and
+conf/tlsmv0/arp_ignore:
 
-In __bond_start_xmit():
+include/linux/inetdevice.h:
+#define IN_DEV_ARP_IGNORE(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_IGNORE)
 
-	if (tls_is_skb_tx_device_offloaded(skb))
-		return bond_tls_device_xmit(bond, skb, dev);
+Suppose the DUT already has net.ipv4.conf.all.arp_ignore=3, which is a
+documented setting. The effective mode on tlsmv0 is then 3, not 1.
+That case clears in_dev and calls inet_confirm_addr() with
+RT_SCOPE_LINK. It finds LOCAL_V4 on cfg.ifname, so arp_ignore()
+returns 0. The reserved values 4..7 return 0 unconditionally.
 
-Only decrypted skbs now go to the tls_netdev that __bond_sk_get_lower_dev()
-chose at offload time. That choice is bond_sk_hash_l34(sk) % count over the
-usable_slaves array as it was then.
+In bridge mode, macvlan floods broadcast ARP requests from the lower
+NIC up to tlsmv0. With any of those global settings, tlsmv0 can answer
+a request for LOCAL_V4 with its random MAC. The setup_macvlan()
+docstring says this code prevents exactly that.
 
-Other segments from the same socket fall through to bond_3ad_xor_xmit().
-That includes pure ACKs, FIN-only segments, pre-offload retransmits and
-fallback output. bond_3ad_xor_xmit() rehashes with bond_xmit_hash(skb) over
-the current usable_slaves array.
+The peer, and anything else on the segment, can then cache tlsmv0's
+MAC for the DUT address. Once the deferred "link del" runs, the lower
+NIC no longer accepts that MAC. Traffic to the DUT can then be lost
+until the neighbour entry is resolved again.
 
-In steady state both hashes pick the same slave. The array can change
-after offload while tls_netdev is still enslaved, for example when another
-slave gains or loses carrier, or a new slave is added. Could TLS record
-data then keep leaving on tls_netdev while the ACKs and FIN leave on a
-different link?
+This case now runs before test_tls_offload_bond and
+test_tls_offload_bond_bounce. Wouldn't those later cases be the ones
+that fail, with nothing pointing back at this test?
 
-With TC-MQPRIO configured, cxgb_select_queue() does:
+Writing 8 ("do not reply") makes the effective value 8 for every valid
+global setting, so tlsmv0 never replies whatever the host
+configuration is. Is there a reason to prefer 1 here?
 
-		if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
-		    skb->encapsulation ||
-		    tls_is_skb_tx_device_offloaded(skb) ||
-		    (proto != IPPROTO_TCP && proto != IPPROTO_UDP))
-			txq = txq % pi->nqsets;
+[ ... ]
 
-Only decrypted skbs are now forced into the regular queues. Suppose
-netdev_pick_tx() returned a queue >= nqsets. The non-decrypted segments of
-the flow would then go t4_start_xmit()->cxgb4_ethofld_xmit() into the
-rate-limited ETHOFLD queues, while the TLS data uses the normal queues.
+> +def reroute_macvlan(cfg, _port):
+> +    """Pin the source address because the macvlan is unnumbered."""
+> +    peer = cfg.remote_addr_v["4"]
+> +    ip(f"route add {peer}/32 dev {MACVLAN_IFNAME} src {cfg.addr_v['4']}")
+> +    defer(ip, f"route del {peer}/32 dev {MACVLAN_IFNAME}")
+> +    # A ping bound to the macvlan would miss replies arriving on the NIC.
+> +    route = ip(f"route get {peer} from {cfg.addr_v['4']}", json=True)[0]
+> +    if route.get("dev") != MACVLAN_IFNAME:
+> +        raise KsftFailEx(f"{peer} still routed through {route.get('dev')}")
+> +
+> +
+> +@ksft_disruptive
+> +def test_tls_offload_upper_reroute(cfg):
 
-Documentation/networking/tls-offload.rst says "pure ACK packets should not
-be reordered with respect to data segments". The commit message says these
-packets "take the normal TX path", but it doesn't mention that the flow
-can be split.
+[ ... ]
 
-Would it make sense to keep a socket-level check for the bond and cxgb4
-selection paths? The lower driver xmit checks, such as
-mlx5e_accel_tx_begin() and the ktls tx_handler check in cxgb4 sge.c, would
-still require skb->decrypted. The double encryption fix would therefore
-stay in place.
+> +    setup_macvlan(cfg)
+> +    before = read_tx_bytes(MACVLAN_IFNAME)
+> +    run_tls_test(cfg, pause=reroute_macvlan)
+> +    sent = read_tx_bytes(MACVLAN_IFNAME) - before
+> +    ksft_ge(sent, RESUMED_ECHO_BYTES,
+> +            comment=f"resumed echo did not go through {MACVLAN_IFNAME} "
+> +                    f"({sent} bytes)")
 
 [ ... ]
 
