@@ -1,110 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237700;
-	b=4XSD2WoochhmBstJoq0Cjcd36VCtN6HrSWL5jz8fAfuTs79wfdAPhW3N0DWwi9U4Fhh3
-	 VlpMftHw9kqUsSjjRyqk80XbjXfXLUuJp5MnVc+VuqcVvWsDiNtMaUDmuErGVC6YZQSrH
-	 2s3+b61RtSwHVB5rqXcAzBm/a7pow3B7i9Ufm+g6Wyk06VmmBCakRUWI0QJPPGFJ3U9cG
-	 EPp/NQtFAm44P2jVUTUP+x+laeT0jElHJ4X2wiHrTywlxp6QzaDQix0MBlnHUV6zmDVL8
-	 6Bvj+6+14eFfUH5b4NepyMlBitkL/LX4J0LNssup+obCts4JczocCZcYccq1i9FurLA==
+	t=1797238756;
+	b=1lJzHPW4LxfjpweRzGbwSKhId5CEDzQKK8LlMG3XNDOv76cKtitck+8YnesuO0Pqb6+q
+	 maQlxviGES4eogySKBCZtBQOYqZTpx5TOeCr/9wYUnvmqP2DYpGvHjc4jZgXNa7U8C+F4
+	 EPrHU1NT+HRy2VEYDVEtLMh0r3u4C69u9+YXwa2ez3fpsjaUS8ZbesA5jrcyck1HHyo9K
+	 WxJjMloLZrlMZNCoAUv0CItmU+k9qAniaTqjcdtuYnIVaVudNqWDRPsQbuVMtIROii7yF
+	 56c9eGNqySK9i83woto86kaAf0BeXtqQlL4rKdKr9VP6Eftsb+JWzt0zm2CsP8X2n6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-	b=3OhbTAOOtrLBfaRZRZng96xLWoB2k0w3Zg7Zxt4Rxb8bSOFWLlMVWVcMILvIUPu6zkDH
-	 Sc60Q/3Nw050bE/R45USXoBSA75+hPCu5rK9Oc/EH0xltXjWVqr9BbdZt6wBr3KYBjF0d
-	 NPOCxxmCWDOukrhMkeamboTb2LQ4THwNI34+sG4XF6QkUUSXEqBgbz4SgH7vwb7RWeikF
-	 SiwX6TWOehhlqTsgKOSH6GX0WPznIxwYxIJ7EavcOEbnl70dDD0bqijVbDR9xXI1XH4AK
-	 eHVD29fOz3srTsCXEa+u09+MGYjRhB5iQE+fRRe9N8bAeKlPFqb7g9G23uKkW40CffA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238756;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+	b=K6oBzofwWUdanmervB+Rd1K2y9sTUqeimu6c1Ec8+HoeofLM0Y51T3TdRkBwRufx41Gh
+	 nqvMcVbwmcbOWL/jMvpURXFKdGy7Wv1pQOyvNjMSZ/J3M7NlDmAS66v4CaBmp+qFZuz9i
+	 f/U8QdjxTPKMsfNosomKdAwhQO1mLA1Eu2RQ2iFXDwUMUc/JeNsac0nsTV3mKymYs35Dz
+	 eNTmsH8/EZstnvhQKEV8hlDgSHVkwhvhG0AELu9cdx32Ywm5J/6qDKLBbrdF6Mf9FLjey
+	 V5x2QpRVRl83uwBmn6mhBPWuX3GJLMMXXmjjtb7Y0xxdw26vvt0G711Vm1ru9l2DWbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TNqh4n8S;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AGkZTwrR;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A65606A32C
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A65606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD4F606A334
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 08:59:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD4F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so5561345e9.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TNqh4n8S;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AGkZTwrR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+	b=TNqh4n8SPBW+rCJvgEBDJC0elzb/q42JfmdcbHkYa1AR8mg6Hr/Z9U8R4Q2t0EwtC3yDnf
+	rCbo7FPPX+Sjkov39uDpCHFqEyAZgNkq1T05Apt9Rv0yQorUFOyqYgmEImW8hTpMwosRTO
+	XL/+3dxzsEHOGHqwTbLN5NjHAoipc50=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-676-aLUxwU5jPnSBeos2hy-0Zg-1; Mon, 14 Dec 2026 08:59:12 +0000
+X-MC-Unique: aLUxwU5jPnSBeos2hy-0Zg-1
+X-Mimecast-MFC-AGG-ID: aLUxwU5jPnSBeos2hy-0Zg_1797238752
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-492b5408dedso1627276f8f.3
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 00:59:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
-         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
-         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
-         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
-         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
-         QlPg==
+        d=redhat.com; s=google; t=1797238751; x=1797843551; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+        b=AGkZTwrRrH2Yq9FVXzOaSsOHgttTpCJdPlkKLSk/r4YDWdgsfUca6nb3IXyaB7UU1t
+         D8CzMEuPK3s8RlLdCjGFtj4eX8csSZ7G3KFIEEmTwT/j8Bi/G9QfHX0EA/24j35fK6nL
+         jIUXlNkjUp1hBXmeeE4P92DXfbxJsDXqY2LwNmIgH2bh6huz1BwATfYo4edNpB9rktyn
+         r9ZJCSsgLPZlwsn+A50DJp70VEx1wXBujsQm5bj7ND1mdSFqVfXBVonHwHJU/IrCon33
+         wthHWyGphou4FYa4wc7flItTizNApjIsuiHiK8oneDhQVi/hUMwpv9GfIwwBp54nz50P
+         8FYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Gv/woe7+zaJ+J3OVRPO/siU7IbXNch8S332bLYO8f4zvf7WN9U5q7rm7biJI5gf3RP
-         ZNVOzvx7p1P5YatWgMIa5Yg6cjgBKjqJ91tha8OtqWX/ULc0nj6nTirdu2+TsGMhyKio
-         OeHNLPOaJZQUlPpK2aaB99nDEGcCzKevUFYgTrx8jnHQjiSzQCVOD9TB0t8akAlw8PDQ
-         LDKlDB/o2txuA3h2C23zg1MLMGsaNJInVqkNjG3Ecbdp1sEOtJsXzop179AIsithmRK+
-         MssUhI5UUUIsO1psZufFcXxU7ItTsMElaZrSvQk90G2fNbg5bam5GtlXq0LiJVoSyaUK
-         wSdg==
-X-Forwarded-Encrypted: i=1; AL+hErFmGrMS/hfziURU1U48FjTIZtAQnu+TvKMuIech8zM1bTeT3OaNRFJIgQIAVk6cUPw/1IEngZLLF2A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d4eiI+BIPCavMMYrqJGq3RLJH8Uyg5l8Y9+TP0lMenxij5J/D
-	s6BkIMwvCtKrnqb0rMHIg6+zOnp+1JhiAL0lmrUDJW6b32qY5m0NsWljrGAO915NAco=
-X-Gm-Gg: AZFdTZcvRdsT6Ue1Ori9VI6oRR0jSpJnOE9EbAPq0wecHlsBb28hOhIDodKmh34oxVv
-	z4KKwPvllVEs3XKKQRvePjLeG8EnxyShmvEuv4IleQBK/tF/CbxdqG8NcDWpjDGwHNmEa6fJGNm
-	qaXIsHI4iB8RyhCGO7stE1mhZM3Xr+ercqLwOGc6tIsLPEE9sU5TPmjr/Sv9wNvlTda4L8bU8e8
-	3/vcbQm2S8nROCHJqrYdS5AFzF8yA5pCCKQb24zIGMrwtkDNBHQp3P36orJEMHBCAn47dmQFAN4
-	WTOtdsmG5Yes0OLqYiRUKdpwi3O1S/cnpVpp8EaiDp5oa1R4EAYa9ppuTLNt/QiPDd1xBug2Pmm
-	D/vmJu8UvqgCa3Ij18JNuRP0mWJuhxnXxVYKfbGpOoqL21e8MQo0mkeswaw5qROXXklIT/L0diE
-	V9t0k2LutZ97kavxg5A9Eyrz3ueznPfyn2xYkHGJIrBm9B/AWVacAQbEGiLWvJ1vJnx7NaP5GZS
-	p5WI5G8YcY8l8v2P4RRO5wn3EViq4q0naA4ZcJwdBEZwEbg2/JT2SWtb9k6qAGkyAptA2PBAdGc
-	ZuUYp46iCsBQ4b6t8+RYGbsE/vi6D5Y3buf67Q==
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
-        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
+        d=1e100.net; s=20260707; t=1797238751; x=1797843551;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PUnVduY+FH4zzlXAP4SEFuJCx5Au+9kfOgIK9xx5xm8=;
+        b=0OrJrrH7rdYWc5C1rwAkWn8aU8UouJV9xzqdCtUii2KPLlUZ0J501XH2CZyWyo2nvY
+         KWhfvHFggOKkawAJiOymqs0QxkCQTZv54YEU3ccZpm/KWBQ2qesiYCyQNtEzzb+NIquJ
+         80UJx2Zo8Xgk+Mmg4OLd6Q3kLYmoYiirYkWLU5p138NCSLrWv3CT6QVLflWtVT2a1ILA
+         Ut66+VhAf74OlE/+z/fdj6FPLYo5xHjJiyzgnuV/oP2OS/Br8k4UvSaiEjQXBERUqK6A
+         Qd5bANHgalPq0BHZgOKPQSpI/scQohZfjpapnntS3YOWf2cAYX5m46MEGpNyfUX5jVJ5
+         OG3w==
+X-Forwarded-Encrypted: i=1; AL+hErGecXHZgl8K2lQjLr3LHtkK2NG7GrETs9qCnlVJ4AJ+EMUtJ1fqGJYB73vH9i0Ns90u7ORvk7YgWJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECYnP1YbYd/PwhfvZI8LqKUXns7eGsP319XtxEM5uDPgUUMBa3
+	y6/HWCBjtXptel8/gnoKlf93YvCqT/bZp/IR/KrUlsPzYn5VGjIhOdCoQSW2UwmtCD+bkxeB1VE
+	3bzr2spYts75HZpQTGEmliRiifUhrMlvgY64bOZfxMMkYk3n9jczAAnr1qb99vg==
+X-Gm-Gg: AZFdTZdQ94BYGHYYoTBV03F9/oW8L1Po0KnEDir3YcLLrO6dnGH+mpHeYePQ3l1aDvn
+	/kBwpE0PJmZDX+jSshNPFVCekZunyw8zoxnsyp56ljVPINPVXGWoylPHDia9dEfUQamedFI7eXV
+	WFKEJIOs5W181GCNvE+GSzgXsU1u3E9dbFxJPmfbnXp5kYZgCq+N3+fSFV9lYHPKEGPxZGj9n/X
+	IbFi/UIeVMFpOfjMFDMwEsTEKM4T4Ym860BVHtOlMWmMLi/cafYAbYOGpr58pTKSo0Hf1rhDG1R
+	NSfkGwMJaSnpzpSvGGa5ryygGi17qF96hoCvbyC+c7Hnnq/1CF5e47tX0KQIVMQz/X9mwRsNlc5
+	WuOAAeCZOrvAKgowleq25rjSutizhE799AREp53IjBXOvirX6w13OV24xnqmVkMqVnH8QQPG72w
+	pt
+X-Received: by 2002:a05:6000:2484:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4e55823f46cmr8516495f8f.29.1797238751481;
+        Mon, 14 Dec 2026 00:59:11 -0800 (PST)
+X-Received: by 2002:a05:6000:2484:b0:4e2:b959:d45 with SMTP id ffacd0b85a97d-4e55823f46cmr8516458f8f.29.1797238751014;
+        Mon, 14 Dec 2026 00:59:11 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9166sm9433783f8f.24.2026.12.14.00.59.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:41:32 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
- <axxsURu5RY-REPQq@intel.com>
+        Mon, 14 Dec 2026 00:59:10 -0800 (PST)
+Message-ID: <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
+Subject: Re: [RFC PATCH v2 0/9] rv: Verify generic IRQ context transitions
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>,  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Thomas Gleixner <tglx@kernel.org>, Sebastian Andrzej Siewior	
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Ingo Molnar
+	 <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Andy Lutomirski
+	 <luto@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot	
+ <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin
+ Schneider <vschneid@redhat.com>,  K Prateek Nayak <kprateek.nayak@amd.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Wen Yang <wen.yang@linux.dev>,
+ linux-trace-kernel@vger.kernel.org, 	linux-rt-devel@lists.linux.dev,
+ linux-doc@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 09:59:07 +0100
+In-Reply-To: <awq_lh1x7P6NQrx8@gmail.com>
+References: <20261107171252.25090-1-kmehltretter@gmail.com>
+	 <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+	 <awq_lh1x7P6NQrx8@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,84 +143,85 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axxsURu5RY-REPQq@intel.com>
 
-Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
->On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
->
->[ ... ]
->
->> >> 
->> >> Fair. I looked researched who reads these values today::
->> >> 
->> >> - Confidential Containers and Kata put the digest of their "initdata"
->> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
->> >>   the agent in the guest compares what it was handed against it.
->> >> - Azure does the same with the container policy hash in HOST_DATA.
->> >> 
->> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
->> >> practice a digest of a document the host passes in.
->> >> 
->> >> The other two TDX values are different. All three are set by the VMM
->> >> at launch, 48 bytes each, but I found no reader in the guest for
->> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
->> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
->> >> ID block fields.
->> >
->> >Yeah, not sure about SNPs other stuff myself..
->> >
->> >> So I would do this:
->> >> 
->> >> - device-get of the base family gets
->> >> 
->> >>     # What the host set at launch, immutable since.
->> >>     personalization?: binary(1..64)
->> >> 
->> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
->> >>   providers.
->> >
->> >That seems a reasonable place to start.
->> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
->> >>   them in the quote.
->> >
->> >It looks to me like the two owner IDs are also intended as
->> >personalization information as well (and nobody used them). Why they
->> >split them formally is mysterious.
->> >
->> >I think Intel should decide here if we concatinate all their values
->> >into a giant field or we expose owner as say personalization_owner
->> >with the two concatenated?
->> >
->> >Though given there doesn't seem to be use of it already maybe it was
->> >just an idea that didn't work out and we can ignore it.
->> >
->> >We need to document the mappings for some of this stuff so admins can
->> >figure out how to use it..
->> 
->> Peter, could you please provide feedback?
->
->Hi Jiri & Jason,
->
->It took me a minute to poke around and do a bit of archaeology on this.
->These 3 fields came from some learning in the SGX era. Some SGX users
->wanted separate identifiers for their environments. For example, in a
->secure container type of use case, MRCONFIGID could identify the runtime
->layer. MROWNERCONFIG would be for the workload running above the runtime
->layer, and MROWNER for the owner of the environment. This was previously
->discussed in a QEMU thread [1].
->
->So in today's context, I think MRCONFIGID is a good starting point for
->the common layer. I think not mixing all 3 of them would be better,
->since they are intended to be used separately. Leaving MROWNERCONFIG and
->MROWNER out for now sounds okay to me.
+Took so long to come back to this, but here I am.
 
-Cool. Thanks!
+On Sat, 2026-11-28 at 12:54 +0100, Karl Mehltretter wrote:
+> Good point. With the BUG_ON() in preempt_schedule_irq(), every irqexit
+> check is already enforced elsewhere.
+>=20
+> It seems dropping irqexit and its scheduler tracepoints is best.
 
+Agree, it doesn't add much value at this point.
 
->
->Thanks,
->Peter
->
->[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
+> For irqstate, I injected faults on arm64 and x86_64, with and without
+> lockdep, and went through past IRQ context fixes:
+
+How do you inject faults? Do you change the code to allow some unexpected e=
+vent
+ordering? Or simply simulate events in the model?
+
+> - Its only unique catch was an injected traced entry paired with a raw
+> =C2=A0 exit.
+
+So if we see something like this on a real run, do you see a potential kern=
+el
+bug tied to it? Or only wrong tracepoint reporting?
+
+In other words, if the tracepoints you receive give the exact representatio=
+n of
+the system (no missing events) and the model is correct, what may be causin=
+g
+this?
+
+I cannot think of anything else but a bad state corruption, not something w=
+e
+quite expect. But I may be missing something.
+
+Validating existing tracepoints are consistent is also a use-case, by the w=
+ay.
+But actual bugs are obviously more catchy.
+
+> - A leaked PREEMPT_RT serving-softirq bit was reported first by RCU or
+> =C2=A0 lockdep, even with lockdep compiled out.
+
+Do you mean even without lockdep, RCU would eventually report it?
+
+> - It would not have caught any of the past bugs I looked at. Most were
+> =C2=A0 preempt_count disagreeing with lockdep, irqtime or nohz.
+
+What bugs are you referring to? Can you think of what is the rule that is
+essentially violated? Would that fit an RV model (e.g. DA/HA or LTL)?
+
+> - On a Raspberry Pi 500+, it added about 73 ns to each
+> =C2=A0 irq_enter_rcu()/irq_exit_rcu() pair and had no measurable effect o=
+n
+> =C2=A0 hackbench or locktorture. PROVE_LOCKING added only 12 ns to the pa=
+ir
+> =C2=A0 but made hackbench eight times slower.
+
+That's reasonable, lockdep adds a significant overhead, if this model can c=
+atch
+even a subset of bugs you'd need lockdep for. Having it on production kerne=
+ls is
+definitely a use case.
+
+> How do you see it? The results above only measure detection beyond the
+> existing checks. Is irqstate worth a v3 for other reasons, such as
+> running a model of the IRQ context rules on production kernels, or is
+> there something you would like me to investigate first?
+
+As I said, it isn't clear to me if you could get this monitor report violat=
+ions
+that only (built-in) lockdep would report. If you could, that's certainly a=
+dding
+value.
+
+Otherwise, since you're adding most of the tracepoints and then roughly onl=
+y
+validate them, we'd need to see if irq folks think they are at least useful=
+ for
+observability purpose.
+
+Thanks,
+Gabriele
