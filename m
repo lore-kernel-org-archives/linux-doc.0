@@ -1,88 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261386;
-	b=PA76VcEhv7bYUPhiKaJ+p1JahfRajF1tFTsKAQ9cOML2G8AVEvYd7C8a6QNOPoJ7jLCe
-	 vNXg7vJVRGSpcY13NkaFuSa7KcIvWalOluggWpkQGi9JVTjm0MNxfxhB0p01UdkFiRCJz
-	 37eUcZ+j/p2B0TVY+xPyZ+LBsFpBbxCr76UG45Ao1MveukWhB/58hJ2VdgPJFWuxtf0ZC
-	 RI8RJgq/k6pLyMtj095CjraCdOkktofJMdWtvlPCXMzJxBpKcIxNFMUInL185UcH5B6im
-	 yI1VGjbZ2dtS2SX6g8yyDKuuCX02gV//AEVXuKwL3Bm5Vxgou+Lb71fyk1RP1zCclOA==
+	t=1797261893;
+	b=d+no6gEli32Mv5nXkxYZ++pkfGHyYXx76Wm7uRWEKwTQFKstRl6p5mK40by7XBpbqnlu
+	 i2mtc15bVvx0BY8Y18jcqcMMcBHk1j4LAq13s4YrSFe8iIjFoLGx7Vt3HGWK3YM1Dv8De
+	 UogYP1L04HCX6XKpPXFDMbkrlHbDNvTfFcW57Ybg5XfZ+QCkzDqZTC8T4MqBCiZNad5Db
+	 9R1Vxdctaf6mLS2bnNRX79FK6FTLrphb6/DqwY3IpR8+sxnNivIVAweI/HwZMqMfT+31h
+	 NxOfDclBrIJWLmw+MKjVULxWrunhhqN3a5X/ObWRqS4pz1YxUrQaF2XyeNnBF0bO55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YL8SWERqOQz58jL3HoSRP4CfrRlj0TKRTXf/XZEcEKE=;
-	b=Pt7PY3wacDJB7Zz3inO5M/m1iFgAwCD603ZBfz8TK1DtPI+KWxdtL7oqZ8G/r/e2TIFv
-	 HhCgpIrgYePn/EwJnWd5g2U3S6BMo48qAgC0YR+GriM49JHB4sr2JksZY06NswInzhb4D
-	 jQzAHJTqBfZkfcUxbBK8zcJYNDRM54WajZv7KnTS6W8JypaqhFmUYq+yzoBcKQM0M+9pk
-	 neW36tWYdpqGw5bWSTHDBXjiM+DWTETPSvd1p9aPeiA2aghVpjXV7WV1dZa6JDK2gzDsW
-	 1UifzdzGFS5MSqS3uMps0+F8kej+JbMiUqwwE72IuvRMqx/DAaoRNFWSDt+vtL2JN1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261893;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+	b=vh2GB9w3cqsJkkCnBxmhD6zDRHDFSyHPVjsxPvEao8afkfwnY4pErE9iZ0Bz7LeYu0N6
+	 PBcZQ9u7Pvfe+wuCdmKZ4Rb2qEtS47Fb6vTbNrjIASLC9XAwb9Tz5SJU1wyXraGhRVw0d
+	 KsR38LM/tRxOcWgdN8m7gfyKVasT8aGs1vRIsE4qA0wV023IMNCouAsTAQKl0CSumEkDV
+	 H3g4PSmQc2ZmLN5kZdQfwt+Y6bPfposYiyP/MijhAsDz6yZrYLCvpxW4Zm27v9k3mSQmV
+	 ZhWup6xDuZj7tDbXEm+3F5fkPwhycnUuVY5rQBeinqgDcwDqeI8pQplqRSJdscKG3nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTAHELVe;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WjRowXwQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3AA606A327
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3AA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4762606A32C
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:24:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4762606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTAHELVe
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1795099f8f.2
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:16:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hudvpiGf;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WjRowXwQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797261891;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+	b=hudvpiGfJT/qcRLZJRLbUt76TiEt2lBCO7BxjV0lk+yn5bfQC0+L/qLk39O6frBXYTZe55
+	UVjGug1+u3rc75qNJqQ0kiXJuUWVIHPN2cbywI4YCt51n5EZdL1SATVyts6ZhhV+6F/otu
+	cg3O+Edg5nCL5lrh59imaBlJtfpP2eI=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-315-b7Am1o1NNi-Il-thx1Ag2A-1; Mon, 14 Dec 2026 15:24:49 +0000
+X-MC-Unique: b7Am1o1NNi-Il-thx1Ag2A-1
+X-Mimecast-MFC-AGG-ID: b7Am1o1NNi-Il-thx1Ag2A_1797261888
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso2778219f8f.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261384; x=1797866184; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YL8SWERqOQz58jL3HoSRP4CfrRlj0TKRTXf/XZEcEKE=;
-        b=aTAHELVexJrUT1yh6Vht8bAoysPekDEXDTbnH5sknUYIDwM15ShKrN2q6BhnE2riP+
-         gdEwKtQ2peaMcC3O6tEsoS8QThdAlG9/8ISNg9O2RHHwiXp4KfDB3ndd/WGLqrzrzRN0
-         lfXb0FBZTGV2Tv2uLj8r8EZSkACihIYta2KM1hV5Ii0hxyGNQb+0QgCEiVPTgizMsfVf
-         8s1DfoM88+lG3eNac7soguN8tVWy52TJbRj7BzMCrXkdlnMwmw1V3JDpYReHJHKk5PM0
-         GaWgKIj+u3wzpWcllqK5yOyyorGRzap7gqxzqYsqPB9+Z3MevjFRpTGVtXOIB85WzcFX
-         +yhQ==
+        d=redhat.com; s=google; t=1797261888; x=1797866688; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+        b=WjRowXwQj7b0LpQGfaX91vbDJ1scLJNRmdyq7SHGGlrhSsILZ6qqi3m+KuDwgqBd/l
+         iIV5IP4gkZ8jHQVJrO9iL9lXwL0XkF3sI6USQPexwgtcQcnC2Ce6cYpw1tACGgk0+dLt
+         Ecz8zAA+uQz/BKnZKwPbBd2GWM6WZwThRYV4mmmFEl+6+SCQ5fflv0Z8ZGj+k6ggGGc3
+         8johRl2ToPKtwVqFTIAqZ4tfnU05eglDVT530NKrOeBh3ZJQxTS/V5e0BK/Wk/0C8euZ
+         Yzvsm6BxK652RoFbwhgfhtdx61rhrOxekcus/c6I+CP05iPbOecq8gLHleYEh4K8vpBG
+         UJYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261384; x=1797866184;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YL8SWERqOQz58jL3HoSRP4CfrRlj0TKRTXf/XZEcEKE=;
-        b=ug/dX6r+7dwColOsHn1XqwRx7PUKo6Xj5v6jUES9zUZPDuDufjz/w64d4ZQ4PQv49s
-         H2OGWOlKBnwUxmNAu1vVrJ+pNxn0PtIBRBDi1yEsLEXcs9PsZR6A8w+Wq0fWD/VqkLZB
-         WiToNWpCJ0fwKxnEV/YoncxQCl6dwBptNLhuR9HDzK3TOWekUTZtqenZWrFwXnNql3Ck
-         pE9K4qx7XXWHypO0bhHIjpEYh+jUzXmpeSVSCg6U9sL91CgvIulCauy3+Mibq14fQW3V
-         tAr600G6t9evwLy7+MVWM1Bd4g5LmMRB9XQP+xJysRNY8s6gCmDT0DhR23eET0rl4ysL
-         zMjA==
-X-Forwarded-Encrypted: i=1; AL+hErGDHDfLmKQbYr4c0RPVfkwPLyFi7NrLEKXKI20VK+irUXmNwlTdQwFF/KS48LTCVYvcFX0BeqPiDoY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs07Wp523jzhZI5R9w67ATWb7Ia95iZCBeuYsvyAXaTG4ZHRF4
-	lBEq92lzXusfyysgo2mJgwK+FIiz1B9CydAqC1m+jYAeOcfXDMeZYyMZ
-X-Gm-Gg: AZFdTZeRn8a6qcJG362OT2AWs5wTFWJbWeOSly7u3EWb5OpNTL3H5HgmDdcgadH6Prc
-	aDZUCv7Wqow7GIJdaNd5yreHyPcItm5Dzbx65kbmU9Q+4JtMsuuu2tFCx+3VgCmsLA+HqxeIMT/
-	aIJvSP9emz0EV/te8eSyZg5QCJyaIaqyeIDMCeprWPWGHmgU04lxUmnrvcG1eMaQepmOg3JxsWG
-	CGslw1CAzR0DbK1EP3lLKUBnHaW27Fdzgvy3WQsxlrTXBcUGEctUYwNetvnrZbtXTz24V0ZA6Yl
-	psxcp9iWHZToH+wujG3RQaNc3gyR0VFvQI4GsPOmdkXMbn0PUJQB/t5tNR5q6ArOdCClX3Nd6jc
-	LdPpyYyxZxwyIYX2eE4a5LnaNgM2fJNEe20GQ3L6W20v0Ud6lIqwqJ1VqY58subDQ15gnjUnZsh
-	xVhZZ6//zY4PwiddfivI1hZ9zb8CI9VuMGN4V0m6ukqznyoXGAi9pEBekfqsomvVY4bTEQSV5vY
-	0X+eOiP1B4NeD8uXEb6pyohKH5MdhCVUiKYEa+KpVl4hZ/n6df2vysH5arAg4H1b9Ql+7wnFnhP
-	mdLxvLc5XKKWRJA45LLxwJ/MfHFBYuBBnKO2HZV4
-X-Received: by 2002:a05:6000:4509:b0:4e8:45d6:a605 with SMTP id ffacd0b85a97d-4e845d6a65cmr2166314f8f.23.1797261383911;
-        Mon, 14 Dec 2026 07:16:23 -0800 (PST)
-Received: from [172.24.138.145] ([137.71.226.102])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c20941asm10805850f8f.12.2026.12.14.07.16.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:16:23 -0800 (PST)
-Message-ID: <92c53e75-40a1-439f-b063-84f9c11eb0a0@gmail.com>
-Date: Mon, 14 Dec 2026 16:16:21 +0100
+        d=1e100.net; s=20260707; t=1797261888; x=1797866688;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v3ZxlCLKQww7owTOm5vPRAwHubSXUro/9OiRlB2Hdmk=;
+        b=ekpSgUQIYErrn3v2DxeO8ZIg9JHH2sDtCfCibytIbwlnAI5oPvmDy9C9maokkrVVHP
+         iSy+UGlTOYgzlSW7vP/zlghaKdaJmJDtoWsdTtRx8bANNEfHUGkm/7ZE2jKZs4MCuZST
+         g9K28tXKbQAzQRENPd3LdjFQwkLiIqjydRXCAiivxmsOJ36ReeDBF/RU57izlV1AdcLI
+         BrWfj0Aa57x1Ap6piBZ48V8T8RZP0boNxnbuyYnJ2nVktuDBWQBfJbzsUr49gw1PgjWW
+         LxZLFlzQ1Gl7wcHm96w6fcAk5syQa95ci0+mQdOLeuafj0/nagXn2oULdLZuTYElnXLp
+         6Paw==
+X-Forwarded-Encrypted: i=1; AL+hErFOajZUXK5c5G2yoBQUVPHdPvDk6N2QcCk1c+oKo9Ii3uXtmf6UTAS8uY3C8fcxxZpEC8JkcLt7NJI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5OBzOe4Z2NdJwBwgPVTHMi1mSsPdFts6jfjV+x9KTZ00QKV36
+	Eh8YratfgK110/cSFlSXPz1/78C+R2+ADBsXctogGhU9Bv+CgHc0jqoIcQtrQR52IAve7NMSLIf
+	H2mvVEpu7haJJI/tN4Kkx86w0iQUVuxdLkCYZizhQSRBBatkoYJ9PQsE1ULuAvA==
+X-Gm-Gg: AZFdTZdH+uHTdgbzZuNLHVLcOXPhjGMN66xCu5FSjwK/agaAH4AkmU8R2cG9WK5lUxC
+	7IBXLVjyLvREGfe57BrfV6qWrzQvAF0lGVYQ6wK6fsPhzyNJsRD56LpJD2EAoocToRhjlLcSOCT
+	Zqz08T5YZpd+O91g9nmuU9QjW9aXmdPwSnt8QcnFW4Tr8lZdIg/uI/YezQSKoQiywpSTuEKt+wK
+	mvoTiKmyqKPrc0vmGZDFIIDRf+K7X149hjkiFlFWm5hfsdrlDbWQcuvfHjzwa0lpN2xT/T0Kmeu
+	EW6rtdgWSnthYp8wQ4zMQAtjRCWHZDlxF2HdcARqcpKZ/Qov9I3Ml7GSXD9T7IXE5Hafs3q07EP
+	uMEH8J5XzlWm+0VrkUmsDhwCkjHII7ldaXhvB2bIouyUgMOaOpuyQO3dgp8nw1DHybSOH5S2HfR
+	4S4fpLSTKHAKXorg==
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288656f8f.35.1797261887551;
+        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr10288575f8f.35.1797261887157;
+        Mon, 14 Dec 2026 07:24:47 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ced4sm11074105f8f.43.2026.12.14.07.24.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:24:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 16:24:43 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v6 6/7] Documentation/sched: Add fairserver to
+ sched-deadline
+Message-ID: <ayAKO81EMctajjE9@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,88 +144,45 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] Documentation: ABI: Document AD7768 modulator
- frequency
-To: Jonathan Cameron <jic23@kernel.org>,
- Janani Sunil <janani.sunil@analog.com>
-Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux@analog.com,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
- <20261209-ad7768-power-mode-v1-3-0489ab11896d@analog.com>
- <20261214030415.6171b8af@jic23-hlaptop>
-Content-Language: en-US
-From: Janani Sunil <jananisunil.dev@gmail.com>
-In-Reply-To: <20261214030415.6171b8af@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-sched_dl-v6-6-0ccc98cd8c98@linutronix.de>
 
+Hello,
 
-On 12/14/26 04:04, Jonathan Cameron wrote:
-> On Wed, 9 Dec 2026 14:45:51 +0100
-> Janani Sunil <janani.sunil@analog.com> wrote:
->
->> Document the device-wide modulator-frequency controls, their
->> relationship to power mode and per-channel sampling frequency, and the
->> decimation-preserving update behavior.
->>
->> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-> https://sashiko.dev/#/patchset/20261209-ad7768-power-mode-v1-0-0489ab11896d%40analog.com
->
-> Has various feedback on the series.  Make sure you take a look.
->
-> This description is useful because it makes me wonder if
-> the existing oversampling_ratio ABI can be used here.
->
-> If not I don't mind adding new ABI but I would like to understand why it
-> isn't appropriate.  Oversampling and decimation are pretty much different
-> ways of looking at the same thing.
->
-> Jonathan
->
->
->> ---
->>   Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 | 22 ++++++++
->>   Documentation/iio/ad7768.rst                       | 59 +++++++++++++++-------
->>   MAINTAINERS                                        |  1 +
->>   3 files changed, 64 insertions(+), 18 deletions(-)
->>
->> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
->> new file mode 100644
->> index 000000000000..272cd4f56d7b
->> --- /dev/null
->> +++ b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
->> @@ -0,0 +1,22 @@
->> +What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency
->> +KernelVersion:	7.4
->> +Contact:	linux-iio@vger.kernel.org
->> +Description:
->> +		Sets the requested device-wide ADC modulator frequency in Hz. The
->> +		selected frequency and corresponding power mode are applied when
->> +		buffered capture starts. The available frequencies are derived from
->> +		the input master clock and the MCLK divider settings supported by the
->> +		device.
->> +
->> +		The output sampling frequency of each channel is the modulator
->> +		frequency divided by that channel mode's digital filter decimation
->> +		ratio. Changing the modulator frequency preserves each channel's
->> +		decimation setting and updates its requested sampling frequency. It
->> +		also changes the set of available per-channel sampling frequencies.
-> It is a bit messy because the filter type is non trivial but in some sense
-> decimation rates here correspond to oversampling ratio for which we have
-> existing ABI.  Might be worth considering if we can make that fit rather than
-> introducing this new rather harder to understand extra frequency.
->
->
-The idea here is to allow the user to select the operating point of the device via the modulator frequency, which corresponds to its respective power mode.
-For example- a 32ksps and a 16ksps can be achieved with an x32 and x64 at 1.024MHz (low power mode), or x256 and x512 at 8.192MHz (fast mode). The control proposed here allows the user to decide the power and noise operating points via the modulator frequency and uses the existing sampling_frequency attribute to program them.
+On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
 
-Best Regards,
-Janani Sunil
+...
 
+>   A main difference between deadline bandwidth management and RT-throttling
+> - is that -deadline tasks have bandwidth on their own (while -rt ones don't!),
+> + is that -deadline tasks have bandwidth on their own (while real-time group
+> + scheduling has throttling and real-time task have throttling via the
+> + fair_server see below),
 
+This is a bit hard to parse. Maybe "(while -rt tasks don't: they are
+throttled by RT group scheduling, if enabled, or by the fair server, see
+below)"?
+
+...
+
+> + By default, the runtime is 50 ms and the period is 1000 ms. This reserves
+> + 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
+> + tasks can use up to the remaining 95%. The reserved runtime is shared by
+> + fair-class tasks on that CPU; it is not a 50 ms guarantee for each
+> + individual task.
+
+It might be worth adding that the fair server is deferred, so it only
+kicks in when needed, which is the nice difference from the old RT
+throttling. Something like:
+
+ The fair server runs in deferred mode: time that fair-class tasks get
+ on their own (and idle time) is counted against its runtime, and the
+ server only runs when fair-class tasks have been starved long enough
+ that the remaining runtime barely fits before the end of the period.
+ Until then, and whenever no fair-class task is runnable, real-time
+ tasks run unthrottled; they can use the whole CPU if nothing else
+ needs it.
+
+Thanks,
+Juri
