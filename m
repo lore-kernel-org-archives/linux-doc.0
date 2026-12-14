@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257413;
-	b=Dg/lAvs3L4S5VCdCghwF5bw/lEq3GIXcPuBkqf4DeYTX282ZxWizzGtIibwMrh/JlKu+
-	 CakPSNxphU/zvUZGAzv53E3NRTmfvdPeTg1KiGwcOnKaYhpRE7GgPCYiZ+ycQ1z5YwZCl
-	 8LOd/lkbOORBVmBJe6CazXxtTKhtwnNdq3JeyM9aQfsDixXAaxtWX/3G3FRWlHXUJLsZ3
-	 hpbRQjZ5zaQZLaFNFDDiKsNwZhbqHc1eh67yC9sW/Y34zrLf1oxUcCX0sl6oBywUtQanc
-	 /Db8bi7hPGrT7W61mFo2lVg7ywe/FWKwpfOlxGFbghqX8ClxKhiPeoowmxQDnwp+ZaQ==
+	t=1797258276;
+	b=HTkhBHw6/tHajNDjV9c9YRkxYbHPehEhDAjVIqzxiYIWSpp7sm0itj1ZPZyV99uCR/98
+	 ze9OtK/OW1oau+iOiZ5a89YpP+rGKBn7n09BlrwmDBeEOFIIC5wLLip1UWSyY2yb3q0C/
+	 jAZLzzpWe6cQWvPkTdUeTmMHtIgH2t3+XuzzzdWHbkDUR5SHE1re7G0wpczW76NFwla1s
+	 RHd90+ZSE6z09OgM7GMWLW7qHLSG5nJVB8anBfbAQWqiXDwjKTP4LCZyzNpHy9gzPpL12
+	 MZiu5+axNXnzQO1VP0g1X8cBZs0ZF1Rnpsnjf4nbnZgBApsK/cCJ7zJ1+dIxfEEwCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257413;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MhT8SZTEsSLAeGVsKIMCpBUuDX2rrRH1ZDEHi54DwG8=;
-	b=Y1XJR7QsVHDke8QVJolHld35E14yg9tO9KHY+GaNhnrqWoGMdK15R7VzYViS+hkaOgzx
-	 b6gih+ymFAdG23uQ/sQYV5sxylz3PL2RIgKmEjnwgHhqLsP24FkTukFKxT7B0F1+sf8Dc
-	 deSRka5Sk7iPpVE8F0xCp7jNE3CKb+comK8hnrN9u2vxQVmcumBdXyBmFGXAM3H72DK9c
-	 EIdtf1RFfL8QJOnVqXfIe0IZmRgqGAOksF5F5AIYD1EKqFnrBgZIvWollYWq9WROEKrqO
-	 LqeX+12YXhJW9SH8/tLFuTl1QVYuNzq3x3HC7qU6HY/tjMhhu90mMSJv/wxvfQRMN4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258276;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=tu1HoUXNEOpEi8qJPbULRUBYNEmpmah2e10azafO6Hw=;
+	b=RYHTnBaZNRa3uswWJVGAHQsqc+t0wqxVb4/Hb+9sR9HxZfLfVvnqhTYf1WIzWLw6k78V
+	 Jh954RqnpUCTdraeDZQ6kIa5bdzBeWI1t7hLxwYOuU92Dy0D45Zzjqy3pRQvoCNtK7eUR
+	 pdBodlItLLhSEAPnMKaFBi4cXUrD0pfCD2/KXWJeE6ypuuAfDqW02UjQXMuenv0t9X41q
+	 bfCg5S5fwp6Xn7JM/qdorSBYS3syTuQNXPIIzdzqvtnb3KNrq918Iy08IUNqfAM2ySL1T
+	 wcN9UegwE2pG3wn4ZJ/OUbkEVFPmT0cveVlN/g4DoWvgUPOKL/yW1XtmicG74DMMWmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX;
-	arc=none smtp.remote-ip=95.215.58.24
-Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8D6606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB83606A327;
+	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB83606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sX3K07kX
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zme3kbbzNi7l0HPD55gE/ILlxcKyMX0GAHgaQ751l58=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797257410; v=1; x=1797862210;
- b=sX3K07kXXPGOleyiLasdSL2wxRnQGRh0ftb1i4G51koGmFfdSXf3h5odDrQYRzcDmUBSXqlg
- DoeZ32x4D7v9HABoZNVqVr1vyI4Xqv3weYIGHzGSv1Wq+6/r6p8g9OA2Ks8ZFxTHCqoV3UwnSj2
- yjUy7p8tvCo8Sp41VRqbsMMs=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13aec5c0f9fc6f07;
-	Mon, 14 Dec 2026 14:10:08 +0000
-X-Mizu-Trace-ID: 13aec5c0f9fc6f07
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d378379b-02ed-40db-b4e3-fcfc5311e2e0@linux.dev>
-Date: Mon, 14 Dec 2026 22:10:01 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797258273;
+	bh=8JyT+0z6PWOZNTtMu0CjXD/qIXAXLOUplIjtLA7eD9M=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=WtnkFAmWa9EM5mstKBTILBEWiLdLCYSOOHlLAztzdNCTNqIjjwJfRhaxwyU8B2Ypl
+	 7FUQ6bdnSYcix2+JQuonVibC7hWrBSbUcZR94xHugTm/Pk39PxJszOoq/2FeAwHM3N
+	 mqPLEkAJPiC5/lRMN3BmpZS0gHxlGGuReS9aLvds=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2AFF81C00D6;
+	Mon, 14 Dec 2026 09:24:33 -0500 (EST)
+Message-ID: <bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 02/32] tcg: Add hash and HMAC helpers for TCG
+ algorithm identifiers
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 09:24:32 -0500
+In-Reply-To: <20261214021420.1799762-3-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-3-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,67 +107,33 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
- translation
-To: Dongliang Mu <dzm91@hust.edu.cn>, alexs@kernel.org, si.yanteng@linux.dev,
- wy@wyuan.org, boqun@kernel.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208140348.8057-1-xiongwei.song@linux.dev>
- <20261208140348.8057-3-xiongwei.song@linux.dev>
- <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
-From: Bruce Song <xiongwei.song@linux.dev>
-In-Reply-To: <ddfef710-6395-4295-9d96-a155e187d38f@hust.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+On Mon, 2026-12-14 at 04:13 +0200, Jarkko Sakkinen wrote:
+> From: James Bottomley <James.Bottomley@HansenPartnership.com>
+>=20
+> TPM sessions and trusted keys both need to select a hash by its TCG
+> algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
+> outside the TPM driver need not link against tpm.ko.
+>=20
+> Provide digest sizes and incremental hash and HMAC operations for
+> SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
 
+I think this should also have a selectable Kconfig option somewhere
+(probably in lib or lib/crypto because that's the dumping ground for
+things like this)
 
+config TCG_HASH
+	tristate
+	select CRYPTO_LIB_SHA1
+	select CRYPTO_LIB_SHA256
+	select CRYPTO_LIB_SHA384
+	select CRYPTO_LIB_SHA512
 
->> +
->> +c.    需要-rt补丁集吗？如果读端需要在非-rt内核中阻塞，那么选择SRCU。
->> +    如果读端在-rt内核中获取自旋锁的时候需要阻塞，但是在一个非-rt
->> +    内核中不需要，那么就不要选择SRCU。（-rt补丁集转换自旋锁为休眠
->> +    锁，因此会有这个不同。）
-> 
-> The original says that SRCU is not necessary in this case, but `就不要选 
-> 择 SRCU` tells readers not to choose it.
-> 
-> Please consider `那么就不需要使用 SRCU` to preserve the original meaning.
-
-Ok, I will change it.
-
-> 
-> 
->> +
->> +d.    你需要将NMI处理程序、硬中断处理程序以及关抢占（通过
->> +    preempt_disable(), local_irq_save(), local_bh_disable()或者其
->> +    他机制）的代码片段视为显示的RCU读端吗？如果是，RCU-sched读端
->> +    是唯一的选择，但是大约从v4.20版本开始，您可以在更新端使用原始
->> +    的RCU更新原语。
->> +
->> +e.    你需要面对软中断独占一个或多个CPU时RCU宽限期也需要结束的情况吗?
->> +    例如，你的代码容易遭受基于网络的拒绝服务攻击吗？如果是这种情况，
->> +    你应该在执行读端临界区时禁止软中断，例如，调用rcu_read_lock_bh()
->> +    。大约从v4.20 版本开始，您可以在更新端使用原始的 RCU 更新原语。
->> +
->> +f.    你的工作负载场景对于正常RCU的过于频繁的更新十分敏感，但是也没有
->> +    其他合适的同步机制吗？如果是这种场景，考虑一下
->> +    SLAB_TYPESAFE_BY_RCU（原来是SLAB_DESTROY_BY_RCU）。但是请小心使
->> +    用。
-> 
-> The original asks whether the workload is too update-intensive for 
-> normal RCU, but the translation asks whether the workload is sensitive 
-> to frequent RCU updates.
-> 
-> Please consider |”你的工作负载是否因更新过于频繁而不适合普通 RCU|” to 
-> preserve the original meaning.
-
-Yes, my translation is not correct. I will improve it as you suggested.
+So any consumer can simply select TCG_HASH to enable all the hashes it
+contains (and we only have one place to update if that changes).  There
+should also probably be a guarded error in the header file to cause a
+build failure if a user forgets to select this.
 
 Regards,
-Xiongwei
 
-
+James
