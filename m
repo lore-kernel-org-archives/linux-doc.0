@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241407;
-	b=HujKK4Eg6llKh7hfsXXDtjYp95j5jcIYbDLdRQ9QD70v0tBcFb5OlQ/yrgDwegKH71Y1
-	 BCELwc9jlq7f8g3MyD9STIuMCgjNRlHmk5kB2DSv/3tOegG/33lRqiRpa8s9PaUEZMZD/
-	 rfX9gg2y5ezdT2lT9bCXo3/+0e41tf/1ni+732kVsmWAszDGuNhsQTZNQCPnjnyPIYtCP
-	 GJGNp2F30O9GzUbunLlhGa2mHC1okUZmtvM/tYNYehO8uo0qcUPKUrhbrAlPit13WCXSl
-	 43LmCOwxgHvN3n/0j0971n+BDts9LnquW+lf6qNh0Xf7QeLpfeQW6tH5czmSbZqFlhg==
+	t=1797241487;
+	b=3GM+fOkYuLA2n1ZB6ewNb4x9gTszYj0k0du3X1txrqHLhZwDv6k7hZ1npfSFM1Se1EVW
+	 W4FOMzxuOqU+pkjmEj19DCwSqrIbA/iI0yy0Om4zxM+wW4C0ytGXGErKAURXoIzEqe/tH
+	 6qMbfu3AexSBa/7aeMVFEN515wfQw7zeAI4HTgQiPRFVX3oler0XyVNukYfewM9KrLDF7
+	 6Ki2lKBQk7VY2q1zYwPEiyJ+xLTMKByxR3wdF4E3bGjf1/HRKdGHlCHkHe+l37XrFDpEK
+	 q3IshTfbuOl9YBDU6PFhmYmOMQXFR8vWaz91U3cSFLSiG9mtBkEuQ/MadMhN2P95z5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241487;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,59 +24,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
-	b=MpqCLjlGUGatPDsDy5TBjSiAhfR1Xjtht2GZqFfaG3wID0T8Hy9nUFSjDG5g00Iu2evB
-	 pxJjdGPNHUeIe4QoAV+rcyXEYbzcMfBdkTLQImNYzePIb/di1X1+nZySfJFQ9697EXeyq
-	 48zT301w97Yt2xYzVeDH11iTdX5rZfPe08LeYc4C38FYUHxgewDoFDQmwLPBg7KHeBW37
-	 za86vnZNMOQydhsXvMyfsqzKJsn321qQ7FRjHSJU5UTZ8/o/o6DlfHwjLcDPo+j9gK0wr
-	 RVpDzqDKd+6+htzGLwFeoE7kUAYhL3xHZjPU//cWx8ioOCzYKqyq4u6CYL5AkDVaX4Q==
+	bh=b2LUhbkzv+LipOGpUhyEG+Y/i3zaUqIXZHCh/i9ufoA=;
+	b=NbUBb6vUhTUzw+KxYjtosDtcmV1ZtU9eNJhilKeR8I5blc1mlMJkglpr3kBYo2JgFw70
+	 RN0ae1YR9174xwgZKk61ZNI1cAwP1A6biaWrVZoYpnsHkjQ9XV+WUUFHLUax80+Z3+UI+
+	 MoWKR3amwtVAH5Ke3pnxBk+4O/zvuX7SswKsDOfBezjLr9Ps/CTCtbY49+EiTmI2YREqW
+	 QCA7vxMsjvI3kE7to00bwZdlISh7pFYYv19xCYstN1OkoWyzXutb/0EUo+jVTcAIiQQCP
+	 MAoFPxPEsHQ8A5AVHwDsS2h1AECe/UQcOo+1vKipsh/IgiqYL06q+XLufalYbEz2p3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o9Cl0mzk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.47
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013047.outbound.protection.outlook.com [40.93.196.47])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eMUBRmAp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.49
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010049.outbound.protection.outlook.com [52.101.46.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A70D606A32C;
-	Mon, 14 Dec 2026 09:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A70D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51914606A31D;
+	Mon, 14 Dec 2026 09:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51914606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o9Cl0mzk
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eMUBRmAp
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=thrSOAN2ogk8KIw1dUMqmXzlqVS2xR+cJlyaDWYwgNMMjWyFT6FnXCHCX4c5vezHGh6vrPlqtZND3z0r096o1v6Ol323wTzGntFP+rPQFc28WzvObuGcLnRbUZ13lyjixlKFtUZBSAAHTvKV9bFq/Bzt0Dvi4QuzSCtQlQPySdehM8DNqc+WdINHrewdjpYkPtL3l0kdXNov8s2dd+X4mEsBTEvk6LPcbIhbp41KR2tnlm/BrbmyP52aFJ9y6F1QiJy1Kh3hmFQeGQUV1DBfbxCtcUiFnthc/QZeDdBRSq/SLO0YIQYG6bnVNPlnAgRoG7XgrdRqhPNrfoJhyO90xg==
+ b=oE327Sjw9yduFkSCZ+vbv/nnq8JyglM+PWvsDwVAGggX4BNJ4vtDBL5UIrQanTDtwdWCYf+D4f8/xI9KjNf9IVZd+QxwBoG3zdwgwivYHuL7w/9bMZsbZCtB31ICzauVTQ7YJpvhwykSpgVevfXpdJy1kZFz2WT49x0PX04rGth3mGb9G+SAoXICz+r7ToQysXaI2+gU8v9yDiZcV/OYMHo8TWi2rpvaUSdmEExE+9kKDHFYjE10tvWcdexA1yrbkKauZtX1NA99xsTCgmoLKUe5YyMHjbpBbArJ2mBOJBd2dHdMwdpxdNBp3/bENoslF5P6YYP7A/LxcH3ck5gkxw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
- b=B40AlAlItQBJsyElVKMikgCMt9m++Rko3B76CSm1RemdfaGIUGLhq1ohgz5uhhBKyOtjG6xgmCOBJUgGsdD8G/+XwULSKe1reAIHyF8XJyNVlMgOaZ4lwnuLW07OsjI9AYmgCFXYfH40fAPpTc6w2VSlnsNVtqU85/HXqSF6YUKfX0OGjwWBOnvs2YF2ixO6id6eKVqRJw9uVVzdOk1b+HitB+A2Rs4SDQjGrZD62dkTAldqPO17vFJCcjbvdnIJYBdtWpiFn2qjoexrnBCwKRnoKp7KWIwOCB/rQfQwHQIh+vOdJfsE5Bu5Iw00G99bf23FNGyMFCU8v1DtRwGUBg==
+ bh=b2LUhbkzv+LipOGpUhyEG+Y/i3zaUqIXZHCh/i9ufoA=;
+ b=GEspcGi3p4h8SW0qP2Pw3aSK0B0Z8ZtylMGn8ouD6jFyrcBdRlPa7ZnXQAHDTaeCXo4W5e9+fTQqgqf33IW0xxazb0Mfdt6fzvZpCm7bRiTk28CUBjsMraBFqM2Wwd5lXlaZ2GTY3TTfPXkHZJvHt1p51GFwe4l2GuiQBfrVS5FNFjKycLAI9eAOv3RLXjq9vxonzoyFUgZUKto+Q3k718j56mvOidgjLRkbSw0qAWCD7S3IBMEQIdgmJZ1RaX2lFdry+x4jNmQlKbVER7C07PQDFJf5aDTM/6jqcThzc1fcl1Hygg0snJSelL5t1UVoiWNh+eYao3RnFlUB+JOp+A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gzJEpSLpm90To+n71WfJQBP2YXl6yrBeWTkBfebv3R8=;
- b=o9Cl0mzk5yB+lm0GixjPIASW7pbz+GZiC7zYX8RPZ3L+M6FChB1AvjcyvYkfBju9Idho/bWn9GDgR1ASQ0OgomX+3bWM3lyL5LcV62uOKtEAA8Lx4lCeKXkBuzciEFFuK6nYYNEqV/032RP0Nug7dXv61etZRrcm993XKnv7ZrotH6kJfFNd3qfRgunfFI1pb4lmjnvzS/752aw96npmen8kCrtw734rrs/kdWbRtZCe+utQnnct5/gtsx6cN9vqzfSymIXG/Rsy/EFOBhVPiegGguWx7IkEflKFdj9LN8C8Obddl8W6c3oQSDIGp0moEtu//KxepJI6gZHuEjQx9Q==
+ bh=b2LUhbkzv+LipOGpUhyEG+Y/i3zaUqIXZHCh/i9ufoA=;
+ b=eMUBRmAp6RKiaCL4LnkCrc0uBE5gqZ+kUmd1yIjAIDL02ALvLuVb53/VePncbqkQAshn2y/BpV/1XVLRRiNSWvrEb3UxXt9j8eM6cDWDwVib7+HLlkhLUNHvPsljLpS47aiT3bYXqrusUGF78PkPaJCNPBdF0uCZjK7FK6fMwwzHzU6cM9FG/Bhk1nHVhDZyJ1zLhzJq6p9nE8ZUgbLcG4vtmTEy3IBtn//FxjHdIZw7QJFULUNY9pRLaOv1zhxSKB0a+HtkFRG+34NCg+EXUjpaNIQbKuh1PPXK3MjtB2NCpCx5k2U6LGHHlWQxFqVWh/OzDR2760ljOHAhfeE+mw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
  by SA3PR12MB626779.namprd12.prod.outlook.com (2603:10b6:806:590::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 09:43:25 +0000
+ 2026 09:44:44 +0000
 Received: from DS4PR12MB033229.namprd12.prod.outlook.com
  ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
  ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 09:43:25 +0000
-Message-ID: <786ddd7b-9ef5-4a8e-b90d-91982e431e51@nvidia.com>
-Date: Mon, 14 Dec 2026 01:43:23 -0800
+ 09:44:44 +0000
+Message-ID: <14479c79-ca7f-462e-9d81-5e4da6646d44@nvidia.com>
+Date: Mon, 14 Dec 2026 01:44:42 -0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/8] fs/resctrl: Report a temporary RMID shortage per
- CLOSID
+Subject: Re: [PATCH v9 2/8] fs/resctrl: Disallow monitor group move when the
+ RMID index changes
 To: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
  reinette.chatre@intel.com, ben.horgan@arm.com, Dave.Martin@arm.com,
  james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org, corbet@lwn.net,
@@ -85,14 +85,14 @@ To: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
  gshan@redhat.com, x86@kernel.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org
 References: <20261210034738.4151622-1-ruanjinjie@huawei.com>
- <20261210034738.4151622-2-ruanjinjie@huawei.com>
+ <20261210034738.4151622-3-ruanjinjie@huawei.com>
 Content-Language: en-US
 From: Fenghua Yu <fenghuay@nvidia.com>
-In-Reply-To: <20261210034738.4151622-2-ruanjinjie@huawei.com>
+In-Reply-To: <20261210034738.4151622-3-ruanjinjie@huawei.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY5PR20CA0016.namprd20.prod.outlook.com
- (2603:10b6:a03:1f4::43) To DS4PR12MB033229.namprd12.prod.outlook.com
+X-ClientProxiedBy: BY5PR20CA0026.namprd20.prod.outlook.com
+ (2603:10b6:a03:1f4::42) To DS4PR12MB033229.namprd12.prod.outlook.com
  (2603:10b6:8:50c::24)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -105,104 +105,120 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|SA3PR12MB626779:EE_
-X-MS-Office365-Filtering-Correlation-Id: fdca157f-0811-4407-2229-08df59c6b2f5
+X-MS-Office365-Filtering-Correlation-Id: 1593d360-4271-4979-e643-08df59c6e1fb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|261021121427099003|261021123027099003|261022105027099003|261026140227099003|921020|18002099003|22082099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|5023799004|261021121427099003|261022075727099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|921020|18002099003|22082099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	mx9ZS+CUqP5StKf9pQXHIk3cHQDa/JULksB7TlD1sTNbBHmKMHjsyv/Q8O6qd2pvgxy4KK2ZKY661/IejWnPCK+q8BQ5JZ2OjzKXbrHkcQY9Hkiwy2eF1ric8oOXf/vmiGmoM+/OebGHyaEvdb7LqtMiq1jEYu80h6Jwygq+bnIcTmP2DQszTM8OG4pecDEUYMDP9nVA/4XKscQ93jTPGGopK42npQG4av8uhA7FOYbslOGj1pAQLEVdMtU+sDO0IB87jvfLiud+GzKNER50WTu7L2W7nhQho3+yv8NBA5AIrzjh9y0LFGwj92O+0XuKgtHW2DFySqZiXEB3ofTNsmMky8B98OM1qvbi3DNgIrJO4OAntMM4swEuaazfL6fdDx5lNcuf7cqXum1SE4beUs6BnidTsMSNKiYj/ZSNQMPzoZCfUeurxszHNAUaK2FR+6nsj9+ZaZr49ph2oRn9E0ghzIf3quSpZjVazjCQ0NGiWiVSDJhMQ/MlmyRgbVNjjA+jRvAwKkPzWlHCiMhout5RbXl8Zv/Qnc9tutgMC2Z6QVsZkSYGojYa4M7BseEFvpW+aUfT/UEpefw+/55Z6rUSVWMKzCn9MAqSvJ02Jmi8ztsonT360jjgAjv8xOiOeheWRZWmXQ5IcG/wt3DUs8TjhDLh3iVLZuevVv9ZMWSDu0cbr1DvEIsWhcNZT9YlYis1Lbwh8DInqgyXB0P3xg==
+	/q8ogpuIZ4q8N8DNAsLqUSENh3rWDLVJhlHBLiaNPfZHo78F0kWnc9sXOT52drnXYS0M3dTvgP2tTYAOMpU+qABxK5wIig5EmbnPwbVeskXdKpZ5xYw/kR1pDU/NPduF8k8NZvIYHHA+A8eoqtiedxyyY15hHnPh2kLgJu1MDV+U2eEQiwm5ywC62acsBJdznWJYjuyyHD2FyoQFTsMhmkbdyr3N+SImDdw1gC1XdDP7iEqxmsD2IKb78St6iA4oRjQMAZLr9nIWxMKfYGpXmOnFoL/kYhVG4rmKE+Zy+uo+bX+F2DQiGIPJny7TjUb47xY4pUGUBVE5rBI0O7ujOsjH8LTHAsGjjlDO8WyT3moTmvRBCcy/7gEAhduGci+WCCfLhJBRNCMVZZzimpAnBBeAnwQXfzYDxCS4qY3Vwt9NsXmoiIUoxG/8d8S/8wYbg/h26E4xw4hVx1KZ0YvBxjY3J26DD8Bu6ucad8cYrTTaSDIvfT0agkcyj2k1wHE9HNbhVnX2OBNEN0MlI8XBYCs9qaT1iqi4Wn/F6BYpGi3pgjIBgGcL8iuKw5URWklxeB5ppWXOiD64o92rOpw4435ZURrTNTd+N/GroG437PGVIOut+TzJo1f1oYBGvdcAGyg35KCnfnNDLHqaBgWTkoVzowdMYzuUcZYU+Q/H0wiSNqqAO7Hvgyci575oGI+uKnNNyI5zh8ndLENmroM1kA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(5023799004)(261021121427099003)(261022075727099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(921020)(18002099003)(22082099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NDE0ajN1SkxWQUI5U0FqRVc4a1FWVUFJbFVBM0xwdXAwZXJXZVA4dVJFZ0JI?=
- =?utf-8?B?MmpEV2k3NXYzV1JUZ2JCbnNwUnEwREZyMk5XeVJjUVlTbHEzTWlyS05ia1lJ?=
- =?utf-8?B?RWhnU1lrZWpaUzgzaVd6ekVOOFlGL01jVDN4VTFOSHV3WnErV0preVF2Si9S?=
- =?utf-8?B?WUdubEs4a01kS21vWEdqT1pRR1V2VWs4eXVHTkgzZ25LQnpWZytrcTd4V1o0?=
- =?utf-8?B?aVdSc1lXekdRM1MwVTA1Q28raTRhRy8rajExY1Jpd3VtcVVwazNXYWFrVG9h?=
- =?utf-8?B?YWhVRytDZTNWaXQwL0FPdHo2am5Qek1Ta1hsQ09BYUNGN0JGcWh3aEJwTWRX?=
- =?utf-8?B?dGorQTJuMndaM1duWHlkRGNXVlZHNTBqTmNxdnFlQnF4alg0UWFjbkExYUg0?=
- =?utf-8?B?MzNSaVhncTczcmhyeXg5am44VWZHbEo0cmhPeFh3SXVyK1N4V3hUNTYwU3JO?=
- =?utf-8?B?WlpQTEV2bUthODY3OFVtd3F2czU3ZVgzL3ZUdVI2cWQ0UWlIMnU3MVlId1Js?=
- =?utf-8?B?N0s4VVNhbjJpUWdDRXYvdXdiaENNU1VHaGxBV3E4cVg3L0MveDNKaWlSdThM?=
- =?utf-8?B?bEhjSjRacng2VGhkYm1WMDVSd0pvTHgwdzdFZ1dXM0lmcWY5OE1mQWVSNXNn?=
- =?utf-8?B?MUFNdGhyays1VUJrRzd6VVVUUGp6TFp0R3ZhQ1Q4MURpMm1SeXR1UnhrV01O?=
- =?utf-8?B?aG1ST1htQzNRd0Q5K1BHTkNFUTZpNzBEVENCWXdxeGRZS1UvOHg5YWR3MDNL?=
- =?utf-8?B?aW0vYndTcVpTaklhK05NYk1NRFFoOWMrZTk4SGM1WmdRa05VbjVyaU9ueXRL?=
- =?utf-8?B?c3FCL0xCY2paOHhkbnkrSkR5aUNNMWdSU1FQbFdhOVZObDBYTDd0Nkh5MnNP?=
- =?utf-8?B?Vk1EUGxVUXhKTzRRSzlHZCtFaGh1ZjV2elY3UHJHdy9RWDhHcWVFZG03a0Zi?=
- =?utf-8?B?MEtLOWxWcHJTRHhvMmVkb2QxN2VGdEk1b3R3NXlndWZ0dC9RYTJmWVl0SzFO?=
- =?utf-8?B?MVl1YkUwbzlHWFJVVGw3cSs4NmdyRFpoMjVOalZISmFFeGJtV2dNeHU4K2s0?=
- =?utf-8?B?TmtaL21XOEhVa0VjSEhVOXZiZWhZZUdQeTBQaXJKU1hwMHViWXV2RkZJVE44?=
- =?utf-8?B?M1A3UEJBVEdKUGFTRGFzanhqS1NDdXd1TkNDSjN6ZjlaTkNpYTMrOFJJaXVB?=
- =?utf-8?B?aFZvY1BEa05FZyt3OUZ1Z0llTC9UY3Vwc0sySy9GZHYwNk0rV25HbVNOQzdY?=
- =?utf-8?B?TjY2cG1COHJEVmlPeVlJWUlaVWNxZ0NKYmpqaGMxa0t2ZmdDQkxrWm5mZGtS?=
- =?utf-8?B?ZHI3VVhRbTkxMjhraTF0dXBNdi9EaEkrQk5GOElnNlNYQkhOOEZVM2p3d3J1?=
- =?utf-8?B?dU4xRHlieC9LYUk2NWQxa0VlSDNjaldkVnRyRXZ2Q0VpREhCaE1ibmxtbUli?=
- =?utf-8?B?aGxqNXdwOXBZWGNxUGZwYUZKWE8xUWg2QVhhZHVydk5HN1lnbXVuNFBLSlcx?=
- =?utf-8?B?citEczlMU2lmZU85dTN6cXJRWDlUU0xnUTFHUHRiYjdpZUxLSFg0UTJZczhu?=
- =?utf-8?B?SnhYZTJUeUgrU3E0Y01vYjhHUjR4TmdvRnpLWjh3Zjh1d3JpVkZRbjlkRWRh?=
- =?utf-8?B?RmYzMm91dGNmaFBYMSszNTVHNzFaL2hBVU52N3FWNnhvRzNWNTRrekxXTHlM?=
- =?utf-8?B?eTFQMzdMb0xVMTVleHRITTUwUDNjK1NSVmJTZkYzTXR1VyswWUk0Z0tuLzFn?=
- =?utf-8?B?V0VqaW5qWDh3SFM2V0dTRjJDUW10UmFvVnpxZ1RXS3dLbDFzS1AyTjZsaHRW?=
- =?utf-8?B?TUpBbm96enhJVXNYWWIvNEJrZFhmOTlrMFhub0hSRGtnc0trRUhhSjd5NDJJ?=
- =?utf-8?B?RTFlTlJ6eWI4TWcweGNQL3UwQTRVVllvaE1BdU5Ydk95TlBCem5MYXIvWWZF?=
- =?utf-8?B?S0sxclh3b0t4dzdpQ1RSNWsvV09QajJtdXA5YTdOeUFEZVEycnk4TVRNcnZo?=
- =?utf-8?B?ZWxLamdCRnNPV09YUzI0S2h5T0pUNE1tV0J2RG1wR09EVUZwZEhXeU5uTk9o?=
- =?utf-8?B?VVNVeXd2OXJvWHZWbE93aFc4NGFtZHp0QzRubmdaaFVLcjRxQk53VGY0ek83?=
- =?utf-8?B?NTJqU2lmc2ZTWE5lK1VMc3BrZUlnTGhzRjY5bmhFdCtkYjZKK2hCQU1Kb3cz?=
- =?utf-8?B?MjNJVWhRcXh1WlpKOGNrQUk3M2JQUnJrNjNXWjdZVnJBZnlWNHVVUzU0REtK?=
- =?utf-8?B?Y2FveGl1TStiZVhxc3ozd1JSWE80dzh6Y01VMitWVjVsRTQwM0NyRUMrQThx?=
- =?utf-8?B?c2FWbi9vNUN4a29IMlJjNHg4ZEd0TVpVdm1NVHB4QnZJNy9MMnQxZz09?=
+	=?utf-8?B?dE5XSWcvZDFZWWJtT0Z4dGdsc0FKTVNPY1k0VjZZSHN5YnlKNUVHSjI0OUpD?=
+ =?utf-8?B?QjNEK2g4cG9wS09RbUZHRjdRRWtWMkdKYU1tWFYrN3QzYWpqRXE1c200azFI?=
+ =?utf-8?B?cVZDeHluV2UxdU5vcGR4dUh1TEsrZGE2V1FJWk9sN1FmZ3dlbnVHLzhZcm0w?=
+ =?utf-8?B?ZUpxNkhhaVBjcVFvdGJuNmd3U2hZRVVhRU8xMGJ4R3FHMkUxR3luc01qS2Fv?=
+ =?utf-8?B?WElOYVRYREt4SzRoSEh6d0FLcFRuNFlUWGpVQmJPaWxtWm0rV1VnVU1uRWV2?=
+ =?utf-8?B?aXJqQkp4MFoyTUZpeE0rNzBKQ21YL0hTeGROckg4UVhaSUd2eUpKMmRBOXdK?=
+ =?utf-8?B?YjlUZEUzc3NnOEFHN2E2ZFBISDIzUk5rR0ZYYk5uaThyY1hYZWk0WWtTQnZC?=
+ =?utf-8?B?UzhEMkY4SXpkVitIVVh3Qk9QTUZnYTR5cmVuY3RhZkxnRTlsbE56alQ1VnM2?=
+ =?utf-8?B?N0NkS041N3VtOUhKWVVwVXFPY2lGcmZwdFdwMitMdmIwTlJhTHhWNks4MGQ0?=
+ =?utf-8?B?Ky96Um9EOGxLZjlxTEZZazZmdVhvY3cwTmRyYjkyUzRWTFNXQ2QwV3FFa29n?=
+ =?utf-8?B?Qjh6M2FxTzV4MjdSdElJSGdLTGZMYWFvaGlEME12S2VkNllSdmVnbXdYbG9u?=
+ =?utf-8?B?YVZ4QVZucDQ3YTBrYnJNOXFLSHIxOEJ6a1M1YnRVSUFqdWhqRExBQmh0MVRL?=
+ =?utf-8?B?aWUrMStqcXVpMytqMmFOWGhBWUs5NmZJQjhySTFPWlk2QzB6M0s0L2I4VWxh?=
+ =?utf-8?B?TzZtektFN0d5U2RUVFZZM3JVME00aVM1dUc3L3hMb1BpOERrT0lvdmtlNjZO?=
+ =?utf-8?B?cmZka1U0Z3NIOTloZCtKbzQxVGRJZEdZLzc1Nm1iQXVuT244V3NEVDdzaVVC?=
+ =?utf-8?B?WWd0Z2VzVXU5RXI5K0wreUZ3YXBBT0N5UHBleVhRVGVkc2VnOERhNElVcFAr?=
+ =?utf-8?B?L0JWajE5SkRzTHZFYnZFYUlyUDA5M09KOXF1cWVtVEVUQUp1bHdPM0MzQ0VC?=
+ =?utf-8?B?WnpqNEZyMXFqTCtIVGNyWGJXblZXWXBPa0poSE5sYzRXSU1YMFl6d3dMdHha?=
+ =?utf-8?B?ekhmR2w4bkk4RVVKWGZVSW1YU2RjSG1RckFmblk2VXNYVXdUcmtRMmI2U1ow?=
+ =?utf-8?B?U25uY1hma0RGYlZSOUxSeVBSZWluRngwSEt1RlFzR2hNaGdxa2Ewc1I5OHZs?=
+ =?utf-8?B?WFIvc1lsM1VVZGMyNGV1dFhsaXpaZjZIQkxqdXdrV2hGM3A4SWM0cXg5cjFF?=
+ =?utf-8?B?dy84MU1CbTIrVXQxeUNEMXBTYnZMWWYrUGZBZncwRk5pRDJWTzUwQnVOOE9X?=
+ =?utf-8?B?WEo0NGRuRE5UdGRBeXN5S0p6MUtQNXpOcXRZK3J0dHR1aXBudXk2eFBTcFUr?=
+ =?utf-8?B?dGNnR3BnL3BGb2lPbzNuNllQOTArSzVEbDRQQWozYmNucHJJSkd5V1lPbHFy?=
+ =?utf-8?B?eW4rR2tRL3AvQ3dmTE1DVzBpSnM1a2o1V0drOUtJL051blhwK0kweTBjWjc0?=
+ =?utf-8?B?SXBGRDlKNlNTWWNGeWRQcCtrMmI1ZWd6MVBVV01XSXU1b2E2UzFPbzByTWZr?=
+ =?utf-8?B?SENiQllmMHdISEhjaXJ6c0JlaXhTTWExREd2dVZlaUpZZUdjbXFZcUhUWXVI?=
+ =?utf-8?B?Y3NDR2NOeTRmSVJkWkxvc2ZuYjZzWUpQMk1uZlowS2hOWWpnREk0Wld4OG1L?=
+ =?utf-8?B?UW5RdmFkUHVNVHJMbEJtcTFKVWxYZ3hBSk9OSERlN3NTSklTWCtoMml6cjMr?=
+ =?utf-8?B?NjFScjliNU5Rd00wR2pZa3BVZm83TTNFWlBQQjJsSjNmRXRETnorclAvL25T?=
+ =?utf-8?B?cmJRVlZuOHgzMkZaRFdKSFluV05iekYyMmtSQ2p3MitVczdBaHNrS29qblBB?=
+ =?utf-8?B?TEYxUWN2R095L0Vubzd2ZXlXZFU5WGswL2s0WG5Odlpya0h5SGc0djIxT1V5?=
+ =?utf-8?B?V21pbHI5b05uUUZEdlV0RzFDdjdTYXA3bHhFek1TcUtIOFQ1cUY0ejAyeDR4?=
+ =?utf-8?B?SnJIQ2pPSkNxT1F4UVVGakUwQTV3YmpsU2ZYS3pvaW81a0xCSytxdDFEWm40?=
+ =?utf-8?B?WncrSUVrdUFLbzVuczJhdjM1V2xFQytQN1hxbVNRQ0gvcmt3dFJDaFZHZzJm?=
+ =?utf-8?B?MzBvRHFJMU81TzRPREwvVVFDT3NwazBLOGZZMlNCTXcraThCTm16ZFlMWWdn?=
+ =?utf-8?B?dkNGRlJCWnVxcmI1YWpMZzZkeHB5aDZDYUVsV3grV25SMDB2cm4ydEV3VFNn?=
+ =?utf-8?B?cVQ2a0p5NVdhbVlmYmc3SXlhd0FOanA3TFJvTkZIRmFqUVVRWGVVMXV3Rk1Z?=
+ =?utf-8?B?anBkQmxjYW9xSzBZNTM0Rk1jSXNDRUJEWUNQRWtwSDFzMVppVXMvZz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fdca157f-0811-4407-2229-08df59c6b2f5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1593d360-4271-4979-e643-08df59c6e1fb
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:43:25.1839
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:44:44.1340
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VIuSNp2lMQbuBU65MztYoUJWanhrVmIZbXiCNIrUlCURBZved+GVx6Ol5iapt7kepyTmicKzf8BBNwSb4Ptrcg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: M92bz0R13FaOO3zfgUaTfFj8oar418fKVr1yJDooJquCT3mOfFXV3mi46vghYYhqtmJslfxTYazWv9JQjG/Z8g==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB626779
 
 
 
 On 12/9/26 19:47, Jinjie Ruan wrote:
-> An RMID that is freed is held in limbo until its cache occupancy drops
-> below the threshold, after which it returns to the free list. A request
-> that fails because of limbo is thus temporary and worth retrying, which
-> resctrl reports to userspace as -EBUSY. A request that fails because
-> every RMID is in use is permanent and reported as -ENOSPC.
+> From: Peter Newman <peternewman@google.com>
 > 
-> Where an RMID is only meaningful together with a CLOSID, a request can
-> only be satisfied by an RMID belonging to the requested CLOSID, so the
-> distinction has to be drawn per CLOSID. Instead it is drawn system wide.
-> -ENOSPC is reported when the free list holds no RMID for the requested
-> CLOSID, even when that CLOSID has RMIDs in limbo. -EBUSY is reported
-> when the free list is empty and another CLOSID has an RMID in limbo,
-> even when the requested CLOSID has none. Userspace is thus told to give
-> up on a shortage that may clear on its own, and to retry one that cannot
-> clear until it removes a group itself.
+> A MON group can be moved into the mon_groups directory of another
+> CTRL_MON group to move its tasks to that group's allocation while
+> keeping their monitoring data. Where the RMID is only meaningful
+> together with the CLOSID, as on arm64 MPAM where the RMID is a PMG that
+> extends the PARTID, the move changes the RMID index of the group. The
+> move succeeds, but:
 > 
-> Architectures where the RMID is independent of the CLOSID always match
-> the first entry on the free list, so neither case arises there and only
-> MPAM systems are affected.
+> - The group's monitoring data is reset. Its counters are identified by
+>    the CLOSID and RMID together, so after the move the group reads the
+>    counters of the new CLOSID instead of the ones its tasks used.
 > 
-> Draw the distinction from the number of RMIDs the requested CLOSID has
-> in limbo where the RMID depends on the CLOSID, and from the system wide
-> count otherwise. Drop the separate test for an empty free list, which
-> the search handles on its own.
+> - The group uses an RMID index that was never allocated to it. When
+>    the group is removed, free_rmid() puts an RMID index of the new CLOSID
+>    into limbo without checking that the group owns it. If another group
+>    of that CLOSID holds the index, the limbo handler tests and frees an
+>    RMID that is still in use, while the RMID index allocated to the
+>    moved group is never freed. If no other group holds it, the index is
+>    in use while it is considered free for allocation.
 > 
-> Fixes: c4c0376eefe1 ("x86/resctrl: Allow RMID allocation to be scoped by CLOSID")
+> - The tasks are not moved. mongrp_reparent() sets the new parent and
+>    CLOSID of the group before rdt_move_group_tasks() looks for the tasks
+>    to update, and the search then matches on the new CLOSID, which none
+>    of the tasks carries yet. The tasks keep the old CLOSID and the old
+>    CTRL_MON group's allocation, and the group does not count them.
+> 
+> Fixing the task move does not make the move work. The RMID index is the
+> hardware ID the counters count for, so a group whose CLOSID changes
+> cannot keep its monitoring data, and it would need a new RMID index
+> allocated for the new CLOSID, which fails when every RMID index of that
+> CLOSID is in use. The documentation promises that a move keeps the
+> monitoring data, so the move cannot be supported, as decided in the
+> thread at the Link tag.
+> 
+> Reject the move with -EOPNOTSUPP when it changes the RMID index of the
+> group, and document that a move is not allowed when the monitoring data
+> or assigned tasks would be impacted. Leave the move allowed where the
+> RMID does not depend on the CLOSID, such as on x86, and leave renaming
+> within the same CTRL_MON group allowed everywhere; neither changes the
+> RMID index.
+> 
+> Fixes: 3e9b35823aab ("arm_mpam: resctrl: Add rmid index helpers")
+> Signed-off-by: Peter Newman <peternewman@google.com>
 > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 > Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
 > Reviewed-by: Ben Horgan <ben.horgan@arm.com>
-> Cc: James Morse <james.morse@arm.com>
-> Cc: Reinette Chatre <reinette.chatre@intel.com>
-> Cc: Babu Moger <babu.moger@amd.com>
-> Cc: <stable@vger.kernel.org> # 7.1.x
+> Cc: <stable@vger.kernel.org>
+> Link: https://lore.kernel.org/lkml/3a637631-c8ec-4e26-a03c-5ac80d16fab3@arm.com/
 
 Tested-by: Fenghua Yu <fenghuay@nvidia.com>
 Reviewed-by: Fenghua Yu <fenghuay@nvidia.com>
@@ -212,40 +228,73 @@ Thanks.
 -Fenghua
 
 > ---
->   fs/resctrl/monitor.c | 15 +++++++++++----
->   1 file changed, 11 insertions(+), 4 deletions(-)
+> v6:
+> - Describe the RMID index that is used while it is considered free, and
+>    keep the last paragraph imperative (Reinette).
+> v5:
+> - Retitle as the RMID index changes, not the RMID, and a rename within
+>    the same CTRL_MON group is still allowed.
+> - Describe the RMID index that is freed without having been allocated,
+>    and why the move cannot be fixed instead of being rejected.
+> - Drop the parent and resctrl_arch_mon_capable() checks, which the RMID
+>    index comparison and the MON group check already cover.
+> - Use the resctrl.rst terms in the last_cmd_status message.
+> - Drop the stable version range and the Link tags the changelog did not
+>    refer to, and link the decision to reject the move instead.
+> - Link to v2: https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
+> v2:
+> - Drop the Suggested-by tag.
+> - Describe the systems by whether the RMID depends on the CLOSID rather
+>    than by MPAM, in both the changelog and resctrl.rst.
+> - Explain that moving a monitor group is already broken on these systems
+>    because the tasks are not moved, so no existing user relies on it.
+> - v1: https://lore.kernel.org/all/20261104101913.586595-1-ruanjinjie@huawei.com/
+> ---
+>   Documentation/filesystems/resctrl.rst |  8 ++++----
+>   fs/resctrl/rdtgroup.c                 | 13 +++++++++++++
+>   2 files changed, 17 insertions(+), 4 deletions(-)
 > 
-> diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-> index b9336464cc53..7fe0e32a916f 100644
-> --- a/fs/resctrl/monitor.c
-> +++ b/fs/resctrl/monitor.c
-> @@ -207,9 +207,6 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
->   	struct rmid_entry *itr;
->   	u32 itr_idx, cmp_idx;
+> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+> index 2750f2eabf70..5a4d62c55895 100644
+> --- a/Documentation/filesystems/resctrl.rst
+> +++ b/Documentation/filesystems/resctrl.rst
+> @@ -566,10 +566,10 @@ will automatically remove all MON groups below it.
 >   
-> -	if (list_empty(&rmid_free_lru))
-> -		return rmid_limbo_count ? ERR_PTR(-EBUSY) : ERR_PTR(-ENOSPC);
-> -
->   	list_for_each_entry(itr, &rmid_free_lru, list) {
->   		/*
->   		 * Get the index of this free RMID, and the index it would need
-> @@ -225,7 +222,17 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
->   			return itr;
+>   Moving MON group directories to a new parent CTRL_MON group is supported
+>   for the purpose of changing the resource allocations of a MON group
+> -without impacting its monitoring data or assigned tasks. This operation
+> -is not allowed for MON groups which monitor CPUs. No other move
+> -operation is currently allowed other than simply renaming a CTRL_MON or
+> -MON group.
+> +without impacting its monitoring data or assigned tasks. This operation is
+> +not allowed for MON groups which monitor CPUs, or when the monitoring data
+> +or assigned tasks would be impacted. No other move operation is currently
+> +allowed other than simply renaming a CTRL_MON or MON group.
+>   
+>   All groups contain the following files:
+>   
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index 57ab090072c2..208382306bc6 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -4395,6 +4395,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
+>   		goto out;
 >   	}
 >   
-> -	return ERR_PTR(-ENOSPC);
 > +	/*
-> +	 * No free RMID matched. If this CLOSID has RMIDs in limbo, return
-> +	 * -EBUSY so userspace can retry. Otherwise, the CLOSID is genuinely
-> +	 * out of RMIDs. When RMIDs are not per-CLOSID, any RMID in limbo
-> +	 * delays the allocation.
+> +	 * Moving the group to another CTRL_MON group changes its CLOSID.
+> +	 * Where the RMID is only meaningful together with the CLOSID, this
+> +	 * changes the RMID index and the monitor state cannot follow the
+> +	 * move. A rename within the same CTRL_MON group keeps the index.
 > +	 */
-> +	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
-> +		return closid_num_dirty_rmid[closid] ? ERR_PTR(-EBUSY) :
-> +						       ERR_PTR(-ENOSPC);
+> +	if (resctrl_arch_rmid_idx_encode(rdtgrp->closid, rdtgrp->mon.rmid) !=
+> +	    resctrl_arch_rmid_idx_encode(new_prdtgrp->closid, rdtgrp->mon.rmid)) {
+> +		rdt_last_cmd_puts("Moving a MON group to a new CTRL_MON group is not supported\n");
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
 > +
-> +	return rmid_limbo_count ? ERR_PTR(-EBUSY) : ERR_PTR(-ENOSPC);
->   }
->   
->   /**
+>   	/*
+>   	 * If the MON group is monitoring CPUs, the CPUs must be assigned to the
+>   	 * current parent CTRL_MON group and therefore cannot be assigned to
 
