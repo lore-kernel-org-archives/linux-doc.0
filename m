@@ -1,62 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252946;
-	b=iNbyubTK5oQyTbhkdr2L6X3c7gDHROBkjEXMkJ47xoOEo9xjrWlTbdDOH5AvV8I5fCc1
-	 8Syh3uX3yq0sa9Lyldv8qJbMsVvKf6RMOqF16SWQsVaLybTDb+Rcilgl+5AErH3eP636J
-	 L08MZwCC1LJjMu/xmYL+mStZfx37y3p94i3I2iYG9pZBJ+nYODM5oMkWboGYQ5hZQD8Od
-	 +jyK+ozDbsUatVUS6g78twuwfRBijHJBTNoKPfxdWf46fJaDPPNFSLNQkT3pp+ZGIgLia
-	 bOPbkYpVtq2ymo5gGmv5ek2aMHcotXrAhjTpCoIFch1TUGQ66MvXKh6cGq3lZSJBAxA==
+	t=1797253077;
+	b=r/nKRSMLmnMulzn+pQqWuaQBnc5CAPElJSFpI2G9K/d8UpgKfXq5Dk427LIzirzAOdDG
+	 3lnVgV43lqa9DLd3zUFeR3tglR+fpqM3HDTVAp/aFCFesMaqoXUV0Z00/gXqpfeTK29oh
+	 llxSJTNIYLHWCKTJHUMGL/8d7qxTlpUfS4KbEH+3F5ExY2kjKkcxAGpwbrKsUJYOyPUxt
+	 F+OFkI+2+m660h/ICrLhsv/rMW4r8CzqgiAod5QqzDV/IRptL2MRy68vCm99WxnhT9Ehx
+	 Z7sSw7WZK818HkYaWnUeXpdmaRjrFvV+UKdow+wyh1dHxU0L5TIO8H7mKJCRODiZ2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252946;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sa3AcaHxoNoGnUEL+Rf6PmeW6eIr9TbtFsJIPy8HuNs=;
-	b=z5J1pTQQniGdCZvpVBRg6ph0rddlfjYxBFo/8VCk1DuxpJFj9MO6F3I/nBh8/VkEHPd+
-	 lc2Wv6xzKB7tD+20Zk4UIcIB8B3uKWSuS56ymubHz7a0NeQBrnFsPBPzb8vhAgHskngam
-	 wwD6XrgBMuOVukqNO0fW0xQrtj6Yz++wqCMvjJkVvdH4HnRiPix4dqYZGQ7YXtpBj/Q/d
-	 V0cGyAjn0T1BomauNIKZl0nf+oU4ymDcSz1b6rjGPtYWbR+zsB5WA74rILqg5KAuC3zk6
-	 w0gE9zs4KoVxwoxJ5YBiudfWJZhgYxOOSHZvmpBBt29dx4E4Ql4Gk3ccL72JSRJhBTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253077;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
+	b=MWgwLu/nmDd1uEL1wFL+hDKkxu95zwTHSW2LQl9lQDaNd/CpfzPn4xUTi5tKytfj5/lv
+	 UPP8GrxT5rbDP7171HpGIcJpkt3zLaxI8NSy6pOHH851PjPizIrWq81qOJroJfao06uUg
+	 LXUOmwHvIJEbjsLwna+hmpMACo2p3NTzmZmc2IxsCsms5koBMLFRZTI/Ukx1ZYOXp76t8
+	 qjtmkJUj7Pofe/s/HC+gZJxxYHmnleno1spH5EQAjZz7YPvnWJQ+3rnEwXt54veC55aJf
+	 k9gOucXj7AVP2Ui6hb8WruPBGW2j62M/wWwxIJUpWzlArHHkUQo3eMtWv1Z7gvfl5dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3VWWavZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDA6606A68B;
-	Mon, 14 Dec 2026 12:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DB4606A331;
+	Mon, 14 Dec 2026 12:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DB4606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3VWWavZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65EB1F00936;
-	Mon, 14 Dec 2026 12:55:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797252945;
-	bh=Sa3AcaHxoNoGnUEL+Rf6PmeW6eIr9TbtFsJIPy8HuNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j3VWWavZBXeXXKMNMNLtPu85e39HBZfat81z6yJG4qPruC1MT/NVm5o79/usHpR4T
-	 3tn3jt2clgCaP7Lm6cIAkKCYz3OXmxTz1fqCXVNmZRbrygeuUnYk30IIcYp2GuzEeb
-	 fOsBIrLLw3L1St/GRd0ZNyRca6PVLW2KONMBnCB1jbzjwEp0z2XBf8QHzJJsRF+htV
-	 LH06P57R7PnzyWDXUSg4lP2k157aWsmkdeaJa5XHhdWlWB1PcHhByS8GR43LsxkTWJ
-	 YI0GDPP3ZXUj4cwtD8ImbvRjLj4tGNzdgNaD8dMYbHsPVpS/6nxhLeVS/o42DFsgmq
-	 SynknWRwnAgEA==
-Date: Mon, 14 Dec 2026 12:55:36 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/vma: add trylock_next_vma() for iterating without
- mmap_lock
-Message-ID: <ax_k8ttX9QFZuWpX@gremlin>
-References: <20261214022125.150073-1-surenb@google.com>
- <20261214022125.150073-4-surenb@google.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kBVjMNxr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C9cBlW+I
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DADF72219E;
+	Mon, 14 Dec 2026 12:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797253069; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
+	b=kBVjMNxrMMDKp3gVyCiwfmiFmt8xxEqNUlGgSxo2oIee6rctNkS99CW6WM54ZIMkQo5EmO
+	1yGVN881RixLVWoi3enkTfG/J6bTkRfbUnS2d+TOIBggszpjB82ucv/0stDgqgqbo3ifHW
+	JcybKkIHH0sJYQCyedzWHoVydGQ15CY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797253069;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
+	b=C9cBlW+I32RjvXvcf5uMjM/rZ3MOl8DPt+Ce0U27QQ3RshFzKN+KgXafrsqOWxDSdZ2nnq
+	uZzez50koSUmOnBg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kBVjMNxr;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=C9cBlW+I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797253069; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
+	b=kBVjMNxrMMDKp3gVyCiwfmiFmt8xxEqNUlGgSxo2oIee6rctNkS99CW6WM54ZIMkQo5EmO
+	1yGVN881RixLVWoi3enkTfG/J6bTkRfbUnS2d+TOIBggszpjB82ucv/0stDgqgqbo3ifHW
+	JcybKkIHH0sJYQCyedzWHoVydGQ15CY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797253069;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G9l29YHheoRiMfZZb58auSmBwaKs5MTvQV7pU9tjtM8=;
+	b=C9cBlW+I32RjvXvcf5uMjM/rZ3MOl8DPt+Ce0U27QQ3RshFzKN+KgXafrsqOWxDSdZ2nnq
+	uZzez50koSUmOnBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 771D013353;
+	Mon, 14 Dec 2026 12:57:49 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id HJBtFM3nH2tPXAAAD6G6ig
+	(envelope-from <hare@suse.de>); Mon, 14 Dec 2026 12:57:49 +0000
+Message-ID: <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
+Date: Mon, 14 Dec 2026 13:57:49 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,302 +108,137 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214022125.150073-4-surenb@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
+ <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
+ <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -12.00
+X-Spam-Level: 
+X-Rspamd-Queue-Id: DADF72219E
+X-Spam-Flag: NO
 
-On Sun, Dec 13, 2026 at 06:21:24PM -0800, Suren Baghdasaryan wrote:
-> The BPF task_vma iterator cannot use lock_next_vma() because it can
-> be called from contexts which must not sleep and which might have
-> interrupted a holder of the mmap lock, so it cannot fall back to that
-> lock.
->
-> bpf_iter_task_vma_find_next() therefore reimplements the lookup without
-> the fallback, by walking the VMA tree under RCU, remembering the bounds of
-> the VMA it found and then looking it up again by address with
-> lock_vma_under_rcu(). It reads vm_start and vm_end of a VMA it does not
-> hold a lock on, has to step by PAGE_SIZE when those turn out to be stale,
-> and has none of the checks lock_next_vma() performs to avoid missing
-> VMAs when the address space is modified concurrently.
->
-> Provide trylock_next_vma(), which is lock_next_vma() without
-> the fallback. It never drops the RCU read lock. Where lock_next_vma()
-> would take the mmap lock it returns an error instead:
-> - -EBUSY or -EOVERFLOW if the next VMA could not be locked, with the
->   iterator left at that VMA so that the caller can skip it using the
->   new vma_rcu_iter_last_end();
-> - -EAGAIN if the VMA tree changed during the lookup and it should be
->   repeated.
->
-> lock_next_vma() is now a wrapper around it which adds the mmap lock
-> fallback. In lock_next_vma() the vma_end_read() (vma_refcount_put())
-> is now called before the RCU read lock is dropped when falling back,
-> rather than after. This is safe, vma_start_read() does the same
-> (calls vma_refcount_put()) on its own error paths.
->
-> Convert the BPF task_vma iterator. It keeps its policy of skipping VMAs
-> it cannot lock, but now takes the end of the skipped VMA from the VMA
-> tree instead of from the unlocked VMA, and retries the lookup instead of
-> returning a VMA when one might have been missed.
->
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> ---
->  include/linux/mmap_lock.h | 12 ++++++++
->  kernel/bpf/task_iter.c    | 55 ++++++++++++++-------------------
->  mm/mmap_lock.c            | 65 +++++++++++++++++++++++++++++++--------
->  3 files changed, 87 insertions(+), 45 deletions(-)
->
-> diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> index e42f391a8ab7..cd5cf930c457 100644
-> --- a/include/linux/mmap_lock.h
-> +++ b/include/linux/mmap_lock.h
-> @@ -549,6 +549,18 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
->   */
->  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  				     unsigned long from_addr);
-> +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> +					unsigned long from_addr);
-> +
-> +/*
-> + * The end of the range occupied by the VMA the iterator looked at last. Meant
-> + * for skipping a VMA which trylock_next_vma() could not lock.
-> + */
+On 12/14/26 12:33 PM, Martin Belanger wrote:
+> 
+> 
+> On 12/14/26 03:33, Hannes Reinecke wrote:
+> 
+>> Well, yes. But what I meant here was: we only need access to the key
+>> material during DH-HMAC-CHAP runs. So in the controller structure
+>> _any_ reference to the key will do, be it a 'struct key' or a key
+>> serial. When using the key serial the key has a completely independent
+>> lifetime from the DH-HMAC-CHAP usage; whether that's good or bad
+>> depends on the use case and the current policy, I guess.
+>>
+>> But I'll be reworking the key handling mechanism anyway; Eric Biggers
+>> pointed out some issues with the current handling.
+>> So current plan is to 'duplicate' keys for controllers (ie not just
+>> keep a reference to the key but an actual copy). That allow us to
+>> work on abstract keys (ie keys without a keyring), and each key
+>> can then be revoked/invalidated when the controller is reset.
+> 
+> Hannes,
+> 
+> Let me describe a use case, to see how you think it should work.
+> 
+> A user keeps all secrets and keys (KX-HMAC-CHAP and TLS) in an
+> external KMS. All hosts and storage arrays get their secrets from
+> this KMS. The user changes the configuration in one place only: the
+> KMS.
+> 
+> On the host, nvme-keysd reacts to a change in the KMS. It fetches
+> the new secret and updates the key in the keyring (keyctl update).
+> nvme-keysd does not know which controllers use the key.
+> 
+> When should the new secret take effect on the host?
+> 
+> I think it should take effect at the next authentication of each
+> controller that uses the key, e.g. at the next reconnect. This is
+> how TLS PSKs work today: nvme-tcp looks up the PSK at each connect
+> of a queue.
+> 
+> With a copy per controller, it depends on when the copy is taken.
+> If it is taken once at connect, a reconnect uses the old secret. If
+> it is taken at the start of each authentication, a reconnect uses
+> the new secret. Which one do you plan?
+> 
 
-Should be a kdoc if we're exposing this as part of the API.
+Yeah, that's the problem with the dhchap keys; host and target 
+implementations have different lifetimes. For the host implementation
+the current model of using (and updating) keys by reference works
+nicely, but for the target implementation it doesn't:
+We can't update the per-controller keys, we can only update the
+host keys from which all controllers derive their keys.
+The only chance we have to get to the per-controller keys on the
+target side is via debugfs, and I'm not sure if we should do that
+for normal operations.
+So if have no good way of invalidating the generated keys for the
+target implementation, and we either risk of invalidating keys
+while they are still in use or not invalidate the generated keys,
+causing issues when lookup up these keys.
 
-> +static inline unsigned long
-> +vma_rcu_iter_last_end(const struct vma_rcu_iter *rvmi)
-> +{
-> +	return rvmi->vmi->mas.last + 1;
-> +}
->
->  static inline void vma_assert_can_modify(struct vm_area_struct *vma)
->  {
-> diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-> index 2ee7b3b3c10b..202c715b7a2a 100644
-> --- a/kernel/bpf/task_iter.c
-> +++ b/kernel/bpf/task_iter.c
-> @@ -944,48 +944,39 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_iter_task_vma *it,
->  /*
->   * Find and lock the next VMA at or after data->next_addr.
->   *
-> - * lock_vma_under_rcu() is a point lookup (mas_walk): it finds the VMA
-> - * containing a given address but cannot iterate. An RCU-protected
-> - * maple tree walk with vma_next() (mas_find) is needed first to locate
-> - * the next VMA's vm_start across any gap.
-> + * This can be called from contexts which cannot sleep and which might have
-> + * interrupted a holder of the mmap lock, so lock_next_vma() with its
-> + * mmap lock fallback is not an option. Use trylock_next_vma() and deal
-> + * with its failures here instead:
+Hmm. But maybe we can make the generated keys _not_ show up during
+lookup (ie disable the SEARCH attribute), then we can leave them
+as they are and wait for the last reference to drop.
 
-I think we don't need to talk about what function was considered and rejected,
-that made more sense when BPF rolled its own, but now they'll be using an API we
-provide I don't think it's really necessary.
+Let me check.
 
->   *
-> - * Between the RCU walk and the lock, the VMA may be removed, shrunk,
-> - * or write-locked. On failure, advance past it using vm_end from the
-> - * RCU walk. SLAB_TYPESAFE_BY_RCU can make vm_end stale, so fall back
-> - * to PAGE_SIZE advancement to guarantee forward progress.
-> + * - If the address space changed under the lookup (-EAGAIN), look again. This
-> + *   only repeats for as long as VMAs in the range keep changing.
-> + *
-> + * - If the VMA cannot be locked because it is write-locked or has too many
-> + *   readers, we cannot wait for it, so skip it. The end of the VMA is taken
-> + *   from the VMA tree rather than from the VMA itself, which is not stable
-> + *   without the lock, and is always above next_addr, so this is guaranteed to
-> + *   make forward progress.
+Cheers,
 
-Good to make that explicit!
-
->   */
->  static struct vm_area_struct *
->  bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data)
->  {
->  	struct vm_area_struct *vma;
-> +	struct vma_rcu_iter rvmi;
->  	struct vma_iterator vmi;
-> -	unsigned long start, end;
->
-> -retry:
-> +repeat:
-
-Nit, but this feels like an unnecessary rename?
-
->  	rcu_read_lock();
-> -	vma_iter_init(&vmi, data->mm, data->next_addr);
-> -	vma = vma_next(&vmi);
-> -	if (!vma) {
-> -		rcu_read_unlock();
-> -		return NULL;
-> -	}
-> -	start = vma->vm_start;
-> -	end = vma->vm_end;
-> +	vma_rcu_iter_init(&rvmi, data->mm, &vmi, data->next_addr);
-> +	vma = trylock_next_vma(&rvmi, data->next_addr);
->  	rcu_read_unlock();
->
-> -	vma = lock_vma_under_rcu(data->mm, start);
-> -	if (!vma) {
-> -		if (end <= data->next_addr)
-> -			data->next_addr += PAGE_SIZE;
-> -		else
-> -			data->next_addr = end;
-> -		goto retry;
-> -	}
-> +	if (IS_ERR(vma)) {
-> +		/* Skip the VMA if it can't be locked. */
-> +		if (PTR_ERR(vma) != -EAGAIN)
-> +			data->next_addr = vma_rcu_iter_last_end(&rvmi);
->
-> -	if (unlikely(vma->vm_end <= data->next_addr)) {
-> -		data->next_addr += PAGE_SIZE;
-> -		vma_end_read(vma);
-> -		goto retry;
-> +		goto repeat;
->  	}
->
->  	return vma;
-> @@ -1020,8 +1011,8 @@ __bpf_kfunc struct vm_area_struct *bpf_iter_task_vma_next(struct bpf_iter_task_v
->  	/*
->  	 * The verifier only trusts vm_mm and vm_file (see
->  	 * BTF_TYPE_SAFE_TRUSTED_OR_NULL in verifier.c). Take a reference
-> -	 * on vm_file; vm_mm is already correct because lock_vma_under_rcu()
-> -	 * verifies vma->vm_mm == mm. All other pointers are untrusted by
-> +	 * on vm_file; vm_mm is already correct because taking the VMA read
-> +	 * lock verifies vma->vm_mm == mm. All other pointers are untrusted by
->  	 * the verifier and left as-is.
->  	 */
->  	if (snap->vm_file)
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83dda71b59c4..259fa11d96b0 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -456,8 +456,34 @@ static bool vma_rcu_iter_may_have_skipped(const struct vma_rcu_iter *rvmi,
->  	       !vma_range_is_empty(rvmi->mm, from, to);
->  }
->
-> -struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> -				     unsigned long from_addr)
-> +/**
-> + * trylock_next_vma() - Read-lock the next VMA without falling back to
-> + * the mmap lock.
-> + * @rvmi: the RCU VMA iterator, see vma_rcu_iter_init()
-> + * @from_addr: the address to continue from, normally the end of the previously
-> + *             returned VMA
-> + *
-> + * Finds the first VMA which ends above @from_addr and read-locks it, confirming
-> + * that no VMA between @from_addr and the returned one could have been missed
-> + * due to concurrent modification of the address space.
-> + *
-> + * Never sleeps and never takes the mmap lock, so it is usable where
-> + * lock_next_vma() is not. In exchange the caller has to deal with the
-> + * cases which that function resolves by taking the mmap lock.
-> + *
-> + * Context: The RCU read lock must be held.
-> + *
-> + * Return: The read-locked VMA, NULL if there are no more VMAs, or
-> + *
-
-Unnecessary blank line? :)
-
-> + * ERR_PTR(-EBUSY) if the next VMA is write-locked, or ERR_PTR(-EOVERFLOW) if it
-> + * has too many readers. The iterator is left at that VMA, so the caller may
-> + * skip it by continuing from vma_rcu_iter_last_end().
-> + *
-> + * ERR_PTR(-EAGAIN) if the address space changed during the lookup in a way
-> + * which could have made it miss a VMA. The caller should repeat the call.
-> + */
-
-Yeah, again I really don't love ERR_PTR(), it's just begging for people to screw
-it up.
-
-I know lock_next_vma() already does this, and actually I'd love to see an
-additional patch in the series address this for that too, but can we just have
-this return an error code, and provide an output parameter?
-
-Like:
-
-	int lock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from_addr,
-			struct vm_area_struct **vma);
-
-	int trylock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from_addr,
-			struct vm_area_struct **vma);
-
-> +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> +					unsigned long from_addr)
->  {
->  	struct mm_struct *mm = rvmi->mm;
->  	struct vma_iterator *vmi = rvmi->vmi;
-> @@ -472,11 +498,11 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  	}
->  	vma = vma_next(vmi);
->  	if (!vma) {
-> -		/* No reason to fallback if nothing left in range. */
-> +		/* We are done if there is nothing left in the range. */
->  		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
->  			return NULL;
->
-> -		goto fallback;
-> +		return ERR_PTR(-EAGAIN);
->  	}
->
->  	vma = vma_start_read(mm, vma);
-> @@ -492,12 +518,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  			goto retry;
->  		}
->
-> -		goto fallback;
-> +		return vma;
->  	}
->
->  	/* Verify the vma is not behind the last search position. */
-> -	if (unlikely(from_addr >= vma->vm_end))
-> -		goto fallback;
-> +	if (unlikely(from_addr >= vma->vm_end)) {
-> +		vma_end_read(vma);
-> +		return ERR_PTR(-EAGAIN);
-> +	}
->
->  	/*
->  	 * vma can be ahead of the last search position but we need to verify
-> @@ -506,16 +534,27 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  	 * not be there.
->  	 */
->  	if (from_addr < vma->vm_start &&
-> -	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
-> -		goto fallback;
-> +	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1)) {
-> +		vma_end_read(vma);
-> +		return ERR_PTR(-EAGAIN);
-> +	}
->
->  	return vma;
-> +}
-> +
-> +struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> +				     unsigned long from_addr)
-> +{
-> +	struct vma_iterator *vmi = rvmi->vmi;
-> +	struct vm_area_struct *vma;
->
-> -fallback:
-> +	vma = trylock_next_vma(rvmi, from_addr);
-> +	if (!IS_ERR(vma))
-> +		return vma;
-> +
-> +	/* Wait for the writers to finish by taking the mmap lock. */
->  	rcu_read_unlock();
-> -	if (!IS_ERR_OR_NULL(vma))
-> -		vma_end_read(vma);
-> -	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
-> +	vma = lock_next_vma_under_mmap_lock(rvmi->mm, vmi, from_addr);
->  	rcu_read_lock();
->  	/* Reinitialize the iterator after re-entering rcu read section */
->  	vma_iter_set(vmi, IS_ERR_OR_NULL(vma) ? from_addr : vma->vm_end);
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
-
---
-Cheers, Lorenzo
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
