@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242423;
-	b=3dVnYcBM4r/ONZ5O7iNXPsbn3LIOe5Lqm9DRn8XN+deQgJmN564Az6khN+lUE939NxFR
-	 1uKesQyWppAo4ZpX+0KwtGMveghmuGvDaO9yO9dM5ScH0GKkbAN9pBzZa2ig1oq67fmLK
-	 VVGNIq/8iZ9Mbe/NODszJJDfBh+KA5aK6z+L48UIVnfJY4azEKYjX3vCMD4XQHlG7aTz1
-	 PTR1Qg+URYTp7xqKpduPZs0KwQ9/NkUqxKlC++GkKwabMZ0aCqC8G2rioxkfjFyIIV7XC
-	 CjvvUxFHRUtoxds6v01Z8kZqVXfXNcUV67febsU2nu9JQMUgPRnqML85BGJuxIyiTmQ==
+	t=1797242546;
+	b=l+KkOstUW2p11+wSNuKoD8rKk05Y/E9sLFtSyK3D8ZoatkyxWKE/i9d4/d4lHnC+sozJ
+	 4S4yzkbFwHa8CgiVgpXmDKGmb6xJ7fGto+rUOICgIJjCx+YBBnllIX+fj+Stl3ufxsKFZ
+	 a/hnmEd3JFDrGq51dLwrS1dsCqS88VvhmB9wJt9jlFGPNmw7k9EOfsn7g9h7wph4aAjog
+	 1oyrxYNivYI6BkL6VHo9qvED8IV+ZsALTZfL4CgPV3HLPVZvruuauW80Gt17hgdpbgHKm
+	 m4bzeAASFYX8LOLQnB1Z1zDmtkvRo0xVTky05j8+zjaklMhY3oW148/YuT7bfcdGQtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242546;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Atcroozkia/0Xlu8txgumQtuZM1xAt1ZpxI0SfG8OXQ=;
-	b=S/cn3lkZ3xqHw2BPx6gPSSxK0NA/aakjAiR/+hWRwowEP0+ehd57kLYK2Djz6dZahJo0
-	 yEvy0re3cFOtZCbArP4atRZ296iGm9jyk1kzQaPv+3uLmss/Xhn7HoeJx3UdVHAtlq2vD
-	 C8ikGdETtzfquWtHKSC/uNJas5PVTCAJRpwTNdCJA6CE7HnruvzB3naDQfIcmlVF4mjIg
-	 149J9hQ+WbXPcAElqOaSN4F7JRjohiWuiChcYAKfD5KdCD/BKlZzXySCrhxan03EXQg4g
-	 8yfp4p2GVWZaJBDJgViFsRlASycmFtR9j+pMg4QwVaehUamzxMWjw89nLyCq81pkHlQ==
+	bh=9vuv5pTvU/nWB4jlC4cNIlaG/0gwAB9THEPI7DrwPW4=;
+	b=m0dIsxRP8mgoWZC7cKBVtww/ZmvcDzhvt0ZNbx2MSZRFFRzz8I7WqI0za9FVFzBzycVP
+	 uV4sqF5UPCsp5d+KerOCJyv5kFHts98g/+WwuwOMyx/WfkQthOfo5qQJmvxDN7U4ZhlRT
+	 kwqyjuKxYgLSVl9FuPV3cVnwGOtuM1fay7mBsG+f+0YDvzO/ObVEGZWv4wXzXZb+UQGCo
+	 cF83sCzkiK/KHEhQSBbRYg5MtIGnGQqx7wF+bybqbE1I2bVw//+bbQlc0iazAwSH+ANH7
+	 55crRlx7YMpjJbn3tptL2BQmDj/lR9aTHWKdZPMvROwd1b41wQbjeRTk9EZZY6HrWSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUGq3wDi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDOnTkLF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80284606A31D;
-	Mon, 14 Dec 2026 10:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147F9606A31D;
+	Mon, 14 Dec 2026 10:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUGq3wDi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5D1B1F01563;
-	Mon, 14 Dec 2026 10:00:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDOnTkLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC11D1F01563;
+	Mon, 14 Dec 2026 10:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242423;
-	bh=Atcroozkia/0Xlu8txgumQtuZM1xAt1ZpxI0SfG8OXQ=;
+	s=k20260515; t=1797242545;
+	bh=9vuv5pTvU/nWB4jlC4cNIlaG/0gwAB9THEPI7DrwPW4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QUGq3wDiSyY3KU9+GzSbx6fkIjgQTleUd9EiKPtz03jXY79lEsgkJOpsHNF57KD6E
-	 DASrRIa3bZlNv3JeIZed0SePxzOOqB+qRTJynTggEGn39V5lz0BHQ4hWxmR1kHrV+r
-	 +MiXr6mRh6jWmGe9GavyvVqa0oG2h1NJX7fsjqMuodEsA0ZvuEBqMvXC48jinU4Ie4
-	 O8UN3mxjPt2+u2XsM7O4cY85kul58IQdw5uPmGfGdwBLjBh+2Wqls4V68spVpJqQyJ
-	 7ynaWTjKC+cEH8IMtUSed6B3TzHIpjCYeX1RXAZUf+RJTr5O4EUif+J+wUcOLpOdXc
-	 PaWlbhrd1gHJQ==
-Date: Mon, 14 Dec 2026 11:00:01 +0100
+	b=jDOnTkLFP2ndAz0MP4l0rJn+G+IguC1q3htkpw6mTpHr/yo5PYUWOCePY9Q2b06xg
+	 vWxEtFFs4ou/SIY00wE5UOBPRl240BsfSN4Sg0eQ0721JlhhT34E+cWjRtsZpZgr9F
+	 yNr5zDQMpQahoOPLFuJLfxHy3O+QB//ls/m9jCrbQgU842tOpVb0rn0aCTNtKHMcnW
+	 RQCe5p4hISvf0EYqWyUnyCO/ABDtfMmrX+moQI2UT5oL2Uhqzvft+Mv+Fa7iYszppM
+	 0wWh79jypYBQ/oLfGim53hFe0Z22dZCh9u8fYLaBFjWv8sg1Wd2TADQYNQKzOQj14o
+	 qNyBuJKuu2z9Q==
+Date: Mon, 14 Dec 2026 11:02:05 +0100
 From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>,
@@ -92,14 +92,13 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
 	Johannes Weiner <hannes@cmpxchg.org>,
 	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
-	Sashiko <sashiko-bot@kernel.org>, linuxppc-dev@lists.ozlabs.org,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: Re: [PATCH v3 10/33] mm/hugetlb_cma: reset hugetlb_cma_size if the
- arch doesn't support it
-Message-ID: <ax--IZkQvVcPb5FB@localhost.localdomain>
+	stable@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
+ punch
+Message-ID: <ax--nQ9DiokrBzYR@localhost.localdomain>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -111,41 +110,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
 
-On Tue, Dec 08, 2026 at 03:50:02PM +0100, David Hildenbrand (Arm) wrote:
-> With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
-> huge pages. If it ends up not reserving anything, it sets
-> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-> the hugetlb CMA area exists.
+On Tue, Dec 08, 2026 at 03:50:06PM +0100, David Hildenbrand (Arm) wrote:
+> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+> must not access its poisoned pages.
 > 
-> However, if the architecture does not support hugetlb CMA,
-> hugetlb_cma_reserve() only warns and returns, but leaves
-> hugetlb_cma_size as set by the command line.
+> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+> unaligned hole punch without checking for poison, which can cause
+> issues like machine-checks.
 > 
-> Consequently, we skip the boot-time allocation of gigantic huge pages,
-> which matters on architectures where gigantic huge pages are allocated at
-> boot, like powerpc with the hash MMU in an LPAR, where the firmware
-> provides 16G pages. Further, we disable demotion of small huge pages and
-> don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
-> at all.
+> Let's fix it by simply not zeroing poisoned folios. We don't really care
+> about their content: the folio can no longer be mapped, and read() only
+> returns data up to the first poisoned page.
 > 
-> This only affects architectures with gigantic huge pages but without
-> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
-> an LPAR.
+> Only zeroing the pages that are not poisoned would need more thought, as
+> we cannot reliably identify the poisoned pages; that is future work.
 > 
-> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-> the other paths that don't reserve anything.
+> Note that a folio that gets poisoned concurrently, after we checked it,
+> can still be zeroed, and sync'ing with memory failure handling is also
+> left as future work.
 > 
-> This has low urgency, as it requires passing hugetlb_cma= on one of these
-> architectures. No need to CC stable.
+> This has low urgency, as it requires a hole punch on a poisoned folio.
 > 
-> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
