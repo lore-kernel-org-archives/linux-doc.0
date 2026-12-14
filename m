@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282104;
-	b=HwcYhylIksuomGvfQEJWGK0GHuPAqlGgEZgmByapgxpQrRXPq4zMmm3apKQDFjUpRShb
-	 UNpJE81ILf8q6lr7dTfu9pCwjIndyqAS4XTxEHfTfbkZV5Aj+9PtoehbXUHq7Tap9vbvW
-	 sKeusSLqJiGUeAIc5Dylew1LOQohgaetmGYoK1q4g8JLqM8OrwQw32CCHXLuswRPgd4Ly
-	 b7hDaT7VozIDXSuyyxSHDwKeFec8KRKVLjxYhji+vH//pj9SsvjhE3kWNCAykFlaqNVVd
-	 fUjrovqG5pB9CIr0tgrkv9I+yb3JoGdEqOTXuSBW5aVgZ4cuCnBV23om5B06ov1Aheg==
+	t=1797282105;
+	b=zmz+IVptbo4X0M03qPVbqON++WS02m3Gg1MAQmiKDrzmcqGrkr80QcM3tcRqopE7MzcA
+	 06RFd0h+gsGTJ2XuagZjDFGEGFMp2UZEQLbJYfNggbtSHH6JEmA4ZwuH/QrjX71fPWRd+
+	 xTcwzmdv/iIfMjRGvp0zRSvyddaFsuBr4UhH1AIHF80v5tOmY7EpjgqyNoOav3OlE4uPo
+	 BTGCZqheLIN0Jrxp9DMLqUaTmqlsGU+5bltx4x4EWQ+gLDkUb8K1GJzGATy6Bk16Pjw6c
+	 eDQRlrp4blwxypsZqUaa3g006UJsetNdo4YgMlkGEH63rkLp13C0QddnQKAuHvrz81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282105;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BVUFuNiZXI3Mye9F3y9CfaMZOJrgtNV+Ks3fXo44/lI=;
-	b=L/+AHjIkkKGjvwyC6DU5A94GJpPoEP7P54ME1/M9kjeKZMujepMERpf4vl8leNKANRDr
-	 0GZEyV/t4bF6hIVVEHWj9pQR6nzlxt3DFIsF+ykQNhJFGjr1h14xZO4Q8MM0jUFX9t7F+
-	 1oolBEE7VZAy2hMo0dBNqc6vkWaBuFuKNZl8kuHX8X2esxW4vNzjvWbQ/c4bArh7KlNg5
-	 KFQzxSqBEoN7VGnLTb/UvLQxcXcmi7KDEi6PFEMgZx10wyLFuzVtzbNHSxuNPyR+lb7V2
-	 NahbhFocHFuVleD/yty8v2DRoOaef1kSJ6dsMQXC5vCMjDQuvYw6RopGYmzsyr6yECg==
+	bh=x5tzCX2ZapEkfpIf0PcSWPIWM2TITQ0iUJhsQx7jlcU=;
+	b=M0b3WuL3kGMpef6EZmWM4dXFX9/jkaeI1z9jVfze2i37MHD63KcOuDp19tdISVlPnPKE
+	 8ZSu5l4MrDe9+yO43DmiuKNaK80X78JTT0PvNFwJcnbMTtCJJHNdHSm9WH3sPatDgRl+8
+	 XoCUH3undXuIcFdWcxdQxJQhWUDnlEtyspWorsZkRKMElyFPyD2uQ+riEkf+yeAKOSFAN
+	 92kf6fiWlfR/+fGRiF+/Z4VaKik9L60Ch6JVSaEWI4xtCSGtweygLd5x0hU8nAx6N3d62
+	 TuxEnKGFv8VOEsC8knp90iSTvCOKQ9O+hwHL31pISbHZHbI+dDqCa9Q3Jn49mQWhRlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=WgVB5zLW;
-	arc=none smtp.remote-ip=74.125.82.228
-Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=ZadE5cYs;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F34A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997D7606A331
 	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F34A606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 997D7606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=WgVB5zLW
-Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-3874cf36e63so5924462eec.0
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=ZadE5cYs
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b931543721so49157a91.3
         for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:01:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797282103; x=1797886903; darn=vger.kernel.org;
+        d=everpuredata.com; s=google; t=1797282104; x=1797886904; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=BVUFuNiZXI3Mye9F3y9CfaMZOJrgtNV+Ks3fXo44/lI=;
-        b=WgVB5zLWquTnMzZBMrC4oRl0EtwAcGftsKx9CPbqdumjh99FMLnV7+u+fNHYpK0Yv+
-         aabp8olwpG68VCwFslWnSajnYk2RaC/bmFMc198xP7AQmkCpa3iVF+W8YSCsuoGCM7Py
-         yl+KuBr4P4cfJvm+33JJd2MXTfB5tcrJfrpyPsyLa6D+2nd2dv9HxXcCOoQjDsOyDbOt
-         RAG5UQUOLZRrrvGc1ae5VGh0V7mNAFOpXaHIGRC8E3PVcPLR5nvG6+f5qC6HP78+kePp
-         yFK+Y1S1ZggcdP5tgEQ92c2m8evpXjmXDRt+1w8iS6pzVyFZwDZxKc1iHoy5QqchrSLZ
-         UTQQ==
+        bh=x5tzCX2ZapEkfpIf0PcSWPIWM2TITQ0iUJhsQx7jlcU=;
+        b=ZadE5cYszost85tPb4PFl43+0xSrKqFIVkAPAPvU2cTodexMg1mefwu5lSzUmzySx4
+         gncpU1P7DT08pQ4FD4haIMhDdLyVQmOCALfTXf5LbCS5+WodSFo489IsLmWHfMg6X3wq
+         BQ8B4lc8PiqBPd0iIXz3wIpxZvo0cFwB6v7CVAB6JEWTxyDrdiauYv8kpmV2igFEifcS
+         X9KnUcxMSu2+TUF5ANrRDRGDuYiCUI97aHO5uOML1aML3GSKd4LhCuyM6O0eCo+1iyIg
+         G/cBEbFcnWtlJWpp4imY/cXNY7JvJlptAO1JZ8unpzm6rLE1y7m8sZzj1EXTDowQGQRl
+         kpkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282103; x=1797886903;
+        d=1e100.net; s=20260707; t=1797282104; x=1797886904;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BVUFuNiZXI3Mye9F3y9CfaMZOJrgtNV+Ks3fXo44/lI=;
-        b=rf/uHT02UBdI6y1DSDorKvgwcReoPv6HtaBRpx4D9SZSpCe2uvE0rAecdAUQpF9Adp
-         F+SPHGHKdYhM8Ln9exrhCM1wG6/K8asNh3HfD4wC2eEyO6+QXcwxbU4OIvBf+IpXghmG
-         jTdCg5mhnCD9VkrXKD1CDKgrlv7RsK7AMa8uHTR5Zs/rjtJVLanIXitWOh1hnaef3B3Z
-         lKEHed8j49mCE7rrKt5LeRUw8cUNo3dFXW3LhWyuKa5hfJXSuNe8CHsk0k/O9XH8pUTF
-         748cBdRBrtWq3VvtAsAKajO9mAGaSKtx2xTAbebrlH9OZyAN2iGPNE4B1diusHmcDm6b
-         doVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPnbJrZX89+NG5b3RenJNnwMThs4gvzs6SkEBI9zeFGKNxEzxgS2M5AtFqRbuLPYbSaCxCuWhguiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvGh8m+vyzg0WCQybGL52CLmPC3WGJDQ79nHQR5TdeH0EloaVB
-	iawlV7sP3CBUOoz6145//PGen+tVzmcnCdkf3Jaw3iBKyXgPK0NqmsVf7pnIxy0w+CtYtx36S8w
-	3wiwZHxWfi5rWznX0TLXfQuQSViudb3VlcywY
-X-Gm-Gg: AZFdTZcWWwVCoKfbqlzJmwT9azrEpDZGuZePXzWDmoPIBuua+3/GKpyFLOtDy1FuXSq
-	iV9QOqdltVufUkDc0Veeli+2PqdYiImhXifW02A7N6yzzSwvczopQe2m9k+Yg+zalEjrMw57YOP
-	tilH+ljmpKhzG6DbfhxLc5v6CWlHoVsxLwxIAnFalkcywE/yaR/5PKs2/gXQO5Mk4oS0eRiTHrM
-	i6NWKNFTGmTCupkT9PXD19qwoLb7YUiphD/k6rTXRAm0EmzJtZt82Y9cds0PCKQxFNJrwBNsIbW
-	/FXucrpY7I9Ka2tPymKTQYoDdyef9ajEJXlWC2YkOkbRwqioiEyFM280vJpUkG4gUaf7BEoXPsF
-	RKLFx+mzmLHfVU7os8oee705xwFdbDqPI1J1U9TQ=
-X-Received: by 2002:a05:7300:8184:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-389fc953506mr9069923eec.22.1797282102987;
-        Mon, 14 Dec 2026 13:01:42 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389f76ad6bbsm966685eec.10.2026.12.14.13.01.42
+        bh=x5tzCX2ZapEkfpIf0PcSWPIWM2TITQ0iUJhsQx7jlcU=;
+        b=tcI0zH9whH0a9IYKfWnVOY6rarBqm4Ppi3KyxLVpzxeSox/0Nte6SFgFxf0/GMVzau
+         Z1TtcFTFytXjLGPwREef0LjBMRnTRcM9cqRUhOG8HR5l5+WRdQ2h2HC87qOf6OWFPs5E
+         QkLt27YFovKqK2Q8SXuqddlQjReB3rpH+dQrT2TNAUeMLrR9YfF7Va+SE9KcUukz0axU
+         PYDw9UFKuDoiRHl14rHzyrCTlPWcchUUayxTYnRE8Qo1sCSqk8Hi9s05QNjtlE1o5dzT
+         2RLyO0CpQLg7wu8luA1VFSBj8riu1j72lsAgVSYtTwMO7NJVRQdd183L2fZqiyqTWkFq
+         WI1w==
+X-Forwarded-Encrypted: i=1; AL+hErFQdQtDHeNVaeYuBp6cqEc4Be7/nqUJ39dEM6hd3LybybFrvTOuFYcek6gxK6K2EPBzzlvUnbAK3T8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ6SnVKD5LxpLoV1/fqT2q2YRj2zF/HSbGrHdfrhynhndNfu2a
+	P+2n7Hj6EbY767VCMqYddQctIPsbkxZXgHwHiRY/jsFoKTGQ/JDdIPKRn+CcF8j1zruY1vh9v0u
+	8x4XMogHrYgUP81zqyjXK/FwzZ8kuIvtxIuvS
+X-Gm-Gg: AZFdTZf/4LOduZPnpgAVUce7kpV0kyhYX48hevUngITDHsh0zOYXfS1g0E3vfugSCLl
+	i5WqUfnbDjrnPMo/iuXpHUA0fYP5drebLFuhxo3uxTxE2J3WHgI0zCdb+875xeg3grL97hh2xlo
+	bXPUxQ5T6ZvRLyUzvVmavRQU7by4BUpo8nXEHz7eTM+O+nglwSUASy0ZYfMjX6dOWTiDJya+P/7
+	gbJKsv6bdfLvH2OnZphUh1sJuRFd2ap9eynAOiHei0l/qClKsmgCdfaUiCHZdH3V3AVH9LanQzI
+	hgUHPROpP2LbB4phUk+mE5SbsgFBek6Y7pJEzO5ozqC8wyXgLLjTk1gYGHR52WkBvMIVMlKnFQ6
+	1SbnhojdZ26goo13HjMKq45dpARCuQxYk+QXbQ5g=
+X-Received: by 2002:a17:90b:48ca:b0:3ab:afca:1d79 with SMTP id 98e67ed59e1d1-3b9312e9b95mr195832a91.21.1797282103955;
+        Mon, 14 Dec 2026 13:01:43 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5e9062sm431972a91.7.2026.12.14.13.01.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:01:42 -0800 (PST)
+        Mon, 14 Dec 2026 13:01:43 -0800 (PST)
 X-Relaying-Domain: everpuredata.com
 Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 4035634180E;
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 4646334181C;
 	Mon, 14 Dec 2026 13:01:39 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -93,7 +93,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 19/23] NFS: add nfs_flush_notify()
+Subject: Re: [PATCH v2 20/23] NFS: write back before returning a write
+ delegation
 From: Tim Menninger <tmenninger@everpuredata.com>
 To: Jeff Layton <jlayton@kernel.org>
 Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -102,39 +103,51 @@ Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
  Randy Dunlap <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, 
  Sagi Grimberg <sagi@grimberg.me>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
-In-Reply-To: <20261211-nfs-write-congestion-v2-19-decc926ca54e@kernel.org>
+In-Reply-To: <20261211-nfs-write-congestion-v2-20-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
- <20261211-nfs-write-congestion-v2-19-decc926ca54e@kernel.org>
+ <20261211-nfs-write-congestion-v2-20-decc926ca54e@kernel.org>
 Date: Mon, 14 Dec 2026 21:01:31 +0000
-Message-Id: <179728209144.3021263.14145783729329973431.b4-review@b4>
+Message-Id: <179728209144.3021263.1236089801173119659.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=1119;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=2023;
  i=tmenninger@everpuredata.com; s=20261125; h=from:subject:message-id;
- bh=KEKN8yoC7uenJ2V4TsV/hpzalENsVkNNUw1s7PLO+Lg=;
- b=XyCzCJbSegqHn/lxmD1HcMB9HRABnKYSnodxmUCqr/bgC89cMn3vQagzlFWWx44nnWuCexPTN
- Z/L3ITjs6j1DpD8MnaDug092Eq58RNecNeYNZ7itAsTyt42SCo+0XZ9
+ bh=EPbjxfJd384PnBMtREftLjdgDz5AiAe+M4n+CQPDS4c=;
+ b=8+ikS76XvkumkWPuroZqOBBJ37BXjHvEQxI+lZr9UgAQxf6neVfbJShp5vNB1QuKMnMDusxNL
+ YoOpx1cfsxlBvrC/ll3mK6Y9tm4qImZw60enNFuwdmZ65Y+hZUhkBsM
 X-Developer-Key: i=tmenninger@everpuredata.com; a=ed25519;
  pk=nZPlfTnkwWNTqraxDCv+eNh7JBZRFxAoLY1xeLR6zXI=
 
-On Fri, 11 Dec 2026 09:06:25 -0500, Jeff Layton <jlayton@kernel.org> wrote:
-> The next patch makes the return of a write delegation wait until the
-> data written before the last close() under the delegation is on the
-> server, without making anything sleep for it: not the state manager,
-> which handles the recovery of every other file of the client, and not
-> a worker, which an unreachable server could tie up.
-> 
-> Add nfs_flush_notify() for that. It starts writeback of the file from
-> the nfs_flush_async() work item, as nfs_flush_async_start() does, and
-> sets NFS_INO_WB_NOTIFY on the inode. Once nfs_requests_before_close()
-> reaches 0, so all the data written before the last close() is on the
-> server, written FILE_SYNC or committed, a new ->writeback_done() rpc op
-> is called, once. That may happen before nfs_flush_notify() returns, if
-> the data is on the server already, and it happens wherever the last such
-> request goes, so ->writeback_done() mustn't sleep.
-> 
-> [...]
+> @@ -636,28 +818,46 @@ static bool nfs_delegation_owes_writeback(struct inode *inode,
+>  /*
+>   * A write delegation is going back to the server, and nothing in the return
+>   * path writes back the file's dirty data. Close-to-open consistency covers
+> - * the data written before a close(), so start writeback of the data written
+> - * before the last close() under this delegation (see
+> - * nfs4_delegation_defer_close()) now: once the delegation is gone, another
+> - * client can open the file. Data written since then is owed nothing yet: a
+> - * file still open for write flushes when it is closed, since the delegation
+> - * is gone by then.
+> + * the data written before a close(), so write back the data written before
+> + * the last close() under this delegation (see nfs4_delegation_defer_close()),
+> + * and wait until it is on the server, written FILE_SYNC or committed,
+> + * before the delegation goes: once it is gone, another client can open the
+> + * file without a recall to hold it off. Data written since then is owed
+> + * nothing yet: a file still open for write flushes when it is closed,
+> + * since the delegation is gone by then.
+> + *
+> + * The writeback runs from the nfs_flush_async() work item: it can't run in
+> + * the state manager, since it takes folio locks, and a folio lock holder
+> + * can be waiting on a WRITE that needs state recovery. Nothing waits for
+> + * it: WRITE and COMMIT completion report when it has ended.
+>   *
+> - * nfs_flush_async_start() does the writeback from a work item. It must not
+> - * run in the state manager: it takes folio locks, and a folio lock holder
+> - * can be waiting on a WRITE that needs state recovery.
+> + * A mount with nocto has given up close-to-open consistency, so there the
 
-Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
+This also gives up CTO consistency if !nfs_delegation_defer_return(),
+which includes kmalloc failure. I read that as giving up CTO consistency
+under severe memory pressure, too.
 
 -- 
 Tim Menninger <tmenninger@everpuredata.com>
