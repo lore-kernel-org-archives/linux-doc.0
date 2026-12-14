@@ -1,132 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240935;
-	b=YjK14skHu4qwNzMNWI/5x+5QgA5XrQ2wKTAOkhT6P5znLBBYOWLBbhZkRGDn7fPTKCcB
-	 kV2inE5XQSaFnXpMG/YDVG0OsBQETY7+hHFz9uvGfMdoljKqbC1FuGf62ASzcME0Slklt
-	 o7w1qfXNeS7mP+f+YuMP0+7sGZi/BJjureg/N4asQNTKX/ysExU+i5TvOxSEwMqdMH5pP
-	 GY0m2hYiB8mGm/T/w9xCOHIogihWlBvrOiA/PRBoRbZhjyQ5B9Y5EXAW83H6Z50NJe+m/
-	 09T91BnlNyNuo/WFx3hYznNeiWqO94VIvg7cf0/QvSJMrOHMoqPHPpzeATAZAn+bFog==
+	t=1797241218;
+	b=wM1JIgIsEYhIvf2rbz8ME/AOzxa5iYsX1eo/qhpBHq4TBAG/+WKCEi5lv2g+q/c3aNb0
+	 idSC37TRVdkYPNPZQvKYHNVV3aB7I801T7LVLwVZL9YVm7ND6TKWG/FvZi5wNtZ5nqqPq
+	 d496f83PdzrcdOuX26PDf+tFX2B2h8pMZ16dz8aAg2udEgeOdVySfOKHrycL0P0+Pl6Hv
+	 47fscqE+Ln4iE0w2geyGRLJL2q+17nrBXlBsK04EwniMrLJxNT1XCTkw118tzI1Qbvjfm
+	 bb5F8djBM9ChbEJBeBWZjifkkYBh2hTwXKvE1E/BPXQ1UPB2LAwmt2dsHMSHs146y2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240935;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=TOOc4ViI1qowgZ82+i6npolBMiqMyA/876dXEXMOJqk=;
-	b=eMLR8IjTE5HJk4zfHM2dxUmUUJkWY0x4fz9mVJyccizpuF2XmqC2QhYZq0t1Bz9c5c3f
-	 eiX77tkctpHEVhT2I/pGseFFoO4QkHXggP0qN74G2h4ggKxa+t43fC4FAZ4d6UjOugS1N
-	 Mesv1qw5AC7d/Y6TGsYdtSyZEbZ7Jnf1aGh3fEIVAf0t4V6K8F4zMG9aathBtlXOsL879
-	 2qO+SrLvI5jC4ZjnJo4Wf/ON0C+Ddpjw46Kqcnf8sFJpfIv/v4/aQQPwRXrX74i8Wfj1c
-	 MCfhoDUcXcu6hVBth7v3g2Og1AAmK6E+JUALEoBtF5s8h57GEXt56T2XCQgVGGe2rLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=cWUIPsYhIsBjl1EudYgGKV1MJ4nxN+TqxHKiTReFo/ceuv4J15xrvzcoXxFI1NlPIr+7
+	 9b0VFvrEg3O83RaqR3JXlsS1olKWrJu7YsBXiZ0FwYaSCUqwJt26srlyfJTZ1kSWjmlWe
+	 vkm40ZYAjxwDJ27DGCgzQDsNNMsq6dOktMAvMMRfAeKWlEqnM4Ic9pgyTrwpbJE2UcgaA
+	 Z5Yh8p6NHeTAge7Zd9QDzPMxhOSBxvabccMu0e66UyzSKewfG2v10u2d6AUWxkS2xj9o4
+	 lnZbXbnMCYL+cRWVRlbfBN2xP16SOaWPS33JCR3XAXlvedz8NhyaA3QjZ0ac+MAqbRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e66Psb5L;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tdxVURuK;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCF8606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 09:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B345606A32E
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B345606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e66Psb5L;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tdxVURuK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797240934;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=TOOc4ViI1qowgZ82+i6npolBMiqMyA/876dXEXMOJqk=;
-	b=e66Psb5LFXUKaxVbXBXajn9GH7A5gYLwTQ+4963a8L4b9UZvKx/YWSEDlwam5fDPk2dNWr
-	QQ/dAf8xxiljUWMeLPaxD/5PX/E08LcvrBX8dsWohrO5M/e87wLGnRVJAn+HHmCOF3QWQ/
-	nwIq1ZPmpeEch6v+jL/VKQ3Zb0pFXIc=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-549-pyY3zDhIOGC5KJGCAVNQnw-1; Mon, 14 Dec 2026 09:35:32 +0000
-X-MC-Unique: pyY3zDhIOGC5KJGCAVNQnw-1
-X-Mimecast-MFC-AGG-ID: pyY3zDhIOGC5KJGCAVNQnw_1797240931
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so1713580f8f.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 01:35:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1627933f8f.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797240931; x=1797845731; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TOOc4ViI1qowgZ82+i6npolBMiqMyA/876dXEXMOJqk=;
-        b=tdxVURuKC5i89Z2KXvSgHH25pkQsZGxJhhtSgJbwyJsA2RS11AoWczS1/UJJJX7+xg
-         H35dIHp8tIFPlp6NfxoFjbIFNoTyuB/dzQO2G5w57x/FKhU1TDAhuM/K19AlzA0PA/z7
-         vffghhpCHIAZohgOqE2Kt+jpXO2/8I7Jl/0hqwnX+F4cP+NNII0P4B02PtGl37FyV2Pz
-         h4VN/PduGKimgEaA6J6sPmu0xLqFEo+/K8CbVT8rpdGOsMmiNduKQP/cV2RIKTpybthh
-         cntMLXViz7t/eScsnOKEPKb5LRyxXZHuN8qbHjmb8QDLZxWvnismeJQc0gBWwXFq8Xow
-         06jQ==
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
+         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
+         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
+         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
+         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
+         H0Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240931; x=1797845731;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=TOOc4ViI1qowgZ82+i6npolBMiqMyA/876dXEXMOJqk=;
-        b=jzP4U9UNtDxTkps8HJkqvHczTYNxWnXPbLA9NsVRPAPWdfVyB8EWyMW/6ONOq4+hHA
-         TlyJFKEkgd/ddZMomd/srILOWSufe7fj1r2s0ItalG5/fDDE3pcYUU2YfCfOXcfL5hNJ
-         l5+KWYMzKwmd2IwrXfB9JWwNYaydrw1uZ7AnSyrHrG5qIjB76DSmKSMS2hKgXlqpTwfL
-         LNbBxvUrtWDnpaftDWFdt2BqRbG1AbzxjHryM2ftKGXA6EnzrITqxGGmA2x23UhABVMX
-         DMFjERPB1YgrDj28WgEzsUSoMnUGoem09PJNXuw83VLiQLlLpE8v3u54siLycScTTkI5
-         pXzA==
-X-Forwarded-Encrypted: i=1; AL+hErHS3QWKaMkK5XPht1bAQIzfCe6qsJ19Txl0eVISdXB+9Ah1LhKO1MHXKRihrSiD4hZd8q1IBf5auhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4LHJCHU33BIWcZwqmkPsQyswm2gkHVs1XvV39UAI7OTnlp+9N
-	mvifj+sYya/Q+35u2gGceLK98RcaLZplQp4uQRR2GkIoR6Qfh5uv6cayIDHMqpoy7NWRy0PRjvG
-	6jf3Kq1SwT80EgusiNQoYpXbbyXC8qvaryojFZsBM+MwrnyEzngK8hYjpV1GvBQ==
-X-Gm-Gg: AZFdTZeZY6eK4ydP0eqviOpoyZnAzfaYTENI+Zt/al1aqd0eEoVRvLMhVq+UGjFEYUi
-	BJy2GT7bcRYApinwKItvGHkKXWfDlpd+RYjr1Bgmh8oJeDupgQ2SH9CncNJCvBHzCb/k9TGsj0N
-	g6GihCXw74FDA53mSOmgE4N2F/ZfQ8VsBSoG46n0sKkkBD4zPXhkxJmi3RPdhHd66HHnEpYSGrp
-	yuVeoOYdGXD05wJEz2WFxY58E2FlxGbfHFMXLePnxZUf/LQQqrrLaJFMGTA07tFb5a+KF29gq8Z
-	14K0mBJQTq8gpnmJ2dFyVm+aAw8vZs/MD4aGTR9IN6GkrdtardYD4MplYPqY37M1dwsCkATWxid
-	Llf5x8Jbzj2tPAmqwZZX1xJLyrnPmMYWRwxZG0SA87wTqgNBZ3J67pDm72brX0bih/u5NMq4WbE
-	vD
-X-Received: by 2002:a5d:64c8:0:b0:4a9:cbb5:803f with SMTP id ffacd0b85a97d-4e4e78f33e0mr11562440f8f.37.1797240931397;
-        Mon, 14 Dec 2026 01:35:31 -0800 (PST)
-X-Received: by 2002:a5d:64c8:0:b0:4a9:cbb5:803f with SMTP id ffacd0b85a97d-4e4e78f33e0mr11562403f8f.37.1797240930918;
-        Mon, 14 Dec 2026 01:35:30 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2fdf75sm9359518f8f.15.2026.12.14.01.35.29
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=udGBp20s/+ZdSy0eWugWR/ooYOSuxydYNeWrHaQ0VmEw11UMMnn/fiywuEssdzSAbj
+         /rmPaBvI3Dj2PGgGNTGk2ss3qWBP48afcW18D8vvCEUQpCpVbj7Snt8H2thfonj9+Apr
+         wsq/e1utbxOG/ZJMhhvYfEMQUQTXWRAoGmm9rO2ooSPHxOX5EJfR/FzAztaeL1eK6OA2
+         pN3fxw66bYdlf2Wxrpo8hHfaM+UsjSlLVv3ZO2meMVopX/MtDQ31csn2VyOIxYTHGa1Z
+         4qP4HwF68ceVfjBdDBHuRBQQgz7l9viReBhgL2KqI/+tXhhdSBOPeYpi89ApQ5oPx/ZT
+         tgcw==
+X-Forwarded-Encrypted: i=1; AL+hErHxr8DEzjPouRm0UrNx8JHh+sDOAX/wyVce1EhBXHrVZOUP2b/lj1saHalNQFt+SQJBGb7A4D7QcnA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYMhS7PDg/OKevmoRDwF1Y8/brvY3gOZ7R3P9JVf3CPneiDAR1
+	+x25DsKZ52UZQ1a+yCIcuH8XUP4SB3PbMNB6R9EP1RRdoEms550gwpGo
+X-Gm-Gg: AZFdTZd3nwZHocNbZfTnzZinIV2RCGlVN++Lxrl//yaH8cGn1yZZrp8zdC3jgJx75KK
+	T3EKOwXGeTNmQtbsn4zYV+VX7bhCLn7h97NJGRrCxD6ft077u63rqa03b01jWtTdE8STCubmIvr
+	AdlHSrWIlRS1JUg0rbY21wdSoc2z47i1lh+QFmevXUFPGKb7XOuRtFLROxjqK+PQ6B1TUZs1IS3
+	9RXKja8mT2X2waTZ9Ljj1wdm5F1qB3gYScFiR7PA9MJFrlQ31d6dVfEDXdLpkqTVImTc3PlgPx3
+	udZt8AVw2NO0w51fJDEv4t/irdUPABp1YcDAUwyDMs2/d7BQIDRs+t7XEyCwcqGcgKqEiOoGiIt
+	x7umCYE0DJIdnfY7iHBJi+YtNj/xFV0ZmUiVEodTQWy1BwLbIYUzr066I7UbvM1MJ8m+NXGRy99
+	F9bRYt3V9u9MqURFlHsYOOteDx4uXOiXRG06El0GvKzzJD6Ok8aAEOeM9EdeRWYlQG4I1DF55u3
+	bCndtAP6Vfzx4ARfDvoJEjRU4IgkUfTxOQEKSiw2+2ZtvXPZHKVhTULVoPfSY5EV+CCcTmTb/Cy
+	9g==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:35:30 -0800 (PST)
-Message-ID: <c44a417bf01b89ad13819d2b4d5cd08c43f03a41.camel@redhat.com>
-Subject: Re: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Karl Mehltretter <kmehltretter@gmail.com>, Steven Rostedt
-	 <rostedt@goodmis.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>, Masami
- Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers	
- <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- linux-trace-kernel@vger.kernel.org, 	linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 10:35:28 +0100
-In-Reply-To: <20261202021108.32564-1-kmehltretter@gmail.com>
-References: <20261202021108.32564-1-kmehltretter@gmail.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -136,56 +138,74 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
 
-On Wed, 2026-12-02 at 03:11 +0100, Karl Mehltretter wrote:
-> On non-PREEMPT_RT kernels without threadirqs, the opid monitor reports
-> a false positive when a task wakes itself from an inline softirq:
->=20
-> =C2=A0 rv: monitor opid does not allow event sched_waking on state any wi=
-th env
-> irq_off=3D0,preempt_off=3D1
->=20
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
+> 
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
+> 
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
+> 
+> That seems broken?
+> 
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
-...
-> =C2=A0static void handle_sched_waking(void *data, struct task_struct *p)
-> =C2=A0{
-> -=09da_handle_start_run_event(sched_waking_opid);
-> +=09/*
-> +=09 * try_to_wake_up() wakes current without taking pi_lock, so
-> interrupts
-> +=09 * can be enabled, e.g. when a timer expires in a softirq on irq
-> exit.
-> +=09 */
-> +=09if (p =3D=3D current)
-> +=09=09da_handle_start_run_event(sched_waking_current_opid);
-> +=09else
-> +=09=09da_handle_start_run_event(sched_waking_opid);
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
 
-Mmh, so essentially with threaded irqs, your new sched_waking_current event=
- is
-the same as a regular sched_waking, but you're allowing a new state that
-shouldn't be expected (irq_off=3D0,preempt_off=3D1), right?
+jirka
 
-After a quick check it doesn't seem you can get if a non-PREEMPT_RT kernel =
-has
-threaded irq active (force_irqthreads_key isn't accessible), but at least y=
-ou
-could do something like:
 
-=09if (p =3D=3D current && !IS_ENABLED(CONFIG_PREEMPT_RT))
-=09=09da_handle_start_run_event(sched_waking_current_opid);
-
-Or even, since that happens in softirq context, couldn't you check the soft=
-irq
-status instead? (only on that event, softirq on PREEMPT_RT is pretty much t=
-hread
-context). Something like:
-
-  sched_waking_current;softirq_off =3D=3D 1 && preempt_off =3D=3D 1
-
-or
-
-  sched_waking_current;in_softirq =3D=3D 1 && preempt_off =3D=3D 1
-
-Thanks,
-Gabriele
+> 
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
