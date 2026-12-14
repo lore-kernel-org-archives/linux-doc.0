@@ -1,69 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231319;
-	b=qaoZwd+MY0h98jUEF4aHGTE6GQvaKCYdmWP3ajumSNxUN7ENfKtdDQYrFu488cYUoxR+
-	 OdhIKPwhohPaIeSfSg8qEyEpByYxupmpKz7f+jjGVE5ahS98UHUc4tVluJwGhTyw+nnU8
-	 wRpdUNwFMdLWdiBVHi6O3oy+oZQTQg/jCnM1WW8C36MEKkDjBrhnDb8mmpoZHccFYUgRJ
-	 D5ULYSMzADkwyaCAxa1zduIc7EeGVwDKAyDK+pyrgBf5c8dBQQXd0PW1SnBpb9Xffpgk3
-	 7RHYfiFUpJUGwyhpyn7uFTuA6F4175GpIlcu52xA8cGM9q/rgoppc22vOi7zAalxclw==
+	t=1797232133;
+	b=1SdShhcXSwaGjRqrOnQyrzNfj9w9eKs2cdTU1W4tNnaed9MtwF4HC4OxJvKChoSqeKrI
+	 PtD6W44FizbkB1Qh9VAdkNV6GItlqZEJeesqX7J9CI8uuRLEB/9tA8Zq0yPG4F416nLUs
+	 j5sJ54nWF7zVNrhS4NBuG3kvGL3drgI5BarsmNcehlqcJ23gM8dgMEKza+gW4GVeKV81f
+	 6toZ14LWKNzh2vq/a6nbwgwNaKIGvfAMWtc82C0OqCAabI1w2ECwvSa8dJtVRX+NKil/f
+	 FAF2Hie0h/gqQ+yO2bxsuZfrEw1WbrRdD5g9Itl4SFr26rbH7XmxIVIIRB74lhtqwFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231319;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
-	 From:Subject:To:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0B2I7b+YJ5t6QLZS0wi5ONaAglSK2X66c+gSc2ZyYvY=;
-	b=GfRdfgY0DKzYXwnN3vLcMsvjyY+3fLjByN/1z5Gx7MxojaQz7+ef5WQiPXa1PXBJlp7t
-	 gOEW53HHsmRnbaelr9rTlZhaJWTYZNaklQQkKfVumXph+RmtXXVY7YzNvEwhixhA9B3H9
-	 xZn6gdIFO6Xks/JHDHsHVg86HzkQFkO/EDfrvf+7qA2rAbVBF00yLGQWF1arptVZGqUF5
-	 9p+lF6v0td5cTJc+9G42fKKsX8WNmEEc8qSLrWG6IPLNvXpVrFRE2uriF/3mRirYNaeqw
-	 FX3wL/C4w+ZI9VTpZO/N28lOMnoIeMA8TNhQkKfLv1EVcxaBCIRY+ASxYrbiU0WYxYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232133;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
+	b=j41u7AFFS2ysm+mt5knCA7ktx/oIeRGTWZZ1dPwGsJKguYzp/P6snSDTllXrUnOrgJtM
+	 1ijilVSOeFBuFNArehHJTf1SOX6tWnxkRjZXwqeliGgEAcHiBbnqqNbTV3yI2OrMRdw/3
+	 icCh7/15HZA1f4Bcgz95DeIF2VLKSaFxWrvlOeCZro3Sokno1Sg+UtOuNUAFVvkb7DpQT
+	 6BNOug+DwIW48uvZ+3ScJj+VEGcoxdWF3pqkEW8IqKM2ABv+fS1vz2yDxCr8NR51N0R8d
+	 PvouUMwnAq74NOEa3tlquKHYfjblP53kojERaENOqfcujw1fDlO3DM/BFLPQnv0wq5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x3b2qfoI;
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=reusswig.codes;
+	spf=pass smtp.mailfrom=reusswig.codes;
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9565A606A33A
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:55:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9565A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7439606A329;
+	Mon, 14 Dec 2026 07:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7439606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x3b2qfoI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797231316; bh=0B2I7b+YJ5t6QLZS0wi5ONaAglSK2X66c+gSc2ZyYvY=;
-	h=Date:From:Subject:To:References:In-Reply-To;
-	b=x3b2qfoIvv5y49um95MI4EeibYv50A715ao4kA6JxM3rgFYlsTUPgV8fB+hJocDyZ
-	 fj/5j9BxxUrjpLzGhN4kGb2X1w6LfRt4zpX6kAH4nZHTgcMtZs2iKLJ3H04i5o7KIK
-	 UlOCTww0SdBS5vlnFUdS6sJ5gKPYty+KzlgNFH9k=
-Received: from [100.125.153.207] ([139.159.170.67])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id DCCA20AC; Mon, 14 Dec 2026 14:55:12 +0800
-X-QQ-mid: xmsmtpt1797231312tfpso4yp1
-Message-ID: <tencent_160CCAB1DD8A499AEFC40FE2C26D8014EA06@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQa3kq53j/sngXyL1u98TYH8lBJ2WLWj+k5lcAZysr
-	 3BuTvHit0x8YEFd11gbltu/bs1nxgV6PI7xlduDBGxTYlfW6kzCXoGMRTKNSt9dhdcxa2KbP7EuY
-	 knkHwZ5mWnmBqojnc954ng0XJI5pRovZO+ujSpY65Og1Il/F8bILuNbS1AoPcqb+EjmFk83BGBFa
-	 N8gYFrYZAC+iwhHDAUpcHk1T+xiP/8taDhhP0Qegy/yOIA/m+EjO6l3NlMu8RbbdzaVC3V3weihb
-	 zxDK6a4hnJnTB9oIqCIZ3On4CgowicdM/wrYR6iA1tcDQXyHAKszfU3hOGbHDYq4oaZ4aIOIWxUv
-	 +r1bLqismBkjtdRUSj8NCcuTTqhALDXR7U1AeMpmTBmAxV+fHegVRZN2kqUfC7hF62sNn3iQptA1
-	 UnRMSAUM38IBrB8ZuGwUW/nOhhFhF/akDyM0+WpsJxzgQADQWUI3OgDqtLe8hyOwd3XBRxmdkv2K
-	 ELJDHHWT3h10hiZxYzghtWJOkBYXFKG5KmiFMLNCwipxm1XOL2zbITytRL9qrd61hP5JXtuXEAtn
-	 XSPEep7yMBQZgAnify4BdRMBO7fzLHdQsbGfUMc5RkrsWjGgq1M2D9NV/VD1XGPZbo6EVs5W/1dk
-	 81ZWXwOIAeFvzUAR5n7tqFZtEKtmpa8wWaYTXrlMLGJyfTvh/QDXcK/Bsl41IUf/eUPXP7yKULbp
-	 vtHV4kB39fnS/pkpU1T41LZrmhUH6RymUW10dToDj6cN5zTlZeXTR/KUGAaF0UQuH4fzkAeZGRCs
-	 3A1ye4wS8qP2DEZG/pWeZAZ2mqT5xd8vT9SK8Vp4QGH1Epxav5MdjwpIreO1iE7PS3KwaftSZfz9
-	 3s55FBsXeiRjJawyMPwtzso3ghrXgRgg8NSgePRBFRolmtHqgb2xMQaNQpPJXrozQDTOIaFjDl0/
-	 NcrUtsKSaTPxDWWeAca4YGcbZDM1BaZUl4h2cx26lk2i2Peoqpdt4RyBWA+XhMUfpwTG2N2Cfslk
-	 78Pfn4gYhx+nr6rd5bBZ85MVa0djuOODtel9uPoD07ennyohJmeWGkwOILzbcKD45znQ7vWYGFue
-	 nonhAcnQdVlSuXC0twnMLMdEJV4DunPYTIOx+xjlrtIkXN5At5hDdFAqvYUhgJkg6m+gVWObRKic
-	 95Q7A=
-X-QQ-XMRINFO: NI4Ajvh11aEjG0djKXVhv+DczKGHT2Pn0g==
-X-OQ-MSGID: <24a29ba9-5ce8-4cd4-b752-d8d1eac2fd0a@qq.com>
-Date: Mon, 14 Dec 2026 14:55:12 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
+	s=protonmail3; t=1797232128; x=1797491328;
+	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=dB50QkcHKyAZhoQ9FEBGKzJP8fVb5Jzmjyq4JwO9IGFzji+HWloag7eC8jmSnTIe/
+	 W+l+PqXp+UqBQhRUnc6IwbLnJYmBewnJlGSsRDB/uCf96e4/KKMOGks9LM/FlX3Bya
+	 Qwz2TspkLndBwteVz5bx9zz8pMjxClWjYv5MRzZjtFW6JlLKzgHqy/p5QfHOlY8Cu/
+	 lUUHzDKlvNs/zYLIOMYVf9O9uWJqR1vB2qGDAwS4Ncs9sJpbKxxGdLFjPF6CPxUAee
+	 nH2snIoUIQA0Lp6/4oivc6hFfOCd6XcBbP3zfdVx/QFMSVuSUOZazbvGVUT3jpYeBm
+	 DNCUC0Pjd6DSQ==
+X-Pm-Submission-Id: 4jnrr83XwBz1DDLh
+From: =?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jon Kohler <jon@nutanix.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Chao Gao <chao.gao@intel.com>,
+	Maxim Levitsky <mlevitsk@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Panayotis Katsaloulis <panayotis@panayotis.com>,
+	=?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
+Date: Mon, 14 Dec 2026 08:08:31 +0100
+Message-ID: <20261214070831.115-1-dennis@reusswig.codes>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211181122.1179653-1-pbonzini@redhat.com>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,211 +83,80 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jinjie Ruan <2118537295@qq.com>
-Subject: Re: [PATCH v8 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP
- state changes
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
- ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com,
- babu.moger@amd.com, fustini@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, bp@alien8.de,
- tan.shaopeng@fujitsu.com, gshan@redhat.com, jic23@kernel.org,
- fenghuay@nvidia.com, will@kernel.org, zengheng4@huawei.com, x86@kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
- <20261208120853.4042454-9-ruanjinjie@huawei.com>
- <2561b791-4f54-4b99-8bf4-c9252fe78b01@intel.com>
- <b192c0ee-f841-4dcb-9697-161d67c630d5@huawei.com>
- <e6b6f9f9-759b-4a06-aeb8-394ab9972c10@intel.com>
-Content-Language: en-US
-In-Reply-To: <e6b6f9f9-759b-4a06-aeb8-394ab9972c10@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
+Hi Paolo,
 
+Thanks for the review and the sketch.  That is much cleaner than
+walker->sss_access.  The points apply to v2 as well [1], which only
+added an ept_sss parameter to gpte_sss_access(), so that sync_spte()
+and prefetch_gpte() use the setting of the shadow page.
 
-在 2026/12/12 03:19, Reinette Chatre 写道:
-> Hi Jinjie,
+> walker->sss_access was already initialized and the only difference
+> is dirty == false; so is this the same as
+>
+> 	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
+> 		walker->sss_access = 0;
+>
+> ?
 
-Hi Reinette,
+Yes, the dirty parameter is not needed.
 
-> 
-> On 12/10/26 6:59 PM, Jinjie Ruan wrote:
->> 在 2026/12/9 9:19, Reinette Chatre 写道:
-> 
->>>
->>> - rdt_get_tree() sets a sticky flag before rdt_enable_ctx() when the
->>>    requested state, ctx->enable_cdpl2 || ctx->enable_cdpl3, differs from
->>>    limbo_cdp_enabled. Nothing but a rebuild clears it. A mount that
->>>    fails anywhere before the rebuild leaves it set for the next one
->>
->> Sahiko pointed out a bug here, if we do as below, when mpam
->> CONFIG_EXPERT=n is in effect, in a cdp mount,
->> `resctrl_arch_set_cdp_enabled` will fail, but we will set
->> limbo_cdp_rebuild to true but fail to do the latter rebuild and
->> limbo_cdp_enabled  will keep false.
-> 
-> Good catch. Not only when CONFIG_EXPERT=n is in effect,
-> resctrl_arch_set_cdp_enabled() can fail for various reasons.
+> If so, perhaps you can start by simplifying protect_clean_gpte's gross
+> bit manipulation and inlining it:
 
-Yes, mpam_partid_max < 1 mpam can also fail.
+Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
+call protect_clean_gpte() too.  Those two will share a small helper for
+the access of a leaf gPTE in a shadow page.
 
-> 
->>
->> Therefore, a plain mount after a cdp mount, `limbo_cdp_rebuild` is still
->> in the setting state, and rebuild will place all allocatable RMIDs into
->> limbo. The subsequent `mkdir` call will fail with an `-EBUSY` error,
->> while `cqm_handle_limbo()` will hold the `rdtgroup_mutex` throughout the
->> scanning process.
-> 
-> The -EBUSY is related to sashiko's other comment
+> In general, it would be better if possible to drop walker->sss_access and
+> gpte_sss_access().
 
-I mean the v9 -EBUSY review issue.
+Agreed.  For v3:
 
-https://sashiko.dev/#/patchset/20261210034738.4151622-1-ruanjinjie%40huawei.com
+- permission_fault() and update_permission_bitmask() use the KVM_PF_*
+  index, first as a patch without functional change.  fmt->permissions
+  becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
+- ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
+  walker->sss_access and gpte_sss_access() go away.
 
-> 	https://sashiko.dev/#/message/20261208120853.4042454-9-ruanjinjie%40huawei.com
-> This still seems to need details from MPAM implementation and decision from
-> MPAM folks about whether that is acceptable.
+Two details will differ from the sketch:
 
-In my view, MPAM CDP switching is relatively infrequent—only transitions 
-where mount actually changes the CDP
-state are scanned. However, CDP is an expert option, so it would not 
-normally be toggled repeatedly.
-So this cost looks acceptable?
+Bit 60 is only defined in the leaf, so it cannot come from the
+accumulated pte_access that the walker passes to gpte_access().  A
+leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
+set ACC_SSS_MASK instead, for the walker, sync_spte() and
+prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
+60, and are handled like writable SPTEs, if L1 enabled the control.
 
-> 
->>
->> +void cqm_request_cdp_rebuild(bool cdp_enabled)
->> +{
->> +	if (!IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID))
->> +		return;
->> +
->> +	if (cdp_enabled != limbo_cdp_enabled)
->> +		limbo_cdp_rebuild = true;
->> +}
->>
->> rdt_get_tree()
->> {
->> ...
->> +	cqm_request_cdp_rebuild(ctx->enable_cdpl2 || ctx->enable_cdpl3);
->> +
->>   	ret = rdt_enable_ctx(ctx);
->> ...
->>          setup_rmid_lru_list()
->> ...
->> }
->>
-> 
-> ack. I see the problem. Thank you for highlighting it.
-> 
->> I think we could do cqm_request_cdp_rebuild() after
->> resctrl_arch_set_cdp_enabled() succeed in rdt_enable_ctx() and Only
->> cover the scenario where the mount type is changed from plain mount to
->> CDP mount.
-> 
-> Sounds good. One subtle point is that this needs to be done right
-> after resctrl_arch_set_cdp_enabled() to record the moment that hardware
-> starts doing its tagging. Even if, for example, the mount then goes
-> on to fail because of an issue with another option, for example,
-> "-o mba_MBps".
-> 
-> Considering this, in the prototype the placement of cqm_request_cdp_rebuild()
-> looks to be an optimization while it is actual essential for correctness.
-> Could you please add a comment to highlight this?
+A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
+the write bit of the leaf does not matter.  leaf_gpte_access() only
+sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
+indexes sssf will replace wf:
 
-Fine to do so.
+	sssf = ~sss | ~r;
+	wf = 0;
 
-> 
-> Even so, cqm_request_cdp_rebuild() only records the need for a rebuild if
-> rmid_ptrs is set. I think that this check needs to be dropped. Consider a
-> first mount that fails between enabling CDP and setup_rmid_lru_list() ...
-> in this scenario hardware will be tagging with CDP but nothing records that.
-> If the mount that follows does not enable CDP then nothing will be rebuilt.
+Does that match what you had in mind?
 
-Sounds right for me, the rmid_ptrs check for rebuild is wrong.
+On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
+of personal assistant.  I know the VMX and SVM side well, but I am
+completely new to KVM and to the Linux kernel.  So I used it to guide
+me around, to find where everything is and to see how things interact
+with one another.
 
-> 
->>> - setup_rmid_lru_list() rebuilds when the flag is set (on the first
->>>    mount as well as on later ones). It records the CDP state the
->>>    architecture reports in limbo_cdp_enabled, and clears the flag.
->>
->> If we switch CDP mount to a plain mount in the opposite direction, the
->> rebuild in setup_rmid_lru_list() could check and do it when rmid_ptrs is
->> not NULL (avoid entering limbo mindlessly for the first time.).
-> 
-> If cqm_request_cdp_rebuild() drops its check for rmid_ptrs the first mount
-> can still be optimized by only rebuilding when there is a rebuild request and
-> the mount does not use CDP?
+I wrote most of the code myself, and the AI then corrected, formatted
+or moved it.  The same goes for the patch descriptions.  I tried to
+keep my first submission as human-made as makes sense in the day and
+age we live in.
 
-Yes,  you are absolutely right！
+As a side note, when I went over your review points with Claude Fable
+5.2, it agreed that this is how it should have been done from the
+beginning.  It only said so after it had seen your review though, so
+the bastion still stands. :)
 
-> 
->>
->> We can also rebuild according to the above plain -> cdp
->> limbo_cdp_rebuild flag.
->>
->> After the rmid_ptrs allocation is successful, not rebuild but record the
->> CDP status in limbo_cdp_enabled.
->>
->> What do you think of this idea?
-> 
-> It sounds good to me. At this point just the two suggestions from me
-> to address the scenario when mount may fail after CDP is enabled.
-> 
->>
->> And What do you think of these names?
->> - limbo_cdp_rebuild. The sticky flag for the requested state
-> 
-> This sounds like an action. Only alternative I could come up with
-> is limbo_cdp_rebuild_pending ... would that be too long? Any better
-> idea?
+Thanks,
+Dennis
 
-How abount "limbo_cdp_pending"?
-
-> 
->> - cqm_request_cdp_rebuild(), cqm_rebuild_rmids()
-> 
-> Looks good to me.
-> 
-Thanks for the review!
-
->>
->> The implementation prototype is available at the following GitHub link:
->>
->> Link: https://github.com/ruanjinjie-eng/linux/commits/resctrl-fixes-v9
-> I also peeked at how the other sashiko reported issue is handled. Having
-> no monitor domains is not a concern for x86 but it sounds like a possibility
-> for MPAM. This prototype addresses the "no monitor domains" leak in
-> limbo_redirty_all(). I think add_rmid_to_limbo() needs a similar fix. This
-> is in existing code so this may need a separate patch in support of MPAM
-> even though the code is older.
-
-The new  implementation is as below,  looking forward to your review and 
-suggesttions!
-
-https://github.com/ruanjinjie-eng/linux/commits/resctrl-fixes-v9
-
-Now this series will have following 10 patches.
-
-fs/resctrl: Do not leave an RMID in limbo without a monitor domain
-fs/resctrl: Recreate the dirty RMIDs when the CDP state changes
-fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting
-fs/resctrl: Separate marking an RMID busy from arming the limbo handler
-fs/resctrl: Stop the limbo handler while resctrl is unmounted
-fs/resctrl: Serialize mount and unmount
-fs/resctrl: Clear the CDP state after the cleanup
-fs/resctrl: Do not allocate a monitor context when releasing limbo RMIDs
-fs/resctrl: Disallow monitor group move when the RMID index changes
-fs/resctrl: Report a temporary RMID shortage per CLOSID
-
-
-Best regards,
-JInjie
-
-> 
-> Thank you very much.
-> 
-> Reinette
-
+[1] https://lore.kernel.org/r/20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes
