@@ -1,54 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237363;
-	b=fxjsZG47NeiPqNH/tCdBPgJyHWVTJglPrBvmhY39vlDuhRG7H9/vxW4GazQp2ziHdfq2
-	 VdiyGrwioj31KixrGKNzkOWBP9t2FRgl5EAwk30mafQ6zKxdNOrmLDPlOc2xbG8roOzOF
-	 2VKV1pf9EaDrdxUBQPA9mwrmatEetE45XZbjwdFDWZtoLDBi/K4C3IcVnldmA4SBOT982
-	 VU6r/FJ8ifnBIpJhAjH+aZ5aYifkOgs3V33HN2naLZ9jYZfojjTDbZhLPmcng0GSVrwCb
-	 2eUANhSUD4BLt2zBaqoekQE0eaCjhjmDVD0aa4+jVfw4O/h4ile7c7FJjqXyKhHBwFQ==
+	t=1797237700;
+	b=4XSD2WoochhmBstJoq0Cjcd36VCtN6HrSWL5jz8fAfuTs79wfdAPhW3N0DWwi9U4Fhh3
+	 VlpMftHw9kqUsSjjRyqk80XbjXfXLUuJp5MnVc+VuqcVvWsDiNtMaUDmuErGVC6YZQSrH
+	 2s3+b61RtSwHVB5rqXcAzBm/a7pow3B7i9Ufm+g6Wyk06VmmBCakRUWI0QJPPGFJ3U9cG
+	 EPp/NQtFAm44P2jVUTUP+x+laeT0jElHJ4X2wiHrTywlxp6QzaDQix0MBlnHUV6zmDVL8
+	 6Bvj+6+14eFfUH5b4NepyMlBitkL/LX4J0LNssup+obCts4JczocCZcYccq1i9FurLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237363;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YpnLe4BVzLiZPEkX/+43saJAccE8TO9Ao3AlLPHrlDo=;
-	b=FAkbCYKccyhFTM3NdPSb98cUw2a9jWHmtAsaQjYdtbGS+WMPiSCY7EahH2h0pNPMRW0N
-	 NbzX1lQAdmNQjeaQPLV8++N5ICavn3Xa1obd8WPbPpxDwJGanIT9WBDV6nQ4KAYqAK85S
-	 CjVukEU430HlWpaOdSS/acKKn0Y+Jsif5sS0u9m1vn1S6RBGjLjntTqTEOAvn6wZv86zs
-	 EM76RPzVF869Za4TG+zGSwt+pi5njrwBf88oZlKUIl9nsx7uLRi073kX3JPtrm0CJGURt
-	 bOI6wjzf2Zcgx+VbxSnQtfasKz1vGlramprtQfy3nFOBsswQBNHmOisTKa1JpCZnSVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+	b=3OhbTAOOtrLBfaRZRZng96xLWoB2k0w3Zg7Zxt4Rxb8bSOFWLlMVWVcMILvIUPu6zkDH
+	 Sc60Q/3Nw050bE/R45USXoBSA75+hPCu5rK9Oc/EH0xltXjWVqr9BbdZt6wBr3KYBjF0d
+	 NPOCxxmCWDOukrhMkeamboTb2LQ4THwNI34+sG4XF6QkUUSXEqBgbz4SgH7vwb7RWeikF
+	 SiwX6TWOehhlqTsgKOSH6GX0WPznIxwYxIJ7EavcOEbnl70dDD0bqijVbDR9xXI1XH4AK
+	 eHVD29fOz3srTsCXEa+u09+MGYjRhB5iQE+fRRe9N8bAeKlPFqb7g9G23uKkW40CffA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pvEA2RvL;
-	arc=none smtp.remote-ip=95.215.58.37
-Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251CE606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 08:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251CE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A65606A32C
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A65606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pvEA2RvL
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wt4+FISpAvzEHcWqui5dO1SGGRBQL9GKZdMbxBvIqiM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797237361; v=1; x=1797842161;
- b=pvEA2RvLgGAjadKcHQ76ujWNUX88T+5XrGpr+/6EGgTnfMw6C/L5jj1RnyhOVCDXogOPVlAc
- Jzzyi02VV29A27i8nOvpnFTqz4IItPe7MCX0DAYtDfE8qXzc6+cQJtKW6rWj3lMZEqwf13KoLyX
- kkdVCF7NyOKDK5jYJbpx+wFE=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id faeb637ede2a074b;
-	Mon, 14 Dec 2026 08:35:36 +0000
-X-Mizu-Trace-ID: faeb637ede2a074b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <11f6177f-7442-47cc-b59b-41d2ecd643f2@linux.dev>
-Date: Mon, 14 Dec 2026 16:35:01 +0800
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so5561345e9.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
+         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
+         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
+         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
+         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
+         QlPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+        b=Gv/woe7+zaJ+J3OVRPO/siU7IbXNch8S332bLYO8f4zvf7WN9U5q7rm7biJI5gf3RP
+         ZNVOzvx7p1P5YatWgMIa5Yg6cjgBKjqJ91tha8OtqWX/ULc0nj6nTirdu2+TsGMhyKio
+         OeHNLPOaJZQUlPpK2aaB99nDEGcCzKevUFYgTrx8jnHQjiSzQCVOD9TB0t8akAlw8PDQ
+         LDKlDB/o2txuA3h2C23zg1MLMGsaNJInVqkNjG3Ecbdp1sEOtJsXzop179AIsithmRK+
+         MssUhI5UUUIsO1psZufFcXxU7ItTsMElaZrSvQk90G2fNbg5bam5GtlXq0LiJVoSyaUK
+         wSdg==
+X-Forwarded-Encrypted: i=1; AL+hErFmGrMS/hfziURU1U48FjTIZtAQnu+TvKMuIech8zM1bTeT3OaNRFJIgQIAVk6cUPw/1IEngZLLF2A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8d4eiI+BIPCavMMYrqJGq3RLJH8Uyg5l8Y9+TP0lMenxij5J/D
+	s6BkIMwvCtKrnqb0rMHIg6+zOnp+1JhiAL0lmrUDJW6b32qY5m0NsWljrGAO915NAco=
+X-Gm-Gg: AZFdTZcvRdsT6Ue1Ori9VI6oRR0jSpJnOE9EbAPq0wecHlsBb28hOhIDodKmh34oxVv
+	z4KKwPvllVEs3XKKQRvePjLeG8EnxyShmvEuv4IleQBK/tF/CbxdqG8NcDWpjDGwHNmEa6fJGNm
+	qaXIsHI4iB8RyhCGO7stE1mhZM3Xr+ercqLwOGc6tIsLPEE9sU5TPmjr/Sv9wNvlTda4L8bU8e8
+	3/vcbQm2S8nROCHJqrYdS5AFzF8yA5pCCKQb24zIGMrwtkDNBHQp3P36orJEMHBCAn47dmQFAN4
+	WTOtdsmG5Yes0OLqYiRUKdpwi3O1S/cnpVpp8EaiDp5oa1R4EAYa9ppuTLNt/QiPDd1xBug2Pmm
+	D/vmJu8UvqgCa3Ij18JNuRP0mWJuhxnXxVYKfbGpOoqL21e8MQo0mkeswaw5qROXXklIT/L0diE
+	V9t0k2LutZ97kavxg5A9Eyrz3ueznPfyn2xYkHGJIrBm9B/AWVacAQbEGiLWvJ1vJnx7NaP5GZS
+	p5WI5G8YcY8l8v2P4RRO5wn3EViq4q0naA4ZcJwdBEZwEbg2/JT2SWtb9k6qAGkyAptA2PBAdGc
+	ZuUYp46iCsBQ4b6t8+RYGbsE/vi6D5Y3buf67Q==
+X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
+        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:41:32 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261208201716.GA1125654@nvidia.com>
+ <axkkAlhECrhp6HBX@FV6GYCPJ69>
+ <20261209133339.GL139675@nvidia.com>
+ <axlq9OdfXKPDN9LI@FV6GYCPJ69>
+ <20261209151122.GS139675@nvidia.com>
+ <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
+ <axxsURu5RY-REPQq@intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,126 +114,84 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 06/13] bpf, tcx: Set tx_extra_headroom from a
- decl tag on egress programs
-To: Tianyi Gao <tianyi@cloudflare.com>, netdev@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
- David Keogh <dkeogh@amazon.com>, Jesper Dangaard Brouer <hawk@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, David Woodhouse
- <dwmw2@infradead.org>, Dragos Tatulea <dtatulea@nvidia.com>,
- Nimrod Oren <noren@nvidia.com>, Alasdair McWilliam <alasdair@mcwilliam.dev>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Magnus Karlsson <magnus.karlsson@intel.com>, David Ahern
- <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Alexei Starovoitov <ast@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Breno Leitao <leitao@debian.org>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>, Kuniyuki Iwashima
- <kuniyu@google.com>, bpf@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, kernel-team@cloudflare.com,
- nh-open-source@amazon.com, Stephen Hemminger <stephen@networkplumber.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- "Remy D. Farley" <one-d-wide@protonmail.com>,
- Amery Hung <ameryhung@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
- Andy Roulin <aroulin@nvidia.com>,
- Anil Kaushik <anilkaushikwireless@gmail.com>,
- Demos Ra <demosthenes.ra@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Emil Tsalapatis <emil@etsalapatis.com>, Hangbin Liu <hangbin.liu@linux.dev>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiayuan Chen <jiayuan.chen@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Joe Damato <joe@dama.to>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Li RongQing <lirongqing@baidu.com>, Louis Scalbert
- <louis.scalbert@6wind.com>, Marc Kleine-Budde <mkl@pengutronix.de>,
- Martin KaFai Lau <martin.lau@linux.dev>,
- Martin Karsten <mkarsten@uwaterloo.ca>,
- Matt Bobrowski <mattbobrowski@google.com>,
- Michael Bommarito <michael.bommarito@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Runyu Xiao
- <runyu.xiao@seu.edu.cn>, Song Liu <song@kernel.org>,
- Thorsten Leemhuis <linux@leemhuis.info>, Wang Zhan <wang.zhan@smartx.com>,
- Yonghong Song <yonghong.song@linux.dev>, Zhou Qiuyue <n0ps1edzz@gmail.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Jeff Layton <jlayton@kernel.org>, Tianyi Gao <tianyi.gao@linux.dev>
-References: <cover.1796916434.git.tianyi@cloudflare.com>
- <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxsURu5RY-REPQq@intel.com>
 
-On 11/12/26 04:30, Tianyi Gao wrote:
-[...]
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 85fec1f38927..44cf8cf1fd28 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -2684,6 +2684,36 @@ static int add_subprog(struct bpf_verifier_env *env, int off)
->  	return i;
->  }
->  
-> +static int bpf_find_tx_extra_headroom(struct bpf_verifier_env *env)
-> +{
-> +	struct bpf_prog_aux *aux = env->prog->aux;
-> +	const struct btf_type *t;
-> +	const char *value;
-> +	u16 headroom;
-> +	int ret;
-> +
-> +	if (!aux->func_info_cnt)
-> +		return 0;
-> +	t = btf_type_by_id(aux->btf, aux->func_info[0].type_id);
+Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
+>On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
+>
+>[ ... ]
+>
+>> >> 
+>> >> Fair. I looked researched who reads these values today::
+>> >> 
+>> >> - Confidential Containers and Kata put the digest of their "initdata"
+>> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
+>> >>   the agent in the guest compares what it was handed against it.
+>> >> - Azure does the same with the container policy hash in HOST_DATA.
+>> >> 
+>> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
+>> >> practice a digest of a document the host passes in.
+>> >> 
+>> >> The other two TDX values are different. All three are set by the VMM
+>> >> at launch, 48 bytes each, but I found no reader in the guest for
+>> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
+>> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
+>> >> ID block fields.
+>> >
+>> >Yeah, not sure about SNPs other stuff myself..
+>> >
+>> >> So I would do this:
+>> >> 
+>> >> - device-get of the base family gets
+>> >> 
+>> >>     # What the host set at launch, immutable since.
+>> >>     personalization?: binary(1..64)
+>> >> 
+>> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
+>> >>   providers.
+>> >
+>> >That seems a reasonable place to start.
+>> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
+>> >>   them in the quote.
+>> >
+>> >It looks to me like the two owner IDs are also intended as
+>> >personalization information as well (and nobody used them). Why they
+>> >split them formally is mysterious.
+>> >
+>> >I think Intel should decide here if we concatinate all their values
+>> >into a giant field or we expose owner as say personalization_owner
+>> >with the two concatenated?
+>> >
+>> >Though given there doesn't seem to be use of it already maybe it was
+>> >just an idea that didn't work out and we can ignore it.
+>> >
+>> >We need to document the mappings for some of this stuff so admins can
+>> >figure out how to use it..
+>> 
+>> Peter, could you please provide feedback?
+>
+>Hi Jiri & Jason,
+>
+>It took me a minute to poke around and do a bit of archaeology on this.
+>These 3 fields came from some learning in the SGX era. Some SGX users
+>wanted separate identifiers for their environments. For example, in a
+>secure container type of use case, MRCONFIGID could identify the runtime
+>layer. MROWNERCONFIG would be for the workload running above the runtime
+>layer, and MROWNER for the owner of the environment. This was previously
+>discussed in a QEMU thread [1].
+>
+>So in today's context, I think MRCONFIGID is a good starting point for
+>the common layer. I think not mixing all 3 of them would be better,
+>since they are intended to be used separately. Leaving MROWNERCONFIG and
+>MROWNER out for now sounds okay to me.
 
-This only checks the main subprog, so a tag on any other subprog is
-silently ignored. Can we reject the tag on non-main subprogs so a
-misplaced tag fails at load time?
+Cool. Thanks!
 
-> +	value = btf_find_decl_tag_value(aux->btf, t, -1, "tx_extra_headroom:");
-> +	if (IS_ERR(value)) {
-> +		ret = PTR_ERR(value);
-> +		if (ret == -ENOENT)
-> +			ret = 0;
-> +		else if (ret == -EEXIST)
-> +			verbose(env,
-> +				"multiple tx_extra_headroom tags for main subprog\n");
-> +		return ret;
-> +	}
-> +	if (!isdigit(*value) || kstrtou16(value, 10, &headroom) ||
-> +	    headroom > NETDEV_TX_EXTRA_HEADROOM_MAX) {
-> +		verbose(env, "invalid tx_extra_headroom tag '%s'\n", value);
-> +		return -EINVAL;
-> +	}
 
-The verifier parses this tag for freplace progs even though it has no
-effect there. Can we reject the tag on progs other than TCX and XDP?
-
-Thanks,
-Leon
-
-> +	aux->tx_extra_headroom = headroom;
-> +	return 0;
-> +}
-> +
->  static int bpf_find_exception_callback_insn_off(struct bpf_verifier_env *env)
->  {
->  	struct bpf_prog_aux *aux = env->prog->aux;
-> @@ -3265,6 +3295,10 @@ static int add_subprogs(struct bpf_verifier_env *env)
->  		}
->  	}
->  
-> +	ret = bpf_find_tx_extra_headroom(env);
-> +	if (ret < 0)
-> +		return ret;> +
->  	ret = bpf_find_exception_callback_insn_off(env);
->  	if (ret < 0)
->  		return ret;
-
+>
+>Thanks,
+>Peter
+>
+>[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
