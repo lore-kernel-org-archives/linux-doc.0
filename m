@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217176;
-	b=f4d94iXuEWHwWDb3r24nG89gxqM1iK94q1uw3PfA9k012WXrbGADsYJ8atl2WK0+ePIT
-	 ksSe4+CLIdqqBWcaFGw6bR8YPHFoKdxTcjtJRIKeFmMIutqrnrCR3wUkO0M5ux4p15LTA
-	 ncy+fnHZHjVPEKFzfV15tiTQ6ISvDNr92q4DvgP7It3xemRQkRSZKzduh4V4ER0dYzZCQ
-	 nM0xqrrsb7cNztC2jN7vu7dlABPhQNj4Ju9xAc4XQ8KgkH2uvbSrQe4rKsT6bKz4W1X/z
-	 Y83RAsu9+H2tVdGKNmf8Bme+9r7c4o7XJtmzQwWP6taXPqdJv5zqo44D3ECzdTJbWjg==
+	t=1797217461;
+	b=3OYfNgoKUl+s+n7Wgd4zHj6JtcLA6E8f1Fz3DdIKxVZW6DBGrKqNZEkKFUuAMDT0orQB
+	 4XF3Yb9k1enQ8L+aDgrLpL9DQ+bGKXEWyD7p2ZpnzcRewk4lM8WyKuILRigdowE4lLg1x
+	 Jn9QQmAC/EwlWYoEAKLZOhOw05SAAMF3Gtj3fgC1kaasy8NfQ3W+dq43bR7h9aa6fzxPl
+	 Se8xTwBMuuCW7BJjF4BYRFOImiIh4oVCNSaaMZd1DLb1lswd/MHmMqM41POvwfjtv3gQ7
+	 5WfBHvJ+4o1AXPlS+GWDesrjP95ywRwV8TxgUt94sVd/XFFw7l7Zta9nK9ZQGkTi0GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217176;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:X-Debian-User;
-	bh=dXpBjZnbudJ3ytHwQdu7Aj+Nu3oUmW08rCd+BBdh9rc=;
-	b=I6gwnQuxhMhqgGyAJ4fKiU3sKZ0qS7F+FWAu0bvJ8+ayi1BJlfb2dQ02zjWkYqPp8bZ6
-	 x1rNhUqMeUTeg0MDLzR/V2CLAVSopJlziYQEOCQz3IINbAMd3b/UGjTGIh5BWBsdRntZg
-	 +S4cgdWjPwQTKuocBwl7IrOUKwh3lQ4rTxZLOkHBADDgjj95gegK3OwUzgGEBB/6znvZF
-	 fQFczirjvDUc42BXd2aE6yfiroxsD2R5vjUqXPCAWh4MG61eB413ldIPQIsX9ri0AvgCc
-	 ZXDoOIb019lpr6RK2dM+nzmjC9RZftqqirkmcxPRERoHS/npMnGZ0gNrIql9pw4BxNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217461;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XlNEfpmNNXTA8ITJGJmar0jQ0ugQz6RcVdPGWFcoMzI=;
+	b=dAGskz0w6tN2UgPjCH2s9/q4O9Aqv/xaR96km8GANNQxA7itITspCJKtGRmYKrfJAFqe
+	 EBYvllGqc9whyRko7g5NS7CRTyWwE1d+I8BRVKOeNlLyuwaA20CuvYfvIm1ox9RmgKHc5
+	 73sz0Om8pwLpErYdcSsYH2zz/UrrRaTLMrfMjb+fGTs9CvG6gsA1Ivnas5gPJWjAyT3ri
+	 A++PbTQlnjjvpzNWlmNR61UPtHf/Nqf79j0qn4PmLhPVbACKaAFuGVlom/sp524OkTZfG
+	 LQk2+n6DeiRCWjLIm+8dv1gXxr5cV/xrnrqaDy5wqWaRGddpbaE6EArgfrW4RjsYIfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="aXLl/ujo";
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ygnh+y5f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3285D606A32D;
-	Mon, 14 Dec 2026 02:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3285D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B363E606A31D;
+	Mon, 14 Dec 2026 03:04:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aXLl/ujo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:References:In-Reply-To:Subject:Cc:To:
-	From:Message-ID:Date:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=dXpBjZnbudJ3ytHwQdu7Aj+Nu3oUmW08rCd+BBdh9rc=; b=aXLl/ujoKuSAPonuMY9KNiLRpE
-	WeXfleLLw0k6ZtJJEhy1wQLa4Y6Uchw/6EBP62ctYOMipGM9qDjH7taiswAKjNc8YEJl9MVeYCO7F
-	GMOvSoc/n5AgIQTF+T77Z1vcwEozloopiqfL79meYB9rs4/ZxfwEG9Twpe5JgQraq6N9l0H+w1kWI
-	lWf9tRhaUc3UvXWWPp10FaMH3sN0UZffyApunfvlwGE4lmBQ3tNzNsNrbRTBvtFiYZf6zglLXYryP
-	sYG6acmJA9At1FGDj8CytlUHWzJx7zzTdmPQLCNZIcIDRdhim/ll9bRXbdy783g3QyPtpMkzK9FLS
-	vwIJmi/g==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xcwHd-003NEv-1s;
-	Mon, 14 Dec 2026 02:59:26 +0000
-Date: Mon, 14 Dec 2026 10:59:19 +0800
-Message-ID: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
-From: Emfox Zhou <emfox@debian.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
-In-Reply-To: <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
-References: <20261213163100.1193405-1-emfox@debian.org> <sashiko-outbox-266975@kernel.org> <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net> <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
-X-Debian-User: emfox
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ygnh+y5f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4C91F00936;
+	Mon, 14 Dec 2026 03:04:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797217461;
+	bh=XlNEfpmNNXTA8ITJGJmar0jQ0ugQz6RcVdPGWFcoMzI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Ygnh+y5fnX6QfNPfN/LpCuwP7bXLrBS4uG6lpjYRrYQIeS4fE9GsoWz4m7fSZMk9L
+	 4XY5fJSqLX/zgfIu0XC/dBv22m5D6MBCf4tUmMHtNWKUnRjHt84ZyZG1iYU8tYMxYX
+	 28tGyk/XVHciH2ukpKpqh1pbMBCha3ufjVBCKXiq0DrGUHKm6J/rQo1E86jgz6MB2i
+	 X+m2Fnt/mf8otkqlDPuoDXV7jFc9sjd2JlPbg8aUrru4B8+/9xOBZMoc4qcqtawtgO
+	 GbWOjybCbGQJbTBFL4cFLG6Dfkx36kv+EeOo4YrS/l8PmW6j5yrS3KVlel5cbel5iI
+	 EteiBl9a3U6Rg==
+Date: Mon, 14 Dec 2026 03:04:15 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, "David Lechner" <dlechner@baylibre.com>,
+ Andy Shevchenko <andy@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, <linux@analog.com>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH 3/3] Documentation: ABI: Document AD7768 modulator
+ frequency
+Message-ID: <20261214030415.6171b8af@jic23-hlaptop>
+In-Reply-To: <20261209-ad7768-power-mode-v1-3-0489ab11896d@analog.com>
+References: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
+	<20261209-ad7768-power-mode-v1-3-0489ab11896d@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,25 +65,75 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
-> I didn't look into the code, but does that mean that min_rpm is
-> 0 until it is set by a write into a sysfs attribute ? That would be,
-> at the very least, undesirable. I guess it can't be helped if there
-> is no means to extract it from the EC. If it can't be extracted,
-> I don't think there is a reason to use has_fan_min. Instead, just
-> document that min_rpm can't be retrieved from the EC (or that it is
-> unknown how to do it), and that the limit can and should only be
-> updated if set from userspace. Checking for has_fan_min would be
-> unnecessary / pointless in this case because min_rpm != 0 would imply
-> has_fan_min.
+On Wed, 9 Dec 2026 14:45:51 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-After reading the code again, you are right: min_rpm is only updated
-after a successful FAN 0x0b write, so it stays zero on devices that do
-not support the command.  clear_floor and resume only need to check
-min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
-is_visible().
+> Document the device-wide modulator-frequency controls, their
+> relationship to power mode and per-channel sampling frequency, and the
+> decimation-preserving update behavior.
+> 
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 
-I will send a v4 that only updates the documentation to say that the EC
-cannot read the floor back, and that the cached value is the last value
-successfully written through the attribute.
+https://sashiko.dev/#/patchset/20261209-ad7768-power-mode-v1-0-0489ab11896d%40analog.com
+
+Has various feedback on the series.  Make sure you take a look.
+
+This description is useful because it makes me wonder if
+the existing oversampling_ratio ABI can be used here.
+
+If not I don't mind adding new ABI but I would like to understand why it
+isn't appropriate.  Oversampling and decimation are pretty much different
+ways of looking at the same thing.
+
+Jonathan
+
+
+> ---
+>  Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 | 22 ++++++++
+>  Documentation/iio/ad7768.rst                       | 59 +++++++++++++++-------
+>  MAINTAINERS                                        |  1 +
+>  3 files changed, 64 insertions(+), 18 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+> new file mode 100644
+> index 000000000000..272cd4f56d7b
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+> @@ -0,0 +1,22 @@
+> +What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency
+> +KernelVersion:	7.4
+> +Contact:	linux-iio@vger.kernel.org
+> +Description:
+> +		Sets the requested device-wide ADC modulator frequency in Hz. The
+> +		selected frequency and corresponding power mode are applied when
+> +		buffered capture starts. The available frequencies are derived from
+> +		the input master clock and the MCLK divider settings supported by the
+> +		device.
+> +
+> +		The output sampling frequency of each channel is the modulator
+> +		frequency divided by that channel mode's digital filter decimation
+> +		ratio. Changing the modulator frequency preserves each channel's
+> +		decimation setting and updates its requested sampling frequency. It
+> +		also changes the set of available per-channel sampling frequencies.
+
+It is a bit messy because the filter type is non trivial but in some sense
+decimation rates here correspond to oversampling ratio for which we have
+existing ABI.  Might be worth considering if we can make that fit rather than
+introducing this new rather harder to understand extra frequency.
+
+> +
+> +What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency_available
+> +KernelVersion:	7.4
+> +Contact:	linux-iio@vger.kernel.org
+> +Description:
+> +		Reading returns the list of device-wide ADC modulator frequencies
+> +		available with the current input master clock, in Hz.
+> diff --git a/Documentation/iio/ad7768.rst b/Documentation/iio/ad7768.rst
+> index 9f5fbcae7173..0c88b6399ddd 100644
+> --- a/Documentation/iio/ad7768.rst
+> +++ b/Documentation/iio/ad7768.rst
+
