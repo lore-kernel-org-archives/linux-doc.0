@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797282102;
-	b=aWdV3pa/gxhZTJRliUj5mh7MG08O243KdCFvCBiBCdIzUVBGNQe23rZFxlNPAmMG6xJV
-	 +CaYAe4FfT6io2uKUo4qzNNrXwJj3qbz39OcvTFRJqRnaSjrPxsgXPGX39cB/Vag18O8N
-	 Eomi61xsg8eQw4DsFGrExFh3BEJiaH47mGk1m0zJFlAe55Ny/VzSuDIgkYmE3QkJ4pjV2
-	 wI6Tyz+F6XL+hyhxXM1H2pPjdIZPl7Hl7xA5mWVSHbKAbpH2gpHrU8lw448kq2FvZEsyw
-	 3oyZtaYICT41+CwogV6gCVw2jg2bekC1moKphU8+641uPys/b+pGxoW7StnWzUaTkLA==
+	b=bQfFldW0yomKh7newW+p5zL2CFzq30Of74N4J6f06Gn/yf2/7XB5MSiz89LScrOwmoNd
+	 VdWO/NJKMsmJ8s9TsVcsTxoWXXftqKgSr/GqY1YHWvaedI66KhBUNn/TYwGu+5d4AskaJ
+	 XN2fqbRoNiSSxSDrfb+VrVV9QFZsw7myVYYpcLr/NzLwrpOmhsMa6U05sZuCAeMwNX7I3
+	 0JmVqdft+rRliQ/R/L9ewJyn7sE6nSiGJ7J3mUuorrK571DBlvMRHK8oIWBi8K0W9Qrrt
+	 vzMnSQ3slYIKUCSBLSGDWMgEKLB7r2bsKrekU6aX8IXDGhb56l/Y+QJuDZFyHD0dXOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797282102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,74 +13,74 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Relaying-Domain:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
-	b=vqZRKlgDmHRQUywTdMCBqw7cu4JeRQYKkYTRaneDWaD4XfT3Spd3ZWmq7AM016PZMbQa
-	 foo4MpxW+t7V2zMNoneTRMm1w85dXx/RpAgEjpaL1R//x+UkWcNBHXxjnT1eIaoh0G3Ev
-	 5GgltgHr2HqRTzoM2GcK8CxB99illgVyVRAP6q45nm1v+aYM85MNgNspby9wTZRddkpmn
-	 mHoTm4/c6PrxkeSmLoSp0Z2emuOXqe0r55i1CYfjsOHJMpIC0/hfEiJsi1qMjQrIBwW/L
-	 smrN2XzpPjegxzamPiJMmLLTzUhK8XmEyiewqqcIcX7SPUortWDk146pb4lPhfMK+Og==
+	bh=bcsVf1nd1yrZw1mcDAofjnA4GacOX96hACGczh/UOn8=;
+	b=lyeucelc2zCpT1FqsZwBHqw1iXakTRe7a33r320REfw4B7qZmmnS5uNjAZZ4OINKcswd
+	 p/Vyu/h8vLspNjsH1BEFviIwMSAdV8AFr6FkGjBLwNg38/rFf59o/QomH99rwJUWD2XCy
+	 ASJJyCu36Gf72ZoNyd8UFk4+hWmrNXJeS1l7mwFC87bhrQ/aiOgxOXnXQUS1+A9U4xwlj
+	 3Mu54Ol5XlwngddUU6Vz+sUc0ZY4ZpZrdyMOE4k+QqO+kiVjdNwLQHeNw25dcksV81OPt
+	 uomGoy7FkuV+HfJny2cmR32wEF5Ew80FbFeG1DqMMlisz5LD1PyvC8w5hnKkJoEgjVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Likigxyb;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=qlpnL+8W;
+	arc=none smtp.remote-ip=209.85.214.227
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F94606A321
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F94606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E32606A32F
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:01:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E32606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Likigxyb
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so2335671a91.3
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:01:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=qlpnL+8W
+Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f046b0adc0so472955ad.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:01:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797282101; x=1797886901; darn=vger.kernel.org;
+        d=everpuredata.com; s=google; t=1797282102; x=1797886902; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
-        b=LikigxybolDiaTMlsHI6NsIwVW+6xaav78EbemeAsEqSY6+uCy+RNenV+Pt+id2xoK
-         /YCDuWGsiiDr4ul6vMc1Ov8Qb1P1TkmrdPlbJPtPG3SzfTUCN+T1dKV6KgXvmu47cTSa
-         ORhtJs1pCKvGdSso/3ljGGk5WjwSup6I5XM3KQtXj+WhkKIUQFAuZVML/iX1WuPyTzJB
-         sNOJJ0vw3/cHyEJUk+TA3epP/+sYOBtWeP4BxCPOIO+tqrTbWxLr0FZN1y/SQhs2Fv2M
-         2QEKyAGjBOR3dBILQuvNZwWNVGCWqHoxcq6wflBbudIdThr8eeNhP8CCtuj9TEFOWLyI
-         GS0w==
+        bh=bcsVf1nd1yrZw1mcDAofjnA4GacOX96hACGczh/UOn8=;
+        b=qlpnL+8WWT8MnXOJbFKNO+bPcuHOcUxqtQ6mvr3qyLQYsKyRm9EcM+ZTtvglZy/Y5C
+         GGiGCqVkBpizd9TcUwYRkzn1lU+JXCHhsEkEZt2qxb4Gw17Fp93qMPMt5L7+CaEFgykx
+         HNfCHIvBNT7KwHTLGC296cZx4vCxT/nfGBc3fUSGupwVHprsuN7ANIqeLMUe75wEFXeG
+         FmjtBr7HOFEkCsO8T81itjWPhWekjItzGSrzRVkA3dsOZezF4eVUEpDY5Z8KwvgXtyEn
+         VMycrZlPtK/b+NxrMoHKmy90YL+jkre5PgE3fzXePA9H8fueiwh4+oN2xSy0TIbwT1ke
+         YhNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282101; x=1797886901;
+        d=1e100.net; s=20260707; t=1797282102; x=1797886902;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jKYgOWfLIXV8vfWZm7oZaNbOqIwiIt40NRwoKJ5Laps=;
-        b=tBS4neCYEdyZv8frc/FMMk7pbERPt3dWbk0Qk2f25+uQSbjAwCQ/HkdSzSZ/VWbMfN
-         B+m5sAam14ahFUxO/lopKrnZm7szP5Yi/2fzPZLE3AeP7kZJGHdEk5NqhiOOnpcbZEMO
-         4HWxhwGzINqziZgJSYQJfgqv4cypQYxaWALi6asXkN9s3jyVB6z0vMY76ayS/AeNaJls
-         zF5Hvz9aUtSzI/aey2fGG/OQ1S8ZyDq+/+ZfQLKRAGKpmtWQxh8xAxI8ejyKDjpKesU4
-         ZcPcrJb2FsstX3oR8diIl9ovNHlLZBsONuNsdENFeXvWhV8naAetOpHrM40pSwd8/VLv
-         XLfg==
-X-Forwarded-Encrypted: i=1; AL+hErHG8E0ysbQiMcIc8DM9GHhsL5XqUo01kReSqHm9kIlYOg+ce26vqzjvG2ElbViGbGbNnE+IjWin8dM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1q4OlM/1d6Rvcd3AGXBd8xVv731Z/TvNfApoOHfY5h+jmnVQS
-	K1NSUzri9leWE4X2QOu9w/OXtvIvDzVArD1h5obiB+jzUemIgDiik+xN+pV1uq6IcdteaNBM6p1
-	Mdv1ocBuuq8rcru1dc1C6QrGOr8rS5LemAZRD
-X-Gm-Gg: AZFdTZcBhA2QldSh9HqFLQeM70mmfuUGI9BJfCBkAmjmP5+f8scBxG9oLYrpzj5vddN
-	To6Gn2R6HOqD/VFAjlFwDsGW0D+A2ZFtQw8xWb26u3K+vQ0Do6cfOVz2OOMNDJ/nfPCycreLeKw
-	asXUz8qazSeizXCdoCJESjG4OSXzeuKxgMrYUTTBc5Xys4L7nn6uFfGItXK+RuhQonjnC50cBuK
-	JjE5/hxUH7qZ+qWeO/4NIH9xygGoPub+GHi+cG6KRcqhvFGfdtnHjmm5wub+T/aa41LQWxDxZ14
-	8VFdTIi72EnbalQLf6wOgycNtdKPp4YXqJTM3OxIKgjz5euUY6Tusx0Z2XrotLRl2kB/SbblmbS
-	HiHBy46NxGDjbuRxaPX8lKHokfjDVngyq/EBafbE=
-X-Received: by 2002:a17:90b:3f90:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b8e9fdcc0fmr7299943a91.18.1797282100684;
-        Mon, 14 Dec 2026 13:01:40 -0800 (PST)
+        bh=bcsVf1nd1yrZw1mcDAofjnA4GacOX96hACGczh/UOn8=;
+        b=zX/P/QLrII5jx3mp2VYID9Noiaj3KQWIerBmg5g2eX2PxRCAVaC2E0dr4b3uUpfAs1
+         3+iOMveD5KC3C+8ZcVr6mjgPBBXHss0JFXaY9QtLdf2f+RViI7OZG75iSgQPmbsqJtqj
+         Ve6XZcasH4kHwk6oyFipq8C3kOohh9n0mS1KpDbt2C0CPJH5JpXobcwlfBXcOBFkLrHb
+         0/S4ujPbvGWCCVhvVdz3Rpj6AxH5a9L9qeo0S6Sub6BMzGl0uoXXvu6Y4FyZPqMvqHvc
+         SVlwu0sWfnxWPEQ840qqA0Ab33LJOVM9dlsx3RMA5y7ZdJygTb2T9L7olij2FFAUcu3/
+         Cfcg==
+X-Forwarded-Encrypted: i=1; AL+hErECk61v4y5ntwDqBSjji8fii5M0J4p/8aT5cbMDuSvSYO9Uia0H50AIWgRW1Y3Mw9MmNKy3eI6JVZo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETxNkGHfNjO+5xkycvQ7hrkV43BajQkQi+jMdIw8NeQe01h+Lo
+	Kyg3s0f1ZAMw5mJ+j5jhyKx4qyvpLmCbqzyscWS3xnQBetc/1L6J1mche2blIpXBCXrUURUo6iz
+	zny2mdq9L+JzJ9m1NSJNeIVCkg09prRTgeHeo
+X-Gm-Gg: AZFdTZdNy8J/8qqLtMaCdqUDeDlGxGedCZniUSgrc+EE/4+YwRwLxEPFH+U2Ro6A611
+	rgGP/dzk6A+nYK/MrysKWTNTq1BFox0RzrvivFRV6Ke2BhKIGemJh6RoNjnVz3KC+NxAjK4rC10
+	ykNOjYZx1kUbcATcIycrMSIhhNtXHlBaIA7H5oNeJnlLQcYJ/24dd58iv+Y1/WhgKhLVEvjUFfD
+	ypuUQinPymU9cRa7QpaYeCD5KfPurjF645voAjBvwj7uCy3BA86iijPtWe3VxpOIjKTUSH+lq2B
+	CqpvU7qSKPkGbi0dpHJ1z1n8o/aMfJj8SxHCjMD3f6vbwb7WRzD17mTRBazbaRGazR7lyHY5tO6
+	V5lr7/o+nTeWXxyDjC9nyiZQ/07UXIyfNOTeKlsU=
+X-Received: by 2002:a17:903:2ac4:b0:2f0:3618:f170 with SMTP id d9443c01a7336-2f5047d640emr506705ad.66.1797282101446;
+        Mon, 14 Dec 2026 13:01:41 -0800 (PST)
 Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8b91484absm3144000a91.0.2026.12.14.13.01.39
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f4b30b5555sm3502125ad.23.2026.12.14.13.01.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:01:40 -0800 (PST)
+        Mon, 14 Dec 2026 13:01:41 -0800 (PST)
 X-Relaying-Domain: everpuredata.com
 Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 05CBF340614;
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 25AA33416AD;
 	Mon, 14 Dec 2026 13:01:39 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -93,8 +93,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 02/23] NFS: refresh the delegation's change
- attribute on reclaim
+Subject: Re: [PATCH v2 08/23] NFS: document write congestion control and
+ nfs_congestion_kb
 From: Tim Menninger <tmenninger@everpuredata.com>
 To: Jeff Layton <jlayton@kernel.org>
 Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -103,35 +103,29 @@ Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
  Randy Dunlap <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, 
  Sagi Grimberg <sagi@grimberg.me>, linux-nfs@vger.kernel.org, 
  linux-doc@vger.kernel.org
-In-Reply-To: <20261211-nfs-write-congestion-v2-2-decc926ca54e@kernel.org>
+In-Reply-To: <20261211-nfs-write-congestion-v2-8-decc926ca54e@kernel.org>
 References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
- <20261211-nfs-write-congestion-v2-2-decc926ca54e@kernel.org>
+ <20261211-nfs-write-congestion-v2-8-decc926ca54e@kernel.org>
 Date: Mon, 14 Dec 2026 21:01:31 +0000
-Message-Id: <179728209128.3021263.6165179013142293985.b4-review@b4>
+Message-Id: <179728209131.3021263.14331967912615212976.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=1061;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282098; l=736;
  i=tmenninger@everpuredata.com; s=20261125; h=from:subject:message-id;
- bh=ih8W/r2Zx9zWbzluRJhfyjPY3/S6m2z+Rpb2NPv1qpY=;
- b=HgbrqkhnoWIpJwfAJq0jN6dKUeFj2ILcfeA7pv22T42wULajp0enwbcELlRqCUtqECm3h7yqR
- J7EbBCoIZKeCw9kHfUn8i5zt0BPFI/y3B5eO0lynGoIDpxD8zLtDPSx
+ bh=PMKzu7uvTVquGOZqckZ+Gxkg3HtXfOOvbv7REEAaD60=;
+ b=2AnaG1X+nedTks2TNgd7waFrzlCTeoyQbrY+vAir9LZPp7owizLKKQhJUE9ryhpmI+n7VeF3Q
+ ho3IeosK2IlBXascjVLAj3MUQZ9aXmmnrYD9mWXj453np75H6X+tT3v
 X-Developer-Key: i=tmenninger@everpuredata.com; a=ed25519;
  pk=nZPlfTnkwWNTqraxDCv+eNh7JBZRFxAoLY1xeLR6zXI=
 
-On Fri, 11 Dec 2026 09:06:08 -0500, Jeff Layton <jlayton@kernel.org> wrote:
-> nfs4_callback_getattr() answers CB_GETATTR with delegation->change_attr,
-> plus one if writeback is pending. The server compares that with the
-> change attribute it recorded when it granted the delegation, and treats
-> a mismatch as a modification by the holder.
-> 
-> nfs_inode_reclaim_delegation() updates the stateid, type and cred of an
-> existing delegation but keeps the change attribute from the original
-> grant. After a server restart, the server records the file's current
-> change attribute when it grants the reclaim. If the file was written
-> before the restart, that differs from the client's value, so every
-> CB_GETATTR reply looks like a modification even after writeback has
-> drained. knfsd then marks the file modified, or for a delegation with
-> delegated timestamps, recalls it on the first GETATTR from another
-> client.
+On Fri, 11 Dec 2026 09:06:14 -0500, Jeff Layton <jlayton@kernel.org> wrote:
+> nfs_congestion_kb has never been documented, and the previous patches
+> changed what it means. It used to bound the number of pages under
+> writeback per mount, which made it a bound on memory pinned by NFS
+> writeback. It now bounds the bytes in WRITE RPCs outstanding to each
+> nfs_client, and each pNFS data server has its own nfs_client. With
+> pNFS the total in flight can reach (number of data servers) times the
+> limit, so the sysctl now sets a per-server queue depth; the VM's dirty
+> limits still bound the total.
 > 
 > [...]
 
