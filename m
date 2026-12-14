@@ -1,90 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259291;
-	b=Zcssiq9ABQqAj3mp0b7zAF/5qV0cuZLbvpLHcBJ7jQP5XTVZKl5YUVZP9y2IU/4f5r5o
-	 fQ1Umy/sBNC46FWPvTCvFsReNJ/TlwN/eltroSI8hAoZEVXaRIxZJuzRrgqHLak7fF4u/
-	 5xSjam2hvOpoN0xt69Hp54Yhg7nUWaxqPBGnh0gF9jwlN7au7gFQ1XUnzxSvkd6VfIk2R
-	 /tM7GbUOa5NjFK9vbB9R2exjfCLeq1HCdUJFo0lafj8/xPbnmZ2OU85cSflxalao0ssbO
-	 xwQlzA0GF7hunM4IIHe/w62ABONzZ7M7RH8AbJFuRI5ccG5FyYUbBm62Rdqft2QHZbg==
+	t=1797260263;
+	b=IttT2WDO+ircVW/WmbMhL7XDdCBcsR9ZgqEyxTihVAdgFpdIZNSmWCzIR98EKnutQJbc
+	 UrbBQt9HRR7YCyL9lVBYIZLmK78X9RKzI336xlNHMDKfXWn7F/0MK1QWzhN+iwWizt8Fs
+	 6SiqvArrpM3Vn7Z36H5H/uWoqmF+oUzjZdf96F7e9QH2zIVdYsljnkwKT8Prii4WRxMZB
+	 E+gNYNILKAfRY6YGBNfqWjomh5BLIIps3t3G+KvnWedgwm13se3nyHt9eRudVXvnd0wgz
+	 Y6gFyHMlOh1bxTouDPF9wNS2gZSHSJ4Fh3Q0dSUE3oBIWZnlY8wm4QdlSoCVVU62oRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-	b=uDuOek2m/9s3P1ZVsq9SJJ+Q+2VYuPTRAOFoawqeO/YmoyNWJGhAjgTHDwvgUmabgZgw
-	 X71GXWmRAIupROIowbvRzbwtigW5AWjpteHPnRBtJsqUpAHHKppYdf+Cz+CZ4WjDkNXvZ
-	 YqopXFExSbFz1CJLd0wDs0MlA3NNEzLl5fFecIktKfCGSYlU+az/OU8b3boxRyeeJqa3u
-	 MuSWyI/DLyj17R4TII4855b8oQ1SYdizRriNvxXfs3DHuR0sUodii4pcO4X7C0l0s15by
-	 rELEw3KROZ4rqL2DVtsqzF/4i5zgTtvHv9jqie1Ei3EBMeoZUzrMBN74Rzy2k6867mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260263;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
+	b=LsOKtwo4cVR+k05y6E7F3+I9ZY/k18z5Jvr2A1Sl2imBSTkrhE0dqrZ8d8Ukb968UBq+
+	 nd7zpTaQuBsJnaO7IHXs+k03vVXwnJzE1tny2WWMQ7hMJ/gjyUVhLNaV4dJfRLanQKPan
+	 nyIg2r4m7d1LceEB2U/YGn2iF5WqoSLz40PmPt4t2eUEKFWbrt6M2b8PD44A654SHBl5I
+	 VZjMgUIRnHwRysXOh47Nd39aH1uuzel4tscdTpmgKrRQI12dNlWcZ311M9o9bNrAOPWUO
+	 wO5Utz5Xj8GBWGHXThh3iD6WFheYgQEAAfda06ufW1znkmXhtv49XheAvHEb95p5PhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="E0/3mBGK";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R90yGov7;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A1iDbrOH;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AAE606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AAE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B676606A329
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:57:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B676606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E0/3mBGK
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2301006f8f.0
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:41:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R90yGov7;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A1iDbrOH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797260261;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
+	b=R90yGov7mULc2H/71W0De5WikG4WhQkGrkiaQp1WNPsgxUR4An4ym/Shz1Zkv3alzqgDSz
+	2fWIqKFcbl8qW+bYasGQ4Vxuiqn5Xq6vX8bQvILa3pbc8a8UClU3A6vPJTZ38DER20gpxW
+	slTXm4JChSKNPbAnWZOC1El707ssvBc=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-671-QaqAw4N8MLGmOhRN_TnJkQ-1; Mon, 14 Dec 2026 14:57:39 +0000
+X-MC-Unique: QaqAw4N8MLGmOhRN_TnJkQ-1
+X-Mimecast-MFC-AGG-ID: QaqAw4N8MLGmOhRN_TnJkQ_1797260258
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-492b5408dedso1876529f8f.3
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:57:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797259290; x=1797864090; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-        b=E0/3mBGKmF3T/8JqW7xtD28S7RQqIG+hVlzkE7cEc3fYLE1DxXKZgw7qVozqZ1ylS3
-         j38mOwE6Il80ufh8GhXpGgC8loobsaNXQ2/auc1soElT/GP+4zHTTGhkA+4vlJNZSBiq
-         +lRHcMMy76Xx0hWETkWbL4ipqS8Garnh7/mN2upNYNFyM5MTGduB9nnkdI8SiyPq8pmo
-         t3sEsmpmsaSpoatCIJrhTiQ+MhSjoCf7ChVMFxA9lN818PXbLwFyQVd2kk/v8pvxad3x
-         ig25CroewkMPe4JXHKO9EVI1J2BeAwzmvx/JB+eOOsN2vLlhud4413VbxUmUrp1tcwC0
-         bBGA==
+        d=redhat.com; s=google; t=1797260258; x=1797865058; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
+        b=A1iDbrOHRlgEBme5fX6hyF2auUNFwrK/5AZRrkh+tzBT1RXoaLZGD8wTxU2si+EnoC
+         CdnHf0lL1bE3/SwQLP96Z/eYeVFexF0TxXWzwBiFciL2Y3V8Qy8Pk+3Upw1lPFM5bTjX
+         cbWFQEejK5FGad8dBb8hsFkpKz0MBz3/U4jplQ/s+WBr4PtHGtOQUslqgEoN8Y7mO3Lo
+         fAiHc9iNzyBmcxDNHhvFPlamg49UKWbqpHmU+g26Cjz6D2obMnNpRMJ1kl6Tvifz6gD+
+         6FVu95Q9Gij3ClSxOl4Sf+YLBumj3mH+DDPS/LIdsS+VtMpHUvTRl+WPDJDqa07/lMX2
+         tS6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259290; x=1797864090;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bFh8x0O48sbDY6XTcweZVHxXEFndulkFQ/8gowOUg5I=;
-        b=ZVtHiK3XSiImEfYW3VOLsDaLbfN/JQYzzDienijKnF1yjfooXahaOAAuw2ZTLqk8eZ
-         bubn3NpGBzaZYPV1ymi4B7xKvmWflg2ULLNens0hBau9ENqrBIK3xLTeuZBtoxcf94f5
-         UQxHdIT++T4Uy33ppnkRP0nwNpQe7GcG3tg8S7T+exAHKrgnRF9BymgCTrMbM+YUeb6U
-         ETb2cWdGTv6qNqPH3+a/CoQv2R6OJRkOhSpciSCBgFe1t5Gr7ywb/gNoBKQrIVL4DluB
-         xd2nN0yRdgjNKGmaBcs9z6NeGytlb6AEZFNRU9GSbrf1dcqqgcfeeATtjkrew46c8kC8
-         sMDQ==
-X-Forwarded-Encrypted: i=1; AL+hErFVubqScVrNvLPFVpcp6UETJVGc4o7eqI0gU4w9Wu9nKU+f/ac0EpCKC2VbmakuXsM1vkuyBWMy7KY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAH/sXvdhgZmOPrsYWiHjaOggWtqoEEzhHU/3kUZbS5vYUJYBd
-	ubqa88LCQRlxFm/Nsfq7zkNw47AgcjhHO6i2GtOOWTnr0vrxjptVbJ1oXYVWwXiLoIc=
-X-Gm-Gg: AZFdTZerRgdm2FDDJ+84PiXJAf+XLqeUfWRdgNFxGT3sU6+Phgqk1kScR+L+mXN7vVk
-	BbBcFqLkZZBMUNvSm2JhwYqREiMh9j9j0n7X53ds7dm+vjI3gPmaTsC9fnlH188YHyyaxrQzDl/
-	jQmBRcX+r7oJMH0Zs1YmvYzKmC9QdWZ6fomqGEaPgVOBTyiB840hf9I6IvT6jcA7afC0Omux0S7
-	8fh4vc+N43mQeiTq2Vi9gYuAilDwkazjfzmG3sW9JlQ5vq5dVxAo63Zqt8tK7cInUevFspMX/Qk
-	UD49dedFNR0GcM/ZD0ps9rxZ/elv0sydNQnIQMmmHAAm4E9Sb5O1Qo+JAkVxgh0fHsLKhUhLAcY
-	5cMa0Q/XvhPoyXWm3sXjo/XFLf5kHissgvKqPqXcxQI849ieyQdPlZ1iCjQNWHh4n/7ykswQwwn
-	wR55mI0E15v7f6BuQtBPb1uVeihBEr63+ZYqS0xpnTCtc90OJXUEIOpa07YDEwNV6jiHNxuR0Ho
-	okOP7ly+YVNM+KmZMdcCIqqX5vz86+Sevhp7rcaY3k9uQd4lvy1Xzaj6Hf8/cewB1OG5zKO83iH
-	NZ6EDaqGQ/XKF8NehRNY5rYWEcRXJ9LCLI5Dh6YGruJ2CpmRAiugF6o7Ahr9OKr2RZf0vTOvjGb
-	PWBz4Px26+i2JK9/TJzTEWYlLBOBysfPAGG5S6w==
-X-Received: by 2002:a05:6000:2287:b0:4a6:8012:197 with SMTP id ffacd0b85a97d-4e55710033cmr11658471f8f.2.1797259289606;
-        Mon, 14 Dec 2026 06:41:29 -0800 (PST)
-Received: from [127.0.1.1] (2a02-842a-aa82-f701-f108-e3a8-38fb-79a8.rev.sfr.net. [2a02:842a:aa82:f701:f108:e3a8:38fb:79a8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.28
+        d=1e100.net; s=20260707; t=1797260258; x=1797865058;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
+        b=f3KY9sZ9RC+ax+wN0CtRUk9h0F5+7s19fpY1XgZjTfr7KwDt0cDEIVzgPH4OaCuzQ+
+         G3NKTfO38KlGkZCtUHOhTWiYlVPQXw4gylHHLDyHqzVvDNSAscy/3nlHUsIO1Fp20Dy1
+         CH6uuQVQxiHUwCa8pVxNtDC/QYM7w9ybq9LptSPIW1W7XPd6nfjO4Pu1e5ESb/a1o2Bw
+         vCbVJILKN83rfz/03xNoB+uqFVRrNIHWe4HzmwFJnYVlyzNEM7WULQ0A8Dn4Lbbf9sKO
+         qDeImWNmy/dhJBh3+5zG1QhFV+yScUgq+WC7Rvk1IbDkrvMLFH8EGmPNvX6vvivLf451
+         eWCg==
+X-Forwarded-Encrypted: i=1; AL+hErFtUiw4h6iBXMvy/nf3WWyvfGoOSqObaHBA+SXVDojUILoOXOvaPQVRKjphCJdk3G9ju2tApDI4XfE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGueac9cEhyBik8/fj2rUZFcFH/+PQ8KgONFPBxGUs5UmnLn/WN
+	xRpJbyW7RN01ONXodRfV5IE6DiuXSlC1CZho5BPBkNeBuapbps9Yyx+Oc0U1l54KdfuapY37qjv
+	LyWJ0+ng4t9LHPRJTLVIAd3JMPT2SW0M4wntTW89eiYMPUzxiX1E3M6OD0HHi9Q==
+X-Gm-Gg: AZFdTZcTHIZhXMPyUKtBarsioAP5OQ4l7K6UjPf3wD6Cla6TQvLswm2u8fjw+8YZzQO
+	qclDkn4mfC910aGeglWQVQUWEmjejCCf63yIgzybHI3YOKsf1UzBq5T6ojwCjJPOlmqMl/KUIQ1
+	AjcTAEMHLPOZDPTrKP91anZnhTXfOrORbmRLhScDUeCbDKSFVfcQCsU5WCMBRcLAL/4bCwUVA2v
+	yxI0yiF58b6X35iiKp0RxxhrbNnVYi91bQjk0CO0HUt4R9uRccHzJKZ42zYXiN6PMRqpdRB0f1/
+	/2tJgThfonPlq61Ok9ZPiPXpN8KyhBiPoGtjcUU7uDjJt2Vi5gnusZJfralZgOdn8KcQlSmJIH5
+	9w1Uv2FBlCU4XkgJC7Od3+g226b4e+nnnryzkjhK8zGVbqxOJaM0QqthW8cEx0exna+zA4hv0fA
+	/x
+X-Received: by 2002:a05:6000:2c13:b0:4b7:7db4:2cd8 with SMTP id ffacd0b85a97d-4e5587fc6cbmr10794520f8f.35.1797260258118;
+        Mon, 14 Dec 2026 06:57:38 -0800 (PST)
+X-Received: by 2002:a05:6000:2c13:b0:4b7:7db4:2cd8 with SMTP id ffacd0b85a97d-4e5587fc6cbmr10794480f8f.35.1797260257699;
+        Mon, 14 Dec 2026 06:57:37 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm9829058f8f.13.2026.12.14.06.57.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:41:29 -0800 (PST)
-From: "Julien Panis (TI)" <jpanis@baylibre.com>
-Date: Mon, 14 Dec 2026 15:41:05 +0100
-Subject: [PATCH 10/10] docs: hwmon: lm25066: Document the LM5066H1 and
- LM5066H2
+        Mon, 14 Dec 2026 06:57:37 -0800 (PST)
+Message-ID: <40dd2275548480b8ee969c0d40c0f0cf798e0e33.camel@redhat.com>
+Subject: Re: [PATCH v2 3/6] rv: Show the mixed enable state of containers
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Wei Li <liwei1412@hotmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Jonathan Corbet
+	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	 <rdunlap@infradead.org>, Masami Hiramatsu <mhiramat@kernel.org>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+	liwei391@huawei.com
+Date: Mon, 14 Dec 2026 15:57:35 +0100
+In-Reply-To: <CY8PR19MB700992057F5C198A2C2DCD4CB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+References: 
+	<CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+	 <CY8PR19MB700992057F5C198A2C2DCD4CB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,179 +136,232 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lm5066h-support-v1-10-d8d49ec150d3@baylibre.com>
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
-In-Reply-To: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Zev Weiss <zev@bewilderbeest.net>, 
- Potin Lai <potin.lai.pt@gmail.com>, 
- Robert Coulson <robert.coulson@ericsson.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- Guenter Roeck <guenter.roeck@ericsson.com>, linux-doc@vger.kernel.org, 
- linux-omap@vger.kernel.org, "Julien Panis (TI)" <jpanis@baylibre.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=6335;
- i=jpanis@baylibre.com; s=20230526; h=from:subject:message-id;
- bh=WfDaxKq3eb2e/CKDKCuag7lpIjwLIqkBjl48aHH79ks=;
- b=U3GwMK37U/zJFxH0yYKInxkNWPcZiD0mtw37ChM4mSqv0mfilcoGePPgaoUvmTGdaOZAD/IKd
- fWfELv7KIuGCxVKJNaL2aFMyFxcKjaiixh1rUeVVXD4EzYC59HAXUXN
-X-Developer-Key: i=jpanis@baylibre.com; a=ed25519;
- pk=8eSM4/xkiHWz2M1Cw1U3m2/YfPbsUdEJPCWY3Mh9ekQ=
 
-Add the two new chips to the list of supported devices, describe the
-additional sysfs attributes they provide, and list the manufacturer
-specific registers and commands which are reachable through debugfs.
-
-Also document that the driver assumes the default state of the CL pin
-when the current limit setting is not described in the device tree,
-since that selects the telemetry coefficients.
-
-Assisted-by: LLM
-Signed-off-by: Julien Panis (TI) <jpanis@baylibre.com>
+On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
+> From: Wei Li <liwei391@huawei.com>
+>=20
+> The enable file of a container reports 0 or 1 only currently. A
+> partially enabled container is indistinguishable from a fully enabled
+> one. Tracefs draws this distinction with the "X" value in
+> system_enable_read().
+>=20
+> Turn the enabled field into enum rv_monitor_state.=C2=A0 Refresh the
+> container state when a nested monitor is enabled or disabled.
+>=20
+> Signed-off-by: Wei Li <liwei391@huawei.com>
+> ---
+> =C2=A0include/linux/rv.h=C2=A0=C2=A0 | 12 ++++++++-
+> =C2=A0kernel/trace/rv/rv.c | 59 +++++++++++++++++++++++++++++++++++------=
 ---
- Documentation/hwmon/lm25066.rst | 103 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 101 insertions(+), 2 deletions(-)
+> =C2=A02 files changed, 59 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/include/linux/rv.h b/include/linux/rv.h
+> index 541ba404926a..37ca94d3c4a4 100644
+> --- a/include/linux/rv.h
+> +++ b/include/linux/rv.h
+> @@ -136,10 +136,20 @@ struct rv_reactor {
+> =C2=A0};
+> =C2=A0#endif
+> =C2=A0
+> +/*
+> + * Monitor state. A plain monitor is either disabled or enabled. A conta=
+iner
+> + * monitor tracks its children, may be mixed if only some are.
 
-diff --git a/Documentation/hwmon/lm25066.rst b/Documentation/hwmon/lm25066.rst
-index a2098eb24090..31720ff1cf26 100644
---- a/Documentation/hwmon/lm25066.rst
-+++ b/Documentation/hwmon/lm25066.rst
-@@ -57,6 +57,16 @@ Supported chips:
- 
-     https://www.ti.com/product/LM5066I
- 
-+  * Texas Instruments LM5066H1, LM5066H2
-+
-+    Prefix: 'lm5066h1', 'lm5066h2'
-+
-+    Addresses scanned: -
-+
-+    Datasheet:
-+
-+	https://www.ti.com/lit/ds/symlink/lm5066h.pdf
-+
- 
- Author: Guenter Roeck <linux@roeck-us.net>
- 
-@@ -65,8 +75,11 @@ Description
- -----------
- 
- This driver supports hardware monitoring for National Semiconductor / TI LM25056,
--LM25066, LM5064, and LM5066/LM5066I Power Management, Monitoring,
--Control, and Protection ICs.
-+LM25066, LM5064, LM5066/LM5066I, and LM5066H1/LM5066H2 Power Management,
-+Monitoring, Control, and Protection ICs.
-+
-+The LM5066H1 and LM5066H2 differ only in the number of gate drives and are
-+identical from a PMBus point of view. Both are referred to as LM5066Hx below.
- 
- The driver is a client driver to the core PMBus driver. Please see
- Documentation/hwmon/pmbus.rst for details on PMBus client drivers.
-@@ -82,6 +95,15 @@ details.
- The shunt (sense) resistor value can be configured by a device tree property;
- see Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml for details.
- 
-+The current limit setting selects the conversion coefficients used for the
-+current and power telemetry. It can be selected either by the CL pin or by the
-+DEVICE_SETUP registers, and the state of the CL pin can not be read back. If
-+the current limit is left to the CL pin, the driver assumes the default state
-+of that pin, which is 25 mV on the LM25066 and 50 mV on the LM5064, LM5066,
-+LM5066i and LM5066Hx. Boards which strap CL for the other setting have to
-+describe it with the 'ti,current-range' property ('ti,current-limit-microvolt'
-+on the LM5066Hx), otherwise the reported current and power values are wrong.
-+
- Platform data support
- ---------------------
- 
-@@ -137,3 +159,80 @@ temp1_crit		Critical high temperature.
- temp1_max_alarm		Chip temperature high alarm.
- temp1_crit_alarm	Chip temperature critical high alarm.
- ======================= =======================================================
-+
-+The LM5066Hx supports the following additional attributes.
-+
-+======================= =======================================================
-+in1_lowest		Historical minimum input voltage.
-+in1_highest		Historical maximum input voltage.
-+in1_reset_history	Write any value to reset the history.
-+
-+in2_average		Average measured voltage on VAUX pin.
-+
-+in3_lowest		Historical minimum output voltage.
-+in3_reset_history	Write any value to reset the history.
-+
-+curr1_highest		Historical maximum input current.
-+curr1_reset_history	Write any value to reset the history.
-+
-+curr2_label		"iout1"
-+curr2_input		Measured output current.
-+
-+power2_label		"pout1"
-+power2_input		Measured output power.
-+
-+temp1_average		Average measured temperature.
-+temp1_highest		Historical maximum temperature.
-+temp1_reset_history	Write any value to reset the history.
-+======================= =======================================================
-+
-+The chip clears the minimum, maximum and average registers of all channels in
-+a single operation, so writing to any of the reset_history attributes resets
-+the history of every channel.
-+
-+
-+Debugfs entries
-+---------------
-+
-+For the LM5066Hx, the manufacturer specific status, configuration and action
-+commands which have no hwmon equivalent are available below the debugfs
-+directory of the device. Register values are read and written in hexadecimal,
-+action commands execute on any value written to them, and block reads are
-+dumped as space separated hexadecimal bytes.
-+
-+======================== =======================================================
-+diagnostic_word          DIAGNOSTIC_WORD (E1h), read-only.
-+status_mfr_2             STATUS_MFR_SPECIFIC_2 (F3h), read-only.
-+
-+adc_config_1             ADC_CONFIG_1 (EDh).
-+adc_config_2             ADC_CONFIG_2 (EEh).
-+alert_mask               ALERT_MASK (D8h).
-+bb_config                BB_CONFIG (E4h).
-+delay_config             DELAY_CONFIG (E7h).
-+device_setup1            DEVICE_SETUP1 (CCh).
-+device_setup2            DEVICE_SETUP2 (EFh).
-+device_setup3            DEVICE_SETUP3 (F0h).
-+device_setup4            DEVICE_SETUP4 (CDh).
-+device_setup5            DEVICE_SETUP5 (CEh).
-+gate_mask                GATE_MASK (D7h).
-+iin_offset_calibration   IIN OFFSET CALIBRATION (F2h).
-+oc_blanking_timers       OC_BLANKING_TIMERS (E5h).
-+p2t_timer                P2t TIMER (EAh).
-+pmbus_addr               PMBUS_ADDR (F7h).
-+user_data                USER_DATA (BCh).
-+wd_plb_timer             WD_PLB_TIMER (E8h).
-+
-+bb_clear                 BB_CLEAR (E0h), write-only.
-+bb_erase                 BB_ERASE (E3h), write-only.
-+fetch_bb_eeprom          FETCH_BB_EEPROM (EBh), write-only.
-+power_cycle              POWER_CYCLE (CAh), write-only.
-+restore_factory_defaults RESTORE_FACTORY_DEFAULTS (12h), write-only.
-+restore_user_all         RESTORE_USER_ALL (16h), write-only.
-+store_user_all           STORE_USER_ALL (15h), write-only.
-+
-+bb_eeprom                READ_BB_EEPROM (F4h), read-only. Returns the black
-+                         box shadow registers, which FETCH_BB_EEPROM loads
-+                         from the internal EEPROM.
-+bb_ram                   READ_BB_RAM (ECh), read-only.
-+bb_timer                 BB_TIMER (F6h), read-only.
-+======================== =======================================================
+A bit clearer: "may be mixed if they have different states"
 
--- 
-2.43.0
+> + */
+> +enum rv_monitor_state {
+> +=09RV_MON_DISABLED=09=09=3D 0,
+> +=09RV_MON_ENABLED=09=09=3D 1,
+> +=09RV_MON_MIXED=09=09=3D 2,
+> +};
+> +
 
+This is a matter of preference, but technically we don't even need to defin=
+e the
+values here. The compiler will assign 0,1,2 nonetheless.
+I'd say, not giving explicit values might prevent the next developer (/coug=
+h/,
+agent) from using straight numbers.
+
+The standard mandates the first element (disabled) is 0, but if you want to=
+ be
+pedantic, you can keep that one initialised to 0 since we are still using i=
+t as
+a boolean in some places.
+(Or change these places to check for enabled !=3D DISABLED)
+
+> =C2=A0struct rv_monitor {
+> =C2=A0=09const char=09=09*name;
+> =C2=A0=09const char=09=09*description;
+> -=09bool=09=09=09enabled;
+> +=09enum rv_monitor_state=09enabled;
+> =C2=A0=09int=09=09=09(*enable)(void);
+> =C2=A0=09void=09=09=09(*disable)(void);
+> =C2=A0=09void=09=09=09(*reset)(void);
+> diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
+> index 4e689d4590ae..0cb786aa2961 100644
+> --- a/kernel/trace/rv/rv.c
+> +++ b/kernel/trace/rv/rv.c
+> @@ -235,12 +235,16 @@ bool rv_is_container_monitor(struct rv_monitor *mon=
+)
+> =C2=A0static ssize_t monitor_enable_read_data(struct file *filp, char __u=
+ser
+> *user_buf, size_t count,
+> =C2=A0=09=09=09=09=09loff_t *ppos)
+> =C2=A0{
+> +=09const char set_to_char[3] =3D {[RV_MON_DISABLED] =3D '0',
+> [RV_MON_ENABLED] =3D '1',
+> +=09=09[RV_MON_MIXED] =3D 'X'};
+
+You don't need to specify the 3.
+Also, if you run this through clang_formatter you get a nicer:
+
+=09const char set_to_char[] =3D { [RV_MON_DISABLED] =3D '0',
+=09=09=09=09     [RV_MON_ENABLED] =3D '1',
+=09=09=09=09     [RV_MON_MIXED] =3D 'X' };
+
+
+> =C2=A0=09struct rv_monitor *mon =3D filp->private_data;
+> -=09const char *buff;
+> +=09char buff[2];
+> =C2=A0
+> -=09buff =3D mon->enabled ? "1\n" : "0\n";
+> +=09guard(mutex)(&rv_interface_lock);
+
+Sashiko pointed this out too, there's no need to hold the lock after readin=
+g
+mon->enabled.
+
+Even if there's a racing change, holding the lock longer doesn't really mak=
+e the
+value more meaningful to userspace.
+
+Thanks,
+Gabriele
+
+> +=09buff[0] =3D set_to_char[mon->enabled];
+> +=09buff[1] =3D '\n';
+> =C2=A0
+> -=09return simple_read_from_buffer(user_buf, count, ppos, buff,
+> strlen(buff)+1);
+> +=09return simple_read_from_buffer(user_buf, count, ppos, buff,
+> sizeof(buff));
+> =C2=A0}
+> =C2=A0
+> =C2=A0/*
+> @@ -251,7 +255,7 @@ static int __rv_disable_monitor(struct rv_monitor *mo=
+n,
+> bool sync)
+> =C2=A0=09lockdep_assert_held(&rv_interface_lock);
+> =C2=A0
+> =C2=A0=09if (mon->enabled) {
+> -=09=09mon->enabled =3D 0;
+> +=09=09mon->enabled =3D RV_MON_DISABLED;
+> =C2=A0=09=09if (mon->disable)
+> =C2=A0=09=09=09mon->disable();
+> =C2=A0
+> @@ -269,10 +273,22 @@ static int __rv_disable_monitor(struct rv_monitor *=
+mon,
+> bool sync)
+> =C2=A0
+> =C2=A0static void rv_disable_single(struct rv_monitor *mon)
+> =C2=A0{
+> +=09struct rv_monitor *cntr =3D mon->parent;
+> +=09struct rv_monitor *p =3D cntr;
+> +
+> =C2=A0=09__rv_disable_monitor(mon, true);
+> +=09if (!cntr)
+> +=09=09return;
+> +=09cntr->enabled =3D RV_MON_DISABLED;
+> +=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
+> +=09=09if (p->parent !=3D cntr)
+> +=09=09=09break;
+> +=09=09if (p->enabled)
+> +=09=09=09cntr->enabled =3D RV_MON_MIXED;
+> +=09}
+> =C2=A0}
+> =C2=A0
+> -static int rv_enable_single(struct rv_monitor *mon)
+> +static int __rv_enable_monitor(struct rv_monitor *mon)
+> =C2=A0{
+> =C2=A0=09int retval;
+> =C2=A0
+> @@ -284,7 +300,28 @@ static int rv_enable_single(struct rv_monitor *mon)
+> =C2=A0=09retval =3D mon->enable();
+> =C2=A0
+> =C2=A0=09if (!retval)
+> -=09=09mon->enabled =3D 1;
+> +=09=09mon->enabled =3D RV_MON_ENABLED;
+> +
+> +=09return retval;
+> +}
+> +
+> +static int rv_enable_single(struct rv_monitor *mon)
+> +{
+> +=09struct rv_monitor *cntr =3D mon->parent;
+> +=09struct rv_monitor *p =3D cntr;
+> +=09int retval;
+> +
+> +=09retval =3D __rv_enable_monitor(mon);
+> +
+> +=09if (!retval && cntr) {
+> +=09=09cntr->enabled =3D RV_MON_ENABLED;
+> +=09=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
+> +=09=09=09if (p->parent !=3D cntr)
+> +=09=09=09=09break;
+> +=09=09=09if (!p->enabled)
+> +=09=09=09=09cntr->enabled =3D RV_MON_MIXED;
+> +=09=09}
+> +=09}
+> =C2=A0
+> =C2=A0=09return retval;
+> =C2=A0}
+> @@ -297,7 +334,7 @@ static int rv_update_single(struct rv_monitor *mon,
+> rvmon_update_fn_t update, vo
+> =C2=A0=09enabled =3D __rv_disable_monitor(mon, true);
+> =C2=A0=09update(mon, data);
+> =C2=A0=09if (enabled)
+> -=09=09retval =3D rv_enable_single(mon);
+> +=09=09retval =3D __rv_enable_monitor(mon);
+> =C2=A0
+> =C2=A0=09return retval;
+> =C2=A0}
+> @@ -314,7 +351,7 @@ static void rv_disable_container(struct rv_monitor *m=
+on)
+> =C2=A0=09}
+> =C2=A0=09if (enabled)
+> =C2=A0=09=09tracepoint_synchronize_unregister();
+> -=09mon->enabled =3D 0;
+> +=09mon->enabled =3D RV_MON_DISABLED;
+> =C2=A0}
+> =C2=A0
+> =C2=A0static int rv_enable_container(struct rv_monitor *mon)
+> @@ -325,12 +362,12 @@ static int rv_enable_container(struct rv_monitor *m=
+on)
+> =C2=A0=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
+> =C2=A0=09=09if (retval || p->parent !=3D mon)
+> =C2=A0=09=09=09break;
+> -=09=09retval =3D rv_enable_single(p);
+> +=09=09retval =3D __rv_enable_monitor(p);
+> =C2=A0=09}
+> =C2=A0=09if (retval)
+> =C2=A0=09=09rv_disable_container(mon);
+> =C2=A0=09else
+> -=09=09mon->enabled =3D 1;
+> +=09=09mon->enabled =3D RV_MON_ENABLED;
+> =C2=A0=09return retval;
+> =C2=A0}
+> =C2=A0
+> @@ -533,7 +570,7 @@ static void *enabled_monitors_next(struct seq_file *m=
+,
+> void *p, loff_t *pos)
+> =C2=A0=09(*pos)++;
+> =C2=A0
+> =C2=A0=09list_for_each_entry_continue(mon, &rv_monitors_list, list) {
+> -=09=09if (mon->enabled)
+> +=09=09if (mon->enabled =3D=3D RV_MON_ENABLED)
+> =C2=A0=09=09=09return &mon->list;
+> =C2=A0=09}
+> =C2=A0
