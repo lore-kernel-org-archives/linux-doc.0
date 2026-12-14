@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275188;
-	b=cMKczJL/7fex8QP3etK5tqGgwFy8HWfoGVHSZDIjtXnNOz09mA3AhwoVFp3lwNPdrerX
-	 SsywjCo+3l3edBszHKS5fnI0g1T25Ub9F0mwAdfKZTthCdm3wxsd35T4/f0J4Tgg1lJLV
-	 2pt3kpbPA8w23UrXH7m/4a68Mh0xM1E5a7iWF90DBEew54Zh++L4SFW/PY0P8meqcJ30S
-	 l/Li3eLRB+x0u5E/XAVdZ+LzYNsljxpeo4Mbi1V+I2n5ML3ZuaEqZUr8P2SVqjvoFXGS5
-	 nMX89QCq80hoYdp9JiFy3/pBRyWD3j1Ei9Nx3/6w2FqBwud0f99u41xbiXf1GWU66DA==
+	t=1797275189;
+	b=w206t3N9elg+pMbEN63oK+w6G3PP6E7zPN7N8qXUP26XSe4azmtHfnD5qxeQra7ghEa/
+	 77FMrWci5yKzLSeIJD7YjuOf/fQkj3eixBYUnApfSdMKxIvR1ymXcfJhMjvie84ONkFtn
+	 p3ISzm+5qMhcOhsdwfBwLyupmUvhOyVX1jtBwrNd8ROXYeGrX9lwTg3PKGJusf7Vjul4i
+	 aFqiyTay/0UP8HN836rJZHlFduYQaI3H6ABHB0eKBAMGVHnt6VPibhqN+j7QZO6N1uZuS
+	 Nl1caa+7uSEqxMUg8xQUPm5iRlMpe21Z9sTLln+uCTzCRUbidkUr3bQqKRBuhfedx+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-	b=g/LM+dlGI3Nq1DXVhWqlOMysJlHFHjdunIsRM28IHU6YY9pEmiQZDOjoVjtYF6e5jEcv
-	 8kz9eG9FxKfjCslbzUVHi/cvVUqEpPLJ/Jm5NFMkd34ViwIafDzKcdX3BiJG8rxi6EUNU
-	 FiVRV38YFLorZJDXbruzXXZrjy7YwChL2fOjRT4N/VI50TRNOsOlRJ0G/QICbFV8jfB6F
-	 rEXHDhTaj4XIJq1dZRC4CsoKiK92UT9Ma5ytvh4e7YNXllROlqXFDWErvJ+V0NQmULhf4
-	 NI13N3Cam+ZVAJwi+5ttLnjh9Zkwj1Y7+WzlOU9tA0yaT6cXKxJXSlWeyLKVNros7yw==
+	bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
+	b=d0CS0sgby0moLC6NHgf4sppBCk04o9VGbhyEAK34iEQ2YeDht5KkaASVxQ8QansIG1Hi
+	 aipAKc0mtN8bQChhnZb6rzwXVhbAVZZyV8OCDeULk9ctjIM/uQGxMmnakxpPnQzK3EuJj
+	 /Zd92EyoDBO4+h08cGxL4aCW2kxQ1RvlID/bnN8y9POkFVAYql+LBML7gDzNA1s3+mU1x
+	 tLqPhcncVj3uUjXlJu52tbsl8eimnpKawOldRMf98XAQEp+tHBGzfBPCWoXipo0jNUjJ5
+	 cdmzqRh7XOyyI9dRwX2UjDPwkD/e3rlc03BBqhUlVcYgbU3D017wNx6tdndJuobbLlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VrDQaDaT;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oCBGg3RF;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DFE606A33C
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 19:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9DFE606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457F7606A697
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 19:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 457F7606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vipinsh.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VrDQaDaT
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862a8fcc3caso4709096a34.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:06:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oCBGg3RF
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71b270fa756so1866eaf.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:06:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797275187; x=1797879987; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797275188; x=1797879988; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-        b=VrDQaDaT2ZAxnKz2ZBb83EfsOwd5PyBBKTaHCZMVzFWlu2xFNX281zddiVwuTHBYVE
-         yRIukbii9Ac9moTl1WUw0b8ZO1fv6mJXwVhiZ+NPbymsEtpzqOhahlDmdoKI9o60ujXn
-         HR3etMfaSwGPMCjs5/VXmHvx6MwtXFEubo1FnJzNVdog4t3Irp+HBnvmlOyULcOKlzBN
-         z++2pdwUmadzy1KHJQu6KYeD2jd8Coo3yRsFn/7byUNmOIUjUOxdw6XQzjAsK4mrYecF
-         9LHw0e2zlmCY9dGhZ5otSadyDBscDtVfFFt6Yb2SliIyf3vFriT1vei6UW/e4y1rXPG7
-         TFkg==
+        bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
+        b=oCBGg3RFftZizfqvHYKtOyi+6jUo0kmaIx3BrYWo67YvBHWmz6P/65jjXRu4kZl62b
+         0gOoWVIk6Eaxq+KSqcumWIeEvFHRS56soEmMEdMjWfzxeupjTcjOEGVjbiBOIWT6ClXa
+         nCiCsUtfsk58EcX3sR/uAEz7XZQ1w70WT+zbu4/LlALfOYoIb/4mhlCrO9ORo+zMSwiY
+         jGS4HtQqduD57X52MMBvWCPP0G9JhNKddPNLlWJM7JFp2hFbRpeoQmk/i1vlLjwclxFj
+         xg1KVZTO7zUu5R15ZGijr7qQFci2JYR+ne8BTA0gR/2y9Pyt1jo3gyuTGRDQxnfH1+HP
+         Mr4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275187; x=1797879987;
+        d=1e100.net; s=20260707; t=1797275188; x=1797879988;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yZ5dIqCWqW26zjvpOKBZZYeZ1KCRlwzWlpJwaMze9Fk=;
-        b=ZZ66MHBd2L9kBOX9XbF4fUtoMys4RMW3ZJsXz2AjnJWj9ybfh8ce7zccozPPexEhLW
-         3bGKGPKnSnp43wQQUhkgxyntN9LlzWWTV1xfctiBTX3mQZzgzNrF1oQbxFvf4BO+biR/
-         8Ii7lyyz95fJ5ROd00VRJt56FtEh5W2MkFNvqgnJLpJZg2GhiU8pr4mMHpD3a1Fz/xNV
-         oAZqXlEkhM4Za9rH8Ur1N8UIBOvtFozwdmrnUImV1xUmQ42Gc7xvh41ACea8h2O51bTd
-         5S+31Wn3pddj3J/uC8KZiKxXUKKaU3S8N2x019S1VmVC7qo26DB9jCpqVqlHJc4wt0Yd
-         i3Nw==
-X-Forwarded-Encrypted: i=1; AL+hErFW3YxVkG/PWWxOPTpmpEYT6mipcf7Qjm0EMdOphneIufn+l7P4yklS04ZPGUM4aFzT3KasTZVxW20=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lHlLBUtMxZ2OEVPpPwXtbxUIVTxMPftWYwE/gY/yuhLkR5Ozi
-	wF1jK06mTtakjesiwsWCW709yKFopWmFcQP/5zw8TdBosF3UdLv5f/0djdhhi07AeeUby8FN/wB
-	SVFVrB9kE+A==
-X-Received: from iliy3.prod.google.com ([2002:a05:6e02:1183:b0:520:6d86:da98])
- (user=vipinsh job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:81e:b0:71a:e1a9:4b74
- with SMTP id 006d021491bc7-71c6250a296mr6618131eaf.72.1797275186638; Mon, 14
- Dec 2026 11:06:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:06:11 -0800
+        bh=gcYT4CI3yFOqQaunYEME2wgU4mhp37MacdbMnHic2s4=;
+        b=GvqoKNMvxuQFh48EVHP/6KWlNEqG7KsG3CY4eUyyRC5AGF1MmAn7+9SlDkGRCGpWZ5
+         ku8B8svSoriLDG9VsXaN8rBqQtxcPiuxlslpA1ypoZtJ/qtZ0UI+koQXp/lizPWc0joh
+         P0cltbRoVC1JPMNDqtlR2fypOQJkxS6wasD7JPQGrUHu/HfRdGTgKwDbC9rEKeAPPutL
+         fof/MjoBSzqmuwNZ4VZgQQhnk9DHiz61Ncabtq/KqM7c9JXvt9LAvNwaDRqbez/y5pol
+         hpxHgF8zi8viz9Il9FlrwuJMbOwcnFZr0lJcnT4MiOqpPMMV4IhZ9QrLpCGOYPL+9r6W
+         ldcA==
+X-Forwarded-Encrypted: i=1; AL+hErGMTGFHAj681edSrs2IivxQpxJCrz5wANRTkbVaonoBFamaPAlLtOxASQI9zJ9n2LWqBtSaRDj6KvM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+IMVgM4Bq+oZpKvauhToIhmyUVcEn/2Xxi5z0dgi7ugpJHZiod
+	JqC1qTzIECWd2r5O5vzBnJ/2Lc1C/hW0FgRnfEeoiYQZ3zEjIcVE1y7RjlDPmu10PtHimr8KsdI
+	LQaKZjR7rOw==
+X-Received: from iokk11-n2.prod.google.com ([2002:a05:6602:830b:20b0:9c4:1f4b:e117])
+ (user=vipinsh job=prod-delivery.src-stubby-dispatcher) by 2002:a4a:e70b:0:b0:71b:cf7c:6062
+ with SMTP id 006d021491bc7-71c6b61545emr3637294eaf.69.1797275188017; Mon, 14
+ Dec 2026 11:06:28 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:06:12 -0800
 In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261214-vfio-selftests-config-v1-1-bab31945668e@google.com>
-Subject: [PATCH 1/2] vfio: selftests: Add kernel config fragments
+Message-ID: <20261214-vfio-selftests-config-v1-2-bab31945668e@google.com>
+Subject: [PATCH 2/2] vfio: selftests: Document kernel configuration fragments
 From: Vipin Sharma <vipinsh@google.com>
 To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
 	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
@@ -92,89 +92,49 @@ Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-VFIO selftests do not have kselftest config fragments, so neither
-"make kselftest-merge" nor scripts/kconfig/merge_config.sh can enable the
-kernel options required to run the suite. In particular, CONFIG_IOMMUFD
-defaults to n and CONFIG_VFIO_DEVICE_CDEV defaults to !VFIO_GROUP, so
-iommufd test variants are skipped unless enabled manually.
+Documentation/driver-api/vfio-selftests.rst describes how to pick and set
+up devices and run the suite, but does not mention how to configure a
+kernel with the required VFIO and IOMMU options.
 
-Add tools/testing/selftests/vfio/config along with arch-specific
-config.x86_64 and config.aarch64 fragments (picked up via
-config.$(UTS_MACHINE) by "make kselftest-merge"):
-
-- config: VFIO, VFIO_PCI, VFIO_GROUP, VFIO_CONTAINER, VFIO_DEVICE_CDEV,
-  IOMMUFD, IOMMU_SUPPORT, PCI, PCI_MSI, PCI_IOV, and HUGETLBFS.
-- config.x86_64: Intel and AMD IOMMU drivers, IRQ_REMAP, and Intel IOMMU
-  debugfs (used by vfio_dma_mapping_test to inspect IOMMU page tables).
-- config.aarch64: ARM SMMUv3 (ARM_GIC_V3_ITS is selected automatically by
-  arm64 when PCI is enabled).
-
-Enabling VFIO_GROUP, VFIO_CONTAINER, IOMMUFD, and VFIO_DEVICE_CDEV
-together allows all five libvfio IOMMU modes (iommufd, vfio_type1v2,
-vfio_type1, iommufd_compat_type1v2, and iommufd_compat_type1) to run on
-the same kernel. Leave out CONFIG_IOMMUFD_VFIO_CONTAINER, which depends on
-!VFIO_CONTAINER and is not needed since the iommufd_compat modes open
-/dev/iommu directly.
-
-Whitelist config and config.* in tools/testing/selftests/vfio/.gitignore
-so the fragments are tracked by git.
+Add a "Kernel Configuration" subsection under "Running Tests" documenting
+tools/testing/selftests/vfio/config and the architecture-specific
+fragments, along with how to merge them via scripts/kconfig/merge_config.sh
+or "make kselftest-merge".
 
 Signed-off-by: Vipin Sharma <vipinsh@google.com>
 ---
- tools/testing/selftests/vfio/.gitignore     |  2 ++
- tools/testing/selftests/vfio/config         | 11 +++++++++++
- tools/testing/selftests/vfio/config.aarch64 |  1 +
- tools/testing/selftests/vfio/config.x86_64  |  7 +++++++
- 4 files changed, 21 insertions(+)
+ Documentation/driver-api/vfio-selftests.rst | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/tools/testing/selftests/vfio/.gitignore b/tools/testing/selftests/vfio/.gitignore
-index fc14bc18bcd8..527b9d9c79a7 100644
---- a/tools/testing/selftests/vfio/.gitignore
-+++ b/tools/testing/selftests/vfio/.gitignore
-@@ -8,4 +8,6 @@
- !*.mk
- !.gitignore
- !Makefile
-+!config
-+!config.*
- !settings
-diff --git a/tools/testing/selftests/vfio/config b/tools/testing/selftests/vfio/config
-new file mode 100644
-index 000000000000..b14da872dc08
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config
-@@ -0,0 +1,11 @@
-+CONFIG_HUGETLBFS=y
-+CONFIG_IOMMU_SUPPORT=y
-+CONFIG_IOMMUFD=y
-+CONFIG_PCI=y
-+CONFIG_PCI_IOV=y
-+CONFIG_PCI_MSI=y
-+CONFIG_VFIO=y
-+CONFIG_VFIO_CONTAINER=y
-+CONFIG_VFIO_DEVICE_CDEV=y
-+CONFIG_VFIO_GROUP=y
-+CONFIG_VFIO_PCI=y
-diff --git a/tools/testing/selftests/vfio/config.aarch64 b/tools/testing/selftests/vfio/config.aarch64
-new file mode 100644
-index 000000000000..83d144ae08d0
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config.aarch64
-@@ -0,0 +1 @@
-+CONFIG_ARM_SMMU_V3=y
-diff --git a/tools/testing/selftests/vfio/config.x86_64 b/tools/testing/selftests/vfio/config.x86_64
-new file mode 100644
-index 000000000000..f1739e3e34b3
---- /dev/null
-+++ b/tools/testing/selftests/vfio/config.x86_64
-@@ -0,0 +1,7 @@
-+CONFIG_AMD_IOMMU=y
-+CONFIG_DEBUG_FS=y
-+CONFIG_INTEL_IOMMU=y
-+CONFIG_INTEL_IOMMU_DEBUGFS=y
-+CONFIG_INTEL_IOMMU_DEFAULT_ON=y
-+CONFIG_IOMMU_DEBUGFS=y
-+CONFIG_IRQ_REMAP=y
+diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
+index 06e1e70f4416..936babeb84fa 100644
+--- a/Documentation/driver-api/vfio-selftests.rst
++++ b/Documentation/driver-api/vfio-selftests.rst
+@@ -24,6 +24,24 @@ Running VFIO selftests requires a device bound to the ``vfio-pci`` driver.
+ There are scripts in ``tools/testing/selftests/vfio/scripts/`` to help with
+ setting one up.
+ 
++Kernel Configuration
++--------------------
++
++The kernel configuration options required to run VFIO selftests are listed in
++``tools/testing/selftests/vfio/config`` along with architecture-specific
++fragments (``config.x86_64``, ``config.aarch64``).
++
++To merge them into an existing ``.config``, run:
++
++.. code-block:: sh
++
++    scripts/kconfig/merge_config.sh .config \
++        tools/testing/selftests/vfio/config \
++        tools/testing/selftests/vfio/config.$(uname -m)
++
++Alternatively, ``make kselftest-merge`` merges the config fragments for all
++selftest targets, including VFIO.
++
+ Picking a Device
+ ----------------
+ 
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
