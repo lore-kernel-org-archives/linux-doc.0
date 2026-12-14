@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240209;
-	b=h/zJ0yqEzkPpSh/QnXEwy8A7U0gKOPzxPl92oP+wfusH36iT0JhfonI0ltJZsoLsq764
-	 Xd8NSrefM6Rm2vHlx8zmbiOiduT4O9FiWiNFUkWgb3vrHF3sv+eQBcfq+hesDS3/2napL
-	 JTKj7M0/9mFQ2QyMSLTUt5GDEXf6Vf39if56o4MouFicyWat/ZLfDwZR3/9TlHt71Aqv6
-	 4I7fycY6MoKA+icivE8GWjwFZnwwrz6ma9UTo5OUyKLti/Eysqy7pn7Ug0564+dEqMN/N
-	 GNKKoE/dwBP66sGPL07c3SiDm5Cmx+S7X++sjwm3ZRoevKyua416aloV5tUWdsthB3Q==
+	t=1797240627;
+	b=N4VedRROirqB08IFhX3WOAVtCcRu/LRhIEYLXnBWAmIm5tEdyd3OqoDM2/bjF89xyT/X
+	 gFhuuxQusRkfQKOOu3I8x4BaSHGBcYX7/6dJ77nVFTXNdnwcefVFgBsLqZhpYGviCoJhj
+	 vSBnAKVbYMtVe8gWIIH2GXS0/PSH7s3HIjOyFRznigcEewz/iv7qtVxU997hQL6FSh3Ce
+	 PYFxpXBRLZ9FfdkFfHagS3xOUTsi6xcmBIuCGpHCFcskdg77GWqvyFUmxsoOdL2wWXXUM
+	 dIzKcTfR3MXmHbtGPBmLQmPE+i2PLVDBqJQbAf4KXF1R0+mH7OHdNTXR3Ql9fIH6lsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240209;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=b3OWmVZQ+QI7XJ7f7X2wglhW7ONgjsZgfVVdaQ3Mfs8=;
-	b=DLv3YZRIbkt4DwKq5xdUTQfEd8uSHFyopjepRmWJwBi1Aetoia3zen9keLmYFVOUnw+Y
-	 QCh50YZYweMcRzrnRR3yFgxG1a8VZPzEfdebnI+x2HIIkhQ9vtSkDsIQcOhSS/miHiI0t
-	 UK5QpTNlLfabQJ76bGHnqK+iVuuRMv+xjbwgjepWpSwkHRApW8K4ntRPssQNBCHSyb6o+
-	 MnwHZ+6Y75T56v9B8y2G8DX3KhBPEoP7RUEyPd/JqXmHDRWcgx6K0lsA03zirbcnGTnph
-	 LDq+WLeqd6d+aOKvHlRQYfJyZtHV5+TgPuDhsTIjzwQRE/TwA/lpu9gDZZXB7lIp62A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240627;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5kKew07Ljx3LXV8Dbw5PnGc/90LrDJiCB5P136kuWJU=;
+	b=wUdUgxAVa4e2Jj3H8E/ZyKxvMeBt3JYQkLJkOBuJAiNQXXBdBbW2ahVO0WJMQh430cbn
+	 sSAB7FVLQOVY4o8XCHPd3q+UDIb9eMLj5hEcjGRBcQjnSsZla4COY1XjyUd/F1v7fvzOc
+	 sBKqzayuhTpFIgup1zbHizr3dKzE/UiqYxDJvfEIKIxlQtU55Cpf7oq46OxbFgEAo/sew
+	 M2TlKTuywp95zZXndaqqmYAkBFKhi0wJauPu8moe5Bqe0dl+bmy0qLrsBkH4QUeSvc+nr
+	 LXPvzip96aC6UE535291m7Phoh3MzPwm6L5zPPLXYuUPXCx+hee+Z5SOxMbX+gvA/vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dI8g7+IP;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1JomYAB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB430606A32C
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 09:23:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB430606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD50606A327;
+	Mon, 14 Dec 2026 09:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=dI8g7+IP
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso33274155e9.0
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 01:23:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797240207; x=1797845007; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b3OWmVZQ+QI7XJ7f7X2wglhW7ONgjsZgfVVdaQ3Mfs8=;
-        b=dI8g7+IP1nXzln2W8j3XPBY+6tJpRhc5QU41jEqE/9y2KBgC45g6ic7ccagFIdnpbY
-         aMvt+uv4VowMNuu9ZXVQKmloH9nRudLOdrxQRWwa00VjHkfx0leYGac9GarR4AmalX7K
-         if2vwpjg6VaiHhA25szY9Q/dhHNs4SZQJ7JxDwjv+5HrnM1+rZE+Tsqnp7kDwf/f+Gs6
-         ksWCtHr60sVChRi/YiFYZ7m77CaIppN838WRo3790cQwn8M4NLOhCKZd3bWFjaSXko3g
-         VhyiKiBry+n/Vn1kKWzo6uXP8T4SztODqll4XoVKGo11+4y2jwkUw+MCk6djPf/aEPHO
-         E7Ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240207; x=1797845007;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b3OWmVZQ+QI7XJ7f7X2wglhW7ONgjsZgfVVdaQ3Mfs8=;
-        b=Dd+4h6bljGya8EnF5X8/ApXo2JEpg1v0/pAEDkW3d5+KAZ9/x1rsNOfZzg2Sd+9KCb
-         mRTeBfQirmMLjtSVSAq1fqeKH3Zyx8mm/Hjxn2VbDw4kMJHp5pZo9atQY32OUuyEZtnp
-         AHFiUR2cto7HoiVwMw9jFPd7+2bP6kLTnHPzh5lFQ3j2l6QnkMjUXDnjmpgJKOlptwRf
-         qr0NzO8OyqHrokKnNcXbon7qNWzQO8QB34VPMNDkGfyBGJwBni5hYGPJwzjmoCk95iwB
-         H3uQKKOx6UIbnqyF55gYwb9VQeQpYnYvuVIdbZkGEXy+dw05WPRnWKgM1YcrC26ZZ9nm
-         MqDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWFj/t8RcExzjKUPt9t/xS0US4SaIukTwKHdW95YxBMAqfU3Pr1QL6j4OTCCq6zy7XV3kzS0rdzMg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EVZp6fY12KBSiE0ughhZt8d5700Sy7PReOQx8yASbscZm//QS
-	3xEl0Bw82UN5JdVgidnxTONPy9NzMp+AZp7SGTyMmJ5bxUWHBYOicjzrU2o59KiSvRU=
-X-Gm-Gg: AZFdTZd2j9JPr0R3PQoeC0N6vI1mbGmtxiYeCbWvmSEiFRSQsxS873Yrr2vaLea8m15
-	As3Lf5h/dKl72lEgvsOnjXhduOMFDOUPOzgNJTAH0tZzPiBuic+OTlGZj8oC1Fn3h++Mhn5QMjB
-	zg5VsUD1qHrQsfbtxbmi0FJMxCM9/hVedLM/CagJNH53pBxsfpuDXCQj4EAyqNR+kova8hA5ldy
-	zc2DZRI7dHQQ0mljRPuHjEdWKTY/3Cvya0o9VfZKNEBBh1xJyAtP9zaHix/u7/fekY2vi51yth+
-	4h6q1/D1TgO3eo1P8y6+D1AvIvsVr27BJii9KORZekev2Z2knUTyH96Jy3k4a2+F2qx74U58l2+
-	FByY3URQ6512jFS003l1Gi88iExfE86e0CwM0WWOJmw1ycixGl6Y6/HwdySDYGjkOpBdZ1b5vlc
-	iyp/vzvsKsA29Dg3YsEmX6AMQ98LGfvd+AabUSBkyCPLqd4qPFJuF5OINEoYe34N5gaZZnXgDyZ
-	g+ehkPqYRrtG050pKRLsGXrWUxNWdtjmpBc+zKpKX+Bq+MqwaadB6DiSI1jSrBNKKL1WcEks1l7
-	TAzFu2ntLOe48KZUjsrr
-X-Received: by 2002:a05:600c:3b9c:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc368b2c7cmr119433245e9.32.1797240207239;
-        Mon, 14 Dec 2026 01:23:27 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d82f1a9sm8640285f8f.59.2026.12.14.01.23.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:23:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:23:24 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
-	kernel-team@meta.com, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v2 0/2] docs: filesystems: proc: Document the nbcon flag
- in /proc/consoles
-Message-ID: <ax-1jNwX3AfIjHtz@pathway>
-References: <cover.1797013080.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1JomYAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24541F01565;
+	Mon, 14 Dec 2026 09:30:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797240627;
+	bh=5kKew07Ljx3LXV8Dbw5PnGc/90LrDJiCB5P136kuWJU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=D1JomYABt5QA+mWae0OfyBIEwOLt4n11Tgyq/pL3KwqtoSUD8lhkJpvaQfFpVW/sW
+	 uA6/oo6rA3NDBehBfn+jgUg4ST0IfZDOQXcr230xwjT9HAGjKRuU3xyuZHqoE/kmTp
+	 MozRVqERneTsA9mdWc/sU5AhwHDsU1R/UyvulUkU2vhm0Fl5+pU1NX3E7N1+8dd71M
+	 I1Or5FI7je14S509XQLc06d3MYsfQvgunTvbFwisV2w+2DZM07Gp5J474RW+qzvNvn
+	 FqqNy7lrV/4QCeEyIhyAV5BSKqqrjsnnxsaS60keY+i847Ya11bhAGE/yY8PcaguX+
+	 W00HsmVsA7REw==
+Message-ID: <143bfaf2-67ce-4020-9d7f-518f3f90157d@kernel.org>
+Date: Mon, 14 Dec 2026 10:30:18 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,31 +51,153 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797013080.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v5 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Content-Language: fr
+To: Vincent Jardin <vjardin@free.fr>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
+ <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
+References: <20261213-for-upstream-lisp-v1-v5-0-901b187a1d18@free.fr>
+ <20261213-for-upstream-lisp-v1-v5-1-901b187a1d18@free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261213-for-upstream-lisp-v1-v5-1-901b187a1d18@free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri 2026-12-11 13:34:14, Chris Down wrote:
-> Document the N flag in /proc/consoles, and while there, fix the example
-> output and the description of p, as John asked.
-> 
-> v2:
-> 
-> - Take the example from a boot without an early console, so ttyS0 keeps
->   its p flag (John, Petr)
-> - Add a patch rewording the description of p (John, Randy)
-> 
-> v1: https://lore.kernel.org/r/5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name
-> 
-> Chris Down (2):
->   docs: filesystems: proc: Document the nbcon flag in /proc/consoles
->   docs: filesystems: proc: Clarify the p flag in /proc/consoles
-> 
->  Documentation/filesystems/proc.rst | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+Hi Vincent,
 
-JFYI, the patchset has been committed into printk/linux.git,
-branch for-7.5-trivial.
+On 13/12/2026 15:46, Vincent Jardin via B4 Relay wrote:
+> From: Vincent Jardin <vjardin@free.fr>
+> 
+> LISP (RFC 9300) carries the packets sent to an endpoint identifier
+> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
+> An EID prefix and its RLOCs are a mapping, which the LISP control
+> plane (RFC 9301) provides.
+> 
+> The data plane of a LISP router (xTR) is a tunnel device. It sends
+> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
+> 
+> A mapping is a route. The kernel takes the RLOC of a packet from its
+> tunnel metadata, which the lightweight tunnel encapsulation of the
+> route or of its nexthop provides:
+>   "encap ip" for an IPv4 RLOC
+>   "encap ip6" for an IPv6 one
+> whatever the family of the EID prefix.
 
-Best Regards,
-Petr
+(...)
+
+> diff --git a/drivers/net/lisp.c b/drivers/net/lisp.c
+> new file mode 100644
+> index 000000000000..9c8bed56ab2c
+> --- /dev/null
+> +++ b/drivers/net/lisp.c
+> @@ -0,0 +1,1138 @@
+
+(...)
+
+> +static int lisp_open(struct net_device *dev)
+> +{
+> +	struct lisp_dev *lisp = netdev_priv(dev);
+> +	struct lisp_sock *ls, *new = NULL;
+> +	struct lisp_net *ln;
+> +	bool found = false;
+> +	int ifindex;
+> +	int err;
+> +
+> +	ifindex = lisp_l3mdev(lisp);
+> +
+> +	if (lisp->key.l3mdev != ifindex) {
+> +		if (!poll_state_synchronize_rcu(lisp->rcu_state))
+> +			synchronize_net();
+> +		lisp->key.l3mdev = ifindex;
+> +	}
+> +
+> +	ln = net_generic(lisp->net, lisp_net_id);
+> +	mutex_lock(&ln->lock);
+> +
+> +	list_for_each_entry(ls, &ln->sock_list, list) {
+> +		if (ls->l3mdev == ifindex) {
+> +			found = true;
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (!found) {
+> +		new = lisp_sock_create(lisp->net, ifindex);
+> +		if (IS_ERR(new)) {
+> +			err = PTR_ERR(new);
+> +			new = NULL;
+> +			goto unlock;
+> +		}
+> +		ls = new;
+> +	}
+> +
+> +	err = lisp_sock_add(ls, lisp);
+
+It looks like coccicheck is complaining about this line:
+
+  drivers/net/lisp.c:429:21-23: ERROR: invalid reference to the index variable of the iterator on line 412
+
+https://netdev-ctrl.bots.linux.dev/build/cocci/results/953809/stderr
+
+pw-bot: cr
+
+(Maybe "found" should be a "struct lisp_sock *"?)
+
+Cheers,
+Matt
