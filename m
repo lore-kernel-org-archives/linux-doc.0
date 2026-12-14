@@ -1,85 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242604;
-	b=yYsDyNQGpjXwKEVqjaM//sQ5pDvzVsOVc5fcdNHQKBImTGtx1D18KWoMd1kdwJpePiT9
-	 eLiMVU6xdfJRKmuWH61/zQD17HafyiY1t5ldiUsPCckGzjpEI0+22tay6zIfmiV/yq2cA
-	 QLHpNGqMehwidQj+lIR4aiQVHF38K7CCdUuXfwahXKZvbCbcq62X1wcXEJewmNQUsIGwZ
-	 jCxDxG2ikLnE/Vvzu01KOvGvNrm5fLJTa62eR1inALtzhjIt9pBXO/VMTXfnJmygdwrgq
-	 TBTCe89Q7gRr2C9SWJ2cNwCdcSB0DfdBpxNf3h9aEZiRu3JhlMp63kVvZXFT3yx+udg==
+	t=1797242676;
+	b=OlfTGXUWBdNej3gETn110lEG2SKYiZwfgmRAPTBY00HtttWfEn6IpRz9L0YmSQgayMWr
+	 rQaYJpwnqvCckZPW1Qm3241hqgoF5tSCULUeOw8h2SZQcovbiFZE5a97wG+8ioZXJ0Xj1
+	 wuyREzq3R4VtFuGlz8DgD0x4IB+PrIkSHlOCVOUIFkjwj8H3FwJE/A9hxgTCrbKOWXM8g
+	 3ggDVnhKg0FCJnPVU9DX2+v9DIRHC3BUQZrLghJZNKtraGQLRHgryVbLVk603mwBr8VS8
+	 +IaQEDY3QpJdkY9VnHPf67UsKXmGsVHew7k10HeN8puCFxudoelqvliw1TJsIde7bhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242676;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
-	b=h5ypwZF0vJD4spyAbCjnephhwq1Yfapxv5sF480UTtZjPYNJY+v6O4sM2/PuAWsoaLbm
-	 yYXWzDVIGLGa5Hc1zYbdC5NEgHBtQWConR2dvgdj07Lf4r4pmGhawFu8tVH0TZmIYPxL5
-	 QSh5D/jPpCrnLk+jehmH19cjUJknNJvmewRxI3oXEMowHhyE5xWZsETCJ4ecA6Gj/k5z+
-	 gh98CD//53iH0Cmd2XUhdEAQtkZ5U8mq0+TN0ZPQLMq11odImfUuW2wiDv5hZgFHph5Un
-	 u2Ym3YEp3DEtyGym6TONVc2jEGYIvm/rtgzM6yirn8pa85VbhV1hbIpHGyQEFagTvpg==
+	bh=FoxjKtqV8uf2ttjNAV5xQvylAHIIDuwuUUvAv7pHJu4=;
+	b=yvOIp5NSRplYrtRmSpqro/EG8SFjSl1CU4BGSzm9p4ZcccYTKBXzEFQvheg6JBKD7SwV
+	 SfaEQykJXDauZ1ZdBfnqxuye/mVZHf8b1IXavTUyVYSALfMI6/fKR8wOcnXOWRaXD7HhG
+	 arI3bj97BgbRFTL7PLuJmYAK3Wt1YFcSDcaBPOSk57EN6Yy5d3H6gcxNDYfKxCSVfTJpG
+	 HII2pQkWRreOymNsBKvw12kdrKmWKLljAPqRZHKolkwHhKyPTGZhTyTEmWOwc7uijfKK7
+	 SAkH+159fAgUHFoln8hUn8whR3MQqbtuXu/fQ1yRSXaVNlY+bnQ5X1zI5nEv8HNY5Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFLNk6tq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7C606A31D;
-	Mon, 14 Dec 2026 10:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C015606A33B;
+	Mon, 14 Dec 2026 10:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D641F00936;
-	Mon, 14 Dec 2026 10:03:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFLNk6tq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFC41F01563;
+	Mon, 14 Dec 2026 10:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242604;
-	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
+	s=k20260515; t=1797242675;
+	bh=FoxjKtqV8uf2ttjNAV5xQvylAHIIDuwuUUvAv7pHJu4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NbtfANcs23Fdh1zoZDm3DCLZp3BiPqe6B7v3KtndH0ykqJ+7DGWBS+2+pKc73FYMB
-	 Rk1MPDoB1pFDAHIAtkBHa9dCZaxvqgup6t8BcH7vYSA7g4YEBxsO5O2ZXqJtQtByBp
-	 VyI2+zAIzEB9nz1+CkBkS6au5eR0QK/9N+WF8hu5so/qSXTG3qdv+cFvmcyzAxNDff
-	 TQhpGqkdR77ebCAprZGvFHzdma3NpeRmz/xynqmNHMwA0ce7iM13o9855qjIiRgIb+
-	 X5iL8j3S9AaQskd0SPRZEeOyRS2Os0dsekdYDf2BqHZirDBzi9SAPiNz5Lv39sQcX9
-	 9/YhU+8hBmzCg==
-Date: Mon, 14 Dec 2026 10:03:08 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <ax-7G6j0FSo5NoCF@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <axq_lF4hftlq50IK@gremlin>
- <20261211114524.5ce24fe2@gandalf.local.home>
- <axw2Y8yWLYpODdz-@gremlin>
- <20261211140704.755b7980@gandalf.local.home>
+	b=SFLNk6tqvN9cYTn92W2ngRb71EXJX4AYLi+UyAC22DjXwEo1UdYM813MpTby6JA1Y
+	 jEx6bjLSi/NeXW7YoVKoppF+LMRJGfYUsIhx66Sij2FxuYRTFHBRGPjgZSAWNOV72P
+	 pVlebgon9APKGy4WokaMQO1ekhurwsSxhSsylhKN5ItzEwsO/Pd++X94GcDpElhrGF
+	 ojDhf5OZZok2Cj1mBxFXv7T6pp7fRfsaoDlYANfoUi4GpbcA4XpCWsQbUVEou0obZB
+	 7OfWN+IfdNbv7amRXAtf6ZW1+RLQIZmjiThJ6BSebT1OhJT3osHXiau3fUU/rjfM6J
+	 hPW2y93+1cy3g==
+Date: Mon, 14 Dec 2026 11:04:13 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hongfu Li <lihongfu@kylinos.cn>,
+	Jinmeng Zhou <jinmengzhou22@gmail.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Andy Whitcroft <apw@canonical.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Guillaume Morin <guillaume@morinfr.org>,
+	Yang Shi <shy828301@gmail.com>,
+	James Houghton <jthoughton@google.com>,
+	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Joern Engel <joern@lazybastard.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+	stable@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 15/33] hugetlbfs: fix deadlock between hole punching
+ and memory failure
+Message-ID: <ax-_HY3AeTX4uSQ4@localhost.localdomain>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-15-c58829b0625c@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -91,75 +110,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211140704.755b7980@gandalf.local.home>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-15-c58829b0625c@kernel.org>
 
-On Fri, Dec 11, 2026 at 02:07:04PM -0500, Steven Rostedt wrote:
-> On Fri, 11 Dec 2026 18:19:26 +0000
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> > > been a very good reviewer on those. Because what happens is that the bug
-> > > fix being sent to me can cause another bug, and Sashiko usually catches
-> > > that.
-> >
-> > Yeah that might explain some of the difference in experience
-> > here. Obviously get plenty of those too in mm, but also feature series as
-> > well.
->
-> mm is also a much bigger subsystem than tracing is so I can imagine you see
-> a lot more crap than I do. I've been very lucky as it's basically 3 to 1
+On Tue, Dec 08, 2026 at 03:50:07PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> Punching a hole that isn't aligned to the huge page size can deadlock
+> against memory_failure() on a mapped folio at the edge of the hole.
+> 
+> hugetlbfs_punch_hole() locks and zeroes the partial folios with
+> i_mmap_rwsem held for write, following the hugetlbfs locking order
+> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+> 
+> However, try_memory_failure_hugetlb() locks the folio first, and then
+> collects the processes to kill under i_mmap_rwsem:
+> 
+>     hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
+>     ======================              ============================
+>     i_mmap_lock_write()
+>                                         folio_lock()
+>     hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
+>       filemap_lock_hugetlb_folio()        collect_procs_file()
+>         waits for the folio lock            i_mmap_lock_read()
+>                                               waits for the writer
+> 
+> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
+> *only* one that still takes i_mmap_rwsem before the folio lock. All
+> other scenarios always take the folio lock before the i_mmap_rwsem.
+> 
+> Only memory failure can deadlock with the hole punch:
+> 
+> * truncation and hole punching of full folios are serialized against it
+>   through the inode lock
+> * unmap_ref_private() holds the lock of an anon folio, not of a page
+>   cache folio that the hole punch zeroes
+> * migration only tries to take the i_mmap_rwsem.
+> 
+> There is no need to zero the partial folios under i_mmap_rwsem. The lock
+> only protects the VMA tree and PMD table sharing, nothing about zeroing;
+> the inode lock and the folio lock are sufficient.
+> 
+> Let's fix it by only holding i_mmap_rwsem while unmapping the full
+> folios of the hole.
+> 
+> Update the documented locking order in mm/rmap.c and the function
+> comment above hugetlb_folio_mapping_lock_write().
+> hugetlb_folio_mapping_lock_write() could now take the lock
+> unconditionally, but we leave that for a separate change.
+> 
+> The order of the folio lock and i_mmap_rwsem now matches the one for
+> other folios, which is nice.
+> 
+> This has low urgency, as the race shouldn't really happen all that often
+> in practice (never seen).
+> 
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Yeah, I think people seem to target mm for some reason for a lot of this stuff
-too :)
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 
-> signal to noise for me with the AI patches. The bugs they find are
-> legitimate bugs. That's probably because there's a lot of rarely used
-> tracing features that have a lot of bugs in them when used excessively.
-> Specifically the histogram and synthetic events (which really need a full
-> rewrite, and I may even use AI to do that! ;-)
+ 
 
-Yup we're seeing 'certain' areas of mm we knew were iffy getting actually very
-valid fixes, so alongside the slop there's some good being done there.
-
->
-> I usually send Linus fixes in two or maybe three release candidates. Now I'm
-> sending a list of fixes *every* rc release! That has never been the case
-> before.
->
-> It does make my workload higher, but I actually like the fact that bugs are
-> being fixed. Even if they are for rarely used features. I'm working on making
-> them more known and using them more.
-
-One hopes the fix wave will calm down, time will tell...
-
-But valid AI stuff != slop.
-
->
->
-> > > Please take some time off and relax. You deserve it. It really sounds like
-> > > this is taking a toll on you and I do care about how *you* feel.
-> >
-> > Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-> > irate, but at the schloppers more than anything/anybody else...
->
-> Hey no problem, I fully understand your frustration.
-
-Thanks :) Will buy you a pint at $NEXT_CONF :)
-
->
-> BTW, completely off topic, but I did order your book and received the
-> digital copy of it, but when am I supposed to get the hard copy?
-
-Ah well yeah :) Let me say that I am as eager as anybody to get the hardback,
-and sorry to everybody who pre-ordered and is still waiting.
-
-So we're currently still in the edit (though making good progress), and hope to
-get things sorted early next year.
-
-Hopefully you should have access to the early access PDF which has the full
-text, albeit unedited.
-
-Thanks for buying the book :)
-
---
-Cheers, Lorenzo
+-- 
+Oscar Salvador
+SUSE Labs
