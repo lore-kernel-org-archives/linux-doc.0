@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283228;
-	b=K1TOzmesKUzOyhS9kif9Jrp+hWXIiWAgAxWYjhR3MmRz8arPP1C9yAXtMqnuJCs3NUk3
-	 0kbmZEtJB1RV5qhCvTaRdz+m83vkbSwxHRlBJ8Q0slkkPfd2ivonzpYlmQGBVTIBj+Qka
-	 O/AiERtUgBo1U7O77cVmLDZeQhkP0C04+wheilJ+FdKkR0ob3w5xNCAN1zm20tbIjiMzP
-	 yoX4ipYH8dd0w1FB3iWbCzPYJ10ZArnhbumO/SlvnDAALFPvT9h857NJdjWAylsAVzUNU
-	 O4BlFdlgOCLHXeC7dw1stjHC7xY4YHioOCeim4c5jWdTbenT4fb9F73fclnMiIxdgpw==
+	t=1797284082;
+	b=SfH8r5BR/md1M4+vR0TtwKA4h3gaYvy3yaRsYwxHRClpYywQRZIovLiL6TbWc2ot17fb
+	 sXbqeORVgTcs4TaFIDC8L/qrecwrr5Bl30pDTs+DknG6Bu7vcwaH86roEMO2vE1h4W3Np
+	 FQ2Tr6RTm5bVfRQlvFEFrrersB6NCpbvjTNMK9ioJLwgqA0jro590UNNAGlTK0eubRW2X
+	 aS47Qv7VRmXEjzjhdc8mtP7GkH0vV2MamIfq06bTw9wIVTKWaIQ9ksHdd7cYoB3VMtmU3
+	 XU8fn5SLE4I9+K+bDZtXuYOwFi4RK+qBCKFzI4wm6hK2yj4F60yQ54onDyfHnPoWgpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
-	b=xb+l1EyBJmcYwhtOdIS47lYxt2sZC9wiaYYadySvqc//umbGRATaO6Emd3BYwLAhP2B9
-	 B3UqrcN4V7f9DxNMmhJE7kTCUROWbMRhDfEeltYKQW6iRLgyMzZzFLiEpm5Lr28dUBXDI
-	 QtqAwZi2b2CZ5YI/VbmXlaA0eBbAQd+7Lw5yGLLPtnLNaaLzEF5uPi2kW3v44byMCGOsK
-	 qpOmDmQsEOM5nevZ2BmgqqWYa+uvtQqLwud6ey9UBAANxTKzAMPAteIItjMHIvkrsD5Ys
-	 wOESgArBztygoP/CBW6HMj4RZBvZ1xr5LalexXqQA4nkD4VAYBBOGqxhdfdjIQR9Zuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284082;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=8cms0nOy+jksuIPJCiqH6EWcC20r0Ib5uXTG31QZrE4=;
+	b=ZHGe4/pKOIlBKzsOw3ql6BkX/rzBq3yS/8bmxbu5HbqSIJNhdzkItxIzSrXPWKJuZ3vD
+	 mTUw6dsQYBagygX3y9MoX9geX38x3QoOiHHCZ6l6Up+8/CJ2uriLEMkT/W00WcGHggeDy
+	 zqCwYlHiFSCGqKGthvbc6KIlZCL7Sh+/PnVz0JpO5/zmCpCFzAPfOzqhx/Z/OGslyYl0S
+	 agP2XOov07pzl8OB1eFPRgKruNzeHG9prfHS/g0Wj5JMlKZiBPsIoUhGlvo/NVKr4bQnD
+	 DikTuJiwdvhT6zQEw+Kdji9UP0CCduEjeDE6QC1ClIK9B0NShhfA5Xs4eqHZcxmHXMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p34jhqpg;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsAsYUNP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A5D606A322
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 21:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65A5D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD4E606A696;
+	Mon, 14 Dec 2026 21:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p34jhqpg
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a2a394335so1608812eec.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 13:20:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283227; x=1797888027; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
-        b=p34jhqpgV/UcEA8wbS5dnq2uzrcNB4qbbA4kSwLUBfAdOhVf9qD5dv3EP7BaV3SwtG
-         p4ki6PWM3Xpqqlmzs/AsYUrcMzXAySLTlj+L4SGKU20gLJehcUxEwMw5ScGxjBIknl2r
-         F294QrN+BIv21OgeMjNHuADDcje+t0KY0Ph2sRLiP5AwFa9mp2UOswwkM3EH7ej8Uk6w
-         /iwpNT5NqERTokZvIsvapkq7b2zTcqGZhT+/Hjfg6WOMPy9RNyZkwRSTOzEE+T2j3w+D
-         h3vH78Le4A+VSvyeZp/K0Rv/hcnm7i6N6Xad1i4n5P4+qeuyQcLybhWnai74U5u1aO7Y
-         BFmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283227; x=1797888027;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2a4+IXRjVHFTFHYdfYhSxCm1y0A4yEAQsXPJ4gdLd+Q=;
-        b=ssxi7qcpd4k15xqjxdaJQDCoS0CS+M4RhRY9RJsFN7kSDWYkScGT07vW2c2JAhxRSy
-         txdBoqSnNHP3rpGwx0GgE69rUCo29ERFb1GJ5RgYXR9Dfe0AfVrperswDogz0PDesT2e
-         8X2xjxIi9W5nYKGcv1cV351wONY+if5XgwHByROIGh9lTrJzsmg8s+DB39FlQarzVivn
-         LzofWd97HeHp9KltNhwFTnZPUtkXfVPauSIlN7rdL7iKY2gEe6XJy1RQ0NYp9HHNC5iV
-         UFV/vhJUjc/EZttEI7kul3ECrj/lu8se752FY8wxAmQ6+Pt5lCmw9OBvxYA8jMTEHoc2
-         6i1g==
-X-Forwarded-Encrypted: i=1; AL+hErEuINtu802NDt7CvUqQl6/zD+fo0XDXL6U6Pv8VZN4CA0+sN+XdpRQQ6lrRxrRrTCoIjoxz7c7t+Sw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0TcHIVBWHjU9ykWZqzKL1kJOIGht2TdcQYvnUe90QoOWGz9Vp
-	ElBGtP6sTj9XF+KayrKqkV44tMRa+CT92wbmw1hC2TfD9WS1Db79hLET
-X-Gm-Gg: AZFdTZeHtJX+4MnsVhyBjVsXBzskcTeGiNfbRXTyLn4AyJCY6zR0FI0XNk0c9tS4kUX
-	P2bebfRHLC1XUh0rJ2Y+dkY8rAJKXdDQDZRzLQQxL/+ds5C9/XyYDWk6ycFJyysi8xtboilBs1+
-	VpiR8+UogUZMYHLkymBP2VthZ5asstXsai1JIQGlpB9XHB68j/9cS1rEK8I7MPv3WOIieGAsr4z
-	dFiWey2/M3UGJ2QugwLPcvDYf00lHGl/ezS3pBiftMUMGFWmY5bsrCTER/hA7zCTNRmCEu6/bXy
-	Fo3jyGtEdPDeiisf9WODkluUaSb4ovquIhF4eFDLVfLi21J4J85y1/Lj+mosh+k58k0SfSyNoe8
-	RnkVH4K0MCTbE02qnSMWXr5P6JHgZJEvvO44ZeUjdwnwVZ7zw7KMQ+3phxk8f2ZN+IVkT9KUU31
-	tugCvwTFMa0zLkwFUAuqCTvBIFda4KsNWi4Udsl68SIQPr+1iE4JBplXQlmhXMGX9HXXeQO5Tu5
-	vejp58eiqR12Mn2PnjlFhiXQNZnilkx9/2LwXqz+UGPWJtwwo0v2hqlq1scRfW3JK0GyihofSET
-	L21nae8f/lUFs9zyxdmUlAywaxJq0SKhC2H/OCMJkmkkPdmdlz3mpVcrNfFWk2tU4WeQh7QUIlV
-	16YbM2ewXkNbAuppX
-X-Received: by 2002:a05:7301:9c95:b0:386:a3fe:44de with SMTP id 5a478bee46e88-389fc963a0bmr7648412eec.28.1797283227352;
-        Mon, 14 Dec 2026 13:20:27 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:e2be:b9fa:5707:e0df])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm30802649eec.28.2026.12.14.13.20.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:20:26 -0800 (PST)
-Date: Mon, 14 Dec 2026 13:20:24 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>
-Cc: Peter Hutterer <peter.hutterer@who-t.net>, 
-	Siarhei Vishniakou <svv@google.com>, Benjamin Tissoires <bentiss@kernel.org>, 
-	Ping Cheng <ping.cheng@wacom.com>, Jason Gerecke <jason.gerecke@wacom.com>, 
-	Jason Gerecke <killertofu@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] Input: add ABS_TWIST event code
-Message-ID: <ayBdgcZ2RfempRQ3@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsAsYUNP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99F61F00936;
+	Mon, 14 Dec 2026 21:34:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797284082;
+	bh=8cms0nOy+jksuIPJCiqH6EWcC20r0Ib5uXTG31QZrE4=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=RsAsYUNPSPjVh1r98oEbUUamT7lyDIv/WlsHpLmq68Kg21LDl/wxdOD+4EEOWNvK1
+	 owaUBHMqqz4ErXu2MjqB1NNRuLajRnmyHOf2+ZEmx1WUlXiETktGr5TCeIahhtALNm
+	 r7eF5rAaV2wEVMm+MLjFXTNlJSYstWLeW4NEKzEryff+zmJ7cNgM7ReXk1nQ6rIpfM
+	 BqA3AacZYAUO1dNLg5bM0vmsiWISdqbZReSPspatZp89I2cAog7Uie2OyfbUEDEjdL
+	 90w5ZbDqHqSnP6SjXO5Te1uYTVe7cae29P2/9FzVzCA5+90j+lLQWcXQjV4xLKkEB8
+	 K3AyG04negsMQ==
+Date: Mon, 14 Dec 2026 22:34:39 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Siarhei Vishniakou <svv@google.com>
+cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
+    Jason Gerecke <jason.gerecke@wacom.com>, 
+    Jason Gerecke <killertofu@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+    Shuah Khan <skhan@linuxfoundation.org>, 
+    Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, 
+    linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Input: add ABS_TWIST and support it in HID and
+ Wacom
+In-Reply-To: <20261126024337.4168845-1-svv@google.com>
+Message-ID: <6op990o6-12p8-p400-1o0r-94q748r5r01s@xreary.bet>
 References: <20261126024337.4168845-1-svv@google.com>
- <20261126024337.4168845-2-svv@google.com>
- <awfJCmpYAxF5uUfm@google.com>
- <aw-3US5YGXayXGbj@frog>
- <9s067623-nn3o-2ror-10o3-9s1q50nooooo@xreary.bet>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,26 +64,70 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9s067623-nn3o-2ror-10o3-9s1q50nooooo@xreary.bet>
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 14, 2026 at 09:38:15PM +0100, Jiri Kosina wrote:
-> On Wed, 2 Dec 2026, Peter Hutterer wrote:
+On Wed, 25 Nov 2026, Siarhei Vishniakou wrote:
+
+> Some styli can report rotation along their long ("barrel") axis,
+> commonly referred to as "twist". While the HID specification defines
+> this usage as HID_DG_TWIST (0x000d0041) in the Digitizers page, there is
+> currently no corresponding evdev axis code to expose it to userspace.
 > 
-> > Either way, not sure we can do much about this. This patch is
-> > Acked-by: Peter Hutterer <peter.hutterer@who-t.net>
+> Because evdev has no MSC_SCAN equivalent for axes, drivers and OEMs
+> currently work around this by mapping stylus twist onto unrelated axes
+> such as ABS_Z or ABS_RZ. As a result, userspace input stacks must
+> maintain device-specific workarounds to know which axis carries twist.
 > 
-> Dmitry,
+> This series introduces a dedicated ABS_TWIST (0x1d) axis for single-tool
+> devices such as styli and wires it up in the HID subsystem:
 > 
-> can you please Ack it as well if you're OK with me taking it through 
-> hid.git with the rest of the series?
+> 1. Input: Define ABS_TWIST (0x1d) in input-event-codes.h, add its name
+>    to hid-debug.c, and document its semantics in event-codes.rst.
+> 2. HID: Map HID_DG_TWIST (0x000d0041) to ABS_TWIST in hid-input, compute
+>    its resolution in units/radian, and add KUnit test coverage.
+> 3. HID: wacom: Report un-offset pen twist on ABS_TWIST (zero at top/-Y)
+>    while keeping the shifted ABS_Z axis (zero at left/-X) for backwards
+>    compatibility with existing applications.
+> 
+> v1: https://lore.kernel.org/linux-input/20261110020632.4003499-1-svv@google.com/
+> 
+> Changes in v2:
+> - Rebased onto v7.4-rc4 (8d7fe9885c62, including hid-for-linus-2026112301).
+> - Patch 1 (Dmitry):
+>   - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst.
+>   - Expanded event-codes.rst with precise value semantics: clockwise
+>     rotation when viewed down the barrel toward the surface, zero when
+>     the neutral reference faces the top (-Y, north) of the surface,
+>     support for both non-negative [0, 360) and signed [-180, 180)
+>     full-revolution ranges with wraparound, units/radian resolution,
+>     and the distinction from ABS_MT_ORIENTATION.
+> - Patch 2:
+>   - No changes.
+> - Patch 3 (Jason):
+>   - Added comments explaining the forced angular resolution_code in
+>     wacom_map_usage(), the order-dependent double-mapping in
+>     wacom_wac_pen_usage_mapping(), and explicit ABS_Z emission in
+>     wacom_wac_pen_event().
+>   - Emit un-offset twist (zero at top/-Y, matching ABS_TWIST
+>     documentation and HID_DG_TWIST) on ABS_TWIST across all three pen
+>     rotation paths, while preserving the +1/4 revolution offset (zero at
+>     left/-X) on legacy ABS_Z.
+> 
+> Testing:
+> Hardware-tested with a Wacom Intuos Pro and Art Pen 2 (HID_GENERIC
+> path): verified ABS_TWIST reports 0 when the barrel button points to the
+> top (-Y) edge, increases clockwise when viewed from eraser toward tip,
+> tracks ABS_Z with a constant +450 (+90 deg) offset, resets cleanly to 0
+> on proximity exit, and exposes min -900, max 899, resolution 287.
+> 
+> Siarhei Vishniakou (3):
+>   Input: add ABS_TWIST event code
+>   HID: input: map Digitizers Twist usage to ABS_TWIST
+>   HID: wacom: report ABS_TWIST alongside ABS_Z for pen twist
 
-Yes, sure.
-
-Acked-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-
-Thanks.
+Now in hid.git#for-7.5/abs-twist, thanks.
 
 -- 
-Dmitry
+Jiri Kosina
+SUSE Labs
+
