@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274589;
-	b=o3XU8sUvc70AR98f+39QqnA47FqQPt1wjNLri5JH/bi7ybFJB/QiLvIkBlRZoWFpy6PI
-	 RlIRbCqGzDI+52sbH7wxI3K5cPK04aRqZmkrKPR41SC8ZpEk1WXGRyOToyfr4vBdsZPgV
-	 4hJ6yW9BaxN6dqkjeHiU5JbDU22UeycXv/Q6tKpnhFBHeimAegBbiRcRzA3qso+xSlEDq
-	 H2IJBlaJ9aerxQ3xSpJ9FFrjnvNI9KDf4kJ3UYuU+/ATjWhFgAGc/J9boPhOpSLZJJnMZ
-	 df9tspNobOUjoh1fnz1ljjv45OTBTosLXn9G427rkqm4n7tpNuotoIGEpopo/ZAJrsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274589;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2qCd5HcHgmqQSuvI1H1+HmQxjhQ8JN4dsd1Y3pq3+00=;
-	b=wY8LzB5jRF98TsMy5XLD+psl0QvroqpnpwFkjfP0Do+9stOKGV6nE/Rnr/ka9ZZMjjCl
-	 B/vOxtrfNhGneghMofRU2fAT3fn3YtuI3LX151qTMeutJQdgQclgs80Pu4Kuu04QFezoP
-	 PszbxOrxhJeftYRAXB88/WBLEsvI7JZzAxz8yuHy8yjofOM58SNMH2jYF5vK02k/JHtAv
-	 qofm6K+W5QTBcsK8YHvhdIX7fvG53I3l0++TsHbOUlBfhpgfCZjAZSnEtYCQl/XUhzyLr
-	 3dFRBgy6xEGFb011NrJ3v+ubWNZh7rRKPw/5jHciijSwB8hzdldZzgbGgBzKT6DhUgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9saR94a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797275037;
+	b=QQLIj9hp0CjQ6UiSVawjKycncrkB2dmuqVa4R9ivw3zS3skIJkUt+0ws8YLKvzoSpKGi
+	 nq3KkPkWbqstKZIrdZx68Wq4wAdxMj1jmV6n3EnxSLAmcGbfKsiPMxXJAq70uuERbUHn/
+	 YqVWYLiwepBX9ZYOx8r4O9sR5PI4aR9HMNkB/IIEXaeraYfsdcB5n1YpZrEYgASa28D0A
+	 TtS/9XW4uI+CiM2vsUbhIIDLs+KuxaMcp1QVjW3OXM5ieOheyzVX7h4yRWXBhcRwM51TS
+	 HFx2R7tbPhn+JbRYtb1DM2BUbrkQSsx9z6MxmnPEvWnqcngITSHiEk9Vz8eIT2BmBEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275037;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+	b=uwjPABtq/5+QTpd5/ZvgZtiN3BvKcBwWrPQc5mb2cE/XeKI0kQ8CWvOvuf+rMeakCRaT
+	 /y57jik/3s+HaxPN0vtC4yaQlRbJTa+pg9bEGS4U4JzCn2FwVQLD9gWcZjrcwtoxr6b3Q
+	 sHWi1A69qhrFK/wfyi2/bykI0Aa9v1GnEUBCb2UJTJimMHVsPLDJA5q82yUiA6fWnkCRC
+	 FzsRqSqX375uSxwcqvpsqGLXfnkqTWCoUIxunKq4fOpPEUpXOuOUTz2OnDJQ0tjau9UT2
+	 P+/0QpcKb3fe0LwDv96Z2si6kFSVx8LHeSebNiQTbpbrncrDF7lSpkvdW59QD5vO26A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpMRegsA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9A0606A33B;
-	Mon, 14 Dec 2026 18:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA62606A321
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 19:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA62606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9saR94a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9BB1F00936;
-	Mon, 14 Dec 2026 18:56:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274588;
-	bh=2qCd5HcHgmqQSuvI1H1+HmQxjhQ8JN4dsd1Y3pq3+00=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E9saR94aDTiN7CDsULP5RjL5ee1lZq06Djuhn0LIRqwMp8oKeNtooV+dxORAIJaqY
-	 ObyLYSFzNlAAbckJImtTqDqnjlZ+rxAxZ+W2mLDzAQQmwrPy3/ClzFj2sYjVcnH1mb
-	 +888VjXGFyLX4/0tYS5uHZRsYEy3LRnfnLH9ZUJE/AXi4sp2CRckomGAqRW1w1nBqO
-	 h76DkXated6A9JvaICbPkNdQTLkhjybz592PplIyno9zNEVZavZrxb0b7FF9RJTc44
-	 D0AkJrhfQCIZCuUfcYIa28gM3LXHqfYdzXsyIfFf7paW6uITKHYtD7r1CsK0RnD9dr
-	 Cra3bgrF8ViFQ==
-Date: Mon, 14 Dec 2026 12:56:26 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Zeng Heng <zengheng@picoheart.com>,
-	Adrien Ricciardi <aricciardi@baylibre.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Catalin Marinas <catalin.marinas@arm.com>, x86@kernel.org,
-	Gong Shuai <gsh517@gmail.com>, liu.qingtao2@zte.com.cn,
-	yunhui cui <cuiyunhui@bytedance.com>,
-	linux-riscv@lists.infradead.org,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Peter Newman <peternewman@google.com>,
-	Fenghua Yu <fenghuay@nvidia.com>, guo.wenjia23@zte.com.cn,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	linux-doc@vger.kernel.org, Weiwei Li <liwei1518@gmail.com>,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	James Morse <james.morse@arm.com>, Ben Horgan <ben.horgan@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Sunil V L <sunilvl@oss.qualcomm.com>, devicetree@vger.kernel.org,
-	Conor Dooley <conor@kernel.org>, Babu Moger <babu.moger@amd.com>,
-	Dave Martin <Dave.Martin@arm.com>, linux-kernel@vger.kernel.org,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>
-Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
- Shared Cache
-Message-ID: <179727458570.1477561.13975790814068843616.robh@kernel.org>
-References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
- <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpMRegsA
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55c7445cf85so31411cf.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 11:03:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275036; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GiEGV91H/BjurJOIjHF3wN7p8zQMjxqTHhbDSpXNpkYSGyytUWLunSyBJ2ActDnCn9
+         FLuNbfEbnL/+IkrmyrOvUnBm0r3/EGZWJzSSPdqxs3WKdUj+GLWK6tpUVYrNaN0CD6W0
+         0gRCPuWPQPg7WJqPuVGcEYmDlAyEPMpyctkfQmftW/sDd7eN0f85iZ4F48bwNL4ux9T1
+         xUYnSqkY7rFhQCj6FultaP+GRbIWXcSl14VzJxS2VYMshrKh7C73mi5VKCPFYyK2gb4A
+         /e7fMPHOLzD5oLQezgvHpcabCaSAYcRMj/BhfEl86Q8vICp7a4NXVfUkXOa1Tzv1eI42
+         0Nhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        fh=nqru2uKLqyR6xbQ1VAFjyQa6q+qzXS4D6MCeJARdv98=;
+        b=CUeGB8ZGUGO5j2KriOLQrmDjI+145TJmDcGnsmOmzSQCVDftN2NActMZR4Hv8aS2Et
+         2W15akzxiFZDM/xhAFVnC9SwNlrdZmfJTRBR0+rqplovh4j3KQnrxlTF+PaI2Od0q9a6
+         lxQJlxs7KcjBULrEh6P8utWYDVZeJWktLSkLHsUL8Exg/KCHDYk2hog/KXAukj10QYO1
+         QJ4k19EzPyHAx8o+2X8k4KkRCA+e3pSJZmuSR37StpLckriM4+tQLjN2JSpgBfpDzMle
+         hdGYU3p48sZFJv5X4kcEy+p9c4e08QpH7r1vuSWvZ8pAETEQ/1TLkjtxQ/ED4y5+dqw7
+         NnSg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797275036; x=1797879836; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        b=HpMRegsAp4brFGoecDwIxMa2ThO6Zt5jPZmjZsst64BVgPmmJLRtufNUGB2kXIlQi9
+         QGhXjwVMRF2FrIxto4Vlt57TZqTs3SBK81n8Ng55sCGHClzd/Bs8EyLWF4wuSV9DveCM
+         tZ8W+A0uvm/tTLdRfchV/5Wi9Kcc7ZPlEjjYzIs3itsIw21M3nvmKocIs2YgtrYGGiuD
+         jgWB0IuY0REWpctdYMRLsbyyRHf73vHobbXtuyUVXNeuQ/DhhZDhmeL3PBFsLbg6n232
+         nkxELcy1fISE5GCjYybLHDaP0qA2C0F5E2oCYoPBKdMq+jP782VYnVx9PUU1oLA+HORP
+         259A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275036; x=1797879836;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QPA7TXRTUkYEWjYueKw9C6gBgQ0/lvaye9ikcll5wgk=;
+        b=0QEF4CqcmdWPM7/se9HNUo/fKdvAQY6bvFNTuBQpCOw4xnYSqb3EftRLuT1JXSe4bQ
+         Oe/JKPH+N3TgxzDETHxMhs6czYbLH9InTyOYzASrrVipY/Rd5e2Tjsbs7wlcHrByiV6u
+         LPiKdn1LkTxA1/U70TUiIPTvKh8XYbnvrtr4wwCrXpTFHC1iBc7nUgxOtBaAkRaSh+hA
+         74XWemGYN3IKvqD2GsEwN9/tQh94bBu2QMA58WDb9Nzuq5UVF+4KASFoMQeDC5RKFgAY
+         MJbamKYOFZjAsTXOWroM9DUvu6Nk0a7SkG1PMYkf6MZxlD/lUpUQdxXxolt5umy2iXuo
+         Hq2w==
+X-Forwarded-Encrypted: i=1; AL+hErELTCeBur9e8pi1zZwzbtbZ3DPMnOC4W1UEaDXwbz+6gzc49PCACo+oNu71fN/66gXWOGBECaiZlNI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aUvEYvBHrV6xUUv7i75PIYtAHVzko8LGly5Zxinlv4eAEvLlE
+	vyhDeXEV2Y37VaVZekUi9NwxIKlX9xMCfMkynd00lB9y53JuclhZ7mbS5Kva21HsbQy0WxANVI5
+	6LPKQuDyoDCrHQ6qF9GRPsQyI5aoh0wNv1qfoAHLz
+X-Gm-Gg: AZFdTZex5B2wGbY0mWj73xbRJ8MtDDcpnmwe2Q/M12ARTKrYJuAYiz+SzrBjnrN1jCP
+	/zuyV9yqX8hutWG5EvSbKUQ3iKSYexvXef2MOZRl0PPYDLZii+DFFr9oUHHkIzSeN3uTpGi8/dc
+	fPrnkmTfpLUlnP5WXfSGXtg4523GC/FgOg3b54dnhOSZOLgXC+68Su8dMftc/ovZG+q7R8zT9vy
+	BaZYWdkqpaP5sInXGR6X8KLzRfQlS7oJRv2xpjpKZbinEhFV9l9o2+pwFH9smY78NWiFf3jz2Hc
+	kTMIMF72SbXsyBPJlAccQAjEwATq0TTqfURh43mQFVryOwb9QsfL4DV1FIY9fkrGMUvDlG4DbjB
+	zXFDHJeEbOaUn6zsfxbLoAlkn2QZMVpAFFszzmEEZPEK7r6GbBdQjn4ch4NKu8UIaNaQkFMG8h4
+	TpQNXCdlXwwjLk
+X-Received: by 2002:a05:622a:4c16:b0:55e:36eb:dfb1 with SMTP id
+ d75a77b69052e-5602f406597mr561661cf.27.1797275035737; Mon, 14 Dec 2026
+ 11:03:55 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,33 +105,82 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+References: <20261109080126.417161-1-irogers@google.com> <CAP-5=fU8BcGXVUW3J-t+XSR8Yes9TOSopgxiHwnxQKABQgeH6A@mail.gmail.com>
+ <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
+In-Reply-To: <2941b630-2514-4453-9d0f-a742a97c426f@broadcom.com>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 14 Dec 2026 11:03:44 -0800
+X-Gm-Features: Aa3M54oxZCo7T-dUC85Fxr7xAb6Hs9WwNHr2mZPJVhoUs0ql81xDVmoeLw028Sk
+Message-ID: <CAP-5=fWRD0AgdF6v70=t7sStNV8VDf-aJGj4hMLA8S-+aTsD5w@mail.gmail.com>
+Subject: Re: [PATCH v19 0/3] perf: Add Raspberry Pi AXI PMU driver
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Dom Cobley <popcornmix@gmail.com>, Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	devicetree@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 14, 2026 at 10:27=E2=80=AFAM Florian Fainelli
+<florian.fainelli@broadcom.com> wrote:
+>
+> Hi Ian,
+>
+> On 12/13/26 17:38, Ian Rogers wrote:
+> > On Mon, Nov 9, 2026 at 12:01=E2=80=AFAM Ian Rogers <irogers@google.com>=
+ wrote:
+> >>
+> >> Motivation & Background
+> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> Currently, Linux lacks a standard perf-API compatible driver for the
+> >> Broadcom AXI bus-watcher performance monitor blocks on Raspberry Pi
+> >> platforms (BCM2835, BCM2711, and BCM2712). Prior out-of-tree vendor
+> >> solutions relied on custom debugfs nodes and ad-hoc kthreads, preventi=
+ng
+> >> integration with standard Linux perf tooling (`perf stat`, `perf list`=
+,
+> >> etc.).
+> >
+> > Hi,
+> >
+> > Friendly ping on this v19 series after five weeks:
+> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-1-iroger=
+s@google.com/
+> >
+> > Current status:
+> > - Patch 1 (dt-bindings) has Rob Herring's Reviewed-by.
+> > - All three patches passed Sashiko review with no issues.
+> > - Dom Cobley tested v19 across BCM2837 (Pi 3B+), BCM2711 (Pi 4),
+> >    BCM2712 C0 (Pi 5), and BCM2712 D0 (Pi 500) on the Raspberry Pi PR,
+> >    and another contributor independently reproduced the v18 multiplexin=
+g
+> >    timer starvation on BCM2712 D0 and verified the v19 fix restores the
+> >    100 ms polling cadence:
+> >    https://github.com/raspberrypi/linux/pull/7671
+> >
+> > One note: looking at the list archives, Patch 2/3 (145 KB) did not make
+> > it through linux-arm-kernel (likely due to lists.infradead.org's 100 KB
+> > message limit), though it is archived on linux-perf-users/devicetree:
+> > https://lore.kernel.org/linux-perf-users/20261109080126.417161-3-iroger=
+s@google.com/
+>
+> I am intending to give this a try on the Pi 4 and will let you know how
+> it goes. Would appreciate if you could also submit the DTS patches at
+> some point?
 
-On Fri, 11 Dec 2026 19:13:19 -0800, Drew Fustini (Tenstorrent) wrote:
-> Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
-> harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
-> capacity controller, so the cache node carries the registers and lists
-> riscv,cbqri-capacity-controller after its own compatible.
-> 
-> Describe the properties that CBQRI controllers have in common in
-> riscv,cbqri.yaml for device bindings to reference. These are the reg
-> entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
-> 
-> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
-> ---
-> Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
-> since the binding was reworked.
-> ---
->  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++++++++
->  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 58 +++++++++++++++++
->  MAINTAINERS                                        |  2 +
->  3 files changed, 136 insertions(+)
-> 
+Hi Florian,
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks for testing on the Pi 4! I just sent out a separate 3-patch DTS
+series adding the AXI PMU nodes to bcm2835-common.dtsi, bcm2711.dtsi,
+and bcm2712.dtsi (with the BCM2711/BCM2712 VPU monitor at 0x7ee00000):
+https://lore.kernel.org/lkml/20261214190113.793840-1-irogers@google.com/
 
+Thanks,
+Ian
+
+> --
+> Florian
