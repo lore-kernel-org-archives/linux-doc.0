@@ -1,107 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260263;
-	b=IttT2WDO+ircVW/WmbMhL7XDdCBcsR9ZgqEyxTihVAdgFpdIZNSmWCzIR98EKnutQJbc
-	 UrbBQt9HRR7YCyL9lVBYIZLmK78X9RKzI336xlNHMDKfXWn7F/0MK1QWzhN+iwWizt8Fs
-	 6SiqvArrpM3Vn7Z36H5H/uWoqmF+oUzjZdf96F7e9QH2zIVdYsljnkwKT8Prii4WRxMZB
-	 E+gNYNILKAfRY6YGBNfqWjomh5BLIIps3t3G+KvnWedgwm13se3nyHt9eRudVXvnd0wgz
-	 Y6gFyHMlOh1bxTouDPF9wNS2gZSHSJ4Fh3Q0dSUE3oBIWZnlY8wm4QdlSoCVVU62oRA==
+	t=1797260603;
+	b=TFiLSMQKaTVAuas446xMsUtGaZgomvo6kKnRS670o6KzomBauty6R3fsy/d6ZczZBG1/
+	 BCSCDct4K63hvm7n8Ik7YfBeciq1ZkgIv8KcVCR8w4EHuiPqBP7X0ejoyG24mRhVNbuPY
+	 Ob2FdQV//9nPFfX+dguxJCOC7S0HNLpGB7Uedyv/7uTva/8Poz57n29x4AJYMFcCZNovo
+	 7VQjLy/VnRCkmizKUweEbply8pMAoV6gQkHqK+MsKX3BSaeRUYUooxMC73LDSCwOkkqlC
+	 qEadQmoHqecZc0Thg3EcALJp1OAZ0iuVg0PYWcpBL7tBri2q/mEtk6YT/IC0h6waa2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260603;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
 	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
-	b=LsOKtwo4cVR+k05y6E7F3+I9ZY/k18z5Jvr2A1Sl2imBSTkrhE0dqrZ8d8Ukb968UBq+
-	 nd7zpTaQuBsJnaO7IHXs+k03vVXwnJzE1tny2WWMQ7hMJ/gjyUVhLNaV4dJfRLanQKPan
-	 nyIg2r4m7d1LceEB2U/YGn2iF5WqoSLz40PmPt4t2eUEKFWbrt6M2b8PD44A654SHBl5I
-	 VZjMgUIRnHwRysXOh47Nd39aH1uuzel4tscdTpmgKrRQI12dNlWcZ311M9o9bNrAOPWUO
-	 wO5Utz5Xj8GBWGHXThh3iD6WFheYgQEAAfda06ufW1znkmXhtv49XheAvHEb95p5PhA==
+	bh=uBqj3RuhyTLSzd0miN2U3oetLcxoxvnq2jiVlYf5lDY=;
+	b=XxqjiqXEgdKbMO0CdM9AxChegTg/YN6NNi7QupcFpq+vnwaI4Uecy2mZiRtskx9cm+Qm
+	 vv10jsKZeyjZT4zuMT1gdlmS2qYwmmME6tndaktXoWdblbU3ECStzPDvmp+jLhR7oCo8a
+	 cugI8mOxg0l/zDX2NmJ4f28wQ0W+mLwP+V33DtLMsP74rf3qjXKROqjWr2FGUxmVNy22B
+	 ww+nmH2g/t5yLlcwoAnpOrT/d5INP7iyWQifcbfa3F6zfLs3ATm6j5Ofc7W0Q+sqI6Q9D
+	 1cBb4o2Vwb1QO9/jWBSsLisY31ahlfycBllCH6Xvgyy+ohu97DMJ6GcCAo33xm3g0cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R90yGov7;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A1iDbrOH;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a1DOqP9U;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QB9LBVqX;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B676606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B676606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A6C606A33A
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A6C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R90yGov7;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A1iDbrOH
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a1DOqP9U;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QB9LBVqX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797260261;
+	s=mimecast20190719; t=1797260602;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
-	b=R90yGov7mULc2H/71W0De5WikG4WhQkGrkiaQp1WNPsgxUR4An4ym/Shz1Zkv3alzqgDSz
-	2fWIqKFcbl8qW+bYasGQ4Vxuiqn5Xq6vX8bQvILa3pbc8a8UClU3A6vPJTZ38DER20gpxW
-	slTXm4JChSKNPbAnWZOC1El707ssvBc=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=uBqj3RuhyTLSzd0miN2U3oetLcxoxvnq2jiVlYf5lDY=;
+	b=a1DOqP9Utv8SM4kvojvoQKgWeV2XU5nSc7CN8aN/ByzEc0AimDooRVOPrCZtOhpcf/0hRo
+	YnA3xQ1Had1OW/wqPxV1iinrk2wThRhT3+aMv2j4zNzwf14XnF+8ulgz+6mzSm7+gwmoz7
+	jO8XSXCF7Wajvi880CYBqrRC5zWWvac=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-671-QaqAw4N8MLGmOhRN_TnJkQ-1; Mon, 14 Dec 2026 14:57:39 +0000
-X-MC-Unique: QaqAw4N8MLGmOhRN_TnJkQ-1
-X-Mimecast-MFC-AGG-ID: QaqAw4N8MLGmOhRN_TnJkQ_1797260258
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-492b5408dedso1876529f8f.3
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:57:39 -0800 (PST)
+ us-mta-668-r6CGgrQ2PHK3dgfea4aK_A-1; Mon, 14 Dec 2026 15:03:19 +0000
+X-MC-Unique: r6CGgrQ2PHK3dgfea4aK_A-1
+X-Mimecast-MFC-AGG-ID: r6CGgrQ2PHK3dgfea4aK_A_1797260598
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so26723055e9.0
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797260258; x=1797865058; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797260598; x=1797865398; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
-        b=A1iDbrOHRlgEBme5fX6hyF2auUNFwrK/5AZRrkh+tzBT1RXoaLZGD8wTxU2si+EnoC
-         CdnHf0lL1bE3/SwQLP96Z/eYeVFexF0TxXWzwBiFciL2Y3V8Qy8Pk+3Upw1lPFM5bTjX
-         cbWFQEejK5FGad8dBb8hsFkpKz0MBz3/U4jplQ/s+WBr4PtHGtOQUslqgEoN8Y7mO3Lo
-         fAiHc9iNzyBmcxDNHhvFPlamg49UKWbqpHmU+g26Cjz6D2obMnNpRMJ1kl6Tvifz6gD+
-         6FVu95Q9Gij3ClSxOl4Sf+YLBumj3mH+DDPS/LIdsS+VtMpHUvTRl+WPDJDqa07/lMX2
-         tS6g==
+        bh=uBqj3RuhyTLSzd0miN2U3oetLcxoxvnq2jiVlYf5lDY=;
+        b=QB9LBVqX236NgemZmh9kg98MIGFPpRa+UrbMboJfkJyLvDr+LOTyWLSEzXz+1i26hh
+         o2pJw+K9tJvqA71fzGbS+SeWO7zx14n4vQAnxJtEPr/oQx9gGEZCVtmSM15mbkpjTX4U
+         uCWyKxa4BsO+OstF4udbmV2rSWtkxgbJUkMeUOPbA4mEPNv20ugm4++rOnVW1cSznFnm
+         dU+in4PnUhrFhXB6vTQfvLZbVP1bko2JKYKOB0c2zrvQHAYEX4h41L27npKkWCHhzrUj
+         1zTGc3N5PtvH3K9TVZJaPWnmJsOIS9euh664gO3WTYtqc792dU6y8OMDHKn+fJRoqxy2
+         ZjeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260258; x=1797865058;
+        d=1e100.net; s=20260707; t=1797260598; x=1797865398;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=0KdWkCKAHsD3Jl/E3pZcCs2kzKY7jSd1JSfefKm0MX4=;
-        b=f3KY9sZ9RC+ax+wN0CtRUk9h0F5+7s19fpY1XgZjTfr7KwDt0cDEIVzgPH4OaCuzQ+
-         G3NKTfO38KlGkZCtUHOhTWiYlVPQXw4gylHHLDyHqzVvDNSAscy/3nlHUsIO1Fp20Dy1
-         CH6uuQVQxiHUwCa8pVxNtDC/QYM7w9ybq9LptSPIW1W7XPd6nfjO4Pu1e5ESb/a1o2Bw
-         vCbVJILKN83rfz/03xNoB+uqFVRrNIHWe4HzmwFJnYVlyzNEM7WULQ0A8Dn4Lbbf9sKO
-         qDeImWNmy/dhJBh3+5zG1QhFV+yScUgq+WC7Rvk1IbDkrvMLFH8EGmPNvX6vvivLf451
-         eWCg==
-X-Forwarded-Encrypted: i=1; AL+hErFtUiw4h6iBXMvy/nf3WWyvfGoOSqObaHBA+SXVDojUILoOXOvaPQVRKjphCJdk3G9ju2tApDI4XfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGueac9cEhyBik8/fj2rUZFcFH/+PQ8KgONFPBxGUs5UmnLn/WN
-	xRpJbyW7RN01ONXodRfV5IE6DiuXSlC1CZho5BPBkNeBuapbps9Yyx+Oc0U1l54KdfuapY37qjv
-	LyWJ0+ng4t9LHPRJTLVIAd3JMPT2SW0M4wntTW89eiYMPUzxiX1E3M6OD0HHi9Q==
-X-Gm-Gg: AZFdTZcTHIZhXMPyUKtBarsioAP5OQ4l7K6UjPf3wD6Cla6TQvLswm2u8fjw+8YZzQO
-	qclDkn4mfC910aGeglWQVQUWEmjejCCf63yIgzybHI3YOKsf1UzBq5T6ojwCjJPOlmqMl/KUIQ1
-	AjcTAEMHLPOZDPTrKP91anZnhTXfOrORbmRLhScDUeCbDKSFVfcQCsU5WCMBRcLAL/4bCwUVA2v
-	yxI0yiF58b6X35iiKp0RxxhrbNnVYi91bQjk0CO0HUt4R9uRccHzJKZ42zYXiN6PMRqpdRB0f1/
-	/2tJgThfonPlq61Ok9ZPiPXpN8KyhBiPoGtjcUU7uDjJt2Vi5gnusZJfralZgOdn8KcQlSmJIH5
-	9w1Uv2FBlCU4XkgJC7Od3+g226b4e+nnnryzkjhK8zGVbqxOJaM0QqthW8cEx0exna+zA4hv0fA
-	/x
-X-Received: by 2002:a05:6000:2c13:b0:4b7:7db4:2cd8 with SMTP id ffacd0b85a97d-4e5587fc6cbmr10794520f8f.35.1797260258118;
-        Mon, 14 Dec 2026 06:57:38 -0800 (PST)
-X-Received: by 2002:a05:6000:2c13:b0:4b7:7db4:2cd8 with SMTP id ffacd0b85a97d-4e5587fc6cbmr10794480f8f.35.1797260257699;
-        Mon, 14 Dec 2026 06:57:37 -0800 (PST)
+        bh=uBqj3RuhyTLSzd0miN2U3oetLcxoxvnq2jiVlYf5lDY=;
+        b=YBIjKP+CyYFuviNths/XkADuclXgRm1GzH+uVRAvRUz400PV+tL1h/oWQDUOs1zXPi
+         i/qe1Bt7BiODcWX+MfKU0lazhYJyCi+f62+G73TVw4HdEX67C+6Plje1Ui/4UB27T+0g
+         e9JgxAiEFirvw7xlqXc83Gr9U5CtZHV6mkaJ118SUIilR8B7Rp8Y+muTzAruOoNfD1Vn
+         qF4pbLuZlPI86kNLXsrxKNnptxrsUggfqIonXbIc1Ng/ng3yyA0IaVexD1237UrYSksY
+         yiMaZ/oalsty+/9JMmqIn7eq4bMBeGGs6L9xfPPYz+0tFdcL5M1hLuqoY+1Q9FQLeuEX
+         OZ/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEunfm3jJG6RCMTWz0eNiIWhTSViyKt3kT78icGuLl/XGiy7E+EJEgYityfm5RBKAPberQLN7vpaYI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+swzNN2T37q2saZpRtXxZ1E7OgIn9kkTOyxggoW1x8aZXCfIyG
+	/HSHzzgdGDgucy8vbwr0eW6pIFlBXTDkloVKOU/wMe8cI2NhiIxACikq/B/owmdWcGinN4Cilkv
+	MwWMDiXyStHXqFiu/LewKgxf7XhrBWj6SAfWupRiHEs7NJVGT6ib4TaL9juELvA==
+X-Gm-Gg: AZFdTZcIdaot4wijpI1XuyRac6U7NW+O9afmYLZrmrSpplNbLQ3oUjpSqIBIfwHfP9x
+	uSEYEDqzOQNtJfImQ5QibOH1k6CBaD85VyS25BZb6gP97RpDQ1RDdOOqKO2v00v5E8+hLOydolO
+	97tmgFoi8uiKS1V+U28ERVd7uphSoeJY4F0cTarLI8w739gzleOIbQLG5e+LsHg5zHXSZBlqoXP
+	yuHbBT98Vq2fRjXMpgDUaV7PfmhhSVv0/Th7d4a9YBLzonjewJGMYbYRtKMnMOB2kjN+tZPTwXL
+	iJ4DkfDG/Aa49Jsfco8Q/PbI5PGj5UR6o19t2MoQuFUIxBRuDmal7R7lZGeg+7kpMDIS3ntjqXI
+	lJReIpykRH24LqjwNRDOr6AFoBK7VhENcrVHSkZN8H/t4ofTnPd0/Lj0Ou8G+DeGlcZar62CWOU
+	3c
+X-Received: by 2002:a05:600c:310f:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bc368a4f9fmr117201745e9.22.1797260598106;
+        Mon, 14 Dec 2026 07:03:18 -0800 (PST)
+X-Received: by 2002:a05:600c:310f:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bc368a4f9fmr117201245e9.22.1797260597682;
+        Mon, 14 Dec 2026 07:03:17 -0800 (PST)
 Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.133.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm9829058f8f.13.2026.12.14.06.57.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm5938395e9.15.2026.12.14.07.03.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:57:37 -0800 (PST)
-Message-ID: <40dd2275548480b8ee969c0d40c0f0cf798e0e33.camel@redhat.com>
-Subject: Re: [PATCH v2 3/6] rv: Show the mixed enable state of containers
+        Mon, 14 Dec 2026 07:03:17 -0800 (PST)
+Message-ID: <89bf05723f0b0f61e83523e91c3f106a9b274be9.camel@redhat.com>
+Subject: Re: [PATCH v2 4/6] Documentation/rv: Document the enable and
+ reactor states
 From: Gabriele Monaco <gmonaco@redhat.com>
 To: Wei Li <liwei1412@hotmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
  Jonathan Corbet
@@ -110,11 +111,11 @@ To: Wei Li <liwei1412@hotmail.com>, Steven Rostedt <rostedt@goodmis.org>,
  Desnoyers <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
 Cc: linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
 	liwei391@huawei.com
-Date: Mon, 14 Dec 2026 15:57:35 +0100
-In-Reply-To: <CY8PR19MB700992057F5C198A2C2DCD4CB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+Date: Mon, 14 Dec 2026 16:03:15 +0100
+In-Reply-To: <CY8PR19MB7009066D2F393B3646619C4DB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 References: 
 	<CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
-	 <CY8PR19MB700992057F5C198A2C2DCD4CB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
+	 <CY8PR19MB7009066D2F393B3646619C4DB7502@CY8PR19MB7009.namprd19.prod.outlook.com>
 Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
  keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
  1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
@@ -138,230 +139,20 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
-> From: Wei Li <liwei391@huawei.com>
 >=20
-> The enable file of a container reports 0 or 1 only currently. A
-> partially enabled container is indistinguishable from a fully enabled
-> one. Tracefs draws this distinction with the "X" value in
-> system_enable_read().
->=20
-> Turn the enabled field into enum rv_monitor_state.=C2=A0 Refresh the
-> container state when a nested monitor is enabled or disabled.
->=20
-> Signed-off-by: Wei Li <liwei391@huawei.com>
-> ---
-> =C2=A0include/linux/rv.h=C2=A0=C2=A0 | 12 ++++++++-
-> =C2=A0kernel/trace/rv/rv.c | 59 +++++++++++++++++++++++++++++++++++------=
----
-> =C2=A02 files changed, 59 insertions(+), 12 deletions(-)
->=20
-> diff --git a/include/linux/rv.h b/include/linux/rv.h
-> index 541ba404926a..37ca94d3c4a4 100644
-> --- a/include/linux/rv.h
-> +++ b/include/linux/rv.h
-> @@ -136,10 +136,20 @@ struct rv_reactor {
-> =C2=A0};
-> =C2=A0#endif
+> =C2=A0**monitors/MONITOR/reactors**
 > =C2=A0
-> +/*
-> + * Monitor state. A plain monitor is either disabled or enabled. A conta=
-iner
-> + * monitor tracks its children, may be mixed if only some are.
+> =C2=A0- List available reactors, with the select reaction for the given *=
+MONITOR*
+> =C2=A0=C2=A0 inside "[]". The default one is the nop (no operation) react=
+or.
+> +- For a container, every reactor used by its nested monitors is inside "=
+[]".
 
-A bit clearer: "may be mixed if they have different states"
-
-> + */
-> +enum rv_monitor_state {
-> +=09RV_MON_DISABLED=09=09=3D 0,
-> +=09RV_MON_ENABLED=09=09=3D 1,
-> +=09RV_MON_MIXED=09=09=3D 2,
-> +};
-> +
-
-This is a matter of preference, but technically we don't even need to defin=
-e the
-values here. The compiler will assign 0,1,2 nonetheless.
-I'd say, not giving explicit values might prevent the next developer (/coug=
-h/,
-agent) from using straight numbers.
-
-The standard mandates the first element (disabled) is 0, but if you want to=
- be
-pedantic, you can keep that one initialised to 0 since we are still using i=
-t as
-a boolean in some places.
-(Or change these places to check for enabled !=3D DISABLED)
-
-> =C2=A0struct rv_monitor {
-> =C2=A0=09const char=09=09*name;
-> =C2=A0=09const char=09=09*description;
-> -=09bool=09=09=09enabled;
-> +=09enum rv_monitor_state=09enabled;
-> =C2=A0=09int=09=09=09(*enable)(void);
-> =C2=A0=09void=09=09=09(*disable)(void);
-> =C2=A0=09void=09=09=09(*reset)(void);
-> diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
-> index 4e689d4590ae..0cb786aa2961 100644
-> --- a/kernel/trace/rv/rv.c
-> +++ b/kernel/trace/rv/rv.c
-> @@ -235,12 +235,16 @@ bool rv_is_container_monitor(struct rv_monitor *mon=
-)
-> =C2=A0static ssize_t monitor_enable_read_data(struct file *filp, char __u=
-ser
-> *user_buf, size_t count,
-> =C2=A0=09=09=09=09=09loff_t *ppos)
-> =C2=A0{
-> +=09const char set_to_char[3] =3D {[RV_MON_DISABLED] =3D '0',
-> [RV_MON_ENABLED] =3D '1',
-> +=09=09[RV_MON_MIXED] =3D 'X'};
-
-You don't need to specify the 3.
-Also, if you run this through clang_formatter you get a nicer:
-
-=09const char set_to_char[] =3D { [RV_MON_DISABLED] =3D '0',
-=09=09=09=09     [RV_MON_ENABLED] =3D '1',
-=09=09=09=09     [RV_MON_MIXED] =3D 'X' };
-
-
-> =C2=A0=09struct rv_monitor *mon =3D filp->private_data;
-> -=09const char *buff;
-> +=09char buff[2];
-> =C2=A0
-> -=09buff =3D mon->enabled ? "1\n" : "0\n";
-> +=09guard(mutex)(&rv_interface_lock);
-
-Sashiko pointed this out too, there's no need to hold the lock after readin=
-g
-mon->enabled.
-
-Even if there's a racing change, holding the lock longer doesn't really mak=
-e the
-value more meaningful to userspace.
+Looks good, but I would make it very clear by adding something like "Each n=
+ested
+monitor has still only one monitor selected".
+Or "every reactor selected by at least one nested monitor is inside []".
 
 Thanks,
 Gabriele
-
-> +=09buff[0] =3D set_to_char[mon->enabled];
-> +=09buff[1] =3D '\n';
-> =C2=A0
-> -=09return simple_read_from_buffer(user_buf, count, ppos, buff,
-> strlen(buff)+1);
-> +=09return simple_read_from_buffer(user_buf, count, ppos, buff,
-> sizeof(buff));
-> =C2=A0}
-> =C2=A0
-> =C2=A0/*
-> @@ -251,7 +255,7 @@ static int __rv_disable_monitor(struct rv_monitor *mo=
-n,
-> bool sync)
-> =C2=A0=09lockdep_assert_held(&rv_interface_lock);
-> =C2=A0
-> =C2=A0=09if (mon->enabled) {
-> -=09=09mon->enabled =3D 0;
-> +=09=09mon->enabled =3D RV_MON_DISABLED;
-> =C2=A0=09=09if (mon->disable)
-> =C2=A0=09=09=09mon->disable();
-> =C2=A0
-> @@ -269,10 +273,22 @@ static int __rv_disable_monitor(struct rv_monitor *=
-mon,
-> bool sync)
-> =C2=A0
-> =C2=A0static void rv_disable_single(struct rv_monitor *mon)
-> =C2=A0{
-> +=09struct rv_monitor *cntr =3D mon->parent;
-> +=09struct rv_monitor *p =3D cntr;
-> +
-> =C2=A0=09__rv_disable_monitor(mon, true);
-> +=09if (!cntr)
-> +=09=09return;
-> +=09cntr->enabled =3D RV_MON_DISABLED;
-> +=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> +=09=09if (p->parent !=3D cntr)
-> +=09=09=09break;
-> +=09=09if (p->enabled)
-> +=09=09=09cntr->enabled =3D RV_MON_MIXED;
-> +=09}
-> =C2=A0}
-> =C2=A0
-> -static int rv_enable_single(struct rv_monitor *mon)
-> +static int __rv_enable_monitor(struct rv_monitor *mon)
-> =C2=A0{
-> =C2=A0=09int retval;
-> =C2=A0
-> @@ -284,7 +300,28 @@ static int rv_enable_single(struct rv_monitor *mon)
-> =C2=A0=09retval =3D mon->enable();
-> =C2=A0
-> =C2=A0=09if (!retval)
-> -=09=09mon->enabled =3D 1;
-> +=09=09mon->enabled =3D RV_MON_ENABLED;
-> +
-> +=09return retval;
-> +}
-> +
-> +static int rv_enable_single(struct rv_monitor *mon)
-> +{
-> +=09struct rv_monitor *cntr =3D mon->parent;
-> +=09struct rv_monitor *p =3D cntr;
-> +=09int retval;
-> +
-> +=09retval =3D __rv_enable_monitor(mon);
-> +
-> +=09if (!retval && cntr) {
-> +=09=09cntr->enabled =3D RV_MON_ENABLED;
-> +=09=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> +=09=09=09if (p->parent !=3D cntr)
-> +=09=09=09=09break;
-> +=09=09=09if (!p->enabled)
-> +=09=09=09=09cntr->enabled =3D RV_MON_MIXED;
-> +=09=09}
-> +=09}
-> =C2=A0
-> =C2=A0=09return retval;
-> =C2=A0}
-> @@ -297,7 +334,7 @@ static int rv_update_single(struct rv_monitor *mon,
-> rvmon_update_fn_t update, vo
-> =C2=A0=09enabled =3D __rv_disable_monitor(mon, true);
-> =C2=A0=09update(mon, data);
-> =C2=A0=09if (enabled)
-> -=09=09retval =3D rv_enable_single(mon);
-> +=09=09retval =3D __rv_enable_monitor(mon);
-> =C2=A0
-> =C2=A0=09return retval;
-> =C2=A0}
-> @@ -314,7 +351,7 @@ static void rv_disable_container(struct rv_monitor *m=
-on)
-> =C2=A0=09}
-> =C2=A0=09if (enabled)
-> =C2=A0=09=09tracepoint_synchronize_unregister();
-> -=09mon->enabled =3D 0;
-> +=09mon->enabled =3D RV_MON_DISABLED;
-> =C2=A0}
-> =C2=A0
-> =C2=A0static int rv_enable_container(struct rv_monitor *mon)
-> @@ -325,12 +362,12 @@ static int rv_enable_container(struct rv_monitor *m=
-on)
-> =C2=A0=09list_for_each_entry_continue(p, &rv_monitors_list, list) {
-> =C2=A0=09=09if (retval || p->parent !=3D mon)
-> =C2=A0=09=09=09break;
-> -=09=09retval =3D rv_enable_single(p);
-> +=09=09retval =3D __rv_enable_monitor(p);
-> =C2=A0=09}
-> =C2=A0=09if (retval)
-> =C2=A0=09=09rv_disable_container(mon);
-> =C2=A0=09else
-> -=09=09mon->enabled =3D 1;
-> +=09=09mon->enabled =3D RV_MON_ENABLED;
-> =C2=A0=09return retval;
-> =C2=A0}
-> =C2=A0
-> @@ -533,7 +570,7 @@ static void *enabled_monitors_next(struct seq_file *m=
-,
-> void *p, loff_t *pos)
-> =C2=A0=09(*pos)++;
-> =C2=A0
-> =C2=A0=09list_for_each_entry_continue(mon, &rv_monitors_list, list) {
-> -=09=09if (mon->enabled)
-> +=09=09if (mon->enabled =3D=3D RV_MON_ENABLED)
-> =C2=A0=09=09=09return &mon->list;
-> =C2=A0=09}
-> =C2=A0
