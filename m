@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262839;
-	b=XnfXPrAtNUQ8Kg/OWpcsA0BCHfNlpkT5N9SKtBYHJLM+61vsFFUC301qnxgNKPz+WTnM
-	 ihFkNkUT+244QuFrH4sM4j/YXti4JJc10IlC+MMX3V8h9h5k/nQioOJj2CECYNpNtAn8I
-	 IgaRDZjjwLsfGto7X4iLQYX/7vU+bZfajXklmOyXnus5i5DbsoX0sC+XYffyLaYpDuozO
-	 4O/jg6Fi+1EgE+jZdR6c+8IwM9cKU4HEhef6CzPI/D8UsSzvEL9BUAX43WoHiQPdQS6Jc
-	 GBgNKYdpaI1zrKFEmmI7yGL80zgZXkg4LhEWE2CYBRcqJqtlcE85xzpVWaxX8PEhf1Q==
+	t=1797262846;
+	b=2hS6FFG/I22+DlGDQOb6rZ24DgrwCJHl9iYiuOivs1Ur8DCdd+rsUaHikQSI62P53K+6
+	 vN95ko+mO6t0x9a1zJy2gnm1jaPAbwVfHx/N+nh55LZoAbnZgmBEmdXZ61qDrmZwxluNH
+	 6qcgJpVgde7bCTcvVJ3o8co0EgjO9uc7TiNvT6sUUVcgCWDTqUyuKpuit5CRkIa5zMzjg
+	 RNRSflCaPhOQkBb2PR9Uha6q9yraYxQ6md6N+HUdlHadRimC6I5VV6CPEdKq3AJgsl/SZ
+	 3g2YXyaixvtbTszaxsg0lTMOHL539vePqsKMzSSsrmWBUclknUuuCetU2UDHdEjbiOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262846;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GBYKgrKQ1uJPN9LqQpBQ+Jh5Gb11FwqsIbtUJOYzeEI=;
-	b=HGJFywUxtekKBAzfeUHgk9KOWWmzOt8SweJNhlEfoP46Y2HWPVgSW19bcuii3gVVk+4e
-	 R58FYASmlZec1TjCX+crbFglZrpKZTk1nThHqWNAhCoOew1UQvFGFu3r39YO33+ALkdNo
-	 9+cLn0ngSY0dlPUqzbkSn3phHXOncduCE1LdjdDH8Da4SGNEnHBM9pDCEIdsn/o0RKrs2
-	 EWKRyyW3glX2WaihhvMExBI2ddQxEP991CLqe25vk5NXfxN/hYd6rnYhLZ5DVufFeBvCI
-	 l0/0vqL57EWv1kMQwC/vmEePmrShzF9KUyvma/43SosG5jxb6JKqaneNrLjYYQLC9DQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
+	b=L3Iel69iYCQvO6kuqzBCBTqn6IISNT5GGPHf965H/DHKKKPKDDe6BckKr6PiqYkbKrig
+	 VwzJeAzE4FPuxALTMm0S8s5FIJJNI0adUR0lcW+KJDWrDqJlOUVcDBqTI0/kImdNXZmDN
+	 cClFM/OsWo2RE34ppkQNQ9FaT5/sdMLy9FGp+meVlAu71VEY7/0MsR208HiZngMLDxAwQ
+	 piWaCkOAx+7NV+d1mmkNqb5onRaOd8uAiJXqJ1zdtYAkmSJwD/1q5dRuOa52iGADu2fmJ
+	 FkalUN9ukAxYKSJMnye9Zfjdr/7AFCyn9gfFzDqkFlMUtgH2ZQ8RwSptafAUgFyDPwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nebusec.ai;
 	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b="K/XAn5ZP";
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b="ULBx2/xy";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA8D606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA8D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363A3606A31D
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 363A3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=K/XAn5ZP
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f04bea9a93so31932595ad.3
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=ULBx2/xy
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2efddf749e5so778965ad.1
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:40:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1797262837; x=1797867637; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GBYKgrKQ1uJPN9LqQpBQ+Jh5Gb11FwqsIbtUJOYzeEI=;
-        b=K/XAn5ZPSvv4jbkAiWSjHP5pyRDQ8dShyo0bVHfERKDVj7YEmMyJwOqWLXyvlxdsxW
-         QcnaMHZi6DqHhobhxiGWb43clM4vsgIwIFiM9W1ns6m47N9uzWHfYQSphWhU5Mq4d6Jb
-         grswzzntlfSiepaD0Xuv7CIs0s3ZvCuvcDxDaiwONDvkdnqfUS7y3Q4PqL+cor9bb+Zl
-         lpZC4QtNJnWFwJN4yoOBxk58xgblmRQdGKK1oMzto+P+MgrZxk7sr0JqdbtUt9LQn2Af
-         O2dZ4OUoYuUMDECuNEr6Fy5QxHKxQS4w2BKL7VPvEFGksVjDI/bOpMcSQEySJHCvypvW
-         Wm0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262837; x=1797867637;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=nebusec.ai; s=google; t=1797262844; x=1797867644; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GBYKgrKQ1uJPN9LqQpBQ+Jh5Gb11FwqsIbtUJOYzeEI=;
-        b=ORs16bfgDkB0ckHiPd9mj9Z4MnT7k8rA0/Ue8mMIAdYwlPzsA7bMl8lk4ZFj8QNsYq
-         L47BJl92J1R9A5Kqw7FtEGFr0VVtRdFZ+v5KL9C6UKH9MK7EBGfL/W6svP4+trMr/OH+
-         c61q+xYL/uPXAELl+1zOee2m7oevGDXVelx3GW3/9U5aixKdX31Yn903QvFP6W1XERbw
-         mKeOYlMGqzIKNzl8jSpLRcemY2Scbs0vA2d7OXAY+xRClFoM7DMmj2ddZ34Fw2C6YRXJ
-         pAOU74kW04KP/q3Zme/I5QHiJDwiBNgIOeoqG09zMEPTQA/lgZeLyTQ/AWjyaREi6W7W
-         3jaA==
-X-Forwarded-Encrypted: i=1; AL+hErEtX3tT/bHjdw6Ypc3o04oww4zJbDOy3zf2TP92TherWa+DthxsfyaJQVmn2sWSbDiIo2W4zKtdZmM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQCxsPE8tFeSuYXJtEqqxAnhsEEUdSGW8PwTUyV9vwntDBL3ay
-	ZLP+3lO9RxV1EOgZ05+kWDNFiiQLXTq4Lxon7pB3RnwzppAqIgW+zNTwmSvHX1sWOLx2FQsTkXY
-	8E/C1UDHO
-X-Gm-Gg: AZFdTZc/+nxXazT76kwScTv1vpl8hosVyQ+7sujWJTAgqLV7N7vsOLPR/HiE/JJvrDh
-	LhKQMRs5/sBfD9kymhdQLHbXF84flCgervCEO5O1fROCEzJzUsJBrPf034t+m7LMtzHNPiN4WN1
-	rqs/h0wk6eEGUVwf8MizxITYzQ1OPu51irNqJdrFjvqAR/Cjp4ekeY7S39m2W6fz25MTbcW+nwF
-	fDpTw06Y3oTzp9hGJP9iTWL7ztj8p868aUAb0audisUXXJt5/YkOe7hZrjV+1bVAYr/pBiom9mW
-	02Q+NqLPFd0HBkcqM+M9XvhaNNgzRpqUZBIeERfJ8Zfbzib3djvRfVwkCQnBBFRiMmQdfJ1+NrQ
-	/7CR//CYmBtMHbvSZbYGFMXB/a1cIoImczvJdrJmWt2KpE1IHHwlxqxhzEsuW5+rr4rl2VYR/qm
-	b695syn9PuO88ldZxD6m8xcStZIQ+gTERrUORY+z7J/HzE8GiZ7ltqszf6WuK+x6hZmHTAM/VtY
-	ONtRy9DDGxOeSVlrrBgj4/guxjnS0lPODHRNiePOPZd1cU0ypSq0htIt2JU3wBq+57OCDfSsPsR
-	Jn4YYlkkXkw736p1OzZ9VOf+/wvvHrEmtf8ACCMCTklynZ+7w8Ng/p+Ud6et3Um5DJs7ozCLku+
-	ulPkMPAszvNvgjRfpZblu
-X-Received: by 2002:a17:903:124c:b0:2ed:3c61:bb83 with SMTP id d9443c01a7336-2f4a93e8723mr62817105ad.16.1797262837055;
-        Mon, 14 Dec 2026 07:40:37 -0800 (PST)
+        bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
+        b=ULBx2/xymy7AWu44/9rPll5mLV/2CUM8/RcMlGgYoY8SqBoCsIyFfgw4cKeeUVHS8+
+         ilu3JPmWof1AVIFBSaDRbB4T6cQuOMPK8QGZb4SP9bsw3Y1ieAquFTUHQgVQpDZtV4/2
+         vS14xXsk4P7i+0crbWhE4LSQSEWasoYCv2iKzz+7a+ztfyrajFhL3vCyrwZXsxuxQtVH
+         I7dpxtlRgzcXwUyNBtpXQ5DuuidoPBhpACpa23v8SB4e433Q+0gGrZ9i2mbssezsXPHa
+         AdUVmi6MulAxs9uovZTe4HSzW0sZaBeVdtqjwfDriqGmfqWAiBK/nHWlQ5L+WTsPRLu5
+         gsTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797262844; x=1797867644;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
+        b=vRgOg9nxhWAvjr493owkuqte9aKOBQcqY80nU+V2riLuNNzscJ8U91wnzNTN7OOXmS
+         KqO03ujfvwixWrX4UX1k5wVD79QG8QkgWaLQK7rXUBoQ/vVfvII6MqIQZoqeFXOrnrxF
+         RTdiAE2StyKcj+iPPvdrQ+0ZI9G8/Vb9fxedPIwhVA6FU1NKBwxw23Io2QCrp63QXDzr
+         ZB89qFnVHcdxESYJaFfvo5EjxoWge8iKoaajqtFJ3wOey+uh7ZqafAEv8VtXkBpnOQdk
+         itYxbbsClLeGwknZi9yt+QXU+UhJPf0ugygefol0Ok4+p9QofqQvu4nc+nYCWcPLTa/J
+         Aknw==
+X-Forwarded-Encrypted: i=1; AL+hErGBYbESZ1Iko3RB9zJhLvaN/tieMlBmVGHprxOsMnaa/TTcbjRrB42JAQEaotCbonJyDdIidcAp+UI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNf/qdyQrzuJBEGQJFm/AL5CrZ4PvkFM+UU0dy8b/2VqocX4p1
+	32uXKkE8kwDh3fnsRjl70g6kAX/KvvsQY2j6zyXbpcN5o8dfgct4CZF7DB4IY43jyAP5
+X-Gm-Gg: AZFdTZfLS92lEemPqlBvwakndlNhqGy1YUVOqg9ns9uxYCQF0598i0anwbUnOU6Xp9N
+	/lKVwgu7QKM63tnbDSiHNKwQY3HzLslnnUDMNBK2VlauvqmtmVDQmzpBMeNfM3tOlztgHRHo/Cl
+	b8omWJHKAmZMkRxub8LiM7AKRdiUlG6YKHTBzHWT+LpRjSdv6udBbYHXIqMiohvxAMg01PIjsdc
+	dLrOHnwSjoTJVZcUz5eYwraZZQLDnM0G5fdBEXrabTXlzXK3HgX26NXcCf7vc3yYyo6jMxjixeI
+	vPAJ0QSG269Vq6QGUbJ0SJARHDWc0AX+oaKZNt86L2rXfyf3sZdnzztil+56yfynItqddt1yWs4
+	uBJWBgXbbHLSst4mzAQpxoOcrXtgtkp1Vzi0io6/4Dq3atfdgHJaaOgGGIk66uSht/xN4uxqmZW
+	qnZytJwwDOG0bdtE9maM0gSAyb1EwR7hEHWLnuH4A6SRK92Txc/gG4EnV0k3xMmqweZ9q5yzZN8
+	4ODlbqmpQIO9+e8cULddXaYkWb/wCz+nWy3uwr13imafDzV3HSiRtrSju7LGz/AT6t0Exy56eRq
+	wqR68cj8XfBLzyhwfmSmo6h9CKs9z37iiRx+p3oPOM+OySOeNvFyQDXvm93HR87KVxCF78ciCIt
+	PRePxRAOMtOJiMDUhgotr
+X-Received: by 2002:a17:902:7689:b0:2f4:f0f8:91a5 with SMTP id d9443c01a7336-2f4faf02b66mr2563315ad.7.1797262844261;
+        Mon, 14 Dec 2026 07:40:44 -0800 (PST)
 Received: from 24c857d0c3be.. ([122.51.212.64])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d614ebsm49280425ad.5.2026.12.14.07.40.31
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d614ebsm49280425ad.5.2026.12.14.07.40.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:40:36 -0800 (PST)
+        Mon, 14 Dec 2026 07:40:43 -0800 (PST)
 From: Zihan Xi <zihanx@nebusec.ai>
 To: netdev@vger.kernel.org,
 	linux-doc@vger.kernel.org
@@ -100,10 +100,12 @@ Cc: davem@davemloft.net,
 	rdunlap@infradead.org,
 	vega@nebusec.ai,
 	zihanx@nebusec.ai
-Subject: [PATCH net-next v3 0/2] kcm: bound message memory by send buffer
-Date: Mon, 14 Dec 2026 15:40:07 +0000
-Message-ID: <cover.1796951967.git.zihanx@nebusec.ai>
+Subject: [PATCH net-next v3 1/2] net: kcm: account retained message memory
+Date: Mon, 14 Dec 2026 15:40:08 +0000
+Message-ID: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796951967.git.zihanx@nebusec.ai>
+References: <cover.1796951967.git.zihanx@nebusec.ai>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,507 +117,775 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KCM message construction can retain page backing and skb metadata beyond
-what the current socket write-memory accounting charges. A non-root
-AF_KCM sender can trigger the issue without a TCP attachment or BPF
-program. This series accounts retained message memory against the
-per-socket send budget and documents the resulting transmit limit.
+Charge retained page backing and skb metadata while constructing KCM
+messages, and release the charge on send and error paths.
 
-An LLM was used to help create this patch.
+Use exact skb truesize values for admission and wait for the required
+write space instead of comparing an estimate with a signed value. Avoid
+charging a folio repeatedly within one message.
 
-This bug is tracked at: https://bugtracker.nebusec.ai/f/12034 (12034)
+Fixes: ab7ac4eb9832 ("kcm: Kernel Connection Multiplexor module")
+Reported-by: Vega <vega@nebusec.ai>
+Link: https://bugtracker.nebusec.ai/f/12034
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
+---
+ include/net/kcm.h |   3 +
+ net/kcm/kcmsock.c | 586 +++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 531 insertions(+), 58 deletions(-)
 
-Changes in v3:
-- Charge the backing folio once per message, rather than once per page
-  fragment from the same folio. Charge page-frag backing once per message.
-- Use exact skb truesize for admission and bound waits by the space needed.
-- Retry allocation after a bounded memory-pressure backoff, and recheck
-  the live SO_SNDBUF budget after a wait.
-- Document the per-message budget and the effect of a later SO_SNDBUF
-  reduction.
-
-Link to v2: https://lore.kernel.org/all/cover.1796043121.git.zihanx@nebusec.ai/
-
-Bug details:
-
-kcm_sendmsg() retains page fragments and skb metadata while building a
-KCM message. Charging only payload bytes lets fragmented messages retain
-more memory than their socket write-memory charge accounts for. The patch
-tracks page backing and skb truesize in the message, charging and
-uncharging it symmetrically as the message is built, sent, or discarded.
-The budget is per message against the KCM socket's SO_SNDBUF; shared page
-backing used by different messages can be charged once to each message.
-
-Reproducer:
-
-Build and boot the patched kernel with AF_KCM enabled in a 2-vCPU, 2-GB
-x86 QEMU guest. From a root guest shell, run the reproducer as UID 1001:
-
-    su -s /bin/sh test_user
-    id -u
-    gcc -O2 -Wall -Wextra -o kcm-mini-poc kcm-mini-poc.c
-    ./kcm-mini-poc
-
-`id -u` prints 1001. On the unpatched baseline, a 64-MiB SOCK_DGRAM send
-with requested SO_SNDBUF=4096 (effective 8192) returned 64 MiB; the
-following one-byte send returned EAGAIN. On v3, the 64-MiB send and the
-following one-byte send both returned EMSGSIZE. A one-byte send with
-requested SO_SNDBUF=32768 (effective 65536) returned 1.
-
-v3 reproducer output:
-
-    requested_sndbuf=4096 actual_sndbuf=8192 payload=67108864 first_send=-1 (Message too long)
-    second_send=-1 (Message too long)
-
-------BEGIN kcm-mini-poc.c------
-#define _GNU_SOURCE
-#include <errno.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <unistd.h>
-
-#ifndef AF_KCM
-#define AF_KCM 41
-#endif
-#ifndef KCMPROTO_CONNECTED
-#define KCMPROTO_CONNECTED 0
-#endif
-
-int main(void)
-{
-	const size_t size = 64 * 1024 * 1024;
-	int sndbuf = 4096, actual, fd;
-	char byte = 'x';
-	char *buf;
-	ssize_t sent;
-
-	fd = socket(AF_KCM, SOCK_DGRAM, KCMPROTO_CONNECTED);
-	if (fd < 0) {
-		perror("socket(AF_KCM)");
-		return 1;
-	}
-	if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &sndbuf, sizeof(sndbuf))) {
-		perror("setsockopt(SO_SNDBUF)");
-		return 1;
-	}
-	if (getsockopt(fd, SOL_SOCKET, SO_SNDBUF, &actual,
-		       &(socklen_t){ sizeof(actual) })) {
-		perror("getsockopt(SO_SNDBUF)");
-		return 1;
-	}
-	buf = mmap(NULL, size, PROT_READ | PROT_WRITE,
-		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	if (buf == MAP_FAILED) {
-		perror("mmap");
-		return 1;
-	}
-	memset(buf, 'x', size);
-	sent = send(fd, buf, size, MSG_DONTWAIT);
-	printf("requested_sndbuf=%d actual_sndbuf=%d payload=%zu first_send=%zd",
-	       sndbuf, actual, size, sent);
-	if (sent < 0)
-		printf(" (%s)", strerror(errno));
-	putchar('\n');
-
-	errno = 0;
-	sent = send(fd, &byte, sizeof(byte), MSG_DONTWAIT);
-	printf("second_send=%zd", sent);
-	if (sent < 0)
-		printf(" (%s)", strerror(errno));
-	putchar('\n');
-	close(fd);
-	munmap(buf, size);
-	return 0;
-}
-------END kcm-mini-poc.c------
-
-Additional runtime tests used the same KASAN-enabled 2-vCPU, 2-GB QEMU
-guest. The AF_KCM sender ran as UID 1001. Results:
-
-- SO_SNDBUF checks: requested 4096/effective 8192 rejected a 64-MiB
-  send with EMSGSIZE; requested 32768/effective 65536 accepted a
-  one-byte send.
-- With net.core.max_skb_frags=1, a 126-point splice sweep over requested
-  SO_SNDBUF values 2200..3200 passed the coalescing boundary: at 2528,
-  the first one-byte splice succeeded and the second returned EMSGSIZE;
-  at 2536, both succeeded.
-- A 64-KiB splice from a 2-MiB hugetlb folio succeeded with requested
-  SO_SNDBUF=2 MiB (effective 4 MiB) and net.core.wmem_max=4 MiB.
-- fail_page_alloc forced a page-allocation failure in the UID-1001
-  sender's page-frag refill path (min-order=0). With SO_SNDTIMEO=2 seconds,
-  it remained blocked after 500 ms, then returned EAGAIN after 2026 ms;
-  sk_sndbuf was moderated to 66496.
-- A second fail_page_alloc run reduced sk_sndbuf to 16864; the next
-  65536-byte send and subsequent one-byte append returned EMSGSIZE, and
-  zero-length MSG_EOR returned 0.
-
-The fail_page_alloc probes were run from a root guest shell. They set
-probability=100, interval=1, times=100, min-order=0,
-ignore-gfp-wait=N, task-filter=Y, then write 1 to
-/proc/<sender-pid>/make-it-fail. The sender drops to UID 1001 before
-creating the AF_KCM socket. Compile and run the probes from the guest:
-
-    gcc -O2 -Wall -Wextra -o pressure-wait-kcm pressure-wait-kcm.c
-    gcc -O2 -Wall -Wextra -o pressure-shrink-kcm pressure-shrink-kcm.c
-    ./pressure-wait-kcm
-    ./pressure-shrink-kcm
-
-For the coalescing sweep, set net.core.max_skb_frags=1 as root and run
-as test_user:
-
-    sysctl -w net.core.max_skb_frags=1
-    gcc -O2 -Wall -Wextra -o coalesce-boundary coalesce-boundary-poc-unprivileged.c
-    su -s /bin/sh test_user -c ./coalesce-boundary
-
-For the large-folio splice test, reserve two huge pages and raise the
-send-buffer maximum as root, then run the probe as test_user:
-
-    sysctl -w vm.nr_hugepages=2
-    sysctl -w net.core.wmem_max=4194304
-    gcc -O2 -Wall -Wextra -o large-folio-splice kcm-large-folio-splice.c
-    su -s /bin/sh test_user -c ./large-folio-splice
-
-The probe sources follow.
-
-------BEGIN pressure-wait-kcm.c------
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/kcm.h>
-#include <stdatomic.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <sys/time.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <unistd.h>
-#ifndef AF_KCM
-#define AF_KCM 41
-#endif
-#ifndef KCMPROTO_CONNECTED
-#define KCMPROTO_CONNECTED 0
-#endif
-struct shared {
- atomic_int ready, go, done;
- long queued, partial, blocked, append, eor;
- int err_queued, err_partial, err_blocked, err_append, err_eor;
- int sndbuf_before, sndbuf_after;
- long elapsed_ms;
-};
-static int write_file(const char *path, const char *value)
-{
- int fd = open(path, O_WRONLY); size_t n = strlen(value); int ret;
- if (fd < 0) return -1;
- ret = write(fd, value, n) == (ssize_t)n ? 0 : -1;
- close(fd); return ret;
-}
-static long read_num(const char *path)
-{
- char b[64] = {}; int fd = open(path, O_RDONLY); ssize_t n;
- if (fd < 0) return -1;
- n = read(fd, b, sizeof(b) - 1); close(fd);
- return n < 0 ? -1 : strtol(b, NULL, 10);
-}
-static int sndbuf(int fd)
-{
- int n = 0; socklen_t l = sizeof(n);
- return getsockopt(fd, SOL_SOCKET, SO_SNDBUF, &n, &l) ? -1 : n;
-}
-static void child(struct shared *s)
-{
- struct timeval tv = { .tv_sec = 2 };
- struct timespec a, b;
- char *buf = calloc(1, 180000);
- int fd;
- if (setuid(1001) || !buf) _exit(10);
- fd = socket(AF_KCM, SOCK_SEQPACKET, KCMPROTO_CONNECTED);
- if (fd < 0 || setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv))) _exit(11);
- s->sndbuf_before = sndbuf(fd);
- errno = 0; s->queued = send(fd, buf, 98304, MSG_EOR | MSG_BATCH); s->err_queued = errno;
- if (s->queued != 98304) _exit(12);
- errno = 0; s->partial = send(fd, buf + 98304, 32768, MSG_DONTWAIT); s->err_partial = errno;
- if (s->partial != 32768) _exit(13);
- atomic_store_explicit(&s->ready, 1, memory_order_release);
- while (!atomic_load_explicit(&s->go, memory_order_acquire)) usleep(1000);
- clock_gettime(CLOCK_MONOTONIC, &a);
- errno = 0; s->blocked = send(fd, buf + 131072, 32768, 0); s->err_blocked = errno;
- clock_gettime(CLOCK_MONOTONIC, &b);
- s->elapsed_ms = (b.tv_sec - a.tv_sec) * 1000 + (b.tv_nsec - a.tv_nsec) / 1000000;
- s->sndbuf_after = sndbuf(fd);
- errno = 0; s->append = send(fd, buf + 170000, 1, MSG_DONTWAIT); s->err_append = errno;
- errno = 0; s->eor = send(fd, NULL, 0, MSG_DONTWAIT | MSG_EOR); s->err_eor = errno;
- atomic_store_explicit(&s->done, 1, memory_order_release);
- close(fd); free(buf); _exit(0);
-}
-int main(void)
-{
- struct shared *s = mmap(NULL, sizeof(*s), PROT_READ|PROT_WRITE, MAP_SHARED|MAP_ANONYMOUS, -1, 0);
- pid_t pid; char path[80]; int status;
- if (s == MAP_FAILED) return 2;
- memset(s, 0, sizeof(*s)); pid = fork(); if (pid < 0) return 3; if (!pid) child(s);
- for (int i=0; i<5000 && !atomic_load(&s->ready); i++) usleep(1000);
- if (!atomic_load(&s->ready)) { kill(pid,SIGKILL); return 4; }
- snprintf(path, sizeof(path), "/proc/%d/make-it-fail", pid);
- if (write_file("/sys/kernel/debug/fail_page_alloc/probability", "100") ||
-     write_file("/sys/kernel/debug/fail_page_alloc/interval", "1") ||
-     write_file("/sys/kernel/debug/fail_page_alloc/times", "100") ||
-     write_file("/sys/kernel/debug/fail_page_alloc/min-order", "0") ||
-     write_file("/sys/kernel/debug/fail_page_alloc/ignore-gfp-wait", "N") ||
-     write_file("/sys/kernel/debug/fail_page_alloc/task-filter", "Y") || write_file(path, "1")) {
-  perror("configure fail_page_alloc"); kill(pid,SIGKILL); waitpid(pid,NULL,0); return 5;
+diff --git a/include/net/kcm.h b/include/net/kcm.h
+index d9c35e71ecea..3f34a117426f 100644
+--- a/include/net/kcm.h
++++ b/include/net/kcm.h
+@@ -49,6 +49,9 @@ struct kcm_tx_msg {
+ 	unsigned int sent;
+ 	unsigned int frag_offset;
+ 	unsigned int msg_flags;
++	unsigned int sndbuf;
++	/* Payload, skb metadata and conservative page backing charge. */
++	int wmem_charge;
+ 	bool started_tx;
+ 	struct sk_buff *frag_skb;
+ 	struct sk_buff *last_skb;
+diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
+index ca789812124e..bbb5fdf4a15d 100644
+--- a/net/kcm/kcmsock.c
++++ b/net/kcm/kcmsock.c
+@@ -13,10 +13,12 @@
+ #include <linux/filter.h>
+ #include <linux/in.h>
+ #include <linux/kernel.h>
++#include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/net.h>
+ #include <linux/netdevice.h>
+ #include <linux/poll.h>
++#include <linux/random.h>
+ #include <linux/rculist.h>
+ #include <linux/skbuff.h>
+ #include <linux/socket.h>
+@@ -28,6 +30,7 @@
+ #include <linux/uio.h>
+ 
+ #include <net/kcm.h>
++#include <net/hotdata.h>
+ #include <net/netns/generic.h>
+ #include <net/sock.h>
+ #include <net/tcp.h>
+@@ -50,6 +53,195 @@ static inline struct kcm_tx_msg *kcm_tx_msg(struct sk_buff *skb)
+ 	return (struct kcm_tx_msg *)skb->cb;
  }
- atomic_store_explicit(&s->go, 1, memory_order_release);
- usleep(500000);
- printf("sender_still_waiting_after_500ms=%d\n", !atomic_load(&s->done));
- for (int i=0; i<5000 && !atomic_load(&s->done); i++) usleep(1000);
- write_file("/sys/kernel/debug/fail_page_alloc/task-filter", "N");
- write_file("/sys/kernel/debug/fail_page_alloc/probability", "0");
- waitpid(pid, &status, 0);
- printf("uid=1001 sndbuf_before=%d queued_batch=%ld partial_before_pressure=%ld\n",s->sndbuf_before,s->queued,s->partial);
- printf("pressure_send=%ld errno=%d (%s) elapsed_ms=%ld sndbuf_after=%d\n",s->blocked,s->err_blocked,strerror(s->err_blocked),s->elapsed_ms,s->sndbuf_after);
- printf("append_after_pressure=%ld errno=%d (%s) zero_eor_after_pressure=%ld errno=%d (%s)\n",s->append,s->err_append,strerror(s->err_append),s->eor,s->err_eor,strerror(s->err_eor));
- printf("child_status=%d fail_times_remaining=%ld\n",WIFEXITED(status)?WEXITSTATUS(status):-1,read_num("/sys/kernel/debug/fail_page_alloc/times"));
- return 0;
-}
-------END pressure-wait-kcm.c------
-
-------BEGIN pressure-shrink-kcm.c------
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/kcm.h>
-#include <stdatomic.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <sys/wait.h>
-#include <sys/types.h>
-#include <unistd.h>
-#ifndef AF_KCM
-#define AF_KCM 41
-#endif
-#ifndef KCMPROTO_CONNECTED
-#define KCMPROTO_CONNECTED 0
-#endif
-struct shared { atomic_int ready, go, done; long first, second, append, eor; int err_first, err_second, err_append, sndbuf0, sndbuf1, sndbuf2; };
-static int write_file(const char *path, const char *value) { int fd=open(path,O_WRONLY); size_t n=strlen(value); if(fd<0)return -1; int r=write(fd,value,n)==(ssize_t)n?0:-1; close(fd); return r; }
-static long read_num(const char *path) { char b[64]={0}; int fd=open(path,O_RDONLY); if(fd<0)return -1; ssize_t n=read(fd,b,sizeof(b)-1); close(fd); return n<0?-1:strtol(b,NULL,10); }
-static void report(const char *s, long v, int e) { printf("%s=%ld errno=%d (%s)\n",s,v,e,strerror(e)); }
-static int getsnd(int fd) { int n=0; socklen_t l=sizeof(n); return getsockopt(fd,SOL_SOCKET,SO_SNDBUF,&n,&l)?-1:n; }
-static void child(struct shared *s) {
- if(setuid(1001)) _exit(9);
- int fd; char *buf=malloc(131072); if(!buf) _exit(10); memset(buf,0x5a,131072);
- fd=socket(AF_KCM,SOCK_SEQPACKET,KCMPROTO_CONNECTED); if(fd<0) _exit(11);
- if(fcntl(fd,F_SETFL,O_NONBLOCK)) _exit(12);
- s->sndbuf0=getsnd(fd);
- errno=0; s->first=send(fd,buf,32768,MSG_DONTWAIT); s->err_first=errno;
- atomic_store_explicit(&s->ready,1,memory_order_release);
- while(!atomic_load_explicit(&s->go,memory_order_acquire)) usleep(1000);
- errno=0; s->second=send(fd,buf+32768,65536,MSG_DONTWAIT); s->err_second=errno;
- s->sndbuf1=getsnd(fd);
- errno=0; s->append=send(fd,buf+98304,1,MSG_DONTWAIT); s->err_append=errno; s->sndbuf2=getsnd(fd);
- errno=0; s->eor=send(fd,NULL,0,MSG_DONTWAIT|MSG_EOR); report("zero_eor_after_pressure",s->eor,errno);
- atomic_store_explicit(&s->done,1,memory_order_release); close(fd); free(buf); _exit(0);
-}
-int main(void) {
- struct shared *s=mmap(NULL,sizeof(*s),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0); pid_t pid; int st; char path[96];
- if (s == MAP_FAILED) return 2;
- memset(s, 0, sizeof(*s));
- pid = fork();
- if (pid < 0) return 3;
- if (!pid) child(s);
- for(int i=0;i<5000&&!atomic_load(&s->ready);i++)usleep(1000);
- if(!atomic_load(&s->ready)){kill(pid,SIGKILL);return 4;}
- snprintf(path,sizeof(path),"/proc/%d/make-it-fail",pid);
- printf("child_pid=%d sndbuf_before=%d first=%ld errno=%d (%s)\n",pid,s->sndbuf0,s->first,s->err_first,strerror(s->err_first));
- if(s->first!=32768){kill(pid,SIGKILL);return 5;}
- if(write_file("/sys/kernel/debug/fail_page_alloc/probability","100")||write_file("/sys/kernel/debug/fail_page_alloc/interval","1")||write_file("/sys/kernel/debug/fail_page_alloc/times","100")||write_file("/sys/kernel/debug/fail_page_alloc/min-order","0")||write_file("/sys/kernel/debug/fail_page_alloc/ignore-gfp-wait","N")||write_file("/sys/kernel/debug/fail_page_alloc/task-filter","Y")||write_file(path,"1")){perror("configure fail_page_alloc");kill(pid,SIGKILL);waitpid(pid,NULL,0);return 6;}
- atomic_store_explicit(&s->go,1,memory_order_release);
- for(int i=0;i<5000&&!atomic_load(&s->done);i++)usleep(1000);
- write_file(path,"0"); write_file("/sys/kernel/debug/fail_page_alloc/probability","0"); write_file("/sys/kernel/debug/fail_page_alloc/task-filter","N");
- printf("send_after_forced_refill_failure=%ld errno=%d (%s) sndbuf_after=%d\n",s->second,s->err_second,strerror(s->err_second),s->sndbuf1);
- printf("append_after_shrink=%ld errno=%d (%s) zero_eor=%ld sndbuf_after_append=%d\n",s->append,s->err_append,strerror(s->err_append),s->eor,s->sndbuf2);
- waitpid(pid,&st,0); printf("child_status=%d fail_times_remaining=%ld\n",WIFEXITED(st)?WEXITSTATUS(st):-1,read_num("/sys/kernel/debug/fail_page_alloc/times")); return 0;
-}
-------END pressure-shrink-kcm.c------
-
-The coalescing and large-folio splice probe sources follow.
-
-------BEGIN coalesce-boundary-poc-unprivileged.c------
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/kcm.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <sys/uio.h>
-#include <unistd.h>
-
-#ifndef AF_KCM
-#define AF_KCM 41
-#endif
-#ifndef KCMPROTO_CONNECTED
-#define KCMPROTO_CONNECTED 0
-#endif
-
-static void try_budget(char *page, int sndbuf)
-{
-	struct iovec iov = { .iov_base = page, .iov_len = 2 };
-	int p[2] = { -1, -1 }, fd = -1;
-	ssize_t vm, first = -1, second = -1;
-	int first_errno = 0, second_errno = 0;
-
-	if (pipe(p))
-		goto out;
-	vm = vmsplice(p[1], &iov, 1, 0);
-	if (vm != 2)
-		goto out;
-	fd = socket(AF_KCM, SOCK_DGRAM, KCMPROTO_CONNECTED);
-	if (fd < 0 || setsockopt(fd, SOL_SOCKET, SO_SNDBUF,
-				 &sndbuf, sizeof(sndbuf)))
-		goto out;
-
-	errno = 0;
-	first = splice(p[0], NULL, fd, NULL, 1, SPLICE_F_MORE);
-	first_errno = errno;
-	if (first == 1) {
-		errno = 0;
-		second = splice(p[0], NULL, fd, NULL, 1, 0);
-		second_errno = errno;
-	}
-	printf("sndbuf_request=%d first=%zd first_errno=%d second=%zd second_errno=%d\n",
-	       sndbuf, first, first_errno, second, second_errno);
-out:
-	if (fd >= 0)
-		close(fd);
-	if (p[0] >= 0)
-		close(p[0]);
-	if (p[1] >= 0)
-		close(p[1]);
-}
-
-int main(void)
-{
-	char *page = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
-			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	int sndbuf;
-
-	if (page == MAP_FAILED) {
-		perror("mmap");
-		return 1;
-	}
-	memset(page, 0x5a, 4096);
-	for (sndbuf = 2200; sndbuf <= 3200; sndbuf += 8)
-		try_budget(page, sndbuf);
-	munmap(page, 4096);
-	return 0;
-}
-------END coalesce-boundary-poc-unprivileged.c------
-
-------BEGIN kcm-large-folio-splice.c------
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/socket.h>
-#include <sys/uio.h>
-#include <unistd.h>
-
-#ifndef AF_KCM
-#define AF_KCM 41
-#endif
-#ifndef KCMPROTO_CONNECTED
-#define KCMPROTO_CONNECTED 0
-#endif
-
-int main(void)
-{
-	const size_t folio_size = 2 * 1024 * 1024;
-	const size_t len = 64 * 1024;
-	int pipefd[2], fd, sndbuf = 2 * 1024 * 1024, actual;
-	char *folio;
-	ssize_t n, sent;
-	socklen_t olen = sizeof(actual);
-
-	folio = mmap(NULL, folio_size, PROT_READ | PROT_WRITE,
-		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
-	if (folio == MAP_FAILED) {
-		perror("mmap(MAP_HUGETLB)");
-		return 1;
-	}
-	memset(folio, 'x', len);
-	if (pipe(pipefd)) {
-		perror("pipe");
-		return 1;
-	}
-	{
-		struct iovec iov = { .iov_base = folio, .iov_len = len };
-		n = vmsplice(pipefd[1], &iov, 1, 0);
-	}
-	if (n != (ssize_t)len) {
-		fprintf(stderr, "vmsplice=%zd errno=%d (%s)\n", n, errno,
-			strerror(errno));
-		return 1;
-	}
-	fd = socket(AF_KCM, SOCK_DGRAM, KCMPROTO_CONNECTED);
-	if (fd < 0) {
-		perror("socket(AF_KCM)");
-		return 1;
-	}
-	if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &sndbuf, sizeof(sndbuf))) {
-		perror("setsockopt(SO_SNDBUF)");
-		return 1;
-	}
-	if (getsockopt(fd, SOL_SOCKET, SO_SNDBUF, &actual, &olen)) {
-		perror("getsockopt(SO_SNDBUF)");
-		return 1;
-	}
-	sent = splice(pipefd[0], NULL, fd, NULL, len, 0);
-	printf("uid=%d folio_size=%zu payload=%zu requested_sndbuf=%d actual_sndbuf=%d splice=%zd",
-	       getuid(), folio_size, len, sndbuf, actual, sent);
-	if (sent < 0)
-		printf(" errno=%d (%s)", errno, strerror(errno));
-	putchar('\n');
-	close(fd);
-	close(pipefd[0]);
-	close(pipefd[1]);
-	munmap(folio, folio_size);
-	return 0;
-}
-------END kcm-large-folio-splice.c------
-
-The tested image reported 7.4.0-rc5-gaa2fb7397b6e; its KCM source
-matches this series, and CONFIG_KASAN=y was enabled. The post-test dmesg
-scan found no KASAN report, BUG, Oops, or kernel panic; it showed the
-expected fail_page_alloc traces from the two targeted sender processes.
-
-Best regards,
-Zihan Xi
-
-Zihan Xi (2):
-  net: kcm: account retained message memory
-  net: kcm: document transmit memory budget
-
- Documentation/networking/kcm.rst |  15 +
- include/net/kcm.h                |   3 +
- net/kcm/kcmsock.c                | 586 ++++++++++++++++++++++++++++---
- 3 files changed, 546 insertions(+), 58 deletions(-)
-
-
-base-commit: 9bdf19a2c2479b79c9d11a5390d793f57287cd12
+ 
++/* Return true when @head already retains a fragment from @folio. */
++static bool kcm_skb_has_folio(const struct sk_buff *head,
++			      const struct folio *folio)
++{
++	const struct sk_buff *skb, *frag;
++	int i;
++
++	for (skb = head; skb; skb = skb->next) {
++		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
++			if (page_folio(skb_frag_page(&skb_shinfo(skb)->frags[i])) ==
++			    folio)
++				return true;
++
++		skb_walk_frags(skb, frag)
++			if (kcm_skb_has_folio(frag, folio))
++				return true;
++	}
++
++	return false;
++}
++
++static size_t kcm_page_backing_charge(const struct sk_buff *head,
++				      struct page *page, size_t len)
++{
++	struct folio *folio = page_folio(page);
++
++	if (kcm_skb_has_folio(head, folio))
++		return 0;
++
++	/* A page reference pins the entire folio, regardless of @len. */
++	return folio_size(folio) - len;
++}
++
++static size_t kcm_pfrag_backing_charge(const struct sk_buff *head,
++				       const struct page_frag *pfrag,
++				       size_t len)
++{
++	if (kcm_skb_has_folio(head, page_folio(pfrag->page)) ||
++	    pfrag->offset >= pfrag->size ||
++	    len > pfrag->size - pfrag->offset)
++		return 0;
++
++	/* The retained reference pins the whole page-frag allocation. */
++	return pfrag->size - len;
++}
++
++static bool kcm_wmem_charge(struct sock *sk, struct kcm_tx_msg *txm,
++			    size_t charge)
++{
++	int space = sk_stream_wspace(sk);
++
++	if (txm->wmem_charge < 0 || charge > INT_MAX ||
++	    charge > INT_MAX - txm->wmem_charge ||
++	    space < 0 || charge > (size_t)space ||
++	    txm->wmem_charge > txm->sndbuf ||
++	    charge > txm->sndbuf - txm->wmem_charge ||
++	    !sk_wmem_schedule(sk, (int)charge))
++		return false;
++
++	sk_wmem_queued_add(sk, (int)charge);
++	sk_mem_charge(sk, (int)charge);
++	txm->wmem_charge += (int)charge;
++	return true;
++}
++
++static void kcm_wmem_uncharge(struct sock *sk, struct kcm_tx_msg *txm,
++			      int charge)
++{
++	sk_wmem_queued_add(sk, -charge);
++	sk_mem_uncharge(sk, charge);
++	txm->wmem_charge -= charge;
++}
++
++static void kcm_wmem_uncharge_msg(struct sock *sk, struct sk_buff *head)
++{
++	struct kcm_tx_msg *txm = kcm_tx_msg(head);
++
++	kcm_wmem_uncharge(sk, txm, txm->wmem_charge);
++}
++
++static int kcm_alloc_frag_skb(struct sock *sk, struct sk_buff *head,
++			      struct sk_buff **skb,
++			      struct sk_buff **frag_prev,
++			      size_t *min_space)
++{
++	struct sk_buff *tskb;
++	int space;
++
++	tskb = alloc_skb(0, sk->sk_allocation);
++	if (!tskb)
++		return -ENOMEM;
++	*min_space = tskb->truesize;
++	if (kcm_tx_msg(head)->wmem_charge > kcm_tx_msg(head)->sndbuf ||
++	    *min_space > kcm_tx_msg(head)->sndbuf -
++			   kcm_tx_msg(head)->wmem_charge) {
++		kfree_skb(tskb);
++		return -EMSGSIZE;
++	}
++	space = sk_stream_wspace(sk);
++	if (space < 0 || (size_t)space < *min_space) {
++		kfree_skb(tskb);
++		return -EAGAIN;
++	}
++	if (!kcm_wmem_charge(sk, kcm_tx_msg(head), tskb->truesize)) {
++		kfree_skb(tskb);
++		return -ENOMEM;
++	}
++
++	if (head == *skb)
++		skb_shinfo(head)->frag_list = tskb;
++	else
++		(*skb)->next = tskb;
++
++	*frag_prev = *skb;
++	*skb = tskb;
++	tskb->ip_summed = CHECKSUM_UNNECESSARY;
++
++	return 0;
++}
++
++static ssize_t kcm_splice_from_iter(struct sock *sk, struct sk_buff *head,
++				    struct kcm_tx_msg *txm, struct sk_buff *skb,
++				    struct iov_iter *iter, size_t maxsize,
++				    size_t *min_space)
++{
++	struct page *page, **pages = &page;
++	unsigned int frag_limit = READ_ONCE(net_hotdata.sysctl_max_skb_frags);
++	bool pin = iov_iter_extract_will_pin(iter);
++	size_t off, charge, part;
++	ssize_t len;
++	int i, err, space;
++
++	len = iov_iter_extract_pages(iter, &pages, maxsize, 1, 0, &off);
++	if (len <= 0)
++		return len ?: -EIO;
++
++	if (WARN_ON_ONCE(!sendpage_ok(page))) {
++		err = -EIO;
++		goto revert;
++	}
++
++	part = min_t(size_t, PAGE_SIZE - off, len);
++	i = skb_shinfo(skb)->nr_frags;
++	charge = part;
++	if (!skb_can_coalesce(skb, i, page, off)) {
++		if (i >= frag_limit) {
++			err = -E2BIG;
++			goto revert;
++		}
++		charge = kcm_page_backing_charge(head, page, part);
++		charge += part;
++	}
++
++	if (txm->wmem_charge > txm->sndbuf ||
++	    charge > txm->sndbuf - txm->wmem_charge) {
++		err = -EMSGSIZE;
++		goto revert;
++	}
++	space = sk_stream_wspace(sk);
++	if (space < 0 || charge > (size_t)space) {
++		*min_space = charge;
++		err = -EAGAIN;
++		goto revert;
++	}
++	if (!kcm_wmem_charge(sk, txm, charge)) {
++		err = -ENOMEM;
++		goto revert;
++	}
++
++	err = skb_append_pagefrags(skb, page, off, part, frag_limit);
++	if (err < 0) {
++		kcm_wmem_uncharge(sk, txm, charge);
++		if (err == -EMSGSIZE)
++			err = -E2BIG;
++		goto revert;
++	}
++
++	skb_len_add(skb, part);
++	if (pin)
++		unpin_user_page(page);
++	return part;
++
++revert:
++	if (pin)
++		unpin_user_page(page);
++	iov_iter_revert(iter, len);
++	return err;
++}
++
+ static void report_csk_error(struct sock *csk, int err)
+ {
+ 	csk->sk_err = EPIPE;
+@@ -694,7 +886,7 @@ static int kcm_write_msgs(struct kcm_sock *kcm)
+ 		}
+ 
+ 		/* Successfully sent the whole packet, account for it. */
+-		sk->sk_wmem_queued -= txm->sent;
++		kcm_wmem_uncharge_msg(sk, head);
+ 		total_sent += txm->sent;
+ 		skb_dequeue(&sk->sk_write_queue);
+ 		kfree_skb(head);
+@@ -750,12 +942,119 @@ static void kcm_push(struct kcm_sock *kcm)
+ 		kcm_write_msgs(kcm);
+ }
+ 
++static bool kcm_stream_has_space(struct sock *sk, size_t min_space)
++{
++	int space = sk_stream_wspace(sk);
++
++	return space >= 0 && (size_t)space >= min_space;
++}
++
++/* Wait for space without sleeping forever if sndbuf shrinks below head. */
++static int kcm_wait_memory(struct sock *sk, long *timeo_p,
++			   struct sk_buff *head, size_t min_space,
++			   bool memory_failure)
++{
++	int ret, err = 0;
++	long vm_wait = 0;
++	long current_timeo = *timeo_p;
++	DEFINE_WAIT_FUNC(wait, woken_wake_function);
++	struct kcm_tx_msg *txm = head ? kcm_tx_msg(head) : NULL;
++
++	if (memory_failure) {
++		vm_wait = get_random_u32_below(HZ / 5) + 2;
++		current_timeo = min_t(long, current_timeo, vm_wait);
++	}
++
++	add_wait_queue(sk_sleep(sk), &wait);
++	while (1) {
++		int space = sk_stream_wspace(sk);
++		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
++
++		sk_set_bit(SOCKWQ_ASYNC_NOSPACE, sk);
++
++		if (READ_ONCE(sk->sk_err)) {
++			err = -sock_error(sk);
++			if (!err)
++				err = -EPIPE;
++			goto out;
++		}
++		if (sk->sk_shutdown & SEND_SHUTDOWN)
++			goto do_error;
++		if (!*timeo_p)
++			goto do_eagain;
++		if (signal_pending(current))
++			goto do_interrupted;
++		sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
++		if ((!memory_failure || !vm_wait) && space >= 0 &&
++		    (size_t)space >= min_space)
++			break;
++		if (!txm ? min_space > sndbuf :
++		    txm->wmem_charge > sndbuf ||
++		    min_space > sndbuf - txm->wmem_charge) {
++			err = -EMSGSIZE;
++			break;
++		}
++		if (memory_failure && !vm_wait)
++			break;
++
++		sk_set_nospace(sk);
++		sk->sk_write_pending++;
++		{
++			long wait_timeo = current_timeo;
++
++		ret = sk_wait_event(sk, &current_timeo,
++				    READ_ONCE(sk->sk_err) ||
++				    (READ_ONCE(sk->sk_shutdown) & SEND_SHUTDOWN) ||
++				    (!memory_failure &&
++				     kcm_stream_has_space(sk, min_space)),
++				    &wait);
++			if (memory_failure) {
++				long elapsed = wait_timeo - current_timeo;
++
++				vm_wait = 0;
++				if (*timeo_p != MAX_SCHEDULE_TIMEOUT) {
++					*timeo_p -= elapsed;
++					if (*timeo_p < 0)
++						*timeo_p = 0;
++				}
++			} else {
++				*timeo_p = current_timeo;
++			}
++		}
++		sk->sk_write_pending--;
++		if (ret < 0 || sock_flag(sk, SOCK_DEAD))
++			goto do_error;
++		if (!txm ? min_space > READ_ONCE(sk->sk_sndbuf) :
++		    txm->wmem_charge > READ_ONCE(sk->sk_sndbuf) ||
++		    min_space > READ_ONCE(sk->sk_sndbuf) - txm->wmem_charge) {
++			err = -EMSGSIZE;
++			break;
++		}
++	}
++	goto out;
++
++do_error:
++	err = -EPIPE;
++	goto out;
++do_eagain:
++	sk_set_nospace(sk);
++	err = -EAGAIN;
++	goto out;
++do_interrupted:
++	err = sock_intr_errno(*timeo_p);
++out:
++	if (!sock_flag(sk, SOCK_DEAD))
++		remove_wait_queue(sk_sleep(sk), &wait);
++	return err;
++}
++
+ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ {
+ 	struct sock *sk = sock->sk;
+ 	struct kcm_sock *kcm = kcm_sk(sk);
+ 	struct sk_buff *skb = NULL, *head = NULL, *frag_prev = NULL;
+-	size_t copy, copied = 0;
++	size_t copy, copied = 0, sndbuf, skb_charge;
++	int wmem_queued;
+ 	long timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
+ 	int eor = (sock->type == SOCK_DGRAM) ?
+ 		  !(msg->msg_flags & MSG_MORE) : !!(msg->msg_flags & MSG_EOR);
+@@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 	/* Per tcp_sendmsg this should be in poll */
+ 	sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
+ 
+-	if (sk->sk_err)
+-		goto out_error;
+-
+ 	if (kcm->seq_skb) {
+ 		/* Previously opened message */
+ 		head = kcm->seq_skb;
+ 		skb = kcm_tx_msg(head)->last_skb;
+-		goto start;
++		sndbuf = kcm_tx_msg(head)->sndbuf;
+ 	}
+ 
+-	/* Call the sk_stream functions to manage the sndbuf mem. */
+-	if (!sk_stream_memory_free(sk)) {
+-		kcm_push(kcm);
+-		sk_set_nospace(sk);
+-		err = sk_stream_wait_memory(sk, &timeo);
+-		if (err)
++	if (sk->sk_err)
++		goto out_error;
++
++	if (head) {
++		struct kcm_tx_msg *txm = kcm_tx_msg(head);
++
++		/* Do not let a message grow beyond its original sndbuf limit. */
++		if (msg_data_left(msg) &&
++		    (txm->wmem_charge > sndbuf ||
++		     msg_data_left(msg) > sndbuf - txm->wmem_charge)) {
++			err = -EMSGSIZE;
+ 			goto out_error;
++		}
++		goto start;
++	}
++
++	sndbuf = READ_ONCE(sk->sk_sndbuf);
++	if (msg_data_left(msg) > sndbuf) {
++		err = -EMSGSIZE;
++		goto out_error;
+ 	}
+ 
+ 	if (msg_data_left(msg)) {
+-		/* New message, alloc head skb */
+-		head = alloc_skb(0, sk->sk_allocation);
+-		while (!head) {
+-			kcm_push(kcm);
+-			err = sk_stream_wait_memory(sk, &timeo);
++		for (;;) {
++			int space;
++
++			head = alloc_skb(0, sk->sk_allocation);
++			if (!head) {
++				err = kcm_wait_memory(sk, &timeo, NULL,
++						      SKB_TRUESIZE(0), true);
++				if (err)
++					goto out_error;
++				continue;
++			}
++
++			sndbuf = READ_ONCE(sk->sk_sndbuf);
++			skb_charge = head->truesize;
++			if (msg_data_left(msg) > sndbuf ||
++			    skb_charge > sndbuf - msg_data_left(msg)) {
++				kfree_skb(head);
++				head = NULL;
++				err = -EMSGSIZE;
++				goto out_error;
++			}
++
++			space = sk_stream_wspace(sk);
++			if (space >= 0 && (size_t)space >= skb_charge)
++				goto charge_head;
++
++			kfree_skb(head);
++			head = NULL;
++			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
+ 			if (err)
+ 				goto out_error;
++			continue;
+ 
+-			head = alloc_skb(0, sk->sk_allocation);
++charge_head:
++			kcm_tx_msg(head)->sndbuf = sndbuf;
++			kcm_tx_msg(head)->wmem_charge = 0;
++			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
++				break;
++
++			kfree_skb(head);
++			head = NULL;
++			err = sk_stream_wait_memory(sk, &timeo);
++			if (err)
++				goto out_error;
+ 		}
+ 
+ 		skb = head;
+@@ -809,65 +1153,129 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ start:
+ 	while (msg_data_left(msg)) {
+ 		bool merge = true;
++		bool splice = msg->msg_flags & MSG_SPLICE_PAGES;
+ 		int i = skb_shinfo(skb)->nr_frags;
+-		struct page_frag *pfrag = sk_page_frag(sk);
+-
+-		if (!sk_page_frag_refill(sk, pfrag))
+-			goto wait_for_memory;
+-
+-		if (!skb_can_coalesce(skb, i, pfrag->page,
+-				      pfrag->offset)) {
+-			if (i == MAX_SKB_FRAGS) {
+-				struct sk_buff *tskb;
++		struct page_frag *pfrag = NULL;
++		struct kcm_tx_msg *txm = kcm_tx_msg(head);
++		int space, msg_space;
++		size_t min_space = 1;
++		unsigned int frag_limit = MAX_SKB_FRAGS;
+ 
+-				tskb = alloc_skb(0, sk->sk_allocation);
+-				if (!tskb)
+-					goto wait_for_memory;
++		if (txm->wmem_charge >= txm->sndbuf ||
++		    txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++		space = sk_stream_wspace(sk);
++		if (space <= 0)
++			goto wait_for_space;
++		msg_space = txm->sndbuf - txm->wmem_charge;
++
++		if (splice) {
++			frag_limit = READ_ONCE(net_hotdata.sysctl_max_skb_frags);
++			if (!frag_limit) {
++				err = -EMSGSIZE;
++				goto out_error;
++			}
++		} else {
++			pfrag = sk_page_frag(sk);
+ 
+-				if (head == skb)
+-					skb_shinfo(head)->frag_list = tskb;
+-				else
+-					skb->next = tskb;
++			if (!sk_page_frag_refill(sk, pfrag))
++				goto wait_for_memory;
+ 
+-				frag_prev = skb;
+-				skb = tskb;
+-				skb->ip_summed = CHECKSUM_UNNECESSARY;
+-				continue;
++			/* Refill may have moderated sk_sndbuf. */
++			space = sk_stream_wspace(sk);
++			if (space <= 0)
++				goto wait_for_space;
++			if (txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
++				err = -EMSGSIZE;
++				goto out_error;
+ 			}
+-			merge = false;
++			msg_space = txm->sndbuf - txm->wmem_charge;
++
++			merge = skb_can_coalesce(skb, i, pfrag->page,
++						 pfrag->offset);
+ 		}
+ 
+-		if (msg->msg_flags & MSG_SPLICE_PAGES) {
+-			copy = msg_data_left(msg);
+-			if (!sk_wmem_schedule(sk, copy))
++		if (!splice && !merge && i == MAX_SKB_FRAGS) {
++			err = kcm_alloc_frag_skb(sk, head, &skb, &frag_prev,
++						 &min_space);
++			if (err == -EMSGSIZE)
++				goto out_error;
++			if (err == -EAGAIN)
++				goto wait_for_space;
++			if (err < 0)
+ 				goto wait_for_memory;
++			continue;
++		}
+ 
+-			err = skb_splice_from_iter(skb, &msg->msg_iter, copy);
+-			if (err < 0) {
++		if (splice) {
++			size_t budget = min_t(size_t, space, msg_space);
++
++			copy = min(msg_data_left(msg), budget);
++			err = kcm_splice_from_iter(sk, head, txm, skb,
++						   &msg->msg_iter, copy,
++						   &min_space);
++			if (err == -E2BIG) {
++				err = kcm_alloc_frag_skb(sk, head, &skb, &frag_prev,
++							 &min_space);
+ 				if (err == -EMSGSIZE)
++					goto out_error;
++				if (err == -EAGAIN)
++					goto wait_for_space;
++				if (err < 0)
+ 					goto wait_for_memory;
+-				goto out_error;
++				continue;
+ 			}
++			if (err == -EAGAIN)
++				goto wait_for_space;
++			if (err == -ENOMEM)
++				goto wait_for_memory;
++			if (err < 0)
++				goto out_error;
+ 
+ 			copy = err;
+ 			skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
+-			sk_wmem_queued_add(sk, copy);
+-			sk_mem_charge(sk, copy);
+ 
+ 			if (head != skb)
+ 				head->truesize += copy;
+ 		} else {
+-			copy = min_t(int, msg_data_left(msg),
++			size_t padding = 0;
++
++			copy = min_t(size_t, msg_data_left(msg),
+ 				     pfrag->size - pfrag->offset);
+-			if (!sk_wmem_schedule(sk, copy))
++			if (!merge) {
++				padding = kcm_pfrag_backing_charge(head, pfrag, copy);
++				if (padding > msg_space || copy > msg_space - padding) {
++					err = -EMSGSIZE;
++					goto out_error;
++				}
++				min_space = padding + copy;
++				if (space < 0 || (size_t)space < min_space)
++					goto wait_for_space;
++				if (padding &&
++				    !kcm_wmem_charge(sk, txm, padding))
++					goto wait_for_memory;
++			} else {
++				copy = min_t(size_t, copy, space);
++				copy = min_t(size_t, copy, msg_space);
++			}
++			if (!sk_wmem_schedule(sk, copy)) {
++				if (padding)
++					kcm_wmem_uncharge(sk, txm, padding);
+ 				goto wait_for_memory;
++			}
+ 
+ 			err = skb_copy_to_page_nocache(sk, &msg->msg_iter, skb,
+ 						       pfrag->page,
+ 						       pfrag->offset,
+ 						       copy);
+-			if (err)
++			if (err) {
++				if (padding)
++					kcm_wmem_uncharge(sk, txm, padding);
+ 				goto out_error;
++			}
++			txm->wmem_charge += copy;
+ 
+ 			/* Update the skb. */
+ 			if (merge) {
+@@ -890,9 +1298,57 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 		continue;
+ 
++wait_for_space:
++		kcm_push(kcm);
++		space = sk_stream_wspace(sk);
++		if (space > 0 && (size_t)space >= min_space)
++			goto start;
++		if (kcm_tx_msg(head)->wmem_charge > kcm_tx_msg(head)->sndbuf ||
++		    min_space > kcm_tx_msg(head)->sndbuf -
++				   kcm_tx_msg(head)->wmem_charge) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++		if (kcm_tx_msg(head)->wmem_charge >= READ_ONCE(sk->sk_sndbuf) ||
++		    min_space > READ_ONCE(sk->sk_sndbuf) -
++				   kcm_tx_msg(head)->wmem_charge) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++		if (head &&
++		    READ_ONCE(sk->sk_wmem_queued) <=
++				kcm_tx_msg(head)->wmem_charge) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++
++		/* The unfinished message cannot make its own space available. */
++		if (head && msg_data_left(msg) &&
++		    kcm_tx_msg(head)->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++		err = kcm_wait_memory(sk, &timeo, head, min_space, false);
++		if (err)
++			goto out_error;
++		goto start;
++
+ wait_for_memory:
++		wmem_queued = READ_ONCE(sk->sk_wmem_queued);
+ 		kcm_push(kcm);
+-		err = sk_stream_wait_memory(sk, &timeo);
++		/* A synchronous push may have already restored write space. */
++		if (wmem_queued > READ_ONCE(sk->sk_wmem_queued))
++			goto start;
++
++		/* sndbuf can shrink while page-frag allocation moderates it. */
++		if (!head ? min_space > READ_ONCE(sk->sk_sndbuf) :
++		    kcm_tx_msg(head)->wmem_charge > READ_ONCE(sk->sk_sndbuf) ||
++		    min_space > READ_ONCE(sk->sk_sndbuf) -
++			   kcm_tx_msg(head)->wmem_charge) {
++			err = -EMSGSIZE;
++			goto out_error;
++		}
++		err = kcm_wait_memory(sk, &timeo, head, min_space, true);
+ 		if (err)
+ 			goto out_error;
+ 	}
+@@ -939,10 +1395,10 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ out_error:
+ 	kcm_push(kcm);
+ 
+-	/* When MAX_SKB_FRAGS was reached, a new skb was allocated and
+-	 * linked into the frag_list before data copy. If the copy
+-	 * subsequently failed, this skb has zero frags. Remove it from
+-	 * the frag_list to prevent kcm_write_msgs from later hitting
++	/* When the skb fragment limit was reached, a new skb was allocated
++	 * and linked into the frag_list before copying or splicing data. If
++	 * that operation failed, the skb has zero frags. Remove it from the
++	 * frag_list to prevent kcm_write_msgs from later hitting
+ 	 * WARN_ON(!skb_shinfo(skb)->nr_frags).
+ 	 */
+ 	if (frag_prev && !skb_shinfo(skb)->nr_frags) {
+@@ -950,6 +1406,7 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 			skb_shinfo(head)->frag_list = NULL;
+ 		else
+ 			frag_prev->next = NULL;
++		kcm_wmem_uncharge(sk, kcm_tx_msg(head), skb->truesize);
+ 		kfree_skb(skb);
+ 		/* Update skb as it may be saved in partial_message via goto */
+ 		skb = frag_prev;
+@@ -961,9 +1418,14 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 		 */
+ 		if (copied)
+ 			goto partial_message;
+-		if (head != kcm->seq_skb)
++		if (head != kcm->seq_skb) {
++			if (head)
++				kcm_wmem_uncharge_msg(sk, head);
+ 			kfree_skb(head);
++		}
+ 	} else {
++		if (head)
++			kcm_wmem_uncharge_msg(sk, head);
+ 		kfree_skb(head);
+ 		kcm->seq_skb = NULL;
+ 	}
+@@ -1696,6 +2158,7 @@ static int kcm_release(struct socket *sock)
+ 	struct kcm_sock *kcm;
+ 	struct kcm_mux *mux;
+ 	struct kcm_psock *psock;
++	struct sk_buff *skb;
+ 
+ 	if (!sk)
+ 		return 0;
+@@ -1705,13 +2168,20 @@ static int kcm_release(struct socket *sock)
+ 
+ 	lock_sock(sk);
+ 	sock_orphan(sk);
+-	kfree_skb(kcm->seq_skb);
++	if (kcm->seq_skb) {
++		kcm_wmem_uncharge_msg(sk, kcm->seq_skb);
++		kfree_skb(kcm->seq_skb);
++		kcm->seq_skb = NULL;
++	}
+ 
+ 	/* Purge queue under lock to avoid race condition with tx_work trying
+ 	 * to act when queue is nonempty. If tx_work runs after this point
+ 	 * it will just return.
+ 	 */
+-	__skb_queue_purge(&sk->sk_write_queue);
++	while ((skb = __skb_dequeue(&sk->sk_write_queue))) {
++		kcm_wmem_uncharge_msg(sk, skb);
++		kfree_skb(skb);
++	}
+ 
+ 	release_sock(sk);
+ 
 -- 
 2.43.0
 
