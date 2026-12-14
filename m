@@ -1,111 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262846;
-	b=2hS6FFG/I22+DlGDQOb6rZ24DgrwCJHl9iYiuOivs1Ur8DCdd+rsUaHikQSI62P53K+6
-	 vN95ko+mO6t0x9a1zJy2gnm1jaPAbwVfHx/N+nh55LZoAbnZgmBEmdXZ61qDrmZwxluNH
-	 6qcgJpVgde7bCTcvVJ3o8co0EgjO9uc7TiNvT6sUUVcgCWDTqUyuKpuit5CRkIa5zMzjg
-	 RNRSflCaPhOQkBb2PR9Uha6q9yraYxQ6md6N+HUdlHadRimC6I5VV6CPEdKq3AJgsl/SZ
-	 3g2YXyaixvtbTszaxsg0lTMOHL539vePqsKMzSSsrmWBUclknUuuCetU2UDHdEjbiOA==
+	t=1797262849;
+	b=S6tjQjdq3mHXFxLZbT28zgJQsgHu2Dkjv7WfLsV4CWFmJcrqTlopk6tHErGo/npWPR4X
+	 m6FuJvi/11iWalvQarPHttBiZdkJGm8KtG4FsS+AmPBLMohO5i2v0jRzTKmjECod9byZq
+	 NT93WI4am5lbScfPfEcFDE6rL6o/jb7mUvlZt1KH4mttzC13kZgl0MKD1SDCD/X5KmkS5
+	 1Mtx8lQsnwsFRWVIr9L2Q8sQXQxz3xx6uzoYfTjVQ2LFaAXLbSDbn3SunfAQ0+GMYiH+2
+	 x04fZAGij9Pe97vtaeSQ1WBEzE8++4oLglP/vWXYNLchi03+APTu8N6DB5dv5JLy5MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
-	b=L3Iel69iYCQvO6kuqzBCBTqn6IISNT5GGPHf965H/DHKKKPKDDe6BckKr6PiqYkbKrig
-	 VwzJeAzE4FPuxALTMm0S8s5FIJJNI0adUR0lcW+KJDWrDqJlOUVcDBqTI0/kImdNXZmDN
-	 cClFM/OsWo2RE34ppkQNQ9FaT5/sdMLy9FGp+meVlAu71VEY7/0MsR208HiZngMLDxAwQ
-	 piWaCkOAx+7NV+d1mmkNqb5onRaOd8uAiJXqJ1zdtYAkmSJwD/1q5dRuOa52iGADu2fmJ
-	 FkalUN9ukAxYKSJMnye9Zfjdr/7AFCyn9gfFzDqkFlMUtgH2ZQ8RwSptafAUgFyDPwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262849;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=uvViAd8Q4ESIh5+LcDVYBn5EBs22y1sKeslYNNAYj+w=;
+	b=D+v5TmjFIEWLd/YGYdC4ZMVoV5Q+qVingRO/URVCCP8XEkDvZE+NLIqmkNjs9erWVyEO
+	 jsYneFQu7wBfrA0yNznZfTwlPvqfgkNZ49/HUyQuNYwt++857M9rewGgEunPc6LqJP1Zr
+	 Karpb4++zW32HYxDQRcM/PafxUfl+PYClxUO3KfuXteocGMiYX7wmpzgEQamKc2ujgdPE
+	 MLv9SyxTbxHSbbzOU5RkkXnXH4FJFve0gR2XW9F2U/AblV6Tv6DgzbpNSwPWA8kKoIMdv
+	 FTzKZFM3SdwlPaVnSr+u/J/a9fPCt0a8U4dSiAvNqUTN9WrIEyttpHqWzFNN+ZS249Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nebusec.ai;
-	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b="ULBx2/xy";
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N369QnMd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363A3606A31D
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 15:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 363A3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC44606A31D;
+	Mon, 14 Dec 2026 15:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=ULBx2/xy
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2efddf749e5so778965ad.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 07:40:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1797262844; x=1797867644; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
-        b=ULBx2/xymy7AWu44/9rPll5mLV/2CUM8/RcMlGgYoY8SqBoCsIyFfgw4cKeeUVHS8+
-         ilu3JPmWof1AVIFBSaDRbB4T6cQuOMPK8QGZb4SP9bsw3Y1ieAquFTUHQgVQpDZtV4/2
-         vS14xXsk4P7i+0crbWhE4LSQSEWasoYCv2iKzz+7a+ztfyrajFhL3vCyrwZXsxuxQtVH
-         I7dpxtlRgzcXwUyNBtpXQ5DuuidoPBhpACpa23v8SB4e433Q+0gGrZ9i2mbssezsXPHa
-         AdUVmi6MulAxs9uovZTe4HSzW0sZaBeVdtqjwfDriqGmfqWAiBK/nHWlQ5L+WTsPRLu5
-         gsTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262844; x=1797867644;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ca4pTwOPd+eUvk4wREkHmRchn3J/I32u2Ek1k4VHh1g=;
-        b=vRgOg9nxhWAvjr493owkuqte9aKOBQcqY80nU+V2riLuNNzscJ8U91wnzNTN7OOXmS
-         KqO03ujfvwixWrX4UX1k5wVD79QG8QkgWaLQK7rXUBoQ/vVfvII6MqIQZoqeFXOrnrxF
-         RTdiAE2StyKcj+iPPvdrQ+0ZI9G8/Vb9fxedPIwhVA6FU1NKBwxw23Io2QCrp63QXDzr
-         ZB89qFnVHcdxESYJaFfvo5EjxoWge8iKoaajqtFJ3wOey+uh7ZqafAEv8VtXkBpnOQdk
-         itYxbbsClLeGwknZi9yt+QXU+UhJPf0ugygefol0Ok4+p9QofqQvu4nc+nYCWcPLTa/J
-         Aknw==
-X-Forwarded-Encrypted: i=1; AL+hErGBYbESZ1Iko3RB9zJhLvaN/tieMlBmVGHprxOsMnaa/TTcbjRrB42JAQEaotCbonJyDdIidcAp+UI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNf/qdyQrzuJBEGQJFm/AL5CrZ4PvkFM+UU0dy8b/2VqocX4p1
-	32uXKkE8kwDh3fnsRjl70g6kAX/KvvsQY2j6zyXbpcN5o8dfgct4CZF7DB4IY43jyAP5
-X-Gm-Gg: AZFdTZfLS92lEemPqlBvwakndlNhqGy1YUVOqg9ns9uxYCQF0598i0anwbUnOU6Xp9N
-	/lKVwgu7QKM63tnbDSiHNKwQY3HzLslnnUDMNBK2VlauvqmtmVDQmzpBMeNfM3tOlztgHRHo/Cl
-	b8omWJHKAmZMkRxub8LiM7AKRdiUlG6YKHTBzHWT+LpRjSdv6udBbYHXIqMiohvxAMg01PIjsdc
-	dLrOHnwSjoTJVZcUz5eYwraZZQLDnM0G5fdBEXrabTXlzXK3HgX26NXcCf7vc3yYyo6jMxjixeI
-	vPAJ0QSG269Vq6QGUbJ0SJARHDWc0AX+oaKZNt86L2rXfyf3sZdnzztil+56yfynItqddt1yWs4
-	uBJWBgXbbHLSst4mzAQpxoOcrXtgtkp1Vzi0io6/4Dq3atfdgHJaaOgGGIk66uSht/xN4uxqmZW
-	qnZytJwwDOG0bdtE9maM0gSAyb1EwR7hEHWLnuH4A6SRK92Txc/gG4EnV0k3xMmqweZ9q5yzZN8
-	4ODlbqmpQIO9+e8cULddXaYkWb/wCz+nWy3uwr13imafDzV3HSiRtrSju7LGz/AT6t0Exy56eRq
-	wqR68cj8XfBLzyhwfmSmo6h9CKs9z37iiRx+p3oPOM+OySOeNvFyQDXvm93HR87KVxCF78ciCIt
-	PRePxRAOMtOJiMDUhgotr
-X-Received: by 2002:a17:902:7689:b0:2f4:f0f8:91a5 with SMTP id d9443c01a7336-2f4faf02b66mr2563315ad.7.1797262844261;
-        Mon, 14 Dec 2026 07:40:44 -0800 (PST)
-Received: from 24c857d0c3be.. ([122.51.212.64])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d614ebsm49280425ad.5.2026.12.14.07.40.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:40:43 -0800 (PST)
-From: Zihan Xi <zihanx@nebusec.ai>
-To: netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	kuniyu@google.com,
-	rjethwani@purestorage.com,
-	brauner@kernel.org,
-	runyu.xiao@seu.edu.cn,
-	leitao@debian.org,
-	jiayuan.chen@shopee.com,
-	zirajs7@gmail.com,
-	tom@herbertland.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	vega@nebusec.ai,
-	zihanx@nebusec.ai
-Subject: [PATCH net-next v3 1/2] net: kcm: account retained message memory
-Date: Mon, 14 Dec 2026 15:40:08 +0000
-Message-ID: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796951967.git.zihanx@nebusec.ai>
-References: <cover.1796951967.git.zihanx@nebusec.ai>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N369QnMd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4A71F00936;
+	Mon, 14 Dec 2026 15:40:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262848;
+	bh=uvViAd8Q4ESIh5+LcDVYBn5EBs22y1sKeslYNNAYj+w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N369QnMds141jkvhNYSw9pAA2DclYV3rmKzkThfzpclgbwqO3n82cDym0kDW9J9jR
+	 7fDQzGLjCSLsIs759n1OkuSmDdsHAyytSEen4ZB7H0hXxpnfvVrBgbNvTfWsI4emjL
+	 PBoh5zrazmB0h1zw0mfAP7E1G8LDRSG0nHBjYXwhqykc3w5tnNst0DDdDAv5PtQdhM
+	 lm5P/XnpIrCnS9rq4fa3hYJ1Noh9fcwRpu14whbGNXBmMtLiChKptOWCmB9Jel1hLz
+	 Il7spg+C4/bButIfe/l4gkwmlcexuj5XQpx3s3Dyhxq/a3ijmkD4tjZpIKHyrBin8P
+	 uL8G+0Bdh17WQ==
+Date: Mon, 14 Dec 2026 10:40:45 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
+	Alberto Ruiz <aruizrui@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
+	Eric Chanudet <echanude@redhat.com>,
+	Enric Balletbo <eballetb@redhat.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
+ every clock at boot
+Message-ID: <ayAN_djozRUDTSU_@x1g10>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+ <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+ <axKlnR6Mz6wt-Edn@pluto>
+ <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com>
+ <axq565ZBTk5v5yhg@x1g10>
+ <95f8c5e6-0f65-4a3d-992f-8a17f4e42f37@oss.nxp.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,777 +73,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <95f8c5e6-0f65-4a3d-992f-8a17f4e42f37@oss.nxp.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Charge retained page backing and skb metadata while constructing KCM
-messages, and release the charge on send and error paths.
+Hi Ghennadi,
 
-Use exact skb truesize values for admission and wait for the required
-write space instead of comparing an estimate with a signed value. Avoid
-charging a folio repeatedly within one message.
+On Mon, Dec 14, 2026 at 09:18:53AM +0200, Ghennadi Procopciuc wrote:
+> On 12/10/2026 4:40 PM, Brian Masney wrote:
+> > On Mon, Dec 07, 2026 at 08:26:28AM +0200, Ghennadi Procopciuc wrote:
+> >> Thank you for taking the time to review the series and for the feedback
+> >> on its intent.
+> >>
+> >> I agree that the SCMI server is supposed to present each agent with a
+> >> per-agent view: the specification requires that clocks an agent cannot
+> >> access are not visible to it. Combined with the requirement that clock
+> >> identifiers are sequential and start from 0, this means the clock IDs
+> >> seen by an agent depend on how the platform is partitioned; any change
+> >> in the partitioning renumbers the clocks.
+> >>
+> >> On heterogeneous SoCs, a hardware firewall is often used to split the
+> >> SoC resources into multiple domains, e.g. Linux and real-time. Users are
+> >> free to decide which peripherals each domain owns, depending on their
+> >> needs. For example, in one configuration Linux may boot with only the
+> >> console and storage, while in another it may own the entire platform, or
+> >> anything in between.
+> >>
+> >> On the other hand, the clock IDs are referenced directly in the device
+> >> tree, which is an ABI. If a strictly per-agent enumeration were used,
+> >> the IDs would change with every partitioning, and a single upstream
+> >> device tree could no longer describe the platform consumers would get
+> >> the wrong clocks or fail to probe, which can leave the system unbootable
+> >> when critical clocks, such as storage or console clocks, are affected.
+> >> Building a dedicated firmware and device tree for every possible
+> >> partitioning is not practical.
+> >>
+> >> Given these constraints, the practical choice for such SoCs is a stable,
+> >> system-wide clock ID space, with access restricted according to the
+> >> partitioning. This does not have to break the per-agent model: clocks
+> >> owned by another domain can remain visible as restricted clocks, where
+> >> the agent can query them but any attempt to change their state, rate or
+> >> parent is denied, as reported by CLOCK_GET_PERMISSIONS.
+> > 
+> > Putting the ID issue aside: The different configurations of the SoC
+> > resources will need to be described in device tree with a series of
+> > dts / dtsi / dtso files. You won't have one single DTS file that works
+> > with all configurations.
+> > 
+> > Bringing it back to the ID issue: The issue for SCMI right now is that
+> > the clock IDs need to start at zero, and be contiguous. How about if in
+> > the firmware you gave each agent a virtual clock ID that's stored in a
+> > table and is stable for that configuration, and use that virtual ID to
+> > map it to the real clock ID in firmware? Then in the relevant DTS files,
+> > you can just include a header file for the clock IDs that are relevant
+> > for that particular configuration?
+> > 
+> > For example, take a look at arch/arm64/boot/dts/qcom/pm7250b.dtsi: It
+> > uses PM7250B_SID, however that's not actually defined in the file, and
+> > is defined in the files that include pm7250b.dtsi.
+> > 
+> > - arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts sets it to 4
+> > - arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts sets it to 8
+> > - arch/arm64/boot/dts/qcom/qcm6490-idp.dts sets it to 8
+> > 
+> > So you could have different .h files with the various clock ID
+> > configurations to keep a stable name in device tree, and allow the IDs
+> > to be different.
+> > 
+> > Separately on your cover letter you mentioned the clk_disable_unused
+> > step and I have a patch set to improve that.
+> > 
+> > [PATCH v4 0/9] driver: core: add a shared sync_state helper for clocks, interconnects, power domains
+> > https://lore.kernel.org/linux-clk/20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com/
+> 
+> If I understand correctly, your proposal is to use symbolic names for
+> the clock IDs in the common device tree, while defining their actual
+> values in configuration-specific header files.
+> For example:
+> 
+> s32n79.dtsi:
+> 	uart0: serial@4a030000 {
+> 		compatible = "arm,pl011", "arm,primecell";
+> 		reg = <0x4a030000 0x1000>;
+> 		clocks = <&clks UART_CLK>, <&clks UART_APB_PCLK>;
+> 		clock-names = "uartclk", "apb_pclk";
+> 		status = "disabled";
+> 	};
+> 	
+> s32n79rdb-variant1-clocks.h:
+> 	#define UART_CLK        0x9a
+> 	#define UART_APB_PCLK   0x9b
+> 	
+> s32n79rdb-variant1.dts:
+> 	#include "s32n79rdb-variant1-clocks.h"
+> 	#include "s32n79.dtsi"
+> 
+> 	&uart0 {
+> 		status = "okay";
+> 	};
+> 	
+> The header would define the virtual clock IDs exposed to the Linux agent
+> for that particular configuration, while firmware would map them to the
+> actual hardware clocks.
+> 
+> Is my understanding correct?
 
-Fixes: ab7ac4eb9832 ("kcm: Kernel Connection Multiplexor module")
-Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/12034
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
----
- include/net/kcm.h |   3 +
- net/kcm/kcmsock.c | 586 +++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 531 insertions(+), 58 deletions(-)
+Yes that is what I am proposing.
 
-diff --git a/include/net/kcm.h b/include/net/kcm.h
-index d9c35e71ecea..3f34a117426f 100644
---- a/include/net/kcm.h
-+++ b/include/net/kcm.h
-@@ -49,6 +49,9 @@ struct kcm_tx_msg {
- 	unsigned int sent;
- 	unsigned int frag_offset;
- 	unsigned int msg_flags;
-+	unsigned int sndbuf;
-+	/* Payload, skb metadata and conservative page backing charge. */
-+	int wmem_charge;
- 	bool started_tx;
- 	struct sk_buff *frag_skb;
- 	struct sk_buff *last_skb;
-diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-index ca789812124e..bbb5fdf4a15d 100644
---- a/net/kcm/kcmsock.c
-+++ b/net/kcm/kcmsock.c
-@@ -13,10 +13,12 @@
- #include <linux/filter.h>
- #include <linux/in.h>
- #include <linux/kernel.h>
-+#include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/net.h>
- #include <linux/netdevice.h>
- #include <linux/poll.h>
-+#include <linux/random.h>
- #include <linux/rculist.h>
- #include <linux/skbuff.h>
- #include <linux/socket.h>
-@@ -28,6 +30,7 @@
- #include <linux/uio.h>
- 
- #include <net/kcm.h>
-+#include <net/hotdata.h>
- #include <net/netns/generic.h>
- #include <net/sock.h>
- #include <net/tcp.h>
-@@ -50,6 +53,195 @@ static inline struct kcm_tx_msg *kcm_tx_msg(struct sk_buff *skb)
- 	return (struct kcm_tx_msg *)skb->cb;
- }
- 
-+/* Return true when @head already retains a fragment from @folio. */
-+static bool kcm_skb_has_folio(const struct sk_buff *head,
-+			      const struct folio *folio)
-+{
-+	const struct sk_buff *skb, *frag;
-+	int i;
-+
-+	for (skb = head; skb; skb = skb->next) {
-+		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
-+			if (page_folio(skb_frag_page(&skb_shinfo(skb)->frags[i])) ==
-+			    folio)
-+				return true;
-+
-+		skb_walk_frags(skb, frag)
-+			if (kcm_skb_has_folio(frag, folio))
-+				return true;
-+	}
-+
-+	return false;
-+}
-+
-+static size_t kcm_page_backing_charge(const struct sk_buff *head,
-+				      struct page *page, size_t len)
-+{
-+	struct folio *folio = page_folio(page);
-+
-+	if (kcm_skb_has_folio(head, folio))
-+		return 0;
-+
-+	/* A page reference pins the entire folio, regardless of @len. */
-+	return folio_size(folio) - len;
-+}
-+
-+static size_t kcm_pfrag_backing_charge(const struct sk_buff *head,
-+				       const struct page_frag *pfrag,
-+				       size_t len)
-+{
-+	if (kcm_skb_has_folio(head, page_folio(pfrag->page)) ||
-+	    pfrag->offset >= pfrag->size ||
-+	    len > pfrag->size - pfrag->offset)
-+		return 0;
-+
-+	/* The retained reference pins the whole page-frag allocation. */
-+	return pfrag->size - len;
-+}
-+
-+static bool kcm_wmem_charge(struct sock *sk, struct kcm_tx_msg *txm,
-+			    size_t charge)
-+{
-+	int space = sk_stream_wspace(sk);
-+
-+	if (txm->wmem_charge < 0 || charge > INT_MAX ||
-+	    charge > INT_MAX - txm->wmem_charge ||
-+	    space < 0 || charge > (size_t)space ||
-+	    txm->wmem_charge > txm->sndbuf ||
-+	    charge > txm->sndbuf - txm->wmem_charge ||
-+	    !sk_wmem_schedule(sk, (int)charge))
-+		return false;
-+
-+	sk_wmem_queued_add(sk, (int)charge);
-+	sk_mem_charge(sk, (int)charge);
-+	txm->wmem_charge += (int)charge;
-+	return true;
-+}
-+
-+static void kcm_wmem_uncharge(struct sock *sk, struct kcm_tx_msg *txm,
-+			      int charge)
-+{
-+	sk_wmem_queued_add(sk, -charge);
-+	sk_mem_uncharge(sk, charge);
-+	txm->wmem_charge -= charge;
-+}
-+
-+static void kcm_wmem_uncharge_msg(struct sock *sk, struct sk_buff *head)
-+{
-+	struct kcm_tx_msg *txm = kcm_tx_msg(head);
-+
-+	kcm_wmem_uncharge(sk, txm, txm->wmem_charge);
-+}
-+
-+static int kcm_alloc_frag_skb(struct sock *sk, struct sk_buff *head,
-+			      struct sk_buff **skb,
-+			      struct sk_buff **frag_prev,
-+			      size_t *min_space)
-+{
-+	struct sk_buff *tskb;
-+	int space;
-+
-+	tskb = alloc_skb(0, sk->sk_allocation);
-+	if (!tskb)
-+		return -ENOMEM;
-+	*min_space = tskb->truesize;
-+	if (kcm_tx_msg(head)->wmem_charge > kcm_tx_msg(head)->sndbuf ||
-+	    *min_space > kcm_tx_msg(head)->sndbuf -
-+			   kcm_tx_msg(head)->wmem_charge) {
-+		kfree_skb(tskb);
-+		return -EMSGSIZE;
-+	}
-+	space = sk_stream_wspace(sk);
-+	if (space < 0 || (size_t)space < *min_space) {
-+		kfree_skb(tskb);
-+		return -EAGAIN;
-+	}
-+	if (!kcm_wmem_charge(sk, kcm_tx_msg(head), tskb->truesize)) {
-+		kfree_skb(tskb);
-+		return -ENOMEM;
-+	}
-+
-+	if (head == *skb)
-+		skb_shinfo(head)->frag_list = tskb;
-+	else
-+		(*skb)->next = tskb;
-+
-+	*frag_prev = *skb;
-+	*skb = tskb;
-+	tskb->ip_summed = CHECKSUM_UNNECESSARY;
-+
-+	return 0;
-+}
-+
-+static ssize_t kcm_splice_from_iter(struct sock *sk, struct sk_buff *head,
-+				    struct kcm_tx_msg *txm, struct sk_buff *skb,
-+				    struct iov_iter *iter, size_t maxsize,
-+				    size_t *min_space)
-+{
-+	struct page *page, **pages = &page;
-+	unsigned int frag_limit = READ_ONCE(net_hotdata.sysctl_max_skb_frags);
-+	bool pin = iov_iter_extract_will_pin(iter);
-+	size_t off, charge, part;
-+	ssize_t len;
-+	int i, err, space;
-+
-+	len = iov_iter_extract_pages(iter, &pages, maxsize, 1, 0, &off);
-+	if (len <= 0)
-+		return len ?: -EIO;
-+
-+	if (WARN_ON_ONCE(!sendpage_ok(page))) {
-+		err = -EIO;
-+		goto revert;
-+	}
-+
-+	part = min_t(size_t, PAGE_SIZE - off, len);
-+	i = skb_shinfo(skb)->nr_frags;
-+	charge = part;
-+	if (!skb_can_coalesce(skb, i, page, off)) {
-+		if (i >= frag_limit) {
-+			err = -E2BIG;
-+			goto revert;
-+		}
-+		charge = kcm_page_backing_charge(head, page, part);
-+		charge += part;
-+	}
-+
-+	if (txm->wmem_charge > txm->sndbuf ||
-+	    charge > txm->sndbuf - txm->wmem_charge) {
-+		err = -EMSGSIZE;
-+		goto revert;
-+	}
-+	space = sk_stream_wspace(sk);
-+	if (space < 0 || charge > (size_t)space) {
-+		*min_space = charge;
-+		err = -EAGAIN;
-+		goto revert;
-+	}
-+	if (!kcm_wmem_charge(sk, txm, charge)) {
-+		err = -ENOMEM;
-+		goto revert;
-+	}
-+
-+	err = skb_append_pagefrags(skb, page, off, part, frag_limit);
-+	if (err < 0) {
-+		kcm_wmem_uncharge(sk, txm, charge);
-+		if (err == -EMSGSIZE)
-+			err = -E2BIG;
-+		goto revert;
-+	}
-+
-+	skb_len_add(skb, part);
-+	if (pin)
-+		unpin_user_page(page);
-+	return part;
-+
-+revert:
-+	if (pin)
-+		unpin_user_page(page);
-+	iov_iter_revert(iter, len);
-+	return err;
-+}
-+
- static void report_csk_error(struct sock *csk, int err)
- {
- 	csk->sk_err = EPIPE;
-@@ -694,7 +886,7 @@ static int kcm_write_msgs(struct kcm_sock *kcm)
- 		}
- 
- 		/* Successfully sent the whole packet, account for it. */
--		sk->sk_wmem_queued -= txm->sent;
-+		kcm_wmem_uncharge_msg(sk, head);
- 		total_sent += txm->sent;
- 		skb_dequeue(&sk->sk_write_queue);
- 		kfree_skb(head);
-@@ -750,12 +942,119 @@ static void kcm_push(struct kcm_sock *kcm)
- 		kcm_write_msgs(kcm);
- }
- 
-+static bool kcm_stream_has_space(struct sock *sk, size_t min_space)
-+{
-+	int space = sk_stream_wspace(sk);
-+
-+	return space >= 0 && (size_t)space >= min_space;
-+}
-+
-+/* Wait for space without sleeping forever if sndbuf shrinks below head. */
-+static int kcm_wait_memory(struct sock *sk, long *timeo_p,
-+			   struct sk_buff *head, size_t min_space,
-+			   bool memory_failure)
-+{
-+	int ret, err = 0;
-+	long vm_wait = 0;
-+	long current_timeo = *timeo_p;
-+	DEFINE_WAIT_FUNC(wait, woken_wake_function);
-+	struct kcm_tx_msg *txm = head ? kcm_tx_msg(head) : NULL;
-+
-+	if (memory_failure) {
-+		vm_wait = get_random_u32_below(HZ / 5) + 2;
-+		current_timeo = min_t(long, current_timeo, vm_wait);
-+	}
-+
-+	add_wait_queue(sk_sleep(sk), &wait);
-+	while (1) {
-+		int space = sk_stream_wspace(sk);
-+		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
-+
-+		sk_set_bit(SOCKWQ_ASYNC_NOSPACE, sk);
-+
-+		if (READ_ONCE(sk->sk_err)) {
-+			err = -sock_error(sk);
-+			if (!err)
-+				err = -EPIPE;
-+			goto out;
-+		}
-+		if (sk->sk_shutdown & SEND_SHUTDOWN)
-+			goto do_error;
-+		if (!*timeo_p)
-+			goto do_eagain;
-+		if (signal_pending(current))
-+			goto do_interrupted;
-+		sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
-+		if ((!memory_failure || !vm_wait) && space >= 0 &&
-+		    (size_t)space >= min_space)
-+			break;
-+		if (!txm ? min_space > sndbuf :
-+		    txm->wmem_charge > sndbuf ||
-+		    min_space > sndbuf - txm->wmem_charge) {
-+			err = -EMSGSIZE;
-+			break;
-+		}
-+		if (memory_failure && !vm_wait)
-+			break;
-+
-+		sk_set_nospace(sk);
-+		sk->sk_write_pending++;
-+		{
-+			long wait_timeo = current_timeo;
-+
-+		ret = sk_wait_event(sk, &current_timeo,
-+				    READ_ONCE(sk->sk_err) ||
-+				    (READ_ONCE(sk->sk_shutdown) & SEND_SHUTDOWN) ||
-+				    (!memory_failure &&
-+				     kcm_stream_has_space(sk, min_space)),
-+				    &wait);
-+			if (memory_failure) {
-+				long elapsed = wait_timeo - current_timeo;
-+
-+				vm_wait = 0;
-+				if (*timeo_p != MAX_SCHEDULE_TIMEOUT) {
-+					*timeo_p -= elapsed;
-+					if (*timeo_p < 0)
-+						*timeo_p = 0;
-+				}
-+			} else {
-+				*timeo_p = current_timeo;
-+			}
-+		}
-+		sk->sk_write_pending--;
-+		if (ret < 0 || sock_flag(sk, SOCK_DEAD))
-+			goto do_error;
-+		if (!txm ? min_space > READ_ONCE(sk->sk_sndbuf) :
-+		    txm->wmem_charge > READ_ONCE(sk->sk_sndbuf) ||
-+		    min_space > READ_ONCE(sk->sk_sndbuf) - txm->wmem_charge) {
-+			err = -EMSGSIZE;
-+			break;
-+		}
-+	}
-+	goto out;
-+
-+do_error:
-+	err = -EPIPE;
-+	goto out;
-+do_eagain:
-+	sk_set_nospace(sk);
-+	err = -EAGAIN;
-+	goto out;
-+do_interrupted:
-+	err = sock_intr_errno(*timeo_p);
-+out:
-+	if (!sock_flag(sk, SOCK_DEAD))
-+		remove_wait_queue(sk_sleep(sk), &wait);
-+	return err;
-+}
-+
- static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- {
- 	struct sock *sk = sock->sk;
- 	struct kcm_sock *kcm = kcm_sk(sk);
- 	struct sk_buff *skb = NULL, *head = NULL, *frag_prev = NULL;
--	size_t copy, copied = 0;
-+	size_t copy, copied = 0, sndbuf, skb_charge;
-+	int wmem_queued;
- 	long timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
- 	int eor = (sock->type == SOCK_DGRAM) ?
- 		  !(msg->msg_flags & MSG_MORE) : !!(msg->msg_flags & MSG_EOR);
-@@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	/* Per tcp_sendmsg this should be in poll */
- 	sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
- 
--	if (sk->sk_err)
--		goto out_error;
--
- 	if (kcm->seq_skb) {
- 		/* Previously opened message */
- 		head = kcm->seq_skb;
- 		skb = kcm_tx_msg(head)->last_skb;
--		goto start;
-+		sndbuf = kcm_tx_msg(head)->sndbuf;
- 	}
- 
--	/* Call the sk_stream functions to manage the sndbuf mem. */
--	if (!sk_stream_memory_free(sk)) {
--		kcm_push(kcm);
--		sk_set_nospace(sk);
--		err = sk_stream_wait_memory(sk, &timeo);
--		if (err)
-+	if (sk->sk_err)
-+		goto out_error;
-+
-+	if (head) {
-+		struct kcm_tx_msg *txm = kcm_tx_msg(head);
-+
-+		/* Do not let a message grow beyond its original sndbuf limit. */
-+		if (msg_data_left(msg) &&
-+		    (txm->wmem_charge > sndbuf ||
-+		     msg_data_left(msg) > sndbuf - txm->wmem_charge)) {
-+			err = -EMSGSIZE;
- 			goto out_error;
-+		}
-+		goto start;
-+	}
-+
-+	sndbuf = READ_ONCE(sk->sk_sndbuf);
-+	if (msg_data_left(msg) > sndbuf) {
-+		err = -EMSGSIZE;
-+		goto out_error;
- 	}
- 
- 	if (msg_data_left(msg)) {
--		/* New message, alloc head skb */
--		head = alloc_skb(0, sk->sk_allocation);
--		while (!head) {
--			kcm_push(kcm);
--			err = sk_stream_wait_memory(sk, &timeo);
-+		for (;;) {
-+			int space;
-+
-+			head = alloc_skb(0, sk->sk_allocation);
-+			if (!head) {
-+				err = kcm_wait_memory(sk, &timeo, NULL,
-+						      SKB_TRUESIZE(0), true);
-+				if (err)
-+					goto out_error;
-+				continue;
-+			}
-+
-+			sndbuf = READ_ONCE(sk->sk_sndbuf);
-+			skb_charge = head->truesize;
-+			if (msg_data_left(msg) > sndbuf ||
-+			    skb_charge > sndbuf - msg_data_left(msg)) {
-+				kfree_skb(head);
-+				head = NULL;
-+				err = -EMSGSIZE;
-+				goto out_error;
-+			}
-+
-+			space = sk_stream_wspace(sk);
-+			if (space >= 0 && (size_t)space >= skb_charge)
-+				goto charge_head;
-+
-+			kfree_skb(head);
-+			head = NULL;
-+			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
- 			if (err)
- 				goto out_error;
-+			continue;
- 
--			head = alloc_skb(0, sk->sk_allocation);
-+charge_head:
-+			kcm_tx_msg(head)->sndbuf = sndbuf;
-+			kcm_tx_msg(head)->wmem_charge = 0;
-+			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
-+				break;
-+
-+			kfree_skb(head);
-+			head = NULL;
-+			err = sk_stream_wait_memory(sk, &timeo);
-+			if (err)
-+				goto out_error;
- 		}
- 
- 		skb = head;
-@@ -809,65 +1153,129 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- start:
- 	while (msg_data_left(msg)) {
- 		bool merge = true;
-+		bool splice = msg->msg_flags & MSG_SPLICE_PAGES;
- 		int i = skb_shinfo(skb)->nr_frags;
--		struct page_frag *pfrag = sk_page_frag(sk);
--
--		if (!sk_page_frag_refill(sk, pfrag))
--			goto wait_for_memory;
--
--		if (!skb_can_coalesce(skb, i, pfrag->page,
--				      pfrag->offset)) {
--			if (i == MAX_SKB_FRAGS) {
--				struct sk_buff *tskb;
-+		struct page_frag *pfrag = NULL;
-+		struct kcm_tx_msg *txm = kcm_tx_msg(head);
-+		int space, msg_space;
-+		size_t min_space = 1;
-+		unsigned int frag_limit = MAX_SKB_FRAGS;
- 
--				tskb = alloc_skb(0, sk->sk_allocation);
--				if (!tskb)
--					goto wait_for_memory;
-+		if (txm->wmem_charge >= txm->sndbuf ||
-+		    txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+		space = sk_stream_wspace(sk);
-+		if (space <= 0)
-+			goto wait_for_space;
-+		msg_space = txm->sndbuf - txm->wmem_charge;
-+
-+		if (splice) {
-+			frag_limit = READ_ONCE(net_hotdata.sysctl_max_skb_frags);
-+			if (!frag_limit) {
-+				err = -EMSGSIZE;
-+				goto out_error;
-+			}
-+		} else {
-+			pfrag = sk_page_frag(sk);
- 
--				if (head == skb)
--					skb_shinfo(head)->frag_list = tskb;
--				else
--					skb->next = tskb;
-+			if (!sk_page_frag_refill(sk, pfrag))
-+				goto wait_for_memory;
- 
--				frag_prev = skb;
--				skb = tskb;
--				skb->ip_summed = CHECKSUM_UNNECESSARY;
--				continue;
-+			/* Refill may have moderated sk_sndbuf. */
-+			space = sk_stream_wspace(sk);
-+			if (space <= 0)
-+				goto wait_for_space;
-+			if (txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
-+				err = -EMSGSIZE;
-+				goto out_error;
- 			}
--			merge = false;
-+			msg_space = txm->sndbuf - txm->wmem_charge;
-+
-+			merge = skb_can_coalesce(skb, i, pfrag->page,
-+						 pfrag->offset);
- 		}
- 
--		if (msg->msg_flags & MSG_SPLICE_PAGES) {
--			copy = msg_data_left(msg);
--			if (!sk_wmem_schedule(sk, copy))
-+		if (!splice && !merge && i == MAX_SKB_FRAGS) {
-+			err = kcm_alloc_frag_skb(sk, head, &skb, &frag_prev,
-+						 &min_space);
-+			if (err == -EMSGSIZE)
-+				goto out_error;
-+			if (err == -EAGAIN)
-+				goto wait_for_space;
-+			if (err < 0)
- 				goto wait_for_memory;
-+			continue;
-+		}
- 
--			err = skb_splice_from_iter(skb, &msg->msg_iter, copy);
--			if (err < 0) {
-+		if (splice) {
-+			size_t budget = min_t(size_t, space, msg_space);
-+
-+			copy = min(msg_data_left(msg), budget);
-+			err = kcm_splice_from_iter(sk, head, txm, skb,
-+						   &msg->msg_iter, copy,
-+						   &min_space);
-+			if (err == -E2BIG) {
-+				err = kcm_alloc_frag_skb(sk, head, &skb, &frag_prev,
-+							 &min_space);
- 				if (err == -EMSGSIZE)
-+					goto out_error;
-+				if (err == -EAGAIN)
-+					goto wait_for_space;
-+				if (err < 0)
- 					goto wait_for_memory;
--				goto out_error;
-+				continue;
- 			}
-+			if (err == -EAGAIN)
-+				goto wait_for_space;
-+			if (err == -ENOMEM)
-+				goto wait_for_memory;
-+			if (err < 0)
-+				goto out_error;
- 
- 			copy = err;
- 			skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
--			sk_wmem_queued_add(sk, copy);
--			sk_mem_charge(sk, copy);
- 
- 			if (head != skb)
- 				head->truesize += copy;
- 		} else {
--			copy = min_t(int, msg_data_left(msg),
-+			size_t padding = 0;
-+
-+			copy = min_t(size_t, msg_data_left(msg),
- 				     pfrag->size - pfrag->offset);
--			if (!sk_wmem_schedule(sk, copy))
-+			if (!merge) {
-+				padding = kcm_pfrag_backing_charge(head, pfrag, copy);
-+				if (padding > msg_space || copy > msg_space - padding) {
-+					err = -EMSGSIZE;
-+					goto out_error;
-+				}
-+				min_space = padding + copy;
-+				if (space < 0 || (size_t)space < min_space)
-+					goto wait_for_space;
-+				if (padding &&
-+				    !kcm_wmem_charge(sk, txm, padding))
-+					goto wait_for_memory;
-+			} else {
-+				copy = min_t(size_t, copy, space);
-+				copy = min_t(size_t, copy, msg_space);
-+			}
-+			if (!sk_wmem_schedule(sk, copy)) {
-+				if (padding)
-+					kcm_wmem_uncharge(sk, txm, padding);
- 				goto wait_for_memory;
-+			}
- 
- 			err = skb_copy_to_page_nocache(sk, &msg->msg_iter, skb,
- 						       pfrag->page,
- 						       pfrag->offset,
- 						       copy);
--			if (err)
-+			if (err) {
-+				if (padding)
-+					kcm_wmem_uncharge(sk, txm, padding);
- 				goto out_error;
-+			}
-+			txm->wmem_charge += copy;
- 
- 			/* Update the skb. */
- 			if (merge) {
-@@ -890,9 +1298,57 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 
- 		continue;
- 
-+wait_for_space:
-+		kcm_push(kcm);
-+		space = sk_stream_wspace(sk);
-+		if (space > 0 && (size_t)space >= min_space)
-+			goto start;
-+		if (kcm_tx_msg(head)->wmem_charge > kcm_tx_msg(head)->sndbuf ||
-+		    min_space > kcm_tx_msg(head)->sndbuf -
-+				   kcm_tx_msg(head)->wmem_charge) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+		if (kcm_tx_msg(head)->wmem_charge >= READ_ONCE(sk->sk_sndbuf) ||
-+		    min_space > READ_ONCE(sk->sk_sndbuf) -
-+				   kcm_tx_msg(head)->wmem_charge) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+		if (head &&
-+		    READ_ONCE(sk->sk_wmem_queued) <=
-+				kcm_tx_msg(head)->wmem_charge) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+
-+		/* The unfinished message cannot make its own space available. */
-+		if (head && msg_data_left(msg) &&
-+		    kcm_tx_msg(head)->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+		err = kcm_wait_memory(sk, &timeo, head, min_space, false);
-+		if (err)
-+			goto out_error;
-+		goto start;
-+
- wait_for_memory:
-+		wmem_queued = READ_ONCE(sk->sk_wmem_queued);
- 		kcm_push(kcm);
--		err = sk_stream_wait_memory(sk, &timeo);
-+		/* A synchronous push may have already restored write space. */
-+		if (wmem_queued > READ_ONCE(sk->sk_wmem_queued))
-+			goto start;
-+
-+		/* sndbuf can shrink while page-frag allocation moderates it. */
-+		if (!head ? min_space > READ_ONCE(sk->sk_sndbuf) :
-+		    kcm_tx_msg(head)->wmem_charge > READ_ONCE(sk->sk_sndbuf) ||
-+		    min_space > READ_ONCE(sk->sk_sndbuf) -
-+			   kcm_tx_msg(head)->wmem_charge) {
-+			err = -EMSGSIZE;
-+			goto out_error;
-+		}
-+		err = kcm_wait_memory(sk, &timeo, head, min_space, true);
- 		if (err)
- 			goto out_error;
- 	}
-@@ -939,10 +1395,10 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- out_error:
- 	kcm_push(kcm);
- 
--	/* When MAX_SKB_FRAGS was reached, a new skb was allocated and
--	 * linked into the frag_list before data copy. If the copy
--	 * subsequently failed, this skb has zero frags. Remove it from
--	 * the frag_list to prevent kcm_write_msgs from later hitting
-+	/* When the skb fragment limit was reached, a new skb was allocated
-+	 * and linked into the frag_list before copying or splicing data. If
-+	 * that operation failed, the skb has zero frags. Remove it from the
-+	 * frag_list to prevent kcm_write_msgs from later hitting
- 	 * WARN_ON(!skb_shinfo(skb)->nr_frags).
- 	 */
- 	if (frag_prev && !skb_shinfo(skb)->nr_frags) {
-@@ -950,6 +1406,7 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 			skb_shinfo(head)->frag_list = NULL;
- 		else
- 			frag_prev->next = NULL;
-+		kcm_wmem_uncharge(sk, kcm_tx_msg(head), skb->truesize);
- 		kfree_skb(skb);
- 		/* Update skb as it may be saved in partial_message via goto */
- 		skb = frag_prev;
-@@ -961,9 +1418,14 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 		 */
- 		if (copied)
- 			goto partial_message;
--		if (head != kcm->seq_skb)
-+		if (head != kcm->seq_skb) {
-+			if (head)
-+				kcm_wmem_uncharge_msg(sk, head);
- 			kfree_skb(head);
-+		}
- 	} else {
-+		if (head)
-+			kcm_wmem_uncharge_msg(sk, head);
- 		kfree_skb(head);
- 		kcm->seq_skb = NULL;
- 	}
-@@ -1696,6 +2158,7 @@ static int kcm_release(struct socket *sock)
- 	struct kcm_sock *kcm;
- 	struct kcm_mux *mux;
- 	struct kcm_psock *psock;
-+	struct sk_buff *skb;
- 
- 	if (!sk)
- 		return 0;
-@@ -1705,13 +2168,20 @@ static int kcm_release(struct socket *sock)
- 
- 	lock_sock(sk);
- 	sock_orphan(sk);
--	kfree_skb(kcm->seq_skb);
-+	if (kcm->seq_skb) {
-+		kcm_wmem_uncharge_msg(sk, kcm->seq_skb);
-+		kfree_skb(kcm->seq_skb);
-+		kcm->seq_skb = NULL;
-+	}
- 
- 	/* Purge queue under lock to avoid race condition with tx_work trying
- 	 * to act when queue is nonempty. If tx_work runs after this point
- 	 * it will just return.
- 	 */
--	__skb_queue_purge(&sk->sk_write_queue);
-+	while ((skb = __skb_dequeue(&sk->sk_write_queue))) {
-+		kcm_wmem_uncharge_msg(sk, skb);
-+		kfree_skb(skb);
-+	}
- 
- 	release_sock(sk);
- 
--- 
-2.43.0
+> If so, this means each partitioning configuration would need a matching
+> device tree and clock ID mapping. It would also mean that the clock IDs
+> defined in the upstream device tree could no longer be considered
+> universally valid across different firmware configurations. Instead, the
+> ABI between Linux and firmware would become configuration-specific,
+> requiring the DTB and firmware to agree on the virtual clock IDs.
+> 
+> If this is considered an acceptable approach upstream, I'm fine with it.
 
+I'm not a DTS maintainer, but I suspect it should be fine since this is
+used elsewhere.
+
+If you didn't have the clock ID issue, you'll still need to have a
+series of dts / dtsi / dtso files that describes each of the available
+variants. I suggest figure out how you'll do that first.
+
+Then at the leaves of the DTS you can define your virtual clock ID
+mapping.
+
+Brian
