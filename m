@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259279;
-	b=akTOKgCmTBrm64KnKyP+49CN17xEwVAwgJ/vpTfmBU8SYi3hD0KEE/c9h2JLPpcpEln7
-	 zWomOr3JKGLTiWhg6SMRnjnIQDcQbc4DQS1iVsw/tGseVulRjTulZWk0uZeVoEZS2ISk4
-	 l0KjBzHb/jNkdPc4JgWIZOzhhPuerAhGxdepePZ01kp21mMCpr7m22fPpKUL2o1uilKX9
-	 yWh76OwQ7YgCynuvP2B5t3MCTGbHK6KGut+JpyndXbViL/ukyTEwCNJc+25hAUnblvnlV
-	 LY9tGGt5OdKX3gEdIp/T52/pz2e9vaWQFfNHBZjnE4ziKpjHtTIimEDoeVdR6NpHqyg==
+	t=1797259280;
+	b=fUBc1UDizmp/KbFyXZzaOORufuF8HbiJF2dru+PX+OZGBcwFGk3yEme29Fwynj0UJvi1
+	 uAyNf0y0sCHmwgy+jN+yzeO245rcWdeokVuPb4kfLx3Z9ADjeJ/BPlv0/hEix/vItfoYv
+	 awcG1uNUNPuP2iRLSOWfMZzAe7udcWBkp3U1SCi2rXjA0IZzs90kbrJwrplrg3jRgCvuS
+	 lz++Dc2El38jKROU7xjQWpRUQOpJjqp3yjgwLaQm0l1Q3FFyLHA0l6PfhVVaI8qY9aJAc
+	 ICiaxcWhBlpuivQPIRKQ28aRGI93Yvb4febRP5oUBB+Q4v6BlfLyS33GOJsrZrdndcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
-	b=5NKwdaYmhzwhxf0KQbZYa0vWSo1qRVzDg+rFah+N0p/FEf+iGkkjerUjF26GtE9Fyknk
-	 /KmhV4WxiS570RHqcvQSTAU8ennoj0zzVdZ9l4myTA4PG2+zm/cN1vCuQp4qOIiabhMfs
-	 Edo+Vexo6aK0emTAJZOhEQqUCKiskffhQjY5rOkU7ooWuJKjfP4leLZajeGbY/IGN+ebB
-	 z09lAum4+AitnRvHsyAI3EG9GglfK7JaR2No5p7auGEgJqeIK3TS8+xMO2xeVEC04sgEW
-	 I4JMIpbTY5EKfVbg2syif5k+zadIQnFPm+5rW3fwIkETZrwt4t9vWsB1ZHzVdreZsHA==
+	bh=0+E5lcrHJEe0NuQXFzkXXK9JbiFmuxQt0bCt+kHNpw0=;
+	b=DtITd3Hy+U9HSWJw6nZPgTXXsA6PTPL5DuyMAS9Y4SuiDmtJoinVHoecFhyrZFUc1hFP
+	 KKiz799vOMqZwpv5zjKXGwXYReqIf4y2honP5OGfx5nHeIz/hEdZDNeDZYNmsFa2GKHJu
+	 l/dq81hOnf6DhD5hoRbj6GrHGe7KFcanGLh7btdFZFw4lDW6CMaoWx+fRbeH5LAAaEG8d
+	 JPy7g1PQGhUWWCFgldItlboxRT78LzdlP/IY/FCLQWJ7Wov/0GfTnez0CEhCX4qSm0b2R
+	 z9pvN3OkV+7njmrhSxZQuQPOa4ZfPyIy5NAPWfz6tnvr8SGKTNeJiHURFGp/pinfDnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QLRoKuv5;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Dra8wfc+;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386F7606A329
-	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 386F7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF08B606A338
+	for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 14:41:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF08B606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QLRoKuv5
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so2926151f8f.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:41:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Dra8wfc+
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso2768117f8f.2
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 06:41:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797259276; x=1797864076; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
-        b=QLRoKuv56vcofbVwwkoS6XVv1xK5il5QemtnY/9/9qBhBvtlxLm6Rmn+p4xTQeP2/0
-         K/xQrDFtfdu2SttRRSLfVpjaqdEjl0T0u2GcrMjPF4/UkJuS5vhuiXtZJJXf5hxSvSbZ
-         gCVWuk0S21qRlrFdpJLCOGVkyjOeVeLcBBhLp/6njoofxJh+UMAanqbfQp7sFfg/Dfwu
-         lWPn+ZIRKGTPpawcZPEePaZpS2qDG5MoOqJmDgOjmY1fAxlEjaOFya4DhFnf7s+dVcqq
-         8ps0j4Lg03k6ZqNJwesaW1BhsuV4V8+8ZRZlIIut0USuumWJnsU42tCFnGmFPcHtbmzq
-         wt+g==
+        d=baylibre.com; s=google; t=1797259278; x=1797864078; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0+E5lcrHJEe0NuQXFzkXXK9JbiFmuxQt0bCt+kHNpw0=;
+        b=Dra8wfc+MvT6wHU6e7Dm+P7LC7oVPbGfASNeemj7q4J7s9tDfCqcmH9EoUbzjtvUnI
+         4DwB2PG0WIR6jwrDOtI8wV9EFyddXt3k3R7I7OgwtPYC9UEkXtRIPU/UhFFL/XMXYZid
+         rmQc59b20Wwdh0OZuXgpcdVhDdMLT33bgq1nbqQeHmnmq5u7RO4vtLLmt44XOmi2f03z
+         2xVde/ni868bJnzd14tn1fPqut9qTuS7aXwtxWwUeoEKmBfu/FQeMzYKIgcXMYSY5dqd
+         dBarZU8rrMT71m4E8HyeSRKZM3UGylvrGkeYSR6s59uBcd09YFNZrwzeoh1XnIvW2I9e
+         LmNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259276; x=1797864076;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=M0cvfkkrn3bmpf4mHYuOk+whuD4w04eKq1S8+kkdMfs=;
-        b=CiWlBkFEQvwNAHCA1+SJzc01cEBxU/AjwjF9ZFP/qms7TUOV0fLYZOD6ltDE8V6925
-         ZY7zgStTfKHE53NA2FVrfhLnxw1X0I+cEZ12w6/CvJQfgbb4Om40aZPLkiiW/a6zd4vQ
-         yFjTvlj7fCgVzs2J3vxbXb0edWvMPfolwSjbmiHWR1pYkLYYRjGfXfMp6pB6X5IfWgVB
-         YcxOpHsfIfnCs/eZNl88XG6obrbBPcLoW+KXkEZht+WIG7NvIvNByub7UW46uDcpe2WT
-         DdhLLmE8bM4t8cUXehWyzaIrPfl/WFpcHHlM2v6EMarGVWwojeZW4opWcZdyi2N1FkGl
-         OG3A==
-X-Forwarded-Encrypted: i=1; AL+hErF1wmFYnNgYObgbQwNBfgrWgNdoLCWwG3htsfhMC3EYVcER5cxa6zEHPPAdPzLQsuX1UbjuZW+UgpI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/nrVuJGsW1LDJr7IPH4SPL3OhsqYj2QnuHEe8hQuz6nCwXKsF
-	f369rFdCSF8UOjM6taEelVPlcGO6pRfrxr2TEgiE6/Dkt1vdoOcOdPGYXQnLxcjN14M=
-X-Gm-Gg: AZFdTZd5c/BfFsifYUK5LAyY7NXrc1EkYdFbrmFSHYuPoimMGzQWTrBr5Q6tRUBCChy
-	WmzQ1Zscwq0traJG6e3/Hwa6+pRK0aYvRRihXX1+FI4J/nS9HViiQwpzvmn+YPAfRlqAAKaBEhA
-	djAWDnX9MNZwU+ryb/yyTckJdCA3DduWWwQR8mkRkajRi95qTcgioKazwnFiFCgEy9gA3Nrcugk
-	rDyqCsVdb1HU5LCYOug0Gn0AcAVoyJ1XxLJAZb5faND9mKGfUeJApl7uYFtpuv8e5ABKqYyP7Af
-	IozPaadLyiIJMS/8ZMwkBSNIWHrfX9gKesWhKQbsCui8w0fZ8hlbDuwNWDIZkOGbRTqmrp5hhp8
-	NPfDkAKXONdXkabLR+SFbXwHkA7d9Izm+DqoIBunfiAFx3/HKg6TDjDfAAxJ0fOV9RQ+x/fBmLt
-	IUXWrHJ3yZ7Ip7QXCVH0Do7AwPPtHPq81mp1TiuKugQVXQizJvcldMMKGTt44ZLt/uixbw5Wydx
-	JLr1S7Z2hhvmP+j/QH9bJMvmzmrZe43JmusRp27uUeK6kF87LYnVrisEfjPcXonTNdGTqQTQm7t
-	isQaJM+4HrRCfaQ87GHUL2SFoleHkJtWEg90ulOJw7/DUrVlE+pdizZsmONr5J1MHVzmBhmTdez
-	R5yP4n4CQrG0/oMrP3y3TQPqwX+PyLEj6bN2KJwXSwjnHHxKRE3U+aTe7/bs=
-X-Received: by 2002:a05:6000:4207:b0:4e5:3ff8:83fd with SMTP id ffacd0b85a97d-4e55a21269amr10629255f8f.28.1797259276265;
-        Mon, 14 Dec 2026 06:41:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797259278; x=1797864078;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0+E5lcrHJEe0NuQXFzkXXK9JbiFmuxQt0bCt+kHNpw0=;
+        b=SU4I5O5RPqPzU94pC3F9BHILvvI8oixVD0JG0UTgKTC0bXomV6MaL12m2VJmUqSxrn
+         FI35Il0PhH5fBTNN1FqeIYd1Hk8hDDnO2gRnyRhQ362tWUVqlxZrhRY7B9IOO6ddWKiR
+         fuVOerUayPkZ2qfp5p+UpXmSI8cpbTbb7vNNpDXcLE6pQd9RZQWfsUPxfkaJUIkoa9Uw
+         02Vt5ZXj3MVHUQfeQL43/CjH7HRG47kHIkGn/y9Sp2KQDaXExgDmmZuMb4CJbApsF5eB
+         CeYJw2pSbTxDNxoOzUJaEbq+U8/doErv6JHZ0ee+Qs3d2dvqeX9UHI1dMhTjaMCy/bNn
+         jGDw==
+X-Forwarded-Encrypted: i=1; AL+hErEF2LwXylml/Ax3x77p3+EWRzuce/bGfimXen02V7Pdpbw9Mm79s9sPb6KFKa7UKWkHLaRfH/45WQY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL7FU6hLtvsHu+ry/wRsQe6zaMgMWxaDAFplSVTJexEL3NjCwE
+	HjINJVJ/eBY1w9X70g77KSw0kSuXEmTcITC8E+4ewxavdUeHdZvSEoulkUZWQybzdLc=
+X-Gm-Gg: AZFdTZe801vxdacGLiqsss7VFqdQED2WbB39nBsEFLdq+AfzMlak9auSmtOwVoZQVGl
+	H0BPAcuWXnhG1I/Pb0oJR7+2v3dTLoLxYJJtYvgQxp+ii4cXaoBadN5cUVJDgABfAE0ak/HVkFE
+	IZgXSTjsWazt1+XJJt8ijw+HN7VEfOme54vmiWsMYmvHR5FSXOBsXcV/96LJCW7ULaq5nCxgRef
+	CTu4VXwrLlhx3CyGKMGts0aZ39umPjPrlKvN07SSvTbh0Pn8OVPi7rclrXZdtvnPwex1QvBpOtP
+	+/+6fv03f+oscY+rxvKtdz+YIBdUUXoX/3yA9CpsYQ/GhtAIhKgw0j584Z1BhYwAX65FVeHQz2Z
+	61cyROqBxz1OuPhcWK8qqXBPg5e8PWtOd/+D4qosa4mbE7ND5VUCyFeKB9WVc17aDN4eQQDAGcG
+	wm4HhEgx/lr0N3PGJ0glzDUSMTr/UwQ7DVh8KFFwpbiViU8lTJYvJxDPduboG3xZkrhb9IY+GUk
+	2P9m+kyCnfP8LT7D9Ku3HDpa0VExqTKVnJYMEAzDAR96eqZ7SZdNCj8WIR8X5qRZ/3gETXqGNB7
+	TQGomB2RXwXi6UVYJgarsz2upVT1cXHpzbyN2qNyWm4WD065GAT9zqx74eZdUXs/9ncZKUFMu6H
+	zepkgGWTOM2BJOH7sthL7URUo4Rii8dp/DIFpSJU95oTuvDVsFz89y9jtYBU=
+X-Received: by 2002:a05:6000:18a4:b0:4e5:3ff8:841d with SMTP id ffacd0b85a97d-4e5593b0d63mr12398392f8f.15.1797259278141;
+        Mon, 14 Dec 2026 06:41:18 -0800 (PST)
 Received: from [127.0.1.1] (2a02-842a-aa82-f701-f108-e3a8-38fb-79a8.rev.sfr.net. [2a02:842a:aa82:f701:f108:e3a8:38fb:79a8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:41:15 -0800 (PST)
+        Mon, 14 Dec 2026 06:41:17 -0800 (PST)
 From: "Julien Panis (TI)" <jpanis@baylibre.com>
-Subject: [PATCH 00/10] LM5066Hx hotswap controller support
-Date: Mon, 14 Dec 2026 15:40:55 +0100
-Message-Id: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+Date: Mon, 14 Dec 2026 15:40:56 +0100
+Subject: [PATCH 01/10] dt-bindings: hwmon: ti,lm25066: Describe the CL pin
+ fallback
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,9 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPf/H2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNT3ZxcUwMzswzd4tKCgvyiEl3ztMSUREsDyyRDM0MloK6CotS0zAq
- widGxtbUAkiCZT2EAAAA=
+Message-Id: <20261214-lm5066h-support-v1-1-d8d49ec150d3@baylibre.com>
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+In-Reply-To: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
 To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Zev Weiss <zev@bewilderbeest.net>, 
@@ -111,71 +112,50 @@ Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
  Guenter Roeck <guenter.roeck@ericsson.com>, linux-doc@vger.kernel.org, 
  linux-omap@vger.kernel.org, "Julien Panis (TI)" <jpanis@baylibre.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=3236;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=1873;
  i=jpanis@baylibre.com; s=20230526; h=from:subject:message-id;
- bh=N80/AsuZpOK0IFSgw/N+gzgw0H18OOuW3xPWxHRy7/Q=;
- b=kcpjslJCaevjcIt/vJTR73MpyCIMoXHxyfhWNSO1QK2GnvvSghh+PpJZ/9juHH+fWUJwVP+6l
- OipHEloS9+0DXYlsqCJhkRtniJEvZYOQva9xECPT2AhiRWrbJzOu4zt
+ bh=m00AVlkzXUYtG+2HLTeoBLd1UgJopLaFZutPRTVLE+Q=;
+ b=mXJTnT+aHobNIwgp9VXiMPC1OMS78mltfaW/zKKIaiy9pMh+3pElpPLSsTqH3071zHRYCjSbY
+ +TRC488jqFfAqybJO/5Y3i4ZBBCBS5zEK++3EVKhg239uMB7SZQbsNg
 X-Developer-Key: i=jpanis@baylibre.com; a=ed25519;
  pk=8eSM4/xkiHWz2M1Cw1U3m2/YfPbsUdEJPCWY3Mh9ekQ=
 
-This series extends the lm25066 hwmon/PMBus driver with support for the TI
-LM5066H1 and LM5066H2 hot-swap controllers, and fixes two telemetry scaling
-bugs found in the existing driver along the way.
+The current limit setting selects the conversion coefficients used for
+the current and power telemetry. When the DEVICE_SETUP register is not
+put in charge of the current limit, the CL pin selects it, and that pin
+state can not be read back over PMBus.
 
-Patches 1 and 2 fix the current limit coefficient selection. DEVICE_SETUP
-bit 4 (current limit setting) is only in effect when bit 2 (current limit
-configuration) puts the register in charge of the current limit; otherwise
-the CL pin selects it and bit 4 is a don't care. The driver picks the
-current and power coefficients from bit 4 unconditionally, which scales
-current and power by roughly a factor of two on boards that leave the
-current limit to the CL pin with bit 4 left set.
+Document that 'ti,current-range' is what tells a driver which setting is
+active in that case, and that the default state of the CL pin is assumed
+when the property is absent.
 
-Patch 3 fixes the VAUX to VIN rescaling of the vmon channel. The hard coded
-LSB ratios use a VIN LSB of 2.18 mV and 4.53 mV for the LM5064, LM5066 and
-LM5066i, where the datasheets say 21.7 mV, so in2_input reports about ten
-times the actual voltage on those chips. The conversion is replaced by one
-derived from the VAUX and VIN coefficients, which also takes the offset
-coefficients into account.
-
-Patch 4 adds PMBUS_VIRT_READ_VMON_AVG to the PMBus core, so a chip driver
-can export the average of an auxiliary voltage input.
-
-Patches 5 to 10 add the LM5066H1 and LM5066H2. Both are the same die from a
-PMBus point of view and share a chip id. Compared to the LM5066 they add
-output current and output power measurements, minimum, peak and average
-registers for most channels, an auxiliary voltage average, eight current
-limit thresholds instead of two, and a selectable current sense ADC full
-scale range. The last two select the conversion coefficients and are
-described by two new device tree properties. The manufacturer specific
-status, configuration and action commands that have no hwmon equivalent are
-exported through debugfs, including the black box fault recorder.
-
+Assisted-by: LLM
 Signed-off-by: Julien Panis (TI) <jpanis@baylibre.com>
 ---
-Julien Panis (TI) (10):
-      dt-bindings: hwmon: ti,lm25066: Describe the CL pin fallback
-      hwmon: (pmbus/lm25066) Do not scale telemetry with a don't care bit
-      hwmon: (pmbus/lm25066) Fix VAUX to VIN telemetry conversion
-      hwmon: (pmbus) Add virtual register for the VMON average value
-      dt-bindings: hwmon: ti,lm25066: Add LM5066H1 and LM5066H2
-      hwmon: (pmbus/lm25066) Move chip specific setup out of probe
-      hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
-      hwmon: (pmbus/lm25066) Export LM5066Hx status registers to debugfs
-      hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
-      docs: hwmon: lm25066: Document the LM5066H1 and LM5066H2
+ Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
- .../bindings/hwmon/pmbus/ti,lm25066.yaml           |  62 ++
- Documentation/hwmon/lm25066.rst                    | 103 ++-
- drivers/hwmon/pmbus/lm25066.c                      | 928 +++++++++++++++++++--
- drivers/hwmon/pmbus/pmbus.h                        |   1 +
- drivers/hwmon/pmbus/pmbus_core.c                   |   5 +
- 5 files changed, 1017 insertions(+), 82 deletions(-)
----
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
-change-id: 20261125-lm5066h-support-7fada909b161
+diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml
+index fe42daabaaa8..30e17bca5614 100644
+--- a/Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml
++++ b/Documentation/devicetree/bindings/hwmon/pmbus/ti,lm25066.yaml
+@@ -53,6 +53,15 @@ properties:
+       the DEVICE_SETUP register.
+       - "low": maps to 25 mV (LM25066) or 26 mV (LM5064, LM5066, LM5066i)
+       - "high": maps to 46 mV (LM25066) or 50 mV (LM5064, LM5066, LM5066i)
++
++      The current limit setting also selects the conversion coefficients
++      used for the current and power telemetry. The CL pin state can not be
++      read back, so when this property is absent the default state of the CL
++      pin is assumed, which is the setting a cleared DEVICE_SETUP current
++      limit bit selects. Note that this is the 25 mV setting on the LM25066
++      and the 50 mV one on the LM5064, LM5066 and LM5066i. Boards which strap
++      CL for the other setting have to describe it with this property,
++      otherwise the reported current and power values are wrong.
+     $ref: /schemas/types.yaml#/definitions/string
+     enum:
+       - low
 
-Best regards,
 -- 
-Julien Panis (TI) <jpanis@baylibre.com>
+2.43.0
 
