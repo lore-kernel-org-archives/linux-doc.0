@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276786;
-	b=tm/ALyO+ItPl9My8Sa1nljtL7udKowlr2LESU8YqKPG3aXcbO6tVf03fAZkqPPyaiZUe
-	 9XXZl+OBIOP9SSQXuaE9+mwKHVLxtaEmenrsK3WoCZFNTGkwtWMeotTiC477lORukeJmB
-	 IjyPAr2fYhF68W9Dy7mwBs73OrAN9W4M/jeozOffPvkbd8lAYP3rBrwzdvq0O9RHY/GcT
-	 TVBM5uR7V5m7c2jhrtn17f1QMVrTBDPWPxrp+25g2UHxB92stQR2sT92qc/uy6fLR3pmx
-	 cynvpk78j3Nly1zvIN687yLFdZ/RZyEZ/q+evy7zPNIcpS1BQavC+GwHFIO126Q7NTQ==
+	t=1797277132;
+	b=l6uBPN/QV8E2Mk7xCRNGPIxK1c+JxGDcs1zg8Oe11u4TqmhfppSEIAMZ+AvqeL2M+DzF
+	 Bqss9y2DcQBjzovXCqx/Gd2NSPZ2Tpta8X4Z2FB8rDbWDBE1o8lgKjEuvuo6f4ILSAQEp
+	 byh6y4+IY5687SBfIlCi4JRuvG59r3cQQlZEBPYC0ZKTS2CjkBrKyQPJpIakRM29rnaIg
+	 TK7o4HR8x3FytF6VIlieApKC+eRA3Nu16Ciuw3RpakBpRsG3+RccGob4nTlztkGbZDfmt
+	 ZvAwl+p/kkTNjLLyJsw6+a9GmYQ8W9q7CFEZgEFDLD9HaXVAnJmCg2c4PFLKC7V4mdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276786;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=g36coQQqiVk82ny99slgdas6qVuiqRj1zT5i0NDqVt8=;
-	b=x1WLKIT9DGPQRR2Re/dcXN8Dwyvfe9f5gdvKXrQ3Yd2sFXgGzzMNWM8DtPitEn/Lafem
-	 5zTAKXGxrvqE6HQofn+s3aOoo+x3cqi47S0n4TI33sEzn876BdNHBZicrkuYCf7qMb9mX
-	 2L0fWboyvp8A3Mkj4KSL0OimSSQnGNWWtyJkhEuE7dqBbdELbGRjHRsOl9PLySYJNw/KX
-	 n01F+MjNCGgr0W7dKzcEHZnX5Uq0pSyzYUZcBZt9JSImuIEqyypl/dXtUalt5Ru/OUOrs
-	 BOSm4iv0bD0igPezW/FN51khxXjni+VPHiCw/SqI/J0LdX7R1dhekHkR6xh9JPJpTHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277132;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SRIqG9jfS4ouZ2YMBfBG6+/SSfUQnIwS5SD261CQlyk=;
+	b=xUquv4xY5yBaYJI0o3E/XsRSeQQP9ScKTiJrDDolbjUWX7rpx/kZHlWD1zAcO2vspsbx
+	 4SwuyenXtVX+mN07WtY3jw71wVh1qZR+P9Az4DTe6bMAolB5ETadeGcxLNX6aQogGMqCm
+	 jNnked4sN+NDMegiQ5M99MVXj2Oav+Z/bocT+HB/srSDhr+qb0LmkYnFbvulOXZSZgAvi
+	 BZFEUdxvQwdFDcmKu4Ii0XR8zgHY8BunccMqZIni6JGaGXpMJpEN4Zmtdy/9GFS3yMw2o
+	 NkLnIO5Nyy6GWDkLt8dfxvRZgo2lov2xy2J42KUgo5rovpoQ32hjuRRDtWXVBsOKqGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbOKRjE1;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeJQYNgB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38A2606A31D;
-	Mon, 14 Dec 2026 19:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84942606A321;
+	Mon, 14 Dec 2026 19:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lbOKRjE1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276787; x=1828812787;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g36coQQqiVk82ny99slgdas6qVuiqRj1zT5i0NDqVt8=;
-  b=lbOKRjE1RdSWm9FFMtZiXlgyIlfwQ9FOhsdghmZ8beYrWvQingORx75R
-   mSDKaiYc/rz8tGe7VynXmqLTUVPOb6cvOgbbz2UpOlIMJ6c/peSpWMuUG
-   rS/Exv7FuQfOJWAXnj56Qjq6+S67cV06B68xlOmXJ9a4FYtNfS+6dB3AA
-   FCpoYJCfbYPJZam8xenjIBZj9yv/mxByFXKJGeFup12v8fAbojqqHwrkE
-   BOI8fQDc0IrAuo+wjLrUwqKQ5O0hHJk/hhprkloRFBiSvW1nlkqVM+cb3
-   XE/mzYfsneOC2egV2U0xZVyjEdCFh+p1oyRf7ekbjwDrbw8L5hoinhAhK
-   w==;
-X-CSE-ConnectionGUID: 53+7LqLYQEWDRLsUcmv4Qw==
-X-CSE-MsgGUID: Itr5stCxTWS/Ykl5YxUPoA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6309518"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6309518"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:06 -0800
-X-CSE-ConnectionGUID: x8YS0X3/RKa/2MECZDZFPA==
-X-CSE-MsgGUID: tJXsGzbZTe+bQRKI5g/Oxw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18467553"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:02 -0800
-Date: Mon, 14 Dec 2026 21:32:59 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Potin Lai <potin.lai.pt@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-gpio@vger.kernel.org,
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/5] gpio: pca953x: Re-check level-triggered lines
- after their handlers
-Message-ID: <ayBEa72RIKTqoOkb@ashevche-desk.local>
-References: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
- <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeJQYNgB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EB21F0156D;
+	Mon, 14 Dec 2026 19:38:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797277132;
+	bh=SRIqG9jfS4ouZ2YMBfBG6+/SSfUQnIwS5SD261CQlyk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZeJQYNgBGHM203WHU7ajyKWkzz8uVxM1VVPARQ3I1tIGR1Fc1a4F9KWn9g+Yakk2Z
+	 rSOesXYIpX7gVHnvK/iI1np6qxnDNFI4lvvnyQrTX4+79w9U89aUBGA6XoYGjtbS5g
+	 RuIejX2gJThyjWdY7Lur6syMrJ33EDrao8jCnows5DMdej/VFB7I837LRGU8M7ANI7
+	 56qVTpaFXi1cZhz/oiK+fa8iHACIbhtn4NF4vQNFoMgncaRkBI13sSyUf3jN11e+DO
+	 a+pSjA9LzKkLRI2EGRzZEfPHhGK6JXTANjIUWeUIqSk7Wj2+XeaTmR/y2dHmQ2tVac
+	 XuIGwD7pd/uRQ==
+Subject:
+ Re: [PATCH net v5 1/8] tcp: don't add TLS offload data to an unmarked skb
+From: netdev-bot+sashiko@kernel.org
+To: rjethwani@purestorage.com
+Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
+ john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org,
+ corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
+ rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, shuah@kernel.org
+Date: Mon, 14 Dec 2026 19:38:50 +0000
+Message-ID: <179727713064.3136.12115995762479520896@kernel.org>
+In-Reply-To: <20261210184843.1791918-2-rjethwani@purestorage.com>
+References: <20261210184843.1791918-2-rjethwani@purestorage.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,53 +67,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 07:09:31PM +0400, Alexey Charkov wrote:
-> The expanders only interrupt when an input changes, so a level-triggered
-> line still active after its handler raises no new interrupt, and sits
-> unnoticed until another input changes. A FUSB302 behind a TCA6416 that
-> handles its interrupt in the IRQ thread stops getting interrupts within
-> seconds of a burst of USB PD messages.
-> 
-> Rescan the inputs from the handler while a handled level-triggered line
-> stays enabled, as a level-sensitive interrupt controller would raise it
-> again. Stop once the expander's own interrupt is disabled, as
-> disable_irq() waits for the handler, and rescan on resume instead.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> +		scoped_guard(mutex, &chip->i2c_lock)
-> +			ret = pca953x_irq_pending(chip, pending);
-> +		if (!ret)
-> +			break;
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-This tempts to get some issues in the future as it's fragile against moving the
-piece inside the scoped_guard(). The better approach is to have a wrapper that
-issues guard()() and calls pca953x_irq_pending.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-...
+- [Medium] The commit message names the case where the plaintext racer
+  gets in "midway through a TLS push", but the new check in…
 
-> +			/* Unbinding frees the descriptor under RCU */
-> +			guard(rcu)();
+--
 
-Oh, this looks like a hack.
+tcp: don't add TLS offload data to an unmarked skb
 
-> +			d = irq_get_irq_data(nested_irq);
-> +			if (d && !irqd_irq_disabled(d))
-> +				rescan = true;
->  		}
+This commit makes tcp_sendmsg_locked() start a new skb when the
+MSG_SENDPAGE_DECRYPTED flag and the tail skb's decrypted mark disagree.
+TLS offload data and plaintext from a racing send() then never share an
+skb. PSP sockets are exempt because PSP marks its skbs without the flag.
 
-...
+Closes: https://lore.kernel.org/netdev/1796814038.1.18709.0@kernel.org/#t
 
-So, do I understand correctly that the same issue is basically for any I�C
-expander that emulates level triggered interrupts?
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef..63b91b8403e4f 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  
+>  		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
+>  
+> +		/* TLS offload data needs an skb of its own. PSP marks its skbs
+> +		 * without the flag.
+> +		 */
+>  		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+> -		    unlikely(skb_frags_readable(skb) != !binding)) {
+> +		    unlikely(skb_is_decrypted(skb) !=
+> +			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
+> +			     !psp_sk_assoc(sk))) {
+
+[Severity: Medium]
+
+The commit message says TCP can append TLS records to the unmarked skb
+"even midway through a TLS push". Does this check fully cover that case?
+
+The racer's bytes now stay out of the TLS skb. But can the racer still
+take TCP sequence space inside a TLS record that is still being pushed?
+
+tls_push_record() fixes the record bounds before any byte of the record
+is queued:
+
+net/tls/tls_device.c:tls_push_record() {
+    ...
+	record->end_seq = tp->write_seq + record->len;
+	list_add_tail_rcu(&record->list, &offload_ctx->records_list);
+    ...
+	return tls_push_sg(sk, ctx, offload_ctx->sg_tx_data, 0, flags);
+}
+
+tls_push_sg() then calls tcp_sendmsg_locked() once per fragment. Each
+call can go to wait_for_space and release the socket lock in
+sk_stream_wait_memory(). That can happen on a full sndbuf, a
+tcp_wmem_schedule() failure or an skb allocation failure.
+
+A thread that read tcp_prot in inet_sendmsg() before TLS_TX swapped
+sk_prot can be sleeping in lock_sock() in tcp_sendmsg(). Nothing
+re-checks the TLS state once it gets the lock:
+
+CPU1 (TLS sender)
+tls_push_record()
+  record->end_seq = write_seq + len
+  tls_push_sg()
+    tcp_sendmsg_locked()
+      sk_stream_wait_memory()   <- lock dropped mid-record
+
+CPU2 (stale tcp_prot sender)
+tcp_sendmsg()
+  lock_sock(sk)
+  tcp_sendmsg_locked()
+    tail skb has decrypted=1, no MSG_SENDPAGE_DECRYPTED
+    -> new_segment, queues P plaintext bytes at write_seq
+
+When CPU1 resumes, it puts the rest of record1 into another new skb.
+Those bytes now end at end_seq + P, but record1->end_seq is unchanged.
+Record2's start is computed later from the advanced write_seq. The range
+[end_seq, end_seq + P) therefore holds record1's tail but belongs to no
+record.
+
+Would the peer then get P plaintext bytes inside record1 and fail
+authentication with EBADMSG?
+
+For the orphaned range, tls_get_record() would return record2 with a
+negative sync_size, or NULL. fill_sg_in() then returns -EINVAL:
+
+net/tls/tls_device_fallback.c:fill_sg_in() {
+    ...
+	*sync_size = tcp_seq - tls_record_start_seq(record);
+	if (*sync_size < 0) {
+		...
+		if (!is_start_marker)
+			*sync_size = 0;
+		return -EINVAL;
+	}
+    ...
+}
+
+Would the software fallback then drop that packet on every retransmit
+and stall the connection? mlx5 would likewise return SYNC_FAIL and drop
+it.
+
+The later patches in the series seem to change only
+tls_is_skb_tx_device_offloaded(), tls_sw_fallback() and complete_skb().
+None of them touch record sequence accounting or stale-proto senders, so
+this gap would still be there at the end of the series.
+
+Splitting skbs alone does not look like it can close this. Could one of
+these be done instead?
+
+- Re-check the TLS/proto state after lock_sock() in the stale
+  tcp_sendmsg() path.
+- Block non-TLS writers once TLS_TX is installed.
+- Fix the record bounds only after the push completes.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210184843.1791918-1-rjethwani%40purestorage.com
