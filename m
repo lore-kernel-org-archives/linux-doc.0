@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271316;
-	b=yZ1hdRo1hVYMLMUEsSViaSDiv85M9aIm4xVkZwlphcS+KdTpLQi/BZTucfQ6iPjxquAi
-	 bOFhK0yFk9WS5E9+9IVwJZ+DuTPEDxuWevZCEGmU0K4PF97Pncu4TVplSBguxPrCkiOWp
-	 dVqmZ0A1j4LI1wTygPUu0ayAGdcVivg8bbNjzSkqNdVcXIwLylp6NJ6BVhfyGh6P4/Sdg
-	 Q+dqwkUsjXoZ+O6sSIpWPnhyjtVptGukCwSDKz6+dUy9W2+EHYYRx77TD/wWCv0+JfOlf
-	 f+yCj4Jw8Bo7OamcsA/Otdi0sONFPUboTq4py94Oe7C6pvKzAkoYOj04OqfUDoiv3AA==
+	t=1797271955;
+	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
+	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
+	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
+	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
+	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271316;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lVPS3wO8MTRoygHBpTcW53co0t3oByDQrUAOVq9O2Zg=;
-	b=ZGsdf9X20TNDrr/i0u1CLQMusf44cNHHtFNwmBsYLCbdlr5ydOQFA4wG7FrDO1gYz0AV
-	 +lJVMJyMHsU5ueZ8ElVhlJS02UaD0IE96AmFQkUeKZHG3x+53ZKp5DoRDHYPuHcTx8HJ8
-	 m4ZYL35OCGUnYJxaXUHoQRW0jAiJqFR4p54/L8Rl8TveADlRmajOpImAGklk/ZfzD1zim
-	 8mBapqXCSJJ3OsBD31Oiti8975rX9SzLr/uD/jE+t7Zci71PdLoDJ42RQeS1IWYgVY7dp
-	 R7wkXzEYAUG9FsZ+X0L42LcwhsWKn+B9enAmlu9GRsg7lqB/HfOWQzlP8wZddqYOTkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
+	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
+	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
+	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
+	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
+	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZSK4ctol;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B15606A31D;
-	Mon, 14 Dec 2026 18:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B15606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
+	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZSK4ctol
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797271312; bh=jURal1NQrEd0SWbPYRU+hRa6WkA9xZY5lzDKpxdzxdA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZSK4ctolRF3DZzoIYKteEYGb/0mBnxzTtMv/DXR+9O80Ld18ewZN9EivIRSgKU5yP
-	 2kVoTw/MTioD940x3i5EN6ReCqUGIiXNwdJ3w9eefRrsMgPpcAbIEFyPjX8Fzh35Lr
-	 Zpt8/uI6Hd5P6thTrWS6e8JTmvCzwPGjj/O+3xuhRHda3ge0940QOCMo3daUEKWMaK
-	 PdmwdyJSpXoY2wd0FCt5sLyOhxI91tVQA9Gj6UBpil1r48LOcgmJZ7L6F5yo100T9d
-	 BuuXKr9I812sJefpk3qRlmw8R3B2U4YwttkkW5xwJol0d8WEdEOylqmbfF4nmlWW06
-	 s1edEjU3JhJaw==
-Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 88F6244C6E43;
-	Mon, 14 Dec 2026 19:01:52 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping in NIC flows
-Date: Mon, 14 Dec 2026 19:01:37 +0100
-Message-ID: <20261214180145.1290933-2-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214180145.1290933-1-acassen@corp.free.fr>
-References: <20261214180145.1290933-1-acassen@corp.free.fr>
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797271953;
+	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
+	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
+	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
+	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
+Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 13:12:32 -0500
+In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-25-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,182 +106,47 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-skbedit queue_mapping steers a flow to one RX queue. ice, hns3 and
-octeontx2 already offload it. Add it to mlx5e NIC flows. The rule points
-to the direct TIR of the channel and skips the VLAN and MAC filters, like
-ethtool steering rules.
+On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
+[...]
 
-The direct TIR takes over the destination of the rule. The action must
-come last and cannot follow a terminating action such as ok, goto or
-mirred. A goto would also unbalance the reference count of its chain
-table.
+> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
+> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
+[...]
+> +	case TPM2_CC_POLICY_AUTH_VALUE:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
+> +		break;
+> +	case TPM2_CC_POLICY_PASSWORD:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
+> +			return -EOPNOTSUPP;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
+> +		break;
 
-Removing the channel of a rule drops its traffic until the channel
-returns. ethtool refuses such a change for its own rules, not for TC
-rules. A channel change racing with the range check of a new rule has
-the same result. The check reads real_num_rx_queues. A read of
-num_channels can be torn by the struct copy that writes it.
-real_num_rx_queues never exceeds the number of direct TIRs.
+There's a confusion here which seems to permeate the patches.  I
+thought I covered it in section 4.3.1 of the key spec:
 
-Tested on ConnectX-7 with firmware 28.48.1000.
+https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
+3.1
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
-The range check takes no lock. mlx5e caps real_num_rx_queues at the
-maximum channel count before TC can add a rule. A channel increase that
-fails sets it back. A rule checked in between then drops its traffic,
-like a rule whose channel goes away. state_lock would close that window
-but the count can still drop right after the check.
+TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
+The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
+policy must hash.  When that does appear in the policy, it's an
+implementation choice what actual policy command code to use because
+that depends on whether the implementation is using HMAC or simple
+passwords.
 
- .../net/ethernet/mellanox/mlx5/core/Makefile  |  3 +-
- .../mellanox/mlx5/core/en/tc/act/act.c        |  1 +
- .../mellanox/mlx5/core/en/tc/act/act.h        |  1 +
- .../mellanox/mlx5/core/en/tc/act/rx_queue.c   | 67 +++++++++++++++++++
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   |  4 ++
- .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  1 +
- 6 files changed, 76 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+In reality, since using policy costs way more than doing HMAC, usually
+a policy implementation is always using HMACs so there's no real
+choice.  This could be realised, with quite a bit of simplification, in
+the current code simply by making policy processing depend on
+CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
+sort of represents are we doing HMAC but seems to not quite reflect
+this in all cases leading to a couple of apparent bugs.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Makefile b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-index a1871259210d..f8d1696ab5eb 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-@@ -56,7 +56,8 @@ mlx5_core-$(CONFIG_MLX5_CLS_ACT)     += en/tc/act/act.o en/tc/act/drop.o en/tc/a
- 					en/tc/act/vlan.o en/tc/act/vlan_mangle.o en/tc/act/mpls.o \
- 					en/tc/act/mirred.o en/tc/act/mirred_nic.o \
- 					en/tc/act/ct.o en/tc/act/sample.o en/tc/act/ptype.o \
--					en/tc/act/redirect_ingress.o en/tc/act/police.o
-+					en/tc/act/redirect_ingress.o en/tc/act/police.o \
-+					en/tc/act/rx_queue.o
- 
- ifneq ($(CONFIG_MLX5_TC_CT),)
- 	mlx5_core-y			     += en/tc_ct.o en/tc/ct_fs_dmfs.o
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-index 0380a04c3691..9b5d7d5ee271 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-@@ -41,6 +41,7 @@ static struct mlx5e_tc_act *tc_acts_nic[NUM_FLOW_ACTIONS] = {
- 	[FLOW_ACTION_ADD] = &mlx5e_tc_act_pedit,
- 	[FLOW_ACTION_CSUM] = &mlx5e_tc_act_csum,
- 	[FLOW_ACTION_MARK] = &mlx5e_tc_act_mark,
-+	[FLOW_ACTION_RX_QUEUE_MAPPING] = &mlx5e_tc_act_rx_queue,
- 	[FLOW_ACTION_CT] = &mlx5e_tc_act_ct,
- };
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-index 2e528b2c34d6..e6df5f0f27a7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-@@ -94,6 +94,7 @@ extern struct mlx5e_tc_act mlx5e_tc_act_sample;
- extern struct mlx5e_tc_act mlx5e_tc_act_ptype;
- extern struct mlx5e_tc_act mlx5e_tc_act_redirect_ingress;
- extern struct mlx5e_tc_act mlx5e_tc_act_police;
-+extern struct mlx5e_tc_act mlx5e_tc_act_rx_queue;
- 
- struct mlx5e_tc_act *
- mlx5e_tc_act_get(enum flow_action_id act_id,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-new file mode 100644
-index 000000000000..4a3f46f134e1
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+
-+#include "act.h"
-+#include "en/tc_priv.h"
-+#include "en/rx_res.h"
-+
-+/* No action runs after a terminating one */
-+static bool
-+tc_act_rx_queue_is_reachable(struct flow_action *flow_action, int act_index)
-+{
-+	struct mlx5e_tc_act *tc_act;
-+	int i;
-+
-+	for (i = 0; i < act_index; i++) {
-+		tc_act = mlx5e_tc_act_get(flow_action->entries[i].id,
-+					  MLX5_FLOW_NAMESPACE_KERNEL);
-+		if (tc_act->is_terminating_action)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static bool
-+tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-+			    const struct flow_action_entry *act,
-+			    int act_index,
-+			    struct mlx5_flow_attr *attr)
-+{
-+	struct net_device *netdev = parse_state->flow->priv->netdev;
-+	struct flow_action *flow_action = parse_state->flow_action;
-+	struct netlink_ext_ack *extack = parse_state->extack;
-+
-+	/* The direct TIR takes over the destination of the rule */
-+	if (!flow_action_is_last_entry(flow_action, act) ||
-+	    !tc_act_rx_queue_is_reachable(flow_action, act_index)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "RX queue mapping must be the last action and cannot follow a terminating action");
-+		return false;
-+	}
-+
-+	if (act->rx_queue >= READ_ONCE(netdev->real_num_rx_queues)) {
-+		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int
-+tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-+		      const struct flow_action_entry *act,
-+		      struct mlx5e_priv *priv,
-+		      struct mlx5_flow_attr *attr)
-+{
-+	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
-+							       act->rx_queue);
-+	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+
-+	return 0;
-+}
-+
-+struct mlx5e_tc_act mlx5e_tc_act_rx_queue = {
-+	.can_offload = tc_act_can_offload_rx_queue,
-+	.parse_action = tc_act_parse_rx_queue,
-+	.is_terminating_action = true,
-+};
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 707af8f014e8..336b3c8bbb5b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -1270,6 +1270,10 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
- 		dest[dest_ix].tir_num = nic_attr->hairpin_tirn;
- 		dest_ix++;
-+	} else if (nic_attr->rx_tirn) {
-+		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
-+		dest[dest_ix].tir_num = nic_attr->rx_tirn;
-+		dest_ix++;
- 	} else if (attr->action & MLX5_FLOW_CONTEXT_ACTION_FWD_DEST) {
- 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- 		if (attr->dest_chain) {
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-index 53b6043e33d2..e57f969c639d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-@@ -67,6 +67,7 @@ struct mlx5e_tc_update_priv {
- struct mlx5_nic_flow_attr {
- 	u32 flow_tag;
- 	u32 hairpin_tirn;
-+	u32 rx_tirn;
- 	struct mlx5_flow_table *hairpin_ft;
- };
- 
--- 
-2.43.0
+Regards,
 
+James
