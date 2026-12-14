@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271955;
-	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
-	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
-	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
-	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
-	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
+	t=1797272703;
+	b=IF9SlDmv0jXNdljwqQj/+hsnYTXpVEXi9rMMxWwSrZH/TWm7W1dQyOlBNXVW9jy9jwbP
+	 mpzq2b0YIj0NLgIt7Wb88Zr6zCTed/FDxkxg5xhwRz7T97MAUrLdHbpYMTI7AA6DHWidr
+	 Om+MMwVE4NJOmSS07sR5Gx8E01a6Ho3j05AIP6OtH9Ig1pOwSLLPXP5D6SBDLbC4Vh8vJ
+	 fSjn2YFyjHWSbTkOlEt3U64BTdYM9Q6MiaIne3t3TAH3ZiL7pWbVs1rRXTB0iqT1fMz8d
+	 +9k1QLLYoulEs3t645tnzjYNWePOV+r/tR5FTzwmdhM8lA3dzgVXE0fr8nzr98x0rOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
-	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
-	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
-	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
-	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
-	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272703;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PEFyWvO57iSmcbnYnPgtgqgIcRSuyHylSQXaiZm6yF4=;
+	b=QiA8NgdHLjvHW7GJ3pb1Gxg5ENKT844woMWOBTrZXy9DFqTbpgqncupFrdjv6E4avzXS
+	 Fr9X99gdpGrQVGzVnJ+4sbc74BamhlsLyxMl7no/v1pK9H8/wleo+6JkH75I0eWCOvLe9
+	 V+ktiMQe1IjCABb/BPY2+JbOkOMFB7Hnd4hZBe7GooxJT4JOr5eTL++f3/xqPraLj16I1
+	 fphxPZEIPUoBr+hX6GU8FS/tGT32Ptt00HFZlt1tZnzhAi4OHgHjgOBz2RHAdCxSRZj3z
+	 Gv4ZJZ0Y7zfuFP8R5E2QdqAQFEXgu65ZKG0r573OqV89HXyicxoUo8R+sDWP1mWK+VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvW5Wp7u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
-	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD91D606A31F;
+	Mon, 14 Dec 2026 18:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797271953;
-	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
-	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
-	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
-	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
-Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
- Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
- P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
- <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
- Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
- McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
- Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
- <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
- "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
- <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 13:12:32 -0500
-In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-25-jarkko@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvW5Wp7u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77C91F00936;
+	Mon, 14 Dec 2026 18:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797272703;
+	bh=PEFyWvO57iSmcbnYnPgtgqgIcRSuyHylSQXaiZm6yF4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FvW5Wp7urrhxY81nbECY56k9dzH7h+/+yJAr217/DJJT6eVQJsZXKIJG4bHevSz1a
+	 0YMTgY2akqY0r2C9/ARRDBj8vPAvZMCfNguPTHjkd1bf47IvNBcDag4R+T7d5yDlVg
+	 mYBCHNLH8cqK1GAd1eUbjZR+55tCiWnhQo8Uhcrd+O8vgJ2884fgGrzJ7IO+hXHxl9
+	 gaesd5Nsl9bfsjB1g0ipVRaxBvp3OOrqlb5/PmZc70SPEEfOy6Ujy3Qm1OoBdGjSe6
+	 w//MLG/YPg5NhrU3eRfXomsIqITJNB2Ek+U8pVr1j0t+1+RMp/yiE4YrZXfqZQ9N4d
+	 EsqCBtNYXYhNg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Richard Patel <ripatel@wii.dev>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
+In-Reply-To: <ayAreyBHhk0UDj3O@wii.dev>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <ayAreyBHhk0UDj3O@wii.dev>
+Date: Mon, 14 Dec 2026 19:24:59 +0100
+Message-ID: <87fqvzsosk.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,47 +81,44 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-[...]
+Richard Patel <ripatel@wii.dev> writes:
 
-> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
-> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
-[...]
-> +	case TPM2_CC_POLICY_AUTH_VALUE:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
-> +		break;
-> +	case TPM2_CC_POLICY_PASSWORD:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
-> +			return -EOPNOTSUPP;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
-> +		break;
+> On Fri, Dec 04, 2026 at 05:27:05PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
+>> This series transmits in copy mode; the full branch, with bnxt,
+>> zero-copy TX and the follow-up optimizations, and its numbers are at
+>> https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
+>
+> Awesome, tested this on bnxt and mlx5 last week.
 
-There's a confusion here which seems to permeate the patches.  I
-thought I covered it in section 4.3.1 of the key spec:
+Thank you! Much appreciated!=20
 
-https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
-3.1
+> Sadly, the BCM57414 bnxt NIC does not support zero-copy on your branch
+> because the P4 chip does not support bnxt_queue_mgmt_ops
+> (BNXT_SUPPORTS_QUEUE_API requires CFA_RFS_RING_TBL_IDX_V3 which my P4
+> doesn't have.)
+>
+> It should be pretty easy to add support for the older bnxt NIC too.
+> Unless you want to do this, maybe I can submit it after your series
+> lands?
 
-TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
-The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
-policy must hash.  When that does appear in the policy, it's an
-implementation choice what actual policy command code to use because
-that depends on whether the implementation is using HMAC or simple
-passwords.
+Oh, noes. Right, it's Thor and later. Maybe Michael or Pavan knows if
+it's possible to work around (New FW? A more instrusive reset when a
+provider is reset?)
 
-In reality, since using policy costs way more than doing HMAC, usually
-a policy implementation is always using HMACs so there's no real
-choice.  This could be realised, with quite a bit of simplification, in
-the current code simply by making policy processing depend on
-CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
-sort of represents are we doing HMAC but seems to not quite reflect
-this in all cases leading to a couple of apparent bugs.
+> Funnily, the legacy copy path sped up a ton (25% faster, -25% p50
+> latency) for me because I was running bnxt in a KVM guest with PCIe
+> passthru. The "net: Keep the busy-poll timer armed" massively reduces
+> VMEXITs on Intel when busy polling (VMEXIT happens every time
+> napi_timer_start() is called on my host)
 
-Regards,
+Yeah, there are some nice optimizations in there. Another reason why
+we'd like the UMEM provider upstream -- optimizations benefit more users
+than XSK.
 
-James
+I have v3 around the corner!
+
+
+Bj=C3=B6rn
