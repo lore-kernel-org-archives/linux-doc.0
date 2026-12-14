@@ -1,72 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280739;
-	b=iOycdLgJ06+UCYVg80pNDQyNXVTR24ttSAtvLsNDa/VL0Z3/QLVX+041AMnshOy89WLI
-	 PCHmZOWbi+ff2YbthpIDNNUU4I1nyh8uwom7TeMvS1rM9d2YliRlA2nkNWvlLKh6+fwGE
-	 ZDgvqTVWx3nvyojXAkfaDIzep3RF0SPrwEABqBrhJKIFwYcL6WZbwoo7hYWW555xf4RCE
-	 BE/a+KwBVs1ELjqVrAF9ubi7JLk5v/TQ5LQky+SLCs6Pc9sr4VH+6CPaB7Brlah0eiGJj
-	 nV5Ry6Bu17mq+e/QNA/F1bDOHga0Z1zZ1paZeC7zqHUVzK4f/l3+YToGbBxlMKjSW/w==
+	t=1797280950;
+	b=iusqlRNKxNdVb1K9W9lejLUkZRpeOixwuNK2vuCTbpqEb74ll1PF3468S/kwrDInvEhM
+	 h/WM1iru4joGaNdr9VSTndwg7J70ga+M/2mMALSqqg3NI6Av2blqUNJSZHVI1I9nxmkIO
+	 7we6XPWyJoXzM/C6z2C0MZyDYRn/2ytp0HwTE4BexOMCqHhkWz2NsDMOY0FFznAAyZNSC
+	 dimUYHIY1JUztp6/1CUXNWyUQn3GoPjWgtIjcXkerhtQfZPjmifv7/dFgNHVvcf3O74Ha
+	 lnNSXXnYyRxqBQrodzbVx41Hadatrf75iaNL0OLCPDZMeF/7ZqvACxtIZVTPynfUS7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280739;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N8Uk9XrpWAIQMOwHqnJ3aKSHKJrNtLHVEZp6aeDFi4s=;
-	b=3N4zaMbhBNghg31VFAqvQml3wTTve37KRkaovBDSGRVuQr2JNXDaOP8PYzuyrGnkbLjn
-	 F7hWR6vSLXMEu/xfLpsfOLKbpr847UNwyOJPtgE+eo43fBFbLkygOtvv3lomGm1siMTj5
-	 R3nBJtO4bhk9q+GVDJzHK356kUBoZxn4OW98XRFsOT0tAfkc517NtQdF0IF67NUecX3MW
-	 OGwEzifj7zUrA6PHyEvL9KgXd+r8f8cpSi4UCf3YUBF1dHAoz1O1V2OlWrsnzMSfHDEr1
-	 bOER8CHIBR+cnyx0JmPdYdm5pnul9U0O03nFkDNO+qYEgKIi4P2H7thFpzYbCmIkacQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280950;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=oIIw/5LbLbM9HnlG4hHvpMGcV/DF8nEH7fYD1yM417q/9hx3N1+1D3TP43P5aMqK9tGp
+	 KR85fPtYIQy819MmnrzbsvT+FfsEHEa6fvhvMDuEuW/L7UJIq6PZCe3C9juQ65d0pmrAY
+	 4GwuDzLSF7jAjVOtBIZuePPpjSsYWQbriTNy47BtzW4sKf5m5oUOIpi4HbmrxIfOKCz/+
+	 fxN3QGt7E+Blb+naitTsTCzZWCU+INyb6pYSLIGtp8CGna+dj33zQmBuNrHoiVzTPIVg2
+	 z5qyaMW7Ijh06UHcDYjhniHQptdoyioqUBU0tlOGMtJG+6IN6ckixiomdIO+s1FudOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgiALTHw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6DF4B606A31D;
-	Mon, 14 Dec 2026 20:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800F0606A327;
+	Mon, 14 Dec 2026 20:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800F0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgiALTHw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7BA471F00936;
-	Mon, 14 Dec 2026 20:38:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280739;
-	bh=N8Uk9XrpWAIQMOwHqnJ3aKSHKJrNtLHVEZp6aeDFi4s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QgiALTHw3skIDIF6e/t7elE4itiKd23JIKKjBqiNkwjeUGDsyxU+cvdEx4a1EnjV6
-	 wK6tq45jWf7fGMHhI//pybmlx86q4EoUequufax4rpRGSGfqYR5DkkCF1VdUNWVZJW
-	 Q+wb1bzrvBOdm2tKIqL8/u+fwzIfRFVKc3GYmELeDvRV4Cbex/M34itOL7svYYWgCW
-	 4Asw6tkRnk6IZ0MCw3H/6anOUKwzIhafHWjA9BvkPlUeh8Qlpx6EE5BmWbxOjhHtDb
-	 cU+nZ3eezlXcD/7rbNgQIK731HabPIXSu7Gt9Hl7AC6YENzQKVaxSpsa4JVOhctQ78
-	 U3sE4mYl7oNIg==
-Date: Mon, 14 Dec 2026 22:38:55 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR branches
-Message-ID: <ayBT319uW3J5ajJR@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
- <20261214021420.1799762-30-jarkko@kernel.org>
- <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pLFNmnte;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sXef1Lug
+Date: Mon, 14 Dec 2026 21:42:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797280947;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=pLFNmnteCW/DQpv9vvD/R7gM5U+ugxcVcs7vSax8LLLy9nONa7NeORnA7hquUEkxhxZDF7
+	nd2kdXKP3a/ajwgoGvfUSh9irTUehv297734mwRfXfa8E6pnhDLkN+5MDrjcuIZfBrGXC+
+	3A3N/u7xuM2LdxxTAedCUsY1m2QYhU53m3YxDgEtkQsQurUpXZNCIHlGBSo1w6w5APkDis
+	mlbq34TSVw9HE4xnHxczk3Qd8hpLqk6tNosjCx0cqjkdcz228QptBcNbANNKqy6RK+hgCG
+	RqQlGSYhrcyReCn3QJVtU6abwqE5sMstfjaO/hIcq7wuiGNf3VB4sg4UjrA/Mg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797280947;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Yyd7EZUHmH6cHhOG/cnir0kmNHBnxYBUQkR9GmxzGOA=;
+	b=sXef1Lugm5xX1UPbOx9t6c6VdhkXfIjE+FX7UJUl1S7x4qylC4b0DyASLxhuA7obOm7FhR
+	q4pFiWgM9tEX01Ag==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Julian Braha <julianbraha@gmail.com>, Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 10/11] kconfig: Introduce auditconfig target
+Message-ID: <ayBUsSVrw2_sr34f@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-11-darwi@linutronix.de>
+ <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,60 +87,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
+In-Reply-To: <20261207-glaring-apricot-spider-d2bbc5@l-nschier-aarch64>
 
-On Mon, Dec 14, 2026 at 01:43:56PM -0500, James Bottomley wrote:
-> On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-> > A PolicyOR digest alone does not tell the kernel which assertions to
-> > execute. Follow the tpm2-library policy compiler: each branch starts
-> > with PolicyRestart and the closing PolicyOR supplies the ordered list
-> > of branch digests.
-> > 
-> > Verify each branch before replay and hash the concatenated digests
-> > without their wire lengths. Skip the remaining alternatives after a
-> > successful branch and try the next one only on an assertion mismatch.
-> > Also accept a single path whose digest is in a PolicyOR list.
-> > 
-> > Allocate the branch stack for the root and at most one branch per
-> > command. Keeping the digests on the kernel stack exceeds the default
-> > frame size limit on i386 with Clang.
-> 
-> The current ASN.1 spec has no PolicyOR statement, largely because it
-> already contains Signed policy, which is effectively a mutable
-> implementation of PolicyOR ... and you can make it immutable simply by
-> shredding the key if that was the desire.  The reason is it's simply
-> easier to add single policy strands to existing keys one at a time to
-> make up the complete OR policy ... which can't be done with the true
-> policyOR because it has to be created all at once because of the lack
-> of mutability.
-> 
-> However, if PolicyOR were to be implement, it would be implemented
-> identically to how signed policy works using the authPolicy sequence.
-> 
-> https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
-> 
-> except that the prefix in 
-> 
-> https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5.1.2
-> 
-> would allow for the PolicyOR as well as PolicyAuthorize (and the prefix
-> would become mandatory).  That way the same mechanisms would easily
-> work for both.
-> 
-> You can see how this works (for PolicyAuthorize) in the original policy
-> patch posting:
-> 
-> https://lore.kernel.org/linux-integrity/20240524130459.21510-7-James.Bottomley@HansenPartnership.com/
-> 
-> Where most of the added complexity is processing the signatures and
-> looping over the policy strands is quite easy.
+On Mon, 07 Dec 2026, Nicolas Schier wrote:
+>
+> Personally, I still don't like turning kconfig-audit into a make target.
+>
 
-I'll extend to PolicyAuthorize as it does not require a lot and is
-important, and retain Or.
+Yeah, that's why I moved the build target patches to the very end ;)
 
-> 
-> Regards,
-> 
-> James
+> But if it shall come: Wouldn't it be possible to have a seperate
+> make-entry into kconfig-audit, that handles these cases from the python
+> code itself?
 
-Br, Jarkko
+The Python tool already handles all errors through Python's argparse.
+
+The extra Makefile error handling was there to make build target errors
+more oriented to the make invocation, instead of to the Python tool itself.
+
+Nonetheless, in v3, I'll just let the Makefile code be:
+
+  auditconfig := $(PYTHON3) -B $(srctree)/tools/kconfig-audit/audit.py
+  auditconfig_overlay = $(addprefix -o ,$(OVERLAY))
+
+  PHONY += auditconfig
+  auditconfig:
+   	$(Q)$(auditconfig) check -c $(KCONFIG_CONFIG) -p $(POLICY) $(auditconfig_overlay)
+
+This will hopefully make this patch much more pallatable.
+
+Thanks!
+Ahmed
