@@ -1,74 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309176;
-	b=1D0vVvBDHgrRDwJUNye6hTHGhDGmK+HJuuV0ck+SjrDEr1yYS3qCdc/lrmHV3jrqKF4b
-	 LL8Ef9NYWC9ks2AE/+7tbGralOr6NFFUQG57wgtlMVig0coUuglugDfFtZKrdANqHiLQv
-	 9IN4nycQT9xEMxmklTkBZhC8DQdN5B8+bVtFHwepeJmkPspKFieQ4VqrB78Cny0lUdJjQ
-	 d4C/Tx1s+VECgClDoghcmDNdVi7h5P3NQ1obXK/RrwwJ8hnnTnYJ3iidPTUUC620Ovsju
-	 dViv0kwG5IPL4N/CjfvfRgVpZKOjVXy0fx9DIHutolMUjqXxmr3VzKGSSvi8SO+gwIA==
+	t=1797309379;
+	b=CIhkr9A6MtK6MZgqpzOJytiJVV0QHmh2WAzwjHNaTi1NffIY1WeVULI0qVH4V7bzWK9o
+	 ya8CXsn6L+zdc0y0tOvDzsKP0Gjn8m7wDb3ly8URuPJNGZepO/6pWyxJPSTU9pdfbiH3A
+	 4Yuu3tBmh7nX7o7pNKmAFgc9BiILMQxPSCnXJyZWBfMW3v3lwmF+CidaaYLS1ZwFaNRxi
+	 oI7pWQ/OJbxPSgGWePvojsBdniyKUSk2yB9rayKiz009dCkHI09Vx3a7X7Dff0WSnbitq
+	 /CNGvEPRFSApNZMAciD8Hr8y3oZSuJGknA4mlvoOKYeIkXOZBFooq+tKmv7PJ03AlnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-	b=P6cXA2LyxaKTb4iDg9408rGPU/t88OgWO3H4BdYxUJZHjAScy6ITbu/EM2au0SkRA18T
-	 mQd3L6/auK0NeP7zjxOJzUQ14NezRiknjQajs4JRHC8Hn93Q8ZyKvViiO4n4Kf8ILy1+y
-	 QcaOadQDz/pe5GB70Mkmyvqzd+Cw3BSJMJlUdFMI3nBACaTO5dWirxsmP2x6fNHsMd/UA
-	 pRWtMgZpctpXI+kUx67BM//P9S5rhYTd7E5TTXzzEnVQcfgMDaU4wT4bS+sWMByhOutDK
-	 WKQWZdg6sWObOFzDl1iCoXebiRZzLSdCi0G1gSBoJyYzwps9866F0GNW5AgVuBNVbsQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+	b=JweeVGx5z9pz1/dNOytLYCXo78mwAp+sT03Asl27ct/tTzJmII5EvMxmPYsjwRoHmbFH
+	 vL12XaFqdRHVW985BQDWKYpffjmzGj6jQHsf+bajsclBABMW7YIcaBIDGt2LsTtKhO73N
+	 fOX3u3Ld8p3a+lxfBtLnU1/sRc9w06L3XY/x0SZV0Q8qTxlvRRiao6emS9tlr2CiQyCIL
+	 loIOlDUS8RVL6lmhq8vxbttwHd4VFpL/2Oxpg+y26BUzm9DYrlyiHXUHzY+RKvfM/vPoU
+	 2mbz00SOBzahODZ0IthT9FInD87XaviZUp1IRe2wdQ1fhqz2xX1g8OP5d7vb5ftXidg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w91ftTi1;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E80606A31F
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 04:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E80606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEBC606A31D
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 04:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEBC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923f6e82993so5644486d6.2
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 20:32:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w91ftTi1
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f47a869962so1750575ad.3
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 20:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797309174; x=1797913974; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-        b=lHQ8ZPUVcfsDLq4o0sP6KZM1nNhvp+BFLFxQfKskIYc/gnnarkUhOdiRI50clrySnF
-         6BihAMoW4MItbQ544jO3QIPuGPkhvcBanwxQDG3Eug+GS+Yq/2IrfflG1twDGz0+Q7Ug
-         Ha24zE88PrUWBUaJ6qivgbeKnU8cw6w/ACX/K+bXpQ96M81ISdrkeWc2tKxa2HrP2tgg
-         r75piKvgb5MNQisXoMpux4WRgQTYMX2OI6Tljuh3dk7OM+uuP5k7b01jf0zILlbJgdpV
-         a99N83CR/zgYRfycUrzilieIEAO9EFofMttoC1b9r0v4MUuhKzuFJZyJufO/BWOAhyDZ
-         hJeQ==
+        d=gmail.com; s=20260707; t=1797309378; x=1797914178; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+        b=w91ftTi1rNAJugy2X+FJpysV5Gf7hGb57IDuF7OXne0JsnJv0llsTTrLawFoLiG+vq
+         UQhO9EJluHD/zcQLDjGmrhuP7KxO1IvTtVGp0HRvwXihIQ3DyK2nNlL8up4eVp0Mq3dk
+         TSqS69nEWWAc8fpggtXO22qCSJUOyFVmJHEVIFs/Z38j93PFzVu5zzCnOpWMJUNLi5N7
+         pg9srYfMowtZ0M4BYOjpdyH9BI0pIFRrN+ew7NxlO8GcbjqxnRcyEdB8zdhL2E6K3LmE
+         2cge3PVjtE1gpy2y4qk+gCjnN/l0jOGCsY70MQj8h4i9hW0i/AX2fjbFqwGf2IxYbqXN
+         rzWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797309174; x=1797913974;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-        b=Lpx8YGIr9EGjz9IbwK+67qlwX705oN0QBHvNxDVxaDvm/cN8M6khm0GvxnNmi66kZ8
-         hCJTC80H9zM/wMjiuRVa0AjHeZfrzVbfK9BtQyKCLl55KMb4kLUlMETkNPrw+Li7l/Yq
-         owBRhai3hJ7DwG+V30Vypv4/8JKx499baq9cwnqavL5PX5kZktVB+kwUUB9dudo42hFV
-         1pBoqCX6M9rv6r8wmC1HccBdTrfJqMxwTOoeDAQ7M/qOvbvrzVrwxw9eEtqJ93FWlMBW
-         xXnnLzNfju7OmNTjXTdx/EgRpltIamDx6+fgUc1z/g0ax8NT7RPWikKqLsQKrRq/dz1k
-         I4Ng==
-X-Forwarded-Encrypted: i=1; AL+hErGtUfxXJNVv9rUGUPz9NS+qgukDYHl/n47soSdqZsUV603CTc5N0En9b2jJpEf1xZLMKaoiq/yQ4zk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z959r5IGaX/vpSXVaWk+TXrTSsfRs40GC5SRnkVkSOCYAeApNOC
-	Jn+Z9GSZpV5JpfzhmLr/X44h1lgWrHasQbDxaiatKEEPEGTOzhLuEO8IxpkVFl1J8CXejitxRAT
-	bccCRwllNEA==
-X-Received: from qtbne27.prod.google.com ([2002:a05:622a:831b:b0:55c:e527:e0c4])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:290:b0:536:691f:b7a7
- with SMTP id d75a77b69052e-5602fde2f26mr17003771cf.29.1797309174049; Mon, 14
- Dec 2026 20:32:54 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:32:53 -0500
-In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+        d=1e100.net; s=20260707; t=1797309378; x=1797914178;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+        b=Tw3/3nJashZcOJ+9rNz86aslVtUwE1tyOOBCpy2qL3mP0d/XQv9EdIBp4GTrEMnW1j
+         uz36tLZksg797iUvEZyRWPGkU8EpocOm6alClYYdSSy3G8IavKAx4OOy5foH9KFWev5L
+         gYZqV8e02Tfd3k64bfD+jiqrl34DhzPhlp0ZQDO+DMsoouoqbnSR02km1OOkfWr5wlb4
+         BnW5UccGF9kz/kgBAhtqWjYk6uCx+zZAwGd7ONZ7kIn4peIl4qc8yuodCAOIyvC4hLGz
+         Ker511yfgXDGeDB+hX0EMXSmfcSmLfg3zTa73Tw8b9ObUQixB0k1RS+AsT8nLu298Dte
+         evPA==
+X-Forwarded-Encrypted: i=1; AL+hErEkOX3+xmlt4typTToTlgBtDTh/yVk/hfK19VAJxWjL2t+oRP3o6pOvu5cn7R4dOqDCtthVj/HWTXM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfQPbe5OSVXFeTEe8OTfJ4Xj+ihlZt/canhU9oAcmhFfMlt1cm
+	yWnvUQyAxxyep81KXyRTBofUa1PsLL8IXpladqSd39wdJ0af0FLkuG86
+X-Gm-Gg: AZFdTZeqqcGDfMzehdRDqP2qv6E/tGvZEBYTHkBCtLtfTJuXVacd+xDhpcBy8PNZskc
+	vBO6AYcsXINttiRhpnUThO5Kfo5jWc8n1YlyARTfl1esKsXJHi6w80uco9/5OxTUokxWGRrQMBm
+	WuI1iInjJXhdlWt1myc+89BIdOWN2OSeBlFgPERGv7jASX7OTKJ8Z7d7I+5f4GMfBbUQA9Onnlo
+	n82V4Y/hIedjArGF13B0lQr+fMdI/YzletBziUpqeWbpuk9bs6smjfJ+bqONVn5D8fIkctZ1A/t
+	znd1Pr9dFgeQWwdBpdpl9zX8f9tSSkMYeHA53l+lsZBm+JskYwfXGOFWPzMkLw7H/cX4lh8fMxu
+	TuGNfZfGE/nc72Wq72+cLdPDoj8HLyvWYSIvC4KOUZ+iBCp51ToUdjLhCBhF5CnB7IETG/w88Rb
+	DX10UcTDs89x10mJDjMTJypr6RT/GxMKGLopmZmG7j/hbnnCGjtT8RA6TIpNBlfD66Ux3+Pd05Q
+	0/nJ2z6rCFvDdPAOTtZfbbeiey3VYPWWTxznJW0vnBZcjJeRZRTdvHNt2ZRKwTKqul05mqK81AM
+	meUNszP5yzYEwVjhh9aUC6pLgOSXn0cXwur3Z+jQUk2RDf39o49MZAzk5gtE5hS96RdxOk7I5uG
+	KTKUpz65PmCH7NCbRFu4MJtavGIEUbSK94+hfXlzfLY4W0ps97ZFiImHIPVtSfYMSVGOfSJItHj
+	O2Ow==
+X-Received: by 2002:a17:902:db09:b0:2f0:a586:81d9 with SMTP id d9443c01a7336-2f4a93e1fdcmr73767365ad.50.1797309377369;
+        Mon, 14 Dec 2026 20:36:17 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc9effsm4768345ad.67.2026.12.14.20.36.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 20:36:17 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 04:36:16 +0000
+Message-Id: <DNL100ZAB8EB.1W7WIL156OMDI@gmail.com>
+Cc: <kasan-dev@googlegroups.com>, <linux-mm@kvack.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/4] kasan: share shadow pages for sparse vmalloc areas
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: <rx@enzoventuri.com>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>,
+ "Alexander Potapenko" <glider@google.com>, "Andrey Konovalov"
+ <andreyknvl@gmail.com>, "Dmitry Vyukov" <dvyukov@google.com>, "Vincenzo
+ Frascino" <vincenzo.frascino@arm.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Jonathan Corbet" <corbet@lwn.net>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>
+In-Reply-To: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,212 +113,231 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
-Message-ID: <willemb.b28a4a925e08@google.com>
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-From: Willem de Bruijn <willemb@google.com>
-To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net, 
-	Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>
-Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Florian Fainelli <f.fainelli@gmail.com>, 
-	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Maxime Chevallier (Netdev Foundation) wrote:
-> Hi everyone,
-> 
-> As part of the Netdev Foundation effort to increase the ethtool test
-> coverage, here's a first version for an EEE kselftest.
-> 
-> The code's already ready in patches 1 and 2, but the test logic is
-> described below, more readable that python code or a mix of unfinished
-> code and comments, let me know how this works compared to the Pause test
-> methodology.
-> 
-> As a reminder, EEE, or Energy Efficient Ethernet, is described in the
-> 802.3 clause 78 standard, a.k.a. 802.3az . It describes the mechanism in
-> which 2 connected peers over BaseT can enter a low-power mode while
-> keeping the link established through the use of the LPI (Low Power Idle)
-> mode.
-> 
-> MAC can assert LPI after a configurable amount of time (lpi timer),
-> telling the PHY to send a signal to the LP, telling it that it enters
-> LPI. The PHY then shutsdown some of its transceiver circuitry.
-> 
-> When a frame needs to be sent, LPI is deasserted, the PHY sends a wake
-> signal to the LP, and traffic resumes.
-> 
-> This is a mecanism that has proven to be pretty tricky to get right in
-> drivers, as it involves both the MAC and the PHY. It's negotiated with
-> the link partner, and actually only really works if negotiated.
-> 
-> The ethtool API is:
-> 
->  - "ethtool --show-eee" and "--set-eee" is the main API, it allows
->    getting and setting
-> 
->   - The supported (RO) and advertised EEE modes
->   - The "eee" mode : Do we enable or disable EEE
->   - The "active" status (RO) : Did we negociate and are we using EEE
->   - The "tx-lpi" status: Do we assert LPI on TX or not
->   - The "tx-timer": The idle time after which we assert LPI
-> 
-> The ML has been browsed over the past 3 years (I used an LLM to assist
-> in looking through that enourmous amount of data), and the common issues
-> found in drivers are :
-> 
->  - The MAC manages its own "eee", "active" and "tx-lpi" state, instead
->    of relying on phylib/phylink. This can cause weird discrepancies such
->    as EEE modes being advertised while EEE is disabled.
-> 
->  - LPI being enabled by default, instead of relying on the aneg result
-> 
->  - Reporting the actual EEE status instead of the user intent. As with
->    Pause, EEE is negotiated and the negotiation result isn't always what
->    the user asks for. non-phylink drivers tend to fall into that
->    category a lot.
-> 
->  - Sometimes the PHY driver is buggy, but that's mostly because the
->    values reported by HW don't match what the PHY actually advertises.
-> 
-> I've therefore written the following tests. Sorry for using a
-> click-baity sentence, but the last one is the one that worries me the
-> most, it'll surprise you xD
-> 
-> None of the tests actually send traffic through the link, we don't
-> validate that LPI is actually entered.
-> 
-> Test specification
-> ==================
-> 
-> Both ends are read and configured with the "ethtool" command, we don't
-> use the netlink or ioctl interfaces directly from the selftest.
-> 
-> "Local device" is the interface under test, "peer" is the remote interface.
-> 
-> Common setup for all tests, restored when the test ends :
-> 
->  - Local : skip if EEE can't be read, or if no EEE mode is supported.
->    Interface admin up, link autoneg on if supported, carrier on.
-> 
->  - Peer, for the tests that need it : interface admin up, link autoneg on
->    if supported. Skip if the peer isn't directly connected, if either end
->    doesn't support link autoneg, or if the peer doesn't support EEE.
->    EEE is enabled on the peer.
-> 
-> 1: eee_test_supported
->   Needs : local EEE support
->   Checks : every supported EEE mode is a supported linkmode.
-> 
-> 2: eee_test_advertised
->   Needs : local EEE support
->   Checks : every advertised EEE mode is a supported EEE mode.
-> 
-> 3: eee_test_active
->   Needs : local EEE, local device reports the LP's advertising (else skip)
->   Checks : EEE is active if and only if 'eee' is on, link autoneg is on,
->   and both ends advertise an EEE mode for the current speed, full duplex.
-> 
-> 4: eee_test_set_param, for each of eee on/off x tx-lpi on/off
->   Needs : local EEE. Skip if the device refuses the setting.
->   Steps : set 'eee', then set 'tx-lpi'.
->   Checks :
->    - 'eee' and 'tx-lpi' read back as configured
->    - tx-timer is unchanged (when tx-lpi is on before and after)
->    - the advertised EEE modes are unchanged
->    - EEE isn't active when 'eee' is off
-> 
-> 5: eee_test_advertise
->   Needs : local EEE support, peer that repots what's advertised
->   Steps : for each supported EEE mode, set 'eee on' and advertise that
->   mode only.
->   Checks, for each mode :
->    - the local device reads back that mode only as advertised
->    - the peer sees no EEE mode other than that one, and sees it if it
->      supports it
->    - the local device sees the EEE modes the peer advertises, limited to
->      the modes the local device supports (not run if the peer reports no
->      advertised EEE mode)
-> 
-> 6: eee_test_advertise_disabled
->   Needs : peer reports the LP's advertising (else skip)
->   Steps : set 'eee off' if the local device supports EEE, otherwise leave
->   it as it is.
->   Checks : the peer sees no EEE mode from the local device.
-> 
-> 7: eee_test_autoneg_resolution
->   Needs : local EEE, peer, an EEE mode supported by both ends at the
->   current speed (else skip)
->   Steps and checks :
->    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
->       -> EEE is active
->    2. Set 'eee off' on the peer
->       -> EEE isn't active
->       -> the local device sees no EEE mode from the peer
->       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
->          unchanged
->    3. Set 'eee on' on the peer
->       -> EEE is active
-> 
-> 8: eee_test_forced_link
->   Needs : local EEE, peer, an EEE mode supported by both ends at the
->   current speed (else skip). Skip if the link can't be forced, or doesn't
->   come up when forced.
->   Steps and checks :
->    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
->       -> EEE is active
->    2. Set link autoneg off on both ends, at the current speed and duplex
->       -> EEE isn't active
->       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
->          unchanged
->    3. Set link autoneg on on both ends
->       -> EEE is active
-> 
-> This test (test 8) currently fails on all devices that use phylink, as
-> when we use forced link settings (so, disable aneg), EEE stays active.
-> This may be a misunderstanding of 802.3 C78 from my side, but to me with
-> aneg off, we shouldn't be able to do EEE.
-> 
-> About the code, I tried to resist the urge from doing library stuff, but
-> we reuse quite a lot of stuff from the Pause tests, and we even rely on
-> the V2 of partner detection [1].
-> 
-> Patch 2 is the implem, I'm still bad at writing readable python
-> apparently, or it's just the language ?
-> 
-> This has been tested on the stmmac CI + a bunch of other, and the main
-> point is teh test 8 that fails pretty much everywhere...
-> 
-> Thanks,
-> 
-> Maxime
-> 
-> [1]: https://lore.kernel.org/r/20261128101725.17398-1-maxime.chevallier@bootlin.com
-> 
-> Maxime Chevallier (Netdev Foundation) (2):
->   selftests: drv-net: Move the link helpers to the hw library
->   selftests: drv-net: Introduce a selftest for ethtool EEE
-> 
->  .../testing/selftests/drivers/net/hw/Makefile |   1 +
->  tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
->  .../drivers/net/hw/lib/py/__init__.py         |  10 +-
->  .../selftests/drivers/net/hw/lib/py/link.py   | 143 +++++
->  .../testing/selftests/drivers/net/hw/pause.py | 127 +---
->  5 files changed, 710 insertions(+), 124 deletions(-)
->  create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
->  create mode 100644 tools/testing/selftests/drivers/net/hw/lib/py/link.py
-> 
-> -- 
-> 2.56.1
-> 
+On Sun, Dec 13, 2026 at 02:59 PM Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org> wrote:
+> Share a single reservation-private shadow page across the interior of
+> eligible sparse vmalloc areas, retaining ordinary writable shadow at
+> the boundaries. Update the shared page in place during activation and
+> removal, preserving poisoning without replacing PTEs or adding data
+> TLB flushes.
 
-This series failed to apply on current net-next; please rebase and repost
-as v2.
+The problem is real. It hurts bpf CI.
+But 1019 lines is way too much for it.
+
+Why does the page have to be private?
+It differs from a page of zeroes in two windows only:
+
+  window                           who can hit the poison
+  -------------------------------  -----------------------------------
+  inside get_vm_area()             nobody, the address is not out yet
+  free_vm_area() until the purge   a late access, that's a kernel bug
+
+KASAN has a read-only page of zeroes: kasan_early_shadow_page.
+kasan_add_zero_shadow() maps it at run time already.
+Without CONFIG_KASAN_VMALLOC it's the shadow of all of vmalloc space.
+Lets map it as the shadow of a VM_SPARSE area.
+Lets also align the area, like MODULE_ALIGN does for modules.
+Then the area doesn't share a page of shadow with a neighbour.
+
+  the series                                 with kasan_early_shadow_page
+  -----------------------------------------  ----------------------------
+  alloc_page() per area                      the page exists since boot
+  try_get_page() per pte, owner reference    no refcount
+  FOLIO_REF_COUNT_LIMIT fallback             gone
+  write via direct map, dcache fallback      nobody writes the page
+  VMAP_KASAN_SHARED, kasan_shared_shadow     the pfn in the pte says it
+  head and tail with writable shadow         the area is aligned
+  unmap, flush, free stale shadow pages      memset() them to zero
+
+The diff loses the KASAN report in the second window.
+The ptes of the area are cleared there. A late access is a page fault,
+unless TLB still has the entry.
+An access to the guard page is a page fault too.
+imo that's fine for VM_SPARSE, but it's a call for KASAN maintainers.
+
+Here is the diff
+
+diff --git a/include/linux/kasan.h b/include/linux/kasan.h
+index c1ac797..e9bffb4 100644
+--- a/include/linux/kasan.h
++++ b/include/linux/kasan.h
+@@ -693,6 +693,34 @@ static inline void kasan_vrealloc(const void *start, unsigned long old_size,
+
+ #endif /* CONFIG_KASAN_VMALLOC */
+
++#if defined(CONFIG_KASAN_VMALLOC) && defined(CONFIG_KASAN_GENERIC) && \
++		!defined(CONFIG_UML)
++
++/* One page of shadow covers that much of vmalloc space. */
++#define KASAN_VMALLOC_ZERO_ALIGN	(PAGE_SIZE << KASAN_SHADOW_SCALE_SHIFT)
++
++int __kasan_populate_vmalloc_zero(unsigned long addr, unsigned long size,
++				  gfp_t gfp_mask);
++static inline int kasan_populate_vmalloc_zero(unsigned long addr,
++					      unsigned long size, gfp_t gfp_mask)
++{
++	if (kasan_enabled())
++		return __kasan_populate_vmalloc_zero(addr, size, gfp_mask);
++	return 0;
++}
++
++#else /* CONFIG_KASAN_VMALLOC && CONFIG_KASAN_GENERIC && !CONFIG_UML */
++
++#define KASAN_VMALLOC_ZERO_ALIGN	0UL
++
++static inline int kasan_populate_vmalloc_zero(unsigned long addr,
++					      unsigned long size, gfp_t gfp_mask)
++{
++	return 0;
++}
++
++#endif /* CONFIG_KASAN_VMALLOC && CONFIG_KASAN_GENERIC && !CONFIG_UML */
++
+ #if (defined(CONFIG_KASAN_GENERIC) || defined(CONFIG_KASAN_SW_TAGS)) && \
+ 		!defined(CONFIG_KASAN_VMALLOC)
+
+diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
+index d286e0a..05313eb 100644
+--- a/mm/kasan/shadow.c
++++ b/mm/kasan/shadow.c
+@@ -465,6 +465,64 @@ int __kasan_populate_vmalloc(unsigned long addr, unsigned long size, gfp_t gfp_m
+ 	return 0;
+ }
+
++#define KASAN_ZERO_PFN	PFN_DOWN(__pa_symbol(kasan_early_shadow_page))
++
++#if defined(CONFIG_KASAN_GENERIC) && !defined(CONFIG_UML)
++static int kasan_populate_vmalloc_zero_pte(pte_t *ptep, unsigned long addr,
++					   void *unused)
++{
++	lazy_mmu_mode_pause();
++
++	/*
++	 * No neighbour shares this page of shadow, hence no lock. An earlier
++	 * area that ended in the middle of it left it mapped and poisoned.
++	 */
++	if (pte_none(ptep_get(ptep)))
++		set_pte_at(&init_mm, addr, ptep,
++			   pte_wrprotect(pfn_pte(KASAN_ZERO_PFN, PAGE_KERNEL)));
++	else
++		__memset((void *)addr, 0, PAGE_SIZE);
++
++	lazy_mmu_mode_resume();
++
++	return 0;
++}
++
++/*
++ * Map kasan_early_shadow_page as the shadow of [addr, addr + size): all of it
++ * is accessible and nothing can poison it. Both addr and size are multiples of
++ * KASAN_VMALLOC_ZERO_ALIGN. kasan_release_vmalloc() undoes it.
++ */
++int __kasan_populate_vmalloc_zero(unsigned long addr, unsigned long size,
++				  gfp_t gfp_mask)
++{
++	unsigned long shadow_start, shadow_size;
++	unsigned int flags;
++	int ret;
++
++	if (!is_vmalloc_or_module_addr((void *)addr))
++		return 0;
++
++	shadow_start = (unsigned long)kasan_mem_to_shadow((void *)addr);
++	shadow_size = size >> KASAN_SHADOW_SCALE_SHIFT;
++
++	flags = memalloc_apply_gfp_scope(gfp_mask);
++	ret = apply_to_page_range(&init_mm, shadow_start, shadow_size,
++				  kasan_populate_vmalloc_zero_pte, NULL);
++	memalloc_restore_scope(flags);
++
++	/* The next area at this address writes to the shadow that it finds. */
++	if (ret)
++		__kasan_release_vmalloc(addr, addr + size, addr, addr + size,
++					KASAN_VMALLOC_PAGE_RANGE |
++					KASAN_VMALLOC_TLB_FLUSH);
++	else
++		flush_cache_vmap(shadow_start, shadow_start + shadow_size);
++
++	return ret;
++}
++#endif
++
+ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
+ 					void *unused)
+ {
+@@ -480,7 +538,7 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
+ 		pte_clear(&init_mm, addr, ptep);
+ 	spin_unlock(&init_mm.page_table_lock);
+
+-	if (likely(!none))
++	if (likely(!none) && pte_pfn(pte) != KASAN_ZERO_PFN)
+ 		__free_page(pfn_to_page(pte_pfn(pte)));
+
+ 	lazy_mmu_mode_resume();
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index a4c22c5..86eb4e8 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -2044,6 +2044,15 @@ static inline void setup_vmalloc_vm(struct vm_struct *vm,
+ 	va->vm = vm;
+ }
+
++/*
++ * Nothing poisons a part of a VM_SPARSE area. Its KASAN shadow is all zeroes
++ * from get_vm_area() to free_vm_area(), and kasan_early_shadow_page backs it.
++ */
++static bool vm_zero_shadow(const struct vm_struct *vm)
++{
++	return KASAN_VMALLOC_ZERO_ALIGN && vm && (vm->flags & VM_SPARSE);
++}
++
+ /*
+  * Allocate a region of KVA of the specified size and alignment, within the
+  * vstart and vend. If vm is passed in, the two will also be bound.
+@@ -2148,7 +2157,10 @@ retry:
+ 	BUG_ON(va->va_start < vstart);
+ 	BUG_ON(va->va_end > vend);
+
+-	ret = kasan_populate_vmalloc(addr, size, gfp_mask);
++	if (vm_zero_shadow(vm))
++		ret = kasan_populate_vmalloc_zero(addr, size, gfp_mask);
++	else
++		ret = kasan_populate_vmalloc(addr, size, gfp_mask);
+ 	if (ret) {
+ 		free_vmap_area(va);
+ 		return ERR_PTR(ret);
+@@ -3278,6 +3290,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+ 	area->caller = caller;
+ 	area->requested_size = requested_size;
+
++	/* Like MODULE_ALIGN: don't share a page of shadow with a neighbour. */
++	if (vm_zero_shadow(area)) {
++		align = max(align, KASAN_VMALLOC_ZERO_ALIGN);
++		size = ALIGN(size, KASAN_VMALLOC_ZERO_ALIGN);
++	}
++
+ 	va = alloc_vmap_area(size, align, start, end, node, gfp_mask, 0, area);
+ 	if (IS_ERR(va)) {
+ 		kfree(area);
+@@ -3292,7 +3310,7 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+ 	 * With hardware tag-based KASAN, marking is skipped for
+ 	 * non-VM_ALLOC mappings, see __kasan_unpoison_vmalloc().
+ 	 */
+-	if (!(flags & VM_ALLOC))
++	if (!(flags & VM_ALLOC) && !vm_zero_shadow(area))
+ 		area->addr = kasan_unpoison_vmalloc(area->addr, requested_size,
+ 						    KASAN_VMALLOC_PROT_NORMAL);
+
+@@ -3384,7 +3402,8 @@ struct vm_struct *remove_vm_area(const void *addr)
+ 	debug_check_no_locks_freed(vm->addr, get_vm_area_size(vm));
+ 	debug_check_no_obj_freed(vm->addr, get_vm_area_size(vm));
+ 	kasan_free_module_shadow(vm);
+-	kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
++	if (!vm_zero_shadow(vm))
++		kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
+
+ 	free_unmap_vmap_area(va);
+ 	return vm;
 
 pw-bot: cr
