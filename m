@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363622;
-	b=mxEULNS31m/FeQ+3I+7K4cgAea0NxyP6D7Gmi5zfpcD4gkH4qraoA1B4CAwSk62XP9uF
-	 GVwDl9Si4bakwLRSbX2mX0svUA5DZTMQ2cYwJEt7BPuDzhdRDSyZQ8OSmw+SRNSYpur0U
-	 8tqv30n+zjT8H7EOGKY2eBckwKdZ3RmSuhLWCO92tejeuSCHBPrwndxXLdxbyseGbo+19
-	 HdIVBGFq8GbcSBlv1deobFZJtgvBkNlUykssAYoCfrDX8k4Nh9P+m+TIw2x6vvTzTzFjz
-	 EDTl+gLyqVu56jwbpOg/gBKtcxT48rU2Pk2tRQa6m1tydDAw3ox1JWwKPYqUyx5/d+A==
+	t=1797363862;
+	b=YhG7O4Ox3hbUMNjo8fQGANsmvKlv+6KLQrjW8fm0x+/cPNfm5iiS8k6cAnWDeysyy9MQ
+	 hZXxIfzLYPHOAJxsRiKLW3QcPYNEg4ODOUTiOgdZs+oWxQKGBojk8J2Aw4wmscDR9tIp7
+	 yn8vMAwaIzDTTGbONAyDiSRk0A0XuGk98eSSX2doVLbXTGXostxnzLUb9C2Y6X7XBOqvd
+	 n8j6W5RZJeQjQDPsaJ8+0jyEOnJBHmxl/rcwC2/Dsx/FDD/QLwrTBpxX4xxdnZEZtTBt/
+	 eoHBhHyuEOz2zT0nItpTqVKWeeDDnApuFhpLtg2TJK8h06h5ywNUqF+GfK6XK1mwWpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363622;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
-	b=jY3Ws5ftCLsAbCvwB4F/nkTqC864Z9fYKfXOmZeAcSHyLkGq+fHppmS27ppOkIEovh75
-	 4lhEm14kqzv8INKEQC3VnTdky/JE/igQBCnBj6aw3nMgqtfnPLzrb6qh7cYCoxMTMb3ta
-	 HCbLu1Wa6Z/pYYjjpV8yKkZ/9COg2GeRk5PtymHQV2S+gANTy6jf4v+plxdgyA58V/Laq
-	 U6Vovntmabn2CsAf/ZypmoIbSH0IyG1i0S7Q8QLSli5pChuyHw1ddfjyQW3XwUOfNcQIz
-	 8YXKpjsUBv9ONNuIE320vztp6j4od3miYAiazf9m8PJpYzs+5wX1VHWxauhZS2+cAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+	b=IwgU16e3WdwhjDwP87XYHUHYNR8T5YDrmmpAGOyycCcXMb9Eqy9lZomfbtaEcL7weuFO
+	 XSJH1l4AAlAzj1lLvBGDydOS96bJs2p3Ntpcwo2jbZYMF71qO7tzPRn6Zctgyt/9yy1Au
+	 k5ROpXLazLJylKQ67T1KrkxtcUrRSB7UbOaQ3okM3iRyFZGM3a1wvNj4S/WM7CWVyR1Jo
+	 gOOaSWeVDPZ61akyPOSUXh6LPmPrUZUIXN2hNoantHa+slByvReJ33adDah9J+V+6Yp8v
+	 XEity7aJ0bz2DtcapjsyoWlalt/9ds8CaEWY4bOhmZlArsm77sb57GIK3xMLe5/umpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMG900eV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B22606A336;
-	Tue, 15 Dec 2026 19:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867FB606A324
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867FB606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMG900eV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC331F00936;
-	Tue, 15 Dec 2026 19:40:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc36889656so8768305e9.0
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 11:44:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797363621;
-	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mMG900eVn6qW+NLh0KdKJFeKYz2+rJ9KhA1r7SlLkp3U2UHUAwIl5dwCSWia/WMCa
-	 RUBKiJYx5YVpobMncj9FHuWqya7s0Jv/ArqW/0CYZ140p/orC3qrfJoVJk4EErLcSA
-	 N5dAwsW6ZUpkBzGNbhlCf0bUMNUWYwEEiXx0Wsws=
-Date: Tue, 15 Dec 2026 11:40:20 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Suren Baghdasaryan <surenb@google.com>, Shakeel
- Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn
- <jannh@google.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh
- Dickins <hughd@google.com>, =?ISO-8859-1?Q?J=E9r=F4me?= Glisse
- <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra
- <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park
- <sj@kernel.org>, Chris Mason <mason@kernel.org>, Josef Bacik
- <josef@toxicpanda.com>, linux-mm@kvack.org, linux-doc@vger.kernel.org,
- stable@vger.kernel.org, Hugh Dickins <hughd@google.com>
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-Id: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
-In-Reply-To: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=chrisdown.name; s=google; t=1797363860; x=1797968660; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=dSc9w0ktzbPunTM6LXoicoc+AItVxd1YHTBhABkf+Zx9soDPYeadNQS0/7a9j4o7cX
+         qwej7jj/Imiub00rm49gQ+QiQJTduXZavrGOTL90NUiG1t09t+8KTNAq7XzUpZPwzHcl
+         YVkqDiMoOmP19bHSJWQvmTtqTu9xz9wGXW0xQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363860; x=1797968660;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=HIMZBd+6hTmYUH8FSGhjQO6c4luCVKqlw4Bp7fiMdYLakfF6DYDqUhb5tPpwfjiS9W
+         Rc7zZqnvTCxExbyCNMTe7rTNOuA3SfSqNCPkr81P+/WzFodNgwZ64d3htWNRn02XVfh6
+         VspCsiZoY1xg/FHfhbWJ0LD87/X0qskFyZWYCLVht1hXt2vQ+3zYEkos54wcecQ93Bgn
+         3StE1XJXmf+7nbsiOCTKle4I/deUxsY9014O12m/6czI4CSwq3U4VQ2q5KhtnMYUw/Iv
+         gedZjr6pX/Bq9m0jmEcZtF28Fwrfs91latwltmj4zg6YTWrTBvUsHR9KuTo57BoC8S2S
+         m8wg==
+X-Forwarded-Encrypted: i=1; AL+hErFMzhEMAg/6MQtnexFrRtRzTqPgPppiLtCONcL/xikZapLK8Afub784SyjDh2MmciStwy9FWzLZXNk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsxVA0IF7ltVXuOYz9dRJmu+QCzZcgaTTlIQC0T2taQTpo+6Kd
+	pzWAPwMislfkl8ei3zl1ZRNRQVU6Z6WQyTSjx1r0dq07Mztjte0AeWDnF4uMmoA0a+o=
+X-Gm-Gg: AZFdTZfTOmYZJgAsH+QhUoTkv6Rb9AT3E8Bz2+leoGP0CxpjBwp04jIrzoFuH061rK0
+	A8L8q+8iCoWeqDUSnGlXh2JOVN6KFfgfZTxmkmkvl1iBHjwMUUpRnfGXAfxIoOyeMHb5trGB9mo
+	KALVW6x9ChrSQ+YH0tUuqjdDaEEGujWVCNbPq7ykc4byJGtetA58fXdrqnzETYIB78BAgMrxFKp
+	8/Ix6qVs6Hi49pZNWLVrAKvUo+mRU/Vp/2/ePjZr5TtvdnlgwPOhjFskhG42VXzevJw3ZQIRME8
+	bpTzlhONNtU82PL5xOxRoKsEELEENMs09hDkFxzUwdXT2cZlJ/vWletBZPUO5re28GnS+gWMCzK
+	mxk6SvQQaaM141TxR0UwaKQ1u4OkllgTP08QcUtPNH075R/qKHW6eV2fgnDTJFxQfZBzQtnlyVu
+	fcWIycwhfv0cXojyvSFfiAuO2uPRJC7q/DsQnMKULKalK3IidpNZWb/4sJSD7+mZnHOD7CrE1Cu
+	XmShO9J7NG4nCahLAP/G+BGrj70H1hjRAkUedaEM6FpVZ52RuvkBJPKzTtCWkctxPfPB2dO5V2L
+	xQab2QxEbFE4PnsI4JJtcESP/fynwgsbVrpXJ8Me1yPW7pu5905Ki9pKDTUc0DwwkVX8EBORahh
+	xB2z7P/tHfMklGQYYTLY8bK66B98ZTDM4eRQtK1jz2nziWGavFaGWEhtJmir08g5aerlvzdg9lN
+	lxJrJniqBjG8ODYkOcrUbPWH0SU5ZwrjF7d+KyiHcvD5P2tYG3jG6Yn/66+5oBRT0lRmKmYxJCJ
+	+15IV/uh63wNcwhw+DOqXZSokjmdYaXqEC0InAabtc=
+X-Received: by 2002:a05:600c:1c29:b0:4bd:906b:7e12 with SMTP id 5b1f17b1804b1-4bd936b1f01mr348675e9.21.1797363859959;
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9287041fsm9735505e9.1.2026.12.15.11.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:17 +0000
+Message-ID: <cover.1797363782.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH net-next v3 0/4] netconsole: give the console of each target a
+ unique name
+To: Breno Leitao <leitao@debian.org>,
+    Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Gustavo Luiz Duarte <gustavold@gmail.com>,
+    Simon Horman <horms@kernel.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-kselftest@vger.kernel.org,
+    netdev@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    pmladek@suse.com,
+    john.ogness@linutronix.de,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>,
+    sashiko-bot@kernel.org
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,83 +114,75 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+0d97bae9abbe ("netconsole: register one console per target") calls the
+console of a target netcons_<target name>, but only 15 characters of
+that fit and a target made through configfs always has index 0, so
+targets whose names start with the same seven characters all register
+a console with the same name and index. At the moment that only means
+that /proc/consoles can't tell them apart, but with the per-console
+loglevel series [0] applied on top, the second such target fails to get
+its directory in /sys/class/console, and the replay trigger planned for
+netconsole [1] would go by the same names.
 
-> The usual deal - some more fixes found by our algorithmic overlords,
-> filtered and beat into shape for your viewing pleasure.
-> 
-> I filtered 11 patches down to 4 (!), and we're left with:
-> 
-> * mlock (~medium priority) - per-CPU mlock batching could race in such
->   a way that folios are left mlock()'d even after being munlock()'d.
-> 
-> * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
->   ever munlocks, leaving the Mlocked count too high.
-> 
-> * madvise (low priority) - don't hold zapped pages while waiting for
->   uffd.
-> 
-> * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
-> 
-> None really need to be prioritised for 7.4, can send all for the 7.5 merge
-> window.
+Patch 1 leaves the target name out of the console name, as Gustavo
+suggested. Every console is called netcons_ and takes its index from an
+IDA which all targets share, so the consoles are netcons_0, netcons_1
+and so on.
 
-Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
-there for the next cycle.  I expect I'll be retransmitting many of
-these to others once various trees are set up, we'll see.
+Patch 2 adds a read-only console_name attribute to each target, since
+the console of a target can then no longer be guessed from the name of
+the target, and patch 3 documents it.
 
-This makes things (much) more convenient for me and for others when
-preparing new material, poking at things, testing, trying fixups, etc.
+Patch 4 adds a selftest which enables two targets and checks that
+/proc/consoles lists the console of each of them once. Breno, this no
+longer keeps the names you chose in 0d97bae9abbe, so please do tell me if
+you'd rather keep the target name in them.
+
+This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+
+v3:
+
+- Call every console netcons_ and take its index from an IDA shared by
+  all targets, instead of looking for a free index for each console
+  name (Gustavo)
+- Add console_name to configfs and document it (Gustavo)
+- Make the selftest find the console of each target through
+  console_name
+- Exit the selftest with EXIT_STATUS, since shellcheck warns about
+  ksft_pass (Willem)
+
+v2:
+
+- Find the index in a single pass over the targets, and fail mkdir with
+  -ENOSPC once a console name has no index left (Sashiko)
+- Use Link: tags for the references in patch 1 (Andy)
+
+v2: https://lore.kernel.org/r/cover.1796594604.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+
+Chris Down (4):
+  netconsole: give the console of each target a unique name
+  netconsole: show the console of a target in configfs
+  docs: netconsole: document console_name
+  selftests: netconsole: check that targets get distinct console names
+
+ Documentation/networking/netconsole.rst       |  8 +++
+ drivers/net/netconsole.c                      | 42 ++++++++++-----
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 54 +++++++++++++++++++
+ 4 files changed, 92 insertions(+), 13 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
 
 
+base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+-- 
+2.56.1
 
-Claude isn't very happy with [1/4], so I did a quick runtime test:
-
-: 1) The direct path takes the lruvec lock once per folio where the batch
-: took it once per 31 folios, and that hurts when several processes mlock
-: the same file.
-: 
-: Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
-: memfd mlocked.  N more processes map the same memfd and loop, either
-: mlock() + munlock() of pages which are already mapped, or mmap() +
-: mlock() + munmap() so that mlock() faults the pages in.  Millions of
-: pages mlocked per second, median of three 10 second runs:
-: 
-:                              before    after
-:     mapped,    1 process      11.56    10.85     94%
-:     mapped,   16 processes    25.53     5.68     22%
-:     mapped,   64 processes    22.48     3.32     15%
-:     faulting,  1 process       7.07     7.04    100%
-:     faulting, 64 processes    15.15     2.67     18%
-: 
-: With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
-: per page.  I don't have a profile, but the lruvec lock is the obvious
-: suspect.
-
-A 6x slowdown is a lot.  Many processes mlocking the same file is the
-case which Hugh's mlock rework was written for (ebcbc6ea7d8a
-"mm/munlock: delete page_mlock() and all its works").  He said "We have
-recommended some applications to mlock their userspace" so presumably
-real-world workloads care about this.
-
-: 2) A batched mlock cannot tell "my munlock has already run" from "this
-: is a second mapping".  If two mlocks of one small folio are both queued
-: before either batch is drained, mlock_count now ends up as 1.  That
-: needs no race and no second CPU:
-: 
-: - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
-: - touch the pages through the first mapping, then through the second
-: - munmap() the first mapping
-: 
-: nr_mlock then drops by 8 pages although the second mapping is still
-: VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
-: the folios again when it finds them, and mm/mlock.c already allows
-: mlock_count to undercount, but until now that needed the folio to be off
-: the LRU at the wrong moment.
-
-I haven't got my head around this at all yet, but it seems minor. 
-Shall poke at it between eggnogs.
