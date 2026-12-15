@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296155;
-	b=q8TGJkcb01+4tYOHrMmKCtdSOEIO/TCt0eb7tKETWtunfAh3ObgHxWrnCE+/2uwMSzP4
-	 ERdV3sGRMkeBA9gXQIRuAZHg9QgFbmc80hgRLVz6Lo0agdOiZ55289X/POYEIoHi61acI
-	 HJjLWKcUWNtNHJKE6H2lPpjHC4gQhTGFCjYjadr25f5JPi6u61fvI6sGArDJfHGoDNTid
-	 c10tVEDXATQ1/cimQPb3Wmm5L54Yhk7FZ2ZP6zKgWV0LU3JeHHZRW+Y2hee4XscRySC2g
-	 hgudLnJi0UjpaFKVtvjXYHVwtZe6N70Lz+zZmLMckjGuRsCMoO99Z4r2946C9P8rBYA==
+	t=1797296473;
+	b=n8hKSNGGzNaLBZx5ONRCFeDGFmXnO9603AVoyyhQafDIPenDdpTETrKSgSD2QdhuBnLC
+	 M14c/ofSpEFZheG4nXniAcDkEQsxHccxcCGF8WBwSFylzyqCed8A0AD6g6naoZ6pFOlJ1
+	 nzYvRVLNpFr3mwr5+DoJKiwAaHKXhY0ialKrmTWcXZ8KsayLwT2vB+5JOH3ajHWwzn3/Q
+	 Su6AA7cFCzzXkch7OSkLf1TodptqJ2qplpkf+VzifZ/d8dgppiS1Ull8ysopDuNFPqurV
+	 vG5PY/xtwC2jvlBIXpP3atKgg/fvEWUWf5IRiP/SRq8G+BVWnY8a5Mgt+isBLasggqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=qa2r0xFaj9dTxVfDVEIIoqoumm+4+hDkGfVticblXa8=;
-	b=xbKVfHYAVpzzRGq9ST/ap+4YdlgJY1K8IsAOZ5OcPn6BNoijTADKn9Xu5ebglhAUI78z
-	 K7GBeAeM1zXWCdfTH4SwWm7/4pXtGaVcUXqxyxoQ2kkExYY1uyXcmOhVaXzmBFUo9aizC
-	 NH51rEVihUHJajckHQpoAqKHZUxKc6A0jJMq0yyW0p2gcfdF77nTS2ff/JTonL5jIrpQZ
-	 Or/gYWNpIsH1WV+BYNOcOOEEai+9vMly6PoMNNz4hP29FuqXlOEhDrcideLE3vfuRXcdP
-	 OHmjmnsi1AXmWaTo6ANur806uP/Y012JZLfe/ZHazCVopNaQz1NF3EraCB+IqZCoXdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296473;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CQcZkr8haYF28iETtPQIgy3OeZy4A0DL5CwUnaFIOGI=;
+	b=kwaUf35gVNUq8zujg7uOV0cRZ7QUYM9oWD2bc0eiB8zr3n0WhPe/AxXbD7fg6zHms1Rz
+	 DQCu6raY8tj9hDC1N+kPKwbKEaoXTzc5ERcBbRCJVGOWGrGqNEFvZyVfvuQ4p/vhfOjxx
+	 kCZXMg5uHmc9uOfHJR71Fet2X4DCjM+r8yNJ3PFAtcv0y3uc7SzVpG7EA1K+vns0ANweK
+	 H/e14X+Y/6+MPPdnk9ZHXIzPo7C848yAIK91r4vHSj8m3Lvzy8wauXgn+bZhwbMNVfhW6
+	 G+JOYEl33EUiukJqR5vHbbzjF9kM88OjcRQ40NZ+OV7Tp5+g6v0E8oe+rYU2OMSn/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WXEz2ny5;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="c6/3fpbh";
+	arc=none smtp.remote-ip=91.218.175.190
+Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F8A606A31D
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 00:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446F0606A31D
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 01:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WXEz2ny5
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55fc89a25dcso11635481cf.1
-        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 16:55:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797296154; x=1797900954; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qa2r0xFaj9dTxVfDVEIIoqoumm+4+hDkGfVticblXa8=;
-        b=WXEz2ny5Ym6WzL/XALtnpZqqS8xinQ0XQmHRTwoWIX3KzEi6qnqVa27SXKs/KEs5+c
-         iQ+Zl+54NZ6Oi90mC3f8ooQJkHyKEEWt2ho/Cp33oKjgVRrwice7nJvhhjCBkgkmzMDz
-         67ZSK/lshoFzEV+R5GYgoYEy31I2d79n/htVl3KEDmyYLeuvsyMt5WcjOYY3babWl2qJ
-         KLWLzQTHMxszKgSnQbnvEsRgB7ZC2jfqkfDCLR43zjaG4fiJgoKi5/XdmDmT4vpltJew
-         7csad6O9uhZuPz3kQnBHP1f2FrgdoQxMrLpyX4Y0hF73hg1cnm67HxfbrZkxmlXnj2Ha
-         loSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296154; x=1797900954;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qa2r0xFaj9dTxVfDVEIIoqoumm+4+hDkGfVticblXa8=;
-        b=tbPSsxgVfpsehlc8miRlT8L8fBu95j3zrFFFII43gd+sUbXZbB9IibbxN4JuYai2zr
-         CEeNZA0zKylRIQNdfn0kZoG0AbmLNJ+7qEIp3rjt9Ikhw9bn8N/KRv2TmyklszLZXMdW
-         1Ur4+R/vsaVdvm9SLHtErAAHtOz8nv9CVu7AQcY7OWuDcSi8+QLXSApzr+nlAU9ftvNb
-         8D8sbbosCgZcWNgUQU/oStY7Ugqe+jEz94MbiS9A+JgwvGXBVdsqIh/UD7KkWrkzq3Cb
-         PKkFO0gQ33/KfVRvmQFIh54Cl+fV3FnsGC3bdfPjr895XXCJO3WQ7Z3X1ISo6HsdmXuF
-         3D8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFzPZ2MQJq1s8y3LHHnK1YSe5HG+ndUIT50RZbqtYP7MBR1cFUiRSChIK3cNDBiv24tIjY7AOTiJEg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KUYcDU+Fmg/fH4be7TYYeFBYeVRfk3ar/ChC9IwRJ41zi0NQr
-	4AavkR3cdYeWaAXNHG1g+bZxbQ/gOr2xF5VOoYcuAatEPTyyEMM8G/t/GMDD9CgQ8rCZii98iQQ
-	IsoY0ZukjOA==
-X-Received: from qtvv3-n1.prod.google.com ([2002:a05:622a:aa83:10b0:536:7688:b0ad])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1b91:b0:55f:117d:9988
- with SMTP id d75a77b69052e-5602fe39bafmr12018401cf.16.1797296153355; Mon, 14
- Dec 2026 16:55:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 19:55:52 -0500
-In-Reply-To: <20261207120849.1074905-1-poros@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c6/3fpbh
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=N5Q36gQsJ3s6H4fYMh15SIPaTposU3d2if7uPTNjXqo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797296469; v=1; x=1797901269;
+ b=c6/3fpbhoaj/VKOxpCB0VDACsvnpFDjwM0+ff92dPT2Osd+zOkc0B1Eswrvbg5ZYG3K/J7Kx
+ rfyEfiAVD2Ku/bEUxQI2pDgKZfVnAL9TD2fWx/rwqd8wgVxcN5CFsmxdp1bXfILNTANpP9wpAg4
+ +xfz320JcxtarZfHxPzFWihg=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1997cce7baef6c39;
+	Tue, 15 Dec 2026 01:01:09 +0000
+X-Mizu-Trace-ID: 1997cce7baef6c39
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6e0d6dac-34cd-427f-b17d-d351efe5f3ca@linux.dev>
+Date: Tue, 15 Dec 2026 09:00:57 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,333 +57,312 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207120849.1074905-1-poros@redhat.com>
-Message-ID: <willemb.22ba7af449c65@google.com>
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
-From: Willem de Bruijn <willemb@google.com>
-To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jani Nikula <jani.nikula@intel.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Ivan Vecera <ivecera@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@linux.dev, Ulf Hansson <ulfh@kernel.org>,
+ linux-mmc <linux-mmc@vger.kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH] docs: mmc: add introduction to writing SDIO function
+ drivers
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+References: <20261201160619.3367015-1-shawn.lin@rock-chips.com>
+ <CAPx+jO8XifDwQ=_xr6FT+08_kPSJc8VXDfokQGK4L1vH28bZQg@mail.gmail.com>
+From: Shawn Lin <shawn.lin@linux.dev>
+In-Reply-To: <CAPx+jO8XifDwQ=_xr6FT+08_kPSJc8VXDfokQGK4L1vH28bZQg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Petr Oros wrote:
-> The DPLL subsystem has no in-tree driver that can run without real
-> hardware, so core changes and userspace tooling are hard to exercise in
-> CI, and the pin-on-pin and reference sync paths see almost no coverage
-> outside the vendors' labs. This series adds dpllsim, a simulated DPLL
-> device driver, together with selftests that run against it.
+在 2026/12/15 星期二 0:18, Ulf Hansson 写道:
+> On Tue, Dec 1, 2026 at 5:06 PM Shawn Lin <shawn.lin@rock-chips.com> wrote:
+>>
+>> From: Shawn Lin <shawn.lin@linux.dev>
+>>
+>> Add Documentation/driver-api/mmc/sdio-function-drivers.rst to describe
+>> the bus model, host claiming, the probe/remove sequence, register and
+>> data access with their buffer requirements, the interrupt model and
+>> power management, along with references to existing drivers for further
+>> reading.
+>>
+>> Signed-off-by: Shawn Lin <shawn.lin@linux.dev>
 > 
-> The driver is controlled through configfs, following gpio-sim. Writing a
-> clock ID into a device directory and setting "live" to 1 registers a
-> DPLL device with the core. Pins are directories under pins/ with their
-> type, frequency, direction and priority as attributes, and all of them
-> are registered when the device goes live. The split between creating
-> the configuration and going live keeps the register and unregister
-> paths reachable from userspace, so they can be exercised repeatedly
-> without reloading the module.
+> Thanks for doing this! I decided to apply this as is, for next, thank you!
 > 
-> The patches follow the shape of the zl3073x introduction. The
-> driver starts with the device alone, then gains pins and the static pin
-> operations one at a time (state, priority, frequency, phase adjustment),
-> and every feature patch is followed by the selftest that covers it. The
-> last two patches add concurrency stress tests and reference tracker
-> leak tests for the lifecycle paths.
-> 
-> The simulation loop (lock state machine, phase and frequency
-> measurements, monitoring features), the topology features (MUX pin
-> hierarchies, reference sync, media failure injection), netdevsim
-> integration and device mode setting follow in two further series once
-> this one is in, to stay within the 15 patch limit.
-> 
-> The driver and the selftests were developed with an LLM coding
-> assistant (Claude Code) working under my direction. I chose the
-> configfs design, the split into one feature per patch and the test
-> scenarios, and I reviewed every line. The assistant wrote most of the
-> code and the first drafts of the changelogs, and it found and fixed
-> bugs by running the suite on the lab host. The series then went
-> through several rounds of an LLM based patch reviewer whose findings
-> were fixed, and through a mutation test in which deliberately broken
-> driver and core code was caught by the tests.
-> 
-> The selftests live in tools/testing/selftests/drivers/dpll and run
-> with "make -C tools/testing/selftests TARGETS=drivers/dpll run_tests".
-> The feature, stress and reference leak scripts create dpllsim devices.
-> The basic script, which only reads, takes the first hardware DPLL device
-> when there is one and creates a dpllsim device otherwise. With
-> DPLL_DEV_ID=<id> the basic and feature scripts run against an existing
-> device, so the same suite exercises real hardware, and
-> DPLL_DRIVER=<module name> picks the first device of that driver, dpllsim
-> for a simulated one. The whole suite was run through the kselftest
-> runner in a KVM guest with CONFIG_KASAN, CONFIG_PROVE_LOCKING and
-> CONFIG_DPLL_REFCNT_TRACKER enabled, and the basic and feature scripts
-> were run with DPLL_DRIVER=ice against the DPLL of an ice E810 host,
-> where the pin state and priorities of the hardware are left as they
-> were. All pass with no warnings in dmesg, on ice the priority test skips
-> on the EEC device, whose spare pin sits at the lowest priority already,
-> and the frequency test skips there too, the device is unlocked and its
-> spare pin could take the reference.
-> 
-> The contest check of the netdev CI failed on v4, v5 and v6 for a reason
-> outside of the series, and will most likely fail on this version too.
-> The pending SiTime sit9531x driver and this series each add a line next
-> to the zl3073x entry of drivers/dpll/Kconfig and drivers/dpll/Makefile,
-> so the series does not apply to the CI testing branch, which carries
-> both. The clash is textual only, whichever of the two lands second needs
-> a trivial rebase.
-> 
-> ---
-> v7:
-> - address the findings of the netdev AI review of v6
-> - selftests: drop the name of a deleted device from the record the
->   cleanup handlers act on, refuse a run directory that is a symlink or
->   of another owner, and keep the skips for a missing reference tracker
->   out of the exit status of a full run of the stress script
-> - selftests: compare the other pins of the device around the state
->   test, a pin that shares its input with another one changes that one
->   too, check the configured priority on the created device, and leave
->   the pins of zl3073x and of a built in driver alone in the frequency
->   test, zl3073x cannot put back every frequency it lists
-> - correct the comment on the lock of the simulated pin state and the
->   header of the stress script
-> - patches 1, 5, 11 and 12 are unchanged, patches 7 and 9 differ only in
->   the context of one hunk
-> 
-> v6:
-> - address the findings of the netdev AI review of v5
-> - dpllsim: reword the comments on the registered flag, the live helper
->   and the pins array
-> - selftests: record a device name only once its directory exists, dump
->   the pins before the devices in the spare check, read the operational
->   state in the re-checks of the state and priority tests, take the pin
->   of the frequency test on a device provided by the user only when it
->   ranks below the reference, check both ends of the phase adjust range
->   on the created device, report a missing granularity there as a
->   failure and rewrite a changed snapshot entry without sed -i
-> - the tags sit on patches 5, 7 and 9 only, whose content did not change
->   since they were given, the other patches changed and ask for a new
->   look
-> 
-> v5:
-> - address the findings of the netdev AI review of v4 and the ones of
->   v3 that v4 left open
-> - dpllsim: document the phase adjust range, its granularity and its
->   reset, that a pin state set over netlink is not kept across a live
->   transition either and the errors of a live write for the clock ID;
->   the Kconfig help no longer promises pin topologies
-> - selftests: skip when dpllsim is built in, check before every test
->   that the pin is still spare and do not let a second signal cut the
->   teardown short, in the stress workers neither
-> - selftests: take a pin only when every device it is registered on
->   shows which input it uses or reports unlocked, and leave the NCO
->   input, which iproute2 prints as a pin of unknown type so far, and
->   both pins of a connected reference sync pair alone
-> - selftests: leave manual mode out of the state test until the
->   simulator can change its mode, and run the deferred restores only
->   when the test ends early
-> - selftests: raise the priority of the test pin only when the
->   selection does not consider it, so that it cannot take over from the
->   reference, and try no priority above 255, which ice truncates to 8
->   bits
-> - selftests: offer a disconnected pin to the selection of a device
->   provided by the user only when it ranks below the reference on every
->   device it is registered on, and step the phase adjust and the
->   frequency by small amounts instead of going to the ends of the range
-> - selftests: write the current phase adjust back before the test, like
->   the priority and the frequency
-> - selftests: fail when a device does not report its mode or a pin its
->   state, both are mandatory
-> - selftests: do not hand a stress worker a clock-id range in which a
->   leftover device sits, and fail the test when the devices of a worker
->   cannot be removed
-> - selftests: report live objects without a tracked reference as leaks,
->   move the ref_tracker probe test to the library, drop the final check
->   of dpll_reftrack.sh, which repeated the one before it, and skip the
->   leak check when a device was left behind
-> - selftests: keep the standard pin layout and the removal of what the
->   ref_tracker probe leaves behind in the library, name the reason of a
->   refused restore and skip a state flood of no changes
-> - MAINTAINERS: list the selftests under the DPLL subsystem as well
-> - dpllsim: say in the documentation that a failed live write does not
->   name the pin
-> - selftests: the basic test goes without the lock for a run against a
->   given device, a failed pin dump of the stress tests is one failure
->   and a too narrow phase adjust range fails on the created device
-> - dpllsim: drop the initial reference of the pins group with the device
-> - selftests: make the run directory private, skip a stress test whose
->   count is not a positive number and keep the deferred state restore
->   armed when a restore is refused
-> - selftests: pass over the clock-ids of devices left behind by an
->   earlier run, require mountpoint and fail a leak check whose tracker
->   dir is gone
-> - selftests: skip on a failed device dump only when the kernel has no
->   DPLL netlink family, and look a device the user named up in the dump
-> - selftests: report a value that cannot be read back as such, pass over
->   clock-ids other simulated devices hold and return the status of a
->   failed restore
-> - selftests: run the cleanup from the INT and TERM handlers, a signal
->   that came while a script exited ended the exit trap before it, and
->   track a device that fails half way and cannot be removed
-> - selftests: skip the state test when the selection took the pin since
->   the spare check, and take a device that was there before the run for
->   none of the run in the cleanup and in the leak check of the stress
->   script
-> - dpllsim: say on deploy and undeploy that the callers hold the
->   subsystem mutex
-> - selftests: fail the run when a deferred restore fails, a refused
->   restore could leave a pin changed behind a skip
-> - dpllsim: say why the lock status error is NONE and split the
->   documentation sentence on values set over netlink
-> - selftests: say why a failed exec redirection in the lock and the
->   waits of the deploy cycle are safe
-> - selftests: skip the deferred restore of the priority, frequency and
->   phase adjust tests once they restored the pin themselves
-> - selftests: run a deferred restore only while the pin is changed, take
->   a refused restore of the priority, frequency and phase adjust tests
->   like the state test does, and give the clock-id check a public name
-> - selftests: count the tuned pin as changed from before the set, so
->   that a signal during the set restores it too, and track the device of
->   the deploy cycle that fails half way
-> - selftests: say why the prereq check passes on a kernel without DPLL
->   and why the priority test tries 1 and 7
-> - selftests: skip the priority test when the selection took the pin
->   since the spare check, as the state test does, and move the range of
->   a stress worker past every taken one
-> - correct comments and changelogs that did not match the code or the
->   iproute2 dpll tool
-> - drop the tags of patches 6 and 8, whose tests were reworked, the
->   other patches keep theirs
-> 
-> v4:
-> - address the findings of the netdev AI review of v3
-> - dpllsim: keep the priority and the frequency set over netlink apart
->   from the configured values, so that every live transition starts from
->   what configfs holds and the attributes keep showing it
-> - dpllsim: document the pin limit, the frequencies per pin type, the
->   errors of the live write and what happens to values set over netlink;
->   correct the comments on what the subsystem mutex covers
-> - selftests: tell a failed device or pin dump from a system without
->   devices or pins, and fail instead of skipping when the simulated
->   device cannot be created
-> - selftests: pick the spare input pin by all its parent devices, bail
->   out before touching a pin whose current priority, frequency or phase
->   adjust could not be written back, restore the reference after the
->   test pin in manual mode, do not let a refusal hide an earlier failure
-> - selftests: signal only workers that are still children of the script,
->   never delete a device named by the environment or one that existed
->   before, record the mounts before mounting
-> - selftests: keep the files of freed objects out of the reference
->   tracker snapshot, fail when the tracker is built in but records
->   nothing, skip the final leak check when a device was left behind
-> - selftests: log deferred restores that fail, tell failed pin queries
->   from missing attributes in the remaining places, fail a stress worker
->   that a signal interrupted, enable CONFIG_IKCONFIG_PROC for the
->   tracker probe
-> - drop the claim that configfs implies no stable ABI
-> - add the Reviewed-by given to patches 2, 5, 6 and 14 of v3 (Ivan
->   Vecera) and keep the other tags, except on patches 7 and 9, where
->   the behaviour of the driver changed and which ask for a new look
-> 
-> v3:
-> - move the selftests from tools/testing/selftests/drivers/net/dpll to
->   tools/testing/selftests/drivers/dpll, with the shared library as a
->   TEST_FILES entry of that directory, so that the tests sit where the
->   drivers do
-> - let dpllsim refuse pin states that are not valid in the device mode:
->   connected is refused in automatic mode, which the simulator runs in,
->   as Documentation/driver-api/dpll.rst allows it there only for pins
->   with the connected override capability (Ivan Vecera)
-> - make the pin state test follow the mode of the device under test and
->   check on the simulator that connected is refused in automatic mode;
->   cycle the stress tests through the states of automatic mode only
-> - add DPLL_DRIVER to pick the device of a given driver, or the simulator
->   with DPLL_DRIVER=dpllsim, on a system that has hardware DPLL devices
-> - describe what the leak check waits for instead of a concurrent dump
->   holding references, which nothing does (Ivan Vecera)
-> - carry the Reviewed-by and the set Acked-by of v2 over to the patches
->   whose code did not change or only moved; patches 2, 5 and 6 changed
->   and ask for a new look
-> 
-> v2:
-> - sort tools/testing/selftests/drivers/net/dpll/config alphabetically
->   and make the scripts clean under the shellcheck run of the netdev CI
->   (quoted exit and return values, shellcheck directives for the globals
->   shared between the library and the scripts and for the optional
->   argument of dpllsim_setup_standard_device())
-> 
-> v6: https://lore.kernel.org/all/20261202153223.2725780-1-poros@redhat.com/
-> v5: https://lore.kernel.org/all/20261125090522.3777494-1-poros@redhat.com/
-> v4: https://lore.kernel.org/all/20261112130359.840795-1-poros@redhat.com/
-> v3: https://lore.kernel.org/all/20261109093523.931201-1-poros@redhat.com/
-> v2: https://lore.kernel.org/all/20261105151852.1844305-1-poros@redhat.com/
-> v1: https://lore.kernel.org/all/20261103093910.596225-1-poros@redhat.com/
-> ---
-> 
-> Petr Oros (14):
->   dpll: dpllsim: Add simulated DPLL device driver
->   selftests: dpll: add test library and device lifecycle tests
->   dpll: dpllsim: Add configurable pins
->   selftests: dpll: add pin enumeration and property tests
->   dpll: dpllsim: Add support to set input pin state
->   selftests: dpll: add pin state tests
->   dpll: dpllsim: Add support to get/set priority on input pins
->   selftests: dpll: add pin priority test
->   dpll: dpllsim: Add support to set frequency on pins
->   selftests: dpll: add pin frequency test
->   dpll: dpllsim: Add support to adjust phase
->   selftests: dpll: add pin phase adjust test
->   selftests: dpll: add concurrency stress tests
->   selftests: dpll: add reference leak tests
-> 
->  Documentation/driver-api/dpllsim.rst          |  107 ++
->  Documentation/driver-api/index.rst            |    1 +
->  MAINTAINERS                                   |    9 +
->  drivers/dpll/Kconfig                          |    1 +
->  drivers/dpll/Makefile                         |    1 +
->  drivers/dpll/dpllsim/Kconfig                  |   16 +
->  drivers/dpll/dpllsim/Makefile                 |    4 +
->  drivers/dpll/dpllsim/core.c                   |  488 +++++++
->  drivers/dpll/dpllsim/dpll.c                   |  507 +++++++
->  drivers/dpll/dpllsim/dpllsim.h                |  111 ++
->  tools/testing/selftests/Makefile              |    1 +
->  tools/testing/selftests/drivers/dpll/Makefile |   17 +
->  tools/testing/selftests/drivers/dpll/config   |    8 +
->  .../selftests/drivers/dpll/dpll_basic.sh      |  256 ++++
->  .../selftests/drivers/dpll/dpll_features.sh   | 1069 ++++++++++++++
->  .../selftests/drivers/dpll/dpll_lib.sh        | 1285 +++++++++++++++++
->  .../selftests/drivers/dpll/dpll_reftrack.sh   |  111 ++
->  .../selftests/drivers/dpll/dpll_stress.sh     |  647 +++++++++
->  tools/testing/selftests/drivers/dpll/settings |    1 +
->  19 files changed, 4640 insertions(+)
->  create mode 100644 Documentation/driver-api/dpllsim.rst
->  create mode 100644 drivers/dpll/dpllsim/Kconfig
->  create mode 100644 drivers/dpll/dpllsim/Makefile
->  create mode 100644 drivers/dpll/dpllsim/core.c
->  create mode 100644 drivers/dpll/dpllsim/dpll.c
->  create mode 100644 drivers/dpll/dpllsim/dpllsim.h
->  create mode 100644 tools/testing/selftests/drivers/dpll/Makefile
->  create mode 100644 tools/testing/selftests/drivers/dpll/config
->  create mode 100755 tools/testing/selftests/drivers/dpll/dpll_basic.sh
->  create mode 100755 tools/testing/selftests/drivers/dpll/dpll_features.sh
->  create mode 100644 tools/testing/selftests/drivers/dpll/dpll_lib.sh
->  create mode 100755 tools/testing/selftests/drivers/dpll/dpll_reftrack.sh
->  create mode 100755 tools/testing/selftests/drivers/dpll/dpll_stress.sh
->  create mode 100644 tools/testing/selftests/drivers/dpll/settings
-> 
-> -- 
-> 2.56.1
+> Although, there are a couple of improvements that I think we should
+> add on top, see below.
 > 
 
-Please address or rebut Sashiko's unanswered findings, in
-particular the High-severity built-in device collision in
-dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confusion
-(patch 7/14), and the configfs cleanup races in patches 2/14 and 13/14.
+Sure, will improve it to top. Thanks!
 
-Has this series received feedback from DPLL maintainers yet?
+>> ---
+>>
+>>   Documentation/driver-api/mmc/index.rst        |   1 +
+>>   .../driver-api/mmc/sdio-function-drivers.rst  | 212 ++++++++++++++++++
+>>   MAINTAINERS                                   |   1 +
+>>   3 files changed, 214 insertions(+)
+>>   create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
+>>
+>> diff --git a/Documentation/driver-api/mmc/index.rst b/Documentation/driver-api/mmc/index.rst
+>> index 8188863e5959..d7ef4179d8a8 100644
+>> --- a/Documentation/driver-api/mmc/index.rst
+>> +++ b/Documentation/driver-api/mmc/index.rst
+>> @@ -12,3 +12,4 @@ MMC/SD/SDIO card support
+>>      mmc-async-req
+>>      mmc-test
+>>      mmc-tools
+>> +   sdio-function-drivers
+>> diff --git a/Documentation/driver-api/mmc/sdio-function-drivers.rst b/Documentation/driver-api/mmc/sdio-function-drivers.rst
+>> new file mode 100644
+>> index 000000000000..0482ecc556bc
+>> --- /dev/null
+>> +++ b/Documentation/driver-api/mmc/sdio-function-drivers.rst
+>> @@ -0,0 +1,212 @@
+>> +.. SPDX-License-Identifier: GPL-2.0
+>> +
+>> +=================================
+>> +SDIO function driver introduction
+>> +=================================
+>> +
+>> +This document describes how to write a driver for an SDIO function
+>> +(sometimes referred to as an SDIO client driver). It covers the driver
+>> +skeleton, the bus access rules and the interrupt model that the MMC core
+>> +expects drivers to follow.
+>> +
+>> +Bus model
+>> +=========
+>> +
+>> +An SDIO card carries one or more functions. Function 0 is the card
+>> +itself and is managed by the MMC core; the remaining functions (1-7) are
+>> +the actual devices. For every present function the core registers a
+>> +``struct sdio_func`` device on the SDIO bus, which is described by
+>> +``include/linux/mmc/sdio_func.h``.
+>> +
+>> +Function drivers bind to these devices with ``sdio_register_driver()``
+>> +using a ``struct sdio_driver``. Matching is done through the vendor and
+>> +device id, or through the standard interface class::
+>> +
+>> +       static const struct sdio_device_id my_ids[] = {
+>> +               { SDIO_DEVICE(0x1234, 0x5678) },
+>> +               { SDIO_DEVICE_CLASS(SDIO_CLASS_WLAN) },
+>> +               { }
+>> +       };
+>> +       MODULE_DEVICE_TABLE(sdio, my_ids);
+>> +
+>> +Use the ``SDIO_DEVICE()`` macro for specific devices and
+>> +``SDIO_DEVICE_CLASS()`` for standard function classes. Device and
+>> +vendor ids are defined in ``include/linux/mmc/sdio_ids.h`` and new ids
+>> +should be added there. The ``class``, ``vendor``, ``device``,
+>> +``max_blksize`` and ``cur_blksize`` fields of ``struct sdio_func``
+>> +describe the bound function.
+>> +
+>> +Bus claiming
+>> +============
+>> +
+>> +All register access on an SDIO function requires exclusive access to
+>> +the bus. This is done with ``sdio_claim_host()`` and
+>> +``sdio_release_host()``, which wrap ``mmc_claim_host()`` and may sleep.
+>> +Every call to ``sdio_readb()``, ``sdio_writesb()``, ``sdio_enable_func()``,
+>> +``sdio_claim_irq()`` and friends **must** happen while the host is
+>> +claimed. Failure to do so triggers a ``WARN_ON(!host->claimed)`` from
+>> +the core at best, and corrupted transfers at worst.
+>> +
+>> +.. note::
+>> +
+>> +   Never hold the claim for long periods of time, since this prevents
+>> +   the core from servicing other functions on the same bus.
+>> +
+>> +Probing and removing
+>> +====================
+>> +
+>> +A typical ``->probe()`` claims the bus, enables the function, publishes
+>> +the driver data and registers the interrupt handler. The core has already
+>> +programmed a sensible default block size before ``->probe()`` runs.
+>> +``->remove()`` must undo this in reverse order, and this includes
+>> +releasing the interrupt (see `Interrupts`_). The following example shows
+>> +the expected sequence::
+>> +
+>> +       static int my_probe(struct sdio_func *func,
+>> +                           const struct sdio_device_id *id)
+>> +       {
+>> +               struct my_dev *dev;
+>> +               int ret;
+>> +
+>> +               dev = devm_kzalloc(&func->dev, sizeof(*dev), GFP_KERNEL);
+>> +               if (!dev)
+>> +                       return -ENOMEM;
+>> +
+>> +               dev->func = func;
+>> +
+>> +               sdio_claim_host(func);
+>> +
+>> +               ret = sdio_enable_func(func);
+>> +               if (ret)
+>> +                       goto err_release;
+>> +
+>> +               sdio_set_drvdata(func, dev);
+>> +
+>> +               ret = sdio_claim_irq(func, my_irq_handler);
+>> +               if (ret)
+>> +                       goto err_disable;
+>> +
+>> +               sdio_release_host(func);
+>> +               return 0;
+>> +
+>> +       err_disable:
+>> +               sdio_disable_func(func);
+>> +       err_release:
+>> +               sdio_release_host(func);
+>> +               return ret;
+>> +       }
+>> +
+>> +       static void my_remove(struct sdio_func *func)
+>> +       {
+>> +               sdio_claim_host(func);
+>> +               sdio_release_irq(func);
+>> +               sdio_disable_func(func);
+>> +               sdio_release_host(func);
+>> +       }
+>> +
+>> +``sdio_enable_func()`` polls the function ready status for up to
+>> +``func->enable_timeout`` milliseconds, so it must not be called from an
+>> +atomic context. Likewise, ``sdio_claim_host()`` can block, so the IRQ
+>> +handler must not be used to claim the bus on its behalf (see below).
+>> +
+>> +A block size is only needed for multi-block transfers. Calling
+>> +``sdio_set_block_size()`` with 0 selects the default, the largest size
+>> +supported by both the card and the host, capped at 512 bytes; the core
+>> +does this before ``->probe()``. A driver overriding it is responsible
+>> +for using a value the card actually supports, as only the host limit is
+>> +checked.
+>> +
+>> +Register and data access
+>> +========================
+>> +
+>> +Two classes of access exist, and the buffer requirements differ.
+>> +
+>> +Single byte access (CMD52)
+>> +--------------------------
+>> +
+>> +``sdio_readb()``, ``sdio_writeb()`` and ``sdio_writeb_readb()``
+>> +transfer the data inside the command itself. No data phase is involved
+>> +and no data buffer is needed, so the value can be passed or returned
+>> +directly.
+>> +
+>> +The ``sdio_f0_readb()`` and ``sdio_f0_writeb()`` variants address the
+>> +common area (CCCR and FBR registers) instead of the function's own
+>> +address space. Note that ``sdio_f0_writeb()`` only accepts addresses
+>> +0xF0-0xFF unless the card advertises the lenient function 0 quirk.
+>> +
+>> +Word access (CMD53)
+>> +-------------------
+>> +
+>> +Word access is provided by ``sdio_readw()``, ``sdio_readl()``,
+>> +``sdio_writew()`` and ``sdio_writel()``. These are implemented as small
+>> +CMD53 transfers on a DMA-able scratch buffer owned by the core, so
+>> +drivers can use them without allocating anything.
+>> +
+>> +Bulk access (CMD53)
+>> +-------------------
+>> +
+>> +``sdio_memcpy_fromio()``, ``sdio_memcpy_toio()``, ``sdio_readsb()``,
+>> +``sdio_writesb()`` transfer a data phase. The MMC core builds a
+>> +scatterlist directly from the buffer supplied by the driver and the host
+>> +controller driver maps it for DMA. The buffer must therefore be:
+>> +
+>> +- A single, contiguous, physically mappable allocation. Use
+>> +  ``kmalloc()`` (or similar DMA-able memory, such as the linear part of
+>> +  an ``skb``).
+>> +- Not memory obtained from ``vmalloc()`` and, when
+>> +  ``CONFIG_VMAP_STACK`` is enabled, not memory on the stack either.
+>> +  Such buffers are not part of the kernel linear map, so
+>> +  ``virt_to_page()`` on them yields invalid pages. With
+>> +  ``CONFIG_DEBUG_SG`` enabled the kernel will BUG(); without it, DMA
+>> +  silently corrupts memory. With ``CONFIG_VMAP_STACK=n`` the stack is
+>> +  direct-mapped and the ``virt_addr_valid()`` check passes, but DMA on
+>> +  stack data is still not supported.
+>> +
+>> +Buffer sizes should be aligned with ``sdio_align_size()`` for optimal
+>> +performance. The core splits larger transfers internally, but only
+>> +within the one linear buffer supplied by the driver.
+>> +
+>> +Interrupts
+>> +==========
+>> +
+>> +An SDIO function signals interrupts with a dedicated DAT1 line. Function
+>> +drivers register a handler with ``sdio_claim_irq()`` and release it with
+>> +``sdio_release_irq()``. Both calls must be made while the bus is
+>> +claimed.
+>> +
+>> +The handler is always called by the core with the bus already claimed,
+>> +and it must not sleep. Consequently it must not call
+>> +``sdio_claim_host()``, ``sdio_release_host()`` or any function that
+>> +sleeps. If more work is needed, hand it over to a workqueue and signal
+>> +it from the handler.
+>> +
+>> +``->remove()`` should release the interrupt with ``sdio_release_irq()``.
+>> +If a driver leaves its handler registered, ``sdio_bus_remove()`` warns
+>> +("did not remove its interrupt handler") and force-releases it.
+> 
+> I think it should be worth mentioning that we also have SDIO functions
+> that manage these interrupts as out-band irqs, thus independently of
+> the DAT1 irqs. This works perfectly fine, assuming the SDIO function
+> driver takes the full responsibility for these and plays along with
+> the expectations from the MMC core.
+> 
+>> +
+>> +Power management
+>> +================
+>> +
+>> +The core suspends and resumes the SDIO card as a whole. Function
+>> +drivers may implement ``struct dev_pm_ops`` and assign it to the
+>> +``drv.pm`` member of ``struct sdio_driver``. Both ``->suspend`` and
+>> +``->resume`` must be provided: otherwise ``mmc_sdio_pre_suspend()``
+>> +tears the whole card down on removable hosts so it can be re-detected,
+>> +and only warns on non-removable ones.
+> 
+> I would rather re-phrase this to say that the SDIO functions driver
+> should really implement the struct dev_pm_ops. The
+> mmc_sdio_pre_suspend() is mostly there to support legacy behaviour.
+> 
+>> +
+>> +To support wakeup from a suspended host controller, check
+>> +``sdio_get_host_pm_caps()`` and call ``sdio_set_host_pm_flags()`` with
+>> +``MMC_PM_KEEP_POWER`` or ``MMC_PM_WAKE_SDIO_IRQ`` as appropriate.
+>> +
+> 
+> Besides the above, I think we should elaborate a bit more on what is
+> typically required to be implemented by the SDIO function driver to
+> properly support system wakeup irqs.
+> 
+>> +Reference drivers
+>> +=================
+>> +
+>> +These existing drivers are good reading material:
+>> +
+>> + - ``drivers/net/wireless/marvell/libertas/if_sdio.c`` - shows
+>> +   probe/remove, CMD53 transfers from DMA-able buffers, and interrupt
+>> +   handling.
+>> + - ``drivers/net/wireless/ti/wl1251/sdio.c`` - shows power management.
+>> + - ``drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c`` - a
+>> +   full featured driver with block mode transfers; the retuning helpers
+>> +   are used in ``.../brcmfmac/sdio.c``.
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index e7652ab2061a..4faaaca812f1 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -19320,6 +19320,7 @@ L:      linux-mmc@vger.kernel.org
+>>   S:     Maintained
+>>   T:     git git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git
+>>   F:     Documentation/devicetree/bindings/mmc/
+>> +F:     Documentation/driver-api/mmc/
+>>   F:     drivers/mmc/
+>>   F:     include/linux/mmc/
+>>   F:     include/uapi/linux/mmc/
+>> --
+>> 2.25.1
+>>
+> 
+> Great work, thanks again!
+> 
+> Kind regards
+> Uffe
+
