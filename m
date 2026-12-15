@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371259;
-	b=3G9B5hgbZtfCMQb69a6Vmd8/BfOgtrVJQlSPJWO8SO1eW/uRp0O6/yqmRsF6Bb3jPQDq
-	 3Vw622GMxwlKPRT5p63gVqOfDXhaXA4boc5CbKh8fIZRO8qZOkJEndNzX84IvBVelK+Zy
-	 Jc+fgX9HYyrDzGf5G6koynAW3CiUfFruqAbZOeqFo6ze3soPQ6aiwm1XbqGxGjuPocAYE
-	 0+utYelVBhuJo/xRbxVKLYkLmGqTldELsKpM7IyMzAqGmFU4DM3h6UcMLiSsO36yqOeQw
-	 WZY7sAl3JqC69aMbdUSYUUYWo4kXiC6ZnGhJ0Rnaa6oetAKHLWRvheF9KC7M60IecBw==
+	t=1797371262;
+	b=uHinS/+cTV3SPC1CBvi7qgYJ37DwWa+wd0kQSrBFjs2s0+QJk2aafyxNMEjNGYpT6aVp
+	 ivSOmIvV5mR4i3gSC0OjdoD5daIcTMW9fub3TnnHogJpjyaUCUSwERs41U/TKS8Ko8Qz3
+	 5KMEx2Lbj/Hi10pbYYv9lLv837L5b9mha6v7bzhc9SsyYumbY96QKb9H0o/0tkuYLdTUK
+	 6hck/Jgukrz/pD6wyrpfAixiB0Jje37h8svxD4I2eEI9hoadBS57rAzZdmjxfCnk500LP
+	 +twkR5mh/LCR0qGQyhGss/sJEL7x3Zeqc7xzpkps86h6CC5YbxWieiEGjQ8Gga2rtjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371262;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Score:X-Spam-Checker-Version:
 	 X-Scan-Signature;
-	bh=qlYg/ntltUi3jG2fpLNJG6CAoE0ZLu8uX8A0uwYgRyY=;
-	b=tiHEowjanI3q6wOZJ/F6IULLjogx2LKjvyyNaZL+xiE/QFDDd6QtMOfGDB47fIfJlXRJ
-	 ad3D4IIwxCgVB/cD4b2kL5Uf7KORpEaio6dI3DXQxhzXcQaWk8zeidagKqIYD4w87Ng59
-	 zeWu4uBmjOvvo/Oe/OID8T9aihYCQP6GfpTzQnFH16kh7JzNEEBzHuAeo4Tg2pKuM67H4
-	 LTXrvWY6iO5sAe4admhWWjwU6dr+WWN5nR5ov2YTSMPMK735tHg7SYWjyc8/0ZgOKrFDL
-	 gheSplWkjDfPujNxQFMSpOHpibsshY2iKIPdQvWJVf6y2uUUafosxwvj0On4iyVqB1A==
+	bh=yuw0x64YDdfUOzCOuAkIYIlBIoAwat0agcrLX22w+38=;
+	b=KUiuvfYECfHpSI6C2DeNOhMWZuejgn8qb+kBJCkb1lPeB95SChGJrDzsLlWsd8zSpN9u
+	 ULC9GDTDRm7f/QX8vJ74tX8C/FyKgMNRyiWnQjFy/S+HTTXqugRRKN0sBosO4ysBgPZoD
+	 5wo+e91n56zMUMHoUGbqJK2VLxWldLZuXEOWRoXtG9Jrp3KgJ/aHjjB09BGcJcUDOrTo9
+	 IiCD37tPsJ1jiShDctEp2loSDltDYUTjMAYQG6JaqYvLNV+acEmmaVf3sSw5NMjvRiq8t
+	 c8VanAQNOgixI0N3fOS8ldkzX73CpS+1iIRlDooQjJtz/63gu9zbVyJAXXZD0tl2s7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cs.stanford.edu;
 	spf=pass smtp.mailfrom=cs.stanford.edu;
-	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=ROUE1A6m;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=QfAVNtA5;
 	arc=none smtp.remote-ip=171.64.64.25
 Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605F6606A68B
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 21:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605F6606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6F2606A68D
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 21:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B6F2606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=ROUE1A6m
+	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=QfAVNtA5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=qlYg/ntltUi3jG2fpLNJG6CAoE0ZLu8uX8A0uwYgRyY=; t=1797371257; x=1798235257; 
-	b=ROUE1A6mQfa51FnVymkUwYf4ff6i0SVOCZlpkrhNGgP+NpYOVi4A1uAbPtG73ZQaV/WYUkbUJ7j
-	GQ4e3Hljo6m/WLqY3wxeUnSr9S2qyyo2178cvRXWFECjRfcs2rUzfzi3h1aP0nK3foupxSbtEoDoJ
-	znxJk/Dp9CbAbEMTsfZMAqtxyxtUwik/43lpv/Xa8tMMIo7L8SDKEh+G9bLSMbhzhUgurFkvE2Rwx
-	00YhWbsCwBvs1mBxlTnFxxhKAa7sJ4B/v28zx0oFN63aIznnLZ/8JINukx47weHNDWCsjEeUxDquv
-	FXL7GP1ZeyRkkMTy1mcJijxWIK8mJzXfGpoQ==;
+	bh=yuw0x64YDdfUOzCOuAkIYIlBIoAwat0agcrLX22w+38=; t=1797371252; x=1798235252; 
+	b=QfAVNtA5Q3eAo3P+ScpfmBBapOxu9aul8xK2EMJcbI5iMK2AsMpAv+8JVAYaL0+o2gGLB+cwacQ
+	FU33iGKw53AhoAtghmVQlOzKlmTLW5dGBw3o7KlngTpkf+jb8s566rqToHnjw8t7dKul0PxPIs70C
+	N3Iwy/LoKIhE1FWQQ+W6grYsJxp0PlMlffYD8yhhgKqAoV59KHWsEM64bNG6AzcSzy6vc/naJpWME
+	BX2hcZ5kvV+BtY34qd1ao/dBK8++PdOeRO2d4cSl+tPo46V9+7ADkvaHr9iaJSgWoKZjqmUJINw+k
+	On9kSLFRBW13zwaIsIRCghJFe/J3Zy6wDf4g==;
 Received: from gnat-2.stanford.edu ([171.64.77.62]:60462 helo=cs.stanford.edu)
 	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.94.2)
 	(envelope-from <ouster@cs.stanford.edu>)
-	id 1xdaMs-0001NT-L2; Tue, 15 Dec 2026 13:47:33 -0800
+	id 1xdaMp-0001NT-5s; Tue, 15 Dec 2026 13:47:29 -0800
 From: John Ousterhout <ouster@cs.stanford.edu>
 To: netdev@vger.kernel.org
 Cc: pabeni@redhat.com,
@@ -61,9 +61,9 @@ Cc: pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
 	corbet@lwn.net,
 	John Ousterhout <ouster@cs.stanford.edu>
-Subject: [PATCH net-next v21 12/15] net: homa: create homa_incoming.c
-Date: Tue, 15 Dec 2026 13:46:32 -0800
-Message-ID: <20261215214635.67984-13-ouster@cs.stanford.edu>
+Subject: [PATCH net-next v21 10/15] net: homa: create homa_outgoing.c
+Date: Tue, 15 Dec 2026 13:46:30 -0800
+Message-ID: <20261215214635.67984-11-ouster@cs.stanford.edu>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215214635.67984-1-ouster@cs.stanford.edu>
 References: <20261215214635.67984-1-ouster@cs.stanford.edu>
@@ -77,1083 +77,681 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -96.8
-X-Scan-Signature: b33704dcab760594ccce369f33ba849b
+X-Spam-Score: -99.2
+X-Scan-Signature: b46d8397ddfdaf3d7c8c9ef7bc5c1300
 
-This file contains most of the code for handling incoming packets,
-including top-level dispatching code plus specific handlers for each
-packet type. It also contains code for dispatching fully-received
-messages to waiting application threads.
+This file does most of the work of transmitting outgoing messages.
+It is also responsible for copying data from user space into kernel
+memory.
 
 Signed-off-by: John Ousterhout <ouster@cs.stanford.edu>
 
-Changesw for v21:
-* Change handoff mechanism to hand off RPCs only at the end of a batch
-  (reduce RPC lock contention).
-* Detect invalid values in GRANT and RESEND packets.
-* Fix bug in retransmissions (must treat RESENDs for outgoing and incoming
-  messages differently).
-* Refactor code for clearing silent_ticks (move to invidividual message type
-  functions for greater flexibility). Add homa_busy_pkt function to handle
-  BUSY packets explicitly.
-* Use new two-part socket locking structure.
-* Handle wrapping of cutoff_version.
-* Reject zero-length incoming messages.
-* Associate pending acknowledgments with routes, not peers.
-* Fix issues with signed vs. unsigned ints.
+---
+Changes for v21:
+* Refactor packet geometry calculation (move it to homa_message_out_init).
+* Use new NUMA node management in homa_tx_pool.
+* Improve efficiency of scans in homa_tx_skb_alloc.
+* Fix numerical issues (unsigned vs. signed ops).
+* Treat errors in homa_tx_skb_send like lost packets.
+* Eliminate homa_skb_info struct (wasn't safe W.R.T. packet reallocations).
+* Associate pending acknowledgments with a route, not a peer.
 
 Changes for v20:
-* Separate routing information (flows and dst_entry's) from the homa_peer
-  struct: there can be multiple routes to a single peer.
-* Don't hold locks while transmitting packets.
 * Refactor outbound message management:
   * Outbound message data is now buffered in kernel pages that are
     independent of skbs; skbs are then created "just in time" that
     share access to those pages.
   * This eliminates the need for Homa to retain references to skb's
     after they have been passed to ip*xmit.
-* Fix use-after-free error in homa_data_pkt (change API for homa_add_packet
-  so it doesn't release caller's reference).
-* Refactor homa_rpc_acked into homa_rpc_ack (encapsulates lock management
-  and iterating over multiple acks).
-* Fix double-handoff for small messages.
-* Clean up homa_interest APIs: introduce new function
-  homa_interest_notify_shared, move functionality from homa_wait_shared to
-  homa_interest_wait.
-* Add missing memory barriers.
+* Separate routing information (flows and dst_entry's) from the homa_peer
+  struct: there can be multiple routes to a single peer.
+* Don't hold locks while transmitting packets.
+* When detecting IPv4 vs. IPv6, prefer info in addresses rather than info
+  from the socket; this moves Homa closer to allowing dual-stack IPv6
+  sockets.
+* Zero out packet headers to avoid leaking kernel data to the network.
 
 Changes for v18:
-* Create new function homa_consume_rx_skb (which uses skb_attempt_defer_free)
-  and use that function instead of consume_skb.
-* Make sure unused fields of outgoing packets are zeroes.
-* Improve error handling in homa_ack_pkt.
+* Make sure unused fields in outgoing skbs are always zeroed.
+* Use new API for homa_set_doff.
 
 Changes for v16:
-* Use kfree_skb_reason and consume_skb instead of kfree_skb
-* Use set_bit/clear_bit/test_bit
-* Simplify handling of acks; eliminate akcs and num_acks variables
-  in homa_dispatch_pkts
-* Check for wmem in homa_dispatch_pkts (fixes deadlock over wmem)
-* Use new homa_lock_preempt() function
+* Set hsk->error_msg (for HOMAIOCINFO)
+* Refactor pipelining mechanism in homa_message_out_fill
+* Retain retransmitted packets until homa_rpc_reap (to ensure that RPCs
+  don't get reaped with retransmitted packets still in the tx pipeline)
 
 Changes for v14:
-* Use new homa_rpc_tx_end function
-* Fix race in homa_wait_shared (an RPC could get lost if it became
-  ready at the same time that homa_interest_wait returned with an error)
-* Handle nonblocking behavior here, rather than in homa_interest.c
-* Change API for homa_wait_private to distinguish errors in an RPC from
-  errors that prevented the wait operation from completing.
+* Implement homa_rpc_tx_end function
+
+Changes for v13:
+* Fix bug in homa_resend_data: wasn't fully initializing new skb.
+* Fix bug in homa_tx_data_pkt_alloc: wasn't allocating enough space
+  in the new skb.
+
+Changes for v12:
+* Move RPC_DEAD check in homa_xmit_data to eliminate window for
+  more complete coverage.
 
 Changes for v11:
 * Cleanup and simplify use of RPC reference counts.
-* Cleanup sparse annotations.
-* Rework the mechanism for waking up RPCs that stalled waiting for
-  buffer pool space.
 
 Changes for v10:
 * Revise sparse annotations to eliminate __context__ definition
-* Refactor resend mechanism (new function homa_request_retrans replaces
-  homa_gap_retry)
 * Remove log messages after alloc errors
-* Fix socket cleanup race
 
 Changes for v9:
-* Add support for homa_net objects
 * Use new homa_clock abstraction layer
 * Various name improvements (e.g. use "alloc" instead of "new" for functions
   that allocate memory)
+* Eliminate sizeof32 define: use sizeof instead
 
 Changes for v7:
-* API change for homa_rpc_handoff
-* Refactor waiting mechanism for incoming packets: simplify wait
-  criteria and use standard Linux mechanisms for waiting, use
-  new homa_interest struct
-* Reject unauthorized incoming request messages
-* Improve documentation for code that spins (and reduce spin length)
-* Use RPC reference counts, eliminate RPC_HANDING_OFF flag
-* Replace erroneous use of "safe" list iteration with "rcu" version
+* Implement accounting for bytes in tx skbs
+* Rename UNKNOWN packet type to RPC_UNKNOWN
+* Use new RPC reference counts; eliminates need for RCU
 * Remove locker argument from locking functions
-* Check incoming messages against HOMA_MAX_MESSAGE_LENGTH
 * Use u64 and __u64 properly
+* Fix incorrect skb check in homa_message_out_fill
 ---
- net/homa/homa_impl.h     |  16 +
- net/homa/homa_incoming.c | 928 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 944 insertions(+)
- create mode 100644 net/homa/homa_incoming.c
+ net/homa/homa_impl.h     |  11 +
+ net/homa/homa_outgoing.c | 562 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 573 insertions(+)
+ create mode 100644 net/homa/homa_outgoing.c
 
 diff --git a/net/homa/homa_impl.h b/net/homa/homa_impl.h
-index c8d0c78f3fc..eee876363e3 100644
+index c229721fd44..ec19c26b414 100644
 --- a/net/homa/homa_impl.h
 +++ b/net/homa/homa_impl.h
-@@ -315,12 +315,25 @@ static inline struct in6_addr skb_canonical_ipv6_saddr(struct sk_buff *skb)
+@@ -315,10 +315,21 @@ static inline struct in6_addr skb_canonical_ipv6_saddr(struct sk_buff *skb)
  
  extern unsigned int homa_net_id;
  
-+void     homa_ack_pkt(struct sk_buff *skb, struct homa_sock *hsk,
-+		      struct homa_rpc *rpc);
-+enum skb_drop_reason homa_add_packet(struct homa_rpc *rpc, struct sk_buff *skb);
-+void     homa_busy_pkt(struct sk_buff *skb, struct homa_rpc *rpc);
-+int      homa_copy_to_user(struct homa_rpc *rpc);
-+void     homa_data_pkt(struct sk_buff *skb, struct homa_rpc *rpc);
- void     homa_destroy(struct homa *homa);
-+void     homa_dispatch_pkts(struct sk_buff *skb);
-+struct homa_gap *homa_gap_alloc(struct list_head *next, int start, int end);
- int      homa_init(struct homa *homa);
- int      homa_message_out_init(struct homa_rpc *rpc, int length);
-+void     homa_need_ack_pkt(struct sk_buff *skb, struct homa_sock *hsk,
-+			   struct homa_rpc *rpc);
- void     homa_net_destroy(struct homa_net *hnet);
- int      homa_net_init(struct homa_net *hnet, struct homa *homa);
-+void     homa_request_retrans(struct homa_rpc *rpc);
- void     homa_resend_data(struct homa_rpc *rpc, int start, int end);
-+void     homa_resend_pkt(struct sk_buff *skb, struct homa_rpc *rpc,
-+			 struct homa_sock *hsk);
++int      homa_message_out_init(struct homa_rpc *rpc, int length);
++void     homa_resend_data(struct homa_rpc *rpc, int start, int end);
  void     homa_rpc_handoff(struct homa_rpc *rpc);
- int      homa_rpc_tx_end(struct homa_rpc *rpc);
- struct sk_buff *__homa_skb_alloc(int length);
-@@ -329,6 +342,9 @@ int      homa_tx_copy_from_user(struct homa_rpc *rpc, struct iov_iter *iter,
- 				bool xmit);
- struct sk_buff *homa_tx_skb_alloc(struct homa_rpc *rpc, u32 offset, u32 *end);
- void     homa_tx_skb_send(struct homa_rpc *rpc, u32 offset, u32 *end);
-+void     homa_rpc_unknown_pkt(struct sk_buff *skb, struct homa_rpc *rpc);
-+int      homa_wait_private(struct homa_rpc *rpc, int nonblocking);
-+struct homa_rpc *homa_wait_shared(struct homa_sock *hsk, int nonblocking);
++int      homa_rpc_tx_end(struct homa_rpc *rpc);
++struct sk_buff *__homa_skb_alloc(int length);
++int      homa_tx_copy_from_user(struct homa_rpc *rpc, struct iov_iter *iter,
++				bool xmit);
++struct sk_buff *homa_tx_skb_alloc(struct homa_rpc *rpc, u32 offset, u32 *end);
++void     homa_tx_skb_send(struct homa_rpc *rpc, u32 offset, u32 *end);
  int      homa_xmit_control(enum homa_packet_type type, void *contents,
  			   size_t length, struct homa_rpc *rpc);
- int      __homa_xmit_control(void *contents, size_t length,
-diff --git a/net/homa/homa_incoming.c b/net/homa/homa_incoming.c
++int      __homa_xmit_control(void *contents, size_t length,
++			     struct homa_route *route, struct homa_sock *hsk);
+ void     homa_xmit_data(struct homa_rpc *rpc);
++void     homa_xmit_unknown(struct sk_buff *skb, struct homa_sock *hsk);
+ 
+ int      homa_message_in_init(struct homa_rpc *rpc, int length);
+ 
+diff --git a/net/homa/homa_outgoing.c b/net/homa/homa_outgoing.c
 new file mode 100644
-index 00000000000..4cee894f515
+index 00000000000..b7abed26217
 --- /dev/null
-+++ b/net/homa/homa_incoming.c
-@@ -0,0 +1,928 @@
++++ b/net/homa/homa_outgoing.c
+@@ -0,0 +1,562 @@
 +// SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+
 +
-+/* This file contains functions that handle incoming Homa messages. */
++/* This file contains functions related to the sender side of message
++ * transmission. It also contains utility functions for sending packets.
++ */
 +
 +#include "homa_impl.h"
-+#include "homa_interest.h"
 +#include "homa_peer.h"
-+#include "homa_pool.h"
++#include "homa_rpc.h"
++#include "homa_tx_pool.h"
++#include "homa_wire.h"
 +
 +/**
-+ * homa_message_in_init() - Constructor for homa_message_in.
-+ * @rpc:          RPC whose msgin structure should be initialized. The
-+ *                msgin struct is assumed to be zeroes.
-+ * @length:       Total number of bytes in message.
-+ * Return:        Zero for successful initialization, or a negative errno
-+ *                if rpc->msgin could not be initialized.
++ * homa_message_out_init() - Initialize rpc->msgout. This function doesn't
++ * read data from user space or create sk_buffs, but it sets up information
++ * such as the message geometry.
++ * @rpc:       RPC whose output message should be initialized. Must be
++ *             locked by caller. Fields in rpc->msgout should have been
++ *             zeroed by the caller.
++ * @length:    Number of bytes that will eventually be in rpc->msgout.
++ * Return:     0 on success, negative errno on failure.
 + */
-+int homa_message_in_init(struct homa_rpc *rpc, int length)
++int homa_message_out_init(struct homa_rpc *rpc, int length)
 +	__must_hold(rpc->bucket->lock)
 +{
++	int gso_bytes, max_segs;
++	struct dst_entry *dst;
++	int err = 0;
++	int mtu;
++
++	memset(&rpc->msgout, 0, sizeof(rpc->msgout));
++	rpc->msgout.length = length;
++	rpc->msgout.init_time = homa_clock();
++
++	/* Compute the geometry of packets. */
++	rcu_read_lock();
++	dst = rcu_dereference(rpc->route->dst);
++	mtu = dst_mtu(dst);
++	rpc->msgout.max_seg_data = mtu - rpc->hsk->ip_header_length -
++				   sizeof(struct homa_data_hdr);
++	if (rpc->msgout.max_seg_data < HOMA_MIN_SEG_DATA) {
++		err = -EHOSTUNREACH;
++		homa_sock_set_msg(rpc->hsk, "route has MTU too small for Homa");
++		goto done;
++	}
++	/* gso_bytes is signed: it can be negative if GSO sizes are tiny.
++	 * If that happens, max_segs will be 0 or negative.
++	 */
++	gso_bytes = min_t(int, rpc->hsk->homa->max_gso_size,
++			  dst->dev->gso_max_size) -
++		    (int)(sizeof(struct homa_data_hdr) + HOMA_SKB_EXTRA);
++	max_segs = gso_bytes / (rpc->msgout.max_seg_data +
++				(int)sizeof(struct homa_seg_hdr));
++	if (max_segs > dst->dev->gso_max_segs)
++		max_segs = dst->dev->gso_max_segs;
++	if (max_segs < 1)
++		max_segs = 1;
++	rpc->msgout.max_gso_segs = max_segs;
++	rpc->msgout.max_gso_data = max_segs * rpc->msgout.max_seg_data;
++
++done:
++	rcu_read_unlock();
++	return err;
++}
++
++/**
++ * homa_tx_copy_from_user() - Copy outbound message data for an RPC from
++ * user space into kernel memory and (possibly) start transmitting packets.
++ * @rpc:      RPC whose tx message is to be copied. homa_message_out_init
++ *            must have been invoked.
++ * @iter:     Describes the location in user space of the message
++ *            data.
++ * @xmit:     True means this function should also start transmitting packets.
++ *            False means only copy data; don't transmit packets.
++ * Return:    Zero for success, otherwise a negative errno.
++ */
++int homa_tx_copy_from_user(struct homa_rpc *rpc, struct iov_iter *iter,
++			   bool xmit)
++	__must_hold(rpc->bucket->lock)
++{
++	struct homa_frag_filler filler;
++	int err, hdr_space;
++	u64 num_segs;
++	int offset;
++	int nid;
++
++	/* Allocate kernel memory to hold the message data (note that we
++	 * need to allocate extra space for homa_seg_hdrs).
++	 */
++	num_segs = rpc->msgout.length + rpc->msgout.max_seg_data - 1;
++	do_div(num_segs, rpc->msgout.max_seg_data);
++	hdr_space = num_segs * sizeof(struct homa_seg_hdr);
++	rpc->msgout.frags = &rpc->msgout.frag;
++	rpc->msgout.num_frags = 1;
++	nid = homa_tx_pool_alloc(rpc->hsk->homa, rpc->msgout.length + hdr_space,
++				 &rpc->msgout.num_frags, &rpc->msgout.frags);
++	if (nid < 0)
++		return nid;
++	rpc->msgout.frag_bytes = rpc->msgout.length + hdr_space;
++	rpc->msgout.frag_nid = nid;
++	refcount_add(rpc->msgout.frag_bytes, &rpc->hsk->sock.sk_wmem_alloc);
++
++	/* Copy the data in from user space, preceding each segment of data
++	 * with its homa_seg_hdr.
++	 */
++	homa_rpc_unlock(rpc);
++	homa_frag_filler_init(&filler, rpc->msgout.num_frags,
++			      rpc->msgout.frags);
++	offset = 0;
++	while (offset < rpc->msgout.length) {
++		int seg_size = min(rpc->msgout.length - offset,
++				   rpc->msgout.max_seg_data);
++		struct homa_seg_hdr seg_hdr;
++
++		seg_hdr.offset = htonl(offset);
++		err = homa_copy_to_frags(&filler, &seg_hdr, sizeof(seg_hdr));
++		if (unlikely(err != 0))
++			goto done;
++		err = homa_copy_iter_to_frags(&filler, iter, seg_size);
++		if (unlikely(err != 0))
++			goto done;
++		offset += seg_size;
++
++		/* Make sure that anyone seeing a change in copied_from_user
++		 * also sees related changes to rpc->msgout.
++		 */
++		smp_store_release(&rpc->msgout.copied_from_user, offset);
++	}
++
++done:
++	homa_rpc_lock(rpc);
++	if (xmit && err == 0)
++		homa_xmit_data(rpc);
++	return err;
++}
++
++/**
++ * __homa_skb_alloc() - Allocate a new (empty) sk_buff for use in transmitting
++ * data or control info.
++ * @length:       Number of bytes of data that the caller would like to
++ *                have available in the linear part of the sk_buff for
++ *                the Homa header and additional data beyond that. This
++ *                function will allocate additional space for IP and
++ *                Ethernet headers.
++ * Return:        New sk_buff, or NULL if there was insufficient memory.
++ *                The sk_buff will be configured so that the next
++ *                skb_put will be for the transport (Homa) header.
++ */
++struct sk_buff *__homa_skb_alloc(int length)
++{
++	struct sk_buff *skb;
++
++	skb = alloc_skb(HOMA_SKB_EXTRA + length, GFP_ATOMIC);
++	if (likely(skb)) {
++		skb_reserve(skb, HOMA_SKB_EXTRA);
++		skb_reset_transport_header(skb);
++	}
++	return skb;
++}
++
++/**
++ * homa_tx_skb_alloc() - Create an outgoing data packet for a Homa message.
++ * @rpc:      RPC for the message. Its @msgout must have been initialized
++ *            (e.g. the packet geometry will be determined by information
++ *            in @rpc->msgout).
++ * @offset:   Offset within the message of the first byte of data for
++ *            this packet.
++ * @end:      Offset within the message of the byte just after the last
++ *            one to include in this packet. The skb may actually end either
++ *            before this offset (if a single packet can't include enough
++ *            data to reach this offset) or after (to round up to a segment
++ *            boundary); the value is modified to hold the actual end. It is
++ *            set even if an error is returned (to the end the packet would
++ *            have had).
++ * Return:    A pointer to the sk_buff, or a negative errno for error.
++ */
++struct sk_buff *homa_tx_skb_alloc(struct homa_rpc *rpc, u32 offset, u32 *end)
++	__must_hold(rpc->bucket->lock)
++{
++	int msg_frags_left, bytes_left, bytes_to_skip, rem;
++	struct homa_sock *hsk = rpc->hsk;
++	skb_frag_t *msg_frag, *skb_frag;
++	struct skb_shared_info *shinfo;
++	u64 seg_index, num_segs;
++	struct homa_data_hdr *h;
++	struct sk_buff *skb;
 +	int err;
 +
-+	if (length == 0 || ((unsigned int)length) > HOMA_MAX_MESSAGE_LENGTH)
-+		return -EINVAL;
++	if (*end > rpc->msgout.length)
++		*end = rpc->msgout.length;
++	if (offset >= rpc->msgout.length)
++		return ERR_PTR(-EINVAL);
 +
-+	rpc->msgin.length = length;
-+	__skb_queue_head_init(&rpc->msgin.packets);
-+	INIT_LIST_HEAD(&rpc->msgin.gaps);
-+	rpc->msgin.bytes_remaining = length;
-+	err = homa_pool_alloc_msg(rpc);
-+	if (err != 0) {
-+		rpc->msgin.length = -1;
-+		return err;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * homa_gap_alloc() - Allocate a new gap and add it to a gap list.
-+ * @next:   Add the new gap just before this list element.
-+ * @start:  Offset of first byte covered by the gap.
-+ * @end:    Offset of byte just after the last one covered by the gap.
-+ * Return:  Pointer to the new gap, or NULL if memory couldn't be allocated
-+ *          for the gap object.
-+ */
-+struct homa_gap *homa_gap_alloc(struct list_head *next, int start, int end)
-+{
-+	struct homa_gap *gap;
-+
-+	gap = kmalloc_obj(*gap, GFP_ATOMIC);
-+	if (!gap)
-+		return NULL;
-+	gap->start = start;
-+	gap->end = end;
-+	gap->time = homa_clock();
-+	list_add_tail(&gap->links, next);
-+	return gap;
-+}
-+
-+/**
-+ * homa_request_retrans() - The function is invoked when data packets for an
-+ * incoming message have not been received within a reasonable time window.
-+ * It issues RESEND requests as appropriate and may modify the state of the RPC.
-+ * @rpc:     RPC for which incoming data is delinquent; must be locked by
-+ *           caller.
-+ */
-+void homa_request_retrans(struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	struct homa_resend_hdr *resends;
-+	struct homa_resend_hdr resend;
-+	struct homa_gap *gap;
-+	int offset, length;
-+	int num_gaps, i;
-+
-+	/* See the comment "Homa Retransmission Strategy" at the beginning
-+	 * of homa_timer.c for a high-level description of Homa's retry
-+	 * mechanism.
++	/* Find the location within rpc->msgin.frags of the data for the
++	 * first segment to output (skipping its homa_seg_hdr, since that
++	 * will be in the linear part of the skb). Also, round offset down
++	 * to the start of its segment.
 +	 */
++	seg_index = offset;
++	rem = do_div(seg_index, rpc->msgout.max_seg_data);
++	offset -= rem;
++	bytes_to_skip = seg_index * (rpc->msgout.max_seg_data +
++				     sizeof(struct homa_seg_hdr)) +
++			sizeof(struct homa_seg_hdr);
 +
-+	if (rpc->msgin.length >= 0) {
-+		/* Issue RESENDS for any gaps in incoming data.  Must
-+		 * pre-allocate space for all of the packet headers so we
-+		 * don't have to release the RPC lock while iterating the
-+		 * gap list.
-+		 */
-+		num_gaps = list_count_nodes(&rpc->msgin.gaps);
-+		resends = kzalloc_objs(*resends, num_gaps, GFP_ATOMIC);
-+		if (!resends)
-+			return;
-+		i = 0;
-+		list_for_each_entry(gap, &rpc->msgin.gaps, links) {
-+			resends[i].offset = htonl(gap->start);
-+			resends[i].length = htonl(gap->end - gap->start);
-+			i++;
-+		}
-+		for (i = 0; i < num_gaps; i++)
-+			homa_xmit_control(RESEND, &resends[i],
-+					  sizeof(resends[i]), rpc);
-+		kfree(resends);
-+
-+		/* Issue a RESEND for any granted data after the last gap. */
-+		offset = rpc->msgin.recv_end;
-+		length = rpc->msgin.length - rpc->msgin.recv_end;
-+		if (length <= 0)
-+			return;
++	/* Try to continue scanning where we left off the last time (saves
++	 * repeatedly rescanning fragments from the beginning)
++	 */
++	if (bytes_to_skip >= rpc->msgout.cur_frag_offset) {
++		bytes_to_skip -= rpc->msgout.cur_frag_offset;
 +	} else {
-+		/* No data has been received for the RPC. Ask the sender to
-+		 * resend everything it has sent so far.
-+		 */
-+		offset = 0;
-+		length = -1;
++		rpc->msgout.cur_frag = 0;
++		rpc->msgout.cur_frag_offset = 0;
 +	}
-+
-+	memset(&resend, 0, sizeof(resend));
-+	resend.offset = htonl(offset);
-+	resend.length = htonl(length);
-+	homa_xmit_control(RESEND, &resend, sizeof(resend), rpc);
-+}
-+
-+/**
-+ * homa_add_packet() - Add an incoming packet to the contents of a
-+ * partially received message.
-+ * @rpc:   Add the packet to the msgin for this RPC.
-+ * @skb:   The new packet. If the packet is linked into rpc then an additional
-+ *         reference will be taken on it.
-+ * Return: 0 if the packet was successfully linked into rpc, otherwise the
-+ *         reason why the packet was not linked in.
-+ */
-+enum skb_drop_reason homa_add_packet(struct homa_rpc *rpc, struct sk_buff *skb)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	struct homa_data_hdr *h = (struct homa_data_hdr *)skb->data;
-+	struct homa_gap *gap, *dummy, *gap2;
-+	u32 start = ntohl(h->seg.offset);
-+	u32 length = homa_data_len(skb);
-+	enum skb_drop_reason reason = 0;
-+	u32 end = start + length;
-+
-+	if (start >= rpc->msgin.length ||
-+	    length > (rpc->msgin.length - start)) {
-+		reason = SKB_DROP_REASON_PKT_TOO_BIG;
-+		goto ignore;
++	while (rpc->msgout.cur_frag < rpc->msgout.num_frags) {
++		msg_frag = &rpc->msgout.frags[rpc->msgout.cur_frag];
++		if (bytes_to_skip < skb_frag_size(msg_frag))
++			break;
++		bytes_to_skip -= skb_frag_size(msg_frag);
++		rpc->msgout.cur_frag++;
++		rpc->msgout.cur_frag_offset += skb_frag_size(msg_frag);
 +	}
++	msg_frags_left = rpc->msgout.num_frags - rpc->msgout.cur_frag;
 +
-+	if (start == rpc->msgin.recv_end) {
-+		/* Common case: packet is sequential. */
-+		rpc->msgin.recv_end += length;
-+		goto keep;
-+	}
-+
-+	if (start > rpc->msgin.recv_end) {
-+		/* Packet creates a new gap. */
-+		if (!homa_gap_alloc(&rpc->msgin.gaps,
-+				    rpc->msgin.recv_end, start)) {
-+			reason = SKB_DROP_REASON_NOMEM;
-+			goto ignore;
-+		}
-+		rpc->msgin.recv_end = end;
-+		goto keep;
-+	}
-+
-+	/* Must now check to see if the packet fills in part or all of
-+	 * an existing gap.
++	/* Compute how much data from rpc->msgout.frags to include in the
++	 * packet.
 +	 */
-+	list_for_each_entry_safe(gap, dummy, &rpc->msgin.gaps, links) {
-+		/* Is packet at the start of this gap? */
-+		if (start <= gap->start) {
-+			if (end <= gap->start)
++	num_segs = *end - offset + rpc->msgout.max_seg_data - 1;
++	do_div(num_segs, rpc->msgout.max_seg_data);
++	if (num_segs > rpc->msgout.max_gso_segs)
++		num_segs = rpc->msgout.max_gso_segs;
++	bytes_left = num_segs * (rpc->msgout.max_seg_data +
++				 sizeof(struct homa_seg_hdr)) -
++		     sizeof(struct homa_seg_hdr);
++	*end = min_t(u32, offset + num_segs * rpc->msgout.max_seg_data,
++		     rpc->msgout.length);
++
++	skb = __homa_skb_alloc(sizeof(struct homa_data_hdr));
++	if (unlikely(!skb))
++		return ERR_PTR(-ENOMEM);
++	skb->ooo_okay = 1;
++	shinfo = skb_shinfo(skb);
++
++	/* Fill in the Homa header (which will be replicated in every
++	 * segment by GSO). The header in the linear portion contains the
++	 * homa_seg_hdr for the first fragment.
++	 */
++	h = (struct homa_data_hdr *)skb_put(skb, sizeof(struct homa_data_hdr));
++	memset(h, 0, sizeof(*h));
++	h->common.sport = htons(hsk->port);
++	h->common.dport = htons(rpc->dport);
++	h->common.type = DATA;
++	homa_set_doff(skb, sizeof(struct homa_data_hdr) -
++			   sizeof(struct homa_seg_hdr));
++	h->common.sender_id = cpu_to_be64(rpc->id);
++	h->msg_length = htonl(rpc->msgout.length);
++	homa_route_get_acks(rpc->route, 1, &h->ack);
++	if (offset < rpc->msgout.next_xmit_offset)
++		h->retransmit = 1;
++	h->seg.offset = htonl(offset);
++
++	/* Virtually copy data from rpc->msgout.frags to the skb; each
++	 * iteration of the following loop copies one frag.
++	 */
++	while (bytes_left > 0 && shinfo->nr_frags < MAX_SKB_FRAGS &&
++	       msg_frags_left > 0) {
++		skb_frag_t *skb_frag = &shinfo->frags[shinfo->nr_frags];
++		struct page *page;
++		int frag_avail, frag_bytes;
++
++		/* skb_frag_size() is unsigned; keep the min() operands signed
++		 * (matching bytes_left and frag_bytes) so a mixed-sign compare
++		 * can't turn an underflow into a huge positive length.
++		 */
++		frag_avail = (int)skb_frag_size(msg_frag) - bytes_to_skip;
++		frag_bytes = min(frag_avail, bytes_left);
++		page = skb_frag_page(msg_frag);
++		get_page(page);
++		skb_frag->netmem = page_to_netmem(page);
++		skb_frag->offset = msg_frag->offset + bytes_to_skip;
++		skb_frag_size_set(skb_frag, frag_bytes);
++		skb_len_add(skb, frag_bytes);
++
++		bytes_left -= frag_bytes;
++		bytes_to_skip = 0;
++		msg_frag++;
++		msg_frags_left--;
++		shinfo->nr_frags++;
++	}
++
++	if (bytes_left > 0 && msg_frags_left > 0 &&
++	    shinfo->nr_frags >= MAX_SKB_FRAGS) {
++		/* There wasn't enough fragment space in skb to store all the
++		 * desired segments. Round the skb back to the nearest segment
++		 * boundary.
++		 */
++		while (bytes_left > 0) {
++			bytes_left -= rpc->msgout.max_seg_data +
++				      sizeof(struct homa_seg_hdr);
++			num_segs--;
++		}
++		if (num_segs == 0) {
++			err = -EINVAL;
++			goto error;
++		}
++		*end = min_t(u32,
++			     offset + num_segs * rpc->msgout.max_seg_data,
++			     rpc->msgout.length);
++		while (bytes_left < 0) {
++			skb_frag = &shinfo->frags[shinfo->nr_frags - 1];
++			if (-bytes_left < skb_frag_size(skb_frag)) {
++				skb_frag_size_sub(skb_frag, -bytes_left);
++				skb_len_add(skb, bytes_left);
 +				break;
-+			if (start < gap->start) {
-+				reason = SKB_DROP_REASON_DUP_FRAG;
-+				goto ignore;
 +			}
-+			if (end > gap->end) {
-+				reason = SKB_DROP_REASON_DUP_FRAG;
-+				goto ignore;
-+			}
-+			gap->start = end;
-+			if (gap->start >= gap->end) {
-+				list_del(&gap->links);
-+				kfree(gap);
-+			}
-+			goto keep;
++			bytes_left += skb_frag_size(skb_frag);
++			skb_len_add(skb, -skb_frag_size(skb_frag));
++			put_page(skb_frag_page(skb_frag));
++			shinfo->nr_frags--;
 +		}
-+
-+		/* Is packet at the end of this gap? BTW, at this point we know
-+		 * the packet can't cover the entire gap.
-+		 */
-+		if (end >= gap->end) {
-+			if (start >= gap->end)
-+				continue;
-+			if (end > gap->end) {
-+				reason = SKB_DROP_REASON_DUP_FRAG;
-+				goto ignore;
-+			}
-+			gap->end = start;
-+			goto keep;
-+		}
-+
-+		/* Packet is in the middle of the gap; must split the gap. */
-+		gap2 = homa_gap_alloc(&gap->links, gap->start, start);
-+		if (!gap2) {
-+			reason = SKB_DROP_REASON_NOMEM;
-+			goto ignore;
-+		}
-+		gap2->time = gap->time;
-+		gap->start = end;
-+		goto keep;
 +	}
-+	/* Packet doesn't overlap any gap, so it is a duplicate. */
-+	reason = SKB_DROP_REASON_DUP_FRAG;
 +
-+ignore:
-+	return reason;
++	/* Fill in fields in shinfo. */
++	if (num_segs > 1) {
++		shinfo->gso_segs = num_segs;
++		shinfo->gso_size = rpc->msgout.max_seg_data +
++				   sizeof(struct homa_seg_hdr);
++		shinfo->gso_type =
++			ipv6_addr_v4mapped(&rpc->route->peer->addr) ?
++			SKB_GSO_TCPV4 : SKB_GSO_TCPV6;
++	}
++	return skb;
 +
-+keep:
-+	__skb_queue_tail(&rpc->msgin.packets, skb);
-+	skb_get(skb);
-+	rpc->msgin.bytes_remaining -= length;
-+	return 0;
++error:
++	kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
++	return ERR_PTR(err);
 +}
 +
 +/**
-+ * homa_copy_to_user() - Copy as much data as possible from incoming
-+ * packet buffers to buffers in user space.
-+ * @rpc:     RPC for which data should be copied. Must be locked by caller.
-+ * Return:   Zero for success or a negative errno if there is an error.
-+ *           It is possible for the RPC to be freed while this function
-+ *           executes (it releases and reacquires the RPC lock). If that
-+ *           happens, -EINVAL will be returned and the state of @rpc
-+ *           will be RPC_DEAD. Clears the RPC_PKTS_READY bit in @rpc->flags
-+ *           if all available packets have been copied out.
++ * homa_tx_skb_send() - Create and send one (GSO) data packet for an RPC. The
++ * dimensions of the packet transmitted may change from those specified
++ * in the arguments depending on factors such as availability of GSO,
++ * MTU, etc. If an error occurs, the packet is treated as lost (the RPC's
++ * state is updated as if it had been transmitted).
++ * @rpc:         RPC for which to send the packet. This function releases
++ *               and then re-requires rpc's lock, so the RPC could be
++ *               dead when this function returns.
++ * @offset:      The packet must contain this offset.
++ * @end:         Offset of the message byte just after the last one
++ *               the caller would like included in the packet. Modified
++ *               to hold the offset just after the last byte actually
++ *               included in the packet.
 + */
-+int homa_copy_to_user(struct homa_rpc *rpc)
++void homa_tx_skb_send(struct homa_rpc *rpc, u32 offset, u32 *end)
 +	__must_hold(rpc->bucket->lock)
 +{
-+#define MAX_SKBS 20
-+	int n = 0;             /* Number of filled entries in skbs. */
-+	struct sk_buff *skbs[MAX_SKBS];
-+	int error = 0;
-+	int i;
-+
-+	/* Tricky note: we can't hold the RPC lock while we're actually
-+	 * copying to user space, because (a) it's illegal to hold a spinlock
-+	 * while copying to user space and (b) we'd like for homa_softirq
-+	 * to add more packets to the RPC while we're copying these out.
-+	 * So, collect a bunch of packets to copy, then release the lock,
-+	 * copy them, and reacquire the lock.
-+	 */
-+	while (true) {
-+		struct sk_buff *skb;
-+
-+		if (rpc->state == RPC_DEAD) {
-+			error = -EINVAL;
-+			break;
-+		}
-+
-+		skb = __skb_dequeue(&rpc->msgin.packets);
-+		if (skb) {
-+			skbs[n] = skb;
-+			n++;
-+			if (n < MAX_SKBS)
-+				continue;
-+		}
-+		if (n == 0) {
-+			clear_bit(RPC_PKTS_READY, &rpc->flags);
-+			break;
-+		}
-+
-+		/* At this point we've collected a batch of packets (or
-+		 * run out of packets); copy any available packets out to
-+		 * user space.
-+		 */
-+		homa_rpc_unlock(rpc);
-+
-+		/* Each iteration of this loop copies out one skb. */
-+		for (i = 0; i < n; i++) {
-+			struct homa_data_hdr *h = (struct homa_data_hdr *)
-+					skbs[i]->data;
-+			int pkt_length = homa_data_len(skbs[i]);
-+			u32 offset = ntohl(h->seg.offset);
-+			int buf_bytes, chunk_size;
-+			struct iov_iter iter;
-+			int copied = 0;
-+			char __user *dst;
-+
-+			/* Each iteration of this loop copies to one
-+			 * user buffer.
-+			 */
-+			while (copied < pkt_length) {
-+				chunk_size = pkt_length - copied;
-+				dst = homa_pool_get_buffer(rpc, offset + copied,
-+							   &buf_bytes);
-+				if (buf_bytes < chunk_size) {
-+					if (buf_bytes == 0) {
-+						/* skb has data beyond message
-+						 * end?
-+						 */
-+						break;
-+					}
-+					chunk_size = buf_bytes;
-+				}
-+				error = import_ubuf(READ, dst, chunk_size,
-+						    &iter);
-+				if (error)
-+					goto free_skbs;
-+				error = skb_copy_datagram_iter(skbs[i],
-+							       sizeof(*h) +
-+							       copied,  &iter,
-+							       chunk_size);
-+				if (error)
-+					goto free_skbs;
-+				copied += chunk_size;
-+			}
-+		}
-+
-+free_skbs:
-+		for (i = 0; i < n; i++)
-+			consume_skb(skbs[i]);
-+		n = 0;
-+		homa_rpc_lock_preempt(rpc);
-+		if (error)
-+			break;
-+	}
-+	return error;
-+}
-+
-+/**
-+ * homa_dispatch_pkts() - Top-level function that processes a batch of packets,
-+ * all related to the same RPC.
-+ * @skb:       First packet in the batch, linked through skb->next. Caller
-+ *             must ensure that packets are long enough to cover the
-+ *             type-specific Homa header.
-+ */
-+void homa_dispatch_pkts(struct sk_buff *skb)
-+{
-+	struct homa_common_hdr *h = (struct homa_common_hdr *)skb->data;
-+	const struct in6_addr saddr = skb_canonical_ipv6_saddr(skb);
-+	u64 id = homa_local_id(h->sender_id);
-+	int dport = ntohs(h->dport);
-+	struct homa_rpc *rpc = NULL;
-+	struct homa_sock *hsk;
-+	struct homa_net *hnet;
-+	struct sk_buff *next;
-+
-+	/* Find the appropriate socket.*/
-+	hnet = homa_net(dev_net(skb->dev));
-+	hsk = homa_sock_find(hnet, dport);
-+	if (!hsk || (!homa_is_client(id) && !hsk->is_server)) {
-+		if (skb_is_ipv6(skb))
-+			icmp6_send(skb, ICMPV6_DEST_UNREACH,
-+				   ICMPV6_PORT_UNREACH, 0, NULL, IP6CB(skb));
-+		else
-+			icmp_send(skb, ICMP_DEST_UNREACH,
-+				  ICMP_PORT_UNREACH, 0);
-+		while (skb) {
-+			next = skb->next;
-+			kfree_skb(skb);
-+			skb = next;
-+		}
-+		if (hsk)
-+			sock_put(&hsk->sock);
-+		return;
-+	}
-+
-+	/* Each iteration through the following loop processes one packet. */
-+	for (; skb; skb = next) {
-+		h = (struct homa_common_hdr *)skb->data;
-+		next = skb->next;
-+
-+		/* Relinquish the RPC lock temporarily if it's needed
-+		 * elsewhere.
-+		 */
-+		if (rpc) {
-+			if (test_bit(APP_NEEDS_LOCK, &rpc->flags)) {
-+				homa_rpc_unlock(rpc);
-+
-+				/* This short spin is needed to ensure that the
-+				 * other thread gets the lock before this thread
-+				 * grabs it again below (the need for this
-+				 * was confirmed experimentally in 2/2025;
-+				 * without it, the handoff fails 20-25% of the
-+				 * time). Furthermore, the call to homa_spin
-+				 * seems to allow the other thread to acquire
-+				 * the lock more quickly.
-+				 */
-+				homa_spin(100);
-+				homa_rpc_lock(rpc);
-+			}
-+		}
-+
-+		/* If we don't already have an RPC, find it, lock it,
-+		 * and create a reference on it.
-+		 */
-+		if (!rpc) {
-+			if (!homa_is_client(id)) {
-+				/* We are the server for this RPC. */
-+				if (h->type == DATA) {
-+					/* Create a new RPC if one doesn't
-+					 * already exist.
-+					 */
-+					rpc = homa_rpc_alloc_server(hsk, &saddr,
-+								    (struct homa_data_hdr *)h);
-+					if (IS_ERR(rpc)) {
-+						rpc = NULL;
-+						goto discard;
-+					}
-+				} else {
-+					rpc = homa_rpc_find_server(hsk, &saddr,
-+								   id);
-+				}
-+			} else {
-+				rpc = homa_rpc_find_client(hsk, id);
-+			}
-+			if (rpc)
-+				homa_rpc_hold(rpc);
-+		}
-+		if (unlikely(!rpc)) {
-+			if (h->type != NEED_ACK &&
-+			    h->type != ACK &&
-+			    h->type != RESEND)
-+				goto discard;
-+		}
-+
-+		switch (h->type) {
-+		case DATA:
-+			homa_data_pkt(skb, rpc);
-+			break;
-+		case RESEND:
-+			homa_resend_pkt(skb, rpc, hsk);
-+			break;
-+		case RPC_UNKNOWN:
-+			homa_rpc_unknown_pkt(skb, rpc);
-+			break;
-+		case BUSY:
-+			homa_busy_pkt(skb, rpc);
-+			break;
-+		case NEED_ACK:
-+			homa_need_ack_pkt(skb, hsk, rpc);
-+			break;
-+		case ACK:
-+			homa_ack_pkt(skb, hsk, rpc);
-+			break;
-+		default:
-+			goto discard;
-+		}
-+		continue;
-+
-+discard:
-+		kfree_skb(skb);
-+	}
-+	if (rpc) {
-+		/* Hand off packets for copying to user space: do it only at
-+		 * the end of a batch to avoid contending for the RPC lock with
-+		 * the copying thread.
-+		 */
-+		if (skb_queue_len(&rpc->msgin.packets) != 0 &&
-+		    !test_bit(RPC_PKTS_READY, &rpc->flags)) {
-+			set_bit(RPC_PKTS_READY, &rpc->flags);
-+			homa_rpc_handoff(rpc);
-+		}
-+		homa_rpc_put(rpc);
-+		homa_rpc_unlock(rpc);
-+	}
-+
-+	/* We need to reap dead RPCs here under two conditions:
-+	 * 1. The socket has hit its limit on tx buffer space and threads are
-+	 *    blocked waiting for skbs to be released.
-+	 * 2. A large number of dead RPCs have accumulated, and it seems
-+	 *    that the reaper isn't keeping up when invoked only at
-+	 *    "convenient" times (see "RPC Reaping Strategy" in homa_rpc_reap
-+	 *    code for details).
-+	 */
-+	if (hsk->dead_frags > 0) {
-+		while (test_bit(HOMA_SOCK_NOSPACE, &hsk->flags) ||
-+		       hsk->dead_frags >= 2 * hsk->homa->dead_frags_limit) {
-+			int more;
-+
-+			more = homa_rpc_reap(hsk);
-+			if (!more)
-+				break;
-+		}
-+	}
-+	sock_put(&hsk->sock);
-+}
-+
-+/**
-+ * homa_data_pkt() - Handler for incoming DATA packets
-+ * @skb:     Incoming packet; size known to be large enough for the header.
-+ *           This function now owns the packet.
-+ * @rpc:     Information about the RPC corresponding to this packet.
-+ *           Must be locked by the caller.
-+ */
-+void homa_data_pkt(struct sk_buff *skb, struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	enum skb_drop_reason drop_reason = SKB_DROP_REASON_NOT_SPECIFIED;
-+	struct homa_data_hdr *h = (struct homa_data_hdr *)skb->data;
-+
-+	rpc->silent_ticks = 0;
-+
-+	if (rpc->state != RPC_INCOMING && homa_is_client(rpc->id)) {
-+		if (unlikely(rpc->state != RPC_OUTGOING))
-+			goto handle_ack;
-+		rpc->state = RPC_INCOMING;
-+		if (homa_message_in_init(rpc, ntohl(h->msg_length)) != 0) {
-+			drop_reason = SKB_DROP_REASON_NOMEM;
-+			goto handle_ack;
-+		}
-+	} else if (rpc->state != RPC_INCOMING) {
-+		/* Must be server; note that homa_rpc_alloc_server already
-+		 * initialized msgin and allocated buffers.
-+		 */
-+		if (unlikely(rpc->msgin.length >= 0))
-+			goto handle_ack;
-+	}
-+
-+	if (rpc->msgin.num_bpages == 0) {
-+		/* Drop packets that arrive when we can't allocate buffer
-+		 * space. If we keep them around, packet buffer usage can
-+		 * exceed available cache space, resulting in poor
-+		 * performance.
-+		 */
-+		drop_reason = SKB_DROP_REASON_NOMEM;
-+		goto handle_ack;
-+	}
-+
-+	drop_reason = homa_add_packet(rpc, skb);
-+
-+handle_ack:
-+	/* Handling acks releases the RPC lock, so the packet is queued
-+	 * first: a thread that copies from the RPC meanwhile will find it.
-+	 */
-+	if (h->ack.client_id) {
-+		const struct in6_addr saddr = skb_canonical_ipv6_saddr(skb);
-+
-+		homa_rpc_ack(rpc->hsk, rpc, &saddr, 1, &h->ack);
-+	}
-+	kfree_skb_reason(skb, drop_reason);
-+}
-+
-+/**
-+ * homa_resend_pkt() - Handler for incoming RESEND packets
-+ * @skb:     Incoming packet; size already verified large enough for header.
-+ *           This function now owns the packet.
-+ * @rpc:     Information about the RPC corresponding to this packet; must
-+ *           be locked by caller, but may be NULL if there is no RPC matching
-+ *           this packet
-+ * @hsk:     Socket on which the packet was received.
-+ */
-+void homa_resend_pkt(struct sk_buff *skb, struct homa_rpc *rpc,
-+		     struct homa_sock *hsk)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	struct homa_resend_hdr *h = (struct homa_resend_hdr *)skb->data;
-+	int offset = ntohl(h->offset);
-+	int length = ntohl(h->length);
-+	struct homa_busy_hdr busy;
-+	int tx_end;
-+	int end;
-+
-+	/* See the comment "Homa Retransmission Strategy" at the beginning
-+	 * of homa_timer.c for info about the overall strategy for retrying
-+	 * after packet loss in Homa.
-+	 */
-+
-+	if (!rpc) {
-+		homa_xmit_unknown(skb, hsk);
-+		goto done;
-+	}
-+
-+	if (rpc->state == RPC_OUTGOING)
-+		/* A RESEND packet for an outgoing message is a sign of
-+		 * progress; a RESEND packet for an incoming message is not
-+		 * (if we are the server and the client sends RESEND, we can't
-+		 * reset silent_ticks since that could keep us from sending
-+		 * our own RESEND to retransmit lost packets).
-+		 */
-+		rpc->silent_ticks = 0;
-+
-+	tx_end = homa_rpc_tx_end(rpc);
-+	if (!homa_is_client(rpc->id) && !homa_rpc_msgout_complete(rpc)) {
-+		/* We are the server for this RPC and don't yet have a
-+		 * response message, so send BUSY to keep the client
-+		 * waiting.
-+		 */
-+		homa_xmit_control(BUSY, &busy, sizeof(busy), rpc);
-+		goto done;
-+	}
-+
-+	if (offset < 0 || offset > rpc->msgout.length)
-+		goto done;
-+	if (length == -1) {
-+		/* The other side has not received any data for the
-+		 * message. Retransmit everything we previously sent.
-+		 */
-+		end = tx_end;
-+	} else if (length < 0) {
-+		goto done;
-+	} else if (length > rpc->msgout.length - offset) {
-+		end = rpc->msgout.length;
-+	} else {
-+		end = offset + length;
-+	}
-+
-+	/* This is now the "normal" case where we need to transmit packets
-+	 * that appear to have been lost. Don't retransmit data that
-+	 * we haven't even transmitted for the first time: we're not ready to
-+	 * send that data yet (we'll send a BUSY packet below if needed).
-+	 */
-+	homa_resend_data(rpc, offset, (end > tx_end) ? tx_end : end);
-+
-+	if (offset >= tx_end) {
-+		/* We have chosen not to transmit any of the requested data;
-+		 * send BUSY so the receiver knows we are alive.
-+		 */
-+		homa_xmit_control(BUSY, &busy, sizeof(busy), rpc);
-+		goto done;
-+	}
-+
-+done:
-+	consume_skb(skb);
-+}
-+
-+/**
-+ * homa_rpc_unknown_pkt() - Handler for incoming RPC_UNKNOWN packets.
-+ * @skb:     Incoming packet; size known to be large enough for the header.
-+ *           This function now owns the packet.
-+ * @rpc:     Information about the RPC corresponding to this packet. Must
-+ *           be locked by caller.
-+ */
-+void homa_rpc_unknown_pkt(struct sk_buff *skb, struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	if (homa_is_client(rpc->id)) {
-+		if (rpc->state == RPC_OUTGOING) {
-+			int tx_end = homa_rpc_tx_end(rpc);
-+
-+			/* It appears that everything we've already transmitted
-+			 * has been lost; retransmit it. See the comment
-+			 * "Homa Retransmission Strategy" at the beginning of
-+			 * homa_timer.c for more information on retransmission.
-+			 */
-+			homa_resend_data(rpc, 0, tx_end);
-+			goto done;
-+		}
-+	} else {
-+		homa_rpc_end(rpc);
-+	}
-+done:
-+	consume_skb(skb);
-+}
-+
-+/**
-+ * homa_busy_pkt() - Handler for incoming RPC_BUSY packets.
-+ * @skb:     Incoming packet; size known to be large enough for the header.
-+ *           This function now owns the packet.
-+ * @rpc:     Information about the RPC corresponding to this packet. Must
-+ *           be locked by caller.
-+ */
-+void homa_busy_pkt(struct sk_buff *skb, struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	/* Nothing to do here except clear silent_ticks. */
-+	rpc->silent_ticks = 0;
-+	consume_skb(skb);
-+}
-+
-+/**
-+ * homa_need_ack_pkt() - Handler for incoming NEED_ACK packets
-+ * @skb:     Incoming packet; size already verified large enough for header.
-+ *           This function now owns the packet.
-+ * @hsk:     Socket on which the packet was received.
-+ * @rpc:     The RPC named in the packet header, or NULL if no such
-+ *           RPC exists. The RPC must have been locked by the caller.
-+ */
-+void homa_need_ack_pkt(struct sk_buff *skb, struct homa_sock *hsk,
-+		       struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	struct homa_common_hdr *h = (struct homa_common_hdr *)skb->data;
-+	const struct in6_addr saddr = skb_canonical_ipv6_saddr(skb);
-+	u64 id = homa_local_id(h->sender_id);
 +	struct homa_route *route;
-+	struct homa_ack_hdr ack;
++	struct sk_buff *skb;
++	int err;
 +
-+	/* Don't ack if it's not safe for the peer to purge its state
-+	 * for this RPC (the RPC still exists and we haven't received
-+	 * the entire response), or if we can't find peer info.
-+	 */
-+	if (rpc && (rpc->state != RPC_INCOMING ||
-+		    rpc->msgin.bytes_remaining)) {
-+		homa_request_retrans(rpc);
-+		goto done;
++	skb = homa_tx_skb_alloc(rpc, offset, end);
++	if (IS_ERR(skb)) {
++		if (*end > rpc->msgout.next_xmit_offset)
++			rpc->msgout.next_xmit_offset = *end;
++		return;
 +	}
-+	route = homa_route_get(hsk, &saddr);
-+	if (IS_ERR(route))
-+		goto done;
 +
-+	/* Send an ACK for this RPC. At the same time, include all of the
-+	 * other acks available for the peer. Note: can't use rpc below,
-+	 * since it may be NULL.
++	/* Note: must update next_xmit_offset here, before releasing the
++	 * RPC lock below; otherwise some other thread might decide to
++	 * transmit the same bytes.
 +	 */
-+	memset(&ack, 0, sizeof(ack));
-+	ack.common.type = ACK;
-+	ack.common.sport = h->dport;
-+	ack.common.dport = h->sport;
-+	ack.common.sender_id = cpu_to_be64(id);
-+	ack.num_acks = htons(homa_route_get_acks(route, HOMA_MAX_ACKS_PER_PKT,
-+						 ack.acks));
-+	if (rpc)
-+		homa_rpc_unlock(rpc);
-+	__homa_xmit_control(&ack, sizeof(ack), route, hsk);
-+	if (rpc)
-+		homa_rpc_lock(rpc);
++	if (*end > rpc->msgout.next_xmit_offset)
++		rpc->msgout.next_xmit_offset = *end;
++
++	err = homa_route_validate(rpc);
++	if (err != 0) {
++		kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
++		return;
++	}
++	route = rpc->route;
++
++	/* Take a reference on the route so we can safely use it even after
++	 * the RPC lock has been released (rpc->route may change, but not
++	 * route).
++	 */
++	homa_route_hold(route);
++	homa_rpc_unlock(rpc);
++	homa_route_xmit(skb, rpc->hsk, route, 0);
 +	homa_route_release(route);
-+
-+done:
-+	consume_skb(skb);
++	homa_rpc_lock(rpc);
 +}
 +
 +/**
-+ * homa_ack_pkt() - Handler for incoming ACK packets
-+ * @skb:     Incoming packet; size already verified large enough for header.
-+ *           This function now owns the packet.
-+ * @hsk:     Socket on which the packet was received.
-+ * @rpc:     The RPC named in the packet header, or NULL if no such
-+ *           RPC exists. The RPC must be locked by the caller.
-+ */
-+void homa_ack_pkt(struct sk_buff *skb, struct homa_sock *hsk,
-+		  struct homa_rpc *rpc)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	const struct in6_addr saddr = skb_canonical_ipv6_saddr(skb);
-+	struct homa_ack_hdr *h = (struct homa_ack_hdr *)skb->data;
-+	int count;
-+
-+	if (rpc)
-+		homa_rpc_end(rpc);
-+
-+	count = ntohs(h->num_acks);
-+	if (count > HOMA_MAX_ACKS_PER_PKT)
-+		count = HOMA_MAX_ACKS_PER_PKT;
-+	if (count > 0)
-+		homa_rpc_ack(hsk, rpc, &saddr, count, h->acks);
-+	consume_skb(skb);
-+}
-+
-+/**
-+ * homa_wait_private() - Waits until the response has been received for
-+ * a specific RPC or the RPC has failed with an error.
-+ * @rpc:          RPC to wait for; an error will be returned if the RPC is
-+ *                not a client RPC or not private. Must be locked by caller.
-+ * @nonblocking:  Nonzero means return immediately if @rpc not ready.
-+ * Return:        0 means that @rpc is ready for attention: either its response
-+ *                has been received or it has an unrecoverable error such as
-+ *                ETIMEDOUT (in rpc->error). Nonzero means some other error
-+ *                (such as EINTR or EINVAL) occurred before @rpc became ready
-+ *                for attention; in this case the return value is a negative
-+ *                errno.
-+ */
-+int homa_wait_private(struct homa_rpc *rpc, int nonblocking)
-+	__must_hold(rpc->bucket->lock)
-+{
-+	struct homa_interest interest;
-+	int result;
-+
-+	if (!test_bit(RPC_PRIVATE, &rpc->flags))
-+		return -EINVAL;
-+
-+	/* Each iteration through this loop waits until rpc needs attention
-+	 * in some way (e.g. packets have arrived), then deals with that need
-+	 * (e.g. copy to user space). It may take many iterations until the
-+	 * RPC is ready for the application.
-+	 */
-+	while (1) {
-+		result = 0;
-+		if (!rpc->error)
-+			rpc->error = homa_copy_to_user(rpc);
-+		if (rpc->error)
-+			break;
-+		if (rpc->msgin.length >= 0 &&
-+		    rpc->msgin.bytes_remaining == 0 &&
-+		    skb_queue_len(&rpc->msgin.packets) == 0)
-+			break;
-+
-+		if (nonblocking) {
-+			result = -EAGAIN;
-+			break;
-+		}
-+
-+		result = homa_interest_init_private(&interest, rpc);
-+		if (result != 0)
-+			break;
-+
-+		homa_rpc_unlock(rpc);
-+		result = homa_interest_wait(&interest);
-+
-+		homa_rpc_lock_preempt(rpc);
-+		homa_interest_unlink_private(&interest);
-+		if (result != 0)
-+			break;
-+	}
-+
-+	return result;
-+}
-+
-+/**
-+ * homa_wait_shared() - Wait for the completion of any non-private
-+ * incoming message on a socket.
-+ * @hsk:          Socket on which to wait. Must not be locked.
-+ * @nonblocking:  Nonzero means return immediately if no RPC is ready.
++ * homa_xmit_control() - Send a control packet to the other end of an RPC.
++ * @type:      Packet type, such as DATA.
++ * @contents:  Address of buffer containing the contents of the packet.
++ *             Only information after the common header must be valid;
++ *             the common header will be filled in by this function.
++ * @length:    Length of @contents (including the common header).
++ * @rpc:       The packet will go to the socket that handles the other end
++ *             of this RPC. Addressing info for the packet, including all of
++ *             the fields of homa_common_hdr except type, will be set from this.
 + *
-+ * Return:    Pointer to an RPC with a complete incoming message or nonzero
-+ *            error field, or a negative errno (usually -EINTR). If an RPC
-+ *            is returned it will be locked and referenced; the caller
-+ *            must release the lock and the reference.
++ * Return:     Either zero (for success), or a negative errno value if there
++ *             was a problem.
 + */
-+struct homa_rpc *homa_wait_shared(struct homa_sock *hsk, int nonblocking)
-+	__cond_acquires(nonnull, rpc->bucket->lock)
++int homa_xmit_control(enum homa_packet_type type, void *contents,
++		      size_t length, struct homa_rpc *rpc)
++	__must_hold(rpc->bucket->lock)
 +{
-+	struct homa_interest interest;
-+	struct homa_rpc *rpc;
-+	int result;
++	struct homa_common_hdr *h = contents;
++	struct homa_route *route;
++	int err;
 +
-+	/* Each iteration through this loop waits until an RPC needs attention
-+	 * in some way (e.g. packets have arrived), then deals with that need
-+	 * (e.g. copy to user space). It may take many iterations until an
-+	 * RPC is ready for the application.
++	memset(h, 0, sizeof(*h));
++	h->type = type;
++	h->sport = htons(rpc->hsk->port);
++	h->dport = htons(rpc->dport);
++	h->sender_id = cpu_to_be64(rpc->id);
++	err = homa_route_validate(rpc);
++	if (err != 0)
++		return err;
++	route = rpc->route;
++
++	/* Must take a reference on route to ensure it persists through
++	 * packet transmission (rpc->route could get replaced once we
++	 * release the RPC lock).
 +	 */
-+	while (1) {
-+		homa_sock_recv_lock(hsk);
-+		if (hsk->shutdown) {
-+			rpc = ERR_PTR(-ESHUTDOWN);
-+			homa_sock_recv_unlock(hsk);
-+			goto done;
-+		}
-+		if (!list_empty(&hsk->ready_rpcs)) {
-+			rpc = list_first_entry(&hsk->ready_rpcs,
-+					       struct homa_rpc,
-+					       ready_links);
-+			homa_rpc_hold(rpc);
-+			list_del_init(&rpc->ready_links);
-+			if (!list_empty(&hsk->ready_rpcs)) {
-+				/* There are still more RPCs available, so
-+				 * let Linux know.
-+				 */
-+				hsk->sock.sk_data_ready(&hsk->sock);
-+			}
-+			homa_sock_recv_unlock(hsk);
-+		} else if (nonblocking) {
-+			rpc = ERR_PTR(-EAGAIN);
-+			homa_sock_recv_unlock(hsk);
-+
-+			/* This is a good time to cleanup dead RPCS. */
-+			homa_rpc_reap(hsk);
-+			goto done;
-+		} else {
-+			homa_interest_init_shared(&interest, hsk);
-+			homa_sock_recv_unlock(hsk);
-+			result = homa_interest_wait(&interest);
-+
-+			if (result != 0) {
-+				rpc = ERR_PTR(result);
-+				goto done;
-+			}
-+
-+			rpc = interest.rpc;
-+			if (!rpc) {
-+				rpc = ERR_PTR(-ESHUTDOWN);
-+				goto done;
-+			}
-+		}
-+
-+		homa_rpc_lock_preempt(rpc);
-+		if (!rpc->error)
-+			rpc->error = homa_copy_to_user(rpc);
-+		if (rpc->error) {
-+			if (rpc->state != RPC_DEAD)
-+				break;
-+		} else if (rpc->msgin.bytes_remaining == 0 &&
-+		    skb_queue_len(&rpc->msgin.packets) == 0)
-+			break;
-+		homa_rpc_put(rpc);
-+		homa_rpc_unlock(rpc);
-+	}
-+
-+done:
-+	return rpc;
++	homa_route_hold(route);
++	homa_rpc_unlock(rpc);
++	err = __homa_xmit_control(contents, length, route, rpc->hsk);
++	homa_route_release(route);
++	homa_rpc_lock(rpc);
++	return err;
 +}
 +
 +/**
-+ * homa_rpc_handoff() - This function is called when the input message for
-+ * an RPC is ready for attention from a user thread. It notifies a waiting
-+ * reader and/or queues the RPC, as appropriate.
-+ * @rpc:                RPC to handoff; must be locked.
++ * __homa_xmit_control() - Lower-level version of homa_xmit_control: sends
++ * a control packet.
++ * @contents:  Address of buffer containing the contents of the packet.
++ *             The caller must have filled in all of the information,
++ *             including the common header.
++ * @length:    Length of @contents.
++ * @route:     Route via which to send packet (includes destination).
++ * @hsk:       Socket via which the packet will be sent.
++ *
++ * Return:     Either zero (for success), or a negative errno value if there
++ *             was a problem.
 + */
-+void homa_rpc_handoff(struct homa_rpc *rpc)
++int __homa_xmit_control(void *contents, size_t length, struct homa_route *route,
++			struct homa_sock *hsk)
++{
++	struct homa_common_hdr *h;
++	struct sk_buff *skb;
++	int extra_bytes;
++	int err;
++
++	skb = __homa_skb_alloc(HOMA_MAX_HEADER);
++	if (unlikely(!skb))
++		return -ENOBUFS;
++
++	h = skb_put(skb, length);
++	memcpy(h, contents, length);
++	extra_bytes = HOMA_MIN_PKT_LENGTH - length;
++	if (extra_bytes > 0)
++		memset(skb_put(skb, extra_bytes), 0, extra_bytes);
++	skb->ooo_okay = 1;
++	homa_set_doff(skb, 20);
++	err = homa_route_xmit(skb, hsk, route, 0);
++	return err;
++}
++
++/**
++ * homa_xmit_unknown() - Send an RPC_UNKNOWN packet to a peer.
++ * @skb:         Buffer containing an incoming packet; identifies the peer to
++ *               which the RPC_UNKNOWN packet should be sent.
++ * @hsk:         Socket that should be used to send the RPC_UNKNOWN packet.
++ */
++void homa_xmit_unknown(struct sk_buff *skb, struct homa_sock *hsk)
++{
++	struct homa_common_hdr *h = (struct homa_common_hdr *)skb->data;
++	struct in6_addr saddr = skb_canonical_ipv6_saddr(skb);
++	struct homa_rpc_unknown_hdr unknown;
++	struct homa_route *route;
++
++	memset(&unknown, 0, sizeof(unknown));
++	unknown.common.sport = h->dport;
++	unknown.common.dport = h->sport;
++	unknown.common.type = RPC_UNKNOWN;
++	unknown.common.sender_id = cpu_to_be64(homa_local_id(h->sender_id));
++	route = homa_route_get(hsk, &saddr);
++	if (!IS_ERR(route)) {
++		__homa_xmit_control(&unknown, sizeof(unknown), route, hsk);
++		homa_route_release(route);
++	}
++}
++
++/**
++ * homa_xmit_data() - If an RPC has outbound data packets that are permitted
++ * to be transmitted according to the scheduling mechanism, arrange for
++ * them to be sent.
++ * @rpc:       RPC to check for transmittable packets. Must be locked by
++ *             caller.
++ */
++void homa_xmit_data(struct homa_rpc *rpc)
 +	__must_hold(rpc->bucket->lock)
 +{
-+	struct homa_sock *hsk = rpc->hsk;
++	u32 xmit_offset, end;
++	int copied;
 +
-+	if (rpc->state == RPC_DEAD)
-+		return;
++	while (rpc->state != RPC_DEAD) {
++		xmit_offset = rpc->msgout.next_xmit_offset;
 +
-+	if (test_bit(RPC_PRIVATE, &rpc->flags)) {
-+		homa_interest_notify_private(rpc);
-+		return;
-+	}
++		/* Pairs with smp_store_release in homa_tx_copy_from_user. */
++		copied = smp_load_acquire(&rpc->msgout.copied_from_user);
 +
-+	/* Shared RPC; if there is a waiting thread, hand off the RPC;
-+	 * otherwise enqueue it.
-+	 */
-+	homa_sock_recv_lock(hsk);
-+	if (hsk->shutdown) {
-+		homa_sock_recv_unlock(hsk);
-+		return;
++		if (xmit_offset >= rpc->msgout.length)
++			break;
++		end = rpc->msgout.length;
++
++		if (xmit_offset + rpc->msgout.max_gso_data > copied &&
++		    copied < rpc->msgout.length)
++			break;
++		homa_tx_skb_send(rpc, xmit_offset, &end);
 +	}
-+	if (!list_empty(&hsk->interests)) {
-+		homa_rpc_hold(rpc);
-+		homa_interest_notify_shared(hsk, rpc);
-+	} else if (list_empty(&rpc->ready_links)) {
-+		list_add_tail(&rpc->ready_links, &hsk->ready_rpcs);
-+		hsk->sock.sk_data_ready(&hsk->sock);
++}
++
++/**
++ * homa_resend_data() - This function is invoked as part of handling RESEND
++ * requests. It retransmits the packet(s) containing a given range of bytes
++ * from a message.
++ * @rpc:      RPC for which data should be resent. Must be locked by caller.
++ * @start:    Offset within @rpc->msgout of the first byte to retransmit.
++ * @end:      Offset within @rpc->msgout of the byte just after the last one
++ *            to retransmit.
++ */
++void homa_resend_data(struct homa_rpc *rpc, int start, int end)
++	__must_hold(rpc->bucket->lock)
++{
++	u32 offset, pkt_end;
++
++	for (offset = start; offset < end; offset = pkt_end) {
++		pkt_end = end;
++		homa_tx_skb_send(rpc, offset, &pkt_end);
++		if (rpc->state == RPC_DEAD)
++			break;
 +	}
-+	homa_sock_recv_unlock(hsk);
++}
++
++/**
++ * homa_rpc_tx_end() - Return the offset of the first byte in an
++ * RPC's outgoing message that has not (with high probability) been
++ * passed to the NIC (i.e. offsets beyond this point have not been
++ * passed to ip*xmit or are deferred in homa_qdisc).
++ * @rpc:    RPC to check
++ * Return:  See above. If the message has been fully transmitted then
++ *          rpc->msgout.length is returned.
++ */
++int homa_rpc_tx_end(struct homa_rpc *rpc)
++{
++	return rpc->msgout.next_xmit_offset;
 +}
 -- 
 2.53.0
