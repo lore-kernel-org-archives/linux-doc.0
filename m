@@ -1,111 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326220;
-	b=lmKtnN3pSTz4qf530IX8O9VoMMrzY/fWpIAwhEYSv9mVaVDbWcIWjOrDl3m5GNh5OKKw
-	 L1/FZxGFA7LduG5z/YfvPTMAFpcKKgb/czU8D+foy13ejno6+9ZIO0y8d8DFgFsxxqgL1
-	 wxO5khzDg8W3GNWKGNZElqhG/FXp7W18zWVM1V9Ur1VuxRA+XgQz3UX+zmCmGL43SYHpG
-	 Kns1+qRczO/xwcM7wELwPgAEXEhG2DnCotlBJI1ngGtXtaL85tDFPEmxibQX6ePm0H+K4
-	 xKvVnw2UKUXGXwLC/ZMSd0oomomioHSN5kbza90XswHDwH7rJ4i4rMGxFAjj1VU0tYw==
+	t=1797326405;
+	b=TN8W6ZmvB//+GA7cF5lOOhHv+G62U06oJn7WXyGPE9/2bSSp7dT5M8CTq1QH7VXWS8vJ
+	 zU5rtZSMG7EbEoc3maT+0gl4CULwKcI2vHd+4SS/J14fSDiTpRr1079MfcT8Im9QvEmrr
+	 7MIcfC4850d3fh4f4PkUQl9YtLxivAdpPheZy7fgFkyPVIyGIH3d7K8EEh69XoOvKU25j
+	 MwirgV8Tai4JO3LcIC8mmiloZWHcw9hptc/FHi73BjDI9lyIdFGkLkwZKEBeQHI1IyTFi
+	 GLiqTqyAOZeDbcpTm6rzdjhLlnjbjZR36qaGfkWiABMSIe376fdDbcj8J+VH8vrKsQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-	b=fIrHE8/yb6vd5qKtHUd18PV/M8QgUqjfsjuiCxfMh0OaPdQkSAmFvrgNIViX1l/RhPlm
-	 XoSJusW73ZFq4VWuqiA6Vs1ZkjHJnztGx17Z1d+6u5CgztE/x54ksJGBaYrr+v1fVeX1m
-	 6VyV9yF3lwCDd5igKxnmIH5Z6TeaAZlQ+ccKA15nXhFxaj7KRcHU90bjY3GCRDLbX5ytk
-	 nhX9j+u8x3KA39oEfxV1TwFABjkD6m5RXE13FKmgDlnIg6vy/TwnS525p9AbyohHDz1+D
-	 QCGAtelrHb480YMeL4f+xcGIwvTZRmAQ//Wdxnh4cJwD4iS/ASetmlT1ACq/5fpXTWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326405;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=d0ki+J+B4drCxrieXC+VxdCWCFOTlfzXxsrGlIHw50Y=;
+	b=atNzMI0d82xT73yTd23tLJNYlyKifi3fOizlAkfdERnxAbavU3OOCp40pcKB9BlKtTsj
+	 ItSP1quFJubw5uyV+VLD83Lo3NYtGU1EuIcfMZXkOJcGekxg4MEwoTnEogGgISRVb5RWs
+	 2V5l+o1OUwTA1U/yPm9YvS2gQFHT2soWwq824ydSOkt0/cCx5DgaPezgj9IHEd2JhM0YI
+	 bLd+vqB0CNdXXRRbrgRF3lIm0u68tqiauNI3spOwa+SQibcZWPuZLoodpXztxN17O/Xpw
+	 z9VSOc9f3xHYaKz9FN+jqM7+akT6PD4MiCzAqtfOJHEXxOTvGTht+m/LWr8Lb5Y8SBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FwU8uJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EB0606A33F
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 09:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EB0606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE51D606A327;
+	Tue, 15 Dec 2026 09:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=OsvaN4FR
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so358603e87.3
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 01:16:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797326218; x=1797931018; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-        b=OsvaN4FRIOfNIY+6Chxy0cvMnfieNfpQHMipI7sC9Afyxz8ydhOgC613anxROOQkZ2
-         1aJDYeaoZO6FXUzss4dS3+IWU8J2RnCbofLj8QKX5oQL0XUMortd7/Fw9A39aaeHbAZ/
-         Rg7NjrL7ulInyFqKL2HCPs5+cX+oueLqnJMHIQVIQuqyvIVXzhupuKE03MV9/lFpaVGh
-         KbkhmTdfJXgzGN+YqLIJV/B1zyksOYdgJIGs50jyTWQWMlFzU7twt45ByscUXEZJw8fP
-         aXRksNBwSLjSFg3bLD2NP+KC9P8hw8IktjUbmrMFwglHJuDdPPOqeCq/q/BUXjUjTebG
-         9N4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797326218; x=1797931018;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aqhv9z6GD6WpLvt3+8ICTziPNIhX8dYaNIB0UobCarE=;
-        b=RHKsq45ty53lM3D99O1YTmVrbSTun4oOBDbj6rATSzKjk7DdHQ5CEQ7j53RkUKkUZS
-         SZ+RVqaFTdV17NVHxui7EggMoaLTFJ45Q7QDRfdwqPBI2qnyWnEFAnEEPmwJjenKHD2m
-         jV5MNnfAMf70yfVqbks877i23yFrQJtf/shToufCajDi54MbCbWNovc78mn4akCc1F7S
-         eR9V/NGjiON7pDB4CVjT8GbRpmIbpS/b0r+zd9Bfo5iAnM0D/hgunmfMfkor8f7Z1dNd
-         9W8M6dSR2oSUgQvzkmMwauYlxeArnXfsJUOJ6TFCga6JLVGQHpJjOUiKZhaKVPmrXhgJ
-         4lPg==
-X-Forwarded-Encrypted: i=1; AL+hErHXSrsvj0n03FQwwJ73nIqPQTQRPy7by4k7+pAEMIXjod0raqvxtC7fE7PP6V9bRV4Z+TJ69UV3UXE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIq6gmZ+GJbH9e3LnNEgTyrE0bLWF24qLK+gU4D3zV02AnYDhF
-	5+fmvKVXC+LUlYnyD8gFUexS6GCnTmPauuTIFicrAYCh4DuKzBMneR3JpTuLRW7dr84=
-X-Gm-Gg: AZFdTZeN52QUY7bI3VJ2Z9QZHjATXhIE/pvDIr1Gh/0DVp5rYcwSYhvFZUx3GZ7oER7
-	gFytZgxHT4qiJzDwPbw3KNKaeTwkXekbCPdgiXUTTILh9hD3ETL2UZvproZwuY7rxhFH0xgvgUr
-	LjinrAC6DpxskfTyuTOl5C8J8DD3uWHt1t2E4ws+x5xbLgzpinrHXJV7Hpy6INgSwgPtvS4MaPU
-	OQtwQ/3DGaM2UmDalidZJ8/SUoz7x0gsO9C7ZXmK4Zwzs1QDybgKnuELGFTwjkGLTg0oATsb9wF
-	jrmOrcqDe5JZMGTGWjUpu94/ZWYrFBFvXFsuMrLWvNX6pjny7J7If64YkmmX+97U80d/p3k4KWY
-	1YPoLKNExdxfoeQyukAWvifdUwwSDC/aaf1Agf7YotuXxGbn4R1sWkACM7MsA0sfru90T5BHwU4
-	ZvvbjxgcujdlleCj1/ncxiGR6C0VTa+Z1YAi2iRE4HYd3nsHB4sRM9U/DpApjC6pGl2h2IXEaSz
-	31Q5VtSNTtU2bAF/J05hRpWei6IdqEZHb324UvPUU4K2eypcRNs16mbnmhog4Gtdj9i0Vj27GWe
-	XNC0AyFF39uJMlnB6xnyQFF5hcsTGCe+V8evWyVY
-X-Received: by 2002:a05:6512:1094:b0:5c3:9b93:c264 with SMTP id 2adb3069b0e04-5c53e76978dmr596838e87.21.1797326217225;
-        Tue, 15 Dec 2026 01:16:57 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043ea42sm298301e87.78.2026.12.15.01.16.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:16:56 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:16:50 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <ayEBQFMmMfPi534x@FV6GYCPJ69>
-References: <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axKOsolwxcVp0oxE@FV6GYCPJ69>
- <axL5AoaIN8KYeaT8@intel.com>
- <axa5KNdTgiGop9RV@FV6GYCPJ69>
- <20261207135522.GA4186851@nvidia.com>
- <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FwU8uJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB2171F0156A;
+	Tue, 15 Dec 2026 09:20:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326405;
+	bh=d0ki+J+B4drCxrieXC+VxdCWCFOTlfzXxsrGlIHw50Y=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=j7FwU8uJXM8Lefp+TKDKLdNen57yNeWW2N03rvN7m9qm+Ta0Jmw2fuYc6ClhEB9/b
+	 qGf27Xg2wDwuvnysRBqs+406ZFtZQYSl/606IS71k0bsRyUMVlfM4eOGIaID0RAtB5
+	 8905bMQ8x5lm7cXp6O177Qi/cR5+LhcmdQY1/FzpRvV2ijrFxp2B1HUbivIfnIbx57
+	 e6Hs7Z36R3X4c8zOSf94GiKSh1o7AKtS3RdW78+YnLaWFS4mOMXEdhDAbaOwqIrFQR
+	 4RyvFYmDHXKui7cvG7w7o/AroZd6yPSz5xsjH5JrHlf+rJU3embaFUGTZA6B6iiLQT
+	 JMoIRNQenI/3w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B92391B045;
+	Tue, 15 Dec 2026 09:20:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,164 +53,80 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179732640441.3982578.14455910312939333764.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 09:20:04 +0000
+References: <20261211040148.10675-1-qingfang.deng@linux.dev>
+In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
+To: Qingfang Deng <qingfang.deng@linux.dev>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, linux@armlinux.org.uk,
+ aaro.koskinen@iki.fi, jmkrzyszt@gmail.com, tony@atomide.com,
+ andreas@kemnade.info, khilman@baylibre.com, rogerq@kernel.org,
+ chenhuacai@kernel.org, kernel@xen0n.name, geert@linux-m68k.org,
+ tsbogend@alpha.franken.de, James.Bottomley@HansenPartnership.com,
+ deller@gmx.de, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, ysato@users.sourceforge.jp,
+ dalias@libc.org, glaubitz@physik.fu-berlin.de, andreas@gaisler.com,
+ andrew+netdev@lunn.ch, linusw@kernel.org, arnd@arndb.de,
+ enelsonmoore@gmail.com, alexander.sverdlin@siemens.com,
+ alexandre.belloni@bootlin.com, nicolas.ferre@microchip.com,
+ ebiggers@kernel.org, dhowells@redhat.com,
+ krzysztof.kozlowski@oss.qualcomm.com, tzimmermann@suse.de,
+ jirislaby@kernel.org, nb@tipi-net.de, mail@birger-koblitz.de,
+ herbert@gondor.apana.org.au, akpm@linux-foundation.org,
+ sakamo.ryota@gmail.com, note351@hotmail.com, daniel@iogearbox.net,
+ fmancera@suse.de, p.pisati@gmail.com, carlos.bilbao@kernel.org,
+ iacobcatalin@gmail.com, stephen@networkplumber.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, jes@trained-monkey.org,
+ 25181214217@stu.xidian.edu.cn, razor@blackwall.org, rppt@kernel.org,
+ ardb@kernel.org, schnelle@linux.ibm.com, pasic@linux.ibm.com,
+ meted@linux.ibm.com, sd@queasysnail.net, julianbraha@gmail.com,
+ netdev@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-omap@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
+ linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-s390@vger.kernel.org,
+ linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-ppp@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, paulus@ozlabs.org, jaco@uls.co.za,
+ carlsonj@workingcode.com, pali@kernel.org, gnault@redhat.com,
+ julius@bairaktaris.de, r.smirnov@omp.ru, s.shtylyov@omp.ru,
+ lvc-project@linuxtesting.org
 
-Mon, Dec 07, 2026 at 04:47:10PM +0100, jiri@resnulli.us wrote:
->Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
->>On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
->>> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
->>> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
->>> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->>> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->>> >> 
->>> >> [..]
->>> >> 
->>> >> >>> >The comment should be improved to define what consitutes a 'format'. I
->>> >> >>> >was advocating that the format should define enough to check the
->>> >> >>> >signature and the challenge universally.
->>> >> >>> >
->>> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->>> >> >>> >
->>> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
->>> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->>> >> >>> >challenge and uses the CWT packaging which defines how the signature
->>> >> >>> >is placed.
->>> >> >>> >
->>> >> >>> >I think ARM uses this format too, IDK what AMD uses.
->>> >> >>> >
->>> >> >>> >The EAT itself should have information inside that describes the
->>> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
->>> >> >>> 
->>> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
->>> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
->>> >> >>
->>> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
->>> >> >>supposed to be self describing so userspace should be able to
->>> >> >>understand what it is after looking inside it.
->>> >> >
->>> >> >Okay.
->>> >> 
->>> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
->>> >> find this anywhere. Could someone from Intel jump in and point me to
->>> >> where this is claimed? Peter?
->>> >
->>> >Hi Jiri,
->>> >
->>> >The public documentation is not out yet. Intel should publish something
->>> >in the near future. The DICE-based quotes will be in the CWT EAT format,
->>> >but I think the exact details are still in the works.
->>> 
->>> Okay, thanks for confirmation. I will make this a generic cwt-eat format
->>> then.
->>
->>But just to be really clear, use of the cwt-eat format would require
->>that the eat be self-describing, ideally in a consistent way.
->>
->>IIRC there is a standard locator in the EAT that you should be using.
->>
->>I'd really be happy to see drivers come with dumps of what are in
->>their tokens before we allow them to use these generic
->>interfaces. Just so we know it is being done properly. Maybe that is
->>too much of a dream..
->
->Okay, I'm starting to be a bit clueless about how exactly to lay this
->out. I used AI to decode the CCA and TDX DICE samples. Here are the
->layouts at the same level of detail:
->
->Arm CCA, delegated mode [1][2]:
->
->    CBOR tag 907: CCA evidence collection
->      map key 44234: Platform evidence
->        [263, byte string containing CBOR]
->          CBOR tag 18: COSE_Sign1
->            headers, Platform claims (including eat_profile), signature
->      map key 44241: Realm evidence
->        [263, byte string containing CBOR]
->          CBOR tag 18: COSE_Sign1
->            headers, Realm claims (including eat_profile), signature
->
->44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
->number for application/eat+cwt. Both members are CWT EATs, even though
->neither has the optional CWT tag 61 [3]. The Platform token binds the
->Realm signing key, so the verifier needs both. In CCA direct mode,
->the Realm member is a bound claims set, not a second signed token.
->
->Intel TDX, DICE [4][5]:
->
->    CBOR tag 61: CWT
->      CBOR tag 18: COSE_Sign1
->        protected header: signing algorithm
->        unprotected header: X.509 certificate bag (x5bag, label 32)
->        signed claims: eat_profile, REPORTDATA, measurements
->        signature
->
->This is one CWT EAT. The nine certificates in the sample are carried
->in its header; they are not additional EATs. The sample carries the
->challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
->
->Intel TDX, legacy DCAP [6]:
->
->    Intel binary Quote (no CBOR tags)
->      versioned header
->      TD measurements and REPORTDATA
->      quote signature and certification data
->
->The distinction is at the outermost level: CCA returns a collection
->containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
->TDX returns a binary Quote. So each needs to be treated differently.
->
->Any ideas?
+Hello:
 
-Getting back to this one. I did not make it "cwt-eat" in the end.
-This is what I have for RFCv3:
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-The base family gets one generic format, "cbor": a CBOR data item
-that says what it is, by its outermost tag, which is a registered
-one, and by the eat_profile of every EAT in it. The kernel says no
-more than that. Userspace decodes the item, picks the parser by the
-outer tag and gets to the EATs, which it would do anyway. One value
-covers both tokens:
+On Fri, 11 Dec 2026 12:01:01 +0800 you wrote:
+> On an x86-64 PPP-over-PTY test link, bsd_decompress() rejects the first
+> compressed packet with DECOMP_FATALERROR. pppd logs
+> "Lost compression sync: disabling compression" and the link continues
+> uncompressed.
+> 
+> The decoder extracts each LZW code with accm >> (32 - n_bits), then
+> shifts accm left by n_bits to discard it. On 64-bit kernels the
+> unsigned long accumulator retains the consumed bits above bit 31 and
+> the next extraction reads them back. With a fresh dictionary, the 9-bit
+> literals 0x21 and 0x45 yield 0x4245 for the second code, outside the
+> valid range.
+> 
+> [...]
 
-    Arm CCA token         tag 907 over a CMW collection (RFC 9999),
-                          the Platform and Realm tokens in it
-    TDX DICE-based Quote  tag 61 over tag 18, one CWT EAT
+Here is the summary with links:
+  - [net-next,v2] ppp: retire BSD-Compress
+    https://git.kernel.org/netdev/net-next/c/8bfefbc8a656
 
-"cwt-eat" would fit the second and not the first, and a value per
-wrapper (CWT, CMW, detached EAT bundle, ...) would only repeat the
-outer tag.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-The standard locator you mentioned is eat_profile, claim key 265
-(RFC 9711, section 4.3.2). EAT leaves it optional, "cbor" asks for it
-in every EAT of the object. Both samples have it. The TDX one says
-"2.16.840.1.113741.1.16.1".
 
-A format is now the encoding alone: enough to parse the object
-without knowing which device made it. Where the bytes do not say what
-the content is, the object gets a profile, the third enum from the
-event log discussion [1]:
-
-    Object                Format         Profile
-    Arm CCA token         cbor
-    TDX DICE-based Quote  cbor
-    TDX DCAP Quote        dcap-quote
-    CCEL log              tcg-event-log  uefi-cc
-
-"dcap-quote" is defined by the TDX family and "quote-dice" is gone.
-The CCA row is what its provider would list, it is not in my series.
-CBOR that does not say what it is can't be listed as plain "cbor",
-its family has to add a profile value and list it with that. That
-goes for a CCA token whose Realm token leaves eat_profile out, which
-the CCA draft allows [2].
-
-evidence-get lists the representations an object may come in, each a
-format and, where it has one, a profile. The result of
-evidence-collect names the one it came in.
-
-This is less than what you first asked of a format, to be enough to
-check the signature and the challenge universally. The signature is
-found the same way everywhere, it is COSE. The profile says where the
-challenge is: the TDX sample has it in REPORTDATA (claim -212), not
-in eat_nonce.
