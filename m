@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308784;
-	b=oWCrQP55WoKBGn9rG/GhMD4tCkNaPUDNZFn4jbhzXXh4PgFfzsIiW7vwQn2cpPyZAbgE
-	 W3dPCeXPmoFnBf5R7PNUX+LOIBL+Nb6CXg5/yDoaBYwDcbqWZ+lymdcWZKQ31qHDBxQcn
-	 Y05jaZ+Se+Fb4gWKxEftu4v5GQjyMj7Bu6cwgNRoh7qseQfL+cHP9z6/efHBI5ntCtLJ8
-	 h3Dhe64CJo2SHJORVbZXrWDXc/IkWxPFMD/vieUvyBMVXcou4Y9E0qrv84fhjnV8lJDQb
-	 1TNvAoKEgazAbeLyqKbYADGIyy9Wh9pXp74IwJN8gqYFd+35SelZanAyYfOr0nsmcWQ==
+	t=1797309176;
+	b=1D0vVvBDHgrRDwJUNye6hTHGhDGmK+HJuuV0ck+SjrDEr1yYS3qCdc/lrmHV3jrqKF4b
+	 LL8Ef9NYWC9ks2AE/+7tbGralOr6NFFUQG57wgtlMVig0coUuglugDfFtZKrdANqHiLQv
+	 9IN4nycQT9xEMxmklTkBZhC8DQdN5B8+bVtFHwepeJmkPspKFieQ4VqrB78Cny0lUdJjQ
+	 d4C/Tx1s+VECgClDoghcmDNdVi7h5P3NQ1obXK/RrwwJ8hnnTnYJ3iidPTUUC620Ovsju
+	 dViv0kwG5IPL4N/CjfvfRgVpZKOjVXy0fx9DIHutolMUjqXxmr3VzKGSSvi8SO+gwIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308784;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
-	b=kvhhwsd9PJ1JCzv2Ktfm8x93XFHXsbsQdxL4yHQG3nIigv16ibciMHtWubRhD1zeSYXx
-	 ec39IKew9NX92afujnDcBGu2hV9BGt+HR/j6L5Ja4yOsU9g7WwZtQkTRkSVBQ9msdC17t
-	 bEpLrnDX/DtKw7xkhPTUAXpUuHddaWW01VKvTOAZ0ORAXmSwxTZ8L74wmotA4Xmr5ztST
-	 kpBpcYct99qeRDIQvNXFwNtMO10ICmrjtwxdFM592e8oVJbQK7SWP5rIRNX5Jvc3YCb5h
-	 4JHBQ0ihPbfVSEbTIdg4GpiupHBYcO/JJXr3wdghAMTI6Tyxg6yGh87iHfgKVBQZo6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309176;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
+	b=P6cXA2LyxaKTb4iDg9408rGPU/t88OgWO3H4BdYxUJZHjAScy6ITbu/EM2au0SkRA18T
+	 mQd3L6/auK0NeP7zjxOJzUQ14NezRiknjQajs4JRHC8Hn93Q8ZyKvViiO4n4Kf8ILy1+y
+	 QcaOadQDz/pe5GB70Mkmyvqzd+Cw3BSJMJlUdFMI3nBACaTO5dWirxsmP2x6fNHsMd/UA
+	 pRWtMgZpctpXI+kUx67BM//P9S5rhYTd7E5TTXzzEnVQcfgMDaU4wT4bS+sWMByhOutDK
+	 WKQWZdg6sWObOFzDl1iCoXebiRZzLSdCi0G1gSBoJyYzwps9866F0GNW5AgVuBNVbsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F190606A31D;
-	Tue, 15 Dec 2026 04:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E80606A31F
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 04:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1741F00936;
-	Tue, 15 Dec 2026 04:26:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308784;
-	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mbwwgVzEnU9nRVWnn5aAxjxoiGFNYRW8h/qxC0iFjXSJ55xk2IxWhBb6sKq6OtWeZ
-	 jO6NM01aLrq14Vd5S3ZBYOrLIDKXAtxSRh03bRZ2vZFSNmQwopr/BGzLJUp8+7Q6fO
-	 cry4QrXTIdih6QgGjbRr5ZbHKzQT2iyEn277JTZQoHJuOdH6gk+J6+ibG6ZHo0s0dO
-	 vHG19LUgILmNetjp8j9vJ4X85bk4AeQGWQj4t0fkX3+U9M9OvraBgPNswyd0/L448j
-	 d4x4tmIE2T63/50/OCsKK6G/yNDY/d394c5lJ7nYkLbhmHTkJDVzOLeaAvzCc/jACC
-	 5qQVW9Ko/sdXA==
-Message-ID: <8f74920b-ba4a-497f-a565-5ca3bea4dab1@kernel.org>
-Date: Tue, 15 Dec 2026 05:26:10 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923f6e82993so5644486d6.2
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 20:32:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797309174; x=1797913974; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
+        b=lHQ8ZPUVcfsDLq4o0sP6KZM1nNhvp+BFLFxQfKskIYc/gnnarkUhOdiRI50clrySnF
+         6BihAMoW4MItbQ544jO3QIPuGPkhvcBanwxQDG3Eug+GS+Yq/2IrfflG1twDGz0+Q7Ug
+         Ha24zE88PrUWBUaJ6qivgbeKnU8cw6w/ACX/K+bXpQ96M81ISdrkeWc2tKxa2HrP2tgg
+         r75piKvgb5MNQisXoMpux4WRgQTYMX2OI6Tljuh3dk7OM+uuP5k7b01jf0zILlbJgdpV
+         a99N83CR/zgYRfycUrzilieIEAO9EFofMttoC1b9r0v4MUuhKzuFJZyJufO/BWOAhyDZ
+         hJeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797309174; x=1797913974;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
+        b=Lpx8YGIr9EGjz9IbwK+67qlwX705oN0QBHvNxDVxaDvm/cN8M6khm0GvxnNmi66kZ8
+         hCJTC80H9zM/wMjiuRVa0AjHeZfrzVbfK9BtQyKCLl55KMb4kLUlMETkNPrw+Li7l/Yq
+         owBRhai3hJ7DwG+V30Vypv4/8JKx499baq9cwnqavL5PX5kZktVB+kwUUB9dudo42hFV
+         1pBoqCX6M9rv6r8wmC1HccBdTrfJqMxwTOoeDAQ7M/qOvbvrzVrwxw9eEtqJ93FWlMBW
+         xXnnLzNfju7OmNTjXTdx/EgRpltIamDx6+fgUc1z/g0ax8NT7RPWikKqLsQKrRq/dz1k
+         I4Ng==
+X-Forwarded-Encrypted: i=1; AL+hErGtUfxXJNVv9rUGUPz9NS+qgukDYHl/n47soSdqZsUV603CTc5N0En9b2jJpEf1xZLMKaoiq/yQ4zk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z959r5IGaX/vpSXVaWk+TXrTSsfRs40GC5SRnkVkSOCYAeApNOC
+	Jn+Z9GSZpV5JpfzhmLr/X44h1lgWrHasQbDxaiatKEEPEGTOzhLuEO8IxpkVFl1J8CXejitxRAT
+	bccCRwllNEA==
+X-Received: from qtbne27.prod.google.com ([2002:a05:622a:831b:b0:55c:e527:e0c4])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:290:b0:536:691f:b7a7
+ with SMTP id d75a77b69052e-5602fde2f26mr17003771cf.29.1797309174049; Mon, 14
+ Dec 2026 20:32:54 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:32:53 -0500
+In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -50,103 +77,212 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] Agent skills for v7.5
-To: Sasha Levin <sashal@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Theodore Ts'o <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Vlastimil Babka <vbabka@kernel.org>, workflows@vger.kernel.org,
- ksummit@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Leon Romanovsky <leon@kernel.org>,
- Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
- Thorsten Leemhuis <linux@leemhuis.info>, "Michael S. Tsirkin"
- <mst@redhat.com>, Kees Cook <kees@kernel.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
- <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Julia Lawall <julia.lawall@inria.fr>, SJ Park <sj@kernel.org>,
- Bradley Morgan <brads@mainlining.org>
-References: <20261211042531.621264-1-sashal@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+Message-ID: <willemb.b28a4a925e08@google.com>
+Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
+From: Willem de Bruijn <willemb@google.com>
+To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net, 
+	Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Russell King <linux@armlinux.org.uk>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>
+Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Florian Fainelli <f.fainelli@gmail.com>, 
+	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On 11/12/2026 05:25, Sasha Levin wrote:
-> Hi Linus,
+Maxime Chevallier (Netdev Foundation) wrote:
+> Hi everyone,
 > 
-> Please pull the agent skills for 7.5. This is v5 of the series, which Ted
-> rebased and added a KUnit skill to, with the review comments on it folded
-> in:
+> As part of the Netdev Foundation effort to increase the ethtool test
+> coverage, here's a first version for an EEE kselftest.
 > 
->   https://lore.kernel.org/all/20261111225940.1573565-1-tytso@mit.edu/
+> The code's already ready in patches 1 and 2, but the test logic is
+> described below, more readable that python code or a mix of unfinished
+> code and comments, let me know how this works compared to the Pause test
+> methodology.
 > 
-> v5 went into linux-next on next-20261127, and the review fixes were folded
-> in on December 7. There are no conflicts with your tree as of 7.4-rc6 or
-> in linux-next.
+> As a reminder, EEE, or Energy Efficient Ethernet, is described in the
+> 802.3 clause 78 standard, a.k.a. 802.3az . It describes the mechanism in
+> which 2 connected peers over BaseT can enter a low-power mode while
+> keeping the link established through the use of the LPI (Low Power Idle)
+> mode.
 > 
-> One objection is still open. Krzysztof doesn't want a new top-level
-> directory for this and would rather have it under Documentation/ or
+> MAC can assert LPI after a configurable amount of time (lpi timer),
+> telling the PHY to send a signal to the LP, telling it that it enters
+> LPI. The PHY then shutsdown some of its transceiver circuitry.
+> 
+> When a frame needs to be sent, LPI is deasserted, the PHY sends a wake
+> signal to the LP, and traffic resumes.
+> 
+> This is a mecanism that has proven to be pretty tricky to get right in
+> drivers, as it involves both the MAC and the PHY. It's negotiated with
+> the link partner, and actually only really works if negotiated.
+> 
+> The ethtool API is:
+> 
+>  - "ethtool --show-eee" and "--set-eee" is the main API, it allows
+>    getting and setting
+> 
+>   - The supported (RO) and advertised EEE modes
+>   - The "eee" mode : Do we enable or disable EEE
+>   - The "active" status (RO) : Did we negociate and are we using EEE
+>   - The "tx-lpi" status: Do we assert LPI on TX or not
+>   - The "tx-timer": The idle time after which we assert LPI
+> 
+> The ML has been browsed over the past 3 years (I used an LLM to assist
+> in looking through that enourmous amount of data), and the common issues
+> found in drivers are :
+> 
+>  - The MAC manages its own "eee", "active" and "tx-lpi" state, instead
+>    of relying on phylib/phylink. This can cause weird discrepancies such
+>    as EEE modes being advertised while EEE is disabled.
+> 
+>  - LPI being enabled by default, instead of relying on the aneg result
+> 
+>  - Reporting the actual EEE status instead of the user intent. As with
+>    Pause, EEE is negotiated and the negotiation result isn't always what
+>    the user asks for. non-phylink drivers tend to fall into that
+>    category a lot.
+> 
+>  - Sometimes the PHY driver is buggy, but that's mostly because the
+>    values reported by HW don't match what the PHY actually advertises.
+> 
+> I've therefore written the following tests. Sorry for using a
+> click-baity sentence, but the last one is the one that worries me the
+> most, it'll surprise you xD
+> 
+> None of the tests actually send traffic through the link, we don't
+> validate that LPI is actually entered.
+> 
+> Test specification
+> ==================
+> 
+> Both ends are read and configured with the "ethtool" command, we don't
+> use the netlink or ioctl interfaces directly from the selftest.
+> 
+> "Local device" is the interface under test, "peer" is the remote interface.
+> 
+> Common setup for all tests, restored when the test ends :
+> 
+>  - Local : skip if EEE can't be read, or if no EEE mode is supported.
+>    Interface admin up, link autoneg on if supported, carrier on.
+> 
+>  - Peer, for the tests that need it : interface admin up, link autoneg on
+>    if supported. Skip if the peer isn't directly connected, if either end
+>    doesn't support link autoneg, or if the peer doesn't support EEE.
+>    EEE is enabled on the peer.
+> 
+> 1: eee_test_supported
+>   Needs : local EEE support
+>   Checks : every supported EEE mode is a supported linkmode.
+> 
+> 2: eee_test_advertised
+>   Needs : local EEE support
+>   Checks : every advertised EEE mode is a supported EEE mode.
+> 
+> 3: eee_test_active
+>   Needs : local EEE, local device reports the LP's advertising (else skip)
+>   Checks : EEE is active if and only if 'eee' is on, link autoneg is on,
+>   and both ends advertise an EEE mode for the current speed, full duplex.
+> 
+> 4: eee_test_set_param, for each of eee on/off x tx-lpi on/off
+>   Needs : local EEE. Skip if the device refuses the setting.
+>   Steps : set 'eee', then set 'tx-lpi'.
+>   Checks :
+>    - 'eee' and 'tx-lpi' read back as configured
+>    - tx-timer is unchanged (when tx-lpi is on before and after)
+>    - the advertised EEE modes are unchanged
+>    - EEE isn't active when 'eee' is off
+> 
+> 5: eee_test_advertise
+>   Needs : local EEE support, peer that repots what's advertised
+>   Steps : for each supported EEE mode, set 'eee on' and advertise that
+>   mode only.
+>   Checks, for each mode :
+>    - the local device reads back that mode only as advertised
+>    - the peer sees no EEE mode other than that one, and sees it if it
+>      supports it
+>    - the local device sees the EEE modes the peer advertises, limited to
+>      the modes the local device supports (not run if the peer reports no
+>      advertised EEE mode)
+> 
+> 6: eee_test_advertise_disabled
+>   Needs : peer reports the LP's advertising (else skip)
+>   Steps : set 'eee off' if the local device supports EEE, otherwise leave
+>   it as it is.
+>   Checks : the peer sees no EEE mode from the local device.
+> 
+> 7: eee_test_autoneg_resolution
+>   Needs : local EEE, peer, an EEE mode supported by both ends at the
+>   current speed (else skip)
+>   Steps and checks :
+>    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
+>       -> EEE is active
+>    2. Set 'eee off' on the peer
+>       -> EEE isn't active
+>       -> the local device sees no EEE mode from the peer
+>       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
+>          unchanged
+>    3. Set 'eee on' on the peer
+>       -> EEE is active
+> 
+> 8: eee_test_forced_link
+>   Needs : local EEE, peer, an EEE mode supported by both ends at the
+>   current speed (else skip). Skip if the link can't be forced, or doesn't
+>   come up when forced.
+>   Steps and checks :
+>    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
+>       -> EEE is active
+>    2. Set link autoneg off on both ends, at the current speed and duplex
+>       -> EEE isn't active
+>       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
+>          unchanged
+>    3. Set link autoneg on on both ends
+>       -> EEE is active
+> 
+> This test (test 8) currently fails on all devices that use phylink, as
+> when we use forced link settings (so, disable aneg), EEE stays active.
+> This may be a misunderstanding of 802.3 C78 from my side, but to me with
+> aneg off, we shouldn't be able to do EEE.
+> 
+> About the code, I tried to resist the urge from doing library stuff, but
+> we reuse quite a lot of stuff from the Pause tests, and we even rely on
+> the V2 of partner detection [1].
+> 
+> Patch 2 is the implem, I'm still bad at writing readable python
+> apparently, or it's just the language ?
+> 
+> This has been tested on the stmmac CI + a bunch of other, and the main
+> point is teh test 8 that fails pretty much everywhere...
+> 
+> Thanks,
+> 
+> Maxime
+> 
+> [1]: https://lore.kernel.org/r/20261128101725.17398-1-maxime.chevallier@bootlin.com
+> 
+> Maxime Chevallier (Netdev Foundation) (2):
+>   selftests: drv-net: Move the link helpers to the hw library
+>   selftests: drv-net: Introduce a selftest for ethtool EEE
+> 
+>  .../testing/selftests/drivers/net/hw/Makefile |   1 +
+>  tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
+>  .../drivers/net/hw/lib/py/__init__.py         |  10 +-
+>  .../selftests/drivers/net/hw/lib/py/link.py   | 143 +++++
+>  .../testing/selftests/drivers/net/hw/pause.py | 127 +---
+>  5 files changed, 710 insertions(+), 124 deletions(-)
+>  create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
+>  create mode 100644 tools/testing/selftests/drivers/net/hw/lib/py/link.py
+> 
+> -- 
+> 2.56.1
+> 
 
-Yes, I do object against another top-level directory, because this is
-mostly (or even entirely now) Documentation. We have different formats
-in the documentation, not only RST, but also YAML for Devicetree
-bindings. If you have scripts, these should go to scripts/ or tools/.
-The point is that "agents" are not special, it's just a tool, and as a
-standard tool should not be treated specially.
+This series failed to apply on current net-next; please rebase and repost
+as v2.
 
-Best regards,
-Krzysztof
+pw-bot: cr
