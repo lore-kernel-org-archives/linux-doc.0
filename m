@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341180;
-	b=fNlQ8r18vYpUSGtYIlc5FAL6I6fiEATbYrfhj9RraSivfnx24raHNy6AIcYVkyhjHk32
-	 WKHTMEZjrbRaFRDXzQ+dg3yn/7XKHCOh8b1WMPDnRXEpawr87zkymflwKEB2KqNqG4Wli
-	 MtGlN5U2MoIrGzMSJtokO1MeWqLM0sxxVubGOSqFJ0sqJ41aoJJRak+W9hFMkuPpj+hOe
-	 daHJhRy9mWFj55OgOVPagEubIW5AIX1SvYX929gFelQD5JsgshEi1LPv6igP1YivU+IxK
-	 hB9wN87Yq4TJznVtSbRdSW2TrRAjCCyJ3ENJD3LyOYAeCPvAWRVqQeVOTWrl7FxWHMQ==
+	t=1797342495;
+	b=f+gUM9CKGIiJzp/2yRJBFZHnPRm4hJa455le3CqKXSOYdTZp9tqNrxQdB7xK2xhFNdJB
+	 qM71lfiwkMIUdPHN44UDI2MX89x0QhDCkMkXwS5ElAwefGnyv/iV7mce2cD299Vd+QbwP
+	 6V4ypylqwN1FGVov63uzxsIqQ7LgqSAgynu8hJ5kIqLXK+FUJpQM0adFu43YIadeu387k
+	 2fNaN6ni6cEEEV39PmeXo4UWqAN93W6d3I+UOMQnz1Lsiq0y1puBKEQX7ryAr2T3nabJc
+	 nHnFlz7UiLIGw4drUaIVcP8C58gEZrAeEsLOqYRoJVFGOX+zEa2Soy5bKQ9VmVdDpjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342495;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=vQnrVSp0kmnMtZ15WmzTMijRGXVOtGnrit4rX698nAI=;
-	b=eofE4WsGmAIXKnfPCD04F9OSnQsPL4mi4dSvXQvzEN9m/LqSpqBVuCJh8J3egGGM4A4c
-	 kvtQqO5KmLHYLoKsxRjWf+bY2FASDQzdHpBr4qpEKoOxxnt7+idASZskua+xBpT+2jn8+
-	 5xMHnQ1Tuk1r78Z259o7ecpfpSubjK5Nb5dL2c9BIMEw3KWrDQ8/sW4wAANG4ZDlLLwjM
-	 x9sfIaQZkVzg/fB7O6UaQnbxdWYi+2tS4qqeB8iAd8EZaO1967gpL41G68Vpl4mnbIgRo
-	 5lgY05cirstCiYXbaEvu0zS176WwofRirTpwWoPbIMyyq7LWbqQedkThevopFZN2sqQ==
+	bh=6z7a2k/AilSOkSgkkrKQQy49sNTQ2WFGY85mvf6EWTk=;
+	b=4lsUDt8NDTwJyQwpR2HZm0GM4W9KlsVxrUinUGhEi5/YdsRTduUcafroSHC14SUDKhZy
+	 kpTDAMq7VtfrlPmYw5tOR6lKzhTlNv59Syu/TUW9JzUA7WEXQwSU6rZfXKXFWaJUUeC73
+	 wwgu7VH6RFmpEZyfDz0deRTnbRLjDdyZ7ICgZbnFCSxafTLAgjmpBIXspbN8jSMi3AFUS
+	 esDHeOrmDb7+n2JIAhbfkt3UkkAyRbY1iu4zXH9wECPzTeAXnuHt8vzPaGZ00q25uq9po
+	 cV0RJCMFDHhZFinrsbD5ubkPNYL9nZTwqYYhRKxq+1yb9xPqMUl7ZjdGkQdDXGmut5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5LIcmlW7;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ABlhl9Pn;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98022606A31D;
-	Tue, 15 Dec 2026 13:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98022606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42580606A31D;
+	Tue, 15 Dec 2026 13:48:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42580606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5LIcmlW7
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ABlhl9Pn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=vQnrVSp0kmnMtZ15WmzTMijRGXVOtGnrit4rX698nAI=; b=5LIcmlW7O8JG7iGCYhAR1DTpwV
-	8SyRN7l58kmDFRMofu9seLQv8JbQ6jgd/drm2+I81M/x5JPa/Kk9XUqNWe7Ed08KpP8ad0fEW9XM1
-	JrMFmSGvDN1+uVgyd33R/dwfGG4v/IGo3363hiztu3MhjMMFR2CPS30JLNxkMD+SslK0=;
+	bh=6z7a2k/AilSOkSgkkrKQQy49sNTQ2WFGY85mvf6EWTk=; b=ABlhl9PnEwEuEs1AiX6YbPcKJ+
+	UWrqIlpU+TRsUSgDC2OW7fuTNIUfeo8I/BIdP6MKtw+px+koMKj0yBs+M70nCUC1gfU78DKvOFzK9
+	355eNaKrKHZ/oEGbC+aOIl/inxoLw068kl5adk+0xIg7s0lb0EYyuR9WaYgCifYUuVdM=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xdSXc-005I52-LR; Tue, 15 Dec 2026 14:26:04 +0100
-Date: Tue, 15 Dec 2026 14:26:04 +0100
+	id 1xdSsu-005ILn-6G; Tue, 15 Dec 2026 14:48:04 +0100
+Date: Tue, 15 Dec 2026 14:48:04 +0100
 From: Andrew Lunn <andrew@lunn.ch>
 To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
 Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
@@ -60,11 +60,9 @@ Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
 	Florian Fainelli <f.fainelli@gmail.com>,
 	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest
- for ethtool EEE
-Message-ID: <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
+Message-ID: <e05fc5d9-0bda-487f-bc25-8d70f0a0f599@lunn.ch>
 References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <20261210155631.149671-3-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,60 +74,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
 
-> +def eee_test_active(cfg):
-> +    """ Validate that the EEE status matches what both ends advertise.
-> +
-> +    EEE is reported as active only when it's enabled, and when both the local
-> +    device and the peer advertise it for the speed the link runs at.
-> +
-> +    Failing this test can happen if the MAC driver reports EEE as active
-> +    without looking at the negotiation result.
-> +    """
-> +
-> +    eee = eee_setup(cfg)
-> +    link = ethtool(f"{cfg.ifname}", json=True)[0]
-> +
-> +    ret, lp_adv = get_local_eee_lp_advertising(cfg)
-> +    if ret != 0:
-> +        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
+> 8: eee_test_forced_link
+>   Needs : local EEE, peer, an EEE mode supported by both ends at the
+>   current speed (else skip). Skip if the link can't be forced, or doesn't
+>   come up when forced.
+>   Steps and checks :
+>    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
+>       -> EEE is active
+>    2. Set link autoneg off on both ends, at the current speed and duplex
+>       -> EEE isn't active
+>       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
+>          unchanged
+>    3. Set link autoneg on on both ends
+>       -> EEE is active
+> 
+> This test (test 8) currently fails on all devices that use phylink, as
+> when we use forced link settings (so, disable aneg), EEE stays active.
+> This may be a misunderstanding of 802.3 C78 from my side, but to me with
+> aneg off, we shouldn't be able to do EEE.
 
-If we have got this far, we know the device under test has basic EEE
-support. Rather than skip if LP is missing, maybe it should return a
-failure, in order to encourage LP being provided?
+I will find some time to read 802.3 C78.
 
-> +@ksft_disruptive
-> +def eee_test_advertise_disabled(cfg):
-> +    """ Validate that we don't advertise EEE when it's disabled.
-> +
-> +    This runs with 'eee off', or as-is on devices that don't support EEE at
-> +    all. In both cases the LP must not see any EEE mode from us.
-> +
-> +    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
-> +    EEE is disabled, which is also the case when the MAC driver never called
-> +    phy_support_eee().
-> +
-> +    Failing this test likely means that the PHY keeps advertising EEE on its
-> +    own, either because nothing clears its advertisement, or because the PHY
-> +    driver uses the wrong register for it.
-
-I can think of one more reason. The PHY device is doing EEE on its
-own, without the help of the MAC, and without any controls. For
-phylib, the PHY driver is missing the .disable_autonomous_eee callback
-to turn this off.
-
-EEE only works in full duplex modes. So you could check that:
-
-1: Local supported/advertised/LP never lists Half link modes.
-
-2: If both ends support a common Half link mode, start in a common
-Full link mode with EEE enabled, and then cause the link to
-renegotiate to the Half mode. Check that EEE is disabled. Then return
-back to the Full mode and ensure EEE is enabled again and no settings
-have changed.
+I suppose tx-lpi on|off could be interpreted has how EEE should be
+configured if autoneg is off, same as how pause [rx on|off] [tx
+on|off] is used when autoneg is off?
 
 	Andrew
-
-
-
