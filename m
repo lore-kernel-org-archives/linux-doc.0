@@ -1,71 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366968;
-	b=Fs5RoTVvdMYUuwsSwFz18RqgiyhGvXgYR9vp4ikeyoivKoFvSgibmo1A1tZbhznObM2e
-	 Vhj2rbtL/zpkzQ+A7G9KO2Q8kVJkEvtj/eqKMCWc2j4YKaw5F7q7vuAR3afXBI5pXl+rN
-	 nmaSCbbMCqTgGBvN8Q6qhWY8vXFlnCWsnqTILwMxRefUf1/VuUWkaYd3Ku8LWWoxA8Ldm
-	 DHT78z/MFy3m99o8KSHzAIMjeUcpYH3/4NPaR2d5W+cKFG1iOpCVPYkrSW7f/DR96Qq/k
-	 WgS74Uw2mEWTAGXh28xkebYm4CiKMW1zAGcAvtmEELczgdgtoCoWgmqjXHT4xBBcsgg==
+	t=1797368103;
+	b=vLfHKcFpYQMGG+VdGvjxKFuGX5iIZLafl5xi8nuAc7VwNd34s2s5lwJnEv2klbnnxvHk
+	 4uspNYTdSMlpgG22kaQc73PIIYrRjaA6cLQzwfCEzTpX0YIzZoa6lY2CEWvDlgtypSM+M
+	 nahzkMEhZBNVH0LGLdFB74EDtGl4h0WvpszO0XnxuRVmSgDRI+LWNhLxhM/nyqsWw1n4L
+	 JGTqu3pYc7y167HYyRPKi8OENqwV4sPIK6IaqDEM9mfQ03aSF/ayaNdi3HzMtBo3jJZUS
+	 0Y1tcZ0zaGAiPjOu3J4V7kUPbAALgsbYFaiae81dBjz6MuiunYwxJzt5zFl5SLFXrWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366968;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=OV4KBLfVngViwhUz64vvVvgikJ0qetAjrt4K0ytCMg4=;
-	b=zapaocgLwwGb5CKLTVahSqC6pP6BDYDfZrT9yDUMSAPLwyF//ie8wZFY8Rt6xFglFyfF
-	 nd1NEVmEx7cxUxHNCDFvJt0Mrb3z3pEghLMlW2WRLSpaMETG/aa4JCtLSjA6YN+Hf4iU9
-	 pqSIbUARH3yCSMJUCuhFFkvYNDvu1Lk7KHqX8X65LMhk+43WgYtm/1IKzkjcsackaP2+e
-	 1ZhJnJ6AJ6XZ8Psf0NkiM3WRm7pZ5GRq8qioJDkxV7XvkatGAAkQOWnZf2lvr23ig5cq9
-	 DuEkqTf7XBoP99N6P2S2G5Ry1n64n2aZc+qqUuegTavJNiTkO5CgY4wtNQaQKltp+RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368103;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q6vpDo+I/CBbz/gkrtbxgH7JYglVjiPscnleyiA+bNw=;
+	b=McOlkYSWoH7+GPJXmCdGcHNLUeMV2yELzLQRO/5FXBPDpytQNrLlfIHsAxi8zkt6/6rY
+	 eGAplu11hNLuSsJRoVkWzK6DQMwGqPuixkjJ0URlD1fYeOTDdUNq9bsyagSfeuwiPBLX8
+	 4ldMwwY7UManxlzBAcj1rDvaMNCzsKOdH1wrqWI6eWkF9Wwh6IBWprp8bXq3hjXH9DgtE
+	 h5a3D/3hHAwzKF6Cfp5Bl76JEmCtr4VH4XUSaWJboq1F6J7yQPUP7FQy6rrrgYZV+fVpR
+	 Va8XjGVuNmdSwGUxDembofnYKZbRydbX1ko+ixwjWid1m3gtQFjIpgVqaP5m/BoI5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=qRHw04Qm;
-	arc=none smtp.remote-ip=45.157.188.14
-Received: from smtp-bc0e.mail.infomaniak.ch (smtp-bc0e.mail.infomaniak.ch [45.157.188.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drrl02gD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E50606A322
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 20:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E50606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A197606A331;
+	Tue, 15 Dec 2026 20:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=qRHw04Qm
-Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jppjD27C8zSQb;
-	Tue, 15 Dec 2026 21:36:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797366959;
-	bh=OV4KBLfVngViwhUz64vvVvgikJ0qetAjrt4K0ytCMg4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=qRHw04Qmf+4ntNk3Cc2zqdwp7258GfdvzM8NLjFXWsTM6QGwm1U6M8YADqSEXShGw
-	 LY/pASlfUM+UNvJvmsfh69MpNeSgalx54Nx+9Tz/bP0ezUh8ZBuxI8y0EgqZWRiWzI
-	 ksk4Zz+E+kMxLBkKHklsAyCjjE5TCsjlGXszu7Mo=
-Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jppjB6FS2zM4m;
-	Tue, 15 Dec 2026 21:35:58 +0100 (CET)
-Date: Tue, 15 Dec 2026 21:35:58 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Bryam Vargas <hexlabsecurity@proton.me>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jann Horn <jannh@google.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>, 
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>, Leon Romanovsky <leon@kernel.org>, 
-	Matthieu Buffet <matthieu@buffet.re>, Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>, 
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>, Paul Moore <paul@paul-moore.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>, 
-	Ubisectech Sirius <bugreport@ubisectech.com>, Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] landlock: Document the risks of sharing io_uring
- rings
-Message-ID: <20261215.ochohmieZ9wo@digikod.net>
-References: <20261207202349.2805999-1-mic@digikod.net>
- <20261207202349.2805999-2-mic@digikod.net>
- <20261209.e363682beece@gnoack.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drrl02gD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702EE1F00936;
+	Tue, 15 Dec 2026 20:55:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797368102;
+	bh=Q6vpDo+I/CBbz/gkrtbxgH7JYglVjiPscnleyiA+bNw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=drrl02gDZVrixpqkNgIXXPB3YNA9dEMySvWC9PdM+/ENrdC7eLvCqp1f6mTniGTgH
+	 Mvw/sAy7pIrR12RNULhw08nxvZ0IGU3L8Fa5Qjjvmw/mI/ysPknyZ5F1ubdv9uN7Hy
+	 xTVJrgJFO0b1HuPiDXIjB9OvjkjbCL1KDZOCIeWCop2g0ZNB43MAeIOdh78QoGNGp7
+	 3GgQlSQPoDCUYw1y2r5Xy9V6o2Ew1Ky58CtbDhhZDnmeQsJMKvItGkPwBbe+Qq9tdI
+	 hhfK7zDkObA6RkAo0eUFuM0X+5963zK943uXVkrYOwAFBO4GDGXO5KJE6smeCDqdX/
+	 CwtHx9aeAnegg==
+Date: Tue, 15 Dec 2026 10:55:01 -1000
+Message-ID: <560b68c4f0a15a93bbaf7f2db4e91429@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>, Jonathan Corbet <corbet@lwn.net>, Waiman Long <longman@redhat.com>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Zefan Li <lizefan@huawei.com>, cgroups@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
+Subject: Re: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
+In-Reply-To: <20261212130049.185644-1-ridong.chen@linux.dev>
+References: <20261212130049.185644-1-ridong.chen@linux.dev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,170 +57,27 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209.e363682beece@gnoack.org>
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 10:58:06AM +0100, Günther Noack wrote:
-> (Adding Jens to the To: line -- could you please have a brief look at
-> my reasoning about io_uring below and confirm whether that is
-> correct?)
-> 
-> On Mon, Dec 07, 2026 at 09:23:47PM +0100, Mickaël Salaün wrote:
-> > Sharing an io_uring can expose saved credentials to other submitters
-> > without changing their Landlock domains.  Warn sandbox authors about
-> > sharing submission access and explain when to enforce policy so it is
-> > reflected in credentials saved by personality registration or SQPOLL
-> > setup.
-> > 
-> > Document the warning next to file descriptor rights to distinguish
-> > sharing submission access from passing an already-open file.  Use a
-> > file-open example to show how a selected personality can deliberately
-> > delegate authority under its saved Landlock domain.
-> > 
-> > This follows up on the standalone documentation patch by Noack [1] and
-> > the discussion of delegation [2].
-> > 
-> > Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-> > Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-> > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > ---
-> > 
-> > Changes since v2:
-> > https://patch.msgid.link/20261207171850.2666336-2-mic@digikod.net
-> > - Warn that sharing submission access can delegate authority through
-> >   registered personalities or SQPOLL setup credentials.
-> > - Explain when to enforce the policy for both credential sources.
-> > 
-> > Changes since the standalone io_uring patch:
-> > - Narrow the credential discussion to explicit personality selection for
-> >   a delegated file open and explain why registration order matters.
-> > - Place the subsection after "Rights associated with file descriptors"
-> >   rather than under "Current limitations".
-> > ---
-> >  Documentation/userspace-api/landlock.rst | 26 +++++++++++++++++++++++-
-> >  1 file changed, 25 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-> > index 7cc5fde48262..0fa4bfb4817e 100644
-> > --- a/Documentation/userspace-api/landlock.rst
-> > +++ b/Documentation/userspace-api/landlock.rst
-> > @@ -8,7 +8,7 @@ Landlock: unprivileged access control
-> >  =====================================
-> >  
-> >  :Author: Mickaël Salaün
-> > -:Date: November 2026
-> > +:Date: December 2026
-> >  
-> >  The goal of Landlock is to enable restriction of ambient rights (e.g. global
-> >  filesystem or network access) for a set of processes.  Because Landlock
-> > @@ -688,6 +688,30 @@ both before and after the enforcement.  It is also possible to pass such file
-> >  descriptors between processes, keeping their Landlock properties, even when some
-> >  of the involved processes do not have an enforced Landlock ruleset.
-> >  
-> > +Sharing io_uring rings
-> > +----------------------
-> > +
-> > +Sharing submission access to an :manpage:`io_uring(7)` ring can let
-> > +another thread submit new requests that would be denied under its own
-> > +Landlock policy.  This does not change that thread's Landlock domain.
-> 
-> Phrasing nit: Replace "...can let another thread submit new requests
-> that would be denied under its own Landlock policy" with "...can let
-> another thread submit new requests on behalf of the thread that
-> created the io_uring"?  (I assume that this is what would happen here,
-> and it might be a bit more specific to say it like that.)
+Hello, Ridong.
 
-A personality can be registered by a thread other than the creator, so I
-described personalities and SQPOLL separately. I also reworded the
-warinng to say who can submit work to the ring, without suggesting a
-separate submission permission.
+On Sat, Dec 12, 2026 at 09:00:49PM +0800, Ridong Chen wrote:
+> Add task_is_mm_owner() to choose the thread that handles the mm, which
+> is the leader if it is alive, or the first live thread with an mm in the
+> thread group otherwise.
 
-> 
-> > +Share submission access only if you intend to delegate that authority.
-> 
-> I was under the impression that "sharing submission access" is not an
-> explicit step for io_uring, nor is it an enforcable security boundary,
-> because write access to the ring's memory region is all that's needed
-> to insert new submission queue entries?  Am I overlooking something?
-> 
-> Yes, the *idea* is that most rings are used by a single thread, using
-> IORING_SETUP_SINGLE_ISSUER (see io_uring_setup(2)), but that is only a
-> performance optimization, not a security guarantee.  In my
-> understanding, the kernel-side io_uring rejects io_uring_enter(2) for
-> such rings, when the call comes from the wrong thread.  But that
-> system call is only a nudge to the kernel to initiate processing and
-> such -- the placement of submission queue entries happens entirely in
-> memory beforehand, I believe?
-> 
-> 
-> > +``IORING_REGISTER_PERSONALITY`` saves the registering thread's
-> > +credentials as a personality on the ring.  Threads submitting to the
-> > +ring can select a registered personality in the submission queue entry.
-> > +With ``IORING_SETUP_SQPOLL``, the polling thread uses the credentials
-> > +saved at ring creation when submitting requests, even if no personality
-> > +is selected.
-> 
-> Since IORING_REGISTER_PERSONALITY is a separate topic to the previous
-> paragraph, maybe set these apart with a suitable paragraph lead-in here?
-> 
-> Or just rewrite it in terms of bullet points, e.g.,
-> 
->   Operations submitted through io_uring might execute under different
->   credentials (and thus, under a different Landlock policy) than those
->   of the submitting thread.  Known cases include:
->   
->   * Cross-thread SQE submissions to an io_uring.  These will be
->     executed with the credentials of the io_uring creator (SQPOLL
->     case), or the credentials of the io_uring_enter(2) caller.
->   * Explicit credential management on io_uring using the io_uring
->     *personalities* feature.
-> 
-> Maybe that would be enough?
-> 
-> > +
-> > +If saved credentials should reflect a Landlock policy, enforce it on
-> > +the thread creating the SQPOLL ring or registering the personality
-> > +before it does so.  Later restrictions do not update the saved
-> > +credentials.
-> 
-> Is it a guarantee that a SQPOLL uring won't execute SQE's on behalf of
-> a thread calling io_uring_enter()?
+The following patchset makes cgroup track which cgroups a process belongs
+to on its own, so that a process whose leader has exited is found where
+its threads are:
 
-On this base, the normal SQPOLL path in io_uring_enter() can wake or
-wait for the poller, but it does not submit requests under the caller's
-credentials. I kept the text scoped to submission.
+  https://lore.kernel.org/r/20261215205342.1042564-1-tj@kernel.org
 
-> 
-> This paragraph feels like it is "advice for users", and as such, we
-> could maybe word it more strongly:
-> 
->   If operations issued through an io_uring should reflect a Landlock
->   policy, it is suggested to enforce the policy across all existing
->   threads *before* setting up the io_uring.
-> 
-> (This is a bit stricter than what is actually required.  Technically,
-> the user could also do the enforcement single-threaded only, but that
-> is in itself already something that we shouldn't encourage.)
+It adds css_proc_iter, which walks the processes of a css and visits each
+once whether its leader is alive or not. Can you take a look and see
+whether handling the mm through it would work for you?
 
-I put the whole-process TSYNC warning next to the ruleset enforcement
-example and kept the timing advice here: enforce the policy before
-creating an SQPOLL ring or registering a personality.
+Thanks.
 
-> 
-> 
-> > +For example, a sandboxed thread can register a personality to let
-> > +another thread open a file on its behalf.  For that delegated open,
-> > +any applicable Landlock checks use the domain saved at registration.
-> > +
-> >  Compatibility
-> >  =============
-> >  
-> > -- 
-> > 2.56.1
-> > 
-> 
-> –Günther
-> 
+--
+tejun
