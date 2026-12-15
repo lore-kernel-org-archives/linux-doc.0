@@ -1,90 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363869;
-	b=Vk6GMPxXttDdB+RrQJUXJKaBKIComsURIvRDIHbSjxWv7qJED3Ipu673x/2VOLptaWxi
-	 krLU8xNz6VuXZ5KBr6gJzWG6VgbVkoUe/RCCE8eF60aaeqPAiu5UH/66pMcQUTOb1ON6C
-	 rNxtUx+r8t4noLREmnxLH7KnykOQkw+FRgtV3EW42INDqcgrr9UwVyCCrjaJQwfWZa6+n
-	 Gyu48UGogLEmJo4NuOuMg0K/0NPsw6E0Mrt9JYU6RyiymhyHy3gCc9wqN7iY941LOxTJa
-	 y4VOwdJimC58vUgcqkyv1X1METq+HEp0S23zJYWxnLkqrtwGNHaRhjlNp/XPeF2wLWg==
+	t=1797363871;
+	b=3CO6s4chTEh495jahKwrdGFjg0/Xd1EE41mwvfTw6XClozXZRXoPwYDcZiEllWOlgj52
+	 YVUo24mwNc+wOC/YSHRXz8HOlEVW1L56VJjilSuuIrNUm4Yhq4sFBqI45kRxwwnUMFCsa
+	 j8R229R/6kToGfGMrNmemVvd7G+FHW5yY7MqZqkMok7R00sJcmrsr97D8uBT0JVlOSL4j
+	 qYxJwN8MX35yZHivq6/OSNemdl8Xdfz1tcxf5AGJf02OkOZpLCDrfjTlJMjL8F78+85y9
+	 14iknih1jcve51YVhl16rv1JHj/YA1UUMkIfgVE4CKUq7TTXq3j+bcdOBwwGJgvtO4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363871;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
-	b=0QGzyCOUD11f5fGP2DTd10gIxlk6N2qzthPduJUpVrGtiucgrvCplOXdeEqmNcgNR3P8
-	 pKEK/mrIV8t0wMlKgYCSmX642kz7Ze1LkWgg4YAe+hPP5ZBWuBajUMMJka+QY4rLXjir5
-	 gAgBWqmu4SoVdnxTNxzzsQUjRNcvhtYxdIzSbQopHPKkIgp5Y3i7uDwe4lG6/wWoNW53C
-	 J+2cf+kGVirEoVFuit3htQGiPJnj3kNUDXDpLZ1r0QuaJP4Nvdf4atlHEjjkrM/NGjATG
-	 SrUvTbmotxWvhi/iEv0jFxWTPObLtgKLqKKyFl4tIwcC719E4WHgKUpfUsDJEjok1pA==
+	bh=mrqUJzBldtADkBqe+0nSoeG96pHHJZChp4RAtR7ltoE=;
+	b=I70844gw4lTutdHsp3p/vJcixdIrZrfYKd0vAxfZQhHlPddOcTdqEEqwF6NMqn9Hok5M
+	 g9scuA4CMDLzT/9xoJLbV7gZQqqM3Mj/v5HjGw3fY9MHOaTbpYz+96rQhcQIiDKRKZEBI
+	 fd9BZHcZ+46uKrFzQm/Qxib8hZc0yHfiBc9l+ovgck6tH04tPFbRUh7nslxX3DTTm+rsp
+	 PhMrdWeLdFshLaTQFKMntApMgbQAlEIMU3kqTE39KabYgiDgku+zHFD53zZVbshMh8I0E
+	 DVPY2PIqGrkGBCatz7iHaUaAS86Sw/lbwL/vN54NufZT6xJt/dyAcDdz7kV0FjwxP9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RfGZAT8C;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=g0Dnfo85;
 	arc=none smtp.remote-ip=209.85.221.48
 Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E648E60A2602
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E648E60A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E410B60A261B
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:44:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E410B60A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RfGZAT8C
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1014046f8f.1
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 11:44:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=g0Dnfo85
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a9be758734so773160f8f.1
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 11:44:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797363867; x=1797968667; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1797363869; x=1797968669; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
-        b=RfGZAT8CdyxJ4IgP1cL1WB881gHSHSVlnvkp00lUDonbO1gnW6XBRliq9WVUkqvWd/
-         vaWIZyxIywthQghJbg+sZ2jfBuTqaQGqbxF66OHqp9dJ5DluBU/KONNNKUX/K3+3DiRL
-         1ztonWvgmx98hrEzPhyKLdUkaHf22hxYqBXIQ=
+        bh=mrqUJzBldtADkBqe+0nSoeG96pHHJZChp4RAtR7ltoE=;
+        b=g0Dnfo85oLD1LjOQlRXIbVc33a7VhtMpACpzK0uEiX9CbZhUWJz9KdT9YBOhHIoWiK
+         37Z1jroL6Zd4kVhDfi5ZVPEOlfh7JM6cDSkcVOcutsDAx7xE0CE/tlEz4G3p1+PjPu7n
+         XqHDafOxFJmCZ+/Vxa0vFKb6A0KJkqRtPHLLU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363867; x=1797968667;
+        d=1e100.net; s=20260707; t=1797363869; x=1797968669;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
-        b=oPVpkf847UtBhtpKyIIADmJe70AOQNSaPZ+0RskmDfbA1/1j8ivEJc5EtQhOkG3p7u
-         7M69YId06dZvHpjHAaxeM3ljiu4p07dImgMidDbywJJVoHaNrqLUskqaCSXvma8W6jDK
-         TmabFrIll5gFA/l0aS8XiZIoFU2qFY838z0PI+FjJyTUcd25dXsO8VvHwV+22VzQ0ll9
-         kuBApHIT7WHHn+T+WvnXqUOKvsrK2UQgHO2pjTUy/tOuAQZCtjpC6omx7mpDbtKZliE6
-         BXC5a3ERx3n47qKjnckTxIqYVLDlf1V6vpf2K1JtxAhnu3wiDDHpb+rmpVoWhLZNWMck
-         WS8w==
-X-Forwarded-Encrypted: i=1; AL+hErEVoDHFrKbJ23ePKC7fZ7npdx52ZKqRttVw9GssSAfPnG4RiSPTgbdT8ry2N8wbJeLbPY4jbkGtcMw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXLTKLTQPVXWYIhGF8zSJMuFOdeyzKX+g9pNhVW1xJPhIGZJlc
-	HI57iDZMgrzfbDE6HLZ8VfprtMhLQufpRxLPWIu82j/8wLcI0FR79biCNVwVyA4/+pw=
-X-Gm-Gg: AZFdTZdNp5aSrBq2B2BvZJ/Vj9Nb+YVQ5I4cNvd13/WYeLXtOtIqRhwVGOIyPnqkKxC
-	PeIS+U7iv3UQResxfnz9UOkkAsg8t5NHTpYWhlizLzaAhL9Ki/IQ2mcbrABmVlpJ5UxQAvTMyRI
-	efwjTC89KoXEPtJtGgnXaj7av/j+wHNchUodD9E4A4iu8CzFpKa7E1ET0akLC7eYtEXcskmpu1m
-	9DkZxegNcuYd1T4052JNxOsAYlzEitLUnS8YZPv/a/3QsfmwJ/Od/Yam95paIgJQso0wUdEOBrY
-	U48S87hPxb0wHnvYrBlUeZmQwrspA/MiX2RTqyIqV6J7m0VzwyV7WBuVxkWm7R7vK61UJZHjti9
-	R5SSjKV98ytQv5B/Vp6S3l/Pke59E37K5ZYf3UNl3q7JaIzu9I4k6G3yn5IahLuLHZYqrpnInii
-	dZDpTBoYRh7CfZUqskj9OTXZUy/ZoQEzBFCIOkwvtXhaPuKpTb2PL5Jgk/zW0R44wrve/Mg9Qap
-	mbP55+rr6GXIl7hfxKEigy6jbBEMpz7RF2HUEd9YPgc5KWbd/B3SAsffBhE5HcJVek6fMhI2enq
-	3YJLBIxwJBuBewToFtfE1G4hKIqNCk10VPHNFNM3giQpLSlAN0eYL+LhulRbTxUGwCGtUSUBlsW
-	yWesbbnCm1tPxjKQ+tkcffPG0sT9RbsPR5GXcF5G18sgYMXqUc/pnD4K4KdcXk7OZ8SiuA7k72x
-	SX0QRxXsxS6cMSjj41ZpLI3VKErS0K2HP+h+DQxRziiuDwhSujTjGNiD6KDLmgtsiISosNCsV+m
-	6fVE8PQ/dylpv831llxZYKptRRXSnHUWGKZSzqLWyI=
-X-Received: by 2002:a05:6000:4508:b0:4e8:8dcf:f279 with SMTP id ffacd0b85a97d-4e905ca94bbmr5203353f8f.22.1797363867320;
-        Tue, 15 Dec 2026 11:44:27 -0800 (PST)
+        bh=mrqUJzBldtADkBqe+0nSoeG96pHHJZChp4RAtR7ltoE=;
+        b=23SyP/GF7Fo9scHpIFa+3QM7+l+pStm0IkISBAHRIqx3GkDTHiFNXiT6nqAG/kO5bM
+         Bdq6EoBq9djOouRoGlNDq08ZfRoIJbjpbbR6KTNE+htGs7RQTBUOlgbF8aNe/fN32EFZ
+         THqpFlTAdWKZO4IVBy9zw8jJkiVO7xqwaf69D7VJ3ESf4HywZ06DNEYbrHwInUl1idZk
+         1SR6aMZdjgxauopQDuXUs9DtC/+43bIJBtMF5W00Qw4CKWGrOpgXXeDnqJZeLzCCddv3
+         tv3MCqGig/JwaiY0E+JqEngOzormqFtYSgpTwrXprz07NX/TlJ/G/wNxcNJqQQyoLrbO
+         SELQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcYTpGYdAjE6jJRBPKx4HMBr59r6GkCLZJLh2KYrYwZMyqyxEKu+R07Tct6u58uoI4q/Cgvg4Knm8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExUvHDH9GK+qamOi/QSz+AFyOvdmA+KPwpzF5WCppP+DaY6IEM
+	xYraMXqPipGFT7mX6dQy4D2G+fopxoPEtEsA/32PPhNixy6PBi6ZLZLnw74dF/WtOMw=
+X-Gm-Gg: AZFdTZdhD6MUBfISV4aPkk1V4xjqg0SkguUI5GQOvvdHLEB6azkD/K5cyfb9CP2dvjZ
+	lJL6vTLXBYtY2Xt8lVB4Li5VoU4d5oGgxpg+TzESowd5QBDYCU/zLWYPMlPFQxmGLCvtAQULqhh
+	B/jQOYTw00Tt/bavhTlMh/64X/IviktdW9X4rfdiAheLgwTBWzr/jA+InOifQuysyKEvJygEFhH
+	rDRxpbfI0h8+9GYovrOS/3hxzFdLOd0VSyqavEDEJnzZix2KcVdg4zoUqKk/eMug1sEUm/8WSAK
+	i38zKqrlMaXMXnE2fVZ+doBVo/SV3cm0gxEQzxJwWKYLx8eXVWp6aKOOv/x3InxmouKm9NoGs6M
+	h1Sd1uGh232nH9gWDS6jM+uSBVwDpzilq4PIv2zwtSFTWv9nqRodGFHR83rpx8VAREsbjPU6/XX
+	0pGMTicd3zccZboLFTDvYNlAN+w/3tGZrT3DkyuKRwk+uEB07wLJxjvtAfTKm5GzBk2wm0c9Wfd
+	ORlf6CKIcR68js8Gox+hS4v3baXsXCFInlqNcPAIvvksTYlaRU2pDITDdyayF2GoKQiKzn2uzt9
+	F3haehd0yofQJVad+P9bvX+PMLycstpbAjsNByLW0PAgqVBrZmhqELY/pNrtgSJfWjNpNmofo9C
+	WR4zvBz+On1KFT5A8972ko6eFm7tPKVpVHz8AKaZNpAV4uHWy7TrOX22nN05fBavklQ4JlIOckv
+	VOOdBEJlUeItCTCRCbaVqmsmhkauBgjJuucIKZ3Veigk4dFBM4SzkoEnKBTMsrbhOhCplk+nWBD
+	qPn37zhny6X4jjY0bzeAXQt5C1jyu4sVxCplApzRb1D
+X-Received: by 2002:a05:600c:8b5c:b0:4bd:8c73:a94 with SMTP id 5b1f17b1804b1-4bd92d0cd6bmr4815735e9.7.1797363869253;
+        Tue, 15 Dec 2026 11:44:29 -0800 (PST)
 Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848b205sm563228f8f.1.2026.12.15.11.44.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c76csm511358f8f.28.2026.12.15.11.44.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:44:26 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:44:24 +0000
-Message-ID: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
+        Tue, 15 Dec 2026 11:44:28 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:26 +0000
+Message-ID: <a804b138861822123456f462451096d3edf69e97.1797363782.git.chris@chrisdown.name>
 In-Reply-To: <cover.1797363782.git.chris@chrisdown.name>
 References: <cover.1797363782.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH net-next v3 3/4] docs: netconsole: document console_name
+Subject: [PATCH net-next v3 4/4] selftests: netconsole: check that targets get
+ distinct console names
 To: Breno Leitao <leitao@debian.org>,
     Andrew Lunn <andrew+netdev@lunn.ch>,
     "David S. Miller" <davem@davemloft.net>,
@@ -121,41 +122,95 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Say that each target has a console of its own, called netcons_<index>,
-and list console_name in the target parameter table as the way to find
-the console of a target.
+Add a test which enables two targets whose names start with the same
+seven characters, reads the console_name of each and checks that
+/proc/consoles lists that console exactly once.
+
+It fails with the first patch of this series reverted, when the
+console is still called netcons_<target name>:
+
+    # ./netcons_console_name.sh
+    FAIL: /proc/consoles lists console netcons_q3GAf8B0 of target q3GAf8B_alpha 2 times
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- Documentation/networking/netconsole.rst | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 54 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
 
-diff --git a/Documentation/networking/netconsole.rst b/Documentation/networking/netconsole.rst
-index 82b5d169d200..efb1ed6eff40 100644
---- a/Documentation/networking/netconsole.rst
-+++ b/Documentation/networking/netconsole.rst
-@@ -141,6 +141,7 @@ The interface exposes these parameters of a netconsole target to userspace:
- 	transmit_errors       Number of packet send errors      (read-only)
- 	ratelimit_interval_ms Rate limit interval, milliseconds (read-write)
- 	ratelimit_burst       Messages allowed per interval     (read-write)
-+	console_name          Name of this target's console     (read-only)
- 	===================== ================================= ============
- 
- local_ip is optional: if it is left unset, netconsole derives a source
-@@ -148,6 +149,13 @@ address from the egress interface when the target is enabled. Writing any
- value to it, including 0.0.0.0, uses that value verbatim and disables the
- automatic selection.
- 
-+Each enabled target registers a console of its own, which /proc/consoles
-+lists as `netcons_<index>`. The index has nothing to do with the name of the
-+target, so read console_name to find the console of a target::
+diff --git a/tools/testing/selftests/drivers/net/netconsole/Makefile b/tools/testing/selftests/drivers/net/netconsole/Makefile
+index c7972a40babf..0a689d75aed4 100644
+--- a/tools/testing/selftests/drivers/net/netconsole/Makefile
++++ b/tools/testing/selftests/drivers/net/netconsole/Makefile
+@@ -9,6 +9,7 @@ TEST_INCLUDES := \
+ TEST_PROGS := \
+ 	netcons_basic.sh \
+ 	netcons_cmdline.sh \
++	netcons_console_name.sh \
+ 	netcons_fragmented_msg.sh \
+ 	netcons_overflow.sh \
+ 	netcons_resume.sh \
+diff --git a/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+new file mode 100755
+index 000000000000..ce6bff4d5461
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+@@ -0,0 +1,54 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: GPL-2.0
 +
-+ cat console_name
-+ netcons_1
++# Author: Chris Down <chris@chrisdown.name>
 +
- The "enabled" attribute is also used to control whether the parameters of
- a target can be updated or not -- you can modify the parameters of only
- disabled targets (i.e. if "enabled" is 0). The two rate limit parameters
++set -euo pipefail
++
++SCRIPTDIR=$(dirname "$(readlink -e "${BASH_SOURCE[0]}")")
++
++source "${SCRIPTDIR}"/../lib/sh/lib_netcons.sh
++
++PREFIX=$(mktemp -u XXXXXXX)
++TARGETS=("${PREFIX}_alpha" "${PREFIX}_beta")
++
++function cleanup() {
++	local T
++
++	for T in "${TARGETS[@]}"
++	do
++		cleanup_netcons "${NETCONS_CONFIGFS}/${T}"
++	done
++	do_cleanup
++}
++
++modprobe netdevsim 2> /dev/null || true
++modprobe netconsole 2> /dev/null || true
++
++# Check for basic system dependency and exit if not found
++check_for_dependencies
++# Remove the namespace, interfaces and netconsole targets on exit
++trap cleanup EXIT
++# Create one namespace and two interfaces
++set_network
++
++for T in "${TARGETS[@]}"
++do
++	create_dynamic_target "extended" "${NETCONS_CONFIGFS}/${T}"
++done
++
++# /proc/consoles starts each line with the name and the index of a console
++for T in "${TARGETS[@]}"
++do
++	NAME=$(cat "${NETCONS_CONFIGFS}/${T}/console_name")
++	NR_CONSOLES=$(awk -v con="${NAME}" '$1 == con' /proc/consoles | wc -l)
++
++	if [ "${NR_CONSOLES}" -ne 1 ]
++	then
++		echo "FAIL: /proc/consoles lists console ${NAME} of target ${T}" \
++			"${NR_CONSOLES} times" >&2
++		exit "${ksft_fail}"
++	fi
++done
++
++exit "${EXIT_STATUS}"
 -- 
 2.56.1
 
