@@ -1,52 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328010;
-	b=HYjl/nFZ+Oi8r41e1/g1A7OztTspdeJb0Bk3mF6BcrGUk+GfPWMyDLoM2WcFxh1mxsW7
-	 hLqifSL7QDUOgG22t9/B95GillSbk923iUEZ3Wpx2F2eTAEpb7HOELJtr5En7BCsIIE5f
-	 egf42qU9CrBWEBM4wuUFh6sbE+/7qGtz3ilyJomJvwxYNBAFHsIbsCNgq2N/aMZ/3uNrQ
-	 78BNWpQKDK0/V71gy8RN0w4U97B4O3r0GcLeCVTq4Us9gm5oi9llQ3HrlOFP4CUj/INdb
-	 Ir0sUIGO2U+QF9ppWJsRIUa95j3O7qDS2vZMjn1khxG6gStj7jmwuYF1/xTYxuanYlg==
+	t=1797328510;
+	b=PQ99h5fGlGqx/6KdMiZgxVCfDiNztBX+eY6Uu3qYKR8zYxIyCYNpzUUl6txCDh8kRcW1
+	 sWzqVvqwwvaO/NJThj4wT65yoJo//BTXdJIi8UiO88B1hrotT+QyIJj/dojwutzJXw6/c
+	 0GcFB+Dy3DjfPzfq+qpe54y1BXjnvaaS0ge1IVOLg5kf81Qn9t0AdiYdSf1Ty7kwj3YFE
+	 C3wGcNwEC+VW+xlmGnMzmFA02JwdlXQoeoK7lA+iEteeRXrNNMZ36qZNXqKvleKq5yB2A
+	 Q21wRtl9HzYVk/bVXjjvQbN7V2Lc/hpM+bVERviVvGddKLo77cQjSEANseifvWghBSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328010;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=U46CyVMhN2JWvxjRx9SDT0AiIUuPqv5zHDGzQDfuD1M=;
-	b=Fj/uLDceIkuA83RYwDYRpzUy4Du+Qc+qUtxASzoKu76FflYNhpR/PF/O9jydWgF9S59f
-	 xisIXp4B2np4tPRlySudTg/MKapCFSkGziyd3UO/Vr3caa/R+tOEuEugg6Q9Ghbt3OSVW
-	 p78myEF25G7saaU9ndiEhLRdeQvBKdfXMYvPHOscODRbsh4FrfXh8QRYFTExZ8pdtrYRo
-	 8FWhJDgZWWk7cvZ2t5zahGSEwu820gGrRfNpp+tbPGn4UX2I6yc8bNbX1L2wsAyvpdy+b
-	 K3LG03b96C84Q5P/eL3an2fZppcnCfi5uEFnz8OBDfGMgF2bWhGn2EDMAwLZMpYVjSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=PVGJWxZ2gBJ0ShJfWcszm9UJ5mX/r0f9DzIDxT7D/0k=;
+	b=EJWe1Z2dWSwwHHMgtMlH9B6T/M6fxRitCxL15RPD4wVjwx6EDTdwg25IgkMrnFvIBYEz
+	 fGH5f9lYiCZ2IQRQpKr2djV570+gg1Eau26qJaSAcd/BgXXtFzjg3gdkhj3IDJLlRAA1u
+	 Es+tV3QQSIPxc+fY/ZdPSDlEuIAS0I+7AVYUNtzdpWWEsnGuEpZh+YJ+kfBDFrRKxz1+n
+	 Dy/lDxL5HHXAAOcInNolJ6zEbfOIhrJjiQgbEoiMruLU1+Xmq4DMMtjKln7xfkwpeCe+w
+	 dqlKrdp8DcuPn/KjIUXSK4oEjJCWPoYxgYKpZ37Fw9ZXI7sJDN1a+x0BP8J/4hbWjDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=At2KsW73;
-	arc=none smtp.remote-ip=62.149.156.162
-Received: from smtpcmd14162.aruba.it (smtpcmd14162.aruba.it [62.149.156.162])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ASuzaE0i;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC25E606A691
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 09:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC25E606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9350F606A33C
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 09:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9350F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=At2KsW73
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id dP7GxaEAx4cKNdP7HxAr7g; Tue, 15 Dec 2026 10:46:40 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797328000; bh=G6FJPUzQqCIT81wuc4Awr8kL9jZ6QiHmmT7LDhkMdyM=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=At2KsW73bZCDQmQdaG8EflDC/VLSGAX/BScv2IMHeJuPHtJjoAynn90OUn2jr1Bkd
-	 IivfHasNoNN3fi3ozpxlDwoJdORtnP5ioSVCJaKxmXThwQ5LR+g+GGz6aEGeKtly/+
-	 jPh+S2/RAkb6Hr5JTLt9Bnsi5TI6oRlsMGcTec3cAeBSmgAvWEy+1e3kZi1c5e9lQk
-	 Dh8nUQ0DcdnSnpccD2yoCz+OKFDHJUf0coOOZX5puUHANUXJPNDiNl/jBQDV1G7leN
-	 LafcegM0jPMdJ4YNMkNbu8k4Tk7cnO9qpp8Z7woc1lBq5guXfoYeviBOoQlZcsclFq
-	 Ynaw9yA3Nmpsw==
-Message-ID: <9c348db3-f7ac-45fa-a97d-6bcd1101cd96@enneenne.com>
-Date: Tue, 15 Dec 2026 10:46:38 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ASuzaE0i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797328508;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PVGJWxZ2gBJ0ShJfWcszm9UJ5mX/r0f9DzIDxT7D/0k=;
+	b=ASuzaE0iPK8ybL9fVgzbN0w5EkFF9bZvtBH6rE4D/DSeR6rBVX7l+v93/Y1wM1oCqAhU/f
+	XPYDcAIHqfvkfR0Jk8Y00JVhKWaieZrvUTQcbMNCkfbwJUYp0Wbh1Tm1qLg1KGOQOb0rJW
+	GVXDtuUKONqgBJfh1spXQl2pLsycLVg=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-82-t4BG1wCvPEKN8dz6eIeGcQ-1; Tue,
+ 15 Dec 2026 09:55:03 +0000
+X-MC-Unique: t4BG1wCvPEKN8dz6eIeGcQ-1
+X-Mimecast-MFC-AGG-ID: t4BG1wCvPEKN8dz6eIeGcQ_1797328501
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 47D37180047F;
+	Tue, 15 Dec 2026 09:55:00 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 20CDB420;
+	Tue, 15 Dec 2026 09:54:54 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	shuah@kernel.org,
+	rdunlap@infradead.org,
+	jani.nikula@intel.com,
+	vadim.fedorenko@linux.dev,
+	arkadiusz.kubalewski@intel.com,
+	jiri@resnulli.us,
+	ivecera@redhat.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 01/14] dpll: dpllsim: Add simulated DPLL device driver
+Date: Tue, 15 Dec 2026 10:54:47 +0100
+Message-ID: <20261215095452.3030986-1-poros@redhat.com>
+In-Reply-To: <179686145546.3148.2200595601047396201@kernel.org>
+References: <20261207120849.1074905-2-poros@redhat.com> <179686145546.3148.2200595601047396201@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -56,59 +94,50 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
-Content-Language: en-US
-To: "Looi, Hong Aun" <hong.aun.looi@intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jonathan Corbet <corbet@lwn.net>, Thomas Gleixner <tglx@kernel.org>,
- "Zage, David" <david.zage@intel.com>,
- "Hall, Christopher S" <christopher.s.hall@intel.com>,
- "Tan, Khai Wen" <khai.wen.tan@intel.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "Voon, Weifeng" <weifeng.voon@intel.com>,
- KhaiWenTan <khai.wen.tan@linux.intel.com>
-References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <axFPAHmejQCRPzcu@ashevche-desk.local>
- <LVWPR11MB988355BF56204AA2B432DBFB88572@LVWPR11MB9883.namprd11.prod.outlook.com>
- <axaHWzcilGqAK-V-@ashevche-desk.local>
- <LV8PR11MB87721B25FCD4A75600ACF12CBE502@LV8PR11MB8772.namprd11.prod.outlook.com>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <LV8PR11MB87721B25FCD4A75600ACF12CBE502@LV8PR11MB8772.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfEvSQj3KBp9f7cw4XtFBvs3RW0mzHVkAUihVbyP4kf6Jqc//VQBE60ON2qxD0YcVl+3mxtHF18XWEHCuFf6KrAh5KEmX6ZVR1kmji6zPnGesxVotWFpz
- IgwBV4NqRHbf+jNke5vCNSeJmtbv7h0dqQJacuE1XSpOrGfiCdNVOaRNNnR/lI4HbQ+Rd4Cy5fU5WeFPUG0ZTXUny8fdseCu5vSW0brtDW3Dj+2w7WoL8V9D
- /gKpvqO1j3g12pVHW4rTPwx7ffeyZLJn4pXZ4pnlTz+kc58ZiW1L5FELcwA2Cv/FtMTdE3fQkk2lSsfGxrHU7kuKQLACdVLokHiYNIYG61LWHxKouxyEzhu0
- ovUZo6NZcU65ORGMMZ7YehB54jPxOuRfubjJe/hLmEndlraKw8h0k1KnVCuKAZxGrepfYCIUdmBGkVUp2a0vQMbJmiibr4Fuosv0wKiHu+gp+Ne8XcWw7iAz
- 3pV3KJmPcNB88YAbv5Lb9GxuG2bfzTDMYXgsgPJT1IkpJMHBtY6ROKO0bA0PTOI7xXF+KhECOCV1POUU+eWlmBrTCYbfx/CoqEotWfnQN9A8yXZGEr+iATMQ
- qeUWaBWr6qV5zVu+aHhzSz3m
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On 14/12/2026 17:36, Looi, Hong Aun wrote:
-> Hi Rodolfo,
+On Thu, 10 Dec 2026 00:10:55 +0000, netdev-bot+sashiko@kernel.org wrote:
+> dpll_device_get() deduplicates on clock_id, device_idx and module
+> only. So if userspace writes the clock id of a built-in hardware DPLL
+> into clock_id, dpllsim_dev_deploy() gets the hardware driver's struct
+> dpll_device back instead of a new one. The documentation describes
+> that setup as supported. dpllsim_clock_id_in_use() cannot catch it,
+> because it only looks at the other dpllsim instances. Your own comment
+> above that function describes the same aliasing, it just does not stop
+> at the dpllsim instances when both drivers are built in.
 
-Hi.
+The mechanism is right. I ran it with dpllsim and a second driver that
+takes its clock id from userspace both built in, netdevsim with the
+DPLL support of the follow-up series. With the same clock id the two
+got one dpll_device, and the one that registered later overwrote its
+type.
 
-> I'm following up for Weifeng on this four-patch series. Could you
-> review the series and let us know if you'd like any changes?
+It is not new with dpllsim though. The key belongs to the DPLL core,
+and a clock id set by userspace is in the tree already. zl3073x has the
+devlink parameter clock_id for it, which
+zl3073x_devlink_param_clock_id_validate() only checks to be non-zero,
+and after a reload the value goes to dpll_device_get() with
+THIS_MODULE. I have no board to run that case, but nothing on that path
+keeps a built-in zl3073x off the device of another built-in driver
+with the same clock id and index.
 
-I can't look at it in depth before next week, sorry. :-(
+Either way it takes root writing the clock id of another device on
+purpose. The selftests cannot get there, they skip a built-in dpllsim
+and hand out clock ids from 96000 up.
 
-> In particular, does the approach in patch 3 look right to you:
-> having a shared parent driver own the TIO registers used by both
-> the generator and capture drivers?
+> How do you want to handle this? Restricting DPLLSIM to modular builds
+> would keep the module pointer distinct. A check in the deploy path
+> alone would not cover the case where dpllsim goes live first and the
+> hardware driver probes afterwards, since the hardware driver would then
+> get the dpllsim device. Is there another key you could pass to
+> dpll_device_get() that cannot collide, or should the core help here?
 
-It could be fine, as long as the 3/4 commit message explains why it is
-needed and the patch contains only the move.
+I would leave the series as it is. Two built-in drivers with one clock
+id are for the core to tell apart, a "depends on m" on the simulator
+alone would not change what happens to the others. The sentence in
+dpllsim.rst about a clock id that a hardware driver uses is true while
+the modules differ, which is the build the selftests ask for. With
+both as modules the same run gave two devices, and a lookup by the
+clock id answered "multiple matches".
 
-Ciao,
-
-Rodolfo
-
--- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
