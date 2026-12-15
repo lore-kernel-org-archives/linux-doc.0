@@ -1,79 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797300346;
-	b=wvOMKmznlK86iGyAOUQAmxhtz/e7g3ex+7pR96C90TvNtYzdcfwKnZv4gflxbmPxbM7C
-	 qUa++22QYDjniPah5d2PA5OMFypONNAJB+HapUDexAyeBlIHW/no8vFnn+LHl8qerIMFR
-	 R9ZIre43zGCZCI5WZVecDopO9AsX86PGkB1VTsCQhv4Cy0m7Q7tJcaIVW2BbBLlNqC354
-	 GSS+CmUzks+CpRRhg4jBfLStgXZYGMGx81n+2YPmH83RfsqqveBTlkehVFF6fL+zPk1Im
-	 PlNk1Ki6dQVF61O+HDSvrhe0RbIx8ic2HHzuL2y5ZxkjGLq2YYtvLDMrW46FOGyte8A==
+	t=1797301502;
+	b=1EZwRHd+h8cXaE2yEZah1YAZDd204xksgyceoy9sUAG+rXjmEauDgXW9rkdOEHWUR4HD
+	 YpCcY8ErsaNotjmvHDktTpPBZQkCH/4O93Kua7dX3Yfdm3CSFl+M5u9PoxsNpX7ZMaXuQ
+	 6nyOAqf5X6JEIct7VXBHh9CO+UPqemTYT9chbnwTyZGM1MYCzVYly3hgXIAZdECUcg9fS
+	 iQKZu3V0LuwSyUEu5xE7Cj2mKWH7d4NluRmtFw7eUeYRzKD8hRG40fYCkuRX+1EH1m6Bc
+	 kCthdJelOlVNcvgnQLtq/q5BnkrZ02+5AxS+3PGV8J/ERXadJ2AGZ+SZND5KswSJ6FQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300346;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
-	b=lWqdk1o6+QNX674hUo1l8O6WMMatRDKbon7NnoMiOIDsYw/SwWT3N7SzXHKiT7sY1wbo
-	 qcvgI3KSUgUCKX8OGKIvxUzhPDtu8pihuaFFk4+irxZqXxfXXvEjVZ0e5I/7bdFYA38T9
-	 wWX+FlssXqMvArDpBvEjNJUlYq7nftd+wA6w2Ws3plhpT1e/T2wvU4sVxUrnAZNjxNdvF
-	 ZaBF3NIb5wFBu8iy5Ql1UbfmqY3xyp8Zh2E4dTlFYcx3jTCfupMSHR7JM0IaFhb8iuI/g
-	 JqKuLSH3ltQoi0h+fy7+PAUBELYNVg7YfnWQnQuKe+v9WSSHrnLCYOi34sRI0It3Uag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301502;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+	b=rsaN0WOyX3j90qXb80+bOW+bLvFZmMwkSAh/SapwpM/bpipaTIzFfmCQFKz3DoLYVrgK
+	 cFBrO1EN3HWco+OnqoTKzsuNSPoNiA9SxKlcFnpyTZMesrU2iVku++/2KSMbuNj7HCF8e
+	 DIzRXJgeAyMjYeU6HEBXQDXfcS0HI1eJZk+x32+oSsvW3es68SkRXz5m9Pd9lEhxwbu0y
+	 n5pbxn5x/cYvvAhogpWK9ewjyKdSmGd6IaZCu0CGo0N+jshs5cz63xXsjsw3TTzIpxXnB
+	 7+9EnAi4CphSX3PS/j+Db5oM+pMuH1g0hAa6JZEpMA2E7BbY/z7hbd2bLLldsrwTCug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KGBXpNeE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.36
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012036.outbound.protection.outlook.com [40.107.209.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED73E606A336;
-	Tue, 15 Dec 2026 02:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999ED606A31D;
+	Tue, 15 Dec 2026 02:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 999ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797300345;
-	b=AW+AmYZIEbMn+hjTo85W7khfQnOmYpPmcbeln2hTMo1Y81wvKJWwq/wKPXAtX3Qc5kmv
-	 Ips7odaR2cv+12Mh8ydSlWhKCNcLn9qmK9YJx9OqTp0DaAoGruL2kwr5boTiW6o/Aq+24
-	 KkKZVhR8yXDlLcqr8FV6Xb84Nydh8pYkAEybnRCH68VUqnbZszFEcxkI/neyRXIE9jHG0
-	 ecbMDmGbYnpC2xlsm6JsR5ihPK+zhdkYDkbe9CSBOmn+suJm5+WYu2qDq/8hzm+u3Pv/z
-	 OXkHomr8TcO8wQKKRP3yvBixz9ZhEsxIWpAc0NCZZO+DpCHcob0vtjoiCHUUGpdEMSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797300345;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
-	b=m00xUeaOV2hK/q11UY7Jv/IePZbn5QwABg0R+t6a5IAeygOHhXKFcD9+/hXqgDX3GIUs
-	 V7Q9nQp+TWqSo5LiMQp2F6GgLPPkofjNS+HiEjlrT8BIp4/KaFoIhfVtBOR0uAoTzNWtS
-	 lxPOjo9PAKSQwVOQDN61Lbg4zODIz8Vr0R7HXTL6FDr2GEkcig6LsMy1DaL7VYHEqaBmU
-	 jRbJp0wwHg7UJbmPnkDNZIaR9VxN7ej5oeEP3wwfkSR6aNfEgXlD096zCsxcwbpWLRBh8
-	 gRQakbSm7EpbQGwN79Qp00d95wWn2YdSyKV2wM5XG7YrZoE1rpGWnPe5Mi3gI9z2Vbw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E8F261F01564;
-	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300345;
-	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I9mWDqLD+VwSrBohkNMGEjbx4Lnj3hhsciveeR37htKKTtNYkTItvUSz5+UUB9DVo
-	 2Pu8Rg7fbfJ5X9fZh4SLK+tR5G809r6j0UhwXtEQBrPirpSfCjvSCsUPsTLkJZn8Np
-	 KBcuFWqoVNxgyYlN34xeOncfSpCbRRLNU3Z8uVJUsttob/JNra6yHHVp/00MF5N7T5
-	 8ivB8UdFAFvlQwq9bMvNGTNqdsvE2/Haj6bTgJ0DQfcwpEScrVZj4pnaSux6bGmEcW
-	 HOm8tbQEdfLkWYujrFJrINpukVnlYCIS4iFVR3w+RI2CtTxwQ57GpJUxURS7w+GGs4
-	 3xZfzAhY/U88g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7503E53EF6;
-	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Mon, 14 Dec 2026 21:05:41 -0500
-Subject: [PATCH RFC v5 1/4] iomap: add a flags argument to
- iomap_zero_range()
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KGBXpNeE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qX91Usc/VpYnOuQDLNtH/4N5we3niIKwQPmN2JmzldS8Z/IdU7x3ilfrlLuVzOMnuG8uGqn+KxE3fJt1WuVdsUKnwqFbm9OwbK+efol15tE33hz30zk4SKTv17ctxvDhYQdgxvjWJy99pSZfv0ufP170ortFNGkzZfftI7xeErdAHgy+MKasRKqBfsYBV/2DzlSxbbm93el4uwY8g8KMsmr879jYvLPzaE65qojzFtXSwpJPSdcEh+JLM75Y8ZkFbt/lZspXxoiyiFFUibfLqd8r5H9UwjdhvKAjwHCw26CCFjV0RNg+vZlQyFpr6jk36x2ChPIn0vK0DV+oyU/FKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+ b=t+wU7kLp+S3QDpCaMyLFtV5tGn3ex3b1RVdjeNVG4Cq5Myl7nYqgw+dBfDRMw5rI+pIAz52LYAkXUZZKnlW9nDBb7qaPpYPrwDjKWpsiEfKjR9/N+raBXg9J33pvn2N9+ur6xOgHg6wLzCIjUGQEkVBGfWYcHIjzpp2SI66QUexAAutrOpl8GIV7jEvUST6JAecAGY6+stjZsABgyjMXcd08LOHjegQCi/lX/8/pnit2opBrlaA6m7BC1ETXLECPikiUVWdBBW3hIuVCxEtUVsmSQwnrLBjNiSSOc/iFY2ktbIScErukPUsHEJO+HJ1AwH/DsfjEYsuYqguDeWp5Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+ b=KGBXpNeEukS/UiUeYfay6xDluVrIvUDsd1uCbUFXnO6vke4CAaXzPKDBMBytntVkbbA+0YNIZQJRcZVldlxQiQsUpL3UnQlKgRmDPaAGkVTmMYLAD8ORJewupbuXwAOlDhcHn66+anFX02ID0jZFzg0ni63fn/NekwgAegM+SQ6OcAjjbTJN85Fxjj9XB5ua40kQFuMRJjeBY/xTzn55NzD9loG31hFWODt2OYoKiW/29HhdxF6WcfQ66r6VlJYuqNAQGXTCS+ugD+XBLKWWRgRyQhrn+ovEeGT1OC8nVB/orSwdyDV4XK0GkPzpxzqIyi4neNY7ZxBF3HMzwTQ0hg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SJ2PR12MB9005.namprd12.prod.outlook.com (2603:10b6:a03:53d::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 02:24:52 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 02:24:51 +0000
+From: Yury Norov <ynorov@nvidia.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <ynorov@nvidia.com>,
+	Yury Norov <yury.norov@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Ilya Leoshkevich <iii@linux.ibm.com>,
+	Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-s390@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: [PATCH v2 0/6] Harden preferred CPU management against hotplug
+Date: Mon, 14 Dec 2026 21:24:42 -0500
+Message-ID: <20261215022449.1757605-1-ynorov@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BN0PR04CA0036.namprd04.prod.outlook.com
+ (2603:10b6:408:e8::11) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,238 +127,119 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
-References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
-In-Reply-To: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300343; l=6855;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=K0xZpaZC3kdetczixbuwmH5Itf204ylsRiyaYK7ldxE=;
- b=TITGVXQFoCZNimGcFXrwSkksWDad8b1k8iolot4HFt4MI+Oho/TGDOTeZAgOT7cQykMR+SgJb
- 55LHzgz8PjZCi363RbPaid1Nk+LXjzmAj5QdcchHcJzfEyjfhUD8D48
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB9005:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe12da09-e864-48d9-a8dd-08df5a529934
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|7416014|376014|18002099003|10067099003|261021121427099003|261022075727099003|261026140227099003|261028144727099003|261022113327099003|261021123027099003|261026121527099003|261022105027099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	AX09Gsz2xLTCS/c/rYrbJBdFkNGz6rNEJKbuWR9W8xgQZOCVWfD5MRrEF485bakSkHJxuuZajfh7hkKb4sUubbn8VYgd0SfE1X2pQ3G4EKJCTNaypJeVhki/H+wxvj8E2Pba1jm9CcXqsyVUC2ifggcymt7kpFIgyu+z5w5/0McKKMNt7sYLcJHAKlaA+dFZW/jQulF3dTMtNlUBJ82OHkXLlXG+gE/iSH0yk9918y+zmUYLCWTIL5xzM3qZvdWI8OOpWR9YEzAstrUWH0TqHbSvWEoXihOZRZgIRSmj9i8Pgez95PpfxiOZJNWcvW3Q+f33Ik31ZrOMrKIOHRFzUDtnpjifOzB0zmyCLny2pRzbr9XsybCrBT5ljBleXBX/BIAOkSLoVzbxlE1FhZ/AS1BjmqWtL2djmQ/zk/WHW+x5bEgMPeTSpOihKk1BSVUldRsaH69YHSsj+epaczRABufyuH5O2Y3bVdEKKs8wam1QxDTyvFfzPaDF0cL79qf8l6cYug8czozWBKOsZmJmV9SOnpDH5v5JYTo4MY4+gP4+2893WO9roFfGN0h2AmZA01TAMOa5fWbXX6MSLyxP8ro/MmFsvsI7hLOoel+1By5Zh8S1HQiXSkZ8KopYuBCK3gEomrSTfMTMR/Xt8DqjDUHXwOuPeGwd2iJ5DZ6fAUE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(7416014)(376014)(18002099003)(10067099003)(261021121427099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022113327099003)(261021123027099003)(261026121527099003)(261022105027099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?VcJfIFIVa+j3/3QQY5cdRHfr4NLzzbr8Lm7/8nMFStmQ7fHEc41MUSNP9LYm?=
+ =?us-ascii?Q?jDRe3v/xmV/IloiFrBoxLf9EviEMINtRT78QpZJ9CuH0yNPv1hta/YI1Xui7?=
+ =?us-ascii?Q?k9VHp9fdh7/4aY1+W9vSc1Cg2KH2H3oJ7UTFQHHB0DVHtH8NZOxsTa5iz6Io?=
+ =?us-ascii?Q?PdjBHCSATG4v2o9xvTobIkEOp2Jl6HWxec9Cuai72KayMK3G6dEkhGN33K11?=
+ =?us-ascii?Q?GKnHlBhvDS78DfX7XYWEcMQOSTn6QUZW3Sec07llDZmjA8HVtAC52LOf3uif?=
+ =?us-ascii?Q?6ZJdGJLfmBgdeU851grmoMko0jhatirCC16OFl2vS35s6j6eHysDc+348UUQ?=
+ =?us-ascii?Q?hFRDwggSlrhj+8mAas1BL9WXY/jZ/MnlMCLcUVkbnaBRyJ6m7/CfiOOWLmeg?=
+ =?us-ascii?Q?/jgkmlJgIGCb3OnjeJAet8/yfOaFEkcmNdtYd0Y++VLn0qnGjCMPBNtxHXk4?=
+ =?us-ascii?Q?l92r6exoiZKDhVqClEWQ1lnDImn5L/kf4t5DhsXvwoO6R9WdGZZZ5u8mejvo?=
+ =?us-ascii?Q?stfJHsw362QCqFVXYHMc16M6nbCtYXWqctH+uEjLxX8i7oEvAEcIN3Xltiqj?=
+ =?us-ascii?Q?Lv1fT8qG5uT7dUZ33Dfwhqdwq8kNDWVS3iqmUbS2Ym9uBncFOob9i3qPMmlA?=
+ =?us-ascii?Q?e6psVsqhSyyEbRH1nNn8aB2odIpODFumVbeJf/0K1D2Ztrh+uiG8Rx7bIb3N?=
+ =?us-ascii?Q?H5p2fRCqwD1GefDUertrbZow4IM0Gp/iNYNYRtun7F+Lh3R0HhZY29ytEn0H?=
+ =?us-ascii?Q?ARA5bWlY1fC1COg4qIz+9lInVAR9YFRTql72185qV7plNkeyRe4zLJBc6eJK?=
+ =?us-ascii?Q?Wej6jLknZqfY16u/nyC6gaBp7EjLBnvfoS2DAqQT4jpBeE1R0iN5ejoRuqGH?=
+ =?us-ascii?Q?M7f+p6K6JUZgjH+scmsJ5zRdJyhZ3+FVPsNT4ojTr10xuR6Qpwe6uel8gI/M?=
+ =?us-ascii?Q?iYIyW5FCJmREPVb7N8zscTOYlAQY0FyTSGvX7zoh1Pbt9Ler5efrtdojkW3q?=
+ =?us-ascii?Q?1VtmC2LulJbNlDRwhuJ7fI+XGnEk+rum1dqV/piHOK2UeomiIjHxc7OL+qsM?=
+ =?us-ascii?Q?3CePUvWAzZM2xDmt3c0bDuqxOqRSKNzoQki2wQgoHExrC3Y53aRQOII8L008?=
+ =?us-ascii?Q?kHZtfP8OcZyT2PhHrRtN3jMNAQj0h5dHIs1/FnopDEgTtYOa8VfRbq7mEGsY?=
+ =?us-ascii?Q?iOKbsYRnYyrfzEuVQKAYQPwNTfm7Hh5L15tUWdAQMpOG+lednn4m2LKo8UFd?=
+ =?us-ascii?Q?SMLi+4RkGkUkxwNLOgZjYxFc/gVyP47wEenSOOPKYv3E4eRpjtrSZnuqrenL?=
+ =?us-ascii?Q?Rlg5dEkh2Z1n4R2GwKCpQg2zarQRAusJfH57OMlO6JRw8AV9Jurj4rU/n/nS?=
+ =?us-ascii?Q?qhmsjUzFDrWI26K74afPG3/yWHpDqE+N1T/b/NO56ZKSL6dC5rWjcVmHjsnA?=
+ =?us-ascii?Q?uUzEpfoKOzZqYWBXNtclR4uAwjWcNl4mW5YgiaybhoGkoLRtajPcoWNJcJkb?=
+ =?us-ascii?Q?T20pwkGdHmGoAPw6rYZAdYlMe8GSKQP2njz8Hb1jvNWC3I9XcqR39D6BRrIR?=
+ =?us-ascii?Q?vGPaJxF2CDYlF2fSkVapx4mXWyYOPFClXUCveDOXFOJrEFp7RNT5zfaqOi8W?=
+ =?us-ascii?Q?codKc2p57Uk8kpKimWimFkeD6kIQUPGoISzIDWdP9tM669ydU6sccxLTiN3/?=
+ =?us-ascii?Q?Q9tYlm0lgQG+LFMDtTAjifQlpf8hbHvUP08sn6conbympampRtbHPgDnUHR3?=
+ =?us-ascii?Q?EwK2x7S/bkXZJlR7LMrQG9ivCOIPG9pJc9uvuXgjexJu/ghD1UUY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe12da09-e864-48d9-a8dd-08df5a529934
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:24:51.7643
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: i+eAz4LKgvc3UgbTBYZP4msazF5rf26J8pI30u92O7hDF2oD0DAG+kEpFXhYpDSuNv2JwU7127NZruFN97L6fA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9005
 
-From: Christopher Lusk <clusk@northecho.dev>
+On top of tip sched/core.
 
-Add a flags argument that is ORed into the iter flags. All callers pass
-0, and any other value is rejected for now.
+Fix races between preferred CPU management and CPU hotplug.
 
-No functional change.
+Patches 1-2 address the case where offlining the last preferred CPU
+leaves the preferred mask empty, effectively disabling fair load
+balancing until the steal governor restores the mask. Make the
+scheduler restore it immediately.
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
----
- fs/ext4/inode.c        |  2 +-
- fs/gfs2/bmap.c         |  2 +-
- fs/iomap/buffered-io.c | 10 +++++++---
- fs/ntfs/file.c         |  4 ++--
- fs/ntfs/inode.c        |  2 +-
- fs/ntfs/iomap.c        |  2 +-
- fs/ntfs3/file.c        |  7 ++++---
- fs/xfs/xfs_iomap.c     |  2 +-
- include/linux/iomap.h  |  3 ++-
- 9 files changed, 20 insertions(+), 14 deletions(-)
+Patch 3 fixes a race between CPU hotplug and the governor while it
+samples steal time, updates the preferred mask or validates the
+result. Serialize the entire governor loop against CPU hotplug.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..109eebfe87d3 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4906,7 +4906,7 @@ static int ext4_block_iomap_zero_range(struct inode *inode, loff_t from,
- 
- 	ret = iomap_zero_range(inode, from, length, did_zero,
- 			       ext4_iomap_zero_next, &ext4_iomap_write_ops,
--			       NULL);
-+			       NULL, 0);
- 	if (ret)
- 		return ret;
- 
-diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-index 09884f698d91..b233e6eb3745 100644
---- a/fs/gfs2/bmap.c
-+++ b/fs/gfs2/bmap.c
-@@ -1321,7 +1321,7 @@ static int gfs2_block_zero_range(struct inode *inode, loff_t from, loff_t length
- 		return 0;
- 	length = min(length, inode->i_size - from);
- 	return iomap_zero_range(inode, from, length, NULL, gfs2_iomap_next,
--			&gfs2_iomap_write_ops, NULL);
-+			&gfs2_iomap_write_ops, NULL, 0);
- }
- 
- int gfs2_clear_beyond_eof(struct inode *inode, loff_t end)
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 25915c0f5e1c..06d64417b18c 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1770,14 +1770,15 @@ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
- int
- iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 		iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private)
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags)
- {
- 	struct folio_batch fbatch;
- 	struct iomap_iter iter = {
- 		.inode		= inode,
- 		.pos		= pos,
- 		.len		= len,
--		.flags		= IOMAP_ZERO,
-+		.flags		= IOMAP_ZERO | flags,
- 		.private	= private,
- 		.fbatch		= &fbatch,
- 	};
-@@ -1785,6 +1786,9 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 	int ret;
- 	bool range_dirty;
- 
-+	if (WARN_ON_ONCE(flags))
-+		return -EINVAL;
-+
- 	folio_batch_init(&fbatch);
- 
- 	/*
-@@ -1830,7 +1834,7 @@ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 	if (!off)
- 		return 0;
- 	return iomap_zero_range(inode, pos, blocksize - off, did_zero, next,
--			write_ops, private);
-+			write_ops, private, 0);
- }
- EXPORT_SYMBOL_GPL(iomap_truncate_page);
- 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 1861d0f07fef..7f7f4ca8ac52 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1323,7 +1323,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 				   end_offset);
- 			err = iomap_zero_range(vi, offset, to - offset,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-@@ -1339,7 +1339,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 		if (from < ni->initialized_size) {
- 			err = iomap_zero_range(vi, from, end_offset - from,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b799e6668a69..6a12ea170280 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2597,7 +2597,7 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index b459d3e6e5fa..8b4941c10339 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -368,7 +368,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
- 				NULL,
- 				ntfs_zero_read_iomap_next,
- 				&ntfs_zero_iomap_folio_ops,
--				NULL);
-+				NULL, 0);
- }
- 
- static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6c84a3e1c7fe..91c7ebd40378 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -319,7 +319,8 @@ static int ntfs_extend_initialized_size(struct file *file,
- 	}
- 
- 	err = iomap_zero_range(inode, valid, new_valid - valid, NULL,
--			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
-+			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL,
-+			       0);
- 	if (err) {
- 		ni->i_valid = valid;
- 		ntfs_inode_warn(inode,
-@@ -559,7 +560,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (tmp > from) {
- 			err = iomap_zero_range(inode, from, tmp - from, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-@@ -577,7 +578,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (vbo < end_a && end_a < end) {
- 			err = iomap_zero_range(inode, end_a, end - end_a, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..5e334cb6df18 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -2392,7 +2392,7 @@ xfs_zero_range(
- 				      xfs_dax_write_iomap_next);
- 	return iomap_zero_range(inode, pos, len, did_zero,
- 			xfs_buffered_write_iomap_next, &xfs_iomap_write_ops,
--			ac);
-+			ac, 0);
- }
- 
- int
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4f..6d1146890911 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -453,7 +453,8 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
- 		loff_t end, unsigned int *iomap_flags);
- int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
- 		bool *did_zero, iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private);
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags);
- int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 		iomap_iter_next_fn next,
- 		const struct iomap_write_ops *write_ops, void *private);
+Patches 4-5 prevent CPU hotplug between samples from distorting the
+calculated steal ratio and triggering unnecessary changes to the
+preferred mask.
+
+The last patch cleans up the driver and warns if the preferred mask
+is invalid now that the scheduler handles CPU hotplug.
+
+This series incorporates the hotplug-related changes from [1]. The
+preferred CPU write interface and policy ownership changes are left
+for a separate series.
+
+v1: https://lore.kernel.org/all/20261113184257.621707-1-ynorov@nvidia.com/
+v2:
+ - Focus the series on CPU hotplug fixes. Defer cpu_preferred_mutex
+   and the preferred CPU policy ownership interface to the sysfs
+   follow-up (Shrikanth).
+ - Restore the preferred mask before printing the hotplug notice.
+ - Explain why cpus_read_lock() must cover the entire governor loop
+   (Shrikanth).
+ - Drop the duplicate empty-mask WARN_ON() in decrease_preferred_cpus()
+   (Shrikanth).
+ - Use system_percpu_wq for both mod_delayed_work() calls, matching
+   the workqueue used by schedule_delayed_work() (Sashiko).
+ - Add QEMU/KVM measurements demonstrating the steal ratio distortion
+   caused by CPU hotplug (Shrikanth).
+ - Drop "stopping" from the error messages because CPU hotplug can
+   restart sampling.
+ - Reorder patches to put sampling serialization before the elapsed-time
+   cleanup and the warning cleanup after the sampling restart.
+
+[1] https://lore.kernel.org/all/20261101192203.6979-1-ynorov@nvidia.com/
+
+Yury Norov (6):
+  cpumask: add reset_preferred_cpumask() helper
+  sched: restore preferred CPUs when hotplug removes the last one
+  virt: steal_governor: serialize sampling against CPU hotplug
+  virt: steal_governor: remove the minimum elapsed-time check
+  virt: steal_governor: restart sampling immediately after CPU hotplug
+  virt: steal_governor: warn on invalid preferred CPU masks
+
+ drivers/virt/steal_governor.c | 77 +++++++++++++++++++++--------------
+ include/linux/cpumask.h       | 13 ++++++
+ kernel/sched/core.c           |  8 ++++
+ 3 files changed, 68 insertions(+), 30 deletions(-)
 
 -- 
-2.56.1
-
+2.53.0
 
