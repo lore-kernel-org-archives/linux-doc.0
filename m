@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323619;
-	b=M/MSkAWTdUbTe3iTcPAmU+NsA6WilvkCMlldGc5hwwoV0YLunZKR2w2syrVEx+KtUnRM
-	 9H4fjvxgOd4d2QZszbI4xWOsjSRS1crrnuNUeT1SdXX0dv3fDNQylcGv/8KG/Z3vP2VHE
-	 wL/miHPEDKzD6saFFvNjS5zR7pzGO0rA6ji3hUzhU/Ml2hYrjNetANtLsdBT6mXqQkR1W
-	 XbxqKB5WPntkZSrUBakBzVgjUle4OAeEgEl/7VomsQzsYb7GtiDGtTZ8lfPB07w/zuDBt
-	 9GePLBHkgPPxPrSC2HghmCQ6Za9utdMK+T55pkPFgm1nnwehSu3p9XWaLbkSQ5S2vhA==
+	t=1797324464;
+	b=CC6IzZtEVUmZp9unNF3uWHIfYRpepUtRv8UJ38vwbF1OQ/9bgX6CguVza6PAHQHu75QY
+	 JbcRC58IEP1/J0zmEUrcAg63q5xUC/uQ8sliTtWITrM8Uapjlbe2k1F+sg+e5tucv5ecP
+	 sz4c0EzUgb3fa8rOm2kTWmk+Z2Wq/0mRmp+dNh5MFzvDfWfis7o5nlLZjtXAyroy9ZT6H
+	 SE0lJL0T9LUwMgvaesXHvhUoN5W28ikoxpuua7kCVkezSoxQ6MAOw2q7PFzOyuCFAonZi
+	 FCPPLvoHcml9ttlbW/A2rHydAoWPwNxxadEW8dgsgLawx6190sbcMj/PJxRE3fmDBSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323619;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=+hbuevjNEirLxr04udMQ3lfE5mIrxPkuc+VMQ7lmgb0=;
-	b=S+WV96WLxjg6GpB8ztjvD+E86OSgxGhKLBc4QTmAGTiZ9/jcd7lgJzLIvV1Q7qasM76t
-	 5pXaBQAMOn7bCGRfnAL4hMdEFNSnMaB46AU70J5kbATtm5ETF/TC+ESgTyQMccQJdgMsw
-	 ARqd7KD5Q0wNhWOdvvE5VqKhx2DuNVBSqPuUKZ9RWICdNOJD+07nyM0b9fFDPUQf8nT+S
-	 e60Uf0mQPRfQtqzSs35DtLBMWmXw9mwtfvvqiFCu2oPq3XSJFfEbZFQugiQ8qIpmc6V51
-	 SUQ5hMzJ3vBIIOS4jafWYEblw4WckjKVX72qU3h4LLUWfG2O+FxZ1yzfJ7UAOh3VRhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324464;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=yVeLGUKaoXSrUNym0rhmVl5jq+MyLBLBzO1BsHvANRd7M1yww6lu40YfliKKGY9oqApZ
+	 WN9n45CpdzruO7eWEUuDQ7Q3OZtbxjlWknCBogeDOOfFcERsqL5w/AATetwfRqQy4dp8m
+	 ubbI2p1J5A1Zb6ZOrnTausTW/r/fT5PhSnRHYAT5K3xoSCao16mUV35mMASuQw7MGWZ6Z
+	 fhlmh0fT+MmzYbdOm/EF++zHiqqd12Ef/2FzNiyeSq3l12mBmgTz6DICvrSM1u1C8Nd3d
+	 XgYithqTa5S4AsVg0oNfK5omXDDoSbNfO1L+I3yb1O0AgRklvv+JIohBYTFrpfHX5rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=FcEo0GCo;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vk6Ikykv;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F601606A31D;
-	Tue, 15 Dec 2026 08:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F601606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15368606A31D;
+	Tue, 15 Dec 2026 08:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15368606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=FcEo0GCo
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9BDCFA1632;
-	Tue, 15 Dec 2026 09:33:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1797323616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+hbuevjNEirLxr04udMQ3lfE5mIrxPkuc+VMQ7lmgb0=;
-	b=FcEo0GCohzcmhrQWt9bH20bgC3sDF1R7aP/psxClvB+13krWzLWIO7hGX7Wni5qW9iHkKm
-	uK6GqY6eaBNhpo9xC0ZxIvOC7KCCYI9yo5slSdyTOCdrOjlSdAnh8NXgQHVn5HOMNOBiRB
-	vJTtYxEb/2J/eT5HNYoGsHmm8Ywl/U0/fsBylwJ7UXSpzneaprp7fjg2OWuvr/9arNGgs/
-	QNuZiYeU7ERLxTb4G7HgYWRI414FPp4KOZwWhdX6ktqfjFjL/LPhc/8HjJvqQfP6vjE6pO
-	uas+TGqSXtTHIb4WwhBrVyOwRvjHle9HgaHk52JBcqDlWldhJuX/depdVN+f3Q==
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vk6Ikykv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=vk6Ikykv1uCk3BhXuYoNrngCFR
+	OOlfNsC3iBbAbnxy7aqjzeopKH25Et2siOpMyUTzyhD54ykm/a40aGPI1F8S377a6H/QtoCqv02Mm
+	lyCpgu5obSz4tnU0HlPTVoFWTnleYFe6pFH20HmfsgRoQsPgB2nWQKVyGXu1FZ7oE3s2l1RPJid/U
+	zNSG7kf8G50IUB9qXKrhLBUKwoe1RTaokJTAIR6gdI+hIXCEhYTvwfxa6WUAI0109OriwkxQVdz7P
+	NJAxx11fH0KkBeZEc/zJt4nNecZfP4rsmH2wKsp6yDYJu+Qetxvyo4Kyatxai+Q21NByBvOZFHk5s
+	tnKVrScA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdOC9-00000009wbF-0cBt;
+	Tue, 15 Dec 2026 08:47:37 +0000
+Date: Tue, 15 Dec 2026 00:47:37 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, gfs2@lists.linux.dev,
+	ntfs3@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v5 1/4] iomap: add a flags argument to
+ iomap_zero_range()
+Message-ID: <ayD-qbt_E3SO9ejv@infradead.org>
+References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+ <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,121 +82,12 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:33:34 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Willem de Bruijn <willemb@google.com>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Heiner Kallweit
- <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Oleksij Rempel <o.rempel@pengutronix.de>,
- Vladimir Oltean <vladimir.oltean@nxp.com>, Florian Fainelli
- <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for
- ethtool EEE
-In-Reply-To: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <20261210155631.149671-3-maxime.chevallier@bootlin.com>
-Message-ID: <4fd30e114c87de6bc72945c68ff237cb@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Hi Maxime
+Looks good:
 
-On 10.12.2026 16:56, Maxime Chevallier (Netdev Foundation) wrote:
-> Implement EEE kselftests to validate driver's EEE behaviour. It
-> validates how they report their EEE settings, react to configuration,
-> and that the HW negotiates and advertises EEE as expected and 
-> documented
-> in 802.3 C78.
-> 
-> No traffic tests are implemented, we only validate the ethtool 
-> behaviour
-> and not that we actually enter LPI.
-> 
-> Signed-off-by: Maxime Chevallier (Netdev Foundation) 
-> <maxime.chevallier@bootlin.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-> [...]
-
-> +def set_local_eee(cfg, eee=None, tx_lpi=None, advertise=None):
-> +    """ set eee : ethtool --set-eee """
-> +    params = ""
-> +    if eee is not None:
-> +        params += f" eee {onoff(eee)}"
-> +    if tx_lpi is not None:
-> +        params += f" tx-lpi {onoff(tx_lpi)}"
-> +    if advertise is not None:
-> +        # The modes we don't want have to be turned off explicitly
-> +        _, cur = get_local_eee(cfg)
-> +        modes = sorted(cur["supported"] | advertise)
-> +        params += " advertise " + " ".join(f"{m} {onoff(m in 
-> advertise)}"
-> +                                           for m in modes)
-> +
-> +    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
-> +    ret, _ = ethtool_ret(f"--set-eee {cfg.ifname}{params}", 
-> is_get=False)
-> +    if ret not in (0, errno.EOPNOTSUPP, errno.EINVAL):
-> +        raise KsftFailEx(f"EEE set on {cfg.ifname} failed: {ret}")
-
-nit: print error name?
-
-> [...]
-
-> +def wait_for_eee_aneg(cfg):
-> +    """ Wait for a renegotiation to complete, on both ends """
-> +    wait_for_aneg(cfg)
-> +
-> +    # An EEE change doesn't always renegotiate the link, so it's fine 
-> if the
-> +    # peer doesn't see a link change.
-> +    wait_for_peer_link_change(cfg, cfg.lp_carrier_changes)
-
-nit: This waits 7 seconds if there aren't any changes.
-
-> [...]
-
-> +def link_setup(cfg):
-> +    """ Local interface admin up, link aneg on, carrier on """
-> +    link = ethtool(f"{cfg.ifname}", json=True)[0]
-> +    if "auto-negotiation" not in link:
-> +        raise KsftSkipEx(f"{cfg.ifname} doesn't report its link 
-> modes")
-
-nit: Message doesn't match check?
-
-> [...]
-
-> +def eee_setup(cfg):
-> +    """ The starting conditions every test counts on, restored on 
-> exit:
-> +        - local device supports EEE
-> +        - local port admin up, link autoneg on if supported
-> +        - carrier on
-> +
-> +    Returns the local EEE parameters
-> +    """
-> +    ret, eee = get_local_eee(cfg)
-> +    if ret == errno.EOPNOTSUPP:
-> +        raise KsftSkipEx(f"{cfg.ifname} doesn't allow getting EEE")
-> +    if ret != 0:
-> +        raise KsftFailEx(f"EEE get on {cfg.ifname} failed: {ret}")
-> +    if not eee["supported"]:
-> +        raise KsftSkipEx(f"{cfg.ifname} doesn't support EEE")
-> +
-> +    defer(restore_local_eee, cfg, eee)
-> +    link_setup(cfg)
-
-If EEE starts off, does this flaps the link in tests 1-3?
-
-> [...]
-
-Thanks,
-Nicolai
