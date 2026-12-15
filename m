@@ -1,103 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366735;
-	b=QbaEYbXqeWgLiNyCJoZ/5zdA2AbGqoxEQg9dCIUENf1JKAV9FlwI+wDcgIQLeum8yKqn
-	 bBWI/NxzEF4t3y634Cpd7x248WqwvVZAbvi1wumtUb1g9+fo7X7/bBDUN2//m5VmkdMI7
-	 8JPe3KnV4W7YS9y0KtmeuhvNTWnX4y2/AOw5ygQMwRet2W/OYySTvgf8X8xuEOYqW+Uvd
-	 q4J9dNrAmV/TrUojwabpmVZy9sMUMRAZkCM26MF5n0RwvNmvGopdcw1Y9DPrXjf7XM9Ff
-	 suZ401VOmlK1MBSGvdqX08FS3uQuevTPKCsIC1sSk/rlWAaA6zsp43pA2joZ3elQ9VA==
+	t=1797366954;
+	b=Cus02fZDtkhYkLiidi/TcDQL2ZfjdP33X0dkf5JQYhBr2zdv4DTCO4oXPqp4altouH4o
+	 t6uRam/VQ3ouLxjQZ9LTBDPOnllIrAdse0D3qb+mLtbdHWVlfUahoqUt9QYzomDzbZuJi
+	 YFSBuSVTK8Sak9rCDUwsEUUCzpOVPw3cL1wyRK82iYAwPdbU1BKpBjmJ15uSZWBe+tLO2
+	 9geVsPqlm1oTNtRCErZQOR6ymGBG3/zpNQiJn2bDy7REDkfMHhFphtjTr+7h7NgxcPKaH
+	 X+CrNk5YlsFUO2pMd1OBrVMsBsR3OWMj+58YKXmjx9ufJLQQrrBLW+tiDwXp+atmK5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-	b=Y5TvAbqymmfBnx6t2MKayqw6jLJRoBuFKhARvaT6KNf8ZyGtBU2stMTQQArGAiRzgOHJ
-	 QQQIbrCLGNRP6TnZyCNKJFET8u1S/tOJ1Zdnnj01ebNR4nZm+IUJcr0KotQKr9Pwr/C66
-	 YLiu4ujzitHJw5rn5O+E31NIgK+aAg5/mMdfDZ8/f+VEL95MDGGGJhnKMHRp7zM8Stxv2
-	 +ha3miT6lCAuJWcbnk3UcvYq8eo9CWgWb6Urb+flks+CL4tJE0C+GkvUr//M4yTQqm0e5
-	 uccFg3/xhRwj+7g0OK6bT5L9c6CjTuscDty4EDwROdzIUiCDI5TLeAUY0ADLl/hOqhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366954;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=5cTKEa01ZKHG+KGKqHiQ8yxoXanP2Qp2KHSbxJ/j66k=;
+	b=DZ2StUQFrkPU5YQhaoYIX2cGn6myOVRDJEuMLOJrrv6HXEu9iz4ysSi9bKckRoyhqozp
+	 X8pcGraEgNDi45tEL4IKqQYwdGFj/q9poqUaR5vmXW3Se6Bkvv0qZ7JKTVqhEvuwEl89W
+	 kA2RZcQkj3ELfnItIIzAGu1NHkzK65IvrJswk9Rb0L6Yi7KEtTj3c3zcFAbL3lGY2P20U
+	 zJ381gKQcWy8iIE4T+YeKRM7i51uW3nhE3VBpYU0fuGS6E6HeTUK765X/qmZ1mAbzkwvI
+	 6rnRoNRvaVYvKvoxqZbKNKPURccRWZMRDlJyzmLmp859X2Dchpbh4SvM/4pwyxE3+Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=UsOWxFQS;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=glfvm4pY;
+	arc=none smtp.remote-ip=185.125.25.8
+Received: from smtp-1908.mail.infomaniak.ch (smtp-1908.mail.infomaniak.ch [185.125.25.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC365606A321
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 20:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC365606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81119606A336
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 20:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81119606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=UsOWxFQS
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9987195e9.0
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 12:32:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797366733; x=1797971533; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-        b=UsOWxFQSXT0PPAIc7IfgI8OZZsmKvjVwDilO/j6v4fyqnkPVWqMA987FBBvR6YlSMy
-         QkQrUmAlQnTtOrYOKn3FdBUUixigmqbABfoNDASoycfwgKaJJWCDsIAJAuZs9Bw8KoXv
-         JxnZz/87Ndr9dMEF1IvhRp+gXX5rs7cUDJOjcFoLcbfmltFEiufhPQpJKGw/xdaBcMaN
-         pHDf9w7k3hyTEzkdnGA19kb5VLNQWa6Soiwc/SEdf7tN0M/XeZ75lQWOBFGFRRia4OGo
-         58QZhSdtUakLOcAPSkxA0zeSRL8glacLTe6hm/ComKif+0lv66K4Ag8xgO/nj0BNhuYr
-         OGLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366733; x=1797971533;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FLiwwRAGeLgou09Ik9+FS62N03xj5RzTnVjSU/8L0iM=;
-        b=nw16FrAIjW05JSRVNkpcx0eroRJ7cXhl48/3PkL3tlg2VkSyc13ZC+fYgtfuCf8mp6
-         vIok/1wBs6NMpCBG4rdh5WHWvGKmXdrWKej1utLiV/jhxgFTSrOf/PYTL4KMHcGNqSqL
-         kxpXKoxNjAjDN6FHB3UPfKkfqVjrfCNYIaHO0ZlJdvdW8Yq9EJpZEYYOdKrQocQKflRR
-         zCKhX/uIg1izlpwiY5WG+eNWxRgID4knfnsEXkluwIesjl0D3jwef6BXSnoa8R/Vwzw6
-         hiO/oYQL76oiGTjpnl1SBsG5pdbKFTq1tnwlx68jTfqdxe5BOZHqAaIQC/imAydRAmeV
-         2HmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdLZ3UaktRgxb52Gw/4AtsQPP7rN7UDlQfb4QNdsV2G7s3NWKbGW0/gRZCE6n8Ga6AnG/ICiYN2EY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFE+CDl37aR9KWoJo1Ys7Nsak3pWef0x0lo73qh1MzKYcULlrZ3
-	KB2Z17PcrGhUIKzj9A4RoOAv3YNlBfeJIXomOMeO4wuXWMSqdZkkm78lOF+7QmX9Yeo=
-X-Gm-Gg: AZFdTZdw0yRd7wTOuctEki0xpXsOGJzz5Ptn3YbdQSOIlKockkJG/REVb7Bky0qe9Pz
-	8+qRiEroqzlJf65M/uzLRWS2JultT312ZZmPLjC8zu7uGPGOq+Y+auscgcN/KIDfzagPdt/sUMC
-	lHgcj98ztucMsnO2vSQlq6dkpBeSd4zZttb29Vh1Mfd9F72GR2A7/laL89M3jRLOLnv/51+4N/p
-	sLGEzPVabVTRrIHmD7DcHZRPvl5+1OblIZ1rQDybjbsUMEfIpIE/LMIQ+O5LBb9esgaKLXioqod
-	MIdv8QlFKpSkubfg66REIrBsjdc/OdvqA4O29b3Eg7uPfEymgcHWaUXoj5R053gHQkx4/IPkNbl
-	myxsKC0sc9Ftjql17Mi+zS0WHGmV9rEd7D4OVK10tMUYVI6hfLVOcrSj5mnrCMKVnNY7pGYYJ9E
-	XpzG17aMBpDhm2zy/2mbycUD/1TSJSNWCPQE0n9JuopFHwS9k5dDPgPVvDGsKUW4E/yh9Ia4H29
-	Ou3IIycuVrc+GasBxQ3u9/oRrqNX/Jv6oQv2lKoWVYxa5tsRtMNWOmGumhVpdubyLrLURoWkoaC
-	VPpaOlDxY9LpHW47hKGsxXjZRqpl9J+KerQPEw==
-X-Received: by 2002:a05:600c:64c7:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bd936c779fmr2633105e9.33.1797366732489;
-        Tue, 15 Dec 2026 12:32:12 -0800 (PST)
-Received: from localhost ([208.127.45.13])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm65326875e9.5.2026.12.15.12.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:32:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:32:07 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
-Message-ID: <ayGjYwSoA2gRFEgO@FV6GYCPJ69>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-16-jiri@resnulli.us>
- <yq5atskt1mjr.fsf@kernel.org>
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=glfvm4pY
+Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jpphw4thFzW68;
+	Tue, 15 Dec 2026 21:35:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797366944;
+	bh=5cTKEa01ZKHG+KGKqHiQ8yxoXanP2Qp2KHSbxJ/j66k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=glfvm4pYjSdoJImHjWZnbq1xM5kcLVQkvHpS2buC1mDLzFaG0VGoUeQ5hf/UvuXf5
+	 nkMBViCl89g5buN/ydzRJpfmOuYA3ZMYMnxnpUffH8xweEt72ModaNiMq4xoM0ss9T
+	 iSF9t9J2NdmAGrt12Qx0RMCuHjPm9L2P+O05xJjo=
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jppht1YQmzbR5;
+	Tue, 15 Dec 2026 21:35:42 +0100 (CET)
+Date: Tue, 15 Dec 2026 21:35:36 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>
+Cc: Bryam Vargas <hexlabsecurity@proton.me>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jann Horn <jannh@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	Jonathan Corbet <corbet@lwn.net>, Justin Suess <utilityemal77@gmail.com>, 
+	Kees Cook <kees@kernel.org>, Konstantin Meskhidze <konstantin.meskhidze@huawei.com>, 
+	Leon Romanovsky <leon@kernel.org>, Matthieu Buffet <matthieu@buffet.re>, 
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>, Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>, 
+	Paul Moore <paul@paul-moore.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Tingmao Wang <m@maowtm.org>, Ubisectech Sirius <bugreport@ubisectech.com>, 
+	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] landlock: Document the access-control threat model
+Message-ID: <20261215.ogh3ooBae4Oo@digikod.net>
+References: <20261207202349.2805999-1-mic@digikod.net>
+ <20261207202349.2805999-3-mic@digikod.net>
+ <axmL-Ko3KhNorOZ2@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -107,74 +73,387 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <yq5atskt1mjr.fsf@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axmL-Ko3KhNorOZ2@google.com>
+X-Infomaniak-Routing: alpha
 
-Fri, Dec 04, 2026 at 09:23:52AM +0100, aneesh.kumar@kernel.org wrote:
->Jiri Pirko <jiri@resnulli.us> writes:
->
->> From: Jiri Pirko <jiri@nvidia.com>
->>
->> Add a command-line client that discovers and queries any CTLV device,
->> with optional names from a specification directory.
->>
->
-> [ ... 182 lines skipped ... ] 
->
->> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
->> +blob holds the file. An output blob is written to the file whole, so give it
->> +the ``"length"`` the operation writes; without one it starts at a byte and
->> +grows to each ``required-length`` the operation fails with, the operation
->> +being retried. An ``inout`` blob is read from the file and written back.
->> +
->
-> [ ... 1376 lines skipped ... ] 
->
->> +/* The device does not say how much it wrote, so a file gets the whole blob. */
->> +static int blobs_save(const struct blob_files *blobs)
->> +{
->> +	unsigned int i;
->> +
->> +	for (i = 0; i < blobs->count; i++) {
->> +		const struct blob_file *blob = &blobs->files[i];
->> +		FILE *file;
->> +		int ret = 0;
->> +
->> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
->> +			continue;
->> +		file = fopen(blob->path, "we");
->> +		if (!file)
->> +			ret = -errno;
->> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
->>
->
->Should we limit this write to the length returned by evidence-get? IIUC,
->blob->len is the output buffer capacity, while evidence-get reports the
->actual evidence length in results.length. That can be smaller than
->blob->len
+On Wed, Dec 09, 2026 at 06:12:24PM +0100, Günther Noack wrote:
+> Hello Mickaël!
+> 
+> Awesome, thank you for the update to the threat model!  This is
+> looking much better!  Still some comments, but mostly wording nits to
+> make it as precise and unambiguous as possible.  I'm overall quite
+> happy with this.
+> 
+> On Mon, Dec 07, 2026 at 09:23:48PM +0100, Mickaël Salaün wrote:
+> > Landlock restricts a task's ambient rights, as described in the original
+> > submission [1].  An enforcement report needs to distinguish a missing
+> > check from use of authority already granted or an operation that the
+> > policy never restricted.  The general kernel threat model does not
+> > describe that boundary for a Landlock domain.
+> > 
+> > TCP and MPTCP illustrate why this distinction matters.  The TCP rights
+> > apply to TCP sockets, not MPTCP sockets, even when an MPTCP socket
+> > communicates with a plain TCP peer.  Extending the TCP rights to MPTCP
+> > could turn operations allowed under existing policies into denials.
+> > Separate rights let Landlock extend coverage incrementally without
+> > changing what those policies restrict.
+> > 
+> > Document how to identify the applicable restriction and subject.  A
+> > missing check on one operation differs in impact from losing an
+> > inherited domain, and other mechanisms may still deny the operation.
+> > Link to the userspace guide for file descriptor rights and credential
+> > selection.  Retitle the document to reflect its focus on Landlock's
+> > security design.
+> > 
+> > Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> > Cc: Günther Noack <gnoack@google.com>
+> > Cc: Jonathan Corbet <corbet@lwn.net>
+> > Cc: Leon Romanovsky <leon@kernel.org>
+> > Cc: Paul Moore <paul@paul-moore.com>
+> > Cc: Shuah Khan <skhan@linuxfoundation.org>
+> > Cc: Willy Tarreau <w@1wt.eu>
+> > Link: https://lore.kernel.org/r/20210422154123.13086-1-mic@digikod.net [1]
+> > Closes: https://github.com/landlock-lsm/linux/issues/64
+> > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > ---
+> > 
+> > Changes since v1:
+> > https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+> > - Classify the documented operation rather than its effect alone, and
+> >   cover loss of restrictions without an explicit domain transition
+> >   (pointed out by Noack).  Distinguish intentional TSYNC policy
+> >   replacement from such loss.
+> > - Classify a missed check as under-enforcement even if another mechanism
+> >   denies the operation.
+> > - Describe per-category permissions alongside access rights and scopes.
+> > - Make the TCP example hinge on the socket protocol, and explain why
+> >   separate MPTCP rights would preserve existing TCP policies.
+> > - Distinguish an open file from a new open relative to a directory FD
+> >   (suggested by Noack).  Refer to the userspace guide for file
+> >   descriptor rights and io_uring delegation.
+> > - Clarify that userspace chooses best-effort fallback; the kernel
+> >   rejects unknown handled rights.
+> > - Keep impact brief and drop the sandbox-construction guidance and
+> >   duplicated limitations and logging details.
+> > ---
+> >  Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
+> >  Documentation/userspace-api/landlock.rst |  4 +
+> >  2 files changed, 94 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/Documentation/security/landlock.rst b/Documentation/security/landlock.rst
+> > index 98c2e7139e8d..934bff3a6c21 100644
+> > --- a/Documentation/security/landlock.rst
+> > +++ b/Documentation/security/landlock.rst
+> > @@ -3,12 +3,12 @@
+> >  .. Copyright © 2019-2020 ANSSI
+> >  .. Copyright © 2026 Cloudflare, Inc.
+> >  
+> > -==================================
+> > -Landlock LSM: kernel documentation
+> > -==================================
+> > +=========================
+> > +Landlock: Security design
+> > +=========================
+> >  
+> >  :Author: Mickaël Salaün
+> > -:Date: November 2026
+> > +:Date: December 2026
+> >  
+> >  Landlock's goal is to create scoped access-control (i.e. sandboxing).  To
+> >  harden a whole system, this feature should be available to any process,
+> > @@ -29,6 +29,92 @@ constraints can be added.
+> >  User space documentation can be found here:
+> >  Documentation/userspace-api/landlock.rst.
+> >  
+> > +Threat model
+> > +============
+> > +
+> > +This section concerns policy enforcement.  Vulnerabilities in Landlock's
+> > +implementation, like those in other kernel code, are also subject to
+> > +Documentation/process/threat-model.rst.
+> > +
+> > +What Landlock protects
+> > +----------------------
+> > +
+> > +A Landlock domain is the policy enforced on a thread.  It is attached to the
+> > +thread's credentials, inherited by its children and preserved across
+> > +:manpage:`execve(2)`.  Its restrictions come from the rulesets enforced in
+> > +successive layers:
+> 
+> Maybe add another bullet point here:
+> 
+>   * An attempted operation is allowed in a Landlock domain, if it is
+>     allowed by each of its layers individually.  The enforcement of an
+>     additional layer can never lift an existing Landlock-enforced
+>     restriction.
+> 
+> (...to drive the point home that the checks done by the layers are
+> independent of each other.  We've already had bugs where we've
+> accidentally broken that invariant, like the recent "refer" bug.
 
-You are right. Whenever the caller gives a longer "length" than the
-operation needs, the file ends with bytes that were never written.
-ctlvctl can't use results.length for this though. It knows no family,
-so it can't tell that this reply field belongs to that blob.
+I put that rule first and dropped the set terminology. For an operation
+that needs several handled rights, the rules have to grant each of them,
+not just match the operation once.
 
-I fixed it in CTLV itself, for v3:
+> 
+> I also rephrased this in terms of "when is a single attempted
+> operation allowed"; the union/intersection wording sounds precise but
+> feels a bit unclear without first defining what the sets are.)
 
-- A TLV of an action's request may carry a new header flag,
-  CTLV_HDR_F_WRITABLE, by which the caller lets the kernel write its
-  payload. A family declares which of its request fields take the
-  flag, integers, bools, enums and flags only, so the message keeps
-  its shape, and op-schema-get reports them. The kernel writes only
-  once the action succeeded. A failed one leaves the request as it
-  was sent.
-- The blob descriptor got such a field, "written-length": the bytes
-  the op wrote to an output or inout blob, counted from its start,
-  and zero for a blob the op did not touch. "length" stays what the
-  caller sent. The core fills it from what the family wrote, so it
-  works for every family and every blob with no code in the family,
-  and op-schema-get says which blobs take it.
+Indeed
 
-ctlvctl asks for it and saves only that many bytes of an output blob.
+> 
+> 
+> > +* A layer declares the access rights or permissions it handles.  Its matching
+> > +  rules grant exceptions to the restrictions, for example to open files beneath
+> > +  a directory or to exercise a particular Linux capability.  For a given
+> > +  access, the grants from matching rules in one layer form a union.
+> 
+> * "Handling" is Landlock lingo, and not clear without explaining it, IMHO.
+> * Rules match an attempted operation, not a layer; I'd drop the "matching".
+> * "The grants form a union" is a bit unclear without explaining what
+>   the set is; I assume the idea is that an attempted operation is
+>   allowed if one or more rules match?
+> * (Nit: I would set terminology in italic, since "handled" and
+>   "permissions" can otherwise be understood in a more general sense.)
+> 
+> Suggestion:
+> 
+>   * A layer specifies the operations that it restricts by declaring
+>     them as *handled access rights* or *permissions*.
 
-[..]
+Ok
+
+> 
+>   * A layer's rules grant exceptions to these restrictions, for
+>     example to open files beneath a directory or to exercise a
+>     particular Linux capability.  An attempted operation is allowed
+>     under a Landlock layer if and only if either the operation is
+>     unrestricted, or one or more of the rules matched it.
+> 
+> 
+> > +* A layer can scope an outgoing interaction.  For example, it can restrict
+> > +  signals sent to other processes to recipients in the domain it creates or in
+> > +  descendant domains.
+> 
+> Optional suggestion:
+> 
+>     "A layer can scope an outgoing interaction to stay within the
+>     bounds of the newly created Landlock domain and its child
+>     domains.  For example, ..."
+> 
+> > +* Some restrictions are implicit.  For example, a sandboxed tracer thread can
+> > +  only establish a tracing relationship with a target thread in the same or
+> > +  a descendant domain, regardless of the rights its rulesets handle.
+> > +
+> > +The domain allows the intersection of the accesses allowed by its layers.  A
+> > +thread cannot regain access by enforcing another ruleset on itself.
+> 
+> (As mentioned above, I'd move that to the top of the bullet points
+> above, so that it's clear why we are talking about layers
+> individually.)
+> 
+> > +Threads of
+> > +one process share an address space and are not security boundaries.  A
+> > +successful sys_landlock_restrict_self() call with
+> > +``LANDLOCK_RESTRICT_SELF_TSYNC`` replaces the sibling threads' policies with
+> > +the caller's resulting Landlock policy rather than adding a layer to theirs.
+> 
+> Nit: Maybe use the manpage-link syntax for landlock_restrict_self(2).
+> (Otherwise, sounds good - this is to the point.)
+
+We should not use manpage-link for things defined in the kernel doc
+(e.g. Landlock syscalls).
+
+> 
+> > +
+> > +Authority already held
+> > +----------------------
+> > +
+> > +Adding a layer does not revoke rights already attached to an open file.
+> > +Those rights stay with the open file when its descriptor is inherited or
+> > +passed to another process, even one in a less restricted domain (see
+> > +:ref:`landlock-fd-rights`).  In contrast, opening another file relative to a
+> > +directory descriptor is a new access: the descriptor identifies where to
+> > +start lookup, not which files the task may open.
+> 
+> Nit: I would suggest a new paragraph before "In contrast", because
+> it's a separate point.
+> 
+> Maybe: s/In contrast,/However,/ ? -- It might be surprising to some
+> readers, when seeing it through a "Capsicum" lens.
+> 
+> "...is a new access" is a bit unclear; maybe say "...is checked solely
+> against the calling thread's Landlock domain"?
+
+I split this out and said that Landlock uses the credentials for the new
+open. That also covers the io_uring example, where those credentials can
+differ from the submitting thread's.
+
+> 
+> 
+> > +Landlock can restrict a caller's access to a service's socket, but work
+> > +performed under the service's own credentials is subject to the service's
+> > +policy, not the caller's.
+> 
+> Nit: A "service's socket" can be both a server-side and client-side
+> file.  Maybe say "Landlock can restrict outgoing connections to a
+> service's socket" instead?
+
+Looks good
+
+> 
+> 
+> > +For asynchronous work, the submitting thread and the credentials that govern
+> > +the request can differ.  For example, an io_uring file open can use a
+> > +registered personality's saved credentials (see
+> > +:ref:`landlock-io-uring-credentials`).
+> 
+> Nit: "credentials (including the Landlock domain)"?  It might not be
+> clear otherwise why credentials are related to that.  Seccomp is
+> managed outside of credentials as well, after all.
+
+Ok
+
+> 
+> 
+> > +Classifying a report
+> > +--------------------
+> > +
+> > +Identify the documented operation and the Landlock restrictions that should
+> > +have applied to it, including which credentials should have governed it.
+> > +Consult :ref:`userspace-api/landlock:Kernel interface` for the scope of each
+> > +control.  A Landlock restriction applies to the operation it covers regardless
+> > +of which system call performs it.  For example, the TCP connect right covers
+> > +connecting a TCP socket, even implicitly.  It does not cover connecting an
+> > +MPTCP socket.
+> 
+> I'm not sure what "even implicitly" alludes to?  After "regardless of
+> which system call", I would have expected the example to be something
+> like open(), openat(), openat2(), opens through io_uring?  (Should we
+> maybe document the non-coverage of MPTCP with the TCP rights?)
+
+That referred to TCP fast open, which the new text names. I kept the
+MPTC contrast to show that a similar operation on a different socket
+protocol can be outside the TCP right.
+
+> 
+> > +
+> 
+> Above this list, maybe have a sentence leading into it, like
+> 
+>     If possible, classify the bug into one of the following categories:
+> 
+> > +* **Under-enforcement:** Landlock fails to enforce an applicable restriction,
+> > +  even if another mechanism ultimately denies the operation.  Unexpected loss
+> > +  of an inherited restriction is also a security bug, even without an explicit
+> > +  domain transition.  The sibling synchronization described above is
+> > +  intentional.  Holding a capability does not exempt a task from an applicable
+> > +  Landlock restriction.
+> 
+> "Loss of a restriction" feels almost like a double negation.  Why not
+> phrase it in terms of an attempted operation, e.g.,
+> 
+>   * **Under-enforcement:** An attempted operation is allowed where it
+>       should be denied. [...]
+
+I think it's better to have Landlock as the subject because a missed
+Landlock check is a bug even if another control denies the operation.
+
+
+>   * **Over-enforcement:** An attempted operation is denied where it
+>       should be allowed. [...]  
+> 
+> I feel that the circumstances captured in the "where it should be" are
+> already sufficiently explained elsewhere, e.g. we do say above that
+> restrictions can't be lifted by enforcing an additional layer, and
+> that sibling TSYNC is on purpose.
+> 
+> > +* **Over-enforcement:** Landlock denies more than its contract requires.  This
+> > +  is a compatibility bug, not a bypass.  An intentional implicit denial is
+> > +  not over-enforcement.
+> > +* **Not restricted:** A policy can leave a covered operation unrestricted if
+> > +  no explicit or implicit restriction applies.  An operation outside
+> > +  Landlock's documented coverage for the running ABI and kernel configuration
+> > +  is a coverage limitation.  Best-effort sandboxing is a userspace choice:
+> > +  the kernel rejects unknown handled rights (see
+> > +  :ref:`userspace-api/landlock:Compatibility`).
+> 
+> Nit: Call the last section "Non-restrictable operations", maybe?
+> These are the reports about "missing features", if I understand
+> correctly?  (For example, the one where there was an IOCTL-like
+> interface in io_uring that had operations which we otherwise
+> restricted with the ioctl_dev right?)
+> 
+> I do not follow what you mean in the first sentence by "a *covered*
+> operation"; if this is referring to cases where people do not "handle"
+> an access right and are then surprised that it is still allowed, I
+> think that follows from the existing documentation, and I don't
+> remember a report like that.  Maybe drop that sentence?
+
+The idea was to talk about what Landlock covers, but I'll use feature
+instead.
+
+> 
+> (I generally think that boundaries between the first and last category
+> are blurry; people who find a "Not restricted" case might perceive it
+> as a "Under-enforcement".)
+> 
+> 
+> > +For an enforcement bug, distinguish a missed check for one right from loss of
+> > +an entire domain; other access controls, including DAC and other LSMs, still
+> > +apply.  Follow Documentation/process/security-bugs.rst for security reports
+> > +and Documentation/admin-guide/reporting-issues.rst for ordinary bugs.  For
+> > +coverage requests, see :ref:`userspace-api/landlock:Current limitations` and
+> > +the `Landlock issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
+> 
+> Very good.
+> 
+> Minor: Maybe be more explicit about looking at docs and issue tracker, e.g.,
+> 
+>   Before filing a feature request, please check for duplicates in
+>   :ref:`userspace-api/landlock:Current limitations` and the `Landlock
+>   issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
+
+Agreed.  I added that advice and included the mailing list as another
+place to look for duplicates.
+
+> 
+> > +
+> >  Guiding principles for safe access controls
+> >  ===========================================
+> >  
+> > diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> > index 0fa4bfb4817e..d09d30d25ab0 100644
+> > --- a/Documentation/userspace-api/landlock.rst
+> > +++ b/Documentation/userspace-api/landlock.rst
+> > @@ -669,6 +669,8 @@ for writing, sidestepping the ``LANDLOCK_ACCESS_FS_TRUNCATE`` right.
+> >  
+> >  The truncate right is associated with the opened file (see below).
+> >  
+> > +.. _landlock-fd-rights:
+> > +
+> >  Rights associated with file descriptors
+> >  ---------------------------------------
+> >  
+> > @@ -688,6 +690,8 @@ both before and after the enforcement.  It is also possible to pass such file
+> >  descriptors between processes, keeping their Landlock properties, even when some
+> >  of the involved processes do not have an enforced Landlock ruleset.
+> >  
+> > +.. _landlock-io-uring-credentials:
+> > +
+> >  Sharing io_uring rings
+> >  ----------------------
+> >  
+> > -- 
+> > 2.56.1
+> > 
+> 
+> Thank you for looking into this!  I think this is time well invested
+> and will result in fewer mistaken bug reports.
+> 
+> —Günther
+> 
