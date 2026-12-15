@@ -1,103 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341002;
-	b=ZwNnGbyL2bgQcyb3P5mcXWs4GiA6F10gH/K8uBq0p0ms8MUQCyNqBjG+/5eUzCgrgvd+
-	 7dCCBf/Wdz7nD+zkvQMJ2dJLIvcDI8CkI/JfCVdFFZjkCNtN6v33+qFfHg4QG/jmSLdKh
-	 t08MBvgeV3EoDgegYurHEkLGAfxSIMySV96Sk/Pu8neDNOUux4t23fIcwF92g8+6Ma7eF
-	 +RtOBIytQJtotrjBF1j2TR+4UiE5uiTTdqyXsT2pq++R4aDghNSUni4IX/V3nCAIE+Bt8
-	 tBKVZO0KvHm26lWs8EtE1lksie3Olk/2C8ShBhNxqWtwq8VD5F1zScr1XVoK5mwog2Q==
+	t=1797341180;
+	b=fNlQ8r18vYpUSGtYIlc5FAL6I6fiEATbYrfhj9RraSivfnx24raHNy6AIcYVkyhjHk32
+	 WKHTMEZjrbRaFRDXzQ+dg3yn/7XKHCOh8b1WMPDnRXEpawr87zkymflwKEB2KqNqG4Wli
+	 MtGlN5U2MoIrGzMSJtokO1MeWqLM0sxxVubGOSqFJ0sqJ41aoJJRak+W9hFMkuPpj+hOe
+	 daHJhRy9mWFj55OgOVPagEubIW5AIX1SvYX929gFelQD5JsgshEi1LPv6igP1YivU+IxK
+	 hB9wN87Yq4TJznVtSbRdSW2TrRAjCCyJ3ENJD3LyOYAeCPvAWRVqQeVOTWrl7FxWHMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341002;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-	b=J2LvyCv6jhz0tAXHy2rgVQoJtkmPOTY/CcwggXrs5kiDXChEDb5VXISEofv6UATyhyFE
-	 bqyhS0sxpiCOVg/r1uztgAJ/H49E4JZxZPLvotwurCeMlVHNvBKNciA/n3bvkSV3FWMfN
-	 L7h5oSgmEa9NJxUgxQZvTey1hYcXM07nwwOQQoIY+fDqIS4tDJb7gS/myCAM4GKIM1Wiw
-	 a31Xo1ZNof2e8zxQ+zOgzbVG/vtiFZ5jrausVoGN8SLKstM4Jtj8vDAssUTPUd88B2Pub
-	 q5YH9QJws61Is6yM781wFlZoSfausEEg8TBwmxfRgjkJ4MhmiBTHpOwgzUFrABK9xmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341180;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=vQnrVSp0kmnMtZ15WmzTMijRGXVOtGnrit4rX698nAI=;
+	b=eofE4WsGmAIXKnfPCD04F9OSnQsPL4mi4dSvXQvzEN9m/LqSpqBVuCJh8J3egGGM4A4c
+	 kvtQqO5KmLHYLoKsxRjWf+bY2FASDQzdHpBr4qpEKoOxxnt7+idASZskua+xBpT+2jn8+
+	 5xMHnQ1Tuk1r78Z259o7ecpfpSubjK5Nb5dL2c9BIMEw3KWrDQ8/sW4wAANG4ZDlLLwjM
+	 x9sfIaQZkVzg/fB7O6UaQnbxdWYi+2tS4qqeB8iAd8EZaO1967gpL41G68Vpl4mnbIgRo
+	 5lgY05cirstCiYXbaEvu0zS176WwofRirTpwWoPbIMyyq7LWbqQedkThevopFZN2sqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5LIcmlW7;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A994606A31F;
-	Tue, 15 Dec 2026 13:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A994606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98022606A31D;
+	Tue, 15 Dec 2026 13:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98022606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341001; x=1828877001;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-  b=ZYgi+iTCjIfm66zfqKWtJHdvgUTkRUi550ZpHV8MgK3xobfOJOurLj9R
-   pmsuECadE81V/E/YO6UqRQay0ZGsWsCBsaiJqoI0Z8RgTf04TMQnsionb
-   srJgZiLoaGSdoomPlM/x2yu2lUxFnNS8LYiCXrN8heKzcSz0ACm13u7f5
-   SdlxuAvIXDbO+LpuNrH61DNSkwW9Csl5uhE5UCUVPQa1CqIxX7c9H3CtZ
-   jZzkLPX69w8gS5sjqUj/yEJ2ukHhfIWBaEPAOH1zG3VAcOOB8aqhWBMjG
-   hmFg8W42kxp0SdSNNErThTY8ZIfFGkE3rTppC4ToUER9Flo5jvGjHlzmc
-   w==;
-X-CSE-ConnectionGUID: CkJdYD9OS5mpECvO6GCcEw==
-X-CSE-MsgGUID: lElpXEq+QPy5eqHmv1tjOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6324564"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6324564"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:23:20 -0800
-X-CSE-ConnectionGUID: jDVb0QUmTsSR7vjtv6Nw2A==
-X-CSE-MsgGUID: +e4nHvf3TTmOhUnSE4SMyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17217364"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 05:23:14 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdSUo-00000000J4F-1XNR;
-	Tue, 15 Dec 2026 13:23:10 +0000
-Date: Tue, 15 Dec 2026 21:22:41 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5LIcmlW7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=vQnrVSp0kmnMtZ15WmzTMijRGXVOtGnrit4rX698nAI=; b=5LIcmlW7O8JG7iGCYhAR1DTpwV
+	8SyRN7l58kmDFRMofu9seLQv8JbQ6jgd/drm2+I81M/x5JPa/Kk9XUqNWe7Ed08KpP8ad0fEW9XM1
+	JrMFmSGvDN1+uVgyd33R/dwfGG4v/IGo3363hiztu3MhjMMFR2CPS30JLNxkMD+SslK0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdSXc-005I52-LR; Tue, 15 Dec 2026 14:26:04 +0100
+Date: Tue, 15 Dec 2026 14:26:04 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261215211023.dGpgLg9P-lkp@intel.com>
-References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest
+ for ethtool EEE
+Message-ID: <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <20261210155631.149671-3-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,103 +76,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+In-Reply-To: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
 
-Hi Sebastian,
+> +def eee_test_active(cfg):
+> +    """ Validate that the EEE status matches what both ends advertise.
+> +
+> +    EEE is reported as active only when it's enabled, and when both the local
+> +    device and the peer advertise it for the speed the link runs at.
+> +
+> +    Failing this test can happen if the MAC driver reports EEE as active
+> +    without looking at the negotiation result.
+> +    """
+> +
+> +    eee = eee_setup(cfg)
+> +    link = ethtool(f"{cfg.ifname}", json=True)[0]
+> +
+> +    ret, lp_adv = get_local_eee_lp_advertising(cfg)
+> +    if ret != 0:
+> +        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
 
-kernel test robot noticed the following build errors:
+If we have got this far, we know the device under test has basic EEE
+support. Rather than skip if LP is missing, maybe it should return a
+failure, in order to encourage LP being provided?
 
-[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+> +@ksft_disruptive
+> +def eee_test_advertise_disabled(cfg):
+> +    """ Validate that we don't advertise EEE when it's disabled.
+> +
+> +    This runs with 'eee off', or as-is on devices that don't support EEE at
+> +    all. In both cases the LP must not see any EEE mode from us.
+> +
+> +    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
+> +    EEE is disabled, which is also the case when the MAC driver never called
+> +    phy_support_eee().
+> +
+> +    Failing this test likely means that the PHY keeps advertising EEE on its
+> +    own, either because nothing clears its advertisement, or because the PHY
+> +    driver uses the wrong register for it.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
-base:   af472be82873f9e0f184a44ec22aabb3a88c9577
-patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
-patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/config)
-compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/reproduce)
+I can think of one more reason. The PHY device is doing EEE on its
+own, without the help of the MAC, and without any controls. For
+phylib, the PHY driver is missing the .disable_autonomous_eee callback
+to turn this off.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215211023.dGpgLg9P-lkp@intel.com/
+EEE only works in full duplex modes. So you could check that:
 
-All errors (new ones prefixed by >>):
+1: Local supported/advertised/LP never lists Half link modes.
 
-   In file included from kernel/sched/build_policy.c:58:
->> kernel/sched/deadline.c:4303:8: error: call to undeclared function 'sched_rt_global_validate'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
-         |               ^
-   kernel/sched/deadline.c:4303:8: note: did you mean 'sched_dl_global_validate'?
-   kernel/sched/deadline.c:3855:12: note: 'sched_dl_global_validate' declared here
-    3855 | static int sched_dl_global_validate(u64 period, u64 runtime)
-         |            ^
-   1 error generated.
+2: If both ends support a common Half link mode, start in a common
+Full link mode with EEE enabled, and then cause the link to
+renegotiate to the Half mode. Check that EEE is disabled. Then return
+back to the Full mode and ensure EEE is enabled again and no settings
+have changed.
+
+	Andrew
 
 
-vim +/sched_rt_global_validate +4303 kernel/sched/deadline.c
 
-  4270	
-  4271	#define SCHED_ATTR(_name)					\
-  4272		static struct kobj_attribute sched_attr_## _name =	\
-  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
-  4274	
-  4275	DEFINE_MUTEX(sched_dl_update_lock);
-  4276	int sched_dl_try_boundary(int *period, int *runtime)
-  4277	{
-  4278		u64 period_ns, runtime_ns;
-  4279		int ret;
-  4280	
-  4281		lockdep_assert_held(&sched_dl_update_lock);
-  4282		if (runtime) {
-  4283			if (*runtime < 0)
-  4284				runtime_ns = RUNTIME_INF;
-  4285			else
-  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
-  4287		} else {
-  4288			runtime_ns = global_dl_runtime();
-  4289		}
-  4290	
-  4291		if (period)
-  4292			period_ns = (u64)*period * NSEC_PER_USEC;
-  4293		else
-  4294			period_ns = global_dl_period();
-  4295	
-  4296		if (runtime_ns != RUNTIME_INF) {
-  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
-  4298				return -EINVAL;
-  4299		}
-  4300	
-  4301		sched_domains_mutex_lock();
-  4302	
-> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
-  4304		if (ret) {
-  4305			sched_domains_mutex_unlock();
-  4306			return ret;
-  4307		}
-  4308	
-  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
-  4310		if (ret) {
-  4311			sched_domains_mutex_unlock();
-  4312			return ret;
-  4313		}
-  4314	
-  4315		if (period)
-  4316			sysfs_dl_period = *period;
-  4317		if (runtime)
-  4318			sysfs_dl_runtime = *runtime;
-  4319	
-  4320		sched_dl_do_global();
-  4321		sched_domains_mutex_unlock();
-  4322		/*
-  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
-  4324		 * recompute per root domain and per cpus variables accordingly.
-  4325		 */
-  4326		rebuild_sched_domains();
-  4327		return 0;
-  4328	}
-  4329	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
