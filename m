@@ -1,105 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797337909;
-	b=A01YcN/B+wdr48EzmkVXVpH5++0Psy2A3hAMXlwXw8kkL26CTknXAwvmM4yzQmDn9FBX
-	 lmssPtlidmJZ45QsLflYqb2pV7n4W/XbP1/uKPn6sKAjnsLPigi+HFkaRsn0WdoZtip92
-	 HzBjOaEEMoqzTDNAMvUl5BGdik5lqV1nGbx64L8J2sB9gd3GpAKcPJvC13tR002dDkOm1
-	 Z9G0bCZ5cESYFQ0pPAcVNJkhH5eOZcJDorK8BYaqGKV3LVVpus4/ElJgVdHAGzVXIWm2J
-	 MzqTO3zjg4n6pFEkqvcVklqW8sr+uLE0pxvKOM+IdLXkTzSAvcvFrEFdBil2ozgbr4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337909;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HzIL2GrJyVwHrlgFuc9UZ+B+mKK+zfM2HgVTJGy4E4s=;
-	b=HS8W8MWLeAjqzl8dqOLBNYjyGOkYcpdsDQIRckuKL7HQdtTT8P0acDP8Lkyma2h9OMdf
-	 LgJPlLLJxO5UEJHBP1wLc6J99PEMv0PZA5N4zeYYtsxjm/HqHE5L8gom1VyDvfls3tKnd
-	 zpDMGA+wWZs1HnZ+X0SqvFxyAycvYQDZeOgaC1Oms//aYgeQcHFK2nYQfxjAZ3wU3qToC
-	 UgcDtHZ3JL6MZ/RoMlD4uS7QwQRzco4DoXCM+z2WuT6yG+4RmZTGVGBCWCfAw/OkqmD1P
-	 QDKMtHdSTR495DDRRKf1YaHFBsVSBGD6Tq5WIt5ShrDFjhAuPBKI0WjFrPS7OxIOP8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="xcwEnrt/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.0
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013000.outbound.protection.outlook.com [40.107.159.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE23A606A31D;
-	Tue, 15 Dec 2026 12:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE23A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797338854;
+	b=HGWrn0JjJ2EJRaASgWBPQEgcnV6pPl94RPvzrpBBfMSvb5ly4HZvySAVcTQ1AQHCdMfk
+	 wsyj447ZANn3js+5ie6DMNwvAdUFa8rDxU7LT/WKkRj9uYBz90cD9oQk68dUI1e1j5tco
+	 qlPZM34xhGWeXFdG2IpyqOaEStjd0TWUmuakAzbJkCQFROfmsQyoijGX7qK6Way8y0SwL
+	 owI3A2AFvXtV6oSTwtnrc8AHw+3BJ4tB+AF0Aml+3+c7LpoOY3tGwNKlKx1dP5Of+6RDA
+	 X/PjY8xgGqlBKzHmNVaDDHmPr1S3OXsh0n6ltFxGeMU0ggmEbyoO99yI2DYAvh3IjCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338854;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dtlodQ8YvEALRO5ddPPSx6Ylqc2id5gizQVxpH/S7eo=;
+	b=q1phHbCmtZ4rAv2G4vjUm225ekYOhKvMkU/H8Mwu/hLI1OzJL0ClcIjVQw1vBpMwQqIg
+	 jNnyImYOFVlb38xpspX2+edbramI6TCwl4ZB5YqLnfdoC1+8slmiM1nLc/W5D3sfeEBlq
+	 HIVyvJrFf0qvYAxLtamO8U+5tALYO1SCDG/P/hj/ldgDLI684vNDXAqtwwVYY6Mkuocke
+	 eHLZ4GlbC5Z4fZp7AMcq8OB5UrGQTqWJ9Gagw4XFwYl3Ek1gMNyYmYt1pCjPJQ4eQJw4v
+	 8Ip8vHtGmjkpzuLHlqemBsEu0jhod3qMY/JVToFmN9C01QL9j/8r0gKA3sx47jRq0KA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mUDlk01w;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D64B606A31D;
+	Tue, 15 Dec 2026 12:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D64B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xcwEnrt/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JKqLw0abIbhv6ZvyaLvGH2j1VvaW7eiw/o2TBHf3XeqSeqOS7Ksrh4dzWqU4bqBreVH+J8+LX7EOyGDANfKaIh5GW56pP6tsXV0qcqmXIkmeoiEZDsujnPJQrq1Q0nB2+RHMSdvxQiUlIsZP0ipk3VdyaEUUDBqQaTDm8M2AUnRjTL3oINYPG7//sVmasIRwSpJEQQt0TfXIuzFhjVd39SRZO0lmlBi7IZqVrJLWP8nthNF2uT0Lqhzg0MbNFrpdKXv0l2YfbUWLck+LvnI77mZd0TMrXL4DwZ1Yfi18kYtRlAdq9DjVXogWrhFE/Fmmn9n+iY/RWdeBd4s9n9X7fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HzIL2GrJyVwHrlgFuc9UZ+B+mKK+zfM2HgVTJGy4E4s=;
- b=w16YZALkGYX1KtrCsZEnBEO5XGT6ImV+F9xIeYkqaUtqE6qvLy2623OY5WK4ME4RzlLHbnmnIdG73FkJFz+6us6rHzblWA8iyBWBCSzgKpnuuxDtN1wymNPpT3XmCAeAd+YxDwDEoG7XN0ivHusmcEAjcdLJbs7cRWIr08mU3YqxjGemrs9TWL6fjWBrKqvTk6Q3vMytjnlriccurt/KPYAK6V5rzEdMSHeTKcj78hBQ/J+CGOWwjVD5HIWkJbq/ktgEeKojN2BZnSjo9knnGInkHwtK2Xefa3YMr0RxgBXUGnZUmT8iTlv85ll9x6w0iXJ+gfIhnWWF9CrSBShh+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HzIL2GrJyVwHrlgFuc9UZ+B+mKK+zfM2HgVTJGy4E4s=;
- b=xcwEnrt/7B7bFitZH2iOCUXITGfMoZg8EaMNTbybVuDmLxhyGSo0ZgUMSllf0xOn8RHDEt70/utXI+AKGmZcjmZQiMvoqxLsMJqecm02f7bjcL5Z+AjPzMjHL3ijH5Rzdq6+Cib/ZGSFmxMydXbZ6Kr4TYlyu5thSkNtNLJiAl598BtrEvuHxH9mRO/tUsOjVD0pLLxyjQLrj8Prz9QC23haqmQl8trHevIpRZVwA2EgjUUaLvx0zx0lxYQjpYRk9NW7P6CAYW9bdgL5Smh+czJsU8bGnJvhXPHG9p32CvcwW7zHbznpANg0GjmA33ECkCTWeABeS+wQwQR9pOb9Cg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16) by DB9PR04MB8124.eurprd04.prod.outlook.com with HTTP
- via P2P; Tue, 15 Dec 2026 12:31:44 +0000
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
- 12:31:44 +0000
-Message-ID: <20d5ebe6-e0bb-4b54-87eb-7f829b98f6af@oss.nxp.com>
-Date: Tue, 15 Dec 2026 14:31:41 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering every
- clock at boot
-To: Brian Masney <masneyb@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
- Brian Masney <bmasney+clk@redhat.com>, Sudeep Holla
- <sudeep.holla@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
- Alberto Ruiz <aruizrui@redhat.com>, linux-arm-kernel@lists.infradead.org,
- Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
- linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
- Eric Chanudet <echanude@redhat.com>, Enric Balletbo <eballetb@redhat.com>,
- NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com> <axKlnR6Mz6wt-Edn@pluto>
- <a213463a-b786-4168-8f75-5eaef0c480d3@oss.nxp.com> <axq565ZBTk5v5yhg@x1g10>
- <95f8c5e6-0f65-4a3d-992f-8a17f4e42f37@oss.nxp.com> <ayAN_djozRUDTSU_@x1g10>
-Content-Language: en-GB
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-In-Reply-To: <ayAN_djozRUDTSU_@x1g10>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS4P189CA0021.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:5db::12) To AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mUDlk01w
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 37F2A143D;
+	Tue, 15 Dec 2026 04:47:30 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 147B93F86F;
+	Tue, 15 Dec 2026 04:47:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797338852; bh=FmheRshzs1s2neUjuDqxkn/b7QnQCdnfFyEu3UxdiEo=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mUDlk01wE0qOH+sQaflGJv0BT1Zfpm4EuyN2//rIhAb+ITHzD+SMp6ug42cEZUVZo
+	 Ro1Vbk70idT2S1mVe48aKzg95EJgwJIOlMqqK1M/h+lVee84eHA6CKOlz4MhaTbp0x
+	 btiRsSxYRPMgOsQ8vMMaDOoEvlTGjfDjsfHOXuSA=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Radu Rendec <radu@rendec.net>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nianyao Tang <tangnianyao@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
+Date: Tue, 15 Dec 2026 12:47:01 +0000
+Message-Id: <20261215124701.3374208-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,111 +71,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|DB9PR04MB8124:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 50373674-b388-42fd-bc3e-2057f3124f0d
-request-id: a94b858a-633c-4f59-f9be-08df5aa760fd
-X-MS-Office365-Filtering-Correlation-Id: a94b858a-633c-4f59-f9be-08df5aa760fd
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|261009223027099003|6133799003|18002099003|22082099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
- 0U+6MnlDzK5bTcwBJ9DBkuRO4Rc+X+ZRGnKWyXCWnLjwiakUeQaYoWtddzeHvPuf/nvV1L1rkL9No72jz44/pG4/I+3oPyvzXC8Z8ubrXggPogfOrvtmkiUje5S0mTYiRv0Y20/TJhji3UX4y8HftOlYw1obl/KeDqQz72ymAqv3TSYw+5ieLPdDyCMgBMVoGiVN3S/izs8vtEFvaEisil7VkzOV9g/TD5OHGMsmb+jICE1F8iyt5AnkMAjw2RTPQ6je0uNVoTUmyq8mEXR6B/fxG4P05txGcWqXb8F9Krv613szzu8bOaoPycb3miCshqtFtSUiT2lHaxuCyFkluU9wZ9pfTvJPC0oiOc17AnHEAcvfCAgycXdoWAZqFEEC9MFGzFyGgbn7PWdemjiJxujxzLlfZRgLg2D11oIjkxhYY2rsd1hs1eG+YUwndvbKFvB3zqs6efoijWcrjWrVvJ3BHPrGMdiO6YTYpkbS6wvcfpvVXqpwAmNKok5YyPaPmWflIdSj9r10uEySLPvgRwnnZDHVqMpqbsZW4qGT7UfALQZws0BvX5170v5e3iSlObvKa2IvvgC/5bOW7X+7UZ6qnS8K/g+7OnCdYwhnK2ek/bPYNRe6YRFPnwMsg+c1
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?SkpZa04weFpBcEkwVEhTV1hRclpXNS9INTlkMWhaczVkZzI2MlRBaFdmenhw?=
- =?utf-8?B?Zm40RThHUlV3V0wwc1BUWGNkSjJFYW9kVnJaMHVkTUNIQVlnWTlRTGozSkFC?=
- =?utf-8?B?c0dYTnd2d25tak9CNUMwTjh1aEZCTkYyQjU5UTJPN1VzTnQxQkl1a3hIa21I?=
- =?utf-8?B?TG5VSW9BdTlNdjdZRlhtNjBoeFQrcDJlZlV1eVQ5djdJZnlSN1ZWMFl4amJ5?=
- =?utf-8?B?bk00TUdySjFpT0xDQWh6N3huMzgrV3VSVTZSWVV0MGNMOWZvcTZDZWRTS2hk?=
- =?utf-8?B?TTZhUmVCYitRb05NckpOTzl4OTNDMkxuMmdiYk1rTWcwTkhjcEwzdE91eS80?=
- =?utf-8?B?R1RsL2xrUWVJNWJEUXVlbnpHVEtnbS9xdHR6bTQ1UXV5U210U3JWRFEwRlJU?=
- =?utf-8?B?VVJpN1JNZ0VjczE0K1lBYnA3TDE0ME5DMVJQb2tIOU9PWXFjQkdia2tQcXZj?=
- =?utf-8?B?cTlvTmg2WjZlSTdBaFhQdGtEZGcxNXBKMXlIZDBLNzhBUTVrVHJkWTJJUlRU?=
- =?utf-8?B?TTd6NG91VHBTWU82d1R2bVkxSXVVVUlQNlIrcHl2ek1CMlZwNlBqVE83algx?=
- =?utf-8?B?RjBmOXBqZFEvdTZWMWJFdWIwTTJzMUxUVXcyd1RMREZzOFBpRjlMNGw4YWdh?=
- =?utf-8?B?RndqcjJQYTNKMkdGQkk5WjMvV1R4MCtPWk1DU2tnMFd1UDV3cEphdWlYd1Fv?=
- =?utf-8?B?NlZwbjU4TXhsYTRpOUR3WXh1ZkU0U09uM1Y0NWtFS21ucG82L0cyc2FUWlAy?=
- =?utf-8?B?b1c3ZlRpRkxnM2NvbklGVzNFamRTc0RvOThaeEN3TlJhamhuZ1JlVGRGSFpR?=
- =?utf-8?B?LzRFendpZEJNaVd3ZklCUzZKdnErTjVITXBaUmMvQktGZTBrUGFsWmlIUHZ0?=
- =?utf-8?B?QUYraUhsM1JiVWhHTFNxSzhkMU1XZ1VwekROSVplUXNkY3NXODRpWUgxUjVS?=
- =?utf-8?B?d0F0b1BPMTNXNTBIQXhrYWJ0VXlDckNTQzJDc3dUZ1pXS3Z6bEtPMTUvNFlx?=
- =?utf-8?B?WEVhczdaYjlwbEN4R3Y1VWhjRTlwSjRhamRxbytKMUtTdktQakdjQzVtbFgz?=
- =?utf-8?B?RUY4SkxlUEZLSFI4cElsQ3NTSFNsY28wbzZnazJxYldVdTU5dkNWdFozQzZN?=
- =?utf-8?B?eGRWNngyRjF4YjBsZmo1NitnbkhCRUpXdTJNbXZvSmI3T0luUytRbk9wdytm?=
- =?utf-8?B?eHhiRkNraWdZU1Z1QVV4ay9sS3llZ2hTVVEvQnZKSDExOVF6MkU1bEVuN3U5?=
- =?utf-8?B?QTluSVZnejN5Wk1ONkM0VEMvUFFmUTcvNkdkbUduN3l4RTJUTVl2aU1xeXd0?=
- =?utf-8?B?RVloWDMwc3AzTTk0RWYzbmhaOWZlY0pWdXpHclVWdXc0Rkk0UkNzRFVtWjUy?=
- =?utf-8?B?aWMwc2JERnk0bnBaOTJWVkE3OXFaZC9MYXJ5KytFSDlnTm9tY3VTT3lkeGpn?=
- =?utf-8?B?RjVJMHNHdFJWMXNjR3VheEh0dGduS2JzZGFTdHo4VFFHY09ReEVKQXFLRThz?=
- =?utf-8?B?WjB4VEYwNHhJQjNpdXhmTzJzc3hLSVFaaFVweDV3ekRBTnBDNVlqeGM0c2RF?=
- =?utf-8?B?SGtXU2VqRGhIYkVKK1V0elhPTHpuM0Frc3lsODNmUm9yUzJDTVl1aSszTUYx?=
- =?utf-8?B?L08yY0VBSTdTZUtBUnlINDUyMitrdWJEb2ZOcXhST3RDUDR5YkZVbktEVWxV?=
- =?utf-8?B?TmhxM3J0QlZOd295eDViV2t1SVZETG1BU2hZaUl0b3dTdEIxOFE4Mi9hbS8r?=
- =?utf-8?B?b2p0Y095eWRmdVFPWE5BenIyUVZKcUdOYnBUZzFJclVoYnRIR3d3bXhLdmg4?=
- =?utf-8?B?aXM1d3FHQXlRd3NNaitONEFpQUcwbklGblVVdUFiSGtXNFFRb25zS3MvMEZO?=
- =?utf-8?B?WW9jUnNEbEtiWFBNaDZwVUdNandNWEtaL3dJMjJiR1VxeXVxcVhIVVQycFoz?=
- =?utf-8?B?aDlKUkpxOE5CbmpxYXV1TWV5dWR0ZENUQlVaVm1XNklpRGV0TkkzZVQyaWhu?=
- =?utf-8?B?c3U3ZGpJdHY5OWJ0OGxQM0JacnJDYjFIVVBHVk5xMDdPdDYwZ1FWck92OS9y?=
- =?utf-8?B?blZQdW5HUHBORm9JYjJsa0tPa0RZNVBuSXNzR0RFUHRXSHZ1NlNjMmp2STE4?=
- =?utf-8?B?QnRTVVBjL0phUm1iSTZJblBKVUkzQS9kcTNMdExZOWFzYmszdUVTYk5qdkFp?=
- =?utf-8?B?YmhadDlMSWdLVDA5Z2hwQkkyaWRUY3JQYUNjbk56R2d6MXZrMjZ5Z2x1UWFX?=
- =?utf-8?B?Nk05NG0ybUFtcUlNeks2azFNUmJrTkNudDBWM0Y2MDZFb2RmVkJVVzlRMTBy?=
- =?utf-8?B?RUdMeXF5V0FVY2ZMNk96eXVjVVdqOVFIbFlUVk9BckxZREpHTG1vUVgvWjFP?=
- =?utf-8?Q?JqIId33pZ9vnzf0k=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a94b858a-633c-4f59-f9be-08df5aa760fd
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:31:44.4908
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8Ia+a+ekCAxLRt5XQvZdaAZKfPvoqmc7/p1ke2XLZLeTmcrKoJCpWhmgjnSqfuDXLo9oC2ACQIjh3yqyrwbr9MfGLKrvMzGTC8Aq+316BCQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8124
+Content-Transfer-Encoding: 8bit
 
-Hi Brian,
+GICv4.1 defines VMAPP {V=0} as self-synchronising, so the driver does
+not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
+(erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
+GITS_CREADR without waiting for the Distributor to complete the unmap.
+As a result:
 
-On 12/14/2026 5:40 PM, Brian Masney wrote:
-> If you didn't have the clock ID issue, you'll still need to have a
-> series of dts / dtsi / dtso files that describes each of the available
-> variants. I suggest figure out how you'll do that first.
-> 
+- the virtual pending table can still be read or written for some time
+  after a VMAPP {V=0, Alloc=1};
 
-Agreed, but with a stable ID space a variant only enables or disables
-nodes, and one firmware serves all of them. With virtual IDs, each
-variant also needs an ID header that matches the firmware's mapping
-table. As Geert noted in [0], quoted by Peng in [1], any change in
-partitioning may renumber all SCMI IDs, and since the partitioning is
-chosen by users, the number of variants is open-ended. A DTB paired
-with the wrong firmware would also silently control the wrong clocks.
+- a VMAPP {V=0, Alloc=0} and a VMAPP {V=0, Alloc=1} issued on different
+  ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
 
-That said, I think this is independent of the series. The ID scheme
-decides which clocks the agent sees; the series decides which of them
-Linux queries at boot. Even with a per-agent view, a partitioning is
-shared by several boards, some nodes stay disabled and some drivers
-are not built, yet every exposed clock still costs several SCMI
-messages on each boot, on the probe critical path. As far as I can
-tell, the specification does not require an agent to query all clocks
-up front.
+The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
+Use a VSYNC: on affected parts, keep the vPE as the sync object for
+the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
+The driver waits for the VSYNC before unmapping the vPE from the next
+ITS, which also takes care of the reordering.
 
-So, regardless of how the ID space is defined, would discovering and
-registering only the clocks Linux references be acceptable in
-principle?
+This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
+Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
+architecture allows a VSYNC to a vPE that is not mapped to generate
+an SError. The affected parts do not report an error in this case.
 
-Thanks also for the pointer to the sync_state series.
+No fixed revision is currently documented. Match by product ID and
+implementer, leaving the workaround enabled for all revisions of
+these products.
 
-[0]
-https://lore.kernel.org/arm-scmi/49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com/T/#m120a0fd5535238a28be669b035ebb3801b515f38
-[1] https://lore.kernel.org/all/axduz98%2F+xYxvP8p@shlinux89/
+The additional VSYNC is only issued when unmapping a vPE; it does
+not add overhead to the normal interrupt delivery or vCPU load/put
+paths.
 
-Thanks,
-Ghennadi
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ Documentation/arch/arm64/silicon-errata.rst |  6 ++++
+ drivers/irqchip/irq-gic-v3-its.c            | 33 +++++++++++++++++++--
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index bffaa46c664b..e7a9cea22519 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -299,6 +299,12 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | GIC-700         | #4850137        | N/A                         |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | GIC-700T        | #4860755        | N/A                         |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | GIC-720AE       | #4860751        | N/A                         |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | SI L1           | #4311569        | ARM64_ERRATUM_4311569       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | CMN-650         | #3642720        | N/A                         |
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 86222ce8b901..e12c7df533b8 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -49,6 +49,7 @@
+ #define ITS_FLAGS_WORKAROUND_CAVIUM_23144	(1ULL << 2)
+ #define ITS_FLAGS_FORCE_NON_SHAREABLE		(1ULL << 3)
+ #define ITS_FLAGS_WORKAROUND_HISILICON_162100801	(1ULL << 4)
++#define ITS_FLAGS_VMAPP_NEEDS_VSYNC		(1ULL << 5)
+ 
+ #define RD_LOCAL_LPI_ENABLED                    BIT(0)
+ #define RD_LOCAL_PENDTABLE_PREALLOCATED         BIT(1)
+@@ -895,9 +896,11 @@ static struct its_vpe *its_build_vmapp_cmd(struct its_node *its,
+ 			its_encode_alloc(cmd, alloc);
+ 			/*
+ 			 * Unmapping a VPE is self-synchronizing on GICv4.1,
+-			 * no need to issue a VSYNC.
++			 * no need to issue a VSYNC, except on parts that can
++			 * still write to the VPT after the unmap.
+ 			 */
+-			vpe = NULL;
++			if (!(its->flags & ITS_FLAGS_VMAPP_NEEDS_VSYNC))
++				vpe = NULL;
+ 		}
+ 
+ 		goto out;
+@@ -4892,6 +4895,14 @@ static bool its_set_non_coherent(void *data)
+ 	return true;
+ }
+ 
++static bool its_enable_vmapp_vsync(void *data)
++{
++	struct its_node *its = data;
++
++	its->flags |= ITS_FLAGS_VMAPP_NEEDS_VSYNC;
++	return true;
++}
++
+ static bool __maybe_unused its_enable_quirk_hip09_162100801(void *data)
+ {
+ 	struct its_node *its = data;
+@@ -4988,6 +4999,24 @@ static const struct gic_quirk its_quirks[] = {
+ 		.init   = its_enable_rk3588001,
+ 	},
+ #endif
++	{
++		.desc	= "ITS: GIC-700 erratum 4850137",
++		.iidr	= 0x0400043b,
++		.mask	= 0xff000fff,
++		.init	= its_enable_vmapp_vsync,
++	},
++	{
++		.desc	= "ITS: GIC-700T erratum 4860755",
++		.iidr	= 0x0800043b,
++		.mask	= 0xff000fff,
++		.init	= its_enable_vmapp_vsync,
++	},
++	{
++		.desc	= "ITS: GIC-720AE erratum 4860751",
++		.iidr	= 0x0700043b,
++		.mask	= 0xff000fff,
++		.init	= its_enable_vmapp_vsync,
++	},
+ 	{
+ 		.desc   = "ITS: non-coherent attribute",
+ 		.property = "dma-noncoherent",
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.34.1
 
