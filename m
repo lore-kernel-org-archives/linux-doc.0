@@ -1,83 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356706;
-	b=0hYsbvo9JgQ/hJZyEs7rz5JbltmdoUfT0Ckf70mGqoR0zka6yaMlWs+oGT/vuL1E5hMc
-	 SKNl5m66NTHoJol9s7oqrj0wccZgyvs8TZxLlg0ZgGS/eJMBZ7QtZoAYjhiOk+pTzp9J+
-	 J2rAhpSyUHJJYXBm+hLUw9Pd4LHaLd9Zb+Z3UF4z65dcOtl7BKSLiw6nxoGG/ws8niAMQ
-	 nrQNY7yy2iYpgJFByy5pAlKhr49zyR5j95qITcs2yw+hniWkbluzoXY9VG1I9VZ1XrRuR
-	 s145OTrDE+XjcrOna0w1PeeZOofHDUh17bqroJvlHVuxW+ax5QRyUwr/AIOO9Z/NDew==
+	t=1797356911;
+	b=2bx3HGhE6DLpwzz8fZ0kOEupH00VZIOGsFHmhj9ZG+G+qGDy7o9/+EZk3m9Xtw7kLLbE
+	 SMpdJR++OzrLklGOfYoOQUkOCzReMNNFSykSfQoL6ieICpf2Ow7HyhMi5YEN+6SxnKycb
+	 GRxTmJKYkVHKTPf3XoZoEbU8DsAkh3dN68vUcGCtKVa8X4eVNt56Rr8dpkCjkJUIxJL6d
+	 53hcYQx1PSrulkI8nc8VIEz+ZUOFqxvgS2R0pa4PisyTDHuIQd5Q1BQkB9Y0GJ4mY0m7u
+	 Pty7+/+nV/OmrwQ9I0nOETNriJFejU+y+jYV95Ivw7KFl4igKPBOAEvzbP0NlwgU61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356706;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
-	b=ygu04VXGgkauzMzeZw0AsJArFWFdc2Rrjv39058hQQg6rHDj78m4ZYJbKN7n06hEtAnM
-	 NwHn/glMISNbVaXOCXkrC++r6tHyJMRmd80KiVA6uOHzGMjlLGViHO9YqsWn+fL29zZjV
-	 regkbE3qY1UPL7v8g6Yo76h1km//THOCCtYM1IvlLA6fWK4elhqjqbAEdZTqhH8juFIKo
-	 xhFdHNYgzxAx8/GbsKOJzbgyxoZq6D5+AjLe45DKaNKGLHRbXQ7OphQF/vWhsBfxacn2o
-	 hTc9JORIxeHANvBuL8IWw3KbH0b7aj+XHGfmWmuk1LCDRbingfzBDfMlDXC6SxSVDEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356911;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
+	b=gu8+AgxYIZmmz9AeqgeuBOJBk56tr/zD6FX5Txha+V683ybwrO2fPHOFbHHlN7MptXZ7
+	 yhhCXQ5q3fN9EDsURvIr5lqDKsCCqayX4fVVM476ObdhW7GDh4vqWBMy7GESHHKnMLUzl
+	 0EE2pfDyBzJkRbLMwD5LmRmGTLT0CY68m5jzx3hclUWD1DPLS29A5q64u6EFATZmquehI
+	 wBNOGhbAx4mUZNaEMtSAq45ZNk+emiquEWE6nwIO32Y4bb2oI8eSfWOqlHLxbN5APn63F
+	 L/oMY7vtziUk/hXsqV4E78xnFjQJ18Skhf4UnS+3Yk5qbewiYC7m3Mp6vhIfbpJOIZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8646F606A31D;
-	Tue, 15 Dec 2026 17:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251B606A31D;
+	Tue, 15 Dec 2026 17:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8251B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00936;
-	Tue, 15 Dec 2026 17:44:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356706;
-	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iWcEmo5DL09qlOLZYMX8aefK3ofQou9LVWsvKCpyEiM0LbFydbD67r1FZG19duIZ3
-	 RSN2a7/CxqF9z42UYa/U2Zmep44PidAudoszp6M2xHzqvaYsfsRaomNHRnFjXK1OR3
-	 hF0VbZov9vLa5st0TaS35QcC5jYqKGYz1YaozzVvYP146hDPgsvnVpbmvwtFVnYute
-	 1xktMbClizznkTV0u1YKXv7sIeUfNb5i6S8x4KnExbc9C4GyXj7znRb615wCOCV6Q6
-	 09wF1yRDxYk3GpYSc/92XwZzvg/3tKyuvmuh02QtOQUbe7hpQdX/sXls6ibSeMK9fM
-	 9RVWXbXEe98xQ==
-Date: Tue, 15 Dec 2026 17:44:56 +0000
-From: Conor Dooley <conor@kernel.org>
-To: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
-Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Atish Patra <atish.patra@linux.dev>,
-	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
-	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
-	James Morse <james.morse@arm.com>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Peter Newman <peternewman@google.com>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Sunil V L <sunilvl@oss.qualcomm.com>,
-	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
-	yunhui cui <cuiyunhui@bytedance.com>,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, x86@kernel.org,
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
- Shared Cache
-Message-ID: <20261215-retention-facedown-b0aad6edddcb@spud>
-References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
- <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1797356853;
+	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oeR2mKKUurl9Gjhx/9umWC82CXIZfWXE4+OGa/MuXrVOe835JE37Y6hULy++3gDra
+	 n638HQtNQaXMH0ilKoAVhz/lNYE5pCf12qhktGYfVIxuZwpCi21FpV2bcaWykcA+px
+	 uJjAoS1aCEmBhS5tjcc8G6ybojF5DpwI2dW0TfpE=
+Received: from [129.217.186.229] ([129.217.186.229])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BFHlSYT022150
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 18:47:28 +0100 (CET)
+Message-ID: <2520b5f6-0e68-448f-a5c6-a505738727dc@tu-dortmund.de>
+Date: Tue, 15 Dec 2026 18:47:28 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -87,73 +56,42 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="inCup7wzTF8BmfDy"
-Content-Disposition: inline
-In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 0/4] veth: add Byte Queue Limits (BQL)
+ support
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Chris Arges <carges@cloudflare.com>,
+        Mike Freemon <mfreemon@cloudflare.com>,
+        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
+References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---inCup7wzTF8BmfDy
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/14/26 17:41, Simon Schippers wrote:
+> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+> latency by dynamically limiting in-flight packets in the ptr_ring and
+> moving buffering into the qdisc where AQM algorithms can act on it.
 
-On Fri, Dec 11, 2026 at 07:13:19PM -0800, Drew Fustini (Tenstorrent) wrote:
-> Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
-> harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
-> capacity controller, so the cache node carries the registers and lists
-> riscv,cbqri-capacity-controller after its own compatible.
->=20
-> Describe the properties that CBQRI controllers have in common in
-> riscv,cbqri.yaml for device bindings to reference. These are the reg
-> entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
->=20
-> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
-> ---
-> Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
-> since the binding was reworked.
-> ---
+I looked at the Gemini review [1] and I think no respin is needed:
 
->  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++=
-++++++
+- Patch 1, stall_thrs read per completion at step 1: these completions
+  take the slow path and read the clock anyway, the consumer is slow
+  then.
+- Patch 4, packets instead of bytes: discussed in v8 [2].
+- The Lows are very unlikely races.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-
-> +additionalProperties: true
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 1ba75a57c77b..f1f65bf15f57 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
->  R:	yunhui cui <cuiyunhui@bytedance.com>
->  L:	linux-riscv@lists.infradead.org
->  S:	Supported
-> +F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-ca=
-che.yaml
-
-Putting this in here seems a bit odd, probably should go with ascalon
-support rather than what I assume is the cqbri entry, but I can see a
-world where this makes sense too.
-
-> +F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
->  F:	arch/riscv/include/asm/qos.h
->  F:	arch/riscv/include/asm/resctrl.h
->  F:	arch/riscv/kernel/qos.c
->=20
-> --=20
-> 2.43.0
->=20
-
---inCup7wzTF8BmfDy
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayF8mAAKCRB4tDGHoIJi
-0tBAAP45deZm9kddqTNl8aLZrBYR6axJRr+A/aB5f/wpbsQhagD8DyVnIvq9BARE
-+pz/42JMAnnehRb0sJhDgz88s9fEcwg=
-=JvOx
------END PGP SIGNATURE-----
-
---inCup7wzTF8BmfDy--
+[1] https://sashiko.dev/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
+[2] https://lore.kernel.org/all/c9b2b22c-3f2e-4b27-a9e7-cd179e335c6a@tu-dortmund.de/
