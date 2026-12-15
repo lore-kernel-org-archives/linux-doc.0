@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355444;
-	b=opGU1PSeehGqu7tQiP1q2EcaXk0JwsQPtfcdWb4ZO8Yjus3fqJjVUS5n8kXWa0WWQL7+
-	 uW67zb8+VM4IsC6ntoB9DY6RW+pQ3mpi/s6FRvXg1WMkcBUlLVACFL4VGENUPkiOKb4Yg
-	 qDvBWZEAlbNl74iX2gxbZ6m52nXjupZ5eIYvsHYImrJxiEB1aLvMqX8Jd4u6m/yBDZCdC
-	 nlzLW79JE4cWviQrh3PaZTcUxxuXRDa7NDzpqULjL/1dGLDkJjE5UE/fnoKkRx+8+XlCw
-	 qkJPtvdz5ygxXfdUKGckHl0Lm4B6hcM/J+6Aec3qFrfT58fIzox/FgbbVfFYwUMTQbw==
+	t=1797356639;
+	b=IsFliWszKkjBurCZHNhJ0CErKgXZwBCOJitqEK3s6fhuWXZCN/LS8dsL7lJWfM3ekcvO
+	 G43LnPPT4HrxlI1vDiyyTs5o+8bfSGhOu1rBDOw6kLgS/myjHwnPB7ojG8/QZSiP1zOaq
+	 yQ4Hm0p1Knob1JYeDH4ZdrHSJTpXZ1YOF+2yD41YY0o7kNuTeqI6MMMwsUZB8QechZ13m
+	 ZPxG4DzMH9RRcujyNde8SXwFo0O0FxYSLEF/1Io9sxkSkvx84geqTuYq9xteKfRL43czY
+	 o4pmeqUh7KOnfujxXDzoe5AYQTV0Z3JwuawgHNbGqw/GCpGQagRDw+IK+OlRspMg64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355444;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Kh5SiMXmSMiGMrfZQfhjZy+AIKojpPGmx+a3OwFfDY0=;
-	b=cOh031iCnMAFKZDrayxa5DKZ5ybXFHZfyexeiWtgrobVVfqKrGMEqZ9fdZmRTIR/f6BB
-	 2P8wAiFWZ0+ZTe9ids+PsN9UQ0voJiWEYMvvt9Kh+DH3V/S7TR0hC3FWwT44HphVl41Xs
-	 NOhqMlAeFwxNuAVhzeU8d404CZz+YPSy3vm6kgABDwWO742w8J5cv/ab3YaGq+Qate2bg
-	 8r8LX1AaecPJXT0UTOfInuLusoVLp1ZSZIc5lA64ViUBgBS5KBvlbbJvokbbfCUBbCZyO
-	 GZF/iuSI0lSd2EcfWPVvMJqi0Zfa09t7DpzmPuznN6gxg+rlJTb0dFO9X8nq6JHItZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356639;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
+	b=JokyhPSrsiM4d7ATRlGCHKkJcSY+QO5fdswZPfsjxwr5txNnrxfQxNDbyOTIFYuZS8da
+	 c5vbqbdQiG0XVZtOvuOu2NuljPhFr/rjuR2wwkgzFF57PHLgJZUXSfy0AgqqaAp7E89YK
+	 UlT+6zAHL+JR4QQag/pl1JyhAInViPprdReC3myDZzKmw3LewVcIv4LhCYWwc1pCO5KAd
+	 cqvJb6w/YFjhrB+gIxcln8dPWwRFwYSP60NnWU+q8s44W/grN4r+ymf4//m8OaYgguCpl
+	 YoprfQK0xDEd5a4tea63L0e7jhmG+4mNR7sfjyeE2IxW2ddPx0kcWCQyU6Lv8tWuNKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=grtw5U2I;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B76606A324;
-	Tue, 15 Dec 2026 17:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B76606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431C606A33A
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 17:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E431C606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=grtw5U2I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797355435;
-	bh=Kh5SiMXmSMiGMrfZQfhjZy+AIKojpPGmx+a3OwFfDY0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=grtw5U2IgY/Bs/ue01o4EjMEZgu6l/AUyWiht/FTLk91+ltB7uHG5NcOFfofJaHN2
-	 aZsxncwmDRRC10YH/97bKSuI/CYxL4A/q5/E3HKfTA5Ak8krJ1jZsmjlSl6FwpW0eR
-	 u8/FFJ8WW8r0T01bBH+Q1C6JJ3doQ3HheHsXZv58=
-Received: from dDostalker ([122.224.70.37])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 5E9B140E; Wed, 16 Dec 2026 01:23:41 +0800
-X-QQ-mid: xmsmtpt1797355430tcez1ycz1
-Message-ID: <tencent_6DD8E6BEBB0EC2220B07C1C47A0621961F05@qq.com>
-X-QQ-XMAILINFO: OHjCcgV/l7bu+/BPK3kYvMqMYvhYRMOCS0y4K5TjMWp8Y5Xm2YqlowpFYUyi8M
-	 4Jrq22UiP/zp+qbX8+EuCwKiB34BaA+O4Rg418YZTZ6YuuPusFO6wLoDVYi3mXgib6PVqeuZKa8j
-	 CBeC+vJ232RFDLUo+Y19Myt0IHUGY4TBXUMoTlcFUzrztJ7sIlaT1NttuRF+kTk97HN4sV6YoowC
-	 50tMfZvkPkMp14mla2XHUJcHrLjbtbNuzUZgRtKALTC2usYfAfgEIlx/QZ6BcBTR9q3vYVKHxIRJ
-	 615KSGXucAwwF+TY5Tlc0jYzDEJ/Q07m2INjIHx/o5f/obKTUt6ljfHWqLZuLAJDfJKx8BzpR3eB
-	 ff+hpuoP8Xrcb2+QwakvNyygOVqhyVKcgWn/tjJFj3r0bcanxmMxsPQfZGkEf65yhBqYlMFF8Zoo
-	 o6bfYyl5+OGzhKY7mVTxMSNZWe5TTX59shxEo+L3CT7VgZGCyo7N8aEmmljZcBxSGBlBaihjCUMm
-	 Rm6HTaRSdDHaSxvF/kZ4AZzFhkxaA6nMvYDVNJHZFlzX0QkfykkpXpuJv5Q0j6RW9elwswhzyBXL
-	 sAl685xmnSrQSFQ3UGTvORhkGfPFHK2LYgP1vfuqMbFTaijmLP/nlrDEcPdcnY2WcWcqXmZ9P+k+
-	 Iv9ZKRoiIUhhwJx+DUJ05YfZfwzjbvBCxVSKOfIO3m9pGs/nLsvF5+vVL6N/X1G38dvTXvXAzp9r
-	 hP2mRExVkdKxW3EjVyC0k3T2kR0SCYC7f91t1F8speHceevjcaInztLv4jFlSuixmgzHUBQJFX5E
-	 Cf9Xkrgr1ktvsNfoK4BC2mDZMM2Fo3hs/ogUsF8rwJ2X4dWV1dwbT8MeLXoTC+kZTH4nbl5bgQy6
-	 0kzWLmjq0cdAwJMnSvLpcGI4bgNjeMFjxgf31abeJkUydatFEryd6jCwwJuI96Mpf/Xvk7mKbZfB
-	 avAC/ulpSzfZnGbGW4xVgNzjaCngabQl+o4zlMRus2JXrb//Le0q6nMwVCnhrP5SI5LxZ4zIahjg
-	 XKZlEDWyy75040//XKDfF8CGdu8WRKkU624xw2jACILVEWWCrbJPa6AmcJQcXhzelbW685ZGB2/7
-	 v5L/PBj7raUp9ATbXa+8eT45mY5tnK6woOZEH4cJp3f2E1B9CNfP8XUhZN/Tl7Yprsh4yJbfFzYd
-	 yBAlc=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-Sender: ddostalker@foxmail.com
-From: Ronghan Yu <dDostalker@foxmail.com>
-To: alexs@kernel.org,
-	si.yanteng@linux.dev
-Cc: dzm91@hust.edu.cn,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ronghan Yu <dDostalker@foxmail.com>
-Subject: [PATCH 2/2] docs/zh_CN: translate bpf/prog_lsm.rst
-Date: Wed, 16 Dec 2026 01:23:37 +0800
-X-OQ-MSGID: <20261215172340.944876-3-dDostalker@foxmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215172340.944876-1-dDostalker@foxmail.com>
-References: <20261215172340.944876-1-dDostalker@foxmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id dTOWx80YWAR1idWZCxYzGG; Tue, 15 Dec 2026 17:43:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dWZBx4UN9YsqSdWZCxVeXn; Tue, 15 Dec 2026 17:43:58 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217c5e
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
+ a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
+	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
+	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
+	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
+	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
+	INIRVryA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdWZA-00000001Rtb-0QVp;
+	Tue, 15 Dec 2026 23:13:56 +0530
+Date: Tue, 15 Dec 2026 09:43:54 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
+References: <20261214050526.924043-1-emfox@debian.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -87,258 +84,51 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 70
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBvGOHULmsGg0lBz2LHekAqZCMseRQEyFtfun83d/+SzN+Zl+3Jrb+H95C1af9AX6xcz7lFGU8vH4GtTco5bNcSqBWWn8TkgVYp5r11AsevoclVEnQAO
+ PJ9HwID//1OAwMMWGepPNSGaqrtqOHRr490mod5BB/F3SmeokV8r3MAL/f2qtv/US/u6TMhGPu8SAGg5qBV5v23ZAxJjxsyL2B9JMgDoDQC9u7Npa4kFiQuy
 
-Translate Documentation/bpf/prog_lsm.rst into Simplified Chinese.
-Add the BPF and program type indexes so readers can reach the new
-page from the subsystem API documentation.
+On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
+> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+> default.  Expose it as fan1_min, gated by the has_fan_min property
+> added by the platform/surface patch (Message-ID:
+> <20261213055006.1963587-1-emfox@debian.org>).
+> 
+> The EC keeps its own curve; reads return the last value written.
+> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
+> clamped to 0..U16_MAX.
+> 
+> The EC cannot read the floor back; fan1_min returns the last value
+> successfully written through the attribute, and is 0 until then.  The
+> floor is cleared when the driver is unbound and re-applied after resume
+> or hibernation restore.
+> 
+> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
+> clears the request.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 
-Translate through commit 6d2ed653185b
-("lsm: move hook comments docs to security/security.c").
+Applied.
 
-The author reviewed the draft. Codex helped format the documentation
-and check technical details. A partial Sphinx build was used to
-check the rendered pages.
-
-Signed-off-by: Ronghan Yu <dDostalker@foxmail.com>
----
- .../translations/zh_CN/bpf/index.rst          |  22 +++
- .../translations/zh_CN/bpf/prog_lsm.rst       | 152 ++++++++++++++++++
- .../translations/zh_CN/bpf/programs.rst       |  18 +++
- .../translations/zh_CN/subsystem-apis.rst     |   2 +-
- 4 files changed, 193 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/bpf/index.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/prog_lsm.rst
- create mode 100644 Documentation/translations/zh_CN/bpf/programs.rst
-
-diff --git a/Documentation/translations/zh_CN/bpf/index.rst b/Documentation/translations/zh_CN/bpf/index.rst
-new file mode 100644
-index 000000000000..b1e38b703cfc
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/index.rst
-@@ -0,0 +1,22 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/index.rst
-+
-+========
-+BPF 文档
-+========
-+
-+本目录收录了 BPF（伯克利包过滤器）的相关文档，
-+重点介绍扩展 BPF（eBPF）。
-+
-+内核侧的 BPF 文档仍在完善中。Cilium 项目也维护着一份
-+`BPF 和 XDP 参考指南`_ ，其中深入介绍了 BPF 的架构。
-+
-+.. toctree::
-+   :maxdepth: 1
-+
-+   programs
-+
-+.. _BPF 和 XDP 参考指南:
-+   https://docs.cilium.io/en/latest/bpf/
-diff --git a/Documentation/translations/zh_CN/bpf/prog_lsm.rst b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-new file mode 100644
-index 000000000000..f58d0b1162f8
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/prog_lsm.rst
-@@ -0,0 +1,152 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2020 Google LLC.
-+
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/prog_lsm.rst
-+
-+============
-+LSM BPF 程序
-+============
-+
-+特权用户可以用这类 eBPF 程序在运行时对 Linux 安全模块
-+（LSM）的钩子进行插桩，以实施系统级强制访问控制（MAC）
-+和审计策略。
-+
-+结构
-+----
-+
-+本例中的 eBPF 程序可以挂载到 LSM 钩子
-+``file_mprotect`` 上。该钩子的原型如下：
-+
-+.. c:namespace-push:: zh_CN
-+
-+.. c:function:: int file_mprotect(struct vm_area_struct *vma, unsigned long reqprot, unsigned long prot);
-+
-+.. c:namespace-pop::
-+
-+其他可插桩的 LSM 钩子见 ``security/security.c`` 。
-+
-+借助 :doc:`BTF </bpf/btf>` ，挂载后的 eBPF 程序
-+无需包含内核头文件即可访问自身的上下文信息。只需在程序中
-+声明相应的结构体，并列出需要访问的字段。
-+
-+.. code-block:: c
-+
-+	struct mm_struct {
-+		unsigned long start_brk, brk, start_stack;
-+	} __attribute__((preserve_access_index));
-+
-+	struct vm_area_struct {
-+		unsigned long start_brk, brk, start_stack;
-+		unsigned long vm_start, vm_end;
-+		struct mm_struct *vm_mm;
-+	} __attribute__((preserve_access_index));
-+
-+.. note:: 字段的声明顺序无关紧要。
-+
-+如果在构建时能获取 BTF 信息，还可以用以下命令生成
-+``vmlinux.h`` ，进一步简化上述步骤：
-+
-+.. code-block:: console
-+
-+	# bpftool btf dump file <path-to-btf-vmlinux> format c > vmlinux.h
-+
-+.. note:: 如果构建环境与 BPF 程序的部署环境相同，
-+          可将 ``path-to-btf-vmlinux`` 替换为
-+          ``/sys/kernel/btf/vmlinux`` 。
-+
-+在 BPF 程序中包含 ``vmlinux.h`` 后，
-+就无需自行定义这些类型。
-+
-+使用 `tools/lib/bpf/bpf_tracing.h`_
-+中定义的 ``BPF_PROG`` 宏声明 eBPF 程序。在本例中：
-+
-+* ``"lsm/file_mprotect"`` 指定程序必须挂载到
-+  哪个 LSM 钩子。
-+* ``mprotect_audit`` 是 eBPF 程序的名称。
-+
-+.. code-block:: c
-+
-+	SEC("lsm/file_mprotect")
-+	int BPF_PROG(mprotect_audit, struct vm_area_struct *vma,
-+		     unsigned long reqprot, unsigned long prot, int ret)
-+	{
-+		/* ret is the return value from the previous BPF program
-+		 * or 0 if it's the first hook.
-+		 */
-+		if (ret != 0)
-+			return ret;
-+
-+		int is_heap;
-+
-+		is_heap = (vma->vm_start >= vma->vm_mm->start_brk &&
-+			   vma->vm_end <= vma->vm_mm->brk);
-+
-+		/* Return an -EPERM or write information to the perf events buffer
-+		 * for auditing
-+		 */
-+		if (is_heap)
-+			return -EPERM;
-+	}
-+
-+``__attribute__((preserve_access_index))``
-+是 Clang 的一项特性，允许 BPF 验证器在运行时根据
-+:doc:`BTF </bpf/btf>` 信息更新字段的访问偏移量。
-+BPF 验证器还会利用类型信息，检查 eBPF 程序对各种
-+类型的访问是否合法。
-+
-+加载
-+----
-+
-+通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_PROG_LOAD`` 操作加载 eBPF 程序：
-+
-+.. code-block:: c
-+
-+	struct bpf_object *obj;
-+
-+	obj = bpf_object__open("./my_prog.o");
-+	bpf_object__load(obj);
-+
-+使用 ``bpftool`` 生成的骨架头文件可以简化加载过程：
-+
-+.. code-block:: console
-+
-+	# bpftool gen skeleton my_prog.o > my_prog.skel.h
-+
-+包含 ``my_prog.skel.h`` 后，调用自动生成的辅助函数
-+``my_prog__open_and_load`` 即可加载程序。
-+
-+挂载到 LSM 钩子
-+---------------
-+
-+可以通过 :manpage:`bpf(2)` 系统调用的
-+``BPF_RAW_TRACEPOINT_OPEN`` 操作将 eBPF 程序
-+挂载到 LSM 钩子上。更简单的做法是使用 libbpf
-+提供的辅助函数
-+``bpf_program__attach_lsm`` 。
-+
-+调用 ``bpf_link__destroy`` *销毁*
-+``bpf_program__attach_lsm`` 返回的
-+``link`` ，即可解除程序与 LSM 钩子之间的挂载关系。
-+
-+也可以使用 ``my_prog.skel.h`` 中自动生成的辅助函数：
-+用 ``my_prog__attach`` 挂载程序，
-+用 ``my_prog__destroy`` 清理资源。
-+
-+示例
-+----
-+
-+eBPF 示例程序见
-+`tools/testing/selftests/bpf/progs/lsm.c`_ ，
-+对应的用户空间代码见
-+`tools/testing/selftests/bpf/prog_tests/test_lsm.c`_ 。
-+
-+.. Links
-+.. _tools/lib/bpf/bpf_tracing.h:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/lib/bpf/bpf_tracing.h
-+.. _tools/testing/selftests/bpf/progs/lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/progs/lsm.c
-+.. _tools/testing/selftests/bpf/prog_tests/test_lsm.c:
-+   https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/tools/testing/selftests/bpf/prog_tests/test_lsm.c
-diff --git a/Documentation/translations/zh_CN/bpf/programs.rst b/Documentation/translations/zh_CN/bpf/programs.rst
-new file mode 100644
-index 000000000000..f15523974746
---- /dev/null
-+++ b/Documentation/translations/zh_CN/bpf/programs.rst
-@@ -0,0 +1,18 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/bpf/programs.rst
-+
-+========
-+程序类型
-+========
-+
-+.. toctree::
-+   :maxdepth: 1
-+   :glob:
-+
-+   prog_*
-+
-+所有程序类型的列表见 :ref:`libbpf` 文档中的
-+:ref:`程序类型与 ELF 节
-+<program_types_and_elf>`。
-diff --git a/Documentation/translations/zh_CN/subsystem-apis.rst b/Documentation/translations/zh_CN/subsystem-apis.rst
-index 62680243e799..4f5146b6a298 100644
---- a/Documentation/translations/zh_CN/subsystem-apis.rst
-+++ b/Documentation/translations/zh_CN/subsystem-apis.rst
-@@ -87,6 +87,7 @@ TODOList:
-    PCI/index
-    peci/index
-    usb/index
-+   bpf/index
- 
- TODOList:
- 
-@@ -100,6 +101,5 @@ TODOList:
- * hwmon/index
- * accel/index
- * crypto/index
--* bpf/index
- * misc-devices/index
- * wmi/index
-
+Thanks,
+Guenter
