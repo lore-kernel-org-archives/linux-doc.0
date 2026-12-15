@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363862;
-	b=YhG7O4Ox3hbUMNjo8fQGANsmvKlv+6KLQrjW8fm0x+/cPNfm5iiS8k6cAnWDeysyy9MQ
-	 hZXxIfzLYPHOAJxsRiKLW3QcPYNEg4ODOUTiOgdZs+oWxQKGBojk8J2Aw4wmscDR9tIp7
-	 yn8vMAwaIzDTTGbONAyDiSRk0A0XuGk98eSSX2doVLbXTGXostxnzLUb9C2Y6X7XBOqvd
-	 n8j6W5RZJeQjQDPsaJ8+0jyEOnJBHmxl/rcwC2/Dsx/FDD/QLwrTBpxX4xxdnZEZtTBt/
-	 eoHBhHyuEOz2zT0nItpTqVKWeeDDnApuFhpLtg2TJK8h06h5ywNUqF+GfK6XK1mwWpQ==
+	t=1797363865;
+	b=RCt1bIMHJ7dZLrapFoM+mQC8VWCyxCcT5KbqpLTs9AlQDaHKQxsi3DAK0OwEqIY9tWWq
+	 PxEV1j9I3F9dKwc0W9gKM4GNnidRptdaZF1TgqAGdoVfN+mKel0q2roGlCRZGiE5+dfGA
+	 0hKs4a4WmFzKt+yEeBd8kdls0mZF0OZw0y9f4o/Sr+KdEFjsz+lIEr7GboNz5fC8USBAk
+	 /dYloHXyg7xNgQcPjBvKDdEf2TRa4RIWxLM8MWgKvh70IkDeWaVVc0idr/A4CmFh//3L+
+	 olONr2cOI1eShJ5QbLCC/T7Rym2uOxK6Mvcv46hmK1J80+lKAVSQyiBAGWqPNCU1K7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363865;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
-	b=IwgU16e3WdwhjDwP87XYHUHYNR8T5YDrmmpAGOyycCcXMb9Eqy9lZomfbtaEcL7weuFO
-	 XSJH1l4AAlAzj1lLvBGDydOS96bJs2p3Ntpcwo2jbZYMF71qO7tzPRn6Zctgyt/9yy1Au
-	 k5ROpXLazLJylKQ67T1KrkxtcUrRSB7UbOaQ3okM3iRyFZGM3a1wvNj4S/WM7CWVyR1Jo
-	 gOOaSWeVDPZ61akyPOSUXh6LPmPrUZUIXN2hNoantHa+slByvReJ33adDah9J+V+6Yp8v
-	 XEity7aJ0bz2DtcapjsyoWlalt/9ds8CaEWY4bOhmZlArsm77sb57GIK3xMLe5/umpQ==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=4LYgaLFftgc1AKd0fjF6FsUqg/isjn13IJzQ9k8lipA=;
+	b=oSAtikqEG0WBFR8YDz/qxswq0hH3Aty5OotEjEZlxnrepE+qkCl5UWwmFNcoBzD6c9PM
+	 OPz1umH68bEWIlImn6Ao9woi7bc5msje0v1bmAgys1WOBe8qTSA1YUeQCmG/skT/7yTPw
+	 b70yHykTkFPKzcBS1sKaoncgczYGrh9QpYHkB5xg+y2y401yir6vxq6A0nqkBo7hBli3h
+	 A53WGb+V1zSmjDma6KuwEnctEmW8zX0LLyZJMZQBtXziZOpE23Pg02WKfpfsQxfUHYxkS
+	 9OuSwbb5EGrcXAk6QuF5B4IJ1VJWOF6jwIBOh68y5maOvyGGFryj4EwI/NFkLm550cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qVrb10M7;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867FB606A324
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867FB606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41EF606A68E
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41EF606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc36889656so8768305e9.0
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 11:44:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qVrb10M7
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9663245e9.0
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 11:44:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797363860; x=1797968660; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1797363863; x=1797968663; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
-        b=dSc9w0ktzbPunTM6LXoicoc+AItVxd1YHTBhABkf+Zx9soDPYeadNQS0/7a9j4o7cX
-         qwej7jj/Imiub00rm49gQ+QiQJTduXZavrGOTL90NUiG1t09t+8KTNAq7XzUpZPwzHcl
-         YVkqDiMoOmP19bHSJWQvmTtqTu9xz9wGXW0xQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363860; x=1797968660;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
-        b=HIMZBd+6hTmYUH8FSGhjQO6c4luCVKqlw4Bp7fiMdYLakfF6DYDqUhb5tPpwfjiS9W
-         Rc7zZqnvTCxExbyCNMTe7rTNOuA3SfSqNCPkr81P+/WzFodNgwZ64d3htWNRn02XVfh6
-         VspCsiZoY1xg/FHfhbWJ0LD87/X0qskFyZWYCLVht1hXt2vQ+3zYEkos54wcecQ93Bgn
-         3StE1XJXmf+7nbsiOCTKle4I/deUxsY9014O12m/6czI4CSwq3U4VQ2q5KhtnMYUw/Iv
-         gedZjr6pX/Bq9m0jmEcZtF28Fwrfs91latwltmj4zg6YTWrTBvUsHR9KuTo57BoC8S2S
-         m8wg==
-X-Forwarded-Encrypted: i=1; AL+hErFMzhEMAg/6MQtnexFrRtRzTqPgPppiLtCONcL/xikZapLK8Afub784SyjDh2MmciStwy9FWzLZXNk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsxVA0IF7ltVXuOYz9dRJmu+QCzZcgaTTlIQC0T2taQTpo+6Kd
-	pzWAPwMislfkl8ei3zl1ZRNRQVU6Z6WQyTSjx1r0dq07Mztjte0AeWDnF4uMmoA0a+o=
-X-Gm-Gg: AZFdTZfTOmYZJgAsH+QhUoTkv6Rb9AT3E8Bz2+leoGP0CxpjBwp04jIrzoFuH061rK0
-	A8L8q+8iCoWeqDUSnGlXh2JOVN6KFfgfZTxmkmkvl1iBHjwMUUpRnfGXAfxIoOyeMHb5trGB9mo
-	KALVW6x9ChrSQ+YH0tUuqjdDaEEGujWVCNbPq7ykc4byJGtetA58fXdrqnzETYIB78BAgMrxFKp
-	8/Ix6qVs6Hi49pZNWLVrAKvUo+mRU/Vp/2/ePjZr5TtvdnlgwPOhjFskhG42VXzevJw3ZQIRME8
-	bpTzlhONNtU82PL5xOxRoKsEELEENMs09hDkFxzUwdXT2cZlJ/vWletBZPUO5re28GnS+gWMCzK
-	mxk6SvQQaaM141TxR0UwaKQ1u4OkllgTP08QcUtPNH075R/qKHW6eV2fgnDTJFxQfZBzQtnlyVu
-	fcWIycwhfv0cXojyvSFfiAuO2uPRJC7q/DsQnMKULKalK3IidpNZWb/4sJSD7+mZnHOD7CrE1Cu
-	XmShO9J7NG4nCahLAP/G+BGrj70H1hjRAkUedaEM6FpVZ52RuvkBJPKzTtCWkctxPfPB2dO5V2L
-	xQab2QxEbFE4PnsI4JJtcESP/fynwgsbVrpXJ8Me1yPW7pu5905Ki9pKDTUc0DwwkVX8EBORahh
-	xB2z7P/tHfMklGQYYTLY8bK66B98ZTDM4eRQtK1jz2nziWGavFaGWEhtJmir08g5aerlvzdg9lN
-	lxJrJniqBjG8ODYkOcrUbPWH0SU5ZwrjF7d+KyiHcvD5P2tYG3jG6Yn/66+5oBRT0lRmKmYxJCJ
-	+15IV/uh63wNcwhw+DOqXZSokjmdYaXqEC0InAabtc=
-X-Received: by 2002:a05:600c:1c29:b0:4bd:906b:7e12 with SMTP id 5b1f17b1804b1-4bd936b1f01mr348675e9.21.1797363859959;
-        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+        bh=4LYgaLFftgc1AKd0fjF6FsUqg/isjn13IJzQ9k8lipA=;
+        b=qVrb10M7lGsmdB7ippexB4Rm2wk5ar2asPMMj6XlWT7VBJRTMeOjScT5hjrUERRgwu
+         IAmMbf/n4BQ8JyfpKDDaRpnTfWoQlON6OCF37DAMiQbgApit1DnMLX53yGDj7Jl7egaN
+         MLgGP7nEyrJIXuTx5LgF9bZ/dLy718PHq+c3Y=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363863; x=1797968663;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4LYgaLFftgc1AKd0fjF6FsUqg/isjn13IJzQ9k8lipA=;
+        b=LKMhqVQGq+yWO9Ou0JrP1rwkjWMxYRcI5hrIZ0OiOzPicOROeqVQdanUDaR0AXx2G1
+         J2s+g22Gve8HjypWfs+o1vSAWtkhjG5F22V52zJp+99n+C8wYVky2XH0otlQ9QM5Hz+U
+         ChAf4cZbqtJP78lGOKK1NCGkn9bsYFjEDaIxV3yIBRlhuZT5Cu9Ni6JsZkflaTyyPkPG
+         wLY+jaxOlWJjnvMiGBS2oFRX/eNURWLxz6cQD6AAXQ/SGJbUj02m7NiIxXbfvNOMJgwl
+         aRLL9Wlz0TYRbY0QvXL1A9mZkD0cfv39CLm8plRk1OYqEy38nOXVHvt01PVG8VN2gtP9
+         M0ug==
+X-Forwarded-Encrypted: i=1; AL+hErGh+bHaxYkbBpe6wP1g8d4RiFQ7OfCpHV6qrXssY6cXGfu7hM+c7dPfBchlEpEuy9iUv/7E4NWhPlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7R5EqWbaJrP90mqQ32isubn6pNIAzSAaDJhn6BS8zTDSkhGNu
+	vU7QzPL7y9vu4rHdJymZkaQ9Q4DjjPDxwLW29z4uIUT9MAXCyU3n3HliDdl9m7xw1rU=
+X-Gm-Gg: AZFdTZeppM0OwUFNG9RWD4Itmjl5X4Ie7R/opwx3QAnjfj1O/bIJVhg/KsnYafXRAHg
+	GfwHLk5o4i8DruU7R60eAPYlVdqYXEU9ZLXIlT/MHp0UVbtwkVCXxXs9oWe1b3uh7YkJkiD39Mf
+	lQzY6CYRPBRQF5kIBa+48P7p2MtwAfMoFFBKwVp++U9h/yPOq5d9v3+5VKfjAe0ZN4d5cYHdOGx
+	LY+inoepKeHpF1cPCFPipRAEW6fW+Ub8nR/McmZo0hGqx6PpWt8SbC+9L0oyQunz4Xve3SxoZWS
+	nwL8bqIpzlAuYDEiFP56GVt/vEd+1DR5FNHV2/xGVB0M2+rRaSkuJXPhSMABLFw/hWXZR7MgKyY
+	K+3FrLUyK79Mn6OtQ8F7qYTBTnCUihGaMQaEukAgbVQZNdke6hPbIw6F/GyXgFRPNgb2H48Dt+U
+	T6tKc3NVaEHkaPmetIivuvUbH4IrfTdkOHrfHiMt9Wv/KDdPzUH9QG+8iSzw58h1nwDjOdP/t9c
+	Rw1hS1zgSdwFOiKksncEwtNAlQGUvlUI0oa8aPZ7PrI9cdu6h4MYqUIC7EQOXuBdE9C39mtdyle
+	ZV8kTz7AXYNMpYTAeX0MBw8gcwRAG0p2df0cUJzkb5x6KwzRidqZ6Y+0bsE6cgHYaePdysa74vj
+	rzGLk164eu0UnOGpMpWATfs6yl6M88s2r/1QO8D/JOCjcBZFKCKtXX+lirZud58lv2QHaMkZcTM
+	Tdl3J2tMLBSKYfw1Q+gtWWPCAHDTVcizBtTK0oW7EKxzG9WlVAuNUU7OprBlYE+3SCiNlYNEwT7
+	ZwQHl3G3rP7OUW0XNbHXHlSD9OUM2EZ4HkO26SiQOa9tq5fImQo4CXx4hTpRXc1DQ==
+X-Received: by 2002:a05:600c:3e8d:b0:4bd:8c0a:3193 with SMTP id 5b1f17b1804b1-4bd936aa2e3mr458665e9.9.1797363862679;
+        Tue, 15 Dec 2026 11:44:22 -0800 (PST)
 Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9287041fsm9735505e9.1.2026.12.15.11.44.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5ce08sm514640f8f.21.2026.12.15.11.44.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:44:17 +0000
-Message-ID: <cover.1797363782.git.chris@chrisdown.name>
+        Tue, 15 Dec 2026 11:44:22 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:19 +0000
+Message-ID: <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+In-Reply-To: <cover.1797363782.git.chris@chrisdown.name>
+References: <cover.1797363782.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH net-next v3 0/4] netconsole: give the console of each target a
+Subject: [PATCH net-next v3 1/4] netconsole: give the console of each target a
  unique name
 To: Breno Leitao <leitao@debian.org>,
     Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -119,70 +122,154 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-0d97bae9abbe ("netconsole: register one console per target") calls the
-console of a target netcons_<target name>, but only 15 characters of
-that fit and a target made through configfs always has index 0, so
-targets whose names start with the same seven characters all register
-a console with the same name and index. At the moment that only means
-that /proc/consoles can't tell them apart, but with the per-console
-loglevel series [0] applied on top, the second such target fails to get
-its directory in /sys/class/console, and the replay trigger planned for
-netconsole [1] would go by the same names.
+Since commit 0d97bae9abbe ("netconsole: register one console per
+target") the console of a target is called netcons_<target name>. Only
+15 characters of that fit in the name of a console and a target made
+through configfs always has index 0, so targets whose names start with
+the same seven characters get consoles with the same name and index.
+For example, with targets called target_alpha and target_beta:
 
-Patch 1 leaves the target name out of the console name, as Gustavo
-suggested. Every console is called netcons_ and takes its index from an
-IDA which all targets share, so the consoles are netcons_0, netcons_1
-and so on.
+    # grep netcons /proc/consoles
+    netcons_target_0     -W- (E  N   )
+    netcons_target_0     -W- (E  N   )
 
-Patch 2 adds a read-only console_name attribute to each target, since
-the console of a target can then no longer be guessed from the name of
-the target, and patch 3 documents it.
+This becomes a real problem once something is keyed by the name. The
+per-console loglevel series [0] adds /sys/class/console/<name><index>
+for each console, which is also where the replay trigger for
+netconsole is expected to go [1]. With that series applied, enabling
+target_beta prints a stack trace with
 
-Patch 4 adds a selftest which enables two targets and checks that
-/proc/consoles lists the console of each of them once. Breno, this no
-longer keeps the names you chose in 0d97bae9abbe, so please do tell me if
-you'd rather keep the target name in them.
+    sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
 
-This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+and the target gets no directory there, so its loglevel can't be set.
 
-v3:
+The name of a console can only ever hold part of the target name, so
+let's leave the target name out of it. Every console is now called
+netcons_, and its index comes from an IDA which all targets share. The
+targets above become netcons_0 and netcons_1 and, with that series
+applied, get a directory each in /sys/class/console. The targets from
+netconsole= are created first, so cmdline<N> still has index N.
 
-- Call every console netcons_ and take its index from an IDA shared by
-  all targets, instead of looking for a free index for each console
-  name (Gustavo)
-- Add console_name to configfs and document it (Gustavo)
-- Make the selftest find the console of each target through
-  console_name
-- Exit the selftest with EXIT_STATUS, since shellcheck warns about
-  ksft_pass (Willem)
+The index is allocated when the target is created, so the console keeps
+its name if the target is disabled and enabled again.
 
-v2:
+A target's console can no longer be guessed from the target's name, so
+the next patch shows it in configfs.
 
-- Find the index in a single pass over the targets, and fail mkdir with
-  -ENOSPC once a console name has no index left (Sashiko)
-- Use Link: tags for the references in patch 1 (Andy)
+The netconsole selftests still pass.
 
-v2: https://lore.kernel.org/r/cover.1796594604.git.chris@chrisdown.name
-v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+Link: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name [0]
+Link: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com [1]
+Fixes: 0d97bae9abbe ("netconsole: register one console per target")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ drivers/net/netconsole.c | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
-[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
-
-Chris Down (4):
-  netconsole: give the console of each target a unique name
-  netconsole: show the console of a target in configfs
-  docs: netconsole: document console_name
-  selftests: netconsole: check that targets get distinct console names
-
- Documentation/networking/netconsole.rst       |  8 +++
- drivers/net/netconsole.c                      | 42 ++++++++++-----
- .../selftests/drivers/net/netconsole/Makefile |  1 +
- .../net/netconsole/netcons_console_name.sh    | 54 +++++++++++++++++++
- 4 files changed, 92 insertions(+), 13 deletions(-)
- create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-
-
-base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
+index 4b546194f717..54b70ff256c6 100644
+--- a/drivers/net/netconsole.c
++++ b/drivers/net/netconsole.c
+@@ -44,6 +44,7 @@
+ #include <linux/configfs.h>
+ #include <linux/etherdevice.h>
+ #include <linux/hex.h>
++#include <linux/idr.h>
+ #include <linux/u64_stats_sync.h>
+ #include <linux/utsname.h>
+ #include <linux/rtnetlink.h>
+@@ -124,6 +125,8 @@ static DEFINE_MUTEX(target_cleanup_list_lock);
+ 
+ static struct workqueue_struct *netconsole_wq;
+ 
++static DEFINE_IDA(console_index_ida);
++
+ struct netconsole_target_stats  {
+ 	u64_stats_t xmit_drop_count;
+ 	u64_stats_t enomem_count;
+@@ -731,10 +734,19 @@ out_unlock:
+ static struct netconsole_target *alloc_and_init(void)
+ {
+ 	struct netconsole_target *nt;
++	int index;
+ 
+ 	nt = kzalloc_obj(*nt);
+ 	if (!nt)
+-		return nt;
++		return ERR_PTR(-ENOMEM);
++
++	index = ida_alloc_max(&console_index_ida, SHRT_MAX, GFP_KERNEL);
++	if (index < 0) {
++		kfree(nt);
++		return ERR_PTR(index);
++	}
++	strscpy(nt->console.name, "netcons_");
++	nt->console.index = index;
+ 
+ 	if (IS_ENABLED(CONFIG_NETCONSOLE_EXTENDED_LOG))
+ 		nt->extended = true;
+@@ -1811,6 +1823,7 @@ static void netconsole_target_release(struct config_item *item)
+ 	struct netconsole_target *nt = to_target(item);
+ 
+ 	kfree(rcu_access_pointer(nt->userdata));
++	ida_free(&console_index_ida, nt->console.index);
+ 	kfree(nt);
+ }
+ 
+@@ -1874,14 +1887,11 @@ static struct config_group *make_netconsole_target(struct config_group *group,
+ 	}
+ 
+ 	nt = alloc_and_init();
+-	if (!nt)
+-		return ERR_PTR(-ENOMEM);
++	if (IS_ERR(nt))
++		return ERR_CAST(nt);
+ 
+ 	/* Initialize the config_group member */
+ 	init_target_config_group(nt, name);
+-	/* The index stays 0, printk shows the console as netcons_<name>0 */
+-	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+-		 name);
+ 
+ 	/* Adding, but it is disabled */
+ 	spin_lock_irqsave(&target_list_lock, flags);
+@@ -2729,10 +2739,8 @@ static struct netconsole_target *alloc_param_target(char *target_config,
+ 	int err;
+ 
+ 	nt = alloc_and_init();
+-	if (!nt) {
+-		err = -ENOMEM;
+-		goto fail;
+-	}
++	if (IS_ERR(nt))
++		return nt;
+ 
+ 	if (*target_config == '+') {
+ 		nt->extended = true;
+@@ -2772,14 +2780,12 @@ static struct netconsole_target *alloc_param_target(char *target_config,
+ 			 */
+ 			goto fail;
+ 	}
+-	/* netcons_cmdline<N> does not fit, printk shows the index after it */
+-	strscpy(nt->console.name, "netcons_" NETCONSOLE_PARAM_TARGET_PREFIX);
+-	nt->console.index = cmdline_count;
+ 	populate_configfs_item(nt, cmdline_count);
+ 
+ 	return nt;
+ 
+ fail:
++	ida_free(&console_index_ida, nt->console.index);
+ 	kfree(nt);
+ 	return ERR_PTR(err);
+ }
+@@ -2795,6 +2801,7 @@ static void free_param_target(struct netconsole_target *nt)
+ #ifdef	CONFIG_NETCONSOLE_DYNAMIC
+ 	kfree(rcu_access_pointer(nt->userdata));
+ #endif
++	ida_free(&console_index_ida, nt->console.index);
+ 	kfree(nt);
+ }
+ 
 -- 
 2.56.1
 
