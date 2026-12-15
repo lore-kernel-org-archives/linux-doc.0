@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343608;
-	b=Bv74FcBPV+LqPOivrV0hu1cIsbO4SEVr7avHNKp7p04ZI3CIjyJtBrTnLKY/To5hKeCg
-	 TvBXA0UkI1bEQrw0v5fHnMt3N3X4tdUcjaClGgtrArvOTzgcjl6z7+9WBfdlkmUlMavoW
-	 J5foyn/6eR1mitR2OuVyTRm+uiZLGVfSgmb/H4g8kr1F+hScfA2zmuxueYFkFo/pTr7cq
-	 VI2KQjO50ww2LZXiiiX0OFJGRNhq562gTPEOuTguJAVdV1qc8rrRjx78S0iDZ+plNeI2Z
-	 9SUb0tFxnq76zRxIdWi56kUkfbJy1X6pgpS+wY2HhyEbtQtHJ5bmcvM+0o7Zzly1Qvw==
+	t=1797344161;
+	b=tRm0gitz+FOy5+zAUcxmrClXXI8iTCTyDCjeGkzfD8oB/Vq7G5iaCPiH/jY6PJiAKE5N
+	 0UAtEPNYCr/vqpDCiPdsamCBTJmky/qi4k35o50Wz+sDV+dSfl7kYaCx6bBf7Q9SmEkTN
+	 7Y9MqDednnmYeFd4R7p1OqaTa0y0NHH6yxceH3cc5MnE6UCFdUtV6eRjP94vM5FTyLJjl
+	 2pYZ/lc08YPvbfCWNKgqWbElyCLFeQzHFj/BTcOWmy1kPpAU4/G/M9Qhno3mQTx1JXAWW
+	 6QrxY4AAZ1MO2KYlZnEuHM8LYthwBLdLBYi/DCHIU3UNXxyuMBwf3B7wuWo9NNJDXcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343608;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=yQ+vbEngwtBKVW1SB0ZaIhK2Vz73ydxO8uKb9CGD7xAdHm/457UO/FUZl9ewVkKNFkir
-	 dPn58e4Nd632qCPENBAjXJX22q2UDLu5ABTbtAGGcNWMiqhbjCTDBJYSDvGPAteODoviH
-	 Wz58MPAxH7qiR92f2B3AFoenKbIPRWQn495PIWgxod46oeQC2cfPL8YWiK3DQ8eT/f7q2
-	 57t3od1FgpKaqGQTKCQPJhcsvu/bN9IATuRFaYLIS2FyZTeiYrqxOP9AkLTK3qQH40u24
-	 KGR9Rwkxj3iMNSitLO1mZlkLNGukblyZKOhCp03mS3kzYP+7Rhrwbla5N2TbNOD21ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344161;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
+	b=1pUZBpc1jsMXhifspso/bW1a8ubBXJotwJ+oYEPoPQWzD5qM4E0aiu5eJUPRwlzdtKr1
+	 wiCAiIYrmhr/Cirjall9DU0gQ3jl5LA1B2FNSAEFfD3iaCgOSacT5z3hmdGKb+NajB38V
+	 y0X41PFk94qOdB22IxF8thl7zR9YESv4EGNCd9+zfTzFY4Na1PRvZZAr+/+KhD/zhe+UU
+	 HxfX2l4/zdoZJlC3+TeIUBObV5KdIIP8/fyfZkIUDZwLZBwHROAmcDp1IPEfPXE429BtL
+	 aPNRs9NXtQYQuY3CZt/71q0wmqS6CcnawHOSfdGsiYx2V/SbIDxB4kEf0/4C4NWca0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5449F606A324;
-	Tue, 15 Dec 2026 14:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5449F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B830606A31D;
+	Tue, 15 Dec 2026 14:16:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B830606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 568CF4E419CB;
-	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E2F960080;
-	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 606D3103C1C77;
-	Tue, 15 Dec 2026 15:06:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343600; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=IYvRA34xeYCYA3JcwqgHIauoGEslZ5h3+F2K2iONbtY+sUbouSxI7YSHai9D5KSVOaf+MO
-	sYrvSA1yYmOvesK9wsd5j4kueHwiildHzINDQz3QzFBK2wZvrdCsh7eDBtOk5eZisZ3Nd2
-	lwTon/YNzOmzPOJlzHllIRhnC7ywi8L6Wcbd5cEmzF4pikz5fWryLe36+UWS25eL28YAf2
-	e1CZRplRf53BEUqv5mKAyHs0UC6n5n/mSjsO3+tfe0wQfOHIH4uOS3Za6rEa4LQYkK7s2U
-	7+kPjZ8vYj+Be1Rnh9HlRAWr4t6dV+rZBfOquDQumvtzY1Y7LCiElpknnG0dHA==
-Message-ID: <87f739bc-cb19-43cb-94aa-4e1077eaa491@bootlin.com>
-Date: Tue, 15 Dec 2026 15:06:32 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3
+Date: Tue, 15 Dec 2026 15:15:56 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797344158;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
+	b=dBmrtTwlkelEe3rkPRzgm5nCLzmMcZAAzHSQDXlMDvtnoXQ8CAHd5GUiM/5pfkqAPuChWQ
+	Xadj+4kbex0keT+42dzQXyyTskSjgQ6vCAcXc3nQSLX8cPf4SO4Vai+Gw/wbo/E4sPehxa
+	kXPdVA10Q1upX1V8Xg3QDUnVLoXXBXxnCXsydsTjiAuwp+Y8wCOFCIq8Vjo64muOnbqgDw
+	S8zM86U9VqYdIGspIrfGYdF/2coQJIBviEXLrXRDTXT6qn0YUh7JSJuHxs5CY3tLsNc8Ph
+	YfUIKrQYVgFk9ftBpUhObbiK+yOJ33rVx5Qqn6YA5BYqKDo3UaSEUpjz+vZacw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797344158;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
+	b=b5j3yIu340CPW32byLaFuHj/E4ClIGTrtWBJqMgYf1975aGfmLc4tEmZyVPghCfvTfkmu+
+	jpHjjgZo6W+sLwDQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261215141556.TA42_0KW@linutronix.de>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
+ <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,51 +103,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-To: Andrew Lunn <andrew@lunn.ch>, Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Heiner Kallweit
- <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <42f689bd014de61d349801679a9509b8@tipi-net.de>
- <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
 
-
-
-On 12/15/26 14:55, Andrew Lunn wrote:
->>> This may be a misunderstanding of 802.3 C78 from my side, but to me with
->>> aneg off, we shouldn't be able to do EEE.
->>
->> Which speed? AFAIU forced 1000 still negotiates inside the PHY.
->> Maybe only test 10/100?
+On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
+> On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
 > 
-> Yes, Russell King took a hard look at 802.3 and came to the same
-> conclusion, 1G always requires negotiation. In order to not introduce
-> regressions, as you say, user space can request force configuration,
-> but the PHY continues to do autoneg. So EEE could work at 1G in forced
-> mode.
-
-OK so the test needs to account for that then. Reading 802.3 it wasn't
-clear. For 10/100, there's no ambiguity and we have to use autoneg.
-
-For 2.5/5/10GBaseT, this isn't a problem as these mode require
-autoneg.
-
+> > > 
+> > > I am all for it if the interface suits everyone. Not sure if we want to
+> > > move both interfaces at once or one after the other. But they look
+> > > reasonable enough to pick them for the v8.
+> > 
+> > Not sure either. Would be nice to hear what Peter and others think about
+> > it.
 > 
->     Andrew
+> I wanted to sit on the debugfs interface until we get that whole
+> rt-on-deadline-server thing sorted. By then we'll hopefully have a
+> better idea of what our interface requirements actually are.
 
+What do you mean by that? Don't we have this already as the fair-server
+or do I miss something?
+
+> Moving the existing things into sysfs now, makes it impossible to change
+> this.
+Mostly yes. Unless we argue for grave error or security problem :)
+
+Sebastian
