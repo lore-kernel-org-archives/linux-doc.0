@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354026;
-	b=z1jwILTSuXuyi6l0agORS84vtpyJ9vF0cuKBj7SR1lXxhOuvFlBa0rt9mvCn+YRkq9zU
-	 RMIc8/m19gAjdrG2SgUH7wJS+0deFEAqltsyLs2YMWWQsked4oRi3AQdkj/VTunvKa4Z0
-	 1QXHun5wTnJfz8RsJuqwRwgh647z7Ab0Yz46y2EcPezMazfQDDcV40xU56Q2/wTlluPef
-	 Ffkvcqm0sT/4RmbPfHodAE0atohh5l0TMWS4/sozyu6/P0rUtENy2cpqkGMomhlwrA24j
-	 fLQfCf7141LsFeEK9oiBOs7imhhudPy+gRJYSkrKHSTk0fhynH3FKsK94HPDqMi3aKA==
+	t=1797355432;
+	b=qYBQO7i+hsBAtXrd1ipfYjL6WIArPiYrCEAGddRsKs+EcGgS1IRBun7asN8VG9Oh3zBU
+	 +CSjENjvxBj8E6ysE3/90gpIZtwqUE20SqK0PR0CGfrFh3eHoH1wMPunMKrF1wzCJpoAb
+	 IwR3WM47gpEeOR5qBPdy5USCzyW3na2haCt8jmAr/2lo1gDTV36ULrQFF3jdqCo9K2pR8
+	 2YrrL0R9nlACAd5WmcyHAbWSqayUjkmrQD9Ogu86mnSO8DgNlyCd/1blp7uOjSxvyFAGe
+	 iBZ7V1opT05OGJhINVBYxckhRQvxvtiylKjCezdR+md60W80vxpKOaUOsYu8a/oWi+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354026;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PzLp29CRKDRcM4CNx9hkOaoAxASSkWRUq/m7xUkxds4=;
-	b=5fGDSrFGxnZbE6XGzgTl4V07Q4QxvzpQesY6UJGgd+SON4R4tdTdBSM2U+dcmpxw4ZVb
-	 LYrMLZVbSw3nNxK4y1jezYZZ5XX1lxugqQvnuWmzQg1IzTOIbVfLZbiM/3WCaaoReiG35
-	 k+Co1+FTAUOMFc9E0lFhCQPQ2yhAnHvwH0oZYwMUrsyighThcBfe3bRT5hlXszqoX4Gl5
-	 LdEDh5TLTEKZkXAduSRlFXZHkY/RTn56v2r5aw5t7wdXeyKCz6kgIk7qb2SrV0RyJc5Ti
-	 OuH9WGF96xT3qksvbrVOSkxPcMiMbhO0npF6Btzt/kWxE41ekwOMJ+lee3piunYJTuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355432;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7Gv9APtDiDBmg1yyQ7iVTir3tno1A+HHmrvh5/GZWnI=;
+	b=GW+b7m4tXc/hc8xo03nZ+j9bSvFVFuL1BubaEp8xClAb4eyzT3+BIbzoc3+h5RjTaHAp
+	 KhbljwSEU4pVHzDLd4vy9ok+lgE2YTsb7JezF4PY9caTTzovqsOZRIhOtAEz3+dJpioqL
+	 xQn1advcIrY1mzPbQnCmd1M3r2XmAs+9pHM9PDaIAVGAe9VIiblaFP8vl0Ei37d5d8YqC
+	 UG5PDLGotObo2JX0LuD07WzTRPA2E1jOsUxiys7U49JTiI3miztiIBREbiLP5hh0msP02
+	 6Ep3ZyWRC1V62sDIli90ZLMotiOkaaedm+yf/j3MXk2IQX+JufGMK3lOSFJrfwFXZrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Zkhpum2v;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="yF/BPPva";
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EA9606A329;
-	Tue, 15 Dec 2026 17:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EA9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173E9606A31D;
+	Tue, 15 Dec 2026 17:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Zkhpum2v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797354023; bh=m9YGf7lJsPgnQ+WGx31Jc41c86OUdd1KzOxhDskRlus=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Zkhpum2v/Ca9/hcRQGpKwaMc0EuZ79zoXsOLpA6XEhtYhcm0RFS9O7YOGJv5Ifkqh
-	 CiGLCnSfHfPb9zawdSp+z0cdP6Y6AG5oAw2FV6H1c4Uagd+vEX8FbuWT2acJCfiUZR
-	 Ri/4kuRBDB1fgW+xW3eH6gVHNmc5gzphyGL7ybfKQ0fOujr9g7zIyjMDMOX/FkE8/6
-	 UAx0qftci7ZRVLVljJUqGZbxTmj0eWYyeU4LAUjZZR7LtFbk1u8VpQeGyYZA/cSUs2
-	 6uVRGYvSWjf6ALpdcRtVtFYb0mfJwQMkSo43EbnW2WYe7BQGOGxQwiseQShV8pEmMD
-	 F+MwGOBlyX2fg==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id A32DD44C059E;
-	Tue, 15 Dec 2026 18:00:21 +0100 (CET)
-Message-ID: <15cb4008-d478-49df-b340-7e427eacfc0d@corp.free.fr>
-Date: Tue, 15 Dec 2026 18:00:21 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=yF/BPPva
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797355428;
+	bh=7Gv9APtDiDBmg1yyQ7iVTir3tno1A+HHmrvh5/GZWnI=;
+	h=From:To:Cc:Subject:Date;
+	b=yF/BPPva5NhEoeXhU4IPL1E8vEJ0+KrIwnOf3wZ2uFp4vMS3eQih4RPIy+JZj+2A8
+	 esLX8Bu6/7MdmH1aiHQeaqyU8Db0pBaohhBRc/LvZdjAYl9nn2XViLaI/eVpINR/rG
+	 JiZq4wmIepoRVbNRdwVr7Y3dGtSv7aKfEMQC3xJ4=
+Received: from dDostalker ([122.224.70.37])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 5E9B140E; Wed, 16 Dec 2026 01:23:41 +0800
+X-QQ-mid: xmsmtpt1797355421t6a1pg2om
+Message-ID: <tencent_5C60947B9E3A010B2F9C3A93CA1990D87C07@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5R/OUJDuoES5uzZmJABSkWaN7tpp9MRKwq1RYX4AZ5Dr4NBHo0U
+	 UF31hkcYGnOeQNPfRdkU9Avo+/ic1VryLwIxgtLVKzRynMjeMsAAIXtPwsAxPHmEmMYWhjNBvACK
+	 e6s0SRCEec8Ged8ElzYLxDr1Of3325cTEvbIQxQwg9kAWtgpY2mhwl6jn5qcj6Jiid0QFPwERjeV
+	 bD/AA4uDRJ4iHiLvRfbpWSM+TlshuibPzZBFvE3OEeFLNhcheEIa7Vcb0VHv4mbQHJ+mSf+NyR+s
+	 YehH8RIayoDx2OBf5i70jQLru/2Efn4P4gxlllMGVmGddvO3e2DLMQ8oQfEkhaBGutS9sfIb6k+0
+	 xkiqajro+fjSDz5Rd+wnJ3pCS1o8WpJwlWExgH2DjPhRRV+AYW5KDoCvyeUxvmLSciaSPni9aWQA
+	 40Zq4xBcW5pPpM+IWSnm0Pk7jHV4OFwJSizZXuH2gRo4UwylF6lgILTDJsRwCk4NfhOvBbm0x4e6
+	 v0cxDJSz7jw7SSuDYe9HJFmyiCfaP4SqfBNSIyTqviiOFsTXIO4ngYc+F2BWaVX7IOS5SUwClM3D
+	 igSDTJYs+ZXoc2l8PN+TOBSgKJWhm7ZoOZA/SETOpLt6hOkBj6aU17H1JqNG3seD+a7IFn0D1tix
+	 nlhWU8J8r5AwlR4Auq087yAnjWJ404Z6O3Vy+jGgb6jqpc5eNPD5zPnqHNihNGHRd6sHMTHQtugL
+	 HAisZLgoXTQt8JKU6yRYVTFgfkK0h43tMxr9a8mg68UYCBRNA2JDJX59WjNOEd9zT5ma9QRoNWE6
+	 jhBgTFGmNHdiK44paWIa08hAj6f8fHmGpgAeHhwrW0TdYd7kQWU45sVzMy4w/yvCpzuXyI3xOYf3
+	 TjRNS+8jc92LbGANVwZexOoJ1fqPk4FNWwjHTkR4PtmJhl+r/bkjqVQge9pB8uJs6Llimwym3XtG
+	 QX9+vPZK0igpxyfOSDAOjfS7nPw4D2ZL77trtCquQU/LknCJmgKoDzjIpcnimbnYSl3TSS1NQk5Z
+	 DUNVROLqaIul28xI/SF1s/8ko1rcLIIJ89XBjCH0rCyfF3+0f8
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+Sender: ddostalker@foxmail.com
+From: Ronghan Yu <dDostalker@foxmail.com>
+To: alexs@kernel.org,
+	si.yanteng@linux.dev
+Cc: dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ronghan Yu <dDostalker@foxmail.com>
+Subject: [PATCH 0/2] docs/zh_CN: translate perf security and LSM BPF docs
+Date: Wed, 16 Dec 2026 01:23:35 +0800
+X-OQ-MSGID: <20261215172340.944876-1-dDostalker@foxmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -56,55 +82,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 5/6] net/mlx5e: TC, match the GTP-U TEID in
- NIC flows
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-1-acassen@corp.free.fr>
- <20261214180145.1290933-6-acassen@corp.free.fr>
- <acf06ddd-254b-4623-8030-5f278b0bad98@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <acf06ddd-254b-4623-8030-5f278b0bad98@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+This series adds two Simplified Chinese translations. The first patch
+covers access controls and resource limits for perf events and links
+the translation from the admin guide.
 
-On 12/15/26 10:42, Jianbo Liu wrote:
-> With skip_hw, the v2 packet from patch 4 doesn't match the "gtpu_teid 
-> 256/0xf00 action drop" rule. Since it has 300 at the TEID offset, 
-> wouldn't the offloaded rule drop it?
+The second patch describes how to write, load and attach LSM BPF
+programs. It adds the Chinese BPF and program type indexes so readers
+can find the translation from the subsystem API documentation.
 
+Codex helped prepare the indexes and patch descriptions, refine
+terminology and check the formatting.
 
-yes, v5 match any GTP version on the card
+Ronghan Yu (2):
+  docs/zh_CN: translate admin-guide/perf-security.rst
+  docs/zh_CN: translate bpf/prog_lsm.rst
 
+ .../translations/zh_CN/admin-guide/index.rst    |   3 +-
+ .../zh_CN/admin-guide/perf-security.rst         | 299 +++++++++++++++++++
+ Documentation/translations/zh_CN/bpf/index.rst  |  22 ++
+ .../translations/zh_CN/bpf/prog_lsm.rst         | 152 ++++++++++
+ .../translations/zh_CN/bpf/programs.rst         |  18 ++
+ .../translations/zh_CN/subsystem-apis.rst       |   2 +-
+ 6 files changed, 494 insertions(+), 2 deletions(-)
 
-> With flex parser profile 3, does the device also advertise 
-> MLX5_FLEX_PARSER_GTPU_DW_0_ENABLED? If so, can we match the version
-> bits in gtpu_dw_0 along with gtpu_teid?
+base-commit: 28ea7058275e78fdf512ade4a40f519552531394
 
-it does on CX7 fw 28.48.1000 (at least ours)
-
-agreed, will make the version part of the flower key. where flower asks 
-for v1 and mlx5 matches it in gtpu_dw_0.
-
-this will also fix sw path, there a packet without a GTPv1 hdr match a 
-block holding TEID 0...
-
-
-thanks for your review !
-
--- Alexandre
