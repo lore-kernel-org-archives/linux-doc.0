@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356639;
-	b=IsFliWszKkjBurCZHNhJ0CErKgXZwBCOJitqEK3s6fhuWXZCN/LS8dsL7lJWfM3ekcvO
-	 G43LnPPT4HrxlI1vDiyyTs5o+8bfSGhOu1rBDOw6kLgS/myjHwnPB7ojG8/QZSiP1zOaq
-	 yQ4Hm0p1Knob1JYeDH4ZdrHSJTpXZ1YOF+2yD41YY0o7kNuTeqI6MMMwsUZB8QechZ13m
-	 ZPxG4DzMH9RRcujyNde8SXwFo0O0FxYSLEF/1Io9sxkSkvx84geqTuYq9xteKfRL43czY
-	 o4pmeqUh7KOnfujxXDzoe5AYQTV0Z3JwuawgHNbGqw/GCpGQagRDw+IK+OlRspMg64Q==
+	t=1797356706;
+	b=0hYsbvo9JgQ/hJZyEs7rz5JbltmdoUfT0Ckf70mGqoR0zka6yaMlWs+oGT/vuL1E5hMc
+	 SKNl5m66NTHoJol9s7oqrj0wccZgyvs8TZxLlg0ZgGS/eJMBZ7QtZoAYjhiOk+pTzp9J+
+	 J2rAhpSyUHJJYXBm+hLUw9Pd4LHaLd9Zb+Z3UF4z65dcOtl7BKSLiw6nxoGG/ws8niAMQ
+	 nrQNY7yy2iYpgJFByy5pAlKhr49zyR5j95qITcs2yw+hniWkbluzoXY9VG1I9VZ1XrRuR
+	 s145OTrDE+XjcrOna0w1PeeZOofHDUh17bqroJvlHVuxW+ax5QRyUwr/AIOO9Z/NDew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356639;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
-	b=JokyhPSrsiM4d7ATRlGCHKkJcSY+QO5fdswZPfsjxwr5txNnrxfQxNDbyOTIFYuZS8da
-	 c5vbqbdQiG0XVZtOvuOu2NuljPhFr/rjuR2wwkgzFF57PHLgJZUXSfy0AgqqaAp7E89YK
-	 UlT+6zAHL+JR4QQag/pl1JyhAInViPprdReC3myDZzKmw3LewVcIv4LhCYWwc1pCO5KAd
-	 cqvJb6w/YFjhrB+gIxcln8dPWwRFwYSP60NnWU+q8s44W/grN4r+ymf4//m8OaYgguCpl
-	 YoprfQK0xDEd5a4tea63L0e7jhmG+4mNR7sfjyeE2IxW2ddPx0kcWCQyU6Lv8tWuNKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356706;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
+	b=ygu04VXGgkauzMzeZw0AsJArFWFdc2Rrjv39058hQQg6rHDj78m4ZYJbKN7n06hEtAnM
+	 NwHn/glMISNbVaXOCXkrC++r6tHyJMRmd80KiVA6uOHzGMjlLGViHO9YqsWn+fL29zZjV
+	 regkbE3qY1UPL7v8g6Yo76h1km//THOCCtYM1IvlLA6fWK4elhqjqbAEdZTqhH8juFIKo
+	 xhFdHNYgzxAx8/GbsKOJzbgyxoZq6D5+AjLe45DKaNKGLHRbXQ7OphQF/vWhsBfxacn2o
+	 hTc9JORIxeHANvBuL8IWw3KbH0b7aj+XHGfmWmuk1LCDRbingfzBDfMlDXC6SxSVDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431C606A33A
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 17:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E431C606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8646F606A31D;
+	Tue, 15 Dec 2026 17:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id dTOWx80YWAR1idWZCxYzGG; Tue, 15 Dec 2026 17:43:58 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dWZBx4UN9YsqSdWZCxVeXn; Tue, 15 Dec 2026 17:43:58 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217c5e
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
- a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
-	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
-	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
-	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
-	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
-	INIRVryA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdWZA-00000001Rtb-0QVp;
-	Tue, 15 Dec 2026 23:13:56 +0530
-Date: Tue, 15 Dec 2026 09:43:54 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
-References: <20261214050526.924043-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00936;
+	Tue, 15 Dec 2026 17:44:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797356706;
+	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iWcEmo5DL09qlOLZYMX8aefK3ofQou9LVWsvKCpyEiM0LbFydbD67r1FZG19duIZ3
+	 RSN2a7/CxqF9z42UYa/U2Zmep44PidAudoszp6M2xHzqvaYsfsRaomNHRnFjXK1OR3
+	 hF0VbZov9vLa5st0TaS35QcC5jYqKGYz1YaozzVvYP146hDPgsvnVpbmvwtFVnYute
+	 1xktMbClizznkTV0u1YKXv7sIeUfNb5i6S8x4KnExbc9C4GyXj7znRb615wCOCV6Q6
+	 09wF1yRDxYk3GpYSc/92XwZzvg/3tKyuvmuh02QtOQUbe7hpQdX/sXls6ibSeMK9fM
+	 9RVWXbXEe98xQ==
+Date: Tue, 15 Dec 2026 17:44:56 +0000
+From: Conor Dooley <conor@kernel.org>
+To: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
+Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Atish Patra <atish.patra@linux.dev>,
+	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
+	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
+	James Morse <james.morse@arm.com>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
+	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Peter Newman <peternewman@google.com>,
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Sunil V L <sunilvl@oss.qualcomm.com>,
+	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
+	yunhui cui <cuiyunhui@bytedance.com>,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org, x86@kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
+ Shared Cache
+Message-ID: <20261215-retention-facedown-b0aad6edddcb@spud>
+References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
+ <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,51 +87,73 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="inCup7wzTF8BmfDy"
+Content-Disposition: inline
+In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
+
+--inCup7wzTF8BmfDy
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 70
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBvGOHULmsGg0lBz2LHekAqZCMseRQEyFtfun83d/+SzN+Zl+3Jrb+H95C1af9AX6xcz7lFGU8vH4GtTco5bNcSqBWWn8TkgVYp5r11AsevoclVEnQAO
- PJ9HwID//1OAwMMWGepPNSGaqrtqOHRr490mod5BB/F3SmeokV8r3MAL/f2qtv/US/u6TMhGPu8SAGg5qBV5v23ZAxJjxsyL2B9JMgDoDQC9u7Npa4kFiQuy
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
-> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-> default.  Expose it as fan1_min, gated by the has_fan_min property
-> added by the platform/surface patch (Message-ID:
-> <20261213055006.1963587-1-emfox@debian.org>).
-> 
-> The EC keeps its own curve; reads return the last value written.
-> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
-> clamped to 0..U16_MAX.
-> 
-> The EC cannot read the floor back; fan1_min returns the last value
-> successfully written through the attribute, and is 0 until then.  The
-> floor is cleared when the driver is unbound and re-applied after resume
-> or hibernation restore.
-> 
-> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
-> clears the request.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
+On Fri, Dec 11, 2026 at 07:13:19PM -0800, Drew Fustini (Tenstorrent) wrote:
+> Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
+> harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
+> capacity controller, so the cache node carries the registers and lists
+> riscv,cbqri-capacity-controller after its own compatible.
+>=20
+> Describe the properties that CBQRI controllers have in common in
+> riscv,cbqri.yaml for device bindings to reference. These are the reg
+> entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
+>=20
+> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
+> ---
+> Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
+> since the binding was reworked.
+> ---
 
-Applied.
+>  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++=
+++++++
 
-Thanks,
-Guenter
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+
+> +additionalProperties: true
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 1ba75a57c77b..f1f65bf15f57 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
+>  R:	yunhui cui <cuiyunhui@bytedance.com>
+>  L:	linux-riscv@lists.infradead.org
+>  S:	Supported
+> +F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-ca=
+che.yaml
+
+Putting this in here seems a bit odd, probably should go with ascalon
+support rather than what I assume is the cqbri entry, but I can see a
+world where this makes sense too.
+
+> +F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+>  F:	arch/riscv/include/asm/qos.h
+>  F:	arch/riscv/include/asm/resctrl.h
+>  F:	arch/riscv/kernel/qos.c
+>=20
+> --=20
+> 2.43.0
+>=20
+
+--inCup7wzTF8BmfDy
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayF8mAAKCRB4tDGHoIJi
+0tBAAP45deZm9kddqTNl8aLZrBYR6axJRr+A/aB5f/wpbsQhagD8DyVnIvq9BARE
++pz/42JMAnnehRb0sJhDgz88s9fEcwg=
+=JvOx
+-----END PGP SIGNATURE-----
+
+--inCup7wzTF8BmfDy--
