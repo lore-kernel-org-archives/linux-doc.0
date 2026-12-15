@@ -1,90 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328525;
-	b=tO1Ml4C6MhfS3hq0lzLjhzX/f6MzydNyY8QPXndA9Z/Wrs0oKl/vqdA59YLeGbDYqytk
-	 UJqFs5VazrSwB2V7PQebHAwT/gVdlT7zrV3WxuaA3Y4yTiWVO/vDJPW8ZSeipxJBaWMXt
-	 kN/RnG3B5WLtnX5KrZRIjLmetrCP8mdTV8XmSrQWiioiXz7YIq93rEVNHa22SyFFacFGP
-	 MCSoKtLJMt9BxCfwZEkoT2idyKlfULWpRqw1jfmlVidA5Sx+SwQjtKQn5yvlsmQ8bX//w
-	 DTIn/5eFI5yGLJS5u+000ONLWF+/IthVvrWk5uAoEcBUlqZzHKmBccpewxMKskBWgHQ==
+	t=1797328530;
+	b=sP0alpSrYvCnSfwqhQB/4Q1qJa22VwdSgTmYvtQPYi+3PM6c76xW3uUOMwcKW27OCyko
+	 tz1VlY9KLsi+pvFwYUv7QW4N1DmLAVBGB3SE+lv+LQ3GiaxhUBQycpxQYuYHEeBUrcSPh
+	 lmOXRelO3EhfjBnlEh8ajLdkAQ3HYnc05XoPROtqY5vMxzo4ha4ZUJBwswc8xasvJQGmY
+	 KBo1aKlF90+/x/FS4CxmmwTBWM6e7JzOtzcZOKiYLa6yOjML0CPIsNkTXZ44xbktkCtcW
+	 LzM3tro1kpmT7whj+YkD/icphRXWVSmaLxJV1vhlg8NxR2tBYUOthfzO+0h9dyuzmLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328530;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=3cgtzLbEWakl7V3U8ehWvRL9Mfw3LH5pb9L89CJRGGQ=;
-	b=4V5Ah/f54ruOcQD5Q6erN/3Iy6FcXi4xHKqFgMzc0JlvHdtBZkWGU12g8BoRFLsf3q2r
-	 xKKczBn93hQYQZTqGEjWv7PuZnAoa39mK5CLKfjHePzPyUWA0StXvg4y7Zs4uC0KOlbko
-	 HG0ezYHJmLvBZEP7zt7s5innasPaiEMgpBS5z7FVuH6MtZytKQb4TU0Byd7C3Z3HvBs15
-	 qx/37o28ek0032/FhPblMmjN49l3z3anK0zXPYLeiDYLhzQjsDcS9b/7DRHwAVbDyVUcw
-	 KDDAhdCHZR7okawEd0k7T14B7044IkwYUkbbBX/4lMyS59TOYW/zEUH4oMluWKu86ZA==
+	bh=hOizo0wwPt/kENOt81XuBpFsXH1tt7RA9Ns17kPOTGE=;
+	b=OZtWfHTTnG6JR25+KOcED7znuec9VPmRrhA+mcqb8fXrdbZttPd65J4pkXjJVK9JZuzc
+	 p7fj/muKLJ6Diptogx8nEJPJm2FVgm3thoPUFYcZfG+xunXD+0Nqjj1L0iC9YV/XxMOmU
+	 e3xkfJnXf4OSPGN6+g0Dtiv7VBbKbySSHUsPkIJiBUS09zvsWa3FmHTPcCXDdpmAW1rDd
+	 dvNWlWtT/i6wNnTKvZVycTyYnyMWU4jj8sHA5WY1sLgotdHjcEiUj+nW2slbtsTDQ8nqa
+	 EWSZ9E1icwipykHZs9P4rfrC5BAJolCyanP0AeQL6ESzPAM4v7JBcF3Xa5up+Oyrwag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Dw/oroj4";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C40nKs0u;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853E606A331
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 09:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E853E606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C97606A327
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 09:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C97606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Dw/oroj4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C40nKs0u
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797328523;
+	s=mimecast20190719; t=1797328529;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3cgtzLbEWakl7V3U8ehWvRL9Mfw3LH5pb9L89CJRGGQ=;
-	b=Dw/oroj4fOCiAT7WLr/+TUkBBpwWBMOxPcRiSfk2OMIp6bhbClZQHJYqfV0k0S2OHsge5p
-	teCnxLCw3e1JnCh52ENkEUdfet3GAyrPVuzjEXZPs2PUisKz5+wYhFf5P60vy1YErZ6MBk
-	SsT+rE9w5+8BfLKsnzf1Fp6SHtfqa8Y=
+	bh=hOizo0wwPt/kENOt81XuBpFsXH1tt7RA9Ns17kPOTGE=;
+	b=C40nKs0u+zQgm4Iy7zB/Iyl/3wAC0PlbQvT+ZGqduS1uFmda/AM6njGtUFe0s+8l/FXr7d
+	vemHx3zG7EYRSiiJtVY3CLokV4MZzLskzboaAFPDiJj6xXWgaUJtXDp5qEJ89nyqbJChKj
+	8mIi95uTg1ohoU43kw0fG88jqD0Alcg=
 Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-22-NrQXF4cwNSW33DOUF9bW5w-1; Tue,
- 15 Dec 2026 09:55:19 +0000
-X-MC-Unique: NrQXF4cwNSW33DOUF9bW5w-1
-X-Mimecast-MFC-AGG-ID: NrQXF4cwNSW33DOUF9bW5w_1797328517
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-344-tSB7rURWNMmsVOdr7q13nA-1; Tue,
+ 15 Dec 2026 09:55:23 +0000
+X-MC-Unique: tSB7rURWNMmsVOdr7q13nA-1
+X-Mimecast-MFC-AGG-ID: tSB7rURWNMmsVOdr7q13nA_1797328521
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9096519560B3;
-	Tue, 15 Dec 2026 09:55:16 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5DB14195C5BC;
+	Tue, 15 Dec 2026 09:55:21 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 27D9F421;
-	Tue, 15 Dec 2026 09:55:11 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EC68D428;
+	Tue, 15 Dec 2026 09:55:16 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
+To: Willem de Bruijn <willemb@google.com>
 Cc: Petr Oros <poros@redhat.com>,
 	netdev@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	shuah@kernel.org,
-	rdunlap@infradead.org,
-	jani.nikula@intel.com,
-	vadim.fedorenko@linux.dev,
-	arkadiusz.kubalewski@intel.com,
-	jiri@resnulli.us,
-	ivecera@redhat.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v7 13/14] selftests: dpll: add concurrency stress tests
-Date: Tue, 15 Dec 2026 10:54:50 +0100
-Message-ID: <20261215095452.3030986-4-poros@redhat.com>
-In-Reply-To: <179686146381.3148.4397975251465755465@kernel.org>
-References: <20261207120849.1074905-14-poros@redhat.com> <179686146381.3148.4397975251465755465@kernel.org>
+Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
+Date: Tue, 15 Dec 2026 10:54:51 +0100
+Message-ID: <20261215095452.3030986-5-poros@redhat.com>
+In-Reply-To: <willemb.22ba7af449c65@google.com>
+References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -97,38 +97,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Thu, 10 Dec 2026 00:11:03 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Could this sweep remove a dpllsim device that belongs to someone else?
->
-> delete_worker_devices() deletes every $STRESS_DEV_PREFIX<base + i>, for i
-> in 1..STRESS_WORKER_ITERATIONS, by name alone. The only ownership check is
-> worker_names_free(), and the parent runs it once, before the fork.
+On Mon, 14 Dec 2026 19:55:52 -0500, Willem de Bruijn wrote:
+> Please address or rebut Sashiko's unanswered findings, in
+> particular the High-severity built-in device collision in
+> dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confusion
+> (patch 7/14), and the configfs cleanup races in patches 2/14 and 13/14.
 
-Only one that sits under a name out of the range the run reserved for
-its workers. The names are st<clock-id>, the clock ids come from an
-allocator that starts at 96000 + RANDOM, the range is checked to be
-free before the fork, and the lock in /run keeps a second run of these
-tests out. Something that creates exactly such a name while the test
-runs is using the names of the test. The netdevsim tests do not guard
-against that either, ethtool-common.sh removes netdevsim$NSIM_ID in its
-cleanup, with NSIM_ID=$((RANDOM % 1024)) and no check of who created
-the device.
+They are answered now, each in reply to its review mail.
 
-> Would it work to sweep only the workers that failed or were killed? Another
-> option is to have each worker report back the names it created and could
-> not remove.
+The findings on patches 1 and 7 are one, two built-in drivers with the
+same clock id share a dpll_device. I ran it and it does happen. It
+comes from the key of the DPLL core though, and a clock id set by
+userspace is in the tree already, zl3073x has a devlink parameter for
+it. It needs root writing the clock id of another device on purpose. I
+would leave the series as it is.
 
-The sweep is there for the worker that was killed, and that one cannot
-report anything, its devices can only be found by name. Sweeping only
-the workers that failed would keep exactly that removal by name, so the
-question stays the same. No change here.
+The two in the selftests are windows I keep. On patch 2 the order the
+review suggests has a window of its own, in which a signal leaves a
+device of the run behind, I tried both orders. On patch 13 the removal
+by name is there for a killed worker, which cannot report what it
+created.
 
-> The workers are jobs of this shell, and cleanup() already uses jobs -p.
-> Would signalling them by jobspec (kill %N) close the window instead of
-> narrowing it?
+> Has this series received feedback from DPLL maintainers yet?
 
-This is the window the comment above pid_running() and the changelog
-describe. The kernel hands out pids in a cycle, so a pid reused between
-two adjacent shell commands takes a wrap of the whole pid space in that
-time. I leave it as it is.
+Yes. Jiri Pirko asked on v1 why configfs and not debugfs, and gave an
+Acked-by for the set on v2 [1]. Ivan Vecera reviewed v2, v3 and v5, and
+over those versions every patch got his Reviewed-by. I dropped the tags
+again from each patch that the AI review rounds changed afterwards, so
+v7 carries only his Reviewed-by on patches 5, 7 and 9. Vadim and
+Arkadiusz have not commented so far.
+
+[1] https://lore.kernel.org/netdev/au3HhHt5LD5scvn1@FV6GYCPJ69/
 
