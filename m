@@ -1,54 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.190
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296473;
-	b=n8hKSNGGzNaLBZx5ONRCFeDGFmXnO9603AVoyyhQafDIPenDdpTETrKSgSD2QdhuBnLC
-	 M14c/ofSpEFZheG4nXniAcDkEQsxHccxcCGF8WBwSFylzyqCed8A0AD6g6naoZ6pFOlJ1
-	 nzYvRVLNpFr3mwr5+DoJKiwAaHKXhY0ialKrmTWcXZ8KsayLwT2vB+5JOH3ajHWwzn3/Q
-	 Su6AA7cFCzzXkch7OSkLf1TodptqJ2qplpkf+VzifZ/d8dgppiS1Ull8ysopDuNFPqurV
-	 vG5PY/xtwC2jvlBIXpP3atKgg/fvEWUWf5IRiP/SRq8G+BVWnY8a5Mgt+isBLasggqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296473;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CQcZkr8haYF28iETtPQIgy3OeZy4A0DL5CwUnaFIOGI=;
-	b=kwaUf35gVNUq8zujg7uOV0cRZ7QUYM9oWD2bc0eiB8zr3n0WhPe/AxXbD7fg6zHms1Rz
-	 DQCu6raY8tj9hDC1N+kPKwbKEaoXTzc5ERcBbRCJVGOWGrGqNEFvZyVfvuQ4p/vhfOjxx
-	 kCZXMg5uHmc9uOfHJR71Fet2X4DCjM+r8yNJ3PFAtcv0y3uc7SzVpG7EA1K+vns0ANweK
-	 H/e14X+Y/6+MPPdnk9ZHXIzPo7C848yAIK91r4vHSj8m3Lvzy8wauXgn+bZhwbMNVfhW6
-	 G+JOYEl33EUiukJqR5vHbbzjF9kM88OjcRQ40NZ+OV7Tp5+g6v0E8oe+rYU2OMSn/EA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="c6/3fpbh";
-	arc=none smtp.remote-ip=91.218.175.190
-Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797296532;
+	b=SzQNJinkODl+1ede+4oBSJK7GjjHT3EpKCGIEV8KJWkN/0RcwSEHoJHdUWAojTcy0UXZ
+	 EDzBUe+WoCyuc8aZ2mT3CstZQl5E7em7Dfme5mdnRuuZMWy7vqu40znW6EXOnoQVwMcxN
+	 DQ0og9Npgh1sWyampHB2MCaCeXRoqymoZsr135WH6NYwl7uTOVNfPwj0eJZtKBR6jc2cS
+	 SydB/fO4f8dRNdu7dZTwjgmPOEcy2OSZ09UMSBDzd+zqzbCy8KX5u+3pfRcL7XlkEA0ot
+	 Edd6HDw5ZJWYniLXeGos09V4GJSS2yIvqTYLWZqx54UhMYaEseLIOz5YaPVSFC4KAJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296532;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lJAPBmHDdsrqopkSGBWBKRFRNJ3r+6sZ3sLkPiSjtOc=;
+	b=OuqeHpNjSwFW6F95BuUtjunZuXAn37FpuCg3pGA6YOhSng8HEk55+cpZTbKm8aGeQhLq
+	 2sSntHO7f6BjvIlArGCh21BeuUSqMv+NM25VcS4+Jngy4TCdZHs2T2NA7BeVHgY9ey8ui
+	 ynlEdmYHOyOns6Q+XsnVygttujtnQr/BeYXpxhas5UgkC99BNHLIRkE1eRQWW5qs5tlJz
+	 d9a2XN6+IHCvqonyaubGkIuSh443ElDerUPqKtEZARvn7OpZLzepkmj5SsvvCFv7JYe1J
+	 tW5wNVuLUzukbXjhCqR7/88ttT2n3zwTjxlEh7K39PZjaFauWAJNoDy/kSNAm/dL6zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jeujyc8d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.46
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011046.outbound.protection.outlook.com [52.101.52.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446F0606A31D
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 01:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA033606A31F;
+	Tue, 15 Dec 2026 01:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA033606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c6/3fpbh
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=N5Q36gQsJ3s6H4fYMh15SIPaTposU3d2if7uPTNjXqo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797296469; v=1; x=1797901269;
- b=c6/3fpbhoaj/VKOxpCB0VDACsvnpFDjwM0+ff92dPT2Osd+zOkc0B1Eswrvbg5ZYG3K/J7Kx
- rfyEfiAVD2Ku/bEUxQI2pDgKZfVnAL9TD2fWx/rwqd8wgVxcN5CFsmxdp1bXfILNTANpP9wpAg4
- +xfz320JcxtarZfHxPzFWihg=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1997cce7baef6c39;
-	Tue, 15 Dec 2026 01:01:09 +0000
-X-Mizu-Trace-ID: 1997cce7baef6c39
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6e0d6dac-34cd-427f-b17d-d351efe5f3ca@linux.dev>
-Date: Tue, 15 Dec 2026 09:00:57 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jeujyc8d
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tvstb5iNXs6ynJE5d76w2XeD9GLuajPzleV1N5Dact3V/LQO74OJ9Qave0nPgFdnv9PC0cXwyF6jiOKYz4+r9OyxTWvwxpjzNHTI+a4rINWamHq2/1WnbRKMK8qjLkjG6ygy86AhCM2AIC0uU2TW1xgWrT0LdccavtCDM6dxYMWYlz/WMDO7EIygbmalqsnUARNIkC2rvDeoLfEszs8g68NZsIeY+wED0oV6SdyxtX0sMbvCWYzbSQb8zJ05qhYPwcGRglhEMLDXLgCPUEh7+b4yK98HJK2EE9BKkOQNHyNO120MCM5XiXp8owCRrNI+TAEcD7vY/vS+I7aIdEWjJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lJAPBmHDdsrqopkSGBWBKRFRNJ3r+6sZ3sLkPiSjtOc=;
+ b=BRCq/y5V6PQVMNmztymrwgEjFl2iN7V9CTR8nuY/yQ9LYs8LXGua1oUBiqUZgY6WJeCyKpwYWD8v/llZ2cLBZgsOsEms1HFF8TvUNfr8GuHCiMl1Efv9ONfEa1Uwa2oVXWrJdpmYzBCt+nnuV+Tj1k+//QpswATjN2EcVdMkC5hYlMjvUTLhdHarA1nrBH+xKTKqqDDls665WoVwMHB+KCpg6tqKisHxUuqQFsVdhxvcKxhsOt3a9kvgl2hpDYOAMFPAeUfbOSRr3rO5U1uonWkrDgjlcZdeuB/y1IOPh8nL4G9rnOA7w7MMY+IQC76wGeZFi6XtMMWiEN7qPt2v0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lJAPBmHDdsrqopkSGBWBKRFRNJ3r+6sZ3sLkPiSjtOc=;
+ b=jeujyc8dZsT4MNa26AWFGHtkEngJUiIqPqhQNFKLfg2Xi17AHwRhGsvJSiI8M6qNQx7po4tQU61tZd7/Xivsod1X6d/7NZbtVniMpSfIhK4n9t4oHYRYwz6QcIVWtX+u5P7BiTu5zVsgLrVdo6pK2H+WMu/xy3cuXNzPP4QQo/Q6cp/TmXboxwNOMkL9P4GwJaWMvRhcpXOwZ7XYu/eJZgv1UHJEAz/gU0LXkXYxGl/DzEQgsRzHhP716bxa3I5XWcrh/rUNUuw8KnDlhaCY6RBNqg17zUQCjX/JA0H8rTi5oFiKTemh5k5py/HaB2LdBaMyPjf5pcL/uOJkQYgLkQ==
+Received: from MN0PR12MB5786.namprd12.prod.outlook.com (2603:10b6:208:375::13)
+ by SA1PR12MB7411.namprd12.prod.outlook.com (2603:10b6:806:2b1::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 01:02:07 +0000
+Received: from MN0PR12MB5786.namprd12.prod.outlook.com
+ ([fe80::ae61:c9b4:847b:4854]) by MN0PR12MB5786.namprd12.prod.outlook.com
+ ([fe80::ae61:c9b4:847b:4854%5]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 01:02:06 +0000
+From: Brian Mak <bmak@nvidia.com>
+To: =?utf-8?B?UGFsaSBSb2jDoXI=?= <pali@kernel.org>
+CC: Hans de Goede <hansg@kernel.org>, =?utf-8?B?SWxwbyBKw6RydmluZW4=?=
+	<ilpo.jarvinen@linux.intel.com>, David Cemin <dcemin@nvidia.com>, Lucas De
+ Marchi <ldemarchi@nvidia.com>, Kurt Borja <kuurtb@gmail.com>, Stuart Hayes
+	<stuart.w.hayes@gmail.com>, Matthew Garrett <mjg59@srcf.ucam.org>, Lyndon
+ Sanche <lsanche@lyndeno.ca>, Armin Wolf <W_Armin@gmx.de>, Prasanth Ksr
+	<prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
+ replies are too short
+Thread-Topic: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
+ replies are too short
+Thread-Index: AQHdhplOoj12gRmCrUOM36mR2kULYLddHeUAgAA0tgA=
+Date: Tue, 15 Dec 2026 01:02:06 +0000
+Message-ID: <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
+References: <20261207221954.74225-1-bmak@nvidia.com>
+ <20261207221954.74225-10-bmak@nvidia.com>
+ <20261214215326.kz7bfj6fkrwmigrx@pali>
+In-Reply-To: <20261214215326.kz7bfj6fkrwmigrx@pali>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN0PR12MB5786:EE_|SA1PR12MB7411:EE_
+x-ms-office365-filtering-correlation-id: 725aa076-55a1-4d65-3e5c-08df5a470a17
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|38070700021|261028144727099003|10067099003|261009223027099003|261022105027099003|261022115727099003|261022113327099003|261021130227099003|261021123027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|6133799003|4143699003|56012099006|11063799006;
+x-microsoft-antispam-message-info:
+ 5YZfhvm+cwI0aDkwAGoG3kyVo0XE1f0WRsv0iz176IfKYYfpmpHgYRK92lEgTVjwa+MtXFQoEGBoGWEdE/ulapcKCttn4YVfUiA8cfn4Tvgrul4Ceh64n0qXcGDLs7XztuKz6iItEAyJAnydg1iWpSQ3e4FCoD4paLSuFGwlfuT7CUd2ltjfDu0GlzGacrbKyv3VXDeJnW8GbVxdSjHXMwoLuAtuQowiaSh+pn29TvDi1V57UmA9jfMspaOBymhqXxU4LDGFHmCAuVrZiiegvkbj7rCT2qL266LImzcIOIZCswM900gt8MT2sFQKUqPhfbh2juN4qzu1DvE3wWwXPHepWCN5bXiUk0+urXnNHfSGRKBkJeydDXKxPE0Tvy9vqGy/rneAqNF0vtp+bIGrz8Ci8wtW/P9LkWewYoBp4P4ptRERj+hM+LCUgfrWWz5lDKTQ1STXJKpH2fwDqVaL7tQb3VviomQOk9+xHQinhvCRfhiONx2/Pe/njg+qt7McSCE6sPGqIwrO/S9nc2AU2xVaXquQfhq7nf9piURa18zpOCGRJhhGEGfNBI4ZRuQfS8x8SXblaDQmo6EU92ysacZMmjh3Kny70e3PYE1yNbmNAUUyDrVOnWCZq9pyE/pLcBCVreNK1g3e9+9Z7B6L0Vd06iCqCg5Yy5mZGfmwBgfxnTncUF4r6k5IZZtqURVDsnoyUDIj1FMfnvWNllWlHMTaIETXRkRllZZEc/o4j5Q=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR12MB5786.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(38070700021)(261028144727099003)(10067099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022113327099003)(261021130227099003)(261021123027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?TzlvWUxEdVdheFFCOUh6NkFvRHBkUG5zSmlEVnJ0cGVtWDhtd0psYVdPWEdF?=
+ =?utf-8?B?bG5nVlJwZEQybFkwWWZNYnNuOWt4OXBIcVM1R0Nia0VUb3AwRVVLdWlkOFg0?=
+ =?utf-8?B?dld5MGRuNjZQL2svR3NoZVVYUWY2c3JrYVM3YzJmUUZVRmtJUG15N3VnUVR6?=
+ =?utf-8?B?Y0QzQTNGY2QyeFluYWc1dnpZOW5NNlJwRUIzVDVMSEdJNTMxYVFKQlkvQ0lo?=
+ =?utf-8?B?OVpYb2VJNDZMUXZKeWUzcGJYVFVkb1VjK1kvTC9hOGJiWFRKcEprYzFtZVVz?=
+ =?utf-8?B?M2hlQy9IdkROZENJTmx4Qkxqck9XdnBBVDMzTWdYbEJ6aTBpR0R4REZEZStn?=
+ =?utf-8?B?dVZ6ditkYlVUWHFFWXNORHlwZ2xVS0VVMktrd3V6ZFRkNzZ5aERzT1V5elQ3?=
+ =?utf-8?B?UWt6RnZXYU1JNVFZVmo2dHF4QndXRDQ3R0dwUGM4T3FpRVl4ZEN0OWRXUGJW?=
+ =?utf-8?B?SDRPUThzZDNtMmhWOVR2UlpiSVJIZmQxcHAveXJPcVlES2pGZGJNeG9tMldE?=
+ =?utf-8?B?S0lMNmZzblVjQ2NiRDFCQXc3TWNnRXQ2Ny9jMzloWTIvRVBSL0Z3ak83UjlG?=
+ =?utf-8?B?TG0yYU9DaDg3ZGlIK0kreWQ5VVJBb0h6VlhtYWJQVUV2VkVTeXd6TTE3bm1B?=
+ =?utf-8?B?cjNnUEhmOWs5UU9ZWmFUeUo4Z2xUT2w4RXk3S3E5VDB3djZlS3MvUU5yS1Fj?=
+ =?utf-8?B?Ump4Rm5Ud1ZLYWhjZHRTOHh1Vy9saE1xVThRVEVCdi9aT3QwazNxS2JOV0xv?=
+ =?utf-8?B?Z2Y4bHZWNHVTSXVYOGJtR1pZcXFUdmpReFdRYTdjQWVQZnpURUJGdVhEa05B?=
+ =?utf-8?B?Q0kvandxL1FCc0QwN25Md1NNS0gxNjNMakNwLytqYTFoWE16empmZDJxeG50?=
+ =?utf-8?B?NEpzS1lIQ1VIbzcwVEozL3NLdHVTM0hsZ2RGU0VGN0tKYk1ITFFxbDBGVmFi?=
+ =?utf-8?B?a25pRmdMQ1lOVXNOQkVLYm5iWmxMUU5JZFZqa2xEOXkyM3ZoM2c4R1U0NHlh?=
+ =?utf-8?B?aUR0L0k3clBkNTY1ajFDSnd1QkEzcU94bEtRQUlndStsU2dPN1VXb2Z6R2Z3?=
+ =?utf-8?B?TmRmSGk0REkzZUJzeFg5cm41QThwbnV1STZ1ZFpCcHFyVi9sUWhZdHJVSWNw?=
+ =?utf-8?B?RTF3UktiaFdJcEFyS3NBaVA0cGU3WS9Qdi8vRXIrVG9RMzdlbjJlV3RQMTI4?=
+ =?utf-8?B?Sld3a0kweDM5UHo4djB1ZHlCaVVNeEFyQUlXalpkSnRjd2tkbWtlZzg1WmZW?=
+ =?utf-8?B?bFRrUEpVSDJ1M1A4TUNheDlUM3QyaVFlaXc3TTF2MkRYZVJ6Y2ZyWjdFQmRV?=
+ =?utf-8?B?SGdjcEdlc2VGR2hSb2VzQWw4UzRzb1pEVnJpaThzbXNjZGx3ZjVCdkRKYzBz?=
+ =?utf-8?B?Z2FkblVlRFNzYVU0N0FOWkVFbkhQTXRBNUI2U1R3VVJvL2ttV1VkMmFmMmdT?=
+ =?utf-8?B?eFBGTElSVnBQcXhSNzhQZEhMNkVPbmhWWmFlYURUNzdkK1hlOXJLdkQxdGpZ?=
+ =?utf-8?B?MmFFU2wyRVN0eXZsRmxsZllOeklObzZaNDdtSitkb0pPRko4Y2dDTmxGMXdE?=
+ =?utf-8?B?MGo2WHJFRS9JT1ZIVmR5SUZ3REFKZHFSbDFjdDdvNUFFc0VFS0VIMjNWLzN5?=
+ =?utf-8?B?UjlMaUp4d0lRZTluVFhpaXZMWUFPSVk3L3FweEpYR1lZRnRnWUc4SjBBOGE3?=
+ =?utf-8?B?NkptMEhvZnpjSVlxci9DZjJQckpqNENzVUVXckFpdlhmTjZ5NDBWWWJqU0pM?=
+ =?utf-8?B?VmU2TDBXckJXbFZEVk5PK3JlVEE4bFZ3N3NWS0Jzekl0MTJDam9lY2YvWEhW?=
+ =?utf-8?B?WHhoYURuamRYVElOZTdsbmFvZjltd25lV3QrTDNscGF6RndncmlTcUNwZkVD?=
+ =?utf-8?B?YzVSd1I2ano5ajFGM1ZmY2Fqb3NwcjAzY2JqaGM0MW5oVVcrdTRiU1YyTWRM?=
+ =?utf-8?B?Yk5XMUtxdEwyUmY4YVJCYTJHd3ZsT1E3QmxFc1B6ck9rL1hFSyt0UVRybDFH?=
+ =?utf-8?B?cWd0ZFpaUGk4a0FXeXBCdEl4blZlM2tkQkkxWU9JMXgwdXNKbFNaSjA5OGt4?=
+ =?utf-8?B?WmU3cUNDL2dRdUlRd3hpalpvUjM2N1Nqd2t1Y2lIQzRaUXQ3R2hpUkwza2My?=
+ =?utf-8?B?cW9SVkVJSk5qamVROW9ybVk3RHlUNWJpc1JONURjbnoyTHE2d1IzYmFLNFRu?=
+ =?utf-8?B?ZHIxa2lGaUZ2eUFVSWp0MVQ5c1V1dUE1UnpBc2RxN1ZuZUR2VTlBVFI5SHNP?=
+ =?utf-8?B?eGJJS0tDakJQVlBBMndpbGtwRFBvZlVEa044NHF0WVlxVmRhSmVFSEFVKy9R?=
+ =?utf-8?Q?EBWtPUuAcRgzvDL32m?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <129F0A5C29968B4F8B0EEEF5AEB612EB@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,311 +165,68 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@linux.dev, Ulf Hansson <ulfh@kernel.org>,
- linux-mmc <linux-mmc@vger.kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH] docs: mmc: add introduction to writing SDIO function
- drivers
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-References: <20261201160619.3367015-1-shawn.lin@rock-chips.com>
- <CAPx+jO8XifDwQ=_xr6FT+08_kPSJc8VXDfokQGK4L1vH28bZQg@mail.gmail.com>
-From: Shawn Lin <shawn.lin@linux.dev>
-In-Reply-To: <CAPx+jO8XifDwQ=_xr6FT+08_kPSJc8VXDfokQGK4L1vH28bZQg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5786.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 725aa076-55a1-4d65-3e5c-08df5a470a17
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 01:02:06.7831
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: W63GGZV77DxZMl/vNt+BFNS+Zja/bTRU7IRWSizsoUiNQuCaRX03VygFex3QeUY7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7411
 
-在 2026/12/15 星期二 0:18, Ulf Hansson 写道:
-> On Tue, Dec 1, 2026 at 5:06 PM Shawn Lin <shawn.lin@rock-chips.com> wrote:
->>
->> From: Shawn Lin <shawn.lin@linux.dev>
->>
->> Add Documentation/driver-api/mmc/sdio-function-drivers.rst to describe
->> the bus model, host claiming, the probe/remove sequence, register and
->> data access with their buffer requirements, the interrupt model and
->> power management, along with references to existing drivers for further
->> reading.
->>
->> Signed-off-by: Shawn Lin <shawn.lin@linux.dev>
-> 
-> Thanks for doing this! I decided to apply this as is, for next, thank you!
-> 
-> Although, there are a couple of improvements that I think we should
-> add on top, see below.
-> 
-
-Sure, will improve it to top. Thanks!
-
->> ---
->>
->>   Documentation/driver-api/mmc/index.rst        |   1 +
->>   .../driver-api/mmc/sdio-function-drivers.rst  | 212 ++++++++++++++++++
->>   MAINTAINERS                                   |   1 +
->>   3 files changed, 214 insertions(+)
->>   create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
->>
->> diff --git a/Documentation/driver-api/mmc/index.rst b/Documentation/driver-api/mmc/index.rst
->> index 8188863e5959..d7ef4179d8a8 100644
->> --- a/Documentation/driver-api/mmc/index.rst
->> +++ b/Documentation/driver-api/mmc/index.rst
->> @@ -12,3 +12,4 @@ MMC/SD/SDIO card support
->>      mmc-async-req
->>      mmc-test
->>      mmc-tools
->> +   sdio-function-drivers
->> diff --git a/Documentation/driver-api/mmc/sdio-function-drivers.rst b/Documentation/driver-api/mmc/sdio-function-drivers.rst
->> new file mode 100644
->> index 000000000000..0482ecc556bc
->> --- /dev/null
->> +++ b/Documentation/driver-api/mmc/sdio-function-drivers.rst
->> @@ -0,0 +1,212 @@
->> +.. SPDX-License-Identifier: GPL-2.0
->> +
->> +=================================
->> +SDIO function driver introduction
->> +=================================
->> +
->> +This document describes how to write a driver for an SDIO function
->> +(sometimes referred to as an SDIO client driver). It covers the driver
->> +skeleton, the bus access rules and the interrupt model that the MMC core
->> +expects drivers to follow.
->> +
->> +Bus model
->> +=========
->> +
->> +An SDIO card carries one or more functions. Function 0 is the card
->> +itself and is managed by the MMC core; the remaining functions (1-7) are
->> +the actual devices. For every present function the core registers a
->> +``struct sdio_func`` device on the SDIO bus, which is described by
->> +``include/linux/mmc/sdio_func.h``.
->> +
->> +Function drivers bind to these devices with ``sdio_register_driver()``
->> +using a ``struct sdio_driver``. Matching is done through the vendor and
->> +device id, or through the standard interface class::
->> +
->> +       static const struct sdio_device_id my_ids[] = {
->> +               { SDIO_DEVICE(0x1234, 0x5678) },
->> +               { SDIO_DEVICE_CLASS(SDIO_CLASS_WLAN) },
->> +               { }
->> +       };
->> +       MODULE_DEVICE_TABLE(sdio, my_ids);
->> +
->> +Use the ``SDIO_DEVICE()`` macro for specific devices and
->> +``SDIO_DEVICE_CLASS()`` for standard function classes. Device and
->> +vendor ids are defined in ``include/linux/mmc/sdio_ids.h`` and new ids
->> +should be added there. The ``class``, ``vendor``, ``device``,
->> +``max_blksize`` and ``cur_blksize`` fields of ``struct sdio_func``
->> +describe the bound function.
->> +
->> +Bus claiming
->> +============
->> +
->> +All register access on an SDIO function requires exclusive access to
->> +the bus. This is done with ``sdio_claim_host()`` and
->> +``sdio_release_host()``, which wrap ``mmc_claim_host()`` and may sleep.
->> +Every call to ``sdio_readb()``, ``sdio_writesb()``, ``sdio_enable_func()``,
->> +``sdio_claim_irq()`` and friends **must** happen while the host is
->> +claimed. Failure to do so triggers a ``WARN_ON(!host->claimed)`` from
->> +the core at best, and corrupted transfers at worst.
->> +
->> +.. note::
->> +
->> +   Never hold the claim for long periods of time, since this prevents
->> +   the core from servicing other functions on the same bus.
->> +
->> +Probing and removing
->> +====================
->> +
->> +A typical ``->probe()`` claims the bus, enables the function, publishes
->> +the driver data and registers the interrupt handler. The core has already
->> +programmed a sensible default block size before ``->probe()`` runs.
->> +``->remove()`` must undo this in reverse order, and this includes
->> +releasing the interrupt (see `Interrupts`_). The following example shows
->> +the expected sequence::
->> +
->> +       static int my_probe(struct sdio_func *func,
->> +                           const struct sdio_device_id *id)
->> +       {
->> +               struct my_dev *dev;
->> +               int ret;
->> +
->> +               dev = devm_kzalloc(&func->dev, sizeof(*dev), GFP_KERNEL);
->> +               if (!dev)
->> +                       return -ENOMEM;
->> +
->> +               dev->func = func;
->> +
->> +               sdio_claim_host(func);
->> +
->> +               ret = sdio_enable_func(func);
->> +               if (ret)
->> +                       goto err_release;
->> +
->> +               sdio_set_drvdata(func, dev);
->> +
->> +               ret = sdio_claim_irq(func, my_irq_handler);
->> +               if (ret)
->> +                       goto err_disable;
->> +
->> +               sdio_release_host(func);
->> +               return 0;
->> +
->> +       err_disable:
->> +               sdio_disable_func(func);
->> +       err_release:
->> +               sdio_release_host(func);
->> +               return ret;
->> +       }
->> +
->> +       static void my_remove(struct sdio_func *func)
->> +       {
->> +               sdio_claim_host(func);
->> +               sdio_release_irq(func);
->> +               sdio_disable_func(func);
->> +               sdio_release_host(func);
->> +       }
->> +
->> +``sdio_enable_func()`` polls the function ready status for up to
->> +``func->enable_timeout`` milliseconds, so it must not be called from an
->> +atomic context. Likewise, ``sdio_claim_host()`` can block, so the IRQ
->> +handler must not be used to claim the bus on its behalf (see below).
->> +
->> +A block size is only needed for multi-block transfers. Calling
->> +``sdio_set_block_size()`` with 0 selects the default, the largest size
->> +supported by both the card and the host, capped at 512 bytes; the core
->> +does this before ``->probe()``. A driver overriding it is responsible
->> +for using a value the card actually supports, as only the host limit is
->> +checked.
->> +
->> +Register and data access
->> +========================
->> +
->> +Two classes of access exist, and the buffer requirements differ.
->> +
->> +Single byte access (CMD52)
->> +--------------------------
->> +
->> +``sdio_readb()``, ``sdio_writeb()`` and ``sdio_writeb_readb()``
->> +transfer the data inside the command itself. No data phase is involved
->> +and no data buffer is needed, so the value can be passed or returned
->> +directly.
->> +
->> +The ``sdio_f0_readb()`` and ``sdio_f0_writeb()`` variants address the
->> +common area (CCCR and FBR registers) instead of the function's own
->> +address space. Note that ``sdio_f0_writeb()`` only accepts addresses
->> +0xF0-0xFF unless the card advertises the lenient function 0 quirk.
->> +
->> +Word access (CMD53)
->> +-------------------
->> +
->> +Word access is provided by ``sdio_readw()``, ``sdio_readl()``,
->> +``sdio_writew()`` and ``sdio_writel()``. These are implemented as small
->> +CMD53 transfers on a DMA-able scratch buffer owned by the core, so
->> +drivers can use them without allocating anything.
->> +
->> +Bulk access (CMD53)
->> +-------------------
->> +
->> +``sdio_memcpy_fromio()``, ``sdio_memcpy_toio()``, ``sdio_readsb()``,
->> +``sdio_writesb()`` transfer a data phase. The MMC core builds a
->> +scatterlist directly from the buffer supplied by the driver and the host
->> +controller driver maps it for DMA. The buffer must therefore be:
->> +
->> +- A single, contiguous, physically mappable allocation. Use
->> +  ``kmalloc()`` (or similar DMA-able memory, such as the linear part of
->> +  an ``skb``).
->> +- Not memory obtained from ``vmalloc()`` and, when
->> +  ``CONFIG_VMAP_STACK`` is enabled, not memory on the stack either.
->> +  Such buffers are not part of the kernel linear map, so
->> +  ``virt_to_page()`` on them yields invalid pages. With
->> +  ``CONFIG_DEBUG_SG`` enabled the kernel will BUG(); without it, DMA
->> +  silently corrupts memory. With ``CONFIG_VMAP_STACK=n`` the stack is
->> +  direct-mapped and the ``virt_addr_valid()`` check passes, but DMA on
->> +  stack data is still not supported.
->> +
->> +Buffer sizes should be aligned with ``sdio_align_size()`` for optimal
->> +performance. The core splits larger transfers internally, but only
->> +within the one linear buffer supplied by the driver.
->> +
->> +Interrupts
->> +==========
->> +
->> +An SDIO function signals interrupts with a dedicated DAT1 line. Function
->> +drivers register a handler with ``sdio_claim_irq()`` and release it with
->> +``sdio_release_irq()``. Both calls must be made while the bus is
->> +claimed.
->> +
->> +The handler is always called by the core with the bus already claimed,
->> +and it must not sleep. Consequently it must not call
->> +``sdio_claim_host()``, ``sdio_release_host()`` or any function that
->> +sleeps. If more work is needed, hand it over to a workqueue and signal
->> +it from the handler.
->> +
->> +``->remove()`` should release the interrupt with ``sdio_release_irq()``.
->> +If a driver leaves its handler registered, ``sdio_bus_remove()`` warns
->> +("did not remove its interrupt handler") and force-releases it.
-> 
-> I think it should be worth mentioning that we also have SDIO functions
-> that manage these interrupts as out-band irqs, thus independently of
-> the DAT1 irqs. This works perfectly fine, assuming the SDIO function
-> driver takes the full responsibility for these and plays along with
-> the expectations from the MMC core.
-> 
->> +
->> +Power management
->> +================
->> +
->> +The core suspends and resumes the SDIO card as a whole. Function
->> +drivers may implement ``struct dev_pm_ops`` and assign it to the
->> +``drv.pm`` member of ``struct sdio_driver``. Both ``->suspend`` and
->> +``->resume`` must be provided: otherwise ``mmc_sdio_pre_suspend()``
->> +tears the whole card down on removable hosts so it can be re-detected,
->> +and only warns on non-removable ones.
-> 
-> I would rather re-phrase this to say that the SDIO functions driver
-> should really implement the struct dev_pm_ops. The
-> mmc_sdio_pre_suspend() is mostly there to support legacy behaviour.
-> 
->> +
->> +To support wakeup from a suspended host controller, check
->> +``sdio_get_host_pm_caps()`` and call ``sdio_set_host_pm_flags()`` with
->> +``MMC_PM_KEEP_POWER`` or ``MMC_PM_WAKE_SDIO_IRQ`` as appropriate.
->> +
-> 
-> Besides the above, I think we should elaborate a bit more on what is
-> typically required to be implemented by the SDIO function driver to
-> properly support system wakeup irqs.
-> 
->> +Reference drivers
->> +=================
->> +
->> +These existing drivers are good reading material:
->> +
->> + - ``drivers/net/wireless/marvell/libertas/if_sdio.c`` - shows
->> +   probe/remove, CMD53 transfers from DMA-able buffers, and interrupt
->> +   handling.
->> + - ``drivers/net/wireless/ti/wl1251/sdio.c`` - shows power management.
->> + - ``drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c`` - a
->> +   full featured driver with block mode transfers; the retuning helpers
->> +   are used in ``.../brcmfmac/sdio.c``.
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index e7652ab2061a..4faaaca812f1 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -19320,6 +19320,7 @@ L:      linux-mmc@vger.kernel.org
->>   S:     Maintained
->>   T:     git git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git
->>   F:     Documentation/devicetree/bindings/mmc/
->> +F:     Documentation/driver-api/mmc/
->>   F:     drivers/mmc/
->>   F:     include/linux/mmc/
->>   F:     include/uapi/linux/mmc/
->> --
->> 2.25.1
->>
-> 
-> Great work, thanks again!
-> 
-> Kind regards
-> Uffe
-
+T24gMTIvMTQvMjYgMTM6NTMsIFBhbGkgUm9ow6FyIHdyb3RlOg0KPiBPbiBNb25kYXkgMDcgRGVj
+ZW1iZXIgMjAyNiAxNDoxOTo0OSBCcmlhbiBNYWsgd3JvdGU6DQo+PiBTaW5jZSBjb21taXQgNmY5
+MThlM2Q5NWM5ICgicGxhdGZvcm0veDg2OiBkZWxsLXNtYmlvcy13bWk6IFVzZSBuZXcNCj4+IGJ1
+ZmZlci1iYXNlZCBXTUkgQVBJIiksIHRoZSBXTUkgY29yZSByZWplY3RzIFNNQklPUyBjYWxsIHJl
+cGxpZXMgdGhhdA0KPj4gYXJlIHNob3J0ZXIgdGhhbiB0aGUgcmVxdWVzdCBidWZmZXIsIGFuZCB0
+aGUgY2FsbCBmYWlscyB3aXRoIC1FTk9EQVRBLg0KPj4gT24gdGhlIERlbGwgWFBTIDE2IENyZWF0
+b3IgRWRpdGlvbiwgdGhlIGZpcm13YXJlIHJldHVybnMgc2hvcnQgYnVmZmVycywNCj4+IHNvIGV2
+ZXJ5IFNNQklPUyBjYWxsIGZhaWxzLg0KPj4NCj4+IGRlbGwtbGFwdG9wIHN0aWxsIHJlZ2lzdGVy
+cyB0aGUgbXV0ZSBhbmQgbWljLW11dGUgTEVEcyBhbmQgdGhlIGJhdHRlcnkNCj4+IGNoYXJnZSBj
+b250cm9sIGF0dHJpYnV0ZXMsIGJlY2F1c2UgdGhleSBvbmx5IGRlcGVuZCBvbiB0aGVpciB0b2tl
+bnMNCj4+IGJlaW5nIHByZXNlbnQgaW4gdGhlIERNSSB0YWJsZS4gRXZlcnkgYWNjZXNzIHRvIHRo
+ZW0gdGhlbiBmYWlscy4NCj4+DQo+PiBCZWZvcmUgcmVnaXN0ZXJpbmcgYW55dGhpbmcsIHNlbmQg
+dGhlIGtleWJvYXJkIGJhY2tsaWdodCBpbmZvcm1hdGlvbg0KPj4gcmVxdWVzdCB0aGF0IGtiZF9p
+bml0KCkgYWxyZWFkeSBzZW5kcywgYW5kIHJlZnVzZSB0byBsb2FkIGlmIGl0IGZhaWxzDQo+PiB3
+aXRoIC1FTk9EQVRBLiBTa2lwIHRoaXMgb24gbWFjaGluZXMgd2l0aCBxdWlya3MsIGFzIFNNQklP
+UyBjYWxscyBhcmUNCj4+IHByZXN1bWVkIHRvIGJlIHdvcmtpbmcgb24gdGhvc2UgbWFjaGluZXMu
+DQo+Pg0KPj4gU2lnbmVkLW9mZi1ieTogQnJpYW4gTWFrIDxibWFrQG52aWRpYS5jb20+DQo+PiAt
+LS0NCj4+ICAgZHJpdmVycy9wbGF0Zm9ybS9kZWxsL2RlbGwtbGFwdG9wLmMgfCAxOCArKysrKysr
+KysrKysrKysrKysNCj4+ICAgMSBmaWxlIGNoYW5nZWQsIDE4IGluc2VydGlvbnMoKykNCj4+DQo+
+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9wbGF0Zm9ybS9kZWxsL2RlbGwtbGFwdG9wLmMgYi9kcml2
+ZXJzL3BsYXRmb3JtL2RlbGwvZGVsbC1sYXB0b3AuYw0KPj4gaW5kZXggNTE0NDQ5ZmE2ZTA1Li5l
+MTA4OTI4NGMyYTUgMTAwNjQ0DQo+PiAtLS0gYS9kcml2ZXJzL3BsYXRmb3JtL2RlbGwvZGVsbC1s
+YXB0b3AuYw0KPj4gKysrIGIvZHJpdmVycy9wbGF0Zm9ybS9kZWxsL2RlbGwtbGFwdG9wLmMNCj4+
+IEBAIC0yNDgwLDYgKzI0ODAsMjQgQEAgc3RhdGljIGludCBfX2luaXQgZGVsbF9pbml0KHZvaWQp
+DQo+PiAgIAkvKiBmaW5kIGlmIHRoaXMgbWFjaGluZSBzdXBwb3J0IG90aGVyIGZ1bmN0aW9ucyAq
+Lw0KPj4gICAJZG1pX2NoZWNrX3N5c3RlbShkZWxsX3F1aXJrcyk7DQo+PiAgIA0KPj4gKwkvKiBT
+ZW5kIGEgZHVtbXkga2JkIExFRCBpbmZvIHJlcXVlc3QgdG8gbWFrZSBzdXJlIFNNQklPUyBjYWxs
+cyB3b3JrLiBPbiBzb21lDQo+PiArCSAqIEFSTTY0IHBsYXRmb3JtcywgdGhpcyBtYXkgZmFpbCwg
+bGVhZGluZyB0byBicm9rZW4gZGV2aWNlcyBiZWluZw0KPj4gKwkgKiByZWdpc3RlcmVkLiBJZiBp
+dCBmYWlscyB3aXRoIC1FTk9EQVRBLCBTTUJJT1MgY2FsbHMgYXJlIG5vdCB3b3JraW5nLCBhcw0K
+Pj4gKwkgKiB0aGUgcmV0dXJuIGJ1ZmZlciBoYXMgZmFpbGVkIHZhbGlkYXRpb24uDQo+PiArCSAq
+DQo+PiArCSAqIElmIHRoZSBtYWNoaW5lIGhhcyBxdWlya3Mgc2V0LCB3ZSBkb24ndCBuZWVkIHRv
+IHNlbmQgdGhlIHJlcXVlc3QsIGFzIHRoZQ0KPj4gKwkgKiBkZXZpY2UgaXMgcHJlc3VtYWJseSBr
+bm93biB0byBoYXZlIFNNQklPUyBjYWxscyB3b3JraW5nLiBUaGlzIGlzIGFsc28gdG8NCj4+ICsJ
+ICogcHJvdGVjdCBhZ2FpbnN0IHJ1bm5pbmcgdGhlIGR1bW15IFNNQklPUyBjYWxsIG9uIG1hY2hp
+bmVzIHRoYXQgaGF2ZSB0aGUNCj4+ICsJICoga2JkX2xlZF9ub3RfcHJlc2VudCBxdWlyayBzZXQu
+DQo+PiArCSAqLw0KPj4gKwlpZiAoIXF1aXJrcykgew0KPj4gKwkJZGVsbF9maWxsX3JlcXVlc3Qo
+JmJ1ZmZlciwgMCwgMCwgMCwgMCk7DQo+PiArCQlyZXQgPSBkZWxsX3NlbmRfcmVxdWVzdCgmYnVm
+ZmVyLA0KPj4gKwkJCQkJQ0xBU1NfS0JEX0JBQ0tMSUdIVCwgU0VMRUNUX0tCRF9CQUNLTElHSFQp
+Ow0KPj4gKwkJaWYgKHJldCA9PSAtRU5PREFUQSkNCj4+ICsJCQlyZXR1cm4gLUVOT0RFVjsNCj4+
+ICsJfQ0KPj4gKw0KPj4gICAJcmV0ID0gcGxhdGZvcm1fZHJpdmVyX3JlZ2lzdGVyKCZwbGF0Zm9y
+bV9kcml2ZXIpOw0KPj4gICAJaWYgKHJldCkNCj4+ICAgCQlnb3RvIGZhaWxfcGxhdGZvcm1fZHJp
+dmVyOw0KPj4gLS0gDQo+PiAyLjUzLjANCj4+DQo+IA0KPiBJTUhPLCB0aGlzIGRvZXMgbm90IGxv
+b2sgY29ycmVjdC4gSWYgdGhlIENMQVNTX0tCRF9CQUNLTElHSFQgZG9lcyBub3QNCj4gd29yayB0
+aGVuIG9ubHkgdGhlIGtiZF9sZWQgaW50ZXJmYWNlIHNob3VsZCBiZSBza2lwcGVkLCBub3QgdGhl
+IHdob2xlDQo+IHBsYXRmb3JtIGRyaXZlci4NCg0KVGhlIGFzc3VtcHRpb24gaGVyZSBpcyB0aGF0
+IGlmIHRoZSBGVyBnaXZlcyBiYWNrIGEgc2hvcnRlciByZXBseSB0aGFuIA0KdGhlIHJlcXVlc3Qg
+c2l6ZSBmb3IgdGhpcyBTTUJJT1MgY2FsbCwgdGhlbiBhbGwgU01CSU9TIGNhbGxzIHdpbGwgYmUg
+DQpicm9rZW4uIC1FTk9EQVRBIGlzIG9ubHkgZ2l2ZW4gd2hlbiB0aGUgRlcgZ2l2ZXMgYmFjayBh
+IHNob3J0ZXIgcmVwbHkgDQp0aGFuIHRoZSByZXF1ZXN0IHNpemUgZm9yIHRoaXMgY2FsbCwgbm90
+IG5lY2Vzc2FyaWx5IHdoZW4gdGhlIGtiZCBsZWQgDQppbnRlcmZhY2UgaXMgbm90IHN1cHBvcnRl
+ZC4NCg0KRGlkIHlvdSBoYXZlIGEgZGlmZmVyZW50IHdheSBpbiBtaW5kIHRvIGNoZWNrIGZvciBi
+cm9rZW4gU01CSU9TIGNhbGxzPw0KDQpUaGFua3MsDQpCcmlhbg0K
