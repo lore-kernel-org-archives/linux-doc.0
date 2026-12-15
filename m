@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305031;
-	b=PALjxf89GnaRNrUXxYC9qVPoTCwRFy56KijOSIJj/GVnv+B7R23I+ok8NKVfj+HA3iBQ
-	 4gPwx4EbIgDOqr7keJfJukIR5I4XC/d+ftC2/MEQwbQhD+iYnxzbpwDhvroBhOxXg6Fxt
-	 aJoSk8fYCcHBLjXuub+KZYyqvwz0mh0UxnCW3iNiRUZTpmIqFgywTK620Y47dJzg4ep3d
-	 zI8rCG9AQwm8nH6fLHq6+K99o69QLx4vwLbdUcDOmDlsazxE6pBmGl6Egg7db2smc3VMg
-	 EwPvL+muTyK4jmgDE8hNwhKQos0CxQlI7q2HQk9HJ0xFl6zAWHdvpO1Tp9AhaENAK7w==
+	t=1797306944;
+	b=1RW0Ps2PtNG+dLbNL5mixVjhEuIxSqX5hPnrndItWXqwUw6pcGIPj0vnCi/hY+GMTPRf
+	 SlmMU9i7ySJ/LCvATeFgyj8wzhNJ5WCXBp1UChgrsR3sMspuCKY5b7p4UE5H/RdThnL0Y
+	 wMKpUtNwANe8VdZyNv6+jA8NU0nDbXzwy8PM2Er7M8tOdks3n4Fhz8cZM5speIrbkWlqR
+	 DjCKivWNCO7JCR+xj3NnuJc66+uJDNJlpDZpgUrGlclvtQCjStg3JLuLRd+CM3ndUjzp8
+	 rNZzBynm3et7j/x0pLWaZWfNJh7E01/8vxjtV6lCksDCUMBjWciXQyPei1Kn8q0qBEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305031;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rsm3KKXs=;
-	b=OpTb9XGSS1JQLdFAyjAQg9Z6LRNKVwPGgXK8aNOdHHqLY1DUbMImXz+OBVYDktmYHahX
-	 x3KgoJj9l4O3bybpCvRQPFbv2LGknjWFOMuhtGpkgPOzJKdLHEq6ThhT5TYMpdZ2jVhXA
-	 RREOuqB5qIFGASPHwjHnalYwcjKhHB2AyzeSwMKvHMjJ4UosXx8GIcFuLsr5efESkcB3G
-	 jHC5RykHmIY/0jfUSFpVu2xxI0F/g/gkxFEnT8NHw+BRKtdbnm6lYPTJbHBnLvBcsqVo6
-	 hs+e4+9GAs3kcui3/WJhJ3RoljBO9dAUJUaZD1SeqgcWMcM4eJISpn3oJgH+USGG3SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=Auc+oreqtTFKqlPeefy4owNZBRc6GeXARayZmBpnfHQ=;
+	b=xIVh7k+B6s4HKMb9bOW44ffahpRKe2T9qXiOzXvTQYhrQTw5PM/lFqsUVWynqqP+ZL2o
+	 rf6rMNxOmTaK2o+7IDRTnsZnC3SKVSVFzZWNkeCFqBRpHUUqxfAV1nzidqJY1F3yiAtt5
+	 ezygaO+YZW+eIqiQVYDqKUxsBPKKpMhhcnCbexoM+EbRH0iiX6raDqwIrf2ydNb1QWOF7
+	 Zf0myJgdBka4ush7QS07KfeeG88kJtHll27eTqXCsEImuJ7BrUWcMC4z5fY/ZrDOVqVHQ
+	 A70rG4jn8BwS74i5iNZhriM7YrRV89IyMd0Jp29AXnQPf1kHptnZTRrls8lPU83fl/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="qH6Ctn/s";
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A1B606A31F;
-	Tue, 15 Dec 2026 03:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A1B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A73606A31F
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 03:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A73606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2
-Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3Ihkf1461333;
-	Mon, 14 Dec 2026 19:21:27 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rs
-	m3KKXs=; b=nZEtd0f2z7aMNNz/MYDoAL4CLu1/RHwEu91jvqMIt73mBaLXgTL+n
-	CqbNQ0wrDUQ9h/UiKE0sFxpWskKuZhBZDAFBJKmzlJK4HikrGcIzKrBuXECtIGfa
-	ubZZDiaQFnGEFXgkmiXa4MBOdaD7lMN5pvnNyVbdB5PsPFn8gC+APltq+OoiGktv
-	QAV9YSL6M2Yb5PyMGrpQhKqXe4ql3i9oI+w9HbN2h77zfN1PJwU+XAbkMBx/gtkj
-	t3bAFp4WJ1WYpNPWNz0PEHT3WTwQM7P4+XhAfdofEtpLPFPcPx0Rlq/N8TIhRDR3
-	+6c+5tXV/5Q7EKGMTiReiBKglxGBqtS2Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrshttfd-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:27 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:26 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:21:01 -0800
-Subject: [PATCH net-next v9 7/7] selftests/vsock: test the netns assign
- privilege checks
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=qH6Ctn/s
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56026665960so3075991cf.2
+        for <linux-doc@vger.kernel.org>; Mon, 14 Dec 2026 19:55:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1797306943; x=1797911743; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Auc+oreqtTFKqlPeefy4owNZBRc6GeXARayZmBpnfHQ=;
+        b=qH6Ctn/s9HkTN/ILNdV913JLSm3fkPYfMtu8HA2GznhJVqlyJN6tYvkoRAP6vquMWb
+         ppxOkCLLU4+JFK/spizlTlSOuvvnrRll59Hn+eoW0RP882mTU8PYTQWLbH2jp23hbSmE
+         yzsv9BgVWJ0S5/AtHE2zV8WmenYfKeLj2PoRwvSESmp45EynXB5lePT5jih+4BMp783c
+         EnuvgMp/B4tvohDgg1fWem8VULS4ZALZMq1i57/DC6qd0O8lgK/KtyPpMFh/UDg6vT+c
+         BMgGwYi8BzitIJseI9J/mB9ekzx1vlHFf9i80IjdxtQn7Vz2uiGAn87y9LWyjlFvoEdl
+         dHEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797306943; x=1797911743;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Auc+oreqtTFKqlPeefy4owNZBRc6GeXARayZmBpnfHQ=;
+        b=ZUVdeHBe79GPCFj1R3vsVYNwG2RrIh7zgz/LmuvYgvlXyrXXDAuLlzL0qea2sFx8mS
+         kdwU5bYww958tTNWPhdXpSYmp2iMiPyV1C7oQIPspkpE6P1Jbcw4KVNX+hsk74fPhl2o
+         Z4TtyrHKcGSBVplTrD8D+kiSEEW0JgP6WfOST9yPTwKW7286SsAN0tCeMoSB1UxFwgMy
+         RiLrsbeGZOP8ikvuIcvYC+7yyA4LLwBGl9bHv4SPWKOL8THD242nO6ATGC2XJ1pEdPUq
+         hbZ6MWT+S1udU1I2cLF4zLrJXfhGzwYORNZgySeQDj1GdZcAk7YbUgRyOZgKoScQMkuS
+         UMwg==
+X-Forwarded-Encrypted: i=1; AL+hErGh6SOQRaAe//cgxTf/j1vH9G28KKDkqVUg6I56OTopw3BuhyL/fbhF2ZZIEQvEv8W7/8uxXNR49w0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jdLVQ+bFZI1crXEDBGdqCwFWBPpgtiS2WrPc7siWZhCyonbdX
+	F5p5vcBygWUHp8qb+EXuiDc4g1Ou9P2zsiVxV6yRP8+HXBIDxB+drymDNyxLqzE/PQ==
+X-Gm-Gg: AZFdTZeR57v1ok8TwHxuk/LzjgAS8aytQzCJCZZobVinIwWaMl9gktRZTYwPSMs27By
+	MEYFkAUqChIfEpog5CzPCOvmuk5q9Kiyi+hFfy2f730hTioLUMC/dHRZWBppBDamaWIpIRzWQhK
+	M6yb+iVZ7PsokVHOYyrh2mbUYtpPSqKf9cLCZZO2konmRl/B8L1J6i7L1kz+rNrWmwIyukRjHDq
+	zEum0PlAU3pltT7L8InBOkXTcitoi5ovVpqfsQAtHlA6M1anzsxoVZm7cI7FZU2U7fUpUcj6iRs
+	Uvv6apGSSEvM+mqCpVDH8yRNpNg988V7c3aGrR3g6zCPdxVCyrE3xHUXb9OonFZCZ06AK5gGd8x
+	xXZmo5GiAETSIYkDltg5bqwnOWBzb5QV9/wEnTq8lByXnRq8DO/yoG0X65lTfapEsb7I+Woj3Rw
+	BtzRJbLv0HfSd07mxDTfR0gH1RiWkeBpLAzKpTKF3jaUHNP/ds/F+KpkzJcai0CZfwCaKO0KCM8
+	rsLesL7NtXpVWzP712vyUW32eTGYJXA8VDfl+AMga/++YSuLolaK0AB2RVS+jGjHbEFtRj8vNzt
+	pyULILPaoOZaJjm3bchRE6xPOLu8HPh6CO29TuChshNEcqTRcrx/
+X-Received: by 2002:a05:622a:488:b0:55f:4e17:1c63 with SMTP id d75a77b69052e-55f4e171e96mr127282021cf.6.1797306943207;
+        Mon, 14 Dec 2026 19:55:43 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603305e7e0sm2410901cf.1.2026.12.14.19.55.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 19:55:42 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:55:40 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: =?utf-8?B?VG9tw6HFoSBQcm9jaMOhemth?= <tomas.prochazka1884@seznam.cz>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Michal Pecio <michal.pecio@gmail.com>,
+	Nikhil Solanke <nikhilsolanke5@gmail.com>,
+	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-usb@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/2] USB: core: add USB_QUIRK_STRINGS_BEFORE_CONFIG
+Message-ID: <10be1bf6-46a1-4d78-8d2f-21cc3086b5e0@rowland.harvard.edu>
+References: <f9c4c1a5-a43e-43e5-a03d-fe6d73ed9c85@rowland.harvard.edu>
+ <20261214232253.2490066-1-tomas.prochazka1884@seznam.cz>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,220 +104,28 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-7-6b4dce2b822a@meta.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>
-CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>,
-        Bobby Eshleman <bobbyeshleman@gmail.com>,
-        Bobby Eshleman
-	<bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX52yGF+ytM1cU
- K2rNHmWBfZipVYP3WRRIOYtAQugeeQL+TwPT5LaNOFGyOgLhhn0ZorZXURL44vlfISdpUTKfcHQ
- PeRl0x8FPNukc2kwKcOc18fGUhVhJR+TmyclNtC2xL8w/I5jD+ouaPAV4Ab42TN3V8NUgWkxlrS
- YMhVNjXsLxt6GLUejor3ncLl3gELDc/z4CVyX1yYGNfC+g6TlvJ+wO4Hi2N1KYirF/HuSS0U5lw
- vHhKax5T/6VahS52R/l7ZgJtuV+K7rCZ44Jj9P3KjLZlwr4XmPi+bp2pzgc4Hi37EURA8e5GhTt
- IUmcNE1FqhGz6D29PlwCZOENtSmvKdolXOd751VryuJIPH6TDlr155dWEhP4ob8VKPu5gH7D/7P
- 4GSz96aLEqI0M+nDYr9CxMunY4NNzTjBfDTJpDfLBveshx+j+WtqSAVZwNbu4JdaSsMyca3Dkby
- hNGGPpD49fPl267eVBA==
-X-Authority-Analysis: v=2.4 cv=OesNnRTY c=1 sm=1 tr=0 ts=6b20b237 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VabnemYjAAAA:8
- a=xFiaXek5eyy1MN0Ju3QA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX8r3/doIPWNfy
- jS4YP3Od3fGpPoZVSuJeGUzPRSM4qtGmuR5LWiXdCHBw2tvToJCa+3pnpK0GMPNZC3By/CyOvos
- XPhJESDBxswojZAQ30tRpTsJlL9+s4Q=
-X-Proofpoint-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-ORIG-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214232253.2490066-1-tomas.prochazka1884@seznam.cz>
 
-VSOCK_CMD_DEV_NETNS_SET refuses callers without CAP_NET_ADMIN in the
-init user namespace.
+On Tue, Dec 15, 2026 at 12:22:50AM +0100, Tomáš Procházka wrote:
+> On Sun, Dec 13, 2026 at 09:12 PM -0500, Alan Stern wrote:
+> > Instead of adding a new quirk flag, would it be better simply to read
+> > the strings first always, for all devices?  Would this have a bad effect
+> > on any devices?
+> 
+> That's something I considered, but I ultimately went for the quirk,
+> which seemed like the safer option. I don't know of any concrete reason
+> why reading the strings first for all devices would break anything, but
+> I'm not a USB expert. I'm happy to send a v2 without the quirk if
+> requested.
 
-Add two tests: one confirms that CAP_NET_ADMIN is required even by a
-privileged user and the other confirms that CAP_NET_ADMIN in an
-unprivileged user ns alone is insufficient.
+Perhaps you could merge this into the newly added 
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE flag.  After all, in both cases the 
+effect is to make the host act more like Windows during enumeration.
 
-CONFIG_USER_NS is needed to test the CAP_NET_ADMIN + unprivileged user
-ns case.
+If you do handle it this way, it would be a good idea to rename the 
+flag.  Something like USB_QUIRK_ENUMERATE_LIKE_WINDOWS maybe?
 
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
-Changes in v9:
-- Match the netlink error in the privilege tests so an unshare or setpriv
-  failure cannot pass, and reset the device if an assign succeeds
-  (Sashiko)
-
-Changes in v6:
-- Require setpriv only for the two privilege tests, not every ns_guest_
-  test (Sashiko)
-
-Changes in v4:
-- Require EPERM in the privilege tests, cli.py does print the errno, and
-  probe unshare -Urn so a setup failure skips (Sashiko)
-
-Changes in v3:
-- Require setpriv only for the ns_guest_ tests, not the whole script
-
-Changes in v2:
-- Assert only that the command fails, not EPERM: ynl's cli.py does not
-  report the errno (Sashiko)
-- Use ynl cli.py for the assign
----
- tools/testing/selftests/vsock/config    |  1 +
- tools/testing/selftests/vsock/vmtest.sh | 60 ++++++++++++++++++++++++++++++++-
- 2 files changed, 60 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/vsock/config b/tools/testing/selftests/vsock/config
-index 5f0a4f17dfc9..4b31085558fa 100644
---- a/tools/testing/selftests/vsock/config
-+++ b/tools/testing/selftests/vsock/config
-@@ -109,3 +109,4 @@ CONFIG_FS_DAX=y
- CONFIG_MEMORY_HOTPLUG=y
- CONFIG_MEMORY_HOTREMOVE=y
- CONFIG_ZONE_DEVICE=y
-+CONFIG_USER_NS=y
-diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index bc5c84187648..29884932b26d 100755
---- a/tools/testing/selftests/vsock/vmtest.sh
-+++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -94,6 +94,8 @@ readonly TEST_NAMES=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly TEST_DESCS=(
- 	# vm_server_host_client
-@@ -191,6 +193,12 @@ readonly TEST_DESCS=(
- 
- 	# ns_guest_assign_g2h_netns_old_conn_send_fails
- 	"Check connections made before the assign stop sending once they lose the device."
-+
-+	# ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	"Check assigning the guest's vsock device to a namespace needs CAP_NET_ADMIN."
-+
-+	# ns_guest_assign_g2h_netns_unpriv_user_ns_fails
-+	"Check an unprivileged user cannot claim the guest's vsock device via a user ns."
- )
- 
- readonly USE_SHARED_VM=(
-@@ -204,6 +212,8 @@ readonly USE_SHARED_VM=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly NS_MODES=("local" "global")
- 
-@@ -367,13 +377,22 @@ check_deps() {
- 
- check_ns_guest_deps() {
- 	local tname=$1
-+	local deps="unshare python3"
- 	local dep
- 
- 	if [[ ! "${tname}" =~ ^ns_guest_ ]]; then
- 		return 0
- 	fi
- 
--	for dep in unshare python3; do
-+	# test-specific guest dep checks
-+	case "${tname}" in
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails | \
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails)
-+		deps="${deps} setpriv"
-+		;;
-+	esac
-+
-+	for dep in ${deps}; do
- 		if [[ ! -x $(command -v "${dep}") ]]; then
- 			log_host "no ${dep} for test ${tname}"
- 			return 1
-@@ -1951,6 +1970,45 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
- 	return "${KSFT_PASS}"
- }
- 
-+check_assign_g2h_eperm() {
-+	local wrapper=$1
-+	local out
-+
-+	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
-+		--no-schema --spec /root/ynl/vsock.yaml \
-+		--do dev-netns-set 2>&1); then
-+		log_host "assign unexpectedly succeeded under '${wrapper}'"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if [[ "${out}" != *"Netlink error: Operation not permitted"* ]]; then
-+		log_host "no EPERM under '${wrapper}': [${out}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
-+	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
-+}
-+
-+test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails() {
-+	local unpriv_uid=65534
-+	local unpriv
-+
-+	unpriv="setpriv --reuid=${unpriv_uid} --regid=${unpriv_uid}"
-+	unpriv="${unpriv} --clear-groups"
-+
-+	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
-+		log_host "unprivileged user namespaces unavailable, skipping"
-+		return "${KSFT_SKIP}"
-+	fi
-+
-+	check_assign_g2h_eperm "${unpriv} unshare -Urn"
-+}
-+
- shared_vm_test() {
- 	local tname
- 
-
--- 
-2.53.1-Meta
-
+Alan Stern
