@@ -1,163 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345614;
-	b=jRnFxN6aaUzli7hDVRKJONxgpUjHhxCNxY99hZicY4wd1mulKV5O36xYIrhsTcwd7zO6
-	 vj0QyFELzsekqZP5Zw7vx5TErVEHetAvLB3lA22wRCn/TqNzY3tr/9LqGjZt8eUydtS/C
-	 Ub9WCq928rxmZzAIMIF+eTjxUAOIlX19RKnJkZbfm2sFZwCCCn41XRxpPWmcE0jtJZY/z
-	 G6ayA067mjWTpaT91FUQgidsnNBm4WpLGQGOLWdHLeruy78/cfMc4BKWBDyCVnjqT8DKJ
-	 9tO2PRxUTTLrP8msWhXqelaHPrARZsNKG+Na37Ik+qRlJuifFqgvOEp16Es9NcsE5NA==
+	t=1797345927;
+	b=zH5DcRE+K035zLZv9TbOow0GjLLO7w7roOy/EwfD6yh8hmHYdVgXp8vZhzlVCpxieP51
+	 tcHNM/hD6p3JyTowyKRvd42XI+1/4YALPRG2chaobLyRADKNrWSCwoWVArP/rGWPQSe31
+	 2fWm2QhT3hm2TF6wD7enggrevkCL1TUw8+UiYva3etszfMrek9XeHEau9PKG6jUs7DXZ2
+	 kW0gP2usBQxXhBWll5sU2HpIBbTPRCDz7ZesysJvK8wdiYW0e7PrDn74tqxUMDkPBd6Pb
+	 MvyDR96wBHIrIKbiFMraqA/eVtcb1i4DB8BRH55+9PeX4T+c3m8uKVeB8kHMq7h6bFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
-	b=dscwm3IY5fG9zQhVRXEov6H2ERi67QXZQi4MQTKe3tJAjqrSKRA7kxSkGoFQ4NddZxAf
-	 MMPBUqPHkvLTd555jn3xPkMhZmH2F3TdowDBVmFeDL/oJ7po+N3WUaYQ+WprhNKpHDrXV
-	 XTNltO4sNx1TJtGpXDLYg4smUPJ+jggBsR1RdnLIY6uYv3Al89GiNDbqHsaTOQNxXtVhC
-	 MIeONpbCPuCOLZySO3XBdGYVlwbuG28dj5buzgSWfI3ksk1fiGLaikc8BgHG27UD86XVk
-	 +Fxcbm66KHf5yKVSakxBp7VYj5g5nmtEP/kA4V8R4fk6ILdcWnszM+QgrFkqM/v1JPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345927;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/lJKSFb2+c67/6LW2O4Y6h7LpJb+iIXJlbyc//3Ozis=;
+	b=pL/fPzp3FEfv34//9hYzPcaEdBWmsqZXc8h2yMgKYwQyxI78kvKCqnT0tEM8m2upT1LP
+	 mbgiB0QX2nYKKctTECefXjpUiEW7DPeHTAhTJCoGNJ3O28J5Tw8xyXzF5pUXTv1i80cRS
+	 yj+PNjXv8q+n60YyWy5jy0w6Bz72wPiemNy2XQwmOMhudR+/nWk8H5ErhsoGFImaW4cwc
+	 hxbXJoEELst/B42gAvGHr1E3H+v4QKzgNNu3JN5VLwBaQhzNWNLMm1CL25C1lh0MU2b17
+	 8I4Oyir2OIKXsfoWI++OuT4D2s51kLn3XJTd3DhPkdO21Z53ogoTSCqZCFrfinwLAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=LFEp9xE+;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEg0N9sm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127E4606A321
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127E4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD8D606A321;
+	Tue, 15 Dec 2026 14:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=LFEp9xE+
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so125271566b.0
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 06:40:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1797345612; x=1797950412; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
-        b=LFEp9xE+/sSfoT3OAPVVgD3D1SJz2xW+OwXsCahEebyis5rnLOem98JRBMwXqZuIO6
-         BTg0kS8FuS93oiBceLSlTTUHni5+4Op1V1mX/Sy0H6YdCZ4+e5oW1m0nTBP8ydQNm7Et
-         k+NmlXrLSMeNQp627Yayn1RtoWxa+kQjchT+f6jIvOlNZ5aWdFb97a/h9t6tSAd32Jio
-         Trz+h32T+7Z8eHz7u/qTa/54vdjpt8mxxmfzNz9KctdMfjdm6w3VLhkJsr3ZIf4BgrNI
-         wQ0c25fNllnmkjPG0+nTLqcwuznj4r1gSIp/BrbOINpMySRS4YIzUiS6QNgNSWlUci4P
-         uzUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345612; x=1797950412;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
-        b=A+WbjttB5j4sl9+jSzls5jteSir0Vy7RTQ6smi/Bx8uNeI2nf+XSt6/hTw8aqsoGyT
-         B+lzpc0E/+AHOH8beAB4uYegNtUVauREAmDtHtrZi/WjfhHAf4rJMLjF0/q81tMmjraF
-         rx3U3XDj4qbln4itcvx7IZjS2KptcG2TSqIBk9qYWXS4WM+LgrAYdOloIAOSVhX2tmNM
-         QZ1blk8kG9HDJB05FuYZHlV4IJLoawOpKPuoPYap5/tMFEVm9KJQg7ufeytDdDQHqOZj
-         y+61fmg83P4JKap/a0NlW+/zqUedDv6Jsq+myXsfKvKsTu3mQGJKsfiVqZ3wIrL0DYGy
-         IUcw==
-X-Forwarded-Encrypted: i=1; AL+hErHq+9WrBuiIyhXBkaxm2Vx5C7JsQrBl1RcZIFKoKRa5Hn3jh315KN7VZMiQvMsYosA4S7kahFoE5Vo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE04y8xhF7bj7W9+m/OqL2QlHS05U3a+QYxdJRzLtjSsFhkoOCh
-	GBv93jYqkf9ntRgdgxEA+HcuKUC8UPm/DYaEsU8u1szxWAjEYpceFp4lmaaSASZ6bAs=
-X-Gm-Gg: AZFdTZexUzxCjU+f5W3+f4FpWF1DpZksFoU9q+stsLjzBNF6VO3iuXTLV3x7u6x4ygt
-	3qpNdeD8AHdcs+hxklIjlGfPvMoH2vIPeu24mGhzxB51nReRriNz5IAdI5V4ivi/qDg3yR0p/bh
-	am62I4wRSb1hxLmzj4YBjjGf8NUczRwcJh44MyxcX3iIUpi1W9GxAKchi/b79FNXVdT66iXWOJK
-	sUr6MfZ7uRCNazY1HAvb4JZzwTx8Iiq+/zqCtXyLfnL1Lfu9ASCHCfO0R1zuX0z0jffcdnwZjlB
-	C5rudjN2cPUZG/3i5Q6C9/jMs0p6L5BLKN6wm1563N/OnlAlVyx7a3YSMcZffrixW9/VnH8UWnY
-	00mbbavr8m1OKh3m2BNr4RixvFco8M7Nn7OW0MQDUNakCgIn23Oiv3BWO0XiXm+z1HraOHSK7bG
-	3mvhbIFHd6y+Qp1t4pSJvR8PMgjJE9i1e41Gl1uMCVL0s1sVKuLGfS8fGknbU0Cee26kxSBCCuW
-	hHNKaLv+TA6BVr4OERT/UCib4dqfJKuNRh0RpV5t0jKVaFbsaAKVViAMCrIrftWsgKNpbSg48qE
-	eX71S75Xb/XL6y9vkAMCKVvPJaS5qRNfBXVn2bkflZRyJrMsJgYPXz9671BII+Peyis8
-X-Received: by 2002:a17:907:2d29:b0:c2e:317e:d711 with SMTP id a640c23a62f3a-c55f3971ba4mr743158166b.27.1797345612100;
-        Tue, 15 Dec 2026 06:40:12 -0800 (PST)
-Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:c])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578d53a0sm66668066b.81.2026.12.15.06.40.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 06:40:11 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: netdev@vger.kernel.org
-Cc: kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	davem@davemloft.net,
-	horms@kernel.org,
-	dkeogh@amazon.com,
-	hawk@kernel.org,
-	daniel@iogearbox.net,
-	dwmw2@infradead.org,
-	dtatulea@nvidia.com,
-	noren@nvidia.com,
-	alasdair@mcwilliam.dev,
-	willemdebruijn.kernel@gmail.com,
-	maciej.fijalkowski@intel.com,
-	sdf@fomichev.me,
-	magnus.karlsson@intel.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ast@kernel.org,
-	john.fastabend@gmail.com,
-	donald.hunter@gmail.com,
-	andrew+netdev@lunn.ch,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	shuah@kernel.org,
-	rdunlap@infradead.org,
-	leitao@debian.org,
-	ast@fiberby.net,
-	danieller@nvidia.com,
-	kuniyu@google.com,
-	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	nh-open-source@amazon.com,
-	stephen@networkplumber.org,
-	gustavoars@kernel.org,
-	one-d-wide@protonmail.com,
-	ameryhung@gmail.com,
-	andrii@kernel.org,
-	aroulin@nvidia.com,
-	anilkaushikwireless@gmail.com,
-	demosthenes.ra@gmail.com,
-	eddyz87@gmail.com,
-	emil@etsalapatis.com,
-	hangbin.liu@linux.dev,
-	ihor.solodrai@linux.dev,
-	jiayuan.chen@linux.dev,
-	jolsa@kernel.org,
-	joe@dama.to,
-	memxor@gmail.com,
-	lirongqing@baidu.com,
-	louis.scalbert@6wind.com,
-	mkl@pengutronix.de,
-	martin.lau@linux.dev,
-	mkarsten@uwaterloo.ca,
-	mattbobrowski@google.com,
-	michael.bommarito@gmail.com,
-	razor@blackwall.org,
-	runyu.xiao@seu.edu.cn,
-	song@kernel.org,
-	linux@leemhuis.info,
-	wang.zhan@smartx.com,
-	yonghong.song@linux.dev,
-	n0ps1edzz@gmail.com,
-	bigeasy@linutronix.de,
-	jlayton@kernel.org,
-	tianyi.gao@linux.dev,
-	leon.hwang@linux.dev,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH net-next v4 00/13] net: extra TX headroom for local egress
-Date: Tue, 15 Dec 2026 14:39:50 +0000
-Message-ID: <20261215143950.32849-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
-References: <cover.1796916434.git.tianyi@cloudflare.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEg0N9sm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59561F01565;
+	Tue, 15 Dec 2026 14:45:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345926;
+	bh=/lJKSFb2+c67/6LW2O4Y6h7LpJb+iIXJlbyc//3Ozis=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jEg0N9smcdY+bM+iT7oRXGEragM6D4HQwhph3Y4YXiaJkNUUslhINg1Ban6+6J8AB
+	 xRq9C2Kn0sm7dtgv27DsEaisMTQqOxIeloKnzA7bFAdCyyls6GGOYFufjgqYm8e21A
+	 cXuG5WKpFFaTTya3/qaMr4Fz5DlX2AbzMjEYWAK33WF9qH/uD+Bww8ty92j3yqXeze
+	 dXcDBlFNUJmQQOiivDF+kfH8btdFmiS09yVc3E4CZOtO2q7wBEHZYwYnhAie2XYwI9
+	 fJwcGhraOCcCK6NuSu8QB/abH5zmoEmDEh/GVxwk5jKsYFqt/EMsSyxHDOsufaw3Ib
+	 I2nQWUNcIWeCQ==
+Message-ID: <7951dffe2d584a916aa28cb2feb4fb132f56629f.camel@kernel.org>
+Subject: Re: [PATCH v2 07/23] NFS: throttle writeback in the writepages
+ loop, for all sync modes
+From: Jeff Layton <jlayton@kernel.org>
+To: Tim Menninger <tmenninger@everpuredata.com>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Benjamin Coddington <bcodding@hammerspace.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
+ <rdunlap@infradead.org>, Jan Kara <jack@suse.cz>, Sagi Grimberg
+ <sagi@grimberg.me>, 	linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:45:23 -0500
+In-Reply-To: <179728209130.3021263.18311408426546464086.b4-review@b4>
+References: <20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org>
+	 <20261211-nfs-write-congestion-v2-7-decc926ca54e@kernel.org>
+	 <179728209130.3021263.18311408426546464086.b4-review@b4>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -167,96 +141,116 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
 
-Thanks Leon and Sashiko.
+On Mon, 2026-12-14 at 21:01 +0000, Tim Menninger wrote:
+> > @@ -754,20 +809,55 @@ int nfs_writepages(struct address_space *mapping,=
+ struct writeback_control *wbc)
+> > =C2=A0=09=09nfs_pageio_init_write(&pgio, inode, priority, false,
+> > =C2=A0=09=09=09=09      &nfs_async_write_completion_ops);
+> > =C2=A0=09=09pgio.pg_io_completion =3D ioc;
+> > +=09=09pgio.pg_throttle =3D 1;
+> > =C2=A0=09=09while ((folio =3D writeback_iter(mapping, wbc, folio, &err)=
+)) {
+> > =C2=A0=09=09=09err =3D nfs_do_writepage(folio, wbc, &pgio);
+> > =C2=A0=09=09=09folio_unlock(folio);
+> > +=09=09=09if (!pgio.pg_congested_clp)
+> > +=09=09=09=09continue;
+> > +=09=09=09/*
+> > +=09=09=09 * Throttle before sending more. On a fatal signal,
+> > +=09=09=09 * stop waiting and let writeback_iter() see the
+> > +=09=09=09 * error so that it releases its folio batch.
+> > +=09=09=09 */
+> > +=09=09=09if (err || killed) {
+>=20
+> A tracepoint here and at the final send below, with the reason, would
+> make the cases where a congested client doesn't throttle the writer
+> visible: here, a fatal signal or a writeback error; at the final send,
+> integrity writeback (the eager-write gap below); and from 09/23, an
+> nfs_flush_nowait() context.
+>=20
+> > +=09=09=09=09nfs_pageio_clear_congested(&pgio);
+> > +=09=09=09=09continue;
+> > +=09=09=09}
+> > +=09=09=09err =3D nfs_writepages_throttle(&pgio);
+> > +=09=09=09if (err =3D=3D -ERESTARTSYS)
+> > +=09=09=09=09killed =3D true;
+> > =C2=A0=09=09}
+> > =C2=A0=09=09pgio.pg_error =3D 0;
+> > =C2=A0=09=09nfs_pageio_complete(&pgio);
+> > +=09=09/*
+> > +=09=09 * The last WRITE may have gone to a congested client too. In
+> > +=09=09 * background writeback, wait for that here: otherwise a
+> > +=09=09 * flusher working through small files, each sent in a single
+> > +=09=09 * WRITE from here, would never wait. Integrity writeback goes
+> > +=09=09 * on to wait for its own WRITEs, so don't make it wait for
+> > +=09=09 * other files' as well. Nor wait if the final send failed,
+> > +=09=09 * just as nfs_writepages_throttle() doesn't.
+> > +=09=09 */
+> > +=09=09if (pgio.pg_congested_clp && wbc->sync_mode =3D=3D WB_SYNC_NONE =
+&&
+> > +=09=09    !killed && !pgio.pg_error &&
+> > +=09=09    nfs_pageio_wait_congested(&pgio))
+> > +=09=09=09killed =3D true;
+> > +=09=09nfs_pageio_clear_congested(&pgio);
+>=20
+> I think write=3Deager gets past the new limit here. nfs_file_write()
+> calls filemap_fdatawrite_range() over just the bytes it wrote, which
+> is WB_SYNC_ALL. For a write() of up to wsize, the request is still in
+> the descriptor when writeback_iter() runs out, so it goes out from the
+> final nfs_pageio_complete(). pg_congested_clp then gets set, but this
+> check is WB_SYNC_NONE only, so the writer returns without waiting.
+> "Integrity writeback goes on to wait for its own WRITEs" holds for
+> fsync/close, but not here: the eager caller doesn't wait at all.
+>=20
+> I applied the series to v7.4-rc6 (it applied cleanly) and ran buffered
+> writers with nconnect=3D16, write=3Deager and nfs_congestion_kb=3D262144:
+>=20
+> =C2=A0=C2=A0- NFSv4.1 flexfiles, 16 threads x 4 GiB, 1 MiB seq: up to 49.=
+8 GB
+> =C2=A0=C2=A0=C2=A0=C2=A0under writeback, WRITE queue time 1.7 s per op, c=
+lose() p50 3.7 s
+> =C2=A0=C2=A0=C2=A0=C2=A0(3.5 s without the series). The DS accepted 1 MiB=
+ WRITEs, so each
+> =C2=A0=C2=A0=C2=A0=C2=A0write() was a single RPC: 65,536 WRITEs for 64 Gi=
+B.
+> =C2=A0=C2=A0- NFSv4.1 flexfiles, 96 threads, 64 KiB random: ~1.8 GB in wr=
+iteback
+> =C2=A0=C2=A0=C2=A0=C2=A0throughout, about 7x nfs_congestion_kb.
+> =C2=A0=C2=A0- knfsd export rate-limited to ~470 MB/s (no pNFS), 16 thread=
+s x
+> =C2=A0=C2=A0=C2=A0=C2=A01 GiB, 1 MiB seq: writeback grew steadily to 15.9=
+ GB, WRITE queue
+> =C2=A0=C2=A0=C2=A0=C2=A0time 5.0 s.
+>=20
+> At scale, this shows up as close() waiting behind tens of GB of other
+> files' WRITEs, sometimes for over 120 s.
+>=20
+> Two ways I can see to close it. One is to throttle in the eager path
+> of nfs_file_write() after filemap_fdatawrite_range(); nfs_end_io_write()
+> has already run there, so no inode locks are held. The other is to
+> mark eager flushes on the wbc and let them take this wait as well. A
+> local version of the first, on the old per-folio counter, kept close()
+> under ~1.5 s at ~470 MB/s and above, with goodput within ~1%. Against
+> a 12 MB/s server close() still took ~20 s, since 256 MB is about 20 s
+> of WRITEs there.
 
-As the net-next commits this series depends on will be in bpf-next
-after the merge window, I will post v5 to bpf-next then.
+I'm reworking this and the results look better now with eager mode.
+Claude said I should pass this along:
 
-Please let me know if there is any concern around it.
+  "meminfo Writeback isn't the right metric for this.   =20
+  Even after the fix, Writeback still reaches 13-15 GB. Since 5.8, pages   =
+   =20
+  waiting for a COMMIT count as NR_WRITEBACK, and eager writeback never    =
+   =20
+  schedules a COMMIT until close() or fsync(). So every byte stays in Write=
+back
+  until then, on stock as well. His "49.8 GB under writeback" includes thos=
+e  =20
+  pages: our before run peaked at 49.4 GB of Writeback, 43.9 GB of it WRITE=
+s in
+  flight. The throttle bounds the WRITE queue, which is what caused the    =
+   =20
+  close() latency."
 
-Here is the plan for v5.
-
-Leon, 06/13 [1]:
-
-- A tag on a subprog other than the main one is silently ignored.
-  v5 rejects it at load time.
-- Reject the tag on programs other than TCX and XDP.
-  v5 accepts the tag only on SCHED_CLS programs with expected attach
-  type BPF_TCX_EGRESS, that is, programs in SEC("tcx/egress").
-
-netdev Sashiko [2]:
-
-- 02/13: "Locally generated packets" is too broad.
-  v5 lists in netdevices.rst locally generated packets that do not get
-  tx_extra_headroom, such as TCP, ARP, IGMP, MLD and NDISC packets.
-- 03/13: Native XDP gets the headroom but still copies the packet.
-  The commit message already says this. A veth follow-up will remove
-  the copy, but until it is merged, v5 sets xdp_headroom for generic
-  XDP only.
-- 03/13: netdevices.rst says 256, but the field stores 64.
-  v5 removes the value from netdevices.rst. The kernel-doc gives the
-  units.
-- 04/13: -z and -t together can never work.
-  v5 rejects -z with -t in main(), and the usage text says that -t
-  uses copy mode.
-- 04/13: parse_frame() accepts "1g" and "-1".
-  v5 checks each character with isxdigit() before the conversion.
-- 06/13: The units of the three tx_extra_headroom fields are unclear.
-  v5 gives the unit in a comment on each field and in the commit
-  message. The field in bpf_prog_aux is in bytes, because tcx adds up
-  the tags of all egress programs and rounds only the sum. The field in
-  tcx_entry is in units of 4 bytes, because tcx subtracts it from the
-  field in net_device. The net_device field is a u8 in units of 4
-  bytes, so that it fits in a hole in the net_device_read_tx cacheline
-  group.
-- 09/13: No test uses a tcx link.
-  v5 adds a test to tc_links in test_progs. It attaches, updates and
-  detaches a tcx link of a tagged program.
-
-Will not change:
-
-- 02/13: The commit message understates the cost.
-  The cost exists only when someone sets tx_extra_headroom. It is 0 by
-  default, so nothing changes unless a tcx program or the veth
-  attribute asks for headroom. 512 bytes is the limit, not the common
-  case.
-- 07/13: The macro takes only a decimal literal.
-  The macro stays as it is, on purpose. Accepting macro names later
-  does not break programs that use a literal. Accepting them now and
-  dropping them later would break programs that use a name. A sizeof()
-  expression fails either way. v5 says next to the macro and in
-  netdevices.rst that the argument must be a plain decimal literal, not
-  a macro name, a suffix such as 64U or an expression.
-- 04/13: mmap() of XDP_PGOFF_TX_RING fails with a 32-bit off_t.
-  glibc 2.26 and later divide the offset by (uint32_t) MMAP2_PAGE_UNIT
-  (glibc commit 158d5fa0e190). This converts the 32-bit off_t to
-  unsigned, so 0x80000000 reaches the kernel as page offset 0x80000.
-  musl always has a 64-bit off_t. selftests/net/lib/xsk/xsk.c maps the
-  TX ring the same way. xskxceiver and the xdp_metadata test of
-  test_progs use that code.
-
-sashiko-bot [3]:
-
-- 05/13: Running the test with -h or -l mounts bpffs.
-  v5 mounts it only when a test loads the programs.
-- 06/13: The tag accepts a trailing newline, such as "64\n".
-  v5 accepts only decimal digits, so a program with such a tag fails
-  to load.
-
-Will not change:
-
-- 04/13: The same mmap() offset with a 32-bit off_t.
-  Dup
-- 05/13: The test should skip without bpftool.
-  bpftool is a dependency of the BPF tests in selftests/net. The
-  bpftool() helper in net/lib/py fails instead of skipping, and this
-  test follows it.
-
-[1] https://lore.kernel.org/all/11f6177f-7442-47cc-b59b-41d2ecd643f2@linux.dev/
-[2] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
-[3] https://sashiko.dev/#/patchset/cover.1796916434.git.tianyi@cloudflare.com
-
-pw-bot: cr
+--=20
+Jeff Layton <jlayton@kernel.org>
