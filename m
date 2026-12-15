@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304908;
-	b=MzuP73m4KHFwuepSlPaEh95gwrdowukRs+XM9Yfco6/J8bQU4GpE8Pg0DBm3IbcYuU6z
-	 2Rnuztc+vYoflhh4jP03RcVNbjUY+g70jTrY9Ol4eB9cNeAzTzU5SBf8I1KIlEB3LGb/R
-	 4RDMr5z3aqCzoQ2x1ecjogT2eY15CuuHePO98ve5o8tEboiF/bqFWBa2kRdO8ro6oG6CR
-	 QBgJv47s9ITV2NlDmOygbeTe2NLpL7DoWwNg6pGr6YlyVVffLu2cZxiuBETU1DFrZsBeA
-	 JDSdPga4748tmQUYY51Iyp8ffOqDuO0ZUeWm+SynllIl6RfbE0M8TNnXjrAG+MApcbA==
+	t=1797304904;
+	b=h8dy6Bt4YdjHGDDSqIJWxcpmcW9P8wzPB2Iggq8zpyXOS5UFchUqzruvlspJH3ngQtdu
+	 ZSsnVZBXF8u9bc+h8P64BHQYTMqSbK+ftomCHgvO7zzK92hn6eKJAVrRqaFE+p4wF0Jq1
+	 Qk3LLIWbKdKnuLmnkgoWkO1A/6pu1rylQvH9pQr5TAHxZxFV7nuQXn/DK4se/NgIpFJGQ
+	 VC0NAZf7QJSnNzCPwpNzA/IBWhylPSFkuIfKV5fYRte1SD3r8tTYXeTAvZ5kQrYkTpUvF
+	 Zpb9SpzBndCDl/wr3oUJOclnejXFI4SKI2aV/0xvJWRIFPepUpHh+VAB2TD/GvrzcEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304904;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=dn6A51+bCWsbdUZrYnN47m8qkwXQMaDDKWWv6I9ERVc=;
-	b=KHf9PvUrQrlUVJke5SC3K4ysSf7Jkfw2Z3WqGt6sFUSsP803XmruxR+o+XvIObX7oWGN
-	 rOs7/kAINNhV+mIR8p56+djUjFP8d21gl2Py+pgiOwJw8FomxBEJ42Bde8qmzoA/A/bP+
-	 AZH4OXlY3bnCeLUUDCkqTHbm8xvo+0LmxWMFQmJFteZ7FQs87BmAwD+GulPfmE/E4reiQ
-	 oEYRU1HXGqfNZT2lCSHSxdp+w+7eUhnu9YjUdibn+jd2G3DfyDSYfYNEbyn6Eee1AQQ+5
-	 sUjbFFwWBEknNfOG5KtrehYv8NvpOw3DNXlw7S2zzoHkH4uzyD4c0aZ59mo3ZOcWyfg==
+	bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qojExyLBI=;
+	b=muaBG/AOuVZwN1LG99tkEW3MVbmhK8/40dIrCbq9v+ZV0Uh06isDYW6kVwrT3hChWODp
+	 jDJ8uk2rm/hMj8+zqpXaOzKOR7vU7yvxEriDbMpvMWxWyjebiAARBLyqsta8gniN4cYy5
+	 vnzu8EAxzB7/w+aGLjsbg061EJB7q8VDP+BVXdXbP5ic2x9MG0sVp4tQzr1bqoh4KNkss
+	 Rzu8AAEfmUleo1s7o1q4edJDs2zSKAq/dnRDB079wkiH7V/rEimmrvTCkJjeriZybq0Th
+	 +rc/Qh2b7OboFGZY8H8Rp+DLFEiYQ2lu/dtvOvvC9vNmZ/x1+E+X7GhpoJHEC89XtxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="ZLTd3r0/";
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8;
 	arc=none smtp.remote-ip=67.231.153.30
 Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F32606A336;
-	Tue, 15 Dec 2026 03:21:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F32606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E59606A321;
+	Tue, 15 Dec 2026 03:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E59606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ZLTd3r0/
-Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IiGJ1461343;
-	Mon, 14 Dec 2026 19:21:26 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IX2m1367272;
+	Mon, 14 Dec 2026 19:21:25 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=dn6A51+bCWsbdUZrYnN47m8qkwXQMaDDKWWv6
-	I9ERVc=; b=ZLTd3r0/HEsQfS2sBGTN74I8niLd94YV4/k3+e67YkqGQWcGNz0i8
-	5vZPx0OOaf85G+DlKwb/9qIXUfSMcVtexz6jVtuqvHGcpRIlAKyxAGDLr4ZAJeYm
-	SbFS3beSfdLsgknk02MkqIsyvyMhI/YU3iVx2mpcgVQeIYop5NkVIyfKtJS2ehBn
-	+eL18qfFHwMv9yTo+trXGf27WcrmvF6c+syKtXpVWKHTTIb3u9SQGR4Cophh4xfw
-	T9cvo2hmavwMZbwMqIQsjHa3CCvHgpqEyl4why9nens30oS85llq92H+DfbcgZ33
-	FmOVd5AHN0Q0w1NkF+A4kdZQb7JImq2vg==
+	pps82601-s2048-2026-q3; bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qoj
+	ExyLBI=; b=TTyyNzz8YRNrTDE/lVIwpEv6JOpQsz2+qcjF4xzmhhOgybRXWioln
+	Xn5vrl0RLSwwMnhWPBHNg369sKv9dlskaF2eiDrzeMpMXwQ9HkIhVUX9jpvBAkbN
+	9VwiF4DRrEC9TQdjKfOWjKFt+nHdYDOtBy2MTEBTebIYyKpM7XVlsK9ezjRWf3+E
+	+OyIjYJ2mb7kiVg7RGn0ZS0D2gScZCVgSQvx+/EFv6SG84dJza4YDWoQwUWartbU
+	PyYq81EDPEphdsvS2ZcJF4Hrrq5gBueo+Bxwmv4lxrF4orSekkEmrP4NomZZmLiM
+	vVShSmMaSggAJxbAixo55sKgYMWQ7J62A==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrshttfb-2
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4yax2yg-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:26 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+	Mon, 14 Dec 2026 19:21:25 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:25 +0000
+ 2026 03:21:24 +0000
 From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:21:00 -0800
-Subject: [PATCH net-next v9 6/7] selftests/vsock: test the guest vsock
- device network namespace
+Date: Mon, 14 Dec 2026 19:20:59 -0800
+Subject: [PATCH net-next v9 5/7] vsock/virtio: support guest device network
+ namespace
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,7 +72,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-6-6b4dce2b822a@meta.com>
+Message-ID: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
 References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
 In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
 To: Stefano Garzarella <sgarzare@redhat.com>,
@@ -110,739 +110,357 @@ CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         Bobby Eshleman
 	<bobbyeshleman@meta.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfXznNHBw/WAPIk
- ZRmY6B0ytGHAayS17O9bN5Gprbk6adFMSpq/UyIZ2VEEQybCZ3MfXFa0xKKKxEuaDfKsjb+/7yz
- TwaBehIvU3fS658DBSiOkmnWsbA3EBu4tflkRoWUJSrhF7CPjrUeWHjEzHumuX8iwXhhM8QPIWP
- LpENufmYcYkoB3jTfEXSR51LdOxH61YAzZYMGELXIbAfVlyp7tEnfoydVj/re9MMNp30bxyfa2n
- gzeXXD44MxFIX6jGMMYJg+P+958OlNd8937+6dlBmmtFzzHfFPEPwFuL/5pe7kpo538cuCpM7Xu
- 0AmMUAZbrN3SFvmzbi7i/sMcPgcxNo42NAGC8fX1XFbeBWAo4jeKfdLk3+1CcIFnB71liT7QiD4
- NYoj0XNPRdkrMsZ8L+2zXST8no5O9HVJfBBbI1TSGYJBwpYbVQBrQbkFdPyLX/4to/ps5sZtOal
- PVaFldBCrYLchq+1cwg==
-X-Authority-Analysis: v=2.4 cv=OesNnRTY c=1 sm=1 tr=0 ts=6b20b236 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX9mMRnrGnSylc
+ ybxSaeq+CK7YFAyhGUl8BbiV7J+AnqEbpvIxLi1UkTInTTj7OmCSCMzXHa3LWp/LzTbaPM7s4JN
+ tx7eJDKdsVKBKmGXc4GQ+dvedT0QHyo=
+X-Proofpoint-ORIG-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
+X-Authority-Analysis: v=2.4 cv=AIX9oxsx c=1 sm=1 tr=0 ts=6b20b235 cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VabnemYjAAAA:8
- a=x6TjScRT9WED2jFfjV0A:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX4pjwjAJmCEvL
- KMVUDAJP1ljEnjycitfR+8pUCYRq792Ea41rTsp0SnRY5Tsaqto8e9MbZXQ+RxXQHIbCoMyAUDi
- bf0JXzChKZM63i1LRjH+YDyGHIW8D64=
-X-Proofpoint-GUID: RySEUNuDMdG9wDxHMOJdHsUrWqhXAhbS
-X-Proofpoint-ORIG-GUID: RySEUNuDMdG9wDxHMOJdHsUrWqhXAhbS
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VabnemYjAAAA:8
+ a=J5Rx3YFY5MJ4in-ODIoA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX5SB+iiB1s7qD
+ Uni3ACE3ibgIUkLaxYiUFF0d22dOJ7Zj6HzIc5rR39FADIEl+gS8/L09XhZlcL5pcbK9kiV7bpO
+ uOGBWae0ATVH6bQ00fr8FUOZ/mAcmmRWjIJApT4b6m8zclaPVvU3kAcVag6d9mJ6Iu8v2uc5bCD
+ bZM5RoDgR+akep1CZ90I5VuAcps01EMKM5ws4o1i2Zr9UiJL8tDZzYeYKO2nwHlA3T+mItkEmOj
+ ehiTBzzOPboFgcz2C18jfo10n9AIDMuc4uzeQBkUvZdJCYQriGLyvcbadCRqErJcDyGRLdSNbfN
+ 6uHsw3U/nmzVw6C3aoBFfIBIScWR3h4ouL9s8ZkGEylIjkWBPj5qfej9OrSfcBxdVSSesAI+OVR
+ vbCLl7g/rG/RQJuLMEInTWbGXvTa57Qd+C0b5B2O+6xAUDVyI+fqVM0LDDAIpmP5y8SOtvuVCWM
+ df51FfUYxKAKe50sq/A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-Add tests for guest vsock device namespace assignment, including
-deleting the assigned ns and the device moving between namespaces.
+virtio-vsock did not have namespace support (the device was always
+accessible to any global namespace).
 
-The tests drive the device through ynl's cli.py and create guest
-namespaces with unshare, so they need python3, PyYAML and unshare. A
-missing one skips only these tests, not the whole script.
+Make the virtio-vsock device assignable to a namespace by setting
+.netns_assign_allow, and allow stream and seqpacket sockets from any
+netns that can reach the device rather than only from global-mode ones.
+The device starts out assigned to init_net, which is hardcoded to global
+mode, so global namespaces see no change until the assign command is
+issued. Local namespaces still cannot use the device.
+
+The vsockmon tap follows the assigned netns, so global-mode taps stop
+seeing the device's traffic once it moves into a local-mode netns.
+
+An assign can land while virtio_transport_rx_work() is draining a
+batch, so the assigned namespace is re-read per packet rather than once
+per batch. Matching the rest of the batch against the namespace the
+device has left would reset connections that belong to the new one.
+
+When the device is assigned, VSOCK_CMD_DEV_NETNS_SET resets every
+connected socket that can no longer reach it. A socket that completes
+its handshake at the same time must not slip into the connected table
+behind that sweep, so the listen and connecting receive paths now call
+vsock_maybe_set_connected(), which checks reachability and inserts the
+socket under the lock the sweep walks the table with. If the check
+fails, the handshake is aborted and the host is sent a RST.
+
+A socket reset by an assign can still try to send, e.g. a credit
+update from setsockopt(SO_RCVLOWAT) or a shutdown. To stop that,
+virtio_transport_send_pkt_info() now returns -ENETUNREACH without
+sending when the socket's netns cannot reach the device. RSTs sent by
+virtio_transport_reset_no_sock(), such as the one above, do not go
+through it and still reach the host.
 
 Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
-Changes in v9:
-- Fix the --skip=29 comment again, and narrow the pins_ns_ok description
-  to what it checks (Sashiko)
-
 Changes in v7:
-- Fix the --skip=29 comment (Sashiko)
+- Tap with the assigned netns, add vsock_g2h_net_rcu() (Paolo, Sashiko)
+- Fix stale comment and commit message (Sashiko)
 
 Changes in v6:
-- Add ns_guest_assign_g2h_netns_by_pid_ok for the netns-pid attribute
+- Move the reachability check from virtio_transport_send_pkt() to
+  virtio_transport_send_pkt_info(), so RSTs sent by
+  virtio_transport_reset_no_sock() still reach the host after an assign
+  (Paolo, Sashiko)
+- Revert the v5 change that sent the recv_listen()/recv_connecting()
+  RSTs to the netns the packet arrived on; sock_net(sk) works again now
+  that those RSTs skip the check
+- Export vsock_g2h_reachable_sk() for virtio_transport_send_pkt_info()
+- Rewrite the commit message: drop what the previous patch already does
+  and describe the virtio_transport_send_pkt_info() check (Paolo)
+
+Changes in v5:
+- Send the RSTs in virtio_transport_recv_listen() and
+  virtio_transport_recv_connecting() to the netns the packet arrived on,
+  not the socket's: after an assign the socket's netns may no longer
+  reach the device, so the RST would be dropped by the reachability
+  check this patch adds to virtio_transport_send_pkt() (Stefano, Sashiko)
 
 Changes in v4:
-- Start the old_conn_send_fails stopwatch before the sender, so a slow
-  guest skips rather than fails (Sashiko)
+- Drop packets in virtio_transport_send_pkt() from a netns that cannot
+  reach the device, e.g. shutdown() or credit updates on a swept socket
+  (Sashiko)
 
 Changes in v3:
-- Replace reset_on_ns_delete_ok with pins_ns_ok, to cover the netns
-  pinning
-- Skip only the ns_guest_ tests when PyYAML or the ynl CLI or spec is
-  missing, and ship the ynl bits via TEST_FILES for installed trees
-  (Sashiko)
-- Also skip only the ns_guest_ tests when unshare or python3 is missing
-- Make vm_ns_start() wait for the namespace and report failure (Sashiko)
-- Poll for FIRST in old_conn_send_fails instead of sleeping, and report
-  an over-long assign as a skip (Sashiko)
-- Kill the guest-side socat by name, $! names a local subshell (Sashiko)
-- Wait for the host listener to exit before the next test binds its
-  port (Sashiko)
+- Re-read the assigned netns per packet in virtio_transport_rx_work()
+  rather than once per batch, so a mid-batch assign cannot reset the new
+  namespace's connections (Sashiko)
+- Drop the NULL netns reset in virtio_transport_rx_work(), the assigned
+  netns is now pinned
+- Drop the .reset op and the virtio_transport_reset{,_no_sock}() exports,
+  the sweep no longer sends a RST (Sashiko)
 
 Changes in v2:
-- Drive the assign with ynl cli.py, drop the vsock_assign_g2h_netns
-  ioctl helper and its patch
-- Terminate the guest socat sender too, it sometimes outlived the test
-  and kept holding on to a port the next test binds
+- Export virtio_transport_reset(), wire it to the new .reset op (Stefano)
+- netns_assign_allow is now a bool (Stefano)
+- Pass NULL, not &init_net, in virtio_transport_rx_work(), and
+  comment why (Stefano)
+- Drop the if (net) guard around put_net() (Stefano)
+- Drop the comments at the vsock_maybe_set_connected() call sites,
+  the commit msg seems sufficient
 ---
- tools/testing/selftests/vsock/Makefile  |   5 +
- tools/testing/selftests/vsock/vmtest.sh | 554 +++++++++++++++++++++++++++++++-
- 2 files changed, 548 insertions(+), 11 deletions(-)
+ include/net/af_vsock.h                  |  2 ++
+ net/vmw_vsock/af_vsock.c                | 14 +++++++++++--
+ net/vmw_vsock/virtio_transport.c        | 30 +++++++++++++++++++-------
+ net/vmw_vsock/virtio_transport_common.c | 37 ++++++++++++++++++++++++++-------
+ 4 files changed, 65 insertions(+), 18 deletions(-)
 
-diff --git a/tools/testing/selftests/vsock/Makefile b/tools/testing/selftests/vsock/Makefile
-index c407c0afd938..2b066ba91bcd 100644
---- a/tools/testing/selftests/vsock/Makefile
-+++ b/tools/testing/selftests/vsock/Makefile
-@@ -13,5 +13,10 @@ $(VSOCK_TEST_DIR)/vsock_test: $(VSOCK_TEST_SRCS)
- TEST_PROGS += vmtest.sh
- TEST_GEN_FILES := vsock_test
+diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
+index 914631e9e88b..1c8dce02f01f 100644
+--- a/include/net/af_vsock.h
++++ b/include/net/af_vsock.h
+@@ -247,7 +247,9 @@ bool __vsock_find_cid(struct net *net, unsigned int cid);
+ void vsock_linger(struct sock *sk);
+ struct net *vsock_g2h_net_get(netns_tracker *tracker);
+ bool vsock_g2h_net_eq(const struct net *net);
++struct net *vsock_g2h_net_rcu(void);
+ bool vsock_g2h_net_reachable(struct net *net);
++bool vsock_g2h_reachable_sk(struct vsock_sock *vsk);
+ bool vsock_maybe_set_connected(struct vsock_sock *vsk);
  
-+TEST_FILES := \
-+	../../../net/ynl/pyynl/cli.py \
-+	../../../net/ynl/pyynl/lib \
-+	../../../../Documentation/netlink/specs/vsock.yaml
-+
- include ../lib.mk
- 
-diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index 310dfc2a39ad..bc5c84187648 100755
---- a/tools/testing/selftests/vsock/vmtest.sh
-+++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -17,6 +17,20 @@ readonly KERNEL_CHECKOUT=$(realpath "${SCRIPT_DIR}"/../../../../)
- source "${SCRIPT_DIR}"/../kselftest/ktap_helpers.sh
- 
- readonly VSOCK_TEST="${SCRIPT_DIR}"/vsock_test
-+
-+# "make install" copies the ynl CLI, its lib package and the spec next to this
-+# script (see TEST_FILES); in a source tree they stay where they are built.
-+if [[ -r "${SCRIPT_DIR}"/cli.py ]]; then
-+	readonly YNL_CLI="${SCRIPT_DIR}"/cli.py
-+	readonly YNL_LIB="${SCRIPT_DIR}"/lib
-+	readonly VSOCK_SPEC="${SCRIPT_DIR}"/vsock.yaml
-+else
-+	readonly YNL_DIR="${KERNEL_CHECKOUT}"/tools/net/ynl/pyynl
-+	readonly YNL_CLI="${YNL_DIR}"/cli.py
-+	readonly YNL_LIB="${YNL_DIR}"/lib
-+	readonly SPEC_DIR="${KERNEL_CHECKOUT}"/Documentation/netlink/specs
-+	readonly VSOCK_SPEC="${SPEC_DIR}"/vsock.yaml
-+fi
- readonly TEST_GUEST_PORT=51000
- readonly TEST_HOST_PORT=50000
- readonly TEST_HOST_PORT_LISTENER=50001
-@@ -73,6 +87,13 @@ readonly TEST_NAMES=(
- 	ns_delete_vm_ok
- 	ns_delete_host_ok
- 	ns_delete_both_ok
-+	ns_guest_local_connect_to_host_fails
-+	ns_guest_assign_g2h_netns_connect_to_host_ok
-+	ns_guest_assign_g2h_netns_by_pid_ok
-+	ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	ns_guest_assign_g2h_netns_host_connect_ok
-+	ns_guest_assign_g2h_netns_pins_ns_ok
-+	ns_guest_assign_g2h_netns_old_conn_send_fails
- )
- readonly TEST_DESCS=(
- 	# vm_server_host_client
-@@ -149,12 +170,40 @@ readonly TEST_DESCS=(
- 
- 	# ns_delete_both_ok
- 	"Check that deleting the VM and host's namespaces does not break the socket connection"
-+
-+	# ns_guest_local_connect_to_host_fails
-+	"Check a guest process in a local ns cannot reach the host without the netns assign."
-+
-+	# ns_guest_assign_g2h_netns_connect_to_host_ok
-+	"Check a guest process in a local ns reaches the host once the vsock device is assigned to it."
-+
-+	# ns_guest_assign_g2h_netns_by_pid_ok
-+	"Check the vsock device can be assigned to a ns given by PID from outside it."
-+
-+	# ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	"Check the guest's initial ns loses vsock once the device is assigned to another ns."
-+
-+	# ns_guest_assign_g2h_netns_host_connect_ok
-+	"Check the host reaches a guest listener in the ns the vsock device is assigned to."
-+
-+	# ns_guest_assign_g2h_netns_pins_ns_ok
-+	"Check the device stays in the assigned ns after the ns is deleted, and returns on reassign."
-+
-+	# ns_guest_assign_g2h_netns_old_conn_send_fails
-+	"Check connections made before the assign stop sending once they lose the device."
- )
- 
- readonly USE_SHARED_VM=(
- 	vm_server_host_client
- 	vm_client_host_server
- 	vm_loopback
-+	ns_guest_local_connect_to_host_fails
-+	ns_guest_assign_g2h_netns_connect_to_host_ok
-+	ns_guest_assign_g2h_netns_by_pid_ok
-+	ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	ns_guest_assign_g2h_netns_host_connect_ok
-+	ns_guest_assign_g2h_netns_pins_ns_ok
-+	ns_guest_assign_g2h_netns_old_conn_send_fails
- )
- readonly NS_MODES=("local" "global")
- 
-@@ -316,6 +365,34 @@ check_deps() {
- 	fi
+ /**** TAP ****/
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 0c1f9ea6821d..769ed729791c 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -128,7 +128,7 @@
+  *       error that propagates to the user (as there is for connection attempts)
+  *       because it is possible for some packet to reach this socket from
+  *       a different transport that *does* support local mode. For
+- *       example, virtio-vsock may not support local mode, but the socket
++ *       example, hyperv-vsock does not support local mode, but the socket
+  *       may still accept a connection from vhost-vsock which does.
+  *
+  * - A guest has a single vsock device, owned by the guest->host transport.
+@@ -877,6 +877,12 @@ bool vsock_g2h_net_eq(const struct net *net)
  }
+ EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
  
-+check_ns_guest_deps() {
-+	local tname=$1
-+	local dep
-+
-+	if [[ ! "${tname}" =~ ^ns_guest_ ]]; then
-+		return 0
-+	fi
-+
-+	for dep in unshare python3; do
-+		if [[ ! -x $(command -v "${dep}") ]]; then
-+			log_host "no ${dep} for test ${tname}"
-+			return 1
-+		fi
-+	done
-+
-+	if ! python3 -c "import yaml" &>/dev/null; then
-+		log_host "no python3 yaml module for test ${tname}"
-+		return 1
-+	fi
-+
-+	if [[ ! -r "${YNL_CLI}" ]] || [[ ! -r "${VSOCK_SPEC}" ]]; then
-+		log_host "no ynl cli or vsock spec for test ${tname}"
-+		return 1
-+	fi
-+
-+	return 0
++struct net *vsock_g2h_net_rcu(void)
++{
++	return rcu_dereference(vsock_g2h_net);
 +}
++EXPORT_SYMBOL_GPL(vsock_g2h_net_rcu);
 +
- check_netns() {
- 	local tname=$1
- 
-@@ -401,6 +478,19 @@ setup_home() {
- 	mkdir -p "$(dirname "${SSH_KEY_PATH}")"
- 	ssh-keygen -t ed25519 -f "${SSH_KEY_PATH}" -N "" -q
- 	cp "${VSOCK_TEST}" "${TEST_HOME}"/vsock_test
-+
-+	mkdir -p "${TEST_HOME}"/ynl
-+	if [[ -r "${YNL_CLI}" ]]; then
-+		cp "${YNL_CLI}" "${TEST_HOME}"/ynl/
-+		cp -r "${YNL_LIB}" "${TEST_HOME}"/ynl/
-+		cp "${VSOCK_SPEC}" "${TEST_HOME}"/ynl/
-+	fi
-+
-+	# One of the tests runs the CLI as an unprivileged user, so the CLI
-+	# has to be reachable by one.
-+	chmod -R a+rX "${TEST_HOME}"/ynl
-+
-+	chmod 755 "${TEST_HOME}"
- }
- 
- create_pidfile() {
-@@ -528,6 +618,82 @@ vm_wait_for_ssh() {
- 	done
- }
- 
-+# Create a local mode namespace in the VM and echo the pid holding it open.
-+vm_ns_start() {
-+	local ns=$1
-+	local initns
-+	local nspid
-+	local newns
-+	local i
-+
-+	local mode=/proc/sys/net/vsock/child_ns_mode
-+
-+	if ! vm_ssh "${ns}" -- "echo local > ${mode}" &>/dev/null; then
-+		return
-+	fi
-+
-+	nspid=$(vm_ssh "${ns}" -- "unshare -n sleep infinity" \
-+		'>/dev/null 2>&1 & echo $!')
-+	if [[ -z "${nspid}" ]]; then
-+		return
-+	fi
-+
-+	initns=$(vm_ssh "${ns}" -- "readlink /proc/self/ns/net")
-+	for ((i = 0; i < WAIT_PERIOD_MAX; i++)); do
-+		newns=$(vm_ssh "${ns}" -- "readlink /proc/${nspid}/ns/net" \
-+			2>/dev/null)
-+		if [[ -n "${newns}" ]] && [[ "${newns}" != "${initns}" ]]; then
-+			echo "${nspid}"
-+			return
-+		fi
-+		sleep 1
-+	done
-+
-+	vm_ns_stop "${ns}" "${nspid}"
-+}
-+
-+# Returns once the holder is gone, so that the namespace is unreferenced and
-+# the kernel can start tearing it down.
-+vm_ns_stop() {
-+	local ns=$1
-+	local nspid=$2
-+
-+	vm_ssh "${ns}" <<-EOF &>/dev/null
-+		kill ${nspid}
-+		for ((i = 0; i < ${WAIT_PERIOD_MAX}; i++)); do
-+			kill -0 ${nspid} 2>/dev/null || break
-+			sleep 1
-+		done
-+	EOF
-+}
-+
-+# Runs in the guest's initial namespace when <nspid> is empty. The command must
-+# not contain single quotes.
-+vm_ns_exec() {
-+	local ns=$1
-+	local nspid=$2
-+	local cmd=$3
-+
-+	if [[ -z "${nspid}" ]]; then
-+		vm_ssh "${ns}" -- "${cmd}"
-+		return
-+	fi
-+
-+	vm_ssh "${ns}" -- nsenter -t "${nspid}" -n sh -c "'${cmd}'"
-+}
-+
-+vm_ns_assign_g2h() {
-+	local ns=$1
-+	local nspid=$2
-+
-+	vm_ns_exec "${ns}" "${nspid}" "python3 /root/ynl/cli.py --no-schema \
-+		--spec /root/ynl/vsock.yaml --do dev-netns-set"
-+}
-+
-+vm_reset_g2h() {
-+	vm_ns_assign_g2h "init_ns" "" &>/dev/null
-+}
-+
- # derived from selftests/net/net_helper.sh
- wait_for_listener()
+ bool vsock_g2h_net_reachable(struct net *net)
  {
-@@ -564,17 +730,33 @@ wait_for_listener()
- 	done
+ 	bool reachable;
+@@ -889,13 +895,17 @@ bool vsock_g2h_net_reachable(struct net *net)
+ }
+ EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
+ 
+-static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
++/* True if @vsk can reach the g2h device, or its transport ignores namespace
++ * assignment.
++ */
++bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
+ {
+ 	if (!vsock_net_assignable(vsk->transport))
+ 		return true;
+ 
+ 	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+ }
++EXPORT_SYMBOL_GPL(vsock_g2h_reachable_sk);
+ 
+ /* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
+  * has moved to a namespace @vsk cannot reach. Returns false without doing
+diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+index 1ddb6839a8fb..ba9081536212 100644
+--- a/net/vmw_vsock/virtio_transport.c
++++ b/net/vmw_vsock/virtio_transport.c
+@@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	virtio_transport_deliver_tap_pkt(skb, NULL);
++	rcu_read_lock();
++	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
++	rcu_read_unlock();
+ 	return 0;
  }
  
--vm_wait_for_listener() {
-+# Runs in the guest's initial namespace when <nspid> is empty.
-+vm_ns_wait_for_listener() {
- 	local ns=$1
--	local port=$2
--	local protocol=$3
-+	local nspid=$2
-+	local port=$3
-+	local protocol=$4
-+	local nsenter=
-+	local args
-+
-+	[[ -n "${nspid}" ]] && nsenter="nsenter -t ${nspid} -n"
-+	args="${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}"
+@@ -542,7 +544,7 @@ static bool virtio_transport_msgzerocopy_allow(void)
  
- 	vm_ssh "${ns}" <<EOF
- $(declare -f wait_for_listener)
--wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}
-+export -f wait_for_listener
-+${nsenter} bash -c "wait_for_listener ${args}"
- EOF
+ bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+ {
+-	return vsock_net_mode_global(vsk);
++	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
  }
  
-+vm_wait_for_listener() {
-+	local ns=$1
-+	local port=$2
-+	local protocol=$3
-+
-+	vm_ns_wait_for_listener "${ns}" "" "${port}" "${protocol}"
-+}
-+
- host_wait_for_listener() {
- 	local ns=$1
- 	local port=$2
-@@ -1168,11 +1350,12 @@ test_ns_same_local_host_connect_to_local_vm_ok() {
- 	vm_vsock_test "${ns}" "server" 2 "${TEST_GUEST_PORT}"
+ static bool virtio_transport_seqpacket_allow(struct vsock_sock *vsk,
+@@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+ 		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
  
- 	# Skip test 29 (transport release use-after-free): This test attempts
--	# binding both G2H and H2G CIDs. Because virtio-vsock (G2H) doesn't
--	# support local namespaces the test will fail when
--	# transport_g2h->stream_allow() returns false. This edge case only
--	# happens for vsock_test in client mode on the host in a local
--	# namespace. This is a false positive.
-+	# binding both G2H and H2G CIDs. The virtio-vsock (G2H) device stays
-+	# assigned to init_net, which a local namespace cannot reach, so the
-+	# connect() fails with ENETUNREACH from vsock_g2h_unreachable() in
-+	# vsock_assign_transport(), not the errno the test expects. This edge
-+	# case only happens for vsock_test in client mode on the host in a
-+	# local namespace. This is a false positive.
- 	host_vsock_test "${ns}" "127.0.0.1" "${VSOCK_CID}" "${TEST_HOST_PORT}" --skip=29
- 	rc=$?
+ 		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
++		.netns_assign_allow       = true,
  
-@@ -1421,6 +1604,353 @@ test_ns_delete_both_ok() {
- 	check_ns_delete_doesnt_break_connection "both"
+ 		.notify_poll_in           = virtio_transport_notify_poll_in,
+ 		.notify_poll_out          = virtio_transport_notify_poll_out,
+@@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+ 	struct virtio_vsock *vsock;
+ 	bool seqpacket_allow;
+ 
+-	if (!vsock_net_mode_global(vsk))
++	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+ 		return false;
+ 
+ 	seqpacket_allow = false;
+@@ -633,7 +636,12 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ {
+ 	struct virtio_vsock *vsock =
+ 		container_of(work, struct virtio_vsock, rx_work);
++	struct virtio_transport *t = &virtio_transport;
++	netns_tracker ns_tracker;
+ 	struct virtqueue *vq;
++	struct net *net;
++
++	net = vsock_g2h_net_get(&ns_tracker);
+ 
+ 	mutex_lock(&vsock->rx_lock);
+ 
+@@ -680,12 +688,16 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ 			if (payload_len)
+ 				virtio_vsock_skb_put(skb, payload_len);
+ 
+-			virtio_transport_deliver_tap_pkt(skb, NULL);
+-
+-			/* Force virtio-transport into global mode since it
+-			 * does not yet support local-mode namespacing.
++			/* Only grab a reference if the net changes underneath
++			 * us.
+ 			 */
+-			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
++			if (unlikely(!vsock_g2h_net_eq(net))) {
++				put_net_track(net, &ns_tracker);
++				net = vsock_g2h_net_get(&ns_tracker);
++			}
++
++			virtio_transport_deliver_tap_pkt(skb, net);
++			virtio_transport_recv_pkt(t, skb, net);
+ 		}
+ 	} while (!virtqueue_enable_cb(vq));
+ 
+@@ -694,6 +706,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ 		virtio_vsock_rx_fill(vsock);
+ out_nofill:
+ 	mutex_unlock(&vsock->rx_lock);
++
++	put_net_track(net, &ns_tracker);
  }
  
-+# Send a string from the guest to a host listener and leave what the host
-+# received in <outfile>.
-+guest_send_to_host() {
-+	local ns=$1
-+	local nspid=$2
-+	local port=$3
-+	local outfile=$4
-+	local cmd="echo TEST | socat -u STDIN VSOCK-CONNECT:2:${port}"
-+	local pid
-+
-+	socat -u VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	host_wait_for_listener "${ns}" "${port}" "vsock"
-+
-+	vm_ns_exec "${ns}" "${nspid}" "${cmd}" 2>/dev/null
-+
-+	timeout "${WAIT_PERIOD}" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	# Wait for the listener to actually go, or the next test binding the
-+	# same port races it and silently reads nothing.
-+	terminate_pids "${pid}"
-+	wait "${pid}" 2>/dev/null
-+}
-+
-+# Send a string from the host to a listener in the guest and leave what the
-+# guest received in <outfile>.
-+host_send_to_guest() {
-+	local ns=$1
-+	local nspid=$2
-+	local port=$3
-+	local outfile=$4
-+	local cmd="socat -u VSOCK-LISTEN:${port} STDOUT"
-+	local dst="VSOCK-CONNECT:${VSOCK_CID}:${port}"
-+	local pid
-+
-+	vm_ns_exec "${ns}" "${nspid}" "${cmd}" > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	vm_ns_wait_for_listener "${ns}" "${nspid}" "${port}" "vsock"
-+
-+	echo TEST | socat -u STDIN "${dst}" 2>/dev/null
-+
-+	timeout "${WAIT_PERIOD}" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	vm_ns_exec "${ns}" "${nspid}" \
-+		"pkill -f VSOCK-LISTEN:${port}" &>/dev/null
-+	terminate_pids "${pid}"
-+	wait "${pid}" 2>/dev/null
-+}
-+
-+ns_old_conn_cleanup() {
-+	local port=$1
-+	local pid=$2
-+	local sender=$3
-+	local outfile=$4
-+	local nspid=$5
-+
-+	vm_ns_exec "init_ns" "" "pkill -f VSOCK-CONNECT:2:${port}" &>/dev/null
-+	terminate_pids "${pid}" "${sender}"
-+	wait "${pid}" "${sender}" 2>/dev/null
-+	rm -f "${outfile}"
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+}
-+
-+test_ns_guest_assign_g2h_netns_old_conn_send_fails() {
-+	local gap=$(( WAIT_PERIOD * 3 ))
-+	local port=12346
-+	local elapsed
-+	local started
-+	local outfile
-+	local result
-+	local sender
-+	local nspid
-+	local pid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	socat -u VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	host_wait_for_listener "init_ns" "${port}" "vsock"
-+
-+	# Send a message, wait, then send another. While waiting, assign the
-+	# device to a namespace. Confirm the second message does not arrive.
-+	started=${SECONDS}
-+	vm_ssh "init_ns" -- \
-+		"(echo FIRST; sleep ${gap}; echo SECOND) |" \
-+		"socat -u STDIN VSOCK-CONNECT:2:${port}" &>/dev/null &
-+	sender=$!
-+
-+	timeout "$(( WAIT_PERIOD * WAIT_PERIOD_MAX ))" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		ns_old_conn_cleanup "${port}" "${pid}" "${sender}" \
-+			"${outfile}" "${nspid}"
-+		return "${KSFT_FAIL}"
-+	fi
-+	elapsed=$(( SECONDS - started ))
-+
-+	sleep $(( gap + WAIT_PERIOD ))
-+
-+	result=$(cat "${outfile}")
-+	ns_old_conn_cleanup "${port}" "${pid}" "${sender}" \
-+		"${outfile}" "${nspid}"
-+
-+	if [[ "${result}" != *FIRST* ]]; then
-+		log_host "no connection before the assign: [${result}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if [[ $(( elapsed + 1 )) -ge ${gap} ]]; then
-+		log_host "connect and assign took ${elapsed}s of a ${gap}s gap"
-+		return "${KSFT_SKIP}"
-+	fi
-+
-+	if [[ "${result}" == *SECOND* ]]; then
-+		log_host "old connection still delivered after the assign"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_local_connect_to_host_fails() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" == TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_connect_to_host_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_by_pid_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ssh "init_ns" -- python3 /root/ynl/cli.py --no-schema \
-+		--spec /root/ynl/vsock.yaml --do dev-netns-set \
-+		--json "'{\"netns-pid\": ${nspid}}'"; then
-+		log_host "failed to assign the vsock device by PID"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_init_ns_connect_fails() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" == TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_host_connect_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	host_send_to_guest "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_pins_ns_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	sleep "${WAIT_PERIOD}"
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "" "${port}" "${outfile}"
-+	result=$(cat "${outfile}")
-+	if [[ "${result}" == TEST ]]; then
-+		log_host "device returned to the init ns instead of pinning it"
-+		rm -f "${outfile}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	vm_reset_g2h
-+
-+	guest_send_to_host "init_ns" "" "$(( port + 1 ))" "${outfile}"
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		log_host "device did not come back on reassign: [${result}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
- shared_vm_test() {
- 	local tname
+ static int virtio_vsock_vqs_init(struct virtio_vsock *vsock)
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 027fe41c676a..c8049dd80cbc 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -295,6 +295,9 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
+  * since a socket assigned to a transport is required.
+  *
+  * Do not use on listener sockets!
++ *
++ * This checks that the socket can reach the g2h device, so device-only replies
++ * such as virtio_transport_reset_no_sock() must keep not using this path.
+  */
+ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 					  struct virtio_vsock_pkt_info *info)
+@@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 	if (unlikely(!t_ops))
+ 		return -EFAULT;
  
-@@ -1453,7 +1983,8 @@ run_shared_vm_tests() {
- 			continue
- 		fi
++	if (!vsock_g2h_reachable_sk(vsk))
++		return -ENETUNREACH;
++
+ 	src_cid = t_ops->transport.get_local_cid();
+ 	src_port = vsk->local_addr.svm_port;
+ 	if (!info->remote_cid) {
+@@ -1468,8 +1474,8 @@ void virtio_transport_release(struct vsock_sock *vsk)
+ EXPORT_SYMBOL_GPL(virtio_transport_release);
  
--		if ! check_netns "${arg}"; then
-+		if ! check_netns "${arg}" ||
-+		   ! check_ns_guest_deps "${arg}"; then
- 			check_result "${KSFT_SKIP}" "${arg}"
- 			continue
- 		fi
-@@ -1517,7 +2048,8 @@ run_ns_tests() {
- 			continue
- 		fi
+ static int
+-virtio_transport_recv_connecting(struct sock *sk,
+-				 struct sk_buff *skb)
++virtio_transport_recv_connecting(struct sock *sk, struct sk_buff *skb,
++				 struct virtio_transport *t)
+ {
+ 	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+ 	struct vsock_sock *vsk = vsock_sk(sk);
+@@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
  
--		if ! check_netns "${arg}"; then
-+		if ! check_netns "${arg}" ||
-+		   ! check_ns_guest_deps "${arg}"; then
- 			check_result "${KSFT_SKIP}" "${arg}"
- 			continue
- 		fi
+ 	switch (le16_to_cpu(hdr->op)) {
+ 	case VIRTIO_VSOCK_OP_RESPONSE:
+-		sk->sk_state = TCP_ESTABLISHED;
++		if (!vsock_maybe_set_connected(vsk)) {
++			/* The net arg is required but unused: only g2h can fail
++			 * vsock_maybe_set_connected(), and g2h
++			 * virtio_transport_reset_no_sock() ignores the net arg.
++			 */
++			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
++			skerr = ECONNRESET;
++			err = -ENETUNREACH;
++			goto close;
++		}
++
+ 		sk->sk_socket->state = SS_CONNECTED;
+-		vsock_insert_connected(vsk);
+ 		sk->sk_state_change(sk);
+ 		break;
+ 	case VIRTIO_VSOCK_OP_INVALID:
+@@ -1498,6 +1513,7 @@ virtio_transport_recv_connecting(struct sock *sk,
+ 
+ destroy:
+ 	virtio_transport_reset(vsk, skb);
++close:
+ 	sk->sk_state = TCP_CLOSE;
+ 	sk->sk_err = skerr;
+ 	sk_error_report(sk);
+@@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+ 
+ 	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
+ 
+-	child->sk_state = TCP_ESTABLISHED;
+-
+ 	vchild = vsock_sk(child);
+ 	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
+ 			le32_to_cpu(hdr->dst_port));
+@@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+ 	if (virtio_transport_space_update(child, skb))
+ 		child->sk_write_space(child);
+ 
+-	vsock_insert_connected(vchild);
++	if (!vsock_maybe_set_connected(vchild)) {
++		release_sock(child);
++		/* Only reached for g2h, whose send_pkt() ignores the netns. */
++		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
++		sock_put(child);
++		return -ENETUNREACH;
++	}
++
+ 	vsock_enqueue_accept(sk, child);
+ 	virtio_transport_send_response(vchild, skb);
+ 
+@@ -1859,7 +1880,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+ 		kfree_skb(skb);
+ 		break;
+ 	case TCP_SYN_SENT:
+-		virtio_transport_recv_connecting(sk, skb);
++		virtio_transport_recv_connecting(sk, skb, t);
+ 		kfree_skb(skb);
+ 		break;
+ 	case TCP_ESTABLISHED:
 
 -- 
 2.53.1-Meta
