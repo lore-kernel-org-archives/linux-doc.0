@@ -1,99 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344161;
-	b=tRm0gitz+FOy5+zAUcxmrClXXI8iTCTyDCjeGkzfD8oB/Vq7G5iaCPiH/jY6PJiAKE5N
-	 0UAtEPNYCr/vqpDCiPdsamCBTJmky/qi4k35o50Wz+sDV+dSfl7kYaCx6bBf7Q9SmEkTN
-	 7Y9MqDednnmYeFd4R7p1OqaTa0y0NHH6yxceH3cc5MnE6UCFdUtV6eRjP94vM5FTyLJjl
-	 2pYZ/lc08YPvbfCWNKgqWbElyCLFeQzHFj/BTcOWmy1kPpAU4/G/M9Qhno3mQTx1JXAWW
-	 6QrxY4AAZ1MO2KYlZnEuHM8LYthwBLdLBYi/DCHIU3UNXxyuMBwf3B7wuWo9NNJDXcw==
+	t=1797345614;
+	b=jRnFxN6aaUzli7hDVRKJONxgpUjHhxCNxY99hZicY4wd1mulKV5O36xYIrhsTcwd7zO6
+	 vj0QyFELzsekqZP5Zw7vx5TErVEHetAvLB3lA22wRCn/TqNzY3tr/9LqGjZt8eUydtS/C
+	 Ub9WCq928rxmZzAIMIF+eTjxUAOIlX19RKnJkZbfm2sFZwCCCn41XRxpPWmcE0jtJZY/z
+	 G6ayA067mjWTpaT91FUQgidsnNBm4WpLGQGOLWdHLeruy78/cfMc4BKWBDyCVnjqT8DKJ
+	 9tO2PRxUTTLrP8msWhXqelaHPrARZsNKG+Na37Ik+qRlJuifFqgvOEp16Es9NcsE5NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344161;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=1pUZBpc1jsMXhifspso/bW1a8ubBXJotwJ+oYEPoPQWzD5qM4E0aiu5eJUPRwlzdtKr1
-	 wiCAiIYrmhr/Cirjall9DU0gQ3jl5LA1B2FNSAEFfD3iaCgOSacT5z3hmdGKb+NajB38V
-	 y0X41PFk94qOdB22IxF8thl7zR9YESv4EGNCd9+zfTzFY4Na1PRvZZAr+/+KhD/zhe+UU
-	 HxfX2l4/zdoZJlC3+TeIUBObV5KdIIP8/fyfZkIUDZwLZBwHROAmcDp1IPEfPXE429BtL
-	 aPNRs9NXtQYQuY3CZt/71q0wmqS6CcnawHOSfdGsiYx2V/SbIDxB4kEf0/4C4NWca0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345614;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
+	b=dscwm3IY5fG9zQhVRXEov6H2ERi67QXZQi4MQTKe3tJAjqrSKRA7kxSkGoFQ4NddZxAf
+	 MMPBUqPHkvLTd555jn3xPkMhZmH2F3TdowDBVmFeDL/oJ7po+N3WUaYQ+WprhNKpHDrXV
+	 XTNltO4sNx1TJtGpXDLYg4smUPJ+jggBsR1RdnLIY6uYv3Al89GiNDbqHsaTOQNxXtVhC
+	 MIeONpbCPuCOLZySO3XBdGYVlwbuG28dj5buzgSWfI3ksk1fiGLaikc8BgHG27UD86XVk
+	 +Fxcbm66KHf5yKVSakxBp7VYj5g5nmtEP/kA4V8R4fk6ILdcWnszM+QgrFkqM/v1JPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=LFEp9xE+;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B830606A31D;
-	Tue, 15 Dec 2026 14:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B830606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127E4606A321
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127E4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3
-Date: Tue, 15 Dec 2026 15:15:56 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797344158;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=dBmrtTwlkelEe3rkPRzgm5nCLzmMcZAAzHSQDXlMDvtnoXQ8CAHd5GUiM/5pfkqAPuChWQ
-	Xadj+4kbex0keT+42dzQXyyTskSjgQ6vCAcXc3nQSLX8cPf4SO4Vai+Gw/wbo/E4sPehxa
-	kXPdVA10Q1upX1V8Xg3QDUnVLoXXBXxnCXsydsTjiAuwp+Y8wCOFCIq8Vjo64muOnbqgDw
-	S8zM86U9VqYdIGspIrfGYdF/2coQJIBviEXLrXRDTXT6qn0YUh7JSJuHxs5CY3tLsNc8Ph
-	YfUIKrQYVgFk9ftBpUhObbiK+yOJ33rVx5Qqn6YA5BYqKDo3UaSEUpjz+vZacw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797344158;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=b5j3yIu340CPW32byLaFuHj/E4ClIGTrtWBJqMgYf1975aGfmLc4tEmZyVPghCfvTfkmu+
-	jpHjjgZo6W+sLwDQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Andrea Righi <arighi@nvidia.com>
-Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <20261215141556.TA42_0KW@linutronix.de>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
- <20261215135710.no0iC4m5@linutronix.de>
- <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
- <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=LFEp9xE+
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so125271566b.0
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 06:40:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797345612; x=1797950412; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
+        b=LFEp9xE+/sSfoT3OAPVVgD3D1SJz2xW+OwXsCahEebyis5rnLOem98JRBMwXqZuIO6
+         BTg0kS8FuS93oiBceLSlTTUHni5+4Op1V1mX/Sy0H6YdCZ4+e5oW1m0nTBP8ydQNm7Et
+         k+NmlXrLSMeNQp627Yayn1RtoWxa+kQjchT+f6jIvOlNZ5aWdFb97a/h9t6tSAd32Jio
+         Trz+h32T+7Z8eHz7u/qTa/54vdjpt8mxxmfzNz9KctdMfjdm6w3VLhkJsr3ZIf4BgrNI
+         wQ0c25fNllnmkjPG0+nTLqcwuznj4r1gSIp/BrbOINpMySRS4YIzUiS6QNgNSWlUci4P
+         uzUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797345612; x=1797950412;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3MQlfhuw6zLcKmV/twgqgYUGZ7kBZHLR6xO0tu9gSlU=;
+        b=A+WbjttB5j4sl9+jSzls5jteSir0Vy7RTQ6smi/Bx8uNeI2nf+XSt6/hTw8aqsoGyT
+         B+lzpc0E/+AHOH8beAB4uYegNtUVauREAmDtHtrZi/WjfhHAf4rJMLjF0/q81tMmjraF
+         rx3U3XDj4qbln4itcvx7IZjS2KptcG2TSqIBk9qYWXS4WM+LgrAYdOloIAOSVhX2tmNM
+         QZ1blk8kG9HDJB05FuYZHlV4IJLoawOpKPuoPYap5/tMFEVm9KJQg7ufeytDdDQHqOZj
+         y+61fmg83P4JKap/a0NlW+/zqUedDv6Jsq+myXsfKvKsTu3mQGJKsfiVqZ3wIrL0DYGy
+         IUcw==
+X-Forwarded-Encrypted: i=1; AL+hErHq+9WrBuiIyhXBkaxm2Vx5C7JsQrBl1RcZIFKoKRa5Hn3jh315KN7VZMiQvMsYosA4S7kahFoE5Vo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE04y8xhF7bj7W9+m/OqL2QlHS05U3a+QYxdJRzLtjSsFhkoOCh
+	GBv93jYqkf9ntRgdgxEA+HcuKUC8UPm/DYaEsU8u1szxWAjEYpceFp4lmaaSASZ6bAs=
+X-Gm-Gg: AZFdTZexUzxCjU+f5W3+f4FpWF1DpZksFoU9q+stsLjzBNF6VO3iuXTLV3x7u6x4ygt
+	3qpNdeD8AHdcs+hxklIjlGfPvMoH2vIPeu24mGhzxB51nReRriNz5IAdI5V4ivi/qDg3yR0p/bh
+	am62I4wRSb1hxLmzj4YBjjGf8NUczRwcJh44MyxcX3iIUpi1W9GxAKchi/b79FNXVdT66iXWOJK
+	sUr6MfZ7uRCNazY1HAvb4JZzwTx8Iiq+/zqCtXyLfnL1Lfu9ASCHCfO0R1zuX0z0jffcdnwZjlB
+	C5rudjN2cPUZG/3i5Q6C9/jMs0p6L5BLKN6wm1563N/OnlAlVyx7a3YSMcZffrixW9/VnH8UWnY
+	00mbbavr8m1OKh3m2BNr4RixvFco8M7Nn7OW0MQDUNakCgIn23Oiv3BWO0XiXm+z1HraOHSK7bG
+	3mvhbIFHd6y+Qp1t4pSJvR8PMgjJE9i1e41Gl1uMCVL0s1sVKuLGfS8fGknbU0Cee26kxSBCCuW
+	hHNKaLv+TA6BVr4OERT/UCib4dqfJKuNRh0RpV5t0jKVaFbsaAKVViAMCrIrftWsgKNpbSg48qE
+	eX71S75Xb/XL6y9vkAMCKVvPJaS5qRNfBXVn2bkflZRyJrMsJgYPXz9671BII+Peyis8
+X-Received: by 2002:a17:907:2d29:b0:c2e:317e:d711 with SMTP id a640c23a62f3a-c55f3971ba4mr743158166b.27.1797345612100;
+        Tue, 15 Dec 2026 06:40:12 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:c])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578d53a0sm66668066b.81.2026.12.15.06.40.07
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 06:40:11 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org
+Cc: kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	willemb@google.com,
+	davem@davemloft.net,
+	horms@kernel.org,
+	dkeogh@amazon.com,
+	hawk@kernel.org,
+	daniel@iogearbox.net,
+	dwmw2@infradead.org,
+	dtatulea@nvidia.com,
+	noren@nvidia.com,
+	alasdair@mcwilliam.dev,
+	willemdebruijn.kernel@gmail.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	magnus.karlsson@intel.com,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ast@kernel.org,
+	john.fastabend@gmail.com,
+	donald.hunter@gmail.com,
+	andrew+netdev@lunn.ch,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	shuah@kernel.org,
+	rdunlap@infradead.org,
+	leitao@debian.org,
+	ast@fiberby.net,
+	danieller@nvidia.com,
+	kuniyu@google.com,
+	bpf@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	nh-open-source@amazon.com,
+	stephen@networkplumber.org,
+	gustavoars@kernel.org,
+	one-d-wide@protonmail.com,
+	ameryhung@gmail.com,
+	andrii@kernel.org,
+	aroulin@nvidia.com,
+	anilkaushikwireless@gmail.com,
+	demosthenes.ra@gmail.com,
+	eddyz87@gmail.com,
+	emil@etsalapatis.com,
+	hangbin.liu@linux.dev,
+	ihor.solodrai@linux.dev,
+	jiayuan.chen@linux.dev,
+	jolsa@kernel.org,
+	joe@dama.to,
+	memxor@gmail.com,
+	lirongqing@baidu.com,
+	louis.scalbert@6wind.com,
+	mkl@pengutronix.de,
+	martin.lau@linux.dev,
+	mkarsten@uwaterloo.ca,
+	mattbobrowski@google.com,
+	michael.bommarito@gmail.com,
+	razor@blackwall.org,
+	runyu.xiao@seu.edu.cn,
+	song@kernel.org,
+	linux@leemhuis.info,
+	wang.zhan@smartx.com,
+	yonghong.song@linux.dev,
+	n0ps1edzz@gmail.com,
+	bigeasy@linutronix.de,
+	jlayton@kernel.org,
+	tianyi.gao@linux.dev,
+	leon.hwang@linux.dev,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH net-next v4 00/13] net: extra TX headroom for local egress
+Date: Tue, 15 Dec 2026 14:39:50 +0000
+Message-ID: <20261215143950.32849-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796916434.git.tianyi@cloudflare.com>
+References: <cover.1796916434.git.tianyi@cloudflare.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,30 +167,96 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
-> On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
-> 
-> > > 
-> > > I am all for it if the interface suits everyone. Not sure if we want to
-> > > move both interfaces at once or one after the other. But they look
-> > > reasonable enough to pick them for the v8.
-> > 
-> > Not sure either. Would be nice to hear what Peter and others think about
-> > it.
-> 
-> I wanted to sit on the debugfs interface until we get that whole
-> rt-on-deadline-server thing sorted. By then we'll hopefully have a
-> better idea of what our interface requirements actually are.
+Thanks Leon and Sashiko.
 
-What do you mean by that? Don't we have this already as the fair-server
-or do I miss something?
+As the net-next commits this series depends on will be in bpf-next
+after the merge window, I will post v5 to bpf-next then.
 
-> Moving the existing things into sysfs now, makes it impossible to change
-> this.
-Mostly yes. Unless we argue for grave error or security problem :)
+Please let me know if there is any concern around it.
 
-Sebastian
+Here is the plan for v5.
+
+Leon, 06/13 [1]:
+
+- A tag on a subprog other than the main one is silently ignored.
+  v5 rejects it at load time.
+- Reject the tag on programs other than TCX and XDP.
+  v5 accepts the tag only on SCHED_CLS programs with expected attach
+  type BPF_TCX_EGRESS, that is, programs in SEC("tcx/egress").
+
+netdev Sashiko [2]:
+
+- 02/13: "Locally generated packets" is too broad.
+  v5 lists in netdevices.rst locally generated packets that do not get
+  tx_extra_headroom, such as TCP, ARP, IGMP, MLD and NDISC packets.
+- 03/13: Native XDP gets the headroom but still copies the packet.
+  The commit message already says this. A veth follow-up will remove
+  the copy, but until it is merged, v5 sets xdp_headroom for generic
+  XDP only.
+- 03/13: netdevices.rst says 256, but the field stores 64.
+  v5 removes the value from netdevices.rst. The kernel-doc gives the
+  units.
+- 04/13: -z and -t together can never work.
+  v5 rejects -z with -t in main(), and the usage text says that -t
+  uses copy mode.
+- 04/13: parse_frame() accepts "1g" and "-1".
+  v5 checks each character with isxdigit() before the conversion.
+- 06/13: The units of the three tx_extra_headroom fields are unclear.
+  v5 gives the unit in a comment on each field and in the commit
+  message. The field in bpf_prog_aux is in bytes, because tcx adds up
+  the tags of all egress programs and rounds only the sum. The field in
+  tcx_entry is in units of 4 bytes, because tcx subtracts it from the
+  field in net_device. The net_device field is a u8 in units of 4
+  bytes, so that it fits in a hole in the net_device_read_tx cacheline
+  group.
+- 09/13: No test uses a tcx link.
+  v5 adds a test to tc_links in test_progs. It attaches, updates and
+  detaches a tcx link of a tagged program.
+
+Will not change:
+
+- 02/13: The commit message understates the cost.
+  The cost exists only when someone sets tx_extra_headroom. It is 0 by
+  default, so nothing changes unless a tcx program or the veth
+  attribute asks for headroom. 512 bytes is the limit, not the common
+  case.
+- 07/13: The macro takes only a decimal literal.
+  The macro stays as it is, on purpose. Accepting macro names later
+  does not break programs that use a literal. Accepting them now and
+  dropping them later would break programs that use a name. A sizeof()
+  expression fails either way. v5 says next to the macro and in
+  netdevices.rst that the argument must be a plain decimal literal, not
+  a macro name, a suffix such as 64U or an expression.
+- 04/13: mmap() of XDP_PGOFF_TX_RING fails with a 32-bit off_t.
+  glibc 2.26 and later divide the offset by (uint32_t) MMAP2_PAGE_UNIT
+  (glibc commit 158d5fa0e190). This converts the 32-bit off_t to
+  unsigned, so 0x80000000 reaches the kernel as page offset 0x80000.
+  musl always has a 64-bit off_t. selftests/net/lib/xsk/xsk.c maps the
+  TX ring the same way. xskxceiver and the xdp_metadata test of
+  test_progs use that code.
+
+sashiko-bot [3]:
+
+- 05/13: Running the test with -h or -l mounts bpffs.
+  v5 mounts it only when a test loads the programs.
+- 06/13: The tag accepts a trailing newline, such as "64\n".
+  v5 accepts only decimal digits, so a program with such a tag fails
+  to load.
+
+Will not change:
+
+- 04/13: The same mmap() offset with a 32-bit off_t.
+  Dup
+- 05/13: The test should skip without bpftool.
+  bpftool is a dependency of the BPF tests in selftests/net. The
+  bpftool() helper in net/lib/py fails instead of skipping, and this
+  test follows it.
+
+[1] https://lore.kernel.org/all/11f6177f-7442-47cc-b59b-41d2ecd643f2@linux.dev/
+[2] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
+[3] https://sashiko.dev/#/patchset/cover.1796916434.git.tianyi@cloudflare.com
+
+pw-bot: cr
