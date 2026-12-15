@@ -1,111 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373097;
-	b=LskjKJDB2Rx3v/r8QrOFtlgmh3mVLl0mhyxeCjT68tNQW1cJhs0cCkA/zN3F5mjxuxVU
-	 S73pY2nroF4Sf6L8tZ/EFKsXRJx16lLVwxTBZeH5LmuXK+PpqVCzKk1ivQkHDsQ+0TNuA
-	 9N5MR/yW9T96Soe6rM5v0BgqS1cFc/0Gz1d8f8jx8huUe1hVJLCKBKCz/ZL+P8iaH4l9t
-	 +h+l56Fr7YI3eEYSLAj7VdkZfecBXMh5d+GjFz+1Y1pjL0y29A1cFfZe/Qdg9IstNqzHz
-	 X7McSnELS0OpwjmOypR1Iuz7ViVGIkRQi7HgDU0U/54XGRQSsN38ilL8o77Rdy9k4Cg==
+	t=1797373166;
+	b=Y5EnktiJOYa2kw9YqgSf+3bodx0r2e0llqwSrGv6Qg1DRau4ICWxKO0Zk9POd4WMVA90
+	 LLuDimQ4XcsC+L+TAAbyUpYn2RcmIsjYAtIRXdim7BAMnCOChxXQVg7gB4J8KrN66l1CO
+	 D17IAH3FM9cePT6N3g0g5W9ViXBq7shNmz4mJdgRNS99hzVEw52rNjWZMj1h50Cu9meM3
+	 RnRkyBGK72BSdV1ew8LBobr+fQIBJZyGeRlrbhe2mWt47HZIW7pkMfoMDxYuiu2ha/Wfr
+	 lzxEuqLUF0kNHQoT9RfL67NQrJQkgsl4GyvsRdfK1WovQ6lPYGpohRS2DOsFf36Kmrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373097;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=;
-	b=XqbWY5vp2Pfd3SIEndBDxqk3l3uwvXvZA9zT3xNbqaW63im8kBetEYAe03XScPnZ7sxV
-	 DXPZbiTUsSS5DMcA2fxqUtpwWE4RRl2yC/HEmREmNsI2GIHZlJqa3wMn8vG/ron5oD5XF
-	 Fw9dK5cHNBtDsw6WgJNG2fm8Vvoa1FcqEG9oBTYf2w9XZOo5kAZ1EQv7dFwNXGHPZafPk
-	 eULb7Wd9S3G6WJ8DwuGo2lWfpvGPU7lIbKmfb6H8HJZiV0lok6crzFOJBxm6J5529iw0s
-	 z3bEHHEH5g4fA1uPZlRvrqsfn2RzHjbVpVfBK2jtxK73QFQLf7RRHYGlBcpEBWzJ+FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+	b=U4gIBav5RIibjO6YuwPDES5i07fq+/EtSFLb+cZmrpna7M2GXarND57+fnCW3Q6+3igX
+	 Bl5nMjk7W2h+rY9coW1Y2n1qPsZjpqM9tpulpxosfYlp+OoMbqoPHd1g5iExDJRPE6Cdp
+	 mHtMakees0HMh31pCxwBuX1zcnX98PQ1CXX3lh3AVlSgsbsXoRwSg0DP1B79nUBemH8Sr
+	 tpEdOxTg93WGc1p5Ea0PpJqOMoOyjGCRUpI0xlEDJOesZ1MQhhWia18KGwT2JYvTZkzpE
+	 hCkjnXZF4AupQg7xiJXBZRBo9roZWZrLsJi9fV+D9m+fDfOQ/oUTuhma4YwzUT4ZLGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dXlpma/e";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378A9606A31D
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 378A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC6B606A31D
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3286114001B6
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 17:18:15 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:18:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797373093;
-	 x=1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=
-	qIFsqBfFOaguYJAVobotUrWt5E5TKxYZyV4qw2WGT5GJ/931w8IxgCpFiBZR68Xn
-	rBb2gF/W8UaD+/f5eovM1fOwsiJL80NCiJ629utX6M44AmMup8Rfk5IR3lT6YuWB
-	k3I52oFMaAsNFa/xiXg4E+gQSRN4+MCD7lWuA5z9OCTH/Zg8TJfNVdK9rTc2jbdC
-	kdHD0eUIkFT5bS3u77xhfJLu5kTCvv6i3IUVWXL1LirYyK65r4jIxGDeBZNUjeBD
-	QCNNhipOXqf9tq3mrpxG1bB1tFNpFvbErW/g1cIg6p6M2dPd5d6izg0haB4Ie0Zc
-	cbM5MhVKP8K1txgAygnVhQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797373093; x=
-	1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=F
-	NoNGSxDf9TjqrfYH4o7+zUPq+IRs5KMIFn8/Z22uXa5G4rSCKJ3TVWVAmdkaTD6x
-	GCQYHmACStMPOdjg24ir4o+SgkhI1mj6tBPadQZM6GuNx4R18p2coq3HAeh3hg4Z
-	A3Dbu7V8No+DAFTDHTFij51qoupE30TlgrjJ485GS4+yyckB737HITEpjv1i361y
-	a8fivLhAJfQT9pZ4mGVamRUo3lRqSPfmbFZihSPcqsJ8Jji78wAwdQGqvWvnBjDq
-	yAtMzBl21mP6Iv/ExnRtPVGlieXTscTxF00djGhDN7W5jhgLcGf3u7IkJmHyYAKn
-	ZCXdFA+k7kZvcrW/VEXEA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797373093; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:PbDs4BDd5BMWfGAgaOsyjD2kjzLWnAOeWu/vEjbTg8QG5xj
-	PMG3urjdEw5h52VrkWQw0Hx41EO4M9lnDlfvuKV3z9fCDMRkI33SYrZI+gtlJkxj
-	gNjr5uEcc8IX8nDQIGZyVbPgp76KpiGPMuqee5zUJO11pfdb2KJy39R28Dg7SVDz
-	60kBZkwpdl1uVqpBGORE9a2uQlRNnuixetx3MGRCzpr2QweHRntB7oF+pWqTcdVK
-	OQbqTKEAK8fscYp8Qi9YEUi5jXyvXnyJzYbeGSQ4ex0jLa/6FJoBfRT2k/pAUWau
-	W/azqvOY4RW8wK8U+hwmtjZk2hHErbMcZ3zyDyQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZPwG4IfO5T995snB01GbAKpz4U3unGI6BtrmzMab+3s=:1iALTklkpZGOW4hBI0gMdbG95Y+A739ClxgnBqRzK5g=;
-X-ME-Sender: <xms:pLwha5YRElut2WFTO3Xl_5oim75DbBWBiQvveYkALVw22SbcCuMMTA>
-    <xme:pLwha7MUVSiOiKigU40YVVw8j20ZMqbzRjhcjKiCjdYOP8wcUKvfG3AGQBNKoe-Cf
-    icDwz6ySX98NJfce1OSsHixKfJxn2GXq3OeNEnTlZCdk6EtQXjsYdo>
-X-ME-Proxy-Cause: dmFkZTGWqXiBvgVE+O2V3e75NfYlMntxA71CKrv5IWokO9CGX4fLDbQKDnIE7LLx5LSGM2
-    RD+CK8+QWzqRxrgrflynn9j/i76nrHT1F3DHWcTpfCfaCkxytDFjjOI9oGEgM+KMPZO0ny
-    eIk1/Wh/k+NkWCOnbjWk7jmVNetROLPMjmBGN3rmdtX5PmIhUSxupFy+6ReZggAWlvVcT+
-    6rROmeNEokJxI68fhbfUenN4QX9dWoYicbix2oJw55LC14r8RA+K2SIiaQbV6LpMqVQOqg
-    zIDyxHau8/B3PfK4HKM3POak2CYp/ZIb4FbNBlg8opUv0eW8uOCx17gU93YCZyqnWTaWnW
-    0Go48GMBjriSF42QdxhTpSjD9p7j54zQfcxI+H6PHU/xwyzmr+SkOPa6mxwATaJObcrSpN
-    0jT/TlAO5SVXqcxMaWJPBlx/e/SldlLUsMFDlPwhkCNpOxfqwv1fCGhxgOOb5DT/F0opqB
-    yuzxM/BE1hhnAwvi5A4FF2SsDNL3L5yx43ZpPvSrQw5RMI5yFdCELtyUviO7n/uJh/Xbbd
-    2gINgQLwRJKtsyANe+ije3UCidoEiyGhP1g40OPeFPoQ0HsDLqNIkMCBzZTlRTUMG4b762
-    LYsafRRhdSiBzGHdbAGUHGZ02sJFwJidATjXlSOZsyzMdb+Grls8tJ3GPtYg
-X-ME-Proxy: <xmx:pLwha1W11YUkvPIbEq3PDNEQBkynRFSsA7gWalZ6WR-dslV9jARRFg>
-    <xmx:pLwha1C3q_iQ61g56sKUSk4_ePcc-aY9a1o3IGe3AlKc6Vtrz2UrNA>
-    <xmx:pLwhayfyuRmuAOlm3XO4-A17UIFKEpqjxoDfq6vBX1glP4mLhwJ5aQ>
-    <xmx:pLwha8qXWUUKf8cl4G1XM2-gLZRVFNP92Lkr7QW5pudh9ydKvab_6w>
-    <xmx:pbwha7w6ZTWzEHPb-TiZaLNQ8F_0GYFmxxjqIkB588QaikELXXDs40Cy>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8BA762C00085; Tue, 15 Dec 2026 17:18:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXlpma/e
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so951050f8f.3
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 14:19:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797373164; x=1797977964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+        b=dXlpma/ecR5SEzqvvT53qnVmTvDelOwZKmCT4fXuDsIMTsEuFyRBKhO+lYHLmryMnc
+         vX0r3veikT34/n51EUA9c3OwOSckqhqwpEHmhMyoSXKhuPYNkTHMZIBUvtSrDNxzaFKm
+         yo2oTZtt/VNBB/7l2pBdOrt4afdaUZXOEnEC2EcLNAwqhv9z0VKNlZpIwaZdPFvScmNn
+         5P1TZmFanpATwa6o1nkJEf/1bSFEd0Jnne6MWUFZX2jzedSqGqahv8TSGI/KtybTAzRx
+         uuSY+tptib8Nim1WQZAV1CjwR+EtaKV7oVc1Uj64wozpMtBs7dHoft6DHktnb0gmE0kC
+         TpFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797373164; x=1797977964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+        b=2ViIvXQBnrf82If8Oqa+GGDQRRuCLwcimxqT+q9AunQb3WGswwqmoAxOg8ULYQrOid
+         mSoMus8buZ+lN1qB2idGXkQvni7cFUc/5gcLFpGrEzGLlhMSLHUNp15CHBScrpjGB8RU
+         rv3FqZZ2b5qbZiiCnjm6445SBqMihFGEv6PelaFdSaW9XIXvcg+/Rd7pHyG5lGWS4NRb
+         lEVdDivZemCHvosf199RgW4qzDHIuAYHtbsM6hi7n0nNTQA9Je1gpdI7nkIbCOFzfoD9
+         YDoSrDY2vs+L2TMRThZDJoPghjxpqOXD9B9ajrMVVQxQLSdKJmL2vXuhHaOG+uM7GYli
+         EjRw==
+X-Forwarded-Encrypted: i=1; AL+hErHFHaSe78AU8nEM5fSFvKrbYNfDNh3X2aW3lqGJJB9Rxtg8PDrG/LvvqlSMahrOUS8IaeaO8drsyl4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8S2GUHxS9k7OVk5aoTNSD1cvf68Zcd5vw8WmQinGtTH2SZyrx
+	EthpUn/Ul0grgRj9Qcy7bSeqf/1l/7Agt2aXgBPddBvyReZdWSj4o+HU
+X-Gm-Gg: AZFdTZdLRl8YYg5/i21Noe7khAzU8Yi90cN5QZU8aaiMdXHk+GjEVZidbDn5OxsAeLo
+	OfyiPhROvYw/ik7ysqotFxtWO/yewUhYSMhISepAOnS0bagVYLptI0NcnH8gZUZVVXJCLrwR44O
+	JfARa9NrF+Avtn3ZCV7MVJa0oRseMqTXsI1XOUKAHkh9UknCmUx54MUfrr+A7wK6AdGSkp2/ew7
+	mMgd93jX1eTpF/RruJYVrBA8vq4tweZdxH/qj/FPOGlyEl2s89NySYcQD5OgC9jxfiesUfG+Qlw
+	rA0NB6Hjt6LyJCSsdiCQ1tESg2YPk4NmWflz+JVLqphjMQrjWH92BYtBIrxGTNrvcFZ28TMGIHv
+	qPdRW1+Godeq+ij1tKByWcNBZxBZHbEvg0HOgt4hnL36+4bXCTPos82BngLwj4ogk2ZLElvCtpd
+	lMtNUnvsIllGPbc+YuJCTyxrjNdGx94FKn3JTu8phvJKAKZkucRgplR7kh0pW5d3dtFftGPOPvh
+	p0H6YSO7U5cnBw4vBFPaHal6YXSFEPxPU6LjE0UMYl5ieY8xxMFY6LCNqH4py/C4RPqNeAV9HAQ
+	Jam7DsTKTTGXCZGOvLknwZ2J2+jwtBiV2ArH+o6x+tgTkhchMPr44UR/SrUA92sfhL1SLWj3+Fv
+	FUxEEWISNrg==
+X-Received: by 2002:a05:600c:6207:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bd92cfd3fdmr11902135e9.7.1797373164000;
+        Tue, 15 Dec 2026 14:19:24 -0800 (PST)
+Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e8c5sm1221348f8f.18.2026.12.15.14.19.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:19:23 -0800 (PST)
+From: bizzehdee <killallthehumans@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org,
+	bizzehdee <killallthehumans@gmail.com>
+Subject: [PATCH] hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+Date: Tue, 15 Dec 2026 22:19:20 +0000
+Message-ID: <20261215221920.147435-1-killallthehumans@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,106 +97,109 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AjT8BP_GmRjN
-Date: Tue, 15 Dec 2026 17:17:52 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>, "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Armin Wolf" <W_Armin@gmx.de>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: "Vladyslav Karpenko" <karpenkovladyslav227@gmail.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Gabriele <rocchiagabriele@proton.me>, stable@vger.kernel.org
-Message-Id: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add
- simulated PWM control
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026, at 12:12 PM, Rong Zhang wrote:
-> Fan monitoring and tuning through lenovo-wmi-other is of limited use in
-> practice. Fan channels are hidden unless the firmware provides
-> LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
-> attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
-> constraints from Fan Test Data are consumed as-is, so meaningless values
-> produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
-> Some firmware uses U32_MAX to signal that a reading is invalid, which
-> the driver reports as a real RPM. Finally, the only tuning interface is
-> fanX_target, which common fan control tools do not support, and its
-> 0=auto ABI is somewhat confusing.
->
-> This series fixes these problems and adds simulated pwmX/pwmX_enable
-> channels, so that standard userspace fan control tools can drive the
-> fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-> provides the usual full-speed/manual/auto modes.
->
-> Patch 1 fixes visibility of firmware attributes that are reported as
-> supported but return 0 at probe time. Visibility is decided once from a
-> runtime value, so attributes such as gpu_nv_cpu_boost are currently
-> hidden forever depending on the active thermal profile. Prefer a mode
-> that returns a non-zero value to keep the existing behavior, and fall
-> back to a zero-returning mode only when capdata01 reports full
-> VALID|GET|SET support and a valid zero-based range.
->
-> Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
-> and rounded to the RPM divisor before it is used or reported, and
-> readings above the maximum representable RPM are turned into -EIO
-> instead of being passed through to userspace.
->
-> Patch 4 keeps fan RPM telemetry available on devices without Fan Test
-> Data: readable channels are probed once at registration and exposed
-> read-only, while channels absent from a delivered Fan Test Data list
-> remain hidden by default so dummy fans stay hidden.
->
-> Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
-> channel arrays with a helper macro based on a designated range
-> initializer. Patch 6 builds on it to add the PWM channels.
->
-> The PWM interface was requested in [1]. Patch 1 and the fan reporting
-> fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
-> [2][3], with commit messages and documentation reworked. The rest is
-> new in this series.
->
-> Reported-by: Gabriele <rocchiagabriele@proton.me>
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com 
-> [2]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com 
-> [3]
-> Signed-off-by: Rong Zhang <i@rong.moe>
-> ---
-> Rong Zhang (3):
->       platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
->       platform/x86: lenovo-wmi-other: Repeat HWMON channels with 
-> designated initializer
->       platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
->
-> Vladyslav Karpenko (3):
->       platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
->       platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
->       platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
->
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
->  drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
->  2 files changed, 297 insertions(+), 61 deletions(-)
-> ---
-> base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-> change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
->
-The patches make for painful reading as I wish we could just fix these in FW and not have to go through these contortions. But I can see why they're needed right now as I don't have any levers to pull on.
+MSI boards with an NCT6687D (customer IDs 0x200, 0x201 and 0x207) report
+their fans and duty cycles through nct6683, but the duty cycles are
+read-only. These boards control fans 1-8 through the same registers that
+the driver already uses for the CPU and pump fans of the NCT6687D-R: the
+manual mode bits at 0xa00, the duty cycle commands at 0xa28-0xa2f, and
+the configuration phase handshake through 0xa01 and 0xcf8.
 
-It looks like you have dev_warn/dev_info in useful places, so if a future platform that uses this driver gets added to the Linux program we have something to trigger off. Being able to identify the issue during the enablement phase would be helpful (I live in optimism). As I don't have hardware can you confirm that?
+The out-of-tree nct6687 driver has controlled the fans of these boards
+through these registers for several years.
 
-Code looked good to me. Shame the FW implementation is all over the place.
+Enable fan control on the fan outputs of these boards, so that
+pwmN_enable and pwmN become writable for pwm1 to pwm8, with the behaviour
+already documented for the NCT6687D-R: pwmN is only writable in manual
+mode, and fans set to manual mode through the driver return to automatic
+mode when it is unloaded and to manual mode on resume.
 
-For the series:
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Link: https://github.com/Fred78290/nct6687d
+Signed-off-by: bizzehdee <killallthehumans@gmail.com>
+---
 
-Mark
+Notes:
+    Tested on an MSI MAG B550 TOMAHAWK (MS-7C91), NCT6687D EC firmware 1.0 build
+    05/07/20: pwm1-pwm8 switch between manual and automatic mode and the duty cycles
+    written in manual mode are applied.
+
+ Documentation/hwmon/nct6683.rst | 13 ++++++++-----
+ drivers/hwmon/nct6683.c         | 23 ++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index b6fb59355..8cef7fab5 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -57,9 +57,11 @@ Fan control is supported on MSI boards with an NCT6687D-R (customer ID
+ pwm16 control the system fan headers that are present. pwmN controls the
+ fan reported by fanN_input.
+ 
+-It is also supported on the ASRock B850 Steel Legend WiFi (NCT6686D,
+-customer ID 0x164a), where pwm1 to pwm6 control the fan headers reported
+-by fan1 to fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
++It is also supported on MSI boards with an NCT6687D (customer IDs 0x200,
++0x201 and 0x207), where pwm1 to pwm8 control the fan headers reported by
++fan1 to fan8, on the ASRock B850 Steel Legend WiFi (NCT6686D, customer ID
++0x164a), where pwm1 to pwm6 control the fan headers reported by fan1 to
++fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
+ 
+ pwmN_enable selects the fan control mode:
+ 
+@@ -70,8 +72,9 @@ pwmN can only be written in manual mode. Switching to manual mode keeps the
+ current duty cycle. Fans which were set to manual mode through the driver
+ are switched back to automatic mode when the driver is unloaded.
+ 
+-On the MSI boards, the fan curve of each fan with a pwmN_enable attribute
+-is reported with the following attributes, if the curve sets a duty cycle:
++On the MSI boards with an NCT6687D-R, the fan curve of each fan with a
++pwmN_enable attribute is reported with the following attributes, if the
++curve sets a duty cycle:
+ 
+   * pwmN_auto_point[1-7]_temp: temperature of the curve point, in
+     millidegrees Celsius
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 2c5bae0f0..13f4de305 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -1871,6 +1871,26 @@ static inline void nct6683_init_device(struct nct6683_data *data)
+ 		nct6683_write(data, NCT6683_HWM_CFG, tmp | 0x80);
+ }
+ 
++/*
++ * MSI boards with an NCT6687D (not -R) control fans 1-8 through the same
++ * mode, duty cycle and configuration phase registers as the CPU and pump
++ * fans of the NCT6687D-R.
++ */
++static bool nct6687_msi_fan_ctrl(struct nct6683_data *data)
++{
++	if (data->kind != nct6687)
++		return false;
++
++	switch (data->customer_id) {
++	case NCT6683_CUSTOMER_ID_MSI:
++	case NCT6683_CUSTOMER_ID_MSI2:
++	case NCT6683_CUSTOMER_ID_MSI3:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ /*
+  * There are a total of 24 fan inputs. Each can be configured as input
+  * or as output. A maximum of 16 inputs and 8 outputs is configurable.
+@@ -1918,7 +1938,8 @@ nct6683_setup_fans(struct nct6683_data *data)
+ 	}
+ 
+ 	if (data->customer_id == NCT6683_CUSTOMER_ID_ASROCK8 ||
+-	    data->customer_id == NCT6683_CUSTOMER_ID_AMD)
++	    data->customer_id == NCT6683_CUSTOMER_ID_AMD ||
++	    nct6687_msi_fan_ctrl(data))
+ 		data->have_fan_ctrl = data->have_pwm & GENMASK(7, 0);
+ }
+ 
+-- 
+2.53.0
+
