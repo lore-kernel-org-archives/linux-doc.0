@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372449;
-	b=N7jKYdc/8518yB5u6UqhQ6dHz4kFiSO6DpUK9LzD29bbQVDAC2SJrl9mv3cWYi9WzvFW
-	 RSX5WYM2UWscCBxOyUeKAgT+gW8Bjb4VCGlSg4ZYq6ZVCAdlk8J27AYr3nEy+212PASAH
-	 bd7PyDcHSSbOPr9/w048yglU6tCvYAwBtHG/vdrAFEXiGqzFpBZt7F3rKXT7ZIpt3x7h1
-	 Yk4qhDgRsemdjE5wV17bv6QdENZtxaueYCZK7Xp7e/lMl7V6MGJ1qJq57KJwhvvr+f4Pq
-	 jEh+/Olh00nQANa2VY/e2h167b5omyQDXTPNg2Yue++bofXUArhXewC4KaMq6TU+qCQ==
+	t=1797373097;
+	b=LskjKJDB2Rx3v/r8QrOFtlgmh3mVLl0mhyxeCjT68tNQW1cJhs0cCkA/zN3F5mjxuxVU
+	 S73pY2nroF4Sf6L8tZ/EFKsXRJx16lLVwxTBZeH5LmuXK+PpqVCzKk1ivQkHDsQ+0TNuA
+	 9N5MR/yW9T96Soe6rM5v0BgqS1cFc/0Gz1d8f8jx8huUe1hVJLCKBKCz/ZL+P8iaH4l9t
+	 +h+l56Fr7YI3eEYSLAj7VdkZfecBXMh5d+GjFz+1Y1pjL0y29A1cFfZe/Qdg9IstNqzHz
+	 X7McSnELS0OpwjmOypR1Iuz7ViVGIkRQi7HgDU0U/54XGRQSsN38ilL8o77Rdy9k4Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372449;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=igKchjO8a2iXb1rq6smp5X+m7naX9WJ8qZGnfuh9nLA=;
-	b=C8D2xVRqBVwcE7oyL4k2LVRkRxTNE8Y0AHe0kIjLhUcA7Zb/kg9OsKMmhU1xVqRnSDOu
-	 xlPwD7uFSJ1sqxBfkmUB0evOJM315/jY7YZZeVHWCVjy02xI13OMH7B9eBRO4SypWX0Fg
-	 R+tWzigiWHQunYbnl2c/J8Mgp9qt8pMmwtYe4CM/97pJDlAKzb5bxj9Fm6fezfswbLuYd
-	 TNKORHrq2ofNbUtsjNficGs9lCYS1IKO2Q/LgotGq1AahrpRSVzGxE03lccJSz964MoWs
-	 XZsNnwKgfU4rEf68sRNhucpj85BCc1P6kU9XumcrE81WviiQjKmSP50VLnv8SfSzBWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=;
+	b=XqbWY5vp2Pfd3SIEndBDxqk3l3uwvXvZA9zT3xNbqaW63im8kBetEYAe03XScPnZ7sxV
+	 DXPZbiTUsSS5DMcA2fxqUtpwWE4RRl2yC/HEmREmNsI2GIHZlJqa3wMn8vG/ron5oD5XF
+	 Fw9dK5cHNBtDsw6WgJNG2fm8Vvoa1FcqEG9oBTYf2w9XZOo5kAZ1EQv7dFwNXGHPZafPk
+	 eULb7Wd9S3G6WJ8DwuGo2lWfpvGPU7lIbKmfb6H8HJZiV0lok6crzFOJBxm6J5529iw0s
+	 z3bEHHEH5g4fA1uPZlRvrqsfn2RzHjbVpVfBK2jtxK73QFQLf7RRHYGlBcpEBWzJ+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seznam.cz;
-	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=BAIQzmC4;
-	arc=none smtp.remote-ip=77.75.76.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177FD606A31D;
-	Tue, 15 Dec 2026 22:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378A9606A31D
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 378A9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=BAIQzmC4
-Received: from email.seznam.cz
-	by smtpc-mxd-64cc55b57b-lzmf6
-	(smtpc-mxd-64cc55b57b-lzmf6 [2a02:598:96:8a00::1200:711])
-	id 6d59b54fdd2f871f6b4e8512;
-	Tue, 15 Dec 2026 23:06:58 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1797372418; bh=igKchjO8a2iXb1rq6smp5X+m7naX9WJ8qZGnfuh9nLA=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=BAIQzmC4l8kKWxvGXSPxY9M9gfbs+toaMrtsyign0DU5rB2p1Y3xsuS3cpltCnoG4
-	 RoE5qGDUnu8IdCbHBwDDImazdWPRS2Q3Yb0LkqnwjiUBPLkkSzi3LEkVXa3ExqXwGw
-	 xvDsZJkApGLpMIICakumNy/kLYfIsxqRBb6+OkARnz+Aa+Q+T10tS7HWMxXjHUmt0O
-	 6G3Ij8UTMgi2Q1pyPxU99SybRucLhLvMmYzYUF5GBd6tD+5g7XYajLTozJvZXgor6/
-	 snpGzXMe2hTtG/B/0bUUrHbr/mfq3KVU4E2vpcPo68/1JX0cz0Br4EZhIy5Ne7RsJU
-	 IP3cV35/q2+9g==
-Received: from NETHERITE-LOPATA ([5.104.23.254])
-	by smtpd-relay-d844dc688-m555v (szn-email-smtpd/2.1.8) with ESMTPA
-	id 086bfb11-fda5-420c-b6b3-a26076f31719;
-	Tue, 15 Dec 2026 23:06:53 +0100
-From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Michal Pecio <michal.pecio@gmail.com>,
-	Nikhil Solanke <nikhilsolanke5@gmail.com>,
-	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-usb@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 1/2] USB: core: add USB_QUIRK_STRINGS_BEFORE_CONFIG
-Date: Tue, 15 Dec 2026 23:06:47 +0100
-Message-ID: <20261215220647.61818-1-tomas.prochazka1884@seznam.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <10be1bf6-46a1-4d78-8d2f-21cc3086b5e0@rowland.harvard.edu>
-References: <10be1bf6-46a1-4d78-8d2f-21cc3086b5e0@rowland.harvard.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 3286114001B6
+	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 17:18:15 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:18:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797373093;
+	 x=1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=
+	qIFsqBfFOaguYJAVobotUrWt5E5TKxYZyV4qw2WGT5GJ/931w8IxgCpFiBZR68Xn
+	rBb2gF/W8UaD+/f5eovM1fOwsiJL80NCiJ629utX6M44AmMup8Rfk5IR3lT6YuWB
+	k3I52oFMaAsNFa/xiXg4E+gQSRN4+MCD7lWuA5z9OCTH/Zg8TJfNVdK9rTc2jbdC
+	kdHD0eUIkFT5bS3u77xhfJLu5kTCvv6i3IUVWXL1LirYyK65r4jIxGDeBZNUjeBD
+	QCNNhipOXqf9tq3mrpxG1bB1tFNpFvbErW/g1cIg6p6M2dPd5d6izg0haB4Ie0Zc
+	cbM5MhVKP8K1txgAygnVhQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797373093; x=
+	1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=F
+	NoNGSxDf9TjqrfYH4o7+zUPq+IRs5KMIFn8/Z22uXa5G4rSCKJ3TVWVAmdkaTD6x
+	GCQYHmACStMPOdjg24ir4o+SgkhI1mj6tBPadQZM6GuNx4R18p2coq3HAeh3hg4Z
+	A3Dbu7V8No+DAFTDHTFij51qoupE30TlgrjJ485GS4+yyckB737HITEpjv1i361y
+	a8fivLhAJfQT9pZ4mGVamRUo3lRqSPfmbFZihSPcqsJ8Jji78wAwdQGqvWvnBjDq
+	yAtMzBl21mP6Iv/ExnRtPVGlieXTscTxF00djGhDN7W5jhgLcGf3u7IkJmHyYAKn
+	ZCXdFA+k7kZvcrW/VEXEA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797373093; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:PbDs4BDd5BMWfGAgaOsyjD2kjzLWnAOeWu/vEjbTg8QG5xj
+	PMG3urjdEw5h52VrkWQw0Hx41EO4M9lnDlfvuKV3z9fCDMRkI33SYrZI+gtlJkxj
+	gNjr5uEcc8IX8nDQIGZyVbPgp76KpiGPMuqee5zUJO11pfdb2KJy39R28Dg7SVDz
+	60kBZkwpdl1uVqpBGORE9a2uQlRNnuixetx3MGRCzpr2QweHRntB7oF+pWqTcdVK
+	OQbqTKEAK8fscYp8Qi9YEUi5jXyvXnyJzYbeGSQ4ex0jLa/6FJoBfRT2k/pAUWau
+	W/azqvOY4RW8wK8U+hwmtjZk2hHErbMcZ3zyDyQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZPwG4IfO5T995snB01GbAKpz4U3unGI6BtrmzMab+3s=:1iALTklkpZGOW4hBI0gMdbG95Y+A739ClxgnBqRzK5g=;
+X-ME-Sender: <xms:pLwha5YRElut2WFTO3Xl_5oim75DbBWBiQvveYkALVw22SbcCuMMTA>
+    <xme:pLwha7MUVSiOiKigU40YVVw8j20ZMqbzRjhcjKiCjdYOP8wcUKvfG3AGQBNKoe-Cf
+    icDwz6ySX98NJfce1OSsHixKfJxn2GXq3OeNEnTlZCdk6EtQXjsYdo>
+X-ME-Proxy-Cause: dmFkZTGWqXiBvgVE+O2V3e75NfYlMntxA71CKrv5IWokO9CGX4fLDbQKDnIE7LLx5LSGM2
+    RD+CK8+QWzqRxrgrflynn9j/i76nrHT1F3DHWcTpfCfaCkxytDFjjOI9oGEgM+KMPZO0ny
+    eIk1/Wh/k+NkWCOnbjWk7jmVNetROLPMjmBGN3rmdtX5PmIhUSxupFy+6ReZggAWlvVcT+
+    6rROmeNEokJxI68fhbfUenN4QX9dWoYicbix2oJw55LC14r8RA+K2SIiaQbV6LpMqVQOqg
+    zIDyxHau8/B3PfK4HKM3POak2CYp/ZIb4FbNBlg8opUv0eW8uOCx17gU93YCZyqnWTaWnW
+    0Go48GMBjriSF42QdxhTpSjD9p7j54zQfcxI+H6PHU/xwyzmr+SkOPa6mxwATaJObcrSpN
+    0jT/TlAO5SVXqcxMaWJPBlx/e/SldlLUsMFDlPwhkCNpOxfqwv1fCGhxgOOb5DT/F0opqB
+    yuzxM/BE1hhnAwvi5A4FF2SsDNL3L5yx43ZpPvSrQw5RMI5yFdCELtyUviO7n/uJh/Xbbd
+    2gINgQLwRJKtsyANe+ije3UCidoEiyGhP1g40OPeFPoQ0HsDLqNIkMCBzZTlRTUMG4b762
+    LYsafRRhdSiBzGHdbAGUHGZ02sJFwJidATjXlSOZsyzMdb+Grls8tJ3GPtYg
+X-ME-Proxy: <xmx:pLwha1W11YUkvPIbEq3PDNEQBkynRFSsA7gWalZ6WR-dslV9jARRFg>
+    <xmx:pLwha1C3q_iQ61g56sKUSk4_ePcc-aY9a1o3IGe3AlKc6Vtrz2UrNA>
+    <xmx:pLwhayfyuRmuAOlm3XO4-A17UIFKEpqjxoDfq6vBX1glP4mLhwJ5aQ>
+    <xmx:pLwha8qXWUUKf8cl4G1XM2-gLZRVFNP92Lkr7QW5pudh9ydKvab_6w>
+    <xmx:pbwha7w6ZTWzEHPb-TiZaLNQ8F_0GYFmxxjqIkB588QaikELXXDs40Cy>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 8BA762C00085; Tue, 15 Dec 2026 17:18:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,40 +115,106 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AjT8BP_GmRjN
+Date: Tue, 15 Dec 2026 17:17:52 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Rong Zhang" <i@rong.moe>, "Derek J . Clark" <derekjohn.clark@gmail.com>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "Armin Wolf" <W_Armin@gmx.de>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>
+Cc: "Vladyslav Karpenko" <karpenkovladyslav227@gmail.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ Gabriele <rocchiagabriele@proton.me>, stable@vger.kernel.org
+Message-Id: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
+In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add
+ simulated PWM control
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 10:55 PM -0500, Alan Stern wrote:
-> Perhaps you could merge this into the newly added
-> USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE flag.  After all, in both cases the
-> effect is to make the host act more like Windows during enumeration.
+On Sun, Dec 13, 2026, at 12:12 PM, Rong Zhang wrote:
+> Fan monitoring and tuning through lenovo-wmi-other is of limited use in
+> practice. Fan channels are hidden unless the firmware provides
+> LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
+> attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
+> constraints from Fan Test Data are consumed as-is, so meaningless values
+> produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
+> Some firmware uses U32_MAX to signal that a reading is invalid, which
+> the driver reports as a real RPM. Finally, the only tuning interface is
+> fanX_target, which common fan control tools do not support, and its
+> 0=auto ABI is somewhat confusing.
 >
-> If you do handle it this way, it would be a good idea to rename the
-> flag.  Something like USB_QUIRK_ENUMERATE_LIKE_WINDOWS maybe?
+> This series fixes these problems and adds simulated pwmX/pwmX_enable
+> channels, so that standard userspace fan control tools can drive the
+> fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
+> provides the usual full-speed/manual/auto modes.
+>
+> Patch 1 fixes visibility of firmware attributes that are reported as
+> supported but return 0 at probe time. Visibility is decided once from a
+> runtime value, so attributes such as gpu_nv_cpu_boost are currently
+> hidden forever depending on the active thermal profile. Prefer a mode
+> that returns a non-zero value to keep the existing behavior, and fall
+> back to a zero-returning mode only when capdata01 reports full
+> VALID|GET|SET support and a valid zero-based range.
+>
+> Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
+> and rounded to the RPM divisor before it is used or reported, and
+> readings above the maximum representable RPM are turned into -EIO
+> instead of being passed through to userspace.
+>
+> Patch 4 keeps fan RPM telemetry available on devices without Fan Test
+> Data: readable channels are probed once at registration and exposed
+> read-only, while channels absent from a delivered Fan Test Data list
+> remain hidden by default so dummy fans stay hidden.
+>
+> Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
+> channel arrays with a helper macro based on a designated range
+> initializer. Patch 6 builds on it to add the PWM channels.
+>
+> The PWM interface was requested in [1]. Patch 1 and the fan reporting
+> fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
+> [2][3], with commit messages and documentation reworked. The rest is
+> new in this series.
+>
+> Reported-by: Gabriele <rocchiagabriele@proton.me>
+> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
+> Link: 
+> https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com 
+> [2]
+> Link: 
+> https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com 
+> [3]
+> Signed-off-by: Rong Zhang <i@rong.moe>
+> ---
+> Rong Zhang (3):
+>       platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
+>       platform/x86: lenovo-wmi-other: Repeat HWMON channels with 
+> designated initializer
+>       platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
+>
+> Vladyslav Karpenko (3):
+>       platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
+>       platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
+>       platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
+>
+>  Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
+>  drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
+>  2 files changed, 297 insertions(+), 61 deletions(-)
+> ---
+> base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
+> change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
+>
+The patches make for painful reading as I wish we could just fix these in FW and not have to go through these contortions. But I can see why they're needed right now as I don't have any levers to pull on.
 
-That's also a possibility, but there are a few things that make me
-hesitant about it.
+It looks like you have dev_warn/dev_info in useful places, so if a future platform that uses this driver gets added to the Linux program we have something to trigger off. Being able to identify the issue during the enablement phase would be helpful (I live in optimism). As I don't have hardware can you confirm that?
 
-First, it wouldn't be fully like Windows: as I said in the cover
-letter, Windows reads the device and configuration descriptors again
-after the strings, still before SET_CONFIGURATION. Reading the strings
-before the configuration descriptors is not something Windows does.
+Code looked good to me. Shame the FW implementation is all over the place.
 
-Second, USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE has already been released and
-is documented as doing one specific thing. Changing what an established
-quirk does, rather than adding a new one, feels wrong, even if I don't
-think it's very likely to break anything. The two quirks also seem to
-address different checks: my controller does not need
-USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE to switch into Xbox 360 mode, and as
-far as I can tell from their commit messages, the devices that use that
-quirk only need the request size.
+For the series:
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 
-Lastly, if another device turns up that needs the extra reads before
-SET_CONFIGURATION, it would put us in this position again. Separate
-flags can simply be combined where needed, as for 2563:0575 in this
-series.
-
-That said, if you still prefer a single flag, I can do that in v2,
-together with the change Sashiko proposed.
-
-Tomáš
+Mark
