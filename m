@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797449711;
-	b=jRNLQfeNLItLA//Cjm1tVFZ3Df4sm8yaZ0uRl+G4M8kxuZg3xJHbUh69nEeZsinfYlIP
-	 ITRDslLcW17lVDGg+nb3ntBcErPbk6n4hgCfsSuDQqeBV2PqPXVBgnTKHiDf/pI6tS3T+
-	 UeyHFuGTCjYkPD8bznmu0GswK5TXEOyujjQ/2Z75Y3+7w0OrlyQEHVHiZQIhXttYSw4Lt
-	 qK7xaD+LC9N3pTqVuCsC1+KVAl+n5lBI55TKLbkaTuHM0vLHp2tmQGasDQNoyUbb/+GNB
-	 RnH/D8IG1IHbXVesv2J6s7hUGpZgoJM1y/SuXTgH97H419+XAwfxfrw8CQzO7/Z0wCg==
+	t=1797449724;
+	b=Q0sf/jUmoSn5TdD2l+xtd2aZF8i+SJWaW9MmElFCOa94hU6FuOD6BqyZGV+z62oifUL0
+	 wfjU9IiwoZZIr6iaUT3y3ea8+AjJ96P2tyNsx8ra25jQoI5TygxcLpJzyxSOF47QEdssG
+	 I3icM0m3+pyKa48xsYcfU5gHagDc7VuDPESBm6zq7C/Pr32pkp4qzck97NlEa4fC7zNEz
+	 6Fzyy/ZsACd7bhkG8R0faV+F2okAxZaaeMinoPVkR+p/Wbe4MzEBcDtt0/hs5mB0YZQAg
+	 X5OF/KQPKwj43vwaQv4iqLeuLQ8pp/QdNA0szw59Uki9CBlOnVjsOxmvrplAeVIfLVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449724;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,67 +26,67 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0rYwa5QRWU7DAoZ3P4LntLR1zZ8+CDa5AShDoy/1Vp8=;
-	b=lqjF1+zgpS6GuboPMRAxceV1NHzh9b5xis+U7nWGyH5Tp34pvgpsIDFnOiDxv99sQtx5
-	 xWT6P38mF+IQvqeEykj3ya8pFBQNBdQ3KHc2dNQxVeBPDgCEjgOiDsE6Y+I8RYfHsEs4W
-	 hvVz9bop9UHaWJ/DEXyWwbfzt6cfIc+FEoyTcW0o9mUHONkmzWbn7LfuC2CYtNCyl6Mlr
-	 NccxZCaLr+W/cLjP6H8X2Euba8Dk0BCoBjGc9lhI6EFb4ZaOKMDmL4bxWyM8Aj/JX/dDz
-	 jDLu7PdTIifwkBUk9ekf/3hYd5EVuzLOzxonlMfPpbx5jEeRrVoiIUYvc/AF9IZcqjw==
+	bh=yjTyiixMHCDeAom8/h8awXUnIBFIyaNahTSlt15qG/s=;
+	b=ptPfLOPiM58SLCixyMqsWhXI2ISI/QV8UmIbhwS+LwhofmMj2vk3EcEOKncoAygkTIY9
+	 10aZZmWughCoEpD+SmoarYqHi367PizIyaerSPiZGc/pdTXIKQ7oTpE8nnx5OCL5vTOOW
+	 Wo+1LGtg+fothuK0HJAGT+2H2PepMU8FPc+sTqOPlxKgs7R7cl2ZHLWel9bIiKMG+2kwd
+	 hFME78F4iwIMIBWnqMtSluZhay74PLJb1mE5XCQ4sW6XUIPafMsafu9T0r5fFnp0B0vzY
+	 lKrvESMQfP4i8yW0aSzU8STna1I63rht5HOpAZMqI5DSvhplnG5wd1DtZ4U4ymTHmQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="x9Z9/mtr";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.44
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012044.outbound.protection.outlook.com [52.101.43.44])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=21PVzFKv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.18
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012018.outbound.protection.outlook.com [52.101.48.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6456606A31D;
-	Wed, 16 Dec 2026 19:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6456606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1126F606A6A5;
+	Wed, 16 Dec 2026 19:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1126F606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=x9Z9/mtr
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=21PVzFKv
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M5niO26WMmlQm+OU/bXPl3xj3hthKGK5hpQIRjkptvfRkppTXWz+A1GrsNIPXKxadl5AzJem3MrDSPBXM8ksu3+VqUTsy1GZeyiNISgZh2Wa3ROnuWmtlBdt0nCS0a59YlzoG4wicbR3SRlarUi9SpPaGiT/Tt++KZzfl0Eehp6GS2YiKXiCB8otFvnLfmMrM5knY42RpiR65g5nxpyr/BZwyXEAv2OPWiQvZGY+p61UCjUXgercN/UnDDq2N4AMDGUYBt7igcdVp7+03K25dYJYAT+IYvAEQQVi9zF8QMhPprlGLxN8IZwN0mZS9hLxZFpXfPYMcZgOS+CPwH2HRA==
+ b=nuRR57nQR58CaB25yaeTTGa33uwdv76hmGE1GCj1xjzyT3ZTq/d2an3F9oVWdyrJi78IcsgrJcv6IESm6cEV/loqCrKSyAiAGxg/TiUmrq2EyjKecknbawT5dGUGOuqCAx6E5IqTF7uK8oFBFR8onMHp3FfIL8Ki0SqV6uUs+Uda8HfQbVBZtzUhhQWJCndrlUh/QqhOzm48nW4iMeQtLDLdnz0L2H/zxfN3QKHofYVb5+cOXMk8blmOcq16HEiXB/ZGvKZLSjMRPaF87fmBO4QrMab3yXeKD1Z8PbNPh1OfZeSO2g8e0gzV/y/TPBDI8hGsJg+I6zqORer9VQMb+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0rYwa5QRWU7DAoZ3P4LntLR1zZ8+CDa5AShDoy/1Vp8=;
- b=JsspMRoqjG4SWaCMIw74WaHHRJbMtNoPzkKR4cNie4Ofxb+SekihXxqeroTO8ZIkOE8EaOI4UueotK0g66YkSQ9Xq9xesVQOusnW7Uv1fCyPK5hd0KrOIiM5erPdqFOQwXZL1iTze8eqrA5armUV6A/ozkFJEb/CTWtB8p5s9fIyhcwMLclG1ClBKSChaRFT5Lm2UeNkUCq7c5rijLELbfZQfm9Rr7vbR61+awZgav5IMeza+/Q3Bp+ZSMmhwFiFE9y2ti+cfsI5hloXP+BA+yGKOtKGfN6DIPth4POT740FjyVtMUFh9WgpUqhGeNmcQtuZyo8dec7GCw+bPXZJzQ==
+ bh=yjTyiixMHCDeAom8/h8awXUnIBFIyaNahTSlt15qG/s=;
+ b=YmzIk532OZQ9LVlu2skxbRqlh3G/yznwouZq09QPKJRD3hdhzpXO8X5BDDjKuRloSIGM7Z0YTAW4d55eWHxPYPQVnpCQ4jTvFhwkHgSt1lIOvPpNR8h5F5M3IdN/W71RbHE+4bsd5/kjRsUEmt4zM/f5WiKOS+DcRwKTX8q7cXXug2WHxRjCXLjZYfjE74WZV9zgLLP9q8TnxYUqf8QdFHUG/u7In3BxcwQX2gb+ovAgIt5ics6B2VWKIokuuRU5V3hMIAf1tEiAhoy2qeMKxfQ1dJ6v2NcyrRKaupK1sS+/zSXoHipnvxY9fHeGydyD6HKBzRuInfoCE8m8YnAARg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0rYwa5QRWU7DAoZ3P4LntLR1zZ8+CDa5AShDoy/1Vp8=;
- b=x9Z9/mtrBJJ56LWPb1VlA8+C9ciJd+70dtaLi5QMoYaTS1F5PbyPIUc/U52MpSGCs7DeV87PMpndNicruqMN9Mn3gzPgXIkV+5PHa5EKmJcXrujSdh6D8nn8VIWwplv4+/YeJhGyPX6zZjxURa+qn5xfOAHnlcDtXyjPttsCkkw=
-Received: from MW4PR03CA0314.namprd03.prod.outlook.com (2603:10b6:303:dd::19)
- by PH7PR12MB6719.namprd12.prod.outlook.com (2603:10b6:510:1b2::21) with
+ bh=yjTyiixMHCDeAom8/h8awXUnIBFIyaNahTSlt15qG/s=;
+ b=21PVzFKv0UiBnBSXk6GYcVFL698a7fwhisiiQhfTE5zHbMjCJID0+IRua/Hmy3BhS5ZbrLLoGCI2r3lZxQPvTlDQxNcpwH831Ngp4yZzo5mg0ERIiiPITqDs3A9SJYd/wnmy4qvmcxgIW/6ZrBzt7LKjtb+eAyOMTBvyRobctnw=
+Received: from CH0P220CA0015.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:ef::35)
+ by CH3PR12MB8911.namprd12.prod.outlook.com (2603:10b6:610:169::16) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 19:35:02 +0000
-Received: from PH7PEPF00000010.namprd21.prod.outlook.com
- (2603:10b6:303:dd:cafe::30) by MW4PR03CA0314.outlook.office365.com
- (2603:10b6:303:dd::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 19:34:54 +0000
+Received: from CH01EPF000BE948.namprd02.prod.outlook.com
+ (2603:10b6:610:ef:cafe::47) by CH0P220CA0015.outlook.office365.com
+ (2603:10b6:610:ef::35) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 19:35:01 +0000
+ 16 Dec 2026 19:34:53 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- PH7PEPF00000010.mail.protection.outlook.com (10.167.243.103) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH01EPF000BE948.mail.protection.outlook.com (10.167.244.196) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Wed, 16 Dec 2026 19:35:01 +0000
-Received: from bmoger-ubuntu.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 19:34:53 +0000
+Received: from bmoger-ubuntu.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 13:34:59 -0600
+ 2026 13:34:51 -0600
 From: Babu Moger <babu.moger@amd.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<bp@alien8.de>
@@ -104,9 +104,9 @@ CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<eranian@google.com>, <peternewman@google.com>
-Subject: [PATCH v8 04/20] fs/resctrl: Introduce kernel mode enum
-Date: Wed, 16 Dec 2026 13:33:37 -0600
-Message-ID: <996ae7ddc1b4c32aac40a93f372fcaf79867c181.1797449633.git.babu.moger@amd.com>
+Subject: [PATCH v8 03/20] x86/resctrl: Add PLZA MSR definition and field layout
+Date: Wed, 16 Dec 2026 13:33:36 -0600
+Message-ID: <5fd23f0fc64a286df3ce12a0a53adb8e2cb32b6f.1797449633.git.babu.moger@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797449633.git.babu.moger@amd.com>
 References: <cover.1797449633.git.babu.moger@amd.com>
@@ -121,130 +121,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF00000010:EE_|PH7PR12MB6719:EE_
-X-MS-Office365-Filtering-Correlation-Id: 246053e4-760c-4803-d436-08df5babad74
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE948:EE_|CH3PR12MB8911:EE_
+X-MS-Office365-Filtering-Correlation-Id: 586b4bc0-feb5-4377-9af1-08df5baba8b8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|7416014|11063799006|56012099006|13003099007|261009223027099003|18002099003|22082099003|260925022911599003|260925021911599003|261022105027099003|260925021311599003|261026140227099003|261028144727099003|261022075727099003|261102123227099003|261021121427099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|376014|7416014|1800799024|82310400026|18002099003|22082099003|10067099003|261026121527099003|260925022911599003|260925021311599003|260925021911599003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|11063799006|56012099006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	jLnFByuMvkp2B6y319WWsi+Sq92eWHb0m8HNFPAWNyW0+mYZ4w2BYdzwLZuzkui4BqQuqNJWy+fU9JZNAnaKjUxS2L8E/F1kPMXBRM47A75DZV6i+Kev78+YUXkefTzbiSfKMbPoYoPGCSqAxJnSh0J7Zmo5/xduxbQI1Mxlh6DpaYI4LuLC7MrFxh/zoD2yFzFYvQiDOA2recR6/ej5mzPeSDf41VRxM690MBQIgkuEEfD+4HLw99b2Mg5o61GSOVl3ZAgHb4bz87M40Atin07Xy95tQJzQ7uqJFLXuMLqpocoGQzLN7BNEqHGP6kl79BIlAxf2/dvdIED8unDTR/JgaBvdjphjS3RT4lZ0DCr7PolnQBiUO6twXeSPKXZ9H3oI9BK5Us6oSoXfXUkY9LoRYACSvhV/p39HFtbO6sy8XOGOEq4qkYhCFXte8n2qAmQ5Dxrg9i3gKvRzl7ypDmayZiprTYmOYE4P0WK/iQRTzdvO8QwoRT8r70IJIRUWuTSL147qo9XUnsglhFtKhEQxbwxLNEk/+/+e7NAyHXxnZ9QpfSpuL40AR5c1V/wrF14LdZCw2MuajO89PUjwlv2aPxaykNNfzn4LJTHzdaL1wh38SzzSKgPsreKG8aIb92mKvhhOsYr/hAnWnTHUZw==
+	QFle45pv+ZkWqP/ITrDrhhswdz3KzfiuB39XDqXcXkKfy/+fkBDz6q4A3QSq9YMSX2Od32pG7eByeh/9fKXMufuYGitQ4T+NtVArLCHnihXD19jxl0eJbyIz4L38S+kO77ulyxrcMSRkBzkJo7OcCS8OgMsN9BpK9WXa/UiLRhzD6F1Su6p+ogES0tglbsZQQC103rVp4lk8CYAQk7fDDWxPiprZbCh/BBqkxDPiZvo0PiLLz0/Eg2nGeJT/BzLU80yp6uwWdFDyP9ncoN9dtb84y+XpxCUTCr0OF5bs5xCrqX0/mQMOMBabyvyrC9tslgYvsZE7JwntFgqcBoo1oXemKSsqSRI3+c2UyqG76UIOMhESo6IMYFNYrt9XjlJsB22/zjegpx57JL4aIUlG86AZJsDdkAXDH3s6zRumBmkXayq6tI/UB1idOvyTcQxUwjaequvPwGqmQiAHuqv86bryx5VrnyRoM7gk0AgSAjj+CQLLzErC3vsyb6dX2H9EqkBAPHaDvAjv6fDgHAABiu8rUs0dIGeEiadaunGCpqAslC868MtwKk0I627YQykpO2bB+uKo0NiBBV2vtAhnSgZoxGNeGq/kXUxDlbxYj1BhvViT7RIQ4IY2Uw2qXIqAVHjaLw5zOhilPgNB7r8iEg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(7416014)(11063799006)(56012099006)(13003099007)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(261022105027099003)(260925021311599003)(261026140227099003)(261028144727099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(376014)(7416014)(1800799024)(82310400026)(18002099003)(22082099003)(10067099003)(261026121527099003)(260925022911599003)(260925021311599003)(260925021911599003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(11063799006)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	zI8hOUg8H4bmrAk4maHG96bjGtWc7zmz4kM9LRhT+xTMuX7Z7vJ0cB8FOp6doSbDlIG/S2+s+8fieBrJUM/+3r0cQekLXzuq2M/A4jROgmhb6sM9oAMMF8pvHLh6CPQlk7Pb9L7FPDcp9fL5xq6jvCg31CR0j2d7Z1zRt1Sd7tITQNFVMVrSSnUvxjRL/diaVuuQT3v9D62hszeV3AULH2HIB2JK9YboILz2XpmoeyWQvan677Nl97qTZDmHnpnT3xxERYLFjAPbIiMbS0D4ub7dsiJ0a5xtlvFWzYOhUhSR0qAG7kEIfX2Sl3QY1ursDZW11ZZsdFn1ezH4TlOZFB0dFCGbgBOrDT7XFfYx5W5NDDt3/lw+BwqtnbucLHSIhuZyPG0GViuwgzqXeRZ7790lOOIxUhXyrsDYpabCHmODIetBGJiNZRM6CI2IWbsd
+	/G6vvPeQG+CIv4mqtmaUw5TvGh5onCS0dneGl2ypb9F4RVhGBM3Jp9MlHFbaNxENuOFuzNaNYRkMnOFNgNh3HEUs4GTz7I8ARQ8sHBL+Do6cXAS+QUxwOc8GYfW4YPZmbq0SohKTz6KF1N9oqcQiFe+zKl7xiLKId9luxgJB0xLWRvgoRInGrZTINaJr8QCnuYYCh036iqY9DGgj5l17AnMBPTBx2YI0afRWUFC3OEAXM2l8qSmbko00LjyAJwDMWSOKL0w70354u3KbG10lvvIbKzfhGpBgC/ilgOG3wQQlkh5R77oMM+7zbkOo76KfSHvUxpm5a4MqCHNlc9B+uFnKmAaqjvqi2o5LmkD8wGoUdHIPgshS/UbemShTnHk8R0nhaL4jzZc9UKnZyH7emugfcurPeByWh6P/Qoxy9YC2M2LdZX/a8H1naCRaElWS
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:35:01.6341
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:34:53.7537
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 246053e4-760c-4803-d436-08df5babad74
+X-MS-Exchange-CrossTenant-Network-Message-Id: 586b4bc0-feb5-4377-9af1-08df5baba8b8
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH7PEPF00000010.namprd21.prod.outlook.com
+	CH01EPF000BE948.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6719
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8911
 
-Kernel work need not use the CLOSID and RMID of the user task on whose
-behalf it runs. On x86, Privilege Level Zero Association (PLZA) enables a
-CPU to use a different CLOSID and/or RMID while executing at privilege
-level zero.
+Privilege Level Zero Association (PLZA) enables a CPU to use a different
+CLOSID and/or RMID when executing in kernel mode than those used in user
+mode.
 
-Resctrl needs common definitions of how kernel work is managed so that
-architectures can advertise the kernel modes they support and user space
-can query them and select the one to use.
+PLZA is programmed per-CPU through MSR_AMD64_PQR_PLZA_ASSOC, which contains
+the kernel mode CLOSID and RMID, an enable bit for each, and a bit that
+enables PLZA on the CPU. All fields except the PLZA enable bit must be
+programmed identically on every CPU in a domain.
 
-Introduce enum resctrl_kernel_mode with the behavior of every system today
-and the behavior that PLZA supports:
-
-- RESCTRL_INHERIT_USER: Kernel work uses the CLOSID and RMID of the user
-  task. This is the only behavior available today and remains the default.
-  Naming it allows it to be reported and selected again after another mode
-  was in use.
-
-- RESCTRL_GLOBAL_ENABLE_PER_CPU: All the kernel work uses the CLOSID
-  and/or RMID of a single resource group, which may also have user tasks
-  assigned to it. The mode can be enabled or disabled per-CPU; on a CPU
-  where it is disabled, kernel work inherits the user task's CLOSID and
-  RMID. This is the behavior PLZA supports, but the mode is named for the
-  behavior so that any architecture that supports it can use it.
+Make the register and its field layout available in preparation for resctrl
+support of PLZA.
 
 Signed-off-by: Babu Moger <babu.moger@amd.com>
 ---
-v8: Changelog update (Reinette).
-    Addresed the feedback from sashiko.
-    https://sashiko.dev/#/patchset/cover.1794437052.git.babu.moger%40amd.com?part=4
-    Added documentation for @RESCTRL_KMODE_LAST.
+v8: Rename MSR_IA32_PQR_PLZA_ASSOC to MSR_AMD64_PQR_PLZA_ASSOC and all its
+    references.
 
-v7: Changelog update (Reinette) with minor changes.
-    Code comment update.
+v7: Updated changelog(Reinette) with minor changes.
+    Minor code comment update.
 
-v6: changelog update and code comment update.
-    Renamed RESCTRL_ASSIGN_GLOBAL_ENABLE_PER_CPU to RESCTRL_GLOBAL_ENABLE_PER_CPU.
+v6: Updated the code comments to match general format (members first and
+    details after).
+    changelog update.
 
-v5: Collapse the two global-assign modes into a single
-    RESCTRL_ASSIGN_GLOBAL_ENABLE_PER_CPU value. Update the changelog to
-    match the enum names and descriptions in the code.
+v5: Sashiko reported:
+    https://sashiko.dev/#/patchset/cover.1783461016.git.babu.moger%40amd.com?part=3
+    Fix the union truncate issue on 32 bit systems by using u64.
+    Updated the changelog and code comments.
 
-v4: Updated the changelog to be generic as possible.
-    Moved the enum resctrl_kernel_mode to include/linux/resctrl.h.
-    Updated the code comments to be generic.
-    Removed resctrl_kmode_cfg from the code. This definition can be fs
-    specific only and architectures dont need to know.
-    Changed enum name to resctrl_kernel_mode from resctrl_kernel_modes.
+v4: Re-wrote the changelog and code comment.
 
-v3: Removed resctrl_kmode definition.
-    Changed the kernel mode definitions to enum resctrl_kernel_modes.
-    Used BIT() to set/test the features.
-    Added details to changelog.
+v3: No code changes. Patch order changed. Improved changelog.
 
-v2: New patch to handle PLZA interfaces with /sys/fs/resctrl/info/ directory.
-    https://lore.kernel.org/lkml/2ab556af-095b-422b-9396-f845c6fd0342@intel.com/
+v2: No changes. Just rebasing on top of the latest tip branch.
 ---
- include/linux/resctrl.h | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ arch/x86/include/asm/msr-index.h       |  1 +
+ arch/x86/kernel/cpu/resctrl/internal.h | 49 ++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
 
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index b6b4519a5190..3e2da56427a6 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -716,6 +716,31 @@ int resctrl_arch_io_alloc_enable(struct rdt_resource *r, bool enable);
-  */
- bool resctrl_arch_get_io_alloc_enabled(struct rdt_resource *r);
+diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
+index 82182af9140f..406b5bac26f8 100644
+--- a/arch/x86/include/asm/msr-index.h
++++ b/arch/x86/include/asm/msr-index.h
+@@ -1308,6 +1308,7 @@
+ /* - AMD: */
+ #define MSR_AMD64_MBA_BW_BASE		0xc0000200
+ #define MSR_AMD64_SMBA_BW_BASE		0xc0000280
++#define MSR_AMD64_PQR_PLZA_ASSOC	0xc00003fc
+ #define MSR_AMD64_L3_QOS_ABMC_CFG	0xc00003fd
+ #define MSR_AMD64_L3_QOS_EXT_CFG	0xc00003ff
+ #define MSR_AMD64_EVT_CFG_BASE		0xc0000400
+diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
+index 729ba81e7c19..90f7107056b8 100644
+--- a/arch/x86/kernel/cpu/resctrl/internal.h
++++ b/arch/x86/kernel/cpu/resctrl/internal.h
+@@ -228,6 +228,55 @@ union l3_qos_abmc_cfg {
+ 	unsigned long full;
+ };
  
-+/**
-+ * enum resctrl_kernel_mode - Kernel modes
++/*
++ * Privilege Level Zero Association (PLZA) is configured via
++ * MSR_AMD64_PQR_PLZA_ASSOC.
 + *
-+ * @RESCTRL_INHERIT_USER:
-+ *     Kernel work inherits the CLOSID and RMID of the user task.
++ * @rmid		: RMID programmed for PLZA.
++ * @reserved1		: Reserved.
++ * @rmid_en		: Enable RMID for PLZA.
++ * @closid		: CLOSID programmed for PLZA.
++ * @reserved2		: Reserved.
++ * @closid_en		: Enable CLOSID for PLZA.
++ * @reserved3		: Reserved.
++ * @plza_en		: Enable PLZA. When enabled, PLZA applies to the
++ *			  given CPU.
 + *
-+ * @RESCTRL_GLOBAL_ENABLE_PER_CPU:
-+ *     All kernel work uses the CLOSID and/or RMID of a single resource
-+ *     group, which may also have user tasks assigned to it. The mode can
-+ *     be enabled/disabled per-CPU, all online CPUs are enabled by default.
-+ *     When the mode is disabled on a CPU then the kernel work on that CPU
-+ *     inherits the CLOSID and RMID from the user task, effectively the
-+ *     kernel mode becomes RESCTRL_INHERIT_USER on that CPU.
++ * MSR_AMD64_PQR_PLZA_ASSOC must be programmed on every CPU in a QoS
++ * domain. Each domain supports a single PLZA CLOSID and/or RMID, and all
++ * the fields except @plza_en must be programmed identically in a domain
++ * to ensure consistent behavior.
 + *
-+ * @RESCTRL_KMODE_LAST:
-+ *     Alias for the last valid kernel mode.
++ * CLOSID and RMID selections are controlled independently. When PLZA is
++ * enabled (@plza_en = 1), CPL0 uses CLOSID and RMID values from
++ * MSR_AMD64_PQR_PLZA_ASSOC depending on the corresponding enable bits.
++ * When PLZA is disabled (@plza_en = 0), the CLOSID and RMID are always
++ * taken from MSR_IA32_PQR_ASSOC regardless of privilege level.
++ *
++ * - @rmid_en = 1: use the RMID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
++ * - @rmid_en = 0: use the RMID from MSR_IA32_PQR_ASSOC.
++ * - @closid_en = 1: use the CLOSID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
++ * - @closid_en = 0: use the CLOSID from MSR_IA32_PQR_ASSOC.
++ *
++ * This allows PLZA to override only RMID, only CLOSID, or both. If both
++ * @rmid_en and @closid_en are clear, the effective behavior is the same as
++ * when PLZA is disabled, with RMID and CLOSID used from MSR_IA32_PQR_ASSOC
++ * irrespective of privilege level.
 + */
-+enum resctrl_kernel_mode {
-+	RESCTRL_INHERIT_USER,
-+	RESCTRL_GLOBAL_ENABLE_PER_CPU,
-+	RESCTRL_KMODE_LAST = RESCTRL_GLOBAL_ENABLE_PER_CPU
++union msr_pqr_plza_assoc {
++	struct {
++		u64	rmid		:12,
++			reserved1	:19,
++			rmid_en		: 1,
++			closid		: 4,
++			reserved2	:11,
++			closid_en	: 1,
++			reserved3	:15,
++			plza_en		: 1;
++	} split;
++	u64	full;
 +};
 +
-+#define RESCTRL_NUM_KERNEL_MODES (RESCTRL_KMODE_LAST + 1)
-+
- extern unsigned int resctrl_rmid_realloc_threshold;
- extern unsigned int resctrl_rmid_realloc_limit;
+ void rdt_ctrl_update(void *arg);
  
+ int rdt_get_l3_mon_config(struct rdt_resource *r);
 -- 
 2.43.0
 
