@@ -1,114 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397219;
-	b=T84MTgtTV3N9KmQg61tqVdAIoT0ilE4N5iOrBd9cyPHB30CJ8GVCTzP0qn/fTdWeFvMJ
-	 K52wmA1XxFdFyJkAHm5qIslp4Z0Ws8yzknhLMG3Sg+2MF2V/Kd+UEFrSPS/s3+aLvLA+l
-	 Hvt+ve/5wb1JoSbeeBj22u6NfbVan4kj1lUSmNyh4N/s//hVSJ3gmBHLheqlOrjLW18cf
-	 nlsKHFpq0AeGfV0Bz2zUEyVlKpOHzggM/71seUOf1TmPqltWk+ipuzfSGi8ODEntsoEo5
-	 tHlOHtphMgeRnfj94YN2p28D3xmdTl1pusW6fmBn05DeLfnC0AVDMm3T2J8dqJst1bQ==
+	t=1797400357;
+	b=HWK9MSUm5auaL68hTpERhdtypjB8kV4lDrVziVApxOcGQG2Y1Ig7QZjW6yUPN10bIMTo
+	 PB0Ms5zJFJ/BzF59Yl+GqLSNQFMNomwYVW5bjEthEPn6dw0kv1vycgVurYfIFu/057/k8
+	 n0YX6F5Pms1PjabrLIkyE1lwq4WaevbGifYacX7JkJ9+RF2gAEN6xzHmDH3hzNoNquwFK
+	 qJBWIzM48D5oQAdsqFrPYO06/4EwIvpTn6LcXXlKLCwMTturL9nv81f49CL3IoVQyawzT
+	 RJ2k1eUlq1qQfyWxFlHNuBqJxbK86zRvkELiY3yFeDAA56W/G3QJxDR97yJsS8obhAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-	b=1UbNB6sUiBOkBFvJa3t0bGiDmkUcKcfsEsmvH3prxte3/Q2v6w2uDuVy+64XZBNWCDjk
-	 UV//R999vgy2jVrebyO1xxU+LryE5LPZ+tSDa81Xvr3HihKcx62EK2dxqDJQSEj5ThfBF
-	 toSKk46BIt6PVHSMtZKevSCYHb0i7BuQ2dJi10VFKo8kjyoUYunYCE18kXBdllUqkV+xK
-	 Lbg54Yp/H/0KD4bLSGfmy6z22Gj9++t6NL/kjRHK/doJEAWSMJ+x81pcMZaVvsJt3d7J3
-	 DKuqQOCX8gnJ6fvCeB2fhd7npVyLc/f3i6uS8Cnp161/jwF5c+7fWCKK8UsEFOkIv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400357;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EZacpOOAfZSAwT+xPV43v8sLA0V8X6qx3RiVZZHp84A=;
+	b=hu4cwrtDZjSkIwvIuSrtqVy9bEJM5OQWbMzWucRr5F/hvGIXON7xTQOFDC1i4gRGkU7e
+	 nPaX+3KqzWacraEO43ka2S3kRqDZ3hReXWZ+pP4ZVzRDo2be7ewTdSkGo/sWr6yQdRgNF
+	 LCaq5LzSbsNsrWuVLMMnDWTO87tgbV+omR3ffeH/Ioml0JIWrjshs9H/ZbBb2OgX6MlJ8
+	 bfIQDiE/9CcwE7a67xq4gLBIi/iw9eQKQdAmjmX1sRtTGuRktDHvZ/2aDy331vtQC10z6
+	 Rx6vv/UuEcnmUeDkZpFXbpMiAX4B0Yx+Hs7hViZosPsBUqPmWw7rHTZtvOX/pYeYR2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s;
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gNd63igU;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC23606A326
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 05:00:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC23606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C947D606A31D;
+	Wed, 16 Dec 2026 05:52:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C947D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f04b691931so526893e0c.1
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 21:00:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797397218; x=1798002018; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-        b=hZ2txz7ssUGDxfNsebWB55qH6uelE3Pr9UTivW6+KVHAcDdluitCVFbr6C4b9OzXns
-         ir01wZwajVLgio8hYV8cVXKqDRBIo5fUDd9RekoHjOt7TJSVP0+PoO61KE/FzyKMUdl+
-         r9hod+RB1gXhCJVmEivR9FMgce0UJ7Y9gAL/XJuA3wmn8iEBadWYK3YL4+B6DTX+zIct
-         Av5KGu7xqmI2vBz9P8oePeuSmG0GxjHKxT7f7uKenJyaMew/R8XkikiN6ge0qK42MVs6
-         2Yts77iOnoqUAWLyhJRTgjyulI8RYcvXTSEIgd/xEqPDrgwYfYfMtDFfrmpxoidi/8rh
-         9TlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797397218; x=1798002018;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
-        b=rmI9kn5xZiqPLoAoXyhTBbGG3VwLEFMzDTsaAnC4oPYB0Jksba2t1nUH3j2C4W0u2u
-         YA5jg3Es4J1j69FqmSYmPQKHG3a5/NdQvsgYCZlb9ioqMQ/FrYnWnfHKyc2MPTsAeMWf
-         ByZHN8JZBU9PsSQZo4D2XvN8QBCRIeQBtL2W9Aoaau4ReMXJ8dB6G86vnQB57iUX8ozy
-         gL60XJVHqAqj9S/HseWtp3N7Egr7P+LSPNDH+AeE3Bi+A5SLREDzX5BxlhX2Sn+KGWuU
-         kLf0dFgdPo53kup6aKjUXqEhi5wCb5aRvbBV+SFELo1SJCcTrsnCAds6jcKQYE7o8g2n
-         kiVg==
-X-Forwarded-Encrypted: i=1; AL+hErG8x+cZk4nAYCLTLq65glCPwlgntIZmwtC6JPGtgm6LV3b8+M5yXRHwFikm2UShg1RnGIVL7aqOhkI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDN724g9gFitKH5tbX5ec6wrCYSKhSMO4lo22xYm1apGW2mCkD
-	AaIhVlDgkBkp/QTauC2A8n/Oi1HMTnuOsK7Tm0rW3s9W/CbQ01XjsKQV
-X-Gm-Gg: AZFdTZf4qBNJmDF98dyPJ4Vl+JFxoptSyXGrqrQVZKMZqsVCGKbryL8x9XknPs7/aRs
-	yvlVo+Q3Eotbcb3H6sYm/MUdn5qwWJg9NsQvFxZASa8sq8vZSILnaK2Z0OV4ypsS2CtEPaEKVaI
-	PgZkWut8FZ698XBZD/lzuJeShlO0RKrE90D+5UzBvXscIun8UbwjuzHGWXzS7qIQwAjFfe2TLHv
-	N5CoVba1oeRPkljwU/Fniv+gUN80j1YVUpbWxz40qbpyyb7+WaRq8gZCN4LdPksFX4bREIuluhn
-	XtweLalt3cko8cQ1IWVYspNIhjs5yLwEc4Y4C1xYp/IAzkL1Pk0xrnLPi5eIkqv4X1My/4NviEn
-	txgtsjFQLLM2rFfAe/BmwaVIIo092+CvAM+R+yEavGWiQjspCRWKkCJA37c030iVMR+sksWZOuv
-	gqLJ4lmxdcWaCAULUmPP2NZhX8P6SE+CzE4lfQhg28HFlWs4dmSrW4dbg/l9HO8PrvItx0ayc/t
-	sh6arhX4SViqGpguNul9t47QebBMbL8W8EO2iZfUzIU7/UbKetX7JLC7OSqN8FK9kl7IZ41m2eT
-	emhyv50RoiD586cCULv83kj4GUkyW+SvHHk9ROTHdm9vHliSehwIpYZSRbf/Z+mxHaDB+wJoo6y
-	N9Kyy/3QzDPyHU3+rvNobzd3Q3rRj/6/bZPDHndO0AoX+6Xt25qS/cag3
-X-Received: by 2002:a05:6122:3113:b0:5f0:3ce7:832d with SMTP id 71dfb90a1353d-5f1adcef952mr361969e0c.22.1797397217841;
-        Tue, 15 Dec 2026 21:00:17 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1ab0e5c5dsm519517e0c.6.2026.12.15.21.00.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:00:16 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 20:59:15 -0800
-Message-Id: <DNLW468JDIFA.1WY25HFR76SKA@gmail.com>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
- module BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, "Andrii Nakryiko"
- <andrii.nakryiko@gmail.com>
-Cc: <bpf@vger.kernel.org>, <linux-arch@vger.kernel.org>,
- <linux-debuggers@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-kbuild@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-modules@vger.kernel.org>, "Aaron
- Tomlin" <atomlin@atomlin.com>, "Andrew Morton" <akpm@linux-foundation.org>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
- "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel Gomez"
- <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
- Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen" <samitolvanen@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Tony Ambardar" <tony.ambardar@gmail.com>
-In-Reply-To: <8733ry3tz5.fsf@oracle.com>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com> <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com> <875wwz4oxu.fsf@oracle.com> <DNII7QHCS1SP.3BDHHU8GJL9WX@gmail.com> <8733ry3tz5.fsf@oracle.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gNd63igU
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797400347; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=EZacpOOAfZSAwT+xPV43v8sLA0V8X6qx3RiVZZHp84A=;
+	b=gNd63igUCByThscqss/YF8CZDZNkaq0nV1WPiVoo7l7ZXvENOtDO5GjJ/uv5W8pvrYYbf+tfTPe8Ib+qxX8+yMF34itBQJWOKqFnb7SH9LJa+5HEAQAkHDgwjE1VAJ0IlQPpNzWaqWfNkhAAMKSkdf6iOM9eVI0MiHEdeprNI2g=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XHWubU1_1797400346;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XHWubU1_1797400346 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 13:52:27 +0800
+Date: Wed, 16 Dec 2026 13:52:26 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	"D. Wythe" <alibuda@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>
+Cc: Simon Horman <horms@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org, hidayath@linux.ibm.com,
+	pasic@linux.ibm.com
+Subject: Re: [PATCH net-next] net/smc: make the SMC-R LLC wait timeouts
+ configurable
+Message-ID: <ayInGvnFa-SpqxJA@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261215053429.28527-2-mjambigi@linux.ibm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,15 +73,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215053429.28527-2-mjambigi@linux.ibm.com>
 
-On Tue, Dec 15, 2026 at 05:16 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
-> That sounds good to me. To sum up what I'll do for v2:
-> - Put globals into main BTF, with a boolean Kconfig default n.
-> - Drop DATASEC from the main BTF.
+On 2026-12-15 11:04:30, Mahanta Jambigi wrote:
+>The SMC-R LLC waits are hardcoded: the CONFIRM_LINK exchange that
+>confirms an additional link waits 5 seconds and all other LLC exchanges
+>2 seconds. On a busy fabric, or when the response is delayed beyond 2
+>seconds (for example, by an intermediate virtualized environment), the
+>wait expires before the response arrives, and the caller then deletes
+>the link, or declines the connection and falls back to TCP.
+>
+>Expose both as per-netns sysctls, keeping the current values as defaults
+>and allowing them to be raised to 30 seconds. The flow wait, which uses
+>ten times the steady-state value, is capped at 90 seconds to stay below
+>the default hung-task threshold; the client's first CONFIRM_LINK wait
+>uses twice the steady-state value. A link group samples the values when
+>it is created, so a change applies to link groups created afterwards;
+>the values are used only on SMC-R link groups. The CLC handshake runs
+>before the LLC exchanges, and after a failed LLC wait the server's
+>DECLINE is already queued when both peers use the same value, because
+>the client waits twice as long as the server. Log a rate-limited warning
+>when a wait expires, naming the link group, the expired timeout and,
+>when waiting for a message, the caller.
+>
+>Tested on SMC-R links with the default values and with
+>smcr_llc_wait_time=10: a 5 second delay on the RoCE path made the SMC
+>connect fail at the default value, and the application fell back to TCP;
+>at 10 the connection was established as SMC-R. The timeout warnings were
+>exercised by delaying and dropping the RoCE path.
 
-All makes sense to me.
-Just double checking that you're not removing
-.data..percpu DATASEC.
-Only dropping your new DATASEC.
 
-Send it to the list asap. The merge window is days away.
+Hi Mahanta,
+
+I agree making those timeouts configurable provides more flexibility.
+
+However, I doubt whether a fabric with such delays is still suitable for
+SMC. Have you seen such cases in the real world? And even in those cases,
+would enabling SMC still be beneficial?
+
+Best regards,
+Dust
+
