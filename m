@@ -1,47 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408688;
-	b=h8gTPSGE9Ir9GsMTr/gsXG5IO1l4WdDzUwSQqmDwtChBvryl4slYAAzJ53PeIzgR5rcp
-	 D/UvRwvzfL4NRD2x9gw2d7aNwLXlS/dkUX7xt2Av/5HnmWEqFQpEHLJBnLIDjq1E5WemF
-	 B5FJ9c4zSf+2TxFJyNXQ6wkVR2M0KI05SoZy/lZ8ENJ/s4smgotNICHQ+F5Uo1pDvquio
-	 /V+BMNHsbYNwDb3wCIeSfeUjgZVtUnNWXV5EffEN8SBqZQZhAJEBjAmrwzC/taVCC8QbX
-	 /Z2zh5nOiJxzjYURjoExvNaRhvqcwdHj+yJoTM89a1P6P5nltGWFLfAbC5tCCyAbwYQ==
+	t=1797409112;
+	b=32GEquJP78+ajNBIvR26IC+WAMNfM7zGN0UZipITcL4aLqnf4/aVDaiYjrmkxn2gGs43
+	 Ov26mBpztW8sJpHvZvjbGNcClnRDwTo/d3gtjVLiqRUCskiNFZG2vJOqipTASREaR+P9q
+	 DDer+78OB2ToEgtffsOaN4XrNja0OUTvlib5iW5ocXnWTV4RQjcCf8Re+Hz15boKURGU3
+	 iOy1QxhrZjXpKuX+fHfBIbsSE17aBq7YK/6s74/kGFzz1PozyU9hwjSjD0Zd970/xjMNt
+	 co6h3ct236W4t6WldgS1Jm1ma0jbIqIhKqhPGMs4bWbLqajP8hqe6QzbF1IlxCPEIpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408688;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KAVWbhmMlx4m0JRzFDd/eWr7LPula4fBSuNq2tmCg/k=;
-	b=UZm/xL0RO3NMSWsf1alfMyjK2LAzNovVkXh5Nuf++uihELZEynBGsLbCYAQrqZT+XVQS
-	 g00IsC65C+wavXENyGPiDusNwovSlDU2+j54EdC22FM4TmtLF6VFwOkw1BBjCkxPK83x5
-	 FAM0nldnWlqyXm+wWeT0BDaTqwVOporBT4K4c+tjAa2SsaRJ7U5sSQ5dfRrW485FgFjL0
-	 mGdEQaxbRDASCdlmKLMf7Nx8fdN7SZu3KJLeifkYv6WlGGDbor/UoPCp0PdfHioqGEer7
-	 4x/uhnznGjEFFKb5WQoG8tLzlIuSlCRHt4aJu69JRfkDb9f7b2bsDJhze6EvKg7mqPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409112;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YiAT8l0CaVtIdzORzIejUoV8AZX9vrsfY1MEpSrV6/c=;
+	b=t3n6zJlvHgPrrqffGCtsckGPUqPjIKfQhg7XMvs/mPwTcWjmG4QDYsoGE5DbFk3ljUb8
+	 HE3CZRSR1ePCw4Bw4JuXi6jT48rYkRC1/x3H4WMFvvexV/t1tytQsmDQVGefzujM/Drlt
+	 0CUWkaQxHj505zn4pNJk7qxCtM+LR3m8h3jeaCOb7+ThEFojMMM2+G8Gaf/cy2Kohq/1z
+	 9vIEja8FB4jhg54nhxGf1o9nowBHzXOuxkNW8jGFW/PnSJ5MuPPohy3R8ZWTn4nEEaeQn
+	 E2yikC3Aa9JVZo8XFKGsAJyuQ7Mb1Uf0rrnvvzI8hQsBvGpZtyMxYwjgSJ7TGzCg5xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIgA2mfg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqH79nWT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31F;
-	Wed, 16 Dec 2026 08:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2931606A31F;
+	Wed, 16 Dec 2026 08:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIgA2mfg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431A91F01562;
-	Wed, 16 Dec 2026 08:11:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqH79nWT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239371F00936;
+	Wed, 16 Dec 2026 08:18:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408688;
-	bh=KAVWbhmMlx4m0JRzFDd/eWr7LPula4fBSuNq2tmCg/k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jIgA2mfgScQYf7n5stpR5coivAttFJBEG/FMOAxWxEw83n+4ZF1N3sQdTAlKDQ+CA
-	 YjKtGtTgB9kSobPyLLhhbUrJ11HCdBuyFoaN/OLIVuWFM+sySc2iUqxIOkAlSY7zRr
-	 jQJzyB7m+/TaC3IZzuHs5ZMH3BykuPvpAxRW+4VI4gW0cMnE9NGVaUjjAJKvI4kjrJ
-	 yaLOsfw4Vmr69rRcCpUpwMfriou6KC1zrW85QXdJOl3pRgoCELlMcvLIVb2iFZhutl
-	 zFTu4TgyfwsIyoJYYcIAtc7njq0Vok3b8iw4jxd3o7FtCRGmS8LGP+rJdg+PLsDkJL
-	 MvOeqcNIQ6zfw==
-Message-ID: <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
-Date: Wed, 16 Dec 2026 09:11:22 +0100
+	s=k20260515; t=1797409112;
+	bh=YiAT8l0CaVtIdzORzIejUoV8AZX9vrsfY1MEpSrV6/c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZqH79nWTDggTVydUHAB6xVkPdgo5SuQHftaOkrpCvokDGm/l5zRvCXRASL4E4vj9j
+	 8zEPecuUGL2LLjHCoMUHWieY1NRw1uaKX6gWPDA3tLFvIXaMW57Sd04tmNIQsDrGIM
+	 JUuJB5plIkyq+zpWaUd1KSW/ZbXUCwzuhsXmWJcjGCvqs2bow1/IqZFkWu1gbst5An
+	 5dQKlyDUmHX1f7WG6WMzqrM9gEmt/c60TW6044+7U9UK6cyLH72HDMjlChfX3iPgn7
+	 Y2loIDMpxbh4oy3ADMrSq9CkULhJtqNC1zGXZvOHzjFpAsj9hccMeEOOPllXz/kcwZ
+	 7ET58AlFBV0/Q==
+Subject: Re: [PATCH net-next v2 1/3] net: bridge: mdb: notify switchdev only
+ when a group is joined or left
+From: netdev-bot+sashiko@kernel.org
+To: admin@wizle.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
+ idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+Date: Wed, 16 Dec 2026 08:18:30 +0000
+Message-ID: <179740911063.3136.2634593883013992242@kernel.org>
+In-Reply-To: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+References: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,160 +66,191 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and
- homa_peer.c
-Content-Language: fr
-To: John Ousterhout <ouster@cs.stanford.edu>
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com,
- horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org,
- bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
-References: <20261215214635.67984-1-ouster@cs.stanford.edu>
- <20261215214635.67984-6-ouster@cs.stanford.edu>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261215214635.67984-6-ouster@cs.stanford.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi John,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 15/12/2026 22:46, John Ousterhout wrote:
-> Homa needs to keep a small amount of information for each peer that
-> it has communicated with, including information about the peer itself
-> plus routing information to communicate with that peer. These files define
-> the peer-specific state and provide functions for storing and accessing it.
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-(...)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
-> new file mode 100644
-> index 00000000000..3cab50e0a40
-> --- /dev/null
-> +++ b/net/homa/homa_peer.c
-> @@ -0,0 +1,699 @@
+- [High] The series claims that switchdev's MDB additions and deletions
+  now pair up.
+- [Medium] After this patch a port group's switchdev addition is sent
+  exactly once, when the group is created, and nothing ever re-sends it.
+- [Low] The patch fixes a real, user-visible bug but has no Fixes: tag
+  and no Cc: stable.
 
-(...)
+--
 
-> +/**
-> + * homa_route_get() - Returns a homa_route object that can be
-> + * used to communicate with a given host over a given socket. Indirectly
-> + * provides access to a homa_peer object for @addr.
-> + * @hsk:        Socket where the peer will be used.
-> + * @addr:       Address of the desired host: IPv4 addresses are represented
-> + *              as IPv4-mapped IPv6 addresses.
-> + *
-> + * Return:      The homa_route associated with @addr, or a negative
-> + *              errno if an error occurred. On a successful return the
-> + *              reference count will be incremented for the returned object.
-> + *              The caller must eventually call homa_route_release to
-> + *              release the reference.
+net: bridge: mdb: notify switchdev only when a group is joined or left
+
+This patch stops sending switchdev MDB additions when an existing port
+group or host join changes. Those changes are a replace, IGMPv3/MLDv2
+source or filter mode changes, the group timer switching to INCLUDE, and
+block/unblock. They now go to user space only, through the renamed
+br_mdb_change_notify(), and a netlink replace keeps the offload flags the
+port group already had.
+
+Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+
+> DSA counts the MDB entries of CPU and DSA ports, and an entry added
+> more often than deleted stays there for good.
+
+[Severity: Low]
+This describes a leak that the network can trigger. An IGMPv3 report that
+changes the source list takes this path before the patch:
+
+br_ip4_multicast_igmp3_report()
+  br_mdb_notify(RTM_NEWMDB)
+    br_switchdev_mdb_notify()
+      switchdev_port_obj_add()
+        dsa_port_do_mdb_add()
+          refcount_inc(&a->refcount)
+
+Should the patch carry Fixes: tags, and maybe Cc: stable, so backporters
+know which kernels are affected? Possible targets are the commits that
+added the IGMPv3/MLDv2 change notifications, the MDB replace support and
+the DSA MDB refcounting.
+
+> diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
+> index be65976c2f32f..783551842abec 100644
+> --- a/net/bridge/br_mdb.c
+> +++ b/net/bridge/br_mdb.c
+> @@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
+>  	__br_mdb_notify(dev, mp, pg, type, true);
+>  }
+>  
+> -void br_mdb_flag_change_notify(struct net_device *dev,
+> -			       struct net_bridge_mdb_entry *mp,
+> -			       struct net_bridge_port_group *pg)
+> +/* Switchdev learns only that the host or a port joins or leaves a group, so
+> + * that its additions and deletions pair up: its MDB object has the MAC address
+> + * and the VID only. Other changes of an entry go to user space alone.
 > + */
-> +struct homa_route *homa_route_get(struct homa_sock *hsk,
-> +				  const struct in6_addr *addr)
+
+[Severity: High]
+Do additions and deletions really pair up once (S, G) entries are host
+joined?
+
+br_multicast_sg_host_state() and br_multicast_star_g_host_state() copy the
+(*, G) host join into (S, G) entries without telling switchdev:
+
+net/bridge/br_multicast.c:br_multicast_sg_host_state() {
+    ...
+	sg_mp->host_joined = true;
+}
+
+net/bridge/br_multicast.c:br_multicast_star_g_host_state() {
+    ...
+			sg_mp->host_joined = star_mp->host_joined;
+    ...
+}
+
+Other paths still treat that flag as a host join that switchdev knows
+about. br_switchdev_mdb_replay() queues a HOST_MDB add or delete for every
+entry with host_joined set, (S, G) entries included:
+
+	hlist_for_each_entry(mp, &br->mdb_list, mdb_node) {
+		...
+		if (mp->host_joined) {
+			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
+							 SWITCHDEV_OBJ_ID_HOST_MDB,
+							 mp, br_dev);
+
+__br_mdb_del() also sends a HOST_MDB deletion for an (S, G) host entry.
+br_mdb_del() has no check like the "Groups with sources cannot be manually
+host joined" check in br_mdb_add():
+
+	if (entry->ifindex == mp->br->dev->ifindex && mp->host_joined) {
+		br_multicast_host_leave(mp, false);
+		err = 0;
+		br_mdb_notify(br->dev, mp, NULL, RTM_DELMDB);
+
+br_switchdev_mdb_populate() maps (S, G) and (*, G) to the same (MAC, VID).
+DSA refcounts that key on the CPU port for host MDB entries.
+
+Take IGMPv3 with DSA user ports P1 and P2:
+
+  bridge host joins (*, G)       -> CPU port refcount 2 (P1, P2)
+  INCLUDE{S} report for G on P1  -> (S, G) host_joined set silently
+  P2 leaves the bridge           -> replay deletes HOST_MDB for both
+                                    (*, G) and (S, G), refcount 0
+
+The host is still joined, but the CPU port has been removed from MAC(G).
+
+The reverse order gives the opposite problem. A port joins and the replay
+adds the (S, G) host entry. Then a (*, G) host leave clears the (S, G)
+flag silently. The CPU port entry is now added more often than deleted
+and stays forever.
+
+Isn't that the same leak this patch sets out to remove? The mechanism
+predates the patch. However, this comment and the "net: dsa: count the MDB
+entries of user ports" commit in the series both say that the additions
+and deletions pair up.
+
+[ ... ]
+
+> @@ -736,6 +740,14 @@ __br_mdb_choose_context(struct net_bridge *br,
+>  	return brmctx;
+>  }
+>  
+> +/* Switchdev is not told of a replace, so the result of its offload stands */
+> +static void br_mdb_replace_pg_flags(struct net_bridge_port_group *pg,
+> +				    unsigned char flags)
 > +{
-> +	struct homa_peertab *peertab = hsk->homa->peertab;
-> +	struct homa_route *route, *other;
-> +	struct homa_route_key route_key;
-> +	struct homa_peer *peer;
+> +	pg->flags = flags | (pg->flags & (MDB_PG_FLAGS_OFFLOAD |
+> +					  MDB_PG_FLAGS_OFFLOAD_FAILED));
+> +}
 > +
-> +	/* See if we already have a suitable route cached. */
-> +	rcu_read_lock();
-> +	homa_route_key_init(&route_key, hsk, addr);
-> +	route = rhashtable_lookup(&peertab->route_ht, &route_key,
-> +				  route_ht_params);
-> +
-> +	/* Note: if the refcount is zero below we don't have to remove
-> +	 * the entry from the table: the fact that the reference count
-> +	 * is zero means the entry has already been removed from the
-> +	 * table.
-> +	 */
-> +	if (route && refcount_inc_not_zero(&route->refs)) {
-> +		/* Make sure the route is still valid. */
-> +		if (dst_check(rcu_dereference_protected(route->dst, 1),
-> +			      route->dst_cookie)) {
-> +			/* jiffies advances every few ms; an unconditional
-> +			 * store here dirties the line ~1M times/s under load
-> +			 * for no extra freshness.
-> +			 */
-> +			if (READ_ONCE(route->access_jiffies) != jiffies)
-> +				WRITE_ONCE(route->access_jiffies, jiffies);
-> +			rcu_read_unlock();
-> +			return route;
-> +		}
-> +
-> +		/* Drop the reference we just acquired above, then remove
-> +		 * the entry from the table.
-> +		 */
-> +		homa_route_release(route);
-> +		homa_route_remove(route, peertab);
-> +	}
-> +
-> +	/* No existing entry, so we have to create a new one. Switch from
-> +	 * RCU to real locking for this.
-> +	 */
-> +	rcu_read_unlock();
-> +	route = homa_route_alloc(hsk, &route_key);
-> +	if (IS_ERR(route))
-> +		return route;
-> +
-> +	spin_lock_bh(&peertab->lock);
-> +	peer = homa_peer_get(hsk, addr);
-> +	if (IS_ERR(peer)) {
-> +		spin_unlock_bh(&peertab->lock);
-> +		homa_route_free(&route->rcu_head);
-> +		route = ERR_PTR(PTR_ERR(peer));
 
-FYI, the CI spot a coccicheck issue with this patch, at this line:
+[Severity: Medium]
+With this change a port group's switchdev addition goes out only once,
+when the group is created. What happens if that one addition is dropped?
 
- net/homa/homa_peer.c:398:10-17: WARNING: ERR_CAST can be used with peer
+The RTM_NEWMDB case in br_switchdev_mdb_notify() gives up silently when a
+GFP_ATOMIC allocation fails:
 
-See: https://netdev-ctrl.bots.linux.dev/build/cocci/results/956509/
+	case RTM_NEWMDB:
+		complete_info = kmalloc_obj(*complete_info, GFP_ATOMIC);
+		if (!complete_info)
+			break;
+		...
+		if (switchdev_port_obj_add(pg->key.port->dev, &mdb.obj, NULL))
+			kfree(complete_info);
 
-pw-bot: cr
+switchdev_port_obj_add() can also return -ENOMEM if
+switchdev_deferred_enqueue() cannot allocate its dfitem. Either way
+br_switchdev_mdb_complete() never runs. pg->flags then gets neither
+MDB_PG_FLAGS_OFFLOAD nor MDB_PG_FLAGS_OFFLOAD_FAILED.
 
-Cheers,
-Matt
+Before this patch, several later events re-sent the addition through
+br_mdb_notify(RTM_NEWMDB):
+
+  - IGMPv3/MLDv2 changes
+  - block/unblock
+  - the group timer switching to INCLUDE
+  - a netlink replace
+
+They now use br_mdb_change_notify(), and br_mdb_replace_pg_flags() keeps
+the empty offload bits. As a result the group is never offloaded while it
+exists, and user space sees neither flag.
+
+br_multicast_del_pg() still sends RTM_DELMDB unconditionally. CPU and DSA
+ports are refcounted, and so are user ports after "net: dsa: count the
+MDB entries of user ports". Could that unpaired deletion drop a reference
+that belongs to another group with the same (MAC, VID)? That would remove
+a hardware entry the other group still needs.
+
+The host join path looks similar. br_switchdev_host_mdb_one() ignores the
+return value of switchdev_port_obj_add(), but host leave always sends
+RTM_DELMDB.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mdb-pair-v2-0-fff1f724b311%40wizle.tech
