@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429235;
-	b=QAHtrl4aMKl5f1HY/oQJd6fStI+uVbHmwTsC95aLe1uortwXmZkhFtpl6w/aHLD4B/Kp
-	 1BtJdFFFIWue9eb7YIabXIwE7S/JyT50o5rpkv20/G/z1MMUexbtU0CWOnp3gmpbIKQeS
-	 7wwJTQIibny4vFYNW9LPs/ox4WGAJ5utx2swSyoqgAHVZYcqFaJh26q3pPpD3JHj1pUTg
-	 Cn4rBmG7T3Bn7IXOKN0T6h8opgG21PyqWJ7My5KDZwewMy1VoonDH92Ydqw+XadgkKSW1
-	 C3ynDGmen6n3mkm2RlL18HDUUygV3NYg9EiCGCcQACrf3kczdWeGnT0avhZnTEXFCFA==
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-	b=Uz9PTtQqj+k3QrXCMrxpoMNjNXHfj39Mx5/emKFJnTb0oK3AjzG/gH3SHPZXVr/Xalmx
-	 1Wxou+K+lrfJ7fgfSnNKFGWfQUeBdWMO5UzjSy65OD4W+Z9S1M088rzw/3N8GccZ10oIb
-	 izUAZPtGQ1FrbMfB1kycKS6Vpqb3qxxL2gv24rHW+mFFiB3/hj1PVYBnf68CPxD88GgcP
-	 jA82eClfsvaV/0twN1tVS9Zne4W1s6WGCtRZotSEPpiUpnuvOHi4WL2BFinSf/8iFVDje
-	 ZshCkWN07t/AG8wgUGf4WSmK0RyuE2k/6N60Tv7eD+iviMO7YwqSKAGMHtF+/KGvtUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i+4IBebN;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E10606A329
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 13:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E10606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i+4IBebN
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2761c69fbso3604080c88.0
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 05:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797429233; x=1798034033; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=i+4IBebNuF9mC9pylOxst42YWG/ohYjcTIaTsKL4zdLVIvJSyOw/TZ2kpgyJ/HjJqe
-         8QcbFMkOIfcglIKM7fz3eeDLBVc5eWan3JJYhuT7XFIGvxxxM0s/BHqJIz/2ux2y4EU4
-         sxTi/3fpq4sZBxBguUKdr/QqyqUscaKdi5UxCFhPsSSxmc732mrC4fHUmQHAzEcApp2q
-         EbaNZ8EB9nuVs1kt5BfHN2dwO5SIk+mYkvkfqfcjIVMOPgmkySnhoIAFJ4ZmhsYkHvNE
-         SQQUw3U587dmW7A9WCH5fKLyD9N/AqzDPWA3t9WHXBAOcl0R/3H3v7e3phVhI2ak7z92
-         3KaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429233; x=1798034033;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=Qsn341epjX81cx0MUpS33MRrmmcyUFd0guDTLyfHRDICSbQXoFZd9tenrd3jjpFaDZ
-         1JKRIeQRUOnGarsR/XLGD+xkDBBIQD3w2dsf6mZDJcsIwxFV4sD0UZ3ZUtirRk/zk47w
-         MZ28cGcRGZZ6njfyC7areP0aspGZVK2sQmnP3+o2ZM7cT/F94+rFFADMx/cMoimx3z9v
-         SK4vTgoCcVF1pk9ZKafC5toX2fU78d6pkEOZN10t8zIEXv6pWd3ZtwsuvAoKUDkuzTTm
-         5Rp/zyzzdqI1ibUNAu9IIs5jBPwoo/lW4402fvkUfzfuAOQdIk3KDawSdXbRWsCuQsSA
-         sT9w==
-X-Forwarded-Encrypted: i=1; AL+hErHDzBHFHLTRvUNNkh63irN+D3JQ2o0xUeLxirQHiqyS+6fHqnjUiK9t346qj1hBJBmSDiTjRRNxTtw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwBfds+GqJuGFv/2pDUZWUM1oVy2zlJigM1+bIqRKcGW95mkZo
-	u6zJzSKJEEocb1avCFdA/Ik6PnFFRLuTTD0dThDqd2BsLvlsWtQ/ufbk7pdTu1D3D3U4wsf0mwt
-	mPi3WpY8=
-X-Gm-Gg: AZFdTZcMas0+VAb5Bmbr10RL4eTH4xWI27Kh0dCiGbSZVFc0qCMoNGiXT65241CSqCM
-	egdTGkq6wg6gTByGJKLU+mBs7bBjt23e9rxf3Wv3XCUd+cbhnOxxfe6UNkV4tthwkUIGyJqtjRq
-	Pq/nfLvx7qzemY5UKsIakoj4Z2aPgpuswSqP1Cwm8ZKNKy9EEx7X51qlsKCGEwr24fbm7/WAu7/
-	FTHO5CucJrFHbkz0gndO3c3okpvLntbQDWcsmz3ND2WLifa7Ix/eF7tUYe1IjgX8q1YdRgKjr3E
-	S/4z5drQ7WfxO7tRPARVTfnd3JVSswENTQS9j/yVvifcZD/l+Dyv47Cw6FUAl8i/MVdgfkOfCGH
-	tuCiov2VYQo97T+bEB2exCIZDaWPPVFX3FgE/mCg+3qZpF2zpEsSbu3uwFSpyF2SOogQsl7/iaC
-	8OaBLVOHdzY86FdPGelu4PysMvVilvWwxU+gIryjsJj98oD9oqq8ZTHvPdAo/Z+h8tfAMLDkN2R
-	tpFCgpwcZKW3X6SKCoWs6hXLS5WfhGnfkYjWuCG+rRgd5lubdVgE2Ez9RYpYTurbzWMjLSYk/Ry
-	xgX7T22XxeIxkdf2IAdo1pnL2oNw44w6N+eln/KpPxiTyklXrthjEGIiqaeEdePEzUimU8dMY5O
-	jSHqslOvE8bhTcrE5DASbNcHB9Ce8yzarxpShqwU8xblLIhgdmNxf7qIdCYZKd+LAMsRjtA==
-X-Received: by 2002:a05:701a:cc55:20b0:167:d73a:e994 with SMTP id a92af1059eb24-1b859cca970mr2933793c88.24.1797429233401;
-        Wed, 16 Dec 2026 05:53:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm11214073c88.7.2026.12.16.05.53.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:53:52 -0800 (PST)
-Message-ID: <f3de0730-41b5-4d61-9143-e99f032ba392@kernel.dk>
-Date: Wed, 16 Dec 2026 06:53:51 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,47 +103,82 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-To: Christoph Hellwig <hch@infradead.org>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
- <axgM71ja7qe_czQG@linbit.com>
- <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
- <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-On 12/16/26 6:10 AM, Christoph Hellwig wrote:
-> On Tue, Dec 08, 2026 at 07:06:48AM -0700, Jens Axboe wrote:
->> Either way is fine, I'd probably prefer follow-up patches for issues in
->> the committed series, and then when you do v6 at some point we can
->> replace the series wholesale with you having folded in the fixes.
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
 > 
-> Eventual wholesale patches would be very useful to get a new full Sashiko
-> review.  Right now it has so many complaints that looks valid that it's
-> hard to track.
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
 
-Right, but we get wholesale patches start of every cycle when the new
-and updated batch goes in. Mid-cycle, follow-up patches are easier to
-deal with for me, and easier on the mailing list too rather than get a
-new big dump of patches.
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
 
--- 
-Jens Axboe
+> 
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
+> 
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
+
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+
+In addition, I used local version of sashiko with two models: sol and opus-1m.
+
+> 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
+> 
+> Please keep owner and mod_name together here.
+
+No problem.
+
+Thanks
+
+> 
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
