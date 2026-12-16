@@ -1,82 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431225;
-	b=FsDy5f7MTlXjzmXE8zNqmyrx1Mw6l5cMu4bVqxtNYRdEM4jJy7CSjxz3cE+2+5vrDYM3
-	 t2v7Z/v3EQU69bPMw6LCCUuOC9JWY9vt39tT3MLBoDnphOsDg0r0hAzdxuLKhC4h/7+Zc
-	 nRDb9SEL38O05DptvfAiwFlSSoK7Yjro0tcwF71kK7fxRWXBvCqwPIA9v+U45fm9Ti7ZO
-	 tJqm41zwNUyokRQaS6Ikx5ALhYainpuZvPzuLyGZ0EG/DQ5hjFFIhuM//4QpsgzMJFVPR
-	 jZk+nZYOa8Q5Lmwc8UsDXZlzASyfNAfMkhgT/SsH26yO7ZlObkHAxNFG7THuGjqUbeg==
+	t=1797431369;
+	b=bH//4e8B6JJCWYaZ09gJCL7j0vXRfu76A/EnL/M+o67nevaCJr99pbThofyzr1//2Qiz
+	 xStznghxUdevweveh7UtA2zxouAaw555qDyppYdbpi+rZJe0X+fOvVJvFwHtPRgjlW1L2
+	 WP8sbQFG5Rk08ED92e90ja6xX6bTYVxOr0ZvnaUdHC8vh26ZSk7rKZlGRPw9LoHmtvTib
+	 cFgbjk15eAuDJtHTU272ErOuctY2bUWmSXNJG6sWMglzNAHL5MWuHX/c+wKUVLUtzSZON
+	 SMxWEQGoAWLZDMbaGyn/wIJNG+Yq3UJRCeAnxMyHxEAlj5LvWaUF+9uToVDSJh+aj+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431225;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MnI+40mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=;
-	b=bTJr3soZsH9k5PBPobwGSAi9fWmudpGcNjK/2j2YKKK5czOy4JSwNFy676zvLl9e3/Ds
-	 Eo/dq6Ivvstp34/TjiV6TpW/cvsvYgqyZoMKNROf6WFsM2Cic+fq5GEsOLPw+xj/AWZGP
-	 UI7NJsJjS2YDqd422JzliuchUddqu7vDkXbFQzMU+Td47CoBPDcSVbaRAuErjSS4UWi51
-	 z+ZEkDc/zK4vSCqli7I550bvf2/K/h1VUEoG6mDCSL4bI5C+bn3Eo/QJMGMyvMJ4YckMY
-	 p1v20X5OU8mnOExFS63iKgofBY+P2F1scfnTriuOZ46siv02aRlqZEXrksW5CxI6nMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431369;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=A/jO3a6eoLz0i0jpB34GxV4HwTIDrVJGdUo3hgxB8QE=;
+	b=R15J8lvRGasXwWp+O0mKN24Q22Et7gtPNFxqWahAt8UtXd1HHjkwSFswoF4pXOOi+FN6
+	 xCj2nVbm+HQxmxgTmCoNCSgFn0ItrOuluNyq3gU/s80FFBSXWROQYTilNaXjPVpxxPujO
+	 /KkIzJWpJBnWydRmIZ+DMN/CmUYpJnUniZTx/rhZFY8HstYLEzGz6P3hYhl9EfCih792k
+	 tMNo7UgkADtXQVZnyys7ePH3mjeBxvpMNLDt2PoW97N1Tr/KkM0TXWKiEDrPT+tZEAE/r
+	 T3+RS5Zt3fYvMyGu9xpkLBDnwzxIKrzbtEGRniceF/X44DfhXaOAVlR3od/pjL5ASdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQ4mBA2M;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38048606A31D;
-	Wed, 16 Dec 2026 14:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38048606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A1A606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A1A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0HSm3672517;
-	Wed, 16 Dec 2026 14:26:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=MnI+40
-	mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=; b=VrwhXbMqGdh+k4hIcoR7AQ
-	FwSEFqa0Uz7DJClvLKesr4Jo8gcqgJmevQfOnHEozkistYV/TmKR8h65DVwA1Pud
-	OynUFzUrtvH9qvXSb3HJwmqqEiH7DtiIR2r2zf7ZJj4BxEvewqiK3FXtphUr/ddA
-	nKKF+EC4OYJLgLT+zynPkgAcV+pnCQs1wWuELDcPoIn520+JrC9enlgBKHenACG5
-	u3G/lBb9k5h+356NG9MPnt+j1qQ/3ofe5BAKsGVUJLGmKiJQuHZy7NGNvHl9pxXI
-	sA0geL3GGJcqCQb4EhO0276mP7/yO6tRJ+1kZxU02FTd04ZravFCD4/gCka2rCYg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmng3u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 14:26:34 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnW9H1297163;
-	Wed, 16 Dec 2026 14:26:33 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k35t2u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 14:26:33 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEQTod39453112
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 14:26:29 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7FC3820040;
-	Wed, 16 Dec 2026 14:26:29 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F3E2D2004B;
-	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
-Received: from [9.39.28.232] (unknown [9.39.28.232])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
-Message-ID: <b6c3d9e4-7976-4916-83c7-a76959319c00@linux.ibm.com>
-Date: Wed, 16 Dec 2026 19:56:18 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQ4mBA2M
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492690dd5daso1631887f8f.1
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:29:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797431367; x=1798036167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A/jO3a6eoLz0i0jpB34GxV4HwTIDrVJGdUo3hgxB8QE=;
+        b=QQ4mBA2MhYa2ZoNBfYDcQzRzrqcCsQRj+9Rp3XptAmIHpY7Qo0kOK4s1xIbadM2y7k
+         Y4JkbQpfJvB6rplN27uWxYelZPA/03dul/d9aqSdR71cx3ydrxSdhpMho5HpnMzdgwf8
+         CbmZGBbvqEe/Dr5fPTixBOgKJoD+ESXHbFr6MAoPprxAw/N5rOi++ifIMqq2ptya+rLX
+         uq8iLhgQiwiowD2+nbXxqYrm6RV/5i7A33cq9g6bUHaWb63VXPVciti7UTjVeXyiRXv5
+         H8z963nM3LjUW4rxmSQHHCa0t5xOAaFiylX89Y4Y9Jrs93sP1V3w1JJmFr1dSEjSMQsY
+         lJdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797431367; x=1798036167;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A/jO3a6eoLz0i0jpB34GxV4HwTIDrVJGdUo3hgxB8QE=;
+        b=tOJxB8yI+eMXqsHjfa3gmMxfXfvtTEyhnK+jqNQtEWDhRQKQXIh9eC0kcnJnmZwllD
+         Qm45fIDjE9iouYsVLSZIPP8xcfM+l2y6bjGayGi63eVQGJ69PgATWur10XYMkyNCDmMz
+         r5hYPUc9zm5v9NE6EwlafcX6uKpxGmzHpZNfN2O1d1OIR+lHpZqRNUPtfx9/Q5LrEFH/
+         Hde/yUkGc2ptJVoTC1ORgCJ9pvmYQBzAuMc+lSx6PjMlhD2KgUwEYPeGzLuHvmd0+2m7
+         RSHmWFcziR3SaZScKfWoT7hwtDbc45tJhDUg8MwuNv0tTWUvlRNomzMNejJWIDQdxwBi
+         hvBw==
+X-Forwarded-Encrypted: i=1; AL+hErGGKOMatu2exsh7F+DL/1iQxVv76OKHm4X5PH/UlklkhyKYeQ2zajiJlalwctkH1MrO99wsly0as+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcLR4cVCEkP9B98ewbT9W4d/hmK2k8fCX4+F740Z183bZwomW/
+	QOFOwof6Amc8twN19rSyHhV/O8mdxy+5PU80hkRe+tGVo2h0Rbc1bKqf
+X-Gm-Gg: AZFdTZddJlcK31rnPgNmXCMU5gUk05gknBouqctN6kGGfY9vt1KBRtZACyw5foE0HrK
+	iDN1a5UHRg0/NQFg6qGz7CcU3ZXCCajt8SsOlKufUO/MDK8HEIptWRUZnce2uUskAH6nc5bMZJy
+	4rObPBhq7XeKwGllvSJWQWQKzJ5ztaTMyp/KlR1SA2b3YOdoaCB8iKpdYp4dfs8vglvdrMqObgj
+	denXv4mHg6odOvV7/y5YigoGWn97oFTGRdSA+NQKlYyC+lsWJEwLYRtUT3VmYfy7uGUC1KSAzUb
+	W09o+RFWu/2x42J7G6E8ISquPI/ZVKO75tGC3uFBPGtpYvbejlD7oR9KKzCcvCtWkEA6tA/ZHiY
+	wsNjHOAlyuBNy0Z88C3VFCvKJMMKM5d0kGsJlDJtyspPvM9oMQeqs1L+Jz0BiSn9j/4hLR3cUTo
+	Ads9BcbPR60eX0CLyRVQD04RYsr4TMvhtsKlOo7jckCiBnMxi7HEa/Hrol/0fncwZlA2HbXr20U
+	wmXVmzbpyggYY9lLvXa/jxQXe5OyA2RCmrWmEAI9lRO0Fq5sP3qwFc/1Ib+D49tXbbFOG+NoLwu
+	ZdaF/bRTnv3bcBUfwNHtiYyAff5lHsr4eU2fE3Tk5U96FkiAyNoAWVPL9uQTQaJn+KiUus9U+p0
+	zki+xt3rS3q5H1XTyy+pAL+2ivii9NpE=
+X-Received: by 2002:a05:6000:2888:b0:48f:88ad:7b54 with SMTP id ffacd0b85a97d-4ea7e41ec96mr4341168f8f.19.1797431367119;
+        Wed, 16 Dec 2026 06:29:27 -0800 (PST)
+Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c573sm6207062f8f.22.2026.12.16.06.29.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:29:26 -0800 (PST)
+From: Darren Horrocks <killallthehumans@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org,
+	Darren Horrocks <killallthehumans@gmail.com>
+Subject: [PATCH v2] hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+Date: Wed, 16 Dec 2026 14:29:23 +0000
+Message-ID: <20261216142923.438942-1-killallthehumans@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,250 +97,115 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling immediately
- after CPU hotplug
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-6-ynorov@nvidia.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b229f9b cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=3Zp1zRyoByoizgxCIp0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: zQgdkm7HjKTFuemWQqD-f0Tww755JN1x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX1ryHps3Vnwzy
- YPzbLl3LUKEepU+hUMC4Nc7bNno6azrQ8Z+XFQocAdLsOV1PEyp37VFbGNhRnYv4EfjoR/b3lEp
- zukdwM9PyntwlOWzvipL7TKqb4wBPN4=
-X-Proofpoint-GUID: tQtNdJowbfhRvsVify38tYEqILrMS1oR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfXxq/F6ZMyDXwZ
- 8aU4zN0BEA+U5T1In8s3Yoh1U8JUnHRwGzyeI6CdLPOduzdpmONKsB7T8BgO9ArZJ7kpFKs3EB8
- OUXrbtYHNe36yv/9vdht3z1JcwZ/9twFEn6GXHmu7pfxns+nnNpQx1mcuig1htPX8m075cjaoSH
- j2tTUaUEa9taHL15s4VBACDH2fon/8bRa2I+SdDdLDg4LVwkIX1+GQ3LXgVcWsZKoeNDlDd917/
- sugZA6OGgtyIiahfbv7T6rfq08pFHvBfKH1o1PrB6GFCSJeQoCebCso3wwgw10+oDcapk3+vxvs
- bMy7QxOxC83e+CX+SQSUQXoQg7k4Om/BYyxYE/apZE5gPPqrHu3KGylxtZ0yyaOuSLCvFANTJhR
- YCDO4sNhjaUo77eXIkrzL6ydibgWEUOa3nKKQBdwyFKsubtV00YJE0fqquT+g/f1IVmQW0Wt6Eq
- Q1qWHf3YI1ijD6/osjA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160055
+Content-Transfer-Encoding: 8bit
 
-Hi Yury.
+MSI boards with an NCT6687D (customer IDs 0x200, 0x201 and 0x207) report
+their fans and duty cycles through nct6683, but the duty cycles are
+read-only. These boards control fans 1-8 through the same registers that
+the driver already uses for the CPU and pump fans of the NCT6687D-R: the
+manual mode bits at 0xa00, the duty cycle commands at 0xa28-0xa2f, and
+the configuration phase handshake through 0xa01 and 0xcf8.
 
-On 12/15/26 7:54 AM, Yury Norov wrote:
-> CPU hotplug between samples can distort the calculated steal ratio because
-> the governor divides accumulated steal time by the current active CPU
-> count, even when that count changed during the sampling interval.
-> 
-> Checking num_active_cpus() doesn't account for cases where CPUs go online
-> and offline such that the total number of active CPUs doesn't change. So,
-> implement the sampling restart on hotplug event.
-> 
-> Drop "stopping" from the error messages. The worker returns without
-> requeueing itself, but a later CPU hotplug event can queue it again
-> and restart sampling.
-> 
-> On my VM with four or eight vCPUs, steal normally hovers around 3%.
-> Offlining half the vCPUs repeatedly triggered the governor.
-> 
-> For example, assume a constant 3% steal rate on each CPU, with four active
-> CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
-> steal time is:
-> 
->      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
-> 
-> The elapsed time is 1000ms. Using the final count of two active CPUs, the
-> governor calculates:
-> 
->      114ms / (2 * 1000ms) = 5.7%
-> 
-> This exceeds the default 5% high threshold, even though the actual steal
-> rate stayed at 3%. Using the CPU counts over the whole interval gives:
-> 
->      114ms / (4 * 900ms + 2 * 100ms) = 3%
-> 
-> To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
-> host CPUs and run a competing task on each host CPU for 3.4ms every
-> 100ms. Offline two vCPUs about 850ms into a one-second sampling
-> interval.
-> 
-> The following table shows the steal ratio calculated by the original
-> governor (Current), the ratio weighted by the time each CPU was active
-> (True), and the first complete sample after hotplug with the fix applied:
-> 
-> 	Current   True   This fix
->    1.	   5.98   3.24       3.42
->    2.	   6.01   3.32       3.52
->    3.	   6.40   3.46       3.31
->    4.	   6.11   3.35       3.27
->    5.	   6.34   3.43       3.42
-> 
-> The original governor dropped one of the two remaining preferred CPUs
-> in all five runs. With the fix applied, both remained preferred.
->
+The out-of-tree nct6687 driver has controlled the fans of these boards
+through these registers for several years.
 
-That was temporary, on the next sampling it would restored the preferred CPUs.
-But ya, if one continuously does the same hotplug, it can get confused.
+Enable fan control on the fan outputs of these boards, so that
+pwmN_enable and pwmN become writable for pwm1 to pwm8, with the behaviour
+already documented for the NCT6687D-R: pwmN is only writable in manual
+mode, and fans set to manual mode through the driver return to automatic
+mode when it is unloaded and to manual mode on resume.
 
-though unlikely usecase, this hotplug race seems worth to fix and fix seems simple.
+Based on the register usage of the out-of-tree nct6687 driver.
 
-> Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
+Link: https://github.com/Fred78290/nct6687d
+Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
+---
 
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+Notes:
+    Tested on an MSI MAG B550 TOMAHAWK (MS-7C91), NCT6687D EC firmware 1.0 build
+    05/07/20: pwm1-pwm8 switch between manual and automatic mode and the duty cycles
+    written in manual mode are applied.
+    
+    v2: use my real name in From and Signed-off-by
+    
+    v1: https://lore.kernel.org/linux-hwmon/CAMXKxQDbFcBxziyfPGNnFH2g7winuQYgar=sRof3CT7tdWS5DQ@mail.gmail.com/
 
->   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
->   1 file changed, 36 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 311bd1ea0f20..3d35b242c863 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -14,6 +14,7 @@
->   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->   
->   #include <linux/cleanup.h>
-> +#include <linux/cpuhotplug.h>
->   #include <linux/cpuhplock.h>
->   #include <linux/cpumask.h>
->   #include <linux/init.h>
-> @@ -41,6 +42,8 @@ struct steal_governor {
->   	unsigned long		delay;
->   	unsigned int		high_threshold;
->   	unsigned int		low_threshold;
-> +	int			hp_state;
-> +	bool			sample_invalidated;
->   	struct delayed_work	work;
->   };
->   
-> @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
->   	lockdep_assert_cpus_held();
->   
->   	if (cpumask_empty(cpu_preferred_mask)) {
-> -		pr_err("empty preferred mask. stopping\n");
-> +		pr_err("empty preferred mask\n");
->   		return false;
->   	}
->   
->   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
-> -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
-> +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
->   		       cpumask_pr_args(cpu_preferred_mask),
->   		       cpumask_pr_args(cpu_active_mask));
->   		return false;
-> @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
->   	return true;
->   }
->   
-> +static int hotplug_callback(unsigned int cpu)
-> +{
-> +	sg_ctx.sample_invalidated = true;
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
-> +	return 0;
-> +}
-> +
->   static void steal_governor_loop(struct work_struct *work)
->   {
->   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
-> @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
->   	sg_ctx.steal = curr_steal;
->   	sg_ctx.time = now;
->   
-> +	if (sg_ctx.sample_invalidated) {
-> +		sg_ctx.sample_invalidated = false;
-> +		goto requeue_work;
-> +	}
-> +
->   	/*
->   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
->   	 * To avoid possible overflow, divide the denominator early.
-> @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
-> +requeue_work:
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
->   }
->   
->   static int __init steal_governor_init(void)
->   {
-> +	int ret;
-> +
->   #ifdef CONFIG_XEN
->   	if (xen_initial_domain()) {
->   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
-> @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
->   	}
->   
->   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
-> -	sg_ctx.steal = get_system_steal_time();
-> -	sg_ctx.time = ktime_get();
-> +	/* Lock to prevent unobserved hotplug event during setup. */
-> +	scoped_guard(cpus_read_lock) {
-> +		sg_ctx.steal = get_system_steal_time();
-> +		sg_ctx.time = ktime_get();
-> +		sg_ctx.sample_invalidated = false;
-> +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-> +							 "virt/steal_governor:online",
-> +							 hotplug_callback,
-> +							 hotplug_callback);
-> +	}
-> +	if (ret < 0)
-> +		return ret;
-> +	sg_ctx.hp_state = ret;
-> +
->   	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
->   	pr_info("enabled. interval: %ums, high_threshold: %u, low_threshold: %u\n",
->   		jiffies_to_msecs(sg_ctx.delay), sg_ctx.high_threshold, sg_ctx.low_threshold);
-> @@ -277,6 +307,7 @@ static int __init steal_governor_init(void)
->   static void __exit steal_governor_exit(void)
->   {
->   	disable_delayed_work_sync(&sg_ctx.work);
-> +	cpuhp_remove_state_nocalls(sg_ctx.hp_state);
->   	guard(cpus_read_lock)();
->   	reset_preferred_cpumask();
->   	pr_info("disabled\n");
+ Documentation/hwmon/nct6683.rst | 13 ++++++++-----
+ drivers/hwmon/nct6683.c         | 23 ++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index b6fb59355..8cef7fab5 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -57,9 +57,11 @@ Fan control is supported on MSI boards with an NCT6687D-R (customer ID
+ pwm16 control the system fan headers that are present. pwmN controls the
+ fan reported by fanN_input.
+ 
+-It is also supported on the ASRock B850 Steel Legend WiFi (NCT6686D,
+-customer ID 0x164a), where pwm1 to pwm6 control the fan headers reported
+-by fan1 to fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
++It is also supported on MSI boards with an NCT6687D (customer IDs 0x200,
++0x201 and 0x207), where pwm1 to pwm8 control the fan headers reported by
++fan1 to fan8, on the ASRock B850 Steel Legend WiFi (NCT6686D, customer ID
++0x164a), where pwm1 to pwm6 control the fan headers reported by fan1 to
++fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
+ 
+ pwmN_enable selects the fan control mode:
+ 
+@@ -70,8 +72,9 @@ pwmN can only be written in manual mode. Switching to manual mode keeps the
+ current duty cycle. Fans which were set to manual mode through the driver
+ are switched back to automatic mode when the driver is unloaded.
+ 
+-On the MSI boards, the fan curve of each fan with a pwmN_enable attribute
+-is reported with the following attributes, if the curve sets a duty cycle:
++On the MSI boards with an NCT6687D-R, the fan curve of each fan with a
++pwmN_enable attribute is reported with the following attributes, if the
++curve sets a duty cycle:
+ 
+   * pwmN_auto_point[1-7]_temp: temperature of the curve point, in
+     millidegrees Celsius
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 2c5bae0f0..13f4de305 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -1871,6 +1871,26 @@ static inline void nct6683_init_device(struct nct6683_data *data)
+ 		nct6683_write(data, NCT6683_HWM_CFG, tmp | 0x80);
+ }
+ 
++/*
++ * MSI boards with an NCT6687D (not -R) control fans 1-8 through the same
++ * mode, duty cycle and configuration phase registers as the CPU and pump
++ * fans of the NCT6687D-R.
++ */
++static bool nct6687_msi_fan_ctrl(struct nct6683_data *data)
++{
++	if (data->kind != nct6687)
++		return false;
++
++	switch (data->customer_id) {
++	case NCT6683_CUSTOMER_ID_MSI:
++	case NCT6683_CUSTOMER_ID_MSI2:
++	case NCT6683_CUSTOMER_ID_MSI3:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ /*
+  * There are a total of 24 fan inputs. Each can be configured as input
+  * or as output. A maximum of 16 inputs and 8 outputs is configurable.
+@@ -1918,7 +1938,8 @@ nct6683_setup_fans(struct nct6683_data *data)
+ 	}
+ 
+ 	if (data->customer_id == NCT6683_CUSTOMER_ID_ASROCK8 ||
+-	    data->customer_id == NCT6683_CUSTOMER_ID_AMD)
++	    data->customer_id == NCT6683_CUSTOMER_ID_AMD ||
++	    nct6687_msi_fan_ctrl(data))
+ 		data->have_fan_ctrl = data->have_pwm & GENMASK(7, 0);
+ }
+ 
+-- 
+2.53.0
 
