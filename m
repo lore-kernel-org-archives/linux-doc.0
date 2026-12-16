@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418462;
-	b=1j6b+QOVwA4pHn50wcCDB1LGZ+m9bcELRqQdGH3zUQar/geuoTP5qNIDVgRLCcqG9BfE
-	 O4pPoPL8b/4DRuYN2JVz3hhyg7vgI1UYrEj8jjQCyhnDiubwZL8a3eRK/q553mwoSi2yV
-	 dg2AyqPasITHgy52KctkcWk+/4pwoD7R1HpSoIBgQMRFSdl67f5PTH0kkNMv6xKMtUqvA
-	 fxN9IG/eIfIRDf0JgMgyXTwIMVrmej/HUoj+Egotyp4/IRR9w5rEj60nTx3Y+TePGHEX1
-	 tPgqxeLPTtLE0feW2iDuGvYXqCDuy8WjPuhwoUEc61nGsAN8xGUvUtfNv/sqxYmf71w==
+	t=1797418505;
+	b=apWJ6hOgdEUZ7dkm95JkYJ4w3uvTbQmGERbfQjbJgdh2YeiAAxswV1uKDqJNiGA0L9pF
+	 Dpqgx3YMKdquM6y5Qx39bhggQPuCqko6gJgNeBqek7kyfefmUy8oVNe080deomzjSQ7dx
+	 oOuglftBo0n6c8VC/Ty02jn8Q87EDCAhfKDlbuAKHUzWCT4NYD5JLFP0/GM8mPSofyF4/
+	 XmAXwCbBxI9L0aeBQbGQxyc41gb/j/9vqdbz3ATTJm/US7lPYTBgN4d1wk3HhTOs4Qnku
+	 z2qfoqIKFSGzXUQ2ScgRYM6647TUsoBKokSCgyQ/Fwkrqyuk474h1iubVYGE8A427kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418505;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=4SacRyL+ELsbfXiOXS4khiYYdAq9GGPygttD+b0mU3k=;
-	b=0ctVGCwa9PVK5CU93Aflw6g1oZHUcMfBIAi9BvqSsy98/z6eX6ZD94UmTEFLvPI2HM8h
-	 7NyqngtLfk0GnZYl3OfJZ7FeSRJNRns0aawgQtFiBxeKe7pKe0tA+sk7rW3wRsJ9t3Qb3
-	 tYqn0JW0b7zan1wjA+3pwGsSnN4sXLmk+VGdL8kp0Zq8T98Md2MMKwVPghQbvdsgVT+3A
-	 5BDM0tokMUPADjnnntEwWVLtHTTY6lT2MbiKUP8XC/CA7VlAWEFd4i4ohxfQbSOVrbM88
-	 Vgv+NnMomf0L+RxTMEl/IckBKeRkgUw7YEr1D5le3zEYtMfFiecu7d+vYqCyybIIWSg==
+	bh=1yig7iVWdMIhLF26myzuGoG9FTtwtYJA7nHGVujYOAE=;
+	b=fZjcRoPWr5bVotralg+L7PVJUvXgKLfwQxhVbgEYHn3TCHBpurLKryeIUhlx2v5hntz3
+	 GEr3EMXXtaYicVzZj8kuqRxaR2vJHCxi4FKq6G3rXKvhLboe/yxeuhEX0gFpivMhyQJt6
+	 gbTlhL2kNcMYrBCCkeZsPcZkOO+lZapQt4ltgxKJGksu69/PTaQZV5QhwQylZMwSgL4xK
+	 /sLKsl7fug9Ggj/sE/mhZqd5urIg2DX9jAWWntSwW134bg7QVWpBUjZp/r5pmNLpQfoN5
+	 Z+zte5r0mVYmbFbaOct0g+c2zNWLTZVipum4yH2z9HG3vdgX8mCz2QRerldHI0EjxJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R1PRYyDY;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZGQASaf;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38FC606A689
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 10:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38FC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB4B606A69C
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 10:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB4B606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R1PRYyDY
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZGQASaf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797418456;
+	s=mimecast20190719; t=1797418499;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4SacRyL+ELsbfXiOXS4khiYYdAq9GGPygttD+b0mU3k=;
-	b=R1PRYyDY+3FQK19FsaUYxo4QhFP2KfzEotCHzyIpuRzJ9o1rEEgEI1RmEt1jrheaG3yJ+S
-	M1Zqqk9Jhj9G/y+HAguzy50oWYuaVJziuWAwT3H2ZVVnnA6KmQXLWJVocmP48RX1rzQmGE
-	FgjCboOI4HfrvATmfgUj7djuG/mw0A8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=1yig7iVWdMIhLF26myzuGoG9FTtwtYJA7nHGVujYOAE=;
+	b=eZGQASafnl5DiASj1Wz0fhL4pQG0j1z1woUv9W/8AdwVo57oPNxszkNMjLULiHMPo5CNXc
+	NCzl1FLFl4u1gXjCbNsTXdgHtwSbfGNoIYWFcpAgX2TDvQhT0CH2qlXCtuKv9oY+5viF8d
+	twGnKXOPENvrSCVzH72UDNfYNCQCwLE=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-632-gsKiq7EhOtWtfdNk_EJo2g-1; Wed,
- 16 Dec 2026 10:54:08 +0000
-X-MC-Unique: gsKiq7EhOtWtfdNk_EJo2g-1
-X-Mimecast-MFC-AGG-ID: gsKiq7EhOtWtfdNk_EJo2g_1797418439
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-665-XAyyqijPMaKmx2oX-qs7kQ-1; Wed,
+ 16 Dec 2026 10:54:55 +0000
+X-MC-Unique: XAyyqijPMaKmx2oX-qs7kQ-1
+X-Mimecast-MFC-AGG-ID: XAyyqijPMaKmx2oX-qs7kQ_1797418493
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1DED01800351;
-	Wed, 16 Dec 2026 10:53:59 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C0CE91956080;
+	Wed, 16 Dec 2026 10:54:52 +0000 (UTC)
 Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B400E1800447;
-	Wed, 16 Dec 2026 10:53:53 +0000 (UTC)
-Message-ID: <00de570b-a087-4a6a-b2c0-140f2096b586@redhat.com>
-Date: Wed, 16 Dec 2026 11:53:52 +0100
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A357718001FD;
+	Wed, 16 Dec 2026 10:54:47 +0000 (UTC)
+Message-ID: <ba96603e-49f8-42e6-86cb-27dc5fb8a66c@redhat.com>
+Date: Wed, 16 Dec 2026 11:54:46 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,12 +72,11 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device
- driver
-To: Willem de Bruijn <willemb@google.com>, Petr Oros <poros@redhat.com>
-Cc: netdev@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Jani Nikula <jani.nikula@intel.com>,
+Subject: Re: [PATCH net-next v7 03/14] dpll: dpllsim: Add configurable pins
+To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Jani Nikula <jani.nikula@intel.com>,
  Vadim Fedorenko <vadim.fedorenko@linux.dev>,
  Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
  Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -85,9 +84,7 @@ Cc: netdev@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
 References: <20261207120849.1074905-1-poros@redhat.com>
- <willemb.22ba7af449c65@google.com>
- <20261215095452.3030986-5-poros@redhat.com>
- <willemb.29c24fa1ebc7f@google.com>
+ <20261207120849.1074905-4-poros@redhat.com>
 Content-Language: en-US
 From: Ivan Vecera <ivecera@redhat.com>
 Autocrypt: addr=ivecera@redhat.com; keydata=
@@ -133,67 +130,92 @@ Autocrypt: addr=ivecera@redhat.com; keydata=
  fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
  pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
  fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
-In-Reply-To: <willemb.29c24fa1ebc7f@google.com>
+In-Reply-To: <20261207120849.1074905-4-poros@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/16/26 02:32, Willem de Bruijn wrote:
-> Petr Oros wrote:
->> On Mon, 14 Dec 2026 19:55:52 -0500, Willem de Bruijn wrote:
->>> Please address or rebut Sashiko's unanswered findings, in
->>> particular the High-severity built-in device collision in
->>> dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confusion
->>> (patch 7/14), and the configfs cleanup races in patches 2/14 and 13/14.
->>
->> They are answered now, each in reply to its review mail.
->>
->> The findings on patches 1 and 7 are one, two built-in drivers with the
->> same clock id share a dpll_device. I ran it and it does happen. It
->> comes from the key of the DPLL core though, and a clock id set by
->> userspace is in the tree already, zl3073x has a devlink parameter for
->> it. It needs root writing the clock id of another device on purpose. I
->> would leave the series as it is.
+On 12/7/26 13:08, Petr Oros wrote:
+> Pins are the unit of most DPLL netlink interaction, so let a device
+> instance carry a set of up to 128 of them. Each directory created under
+> the pins/ group of an instance is one pin with type, frequency and
+> direction attributes. The type takes gnss, int-oscillator, ext,
+> synce-eth-port or mux, the names iproute2 prints for these pin types,
+> the direction is input or output and the frequency must be one of the
+> frequencies the driver advertises as supported for the type. The pin
+> directory name becomes the board label of the pin, which gives userspace
+> a stable handle to find a pin by. The attributes are writable only while
+> the instance is not live and return EBUSY otherwise.
 > 
-> The only concern with this is that until now this requires two hardware
-> devices, while this series opens it up to pure software. And with that
-> no doubt to syzkaller reports.
+> At live=1 the pins are ordered as created and each pin records its
+> index in that order, which is the pin index it is registered under.
+> Their frequencies are validated against the per type tables, a MUX pin
+> configured as output is rejected since a MUX pin stands for an input
+> selector, and all pin handles are obtained up front, so that a failure
+> leaves nothing half visible. The device is registered first and the
+> pins after it, so that every pin registration event reaches userspace
+> with a valid device, and a failure unwinds exactly what was registered
+> in reverse order. While the instance is live the pin items are held
+> with configfs_depend_item_unlocked(), which makes rmdir of a pin fail
+> with EBUSY until the instance is taken down. configfs calls make_item
+> and drop_item under the subsystem mutex but links and unlinks the pin
+> directory outside of it, so a live transition racing with a pin mkdir
+> or rmdir can find a pin it cannot hold and fails with ENOENT then.
 > 
-> LLM analysis:
->    Because dpllsim lets userspace pick any clock_id in configfs with zero
->    hardware—and Petr's follow-up adds a second built-in-capable driver
->    (netdevsim DPLL) that also takes userspace clock_ids—any built-in kernel
->    (monolithic builds, allyesconfig, syzbot) can hit this collision
->    trivially. Fixing dpll_core to match owners by KBUILD_MODNAME (which is
->    always distinct even when =y, e.g. "dpllsim" vs "zl3073x" vs "ice")
->    eliminates the bug across all DPLL drivers; adding depends on m to
->    DPLLSIM avoids it for dpllsim alone in one line.
->   
->    A 1-line change matching other in-tree test/stub drivers (I2C_STUB,
->    SPI_LOOPBACK_TEST, TEST_ASYNC_DRIVER_PROBE)
+> The pins register with the mandatory callbacks only, direction_get and
+> state_on_dpll_get, plus frequency_get since the frequency is known from
+> the configuration. The input and output ops tables are identical here
+> and diverge when input pins gain their setters in the next patches. The
+> state is always reported as disconnected for now, the settable pin
+> features follow in separate patches.
 > 
-> I'm not opposed to a small follow-up to avoid a full respin just for this.
-> WDYT?
+> Signed-off-by: Petr Oros <poros@redhat.com>
+> ---
+> v7:
+> - say in the comment on the simulated pin state that dev->lock guards
+>    it while the pin is registered, dpllsim_pin_reset() writes it without
+>    the lock before that. The comment heads the fields the later patches
+>    add as well
 > 
->> The two in the selftests are windows I keep. On patch 2 the order the
->> review suggests has a window of its own, in which a signal leaves a
->> device of the run behind, I tried both orders. On patch 13 the removal
->> by name is there for a killed worker, which cannot report what it
->> created.
->>
->>> Has this series received feedback from DPLL maintainers yet?
->>
->> Yes. Jiri Pirko asked on v1 why configfs and not debugfs, and gave an
->> Acked-by for the set on v2 [1]. Ivan Vecera reviewed v2, v3 and v5, and
->> over those versions every patch got his Reviewed-by. I dropped the tags
->> again from each patch that the AI review rounds changed afterwards, so
->> v7 carries only his Reviewed-by on patches 5, 7 and 9. Vadim and
->> Arkadiusz have not commented so far.
+> v6:
+> - say in the comment on the pins array that it is valid from the pin
+>    setup of a live transition to the end of its teardown
+> - say in the documentation that the EBUSY of a structural attribute
+>    is for a value it would otherwise accept
+> - say in comments why the direction getter needs no lock and why
+>    dropping a device group needs no undeploy of the pin depends
+> - drop the Reviewed-by and the Acked-by, the comments changed since
+>    they were given
 > 
-> DPLL maintainers: since we're not at v7, a re-review would be
-> valuable.
+> v5:
+> - name the pin types the simulator takes in the changelog, int-nco is
+>    not among them
+> - say in the documentation that the EINVAL of a failed live write does
+>    not name the pin
+> - say in the comment on deploy why the lock is taken by hand
+> - drop the initial reference of the pins group when the device is
+>    removed, with configfs_remove_default_groups() as fs/dlm does; the
+>    group is freed with the device and needs no release, as
+>    config_item_cleanup() calls one only for a type with item ops
+> 
+> v4:
+> - document the limit of 128 pins, that pins cannot be added to a live
+>    instance, the frequencies each pin type supports and the errors of
+>    the live write
+> - correct the comments on what the subsystem mutex covers, a live write
+>    racing with a pin mkdir or rmdir fails with ENOENT
+> 
+> v6: https://lore.kernel.org/all/20261202153223.2725780-4-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261125090522.3777494-4-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20261112130359.840795-4-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20261109093523.931201-4-poros@redhat.com/
+> ---
+>   Documentation/driver-api/dpllsim.rst |  61 +++++-
+>   drivers/dpll/dpllsim/core.c          | 243 +++++++++++++++++++++-
+>   drivers/dpll/dpllsim/dpll.c          | 288 ++++++++++++++++++++++++++-
+>   drivers/dpll/dpllsim/dpllsim.h       |  38 ++++
+>   4 files changed, 613 insertions(+), 17 deletions(-)
+> LGTM...
 
-Will do it... although I'm only official reviewer (not maintainer).
-
-Ivan
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
