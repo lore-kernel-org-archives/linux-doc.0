@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443536;
-	b=S+lgXSZJsJCTQV1+l0DlWuLzFrytkuFBHIG5m9OYM+kg/u3/HtQ/Ipe8mo14mpbVUPeG
-	 f9OQvu61JQ7hGF3QrsggV5+VDqfCTShcMlbEg8z2PtiEBBVfBNt2GHK3INmyUG/s4kl0l
-	 CTIb88Zr4ujwrFJDtLrtlN/8lm1O4t4LCZ1yh5QaK4STgCNY86rNlAQQN7g2Eebqzz3YX
-	 in8BshQsvS6WxFp7hRuMeYrq55Vk3ySgmSnE602I/qxOR2l2Al2qf0xa+arJ+AR31abvF
-	 vrQHO8N/3QLT0H0yo/ywYo0e5qeCoPAqJQfmZjlQe/89Twif5Siu4xhETct2xwwdEWA==
+	t=1797443542;
+	b=2g2QvNZuj17urD9wmJLyfxoWiKaffpmLuTQEmpMxE6J3yAECcCmFJqb3h7bHAp15a1F/
+	 MaQhSCEooipuh39adwFw6MdzbXJckzk+fYmIv51GfuFDdqihMKOLkPFHh8643R2aGfvOm
+	 5nFvvSuCsJ8ykXOzCD4ykE9NWp4urDfDwTIg1xc4ejJBkhmiaBqcx4KUzM+cMWgP6NZUv
+	 fReECjVxbr+o350hFkLh1KfZptOOYGRPZHI7NXswthruTGfg2eTbNRKyBSVV7BepSzIQr
+	 Y6Djt+1mkwZ6ne7jKWUVlEAcsQNNHveDtrekFyY7woscVPIZ3RtBMJ7e+VXHYq4lBcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443536;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CPqwPaXLksZ8fg2pBSOFxuiLnc2c71uFcAmsm3iWYzs=;
-	b=3Civ8K19is+GLwF32Tl9A8h5FdlrisoEh0ifHa+Ya183689NRZ3aACG2JhAH5cdhNwPq
-	 Z/8ibtV38n8VFWApIPqYXaceX5ObEqPeBRO6mdLxzV8LPRQcfNYIQae5zBmSP9QXyAUbF
-	 8AzRQZigXL1tCmk85nsL2AanDFs+YNNVMpgQ/BxlLLLItAYbZWhlXc1UM1kwM/GVhdR7F
-	 udcW1p2PVs5G9yl0MT4YqzbpdRwH0U2LiYQnfda3B5GOW05dQiDcaCviwfR8F59EUi0eA
-	 6RYoE4d3eEjrZhNAFluYDfh0yWumP/nxMimEDSZ9/PNzru8icl4XUA42dp91Auulv2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443542;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RJjrAUQ+L2ooVkJuEoWNj6vV5Br2odmTDc+7UuDmkDw=;
+	b=Lj4SljLs3EF5k0P28gsHxxjq2hsoU3UYwj/97jtCiN3RFF2ZQk1CBlMCWSJL2zSlsSyx
+	 j9N/oHmtfeNpvz6XBiPpMQQgYN1gYoP1HADwl9eALly2pmbKhnRaI2dkPL363ZI+E5QFT
+	 eQ0naCf1PRuJE72QRUKX7qrWoIML3b9CbTNLywm9o2mWaCrLL0/mesU2V/6powj8oHlBQ
+	 wqUzXCJl4Ph47Q/dJbFZgzErlCRANcFsBNn6tlnF3fEoI4azn082sBoYJyxlk2LQ9lhIo
+	 6E4ZKlk9o0vCtWeAkkPQ7HUX/6DscdMyBU5YFH08ArOL1JFwEv1ka/yOPisAcPB5Pgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK5LVOUc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mba4Wjzl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7905D606A686;
-	Wed, 16 Dec 2026 17:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8F7606A321;
+	Wed, 16 Dec 2026 17:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mK5LVOUc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A82D1F00936;
-	Wed, 16 Dec 2026 17:52:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mba4Wjzl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E6A1F00936;
+	Wed, 16 Dec 2026 17:52:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443536;
-	bh=CPqwPaXLksZ8fg2pBSOFxuiLnc2c71uFcAmsm3iWYzs=;
-	h=From:Subject:Date:To:Cc;
-	b=mK5LVOUc03mMyXIagquieJkxB48Npp6eNTG4OOgG4/ysN5ImD6YCctFiZ2t7UwlxJ
-	 1ZMPaAttvnFNkUn4BHZwtTRy3yGGvBKhgo0vvuxl03fRtyEujeKaf0no0MOmHXBWrP
-	 rPZ2cwxIKTQuxmGX9Z2mgz4zz8sjghryPuwhsrl+WdPE0Y3tWSA2xmg7l+4TRW0Jp2
-	 jxRVUYgOJ0+6tURwelhAsYaZa0gk6m1WS3wM5Z1tWuPO61QiU37OOJ+Nr7Um3LjidV
-	 Lvm3l3vKqPGgK6TdJng4isJSdDp3PV0DOKN4bFEWT63np3vOg3P6ZptRe5pEhszuAB
-	 nWOqBMTmeHIDg==
+	s=k20260515; t=1797443542;
+	bh=RJjrAUQ+L2ooVkJuEoWNj6vV5Br2odmTDc+7UuDmkDw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Mba4Wjzld1tpVWhEJxYW2DE6DEaoBVZRiNgVhqNqTiJbL/cfMSPksKP25auJ08SQS
+	 zgp/mQryErjLQN6iSd91LJPWGh7HHFh8UpgHLPgpzHI4qY9AxIxSrjFsGyCTAYTRkE
+	 u4zEqPbnAhsglLr14ev1ZFYoUPsaluPuR3DZsrNIf56b7nUTNCcpEMvYeeuthlepYM
+	 l30LjSBcqFBuOsIVVkK1pnhX+edPmPsP7U+/8NnWAL3RaKiZGGM1YDRLpxOm7/B71x
+	 GRZz3g2iyXiStMMvl7Xk73EcmmtP+ekOZRiP0WiwnJ3rqLIiOK30smsMXBaPu7JMFy
+	 Cv8bxYHARr/tw==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: [PATCH v2 0/4] mm: yet further AI fixes
-Date: Wed, 16 Dec 2026 17:52:02 +0000
-Message-Id: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
+Date: Wed, 16 Dec 2026 17:52:03 +0000
+Subject: [PATCH v2 1/4] mm/mlock: cap mlock_count at 1 for batched mlocks
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32NQQ6CMBAAv7LZM2toBUJ78h+GA6kLbBRqtqbRk
- P7dyAO8ziQzOyZW4YQedlTOkiRu6MFWgGEZt5lJbugBbW07Y01LKa5Ma1SmUWiSNydque+n3na
- uNTVWgE/lQ6CH61ABLpJeUT/HI5sf/ZvLhmrirmkcT86dQ7jcWTd+nKLOOJRSvggh80O1AAAA
-X-Change-ID: 20261215-some-more-ai-fixes-5e88f8269510
+Message-Id: <20261216-some-more-ai-fixes-v2-1-547e9a8dd805@kernel.org>
+References: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
+In-Reply-To: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
@@ -77,74 +75,222 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
  "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2264; i=ljs@kernel.org;
- h=from:subject:message-id; bh=HihEyP/ducDrlP2blA2lVPLziMMVwbegljFuDmEI5xs=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVzp9MfvUxR1iV5YX4fffSMMVO4+kvDBas2uPCVabZl
- 35aWUOoo5SFQYyLQVZMkeX5F/H9QSJh8zov+LvBzGFlAhnCwMUpABOZYsDIsDard85XlXzWLPcw
- lUAfj4o9t26/ynl0YIVA4RvpOSX+6xkZDk35z768n2H2d0Nzg1lyaTxrxLim/U5OklzLc/7tVuF
- ARgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7653; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=6tpqGnF1JQJgcsM/mc+PHnEvq8tfonjQgVtJzYrQukE=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVzp/sSDK14z76+tqLuJbYV9+69XwzJh0ospz8Wi7zs
+ Yz3NOlfHaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhIuw3Db7aCDsOVSSuDkg+l
+ TJYRC/29fZ7T80nT1XPZlutl6WzMS2D4H7ntyDujZ8qxk1ucnJJ/PVxw12G1h2Hs9bX9wS8+sRs
+ mswIA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-The usual deal - some more fixes found by our algorithmic overlords,
-filtered and beat into shape for your viewing pleasure.
+mlock_folio() and munlock_folio() batch per-CPU, and nothing orders the
+batches of two CPUs, so a batched mlock can run after the munlock which
+pairs with it:
 
-I filtered 11 patches down to 4 (!), and we're left with:
+    CPU 0                          CPU 1
+    =====                          =====
+    fault in a locked VMA
+      mlock_folio()                /* queued */
+                                   zap the pte
+                                     munlock_folio()
+                                   mlock_folio_batch()
+                                     __munlock_folio()
+                                       clear PG_mlocked
+                                   fault again
+                                     mlock_folio()
+                                   mlock_folio_batch()
+                                     __mlock_folio()
+                                       mlock_count = 1
+    mlock_folio_batch()
+      __mlock_folio()
+        mlock_count++              /* 2, for one mapping */
 
-* mlock (~medium priority) - per-CPU mlock batching could race in such
-  a way that folios are left mlock()'d even after being munlock()'d.
+The last munlock then leaves the folio mlocked and unevictable until it
+is freed.
 
-* mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
-  ever munlocks, leaving the Mlocked count too high.
+Go to some pains to avoid annoying races - don't let a batched mlock, or
+a direct one that set PG_mlocked, add to a non-zero mlock_count, since a
+racing batched mlock might have already counted it.
 
-* madvise (low priority) - don't hold zapped pages while waiting for
-  uffd.
+Also, to ensure further mappings are counted, mlock an already
+unevictable folio directly rather than batching it, as well as any folio
+whose batch would be drained immediately anyway.
 
-* madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
+Taking the lruvec lock for each folio mlocked directly is slow when many
+processes mlock the same file, so don't take it to count another mlock
+of an unevictable folio.
 
-None really need to be prioritised for 7.4, can send all for the 7.5 merge
-window.
+Such a folio is on no LRU list, and clearing PG_lru keeps everybody else
+away from its mlock_count.
 
-Please take a look and make sure it all makes sense. Thanks!
+If a folio is mlocked but not yet unevictable, an earlier mlock of it is
+probably still in the local batch, so drain that first so that both are
+counted.
 
+Fixes: 2fbb0c10d1e8 ("mm/munlock: mlock_page() munlock_page() batch by pagevec")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-v2:
-* Propagated tags (thanks everyone!)
-* Fix lruvec slowdown in 1/4, as per Andrew.
-* Fix folio undercount issue by draining local batch before second mlock of
-  a folio in 1/4, as per Andrew.
-* Skip ZONE_DEVICE folios in munlock_vma_folio() too in 2/4, as per
-  Gregory.
-* Tweaked mlock_may_batch() code for clarity.
-* Don't let a direct mlock which set PG_mlocked add to a non-zero
-  mlock_count in 1/4, as per Sashiko.
-* Benchmarked 1/4 with 64 processes mlocking the same memfd - now ~2x
-  faster than without the series.
-* Tested 1/4 with lockdep, CONFIG_DEBUG_VM and CONFIG_DEBUG_LIST enabled.
-
-v1:
-https://lore.kernel.org/r/20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org
-
----
-Chris Mason (2):
-      mm/mlock: don't mlock ZONE_DEVICE folios
-      mm/madvise: stop MADV_GUARD_INSTALL on a fatal signal
-
-Lorenzo Stoakes (ARM) (2):
-      mm/mlock: cap mlock_count at 1 for batched mlocks
-      mm/madvise: don't hold zapped pages over a uffd wait
-
  Documentation/mm/unevictable-lru.rst |  5 ++-
- mm/internal.h                        |  6 ++-
- mm/madvise.c                         |  7 ++++
  mm/mlock.c                           | 81 ++++++++++++++++++++++++++++--------
- 4 files changed, 78 insertions(+), 21 deletions(-)
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261215-some-more-ai-fixes-5e88f8269510
+ 2 files changed, 67 insertions(+), 19 deletions(-)
 
-Cheers,
+diff --git a/Documentation/mm/unevictable-lru.rst b/Documentation/mm/unevictable-lru.rst
+index 8d11fe6a0854..816bffd0bb17 100644
+--- a/Documentation/mm/unevictable-lru.rst
++++ b/Documentation/mm/unevictable-lru.rst
+@@ -321,8 +321,9 @@ mlock_folio() sets PG_mlocked immediately, then places the page on the CPU's
+ mlock folio batch, to batch up the rest of the work to be done under lru_lock by
+ __mlock_folio().  __mlock_folio() sets PG_unevictable, initializes mlock_count
+ and moves the page to unevictable state ("the unevictable LRU", but with
+-mlock_count in place of LRU threading).  Or if the page was already PG_lru
+-and PG_unevictable and PG_mlocked, it simply increments the mlock_count.
++mlock_count in place of LRU threading).  If the page was already PG_unevictable,
++mlock_folio() skips the batch and increments mlock_count directly; a batched
++mlock which finds it so only raises an mlock_count of 0 to 1.
+ 
+ But in practice that may not work ideally: the page may not yet be on an LRU, or
+ it may have been temporarily isolated from LRU.  In such cases the mlock_count
+diff --git a/mm/mlock.c b/mm/mlock.c
+index 1c70a7829394..709253abbcb4 100644
+--- a/mm/mlock.c
++++ b/mm/mlock.c
+@@ -58,12 +58,37 @@ EXPORT_SYMBOL(can_do_mlock);
+  * indicate the unevictable state.
+  */
+ 
+-static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec)
++/*
++ * It is always safe to raise an mlock_count of 0 to 1.
++ *
++ * Otherwise a batched mlock may run after its own munlock, so undercount
++ * rather than double-count.
++ */
++static void mlock_count_inc(struct folio *folio, bool maybe_counted)
++{
++	if (!folio->mlock_count)
++		folio->mlock_count = 1;
++	else if (!maybe_counted)
++		folio->mlock_count++;
++}
++
++static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec,
++				    bool maybe_counted)
+ {
+ 	/* There is nothing more we can do while it's off LRU */
+ 	if (!folio_test_clear_lru(folio))
+ 		return lruvec;
+ 
++	/*
++	 * An unevictable folio is on no LRU list, and having cleared PG_lru
++	 * nobody else can touch its mlock_count, so the lruvec lock is not
++	 * needed to count another mlock.
++	 */
++	if (folio_test_unevictable(folio) && folio_test_mlocked(folio)) {
++		mlock_count_inc(folio, maybe_counted);
++		goto out;
++	}
++
+ 	lruvec = folio_lruvec_relock_irq(folio, lruvec);
+ 
+ 	if (unlikely(folio_evictable(folio))) {
+@@ -83,18 +108,17 @@ static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec)
+ 		goto out;
+ 	}
+ 
+-	if (folio_test_unevictable(folio)) {
+-		if (folio_test_mlocked(folio))
+-			folio->mlock_count++;
+-		goto out;
++	if (!folio_test_unevictable(folio)) {
++		lruvec_del_folio(lruvec, folio);
++		folio_clear_active(folio);
++		folio_set_unevictable(folio);
++		folio->mlock_count = !!folio_test_mlocked(folio);
++		lruvec_add_folio(lruvec, folio);
++		__count_vm_events(UNEVICTABLE_PGCULLED, folio_nr_pages(folio));
++	} else if (folio_test_mlocked(folio)) {
++		mlock_count_inc(folio, maybe_counted);
+ 	}
+ 
+-	lruvec_del_folio(lruvec, folio);
+-	folio_clear_active(folio);
+-	folio_set_unevictable(folio);
+-	folio->mlock_count = !!folio_test_mlocked(folio);
+-	lruvec_add_folio(lruvec, folio);
+-	__count_vm_events(UNEVICTABLE_PGCULLED, folio_nr_pages(folio));
+ out:
+ 	folio_set_lru(folio);
+ 	return lruvec;
+@@ -197,7 +221,7 @@ static void mlock_folio_batch(struct folio_batch *fbatch)
+ 		fbatch->folios[i] = folio;
+ 
+ 		if (mlock & LRU_FOLIO)
+-			lruvec = __mlock_folio(folio, lruvec);
++			lruvec = __mlock_folio(folio, lruvec, true);
+ 		else if (mlock & NEW_FOLIO)
+ 			lruvec = __mlock_new_folio(folio, lruvec);
+ 		else
+@@ -235,6 +259,15 @@ bool need_mlock_drain(int cpu)
+ 	return folio_batch_count(&per_cpu(mlock_fbatch.fbatch, cpu));
+ }
+ 
++/* Can this mlock wait in the per-CPU batch? */
++static bool mlock_may_batch(struct folio *folio)
++{
++	if (folio_test_unevictable(folio))
++		return false;
++
++	return folio_may_be_lru_cached(folio) && !lru_cache_disabled();
++}
++
+ /**
+  * mlock_folio - mlock a folio already on (or temporarily off) LRU
+  * @folio: folio to be mlocked.
+@@ -242,21 +275,35 @@ bool need_mlock_drain(int cpu)
+ void mlock_folio(struct folio *folio)
+ {
+ 	struct folio_batch *fbatch;
++	bool first;
+ 
+ 	local_lock(&mlock_fbatch.lock);
+ 	fbatch = this_cpu_ptr(&mlock_fbatch.fbatch);
+ 
+-	if (!folio_test_set_mlocked(folio)) {
++	first = !folio_test_set_mlocked(folio);
++	if (first) {
+ 		int nr_pages = folio_nr_pages(folio);
+ 
+ 		zone_stat_mod_folio(folio, NR_MLOCK, nr_pages);
+ 		__count_vm_events(UNEVICTABLE_PGMLOCKED, nr_pages);
++	} else if (!folio_test_unevictable(folio) && folio_batch_count(fbatch)) {
++		/*
++		 * Count an earlier, still batched, mlock first so that this
++		 * one isn't lost.
++		 */
++		mlock_folio_batch(fbatch);
+ 	}
+ 
+-	folio_get(folio);
+-	if (!folio_batch_add(fbatch, mlock_lru(folio)) ||
+-	    !folio_may_be_lru_cached(folio) || lru_cache_disabled())
+-		mlock_folio_batch(fbatch);
++	if (mlock_may_batch(folio)) {
++		folio_get(folio);
++		if (!folio_batch_add(fbatch, mlock_lru(folio)))
++			mlock_folio_batch(fbatch);
++	} else {
++		struct lruvec *lruvec = __mlock_folio(folio, NULL, first);
++
++		if (lruvec)
++			lruvec_unlock_irq(lruvec);
++	}
+ 	local_unlock(&mlock_fbatch.lock);
+ }
+ 
+
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
