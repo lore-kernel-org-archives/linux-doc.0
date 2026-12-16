@@ -1,104 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412485;
-	b=V0VB+lJjEJrguPvFSL35uP13ddWhOy9kDSzLLtGXc/WNVfs1CdJwP3wUQbhq+01GH9z1
-	 X295Sj8e2LCqNpbIyMjBKNW81bBf4rHxrZFYccat35r/fTz65LxgUKBAJ1uK8HnK/NoXp
-	 4KEiIVIBDV/loObgUDia1j4q1V10m1HJoh4Il868a2jdGLx0Lvv57zJqyWSRaJyQ4ZcVA
-	 tHaynn37Ynq/xHBX6ZvzUQ20DAU4o1NNq8+p01Rw0URausgX2eURQXZYVPNmErQUhyMN/
-	 dilTTtHc9avcs7T2ZpP3HIMtiHujtUYTG7gMGEnQHLm3W3eNXPpXiU34A7nZJDc17rA==
+	t=1797412554;
+	b=bXk7ZX26S1ydV0b1b3RmXeOwW4/UojOv0QNL5RLJabLMZrtWoz4JZUe81J2/Uk57HNyf
+	 l4obKSiJXw0FmqCFwoEIiId4l0hjTldPBHBdm7JjoUQqx/VBnou4Y2uqtn55Qnm5t/VHp
+	 IeD04OFf9S7a4979DPLmk5qdOM3M2Qb2RL1JJQtqZs2G/5VDhJeE2mIxl40lOLzmj1i8M
+	 b1qu1mc6c6Ka9sESJqhbuNHebOa/2Lb5kba1qA5hMUKBLNpk8l3ixp/0RWWUqtFQce4pp
+	 sidhjUYcRagYPJecnfZt0gvghsnnuYFxt0bk6Tr5nFdsAjPjZP8M5rBV3q9gumWNCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-	b=jZd+EosZRySTmAzMDG8zlB4UNJoTQOjJ7GxL05SCu8IUB++EXT0oSd024y2SAcRC1WzA
-	 gZoDLbfIycZWIQP4nlgsAtH4TzfNsyKC3nhqWHasm4GH/HK0ZAaa/0VyVlqwPBASlGFHU
-	 AQNWS0C4xJ28S0A9sYhDxby6dnjfDKH+guFAxUYLjQ4KMuZBFskD3kzGGVFnBLRBzkqJg
-	 XWYIL3VfKMsT4SbH5dhoe7KnAyNxcX0OTkq3yA+ZsKScTR7Hi1wrAMZZbPliLwr49/sW7
-	 dPLQ0VLDskaNkhghq+u5nM6JKxKkRisbPO+gpfXcP4so9xt51wx0JFu5PWYjAIvIu5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412554;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
+	b=cMwB/NI19nzOTkK9fHWeHhDhkBFFyBZsIZ4QHnGC12iig0YP6hOCbkAaJn42nHFljJ+s
+	 aGyN0aYYOxwuNOF4RamsS0JGqQ1ffuzAAV1zmkGzqkPx1ww0+BQKJFeXZ+x/Eduo60hiT
+	 bDQ5LJfgopohr2GyUWBVIKaWL1G2f+fBigi6n3T1tNUxnJRf1c/lv0ABV++Idm2NPVrGt
+	 dLYoEb7Punu0FTJIiwo4MIdCnSkSRpDWwvoCQBGvlHX3FnmxkX49HVnCVSz6Ho+senv0f
+	 iEGSILD2MQVIwuuzElCyAEegjS+xeq/sMuRI62R+0h3KWjXMNMBvTomY6M3cljFfnGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10869606A327
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 09:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10869606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B03A606A322;
+	Wed, 16 Dec 2026 09:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B03A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492690dd5daso1333951f8f.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 01:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412483; x=1798017283; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-        b=TlTZWOhmZaDPPTmpFMHbTFMfGwPBfh1JSi4btFFgQ0V74f3B9jsywFO3cCVM0QWPXc
-         mIq44RO0Yq4GW1jYCYTYJhW4yNGLPHh4vVX1OJGt79VOUfBIcNkBgfCsd4PGSzSa/hua
-         AFNOPjiQ1UGTrkdMNiJwLrgf+L4lgzq53d9x+jiT38LH44nt6KpGrDt0EudP6i/hSYR2
-         q+3i3xRr/sKLC2jlr2UgFFVY5b5b/OTQ+SGAuhPuOZP3+W37S0ch7nKEzPJSsEKFD3kw
-         NLDfHl/+NR7GmYPPmE2za4Ikl62o65q6Ypxkobx4JJEyMtKCMqz+pyyMX75aHDp69GpD
-         Yqpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412483; x=1798017283;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-        b=bw2KPdU9RTNceg8riEQGdVc0u+bOkz07duuBE/PZS4Xbuq2sWLyW7xGoIfIDKbodzR
-         IU1V3ubG6ov3BEL8D0o6R6k+BPexXszlklVChHxlTGPtBGFELhsOXxrySGdONUftduVQ
-         AKUp+T/6FUFouKL+gqt3yJzt5gUO7lHnM6zqROZsbFrrxFjK1VcLqA13jgeYWwpFcsQg
-         uMoyfiVv+gBosxxk42Jpf6Bc5HFV1zJSjOP/OwU4sITMAj3Ps57nuAPrVnqnRNRWEAeh
-         FiA4akmXC5RwythE5GnBEj5hmWUlhpkSI3h9qrsSKbSMrmTsiKEWzMqXN/yvTL8Wmi5J
-         v5bQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhDm2fTxKeN9LE70s5C6lmjQ3EDu+WK+7AGwLpw+7Fer3v4eWn0wdL8iaj3tZaSB5x03itztyar5k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG956Exk/msITtc7t1CpnpQ+7/KgZzaNqpDvEj+T2HoLsoV4Jzs
-	Kfb1Z2R3RahXCpKOsZldheQIBDKIGw+imG7HURy88bTCkyqqli49IwSm
-X-Gm-Gg: AZFdTZdt8RuE09b2fPTlbhlfb5q58T/hpfTnjVGBN4TlQNWoczXTUENwamBfPWBm8g5
-	dCbGfVb2k9HhCAwzvs0G2QzncnyaVuPNei4L05CrIhg7w1VdkNhIiuVatPSR0GVNV3uR9qq0567
-	bdxVjNpiIXxQzhexIFMtPFWWEdvU/xgNOm8IHVUUai06rZeoDQn7jrDgzbwR3QQPOh8uvC56Lml
-	8342ClfA8q/jfQRCldu1iSnwmmMC//TGqoX7LKf3gk2PtrDxAs0ZD2py2t93T9vx66MBQxtjLkX
-	GbaV70c6j2iodX+5h4Fp7vEwMogb3+catE1APo5WjzMr0OaqSFYUQoYkAbdOuUwlbFJ345sb5Ag
-	2MidQHsuNwSq81OW1mir+xA/BpCrUcxBTqS9xnKohp1HI4n7hvFp8Dziw+4uQPmxXIzRp+HJHps
-	an8MJYH2CUHdeIGKCbKyeq+E6yWVdj1saXoAWHpmbmyhDX/WEOx24gThG/lfooQCsgrXjhvVEe4
-	ztT1o8D9AbBCJu62bmSb0zD7SsphtBTjtyvEBe100/rVMsN69CdVNdkyR7exnlbxWoemh9RzTNP
-	QEgIuENzzHKNWrxj6kn0h8t6WZpZH6lGjEVOmU5ceYYvTEGefRAUfVQA7SwxOoY+QX5Un9P3yj3
-	oZ+XkwIwPOWqgpLV6wuSWqohRcX5GVlgOlI+jzmd0ODbicEAr9XEeE7BX
-X-Received: by 2002:a05:6000:41c9:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4ea7e9ed71cmr2683446f8f.30.1797412483180;
-        Wed, 16 Dec 2026 01:14:43 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm4274297f8f.11.2026.12.16.01.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:14:42 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:14:36 +0000
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: 
-	Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>, George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <zudeodz6ogp6it7ncnmq3th5qjzbjfil76kusvtrcofoe2cfb6@tqmho56warlu>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214042325.3af02a1e@jic23-hlaptop>
- <ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
- <20261216002823.51e52fbb@jic23-hlaptop>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N;
+	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797412545;
+	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=oJsrs75NKXTqu9oL3FHlXT5GDiyfpxDUaSewRj42LMxkbl8LmiPYtJb1p2s3TlQ7k
+	 d7Y9H0S/lU06M4Xm31oPomJ9++2vI/oIBMyi4ic0DLeKeexzK8qnKwibACyglghzDK
+	 ca/RhD+dEQOjI1WQ0K4/EkRv97YDBRkSHCs4TOZg=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261216091545epcas5p2afa8a895e7ce8df9040b6a8cfa706419~xsS-pKGy72218522185epcas5p2J;
+	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.93]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jq7Yr6PkQz6B9m5; Wed, 16 Dec
+	2026 09:15:44 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+	20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62~xsSygSHxJ2761527615epcas5p4N;
+	Wed, 16 Dec 2026 09:15:31 +0000 (GMT)
+Received: from green245.gost (unknown [107.99.41.245]) by
+	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261216091527epsmtip2fe54d2fcafffc3794173f2cb927027b1~xsSuaCpok1365213652epsmtip2R;
+	Wed, 16 Dec 2026 09:15:26 +0000 (GMT)
+Date: Wed, 16 Dec 2026 14:44:30 +0530
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Jens Axboe <axboe@kernel.dk>, Sumit
+	Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?=
+	<christian.koenig@amd.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+	Kara <jack@suse.cz>, Dan Williams <djbw@kernel.org>, Matthew Wilcox
+	<willy@infradead.org>, Theodore Ts'o <tytso@mit.edu>, Andreas Dilger
+	<adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Ojaswin
+	Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)"
+	<ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino
+	<cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>,
+	gost.dev@samsung.com, nitheshshetty@gmail.com, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Message-ID: <20261216091430.g7kwues6ygcxfkka@green245.gost>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -108,120 +91,60 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+In-Reply-To: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-CMS-MailID: 20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62
+X-Msg-Generator: CA
+Content-Type: multipart/mixed;
+	boundary="----LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
+	<20261201155938.3028275-1-nj.shetty@samsung.com>
+	<20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
+Content-Type: text/plain; charset="utf-8"; format="flowed"
 Content-Disposition: inline
-In-Reply-To: <20261216002823.51e52fbb@jic23-hlaptop>
 
-On 16/12/26 00:28, Jonathan Cameron wrote:
-> On Tue, 15 Dec 2026 09:57:16 +0000
-> Rodrigo Alencar <455.rodrigo.alencar@gmail.com> wrote:
-> 
-> > On 14/12/26 04:23, Jonathan Cameron wrote:
-> > > On Mon, 07 Dec 2026 20:07:14 -0600
-> > > Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
-> > >   
-> > > > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> > > > 
-> > > > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
-> > > > wideband microwave upconverter.  
-> > 
-> > ...
-> > 
-> > > > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
-> > > > +	.type = IIO_ALTVOLTAGE,						\
-> > > > +	.indexed = 1,							\
-> > > > +	.modified = 1,							\
-> > > > +	.channel = 0,							\
-> > > > +	.channel2 = _mod,						\
-> > > > +	.address = _idx,						\
-> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
-> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
-> > > > +	.ext_info = admv1355_lo_iq_ext_info,				\
-> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
-> > > > +}
-> > > > +
-> > > > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
-> > > > +	.type = IIO_ALTVOLTAGE,						\
-> > > > +	.indexed = 1,							\
-> > > > +	.modified = 1,							\
-> > > > +	.channel = 1,							\
-> > > > +	.channel2 = _mod,						\
-> > > > +	.address = _idx,						\
-> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
-> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
-> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
-> > > > +}
-> > > > +
-> > > > +static const struct iio_chan_spec admv1355_channels[] = {
-> > > > +	[ADMV1355_CHAN_RF] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.output = 1,
-> > > > +		.channel = 0,
-> > > > +		.address = ADMV1355_CHAN_RF,
-> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),  
-> > > 
-> > > It's a voltage channel, so why is hardwaregain appropriate rather than
-> > > scale?  
-> > 
-> > there's no raw value for scale to convert, and the attenuators are configured in dB,
-> > which changes the RF signal itself, as in hmc425a, ad8366 and admfm2000. 
-> 
-> That makes sense. I'd forgotten about that usage of hardwaregain.
-> 
-> >  
-> > > > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-> > > > +		.ext_info = admv1355_rf_ext_info,
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_LO] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.channel = 0,
-> > > > +		.address = ADMV1355_CHAN_LO,
-> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
-> > > > +		.ext_info = admv1355_lo_ext_info,  
-> > > 
-> > > So this is the control if we have no clock?  
-> > 
-> > For frequency, yes. It also configures filter_type and sideband. Other LO control
-> > can be found in the child channels.
-> You called out in the other thread that it might not be a fixed frequency
-> source. It seems a little awkward to have an interface that is kind of fixing
-> up that we don't know a clock frequency but isn't able to describe varying signal.
-> 
-> Mind you I don't have a good idea for an alternative.
-> 
-> Jonathan
+On 14/12/26 01:21PM, Christian Brauner wrote:
+>On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+>> A new dma_buf_io_tag() file operation returns a tag for the device a
+>> file does I/O to, or 0 if it can't do dma-buf I/O.
+>> One registration serves all files with the same tag.
+>
+>No, please stop piling on ever more file operations just for dmabuf. I
+>granted one which seemingly also got merged last cycle without an
+>explicit ack from any VFS people. This is annoying enough already and
+>next time I'll revert this.
+>
+>Now you keep piling on. First taking a rare FMODE_* bit and that got
+>dropped thankfully. Now a second file operation. What's up for next
+>cycle? Three more file operations and a couple more FMODE_* bits?
+>
+>You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+>whether the file's data is still on the device the buffer was registered
+>for.
+>
+>But that can be answered where the bio is built? iomap knows the device
+>for each extent and the block layer can simply refuse a dma-buf bio for
+>a disk the buffer wasn't registered on.
+>
+>That was even part of the first XFS RFC. Then a registration can be
+>used with any file whose I/O ends up on that disk and you don't need a
+>tag at all. Why is that not a design that's acceptable?
+>
+Thanks for the feedback and sorry for the churn. We will move away from
+the extra file operation and do the device check in the block layer
+instead.
 
-The frequency value is used to key recommended filter settings based on filter_type
-value (wideband vs narrowband). Then, yes, the frequency value coming from an attribute
-or clock would be static with manual filter switching, mostly used while doing test and
-calibration sequences, or in real applications with fixed LO. The varying signal use case
-is covered when the filter LUT is used and the preset switching is controlled by external
-hardware (e.g. FPGA). When LUT presets are being used, some attributes becomes read-only,
-as the part provides some readback registers for effective values. For V2, will consider
-returning -EBUSY for read/write on this attr once LUT is enabled (guess I have missed that).
+--
+Nitesh
 
-> > 
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
-> > > > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
-> > > > +	[ADMV1355_CHAN_IF_COMPLEX] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.channel = 1,
-> > > > +		.address = ADMV1355_CHAN_IF_COMPLEX,
-> > > > +		.ext_info = admv1355_if_complex_ext_info,
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
-> > > > +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
-> > > > +};  
-> > 
-> > ...
-> > 
-> 
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
+Content-Type: text/plain; charset="utf-8"
 
--- 
-Kind regards,
 
-Rodrigo Alencar
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_--
