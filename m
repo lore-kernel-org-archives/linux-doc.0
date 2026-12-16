@@ -1,70 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449060;
-	b=ggIh11eX3JWbxTpl+RwwgqCTucUpohxbkXKY5qUoSVKEnENcaZJ/8DfBi82htIOMjPw9
-	 AtYHj1mMjydM+dpFxgQeUzZONjtIkFfMzgGkI2pqznxMF1P5E9smCyXet9cH/pmgi6SWy
-	 u/WhM7RdEQ2JmwSaA0M2xwpnbMyaxLEhjJaEJLBTO6OA46A7QolHeTYp5a/aG6sgentPt
-	 urR7N6t270LMQCvHfogirSp0lJFEqeDeE882Fu8IdlbZ62C2X9fMZ7J1+oR3CZ0IS0QAE
-	 s0VLWeBVpUkP+9o4NNaQkJMeJdaaL+MtL8OjSvmYZzdIJTf03YbQhw+2bT0NSc5hApA==
+	t=1797449299;
+	b=rf6v+iXKc8Z+4PnC2G951ctLtJGIZ3CgVNC7jlhvXf1R4QBPz5+5kQtlP9LRcW2miC1x
+	 +Ez+XQUdRzplb54WkQ7v6326pZh0t6tMSE0Lhu1gl/llzu3dbhmwshbBtOUrRKgnqviWt
+	 QiUdgAh4D+pFZUbG37Zbv4RWJCDXvPLRf3CQQcUIXuZj4xDqh8EFeMcY0Q3nzni2cmPty
+	 /lKMKKxf3fbe9/pv2UsWuEuGD/TcqgDLHeG/ThzZZPXGjebO+suivs3wnvlym6vY4H4Ox
+	 rsaNNramDrPAbVtakmr/UJ2rKbtjbffy3igr2q2yvT47E0mFbeDnU9l4VY1eGIsSPyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449060;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=vfI1/tTM2P81Tzt1+tYNbBkF4zL1EOZ/ppE3RxT+0ZQ=;
-	b=LTORzjZiofGUj9Oa861VUF20ojO8vJxDevodUOUCB8fGi8igIbV1bSeat03roeqK38/H
-	 XKNL1CE/or7uCVtagdGy664ajNvF0uRnVtKSG1aHLDdXkRuFORMaI94KYbYY3BhO9aVKN
-	 HBeWnSXeervlPI7jPN1KQO0l237OdLgLYMnB4E1ilZ7V2zGqg6f83R9BFgga5E68ipejx
-	 vqoKjCGvyIlWx0mOfNdMg/sF6BjHLWEEf3F3aSsO8JYKVK+Vu5rorWp5W8LtYKK8DHe4B
-	 VK93BrIFaoIXT1bttAxtTdeWdV6eNuIMubC22tzdZBN57bsQ2VwhPDzVCf5iae9sx4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449299;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:X-Spam-Score:
+	 X-Spam-Checker-Version:X-Scan-Signature;
+	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=;
+	b=pUmxllltRQYxzcitbgQ0GmonOO1Tc3QyV1FUbfBZfz2ASk5MLXJuMkJjdNnO5ckNCeuB
+	 fSlNnmr3zcA2cy0PsKCAWzszvjoLKMnm+SPEZFNXkVj5qfbb+tetWNuHB43cdnWgdfk0C
+	 e183ci82wLD+pGPX0QWPC9vOJMOPwP2MBnDdn1c5NEiaBk+L755DjSbxrAlcAs9sNwDAM
+	 B9/DNAKrXYd8ukUg/HVnG8TzdemshXtXu9Cc1xDOQALfQxmo7IfJLQOxE/HZOYkxa0E+a
+	 qYHb2mz1LPGbFOFPwSsblXyD131gyPZ0w7bQnMd54cC6CdxNPmRU47AGtb/pcoG1ILA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18A3B606A31D;
-	Wed, 16 Dec 2026 19:24:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A3B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=cs.stanford.edu;
+	spf=pass smtp.mailfrom=cs.stanford.edu;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b="E/XFLQIt";
+	arc=none smtp.remote-ip=171.64.64.25
+Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BEE606A321
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 19:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6BEE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F3E76143D;
-	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 80DDE3F632;
-	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797449058; bh=AP8Md0fYKdzJwZjM5J0qntLNPqIyejdqLpeW6QIXT/I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=nv7cUPHLibV4jpclWQIqPZU9BleBPefBb4ReDTMw9YKH1ifddze/I/Kmj0XOne0rq
-	 r3b7z5BS3bTZ/96+x4F4DUIVFBaiQ2c7kj7Pj+DbIq20uBs8KxjCMpcmlTTwUzapMz
-	 cz8I1s1kXdHvw7NBxt+elSAwZx8K+CFzijG9qCyQ=
-Date: Wed, 16 Dec 2026 19:24:12 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
- FUJITSU-MONAKA Erratum E#030004
-Message-ID: <ayLlXOXFdRqzCBUG@arm.com>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=E/XFLQIt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:Content-Type:Cc:To:
+	Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=; t=1797449298; x=1798313298; 
+	b=E/XFLQItnxP0CoYPi+Mri7ljkMW9k8ukNKFTYrh+ssPe7EzjYdejkCW5WZXbPGpcrHqn3/oRXam
+	vVKaQKIS9+mLvOZlDbu6i9dxRirUIMqduAEoKgh5TU87eD/SITmnUfQ3jV8opik6VIFn870x62foB
+	e+mjykcs3blE/E/QBHGJfdWhZjKnn4tVcLS67UeKGBneqfpSaeYEvM8K7Ys08AZvtyFpsTTZ16Kng
+	lNmGRtmK9WSWb6ayUjhqUT70rO9QLw8MR0P4kMRvInx3EBCJuXFDWa8CSTUcqH77IRacGjrlpZrcx
+	yEAT/7m7yo9SHuNvPDZkLVLdKI9kvX4OIgrQ==;
+Received: from mail-yw1-f177.google.com ([209.85.128.177]:60782)
+	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.94.2)
+	(envelope-from <ouster@cs.stanford.edu>)
+	id 1xduff-0005D5-Nq
+	for linux-doc@vger.kernel.org; Wed, 16 Dec 2026 11:28:18 -0800
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b7c4178744so10597477b3.1
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:28:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfDZMMxo7KrsHj0CMK4VTr5nyMvKfFEgwFfuggiPdv5zIn7A8SeOGK7dFU+l7zrtEn0m6xXecKUcQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3C2s5h9E95BS1kCk3hk1GZCIDd6c3A4VaANDbUxbGQLuTIP9t
+	IlJjyp9JJl/AogU0Vb0y7W+HPEhtvVT25Bbfiof4J3pARAoCIT7dVqfKU9rrDcsg3nvdOpMqwk1
+	uJsKE1QoQBF3IGNOn/fNU7lzITaVldHc=
+X-Received: by 2002:a05:690c:c62f:b0:8b5:6a79:6290 with SMTP id
+ 00721157ae682-8b7bf103556mr6865907b3.36.1797449295066; Wed, 16 Dec 2026
+ 11:28:15 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,42 +70,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
+References: <20261215214635.67984-1-ouster@cs.stanford.edu>
+ <20261215214635.67984-6-ouster@cs.stanford.edu> <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
+In-Reply-To: <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
+From: John Ousterhout <ouster@cs.stanford.edu>
+Date: Wed, 16 Dec 2026 11:27:39 -0800
+X-Gmail-Original-Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
+X-Gm-Features: Aa3M54onmBiHl3FoVE2rbs1VAjfIgRUFgRla9PPMIzrBZ2LMUrqAJbYQPc3VcQw
+Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
+Subject: Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and homa_peer.c
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com, 
+	horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org, 
+	bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Score: -1.0
+X-Scan-Signature: 49896a3a751959820c06ecc920723d92
 
-On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
-> This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
-> 
-> On affected CPUs, if a wake-up event generated by clearing the
-> global exclusive monitor or by a SEV instruction arrives in the
-> same cycle as a WFE instruction commits, the CPU may fail to
-> advance the program counter and re-execute the same WFE
-> instruction. If no further wake-up event occurs, the CPU may
-> remain waiting indefinitely (for example, in spinlock code).
-> This may cause a system hang before the generic timer event stream
-> is enabled. WFI, WFIT, and WFET instructions are not affected.
-> 
-> After the event stream is enabled (shortly after the secondary CPU
-> bring-up), event stream could wake up affected cores.
-> However, in order to prevent the condition during secondary CPU
-> bring-up, the workaround replaces all WFE instructions in host kernel
-> code with NOP using the boot alternative framework before the secondary
-> CPU bring-up on the MONAKA CPU.
+On Wed, Dec 16, 2026 at 12:11=E2=80=AFAM Matthieu Baerts <matttbe@kernel.or=
+g> wrote:
+>
+> Hi John,
+>
+> On 15/12/2026 22:46, John Ousterhout wrote:
+> > Homa needs to keep a small amount of information for each peer that
+> > it has communicated with, including information about the peer itself
+> > plus routing information to communicate with that peer. These files def=
+ine
+> > the peer-specific state and provide functions for storing and accessing=
+ it.
+>
+> (...)
+>
+> > diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
+> > new file mode 100644
+> > index 00000000000..3cab50e0a40
+> > --- /dev/null
+> > +++ b/net/homa/homa_peer.c
+> > @@ -0,0 +1,699 @@
+>
+> (...)
+>
+> > +/**
+> > + * homa_route_get() - Returns a homa_route object that can be
+> > + * used to communicate with a given host over a given socket. Indirect=
+ly
+> > + * provides access to a homa_peer object for @addr.
+> > + * @hsk:        Socket where the peer will be used.
+> > + * @addr:       Address of the desired host: IPv4 addresses are repres=
+ented
+> > + *              as IPv4-mapped IPv6 addresses.
+> > + *
+> > + * Return:      The homa_route associated with @addr, or a negative
+> > + *              errno if an error occurred. On a successful return the
+> > + *              reference count will be incremented for the returned o=
+bject.
+> > + *              The caller must eventually call homa_route_release to
+> > + *              release the reference.
+> > + */
+> > +struct homa_route *homa_route_get(struct homa_sock *hsk,
+> > +                               const struct in6_addr *addr)
+> > +{
+> > +     struct homa_peertab *peertab =3D hsk->homa->peertab;
+> > +     struct homa_route *route, *other;
+> > +     struct homa_route_key route_key;
+> > +     struct homa_peer *peer;
+> > +
+> > +     /* See if we already have a suitable route cached. */
+> > +     rcu_read_lock();
+> > +     homa_route_key_init(&route_key, hsk, addr);
+> > +     route =3D rhashtable_lookup(&peertab->route_ht, &route_key,
+> > +                               route_ht_params);
+> > +
+> > +     /* Note: if the refcount is zero below we don't have to remove
+> > +      * the entry from the table: the fact that the reference count
+> > +      * is zero means the entry has already been removed from the
+> > +      * table.
+> > +      */
+> > +     if (route && refcount_inc_not_zero(&route->refs)) {
+> > +             /* Make sure the route is still valid. */
+> > +             if (dst_check(rcu_dereference_protected(route->dst, 1),
+> > +                           route->dst_cookie)) {
+> > +                     /* jiffies advances every few ms; an unconditiona=
+l
+> > +                      * store here dirties the line ~1M times/s under =
+load
+> > +                      * for no extra freshness.
+> > +                      */
+> > +                     if (READ_ONCE(route->access_jiffies) !=3D jiffies=
+)
+> > +                             WRITE_ONCE(route->access_jiffies, jiffies=
+);
+> > +                     rcu_read_unlock();
+> > +                     return route;
+> > +             }
+> > +
+> > +             /* Drop the reference we just acquired above, then remove
+> > +              * the entry from the table.
+> > +              */
+> > +             homa_route_release(route);
+> > +             homa_route_remove(route, peertab);
+> > +     }
+> > +
+> > +     /* No existing entry, so we have to create a new one. Switch from
+> > +      * RCU to real locking for this.
+> > +      */
+> > +     rcu_read_unlock();
+> > +     route =3D homa_route_alloc(hsk, &route_key);
+> > +     if (IS_ERR(route))
+> > +             return route;
+> > +
+> > +     spin_lock_bh(&peertab->lock);
+> > +     peer =3D homa_peer_get(hsk, addr);
+> > +     if (IS_ERR(peer)) {
+> > +             spin_unlock_bh(&peertab->lock);
+> > +             homa_route_free(&route->rcu_head);
+> > +             route =3D ERR_PTR(PTR_ERR(peer));
+>
+> FYI, the CI spot a coccicheck issue with this patch, at this line:
+>
+>  net/homa/homa_peer.c:398:10-17: WARNING: ERR_CAST can be used with peer
+>
+> See: https://netdev-ctrl.bots.linux.dev/build/cocci/results/956509/
 
-Are there power implications with this change or you don't care for such
-deployment? All waiters become busy polling.
+Ahah; I wasn't previously aware of ERR_CAST. This is fixed in my
+sources now; thanks for the message.
 
-The event stream is currently only enabled from a core_initcall(), after
-smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
-may be to enable the event stream in .cpu_enable() for this erratum. At
-a quick look, we don't have any locks on this path before the
-secondaries reach it. For the primary CPU, we don't care anyway since
-there's no contention to trigger the WFE. We also need to avoid clearing
-the event stream in arch_counter_set_user_access().
-
-Anyway, not saying it is simpler/better, just wondering whether it has
-been considered as an alternative to NOPs.
-
--- 
-Catalin
+-John-
