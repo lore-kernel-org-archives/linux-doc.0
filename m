@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461750;
-	b=B8FVUpHcVCe6HSRnSLS+BjitEMPv5t1CgymWqbH/xA0EiEGwBAdjO3okFra1teqAFnNr
-	 0NefSYvEHMaREOuWrKGtvMysmoeLP7QC02Bq2B+Hzncz/8eLytAaW6FKtgjXVnUpx4Hnj
-	 EffJ4AvCLyM+jrm+XTeGwKMRb8XAdhwS/OHfRkdkbkOKjZ1YyC2DrVGuAm1XrvkyKnmi1
-	 tKXmVpPTEO8Mhkmx8N0pn8Z/4WIe8lIbZAGTTKjjUCW9v5SjeLSihJgT5Nk8TFJdSLYVd
-	 cGsOut0Z9CMmC3QS69iqbkiTi+R0eYWG/c6xlsfeZpcRii6I/tAZtpnJ5RmQkfJJwNA==
+	t=1797461746;
+	b=GP+H0Edo5TyMGTYaqaKUaqm2B3NGlQLJoPMoeMQs/zlAODS8IIcdqc9qNHTk/cVFYWYP
+	 cMdkmfX6bjCBM6YhGd4bXqeMNFs3hmoxGVY6fxT66iEKGN5d+sietdSZUqaYy84+l0bhY
+	 0kpVcr5Xli2k5F3sQwGHCx4RBnDpC+GPj8RLtVp/mI6ZPYDEKjkep/vWwJKlj3ugO0vdv
+	 zIjLvn4HSflq7XXNTPvtYpLeC7bC+CVla9n8/GgXOOJfrfZwTf9oxskvSlKJEP3lbO1Ht
+	 Z8DCCBEpqxpNcfSLL6s8phjtRkaa7GOzHg6ZC70Ng6opXx/R69jIiLr1rHx5qfPWFGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461746;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FHSTt74SA2su3cdLXkJ2/7s5HrgRZIgaHumagDmIS/o=;
-	b=GaFVv11iSUkllyYL2SKfB1SWODHR56DONB2t85CuJemMpS8a5frAkLqifFy1ZmWBLBIc
-	 2KWnS2QUX7gbJ18lGZLJvPLuepQwuKuKqGqC4mH+e1qzqro+eHOoUqG8kK6twxqtuKIvF
-	 xqnpzZG0kcjukLxlT1KO3MrpqBav4oDNzACDi0CUa+cDp8jogOlXTauC2cmHACDk3yXcm
-	 7iq0Ah+PZWhm8xlE+G5/wViHD9k2QXrz1Ioux+AjclGPBhTVxu//emw5rex5AWJrPLO0w
-	 NjHT9BhZM4EvYhn7qy1Vc6OLnTUxe1wN3aEXBff6zaYWDjvoWCDxHB7e2mIjOroheJA==
+	bh=ZO/3MLCaVGhP5x+5B670xf86vi54abr1kryPFSHEJRg=;
+	b=Ln5HUJo9j0d21iR8t3S0MeQlC4SK+tct9RHleYuu3bZbKuMpT33xGIH77RIzioUvKSI4
+	 GUBue5UAbpVjvwH6CnIlZTFI6CKl6Pou+zJm1PxT4kNewrI1YBx+O03zNnxqwKM6bExR5
+	 /5kweMo+h8Xhb224ZiWX4zReDdG81pn7T7IDkc0RAXqH57dLa+07v4bILb77+ESnwoXLA
+	 E4kjSKfVwpYfXJHD5FFESCiuX5qt7xeZ5tJg5joky9tlgOZCoSm0bfd80LM41jmm4+0xI
+	 cMb8sZJXfPIAIxydjcCG3zt3foXRg7OqtYImzrs9cyf+etcM8gSRcmaMLNpdEjxUfmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLPQ8kPj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lev8NfQc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 554BD606A31D;
-	Wed, 16 Dec 2026 22:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E10E606A320;
+	Wed, 16 Dec 2026 22:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLPQ8kPj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44AF1F00936;
-	Wed, 16 Dec 2026 22:55:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lev8NfQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58161F00936;
+	Wed, 16 Dec 2026 22:55:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797461750;
-	bh=FHSTt74SA2su3cdLXkJ2/7s5HrgRZIgaHumagDmIS/o=;
+	s=k20260515; t=1797461746;
+	bh=ZO/3MLCaVGhP5x+5B670xf86vi54abr1kryPFSHEJRg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dLPQ8kPjPJUhnNrPwFRZofUTRnGagE6hWCgWyai323HN8zClbAvnbZpGQbRYSK2KL
-	 HSzwkCtJwWt3khYV+LjM3viSleCmCQ/o6na6FyYJTQm5v/trJCF8wd5ZN3EfA8yxED
-	 qzit5/ckR4pU6mdh0IFN7GE3PBTYymwbm5ybhcNYDnYZqY2cJ3k3aDfsH25ycfQ5K8
-	 FGwuqqJqBXGzGKA+ttehuZhj8Kt1uKf+9MGU/EYPWCeAelaIcmuAcALnYExP0MUC8M
-	 0BIsHr5vWaXy9Oe5slnUfGOAsHJoVJF5SQo/i9N2sLZsIYDALHKQT2ZDNdi9X+rTIX
-	 pNHKwdvQKstpQ==
-Subject: Re: [PATCH net-next 3/4] net/mlx5: E-Switch, block only mode changes
- for postdecrypt_chain
+	b=Lev8NfQcVBP3hBTEhYfy7wRQZQlzJx/L14WHqqXDRQFvTTKhzHwonItXwKxTPhjY/
+	 4ZvVGC7FzixSn818NodfFroXKs1iPhGJlX/tQTfqSZnd5eQjnFqTw22/u+Esy2U3ef
+	 i3BGI/cC/wvgxY3045gag2fjNrQf03hBFDnYGcjetOI/ZWbN8ggFcAnly79eBrgfDv
+	 +lpjdCJADbMs/CV69Ir3F6FNSHtVudTvo0ywQdMC94PhjvgjSJTRGLp79YpG93YOtz
+	 0H/skwbAwYytCjY4P6Ejc6u3d3lMli7txFgyJ/szWjmWbjeHIw/e8UNMt9KzirRTHv
+	 zSOp8O7Q+ezLw==
+Subject: Re: [PATCH net-next 1/4] net/mlx5e: TC, add a chain for IPsec
+ decrypted packets
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -51,11 +51,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  borisp@nvidia.com, sd@queasysnail.net, corbet@lwn.net,
  skhan@linuxfoundation.org, rdunlap@infradead.org, netdev@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Wed, 16 Dec 2026 22:55:48 +0000
-Message-ID: <179746174835.3136.12427649538056060074@kernel.org>
-In-Reply-To: <20261214195423.1399212-4-acassen@corp.free.fr>
-References: <20261214195423.1399212-4-acassen@corp.free.fr>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 22:55:44 +0000
+Message-ID: <179746174429.3136.4592979389291584324@kernel.org>
+In-Reply-To: <20261214195423.1399212-2-acassen@corp.free.fr>
+References: <20261214195423.1399212-2-acassen@corp.free.fr>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -68,120 +68,191 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch adds a second counter, esw->mode_user_count, that
-  blocks eswitch mode changes, but gives it none of the resets that the…
+- [Low] At this commit only, the param does nothing useful.
+- [Low] The patch adds MLX5E_TC_POSTDECRYPT_FT_LEVEL to the NIC-prio
+  level enum in en/fs.h at line 98.
+- [Low] mlx5e_tc_postdecrypt_init() sets tc->postdecrypt.index before the
+  capability checks and table creation.
 
 --
 
-net/mlx5: E-Switch, block only mode changes for postdecrypt_chain
+net/mlx5e: TC, add a chain for IPsec decrypted packets
 
-This commit adds a second eswitch counter, mode_user_count. TC filters
-in postdecrypt_chain now increment it instead of user_count. The new
-counter blocks only the eswitch mode change, so these filters can
-coexist with IPsec packet offload.
+This adds a devlink driverinit param, postdecrypt_chain, to mlx5. When the
+value is non-zero in NIC mode, the driver creates a private fs_chains
+object at a new NIC prio level. The default destination for IPsec RX
+decrypted packets then points at its chain 0 table, which misses back to
+the TTC table.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 395702bb751f3..ea808987e0971 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> @@ -5045,7 +5045,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
->  	if (err)
->  		goto esw_release;
->  
-> -	mlx5_esw_get(priv->mdev);
-> +	mlx5_esw_get(priv->mdev, is_postdecrypt_chain_filter(priv, f));
->  
->  	rcu_read_lock();
->  	flow = rhashtable_lookup(tc_ht, &f->cookie, tc_ht_params);
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h b/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
+> index aa370227b7bcc..db30275a30e8e 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/fs.h
+> @@ -95,6 +95,7 @@ enum {
+>  	MLX5E_ACCEL_FS_POL_MISS_FT_LEVEL,
+>  	MLX5E_ACCEL_FS_ESP_FT_ROCE_LEVEL,
+>  #endif
+> +	MLX5E_TC_POSTDECRYPT_FT_LEVEL,
+
+[Severity: Low]
+
+This isn't a bug, but should the comment above KERNEL_NIC_PRIO_NUM_LEVELS
+be updated for the new level? That comment describes the NIC prio level
+budget:
+
+drivers/net/ethernet/mellanox/mlx5/core/fs_core.c:
+/* Vlan, mac, ttc, inner ttc, {UDP/ANY/aRFS/accel/{esp, esp_err}}, IPsec policy,
+ * IPsec policy miss, {IPsec RoCE MPV,Alias table},IPsec RoCE policy
+ */
+#define KERNEL_NIC_PRIO_NUM_LEVELS 11
+
+With CONFIG_MLX5_EN_IPSEC, MLX5E_TC_POSTDECRYPT_FT_LEVEL is 9. fs_chains
+puts the managed root table at fs_base_level (9). It puts unmanaged tables
+at fs_base_level + 1 (10) in mlx5_chains_create_table():
+
+    ft_attr.level = chains->fs_base_level + 1;
+
+The IPsec RoCE MPV tables in ipsec_fs_roce_rx_mpv_create() use the same
+levels:
+
+    ft_attr.level = level + 2;
+    ...
+    ft_attr.level = roce->ft->level + 1;
+
+The highest level is still 10, so this fits today. However, the overlap
+with the MPV slots is not documented anywhere. Anyone who adds a level
+after MLX5E_TC_POSTDECRYPT_FT_LEVEL would get no sign that the NIC prio
+budget is exceeded.
+
+>  #if defined(CONFIG_MLX5_EN_PSP)
+>  	MLX5E_ACCEL_FS_PSP_FT_LEVEL = MLX5E_INNER_TTC_FT_LEVEL + 1,
+>  	MLX5E_ACCEL_FS_PSP_ERR_FT_LEVEL,
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-> index 22a8ddb644265..841895da5b0a4 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-> @@ -4636,6 +4636,13 @@ int mlx5_devlink_eswitch_mode_set(struct devlink *devlink, u16 mode,
->  	if (cur_mlx5_mode == mlx5_mode)
->  		goto unlock;
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 707af8f014e87..06aaf15a6f910 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+
+[ ... ]
+
+> @@ -168,6 +175,85 @@ struct mlx5_fs_chains *mlx5e_nic_chains(struct mlx5e_tc_table *tc)
+>  	return tc->chains;
+>  }
 >  
-> +	if (atomic64_read(&esw->mode_user_count) > 0) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "Can't change mode, E-Switch is busy");
-> +		err = -EBUSY;
-> +		goto unlock;
-> +	}
+
+[ ... ]
+
+> +static void mlx5e_tc_postdecrypt_init(struct mlx5e_priv *priv,
+> +				      struct mlx5e_tc_table *tc)
+> +{
+> +	u32 index = mlx5e_get_devlink_param_postdecrypt_chain(priv->mdev);
+> +	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(priv->fs, false);
+> +	struct mlx5_core_dev *mdev = priv->mdev;
+> +	struct mlx5_chains_attr attr = {};
+> +	struct mlx5_fs_chains *chains;
+> +	struct mlx5_flow_table *t;
 > +
+> +	tc->postdecrypt.index = index;
+> +	if (!index)
+> +		return;
 
-[Severity: Medium]
-Can mode_user_count end up holding a leaked count that nothing ever
-clears?
+[ ... ]
 
-Under drivers/net/ethernet/mellanox/mlx5/core/, the existing user_count
-is zeroed whenever the eswitch FDB is rebuilt:
+> +	chains = mlx5_chains_create(mdev, &attr);
+> +	if (IS_ERR(chains))
+> +		goto err;
+> +
+> +	t = mlx5_chains_get_table(chains, 0, 1, MLX5E_TC_FT_LEVEL);
+> +	if (IS_ERR(t))
+> +		goto err_table;
 
-esw/legacy.c:esw_create_legacy_table() {
-    ...
-	atomic64_set(&esw->user_count, 0);
-    ...
-}
+[Severity: Low]
 
-eswitch_offloads.c:esw_offloads_steering_init() {
-    ...
-	atomic64_set(&esw->user_count, 0);
-    ...
-}
+Does anything read tc->postdecrypt.index at this commit?
 
-mode_user_count has no matching reset. Also, struct mlx5_eswitch is
-allocated once in mlx5_init_once() and survives both unload/load and
-devlink reload.
+The commit message and the new mlx5.rst entry describe postdecrypt_chain
+as the "Index of the TC chain for IPsec decrypted packets". However, TC
+filter offload still goes through tc->chains via mlx5e_nic_chains().
 
-One path that seems to leak the count is a suspend/resume cycle while a
-postdecrypt_chain filter is installed:
+The only table created here is chain 0, prio 1 of a private chains
+object, and nothing populates it.
 
-mlx5_suspend()
-  mlx5_unload_one(dev, true)
-    mlx5_detach_device()
-      mlx5e_suspend()
-        mlx5e_detach_netdev()
-          mlx5e_cleanup_nic_rx()
-            mlx5e_tc_nic_cleanup()
-              rhashtable_free_and_destroy(&tc->ht, _mlx5e_tc_del_flow, NULL);
+When postdecrypt_chain is non-zero, ipsec_rx_decrypted_pkt_def_dest() now
+sends decrypted traffic into this empty table, and the traffic then misses
+back to the TTC table. A filter added with "tc filter ... chain N" still
+goes into the normal NIC chain N.
 
-This frees the offloaded flows without calling mlx5_esw_put(). The
-netdev and the software TC filter stay in place.
+The next patch, "net/mlx5e: TC, match IPsec decrypted packets in
+postdecrypt_chain", adds the chain index handling. It adds
+mlx5e_tc_is_postdecrypt_chain(), mlx5e_tc_postdecrypt_attr_init() and
+mlx5e_nic_attr_chains(). With the whole series applied this looks fine. At
+this commit, the only effect is an extra empty steering hop.
 
-On resume, mlx5e_tc_nic_init() creates an empty tc->ht. A later
-mlx5e_delete_flower() for that filter, from the user or from netdev
-teardown, then fails the lookup. It returns through errout before
-reaching mlx5_esw_put():
+Could the commit message say that the chain only becomes usable in the
+following patch? Alternatively, could the param be added once filters can
+actually reach the table?
 
-	flow = rhashtable_lookup(tc_ht, &f->cookie, tc_ht_params);
-	if (!flow || !same_flow_direction(flow, flags)) {
-		err = -EINVAL;
-		goto errout;
-	}
+> +
+> +	tc->postdecrypt.chains = chains;
+> +	tc->postdecrypt.t = t;
+> +	return;
+> +
+> +err_table:
+> +	mlx5_chains_destroy(chains);
+> +err:
+> +	mlx5_core_warn(mdev, "postdecrypt_chain %u is not available\n", index);
+> +}
+> +
+> +static void mlx5e_tc_postdecrypt_cleanup(struct mlx5e_tc_table *tc)
+> +{
+> +	if (!tc->postdecrypt.chains)
+> +		return;
 
-Before this patch, the same get leaked into user_count. The next
-eswitch enable (SR-IOV enable, or a resume with VFs) then zeroed it.
+[Severity: Low]
 
-Now that the count goes to mode_user_count, won't this new check return
--EBUSY on every later devlink eswitch mode change? That would last until
-the driver is unbound, since devlink reload doesn't clear it.
+mlx5e_tc_postdecrypt_init() sets tc->postdecrypt.index before the
+capability checks and before the table is created.
 
-Could mode_user_count be reset wherever user_count is reset? Another
-option would be for the NIC TC teardown to drop the per-flow count for
-each flow it frees.
+On each failure path the index stays non-zero, while tc->postdecrypt.chains
+and tc->postdecrypt.t stay NULL. This early return also leaves the index
+set.
+
+Could a later user rely on the non-zero index and dereference the NULL
+chains pointer?
+
+In the final state of the series that does not seem to happen. In the
+follow-up patch, mlx5e_tc_postdecrypt_attr_init() runs this check before
+it sets MLX5_ATTR_FLAG_POSTDECRYPT:
+
+    if (!tc->postdecrypt.chains) {
+        NL_SET_ERR_MSG_MOD(f->common.extack,
+                           "postdecrypt_chain is not available");
+        return -EOPNOTSUPP;
+    }
+
+mlx5e_nic_attr_chains() returns tc->postdecrypt.chains only when that flag
+is set. The users that look only at the index, validate_goto_chain() and
+mlx5e_tc_offload_class(), never touch chains.
+
+In effect, a non-zero index with no chains reserves chain N and rejects
+filters on it. If that is intended, could a short comment in
+mlx5e_tc_postdecrypt_init() say so?
+
+> +
+> +	mlx5_chains_put_table(tc->postdecrypt.chains, 0, 1, MLX5E_TC_FT_LEVEL);
+> +	mlx5_chains_destroy(tc->postdecrypt.chains);
+> +	memset(&tc->postdecrypt, 0, sizeof(tc->postdecrypt));
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214195423.1399212-1-acassen%40corp.free.fr
