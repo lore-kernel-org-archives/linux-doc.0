@@ -1,112 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430906;
-	b=YR9mNqmMwxFp6EtrY8we57AZXLopPH6XrOduQ7EOoi+vD0ANeJn9KAghUihbW7vcg27R
-	 Y2w2KOqm6MJz22I2ugdEDAzMkzMPADZvnwUeO0Ccrzyp5JQxguAHQ80B4R4Kf3dai2e9o
-	 pzs0ZC2jzx32TyGsB1piP9qwSNilCq+tBEZHxK2EhWHY1nyRH4Wf9pBSMTWgR8uwVgjtN
-	 5hUhzLwKCSTf9CtS/1tG7XYaQ539Qu0PSX0+XIT3gU/vN7/dQrT+aXEz+Epf93Wst1heU
-	 NQgM9fHTAsi6bAgeOOJYLmBxU8cWpk8a6+7OzswP2YqcmRRGZs1mfuqnlmCUtSO0GyA==
+	t=1797431225;
+	b=FsDy5f7MTlXjzmXE8zNqmyrx1Mw6l5cMu4bVqxtNYRdEM4jJy7CSjxz3cE+2+5vrDYM3
+	 t2v7Z/v3EQU69bPMw6LCCUuOC9JWY9vt39tT3MLBoDnphOsDg0r0hAzdxuLKhC4h/7+Zc
+	 nRDb9SEL38O05DptvfAiwFlSSoK7Yjro0tcwF71kK7fxRWXBvCqwPIA9v+U45fm9Ti7ZO
+	 tJqm41zwNUyokRQaS6Ikx5ALhYainpuZvPzuLyGZ0EG/DQ5hjFFIhuM//4QpsgzMJFVPR
+	 jZk+nZYOa8Q5Lmwc8UsDXZlzASyfNAfMkhgT/SsH26yO7ZlObkHAxNFG7THuGjqUbeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430906;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431225;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-	b=ATMSf6jOAyD11kzwYjqAygBNsk8rjw6QHuWYgeeuFlz+zPAP3V3RO4Id0CTXPHKtTTG/
-	 g8U5Nr04rMIiPktZVOnnbQXQjTdHSljnhPXZpSBBYpIXuRPp3LAdW8WfiFPwClz22uj/W
-	 tl63SXVs/cd1PBHGnI+3cKWdMz+ZUfRooBjOrFbPAxgD6Vb7XgzoF4PCY4+sqN6IoEAow
-	 TidUskrP9eZWCMNz0KdRvSpzwMYzh2GHzzns0FZxCTf9towLLImwV8/+QTSI3tPPZVW8e
-	 CJUNfBzNc9sILS+jz4+QjmyTrmmaZIHmliIlQGnBmpoFKyyLEu/LhUR5GfXEbtTavcQ==
+	bh=MnI+40mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=;
+	b=bTJr3soZsH9k5PBPobwGSAi9fWmudpGcNjK/2j2YKKK5czOy4JSwNFy676zvLl9e3/Ds
+	 Eo/dq6Ivvstp34/TjiV6TpW/cvsvYgqyZoMKNROf6WFsM2Cic+fq5GEsOLPw+xj/AWZGP
+	 UI7NJsJjS2YDqd422JzliuchUddqu7vDkXbFQzMU+Td47CoBPDcSVbaRAuErjSS4UWi51
+	 z+ZEkDc/zK4vSCqli7I550bvf2/K/h1VUEoG6mDCSL4bI5C+bn3Eo/QJMGMyvMJ4YckMY
+	 p1v20X5OU8mnOExFS63iKgofBY+P2F1scfnTriuOZ46siv02aRlqZEXrksW5CxI6nMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IgkSXvS8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APJAiEkk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0F9606A322
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0F9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38048606A31D;
+	Wed, 16 Dec 2026 14:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38048606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IgkSXvS8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APJAiEkk
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb5wC3380492
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:21:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=; b=IgkSXvS8OUd2LJB1
-	pMULIy9KdkZj1uN81FQxEH97Um3bhvrfqA527qiHMEMI8bGZl3AnftymHZJImO1A
-	A1nhIJY1PFlgs5E5N+PrZS3qrrF8z0EEYhZB97mktaJnObVvzdAnO5Iri4jnAv3c
-	eaa21HjRr6rxNE0AB65spM4T+DIdeH0VuMIwoqRJGPu9/V+kbgJCvn/J/gkw4lQT
-	diq13WiZZMy/tpxQhLZhzHriGkwz/OzllVi1PjjZajAqUXFI1mI92FtekPFz8txu
-	imSoF7C/vSe5OhMkL9AnTJtl1oc/5aqVnIvlnOvvY02Hn1hsErFPi3S639jHeiNZ
-	n5jx5Q==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a9geh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:21:43 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b93133b79cso1661686a91.2
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797430903; x=1798035703; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-        b=APJAiEkkDXGsXS2rxU22Pjp4q9L/SpPUPorlmgNwMOrVPJ1QJnN593+NLoIuLPUB5F
-         y1KvkNDCOcgq5WC+yXdWaBVUCIwlGZx53hoePI2fCEITV7BVyv2/M03O9MhLNadteoXx
-         J3mfVJ0H69heC5PjUDnuouqc50ZCbSnEUeVl/K+YUmWv2XBIb2Td2cd0ZGGn39tj6Kwa
-         53hGOJ62EVxt/omlnCDXx2LE2ojN3dnXUOQWZPiHY0GZcH1Q2p6qd/XCYYw8BFUgEza9
-         +454UjDd5tu6Ao6TwiU/cIq4KW9buoF1QnyCU3wUmov6GeLUcotZzjDuxRvpUjDvoEeZ
-         vR0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430903; x=1798035703;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-        b=lyTOvIuu2NxXkghjHdz/rmE8wDkIwYT4EjA8xoH904jiAGgQLtsdDZg+eQdhsZG6gu
-         Ry+6Qe27qL0KSN5FL3jWYoZYNLlFL1mFincUONKFaL19Nqn3r6Mi+1lxNl9vF/6/aJf6
-         k/r9LR0efK+dvHNgZgyzdLmTMv+xrdUONlijDv6OMN+0L1vMhYeMjNayUrwGduttEGip
-         HD/tSmtwFVyX9PwYyowXzXk1PE1t21njKH7m457YvS/zXLvHhmj4nmFD6w1XCXMVSMXN
-         DQ5jtGkZ7K2pqmViZuBR4YdhjWYHUqHsVKr7FLApQxJmGvvd1179OhlrH0OJ4oWGIP5f
-         CerQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKkpqC/xxVWnCqg6I/TI1Y40AD8llBuisv9CELKfkivUrFF+61M/8umE63BDJd2uPFDsPH2W6hd1w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPtlqXJOK9u2q/7nAibLhWjeXqGJIndMMaTipWSjZvMfbzMNbm
-	Cki4AhqFeylp5pKIlyIaNnAFl0A486eO2zg0aZLtxj5ffYoPNXL8aGLztqTe34DecTcDD6BpEPw
-	csNZo4WCs2ou1sD6no7Eo+rPRRLuYTXlh8kEO9DGdU3klcziYZt4QLM+gZqE/yy4=
-X-Gm-Gg: AZFdTZeTZatzbEHFETLwMQxIQcuWsJJVJ9A4ac7Can6pfeQi2Bre4C53ENdalWW6A+n
-	bu09ggqifwmcGPt73QqT365XEIOWmaDHxkj3ZdEM9jYsfSrS/my6ckSMfpwvVXpMurUmqRZoTnj
-	+Ey9QGWFE9mQIAMtZhS5VVVnq3hvSj99MYMqOuN8Rncsb0OmYnY/wBPSV78CiTQvgAGMrhddwhG
-	5Gf/6xe+ohqrLps5KsM7PdWLyJEQT+uO0T43WGdJbPnwVEj5Sc+72n2qcxC5RBOToSTflCTsZGw
-	a9DzAbAD029WMofhxi3HrknWUtx/WsB3JQbpRT8dDDlNaYz9Y2TPB3ZoyTMf21zwgfvFXFvx/6w
-	B1ebPGMHZWm8xPTASVmdpj6t/MhAvEUVJIv2UmFa/FO5EbHfgCw4eCr1x9nGlE1dre1hmPe5sp8
-	mMs+HA0Eukq9N2lg==
-X-Received: by 2002:a17:90b:51c8:b0:3b9:3bff:434d with SMTP id 98e67ed59e1d1-3b94c90c0b9mr2135711a91.33.1797430903038;
-        Wed, 16 Dec 2026 06:21:43 -0800 (PST)
-X-Received: by 2002:a17:90b:51c8:b0:3b9:3bff:434d with SMTP id 98e67ed59e1d1-3b94c90c0b9mr2135670a91.33.1797430902495;
-        Wed, 16 Dec 2026 06:21:42 -0800 (PST)
-Received: from [192.168.1.7] ([106.222.235.116])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee70ebsm2726606a91.3.2026.12.16.06.21.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:21:42 -0800 (PST)
-Message-ID: <024ce09b-36f4-4a5e-a3c7-4955fd99bba5@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 19:51:33 +0530
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VrwhXbMq
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0HSm3672517;
+	Wed, 16 Dec 2026 14:26:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=MnI+40
+	mIIU0I2Gjq2n+h1/PTdPKJafM237Vp7SRixH0=; b=VrwhXbMqGdh+k4hIcoR7AQ
+	FwSEFqa0Uz7DJClvLKesr4Jo8gcqgJmevQfOnHEozkistYV/TmKR8h65DVwA1Pud
+	OynUFzUrtvH9qvXSb3HJwmqqEiH7DtiIR2r2zf7ZJj4BxEvewqiK3FXtphUr/ddA
+	nKKF+EC4OYJLgLT+zynPkgAcV+pnCQs1wWuELDcPoIn520+JrC9enlgBKHenACG5
+	u3G/lBb9k5h+356NG9MPnt+j1qQ/3ofe5BAKsGVUJLGmKiJQuHZy7NGNvHl9pxXI
+	sA0geL3GGJcqCQb4EhO0276mP7/yO6tRJ+1kZxU02FTd04ZravFCD4/gCka2rCYg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmng3u-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:26:34 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnW9H1297163;
+	Wed, 16 Dec 2026 14:26:33 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k35t2u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:26:33 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEQTod39453112
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 14:26:29 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7FC3820040;
+	Wed, 16 Dec 2026 14:26:29 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F3E2D2004B;
+	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
+Received: from [9.39.28.232] (unknown [9.39.28.232])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 14:26:20 +0000 (GMT)
+Message-ID: <b6c3d9e4-7976-4916-83c7-a76959319c00@linux.ibm.com>
+Date: Wed, 16 Dec 2026 19:56:18 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,170 +87,249 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
- hardware-binning trip properties
-To: Rob Herring <robh@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling immediately
+ after CPU hotplug
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
         Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
- <20261211015243.GA122198-robh@kernel.org>
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-6-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 Content-Language: en-US
-From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-In-Reply-To: <20261211015243.GA122198-robh@kernel.org>
+In-Reply-To: <20261215022449.1757605-6-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b229e77 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=SYo2sVvyZeVuW0nyWEYhkA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=alkQ1VY2AaRmlWq9YTIA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: vht0pRG73f2eY7U0fwHULZjZJRv8_UAI
-X-Proofpoint-GUID: vht0pRG73f2eY7U0fwHULZjZJRv8_UAI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX9HQauQTBPMEl
- rj3m3y0vCfpq0Uqs04T4SCadkDEUBqjTiaQXTegx03Xs3y0yN8C9TQrHSR4AIi5riVe+iStomlX
- on/DgHPjlqY8vI6PDJuunmRvfkGO+L8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX3OMw+up67sr5
- Xd2dW1gVcscuca+KENwzDGWoKeX5IgrVUKmXKLsrS59+8AmDoXJLK1oAQqidKFWC069TbxwlN9T
- 9pnpzm0YClHHH9pb4zuTnnYhKCvKlhPqdGjX0DPkXcW6kIIWywSPpkeadQKuUIm3q8H7luQBopv
- PNE9mV6VOMt/w+DuGIjfxA1lEf5FGpyiDtNXc341nvU9LQqO3tSwTcBGqPp2VDD5JtI1zV7yO+8
- pJxvVVocxOTomulNp7ZKr/gYYqFk1FtVmBliOmCDuLOYFOunzXBKiZ3gqJVnOSgUGrTl5yujH/l
- P4v5IaFDZFg8lfe4hR99cGPETZAje093lfc+uyUy1hfjASvaZG/m9lqDSWj0nEQn7LUoZdeLc6d
- XSGBVstsuo3/Ri4VWZtFzL1TTadj2sY30pGwmYYh4vC2xDLYZub6bcjcB/kSOjQp+1Zx6CHXG39
- 9+ePGcTAvWWKIPcLjHA==
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b229f9b cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Ikd4Dj_1AAAA:8
+ a=VnNF1IyMAAAA:8 a=3Zp1zRyoByoizgxCIp0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: zQgdkm7HjKTFuemWQqD-f0Tww755JN1x
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfX1ryHps3Vnwzy
+ YPzbLl3LUKEepU+hUMC4Nc7bNno6azrQ8Z+XFQocAdLsOV1PEyp37VFbGNhRnYv4EfjoR/b3lEp
+ zukdwM9PyntwlOWzvipL7TKqb4wBPN4=
+X-Proofpoint-GUID: tQtNdJowbfhRvsVify38tYEqILrMS1oR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NSBTYWx0ZWRfXxq/F6ZMyDXwZ
+ 8aU4zN0BEA+U5T1In8s3Yoh1U8JUnHRwGzyeI6CdLPOduzdpmONKsB7T8BgO9ArZJ7kpFKs3EB8
+ OUXrbtYHNe36yv/9vdht3z1JcwZ/9twFEn6GXHmu7pfxns+nnNpQx1mcuig1htPX8m075cjaoSH
+ j2tTUaUEa9taHL15s4VBACDH2fon/8bRa2I+SdDdLDg4LVwkIX1+GQ3LXgVcWsZKoeNDlDd917/
+ sugZA6OGgtyIiahfbv7T6rfq08pFHvBfKH1o1PrB6GFCSJeQoCebCso3wwgw10+oDcapk3+vxvs
+ bMy7QxOxC83e+CX+SQSUQXoQg7k4Om/BYyxYE/apZE5gPPqrHu3KGylxtZ0yyaOuSLCvFANTJhR
+ YCDO4sNhjaUo77eXIkrzL6ydibgWEUOa3nKKQBdwyFKsubtV00YJE0fqquT+g/f1IVmQW0Wt6Eq
+ Q1qWHf3YI1ijD6/osjA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
+ clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160055
 
+Hi Yury.
 
-
-On 12/11/2026 7:22 AM, Rob Herring wrote:
-> On Wed, Dec 09, 2026 at 02:57:30PM +0530, Gaurav Kohli wrote:
->> From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
->>
->> Differences in SoC packaging can be used to provide multiple SoC SKUs at
->> different thermal and performance characteristics. The underlying SoC
->> remains the same except for how much heat the packaging can dissipate,
->> thereby influencing the critical trip point at which an SoC SKU needs to
->> be throttled. This SKU-specific data is typically burned into fuses
->> during manufacturing and can be read back at runtime.
->>
->> Add two optional trip-point properties to describe this:
->>
->>    - 'temperature-bin-millicelsius': per-bin trip temperatures, used
->>      instead of 'temperature' when the trip depends on the hardware
->>      revision encoded in fuses.
->>
->>    - 'thermal-hw-bin': one or more bitmask groups describing the hardware
->>      revisions for which a trip point is valid, modeled on the
->>      'opp-supported-hw' property of the OPP framework.
->>
->> Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
->> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
->> ---
->>   .../devicetree/bindings/thermal/thermal-zones.yaml | 62 +++++++++++++++++++++-
->>   1 file changed, 61 insertions(+), 1 deletion(-)
->>
->> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> index 72e419124f98..f98e40a19c56 100644
->> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> @@ -152,6 +152,60 @@ patternProperties:
->>                   situation where the trip gets constantly triggered soon after
->>                   cooling action is removed.
->>   
->> +            temperature-bin-millicelsius:
->> +              minItems: 2
->> +              maxItems: 32
->> +              items:
->> +                minimum: -273000
->> +                maximum: 200000
->> +              description: |
->> +                An array of integers expressing trip temperatures in
->> +                millicelsius, one entry per hardware bin sub-group defined
->> +                in the thermal-hw-bin property.  Each value is the trip
->> +                temperature for the corresponding hardware bin.
->> +
->> +                Use this property instead of 'temperature' when the trip
->> +                temperature depends on the SoC hardware revision as encoded
->> +                in fuse values.  The platform driver reads the fuse and
->> +                registers the hardware-version bitfields with the thermal
->> +                zone; the framework then selects the matching entry.
->> +
->> +                Exactly one of 'temperature' or
->> +                'temperature-bin-millicelsius' must be present in each trip
->> +                node.
->> +
->> +            thermal-hw-bin:
->> +              $ref: /schemas/types.yaml#/definitions/uint32-matrix
->> +              minItems: 1
->> +              maxItems: 32
->> +              description: |
->> +                Optional bitmask(s) describing the hardware revisions for
->> +                which this trip point is valid.
->> +
->> +                Uses the same format and semantics as the opp-supported-hw
->> +                property in the OPP framework.  The platform thermal driver
->> +                provides N 32-bit values describing the hardware it is
->> +                running on, in a platform-specific format.
->> +                Each trip node may provide one or more groups of N 32-bit
->> +                mask values.
->> +
->> +                The total number of 32-bit cells must be a multiple of N.
->> +                Each contiguous group of N cells forms a sub-group.  A
->> +                sub-group matches if, for all i in [0 .. N-1], the bitwise
->> +                AND of the i-th mask and the i-th platform hardware value
->> +                is non-zero.  The trip point is enabled if any sub-group
->> +                matches.  If multiple sub-groups match, the first matching
->> +                sub-group selects the corresponding temperature-bin-millicelsius entry.
->> +
->> +                When used together with 'temperature-bin-millicelsius', the number of
->> +                sub-groups must equal the number of entries in
->> +                'temperature-bin-millicelsius'.
->> +
->> +                If absent, the trip point is valid for all hardware.
->> +              items:
->> +                minItems: 1
->> +                maxItems: 4
->> +
->>               type:
->>                 $ref: /schemas/types.yaml#/definitions/string
->>                 enum:
->> @@ -179,8 +233,14 @@ patternProperties:
->>                   The active trip type can be used to control other HW to
->>                   help in cooling e.g. fans can be sped up or slowed down
->>   
->> +          oneOf:
->> +            - required:
->> +                - temperature
->> +            - required:
->> +                - temperature-bin-millicelsius
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> CPU hotplug between samples can distort the calculated steal ratio because
+> the governor divides accumulated steal time by the current active CPU
+> count, even when that count changed during the sampling interval.
 > 
-> Sashiko is right. You should allow for both and your .dts changes should
-> keep temperature so old kernels keep working.
+> Checking num_active_cpus() doesn't account for cases where CPUs go online
+> and offline such that the total number of active CPUs doesn't change. So,
+> implement the sampling restart on hotplug event.
 > 
+> Drop "stopping" from the error messages. The worker returns without
+> requeueing itself, but a later CPU hotplug event can queue it again
+> and restart sampling.
+> 
+> On my VM with four or eight vCPUs, steal normally hovers around 3%.
+> Offlining half the vCPUs repeatedly triggered the governor.
+> 
+> For example, assume a constant 3% steal rate on each CPU, with four active
+> CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
+> steal time is:
+> 
+>      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
+> 
+> The elapsed time is 1000ms. Using the final count of two active CPUs, the
+> governor calculates:
+> 
+>      114ms / (2 * 1000ms) = 5.7%
+> 
+> This exceeds the default 5% high threshold, even though the actual steal
+> rate stayed at 3%. Using the CPU counts over the whole interval gives:
+> 
+>      114ms / (4 * 900ms + 2 * 100ms) = 3%
+> 
+> To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
+> host CPUs and run a competing task on each host CPU for 3.4ms every
+> 100ms. Offline two vCPUs about 850ms into a one-second sampling
+> interval.
+> 
+> The following table shows the steal ratio calculated by the original
+> governor (Current), the ratio weighted by the time each CPU was active
+> (True), and the first complete sample after hotplug with the fix applied:
+> 
+> 	Current   True   This fix
+>    1.	   5.98   3.24       3.42
+>    2.	   6.01   3.32       3.52
+>    3.	   6.40   3.46       3.31
+>    4.	   6.11   3.35       3.27
+>    5.	   6.34   3.43       3.42
+> 
+> The original governor dropped one of the two remaining preferred CPUs
+> in all five runs. With the fix applied, both remained preferred.
+>
 
-Thanks for review, Will update this.
+That was temporary, on the next sampling it would restored the preferred CPUs.
+But ya, if one continuously does the same hotplug, it can get confused.
 
-> Rob
+though unlikely usecase, this hotplug race seems worth to fix and fix seems simple.
+
+> Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+
+>   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
+>   1 file changed, 36 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 311bd1ea0f20..3d35b242c863 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -14,6 +14,7 @@
+>   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+>   
+>   #include <linux/cleanup.h>
+> +#include <linux/cpuhotplug.h>
+>   #include <linux/cpuhplock.h>
+>   #include <linux/cpumask.h>
+>   #include <linux/init.h>
+> @@ -41,6 +42,8 @@ struct steal_governor {
+>   	unsigned long		delay;
+>   	unsigned int		high_threshold;
+>   	unsigned int		low_threshold;
+> +	int			hp_state;
+> +	bool			sample_invalidated;
+>   	struct delayed_work	work;
+>   };
+>   
+> @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
+>   	lockdep_assert_cpus_held();
+>   
+>   	if (cpumask_empty(cpu_preferred_mask)) {
+> -		pr_err("empty preferred mask. stopping\n");
+> +		pr_err("empty preferred mask\n");
+>   		return false;
+>   	}
+>   
+>   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
+> -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
+> +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
+>   		       cpumask_pr_args(cpu_preferred_mask),
+>   		       cpumask_pr_args(cpu_active_mask));
+>   		return false;
+> @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
+>   	return true;
+>   }
+>   
+> +static int hotplug_callback(unsigned int cpu)
+> +{
+> +	sg_ctx.sample_invalidated = true;
+> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
+> +	return 0;
+> +}
+> +
+>   static void steal_governor_loop(struct work_struct *work)
+>   {
+>   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
+> @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
+>   	sg_ctx.steal = curr_steal;
+>   	sg_ctx.time = now;
+>   
+> +	if (sg_ctx.sample_invalidated) {
+> +		sg_ctx.sample_invalidated = false;
+> +		goto requeue_work;
+> +	}
+> +
+>   	/*
+>   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
+>   	 * To avoid possible overflow, divide the denominator early.
+> @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
+>   		return;
+>   	}
+>   
+> -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
+> +requeue_work:
+> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
+>   }
+>   
+>   static int __init steal_governor_init(void)
+>   {
+> +	int ret;
+> +
+>   #ifdef CONFIG_XEN
+>   	if (xen_initial_domain()) {
+>   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
+> @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
+>   	}
+>   
+>   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
+> -	sg_ctx.steal = get_system_steal_time();
+> -	sg_ctx.time = ktime_get();
+> +	/* Lock to prevent unobserved hotplug event during setup. */
+> +	scoped_guard(cpus_read_lock) {
+> +		sg_ctx.steal = get_system_steal_time();
+> +		sg_ctx.time = ktime_get();
+> +		sg_ctx.sample_invalidated = false;
+> +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
+> +							 "virt/steal_governor:online",
+> +							 hotplug_callback,
+> +							 hotplug_callback);
+> +	}
+> +	if (ret < 0)
+> +		return ret;
+> +	sg_ctx.hp_state = ret;
+> +
+>   	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
+>   	pr_info("enabled. interval: %ums, high_threshold: %u, low_threshold: %u\n",
+>   		jiffies_to_msecs(sg_ctx.delay), sg_ctx.high_threshold, sg_ctx.low_threshold);
+> @@ -277,6 +307,7 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> +	cpuhp_remove_state_nocalls(sg_ctx.hp_state);
+>   	guard(cpus_read_lock)();
+>   	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
 
