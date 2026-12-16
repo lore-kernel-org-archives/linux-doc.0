@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382033;
-	b=dUw3Bz9hZokd+i28BZlw1KUHwHDx2Cg3X2Su2x8f9F398LXdjPFk2wR/AsjN1d13Zrfs
-	 KrJSJQZT4ZmJy1TUZJkGxYhPn/K540Pr4yR96dw/oETtIKxtWXRtIbEFZ004iPFfiHk5K
-	 lLHXIS5S8611w7B7GCU7MbJ46KAwarJAz8K6RInglCBPnNlJIXmRHpX56+aNirS1oxppr
-	 c3leQ53Hjpm4EDyVte77l5G9mQxGyusUGOT3h0ZdwqndTW19P6ckw2rhsI/CEMEQbvTh4
-	 pApOi7fm2VpfKy/C4mXqCEGO0+9PP5UfSzU7yAFozFVieLSW5OTcsoKaFqrC0LjD9Ig==
+	t=1797382076;
+	b=aYxnRq9D+B9gpdk6sr61RsEFblLptfYH8z4wUGT1HRPLo45w8chN44s+c5vkdVBxvZni
+	 sKuGTd3EAOe14q3l8+a+leVi0anlHYVkOSukZIaEguCxUGPTF1DhSQ/O0/tQjvt9jn94q
+	 KAKpVPKhomWedJtGd2sE0MghcVBTf/aspsyzaD6yxVSkahsJeGsxDQkQ9hOkxLgGtc7Q4
+	 jOyXQwCpXB8lUxLpFm8mK2UUlr+V2RyFjP4/KjqkW8Rp89f8ApxDHul99+GXxf+VsC0hP
+	 kcfAN/gUy/53MFNbMZnW2abhY6kYXkgibnBLJT4tXQ0BaoBkg1TfroFV4aiI/AUmlKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382033;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fSY3HipEcnmTh9FWgEoGCtrOTJ4jZ5Mp6cbVXRa+w5A=;
-	b=ZFdJoiNxsjwCl/hkE22UUB8BU0c1CVSR51pwXWwvMECFDVxfCrx4aFp6p1vTMNiwAiMB
-	 PMETFmU8oskaoOCmDFxB0Nae8N/uneeXamtCQVvok6RuhxPUyHm0VrCTXsiRWpafiXdvz
-	 bHL59zSVBNbl2iLAvrBFIXp33+LWCMbEb2GH+FtO0HrBh5Zl5N3gxacYfuenQA37393AD
-	 FRSvILNnIMUxG2xTVaeiilhtMhPk7LUL25lW5WOsJ7IgGpg9s8sd3tZzqvlUvboVlacQt
-	 6GxR0KPG+gHLmM6PjoGWWyy7YSsVWM8raZ6C/bIQXGuNPZKP6Pq8liBXaden9q8fIYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382076;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=AKTZS/jwQL57SEaUmR5JUiuGNJ9I5+yOdPfqUDrGelg=;
+	b=IxMh/kO8Oy+wG1FvSDr39fh42OkZYeFve5BpvzEn7UJMUGUrCqWps38jVFVkV8uTVvWK
+	 3yFYdQNQQUZQ17TrWOx7eJfgO5wS00naTesV3y4jcCZZ1gQ6KEhPG92U4OBH3PODqAM9j
+	 ngAyDQ8IyM+jBDxzCQxwIwgXpLvGMmLU+AowFTNWSbrzr2GP2yFUO1Sy2iy7lIkjGYvce
+	 4hy7dpprcPDEijnQMRmKuT1xTz/M/bEOVtOWiNOCjLd9Sz8Ri18neTQlFvrisoD9+OFtJ
+	 Dcp5wwle4q/C70R6duCCeVrO7s1+rlw6em2w8NZH0d/fVPItW5eAa+I74tPc6jGdzuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3LrB9Xh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDUOFEn6;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64E4606A31D;
-	Wed, 16 Dec 2026 00:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FB2606A681;
+	Wed, 16 Dec 2026 00:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FB2606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3LrB9Xh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365181F00936;
-	Wed, 16 Dec 2026 00:47:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382033;
-	bh=fSY3HipEcnmTh9FWgEoGCtrOTJ4jZ5Mp6cbVXRa+w5A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=F3LrB9Xh13G6ZCRUGdjB09Z3IEX+gcT1rS+h64DaMcOy64nw6UqtYH5jU6JYseeIs
-	 i+h3hiAExbbYWFkjxPpbbHE/EGpOm/1RflcIZKzSxxZD/aKihS7eadnBAXThnytuh9
-	 bipi760BU7eP3vEaiXrCvajTZ5XppzpgaLp4tONzFeAe/UdEoLhAgi5do8Tbjs8d/B
-	 sX9rQProce9MB3sHSUo3nVBFY/hEW1xoHFuAVeOsytuWOU4Sc0qvvXA6zYUBv9MBm4
-	 bfIdVkeVtHieEIEi5pyBo161Hk2QtidS4bMmlbWgwmUdxc+ebbjAPjUdNJJudwub2l
-	 LFxfNlAPoRw4Q==
-Date: Wed, 16 Dec 2026 00:47:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
- <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <20261216004707.59454aeb@jic23-hlaptop>
-In-Reply-To: <20261215113012.50ff92155b256a65@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-	<20261214183126.d5b222dc3a747a44@analog.com>
-	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
-	<20261215113012.50ff92155b256a65@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDUOFEn6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797382076; x=1828918076;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=AKTZS/jwQL57SEaUmR5JUiuGNJ9I5+yOdPfqUDrGelg=;
+  b=gDUOFEn695t0JIwrmeAq9+uPcFajWLofHk0m0pir2NUHZYlcBAF7EHIE
+   /QbgRkREZfATwX5adkz4pKW1KEbLKI2xBPw87a5NG2RbD7OpUa6BuF5wS
+   HP2bxos9gdSIQ/zLBFNdjQrkyomqdMkswRx2mFdb1fW9unbXDgV9i/fem
+   V+8yGAK46/Kn25WMez9U72R4yBxtnmW66abB8iT/IcTLRZ6+N/wkNt4qQ
+   Qqtg1iiIuectTITZN1l+lAc29J2YHC8ULh8PVYHl5rByW4iMEr9R+Aa+B
+   KU/OI1FfmiOrzKf/mqbtzSsEJVVCMe5KP20wShL2oIYqGJe/nQIKK2mjb
+   A==;
+X-CSE-ConnectionGUID: vg7NkZGPROKwYBoHhFlKfg==
+X-CSE-MsgGUID: N+V1ODKMR6WY2nmvbayzTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6346596"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6346596"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:47:55 -0800
+X-CSE-ConnectionGUID: SdSK3DjfTfKWnsxjM6iOvg==
+X-CSE-MsgGUID: bRydSBRPQW6eAb548ou4og==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17340820"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:47:51 -0800
+Date: Wed, 16 Dec 2026 02:47:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,49 +92,59 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-> > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > > > +	{
-> > > > +		.name = "calibphase",  
-> > > 
-> > > We already have calibbias and caliboffset so maybe this can be supported
-> > > though the "usual" mechanics? I can see Jonathan wanting at least a
-> > > second user of it though...  
-> >
-> > admv1013 also has a calibphase attr, but in a differential channel.
-> > Then, maybe I could have it documented under:
-> >
-> > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+On Tue, Dec 15, 2026 at 07:44:19PM +0000, Chris Down wrote:
+> Since commit 0d97bae9abbe ("netconsole: register one console per
+> target") the console of a target is called netcons_<target name>. Only
+> 15 characters of that fit in the name of a console and a target made
+> through configfs always has index 0, so targets whose names start with
+> the same seven characters get consoles with the same name and index.
+> For example, with targets called target_alpha and target_beta:
 > 
-> Also meant that maybe it's time to move it to a normal channel attr
-> mask. Up to Jonathan though.
+>     # grep netcons /proc/consoles
+>     netcons_target_0     -W- (E  N   )
+>     netcons_target_0     -W- (E  N   )
+> 
+> This becomes a real problem once something is keyed by the name. The
+> per-console loglevel series [0] adds /sys/class/console/<name><index>
+> for each console, which is also where the replay trigger for
+> netconsole is expected to go [1]. With that series applied, enabling
+> target_beta prints a stack trace with
+> 
+>     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
+> 
+> and the target gets no directory there, so its loglevel can't be set.
+> 
+> The name of a console can only ever hold part of the target name, so
+> let's leave the target name out of it. Every console is now called
+> netcons_, and its index comes from an IDA which all targets share. The
+> targets above become netcons_0 and netcons_1 and, with that series
+> applied, get a directory each in /sys/class/console. The targets from
+> netconsole= are created first, so cmdline<N> still has index N.
+> 
+> The index is allocated when the target is created, so the console keeps
+> its name if the target is disabled and enabled again.
+> 
+> A target's console can no longer be guessed from the target's name, so
+> the next patch shows it in configfs.
+> 
+> The netconsole selftests still pass.
 
-This one is 'natural' enough that I think that is a good idea.
-However I think we just ran out of space.
-So we'd need to add a new set of info_mask_* and the available
-counter parts.
+...
 
-I don't have a particularly clean solution for that.
+> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
+> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+> -		 name);
 
-Can either go u64 for each of them and have to bounce
-them through bitmap_from_u64() to use the iterators or
-add more unsigned longs.  I guess the first 32 lasted us
-quite a while so another 32 bits should take us through
-a few years.  After that we'll have to just add additional
-elements and have some.  So my preference is use u64 and
-have slightly more complex core code and set with BIT_ULL()
-for the upper bits.
+Is this a potential ABI breakage?
 
-Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-no impact on 64 bit systems.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Whilst I have been assuming we'd need to do that sooner or later
-it feels a bit mean to make it Rodrigo's problem.
-
-Of course, maybe I can't count and we aren't there yet.
-
-Jonathan
 
