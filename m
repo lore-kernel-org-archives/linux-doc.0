@@ -1,130 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408264;
-	b=Y27p7vNgrnKdPhegBOTPoeVVMPGgfAyLAsjwxAxpe7nrqx/Dj+0z2XJn5zJJ+NTnxKFD
-	 n0KRZdrK3HqyO5KTnhF/DIBHLcQsec2pqFOHr33au6tOg67yGvisuu3IKfv16FZZotYi5
-	 Cu0T+IC/efUqrdTKHsRoC1Y9tEA2fDtf2Nfrb2jNuO4cpDZMk2ONzu0e4URMr0/AJXRSY
-	 mkZ58ziA9sx+Xx/9hU/53ctOd5pSokZegEXP/Gh5+pE2A7qJK+nMK4gKL5QtKvMCGsr9/
-	 WHIdAoFdstcItlbzh9Zl00F3UxR0O5XKQx3E37I49/KtWOD44xyfDO2/r6PljDCM4wQ==
+	t=1797408688;
+	b=h8gTPSGE9Ir9GsMTr/gsXG5IO1l4WdDzUwSQqmDwtChBvryl4slYAAzJ53PeIzgR5rcp
+	 D/UvRwvzfL4NRD2x9gw2d7aNwLXlS/dkUX7xt2Av/5HnmWEqFQpEHLJBnLIDjq1E5WemF
+	 B5FJ9c4zSf+2TxFJyNXQ6wkVR2M0KI05SoZy/lZ8ENJ/s4smgotNICHQ+F5Uo1pDvquio
+	 /V+BMNHsbYNwDb3wCIeSfeUjgZVtUnNWXV5EffEN8SBqZQZhAJEBjAmrwzC/taVCC8QbX
+	 /Z2zh5nOiJxzjYURjoExvNaRhvqcwdHj+yJoTM89a1P6P5nltGWFLfAbC5tCCyAbwYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408264;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-	b=cJteEbmDTYTAz8FQVTdomR9mFHlumjF5ofgc/KxNJnbvbgF7TgN2is7q+SbTybVtU69M
-	 /vcsH5dNOcb7S15m3NqqhFTfvOSTAjUB3QwQO2LMihbWIKoPbv3dWFBjfAUt8RHPOm0qA
-	 Oh1nE2ABfHoLmw1E5IUR8BUx0gxeuwMuXxVB6HAsO4CYdKwGhMvKWIazYMLVn5eG+yxxY
-	 RQDPaZ0PeXZg/ryod1gaJrmEZ9C4x60yHY998prWs0v6y2vpOrj7sAc6v6SegL9ZGcyoB
-	 F2K5Q7fCuVHgf8pK1JvbRaqHXel0FSAced0o3Gla0j+5XFnmoprj7sigbMl7ieAWf+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408688;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KAVWbhmMlx4m0JRzFDd/eWr7LPula4fBSuNq2tmCg/k=;
+	b=UZm/xL0RO3NMSWsf1alfMyjK2LAzNovVkXh5Nuf++uihELZEynBGsLbCYAQrqZT+XVQS
+	 g00IsC65C+wavXENyGPiDusNwovSlDU2+j54EdC22FM4TmtLF6VFwOkw1BBjCkxPK83x5
+	 FAM0nldnWlqyXm+wWeT0BDaTqwVOporBT4K4c+tjAa2SsaRJ7U5sSQ5dfRrW485FgFjL0
+	 mGdEQaxbRDASCdlmKLMf7Nx8fdN7SZu3KJLeifkYv6WlGGDbor/UoPCp0PdfHioqGEer7
+	 4x/uhnznGjEFFKb5WQoG8tLzlIuSlCRHt4aJu69JRfkDb9f7b2bsDJhze6EvKg7mqPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j2xaxioi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkbtuPBe;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIgA2mfg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7800E606A6BF
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7800E606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31F;
+	Wed, 16 Dec 2026 08:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j2xaxioi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkbtuPBe
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7dKHK1573645
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=JuorYAq5Coo
-	e7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=; b=j2xaxioiWjMWmGEekMMEPmBNOyy
-	ifWGNjUTX4JP3uS1PXshp2mDcYlq2Q665weYy8sGOplz4mSCPVdPp1h92vi0/vVD
-	uTvn0XuGx1kr5UQrn5f/YcOYdX2FLliWjuFLBDUWQQ9paaKVKPQTM/wS4Zb73fgI
-	4D3kcanD1dlCWJe4085tk9BWNmFy1/UY0sl/zG7IGerYMSC2Fba6tLB2tZTDzoSw
-	qQXQGawXTsgFCnsIPH8tqifEpV07kmZ2svFjUujyUCkADgltaStBftGcgJdpGxzT
-	12Bv5oMfJP+gPz/Ybv4JtO50dtQZvnnKXMldBPyTHeOCWKSMwSRnsJVKqmA==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk7w8updr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:22 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f04c3c2d61so497896e0c.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 00:04:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408262; x=1798013062; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-        b=PkbtuPBerCPbLd0Vz5qco+8gUA65gWS26myQTbv+hutcTc/XanNagv0ND5Wc/ugESE
-         nb+74Zkb+Jb/W+1cGt30aYvGN7CA4zWfI2kORkc6U6nsaeO9cmR6dpeKQ9Hdxfi25Fwz
-         FJHU8E48yYcwaGtPovlI21Ig5b5FN/IKDvdxiCEZvLQf+FtMNhbJ92sjiUgfeMry2Vvm
-         65zvkYOs6pLOevYxzzj87dmfnFIPtqyHVxZjCDrsMqhWZ9z4F9pi7MUKtiHUa0qN+tJ5
-         Vwq6PX8u3hkNVMjaJNs7+RTTVC7wzJprehBSf/+89t85B5wXKqBwoNAu3jASOC5zCQHi
-         8TQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408262; x=1798013062;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-        b=ZBEJ93lhreeTnUOzsVSMVPjgnHzrU1Nn1Fr+UWIYNJAEz4BzeU+laUBW7fmGv4eqo2
-         X5PX2OSica/0iCjidqcpxTMXFR2eqADQxVdxC6Z4/4hwkKLxLpPtRV99pb4NrHq4t2nZ
-         0yRt6YcYp5aaKpmcegI4ry59i/TDtO6kdq3cGytzTnP3nV/yHKLlRGpaayOlTx6FNw4Z
-         /EDDUP+sI3YAnJGWDvDDcMQS2upJLEq4vcQAGSU0KHTy7xjvb1kfspIz8Wp0jCMIxh8b
-         QpDSmIDy4UJphmlBP1QJdlpujjgJHWQfPF7YxrQqqIrk5fv48AMSp8b9kNuqE2lpGU4A
-         THAQ==
-X-Forwarded-Encrypted: i=1; AL+hErH56cJnVq40MwkCagVMUl1EnfFTkDVzDHB2sLsIW/SrKag3KyMzwFrceehd8PYQ1qX94eCSpd+EfVs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHKmKBWIu8yWtRU9HgCVkBmY5mUn6S8QB9HYp4oKRL6+PlpQUi
-	TYkEGVbaim3bmc2m/ClniWEbzt5ea3kLKu5Vp95b5E4hQ6aBFrpmsgwFdVBn/6RUxFQ0cZ15qFE
-	ew0+fKRnb/gCmeMvOr5b8ZlvcfAakuFUYLNCMcbmBNRjqHKE7AZN/JJf7IxvhPRo=
-X-Gm-Gg: AZFdTZdPxXhNPAswDe/t5IAnfVCRV6BVkpHf/LmeJx7EAJ9TPPyXpNMRB4QoxUq7Div
-	rvtTLV97CbW99lnVS6q9ROZ4DtSXubrfKOZr1yf8gU53U4+/0BFzIOmuwLXSN4zqZLtuOS0jGCf
-	yRNWnDS+pWA9Y3LhteQPoPrUTbJC5KMgWhv4fQV8REUAEzvzoULSD024MkU4ayjdBi8VYPYIvHi
-	og0FydM6rlC1J/aOxXAhUXSi3GRU2n65zDs+fZN/CvPJSxCXgGBdzBZ6k+xNKBPYeuexuRM+KuZ
-	UuK2x633KZ60GkyIPS+sXhD54HliHfDSPkw3p4QLVjgOvs8MBMZed7F6FXzBY40QIzA+izrfQEm
-	n60+5u6kpZYPxRYLplgGE33MnrEOUpYWgmtuwbE7E5OVIdxHW+eyZKScx4MLijM5Et5fiF9kwww
-	k=
-X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id ada2fe7eead31-7dbd2521ca5mr521734137.10.1797408261793;
-        Wed, 16 Dec 2026 00:04:21 -0800 (PST)
-X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id ada2fe7eead31-7dbd2521ca5mr521708137.10.1797408261286;
-        Wed, 16 Dec 2026 00:04:21 -0800 (PST)
-Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:04:20 -0800 (PST)
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan <skhan@linuxfoundation.org>, William <william@mantly.vip>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: [PATCH v6 25/25] arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
-Date: Wed, 16 Dec 2026 08:03:23 +0000
-Message-ID: <20261216080323.19893-26-srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIgA2mfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431A91F01562;
+	Wed, 16 Dec 2026 08:11:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797408688;
+	bh=KAVWbhmMlx4m0JRzFDd/eWr7LPula4fBSuNq2tmCg/k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jIgA2mfgScQYf7n5stpR5coivAttFJBEG/FMOAxWxEw83n+4ZF1N3sQdTAlKDQ+CA
+	 YjKtGtTgB9kSobPyLLhhbUrJ11HCdBuyFoaN/OLIVuWFM+sySc2iUqxIOkAlSY7zRr
+	 jQJzyB7m+/TaC3IZzuHs5ZMH3BykuPvpAxRW+4VI4gW0cMnE9NGVaUjjAJKvI4kjrJ
+	 yaLOsfw4Vmr69rRcCpUpwMfriou6KC1zrW85QXdJOl3pRgoCELlMcvLIVb2iFZhutl
+	 zFTu4TgyfwsIyoJYYcIAtc7njq0Vok3b8iw4jxd3o7FtCRGmS8LGP+rJdg+PLsDkJL
+	 MvOeqcNIQ6zfw==
+Message-ID: <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
+Date: Wed, 16 Dec 2026 09:11:22 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -134,85 +51,160 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=DvfDa2/+ c=1 sm=1 tr=0 ts=6b224606 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=1BEd9In6Z6Z53C4sQqAA:9 a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-GUID: _aU9mdCh62FRvmlXbM8y5jljif1X2v0_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX/7j//a1io37/
- CysHDqbyPyC4/eZNGzR3uVIycthBXgwcTyylK/frgyZ/QE8PfDPDR/eizWio/UzmfCcz0zrwFyQ
- f1+OxVecIRsAXsCpoKNcCLdZGlV2zD8=
-X-Proofpoint-ORIG-GUID: _aU9mdCh62FRvmlXbM8y5jljif1X2v0_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX/zELThxBsWQG
- lEYibVEyqaHILqEwmJX9aj5titue+zB1OJLtRDX4BFjcueeE6JZdfQIRGWRlujC7OdN/j/cmtK4
- LclJJZsW3076p46tXcP0GdGIbS56kmngrestDwVyyo+muOFiVFyaPrZCL5uTrhV00zrmAYehPbe
- JtIErz5Xw8QrX9U/N7yUIOLuFBUrf3jWbMaJMVuZzlPjkyt3X4ltayNSWiOL/19rASNuJPYGUVx
- orPaG1NLxCa4IzNs0yyvcFuJFAbjL/BqlalFaLxcVOAOffZpkJnAqX/JBaAgf8ZQhXHCm8D2dse
- dGCiLC7CPlPoiSo7vqt5uGBHBkCqdTejdop/g/gTBF7xarweJ2LnDDV8KLnLB60CT8JfFfMpWZZ
- p0iTF4yBQ8KGXXueNn3nszbWC8LOC2rWTWf8Y/Q/wah6UmwflTsY3KtqtEO0MgFzZkcRnshaVIW
- r+F7L6DMWTD1XUHwaXQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- malwarescore=0 priorityscore=1501 adultscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160031
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and
+ homa_peer.c
+Content-Language: fr
+To: John Ousterhout <ouster@cs.stanford.edu>
+Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com,
+ horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org,
+ bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
+References: <20261215214635.67984-1-ouster@cs.stanford.edu>
+ <20261215214635.67984-6-ouster@cs.stanford.edu>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261215214635.67984-6-ouster@cs.stanford.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add the V/I sense DAIs of the two WSA8845 speakers, the SoundWire VI
-ports and the WSA macro VI capture DAI to the WSA Playback link, for
-speaker protection. The speakers now expose two DAIs, so give them a
-'#sound-dai-cells' of 1 and address the playback DAI explicitly.
+Hi John,
 
-The VI sense master ports (10 and 11) are picked up from the VISENSE
-slot of the per-speaker qcom,port-mapping, which differs from the
-mahua-t14s Gen 7 layout (12/13).
+On 15/12/2026 22:46, John Ousterhout wrote:
+> Homa needs to keep a small amount of information for each peer that
+> it has communicated with, including information about the peer itself
+> plus routing information to communicate with that peer. These files define
+> the peer-specific state and provide functions for storing and accessing it.
 
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
----
- .../boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+(...)
 
-diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-index 93c7e3a02041..2242bbe59d94 100644
---- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-@@ -478,7 +478,11 @@ cpu {
- 			};
- 
- 			codec {
--				sound-dai = <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamacro 0>;
-+				sound-dai = <&left_spkr 0>, <&right_spkr 0>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>,
-+					    <&left_spkr 1>, <&right_spkr 1>,
-+					    <&swr0 10>, <&swr0 11>,
-+					    <&lpass_wsamacro 2>;
- 			};
- 
- 			platform {
-@@ -1340,7 +1344,7 @@ left_spkr: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrLeft";
- 		vdd-1p8-supply = <&vreg_l15b_1p8>;
- 		vdd-io-supply = <&vreg_l12b_1p2>;
-@@ -1352,7 +1356,7 @@ right_spkr: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrRight";
- 		vdd-1p8-supply = <&vreg_l15b_1p8>;
- 		vdd-io-supply = <&vreg_l12b_1p2>;
--- 
-2.53.0
+> diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
+> new file mode 100644
+> index 00000000000..3cab50e0a40
+> --- /dev/null
+> +++ b/net/homa/homa_peer.c
+> @@ -0,0 +1,699 @@
 
+(...)
+
+> +/**
+> + * homa_route_get() - Returns a homa_route object that can be
+> + * used to communicate with a given host over a given socket. Indirectly
+> + * provides access to a homa_peer object for @addr.
+> + * @hsk:        Socket where the peer will be used.
+> + * @addr:       Address of the desired host: IPv4 addresses are represented
+> + *              as IPv4-mapped IPv6 addresses.
+> + *
+> + * Return:      The homa_route associated with @addr, or a negative
+> + *              errno if an error occurred. On a successful return the
+> + *              reference count will be incremented for the returned object.
+> + *              The caller must eventually call homa_route_release to
+> + *              release the reference.
+> + */
+> +struct homa_route *homa_route_get(struct homa_sock *hsk,
+> +				  const struct in6_addr *addr)
+> +{
+> +	struct homa_peertab *peertab = hsk->homa->peertab;
+> +	struct homa_route *route, *other;
+> +	struct homa_route_key route_key;
+> +	struct homa_peer *peer;
+> +
+> +	/* See if we already have a suitable route cached. */
+> +	rcu_read_lock();
+> +	homa_route_key_init(&route_key, hsk, addr);
+> +	route = rhashtable_lookup(&peertab->route_ht, &route_key,
+> +				  route_ht_params);
+> +
+> +	/* Note: if the refcount is zero below we don't have to remove
+> +	 * the entry from the table: the fact that the reference count
+> +	 * is zero means the entry has already been removed from the
+> +	 * table.
+> +	 */
+> +	if (route && refcount_inc_not_zero(&route->refs)) {
+> +		/* Make sure the route is still valid. */
+> +		if (dst_check(rcu_dereference_protected(route->dst, 1),
+> +			      route->dst_cookie)) {
+> +			/* jiffies advances every few ms; an unconditional
+> +			 * store here dirties the line ~1M times/s under load
+> +			 * for no extra freshness.
+> +			 */
+> +			if (READ_ONCE(route->access_jiffies) != jiffies)
+> +				WRITE_ONCE(route->access_jiffies, jiffies);
+> +			rcu_read_unlock();
+> +			return route;
+> +		}
+> +
+> +		/* Drop the reference we just acquired above, then remove
+> +		 * the entry from the table.
+> +		 */
+> +		homa_route_release(route);
+> +		homa_route_remove(route, peertab);
+> +	}
+> +
+> +	/* No existing entry, so we have to create a new one. Switch from
+> +	 * RCU to real locking for this.
+> +	 */
+> +	rcu_read_unlock();
+> +	route = homa_route_alloc(hsk, &route_key);
+> +	if (IS_ERR(route))
+> +		return route;
+> +
+> +	spin_lock_bh(&peertab->lock);
+> +	peer = homa_peer_get(hsk, addr);
+> +	if (IS_ERR(peer)) {
+> +		spin_unlock_bh(&peertab->lock);
+> +		homa_route_free(&route->rcu_head);
+> +		route = ERR_PTR(PTR_ERR(peer));
+
+FYI, the CI spot a coccicheck issue with this patch, at this line:
+
+ net/homa/homa_peer.c:398:10-17: WARNING: ERR_CAST can be used with peer
+
+See: https://netdev-ctrl.bots.linux.dev/build/cocci/results/956509/
+
+pw-bot: cr
+
+Cheers,
+Matt
