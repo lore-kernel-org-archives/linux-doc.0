@@ -1,65 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448489;
-	b=r+r1FIxNxLh3yQk/fRSEnsrsMOr75+m2cGxnT0TeE8i4NQhcVi2rZ+4r4e7NWOnUXq8h
-	 UFZ+9CDv9TrRXdkzKgrMuaBT9akn5tNG7Tb9X1Jy09UCApvts7xI94VYcJ9A98trF6Lxi
-	 2DY2NhmgTo1tfkzR8a4g9UVndDbMcUbC7VdTCZJn0WTlNbnp1hlvxPve7XGAHDk43n0VI
-	 u6u8Bs2P8An3YJZAlXU9C4nkYzVERfGX36R7mfJs08Zaz+duWxa08bHqoIy3E/X/jnZnh
-	 nEB1Nd7P1QZVa+I8fh+9tJpk3xCJee6g6Q9tOzM9/dB1P2w81PNUkHLCBX/KUt+gH5Q==
+	t=1797449060;
+	b=ggIh11eX3JWbxTpl+RwwgqCTucUpohxbkXKY5qUoSVKEnENcaZJ/8DfBi82htIOMjPw9
+	 AtYHj1mMjydM+dpFxgQeUzZONjtIkFfMzgGkI2pqznxMF1P5E9smCyXet9cH/pmgi6SWy
+	 u/WhM7RdEQ2JmwSaA0M2xwpnbMyaxLEhjJaEJLBTO6OA46A7QolHeTYp5a/aG6sgentPt
+	 urR7N6t270LMQCvHfogirSp0lJFEqeDeE882Fu8IdlbZ62C2X9fMZ7J1+oR3CZ0IS0QAE
+	 s0VLWeBVpUkP+9o4NNaQkJMeJdaaL+MtL8OjSvmYZzdIJTf03YbQhw+2bT0NSc5hApA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448489;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=C00W4tyJV7p9CVrLaGI6zpy9RFB60V6TQIBMYo60Gqg=;
-	b=RwE5ziAfomvSILkNowrrdSXPvSqHt3P63frIj26dyXfuNRsHROwcLZ8hhbdMgTWa85+N
-	 7C/du19KjNdhhqx45h3Du6fgU2pZtLKcTozPzhZCiy6+NfDpY5Lp20nxny32s6tSUcxOf
-	 3yHZwK60dWMpvBRIg73BfwtBQGz4GWZaQ1Rrw7mucStuEgHOkxdpiu9D4RrPGvwZxM6bN
-	 Yi9FTTFW84ZanvJtbok3ykd0rmxAepEfmtAPtTcN5nw0ATEo6utjnn7+Tt5NIzt0NymG3
-	 vvaWP1poYT9oRJxbyXF5S0tm+qG/rSQqkR6EbcKfJ5Ij4akOYKtKB2AnpcVnwT/JykA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449060;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=vfI1/tTM2P81Tzt1+tYNbBkF4zL1EOZ/ppE3RxT+0ZQ=;
+	b=LTORzjZiofGUj9Oa861VUF20ojO8vJxDevodUOUCB8fGi8igIbV1bSeat03roeqK38/H
+	 XKNL1CE/or7uCVtagdGy664ajNvF0uRnVtKSG1aHLDdXkRuFORMaI94KYbYY3BhO9aVKN
+	 HBeWnSXeervlPI7jPN1KQO0l237OdLgLYMnB4E1ilZ7V2zGqg6f83R9BFgga5E68ipejx
+	 vqoKjCGvyIlWx0mOfNdMg/sF6BjHLWEEf3F3aSsO8JYKVK+Vu5rorWp5W8LtYKK8DHe4B
+	 VK93BrIFaoIXT1bttAxtTdeWdV6eNuIMubC22tzdZBN57bsQ2VwhPDzVCf5iae9sx4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2NUgndK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EAABC606A320;
-	Wed, 16 Dec 2026 19:14:48 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18A3B606A31D;
+	Wed, 16 Dec 2026 19:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2NUgndK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 436A31F00936;
-	Wed, 16 Dec 2026 19:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448488;
-	bh=C00W4tyJV7p9CVrLaGI6zpy9RFB60V6TQIBMYo60Gqg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h2NUgndKPUYnVFKX2e1OQWmSuxt10OBOj/1VqMOatu4/Aoa9mwYlvV+6tJ44JWDMM
-	 RLbz431Iv++AQqYal6HfAYQQvEUeutqNIYMS9DCHshWWQSEcS1XkocIhUNDErRg5BH
-	 dw8T+FGaC0gZFxtYL8Sx1KG5kDsISFAtxODI6Oi/meEf9EHEFzkQkGPSwTGx4E+SX1
-	 JvweHp6YrAnGH3MzmXvhUp5AUkpmJLTJnacmjkzpD8Brcki8xvd4pU/HKTuM26LpW3
-	 ntGaxCpu/20XWDIiYRvYQ3LkP9gTAOOet4w4jNYQSURxfDrRHe6IGHLw/g9Uxsfm+r
-	 36bvKVQAt3jeQ==
-Date: Wed, 16 Dec 2026 21:14:45 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nv7cUPHL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F3E76143D;
+	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 80DDE3F632;
+	Wed, 16 Dec 2026 11:24:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797449058; bh=AP8Md0fYKdzJwZjM5J0qntLNPqIyejdqLpeW6QIXT/I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=nv7cUPHLibV4jpclWQIqPZU9BleBPefBb4ReDTMw9YKH1ifddze/I/Kmj0XOne0rq
+	 r3b7z5BS3bTZ/96+x4F4DUIVFBaiQ2c7kj7Pj+DbIq20uBs8KxjCMpcmlTTwUzapMz
+	 cz8I1s1kXdHvw7NBxt+elSAwZx8K+CFzijG9qCyQ=
+Date: Wed, 16 Dec 2026 19:24:12 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
-Message-ID: <ayLjJVweTf-SlMY5@kernel.org>
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <ayLcjNY4B3mUHORX@kernel.org>
- <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
+	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
+ FUJITSU-MONAKA Erratum E#030004
+Message-ID: <ayLlXOXFdRqzCBUG@arm.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,38 +76,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
 
-On Wed, Dec 16, 2026 at 02:00:13PM -0500, Martin Belanger wrote:
+On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
+> This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
 > 
+> On affected CPUs, if a wake-up event generated by clearing the
+> global exclusive monitor or by a SEV instruction arrives in the
+> same cycle as a WFE instruction commits, the CPU may fail to
+> advance the program counter and re-execute the same WFE
+> instruction. If no further wake-up event occurs, the CPU may
+> remain waiting indefinitely (for example, in spinlock code).
+> This may cause a system hang before the generic timer event stream
+> is enabled. WFI, WFIT, and WFET instructions are not affected.
 > 
-> On 12/16/26 13:46, Jarkko Sakkinen wrote:
-> > I think it would make sense to support provisioning a dhchap key from an
-> > encrypted key backed by a TPM trusted key.
-> 
-> Some background on where the keys come from today. nvme-cli has a
-> daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
-> them from a KMS (over KMIP) or from systemd credentials. A systemd
-> credential can be bound to the TPM, including a PCR policy.
-> 
-> The plaintext is in user space for a short time in both cases. With your
-> proposal, nvme-keysd could load an encrypted blob instead, and only the
-> kernel would see the plaintext. That would help for locally stored keys.
-> With a KMS, the secret arrives in user space anyway.
-> 
-> I think this can be a follow-up: another way to create a dhchap key,
-> while the NVMe code still finds the key by its serial. Hannes, do you
-> agree?
+> After the event stream is enabled (shortly after the secondary CPU
+> bring-up), event stream could wake up affected cores.
+> However, in order to prevent the condition during secondary CPU
+> bring-up, the workaround replaces all WFE instructions in host kernel
+> code with NOP using the boot alternative framework before the secondary
+> CPU bring-up on the MONAKA CPU.
 
-Thanks for very thoughtful response. The amount of work I request
-is the amount of making it possible to extend the feature later;
-or not doing anything that would block that path.
+Are there power implications with this change or you don't care for such
+deployment? All waiters become busy polling.
 
-Keep in mind that I've not done a detailed look at your code, so
-this a non-factual concern in that sense :-) I'll do this part
-too later on.
+The event stream is currently only enabled from a core_initcall(), after
+smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
+may be to enable the event stream in .cpu_enable() for this erratum. At
+a quick look, we don't have any locks on this path before the
+secondaries reach it. For the primary CPU, we don't care anyway since
+there's no contention to trigger the WFE. We also need to avoid clearing
+the event stream in arch_counter_set_user_access().
 
-> 
-> Martin
+Anyway, not saying it is simpler/better, just wondering whether it has
+been considered as an alternative to NOPs.
 
-Br, Jarkko
+-- 
+Catalin
