@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797464996;
-	b=aF2DJ5bddWs0nvl86tOWU6dz0DJt2SeBxpWZPTsdeuvmuSpW+YoJ827kK9AAWumL1dt8
-	 qPwsfqnJhYOLLnBaKoiwnS36drrVV1ysWL/2jK8G2ynue4P4Su2oI4h74ubwZspbcJ/Yo
-	 fwA6N5H81KW1CIeKDLiG6l7y2Me1i1O4eEwLJM2ico4Le3Y9pzifqK9b8icXWEWWuNwcL
-	 fU2aElloWtnOsTnWp0+IOY5vMzQhy6cpovp5tSxsrFoW8fzMUsDjVulRWdIxMl+haI2Li
-	 1zJks/QD6b4C4I0wcF04njNNkFBcQIxUYk5g6diWsB6GHqgMQAj0tKMiwdFXQdVbscg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464996;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797465262;
+	b=a+UYjhTJ99zS2VXpgdOWdd3I0eN3d2ihfW78kfSyb7gDCBY+qfhLLuvjM49eUjcC1+WB
+	 L1571MA4/OYZ9cp94BiRSNPz/uNYqds43WdPrsqfSNDA2Ox+otx+XVQVBeULSzfEPb/oU
+	 kAKCxusdIzGcN3wypRs6qhgtnXM6IRI3w65ztFGg5nGtjX1OaNlPSQjH13N0q+C+HX7V3
+	 +ITbNc3YKyFHHIEC1JvTIy/SMbx9s+VEHqqgKl7P5pllY6yGX4KotY0+VSbqRF2fs4XBV
+	 69D9mZidl5/XjdPKAS8WaJKibtEsJ5HFjl3bEVDJf4v3BbcT41KeOS6lxv9XyrkEjxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-	b=NmqDSnbahWlXiaetcOl6DzCL2WIVc9HwBpX6WJqrdB4rzbSmol9jaPjn3YgNoKVDatAi
-	 4a6+JKnkW4j7Goiv4ad3Wt0D0maKesONBqjzJNyxHMjLLYGVliWoB4UtrlfR6sySlv3fl
-	 LOFN6LKlqveey/s8Q9isLhJyGFlI+bQs6YW/VQU+ljiKhKINhHP81r9cAcO8beYRftvCy
-	 ow3DjQ2wFdidc2RmpOysvXakPP6ltgMlNRcrl9mir+9XqcRykL0rncFhHVPd2P9OwOpJn
-	 bpK2IpevRxCStmXOmT7fNKaXT8M69wT61rs9+MBWsbq9Vy5usJXgcXa40OjPOF4DbGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexthop.ai;
-	spf=pass smtp.mailfrom=nexthop.ai;
-	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=WytLGWOy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
+	b=NvQN97UI2nkV500e3AJnB9eyFqN2khcX+JaHDuk9U3L6/IA44R52UWBrp2M+qfln7GtM
+	 zh/klDIWxFMktM9vg9mMJCCKrNnq2YaUr9DzSK0eJ/cNzQ/d/4TnwXzzkxRMDCKUOkcNK
+	 AI+y2O9wSuUdXhHemDNuECetjSKuRzOrFmCnbEctLVzS77FJn/SgO7jWKM1c/2YvB++uo
+	 rHF06/5d3jBpi8vK1DcthSA9+7Vv7GPi9HvCxqAMVQaWIP8ETrtFbpiJMl9to3vj9uoVs
+	 VR/WwOecD/mAqCUJPZIDeWgf3LBaMoYK5NQGslQ4Yj/eQNcDMhuo6L5ndBJ5bUb6cEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p82xZzjY;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BB2606A332
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 23:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BB2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB774606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 23:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB774606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=WytLGWOy
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-680b1c496b6so143308d50.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 15:49:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797464994; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KDf1kmNuLXGiVzngKywbl+UfuD1Us/8QUwk/o6o9qlFv3YJp4IbAR2UlZAjqsO+M/j
-         beiyBF9kMy/2VRPfkZsqc6WYdjJDgXEBnbHTtdQV6ysgnZbQ7Q59FiN8cTSFU/87Fi+I
-         Jz2MXuOuPcDjowcBnTJ/0W/msp6iAhpdT6qhldCWCHTjHp6wiLBgnGSKqt9i4FtRGm9d
-         d2HP+nTcB5JmQGaz7Xu/BIzBNphGMTjWd/Ni4O3QQ3UPPldwQvHhAFWgyEAOHD5+7RRV
-         5WmYBYWC+mSU9tsyIW3fGiFWIx9ybaCPy87IpQm/2wR3r+TU2UDo88Qk/5UQT0H+M7Iq
-         vQQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        fh=i5qYVrohwgJ9fiz5nWmef+xHbFFkwQ1YpHNgJVpGzLc=;
-        b=CE0WXFPg5kqUdPPkvFXgMEvF8SWmzcXr4pgJ2iXI3+D5ZPcLtgVmOBKBFYrmvWq1b9
-         2/btDKPsciouJD1EVApwRtIgumj5OmU1KeXfZarOhv2GiyOpMH4WYtIT0EsPJuKsQbjX
-         4+YxOzM69IVgilZjUUbVgz4IerFnMj2/yRVB3G8xcjxgrbCb3EDFXBXclBP+HC0Puhjx
-         UnFti3+Lyn9kIw1CMqVOgVpTdIbrWntqpGQgMaQOdpwhbnfzq7N71Pk6b53cX8pftEK/
-         mNWTVlIsTVKNp95Y+3L4eoPOLz85n0K3QKUVodkZdj0paEWmo8/v7LFNzFs+aqN4lleF
-         qG2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p82xZzjY
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5602d358163so2900011cf.1
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 15:54:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nexthop.ai; s=google; t=1797464994; x=1798069794; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        b=WytLGWOyEUNqPkvFjzgQZ7oBjwVUAR9ziHiTULuwIXcmPlwQ20k8a7/paB3CxdM886
-         m8eVTbKiAhSp7TagWPSqyca8R/+LWoznYzl7437KhmiZ/lAMkd+3W0WGL0DAS2x7CNIx
-         yj152Augtb7h1jFhT0+DXl0AAUVdOpvkFX5CmOaAHc0bcMoLL9X5WzWu4U5G5Uv56uHV
-         /WOpuCiea7GyPGPQ4K9bs5BLeAR3IUX5cOCq95MW41USBpGnw34n1bsqYbTLzOAz6OUW
-         SYC1+75+jU7fXIEYl9ObCwfyNmmuaZCp889uIgf333XVwxcPcIFaski9GX8YU02hW0Ot
-         X7NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464994; x=1798069794;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797465261; x=1798070061; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9Aw6SZ/jeo4EDjp8ZzF6dw/la49USsWjOia6TlkCM5o=;
-        b=s2qkgFO+wGwUu9o4lCXHGmwZbVn6mjU2ZEW95kfqUNVWqZ+hbEWXdfV2f4DisjoSjl
-         QjoSsliVCtGJKceUx24W+68BX70dgU7DqoEsGkrXg5nmR2U1/7BrcdILHaFaJihIfkpu
-         HyBQGrknW07MeMECpNc7Y2ShAdJQf0vSkzOFHB4RwlIze0NtIjk+czbPJhiwK78g04xl
-         CGP/tRfHaneOLYAvj+CLUbxDQVgzOCDOltjpS6RaZbyl4d5GvmuwQA8NzMQRBVVXEPJM
-         O+5TH4GUUodPlmThV7AKgj422Cw+Gza9pcnqWsYRiM75h5caJXRa74UvjaP49t7BIbsA
-         OhXg==
-X-Forwarded-Encrypted: i=1; AL+hErEvHZKd8rdbDrF0uDvDoP2ACJn57mD5/ph5hYJhAV/ZJepP7tIQHYuaH+szDW9twlTY4NULtcV6aPs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTVMD6zK6bwZVWqOW9z0dy0UC9pEE2rZ08zVbhh80juinLrr++
-	tAFf/YWsH1TrQ7sn4oQKi2npPS5fxzFIavVu+aSiFLQK7+PrnkqVQt7ctPlYc7WT7NIGV+T0/oG
-	3itJ+rLkfoGCMQl9Ro/UKPuFVIXh6WKBW6TCVYUdBKg==
-X-Gm-Gg: AZFdTZcfNUlQzwt5wTLgHqcDbwbGlk1DmbJgkQTraH9NKB/qe3z4m5k2o5LE44sjh36
-	KxwVxtq/dZ5wpw8QiF2dd8Z7GUUT/mBhDBTb0mfLl/rZ7M+EXendRYfbvmFycGb4TGQC8AatSr9
-	L8xRUN/a4d9V4moSl9tHi50hDg794SsOBFkr5ytGl6kAQEAZvDcVNl3kK25o5XJB4S04sAfoHnE
-	gV60pqS6TxeQye50cLaf9pEzkX8R89apL66X6QXTXVi6qNq4uAlYGcsml4Rt17HCQVT+0o/54ht
-	7CqLnlKlH5UWgZk8RNSBK3ikryzxw8gKTkAnj131XD93ncnBIxeHbFzKYtOCEAW4Y34hXGV7UCQ
-	fypO5jCUXgfqABs6qgbtcYbCezKJzzxy7krGVkoJjRe5LPmvynyC58puBH5nygXZqYJBXkic+qW
-	papwVEWTIhsQahMw==
-X-Received: by 2002:a05:690e:1686:b0:680:a710:b0f1 with SMTP id
- 956f58d0204a3-680bd5ac871mr46915d50.55.1797464994516; Wed, 16 Dec 2026
- 15:49:54 -0800 (PST)
+        bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
+        b=p82xZzjYRAj6tKQRLml/VVgsolioExiA+oo0pZNlwMsepO5nncLlXENDZ+fmB1LDrI
+         kpN446LYNaoKcvyidJ/2AY281F3wDss9b+Hz/c25dgYrnr1y8S4DkILuwrS48AXufVrt
+         eq+hsOJr618mPppAhLdT0Te9HJgYcyQTDuL1CFI8/HtgT2BLEJtHM3xVIjX3h/Zb/A4x
+         zZeEq4vUMOIZ3SLqo4+/Nbsr9/I9INMcDcdQlpeaTmpbOZ3W+0S558cBiPX3IKeAZ1M5
+         rluVFfpqu2zmcPFI8s/xS73dwM3jQgsplC/9OdaIXNMQi45ruJJF/JoW4u0St72N8AXK
+         0vYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797465261; x=1798070061;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
+        b=sclJsPzhxTqMUiq0bhjdcHmpPIFWGwC4d3k6GfKWsw5Zi910zd27mW3rmuLdA+zIyT
+         y+dLgG0RbsIHBo0EEyJjGN+peVqH0QOACFLfx3WpNItd81chkPVe0pOKmKWwI/eHJNh5
+         4EIDOh5h4WCmwT9Nuzb2MSB2rzNcvsXr/PLFcG+m4J42q3/5/7uLV6NrcUg2dn1ai1Kx
+         Q7Wq1aY5LrRm9naIc0Dh4LpGbnROPl4xmOjQaiVG1FZJdn5x2/rET60B8LJXjXL37VYc
+         fyOSGQOiklFwmltFnO/ok4/eqO8JeuKNxPlqETfecIV2DjgwC9KhcxkuzlukVz/yte+H
+         g6Dw==
+X-Forwarded-Encrypted: i=1; AL+hErEHED0A1sKSxf/jpUN8opnLwBZsEHmTu7TJUWtCaxKTKJST5HgNbZVl4+hwmL4Z+kJ+czH9Ua/seGI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLz77LqTYDOhWNP7XUVVB0pvCG6W7QpAukbsgjd6iosNc93xHr
+	GRQsRThwHUbCCMkzRM9VGhmNs3p93HPodiyynupu0ArOrkFQrqn245VyFE1IBfZEKtMpsYG98lE
+	LK0KmC2B22A==
+X-Received: from qtbr22-n2.prod.google.com ([2002:a05:622a:e456:20b0:55e:ac48:19b1])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:e9ce:20b0:560:2009:6b1d
+ with SMTP id d75a77b69052e-5603ffb4bd4mr49819211cf.62.1797465260451; Wed, 16
+ Dec 2026 15:54:20 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:54:19 -0500
+In-Reply-To: <20261216075109.3546801-1-poros@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,63 +77,43 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
- <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
- <axjS0mZGabl_AzvD@google.com> <CAAv61uR1oPjoUd1rM5RYcx7oPQUcXCfaJB3xb1t00yHfJTV=rw@mail.gmail.com>
- <CAAVpQUD37tHbW-sGu+dmgRjAxdnL7R7zqL5YEmT0FQku4ZNchw@mail.gmail.com>
-In-Reply-To: <CAAVpQUD37tHbW-sGu+dmgRjAxdnL7R7zqL5YEmT0FQku4ZNchw@mail.gmail.com>
-From: Kalash Nainwal <kalash@nexthop.ai>
-Date: Wed, 16 Dec 2026 16:49:42 -0700
-X-Gm-Features: Aa3M54qrqItQrh_Dd25VF1jkLvFmr24HYyamc8FSaggAziVGJatU4JC1WI2RD4Q
-Message-ID: <CAAv61uR3OxFGyEkLMV7dhc6YNU9HVktS=+Snm2Au-Qsd2E7-yw@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Neal Cardwell <ncardwell@google.com>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+Mime-Version: 1.0
+References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com>
+ <20261215095452.3030986-5-poros@redhat.com> <willemb.29c24fa1ebc7f@google.com>
+ <20261216075109.3546801-1-poros@redhat.com>
+Message-ID: <willemb.2d67bfc82993b@google.com>
+Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
+From: Willem de Bruijn <willemb@google.com>
+To: Petr Oros <poros@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Jani Nikula <jani.nikula@intel.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Ivan Vecera <ivecera@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-doc@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 16, 2026 at 12:32=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.c=
-om> wrote:
->
-> On Wed, Dec 9, 2026 at 7:52=E2=80=AFAM Kalash Nainwal <kalash@nexthop.ai>=
- wrote:
-> >
-> > On Tue, Dec 8, 2026 at 9:42=E2=80=AFPM Kuniyuki Iwashima <kuniyu@google=
-.com> wrote:
-> > >
-> > > On Fri, 04 Dec 2026 22:06:14 -0700, Kalash Nainwal wrote:
-> > > > compute_score() scores a listener bound to a device higher than an
-> > > > unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() ret=
-urn
-> > > > the SO_REUSEPORT pick of the first socket that beats the current be=
-st
-> > >
-> > > This has been raised multiple times, and I have local
-> > > patches to address this and related issues more cleanly,
-> > > so let me post that.
-> > >
-> >
-> > Thanks Kuniyuki, I am fine with that. Could you please add me to your
-> > patch threads so that I can locally test your patches in our local envi=
-ronment?
->
-> Sorry, I noticed that I forgot to CC you just after sending the series.
->
-> Please check this.
-> https://lore.kernel.org/netdev/20261216072809.1914227-1-kuniyu@google.com=
-/T/#t
+Petr Oros wrote:
+> On Tue, 15 Dec 2026 20:32:58 -0500, Willem de Bruijn wrote:
+> > The only concern with this is that until now this requires two hardware
+> > devices, while this series opens it up to pure software. And with that
+> > no doubt to syzkaller reports.
+> 
+> Agreed, that is the part that changes. With this series alone it still
+> takes one hardware device. Two dpllsim instances cannot share a clock
+> id, the second live write fails with EEXIST, and every other DPLL
+> driver in the tree needs its hardware. It turns into pure software with
+> the netdevsim support of the follow-up series, which is the combination
+> I ran.
+> 
+> > I'm not opposed to a small follow-up to avoid a full respin just for this.
+> > WDYT?
+> 
+> A follow-up works for me, thank you. I will send the "depends on m"
+> line for dpllsim as soon as the series is in, so that it is there
+> before the netdevsim patches.
 
-Thanks! This patch fixes the issue for me and my testcases are passing
-with this.
-I will keep an eye on when this gets merged.
-
--Kalash
+Sounds great.
