@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415576;
-	b=MOemGjr9tiFkizzfwQu1LzVplc0VVS78sRDV0OaX4tLSFwi802aut4nhfzWCGxOc0hzT
-	 JZEMjqcdGl00GDsgEkTqPj25sn09JaB+yXC2/94kknD4ExD47QT3mo9rZyQM3DYzUsvFE
-	 LKPhGqw4v0THVlNW/ixE2aAo2kNYamS5r5hmMYJGQiQ9qa6JynfNGoxeBOMHucA1a0qnF
-	 atbmqQf+C8BIPUCXVS1jA4HQsOjj6fS0o9nwiYLeCkclevu8F641IDXM6T+jial9tJuMK
-	 0XwgMTM5CAhgrbp+UIHBsw6GAcGTnJn6bY7CnztAp3g4O6yd21VVnAHcw5tddYqEWfA==
+	t=1797415593;
+	b=V83/PHRa3ak/kN/bnXJaT+sOPFmyST1QSU1lxgHlSnZJbkk3OfKcPoQPnZEnKwx4uvDe
+	 waYpWnGkMKQcnPUIet/BXp2Nzdf9QICjIsFSD1dBJgt2FtGivvfW741P8KdbpDlWUJsO/
+	 fGCKEZjoFlc7T1AFRQcGhK+dpbmxmxIWRO+dArqYRi1HMOKKj9vVwd/GwPE3ET//pIcgi
+	 Y4GzEEI/iVI0SFlH+oioFL3mgct0Hhk00AHRz4rJ7i0v5uk2AXGtJ79rKK1L3qmYWVrPk
+	 nSC5xMBT49X51Sjpe8wrZdnLisvEnjl5HsMB8DbnEA24bIVJfYqDjRnmt56zoRna5CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415576;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=gQDFiR6ac8IJpfAdhdOUEf8L0BofhC5/LFng03RGPns=;
-	b=R4Td50TC4Z9PADxvkBKn3TA5KEZFTxsRGpXsOYcp0MWz4p6i9I2SvyFq3WD9HldPb38Z
-	 +899+2Yc0uVcCpjC4641i3V7vb8hmRlHBMOGGpQNu1Hnaa8pCD+frV1pSOy6fgaYDJztR
-	 3YgDeW8dtSy9LVN/HOw4i7TD/5znP06zo60HtpAQKufTEurIA3NClDDbQlvXLeZK9Gy1J
-	 rPbvEyN5BH/djkfqm/pW4zgGSjUtJLxIkVbamqL+Z8gg0ZNpAZjn79Eu1Mjf/uCcugK/0
-	 6VsI3nq4mua5RKMZ7n2ujkYCWXk6/To0WCJa+Bm1mnMoFsP8M5mfLVwZzJFMkPiBKpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415593;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=alFN/fBs1pROL9cZdXR/jZttNwFLL8xmuIXc6Xnw448=;
+	b=nfGwZ+N203c4YyN9dhtZUJOIi6A8esyUTiQe7jrR0xu0ssPrTaoMs6FUvs/YqB+B1v6i
+	 Uvwrb16HMuwyevVJxCqLRtn40kOvX6BhH/lEio+WAHroS3RVu+u4mPpRuvhwLogftoiUf
+	 j07l+B4UbLRSmDCwQcm4Un4zHtVnWwJW5eIlKaTiC2TsrKZYRdQU2KsnCdBAYWrLdCUzf
+	 mnKSf/+FyjfGis/WVOupZz7N1sVqxaAA7z8qnNMeD4gBmEXcv0WXycu7UrUWCGeiXzUZV
+	 BkamQr9o8lStTJzVS4GkEd+PO0Uu/lKfQ4QUjJcsEAMl8VCHwWceWd4MxVBjNvYuH8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=SH0+G82o;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0003606A320;
-	Wed, 16 Dec 2026 10:06:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0003606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=SH0+G82o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415575; x=1828951575;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=gQDFiR6ac8IJpfAdhdOUEf8L0BofhC5/LFng03RGPns=;
-  b=SH0+G82oFBYxYAbej7c10vKXUIz9oUQqtRUpM7XjkYk1+YdYt5Pi7YKD
-   Xak51QKVhmF7ON5Gg2aamh1ipo7tgtDua5pRCd89ojuGmg9WPLCJ+lSqc
-   Rsl/GOqxSdHS8JFlyVbOUaLcRMT6f2A7NuqIicXU8WDm/RMIZPQdSK3yk
-   wHcJNvg8gFetDLSC5oRIDltf3dCq88VWhHT6Yx+QKwod3ZJuVJI8IwUlU
-   xl8/3+SCcuODdCmzJKnlyAxHDYGEqNMyOVElIFdCFAxvStycWW5R1CsSB
-   E6DwTtBB4vNUxbnhWSr+XBtt/I7aqSYvPVMCI5LsRWPfUTUiAFcZxjWLf
-   g==;
-X-CSE-ConnectionGUID: 8hB3XYLfRt2Ofu/dRxatEw==
-X-CSE-MsgGUID: gV0+aRLXR3iOCMzQc59JlA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36853841"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:06:15 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:20250]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id 29146f4e-bc1e-46ac-9c5d-7956c27f0ded; Wed, 16 Dec 2026 10:06:15 +0000 (UTC)
-X-Farcaster-Flow-ID: 29146f4e-bc1e-46ac-9c5d-7956c27f0ded
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:06:14 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:06:09 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 18/40] nitro_enclaves: Donate memory for the slot pool
-Date: Wed, 16 Dec 2026 09:54:54 +0000
-Message-ID: <386e072b0d4acf728abe8984fd18a3631deb52fd.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08BE606A332;
+	Wed, 16 Dec 2026 10:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08BE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 58a55e7ef93811f19a56ed5b684f684d-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:93e12074-bd2f-4b49-ac8c-6ba499ba5229,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:40641c82e7be835e09ce9dc82a2f269d,BulkI
+	D:nil,BulkQuantity:0,SF:102|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP:nil
+	,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:
+	1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 58a55e7ef93811f19a56ed5b684f684d-20261216
+X-User: fangqiurong@kylinos.cn
+Received: from fqr-pc [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <fangqiurong@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1398901134; Wed, 16 Dec 2026 18:06:22 +0800
+From: Qiurong Fang <fangqiurong@kylinos.cn>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Vincent Mailhol <mailhol@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org,
+	Luis Augenstein <luis.augenstein@tngtech.com>,
+	Maximilian Huber <maximilian.huber@tngtech.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] sched: Replace nr_pinned offset hack with a dedicated per-CPU counter
+Date: Wed, 16 Dec 2026 18:06:18 +0800
+Message-ID: <20261216100618.853347-1-fangqiurong@kylinos.cn>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,678 +84,223 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-To launch the first Nitro Sandbox, the parent must donate memory to the
-device. So at probe, on a device whose vendor-specific PCI capability
-reports a slot pool, donate the base run and one 2 MiB donation from
-ne_alloc_contig().
+From: fangqiurong <fangqiurong@kylinos.cn>
 
-The device holds a donated page until SLOT_POOL_SHUTDOWN, which it
-refuses while a slot is in use. So remove, shutdown and a probe that
-fails after donating first run ne_enclave_free_slot() on every enclave
-and then take the pool back, before any page goes to the allocator. That
-way the device stays usable after an unbind or a kexec with enclaves
-running. Like the two free commands, SLOT_POOL_SHUTDOWN waits for
-pci_dev_mutex even for a process that is being killed. This teardown
-runs on every device, and a slot the device confirms as free lets the
-driver release the memory and CPUs of a Nitro Enclave too, once its
-file is closed. ENCLAVE_STOP now goes out in any state, because an
-enclave that exited may still be scrubbed, and the device answers a stop
-for a slot that never started as well.
+migrate_disable()/migrate_enable() are inline in include/linux/sched.h
+but update rq->nr_pinned through a generated offset constant because
+struct rq is incomplete there. Replace it with a per-CPU variable
+rq_nr_pinned. The runqueue address is no longer computed;
+CONFIG_DEBUG_PREEMPT adds a __this_cpu_preempt_check() call, and runtime
+behaviour is unchanged.
 
-An enclave whose slot was freed that way gives its CPUs back on close,
-so count the enclaves created from the CPU pool and refuse to replace
-the pool while the count is not zero. A donation that got no answer
-stays recorded as donated, because the device may take it.
+This removes rq-offsets.c, its Kbuild rule, the generated include and the
+remaining references in the kbuild docs and SBOM script; the missing-syscalls
+rule now depends on $(offsets-file) instead of $(rq-offsets-file).
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
+Signed-off-by: fangqiurong <fangqiurong@kylinos.cn>
 ---
-v1 -> v2:
+Changes in v2:
+- Correct the commit message's codegen claim: the runqueue address is no
+  longer computed, and __this_cpu_* adds a __this_cpu_preempt_check()
+  call under CONFIG_DEBUG_PREEMPT. (Vincent Mailhol)
+- Update the exported-wrapper comment to refer to rq_nr_pinned.
+  (Vincent Mailhol)
+- Drop the remaining rq-offsets references from
+  Documentation/kbuild/makefiles.rst and
+  scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py. (Vincent Mailhol)
+- Simplify the read in rq_has_pinned_tasks() to READ_ONCE(per_cpu(...)).
+---
+ Documentation/kbuild/makefiles.rst            |  3 +-
+ Kbuild                                        | 13 +-------
+ include/linux/sched.h                         | 32 +++----------------
+ kernel/sched/core.c                           |  3 +-
+ kernel/sched/rq-offsets.c                     | 12 -------
+ kernel/sched/sched.h                          |  1 -
+ .../sbom/cmd_graph/hardcoded_dependencies.py  |  2 --
+ 7 files changed, 8 insertions(+), 58 deletions(-)
+ delete mode 100644 kernel/sched/rq-offsets.c
 
-  - Say the donation is 2 MiB instead of naming the register offset
-  - Say "Nitro Enclave" instead of "classic enclave"
-  - Wait idle for the command mutex in SLOT_POOL_SHUTDOWN
-
- drivers/virt/nitro_enclaves/ne_misc_dev.c |  53 +++-
- drivers/virt/nitro_enclaves/ne_misc_dev.h |   7 +
- drivers/virt/nitro_enclaves/ne_pci_dev.c  | 334 +++++++++++++++++++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h  |  25 ++
- 4 files changed, 401 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index b7752fd2d6f59..8e4666d154613 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -205,6 +205,11 @@ static const struct kernel_param *ne_cpus_kp;
-  *				and leaves when the enclave is freed, in
-  *				the same two places that move the core out of
-  *				and back into @avail_threads_per_core.
-+ * @nr_enclaves:			How many enclaves were created from the pool and
-+ *				have not been freed yet, whether or not they are
-+ *				on the list of a device. The pool is not replaced
-+ *				while any is, so the cores an enclave gives back
-+ *				go back to the pool they came from.
-  */
- struct ne_cpu_pool {
- 	cpumask_var_t	*avail_threads_per_core;
-@@ -215,6 +220,7 @@ struct ne_cpu_pool {
- 	cpumask_var_t	*node_cpus;
- 	struct cpumask	total_cpus;
- 	struct cpumask	used_cpus;
-+	unsigned int	nr_enclaves;
- };
+diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
+index 535d30eef59a3..d1a8692932518 100644
+--- a/Documentation/kbuild/makefiles.rst
++++ b/Documentation/kbuild/makefiles.rst
+@@ -1316,8 +1316,7 @@ The rules are defined in the top-level ``Kbuild`` and
+ subdirectories.
  
- static struct ne_cpu_pool ne_cpu_pool = {
-@@ -998,6 +1004,7 @@ static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- 	int *core_nid = NULL;
- 	cpumask_var_t *node_cpus = NULL;
- 	unsigned int nr_cores = 0;
-+	unsigned int nr_enclaves = 0;
- 	int rc = -EINVAL;
+ The same mechanism generates ``include/generated/bounds.h`` from
+-``kernel/bounds.c`` and ``include/generated/rq-offsets.h`` from
+-``kernel/sched/rq-offsets.c``.
++``kernel/bounds.c``.
  
- 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
-@@ -1028,7 +1035,11 @@ static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- 			goto unlock_devs;
- 	}
+ List directories to visit when descending
+ -----------------------------------------
+diff --git a/Kbuild b/Kbuild
+index a6a0192dea08a..984765c9425ff 100644
+--- a/Kbuild
++++ b/Kbuild
+@@ -34,17 +34,6 @@ arch/$(SRCARCH)/kernel/asm-offsets.s: $(timeconst-file) $(bounds-file)
+ $(offsets-file): arch/$(SRCARCH)/kernel/asm-offsets.s FORCE
+ 	$(call filechk,offsets,__ASM_OFFSETS_H__)
  
--	if (ne_pci_dev && !list_empty(&ne_pci_dev->enclaves_list)) {
-+	mutex_lock(&ne_cpu_pool.mutex);
-+	nr_enclaves = ne_cpu_pool.nr_enclaves;
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
-+	if (nr_enclaves) {
- 		pr_err("%s: The CPU pool is used by enclave(s)\n", ne_misc_dev.name);
+-# Generate rq-offsets.h
+-
+-rq-offsets-file := include/generated/rq-offsets.h
+-
+-targets += kernel/sched/rq-offsets.s
+-
+-kernel/sched/rq-offsets.s: $(offsets-file)
+-
+-$(rq-offsets-file): kernel/sched/rq-offsets.s FORCE
+-	$(call filechk,offsets,__RQ_OFFSETS_H__)
+-
+ # Check for missing system calls
  
- 		rc = -EPERM;
-@@ -2411,6 +2422,8 @@ static void ne_enclave_remove_all_vcpu_id_entries(struct ne_enclave *ne_enclave)
- 	for (i = 0; i < ne_enclave->nr_parent_vm_cores; i++)
- 		free_cpumask_var(ne_enclave->threads_per_core[i]);
+ missing-syscalls-file := .tmp_missing-syscalls$(missing_syscalls_instance)
+@@ -54,7 +43,7 @@ targets += $(missing-syscalls-file)
+ quiet_cmd_syscalls = CALL    $< $(addprefix for ,$(missing_syscalls_instance))
+       cmd_syscalls = DEPFILE=$(depfile) $(CONFIG_SHELL) $< $(CC) $(c_flags) $(missing_syscalls_flags); touch $@
  
-+	ne_cpu_pool.nr_enclaves--;
-+
- 	mutex_unlock(&ne_cpu_pool.mutex);
+-$(missing-syscalls-file): scripts/checksyscalls.sh $(rq-offsets-file) FORCE
++$(missing-syscalls-file): scripts/checksyscalls.sh $(offsets-file) FORCE
+ 	$(call if_changed_dep,syscalls)
  
- 	kfree(ne_enclave->threads_per_core);
-@@ -2455,8 +2468,8 @@ static void ne_pci_dev_remove_enclave_entry(struct ne_enclave *ne_enclave,
-  * * 0 once the device has freed the slot.
-  * * Negative return value on failure.
-  */
--static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
--				struct ne_enclave *ne_enclave)
-+int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
-+			 struct ne_enclave *ne_enclave)
+ PHONY += missing-syscalls
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e4f6323d78555..ba4b986eb13c2 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -51,9 +51,6 @@
+ #include <linux/unwind_deferred_types.h>
+ #include <asm/kmap_size.h>
+ #include <linux/time64.h>
+-#ifndef COMPILE_OFFSETS
+-#include <generated/rq-offsets.h>
+-#endif
+ 
+ /* task_struct member predeclarations (sorted alphabetically): */
+ struct audit_context;
+@@ -2419,27 +2416,10 @@ static inline void sched_cache_exit_mm(struct task_struct *p) { }
+ #endif
+ 
+ #ifndef MODULE
+-#ifndef COMPILE_OFFSETS
+ 
+ extern void ___migrate_enable(void);
+ 
+-struct rq;
+-DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+-
+-/*
+- * The "struct rq" is not available here, so we can't access the
+- * "runqueues" with this_cpu_ptr(), as the compilation will fail in
+- * this_cpu_ptr() -> raw_cpu_ptr() -> __verify_pcpu_ptr():
+- *   typeof((ptr) + 0)
+- *
+- * So use arch_raw_cpu_ptr()/PERCPU_PTR() directly here.
+- */
+-#ifdef CONFIG_SMP
+-#define this_rq_raw() arch_raw_cpu_ptr(&runqueues)
+-#else
+-#define this_rq_raw() PERCPU_PTR(&runqueues)
+-#endif
+-#define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
++DECLARE_PER_CPU(unsigned int, rq_nr_pinned);
+ 
+ static inline void __migrate_enable(void)
  {
- 	struct ne_pci_dev_cmd_reply cmd_reply = {};
- 	struct enclave_stop_req enclave_stop_request = {};
-@@ -2464,17 +2477,20 @@ static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
- 	struct pci_dev *pdev = ne_pci_dev->pdev;
- 	int rc;
- 
--	if (ne_enclave->state != NE_STATE_INIT && ne_enclave->state != NE_STATE_STOPPED) {
--		enclave_stop_request.slot_uid = ne_enclave->slot_uid;
-+	/*
-+	 * An enclave that exited may still be scrubbed, so the stop goes out
-+	 * whatever the state, and the device answers it once the slot is
-+	 * neither running nor being scrubbed.
-+	 */
-+	enclave_stop_request.slot_uid = ne_enclave->slot_uid;
- 
--		rc = ne_do_request(pdev, ENCLAVE_STOP,
--				   &enclave_stop_request, sizeof(enclave_stop_request),
--				   &cmd_reply, sizeof(cmd_reply));
--		if (rc < 0)
--			return rc;
-+	rc = ne_do_request(pdev, ENCLAVE_STOP,
-+			   &enclave_stop_request, sizeof(enclave_stop_request),
-+			   &cmd_reply, sizeof(cmd_reply));
-+	if (rc < 0)
-+		return rc;
- 
--		memset(&cmd_reply, 0, sizeof(cmd_reply));
--	}
-+	memset(&cmd_reply, 0, sizeof(cmd_reply));
- 
- 	slot_free_req.slot_uid = ne_enclave->slot_uid;
- 
-@@ -2538,10 +2554,13 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
- 	/*
- 	 * The device the enclave was created on is gone, and with it the only
- 	 * party that can confirm that the slot no longer uses its memory and
--	 * its CPUs, so the enclave keeps both.
-+	 * its CPUs, so the enclave keeps both, unless the device freed the
-+	 * slot before it went away.
+@@ -2473,7 +2453,7 @@ static inline void __migrate_enable(void)
  	 */
- 	if (ne_enclave->detached) {
--		rc = -ENODEV;
-+		rc = ne_enclave->slot_freed ? 0 : -ENODEV;
-+		if (!rc)
-+			ne_enclave_free(ne_enclave);
- 
- 		goto unlock_devs;
- 	}
-@@ -2649,7 +2668,7 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
- 	 * capability. One without it takes no launch flags and would allocate a
- 	 * slot without the properties they ask for.
- 	 */
--	if (flags && !pci_find_capability(ne_pci_dev->pdev, PCI_CAP_ID_VNDR)) {
-+	if (flags && !ne_pci_dev->has_vendor_cap) {
- 		dev_err_ratelimited(ne_misc_dev.this_device,
- 				    "Device takes no launch flags\n");
- 
-@@ -2756,6 +2775,10 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
- 
- 	list_add(&ne_enclave->enclave_list_entry, &ne_pci_dev->enclaves_list);
- 
-+	mutex_lock(&ne_cpu_pool.mutex);
-+	ne_cpu_pool.nr_enclaves++;
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+
- 	if (copy_to_user(slot_uid, &ne_enclave->slot_uid, sizeof(ne_enclave->slot_uid))) {
- 		/*
- 		 * As we're holding the only reference to 'enclave_file', fput()
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index 8a78a0592f229..8df317fa2cdc3 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -116,6 +116,9 @@ struct ne_mem_region {
-  * @enclave_info_mutex :	Mutex for accessing this internal state.
-  * @detached:			The NE PCI device the enclave was created on is
-  *				gone. Written with ne_devs.lock held for writing.
-+ * @slot_freed:			The device freed the slot of a detached enclave
-+ *				before it went away. Written with ne_devs.lock
-+ *				held for writing.
-  * @contig_regions_list:	List of %NE_ALLOC_MEMORY allocations given to the
-  *				enclave with %NE_ADD_MEMORY_REGION.
-  * @enclave_list_entry :	Entry in the list of created enclaves.
-@@ -160,6 +163,7 @@ struct ne_mem_region {
- struct ne_enclave {
- 	struct mutex		enclave_info_mutex;
- 	bool			detached;
-+	bool			slot_freed;
- 	struct list_head	contig_regions_list;
- 	struct list_head	enclave_list_entry;
- 	wait_queue_head_t	eventq;
-@@ -225,6 +229,9 @@ void ne_contig_free_run(struct cma *cma, struct page *page,
- /* Nitro Enclaves (NE) data structure for keeping refs to the NE misc and PCI devices. */
- extern struct ne_devs ne_devs;
- 
-+int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
-+			 struct ne_enclave *ne_enclave);
-+
- int ne_cpu_pool_sysfs_init(void);
- void ne_cpu_pool_sysfs_exit(void);
- 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index a4cdc84bfd2cf..6f3f5390713a2 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -7,14 +7,20 @@
-  * DOC: Nitro Enclaves (NE) PCI device driver.
-  */
- 
-+#include <linux/cma.h>
- #include <linux/delay.h>
- #include <linux/device.h>
-+#include <linux/err.h>
- #include <linux/iopoll.h>
-+#include <linux/jiffies.h>
- #include <linux/list.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/nitro_enclaves.h>
- #include <linux/pci.h>
-+#include <linux/sizes.h>
-+#include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/wait.h>
- 
-@@ -211,10 +217,11 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- 	/*
- 	 * Use this mutex so that the PCI device handles one command request at
- 	 * a time. A slot being freed can hold it for minutes, so let a task
--	 * that waits for it be killed, unless the task frees a slot itself:
--	 * release has to do that for a process that is being killed too.
-+	 * that waits for it be killed, unless the task frees a slot or takes
-+	 * the slot pool back: release and unbind have to finish those for a
-+	 * process that is being killed too.
- 	 */
--	if (ne_cmd_frees_slot(cmd_type)) {
-+	if (ne_cmd_frees_slot(cmd_type) || cmd_type == SLOT_POOL_SHUTDOWN) {
- 		ne_mutex_lock_idle(&ne_pci_dev->pci_dev_mutex);
- 	} else {
- 		rc = mutex_lock_killable(&ne_pci_dev->pci_dev_mutex);
-@@ -618,6 +625,14 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
-  *				  goes away.
-  * @ne_pci_dev:	Private data associated with the PCI device.
-  *
-+ * A device with a slot pool refuses SLOT_POOL_SHUTDOWN while one of its slots
-+ * is in use, and the pages it was donated would stay with it. Each enclave is
-+ * therefore stopped and its slot freed here, before ne_slot_pool_release()
-+ * runs, the same way as on release. An enclave gives its memory and CPUs back
-+ * when its file is released, if the device freed its slot here. An enclave
-+ * whose file is already gone is one the device did not free on release, and
-+ * it keeps both.
-+ *
-  * Context: Process context. This function is called with ne_devs.lock held
-  *	    for writing.
-  */
-@@ -638,6 +653,7 @@ static void ne_pci_dev_detach_enclaves(struct ne_pci_dev *ne_pci_dev)
- 
- 		mutex_lock(&ne_enclave->enclave_info_mutex);
- 
-+		ne_enclave->slot_freed = !ne_enclave_free_slot(ne_pci_dev, ne_enclave);
- 		ne_enclave->detached = true;
- 		ne_enclave->has_event = true;
- 
-@@ -649,6 +665,281 @@ static void ne_pci_dev_detach_enclaves(struct ne_pci_dev *ne_pci_dev)
- 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 	barrier();
+ 	p->migration_disabled = 0;
+-	this_rq_pinned()--;
++	__this_cpu_dec(rq_nr_pinned);
  }
  
-+/**
-+ * ne_slot_pool_read_geometry() - Read how much memory the slot pool wants.
-+ * @pdev:	PCI device to read the slot pool registers of.
-+ *
-+ * The slot pool registers only exist on a device that publishes a
-+ * vendor-specific capability, so a device without one keeps a zero ceiling and
-+ * reads no slot pool register at all. A device that stores its slot
-+ * descriptors itself reports a zero ceiling and the driver donates nothing to
-+ * it. A device that asks for parent memory is only usable if it asks in units
-+ * the driver can allocate, so a granularity other than 2 MiB leaves the
-+ * ceiling at zero as well.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_slot_pool_read_geometry(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	u32 size, align;
-+
-+	if (!ne_pci_dev->has_vendor_cap)
-+		return;
-+
-+	ne_pci_dev->slot_pool_max = ioread16(ne_pci_dev->iomem_base + NE_SLOT_POOL_MAX);
-+	if (!ne_pci_dev->slot_pool_max)
-+		return;
-+
-+	size = ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_GRAN_SIZE);
-+	align = ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_GRAN_ALIGN);
-+	if (size != SZ_2M || align != SZ_2M) {
-+		dev_dbg(&pdev->dev, "Slot pool granularity size=%u align=%u unusable\n",
-+			size, align);
-+
-+		ne_pci_dev->slot_pool_max = 0;
-+
-+		return;
-+	}
-+
-+	ne_pci_dev->slot_pool_gran = size;
-+}
-+
-+/**
-+ * ne_slot_pool_donate_base() - Donate the base run of the slot pool.
-+ * @pdev:	PCI device to donate to.
-+ *
-+ * The device turns down a donation to the slot pool until it has the base
-+ * run, so the base run is donated before any other donation. Donating a
-+ * second time is a no-op.
-+ *
-+ * A donation the device never answered was submitted with the run's physical
-+ * address in it, so the run is recorded as donated and left to
-+ * ne_slot_pool_release() rather than given back.
-+ *
-+ * Context: Process context. This function is called with the enclaves list
-+ *	    mutex held.
-+ * Return:
-+ * * 0 on success or if the base run has already been donated.
-+ * * Negative return value on failure.
-+ * * -ETIMEDOUT, or any other code ne_request_unanswered() names, if the
-+ *   request went unanswered, in which case the run stays recorded as donated
-+ *   because the driver cannot establish that the device refused it. A device
-+ *   that answers such a code itself lands here too and costs one held run.
-+ */
-+static int ne_slot_pool_donate_base(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	struct ne_pci_dev_cmd_reply cmd_reply = {};
-+	struct slot_pool_donate_req donate_req = {};
-+	struct cma *cma = NULL;
-+	unsigned long nr_pages;
-+	struct page *page;
-+	u32 size;
-+	int rc;
-+
-+	if (ne_pci_dev->slot_pool_base_page)
-+		return 0;
-+
-+	size = ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_BASE_SIZE);
-+	if (!size || !IS_ALIGNED(size, PAGE_SIZE)) {
-+		dev_warn(&pdev->dev, "Slot pool base size=%u unusable\n", size);
-+
-+		return -EOPNOTSUPP;
-+	}
-+
-+	nr_pages = size >> PAGE_SHIFT;
-+
-+	page = ne_alloc_contig(nr_pages, numa_node_id(), &cma);
-+	if (IS_ERR_OR_NULL(page)) {
-+		rc = page ? PTR_ERR(page) : -ENOMEM;
-+
-+		dev_warn(&pdev->dev,
-+			 "Slot pool base size=%u not allocated on node %d [rc=%d]\n",
-+			 size, numa_node_id(), rc);
-+
-+		return rc;
-+	}
-+
-+	donate_req.paddr = page_to_phys(page);
-+
-+	rc = ne_do_request(pdev, SLOT_POOL_BASE_DONATE,
-+			   &donate_req, sizeof(donate_req),
-+			   &cmd_reply, sizeof(cmd_reply));
-+	if (rc < 0) {
-+		dev_err_ratelimited(&pdev->dev, "Error in slot pool base donate [rc=%d]\n",
-+				    rc);
-+
-+		/*
-+		 * A request the device never answered was submitted with the
-+		 * run's physical address in it, and there is nothing to cancel
-+		 * it with, so the device may take the run yet.
-+		 * ne_request_unanswered() picks out that case. Record the run as
-+		 * donated, so that ne_slot_pool_release() owns it from here the
-+		 * way it owns a donation the device accepted. The errors left
-+		 * over say the device answered to refuse the donation, or never
-+		 * saw it, and the run is the parent's again.
-+		 */
-+		if (ne_request_unanswered(rc)) {
-+			ne_pci_dev->slot_pool_base_page = page;
-+			ne_pci_dev->slot_pool_base_cma = cma;
-+			ne_pci_dev->slot_pool_base_nr_pages = nr_pages;
-+		} else {
-+			ne_contig_free_run(cma, page, nr_pages);
-+		}
-+
-+		return rc;
-+	}
-+
-+	ne_pci_dev->slot_pool_base_page = page;
-+	ne_pci_dev->slot_pool_base_cma = cma;
-+	ne_pci_dev->slot_pool_base_nr_pages = nr_pages;
-+
-+	return 0;
-+}
-+
-+/**
-+ * ne_slot_pool_donate() - Donate one granularity of pages to the slot pool.
-+ * @pdev:	PCI device to donate to.
-+ *
-+ * A donation raises the number of slots the pool has room for, up to the
-+ * ceiling the device reports, and a pool that has reached that ceiling takes no
-+ * further donation.
-+ *
-+ * Context: Process context. This function is called with the enclaves list
-+ *	    mutex held.
-+ * Return:
-+ * * 0 on success.
-+ * * -ENOSPC if the pool has reached the ceiling the device reports.
-+ * * Negative return value on failure.
-+ * * -ETIMEDOUT, or any other code ne_request_unanswered() names, if the
-+ *   request went unanswered, in which case the run stays recorded as donated
-+ *   because the driver cannot establish that the device refused it. A device
-+ *   that answers such a code itself lands here too and costs one held run.
-+ */
-+static int ne_slot_pool_donate(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	struct ne_pci_dev_cmd_reply cmd_reply = {};
-+	struct slot_pool_donate_req donate_req = {};
-+	struct cma *cma = NULL;
-+	unsigned long nr_pages;
-+	struct page *page;
-+	int rc;
-+
-+	if (ne_pci_dev->slot_pool_page)
-+		return 0;
-+
-+	if (!ne_pci_dev->slot_pool_gran)
-+		return -EOPNOTSUPP;
-+
-+	if (ioread16(ne_pci_dev->iomem_base + NE_SLOT_POOL_LIMIT) >=
-+	    ne_pci_dev->slot_pool_max)
-+		return -ENOSPC;
-+
-+	nr_pages = ne_pci_dev->slot_pool_gran >> PAGE_SHIFT;
-+
-+	page = ne_alloc_contig(nr_pages, numa_node_id(), &cma);
-+	if (IS_ERR_OR_NULL(page)) {
-+		rc = page ? PTR_ERR(page) : -ENOMEM;
-+
-+		dev_warn(&pdev->dev,
-+			 "Slot pool granularity size=%u not allocated on node %d [rc=%d]\n",
-+			 ne_pci_dev->slot_pool_gran, numa_node_id(), rc);
-+
-+		return rc;
-+	}
-+
-+	donate_req.paddr = page_to_phys(page);
-+
-+	rc = ne_do_request(pdev, SLOT_POOL_DONATE,
-+			   &donate_req, sizeof(donate_req),
-+			   &cmd_reply, sizeof(cmd_reply));
-+	if (rc < 0) {
-+		dev_err_ratelimited(&pdev->dev, "Error in slot pool donate [rc=%d]\n", rc);
-+
-+		/*
-+		 * Record a run whose donation went unanswered as donated
-+		 * instead of giving it back, as ne_slot_pool_donate_base()
-+		 * does and for the same reason.
-+		 */
-+		if (ne_request_unanswered(rc)) {
-+			ne_pci_dev->slot_pool_page = page;
-+			ne_pci_dev->slot_pool_cma = cma;
-+		} else {
-+			ne_contig_free_run(cma, page, nr_pages);
-+		}
-+
-+		return rc;
-+	}
-+
-+	ne_pci_dev->slot_pool_page = page;
-+	ne_pci_dev->slot_pool_cma = cma;
-+
-+	return 0;
-+}
-+
-+/**
-+ * ne_slot_pool_release() - Take the whole slot pool back from the device.
-+ * @pdev:	PCI device to take the pool back from.
-+ *
-+ * The device keeps a slot's descriptor in a page the parent donated, and
-+ * SLOT_POOL_SHUTDOWN names no slot, so a pool taken back while the device still
-+ * has a slot is parent memory the device goes on writing after the allocator has
-+ * handed it to somebody else. ne_pci_dev_detach_enclaves() frees the slot of
-+ * every enclave before this runs, and the device refuses SLOT_POOL_SHUTDOWN
-+ * while a slot it would not free is still in use. A SLOT_POOL_SHUTDOWN that
-+ * fails leaves the pages with the device whatever the failure was: a refusal
-+ * means the device still has the pool, and an answer that never came means it
-+ * may still have it.
-+ *
-+ * A donation that was never answered is recorded as donated, and the pages stay
-+ * with the device: ne_do_request() sends no command after one that went
-+ * unanswered, so SLOT_POOL_SHUTDOWN fails as well.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_slot_pool_release(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	struct ne_pci_dev_cmd_reply cmd_reply = {};
-+	struct slot_pool_shutdown_req shutdown_req = {};
-+	int rc;
-+
-+	if (!ne_pci_dev->slot_pool_base_page)
-+		return;
-+
-+	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
-+
-+	rc = ne_do_request(pdev, SLOT_POOL_SHUTDOWN,
-+			   &shutdown_req, sizeof(shutdown_req),
-+			   &cmd_reply, sizeof(cmd_reply));
-+	if (rc < 0) {
-+		dev_err(&pdev->dev, "Error in slot pool shutdown [rc=%d]\n", rc);
-+
-+		goto unlock_mutex;
-+	}
-+
-+	if (ne_pci_dev->slot_pool_page) {
-+		ne_contig_free_run(ne_pci_dev->slot_pool_cma,
-+				   ne_pci_dev->slot_pool_page,
-+				   ne_pci_dev->slot_pool_gran >> PAGE_SHIFT);
-+
-+		ne_pci_dev->slot_pool_page = NULL;
-+		ne_pci_dev->slot_pool_cma = NULL;
-+	}
-+
-+	ne_contig_free_run(ne_pci_dev->slot_pool_base_cma,
-+			   ne_pci_dev->slot_pool_base_page,
-+			   ne_pci_dev->slot_pool_base_nr_pages);
-+
-+	ne_pci_dev->slot_pool_base_page = NULL;
-+	ne_pci_dev->slot_pool_base_cma = NULL;
-+
-+unlock_mutex:
-+	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+}
-+
- /**
-  * ne_pci_probe() - Probe function for the NE PCI device.
-  * @pdev:	PCI device to match with the NE PCI driver.
-@@ -702,6 +993,15 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	mutex_init(&ne_pci_dev->pci_dev_mutex);
- 	ne_pci_dev->pdev = pdev;
+ static inline void __migrate_disable(void)
+@@ -2492,16 +2472,12 @@ static inline void __migrate_disable(void)
+ 	}
  
-+	/*
-+	 * The registers past the command interface only exist on a device that
-+	 * publishes a vendor-specific capability, and a read of a register the
-+	 * device does not implement has no defined value. The answer holds for
-+	 * the life of the device, so look it up once here.
-+	 */
-+	ne_pci_dev->has_vendor_cap =
-+		pci_find_capability(pdev, PCI_CAP_ID_VNDR) != 0;
-+
- 	rc = ne_setup_msix(pdev);
- 	if (rc < 0) {
- 		dev_err(&pdev->dev, "Error in pci dev msix setup [rc=%d]\n", rc);
-@@ -734,6 +1034,29 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	guard(preempt)();
+-	this_rq_pinned()++;
++	__this_cpu_inc(rq_nr_pinned);
+ 	p->migration_disabled = 1;
+ }
+-#else /* !COMPILE_OFFSETS */
+-static inline void __migrate_disable(void) { }
+-static inline void __migrate_enable(void) { }
+-#endif /* !COMPILE_OFFSETS */
  
- 	ne_devs.ne_pci_dev = ne_pci_dev;
+ /*
+- * So that it is possible to not export the runqueues variable, define and
++ * So that it is possible to not export the rq_nr_pinned variable, define and
+  * export migrate_enable/migrate_disable in kernel/sched/core.c too, and use
+  * them for the modules. The macro "INSTANTIATE_EXPORTED_MIGRATE_DISABLE" will
+  * be defined in kernel/sched/core.c.
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index ec75450c49a86..a64496c9ca23d 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -129,6 +129,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(sched_dl_server_stop_tp);
  
-+	ne_slot_pool_read_geometry(pdev);
-+
-+	if (ne_pci_dev->slot_pool_max) {
-+		const char *stage;
-+
-+		mutex_lock(&ne_pci_dev->enclaves_list_mutex);
-+
-+		rc = ne_slot_pool_donate_base(pdev);
-+		if (rc < 0) {
-+			stage = "base";
-+		} else {
-+			rc = ne_slot_pool_donate(pdev);
-+			stage = "granularity";
-+		}
-+
-+		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+
-+		if (rc < 0)
-+			dev_warn(&pdev->dev,
-+				 "No slot donated to the slot pool [stage=%s rc=%d]\n",
-+				 stage, rc);
-+	}
-+
- 	rc = misc_register(ne_devs.ne_misc_dev);
- 	if (rc < 0) {
- 		dev_err(&pdev->dev, "Error in misc dev register [rc=%d]\n", rc);
-@@ -758,6 +1081,7 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_pci_dev_detach_enclaves(ne_pci_dev);
- 	misc_deregister(ne_devs.ne_misc_dev);
- disable_ne_pci_dev:
-+	ne_slot_pool_release(pdev);
- 	ne_devs.ne_pci_dev = NULL;
- unlock_ne_devs:
- 	up_write(&ne_devs.lock);
-@@ -795,6 +1119,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
+ DEFINE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+ DEFINE_PER_CPU(struct rnd_state, sched_rnd_state);
++DEFINE_PER_CPU(unsigned int, rq_nr_pinned);
  
- 	misc_deregister(ne_devs.ne_misc_dev);
+ #ifdef CONFIG_SCHED_PROXY_EXEC
+ DEFINE_STATIC_KEY_TRUE(__sched_proxy_exec);
+@@ -2511,7 +2512,7 @@ EXPORT_SYMBOL_GPL(migrate_enable);
  
-+	ne_slot_pool_release(pdev);
-+
- 	ne_devs.ne_pci_dev = NULL;
+ static inline bool rq_has_pinned_tasks(struct rq *rq)
+ {
+-	return rq->nr_pinned;
++	return READ_ONCE(per_cpu(rq_nr_pinned, cpu_of(rq)));
+ }
  
- 	ne_pci_dev_disable(pdev);
-@@ -835,6 +1161,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
+ static inline bool task_can_migrate_to_preferred(struct task_struct *p, int cpu)
+diff --git a/kernel/sched/rq-offsets.c b/kernel/sched/rq-offsets.c
+deleted file mode 100644
+index a23747bbe25b4..0000000000000
+--- a/kernel/sched/rq-offsets.c
++++ /dev/null
+@@ -1,12 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-#define COMPILE_OFFSETS
+-#include <linux/kbuild.h>
+-#include <linux/types.h>
+-#include "sched.h"
+-
+-int main(void)
+-{
+-	DEFINE(RQ_nr_pinned, offsetof(struct rq, nr_pinned));
+-
+-	return 0;
+-}
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index a4e6696e3a516..0b8332614f656 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1391,7 +1391,6 @@ struct rq {
+ 	struct cpuidle_state	*idle_state;
+ #endif
  
- 	misc_deregister(ne_devs.ne_misc_dev);
+-	unsigned int		nr_pinned;
+ 	unsigned int		push_busy;
+ 	struct cpu_stop_work	push_work;
  
-+	ne_slot_pool_release(pdev);
-+
- 	ne_devs.ne_pci_dev = NULL;
+diff --git a/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py b/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
+index 2eb04d30f4e67..4d9f6a9ba3e32 100644
+--- a/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
++++ b/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
+@@ -9,8 +9,6 @@ from sbom.environment import Environment
  
- 	ne_pci_dev_disable(pdev);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 27e9aab9e2e73..2b227b810d6f4 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -435,10 +435,27 @@ static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.state) == 64);
-  *				triggered by the Nitro Hypervisor which require
-  *				enclave state scanning and propagation to the
-  *				enclave process.
-+ * @has_vendor_cap:		Whether the PCI device publishes a vendor-specific
-+ *				capability, and with it the registers past the
-+ *				command interface.
-  * @iomem_base :		MMIO region of the PCI device.
-  * @notify_work:		Work item for every received out-of-band event.
-  * @pci_dev_mutex:		Mutex for accessing the PCI device MMIO space.
-  * @pdev:			PCI device data structure.
-+ * @slot_pool_max:		Highest number of slots the device lets the slot
-+ *				pool grow to, zero on a device that takes no
-+ *				donation.
-+ * @slot_pool_gran:		Size, in bytes, of one donation to the slot pool.
-+ *				Written once at probe, before any donation is
-+ *				made, so a later reader of it sees the size the
-+ *				donation was allocated with.
-+ * @slot_pool_base_page:	First page of the base donation, NULL until it
-+ *				has been made.
-+ * @slot_pool_base_cma:		CMA area the base donation came from.
-+ * @slot_pool_base_nr_pages:	Number of pages in the base donation.
-+ * @slot_pool_page:		First page of the donation to the slot pool, NULL
-+ *				until it has been made.
-+ * @slot_pool_cma:		CMA area the donation came from.
-  */
- struct ne_pci_dev {
- 	atomic_t		cmd_reply_avail;
-@@ -447,10 +464,18 @@ struct ne_pci_dev {
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
- 	struct workqueue_struct	*event_wq;
-+	bool			has_vendor_cap;
- 	void __iomem		*iomem_base;
- 	struct work_struct	notify_work;
- 	struct mutex		pci_dev_mutex;
- 	struct pci_dev		*pdev;
-+	u16			slot_pool_max;
-+	u32			slot_pool_gran;
-+	struct page		*slot_pool_base_page;
-+	struct cma		*slot_pool_base_cma;
-+	unsigned long		slot_pool_base_nr_pages;
-+	struct page		*slot_pool_page;
-+	struct cma		*slot_pool_cma;
- };
- 
- /* Whether a failure left a submitted request in flight. */
+ HARDCODED_DEPENDENCIES: dict[str, list[str]] = {
+     # defined in linux/Kbuild
+-    "include/generated/rq-offsets.h": ["kernel/sched/rq-offsets.s"],
+-    "kernel/sched/rq-offsets.s": ["include/generated/asm-offsets.h"],
+     "include/generated/bounds.h": ["kernel/bounds.s"],
+     "include/generated/asm-offsets.h": ["arch/{arch}/kernel/asm-offsets.s"],
+ }
 -- 
-2.47.1
+2.43.0
 
