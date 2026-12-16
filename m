@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434043;
-	b=ieGGCN/9CKPBhz8Ti0h9hOG0VNj4zq58fAy4iEN8Bb/HIWyVHx04v93NuA+iDbHU6XBg
-	 a6R0a0InmCvkOKL621zZlaeibTNKw1d4vUNXznwc7XMeImFB27zDMI9EPRIO+rldm7vyQ
-	 fw4klWto9TNA839d7DK65QYb7IT/yN41FOn8+aM5cKKGo/wqTTi9aV1WodLQI3HHXcBtI
-	 //KtRpCCRLZj4X1KplYMY6X5WXYT9UjXmAXohdN8BqcVPcKu6f7mWg7v78IeAHNX4yNKC
-	 PZduokJ/MjzIHoxjuxcTSC65o6HXPvGARLKdDrIIiB34AhcRSS+N6byi7qfrdSTiteA==
+	t=1797434073;
+	b=ODzl9V+l7EsM1omgRAzP1Bn/ZwKcxHDRcWnISWH5gH427Pi9B7ew7AYJY50S8CaioeUx
+	 +GVv8Z/yAooubYmyWUv8fvyrsIF34PBWsNnbS3EFMnYd0AHT+rHhcp9L1JIzNk7qQrjtu
+	 yX68QSzkIuBKrovCUt0d4WUHDsz7Y159l4yJH8fm4Ioy+gYnytvWfF81T10Fw504QXzcH
+	 ug5ufZYXEuJCz2g5STPErP9T6a5yE5fuMjGtfPJ2JmyWew3cGI6ZkF0HM2z3pctTKrazJ
+	 H2kv6Watn+U2b7RhUeKPgg4/mF5S6mYYX8eKPFnbfMgkrbULvaWuQ6yPtzn48WfjMlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434043;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:Date:Subject:To:
-	 Cc:X-Envelope-From;
-	bh=BFxPzZKQDVSbm75XRxs7CSA2pWwRQ+yEcluH4p8SzPA=;
-	b=l5mLGsFGNci+tWJUn0bS7hVi1fCNrrsSSLTyhX2So59RtavLReaB7T8UQ95MitAImI3N
-	 JCd3BnfuAOTxYdFnXQCrzKFPyVct0+7iwFpn/h/yFQqJht430dKgcfISelkQRaUvPtGkC
-	 GAz5FiwIRItC+MEQXVpy4iUx/32xA9STpAA6Zw8LaKsfH/hIMqJolDMhPtUmyTOmEvzBt
-	 Fvsri1m8RqjpLwY/L7fUu5davWRddVJjT6+/ha/Z7eXC01gFlxh6jkqK2bVO3zIsT6aPO
-	 mkmy3Hurts+Wd8CdcVCbSJDyhyHSFymfZZOJezForQIFTL0FX16BaOfAMvPiMenugMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434073;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
+	b=mkUCy/1Gfi3dPMe3sZ5ccrpFzeqwhi8zd7BEXLxSMqo43RetcX1WDIGd09uHxEmngd/O
+	 RFN87TC9crfeuO94qMXbXZZ8BQZ05/fPLn1t913Obe9HilmgZQQqzTYmcWIBQ+YgQvvfw
+	 HmS3ZnVLTQ9PK4jFGZkg8/3hSm+x0maKY2Y4vooyzkud06vujdNxepb2zXxsG9KqZaWL+
+	 76Od1bR0g+LoMMMoZ7KwWqkz0FSQriGdTQUt1tgOuxD099I5FiUTQw+S6peh40eMUAASF
+	 k3HLQ1xpRiqQ8QENTHO8dZI+PMSuX5Q5M5gITWrtImGu2cRAXPjK+hSp4bQgztSG2Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=DtdHS3A8;
-	arc=none smtp.remote-ip=63.250.43.97
-Received: from out-2uec-a97.jellyfish.systems (out-2uec-a97.jellyfish.systems [63.250.43.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aJ5wTr/4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900D8606A329
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 15:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 900D8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C991606A31D;
+	Wed, 16 Dec 2026 15:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=DtdHS3A8
-Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jqHW407xnz8sWS;
-	Wed, 16 Dec 2026 15:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797434034;
-	bh=BFxPzZKQDVSbm75XRxs7CSA2pWwRQ+yEcluH4p8SzPA=;
-	h=From:Date:Subject:To:Cc:From;
-	b=DtdHS3A8HuGmeNlz9mGuzWb8haa/oJY4IMD/hXwnvH0dE/uN51fH9uDG1VO4lcqxZ
-	 zBlyqzu/bohLnsiY682F8An/pNPDWoglGTY+6HPrIWSajKXpHFXaMcJ0aYsCJux8IQ
-	 9cxFIpk2f1Dn7T8GHHponTfHd14cR+HPHhotb+Sh7QiBNXE3i0RdmMJN/q1KJc43bh
-	 Vc35Z7x9L2V0RXnWcYdgKWIrr1rYjLcC7VJt9iWQ9BDa/MWEFMRH2mVRcdYxqy0aqv
-	 AI002lIwEQxbFHc3q+XbZfGrgYnpi/sshudY9t/PPFUFnERCVK4Agbpeg27XvOpL1q
-	 7LQEimYGyiuEg==
-Message-ID: <11e7c5d637ab86af2942bfbc2942a74886cc44f6.1797433998.git.hi@tychen.cc>
-From: Tianyi Chen <hi@tychen.cc>
-Date: Thu, 17 Dec 2026 00:13:18 +0900
-Subject: [PATCH v2] docs: tracing: Explain how uprobes handle file replacement
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-    Steven Rostedt <rostedt@goodmis.org>
-Cc: hi@tychen.cc,
-    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-trace-kernel@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-X-Envelope-From: hi@tychen.cc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ5wTr/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EC41F01565;
+	Wed, 16 Dec 2026 15:14:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434073;
+	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aJ5wTr/46j15kKJnUI4gGIgNuAtNxRaj/jj5Cq5vVPryT81E18DdYClBeYocuoiPR
+	 12a8tFdp7nDBwsGvEXCe74iWJlzUAlnU60uW+lQSuUMM59I6KvxAs7YJ6Ef+KYXRnO
+	 ZbTc8iAH9vb78THBGN56FejV2ak6IhJ6g8aWwdVgFz0sKunFcIaVD09zNY5LgSqLQa
+	 EF0s1QHH39rExw7r1K5I7zYhkHOT0CK4sqayonS7iMgdHNf5zk2vfaWa2QQMyNK9LD
+	 xC45+zBt0eSrZpnHOnFVUTruslZr17eSMwWh0Om4qx3Z+vDO86n3NxvZoli+m72xbD
+	 Ar8cS8WhWYSRQ==
+Date: Wed, 16 Dec 2026 15:14:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
+	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-ID: <ayKqwb6grRyYb9O2@gremlin>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+ <ayJwZ_lXFziZ-a6L@gremlin>
+ <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,45 +67,19 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
 
-Renaming a byte-for-byte copy over a probed executable leaves the
-listing in uprobe_events unchanged, but running the copy does not
-trigger the probe. Re-enabling the event makes no difference.
+On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
+> > Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
+> > want some more time in -next, can send as hotfixes in 7.5-rc1!
+>
+> No need to rush, this all has time for 7.5-rc1.
 
-Explain when the kernel looks up the pathname, why a hard link to the
-original can still trigger the probe, and how to trace the replacement.
+Ack, no problem!
 
-Assisted-by: LLM
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
----
-
-Notes:
-    v2: Explain how to trace only the replacement (Masami, Sashiko).
-    
-    v1: https://lore.kernel.org/r/20261214050808.2913602-1-hi@tychen.cc
-
- Documentation/trace/uprobetracer.rst | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/Documentation/trace/uprobetracer.rst b/Documentation/trace/uprobetracer.rst
-index 01f6a78..83752c9 100644
---- a/Documentation/trace/uprobetracer.rst
-+++ b/Documentation/trace/uprobetracer.rst
-@@ -18,6 +18,17 @@ current_tracer. Instead of that, add probe points via
- However unlike kprobe-event tracer, the uprobe event interface expects the
- user to calculate the offset of the probepoint in the object.
- 
-+The kernel looks up ``PATH`` when you define a probe. Uprobes match mappings
-+by inode and file offset, so running the same executable through a hard
-+link can also trigger the probe.
-+
-+If you rename a different file over ``PATH``, ``uprobe_events`` still shows
-+the same pathname, but the probe applies to mappings of the old file.
-+The kernel does not look up ``PATH`` again when you re-enable the event.
-+To trace only the replacement, disable and remove the old event,
-+then create and enable a new one at the appropriate offset in the
-+new file.
-+
- You can also use /sys/kernel/tracing/dynamic_events instead of
- uprobe_events. That interface will provide unified access to other
- dynamic events too.
+--
+Cheers, Lorenzo
