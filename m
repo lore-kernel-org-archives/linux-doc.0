@@ -1,47 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445538;
-	b=WdqD8AQQQ/pYTafyqsnH+9J6DT9I7kg/FQqYuon3726En+tCeM0OuCoh3ftsvDnaLhlU
-	 STGE4C7VMtyhyQvOhLA+YPAOOPsCtbroZuyYyCdMY2ylK2jHRFbZOu3006uGeAHPKrSNB
-	 hfamZc5dr2Upm/ARjaH2EP9hiweZl1j9OBEEbS8mzxvqUwpkZxA7AAHbImlz4pZzTTzcc
-	 QMDua2Q5lf9Dxa3bPk24YdLgG+Y4TKgllS5XKP7vZW8GIzdSA3TE5TjYBBSyzqXimOMa5
-	 m35mLNIu+EP74sKLuvwTcxke/ehp2B9agfp6/AnGvJSQQdDNiW+TZzXUQ1yYtv72eRA==
+	t=1797445865;
+	b=F0Xn4+aay7SUPel85be/mb2s/bLkuv5CGFKOXb9ceNlSzjGx0HhlDZ+eEdnU0w1jIRTy
+	 PxjjKbO+laPZ+WjlBu4gsdPcdgmc7fOdNksZC2M9jJes1ovTDLBGLT9YjmtlSZY0rcHpl
+	 FupXHCU8yU/DQAb63pRrfnpvOEqvlTaHm7jV1evQivpYmneyiGKTNvAC765ORbcSbRN1I
+	 YIP8xtWhgrigsbYmxPWUOtCyYGLKbsiSbVpWxhmkHlzMJKNEk2hLelIQFpuMVN5/sN6Eh
+	 kwjscdO04ihf0KIgOysNZ1oBr/ueaEuGJIpUFpFq554/Nyq1+ezWrFRegffbnex/D8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445538;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yQnFKOzdFt1kZUsJ1mVqFB4ISB0v1DOqRwn193OAFAY=;
-	b=N1NHsTZ25EGJWhhcEaSKlLbCM+XNJbarnctaZKAMq/zqVlhqkM0ex2TqTxPFFRjMBmVP
-	 3lE0rCwJni15lJrQtP9F0ljvWG+Hna+Vn4a6H5zNea8S08ZYZGt2yVXpUuBx2PLpjvI9s
-	 A1aKUqyB1f5wWCcMIkbZtj7Y9qegqYOcbNkpdkBpCdOY40JbS3EId4NBAiJjQPgW+8j2Y
-	 0bFUeik3GevDWjUqLiLMN3Nyh14NxjTE7RD8dECkbV410p48aEhHcqpSgYP8m7v48aIIG
-	 rvyPRcAO2UnT5RcJmRai9BLw4FsKOtmkzk+/jqEDbgy5/7BKhKr8/8KPZ3wHSKTlE2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445865;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
+	b=sYNShzBm0CTiqXFx/LTAab92zuvW0gdLkMMnUPNawi2+ncl+E/dRAAb6cQypljh+JomR
+	 /UfiGH9r8V4nO1xyP653MmVGVlz41Zeb3PdRv0uQp217TAu4xZMRMgNQjpkCfXeA62pZw
+	 ymrn6mdP4gL+sYfJXWEozQ8747g7Uwa7K9JjdbAkCHE01WJcDLjXQEpn6u52rv9VXK9Nl
+	 64FpdgaFs7y46h5CzbrP8/NZgn4WVu4v57URxYM6axv+cWmiyHSovleAe7G2ZjoDf8Kym
+	 SpY3KqnYxjQ4kwLZs015DMnovv6gsS/LxwX462Frlg/pHnxtkIKpc7Ei9dxp98vbmZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1vp6O72;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7642606A31D;
-	Wed, 16 Dec 2026 18:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E15606A33B;
+	Wed, 16 Dec 2026 18:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1vp6O72
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C41D1F00936;
-	Wed, 16 Dec 2026 18:25:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ADA0A1F00936;
+	Wed, 16 Dec 2026 18:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445538;
-	bh=yQnFKOzdFt1kZUsJ1mVqFB4ISB0v1DOqRwn193OAFAY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Z1vp6O72SwR1ARqlMuOIPWE7UINi4NcDJtP22+IospRh7G2qsV19PIRNfS2x0tdyQ
-	 rvrVu1V5CUAotlBok+acMnPgHpHQcz2H/L/GFTR3Xn3gxKt96lBgazx44DZki0S/Hp
-	 ob5g517vBIbFHuxVkv9Qk5qlzpRS5x//E2/e/476DGoRFRIjvCLv0AkBFWYfCeWBxU
-	 18i+n0QC0HmnpesBZHTuhx7T0s0kWPRLydGc/RIHzPvd0Hem4hSj4Tl2BfuBNAz5EH
-	 JBZTLR2DtUSeH4S8ehE/8+ywb1y71Y7cI2D8B4EbfYCgiSwAij3UnH+jBYrzvOxPv/
-	 QL2SYr4aGEOTw==
-Message-ID: <c3aa06df-22e2-4f41-81d4-c8322e479d50@kernel.org>
-Date: Wed, 16 Dec 2026 19:25:32 +0100
+	s=k20260515; t=1797445865;
+	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f15cgY7+YrCAGwvS9V2vNNnuNPNip29+bjpSfbAQMkjoFsdg7l3vg/ob1KsTmzIhF
+	 r4rv8R1ziwVDGU95PREhqyc1Bry6j47Pa46qUbviaNdZ25XwKTFFR7FX47i8oJT3Ft
+	 PuUbEKPVkGY60ltVboS+5RZRbm37wi5kCzOWW4YIuXw6KBVreEXBbqXCjae58xTKlo
+	 8amUcHKo7J52bXt+n8kA6xz0gJPa2aURHBgaj/fkgdN8ZyK+HntIcxaf8mdeKGq2KS
+	 KRWhhKOJUBbt0JolDfi8EV/Yx7jq7Oieu2fNqylv/oNwbw6IJ6OpwcvXcjyGAeBY8l
+	 QaFXX03ZRHVRg==
+Date: Wed, 16 Dec 2026 20:31:01 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ayLY5T6-leJFjD6x@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <ax3ZG8D_fQjmP_ui@kernel.org>
+ <ax8M1BdQYIepnxeh@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,58 +90,54 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] sched: Replace nr_pinned offset hack with a dedicated
- per-CPU counter
-To: Qiurong Fang <fangqiurong@kylinos.cn>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
- linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org, Luis Augenstein <luis.augenstein@tngtech.com>,
- Maximilian Huber <maximilian.huber@tngtech.com>, linux-kernel@vger.kernel.org
-References: <20261216100618.853347-1-fangqiurong@kylinos.cn>
-From: Vincent Mailhol <mailhol@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=mailhol@kernel.org; keydata=
- xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
- JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
- AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
- HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
- lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
- YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
- fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
- AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
-In-Reply-To: <20261216100618.853347-1-fangqiurong@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax8M1BdQYIepnxeh@kernel.org>
 
-On 16/12/2026 at 11:06, Qiurong Fang wrote:
-> From: fangqiurong <fangqiurong@kylinos.cn>
+On Sun, Dec 13, 2026 at 11:23:32PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
+> > On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> > > When an LKM unregisters a key type, the garbage collector makes multiple
+> > > passes over the serial tree for collecting live keys of that type, changes
+> > > their type to key_type_dead and destroy the payloads.
+> > > 
+> > > Let  keys and keyring restrictions pin the module that provides their key
+> > > type until the garbage collector releases them. This removes the need for
+> > > key_type_dead and its multi-pass teardown. The user-visible change is that
+> > > rmmod fails while keys or restrictions still pin to the module.
+> > > 
+> > > Subsystems caching their keys need to release them before module unload.
+> > > For keys that can outlive their users, move the key type into a disjoint
+> > > LKM so that the keys do not pin the client module. Reviews of the
+> > > individual subsystem changes would be particularly helpful.
+> > 
+> > I went through Sashiko issues and they are mostly. I'll update this
+> > probably couple of weeks from now.
+> > 
+> > No need for separate review better to fix those issues first. It's
+> > important this is now rebased and they are visible (and totally
+> > fixable).
 > 
-> migrate_disable()/migrate_enable() are inline in include/linux/sched.h
-> but update rq->nr_pinned through a generated offset constant because
-> struct rq is incomplete there. Replace it with a per-CPU variable
-> rq_nr_pinned. The runqueue address is no longer computed;
-> CONFIG_DEBUG_PREEMPT adds a __this_cpu_preempt_check() call, and runtime
-> behaviour is unchanged.
-> 
-> This removes rq-offsets.c, its Kbuild rule, the generated include and the
-> remaining references in the kbuild docs and SBOM script; the missing-syscalls
-> rule now depends on $(offsets-file) instead of $(rq-offsets-file).
-> 
-> Signed-off-by: fangqiurong <fangqiurong@kylinos.cn>
+> I got the issues fixed I think. Surpsingly much had happened since last
+> rebase and this caused many mishaps but there were also mistakes of my
+> very own. I think I'll send an update after I have cross-checked the
+> issues one more time.
 
-Thanks for this v2!
+Please ignore this version. I got all the post-rebase issues covered.
 
-Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
+As part of TPMKey policy series I've developed an errata-driven test
+suite for trusted keys. I think I go through this series and cherry-pick
+the most relevant reviewer- and Sashiko-reported issues and use the same
+test suite validate that the issues have been addressed.
 
+This will greatly reduce the risk of this being an unsafe landing once
+the patches reach the upstream.
 
-Yours sincerely,
-Vincent Mailhol
+I see this a bit more risky change than assoc_array drop and have been
+thinking how to have some "QA guarantees", and this what I've ended up
+with.
 
+The suite already in the TPMKey series includes also LKM life-cycle
+related tests, which I would add more for this series.
+
+Br, Jarkko
