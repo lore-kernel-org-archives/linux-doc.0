@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449299;
-	b=rf6v+iXKc8Z+4PnC2G951ctLtJGIZ3CgVNC7jlhvXf1R4QBPz5+5kQtlP9LRcW2miC1x
-	 +Ez+XQUdRzplb54WkQ7v6326pZh0t6tMSE0Lhu1gl/llzu3dbhmwshbBtOUrRKgnqviWt
-	 QiUdgAh4D+pFZUbG37Zbv4RWJCDXvPLRf3CQQcUIXuZj4xDqh8EFeMcY0Q3nzni2cmPty
-	 /lKMKKxf3fbe9/pv2UsWuEuGD/TcqgDLHeG/ThzZZPXGjebO+suivs3wnvlym6vY4H4Ox
-	 rsaNNramDrPAbVtakmr/UJ2rKbtjbffy3igr2q2yvT47E0mFbeDnU9l4VY1eGIsSPyw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449299;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding:X-Spam-Score:
-	 X-Spam-Checker-Version:X-Scan-Signature;
-	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=;
-	b=pUmxllltRQYxzcitbgQ0GmonOO1Tc3QyV1FUbfBZfz2ASk5MLXJuMkJjdNnO5ckNCeuB
-	 fSlNnmr3zcA2cy0PsKCAWzszvjoLKMnm+SPEZFNXkVj5qfbb+tetWNuHB43cdnWgdfk0C
-	 e183ci82wLD+pGPX0QWPC9vOJMOPwP2MBnDdn1c5NEiaBk+L755DjSbxrAlcAs9sNwDAM
-	 B9/DNAKrXYd8ukUg/HVnG8TzdemshXtXu9Cc1xDOQALfQxmo7IfJLQOxE/HZOYkxa0E+a
-	 qYHb2mz1LPGbFOFPwSsblXyD131gyPZ0w7bQnMd54cC6CdxNPmRU47AGtb/pcoG1ILA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.stanford.edu;
-	spf=pass smtp.mailfrom=cs.stanford.edu;
-	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b="E/XFLQIt";
-	arc=none smtp.remote-ip=171.64.64.25
-Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797449316;
+	b=GWPEMFoi8GwSEMeysYyyCpPfqVMiPXnlKTZfirHkU8kki8i+H6HPPxJ5BqQyWVnWmVuM
+	 kKz+8Af58+S0no3QAjE2AxR/rAjNuVfYrxIdmV4DHrPizelyWTdjr1/xBCdnX9rZoKZCD
+	 7nkuzStUOrHJthrEjNOPlIZfMvH/IpsjzX500BPPGhXoegkvILlD8Q4J/sRKQkc5D/EY8
+	 2821xiGh0XCgDdH34KD4d0p2XtpmmW6SCvBg82DMykmSR7CxO5I3bt+MCz3VRBj6PNClM
+	 /YBngV1NWMcSIap6Mr1eYAwYeBwyKs+Sk/lP828Ly9p+17P2H0CKx8S96/4JX4L1jhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449316;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=;
+	b=fTW209v2Z4nzs1WwK9P/53jbnLJEmeGu/OUGd+E36FDCPJbN0kfyaPWWw5qeFslvZAYl
+	 KyOrdougawI8AJbP4b+mpaNO9B/tuzsU30QnakBkGtdYy8W7wxcp6pAt5vaR+C8eBsrtz
+	 9iBIG7+SLQ1IX4d1UAylKUsWgWRClzb73lSdY3hEIrFTSM03Y+y27Ex0ahaL2ymmzebP2
+	 l5CpvKgh/A70WYJE5sd+f4qemOUE+GJRs0rdWu8WCX6B/xzGg9d3TYXXHTEBZy61NrY6c
+	 QA/9UikQsmg11IOFKbJZdSevhZBk445e9+XFZWOBRGcvPT+BvbEDIz0P4zUoMrhjgSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BEE606A321
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 19:28:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6BEE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7719606A321;
+	Wed, 16 Dec 2026 19:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7719606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=E/XFLQIt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:Content-Type:Cc:To:
-	Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=iIZg+2gQpmP8dt7yqgWEXH6s5oxMq7BzVUaek6Qv6Is=; t=1797449298; x=1798313298; 
-	b=E/XFLQItnxP0CoYPi+Mri7ljkMW9k8ukNKFTYrh+ssPe7EzjYdejkCW5WZXbPGpcrHqn3/oRXam
-	vVKaQKIS9+mLvOZlDbu6i9dxRirUIMqduAEoKgh5TU87eD/SITmnUfQ3jV8opik6VIFn870x62foB
-	e+mjykcs3blE/E/QBHGJfdWhZjKnn4tVcLS67UeKGBneqfpSaeYEvM8K7Ys08AZvtyFpsTTZ16Kng
-	lNmGRtmK9WSWb6ayUjhqUT70rO9QLw8MR0P4kMRvInx3EBCJuXFDWa8CSTUcqH77IRacGjrlpZrcx
-	yEAT/7m7yo9SHuNvPDZkLVLdKI9kvX4OIgrQ==;
-Received: from mail-yw1-f177.google.com ([209.85.128.177]:60782)
-	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.94.2)
-	(envelope-from <ouster@cs.stanford.edu>)
-	id 1xduff-0005D5-Nq
-	for linux-doc@vger.kernel.org; Wed, 16 Dec 2026 11:28:18 -0800
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b7c4178744so10597477b3.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:28:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHfDZMMxo7KrsHj0CMK4VTr5nyMvKfFEgwFfuggiPdv5zIn7A8SeOGK7dFU+l7zrtEn0m6xXecKUcQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3C2s5h9E95BS1kCk3hk1GZCIDd6c3A4VaANDbUxbGQLuTIP9t
-	IlJjyp9JJl/AogU0Vb0y7W+HPEhtvVT25Bbfiof4J3pARAoCIT7dVqfKU9rrDcsg3nvdOpMqwk1
-	uJsKE1QoQBF3IGNOn/fNU7lzITaVldHc=
-X-Received: by 2002:a05:690c:c62f:b0:8b5:6a79:6290 with SMTP id
- 00721157ae682-8b7bf103556mr6865907b3.36.1797449295066; Wed, 16 Dec 2026
- 11:28:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk
+ARC-Seal: i=1; a=rsa-sha256; t=1797449286; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=QXdDcwlqIYagar4QLI1fiBcIGTkeFlHeXDufCqNSm3PBAwp7R0GB+iALZqxYWb4H745xN0e102S8fBknVrgUWIw5XJybO555oefi+DwcAgJZXmd5q7fqfqXkHjxrL3Fx0MrbYj4dID90xGdxW3b3/gYdG2xZhzyh0sUhgh/9p3A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797449286; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; 
+	b=EE/+2W7evpCzoK/JZaiL2AIAsciJ5WSM0SoSZJbKa5QL2Rr0eweMKBDgN7/5eRGQRQ7cZ0cumXUxKOFTrW3tOMzZoYjWVImbX+gkttXkoTs8iPoHEUOWxsubQzrIpYqVWIM7JaWzkL6KWS/xlWWmucDrUClsPbKEX0Cq9nrJB+8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=AV4JZcjkcSwbuDDRVcmy4V6KHGtvpP9pUSxPkZFg55o0xJKJMHe/w8fRgOlQkZ9RZFfGObpxqEhyt2obxRX0qlln29P1o+ajQXwuOOlS77r2z16k5DqKlcFudOEmK1N84v+sXs311sFoXHYX2ZhRCWAotggNQQVm3We3wMNlxsb4BcoOsA2x5feD3TnBJ1A4wZYE61xiZyKN82RS1+ixuNWLSSH6CSRj13jPWFGiXMcDeHJeblb57//h21AKI42FqFi/XVG12SXsS3wZbeRHN/8vx3LOT5xeDhbkVNaMerFdG+NDfZ+/8oMYvl1DXTqGKcO0sFS5vXFxCBV2cfyahQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797449285153838.3661149666247;
+	Wed, 16 Dec 2026 11:28:05 -0800 (PST)
+Message-ID: <0cc77016c10761c7c007507eaf996df4b8a6a669.camel@rong.moe>
+Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan
+ reporting and add simulated PWM control
+From: Rong Zhang <i@rong.moe>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Armin Wolf
+ <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan	
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+ platform-driver-x86@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Gabriele	 <rocchiagabriele@proton.me>, Aditya
+ Dash <mradityadash@gmail.com>, Antheas Kapenekakis <lkml@antheas.dev>
+In-Reply-To: <20261214044540.215275-1-punnaysharma805@gmail.com>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+	 <20261214044540.215275-1-punnaysharma805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 03:22:58 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,131 +76,121 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215214635.67984-1-ouster@cs.stanford.edu>
- <20261215214635.67984-6-ouster@cs.stanford.edu> <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
-In-Reply-To: <3ef483e7-9403-4538-bcf2-a83e7a5678aa@kernel.org>
-From: John Ousterhout <ouster@cs.stanford.edu>
-Date: Wed, 16 Dec 2026 11:27:39 -0800
-X-Gmail-Original-Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
-X-Gm-Features: Aa3M54onmBiHl3FoVE2rbs1VAjfIgRUFgRla9PPMIzrBZ2LMUrqAJbYQPc3VcQw
-Message-ID: <CAGXJAmxHkH=X1afgUBCxyT9gVJC5JQJSSfhyEyefQ+2w6b=L1g@mail.gmail.com>
-Subject: Re: [PATCH net-next v21 05/15] net: homa: create homa_peer.h and homa_peer.c
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, edumazet@google.com, 
-	horms@kernel.org, kuba@kernel.org, skhan@linuxfoundation.org, 
-	bagasdotme@gmail.com, linux-doc@vger.kernel.org, corbet@lwn.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Spam-Score: -1.0
-X-Scan-Signature: 49896a3a751959820c06ecc920723d92
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Wed, Dec 16, 2026 at 12:11=E2=80=AFAM Matthieu Baerts <matttbe@kernel.or=
-g> wrote:
->
-> Hi John,
->
-> On 15/12/2026 22:46, John Ousterhout wrote:
-> > Homa needs to keep a small amount of information for each peer that
-> > it has communicated with, including information about the peer itself
-> > plus routing information to communicate with that peer. These files def=
-ine
-> > the peer-specific state and provide functions for storing and accessing=
- it.
->
-> (...)
->
-> > diff --git a/net/homa/homa_peer.c b/net/homa/homa_peer.c
-> > new file mode 100644
-> > index 00000000000..3cab50e0a40
-> > --- /dev/null
-> > +++ b/net/homa/homa_peer.c
-> > @@ -0,0 +1,699 @@
->
-> (...)
->
-> > +/**
-> > + * homa_route_get() - Returns a homa_route object that can be
-> > + * used to communicate with a given host over a given socket. Indirect=
-ly
-> > + * provides access to a homa_peer object for @addr.
-> > + * @hsk:        Socket where the peer will be used.
-> > + * @addr:       Address of the desired host: IPv4 addresses are repres=
-ented
-> > + *              as IPv4-mapped IPv6 addresses.
-> > + *
-> > + * Return:      The homa_route associated with @addr, or a negative
-> > + *              errno if an error occurred. On a successful return the
-> > + *              reference count will be incremented for the returned o=
-bject.
-> > + *              The caller must eventually call homa_route_release to
-> > + *              release the reference.
-> > + */
-> > +struct homa_route *homa_route_get(struct homa_sock *hsk,
-> > +                               const struct in6_addr *addr)
-> > +{
-> > +     struct homa_peertab *peertab =3D hsk->homa->peertab;
-> > +     struct homa_route *route, *other;
-> > +     struct homa_route_key route_key;
-> > +     struct homa_peer *peer;
-> > +
-> > +     /* See if we already have a suitable route cached. */
-> > +     rcu_read_lock();
-> > +     homa_route_key_init(&route_key, hsk, addr);
-> > +     route =3D rhashtable_lookup(&peertab->route_ht, &route_key,
-> > +                               route_ht_params);
-> > +
-> > +     /* Note: if the refcount is zero below we don't have to remove
-> > +      * the entry from the table: the fact that the reference count
-> > +      * is zero means the entry has already been removed from the
-> > +      * table.
-> > +      */
-> > +     if (route && refcount_inc_not_zero(&route->refs)) {
-> > +             /* Make sure the route is still valid. */
-> > +             if (dst_check(rcu_dereference_protected(route->dst, 1),
-> > +                           route->dst_cookie)) {
-> > +                     /* jiffies advances every few ms; an unconditiona=
-l
-> > +                      * store here dirties the line ~1M times/s under =
-load
-> > +                      * for no extra freshness.
-> > +                      */
-> > +                     if (READ_ONCE(route->access_jiffies) !=3D jiffies=
-)
-> > +                             WRITE_ONCE(route->access_jiffies, jiffies=
-);
-> > +                     rcu_read_unlock();
-> > +                     return route;
-> > +             }
-> > +
-> > +             /* Drop the reference we just acquired above, then remove
-> > +              * the entry from the table.
-> > +              */
-> > +             homa_route_release(route);
-> > +             homa_route_remove(route, peertab);
-> > +     }
-> > +
-> > +     /* No existing entry, so we have to create a new one. Switch from
-> > +      * RCU to real locking for this.
-> > +      */
-> > +     rcu_read_unlock();
-> > +     route =3D homa_route_alloc(hsk, &route_key);
-> > +     if (IS_ERR(route))
-> > +             return route;
-> > +
-> > +     spin_lock_bh(&peertab->lock);
-> > +     peer =3D homa_peer_get(hsk, addr);
-> > +     if (IS_ERR(peer)) {
-> > +             spin_unlock_bh(&peertab->lock);
-> > +             homa_route_free(&route->rcu_head);
-> > +             route =3D ERR_PTR(PTR_ERR(peer));
->
-> FYI, the CI spot a coccicheck issue with this patch, at this line:
->
->  net/homa/homa_peer.c:398:10-17: WARNING: ERR_CAST can be used with peer
->
-> See: https://netdev-ctrl.bots.linux.dev/build/cocci/results/956509/
+Hi Punnay,
 
-Ahah; I wasn't previously aware of ERR_CAST. This is fixed in my
-sources now; thanks for the message.
+Thanks for working on this.
 
--John-
+On Mon, 2026-12-14 at 10:15 +0530, Punnay Sharma wrote:
+> Hi Rong,
+>=20
+> I'm working on read-only custom fan curve support for Legion/LOQ
+> machines. Your series overlaps with it, so I'd like your input before
+> sending mine.
+>=20
+> My series is based on review-ilpo-next (98cb5733b225). It adds
+> lenovo-wmi-fan, bound to the Fan Method GUID
+> 92549549-4BDE-4F06-AC04-CE8BF898DBAA. It only reads the curve:
+> temperatures from Fan Table Data (87FB2A6D-D802-48E7-9208-4576C5F5C8D8),
+> fan levels from Fan Method method 5 (Fan_Get_Table), and the active
+> thermal mode from GameZone method 55.
+>=20
+> The series modifies wmi-capdata.[ch], wmi-gamezone.c, wmi-helpers.[ch],
+> lenovo-wmi-gamezone.rst and lenovo-wmi-other.rst, and adds wmi-fan.c
+> and lenovo-wmi-fan.rst, along with the build and maintainer files. It
+> doesn't touch wmi-other.c.
+>=20
+> The overlap is with your patch 6/6. My driver exposes read-only
+> pwm1_auto_point*_pwm and tempN_auto_point*_temp on its own hwmon
+> device, while yours exposes pwm1 and pwm1_enable for the same fan
+> through lenovo_wmi_other.
+>=20
+> This causes three issues: the curve points and their PWM controls end
+> up on different hwmon devices; your PWM scale (0-255 mapped to
+> fanX_min..fanX_max from Fan Test Data) isn't available to my driver
+> because Fan Test Data belongs to lenovo-wmi-other's aggregate, giving
+> the same fan two PWM scales; and in your manual mode, the curve is
+> inactive but a separate driver can't see that state.
+>=20
+> Derek suggested putting curve support in lenovo-wmi-other:
+> https://lore.kernel.org/all/CAFqHKT=3Dozs1i1GwTwhh_A3DQauvn78cL8GHvJJGz+a=
+rRsZ=3D1Vg@mail.gmail.com/
+>=20
+> I chose a separate driver because the Other Mode dumps I checked
+> expose no Fan_Get_Table method (newer ones handle at most 17, 18, 19
+> and 99; on older ones, id 5 is a different function). So something
+> needs to bind the Fan Method device either way. Antheas also suggested
+> a standalone driver:
+> https://lore.kernel.org/all/CAGwozwFNanrMj4TG1LuxQmRzVXfqc-3Veridf_Xy73De=
+OO8k8g@mail.gmail.com/
+>=20
+> I see two options:
+>=20
+> (a) Keep lenovo-wmi-fan standalone, with its own hwmon device and no
+>     pwm1_enable.
+
+It can't be standalone from the very beginning. Two separate drivers
+controlling the same thing are by no mean standalone. It's mandatory to
+deconflict them in this case.
+
+OTOH, supporting pwmX_auto_point* with no pwmX[_enable] channels is very
+weird, so I believe my series should also help the driver achieve better
+semantics.
+
+>=20
+> (b) Expose the curve as auto points on your lenovo_wmi_other pwm1.
+>     lenovo-wmi-fan would read method 5 and pass the levels to your
+>     driver through a notifier (like the thermal-mode path) or a
+>     component. Fan Table Data would join your aggregate too.
+
+Hence, I prefer this approach.
+
+I believe it's not viable to implement it as a notifier, as doing so
+prevents us from testing the sanity of the fan curve before hwmon
+registration.
+
+With wmidev_exists(), we can get rid of the DMI quirk table and register
+lenovo-wmi-fan as a component. In this manner, lenovo-wmi-other can call
+lwmi_fan_method_get_curve() to determine the sanity of the fan curve
+before exposing relevant attributes.
+
+>=20
+> I'm fine with either. If you prefer (b), should I wait for your series
+> to land and base mine on it?
+
+Yes, you'll need to rebase yours on top of mine.
+
+Note that you don't need to wait for mine to *land* as long as yours
+properly declares mine as a prerequisite. You may want to use `b4' for
+this use case.
+
+Thanks,
+Rong
+
+>=20
+> The work builds on Aditya's RFC:
+> https://lore.kernel.org/all/20260821214728.87773-1-mradityadash@gmail.com=
+/
+>=20
+> Aditya's family survey:
+> https://lore.kernel.org/all/53842308-7AA5-4885-94D9-527F6140CA6C@gmail.co=
+m/
+>=20
+> Rodrigo's method 6 capture on a LOQ 15IAX9:
+> https://lore.kernel.org/all/DS0PR18MB5477DEB7537E814909B41586DBB22@DS0PR1=
+8MB5477.namprd18.prod.outlook.com/
+>=20
+> Your RFC reviews:
+> https://lore.kernel.org/all/f0a05df88c4e0ea2f9b7680b24a94c227e5375e1.came=
+l@rong.moe/
+> https://lore.kernel.org/all/3dca1e1efa285d8644b8ac681a5fb41742ce06a6.came=
+l@rong.moe/
+>=20
+> Vladyslav's series:
+> https://lore.kernel.org/all/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99=
+106e414897@gmail.com/
+>=20
+> Thanks,
+> Punnay
