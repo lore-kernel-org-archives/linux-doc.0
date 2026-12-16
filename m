@@ -1,52 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422966;
-	b=Sdh0Ef0JvricYkodCUf7l4T28K5Xu+V7U4zbAH6F9ZW5ONvphiUECp6m2KgD8ESrwTle
-	 UuP1W21VxoVzLskf2wHcM8xiY9NfcUUXfBelv+zWYYQApQbwz89RyF5bfUPIzRnn9jz8C
-	 sYJfooDp3bReBcii/333cUAANLY4sAaTQe2JOsFh1IU81OQdS+HFV0l4fJD4IQEUxx7ii
-	 Oh/uVjudmSrm3Ya12sWsfGHmP4mB231zJcC9r50BNoyyu7TLoWDpESXEEI0md8xZasFIc
-	 zOFOFpphupSg5FIjfyHRpU/OmoVqUmALe49xwaObSo20yDH73q6iEhczBz2ba1QWUvQ==
+	t=1797425960;
+	b=4tsrEMa2nwAflRvin8ygfSSovAeeLY+r9yufdoEHamGVzCGDlkFBzjvyNJYxQyn4w05e
+	 +Xml7lxdlwPFI27oF+zMmNdPr050SDTptzhTPnleyA8m+OeqDP/+Fi6IprXlWhbaA1+R0
+	 ixzTElWLPyLSFprpYSDICKG/0FaZFWN2TtocEWojd1Wtzek2vbZN7y19E41jEh+rQcSsj
+	 gjMrclMwP/oh1Ewl0Zux+a5UTgHN4VIk2OK3hYu3G39po45tmwsb0xQ7nJ6Fx05u+Vhhp
+	 8BvM9QdjhWmS/6yAvS2Vi7qNd6ZaV9CpnQ06GaqOi5PnzMbbH9/2QCLDFpBgfoIbkiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422966;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qqP/l52Jz1d9d3cTK7cHM+wcg52KyaHwzT7TCyS5kpw=;
-	b=C+eQH68e1++9Y5R+vw2AbAinXVqrhXg79Ns18GaDzqaqCdS/n7oVUrHfRwWvjoeMw17R
-	 IvVt9hjLq03WXn1zE4bGboHqzHYSTnDuRgU5CFsXf++dqYtohTCK0CJA+2J5CKBBuShlo
-	 miIVdVBOE/Bx1ITT5lfHCDEvrhDYgYT8u2zU8+MbnbX/SKaGTGTx5k25Jf8x1+qzjNDYD
-	 94PsYdMqW7vB8WeMFC9NG3nSxq+MvJEUnolKJMyJfP+ExftTmtAB6YG62IM6aP0CxTxK/
-	 i+9KouoSHzXLG34QYNcnRUNQsYmzABg9/Q4YZH9wHfmxifPplX8+4XVKb/ct8drIrPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+	b=obvNf82CoV5ZgVbl0mIDYy3qAvHWsoiVz/0hSKoqZNCr6/PIKMipeSkcl6hVtf1H1SHY
+	 6bwhjmBMO7dviIoEagTB+qYwxbu1fOkFsLUyFB3C71ZH01nv0iAMFnRpiDL5XAX1IBQWI
+	 ulVwK+DuSiBqp0GE8FDTFcDKurIPXgV6f0/C+GPCNsynPFyCT626KRWnsNmGrKJxpAQ1c
+	 qlryv8NppHLeRtWdogAhCIKmM+UAeUwnq0fa1BZa2i7cEnEVNj4U8aXZvYRmNSbI5J09z
+	 M9dYddRZ4w9qJCBMGeVYxIik9i5sC/0vgK0jIFHu+EAk/5+OtVUsRenxZ1wXUdGScmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rfLEMoPD;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F22606A32E;
-	Wed, 16 Dec 2026 12:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F22606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DBE606A320
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 12:59:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34DBE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=rfLEMoPD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797422962; bh=OiSZ+r268kCLYZCco3GS3qsWn1Yh3GYSvf2UkSHJBtI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rfLEMoPDtyWmCLla2hlhI17wTWIVLwA0matL0ueVySY8DQzAGU08QpmHpPTu4Bpc6
-	 rdovjqmhhICjvFYcK8ci+/s3oWwA8apKAbsPaZq3iCsnFHuUhlPqqF5CFlP7NdPQud
-	 k7Wx1W08h2P+rzzQfCUD2plGf8aqwdgRTw/7DIhyoPGW7hvZ4H5U3rw96fjjn4BIjk
-	 iKbCBHp0pMGTanHyXU3zsiWB+nHVNFR9uNoZk0Jj1Chr7ghd1VVqCTrsxDP2I6A7TY
-	 lc51PVlp+raV+DPZlx75vs0fBDgMr2tEWsveA95jRMGZm1Mnds8dQeXy/Fgxx9V+uV
-	 ba6fKq2IFnuzA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 225E544C007E;
-	Wed, 16 Dec 2026 13:09:21 +0100 (CET)
-Message-ID: <d5bc6a3f-b420-4858-ae7e-3f31c975021b@corp.free.fr>
-Date: Wed, 16 Dec 2026 13:09:20 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso12057135e9.1
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 04:59:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797425958; x=1798030758; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+        b=dIBYzTRucXB1jtiRlpQ2rX4QRJqbOWHhlnbJDkoSWvtzVSepZfa24t1xmUJOkyyxTc
+         hWiY+rF5C6EOKsfUUxxlETpha2TxAz7COvF4JAgdvLFNYZhXmKPrbvLRArCk0b0m3i3J
+         loDPwMFateLpIMhHHKwLNcyB3NSvKmb5KofyJAilmJ9mjwAykCo5++nMxD8HjejFvRnn
+         82m/mCUKh6ggsU/WLIi9chmTrFNtKZOqfQz7T1fkoigQkLjxoJeYSlT72tpEXaqwTAqe
+         lMC2qTmBvST4dP+MP5cXsuq3h4IhbD9KC1eSWQ2nkPT6rN0aNbUKV+Sqg1AR8xHrujGr
+         4Hbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797425958; x=1798030758;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
+        b=NORcfXslwdHEakl79cy1uhAW15O0VHv0j1oDuBbis4PKXUTMGO5C0h3G9Eya1AeXUW
+         ROuttFjZeuC+BN7Pkbvw28qaJGpNPiztoUXobUiemhFVxOXMsUI6bw32BbkPqR0zqzht
+         Q0SFW3wXclwa/m5dR/rnvcnR9EUxNu8hfDKppVJVqNehkefO09aVI/dvdDZtsIURaXkO
+         Yvdua5xMw1IjuAy/JYoj1iF/3JeesQmN/vkxRwKSmMQwD49D95xQr5anvkKcS4y10Dnx
+         da8Zm+3UP9wTU5p/LwBpA07JxA4fGZw1LSRWGsym2qD3NH4atPa9QBu+U0McZcyo4UNJ
+         DHIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSzEOiudt6moXR9yRwTE/5sT+1IkSkub2ax4C2X9iz2d78rCbNtVlG4ZsJeZ1bMDH9AsD7jEJ8lFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMi9+yKkysHpXZSN4NgqHZedvF5cc3zVij+FybBUIHOjfxq7Tt
+	zmujBtTUL+EEnUOog2i4CbuBNJk0h3OeHLdVvJAq48QwvnC/BdXYcDf4
+X-Gm-Gg: AZFdTZe7wqoMBQdz036aNBa5NV71eYAYtTcEPyLmVqH/e47BvzQ7JlUDj0YaTXmhK1B
+	JvjV4EbH5HZF1VxMhGD4vMZ71eqVUYuYQD2uPqde9CuZvAIztG8SJy0pZkXnZgq2mb5SEwb08aK
+	u5/l3A+Ge1vf12nvUeGw9b7qvHk9wAhzcDr5XuIdB66yHgQBRY9nUBnlVTsBX6r6qdubnKkGCdX
+	0S3VW2b4yKmL+P8iJeV8A8WSeO/SSQwmXegudksOhklIAEb3G1eS3kZfrZ9FC9Xjvs0EAb7QkXw
+	pUmXNoiFp0qH0PFQTYF63w8cXP+kVN0CPovOr2wgi6RoqBV7ZdHG8Vj8Ew1YzqRMg7uPYVTmYsC
+	NkBSVOOFVHc3CmBnfCiRJrfFcwslXjNyhHHAFaDF51RWK7l72Oy2qRmQKuMYbunLhR3UC+9WG7x
+	L6tI5x7CzDYUX2A5wUrOH3sWxTBebZqtMnLFtWFAmijRoyg9v/dCDG0+vxq3E3WW9YupqDiCM96
+	tMpQnXSmISnzwojbhW/qUxPi66Volwv1HwAmntjzD+eLa00S/ZrN9WcQNMUgwdjaonciEZNT7Uy
+	r4x+fbyW84VWqenGyV3UROOWUqA2fdAwdrfdEPfYYK4IuwE3IJArpqD24SHaVcmBenXl5QfFV2j
+	tK0yxOufxtu6ljB+7zXJS+2T1VQI5y3+tk/NVqllofltE1CYwO1Tx3nKX
+X-Received: by 2002:a05:600c:5020:b0:4bd:867b:6940 with SMTP id 5b1f17b1804b1-4bd92d08f74mr47439725e9.12.1797425958242;
+        Wed, 16 Dec 2026 04:59:18 -0800 (PST)
+Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm131335225e9.0.2026.12.16.04.59.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:59:17 -0800 (PST)
+Date: Wed, 16 Dec 2026 12:59:12 +0000
+From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
+	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
+	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+ <20261214183126.d5b222dc3a747a44@analog.com>
+ <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+ <20261215113012.50ff92155b256a65@analog.com>
+ <20261216004707.59454aeb@jic23-hlaptop>
+ <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -56,60 +109,132 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/4] net/mlx5e: TC offload with IPsec packet
- offload in NIC mode
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Boris Pismenny <borisp@nvidia.com>,
- Sabrina Dubroca <sd@queasysnail.net>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261214195423.1399212-1-acassen@corp.free.fr>
- <2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <2f8b8157-fb99-42fc-b7b0-358ab083008d@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
 
-Hi Jianbo,
-
-
-On 12/16/26 04:27, Jianbo Liu wrote:
-> I'm not sure a devlink parameter should decide how packets enter a TC 
-> chain. Setting postdecrypt_chain to 5 effectively adds a jump to
-> chain 5 for decrypted packets, but that jump isn't visible in the TC
-> rules.
+On 16/12/26 09:51, Rodrigo Alencar wrote:
+> On 16/12/26 00:47, Jonathan Cameron wrote:
+> > 
+> > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
+> > > > > > +	{
+> > > > > > +		.name = "calibphase",  
+> > > > > 
+> > > > > We already have calibbias and caliboffset so maybe this can be supported
+> > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
+> > > > > second user of it though...  
+> > > >
+> > > > admv1013 also has a calibphase attr, but in a differential channel.
+> > > > Then, maybe I could have it documented under:
+> > > >
+> > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+> > > 
+> > > Also meant that maybe it's time to move it to a normal channel attr
+> > > mask. Up to Jonathan though.
+> > 
+> > This one is 'natural' enough that I think that is a good idea.
+> > However I think we just ran out of space.
+> > So we'd need to add a new set of info_mask_* and the available
+> > counter parts.
+> > 
+> > I don't have a particularly clean solution for that.
+> > 
+> > Can either go u64 for each of them and have to bounce
+> > them through bitmap_from_u64() to use the iterators or
+> > add more unsigned longs.  I guess the first 32 lasted us
+> > quite a while so another 32 bits should take us through
+> > a few years.  After that we'll have to just add additional
+> > elements and have some.  So my preference is use u64 and
+> > have slightly more complex core code and set with BIT_ULL()
+> > for the upper bits.
+> > 
+> > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > no impact on 64 bit systems.
+> > 
+> > Whilst I have been assuming we'd need to do that sooner or later
+> > it feels a bit mean to make it Rodrigo's problem.
 > 
-> If we remove skip_sw from your example, the redirect works in hardware,
-> but nothing sends packets to chain 5 if the filter falls back to
-> software. Shouldn't the behavior be the same with and without TC
-> offload?
+> I would not bother. However, read_raw() and write_raw() callbacks use:
 > 
-> I'm not sure if it's correct, but for NIC mode, could we start with
-> tunnel-mode packet offload and send the inner packet back through
-> ingress chain 0 after decapsulation? That's where TC starts when 
-> software XFRM reinjects the inner packet on the same device.
+> 	long mask
+> 
+> as parameter. That would be a massive refactoring, unless new callbacks
+> are introduced and the old ones deprecated. Maybe that would require a
+> separate patch series. And I suppose it would need to be done carefully,
+> for instance, instead of using val and val2, I would have an "union iio_val"
+> to cover multiple formats in a single type, rather than having this integer
+> breakdown.
+> 
+> With all the above, that might be too much for now.
 
-your option is best, my only point with this devlink param was to keep 
-current behaviour if not set, but with your proposal nothing changes for 
-a dev that was only filter or only SA...
+You can ignore my overthinking.
 
-will drop the devlink in v2 and adapt to the proper plumbing.
+I could not help but give it a thought. I suppose that the following scales
+better:
 
-one point maybe here is that a filter of chain 0 will match packets 
-before and after decryption. is it ok/right to keep the filters with 
-goto, ct, or mark mutually exclusive with this SA in the v2 ? (in NIC 
-RX, TC and IPsec rules writes the same reg_b and flow_tag)
+/*
+ * struct that covers both standard and extended attrs
+ * (we dont need read/write func pointers for each attr)
+ */
+struct iio_chan_attr_info {
+	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
+	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
+	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
+	enum iio_shared_by shared;
+	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
+};
 
+struct iio_chan_spec {
+	/* ... */
+	union {
+	        const struct iio_chan_attr_info *attr_info; // new pointer     
+	        const struct iio_chan_spec_ext_info *ext_info;
+	}
+	/* ... */
+	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
+};
 
+union iio_val {
+	s64 integer64;
+	s64 decimal64;
+	struct {
+		s32 integer;
+		s32 fract;
+	};
+	struct {
+		s32 numerator;
+		s32 denominator;
+	} fractional;
+	struct {
+		s32 numerator;
+		s32 exponent;
+	} fractional_log2;
+	char character;
+};
 
-pw-bot: cr
+struct iio_info {
+	/* ... */
+	int (*read_chan_attr)(struct iio_dev *indio_dev,
+			      struct iio_chan_spec const *chan,
+			      struct iio_chan_attr_info const *info,
+			      union iio_val *val);
+        int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
+				    struct iio_chan_spec const *chan,
+				    struct iio_chan_attr_info const *info,
+				    const union iio_val **vals,
+				    size_t *length);
+	int (*write_chan_attr)(struct iio_dev *indio_dev,
+			       struct iio_chan_spec const *chan,
+			       struct iio_chan_attr_info const *info,
+			       union iio_val const *val);
+	/* ... */
+};
+
+There are trade-offs involved, but all of that should cover every attribute
+we may have at the moment, plus, it works as an extension without driver
+refactoring.
+
+-- 
+Kind regards,
+
+Rodrigo Alencar
