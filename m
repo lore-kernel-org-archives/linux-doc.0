@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434420;
-	b=MW7BJg40T1Lpc/VXBVzxe9F9IOn5QWK+VI7WtN3J1rv5fTIIMGzOlK7tNKCOgazlQ8so
-	 TbYZE2FL4P3d59icaNmzUjAvoZi1NDwjljVcWd3Vcc7U3XiB8GuGCtRdsrtk1zo7sHJAE
-	 DyIcbcLvx862Lem3+N+GO8VtYo/dDabDNS+sa3e5EzYz1GnbDhJxurYyidfylSR8cM0QY
-	 ECtH0xqtmff3H8BbXkA+bZPwudt1Ai63rip1B6fnYEteunyoEVRT3sqHJXmNsFaTYQWGs
-	 K73B1ycRdUtiVyHglcJLk+RCmQ8OxDTzvWFQWikvgjgNQ72RNCQW4q8xr0cjyyiXtvg==
+	t=1797434600;
+	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
+	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
+	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
+	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
+	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434420;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=mvx6wKgGh7yyNIrwiQm1PeldfQl9gyfSLm8s4DYZXBc=;
-	b=P2WbVFIiBNbBAiGPJ7HxQrl/Qh9+EyVsouA1KeiUBLbicG3XNEQpXy5fogzqeYfcm7N7
-	 1qwEPU/Wf0eS+rrkw6YvEd1MZ7h75RqV0plpS2u7GV6enYAtDRoG3Ry5KnxwFdbEI+4gv
-	 RAOeh/IYOdBE1Gu9e3pb/WFQfBXvS0u0VYc2jXTvI3PrDZ5LWMgGTH8u+wxpGek1K+Mr4
-	 CUEX1e648Wqb/KJtnYPnFbp3nGS9/5mFxeMPPB/pGrE0KzzV0y7edU6v7ICcbGTH0s/5K
-	 FY2HhvSOfDo1WWvomO/TRP9299XU6k1boqrKQ76EDta879TgRdUZpDXox8si9CNUEJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
+	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
+	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
+	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
+	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FihCm1Nw;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3A4606A337
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 15:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3A4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
+	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FihCm1Nw
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id dnfwxAjU7X1kwdqnjxtcvn; Wed, 16 Dec 2026 15:20:19 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dqnhxDLJgl0cZdqnhx3sgO; Wed, 16 Dec 2026 15:20:17 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b22ac33
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=sfOm8-O8AAAA:8
- a=xjy-vxT0GJZpDGTil4kA:9 a=CjuIK1q_8ugA:10 a=TvTJqdcANYtsRzA46cdi:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=mvx6wKgGh7yyNIrwiQm1PeldfQl9gyfSLm8s4DYZXBc=; b=FihCm1NwOXxO4Z1Fph2/5EtLTy
-	yNRvaZQwH4Cup1G2Lz5alAvQh3rRxRg0nFaYmW04N4Fgh5Nx0qrmDZ1mvkbjJCsxVScs1PmRjOdA/
-	cXviAspQrtH5rZUmNqnHbsVBPTHFRYyts1i+7ah8EA2g42EwPu+nEmkzOH8iP1EWK35kb5bq+zw6N
-	kAZoJcTg3dvdjAlafJtwQFRQwo3QxomXGzCPnPKBJltY262TBuue7V66nBSnSg3jRUkda731U5Kig
-	vVtcT0VmgWBOfHpVnzZUlMpDY9NAhc7bgD1A0ABOTtOIHT7jmrbAmHXy5KZKnGS/PP0hqcV7Hw4mN
-	Qxm66czw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36354 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdqnf-00000002pCG-41Yj;
-	Wed, 16 Dec 2026 20:50:16 +0530
-Date: Wed, 16 Dec 2026 07:20:14 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Sourajyoti Basak <wiz28@protonmail.com>
-Cc: Sergio Melas <sergiomelas@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
+	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434599;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
+	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
+	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
+	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
+	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
+	 ooGJFRQ6sErIg==
+Date: Wed, 16 Dec 2026 17:23:15 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (yogafan) Drop nonexistent second fan on IdeaPad
- 3 15ALC6 Ub
-Message-ID: <1cc7241f-959c-445a-9890-d76f0480e277@roeck-us.net>
-References: <20261214-yogafan-single-fan-v1-1-d2d40702b7b1@protonmail.com>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
+ interfaces
+Message-ID: <20261216152315.GL32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
+ <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -87,52 +104,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-yogafan-single-fan-v1-1-d2d40702b7b1@protonmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdqnf-00000002pCG-41Yj
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:36354
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 22
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJucKRwRb1HBEFYgZURKeM4rkCxtVUHt5D0phOIuh5uJ26HWBEfpz+gzq/hmmfxX5EVDSd02iUAdA9opFjg0T0JPD4K56h4Mj80wv83x5JzemvHE6irH
- uftTF29o+XnTXbwZEPbpRMSwiG5D/o8bNEY7m/R+yK1hNZGShLhijxHbjTPjG0YZGuaodg1uxGGsiZOsLO5ChWbvLaFa9RzZq8iwb+Py5mm7ScgrmBRWl3/E
+In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 
-On Mon, Dec 14, 2026 at 10:46:46AM +0530, Sourajyoti Basak wrote:
-> From: Sourajyoti Basak <wiz28@protonmail.com>
-> 
-> The Lenovo IdeaPad 3 15ALC6 Ub (82KU) entry is configured with two fans,
-> read from the FANS and FA2S EC fields. The machine has only one, so the
-> driver exposes a fan2_input that always reads 0.
-> 
-> Lenovo's part replacement guide for type 82KU lists a single system fan.
-> Under CPU load, fan1 rose from 1900 to 3200 RPM while fan2 stayed at 0.
-> 
-> Use the single fan configuration, which reads only FANS, and update the
-> documentation table to match.
-> 
-> Tested on my IdeaPad 3 15ALC6 Ub with hwmon-next (7.4-rc6): only fan1 is
-> exposed.
-> 
-> An AI assistant (Claude) helped draft this commit message.
-> 
-> Fixes: b1c986faa7a9 ("hwmon: (yogafan) Add support for new Lenovo models")
-> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
+> On 3/12/26 23:03, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > An initrd must be able to authorize a blocked device after attestation and
+> > distinguish that permission from a successful driver binding. Existing bus
+> > authorization interfaces also need a way to grant access without bypassing
+> > the common policy.
+> > 
+> > Expose policy and active trust through sysfs, with shared authorization
+> > rules for bus callers. Authorizing a blocked device fixes the choice for
+> > its lifetime, so a failed probe cannot reopen the decision. Require boot
+> > opt-in for the new writable interface to preserve legacy attachment
+> > assumptions.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
+> >   MAINTAINERS                                   |   1 +
+> >   drivers/base/base.h                           |   2 +
+> >   drivers/base/core.c                           |  15 ++-
+> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
+> >   include/linux/device.h                        |   5 +
+> >   include/linux/device/trust.h                  |   3 +
+> >   7 files changed, 186 insertions(+), 1 deletion(-)
 
-I was hoping for a confirmation from Sergio, but today is the last day
-for me to accept patches for 7.4 (and for the upcoming commit window),
-so I am going to apply this patch now.
+<...>
 
-Thanks,
-Guenter
+> > +/**
+> > + * device_trust_set_policy_locked - Request policy with the device locked
+> > + * @dev: registered device
+> > + * @policy: requested policy
+> > + *
+> > + * Apply the admission rules while the caller holds the device lock.
+> > + *
+> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
+> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
+> > + */
+> > +int device_trust_set_policy_locked(struct device *dev,
+> > +				   enum device_trust_policy policy)
+> > +{
+> > +	device_lock_assert(dev);
+> > +	if (device_trust_policy_frozen())
+> 
+> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
+
+Let's change to "immutable".
+
+> 
+> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
+> 
+> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
+
+I agree that -EPERM will be cleaner.
+
+> 
+> 
+> 
+> Tested-by: Alexey Kardashevskiy <aik@amd.com>
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+
+Thanks
