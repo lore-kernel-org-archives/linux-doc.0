@@ -1,66 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416895;
-	b=iRmzhaD9RrX6tJ72C4FnvDVpOa68ibGiCv/tLin5pnEvXh5hb1OFKFPKQ66e31Mz2a0D
-	 atkOwr3pKS29qlrJDeN62HGMnzPoicKkiztGUM4JJUEMuRcfIFouiOZ6ZuLaEPRBpm12e
-	 uUGvB75anWibohRDlyWxKJB/JzgBV+KJ8d4bFci5EdVnHb/NyZ0fbcFa52jlOwIWo4EUf
-	 73abRqhrfM9Jkdh5NhRgJe5lHCtUC8JgjcwM5lj6od77Omd6XiR3EqqGoVl7Aqs20WwzI
-	 i9PvlmDmAPcYdt/OGCVM2YaVGbiIHW4CEToaM/9Cmwji+NcXSSqVNaotz+zUV0RmDdg==
+	t=1797417917;
+	b=ixOajkwcHCqnX8fgFN/3pw7pTjh/1WFw4ojoxGssaAbq8VHVg8975ZbStHcP0hOuhMbb
+	 Rd6XFQ6X2JFVq6rl4LC1K2kwz0PwfMbZ+6aP6M2PbVnooUy0FSarW5FRvQVJLI35kUsT1
+	 t6A96OalHaiMcBk6l3CWtxhOpHTZz/dYV5NQdedC9V1wTdAbXzhGSGbuCpNGlElFIoVJV
+	 2gjZ1Iw2fGgQAL6nX4quigM6r0lp8M8eqzTJxu0768/0tIGl+M6mGtGsFQ2cLAIkOVFyr
+	 fDbeGNiUyXfGe9CQpYBQndtJnpZ4Z9dWPHPfmrLohVs/lAkQ0wHkk8tfG4xtw0bGH7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416895;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=jHdaxnBZZviIUqjB5lE+Prj8kr+ByXo7q8NfUPAkmx8=;
-	b=2sCPgBCpK9TWgy4eaDZhN2d/UZFKqTctA9Ibr0hsD0DMGCbBPRMvr53/QduZpojcFd1u
-	 1adaDwz3ooR6Sl2MOkz+1OMAqRKzqAh8IUCsV71jvEJRwz95quF/vH5KRFPWTEwwt1rJn
-	 KNlrAS2kVEDdxkrvP6RAJMBWspuhv/kKIFvR+1kIuJBmg/Y9PkaLoYbUTFpWb3s1V07ja
-	 lQsU05vqYdA9DFV5F6JTgtWOfr3adOj+Bza4qcoRRYE3YY+P1gtEM7g/EZULSAKsy91wE
-	 M9orHRuIPGeUoEWPbOHuzBHstKmaA7hz7e29S3M1hXDD4DILNIFRoQ8hXq/7axi+kKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417917;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=hW2REcXDJOtD+X2zbl54E/H6VRiE+zDybC7ruQAUvEU=;
+	b=Z6KzC5ObNZ25xAr1iltmgTOeAlFw6058yvN4sMesdyobTMu7lTUB0CIf2maqYeIb6tYC
+	 ePkSuVIVTFLFbfVfR1Hh26H9BCIMZWZXUS3pZEjj3uggQ41GkW11La5dEsp5I4xpMU9if
+	 8DkNl2KIZNU9D8frdot/Av9/SL+L1GZ9Hr6qcTCo5WRKJC4Hbz72U+Vn+0qbU1i0V2d7b
+	 H2N4bUGtwaJeHGhUuYK2J2YB5fWICRaXKQrWtgSNj/M10bi7eGQcReitUh3SPwpUPGwIO
+	 AIhlZZs5xyV8S0fw/N3TWzNJFv+VQ1MIFbb9Wv+oZYsQ9RimxVlKgFWXUGr/d3zhFTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="6F/twUst";
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=BL1gtANy;
+	arc=none smtp.remote-ip=185.125.25.9
+Received: from smtp-1909.mail.infomaniak.ch (smtp-1909.mail.infomaniak.ch [185.125.25.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27A1606A337;
-	Wed, 16 Dec 2026 10:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27A1606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D296606A326
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 10:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D296606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=6F/twUst
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jq9993hFKz4x5TB;
-	Wed, 16 Dec 2026 18:27:57 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797416877;
-	bh=KPxiZgnwS7MRFhZcebWl3DYKWrX/780/ckatJl3vEpI=;
-	h=Date:From:To:Cc:Subject;
-	b=6F/twUstvD7CtxQnL+9CUrMuudkgDuhYJ/14wHyQn5FJd3Ke5I+/sz9i3mqP/WxRN
-	 J0fKgAgfNBMoRNYwPBwvd72CqhVw/62h3k/klyh+KJ7qPVYpFuxjwQj9CC4U5E2jLU
-	 93kYuWHyCZlg5RXaririw7R/KYx4EjWrY36WGsup2WSLLKVNnHK2jnUmm7YhnAMDkM
-	 n+bfMoRyTGxSkNiinWDbjs0VQjQhsdvwytU9OZLYrvQiNJhL+DO8GKtNlMOzOeK9qM
-	 BA3kM5Ss1u0tk0JzULTvUlhD8aEYmeRfwaf0pCpAR9RqUgW1h6PWKbBrtck96aKjVD
-	 LVSNDjZCSO6jg==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl2.zte.com.cn with SMTP id 6BGARr6f067691;
-	Wed, 16 Dec 2026 18:27:53 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 16 Dec 2026 18:27:55 +0800 (CST)
-X-Zmail-TransId: 2afc6b2267ab582-e88e1
-X-Mailer: Zmail v1.0
-Message-ID: <2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn>
-Date: Wed, 16 Dec 2026 18:27:55 +0800 (CST)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=BL1gtANy
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jq9Y10Jgnz17X9;
+	Wed, 16 Dec 2026 11:45:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797417908;
+	bh=hW2REcXDJOtD+X2zbl54E/H6VRiE+zDybC7ruQAUvEU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=BL1gtANyzbs5MLdGCgziFUbVTvJ/BbcQ3f55YmJyIhaMnZmDDIhaskixU6UBb+3Z+
+	 hJGYzr8UTvLKxiXxH7kCaULp1IcxUC3a5gBZWe5S6xh32vUrrzcG+hPzDWQ2G8TeZJ
+	 ctta34wlzNBYgm+ezAyT5cPmeOE2tH2I7ApG3oTs=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jq9Xy2YQmzD9j;
+	Wed, 16 Dec 2026 11:45:06 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>,
+	landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH v4 0/2] landlock: Document the threat model
+Date: Wed, 16 Dec 2026 11:44:53 +0100
+Message-ID: <20261216104457.377718-1-mic@digikod.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,71 +80,57 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
-        <mpatocka@redhat.com>, <bmarzins@redhat.com>
-Cc: <sarthakkukreti@google.com>, <ebiggers@kernel.org>, <bgeffon@google.com>,
-        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBkbS12ZXJpdHk6IGRvY3VtZW50IHRoZSBwZXItZGV2aWNlIHZlcmlmaWNhdGlvbiB3b3JrcXVldWU=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BGARr6f067691
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Wed, 16 Dec 2026 18:27:57 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2267AD.000/4jq9993hFKz4x5TB
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Hi,
 
-dm-verity creates its verification workqueue with WQ_SYSFS, so it can be
-inspected and tuned through the workqueue sysfs interface.  Document the
-workqueue name and the max_active knob, which bounds the number of
-in-flight verification work items per CPU and is useful under heavy
-concurrent read bursts.
+This series documents how Landlock applies policy to the credentials
+used for an operation.
 
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-rst2html.py --halt=warning renders the document without warnings;
-checkpatch.pl --strict reports no issues.
+Patch 1 follows up on Günther Noack's io_uring documentation [1] with
+guidance for sandbox authors on delegation.  Patch 2 helps reporters
+distinguish policy bypasses from compatibility bugs and limitations.
 
- Documentation/admin-guide/device-mapper/verity.rst | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+[1] https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com
 
-diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-index 9e9d4b8157c0..a9f20f3ffd3d 100644
---- a/Documentation/admin-guide/device-mapper/verity.rst
-+++ b/Documentation/admin-guide/device-mapper/verity.rst
-@@ -321,6 +321,29 @@ is available at the cryptsetup project's wiki page
- 
-   https://gitlab.com/cryptsetup/cryptsetup/wikis/DMVerity
- 
-+Workqueue tuning
-+================
-+
-+dm-verity verifies hash blocks in a dedicated workqueue named
-+``kverityd-<device>-<id>``, where ``<device>`` is the dm device name (for
-+example ``dm-0``) and ``<id>`` is a system-wide ID allocated at target
-+creation that distinguishes multiple dm-verity targets.  The workqueue is
-+created with ``WQ_SYSFS``, so when ``CONFIG_SYSFS`` is enabled the standard
-+workqueue attributes are available under ``/sys/bus/workqueue/devices/``::
-+
-+  # echo 64 > /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
-+  # cat /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
-+  64
-+
-+``max_active`` bounds the number of in-flight verification work items per
-+CPU.  Under heavy concurrent read bursts, verification workers blocked on
-+dm-bufio reads or locks can otherwise make the workqueue spawn many worker
-+threads.  Lowering ``max_active`` limits that concurrency at the cost of
-+less parallelism; raising it allows more outstanding verifications.
-+
-+The attributes are the standard workqueue ones; see
-+Documentation/core-api/workqueue.rst for their semantics.
-+
- Status
- ======
- 1. V (for Valid) is returned if every check performed so far was valid.
+Changes since v3:
+https://patch.msgid.link/20261207202349.2805999-1-mic@digikod.net
+- Clarify the ring-sharing warning and warn about thread-only
+  enforcement in the ruleset setup example (patch 1).
+- Explain layer checks in terms of attempted operations and clarify
+  how to classify a report or request missing coverage (patch 2).
+
+Changes since v2:
+https://patch.msgid.link/20261207171850.2666336-1-mic@digikod.net
+- Clarify what authority sharing an io_uring ring can delegate through
+  registered personalities and SQPOLL setup credentials (patch 1).
+
+Changes since v1:
+https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+- Classify the documented operation under the applicable domain, not
+  just its effect. Loss of inherited restrictions does not require an
+  explicit domain transition (pointed out by Günther Noack).
+- Distinguish intentional TSYNC policy replacement from unexpected
+  loss, and clarify that userspace chooses best-effort fallback.
+- Shorten the model, drop the sandbox-construction guidance and avoid
+  repeating limitations (feedback from Jann Horn and Günther Noack).
+- Add patch 1 to explain io_uring delegation in the userspace guide.
+
+Regards,
+
+Mickaël Salaün (2):
+  landlock: Document the risks of sharing io_uring rings
+  landlock: Document the access-control threat model
+
+ Documentation/security/landlock.rst      | 104 ++++++++++++++++++++++-
+ Documentation/userspace-api/landlock.rst |  47 ++++++++--
+ 2 files changed, 142 insertions(+), 9 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.1
+
