@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438975;
-	b=SycQV49MO9WgdLUEA6OdsH1r98fCBi2l10MYAgBODfhgrEp+xjZBxcqIdam7BASn6+Aq
-	 9p+VjjgChaOBTvPxGrtNjTqgnhdyWaKrTkSP1i9wv5m/X9a1KrHGUYYy+lC2lriEHxGB6
-	 UtlJWGAfclIWtl/ZFTsHqp915QhrvGvi0Jgj9S/4zmbzzN0JQncpqB/4lUztt9VUGvKsc
-	 C2QKn18yN9VK3n/LkFVWa+CVvxzIoJKfBsc4Cc8jvKJd+fbk7xp6s7q9uTNOV6HOmCzQE
-	 OD8tka40Ov6cdqlWI9PszfFKq5lTxA+hfcwWrv+swx5miquIkxopduZp+chV406t4yQ==
+	t=1797440086;
+	b=c0IUkqmRlOUTmwiuX6UxbklwGkRlx9nAujh5yWWNO1gVcXblWEZf04emFMVriIFhkUtu
+	 zoAUM7owaMVYbcqDskvo8oFnlyxQPOrh1Q2sl/EtYae64FivJoqM57he6Nc69HaMxL+tj
+	 rxbU44XIYbhfm6lsAGJYRxdp01zI0nynGqPNZjbnIhkBoUbV8xYD6rF255Yec8d8sNPuK
+	 CMPodwkse4s+8Ypl3YzHHKkHmgriAKqJp4VDaS2n6wjZd83R114cxwSdkWlVWoErqNO8x
+	 /TV9uW6CX4ZBPWjTp+41lUEJDSw67vnPjpLIc04zgiGcGGPfq6eQzRO9bXG6c3kMJmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438975;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=UMHdSmqoWuS/JJJkeI7r/sZY16Q7/HAWCiAUHkiLM4Muh9bmEKZazRCJZyHOCyqriflY
-	 QQUPLbU/R2XXjvdAVf5bjsRlluuxtonSIuV/N2d2YNZs/6jWlBhjwxZsooaiCLz21GvjP
-	 zfE0mJOx1AxAnZifFRsEW+U7AF3v3NMCBc/+Whs2WOSPKGLF0VndaeYCLQn8WZx5ULnFE
-	 +G2tpGWO53p8SIxSMshlLDFeyzznGalWNylAcmIGjgOvkxFZZFxvpNcjWn9IBYhly76de
-	 GDXwOXfeZU/8BDgVF4RLqV37+HargR6as6C67SJ5RhZxr1gQrVe5Y3LHI199g/qtdwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440086;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=iHiERCEFlZEsROw3LZjYrlwaj99GYcoxT5n4K3I9404=;
+	b=HpiSECY25J4zaPFpJu63UKq/Br3z2OzYxOMW/nMXbuW+kTjOv8EGtIgQTsBuuPDe8dQR
+	 KjnIZABe5a0Zxfw0NsnUgyCUSNrJqdn4LlTa6UWYSWtQk1H8ispelSNGPjb2NEbSpAqb7
+	 MqMVfdRdaTU4hq1w5U690BE9vAs8dqc/dlYRB6GyFi3AQAWHsr3HB0Xh8B2BE9ez0br1b
+	 hWevuwNOw7aHB2YAHX37TzhaAJwRaY1LW7FV15Hei/ozg0KTV660vTQxJikRKSsIhmbKN
+	 DmYV2i4UWSD0tLw8WSvw+zGq3+yDxKaJdVfjP18Hw6AV4aFrImiJx5iWe+c7BI4eObQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G2pCELz1;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCF0606A320
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCF0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9841606A31D;
+	Wed, 16 Dec 2026 16:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9841606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jv9MXsj6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797438973;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=Jv9MXsj6FlcgDj+tzeZuK5nKdLMo7jv1S0G2up4pRWEXe9O0JrmAbM5svPqDk1amSzY7K3
-	FhzXb5YY2l9sY8vk2QYEKIuxJ8AKB6cjEQGClorhBUI7e+HNrlMQtRvnUQoBOgnKvAjXFP
-	f46178YQdfgkSSqYs6vWpgEuM4fC8/g=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-362-ndHPNNpTOzGY0Dsx4Vpnyg-1; Wed,
- 16 Dec 2026 16:36:08 +0000
-X-MC-Unique: ndHPNNpTOzGY0Dsx4Vpnyg-1
-X-Mimecast-MFC-AGG-ID: ndHPNNpTOzGY0Dsx4Vpnyg_1797438965
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E4041800546;
-	Wed, 16 Dec 2026 16:36:04 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7F3321800BFA;
-	Wed, 16 Dec 2026 16:35:57 +0000 (UTC)
-Message-ID: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Date: Wed, 16 Dec 2026 17:35:56 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G2pCELz1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 364BD1A1AE1;
+	Wed, 16 Dec 2026 16:54:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EF21060887;
+	Wed, 16 Dec 2026 16:54:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0C04103C107F;
+	Wed, 16 Dec 2026 17:54:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797440081; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=iHiERCEFlZEsROw3LZjYrlwaj99GYcoxT5n4K3I9404=;
+	b=G2pCELz1pWxOKU4SQsMgnuqZBvj/DkJvNVHs3YWHFTVicUtgAd5K20ULjZoGQlUdlxw2Ch
+	aSMASU7FDni9eCWvaOTXgcoGYDHiGOZghs28Km/ZADiAlXdRwAhA8DWFSPIl5PSuayN0/O
+	rDkLdldtkMweGDPvI7nD6IUuQuCd3gpDUPsm1/UdkV6S4+fMOXkN2mAdshV0WyOMlSNv9/
+	P2qdoPXd+XqxYUIGBenk33D3fPNAQ4FONhG4O4zOGyNvDVzAhv5oGARmBYZl/tDdd4tYA5
+	Z8W60wKkwMBmLLjKhPwQmj/iDrs1dMUBEaUFqsw3pE4i//mZvDVvvNFUrTR2xA==
+Message-ID: <6e5e06e4-3e5c-4563-b4e3-dfca6e74f4d3@bootlin.com>
+Date: Wed, 16 Dec 2026 17:54:32 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,159 +63,136 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+Subject: Re: [PATCH net-next v14 12/15] net: phy: Add helper to modify only
+ the PHY loopback bit
+To: Selvamani.Rajagopal@onsemi.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
  Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <rdunlap@infradead.org>, Richard Cochran <richardcochran@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>,
+ Piergiorgio Beruto <piergiorgio.beruto@gmail.com>,
+ Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ Jerry Ray <jerry.ray@microchip.com>, Ciprian Regus <ciprian.regus@analog.com>
+References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+ <20261214-s2500-mac-phy-support-v14-12-75475944266b@onsemi.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-12-75475944266b@onsemi.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
->> From: Ivan Vecera <ivecera@redhat.com>
->> Sent: Friday, December 11, 2026 12:32 PM
->>
->> [...]
- >>
->> Fair enough. The zl3073x channels of one type differ only in the index
->> the driver passes to dpll_device_get(), and netlink does not report
->> it. And yes, I meant the mux devices. The series brings the same gap
->> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
->> simply get different clock-ids: a port pin is registered with both, so
->> both must be of its owner.
->>
->> So I would rather close the gap in the core, for all drivers. Two
->> options for discussion:
->>
->> 1. Device index: report the index the driver passes to
->>     dpll_device_get() as a new attribute, and accept it as a key in
->>     device-id-get. It is simple and needs no driver change, but the
->>     number means something else in each driver.
->>
->> 2. Device label: an optional label set by the driver, like the board
->>     label of a pin, reported by device-get and accepted as a key by
->>     device-id-get. ice would name the muxes after their outputs (RCLK0,
->>     RCLK1), zl3073x could read the names from a new property next to
->>     dpll-types. It needs a small addition to the driver API, but the
->>     name tells the user what the device is.
->>
->> Either would be a separate series, as it is not tied to the links.
->> Any preference, or other ideas?
+Hi,
+
+On 12/15/26 00:38, Selvamani Rajagopal via B4 Relay wrote:
+> From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 > 
-> We need input from Vadim and Jiri or others interested in this.
-
-Agreed.
-
-> For the idea '1' the user with id passed by a driver would still
-> need a way to determine which is which by looking into the driver
-> code?
+> Add a generic helper function, genphy_loopback_no_speed(), to modify
+> the loopback bit of the PHY only, without setting the speed. This will
+> help the PHY drivers, like 10BASE-T1S or any other PHYs that want to
+> handle the loopback bit only.
 > 
-> AFAIR label is not good way to go here, as this would tend to create
-> multiple labels for the same issue, where userspace would not be
-> deterministic on this.
+> Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Fair points, both options have that weakness.
+Small, and usable by multiple in-tree driver,
 
-> For the TX clk we use generic dpll type and user needs to find those
-> through the associated pf clock id and the links between pins, so
-> similar to your previous idea. After all, maybe a way to go here?
-> Nevertheless a kind of magic is still there for one pf which would
-> register 2 generic type dpll devices and they would differ in the pin
-> connections, where user needs to find out the purpose based on pin
-> connection.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
 > 
-> But if such is already netdev-approved, then not sure if we want to
-> look for a new one.
-I would go that way too. The muxes need no new key, they are found
-through their pins like TXC: the netdev gives its port pin, the port
-pin lists both muxes as parents, and each mux has one output pin,
-RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
-drives. A user tells the zl3073x inputs apart the same way, by their
-labels.
-
-Devices with the same module, clock-id and type are not new either:
-zl3073x registers all its channels as PPS when the firmware has no
-dpll-types.
-
-So I would keep the series as it is and leave a device-id-get key for
-later, when Vadim, Jiri or a user ask for one.
-
-Vadim, Jiri, is finding the muxes through their pins fine with you?
-
-Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
-to 'linked-pin'.
-
-Thanks,
-Ivan
+> ---
+> changes in v14
+>   - No change
+> changes in v13
+>   - No change
+> changes in v12
+>   - No change
+> changes in v11
+>   - Made the changes to phy core into a separate patch. Previously
+>     changes were in a patch that also had vendor code changes.
+>   - Documentation in the comments section is made accurate.
+> changes in v10
+>   - No change
+> changes in v9
+>   - replaced "fixed_speed" with "no_speed" for the API.
+>   - Improved the comments to be specific about not setting the
+>     speed.
+> changes in v8
+>   - No code change. Changes were in two different patches.
+>     Merged into one.
+> changes in v7
+>   - No change
+> changes in v6
+>   - No change
+> changes in v5
+>   - No change
+> changes in v4
+>   - Moved the onsemi implementation to a new, genphy API to
+>     make it vendor agnostic.
+> changes in v3
+>   - Added loopback functionality for onsemi's PHY driver
+>   - First patch
+> ---
+>  drivers/net/phy/phy_device.c | 24 ++++++++++++++++++++++++
+>  include/linux/phy.h          |  2 ++
+>  2 files changed, 26 insertions(+)
+> 
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 4730105b15f1..1ce1aeffd046 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+> @@ -2944,6 +2944,30 @@ int genphy_resume(struct phy_device *phydev)
+>  }
+>  EXPORT_SYMBOL(genphy_resume);
+>  
+> +/**
+> + * genphy_loopback_no_speed - Enable or disable PHY loopback, speed unchanged
+> + * @phydev: The phy_device struct
+> + * @enable: Flag to enable or disable the PHY level loopback.
+> + * @speed: Speed setting. Not supported: -EOPNOTSUPP is returned if it is
+> + *         non-zero when enabling loopback. Ignored when disabling.
+> + *
+> + * Description: Only BMCR_LOOPBACK is modified. It fails with -EOPNOTSUPP if
+> + * @speed is non-zero when enabling loopback, or with the error from the
+> + * BMCR access.
+> + *
+> + * Returns: 0 if successful, negative error code on failure.
+> + */
+> +int genphy_loopback_no_speed(struct phy_device *phydev, bool enable,
+> +			     int speed)
+> +{
+> +	if (enable && speed)
+> +		return -EOPNOTSUPP;
+> +
+> +	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
+> +			  enable ? BMCR_LOOPBACK : 0);
+> +}
+> +EXPORT_SYMBOL(genphy_loopback_no_speed);
+> +
+>  int genphy_loopback(struct phy_device *phydev, bool enable, int speed)
+>  {
+>  	if (enable) {
+> diff --git a/include/linux/phy.h b/include/linux/phy.h
+> index f1b1ad1dd82f..38a60ad4f68e 100644
+> --- a/include/linux/phy.h
+> +++ b/include/linux/phy.h
+> @@ -2318,6 +2318,8 @@ int genphy_read_status(struct phy_device *phydev);
+>  int genphy_read_master_slave(struct phy_device *phydev);
+>  int genphy_suspend(struct phy_device *phydev);
+>  int genphy_resume(struct phy_device *phydev);
+> +int genphy_loopback_no_speed(struct phy_device *phydev, bool enable,
+> +			     int speed);
+>  int genphy_loopback(struct phy_device *phydev, bool enable, int speed);
+>  int genphy_soft_reset(struct phy_device *phydev);
+>  irqreturn_t genphy_handle_interrupt_no_ack(struct phy_device *phydev);
+> 
 
