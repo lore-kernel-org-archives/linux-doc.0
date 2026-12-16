@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407489;
-	b=gvF7uo9L0fftBwZP1ZVZlPKbc6/1QuMQdP5jXlPaOgU93PYh12mu75apGlOZBR0Mk+Y3
-	 rw1SYnwE25Jknt9wsnzr8zoQLijx0zO8y8bzky8FNgFodZe1X3fjRh/JkNw6Fsb+uBpQc
-	 z0igCQ6u8c6KGk7W/Y4Nty0Q2XK0r7VPgQtVB0FnEohAYymrV+vOcXo8XVCHDPyRvLk8e
-	 M0+smvEskJWripqg+UzuFnflw6AfyIwvfv5dbHxkpLo2kpX7zZIScjkY9Kn6U70ggT7a7
-	 uVYRJ/2qjcIU2oXXXha70uJ6NnWYV1dhPKWqLzq7tghIamHrQ4D/snnPa8M6DeYYEcw==
+	t=1797407811;
+	b=lmTjkP0XxKmPDaAm2mbAO5DncJhjl0E+OaFbAWCB3It3dg8nAluwnMphIgMzzWGUunMa
+	 43+HiO002dUEkQ/5Z8i2WLe2Zl9Q9EC2kTTzqfUtfG14SxGguo+dJeYUM2k1i0ofnPS7j
+	 HUF8FzQduD9dR+IardaElsHLv4MEoCXhZ8iTVPSDPd0C2BEdSHZA/FKKVCXPLpUaTxqzc
+	 VItOjrf0J91nrfPY24zMuA3pCrCkqzt5dqOhN1FWoLJCwclegHStR8jPlR3RpN1Gvs+ki
+	 bwgFNgxJ7sszxQ/PRPNNbuPXQ1P6o6FAnDP4Z201XdKIwOyV+7g1KsJwBFLn27AuAUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407489;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=8S9TFxrXFtMuvwFmotKY2hLFoGfH8XHwJ2ynRK7N+9c=;
-	b=RN4+ks4jXD1YRia18K3Ps7CzJInPz+6R9z8XnQQyGylHHwUS0Qu0IZSc5PeDIHH+G5n4
-	 vqOgV4Ubwo7/G+iZmcPCXwLMH5VQVpKWIVIF3x+absJhp204xKma6Ob0cfY/oCeJ7e+yD
-	 G/pcGLVpiCK0EfqE+59o2in5wiErB4MvERPLFaX8eoTenqpl0e1NZlDw2QQCtoT9nOYED
-	 Bf/TZW6OHnlepK5NQQHIUhO/mn5hC6zgPxKjz0z4ykwlkV0JiG9TAKoBy5u8J0y76igzL
-	 o8ZXrx6D3UDahbSQhMpQu+WoQcoR77XX1d5cm3CuXULAtRPD8lD8Oyqn70LZIduIn4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407811;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=;
+	b=XWCL/YXnxl4wL2KU/mocaOevl8uOX8XU7fpeGpP5VhlYHN24eHvYaxCwAJWncA++S3Te
+	 0EEbhQa8HM7GUmtD3J8RcjYxXg6nL+13X50/sNqPm/nyP4+XjKlDTHuqj/Gir7q/lndUS
+	 lxsXVvjY3lv+8cuNPINy0z5jPFrWoo3ALF+Tl4InnVJyEt/nsXMVF2hKduByL3Ol9uG1E
+	 7pqGhNXGt9C4ux1k3eVIp8838AkgM3FZ4tVXeasO4aHLjas3TenhUa6e0CpVgSCGuVolc
+	 /KQ+jTFqBUuwhUDUuRA1Co3xWiZllY/sK/aYAHMwJATDYhbd8yIrcOr6zxpZcgUEd2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OISofZGl;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFBB606A31D
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 07:51:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFBB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B82C606A327;
+	Wed, 16 Dec 2026 07:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B82C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OISofZGl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797407487;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8S9TFxrXFtMuvwFmotKY2hLFoGfH8XHwJ2ynRK7N+9c=;
-	b=OISofZGlGioDDPO3u/So2Or4r440j2dwPSGgrX+jRoqejanVyMsouLm0ChH2EA7Y2EEf5Q
-	A8nuz32PzkNEdBqp8Xkm+EYwVS/BLjokuyGsVg+gok6Q9KjbfYmyFqhtTaM22k9pN00x34
-	TWULEzj6x0OkfvqSEIENSDcfhz2fhZU=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-444-bPA6WVo7Nm2zOlyKG16uXw-1; Wed,
- 16 Dec 2026 07:51:21 +0000
-X-MC-Unique: bPA6WVo7Nm2zOlyKG16uXw-1
-X-Mimecast-MFC-AGG-ID: bPA6WVo7Nm2zOlyKG16uXw_1797407479
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A59871956088;
-	Wed, 16 Dec 2026 07:51:18 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 510C8180034C;
-	Wed, 16 Dec 2026 07:51:13 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Petr Oros <poros@redhat.com>,
-	netdev@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=; b=HJLNjl5e7XwfVf5hjBx4I4a3jp
+	P/W2mScBDcKED3+J097CSos2kWiKfKEPtdTxWwvUMboAFTlDJRKHeFgExDB1vd/dwbRLNcnmFeDLi
+	+AT/16wi8ZsOk6sYV1Kc7MPajt+seyfjmGlGRfrDnVcrR9iP7CtbRE5EkHu31QiHQTNJi1PzKFLv2
+	IRTBM0HnHetGJB2ALtVOdIN6XY8EHVtYWlPREhVnDZyVGmnE33qKMpc9pzx7IbAEArQ96m9Jv2eRs
+	1iVvaq8sgJ7RYr4siWL0LYFZr9eJymhJ1LpQmGDKHdCYY9y+3zxeRsVKdwCXrpNKHq39oGCoujc6Z
+	DYvTYw+A==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdjsK-00000006IK0-0lgl;
+	Wed, 16 Dec 2026 07:56:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id ED951300462; Wed, 16 Dec 2026 08:56:33 +0100 (CET)
+Date: Wed, 16 Dec 2026 08:56:33 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
-Date: Wed, 16 Dec 2026 08:51:06 +0100
-Message-ID: <20261216075109.3546801-1-poros@redhat.com>
-In-Reply-To: <willemb.29c24fa1ebc7f@google.com>
-References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com> <20261215095452.3030986-5-poros@redhat.com> <willemb.29c24fa1ebc7f@google.com>
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261216075633.GE2160990@noisy.programming.kicks-ass.net>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
+ <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+ <20261215141556.TA42_0KW@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,25 +99,45 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215141556.TA42_0KW@linutronix.de>
 
-On Tue, 15 Dec 2026 20:32:58 -0500, Willem de Bruijn wrote:
-> The only concern with this is that until now this requires two hardware
-> devices, while this series opens it up to pure software. And with that
-> no doubt to syzkaller reports.
+On Tue, Dec 15, 2026 at 03:15:56PM +0100, Sebastian Andrzej Siewior wrote:
+> On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
+> > On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
+> > 
+> > > > 
+> > > > I am all for it if the interface suits everyone. Not sure if we want to
+> > > > move both interfaces at once or one after the other. But they look
+> > > > reasonable enough to pick them for the v8.
+> > > 
+> > > Not sure either. Would be nice to hear what Peter and others think about
+> > > it.
+> > 
+> > I wanted to sit on the debugfs interface until we get that whole
+> > rt-on-deadline-server thing sorted. By then we'll hopefully have a
+> > better idea of what our interface requirements actually are.
+> 
+> What do you mean by that? Don't we have this already as the fair-server
+> or do I miss something?
 
-Agreed, that is the part that changes. With this series alone it still
-takes one hardware device. Two dpllsim instances cannot share a clock
-id, the second live write fails with EEXIST, and every other DPLL
-driver in the tree needs its hardware. It turns into pure software with
-the netdevsim support of the follow-up series, which is the combination
-I ran.
+That all lives in /debugfs and is per cpu. This is one global control
+and then we get cgroup controls that are looking to be a single file
+where you can write granular (read per-cpu) or global things into.
+Something we can probably use for the fair/ext servers too.
 
-> I'm not opposed to a small follow-up to avoid a full respin just for this.
-> WDYT?
+It would be nice; if we're going to break things (like moving procfs to
+sysfs will be) to make sure they're all aligned.
 
-A follow-up works for me, thank you. I will send the "depends on m"
-line for dpllsim as soon as the series is in, so that it is there
-before the netdevsim patches.
+Also, at this point I'm not sure what remains of the global setting
+beyond perhaps disabling bandwidth control entirely -- ideally we'd get
+rid of that option and limit it to inside a server.
 
+This then completely removes the need for this global knob.
+
+Anyway, once we have all the pieces in place, we should look at what the
+full interface actually should look like.
+
+Have all the various server controls take the same format; remove
+redundant settings, etc.
