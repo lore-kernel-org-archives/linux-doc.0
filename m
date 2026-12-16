@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402082;
-	b=ROPj0EwG1GZVYq/xB2iZaBquF1vQtfsLw9XhHkHK3cYUNPRP6lbQ1bj36fXcLYyJW3gG
-	 RoB9lBKmo3G5hg/Q2/WnsECiJyo04xKJ39OClb/4cnnRszqN6guw147Q4TZAomRAFbbmF
-	 PKpYPeA4RP//O4m3mtCbe4Citt7W5G5RQ+c4DYE8CZlBqG6IN7HMux4EYTU9SVKxxwpA9
-	 hycrRIrL5HgdaTHoLFPtkJkeknnmgpvRReVIylSAp+TQ7lVv4uiw9gzoYDciyO4d5LnEU
-	 DN3lQFb8oqTXxYbvNSelZUeHEO97KvNJnR0xHRNTlIk06c1/R9+TYduCjX5eZ8QUcNQ==
+	t=1797402084;
+	b=KytLjf+pw2m749ghxVuhEC1vWa0I/55CDfvdOROvpOXeBzG9ezaoG16bRFYIv7rsaOfw
+	 1/xhuaGGYbqvGQUtg0kdCbiFfef188xfkf72MIbZOEMGo4MPdvcwlCN4MgYG8d3ltA3Jy
+	 VEwXHiK4ImE5+gBszFJDY2CW9f9ODJGFlyM/wJVsI+ro2PVQdYiQV5BuisXaupOIYMFw+
+	 cHtXg/lZholxgeir00MqW52XzJ4DtJYWhRWOPR8sX8UhJ4lqX8SItTqgzQpllmMIH3sbk
+	 qQEKTChNoIpmHynmXmtVOr4Aa1LMs8xzSsS/rswXT0tYuLE1j2gy245b1zLPD5/3tZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402084;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
-	b=vI61Mffzh1WJfzc0G/fPdUfcu94C7l8IMqsv/hXljlqNGE/5RWMGy/ZQcmpuCNmknm2H
-	 /cZEx3ptIhSyYAd6UEYKk9eX52RwTV96ho6QWfPGQNCxMyDOM+EwKYxjbsdVIkjR9BUjG
-	 lkfLrDvrjbtGeXRsRgVdRMjbhedXMmBwZhgVxNFo3Hv4+nrIpjQSJkQoclaqxLNHliv4L
-	 a2XotzOEo/mld1NImSUjqTurDtIr0EZiYvCtQsMZfmT/zBPrOnLOjIe/aIeUbGfxqJ5hc
-	 7nR91QOtctt3q357VhclOcNMET+pmhUMHwX9Y21L0YKhLPhLr5zNBxsDEOuAcOqInFA==
+	bh=w3GmZoXzz1RBkIVXiUxs/+tH82llxQzpf1d/fHXlXzk=;
+	b=Cm72U8mVnIDL5If/JaNCrtqJe8gUxM1PHDsOyrn4K87F2ujDQYk/VvOspiTQpuzLGZe2
+	 md20OfjyXbDF81mmA81X6vKXpfG264QkQ9zU/gK+ixEt0uBlbl7xJcGKbF0gUTgminifS
+	 GMDurmypHtOAVyuAFhd9U0e2tDGBNG1MS6XGzdHq3LkFidi0IafvBQCmoN/af2rnHBo8N
+	 eFX13h2eaK/9/fFW3WWwsHvtR4Qa/GwHQRvDs3KsfIDY3MTi1LJrP3JA0/g9QCyciUUrR
+	 sp3lm1EYYneb0C5UPPMfQABGWh2kEFXOu61GFSxIFNI4PKNsc6TW/J1EllSeCFdg4ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0HM6UiC;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrWUOqUV;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C940C606A321
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C940C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70979606A326
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70979606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0HM6UiC
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1004029a91.3
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrWUOqUV
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1022776b3a.0
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797402081; x=1798006881; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797402084; x=1798006884; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
-        b=r0HM6UiCrtTI2f+VjU2KmE2K5orhwbg6xKb+MjXlz8lWHBs2MVXxzgfPuwsNfpB3xc
-         7ts8RxsoDjRQqQnkm5cYgrlyUHHgzAF3sQjjc+8wJ3pTDy1iYdRUZ7cCxxRJwGwQ5HT2
-         xRBUauFQHWUSgzEPOi5xTHBNyzkmxuoVtQdhq3vswFhaiewZSFMcp5ZkCfo/7FjxbHWY
-         mDKMn6H9PJvRRYxZosWPu4PKHTT23QVXGY8pU3TOZhVMS+VrFqcBGF7kXszgxfEyfpuW
-         +LxqJfs//CZnFI9GqrfPPYx5Q0W//rv3LP7s73Q8gaQO06Cb9XeRakRCN9eggU8WP5Kr
-         29zQ==
+        bh=w3GmZoXzz1RBkIVXiUxs/+tH82llxQzpf1d/fHXlXzk=;
+        b=GrWUOqUVQoKgktLPm8UoJzMbyvE/qNqvxXH+ktmC6bdsjHamMQ9nOq2vUU0j5Jw62+
+         EL1o2DPlHmbW+fHO6H98yYVwmMs7VI62Fpz2ELFSlSdMlhtYTwMw+54PPVx5u7+HxUJq
+         OmQajq99sYJpaMUsZZf5VwLJzJRPw6GaeC5iuNhdHyhBD3skOAztLWiODEiggWDuLJYR
+         vTjkWR5/DJM8IGQb8qvr3hjoiFDYrTctYaZEijM1SQKGBXZTnEWkZDuOjuQIwwEZdvOP
+         tfYz8sY5EM+hD/Wy1L4ShBgu5mjQSSi4PIN1WpwulDxZehzm2HalU1aER1zaJO+N8xnt
+         KP/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797402081; x=1798006881;
+        d=1e100.net; s=20260707; t=1797402084; x=1798006884;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
-        b=nwLnA6ev3c4bjaLhC06xFp1Qleqo6EnDFh8dR2CmvV0qI32kJQzMG67wcTGLehXez9
-         dmqZjfJfBMhkyKymd5sB3PQ8uY68iaVa1XlN05WT0CzYdmArweG7Aqf53630/Eb1zLeI
-         k5NjCCoHqgXgWYXlAQFfwcNhRiXsw1Y6JVATgQkHhRJurDFWJ0GBDhvsiAIrjC0jHPPk
-         MmeWm4FBpNOWRQDjXXfvDVR07vErcnPgeDA9mP7kRHaJTQsSgpeWlXO4lq7+1xgBFq6k
-         EMxSTAfxyfIQ22gzdPNrEEGd87nvrXNDulOSEBYNzwSUdBk/+KBjOkYpBn7JjE7BFrWP
-         edfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcj4QicVf+a8cs86v7sHmZlxxTL5R/qQrpZc8WUC9DW57O+enlGN47FIAsgAqKemV41Mf3A41yp/g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdFS+nUM9lYKAhsIKf1VVcRnO7dz7zZSL9zekj1Val4VSppkLf
-	1ru/L5G9oLmtzLIL/qOJS4GN/xSRnra+OVIKo/NtNHiKU4isEvZGjf28
-X-Gm-Gg: AZFdTZfyt2ficq5hXzXPwtVQ0x38uXDQjat4rZJ7t0fTEZrdHG3i5VjCQeT0BB/6QMw
-	bOQUsvphYIBDsj6lzIyLbaZYI5fSPa4t+fLBQsb57zOz2CDdSNFRaQGOAP96e0av/Qf7eJgvtcM
-	im4suz+RMMo/0vVvO42bkxr0+eIDQQFO+QI7SlC/yT+aQmZegJTCndHkZaZYCGLt9KMFaLJ73/R
-	sliucZpczp/6vCQaR/QPX/qn1l+t/D2jPnJkuYTzrf6TAartJDLiO0/+wZ/86WKq/FEFXhsx+HQ
-	qOua+GioYf9jNTd8D637/1P3TyR2KP2pWCbxTulBNxcEdXH/7bNxQUvxbeGwgDTY0J3Pfz7G/bX
-	TT4JWOhs8MSgwYQ2DYvCHZ2A06+2MTtWy7GlqiZzQRmFI7jRnnbrazDIAz/fOpRv8T6nzUCckSc
-	7Tlq1QcTWG01kgqSrbEA0AKaF2PjIg03xm4UGTO9C1HW6mfzOERCaQDm2sRqvBKDKOidud1fo8R
-	fDZK3o9ZgBUYYYmUTgI1QltMd6yFTqfhhwvZtNZysFjO5z3Cq0EEFldfu5vVIrBFUWjf0tzy9Hv
-	mSCHBbDnj/4cXOyHsXDXqgYfLQfkD6C6DTmWRFz1+xsu0zfBqxrQras66nfqyvQ6kjuDaffIUFq
-	uir328I/c
-X-Received: by 2002:a17:90a:1596:b0:3b9:461a:788a with SMTP id 98e67ed59e1d1-3b9461a7c4fmr1224929a91.41.1797402080944;
-        Tue, 15 Dec 2026 22:21:20 -0800 (PST)
+        bh=w3GmZoXzz1RBkIVXiUxs/+tH82llxQzpf1d/fHXlXzk=;
+        b=V/wevB3uqj/KcNkjeQQR3zO4qquA6jOyT/g3LQuoVJwYGH03BnsuFVQq/CvOz5GUiH
+         Qr4JP3wqa7R0Yy/+rlzX6x+iiFHVAtw2oqsnRKqoVnF/4rRBHNzr2ItIImd6wdt0grHc
+         aqm7U9WuLOL5P1OM8/eq5g5bMbaoaoumrbJt05Cpw+WnflBJ/Z9vmERf+xIvnTKJh0oJ
+         z6m193CtTgDw59hcPh/MmTE6z1Hkek4nnQH9ZmF7d/VCdimTHZl+VDF4rAo2ouZ+zrbB
+         AdA3IGOSzbKy8SZQpMqTMEp1p5wp9gib5qpQk9fHH54ydGu5R9McO8ATpsoVcyHMaJTj
+         e4bg==
+X-Forwarded-Encrypted: i=1; AL+hErG7GNlCDcIfI+YEBOcChPSQr406hglh0dR1b3Q/mpjecHU8pWh+vM8ouoVZizV1QMJH/dLqR/w1QcM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUoQLCAeB5LA5h1QcfYGiilddxbXIprcftyKLfEfrgXcOjFQd4
+	C2kyfYGaFPiqIeOaiZ6oajZL5vFP5xV/P9iQeDHtD/fjImB+nyZbIlJd
+X-Gm-Gg: AZFdTZde0zT3q6TI8D6VZSHN/0GRAAh25IF+bngOIHrnYktsVjNOOqPGBgNdn7j59Pg
+	/IHUhNYrwTxLd4nxollN5tT9JQ68DF4xjzlaY0EXKUH37h8DDhlUlixOqA3tt9fjnuLJu0G1Mw3
+	Bm3Ats3x5y5GSC2YDPKrY8Gf2d2JlVeW7KKqM7lHPZD/p1KJ5DKLEPnpir8D2dkvnAFVicWcOu4
+	mem4YNYx5U5JBs1Af2wsv63FdihBeZpzxhmWelSLvnJ8mSKltzgBcs7yRP2cV0a4JPUCnOjMJeZ
+	RKAt7vMqvjUVolMEEZ8c7e7a0/ubUPESXNet05+JqHktwjXr5KOJBCtKHx1+leJG3+Hk+6W+haT
+	keu1OxOjF4SGC7AzfJ66WZIW7idOyRPt0lzDNup7Q+JHQEsbAsIxjtT0US1r0MWiCF9m9n/3nLL
+	h2BEV3UZI5Kye150iVR3TdX5RiKtcGYqXnldM4fnwNlGUUNDk7l4mZ+40bZI8UtLgfOlnWOcj08
+	vMJudMhR0C9OBU6Ldl5BwSW+/wJiTI/7XoFXutlM3HYKICTY5AQb9XRZpyojnCQgPUHkqbNgg3E
+	9g15FNwqObr6aJjc9NUfkH0Gn2wJ6NhpXbffIOtYH53R9Ovf7+4k4Kz7pS57Kr9YwCxSY0OE5hy
+	rXukd+PbU
+X-Received: by 2002:a05:6a00:9a4:b0:878:34d7:697b with SMTP id d2e1a72fcca58-8f0a3133378mr1018397b3a.41.1797402083686;
+        Tue, 15 Dec 2026 22:21:23 -0800 (PST)
 Received: from localhost.localdomain ([2001:e68:82c4:9c00:d8:9b5:ffe9:bbe0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.18
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 22:21:20 -0800 (PST)
+        Tue, 15 Dec 2026 22:21:23 -0800 (PST)
 From: Daniel Syauqi <syauqicode@gmail.com>
 To: Jonathan Corbet <corbet@lwn.net>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
@@ -86,9 +86,9 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] docs: kdoc: parse_data_structs: fix undefined name in exception messages
-Date: Wed, 16 Dec 2026 14:21:09 +0800
-Message-ID: <20261216062112.72213-2-syauqicode@gmail.com>
+Subject: [PATCH 2/4] docs: c_lex: fix error report for bracket back-references
+Date: Wed, 16 Dec 2026 14:21:10 +0800
+Message-ID: <20261216062112.72213-3-syauqicode@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216062112.72213-1-syauqicode@gmail.com>
 References: <20261216062112.72213-1-syauqicode@gmail.com>
@@ -103,55 +103,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-apply_exceptions() reports problems with the exceptions file as
-"{name}:{ln}: ...", but name is a local variable of read_exceptions().
-Since the two stages were split, any of these messages raises
-NameError instead of being printed.
+CTokenArgs.groups() tries to log an error when a back-reference such
+as \1 is used on a match delimited by square brackets. CTokenArgs has
+no log attribute and sub_str is not defined in groups(), so this path
+raises AttributeError instead of reporting the problem.
 
-This also affects the warning for a replace rule whose symbol is not
-found in the header. Instead of printing the warning and continuing,
-parse-headers.py and the kernel-include Sphinx extension crash, for
-example when a uAPI header stops defining a symbol that its
-.rst.exceptions file still names.
+Use the module logger and self.sub_str, as the error at the end of the
+same method already does.
 
-Keep the exceptions file name on the parser and use it in
-apply_exceptions().
-
-Fixes: 9e4173432eec ("tools: docs: parse_data_structs: make process_exceptions two stages")
+Fixes: 9aaeb817ef4f ("docs: c_lex: properly implement a sub() method for CMatch")
 Signed-off-by: Daniel Syauqi <syauqicode@gmail.com>
 ---
- tools/lib/python/kdoc/parse_data_structs.py | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/lib/python/kdoc/c_lex.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/lib/python/kdoc/parse_data_structs.py b/tools/lib/python/kdoc/parse_data_structs.py
-index 9941cd19032..7d10088d741 100755
---- a/tools/lib/python/kdoc/parse_data_structs.py
-+++ b/tools/lib/python/kdoc/parse_data_structs.py
-@@ -157,6 +157,7 @@ class ParseDataStructs:
-         self.namespace = None
-         self.ignore = []
-         self.replace = []
-+        self.exceptions_name = None
+diff --git a/tools/lib/python/kdoc/c_lex.py b/tools/lib/python/kdoc/c_lex.py
+index efbc23c01ab..aeba72cd6c2 100644
+--- a/tools/lib/python/kdoc/c_lex.py
++++ b/tools/lib/python/kdoc/c_lex.py
+@@ -411,7 +411,7 @@ class CTokenArgs:
+                 elif tok.value == "(":
+                     delim = ","
+                 else:
+-                    self.log.error(fr"Can't handle \1..\n on {sub_str}")
++                    log.error(fr"Can't handle \1..\n on {self.sub_str}")
  
-         for symbol_type in self.DEF_SYMBOL_TYPES:
-             self.symbols[symbol_type] = {}
-@@ -170,6 +171,7 @@ class ParseDataStructs:
-             return
- 
-         name = os.path.basename(fname)
-+        self.exceptions_name = name
- 
-         with open(fname, "r", encoding="utf-8", errors="backslashreplace") as f:
-             for ln, line in enumerate(f):
-@@ -204,6 +206,8 @@ class ParseDataStructs:
-         Process exceptions file with rules to ignore or replace references.
-         """
- 
-+        name = self.exceptions_name
-+
-         # Handle ignore rules
-         for ln, c_type, symbol in self.ignore:
-             if c_type not in self.DEF_SYMBOL_TYPES:
+                 level = tok.level
+                 break
 -- 
 2.47.3
 
