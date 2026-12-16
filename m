@@ -1,68 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428009;
-	b=cZbo/t79eA8xBQrjAnmGj0ME9sK0Rv6h2Ah961Aqj2Ksf9eoAWxuocNEVzdXKBXkuvJI
-	 JZSWUhps4Pa0WCqKxAGu2L7jYY/1Ys1zv2dQWwxU7VeefiMsZhGEEQtoFmjtwSpAIKzi0
-	 4p7yeIptBIsCLFcT+vfigAXaJ9P419naoNGrjwy5NwWz1dByLdRswp4oopTAcQ4tJEb1r
-	 avITnjcYf3inXcNBgbnVoJhk420KFFvlggW70J6uUIyGlJc5zeHANqPEqed3cPq1J/MNS
-	 ncpbXYFvVPuCXJtrcwA89L6PXJlJrbwBXK/gQS8ec0kV++G37B8UetpMDbtTSM8r/8Q==
+	t=1797428227;
+	b=0k7p1q4d/XeU45LnEMHtS93DAJ3u1GtbuMFenEsKbTGkLNvByeHJH5fQw0SS3DPWGQ/t
+	 negXd+0NswBN7sikMr+Ao/lURNl3rwVVQFC5SaLwMThyq+BNcZuvkgPQzqmwdffCSE31q
+	 APHy0mq6RRW3Lp6FIozB38Ws3ECwfrQ94ULJiFLE5a1MRtj0u07EibXJnVimFdsJHjh/D
+	 zcZOjvRtD/LmjRhzgueL3zMG01iQbI5Poc8A0n8XX6XXRhN3exFVqZJOaIGqJoIzGk8jP
+	 BN21sb2zFtBBUUWUh53JvT3MZquwSFYd6CVLbad1CPhPLPvxQgfMtdMShaE7jBInRsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428009;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=d60Kv1Oniivt2tpMlBep6HnNAlRRrtac/WZ5WjMuhmA=;
-	b=scWfGFiD4rprrhTizqWEFu4dUGIsJ0/4x4IgWlq4/K+nrWhkmb3m9HPtQSUNKI6h4Vzt
-	 1yDd4BBOf2dGq/1eBgTHkO8WDMVgc3gdR9yAXsj4pA+qk9V4Yiuq7rtVraymj2T60nKyc
-	 3SmamVegeql4r+Y+mdKgacUmcSf0k8I9WaDdf1hqz4keZClFR/38V/82xzUWFsywtXKuB
-	 9mOrELX4jFLGdMJATH9tHXt4/qsmlZ0+q99by24RMp9meK3pbQCWOO3dfXHuFr5EmUD1U
-	 OabPXXM/0JdhRJ28e3cqDySnr0Jy4W6Q8rscaVlol9+Ts4JfjIBzbv5psUrMLwt0HBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428227;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=;
+	b=jemja4XNNCP4nw4C33Ql9Xbdi3CTgxCTQtji29lKOP/JW1ohKopWkyd59fG6y6HWYnCe
+	 ocVq2FwxUzJ3uTXmUxEzOx2nwYlKhs2t7FGciZU3Qd1ZQd0NWOCBVvzcv9JmEo2C0PhNX
+	 KgOTWdcqOie30LgbTWm6dpuD72EcefalKtvtbQvZC2fDgrfk0zK65gbVKz3/ypLH5E7UH
+	 ME6Shy4X+koE9RPsgYq3KbhKCBAEqhw/CMrIoP9KiyeOyaGy3+XMMmxHNnmqE4PGX6Ik6
+	 jDGitxHjxtFXCSj1gynFUVOYBACEj9z0I6MeXslfKnhInVfVzVj3OMVEL7EUXj+Ui1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=scnBXLRg;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=none header.from=benboeckel.net;
+	spf=pass smtp.mailfrom=benboeckel.net;
+	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=JEx6atHQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ypBVza2z;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AF4606A31D;
-	Wed, 16 Dec 2026 13:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AF4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD51606A320
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 13:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD51606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=scnBXLRg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=d60Kv1Oniivt2tpMlBep6HnNAlRRrtac/WZ5WjMuhmA=; b=scnBXLRgpTft8haeMB/nEqXJzg
-	5EkcRFJZUYATbDA2vOZygP2+F0oRbJe0j24pT3hU+1qeP23gkCFz528515sAR8ePKSKPGCE3e7+5h
-	h5uMg0KoFnRQr+J7s5824bwCDbsg07VL6h6882+BlIg9nSIjjv4vUS+ED8zcO1rPNmCo=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdp89-005Us0-8B; Wed, 16 Dec 2026 14:33:17 +0100
-Date: Wed, 16 Dec 2026 14:33:17 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=JEx6atHQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ypBVza2z
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 7A75514001F2
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:37:05 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Wed, 16 Dec 2026 08:37:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1797428224;
+	 x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=; b=
+	JEx6atHQINEJdUQqiImuUXirWYI+T6A4UZEGcON8XvN6INSligvm3mUB5J8HZzEM
+	I45SnfMqqTQJQa7nyXPlv1jSKK26NVQ9vVYMhVsljU/rviC+4L+3MLd2n4X9hGqO
+	foLzPL9AOEbviNa+t72y5w4tCrUhQoD2PWbEnifXOZqFpNOHLPxxq9Wn0T8IA8er
+	vFm+8O+QSBzD3X3h8i0+nJh40fIt20Ix7qL2l7R4T7Vm+Icdqm+GRmifoy+Nf+lU
+	0aRIMu/IcA1oIB2/2xRQrIiDf9jJbEaBfyglQtQ6FU5XcElgu7wr6X/iAjDiPrPv
+	xUzNh6Y5PAy59gdFkkxqaA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797428224; x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3
+	byD6/ajoeOzMPWo=; b=ypBVza2z1ePNdkc0OfxsUe8fcAapIECkWrTR6LWMGD1s
+	TlUELFUAwOIFPdoYVufGAIjYZP1HZySZXROaxr8J2cUBAep9beRqNdlnEMT21n/3
+	wMYoRa2HbL8IB3okpr5crpBwb+3AtO31x689Er3uemQQp3wODQdyMW7L4TJ0Aw2s
+	1uBpCUEBG0aNRp0Uug5eyv32TVrg0CtuWNWMlqynoObCd662SACHwqEpHLJBPQC6
+	bYp02sY99J6nS+Q78jy5mdawFiceryaz83XZ2RcRGF1dfjkgayn12vImNyGVf3E8
+	Nb8JmyI5p81qCIGCx+jikqCl+GYn3eDD+0YOma/Z5w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=benboeckel.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797428224; d=benboeckel.net;
+	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:ohRlc/zLKhzDHucRgqCvQjpbc6PT3xhrFolh6+frQONqCKx
+	ZbpowzGzo4W6o42YAxvnDHkv+lZtOoOhYjXyphaJ45r/Ek54cozN88oMLBp9r0cm
+	b11nV5dcGCy/u0zAxjkPYrNk5iUONuAmyOhXG3Au/GY7zHT2DnVYLJ6Hccvz9vno
+	Ehqmu5HWmPOP5S8fxNgH7+Nurf3HrXYjhZS4fQGK4fYsWX2Nk7tLxG1kje6SPiVA
+	cCRIXmbjb7v1g5zICyIIX2bXbXkaYScN9X8b5FWColONt20wlATv4Q99REIs7RdA
+	aF8WNcuJz/EFaVWkwWUHcpw9kSsqkBmHrBHneXQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,reply-to,subject,
+	to,user-agent;
+Message-Instance: m=1; h=sha256:Wn8E7FDCexQ4azqmn3i4Qr15ytU+p9SGYWqMZHQQugw=:CPCb9MF01VXYGICllHY7vk9ExmENf6M/W9jQg1fTKpI=;
+X-ME-Sender: <xms:_5MiayvBg_fh6Jo-42krBtyidgSa5ipGF-UVgb4J3gyKmZwFO_FD1g>
+    <xme:_5Mia13LvHN2OSTBgzJ1ry99psnlngaQx-7O7YeMZxJGGiF_pk5NmTAz-HEyDHm7-
+    EE15DltrWYbfgNzEf1VZwy8hievinPPi_1HA_3re_bOCvnRXBtowTtgKg>
+X-ME-Received: <xmr:_5Mia5zdP4HA45eXoV3XRirEvAiQOoO-O_78Oge5pbsdcifcrtnX3Ia4_w>
+X-ME-Proxy-Cause: dmFkZTEvELWZDRx8sweyYU0ItI2DTDK6z/qgop1Fmt/zb1RZkVX+qt5S5hYzzYtVbGLVS6
+    f405KkX9PliHnIHxbjMqrMEhWhBc+PlSlBRLsELCDgGcOUSmdM7YbKGd7fdZE47z3HKCF7
+    VGbNNcvZUcKZyvnByJgz+j2+ObEKkKFXun+4FhE41JSZmYr8XB4NrfwewlPKdrQrQJNuLK
+    Xb+dbJZnm/Io21rwjgFOFBAb8j09SvJ+iWjyxXP4iBwlj7wGxGVRjVv26Qm8QFBJIcle7y
+    hY+qqlhsk3Mm9CJbI2aWIoAk7Oa6b22aX3sJejI4yZzxwSB93s+7nEYIWBzQiahpVX5jav
+    ruAVGO61H+RRMgBeALIcahSRWUnxBGede91Zoxo1A0UD5KEdng8eY33B7BplyugEh+V5Nx
+    gA2K1i/0rblGRcNN3jfXZG8reTOO3sBV26izrYbe6HurCy7RBuLb7KUsPFylt8UY3F0rtj
+    HePtuADLilT6xzdmbhgDA9F2cqKAS2BWNP2+KZY3vZ3Q6ujllge1yFUMiZ+kPBgh2f8Y6C
+    isFtG83EpH7CZW5fZdIcEFbKQH2vh7mKSsecyuFhiC/sRJEcMg3HHjWII9s7QwVuxToeko
+    VIMYsFl9Vo0ayQneeQOoirN9zme2k3RAIF+qhxIgVgbXhAikpu9SNi0yIdIg
+X-ME-Proxy: <xmx:_5MiawUad72KEJMXGw14-O2jaS9CtpDoDB1HWtNd2-kObKHNVElTTg>
+    <xmx:_5Mia7CzfAlcwtRUmFD3aLqBEGZuDOzfpSGbImmdGvpHfcmzo_PJRQ>
+    <xmx:_5Miax5W1yPHkGQnI2gn9Yfe6b9457dWNB8wcNdAuQ4yhm4Djy8gPA>
+    <xmx:_5Mia3uscKAFNKGXO6ZRmnsmUe4NXb6d4OXBUJWLNC_3SlEEOsKJng>
+    <xmx:AJQia_7fxTfxkXfqOqeMo3nt2EvbMTc7hRl8knUuTeorYI_BeNRwFfE9>
+Feedback-ID: iffc1478b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 08:37:03 -0500 (EST)
+Date: Wed, 16 Dec 2026 08:37:00 -0500
+From: Ben Boeckel <me@benboeckel.net>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v7 3/3] net: phy: acx00: report receive
- statistics
-Message-ID: <8454f306-8224-49fe-83a3-e30460462090@lunn.ch>
-References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
- <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 04/11] Documentation/security/keys: fixup function name
+Message-ID: <ayKT_NCVXxqha0_5@rotor.lan>
+Reply-To: list.lkml.keyrings@me.benboeckel.net
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,51 +136,35 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+In-Reply-To: <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-> +static int __acx00_ephy_update_stats(struct phy_device *phydev)
-> +{
-> +	struct acx00_ephy_priv *priv = phydev->priv;
-> +	u32 counts[ACX00_NUM_STATS];
-> +	ktime_t start;
-> +	ktime_t now;
-> +	int oldpage;
-> +	int valid;
-> +	int i;
-> +
-> +	lockdep_assert_held(&priv->state_lock);
-> +
-> +	if (!priv->stats_active)
-> +		return 0;
-> +
-> +	start = ktime_get_boottime();
-> +	oldpage = phy_select_page(phydev, ACX00_PAGE_9);
-> +	if (oldpage < 0)
-> +		return phy_restore_page(phydev, oldpage, oldpage);
-
-I guess this is LLM induced. You should consider that
-phy_select_page() either works, or it does not. In general in Linux,
-if a function fails, it should clean up before returning. So either
-the new page is selected, or the old page is selected and there is an
-error. Just return the error.
-
-The LLM currently does not understand fatal errors, there is no
-recovery, the hardware is dead, which if phy_select_page() fails is
-what has happened.
-
-In general, don't make the code more complex trying to read with
-phy/mdio read/write errors. If it happens, the hardware is dead, there
-is nothing you can do other than return the error.
-
->  {
->  	lockdep_assert_held(&priv->state_lock);
+On Wed, Dec 16, 2026 at 13:04:04 +0100, Hannes Reinecke wrote:
+> The function is called 'key_validate()', not 'validate_key()'.
+> 
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> ---
+>  Documentation/security/keys/core.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+> @@ -1306,7 +1306,7 @@ payload contents" for more information.
 >  
-> +	/* Even a failed power-off can have reset the hardware counter. */
-> +	priv->stats_active = false;
-> +	priv->stats_valid = 0;
+>   *  To check the validity of a key, this function can be called::
+>  
+> -	int validate_key(struct key *key);
+> +	int key_validate(struct key *key);
+>  
+>      This checks that the key in question hasn't expired or and hasn't been
+>      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
 
-How can a power off fail, in a non fatal way?
+It seems my prior review tag was dropped or missed:
 
-	Andrew
+Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
+
+--Ben
