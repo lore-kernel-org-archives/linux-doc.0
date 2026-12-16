@@ -1,64 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434073;
-	b=ODzl9V+l7EsM1omgRAzP1Bn/ZwKcxHDRcWnISWH5gH427Pi9B7ew7AYJY50S8CaioeUx
-	 +GVv8Z/yAooubYmyWUv8fvyrsIF34PBWsNnbS3EFMnYd0AHT+rHhcp9L1JIzNk7qQrjtu
-	 yX68QSzkIuBKrovCUt0d4WUHDsz7Y159l4yJH8fm4Ioy+gYnytvWfF81T10Fw504QXzcH
-	 ug5ufZYXEuJCz2g5STPErP9T6a5yE5fuMjGtfPJ2JmyWew3cGI6ZkF0HM2z3pctTKrazJ
-	 H2kv6Watn+U2b7RhUeKPgg4/mF5S6mYYX8eKPFnbfMgkrbULvaWuQ6yPtzn48WfjMlA==
+	t=1797434129;
+	b=kQdZJojKSePjbpJP7K4sXUN2yrsQUUnviB470IqKp7xmb48hjjbgKIZ3PN8/nmDC2idv
+	 Wk4yWpldvcSzHZNV51sxpcBMqbALXMfrD5OmkgTMqasMAE14sX+qCmTnW5VgEnmMlqC+l
+	 PzNjzV6rCQAZ5U95dx9BoKMKs4Q4nBhWzXyGAtgXGyzZPmBZswCVZbx/2CoKAlJHD0xyv
+	 fVl5qIBRFYQvLNk48CZ7iYO+oSdq2Pw3sDtqc89GL5C5HH07z3v29Ly8HgqflKVq63Vw1
+	 9KipMshAM6bPYYa69k79fDwfgnU8IUL4+u1KdMNfm2KmrYXaRWTp9fHutS7nrvFBfWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434073;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
-	b=mkUCy/1Gfi3dPMe3sZ5ccrpFzeqwhi8zd7BEXLxSMqo43RetcX1WDIGd09uHxEmngd/O
-	 RFN87TC9crfeuO94qMXbXZZ8BQZ05/fPLn1t913Obe9HilmgZQQqzTYmcWIBQ+YgQvvfw
-	 HmS3ZnVLTQ9PK4jFGZkg8/3hSm+x0maKY2Y4vooyzkud06vujdNxepb2zXxsG9KqZaWL+
-	 76Od1bR0g+LoMMMoZ7KwWqkz0FSQriGdTQUt1tgOuxD099I5FiUTQw+S6peh40eMUAASF
-	 k3HLQ1xpRiqQ8QENTHO8dZI+PMSuX5Q5M5gITWrtImGu2cRAXPjK+hSp4bQgztSG2Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434129;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=C7DlXr410j4NWoyfn/+HGYLGvRbfHRlZdQn4bliWigk=;
+	b=5Gt2lXGpjb4LYgmUTPgsH5ND6K4lAH5NqK969oGUCy0UpwvNiw+3LWNIaAE3ATXS6b85
+	 bwOIVMhpMucdDyFV8IJV1+HRbvi1q9stAkvrRoTzb8Qusdf6QK1oCHfNHXTE5zUjSNx4N
+	 5Q5+bl1WEDO1OkkyYNJy3Iwgb3CZBMyZyQsRwt3OMMmiuQ9XWXr/wqbCvfiiRhSFi8ygo
+	 94uvMZhBIk/L5Taem99e0UOldsH02qwgNyJmOsX7TmbRnFQftdHc6sg/upujwbgoRk8DG
+	 EsLj1RuYB6xISY6XzHueBp43zOhquFMIKpg/Yrp7x/5VxDf6Beq/IlkDZqF/cJDs7iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aJ5wTr/4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0dYrfn9;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C991606A31D;
-	Wed, 16 Dec 2026 15:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70403606A31D;
+	Wed, 16 Dec 2026 15:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70403606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ5wTr/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EC41F01565;
-	Wed, 16 Dec 2026 15:14:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434073;
-	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aJ5wTr/46j15kKJnUI4gGIgNuAtNxRaj/jj5Cq5vVPryT81E18DdYClBeYocuoiPR
-	 12a8tFdp7nDBwsGvEXCe74iWJlzUAlnU60uW+lQSuUMM59I6KvxAs7YJ6Ef+KYXRnO
-	 ZbTc8iAH9vb78THBGN56FejV2ak6IhJ6g8aWwdVgFz0sKunFcIaVD09zNY5LgSqLQa
-	 EF0s1QHH39rExw7r1K5I7zYhkHOT0CK4sqayonS7iMgdHNf5zk2vfaWa2QQMyNK9LD
-	 xC45+zBt0eSrZpnHOnFVUTruslZr17eSMwWh0Om4qx3Z+vDO86n3NxvZoli+m72xbD
-	 Ar8cS8WhWYSRQ==
-Date: Wed, 16 Dec 2026 15:14:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayKqwb6grRyYb9O2@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
- <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0dYrfn9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797434129; x=1828970129;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=C7DlXr410j4NWoyfn/+HGYLGvRbfHRlZdQn4bliWigk=;
+  b=C0dYrfn9O7StZeWO/oq56PCzTuA2Ziqy9VxxUz/tY3XnkZ55o5bfV3cN
+   OfRjqOZ252on1kIHud6j1ViZrGzJ5rbGfUVAxeWhuuMel3S53eMjv6eRw
+   9CT9du/siWM8QW+PS8VK/dugNMQhbSKoP+C9H7s+ReakfBON2GOP0rAy8
+   CVrBRZ8SylvtwHJ65y0/9AslsZRBC7+hPXheRk/lEq8fAFioWXGVLbEaC
+   GytldDbRvPPuYFwVgGFPqI3qo5OOaG3PczadBbz9aoMYP/cvyIYONe/0H
+   LewocS29NCmLP5VqdlifR+ZeIhkPJ9b8OawGxRR7iuBVd8aj8OlUrcA1Z
+   g==;
+X-CSE-ConnectionGUID: NZFVtYhGRl6Ob+IkwtJQNA==
+X-CSE-MsgGUID: TzrKGhyZR0+EBpG2WD5UjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6528159"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6528159"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:15:28 -0800
+X-CSE-ConnectionGUID: R2ADQuXvRb6cOrKI9PBBLg==
+X-CSE-MsgGUID: pnuYnHHVS92yTek8oy2CGA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17602725"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 16 Dec 2026 07:15:22 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdqit-00000000LMp-0YUQ;
+	Wed, 16 Dec 2026 15:15:19 +0000
+Date: Wed, 16 Dec 2026 23:14:38 +0800
+From: kernel test robot <lkp@intel.com>
+To: John Ousterhout <ouster@cs.stanford.edu>, netdev@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, pabeni@redhat.com,
+	edumazet@google.com, horms@kernel.org, kuba@kernel.org,
+	skhan@linuxfoundation.org, bagasdotme@gmail.com,
+	linux-doc@vger.kernel.org, corbet@lwn.net,
+	John Ousterhout <ouster@cs.stanford.edu>
+Subject: Re: [PATCH net-next v21 15/15] net: homa: create Makefile and Kconfig
+Message-ID: <20261216230126.9amvz78Y-lkp@intel.com>
+References: <20261215214635.67984-16-ouster@cs.stanford.edu>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,16 +87,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
+In-Reply-To: <20261215214635.67984-16-ouster@cs.stanford.edu>
 
-On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
-> > Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
-> > want some more time in -next, can send as hotfixes in 7.5-rc1!
->
-> No need to rush, this all has time for 7.5-rc1.
+Hi John,
 
-Ack, no problem!
+kernel test robot noticed the following build warnings:
 
---
-Cheers, Lorenzo
+[auto build test WARNING on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/John-Ousterhout/net-homa-define-user-visible-API-for-Homa/20261215-134621
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261215214635.67984-16-ouster%40cs.stanford.edu
+patch subject: [PATCH net-next v21 15/15] net: homa: create Makefile and Kconfig
+config: riscv-allyesconfig (https://download.01.org/0day-ci/archive/20261216/20261216230126.9amvz78Y-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216230126.9amvz78Y-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216230126.9amvz78Y-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> net/homa/homa_sock.c:259:3: warning: variable 'abort_count' is uninitialized when used here [-Wuninitialized]
+     259 |                 abort_count--;
+         |                 ^~~~~~~~~~~
+   net/homa/homa_sock.c:182:17: note: initialize the variable 'abort_count' to silence this warning
+     182 |         int abort_count;
+         |                        ^
+         |                         = 0
+   1 warning generated.
+
+
+vim +/abort_count +259 net/homa/homa_sock.c
+
+d670615b2bded02 John Ousterhout 2026-12-15  166  
+d670615b2bded02 John Ousterhout 2026-12-15  167  /**
+d670615b2bded02 John Ousterhout 2026-12-15  168   * homa_sock_init() - Constructor for homa_sock objects. This function
+d670615b2bded02 John Ousterhout 2026-12-15  169   * handles Homa-specific initialization.
+d670615b2bded02 John Ousterhout 2026-12-15  170   * @hsk:    Object to initialize. The Homa-specific parts must have been
+d670615b2bded02 John Ousterhout 2026-12-15  171   *          initialized to zeroes by the caller.
+d670615b2bded02 John Ousterhout 2026-12-15  172   *
+d670615b2bded02 John Ousterhout 2026-12-15  173   * Return:  0 for success, otherwise a negative errno.
+d670615b2bded02 John Ousterhout 2026-12-15  174   */
+d670615b2bded02 John Ousterhout 2026-12-15  175  int homa_sock_init(struct homa_sock *hsk)
+d670615b2bded02 John Ousterhout 2026-12-15  176  {
+d670615b2bded02 John Ousterhout 2026-12-15  177  	struct homa_pool *buffer_pool;
+d670615b2bded02 John Ousterhout 2026-12-15  178  	struct homa_socktab *socktab;
+d670615b2bded02 John Ousterhout 2026-12-15  179  	struct homa_sock *other;
+d670615b2bded02 John Ousterhout 2026-12-15  180  	struct homa_net *hnet;
+d670615b2bded02 John Ousterhout 2026-12-15  181  	struct homa *homa;
+d670615b2bded02 John Ousterhout 2026-12-15  182  	int abort_count;
+d670615b2bded02 John Ousterhout 2026-12-15  183  	int result = 0;
+d670615b2bded02 John Ousterhout 2026-12-15  184  	u16 port;
+d670615b2bded02 John Ousterhout 2026-12-15  185  	int i;
+d670615b2bded02 John Ousterhout 2026-12-15  186  
+d670615b2bded02 John Ousterhout 2026-12-15  187  	hnet = (struct homa_net *)net_generic(sock_net(&hsk->sock),
+d670615b2bded02 John Ousterhout 2026-12-15  188  					      homa_net_id);
+d670615b2bded02 John Ousterhout 2026-12-15  189  	homa = hnet->homa;
+d670615b2bded02 John Ousterhout 2026-12-15  190  	socktab = homa->socktab;
+d670615b2bded02 John Ousterhout 2026-12-15  191  
+d670615b2bded02 John Ousterhout 2026-12-15  192  	/* Do things requiring memory allocation before locking the socket,
+d670615b2bded02 John Ousterhout 2026-12-15  193  	 * so that GFP_ATOMIC is not needed.
+d670615b2bded02 John Ousterhout 2026-12-15  194  	 */
+d670615b2bded02 John Ousterhout 2026-12-15  195  	buffer_pool = homa_pool_alloc(hsk);
+d670615b2bded02 John Ousterhout 2026-12-15  196  	if (IS_ERR(buffer_pool))
+d670615b2bded02 John Ousterhout 2026-12-15  197  		return PTR_ERR(buffer_pool);
+d670615b2bded02 John Ousterhout 2026-12-15  198  
+d670615b2bded02 John Ousterhout 2026-12-15  199  	/* Initialize the fields private to Homa. We can initialize
+d670615b2bded02 John Ousterhout 2026-12-15  200  	 * everything except the port and hash table links without acquiring
+d670615b2bded02 John Ousterhout 2026-12-15  201  	 * the socket table lock.
+d670615b2bded02 John Ousterhout 2026-12-15  202  	 */
+d670615b2bded02 John Ousterhout 2026-12-15  203  	hsk->homa = homa;
+d670615b2bded02 John Ousterhout 2026-12-15  204  	hsk->hnet = hnet;
+d670615b2bded02 John Ousterhout 2026-12-15  205  	hsk->buffer_pool = buffer_pool;
+d670615b2bded02 John Ousterhout 2026-12-15  206  
+d670615b2bded02 John Ousterhout 2026-12-15  207  	hsk->is_server = false;
+d670615b2bded02 John Ousterhout 2026-12-15  208  	hsk->shutdown = false;
+d670615b2bded02 John Ousterhout 2026-12-15  209  	hsk->ip_header_length = (hsk->inet.sk.sk_family == AF_INET) ?
+d670615b2bded02 John Ousterhout 2026-12-15  210  				sizeof(struct iphdr) : sizeof(struct ipv6hdr);
+d670615b2bded02 John Ousterhout 2026-12-15  211  	homa_sock_set_msg(hsk, "no error");
+d670615b2bded02 John Ousterhout 2026-12-15  212  	spin_lock_init(&hsk->main_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  213  	atomic_set(&hsk->protect_count, 0);
+d670615b2bded02 John Ousterhout 2026-12-15  214  	INIT_LIST_HEAD(&hsk->active_rpcs);
+d670615b2bded02 John Ousterhout 2026-12-15  215  	INIT_LIST_HEAD(&hsk->dead_rpcs);
+d670615b2bded02 John Ousterhout 2026-12-15  216  	spin_lock_init(&hsk->recv_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  217  	INIT_LIST_HEAD(&hsk->ready_rpcs);
+d670615b2bded02 John Ousterhout 2026-12-15  218  	INIT_LIST_HEAD(&hsk->interests);
+d670615b2bded02 John Ousterhout 2026-12-15  219  	for (i = 0; i < HOMA_CLIENT_RPC_BUCKETS; i++) {
+d670615b2bded02 John Ousterhout 2026-12-15  220  		struct homa_rpc_bucket *bucket = &hsk->client_rpc_buckets[i];
+d670615b2bded02 John Ousterhout 2026-12-15  221  
+d670615b2bded02 John Ousterhout 2026-12-15  222  		spin_lock_init(&bucket->lock);
+d670615b2bded02 John Ousterhout 2026-12-15  223  		bucket->id = i;
+d670615b2bded02 John Ousterhout 2026-12-15  224  		INIT_HLIST_HEAD(&bucket->rpcs);
+d670615b2bded02 John Ousterhout 2026-12-15  225  	}
+d670615b2bded02 John Ousterhout 2026-12-15  226  	for (i = 0; i < HOMA_SERVER_RPC_BUCKETS; i++) {
+d670615b2bded02 John Ousterhout 2026-12-15  227  		struct homa_rpc_bucket *bucket = &hsk->server_rpc_buckets[i];
+d670615b2bded02 John Ousterhout 2026-12-15  228  
+d670615b2bded02 John Ousterhout 2026-12-15  229  		spin_lock_init(&bucket->lock);
+d670615b2bded02 John Ousterhout 2026-12-15  230  		bucket->id = i + 1000000;
+d670615b2bded02 John Ousterhout 2026-12-15  231  		INIT_HLIST_HEAD(&bucket->rpcs);
+d670615b2bded02 John Ousterhout 2026-12-15  232  	}
+d670615b2bded02 John Ousterhout 2026-12-15  233  
+d670615b2bded02 John Ousterhout 2026-12-15  234  	/* Initialize fields outside the Homa part. */
+d670615b2bded02 John Ousterhout 2026-12-15  235  	hsk->sock.sk_sndbuf = homa->wmem_max;
+d670615b2bded02 John Ousterhout 2026-12-15  236  	sock_set_flag(&hsk->inet.sk, SOCK_RCU_FREE);
+d670615b2bded02 John Ousterhout 2026-12-15  237  	hsk->sock.sk_write_space = homa_sock_write_space;
+d670615b2bded02 John Ousterhout 2026-12-15  238  
+d670615b2bded02 John Ousterhout 2026-12-15  239  	/* This is needed to prevent blocking when allocating memory in
+d670615b2bded02 John Ousterhout 2026-12-15  240  	 * functions like ip_route_output_flow, which could be invoked
+d670615b2bded02 John Ousterhout 2026-12-15  241  	 * while atomic.
+d670615b2bded02 John Ousterhout 2026-12-15  242  	 */
+d670615b2bded02 John Ousterhout 2026-12-15  243  	hsk->sock.sk_allocation = GFP_ATOMIC;
+d670615b2bded02 John Ousterhout 2026-12-15  244  
+d670615b2bded02 John Ousterhout 2026-12-15  245  	/* Pick a default port. Must keep the socktab locked from now
+d670615b2bded02 John Ousterhout 2026-12-15  246  	 * until the new socket is added to the socktab, to ensure that
+d670615b2bded02 John Ousterhout 2026-12-15  247  	 * no other socket chooses the same port.
+d670615b2bded02 John Ousterhout 2026-12-15  248  	 */
+d670615b2bded02 John Ousterhout 2026-12-15  249  	spin_lock_bh(&socktab->write_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  250  	port = hnet->prev_default_port;
+d670615b2bded02 John Ousterhout 2026-12-15  251  	while (1) {
+d670615b2bded02 John Ousterhout 2026-12-15  252  		port++;
+d670615b2bded02 John Ousterhout 2026-12-15  253  		if (port < HOMA_MIN_DEFAULT_PORT)
+d670615b2bded02 John Ousterhout 2026-12-15  254  			port = HOMA_MIN_DEFAULT_PORT;
+d670615b2bded02 John Ousterhout 2026-12-15  255  		other = homa_sock_find(hnet, port);
+d670615b2bded02 John Ousterhout 2026-12-15  256  		if (!other)
+d670615b2bded02 John Ousterhout 2026-12-15  257  			break;
+d670615b2bded02 John Ousterhout 2026-12-15  258  		sock_put(&other->sock);
+d670615b2bded02 John Ousterhout 2026-12-15 @259  		abort_count--;
+d670615b2bded02 John Ousterhout 2026-12-15  260  		if (abort_count <= 0) {
+d670615b2bded02 John Ousterhout 2026-12-15  261  			spin_unlock_bh(&socktab->write_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  262  			result = -EADDRNOTAVAIL;
+d670615b2bded02 John Ousterhout 2026-12-15  263  			goto error;
+d670615b2bded02 John Ousterhout 2026-12-15  264  		}
+d670615b2bded02 John Ousterhout 2026-12-15  265  		spin_unlock_bh(&socktab->write_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  266  		cond_resched();
+d670615b2bded02 John Ousterhout 2026-12-15  267  		spin_lock_bh(&socktab->write_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  268  	}
+d670615b2bded02 John Ousterhout 2026-12-15  269  	result = homa_sock_link(hsk, port);
+d670615b2bded02 John Ousterhout 2026-12-15  270  	hnet->prev_default_port = port;
+d670615b2bded02 John Ousterhout 2026-12-15  271  	spin_unlock_bh(&socktab->write_lock);
+d670615b2bded02 John Ousterhout 2026-12-15  272  	if (result == 0) {
+d670615b2bded02 John Ousterhout 2026-12-15  273  		hsk->saved_destruct = hsk->sock.sk_destruct;
+d670615b2bded02 John Ousterhout 2026-12-15  274  		hsk->sock.sk_destruct = homa_sock_destruct;
+d670615b2bded02 John Ousterhout 2026-12-15  275  		return result;
+d670615b2bded02 John Ousterhout 2026-12-15  276  	}
+d670615b2bded02 John Ousterhout 2026-12-15  277  
+d670615b2bded02 John Ousterhout 2026-12-15  278  error:
+d670615b2bded02 John Ousterhout 2026-12-15  279  	hsk->shutdown = true;
+d670615b2bded02 John Ousterhout 2026-12-15  280  	hsk->homa = NULL;
+d670615b2bded02 John Ousterhout 2026-12-15  281  	homa_pool_free(buffer_pool);
+d670615b2bded02 John Ousterhout 2026-12-15  282  	return result;
+d670615b2bded02 John Ousterhout 2026-12-15  283  }
+d670615b2bded02 John Ousterhout 2026-12-15  284  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
